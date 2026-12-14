@@ -18,15 +18,16 @@ import nh_ord_trilobite as tri  # noqa: E402
 
 SPEC = tri.Spec(
     name="Elrathia",
-    length=1.5, segments=13, ceph_frac=0.33, pyg_frac=0.10,
-    ceph_w=0.56, thorax_w=0.55, thorax_w_back=0.30, pyg_w=0.22,
-    ceph_p=2.0, ceph_q=2.0, pyg_p=1.8, pyg_q=1.6,
-    dome=0.07, axis_frac=0.28, axis_h=0.06, pyg_axis=0.7, pyg_ribs=2,
-    glab_w=0.26, glab_front=0.7, glab_len=0.6, glab_h=0.08, glab_furrows=2,
+    length=1.5, segments=13, ceph_frac=0.33, pyg_frac=0.12,
+    ceph_w=0.60, thorax_w=0.55, thorax_w_back=0.40, pyg_w=0.33,
+    ceph_p=2.0, ceph_q=2.0, pyg_p=2.0, pyg_q=2.0,
+    dome=0.07, axis_frac=0.28, axis_h=0.09, pyg_axis=0.7, pyg_ribs=2,
+    glab_w=0.24, glab_front=0.7, glab_len=0.72, glab_h=0.08, glab_furrows=2,
     eye_size=0.7, eye_x=0.5, eye_y=0.5,
-    genal_spine=0.12, genal_spread=0.1, border=0.16, antenna=0.22, rows_seg=3,
-    shell=(0.30, 0.27, 0.25), shell_light=(0.50, 0.45, 0.40),
-    axis=(0.24, 0.21, 0.19), groove=(0.12, 0.10, 0.09), under=(0.40, 0.34, 0.28),
+    genal_spine=0.09, genal_spread=0.1, border=0.16, antenna=0.22, rows_seg=5,
+    vault=0.05, vault_fulcrum=0.42,
+    shell=(0.34, 0.31, 0.28), shell_light=(0.54, 0.49, 0.43),
+    axis=(0.22, 0.19, 0.17), groove=(0.07, 0.06, 0.05), under=(0.40, 0.34, 0.28),
 )
 
 if __name__ == "__main__":

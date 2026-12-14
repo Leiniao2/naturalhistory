@@ -1,7 +1,7 @@
 """
 Procedural Poleumita discors (mid-Silurian euomphalid sea snail from the Wenlock reefs
 of Dudley, England, and Gotland, Sweden, a few centimetres across) for map colonies
-(Ground style).
+(Swim style on the map).
 
 A thick, low, almost disc-shaped shell: a nearly flat spire of three and a half angular
 whorls, each with a strong keel round its shoulder studded with blunt nodes, fine spiral
@@ -34,23 +34,27 @@ NODE = (0.94, 0.88, 0.74)
 FOOT = (0.66, 0.54, 0.46)
 FOOT_DARK = (0.46, 0.36, 0.30)
 
-TURNS, W, SPIRE, SECTION, SIDES, STEPS = 3.5, 2.3, 0.12, 0.52, 16, 30
+TURNS, W, SPIRE, SECTION, SIDES, STEPS = 4.5, 1.72, 0.10, 0.50, 22, 48
 KEEL_A = 0.95          # angle of the shoulder keel on the whorl section (0 = outward, pi/2 = up)
+NODES = 15             # blunt knobs per turn along the shoulder keel
+RIBS = 34              # growth ribs per turn on the upper surface
 
 
-def section_r(a):
-    keel = 0.30 * math.exp(-((math.atan2(math.sin(a - KEEL_A), math.cos(a - KEEL_A))) / 0.28) ** 2)
-    base = 0.12 * math.exp(-((math.atan2(math.sin(a + 0.7), math.cos(a + 0.7))) / 0.35) ** 2)   # basal angulation
-    flat_top = -0.18 * math.exp(-((math.atan2(math.sin(a - 1.9), math.cos(a - 1.9))) / 0.5) ** 2)
-    return 1.0 + keel + base + flat_top
+def section_r(a, th):
+    d = math.atan2(math.sin(a - KEEL_A), math.cos(a - KEEL_A))
+    knob = 0.55 + 0.45 * max(0.0, math.cos(th * NODES)) ** 2
+    keel = 0.24 * knob * math.exp(-(d / 0.30) ** 2)
+    base = 0.10 * math.exp(-((math.atan2(math.sin(a + 0.7), math.cos(a + 0.7))) / 0.35) ** 2)   # basal angulation
+    flat_top = -0.16 * math.exp(-((math.atan2(math.sin(a - 1.9), math.cos(a - 1.9))) / 0.5) ** 2)
+    rib = 0.035 * max(0.0, math.sin(a)) * (0.5 + 0.5 * math.cos(th * RIBS)) ** 3
+    return 1.0 + keel + base + flat_top + rib
 
 
 def build():
     mb = nh.MeshBuilder()
     n = int(TURNS * STEPS)
     r_end = 0.3
-    rings, cols = [], []
-    keel_pts = []
+    rings, cols, cens = [], [], []
     for i in range(n + 1):
         th = i / STEPS * math.tau
         R = r_end * W ** ((i - n) / STEPS)
@@ -61,45 +65,60 @@ def build():
         ring, rc = [], []
         for j in range(SIDES):
             a = j / SIDES * math.tau
-            p = c + (out * math.cos(a) + up * math.sin(a)) * rt * section_r(a)
+            p = c + (out * math.cos(a) + up * math.sin(a)) * rt * section_r(a, th)
             ring.append(p)
             s = 0.5 + 0.5 * math.cos(a * 9)
             col = nh.lerp(SHELL, CORD, 0.5 * nh.smoothstep(0.7, 1.0, s))
             if abs(math.sin(a) - 0.25) < 0.15 or abs(a - 2.2) < 0.15:
-                col = nh.lerp(col, BAND, 0.75)
-            g = 0.5 + 0.5 * math.sin(th * 18)
-            rc.append(tuple(x * (0.92 + 0.08 * g) for x in col))
+                col = nh.lerp(col, BAND, 0.7)
+            if abs(a - KEEL_A) < 0.25 and math.cos(th * NODES) > 0.6:
+                col = nh.lerp(col, NODE, 0.6)
+            g = 0.5 + 0.5 * math.sin(th * RIBS)
+            rc.append(tuple(x * (0.90 + 0.10 * g) for x in col))
         rings.append(ring)
         cols.append(rc)
-        if i % 5 == 0 and i > STEPS * 0.8:
-            keel_pts.append((c + (out * math.cos(KEEL_A) + up * math.sin(KEEL_A)) * rt * section_r(KEEL_A),
-                             out * math.cos(KEEL_A) + up * math.sin(KEEL_A), R))
+        cens.append(c)
+    # thickened aperture lip, then a recessed dark interior
+    ap = cens[-1]
+    tang = (cens[-1] - cens[-2]).normalized()
+    lip = [ap + (p - ap) * 1.025 + tang * (0.006 + 0.35 * (p.z - ap.z)) for p in rings[-1]]   # prosocline lip
+    inner = [ap + (p - ap) * 0.80 for p in rings[-1]]
+    rings += [lip, inner]
+    cols += [[tuple(min(1, x * 1.05) for x in SHELL)] * SIDES, [SHELL] * SIDES]
     bm = bmesh.new()
     cl = bm.loops.layers.color.new("Col")
     vr = [[bm.verts.new(p) for p in ring] for ring in rings]
-    for i in range(n):
+
+    def quad(vs, cs):
+        f = bm.faces.new(vs)
+        for lp, c3 in zip(f.loops, cs):
+            lp[cl] = (c3[0], c3[1], c3[2], 1.0)
+    for i in range(len(rings) - 1):
         for j in range(SIDES):
             jj = (j + 1) % SIDES
-            f = bm.faces.new([vr[i][j], vr[i][jj], vr[i + 1][jj], vr[i + 1][j]])
-            for lp, (ii, kk) in zip(f.loops, [(i, j), (i, jj), (i + 1, jj), (i + 1, j)]):
-                c3 = cols[ii][kk]
-                lp[cl] = (c3[0], c3[1], c3[2], 1.0)
+            quad([vr[i][j], vr[i][jj], vr[i + 1][jj], vr[i + 1][j]],
+                 [cols[i][j], cols[i][jj], cols[i + 1][jj], cols[i + 1][j]])
+    dark = (0.14, 0.10, 0.08)
+    hole = bm.verts.new(ap - tang * cens[-1].x * 0 - tang * r_end * SECTION * 0.9)
+    for j in range(SIDES):
+        jj = (j + 1) % SIDES
+        quad([vr[-1][j], vr[-1][jj], hole], [dark, dark, dark])
+    apex = bm.verts.new(cens[0])
+    for j in range(SIDES):
+        jj = (j + 1) % SIDES
+        quad([vr[0][jj], vr[0][j], apex], [SHELL] * 3)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    ap = sum(rings[-1], Vector()) / SIDES
-    ap_r = r_end * SECTION
     mb.add(bm, None)
-    # dark aperture fill
-    mb.add(nh.ellipsoid(tuple(ap + Vector((0, 0.03, 0))), (ap_r * 0.92, ap_r * 0.15, ap_r * 0.92), 2), (0.16, 0.11, 0.09))
-    # blunt nodes along the shoulder keel
-    for p, d, R in keel_pts:
-        mb.add(nh.tube([p - d * 0.01, p + d * R * 0.16], [R * 0.06, 0.0], sides=6), NODE)
-    # foot and head
-    fz = ap.z - ap_r * 0.9
-    mb.add(nh.ellipsoid((ap.x * 0.55, ap.y - 0.08, fz), (ap_r * 1.2, ap_r * 1.7, ap_r * 0.30), 2), FOOT)
+    ap_r = r_end * SECTION
+    # broad creeping foot under the aperture, head with two tentacles in front
+    fz = ap.z - ap_r * 0.95
+    mb.add(nh.ellipsoid((ap.x * 0.6, ap.y - ap_r * 0.9, fz), (ap_r * 1.05, ap_r * 2.0, ap_r * 0.28), 2), FOOT)
+    hd = Vector((ap.x * 0.6, ap.y - ap_r * 2.3, fz + ap_r * 0.25))
+    mb.add(nh.ellipsoid(tuple(hd), (ap_r * 0.5, ap_r * 0.7, ap_r * 0.30), 2), FOOT)
     for sx in (-1, 1):
-        b = Vector((ap.x * 0.55 + sx * ap_r * 0.45, ap.y - ap_r * 1.6, fz + ap_r * 0.3))
-        mb.add(nh.tube([b, b + Vector((sx * 0.05, -0.14, 0.07))], [0.022, 0.0], sides=5), FOOT)
-        mb.add(nh.ellipsoid(tuple(b + Vector((sx * 0.02, 0.0, 0.02))), (0.016,) * 3, 1), (0.05, 0.04, 0.04))
+        b = hd + Vector((sx * ap_r * 0.3, -ap_r * 0.2, ap_r * 0.15))
+        mb.add(nh.tube([b, b + Vector((sx * 0.05, -0.08, 0.09)), b + Vector((sx * 0.08, -0.13, 0.15))], [0.008, 0.006, 0.0025], sides=6), FOOT)
+        mb.add(nh.ellipsoid(tuple(b + Vector((sx * 0.012, 0.0, 0.01))), (0.010,) * 3, 1), (0.05, 0.04, 0.04))
     obj = mb.to_object(NAME, roughness=0.5)
     nh.ground_to_zero(obj)
     vs = obj.data.vertices

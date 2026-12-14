@@ -3,7 +3,7 @@ Procedural low-poly Wiwaxia corrugata (Burgess Shale scaly, spined mollusc relat
 
 An oval, slug-like animal with a flat sole, its back shingled with rows of
 small, overlapping, ribbed scale-like sclerites, and two rows of long, slightly
-curved, blade-like spines (about eight a side) rising up and out in a V along
+curved, blade-like spines (about eleven a side) rising up and out in a V along
 the back. Spines and sclerites are dark amber-bronze with paler ribs; the
 sole is pale. Faces -Y, pivot at the body centre (Swim, a slow seafloor grazer).
 
@@ -23,10 +23,10 @@ BODY = (0.46, 0.32, 0.20)
 SOLE = (0.80, 0.68, 0.56)
 SCALE = (0.62, 0.44, 0.22)
 SCALE_RIB = (0.82, 0.66, 0.38)
-SPINE = (0.38, 0.24, 0.12)
-SPINE_TIP = (0.78, 0.60, 0.34)
+SPINE = (0.52, 0.36, 0.18)
+SPINE_TIP = (0.86, 0.70, 0.42)
 
-L, W, H = 0.45, 0.2, 0.12
+L, W, H = 0.45, 0.21, 0.24
 
 
 def surface(u, v):
@@ -44,33 +44,44 @@ def build():
             v.co.z *= 0.2
     mb.add(body, lambda co, n: nh.lerp(SOLE, BODY, nh.smoothstep(-0.5, 0.2, n.z)))
     # sclerites: rows of small overlapping ribbed scales
-    for i in range(13):
-        u = -0.9 + 1.8 * i / 12
-        for j in range(7):
-            v = -0.95 + 1.9 * j / 6
+    # (imbricated: each overlaps the one behind it, tilted up at the front edge)
+    for i in range(15):
+        u = -0.92 + 1.84 * i / 14
+        nj = 9 if abs(u) < 0.75 else 7
+        for j in range(nj):
+            v = -0.97 + 1.94 * j / (nj - 1) + (0.08 if i % 2 else 0.0) * (1 if j < nj - 1 else 0)
             p, a = surface(u, v)
-            sc = nh.uv_ellipsoid((0, 0, 0), (0.035, 0.055, 0.008), segments=8, rings=4)
-            nh.transform(sc, Matrix.Rotation(math.radians(-18), 4, "X"))
+            sc = nh.uv_ellipsoid((0, 0, 0), (0.034, 0.068, 0.008), segments=8, rings=4)
+            nh.transform(sc, Matrix.Translation((0, -0.02, 0)))
+            nh.transform(sc, Matrix.Rotation(math.radians(-14), 4, "X"))
             nh.transform(sc, Matrix.Rotation(a, 4, "Y"))
             nh.transform(sc, Matrix.Translation(p + Vector((0, 0, 0.006))))
             mb.add(sc, lambda co, n, p=p: nh.lerp(SCALE, SCALE_RIB,
                                                    nh.smoothstep(0.4, 1.0, math.cos((co.x - p.x) * 120.0) * 0.5 + 0.5)))
-    # two rows of spines
-    for i in range(8):
-        u = -0.65 + 1.3 * i / 7
+    # two rows of tall, broad, lanceolate spines (about 11 a side), flat faces sideways,
+    # sweeping back and diverging in a V; longest at mid-back
+    n = 11
+    for i in range(n):
+        u = -0.62 + 1.3 * i / (n - 1)
         for s in (-1, 1):
-            p, _ = surface(u, s * 0.38)
-            ln = 0.22 + 0.1 * math.sin(math.pi * (i + 0.5) / 8)
-            d = Vector((s * 0.45, 0.25, 0.86)).normalized()
-            blade = nh.flat_panel([(0, -0.025, 0), (ln * 0.5, -0.03, 0), (ln, 0, 0), (ln * 0.5, 0.02, 0), (0, 0.02, 0)],
-                                  thickness=0.012)
-            # orient blade's +X along d, its flat face facing fore-aft
-            rot = Vector((1, 0, 0)).rotation_difference(d).to_matrix().to_4x4()
-            nh.transform(blade, Matrix.Rotation(math.radians(90), 4, "X"))
-            nh.transform(blade, rot)
-            nh.transform(blade, Matrix.Translation(p))
+            p, _ = surface(u, s * 0.36)
+            ln = 0.30 + 0.22 * math.sin(math.pi * (i + 0.7) / (n + 0.4))
+            back = 0.12 + 0.25 * i / (n - 1)
+            d = Vector((s * 0.42, back, 0.86)).normalized()
+            wd = 0.027 + 0.010 * math.sin(math.pi * (i + 0.5) / n)
+            outline = [(0, -wd * 0.55, 0), (ln * 0.25, -wd, 0), (ln * 0.6, -wd * 0.8, 0), (ln * 0.88, -wd * 0.35, 0),
+                       (ln, 0, 0), (ln * 0.88, wd * 0.3, 0), (ln * 0.6, wd * 0.7, 0), (ln * 0.25, wd * 0.85, 0),
+                       (0, wd * 0.5, 0)]
+            blade = nh.flat_panel(outline, thickness=0.008)
+            # blade +X along d, its flat face facing sideways (seen broad in side view)
+            side = Vector((1, 0, 0)) if s > 0 else Vector((-1, 0, 0))
+            yax = d.cross(side).normalized()
+            zax = d.cross(yax).normalized()
+            m = Matrix((d, yax, zax)).transposed().to_4x4()
+            nh.transform(blade, m)
+            nh.transform(blade, Matrix.Translation(p - d * 0.03))
             mb.add(blade, lambda co, n, p=p, ln=ln: nh.lerp(SPINE, SPINE_TIP,
-                                                             nh.smoothstep(0.4, 1.0, (co - p).length / ln)),
+                                                             nh.smoothstep(0.3, 1.0, (co - p).length / ln)),
                    smooth=False)
     return ec.centre(mb.to_object("Wiwaxia", roughness=0.4))
 

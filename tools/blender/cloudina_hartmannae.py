@@ -26,7 +26,7 @@ import nh_cloudina as cl  # noqa: E402
 SEED = 11
 STYLE = cl.TubeStyle(
     radius=0.036, growth=1.04, collars=(5, 9), height=1.3, flare=0.32, sink=0.25,
-    ecc=0.14, curve=0.10, sides=8, mid_ring=True, bud_chance=0.35, bore_chance=0.35,
+    ecc=0.14, curve=0.10, sides=12, mid_ring=True, bud_chance=0.35, bore_chance=0.35,
 )
 
 

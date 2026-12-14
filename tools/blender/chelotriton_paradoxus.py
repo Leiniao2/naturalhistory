@@ -50,14 +50,14 @@ def warts(sp, spine):
 
 SPEC = tp.Spec(
     name="ChelotritonParadoxus",
-    head_len=0.17, head_w=0.085, head_h=0.03, snout=0.7,
+    head_len=0.13, head_w=0.088, head_h=0.034, snout=0.5,
     neck_len=0.03, neck_r=0.06,
     trunk_len=0.42, trunk_r=0.065, trunk_h=0.75,
     tail_len=0.5, tail_r=0.04, tail_fin=1.9, tail_curve=0.1,
     leg_r=0.016, front=(0.07, 0.07), hind=(0.075, 0.075), foot=0.04, toes=4,
     back=(0.13, 0.10, 0.08), flank=(0.20, 0.15, 0.11), belly=(0.80, 0.45, 0.15),
     pattern="spots", pattern_col=(0.08, 0.06, 0.05), pattern_scale=1.4,
-    head_col=(0.16, 0.12, 0.09), iris=(0.80, 0.50, 0.12), eye_r=0.017, eye_at=0.6, eye_up=0.7, teeth=0,
+    head_col=(0.16, 0.12, 0.09), iris=(0.80, 0.50, 0.12), eye_r=0.017, eye_at=0.5, eye_up=0.7, teeth=0,
     voxel=0.006, max_tris=6000, extra=[warts],
 )
 

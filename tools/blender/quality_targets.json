@@ -3192,9 +3192,9 @@
   "sizeCm": 30
  },
  {
-  "id": "groenlandaspis_antarcticus",
+  "id": "groenlandaspis_antarctica",
   "model": "Groenlandaspis",
-  "script": "groenlandaspis_antarcticus.py",
+  "script": "groenlandaspis_antarctica.py",
   "sizeCm": 30
  },
  {

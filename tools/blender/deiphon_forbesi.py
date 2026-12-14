@@ -28,10 +28,10 @@ import nh_sil_extra as ex  # noqa: E402
 
 SPEC = tr.Spec(
     name="DeiphonForbesi",
-    length=1.2, segments=9, ceph_frac=0.34, pyg_frac=0.10, W=0.30, thorax_w=0.36, thorax_w_back=0.26, pyg_w=0.15,
+    length=1.2, segments=9, ceph_frac=0.34, pyg_frac=0.10, W=0.24, thorax_w=0.15, thorax_w_back=0.11, pyg_w=0.10,
     ceph_p=1.6, ceph_q=1.4, pyg_p=1.5, pyg_q=1.2, dome=0.05, glab_front=0.10, glab_back=0.10, glab_h=0.04,
     glab_len=0.6, glab_furrows=0, axis_w=0.11, axis_h=0.06, eye="small", eye_x=0.20, eye_y=0.45, eye_size=0.8,
-    genal_spine=0.0, pleural_tips=0.26, pyg_rings=2, pyg_ribs=1, tubercles=0, antenna=0.10,
+    genal_spine=0.0, pleural_tips=0.0, pyg_rings=2, pyg_ribs=1, tubercles=0, antenna=0.10,
     shell=(0.78, 0.60, 0.36), shell_light=(0.92, 0.80, 0.58), axis=(0.70, 0.50, 0.28), groove=(0.34, 0.22, 0.10),
     under=(0.66, 0.50, 0.32), leg=(0.70, 0.54, 0.34),
 )
@@ -47,18 +47,36 @@ def extras(mb):
 
     def glab_col(co, n):
         c = s.shell
-        if noise.noise(co * 40.0) > 0.35:
+        k = noise.noise(co * 55.0)
+        if k > 0.30:
             c = s.shell_light
+        elif k < -0.35:
+            c = s.groove
         return c
     mb.add(nh.uv_ellipsoid((0, gy, 0.08), (0.19, 0.20, 0.17), 20, 14), glab_col)
-    # long genal spines curving out and back from the cheeks
+    # long genal spines sweeping out and back to about the 6th thoracic segment
     for sx in (-1, 1):
-        b0 = Vector((sx * 0.20, yc - 0.06, 0.0))
-        mb.add(nh.tube([b0, b0 + Vector((sx * 0.20, 0.02, -0.01)), b0 + Vector((sx * 0.34, 0.16, -0.02)),
-                        b0 + Vector((sx * 0.38, 0.34, -0.03))], [0.030, 0.022, 0.012, 0.0], sides=6), SPINE)
-        p0 = Vector((sx * 0.05, yb - 0.04, 0.01))
-        mb.add(nh.tube([p0, p0 + Vector((sx * 0.06, 0.15, 0.0)), p0 + Vector((sx * 0.14, 0.36, -0.01))],
-                       [0.025, 0.016, 0.0], sides=6), SPINE)
+        b0 = Vector((sx * 0.17, yc - 0.08, 0.02))
+        mb.add(nh.tube([b0, b0 + Vector((sx * 0.16, -0.02, -0.01)), b0 + Vector((sx * 0.30, 0.10, -0.02)),
+                        b0 + Vector((sx * 0.36, 0.30, -0.03)), b0 + Vector((sx * 0.34, 0.50, -0.04))],
+                       [0.034, 0.026, 0.018, 0.010, 0.0], sides=8), SPINE)
+        # pygidial spines: a long, diverging pair
+        p0 = Vector((sx * 0.05, yb - 0.06, 0.01))
+        mb.add(nh.tube([p0, p0 + Vector((sx * 0.08, 0.16, 0.0)), p0 + Vector((sx * 0.20, 0.36, -0.01)),
+                        p0 + Vector((sx * 0.26, 0.48, -0.02))], [0.028, 0.020, 0.010, 0.0], sides=8), SPINE)
+    # free pleural spines: each thoracic pleura is a separate, rod-like spine curving back
+    yp = yb - s.length * s.pyg_frac
+    n = s.segments
+    for i in range(n):
+        t = (i + 0.5) / n
+        y = yc + (yp - yc) * t
+        w0 = s.thorax_w + (s.thorax_w_back - s.thorax_w) * t
+        ln = 0.30 - 0.06 * t
+        back = 0.06 + 0.16 * t
+        for sx in (-1, 1):
+            b0 = Vector((sx * (w0 - 0.02), y, 0.02))
+            mb.add(nh.tube([b0, b0 + Vector((sx * ln * 0.55, back * 0.25, -0.012)),
+                            b0 + Vector((sx * ln, back, -0.03))], [0.020, 0.014, 0.0], sides=6), SPINE)
     # small eyes on the side of the glabella
     for sx in (-1, 1):
         a = math.radians(35)

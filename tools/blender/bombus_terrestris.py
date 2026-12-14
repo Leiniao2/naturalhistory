@@ -84,7 +84,7 @@ def fur(c, co, n):
 
 
 def thorax_col(co, n):
-    return fur(YELLOW if co.y < -0.13 else BLACK, co, n)
+    return fur(YELLOW if co.y < -0.155 else BLACK, co, n)   # the collar: front ~30% of the thorax
 
 
 def abd_col(co, n):

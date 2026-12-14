@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_pal_quad as q  # noqa: E402
+import nh_pal_pillar as P  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
@@ -28,12 +29,12 @@ CLAW_TIP = (0.55, 0.50, 0.42)   # worn paler toward the point
 
 SPEC = q.Spec(
     name="EurotamanduaJoresi",
-    length=0.6, shoulder=0.36, hip=0.38, width=0.1, depth=0.12, arch=0.02,
-    fore_r=0.045, hind_r=0.05, shin=0.7, foot="paw", foot_r=0.04, toes=3, hock=0.2, stride=0.06,
+    length=0.6, shoulder=0.43, hip=0.46, width=0.15, depth=0.14, arch=0.03,
+    fore_r=0.058, hind_r=0.062, shin=0.7, foot="paw", foot_r=0.04, toes=3, hock=0.2, stride=0.06,
     neck_len=0.14, neck_angle=10, neck_r=0.07,
-    head_len=0.2, head_w=0.32, head_h=0.32, snout=1.7, snout_r=(0.2, 0.08), snout_tilt=12, jaw=0.0,
+    head_len=0.2, head_w=0.32, head_h=0.32, snout=1.15, snout_r=(0.22, 0.1), snout_tilt=8, jaw=0.0,
     ear=0.14, ear_shape="round", ear_angle=30, eye=0.06, eye_pos=(0.28, -0.22, 0.1), nose_col=(0.1, 0.08, 0.07),
-    tail_len=0.75, tail_r=0.07, tail_angle=-15, tail_curl=-70,
+    tail_len=0.72, tail_r=0.085, tail_angle=-28, tail_curl=-12,
     coat=(0.70, 0.60, 0.42), back=(0.22, 0.18, 0.15), pale=(0.80, 0.72, 0.56), pale_amt=0.5, dark_legs=0.2,
     voxel=0.009, max_tris=11000, ground=(0.32, 0.40, 0.24),
 )
@@ -52,5 +53,14 @@ def claws(mb, L, surf):
                    nh.horn_gradient(pts[0], pts[-1], CLAW, CLAW_TIP), alpha=nh.HORN_ALPHA)
 
 
+def extra(b, L):
+    """A full, rounded trunk and stout digging forelimbs (Messel skeleton; Wikipedia restoration)."""
+    s = L.s
+    mid = L.sh.lerp(L.hp, 0.5)
+    b.add(nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.1), (s.width * 0.95, s.length * 0.44, s.depth * 0.6)), s.coat)
+    P.neck_fill(b, L)
+    P.pillar_legs(b, L, thick=0.9)
+
+
 if __name__ == "__main__":
-    q.main(SPEC, more=claws)
+    q.main(SPEC, extra=extra, more=claws)

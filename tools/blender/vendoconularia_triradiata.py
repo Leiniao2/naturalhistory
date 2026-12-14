@@ -37,7 +37,7 @@ def pyramid(H, R):
         k = hexr(th) * (1 - 0.06 * math.exp(-(((th % (math.pi / 3)) - 0) / 0.08) ** 2))
         if v <= 0.85:
             t = v / 0.85
-            r = (0.01 + R * t) * k * (1 + 0.025 * math.cos(t * 36 * math.pi))
+            r = (0.01 + R * t) * k * (1 + 0.012 * math.cos(t * 40 * math.pi))
             return r, H * t
         t = (v - 0.85) / 0.15
         return R * k * (1 - 0.3 * t), H * (1 - 0.1 * t)
@@ -48,24 +48,25 @@ def pyramid(H, R):
         th = u * math.tau
         a = (th % (math.pi / 3))
         corner = math.exp(-(min(a, math.pi / 3 - a) / 0.06) ** 2)
-        rib = 0.5 + 0.5 * math.cos(v / 0.85 * 36 * math.pi)
+        rib = 0.5 + 0.5 * math.cos(v / 0.85 * 40 * math.pi)
         c = nh.lerp(WALL, RIB, rib * 0.5)
         return nh.lerp(c, CORNER, corner * 0.8)
 
-    return ep.lathe(48, 30, shape, color)
+    return ep.lathe(48, 24, shape, color)
 
 
 def build():
     mb = nh.MeshBuilder()
     # the animals only: no mat or sand patch under them
-    for x, y, H, R, yaw, lean in [(0, 0.05, 1.2, 0.28, 0, 5), (0.36, -0.2, 0.8, 0.19, 20, -10), (-0.33, -0.15, 0.6, 0.14, 40, 12)]:
+    for x, y, H, R, yaw, lean in [(0, 0.05, 1.2, 0.23, 0, 5), (0.34, -0.2, 0.8, 0.155, 20, -10), (-0.31, -0.15, 0.6, 0.12, 40, 12)]:
         p = pyramid(H, R)
         ep.place(p[0], x, y, yaw, lean, z=-0.04)
         ep.add(mb, p)
-        # a short fringe of soft tentacles from the aperture
+        # a crown of many long, thin, soft tentacles rising from the aperture (reconstructions)
         top = (x, y + 0.0, H * 0.96 - 0.04)
         bm = nh.MeshBuilder()
-        kit.crown(bm, (0, 0, 0), R * 0.45, 10, R * 1.1, R * 0.08, TENT, spread=22, droop=-0.1, seed=int(H * 10))
+        kit.crown(bm, (0, 0, 0), R * 0.55, 16, H * 0.38, R * 0.03, TENT, spread=10, droop=0.05, jitter=0.3, seed=int(H * 10), sides=4)
+        kit.crown(bm, (0, 0, 0), R * 0.3, 8, H * 0.30, R * 0.03, TENT, spread=4, droop=0.1, jitter=0.3, seed=int(H * 10) + 1, sides=4)
         s = bm.bm.copy()
         bm.bm.free()
         ep.place(s, 0, 0, 0, 0, z=H * 0.86)

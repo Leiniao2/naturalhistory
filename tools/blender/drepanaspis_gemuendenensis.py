@@ -50,15 +50,18 @@ RAY = (0.20, 0.18, 0.14)
 
 HALF = [
     (0.00, -0.80), (0.12, -0.80), (0.24, -0.78), (0.34, -0.74), (0.42, -0.67), (0.48, -0.57),
-    (0.51, -0.45), (0.52, -0.33), (0.51, -0.21), (0.48, -0.10), (0.42, -0.01), (0.34, 0.06),
+    (0.51, -0.45), (0.52, -0.33), (0.51, -0.21), (0.50, -0.10), (0.49, 0.00), (0.47, 0.08), (0.40, 0.05), (0.34, 0.07),
     (0.24, 0.10), (0.14, 0.11), (0.07, 0.10), (0.00, 0.10),
 ]
-DOME = 0.07
-RIM = 0.16
+# Shield depth: Wikimedia 'Drepanaspis Wiki1' head-on restoration (dome + deep V-shaped
+# underside, total depth ~0.4 of the width; 'V-shaped' ventral trunk: palaeo-electronica 948).
+DOME = 0.12
+RIM = 0.26
+KEEL = 0.13
 
 
 def posterior(p):
-    return p.y > 0.05 and abs(p.x) <= 0.09
+    return p.y > 0.05 and abs(p.x) <= 0.15
 
 
 def top_z(p, d):
@@ -66,7 +69,7 @@ def top_z(p, d):
 
 
 def bot_z(p, d):
-    return -0.4 * DOME * nh.smoothstep(0.0, RIM, d) ** 0.8
+    return -KEEL * nh.smoothstep(0.0, 0.42, d) ** 0.85
 
 
 def shield_color(p, d, top):
@@ -85,12 +88,12 @@ def shield_color(p, d, top):
 
 
 TRUNK = ef.Profile([
-    (0.00, 0.100, 0.055, 0.035, 0.010),
-    (0.15, 0.095, 0.062, 0.040, 0.012),
-    (0.30, 0.072, 0.055, 0.036, 0.014),
-    (0.45, 0.040, 0.034, 0.024, 0.018),
-    (0.62, 0.020, 0.018, 0.013, 0.024),
-    (0.80, 0.002, 0.003, 0.002, 0.030),
+    (0.02, 0.160, 0.085, 0.090, 0.000),
+    (0.18, 0.150, 0.088, 0.088, 0.000),
+    (0.38, 0.100, 0.070, 0.068, 0.000),
+    (0.58, 0.060, 0.045, 0.043, -0.004),
+    (0.80, 0.026, 0.022, 0.021, -0.010),
+    (1.00, 0.002, 0.003, 0.002, -0.016),
 ], power=2.4)
 
 
@@ -102,15 +105,18 @@ def build():
     mb = nh.MeshBuilder()
     df.domed_slab(mb, HALF, top_z, bot_z, shield_color, spacing=0.024, posterior=posterior)
     # upward-opening mouth slit along the front edge
-    pts = [(x, -0.79 + 0.4 * x * x, 0.010) for x in [-0.12 + 0.24 * k / 8 for k in range(9)]]
-    mb.add(nh.tube(pts, [0.004] + [0.008] * 7 + [0.004], sides=5, scale_xy=(1.0, 0.5)), MOUTH)
+    # (wide: nearly the full front edge in the head-on restoration)
+    pts = [(x, -0.782 + 0.30 * x * x, 0.012) for x in [-0.24 + 0.48 * k / 12 for k in range(13)]]
+    mb.add(nh.tube(pts, [0.010] + [0.028] * 11 + [0.010], sides=8, scale_xy=(1.0, 0.55)), MOUTH)
     for s in (1, -1):
         ef.eye(mb, (s * 0.40, -0.69, 0.012), (s * 0.7, -0.6, 0.4), 0.014, iris=(0.55, 0.50, 0.30))
-    ef.scale_shell(mb, TRUNK, 0.03, 0.80, 22, 14, scale_color, lift=0.003, fade_y=(0.45, 0.75))
+    ef.scale_shell(mb, TRUNK, 0.04, 1.00, 36, 20, scale_color, lift=0.003, fade_y=(0.60, 0.95))
     rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
-    for side in (1, -1):
-        df.web(mb, TRUNK, 0.50, 0.80, lambda u, s=side: (0.06 * u, s * (0.09 * df.bump(u, 0.8, 0.05) + 0.004)),
-               rays(6), side=side, n=ef.ray_cols(6), rows=2)
+    # hypocercal tail (heterostracans): low upper fringe, deep lower lobe
+    df.web(mb, TRUNK, 0.70, 1.00, lambda u: (0.04 * u, 0.045 * df.bump(u, 0.8, 0.05) + 0.004),
+           rays(6), side=1, n=ef.ray_cols(6), rows=2)
+    df.web(mb, TRUNK, 0.62, 1.00, lambda u: (0.10 * u, -(0.12 * df.bump(u, 0.7, 0.10) + 0.004)),
+           rays(7), side=-1, n=ef.ray_cols(7), rows=3)
     return df.finish(mb, NAME, roughness=0.5)
 
 

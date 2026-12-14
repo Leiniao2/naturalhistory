@@ -33,12 +33,12 @@ import nh_brachiopod as br  # noqa: E402
 
 NAME = "LingulellaChengjiangensis"
 SPEC = br.LingulidSpec(
-    length=0.30, width=0.22, thick=0.022, widest=0.58, post_exp=1.1, ant_exp=2.1, fullness=1.7,
+    length=0.30, width=0.28, thick=0.024, widest=0.64, post_exp=1.15, ant_exp=2.4, fullness=1.8,
     growth_lines=7, n_len=26, n_around=24,
     shell=(0.24, 0.15, 0.09), shell_light=(0.46, 0.32, 0.19), margin=(0.62, 0.50, 0.32),
     commissure=(0.08, 0.05, 0.03),
     setae="fringe", setae_count=40, setae_len=0.24, setae_r=0.0035, setae_col=(0.62, 0.52, 0.34),
-    pedicle_r=0.019, pedicle_col=(0.66, 0.54, 0.40), pedicle_col2=(0.48, 0.36, 0.26), pedicle_bands=26,
+    pedicle_r=0.032, pedicle_col=(0.66, 0.54, 0.40), pedicle_col2=(0.48, 0.36, 0.26), pedicle_bands=26,
 )
 
 # (anchor x, y), beak height, lean direction (azimuth deg), lean (deg), facing azimuth (deg), size

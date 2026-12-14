@@ -42,13 +42,14 @@ import nh_cambroctoconus as cc  # noqa: E402
 SEED = 4
 RINGS = 7            # outer-wall rings per cup
 # individuals: (x, y, height, rim radius, lean azimuth deg (away from the group), lean deg, curl)
+# broad cones: rim diameter ~0.9-1.0x height, apical angle ~55 deg (holotype FG 596/XII/034a,
+# 7 mm tall; Peel et al. 2017 fig. 1.2, 1.6)
 CUPS = [
-    (0.00, 0.00, 1.00, 0.25, 150, 14, 0.10),
-    (0.30, -0.12, 0.78, 0.20, 338, 22, 0.12),
-    (-0.22, -0.24, 0.66, 0.18, 227, 26, 0.10),
-    (0.12, 0.30, 0.52, 0.15, 68, 18, 0.08),
+    (0.00, 0.00, 1.00, 0.46, 150, 8, 0.05),
+    (0.62, -0.22, 0.78, 0.36, 338, 14, 0.06),
+    (-0.46, -0.46, 0.66, 0.31, 227, 16, 0.05),
+    (0.22, 0.62, 0.52, 0.25, 68, 12, 0.04),
 ]
-
 PAL = dict(
     WALL=(0.78, 0.75, 0.67),       # grey-cream, a shade darker and warmer than C. orientalis
     WALL_DARK=(0.55, 0.52, 0.45),
@@ -70,7 +71,7 @@ def build():
         # horn curve: the lower part leans further, the rim swings back upright
         mid = base + Vector((0, 0, h * 0.5)) + d * h * (math.sin(math.radians(lean)) * 0.5 + curl)
         pts = cc.bezier(base, mid, top, RINGS)
-        radii = [0.03 + (r_rim - 0.03) * (k / (RINGS - 1)) ** 0.85 for k in range(RINGS)]
+        radii = [0.035 + (r_rim - 0.035) * (k / (RINGS - 1)) ** 0.95 for k in range(RINGS)]
         bm, _top, _rt = cc.cup(pts, radii, PAL, concave=0.03, rib=0.02, wall=0.13, depth=0.66,
                                septa="spines", septum_len=0.30, rot=rng.uniform(0, 0.8), seed=i * 2.3)
         mb.add(bm)

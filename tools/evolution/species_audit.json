@@ -3760,7 +3760,7 @@
    ]
   }
  },
- "coelurosauravus_jaekeli": {
+ "weigeltisaurus_jaekeli": {
   "addInnate": {
    "functions": [
     "gliding"
@@ -7593,7 +7593,7 @@
    ]
   }
  },
- "groenlandaspis_antarcticus": {
+ "groenlandaspis_antarctica": {
   "deny": {
    "functions": [
     "gliding"
@@ -11835,7 +11835,7 @@
    ]
   }
  },
- "nephila_jurassica": {
+ "mongolarachne_jurassica": {
   "addInnate": {
    "functions": [
     "book_lungs",
@@ -13793,7 +13793,7 @@
    ]
   }
  },
- "platystrophia_ponderosa": {
+ "vinlandostrophia_ponderosa": {
   "deny": {
    "behaviors": [
     "aggression",

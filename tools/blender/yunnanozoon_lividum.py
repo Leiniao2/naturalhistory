@@ -19,36 +19,75 @@ import nh_model as nh  # noqa: E402
 import nh_edicam as ec  # noqa: E402
 from mathutils import Vector, Matrix  # noqa: E402
 
-BODY = (0.56, 0.66, 0.62)
-BAND = (0.34, 0.44, 0.42)
-BELLY = (0.82, 0.86, 0.78)
-GILL = (0.52, 0.22, 0.24)
-FIN = (0.66, 0.74, 0.70)
+BODY = (0.66, 0.62, 0.52)
+BAND = (0.44, 0.40, 0.32)
+BELLY = (0.86, 0.82, 0.70)
+PHARYNX = (0.76, 0.72, 0.62)
+ARCH = (0.30, 0.24, 0.26)
+GUT = (0.46, 0.36, 0.28)
+
+
+def top(t):
+    """Dorsal outline (head t=0 -> tail t=1): low pharyngeal region, then the tall arched
+    segmented dorsal unit peaking at ~60% length, falling to a pointed posterior projection
+    (Tian et al. 2022 Science; Mussini et al. 2024; fossils RCCBYU 10310, YKLP 13005)."""
+    if t < 0.62:
+        return 0.045 + 0.095 * nh.smoothstep(0.2, 0.62, t) ** 1.2
+    u = (t - 0.62) / 0.38
+    return -0.06 + 0.20 * math.cos(math.pi / 2 * u) ** 0.85
+
+
+def bottom(t):
+    return -0.08 + 0.02 * nh.smoothstep(0.55, 1.0, t)
 
 
 def build():
     mb = nh.MeshBuilder()
-    L = 0.8
-    b = nh.uv_ellipsoid((0, 0, 0), (0.07, L, 0.2), segments=20, rings=16)
-    for v in b.verts:
-        y = v.co.y / L
-        v.co.z *= 1 - 0.35 * max(0.0, y)
-    def col(co, n):
-        w = (co.y * 22 + abs(co.z) * 10) % 1.0
-        c = nh.lerp(BODY, BAND, nh.smoothstep(0.75, 0.95, w))
-        return nh.lerp(BELLY, c, nh.smoothstep(-0.12, 0.0, co.z))
-    mb.add(b, col)
-    for i in range(14):
-        y = -0.5 + i * 0.075
-        h = 0.045 * (1 - abs(y) / 0.9)
-        z = 0.2 * math.sqrt(max(0.0, 1 - (y / L) ** 2)) * (1 - 0.35 * max(0.0, y / L))
-        mb.add(nh.uv_ellipsoid((0, y, z + h * 0.4), (0.015, 0.03, h), segments=8, rings=4), FIN)
-    for i in range(6):
-        y = -0.5 + i * 0.06
+    L = 1.0
+    n = 120
+    pts, radii = [], []
+    for i in range(n + 1):
+        t = i / n
+        tp, bt = top(t), bottom(t)
+        hh = 0.5 * (tp - bt) * (0.45 + 0.55 * nh.smoothstep(0.0, 0.06, t) ** 0.5)
+        pts.append((0.0, -0.5 + t * L, 0.5 * (tp + bt)))
+        radii.append(hh)
+    radii[0] = 0.02
+    radii[-1] = 0.0
+
+    def col(co, nrm):
+        t = co.y + 0.5
+        tp, bt = top(t), bottom(t)
+        zr = (co.z - 0.5 * (tp + bt)) / max(1e-3, 0.5 * (tp - bt))
+        c = nh.lerp(BELLY, BODY, nh.smoothstep(-0.7, 0.0, zr))
+        if t < 0.4:
+            c = nh.lerp(c, PHARYNX, 0.5 * nh.smoothstep(0.42, 0.3, t))
+            # gill (filamentous) arches seen through the pharynx wall
+            ph = (t - 0.07) / 0.045
+            if 0.0 < ph < 7.0 and zr < 0.75:
+                c = nh.lerp(c, ARCH, 0.75 * nh.smoothstep(0.25, 0.0, abs(ph - round(ph) - 0.0)))
+        if t > 0.22 and zr > -0.45:
+            # dorsal repetitive units (segments), ~25 vertical bands
+            ph = (t - 0.22) / 0.031
+            c = nh.lerp(c, BAND, 0.6 * nh.smoothstep(0.2, 0.0, abs(ph - round(ph))))
+        c = nh.lerp(c, GUT, 0.4 * math.exp(-((zr + 0.55) / 0.12) ** 2) * nh.smoothstep(0.3, 0.4, t) * nh.smoothstep(0.98, 0.85, t))
+        return c
+
+    mb.add(nh.tube(pts, radii, sides=18, scale_xy=(0.36, 1.0)), col)
+    # seven paired gill arches, slightly raised on the flanks of the pharynx
+    for k in range(7):
+        t = 0.07 + k * 0.045
+        y = -0.5 + t
+        tp, bt = top(t), bottom(t)
+        zc, hh = 0.5 * (tp + bt), 0.5 * (tp - bt)
         for s in (-1, 1):
-            mb.add(nh.uv_ellipsoid((s * 0.05, y, -0.06), (0.025, 0.012, 0.05), segments=8, rings=4), GILL)
-    for s in (-1, 1):
-        mb.add(nh.ellipsoid((s * 0.045, -0.66, 0.05), (0.014, 0.014, 0.014), subdivisions=2), (0.05, 0.05, 0.05))
+            arc = []
+            for j in range(6):
+                a = -0.75 + 1.4 * j / 5
+                z = zc + hh * a
+                x = s * (0.36 * hh * math.sqrt(max(0.0, 1 - a * a)) + 0.002)
+                arc.append((x, y + 0.012 * a, z))
+            mb.add(nh.tube(arc, [0.004] * 5 + [0.0], sides=5), ARCH)
     return ec.centre(mb.to_object("Yunnanozoon", roughness=0.4))
 
 

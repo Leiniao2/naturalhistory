@@ -22,12 +22,12 @@ import nh_pal_quad as q  # noqa: E402
 
 SPEC = q.Spec(
     name="Purgatorius",
-    length=0.4, shoulder=0.3, hip=0.36, width=0.085, depth=0.095, arch=0.03,
+    length=0.42, shoulder=0.245, hip=0.285, width=0.085, depth=0.095, arch=0.03,
     fore_r=0.028, hind_r=0.044, shin=0.6, foot="paw", foot_r=0.03, toes=5, hock=0.3, stride=0.06,
     neck_len=0.08, neck_angle=32, neck_r=0.06,
-    head_len=0.17, head_w=0.42, head_h=0.42, snout=0.58, snout_r=(0.25, 0.12), snout_tilt=12, jaw=0.8, jaw_r=0.14,
+    head_len=0.19, head_w=0.40, head_h=0.40, snout=0.85, snout_r=(0.24, 0.08), snout_tilt=10, jaw=0.8, jaw_r=0.14,
     ear=0.18, ear_shape="round", eye=0.1, eye_pos=(0.36, -0.22, 0.13), nose_col=(0.22, 0.14, 0.12),
-    tail_len=0.8, tail_r=0.045, tail_bush=0.9, tail_angle=45, tail_curl=-55,
+    tail_len=0.6, tail_r=0.038, tail_bush=0.6, tail_tuft=0.045, tail_angle=38, tail_curl=-40,
     coat=(0.56, 0.36, 0.22), back=(0.40, 0.25, 0.15), pale=(0.88, 0.80, 0.66), pale_amt=0.9,
     voxel=0.008, max_tris=10000, ground=(0.30, 0.38, 0.22),
 )

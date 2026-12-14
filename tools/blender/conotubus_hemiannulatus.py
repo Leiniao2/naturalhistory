@@ -22,13 +22,13 @@ cl.SHADOW = (0.46, 0.32, 0.20)
 cl.INSIDE = (0.20, 0.12, 0.08)
 
 STYLE = cl.TubeStyle(
-    radius=0.035, growth=1.04, collars=(7, 10), height=0.95, flare=0.5, sink=0.3,
-    ecc=0.08, curve=0.12, sides=10, mid_ring=True, bud_chance=0.0, bore_chance=0.0,
+    radius=0.022, growth=1.032, collars=(18, 26), height=0.8, flare=0.22, sink=0.3,
+    ecc=0.05, curve=0.025, sides=10, mid_ring=True, bud_chance=0.0, bore_chance=0.0,
 )
 
 
 def build():
-    return cl.cluster(STYLE, 17, count=9, radius=0.3, tilt=(10, 55), lying=1, fragments=1, mat=False,
+    return cl.cluster(STYLE, 17, count=5, radius=0.3, tilt=(10, 50), lying=2, fragments=1, mat=False,
                       name="Conotubus")
 
 

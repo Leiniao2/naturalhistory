@@ -34,19 +34,20 @@ def half_width(t):
     if t < T_WIDE:
         # bluntly pointed, ogival front: the arrow's tip
         q = (T_WIDE - t) / T_WIDE
-        return W * (1.0 - q ** 1.6) ** 0.75 + 0.008
+        return W * (1.0 - q ** 2.6) ** 0.5 + 0.008
     # long, gently converging flanks to a narrow rounded rear
     q = (t - T_WIDE) / (1.0 - T_WIDE)
-    return W * (1.0 - q ** 2.4) ** 0.5 * (1.0 - 0.5 * q * q) + 0.008
+    # U-shaped: near parallel sides, narrowly rounded rear (Ivantsov et al. diagram)
+    return W * (1.0 - q ** 5.0) ** 0.5 * (1.0 - 0.18 * q * q) + 0.008
 
 
 SHAPE = pv.Shape(
     name="ParvancorinaSagitta",
     y_front=-0.70, y_back=0.70,
     half_width=half_width,
-    anchor=pv.arc_anchor(apex_y=-0.47, half_span=0.17, sweep=0.30, hook=105.0),
-    ridge_end=0.60,
-    dome=0.07, ridge_h=0.022, ridge_w=0.034,
+    anchor=pv.arc_anchor(apex_y=-0.53, half_span=0.24, sweep=0.26, hook=120.0),   # arms reach ~40% of length (diagram)
+    ridge_end=0.52,
+    dome=0.07, ridge_h=0.042, ridge_w=0.034,
     stripes=16, stripe_slant=0.60,
     rows=76, cols=24,
     palette={

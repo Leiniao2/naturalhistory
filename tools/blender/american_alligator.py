@@ -29,25 +29,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 
 NAME = "AmericanAlligator"
-VOXEL = 0.0205
+VOXEL = 0.0215
 
 # Body profile along Y (snout at -Y): centre height, half-width, half-height.
-KEY_Y = [-1.51, -1.40, -1.28, -1.18, -1.08, -0.95, -0.75, -0.45, -0.15, 0.10, 0.30, 0.60, 0.95, 1.30, 1.62]
-KEY_W = [0.085, 0.104, 0.148, 0.178, 0.165, 0.200, 0.268, 0.300, 0.285, 0.240, 0.170, 0.098, 0.054, 0.030, 0.017]
-KEY_H = [0.042, 0.052, 0.074, 0.094, 0.100, 0.114, 0.140, 0.150, 0.146, 0.136, 0.124, 0.112, 0.092, 0.062, 0.024]
+KEY_Y = [-1.48, -1.40, -1.28, -1.18, -1.08, -0.95, -0.75, -0.45, -0.15, 0.10, 0.30, 0.60, 0.95, 1.30, 1.62]
+KEY_W = [0.104, 0.116, 0.150, 0.180, 0.182, 0.196, 0.255, 0.285, 0.272, 0.240, 0.170, 0.098, 0.054, 0.030, 0.017]
+KEY_H = [0.046, 0.054, 0.074, 0.094, 0.100, 0.114, 0.140, 0.150, 0.146, 0.136, 0.124, 0.112, 0.092, 0.062, 0.024]
 KEY_Z = [0.125, 0.130, 0.140, 0.150, 0.145, 0.140, 0.135, 0.135, 0.135, 0.130, 0.120, 0.100, 0.078, 0.058, 0.040]
-SNOUT_TIP = -1.51
+SNOUT_TIP = -1.48
 
 # Palette
-BACK = (0.235, 0.245, 0.170)
-BACK_LIGHT = (0.420, 0.420, 0.300)
-GROOVE = (0.075, 0.080, 0.058)
-FLANK = (0.360, 0.355, 0.245)
-LOW_FLANK = (0.560, 0.530, 0.380)
+BACK = (0.105, 0.108, 0.088)
+BACK_LIGHT = (0.215, 0.212, 0.170)
+GROOVE = (0.040, 0.042, 0.034)
+FLANK = (0.175, 0.172, 0.135)
+LOW_FLANK = (0.420, 0.395, 0.300)
 BELLY = (0.790, 0.745, 0.585)
 BELLY_LINE = (0.560, 0.520, 0.390)
 JAW = (0.640, 0.600, 0.450)
-BAND = (0.370, 0.350, 0.240)
+BAND = (0.230, 0.220, 0.165)
 TOOTH = (0.880, 0.840, 0.700)
 CLAW = (0.110, 0.095, 0.075)
 
@@ -206,7 +206,7 @@ def head_mounds(body):
         # raised eye mound with a bony brow behind it
         body.add(nh.ellipsoid((cx(y) + s * 0.088, y, top - 0.004), (0.042, 0.052, 0.034), subdivisions=3), BACK)
         body.add(nh.ellipsoid((cx(y) + s * 0.092, y + 0.035, top - 0.002), (0.034, 0.030, 0.026), subdivisions=2), BACK)
-    y = -1.548
+    y = -1.518
     body.add(nh.ellipsoid((cx(y), y, CZ(SNOUT_TIP) + 0.036), (0.046, 0.034, 0.022), subdivisions=3), BACK)
 
 
@@ -430,7 +430,7 @@ def teeth(mb, surf):
         d = Vector((math.sin(b), -math.cos(b), 0.0))
         spots.append((c + d * 0.4, -d, SNOUT_TIP - 0.05))
     # along both sides
-    y = -1.48
+    y = -1.45
     while y < -1.17:
         for s in (-1, 1):
             spots.append((Vector((cx(y) + s * 0.5, y, 0.0)), Vector((-s, 0.0, 0.0)), y))
@@ -441,7 +441,7 @@ def teeth(mb, surf):
         loc, normal = surf.hit(o, direction)
         if loc is None:
             continue
-        big = math.exp(-((yy + 1.43) / 0.03) ** 2) + 0.8 * math.exp(-((yy + 1.30) / 0.03) ** 2)
+        big = math.exp(-((yy + 1.40) / 0.03) ** 2) + 0.8 * math.exp(-((yy + 1.30) / 0.03) ** 2)
         length = 0.013 + 0.011 * big + 0.004 * noise.noise(loc * 50.0)
         out = Vector((normal.x, normal.y, 0.0))
         out = out.normalized() if out.length > 1e-4 else Vector((0, 0, 0))
@@ -470,7 +470,7 @@ def eyes(mb, surf):
 
 
 def nostrils(mb, surf):
-    y = -1.553
+    y = -1.523
     for s in (-1, 1):
         loc, _n = surf.hit((cx(y) + s * 0.016, y, 0.5), (0, 0, -1))
         if loc is None:
@@ -524,15 +524,8 @@ def render_extra(obj, path):
 
 
 def main():
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    obj = build()
-    nh.export_fbx(obj, NAME)
-    if "--render" in argv:
-        path = argv[argv.index("--render") + 1]
-        nh.render_preview(obj, path, ground=(0.40, 0.38, 0.28),
-                          views=((35, 25), (-90, 8), (25, 62)))
-        render_extra(obj, path)
+    # nh.run: export (honours --out / --quality / --bake / --detail) and --render with --views
+    nh.run(build, NAME, ground=(0.40, 0.38, 0.28), views=((35, 25), (-90, 8), (25, 62)))
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ import nh_pal_quad as q  # noqa: E402
 
 SPEC = q.Spec(
     name="Protungulatum",
-    length=0.55, shoulder=0.28, hip=0.31, width=0.11, depth=0.11, arch=0.03, belly=1.08,
+    length=0.55, shoulder=0.33, hip=0.36, width=0.105, depth=0.11, arch=0.04, belly=1.0,
     fore_r=0.035, hind_r=0.05, shin=0.62, foot="paw", foot_r=0.032, toes=5, hock=0.25, stride=0.06,
     neck_len=0.08, neck_angle=22, neck_r=0.075,
     head_len=0.21, head_w=0.4, head_h=0.38, snout=0.72, snout_r=(0.26, 0.12), snout_tilt=16, jaw=0.85, jaw_r=0.15,

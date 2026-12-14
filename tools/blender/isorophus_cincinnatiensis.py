@@ -26,10 +26,10 @@ import nh_model as nh  # noqa: E402
 import nh_b2_ordovician_kit as kit  # noqa: E402
 
 NAME = "IsorophusCincinnatiensis"
-PLATE = (0.78, 0.60, 0.40)
+PLATE = (0.66, 0.54, 0.40)
 PLATE_DARK = (0.56, 0.40, 0.25)
-AMB = (0.70, 0.30, 0.20)
-AMB_LIGHT = (0.88, 0.52, 0.36)
+AMB = (0.74, 0.60, 0.44)
+AMB_LIGHT = (0.92, 0.84, 0.68)
 RIM = (0.90, 0.78, 0.58)
 
 RD = 0.40      # disc radius
@@ -42,7 +42,8 @@ def amb_dist(x, y):
     th = math.atan2(y, x)
     best = 9.0
     for k in range(5):
-        c = k / 5 * math.tau + math.pi / 2 + CURVE * (r / RD)
+        sg = -1.0 if k == 4 else 1.0   # isorophids: ambulacra I-IV curve one way, V the other
+        c = k / 5 * math.tau + math.pi / 2 + sg * CURVE * (r / RD)
         d = math.atan2(math.sin(th - c), math.cos(th - c)) * r
         best = min(best, abs(d))
     return best, r
@@ -51,8 +52,11 @@ def amb_dist(x, y):
 def h(x, y):
     d, r = amb_dist(x, y)
     t = r / RD
-    z = Z0 + 0.10 * max(0.0, 1.0 - t ** 2) ** 0.8
-    z += 0.025 * math.exp(-(d / 0.03) ** 2) * (1.0 - nh.smoothstep(0.75, 0.82, t)) * nh.smoothstep(0.0, 0.08, t)
+    z = Z0 + 0.13 * max(0.0, 1.0 - t ** 2) ** 0.7
+    if t < 0.84:   # shallow sutures between the interambulacral plates
+        e, _k = kit.voronoi_plates(Vector((x, y, 0.0)), 28.0, 1.0)
+        z -= 0.005 * e
+    z += 0.03 * math.exp(-(d / 0.045) ** 2) * (1.0 - nh.smoothstep(0.75, 0.82, t)) * nh.smoothstep(0.0, 0.08, t)
     z += 0.03 * math.exp(-((t - 0.92) / 0.06) ** 2)
     return z
 
@@ -68,11 +72,11 @@ def col(co, n):
     if t > 0.84:
         e2, k2 = kit.voronoi_plates(co, 40.0, 4.0)
         c = nh.lerp(RIM, PLATE_DARK, 0.7 * e2)
-    w = 0.03
+    w = 0.045
     if d < w and t < 0.82:
         th = math.atan2(y, x)
         chevron = 0.5 + 0.5 * math.sin(r * 120 + (d / w) * 2.0)
-        c = nh.lerp(AMB, AMB_LIGHT, 0.6 * nh.smoothstep(0.6, 1.0, chevron))
+        c = nh.lerp(AMB, AMB_LIGHT, 0.7 * nh.smoothstep(0.5, 0.9, chevron))
         c = nh.lerp(c, PLATE_DARK, 0.7 * (1 - nh.smoothstep(0.0, 0.006, d)))
     if r < 0.04:
         c = PLATE_DARK

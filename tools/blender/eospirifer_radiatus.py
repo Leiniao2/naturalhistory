@@ -31,19 +31,19 @@ import nh_brachiopod as br  # noqa: E402
 NAME = "EospiriferRadiatus"
 MUD = ((0.40, 0.39, 0.35), (0.54, 0.52, 0.46))   # pale grey reef mud
 SPEC = br.SpiriferSpec(
-    width=0.82, length=0.52, body_w=0.86, ear_from=1.25, ear_exp=1.6,
-    dorsal_h=0.11, ventral_h=0.18, fold_w=0.24, fold_h=0.05, uplift=0.08,
-    ribs=22, rib_amp=0.006, growth_lines=9, thick=0.012, n_theta=64, n_r=9,
-    beak=0.07, interarea=0.05,
+    width=0.76, length=0.50, body_w=1.0, ear_from=1.40, ear_exp=1.6, outline_exp=2.6,
+    dorsal_h=0.15, ventral_h=0.21, fold_w=0.30, fold_h=0.07, uplift=0.10,
+    ribs=30, rib_amp=0.0025, growth_lines=9, thick=0.012, n_theta=56, n_r=10,
+    beak=0.08, interarea=0.05,
     shell=(0.78, 0.70, 0.56), shell_dark=(0.54, 0.47, 0.37), inside=(0.24, 0.20, 0.16),
     spiralia_col=(0.92, 0.88, 0.78),
 )
 
 # (x, y, yaw deg, tilt deg about the hinge, gape deg, spiralia, scale, palette shift)
 SHELLS = (
-    (0.00, -0.12, 0, 4, 9, True, 1.0, 0.0),
-    (-0.42, 0.36, 155, 6, 4, False, 0.88, 0.4),
-    (0.55, 0.30, -35, -3, 3, False, 0.80, 0.8),
+    (0.00, -0.12, 0, 4, 1.5, False, 1.0, 0.0),
+    (-0.40, 0.36, 155, 6, 0, False, 0.88, 0.4),
+    (0.42, 0.30, -35, -3, 0, False, 0.80, 0.8),
 )
 GREY = ((0.66, 0.64, 0.58), (0.45, 0.44, 0.40))   # greyer shells mixed in
 

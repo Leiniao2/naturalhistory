@@ -41,3 +41,6 @@ Suspension feeder on Wenlock reef flanks; the netted fans strained food from the
 
 ## 11. Data problems
 None found (ages, Fixed style, filter feeder OK).
+
+## Classification note (2026-12-13)
+- Group "Echinoderm" -> "Crinoid". Prey lists of contemporaneous predators that took it under the old group were given the new token (prey_tool apply).

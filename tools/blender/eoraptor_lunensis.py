@@ -3,7 +3,7 @@ Procedural Eoraptor lunensis (Late Triassic early dinosaur, ~1 m) for map coloni
 
 One of the earliest known dinosaurs, a lightly built biped from the Ischigualasto
 Formation of Argentina, caught mid-stride. The body is short and balanced over the hips,
-the long, slender tail held straight out behind and swinging a little to one side; a slim
+the long, slender tail (~0.6 of the length) held straight out behind and swinging a little to one side; a slim
 S-curved neck carries a small, low, pointed skull with a large eye, a shallow
 antorbital depression on the side of the snout and a slightly open mouth. The front of
 the upper jaw has leaf-shaped teeth, the rest of the jaws small recurved blades.
@@ -145,50 +145,54 @@ def cone(base, tip, r, sides=5):
 
 def tail_x(y):
     """The tail swings a little to one side, mid-stride."""
-    s = max(0.0, (y - 0.25) / 0.65)
+    s = max(0.0, (y - 0.25) / 1.0)
     return 0.07 * s * s
 
 
-# head base -> S-curved neck -> short chest -> hips -> long tail held straight out
+# head base -> S-curved neck -> short chest -> hips -> long tail held straight out.
+# Proportions from the Commons skeletal (Eoraptor_skeletal.png) and the ROM mount: snout to hip
+# ~0.37 L, tail ~0.62 L, hip joint ~0.25-0.27 L above the ground, head carried a little above the back.
 TORSO = [
-    ((0.0, -0.405, 0.612), 0.030, 0.034),
-    ((0.0, -0.37, 0.598), 0.031, 0.036),
-    ((0.0, -0.32, 0.565), 0.034, 0.040),
-    ((0.0, -0.265, 0.528), 0.042, 0.050),
-    ((0.0, -0.20, 0.500), 0.060, 0.072),
-    ((0.0, -0.11, 0.488), 0.074, 0.088),
-    ((0.0, -0.01, 0.490), 0.072, 0.082),
-    ((0.0, 0.08, 0.497), 0.064, 0.068),
+    ((0.0, -0.405, 0.562), 0.030, 0.034),
+    ((0.0, -0.37, 0.553), 0.031, 0.036),
+    ((0.0, -0.32, 0.530), 0.034, 0.040),
+    ((0.0, -0.265, 0.508), 0.042, 0.050),
+    ((0.0, -0.20, 0.486), 0.062, 0.082),
+    ((0.0, -0.11, 0.478), 0.076, 0.104),
+    ((0.0, -0.01, 0.481), 0.074, 0.098),
+    ((0.0, 0.08, 0.492), 0.065, 0.076),
     ((0.0, 0.17, 0.495), 0.052, 0.054),
-    ((tail_x(0.28), 0.28, 0.487), 0.038, 0.041),
-    ((tail_x(0.41), 0.41, 0.474), 0.028, 0.030),
-    ((tail_x(0.54), 0.54, 0.459), 0.020, 0.021),
-    ((tail_x(0.67), 0.67, 0.444), 0.013, 0.013),
-    ((tail_x(0.79), 0.79, 0.430), 0.007, 0.007),
-    ((tail_x(0.88), 0.88, 0.420), 0.0, 0.0),
+    ((tail_x(0.30), 0.30, 0.486), 0.040, 0.043),
+    ((tail_x(0.45), 0.45, 0.474), 0.030, 0.032),
+    ((tail_x(0.60), 0.60, 0.460), 0.022, 0.023),
+    ((tail_x(0.75), 0.75, 0.445), 0.016, 0.016),
+    ((tail_x(0.90), 0.90, 0.430), 0.011, 0.011),
+    ((tail_x(1.05), 1.05, 0.416), 0.007, 0.007),
+    ((tail_x(1.17), 1.17, 0.405), 0.004, 0.004),
+    ((tail_x(1.25), 1.25, 0.398), 0.0, 0.0),
 ]
 
 # Small, low skull with a pointed snout (y, top z, upper lip z, half width)
 SKULL_ROWS = [
-    (-0.395, 0.656, 0.582, 0.036),
-    (-0.42, 0.672, 0.576, 0.042),
-    (-0.445, 0.668, 0.572, 0.039),
-    (-0.47, 0.652, 0.571, 0.032),
-    (-0.495, 0.635, 0.571, 0.026),
-    (-0.52, 0.618, 0.573, 0.020),
-    (-0.54, 0.604, 0.576, 0.0155),
-    (-0.555, 0.593, 0.579, 0.010),
-    (-0.563, 0.586, 0.581, 0.004),
+    (-0.395, 0.606, 0.532, 0.036),
+    (-0.42, 0.622, 0.526, 0.042),
+    (-0.445, 0.618, 0.522, 0.039),
+    (-0.47, 0.602, 0.521, 0.032),
+    (-0.495, 0.585, 0.521, 0.026),
+    (-0.52, 0.568, 0.523, 0.020),
+    (-0.54, 0.554, 0.526, 0.0155),
+    (-0.555, 0.543, 0.529, 0.010),
+    (-0.563, 0.536, 0.531, 0.004),
 ]
 JAW_ROWS = [  # lower jaw (y, lip z, bottom z, half width)
-    (-0.40, 0.582, 0.546, 0.033),
-    (-0.44, 0.575, 0.550, 0.031),
-    (-0.48, 0.573, 0.555, 0.024),
-    (-0.515, 0.574, 0.560, 0.018),
-    (-0.542, 0.577, 0.566, 0.011),
-    (-0.556, 0.579, 0.572, 0.004),
+    (-0.40, 0.532, 0.496, 0.033),
+    (-0.44, 0.525, 0.500, 0.031),
+    (-0.48, 0.523, 0.505, 0.024),
+    (-0.515, 0.524, 0.510, 0.018),
+    (-0.542, 0.527, 0.516, 0.011),
+    (-0.556, 0.529, 0.522, 0.004),
 ]
-HINGE = Vector((0.0, -0.405, 0.582))
+HINGE = Vector((0.0, -0.405, 0.532))
 JAW_ROT = Matrix.Translation(HINGE) @ Matrix.Rotation(math.radians(9), 4, "X") @ Matrix.Translation(-HINGE)
 EYE_Y = -0.432
 
@@ -382,9 +386,9 @@ def build():
     b = nh.MeshBuilder()
     b.add(loft(densify(TORSO, 4), sides=22, power=2.1), FLANK)
     b.add(loft(densify(profile(SKULL_ROWS), 3), sides=18, power=2.3), FLANK)
-    b.add(oriented((0, -0.40, 0.578), (0.030, 0.030, 0.028)), FLANK)                  # throat
+    b.add(oriented((0, -0.40, 0.528), (0.030, 0.030, 0.028)), FLANK)                  # throat
     for sx in (1, -1):
-        b.add(oriented((sx * 0.024, -0.405, 0.632), (0.016, 0.022, 0.02)), FLANK)      # jaw muscles
+        b.add(oriented((sx * 0.024, -0.405, 0.582), (0.016, 0.022, 0.02)), FLANK)      # jaw muscles
         b.add(oriented((sx * 0.026, EYE_Y, row_at(SKULL_ROWS, EYE_Y)[0] - 0.016), (0.012, 0.018, 0.010)), FLANK)  # brow
         b.add(oriented((sx * 0.048, 0.22, 0.485), (0.026, 0.10, 0.034)), FLANK)        # tail-base muscle
     leg(b, 1, hip=(0.062, 0.07, HIP_Z - 0.01), knee=(0.072, -0.05, 0.31), ankle=(0.068, 0.06, 0.115),
@@ -406,7 +410,7 @@ def build():
     teeth(mb, surf, jaw_surf)
     mb.add(fused, body_paint)
     mb.add(jfused, lambda co, n: nh.lerp(body_paint(co, n), BELLY, 0.5 * nh.smoothstep(0.1, -0.7, n.z)))
-    mb.add(oriented((0, -0.48, 0.574), (0.018, 0.075, 0.004), pitch=-5, segments=12, rings=6), MOUTH)
+    mb.add(oriented((0, -0.48, 0.524), (0.018, 0.075, 0.004), pitch=-5, segments=12, rings=6), MOUTH)
     head_details(mb)
     digits(mb)
     obj = mb.to_object(NAME, roughness=0.65)
@@ -419,7 +423,7 @@ def build():
 def render_head(path):
     scene = bpy.context.scene
     cam = scene.camera
-    head = Vector((0.0, -0.46, 0.60))
+    head = Vector((0.0, -0.46, 0.55))
     out = Path(path)
     for i, off in enumerate((Vector((0.20, -0.20, 0.06)), Vector((-0.17, -0.12, -0.02)))):
         cam.location = head + off

@@ -4,9 +4,10 @@ tall) for map colonies (Fixed style).
 
 The colony stands upright on a small holdfast on the sea floor: a thick, pale corkscrew
 axis (a central column wound by a heavy screw thread, the part that fossilises as the famous
-"Archimedes screw") from whose thread a thin, lacy frond spirals outwards and slightly
-upwards like a spiral staircase, widest low down and narrowing toward the top. The frond is
-painted as a fenestrate net: pale tan-pink strands round darker window holes. Faces -Y,
+"Archimedes screw") from whose thread a thin, lacy frond spirals out as a stack of steep, upward-opening funnels
+with frilled rims (NPS life restoration), the colony a slightly tapering column. The frond is
+painted with radiating pale branches and darker window rows (the fine fenestrate mesh is left to
+the baked normal map). Faces -Y,
 pivot on the ground. Only the colony is modelled (no sea-floor patch).
 
 Usage:
@@ -92,30 +93,37 @@ def build():
     mb.add(sheet(thread, nu, 2, 0.05, AXIS),
            lambda co, n: nh.lerp(AXIS_DARK, AXIS, 0.5 + 0.5 * max(0.0, n.z)))
 
-    # lacy frond spiralling out from the thread, tilted up like a funnel
+    # lacy frond spiralling out from the thread as a stack of steep, upward-opening funnels
+    # (NPS life restoration; fronds ~55 deg off horizontal, each whorl overlapping the one above),
+    # the colony a slightly tapering column, rims frilled
     def frond_r(a):
         t = a / amax
-        return 0.42 * (1 - 0.62 * t) + 0.05
+        return 0.30 * (1 - 0.28 * t) + 0.06
 
     def frond(u, v):
         a = u * amax
-        r = R_THREAD * 0.9 + (frond_r(a) - R_THREAD * 0.9) * v
-        rise = 0.10 * v * v
-        tilt = Vector((-math.cos(a) * 0.25, -math.sin(a) * 0.25, 1.0)).normalized()
+        frill = math.sin(a * 11.0) * v ** 3
+        r = R_THREAD * 0.9 + (frond_r(a) - R_THREAD * 0.9) * v + 0.014 * frill
+        rise = 0.24 * (frond_r(a) / 0.36) * (v ** 1.15) + 0.016 * frill
+        tilt = Vector((-math.cos(a) * 0.8, -math.sin(a) * 0.8, 0.6)).normalized()
         return helix_point(a, r, rise - 0.015), tilt
 
     def net_col(co, n):
+        """Fenestrate frond: pale strands (the branches radiate out from the axis) with darker
+        window rows between them, kept coarse enough for vertex colours; the fine mesh is in the
+        baked normal map. Inner frond near the thread a little darker (older, thicker)."""
         r = math.hypot(co.x, co.y)
         a = math.atan2(co.y, co.x)
-        cu = (a * r / 0.028) % 1.0
-        cv = (r / 0.030) % 1.0
         if r < R_THREAD * 1.05:
             return AXIS
-        hole = 0.18 < cu < 0.82 and 0.22 < cv < 0.78
-        k = 0.9 + 0.1 * noise.noise(co * 30.0)
-        c = HOLE if hole else STRAND
+        br = 0.5 + 0.5 * math.cos(a * 32.0)                      # radial branches
+        rows = 0.5 + 0.5 * math.cos(r / 0.022 * math.tau)         # dissepiment rows
+        hole = (1 - br) * (0.6 + 0.4 * rows)
+        k = 0.92 + 0.08 * noise.noise(co * 25.0)
+        c = nh.lerp(STRAND, HOLE, 0.55 * hole)
+        c = nh.lerp(AXIS_DARK, c, nh.smoothstep(R_THREAD, R_THREAD * 2.2, r))
         return (c[0] * k, c[1] * k, c[2] * k)
-    mb.add(sheet(frond, int(TURNS * 48), 10, 0.012, STRAND), net_col)
+    mb.add(sheet(frond, int(TURNS * 52), 9, 0.010, STRAND), net_col)
 
     obj = mb.to_object(NAME, roughness=0.65)
     nh.ground_to_zero(obj)

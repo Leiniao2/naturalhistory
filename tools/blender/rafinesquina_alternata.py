@@ -27,17 +27,18 @@ import nh_model as nh  # noqa: E402
 import nh_b2_ordovician_kit as kit  # noqa: E402
 
 NAME = "RafinesquinaAlternata"
-SHELL = (0.74, 0.68, 0.57)
-RIB = (0.58, 0.52, 0.42)
+SHELL = (0.66, 0.63, 0.56)
+RIB = (0.50, 0.47, 0.41)
 DARK = (0.40, 0.35, 0.28)
 
 
 def shell(mb, cx, cy, scale, rot):
-    H = 0.18   # hinge offset from the centre (towards +Y)
+    H = 0.03   # hinge offset from the centre (towards +Y)
 
     def outline(a):
-        ex, ey = 0.62, 0.50
-        r = 1.0 / math.sqrt((math.cos(a) / ex) ** 2 + (math.sin(a) / ey) ** 2)
+        ex, ey = 0.62, (0.82 if math.sin(a) < 0 else 0.62)
+        p = 2.7 if math.sin(a) < 0 else 2.0   # squarish-rounded front margin
+        r = 1.0 / ((abs(math.cos(a)) / ex) ** p + (abs(math.sin(a)) / ey) ** p) ** (1.0 / p)
         if math.sin(a) > 1e-3:
             r = min(r, H / math.sin(a))
         return r
@@ -60,14 +61,14 @@ def shell(mb, cx, cy, scale, rot):
 
     m = Matrix.Translation((cx, cy, 0.035 * scale)) @ Matrix.Rotation(rot, 4, 'Z') @ Matrix.Scale(scale, 4)
     frame = lambda u, v, w: (u, v, w)  # noqa: E731
-    top = kit.valve(outline, 0.09, side=1, peak=(0.0, 0.35), power=0.6, frame=frame)
-    bot = kit.valve(outline, 0.012, side=-1, peak=(0.0, 0.35), frame=frame)
+    top = kit.valve(outline, 0.09, side=1, peak=(0.0, -0.22), power=0.8, frame=frame)
+    bot = kit.valve(outline, 0.012, side=-1, peak=(0.0, -0.22), frame=frame)
     for bm in (top, bot):
         nh.transform(bm, m)
         mb.add(bm, col)
     # small beak at the hinge
-    b = m @ Vector((0, H + 0.01, 0.03))
-    mb.add(nh.ellipsoid(tuple(b), (0.05 * scale, 0.03 * scale, 0.025 * scale), 2), SHELL)
+    b = m @ Vector((0, H - 0.04, 0.075))
+    mb.add(nh.ellipsoid(tuple(b), (0.035 * scale, 0.025 * scale, 0.03 * scale), 3), SHELL)
 
 
 def build():

@@ -41,32 +41,32 @@ SEED = 3
 SIDES = 40            # column segments around
 GROOVES = 10          # longitudinal striae on the column (6-12 in the fossils)
 GROOVE_DEPTH = 0.07   # as a fraction of the radius
-BEND = 0.16           # sideways offset of the oral end (column leans and curves)
+BEND = 0.08           # sideways offset of the oral end (column leans and curves)
 STAIN_Z = 0.07        # top of the darker, mud-stained lower column
 # column profile (radius, height): narrow buried aboral end -> slender trunk -> gastric bulge
 # -> oral margin -> oral disc -> mouth protuberance
 PROFILE = [
-    (0.0, -0.02), (0.035, -0.015), (0.055, 0.03), (0.062, 0.12), (0.064, 0.25), (0.066, 0.38),
-    (0.072, 0.50), (0.086, 0.60), (0.104, 0.69), (0.116, 0.77), (0.118, 0.83), (0.112, 0.88),
-    (0.100, 0.905), (0.080, 0.915), (0.055, 0.918), (0.036, 0.925), (0.026, 0.945),
-    (0.016, 0.955), (0.0, 0.950),
+    (0.0, -0.02), (0.035, -0.015), (0.055, 0.03), (0.062, 0.12), (0.066, 0.25), (0.072, 0.38),
+    (0.082, 0.50), (0.096, 0.60), (0.114, 0.69), (0.132, 0.77), (0.146, 0.83), (0.148, 0.87),
+    (0.136, 0.895), (0.100, 0.910), (0.065, 0.915), (0.040, 0.922), (0.028, 0.940),
+    (0.016, 0.950), (0.0, 0.946),
 ]
 DISC_Z = 0.905        # tentacle ring height (on the oral margin)
-DISC_R = 0.098        # tentacle ring radius
+DISC_R = 0.124        # tentacle ring radius
 # eight tentacles: (length, start elevation deg, curl deg along the length, side curl deg)
 TENTACLES = [
-    (0.64, 55, -150, 10), (0.58, 70, -70, -30), (0.70, 50, -120, 0), (0.60, 68, -20, 45),
-    (0.66, 58, -135, -10), (0.55, 72, -85, 25), (0.68, 48, -110, -5), (0.62, 66, -35, -45),
+    (0.78, 58, 28, 8), (0.70, 62, -20, -12), (0.82, 55, 34, 0), (0.66, 64, -35, 15),
+    (0.80, 60, 22, -8), (0.68, 66, -40, 10), (0.84, 54, 36, -4), (0.72, 62, -10, -15),
 ]
 
-COLUMN = (0.86, 0.62, 0.50)       # pale salmon-buff column
+COLUMN = (0.86, 0.44, 0.38)       # pale salmon-buff column
 COLUMN_LOW = (0.66, 0.46, 0.36)   # darker, mud-stained lower column
 GROOVE = (0.58, 0.36, 0.28)       # longitudinal striae
 GUT = (0.74, 0.42, 0.30)          # warmer band over the gastric cavity
 DISC = (0.94, 0.74, 0.62)         # oral disc
 MOUTH = (0.52, 0.24, 0.20)        # mouth protuberance
-TENT_BASE = (0.90, 0.64, 0.52)
-TENT_TIP = (0.98, 0.90, 0.82)
+TENT_BASE = (0.88, 0.48, 0.42)
+TENT_TIP = (0.97, 0.78, 0.70)
 
 
 def bend(p):
@@ -129,25 +129,30 @@ def column():
 
 
 def tentacle(rng, a, length, elev0, curl, side_curl):
-    base = Vector((math.cos(a) * DISC_R, math.sin(a) * DISC_R, DISC_Z - 0.005))
+    base = Vector((math.cos(a) * (DISC_R - 0.012), math.sin(a) * (DISC_R - 0.012), DISC_Z - 0.035))
     out = Vector((math.cos(a), math.sin(a), 0.0))
     side = Vector((-out.y, out.x, 0.0))
-    steps = 10
+    steps = 14
     seg = length / steps
     pts, radii = [], []
     p = base.copy()
-    r0 = 0.028 * rng.uniform(0.9, 1.1)
+    ph = rng.uniform(0, math.tau)
+    r0 = 0.046 * rng.uniform(0.9, 1.1)
     for k in range(steps + 1):
         t = k / steps
         pts.append(bend(p))
-        radii.append(r0 * (1.0 - 0.75 * t ** 1.1))
-        e = math.radians(elev0 + curl * t ** 1.3)
+        radii.append(r0 * (1.0 - 0.55 * t ** 1.2))
+        e = math.radians(elev0 + curl * t ** 1.3 + 14 * math.sin(t * math.pi * 1.6 + ph))
         s = math.radians(side_curl * t)
         d = (out * math.cos(e) + Vector((0, 0, math.sin(e)))) * math.cos(s) + side * math.sin(s)
         p = p + d.normalized() * seg
-    pts.append(bend(p))
-    radii.append(0.0)
-    bm = nh.tube(pts, radii, sides=6, cap_start=False)
+    # blunt, rounded tip (fingers in the restoration and fossils, not spikes)
+    rt = radii[-1]
+    dn = (pts[-1] - pts[-2]).normalized()
+    for f, rf in ((0.45, 0.8), (0.8, 0.45), (1.0, 0.0)):
+        pts.append(pts[-1 if f == 0.45 else -1] + dn * rt * (0.45 if f == 0.45 else 0.35 if f == 0.8 else 0.2))
+        radii.append(rt * rf)
+    bm = nh.tube(pts, radii, sides=8, cap_start=False)
     total = sum((q - o).length for o, q in zip(pts, pts[1:]))
     b = pts[0]
 

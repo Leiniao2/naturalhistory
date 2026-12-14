@@ -32,24 +32,24 @@ import nh_archaeocyath as na  # noqa: E402
 
 SEED = 3
 CUPS = [
-    # parent: tall and slender, gently curved
-    na.Cup(base=(0.0, 0.02), height=1.3, radii=(0.07, 0.10, 0.13, 0.155, 0.17, 0.18, 0.185, 0.186),
-           lean=(-0.06, 0.1), wall=0.36, sides=27, septa=9, rings=28, depth=0.55),
-    # daughters budded against the parent's side
-    na.Cup(base=(0.15, -0.06), height=0.86, radii=(0.06, 0.085, 0.11, 0.13, 0.142, 0.15, 0.154, 0.155),
-           lean=(0.07, -0.03), wall=0.36, sides=24, septa=8, rings=20, depth=0.55),
-    na.Cup(base=(-0.11, -0.12), height=0.55, radii=(0.05, 0.07, 0.09, 0.105, 0.115, 0.12, 0.124, 0.125),
-           lean=(-0.06, -0.06), wall=0.36, sides=24, septa=8, rings=14, depth=0.55),
+    # parent: tall, slender cylindrical-conical, gently curved
+    na.Cup(base=(0.0, 0.02), height=1.3, radii=(0.05, 0.085, 0.12, 0.15, 0.168, 0.178, 0.184, 0.186),
+           lean=(-0.08, 0.1), wall=0.36, sides=36, septa=9, rings=40, depth=0.55),
+    # daughters budded from the parent (interparietal budding) and diverging from it (Debrenne et
+    # al. 1984 longitudinal section: a V-shaped branching pair)
+    na.Cup(base=(0.12, -0.05), height=0.86, z0=0.12, radii=(0.05, 0.08, 0.105, 0.125, 0.138, 0.146, 0.15, 0.152),
+           lean=(0.24, -0.08), wall=0.36, sides=32, septa=8, rings=28, depth=0.55),
+    na.Cup(base=(-0.09, -0.1), height=0.55, z0=0.06, radii=(0.045, 0.065, 0.085, 0.1, 0.11, 0.116, 0.12, 0.122),
+           lean=(-0.16, -0.13), wall=0.36, sides=32, septa=8, rings=20, depth=0.55),
 ]
-
 STYLE = na.Style(
     pores="random",
-    pore_keep=0.7,
-    pore_depth=0.08,
+    pore_keep=0.75,
+    pore_depth=0.06,
     rib_depth=0.045,
     body=(0.89, 0.74, 0.64),       # pale peach-cream
     body_dark=(0.70, 0.54, 0.46),
-    pore=(0.40, 0.24, 0.22),
+    pore=(0.56, 0.40, 0.36),
     rim=(0.97, 0.90, 0.84),
     chamber=(0.42, 0.28, 0.28),
     cavity=(0.16, 0.10, 0.10),

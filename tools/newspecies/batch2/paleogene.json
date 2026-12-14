@@ -44,7 +44,7 @@
         "expression": 0.6
       }
     ],
-    "description": "An early relative of elephants from the late Eocene and early Oligocene swamp forests of Egypt, about 2.5 m long and 1.3 m tall at the shoulder. It probably had a short trunk, with a pair of short tusks in the upper jaw and flat, shovel-like lower teeth for cutting and scooping up water plants. It shows how the trunk and tusks of elephants began."
+    "description": "An early relative of elephants from the late Eocene and early Oligocene swamp forests of Egypt, about 2.5 m long, 1.7 m tall at the shoulder and about 1.2 tonnes in weight. It probably had a short trunk, with a pair of short tusks in the upper jaw and flat, shovel-like lower teeth for cutting and scooping up water plants. It shows how the trunk and tusks of elephants began."
   },
   {
     "id": "eurotamandua_joresi",
@@ -969,7 +969,7 @@
     "tags": [
       "Pollinator"
     ],
-    "sizeCm": 2.5,
+    "sizeCm": 5,
     "startingPopulation": 15000,
     "playable": true,
     "model": "Models/Species/ProdryasPersephone",

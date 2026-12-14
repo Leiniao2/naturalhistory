@@ -1,0 +1,39 @@
+# Hyracodon nebraskensis
+
+## 1. Identity
+Hyracodon nebraskensis (Leidy 1850); Perissodactyla, Rhinocerotoidea, Hyracodontidae ("running rhinos"). Hornless, pony-like cursorial rhinocerotoid. Look-alike: a big-headed pony / tapir-faced horse.
+
+## 2. Age
+Late Eocene (Chadronian) to Oligocene of North America (~37-26 Ma; Wikipedia gives 32-26 Ma for the genus). Game Paleogene: OK.
+
+## 3. Size
+~1.5 m long (Wikipedia), pony-sized, shoulder ~0.7-0.8 m (mount). sizeCm 150: OK.
+
+## 4. Sexes and life stages
+Unknown. Adult.
+
+## 5. Body plan and proportions (skull photos x2, AMNH-style mount 3/4)
+- Skull large and deep: depth ~0.55-0.6 of length; wedge-shaped with a blunt, fairly short muzzle ("short, broad snout", Wikipedia); model head: deep horse-like wedge (new carnivore/wedge muzzle option, blunt tip).
+- Long neck with robust vertebrae (Wikipedia); model neck 0.36, angle 40 deg.
+- Long slender legs, three toes (middle enlarged), unguligrade; model shoulder/length ~0.58 height:length.
+- Deep chest, short tail with tuft.
+
+## 6. Surface
+Short coat; light skin folds (species surface hook). Bake "hide".
+
+## 7. Colour (inferred)
+Sandy brown with darker back, pale belly, dark lower legs and muzzle.
+
+## 8. Posture and movement
+Runner: mapGait Run. mapHip 0.41 -> 0.40, mapLegFront 0.39, mapLegRear 0.82 (from FBX).
+
+## 9. Physiology and ecology
+Browser/grazer of open woodland and plains (White River Group).
+
+## 10. References
+- https://en.wikipedia.org/wiki/Hyracodon (size, limbs, snout, neck)
+- Commons Hyracodon_nebrascensis.JPG (skull, lateral), Hyracodon_1.JPG (skull, 3/4, second source), Hyracodon_nebraskensis.jpg (mounted skeleton, 3/4 front)
+- No top view or life restoration fetched (Commons rate-limited); width inferred from the mount.
+
+## 11. Data problems
+None.

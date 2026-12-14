@@ -33,32 +33,33 @@ import nh_dev_fish as df  # noqa: E402
 
 NAME = "FanjingshaniaRenovata"
 
-BACK = (0.34, 0.26, 0.12)
-FLANK = (0.60, 0.48, 0.26)
-BELLY = (0.86, 0.82, 0.68)
-NET = (0.24, 0.17, 0.08)
-FIN = (0.44, 0.34, 0.18)
-FIN_EDGE = (0.22, 0.20, 0.13)
+BACK = (0.26, 0.30, 0.14)
+FLANK = (0.52, 0.56, 0.28)
+BELLY = (0.84, 0.84, 0.72)
+NET = (0.18, 0.20, 0.08)
+FIN = (0.80, 0.60, 0.22)
+FIN_EDGE = (0.58, 0.52, 0.30)
 MOUTH = (0.08, 0.05, 0.04)
-SPINE = (0.92, 0.88, 0.74)
+SPINE = (0.84, 0.74, 0.46)
 SPINE_RIDGE = (0.56, 0.46, 0.30)
 GILL = (0.14, 0.13, 0.09)
 
 # (y, half-width, top, bottom, centre z)
 PROF = ef.Profile([
-    (-0.70, 0.010, 0.020, 0.016, -0.010),
-    (-0.66, 0.060, 0.075, 0.060, -0.010),
-    (-0.56, 0.100, 0.130, 0.105, -0.004),
-    (-0.40, 0.118, 0.170, 0.140, 0.000),
-    (-0.20, 0.112, 0.175, 0.140, 0.006),
-    (0.00, 0.090, 0.140, 0.110, 0.014),
-    (0.18, 0.060, 0.090, 0.070, 0.030),
-    (0.32, 0.036, 0.050, 0.040, 0.055),
-    (0.44, 0.022, 0.030, 0.024, 0.100),
-    (0.56, 0.012, 0.016, 0.013, 0.160),
-    (0.68, 0.005, 0.006, 0.005, 0.220),
-    (0.74, 0.002, 0.002, 0.002, 0.250),
-], power=2.1)
+    (-0.70, 0.010, 0.014, 0.010, 0.004),
+    (-0.68, 0.040, 0.046, 0.034, 0.000),
+    (-0.62, 0.068, 0.082, 0.066, -0.004),
+    (-0.52, 0.084, 0.110, 0.098, -0.006),
+    (-0.38, 0.092, 0.128, 0.114, -0.004),
+    (-0.20, 0.088, 0.130, 0.112, 0.000),
+    (0.00, 0.074, 0.112, 0.094, 0.008),
+    (0.18, 0.054, 0.080, 0.066, 0.022),
+    (0.32, 0.034, 0.048, 0.040, 0.045),
+    (0.44, 0.021, 0.029, 0.023, 0.080),
+    (0.56, 0.012, 0.016, 0.013, 0.125),
+    (0.68, 0.005, 0.006, 0.005, 0.170),
+    (0.74, 0.002, 0.002, 0.002, 0.190),
+], power=2.05)
 
 
 def mouth_z(y):
@@ -95,15 +96,16 @@ def build():
     plain = ef.ray_color(FIN, FIN, FIN_EDGE, 1, rays=False, edge_amount=0.8)
 
     # two dorsal fins, each behind a tall spine
-    for y0, y1, h in ((-0.18, -0.06, 0.13), (0.16, 0.26, 0.09)):
-        df.web(mb, PROF, y0, y1, lambda u, h=h: (0.06 * u + 0.03, h * (1 - u) ** 0.9 + 0.008), plain,
-               side=1, n=7, rows=2)
-        spine_at(mb, y0 - 0.01, 0, 0, h * 1.5, lean=0.40, r=0.013)
+    for y0, y1, h, sw in ((-0.16, -0.02, 0.12, 0.10), (0.12, 0.24, 0.10, 0.09)):
+        df.web(mb, PROF, y0, y1, lambda u, h=h, sw=sw: (sw * (1 - u) + 0.04 * u, h * (1 - u) ** 1.1 + 0.006), plain,
+               side=1, n=8, rows=2)
+        b = Vector((0.0, y0 - 0.006, PROF.top(y0) - 0.004))
+        ef.spine(mb, b, Vector((0.0, y0 + sw + 0.004, PROF.top(y0) + h * 1.04)), 0.011, SPINE, SPINE_RIDGE, sides=7)
     # anal fin with its spine
     df.web(mb, PROF, 0.20, 0.28, lambda u: (0.05 * u + 0.02, -(0.07 * (1 - u) ** 0.9 + 0.006)), plain,
            side=-1, n=6, rows=2)
     base = Vector((0.0, 0.195, PROF.CZ(0.195) - PROF.HB(0.195)))
-    ef.spine(mb, base, base + Vector((0.0, 0.06, -0.085)), 0.009, SPINE, SPINE_RIDGE, sides=7)
+    ef.spine(mb, base, base + Vector((0.0, 0.08, -0.075)), 0.009, SPINE, SPINE_RIDGE, sides=7)
     # heterocercal tail: the axis turns up into the upper lobe, a broad web below it
     df.web(mb, PROF, 0.34, 0.74,
            lambda u: (0.10 * math.exp(-((u - 0.25) / 0.25) ** 2),
@@ -113,23 +115,27 @@ def build():
 
     for s in (1, -1):
         # pectoral fins behind big spines
-        ef.paired_fin(mb, PROF, s, -0.42, -0.32, -0.75, lambda u: 0.10 * (1 - u) ** 0.9 + 0.012,
-                      0.8, 0.45, 0.6, plain, cols=6, rows=2)
-        spine_at(mb, -0.43, s, 0.55, 0.17, lean=0.75, r=0.012)
-        # the row of extra paired spines along the belly, then the pelvic fins with theirs
-        for k, y in enumerate((-0.34, -0.27, -0.20, -0.13, -0.06, 0.01)):
-            spine_at(mb, y, s, 0.85, 0.075 + 0.015 * (k % 2), lean=0.8, r=0.008)
+        ef.paired_fin(mb, PROF, s, -0.43, -0.30, -0.85, lambda u: 0.19 * (1 - u) ** 0.8 + 0.014,
+                      0.45, 0.75, 0.75, plain, cols=6, rows=2)
+        spine_at(mb, -0.43, s, 0.60, 0.15, lean=1.0, r=0.012)
+        # four pairs of prepelvic spines along the belly, each leading a little fin web
+        for k, y in enumerate((-0.27, -0.17, -0.07, 0.02)):
+            spine_at(mb, y, s, 0.80, 0.075, lean=1.1, r=0.008)
+            ef.paired_fin(mb, PROF, s, y, y + 0.05, -1.0, lambda u: 0.035 * (1 - u) ** 0.8 + 0.006,
+                          0.7, 0.55, 0.7, plain, cols=3, rows=1)
+        # prepectoral spine below and ahead of the pectoral spine
+        spine_at(mb, -0.47, s, 0.80, 0.07, lean=1.0, r=0.008)
         # bony shoulder-girdle plates on the chest round the pectoral spine
         for k, (y, dn) in enumerate(((-0.47, 0.65), (-0.42, 0.85), (-0.36, 0.98))):
             w = PROF.W(y)
             mb.add(nh.uv_ellipsoid((s * w * (0.75 - 0.25 * k), y, PROF.CZ(y) - PROF.HB(y) * dn), (0.035, 0.04, 0.012), 8, 5),
                    SPINE_RIDGE)
-        ef.paired_fin(mb, PROF, s, 0.06, 0.14, -0.9, lambda u: 0.06 * (1 - u) ** 0.8 + 0.008,
+        ef.paired_fin(mb, PROF, s, 0.10, 0.18, -0.9, lambda u: 0.06 * (1 - u) ** 0.8 + 0.008,
                       0.7, 0.55, 0.7, plain, cols=5, rows=2)
-        spine_at(mb, 0.05, s, 0.85, 0.11, lean=0.75, r=0.009)
+        spine_at(mb, 0.09, s, 0.85, 0.10, lean=1.0, r=0.009)
 
-    ef.mouth_line(mb, PROF, -0.69, -0.60, mouth_z, MOUTH, r=0.006, grow=0.003)
-    ef.surface_eye(mb, PROF, -0.60, 0.30, 0.045, (0.95, -0.25, 0.15), iris=(0.75, 0.65, 0.35))
+    ef.mouth_line(mb, PROF, -0.67, -0.57, mouth_z, MOUTH, r=0.0035, grow=0.002)
+    ef.surface_eye(mb, PROF, -0.59, 0.35, 0.028, (0.95, -0.25, 0.15), sink=0.6, iris=(0.75, 0.65, 0.35))
     return df.finish(mb, NAME, roughness=0.40)
 
 

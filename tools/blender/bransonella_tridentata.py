@@ -9,252 +9,136 @@ Mississippian to the middle Permian, mostly in marine rocks. It gives its name t
 Bransonelliformes, the primitive sister group of the xenacanth sharks. The tiny teeth suggest
 a small animal, probably well under a metre long.
 
-With no body fossils, the body is a conservative reconstruction after xenacanths such as
-Xenacanthus and Orthacanthus: an elongate, eel-like shark with a broad, flattened head, a
-terminal mouth and small eyes; a long, low dorsal fin running from mid-back almost to the
-tail; a tapering, diphycercal tail with fin folds above and a deeper one below; two small anal
-fins; lobed pectoral and pelvic fins; and a slender spine behind the head. The head spine is
-borrowed from xenacanths and is not known for Bransonella itself. Muted brown-grey above with
-faint darker mottling, paler underneath.
+With no body fossils, the body is a conservative reconstruction after xenacanths (Orthacanthus,
+Xenacanthus, Triodus): an elongate shark with an oval (egg-section) trunk ~0.13 of the length
+deep, a broad, flattish head (~0.18 L) with a near-terminal mouth and small eyes; a long, low
+ribbon dorsal fin from mid-back running into the upper lobe of a two-lobed (diphycercal) tail
+with a deeper lower lobe; two small anal fins; rounded, swept-back paddle pectoral and pelvic
+fins (aerofoil sections); and a short slender spine behind the head (borrowed from xenacanths,
+not known for Bransonella itself). Muted brown-grey above with faint darker mottling, paler
+underneath.
 
-The body and all median fins are lofted / slabbed (helpers from otodus_megalodon.py), fused into
-one seamless surface (nh_model.MeshBuilder.fuse), given gill grooves and a fine denticle grain,
-decimated and repainted procedurally. Paired fins (crisp gridded nh_fish fins - oblique thin
-fins come out ragged when fused), the head spine, eyes and mouth are crisp shells.
+Built with nh_car_fish (egg-section trunk via nh_foil.egg_body, aerofoil paired fins via
+nh_foil.foil), reusing the ribbon-fin helper of orthacanthus_compressus.py (imported only;
+the Orthacanthus model is unchanged). Faces -Y, pivot at the body centre.
 
 Usage:
   blender --background --python tools/blender/bransonella_tridentata.py -- [--render out.png]
 
 Output: Assets/Resources/Models/Species/Bransonella.fbx
-Pivot at the body centre, faces -Y, dorsal fin up (+Z). About 2 units long.
 """
 
 import math
 import sys
 from pathlib import Path
 
-from mathutils import Vector, noise
-from mathutils.bvhtree import BVHTree
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
-import nh_fish as fish  # noqa: E402  (crisp gridded fins)
-import otodus_megalodon as om  # noqa: E402  (loft / fin-slab / interpolation helpers)
-import mola_mola as mola  # noqa: E402  (decimate helper)
+import nh_car_fish as cf  # noqa: E402
+import nh_foil as nf  # noqa: E402
+import orthacanthus_compressus as oc  # noqa: E402  (ribbon fin helper; sets cf.body = egg body)
+from mathutils import Vector, noise  # noqa: E402
 
-VOXEL = 0.013
-MAX_TRIS = 4000
+cf.body = nf.egg_body(egg=-0.05)
 
-BACK = (0.30, 0.27, 0.23)
-FLANK = (0.44, 0.40, 0.34)
-BELLY = (0.80, 0.76, 0.67)
-FIN_EDGE = (0.20, 0.18, 0.15)
-GILL = (0.16, 0.13, 0.11)
-MOUTH = (0.18, 0.10, 0.09)
-LIP = (0.60, 0.50, 0.42)
-SPINE = (0.72, 0.66, 0.54)
-EYE = (0.05, 0.05, 0.04)
-EYE_RING = (0.55, 0.50, 0.34)
-
-Y_TIP, Y_END = -1.00, 1.00
-
-HALF_W = [(-1.00, 0.02), (-0.96, 0.07), (-0.88, 0.10), (-0.75, 0.115), (-0.55, 0.11), (-0.25, 0.098),
-          (0.10, 0.078), (0.40, 0.055), (0.70, 0.030), (1.00, 0.004)]
-HALF_H_TOP = [(-1.00, 0.015), (-0.96, 0.038), (-0.88, 0.055), (-0.75, 0.075), (-0.55, 0.095),
-              (-0.25, 0.100), (0.10, 0.088), (0.40, 0.064), (0.70, 0.036), (1.00, 0.004)]
-HALF_H_BOT = [(-1.00, 0.015), (-0.96, 0.032), (-0.88, 0.048), (-0.75, 0.062), (-0.55, 0.082),
-              (-0.25, 0.088), (0.10, 0.074), (0.40, 0.054), (0.70, 0.030), (1.00, 0.004)]
-CENTER_Z = [(-1.00, -0.01), (-0.7, 0.0), (0.4, 0.0), (1.00, 0.005)]
+SPINE = (0.76, 0.70, 0.56)
+FIN = (0.27, 0.25, 0.21)
+FIN_EDGE = (0.56, 0.52, 0.44)
+top, bot, ribbon, key = oc.top, oc.bot, oc.ribbon, oc.key
 
 
-def w(y): return om._interp(HALF_W, y)
-def ht(y): return om._interp(HALF_H_TOP, y)
-def hb(y): return om._interp(HALF_H_BOT, y)
-def zc(y): return om._interp(CENTER_Z, y)
-def top_z(y): return zc(y) + ht(y)
-def bot_z(y): return zc(y) - hb(y)
+def fin_paint(co, n):
+    k = 0.88 + 0.24 * (0.5 + 0.5 * noise.noise(co * 55.0))
+    y = max(min(co.y, 0.6), -0.6)
+    if abs(co.x) < 0.03:
+        out = max(co.z - top(SPEC, y), bot(SPEC, y) - co.z, 0.0)
+        t = nh.smoothstep(0.012, 0.05, out)
+    else:
+        t = 0.55 * nh.smoothstep(0.08, 0.16, abs(co.x))
+    c = nh.lerp(FIN, FIN_EDGE, t)
+    return tuple(min(1.0, v * k) for v in c)
 
 
-def section(y, a):
-    """Flattened head (wide, low), becoming a rounder, laterally compressed body toward the tail."""
-    c, s = math.cos(a), math.sin(a)
-    n = 2.4 if s >= 0 else 2.9
-    x = w(y) * math.copysign(abs(c) ** (2.0 / n), c)
-    hz = ht(y) if s >= 0 else hb(y)
-    return Vector((x, y, zc(y) + hz * math.copysign(abs(s) ** (2.0 / n), s)))
-
-
-def median_fin(y0, y1, height, up=True, peak=0.6, tip_h=0.15):
-    """Low median fin along the midline: rises to `height` at `peak` of its length, then falls
-    to tip_h * height at the back. Rooted inside the body so it fuses."""
-    s = 1 if up else -1
-    edge_z = top_z if up else bot_z
-    pts = []
-    n = 14
-    for i in range(n + 1):
-        t = i / n
-        y = y0 + (y1 - y0) * t
-        prof = math.sin(math.pi * 0.5 * t / peak) if t < peak else 1.0 - (1.0 - tip_h) * ((t - peak) / (1 - peak)) ** 1.4
-        pts.append((y, edge_z(y) + s * height * max(prof, 0.0)))
-    pts += [(y1, edge_z(y1) - s * 0.02), (y0, edge_z(y0) - s * 0.02)]
-    th = [0.034 - 0.006 * i / len(pts) for i in range(len(pts))]
-    return om.fin_slab(pts, th, om.midline_frame)
-
-
-def caudal():
-    """Diphycercal tail: fin folds above and (deeper) below the tapering axis, meeting at a point."""
-    y0 = 0.64
-    top = lambda y: top_z(y) + 0.045 * math.sin(math.pi * min(1.0, (y - y0) / (Y_END + 0.04 - y0)))  # noqa: E731
-    bot = lambda y: bot_z(y) - 0.085 * math.sin(math.pi * min(1.0, (y - y0) / (Y_END + 0.04 - y0)) ** 0.8)  # noqa: E731
-    n = 12
-    ys = [y0 + (Y_END + 0.04 - y0) * i / n for i in range(n + 1)]
-    pts = [(y, top(y)) for y in ys] + [(y, bot(y)) for y in reversed(ys[1:-1])]
-    th = [0.032] * len(pts)
-    return om.fin_slab(pts, th, om.midline_frame)
-
-
-def small_anal(y0, y1, height):
-    a, b = (y0, bot_z(y0) + 0.02), (y1, bot_z(y1) + 0.02)
-    apex = (y0 + (y1 - y0) * 0.55, bot_z((y0 + y1) / 2) - height)
-    trail = (y1 + 0.01, bot_z(y1) - height * 0.3)
-    pts = [a] + om.curve(a, apex, 0.12, 4) + om.curve(apex, trail, -0.08, 3) + [trail, b]
-    th = om.taper(pts, -a[1], -apex[1], 0.036, 0.03)
-    return om.fin_slab(pts, th, om.midline_frame)
-
-
-def fleshy_lobe(sign, y, length, r):
-    """Muscular base of a lobed (archipterygial) paired fin, sticking out of the flank."""
-    x0 = w(y) * 0.6
-    z0 = bot_z(y) + hb(y) * 0.35
-    pts = [(sign * x0, y, z0), (sign * (x0 + length * 0.55), y + length * 0.45, z0 - length * 0.12),
-           (sign * (x0 + length * 0.85), y + length * 0.85, z0 - length * 0.18)]
-    return nh.tube(pts, [r, r * 0.75, 0.0], sides=8)
-
-
-def paired_fin(mb, sign, y, length, width, droop_deg):
-    """Broad, rounded paddle around a central axis (archipterygium-like), as a crisp gridded fin:
-    base = front edge, edge = back edge, both running from the root to the tip."""
-    droop = math.radians(droop_deg)
-    x0 = w(y) * 0.6
-    z0 = bot_z(y) + hb(y) * 0.35
-
-    def at(u, v):  # u along the axis (root -> tip), v across (+ = back)
-        d = Vector((math.cos(droop) * 0.75, 0.66, -math.sin(droop) * 0.75)).normalized()
-        across = Vector((-0.55, 1.0, 0.0)).normalized()
-        across = (across - d * across.dot(d)).normalized()
-        p = Vector((x0, y, z0)) + d * u + across * v
-        return (sign * p.x, p.y, p.z)
-
-    n = 12
-    front, back = [], []
-    for i in range(n):
-        t = i / (n - 1)
-        u = length * t
-        half = width * (0.55 * math.sin(math.pi * min(1.0, t * 1.05)) ** 0.7 + 0.25 * (1 - t))
-        front.append(at(u, -half * 0.55))
-        back.append(at(u, half))
-    flank = nh.lerp(FLANK, BACK, 0.3)
-    fish.fin(mb, front, back, lambda u, v, co: nh.lerp(flank, FIN_EDGE, nh.smoothstep(0.5, 1.0, max(u, v)) * 0.7),
-             rows=4, th0=0.022, th1=0.010)
-
-
-GILL_YS = [-0.70, -0.675, -0.65, -0.625, -0.60, -0.575]
-EYE_Y = -0.86
-
-
-def gill_amount(p):
-    y = p.y
-    if abs(p.x) < w(y) * 0.6 or not (-0.74 < y < -0.55):
-        return 0.0
-    rel = (p.z - zc(y)) / max(hb(y), 1e-3)
-    if not -0.75 < rel < 0.35:
-        return 0.0
-    best = 0.0
-    for gy in GILL_YS:
-        d = abs(y - (gy + 0.015 * (rel - 0.35)))
-        ends = nh.smoothstep(-0.75, -0.55, rel) * (1.0 - nh.smoothstep(0.15, 0.35, rel))
-        best = max(best, (1.0 - nh.smoothstep(0.002, 0.007, d)) * ends)
-    return best
-
-
-def body_color(p, n):
-    y = max(min(p.y, Y_END), Y_TIP)
-    belly = nh.smoothstep(-0.05, -0.6, n.z) * (1.0 - 0.6 * nh.smoothstep(0.5, 0.9, p.y))
-    up = nh.smoothstep(zc(y), top_z(y) + 0.06, p.z)
-    c = nh.lerp(FLANK, BACK, up)
-    mott = noise.noise(p * 9.0) * 0.5 + 0.5
-    c = nh.lerp(c, tuple(v * 0.78 for v in c), nh.smoothstep(0.55, 0.75, mott) * 0.6 * (1 - belly))
-    c = nh.lerp(c, BELLY, belly)
-    out = max(0.0, p.z - top_z(y) - 0.02) + max(0.0, bot_z(y) - p.z - 0.02)
-    c = nh.lerp(c, FIN_EDGE, nh.smoothstep(0.02, 0.07, out) * 0.6)
-    c = nh.lerp(c, GILL, gill_amount(p) * 0.85)
-    return c
-
-
-def skin_detail(bm):
-    bm.normal_update()
-    for v in bm.verts:
-        p = v.co
-        d = noise.noise(p * 70.0) * 0.0006 - gill_amount(p) * 0.005
-        v.co = p + v.normal * d
-
-
-def build_body():
-    parts = nh.MeshBuilder()
-    grey = (0.5, 0.5, 0.5)
-    parts.add(om.loft(Y_TIP, Y_END, 110, 28, section), grey)
-    parts.add(median_fin(-0.30, 0.62, 0.075, up=True, peak=0.35, tip_h=0.45), grey)   # long, low dorsal
-    parts.add(caudal(), grey)
-    parts.add(small_anal(0.36, 0.44, 0.045), grey)
-    parts.add(small_anal(0.50, 0.58, 0.040), grey)
-    for sg in (-1, 1):
-        parts.add(fleshy_lobe(sg, -0.56, 0.10, 0.024), grey)   # pectoral base
-        parts.add(fleshy_lobe(sg, 0.16, 0.07, 0.018), grey)    # pelvic base
-    fused = parts.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5)
-    skin_detail(fused)
-    return mola.decimate(fused, MAX_TRIS)
-
-
-def head_details(mb, bvh):
-    # slender spine behind the head, sloping back over the shoulders (after xenacanths)
-    y0 = -0.62
-    pts = [Vector((0, y0, top_z(y0) - 0.03)), Vector((0, y0 + 0.06, top_z(y0 + 0.06) + 0.012)),
-           Vector((0, y0 + 0.16, top_z(y0 + 0.16) + 0.035)), Vector((0, y0 + 0.26, top_z(y0 + 0.26) + 0.05))]
-    mb.add(nh.tube(pts, [0.011, 0.009, 0.006, 0.0], sides=6), SPINE)
+def fins(sp, tree):
+    out = []
+    # long low ribbon dorsal from mid-back into the upper tail lobe
+    out.append(ribbon(sp, -0.06, 0.60, key([(-0.06, 0.0), (0.0, 0.026), (0.12, 0.040), (0.30, 0.058),
+                                           (0.44, 0.066), (0.54, 0.048), (0.60, 0.0)]), 1, th=0.012))
+    # deeper lower tail lobe
+    out.append(ribbon(sp, 0.37, 0.60, key([(0.37, 0.0), (0.42, 0.040), (0.49, 0.058), (0.56, 0.036),
+                                          (0.60, 0.0)]), -1, th=0.011))
+    # two small anal fins, rounded leaves
+    for y0, y1, hh in ((0.19, 0.26, 0.030), (0.28, 0.34, 0.026)):
+        out.append(ribbon(sp, y0, y1, key([(y0, 0.0), (y0 + 0.02, hh * 0.9), ((y0 + y1) / 2 + 0.01, hh),
+                                           (y1, 0.0)]), -1, th=0.009, n=16))
     for sx in (-1, 1):
-        x = sx * w(EYE_Y) * 0.78
-        z = zc(EYE_Y) + ht(EYE_Y) * 0.6
-        mb.add(nh.ellipsoid((x, EYE_Y, z), (0.012, 0.016, 0.011), subdivisions=2), EYE_RING)
-        mb.add(nh.ellipsoid((x + sx * 0.005, EYE_Y - 0.002, z + 0.002), (0.009, 0.011, 0.008), subdivisions=2), EYE)
-    # wide, nearly terminal mouth across the front of the flat snout (placed on the surface by
-    # casting rays at the snout from the front)
-    arc, lip = [], []
-    for k in range(11):
-        t = -1.0 + 2.0 * k / 10
-        x = t * 0.075
-        z = zc(-0.96) - hb(-0.96) * 0.55 + 0.012 * t * t
-        hit = bvh.ray_cast(Vector((x, -2.0, z)), Vector((0, 1, 0)))[0]
-        if hit is None:
-            continue
-        arc.append((hit.x, hit.y - 0.004, hit.z))
-        lip.append((hit.x, hit.y - 0.003, hit.z - 0.006))
-    m = len(arc)
-    mb.add(nh.tube(lip, [0.0] + [0.007] * (m - 2) + [0.0], sides=6, scale_xy=(1.0, 0.6)), LIP)
-    mb.add(nh.tube(arc, [0.0] + [0.0055] * (m - 2) + [0.0], sides=6, scale_xy=(1.0, 0.5)), MOUTH)
+        # pectoral: rounded paddle low behind the gills, swept back, out and down
+        root = Vector((sx * 0.055, -0.36, -0.045))
+        out.append(nf.foil(root, (0, 1, 0.15), (sx * 0.60, 0.45, -0.62),
+                           [(0.0, -0.02, 0.055), (0.035, -0.026, 0.066), (0.08, -0.018, 0.064),
+                            (0.12, -0.002, 0.048), (0.145, 0.012, 0.030), (0.155, 0.022, 0.026)],
+                           0.018, rows=14, th_min=0.005))
+        # pelvic paddle at ~0.55 L
+        proot = Vector((sx * 0.036, 0.05, -0.048))
+        out.append(nf.foil(proot, (0, 1, 0.1), (sx * 0.55, 0.35, -0.75),
+                           [(0.0, -0.016, 0.042), (0.025, -0.018, 0.050), (0.06, -0.008, 0.042),
+                            (0.085, 0.010, 0.026), (0.093, 0.018, 0.022)],
+                           0.014, rows=12, th_min=0.004))
+    return [(bm, fin_paint) for bm in out]
 
 
-def build():
-    mb = nh.MeshBuilder()
-    body = build_body()
-    bvh = BVHTree.FromBMesh(body)
-    mb.add(body, body_color)
-    head_details(mb, bvh)
-    for sg in (-1, 1):
-        paired_fin(mb, sg, -0.56, 0.27, 0.16, 12)   # pectoral
-        paired_fin(mb, sg, 0.16, 0.17, 0.10, 20)    # pelvic
-    return mb.to_object("Bransonella", roughness=0.5)
+def head_spine(sp, tree):
+    """A short, slender occipital spine sloping back over the shoulders (xenacanth-like, inferred)."""
+    a = Vector((0, -0.40, top(sp, -0.40) - 0.01))
+    b = Vector((0, -0.35, a.z + 0.026))
+    c = Vector((0, -0.29, a.z + 0.042))
+    return [(nh.tube([a, b, c], [0.0075, 0.005, 0.0], sides=8), SPINE)]
 
+
+def mouth(sp, tree):
+    """Dark lip groove along the near-terminal gape and seven fine gill slits."""
+    out = []
+    for sx in (-1, 1):
+        pts = []
+        for k in range(10):
+            y = -0.596 + k * 0.0075
+            z = cf.zmid(sp, y) + sp.mouth_z + 0.004 + 0.005 * (k / 9) ** 1.5
+            loc, nrm, _i, _d = tree.ray_cast(Vector((sx * 1.0, y, z)), Vector((-sx, 0, 0)))
+            if loc is not None:
+                pts.append(loc + nrm * 0.0005)
+        if len(pts) > 2:
+            out.append((nh.tube(pts, [0.0024] * (len(pts) - 1) + [0.001], sides=5), (0.12, 0.09, 0.07)))
+        for g in range(7):
+            y0 = -0.48 + g * 0.015
+            pts = []
+            for k in range(6):
+                t = k / 5
+                y = y0 + 0.007 * math.sin(t * math.pi)
+                z = cf.zmid(sp, y) + cf.interp(sp.height, y) * (0.35 - 0.75 * t)
+                loc, nrm, _i, _d = tree.ray_cast(Vector((sx * 1.0, y, z)), Vector((-sx, 0, 0)))
+                if loc is not None:
+                    pts.append(loc + nrm * 0.0004)
+            if len(pts) > 2:
+                out.append((nh.tube(pts, [0.0007] + [0.0014] * (len(pts) - 2) + [0.0007], sides=4),
+                            (0.16, 0.13, 0.11)))
+    return out
+
+
+SPEC = cf.Spec(
+    name="Bransonella",
+    mid=[(-0.6, -0.010), (-0.45, 0.0), (0.3, 0.0), (0.6, 0.006)],
+    height=[(-0.6, 0.0), (-0.595, 0.020), (-0.57, 0.034), (-0.50, 0.048), (-0.40, 0.064), (-0.25, 0.078),
+            (-0.08, 0.080), (0.10, 0.068), (0.28, 0.048), (0.42, 0.028), (0.53, 0.013), (0.6, 0.0)],
+    width=[(-0.6, 0.0), (-0.595, 0.030), (-0.57, 0.054), (-0.50, 0.074), (-0.40, 0.080), (-0.25, 0.074),
+           (-0.08, 0.064), (0.10, 0.050), (0.28, 0.032), (0.42, 0.019), (0.53, 0.009), (0.6, 0.0)],
+    fins=[],
+    back=(0.30, 0.27, 0.23), flank=(0.46, 0.42, 0.36), belly=(0.82, 0.78, 0.69),
+    fin_col=(0.27, 0.25, 0.21), pattern="mottle", pattern_col=(0.20, 0.18, 0.15), pattern_scale=0.5,
+    eye=(-0.53, 0.024, 0.0115), iris=(0.62, 0.56, 0.36), gills=0,
+    teeth=9, tooth_len=0.007, mouth_y=(-0.596, -0.535), mouth_z=-0.020,
+    voxel=0.005, max_tris=5000,
+    extra=[fins, head_spine, mouth],
+)
 
 if __name__ == "__main__":
-    nh.run(build, "Bransonella", background=(0.05, 0.16, 0.20),
-           views=((35, 25), (90, 4), (30, 62), (-160, -35)))
+    cf.run(SPEC)

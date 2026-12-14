@@ -23,32 +23,41 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_arthropleura as ap  # noqa: E402
 
+# Body built with the reworked Arthropleura armata construction (continuous chevron tergites
+# with rounded backswept paranota, beaded legs arching under the paranota, exposed head with
+# slender antennae and small stalked eyes): arthropleura_armata.build(spec) is imported, not
+# changed. Eoarthropleura is known only from cuticle fragments, so the body plan is inferred
+# from Arthropleura: a smaller, relatively broader and fewer-segmented animal.
+import arthropleura_armata as aa  # noqa: E402
+
 SPEC = ap.Spec(
     name="Eoarthropleura",
-    segments=13,
-    length=1.25,
-    half_width=0.25,
-    dome=0.05,
-    axial=0.36,
-    lobe_sweep=1.25,
+    segments=16,
+    length=1.5,
+    half_width=0.30,
+    dome=0.055,
+    axial=0.40,
+    lobe_sweep=0.95,
+    clearance=0.05,
     cols=12,
     rows=4,
-    nodes=1,
-    node_size=0.018,
-    leg_sides=3,
-    leg_reach=0.04,
-    antenna=0.13,
-    bend=0.04,
+    nodes=2,
+    node_size=0.016,
+    leg_sides=4,
+    paranota_droop=0.022,
+    bend=0.05,
     axis_col=(0.24, 0.20, 0.16),
     para_col=(0.38, 0.32, 0.24),
-    edge_col=(0.72, 0.62, 0.44),
-    groove_col=(0.10, 0.08, 0.06),
-    node_col=(0.62, 0.52, 0.36),
+    edge_col=(0.62, 0.54, 0.40),
+    groove_col=(0.16, 0.13, 0.10),
+    node_col=(0.52, 0.44, 0.32),
     leg_col=(0.44, 0.36, 0.26),
     leg_tip_col=(0.24, 0.20, 0.14),
 )
 
 
 if __name__ == "__main__":
-    nh.run(lambda: ap.build(SPEC), "Eoarthropleura", ground=(0.24, 0.22, 0.14),
+    aa.HEAD_COL = (0.27, 0.22, 0.17)   # grey-brown like the tergites (only in this run)
+    aa.ANT_COL = (0.42, 0.34, 0.24)
+    nh.run(lambda: aa.build(SPEC), "Eoarthropleura", ground=(0.24, 0.22, 0.14),
            views=((35, 30), (0, 75), (-90, 10)))

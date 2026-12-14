@@ -95,7 +95,9 @@ class Spec:
     snout_r: tuple = (0.28, 0.18)  # snout radius at root / tip (head units)
     snout_flat: float = 1.0      # snout width / height ratio
     snout_tilt: float = 15.0     # degrees the snout points down
-    head_tilt: float = 0.0       # extra pitch of the whole head (degrees, + = nose down)
+    head_tilt: float = 0.0       # extra pitch of the whole head (degrees, + = nose up, - = nose down)
+    muzzle: str = "round"        # "round" (default tube + bulb); "carnivore": a long wedge tapering in width
+                                 # and depth to a narrow nose, straight top line, tight jaw (dog / hyaenodont)
     jaw: float = 0.8             # lower jaw length as a fraction of the snout
     jaw_r: float = 0.17
     ear: float = 0.18            # ear length (head units); 0 = none
@@ -263,6 +265,42 @@ def head(b, L):
     s, c, h = L.s, L.s.coat, L.h
     k = s.head_len
     b.add(nh.ellipsoid(h(0, 0, 0), (s.head_w * k, 0.42 * k, s.head_h * k), subdivisions=4), c)   # cranium
+    if s.muzzle == "carnivore":
+        carnivore_muzzle(b, L)
+    else:
+        round_muzzle(b, L)
+    head_parts(b, L)
+
+
+def carnivore_muzzle(b, L):
+    """Opt-in (Spec.muzzle = "carnivore"): a chain of ellipsoids from the cranium front to the
+    nose, narrowing and shallowing steadily (wedge), the top line running straight from the brow
+    to the nose, the jaw tight under it; snout_r gives the root / tip half-height (head units)."""
+    s, c, h = L.s, L.s.coat, L.h
+    k = s.head_len
+    sr0, sr1 = s.snout_r
+    top0 = s.head_h * 0.55
+    tip_top = L.snout_pt(1.0)[2] + sr1
+    n = 9
+    for i in range(n):
+        f = -0.15 + 1.15 * i / (n - 1)
+        u = max(0.0, f)
+        rz = sr0 + (sr1 - sr0) * u ** 0.85
+        rx = rz * (s.snout_flat + (1.0 - s.snout_flat) * (1 - u)) * (1.0 + 0.25 * (1 - u))
+        p = Vector(L.snout_pt(f))
+        p.z = top0 + (tip_top - top0) * (f + 0.15) / 1.15 - rz      # straight top line
+        b.add(nh.ellipsoid(h(*p), (rx * k, (s.snout * 0.11 + rz * 0.4) * k, rz * k)), c)
+    b.add(nh.ellipsoid(h(*L.snout_pt(1.0)), (sr1 * k * s.snout_flat, sr1 * 0.9 * k, sr1 * k)), c)
+    if s.jaw > 0:
+        j0 = Vector(L.snout_pt(-0.05)) + Vector((0, 0.1, -sr0 * 0.75))
+        j1 = Vector(L.snout_pt(s.jaw)) + Vector((0, 0, -sr1 * 0.6))
+        b.add(nh.tube([h(*j0), h(*((j0 + j1) * 0.5)), h(*j1)], [s.jaw_r * k, s.jaw_r * 0.7 * k, sr1 * 0.6 * k],
+                      sides=12, scale_xy=(s.snout_flat * 0.9, 1.0)), c)
+
+
+def round_muzzle(b, L):
+    s, c, h = L.s, L.s.coat, L.h
+    k = s.head_len
     sr0, sr1 = s.snout_r
     pts = [tuple(Vector(h(*L.snout_pt(f)))) for f in (0.0, 0.5, 1.0)]
     rr = [sr0 * k, (sr0 + sr1) * 0.5 * k, sr1 * k]
@@ -279,6 +317,11 @@ def head(b, L):
         j1 = Vector(L.snout_pt(s.jaw)) + Vector((0, 0, -s.snout_r[1] * 0.75))
         b.add(nh.tube([h(*j0), h(*j1)], [s.jaw_r * k, s.jaw_r * 0.65 * k], sides=12,
                       scale_xy=(s.snout_flat * 0.9, 1.0)), c)
+
+
+def head_parts(b, L):
+    s, c, h = L.s, L.s.coat, L.h
+    k = s.head_len
     if s.ear > 0:
         for sx in (-1, 1):
             base = Vector((sx * s.head_w * 0.6, 0.18, s.head_h * 0.75))

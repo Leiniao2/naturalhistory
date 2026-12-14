@@ -23,6 +23,9 @@ import bpy
 import bmesh
 from mathutils import Vector, Matrix, noise
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nh_model as nh  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[2]
 OUT_DIR = REPO / "Assets" / "Resources" / "Models" / "Species"
 OUT_FBX = OUT_DIR / "ActinophrysSol.fbx"
@@ -30,14 +33,14 @@ OUT_FBX = OUT_DIR / "ActinophrysSol.fbx"
 SEED = 7
 BODY_RADIUS = 0.5
 AXOPOD_COUNT = 64
-AXOPOD_LENGTH = (0.9, 1.2)   # beyond the body surface
-AXOPOD_BASE_RADIUS = 0.016
+AXOPOD_LENGTH = (0.85, 1.2)  # beyond the body surface (~1-1.4 body diameters in micrographs)
+AXOPOD_BASE_RADIUS = 0.011
 
 # Palette (linear-ish sRGB values, written straight to vertex colours)
-BODY_OUTER = (0.93, 0.80, 0.48)  # pale gold ectoplasm
-BODY_FOAM = (1.00, 0.93, 0.70)   # bright vacuole froth
-BODY_SHADOW = (0.55, 0.36, 0.14) # darker amber between bubbles
-AXO_BASE = (0.98, 0.90, 0.66)
+BODY_OUTER = (0.66, 0.71, 0.63)  # colourless, faintly grey-green cytoplasm
+BODY_FOAM = (0.90, 0.94, 0.86)   # bright vacuole froth
+BODY_SHADOW = (0.55, 0.58, 0.48) # darker cytoplasm between bubbles
+AXO_BASE = (0.90, 0.92, 0.84)
 AXO_TIP = (0.85, 0.93, 0.95)     # cool, glassy tips
 BEAD = (1.00, 0.97, 0.85)
 VACUOLE = (0.70, 0.88, 0.95)
@@ -193,46 +196,28 @@ def make_axopod(direction, length, rng):
 def build():
     rng = random.Random(SEED)
     random.seed(SEED)
-    mb = MeshBuilder()
+    mb = nh.MeshBuilder()
 
     body, body_col = make_body(rng)
-    mb.add_bmesh(body, body_col)
+    mb.add(body, body_col)
 
     # contractile vacuole: one clear blister; food vacuoles: two greenish lumps
-    mb.add_bmesh(*make_blister(Vector((0.55, 0.35, 0.75)), 0.16, VACUOLE, depth=0.2))
-    mb.add_bmesh(*make_blister(Vector((-0.7, -0.2, 0.5)), 0.09, FOOD, depth=-0.2))
-    mb.add_bmesh(*make_blister(Vector((-0.1, -0.8, -0.4)), 0.07, FOOD, depth=-0.2))
+    mb.add(*make_blister(Vector((0.55, 0.35, 0.75)), 0.16, VACUOLE, depth=0.2))
+    mb.add(*make_blister(Vector((-0.7, -0.2, 0.5)), 0.09, FOOD, depth=-0.2))
+    mb.add(*make_blister(Vector((-0.1, -0.8, -0.4)), 0.07, FOOD, depth=-0.2))
 
     # small half-sunk bubbles give the vacuolated, foamy outline
-    for d in fibonacci_sphere(18, rng):
-        r = rng.uniform(0.05, 0.085)
-        mb.add_bmesh(*make_blister(d, r, lerp(BODY_FOAM, BODY_OUTER, rng.random() * 0.5),
-                                   depth=-0.3, subdivisions=1))
+    # the vacuolated ectoplasm: a coat of many bubbles bulging through the outline
+    for d in fibonacci_sphere(92, rng):
+        r = rng.uniform(0.065, 0.095)
+        mb.add(*make_blister(d, r, lerp(BODY_FOAM, BODY_OUTER, rng.random() * 0.8),
+                                   depth=0.1, subdivisions=2))
 
     for d in fibonacci_sphere(AXOPOD_COUNT, rng):
         length = rng.uniform(*AXOPOD_LENGTH)
-        mb.add_bmesh(*make_axopod(d, length, rng))
+        mb.add(*make_axopod(d, length, rng))
 
-    mesh = bpy.data.meshes.new("ActinophrysSol")
-    mb.bm.to_mesh(mesh)
-    mb.bm.free()
-
-    obj = bpy.data.objects.new("ActinophrysSol", mesh)
-    bpy.context.scene.collection.objects.link(obj)
-
-    mat = bpy.data.materials.new("ActinophrysSol")
-    mat.use_nodes = True
-    nt = mat.node_tree
-    bsdf = nt.nodes.get("Principled BSDF")
-    vc = nt.nodes.new("ShaderNodeVertexColor")
-    vc.layer_name = "Col"
-    nt.links.new(vc.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.35
-    if "Subsurface Weight" in bsdf.inputs:
-        bsdf.inputs["Subsurface Weight"].default_value = 0.25
-        bsdf.inputs["Subsurface Radius"].default_value = (0.3, 0.2, 0.1)
-    mesh.materials.append(mat)
-    return obj
+    return mb.to_object("ActinophrysSol", roughness=0.35)
 
 
 def export(obj):
@@ -299,17 +284,5 @@ def render_preview(obj, path, colony=False):
     bpy.ops.render.render(write_still=True)
 
 
-def main():
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    obj = build()
-    export(obj)
-    if "--render" in argv:
-        out = Path(argv[argv.index("--render") + 1])
-        render_preview(obj, out)
-        if "--colony" in argv:
-            render_preview(obj, out.with_name(out.stem + "_colony.png"), colony=True)
-
-
 if __name__ == "__main__":
-    main()
+    nh.run(build, "ActinophrysSol")

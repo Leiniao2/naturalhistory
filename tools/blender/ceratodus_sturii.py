@@ -1,11 +1,19 @@
 """
-Procedural Ceratodus sturii (Late Triassic lungfish, ~1 m) for map colonies.
+Procedural Ceratodus sturii (Late Triassic lungfish, ~1 m) for map colonies (Swim style).
 
 A big lungfish of Triassic rivers and lakes, known mostly from its fan-shaped, ridged
-tooth plates: a long, heavy body with large round scales, a blunt head, fleshy paddle-like
-paired fins and a single fringe of fin running along the back, round the tail tip and
-under the tail, like the living Australian lungfish. It could gulp air when the water went
-stale. Painted olive-brown with dark spots. Faces -Y, pivot at the body centre.
+tooth plates and parts of the skull (Lunz, Austria). The body follows its close living
+relative, the Australian lungfish Neoceratodus: a long, heavy, slightly compressed body
+with large round scales, deepest a little ahead of the middle; a small, low, flattened
+head with a rounded snout, small eyes and a ventral mouth; broad, fleshy, leaf-shaped
+paired fins (archipterygia, the pectorals larger); and the dorsal, tail and anal fins
+merged into one fringe that starts at mid-back, widens over the tail and ends in a broad
+spear-shaped (diphycercal) paddle. Olive-brown with dark blotches and a paler belly
+(colour inferred from Neoceratodus). Built with nh_car_fish with round egg sections
+(nh_foil.egg_body) and aerofoil paired fins (nh_foil.foil). Faces -Y, pivot at the body centre.
+
+Usage:
+  blender --background --python tools/blender/ceratodus_sturii.py -- [--render out.png]
 
 Output: Assets/Resources/Models/Species/Ceratodus.fbx
 """
@@ -16,70 +24,92 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
-import nh_fish as fish  # noqa: E402
-import nh_jur_kit as kit  # noqa: E402
-import nh_jur_fish as jf  # noqa: E402
-from mathutils import noise  # noqa: E402
+import nh_car_fish as cf  # noqa: E402
+import nh_b2_carboniferous_fish as bf  # noqa: E402
+import nh_foil as nf  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+cf.body = nf.egg_body(egg=-0.05)   # local: round egg sections instead of the squarish superellipse
+_make_paint = cf.make_paint
 
 
-BACK = (0.22, 0.22, 0.12)
-FLANK = (0.46, 0.44, 0.26)
-BELLY = (0.86, 0.80, 0.62)
-SPOT = (0.14, 0.13, 0.08)
-FIN = (0.44, 0.40, 0.26)
+def _paint_fin_roots(sp):
+    """Local: the fleshy paddle lobes take the fin colour, not the pale belly colour."""
+    base = _make_paint(sp)
+    fin = sp.fin_col or sp.back
 
-OUT = jf.Outline([(-0.80, 0.010, -0.040, 0.030), (-0.76, 0.050, -0.070, 0.060), (-0.66, 0.085, -0.090, 0.085),
-                  (-0.48, 0.105, -0.100, 0.095), (-0.20, 0.110, -0.100, 0.092), (0.10, 0.095, -0.085, 0.074),
-                  (0.36, 0.065, -0.060, 0.048), (0.56, 0.035, -0.035, 0.026), (0.70, 0.012, -0.012, 0.010),
-                  (0.74, 0.002, -0.002, 0.003)])
-
-
-def skin(co):
-    zt, zb = OUT.top(co.y), OUT.bot(co.y)
-    z = (co.z - (zt + zb) * 0.5) / max(0.004, (zt - zb) * 0.5)
-    c = nh.lerp(BELLY, FLANK, nh.smoothstep(-0.7, -0.1, z))
-    c = nh.lerp(c, BACK, nh.smoothstep(0.3, 0.9, z))
-    if co.y > -0.62:   # big round scales
-        a = math.sin(co.y * 45.0) * math.sin(co.z * 45.0 + co.y * 22.0)
-        c = nh.lerp(c, tuple(x * 0.88 for x in c), nh.smoothstep(0.6, 0.95, abs(a)))
-    m = nh.smoothstep(0.15, 0.45, noise.noise(co * 9.0))
-    return nh.lerp(c, SPOT, 0.5 * m * nh.smoothstep(-0.3, 0.3, z))
+    def paint(co, n):
+        c = base(co, n)
+        w = max(cf.interp(sp.width, co.y), 1e-3)
+        k = nh.smoothstep(0.85, 1.05, abs(co.x) / w) * nh.smoothstep(-0.02, -0.06, co.z)
+        return nh.lerp(c, fin, 0.8 * k)
+    return paint
 
 
-def fin_col(u, v, co):
-    return nh.lerp(FIN, (0.18, 0.16, 0.10), v * 0.7)
+cf.make_paint = _paint_fin_roots
+
+# Neoceratodus-like paddles: broad leaves, the pectoral ~0.14 L, the pelvic ~0.11 L
+PADDLES = [((0.075, -0.36, -0.075), (0.55, 1.0, -0.35), 0.21, 0.050),
+           ((0.050, 0.14, -0.080), (0.45, 1.0, -0.40), 0.16, 0.040)]
 
 
-def lobe_fin(mb, root, direction, length, width, sx):
-    """Fleshy, leaf-shaped paired fin: a scaly central lobe fringed with fin rays."""
-    from mathutils import Vector
-    r = Vector(root)
-    d = Vector(direction).normalized()
-    side = Vector((sx, 0, 0))
-    pts = [r + d * length * t for t in (0.0, 0.35, 0.7, 1.0)]
-    mb.add(nh.tube(pts, [width * 0.5, width * 0.45, width * 0.3, 0.0], sides=8, scale_xy=(1.0, 0.45)), FLANK)
-    base = [r + d * length * t for t in (0.0, 0.25, 0.5, 0.75, 1.0)]
-    for sign in (1, -1):
-        edge = [p + Vector((0, 0, sign * width * (1.0 - abs(2 * t - 1) ** 2) * 0.9)) + side * 0.002
-                for p, t in zip(base, (0.0, 0.25, 0.5, 0.75, 1.0))]
-        fish.fin(mb, base, edge, fin_col, rows=2, th0=0.006, th1=0.002)
+def _frame(axis):
+    d = Vector(axis).normalized()
+    across = d.cross(Vector((0, 0, 1))).cross(d)
+    side = d.cross(Vector((0, 0, 1))).normalized()
+    a = (side * 0.85 + across.normalized() * 0.5).normalized()
+    return d, a
 
 
-def build():
-    mb = nh.MeshBuilder()
-    OUT.body(mb, skin, stations=150, ring=36)
-    # one continuous fin fringe: back, around the pointed tail, belly
-    top = [(y, OUT.top(y) - 0.006) for y in (-0.05, 0.15, 0.35, 0.55, 0.70)]
-    jf.midfin(mb, top, [(y + 0.03, z + h) for (y, z), h in zip(top, (0.01, 0.07, 0.08, 0.07, 0.05))], fin_col)
-    bot = [(y, OUT.bot(y) + 0.006) for y in (0.15, 0.35, 0.55, 0.70)]
-    jf.midfin(mb, bot, [(y + 0.03, z - h) for (y, z), h in zip(bot, (0.01, 0.06, 0.06, 0.05))], fin_col)
-    jf.midfin(mb, [(0.70, 0.012), (0.74, 0.0), (0.70, -0.012)], [(0.78, 0.05), (0.86, 0.0), (0.78, -0.045)], fin_col)
-    for sx in (1, -1):
-        lobe_fin(mb, (sx * 0.07, -0.50, -0.06), (sx * 0.5, 0.8, -0.35), 0.24, 0.06, sx)
-        lobe_fin(mb, (sx * 0.05, 0.12, -0.07), (sx * 0.4, 0.85, -0.3), 0.18, 0.05, sx)
-    fish.eyes(mb, -0.70, 0.03, fish.surface_x(OUT.top, OUT.bot, OUT.width, -0.70, 0.03), 0.014, (0.70, 0.60, 0.30))
-    return kit.finish(mb, "Ceratodus", pivot="center", roughness=0.4)
+def paddles(sp):
+    """Leaf-shaped archipterygial fins: a fringe panel round a fleshy tapering lobe."""
+    out = []
+    for root, axis, L, hw in PADDLES:
+        for sx in (-1, 1):
+            r = Vector((sx * root[0], root[1], root[2]))
+            ax = Vector((sx * axis[0], axis[1], axis[2]))
+            d, a = _frame(ax)
+            st = []
+            for i in range(9):            # broad leaf: widest ~40% out, rounded-pointed tip
+                u = i / 8
+                w = hw * math.sin(math.pi * min(1.0, 0.10 + u * 0.95)) ** 0.7 * (1.0 - 0.2 * u)
+                st.append((L * u, -w, w))
+            out.append(nf.foil(r, a, d, st, 0.018, rows=14, nc=8, th_min=0.002))
+            out.append(nh.tube([r - d * 0.02, r + d * (L * 0.35), r + d * (L * 0.75), r + d * L],
+                               [0.030, 0.020, 0.010, 0.002], sides=8))
+    return out
 
+
+def details(sp, tree):
+    return (bf.mouth_line(sp, tree, -0.60, -0.52, -0.045, -0.05, r=0.004)
+            + bf.dots(sp, tree, 24, (0.20, 0.18, 0.10), (-0.40, 0.50), (-0.2, 0.9), (0.012, 0.022),
+                      flat=0.5))
+
+
+SPEC = cf.Spec(
+    name="Ceratodus",
+    y0=-0.62, y1=0.64,
+    mid=[(-0.62, -0.02), (-0.45, 0.0), (0.64, 0.0)],
+    # deepest ~0.17 L a little ahead of mid-body; low flattened head; compressed tail
+    height=[(-0.62, 0.0), (-0.61, 0.028), (-0.55, 0.055), (-0.45, 0.082), (-0.30, 0.105), (-0.10, 0.115),
+            (0.10, 0.108), (0.30, 0.082), (0.48, 0.050), (0.60, 0.020), (0.64, 0.0)],
+    width=[(-0.62, 0.0), (-0.61, 0.040), (-0.55, 0.068), (-0.45, 0.082), (-0.30, 0.090), (-0.10, 0.088),
+           (0.10, 0.074), (0.30, 0.050), (0.48, 0.026), (0.60, 0.010), (0.64, 0.0)],
+    fins=[
+        # one continuous fringe: rises from mid-back, broad over the tail, spear-shaped paddle tip,
+        # back along the belly to behind the vent
+        ("mid", [(-0.04, 0.10), (0.10, 0.13), (0.28, 0.150), (0.46, 0.150), (0.60, 0.125), (0.72, 0.085),
+                 (0.81, 0.040), (0.86, 0.0), (0.81, -0.036), (0.72, -0.075), (0.60, -0.108), (0.46, -0.122),
+                 (0.34, -0.11), (0.26, -0.08), (0.22, 0.0)]),
+    ],
+    fin_th=0.014,
+    fused_extra=[paddles],
+    back=(0.24, 0.23, 0.13), flank=(0.44, 0.41, 0.25), belly=(0.84, 0.78, 0.60),
+    fin_col=(0.32, 0.29, 0.18), pattern="mottle", pattern_col=(0.15, 0.14, 0.08), pattern_scale=1.0,
+    eye=(-0.53, 0.030, 0.015), iris=(0.70, 0.60, 0.30), gills=0,
+    voxel=0.007, max_tris=10000,
+    extra=[details],
+)
 
 if __name__ == "__main__":
-    nh.run(build, "Ceratodus", **fish.PREVIEW)
+    cf.run(SPEC)

@@ -34,32 +34,33 @@ HOOF = (0.14, 0.12, 0.10)
 
 def build():
     b = nh.MeshBuilder()
-    H = 0.34                              # height of the trunk axis: carried high on upright legs
-    b.add(nh.tube([(0, -0.48, H + 0.02), (0, -0.22, H + 0.04), (0, 0.12, H + 0.04), (0, 0.36, H + 0.02)],
-                  [0.11, 0.13, 0.13, 0.10], sides=16, scale_xy=(1.05, 0.95)), TOP)
+    H = 0.44                              # trunk axis: hip ~0.19 of length on long upright legs (Brochu 2013 skeletal)
+    b.add(nh.tube([(0, -0.50, H + 0.01), (0, -0.34, H + 0.03), (0, -0.12, H + 0.04), (0, 0.10, H + 0.04),
+                   (0, 0.28, H + 0.03), (0, 0.38, H + 0.02)],
+                  [0.10, 0.13, 0.15, 0.15, 0.125, 0.105], sides=24, scale_xy=(1.12, 0.92)), TOP)
     # long tail, held up and only drooping toward the tip
     pts = [(0, 0.32, H + 0.02), (0.01, 0.62, H - 0.01), (0.04, 0.92, H - 0.06), (0.07, 1.20, H - 0.12),
            (0.08, 1.42, H - 0.17)]
-    b.add(nh.tube(pts, [0.09, 0.07, 0.05, 0.03, 0.01], sides=12, scale_xy=(0.6, 1.1)), TOP)
+    b.add(nh.tube(pts, [0.10, 0.075, 0.052, 0.03, 0.01], sides=16, scale_xy=(0.8, 1.05)), TOP)
     # neck and the deep, narrow head
     b.add(nh.tube([(0, -0.45, H + 0.03), (0, -0.64, H + 0.06)], [0.10, 0.085], sides=14), TOP)
-    b.add(nh.ellipsoid((0, -0.70, H + 0.08), (0.085, 0.10, 0.08)), TOP)                     # skull table
-    b.add(nh.tube([(0, -0.74, H + 0.06), (0, -0.92, H + 0.03), (0, -1.08, H + 0.0)], [0.075, 0.062, 0.045],
-                  sides=14, scale_xy=(0.62, 1.1)), TOP)                                        # tall, narrow snout
-    b.add(nh.ellipsoid((0, -1.08, H - 0.005), (0.033, 0.05, 0.048)), TOP)
+    b.add(nh.ellipsoid((0, -0.70, H + 0.06), (0.085, 0.11, 0.10)), TOP)                     # skull table
+    b.add(nh.tube([(0, -0.74, H + 0.07), (0, -0.92, H + 0.025), (0, -1.08, H - 0.005)], [0.085, 0.058, 0.036],
+                  sides=16, scale_xy=(0.62, 1.15)), TOP)                                        # tall, narrow snout
+    b.add(nh.ellipsoid((0, -1.08, H - 0.012), (0.03, 0.045, 0.04)), TOP)
     b.add(nh.tube([(0, -0.68, H - 0.03), (0, -1.06, H - 0.045)], [0.06, 0.035], sides=12, scale_xy=(0.7, 0.6)),
           BELLY)                                                                               # lower jaw
     for sx in (-1, 1):
         b.add(nh.ellipsoid((sx * 0.05, -0.72, H + 0.14), (0.03, 0.035, 0.025)), TOP)        # eye bosses
     # upright legs, mid-stride; feet end in blunt hoof-like claws
     hooves = []
-    for (y, sx, st, r) in ((-0.38, -1, -0.10, 0.04), (-0.38, 1, 0.08, 0.04), (0.28, -1, 0.08, 0.055),
-                           (0.28, 1, -0.10, 0.055)):
+    for (y, sx, st, r) in ((-0.38, -1, -0.10, 0.048), (-0.38, 1, 0.08, 0.048), (0.28, -1, 0.08, 0.062),
+                           (0.28, 1, -0.10, 0.062)):
         sh = Vector((sx * 0.11, y, H))
-        kn = Vector((sx * 0.15, y + (0.05 if y > 0 else -0.02) + st * 0.4, H * 0.52))
+        kn = Vector((sx * 0.14, y + (-0.06 if y > 0 else 0.05) + st * 0.4, H * 0.5))   # knee forward, elbow back
         ft = Vector((sx * 0.15, y + st, 0.03))
-        b.add(nh.ellipsoid(tuple(sh + Vector((sx * 0.01, 0, -0.03))), (r * 1.5, r * 2.2, r * 2.2)), TOP)
-        b.add(nh.tube([tuple(sh), tuple(kn), tuple(ft)], [r * 1.3, r * 0.95, r * 0.7], sides=10), TOP)
+        b.add(nh.ellipsoid(tuple(sh + Vector((sx * 0.01, 0, -0.03))), (r * 1.1, r * 2.2, r * 2.2)), TOP)
+        b.add(nh.tube([tuple(sh), tuple(kn), tuple(ft)], [r * 1.45, r * 0.9, r * 0.65], sides=12), TOP)
         b.add(nh.ellipsoid(tuple(ft + Vector((0, -0.025, -0.008))), (r * 0.9, r * 1.4, 0.022)), TOP)
         for a in (-0.4, 0.0, 0.4):
             d = Vector((math.sin(a) * sx * 0.5, -1, 0)).normalized()

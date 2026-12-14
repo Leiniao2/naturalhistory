@@ -37,7 +37,7 @@ def extras(ctx):
     for i in range(n):
         s = 0.04 + 0.78 * i / (n - 1)
         p, up = sp.top(s, inset=0.12)
-        ln = 0.09 + 0.1 * max(0.0, 1.0 - abs(s - 0.32) * 3.0)
+        ln = 0.12 + 0.17 * max(0.0, 1.0 - abs(s - 0.42) * 2.5)
         for dx in (-0.016, 0.0, 0.016):
             b = p + Vector((dx, 0, 0))
             d = (up + Vector((dx * 14, 0.45, 0))).normalized()
@@ -68,12 +68,14 @@ def tail_bands(co, n, c):
 SPEC = th.Spec(
     name="Tianyulong",
     paint=kit.paint(back=(0.40, 0.18, 0.08), flank=(0.62, 0.34, 0.16), belly=(0.90, 0.82, 0.66), extra=tail_bands),
-    body_len=0.4, body_hw=0.13, body_hh=0.17, tail_len=1.6, tail_lift=0.12,
-    neck_len=0.26, neck_angle=42, neck_r=0.058, head_len=0.2, head_h=0.11, head_w=0.07, snout_taper=0.55,
-    head_pitch=-8, jaw_h=0.04, jaw_open=6, teeth=5, tooth_len=0.008,
-    thigh_r=0.095, shin_r=0.042, meta_r=0.027, toe_len=0.13, stride=0.16,
-    arm_len=0.24, arm_r=0.028, fingers=5, finger_len=0.055,
-    eye_r=0.026, voxel=0.009, max_tris=9000, extras=extras, detail=details,
+    # hip height = 1; 70 cm long = ~3.5 hip heights (hip ~0.29 of length, as Heterodontosaurus);
+    # tail ~0.6 of the length; neck carried low, head about at back height; short deep skull
+    body_len=0.68, body_hw=0.14, body_hh=0.2, tail_len=2.15, tail_lift=0.08,
+    neck_len=0.38, neck_angle=22, neck_r=0.064, head_len=0.3, head_h=0.16, head_w=0.095, snout_taper=0.62,
+    head_pitch=-10, jaw_h=0.05, jaw_open=4, teeth=5, tooth_len=0.008,
+    thigh_r=0.13, shin_r=0.058, meta_r=0.034, toe_len=0.2, stride=0.17,
+    arm_len=0.46, arm_r=0.04, fingers=5, finger_len=0.11,
+    eye_r=0.03, voxel=0.011, max_tris=9000, extras=extras, detail=details,
 )
 
 if __name__ == "__main__":

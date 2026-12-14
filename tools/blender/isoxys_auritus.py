@@ -25,53 +25,90 @@ import nh_edicam as ec  # noqa: E402
 import nh_edi_kit as kit  # noqa: E402
 from mathutils import Vector, Matrix  # noqa: E402
 
-SHELL = (0.86, 0.70, 0.44)
-MARGIN = (0.60, 0.42, 0.22)
+SHELL = (0.80, 0.62, 0.38)
+MARGIN = (0.58, 0.40, 0.22)
 HINGE = (0.46, 0.30, 0.14)
-LEG = (0.92, 0.80, 0.62)
-APP = (0.70, 0.44, 0.24)
-EYE = (0.05, 0.04, 0.04)
+LEG = (0.88, 0.72, 0.56)
+APP = (0.70, 0.44, 0.30)
+EYE = (0.34, 0.20, 0.13)
+
+L = 1.0      # carapace length between the spines
+H = 0.45     # carapace depth (Isoxys carapace outlines: straight hinge, semi-elliptic venter)
+W = 0.12     # half-width of the closed valves
+
+
+def depth(y):
+    u = min(1.0, abs(2 * y / L))
+    return max(0.025, H * (1.0 - u ** 2.4) ** 0.6)
+
+
+def carapace():
+    """Two convex valves as one closed shell: straight dorsal hinge (z = 0), D-shaped side
+    outline, lens-shaped cross-section."""
+    bm = bmesh.new()
+    N, M = 44, 32
+    rings = []
+    for i in range(N + 1):
+        y = -L / 2 + L * i / N
+        d = depth(y)
+        e = (1.0 - min(1.0, abs(2 * y / L)) ** 2.4) ** 0.5
+        ring = []
+        for j in range(M):
+            th = j / M * math.tau
+            z = -d * (1 - math.cos(th)) / 2
+            x = (0.006 + W * e) * math.sin(th) * (1.0 - 0.25 * ((1 - math.cos(th)) / 2) ** 3)
+            ring.append(bm.verts.new((x, y, z)))
+        rings.append(ring)
+    for r0, r1 in zip(rings, rings[1:]):
+        for j in range(M):
+            k = (j + 1) % M
+            bm.faces.new([r0[j], r0[k], r1[k], r1[j]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+    def col(co, n):
+        d = depth(co.y)
+        v = -co.z / d
+        c = nh.lerp(SHELL, MARGIN, nh.smoothstep(0.86, 0.99, v) + nh.smoothstep(0.42, 0.5, abs(co.y)))
+        # faint concentric growth/reticulation lines
+        c = nh.lerp(c, MARGIN, 0.25 * nh.smoothstep(0.8, 1.0, 0.5 + 0.5 * math.cos(v * 9 * math.tau)))
+        return nh.lerp(HINGE, c, nh.smoothstep(0.008, 0.03, abs(co.x)))
+
+    return bm, col
 
 
 def build():
     mb = nh.MeshBuilder()
+    mb.add(*carapace())
+    # anterior and posterior cardinal spines continuing the straight hinge line
+    mb.add(ec.spike((0, -0.46, -0.01), (0, -0.78, 0.035), r=0.016, sides=6), HINGE)
+    mb.add(ec.spike((0, 0.46, -0.01), (0, 0.72, 0.03), r=0.016, sides=6), HINGE)
     for s in (-1, 1):
-        v = nh.uv_ellipsoid((0, 0, 0), (0.12, 0.36, 0.22), segments=20, rings=10)
-        for p in v.verts:
-            p.co.x = abs(p.co.x) * 0.8 + 0.008
-        if s < 0:
-            nh.transform(v, Matrix.Scale(-1, 4, (1, 0, 0)))
-            bmesh.ops.reverse_faces(v, faces=v.faces)
-        nh.transform(v, Matrix.Translation((0, 0, -0.05)))
-
-        def col(co, n):
-            e = (co.y / 0.36) ** 2 + ((co.z + 0.05) / 0.22) ** 2
-            c = nh.lerp(SHELL, MARGIN, nh.smoothstep(0.75, 0.98, e))
-            return nh.lerp(HINGE, c, nh.smoothstep(0.012, 0.03, abs(co.x)))
-        mb.add(v, col)
-    mb.add(ec.spike((0, -0.3, 0.13), (0, -0.62, 0.17), r=0.018, sides=6), HINGE)
-    mb.add(ec.spike((0, 0.3, 0.13), (0, 0.66, 0.16), r=0.018, sides=6), HINGE)
-    for s in (-1, 1):
-        e0 = Vector((s * 0.03, -0.34, 0.0))
-        e1 = e0 + Vector((s * 0.03, -0.08, 0.0))
-        mb.add(nh.tube([e0, e1], [0.02, 0.018], sides=6), SHELL)
-        mb.add(nh.ellipsoid(e1 + Vector((s * 0.02, -0.03, 0)), (0.055, 0.055, 0.055), subdivisions=3), EYE)
-        b = Vector((s * 0.025, -0.3, -0.13))
-        pts = kit.curve(b, b + Vector((s * 0.03, -0.16, -0.02)), b + Vector((0, -0.2, -0.12)), 5)
-        mb.add(nh.tube(pts, [0.016, 0.014, 0.012, 0.01, 0.008, 0.0], sides=5), APP)
-        for k in range(1, 5):
+        # large spherical eyes on short stalks under the anterior spine
+        e0 = Vector((s * 0.02, -0.42, -0.1))
+        e1 = Vector((s * 0.045, -0.5, -0.1))
+        mb.add(nh.tube([e0, e1], [0.022, 0.02], sides=6), APP)
+        mb.add(nh.ellipsoid(e1 + Vector((s * 0.012, -0.045, 0)), (0.048, 0.048, 0.048), subdivisions=3), EYE)
+        # robust spiny frontal appendage, curving forward and down then hooked back
+        b = Vector((s * 0.03, -0.42, -0.2))
+        pts = kit.curve(b, b + Vector((s * 0.04, -0.2, -0.06)), b + Vector((s * 0.03, -0.14, -0.24)), 6)
+        mb.add(nh.tube(pts, [0.022, 0.02, 0.018, 0.015, 0.012, 0.008, 0.0], sides=6), APP)
+        for k in range(1, 6):
             p = pts[k]
-            mb.add(ec.spike(p, p + Vector((-s * 0.015, 0.03, -0.035)), r=0.004, sides=3), LEG, smooth=False)
-        for k in range(9):
-            y = -0.22 + k * 0.05
-            p0 = Vector((s * 0.02, y, -0.18))
-            mb.add(ec.jointed_leg([p0, p0 + Vector((s * 0.02, 0.01, -0.05)), p0 + Vector((s * 0.01, 0.03, -0.09))],
-                                  r0=0.007, r1=0.003, sides=4), LEG)
+            mb.add(ec.spike(p, p + Vector((-s * 0.012, 0.035, 0.02)), r=0.005, sides=3), LEG, smooth=False)
+        # biramous trunk limbs just showing below the ventral gape
+        for k in range(12):
+            y = -0.3 + k * 0.055
+            d = depth(y)
+            p0 = Vector((s * 0.03, y, -d * 0.8))
+            mb.add(ec.jointed_leg([p0, p0 + Vector((s * 0.02, 0.01, -d * 0.18)), p0 + Vector((s * 0.01, 0.03, -d * 0.28))],
+                                  r0=0.008, r1=0.003, sides=4), LEG)
     for s in (-1, 1):
         f = ec.paddle(0.08, 0.025, n=8, taper=0.5, thickness=0.006)
         nh.transform(f, Matrix.Rotation(math.radians(70), 4, "Z"))
         ec.mirror(f, s)
-        nh.transform(f, Matrix.Translation((s * 0.01, 0.34, -0.12)))
+        nh.transform(f, Matrix.Translation((s * 0.01, 0.42, -0.08)))
         mb.add(f, LEG, smooth=False)
     return ec.centre(mb.to_object("Isoxys", roughness=0.35))
 

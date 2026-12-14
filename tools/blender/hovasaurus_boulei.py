@@ -22,16 +22,20 @@ import nh_per_tetra as pt  # noqa: E402
 
 SPEC = pt.Spec(
     name="Hovasaurus",
+    # trunk an egg section slightly wider than deep; the tail (~0.62 L) tall and thin, a little
+    # less deep than the trunk, staying deep almost to its rounded tip (Currie 1981 tall neural
+    # spines and haemal arches; Hovasaurus_Scale.svg silhouette)
     torso=[
         (-0.40, 0.0, 0.035, 0.035),
-        (-0.32, 0.0, 0.055, 0.050),
-        (-0.18, 0.0, 0.065, 0.055),
-        (-0.04, 0.0, 0.058, 0.052),
-        (0.04, 0.0, 0.040, 0.050),
-        (0.20, 0.0, 0.022, 0.055),
-        (0.50, 0.0, 0.014, 0.058),
-        (0.80, 0.0, 0.009, 0.042),
-        (1.00, 0.0, 0.004, 0.025),
+        (-0.32, 0.0, 0.058, 0.054),
+        (-0.18, 0.0, 0.070, 0.062),
+        (-0.04, 0.0, 0.062, 0.058),
+        (0.04, 0.0, 0.042, 0.052),
+        (0.20, 0.0, 0.022, 0.050),
+        (0.50, 0.0, 0.015, 0.046),
+        (0.80, 0.0, 0.010, 0.038),
+        (0.96, 0.0, 0.006, 0.028),
+        (1.03, 0.0, 0.003, 0.014),
         (1.06, 0.0, 0.0, 0.0),
     ],
     head=[
@@ -42,10 +46,12 @@ SPEC = pt.Spec(
         (-0.585, -0.002, 0.0, 0.0),
     ],
     teeth=[(-0.57, -0.47, 8, 0.008, 0.0018, True)],
-    fore=pt.Limb(y=-0.28, z=-0.01, x=0.045, upper=0.05, lower=0.05, sprawl=1.0, r=0.012, grounded=False,
-                 foot=(0.012, 0.016, 0.005), toe_len=0.02, toe_r=0.003, claw=0.0),
-    hind=pt.Limb(y=-0.02, z=-0.01, x=0.04, upper=0.06, lower=0.06, sprawl=1.0, r=0.016, grounded=False,
-                 foot=(0.02, 0.03, 0.006), paddle=True, claw=0.0),
+    # limbs (Currie 1981 / Hovasaurus_Scale.svg silhouette): lizard-sized, not vestigial; hind limb
+    # ~0.15 L with a long webbed foot, forelimb shorter; swept back along the body while swimming
+    fore=pt.Limb(y=-0.28, z=-0.01, x=0.05, upper=0.075, lower=0.065, sprawl=1.0, r=0.017, grounded=False,
+                 foot=(0.02, 0.028, 0.006), toe_len=0.03, toe_r=0.0045, claw=0.3),
+    hind=pt.Limb(y=-0.02, z=-0.01, x=0.045, upper=0.095, lower=0.085, sprawl=1.0, r=0.023, grounded=False,
+                 foot=(0.026, 0.044, 0.006), paddle=True, claw=0.0),
     eye=(0.026, -0.46, 0.022, 0.010), nostril=(0.008, -0.57, 0.008),
     back=(0.22, 0.24, 0.15), flank=(0.36, 0.38, 0.24), belly=(0.74, 0.76, 0.58), mark=(0.10, 0.11, 0.07),
     pattern="bands", pattern_freq=28.0, pattern_amount=0.5,

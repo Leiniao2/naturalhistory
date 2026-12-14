@@ -47,7 +47,7 @@ EYE = (0.03, 0.02, 0.02)
 NOSE = (0.22, 0.15, 0.12)
 
 VOXEL = 0.0075
-BODY_TRIS = 22500
+BODY_TRIS = 18500
 
 
 # ---------------------------------------------------------------- helpers
@@ -106,25 +106,25 @@ class Parts(nh.MeshBuilder):
 # ---------------------------------------------------------------- anatomy
 
 LEGS = {  # name: (x, y, stride) — pacing: both left legs forward, both right legs back
-    "lf": (-0.085, -0.25, -0.09), "lh": (-0.085, 0.27, -0.07),
-    "rf": (0.085, -0.25, 0.07), "rh": (0.085, 0.27, 0.08),
+    "lf": (-0.085, -0.28, -0.09), "lh": (-0.085, 0.30, -0.07),
+    "rf": (0.085, -0.28, 0.07), "rh": (0.085, 0.30, 0.08),
 }
 HEAD = Vector((0, -0.66, 2.06))   # back of the skull
-NECK = [(0, -0.22, 1.28), (0, -0.32, 1.48), (0, -0.43, 1.70), (0, -0.54, 1.90), (0, -0.62, 2.03)]
-NECK_R = [0.14, 0.105, 0.08, 0.065, 0.058]
+NECK = [(0, -0.25, 1.28), (0, -0.345, 1.48), (0, -0.43, 1.70), (0, -0.54, 1.90), (0, -0.62, 2.03)]
+NECK_R = [0.15, 0.112, 0.083, 0.066, 0.058]
 
 
 def torso(b):
-    b.add(oriented((0, 0.02, 1.20), (0.16, 0.36, 0.18), pitch=-14, segments=24, rings=16))  # barrel, sloping
-    b.add(oriented((0, -0.18, 1.20), (0.17, 0.20, 0.21)))                 # deep chest
-    b.add(oriented((0, -0.20, 1.40), (0.07, 0.14, 0.08), pitch=-25))      # high withers
-    b.add(oriented((0, 0.28, 1.10), (0.135, 0.14, 0.13)))                 # low croup
+    b.add(oriented((0, 0.02, 1.20), (0.16, 0.40, 0.18), pitch=-13, segments=24, rings=16))  # barrel, sloping
+    b.add(oriented((0, -0.21, 1.20), (0.17, 0.20, 0.21)))                 # deep chest
+    b.add(oriented((0, -0.23, 1.40), (0.07, 0.15, 0.08), pitch=-25))      # high withers
+    b.add(oriented((0, 0.31, 1.10), (0.135, 0.15, 0.13)))                 # low croup
     for s in (-1, 1):
-        b.add(oriented((s * 0.085, -0.24, 1.18), (0.07, 0.11, 0.17), pitch=-15))  # shoulder
-        b.add(oriented((s * 0.085, 0.27, 1.02), (0.07, 0.12, 0.15), pitch=10))    # haunch
+        b.add(oriented((s * 0.085, -0.27, 1.18), (0.07, 0.11, 0.17), pitch=-15))  # shoulder
+        b.add(oriented((s * 0.08, 0.27, 1.00), (0.07, 0.12, 0.17), pitch=8))    # haunch
     b.add(smooth_tube(NECK, NECK_R, steps=4, sides=18))
     # short upright mane along the back of the neck
-    mane = [(0, -0.18, 1.42), (0, -0.28, 1.58), (0, -0.39, 1.78), (0, -0.50, 1.96), (0, -0.58, 2.08)]
+    mane = [(0, -0.21, 1.42), (0, -0.305, 1.58), (0, -0.39, 1.78), (0, -0.50, 1.96), (0, -0.58, 2.08)]
     b.add(smooth_tube(mane, [0.022, 0.024, 0.022, 0.02, 0.015], steps=4, sides=10, scale_xy=(0.5, 1.0)), MANE)
 
 
@@ -134,31 +134,32 @@ def leg(b, name):
     if front:
         pts = [(x, y, 1.15), (x, y + 0.01, 0.92), (x, y + stride * 0.4, 0.60), (x, y + stride * 0.6, 0.48),
                (x, y + stride * 0.9, 0.14), (x, y + stride, 0.05)]
-        radii = [0.06, 0.045, 0.028, 0.03, 0.02, 0.019]
+        radii = [0.065, 0.05, 0.034, 0.034, 0.026, 0.024]
         knee = Vector((x, y + stride * 0.5, 0.54))
     else:
-        pts = [(x, y, 1.05), (x, y - 0.04, 0.82), (x, y + 0.08 + stride * 0.4, 0.60),
+        pts = [(x, y + 0.01, 1.07), (x, y - 0.025, 0.88), (x, y + 0.01 + stride * 0.2, 0.74),
+               (x, y + 0.08 + stride * 0.4, 0.60),
                (x, y + 0.05 + stride * 0.7, 0.38), (x, y + stride * 0.9, 0.14), (x, y + stride, 0.05)]
-        radii = [0.075, 0.055, 0.03, 0.026, 0.02, 0.019]
+        radii = [0.085, 0.072, 0.056, 0.038, 0.031, 0.025, 0.024]
         knee = Vector((x, y + 0.085 + stride * 0.4, 0.60))   # hock
     b.add(smooth_tube(pts, radii, steps=4, sides=14))
-    b.add(oriented(knee, (0.032, 0.034, 0.04)))                           # knobbly knee / hock
-    b.add(oriented((x, y + stride * 0.95, 0.09), (0.024, 0.026, 0.03)))  # fetlock
+    b.add(oriented(knee, (0.036, 0.038, 0.042)))                           # knobbly knee / hock
+    b.add(oriented((x, y + stride * 0.95, 0.09), (0.028, 0.03, 0.032)))  # fetlock
 
 
 def head(b):
     h = HEAD
     b.add(oriented(h + Vector((0, -0.03, 0.0)), (0.055, 0.07, 0.06), pitch=-30))           # skull
-    b.add(smooth_tube([h + Vector((0, -0.04, -0.01)), h + Vector((0, -0.12, -0.06)),
-                       h + Vector((0, -0.19, -0.10)), h + Vector((0, -0.215, -0.115))],
-                      [0.05, 0.04, 0.032, 0.022], steps=3, sides=16))                       # long muzzle
-    b.add(oriented(h + Vector((0, -0.20, -0.125)), (0.03, 0.03, 0.022)))                   # soft lips
+    b.add(smooth_tube([h + Vector((0, -0.04, -0.01)), h + Vector((0, -0.135, -0.065)),
+                       h + Vector((0, -0.215, -0.108)), h + Vector((0, -0.245, -0.123))],
+                      [0.052, 0.042, 0.033, 0.023], steps=3, sides=16))                       # long muzzle
+    b.add(oriented(h + Vector((0, -0.228, -0.133)), (0.031, 0.032, 0.023)))                   # soft lips
     b.add(oriented(h + Vector((0, -0.09, 0.025)), (0.02, 0.03, 0.022), pitch=-30))         # median bump
-    b.add(oriented(h + Vector((0, -0.05, -0.06)), (0.035, 0.06, 0.035), pitch=-30))        # jaw
+    b.add(oriented(h + Vector((0, -0.065, -0.065)), (0.036, 0.07, 0.035), pitch=-30))        # jaw
 
 
 def tail(b):
-    pts = [(0, 0.40, 1.15), (0, 0.44, 1.02), (0, 0.45, 0.85), (0, 0.45, 0.72)]
+    pts = [(0, 0.43, 1.15), (0, 0.47, 1.02), (0, 0.48, 0.85), (0, 0.48, 0.72)]
     b.add(smooth_tube(pts, [0.018, 0.012, 0.009, 0.008], steps=3, sides=8))
 
 
@@ -257,21 +258,35 @@ def details(mb):
         ear(mb, s)
         e = HEAD + Vector((s * 0.045, -0.075, -0.005))
         mb.add(oriented(e, (0.012, 0.016, 0.011), yaw=s * 20, segments=10, rings=6), EYE)
-        mb.add(oriented(HEAD + Vector((s * 0.014, -0.222, -0.098)), (0.004, 0.008, 0.003), pitch=-30,
+        mb.add(oriented(HEAD + Vector((s * 0.015, -0.252, -0.106)), (0.004, 0.008, 0.003), pitch=-30,
                         segments=8, rings=4), NOSE)
     for name, (x, y, stride) in LEGS.items():
         hy = y + stride
         for half in (-1, 1):  # cloven hooves
-            hx = x + half * 0.0105
+            hx = x + half * 0.012
             mb.add(nh.tube([(hx, hy + 0.012, 0.05), (hx, hy + 0.002, 0.026), (hx, hy - 0.012, 0.006),
                             (hx + half * 0.002, hy - 0.026, 0.0)],
-                           [0.0115, 0.0125, 0.012, 0.004], sides=8, scale_xy=(1.0, 0.8)), HOOF)
+                           [0.013, 0.014, 0.0135, 0.005], sides=8, scale_xy=(1.0, 0.8)), HOOF)
     # black tassel at the end of the tail
-    base = Vector((0, 0.45, 0.74))
+    base = Vector((0, 0.48, 0.74))
     for k in range(8):
         a = k / 8 * math.tau
         mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.018, math.sin(a) * 0.012, -0.10 - 0.02 * (k % 2)))],
                        [0.008, 0.0], sides=4), TUFT)
+
+
+LEG_DROP = 0.28   # the parts are laid out with ~30% too long legs; pull the body down onto shorter legs
+LEG_TOP = 0.95    # below this (legs), heights are compressed; above, everything moves down by LEG_DROP
+LEG_FOOT = 0.08   # hooves and pasterns keep their height
+
+
+def shorten_legs(z):
+    """Belly clearance 0.46 -> ~0.37 of the height, withers ~0.63 (photos of adult bulls)."""
+    if z >= LEG_TOP:
+        return z - LEG_DROP
+    if z <= LEG_FOOT:
+        return z
+    return LEG_FOOT + (z - LEG_FOOT) * (LEG_TOP - LEG_DROP - LEG_FOOT) / (LEG_TOP - LEG_FOOT)
 
 
 def build():
@@ -296,6 +311,8 @@ def build():
     mb.add(fused)
     details(mb)
     obj = mb.to_object("MaasaiGiraffe", roughness=0.8)
+    for v in obj.data.vertices:
+        v.co.z = shorten_legs(v.co.z)
     nh.ground_to_zero(obj)
     return obj
 
@@ -303,7 +320,7 @@ def build():
 def render_head(path):
     scene = bpy.context.scene
     cam = scene.camera
-    target = HEAD + Vector((0, -0.08, -0.03))
+    target = HEAD + Vector((0, -0.08, -0.03 - LEG_DROP))
     cam.location = target + Vector((0.45, -0.5, 0.15))
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
     out = Path(path)

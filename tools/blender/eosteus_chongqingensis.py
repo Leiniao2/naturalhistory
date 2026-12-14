@@ -36,11 +36,11 @@ import nh_early_fish as ef  # noqa: E402
 
 NAME = "Eosteus"
 
-BACK = (0.30, 0.27, 0.24)
-FLANK = (0.55, 0.50, 0.44)
-BELLY = (0.82, 0.78, 0.70)
+BACK = (0.33, 0.30, 0.22)
+FLANK = (0.58, 0.52, 0.40)
+BELLY = (0.86, 0.74, 0.66)
 BLOTCH = (0.22, 0.20, 0.18)
-BONE = (0.58, 0.53, 0.45)
+BONE = (0.60, 0.53, 0.40)
 BONE_DARK = (0.36, 0.32, 0.27)
 SUTURE = (0.14, 0.12, 0.10)
 MOUTH = (0.10, 0.07, 0.06)
@@ -52,21 +52,21 @@ PLATE = (0.66, 0.60, 0.50)
 
 # deep, compact spindle with a big head
 PROF = ef.Profile([
-    (-0.75, 0.012, 0.014, 0.014, -0.010),
-    (-0.725, 0.062, 0.068, 0.058, -0.004),
-    (-0.66, 0.110, 0.120, 0.100, 0.004),
-    (-0.56, 0.142, 0.158, 0.135, 0.010),
-    (-0.42, 0.155, 0.180, 0.155, 0.014),
-    (-0.22, 0.142, 0.172, 0.150, 0.018),
-    (0.00, 0.110, 0.135, 0.118, 0.026),
-    (0.20, 0.070, 0.085, 0.074, 0.046),
-    (0.32, 0.046, 0.056, 0.048, 0.072),
-    (0.52, 0.022, 0.028, 0.022, 0.140),
-    (0.75, 0.004, 0.006, 0.005, 0.240),
-], power=lambda y: 2.4 if y < -0.45 else 2.15)
+    (-0.75, 0.010, 0.010, 0.012, -0.040),
+    (-0.725, 0.036, 0.034, 0.040, -0.034),
+    (-0.66, 0.068, 0.078, 0.072, -0.016),
+    (-0.56, 0.094, 0.114, 0.104, -0.002),
+    (-0.42, 0.108, 0.138, 0.118, 0.010),
+    (-0.25, 0.104, 0.140, 0.120, 0.016),
+    (-0.05, 0.090, 0.125, 0.105, 0.024),
+    (0.15, 0.065, 0.090, 0.075, 0.040),
+    (0.30, 0.042, 0.058, 0.048, 0.065),
+    (0.50, 0.020, 0.030, 0.022, 0.135),
+    (0.75, 0.004, 0.006, 0.005, 0.270),
+], power=lambda y: 2.15 if y < -0.45 else 2.05)
 
 Y_HEAD = -0.40
-EYE_Y = -0.615
+EYE_Y = -0.635
 
 HEAD_PLATES = [(-0.70, 0.0), (-0.62, 0.3), (-0.55, 0.0), (-0.48, 0.32), (-0.44, 0.0), (-0.60, 0.9),
                (-0.48, 1.0), (-0.64, 1.4), (-0.50, 1.6), (-0.60, 2.2), (-0.46, 2.4)]
@@ -112,8 +112,8 @@ def fins(mb):
         u = i / 9
         y = 0.30 + 0.45 * u
         axis.append((0.0, y, PROF.bot(y) + 0.005))
-        L = 0.22 * math.sin(math.pi * min(1.0, u * 1.05) ** 0.75) ** 1.2 * (1 - 0.35 * u) + 0.004
-        edge.append((0.0, y + 0.55 * L, PROF.bot(y) - L))
+        L = 0.21 * math.sin(math.pi * min(1.0, u * 1.05) ** 0.75) ** 1.2 * (1 - 0.35 * u) + 0.004
+        edge.append((0.0, y + 0.95 * L, PROF.bot(y) - L))
     ef.caudal_web(mb, axis, edge, plain(), rows=2)
     # caudal fulcra: a row of ridge scales along the top of the upper lobe
     for i in range(8):
@@ -151,11 +151,11 @@ def dorsal_plates(mb):
 def build():
     mb = nh.MeshBuilder()
     ef.head_shell(mb, PROF, Y_HEAD, head_color, ny=14, na=24, grow=0.005)
-    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.75, 34, 18, scale_color, lift=0.004, fade_y=(0.45, 0.72))
+    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.75, 44, 20, scale_color, lift=0.004, fade_y=(0.45, 0.72))
     dorsal_plates(mb)
     fins(mb)
     ef.mouth_line(mb, PROF, -0.74, -0.58, mouth_z, MOUTH, grow=0.005)
-    ef.surface_eye(mb, PROF, EYE_Y, 0.32, 0.045, (0.95, -0.25, 0.2), iris=(0.60, 0.54, 0.36))
+    ef.surface_eye(mb, PROF, EYE_Y, 0.55, 0.042, (0.9, -0.25, 0.35), iris=(0.60, 0.54, 0.36))
     obj = mb.to_object(NAME, roughness=0.45)
     vs = obj.data.vertices
     ys, zs = [v.co.y for v in vs], [v.co.z for v in vs]

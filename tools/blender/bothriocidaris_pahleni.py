@@ -27,20 +27,21 @@ import nh_model as nh  # noqa: E402
 import nh_b2_ordovician_kit as kit  # noqa: E402
 
 NAME = "BothriocidarisPahleni"
-INTER = (0.56, 0.26, 0.26)
+INTER = (0.62, 0.34, 0.30)
 AMBU = (0.80, 0.56, 0.48)
 SUTURE = (0.28, 0.12, 0.12)
 SPINE = (0.86, 0.72, 0.62)
 SPINE_TIP = (0.98, 0.92, 0.84)
 
 RAD = 0.42
-C = Vector((0, 0, RAD * 0.86 + 0.02))
-ROWS = 9
+SQ = 0.94  # globular test, height/diameter ~0.9-0.95 (Estonian museum specimens)
+C = Vector((0, 0, RAD * SQ + 0.02))
+ROWS = 12
 
 
 def cell(co):
     d = co - C
-    d = Vector((d.x, d.y, d.z / 0.86)).normalized()
+    d = Vector((d.x, d.y, d.z / SQ)).normalized()
     lat = math.acos(max(-1.0, min(1.0, d.z)))          # 0 top .. pi bottom
     phi = math.atan2(d.y, d.x) % math.tau
     sector = phi / math.tau * 10                          # 10 zones: amb, inter, amb...
@@ -51,7 +52,7 @@ def cell(co):
     return amb, f, row, lat
 
 
-def col(co, n):
+def plate_edge(co):
     amb, f, row, lat = cell(co)
     if amb:
         sub = f * 2
@@ -61,7 +62,11 @@ def col(co, n):
         fx = f
         rr = row
     fy = rr - math.floor(rr)
-    edge = min(fx, 1 - fx, fy, 1 - fy)
+    return amb, min(fx, 1 - fx, fy, 1 - fy), lat
+
+
+def col(co, n):
+    amb, edge, lat = plate_edge(co)
     c = AMBU if amb else INTER
     c = nh.lerp(c, SUTURE, 1.0 - nh.smoothstep(0.0, 0.08, edge))
     if lat < 0.18 or lat > math.pi - 0.25:
@@ -71,7 +76,15 @@ def col(co, n):
 
 def build():
     mb = nh.MeshBuilder()
-    mb.add(nh.ellipsoid(tuple(C), (RAD, RAD, RAD * 0.86), subdivisions=5), col)
+    test = nh.ellipsoid(tuple(C), (RAD, RAD, RAD * SQ), subdivisions=6)
+    # each plate a low rounded dome with sunken sutures (the fossils are strongly knobbly)
+    for v in test.verts:
+        amb, edge, lat = plate_edge(v.co)
+        if 0.18 < lat < math.pi - 0.25:
+            nrm = (v.co - C)
+            nrm = Vector((nrm.x, nrm.y, nrm.z / SQ ** 2)).normalized()
+            v.co += nrm * (0.026 * math.sqrt(nh.smoothstep(0.0, 0.32, edge)) - 0.012)
+    mb.add(test, col)
     # spines: one per plate centre
     for zone in range(10):
         amb = zone % 2 == 0
@@ -84,15 +97,24 @@ def build():
                 lat = rr / ROWS * math.pi
                 phi = (zone + (cc + 0.5) / cols) / 10 * math.tau
                 d = Vector((math.sin(lat) * math.cos(phi), math.sin(lat) * math.sin(phi), math.cos(lat)))
-                p = C + Vector((d.x * RAD, d.y * RAD, d.z * RAD * 0.86))
-                nrm = Vector((d.x, d.y, d.z / 0.86)).normalized()
+                p = C + Vector((d.x * RAD, d.y * RAD, d.z * RAD * SQ)) + nrm * 0.012
+                nrm = Vector((d.x, d.y, d.z / SQ)).normalized()
                 if p.z < 0.08:
                     continue
-                L = 0.10 if not amb else 0.07
+                L = 0.075 if not amb else 0.055
                 mb.add(nh.ellipsoid(tuple(p), (0.022, 0.022, 0.022), 1), SPINE)
                 mb.add(nh.tube([p, p + nrm * L], [0.014, 0.0], sides=5),
                        lambda co, n, p=p, L=L: nh.lerp(SPINE, SPINE_TIP, min(1.0, (co - p).length / L)))
-    return kit.finish_fixed(mb, NAME)
+    obj = kit.finish_fixed(mb, NAME)
+    # the fine icosphere keeps the plate domes crisp; collapse flat areas back to ~10k tris
+    import bpy
+    n = sum(len(p.vertices) - 2 for p in obj.data.polygons)
+    if n > 10000:
+        mod = obj.modifiers.new("decimate", "DECIMATE")
+        mod.ratio = 10000 / n
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+    return obj
 
 
 if __name__ == "__main__":

@@ -30,12 +30,15 @@ PARAMS = dict(
     fringe=(0.62, 0.58, 0.46),
     under=(0.36, 0.32, 0.25),
     ceph_w=0.40, ceph_l=0.42, fringe_w=0.11, fringe_w_side=0.08,
-    thorax_w=0.25, thorax_w_back=0.20,
+    # Owen 1980 pl. 90 fig. 1: thorax+pygidium ~0.9x cephalon length, thorax nearly as wide as the
+    # inner cephalon with gently bowed sides, short semicircular pygidium
+    thorax_l=0.25, pyg_l=0.12, thorax_w=0.30, thorax_w_back=0.27,
+    thorax_bow=0.022, pyg_round=1.0,
     pit_rows=(0.12, 0.32, 0.66, 0.86),   # E1, E2 | girder | I1, I2
     girder=0.49,
     pits_per_row=30,
     fringe_slope=0.03, fringe_droop=0.02,
-    glabella_h=0.09, glabella_w=0.105, cheek_h=0.075,
+    glabella_h=0.08, glabella_w=0.145, cheek_h=0.09,
     eye_tubercles=True, median_tubercle=True,
     spine_len=1.10, spine_r=0.021, spine_spread=0.16,
 )

@@ -105,10 +105,10 @@ def caudal():
     above the axis, a weak lower lobe and a small terminal lobe."""
     yr = 0.66
     top_root, bot_root = (yr, top_z(yr) - 0.015), (yr, bot_z(yr) + 0.015)
-    tip = (Y_END + 0.04, zc(Y_END) + 0.02)
+    tip = (Y_END + 0.06, zc(Y_END) + 0.06)          # upper lobe raised ~10 deg, as in nurse sharks
     term = (Y_END - 0.04, zc(Y_END) - 0.07)       # terminal lobe below the tip
     notch = (Y_END - 0.10, zc(0.92) - 0.035)        # subterminal notch
-    low = (0.80, bot_z(0.80) - 0.085)               # weak ventral lobe
+    low = (0.80, bot_z(0.80) - 0.1)                 # weak ventral lobe
     pts = ([top_root] + om.curve(top_root, tip, -0.04, 7) + om.curve(tip, term, 0.1, 3)
            + om.curve(term, notch, 0.0, 2) + om.curve(notch, low, 0.06, 4) + om.curve(low, bot_root, -0.05, 4))
     th = [0.06 - 0.018 * min(1.0, (u - yr) / 0.35) for u, _ in pts]

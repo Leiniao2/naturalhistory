@@ -33,7 +33,7 @@ SEG_DARK = (0.52, 0.42, 0.26)
 LIMB = (0.90, 0.78, 0.60)
 EYE = (0.05, 0.04, 0.03)
 
-CY, CL, CW, CH = -0.22, 0.56, 0.11, 0.14
+CY, CL, CW, CH = -0.30, 0.56, 0.085, 0.13
 
 
 def carapace_col(co, n):
@@ -55,36 +55,53 @@ def build():
         k = min(1.0, k) * (1 - 0.6 * t ** 4)
         v.co.x *= k
         v.co.z *= k
+        # bivalved: the two thin valves flare apart toward their free ventral margins,
+        # which run nearly straight; the dorsal hinge is a low keel
+        if v.co.z < 0:
+            d = -v.co.z / CH
+            v.co.x *= 1.0 + 0.35 * d
+            v.co.z *= 0.85
+        else:
+            v.co.x *= 1.0 - 0.25 * (v.co.z / CH) ** 2
+        # posterior end drawn into a point, front blunt
+        if v.co.y > 0:
+            v.co.y *= 1.0 + 0.10 * (v.co.y / CL) ** 3
         v.co.y += CY
     mb.add(bm, carapace_col)
     # limbs underneath
     for k in range(9):
         y = CY - CL * 0.55 + k * CL * 1.1 / 8
         for sx in (-1, 1):
-            p = Vector((sx * 0.03, y, -0.09))
+            p = Vector((sx * 0.035, y, -0.06))
             mb.add(nh.tube([p, p + Vector((sx * 0.03, 0.02, -0.06))], [0.016, 0.004], sides=5,
                            scale_xy=(0.4, 1.0)), LIMB)
-    # eyes and antennae at the front
+    # rostral plate over the head, stalked eyes and antennae peeking out in front
+    yf = CY - CL
+    mb.add(nh.tube([(0, yf + 0.14, 0.05), (0, yf + 0.02, 0.035), (0, yf - 0.07, 0.02)], [0.03, 0.022, 0.0],
+                   sides=8, scale_xy=(1.0, 0.45)), SHELL)
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.03, CY - CL * 0.80, 0.0), (0.02, 0.025, 0.02), 2), EYE)
-        p = Vector((sx * 0.02, CY - CL * 0.85, -0.03))
-        mb.add(nh.tube([p, p + Vector((sx * 0.05, -0.12, -0.01)), p + Vector((sx * 0.09, -0.22, 0.0))],
+        p = Vector((sx * 0.025, yf + 0.03, 0.0))
+        e = p + Vector((sx * 0.025, -0.06, 0.01))
+        mb.add(nh.tube([p, e], [0.012, 0.012], sides=6), LIMB)
+        mb.add(nh.ellipsoid(e + Vector((sx * 0.004, -0.012, 0)), (0.02, 0.022, 0.018), 2), EYE)
+        p = Vector((sx * 0.02, yf + 0.02, -0.04))
+        mb.add(nh.tube([p, p + Vector((sx * 0.05, -0.14, -0.01)), p + Vector((sx * 0.09, -0.26, 0.0))],
                        [0.007, 0.004, 0.0], sides=4), LIMB)
-    # short abdomen
-    y = CY + CL * 0.88
-    r = 0.045
-    for i in range(5):
-        L = 0.07
-        mb.add(nh.tube([(0, y - 0.01, -0.01), (0, y + L, -0.012)], [r, r * 0.92], sides=12),
+    # abdomen: six free ringed segments, longer than the old stub
+    y = CY + CL * 0.93
+    r = 0.05
+    for i in range(6):
+        L = 0.085
+        mb.add(nh.tube([(0, y - 0.012, -0.01), (0, y + L, -0.012)], [r, r * 0.93], sides=12),
                lambda co, n, y=y, L=L: nh.lerp(SEG, SEG_DARK, nh.smoothstep(y + L * 0.7, y + L, co.y)))
         y += L
-        r *= 0.92
-    # furca: two slender spines spreading apart, plus a short telson
+        r *= 0.93
+    # telson and long styliform furcal rami
     base = Vector((0, y - 0.01, -0.012))
-    mb.add(nh.tube([base, base + Vector((0, 0.06, 0))], [0.02, 0.0], sides=6), SEG_DARK)
+    mb.add(nh.tube([base, base + Vector((0, 0.08, 0))], [0.022, 0.0], sides=6), SEG_DARK)
     for sx in (-1, 1):
-        mb.add(nh.tube([base + Vector((sx * 0.012, 0, 0)), base + Vector((sx * 0.05, 0.14, 0.0)),
-                        base + Vector((sx * 0.08, 0.26, 0.01))], [0.012, 0.008, 0.0], sides=5), SEG_DARK)
+        mb.add(nh.tube([base + Vector((sx * 0.012, 0, 0)), base + Vector((sx * 0.04, 0.16, 0.0)),
+                        base + Vector((sx * 0.07, 0.36, 0.01))], [0.013, 0.008, 0.0], sides=6), SEG_DARK)
     return kit.finish_swim(mb, NAME, roughness=0.35)
 
 

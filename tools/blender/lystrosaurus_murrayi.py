@@ -79,13 +79,27 @@ def decimate(bm, max_tris):
 SNOUT_TIP = Vector((0.0, -0.735, 0.195))     # front-bottom corner of the beak
 EYE_C = Vector((0.074, -0.600, 0.430))
 TUSK_ROOT = Vector((0.064, -0.655, 0.255))
-TUSK_TIP = Vector((0.068, -0.684, 0.170))
+TUSK_TIP = Vector((0.068, -0.680, 0.192))   # short: tips just below the beak line
 CLAWS = []      # (base, direction, radius)
 
 # the head is built at 1:1, then enlarged a little about the back of the skull
 HEAD_PIVOT = Vector((0.0, -0.46, 0.34))
-HEAD = Matrix.Translation(HEAD_PIVOT) @ Matrix.Scale(1.12, 4) @ Matrix.Translation(-HEAD_PIVOT)
+# body and head raised on longer legs (mounts and restorations: belly clearance ~0.3 of the
+# height, not 0.13); feet stay on the ground
+LIFT = 0.06
+HEAD = (Matrix.Translation((0, 0, LIFT)) @ Matrix.Translation(HEAD_PIVOT) @ Matrix.Scale(1.12, 4)
+        @ Matrix.Translation(-HEAD_PIVOT))
 HEAD_INV = HEAD.inverted()
+
+
+class _Lifted:
+    """Adds parts to a MeshBuilder raised by LIFT."""
+
+    def __init__(self, b):
+        self.b = b
+
+    def add(self, bm, *a, **k):
+        return self.b.add(nh.transform(bm, Matrix.Translation((0, 0, LIFT))), *a, **k)
 
 
 def H(bm):
@@ -110,9 +124,9 @@ def body(b):
     # deep barrel trunk, slightly higher over the hips
     def barrel(n):
         return 1.0 + 0.08 * max(0.0, -n.z) + 0.05 * max(0.0, n.y) * max(0.0, n.z)
-    b.add(oriented((0, 0.02, 0.265), (0.215, 0.36, 0.185), pitch=-3, segments=32, rings=22, deform=barrel), HIDE)
-    b.add(oriented((0, -0.26, 0.262), (0.195, 0.19, 0.170)), HIDE)        # chest and shoulders
-    b.add(oriented((0, 0.27, 0.270), (0.175, 0.17, 0.160)), HIDE)         # hips
+    b.add(oriented((0, 0.02, 0.265), (0.188, 0.36, 0.180), pitch=-3, segments=32, rings=22, deform=barrel), HIDE)
+    b.add(oriented((0, -0.27, 0.282), (0.172, 0.20, 0.178)), HIDE)   # (raised: no dip behind the neck)        # chest and shoulders
+    b.add(oriented((0, 0.27, 0.270), (0.158, 0.17, 0.155)), HIDE)         # hips
     b.add(nh.tube([(0, 0.36, 0.28), (0, 0.46, 0.25), (0, 0.53, 0.20), (0, 0.56, 0.18)],
                   [0.085, 0.055, 0.025, 0.0], sides=14), HIDE)            # stub of a tail
     b.add(nh.tube([(0, -0.30, 0.30), (0, -0.42, 0.33), (0, -0.50, 0.35)], [0.15, 0.13, 0.11], sides=18), HIDE)  # neck
@@ -140,15 +154,17 @@ def head(b):
 def limbs(b):
     for s in (-1, 1):
         # forelimb: sprawling, humerus out sideways, elbow bent, broad digging hand
-        limb(b, [(s * 0.13, -0.27, 0.24), (s * 0.26, -0.29, 0.19), (s * 0.29, -0.32, 0.10),
-                 (s * 0.29, -0.35, 0.035)], [0.075, 0.060, 0.050, 0.044],
-             (s * 0.295, -0.375, 0.022), (0.052, 0.058, 0.022), 5, s, 0.030, 0.014, s * -8)
+        # (semi-sprawling: elbow out, hand back under the shoulder; was a full sprawl, w/l 0.53)
+        L = LIFT
+        limb(b, [(s * 0.12, -0.27, 0.24 + L), (s * 0.22, -0.29, 0.18 + 0.6 * L), (s * 0.235, -0.32, 0.10 + 0.3 * L),
+                 (s * 0.235, -0.35, 0.035)], [0.068, 0.056, 0.047, 0.042],
+             (s * 0.24, -0.375, 0.022), (0.052, 0.058, 0.022), 5, s, 0.030, 0.014, s * -8)
         # hind limb: more upright, under the hips
-        limb(b, [(s * 0.12, 0.25, 0.25), (s * 0.21, 0.19, 0.15), (s * 0.22, 0.25, 0.08),
-                 (s * 0.22, 0.24, 0.035)], [0.095, 0.068, 0.054, 0.046],
-             (s * 0.225, 0.205, 0.022), (0.050, 0.064, 0.022), 5, s, 0.032, 0.014, s * -10)
-        b.add(oriented((s * 0.15, 0.24, 0.24), (0.08, 0.12, 0.10), pitch=15), HIDE)   # thigh muscle
-        b.add(oriented((s * 0.17, -0.27, 0.23), (0.08, 0.08, 0.08)), HIDE)            # shoulder
+        limb(b, [(s * 0.11, 0.25, 0.25 + L), (s * 0.18, 0.19, 0.15 + 0.6 * L), (s * 0.19, 0.25, 0.08 + 0.3 * L),
+                 (s * 0.19, 0.24, 0.035)], [0.088, 0.064, 0.051, 0.044],
+             (s * 0.195, 0.205, 0.022), (0.050, 0.064, 0.022), 5, s, 0.032, 0.014, s * -10)
+        b.add(oriented((s * 0.13, 0.24, 0.24 + L), (0.07, 0.12, 0.10), pitch=15), HIDE)   # thigh muscle
+        b.add(oriented((s * 0.15, -0.27, 0.23 + L), (0.07, 0.08, 0.08)), HIDE)            # shoulder
 
 
 # ---------------------------------------------------------------- skin
@@ -176,7 +192,7 @@ def sculpt(bm):
         if -0.48 < co.y < -0.30:
             d -= 0.0018 * nh.smoothstep(0.6, 0.95, 0.5 + 0.5 * math.sin(co.y * 105.0 + co.z * 20.0))
         # wrinkles over the elbows and knees
-        if co.z < 0.22 and abs(co.x) > 0.17:
+        if co.z < 0.22 and abs(co.x) > 0.15:
             d -= 0.002 * nh.smoothstep(0.6, 0.95, 0.5 + 0.5 * math.sin(co.z * 160.0))
         # beak: smooth horny surface with a rim ridge
         if beak_mask(co) > 0.5:
@@ -206,7 +222,7 @@ def paint(co, n):
 def build():
     CLAWS.clear()
     b = nh.MeshBuilder()
-    body(b)
+    body(_Lifted(b))
     head(b)
     limbs(b)
     fused = b.fuse(voxel=0.0055, smooth=5, smooth_factor=0.5)
@@ -219,7 +235,7 @@ def build():
         root = HEAD @ (TUSK_ROOT * Vector((sx, 1, 1)))
         tip = HEAD @ (TUSK_TIP * Vector((sx, 1, 1)))
         mid = root.lerp(tip, 0.5) + Vector((0, -0.006, 0))
-        mb.add(nh.tube([root + Vector((0, 0.004, 0.02)), mid, tip], [0.021, 0.017, 0.0], sides=12),
+        mb.add(nh.tube([root + Vector((0, 0.004, 0.02)), mid, tip], [0.016, 0.013, 0.0], sides=12),
                nh.horn_gradient(root, tip, nh.contrast(TUSK, HIDE), TUSK_TIP_COL, start=0.25), alpha=nh.IVORY_ALPHA)
         e = EYE_C * Vector((sx, 1, 1))
         mb.add(H(nh.ellipsoid(e, (0.023, 0.025, 0.022), subdivisions=2)), EYE)

@@ -25,17 +25,43 @@ from mathutils import Vector  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="AiluravusMacrurus",
-    length=0.42, shoulder=0.24, hip=0.27, width=0.08, depth=0.085, arch=0.02,
-    fore_r=0.025, hind_r=0.035, shin=0.6, foot="paw", foot_r=0.025, toes=5, hock=0.4, stride=0.05,
-    neck_len=0.08, neck_angle=30, neck_r=0.055,
-    head_len=0.15, head_w=0.4, head_h=0.38, snout=0.45, snout_r=(0.28, 0.18), snout_tilt=20, jaw=0.6, jaw_r=0.16,
+    length=0.38, shoulder=0.25, hip=0.28, width=0.095, depth=0.1, arch=0.03,
+    fore_r=0.028, hind_r=0.04, shin=0.6, foot="paw", foot_r=0.025, toes=5, hock=0.4, stride=0.05,
+    neck_len=0.08, neck_angle=30, neck_r=0.075,
+    head_len=0.17, head_w=0.44, head_h=0.42, snout=0.45, snout_r=(0.3, 0.2), snout_tilt=20, jaw=0.6, jaw_r=0.16,
     ear=0.2, ear_shape="round", ear_angle=25, eye=0.1, eye_pos=(0.32, -0.2, 0.14), nose_col=(0.15, 0.1, 0.09),
-    tail_len=0.75, tail_r=0.045, tail_bush=0.7, tail_angle=8, tail_curl=30,
+    tail_len=0.0,  # the bushy tail is drawn by bushy_tail() below
     horns=[Horn(base=(0.035, -0.62, -0.25), direction=(0, -0.2, -1), length=0.14, radius=0.035, flat=0.7,
                 color=(0.85, 0.55, 0.20), tip_color=(0.92, 0.66, 0.34))],
     coat=(0.55, 0.36, 0.22), back=(0.40, 0.26, 0.16), pale=(0.85, 0.78, 0.62), pale_amt=0.85,
     voxel=0.006, max_tris=9000, ground=(0.32, 0.40, 0.24),
 )
 
+TAIL_LEN = 0.78
+TAIL_COL = (0.48, 0.32, 0.20)
+
+
+def bushy_tail(b, L):
+    """A squirrel-like bushy tail: a slim root that widens quickly into a long plume, flattened
+    side to side less than top to bottom (the hairs spread sideways, so it is wider than deep),
+    held out behind and rising in a gentle S, the rounded tip curling back. The builder's
+    tail_bush made a uniform round sausage, fattest at the tip."""
+    import math
+    s = L.s
+    root = L.hp + Vector((0, s.depth * 0.8, s.depth * 0.3))
+    pts, n = [root], 14
+    for i in range(1, n + 1):
+        t = i / n
+        ang = math.radians(10 + 45 * math.sin(t * math.pi * 0.9) - 25 * t ** 3)
+        pts.append(pts[-1] + Vector((0, math.cos(ang), math.sin(ang))) * TAIL_LEN / n)
+    rr = []
+    for i in range(n + 1):
+        t = i / n
+        rr.append(0.022 + 0.05 * math.sin(min(1.0, t * 1.6) * math.pi * 0.5) * (1.0 - 0.55 * max(0.0, t - 0.7) / 0.3))
+    for a, b2, ra, rb in zip(pts, pts[1:], rr, rr[1:]):
+        b.add(nh.tube([tuple(a), tuple(b2)], [ra, rb], sides=14, scale_xy=(1.35, 0.85)), TAIL_COL)
+    b.add(nh.ellipsoid(tuple(pts[-1]), (rr[-1] * 1.2, rr[-1], rr[-1] * 0.85)), TAIL_COL)
+
+
 if __name__ == "__main__":
-    q.main(SPEC)
+    q.main(SPEC, extra=bushy_tail)

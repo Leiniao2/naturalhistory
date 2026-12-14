@@ -1,0 +1,61 @@
+# Deinogalerix koenigswaldi (Giant Moonrat)
+
+## 1. Identity
+- *Deinogalerix koenigswaldi* Freudenthal 1972, Galericinae (gymnures / moonrats), Erinaceidae, Eulipotyphla.
+- Giant insular gymnure (hairy hedgehog relative, no spines) of the Gargano palaeo-island, Italy.
+- Closest living look-alike: moonrat *Echinosorex gymnura* (SE Asia), scaled up with a relatively bigger head.
+
+## 2. Age
+- Late Miocene, ~10-5 Ma (Wikipedia: "Late Miocene 10-5 Ma"; Gargano fissure fillings). Game: Neogene-Neogene. OK.
+
+## 3. Size
+- Skull up to 21 cm; whole animal ~60 cm (Wikipedia, citing Freudenthal 1972 / Butler 1980). The 60 cm is
+  usually read as head-and-body. Tail incompletely known; restorations and the moonrat (tail ~0.6-0.7 of HB)
+  suggest ~0.5-0.6 HB. Mass not published in sources reached (cat-sized, a few kg, inferred).
+- Game sizeCm 60: matches the sourced figure. No change.
+
+## 4. Sexes and life stages
+- No known dimorphism. Modelled adult.
+
+## 5. Body plan and proportions (Naturalis Leiden mount, side/three-quarter; moonrat photos)
+- Head very large: skull 21 cm of ~60 cm HB = ~0.35 HB. Skull deep behind (tall braincase, sagittal crest),
+  rostrum long and evenly tapering - a cone, not a tube (skull photo, Wikimedia "Deinogalerix koenigswaldi head").
+- Neck short; back low at the shoulders rising to the lumbar region / hips (mount; moonrat side photos).
+- Limbs moderately long, semi-erect; feet plantigrade, 5 clawed toes (erinaceid). Belly clearance ~0.3-0.4 of
+  back height in the mount; living moonrats walk more crouched.
+- Ears small, rounded, nearly naked (moonrat). Eyes small, mid-side of the head, well behind the snout.
+- Tail long, tapering, naked/scaly (moonrat; restorations).
+- Top view (moonrat roadkill photo, iNat; three-quarter-from-above iNat photo): teardrop - widest at hips,
+  narrowing forward through the short neck into the long cone of the head. No dorsal view of a Deinogalerix
+  restoration found (Wikimedia rate-limited; inferred from moonrat + mount).
+
+## 6. Surface
+- Coarse, long, shaggy guard hair (no spines). Naked tail, nose pad, ears. Geometry: fur only as gentle
+  displacement; detail in the normal map (skin style chosen; the fur bake gave vertical bark-like streaks).
+
+## 7. Colour (inferred)
+- Body dark/grizzled brown, paler face (moonrats have a pale head), pink nose, ears and tail. Unknown in the fossil.
+
+## 8. Posture and movement
+- Ground walker, trot; solitary or pairs; forages by smell (chemoreception gene fits). mapStyle Ground, mapLegs 2
+  (pairs), mapHip 0.33 (model belly/height ~0.37: fine).
+
+## 9. Physiology and ecology
+- Insectivore/carnivore: beetles, crickets, snails, probably small vertebrates and carrion. Island gigantism.
+
+## 10. References
+- https://en.wikipedia.org/wiki/Deinogalerix - sizes, age, description, diet.
+- Villier & Carnevale 2013, JVP 33(4): 902-923, new skeleton (abstract only).
+- Wikimedia: Deinogalerix_koenigswaldi-Naturalis-PeterMaas.JPG - mounted skeleton, side/three-quarter (best side).
+- Wikimedia: Deinogalerix_koenigswaldi_head.jpg - skull, lateral three-quarter.
+- Wikimedia: Echinosorex_gymnurus_431075148.jpg - living moonrat head, front/three-quarter.
+- iNaturalist research-grade Echinosorex gymnura photos (api.inaturalist.org): side (walking), three-quarter from
+  above, top (roadkill) views.
+- Missing: dorsal view of the fossil animal (inferred from moonrat); front view of the skeleton.
+
+## 11. Data problems
+- None found. sizeCm 60, ages, map fields and description agree with sources.
+
+## Model notes (2026-12-13)
+- nh_neo_quad; species script adds a cone fill for the snout and a neck/shoulder blend ellipsoid.
+- Head 0.40, trunk 0.40, tail 0.62 (model units); 11.2k tris LOD0.

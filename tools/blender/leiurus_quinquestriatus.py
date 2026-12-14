@@ -86,7 +86,9 @@ def build():
             if abs(co.x) < 0.005 and n.z > 0.6:
                 g = YELLOW_DARK
             return g
-        mb.add(nh.uv_ellipsoid(cc, (w, 0.040, 0.034), 14, 7, deform=lambda n: 0.7 if n.z < 0 else 1.0), col)
+        # flat, overlapping plates (not beads): low dome, tergite front tucked under the one before
+        mb.add(nh.uv_ellipsoid(cc + Vector((0, 0, 0.004 * i)), (w * 1.04, 0.036, 0.026), 16, 7,
+                               deform=lambda n: 0.75 if n.z < 0 else 1.0), col)
 
     # ---- metasoma and telson
     path = tail_curve()

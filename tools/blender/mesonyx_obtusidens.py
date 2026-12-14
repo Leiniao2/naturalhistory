@@ -25,13 +25,14 @@ from mathutils import Vector  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="MesonyxObtusidens",
-    length=0.78, shoulder=0.62, hip=0.62, width=0.13, depth=0.165,
-    fore_r=0.055, hind_r=0.066, shin=0.6, foot="paw", foot_r=0.035, toes=4, hock=0.7, stride=0.1,
-    neck_len=0.22, neck_angle=28, neck_r=0.085,
-    head_len=0.32, head_w=0.36, head_h=0.36, snout=1.0, snout_r=(0.24, 0.15), snout_tilt=10, jaw=0.9, jaw_r=0.16,
+    length=0.8, shoulder=0.74, hip=0.74, width=0.16, depth=0.185,
+    fore_r=0.058, hind_r=0.07, shin=0.6, foot="paw", foot_r=0.035, toes=4, hock=0.7, stride=0.1,
+    neck_len=0.27, neck_angle=30, neck_r=0.1,
+    head_len=0.38, head_w=0.34, head_h=0.37, snout=0.8, snout_r=(0.31, 0.15), snout_flat=0.9, snout_tilt=6,
+    muzzle="carnivore", jaw=0.92, jaw_r=0.19,
     ear=0.24, ear_angle=15, eye=0.06, eye_pos=(0.3, -0.25, 0.14), nose_col=(0.1, 0.08, 0.07),
     tail_len=0.65, tail_r=0.05, tail_angle=-30, tail_curl=10,
-    horns=[Horn(base=(0.09, -1.05, -0.24), direction=(0, -0.1, -1), length=0.1, radius=0.025, color=(0.9, 0.86, 0.75))],
+    horns=[Horn(base=(0.08, -1.08, -0.16), direction=(0, -0.1, -1), length=0.1, radius=0.025, color=(0.9, 0.86, 0.75))],
     coat=(0.48, 0.42, 0.34), back=(0.32, 0.28, 0.23), pale=(0.75, 0.70, 0.60), pale_amt=0.7,
     stripes=7, stripe_col=(0.26, 0.22, 0.18), stripe_amt=0.35, dark_legs=0.4,
     voxel=0.011, max_tris=12000, ground=(0.45, 0.45, 0.32),
@@ -53,5 +54,15 @@ def nails(mb, L, surf):
                    alpha=nh.HORN_ALPHA)
 
 
+def extra(b, L):
+    """Deep chest, neck base and the sagittal crest along the skull roof."""
+    import nh_pal_pillar as P
+    P.brisket(b, L, drop=0.15, size=0.8)
+    P.neck_fill(b, L)
+    k = L.s.head_len
+    b.add(nh.tube([L.h(0, 0.35, 0.3), L.h(0, -0.05, 0.36), L.h(0, -0.35, 0.28)], [0.05 * k, 0.07 * k, 0.03 * k],
+                  sides=8, scale_xy=(0.5, 1.0)), L.s.coat)
+
+
 if __name__ == "__main__":
-    q.main(SPEC, more=nails)
+    q.main(SPEC, extra=extra, more=nails)

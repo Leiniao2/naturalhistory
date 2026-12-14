@@ -34,7 +34,7 @@ Y_FRONT = -0.84        # front of the head shield (-Y)
 Y_HEAD = -0.60         # head / trunk boundary on the midline
 FINE_S = 22            # three rows per segment up to here, two (furrow, crest) behind
 Y_BACK = 0.80          # pointed rear tip
-W_MAX = 0.235          # half-width at the broadest point
+W_MAX = 0.215          # half-width at the broadest point
 SLANT = 0.62           # how far back (x half-width) a furrow reaches at the margin
 HORN_S = 4.5           # head horns reach back along the margin to this segment
 HORN_U = 0.64          # ... covering the margin outside this fraction of the half-width
@@ -46,7 +46,7 @@ BODY = (0.70, 0.52, 0.34)       # ochre-tan segments
 BODY_LIGHT = (0.84, 0.68, 0.50)
 FURROW = (0.36, 0.23, 0.15)     # segment furrows
 MIDLINE = (0.48, 0.32, 0.22)
-HEAD = (0.86, 0.66, 0.56)       # paler, pinkish head shield
+HEAD = (0.80, 0.64, 0.48)       # paler, pinkish head shield
 HEAD_RIM = (0.52, 0.34, 0.26)
 UNDER = (0.55, 0.42, 0.32)
 
@@ -66,7 +66,8 @@ def half_width(s):
         t = (s + HEAD_S) / HEAD_S          # 0 at the front tip, 1 at the head's back
         return max(0.012, W_MAX * 1.02 * (1.0 - (1.0 - t) ** 2) ** 0.5)
     t = s / SEGMENTS
-    w = W_MAX * (1.0 - 0.93 * t ** 1.7)
+    # near parallel-sided for the front half, tapering over the rear third (fossil photos)
+    w = W_MAX * (1.0 - 0.94 * t ** 2.8)
     # the head's horns flare a little proud of the first trunk segments
     w *= 1.0 + 0.04 * nh.smoothstep(HORN_S + 0.5, HORN_S - 1.0, s)
     return max(0.010, w)
@@ -93,7 +94,7 @@ def phase(s, off):
 def height(s, u, off):
     w = half_width(s)
     t = max(0.0, s) / SEGMENTS
-    h = (0.060 * (w / W_MAX) ** 0.8 + 0.008) * (1.0 - u ** 2.2) ** 0.6   # flat dome across
+    h = (0.072 * (w / W_MAX) ** 0.8 + 0.008) * (1.0 - u ** 2.2) ** 0.6   # flat dome across
     m = head_mask(s, u)
     p = phase(s, off)
     crest = 0.5 - 0.5 * math.cos(p * math.tau)                # 0 in the furrow, 1 on the crest
@@ -103,7 +104,7 @@ def height(s, u, off):
         # head shield: a touch higher, with a raised rim and a shallow furrow behind it
         h += 0.015 * m
         rim = max(nh.smoothstep(0.62, 0.80, u), nh.smoothstep(-HEAD_S * 0.45, -HEAD_S * 0.85, s))
-        h += 0.012 * m * rim
+        h += 0.022 * m * rim
         h -= 0.010 * 4.0 * m * (1.0 - m)
     return h
 
@@ -119,7 +120,7 @@ def color(s, u, off, co):
     m = head_mask(s, u)
     front = nh.smoothstep(-HEAD_S * 0.45, -HEAD_S * 0.85, s)       # 1 toward the front edge
     rim = max(nh.smoothstep(0.62, 0.80, u), front)
-    hc = nh.lerp(HEAD, HEAD_RIM, rim * 0.6)
+    hc = nh.lerp(HEAD, HEAD_RIM, rim * 0.8)
     c = nh.lerp(c, hc, m)
     c = nh.lerp(c, FURROW, min(1.0, 5.0 * m * (1.0 - m)) * 0.9)     # furrow around the shield
     c = nh.lerp(c, FURROW, nh.smoothstep(0.75, 1.0, t) * 0.2)
@@ -165,8 +166,10 @@ def half(side, off):
         y0 = yc(s)
         sl = slant(s)
         loop = []
+        # rounded segment ends project as small lobes along the margin (scalloped edge)
+        lobe = 0.0 if s <= 0.3 else 0.09 * (0.5 - 0.5 * math.cos(phase(s, off) * math.tau))
         for u in COLS:
-            x = side * u * w
+            x = side * u * w * (1.0 + lobe * u ** 6)
             y = y0 + sl * w * u ** 1.25
             co = Vector((x, y, height(s, u, off)))
             v = bm.verts.new(co)

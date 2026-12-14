@@ -55,10 +55,10 @@ PROF = ef.Profile([
     (-0.72, 0.110, 0.165, 0.110, -0.010),
     (-0.62, 0.130, 0.195, 0.140, 0.000),
     (-0.48, 0.128, 0.190, 0.145, 0.004),
-    (-0.30, 0.105, 0.150, 0.120, 0.006),
-    (-0.10, 0.075, 0.100, 0.082, 0.006),
-    (0.10, 0.048, 0.060, 0.050, 0.006),
-    (0.30, 0.028, 0.032, 0.028, 0.006),
+    (-0.30, 0.112, 0.168, 0.134, 0.006),
+    (-0.10, 0.088, 0.126, 0.102, 0.008),
+    (0.10, 0.060, 0.080, 0.066, 0.010),
+    (0.30, 0.034, 0.042, 0.036, 0.010),
     (0.55, 0.012, 0.013, 0.011, 0.006),
     (0.80, 0.002, 0.002, 0.002, 0.006),
 ], power=lambda y: 2.4 if y < -0.4 else 2.1)
@@ -79,16 +79,32 @@ def armour_color(co, n):
     return nh.lerp(c, SUTURE, 0.6 * ef.plates(seeds, co.y, phi, sy=1.0, sphi=0.06, width=0.010))
 
 
+SPOT = (0.86, 0.80, 0.64)
+
+
 def skin_color(co, u, v):
-    return ef.countershade(v, BACK, FLANK, BELLY, co, BLOTCH, 0.6)
+    c = ef.countershade(v, BACK, FLANK, BELLY, co, BLOTCH, 0.6)
+    # small pale spots over back and flanks (as on the Gogo life models; colour conjectural)
+    return nh.lerp(c, SPOT, 0.55 * nh.smoothstep(0.42, 0.55, ef.mottle(co, 70.0, 5.0)) * nh.smoothstep(-0.5, 0.0, v))
 
 
 def build():
     mb = nh.MeshBuilder()
     df.skin(mb, PROF, PROF.y0, PROF.y1, skin_color, ny=50, na=26)
-    bm = ef.loft(PROF, PROF.y0, Y_ARMOUR + 0.02, 18, 28, grow=0.005, cap0=True, cap1=False)
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().y > Y_ARMOUR
-                               - 0.06 * (1 - PROF.rel(f.calc_center_median())[1])], context="FACES")
+    bm = ef.loft(PROF, PROF.y0, Y_ARMOUR + 0.02, 40, 36, grow=0.005, cap0=True, cap1=False)
+
+    def end(co):
+        return Y_ARMOUR - 0.06 * (1 - PROF.rel(co)[1])
+    # drop faces wholly behind the armour margin, slide straddling vertices onto it (clean edge)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(vt.co.y > end(vt.co) for vt in f.verts)], context="FACES")
+    bmesh.ops.delete(bm, geom=[vt for vt in bm.verts if not vt.link_faces], context="VERTS")
+    for vt in bm.verts:
+        e = end(vt.co)
+        if vt.co.y > e:
+            u, v = PROF.rel(vt.co)
+            n = PROF.n(e)
+            vt.co = PROF.point(e, math.atan2(math.copysign(abs(v) ** (n / 2), v),
+                                             math.copysign(abs(u) ** (n / 2), u)), 0.005)
     mb.add(bm, armour_color)
     rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
     # tall spined first dorsal, long low second dorsal
@@ -96,18 +112,22 @@ def build():
            side=1, n=ef.ray_cols(4), rows=3)
     base = Vector((0.0, -0.465, PROF.top(-0.465) - 0.004))
     ef.spine(mb, base, base + Vector((0.0, 0.07, 0.21)), 0.016, SPINE, SPINE_RIDGE, sides=8)
-    df.web(mb, PROF, -0.10, 0.70, lambda u: (0.03, 0.05 * df.bump(u, 0.5, 0.05) + 0.004), rays(12),
-           side=1, n=ef.ray_cols(12), rows=2)
+    # second dorsal: a distinct rounded fin on the rear trunk (Gogo museum model, Museum
+    # Victoria animation), running back into a low fold along the tail
+    df.web(mb, PROF, -0.05, 0.72,
+           lambda u: (0.03, 0.085 * math.exp(-((u - 0.42) / 0.17) ** 2) + 0.012 * (1 - u) + 0.004), rays(12),
+           side=1, n=ef.ray_cols(12) + 4, rows=3)
     df.web(mb, PROF, 0.05, 0.75, lambda u: (0.03, -(0.045 * df.bump(u, 0.5, 0.05) + 0.004)), rays(10),
            side=-1, n=ef.ray_cols(10), rows=2)
     for s in (1, -1):
-        ef.paired_fin(mb, PROF, s, -0.50, -0.36, -0.55, lambda u: 0.20 * (1 - u) ** 0.7 + 0.02,
+        ef.paired_fin(mb, PROF, s, -0.53, -0.34, -0.62, lambda u: 0.24 * (1 - u) ** 0.5 + 0.02,
                       0.85, 0.35, 0.6, rays(5), cols=ef.ray_cols(5), rows=3)
         ef.paired_fin(mb, PROF, s, -0.20, -0.10, -1.0, lambda u: 0.08 * (1 - u) ** 0.6 + 0.01,
                       0.6, 0.6, 0.8, rays(3), cols=ef.ray_cols(3), rows=2)
     # beak-like tooth plates at the snout
-    mb.add(nh.uv_ellipsoid((0.0, -0.795, mouth_z(-0.79) + 0.012), (0.035, 0.022, 0.016), 10, 6), BEAK)
-    mb.add(nh.uv_ellipsoid((0.0, -0.785, mouth_z(-0.79) - 0.012), (0.030, 0.020, 0.013), 10, 6), BEAK)
+    mb.add(nh.uv_ellipsoid((0.0, -0.797, mouth_z(-0.79) + 0.014), (0.048, 0.026, 0.020), 10, 6), BEAK)
+    mb.add(nh.uv_ellipsoid((0.0, -0.787, mouth_z(-0.79) - 0.014), (0.042, 0.024, 0.016), 10, 6), BEAK)
+    ef.mouth_line(mb, PROF, -0.795, -0.665, mouth_z, (0.10, 0.06, 0.04), r=0.011, grow=0.003)
     ef.surface_eye(mb, PROF, -0.66, 0.45, 0.050, (0.85, -0.3, 0.35), iris=(0.40, 0.55, 0.45))
     return df.finish(mb, NAME)
 

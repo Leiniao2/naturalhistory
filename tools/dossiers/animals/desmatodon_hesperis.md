@@ -43,3 +43,6 @@
 
 ## 11. Data problems
 - None clear. sizeCm 150 is an inference (fragmentary taxon; "somewhat smaller than Diadectes") — listed as uncertain, not changed. Description ("Late Carboniferous of Colorado, about 305 million years ago", short deep head, blunt cheek teeth, barrel body) consistent.
+
+## Classification note (2026-12-13)
+- Kept in "Reptiliomorph": as for Diadectes, diadectomorph placement (amniote sister group vs. inside Amniota) is disputed.

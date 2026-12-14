@@ -390,7 +390,7 @@ def legs(mb, b):
                 nh.transform(pb, Vector((0, 1, 0)).rotation_difference(dd).to_matrix().to_4x4())
                 nh.transform(pb, Matrix.Translation(centre))
                 mb.add(pb, lambda co, n, c=centre: nh.lerp(s.leg, s.rim,
-                       0.7 * nh.smoothstep(0.03, L.paddle * 0.5, (co - c).length)), smooth=False)
+                       0.7 * nh.smoothstep(0.03, max(L.paddle * 0.5, 0.031), (co - c).length)), smooth=False)  # guard: paddle <= 0.06 divided by zero
                 mb.add(nh.tube([pts[-1], pts[-1] + dd * L.paddle * 0.6], [L.r * 0.75, L.r * 0.3], sides=7,
                                scale_xy=(1.0, 0.6)), s.leg_dark)
                 continue

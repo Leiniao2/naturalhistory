@@ -3,9 +3,9 @@ Procedural Haikouichthys ercaicunensis for the map: one of the earliest known ve
 the early Cambrian Chengjiang biota of Yunnan, China (~518 million years ago).
 
 Built on the Myllokunmingia script (myllokunmingia_fengjiaoa.py): a tiny (~2.5 cm), jawless,
-fish-shaped animal, slimmer, with a distinct rounded head carrying big paired eyes, a row of
+fish-shaped animal, slimmer, with a rounded snout continuous with the trunk, prominent paired eyes, a row of
 seven or more gill pouches behind it, a low dorsal fin fold with fine fin radials running along
-most of the back (rising a little toward the front), a ventral fin fold under the rear belly and
+most of the back (highest a little behind mid-length), a ventral fin fold under the rear belly and
 a fin fold round the pointed tail. Zig-zag myomeres along the flanks. Pale grey-olive above,
 silvery-pale below, reddish gill pouches.
 
@@ -45,11 +45,11 @@ MYOMERES = 24
 
 
 def half_h(y):
-    """Spindle profile: blunt head, deepest a third of the way back, long tapering tail."""
+    """Spindle profile: rounded snout, deepest ~0.42 along, long tapering tail."""
     t = (y - Y_SNOUT) / (Y_TAIL - Y_SNOUT)
-    body = 0.095 * min(1.0, (t / 0.3)) ** 0.55 * (1.0 - nh.smoothstep(0.3, 1.0, t) * 0.92) * (1.0 - t ** 6)
-    head = 0.08 * min(1.0, t / 0.05) ** 0.5 * (1.0 - nh.smoothstep(0.06, 0.32, t))  # rounded head
-    return max(body, head)
+    # slim spindle, deepest a little before mid-length, head continuous with the trunk
+    # (Shu et al. 2003 reconstructions, Commons restorations), no neck
+    return 0.085 * min(1.0, (t / 0.42)) ** 0.45 * (1.0 - nh.smoothstep(0.42, 1.0, t) * 0.9) * (1.0 - t ** 6)
 
 
 def top(y):
@@ -116,13 +116,13 @@ def build():
     fish.body(mb, top, bot, width, Y_SNOUT, Y_TAIL, body_color, stations=64, ring=28)
 
     # Tall sail-like dorsal fin over the front half, lowering into a low fold toward the tail
-    fold(mb, -0.22, 0.53,
-         lambda u: 0.075 * math.sin(math.pi * min(1.0, u / 0.25)) ** 0.6 * (1 - nh.smoothstep(0.2, 0.55, u) * 0.5)
-         * (1 - nh.smoothstep(0.86, 1.0, u)) + 0.006,
+    fold(mb, -0.30, 0.53,
+         lambda u: 0.075 * math.sin(math.pi * min(1.0, u ** 1.25)) ** 0.8 * (1 - nh.smoothstep(0.85, 1.0, u) * 0.5)
+         + 0.005,
          sign=1, cols=56)
     # Ventral fin fold along the rear belly, into the tail fold
-    fold(mb, -0.02, 0.53,
-         lambda u: 0.06 * math.sin(math.pi * min(1.0, u / 0.35)) ** 0.6 * (1 - nh.smoothstep(0.55, 1.0, u) * 0.6)
+    fold(mb, -0.12, 0.53,
+         lambda u: 0.032 * math.sin(math.pi * min(1.0, u / 0.25)) ** 0.4 * (1 - nh.smoothstep(0.6, 1.0, u) * 0.4)
          * (1 - nh.smoothstep(0.88, 1.0, u)) + 0.004,
          sign=-1, cols=36)
 
@@ -143,7 +143,7 @@ def build():
     mb.add(nh.ellipsoid((0.0, Y_SNOUT + 0.014, -0.012), (0.011, 0.008, 0.009), subdivisions=2), MOUTH)
 
     ex = fish.surface_x(top, bot, width, *EYE)
-    fish.eyes(mb, EYE[0], EYE[1], ex, 0.022, EYE_RING)  # big eyes
+    fish.eyes(mb, EYE[0], EYE[1], ex, 0.018, EYE_RING)  # prominent eyes
 
     return mb.to_object("Haikouichthys", roughness=0.4)
 

@@ -27,7 +27,7 @@ import nh_b3_flatworms_flat as fw  # noqa: E402
 
 OCHRE = (0.70, 0.52, 0.22)
 STRIPE = (0.14, 0.09, 0.05)
-HEAD = (0.36, 0.22, 0.10)
+HEAD = (0.24, 0.16, 0.10)
 SOLE = (0.80, 0.70, 0.52)
 HEAD_T = 0.05
 
@@ -37,12 +37,12 @@ def paint(t, xr, top):
         return SOLE
     c = OCHRE
     if t < HEAD_T:
-        return nh.lerp(HEAD, OCHRE, nh.smoothstep(0.0, 1.0, abs(xr)) * 0.3)
+        return nh.lerp(HEAD, OCHRE, nh.smoothstep(0.3, 1.0, abs(xr)) * 0.15)
     ax = abs(xr)
     k = max(fw.band(ax, 0.0, 0.05, 0.02), fw.band(ax, 0.30, 0.11, 0.03), 0.6 * fw.band(ax, 0.72, 0.07, 0.03))
     c = nh.lerp(c, STRIPE, k)
     # dark collar on the neck
-    c = nh.lerp(c, STRIPE, fw.band(t, HEAD_T + 0.025, 0.012, 0.006) * 0.9)
+    c = nh.lerp(c, STRIPE, fw.band(t, HEAD_T + 0.02, 0.02, 0.01) * 0.85)
     # stripes fade toward the tail tip
     return c
 
@@ -51,16 +51,18 @@ def deform(t, xr, top, p):
     if t < HEAD_T + 0.03:
         # sweep the wings of the head plate back into a crescent: the wider the ring, the more
         wide = fw.interp(PROFILE, t) / 3.4
-        p = p + Vector((0, 0.16 * abs(xr) ** 2.2 * wide ** 2, 0))
+        p = p + Vector((0, 0.06 * abs(xr) ** 2.0 * wide ** 2, 0))
     return p
 
 
-PROFILE = [(0.0, 1.6), (0.008, 2.6), (0.02, 3.3), (0.032, 3.4), (0.042, 1.4), (0.07, 0.75),
+# half-moon head plate (Commons "Bipalium kewense head.jpg", PeerJ 4672 fig. 3): convex front
+# edge, rounded wing tips swept only slightly back, ~3x the body width; then a narrow neck.
+PROFILE = [(0.0, 2.0), (0.006, 2.8), (0.016, 3.2), (0.026, 3.1), (0.036, 2.2), (0.046, 1.1), (0.07, 0.75),
            (0.12, 0.95), (0.5, 1.0), (0.85, 0.85), (1.0, 0.05)]
 
 
 SPEC = fw.Spec(
-    half_width=0.05,
+    half_width=0.036,  # body ~0.04 of the length (real 5-8 mm x 20-30 cm, widened a little for the map)
     profile=PROFILE,
     top=0.55, belly=0.15, dome=2.2, thick_profile=[(0.0, 0.22), (0.05, 0.25), (0.09, 1.0)],
     rings=140, sides_top=28, sides_belly=8, mottle=0.06, paint=paint, deform=deform,

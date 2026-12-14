@@ -33,12 +33,12 @@ import nh_model as nh  # noqa: E402
 SEED = 4
 LENGTH = 0.80          # cell length, front of the body to the rear (beak excluded)
 RADIUS = 0.28          # widest radius
-RINGS = 24
+RINGS = 40
 SIDES = 24
 FLAG_T = 0.20          # where along the body the flagella leave
 FLAG_PHI = 0.25        # and where round it (0 = +X side, pi/2 = top)
-LONG_FLAG = 0.95
-SHORT_FLAG = 0.70
+LONG_FLAG = 1.25       # ~1.5-2x the cell; both flagella trail back in swimming (pushed)
+SHORT_FLAG = 0.85
 HAIR_LEN = 0.045
 HAIRS = 26             # hair pairs along the long flagellum
 
@@ -59,7 +59,7 @@ def radius(t):
     """Pear profile: narrow front, widest well behind the middle, broad blunt rear."""
     t = min(max(t, 0.0), 1.0)
     front = math.sin(math.pi * 0.5 * min(1.0, t / 0.68)) ** 0.9
-    rear = (1.0 - nh.smoothstep(0.68, 1.0, t) ** 2.2) ** 0.5 if t > 0.68 else 1.0
+    rear = math.sqrt(max(0.0, 1.0 - ((t - 0.68) / 0.32) ** 2)) if t > 0.68 else 1.0  # round blunt rear
     return RADIUS * (0.22 + 0.78 * front) * rear if t > 0 else 0.0
 
 
@@ -153,7 +153,7 @@ def build():
     for t, phi, r in ((0.62, 1.9, 0.065), (0.74, 0.9, 0.060), (0.82, 2.7, 0.052), (0.56, 0.2, 0.048),
                       (0.88, 1.5, 0.045)):
         p, n = surface(t, phi)
-        c = p - n * r * 0.62
+        c = p - n * r * 0.85  # inside the cell, only a faint bulge
 
         def vac_col(co, nrm, c=c, r=r):
             return nh.lerp(VACUOLE_CORE, VACUOLE, nh.smoothstep(0.0, r, (co - c).length * 1.1))
@@ -164,11 +164,15 @@ def build():
     root, rn = surface(FLAG_T, FLAG_PHI)
     root = root - rn * 0.01
     # long hairy one: out and forward in a broad arc
-    long_pts, long_r = flagellum(root, [root + Vector((0.30, -0.05, 0.06)),
-                                        root + Vector((0.42, -0.50, 0.10)),
-                                        root + Vector((0.18, -LONG_FLAG + 0.05, 0.04))], n=28, r0=0.015)
-    mb.add(nh.tube(long_pts, long_r, sides=5), FLAG)
-    # fine side hairs in two opposite rows, perpendicular to the flagellum
+    long_pts, long_r = flagellum(root, [root + Vector((0.28, -0.03, 0.06)),
+                                        root + Vector((0.46, 0.45, 0.10)),
+                                        root + Vector((0.30, LONG_FLAG, 0.04))], n=28, r0=0.015)
+    # fine side hairs in two opposite rows, perpendicular to the flagellum. Each hair is a thin
+    # pyramid standing on one face of the flagellum tube (sharing its vertices), so flagellum and
+    # hairs are one connected part: FlagellaMeshes then whips them together instead of leaving 52
+    # loose hairs hanging in the water (or beating each on its own)
+    lbm = nh.tube(long_pts, long_r, sides=5)
+    tube_faces = set(lbm.faces)
     for h in range(HAIRS):
         u = 0.08 + 0.84 * h / (HAIRS - 1)
         i = int(u * (len(long_pts) - 1))
@@ -177,13 +181,21 @@ def build():
         side = d.cross(Vector((0, 0, 1))).normalized()
         ln = HAIR_LEN * (1.0 - 0.4 * u)
         for s in (1, -1):
-            tip = p + (side * s * 0.9 + Vector((0, 0, 0.35)) + d * 0.25).normalized() * ln
-            mb.add(nh.tube([p, tip], [0.0045, 0.0], sides=3), HAIR)
+            out = (side * s * 0.9 + Vector((0, 0, 0.35)) + d * 0.25).normalized()
+            f = min(tube_faces, key=lambda f: (f.calc_center_median() - (p + out * 0.015)).length)
+            base = f.calc_center_median()
+            apex = lbm.verts.new(base + out * ln)
+            vs = list(f.verts)
+            for k in range(len(vs)):
+                lbm.faces.new([vs[k], vs[(k + 1) % len(vs)], apex])
+            tube_faces.discard(f)
+            lbm.faces.remove(f)
+    mb.add(lbm, FLAG)
     # shorter smooth one trailing back along the flank
     sroot = root + Vector((0.0, 0.03, -0.02))
-    short_pts, short_r = flagellum(sroot, [sroot + Vector((0.18, 0.02, -0.02)),
-                                           sroot + Vector((0.26, 0.40, -0.05)),
-                                           sroot + Vector((0.16, SHORT_FLAG, -0.03))], n=22, r0=0.013)
+    short_pts, short_r = flagellum(sroot, [sroot + Vector((0.16, 0.03, -0.07)),
+                                           sroot + Vector((0.30, 0.38, -0.12)),
+                                           sroot + Vector((0.12, SHORT_FLAG, -0.10))], n=22, r0=0.013)
     mb.add(nh.tube(short_pts, short_r, sides=5), FLAG)
 
     obj = mb.to_object("Telonema", roughness=0.35)

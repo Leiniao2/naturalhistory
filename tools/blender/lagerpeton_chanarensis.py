@@ -136,7 +136,7 @@ def cone(base, tip, r, sides=5):
 
 def tail_x(y):
     """The tail swings a little to one side, mid-stride."""
-    s = max(0.0, (y - 0.25) / 0.65)
+    s = max(0.0, (y - 0.25) / 0.85)
     return 0.07 * s * s
 
 
@@ -151,12 +151,12 @@ TORSO = [
     ((0.0, -0.01, 0.490), 0.072, 0.082),
     ((0.0, 0.08, 0.497), 0.064, 0.068),
     ((0.0, 0.17, 0.495), 0.052, 0.054),
-    ((tail_x(0.28), 0.28, 0.487), 0.038, 0.041),
-    ((tail_x(0.41), 0.41, 0.474), 0.028, 0.030),
-    ((tail_x(0.54), 0.54, 0.459), 0.020, 0.021),
-    ((tail_x(0.67), 0.67, 0.444), 0.013, 0.013),
-    ((tail_x(0.79), 0.79, 0.430), 0.007, 0.007),
-    ((tail_x(0.88), 0.88, 0.420), 0.0, 0.0),
+    ((tail_x(0.313), 0.313, 0.487), 0.038, 0.041),
+    ((tail_x(0.482), 0.482, 0.474), 0.028, 0.030),
+    ((tail_x(0.651), 0.651, 0.459), 0.022, 0.023),
+    ((tail_x(0.820), 0.820, 0.444), 0.015, 0.015),
+    ((tail_x(0.976), 0.976, 0.430), 0.008, 0.008),
+    ((tail_x(1.093), 1.093, 0.420), 0.0, 0.0),
 ]
 
 # Small, low skull with a pointed snout (y, top z, upper lip z, half width)
@@ -403,6 +403,13 @@ def build():
     obj = mb.to_object(NAME, roughness=0.65)
     # Lagerpetids stood on long, stilt-like hind legs and were slimmer than Eoraptor: stretch
     # everything below the belly upward (the legs, mostly the long metatarsus) and narrow the body
+    # lagerpetid skulls are small and slender (~13 % of length on the skeletal, was ~17 %):
+    # shrink the head about the jaw joint and carry it a little higher and further out on the neck
+    piv = Vector((0.0, -0.40, 0.595))
+    for v in obj.data.vertices:
+        k = nh.smoothstep(-0.33, -0.41, v.co.y)
+        if k > 0.0:
+            v.co = v.co + k * ((piv + (v.co - piv) * HEAD_SCALE) - v.co) + k * HEAD_SHIFT
     for v in obj.data.vertices:
         co = v.co
         if co.z < LEG_TOP:
@@ -417,7 +424,8 @@ def build():
     return obj
 
 
-LEG_TOP, LEG_STRETCH = 0.44, 1.35
+HEAD_SCALE, HEAD_SHIFT = 0.78, Vector((0.0, -0.025, 0.035))
+LEG_TOP, LEG_STRETCH = 0.44, 1.0   # was 1.35: hip height 0.45 of length vs 0.27 on the skeletal
 
 
 def render_head(path):

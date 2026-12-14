@@ -35,14 +35,14 @@ import nh_dev_fish as df  # noqa: E402
 
 NAME = "TremataspisMammillata"
 
-SHIELD = (0.36, 0.38, 0.30)
-SHIELD_DARK = (0.20, 0.22, 0.17)
-SHIELD_UNDER = (0.82, 0.80, 0.68)
+SHIELD = (0.62, 0.50, 0.38)
+SHIELD_DARK = (0.40, 0.31, 0.22)
+SHIELD_UNDER = (0.84, 0.76, 0.62)
 FIELD = (0.14, 0.15, 0.11)
 TILE = (0.46, 0.48, 0.38)
 OPENING = (0.05, 0.04, 0.03)
-BACK = (0.20, 0.21, 0.16)
-FLANK = (0.40, 0.41, 0.32)
+BACK = (0.40, 0.32, 0.23)
+FLANK = (0.58, 0.48, 0.36)
 BELLY = (0.80, 0.72, 0.56)
 BLOTCH = (0.18, 0.13, 0.08)
 FIN = (0.40, 0.32, 0.22)
@@ -50,13 +50,19 @@ FIN_EDGE = (0.64, 0.54, 0.38)
 RAY = (0.22, 0.16, 0.10)
 
 HALF = [
-    (0.00, -0.80), (0.08, -0.79), (0.15, -0.76), (0.20, -0.71), (0.235, -0.63), (0.255, -0.53),
-    (0.262, -0.42), (0.258, -0.30), (0.245, -0.18), (0.222, -0.06), (0.19, 0.04), (0.155, 0.11),
+    (0.00, -0.80), (0.09, -0.79), (0.17, -0.75), (0.23, -0.69), (0.27, -0.61), (0.293, -0.51),
+    (0.302, -0.40), (0.298, -0.28), (0.282, -0.16), (0.252, -0.05), (0.21, 0.04), (0.165, 0.11),
     (0.12, 0.15), (0.08, 0.16), (0.04, 0.16), (0.00, 0.16),
 ]
-DOME = 0.11
-RIM = 0.10
+DOME = 0.185
+RIM = 0.20
 EYE_Y, EYE_X = -0.56, 0.036
+
+
+def _round(d, rim):
+    """Quarter-circle edge profile: a rounded box margin, not a slab wall."""
+    t = 1.0 - min(1.0, d / rim)
+    return math.sqrt(max(0.0, 1.0 - t * t))
 
 
 def posterior(p):
@@ -65,12 +71,13 @@ def posterior(p):
 
 def top_z(p, d):
     mid = 1.0 - nh.smoothstep(0.0, 0.26, abs(p.x))
-    return DOME * df.rise(d, RIM) * (0.55 + 0.45 * mid)
+    back = 1.0 - 0.45 * nh.smoothstep(-0.10, 0.16, p.y)   # shield rounds down onto the trunk
+    return DOME * _round(d, RIM) * (0.70 + 0.30 * mid) * back
 
 
 def bot_z(p, d):
     deep = 0.45 + 0.5 * nh.smoothstep(-0.7, -0.4, p.y) * (1.0 - nh.smoothstep(0.10, 0.24, abs(p.x)))
-    return -deep * DOME * nh.smoothstep(0.0, RIM * 1.2, d) ** 0.8
+    return -deep * DOME * _round(d, RIM * 1.1) * (1.0 - 0.35 * nh.smoothstep(-0.10, 0.16, p.y))
 
 
 def field(p, d):
@@ -84,18 +91,18 @@ def shield_color(p, d, top):
     if not top:
         return SHIELD_UNDER
     c = nh.lerp(SHIELD, SHIELD_DARK, 0.4 * nh.smoothstep(0.02, 0.15, d))
-    c = nh.lerp(c, SHIELD_UNDER, 0.55 * df.tubercles(p, 120.0))
+    c = nh.lerp(c, SHIELD_UNDER, 0.25 * df.tubercles(p, 9.0))   # soft mottling; tubercles go to the normal map
     f = field(p, d)
     if f > 0:
-        c = nh.lerp(c, nh.lerp(FIELD, TILE, df.tesserae(p, 0.018, 0.25)), f)
+        c = nh.lerp(c, SHIELD_DARK, 0.45 * f)   # lateral sensory field strip (fine tesserae in the normal map)
     return c
 
 
 TRUNK = ef.Profile([
-    (0.08, 0.120, 0.075, 0.060, -0.004),
-    (0.16, 0.105, 0.075, 0.055, -0.002),
-    (0.30, 0.070, 0.060, 0.042, 0.006),
-    (0.44, 0.044, 0.040, 0.030, 0.022),
+    (0.08, 0.150, 0.105, 0.080, -0.004),
+    (0.16, 0.130, 0.098, 0.072, -0.002),
+    (0.30, 0.090, 0.078, 0.055, 0.008),
+    (0.44, 0.058, 0.052, 0.038, 0.024),
     (0.58, 0.026, 0.024, 0.018, 0.050),
     (0.72, 0.012, 0.012, 0.009, 0.090),
     (0.84, 0.002, 0.003, 0.002, 0.130),
@@ -108,10 +115,10 @@ def scale_color(co, u, v):
 
 def build():
     mb = nh.MeshBuilder()
-    df.domed_slab(mb, HALF, top_z, bot_z, shield_color, spacing=0.03, posterior=posterior)
+    df.domed_slab(mb, HALF, top_z, bot_z, shield_color, spacing=0.022, posterior=posterior)
     # long low median ridge along the back of the box
-    mb.add(nh.tube([(0, -0.44, DOME * 0.95), (0, -0.20, DOME + 0.012), (0, 0.04, DOME * 0.85 + 0.01),
-                    (0, 0.15, DOME * 0.5)], [0.010, 0.014, 0.012, 0.0], sides=5), SHIELD_DARK)
+    ridge = [(0, y, top_z(Vector((0, y)), 0.3) + h) for y, h in ((-0.44, -0.002), (-0.20, 0.006), (0.04, 0.004), (0.14, -0.004))]
+    mb.add(nh.tube(ridge, [0.010, 0.014, 0.012, 0.0], sides=5), SHIELD_DARK)
     # eyes close together on top, pineal and nasohypophysial openings in front
     for s in (1, -1):
         z = top_z(Vector((s * EYE_X, EYE_Y)), 0.3)

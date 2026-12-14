@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 import nh_model as nh  # noqa: E402
@@ -30,7 +31,7 @@ CELL_LEN = 0.30        # length of one cell from its base (centre side) to the c
 CELL_R = 0.11          # radius of a cell at its widest
 COLLAR_LEN = 0.13
 MICROVILLI = 14
-FLAGELLUM = 0.42
+FLAGELLUM = 0.62     # ~2x the cell body (Dayel et al. 2011 rosettes)
 
 CELL = (0.88, 0.84, 0.66)
 CELL_DEEP = (0.74, 0.70, 0.50)
@@ -43,6 +44,27 @@ MATRIX = (0.80, 0.82, 0.70)
 def frame(d):
     side = d.cross(Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))).normalized()
     return side, side.cross(d).normalized()
+
+
+def collar(base, d, side, up, n=MICROVILLI * 2):
+    """A thin-walled funnel (closed solid: outer wall up, rim, inner wall down), so it shades the
+    same from inside and out."""
+    r0, r1 = CELL_R * 0.42, CELL_R * 0.80
+    prof = [(r0, 0.0), (r1, COLLAR_LEN), (r1 - 0.012, COLLAR_LEN), (r0 - 0.012, 0.012)]
+    bm = bmesh.new()
+    rings = []
+    for r, h in prof:
+        ring = []
+        for k in range(n):
+            a = k / n * math.tau
+            ring.append(bm.verts.new(base + d * h + (side * math.cos(a) + up * math.sin(a)) * r))
+        rings.append(ring)
+    for i in range(len(rings)):
+        ra, rb = rings[i], rings[(i + 1) % len(rings)]
+        for k in range(n):
+            bm.faces.new([ra[k], ra[(k + 1) % n], rb[(k + 1) % n], rb[k]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
 
 
 def build():
@@ -74,18 +96,15 @@ def build():
         mb.add(nh.tube(pts, radii, sides=10), cell_col)
         tip = base + d * CELL_LEN
         # collar of microvilli flaring a little outward
-        for k in range(MICROVILLI):
-            a2 = k / MICROVILLI * math.tau
-            ring = side * math.cos(a2) + up * math.sin(a2)
-            p0 = tip + ring * CELL_R * 0.42 - d * 0.01
-            p1 = p0 + d * COLLAR_LEN + ring * 0.035
-            mb.add(nh.tube([p0, p1], [0.006, 0.003], sides=3), COLLAR)
-        # flagellum out of the collar, gently wavy
+        # the collar: a translucent funnel of microvilli. Built as one open, ribbed funnel (outer
+        # and inner wall) rather than loose rods, so FlagellaMeshes doesn't take the rigid microvilli
+        # for >100 beating cilia and row them like a ciliate's coat
+        mb.add(collar(tip - d * 0.01, d, side, up), COLLAR)
         fl = []
         for k in range(8):
             t = k / 7
-            fl.append(tip + d * (0.02 + FLAGELLUM * t) + side * 0.03 * math.sin(t * math.tau * 1.3 + i))
-        mb.add(nh.tube(fl, [0.010, 0.009, 0.008, 0.007, 0.006, 0.005, 0.004, 0.0], sides=4), FLAG)
+            fl.append(tip + d * (0.02 + FLAGELLUM * t) + side * 0.035 * math.sin(t * math.tau * 0.9 + i) * t)
+        mb.add(nh.tube(fl, [0.011, 0.010, 0.009, 0.008, 0.007, 0.006, 0.005, 0.0], sides=5), FLAG)
     return mb.to_object("Choanoflagellate", roughness=0.4)
 
 

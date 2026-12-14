@@ -33,6 +33,15 @@ mg.MEMBRANE_ROOT = (0.70, 0.48, 0.20)
 mg.VEIN = (0.17, 0.15, 0.12)
 mg.VEIN_PALE = (0.34, 0.33, 0.30)
 mg.ABD_LEN = 0.74
+# local shape (meganeura_monyi.py untouched): compound eyes one cap meeting on the crown, head
+# about as wide as the thorax (W. Kraus restorations, Wikipedia diagram), not two goggles; robust
+# synthorax; abdomen a little stouter. Wings (below) ~6.5x as long as broad: narrower than
+# Meganeura (5.5-6) but not the 9x strips of before.
+mg.EYE_R = (0.040, 0.044, 0.046)
+mg.EYE_C = (0.030, -0.002, 0.016)
+mg.HEAD_R = (0.046, 0.042, 0.042)
+mg.THORAX_R = (0.074, 0.104, 0.082)
+mg.ABD_R = 0.029
 
 
 def build():
@@ -41,8 +50,8 @@ def build():
     mg.build_thorax(mb)
     mg.build_abdomen(mb)
     mg.build_legs(mb)
-    fore = mg.build_wing(0.90, 0.100, 0.100, 6, 24, 3)
-    hind = mg.build_wing(0.86, 0.105, 0.175, 6, 24, 4)
+    fore = mg.build_wing(0.90, 0.138, 0.138, 6, 22, 3)
+    hind = mg.build_wing(0.86, 0.142, 0.215, 6, 22, 4)
     for mirror in (False, True):
         mg.place([(bm.copy(), c, a) for bm, c, a in fore], mb, mirror,
                  hinge=(0.025, -0.300, 0.095), sweep_deg=-3, dihedral_deg=4)

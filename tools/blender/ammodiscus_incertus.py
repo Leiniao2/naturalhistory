@@ -33,15 +33,15 @@ WHORLS = 7
 R_START = 0.014       # tube radius at the proloculus
 R_END = 0.044         # tube radius at the aperture
 RHO0 = 0.032          # spiral radius at the start
-SIDES = 6
-FLATTEN = 0.82        # tube cross-section height / width
+SIDES = 10
+FLATTEN = 0.92        # tube cross-section height / width
 THREADS = 13
 
-SAND = (0.66, 0.60, 0.50)
+SAND = (0.78, 0.74, 0.66)
 SAND_PALE = (0.86, 0.82, 0.72)
-SAND_DARK = (0.40, 0.36, 0.30)
-GRAIN_RUST = (0.60, 0.44, 0.30)
-SUTURE = (0.46, 0.42, 0.35)
+SAND_DARK = (0.56, 0.52, 0.45)
+GRAIN_RUST = (0.70, 0.60, 0.48)
+SUTURE = (0.58, 0.54, 0.47)
 APERTURE = (0.18, 0.15, 0.12)
 THREAD = (0.88, 0.90, 0.84)
 THREAD_TIP = (0.95, 0.97, 0.95)
@@ -57,7 +57,7 @@ def tube_r(th):
 def rho(th):
     """Spiral radius such that each whorl just touches the one inside it."""
     a = R_START
-    return RHO0 + 0.93 * (2 * a * th / math.tau + B * th * th / math.tau)  # 0.93: whorls press together
+    return RHO0 + 0.86 * (2 * a * th / math.tau + B * th * th / math.tau)  # 0.86: whorls press together
 
 
 def coil_point(th):
@@ -104,7 +104,7 @@ def build():
     while th < THETA_MAX:
         pts.append(coil_point(th))
         radii.append(tube_r(th))
-        th += min(0.36, 0.058 / rho(th))
+        th += min(0.30, 0.045 / rho(th))
     pts.append(coil_point(THETA_MAX))
     radii.append(tube_r(THETA_MAX))
     end, end_r = pts[-1], radii[-1]

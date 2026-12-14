@@ -45,3 +45,6 @@ Herbivore/omnivore: coprolites with beetle remains (Qvarnstrom et al. 2019) - ma
 ## 11. Data problems
 - mapHip 0.60 -> 0.66 (model head/neck/shoulders reworked). Fixed.
 - group "Early ornithischian": disputed (silesaurids as stem ornithischians vs dinosauriform sister group); left as is.
+
+## Classification note (2026-12-13)
+- Kept in "Early ornithischian": silesaurids are recovered either as stem ornithischians (e.g. Müller & Garcia 2020) or as non-dinosaur dinosauriforms; disputed.

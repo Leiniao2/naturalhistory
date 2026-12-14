@@ -20,10 +20,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mathutils import Matrix  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_b3_gastropods_shell as gs  # noqa: E402
 
-SHELL = (0.74, 0.58, 0.42)
+SHELL = (0.80, 0.68, 0.52)
 CORD = (0.48, 0.34, 0.22)
 SUTURE = (0.30, 0.22, 0.15)
 FOOT = (0.60, 0.52, 0.44)
@@ -36,7 +37,7 @@ def ang(a):
 
 def orn(u, th, a):
     d = ang(a)
-    k = 0.16 * math.exp(-((d + 0.75) / 0.45) ** 2) - 0.04 * math.exp(-((d - 0.8) / 0.4) ** 2)   # bulging lower edge
+    k = 0.07 * math.exp(-((d + 0.75) / 0.45) ** 2) - 0.04 * math.exp(-((d - 0.8) / 0.4) ** 2)   # bulging lower edge
     k += 0.025 * max(0.0, math.cos(d * 9)) ** 4                                                # spiral cords
     return k
 
@@ -50,12 +51,15 @@ def shell_col(u, th, a, p):
 
 def build():
     mb = nh.MeshBuilder()
-    bm, info = gs.coil(turns=15.0, W=1.18, T=5.5, S=0.55, sides=36, steps=28, r_end=0.18,
+    bm, info = gs.coil(turns=22.0, W=1.107, T=12.0, S=0.40, sides=24, steps=16, r_end=0.16, flat=1.7,
                        color=shell_col, orn=orn, aperture_col=(0.34, 0.24, 0.18))
-    gs.orient(bm, info, at=(0.0, -0.25, 0.12), down=(0.3, 0.2, -1.0), axis=(0.0, 1.0, 0.2))
+    gs.orient(bm, info, at=(0.0, -0.25, 0.12), down=(0.3, 0.2, -1.0), axis=(0.0, 1.0, 0.12))
+    # lower the spire so the shell lies along its side on the mud (apex only slightly raised)
+    piv = Matrix.Translation((0.0, -0.25, 0.12))
+    nh.transform(bm, piv @ Matrix.Rotation(math.radians(-11.0), 4, "X") @ piv.inverted())
     mb.add(bm)
-    gs.snail_body(mb, length=0.60, width=0.26, y0=0.0, col=gs.mottle(FOOT, FOOT_DARK, 25, 0.6),
-                  tentacles=2, tent_len=0.13, head_r=0.07)
+    gs.snail_body(mb, length=0.42, width=0.18, y0=-0.05, col=gs.mottle(FOOT, FOOT_DARK, 25, 0.6),
+                  tentacles=2, tent_len=0.08, head_r=0.05)
     obj = mb.to_object("TurritellaImbricataria", roughness=0.55)
     nh.ground_to_zero(obj)
     return obj

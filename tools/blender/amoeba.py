@@ -29,21 +29,23 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
 SEED = 11
-TARGET_TRIS = 2500
+TARGET_TRIS = 3600
 
-BODY_RADII = Vector((0.36, 0.33, 0.19))
+BODY_RADII = Vector((0.34, 0.32, 0.16))
 BLEND = 0.12  # smooth-union radius between body and pseudopods
 
 # Pseudopods as top-down polylines of (x, y, radius); the cell crawls toward -Y.
 # Some branch off others so the outline stays irregular rather than star-like.
 PSEUDOPODS = [
-    [(0.00, -0.15, 0.17), (0.05, -0.52, 0.145), (-0.02, -0.80, 0.135)],  # leading lobe
-    [(0.05, -0.46, 0.11), (0.25, -0.62, 0.10), (0.36, -0.70, 0.10)],     # branch off the leader
-    [(-0.18, -0.12, 0.14), (-0.44, -0.30, 0.115), (-0.60, -0.34, 0.11)],
-    [(0.18, 0.00, 0.13), (0.48, -0.05, 0.11), (0.64, 0.03, 0.105)],
-    [(-0.20, 0.10, 0.13), (-0.44, 0.19, 0.115)],
-    [(0.14, 0.20, 0.11), (0.31, 0.38, 0.09), (0.36, 0.52, 0.09)],
-    [(-0.02, 0.22, 0.15), (-0.06, 0.42, 0.135)],                           # blunt trailing uroid
+    # long, slender, blunt-tipped fingers (A. proteus: lobopodia ~4-6x as long as wide, polypodial)
+    [(0.00, -0.15, 0.150), (0.04, -0.55, 0.110), (-0.04, -0.95, 0.095), (-0.02, -1.18, 0.085)],  # leading lobe
+    [(0.04, -0.55, 0.090), (0.26, -0.78, 0.080), (0.40, -0.98, 0.080)],                         # branch off the leader
+    [(-0.18, -0.12, 0.120), (-0.48, -0.34, 0.090), (-0.80, -0.46, 0.080), (-0.98, -0.44, 0.080)],
+    [(0.18, -0.02, 0.120), (0.52, -0.10, 0.090), (0.86, -0.02, 0.080), (1.02, 0.06, 0.080)],
+    [(-0.20, 0.10, 0.110), (-0.50, 0.22, 0.085), (-0.74, 0.34, 0.080)],
+    [(0.14, 0.20, 0.100), (0.34, 0.44, 0.080), (0.46, 0.70, 0.080)],
+    [(0.52, -0.10, 0.080), (0.62, -0.36, 0.080)],                                               # small side bud
+    [(-0.02, 0.22, 0.130), (-0.08, 0.46, 0.110), (-0.10, 0.56, 0.100)],                           # blunt trailing uroid
 ]
 
 ENDOPLASM = (0.42, 0.50, 0.56)
@@ -89,15 +91,15 @@ def sdf(p):
     d = sd_ellipsoid(p, BODY_RADII) + wob
     for a, b, ra, rb in SEGMENTS:
         # flatten pseudopods vertically like the body
-        q = Vector((p.x, p.y, p.z * 1.5))
+        q = Vector((p.x, p.y, p.z * 1.2))
         ab = b - a
         h = max(0.0, min(1.0, (q - a).dot(ab) / ab.dot(ab)))
         r = ra + (rb - ra) * h
-        d = smin(d, ((q - a) - ab * h).length / 1.2 - r / 1.2, BLEND)
+        d = smin(d, ((q - a) - ab * h).length / 1.1 - r / 1.1, BLEND)
     return d
 
 
-def ray_surface(direction, start=2.2):
+def ray_surface(direction, start=2.6):
     """Outermost surface point along `direction` from the origin (sphere-trace inwards)."""
     t = start
     for _ in range(200):
@@ -128,10 +130,48 @@ def pod_extent(co):
 
 
 def make_cell():
+    # rough union of spheres -> voxel remesh -> snap every vertex onto the smooth SDF surface;
+    # this samples the long thin pseudopods evenly (radial ray casting left them flat and faceted)
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1.0)
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0,
+                               matrix=Matrix.Diagonal(BODY_RADII.to_4d()))
+    for a, b, ra, rb in SEGMENTS:
+        n = max(2, int((b - a).length / 0.04))
+        for i in range(n + 1):
+            t = i / n
+            c = a.lerp(b, t)
+            r = ra + (rb - ra) * t
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0,
+                                       matrix=Matrix.Translation(c) @ Matrix.Diagonal((r, r, r / 1.2, 1.0)))
+    mesh0 = bpy.data.meshes.new("rough")
+    bm.to_mesh(mesh0)
+    bm.free()
+    rough = bpy.data.objects.new("rough", mesh0)
+    bpy.context.scene.collection.objects.link(rough)
+    rm = rough.modifiers.new("rm", "REMESH")
+    rm.mode = "VOXEL"
+    rm.voxel_size = 0.018
+    dg = bpy.context.evaluated_depsgraph_get()
+    bm = bmesh.new()
+    bm.from_mesh(rough.evaluated_get(dg).to_mesh())
+    bpy.data.objects.remove(rough)
+    bpy.data.meshes.remove(mesh0)
+    e = 0.004
     for v in bm.verts:
-        v.co = ray_surface(v.co.normalized())
+        p = v.co.copy()
+        for _ in range(8):
+            d = sdf(p)
+            if abs(d) < 0.0008:
+                break
+            g = Vector((sdf(p + Vector((e, 0, 0))) - sdf(p - Vector((e, 0, 0))),
+                        sdf(p + Vector((0, e, 0))) - sdf(p - Vector((0, e, 0))),
+                        sdf(p + Vector((0, 0, e))) - sdf(p - Vector((0, 0, e)))))
+            if g.length < 1e-6:
+                break
+            g.normalize()
+            p -= g * d
+        v.co = p
+    bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     bm.normal_update()
 
     # decimate to budget with a temporary object, then take the evaluated mesh back

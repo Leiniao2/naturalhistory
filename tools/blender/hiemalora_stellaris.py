@@ -24,37 +24,54 @@ RAY_TIP = (0.92, 0.78, 0.70)
 
 
 def one(mb, x, y, R, rng):
+    # Low sack-like disc (relief ~0.12 D) with a raised central boss inside a ring groove
+    # (Wikipedia diagram: a = central protrusion, c = ring), faint radial lines.
     def height(r, th):
-        return R * (0.55 * (1 - r * r) ** 0.7 + 0.08) + R * 0.03 * math.cos(th * 18) * r
+        h = R * (0.26 * (1 - r * r) ** 0.6 + 0.04)
+        h += R * 0.10 * math.exp(-(r / 0.16) ** 2)           # central boss
+        h -= R * 0.035 * math.exp(-((r - 0.30) / 0.06) ** 2)  # ring groove
+        return h + R * 0.012 * math.cos(th * 20) * r
 
     def color(r, th, co):
-        c = nh.lerp((0.94, 0.80, 0.60), BODY, nh.smoothstep(0.0, 0.5, r))
-        c = nh.lerp(c, DARK, (0.5 + 0.5 * math.cos(th * 18)) * 0.35 * nh.smoothstep(0.3, 0.9, r))
+        c = nh.lerp((0.92, 0.78, 0.58), BODY, nh.smoothstep(0.0, 0.5, r))
+        c = nh.lerp(c, DARK, 0.45 * math.exp(-((r - 0.30) / 0.07) ** 2))
+        c = nh.lerp(c, DARK, (0.5 + 0.5 * math.cos(th * 20)) * 0.25 * nh.smoothstep(0.4, 0.95, r))
         return ep.mottle(c, co)
 
-    d = ep.polar_disc(R, height, color, rings=10, segs=36)
+    d = ep.polar_disc(R, height, color, rings=14, segs=40)
     ep.place(d[0], x, y)
     ep.add(mb, d)
-    n = 22
+    # 16-18 long, thin, sinuous rod-like rays lying on the floor, 2-3.2 R long (diagram, slab photo)
+    n = rng.randint(16, 18)
     for k in range(n):
-        a = k / n * math.tau + rng.uniform(-0.06, 0.06)
-        L = R * rng.uniform(1.3, 2.0)
-        o = (math.cos(a), math.sin(a))
-        w = (o[1] * rng.uniform(-0.3, 0.3), -o[0] * rng.uniform(-0.3, 0.3))
-        pts = [(x + o[0] * R * 0.85, y + o[1] * R * 0.85, R * 0.12),
-               (x + o[0] * (R + L * 0.4) + w[0] * L * 0.2, y + o[1] * (R + L * 0.4) + w[1] * L * 0.2, R * 0.08),
-               (x + o[0] * (R + L) + w[0] * L * 0.5, y + o[1] * (R + L) + w[1] * L * 0.5, R * 0.05)]
-        r0 = R * 0.075
-        mb.add(nh.tube(pts, [r0, r0 * 0.7, 0.0], sides=5),
+        a = k / n * math.tau + rng.uniform(-0.12, 0.12)
+        L = R * rng.uniform(2.0, 3.2)
+        amp = rng.uniform(0.10, 0.22) * L
+        ph = rng.uniform(0, math.tau)
+        bend = rng.uniform(-0.35, 0.35)
+        pts, rad = [], []
+        m = 9
+        r0 = R * 0.07
+        for i in range(m + 1):
+            t = i / m
+            d0 = R * 0.9 + L * t
+            ang = a + bend * t * t
+            off = amp * math.sin(ph + t * 5.0) * t
+            px = x + math.cos(ang) * d0 - math.sin(ang) * off
+            py = y + math.sin(ang) * d0 + math.cos(ang) * off
+            pz = R * (0.10 * (1 - t) + 0.035)
+            pts.append((px, py, pz))
+            rad.append(r0 * (1 - 0.55 * t) if i < m else 0.0)
+        mb.add(nh.tube(pts, rad, sides=6),
                lambda co, n, x=x, y=y, R=R, L=L: nh.lerp(RAY, RAY_TIP, nh.smoothstep(R, R + L, math.hypot(co.x - x, co.y - y))))
 
 
 def build():
     rng = random.Random(6)
     mb = nh.MeshBuilder()
-    one(mb, -0.05, 0.05, 0.2, rng)
-    one(mb, 0.48, -0.25, 0.12, rng)
-    one(mb, -0.42, -0.4, 0.1, rng)
+    one(mb, -0.05, 0.05, 0.16, rng)
+    one(mb, 0.62, -0.32, 0.10, rng)
+    one(mb, -0.55, -0.55, 0.08, rng)
     return ep.finish(mb, "Hiemalora")
 
 

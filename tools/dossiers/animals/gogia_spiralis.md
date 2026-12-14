@@ -21,3 +21,6 @@
     - 4.jpg Commons "Gogia radiata.jpg" - congener fossil (club shape).
     - en.wikipedia.org/wiki/Gogia; PBDB Gogia.
 11. **Data problems**: none found.
+
+## Classification note (2026-12-13)
+- Group "Cystoid" -> new "Eocrinoid" (Gogia is an eocrinoid blastozoan). Prey lists of contemporaneous predators that took it under the old group were given the new token (prey_tool apply).

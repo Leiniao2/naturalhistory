@@ -45,13 +45,13 @@ GILL = (0.14, 0.13, 0.09)
 
 # (y, half-width, top, bottom, centre z)
 PROF = ef.Profile([
-    (-0.76, 0.012, 0.022, 0.020, -0.004),
-    (-0.72, 0.050, 0.060, 0.056, -0.004),
-    (-0.62, 0.080, 0.092, 0.086, 0.000),
-    (-0.46, 0.090, 0.108, 0.100, 0.004),
-    (-0.24, 0.084, 0.104, 0.096, 0.008),
-    (0.00, 0.066, 0.084, 0.076, 0.014),
-    (0.18, 0.048, 0.060, 0.054, 0.026),
+    (-0.76, 0.014, 0.030, 0.026, -0.006),
+    (-0.72, 0.056, 0.078, 0.070, -0.004),
+    (-0.62, 0.086, 0.120, 0.110, 0.000),
+    (-0.46, 0.096, 0.146, 0.134, 0.004),
+    (-0.24, 0.090, 0.144, 0.128, 0.008),
+    (0.00, 0.072, 0.112, 0.098, 0.014),
+    (0.18, 0.050, 0.072, 0.062, 0.026),
     (0.32, 0.032, 0.040, 0.034, 0.048),
     (0.44, 0.020, 0.024, 0.020, 0.084),
     (0.56, 0.011, 0.013, 0.011, 0.130),
@@ -71,7 +71,7 @@ def skin_color(co, u, v):
     c = nh.lerp(c, NET, 0.35 * nh.smoothstep(0.75, 0.95, abs(a)) * (1.0 - nh.smoothstep(-0.2, -0.6, v)))
     # gill region behind the head
     if -0.56 < co.y < -0.48 and abs(u) > 0.5 and -0.6 < v < 0.4:
-        c = nh.lerp(c, GILL, 0.5)
+        c = nh.lerp(c, GILL, 0.28 * nh.smoothstep(-0.56, -0.53, co.y) * (1.0 - nh.smoothstep(-0.51, -0.48, co.y)))
     return c
 
 
@@ -109,17 +109,19 @@ def build():
            plain, side=-1, n=12, rows=3)
     df.web(mb, PROF, 0.40, 0.74, lambda u: (0.015, 0.022 * df.bump(u, 0.6) + 0.003), plain, side=1, n=7, rows=2)
 
+    # acanthodian paired fins: the spine is the fin's leading edge and the web trails
+    # behind it to the body, with a rounded trailing margin
     for s in (1, -1):
-        ef.paired_fin(mb, PROF, s, -0.46, -0.36, -0.75, lambda u: 0.10 * (1 - u) ** 0.9 + 0.012,
-                      0.8, 0.45, 0.6, plain, cols=6, rows=2)
-        spine_at(mb, -0.47, s, 0.55, 0.15, lean=0.8, r=0.008)
-        ef.paired_fin(mb, PROF, s, -0.04, 0.04, -0.9, lambda u: 0.05 * (1 - u) ** 0.8 + 0.008,
-                      0.7, 0.55, 0.7, plain, cols=5, rows=2)
-        spine_at(mb, -0.05, s, 0.85, 0.09, lean=0.8, r=0.006)
+        ef.paired_fin(mb, PROF, s, -0.47, -0.33, -0.62, lambda u: 0.185 * (1 - u) ** 0.55 + 0.006,
+                      0.45, 0.75, 0.8, plain, cols=8, rows=3)
+        spine_at(mb, -0.475, s, 0.55, 0.19, lean=0.8, r=0.008)
+        ef.paired_fin(mb, PROF, s, -0.05, 0.04, -1.0, lambda u: 0.092 * (1 - u) ** 0.55 + 0.005,
+                      0.45, 0.85, 0.8, plain, cols=6, rows=2)
+        spine_at(mb, -0.055, s, 0.85, 0.095, lean=0.8, r=0.006)
 
     # big gape
     ef.mouth_line(mb, PROF, -0.755, -0.58, mouth_z, MOUTH, r=0.007, grow=0.003)
-    ef.surface_eye(mb, PROF, -0.66, 0.30, 0.038, (0.95, -0.25, 0.15), iris=(0.80, 0.78, 0.60))
+    ef.surface_eye(mb, PROF, -0.665, 0.34, 0.040, (0.95, -0.25, 0.12), sink=0.52, iris=(0.66, 0.60, 0.40))
     return df.finish(mb, NAME, roughness=0.40)
 
 

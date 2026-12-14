@@ -24,26 +24,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Matrix, Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 
-BODY = (0.78, 0.56, 0.52)
-BODY_DARK = (0.56, 0.36, 0.34)
-PLATE = (0.86, 0.85, 0.80)
-PLATE_DARK = (0.56, 0.55, 0.52)
+BODY = (0.46, 0.36, 0.30)
+BODY_DARK = (0.34, 0.26, 0.22)
+PLATE = (0.66, 0.58, 0.47)
+PLATE_DARK = (0.38, 0.31, 0.24)
 CHAETA = (0.92, 0.84, 0.62)
 JAW = (0.20, 0.14, 0.10)
 
 LENGTH = 1.8
 SEGS = 22
-R = 0.075
+R = 0.20
 
 
 def axis(t):
     """Body axis: y from front (-) to back (+), a gentle S-curve sideways."""
     y = -LENGTH / 2 + LENGTH * t
-    return Vector((0.08 * math.sin(t * math.pi * 1.6), y, 0.0))
+    return Vector((0.05 * math.sin(t * math.pi * 1.6), y, 0.0))
 
 
 def width(t):
-    return R * (0.55 + 0.45 * math.sin(math.pi * min(1.0, 0.15 + t * 0.95)) ** 0.6)
+    # spindle: blunt front, widest at ~40 %, tapering tail (Vinther et al. 2008; life restoration ref 01)
+    return R * (0.25 + 0.75 * math.sin(math.pi * min(1.0, 0.12 + t * 0.92)) ** 0.8)
 
 
 def build():
@@ -53,7 +54,7 @@ def build():
     radii = [width(i / n) for i in range(n + 1)]
     radii[0] *= 0.6
     radii[-1] = 0.01
-    mb.add(nh.tube(pts, radii, sides=12, scale_xy=(1.0, 0.65)),
+    mb.add(nh.tube(pts, radii, sides=12, scale_xy=(1.0, 0.45)),
            lambda co, nn: nh.lerp(BODY, BODY_DARK, 0.5 + 0.5 * math.cos((co.y + LENGTH / 2) / LENGTH * SEGS * math.tau)))
 
     for i in range(SEGS):
@@ -64,14 +65,15 @@ def build():
         w = width(t)
         # two columns of plates per side: inner (near midline, higher) and outer (on the flank)
         for sx in (-1, 1):
-            for col, (off, up, tilt, size) in enumerate(((0.32, 0.62, 18, 1.0), (0.85, 0.28, 48, 0.9))):
+            for col, (off, up, tilt, size, sweep) in enumerate(((0.16, 0.40, -4, 0.55, 6), (0.62, 0.24, -16, 1.75, 30))):
                 c = p + side * (-sx) * w * off + Vector((0, 0, w * up))
-                rx, ry, rz = w * 0.55 * size, LENGTH / SEGS * 0.95, w * 0.10
+                rx, ry, rz = w * 0.62 * size, LENGTH / SEGS * 1.05, w * 0.07
                 bm = nh.ellipsoid((0, 0, 0), (rx, ry, rz), subdivisions=2,
                                   deform=lambda v: 1.0 + 0.10 * v.y)
                 rot = Matrix.Rotation(math.radians(-sx * tilt), 4, "Y") @ Matrix.Rotation(math.radians(-14), 4, "X")
                 yaw = Matrix.Rotation(math.atan2(d.x, d.y) * -1.0, 4, "Z")
-                nh.transform(bm, Matrix.Translation(c) @ yaw @ rot)
+                swp = Matrix.Rotation(math.radians(sx * sweep), 4, "Z")   # chevron: outer ends trail back
+                nh.transform(bm, Matrix.Translation(c) @ yaw @ swp @ rot)
                 cc = c.copy()
                 mb.add(bm, lambda co, nn, cc=cc, ry=ry: nh.lerp(PLATE, PLATE_DARK,
                        0.55 * nh.smoothstep(0.5, 1.0, math.cos(((co - cc).y / ry) * 9.0) * 0.5 + 0.5)
@@ -80,12 +82,12 @@ def build():
         for sx in (-1, 1):
             base = p + side * (-sx) * w * 0.9 + Vector((0, 0, -w * 0.15))
             out = (side * (-sx) + Vector((0, 0, -0.15))).normalized()
-            mb.add(nh.tube([base, base + out * w * 0.45], [w * 0.22, w * 0.12], sides=5), BODY)
+            mb.add(nh.tube([base, base + out * w * 0.35], [w * 0.14, w * 0.08], sides=5), BODY)
             for k in range(3):
                 a = (k - 1) * 0.35
                 dd = (out + d * a + Vector((0, 0, 0.1 * k - 0.1))).normalized()
-                tip = base + out * w * 0.4 + dd * w * 1.1
-                mb.add(nh.tube([base + out * w * 0.4, tip], [w * 0.03, 0.0], sides=3), CHAETA, smooth=False)
+                tip = base + out * w * 0.3 + dd * w * 0.55
+                mb.add(nh.tube([base + out * w * 0.3, tip], [w * 0.02, 0.0], sides=3), CHAETA, smooth=False)
 
     # head with a pair of small dark jaws
     h = axis(0.0)

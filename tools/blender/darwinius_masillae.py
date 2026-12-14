@@ -23,12 +23,14 @@ from nh_pal_quad import Horn  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="DarwiniusMasillae",
-    length=0.5, shoulder=0.4, hip=0.45, width=0.1, depth=0.11,
-    fore_r=0.034, hind_r=0.05, shin=0.6, foot="hand", foot_r=0.035, toes=4, hock=0.3, stride=0.06,
-    neck_len=0.12, neck_angle=35, neck_r=0.065,
-    head_len=0.17, head_w=0.5, head_h=0.45, snout=0.45, snout_r=(0.3, 0.17), snout_tilt=18, jaw=0.7, jaw_r=0.18,
-    ear=0.24, ear_shape="round", eye=0.15, eye_pos=(0.28, -0.38, 0.12), nose_col=(0.08, 0.06, 0.06),
-    tail_len=0.85, tail_r=0.04, tail_bush=0.4, tail_angle=25, tail_curl=-110,
+    # adapiform ("Ida", Messel, 47 Ma): 58 cm total with a tail ~1.4x head-body; lemur-like
+    # long hind legs, short muzzle, big forward-facing eyes, grasping hands with nails
+    length=0.42, shoulder=0.45, hip=0.51, width=0.1, depth=0.11,
+    fore_r=0.036, hind_r=0.054, shin=0.62, foot="hand", foot_r=0.034, toes=5, hock=0.15, stride=0.06,
+    neck_len=0.1, neck_angle=32, neck_r=0.062,
+    head_len=0.17, head_w=0.52, head_h=0.46, snout=0.36, snout_r=(0.3, 0.17), snout_tilt=16, jaw=0.8, jaw_r=0.18,
+    ear=0.2, ear_shape="round", ear_angle=35, eye=0.16, eye_pos=(0.24, -0.46, 0.12), nose_col=(0.08, 0.06, 0.06),
+    tail_len=1.0, tail_r=0.036, tail_bush=0.5, tail_angle=12, tail_curl=-45,
     coat=(0.47, 0.41, 0.35), back=(0.36, 0.31, 0.26), pale=(0.82, 0.78, 0.70), pale_amt=0.9,
     muzzle_col=(0.15, 0.12, 0.10),
     voxel=0.0085, max_tris=10000, ground=(0.32, 0.40, 0.24),

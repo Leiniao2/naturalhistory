@@ -31,14 +31,14 @@ import nh_fish as nf  # noqa: E402
 
 SEED = 5
 R = 0.78              # test radius at the rim
-H = 0.46              # dome height above the rim
+H = 0.70              # dome height above the rim (test height ~0.5-0.6 of diameter)
 APERTURE = 0.19       # aperture radius
 DENSITY = 80          # lathe vertices per unit of circumference radius (n = r * DENSITY)
 PIT = 0.13            # spacing of the hexagonal pits
 
-TEST = (0.70, 0.42, 0.14)        # amber
-TEST_DARK = (0.44, 0.24, 0.08)   # older brown crown
-TEST_PALE = (0.86, 0.62, 0.28)   # young rim
+TEST = (0.66, 0.46, 0.20)        # yellow-brown amber
+TEST_DARK = (0.48, 0.31, 0.12)   # older brown crown
+TEST_PALE = (0.82, 0.66, 0.36)   # young rim
 PIT_COL = (0.26, 0.13, 0.05)
 LIP = (0.36, 0.20, 0.07)
 CELL = (0.88, 0.86, 0.76)        # pale granular cytoplasm
@@ -60,7 +60,7 @@ def profile():
     acc = [0.0]
     for (r0, z0), (r1, z1) in zip(dense, dense[1:]):
         acc.append(acc[-1] + math.hypot(r1 - r0, z1 - z0))
-    steps = 18
+    steps = 26
     j = 0
     for i in range(1, steps + 1):
         target = acc[-1] * i / steps
@@ -172,11 +172,17 @@ def shell_colour(kind, r, a, arc, z, co):
     crown = 1.0 - nh.smoothstep(0.0, 0.85, arc)
     c = nh.lerp(TEST, TEST_DARK, crown * 0.8)
     c = nh.lerp(c, TEST_PALE, nh.smoothstep(0.75, 1.1, arc) * 0.6)
+    if kind == "dome":
+        # the round aperture and the paler basal border show through the translucent test from above
+        c = nh.lerp(c, TEST_DARK, math.exp(-((r - APERTURE * 1.1) / 0.035) ** 2) * 0.55)
+        c = nh.lerp(c, TEST_PALE, nh.smoothstep(R * 0.72, R * 0.80, r) * 0.35)
     if kind == "under":
         c = nh.lerp(TEST, TEST_DARK, 0.35)
         pit *= 0.6
     c = tuple(min(1.0, x * (1.0 + 0.10 * grain)) for x in c)
-    return nh.lerp(c, PIT_COL, pit * 0.75)
+    # the real pits are ~1/100 of the test across: far finer than the vertices, so only a faint
+    # mottle in the colour (the old coarse lattice read as giraffe blotches)
+    return nh.lerp(c, PIT_COL, pit * 0.12)
 
 
 def lobopod(start, direction, length, radius, rng):

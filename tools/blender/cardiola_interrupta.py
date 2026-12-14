@@ -33,22 +33,36 @@ L, H, W = 0.36, 0.34, 0.20     # half-length, half-height, half-width over both 
 BEAK_Y, BEAK_Z = -0.08, 0.30
 
 
+RIBS = 22          # radial ribs on each valve
+RINGS = 30.0       # concentric growth furrows per unit distance from the beak
+
+
+def sculpt(d, ang):
+    """0..1 relief: sharp radial ribs, cut into beads by concentric growth furrows."""
+    rib = (0.5 + 0.5 * math.cos(ang * RIBS)) ** 2
+    ring = (0.5 + 0.5 * math.cos(d * RINGS * math.tau / 3.0)) ** 0.6
+    return rib * (0.35 + 0.65 * ring) * nh.smoothstep(0.05, 0.16, d)
+
+
 def shell(matrix):
-    bm = nh.ellipsoid((0, 0, 0), (W, L, H), subdivisions=4)
+    bm = nh.uv_ellipsoid((0, 0, 0), (W, L, H), 54, 34)
     for v in bm.verts:
+        # subtriangular outline: flatter, shorter posterior-dorsal slope
+        if v.co.y > 0:
+            v.co.z -= 0.03 * (v.co.y / L) * nh.smoothstep(0.0, H, v.co.z)
         dy, dz = v.co.y - BEAK_Y, v.co.z - BEAK_Z
         d = math.hypot(dy, dz)
-        # beaks: pull the top front up and in
-        bump = nh.smoothstep(0.22, 0.0, d)
-        v.co.z += 0.07 * bump
-        v.co.y -= 0.03 * bump
-        # sculpture: radial ribs x concentric furrows (beaded)
+        # inflated umbones with prosogyrate beaks: pulled up, forward and curled in
+        bump = nh.smoothstep(0.26, 0.0, d)
+        v.co.z += 0.06 * bump
+        v.co.y -= 0.07 * bump * bump
+        v.co.x *= 1.0 - 0.25 * bump * bump
+        # beaded sculpture as real relief, pushed out along the radial direction
         ang = math.atan2(dy, -dz)
-        rib = 0.5 + 0.5 * math.cos(ang * 18.0)
-        ring = 0.5 + 0.5 * math.cos(d * 32.0)
-        k = (0.6 * rib + 0.4 * ring) * nh.smoothstep(0.08, 0.2, d)
-        if abs(v.co.x) > 0.02:
-            v.co.x *= 1.0 + 0.05 * k
+        if abs(v.co.x) > 0.012:
+            k = sculpt(d, ang)
+            r = v.co.normalized()
+            v.co += r * 0.016 * k
     nh.transform(bm, matrix)
 
     inv = matrix.inverted()
@@ -58,9 +72,8 @@ def shell(matrix):
         dy, dz = p.y - BEAK_Y, p.z - BEAK_Z
         d = math.hypot(dy, dz)
         ang = math.atan2(dy, -dz)
-        rib = 0.5 + 0.5 * math.cos(ang * 18.0)
-        ring = 0.5 + 0.5 * math.cos(d * 32.0)
-        c = nh.lerp(SHELL, RIB_DARK, 0.75 * (1.0 - rib) * (0.5 + 0.5 * ring) + 0.25 * (1.0 - ring))
+        k = sculpt(d, ang)
+        c = nh.lerp(RIB_DARK, SHELL, 0.35 + 0.65 * k)
         c = nh.lerp(c, BEAK, 0.6 * nh.smoothstep(0.15, 0.0, d))
         return nh.lerp(c, LINE, nh.smoothstep(0.014, 0.006, abs(p.x)))
     return bm, col

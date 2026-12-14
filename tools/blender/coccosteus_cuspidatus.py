@@ -49,15 +49,15 @@ NAME = "Coccosteus"
 P = dict(
     NAME=NAME,
     Y_TIP=-0.98, Y_PED=0.98, Y_HINGE=-0.70, Y_JOINT=-0.62, Y_ARMOUR_END=-0.34, EYE_Y=-0.855,
-    VOXEL=0.016, JAW_VOXEL=0.014,
+    VOXEL=0.021, JAW_VOXEL=0.016,
     HALF_W=[(-0.99, 0.03), (-0.96, 0.09), (-0.88, 0.140), (-0.76, 0.170), (-0.60, 0.185), (-0.45, 0.185),
             (-0.32, 0.160), (-0.10, 0.112), (0.15, 0.076), (0.40, 0.050), (0.65, 0.031), (0.85, 0.020),
             (0.98, 0.012)],
     HALF_H_TOP=[(-0.99, 0.05), (-0.96, 0.12), (-0.88, 0.165), (-0.76, 0.195), (-0.60, 0.215), (-0.45, 0.220),
-                (-0.32, 0.200), (-0.10, 0.150), (0.15, 0.102), (0.40, 0.066), (0.65, 0.040), (0.85, 0.025),
+                (-0.32, 0.200), (-0.10, 0.165), (0.15, 0.120), (0.40, 0.075), (0.65, 0.042), (0.85, 0.025),
                 (0.98, 0.014)],
     HALF_H_BOT=[(-0.99, 0.05), (-0.96, 0.10), (-0.88, 0.145), (-0.76, 0.175), (-0.60, 0.188), (-0.45, 0.188),
-                (-0.32, 0.168), (-0.10, 0.128), (0.15, 0.086), (0.40, 0.056), (0.65, 0.034), (0.85, 0.021),
+                (-0.32, 0.168), (-0.10, 0.142), (0.15, 0.102), (0.40, 0.064), (0.65, 0.036), (0.85, 0.021),
                 (0.98, 0.012)],
     CENTER_Z=[(-0.99, -0.04), (-0.88, -0.01), (-0.5, 0.0), (0.98, 0.02)],
 )
@@ -82,18 +82,20 @@ def add_fins(mb):
     zc, ht, hb, w = dk.zc, dk.ht, dk.hb, dk.w
     paint = dk.fin_paint(False)
     # long, low dorsal fin behind the median dorsal plate
-    y0, y1 = -0.16, 0.22
-    r = Vector((0, y0, zc(y0) + ht(y0) - 0.020))
+    y0, y1 = -0.14, 0.20
+    r = Vector((0, y0, zc(y0) + ht(y0) - 0.022))
     e1 = Vector((0, y1 - y0, (zc(y1) + ht(y1)) - (zc(y0) + ht(y0))))
-    lead, trail = ta.crescent(0.15, 0.04, 0.02, y1 - y0, 0.30)
-    ta.foil(mb, r, e1, up, lead, trail, lambda q: 0.034 * (1 - q) + 0.005, paint, ns=10, nc=9)
+    lead, trail = ta.crescent(0.20, 0.04, 0.07, y1 - y0, 0.30)
+    ta.foil(mb, r, e1, up, lead, trail, lambda q: 0.040 * (1 - q) + 0.005, paint, ns=10, nc=9)
     # long tapering tail: low epichordal fringe, deeper hypochordal fringe (Miles & Westoll)
-    for sgn, y0, h, sw, th in ((1, 0.46, 0.055, 0.50, 0.020), (-1, 0.30, 0.095, 0.62, 0.026)):
-        y1 = 1.00
+    # one leaf each side of the axis: highest a third of the way along, trailing edge
+    # running all the way back to the tail tip (no lobes standing proud of the tip)
+    for sgn, y0, h, sw, th in ((1, 0.42, 0.060, 0.20, 0.018), (-1, 0.30, 0.105, 0.24, 0.024)):
+        y1 = 0.99
         z0 = zc(y0) + ht(y0) - 0.012 if sgn > 0 else zc(y0) - hb(y0) + 0.012
-        z1 = zc(y1) + (0.004 if sgn > 0 else -0.004)
-        lead, trail = ta.crescent(h, 0.02, -0.02, y1 - y0, sw)
-        ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), up * sgn + Vector((0, 0.6, 0)),
+        z1 = zc(y1) + (0.002 if sgn > 0 else -0.002)
+        lead, trail = ta.crescent(h, 0.03, -0.10, y1 - y0, sw)
+        ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), up * sgn,
                 lead, trail, lambda q, th=th: th * (1 - q) + 0.004, paint, ns=10, nc=12)
     # thin tail tip carrying the fringes to the end
     mb.add(nh.tube([(0, 0.84, zc(0.84)), (0, 0.94, zc(0.94)), (0, 1.03, zc(0.98) + 0.004)],
@@ -103,9 +105,9 @@ def add_fins(mb):
         # small pectoral: from the notch behind the anterior lateral plate
         y = -0.37
         r = Vector((s * w(y) * 0.86, y, zc(y) - hb(y) * 0.40))
-        lead, trail = ta.crescent(0.20, 0.03, 0.02, 0.10, 0.15)
-        ta.foil(mb, r, Vector((s * 0.12, 1, 0.08)), Vector((s * 0.80, 0.45, -0.45)), lead, trail,
-                lambda q: 0.030 * (1 - q) + 0.005, dk.fin_paint(True), ns=10, nc=8)
+        lead, trail = ta.crescent(0.25, 0.04, 0.04, 0.13, 0.18)
+        ta.foil(mb, r, Vector((s * 0.12, 1, 0.08)), Vector((s * 0.80, 0.40, -0.55)), lead, trail,
+                lambda q: 0.034 * (1 - q) + 0.005, dk.fin_paint(True), ns=10, nc=8)
         # small pelvic
         y = 0.14
         r = Vector((s * w(y) * 0.45, y, zc(y) - hb(y) * 0.85))

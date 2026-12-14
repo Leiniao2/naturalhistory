@@ -26,9 +26,9 @@ import nh_sil_fish as sf  # noqa: E402
 
 SPEC = sf.Spec(
     name="LasaniusProblematicus",
-    rows=[(-0.82, 0.010, 0.012, 0.012, 0.0), (-0.77, 0.040, 0.05, 0.045, 0.0), (-0.64, 0.060, 0.085, 0.075, 0.0),
-          (-0.40, 0.062, 0.095, 0.080, 0.0), (-0.10, 0.056, 0.09, 0.075, -0.005), (0.20, 0.044, 0.07, 0.06, -0.02),
-          (0.42, 0.030, 0.045, 0.040, -0.045), (0.62, 0.018, 0.026, 0.024, -0.09), (0.82, 0.004, 0.006, 0.006, -0.17)],
+    rows=[(-0.82, 0.012, 0.014, 0.014, 0.0), (-0.77, 0.045, 0.06, 0.055, 0.0), (-0.64, 0.066, 0.105, 0.090, 0.0),
+          (-0.40, 0.068, 0.120, 0.100, 0.0), (-0.10, 0.062, 0.115, 0.095, -0.005), (0.20, 0.048, 0.088, 0.074, -0.02),
+          (0.42, 0.032, 0.055, 0.048, -0.045), (0.62, 0.019, 0.030, 0.028, -0.09), (0.82, 0.004, 0.006, 0.006, -0.17)],
     power=2.0, skin="smooth", head_back=-0.62, myomeres=20,
     tail="hypo", tail_y0=0.40, tail_main=0.24, tail_minor=0.06,
     scutes=(-0.30, 0.36, 10, 0.035), folds=(-0.20, 0.30, 0.04),
@@ -38,20 +38,23 @@ SPEC = sf.Spec(
     blotch_amount=0.25, fin=(0.46, 0.46, 0.36), fin_edge=(0.72, 0.72, 0.60), ray=(0.30, 0.30, 0.22),
 )
 
-ROD = (0.78, 0.74, 0.58)
+ROD = (0.74, 0.56, 0.42)   # colour inferred
 
 
 def extras(mb):
     # the "branchial" rods: slender bony bars slanting down over the gill region
     prof = ef.Profile(SPEC.rows, power=SPEC.power)
+    # curved along the flank surface (a straight chord would sink into the body)
     for s in (1, -1):
         for i in range(7):
-            y = -0.58 + i * 0.03
-            a = prof.point(y, 0.6, 0.004)
-            b = prof.point(y + 0.05, -0.9, 0.004)
-            a.x *= s
-            b.x *= s
-            mb.add(nh.tube([a, b], [0.005, 0.003], sides=4), ROD)
+            y0 = -0.54 + i * 0.03
+            pts = []
+            for k in range(6):
+                t = k / 5
+                p = prof.point(y0 + 0.09 * t, 0.15 - 1.5 * t, 0.007)
+                p.x *= s
+                pts.append(p)
+            mb.add(nh.tube(pts, [0.008, 0.008, 0.007, 0.006, 0.005, 0.004], sides=6), ROD)
 
 
 if __name__ == "__main__":

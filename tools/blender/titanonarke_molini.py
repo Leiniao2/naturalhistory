@@ -19,7 +19,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import math  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_fish as fish  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 TOP = (0.46, 0.34, 0.22)
@@ -40,7 +42,7 @@ def build():
     for sx in (-1, 1):
         b.add(nh.ellipsoid((sx * 0.20, 0.30, -0.01), (0.15, 0.13, 0.035)), TOP)
     # thick, short tail
-    b.add(nh.tube([(0, 0.15, 0.0), (0, 0.45, 0.0), (0, 0.72, 0.0), (0, 0.86, 0.0)], [0.10, 0.075, 0.05, 0.035],
+    b.add(nh.tube([(0, 0.15, 0.0), (0, 0.5, 0.0), (0, 0.85, 0.0), (0, 1.06, 0.0)], [0.11, 0.09, 0.066, 0.048],
                   sides=12, scale_xy=(1.1, 0.8)), TOP)
     fused = b.fuse(voxel=0.012, smooth=4, smooth_factor=0.5, max_tris=8000)
     fused.normal_update()
@@ -59,16 +61,28 @@ def build():
 
     mb = nh.MeshBuilder()
     mb.add(fused, color=paint)
-    # two small dorsal fins and the paddle-shaped caudal fin (vertical panels)
-    def vfin(outline, color):
-        """outline: (y, z) points of a median fin."""
-        panel = nh.flat_panel([(z, y, 0.0) for (y, z) in outline], thickness=0.018)
-        # flat_panel is built in XY: rotate it so the panel stands upright in the YZ plane
-        nh.transform(panel, nh.Matrix.Rotation(-1.5708, 4, "Y"))
-        mb.add(panel, color, smooth=False)
-    vfin([(0.40, 0.05), (0.47, 0.13), (0.53, 0.12), (0.55, 0.05)], TOP)
-    vfin([(0.58, 0.04), (0.64, 0.11), (0.69, 0.10), (0.70, 0.03)], TOP)
-    vfin([(0.80, 0.0), (0.84, 0.13), (0.95, 0.15), (1.02, 0.0), (0.95, -0.14), (0.84, -0.12)], SPOT)
+    # two rounded dorsal fins and the broad, rounded paddle of the caudal fin: soft fins that
+    # taper from a thick root to a thin edge (no flat panels)
+    fcol = (lambda u, v, co: nh.lerp(TOP, SPOT, 0.35 * v))
+
+    def dorsal(y0, y1, zb, H, n=12):
+        base, edge = [], []
+        for k in range(n):
+            t = k / (n - 1)
+            y = y0 + (y1 - y0) * t
+            base.append((0.0, y, zb))
+            h = H * math.sin(math.pi * min(1.0, 0.04 + t)) ** 0.7
+            edge.append((0.0, y + 0.5 * h * (0.4 + t), zb + h + 0.003))
+        fish.fin(mb, base, edge, fcol, rows=4, th0=0.02, th1=0.004, normal=(1, 0, 0))
+    dorsal(0.50, 0.63, 0.048, 0.085)
+    dorsal(0.72, 0.83, 0.038, 0.07)
+    base, edge = [], []
+    for k in range(15):
+        v = -1 + 2 * k / 14
+        base.append((0.0, 1.02, 0.042 * v))
+        a = v * math.pi * 0.5
+        edge.append((0.0, 1.08 + 0.13 * math.cos(a) ** 0.5, 0.15 * math.sin(a)))
+    fish.fin(mb, base, edge, fcol, rows=5, th0=0.024, th1=0.004, normal=(1, 0, 0))
     # eyes and spiracles on top of the head
     for sx in (-1, 1):
         mb.add(nh.ellipsoid((sx * 0.07, -0.36, 0.085), (0.022, 0.026, 0.018), subdivisions=2), EYE)

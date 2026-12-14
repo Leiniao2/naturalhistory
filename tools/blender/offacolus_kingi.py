@@ -24,17 +24,36 @@ import nh_sil_eurypterid as eu  # noqa: E402
 L = eu.LegSpec
 SPEC = eu.Spec(
     name="OffacolusKingi",
-    y_front=-0.62, y_pro=-0.12, pro_wf=0.32, pro_wb=0.34, pro_round=0.95, pro_h=0.09,
-    pre_len=0.36, pre_w=[0.28, 0.25, 0.21, 0.17, 0.13], pre_h=0.06,
-    post_len=0.20, post_w=[0.07, 0.06, 0.05], post_round=0.8,
-    telson="spike", telson_len=0.45, telson_w=0.025,
-    eye="tubercle", eye_y=0.35, eye_size=0.9, chelicera="small",
-    legs=[L(0.20, 0.30, -60, 2, 0.03, 0.016), L(0.36, 0.33, -40, 2, 0.03, 0.017),
-          L(0.52, 0.35, -15, 2, 0.03, 0.018), L(0.68, 0.36, 10, 2, 0.03, 0.018),
-          L(0.84, 0.34, 35, 2, 0.03, 0.018)],
-    shell=(0.62, 0.40, 0.20), shell_dark=(0.38, 0.22, 0.10), rim=(0.82, 0.64, 0.40),
-    under=(0.78, 0.62, 0.42), leg=(0.70, 0.50, 0.30), leg_dark=(0.50, 0.32, 0.18),
+    # big, high-vaulted horseshoe shield; short broad opisthosoma tapering smoothly; long thin telson
+    y_front=-0.55, y_pro=-0.02, pro_wf=0.34, pro_wb=0.35, pro_round=0.6, pro_h=0.20, seg_smooth=1.0,
+    pre_len=0.44, pre_w=[0.35, 0.33, 0.30, 0.26, 0.21, 0.15], pre_h=0.11,
+    post_len=0.08, post_w=[0.10, 0.08], post_round=0.8,
+    telson="spike", telson_len=0.55, telson_w=0.022,
+    eye="tubercle", eye_y=0.30, eye_size=0.8, chelicera="small",
+    # appendages crowd forward under the shield; the front ones end in setose exopod fans
+    legs=[L(0.12, 0.24, -75, 2, 0.03, 0.017, paddle=0.07), L(0.24, 0.25, -60, 2, 0.03, 0.017, paddle=0.07),
+          L(0.36, 0.25, -45, 2, 0.03, 0.017, paddle=0.07), L(0.48, 0.24, -30, 2, 0.03, 0.017, paddle=0.07),
+          L(0.60, 0.22, -15, 2, 0.03, 0.017)],
+    shell=(0.50, 0.44, 0.30), shell_dark=(0.34, 0.26, 0.20), rim=(0.62, 0.40, 0.40),
+    under=(0.78, 0.62, 0.50), leg=(0.86, 0.68, 0.54), leg_dark=(0.56, 0.40, 0.30),
 )
 
+
+def build():
+    """eu.build, then slope the front of the head shield down into a vaulted dome (the builder's
+    shield is nearly as high at the front edge as at the middle)."""
+    obj = eu.build(SPEC)
+    zs = [v.co.z for v in obj.data.vertices]
+    zmid = 0.5 * (min(zs) + max(zs))
+    ys = [v.co.y for v in obj.data.vertices]
+    y0 = min(ys)
+    for v in obj.data.vertices:
+        c = v.co
+        if c.z > zmid and abs(c.x) < 0.36:
+            f = 0.35 + 0.65 * nh.smoothstep(0.0, 0.45, (c.y - y0))
+            c.z = zmid + (c.z - zmid) * f
+    return obj
+
+
 if __name__ == "__main__":
-    nh.run(lambda: eu.build(SPEC), SPEC.name, **eu.VIEWS)
+    nh.run(build, SPEC.name, **eu.VIEWS)

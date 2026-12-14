@@ -37,13 +37,13 @@ SHELLS = ((0.0, 0.0, 1.0, 20, 8), (-0.40, 0.26, 0.85, 140, -12), (0.42, 0.20, 0.
           (0.14, -0.44, 0.7, 80, -16), (-0.36, -0.30, 0.65, 200, 12))
 
 
-def shell(L=1.0, W=0.25, Dv=0.21, Dd=0.13):
+def shell(L=1.0, W=0.33, Dv=0.25, Dd=0.17):
     """Local frame: long axis +Z (beak at the bottom), ventral valve toward -Y."""
     def deform(n):
         # taper to the beak end (z < 0) and blunt the anterior end
         k = 1.0 - 0.35 * max(0.0, -n.z) ** 1.5
         return k
-    bm = nh.uv_ellipsoid((0, 0, 0), (W, 1.0, L * 0.5), 18, 14, deform=deform)
+    bm = nh.uv_ellipsoid((0, 0, 0), (W, 1.0, L * 0.5), 28, 22, deform=deform)
     for v in bm.verts:
         v.co.y *= Dv if v.co.y < 0 else Dd
     nh.transform(bm, Matrix.Translation(Vector((0, 0, L * 0.5))))
@@ -51,25 +51,31 @@ def shell(L=1.0, W=0.25, Dv=0.21, Dd=0.13):
     def col(co, n):
         t = co.z / L
         c = nh.lerp(SHELL_DARK, SHELL, 0.5 + 0.5 * t)
-        c = nh.lerp(c, LINE, 0.45 * nh.smoothstep(0.85, 0.98, math.cos(t * 30.0)))   # growth bands
+        c = nh.lerp(c, SHELL_DARK, 0.35 * nh.smoothstep(0.85, 0.98, math.cos(t * 75.0)))   # growth lines
         c = nh.lerp(c, SHELL_DARK, 0.2 * (0.5 + 0.5 * noise.noise(co * 8.0)))
-        if abs(co.y) < 0.02:
-            c = LINE                                                                       # commissure
-        if abs(co.x) < 0.012 and co.y < -0.05:
-            c = nh.lerp(c, SHELL_DARK, 0.6)                                                # median ridge
         return c
     parts = [(bm, col)]
-    # incurved ventral beak
-    beak = nh.tube([(0, -0.05, 0.12), (0, -0.14, 0.02), (0, -0.10, -0.08), (0, -0.02, -0.10)],
-                   [0.09, 0.07, 0.04, 0.0], sides=10)
-    parts.append((beak, SHELL_DARK))
+    # commissure: a thin dark groove line around the shell where the valves meet
+    ring = []
+    for k in range(41):
+        a = 2 * math.pi * k / 40
+        u = math.cos(a)                       # -1 beak .. 1 anterior
+        kz = 1.0 - 0.35 * max(0.0, -u) ** 1.5
+        ring.append(Vector((W * kz * 1.01 * math.sin(a), 0.0, L * 0.5 * (1 + u * kz * 1.005))))
+    parts.append((nh.tube(ring, [0.007] * len(ring), sides=5), LINE))
+    # trace of the median septum on the worn ventral valve (the 'cross' seen on bank tops)
+    sep = []
+    for k in range(9):
+        u = 1.0 - 0.06 - 0.5 * k / 8
+        sep.append(Vector((0.0, -Dv * math.sqrt(max(0.0, 1 - u * u)) * 1.01 - 0.002, L * 0.5 * (1 + u))))
+    parts.append((nh.tube(sep, [0.005] * len(sep), sides=5), LINE))
     return parts
 
 
 def build():
     mb = nh.MeshBuilder()
     for x, y, k, yaw, lean in SHELLS:
-        m = (Matrix.Translation(Vector((x, y, 0.03 - 0.12 * k))) @ Matrix.Rotation(math.radians(yaw), 4, "Z")
+        m = (Matrix.Translation(Vector((x, y, -0.30 * k))) @ Matrix.Rotation(math.radians(yaw), 4, "Z")
              @ Matrix.Rotation(math.radians(lean), 4, "X") @ Matrix.Scale(k, 4))
         for bm, col in shell():
             nh.transform(bm, m)

@@ -36,11 +36,12 @@ LINE = (0.50, 0.36, 0.22)
 BAND = (0.42, 0.28, 0.16)
 DORSUM = (0.50, 0.38, 0.26)
 
-W = 1.95
+W = 2.3
 K = math.log(W) / math.tau
-WHORLS = 4.5
+WHORLS = 4.0
 A_END = -math.pi / 2
-PHI = [0.0, 0.2, 0.45, 0.8, 1.2, 1.7, 2.3, 2.8]
+OVERLAP = 0.62     # dorsum of a whorl at this fraction of the previous whorl's outer radius (umbilicus ~27% D)
+PHI = [0.0, 0.14, 0.3, 0.48, 0.7, 0.95, 1.25, 1.6, 1.95, 2.3, 2.62, 2.9]
 PHI = PHI + [math.pi] + [-p for p in reversed(PHI[1:])]
 
 
@@ -65,7 +66,7 @@ def shell():
     while True:
         w = (a - a0) / (WHORLS * math.tau)
         ro = outer(a)
-        rd = outer(a - math.tau) * 0.80        # evolute: little overlap of the previous whorl
+        rd = outer(a - math.tau) * OVERLAP     # moderately evolute: about a third of the previous whorl covered
         rc, hh = (ro + rd) / 2, (ro - rd) / 2
         hw = 0.62 * hh                          # compressed whorl
         e = radial(a)
@@ -78,7 +79,9 @@ def shell():
             ring.append(e * (rc + u * hh * k) + Vector((v * hw * k, 0, 0)))
             col = nh.lerp(CREAM, TAN, nh.smoothstep(0.3, 1.4, ap))
             # fine growth lines (every other ring darker), swept back by the angle offset
-            gl = 0.5 + 0.5 * math.cos(a * 22.0 - 1.2 * math.sin(ap) - 0.8 * math.exp(-(ap / 0.4) ** 2))
+            # biconvex: forward salient on the flank, deep ventral sinus
+            sw = 0.16 * nh.smoothstep(0.3, 1.3, ap) - 0.22 * math.exp(-(ap / 0.45) ** 2)
+            gl = 0.5 + 0.5 * math.cos((a - sw) * 22.0)
             col = nh.lerp(col, LINE, 0.4 * nh.smoothstep(0.7, 1.0, gl))
             col = nh.lerp(col, BAND, 0.55 * band * nh.smoothstep(0.2, 0.8, ap))
             col = nh.lerp(col, DORSUM, nh.smoothstep(2.2, 2.9, ap))
@@ -87,10 +90,10 @@ def shell():
         colors.append(cols)
         if a >= A_END - 1e-6:
             break
-        a = min(A_END, a + math.tau / 48)
+        a = min(A_END, a + math.tau / (90 if a > A_END - 1.4 * math.tau else 48))
         i += 1
-    ap = radial(A_END) * (outer(A_END) + outer(A_END - math.tau) * 0.80) / 2
-    return am.grid_mesh(rings, colors), ap, (outer(A_END) - outer(A_END - math.tau) * 0.80) / 2
+    ap = radial(A_END) * (outer(A_END) + outer(A_END - math.tau) * OVERLAP) / 2
+    return am.grid_mesh(rings, colors), ap, (outer(A_END) - outer(A_END - math.tau) * OVERLAP) / 2
 
 
 def build():

@@ -33,9 +33,9 @@ AMBER_DARK = (0.44, 0.26, 0.10)
 THREAD = (0.90, 0.82, 0.64)
 
 SICULA_TOP, SICULA_BOTTOM = 0.32, 0.0
-THECAE = 15
-STIPE_LENGTH = 1.25
-SPLAY = math.radians(13)     # each stipe leans this far off vertical
+THECAE = 28
+STIPE_LENGTH = 1.55
+SPLAY = math.radians(5.5)     # each stipe leans this far off vertical
 
 
 def fusellar(co, n):
@@ -47,12 +47,12 @@ def stipe_path(side):
     """Dorsal (outer) edge of a stipe: out from the sicula, then down and slightly apart."""
     pts = []
     start = Vector((side * 0.03, 0.0, SICULA_TOP - 0.08))
-    elbow = Vector((side * 0.13, 0.0, SICULA_TOP - 0.18))
+    elbow = Vector((side * 0.10, 0.0, SICULA_TOP - 0.16))
     d = Vector((side * math.sin(SPLAY), 0.0, -math.cos(SPLAY)))
     pts = [start, elbow]
     for k in range(1, 7):
         t = k / 6
-        p = elbow + d * (STIPE_LENGTH * t) + Vector((side * 0.04 * t * t, 0.0, 0.0))
+        p = elbow + d * (STIPE_LENGTH * t) + Vector((side * 0.02 * t * t, 0.0, 0.0))
         pts.append(p)
     return pts
 
@@ -86,23 +86,23 @@ def build():
     for side in (-1, 1):
         path = stipe_path(side)
         # common canal along the dorsal (outer) edge
-        radii = [0.022 + 0.014 * k / (len(path) - 1) for k in range(len(path))]
+        radii = [0.016 + 0.010 * k / (len(path) - 1) for k in range(len(path))]
         mb.add(nh.tube(path, radii, sides=6), fusellar)
         inward = Vector((-side, 0.0, 0.0))
         for k in range(THECAE):
             t0 = (k + 0.05) / (THECAE + 0.6)
             base, d = sample(path, t0)
-            grow = 0.75 + 0.5 * t0                       # thecae get a little larger distally
+            grow = 0.62 + 0.38 * t0                       # thecae get a little larger distally
             # inclined tube: leaves the canal, leans across the stipe and down toward its aperture
             ventral = (inward - d * inward.dot(d)).normalized()
-            p1 = base + d * (0.05 * grow) + ventral * (0.018 * grow)
-            p2 = base + d * (0.12 * grow) + ventral * (0.045 * grow)
-            ap = base + d * (0.155 * grow) + ventral * (0.06 * grow)
-            mb.add(nh.tube([base, p1, p2, ap], [0.022 * grow, 0.026 * grow, 0.029 * grow, 0.031 * grow],
+            p1 = base + d * (0.04 * grow) + ventral * (0.014 * grow)
+            p2 = base + d * (0.095 * grow) + ventral * (0.036 * grow)
+            ap = base + d * (0.12 * grow) + ventral * (0.048 * grow)
+            mb.add(nh.tube([base, p1, p2, ap], [0.016 * grow, 0.019 * grow, 0.021 * grow, 0.023 * grow],
                            sides=6, cap_start=False, cap_end=False), fusellar)
             # dark aperture lip, slightly flared
             lip_dir = (ap - p2).normalized()
-            mb.add(nh.tube([ap - lip_dir * 0.004, ap + lip_dir * 0.006], [0.032 * grow, 0.036 * grow],
+            mb.add(nh.tube([ap - lip_dir * 0.004, ap + lip_dir * 0.006], [0.024 * grow, 0.027 * grow],
                            sides=6, cap_start=True, cap_end=False), AMBER_DARK)
 
     obj = mb.to_object("Didymograptellus", roughness=0.35)

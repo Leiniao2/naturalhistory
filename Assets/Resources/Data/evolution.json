@@ -2703,7 +2703,7 @@
   },
   {
    "from": "lingulella_chengjiangensis",
-   "to": "platystrophia_ponderosa",
+   "to": "vinlandostrophia_ponderosa",
    "functions": [
     "filter_apparatus",
     "coelom"
@@ -2730,7 +2730,7 @@
    "description": "True arthropods, with a hard exoskeleton."
   },
   {
-   "from": "platystrophia_ponderosa",
+   "from": "vinlandostrophia_ponderosa",
    "to": "rafinesquina_alternata",
    "functions": [
     "nephridia",
@@ -3677,7 +3677,7 @@
    "description": "The crown of jawed vertebrates: sharks and bony fish."
   },
   {
-   "from": "platystrophia_ponderosa",
+   "from": "vinlandostrophia_ponderosa",
    "to": "pentamerus_oblongus",
    "functions": [
     "filter_apparatus"
@@ -4638,7 +4638,7 @@
   },
   {
    "from": "dunkleosteus_terrelli",
-   "to": "groenlandaspis_antarcticus",
+   "to": "groenlandaspis_antarctica",
    "functions": [
     "dermal_armour",
     "electroreceptors"
@@ -5470,7 +5470,7 @@
    "description": "Bilaterians have a front and a back, a left and a right side, and a gut."
   },
   {
-   "from": "conularia_trentonensis",
+   "from": "mackenzia_costalis",
    "to": "essexella_asherae",
    "functions": [
     "venom_glands",
@@ -5481,7 +5481,7 @@
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
-   "description": "Medusozoans swim as jellyfish for part of their lives."
+   "description": "Sea anemones are soft corals without a skeleton."
   },
   {
    "from": "heliophyllum_halli",
@@ -7366,7 +7366,7 @@
   },
   {
    "from": "petrolacosaurus_kansensis",
-   "to": "coelurosauravus_jaekeli",
+   "to": "weigeltisaurus_jaekeli",
    "functions": [
     "keratin_scales",
     "rib_breathing",
@@ -7378,7 +7378,7 @@
    "description": "Neodiapsids include all living reptiles."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "glaurung_schneideri",
    "functions": [
     "uric_acid",
@@ -7668,7 +7668,7 @@
    "description": "Therapsids walked with their legs more under the body."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "protorosaurus_speneri",
    "functions": [
     "uric_acid",
@@ -8085,7 +8085,7 @@
    "description": "Parareptiles, an early branch of reptiles."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "shonisaurus_popularis",
    "functions": [
     "live_birth",
@@ -8211,7 +8211,7 @@
    "description": "Dicynodonts cropped plants with a horny beak and two tusks."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "drepanosaurus_unguicaudatus",
    "functions": [
     "chromatophores",
@@ -8253,7 +8253,7 @@
    "description": "Cynodonts had a secondary palate and were probably warm-blooded."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "askeptosaurus_italicus",
    "functions": [
     "uric_acid",
@@ -8327,7 +8327,7 @@
    "description": "Mammaliaforms had the mammalian jaw joint and ear."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "proganochelys_quenstedti",
    "functions": [
     "osteoderms",
@@ -8384,7 +8384,7 @@
    "description": "Archosauromorphs: the line of crocodiles, dinosaurs and birds."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "placodus_gigas",
    "functions": [
     "salt_glands",
@@ -8538,7 +8538,7 @@
    "description": "Archosauromorphs: the line of crocodiles, dinosaurs and birds."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "megachirella_wachtleri",
    "functions": [
     "keratin_scales",
@@ -9250,7 +9250,7 @@
   },
   {
    "from": "weygoldtina_anglica",
-   "to": "nephila_jurassica",
+   "to": "mongolarachne_jurassica",
    "functions": [
     "book_lungs",
     "venom_glands"
@@ -9321,7 +9321,7 @@
    "description": "Dragonflies and griffinflies."
   },
   {
-   "from": "nephila_jurassica",
+   "from": "mongolarachne_jurassica",
    "to": "jurarchaea_zherikhini",
    "functions": [
     "compound_eyes",
@@ -10840,7 +10840,7 @@
    "description": "Frogs and toads leap on long hind legs."
   },
   {
-   "from": "coelurosauravus_jaekeli",
+   "from": "weigeltisaurus_jaekeli",
    "to": "champsosaurus_laramiensis",
    "functions": [
     "uric_acid",
@@ -12183,7 +12183,7 @@
    "description": "Neopterans can fold their wings."
   },
   {
-   "from": "nephila_jurassica",
+   "from": "mongolarachne_jurassica",
    "to": "latrodectus_mactans",
    "functions": [
     "uric_acid",
@@ -12197,7 +12197,7 @@
    "description": "Spiders spin silk."
   },
   {
-   "from": "nephila_jurassica",
+   "from": "mongolarachne_jurassica",
    "to": "portia_fimbriata",
    "functions": [
     "compound_eyes",
@@ -12211,7 +12211,7 @@
    "description": "Spiders spin silk."
   },
   {
-   "from": "nephila_jurassica",
+   "from": "mongolarachne_jurassica",
    "to": "argyroneta_aquatica",
    "functions": [
     "uric_acid",
@@ -14488,7 +14488,7 @@
    "description": "Demosponges build their skeletons of spongin and silica needles."
   },
   {
-   "from": "essexella_asherae",
+   "from": "conularia_trentonensis",
    "to": "chironex_fleckeri",
    "functions": [
     "venom_glands",
@@ -14558,7 +14558,7 @@
    "description": "Echinoderms grow a skeleton of calcite plates and move on hydraulic tube feet."
   },
   {
-   "from": "moorowipora_chamberensis",
+   "from": "essexella_asherae",
    "to": "anthopleura_sola",
    "functions": [
     "venom_glands",
@@ -15392,7 +15392,7 @@
    "description": "Bivalves."
   },
   {
-   "from": "nephila_jurassica",
+   "from": "mongolarachne_jurassica",
    "to": "joro_spider",
    "functions": [
     "venom_glands",

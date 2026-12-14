@@ -25,9 +25,10 @@ import nh_model as nh  # noqa: E402
 import nh_protospongia as npr  # noqa: E402
 
 SEED = 11
-CELLS_AROUND = 8       # primary vertical strands (medium mesh, three spicule orders)
-# (radius, height) from the attachment base up to the rim: slender egg-shaped sac
-PROFILE = [(0.06, 0.0), (0.2, 0.12), (0.33, 0.45), (0.35, 0.75), (0.3, 1.1), (0.2, 1.38), (0.16, 1.45)]
+CELLS_AROUND = 10      # primary vertical strands (medium mesh, three spicule orders)
+# (radius, height) from the attachment base up to the rim: slender vase-shaped sac, widest
+# above mid-height, with an open osculum (rim ~80% of the widest radius)
+PROFILE = [(0.05, 0.0), (0.13, 0.07), (0.24, 0.3), (0.31, 0.62), (0.32, 0.9), (0.29, 1.15), (0.26, 1.32), (0.255, 1.4)]
 
 COLORS = {
     "RIB": (0.92, 0.90, 0.80),     # cream-white silica strands
@@ -41,7 +42,7 @@ COLORS = {
 
 def build():
     return npr.build_sponge("ProtospongiaFenestrata", PROFILE, CELLS_AROUND, ribs=(0.026, 0.013),
-                            wall=0.035, colors=COLORS, seed=SEED, row_scale=1.1, rubble=None)
+                            wall=0.035, colors=COLORS, seed=SEED, row_scale=1.0, rubble=None)
 
 
 if __name__ == "__main__":

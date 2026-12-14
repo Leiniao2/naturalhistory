@@ -43,22 +43,25 @@ FIN = (0.36, 0.32, 0.20)
 FIN_EDGE = (0.62, 0.56, 0.38)
 RAY = (0.18, 0.16, 0.10)
 
+# Slimmer than before (restoration in Wikimedia "Dipterus_valenciennesi1.jpg" and the
+# Scottish fossils): depth ~0.18 L, head ~0.2 L with a blunt rounded snout and the mouth
+# underneath, trunk tapering into a heterocercal tail.
 PROF = ef.Profile([
-    (-0.80, 0.030, 0.040, 0.030, -0.010),
-    (-0.78, 0.080, 0.090, 0.070, -0.008),
-    (-0.72, 0.120, 0.135, 0.110, -0.004),
-    (-0.60, 0.150, 0.175, 0.150, 0.000),
-    (-0.42, 0.160, 0.195, 0.175, 0.004),
-    (-0.20, 0.145, 0.185, 0.165, 0.008),
-    (0.02, 0.112, 0.145, 0.130, 0.014),
-    (0.20, 0.076, 0.098, 0.088, 0.026),
-    (0.36, 0.046, 0.058, 0.052, 0.050),
-    (0.54, 0.024, 0.028, 0.025, 0.095),
-    (0.70, 0.010, 0.012, 0.010, 0.140),
-    (0.80, 0.002, 0.003, 0.003, 0.170),
+    (-0.80, 0.022, 0.030, 0.026, -0.014),
+    (-0.78, 0.052, 0.068, 0.054, -0.012),
+    (-0.72, 0.080, 0.102, 0.086, -0.007),
+    (-0.60, 0.106, 0.134, 0.116, -0.002),
+    (-0.42, 0.118, 0.152, 0.134, 0.002),
+    (-0.20, 0.110, 0.148, 0.130, 0.006),
+    (0.02, 0.092, 0.122, 0.108, 0.012),
+    (0.20, 0.068, 0.088, 0.078, 0.024),
+    (0.36, 0.044, 0.056, 0.050, 0.046),
+    (0.54, 0.024, 0.028, 0.025, 0.090),
+    (0.70, 0.010, 0.012, 0.010, 0.135),
+    (0.80, 0.002, 0.003, 0.003, 0.165),
 ], power=lambda y: 2.3 if y < -0.5 else 2.1)
 
-Y_HEAD = -0.54
+Y_HEAD = -0.50
 
 
 def mouth_z(y):
@@ -86,19 +89,20 @@ def leaf(mb, s, y, angle, direction, length, r0, cols):
     """Archipterygium: scaled central lobe with rays fringing both edges about equally."""
     rays = ef.ray_color(FIN, RAY, FIN_EDGE, cols)
     df.lobed_fin(mb, PROF, s, y, angle, direction, length, r0, lobe_paint, rays,
-                 web_w=0.035, lead_w=0.030, lobe_frac=0.85, cols=ef.ray_cols(cols))
+                 web_w=0.070, lead_w=0.048, lobe_frac=0.85, cols=ef.ray_cols(cols))
 
 
 def build():
     mb = nh.MeshBuilder()
     ef.head_shell(mb, PROF, Y_HEAD, head_color, ny=16, na=28, grow=0.005)
-    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.78, 34, 18, scale_color, lift=0.005, fade_y=(0.45, 0.75))
+    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.78, 46, 22, scale_color, lift=0.005, fade_y=(0.45, 0.75))
     rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
     # two dorsal fins on the back half, the second close to the tail
-    df.web(mb, PROF, 0.02, 0.15, lambda u: (0.05 * u + 0.04, 0.10 * df.bump(u, 0.6, 0.2) + 0.006), rays(4),
-           side=1, n=ef.ray_cols(4), rows=2)
-    df.web(mb, PROF, 0.26, 0.40, lambda u: (0.05 * u + 0.04, 0.09 * df.bump(u, 0.6, 0.2) + 0.006), rays(4),
-           side=1, n=ef.ray_cols(4), rows=2)
+    # first dorsal small and rounded, second larger and swept back (restoration)
+    df.web(mb, PROF, 0.06, 0.17, lambda u: (0.04 * u + 0.03, 0.075 * df.bump(u, 0.6, 0.2) + 0.006), rays(4),
+           side=1, n=ef.ray_cols(5), rows=2)
+    df.web(mb, PROF, 0.25, 0.42, lambda u: (0.07 * u + 0.05, 0.11 * df.bump(u, 0.55, 0.25) + 0.006), rays(5),
+           side=1, n=ef.ray_cols(6), rows=3)
     df.web(mb, PROF, 0.24, 0.38, lambda u: (0.05 * u + 0.04, -0.09 * df.bump(u, 0.6, 0.2) - 0.006), rays(4),
            side=-1, n=ef.ray_cols(4), rows=2)
     df.web(mb, PROF, 0.42, 0.80, lambda u: (0.08 * u, -(0.15 * df.bump(u, 0.8, 0.05) * (1 - 0.3 * u) + 0.005)),
@@ -106,10 +110,10 @@ def build():
     df.web(mb, PROF, 0.44, 0.80, lambda u: (0.02, 0.03 * df.bump(u, 0.6) + 0.003), rays(4),
            side=1, n=ef.ray_cols(4), rows=2)
     for s in (1, -1):
-        leaf(mb, s, -0.48, -0.95, (0.5, 0.7, -0.5), 0.28, 0.030, 5)
-        leaf(mb, s, 0.00, -1.25, (0.4, 0.85, -0.4), 0.22, 0.024, 4)
+        leaf(mb, s, -0.46, -0.95, (0.45, 0.75, -0.45), 0.32, 0.034, 6)
+        leaf(mb, s, 0.02, -1.25, (0.35, 0.85, -0.40), 0.25, 0.028, 5)
     ef.mouth_line(mb, PROF, -0.78, -0.70, mouth_z, MOUTH, grow=0.005)
-    ef.surface_eye(mb, PROF, -0.68, 0.40, 0.022, (0.9, -0.3, 0.3), iris=(0.70, 0.56, 0.24))
+    ef.surface_eye(mb, PROF, -0.67, 0.40, 0.022, (0.9, -0.3, 0.3), iris=(0.70, 0.56, 0.24))
     return df.finish(mb, NAME)
 
 

@@ -44,3 +44,6 @@ Herbivore shearing vegetation with a toothless beak; seasonally dry floodplain (
 ## 11. Data problems
 - Description age "about 245 million years ago" -> "about 238" (zircon maximum age 238.0 Ma); English + 9 translations fixed.
 - Sail vs hump interpretation is debated (not a data error).
+
+## Classification note (2026-12-13)
+- Group "Rauisuchian pseudosuchian" -> new "Poposauroid pseudosuchian" (ctenosauriscid poposauroid); taxonomy: Ctenosauriscidae and Shuvosauridae now under new Poposauroidea. Prey lists of contemporaneous predators that took it under the old group were given the new token (prey_tool apply).

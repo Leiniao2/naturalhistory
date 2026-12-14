@@ -30,16 +30,18 @@ FOOT_DARK = (0.50, 0.42, 0.36)
 
 
 def shell_col(u, th, a, p):
-    rib = 0.5 + 0.5 * math.cos(th * 4)
-    return nh.lerp(SHELL, RIB, 0.9 * nh.smoothstep(0.55, 1.0, rib))
+    rib = 0.5 + 0.5 * math.cos(th * 16)
+    return nh.lerp(SHELL, RIB, 0.2 * nh.smoothstep(0.6, 1.0, rib) * u)
 
 
 def build():
     mb = nh.MeshBuilder()
-    bm, info = gs.coil(turns=2.6, W=6.0, T=0.45, S=0.62, sides=24, steps=90, r_end=0.3,
-                       color=shell_col, orn=lambda u, th, a: 0.06 * max(0.0, math.cos(th * 4)) ** 4,
+    # low, almost planispiral dextral shell, ~2.5 whorls expanding ~2.5x per turn, height ~0.35x
+    # diameter, faint collabral ribs (Li et al. 2023, Biology 12:261, fig. 2 D1/D3)
+    bm, info = gs.coil(turns=2.5, W=2.5, T=0.16, S=0.5, flat=0.8, sides=28, steps=72, r_end=0.36,
+                       color=shell_col, orn=lambda u, th, a: 0.012 * u * max(0.0, math.cos(th * 16)) ** 6,
                        aperture_col=(0.40, 0.32, 0.26), columella=False)
-    gs.orient(bm, info, at=(0.05, -0.02, 0.10), down=(0.8, -0.4, -0.7), axis=(-0.4, 0.3, 1.0))
+    gs.orient(bm, info, at=(-0.16, 0.06, 0.13), down=(0.35, -1.0, -0.15), axis=(-0.08, 0.15, 1.0))
     mb.add(bm)
     gs.snail_body(mb, length=0.8, width=0.30, y0=0.30, col=gs.mottle(FOOT, FOOT_DARK, 25, 0.6),
                   tentacles=2, tent_len=0.16, head_r=0.08)

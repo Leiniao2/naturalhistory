@@ -36,8 +36,10 @@ def keel(a):
 
 def orn(u, th, a):
     d = keel(a)
-    k = 0.30 * max(0.0, 1.0 - abs(d) / 1.1)            # angular keel
-    k += 0.05 * (math.exp(-((d - 0.10) / 0.05) ** 2) + math.exp(-((d + 0.10) / 0.05) ** 2))
+    k = 0.50 * max(0.0, 1.0 - abs(d) / 1.35) ** 1.5     # angular peripheral keel
+    if d > 0:                                            # upper whorl face: flat to slightly concave
+        k -= 0.07 * math.sin(min(math.pi, d / 1.6 * math.pi))
+    k += 0.06 * (math.exp(-((d - 0.11) / 0.045) ** 2) + math.exp(-((d + 0.11) / 0.045) ** 2))  # the two cords
     return k
 
 
@@ -53,9 +55,15 @@ def shell_col(u, th, a, p):
 
 def build():
     mb = nh.MeshBuilder()
-    bm, info = gs.coil(turns=11.0, W=1.3, T=3.3, S=0.52, sides=28, steps=36, r_end=0.26,
-                       color=shell_col, orn=orn, aperture_col=(0.36, 0.28, 0.22))
-    gs.orient(bm, info, at=(0.0, -0.15, 0.14), down=(0.3, 0.3, -1.0), axis=(0.0, 1.0, 0.3))
+    # Heidelberger 2001: ~10 slowly enlarging whorls, pleural angle 25-35 deg, height ~2x width
+    # (42 x 21 mm, 37 x 21, 40 x 17); the tube is taller than wide (flat) so the whorls stack
+    bm, info = gs.coil(turns=10.0, W=1.28, T=5.0, S=0.50, flat=1.6, sides=24, steps=32, r_end=0.20,
+                       color=shell_col, orn=orn, aperture_col=(0.52, 0.44, 0.38))
+    gs.orient(bm, info, at=(0.0, -0.12, 0.14), down=(0.2, 0.25, -1.0), axis=(0.0, 1.0, 0.3))
+    # carry the tall spire raised about 30 degrees, as living cerithiid-like snails do
+    import bmesh
+    from mathutils import Matrix
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0.0, -0.05, 0.10), matrix=Matrix.Rotation(math.radians(24), 3, "X"))
     mb.add(bm)
     gs.snail_body(mb, length=0.90, width=0.30, y0=0.30, col=gs.mottle(FOOT, FOOT_DARK, 25, 0.6),
                   tentacles=2, tent_len=0.16, head_r=0.08)

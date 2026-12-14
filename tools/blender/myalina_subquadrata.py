@@ -2,12 +2,12 @@
 Procedural Myalina subquadrata (Late Carboniferous-Permian mussel-like bivalve, shallow muddy and
 brackish bays of North America) for map colonies (Fixed).
 
-A clump of thick, pointed, mussel-shaped shells 5-10 cm long: the beak sits right at the sharp
-front tip, the straight hinge line runs back to a blunt corner and the hind end is broad and
-squarish (subquadrate), so the outline is a fat wedge rather than Mytilus' slender teardrop. The
-heavy valves are swollen along a ridge from the beak and slightly twisted along their length.
-Olive-brown skin (periostracum) banded by darker growth lines, worn to grey at the beaks. They
-stand beak-down, leaning on one another, tied together by golden byssus threads. Pivot on the sea floor, facing -Y.
+A bed of thick, massive shells 6-10 cm tall (Newell 1942: height 63-97 mm, length 53-78 mm):
+boot-shaped, nearly square valves with a pointed beak at the front end of a long straight hinge,
+a short posterior "ear" above a shallow sinus and a broadly rounded lower margin, the left valve
+more swollen than the right, coarse concentric growth lamellae.
+Olive-brown skin (periostracum) banded by darker growth lines, worn to grey at the beaks. Most lie
+on their right valve, some propped on neighbours, tied together by golden byssus threads. Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/myalina_subquadrata.py -- [--render out.png]
@@ -33,39 +33,47 @@ SEAM = (0.08, 0.06, 0.04)
 MANTLE = (0.70, 0.52, 0.30)
 BYSSUS = (0.72, 0.58, 0.28)
 
-UMBO = (-0.56, 0.15)
-# beak at the front tip, straight hinge back to a blunt corner, broad squarish hind end
-OUT = sh.outline_from_pts([(-0.64, 0.16), (-0.46, 0.22), (-0.10, 0.28), (0.28, 0.34), (0.46, 0.26),
-                           (0.50, 0.00), (0.42, -0.26), (0.16, -0.32), (-0.18, -0.20), (-0.48, 0.04)])
+# Newell 1942 (Orthomyalina, pl. 9 figs 1-4): quadrate, nearly acline, boot-shaped valves taller
+# than long (height 84 mm, length 64 mm on average): the pointed beak at the front of a long
+# straight hinge, a short posterior auricle with a shallow, broad sinus below it, a broadly
+# rounded ventral margin, the anteroventral margin a little produced; no anterior lobe.
+# u = length (front -u), v = height (hinge +v).
+UMBO = (-0.34, 0.53)
+OUT = sh.outline_from_pts([(0.37, -0.12), (0.31, 0.14), (0.30, 0.33), (0.35, 0.48), (0.10, 0.49),
+                           (-0.20, 0.51), (-0.34, 0.54), (-0.33, 0.36), (-0.35, 0.05), (-0.37, -0.25),
+                           (-0.25, -0.46), (0.02, -0.52), (0.27, -0.42)])
 
 
 def warp(u, v):
-    """The slight twist: the commissure leans one way at the front and the other behind."""
-    return 0.10 * (u + 0.5) * v
+    """No twist (Orthomyalina is nearly flat-commissured); a slight inequivalve offset only."""
+    return 0.0
 
 
 def sculpt(u, v, t):
-    x = sh.dist(u, v, UMBO) * 11 + 0.25 * noise.noise(Vector((u, v, 0)) * 6)
-    return 0.008 * (1.0 - (x - math.floor(x))) * nh.smoothstep(0.3, 0.7, t)
+    """Coarse concentric growth lamellae about the beak (the shell is massive, up to ~12 mm)."""
+    x = sh.dist(u, v, UMBO) * 15 + 0.25 * noise.noise(Vector((u, v, 0)) * 6)
+    return 0.010 * (1.0 - (x - math.floor(x))) * nh.smoothstep(0.3, 0.7, t)
 
 
 def col(p, n):
     d = sh.dist(p.y, p.z, UMBO)
-    band = 0.5 + 0.5 * math.sin(d * 17 + noise.noise(p * 3) * 0.6)
+    band = 0.5 + 0.5 * math.sin(d * 30 + noise.noise(p * 3) * 0.6)
     c = nh.lerp(TAN, OLIVE, 0.4 + 0.4 * nh.smoothstep(0.2, 0.9, d))
-    c = nh.lerp(c, DARK, 0.6 * nh.smoothstep(0.75, 1.0, band) * nh.smoothstep(0.15, 0.4, d))
+    c = nh.lerp(c, DARK, 0.35 * nh.smoothstep(0.8, 1.0, band) * nh.smoothstep(0.15, 0.4, d))
     c = nh.lerp(c, GREY, nh.smoothstep(0.24, 0.06, d))
     return nh.lerp(c, SEAM, nh.smoothstep(0.02, 0.008, abs(p.x - warp(p.y, p.z))))
 
 
 def myalina(mb, m, rnd, gape=0.0):
-    sh.clam(mb, m, OUT, 0.15, col, peak=(-0.32, 0.10), power=0.5, sculpt=sculpt, warp=warp,
-            gape=gape, hinge=(0.0, 0.26), n_r=9, n_a=28, inner=gape > 0)
-    if gape > 0:   # a glimpse of the mantle at the gaping hind end
-        pts = [m @ Vector((0.012, 0.20 + 0.20 * math.cos(a), 0.0 + 0.20 * math.sin(a))) for a in
-               [math.radians(x) for x in range(-60, 41, 10)]]
+    # left valve more convex than the right one it rests on (Newell 1942: pleurothetic, inequivalve)
+    sh.clam(mb, m, OUT, 0.15, col, infl2=0.11, peak=(-0.18, 0.22), power=0.5, sculpt=sculpt, warp=warp,
+            gape=gape, hinge=(0.0, 0.49), n_r=7, n_a=32, inner=gape > 0)
+    if gape > 0:   # a glimpse of the mantle along the gaping ventral margin
+        pts = [m @ Vector((0.012, 0.31 * math.cos(a), 0.46 * math.sin(a))) for a in
+               [math.radians(x) for x in range(-150, -29, 10)]]
         sh.mantle_edge(mb, pts, 0.016, MANTLE)
-    sh.byssus(mb, m @ Vector((0, -0.30, -0.08)), rnd, n=4, reach=0.12, spread=0.16, col=BYSSUS)
+    # byssus from the anterior gape below the beak
+    sh.byssus(mb, m @ Vector((0, -0.36, 0.22)), rnd, n=4, reach=0.12, spread=0.16, col=BYSSUS)
 
 
 def build():

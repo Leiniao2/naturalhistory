@@ -100,7 +100,7 @@ ethmophyllum_whitneyi | Ethmophyllum whitneyi | Ethmophyllum | Archaeocyath | Fi
 facivermis_yunnanicus | Facivermis yunnanicus | Facivermis | Lobopodian | Filter feeder | 7cm | Fixed
 fordilla_troyensis | Fordilla troyensis | Fordilla | Early bivalve | Filter feeder | 0.4cm | Swim
 fuxianhuia_protensa | Fuxianhuia protensa | Fuxianhuia | Arthropod | Detritivore | 11cm | Swim
-gogia_spiralis | Gogia spiralis | Gogia | Cystoid | Filter feeder | 5cm | Fixed
+gogia_spiralis | Gogia spiralis | Gogia | Eocrinoid | Filter feeder | 5cm | Fixed
 haikouichthys | Haikouichthys ercaicunensis | Haikouichthys | Jawless vertebrate | Filter feeder | 2.5cm | Swim
 halkieria_evangelista | Halkieria evangelista | Halkieria | Stem mollusc | Herbivore | 8cm | Swim
 hallucigenia | Hallucigenia sparsa | Hallucigenia | Lobopodian | Detritivore | 2.5cm | Swim
@@ -216,7 +216,7 @@ palaeoscolex_piscatorum | Palaeoscolex piscatorum | Palaeoscolex | Priapulid wor
 panderodus_gracilis | Panderodus gracilis | Panderodus | Conodont | Carnivore | 4cm | Swim
 parabarrandia_crassa | Parabarrandia crassa | Parabarrandia | Trilobite | Carnivore | 9cm | Swim
 pentecopterus_decorahensis | Pentecopterus decorahensis | Pentecopterus | Eurypterid | Carnivore | 170cm | Swim
-platystrophia_ponderosa | Platystrophia ponderosa | Platystrophia | Orthide brachiopod | Filter feeder | 4cm | Fixed
+vinlandostrophia_ponderosa | Platystrophia ponderosa | Platystrophia | Orthide brachiopod | Filter feeder | 4cm | Fixed
 pleurocystites_squamosus | Pleurocystites squamosus | Pleurocystites | Cystoid | Detritivore | 3cm | Swim
 plumulites_bengtsoni | Plumulites bengtsoni | Plumulites | Annelid | Detritivore | 3cm | Swim
 porophoraspis_crenulata | Porophoraspis crenulata | Porophoraspis | Jawless vertebrate | Filter feeder | 12cm | Swim
@@ -255,7 +255,7 @@ cardiola_interrupta | Cardiola interrupta | Cardiola | Early bivalve | Filter fe
 caryocrinites_ornatus | Caryocrinites ornatus | Caryocrinites | Cystoid | Filter feeder | 15cm | Fixed
 ceratiocaris_papilio | Ceratiocaris papilio | Ceratiocaris | Phyllocarid | Scavenger | 20cm | Swim
 colymbosathon_ecplecticos | Colymbosathon ecplecticos | Colymbosathon | Ostracod | Scavenger | 0.5cm | Swim
-crotalocrinites_rugosus | Crotalocrinites rugosus | Crotalocrinites | Echinoderm | Filter feeder | 50cm | Fixed
+crotalocrinites_rugosus | Crotalocrinites rugosus | Crotalocrinites | Crinoid | Filter feeder | 50cm | Fixed
 dalmanites_limulurus | Dalmanites limulurus | Dalmanites | Trilobite | Carnivore | 6cm | Swim
 dawsonoceras_annulatum | Dawsonoceras annulatum | Dawsonoceras | Nautiloid cephalopod | Carnivore | 40cm | Swim
 deiphon_forbesi | Deiphon forbesi | Deiphon | Trilobite | Carnivore | 3cm | Swim
@@ -339,7 +339,7 @@ furcaster_palaeozoicus | Furcaster palaeozoicus | Furcaster | Brittle star | Det
 gemuendina_stuertzi | Gemuendina stuertzi | Gemuendina | Placoderm | Carnivore | 30cm | Swim
 gogonasus_andrewsae | Gogonasus andrewsae | Gogonasus | Lobe-finned fish | Carnivore | 35cm | Swim
 griphognathus_whitei | Griphognathus whitei | Griphognathus | Lungfish | Carnivore | 50cm | Swim
-groenlandaspis_antarcticus | Groenlandaspis antarcticus | Groenlandaspis | Placoderm | Carnivore | 30cm | Swim
+groenlandaspis_antarctica | Groenlandaspis antarctica | Groenlandaspis | Placoderm | Carnivore | 30cm | Swim
 helianthaster_rhenanus | Helianthaster rhenanus | Helianthaster | Sea star | Carnivore | 20cm | Swim
 heliophyllum_halli | Heliophyllum halli | Heliophyllum | Rugose coral | Filter feeder | 10cm | Fixed
 holoptychius_nobilissimus | Holoptychius nobilissimus | Holoptychius | Lobe-finned fish | Carnivore | 100cm | Swim
@@ -357,7 +357,7 @@ mucrospirifer_mucronatus | Mucrospirifer mucronatus | Mucrospirifer | Spiriferid
 onychodus_jandemarrai | Onychodus jandemarrai | Onychodus | Lobe-finned fish | Carnivore | 100cm | Swim
 palaeocharinus_rhyniensis | Palaeocharinus rhyniensis | Palaeocharinus | Trigonotarbid | Carnivore | 0.4cm | Ground
 palaeoisopus_problematicus | Palaeoisopus problematicus | Palaeoisopus | Sea spider | Carnivore | 40cm | Swim
-palaeopalaemon_newberryi | Palaeopalaemon newberryi | Palaeopalaemon | Prawn | Carnivore | 6cm | Swim
+palaeopalaemon_newberryi | Palaeopalaemon newberryi | Palaeopalaemon | Lobster | Carnivore | 6cm | Swim
 palaeospondylus_australis | Palaeospondylus australis | Australian Palaeospondylus | Palaeospondylid | Filter feeder | 4cm | Swim
 palaeospondylus_gunni | Palaeospondylus gunni | Palaeospondylus | Palaeospondylid | Filter feeder | 5cm | Swim
 palmatolepis_gigas | Palmatolepis gigas | Palmatolepis | Conodont | Carnivore | 4cm | Swim
@@ -398,8 +398,8 @@ archimylacris_acadica | Archimylacris acadica | Archimylacris | Roachoid | Omniv
 archimylacris_eggintoni | Archimylacris eggintoni | Coseley Roachoid | Roachoid | Omnivore | 3.5cm | Ground
 arthropleura_armata | Arthropleura armata | Arthropleura | Myriapod | Herbivore | 200cm | Ground
 arthropleura_cristata | Arthropleura cristata | Crested Arthropleura | Myriapod | Herbivore | 40cm | Ground
-belantsea_montana | Belantsea montana | Belantsea | Chimaera | Carnivore | 25cm | Swim
-bojophlebia_prokopi | Bojophlebia prokopi | Bojophlebia | Mayfly | Herbivore | 45cm | Soar
+belantsea_montana | Belantsea montana | Belantsea | Holocephalan | Carnivore | 25cm | Swim
+bojophlebia_prokopi | Bojophlebia prokopi | Bojophlebia | Early insect | Herbivore | 45cm | Soar
 brachydectes_newberryi | Brachydectes newberryi | Brachydectes | Lepospondyl | Carnivore | 30cm | Ground
 bransonella_tridentata | Bransonella tridentata | Bransonella | Xenacanth shark | Carnivore | 50cm | Swim
 cochleosaurus_bohemicus | Cochleosaurus bohemicus | Cochleosaurus | Temnospondyl | Carnivore | 150cm | Ground
@@ -424,7 +424,7 @@ helenodora_inopinata | Helenodora inopinata | Helenodora | Velvet worm | Carnivo
 hibbertopterus_scouleri | Hibbertopterus scouleri | Hibbertopterus | Eurypterid | Carnivore | 170cm | Ground
 hylonomus_lyelli | Hylonomus lyelli | Hylonomus | Early reptile | Carnivore | 20cm | Ground
 ianthasaurus_hardestiorum | Ianthasaurus hardestiorum | Ianthasaurus | Edaphosaurid synapsid | Carnivore | 70cm | Ground
-iniopteryx_rushlaui | Iniopteryx rushlaui | Iniopteryx | Chimaera | Carnivore | 40cm | Swim
+iniopteryx_rushlaui | Iniopteryx rushlaui | Iniopteryx | Holocephalan | Carnivore | 40cm | Swim
 keraterpeton_galvani | Keraterpeton galvani | Keraterpeton | Lepospondyl | Carnivore | 30cm | Swim
 latzelia_primordialis | Latzelia primordialis | Latzelia | Myriapod | Carnivore | 4cm | Ground
 lithostrotion_vorticale | Lithostrotion vorticale | Lithostrotion | Rugose coral | Filter feeder | 30cm | Fixed
@@ -469,9 +469,9 @@ campylocephalus_permianus | Campylocephalus permianus | Campylocephalus | Eurypt
 captorhinus_aguti | Captorhinus aguti | Captorhinus | Early reptile | Omnivore | 25cm | Ground
 casea_broilii | Casea broilii | Casea | Caseid synapsid | Herbivore | 120cm | Ground
 cistecephalus_microrhinus | Cistecephalus microrhinus | Cistecephalus | Dicynodont therapsid | Omnivore | 30cm | Ground
-coelurosauravus_jaekeli | Coelurosauravus jaekeli | Coelurosauravus | Weigeltisaurid | Carnivore | 40cm | Ground
+weigeltisaurus_jaekeli | Weigeltisaurus jaekeli | Weigeltisaurus | Weigeltisaurid | Carnivore | 40cm | Ground
 cotylorhynchus_romeri | Cotylorhynchus romeri | Cotylorhynchus | Caseid synapsid | Herbivore | 400cm | Ground
-deltoblastus_permicus | Deltoblastus permicus | Deltoblastus | Echinoderm | Filter feeder | 4cm | Fixed
+deltoblastus_permicus | Deltoblastus permicus | Deltoblastus | Blastoid | Filter feeder | 4cm | Fixed
 diadectes_sideropelicus | Diadectes sideropelicus | Diadectes | Reptiliomorph | Herbivore | 300cm | Ground
 dicynodon_lacerticeps | Dicynodon lacerticeps | Dicynodon | Dicynodont therapsid | Herbivore | 120cm | Ground
 diictodon_feliceps | Diictodon feliceps | Diictodon | Dicynodont therapsid | Herbivore | 45cm | Ground
@@ -494,7 +494,7 @@ helicoprion_bessonovi | Helicoprion bessonovi | Helicoprion | Eugeneodont | Carn
 hovasaurus_boulei | Hovasaurus boulei | Hovasaurus | Early reptile | Carnivore | 60cm | Swim
 inostrancevia_alexandri | Inostrancevia alexandri | Inostrancevia | Gorgonopsian therapsid | Carnivore | 350cm | Ground
 inostrancevia_latifrons | Inostrancevia latifrons | Broad-headed Inostrancevia | Gorgonopsian therapsid | Carnivore | 390cm | Ground
-janassa_bituminosa | Janassa bituminosa | Janassa | Chimaera | Carnivore | 60cm | Swim
+janassa_bituminosa | Janassa bituminosa | Janassa | Holocephalan | Carnivore | 60cm | Swim
 leptodus_americanus | Leptodus americanus | Leptodus | Productid brachiopod | Filter feeder | 10cm | Fixed
 lycaenops_ornatus | Lycaenops ornatus | Lycaenops | Gorgonopsian therapsid | Carnivore | 100cm | Ground
 lycosuchus_vanderrieti | Lycosuchus vanderrieti | Lycosuchus | Therocephalian therapsid | Carnivore | 200cm | Ground
@@ -535,7 +535,7 @@ atopodentatus_unicus | Atopodentatus unicus | Atopodentatus | Sauropterygian | H
 aulacoceras_sulcatum | Aulacoceras sulcatum | Aulacoceras | Belemnite | Carnivore | 60cm | Swim
 austriadactylus_cristatus | Austriadactylus cristatus | Austriadactylus | Pterosaur | Carnivore | 120cm | Soar
 austrolimulus_fletcheri | Austrolimulus fletcheri | Austrolimulus | Horseshoe crab | Carnivore | 8cm | Swim
-cartorhynchus_lenticarpus | Cartorhynchus lenticarpus | Cartorhynchus | Ichthyosaur | Carnivore | 40cm | Swim
+cartorhynchus_lenticarpus | Cartorhynchus lenticarpus | Cartorhynchus | Ichthyosauriform | Carnivore | 40cm | Swim
 ceratites_nodosus | Ceratites nodosus | Ceratites | Ammonite | Carnivore | 10cm | Swim
 ceratodus_sturii | Ceratodus sturii | Ceratodus | Lungfish | Omnivore | 100cm | Swim
 clevosaurus_hudsoni | Clevosaurus hudsoni | Clevosaurus | Rhynchocephalian | Carnivore | 30cm | Ground
@@ -557,7 +557,7 @@ gerrothorax_pulcherrimus | Gerrothorax pulcherrimus | Gerrothorax | Temnospondyl
 gigatitan_vulcanicus | Gigatitan vulcanicus | Gigatitan | Early insect | Carnivore | 12cm | Swarm
 henodus_chelyops | Henodus chelyops | Henodus | Placodont | Herbivore | 100cm | Swim
 herrerasaurus_ischigualastensis | Herrerasaurus ischigualastensis | Herrerasaurus | Early dinosaur | Carnivore | 500cm | Ground
-hupehsuchus_nanchangensis | Hupehsuchus nanchangensis | Hupehsuchus | Ichthyosaur | Filter feeder | 100cm | Swim
+hupehsuchus_nanchangensis | Hupehsuchus nanchangensis | Hupehsuchus | Hupehsuchian | Filter feeder | 100cm | Swim
 hyperodapedon_gordoni | Hyperodapedon gordoni | Hyperodapedon | Rhynchosaur | Herbivore | 130cm | Ground
 hypsognathus_fenneri | Hypsognathus fenneri | Hypsognathus | Procolophonid | Herbivore | 33cm | Ground
 icarosaurus_siefkeri | Icarosaurus siefkeri | Icarosaurus | Kuehneosaurid | Carnivore | 20cm | Ground
@@ -566,8 +566,8 @@ keichousaurus_hui | Keichousaurus hui | Keichousaurus | Sauropterygian | Carnivo
 lagerpeton_chanarensis | Lagerpeton chanarensis | Lagerpeton | Lagerpetid | Carnivore | 70cm | Ground
 liliensternus_liliensterni | Liliensternus liliensterni | Liliensternus | Theropod dinosaur | Carnivore | 515cm | Ground
 lisowicia_bojani | Lisowicia bojani | Lisowicia | Dicynodont therapsid | Herbivore | 450cm | Ground
-longisquama_insignis | Longisquama insignis | Longisquama | Archosauromorph | Carnivore | 25cm | Ground
-lotosaurus_adentus | Lotosaurus adentus | Lotosaurus | Rauisuchian pseudosuchian | Herbivore | 250cm | Ground
+longisquama_insignis | Longisquama insignis | Longisquama | Drepanosaur | Carnivore | 25cm | Ground
+lotosaurus_adentus | Lotosaurus adentus | Lotosaurus | Poposauroid pseudosuchian | Herbivore | 250cm | Ground
 massetognathus_pascuali | Massetognathus pascuali | Massetognathus | Cynodont therapsid | Herbivore | 50cm | Ground
 mastodonsaurus_giganteus | Mastodonsaurus giganteus | Mastodonsaurus | Temnospondyl | Carnivore | 500cm | Swim
 megachirella_wachtleri | Megachirella wachtleri | Megachirella | Squamate | Carnivore | 20cm | Ground
@@ -602,14 +602,14 @@ triamyxa_coprolithica | Triamyxa coprolithica | Triamyxa | Early beetle | Herbiv
 trilophosaurus_buettneri | Trilophosaurus buettneri | Trilophosaurus | Archosauromorph | Herbivore | 250cm | Ground
 trucidocynodon_riograndensis | Trucidocynodon riograndensis | Trucidocynodon | Cynodont therapsid | Carnivore | 120cm | Ground
 typothorax_coccinarum | Typothorax coccinarum | Typothorax | Aetosaur | Herbivore | 350cm | Ground
-whiteia_woodwardi | Whiteia woodwardi | Whiteia | Lobe-finned fish | Carnivore | 25cm | Swim
+whiteia_woodwardi | Whiteia woodwardi | Whiteia | Coelacanth | Carnivore | 25cm | Swim
 
 ## Jurassic (79)
 aeger_tipularius | Aeger tipularius | Aeger | Prawn | Carnivore | 15cm | Swim
 allosaurus_fragilis | Allosaurus fragilis | Allosaurus | Theropod dinosaur | Carnivore | 850cm | Ground
 anchiornis_huxleyi | Anchiornis huxleyi | Anchiornis | Avialan | Carnivore | 40cm | Soar
 anurognathus_ammoni | Anurognathus ammoni | Anurognathus | Pterosaur | Carnivore | 35cm | Soar
-archaeolepis_mane | Archaeolepis mane | Archaeolepis | Butterfly | Herbivore | 1cm | Swarm
+archaeolepis_mane | Archaeolepis mane | Archaeolepis | Moth | Herbivore | 1cm | Swarm
 archaeopteryx_lithographica | Archaeopteryx lithographica | Archaeopteryx | Avialan | Carnivore | 50cm | Soar
 aspidorhynchus_acutirostris | Aspidorhynchus acutirostris | Aspidorhynchus | Bony fish | Carnivore | 60cm | Swim
 asteroceras | Asteroceras obtusum | Asteroceras | Ammonite | Carnivore | 20cm | Swim
@@ -633,7 +633,7 @@ eryon_arctiformis | Eryon arctiformis | Eryon | Lobster | Scavenger | 12cm | Swi
 euglypha_tuberculata | Euglypha tuberculata | Euglypha | Testate amoeba | Omnivore | 0.008cm | Drift
 gargoyleosaurus_parkpinorum | Gargoyleosaurus parkpinorum | Gargoyleosaurus | Ankylosaur | Herbivore | 350cm | Ground
 gigantspinosaurus_sichuanensis | Gigantspinosaurus sichuanensis | Gigantspinosaurus | Stegosaur | Herbivore | 420cm | Ground
-gryphaea_arcuata | Gryphaea arcuata | Gryphaea | Early bivalve | Filter feeder | 8cm | Fixed
+gryphaea_arcuata | Gryphaea arcuata | Gryphaea | Oyster | Filter feeder | 8cm | Fixed
 guanlong_wucaii | Guanlong wucaii | Guanlong | Theropod dinosaur | Carnivore | 300cm | Ground
 heterodontosaurus_tucki | Heterodontosaurus tucki | Heterodontosaurus | Early ornithischian | Omnivore | 120cm | Ground
 hildoceras_bifrons | Hildoceras bifrons | Hildoceras | Ammonite | Carnivore | 10cm | Swim
@@ -658,10 +658,10 @@ massospondylus_carinatus | Massospondylus carinatus | Massospondylus | Sauropodo
 megalosaurus_bucklandii | Megalosaurus bucklandii | Megalosaurus | Theropod dinosaur | Carnivore | 700cm | Ground
 mesolimulus_walchi | Mesolimulus walchi | Mesolimulus | Horseshoe crab | Omnivore | 15cm | Swim
 thalattosuchus_superciliosus | Thalattosuchus superciliosus | Thalattosuchus | Thalattosuchian | Carnivore | 300cm | Swim
-nephila_jurassica | Nephila jurassica | Nephila jurassica | Orb-weaver spider | Carnivore | 2.5cm | Ground
+mongolarachne_jurassica | Mongolarachne jurassica | Mongolarachne | Orb-weaver spider | Carnivore | 2.5cm | Ground
 ophthalmosaurus_icenicus | Ophthalmosaurus icenicus | Ophthalmosaurus | Ichthyosaur | Carnivore | 450cm | Swim
 palaeocoma_egertoni | Palaeocoma egertoni | Palaeocoma | Brittle star | Detritivore | 12cm | Swim
-pentacrinites_fossilis | Pentacrinites fossilis | Pentacrinites | Echinoderm | Filter feeder | 60cm | Drift
+pentacrinites_fossilis | Pentacrinites fossilis | Pentacrinites | Crinoid | Filter feeder | 60cm | Drift
 plesiosaurus_dolichodeirus | Plesiosaurus dolichodeirus | Plesiosaurus | Plesiosaur | Carnivore | 330cm | Swim
 pleurosaurus_goldfussi | Pleurosaurus goldfussi | Pleurosaurus | Rhynchocephalian | Carnivore | 60cm | Swim
 pliosaurus_funkei | Pliosaurus funkei | Pliosaurus | Plesiosaur | Carnivore | 1100cm | Swim
@@ -680,7 +680,7 @@ temnodontosaurus_platyodon | Temnodontosaurus platyodon | Temnodontosaurus | Ich
 thecosmilia_trichotoma | Thecosmilia trichotoma | Thecosmilia | Stony coral | Filter feeder | 50cm | Fixed
 tianyulong_confuciusi | Tianyulong confuciusi | Tianyulong | Early ornithischian | Omnivore | 70cm | Ground
 torvosaurus_tanneri | Torvosaurus tanneri | Torvosaurus | Theropod dinosaur | Carnivore | 1000cm | Ground
-undina_penicillata | Undina penicillata | Undina | Lobe-finned fish | Carnivore | 50cm | Swim
+undina_penicillata | Undina penicillata | Undina | Coelacanth | Carnivore | 50cm | Swim
 volaticotherium_antiquum | Volaticotherium antiquum | Volaticotherium | Eutriconodont mammal | Carnivore | 30cm | Ground
 wyoteuthis_linsterorum | Wyoteuthis linsterorum | Wyoteuthis | Belemnite | Carnivore | 40cm | Swim
 yi_qi | Yi qi | Yi qi | Theropod dinosaur | Carnivore | 40cm | Ground
@@ -725,7 +725,7 @@ kryptobaatar_dashzevegi | Kryptobaatar dashzevegi | Kryptobaatar | Multitubercul
 leaellynasaura_amicagraphica | Leaellynasaura amicagraphica | Leaellynasaura | Ornithopod dinosaur | Herbivore | 200cm | Ground
 maiasaura_peeblesorum | Maiasaura peeblesorum | Maiasaura | Ornithopod dinosaur | Herbivore | 900cm | Ground
 majungasaurus_crenatissimus | Majungasaurus crenatissimus | Majungasaurus | Theropod dinosaur | Carnivore | 700cm | Ground
-mawsonia_gigas | Mawsonia gigas | Mawsonia | Lobe-finned fish | Carnivore | 400cm | Swim
+mawsonia_gigas | Mawsonia gigas | Mawsonia | Coelacanth | Carnivore | 400cm | Swim
 melittosphex_burmensis | Melittosphex burmensis | Melittosphex | Early bee | Herbivore | 0.3cm | Swarm
 micraster_coranguinum | Micraster coranguinum | Micraster | Echinoderm | Detritivore | 6cm | Swim
 microraptor_gui | Microraptor gui | Microraptor | Theropod dinosaur | Carnivore | 80cm | Soar
@@ -779,7 +779,7 @@ zalambdalestes_lechei | Zalambdalestes lechei | Zalambdalestes | Eutherian mamma
 ## Paleogene (76)
 aegyptopithecus_zeuxis | Aegyptopithecus zeuxis | Aegyptopithecus | Primate | Herbivore | 60cm | Ground
 ailuravus_macrurus | Ailuravus macrurus | Ailuravus | Rodent | Herbivore | 70cm | Ground
-allaeochelys_crassesculpta | Allaeochelys crassesculpta | Allaeochelys | Pig-nosed turtle | Omnivore | 30cm | Swim
+allaeochelys_crassesculpta | Allaeochelys crassesculpta | Allaeochelys | Pig-nosed turtle | Omnivore | 22cm | Swim
 ambulocetus_natans | Ambulocetus natans | Ambulocetus | Archaeocete whale | Carnivore | 300cm | Ground
 andrewsarchus_mongoliensis | Andrewsarchus mongoliensis | Andrewsarchus | Andrewsarchid | Omnivore | 350cm | Ground
 anthropornis_nordenskjoeldi | Anthropornis nordenskjoeldi | Anthropornis | Penguin | Carnivore | 170cm | Swim
@@ -813,7 +813,7 @@ hyracodon_nebraskensis | Hyracodon nebraskensis | Hyracodon | Rhinocerotoid | He
 icaronycteris_index | Icaronycteris index | Icaronycteris | Bat | Carnivore | 14cm | Swarm
 indohyus_indirae | Indohyus indirae | Indohyus | Raoellid | Herbivore | 40cm | Ground
 knightia_eocaena | Knightia eocaena | Knightia | Bony fish | Filter feeder | 15cm | Swim
-kumimanu_biceae | Kumimanu biceae | Kumimanu | Penguin | Carnivore | 170cm | Swim
+kumimanu_biceae | Kumimanu biceae | Kumimanu | Penguin | Carnivore | 177cm | Swim
 leptictidium_nasutum | Leptictidium nasutum | Leptictidium | Leptictid | Carnivore | 75cm | Ground
 lithornis_celetius | Lithornis celetius | Lithornis | Lithornithid | Omnivore | 40cm | Ground
 megacerops_coloradensis | Megacerops coloradensis | Megacerops | Brontothere | Herbivore | 500cm | Ground
@@ -821,7 +821,7 @@ merycoidodon_culbertsoni | Merycoidodon culbertsoni | Merycoidodon | Oreodont | 
 mesohippus_bairdi | Mesohippus bairdi | Mesohippus | Equid | Herbivore | 120cm | Ground
 mesonyx_obtusidens | Mesonyx obtusidens | Mesonyx | Mesonychid | Carnivore | 150cm | Ground
 miacis_parvivorus | Miacis parvivorus | Miacis | Miacid | Carnivore | 30cm | Ground
-moeritherium_lyonsi | Moeritherium lyonsi | Moeritherium | Proboscidean | Herbivore | 200cm | Ground
+moeritherium_lyonsi | Moeritherium lyonsi | Moeritherium | Proboscidean | Herbivore | 230cm | Ground
 nummulites_gizehensis | Nummulites gizehensis | Nummulites | Foraminifer | Filter feeder | 3cm | Fixed
 pakicetus_attocki | Pakicetus attocki | Pakicetus | Archaeocete whale | Carnivore | 150cm | Ground
 palaeochiropteryx_tupaiodon | Palaeochiropteryx tupaiodon | Palaeochiropteryx | Bat | Carnivore | 9cm | Swarm
@@ -838,7 +838,7 @@ physornis_fortis | Physornis fortis | Physornis | Terror bird | Carnivore | 230c
 plesiadapis_tricuspidens | Plesiadapis tricuspidens | Plesiadapis | Plesiadapiform | Herbivore | 60cm | Ground
 presbyornis_pervetus | Presbyornis pervetus | Presbyornis | Waterfowl | Filter feeder | 100cm | Soar
 primobucco_mcgrewi | Primobucco mcgrewi | Primobucco | Roller | Carnivore | 18cm | Soar
-prodryas_persephone | Prodryas persephone | Prodryas | Butterfly | Herbivore | 2.5cm | Swarm
+prodryas_persephone | Prodryas persephone | Prodryas | Butterfly | Herbivore | 5cm | Swarm
 protoceras_celer | Protoceras celer | Protoceras | Protoceratid | Herbivore | 100cm | Ground
 protungulatum_donnae | Protungulatum donnae | Protungulatum | Early placental | Omnivore | 28cm | Ground
 purgatorius_unio | Purgatorius unio | Purgatorius | Plesiadapiform | Omnivore | 15cm | Ground
@@ -849,9 +849,9 @@ sarkastodon_mongoliensis | Sarkastodon mongoliensis | Sarkastodon | Oxyaenid | C
 striatolamia_macrota | Striatolamia macrota | Striatolamia | Mackerel shark | Carnivore | 300cm | Swim
 taeniolabis_taoensis | Taeniolabis taoensis | Taeniolabis | Multituberculate | Herbivore | 80cm | Ground
 titanoboa_cerrejonensis | Titanoboa cerrejonensis | Titanoboa | Boa | Carnivore | 1300cm | Ground
-titanomyrma_gigantea | Titanomyrma gigantea | Titanomyrma | Ant | Omnivore | 5cm | Ground
+titanomyrma_gigantea | Titanomyrma gigantea | Titanomyrma | Ant | Omnivore | 6cm | Ground
 titanonarke_molini | Titanonarke molini | Titanonarke | Ray | Carnivore | 50cm | Swim
-uintatherium_anceps | Uintatherium anceps | Uintatherium | Dinocerate | Herbivore | 400cm | Ground
+uintatherium_anceps | Uintatherium anceps | Uintatherium | Dinocerate | Herbivore | 330cm | Ground
 urtinotherium_incisivum | Urtinotherium incisivum | Urtinotherium | Rhinocerotoid | Herbivore | 500cm | Ground
 
 ## Neogene (72)

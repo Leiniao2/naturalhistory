@@ -32,24 +32,31 @@ FOOT_DARK = (0.28, 0.24, 0.20)
 EYE = (0.03, 0.03, 0.03)
 
 LEN = 1.5        # shell length along its axis
-R0 = 0.17        # radius of the body whorl
+R0 = 0.205       # radius of the body whorl
 WHORLS = 18
 TILT = math.radians(14)   # spire raised toward the back
 
 
 def rad(t, a):
-    """t = 0 at the aperture end, 1 at the apex; a = angle around the axis."""
+    """t = 0 at the aperture end, 1 at the apex; a = angle around the axis.
+    Each whorl (after the NHM London / Paris Basin shells): a narrow, shallow suture groove, a
+    spiral row of ~9 blunt nodes on the shoulder just below it, and a gently concave flank
+    below. The suture used to be a deep, sharp notch on both sides, which made the spire read as
+    a stack of washers."""
     r = R0 * (1.0 - t) ** 0.95 + 0.004
     ph = (t * WHORLS + a / math.tau) % 1.0          # position within the current whorl
-    groove = 1.0 - 0.22 * math.exp(-((ph - 0.0) / 0.07) ** 2) - 0.22 * math.exp(-((ph - 1.0) / 0.07) ** 2)
-    knob = 0.16 * math.exp(-((ph - 0.72) / 0.11) ** 2) * max(0.0, math.cos(a * 9 + t * 40)) ** 2
-    belt = 0.05 * math.exp(-((ph - 0.35) / 0.08) ** 2)
-    return r * (groove + knob + belt), ph
+    d = min(ph, 1.0 - ph)                            # distance to the suture
+    groove = 1.0 - 0.09 * math.exp(-(d / 0.06) ** 2)
+    knob = 0.12 * math.exp(-((ph - 0.74) / 0.15) ** 2) * max(0.0, math.cos(a * 9 + t * 40)) ** 2
+    concave = -0.03 * math.exp(-((ph - 0.4) / 0.18) ** 2)
+    # the body whorl swells and its outer lip flares toward the aperture
+    body = 1.0 + 0.12 * math.exp(-(t / 0.06) ** 2) + 0.18 * math.exp(-(t / 0.025) ** 2) * max(0.0, math.cos(a))
+    return r * (groove + knob + concave) * body, ph
 
 
 def shell():
     bm = bmesh.new()
-    nseg, nst = 32, 150
+    nseg, nst = 56, 160
     rings = []
     cols = {}
     for i in range(nst):
@@ -64,7 +71,7 @@ def shell():
         rings.append(ring)
     apex = bm.verts.new((0, LEN, 0))
     cols[apex] = (0.5, 1.0, 0.0)
-    front = bm.verts.new((0, -0.02, 0))
+    front = bm.verts.new((0, -0.1, -0.02))  # the rounded base of the body whorl, not a flat cap
     cols[front] = (0.5, 0.0, 0.0)
     for a, b in zip(rings, rings[1:]):
         for k in range(nseg):
@@ -90,7 +97,7 @@ def build():
         c = CREAM
         c = nh.lerp(c, BAND, 0.55 * math.exp(-((ph - 0.45) / 0.08) ** 2))
         c = nh.lerp(c, SUTURE, math.exp(-(min(ph, 1 - ph) / 0.05) ** 2))
-        c = nh.lerp(c, KNOB, 0.6 * math.exp(-((ph - 0.72) / 0.08) ** 2))
+        c = nh.lerp(c, KNOB, 0.6 * math.exp(-((ph - 0.78) / 0.08) ** 2))
         c = nh.lerp(c, BAND, 0.15 * max(0.0, noise.noise(Vector((co.x * 8, co.y * 8, co.z * 8)))))
         return c
     # colour in shell space, then place: raise the spire, lift onto the foot
@@ -98,11 +105,11 @@ def build():
     sb.add(bm, col)
     shell_bm = sb.bm
     sb.bm = bmesh.new()
-    nh.transform(shell_bm, Matrix.Translation(Vector((0, -0.25, 0.19))) @ Matrix.Rotation(TILT, 4, "X"))
+    nh.transform(shell_bm, Matrix.Translation(Vector((0, -0.25, 0.22))) @ Matrix.Rotation(TILT, 4, "X"))
     mb.add(shell_bm)
 
     # aperture: dark opening with a short siphonal canal at the front
-    mb.add(nh.ellipsoid((0, -0.27, 0.12), (0.1, 0.03, 0.12), subdivisions=2), (0.30, 0.22, 0.16))
+    mb.add(nh.ellipsoid((0, -0.345, 0.12), (0.09, 0.03, 0.11), subdivisions=2), (0.30, 0.22, 0.16))
     mb.add(nh.tube([(0.0, -0.24, 0.07), (0.0, -0.33, 0.06), (0.0, -0.4, 0.09)], [0.04, 0.03, 0.025], sides=8),
            CREAM)
 

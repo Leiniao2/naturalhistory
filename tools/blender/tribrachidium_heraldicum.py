@@ -27,13 +27,13 @@ import bmesh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 R = 0.62               # disc radius
-RIBS = 36              # radial ribs around the margin
+RIBS = 54              # radial ribs around the margin
 SEGS = RIBS * 3        # segments around (three per rib; divisible by 3 for the symmetry)
-MARGIN_R = 0.74        # where the arm field gives way to the ribbed margin (fraction of R)
+MARGIN_R = 0.86        # where the arm field gives way to the ribbed margin (fraction of R)
 DOME_H = 0.085         # dome height at the centre
 ARM_H = 0.045          # arm ridge height
-CURL = 2.1             # radians the arms turn between the centre and the hook
-ARM_START, ARM_END = 0.09, 0.62   # arm radial extent (fraction of R) before the hook
+CURL = 2.4             # radians the arms turn between the centre and the hook
+ARM_START, ARM_END = 0.08, 0.76   # arm radial extent (fraction of R) before the hook
 
 DISC = (0.72, 0.54, 0.44)        # pinkish ochre
 DISC_LIGHT = (0.82, 0.66, 0.54)
@@ -54,14 +54,14 @@ def arm_path(k):
         t = i / n
         r = (ARM_START + (ARM_END - ARM_START) * t) * R
         th = th0 + CURL * t ** 1.3
-        pts.append((r * math.cos(th), r * math.sin(th), 0.034 + 0.018 * math.sin(math.pi * min(1.0, t * 1.3))))
+        pts.append((r * math.cos(th), r * math.sin(th), 0.026 + 0.012 * math.sin(math.pi * min(1.0, t * 1.3))))
     # the hook: the arm tip curls inward, back toward the centre
     r_end, th_end = ARM_END * R, th0 + CURL
     for i in range(1, 9):
         a = i / 8 * math.radians(150)
-        rr = r_end - 0.08 * (1.0 - math.cos(a))
+        rr = r_end - 0.065 * (1.0 - math.cos(a))
         th = th_end + 0.26 * math.sin(a) + 0.10 * a
-        pts.append((rr * math.cos(th), rr * math.sin(th), 0.034 * (1.0 - 0.4 * i / 8)))
+        pts.append((rr * math.cos(th), rr * math.sin(th), 0.026 * (1.0 - 0.4 * i / 8)))
     return pts
 
 
@@ -90,7 +90,7 @@ def ring_radii():
     """Radial stations (fraction of R): dense enough through the arm field to carry the arms,
     then through the furrow and ribbed margin."""
     inner = [MARGIN_R * (i / 16) ** 0.9 for i in range(17)]
-    return inner[:-1] + [MARGIN_R, 0.79, 0.85, 0.90, 0.945, 0.975, 1.0]
+    return inner[:-1] + [MARGIN_R, 0.89, 0.92, 0.95, 0.975, 0.99, 1.0]
 
 
 def rib_wave(theta):
@@ -105,14 +105,17 @@ def height(r, theta, x, y):
     h += 0.012 * math.exp(-(r / 0.10) ** 2)                      # small central boss
     h -= 0.014 * math.exp(-((r - MARGIN_R - 0.02) / 0.035) ** 2)   # ring furrow
     m = nh.smoothstep(MARGIN_R, MARGIN_R + 0.08, r)
-    h += m * 0.010 * rib_wave(theta)                             # radial ribs
-    h += 0.008 * rib_wave(theta * 0.5) * nh.smoothstep(0.9, 1.0, r)   # scalloped, ruffled edge
+    h += m * 0.005 * rib_wave(theta)                             # fine radial ribs
+    h += 0.014 * math.exp(-((r - 0.95) / 0.04) ** 2)              # raised marginal rim
+    h += 0.002 * rib_wave(theta * 0.5) * nh.smoothstep(0.9, 1.0, r)   # faintly crenulate edge
     return h
 
 
 def top_color(r, theta, co):
     x, y = co.x, co.y
     c = nh.lerp(DISC_LIGHT, DISC, nh.smoothstep(0.0, MARGIN_R, r))
+    # fine radial striations across the whole disc between the arms (fossil photos)
+    c = nh.lerp(c, RIB_DARK, (0.5 - 0.5 * rib_wave(theta)) * 0.35 * nh.smoothstep(0.2, 0.45, r))
     ridge, pos, d = arm_field(x, y)
     # fine bristle-like striations across the arms
     stripe = 0.5 + 0.5 * math.cos(pos * 34.0 * math.pi)
@@ -144,7 +147,7 @@ def body():
         for k in range(SEGS):
             th = -math.pi / 2 + k / SEGS * math.tau
             # the frilly edge scallops in and out
-            rr = r * R * (1.0 + 0.012 * rib_wave(th * 0.5) * nh.smoothstep(0.93, 1.0, r))
+            rr = r * R * (1.0 + 0.004 * rib_wave(th * 0.5) * nh.smoothstep(0.93, 1.0, r))
             x, y = rr * math.cos(th), rr * math.sin(th)
             co = Vector((x, y, height(r, th, x, y)))
             v = bm.verts.new(co)

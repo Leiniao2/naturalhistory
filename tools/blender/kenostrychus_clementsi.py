@@ -27,14 +27,15 @@ import nh_edicam as ec  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 NAME = "KenostrychusClementsi"
-BODY = (0.74, 0.34, 0.24)
-BODY_DARK = (0.50, 0.20, 0.14)
+BODY = (0.80, 0.48, 0.38)
+BODY_DARK = (0.58, 0.30, 0.22)
 BELLY = (0.90, 0.64, 0.52)
 PARA = (0.80, 0.44, 0.32)
 CIRRUS = (0.92, 0.52, 0.40)
 CHAETA = (0.96, 0.90, 0.70)
 
-Y0, Y1, SEG = -0.55, 0.60, 34
+Y0, Y1, SEG = -0.55, 0.60, 40
+R0 = 0.052
 
 
 def wave_x(y):
@@ -49,39 +50,46 @@ def build():
         y = Y0 + (Y1 - Y0) * i / n
         t = i / n
         pts.append((wave_x(y), y, 0.0))
-        radii.append(0.034 * (1 - 0.55 * t ** 2) * (0.85 if i % 2 == 0 else 1.0))
+        radii.append(R0 * (1 - 0.6 * t ** 2.2) * (0.88 if i % 2 == 0 else 1.0))
     radii[-1] = 0.0
-    mb.add(nh.tube(pts, radii, sides=8, scale_xy=(1.0, 0.7)),
+    mb.add(nh.tube(pts, radii, sides=14, scale_xy=(1.0, 0.55)),
            ec.banded(BODY, BODY_DARK, BELLY, Y0, (Y1 - Y0) / SEG, amount=0.6))
-    # head: rounded prostomium with two palps and short tentacles
+    # head: small prostomium with median and lateral antennae and short ventral palps
     hx = wave_x(Y0)
-    mb.add(nh.uv_ellipsoid((hx, Y0 - 0.025, 0.004), (0.03, 0.035, 0.024), segments=10, rings=6), BODY)
+    mb.add(nh.uv_ellipsoid((hx, Y0 - 0.022, 0.0), (0.034, 0.034, 0.020), segments=12, rings=7), BODY)
+    t = Vector((hx, Y0 - 0.04, 0.012))
+    mb.add(nh.tube([t, t + Vector((0.0, -0.035, 0.012))], [0.004, 0.0], sides=4), CIRRUS)
     for s in (-1, 1):
-        mb.add(nh.uv_ellipsoid((hx + s * 0.014, Y0 - 0.045, 0.02), (0.007, 0.007, 0.007), 6, 4), (0.05, 0.03, 0.03))
-        b = Vector((hx + s * 0.016, Y0 - 0.05, -0.005))
-        mb.add(nh.tube([b, b + Vector((s * 0.03, -0.06, -0.005)), b + Vector((s * 0.05, -0.10, -0.01))],
-                       [0.010, 0.008, 0.0], sides=5), CIRRUS)
-        t = Vector((hx + s * 0.008, Y0 - 0.05, 0.015))
-        mb.add(nh.tube([t, t + Vector((s * 0.02, -0.05, 0.02))], [0.004, 0.0], sides=4), CIRRUS)
+        mb.add(nh.uv_ellipsoid((hx + s * 0.016, Y0 - 0.038, 0.012), (0.005, 0.005, 0.005), 6, 4), (0.05, 0.03, 0.03))
+        b = Vector((hx + s * 0.012, Y0 - 0.048, -0.010))
+        mb.add(nh.tube([b, b + Vector((s * 0.012, -0.028, -0.006))], [0.008, 0.0], sides=5), CIRRUS)
+        t = Vector((hx + s * 0.022, Y0 - 0.04, 0.010))
+        mb.add(nh.tube([t, t + Vector((s * 0.018, -0.03, 0.008))], [0.0035, 0.0], sides=4), CIRRUS)
     for i in range(SEG):
         t = (i + 0.5) / SEG
         y = Y0 + (Y1 - Y0) * t
-        r = 0.034 * (1 - 0.55 * t ** 2)
+        r = R0 * (1 - 0.6 * t ** 2.2)
         x0 = wave_x(y)
-        sc = 1 - 0.4 * t
+        sc = 1 - 0.45 * t ** 1.5
         for s in (-1, 1):
-            for lvl, dz in ((1, 0.012), (-1, -0.012)):     # notopodium (upper) and neuropodium (lower)
-                root = Vector((x0 + s * r * 0.8, y, dz * 0.6))
-                tip = root + Vector((s * 0.035 * sc, 0.0, dz))
-                mb.add(nh.tube([root, tip], [0.011, 0.007], sides=5), PARA)
-                for k in range(4):
-                    a = math.radians(-30 + 20 * k)
-                    d = Vector((s * math.cos(a), math.sin(a) * 0.6, lvl * 0.35)).normalized()
-                    mb.add(nh.tube([tip, tip + d * (0.07 * sc)], [0.003, 0.0], sides=3, cap_start=False),
+            for lvl, dz in ((1, 0.010), (-1, -0.010)):     # notopodium (upper) and neuropodium (lower)
+                root = Vector((x0 + s * r * 0.85, y, dz * 0.5))
+                tip = root + Vector((s * 0.040 * sc, 0.004, dz * 0.8))
+                mb.add(nh.tube([root, tip], [0.012 * sc, 0.006 * sc], sides=6, scale_xy=(0.6, 1.0)), PARA)
+                for k in range(3):
+                    a = math.radians(-25 + 25 * k)
+                    d = Vector((s * math.cos(a), math.sin(a) * 0.6, lvl * 0.3)).normalized()
+                    mb.add(nh.tube([tip, tip + d * (0.040 * sc)], [0.0025, 0.0], sides=3, cap_start=False),
                            CHAETA, smooth=False)
+            # curled cirriform branchia under the notopodium (nephtyid-like)
+            c0 = Vector((x0 + s * (r * 0.85 + 0.022 * sc), y, 0.0))
+            L = 0.03 * sc
+            pts = [c0, c0 + Vector((s * L * 0.8, 0.0, 0.0)), c0 + Vector((s * L * 1.1, L * 0.5, 0.004)),
+                   c0 + Vector((s * L * 0.8, L * 0.8, 0.006))]
+            mb.add(nh.tube(pts, [0.005 * sc, 0.004 * sc, 0.003 * sc, 0.0], sides=4), CIRRUS)
             # dorsal cirrus
-            c0 = Vector((x0 + s * r * 0.7, y, r * 0.5))
-            mb.add(nh.tube([c0, c0 + Vector((s * 0.025, 0.01, 0.03)) * sc], [0.006, 0.0], sides=4), CIRRUS)
+            c0 = Vector((x0 + s * r * 0.75, y, r * 0.35))
+            mb.add(nh.tube([c0, c0 + Vector((s * 0.022, 0.006, 0.018)) * sc], [0.005, 0.0], sides=4), CIRRUS)
     return ec.centre(mb.to_object(NAME, roughness=0.45))
 
 

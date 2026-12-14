@@ -178,8 +178,7 @@
     "firstAge": "Paleogene",
     "lastAge": "Paleogene",
     "habitats": [
-      "SaltWater",
-      "Wetland"
+      "SaltWater"
     ],
     "diet": "Filter feeder",
     "sizeCm": 35,
@@ -214,7 +213,7 @@
         "expression": 0.6
       }
     ],
-    "description": "An enormous oyster from the warm Eocene coasts of the Gulf of Mexico, its long, thick, rough shell reaching 30-40 cm and weighing several kilograms. Like oysters today it cemented itself to its neighbours, building massive banks in brackish lagoons and river mouths. Its heavy, layered valves and the reefs they form make its groups very hard to dislodge."
+    "description": "An enormous oyster from the warm Eocene coasts of the Gulf of Mexico, its long, thick, rough shell reaching 30-40 cm and weighing several kilograms. Like oysters today it cemented itself to its neighbours, building massive banks in shallow coastal seas, in more fully marine water than the modern eastern oyster. Its heavy, layered valves and the reefs they form make its groups very hard to dislodge."
   },
   {
     "id": "pinna_nobilis",

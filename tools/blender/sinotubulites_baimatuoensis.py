@@ -16,19 +16,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_cloudina as cl  # noqa: E402
 
-cl.CALCITE = (0.80, 0.80, 0.76)
-cl.RIM = (0.92, 0.92, 0.88)
-cl.SHADOW = (0.52, 0.52, 0.50)
+cl.CALCITE = (0.82, 0.78, 0.70)
+cl.RIM = (0.92, 0.89, 0.82)
+cl.SHADOW = (0.54, 0.50, 0.44)
 cl.INSIDE = (0.18, 0.17, 0.16)
 
 STYLE = cl.TubeStyle(
-    radius=0.045, growth=1.008, collars=(13, 19), height=0.9, flare=0.10, sink=0.12,
-    ecc=0.06, curve=0.05, sides=9, mid_ring=False, bud_chance=0.1, bore_chance=0.0,
+    radius=0.045, growth=1.003, collars=(26, 36), height=0.45, flare=0.06, sink=0.10,
+    ecc=0.02, curve=0.008, sides=12, mid_ring=False, bud_chance=0.0, bore_chance=0.0,
 )
 
 
 def build():
-    return cl.cluster(STYLE, 31, count=7, radius=0.34, tilt=(5, 40), lying=4, fragments=2,
+    # procumbent: tubes lay free on the seafloor, open at both ends (Wikipedia, after Cai et al.)
+    return cl.cluster(STYLE, 5, count=0, radius=0.42, lying=6, fragments=1,
                       name="Sinotubulites")
 
 

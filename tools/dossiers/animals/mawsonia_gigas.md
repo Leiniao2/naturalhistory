@@ -56,3 +56,6 @@
 - r1-r5: caudal as rounded long-based lobes (spade), rounded spiny first dorsal, lobe fins as
   swept leaf fans starting low on the lobe (median fans in the mid-plane), fins 40-50 %
   larger, head longer/deeper (~0.22 L). tris 14684 -> 15378.
+
+## Classification note (2026-12-13)
+- Group "Lobe-finned fish" -> "Coelacanth" (it is a mawsoniid coelacanth). Prey lists of contemporaneous predators that took it under the old group were given the new token (prey_tool apply).

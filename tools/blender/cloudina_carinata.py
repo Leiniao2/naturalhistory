@@ -23,15 +23,15 @@ import nh_cloudina as cl  # noqa: E402
 
 SEED = 31
 STYLE = cl.TubeStyle(
-    radius=0.036, growth=1.04, collars=(5, 9), height=1.1, flare=0.22, sink=0.22,
-    ecc=0.10, curve=0.08, sides=12, mid_ring=False,
-    keels=6, keel_amp=0.30, spine_amp=0.45,     # six keels per collar, spiny at the rims
+    radius=0.036, growth=1.04, collars=(7, 11), height=1.5, flare=0.22, sink=0.22,
+    ecc=0.10, curve=0.08, sides=18, mid_ring=False,
+    keels=6, keel_amp=0.14, spine_amp=0.26,     # six keels per collar, spiny at the rims
     bud_chance=0.25, bore_chance=0.0,
 )
 
 
 def build():
-    return cl.cluster(STYLE, SEED, count=10, radius=0.40, tilt=(10, 55), lying=1, fragments=1,
+    return cl.cluster(STYLE, SEED, count=9, radius=0.40, tilt=(10, 55), lying=1, fragments=1,
                       name="CloudinaCarinata", mat=False)
 
 

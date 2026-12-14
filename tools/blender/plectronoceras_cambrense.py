@@ -31,9 +31,10 @@ FLESH = (0.66, 0.40, 0.34)
 FLESH_LIGHT = (0.88, 0.68, 0.58)
 
 LENGTH = 1.0
-R_AP = 0.26
+R_AP = 0.19   # shell L/aperture width ~2.7 (Wikipedia restoration; ~2 cm fragments)
 R_APEX = 0.03
-CURVE = 0.45  # how far the apex rises above the axis (endogastric curve)
+CURVE = -0.38  # endogastric: the apex bends toward the venter (siphuncle on the concave side)
+TILT = 38      # deg: carried head-down, the shell rising up and back (restoration posture)
 
 
 def paint(s, a, info):
@@ -57,9 +58,12 @@ def build():
         t = max(0.0, v.co.y) / LENGTH
         v.co.z += CURVE * t * t
     mb.add(bm, None)
-    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=10, arm_len=1.4, arm_r=0.12,
-                 eye_r=0.26, spot=(0.50, 0.26, 0.22))
+    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=10, arm_len=1.9, arm_r=0.15,
+                 eye_r=0.26, spot=(0.50, 0.26, 0.22), spread=0.3, droop=0.45)
     obj = mb.to_object("Plectronoceras", roughness=0.45)
+    rot = nh.Matrix.Rotation(math.radians(TILT), 4, "X")
+    for v in obj.data.vertices:
+        v.co = rot @ v.co
     oc.centre(obj)
     return obj
 

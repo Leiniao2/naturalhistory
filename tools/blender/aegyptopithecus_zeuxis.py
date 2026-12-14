@@ -22,14 +22,17 @@ from nh_pal_quad import Horn  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="AegyptopithecusZeuxis",
-    length=0.55, shoulder=0.48, hip=0.48, width=0.12, depth=0.13,
-    fore_r=0.042, hind_r=0.052, shin=0.65, foot="hand", foot_r=0.04, toes=4, hock=0.25, stride=0.06,
-    neck_len=0.13, neck_angle=35, neck_r=0.075,
-    head_len=0.2, head_w=0.48, head_h=0.46, snout=0.6, snout_r=(0.33, 0.24), snout_tilt=22, jaw=0.85, jaw_r=0.24,
-    ear=0.14, ear_shape="round", eye=0.11, eye_pos=(0.26, -0.38, 0.16), nose_col=(0.12, 0.08, 0.07),
-    tail_len=0.75, tail_r=0.035, tail_angle=-50, tail_curl=60,
-    coat=(0.52, 0.33, 0.19), back=(0.40, 0.24, 0.13), pale=(0.72, 0.56, 0.40), pale_amt=0.6,
-    muzzle_col=(0.28, 0.20, 0.17),
+    # early catarrhine (Fayum, ~30 Ma), ~6-7 kg, howler-sized arboreal quadruped: long limbs,
+    # short snout, round braincase, forward-facing eyes, long non-prehensile tail
+    length=0.5, shoulder=0.6, hip=0.6, width=0.12, depth=0.13,
+    fore_r=0.04, hind_r=0.05, shin=0.7, foot="hand", foot_r=0.038, toes=5, hock=0.1, stride=0.07,
+    neck_len=0.1, neck_angle=30, neck_r=0.075,
+    head_len=0.19, head_w=0.56, head_h=0.52, snout=0.28, snout_r=(0.33, 0.26), snout_flat=1.15, snout_tilt=26, jaw=0.9, jaw_r=0.26,
+    ear=0.14, ear_shape="round", ear_angle=45, eye=0.12, eye_pos=(0.21, -0.5, 0.06), nose_col=None,
+    tail_len=0.8, tail_r=0.032, tail_angle=-60, tail_curl=45,
+    # grey-brown coat and a bare pinkish face as in the N. Tamura restoration (inferred)
+    coat=(0.42, 0.38, 0.34), back=(0.30, 0.27, 0.24), pale=(0.66, 0.62, 0.56), pale_amt=0.6,
+    muzzle_col=(0.62, 0.42, 0.38),
     voxel=0.0095, max_tris=10000, ground=(0.32, 0.40, 0.24),
 )
 

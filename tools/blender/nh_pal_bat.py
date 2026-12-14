@@ -34,6 +34,7 @@ class Spec:
     membrane: tuple = (0.22, 0.17, 0.14)
     bone: tuple = (0.15, 0.11, 0.09)
     voxel: float = 0.008
+    index_claw: bool = False    # opt-in: a short index finger (digit II) along the leading edge, ending in a claw
 
 
 def wing_outline(s, sx):
@@ -103,6 +104,11 @@ def build(s):
             bones.append((wr, tp))
         for a, c in bones:
             mb.add(nh.tube([tuple(a), tuple(c)], [0.009, 0.004], sides=5), s.bone)
+        if s.index_claw:   # digit II: short, close behind the leading edge, clawed tip (Icaronycteris)
+            ip = Vector((sx * 0.66 * s.span, -0.15, 0))
+            ip.z = 0.06 * abs(ip.x) - 0.03 * math.sin(min(1.0, abs(ip.x) / s.span) * math.pi) + 0.006
+            mb.add(nh.tube([tuple(wr), tuple(ip)], [0.008, 0.005], sides=5), s.bone)
+            mb.add(nh.tube([tuple(ip), tuple(ip + Vector((sx * 0.025, -0.02, 0.0)))], [0.006, 0.0], sides=5), s.bone)
         # thumb claw
         mb.add(nh.tube([tuple(wr), tuple(wr + Vector((0, -0.05, 0.01)))], [0.008, 0.0], sides=5), s.bone)
     if s.tail_membrane > 0:

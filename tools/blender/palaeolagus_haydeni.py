@@ -24,15 +24,27 @@ from mathutils import Vector  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="PalaeolagusHaydeni",
-    length=0.36, shoulder=0.27, hip=0.33, width=0.09, depth=0.1, belly=1.1, arch=0.03,
-    fore_r=0.022, hind_r=0.045, shin=0.55, foot="paw", foot_r=0.025, toes=4, hock=0.7, stride=0.05,
-    neck_len=0.07, neck_angle=40, neck_r=0.06,
-    head_len=0.15, head_w=0.38, head_h=0.38, snout=0.5, snout_r=(0.3, 0.2), snout_tilt=25, jaw=0.6, jaw_r=0.18,
-    ear=0.75, ear_angle=12, eye=0.1, eye_pos=(0.32, -0.15, 0.15), nose_col=(0.35, 0.22, 0.22),
-    tail_len=0.06, tail_r=0.035, tail_angle=30, tail_tuft=0.035,
+    length=0.3, shoulder=0.205, hip=0.265, width=0.095, depth=0.105, belly=1.1, arch=0.06,
+    fore_r=0.02, hind_r=0.046, shin=0.5, foot="paw", foot_r=0.022, toes=4, hock=0.9, stride=0.03,
+    neck_len=0.035, neck_angle=35, neck_r=0.065,
+    head_len=0.15, head_w=0.4, head_h=0.42, snout=0.36, snout_r=(0.34, 0.26), snout_tilt=30, jaw=0.6, jaw_r=0.2,
+    ear=0.72, ear_angle=14, eye=0.13, eye_pos=(0.34, -0.12, 0.16), nose_col=(0.30, 0.22, 0.20),
+    tail_len=0.04, tail_r=0.035, tail_angle=35, tail_tuft=0.04,
     coat=(0.50, 0.42, 0.32), back=(0.38, 0.32, 0.25), pale=(0.88, 0.84, 0.76), pale_amt=0.85,
-    voxel=0.005, max_tris=8000, ground=(0.45, 0.45, 0.32),
+    voxel=0.004, max_tris=9000, ground=(0.45, 0.45, 0.32),
 )
 
+
+def extra(b, L):
+    """Long rabbit hind feet resting flat on the ground (crouched lagomorph stance)."""
+    s = L.s
+    mid = (L.sh + L.hp) * 0.5
+    # rounded, arched back: one smooth egg over the trunk hides the kink of the 3-point back tube
+    b.add(nh.ellipsoid((0, mid.y + 0.02, mid.z + s.depth * 0.4 + s.arch * 0.6), (s.width * 1.02, s.length * 0.68, s.depth * 0.8), subdivisions=4), s.coat)
+    for x in (-1, 1):
+        px = x * s.width * 1.05
+        b.add(nh.ellipsoid((px, L.hp.y - 0.02, 0.018), (0.024, 0.075, 0.018)), s.coat)
+
+
 if __name__ == "__main__":
-    q.main(SPEC)
+    q.main(SPEC, extra=extra)

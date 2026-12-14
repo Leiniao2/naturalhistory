@@ -29,7 +29,10 @@ import nh_ord_echino as ec  # noqa: E402
 NAME = "HalloporaElegantula"
 BODY = (0.82, 0.58, 0.36)
 PIT = (0.42, 0.24, 0.14)
-TIP = (0.94, 0.80, 0.62)
+TIP = (0.88, 0.68, 0.48)
+
+
+MAXL = 4
 
 
 def col(co, n):
@@ -41,16 +44,18 @@ def col(co, n):
 
 
 def branch(mb, rnd, p, d, L, r, level):
-    steps = 4
+    steps = 3 if level < 2 else 2
     pts = [p.copy()]
     q, dd = p.copy(), d.copy()
     for i in range(steps):
         dd = (dd + Vector((rnd.uniform(-0.15, 0.15), rnd.uniform(-0.15, 0.15), 0.12))).normalized()
         q = q + dd * (L / steps)
         pts.append(q.copy())
-    mb.add(nh.tube(pts, [r] * steps + [r * (0.9 if level < 3 else 0.6)], sides=8), col)
-    mb.add(nh.ellipsoid(tuple(q), (r * 0.9, r * 0.9, r * 0.9), subdivisions=1), TIP)
-    if level < 3:
+    end = r * (0.95 if level < MAXL else 0.85)
+    mb.add(nh.tube(pts, [r * 1.04] + [r] * (steps - 1) + [end], sides=8), col)
+    # blunt rounded growing tip (flush with the branch, not a ball)
+    mb.add(nh.uv_ellipsoid(tuple(q), (end, end, end), 8, 3), TIP if level == MAXL else col)
+    if level < MAXL:
         side = dd.cross(Vector((0, 0, 1)))
         if side.length < 1e-3:
             side = Vector((1, 0, 0))
@@ -58,15 +63,17 @@ def branch(mb, rnd, p, d, L, r, level):
         rot = rnd.uniform(0, math.tau)
         side = side * math.cos(rot) + dd.cross(side) * math.sin(rot)
         for sg in (-1, 1):
-            branch(mb, rnd, q, (dd + side * sg * 0.7).normalized(), L * 0.8, r * 0.88, level + 1)
+            branch(mb, rnd, q, (dd + side * sg * 0.75).normalized(), L * 0.82, r * 0.9, level + 1)
 
 
 def build():
     mb = nh.MeshBuilder()
     rnd = random.Random(4)
-    for x, y, k in ((-0.20, -0.10, 1.0), (0.40, 0.30, 0.75)):
+    # a clump of stout, dichotomously branching (ramose) colonies, branches ~1/5 as thick as long
+    for x, y, k, tx, ty in ((-0.12, -0.08, 1.0, 0.1, 0.0), (0.30, 0.22, 0.8, 0.3, 0.2), (-0.34, 0.30, 0.7, -0.3, 0.25),
+                            (0.22, -0.32, 0.65, 0.2, -0.3)):
         base = Vector((x, y, 0.0))
-        branch(mb, rnd, base, Vector((0, 0, 1)), 0.32 * k, 0.045 * k, 0)
+        branch(mb, rnd, base, Vector((tx, ty, 1)).normalized(), 0.20 * k, 0.050 * k, 0)
     obj = mb.to_object(NAME, roughness=0.65)
     nh.ground_to_zero(obj)
     return obj

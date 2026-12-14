@@ -22,25 +22,26 @@ from mathutils import Vector  # noqa: E402
 
 RING = (0.84, 0.66, 0.40)
 GROOVE = (0.46, 0.32, 0.18)
-RIDGES = 18
-RM, RN = 0.4, 0.14
+TWIST = 2       # ridges wind diagonally round the tube, like a twisted cruller
+RIDGES = 9      # broad cruller-like twisted ridges (Tamura 2018 restoration, fossil mould)
+RM, RN = 0.32, 0.165  # thick ring, small central hole (~0.25 of the outer diameter)
 
 
 def build():
     mb = nh.MeshBuilder()
     bm = bmesh.new()
-    nu, nv = 96, 20
+    nu, nv = 108, 30
     grid = []
     for i in range(nu):
         u = i / nu * math.tau
         row = []
         for j in range(nv):
             v = j / nv * math.tau
-            ridge = math.cos(RIDGES * u + 2 * v)
-            r = RN * (1 + 0.16 * ridge)
+            ridge = math.cos(RIDGES * u + TWIST * v)
+            r = RN * (1 + 0.12 * ridge)
             x = (RM + r * math.cos(v)) * math.cos(u)
             y = (RM + r * math.cos(v)) * math.sin(u)
-            z = r * math.sin(v) * 0.85
+            z = max(r * math.sin(v) * 0.8, -RN * 0.35)   # flat underside, sunk into the mat
             row.append(bm.verts.new((x, y, z)))
         grid.append(row)
     for i in range(nu):
@@ -53,9 +54,9 @@ def build():
     def col(co, n):
         u = math.atan2(co.y, co.x)
         rr = math.hypot(co.x, co.y) - RM
-        v = math.atan2(co.z / 0.85, rr)
-        ridge = math.cos(RIDGES * u + 2 * v)
-        return nh.lerp(GROOVE, RING, nh.smoothstep(-0.6, 0.5, ridge))
+        v = math.atan2(co.z / 0.8, rr)
+        ridge = math.cos(RIDGES * u + TWIST * v)
+        return nh.lerp(nh.lerp(GROOVE, RING, 0.45), RING, nh.smoothstep(-0.8, 0.6, ridge))   # soft grooves (avoid sawtooth bands)
     mb.add(bm, col)
     return ec.ground(mb.to_object("Obamus", roughness=0.6))
 

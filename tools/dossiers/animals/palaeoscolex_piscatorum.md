@@ -39,3 +39,6 @@ Deposit feeder / possibly predatory on small infauna; soft mud shelf.
 
 ## 11. Data problems
 None in species.json. Script docstring said "Wales"; the type locality is Shropshire, England (fixed in the docstring).
+
+## Classification note (2026-12-13)
+- Kept in "Priapulid worm": palaeoscolecids are scalidophoran worms close to priapulids, but whether they are stem priapulids is disputed.

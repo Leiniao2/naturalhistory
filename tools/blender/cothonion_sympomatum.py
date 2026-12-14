@@ -40,12 +40,14 @@ RINGS = 8            # outer-wall rings per corallite
 LID_SEG, LID_RINGS = 20, 4
 TENTACLES = 8
 # daughters: (azimuth deg, bud height on parent 0..1, outward reach, rise, rim radius, lid open deg)
-PARENT = dict(height=0.95, rim=0.21, lid=55)
+# corallites are turbinate cones (rim diameter ~0.85x height, Peel et al. 2017 fig. 1.3);
+# daughters bud from the parent's flank and grow steeply up beside it
+PARENT = dict(height=0.85, rim=0.33, lid=75)
 DAUGHTERS = [
-    (20, 0.30, 0.34, 0.42, 0.17, 0),
-    (115, 0.22, 0.36, 0.50, 0.18, 80),
-    (205, 0.38, 0.30, 0.36, 0.15, 30),
-    (295, 0.18, 0.38, 0.30, 0.16, 12),
+    (20, 0.30, 0.30, 0.52, 0.25, 85),
+    (115, 0.22, 0.32, 0.58, 0.27, 80),
+    (205, 0.38, 0.28, 0.46, 0.22, 15),
+    (295, 0.18, 0.34, 0.42, 0.23, 55),
 ]
 
 WALL = (0.86, 0.64, 0.40)       # warm ochre-tan epitheca
@@ -186,7 +188,7 @@ def build():
     # parent: slightly curved horn
     h, rim = PARENT["height"], PARENT["rim"]
     ppts = bezier(Vector((0, 0, -0.02)), Vector((0.0, -0.02, h * 0.5)), Vector((0.04, 0.02, h)), RINGS)
-    pr = [0.05 + (rim - 0.05) * (i / (RINGS - 1)) ** 0.7 for i in range(RINGS)]
+    pr = [0.035 + (rim - 0.035) * (i / (RINGS - 1)) ** 0.95 for i in range(RINGS)]
     cups = [(ppts, pr, PARENT["lid"], 200)]
 
     def parent_at(t):
@@ -198,10 +200,10 @@ def build():
         out = Vector((math.cos(math.radians(az)), math.sin(math.radians(az)), 0))
         c, r_par = parent_at(bud)
         p0 = c + out * r_par * 0.4
-        p1 = p0 + out * reach * 0.9 + UP * rise * 0.15
+        p1 = p0 + out * reach * 0.75 + UP * rise * 0.3
         p2 = p0 + out * reach + UP * rise
         pts = bezier(p0, p1, p2, RINGS - 1)
-        radii = [0.04 + (r_rim - 0.04) * (i / (RINGS - 2)) ** 0.6 for i in range(RINGS - 1)]
+        radii = [0.03 + (r_rim - 0.03) * (i / (RINGS - 2)) ** 0.95 for i in range(RINGS - 1)]
         cups.append((pts, radii, open_deg, az))
 
     for pts, radii, open_deg, hinge_az in cups:
@@ -217,8 +219,8 @@ def build():
 
     # small attachment lump
     base = nh.MeshBuilder()
-    for x, y, s in ((0.0, 0.0, 0.16), (0.08, -0.06, 0.11), (-0.07, 0.05, 0.1)):
-        base.add(nh.ellipsoid((x, y, 0.0), (s, s * 0.9, s * 0.45), subdivisions=3), WALL_DARK)
+    for x, y, s in ((0.0, 0.0, 0.2), (0.1, -0.07, 0.14), (-0.09, 0.06, 0.13)):
+        base.add(nh.ellipsoid((x, y, 0.0), (s, s * 0.9, s * 0.35), subdivisions=3), WALL_DARK)
     lump = base.fuse(voxel=0.03, smooth=6, max_tris=400)
     mb.add(lump, lambda co, n: nh.lerp(WALL_DARK, (0.45, 0.40, 0.34), 0.5 + 0.3 * noise.noise(co * 10)))
     obj = mb.to_object("Cothonion", roughness=0.7)

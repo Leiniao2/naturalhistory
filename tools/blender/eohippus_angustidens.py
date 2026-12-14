@@ -23,10 +23,10 @@ import nh_pal_quad as q  # noqa: E402
 
 SPEC = q.Spec(
     name="EohippusAngustidens",
-    length=0.72, shoulder=0.60, hip=0.68, width=0.12, depth=0.15, belly=1.0,
+    length=0.72, shoulder=0.60, hip=0.68, width=0.12, depth=0.15, belly=1.0, arch=0.08,
     fore_r=0.042, hind_r=0.058, shin=0.55, foot="hoof", foot_r=0.03, hock=0.7, stride=0.07,
-    neck_len=0.24, neck_angle=42, neck_r=0.075,
-    head_len=0.24, head_w=0.38, head_h=0.42, snout=0.85, snout_r=(0.27, 0.17), snout_tilt=30, jaw=0.75, jaw_r=0.2,
+    neck_len=0.2, neck_angle=42, neck_r=0.075,
+    head_len=0.24, head_w=0.38, head_h=0.42, snout=0.72, snout_r=(0.33, 0.2), snout_flat=0.72, snout_tilt=34, head_tilt=-18, muzzle="carnivore", jaw=0.75, jaw_r=0.2,
     ear=0.28, ear_shape="point", ear_angle=15, eye=0.075, eye_pos=(0.3, -0.25, 0.15),
     nose_col=(0.15, 0.11, 0.09),
     tail_len=0.36, tail_r=0.03, tail_angle=-55, tail_curl=-10,

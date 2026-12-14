@@ -1,21 +1,31 @@
 """
-Procedural Mcnamaraspis kaprios for the map: a small, sleek arthrodire placoderm from the
-Late Devonian (Frasnian, about 380 million years ago) Gogo reef of Western Australia;
-about 25 cm long (the state fossil emblem of Western Australia).
+Procedural Mcnamaraspis kaprios for the map: a small plourdosteid arthrodire placoderm
+from the Late Devonian (Frasnian, about 380 million years ago) Gogo reef of Western
+Australia; about 25 cm long (Long 1995; the state fossil emblem of Western Australia).
 
-A fast little hunter on the reef: a head shield drawn out into a pointed snout, very
-large orbits, sharp bony jaw blades with pointed tips, and a deep thoracic shield joined
-to the head by the arthrodire neck joint. Behind the armour the naked body tapers into a
-long tail with low fin folds.
+Built with the reworked Dunkleosteus arthrodire builder (dunkleosteus_terrelli.py, imported
+and re-parameterised here, not edited), like coccosteus_cuspidatus.py: voxel-fused body
+loft, sculpted dermal plates with sutures, tuberculate bone, the cranio-thoracic joint gap,
+orbital notches with sclerotic rings, gnathal blades and an opened lower jaw.
+Mcnamaraspis proportions (WA Museum holotype photo, Long 1995; Wikipedia restoration;
+Plourdosteus restorations as the closest well-restored relatives):
 
-Skin loft (nh_dev_fish) with the armour as a slightly proud second shell painted with
-plate sutures and tubercles. Colours are unknown: bronze armour, dark olive-brown body.
+  * short, deep head shield with a bluntly pointed (cartilaginous) snout and a very large
+    orbit (about a third of the head-shield length), set close to the snout;
+  * head + thoracic armour about a third of the length; thoracic shield deep;
+  * a fish-like, moderately stout rear body (not eel-like as in Coccosteus) tapering to a
+    heterocercal, shark-like tail: upper lobe along the upturned axis, strong lower lobe;
+  * a swept dorsal fin behind the median dorsal plate, pectorals from the notch behind the
+    anterior lateral plate, small pelvics. All fins are aerofoils (ta.foil / ta.crescent).
+
+Colours are unknown: silvery bone, brownish back, pale belly and rust-tinted fins as in
+the Wikipedia restoration.
 
 Usage:
   blender --background --python tools/blender/mcnamaraspis_kaprios.py -- [--render out.png]
 
 Output: Assets/Resources/Models/Species/Mcnamaraspis.fbx (Swim: pivot at the body centre,
-facing -Y). About 1.6 units long.
+facing -Y).
 """
 
 import math
@@ -24,113 +34,133 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import bmesh  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_early_fish as ef  # noqa: E402
-import nh_dev_fish as df  # noqa: E402
+import titanichthys_agassizi as ta  # noqa: E402  (aerofoil fins: foil, crescent)
+import dunkleosteus_terrelli as dk  # noqa: E402  (arthrodire builder, re-parameterised below)
 
 NAME = "Mcnamaraspis"
 
-ARMOUR = (0.74, 0.52, 0.26)
-ARMOUR_DARK = (0.46, 0.30, 0.14)
-TUBERCLE = (0.92, 0.76, 0.48)
-SUTURE = (0.18, 0.10, 0.05)
-BACK = (0.16, 0.13, 0.08)
-FLANK = (0.36, 0.28, 0.16)
-BELLY = (0.84, 0.74, 0.56)
-BLOTCH = (0.08, 0.07, 0.04)
-FIN = (0.30, 0.22, 0.12)
-FIN_EDGE = (0.62, 0.46, 0.24)
-RAY = (0.14, 0.10, 0.05)
-BLADE = (0.94, 0.90, 0.78)
-MOUTH = (0.07, 0.04, 0.03)
-
-PROF = ef.Profile([
-    (-0.80, 0.006, 0.010, 0.008, -0.020),
-    (-0.75, 0.035, 0.040, 0.034, -0.016),
-    (-0.68, 0.075, 0.080, 0.068, -0.010),
-    (-0.56, 0.118, 0.125, 0.105, -0.002),
-    (-0.40, 0.140, 0.155, 0.135, 0.006),
-    (-0.24, 0.138, 0.152, 0.130, 0.008),
-    (-0.10, 0.105, 0.120, 0.100, 0.008),
-    (0.06, 0.070, 0.082, 0.068, 0.008),
-    (0.24, 0.042, 0.050, 0.042, 0.008),
-    (0.44, 0.022, 0.026, 0.022, 0.008),
-    (0.64, 0.009, 0.011, 0.009, 0.008),
-    (0.80, 0.002, 0.003, 0.002, 0.008),
-], power=lambda y: 2.5 if y < -0.2 else 2.1)
-
-Y_ARMOUR = -0.16
-Y_NECK = -0.46
+# Snout at y = -0.98, caudal peduncle at 0.62, caudal lobes reach ~1.0. Joint at ~0.17 L,
+# armour back edge at ~0.32 L, eye centre ~0.08 L behind the snout tip.
+P = dict(
+    NAME=NAME,
+    Y_TIP=-0.98, Y_PED=0.62, Y_HINGE=-0.74, Y_JOINT=-0.65, Y_ARMOUR_END=-0.36, EYE_Y=-0.835,
+    VOXEL=0.027, JAW_VOXEL=0.019,
+    HALF_W=[(-0.99, 0.03), (-0.95, 0.085), (-0.88, 0.125), (-0.76, 0.155), (-0.60, 0.170), (-0.45, 0.172),
+            (-0.32, 0.160), (-0.10, 0.132), (0.15, 0.096), (0.40, 0.062), (0.62, 0.036)],
+    HALF_H_TOP=[(-0.99, 0.045), (-0.95, 0.105), (-0.88, 0.150), (-0.76, 0.200), (-0.60, 0.232), (-0.45, 0.240),
+                (-0.32, 0.222), (-0.10, 0.180), (0.15, 0.130), (0.40, 0.082), (0.62, 0.046)],
+    HALF_H_BOT=[(-0.99, 0.045), (-0.95, 0.095), (-0.88, 0.135), (-0.76, 0.175), (-0.60, 0.205), (-0.45, 0.210),
+                (-0.32, 0.195), (-0.10, 0.158), (0.15, 0.112), (0.40, 0.068), (0.62, 0.038)],
+    CENTER_Z=[(-0.99, -0.04), (-0.88, -0.01), (-0.5, 0.0), (0.2, 0.0), (0.62, 0.035)],
+    ARMOUR=(0.62, 0.61, 0.56), ARMOUR_DARK=(0.36, 0.33, 0.29), ARMOUR_LIGHT=(0.80, 0.78, 0.72),
+    SKIN_BACK=(0.26, 0.22, 0.18), SKIN_FLANK=(0.56, 0.54, 0.50), BELLY=(0.86, 0.84, 0.78),
+    FIN_TIP=(0.42, 0.20, 0.13),
+)
+EYE_R = 0.060  # very large orbits (holotype)
 
 
-def mouth_z(y):
-    return PROF.CZ(y) - PROF.HB(y) * 0.30
+def _plates():
+    """Dunkleosteus plate seeds squeezed onto the shorter Mcnamaraspis shields."""
+    head = [(-0.98 + (y + 0.98) * (0.33 / 0.48), p) for y, p in dk.HEAD_PLATES]
+    thorax = [(-0.63 + (y + 0.50) * (0.27 / 0.34), p) for y, p in dk.THORAX_PLATES]
+    return head, thorax
 
 
-def armour_end(v):
-    return Y_ARMOUR - 0.10 * (1.0 - max(v, -0.2))
+def armour_end_y(phi):
+    """Back edge of the thoracic shield: median dorsal plate pointed behind; notched over
+    the pectoral fin low on the flank."""
+    notch = 0.05 * math.exp(-((phi - 1.38) / 0.18) ** 2)
+    return P["Y_ARMOUR_END"] + 0.06 * max(0.0, math.cos(phi)) ** 4 - 0.03 * abs(math.cos(phi)) - notch
 
 
-def armour_color(co, n):
-    u, v = PROF.rel(co)
-    c = nh.lerp(ARMOUR, ARMOUR_DARK, 0.4 * nh.smoothstep(-0.2, -0.9, v) + 0.3 * nh.smoothstep(0.3, 1.0, v))
-    c = nh.lerp(c, TUBERCLE, 0.55 * nh.smoothstep(0.15, 0.45, ef.mottle(co, 70.0, 1.0)))
-    phi = ef.phi_of(PROF, co)
-    seeds = [(-0.72, 0.2), (-0.60, 0.0), (-0.58, 0.6), (-0.66, 1.2), (-0.52, 1.6),
-             (-0.32, 0.0), (-0.30, 0.9), (-0.34, 1.6), (-0.28, 2.4)]
-    c = nh.lerp(c, SUTURE, 0.7 * ef.plates(seeds, co.y, phi, sy=1.0, sphi=0.06, width=0.010))
-    c = nh.lerp(c, SUTURE, 0.9 * (1.0 - nh.smoothstep(0.004, 0.012, abs(co.y - (Y_NECK + 0.03 * abs(u))))))
-    if co.y < -0.58 and abs(u) > 0.3:
-        c = nh.lerp(c, MOUTH, 1.0 - nh.smoothstep(0.004, 0.010, abs(co.z - mouth_z(co.y))))
-    return c
+def orbit_field(p):
+    """Bigger orbital notch than the Dunkleosteus default."""
+    ey, ez = dk.EYE_Y, dk.eye_z()
+    d = math.hypot((p.y - ey) / (EYE_R * 1.45), (p.z - ez) / (EYE_R * 1.35))
+    if abs(p.x) < dk.w(p.y) * 0.5:
+        return 0.0
+    return 1.0 - nh.smoothstep(0.75, 1.05, d)
 
 
-def skin_color(co, u, v):
-    return ef.countershade(v, BACK, FLANK, BELLY, co, BLOTCH, 0.4)
+def add_eyes(mb, surf):
+    """dk.add_eyes with a larger eye (EYE_R) and sclerotic ring."""
+    ez = dk.eye_z()
+    for s in (-1, 1):
+        loc, _n, _i, _d = surf.ray_cast(Vector((s * 1.0, dk.EYE_Y, ez)), Vector((-s, 0.0, 0.0)))
+        if loc is None:
+            continue
+        look = Vector((s * 0.88, -0.30, 0.22)).normalized()
+        centre = loc - look * 0.016
+        r = EYE_R
+        mb.add(nh.ellipsoid(centre, (r, r, r), subdivisions=3),
+               lambda co, n, c=centre, lk=look: (
+                   dk.EYE if (co - c).normalized().dot(lk) > 0.88 else
+                   dk.IRIS if (co - c).normalized().dot(lk) > 0.70 else (0.12, 0.10, 0.08)))
+        side = look.cross(Vector((0, 0, 1))).normalized()
+        upv = side.cross(look).normalized()
+        count = 12
+        for k in range(count):
+            a0, a1 = k / count * math.tau, (k + 0.85) / count * math.tau
+            pts = [centre + look * (r * 0.55) + (side * math.cos(a0 + (a1 - a0) * j / 3)
+                                                  + upv * math.sin(a0 + (a1 - a0) * j / 3)) * r * 0.98
+                   for j in range(4)]
+            mb.add(nh.tube(pts, [0.012, 0.013, 0.013, 0.012], sides=6, scale_xy=(1.0, 0.55)),
+                   dk.RING if k % 2 == 0 else dk.RING_DARK)
 
 
-def armour_shell(mb):
-    bm = ef.loft(PROF, PROF.y0, Y_ARMOUR + 0.02, 26, 30, grow=0.006, cap0=True, cap1=False)
-    kill = [f for f in bm.faces
-            if f.calc_center_median().y > armour_end(PROF.rel(f.calc_center_median())[1])]
-    bmesh.ops.delete(bm, geom=kill, context="FACES")
-    mb.add(bm, armour_color)
+def add_fins(mb):
+    up = Vector((0, 0, 1))
+    zc, ht, hb, w = dk.zc, dk.ht, dk.hb, dk.w
+    paint = dk.fin_paint(False)
+    # swept dorsal fin behind the median dorsal plate
+    y0, y1 = -0.16, 0.10
+    r = Vector((0, y0, zc(y0) + ht(y0) - 0.025))
+    e1 = Vector((0, y1 - y0, (zc(y1) + ht(y1)) - (zc(y0) + ht(y0))))
+    lead, trail = ta.crescent(0.20, 0.04, 0.07, y1 - y0, 0.30)
+    ta.foil(mb, r, e1, up, lead, trail, lambda q: 0.042 * (1 - q) ** 1.1 + 0.006, paint, ns=10, nc=9)
+    # heterocercal caudal: upper lobe along the upturned axis, strong lower lobe
+    yr = 0.42
+    r = Vector((0, yr, zc(yr) + ht(yr) - 0.02))
+    lead, trail = ta.crescent(0.40, 0.06, 0.06, 0.30, 0.40)
+    ta.foil(mb, r, Vector((0, 1, 0.10)), Vector((0, 1.30, 1)), lead, trail,
+            lambda q: 0.050 * (1 - q) ** 1.3 + 0.006, paint, ns=12, nc=9)
+    yr = 0.44
+    r = Vector((0, yr, zc(yr) - hb(yr) + 0.015))
+    lead, trail = ta.crescent(0.27, 0.05, 0.05, 0.26, 0.30)
+    ta.foil(mb, r, Vector((0, 1, -0.10)), Vector((0, 0.85, -1)), lead, trail,
+            lambda q: 0.042 * (1 - q) ** 1.3 + 0.006, paint, ns=10, nc=9)
+    for s in (1, -1):
+        # pectoral: from the notch behind the anterior lateral plate, low on the flank
+        y = -0.40
+        r = Vector((s * w(y) * 0.86, y, zc(y) - hb(y) * 0.40))
+        lead, trail = ta.crescent(0.28, 0.07, 0.04, 0.20, 0.22)
+        ta.foil(mb, r, Vector((s * 0.12, 1, 0.08)), Vector((s * 0.80, 0.45, -0.50)), lead, trail,
+                lambda q: 0.040 * (1 - q) ** 1.2 + 0.006, dk.fin_paint(True), ns=12, nc=9)
+        # pelvic
+        y = 0.16
+        r = Vector((s * w(y) * 0.45, y, zc(y) - hb(y) * 0.85))
+        lead, trail = ta.crescent(0.13, 0.02, 0.03, 0.10, 0.13)
+        ta.foil(mb, r, Vector((s * 0.1, 1, 0.0)), Vector((s * 0.7, 0.5, -0.7)), lead, trail,
+                lambda q: 0.024 * (1 - q) + 0.005, dk.fin_paint(True), ns=7, nc=6)
+
+
+def setup():
+    for k, v in P.items():
+        setattr(dk, k, v)
+    dk.HEAD_PLATES, dk.THORAX_PLATES = _plates()
+    dk.armour_end_y = armour_end_y
+    dk.orbit_field = orbit_field
+    dk.add_eyes = add_eyes
+    dk.add_fins = add_fins
 
 
 def build():
-    mb = nh.MeshBuilder()
-    df.skin(mb, PROF, PROF.y0, PROF.y1, skin_color, ny=50, na=26)
-    armour_shell(mb)
-    rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
-    df.web(mb, PROF, -0.08, 0.10, lambda u: (0.08 * u + 0.04, 0.13 * df.bump(u, 0.6, 0.15) + 0.006), rays(5),
-           side=1, n=ef.ray_cols(5), rows=2)
-    df.web(mb, PROF, 0.28, 0.80, lambda u: (0.04 * u, 0.05 * df.bump(u, 0.6, 0.05) + 0.004), rays(10),
-           side=1, n=ef.ray_cols(10), rows=2)
-    df.web(mb, PROF, 0.16, 0.80, lambda u: (0.04 * u, -(0.07 * df.bump(u, 0.6, 0.05) + 0.004)), rays(11),
-           side=-1, n=ef.ray_cols(11), rows=2)
-    for s in (1, -1):
-        ef.paired_fin(mb, PROF, s, -0.22, -0.12, -0.6, lambda u: 0.12 * (1 - u) ** 0.6 + 0.01,
-                      0.8, 0.4, 0.8, rays(4), cols=ef.ray_cols(4), rows=2)
-        ef.paired_fin(mb, PROF, s, 0.06, 0.14, -1.1, lambda u: 0.06 * (1 - u) ** 0.6 + 0.01,
-                      0.6, 0.6, 0.8, rays(3), cols=ef.ray_cols(3), rows=2)
-        pts = []
-        for k in range(7):
-            y = -0.76 + 0.18 * k / 6
-            z = mouth_z(y)
-            best = min((abs(PROF.point(y, a).z - z), a) for a in [-math.pi / 2 + q / 80 * math.pi for q in range(81)])[1]
-            p = PROF.point(y, best, 0.008)
-            p.x *= s
-            pts.append(p)
-        mb.add(nh.tube(pts, [0.003, 0.009, 0.011, 0.010, 0.009, 0.007, 0.003], sides=5, scale_xy=(0.6, 1.0)), BLADE)
-        # pointed tooth-like cusp at the front of each jaw blade
-        p0 = pts[1]
-        mb.add(nh.tube([tuple(p0), (p0.x, p0.y, p0.z - 0.03)], [0.007, 0.0], sides=5), BLADE)
-    # very large orbits
-    ef.surface_eye(mb, PROF, -0.62, 0.50, 0.040, (0.85, -0.3, 0.4), iris=(0.85, 0.62, 0.20), ring=ARMOUR_DARK)
-    return df.finish(mb, NAME)
+    setup()
+    return dk.build()
 
 
 if __name__ == "__main__":
-    nh.run(build, NAME, **df.PREVIEW)
+    nh.run(build, NAME, background=(0.05, 0.18, 0.24))

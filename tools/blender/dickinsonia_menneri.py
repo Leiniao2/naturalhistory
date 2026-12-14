@@ -26,12 +26,14 @@ import nh_dickinsonid as dk  # noqa: E402
 SPEC = dk.Spec(
     name="DickinsoniaMenneri",
     half_length=0.74,
-    half_width=0.64,          # length / width about 1.15
+    half_width=0.59,          # length / width about 1.25 (slightly more elongate than juvenile D. costata)
     front_round=2.1,
     back_round=2.4,
     front_taper=0.08,
     widest=0.10,
-    isomers=14,
+    isomers=12,
+    head=1,
+    head_scale=3.0,          # well-marked head (Ivantsov 2007)
     rows_per=4,
     cols=9,
     grow=1.8,

@@ -30,9 +30,9 @@ from mathutils import Matrix, Vector, noise  # noqa: E402
 SEED = 31
 
 BODY_RADIUS = 0.40
-FILOPOD_COUNT = 100
-FILOPOD_REACH = (0.90, 1.0)    # tip distance from the centre
-FILOPOD_RADIUS = 0.0085        # at the base, tapering to a point
+FILOPOD_COUNT = 160
+FILOPOD_REACH = (0.74, 0.86)  # ~2x the body radius (Commons photo, 20 um scale)    # tip distance from the centre
+FILOPOD_RADIUS = 0.0065        # at the base, tapering to a point
 
 BODY = (0.80, 0.27, 0.08)      # brick red
 BODY_WARM = (0.96, 0.46, 0.12) # orange granules
@@ -60,8 +60,8 @@ def make_body():
         col = nh.lerp(col, BODY_DARK, nh.smoothstep(0.1, 0.6, -noise.noise(co * 9.0 + Vector((4, 1, 7)))) * 0.5)
         # a thin clear zone round the edge seen from above (the map's view)
         u = co.normalized()
-        rim = nh.smoothstep(0.58, 0.85, 1.0 - abs(u.z))
-        return nh.lerp(col, CLEAR, rim * 0.85)
+        rim = nh.smoothstep(0.80, 0.97, 1.0 - abs(u.z))
+        return nh.lerp(col, CLEAR, rim * 0.55)
 
     return bm, color
 

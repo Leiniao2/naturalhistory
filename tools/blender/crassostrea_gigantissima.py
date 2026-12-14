@@ -43,7 +43,7 @@ def make_outline(seed):
     base = [(0.0, 0.66), (-0.12, 0.54), (-0.18, 0.20), (-0.21, -0.18), (-0.20, -0.50), (-0.10, -0.66),
             (0.04, -0.68), (0.17, -0.56), (0.21, -0.22), (0.18, 0.18), (0.12, 0.52)]
     bend = rnd.uniform(-0.08, 0.08)
-    return sh.outline_from_pts([(x * rnd.uniform(0.85, 1.15) + bend * (0.6 - y) ** 2, y * rnd.uniform(0.95, 1.04))
+    return sh.outline_from_pts([(0.78 * x * rnd.uniform(0.85, 1.15) + bend * (0.6 - y) ** 2, y * rnd.uniform(0.95, 1.04))
                                 for x, y in base])
 
 
@@ -89,7 +89,7 @@ def make_col(outline):
         c = nh.lerp(WHITE, BUFF, 0.5 + 0.6 * noise.noise(p * 4))
         streak = 0.5 + 0.5 * math.cos(math.atan2(u, -(v - UMBO[1])) * 24 + noise.noise(p * 5) * 2)
         c = nh.lerp(c, STREAK, 0.45 * nh.smoothstep(0.7, 0.95, streak) * nh.smoothstep(0.3, 0.6, t))
-        c = nh.lerp(c, EDGE, 0.65 * nh.smoothstep(0.55, 0.95, layer(t, u, v)) * nh.smoothstep(0.1, 0.3, t))
+        c = nh.lerp(c, EDGE, 0.4 * nh.smoothstep(0.55, 0.95, layer(t, u, v)) * nh.smoothstep(0.1, 0.3, t))
         return nh.lerp(c, ALGAE, 0.55 * nh.smoothstep(0.4, 0.1, t) * (0.5 + 0.5 * noise.noise(p * 8)))
     return col
 

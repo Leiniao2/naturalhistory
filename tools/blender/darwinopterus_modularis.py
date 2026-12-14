@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_jur_kit as kit  # noqa: E402
 import nh_jur_flyer as fl  # noqa: E402
+import nh_cre_core as cc  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 CREST = (0.72, 0.30, 0.14)
@@ -46,6 +47,47 @@ def extras(spine):
     return [], crisp
 
 
+# membrane wing (span 0.9 m; wrist the most forward point at ~1/3 span, the wing finger swept
+# back to a pointed tip, the trailing edge curving in from the ankle and narrowing outboard).
+# Right side (x > 0); z gets the dihedral.
+LEAD = [(0.02, -0.07, 0.0), (0.10, -0.085, 0.0), (0.18, -0.095, 0.0), (0.30, -0.125, 0.0), (0.44, -0.10, 0.0),
+        (0.58, -0.07, 0.0), (0.72, -0.03, 0.0), (0.86, 0.02, 0.0)]
+TRAIL = [(0.03, 0.07, -0.01), (0.12, 0.135, -0.015), (0.18, 0.112, -0.01), (0.28, 0.084, 0.0), (0.42, 0.058, 0.0),
+         (0.58, 0.040, 0.0), (0.74, 0.030, 0.0), (0.862, 0.024, 0.0)]
+
+
+def build(sp):
+    """nh_jur_flyer.build with real membranes (nh_cre_core.membrane, aerofoil thickness) in place
+    of the flat wing panel (as dimorphodon_macronyx.py)."""
+    spine = kit.Spine(sp.rows, steps=4)
+    fused = [(spine.mesh(sides=20), (0.5,) * 3)]
+    for sx in (1, -1):
+        pts = [(sx * x, y, z + abs(x) * sp.dihedral) for x, y, z in sp.arm]
+        fused.append((kit.limb(pts, sp.arm_r, sides=8), (0.5,) * 3))
+        pts = [(sx * x, y, z + abs(x) * sp.dihedral) for x, y, z in sp.legs]
+        fused.append((kit.limb(pts, sp.leg_r, sides=8), (0.5,) * 3))
+    ef, crisp = sp.extras(spine)
+    body = kit.fuse_parts(fused + ef, sp.voxel, sp.max_tris, smooth=4)
+    mb = nh.MeshBuilder()
+    mb.add(body, sp.paint)
+    for sx in (1, -1):
+        ld = cc.polyline([(sx * x, y, z + abs(x) * sp.dihedral) for x, y, z in LEAD], 24)
+        tr = cc.polyline([(sx * x, y, z + abs(x) * sp.dihedral) for x, y, z in TRAIL], 24)
+        mb.add(cc.membrane(ld, tr, nv=8, thickness=0.007, billow=0.006), wing_color, smooth=False)
+        # three small toes at the ankle, three hand claws at the wrist
+        a = Vector((sx * 0.12, 0.13, -0.015 + 0.12 * sp.dihedral))
+        for k in (-1, 0, 1):
+            crisp.append((kit.cone(a, a + Vector((sx * 0.006 * k, 0.02, -0.005)), 0.0025, sides=4), MEM_EDGE))
+        w = Vector((sx * 0.30, -0.125, 0.30 * sp.dihedral))
+        for k in range(3):
+            b = w + Vector((sx * 0.007 * (k - 1), -0.003, 0.0))
+            crisp.append((kit.cone(b, b + Vector((sx * 0.003 * (k - 1), -0.018, -0.006)), 0.0028, sides=5), MEM_EDGE))
+    kit.eyes(mb, sp.eye, sp.eye_r, iris=sp.eye_color)
+    for bm, col in crisp:
+        mb.add(bm, col, smooth=False)
+    return kit.finish(mb, sp.name, pivot="center")
+
+
 SPEC = fl.Spec(
     name="Darwinopterus",
     rows=[(0, 0.65, 0.0, 0, 0), (0, 0.5, 0.0, 0.005, 0.005), (0, 0.3, 0.0, 0.007, 0.007), (0, 0.13, 0.0, 0.018, 0.018),
@@ -64,4 +106,4 @@ SPEC = fl.Spec(
 )
 
 if __name__ == "__main__":
-    nh.run(lambda: fl.build(SPEC), "Darwinopterus", **fl.PREVIEW)
+    nh.run(lambda: build(SPEC), "Darwinopterus", **fl.PREVIEW)

@@ -31,10 +31,56 @@ SPOT = (0.10, 0.09, 0.06)
 FIN = (0.36, 0.30, 0.18)
 TOOTH = (0.92, 0.89, 0.80)
 
-OUT = jf.Outline([(-0.98, 0.0, -0.012, 0.008), (-0.95, 0.014, -0.016, 0.016), (-0.8, 0.02, -0.022, 0.022),
-                  (-0.66, 0.035, -0.035, 0.035), (-0.56, 0.07, -0.06, 0.055), (-0.45, 0.085, -0.08, 0.07),
-                  (-0.2, 0.09, -0.09, 0.075), (0.1, 0.085, -0.085, 0.07), (0.35, 0.065, -0.06, 0.05),
-                  (0.52, 0.04, -0.035, 0.03), (0.6, 0.035, -0.03, 0.022), (0.64, 0.035, -0.03, 0.018)])
+# Atractosteus: a short, broad snout (about half the head, as in the alligator gar; Grande 2010),
+# not the needle snout of Lepisosteus; body deepest behind the middle
+OUT = jf.Outline([(-0.88, 0.0, -0.012, 0.01), (-0.86, 0.016, -0.018, 0.022), (-0.78, 0.024, -0.026, 0.032),
+                  (-0.68, 0.036, -0.036, 0.042), (-0.58, 0.062, -0.058, 0.056), (-0.47, 0.082, -0.078, 0.07),
+                  (-0.2, 0.09, -0.09, 0.075), (0.1, 0.088, -0.088, 0.072), (0.35, 0.068, -0.064, 0.052),
+                  (0.52, 0.042, -0.038, 0.032), (0.6, 0.036, -0.03, 0.023), (0.64, 0.035, -0.03, 0.018)])
+
+
+def _ease(a, b, t):
+    return a + (b - a) * t
+
+
+def lobe(y0, y1, z0, z1, height, rake, sign=1, n=11, back=0.35):
+    """Rounded median fin: base along the body from (y0, z0) to (y1, z1); the edge is a smooth
+    rounded lobe, tallest near the front, swept back by rake, rounded at the rear (no corners)."""
+    base, edge = [], []
+    for i in range(n):
+        t = i / (n - 1)
+        by, bz = _ease(y0, y1, t), _ease(z0, z1, t)
+        h = height * (math.sin(math.pi * (0.06 + 0.94 * t)) ** 0.55) * (1 - back * t)
+        h = max(h, 0.004)
+        base.append((by, bz))
+        edge.append((by + rake * h / height + 0.03 * t, bz + sign * h))
+    return base, edge
+
+
+def paddle(root0, root1, direction, length, n=9):
+    """Paired fin: a rounded paddle (leaf outline) from a root line on the flank, swept back."""
+    d = Vector(direction).normalized()
+    r0, r1 = Vector(root0), Vector(root1)
+    base, edge = [], []
+    for i in range(n):
+        t = i / (n - 1)
+        b = r0.lerp(r1, t)
+        k = max(0.08, math.sin(math.pi * (0.12 + 0.88 * t)) ** 0.6) * (1 - 0.25 * t)
+        base.append(tuple(b))
+        edge.append(tuple(b + d * length * k + Vector((0, 0.02 * t, 0))))
+    return base, edge
+
+
+def fan_tail(yb, ztop, zbot, length, n=13):
+    """Rounded, slightly asymmetric (abbreviated heterocercal) gar tail: a fan from the tail stem."""
+    base, edge = [], []
+    for i in range(n):
+        t = i / (n - 1)
+        a = math.radians(_ease(75, -75, t))
+        base.append((yb + 0.012 * abs(math.sin(a)), _ease(ztop, zbot, t)))
+        r = length * (1.0 - 0.12 * max(0.0, -math.sin(a)))
+        edge.append((yb + r * math.cos(a) * 0.95 + 0.02, (ztop + zbot) * 0.5 + 0.01 + r * math.sin(a) * 0.75))
+    return base, edge
 
 
 def skin(co):
@@ -66,21 +112,22 @@ def fin_col(u, v, co):
 def build():
     mb = nh.MeshBuilder()
     OUT.body(mb, skin, stations=140, ring=36)
-    # dorsal and anal fins far back, opposite each other
-    jf.midfin(mb, [(0.34, OUT.top(0.34) - 0.008), (0.48, OUT.top(0.48) - 0.008)],
-              [(0.42, OUT.top(0.34) + 0.09), (0.54, OUT.top(0.48) + 0.03)], fin_col)
-    jf.midfin(mb, [(0.3, OUT.bot(0.3) + 0.008), (0.46, OUT.bot(0.46) + 0.008)],
-              [(0.4, OUT.bot(0.3) - 0.1), (0.52, OUT.bot(0.46) - 0.03)], fin_col)
-    # rounded, slightly asymmetric tail
-    base = [(0.57, 0.045), (0.59, 0.03), (0.61, 0.01), (0.62, -0.01), (0.62, -0.03)]
-    edge = [(0.66, 0.12), (0.76, 0.115), (0.83, 0.04), (0.81, -0.05), (0.7, -0.1)]
-    jf.midfin(mb, base, edge, fin_col, th0=0.018)
-    jf.pairfin(mb, [(0.06, -0.47, -0.06), (0.06, -0.42, -0.065)], [(0.15, -0.36, -0.13), (0.12, -0.32, -0.12)], fin_col)
-    jf.pairfin(mb, [(0.05, 0.0, -0.08), (0.05, 0.07, -0.075)], [(0.11, 0.1, -0.14), (0.09, 0.14, -0.12)], fin_col)
+    # dorsal and anal fins far back, opposite each other: rounded lobes, no corners
+    b, e = lobe(0.34, 0.5, OUT.top(0.34) - 0.008, OUT.top(0.5) - 0.008, 0.085, 0.07)
+    jf.midfin(mb, b, e, fin_col)
+    b, e = lobe(0.3, 0.48, OUT.bot(0.3) + 0.008, OUT.bot(0.48) + 0.008, 0.095, 0.07, sign=-1)
+    jf.midfin(mb, b, e, fin_col)
+    # rounded fan tail
+    b, e = fan_tail(0.585, 0.04, -0.03, 0.2)
+    jf.midfin(mb, b, e, fin_col, th0=0.018)
+    b, e = paddle((0.055, -0.48, -0.058), (0.055, -0.42, -0.064), (0.55, 0.75, -0.45), 0.13)
+    jf.pairfin(mb, b, e, fin_col)
+    b, e = paddle((0.045, -0.01, -0.08), (0.045, 0.07, -0.076), (0.45, 0.75, -0.5), 0.11)
+    jf.pairfin(mb, b, e, fin_col)
     # needle teeth along both jaws of the long snout
     rows = []
-    for k in range(10):
-        y = -0.93 + k * 0.035
+    for k in range(9):
+        y = -0.85 + k * 0.03
         w = OUT.width(y) * 0.95
         for sx in (1, -1):
             rows.append([(sx * w, y, -0.002), (sx * w * 1.05, y - 0.004, -0.016)])
@@ -89,7 +136,7 @@ def build():
         mb.add(kit.cone(Vector(a), Vector(b), 0.0035, sides=4), TOOTH)
     # mouth line
     for sx in (1, -1):
-        pts = [(sx * (OUT.width(y) + 0.001), y, -0.004) for y in (-0.96, -0.85, -0.72, -0.6, -0.56)]
+        pts = [(sx * (OUT.width(y) + 0.001), y, -0.004) for y in (-0.87, -0.78, -0.68, -0.6, -0.56)]
         mb.add(nh.tube(pts, [0.003] * len(pts), sides=4), RIM)
     fish.eyes(mb, -0.6, 0.015, fish.surface_x(OUT.top, OUT.bot, OUT.width, -0.6, 0.015), 0.016, (0.85, 0.7, 0.35))
     return kit.finish(mb, "AtractosteusSimplex", pivot="center", roughness=0.35)

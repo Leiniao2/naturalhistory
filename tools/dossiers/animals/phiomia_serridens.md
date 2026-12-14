@@ -1,0 +1,53 @@
+# Phiomia serridens
+
+## 1. Identity
+- Phiomia serridens Andrews & Beadnell 1902; early Proboscidea (Palaeomastodontidae). A
+  tapir-to-small-elephant-sized early proboscidean with a short trunk and two pairs of tusks.
+  Look-alike: a long-legged tapir with small tusks.
+
+## 2. Age
+- Late Eocene - early Oligocene, ~37-30 Ma; Jebel Qatrani Fm, Fayum, Egypt (Wikipedia).
+  Game Paleogene: OK.
+
+## 3. Size
+- Wikipedia: P. serridens shoulder ~170 cm, ~1,200 kg (Larramendi 2016); older figures
+  ~1.2-1.4 m shoulder, ~2.5-3 m long. Game sizeCm 250 and the description's "1.3 m at the
+  shoulder": sources disagree, left for the user.
+
+## 4. Sexes and life stages
+- Unknown. Model: adult.
+
+## 5. Body plan and proportions (Commons 1/8 museum model; Knight-style 1932 drawing; AMNH skull)
+- Long pillar legs, deep body, short neck, long low head; height/length ~0.45-0.5.
+- Upper tusks thin, blade-like, curving down; lower incisors straight, flat, spoon-like.
+- Retracted nares with strong muscle scars -> a short trunk (Wikipedia).
+- Small rounded ears; thin tail with tuft.
+- No top view found; width from the museum model 3/4 view.
+
+## 6. Surface
+- Hairless wrinkled skin (inferred); geometry folds at knees/neck, cracks in the normal map.
+
+## 7. Colour
+- Unknown; grey-brown kept.
+
+## 8. Posture and movement
+- Walker in swamp forests; mapHip 0.38, mapLegs 2: OK.
+
+## 9. Physiology and ecology
+- Browsed/cut and scooped water plants with the lower tusks.
+
+## 10. References
+- https://commons.wikimedia.org/wiki/File:Em_-_Phiomia_serridens_-_2.jpg (1/8 life model, 3/4 side; best)
+- https://commons.wikimedia.org/wiki/File:Phiomia_osborni.jpg (1932 restoration drawing, herd)
+- https://commons.wikimedia.org/wiki/File:Phiomia_AMNH.jpg (skull + head model)
+- https://commons.wikimedia.org/wiki/File:Phiomia_skull.jpg ; Phiomia_mandible.jpg
+- https://en.wikipedia.org/wiki/Phiomia
+- No top view found.
+
+## 11. Data problems
+- Shoulder height/size disputed (1.3 m in the description vs 1.7 m on Wikipedia): not changed.
+
+## Model log
+- 2026-12-13: r0 already meets the pass bar (proportions, short trunk, both tusk pairs, pillar
+  legs match the museum model). Re-exported with --quality only. Verdict good after one round;
+  unverified in-game.

@@ -30,12 +30,14 @@ SHELL = (0.86, 0.82, 0.70)
 BAND = (0.62, 0.60, 0.54)
 DARK = (0.32, 0.28, 0.22)
 FOOT = (0.88, 0.62, 0.54)
-UMBO = Vector((0, -0.12, 0.30))
+UMBO = Vector((0, -0.06, 0.42))
 
 
 def outline(a):
-    r = 1.0 / math.sqrt((math.cos(a) / 0.52) ** 2 + (math.sin(a) / 0.36) ** 2)
-    return r
+    r = 1.0 / math.sqrt((math.cos(a) / 0.50) ** 2 + (math.sin(a) / 0.40) ** 2)
+    # low, slightly forward-turned beak rising just above the hinge line
+    da = (a - 1.72 + math.pi) % math.tau - math.pi
+    return r + 0.035 * math.exp(-(da / 0.28) ** 2)
 
 
 def build():
@@ -51,7 +53,7 @@ def build():
             c = DARK
         return c
     for side in (1, -1):
-        bm = kit.valve(outline, 0.15, side=side, peak=(-0.2, 0.75), power=0.6)
+        bm = kit.valve(outline, 0.19, side=side, n_r=22, n_a=72, peak=(-0.08, 0.38), power=0.55)
         nh.transform(bm, Matrix.Translation((side * 0.004, 0, 0)))
         nh.transform(bm, m)
         mb.add(bm, col)

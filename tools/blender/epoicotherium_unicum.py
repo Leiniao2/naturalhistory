@@ -28,15 +28,24 @@ CLAW_TIP = (0.48, 0.42, 0.34)   # darker toward the point
 
 SPEC = q.Spec(
     name="EpoicotheriumUnicum",
-    length=0.72, shoulder=0.42, hip=0.42, width=0.19, depth=0.18, belly=1.05,
-    fore_r=0.07, hind_r=0.06, shin=0.75, foot="hand", foot_r=0.06, toes=3, hock=0.0, stride=0.05,
-    neck_len=0.1, neck_angle=0, neck_r=0.15,
+    length=0.58, shoulder=0.33, hip=0.35, width=0.19, depth=0.17, belly=1.08, arch=0.02,
+    fore_r=0.052, hind_r=0.055, shin=0.75, foot="hand", foot_r=0.06, toes=3, hock=0.0, stride=0.05,
+    neck_len=0.07, neck_angle=5, neck_r=0.11,
     head_len=0.3, head_w=0.48, head_h=0.38, snout=0.9, snout_r=(0.3, 0.1), snout_tilt=12,
     jaw=0.6, jaw_r=0.12, ear=0.0, eye=0.03, eye_pos=(0.34, -0.25, 0.12), nose_col=(0.55, 0.38, 0.33),
-    tail_len=0.18, tail_r=0.04, tail_angle=-25,
+    tail_len=0.12, tail_r=0.04, tail_angle=-20,
     coat=(0.60, 0.53, 0.42), back=(0.48, 0.42, 0.33), pale=(0.74, 0.68, 0.56), pale_amt=0.6,
     voxel=0.01, max_tris=9000, ground=(0.62, 0.55, 0.40),
 )
+
+
+def body(b, L):
+    """One smooth egg from the shoulders to the rump: hides the forelimb shoulder masses that
+    poked up as a squared hump, giving the golden-mole-like continuous back."""
+    s = L.s
+    mid = (L.sh + L.hp) * 0.5
+    b.add(nh.ellipsoid((0, mid.y - 0.03, mid.z + s.depth * 0.25), (s.width * 1.02, s.length * 0.72, s.depth * 0.95),
+                       subdivisions=4), s.coat)
 
 
 def claws(mb, L, surf):
@@ -58,4 +67,4 @@ def claws(mb, L, surf):
 
 
 if __name__ == "__main__":
-    q.main(SPEC, more=claws)
+    q.main(SPEC, extra=body, more=claws)

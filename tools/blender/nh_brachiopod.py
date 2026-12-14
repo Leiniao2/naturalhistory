@@ -339,6 +339,8 @@ class SpiriferSpec:
     n_r: int = 12
     beak: float = 0.05           # ventral beak overhang behind the hinge
     interarea: float = 0.05      # ventral interarea height
+    outline_exp: float = 2.0     # opt-in: superellipse exponent of the outline (2 = old half-ellipse; ~3.2 = subquadrate, Platystrophia)
+    fold_ribs: bool = False      # opt-in: coarse angular costae over the whole valve, fold and sulcus included
     shell: tuple = (0.70, 0.62, 0.50)
     shell_dark: tuple = (0.50, 0.44, 0.35)
     inside: tuple = (0.33, 0.28, 0.22)
@@ -355,7 +357,11 @@ class Spirifer:
         """Beak-to-margin distance along fan angle th (0 = anterior, +-pi/2 = along the hinge)."""
         s = self.s
         dx, dy = math.sin(abs(th)), math.cos(th)
-        re = 1.0 / math.sqrt((dx / self.a) ** 2 + (dy / s.length) ** 2)
+        if s.outline_exp != 2.0:
+            q = s.outline_exp
+            re = 1.0 / (abs(dx / self.a) ** q + abs(dy / s.length) ** q) ** (1 / q)
+        else:
+            re = 1.0 / math.sqrt((dx / self.a) ** 2 + (dy / s.length) ** 2)
         k = nh.smoothstep(s.ear_from, self.T, abs(th)) ** s.ear_exp
         return re + (s.width * 0.5 - re) * k
 
@@ -364,6 +370,12 @@ class Spirifer:
 
     def rib(self, th):
         s = self.s
+        if s.fold_ribs:   # costae over the whole valve, fold flanks marked by a deeper groove
+            per = self.T / (s.ribs + 2.5)
+            c = math.cos(abs(th) / per * math.tau)
+            c = math.copysign(abs(c) ** 0.7, c)
+            edge = math.exp(-((abs(th) - s.fold_w * 1.1) / 0.06) ** 2)
+            return c - 0.8 * edge
         # ribs on the flanks; the fold/sulcus is smooth, bounded by a stronger rib each side
         off = abs(th) - s.fold_w * 1.15
         if off < 0:

@@ -34,11 +34,13 @@ LINE = (0.46, 0.32, 0.18)
 BAND = (0.40, 0.24, 0.12)
 DORSUM = (0.66, 0.52, 0.36)
 
-W = 2.7
-F = 0.21          # tube radius as a fraction of the outer radius: whorls stay apart
+W = 2.0
+F = 0.22          # tube radius as a fraction of the outer radius: whorls stay apart
 K = math.log(W) / math.tau
-WHORLS = 2.0
+WHORLS = 3.0
 A_END = -math.pi / 2
+RIBS = 56.0        # ribs per whorl: sharp, closely spaced ribs (Hunsrueck specimens)
+RIB_STEP = math.tau / RIBS / 4   # 4 rings per rib on the visible whorls (phase-locked: every rib alike)
 PHI = [0.0, 0.2, 0.45, 0.8, 1.2, 1.7, 2.3, 2.8]
 PHI = PHI + [math.pi] + [-p for p in reversed(PHI[1:])]
 
@@ -73,20 +75,22 @@ def shell():
         for phi in PHI:
             u, v = section(phi)
             ap = abs(phi)
-            k = (1.0 + 0.05 * nh.smoothstep(0.985, 1.0, w)) * (1.0 + 0.04 * max(0.0, math.cos(a * 15.0)))  # low ribs
+            rib = nh.smoothstep(-0.2, 1.0, math.cos(a * RIBS)) * nh.smoothstep(0.15, 0.45, w)
+            k = (1.0 + 0.05 * nh.smoothstep(0.985, 1.0, w)) * (1.0 + 0.13 * rib * (0.75 + 0.25 * math.cos(phi)))  # strong ribs
             ring.append(e * (rc + u * hh * k) + Vector((v * hw * k, 0, 0)))
             col = nh.lerp(CREAM, TAN, nh.smoothstep(0.3, 1.4, ap))
             # fine growth lines (every other ring darker), swept back by the angle offset
             gl = 0.5 + 0.5 * math.cos(a * 30.0 - 1.2 * math.sin(ap) - 0.8 * math.exp(-(ap / 0.4) ** 2))
             col = nh.lerp(col, LINE, 0.4 * nh.smoothstep(0.7, 1.0, gl))
-            col = nh.lerp(col, BAND, 0.55 * band * nh.smoothstep(0.2, 0.8, ap))
+            col = nh.lerp(col, LINE, 0.35 * (1.0 - rib) * nh.smoothstep(0.15, 0.45, w))
+            col = nh.lerp(col, BAND, 0.30 * band * nh.smoothstep(0.2, 0.8, ap))
             col = nh.lerp(col, DORSUM, nh.smoothstep(2.2, 2.9, ap))
             cols.append(col)
         rings.append(ring)
         colors.append(cols)
         if a >= A_END - 1e-6:
             break
-        a = min(A_END, a + math.tau / 60)
+        a = min(A_END, a + (RIB_STEP if w > 0.3 else math.tau / 60))
         i += 1
     ap = radial(A_END) * outer(A_END) * (1 - F)
     return am.grid_mesh(rings, colors), ap, F * outer(A_END)

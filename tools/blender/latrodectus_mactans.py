@@ -24,11 +24,12 @@ RED = (0.85, 0.06, 0.04)
 
 
 def abd(co, n, u, c):
-    # red hourglass on the belly: two triangles meeting at the waist, wide enough to show
-    # from the side; a red spot on top just above the spinnerets
-    if u.z < 0.05:
-        w = 0.15 + 0.6 * abs(u.y)
-        if abs(u.x) < w and abs(u.y) < 0.9:
+    # red hourglass on the belly: two triangles meeting at a narrow waist, ventral only;
+    # a small red spot on top just above the spinnerets
+    # only on the downward-facing belly (n.z < -0.55), never wrapping up the front or sides
+    if n.z < -0.55:
+        w = 0.06 + 0.42 * abs(u.y + 0.05)
+        if abs(u.x) < w and abs(u.y + 0.05) < 0.62 and abs(u.y + 0.05) > 0.04:
             return RED
     if 0.45 < u.y < 0.9 and abs(u.x) < 0.22 and u.z > 0.1:
         return RED

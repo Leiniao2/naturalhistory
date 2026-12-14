@@ -35,22 +35,25 @@ MEMBRANE = (0.72, 0.44, 0.22)
 EDGE = (0.30, 0.18, 0.10)
 
 AXIS = [
+    # holotype PIN 2584/8 (Wikipedia): skull 1.9 cm, neck 2.5 cm, shoulder-pelvis 3.5 cm,
+    # femur 3.4 cm, tibia 3.8 cm, total ~22-25 cm with the long tail
     (-1.00, 0.0, 0.005, 0.005),
-    (-0.96, 0.0, 0.022, 0.018),
-    (-0.90, 0.0, 0.032, 0.026),
-    (-0.84, 0.0, 0.034, 0.028),
-    (-0.78, 0.0, 0.020, 0.018),
-    (-0.68, 0.0, 0.022, 0.020),
-    (-0.58, 0.0, 0.040, 0.034),
-    (-0.40, 0.0, 0.055, 0.044),
-    (-0.25, 0.0, 0.050, 0.040),
-    (-0.10, 0.0, 0.030, 0.025),
-    (0.20, 0.0, 0.018, 0.015),
+    (-0.965, 0.0, 0.020, 0.016),
+    (-0.91, 0.0, 0.030, 0.024),
+    (-0.86, 0.0, 0.032, 0.027),
+    (-0.81, 0.0, 0.019, 0.017),
+    (-0.70, 0.0, 0.020, 0.019),
+    (-0.60, 0.0, 0.036, 0.031),
+    (-0.46, 0.0, 0.052, 0.042),
+    (-0.32, 0.0, 0.050, 0.040),
+    (-0.20, 0.0, 0.034, 0.028),
+    (-0.10, 0.0, 0.024, 0.020),
+    (0.20, 0.0, 0.017, 0.014),
     (0.60, 0.0, 0.010, 0.009),
     (1.00, 0.0, 0.002, 0.002),
 ]
 
-HIND = tt.Limb(pts=[(0.035, -0.25, 0.0), (0.30, -0.16, 0.01), (0.55, -0.03, 0.0), (0.60, 0.0, 0.0)],
+HIND = tt.Limb(pts=[(0.035, -0.20, 0.0), (0.33, -0.11, 0.01), (0.68, 0.03, 0.0), (0.73, 0.06, 0.0)],
                radii=[0.022, 0.014, 0.010, 0.008], toes=5, toe_len=0.05, toe_r=0.004, toe_spread=60,
                toe_yaw=125, toe_drop=0.0, claws=False)
 FORE = tt.Limb(pts=[(0.03, -0.56, 0.0), (0.09, -0.60, -0.01), (0.12, -0.66, -0.01), (0.13, -0.68, -0.01)],
@@ -62,11 +65,11 @@ def membranes(mb, surf, spec):
     for sx in (1, -1):
         hip, knee, ankle, foot = tt.limb_chain(HIND, sx)
         out = [hip + Vector((0, 0.02, 0)), knee, ankle, foot + Vector((sx * 0.02, 0.03, 0)),
-               Vector((sx * 0.42, 0.18, 0)), Vector((sx * 0.22, 0.34, 0)), Vector((sx * 0.012, 0.50, 0)),
-               Vector((sx * 0.012, -0.10, 0))]
+               Vector((sx * 0.50, 0.22, 0)), Vector((sx * 0.26, 0.40, 0)), Vector((sx * 0.012, 0.56, 0)),
+               Vector((sx * 0.012, -0.05, 0))]
 
         def col(co, _n):
-            d = abs(co.x) / 0.6
+            d = abs(co.x) / 0.72
             return nh.lerp(MEMBRANE, EDGE, nh.smoothstep(0.65, 0.95, d) * 0.7 + 0.3 * nh.smoothstep(0.3, 0.5, co.y))
         mb.add(tt.panel(out if sx > 0 else list(reversed(out)), 0.006), col)
         # small front membrane between forelimb and neck
@@ -81,8 +84,8 @@ SPEC = tt.TetrapodSpec(
     voxel=0.007, max_tris=7000,
     pivot="centre",
     scale_bump=0.0008, scale_freq=80.0,
-    mouth=(-0.995, -0.88, -0.004, -0.002, 0.002),
-    eyes=(-0.875, 0.008, 0.012, (0.85, 0.60, 0.15)),
+    mouth=(-0.995, -0.89, -0.004, -0.002, 0.002),
+    eyes=(-0.885, 0.008, 0.012, (0.85, 0.60, 0.15)),
     back=(0.32, 0.22, 0.14), flank=(0.50, 0.36, 0.22), belly=(0.86, 0.78, 0.62),
     pattern=("bands", (0.18, 0.12, 0.07), 30.0, 0.6, 0.0, 1.0),
     post=membranes,
@@ -111,7 +114,7 @@ WALK_AXIS = [(y, z + walk_z(y), hw, hh, walk_x(y)) for y, z, hw, hh in AXIS]
 # hind legs folded: thigh out to a knee raised beside the hip, shin down and back to a foot
 # planted behind the hip (as long as the glide's legs)
 WALK_HIND = dataclasses.replace(
-    HIND, pts=[(0.035, -0.25, LIFT - 0.005), (0.215, -0.13, 0.20), (0.27, 0.10, 0.016), (0.285, 0.12, 0.006)],
+    HIND, pts=[(0.035, -0.20, LIFT - 0.005), (0.18, -0.08, 0.225), (0.22, 0.18, 0.016), (0.23, 0.20, 0.006)],
     toe_yaw=150, toe_spread=70, toe_drop=0.003)
 # short forelimbs sprawled: upper arm out sideways, forearm down to a hand on the ground
 WALK_FORE = dataclasses.replace(
@@ -122,7 +125,7 @@ WALK_FORE = dataclasses.replace(
 def folded_membranes(mb, surf, spec):
     for sx in (1, -1):
         hip, knee, ankle, foot = tt.limb_chain(WALK_HIND, sx)
-        tail = Vector((sx * (0.02 + walk_x(0.12)), 0.12, walk_z(0.12)))
+        tail = Vector((sx * (0.02 + walk_x(0.16)), 0.16, walk_z(0.16)))
 
         def col(co, _n, hip=hip):
             d = (co - hip).length / 0.3

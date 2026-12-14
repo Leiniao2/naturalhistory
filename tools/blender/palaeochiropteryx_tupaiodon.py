@@ -23,8 +23,8 @@ import nh_pal_bat as bat  # noqa: E402
 
 SPEC = bat.Spec(
     name="PalaeochiropteryxTupaiodon",
-    span=0.8, chord=0.46, body=(0.075, 0.16, 0.07), head_r=0.065, snout=0.04, ear=0.09,
-    tail=0.22, tail_membrane=1.0,
+    span=1.06, chord=0.52, body=(0.075, 0.16, 0.07), head_r=0.065, snout=0.04, ear=0.09,
+    tail=0.22, tail_membrane=1.0, index_claw=True,
     fur=(0.55, 0.30, 0.17), belly=(0.70, 0.47, 0.32), membrane=(0.30, 0.18, 0.13), bone=(0.20, 0.12, 0.09),
 )
 

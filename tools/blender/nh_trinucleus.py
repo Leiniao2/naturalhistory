@@ -42,6 +42,8 @@ DEFAULTS = dict(
     thorax_w=0.27,        # thorax half width at the front
     thorax_w_back=0.22,
     segments=6,
+    thorax_bow=0.0,       # opt-in: outward bow of the thorax sides (extra half width at mid-thorax); 0 = straight
+    pyg_round=0.0,        # opt-in: 0 = triangular pygidium with a roof-like ridge, 1 = rounded semi-elliptical plate
     # relief
     glabella_h=0.13,      # inflation of the glabella above the cheeks
     glabella_w=0.12,      # max half width of the glabella (towards its front)
@@ -81,11 +83,19 @@ class Trinucleid:
             return max(0.012, self.wi * math.sqrt(max(0.0, 1.0 - min(1.0, t) ** 2.4)))
         if y < self.y_pyg:
             t = (y - self.y_ceph) / p["thorax_l"]
-            return p["thorax_w"] + (p["thorax_w_back"] - p["thorax_w"]) * t
+            w = p["thorax_w"] + (p["thorax_w_back"] - p["thorax_w"]) * t
+            if p.get("thorax_bow"):
+                w += p["thorax_bow"] * math.sin(math.pi * (0.15 + 0.85 * t))
+            return w
         t = (y - self.y_pyg) / p["pyg_l"]
         # triangular pygidium with a slightly rounded tip
         t = min(1.0, t)
-        return max(0.008, p["thorax_w_back"] * (1.0 - t) ** 0.9 * (1.0 - 0.2 * t) + 0.03 * math.sqrt(max(0.0, 1 - t * t)))
+        w = max(0.008, p["thorax_w_back"] * (1.0 - t) ** 0.9 * (1.0 - 0.2 * t) + 0.03 * math.sqrt(max(0.0, 1 - t * t)))
+        r = p.get("pyg_round", 0.0)
+        if r:
+            wb = p["thorax_w_back"] + p.get("thorax_bow", 0.0) * math.sin(math.pi * 0.15)
+            w = (1 - r) * w + r * max(0.008, wb * math.sqrt(max(0.0, 1.0 - t ** 2.2)))
+        return w
 
     def axis_width(self, y):
         p = self.p
@@ -165,7 +175,13 @@ class Trinucleid:
         aw = self.axis_width(y)
         h += 0.038 * math.exp(-(x / aw) ** 2 * 1.5)
         if y > self.y_pyg:
-            h *= 1.0 - 0.55 * (y - self.y_pyg) / self.p["pyg_l"]
+            tp = min(1.0, (y - self.y_pyg) / self.p["pyg_l"])
+            r = self.p.get("pyg_round", 0.0)
+            if r:
+                # rounded plate: the relief sinks smoothly to the rim instead of ending in a ridge
+                h *= (1 - r) * (1.0 - 0.55 * tp) + r * (0.25 + 0.75 * math.sqrt(max(0.0, 1.0 - tp ** 2)))
+            else:
+                h *= 1.0 - 0.55 * (y - self.y_pyg) / self.p["pyg_l"]
         h -= 0.012 * self.groove(y) * (1.0 - 0.4 * u)
         h -= 0.012 * math.exp(-((abs(x) - aw * 1.15) / 0.018) ** 2)
         return h

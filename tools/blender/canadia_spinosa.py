@@ -29,10 +29,10 @@ BODY = (0.62, 0.36, 0.30)
 BELLY = (0.82, 0.62, 0.52)
 PARA = (0.70, 0.44, 0.34)
 PALEA_A = (0.86, 0.68, 0.24)
-PALEA_B = (0.52, 0.72, 0.40)
+PALEA_B = (0.66, 0.74, 0.50)
 CHAETA = (0.94, 0.86, 0.62)
 TENT = (0.84, 0.56, 0.44)
-SEG = 20
+SEG = 23
 
 
 def build():
@@ -50,13 +50,15 @@ def build():
         p, (fwd, side, up), r = body.at(t)
         for sg in (-1, 1):
             sd = side * sg
-            root = p + sd * r * 0.8 + up * r * 0.4
-            for k in range(5):
-                a = -0.35 + 0.17 * k
-                d = (fwd * (1.0 + a) + up * (0.55 - 0.08 * k) - sd * (0.25 + 0.12 * k)).normalized()
-                tip = root + d * r * 2.8 + up * r * 0.2
-                col = nh.lerp(PALEA_A, PALEA_B, 0.5 * (k / 4) * ((s % 3) / 2))
-                mb.add(aw.blade(root, tip, r * 0.5, thick=0.25), col, smooth=False)
+            root = p + sd * r * 0.45 + up * r * 0.6
+            for k in range(7):
+                # fan of paleae spreading from near the midline out over the flank, swept back
+                # and lying low, overlapping the next segment (Conway Morris 1979; Parry & Caron 2019)
+                d = (fwd * 0.95 + up * (0.42 - 0.09 * k) + sd * (0.12 + 0.2 * k)).normalized()
+                ln = r * (2.7 + 0.5 * math.sin(k / 6 * math.pi))
+                tip = root + d * ln
+                col = nh.lerp(PALEA_A, PALEA_B, 0.45 * ((k + s) % 3) / 2)
+                mb.add(aw.blade(root, tip, r * 0.36, thick=0.22), col, smooth=False)
     # head: small prostomium, two tentacles
     hp, (fwd, side, up), hr = body.at(0.0)
     mb.add(nh.uv_ellipsoid(hp - fwd * 0.02, (0.035, 0.04, 0.026), segments=10, rings=6), BODY)
@@ -66,6 +68,8 @@ def build():
                        [0.008, 0.006, 0.0], sides=5), TENT)
         mb.add(nh.uv_ellipsoid(hp - fwd * 0.045 + side * sg * 0.013 + up * 0.018, (0.006,) * 3, 6, 4),
                (0.05, 0.03, 0.03))
+    ma = hp - fwd * 0.035 + up * 0.03
+    mb.add(nh.tube([ma, ma + up * 0.03 - fwd * 0.02, ma + up * 0.045 - fwd * 0.05], [0.005, 0.004, 0.0], sides=5), TENT)
     return aw.centre(mb.to_object(NAME, roughness=0.35))
 
 

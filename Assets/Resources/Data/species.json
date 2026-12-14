@@ -11,7 +11,7 @@
       "lastAge": "",
       "habitats": ["SaltWater", "FreshWater", "Wetland", "Plain", "Hill", "Rainforest", "Savanna", "Steppe", "Desert", "Tundra"],
       "diet": "Detritivore",
-      "sizeCm": 0.001,
+      "sizeCm": 0.0006,
       "sizeRange": [0.0004, 0.00065],
       "startingPopulation": 9000,
       "playable": true,
@@ -39,10 +39,10 @@
       "group": "Telonemid",
       "firstAge": "Ediacaran",
       "lastAge": "",
-      "habitats": ["SaltWater", "FreshWater", "Wetland", "Plain", "Hill", "Rainforest", "Savanna", "Steppe", "Desert", "Tundra"],
+      "habitats": ["SaltWater", "FreshWater", "Wetland"],
       "diet": "Omnivore",
       "prey": ["Choanoflagellate"],
-      "sizeCm": 0.001,
+      "sizeCm": 0.0008,
       "sizeRange": [0.0006, 0.0009],
       "startingPopulation": 9000,
       "playable": true,
@@ -72,7 +72,7 @@
       "lastAge": "",
       "habitats": ["SaltWater", "FreshWater", "Wetland", "Plain", "Hill", "Rainforest", "Savanna", "Steppe", "Desert", "Tundra"],
       "diet": "Detritivore",
-      "sizeCm": 0.001,
+      "sizeCm": 0.0005,
       "sizeRange": [0.0004, 0.00085],
       "startingPopulation": 9000,
       "playable": true,
@@ -381,7 +381,7 @@
         { "gene": "filter_feeding", "expression": 0.6 },
         { "gene": "lateral_line", "expression": 0.2 }
       ],
-      "description": "An early chordate from the Burgess Shale of British Columbia, Canada, about 508 million years old, in the middle of the Cambrian. It was a small, flattened, ribbon-like swimmer about 4 cm long, with a tiny head bearing a pair of tentacles, a notochord stiffening its back and a series of zig-zag muscle blocks along its body. It probably swam by side-to-side undulation and filtered small food particles from the water. First described by Charles Walcott in 1911 as a worm, it was made famous by Stephen Jay Gould as a possible ancestor of vertebrates; it is now seen as related to, rather than directly ancestral to, the ancestors of all vertebrates."
+      "description": "An early chordate from the Burgess Shale of British Columbia, Canada, about 508 million years old, in the middle of the Cambrian. It was a small, flattened, ribbon-like swimmer about 4 cm long, with a tiny head bearing a pair of tentacles, a notochord stiffening its back and a series of segmented muscle blocks along its body (long read as zig-zag myomeres; a 2024 study reinterprets them). It probably swam by side-to-side undulation and filtered small food particles from the water. First described by Charles Walcott in 1911 as a worm, it was made famous by Stephen Jay Gould as a possible ancestor of vertebrates; it is now seen as related to, rather than directly ancestral to, the ancestors of all vertebrates."
     },
     {
       "id": "haikouichthys",
@@ -519,7 +519,7 @@
       "habitats": ["SaltWater", "FreshWater"],
       "diet": "Filter feeder",
       "sizeCm": 0.002,
-      "sizeRange": [0.0002, 0.00045],
+      "sizeRange": [0.001, 0.003],
       "startingPopulation": 9000,
       "playable": true,
       "model": "Models/Species/Choanoflagellate",
@@ -645,7 +645,7 @@
       "lastAge": "Cambrian",
       "habitats": ["SaltWater"],
       "diet": "Filter feeder",
-      "sizeCm": 0.02,
+      "sizeCm": 0.025,
       "sizeRange": [0.025, 0.025],
       "startingPopulation": 9000,
       "playable": true,
@@ -1179,16 +1179,16 @@
       "description": "A large golden orb-weaver native to Japan, Korea, China and Taiwan, and now spreading across the south-eastern United States, where it was first noticed in Georgia around 2013. Females have bodies up to about 2.5 cm long, banded in yellow and blue-black with red marks underneath, while the males are far smaller. Females spin webs up to a metre across from golden silk, often with extra layers in front and behind, and catch flying insects in them. Young spiders disperse by 'ballooning' on silk threads carried by the wind, which helps explain how fast the species is spreading. Its name comes from the Jorōgumo, a spider spirit of Japanese folklore."
     },
     {
-      "id": "nephila_jurassica",
-      "commonName": "Nephila jurassica",
-      "scientificName": "Nephila jurassica",
+      "id": "mongolarachne_jurassica",
+      "commonName": "Mongolarachne",
+      "scientificName": "Mongolarachne jurassica",
       "kingdom": "Animalia",
       "group": "Orb-weaver spider",
       "firstAge": "Jurassic",
       "lastAge": "Jurassic",
       "habitats": ["Rainforest", "Wetland", "Plain"],
       "diet": "Carnivore",
-      "prey": ["Fly", "Butterfly", "Beetle", "Cicada", "Caddisfly", "Scorpionfly", "Mayfly", "Dragonfly", "Stonefly", "Snakefly", "Aphid", "Grasshopper", "Cricket"],
+      "prey": ["Fly", "Butterfly", "Beetle", "Cicada", "Caddisfly", "Scorpionfly", "Mayfly", "Dragonfly", "Stonefly", "Snakefly", "Aphid", "Grasshopper", "Cricket", "archaeolepis_mane"],
       "sizeCm": 2.5,
       "startingPopulation": 3000,
       "playable": true,
@@ -1203,7 +1203,7 @@
         { "gene": "reproduction_rate", "expression": 0.6 },
         { "gene": "camouflage", "expression": 0.4 }
       ],
-      "description": "The largest fossil spider known, from the 165-million-year-old lake beds of Daohugou in Inner Mongolia, China. A golden orb-weaver like the living Nephila, with a body 2.5 cm long and a leg span of about 15 cm, it had long legs with tufts of hairs and probably spun large, golden webs between the horsetails and ferns, catching the insects of a world without flowers. It shows that the great orb-weavers have hardly changed in 165 million years."
+      "description": "One of the largest fossil spiders known, from the 165-million-year-old lake beds of Daohugou in Inner Mongolia, China. It was first described in 2011 as Nephila jurassica, a golden orb-weaver, but in 2013 closer study moved it to a genus and family of its own, Mongolarachne, an extinct line of web-spinning spiders. Its body was 2.5 cm long and its legs spanned about 15 cm, with tufts of hairs on the long legs. It probably spun webs between the horsetails and ferns, catching the insects of a world without flowers."
     },
     {
       "id": "common_kingfisher",
@@ -2132,7 +2132,7 @@
       "lastAge": "Carboniferous",
       "habitats": ["Wetland", "Rainforest"],
       "diet": "Carnivore",
-      "prey": ["Palaeodictyopteran", "Megasecopteran", "Mayfly", "Roachoid", "Insect"],
+      "prey": ["Palaeodictyopteran", "Megasecopteran", "Mayfly", "Roachoid", "Insect", "bojophlebia_prokopi"],
       "sizeCm": 70,
       "startingPopulation": 400,
       "playable": true,
@@ -3319,7 +3319,7 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Wetland"],
       "diet": "Carnivore",
-      "prey": ["Dinocephalian therapsid", "tapinocephalus_atherstonei", "moschops_capensis", "Dicynodont therapsid", "Pareiasaur"],
+      "prey": ["Dinocephalian therapsid", "tapinocephalus_atherstonei", "moschops_capensis", "Dicynodont therapsid", "Pareiasaur", "Anomodont therapsid"],
       "sizeCm": 550,
       "startingPopulation": 15,
       "playable": true,
@@ -3346,7 +3346,7 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Steppe"],
       "diet": "Carnivore",
-      "prey": ["Pareiasaur", "scutosaurus_karpinskii", "Dicynodont therapsid"],
+      "prey": ["Pareiasaur", "scutosaurus_karpinskii", "Dicynodont therapsid", "Anomodont therapsid"],
       "sizeCm": 300,
       "startingPopulation": 20,
       "playable": true,
@@ -3372,7 +3372,7 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Steppe"],
       "diet": "Carnivore",
-      "prey": ["Pareiasaur", "scutosaurus_karpinskii", "Dicynodont therapsid"],
+      "prey": ["Pareiasaur", "scutosaurus_karpinskii", "Dicynodont therapsid", "Anomodont therapsid"],
       "sizeCm": 350,
       "startingPopulation": 15,
       "playable": true,
@@ -3405,7 +3405,7 @@
       "model": "Models/Species/Lystrosaurus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.3,
+      "mapHip": 0.34,
       "colonySize": 3,
       "genes": [
         { "gene": "herbivory", "expression": 0.85 },
@@ -3681,20 +3681,20 @@
       "diet": "Omnivore",
       "prey": ["Insect", "Cynodont therapsid", "Procolophonid", "Cynodont"],
       "mainDiet": "Carnivore",
-      "sizeCm": 100,
+      "sizeCm": 120,
       "startingPopulation": 300,
       "playable": true,
       "model": "Models/Species/Eoraptor",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.6,
+      "mapHip": 0.79,
       "colonySize": 3,
       "genes": [
         { "gene": "omnivory", "expression": 0.7 },
         { "gene": "land_speed", "expression": 0.75 },
         { "gene": "vision_acuity", "expression": 0.6 }
       ],
-      "description": "One of the earliest known dinosaurs, a lightly built biped about 1 metre long from the roughly 231-million-year-old Ischigualasto Formation of north-western Argentina. Its teeth were mixed: leaf-shaped ones at the front of the upper jaw, like those of plant-eaters, and curved blades behind, so it probably ate both plants and small animals. Its hands had five fingers, three of them long and clawed for grasping. First described as an early theropod, it is now often placed near the base of the sauropodomorphs, though its exact position is still debated."
+      "description": "One of the earliest known dinosaurs, a lightly built biped about 1.2 metres long from the roughly 231-million-year-old Ischigualasto Formation of north-western Argentina. Its teeth were mixed: leaf-shaped ones at the front of the upper jaw, like those of plant-eaters, and curved blades behind, so it probably ate both plants and small animals. Its hands had five fingers, three of them long and clawed for grasping. First described as an early theropod, it is now often placed near the base of the sauropodomorphs, though its exact position is still debated."
     },
     {
       "id": "lagerpeton_chanarensis",
@@ -3713,7 +3713,7 @@
       "model": "Models/Species/Lagerpeton",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.68,
+      "mapHip": 0.62,
       "colonySize": 3,
       "genes": [
         { "gene": "carnivory", "expression": 0.6 },
@@ -3840,7 +3840,7 @@
       "model": "Models/Species/Cynognathus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.5,
+      "mapHip": 0.62,
       "colonySize": 2,
       "genes": [
         { "gene": "carnivory", "expression": 0.9 },
@@ -3874,7 +3874,7 @@
         { "gene": "vision_acuity", "expression": 0.7 },
         { "gene": "endothermy", "expression": 0.5 }
       ],
-      "description": "One of the oldest known pterosaurs, from the Late Triassic of northern Italy about 210 million years ago, with a wingspan of about one metre. Its short jaws held more than a hundred tiny teeth, many of them with three to five cusps, and fish scales found in a fossil's gut show that it caught fish. Like other early pterosaurs it had a long, stiffened tail."
+      "description": "One of the oldest known pterosaurs, from the Late Triassic of northern Italy about 210 million years ago, with a wingspan of about one metre. Its short jaws held more than a hundred tiny teeth, many of them with three to five cusps, and fish scales found in a fossil's gut show that it caught fish. Its long tail was still flexible, without the stiffening rods of later long-tailed pterosaurs."
     },
     {
       "id": "postosuchus_kirkpatricki",
@@ -4045,7 +4045,7 @@
       "lastAge": "Jurassic",
       "habitats": ["Rainforest", "Plain"],
       "diet": "Carnivore",
-      "prey": ["Beetle", "Cockroach", "Cricket", "Earwig", "Silverfish", "Scorpionfly", "Cicada", "Grasshopper", "Butterfly"],
+      "prey": ["Beetle", "Cockroach", "Cricket", "Earwig", "Silverfish", "Scorpionfly", "Cicada", "Grasshopper", "Butterfly", "archaeolepis_mane"],
       "sizeCm": 10,
       "startingPopulation": 2000,
       "playable": true,
@@ -5469,14 +5469,14 @@
       "lastAge": "Ediacaran",
       "habitats": ["SaltWater"],
       "diet": "Detritivore",
-      "sizeCm": 3,
+      "sizeCm": 0.8,
       "startingPopulation": 500,
       "playable": true,
       "model": "Models/Species/DickinsoniaMenneri",
       "mapStyle": "Swim",
       "colonySize": 4,
       "genes": [],
-      "description": "A small, broad Dickinsonia from the White Sea coast of Russia, usually only a few centimetres long, with fewer and wider segments than its larger relatives. It is found on the same fossil-rich bedding surfaces as Yorgia and Kimberella, where it lived flat on the microbial mats that covered the seafloor."
+      "description": "A small, broad Dickinsonia from the White Sea coast of Russia, less than a centimetre long, with fewer and wider segments than its larger relatives. It is found on the same fossil-rich bedding surfaces as Yorgia and Kimberella, where it lived flat on the microbial mats that covered the seafloor."
     },
     {
       "id": "parvancorina_minchami",
@@ -7903,9 +7903,9 @@
       "description": "A small sea snail, about 2 cm high, very common in Late Ordovician rocks of Ohio, Indiana and Kentucky. Its top-shaped shell had a few rounded whorls and a large round opening, and was covered in fine spiral ridges crossed by growth lines. It probably crept over the sea floor grazing on microbial films and organic debris."
     },
     {
-      "id": "platystrophia_ponderosa",
-      "commonName": "Platystrophia",
-      "scientificName": "Platystrophia ponderosa",
+      "id": "vinlandostrophia_ponderosa",
+      "commonName": "Vinlandostrophia",
+      "scientificName": "Vinlandostrophia ponderosa",
       "kingdom": "Animalia",
       "group": "Orthide brachiopod",
       "firstAge": "Ordovician",
@@ -8149,7 +8149,7 @@
       "lastAge": "Silurian",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["Ostracod", "Macrostomid flatworm"],
+      "prey": ["Ostracod", "spinoloricus_cinziae", "Foraminifer"],
       "sizeCm": 0.5,
       "sizeRange": [0.4, 0.5],
       "startingPopulation": 2000,
@@ -8200,8 +8200,8 @@
       "lastAge": "Silurian",
       "habitats": ["Wetland", "Plain"],
       "diet": "Carnivore",
-      "prey": ["Myriapod", "Mite", "Springtail", "Insect"],
-      "sizeCm": 0.4,
+      "prey": ["Myriapod", "Mite", "Springtail", "Insect", "acanthamoeba_castellanii"],
+      "sizeCm": 0.135,
       "sizeRange": [0.135, 0.135],
       "preyReach": 5,
       "startingPopulation": 3000,
@@ -8217,7 +8217,7 @@
         { "gene": "armor_thickness", "expression": 0.4 },
         { "gene": "vision_acuity", "expression": 0.3 }
       ],
-      "description": "A tiny trigonotarbid, a few millimetres long, from the Late Silurian of Ludford Lane in Shropshire, England, about 420 million years ago, and the oldest known arachnid that lived on land. Trigonotarbids looked like spiders with armoured, segmented bodies but had no silk glands or venom. It hunted even smaller arthropods among the first low land plants."
+      "description": "A tiny trigonotarbid, only about 1.4 mm long, from the Late Silurian of Ludford Lane in Shropshire, England, about 420 million years ago, and the oldest known arachnid that lived on land. Trigonotarbids looked like spiders with armoured, segmented bodies but had no silk glands or venom. It hunted even smaller arthropods among the first low land plants."
     },
     {
       "id": "kampecaris_obanensis",
@@ -8495,7 +8495,7 @@
       "commonName": "Crotalocrinites",
       "scientificName": "Crotalocrinites rugosus",
       "kingdom": "Animalia",
-      "group": "Echinoderm",
+      "group": "Crinoid",
       "firstAge": "Silurian",
       "lastAge": "Silurian",
       "habitats": ["SaltWater"],
@@ -9176,7 +9176,7 @@
       "commonName": "Westlothiana",
       "scientificName": "Westlothiana lizziae",
       "kingdom": "Animalia",
-      "group": "Reptiliomorph",
+      "group": "Early tetrapod",
       "firstAge": "Carboniferous",
       "lastAge": "Carboniferous",
       "habitats": ["Wetland", "Rainforest"],
@@ -9197,7 +9197,7 @@
         { "gene": "camouflage", "expression": 0.5 },
         { "gene": "reproduction_rate", "expression": 0.5 }
       ],
-      "description": "A small, long-bodied tetrapod about 20 cm long from East Kirkton in Scotland, about 338 million years old, where it lived around a volcanic lake together with early scorpions and amphibians. Nicknamed 'Lizzie', it was first hailed as the oldest reptile, but it is now seen as a close relative of the amniotes rather than a true reptile. It had a long trunk, short little limbs and a long tail, and probably hunted small invertebrates among the plants."
+      "description": "A small, long-bodied tetrapod about 20 cm long from East Kirkton in Scotland, about 338 million years old, where it lived around a volcanic lake together with early scorpions and amphibians. Nicknamed 'Lizzie', it was long hailed as the oldest reptile, but a 2026 study found internal gills and a mouth lined with tiny teeth: it was an amphibious early tetrapod, a relative of the legless aistopods, not a reptile. It had a long trunk, short little limbs and a long tail, and hunted small prey in and around the water."
     },
     {
       "id": "crassigyrinus_scoticus",
@@ -9292,7 +9292,7 @@
       "habitats": ["Wetland", "Rainforest"],
       "diet": "Carnivore",
       "prey": ["Roachoid", "Early holometabolan", "Silverfish", "Bristletail", "Crustacean", "latzelia_primordialis"],
-      "sizeCm": 12,
+      "sizeCm": 20,
       "startingPopulation": 2000,
       "playable": true,
       "model": "Models/Species/Amphibamus",
@@ -9307,7 +9307,7 @@
         { "gene": "reproduction_rate", "expression": 0.6 },
         { "gene": "camouflage", "expression": 0.4 }
       ],
-      "description": "A small temnospondyl amphibian about 12 cm long from the Mazon Creek fossil beds of Illinois, about 309 million years old. It had a broad, rounded head with huge eye sockets, a short body and slender legs, and its fossils include larvae with gills, so it grew up in the water like a salamander. Amphibamus is one of the closest known Palaeozoic relatives of modern frogs and salamanders, and probably snapped up insects and other small invertebrates."
+      "description": "A small temnospondyl amphibian about 20 cm long from the Mazon Creek fossil beds of Illinois, about 309 million years old. It had a broad, rounded head with huge eye sockets, a short body and slender legs, and its fossils include larvae with gills, so it grew up in the water like a salamander. Amphibamus is one of the closest known Palaeozoic relatives of modern frogs and salamanders, and probably snapped up insects and other small invertebrates."
     },
     {
       "id": "triadobatrachus_massinoti",
@@ -9362,7 +9362,7 @@
       "lastAge": "Carboniferous",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["elonichthys_peltigerus", "rhabdoderma_elegans", "Cephalopod", "Crustacean", "Chimaera"],
+      "prey": ["elonichthys_peltigerus", "rhabdoderma_elegans", "Cephalopod", "Crustacean", "Chimaera", "Holocephalan"],
       "sizeCm": 65,
       "startingPopulation": 150,
       "playable": true,
@@ -9412,7 +9412,7 @@
       "lastAge": "Carboniferous",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["Bony fish", "Symmoriiform shark", "Chimaera", "Cephalopod", "Cartilaginous"],
+      "prey": ["Bony fish", "Symmoriiform shark", "Chimaera", "Cephalopod", "Cartilaginous", "Holocephalan"],
       "sizeCm": 670,
       "startingPopulation": 10,
       "playable": true,
@@ -9599,7 +9599,7 @@
       "habitats": ["Rainforest", "Wetland"],
       "diet": "Herbivore",
       "tags": ["Flyer"],
-      "sizeCm": 12,
+      "sizeCm": 14,
       "startingPopulation": 3000,
       "playable": true,
       "model": "Models/Species/Stenodictya",
@@ -9851,7 +9851,7 @@
         { "gene": "lateral_line", "expression": 0.6 },
         { "gene": "camouflage", "expression": 0.4 }
       ],
-      "description": "An aquatic amphibian about 1 metre long from Early Permian streams and ponds of Texas and Oklahoma, around 285 million years ago. Its flat skull had long, swept-back horns at the corners, giving it a boomerang shape that may have helped it glide through the water like a hydrofoil or made it hard for predators to swallow. Its body was flat, with tiny limbs and a short tail. It probably lay on the bottom and ambushed small prey."
+      "description": "An aquatic amphibian about 1 metre long from Early Permian streams and ponds of Texas and Oklahoma, around 285 million years ago. Its flat skull had long, swept-back horns at the corners, giving it a boomerang shape that may have helped it glide through the water like a hydrofoil or made it hard for predators to swallow. Its body was flat, with tiny limbs and a long, flattened tail. It probably lay on the bottom and ambushed small prey."
     },
     {
       "id": "moschops_capensis",
@@ -9916,7 +9916,7 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Savanna", "Wetland"],
       "diet": "Carnivore",
-      "prey": ["Dicynodont therapsid", "Pareiasaur"],
+      "prey": ["Dicynodont therapsid", "Pareiasaur", "Anomodont therapsid"],
       "sizeCm": 200,
       "startingPopulation": 40,
       "playable": true,
@@ -9945,7 +9945,7 @@
       "habitats": ["SaltWater", "Wetland"],
       "diet": "Carnivore",
       "prey": ["Crustacean", "Bony fish"],
-      "sizeCm": 100,
+      "sizeCm": 70,
       "startingPopulation": 200,
       "playable": true,
       "model": "Models/Species/Mesosaurus",
@@ -9958,12 +9958,12 @@
         { "gene": "filter_feeding", "expression": 0.4 },
         { "gene": "vision_acuity", "expression": 0.4 }
       ],
-      "description": "One of the first reptiles to return to the water, about 1 metre long, from the Early Permian of Brazil, Uruguay and southern Africa, around 280 million years ago. It swam with its long, deep tail and webbed hind feet, and its long, narrow jaws bristled with long, needle-like teeth for catching or straining small crustaceans. It lived in a vast, shallow, salty inland sea. Finding the same small coastal reptile, which could not have crossed an ocean, in both South America and Africa was early evidence that the two continents were once joined."
+      "description": "One of the first reptiles to return to the water, usually about 70 centimetres long, from the Early Permian of Brazil, Uruguay and southern Africa, around 280 million years ago. It swam with its long, deep tail and webbed hind feet, and its long, narrow jaws bristled with long, needle-like teeth for catching or straining small crustaceans. It lived in a vast, shallow, salty inland sea. Finding the same small coastal reptile, which could not have crossed an ocean, in both South America and Africa was early evidence that the two continents were once joined."
     },
     {
-      "id": "coelurosauravus_jaekeli",
-      "commonName": "Coelurosauravus",
-      "scientificName": "Coelurosauravus jaekeli",
+      "id": "weigeltisaurus_jaekeli",
+      "commonName": "Weigeltisaurus",
+      "scientificName": "Weigeltisaurus jaekeli",
       "kingdom": "Animalia",
       "group": "Weigeltisaurid",
       "firstAge": "Permian",
@@ -9989,7 +9989,7 @@
         { "gene": "carnivory", "expression": 0.6 },
         { "gene": "vision_acuity", "expression": 0.6 }
       ],
-      "description": "One of the earliest gliding vertebrates, a lizard-like reptile about 40 cm long from the Late Permian of Germany, England and Madagascar, around 255 million years ago. It glided between trees on skin wings stretched over long, slender rods of bone that grew from its flanks, a structure unlike that of any living animal. The back of its skull bore a frill of spiky points. It probably hunted insects in the trees."
+      "description": "One of the earliest gliding vertebrates, a lizard-like reptile about 40 cm long from the Late Permian of Germany and England, around 255 million years ago. It was long known as Coelurosauravus jaekeli, until a 2015 study moved it to a genus of its own. It glided between trees on skin wings stretched over long, slender rods of bone that grew from its flanks, a structure unlike that of any living animal. The back of its skull bore a frill of spiky points. It probably hunted insects in the trees."
     },
     {
       "id": "helicoprion_bessonovi",
@@ -10041,7 +10041,7 @@
         { "gene": "carnivory", "expression": 0.85 },
         { "gene": "reproduction_rate", "expression": 0.4 }
       ],
-      "description": "The largest insect known, a griffinfly with a wingspan of about 71 centimetres from the Early Permian of Kansas and Oklahoma, around 275 million years ago. Like its Carboniferous relative Meganeura it was a giant cousin of modern dragonflies, catching other insects in flight with its spiny legs. It had a slightly longer body and narrower wings than Meganeura. Its size may have been possible because the air of the time was richer in oxygen than today."
+      "description": "The largest insect known, a griffinfly with a wingspan of about 71 centimetres from the Early Permian of Kansas and Oklahoma, around 285 million years ago. Like its Carboniferous relative Meganeura it was a giant cousin of modern dragonflies, catching other insects in flight with its spiny legs. It had a slightly longer body and narrower wings than Meganeura. Its size may have been possible because the air of the time was richer in oxygen than today."
     },
     {
       "id": "perrinites_hilli",
@@ -10249,7 +10249,7 @@
         { "gene": "burrowing", "expression": 0.4 },
         { "gene": "reproduction_rate", "expression": 0.6 }
       ],
-      "description": "A stocky, barrel-bodied rhynchosaur about 1.3 metres long from the Late Triassic Lossiemouth Sandstone near Elgin in Scotland, about 230 million years ago. Its broad, triangular skull ended in a hooked beak, and rows of teeth on its upper jaw fitted into a groove in the lower jaw to slice tough seed-ferns like secateurs. Rhynchosaurs of its genus were so abundant worldwide, from Brazil and Argentina to India, that they make up most of the fossils in some rock layers, and they are used to match Late Triassic rocks across continents."
+      "description": "A stocky, barrel-bodied rhynchosaur about 1.3 metres long from the Late Triassic Lossiemouth Sandstone near Elgin in Scotland, about 230 million years ago. Its broad, triangular skull ended in a hooked beak, and the blade-like edge of its lower jaw closed into a groove between rows of teeth on its upper jaw to slice tough seed-ferns like secateurs. Rhynchosaurs of its genus were so abundant worldwide, from Brazil and Argentina to India, that they make up most of the fossils in some rock layers, and they are used to match Late Triassic rocks across continents."
     },
     {
       "id": "placerias_hesternus",
@@ -10294,7 +10294,7 @@
       "model": "Models/Species/Thrinaxodon",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.62,
+      "mapHip": 0.57,
       "mapDefense": "Scatter",
       "colonySize": 3,
       "genes": [
@@ -10339,13 +10339,13 @@
       "commonName": "Longisquama",
       "scientificName": "Longisquama insignis",
       "kingdom": "Animalia",
-      "group": "Archosauromorph",
+      "group": "Drepanosaur",
       "firstAge": "Triassic",
       "lastAge": "Triassic",
       "habitats": ["Rainforest", "Wetland"],
       "diet": "Carnivore",
       "prey": ["Insect"],
-      "sizeCm": 25,
+      "sizeCm": 20,
       "startingPopulation": 1000,
       "playable": true,
       "model": "Models/Species/Longisquama",
@@ -10360,7 +10360,7 @@
         { "gene": "camouflage", "expression": 0.3 },
         { "gene": "land_speed", "expression": 0.5 }
       ],
-      "description": "A small lizard-like reptile, its body only about 15 cm long, known from a single partial skeleton from the Triassic Madygen Formation of Kyrgyzstan, about 230 million years ago. A row of long, hockey-stick-shaped appendages, each longer than its body, grew from its back; they are usually reconstructed as a fan of display plumes. It was once wrongly claimed to be a feathered ancestor of birds, and its relationships among reptiles are still uncertain. It probably climbed in trees and caught insects."
+      "description": "A small lizard-like reptile, its body only about 5 cm long, known from a single partial skeleton from the Triassic Madygen Formation of Kyrgyzstan, about 230 million years ago. A row of long, hockey-stick-shaped appendages, each longer than its body, grew from its back; they are usually reconstructed as a fan of display plumes. It was once wrongly claimed to be a feathered ancestor of birds; its close relative Mirasaura, described in 2025, shows that it was a drepanosauromorph, one of a group of tree-climbing reptiles. It probably climbed in trees and caught insects."
     },
     {
       "id": "sharovipteryx_mirabilis",
@@ -10609,7 +10609,7 @@
       "lastAge": "Triassic",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["Cephalopod", "Bony fish", "Ichthyosaur", "Sauropterygian", "Thalattosaur", "Marine reptile"],
+      "prey": ["Cephalopod", "Bony fish", "Ichthyosaur", "Sauropterygian", "Thalattosaur", "Marine reptile", "Hupehsuchian", "Ichthyosauriform"],
       "sizeCm": 1700,
       "startingPopulation": 10,
       "playable": true,
@@ -11270,7 +11270,7 @@
       "commonName": "Pentacrinites",
       "scientificName": "Pentacrinites fossilis",
       "kingdom": "Animalia",
-      "group": "Echinoderm",
+      "group": "Crinoid",
       "firstAge": "Jurassic",
       "lastAge": "Jurassic",
       "habitats": ["SaltWater"],
@@ -12043,7 +12043,7 @@
       "lastAge": "Cretaceous",
       "habitats": ["FreshWater", "Wetland"],
       "diet": "Carnivore",
-      "prey": ["Bony fish", "Lobe-finned fish", "Ray", "Ornithopod dinosaur", "Cartilaginous", "Ornithischian"],
+      "prey": ["Bony fish", "Lobe-finned fish", "Ray", "Ornithopod dinosaur", "Cartilaginous", "Ornithischian", "mawsonia_gigas"],
       "sizeCm": 940,
       "startingPopulation": 20,
       "playable": true,
@@ -12235,7 +12235,9 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.44,
+      "mapHip": 0.43,
+      "mapLegFront": 0.37,
+      "mapLegRear": 0.83,
       "colonySize": 3,
       "mapDefense": "Rear",
       "genes": [
@@ -12256,13 +12258,15 @@
       "lastAge": "Paleogene",
       "habitats": ["Plain", "Wetland"],
       "diet": "Herbivore",
-      "sizeCm": 400,
+      "sizeCm": 330,
       "startingPopulation": 40,
       "playable": true,
       "model": "Models/Species/UintatheriumAnceps",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.29,
+      "mapHip": 0.38,
+      "mapLegFront": 0.38,
+      "mapLegRear": 0.85,
       "colonySize": 1,
       "mapDefense": "Brace",
       "genes": [
@@ -12271,7 +12275,7 @@
         { "gene": "group_defense", "expression": 0.5 },
         { "gene": "heat_tolerance", "expression": 0.5 }
       ],
-      "description": "A rhino-sized browser of the middle Eocene of North America, about 4 m long and 1.5 m at the shoulder. Its long, flat skull bore three pairs of blunt bony knobs, and males had long, dagger-like upper canines guarded by a flange on the lower jaw, probably used for display and fighting. Its brain was remarkably small for its size."
+      "description": "A rhino-sized browser of the middle Eocene of North America, about 3.3 m long and 1.5 m at the shoulder. Its long, flat skull bore three pairs of blunt bony knobs, and males had long, dagger-like upper canines guarded by a flange on the lower jaw, probably used for display and fighting. Its brain was remarkably small for its size."
     },
     {
       "id": "phenacodus_primaevus",
@@ -12289,7 +12293,9 @@
       "model": "Models/Species/PhenacodusPrimaevus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.4,
+      "mapHip": 0.32,
+      "mapLegFront": 0.23,
+      "mapLegRear": 0.62,
       "colonySize": 2,
       "genes": [
         { "gene": "herbivory", "expression": 0.8 },
@@ -12315,7 +12321,9 @@
       "model": "Models/Species/CoryphodonEocaenus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.2,
+      "mapHip": 0.35,
+      "mapLegFront": 0.31,
+      "mapLegRear": 0.81,
       "colonySize": 2,
       "genes": [
         { "gene": "herbivory", "expression": 0.85 },
@@ -12341,7 +12349,9 @@
       "model": "Models/Species/BarylambdaFaberi",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.24,
+      "mapHip": 0.3,
+      "mapLegFront": 0.24,
+      "mapLegRear": 0.64,
       "colonySize": 1,
       "mapDefense": "Rear",
       "genes": [
@@ -12369,7 +12379,9 @@
       "model": "Models/Species/AndrewsarchusMongoliensis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.35,
+      "mapHip": 0.4,
+      "mapLegFront": 0.43,
+      "mapLegRear": 0.83,
       "colonySize": 1,
       "genes": [
         { "gene": "omnivory", "expression": 0.8 },
@@ -12424,7 +12436,9 @@
       "model": "Models/Species/ArsinoitheriumZitteli",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.27,
+      "mapHip": 0.36,
+      "mapLegFront": 0.41,
+      "mapLegRear": 0.83,
       "colonySize": 2,
       "mapDefense": "Brace",
       "genes": [
@@ -12445,7 +12459,7 @@
       "lastAge": "Paleogene",
       "habitats": ["Wetland", "FreshWater"],
       "diet": "Herbivore",
-      "sizeCm": 200,
+      "sizeCm": 230,
       "startingPopulation": 100,
       "playable": true,
       "model": "Models/Species/MoeritheriumLyonsi",
@@ -12478,7 +12492,9 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.41,
+      "mapHip": 0.4,
+      "mapLegFront": 0.32,
+      "mapLegRear": 0.67,
       "colonySize": 2,
       "genes": [
         { "gene": "carnivory", "expression": 0.9 },
@@ -12506,7 +12522,9 @@
       "model": "Models/Species/ArchaeotheriumMortoni",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.4,
+      "mapHip": 0.45,
+      "mapLegFront": 0.44,
+      "mapLegRear": 0.85,
       "colonySize": 2,
       "genes": [
         { "gene": "omnivory", "expression": 0.85 },
@@ -12532,7 +12550,9 @@
       "model": "Models/Species/MegaceropsColoradensis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.31,
+      "mapHip": 0.41,
+      "mapLegFront": 0.4,
+      "mapLegRear": 0.84,
       "colonySize": 1,
       "mapDefense": "Brace",
       "genes": [
@@ -12559,6 +12579,8 @@
       "mapStyle": "Ground",
       "mapLegs": 2,
       "mapHip": 0.54,
+      "mapLegFront": 0.2,
+      "mapLegRear": 0.53,
       "colonySize": 3,
       "genes": [
         { "gene": "herbivory", "expression": 0.7 },
@@ -12586,7 +12608,9 @@
       "mapStyle": "Ground",
       "mapFur": 0.8,
       "mapLegs": 2,
-      "mapHip": 0.43,
+      "mapHip": 0.39,
+      "mapLegFront": 0.3,
+      "mapLegRear": 0.64,
       "colonySize": 2,
       "genes": [
         { "gene": "carnivory", "expression": 0.8 },
@@ -12614,7 +12638,9 @@
       "mapStyle": "Ground",
       "mapFur": 0.4,
       "mapLegs": 2,
-      "mapHip": 0.23,
+      "mapHip": 0.29,
+      "mapLegFront": 0.29,
+      "mapLegRear": 0.6,
       "colonySize": 1,
       "mapAttack": "Snap",
       "genes": [
@@ -12793,7 +12819,7 @@
       "model": "Models/Species/GastornisGiganteus",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.36,
+      "mapHip": 0.47,
       "colonySize": 2,
       "mapDefense": "Rear",
       "genes": [
@@ -12820,7 +12846,7 @@
       "model": "Models/Species/PresbyornisPervetus",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.52,
+      "mapHip": 0.59,
       "colonySize": 5,
       "genes": [
         { "gene": "filter_feeding", "expression": 0.8 },
@@ -12867,7 +12893,7 @@
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
       "prey": ["Bony fish", "Cephalopod"],
-      "sizeCm": 170,
+      "sizeCm": 177,
       "startingPopulation": 100,
       "playable": true,
       "model": "Models/Species/KumimanuBiceae",
@@ -12883,7 +12909,7 @@
         { "gene": "cold_tolerance", "expression": 0.5 },
         { "gene": "parental_care", "expression": 0.7 }
       ],
-      "description": "One of the oldest and largest penguins, from the late Paleocene of New Zealand, about 1.6 m long and perhaps 100 kg. It shows that penguins became flightless, wing-propelled divers and giants within a few million years of the end-Cretaceous extinction. It had a long, narrow beak for catching fish and squid."
+      "description": "One of the oldest and largest penguins, from the late Paleocene of New Zealand, about 1.8 m long and perhaps 100 kg. It shows that penguins became flightless, wing-propelled divers and giants within a few million years of the end-Cretaceous extinction. It had a long, narrow beak for catching fish and squid."
     },
     {
       "id": "icaronycteris_index",
@@ -13052,7 +13078,9 @@
       "mapStyle": "Ground",
       "mapDefense": "Scatter",
       "mapLegs": 2,
-      "mapHip": 0.24,
+      "mapHip": 0.34,
+      "mapLegFront": 0.18,
+      "mapLegRear": 0.52,
       "colonySize": 3,
       "genes": [
         {
@@ -13090,7 +13118,9 @@
       "model": "Models/Species/DarwiniusMasillae",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.42,
+      "mapHip": 0.45,
+      "mapLegFront": 0.13,
+      "mapLegRear": 0.4,
       "colonySize": 3,
       "mapDefense": "Scatter",
       "genes": [
@@ -13117,7 +13147,9 @@
       "model": "Models/Species/AegyptopithecusZeuxis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.41,
+      "mapHip": 0.52,
+      "mapLegFront": 0.16,
+      "mapLegRear": 0.55,
       "colonySize": 3,
       "mapDefense": "Mob",
       "genes": [
@@ -13224,7 +13256,7 @@
         { "gene": "climbing", "expression": 0.4 },
         { "gene": "land_speed", "expression": 0.5 }
       ],
-      "description": "A leopard-sized \"false sabre-tooth\" of the early Oligocene of North America. Nimravids were cat-like carnivores that evolved long, flattened upper canines independently of the true sabre-toothed cats, sheathed by a bony flange on the lower jaw. It had a long, low body, short powerful legs and probably ambushed early horses and other mammals."
+      "description": "A lynx-sized \"false sabre-tooth\" of the early Oligocene of North America. Nimravids were cat-like carnivores that evolved long, flattened upper canines independently of the true sabre-toothed cats, sheathed by a bony flange on the lower jaw. It had a long, low body, short powerful legs and probably ambushed early horses and other mammals."
     },
     {
       "id": "miacis_parvivorus",
@@ -13243,7 +13275,9 @@
       "model": "Models/Species/MiacisParvivorus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.38,
+      "mapHip": 0.42,
+      "mapLegFront": 0.17,
+      "mapLegRear": 0.54,
       "colonySize": 3,
       "genes": [
         { "gene": "carnivory", "expression": 0.8 },
@@ -13271,7 +13305,9 @@
       "model": "Models/Species/DaeodonShoshonensis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.47,
+      "mapHip": 0.52,
+      "mapLegFront": 0.39,
+      "mapLegRear": 0.85,
       "colonySize": 1,
       "genes": [
         { "gene": "omnivory", "expression": 0.85 },
@@ -13532,7 +13568,7 @@
       "model": "Models/Species/SivapithecusIndicus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.45,
+      "mapHip": 0.52,
       "colonySize": 2,
       "genes": [
         { "gene": "herbivory", "expression": 0.75 },
@@ -14007,7 +14043,7 @@
       "model": "Models/Species/CeratogaulusHatcheri",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.29,
+      "mapHip": 0.16,
       "colonySize": 3,
       "genes": [
         { "gene": "burrowing", "expression": 0.9 },
@@ -14059,7 +14095,7 @@
       "mapStyle": "Ground",
       "mapFur": 0.9,
       "mapLegs": 2,
-      "mapHip": 0.27,
+      "mapHip": 0.3,
       "colonySize": 1,
       "mapAttack": "Charge",
       "genes": [
@@ -14870,13 +14906,13 @@
       "habitats": ["Wetland", "Rainforest", "FreshWater"],
       "diet": "Carnivore",
       "prey": ["elonichthys_peltigerus", "Insect", "latzelia_primordialis", "acantherpestes_major", "Crustacean"],
-      "sizeCm": 30,
+      "sizeCm": 40,
       "startingPopulation": 300,
       "playable": true,
       "model": "Models/Species/Gigantoscorpio",
       "mapStyle": "Ground",
       "mapLegs": 4,
-      "mapHip": 0.16,
+      "mapHip": 0.23,
       "colonySize": 2,
       "mapAttack": "Sting",
       "attack": 6,
@@ -14889,7 +14925,7 @@
         { "gene": "armor_thickness", "expression": 0.5 },
         { "gene": "vision_acuity", "expression": 0.4 }
       ],
-      "description": "A large scorpion about 30 centimetres long from the Early Carboniferous of southern Scotland, about 340 million years ago. It had big, strong pincers and a long tail ending in a large venom bulb and sting. It may have hunted along the shores of lagoons and pools, perhaps even in the water, catching fish and other small animals. Its venomous sting made it a dangerous attacker, but its body was easily crushed by larger predators."
+      "description": "A large scorpion about 40 centimetres long from the Early Carboniferous of southern Scotland, about 340 million years ago. It had long, slender pincers and a long tail ending in a large venom bulb and sting. It may have hunted along the shores of lagoons and pools, perhaps even in the water, catching fish and other small animals. Its venomous sting made it a dangerous attacker, but its body was easily crushed by larger predators."
     },
     {
       "id": "stethacanthus_altonensis",
@@ -15054,7 +15090,7 @@
       "lastAge": "Carboniferous",
       "habitats": ["Wetland", "Rainforest"],
       "diet": "Carnivore",
-      "prey": ["Palaeodictyopteran", "Megasecopteran", "Mayfly", "Roachoid", "Insect"],
+      "prey": ["Palaeodictyopteran", "Megasecopteran", "Mayfly", "Roachoid", "Insect", "bojophlebia_prokopi"],
       "sizeCm": 32,
       "startingPopulation": 600,
       "playable": true,
@@ -15114,7 +15150,7 @@
       "commonName": "Iniopteryx",
       "scientificName": "Iniopteryx rushlaui",
       "kingdom": "Animalia",
-      "group": "Chimaera",
+      "group": "Holocephalan",
       "firstAge": "Carboniferous",
       "lastAge": "Carboniferous",
       "habitats": ["SaltWater"],
@@ -15125,6 +15161,7 @@
       "playable": true,
       "model": "Models/Species/Iniopteryx",
       "mapStyle": "Swim",
+      "mapSwim": "Tail",
       "wingBeat": 1.0,
       "wingRoot": 0.3,
       "colonySize": 3,
@@ -15268,7 +15305,7 @@
       "commonName": "Essexella",
       "scientificName": "Essexella asherae",
       "kingdom": "Animalia",
-      "group": "Jellyfish",
+      "group": "Sea anemone",
       "firstAge": "Carboniferous",
       "lastAge": "Carboniferous",
       "habitats": ["SaltWater"],
@@ -15278,7 +15315,7 @@
       "startingPopulation": 3000,
       "playable": true,
       "model": "Models/Species/Essexella",
-      "mapStyle": "Drift",
+      "mapStyle": "Fixed",
       "colonySize": 5,
       "mapAttack": "Sting",
       "attack": 2,
@@ -15288,10 +15325,9 @@
       "genes": [
         { "gene": "toxin_production", "expression": 0.7 },
         { "gene": "reproduction_rate", "expression": 0.85 },
-        { "gene": "carnivory", "expression": 0.6 },
-        { "gene": "swimming_speed", "expression": 0.2 }
+        { "gene": "carnivory", "expression": 0.6 }
       ],
-      "description": "A jellyfish about 10 to 15 centimetres across from the Late Carboniferous of Mazon Creek in Illinois, about 307 million years ago, where it is by far the most common fossil of the shallow coastal waters. Its domed bell had a long, curtain-like skirt of tissue hanging from its rim. It drifted in large swarms and probably caught small animals with stinging cells, making a soft but painful target for predators."
+      "description": "A soft-bodied sea anemone up to about 13 centimetres tall from the Late Carboniferous of Mazon Creek in Illinois, about 307 million years ago, where it is by far the most common fossil of the shallow coastal waters. For decades it was thought to be a jellyfish with a curtain-like skirt hanging from its bell, but a 2023 study showed that the 'bell' is the anemone's base and the 'skirt' its body column. It lived partly buried in the soft, muddy seabed, caught small animals with the stinging tentacles around its mouth and pulled back into the mud when disturbed."
     },
     {
       "id": "tarbosaurus_bataar",
@@ -16066,7 +16102,7 @@
       "lastAge": "Devonian",
       "habitats": ["FreshWater"],
       "diet": "Carnivore",
-      "prey": ["groenlandaspis_antarcticus", "bothriolepis_canadensis", "Acanthodian", "Lungfish", "cheirolepis_trailli"],
+      "prey": ["groenlandaspis_antarctica", "bothriolepis_canadensis", "Acanthodian", "Lungfish", "cheirolepis_trailli"],
       "sizeCm": 100,
       "startingPopulation": 40,
       "playable": true,
@@ -16911,7 +16947,7 @@
       "lastAge": "Jurassic",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["Bivalve", "Gastropod", "Crustacean", "Horseshoe crab", "Echinoderm", "Chelicerate"],
+      "prey": ["Bivalve", "Gastropod", "Crustacean", "Horseshoe crab", "Echinoderm", "Chelicerate", "pentacrinites_fossilis"],
       "sizeCm": 150,
       "startingPopulation": 300,
       "playable": true,
@@ -17210,7 +17246,7 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 1,
-      "mapHip": 0.55,
+      "mapHip": 0.74,
       "colonySize": 3,
       "mapAttack": "Bite",
       "mapDefense": "Scatter",
@@ -17618,7 +17654,7 @@
       "model": "Models/Species/ThoatheriumMinusculum",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.51,
+      "mapHip": 0.56,
       "mapGait": "Run",
       "colonySize": 3,
       "mapDefense": "Scatter",
@@ -17632,7 +17668,7 @@
         { "gene": "vision_acuity", "expression": 0.6 },
         { "gene": "reproduction_rate", "expression": 0.6 }
       ],
-      "description": "A small, lightly built hoofed mammal of Miocene Patagonia, about 70 cm long, belonging to the litopterns, a South American group unrelated to horses. It evolved a single-toed foot even more reduced than a modern horse's, with the side toes shrunk to tiny splints. It was fast and nimble on its long, thin legs, but small and defenceless if caught."
+      "description": "A small, lightly built hoofed mammal of Miocene Patagonia, about 70 cm long, belonging to the litopterns, a South American group unrelated to horses. It evolved a single-toed foot even more reduced than a modern horse's: the side toes were shrunk to tiny nubs, without even the splint bones a horse keeps. It was fast and nimble on its long, thin legs, but small and defenceless if caught."
     },
     {
       "id": "carcharodon_hastalis",
@@ -18276,7 +18312,7 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 1,
-      "mapHip": 0.48,
+      "mapHip": 0.52,
       "colonySize": 1,
       "mapAttack": "Strike",
       "attack": 9,
@@ -18308,7 +18344,9 @@
       "model": "Models/Species/SarkastodonMongoliensis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.29,
+      "mapHip": 0.38,
+      "mapLegFront": 0.21,
+      "mapLegRear": 0.6,
       "colonySize": 1,
       "mapAttack": "Bite",
       "attack": 10,
@@ -18321,7 +18359,7 @@
         { "gene": "heat_tolerance", "expression": 0.4 },
         { "gene": "land_speed", "expression": 0.2 }
       ],
-      "description": "A giant oxyaenid from the late Eocene of Mongolia, a bear-sized and bear-shaped meat-eater about 3 m long that may have weighed 800 kg. Its broad skull held huge canines and blunt, crushing cheek teeth that could crack bones and turtle shells. Its bite was devastating, but it walked flat-footed on short legs and could not chase down fast prey."
+      "description": "A giant oxyaenid from the middle to late Eocene of Mongolia, a bear-sized and bear-shaped meat-eater about 3 m long that may have weighed 800 kg. Its broad skull held huge canines and blunt, crushing cheek teeth that could crack bones and turtle shells. Its bite was devastating, but it walked flat-footed on short legs and could not chase down fast prey."
     },
     {
       "id": "titanonarke_molini",
@@ -18375,7 +18413,9 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.43,
+      "mapHip": 0.52,
+      "mapLegFront": 0.27,
+      "mapLegRear": 0.53,
       "colonySize": 1,
       "mapAttack": "Charge",
       "attack": 7,
@@ -18406,7 +18446,9 @@
       "model": "Models/Species/EmbolotheriumAndrewsi",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.24,
+      "mapHip": 0.37,
+      "mapLegFront": 0.45,
+      "mapLegRear": 0.86,
       "colonySize": 1,
       "mapAttack": "Ram",
       "mapDefense": "Brace",
@@ -18552,7 +18594,7 @@
         { "gene": "vision_acuity", "expression": 0.7 },
         { "gene": "swimming_speed", "expression": 0.2 }
       ],
-      "description": "A giant bony-toothed bird from the early Eocene coasts of England, with long, narrow wings spanning perhaps 4-5 m. Like a huge albatross it glided for days over the open sea, snatching fish and squid with a long bill lined with sharp bony spikes. It covered vast distances with ease, but its hollow bones made it fragile."
+      "description": "A giant bony-toothed bird from the early Eocene coasts of England, with long, narrow wings spanning about 5-6 m. Like a huge albatross it glided for days over the open sea, snatching fish and squid with a long bill lined with sharp bony spikes. It covered vast distances with ease, but its hollow bones made it fragile."
     },
     {
       "id": "anthropornis_nordenskjoeldi",
@@ -18606,7 +18648,9 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.41,
+      "mapHip": 0.4,
+      "mapLegFront": 0.39,
+      "mapLegRear": 0.82,
       "colonySize": 3,
       "mapDefense": "Scatter",
       "attack": 2,
@@ -18666,7 +18710,7 @@
       "prey": ["Termite", "Fly", "Beetle", "Cricket", "Cockroach", "Aphid"],
       "mainDiet": "Carnivore",
       "tags": ["Burrower"],
-      "sizeCm": 5,
+      "sizeCm": 6,
       "startingPopulation": 100000,
       "playable": true,
       "model": "Models/Species/TitanomyrmaGigantea",
@@ -18763,7 +18807,7 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Savanna", "Steppe"],
       "diet": "Carnivore",
-      "prey": ["Dicynodont therapsid", "Pareiasaur"],
+      "prey": ["Dicynodont therapsid", "Pareiasaur", "Anomodont therapsid"],
       "sizeCm": 300,
       "startingPopulation": 30,
       "playable": true,
@@ -18795,7 +18839,7 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Savanna", "Steppe"],
       "diet": "Carnivore",
-      "prey": ["Dicynodont therapsid", "diictodon_feliceps"],
+      "prey": ["Dicynodont therapsid", "diictodon_feliceps", "Anomodont therapsid"],
       "sizeCm": 100,
       "startingPopulation": 150,
       "playable": true,
@@ -18828,7 +18872,7 @@
       "lastAge": "Permian",
       "habitats": ["Wetland", "Plain"],
       "diet": "Carnivore",
-      "prey": ["Dinocephalian therapsid", "estemmenosuchus_uralensis", "estemmenosuchus_mirabilis", "Dicynodont therapsid", "Pareiasaur"],
+      "prey": ["Dinocephalian therapsid", "estemmenosuchus_uralensis", "estemmenosuchus_mirabilis", "Dicynodont therapsid", "Pareiasaur", "Anomodont therapsid"],
       "sizeCm": 250,
       "startingPopulation": 30,
       "playable": true,
@@ -18860,7 +18904,7 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Savanna"],
       "diet": "Carnivore",
-      "prey": ["Dicynodont therapsid", "diictodon_feliceps", "Insect"],
+      "prey": ["Dicynodont therapsid", "diictodon_feliceps", "Insect", "Anomodont therapsid"],
       "sizeCm": 45,
       "startingPopulation": 300,
       "playable": true,
@@ -18986,13 +19030,13 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Desert", "Steppe"],
       "diet": "Herbivore",
-      "sizeCm": 60,
+      "sizeCm": 100,
       "startingPopulation": 250,
       "playable": true,
       "model": "Models/Species/Elginia",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.45,
+      "mapHip": 0.4,
       "colonySize": 2,
       "mapDefense": "Brace",
       "attack": 2,
@@ -19005,7 +19049,7 @@
         { "gene": "land_speed", "expression": 0.15 },
         { "gene": "heat_tolerance", "expression": 0.4 }
       ],
-      "description": "A small pareiasaur, only about 60 centimetres long, from the Late Permian of northern Scotland, around 255 million years ago. Its compact, armoured body was studded with bony knobs, and its head bristled with the most elaborate set of horns and spikes of any pareiasaur, including a pair of long horns at the back of the skull. A slow plant-eater, it relied on this spiky armour rather than speed, which made it a very painful mouthful for any predator."
+      "description": "A small pareiasaur, only about 1 metre long, from the Late Permian of northern Scotland, around 255 million years ago. Its compact, armoured body was studded with bony knobs, and its head bristled with the most elaborate set of horns and spikes of any pareiasaur, including a pair of long horns at the back of the skull. A slow plant-eater, it relied on this spiky armour rather than speed, which made it a very painful mouthful for any predator."
     },
     {
       "id": "bunostegos_akokanensis",
@@ -19132,7 +19176,7 @@
         { "gene": "vision_acuity", "expression": 0.5 },
         { "gene": "land_speed", "expression": 0.3 }
       ],
-      "description": "A stocky, land-living amphibian about 40 centimetres long from the Early Permian of Texas and Oklahoma, around 280 million years ago. It had a large, broad head with big eyes and a large ear notch, and a double row of interlocking bony plates ran down its back like a shield. Better armoured than almost any other amphibian of its size, it hunted insects and small animals on land and was tough for predators to crack."
+      "description": "A stocky, land-living amphibian about 40 centimetres long from the Early Permian of Texas and Oklahoma, around 280 million years ago. It had a large, broad head with big eyes and a large ear notch, and a row of interlocking bony plates, in two stacked layers, ran down its spine like a shield. Better armoured than almost any other amphibian of its size, it hunted insects and small animals on land and was tough for predators to crack."
     },
     {
       "id": "glaurung_schneideri",
@@ -19168,7 +19212,7 @@
         { "gene": "carnivory", "expression": 0.6 },
         { "gene": "vision_acuity", "expression": 0.6 }
       ],
-      "description": "A gliding reptile about 40 centimetres long from the Late Permian of Germany, around 256 million years ago, named after Glaurung, the first of the dragons in Tolkien's tales. Long rods of bone growing from its flanks supported skin wings that let it glide swiftly from tree to tree, and the back of its skull bore a broad frill of spikes. It hunted insects in the trees and escaped danger by launching into the air, but its delicate body could not take much punishment."
+      "description": "A gliding reptile about 40 centimetres long from the Late Permian of Germany, around 256 million years ago, named after Glaurung, the first of the dragons in Tolkien's tales. Long rods of bone growing from its flanks supported skin wings that let it glide swiftly from tree to tree, two large, flat horns projected straight back from the back of its skull, and its cheeks bore rounded spines. It hunted insects in the trees and escaped danger by launching into the air, but its delicate body could not take much punishment."
     },
     {
       "id": "dunbaria_fasciipennis",
@@ -19632,10 +19676,10 @@
       "commonName": "Parioscorpio",
       "scientificName": "Parioscorpio venator",
       "kingdom": "Animalia",
-      "group": "Scorpion",
+      "group": "Arthropod",
       "firstAge": "Silurian",
       "lastAge": "Silurian",
-      "habitats": ["SaltWater", "Wetland"],
+      "habitats": ["SaltWater"],
       "diet": "Carnivore",
       "prey": ["Ostracod", "Annelid", "deiphon_forbesi", "aquilonifer_spinosus", "haliestes_dasos"],
       "sizeCm": 2.5,
@@ -19644,7 +19688,7 @@
       "model": "Models/Species/ParioscorpioVenator",
       "mapStyle": "Swim",
       "colonySize": 3,
-      "mapAttack": "Sting",
+      "mapAttack": "Bite",
       "mapDefense": "Rear",
       "attack": 4,
       "defense": 3,
@@ -19652,11 +19696,10 @@
       "moves": 2,
       "genes": [
         { "gene": "carnivory", "expression": 0.9 },
-        { "gene": "toxin_production", "expression": 0.9 },
         { "gene": "vision_acuity", "expression": 0.6 },
         { "gene": "armor_thickness", "expression": 0.4 }
       ],
-      "description": "One of the oldest known scorpions, about 2.5 cm long, from the Early Silurian of Wisconsin, about 437 million years ago. It already had grasping pincers, large eyes and a curled tail ending in a sting, and its heart and blood vessels were arranged much like those of living scorpions. It probably hunted small animals in shallow water and at the shoreline. Tiny and fragile, it packed a dangerous sting for its size."
+      "description": "A small sea-floor arthropod 1.6-4.5 cm long from the Early Silurian of Wisconsin, about 437 million years ago. First described in 2020 as the oldest known scorpion, it was re-studied and turned out to be an early arthropod of uncertain kinship, not a scorpion. It had a broad head shield with small eyes, a pair of large grasping forelimbs, an oval body of 14 segments with pointed edges, and three spines at the tail end. It probably lay in wait and seized small prey, like a water bug."
     },
     {
       "id": "bunodes_lunula",
@@ -20036,7 +20079,7 @@
         { "gene": "burrowing", "expression": 0.5 },
         { "gene": "toxin_production", "expression": 0.4 }
       ],
-      "description": "A small millipede from near Stonehaven in Scotland, dated to about 425 million years ago, one of the oldest land animals known. Its body rings carry spiracles, the openings of breathing tubes, the earliest direct evidence of an animal breathing air. It lived among the first low plants beside lakes and fed on rotting plant matter; like living millipedes it could probably curl up inside its hard rings when attacked."
+      "description": "A small millipede from near Stonehaven in Scotland, between about 430 and 414 million years old (its exact age is debated), one of the oldest land animals known. Its body rings carry spiracles, the openings of breathing tubes, the earliest direct evidence of an animal breathing air. It lived among the first low plants beside lakes and fed on rotting plant matter; like living millipedes it could probably curl up inside its hard rings when attacked."
     },
     {
       "id": "smok_wawelski",
@@ -20112,7 +20155,7 @@
       "lastAge": "Triassic",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["Ichthyosaur", "Sauropterygian", "Thalattosaur", "Bony fish", "Cephalopod", "Marine reptile"],
+      "prey": ["Ichthyosaur", "Sauropterygian", "Thalattosaur", "Bony fish", "Cephalopod", "Marine reptile", "Hupehsuchian", "Ichthyosauriform"],
       "sizeCm": 860,
       "startingPopulation": 15,
       "playable": true,
@@ -20386,7 +20429,7 @@
         { "gene": "vision_acuity", "expression": 0.7 },
         { "gene": "endothermy", "expression": 0.5 }
       ],
-      "description": "One of the oldest pterosaurs, with a wingspan of about 1.2 metres, from the Late Triassic of the Austrian Alps about 210 million years ago. It had a long, stiff tail, jaws with large front fangs and many small multi-cusped teeth behind, and a thin bony crest along the top of its snout. A quick, agile flier, it probably snatched fish and other small prey."
+      "description": "One of the oldest pterosaurs, with a wingspan of about 1.2 metres, from the Late Triassic of the Austrian Alps about 210 million years ago. It had a long, flexible tail, jaws with large front fangs and many small multi-cusped teeth behind, and a thin bony crest along the top of its snout. A quick, agile flier, it probably snatched fish and other small prey."
     },
     {
       "id": "terrestrisuchus_gracilis",
@@ -20471,7 +20514,7 @@
       "model": "Models/Species/Drepanosaurus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.5,
+      "mapHip": 0.42,
       "colonySize": 2,
       "mapAttack": "Strike",
       "attack": 5,
@@ -20491,7 +20534,7 @@
       "commonName": "Hupehsuchus",
       "scientificName": "Hupehsuchus nanchangensis",
       "kingdom": "Animalia",
-      "group": "Ichthyosaur",
+      "group": "Hupehsuchian",
       "firstAge": "Triassic",
       "lastAge": "Triassic",
       "habitats": ["SaltWater"],
@@ -20501,6 +20544,7 @@
       "playable": true,
       "model": "Models/Species/Hupehsuchus",
       "mapStyle": "Swim",
+      "mapSwim": "Tail",
       "mapUndulate": true,
       "colonySize": 3,
       "attack": 1,
@@ -20544,7 +20588,7 @@
         { "gene": "lateral_line", "expression": 0.7 },
         { "gene": "armor_thickness", "expression": 0.5 }
       ],
-      "description": "A flat, armoured amphibian about 1 metre long that lived on the bottom of Late Triassic lakes and rivers in Germany and Greenland, about 210 million years ago. It had a very broad, short head with small eyes on top, and kept three pairs of feathery external gills throughout its life. Well camouflaged on the bottom, it ambushed passing prey, snapping by lifting its skull rather than dropping its lower jaw."
+      "description": "A flat, armoured amphibian about 1 metre long that lived on the bottom of Middle and Late Triassic lakes and rivers in Germany and Greenland, about 240 to 210 million years ago. It had a very broad, short head with small eyes on top, and kept three pairs of feathery external gills throughout its life. Well camouflaged on the bottom, it ambushed passing prey, snapping by lifting its skull rather than dropping its lower jaw."
     },
     {
       "id": "trucidocynodon_riograndensis",
@@ -20563,7 +20607,7 @@
       "model": "Models/Species/Trucidocynodon",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.55,
+      "mapHip": 0.67,
       "mapGait": "Run",
       "colonySize": 2,
       "mapAttack": "Pounce",
@@ -21057,7 +21101,7 @@
       "commonName": "Gogia",
       "scientificName": "Gogia spiralis",
       "kingdom": "Animalia",
-      "group": "Cystoid",
+      "group": "Eocrinoid",
       "firstAge": "Cambrian",
       "lastAge": "Cambrian",
       "habitats": ["SaltWater"],
@@ -21149,7 +21193,7 @@
       "lastAge": "Cambrian",
       "habitats": ["SaltWater"],
       "diet": "Filter feeder",
-      "sizeCm": 3,
+      "sizeCm": 2,
       "startingPopulation": 500,
       "playable": true,
       "model": "Models/Species/Dinomischus",
@@ -21365,7 +21409,7 @@
         { "gene": "armor_thickness", "expression": 0.7 },
         { "gene": "carnivory", "expression": 0.3 }
       ],
-      "description": "A colonial rugose coral that built thickets in the warm, clear Early Carboniferous seas of Europe, about 340 million years ago. Its colonies were bundles of slender stony tubes, each less than a centimetre wide and home to one polyp, growing up side by side and branching into clumps tens of centimetres across. The polyps caught plankton with their stinging tentacles, and the fossil colonies are among the most familiar fossils of Carboniferous limestones."
+      "description": "A colonial rugose coral that grew in the warm, clear Early Carboniferous seas of Europe, about 340 million years ago. Its colonies were massive, rounded heads tens of centimetres across, made of many-sided stony tubes packed wall to wall, each less than a centimetre wide and home to one polyp, so that the surface looked like a honeycomb of star-patterned cups. The polyps caught plankton with their stinging tentacles, and the fossil colonies are among the most familiar fossils of Carboniferous limestones."
     },
     {
       "id": "archaeocidaris_wortheni",
@@ -21430,13 +21474,13 @@
       "commonName": "Bojophlebia",
       "scientificName": "Bojophlebia prokopi",
       "kingdom": "Animalia",
-      "group": "Mayfly",
+      "group": "Early insect",
       "firstAge": "Carboniferous",
       "lastAge": "Carboniferous",
       "habitats": ["Wetland", "Rainforest"],
       "diet": "Herbivore",
       "tags": ["Flyer"],
-      "sizeCm": 45,
+      "sizeCm": 40,
       "startingPopulation": 600,
       "playable": true,
       "model": "Models/Species/Bojophlebia",
@@ -21455,7 +21499,7 @@
         { "gene": "herbivory", "expression": 0.5 },
         { "gene": "vision_acuity", "expression": 0.4 }
       ],
-      "description": "One of the largest mayfly-like insects ever, with a wingspan of about 45 centimetres, from Late Carboniferous rocks near Prague in the Czech Republic, about 310 million years old. It had two pairs of broad wings of similar size that it could not fold back over its body, a slender body and long tail filaments. It is thought to be an early relative of the mayflies, the oldest surviving branch of winged insects, and its young probably grew up in the swamp waters."
+      "description": "One of the largest mayfly-like insects ever, with a wingspan of about 40 centimetres, from Late Carboniferous rocks near Prague in the Czech Republic, about 310 million years old. It had two pairs of broad wings of similar size that it could not fold back over its body, and a slender body. It is thought to be an early relative of the mayflies, the oldest surviving branch of winged insects, and its young probably grew up in the swamp waters."
     },
     {
       "id": "acantherpestes_major",
@@ -21649,7 +21693,7 @@
       "commonName": "Belantsea",
       "scientificName": "Belantsea montana",
       "kingdom": "Animalia",
-      "group": "Chimaera",
+      "group": "Holocephalan",
       "firstAge": "Carboniferous",
       "lastAge": "Carboniferous",
       "habitats": ["SaltWater"],
@@ -21660,6 +21704,7 @@
       "playable": true,
       "model": "Models/Species/Belantsea",
       "mapStyle": "Swim",
+      "mapSwim": "Tail",
       "wingBeat": 0.6,
       "wingRoot": 0.3,
       "colonySize": 3,
@@ -22211,7 +22256,7 @@
       "lastAge": "Cretaceous",
       "habitats": ["FreshWater", "Wetland"],
       "diet": "Carnivore",
-      "prey": ["Bony fish", "Lobe-finned fish"],
+      "prey": ["Bony fish", "Lobe-finned fish", "mawsonia_gigas"],
       "sizeCm": 400,
       "startingPopulation": 60,
       "playable": true,
@@ -22240,7 +22285,7 @@
       "commonName": "Mawsonia",
       "scientificName": "Mawsonia gigas",
       "kingdom": "Animalia",
-      "group": "Lobe-finned fish",
+      "group": "Coelacanth",
       "firstAge": "Cretaceous",
       "lastAge": "Cretaceous",
       "habitats": ["FreshWater", "SaltWater"],
@@ -22936,9 +22981,9 @@
       "description": "A slender spiny shark about 30 centimetres long from the Middle Devonian lakes of Scotland, about 390 million years ago. A sharp spine stood in front of each fin and its body was covered in tiny scales. It had no teeth and swam with its large mouth open, gulping small swimming prey, often in big shoals."
     },
     {
-      "id": "groenlandaspis_antarcticus",
+      "id": "groenlandaspis_antarctica",
       "commonName": "Groenlandaspis",
-      "scientificName": "Groenlandaspis antarcticus",
+      "scientificName": "Groenlandaspis antarctica",
       "kingdom": "Animalia",
       "group": "Placoderm",
       "firstAge": "Devonian",
@@ -23022,7 +23067,7 @@
         { "gene": "reproduction_rate", "expression": 0.6 },
         { "gene": "lateral_line", "expression": 0.45 }
       ],
-      "description": "A slender, eel-like jawless fish about 12 centimetres long from the Late Devonian of Miguasha in Quebec, about 380 million years ago. It had no armour, a long fin fold under its body and as many as 30 gill openings in a row. It fed on tiny particles and plankton and is one of the last of the anaspid-like fishes."
+      "description": "A slender, eel-like jawless fish about 12 centimetres long from the Late Devonian of Miguasha in Quebec, about 380 million years ago. It had no armour, a pair of fins side by side under the rear of its body and as many as 30 gill openings in a row. It fed on tiny particles and plankton and is one of the last of the anaspid-like fishes."
     },
     {
       "id": "palmatolepis_gigas",
@@ -23060,7 +23105,7 @@
       "commonName": "Palaeopalaemon",
       "scientificName": "Palaeopalaemon newberryi",
       "kingdom": "Animalia",
-      "group": "Prawn",
+      "group": "Lobster",
       "firstAge": "Devonian",
       "lastAge": "Devonian",
       "habitats": ["SaltWater"],
@@ -23083,7 +23128,7 @@
         { "gene": "chemoreception", "expression": 0.6 },
         { "gene": "swimming_speed", "expression": 0.4 }
       ],
-      "description": "The oldest known decapod crustacean, a small lobster-like shrimp about 6 centimetres long from the Late Devonian seas of North America, about 365 million years ago. It had a hard shell, slender claws and long antennae. It crept over the muddy sea floor, picking up small animals and carrion, the first of the line that led to shrimps, lobsters and crabs."
+      "description": "The oldest known decapod crustacean, a small early lobster, related to the blind deep-sea polychelid lobsters, about 6 centimetres long from the Late Devonian seas of North America, about 365 million years ago. It had a hard shell, slender claws and long antennae. It crept over the muddy sea floor, picking up small animals and carrion, the first of the line that led to shrimps, lobsters and crabs."
     },
     {
       "id": "weinbergina_opitzi",
@@ -23574,7 +23619,7 @@
         { "gene": "burrowing", "expression": 0.3 },
         { "gene": "reproduction_rate", "expression": 0.5 }
       ],
-      "description": "A small cup- or bag-shaped animal a few centimetres high from Namibia, about 545 million years old. Its walls were quilted into narrow tube-like chambers that zig-zagged up the sides, and it lived partly buried in the sand. It belonged to the same strange group as Ernietta and Pteridinium."
+      "description": "A small cone-shaped animal 5 to 9 centimetres long from Namibia, about 545 million years old. Its soft wall was folded into 27 to 40 lengthwise ridges running from its blunt tip up to the open top, and it lived partly buried in the sand. It belonged to the same strange group as Ernietta and Pteridinium."
     },
     {
       "id": "aspidella_terranovica",
@@ -23670,7 +23715,7 @@
       "lastAge": "Ediacaran",
       "habitats": ["SaltWater"],
       "diet": "Filter feeder",
-      "sizeCm": 3,
+      "sizeCm": 1.5,
       "startingPopulation": 400,
       "playable": true,
       "model": "Models/Species/Albumares",
@@ -23685,7 +23730,7 @@
         { "gene": "filter_feeding", "expression": 0.6 },
         { "gene": "reproduction_rate", "expression": 0.5 }
       ],
-      "description": "A small, flat disc about 3 cm across from the White Sea coast of Russia, about 555 million years old, built on three-fold symmetry like its relative Tribrachidium. Three grooves met at its centre, fine branching channels ran out from them, and its edge carried a fringe of slender rays. The channels may have carried water and food through its body."
+      "description": "A small, flat disc about 1 to 1.5 cm across from the White Sea coast of Russia, about 555 million years old, built on three-fold symmetry like its relative Tribrachidium. Three grooves met at its centre, fine branching channels ran out from them, and its edge carried a fringe of slender rays. The channels may have carried water and food through its body."
     },
     {
       "id": "anfesta_stankovskii",
@@ -23781,7 +23826,7 @@
       "lastAge": "Ediacaran",
       "habitats": ["SaltWater"],
       "diet": "Detritivore",
-      "sizeCm": 4,
+      "sizeCm": 3,
       "startingPopulation": 400,
       "playable": true,
       "model": "Models/Species/Marywadea",
@@ -23797,7 +23842,7 @@
         { "gene": "swimming_speed", "expression": 0.4 },
         { "gene": "chemoreception", "expression": 0.4 }
       ],
-      "description": "An oval, flattened animal about 4 cm long from South Australia, about 555 million years old, like a broader relative of Spriggina. A crescent-shaped head shield sat at the front and many fine segments ran back on either side of the midline. It crawled over the microbial mats feeding on them, and is named after the Australian palaeontologist Mary Wade."
+      "description": "An oval, flattened animal about 3 cm long from South Australia, about 555 million years old, like a broader relative of Spriggina. A crescent-shaped head shield sat at the front and many fine segments ran back on either side of the midline. It crawled over the microbial mats feeding on them, and is named after the Australian palaeontologist Mary Wade."
     },
     {
       "id": "praecambridium_sigillum",
@@ -23809,7 +23854,7 @@
       "lastAge": "Ediacaran",
       "habitats": ["SaltWater"],
       "diet": "Detritivore",
-      "sizeCm": 0.6,
+      "sizeCm": 0.5,
       "sizeRange": [0.3, 0.5],
       "startingPopulation": 700,
       "playable": true,
@@ -23954,7 +23999,7 @@
       "lastAge": "Ediacaran",
       "habitats": ["SaltWater"],
       "diet": "Filter feeder",
-      "sizeCm": 4,
+      "sizeCm": 2,
       "startingPopulation": 400,
       "playable": true,
       "model": "Models/Species/Sinotubulites",
@@ -23970,7 +24015,7 @@
         { "gene": "armor_thickness", "expression": 0.7 },
         { "gene": "reproduction_rate", "expression": 0.4 }
       ],
-      "description": "A calcified tube a few centimetres long from China, Namibia and other places, about 545 million years old. Its wall was built of many thin, wrinkled layers nested one inside the next, and it lived beside Cloudina in some of the first reefs built by animals with skeletons. Its mineral tube made it hard to crush, an early defence against the first predators."
+      "description": "A calcified tube up to about 2 centimetres long from China, Namibia and other places, about 545 million years old. Its wall was built of many thin, wrinkled layers nested one inside the next, and it lived beside Cloudina in some of the first reefs built by animals with skeletons. Its mineral tube made it hard to crush, an early defence against the first predators."
     },
     {
       "id": "conotubus_hemiannulatus",
@@ -24237,7 +24282,7 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 1,
-      "mapHip": 0.55,
+      "mapHip": 0.71,
       "colonySize": 3,
       "mapDefense": "Scatter",
       "attack": 2,
@@ -24335,7 +24380,7 @@
       "model": "Models/Species/Protosuchus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.5,
+      "mapHip": 0.77,
       "mapGait": "Run",
       "colonySize": 2,
       "mapAttack": "Bite",
@@ -24424,7 +24469,7 @@
       "lastAge": "Jurassic",
       "habitats": ["Wetland", "Rainforest"],
       "diet": "Carnivore",
-      "prey": ["Aphid", "Silverfish", "Earwig", "Flea", "Scorpionfly", "Caddisfly", "Butterfly", "Fly"],
+      "prey": ["Aphid", "Silverfish", "Earwig", "Flea", "Scorpionfly", "Caddisfly", "Butterfly", "Fly", "archaeolepis_mane"],
       "sizeCm": 5,
       "startingPopulation": 5000,
       "playable": true,
@@ -24487,7 +24532,7 @@
       "lastAge": "Jurassic",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["Bivalve", "Gastropod", "Echinoderm", "Crustacean"],
+      "prey": ["Bivalve", "Gastropod", "Echinoderm", "Crustacean", "pentacrinites_fossilis"],
       "sizeCm": 35,
       "startingPopulation": 1500,
       "playable": true,
@@ -24575,7 +24620,7 @@
       "commonName": "Undina",
       "scientificName": "Undina penicillata",
       "kingdom": "Animalia",
-      "group": "Lobe-finned fish",
+      "group": "Coelacanth",
       "firstAge": "Jurassic",
       "lastAge": "Jurassic",
       "habitats": ["SaltWater"],
@@ -24664,7 +24709,7 @@
       "commonName": "Gryphaea",
       "scientificName": "Gryphaea arcuata",
       "kingdom": "Animalia",
-      "group": "Early bivalve",
+      "group": "Oyster",
       "firstAge": "Jurassic",
       "lastAge": "Jurassic",
       "habitats": ["SaltWater"],
@@ -24750,7 +24795,7 @@
       "commonName": "Archaeolepis",
       "scientificName": "Archaeolepis mane",
       "kingdom": "Animalia",
-      "group": "Butterfly",
+      "group": "Moth",
       "firstAge": "Jurassic",
       "lastAge": "Jurassic",
       "habitats": ["Rainforest", "Plain", "Wetland"],
@@ -24794,7 +24839,7 @@
       "model": "Models/Species/SahelanthropusTchadensis",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.46,
+      "mapHip": 0.47,
       "colonySize": 3,
       "attack": 3,
       "defense": 3,
@@ -24824,7 +24869,7 @@
       "model": "Models/Species/ProconsulAfricanus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.49,
+      "mapHip": 0.45,
       "colonySize": 2,
       "attack": 2,
       "defense": 2,
@@ -24854,7 +24899,7 @@
       "model": "Models/Species/MesopithecusPentelicus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.54,
+      "mapHip": 0.53,
       "colonySize": 4,
       "attack": 2,
       "defense": 1,
@@ -25331,7 +25376,7 @@
       "mapStyle": "Ground",
       "mapDefense": "Mob",
       "mapLegs": 3,
-      "mapHip": 0.36,
+      "mapHip": 0.26,
       "colonySize": 8,
       "attack": 1,
       "defense": 2,
@@ -25471,7 +25516,7 @@
         { "gene": "parental_care", "expression": 0.7 },
         { "gene": "heat_tolerance", "expression": 0.4 }
       ],
-      "description": "An extinct banded penguin from the Late Miocene coasts of Peru and Chile, larger than its living relative the Humboldt penguin. It had a long, dagger-like bill for catching fish and probably the black breast band of its living kin. It nested on warm desert shores beside a cold, fish-rich current."
+      "description": "An extinct banded penguin from the Late Miocene coasts of Peru and Chile, larger than its living relative the Humboldt penguin. It had a long, heavy bill, sturdier than its living relatives', for catching fish and probably the black breast band of its living kin. It nested on warm desert shores beside a cold, fish-rich current."
     },
     {
       "id": "furca_mauritanica",
@@ -25600,7 +25645,7 @@
       "lastAge": "Ordovician",
       "habitats": ["SaltWater"],
       "diet": "Scavenger",
-      "sizeCm": 3,
+      "sizeCm": 13,
       "startingPopulation": 700,
       "playable": true,
       "model": "Models/Species/TremaglaspisUnite",
@@ -25616,7 +25661,7 @@
         { "gene": "decomposition", "expression": 0.4 },
         { "gene": "vision_acuity", "expression": 0.3 }
       ],
-      "description": "An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, a few centimetres long. It had a smooth, semicircular head shield with long side spines, eleven body segments with spiny tips and a long, slender tail spine. It crawled over the sea floor scavenging dead animals and other scraps."
+      "description": "An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, up to about 13 cm long. It had a broad, rounded head shield without cheek spines, eleven body segments, the rear ones ending in spiny tips and a long, slender tail spine. It crawled over the sea floor scavenging dead animals and other scraps."
     },
     {
       "id": "caryocaris_wrightii",
@@ -26156,7 +26201,7 @@
         { "gene": "heat_tolerance", "expression": 0.6 },
         { "gene": "parental_care", "expression": 0.6 }
       ],
-      "description": "An early relative of elephants from the late Eocene and early Oligocene swamp forests of Egypt, about 2.5 m long and 1.3 m tall at the shoulder. It probably had a short trunk, with a pair of short tusks in the upper jaw and flat, shovel-like lower teeth for cutting and scooping up water plants. It shows how the trunk and tusks of elephants began."
+      "description": "An early relative of elephants from the late Eocene and early Oligocene swamp forests of Egypt, about 2.5 m long, 1.7 m tall at the shoulder and about 1.2 tonnes in weight. It probably had a short trunk, with a pair of short tusks in the upper jaw and flat, shovel-like lower teeth for cutting and scooping up water plants. It shows how the trunk and tusks of elephants began."
     },
     {
       "id": "eurotamandua_joresi",
@@ -26175,7 +26220,9 @@
       "model": "Models/Species/EurotamanduaJoresi",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.25,
+      "mapHip": 0.55,
+      "mapLegFront": 0.25,
+      "mapLegRear": 0.61,
       "colonySize": 2,
       "mapAttack": "Strike",
       "mapDefense": "Rear",
@@ -26208,7 +26255,9 @@
       "model": "Models/Species/AiluravusMacrurus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.2,
+      "mapHip": 0.24,
+      "mapLegFront": 0.18,
+      "mapLegRear": 0.48,
       "colonySize": 3,
       "mapDefense": "Scatter",
       "attack": 1,
@@ -26271,7 +26320,9 @@
       "model": "Models/Species/TaeniolabisTaoensis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.18,
+      "mapHip": 0.45,
+      "mapLegFront": 0.27,
+      "mapLegRear": 0.66,
       "colonySize": 2,
       "mapAttack": "Bite",
       "mapDefense": "Brace",
@@ -26304,6 +26355,8 @@
       "mapStyle": "Ground",
       "mapLegs": 2,
       "mapHip": 0.32,
+      "mapLegFront": 0.36,
+      "mapLegRear": 0.85,
       "colonySize": 1,
       "mapAttack": "Charge",
       "mapDefense": "Brace",
@@ -26337,7 +26390,9 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.4,
+      "mapHip": 0.41,
+      "mapLegFront": 0.31,
+      "mapLegRear": 0.68,
       "colonySize": 2,
       "mapAttack": "Bite",
       "attack": 6,
@@ -26368,7 +26423,7 @@
       "model": "Models/Species/ProtocerasCeler",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.43,
+      "mapHip": 0.48,
       "colonySize": 3,
       "mapAttack": "Ram",
       "mapDefense": "Scatter",
@@ -26400,7 +26455,9 @@
       "model": "Models/Species/MerycoidodonCulbertsoni",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.29,
+      "mapHip": 0.39,
+      "mapLegFront": 0.34,
+      "mapLegRear": 0.82,
       "colonySize": 4,
       "mapDefense": "Brace",
       "attack": 2,
@@ -26431,7 +26488,9 @@
       "model": "Models/Species/PezosirenPortelli",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.32,
+      "mapHip": 0.38,
+      "mapLegFront": 0.25,
+      "mapLegRear": 0.66,
       "colonySize": 2,
       "mapDefense": "Brace",
       "attack": 2,
@@ -26465,7 +26524,7 @@
       "model": "Models/Species/LithornisCeletius",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.42,
+      "mapHip": 0.46,
       "colonySize": 3,
       "mapDefense": "Scatter",
       "attack": 2,
@@ -26532,6 +26591,8 @@
       "mapStyle": "Ground",
       "mapLegs": 2,
       "mapHip": 0.26,
+      "mapLegFront": 0.18,
+      "mapLegRear": 0.34,
       "colonySize": 1,
       "mapAttack": "Bite",
       "attack": 4,
@@ -26559,7 +26620,7 @@
       "prey": ["Insect", "Bony fish", "Mollusc"],
       "mainDiet": "Herbivore",
       "tags": ["Surfacer"],
-      "sizeCm": 30,
+      "sizeCm": 22,
       "startingPopulation": 800,
       "playable": true,
       "model": "Models/Species/AllaeochelysCrassesculpta",
@@ -26579,7 +26640,7 @@
         { "gene": "omnivory", "expression": 0.7 },
         { "gene": "heat_tolerance", "expression": 0.6 }
       ],
-      "description": "A freshwater turtle about 30 cm long from the middle Eocene lake of Messel in Germany, a relative of the pig-nosed turtle of New Guinea and Australia, with flipper-like front limbs and a fleshy snout. It ate plants, snails and other small animals. Several pairs were found joined together: they had sunk into the poisonous deep water of the lake while mating, the only fossil vertebrates known to have died in the act."
+      "description": "A freshwater turtle about 22 cm long from the middle Eocene lake of Messel in Germany, a relative of the pig-nosed turtle of New Guinea and Australia, with flipper-like front limbs and a fleshy snout. It ate plants, snails and other small animals. Several pairs were found joined together: they had sunk into the poisonous deep water of the lake while mating, the only fossil vertebrates known to have died in the act."
     },
     {
       "id": "eopelobates_wagneri",
@@ -26752,7 +26813,7 @@
       "habitats": ["Plain", "Hill", "Rainforest"],
       "diet": "Herbivore",
       "tags": ["Pollinator"],
-      "sizeCm": 2.5,
+      "sizeCm": 5,
       "startingPopulation": 15000,
       "playable": true,
       "model": "Models/Species/ProdryasPersephone",
@@ -27023,7 +27084,7 @@
       "commonName": "Janassa",
       "scientificName": "Janassa bituminosa",
       "kingdom": "Animalia",
-      "group": "Chimaera",
+      "group": "Holocephalan",
       "firstAge": "Permian",
       "lastAge": "Permian",
       "habitats": ["SaltWater"],
@@ -27109,7 +27170,7 @@
         { "gene": "armor_thickness", "expression": 0.85 },
         { "gene": "heat_tolerance", "expression": 0.6 }
       ],
-      "description": "A giant clam from the Middle Permian reef lagoons of Japan and the warm Tethys Ocean, around 265 million years ago, up to about a metre across. Its thick central shell was drawn out on both sides into huge, thin, flat wings, so it lay on the sea floor like a boomerang and did not sink into the soft lime mud. Like modern giant clams it may have kept sun-loving algae in its tissues."
+      "description": "A giant clam from the Middle Permian carbonate platforms of Japan and the warm Tethys Ocean, around 265 million years ago, with a shell more than a metre long. The shell was long, flat and shaped like a bamboo leaf: a raised crest over the body at the front and thin, wing-like valves drawn out behind into a long flat flange, so it lay on the sea floor without sinking into the soft lime mud. Its shell was too thick to let light through, so instead of sun-loving algae it may have fed bacteria in its tissues with sulphide-rich water pumped up from the mud."
     },
     {
       "id": "leptodus_americanus",
@@ -27177,7 +27238,7 @@
       "lastAge": "Permian",
       "habitats": ["SaltWater"],
       "diet": "Filter feeder",
-      "sizeCm": 150,
+      "sizeCm": 250,
       "startingPopulation": 400,
       "playable": true,
       "model": "Models/Species/Gigantospongia",
@@ -27192,14 +27253,14 @@
         { "gene": "regeneration", "expression": 0.7 },
         { "gene": "asexual_reproduction", "expression": 0.4 }
       ],
-      "description": "One of the largest sponges of the Permian, from the Middle Permian reefs of west Texas, around 265 million years ago. It grew as a huge, thin, plate-like disc that could be more than a metre across, held up off the reef on a short stalk, and pumped water through countless small pores to filter out food. With no organs to damage, it could survive heavy injuries and regrow."
+      "description": "One of the largest sponges of the Permian, from the Middle Permian Capitan reef of the Guadalupe Mountains in New Mexico and west Texas, around 260 million years ago. It grew as a huge, thin, chalky plate up to about 2.5 metres across but only 1-2 cm thick, spread over the reef like a roof above hollow cavities that sheltered a hidden community of other sponges and small animals. It pumped water through countless fine canals to filter out food. With no organs to damage, it could survive heavy injuries and regrow."
     },
     {
       "id": "deltoblastus_permicus",
       "commonName": "Deltoblastus",
       "scientificName": "Deltoblastus permicus",
       "kingdom": "Animalia",
-      "group": "Echinoderm",
+      "group": "Blastoid",
       "firstAge": "Permian",
       "lastAge": "Permian",
       "habitats": ["SaltWater"],
@@ -27332,7 +27393,7 @@
       "model": "Models/Species/Casea",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.35,
+      "mapHip": 0.5,
       "colonySize": 2,
       "mapDefense": "Brace",
       "attack": 2,
@@ -27416,7 +27477,7 @@
       "commonName": "Suminia",
       "scientificName": "Suminia getmanovi",
       "kingdom": "Animalia",
-      "group": "Dicynodont therapsid",
+      "group": "Anomodont therapsid",
       "firstAge": "Permian",
       "lastAge": "Permian",
       "habitats": ["Rainforest"],
@@ -27483,7 +27544,7 @@
       "lastAge": "Permian",
       "habitats": ["Plain", "Hill"],
       "diet": "Carnivore",
-      "prey": ["Dinocephalian therapsid", "tapinocephalus_atherstonei", "moschops_capensis", "Pareiasaur", "Dicynodont therapsid"],
+      "prey": ["Dinocephalian therapsid", "tapinocephalus_atherstonei", "moschops_capensis", "Pareiasaur", "Dicynodont therapsid", "Anomodont therapsid"],
       "sizeCm": 150,
       "startingPopulation": 40,
       "playable": true,
@@ -28021,7 +28082,7 @@
         { "gene": "parental_care", "expression": 0.85 },
         { "gene": "endothermy", "expression": 0.9 }
       ],
-      "description": "The largest dolphin, also called the killer whale, with males up to 8-9 m long and 6 tonnes and a dorsal fin up to 1.8 m tall. Orcas live in family pods led by old females, each with its own calls and hunting traditions: some eat fish, others work together to wash seals off ice floes or hunt great white sharks and whale calves. They live in every ocean, from the poles to the tropics."
+      "description": "The largest dolphin, also called the killer whale, with males up to 8-9 m long and 6-10 tonnes and a dorsal fin up to 1.8 m tall. Orcas live in family pods led by old females, each with its own calls and hunting traditions: some eat fish, others work together to wash seals off ice floes or hunt great white sharks and whale calves. They live in every ocean, from the poles to the tropics."
     },
     {
       "id": "balaenoptera_musculus",
@@ -28429,7 +28490,7 @@
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
       "prey": ["Crustacean", "Annelid", "Worm"],
-      "sizeCm": 5,
+      "sizeCm": 2.2,
       "startingPopulation": 300,
       "playable": true,
       "model": "Models/Species/ShenacanthusVermiformis",
@@ -28641,7 +28702,7 @@
       "lastAge": "Silurian",
       "habitats": ["SaltWater"],
       "diet": "Scavenger",
-      "sizeCm": 0.5,
+      "sizeCm": 0.52,
       "sizeRange": [0.52, 0.52],
       "startingPopulation": 2000,
       "playable": true,
@@ -29165,7 +29226,7 @@
       "lastAge": "Triassic",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["Bony fish", "Lobe-finned fish", "Crustacean"],
+      "prey": ["Bony fish", "Lobe-finned fish", "Crustacean", "whiteia_woodwardi"],
       "sizeCm": 50,
       "startingPopulation": 300,
       "playable": true,
@@ -29252,7 +29313,7 @@
       "commonName": "Whiteia",
       "scientificName": "Whiteia woodwardi",
       "kingdom": "Animalia",
-      "group": "Lobe-finned fish",
+      "group": "Coelacanth",
       "firstAge": "Triassic",
       "lastAge": "Triassic",
       "habitats": ["SaltWater"],
@@ -29373,7 +29434,7 @@
       "commonName": "Cartorhynchus",
       "scientificName": "Cartorhynchus lenticarpus",
       "kingdom": "Animalia",
-      "group": "Ichthyosaur",
+      "group": "Ichthyosauriform",
       "firstAge": "Triassic",
       "lastAge": "Triassic",
       "habitats": ["SaltWater"],
@@ -29383,6 +29444,7 @@
       "startingPopulation": 600,
       "playable": true,
       "model": "Models/Species/Cartorhynchus",
+      "mapSwim": "Tail",
       "mapStyle": "Swim",
       "mapDefense": "Scatter",
       "colonySize": 4,
@@ -29447,7 +29509,7 @@
       "mapStyle": "Ground",
       "mapDefense": "Scatter",
       "mapLegs": 2,
-      "mapHip": 0.62,
+      "mapHip": 0.54,
       "colonySize": 4,
       "attack": 2,
       "defense": 2,
@@ -29459,7 +29521,7 @@
         { "gene": "group_defense", "expression": 0.4 },
         { "gene": "reproduction_rate", "expression": 0.6 }
       ],
-      "description": "A cat-sized relative of mammals, about 50 centimetres long, from the Middle Triassic of Argentina, about 235 million years ago. Unlike most earlier cynodonts it ate plants, grinding them with broad, ridged cheek teeth, and it had a short, deep head and strong jaw muscles. Many skeletons have been found together, so it may have lived in groups."
+      "description": "A cat-sized relative of mammals, about 50 centimetres long, from the early Late Triassic of Argentina and Brazil, about 235 million years ago. Unlike most earlier cynodonts it ate plants, grinding them with broad, ridged cheek teeth, and it had a short, deep head and strong jaw muscles. Many skeletons have been found together, so it may have lived in groups."
     },
     {
       "id": "proterosuchus_fergusi",
@@ -29479,7 +29541,7 @@
       "mapStyle": "Ground",
       "mapAttack": "Bite",
       "mapLegs": 2,
-      "mapHip": 0.62,
+      "mapHip": 0.46,
       "colonySize": 2,
       "attack": 6,
       "defense": 3,
@@ -29524,7 +29586,7 @@
         { "gene": "armor_thickness", "expression": 0.3 },
         { "gene": "vision_acuity", "expression": 0.6 }
       ],
-      "description": "A small, light predator, about 60 centimetres long, from the Early Triassic of South Africa, about 245 million years ago, close to the common ancestor of crocodiles and dinosaurs. It had a narrow head with sharp, curved teeth, two rows of small bony plates down its back, a long tail and hind legs longer than its arms. It may have run on its hind legs for short bursts when chasing insects and small reptiles."
+      "description": "A small, light predator, about 60 centimetres long, from the Early Triassic of South Africa, about 245 million years ago, close to the common ancestor of crocodiles and dinosaurs. It had a narrow head with sharp, curved teeth, two rows of small bony plates down its back, a long tail and hind legs longer than its arms. It walked on all fours with its legs held partly under the body, like a crocodile's high walk, and hunted insects and small reptiles."
     },
     {
       "id": "trilophosaurus_buettneri",
@@ -29599,7 +29661,7 @@
       "habitats": ["Hill", "Plain"],
       "diet": "Carnivore",
       "prey": ["Insect"],
-      "sizeCm": 30,
+      "sizeCm": 25,
       "startingPopulation": 2000,
       "playable": true,
       "model": "Models/Species/Clevosaurus",
@@ -29618,14 +29680,14 @@
         { "gene": "vision_acuity", "expression": 0.6 },
         { "gene": "climbing", "expression": 0.4 }
       ],
-      "description": "A lizard-like reptile about 30 centimetres long, an early relative of the living tuatara of New Zealand, from the Late Triassic of south-west England, about 205 million years ago. Its teeth were fused to the jawbones and worn into sharp blades for slicing insects and perhaps plants. Thousands of its bones have been found in old cave and crack fillings of limestone islands."
+      "description": "A lizard-like reptile about 25 centimetres long, an early relative of the living tuatara of New Zealand, from the Late Triassic of south-west England, about 205 million years ago. Its teeth were fused to the jawbones and worn into sharp blades for slicing insects and perhaps plants. Thousands of its bones have been found in old cave and crack fillings of limestone islands."
     },
     {
       "id": "lotosaurus_adentus",
       "commonName": "Lotosaurus",
       "scientificName": "Lotosaurus adentus",
       "kingdom": "Animalia",
-      "group": "Rauisuchian pseudosuchian",
+      "group": "Poposauroid pseudosuchian",
       "firstAge": "Triassic",
       "lastAge": "Triassic",
       "habitats": ["Plain", "Savanna", "Wetland"],
@@ -31010,7 +31072,7 @@
       "lastAge": "Cambrian",
       "habitats": ["SaltWater"],
       "diet": "Herbivore",
-      "sizeCm": 0.4,
+      "sizeCm": 0.2,
       "sizeRange": [0.1, 0.24],
       "startingPopulation": 5000,
       "playable": true,
@@ -31914,7 +31976,7 @@
       "mapStyle": "Swarm",
       "colonySize": 8,
       "wingBeat": 15,
-      "wingRoot": 0.18,
+      "wingRoot": 0.25,
       "mapDefense": "Mob",
       "attack": 1,
       "defense": 1,
@@ -32200,7 +32262,7 @@
       "lastAge": "",
       "habitats": ["Wetland", "FreshWater", "Plain"],
       "diet": "Carnivore",
-      "prey": ["Insect", "Fly", "Butterfly", "Mayfly", "Bee", "Social insect"],
+      "prey": ["Insect", "Fly", "Butterfly", "Mayfly", "Bee", "Social insect", "archaeolepis_mane"],
       "tags": ["Flyer"],
       "sizeCm": 10,
       "startingPopulation": 5000,
@@ -32504,7 +32566,7 @@
       "model": "Models/Species/EcitonArmyAnt",
       "mapStyle": "Ground",
       "mapLegs": 3,
-      "mapHip": 0.35,
+      "mapHip": 0.29,
       "colonySize": 10,
       "mapAttack": "Bite",
       "mapDefense": "Mob",
@@ -32622,7 +32684,7 @@
       "lastAge": "",
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
-      "prey": ["esconites_zelus", "aphrodita_aculeata", "arenicola_marina", "spirobranchus_giganteus", "Prawn", "Crab", "True crab", "Krill", "pseudobiceros_hancockanus", "macrostomum_lignano", "Early bivalve"],
+      "prey": ["esconites_zelus", "aphrodita_aculeata", "arenicola_marina", "spirobranchus_giganteus", "Prawn", "Crab", "True crab", "Krill", "pseudobiceros_hancockanus", "macrostomum_lignano", "Early bivalve", "gryphaea_arcuata"],
       "sizeCm": 500,
       "startingPopulation": 3000,
       "playable": true,
@@ -33202,7 +33264,7 @@
       "model": "Models/Species/GoliathBirdeater",
       "mapStyle": "Ground",
       "mapLegs": 4,
-      "mapHip": 0.31,
+      "mapHip": 0.35,
       "colonySize": 2,
       "mapAttack": "Bite",
       "mapDefense": "Rear",
@@ -34153,7 +34215,7 @@
         { "gene": "reproduction_rate", "expression": 0.7 },
         { "gene": "armor_thickness", "expression": 0.6 }
       ],
-      "description": "A mussel-like bivalve about 5-10 cm long from the shallow Carboniferous and Permian seas of North America, with a thick, pointed, slightly twisted shell. It anchored itself to the sea floor and to its neighbours with byssus threads, as mussels do today, and lived in dense clusters in muddy, brackish bays. Packed together in beds, its groups shelter one another."
+      "description": "A mussel-like bivalve about 5-10 cm long from the shallow Carboniferous and Permian seas of North America, with a thick, heavy, almost square shell, taller than long, its pointed beak at the front end of a long straight hinge. It anchored itself to the sea floor and to its neighbours with byssus threads, as mussels do today, and lived in dense clusters in muddy, brackish bays. Packed together in beds, its groups shelter one another."
     },
     {
       "id": "claraia_clarai",
@@ -34220,7 +34282,7 @@
       "group": "Oyster",
       "firstAge": "Paleogene",
       "lastAge": "Paleogene",
-      "habitats": ["SaltWater", "Wetland"],
+      "habitats": ["SaltWater"],
       "diet": "Filter feeder",
       "sizeCm": 35,
       "startingPopulation": 1500,
@@ -34239,7 +34301,7 @@
         { "gene": "reproduction_rate", "expression": 0.6 },
         { "gene": "heat_tolerance", "expression": 0.6 }
       ],
-      "description": "An enormous oyster from the warm Eocene coasts of the Gulf of Mexico, its long, thick, rough shell reaching 30-40 cm and weighing several kilograms. Like oysters today it cemented itself to its neighbours, building massive banks in brackish lagoons and river mouths. Its heavy, layered valves and the reefs they form make its groups very hard to dislodge."
+      "description": "An enormous oyster from the warm Eocene coasts of the Gulf of Mexico, its long, thick, rough shell reaching 30-40 cm and weighing several kilograms. Like oysters today it cemented itself to its neighbours, building massive banks in shallow coastal seas, in more fully marine water than the modern eastern oyster. Its heavy, layered valves and the reefs they form make its groups very hard to dislodge."
     },
     {
       "id": "pinna_nobilis",
@@ -34518,7 +34580,7 @@
       "lastAge": "Jurassic",
       "habitats": ["Rainforest", "Plain", "Wetland"],
       "diet": "Omnivore",
-      "prey": ["Aphid", "Silverfish", "Earwig", "Scorpionfly", "Caddisfly", "Butterfly", "Cicada"],
+      "prey": ["Aphid", "Silverfish", "Earwig", "Scorpionfly", "Caddisfly", "Butterfly", "Cicada", "archaeolepis_mane"],
       "mainDiet": "Herbivore",
       "sizeCm": 7,
       "startingPopulation": 8000,

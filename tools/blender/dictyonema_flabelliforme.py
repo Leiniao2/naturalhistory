@@ -4,7 +4,7 @@ dendroid graptolite colony, for the map (Drift style).
 
 A conical, net-like rhabdosome a few centimetres long hanging apex-up from a thin
 thread (the nema). From the tiny sicula at the apex four primary stipes radiate
-down the cone and fork again and again (4 -> 8 -> 16 -> 32 stipes at the rim). Thin
+down the cone and fork again and again (4 -> 8 -> 16 -> 32 -> 64 stipes at the rim). Thin
 cross-links (dissepiments) join neighbouring stipes at irregular intervals, which
 gives the open mesh its look, and small tooth-like thecae (the zooids' tubes) line
 the inner side of each stipe. The living colony was translucent pale amber; stipes
@@ -31,9 +31,9 @@ import nh_model as nh  # noqa: E402
 SEED = 5
 HEIGHT = 1.05            # apex to rim
 RIM = 0.55               # rim radius
-FORKS = (0.10, 0.26, 0.50)   # dichotomies, as fractions of the height
-STIPE_R = 0.014
-DISSEPIMENT_R = 0.0065
+FORKS = (0.07, 0.18, 0.34, 0.56)   # dichotomies, as fractions of the height (4 -> 64 stipes)
+STIPE_R = 0.0105
+DISSEPIMENT_R = 0.0055
 NEMA_LENGTH = 0.42
 
 AMBER = (0.80, 0.54, 0.24)
@@ -46,7 +46,7 @@ Z_APEX = HEIGHT * 0.5
 
 def surface(t, phi):
     """Point on the colony cone: t = 0 apex .. 1 rim, phi around the axis."""
-    r = RIM * (t ** 0.85) * (1.0 + 0.06 * math.sin(phi * 3.0 + 1.0) * t)
+    r = RIM * (t ** 0.75) * (1.0 + 0.06 * math.sin(phi * 3.0 + 1.0) * t)
     return Vector((r * math.cos(phi), r * math.sin(phi), Z_APEX - HEIGHT * t))
 
 
@@ -92,7 +92,7 @@ def build():
         mb.add(nh.tube(pts, radii, sides=4, cap_start=False, cap_end=t1 >= 1.0), stipe_color)
 
         # thecae: small teeth on the inner face of the stipe, pointing down the cone
-        nt = int((t1 - t0) / 0.075)
+        nt = int((t1 - t0) / 0.10)
         for k in range(nt):
             t = t0 + (t1 - t0) * (k + 0.6) / max(nt, 1)
             if t < 0.06:
@@ -105,8 +105,8 @@ def build():
 
     # dissepiments: cross-links between neighbouring stipes at irregular heights
     leaves = [n for n in nodes if n[1] >= 1.0]
-    mids = [n for n in nodes if n[1] == FORKS[2]]
-    for group, t_lo, t_hi in ((mids, FORKS[1] + 0.05, FORKS[2]), (leaves, FORKS[2] + 0.04, 0.99)):
+    mids = [n for n in nodes if n[1] == FORKS[-1]]
+    for group, t_lo, t_hi in ((mids, FORKS[-2] + 0.04, FORKS[-1]), (leaves, FORKS[-1] + 0.03, 0.99)):
         group = sorted(group, key=lambda n: n[3] % math.tau)
         for i, a in enumerate(group):
             b = group[(i + 1) % len(group)]
@@ -118,7 +118,7 @@ def build():
                     mid.xy *= 0.995
                     mb.add(nh.tube([pa, mid, pb], [DISSEPIMENT_R] * 3, sides=3,
                                    cap_start=False, cap_end=False), AMBER)
-                t += rng.uniform(0.07, 0.12)
+                t += rng.uniform(0.05, 0.09)
 
     # sicula (the founder zooid's cone) at the apex and the nema thread above it
     top = Vector((0, 0, Z_APEX))

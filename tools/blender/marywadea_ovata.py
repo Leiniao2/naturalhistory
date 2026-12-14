@@ -19,13 +19,13 @@ import nh_dickinsonid as dk  # noqa: E402
 SPEC = dk.Spec(
     name="Marywadea",
     half_length=0.82,
-    half_width=0.5,
+    half_width=0.40,
     front_round=2.6,
-    back_round=1.9,
+    back_round=2.6,
     widest=-0.1,
-    isomers=30,
-    rows_per=3,
-    cols=8,
+    isomers=22,
+    rows_per=4,
+    cols=11,
     grow=0.6,
     head=2,
     head_scale=4.5,
@@ -37,8 +37,9 @@ SPEC = dk.Spec(
     height=0.08,
     thickness=0.03,
     relief=0.45,
-    groove=0.35,
-    groove_fade_front=0.45,
+    groove=-0.25,
+    groove_width=0.10,
+    groove_fade_front=0.9,
     isomer_tone=0.05,
     seed=9,
     crest=(0.88, 0.76, 0.58),
@@ -51,7 +52,19 @@ SPEC = dk.Spec(
 
 
 def build():
-    return dk.build(SPEC)
+    obj = dk.build(SPEC)
+    # The fossils show a smooth, half-moon head region: relax the lumpy head-isomer relief
+    # (z only, so the outline is kept) over the front ~25% of the body.
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    front = [v for v in bm.verts if v.co.y < -0.42 * SPEC.half_length * 2 + SPEC.half_length * 0.6]
+    for _ in range(8):
+        bmesh.ops.smooth_vert(bm, verts=front, factor=0.5, use_axis_x=False, use_axis_y=False,
+                              use_axis_z=True)
+    bm.to_mesh(obj.data)
+    bm.free()
+    return obj
 
 
 if __name__ == "__main__":

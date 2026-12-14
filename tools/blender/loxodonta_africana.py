@@ -4,7 +4,7 @@ Procedural African bush elephant (Loxodonta africana) for map colonies.
 A big bull mid-stride: deep barrel body with the saddle-shaped back that dips
 behind the high shoulders, heavy pillar legs ending in round feet with pale
 toenails, a high forehead with the two bulges over the trunk base, a long
-ringed trunk that hangs down and curls forward at the tip, upward-curving ivory
+ringed trunk swung forward mid-stride with the tip curled up, upward-curving ivory
 tusks, and the huge Africa-shaped ears laid back flat against the neck and shoulders.
 A thin tail ends in a tuft of black hair.
 
@@ -45,7 +45,7 @@ EYE = (0.10, 0.06, 0.04)
 HAIR = (0.06, 0.05, 0.05)
 
 VOXEL = 0.012
-BODY_TRIS = 19000
+BODY_TRIS = 13000
 
 
 # ---------------------------------------------------------------- helpers
@@ -99,8 +99,10 @@ def smooth_tube(points, radii, steps=4, sides=14, **kw):
 
 # ---------------------------------------------------------------- anatomy
 
-TRUNK = [(0, -0.99, 1.16), (0, -1.08, 1.00), (0, -1.11, 0.80), (0, -1.11, 0.58),
-         (0, -1.10, 0.38), (0, -1.11, 0.21), (0, -1.15, 0.10), (0, -1.21, 0.075)]
+# swung forward mid-stride (as in the total-length measurement: trunk tip to tail): it leaves the
+# face steeply, then reaches out ahead at knee height with the tip curled a little up
+TRUNK = [(0, -0.99, 1.16), (0, -1.08, 1.00), (0, -1.18, 0.83), (0, -1.31, 0.67),
+         (0, -1.46, 0.55), (0, -1.62, 0.47), (0, -1.76, 0.45), (0, -1.86, 0.49)]
 TRUNK_R = [0.16, 0.13, 0.11, 0.095, 0.085, 0.077, 0.07, 0.062]
 
 LEGS = {  # name: (x, y, stride) - walking: left-front and right-hind forward
@@ -191,7 +193,7 @@ def head(b):
 
 
 def tail(b):
-    pts = [(0, 0.76, 1.12), (0, 0.82, 0.98), (0, 0.84, 0.80), (0.02, 0.83, 0.62)]
+    pts = [(0, 0.76, 1.12), (0, 0.85, 1.00), (0, 0.94, 0.85), (0.02, 1.01, 0.69)]  # swinging back
     b.add(smooth_tube(pts, [0.04, 0.025, 0.018, 0.014], steps=3, sides=8))
 
 
@@ -423,8 +425,8 @@ def build():
     # tail tuft
     for k in range(7):
         a = k / 7 * math.tau
-        base = Vector((0.02, 0.83, 0.64))
-        mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.025, math.sin(a) * 0.02, -0.12))],
+        base = Vector((0.02, 1.00, 0.71))
+        mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.025, 0.05 + math.sin(a) * 0.02, -0.11))],
                        [0.008, 0.0], sides=4), HAIR)
 
     obj = mb.to_object("AfricanElephant", roughness=0.85)

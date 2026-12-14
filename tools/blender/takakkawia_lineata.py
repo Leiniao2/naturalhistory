@@ -49,19 +49,19 @@ LADDER = (0.84, 0.76, 0.58)
 FIN = (0.92, 0.87, 0.74)
 FIN_EDGE = (0.98, 0.96, 0.90)
 FIN_LINE = (0.66, 0.58, 0.44)
-VENT = (0.18, 0.13, 0.09)
+VENT = (0.34, 0.26, 0.18)
 RIM = (0.90, 0.84, 0.70)
 
 
 def radius(t):
-    """Body radius at height fraction t: sharp root tip -> slender cone -> flaring osculum."""
-    return 0.004 + 0.15 * nh.smoothstep(0.0, 1.0, t) ** 0.6 * (0.55 + 0.45 * t) \
-        + 0.07 * nh.smoothstep(0.78, 1.0, t) ** 2
+    """Body radius at height fraction t: sharp root tip -> fusiform body, widest at ~75% of the
+    height, narrowing slightly to the osculum (Walcott 1920 pl.; ROM reconstruction)."""
+    return 0.004 + 0.165 * nh.smoothstep(0.0, 0.78, t) ** 0.75 * (1.0 - 0.2 * nh.smoothstep(0.78, 1.0, t))
 
 
 def fin_width(t):
-    """Radial projection of a fin beyond the wall."""
-    return 0.12 * nh.smoothstep(0.02, 0.3, t) * (1.0 - 0.25 * t) * (1.0 - 0.5 * nh.smoothstep(0.92, 1.0, t))
+    """Radial projection of a fin (a low keel) beyond the wall."""
+    return 0.055 * nh.smoothstep(0.02, 0.35, t) * (1.0 - 0.3 * nh.smoothstep(0.9, 1.0, t))
 
 
 def z_of(t):
@@ -105,7 +105,7 @@ def body(warp):
         if r < radius(t) - WALL * 0.5:
             return VENT
         c = nh.lerp(SHADE, BODY, nh.smoothstep(0.0, 0.4, t))
-        c = nh.lerp(c, LADDER, 0.5 * math.cos(t * HEIGHT * 75) ** 6 * nh.smoothstep(0.08, 0.25, t))
+        c = nh.lerp(c, LADDER, 0.35 * math.cos(t * HEIGHT * 150) ** 6 * nh.smoothstep(0.08, 0.25, t))
         c = nh.lerp(c, SHADE, 0.2 * nh.smoothstep(0.1, -0.4, noise.noise(co * 6 + warp)))
         return nh.lerp(c, RIM, nh.smoothstep(0.985, 1.0, t))
     return bm, color
@@ -122,7 +122,7 @@ def fin(phi, rng):
     for k in range(TEETH):
         a = t0 + k * dt
         ts += [a + 0.02 * dt, a + 0.9 * dt]
-        ws += [0.86, 1.0]
+        ws += [0.95, 1.0]
     ts.append(t1)
     ws.append(0.6)
     bm = bmesh.new()
@@ -130,7 +130,7 @@ def fin(phi, rng):
     for t, w in zip(ts, ws):
         z = z_of(t)
         inner = e * max(0.002, radius(t) - WALL * 0.5) + Vector((0, 0, z))   # inside the wall
-        outer = e * (radius(t) + fin_width(t) * w * rng.uniform(0.95, 1.05)) + Vector((0, 0, z + 0.012 * w))
+        outer = e * (radius(t) + fin_width(t) * w * rng.uniform(0.95, 1.05)) + Vector((0, 0, z + 0.004 * w))
         quads.append([bm.verts.new(inner + g), bm.verts.new(outer + g),
                       bm.verts.new(outer - g), bm.verts.new(inner - g)])
     for a, b in zip(quads, quads[1:]):
@@ -155,11 +155,11 @@ def fin(phi, rng):
 def marginal_spicule(phi, rng):
     """Enlarged spicule capping a column, rising from the rim and leaning outward."""
     e = Vector((math.cos(phi), math.sin(phi), 0.0))
-    base = e * (radius(0.93) + 0.02) + Vector((0, 0, z_of(0.9)))
-    d = (Vector((0, 0, 1)) + e * rng.uniform(0.25, 0.4)).normalized()
-    length = rng.uniform(0.28, 0.36)
+    base = e * (radius(0.95) + 0.03) + Vector((0, 0, z_of(0.93)))
+    d = (Vector((0, 0, 1)) + e * rng.uniform(0.15, 0.25)).normalized()
+    length = rng.uniform(0.12, 0.16)
     pts = [base, base + d * length * 0.5, base + d * length]
-    bm = nh.tube(pts, [0.016, 0.011, 0.0], sides=6)
+    bm = nh.tube(pts, [0.014, 0.009, 0.0], sides=6)
     return bm, lambda co, n: nh.lerp(FIN, FIN_EDGE, min(1.0, (co - base).length / length + 0.2))
 
 

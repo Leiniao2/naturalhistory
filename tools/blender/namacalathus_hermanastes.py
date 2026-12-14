@@ -66,7 +66,7 @@ def cup(radius, windows, rng):
     def shell(r, flip):
         seg, rings = (SEGMENTS, RINGS) if not flip else (SEGMENTS - 4, RINGS - 2)
         bm = nh.uv_ellipsoid((0, 0, 0), (r, r, r * squash), seg, rings,
-                             deform=lambda n: 1.0 + 0.03 * noise.noise(n * 2.0 + wob)
+                             deform=lambda n: 1.0 + 0.012 * noise.noise(n * 2.0 + wob)
                              # the top shoulders curl inward around the opening
                              - 0.08 * nh.smoothstep(0.55, 0.9, n.z))
         if flip:
@@ -127,14 +127,17 @@ def cup(radius, windows, rng):
 
 def stalk(height, cup_bottom, rng):
     """Thin, slightly curved stalk from a small foot up into the cup base."""
-    bend = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)) * height * 0.04
+    # gently S-curved stalk, thickest at the foot and tapering into the cup base
+    # (Commons 3D reconstruction + outline; stalk 1-2 mm wide vs cup ~6 mm, Wikipedia)
+    bend = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * height * 0.07
     pts, rad = [], []
-    for k in range(6):
-        t = k / 5
-        p = Vector((0, 0, -0.01 + (cup_bottom + 0.02 - -0.01) * t)) + bend * math.sin(t * math.pi)
+    n = 9
+    for k in range(n + 1):
+        t = k / n
+        p = Vector((0, 0, -0.01 + (cup_bottom + 0.02 - -0.01) * t)) + bend * math.sin(t * math.tau * 0.85)
         pts.append(p)
-        rad.append(0.028 * (1 - t) ** 3 + 0.014 + (0.012 if k == 0 else 0.0))
-    return nh.tube(pts, rad, sides=7)
+        rad.append(0.034 * (1 - t) ** 1.6 + 0.017 + (0.014 if k == 0 else 0.0))
+    return nh.tube(pts, rad, sides=10)
 
 
 def build():

@@ -43,9 +43,9 @@ SHAPE = pv.Shape(
     name="ParvancorinaMinchami",
     y_front=-0.58, y_back=0.58,
     half_width=half_width,
-    anchor=pv.arc_anchor(apex_y=-0.39, half_span=0.30, sweep=0.20, hook=125.0),
-    ridge_end=0.36,
-    dome=0.075, ridge_h=0.022, ridge_w=0.045,
+    anchor=pv.arc_anchor(apex_y=-0.43, half_span=0.39, sweep=0.27, hook=130.0),   # arc hugs the front rim (fossils, Glaessner diagram)
+    ridge_end=0.44,
+    dome=0.075, ridge_h=0.046, ridge_w=0.045,   # bold raised anchor, the species' signature
     stripes=12, stripe_slant=0.45,
     rows=68, cols=30,
 )

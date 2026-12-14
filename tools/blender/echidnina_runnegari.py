@@ -29,17 +29,19 @@ import nh_model as nh  # noqa: E402
 
 SEED = 6
 SHELL_R = 0.50
-BAR_R = 0.017
-SPINES = 26
-SPINE_LEN = (0.27, 0.34)   # 0.54-0.68 of the shell radius
-SPINE_BASE = 0.022
-CAPSULE_R = 0.30
+SPICULES = 40
+RAY_R = 0.024
+RAY_LEN = (0.22, 0.38)     # tangential rays, crossing the neighbours' rays
+SPINE_P = 0.5              # share of spicules with an outward radial ray (spine)
+SPINE_LEN = (0.40, 0.75)   # 0.8-1.5 of the shell radius (Won & Below 1999-type figures)
+SPINE_BASE = 0.024
+CAPSULE_R = 0.24
 
 BAR = (0.86, 0.93, 0.98)         # glassy silica
 BAR_SHADE = (0.66, 0.78, 0.88)   # pale blue on the inner side
 SPINE_TIP = (0.95, 0.98, 1.00)
-CAPSULE = (0.96, 0.70, 0.58)     # pinkish-orange central capsule
-CAPSULE_DEEP = (0.88, 0.56, 0.48)
+CAPSULE = (0.90, 0.78, 0.68)     # pale pinkish central capsule (colour inferred)
+CAPSULE_DEEP = (0.80, 0.64, 0.56)
 FROTH = (0.96, 0.78, 0.66)
 
 
@@ -104,35 +106,55 @@ def bar_colour(co, n):
     return nh.lerp(BAR_SHADE, BAR, 0.4 + 0.6 * out)
 
 
+def spicule_centres(n, rng):
+    """n points spread over the sphere (Fibonacci), jittered so the mesh stays irregular."""
+    pts = []
+    for k in range(n):
+        z = 1.0 - 2.0 * (k + 0.5) / n
+        r = math.sqrt(1.0 - z * z)
+        a = k * math.pi * (3.0 - math.sqrt(5.0))
+        p = Vector((math.cos(a) * r, math.sin(a) * r, z))
+        p += Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.12
+        pts.append(p.normalized())
+    return pts
+
+
 def build():
+    """A spiculated globule (Bengtson 1986; Won & Below 1999): no geodesic lattice but a
+    sphere of interlocking, point-centred multi-rayed spicules. Each spicule lays 4-6 slender,
+    tapering rays along the surface, crossing its neighbours' rays into an irregular open
+    mesh, and many send one straight ray outward as a long radial spine."""
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
 
-    # central capsule with a slightly frothy, mottled surface
+    # faint central capsule seen through the open spicule mesh
     def capsule_col(co, n):
         k = 0.5 + 0.5 * math.sin(co.x * 31.0) * math.sin(co.y * 29.0) * math.sin(co.z * 33.0)
         return nh.lerp(nh.lerp(CAPSULE_DEEP, CAPSULE, k), FROTH, max(0.0, k - 0.7) * 1.5)
     mb.add(nh.ellipsoid((0, 0, 0), (CAPSULE_R,) * 3, subdivisions=2), capsule_col)
 
-    # lattice shell: one slender bar per edge, run a touch past each node so the joints close
-    nodes, bars = lattice(rng)
-    for a, b in bars:
-        pa, pb = nodes[a], nodes[b]
-        d = (pb - pa).normalized()
-        mb.add(nh.tube([pa - d * BAR_R * 0.6, pb + d * BAR_R * 0.6], [BAR_R, BAR_R], sides=3,
-                       cap_start=False, cap_end=False), bar_colour)
+    for c in spicule_centres(SPICULES, rng):
+        rr = SHELL_R * rng.uniform(0.95, 1.05)
+        t1 = c.orthogonal().normalized()
+        t2 = c.cross(t1)
+        n_rays = rng.randint(4, 6)
+        a0 = rng.uniform(0, math.tau)
+        for k in range(n_rays):
+            a = a0 + k * math.tau / n_rays + rng.uniform(-0.3, 0.3)
+            d = t1 * math.cos(a) + t2 * math.sin(a)
+            length = rng.uniform(*RAY_LEN)
+            lift = rng.uniform(-0.04, 0.06)
+            pts = [(c + d * (length / SHELL_R) * f).normalized() * (rr * (1.0 + lift * f)) for f in (0.0, 0.5, 1.0)]
+            mb.add(nh.tube(pts, [RAY_R, RAY_R * 0.8, RAY_R * 0.3], sides=5), bar_colour)
+        if rng.random() < SPINE_P:
+            d = (c + t1 * rng.uniform(-0.15, 0.15) + t2 * rng.uniform(-0.15, 0.15)).normalized()
+            base = c * rr * 0.98
+            length = rng.uniform(*SPINE_LEN)
+            pts = [base + d * (length * t) for t in (0.0, 0.1, 0.5, 1.0)]
 
-    # long slender radial spines from the bar junctions
-    for i in spine_nodes(nodes, SPINES, rng):
-        d = nodes[i].normalized()
-        base = nodes[i] * 0.97
-        length = rng.uniform(*SPINE_LEN)
-        pts = [base + d * (length * t) for t in (0.0, 0.08, 0.45, 1.0)]
-        radii = [SPINE_BASE * 1.5, SPINE_BASE, SPINE_BASE * 0.55, 0.0]
-
-        def spine_col(co, n, base=base, length=length):
-            return nh.lerp(BAR, SPINE_TIP, nh.smoothstep(0.0, length, (co - base).length))
-        mb.add(nh.tube(pts, radii, sides=4), spine_col)
+            def spine_col(co, n, base=base, length=length):
+                return nh.lerp(BAR, SPINE_TIP, nh.smoothstep(0.0, length, (co - base).length))
+            mb.add(nh.tube(pts, [SPINE_BASE * 1.3, SPINE_BASE, SPINE_BASE * 0.8, SPINE_BASE * 0.3], sides=5), spine_col)
 
     return mb.to_object("Echidnina", roughness=0.25)
 

@@ -3,7 +3,7 @@ Procedural Glossina oligocena (tsetse fly, late Eocene-early Oligocene, Florissa
 Colorado) for map swarms. A robust, housefly-like blood-sucking fly about 1.5 cm long: big
 red-brown compound eyes, a long, stiff, piercing proboscis held straight forward, a grey-brown
 striped thorax, a tan abdomen with dark bands, and long brownish wings folded flat over the
-back one on top of the other like closed scissors (shown just parted, as in take-off): clear,
+back one on top of the other like closed scissors, reaching well past the abdomen: clear,
 faintly brown see-through membranes (nh_model.WING_ALPHA) with a tsetse's fine veins - the
 costa round the front to the tip, long radial veins, and the medial vein's sharp forward bend
 that gives the discal cell its butcher's-cleaver ("hatchet") shape, the mark of Glossina
@@ -33,8 +33,8 @@ THORAX = (0.42, 0.36, 0.28)
 STRIPE = (0.20, 0.17, 0.13)
 ABD = (0.62, 0.48, 0.30)
 BAND = (0.22, 0.15, 0.09)
-EYE = (0.45, 0.14, 0.08)
-EYE_SHEEN = (0.70, 0.35, 0.22)
+EYE = (0.28, 0.12, 0.07)        # dark red-brown, as in living Glossina
+EYE_SHEEN = (0.52, 0.30, 0.20)
 WING = (0.64, 0.60, 0.52)        # clear, faintly brown: see-through (nh_model.WING_ALPHA)
 WING_ROOT = (0.50, 0.42, 0.30)
 VEIN = (0.20, 0.15, 0.10)
@@ -57,7 +57,7 @@ VEINS = [
 ]
 LEG = (0.30, 0.24, 0.17)
 
-HEAD = Vector((0.0, -0.36, 0.05))
+HEAD = Vector((0.0, -0.335, 0.055))   # set close against the thorax, no neck gap
 THX = Vector((0.0, -0.14, 0.06))
 ABD0 = Vector((0.0, 0.05, 0.03))
 
@@ -94,7 +94,9 @@ def build(flight=False):
         if n.z > -0.2 and ph < 0.45 and abs(co.x) > 0.02:
             c = nh.lerp(c, BAND, 0.85)
         return nh.lerp(c, DARK, max(0.0, -n.z) * 0.3)
-    mb.add(nh.uv_ellipsoid(ABD0 + Vector((0, 0.16, 0)), (0.1, 0.2, 0.065), segments=20, rings=14), abd)
+    # broad-based against the thorax (flies have no wasp waist), widest at the second segment
+    mb.add(nh.uv_ellipsoid(ABD0 + Vector((0, 0.13, 0)), (0.105, 0.22, 0.062), segments=20, rings=14,
+                           deform=lambda d: 1.0 + 0.18 * max(0.0, -d.y)), abd)
     # six legs: standing, or in flight hanging loosely below the body, the hind pair trailing
     for sx in (-1, 1):
         for k, (dy, fy) in enumerate(((-0.2, -0.32), (-0.13, -0.08), (-0.06, 0.18))):
@@ -105,14 +107,14 @@ def build(flight=False):
             else:
                 knee = Vector((sx * 0.2, (dy + fy) * 0.5, 0.04))
                 foot = Vector((sx * 0.25, fy, -0.12))
-            mb.add(nh.tube([hip, knee, foot], [0.014, 0.011, 0.006], sides=4), LEG)
+            mb.add(nh.tube([hip, knee, foot], [0.018, 0.014, 0.007], sides=5), LEG)
     # wings: folded flat over the abdomen, one over the other, just parted (scissors); in flight
     # swung out from the shoulders to the sides, a little swept back
-    wings = ((1, 0.12, 72), (-1, 0.12, 72)) if flight else ((1, 0.115, 6), (-1, 0.107, 6))
+    wings = ((1, 0.12, 72), (-1, 0.12, 72)) if flight else ((1, 0.112, 1.5), (-1, 0.104, 1.5))
     for sx, z, ang in wings:
         pts = []
         n = 16
-        L, W = 0.62, 0.13
+        L, W = 0.62, 0.20
         for i in range(n + 1):
             t = i / n
             pts.append((W * 0.25 * math.sin(math.pi * t) * -1 + 0.0, t * L, 0.0))

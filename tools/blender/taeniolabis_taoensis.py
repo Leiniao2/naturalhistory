@@ -20,22 +20,29 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_pal_quad as q  # noqa: E402
+import nh_pal_pillar as P  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="TaeniolabisTaoensis",
-    length=0.62, shoulder=0.38, hip=0.42, width=0.16, depth=0.16, belly=1.2, arch=0.04,
-    fore_r=0.045, hind_r=0.055, shin=0.7, foot="paw", foot_r=0.045, toes=5, hock=0.2, stride=0.06,
-    neck_len=0.1, neck_angle=20, neck_r=0.1,
-    head_len=0.26, head_w=0.48, head_h=0.48, snout=0.42, snout_r=(0.32, 0.24), snout_tilt=25, jaw=0.7, jaw_r=0.24,
-    ear=0.14, ear_shape="round", ear_angle=30, eye=0.065, eye_pos=(0.36, -0.25, 0.2), nose_col=(0.12, 0.09, 0.08),
-    tail_len=0.4, tail_r=0.06, tail_angle=-25, tail_curl=10,
-    horns=[Horn(base=(0.05, -0.8, -0.3), direction=(0, -0.25, -1), length=0.3, radius=0.045, flat=0.75,
+    length=0.62, shoulder=0.42, hip=0.45, width=0.17, depth=0.17, belly=1.1, arch=0.04,
+    fore_r=0.05, hind_r=0.058, shin=0.7, foot="paw", foot_r=0.045, toes=5, hock=0.2, stride=0.06,
+    neck_len=0.1, neck_angle=20, neck_r=0.15,
+    head_len=0.31, head_w=0.58, head_h=0.54, snout=0.45, snout_r=(0.38, 0.3), snout_tilt=14, jaw=0.7, jaw_r=0.24,
+    ear=0.14, ear_shape="round", ear_angle=30, eye=0.065, eye_pos=(0.38, -0.25, 0.1), nose_col=(0.26, 0.19, 0.14),
+    tail_len=0.45, tail_r=0.042, tail_angle=-18, tail_curl=8,
+    horns=[Horn(base=(0.06, -0.8, -0.3), direction=(0, -0.35, -1), length=0.17, radius=0.05, flat=0.8,
                 bend=0.3, bend_dir=(0, 1, 0), color=(0.86, 0.62, 0.30), tip_color=(0.94, 0.74, 0.44))],
-    coat=(0.36, 0.27, 0.19), back=(0.25, 0.19, 0.14), pale=(0.58, 0.48, 0.36), pale_amt=0.7,
+    coat=(0.50, 0.37, 0.24), back=(0.36, 0.26, 0.17), pale=(0.66, 0.54, 0.40), pale_amt=0.7,
     voxel=0.01, max_tris=11000, ground=(0.36, 0.42, 0.28),
 )
 
+def extra(b, L):
+    """Solid, smooth legs under the heavy body (the stock legs read as stubs with grooves)."""
+    P.neck_fill(b, L)
+    P.pillar_legs(b, L, thick=0.9)
+
+
 if __name__ == "__main__":
-    q.main(SPEC)
+    q.main(SPEC, extra=extra)

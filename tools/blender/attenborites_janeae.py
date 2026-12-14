@@ -24,24 +24,39 @@ LIGHT = (0.78, 0.54, 0.44)
 GROOVE = (0.30, 0.16, 0.14)
 
 
+STRETCH = 1.39   # length / width of the oval (fossil ~1.3-1.5)
+
+
+def wrinkle(x, y, sd):
+    # dense, irregular, roughly parallel furrows running lengthwise and a little obliquely
+    # (Droser et al. 2018: the "raisin"); x, y in -1..1 of the oval
+    p = Vector((x * 1.3 + sd.x, y * 1.3 + sd.y, sd.z))
+    warp = 0.5 * noise.noise(p) + 0.25 * noise.noise(p * 2.3)
+    t = (x * 0.92 + y * 0.25) * 26.0 + warp * 5.0
+    return math.cos(t) * (0.7 + 0.3 * noise.noise(p * 1.7 + Vector((3, 1, 2))))
+
+
 def raisin(rng, L):
-    seed = Vector((rng.uniform(0, 50), rng.uniform(0, 50), 0))
+    sd = Vector((rng.uniform(0, 50), rng.uniform(0, 50), rng.uniform(0, 50)))
+    R, H = L * 0.5 / STRETCH, L * 0.25
 
-    def wr(n):
-        a = math.atan2(n.z, n.x)
-        w = math.cos(a * 7 + 1.5 * noise.noise(n * 2.0 + seed))
-        return 1.0 + 0.06 * w + 0.04 * noise.noise(n * 3.0 + seed)
+    def xy(r, th):
+        return r * math.cos(th), r * math.sin(th)
 
-    bm = nh.ellipsoid((0, 0, 0), (L * 0.36, L * 0.5, L * 0.26), subdivisions=3, deform=wr)
+    def height(r, th):
+        x, y = xy(r, th)
+        dome = (1 - r ** 2.0) ** 0.6
+        return H * (dome * (1 + 0.10 * wrinkle(x, y, sd) * nh.smoothstep(0.0, 0.25, dome))) + L * 0.01
 
-    def col(co, n):
-        d = Vector((co.x / (L * 0.36), co.y / (L * 0.5), co.z / (L * 0.26))).normalized()
-        a = math.atan2(d.z, d.x)
-        w = math.cos(a * 7 + 1.5 * noise.noise(d * 2.0 + seed))
-        c = nh.lerp(SKIN, LIGHT, nh.smoothstep(0.3, 1.0, w))
-        return nh.lerp(c, GROOVE, nh.smoothstep(-0.5, -1.0, w))
+    def color(r, th, co):
+        w = wrinkle(*xy(r, th), sd)
+        c = nh.lerp(SKIN, LIGHT, nh.smoothstep(0.2, 1.0, w))
+        return ep.mottle(nh.lerp(c, GROOVE, nh.smoothstep(-0.4, -1.0, w) * 0.8), co, 0.04)
 
-    return bm, col
+    bm, vcol = ep.polar_disc(R, height, color, rings=22, segs=44)
+    for v in bm.verts:
+        v.co.y *= STRETCH
+    return bm, vcol
 
 
 def build():
@@ -49,16 +64,16 @@ def build():
     mb = nh.MeshBuilder()
     # the animals only: no mat or sand patch under them
     spots = []
-    while len(spots) < 8:
-        a, rr = rng.uniform(0, math.tau), rng.uniform(0, 0.5)
+    while len(spots) < 5:
+        a, rr = rng.uniform(0, math.tau), rng.uniform(0, 0.45)
         L = rng.uniform(0.25, 0.42)
         x, y = math.cos(a) * rr, math.sin(a) * rr
-        if all(math.hypot(x - p, y - q) > (L + s) * 0.45 for p, q, s in spots):
+        if all(math.hypot(x - p, y - q) > (L + s) * 0.5 for p, q, s in spots):
             spots.append((x, y, L))
     for x, y, L in spots:
-        bm, col = raisin(rng, L)
-        ep.place(bm, x, y, rng.uniform(0, 180), rng.uniform(-10, 10), z=L * 0.18)
-        mb.add(bm, col)
+        part = raisin(rng, L)
+        ep.place(part[0], x, y, rng.uniform(0, 180))
+        ep.add(mb, part)
     return ep.finish(mb, "Attenborites")
 
 

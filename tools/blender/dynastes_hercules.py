@@ -53,8 +53,8 @@ def gloss_black(co, n):
 def elytra_col(co, n):
     c = nh.lerp(OLIVE, OLIVE_DARK, 0.5 + 0.5 * noise.noise(Vector(co) * 9.0))
     # scattered black spots
-    f = noise.noise(Vector((co.x * 22 if co.x > 0 else -co.x * 22, co.y * 22, 3.0)))
-    if f > 0.24:
+    f = noise.noise(Vector((co.x * 40 if co.x > 0 else -co.x * 40, co.y * 40, 3.0)))
+    if f > 0.42:
         c = SPOT
     if abs(co.x) < 0.006:
         c = SPOT                                   # the suture
@@ -79,25 +79,26 @@ def build():
     # elytra: broad high dome
     mb.add(ik.body([(0, EL0, BASE + 0.07, 0.0, 0.0), (0, EL0 + 0.02, BASE + 0.09, 0.18, 0.10),
                     (0, 0.12, BASE + 0.10, 0.22, 0.14), (0, 0.32, BASE + 0.09, 0.21, 0.13),
-                    (0, 0.46, BASE + 0.06, 0.13, 0.08), (0, EL1, BASE + 0.04, 0.0, 0.0)], sides=28, power=2.2),
+                    (0, 0.46, BASE + 0.06, 0.13, 0.08), (0, EL1, BASE + 0.04, 0.0, 0.0)], sides=56, power=2.2, steps=8),
            elytra_col)
     # pronotum: glossy black, rounded, with the great horn
     mb.add(ik.body([(0, -0.20, BASE + 0.07, 0.0, 0.0), (0, -0.18, BASE + 0.08, 0.13, 0.08),
                     (0, -0.09, BASE + 0.10, 0.19, 0.12), (0, 0.0, BASE + 0.09, 0.18, 0.11),
                     (0, 0.03, BASE + 0.08, 0.0, 0.0)], sides=24, power=2.1), gloss_black)
-    horn = [Vector(p) for p in ((0, -0.08, BASE + 0.18), (0, -0.22, BASE + 0.22), (0, -0.40, BASE + 0.22),
-                                (0, -0.56, BASE + 0.17), (0, -0.66, BASE + 0.11))]
+    horn = [Vector(p) for p in ((0, -0.08, BASE + 0.18), (0, -0.24, BASE + 0.23), (0, -0.45, BASE + 0.225),
+                                (0, -0.64, BASE + 0.17), (0, -0.76, BASE + 0.11))]
     mb.add(kit.limb(horn, [0.06, 0.04, 0.032, 0.025, 0.0], sides=10), gloss_black)
-    for k in range(4):  # hair fringe under the horn
-        p = horn[1].lerp(horn[3], 0.15 + k * 0.25) + Vector((0, 0, -0.028))
-        mb.add(nh.uv_ellipsoid(p, (0.022, 0.05, 0.014), 6, 4), HAIR)
+    # dense reddish-brown hair brush along the underside of the horn (one continuous pad)
+    brush = [horn[1].lerp(horn[3], f) + Vector((0, 0, -0.022 - 0.006 * math.sin(f * math.pi))) for f in
+             (0.0, 0.25, 0.5, 0.75, 1.0)]
+    mb.add(kit.limb(brush, [0.012, 0.022, 0.022, 0.018, 0.0], sides=10), HAIR)
     for s in (-1, 1):  # side teeth of the thoracic horn
         b = horn[2].lerp(horn[3], 0.3)
         mb.add(kit.cone(b, b + Vector((s * 0.04, -0.01, -0.015)), 0.013, sides=4), gloss_black, smooth=False)
     # head and the up-curved cephalic horn
     mb.add(nh.uv_ellipsoid((0, -0.25, BASE + 0.05), (0.075, 0.07, 0.05), 16, 10), gloss_black)
-    lower = [Vector(p) for p in ((0, -0.29, BASE + 0.05), (0, -0.40, BASE + 0.05), (0, -0.52, BASE + 0.07),
-                                 (0, -0.60, BASE + 0.10), (0, -0.62, BASE + 0.135))]
+    lower = [Vector(p) for p in ((0, -0.29, BASE + 0.05), (0, -0.42, BASE + 0.05), (0, -0.57, BASE + 0.07),
+                                 (0, -0.67, BASE + 0.10), (0, -0.70, BASE + 0.135))]
     mb.add(kit.limb(lower, [0.035, 0.028, 0.022, 0.016, 0.0], sides=8), gloss_black)
     for t in (0.35, 0.6):  # teeth on top of the head horn
         b = lower[1].lerp(lower[3], t) + Vector((0, 0, 0.015))

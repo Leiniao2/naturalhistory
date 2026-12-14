@@ -2,7 +2,7 @@
 Procedural Allaeochelys crassesculpta (middle Eocene, ~47 Ma, the Messel lake, Germany) for
 map colonies.
 
-An extinct relative of the living pig-nosed turtle (Carettochelyidae), about 40 cm long:
+An extinct relative of the living pig-nosed turtle (Carettochelyidae), about 20-25 cm long (Joyce et al. 2012):
 a smooth, domed shell covered by leathery skin instead of horny scutes, paddle-like
 forelimbs that it beat like flippers, and a short fleshy snout ending in a pig-like nose.
 Messel is famous for several pairs that died while mating. Colour (after the living
@@ -42,11 +42,14 @@ def build():
     b.add(nh.tube([(0, -0.72, 0.02), (0, -0.80, 0.03), (0, -0.84, 0.04)], [0.05, 0.04, 0.035], sides=12), NOSE)
     for sx in (-1, 1):
         # big flipper-like forelimbs, swept back
-        b.add(nh.tube([(sx * 0.32, -0.30, -0.02), (sx * 0.55, -0.26, -0.04), (sx * 0.78, -0.08, -0.05),
-                       (sx * 0.86, 0.06, -0.05)], [0.07, 0.07, 0.05, 0.015], sides=8, scale_xy=(1.0, 0.25)), SKIN)
+        # (Carettochelys-like: a broad paddle, chord ~0.4 of its span, thick leading edge,
+        # swept back to a rounded tip; not a thin strap)
+        b.add(nh.tube([(sx * 0.30, -0.32, -0.02), (sx * 0.46, -0.30, -0.04), (sx * 0.60, -0.22, -0.05),
+                       (sx * 0.70, -0.10, -0.05), (sx * 0.74, -0.02, -0.05)],
+                      [0.07, 0.095, 0.09, 0.065, 0.02], sides=14, scale_xy=(1.0, 0.22)), SKIN)
         # smaller paddle hind limbs
-        b.add(nh.tube([(sx * 0.28, 0.40, -0.04), (sx * 0.40, 0.56, -0.05), (sx * 0.44, 0.66, -0.05)],
-                      [0.06, 0.055, 0.02], sides=8, scale_xy=(1.0, 0.3)), SKIN)
+        b.add(nh.tube([(sx * 0.26, 0.40, -0.04), (sx * 0.36, 0.52, -0.05), (sx * 0.44, 0.64, -0.05),
+                       (sx * 0.47, 0.70, -0.05)], [0.06, 0.075, 0.06, 0.02], sides=12, scale_xy=(1.0, 0.25)), SKIN)
     b.add(nh.tube([(0, 0.50, -0.02), (0, 0.62, -0.04)], [0.04, 0.0], sides=8), SKIN)
     fused = b.fuse(voxel=0.012, smooth=3, smooth_factor=0.5, max_tris=6000)
     fused.normal_update()

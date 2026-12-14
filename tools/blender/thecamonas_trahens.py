@@ -29,13 +29,13 @@ from mathutils import Matrix, Vector, noise  # noqa: E402
 
 import nh_model as nh  # noqa: E402
 
-HALF_L = 0.34          # half-length of the cell (Y)
-HALF_W = 0.25          # half-width of the cell (X)
+HALF_L = 0.40          # half-length of the cell (Y)
+HALF_W = 0.21          # half-width of the cell (X)
 DOME_H = 0.13          # height of the pellicle dome
-SKIRT = 1.16           # how far the ventral margin spreads past the shell
+SKIRT = 1.07           # how far the ventral margin spreads past the shell
 RUFFLES = 11
-SLEEVE_LEN = 0.14
-POST_FLAG = 0.70       # length of the trailing flagellum behind the cell
+SLEEVE_LEN = 0.20       # proboscis ~1/4 of the cell length
+POST_FLAG = 0.85       # length of the trailing flagellum behind the cell
 
 PELLICLE = (0.86, 0.66, 0.50)
 PELLICLE_RIM = (0.72, 0.52, 0.38)
@@ -43,8 +43,8 @@ VENTRAL = (0.97, 0.84, 0.70)
 VENTRAL_EDGE = (0.99, 0.91, 0.80)
 NUCLEUS = (0.60, 0.40, 0.28)
 NUCLEOLUS = (0.42, 0.26, 0.17)
-SHEATH = (0.62, 0.42, 0.29)
-SHEATH_TIP = (0.48, 0.30, 0.20)
+SHEATH = (0.80, 0.62, 0.47)
+SHEATH_TIP = (0.66, 0.48, 0.35)
 FLAG = (0.95, 0.88, 0.78)
 LOBE = (0.98, 0.88, 0.76)
 
@@ -102,8 +102,8 @@ def build():
     def sheath_col(co, n):
         return nh.lerp(SHEATH, SHEATH_TIP, nh.smoothstep(s1.y, s2.y, co.y))
 
-    mb.add(nh.tube([s0, s1, s2], [0.06, 0.04, 0.03], sides=10), sheath_col)
-    mb.add(nh.tube([s2 + Vector((0, 0.01, 0)), s2 + Vector((0, -0.012, 0))], [0.034, 0.026], sides=10),
+    mb.add(nh.tube([s0, s1, s2], [0.045, 0.028, 0.02], sides=10), sheath_col)
+    mb.add(nh.tube([s2 + Vector((0, 0.01, 0)), s2 + Vector((0, -0.012, 0))], [0.023, 0.018], sides=10),
            SHEATH_TIP)  # thickened rim of the opening
     # short anterior flagellum just poking out of the sleeve
     mb.add(nh.tube([s2, s2 + Vector((0.01, -0.06, 0.0)), s2 + Vector((0.035, -0.12, 0.015))],

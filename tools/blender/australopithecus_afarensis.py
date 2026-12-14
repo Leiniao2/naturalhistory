@@ -132,12 +132,12 @@ def build():
         (0.415, 0.088, 0.055, 0.060, 0.010),
         (0.465, 0.118, 0.064, 0.074, 0.010),   # buttocks
         (0.510, 0.134, 0.068, 0.072, 0.004),
-        (0.555, 0.140, 0.072, 0.064, 0.000),   # iliac flare (widest)
-        (0.600, 0.130, 0.090, 0.056, -0.006),  # rounded belly, lumbar hollow
-        (0.645, 0.122, 0.084, 0.060, -0.006),  # lower ribs, wide (funnel chest)
-        (0.690, 0.110, 0.076, 0.064, -0.002),
-        (0.735, 0.096, 0.066, 0.064, 0.000),
-        (0.770, 0.080, 0.056, 0.060, 0.002),
+        (0.555, 0.142, 0.088, 0.064, -0.002),  # iliac flare (widest)
+        (0.600, 0.134, 0.098, 0.058, -0.006),  # rounded pot belly, lumbar hollow
+        (0.645, 0.124, 0.094, 0.060, -0.006),  # lower ribs, wide (funnel chest)
+        (0.690, 0.106, 0.084, 0.064, -0.003),
+        (0.735, 0.088, 0.072, 0.064, 0.000),   # conical upper chest
+        (0.770, 0.072, 0.060, 0.060, 0.002),
         (0.800, 0.064, 0.046, 0.050, 0.004),   # high, shrugged shoulder line / neck base
     ]
     base = 0.415
@@ -149,17 +149,17 @@ def build():
     sh_y = -math.sin(lean) * (0.775 - base)
     # trapezius slope and rounded deltoids (narrow shoulders, narrower than the hips)
     for sx in (-1, 1):
-        b.add(nh.tube([tuple(V(0, sh_y + 0.008, 0.80)), tuple(V(sx * 0.066, sh_y + 0.006, 0.788)),
-                       tuple(V(sx * 0.094, sh_y, 0.762))], [S * 0.040, S * 0.032, S * 0.026], sides=12), TH)
-        b.add(nh.ellipsoid(tuple(V(sx * 0.098, sh_y, 0.745)), (S * 0.028, S * 0.033, S * 0.040)), TH)
+        b.add(nh.tube([tuple(V(0, sh_y + 0.012, 0.835)), tuple(V(sx * 0.050, sh_y + 0.008, 0.805)),
+                       tuple(V(sx * 0.086, sh_y, 0.748))], [S * 0.040, S * 0.034, S * 0.026], sides=12), TH)
+        b.add(nh.ellipsoid(tuple(V(sx * 0.090, sh_y, 0.730)), (S * 0.026, S * 0.032, S * 0.040)), TH)
         b.add(nh.ellipsoid(tuple(V(sx * 0.060, 0.050, 0.450)), (S * 0.058, S * 0.040, S * 0.055)), TH)  # buttock
     # ---------------- neck (short, forward) and head
     n0 = V(0, sh_y + 0.012, 0.785)
-    n1 = V(0, sh_y - 0.016, 0.880)
+    n1 = V(0, sh_y - 0.018, 0.862)
     b.add(nh.tube([tuple(n0), tuple(n0.lerp(n1, 0.5)), tuple(n1)], [S * 0.050, S * 0.047, S * 0.044], sides=14), TH)
-    hc = V(0, sh_y + 0.004, 0.915)        # cranium centre
+    hc = V(0, sh_y + 0.000, 0.895)        # cranium centre
     HS = 1.12                              # head a bit large for the body, as in Lucy restorations
-    piv = V(0, sh_y - 0.02, 0.86)
+    piv = V(0, sh_y - 0.02, 0.84)
 
     pitch = math.radians(12)               # face tipped down a little, not gazing upward
 
@@ -194,12 +194,12 @@ def build():
         hadd(nh.ellipsoid(tuple(V(cx + sx * 0.054, cy + 0.006, cz - 0.012)), (S * 0.006, S * 0.011, S * 0.014)), TS)  # ears
     # ---------------- arms: long, fingertips just above the knee; right arm swings forward
     for sx, sw in ((-1, -1), (1, 1)):
-        sh = V(sx * 0.100, sh_y, 0.750)
-        el = sh + V(sx * 0.034, -0.040 * sw - 0.010, -0.205)
+        sh = V(sx * 0.092, sh_y, 0.736)
+        el = sh + V(sx * 0.040, -0.040 * sw - 0.010, -0.205)
         wr = el + V(sx * 0.006, -0.075 * sw - 0.030, -0.170)
         fwd = Vector((0, -1, 0))
         b.add(nh.tube([tuple(sh), tuple(sh.lerp(el, 0.45)), tuple(el), tuple(el.lerp(wr, 0.35)), tuple(wr)],
-                      [S * 0.038, S * 0.034, S * 0.027, S * 0.028, S * 0.019], sides=12), TH)
+                      [S * 0.042, S * 0.037, S * 0.029, S * 0.030, S * 0.020], sides=12), TH)
         hand(b, wr, sx, fwd, TS)
     # ---------------- legs: short, knees in (valgus), left leg forward
     for sx, sw in ((-1, 1), (1, -1)):
@@ -208,11 +208,11 @@ def build():
         ank = V(sx * 0.050, -st, 0.048 + (0.012 if sw < 0 else 0.0))
         kn = two_bone(hp, ank, S * 0.232, S * 0.198, Vector((-sx * 0.25, -1, 0)))
         b.add(nh.tube([tuple(hp + V(0, 0, 0.02)), tuple(hp.lerp(kn, 0.45)), tuple(kn)],
-                      [S * 0.072, S * 0.054, S * 0.038], sides=14), TH)
+                      [S * 0.078, S * 0.060, S * 0.040], sides=14), TH)
         b.add(nh.ellipsoid(tuple(kn + V(0, -0.006, 0)), (S * 0.036, S * 0.036, S * 0.042)), TH)  # knee
         calf = kn.lerp(ank, 0.32) + V(0, 0.010, 0)
         b.add(nh.tube([tuple(kn), tuple(calf), tuple(kn.lerp(ank, 0.75)), tuple(ank)],
-                      [S * 0.036, S * 0.040, S * 0.026, S * 0.021], sides=12), TH)
+                      [S * 0.039, S * 0.044, S * 0.028, S * 0.022], sides=12), TH)
         foot(b, ank, sx, math.radians(14) if sw < 0 else 0.0, TS)
     fused = b.fuse(voxel=VOXEL, smooth=14, smooth_factor=0.6, max_tris=MAX_TRIS)
     fused.normal_update()
@@ -222,7 +222,7 @@ def build():
     for v in fused.verts:
         if v.co.z < 0.09 * S or (v.co - face_c).length < 0.065 * S:
             continue
-        a = 0.004 * max(0.0, noise.noise(Vector((v.co.x * 60, v.co.y * 60, v.co.z * 20))))
+        a = 0.007 * max(0.0, noise.noise(Vector((v.co.x * 60, v.co.y * 60, v.co.z * 20))))
         v.co += v.normal * a
     fused.normal_update()
     for f in fused.faces:
@@ -240,7 +240,7 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(fused)
     for sx in (-1, 1):
-        e = hmap(V(cx + sx * 0.021, cy - 0.080, cz - 0.010))
+        e = hmap(V(cx + sx * 0.021, cy - 0.077, cz - 0.010))
         out = Vector((sx * 0.3, -1, -0.15)).normalized()
         nh.eye(mb, e, out, S * 0.0085 * HS, SKIN, iris=(0.20, 0.12, 0.06), forward=(0, -1, 0))
     obj = mb.to_object(NAME)
@@ -253,5 +253,5 @@ def build():
 if __name__ == "__main__":
     kw = dict(ground=(0.45, 0.42, 0.30), views=((35, 15), (-90, 5), (0, 5)))
     if "--face" in sys.argv:  # a close-up of the head for comparing with restorations
-        kw["focus"] = (V(0, -0.07, 0.87), S * 0.11)
+        kw["focus"] = (V(0, -0.07, 0.85), S * 0.11)
     nh.run(build, NAME, **kw)

@@ -237,9 +237,9 @@
    "prompt": "Joro Spider (Trichonephila clavata), an orb-weaver spider, about 2.5 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A large golden orb-weaver from East Asia, now spreading across the south-eastern United States. Females spin webs up to a metre across from golden silk; young spiders disperse by 'ballooning' on silk threads carried by the wind."
   },
   {
-   "id": "nephila_jurassica",
-   "name": "Nephila jurassica",
-   "prompt": "Nephila jurassica, an orb-weaver spider, about 2.5 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: The largest fossil spider known, from the 165-million-year-old lake beds of Daohugou in Inner Mongolia, China."
+   "id": "mongolarachne_jurassica",
+   "name": "Mongolarachne",
+   "prompt": "Mongolarachne (Mongolarachne jurassica), a web-spinning spider, about 2.5 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: The largest fossil spider known, from the 165-million-year-old lake beds of Daohugou in Inner Mongolia, China."
   },
   {
    "id": "common_kingfisher",
@@ -1562,7 +1562,7 @@
    "prompt": "Cyclonema (Cyclonema bilix), a sea snail, about 2 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Ordovician. Appearance: A small sea snail, about 2 cm high, very common in Late Ordovician rocks of Ohio, Indiana and Kentucky. Its top-shaped shell had a few rounded whorls and a large round opening, and was covered in fine spiral ridges crossed by growth lines."
   },
   {
-   "id": "platystrophia_ponderosa",
+   "id": "vinlandostrophia_ponderosa",
    "name": "Platystrophia",
    "prompt": "Platystrophia (Platystrophia ponderosa), an orthide brachiopod, growing in place, about 4 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: A large, thick-shelled brachiopod from the Late Ordovician of the Cincinnati region, a few centimetres wide."
   },
@@ -1952,9 +1952,9 @@
    "prompt": "Mesosaurus (Mesosaurus tenuidens), a mesosaur, about 1 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Permian. Appearance: One of the first reptiles to return to the water, about 1 metre long, from the Early Permian of Brazil, Uruguay and southern Africa, around 280 million years ago."
   },
   {
-   "id": "coelurosauravus_jaekeli",
-   "name": "Coelurosauravus",
-   "prompt": "Coelurosauravus (Coelurosauravus jaekeli), a weigeltisaurid, about 40 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: One of the earliest gliding vertebrates, a lizard-like reptile about 40 cm long from the Late Permian of Germany, England and Madagascar, around 255 million years ago."
+   "id": "weigeltisaurus_jaekeli",
+   "name": "Weigeltisaurus",
+   "prompt": "Weigeltisaurus (Weigeltisaurus jaekeli), a weigeltisaurid, about 40 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: One of the earliest gliding vertebrates, a lizard-like reptile about 40 cm long from the Late Permian of Germany, England and Madagascar, around 255 million years ago."
   },
   {
    "id": "helicoprion_bessonovi",
@@ -2384,7 +2384,7 @@
   {
    "id": "uintatherium_anceps",
    "name": "Uintatherium",
-   "prompt": "Uintatherium (Uintatherium anceps), a dinocerate, about 4 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: A rhino-sized browser of the middle Eocene of North America, about 4 m long and 1.5 m at the shoulder."
+   "prompt": "Uintatherium (Uintatherium anceps), a dinocerate, about 3.3 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: A rhino-sized browser of the middle Eocene of North America, about 3.3 m long and 1.5 m at the shoulder."
   },
   {
    "id": "phenacodus_primaevus",
@@ -2419,7 +2419,7 @@
   {
    "id": "moeritherium_lyonsi",
    "name": "Moeritherium",
-   "prompt": "Moeritherium (Moeritherium lyonsi), a proboscidean, about 2 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: An early relative of elephants from the late Eocene of North Africa that looked more like a pygmy hippo or tapir, about 70 cm at the shoulder. It had no trunk, only a mobile upper lip, and short tusk-like incisors in both jaws."
+   "prompt": "Moeritherium (Moeritherium lyonsi), a proboscidean, about 2.3 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: An early relative of elephants from the late Eocene of North Africa that looked more like a pygmy hippo or tapir, about 70 cm at the shoulder. It had no trunk, only a mobile upper lip, and short tusk-like incisors in both jaws."
   },
   {
    "id": "hyaenodon_horridus",
@@ -2499,7 +2499,7 @@
   {
    "id": "kumimanu_biceae",
    "name": "Kumimanu",
-   "prompt": "Kumimanu (Kumimanu biceae), a penguin, about 1.7 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: One of the oldest and largest penguins, from the late Paleocene of New Zealand, about 1.6 m long and perhaps 100 kg. It shows that penguins became flightless, wing-propelled divers and giants within a few million years of the end-Cretaceous extinction."
+   "prompt": "Kumimanu (Kumimanu biceae), a penguin, about 1.8 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: One of the oldest and largest penguins, from the late Paleocene of New Zealand, about 1.6 m long and perhaps 100 kg. It shows that penguins became flightless, wing-propelled divers and giants within a few million years of the end-Cretaceous extinction."
   },
   {
    "id": "icaronycteris_index",
@@ -2554,7 +2554,7 @@
   {
    "id": "hoplophoneus_primaevus",
    "name": "Hoplophoneus",
-   "prompt": "Hoplophoneus (Hoplophoneus primaevus), a nimravid, about 1.2 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: A leopard-sized \"false sabre-tooth\" of the early Oligocene of North America. Nimravids were cat-like carnivores that evolved long, flattened upper canines independently of the true sabre-toothed cats, sheathed by a bony flange on the lower jaw."
+   "prompt": "Hoplophoneus (Hoplophoneus primaevus), a nimravid, about 1.2 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: A lynx-sized \"false sabre-tooth\" of the early Oligocene of North America. Nimravids were cat-like carnivores that evolved long, flattened upper canines independently of the true sabre-toothed cats, sheathed by a bony flange on the lower jaw."
   },
   {
    "id": "miacis_parvivorus",
@@ -3409,7 +3409,7 @@
   {
    "id": "sarkastodon_mongoliensis",
    "name": "Sarkastodon",
-   "prompt": "Sarkastodon (Sarkastodon mongoliensis), an oxyaenid, about 3 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: A giant oxyaenid from the late Eocene of Mongolia, a bear-sized and bear-shaped meat-eater about 3 m long that may have weighed 800 kg. Its broad skull held huge canines and blunt, crushing cheek teeth that could crack bones and turtle shells."
+   "prompt": "Sarkastodon (Sarkastodon mongoliensis), an oxyaenid, about 3 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: A giant oxyaenid from the middle to late Eocene of Mongolia, a bear-sized and bear-shaped meat-eater about 3 m long that may have weighed 800 kg. Its broad skull held huge canines and blunt, crushing cheek teeth that could crack bones and turtle shells."
   },
   {
    "id": "titanonarke_molini",
@@ -3444,7 +3444,7 @@
   {
    "id": "dasornis_emuinus",
    "name": "Dasornis",
-   "prompt": "Dasornis (Dasornis emuinus), a pelagornithid, in flight, wings spread, about 1.2 m long, in a bright sunlit sea with emerald-green water, Paleogene. Appearance: A giant bony-toothed bird from the early Eocene coasts of England, with long, narrow wings spanning perhaps 4-5 m. Like a huge albatross it glided for days over the open sea, snatching fish and squid with a long bill lined with sharp bony spikes."
+   "prompt": "Dasornis (Dasornis emuinus), a pelagornithid, in flight, wings spread, about 1.2 m long, in a bright sunlit sea with emerald-green water, Paleogene. Appearance: A giant bony-toothed bird from the early Eocene coasts of England, with long, narrow wings spanning about 5-6 m. Like a huge albatross it glided for days over the open sea, snatching fish and squid with a long bill lined with sharp bony spikes."
   },
   {
    "id": "anthropornis_nordenskjoeldi",
@@ -3464,7 +3464,7 @@
   {
    "id": "titanomyrma_gigantea",
    "name": "Titanomyrma",
-   "prompt": "Titanomyrma (Titanomyrma gigantea), an ant, about 5 cm long, in a lush emerald-green forest, Paleogene. Appearance: The largest ant known, from the warm early Eocene forests of Germany; its winged queens were about 6 cm long with a 15 cm wingspan, as big as a hummingbird. It lived only where the climate was tropical."
+   "prompt": "Titanomyrma (Titanomyrma gigantea), an ant, about 6 cm long, in a lush emerald-green forest, Paleogene. Appearance: The largest ant known, from the warm early Eocene forests of Germany; its winged queens were about 6 cm long with a 15 cm wingspan, as big as a hummingbird. It lived only where the climate was tropical."
   },
   {
    "id": "epoicotherium_unicum",
@@ -4152,9 +4152,9 @@
    "prompt": "Cheiracanthus (Cheiracanthus murchisoni), an acanthodian, about 30 cm long, in a clear river or lake with teal water and green plants, Devonian, the water dark indigo-blue. Appearance: A slender spiny shark about 30 centimetres long from the Middle Devonian lakes of Scotland, about 390 million years ago. A sharp spine stood in front of each fin and its body was covered in tiny scales."
   },
   {
-   "id": "groenlandaspis_antarcticus",
+   "id": "groenlandaspis_antarctica",
    "name": "Groenlandaspis",
-   "prompt": "Groenlandaspis (Groenlandaspis antarcticus), a placoderm, about 30 cm long, in a clear river or lake with teal water and green plants, Devonian, the water dark indigo-blue. Appearance: A small armoured arthrodire about 30 centimetres long from Middle and Late Devonian rivers in Antarctica, about 380 million years ago. A tall, pointed plate stood up from the middle of its back like a shark fin, making it a spiky mouthful for predators."
+   "prompt": "Groenlandaspis (Groenlandaspis antarctica), a placoderm, about 30 cm long, in a clear river or lake with teal water and green plants, Devonian, the water dark indigo-blue. Appearance: A small armoured arthrodire about 30 centimetres long from Middle and Late Devonian rivers in Antarctica, about 380 million years ago. A tall, pointed plate stood up from the middle of its back like a shark fin, making it a spiky mouthful for predators."
   },
   {
    "id": "turinia_pagei",
@@ -4574,7 +4574,7 @@
   {
    "id": "spheniscus_urbinai",
    "name": "Urbina's Penguin",
-   "prompt": "Urbina's Penguin (Spheniscus urbinai), a penguin, about 90 cm long, in a bright sunlit sea with dark indigo-blue water, Neogene. Appearance: An extinct banded penguin from the Late Miocene coasts of Peru and Chile, larger than its living relative the Humboldt penguin. It had a long, dagger-like bill for catching fish and probably the black breast band of its living kin."
+   "prompt": "Urbina's Penguin (Spheniscus urbinai), a penguin, about 90 cm long, in a bright sunlit sea with dark indigo-blue water, Neogene. Appearance: An extinct banded penguin from the Late Miocene coasts of Peru and Chile, larger than its living relative the Humboldt penguin. It had a long, heavy bill, sturdier than its living relatives', for catching fish and probably the black breast band of its living kin."
   },
   {
    "id": "furca_mauritanica",
@@ -4694,7 +4694,7 @@
   {
    "id": "phiomia_serridens",
    "name": "Phiomia",
-   "prompt": "Phiomia (Phiomia serridens), a proboscidean, about 2.5 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: An early relative of elephants from the late Eocene and early Oligocene swamp forests of Egypt, about 2.5 m long and 1.3 m tall at the shoulder."
+   "prompt": "Phiomia (Phiomia serridens), a proboscidean, about 2.5 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: An early relative of elephants from the late Eocene and early Oligocene swamp forests of Egypt, about 2.5 m long, 1.7 m tall at the shoulder and about 1.2 tonnes in weight."
   },
   {
    "id": "eurotamandua_joresi",
@@ -4759,7 +4759,7 @@
   {
    "id": "allaeochelys_crassesculpta",
    "name": "Allaeochelys",
-   "prompt": "Allaeochelys (Allaeochelys crassesculpta), a pig-nosed turtle, about 30 cm long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: A freshwater turtle about 30 cm long from the middle Eocene lake of Messel in Germany, a relative of the pig-nosed turtle of New Guinea and Australia, with flipper-like front limbs and a fleshy snout. It ate plants, snails and other small animals."
+   "prompt": "Allaeochelys (Allaeochelys crassesculpta), a pig-nosed turtle, about 22 cm long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: A freshwater turtle about 22 cm long from the middle Eocene lake of Messel in Germany, a relative of the pig-nosed turtle of New Guinea and Australia, with flipper-like front limbs and a fleshy snout. It ate plants, snails and other small animals."
   },
   {
    "id": "eopelobates_wagneri",
@@ -4789,7 +4789,7 @@
   {
    "id": "prodryas_persephone",
    "name": "Prodryas",
-   "prompt": "Prodryas (Prodryas persephone), a butterfly, in flight, about 2.5 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: A brush-footed butterfly with a wingspan of about 5 cm from the late Eocene lake beds of Florissant, Colorado, one of the finest fossil butterflies ever found."
+   "prompt": "Prodryas (Prodryas persephone), a butterfly, in flight, about 5 cm across the wings, in open green plains under a crisp blue sky, Paleogene. Appearance: A brush-footed butterfly with a wingspan of about 5 cm from the late Eocene lake beds of Florissant, Colorado, one of the finest fossil butterflies ever found."
   },
   {
    "id": "harpactocarcinus_punctulatus",

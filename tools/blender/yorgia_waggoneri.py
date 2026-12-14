@@ -38,6 +38,7 @@ SPEC = dk.Spec(
     grow=1.2,
     head=2,
     head_scale=5.5,
+    head_fuse=True,           # head zone one smooth dome: no midline crease or lumps
     mid_front=0.90,
     mid_back=0.80,
     mid_offset=0.16,

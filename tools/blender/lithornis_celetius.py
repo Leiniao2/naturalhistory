@@ -15,24 +15,54 @@ Usage:
 Output: Assets/Resources/Models/Species/LithornisCeletius.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_pal_bird as nb  # noqa: E402
-from mathutils import noise  # noqa: E402
+from mathutils import Vector, noise  # noqa: E402
+
+WING_COL = (0.36, 0.26, 0.16)
+
+
+def bill(b, s, bb):
+    """nh_pal_bird beak_fn: the long, slender probing bill of lithornithids (about 1.6x the
+    skull), fairly deep and wide at the base, tapering evenly and curving gently down along
+    its whole length (not a straight needle). Also adds the long folded wings of a good flier."""
+    L, H, W = s.beak_len, s.beak_h, s.beak_w
+    pts, radii = [], []
+    for k in range(9):
+        u = k / 8
+        pts.append(tuple(bb + Vector((0, -L * u, -L * 0.22 * u ** 1.8))))
+        radii.append(max(s.voxel * 1.1, H * 0.55 * (1 - u) ** 0.6))
+    b.add(nh.tube(pts, radii, sides=20, scale_xy=(W / H, 1.0)), s.beak_col)
+    bx, by, bz = s.body
+    for sx in (-1, 1):
+        w = nh.ellipsoid((0, 0, 0), (bx * 0.3, by * 0.9, bz * 0.42), subdivisions=3)
+        nh.transform(w, nh.Matrix.Rotation(math.radians(-14), 4, "X"))
+        nh.transform(w, nh.Matrix.Rotation(math.radians(-sx * 2), 4, "Z"))
+        nh.transform(w, nh.Matrix.Translation((sx * bx * 0.6, by * 0.36, s.body_z + bz * 0.22)))
+        b.add(w, WING_COL)
+
+
+def eye(mb, e, sx, s, hc):
+    """Large dark eye (big optic lobes: crepuscular forest bird) set into the head, no ring."""
+    e = e + Vector((-sx * s.eye_r * 0.45, 0, 0))
+    mb.add(nh.ellipsoid(tuple(e), (s.eye_r * 0.8, s.eye_r, s.eye_r)), (0.04, 0.03, 0.03))
+
 
 SPEC = nb.Spec(
     name="LithornisCeletius",
-    body=(0.2, 0.34, 0.22), body_z=0.52, body_pitch=-8,
-    neck_len=0.22, neck_r=0.06, neck_lean=30, head_r=0.075,
-    beak_len=0.26, beak_h=0.04, beak_w=0.03, beak_hook=0.0,
-    leg_len=0.4, leg_r=0.024, thigh_r=0.07, toe_len=0.1,
-    wing=0.34, tail=0.07,
-    plumage=(0.50, 0.38, 0.24), back=(0.36, 0.26, 0.16), wing_col=(0.40, 0.29, 0.18), head_col=(0.46, 0.36, 0.24),
-    beak_col=(0.30, 0.26, 0.20), leg_col=(0.55, 0.50, 0.40), eye_r=0.014, shaggy=0.4,
-    voxel=0.009, max_tris=9000, ground=(0.40, 0.42, 0.28),
+    body=(0.17, 0.33, 0.19), body_z=0.52, body_pitch=-12,
+    neck_len=0.2, neck_r=0.055, neck_lean=34, head_r=0.07,
+    beak_len=0.22, beak_h=0.05, beak_w=0.04, beak_fn=bill,
+    leg_len=0.4, leg_r=0.022, thigh_r=0.065, toe_len=0.1,
+    wing=0.0, tail=0.08,
+    plumage=(0.50, 0.38, 0.24), back=(0.36, 0.26, 0.16), wing_col=WING_COL, head_col=(0.46, 0.36, 0.24),
+    beak_col=(0.30, 0.26, 0.20), leg_col=(0.55, 0.50, 0.40), eye_r=0.017, eye_fn=eye, shaggy=0.3,
+    voxel=0.008, max_tris=10000, ground=(0.40, 0.42, 0.28),
 )
 
 DARK = (0.18, 0.12, 0.07)

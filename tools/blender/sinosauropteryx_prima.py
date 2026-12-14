@@ -34,7 +34,7 @@ def extra(co, n, c):
     s = S
     # banded tail: whole-circumference rings behind the hips
     if co.y > s.hip_y + 0.12:
-        b = 0.5 + 0.5 * math.sin((co.y - s.hip_y) * 30.0)
+        b = 0.5 + 0.5 * math.sin((co.y - s.hip_y) * 48.0)
         c = nh.lerp(c, WHITE, nh.smoothstep(0.55, 0.7, b) * 0.9)
         c = nh.lerp(c, BACK, nh.smoothstep(0.45, 0.3, b) * 0.5)
     # bandit mask across the eye

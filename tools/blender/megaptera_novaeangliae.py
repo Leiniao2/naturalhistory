@@ -15,9 +15,11 @@ undersides to the flukes, rimmed black.
 
 Reuses the cetacean loft and fin slabs from delphinus_delphis.py (like
 balaenoptera_musculus.py) with humpback proportions, fins and colours; the body,
-hump, dorsal fin, flukes and flippers are fused into one surface, the throat
-grooves pressed in, then the tubercles, eyes and blowholes are added as crisp
-shells. Pivot at the body centre, faces -Y.
+hump, dorsal fin and flukes are fused into one surface (fine voxel, decimated),
+the throat grooves pressed in; the flippers are lofted aerofoils (scalloped
+leading edge) added as clean shells, then the tubercles, socketed eyes and
+blowholes. Body depth ~0.22 of length (Scammon 1872 plate, underwater photos).
+Smooth skin: quality.json detail "none". Pivot at the body centre, faces -Y.
 
 Usage:
   blender --background --python tools/blender/megaptera_novaeangliae.py -- [--render out.png]
@@ -35,7 +37,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import delphinus_delphis as dd  # noqa: E402
 
-VOXEL = 0.0155
+VOXEL = 0.008
+MAX_TRIS = 12000
 
 BLACK = (0.07, 0.075, 0.09)
 SLATE = (0.16, 0.17, 0.20)
@@ -46,12 +49,15 @@ KNOB = (0.10, 0.10, 0.12)
 EYE = (0.02, 0.02, 0.025)
 
 # a stout body, deepest round the flippers; a broad, flat head and a deep tail stock
-dd.HALF_W = [(-1.0, 0.035), (-0.97, 0.070), (-0.90, 0.100), (-0.78, 0.132), (-0.60, 0.165), (-0.40, 0.182),
-             (-0.15, 0.178), (0.10, 0.150), (0.35, 0.098), (0.55, 0.058), (0.70, 0.034), (0.80, 0.026)]
-dd.HALF_H_TOP = [(-1.0, 0.014), (-0.97, 0.026), (-0.90, 0.044), (-0.78, 0.072), (-0.62, 0.118), (-0.40, 0.162),
-                 (-0.15, 0.170), (0.10, 0.155), (0.35, 0.120), (0.55, 0.080), (0.70, 0.052), (0.80, 0.034)]
-dd.HALF_H_BOT = [(-1.0, 0.020), (-0.97, 0.046), (-0.90, 0.080), (-0.78, 0.118), (-0.62, 0.155), (-0.40, 0.180),
-                 (-0.15, 0.168), (0.10, 0.132), (0.35, 0.090), (0.55, 0.058), (0.70, 0.040), (0.80, 0.030)]
+# measured on the Scammon plate (1872) and underwater side photos: max depth ~0.21-0.24 of the
+# total length just behind the flippers (a much stockier rorqual than the blue whale), width a
+# little less than depth; a slim flat-topped head, a deep throat, a long narrowing tail stock
+dd.HALF_W = [(-1.0, 0.022), (-0.97, 0.052), (-0.90, 0.088), (-0.78, 0.132), (-0.60, 0.175), (-0.40, 0.192),
+             (-0.15, 0.186), (0.10, 0.156), (0.35, 0.100), (0.55, 0.058), (0.70, 0.034), (0.80, 0.026)]
+dd.HALF_H_TOP = [(-1.0, 0.016), (-0.97, 0.030), (-0.90, 0.052), (-0.78, 0.088), (-0.62, 0.142), (-0.42, 0.190),
+                 (-0.20, 0.200), (0.05, 0.182), (0.30, 0.138), (0.50, 0.092), (0.65, 0.060), (0.80, 0.036)]
+dd.HALF_H_BOT = [(-1.0, 0.022), (-0.97, 0.054), (-0.90, 0.100), (-0.78, 0.160), (-0.62, 0.215), (-0.42, 0.245),
+                 (-0.20, 0.222), (0.05, 0.170), (0.30, 0.104), (0.50, 0.066), (0.65, 0.045), (0.80, 0.032)]
 dd.CENTER_Z = [(-1.0, -0.012), (-0.80, 0.0), (0.8, 0.0)]
 dd.Y_MELON = -2.0
 
@@ -81,51 +87,85 @@ def dorsal():
     return dd.fin_slab(pts, th, lambda u, v: (Vector((0.0, u, v)), Vector((1.0, 0.0, 0.0))))
 
 
-def _flipper_outline():
-    """(u, v) outline: u = position along the body at the root, v = distance out along the flipper.
-    Knobbly leading edge (about ten tubercles), smooth trailing edge, rounded-pointed tip."""
-    lead, trail = [], []
-    n = 40
-    for i in range(n + 1):
-        t = i / n
-        v = FLIP_LEN * t
-        chord = 0.13 * (1.0 - 0.45 * t) * (1.0 - nh.smoothstep(0.82, 1.0, t) * 0.85)
-        mid = FLIP_ROOT[0] + 0.065 + 0.03 * t * t
-        knob = max(0.0, math.sin(t * 10.5 * math.pi)) ** 0.7 * 0.011 * nh.smoothstep(0.08, 0.2, t) \
-            * (1.0 - nh.smoothstep(0.85, 1.0, t))
-        lead.append((mid - chord * 0.45 - knob, v))
-        trail.append((mid + chord * 0.55, v))
-    tip = (FLIP_ROOT[0] + 0.065 + 0.03 + 0.005, FLIP_LEN + 0.012)
-    return lead + [tip] + list(reversed(trail))
+def _flip_edges(t):
+    """Leading / trailing edge (u, along the body) of the flipper at t = 0..1 out along it.
+    The chord is narrow at the root, broadest about a third out, then tapers to a rounded point;
+    the leading edge carries about ten scalloped tubercles."""
+    chord = (0.100 + 0.045 * math.sin(math.pi * min(1.0, t / 0.75))) * (1.0 - 0.40 * t) \
+        * (1.0 - nh.smoothstep(0.80, 1.0, t) * 0.80)
+    mid = FLIP_ROOT[0] + 0.065 + 0.03 * t * t
+    knob = (0.5 - 0.5 * math.cos(t * 21.0 * math.pi)) ** 1.5 * 0.007 * nh.smoothstep(0.08, 0.2, t) \
+        * (1.0 - nh.smoothstep(0.85, 1.0, t))
+    return mid - chord * 0.42 - knob, mid + chord * 0.58
 
 
 def flipper(sign):
-    """Very long, narrow, wing-like flipper, held out and back and drooping a little."""
+    """Very long, narrow, wing-like flipper (about a third of the body length), held out and back
+    and drooping a little: a lofted aerofoil (thick rounded leading edge, thin trailing edge),
+    not a voxel slab, so its edges stay clean. Its root is sunk into the flank."""
+    import bmesh
     droop, sweep = math.radians(16), 0.50
 
     def frame(u, v):
-        x = sign * (dd.w(u) * 0.70 + v * math.cos(droop))
+        x = sign * (dd.w(u) * 0.62 + v * math.cos(droop))
         z = dd.zc(u) - dd.hb(u) * 0.45 - v * math.sin(droop)
         return Vector((x, u + v * sweep, z)), Vector((sign * math.sin(droop), 0.0, math.cos(droop)))
-    pts = _flipper_outline()
-    th = [0.042 - 0.024 * min(1.0, v / FLIP_LEN) for _u, v in pts]
-    return dd.fin_slab(pts, th, frame)
+
+    def naca(c):   # NACA 00xx half-thickness, normalised to 1 at its maximum
+        return (0.2969 * math.sqrt(c) - 0.126 * c - 0.3516 * c * c + 0.2843 * c ** 3 - 0.1036 * c ** 4) / 0.1500
+
+    bm = bmesh.new()
+    ns, na = 48, 22
+    rings = []
+    for i in range(ns + 1):
+        t = i / ns
+        v = -0.04 + (FLIP_LEN + 0.04) * (t if i < ns else 1.0)
+        tt = max(0.0, v / FLIP_LEN)
+        if i == ns:
+            ul, ut = _flip_edges(1.0)
+            p, n = frame((ul + ut) * 0.5, FLIP_LEN + 0.006)
+            rings.append([bm.verts.new(p)])
+            continue
+        ul, ut = _flip_edges(tt)
+        th = (0.020 - 0.012 * tt) * (1.0 - 0.5 * nh.smoothstep(0.85, 1.0, tt))   # half-thickness
+        ring = []
+        for k in range(na):
+            ang = k / na * math.tau
+            c = 0.5 - 0.5 * math.cos(ang)            # 0 at the leading edge, 1 at the trailing edge
+            side = 1.0 if ang < math.pi else -1.0
+            u = ul + (ut - ul) * c
+            p, n = frame(u, v)
+            ring.append(bm.verts.new(p + n * side * th * naca(c)))
+        rings.append(ring)
+    for ra, rb in zip(rings, rings[1:]):
+        if len(rb) == 1:
+            for k in range(na):
+                bm.faces.new([ra[k], ra[(k + 1) % na], rb[0]])
+        else:
+            for k in range(na):
+                j = (k + 1) % na
+                bm.faces.new([ra[k], ra[j], rb[j], rb[k]])
+    cap = bm.faces.new(rings[0])
+    bmesh.ops.triangulate(bm, faces=[cap])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
 
 
 def flukes():
     """Broad flukes, swept back to pointed tips, with a deep median notch and a scalloped
     (wavy, serrated) trailing edge."""
-    tip = (0.34, 0.975)
-    half = [(0.0, 0.76), (0.035, 0.79)] + dd.curve((0.035, 0.79), tip, -0.10, 12)
-    n = 22
-    notch = (0.018, 0.925)
-    for i in range(n + 1):   # trailing edge from the tip in to the notch, scalloped
+    tip = (0.33, 1.02)
+    half = [(0.0, 0.77), (0.035, 0.80)] + dd.curve((0.035, 0.80), tip, -0.06, 14)
+    n = 26
+    notch = (0.018, 0.94)
+    for i in range(1, n + 1):   # trailing edge: from the pointed tip forward and in to the notch
         t = i / n
         x = tip[0] + (notch[0] - tip[0]) * t
-        y = tip[1] + (notch[1] - tip[1]) * t + 0.035 * math.sin(t * math.pi)
-        y += 0.010 * abs(math.sin(t * 7.0 * math.pi)) * nh.smoothstep(0.0, 0.12, t) * (1.0 - nh.smoothstep(0.85, 1.0, t))
+        y = tip[1] + (notch[1] - tip[1]) * (t ** 0.7) + 0.015 * math.sin(t * math.pi)
+        y += 0.008 * (0.5 - 0.5 * math.cos(t * 14.0 * math.pi)) * nh.smoothstep(0.0, 0.12, t) \
+            * (1.0 - nh.smoothstep(0.85, 1.0, t))
         half.append((x, y))
-    half.append((0.0, 0.905))
+    half.append((0.0, 0.915))
     pts = half + [(-x, y) for x, y in reversed(half[1:-1])]
     th = [0.045 - 0.025 * min(1.0, abs(x) / 0.34) for x, _y in pts]
     return dd.fin_slab(pts, th, lambda u, v: (Vector((u, v, dd.zc(dd.Y_PED))), Vector((0.0, 0.0, 1.0))))
@@ -144,6 +184,14 @@ def groove_amount(p):
     xx = p.x / max(dd.w(y), 1e-3)
     g = 0.5 + 0.5 * math.cos(xx * 26.0)
     return nh.smoothstep(0.80, 0.97, g) * nh.smoothstep(-0.28, -0.42, r) * nh.smoothstep(Y_NAVEL, Y_NAVEL - 0.12, y)
+
+
+def flipper_color(p, n):
+    """White flippers (North Atlantic form), a little grey mottling near the root and on top."""
+    mott = noise.noise(p * 16.0)
+    root = 1.0 - nh.smoothstep(0.0, 0.10, abs(p.x) - dd.w(FLIP_ROOT[0]) * 0.62)
+    col = nh.lerp(WHITE, SLATE, root * (0.8 if n.z > 0 else 0.35))
+    return nh.lerp(col, MOTTLE, 0.35 * nh.smoothstep(0.3, 0.6, mott))
 
 
 def is_flipper(p):
@@ -187,9 +235,9 @@ def body_color(p, n):
 
 def _fluke_edge_dist(p):
     """Rough distance from a fluke point to the trailing edge (behind it)."""
-    ax = min(abs(p.x), 0.34)
-    t = (0.34 - ax) / (0.34 - 0.018)
-    y_edge = 0.975 + (0.925 - 0.975) * t + 0.035 * math.sin(t * math.pi)
+    ax = min(abs(p.x), 0.33)
+    t = (0.33 - ax) / (0.33 - 0.018)
+    y_edge = 1.02 + (0.94 - 1.02) * (t ** 0.7) + 0.015 * math.sin(t * math.pi)
     return max(0.0, y_edge - p.y)
 
 
@@ -198,7 +246,7 @@ def skin_detail(bm):
     bm.normal_update()
     for v in bm.verts:
         p = v.co
-        d = noise.noise(p * 30.0) * 0.0008 - groove_amount(p) * 0.004
+        d = noise.noise(p * 30.0) * 0.0004 - groove_amount(p) * 0.004
         v.co = p + v.normal * d
 
 
@@ -241,13 +289,18 @@ def tubercles(mb):
         mb.add(nh.ellipsoid(tuple(c), (r, r, r * 0.8), subdivisions=1), KNOB)
 
 
-def details(mb):
+def details(mb, tree):
     tubercles(mb)
     for sx in (-1, 1):
+        # small eye just above and behind the corner of the mouth, set in a socket
         y = -0.70
-        a = math.radians(-12) if sx > 0 else math.pi + math.radians(12)
-        c = _surface(y, a)
-        mb.add(nh.ellipsoid(tuple(c), (0.010, 0.014, 0.009), subdivisions=2), EYE)
+        z = dd.zc(y) + dd.hb(y) * 0.02
+        at = Vector((sx * dd.w(y) * 1.2, y, z))
+        out = Vector((sx, 0.0, 0.1)).normalized()
+        hit = tree.ray_cast(at + out * 0.05, -out, 0.3)
+        if hit[0] is not None:
+            at = hit[0]
+        nh.eye(mb, at, out, 0.0085, BLACK, iris=(0.10, 0.07, 0.05), forward=(0, -1, 0))
         # paired blowholes behind a low splash guard
         y = -0.66
         mb.add(nh.ellipsoid((sx * 0.012, y, dd.zc(y) + dd.ht(y) - 0.001), (0.008, 0.018, 0.005), subdivisions=1),
@@ -257,19 +310,23 @@ def details(mb):
 
 
 def build():
+    import nh_cre_core as cc
+    from mathutils.bvhtree import BVHTree
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)   # repainted after fusing
-    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 140, 48, dd.section), grey)
+    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 170, 56, dd.section), grey)
     parts.add(dorsal(), grey)
     parts.add(flukes(), grey)
-    for sg in (-1, 1):
-        parts.add(flipper(sg), grey)
-    fused = parts.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5)
+    fused = parts.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)
     skin_detail(fused)
-
+    fused = cc.decimate(fused, MAX_TRIS)
+    tree = BVHTree.FromBMesh(fused)
     mb = nh.MeshBuilder()
-    mb.add(fused, body_color)
-    details(mb)
+    mb.add(fused.copy(), body_color)
+    for sg in (-1, 1):
+        mb.add(flipper(sg), flipper_color)
+    details(mb, tree)
+    fused.free()
     return mb.to_object("MegapteraNovaeangliae", roughness=0.35)
 
 

@@ -31,47 +31,50 @@ BAND = (0.46, 0.34, 0.22)
 CHALK = (0.94, 0.92, 0.86)
 SEAM = (0.30, 0.26, 0.20)
 
-UMBO = (-0.20, 0.30)
-OUT = sh.outline_from_pts([(-0.24, 0.42), (-0.42, 0.22), (-0.48, -0.06), (-0.36, -0.34), (-0.06, -0.46),
-                           (0.26, -0.40), (0.46, -0.16), (0.46, 0.12), (0.26, 0.34), (0.02, 0.42)])
-INFL = 0.36
+# lateral outline (u: anterior -, posterior +; v: dorsal +): an oblique teardrop narrowing to the
+# terminal anterior beak (M. cucullatus, Devon/Paffrath specimens: L : H : W ~ 1 : 0.66 : 0.58)
+UMBO = (-0.34, 0.15)
+OUT = sh.outline_from_pts([(-0.50, 0.15), (-0.40, 0.27), (-0.14, 0.33), (0.16, 0.32), (0.38, 0.20), (0.48, 0.00),
+                           (0.42, -0.20), (0.22, -0.32), (-0.06, -0.33), (-0.30, -0.22), (-0.46, -0.02)])
+INFL = 0.29
 
 
 def sculpt(u, v, t):
-    x = sh.dist(u, v, UMBO) * 9 + 0.3 * noise.noise(Vector((u, v, 0)) * 5)
-    return 0.012 * (1.0 - (x - math.floor(x))) * nh.smoothstep(0.25, 0.6, t)   # growth steps
+    x = sh.dist(u, v, UMBO) * 11 + 0.12 * noise.noise(Vector((u, v, 0)) * 4)
+    return 0.006 * (1.0 - (x - math.floor(x))) * nh.smoothstep(0.25, 0.6, t)   # growth steps
 
 
 def col(p, n):
     d = sh.dist(p.y, p.z, UMBO)
     g = 0.5 + 0.5 * math.sin(d * 34 + noise.noise(p * 6) * 1.5)
     c = nh.lerp(IVORY, (0.66, 0.56, 0.42), 0.5 + 0.5 * noise.noise(p * 9))
-    c = nh.lerp(c, BAND, 0.55 * nh.smoothstep(0.7, 1.0, g) * nh.smoothstep(0.15, 0.4, d))
+    c = nh.lerp(c, BAND, 0.30 * nh.smoothstep(0.7, 1.0, g) * nh.smoothstep(0.15, 0.4, d))
     return nh.lerp(c, SEAM, nh.smoothstep(0.025, 0.01, abs(p.x)))
 
 
 def megalodon(mb, m):
     inv = m.inverted()
     for side in (1, -1):
-        bm = sh.valve(OUT, INFL, side, peak=UMBO, power=0.38, sculpt=sculpt, n_r=16, n_a=36, inner=False)
+        bm = sh.valve(OUT, INFL, side=side, peak=UMBO, power=0.62, sculpt=sculpt, n_r=22, n_a=56, inner=False)
         nh.transform(bm, m)
         mb.add(bm, lambda co, n, inv=inv: col(inv @ co, n))
-        # the beak itself: a tapering horn rising from the umbo and coiling forward and down
-        path = [(side * 0.18, -0.06, 0.16), (side * 0.22, -0.15, 0.32), (side * 0.23, -0.22, 0.44), (side * 0.20, -0.32, 0.52),
-                (side * 0.15, -0.42, 0.50), (side * 0.12, -0.47, 0.42), (side * 0.11, -0.46, 0.35)]
-        horn = nh.tube(path, [0.08, 0.16, 0.14, 0.11, 0.07, 0.04, 0.0], sides=12)
+        # the beak: grows out of the umbo, coils forward, down and in toward its partner
+        # (prosogyrate, tightly enrolled; the two beaks nearly touch in front)
+        path = [(side * 0.15, -0.30, 0.16), (side * 0.17, -0.42, 0.20), (side * 0.14, -0.52, 0.19),
+                (side * 0.09, -0.57, 0.12), (side * 0.05, -0.55, 0.05), (side * 0.035, -0.49, 0.03), (side * 0.035, -0.45, 0.06)]
+        horn = nh.tube(path, [0.13, 0.105, 0.08, 0.06, 0.04, 0.022, 0.0], sides=16)
         nh.transform(horn, m)
-        base = Vector(path[1])
+        base = Vector(path[0])
         mb.add(horn, lambda co, n, inv=inv, b=base: nh.lerp(col(inv @ co, n), CHALK,
-                                                           0.7 * nh.smoothstep(0.12, 0.4, ((inv @ co) - b).length)))
+                                                           0.35 * nh.smoothstep(0.15, 0.35, ((inv @ co) - b).length)))
 
 
 def build():
     mb = nh.MeshBuilder()
     # half buried, ventral margin down below the sea floor, beaks up and toward the viewer
-    for x, y, yaw, k in ((-0.05, -0.05, -15, 0.95), (0.52, 0.42, 140, 0.6)):
-        m = (Matrix.Translation((x, y, 0.02)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
-             Matrix.Rotation(math.radians(-8), 4, "Y") @ Matrix.Scale(k, 4))
+    for x, y, yaw, k in ((-0.05, -0.05, -15, 1.0), (0.60, 0.50, 150, 0.7)):
+        m = (Matrix.Translation((x, y, 0.20 * k)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
+             Matrix.Rotation(math.radians(-6), 4, "Y") @ Matrix.Scale(k, 4))
         megalodon(mb, m)
     return sh.finish_buried(mb, NAME, roughness=0.55)
 

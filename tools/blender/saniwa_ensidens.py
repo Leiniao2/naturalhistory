@@ -22,15 +22,34 @@ import nh_car_tetrapod as tp  # noqa: E402
 SPEC = tp.Spec(
     name="SaniwaEnsidens",
     head_len=0.14, head_w=0.028, head_h=0.025, snout=0.38,
-    neck_len=0.14, neck_r=0.026,
-    trunk_len=0.36, trunk_r=0.058, trunk_h=0.8,
-    tail_len=0.75, tail_r=0.036, tail_curve=0.18,
-    leg_r=0.016, front=(0.07, 0.068), hind=(0.08, 0.075), foot=0.045,
+    neck_len=0.14, neck_r=0.03,
+    trunk_len=0.36, trunk_r=0.066, trunk_h=0.85,
+    tail_len=1.12, tail_r=0.045, tail_curve=0.22,  # tail almost twice the body (Wikipedia; Rieppel & Grande 2007)
+    # stout monitor limbs that lift the trunk clear of the ground (water monitor photos)
+    leg_r=0.021, front=(0.08, 0.08), hind=(0.09, 0.085), foot=0.05,
     back=(0.26, 0.27, 0.16), flank=(0.38, 0.38, 0.24), belly=(0.80, 0.76, 0.58),
     pattern="bands", pattern_col=(0.72, 0.68, 0.48), pattern_scale=1.1,
     head_col=(0.30, 0.30, 0.19), iris=(0.70, 0.52, 0.18), eye_r=0.008, eye_at=0.62, eye_up=0.45,
-    teeth=0, voxel=0.005, max_tris=6500,
+    teeth=0, voxel=0.0045, max_tris=12000,
 )
+
+_parts = tp.parts
+
+
+def parts(sp, spine):
+    """A monitor's trunk is widest at mid-belly and narrows to the shoulders and hips: a soft
+    egg-shaped belly over the straight loft tube (the plain tube also decimated into long flat
+    triangles that lost the band pattern)."""
+    ps = _parts(sp, spine)
+    if sp is SPEC:
+        s = spine.s_neck + sp.trunk_len * 0.5
+        c = spine.at(s)
+        ps.append(tp.nh.ellipsoid((c.x, c.y, c.z - sp.trunk_r * 0.12),
+                                  (sp.trunk_r * 1.14, sp.trunk_len * 0.4, sp.trunk_r * 0.86), subdivisions=4))
+    return ps
+
+
+tp.parts = parts
 
 if __name__ == "__main__":
     tp.run(SPEC)

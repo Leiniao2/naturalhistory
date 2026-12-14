@@ -66,13 +66,13 @@ PARAMS = dict(
     head_w=0.12, head_l=0.12, head_h=0.085, head_pitch=10.0, head_z=0.085, neck=0.95,
     eye_r=0.034, eye_y=-0.12, mandible=1.15, mandible_teeth=5,
     scape=0.22, funiculus=0.30, fun_segs=11, club_segs=0, ant_r=0.011,
-    meso_len=0.40, meso_h=0.17, meso_w=0.95, groove=0.12,
+    meso_len=0.40, meso_h=0.21, meso_w=1.3, groove=0.12,
     meso_profile=((0.0, 0.50), (0.12, 0.90), (0.30, 1.00), (0.50, 0.98), (0.65, 0.86),
                   (0.80, 0.78), (0.92, 0.66), (1.0, 0.40)),
     waist="node", pet_h=0.055, pet_w=0.045,
-    gaster_l=0.36, gaster_w=0.17, gaster_h=0.14, gaster_tilt=4.0, gaster_bands=5,
+    gaster_l=0.36, gaster_w=0.25, gaster_h=0.16, gaster_tilt=4.0, gaster_bands=5,
     sting=False,
-    legs=1.25, knee_rise=0.10, leg_r=0.015,
+    legs=1.02, knee_rise=0.08, leg_r=0.015,
     head_col=BROWN, meso_col=BROWN, gaster_col=DARK, leg_col=LEG, antenna_col=LEG,
     mandible_col=(0.20, 0.10, 0.05), gloss=0.4,
 )
@@ -85,8 +85,8 @@ def wings(ant):
     g_top = ant.gaster_c.z + ant.p["gaster_h"] + 0.012
     tip_y = ant.gaster_c.y + ant.p["gaster_l"] * 1.15
     for sx in (-1, 1):
-        for (y0, length, width, spread, dz) in ((c.y, tip_y - c.y, 0.21, 0.06, 0.012),
-                                                (c.y + 0.07, (tip_y - c.y) * 0.72, 0.15, 0.16, 0.0)):
+        for (y0, length, width, spread, dz) in ((c.y, tip_y - c.y, 0.21, 0.10, 0.012),
+                                                (c.y + 0.07, (tip_y - c.y) * 0.72, 0.15, 0.20, 0.0)):
             root = Vector((sx * 0.02, y0, top + dz))
             d = Vector((sx * spread, 1.0, 0)).normalized()
             side = Vector((d.y * sx, -d.x * sx, 0)) * sx

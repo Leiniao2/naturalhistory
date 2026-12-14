@@ -1,0 +1,48 @@
+# Hoplophoneus primaevus
+
+## 1. Identity
+- Hoplophoneus primaevus (Leidy & Owen 1851); Nimravidae (Hoplophoninae), "false sabre-tooth".
+  Cat-like carnivore with long flattened upper canines and a bony mandibular flange.
+  Look-alikes: clouded leopard / lynx build with sabres.
+
+## 2. Age
+- Late Eocene to early Oligocene (Chadronian-Orellan, ~37-31 Ma) (Wikipedia, PBDB). Game
+  Paleogene: OK; description "early Oligocene" OK.
+
+## 3. Size
+- 15-19.5 kg, 48 cm at the shoulder (Wikipedia, citing mass estimates for H. primaevus; the 65-160 kg
+  estimates are for H. occidentalis). Head-body ~0.9 m + tail ~0.3-0.4 m. Game sizeCm 120: OK.
+- Description said "leopard-sized" (leopards 30-90 kg): changed to "lynx-sized" (+9 translations,
+  portrait prompt).
+
+## 4. Sexes and life stages
+- Unknown. Adult.
+
+## 5. Body plan and proportions (mounted skeleton, side; Knight painting, quarter; head restoration)
+- Long low body, short robust limbs, plantigrade-ish big paws; long tail (~0.5-0.6 of head-body);
+  short skull with long flat blade canines reaching past the chin flange; small ears.
+
+## 6. Surface
+- Short fur (normal map).
+
+## 7. Colour
+- Unknown; restorations vary (Knight: striped; modern: spotted tawny). Model: tawny with faint spots.
+
+## 8. Posture and movement
+- Stalking ambush predator; mapGait Run, mapAttack Pounce OK; mapHip 0.32 matches the build print.
+
+## 9. Physiology and ecology
+- Ambushed early horses, oreodonts and other mammals of the White River plains.
+
+## 10. References
+- https://en.wikipedia.org/wiki/Hoplophoneus
+- Commons "Hoplophoneus primevus IMG_4443" (skeleton, side), "Hoplophoneus mentalis reconstructed"
+  (skull + head, side), "Hoplophoneus by Knight" (three-quarter life), "Dinictis felina by Horsfall"
+  (related nimravid, side). No top/front view found: inferred from cats.
+
+## 11. Data problems
+- Fixed: "leopard-sized" -> "lynx-sized" (species.json description, 9 translations, portrait prompt).
+
+## Model (2026-12-13)
+- r0 passes: long low cat body, short legs, sabres + chin flange, long tail; 20.4k tris. Re-exported
+  with --quality only.

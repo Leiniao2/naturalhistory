@@ -6,7 +6,46 @@
     "hero": false
   },
   "models": {
+    "Climatius": {
+      "detail": "scales"
+    },
+    "Walliserops": {
+      "detail": "shell"
+    },
+    "Eoarthropleura": {
+      "detail": "shell"
+    },
+    "Weinbergina": {
+      "detail": "shell"
+    },
+    "Palaeopalaemon": {
+      "detail": "shell"
+    },
+    "Mimetaster": {
+      "detail": "shell"
+    },
+    "Mucrospirifer": {
+      "detail": "shell"
+    },
+    "MyalinaSubquadrata": {
+      "detail": "shell"
+    },
+    "Pentremites": {
+      "detail": "shell"
+    },
+    "Syllipsimopodi": {
+      "detail": "skin"
+    },
+    "MurchisoniaBilineata": {
+      "detail": "shell"
+    },
     "Acantherpestes": {
+      "detail": "shell"
+    },
+    "EcitonArmyAnt": {
+      "detail": "shell"
+    },
+    "NeivamyrmexEctopus": {
       "detail": "shell"
     },
     "Acanthodes": {
@@ -48,6 +87,9 @@
       "detail": "wrinkle",
       "mapSize": 1024,
       "hero": true
+    },
+    "Agoniatites": {
+      "detail": "shell"
     },
     "AiluravusMacrurus": {
       "detail": "skin"
@@ -105,6 +147,9 @@
     "AndriasMatthewi": {
       "detail": "skin"
     },
+    "Anetoceras": {
+      "detail": "shell"
+    },
     "Ankylosaurus": {
       "detail": "scales",
       "mapSize": 1024,
@@ -147,6 +192,9 @@
     "Arborea": {
       "detail": "skin"
     },
+    "ArcticaIslandica": {
+      "detail": "shell"
+    },
     "Archaeopteryx": {
       "detail": "skin"
     },
@@ -167,6 +215,14 @@
     "Archimedes": {
       "detail": "shell"
     },
+    "ArchiteuthisDux": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "EnteroctopusDofleini": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
     "ArctinurusBoltoni": {
       "detail": "shell"
     },
@@ -176,7 +232,7 @@
       "hero": true
     },
     "ArdipithecusRamidus": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "ArgentavisMagnificens": {
       "detail": "skin"
@@ -223,6 +279,9 @@
     "Aulacephalodon": {
       "detail": "skin"
     },
+    "Aulacoceras": {
+      "detail": "skin"
+    },
     "Auroralumina": {
       "detail": "skin"
     },
@@ -231,6 +290,9 @@
     },
     "Austriadactylus": {
       "detail": "skin"
+    },
+    "Bactrites": {
+      "detail": "shell"
     },
     "BalaenopteraMusculus": {
       "detail": "skin",
@@ -282,6 +344,9 @@
       "detail": "skin"
     },
     "Bojophlebia": {
+      "detail": "shell"
+    },
+    "BolinusBrandaris": {
       "detail": "shell"
     },
     "Borealopelta": {
@@ -370,10 +435,11 @@
       "detail": "scales"
     },
     "CarbonemysCofrinii": {
-      "detail": "scales"
+      "detail": "scales",
+      "mapSize": 1024
     },
     "CarcharodonCarcharias": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -384,6 +450,9 @@
     },
     "CarcinosomaNewlini": {
       "detail": "none"
+    },
+    "CardiolaInterrupta": {
+      "detail": "shell"
     },
     "Carnotaurus": {
       "detail": "scales",
@@ -415,7 +484,7 @@
       "detail": "scales"
     },
     "CeratogaulusHatcheri": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Ceratosaurus": {
       "detail": "scales",
@@ -487,6 +556,12 @@
       "detail": "scales",
       "mapSize": 1024,
       "hero": true
+    },
+    "Coelurosauravus": {
+      "detail": "scales"
+    },
+    "CoelurosauravusWalk": {
+      "detail": "scales"
     },
     "ColumnariaAlveolata": {
       "detail": "shell"
@@ -721,6 +796,9 @@
     "EchinognathusClevelandi": {
       "detail": "shell"
     },
+    "EcphoraGardnerae": {
+      "detail": "shell"
+    },
     "Edaphosaurus": {
       "detail": "skin",
       "mapSize": 1024,
@@ -751,6 +829,9 @@
     },
     "ElectricEel": {
       "detail": "scales"
+    },
+    "Electrotettix": {
+      "detail": "shell"
     },
     "Elginia": {
       "detail": "scales"
@@ -798,6 +879,9 @@
     },
     "Eoraptor": {
       "detail": "scales"
+    },
+    "EospiriferRadiatus": {
+      "detail": "shell"
     },
     "EpicyonHaydeni": {
       "detail": "skin"
@@ -860,7 +944,7 @@
       "detail": "shell"
     },
     "EurotamanduaJoresi": {
-      "detail": "shell"
+      "detail": "skin"
     },
     "EurypterusRemipes": {
       "detail": "none"
@@ -885,6 +969,9 @@
     },
     "FlyingFish": {
       "detail": "scales"
+    },
+    "Fordilla": {
+      "detail": "shell"
     },
     "Fractofusus": {
       "detail": "skin"
@@ -940,6 +1027,15 @@
       "detail": "shell"
     },
     "Gigantoscorpio": {
+      "detail": "shell"
+    },
+    "Glaurung": {
+      "detail": "scales"
+    },
+    "GlaurungWalk": {
+      "detail": "scales"
+    },
+    "Globigerina": {
       "detail": "shell"
     },
     "Gigantospongia": {
@@ -1025,6 +1121,9 @@
       "detail": "shell"
     },
     "Helianthaster": {
+      "detail": "shell"
+    },
+    "Heliophyllum": {
       "detail": "shell"
     },
     "Helicoprion": {
@@ -1304,6 +1403,9 @@
     "LithornisCeletius": {
       "detail": "skin"
     },
+    "Lithomantis": {
+      "detail": "shell"
+    },
     "Lithostrotion": {
       "detail": "shell"
     },
@@ -1373,6 +1475,9 @@
       "detail": "skin",
       "mapSize": 1024,
       "hero": true
+    },
+    "Manticoceras": {
+      "detail": "shell"
     },
     "Massetognathus": {
       "detail": "skin"
@@ -1457,7 +1562,7 @@
       "detail": "scales"
     },
     "MegapteraNovaeangliae": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -1493,7 +1598,7 @@
       "detail": "skin"
     },
     "MesopithecusPentelicus": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Mesosaurus": {
       "detail": "scales"
@@ -1505,6 +1610,9 @@
     },
     "Metoposaurus": {
       "detail": "skin"
+    },
+    "PoleumitaDiscors": {
+      "detail": "shell"
     },
     "Thalattosuchus": {
       "detail": "scales",
@@ -1582,7 +1690,7 @@
       "hero": true
     },
     "NimbadonLavarackorum": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Nothosaurus": {
       "detail": "scales",
@@ -1640,7 +1748,7 @@
       "hero": true
     },
     "OrcinusOrca": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -1684,7 +1792,7 @@
       "hero": true
     },
     "Palaeorhincodon": {
-      "detail": "skin"
+      "detail": "none"
     },
     "Pambdelurion": {
       "detail": "shell"
@@ -1853,7 +1961,7 @@
       "hero": true
     },
     "ProconsulAfricanus": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Procynosuchus": {
       "detail": "skin"
@@ -2004,7 +2112,7 @@
       "detail": "scales"
     },
     "SahelanthropusTchadensis": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "SalmoSalar": {
       "detail": "scales"
@@ -2119,7 +2227,7 @@
       "detail": "skin"
     },
     "SivapithecusIndicus": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "SivatheriumGiganteum": {
       "detail": "skin",
@@ -2461,6 +2569,9 @@
     "WesternRockLobster": {
       "detail": "shell"
     },
+    "Wetapunga": {
+      "detail": "shell"
+    },
     "Westlothiana": {
       "detail": "skin"
     },
@@ -2496,6 +2607,12 @@
     },
     "Zalambdalestes": {
       "detail": "skin"
+    },
+    "PanenkaCanadensis": {
+      "detail": "shell"
+    },
+    "Dicranurus": {
+      "detail": "shell"
     }
   }
 }

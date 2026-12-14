@@ -43,7 +43,7 @@ NAIL = (0.55, 0.50, 0.42)
 EYE = (0.06, 0.04, 0.03)
 
 VOXEL = 0.011
-BODY_TRIS = 19500
+BODY_TRIS = 16500
 
 
 # ---------------------------------------------------------------- helpers
@@ -110,7 +110,7 @@ TRUNK_R = [0.16, 0.13, 0.11, 0.095, 0.085, 0.077, 0.07, 0.064, 0.058]
 
 LEGS = {  # name: (x, y, stride, top z) — walking: left-front and right-hind forward
     "lf": (-0.24, -0.34, -0.09, 1.05), "rf": (0.24, -0.34, 0.06, 1.05),
-    "lh": (-0.23, 0.44, 0.05, 0.82), "rh": (0.23, 0.44, -0.09, 0.82),
+    "lh": (-0.18, 0.40, 0.05, 0.84), "rh": (0.18, 0.40, -0.09, 0.84),
 }
 
 
@@ -124,16 +124,16 @@ BODY = [
     (-0.36, 0.38, 1.63, 0.68, 0.45),
     (-0.20, 0.40, 1.56, 0.64, 0.42),
     (0.00, 0.40, 1.42, 0.62, 0.42),
-    (0.20, 0.385, 1.27, 0.64, 0.45),
-    (0.34, 0.34, 1.15, 0.68, 0.48),
-    (0.45, 0.30, 1.05, 0.70, 0.45),
-    (0.54, 0.23, 0.94, 0.72, 0.45),
-    (0.60, 0.13, 0.84, 0.74, 0.45),
-    (0.63, 0.04, 0.78, 0.76, 0.45),
+    (0.20, 0.37, 1.27, 0.64, 0.47),
+    (0.34, 0.31, 1.15, 0.68, 0.50),
+    (0.45, 0.25, 1.05, 0.70, 0.50),
+    (0.54, 0.18, 0.95, 0.72, 0.50),
+    (0.60, 0.10, 0.86, 0.74, 0.50),
+    (0.63, 0.03, 0.80, 0.76, 0.50),
 ]
 SKIRT = [
     (-0.52, 0.22, 0.62), (-0.40, 0.35, 0.40), (-0.20, 0.38, 0.33), (0.00, 0.39, 0.32),
-    (0.20, 0.37, 0.33), (0.36, 0.32, 0.37), (0.48, 0.24, 0.48), (0.55, 0.15, 0.60), (0.59, 0.05, 0.68),
+    (0.20, 0.355, 0.33), (0.36, 0.28, 0.38), (0.46, 0.20, 0.48), (0.53, 0.12, 0.58), (0.57, 0.04, 0.64),
 ]
 
 
@@ -148,7 +148,7 @@ def loft(stations, sides=36, steps=4):
         for k in range(sides):
             a = k / sides * math.tau
             c, s = math.cos(a), math.sin(a)
-            x = math.copysign(abs(c) ** 0.92, c) * w
+            x = c * w  # true ellipse (a superellipse exponent < 1 squared off the flanks)
             x *= 1.0 - 0.30 * max(0.0, s) ** 1.6               # the back slopes off a spine ridge
             z = zw + (zt - zw) * s if s >= 0 else zw + (zw - zb) * s
             ring.append(bm.verts.new((x, y, z)))
@@ -167,14 +167,14 @@ def torso(b):
     b.add(loft(BODY))
     for s in (-1, 1):
         b.add(oriented((s * 0.23, -0.36, 1.10), (0.15, 0.22, 0.32), pitch=-10))  # shoulder
-        b.add(oriented((s * 0.19, 0.40, 0.80), (0.12, 0.18, 0.22), pitch=10))    # haunch
+        b.add(oriented((s * 0.14, 0.36, 0.84), (0.11, 0.16, 0.21), pitch=10))    # haunch
 
 
 def skirt(b):
     """Long hair hanging below the flanks and belly: a curtain to about knee height."""
     # its top stays buried in the body: well under the back line, which drops steeply at the rump
-    top = lambda y: min(1.10, 1.10 - 2.2 * max(0.0, y - 0.30))
-    st = [(y, w * 0.98, top(y), z, 0.62) for y, w, z in SKIRT]
+    top = lambda y, z: max(z + 0.22, min(1.10, 1.10 - 2.2 * max(0.0, y - 0.30)))  # never inverted
+    st = [(y, w * 0.98, top(y, z), z, 0.62) for y, w, z in SKIRT]
     b.add(loft(st, sides=28))
 
 

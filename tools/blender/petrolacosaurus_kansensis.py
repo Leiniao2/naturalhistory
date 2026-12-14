@@ -20,16 +20,42 @@ import nh_car_tetrapod as tp  # noqa: E402
 
 SPEC = tp.Spec(
     name="Petrolacosaurus",
-    head_len=0.085, head_w=0.022, head_h=0.016, snout=0.3,
-    neck_len=0.09, neck_r=0.014,
-    trunk_len=0.27, trunk_r=0.03, trunk_h=0.85,
-    tail_len=0.72, tail_r=0.016, tail_curve=0.18,
-    leg_r=0.0085, front=(0.06, 0.06), hind=(0.075, 0.075), foot=0.032,
+    # Reisz 1977/1981: skull ~45 mm, 7 long cervicals, limbs 135 / 165 mm on a ~40 cm animal
+    head_len=0.125, head_w=0.026, head_h=0.019, snout=0.3,
+    neck_len=0.15, neck_r=0.016,
+    trunk_len=0.27, trunk_r=0.043, trunk_h=0.82,
+    tail_len=0.62, tail_r=0.018, tail_curve=0.18,
+    leg_r=0.0105, front=(0.115, 0.105), hind=(0.135, 0.125), foot=0.056,
     back=(0.36, 0.26, 0.15), flank=(0.52, 0.42, 0.28), belly=(0.84, 0.77, 0.6),
     pattern="stripes", pattern_col=(0.72, 0.62, 0.40),
-    head_col=(0.40, 0.30, 0.18), eye_r=0.0075, eye_at=0.6, teeth=6, tooth_len=0.004,
-    voxel=0.0042, max_tris=5000,
+    head_col=(0.40, 0.30, 0.18), eye_r=0.0095, eye_at=0.58, teeth=6, tooth_len=0.004,
+    voxel=0.0036, max_tris=8000,
 )
 
+def _legs(sp, spine):
+    """Semi-sprawling araeoscelid legs (local to this species): elbows point back and out,
+    knees forward and out, upper segments angled down rather than held level, so the long
+    limbs read as a lizard's, not a spider's."""
+    from mathutils import Vector
+    out = []
+    for hind in (False, True):
+        s = spine.s_neck + sp.trunk_len * (0.1 if not hind else 0.92)
+        root = spine.at(s).copy()
+        r = spine.rx(s)
+        up_len, lo_len = sp.hind if hind else sp.front
+        lr = sp.leg_r * (1.15 if hind else 1.0)
+        for sx in (-1, 1):
+            gait = sx * (1 if hind else -1) * 0.18
+            rt = root + Vector((sx * r * 0.55, 0, -spine.rz(s) * 0.35))
+            back = 0.35 if not hind else -0.30     # elbow back (+y), knee forward (-y)
+            kn = rt + Vector((sx * up_len * 0.78, up_len * (back - gait), -up_len * 0.45))
+            ft = Vector((kn.x + sx * lo_len * 0.18, kn.y - lo_len * (0.25 if hind else 0.12) - gait * lo_len,
+                         lr * 0.5))
+            fwd = Vector((sx * (0.45 if hind else 0.3), -1.0, 0)).normalized()
+            out.append((rt, kn, ft, fwd, lr, hind))
+    return out
+
+
 if __name__ == "__main__":
+    tp.legs = _legs
     tp.run(SPEC)

@@ -58,3 +58,6 @@ Diadectes_Scale.svg (side silhouette), AMNH 4684 skull (three-quarter).)
 - 2026-12-13: trunk longer and lower (half height 0.17 -> 0.135, half width 0.25 -> 0.195),
   tail 0.30 -> 0.40 of L, neck as wide as the skull, deeper blunt head, larger eye with a brow,
   legs set in a little. h/L 0.30 -> 0.24, w/L 0.58 -> 0.47.
+
+## Classification note (2026-12-13)
+- Kept in "Reptiliomorph": diadectomorphs are traditionally the sister group of amniotes; some analyses (e.g. Berman 2013; Klembara et al. 2021) place them inside Amniota, even near synapsids; disputed.

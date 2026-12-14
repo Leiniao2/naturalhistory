@@ -18,13 +18,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
+import nh_pal_pillar as P  # noqa: E402
 
 SPEC = q.Spec(
     name="HyracodonNebraskensis",
-    length=0.74, shoulder=0.8, hip=0.83, width=0.15, depth=0.2, arch=0.01, belly=1.05,
+    length=0.74, shoulder=0.8, hip=0.83, width=0.17, depth=0.2, arch=0.01, belly=1.05,
     fore_r=0.054, hind_r=0.07, shin=0.5, foot="hoof", foot_r=0.03, hock=0.75, stride=0.12,
     neck_len=0.36, neck_angle=40, neck_r=0.095,
-    head_len=0.3, head_w=0.32, head_h=0.36, snout=0.78, snout_r=(0.25, 0.18), snout_tilt=24, jaw=0.85, jaw_r=0.2,
+    head_len=0.32, head_w=0.32, head_h=0.37, snout=0.85, snout_r=(0.31, 0.2), snout_tilt=26, muzzle="carnivore", jaw=0.85, jaw_r=0.22,
     ear=0.26, ear_angle=12, eye=0.065, eye_pos=(0.3, -0.18, 0.13),
     tail_len=0.38, tail_r=0.028, tail_angle=-62, tail_tuft=0.022,
     coat=(0.60, 0.47, 0.32), back=(0.42, 0.32, 0.22), pale=(0.86, 0.79, 0.66), dark_legs=0.45,
@@ -44,6 +45,7 @@ def extra(b, L):
     n2 = q.Vector(h(0, 0.3, 0.15))
     b.add(q.nh.tube([tuple(n0), tuple(n0 * 0.5 + n2 * 0.5), tuple(n2)],
                     [s.neck_r * 0.8, s.neck_r * 0.7, s.neck_r * 0.55], sides=12), c)
+    P.brisket(b, L, drop=0.1, size=0.75)
 
 
 def surface(bm, L):

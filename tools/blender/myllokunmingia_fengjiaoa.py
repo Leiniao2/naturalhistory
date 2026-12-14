@@ -4,9 +4,9 @@ vertebrates, from the early Cambrian Chengjiang biota (~518 million years ago).
 
 A tiny (~3 cm), jawless, fish-like animal: a laterally compressed, spindle-
 shaped body with a small blunt head, a small round mouth with no jaws, little
-paired eyes, and a row of six gill pouches behind the head. A tall, sail-like
-dorsal fin fold with fine fin radials rises over the front half of the back
-and lowers toward the tail, and a lower ventral fin fold runs along the rear
+paired eyes, and a row of six gill pouches behind the head. A long, sail-like
+dorsal fin fold with fine fin radials runs along most of the back, highest
+about 40% along, and lowers toward the tail, and a lower ventral fin fold runs along the rear
 belly; both merge into a fin fold around the pointed tail. The flanks carry
 the zig-zag (W-shaped) myomeres, drawn as crisp painted strips. Colours follow
 common reconstructions: soft olive-grey above, pale and slightly translucent
@@ -50,7 +50,7 @@ MYOMERES = 24
 def half_h(y):
     """Spindle profile: blunt head, deepest a third of the way back, long tapering tail."""
     t = (y - Y_SNOUT) / (Y_TAIL - Y_SNOUT)
-    return 0.115 * min(1.0, (t / 0.3)) ** 0.55 * (1.0 - nh.smoothstep(0.3, 1.0, t) * 0.92) * (1.0 - t ** 6)
+    return 0.115 * min(1.0, (t / 0.38)) ** 0.42 * (1.0 - nh.smoothstep(0.38, 1.0, t) * 0.92) * (1.0 - t ** 6)
 
 
 def top(y):
@@ -116,14 +116,16 @@ def build():
     mb = nh.MeshBuilder()
     fish.body(mb, top, bot, width, Y_SNOUT, Y_TAIL, body_color, stations=64, ring=28)
 
-    # Tall sail-like dorsal fin over the front half, lowering into a low fold toward the tail
-    fold(mb, -0.27, 0.53,
-         lambda u: 0.20 * math.sin(math.pi * min(1.0, u / 0.36)) ** 0.7 * (1 - nh.smoothstep(0.3, 0.6, u))
-         + 0.035 * nh.smoothstep(0.25, 0.45, u) * (1 - nh.smoothstep(0.85, 1.0, u)) + 0.004,
-         sign=1, cols=56)
+    # Long, sail-like dorsal fin fold along most of the back (Shu et al. 1999; Commons diagrams):
+    # rises gently behind the gills, highest ~40% along (about 0.6 of the body depth), then
+    # lowers steadily into the tail fold
+    fold(mb, -0.33, 0.53,
+         lambda u: 0.125 * math.sin(math.pi * min(1.0, u ** 0.85)) ** 0.85 * (1 - nh.smoothstep(0.8, 1.0, u) * 0.6)
+         + 0.004,
+         sign=1, cols=64)
     # Ventral fin fold along the rear belly, into the tail fold
     fold(mb, -0.02, 0.53,
-         lambda u: 0.06 * math.sin(math.pi * min(1.0, u / 0.35)) ** 0.6 * (1 - nh.smoothstep(0.55, 1.0, u) * 0.6)
+         lambda u: 0.04 * math.sin(math.pi * min(1.0, u / 0.3)) ** 0.4 * (1 - nh.smoothstep(0.5, 1.0, u) * 0.45)
          * (1 - nh.smoothstep(0.88, 1.0, u)) + 0.004,
          sign=-1, cols=36)
 

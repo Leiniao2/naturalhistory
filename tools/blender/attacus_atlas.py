@@ -37,8 +37,10 @@ BODY = (0.60, 0.26, 0.10)
 
 def fore_chord(u):
     """Broad forewing narrowing to a hooked, slightly forward-curved tip."""
-    w = 0.40 * (0.55 + 0.45 * nh.smoothstep(0.0, 0.3, u)) * (1.0 - 0.55 * nh.smoothstep(0.6, 1.0, u))
-    hook = -0.10 * nh.smoothstep(0.75, 1.0, u)
+    # the outer margin runs diagonally back from the apex (trailing edge recedes over the outer
+    # half) and the apex curls forward into the falcate "snake head"
+    w = 0.42 * (0.55 + 0.45 * nh.smoothstep(0.0, 0.3, u)) * (1.0 - 0.78 * nh.smoothstep(0.45, 1.0, u))
+    hook = -0.16 * nh.smoothstep(0.7, 1.0, u) ** 1.5
     return (-0.08 + hook, -0.08 + hook + w)
 
 
@@ -62,9 +64,9 @@ def common(u, v, window_u, window_v):
     # triangular window rimmed in black
     du, dv = u - window_u, v - window_v
     d = max(abs(du) * 1.4 + dv * 0.6, -dv * 1.2)
-    if d < 0.06:
+    if d < 0.085:
         c = WINDOW
-    elif d < 0.085:
+    elif d < 0.11:
         c = BLACK
     return c
 
@@ -110,9 +112,9 @@ def build():
             for side in (-1, 1):
                 d = Vector((side * 0.6 * s, -0.4, 0.0)) * 0.035 * (1.0 - abs(k - 3) / 6)
                 mb.add(ik.nh.tube([p, p + d], [0.003, 0.002], sides=4), (0.62, 0.42, 0.20))
-    ik.place_wing(mb, lambda: ik.wing(0.80, fore_chord, fore_col, nu=26, nv=12, thickness=0.006),
+    ik.place_wing(mb, lambda: ik.wing(0.80, fore_chord, fore_col, nu=40, nv=18, thickness=0.006),
                   hinge=(0.05, -0.10, 0.045), sweep=-8, lift=6)
-    ik.place_wing(mb, lambda: ik.wing(0.62, hind_chord, hind_col, nu=20, nv=12, thickness=0.006),
+    ik.place_wing(mb, lambda: ik.wing(0.62, hind_chord, hind_col, nu=30, nv=18, thickness=0.006),
                   hinge=(0.05, 0.03, 0.012), sweep=14, lift=4)
     return ik.flier_finish(mb, "AtlasMoth", roughness=0.7)
 

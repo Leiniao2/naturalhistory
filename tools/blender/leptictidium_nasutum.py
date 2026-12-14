@@ -23,12 +23,12 @@ from nh_pal_quad import Horn  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="LeptictidiumNasutum",
-    length=0.42, shoulder=0.44, hip=0.52, width=0.09, depth=0.11, biped=True,
-    fore_r=0.028, hind_r=0.06, shin=0.45, foot="hand", foot_r=0.038, toes=4, hock=0.95, stride=0.05,
-    neck_len=0.14, neck_angle=35, neck_r=0.06,
+    length=0.4, shoulder=0.64, hip=0.52, width=0.095, depth=0.11, biped=True,
+    fore_r=0.026, hind_r=0.062, shin=0.45, foot="hand", foot_r=0.038, toes=4, hock=0.95, stride=0.05,
+    neck_len=0.13, neck_angle=25, neck_r=0.06,
     head_len=0.17, head_w=0.4, head_h=0.4, snout=1.5, snout_r=(0.2, 0.08), snout_tilt=12, jaw=0.7, jaw_r=0.14,
     ear=0.35, ear_shape="round", eye=0.1, eye_pos=(0.3, -0.25, 0.12), nose_col=(0.25, 0.15, 0.14),
-    tail_len=0.95, tail_r=0.035, tail_angle=-5, tail_curl=8,
+    tail_len=0.95, tail_r=0.045, tail_angle=-5, tail_curl=8,
     coat=(0.52, 0.40, 0.28), back=(0.36, 0.27, 0.18), pale=(0.85, 0.78, 0.64), pale_amt=0.9,
     voxel=0.0085, max_tris=10000, ground=(0.32, 0.40, 0.24),
 )

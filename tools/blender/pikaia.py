@@ -21,70 +21,73 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_edicam as ec  # noqa: E402
 
-BACK = (0.62, 0.58, 0.40)
-BELLY = (0.90, 0.86, 0.72)
-MYOMERE = (0.42, 0.38, 0.24)
-CORD = (0.36, 0.30, 0.20)
-GILL = (0.66, 0.40, 0.36)
-FIN = (0.76, 0.74, 0.58)
-TENTACLE = (0.70, 0.64, 0.46)
+BACK = (0.60, 0.58, 0.52)
+BELLY = (0.86, 0.84, 0.78)
+MYOMERE = (0.40, 0.38, 0.34)
+CORD = (0.44, 0.38, 0.46)
+GUT = (0.42, 0.34, 0.26)
+APPENDAGE = (0.62, 0.22, 0.20)
+FIN = (0.80, 0.80, 0.74)
+TENTACLE = (0.66, 0.62, 0.54)
 
 
-def radius(t):
-    return 0.05 * math.sin(math.pi * min(1.0, 0.16 + t * 0.88)) ** 0.6 + 0.003
+def half_depth(t):
+    """Lanceolate side profile (Conway Morris & Caron 2012; Mussini et al. 2024): blunt small
+    head, deepest at ~40% of length (depth ~0.15 L), tapering to a pointed tail."""
+    u = min(1.0, max(0.0, t)) ** 0.8
+    return 0.075 * math.sin(math.pi * u) ** 0.8 + 0.006 * (1.0 - t)
 
 
 def build():
     mb = nh.MeshBuilder()
-    n = 90
+    n = 200
     pts, radii = [], []
     for i in range(n + 1):
         t = i / n
         pts.append((0.0, -0.5 + t, 0.0))
-        radii.append(radius(t))
-    radii[0], radii[-1] = 0.018, 0.0
+        radii.append(half_depth(t))
+    radii[-1] = 0.0
 
     def col(co, nrm):
         t = co.y + 0.5
-        c = nh.lerp(BELLY, BACK, nh.smoothstep(-0.03, 0.03, co.z))
-        if 0.12 < t < 0.97:
-            # myomeres: chevrons pointing forward
-            ph = (co.y + abs(co.z) * 0.9) / 0.034
-            band = nh.smoothstep(0.6, 1.0, 0.5 + 0.5 * math.cos(ph * math.tau))
-            c = nh.lerp(c, MYOMERE, 0.7 * band)
-            # notochord showing as a dark line high on the flank
-            c = nh.lerp(c, CORD, 0.45 * math.exp(-((co.z - 0.018) / 0.006) ** 2))
-        if 0.05 < t < 0.12 and co.z < 0.01:
-            c = nh.lerp(c, GILL, 0.7 * nh.smoothstep(0.6, 1.0, 0.5 + 0.5 * math.cos(co.y / 0.012 * math.tau)))
+        h = max(half_depth(t), 1e-3)
+        zr = co.z / h
+        c = nh.lerp(BELLY, BACK, nh.smoothstep(-0.5, 0.4, zr))
+        if 0.06 < t < 0.97:
+            # myomeres: closely spaced, gently sigmoidal vertical bands
+            ph = (co.y - 0.25 * h * math.sin(zr * 1.6)) / 0.02
+            band = nh.smoothstep(0.55, 1.0, 0.5 + 0.5 * math.cos(ph * math.tau))
+            c = nh.lerp(c, MYOMERE, 0.55 * band)
+            c = nh.lerp(c, CORD, 0.5 * math.exp(-((zr - 0.35) / 0.08) ** 2))
+            c = nh.lerp(c, GUT, 0.35 * math.exp(-((zr + 0.4) / 0.12) ** 2) * nh.smoothstep(0.1, 0.2, t))
         return c
 
-    mb.add(nh.tube(pts, radii, sides=18, scale_xy=(0.45, 1.0)), col)
-    # low fin fold along the back from mid-body into a paddle tail (both tail lobes)
-    outline = []
-    for i in range(13):
-        t = 0.35 + 0.65 * i / 12
-        h = 0.012 + 0.03 * nh.smoothstep(0.75, 0.97, t)
-        outline.append((radius(t) * 0.8 + h, -0.5 + t))
-    for i in range(12, -1, -1):
-        t = 0.35 + 0.65 * i / 12
-        outline.append((radius(t) * 0.5, -0.5 + t))
-    fin = nh.flat_panel([(z, y, 0) for (z, y) in outline], thickness=0.004)
+    mb.add(nh.tube(pts, radii, sides=18, scale_xy=(0.36, 1.0)), col)
+    # continuous median fin fold round the posterior half, meeting at the pointed tail
+    top, bot = [], []
+    for i in range(25):
+        t = 0.42 + 0.58 * i / 24
+        f = 0.014 * nh.smoothstep(0.42, 0.72, t) * (1.0 - 0.45 * nh.smoothstep(0.9, 1.0, t))
+        top.append((half_depth(t) * 0.85 + f, -0.5 + t))
+        bot.append((-(half_depth(t) * 0.85 + f * 0.8), -0.5 + t))
+    outline = top + [(0.0, 0.515)] + bot[::-1]
+    fin = nh.flat_panel([(z, y, 0) for (z, y) in outline], thickness=0.003)
     nh.transform(fin, nh.Matrix.Rotation(math.radians(-90), 4, "Y"))
     mb.add(fin, FIN, smooth=False)
-    belly = []
-    for i in range(7):
-        t = 0.8 + 0.2 * i / 6
-        belly.append((-(radius(t) * 0.8 + 0.022 * nh.smoothstep(0.82, 0.97, t)), -0.5 + t))
-    for i in range(6, -1, -1):
-        t = 0.8 + 0.2 * i / 6
-        belly.append((-radius(t) * 0.5, -0.5 + t))
-    fin2 = nh.flat_panel([(z, y, 0) for (z, y) in belly], thickness=0.004)
-    nh.transform(fin2, nh.Matrix.Rotation(math.radians(-90), 4, "Y"))
-    mb.add(fin2, FIN, smooth=False)
+    # paired row of short pharyngeal appendages behind the head (Mussini et al. 2024)
+    for k in range(9):
+        y = -0.47 + k * 0.011
+        t = y + 0.5
+        h = half_depth(t)
+        for s in (-1, 1):
+            x0 = s * 0.30 * h
+            z0 = 0.35 * h
+            app = [(x0, y, z0), (x0 + s * 0.006, y + 0.006, z0 + 0.010), (x0 + s * 0.010, y + 0.016, z0 + 0.024)]
+            mb.add(nh.tube(app, [0.0028, 0.002, 0.0], sides=5), APPENDAGE)
     # two slender head tentacles curving forward and out
     for s in (-1, 1):
-        ten = [(s * 0.008, -0.49, 0.012), (s * 0.02, -0.53, 0.02), (s * 0.034, -0.565, 0.022), (s * 0.044, -0.59, 0.018)]
-        mb.add(nh.tube(ten, [0.005, 0.004, 0.003, 0.0], sides=4), TENTACLE)
+        ten = [(s * 0.004, -0.497, 0.006), (s * 0.014, -0.525, 0.012), (s * 0.026, -0.55, 0.012), (s * 0.034, -0.57, 0.006)]
+        mb.add(nh.tube(ten, [0.003, 0.0024, 0.0018, 0.0], sides=5), TENTACLE)
     return ec.centre(mb.to_object("Pikaia", roughness=0.35))
 
 

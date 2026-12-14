@@ -1,0 +1,57 @@
+# Sivapithecus indicus - dossier
+
+## 1. Identity
+- *Sivapithecus indicus* Pilgrim, 1910; Hominidae, Ponginae (stem pongine, near the orangutan line). Game group "Great ape".
+- A chimp-sized Miocene ape with an orangutan-like face on a monkey-like, pronograde quadrupedal body.
+- Closest living look-alike: orangutan (face, hair colour - inferred), large monkey/baboon (body plan, gait).
+
+## 2. Age
+- Genus 12.5-8.5 Ma; *S. indicus* ~12.5-10.5 Ma (Chinji to Nagri Fm., Siwaliks, Middle-Late Miocene) - Wikipedia "Sivapithecus".
+- Game: Neogene-Neogene. OK.
+
+## 3. Size
+- Body mass males ~30-45 kg, females ~20-25 kg (DeSilva et al. / Morgan et al. 2015 innominate paper summaries; search results).
+- Head-body length of a 30-45 kg ape ~70-90 cm. Wikipedia gives "about 1.5 m body length, similar to an orangutan" (unsourced, likely overall).
+- sizeCm 90: kept (head-body of a large male; not a clear error).
+
+## 4. Sexes
+- Strongly dimorphic in size and canines ("Ramapithecus" = possibly the female). Modelled: adult male.
+
+## 5. Body plan and proportions
+- Postcrania (two humeral shafts GSP 30730/30754, phalanges, innominate): pronograde palmigrade quadruped,
+  humerus anteriorly convex, monkey-like narrow torso; curved phalanges (good grasping/climbing). Pilbeam et al. 1990.
+- Skeletal life drawing (museum panel, w4 below): back nearly level, shoulders ~= hips; arms ~= legs in length;
+  belly clearance ~0.5-0.55 of height; head carried forward at shoulder level; skull ~1/3 trunk length.
+- Skull (GSP 15000; AMNH cast; S. sivalensis recon at ICP): concave/dished face, tall narrow orbits close together,
+  no brow torus, big flaring zygomatics, long deep prognathic muzzle, large procumbent central incisors, big canines,
+  deep mandible.
+- Hands palmigrade (palm flat, fingers forward), feet flat with an opposable big toe. No tail. Small ears (inferred).
+- Model (final): height/length 0.68, width/length 0.32, belly clearance/height 0.55, back level, head forward at
+  shoulder level, muzzle projecting ~0.6 head lengths.
+
+## 6. Surface
+- Long coarse hair (inferred, orangutan-like); geometry carries the shaggy displacement, fur normal map the fine strands.
+- Bare face, palms and soles.
+
+## 7. Colour (inferred)
+- Reddish-brown long hair, darker on underside and limbs; dark grey/bluish-grey bare face (orangutan; the museum bust
+  w1 shows a blue-grey face); brown eyes.
+
+## 8. Posture and movement
+- Quadrupedal walk on ground and in trees, climbing. Game: mapStyle Ground, mapLegs 2 (pairs). mapHip 0.45 -> 0.52 so
+  the full legs swing below the belly in the new model (belly bottom at ~0.55 of height).
+
+## 9. Physiology and ecology
+- Thick-enamelled molars: hard/tough fruit and seeds; forests and woodland of the Siwalik floodplains.
+
+## 10. References
+- Side: museum skeletal life panel with mounted skull cast (Commons "Sivapithecus indicus 2.jpg", "...3.jpg") - side.
+- Front/three-quarter: restoration bust, Commons "Reconstruction of Sivapithecus indicus ... (32412275486).jpg" - front.
+- Skull: Commons "Sivapithecus skull AMNH.jpg" (side), "Sivapithecus indicus skull cast.jpg" (oblique), ICP Sabadell S. sivalensis recon (side).
+- Living analogue photos: iNaturalist research-grade *Pongo* photos (30, several viewpoints, colour, face) - front/quarter.
+- Text: https://en.wikipedia.org/wiki/Sivapithecus ; Pilbeam et al. 1990 (Nature, humeri); Morgan et al. 2015 (innominate, J Hum Evol).
+- No top view found (Commons search and iNaturalist; none for an extinct ape); dorsal outline inferred from the skeletal
+  panel and a monkey-like narrow torso (Pilbeam 1990): chest wider than the waist, moderate hips.
+
+## 11. Data problems
+- mapHip 0.45 -> 0.52 (model change). sizeCm kept 90. Description: fine (genus age range quoted for the genus).

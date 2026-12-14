@@ -45,13 +45,14 @@ GILL = (0.14, 0.13, 0.09)
 
 # (y, half-width, top, bottom, centre z)
 PROF = ef.Profile([
-    (-0.70, 0.010, 0.020, 0.016, -0.010),
-    (-0.66, 0.060, 0.075, 0.060, -0.010),
-    (-0.56, 0.100, 0.130, 0.105, -0.004),
-    (-0.40, 0.118, 0.170, 0.140, 0.000),
-    (-0.20, 0.112, 0.175, 0.140, 0.006),
-    (0.00, 0.090, 0.140, 0.110, 0.014),
-    (0.18, 0.060, 0.090, 0.070, 0.030),
+    # slender fusiform trunk, depth ~0.16 of length (Nobu Tamura restoration, Burrow et al. 2015)
+    (-0.70, 0.010, 0.018, 0.014, -0.010),
+    (-0.66, 0.050, 0.060, 0.048, -0.008),
+    (-0.56, 0.082, 0.098, 0.080, -0.004),
+    (-0.40, 0.094, 0.120, 0.100, 0.000),
+    (-0.20, 0.094, 0.126, 0.104, 0.004),
+    (0.00, 0.082, 0.112, 0.092, 0.012),
+    (0.18, 0.058, 0.080, 0.064, 0.028),
     (0.32, 0.036, 0.050, 0.040, 0.055),
     (0.44, 0.022, 0.030, 0.024, 0.100),
     (0.56, 0.012, 0.016, 0.013, 0.160),
@@ -94,10 +95,11 @@ def build():
     plain = ef.ray_color(FIN, FIN, FIN_EDGE, 1, rays=False, edge_amount=0.8)
 
     # two dorsal fins, each behind a tall spine
-    for y0, y1, h in ((-0.18, -0.06, 0.13), (0.16, 0.26, 0.09)):
+    # (first dorsal spine stout with a wide, splayed base: Burrow et al. 2015)
+    for y0, y1, h, r in ((-0.10, 0.02, 0.12, 0.016), (0.17, 0.27, 0.09, 0.012)):
         df.web(mb, PROF, y0, y1, lambda u, h=h: (0.06 * u + 0.03, h * (1 - u) ** 0.9 + 0.008), plain,
                side=1, n=7, rows=2)
-        spine_at(mb, y0 - 0.01, 0, 0, h * 1.25, lean=0.35, r=0.011)
+        spine_at(mb, y0 - 0.01, 0, 0, h * 1.25, lean=0.35, r=r)
     # anal fin with its spine
     df.web(mb, PROF, 0.20, 0.28, lambda u: (0.05 * u + 0.02, -(0.07 * (1 - u) ** 0.9 + 0.006)), plain,
            side=-1, n=6, rows=2)
@@ -105,8 +107,8 @@ def build():
     ef.spine(mb, base, base + Vector((0.0, 0.06, -0.085)), 0.009, SPINE, SPINE_RIDGE, sides=7)
     # heterocercal tail: the axis turns up into the upper lobe, a broad web below it
     df.web(mb, PROF, 0.34, 0.74,
-           lambda u: (0.10 * math.exp(-((u - 0.25) / 0.25) ** 2),
-                      -(0.16 * math.exp(-((u - 0.25) / 0.2) ** 2) + 0.03 * (1 - u) + 0.004)),
+           lambda u: (0.07 * math.exp(-((u - 0.30) / 0.28) ** 2),
+                      -(0.105 * math.exp(-((u - 0.30) / 0.24) ** 2) + 0.03 * (1 - u) + 0.004)),
            plain, side=-1, n=12, rows=3)
     df.web(mb, PROF, 0.40, 0.74, lambda u: (0.015, 0.025 * df.bump(u, 0.6) + 0.003), plain, side=1, n=7, rows=2)
 
@@ -116,14 +118,14 @@ def build():
                       0.8, 0.45, 0.6, plain, cols=6, rows=2)
         spine_at(mb, -0.43, s, 0.55, 0.13, lean=0.75, r=0.010)
         # the row of extra paired spines along the belly, then the pelvic fins with theirs
-        for k, y in enumerate((-0.30, -0.20, -0.10, 0.00)):
-            spine_at(mb, y, s, 0.85, 0.055 + 0.01 * (k % 2), lean=0.8, r=0.006)
+        for k, y in enumerate((-0.32, -0.22, -0.12, -0.02)):
+            spine_at(mb, y, s, 0.85, 0.065 + 0.008 * (k % 2), lean=0.8, r=0.007)
         ef.paired_fin(mb, PROF, s, 0.06, 0.14, -0.9, lambda u: 0.06 * (1 - u) ** 0.8 + 0.008,
                       0.7, 0.55, 0.7, plain, cols=5, rows=2)
         spine_at(mb, 0.05, s, 0.85, 0.09, lean=0.75, r=0.008)
 
     ef.mouth_line(mb, PROF, -0.69, -0.60, mouth_z, MOUTH, r=0.006, grow=0.003)
-    ef.surface_eye(mb, PROF, -0.60, 0.30, 0.045, (0.95, -0.25, 0.15), iris=(0.75, 0.65, 0.35))
+    ef.surface_eye(mb, PROF, -0.61, 0.32, 0.036, (0.95, -0.25, 0.15), sink=0.5, iris=(0.66, 0.60, 0.40))
     return df.finish(mb, NAME, roughness=0.40)
 
 

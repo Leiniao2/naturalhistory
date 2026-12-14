@@ -43,10 +43,11 @@ UNDER = (0.84, 0.80, 0.70)
 MOUTH = (0.07, 0.05, 0.04)
 
 # head + pectoral "wings" in one outline
-HALF = [
-    (0.00, -0.80), (0.08, -0.79), (0.15, -0.76), (0.20, -0.71), (0.26, -0.66), (0.36, -0.60),
-    (0.48, -0.52), (0.58, -0.42), (0.64, -0.32), (0.66, -0.24), (0.62, -0.16), (0.52, -0.09),
-    (0.38, -0.05), (0.24, -0.03), (0.14, 0.00), (0.08, 0.04), (0.05, 0.06), (0.00, 0.06),
+HALF = [  # after the Hunsrück dorsal-view fossils: rounded paddle pectorals behind a broad head
+    (0.00, -0.80), (0.07, -0.795), (0.12, -0.78), (0.16, -0.75), (0.18, -0.70), (0.185, -0.655),
+    (0.20, -0.625), (0.27, -0.615), (0.34, -0.595), (0.40, -0.55), (0.43, -0.48), (0.44, -0.40),
+    (0.42, -0.31), (0.37, -0.23), (0.30, -0.17), (0.22, -0.135), (0.15, -0.13), (0.11, -0.10),
+    (0.09, -0.02), (0.075, 0.06), (0.00, 0.06),
 ]
 DOME = 0.075
 RIM = 0.22
@@ -82,10 +83,10 @@ def build():
     mb = nh.MeshBuilder()
     df.domed_slab(mb, HALF, top_z, bot_z, color, spacing=0.03, posterior=posterior)
     # slender tail
-    pts = [(0, 0.02 + 0.78 * k / 8, 0.005 - 0.01 * (k / 8) ** 2) for k in range(9)]
-    radii = [0.050, 0.040, 0.030, 0.022, 0.016, 0.012, 0.008, 0.005, 0.0]
+    pts = [(0, -0.30 + 1.10 * k / 10, 0.012 - 0.016 * (k / 10) ** 2) for k in range(11)]
+    radii = [0.07, 0.085, 0.080, 0.064, 0.048, 0.035, 0.025, 0.017, 0.010, 0.005, 0.0]
     mb.add(nh.tube(pts, radii, sides=8, scale_xy=(1.0, 0.8)),
-           lambda co, n: nh.lerp(UNDER, nh.lerp(SKIN, SKIN_DARK, 0.4), nh.smoothstep(-0.6, 0.3, n.z)))
+           lambda co, n: nh.lerp(UNDER, color(Vector((co.x, co.y, 0)), 0.5, True), nh.smoothstep(-0.6, 0.3, n.z)))
     fc = lambda u, v, co: nh.lerp(SKIN_DARK, SKIN, v)  # noqa: E731
     for y0, y1, h in ((0.20, 0.32, 0.05), (0.40, 0.50, 0.04)):
         b = [(0, y0 + (y1 - y0) * k / 5, 0.012) for k in range(6)]
@@ -98,10 +99,10 @@ def build():
         e = [(s * (0.10 + 0.02 * math.sin(math.pi * k / 4)), 0.08 + 0.08 * k / 4, -0.015) for k in range(5)]
         fish.fin(mb, b, e, fc, rows=1, th0=0.008, th1=0.003)
         # eyes on top, looking up
-        z = top_z(Vector((s * 0.09, -0.62)), 0.2)
-        mb.add(nh.uv_ellipsoid((s * 0.09, -0.62, z - 0.004), (0.035, 0.040, 0.014), 10, 5), SKIN_DARK)
-        ef.eye(mb, (s * 0.09, -0.62, z + 0.004), (s * 0.35, -0.2, 0.9), 0.024, iris=(0.70, 0.60, 0.30))
-    pts = [(x, -0.795 + 0.6 * x * x, 0.004) for x in [-0.07 + 0.14 * k / 6 for k in range(7)]]
+        z = top_z(Vector((s * 0.085, -0.63)), 0.2)
+        mb.add(nh.uv_ellipsoid((s * 0.085, -0.63, z - 0.006), (0.030, 0.034, 0.010), 12, 6), SKIN_DARK)
+        ef.eye(mb, (s * 0.085, -0.63, z - 0.004), (s * 0.35, -0.2, 0.9), 0.020, iris=(0.55, 0.47, 0.26))
+    pts = [(x, -0.785 + 0.6 * x * x, -0.004) for x in [-0.07 + 0.14 * k / 6 for k in range(7)]]
     mb.add(nh.tube(pts, [0.004] + [0.007] * 5 + [0.004], sides=5, scale_xy=(1.0, 0.5)), MOUTH)
     return df.finish(mb, NAME, roughness=0.5)
 

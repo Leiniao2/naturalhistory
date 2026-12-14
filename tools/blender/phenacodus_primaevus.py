@@ -20,18 +20,30 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
+import nh_pal_pillar as P  # noqa: E402
 
 SPEC = q.Spec(
     name="PhenacodusPrimaevus",
-    length=0.86, shoulder=0.56, hip=0.6, width=0.14, depth=0.16, belly=1.05, arch=0.02,
-    fore_r=0.05, hind_r=0.066, shin=0.6, foot="hoof", foot_r=0.038, toes=5, hock=0.55, stride=0.08,
-    neck_len=0.2, neck_angle=30, neck_r=0.085,
-    head_len=0.26, head_w=0.38, head_h=0.4, snout=0.7, snout_r=(0.28, 0.18), snout_tilt=22, jaw=0.8, jaw_r=0.2,
+    # ~1.5 m, up to 56 kg (Wikipedia); Cope / Osborn mount and Harder, Horsfall restorations:
+    # a long, deep, arched trunk on fairly short legs, short thick neck, a moderately long head
+    # with a blunt muzzle, five-toed hoofed feet and a long, heavy, tapering tail
+    length=0.86, shoulder=0.6, hip=0.67, width=0.18, depth=0.21, belly=1.06, arch=0.06,
+    fore_r=0.06, hind_r=0.078, shin=0.6, foot="hoof", foot_r=0.04, toes=5, hock=0.5, stride=0.08,
+    neck_len=0.18, neck_angle=22, neck_r=0.1,
+    head_len=0.3, head_w=0.34, head_h=0.38, snout=0.62, snout_r=(0.33, 0.2), snout_tilt=16, muzzle="carnivore",
+    jaw=0.85, jaw_r=0.21,
     ear=0.2, ear_shape="point", ear_angle=18, eye=0.07, eye_pos=(0.3, -0.25, 0.15), nose_col=(0.14, 0.1, 0.08),
-    tail_len=0.85, tail_r=0.075, tail_bush=0.45, tail_angle=-20, tail_curl=-10,
+    tail_len=0.85, tail_r=0.08, tail_angle=-24, tail_curl=-12,
     coat=(0.45, 0.39, 0.27), back=(0.30, 0.25, 0.17), pale=(0.76, 0.70, 0.55), pale_amt=0.8,
     voxel=0.011, max_tris=12000, ground=(0.40, 0.44, 0.28),
 )
 
+
+def extra(b, L):
+    """Fuller chest and neck base (the trunk read too narrow)."""
+    P.brisket(b, L, drop=0.15, size=0.85)
+    P.neck_fill(b, L)
+
+
 if __name__ == "__main__":
-    q.main(SPEC)
+    q.main(SPEC, extra=extra)

@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_cre_core as cc  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 # ---------------------------------------------------------------- palette
@@ -58,8 +59,10 @@ HALF_SPAN = 0.85
 LEADING_EDGE = [(0.04, -0.050), (0.14, -0.105), (0.29, -0.095), (0.45, -0.060), (0.60, -0.010),
                 (0.74, 0.055), (0.85, 0.140)]
 # trailing edge: body flank -> ankle -> concave sweep to the narrow tip
-TRAILING_EDGE = [(0.04, 0.080), (0.13, 0.190), (0.24, 0.180), (0.38, 0.155), (0.53, 0.130),
-                 (0.67, 0.120), (0.78, 0.128), (0.85, 0.140)]
+# (a membrane wing, not a trapezoid: broad behind the forearm, narrowing fast outboard of the
+# wrist, the trailing edge curving in to the ankle and out to the swept-back pointed tip)
+TRAILING_EDGE = [(0.04, 0.080), (0.13, 0.190), (0.22, 0.176), (0.32, 0.140), (0.44, 0.100),
+                 (0.56, 0.076), (0.68, 0.074), (0.78, 0.098), (0.85, 0.140)]
 WRIST_X = 0.29
 ANKLE = (0.13, 0.185)
 
@@ -92,42 +95,22 @@ def profile(table, y):
 def wing_z(x):
     """Wing height along the span: gentle dihedral, then the tips curl up."""
     u = abs(x) / HALF_SPAN
-    return HALF_SPAN * (0.10 * u - 0.05 * u * u + 0.08 * nh.smoothstep(0.75, 1.0, u) ** 2)
+    return HALF_SPAN * (0.10 * u - 0.05 * u * u + 0.03 * nh.smoothstep(0.75, 1.0, u) ** 2)
 
 
 # ---------------------------------------------------------------- wings
 
 def wing_membrane(sx, nu=40, nv=10, thickness=0.0055):
-    """Closed lofted membrane for one side, billowing between the bones, with fibre streaks."""
-    bm = bmesh.new()
+    """Membrane for one side (nh_cre_core.membrane: aerofoil thickness, outward normals),
+    billowing between the leading-edge bones and the free trailing edge."""
     x0 = LEADING_EDGE[0][0]
-    grid = {}
-    for side, dz in (("top", 0.5), ("bot", -0.5)):
-        for i in range(nu + 1):
-            u = i / nu
-            x = x0 + (HALF_SPAN - x0) * (1 - (1 - u) ** 1.25)
-            yl, yt = interp(LEADING_EDGE, x), interp(TRAILING_EDGE, x)
-            taper = 1.0 - u * 0.75
-            for j in range(nv + 1):
-                v = j / nv
-                y = yl + (yt - yl) * v
-                billow = -0.017 * math.sin(math.pi * min(1.0, v * 1.15)) * taper
-                camber = 0.012 * math.sin(math.pi * v) * taper
-                ripple = 0.002 * math.sin(x * 85.0 + v * 2.0) * v
-                z = wing_z(x) + camber + billow + ripple + dz * thickness * taper
-                grid[side, i, j] = bm.verts.new((sx * x, y, z))
-    for i in range(nu):
-        for j in range(nv):
-            bm.faces.new([grid["top", i, j], grid["top", i + 1, j], grid["top", i + 1, j + 1], grid["top", i, j + 1]])
-            bm.faces.new([grid["bot", i, j], grid["bot", i, j + 1], grid["bot", i + 1, j + 1], grid["bot", i + 1, j]])
-    rim = ([(i, 0) for i in range(nu + 1)] + [(nu, j) for j in range(1, nv + 1)]
-           + [(i, nv) for i in range(nu - 1, -1, -1)] + [(0, j) for j in range(nv - 1, 0, -1)])
-    for a, b in zip(rim, rim[1:] + rim[:1]):
-        try:
-            bm.faces.new([grid["top", a[0], a[1]], grid["bot", a[0], a[1]], grid["bot", b[0], b[1]], grid["top", b[0], b[1]]])
-        except ValueError:
-            pass
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    lead, trail = [], []
+    for i in range(nu + 1):
+        u = i / nu
+        x = x0 + (HALF_SPAN - x0) * (1 - (1 - u) ** 1.25)
+        lead.append((sx * x, interp(LEADING_EDGE, x), wing_z(x) + 0.004))
+        trail.append((sx * x, interp(TRAILING_EDGE, x), wing_z(x) - 0.002))
+    bm = cc.membrane(lead, trail, nv=nv, thickness=thickness * 1.6, billow=0.010)
 
     def color(co, normal):
         x = abs(co.x)
@@ -322,23 +305,8 @@ def build():
     return mb.to_object("Pterodactylus")
 
 
-def main():
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    obj = build()
-    nh.export_fbx(obj, "Pterodactylus")
-    if "--render" in argv:
-        out = Path(argv[argv.index("--render") + 1])
-        nh.render_preview(obj, out, background=(0.45, 0.58, 0.70),
-                          views=((35, 25), (20, 70), (0, 89), (180, -35)))
-        # head close-up to check the jaws, teeth and crest
-        cam = bpy.context.scene.camera
-        cam.data.lens = 50
-        cam.location = Vector((0.26, -0.56, 0.12))
-        cam.rotation_euler = (Vector((0.0, -0.32, 0.075)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-        bpy.context.scene.render.filepath = str(out.with_name(f"{out.stem}_head.png"))
-        bpy.ops.render.render(write_still=True)
+PREVIEW = dict(background=(0.45, 0.58, 0.70), views=((35, 25), (20, 70), (0, 89), (180, -35)))
 
 
 if __name__ == "__main__":
-    main()
+    nh.run(build, "Pterodactylus", **PREVIEW)

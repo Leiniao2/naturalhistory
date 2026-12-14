@@ -31,18 +31,18 @@ from mathutils import Vector, noise
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 
-PALE = (0.88, 0.70, 0.60)
-DORSAL = (0.58, 0.24, 0.16)
-SPOT = (0.40, 0.12, 0.08)
-GLADIUS = (0.82, 0.62, 0.50)
-FIN = (0.78, 0.50, 0.40)
-FIN_EDGE = (0.52, 0.24, 0.17)
-ARM = (0.72, 0.40, 0.30)
+PALE = (0.92, 0.84, 0.80)
+DORSAL = (0.80, 0.58, 0.54)
+SPOT = (0.62, 0.36, 0.34)
+GLADIUS = (0.90, 0.80, 0.74)
+FIN = (0.88, 0.74, 0.70)
+FIN_EDGE = (0.74, 0.54, 0.50)
+ARM = (0.86, 0.70, 0.62)
 SUCKER = (0.96, 0.88, 0.78)
 EYE = (0.03, 0.03, 0.05)
-IRIS = (0.62, 0.55, 0.32)
+IRIS = (0.66, 0.70, 0.30)
 
-Y_COLLAR, Y_END = -0.30, 0.78
+Y_COLLAR, Y_END = -0.30, 0.80
 
 
 def _interp(table, y):
@@ -57,8 +57,10 @@ def _interp(table, y):
 
 
 # slender mantle tapering steadily to a point
-MANTLE_R = [(-0.32, 0.105), (-0.24, 0.118), (-0.05, 0.122), (0.20, 0.108), (0.42, 0.085),
-            (0.60, 0.058), (0.72, 0.030), (0.775, 0.006)]
+# (Whalen & Landman 2022 reconstruction: a long, near-cylindrical torpedo, length:width ~7,
+# with a bluntly rounded posterior end carrying the fins)
+MANTLE_R = [(-0.32, 0.080), (-0.24, 0.088), (-0.05, 0.090), (0.30, 0.088), (0.56, 0.080),
+            (0.68, 0.070), (0.74, 0.058), (0.775, 0.040), (0.793, 0.018), (0.80, 0.004)]
 
 
 def mr(y): return _interp(MANTLE_R, y)
@@ -104,17 +106,18 @@ def body_color(p, n):
 
 
 def fin(sign):
-    """Rounded paddle fin near the mantle tip."""
-    outline = [(0.0, 0.73), (0.06, 0.72), (0.12, 0.66), (0.14, 0.58), (0.12, 0.50), (0.07, 0.45), (0.0, 0.44)]
-    pts = [(sign * (mr(y) * 0.8 + u), y, -0.005 + 0.01 * u / 0.14) for u, y in outline]
-    if sign < 0:
-        pts.reverse()
-    return nh.flat_panel(pts, thickness=0.012)
+    """Rounded paddle fin at the blunt posterior end (an aerofoil, nh_foil.foil): the pair
+    makes a rounded lobe about 1.6x the mantle width in dorsal view (Whalen & Landman 2022)."""
+    import nh_foil
+    st = [(0.0, 0.50, 0.855), (0.04, 0.47, 0.85), (0.08, 0.49, 0.82), (0.11, 0.55, 0.77),
+          (0.125, 0.62, 0.71), (0.13, 0.66, 0.68)]
+    x0 = sign * 0.002
+    return nh_foil.foil((x0, 0.0, 0.0), (0, 1, 0), (sign, 0, 0), st, 0.016, rows=14, nc=8)
 
 
 def fin_color(co, n):
-    u = abs(co.x) - mr(co.y) * 0.8
-    col = nh.lerp(FIN, FIN_EDGE, nh.smoothstep(0.08, 0.14, u))
+    u = abs(co.x)
+    col = nh.lerp(FIN, FIN_EDGE, nh.smoothstep(0.08, 0.13, u))
     return nh.lerp(col, SPOT, nh.smoothstep(0.35, 0.55, noise.noise(co * 32.0)) * 0.5)
 
 
@@ -125,8 +128,8 @@ LONG = (1, 6)   # the two elongated arms (ventro-lateral pair)
 def arm_path(k):
     a = k / 10 * math.tau + math.pi / 10
     long = k in LONG
-    ring = 0.065
-    length = 0.62 if long else 0.30 + 0.02 * math.cos(a * 2.0)
+    ring = 0.055
+    length = 0.48 if long else 0.20 + 0.02 * math.cos(a * 2.0)
     pts, radii = [], []
     n = 16 if long else 11
     for i in range(n):
@@ -149,7 +152,7 @@ def arm_color(a, long):
 
     def fn(co, n):
         facing_in = n.dot(inward)
-        col = nh.lerp(ARM, (0.56, 0.26, 0.18), 0.4 * nh.smoothstep(0.0, -0.6, facing_in))
+        col = nh.lerp(ARM, (0.72, 0.52, 0.46), 0.4 * nh.smoothstep(0.0, -0.6, facing_in))
         on = (co.y < ARM_BASE_Y - 0.40) if long else True
         if facing_in > 0.3 and on:
             s = 0.5 + 0.5 * math.sin(co.y * 170.0)
@@ -162,20 +165,20 @@ def build():
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)
     parts.add(mantle(), grey)
-    parts.add(nh.ellipsoid(center=(0, -0.40, 0.0), radii=(0.10, 0.13, 0.085), subdivisions=3), grey)
+    parts.add(nh.ellipsoid(center=(0, -0.40, 0.0), radii=(0.085, 0.12, 0.075), subdivisions=3), grey)
     for s in (-1, 1):
-        parts.add(nh.ellipsoid(center=(s * 0.075, -0.40, 0.02), radii=(0.06, 0.07, 0.06), subdivisions=3), grey)
-    parts.add(nh.ellipsoid(center=(0, -0.32, 0.0), radii=(0.10, 0.05, 0.085), subdivisions=3), grey)
+        parts.add(nh.ellipsoid(center=(s * 0.062, -0.40, 0.015), radii=(0.05, 0.065, 0.05), subdivisions=3), grey)
+    parts.add(nh.ellipsoid(center=(0, -0.32, 0.0), radii=(0.088, 0.05, 0.078), subdivisions=3), grey)
     parts.add(nh.tube([(0, -0.25, -0.075), (0, -0.35, -0.09), (0, -0.42, -0.08)], [0.03, 0.024, 0.017], sides=10), grey)
-    parts.add(nh.ellipsoid(center=(0, -0.50, 0.0), radii=(0.075, 0.06, 0.068), subdivisions=3), grey)
+    parts.add(nh.ellipsoid(center=(0, -0.50, 0.0), radii=(0.065, 0.06, 0.06), subdivisions=3), grey)
     fused = parts.fuse(voxel=0.022, smooth=4, smooth_factor=0.5)
 
     mb = nh.MeshBuilder()
     mb.add(fused, color=body_color)
     for s in (-1, 1):
         mb.add(fin(s), color=fin_color, smooth=False)
-        c = Vector((s * 0.125, -0.405, 0.03))
-        mb.add(nh.ellipsoid(center=c, radii=(0.036, 0.052, 0.047), subdivisions=2),
+        c = Vector((s * 0.104, -0.405, 0.025))
+        mb.add(nh.ellipsoid(center=c, radii=(0.032, 0.046, 0.042), subdivisions=2),
                color=lambda co, n, s=s: EYE if n.x * s > 0.55 else IRIS)
     for k in range(10):
         pts, radii, a, long = arm_path(k)

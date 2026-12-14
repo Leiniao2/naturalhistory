@@ -25,30 +25,30 @@ import nh_b3_bivalves_shell as sh  # noqa: E402
 
 NAME = "VenericardiaPlanicosta"
 RIB = (0.88, 0.80, 0.64)
-GROOVE = (0.48, 0.38, 0.26)
+GROOVE = (0.60, 0.50, 0.36)
 BROWN = (0.62, 0.48, 0.32)
 BEAK = (0.94, 0.90, 0.80)
 
 UMBO = (-0.18, 0.44)
 OUT = sh.outline_from_pts([(-0.20, 0.46), (-0.36, 0.30), (-0.46, 0.04), (-0.38, -0.26), (-0.10, -0.42), (0.22, -0.40),
                            (0.44, -0.20), (0.48, 0.06), (0.32, 0.28), (0.04, 0.42)])
-RIBS = 40.0
+RIBS = 46.0
 
 
 def rib(u, v):
     w = 0.5 + 0.5 * math.cos(math.atan2(u - UMBO[0], -(v - UMBO[1])) * RIBS)
-    return nh.smoothstep(0.15, 0.45, w)    # broad flat tops, narrow grooves
+    return nh.smoothstep(0.10, 0.32, w)    # broad flat tops, narrow grooves
 
 
 def sculpt(u, v, t):
-    return 0.03 * rib(u, v) * nh.smoothstep(0.08, 0.35, t)
+    return 0.02 * rib(u, v) * nh.smoothstep(0.08, 0.35, t)
 
 
 def col(p, n):
     u, v = p.y, p.z
     d = sh.dist(u, v, UMBO)
     c = nh.lerp(GROOVE, RIB, rib(u, v))
-    c = nh.lerp(c, BROWN, 0.45 * nh.smoothstep(0.7, 1.0, 0.5 + 0.5 * math.sin(d * 36 + noise.noise(p * 5))))
+    c = nh.lerp(c, BROWN, 0.2 * nh.smoothstep(0.7, 1.0, 0.5 + 0.5 * math.sin(d * 36 + noise.noise(p * 5))))
     c = nh.lerp(c, BEAK, nh.smoothstep(0.12, 0.03, d))
     return nh.lerp(c, (0.30, 0.22, 0.14), nh.smoothstep(0.02, 0.008, abs(p.x)))
 

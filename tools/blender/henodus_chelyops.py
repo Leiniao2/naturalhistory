@@ -29,55 +29,68 @@ from mathutils import Vector, noise  # noqa: E402
 
 SHELL = (0.40, 0.36, 0.22)
 SHELL_DARK = (0.24, 0.21, 0.13)
-SEAM = (0.66, 0.60, 0.44)
-SC = Vector((0.0, -0.10, 0.0))
-RX, RY = 0.58, 0.50
+SEAM = (0.27, 0.24, 0.15)
+SC = Vector((0.0, -0.06, 0.0))
+# shell plan: wider than long (~1.36 : 1; Tuebingen mounts), a rounded rectangle with bulging
+# sides and a shallow notch over the neck; low dome
+RX, RY = 0.60, 0.44
+NOTCH = (0.24, 0.07)   # half width, depth of the front (nuchal) notch
 
+# (y, z, hw, hh): short box-shaped skull with a broad, square-fronted beak just ahead of the
+# eyes, short neck into the shell, short tapering tail
 AXIS = [
-    (-1.00, 0.000, 0.090, 0.030),
-    (-0.96, 0.002, 0.100, 0.042),
-    (-0.88, 0.005, 0.095, 0.048),
-    (-0.80, 0.005, 0.082, 0.044),
-    (-0.72, 0.000, 0.075, 0.042),
-    (-0.58, 0.000, 0.110, 0.048),
-    (-0.10, 0.000, 0.360, 0.062),
-    (0.30, 0.000, 0.120, 0.040),
-    (0.55, 0.000, 0.050, 0.034),
-    (0.75, 0.000, 0.025, 0.020),
-    (0.90, 0.000, 0.003, 0.003),
+    (-0.76, 0.004, 0.080, 0.026),
+    (-0.745, 0.006, 0.090, 0.036),
+    (-0.70, 0.010, 0.094, 0.044),
+    (-0.64, 0.012, 0.094, 0.048),
+    (-0.58, 0.008, 0.084, 0.044),
+    (-0.50, 0.004, 0.090, 0.044),
+    (-0.40, 0.000, 0.200, 0.052),
+    (-0.06, 0.000, 0.360, 0.062),
+    (0.26, 0.000, 0.140, 0.044),
+    (0.40, 0.000, 0.060, 0.034),
+    (0.53, 0.000, 0.028, 0.020),
+    (0.62, 0.000, 0.003, 0.003),
 ]
 
-FORE = tt.Limb(pts=[(0.30, -0.42, -0.02), (0.46, -0.46, -0.03), (0.52, -0.48, -0.035)],
-               radii=[0.040, 0.032, 0.026], paddle=(0.075, 0.040, 105, 0))
-HIND = tt.Limb(pts=[(0.30, 0.22, -0.02), (0.46, 0.27, -0.03), (0.52, 0.30, -0.035)],
-               radii=[0.040, 0.032, 0.026], paddle=(0.070, 0.038, 135, 0))
+FORE = tt.Limb(pts=[(0.34, -0.30, -0.02), (0.50, -0.34, -0.03), (0.58, -0.37, -0.035)],
+               radii=[0.050, 0.040, 0.032], paddle=(0.12, 0.062, 110, 0))
+HIND = tt.Limb(pts=[(0.30, 0.18, -0.02), (0.46, 0.24, -0.03), (0.54, 0.28, -0.035)],
+               radii=[0.050, 0.040, 0.032], paddle=(0.11, 0.058, 140, 0))
 
 rng = random.Random(7)
 CENTRES = [(rng.uniform(-RX, RX), rng.uniform(SC.y - RY, SC.y + RY)) for _ in range(140)]
 
 
 def shell_col(co, n):
-    c = nh.lerp(SHELL, SHELL_DARK, nh.smoothstep(-0.2, 0.6, noise.noise(co * 6.0)))
+    c = nh.lerp(SHELL, SHELL_DARK, 0.45 * nh.smoothstep(-0.4, 0.6, noise.noise(Vector((co.x * 5.0, co.y * 5.0, 0.3)))))
     if co.z < SC.z - 0.005:
         c = nh.lerp(c, (0.78, 0.72, 0.56), 0.6)
-    return nh.lerp(c, SEAM, 0.6 * tt.voronoi_edge(co, CENTRES, 0.016))
+    return nh.lerp(c, SEAM, 0.65 * tt.voronoi_edge(co, CENTRES, 0.012))
 
 
 def shell(mb, surf, spec):
-    mb.add(tt.dome(SC, RX, RY, 0.085, 0.045, power=3.6, segments=110, rings=44,
-                   ridge=lambda x, y: 0.012 * max(0.0, 1.0 - abs(x) / 0.1)), shell_col)
+    bm = tt.dome(SC, RX, RY, 0.115, 0.045, power=2.7, segments=110, rings=44,
+                 ridge=lambda x, y: 0.010 * max(0.0, 1.0 - abs(x) / 0.1))
+    nw, nd = NOTCH
+    for v in bm.verts:   # pull the front margin back over the neck
+        f = nh.smoothstep(SC.y - RY * 0.55, SC.y - RY, v.co.y)
+        if f > 0.0 and abs(v.co.x) < nw:
+            v.co.y += nd * f * (1.0 - (v.co.x / nw) ** 2)
+    mb.add(bm, shell_col)
 
 
 SPEC = tt.TetrapodSpec(
     name="Henodus",
-    axis=AXIS, power=2.8,
+    axis=AXIS, power=2.6,
     limbs=[FORE, HIND],
     voxel=0.010, max_tris=8000,
     pivot="centre",
-    mouth=(-1.0, -0.86, -0.012, -0.006, 0.004), mouth_min_x=0.0,
-    eyes=(-0.85, 0.040, 0.014, (0.70, 0.55, 0.20), 0.06),
+    mouth=(-0.76, -0.66, -0.010, -0.006, 0.004), mouth_min_x=0.0,
+    eyes=(-0.655, 0.050, 0.016, (0.70, 0.55, 0.20), 0.062),
     back=(0.32, 0.30, 0.20), flank=(0.48, 0.45, 0.32), belly=(0.80, 0.76, 0.60),
     pattern=("spots", (0.22, 0.20, 0.13), 22.0, 0.5),
+    paint_extra=lambda co, n, c, spec: nh.lerp(c, (0.20, 0.17, 0.12), 0.75 * nh.smoothstep(-0.71, -0.74, co.y)),
     post=shell,
 )
 

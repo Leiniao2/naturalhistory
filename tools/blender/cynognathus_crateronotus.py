@@ -8,7 +8,7 @@ massive, deep lower jaw, the mouth a little open to show the incisors, the big d
 upper and lower canines and the blade-like cheek teeth behind them. The body is compact
 with a deep chest; the limbs are carried more upright than in earlier synapsids, the hind
 legs well beneath the hips and the elbows only a little out from the chest, on five-toed
-clawed feet. A short, tapering tail.
+clawed feet. A tapering tail about a third of the length; the body is carried low.
 Body, legs, neck and head are fused into one seamless surface; a coat of short fur (which
 cynodonts probably had) is displaced into it. Painted dusky grey-brown, darker along the
 back with faint dark stripes over the shoulders and haunches, paler buff flanks and a
@@ -146,52 +146,55 @@ def cone(base, tip, r, sides=6):
 # ---------------------------------------------------------------- anatomy
 
 def tail_x(y):
-    s = max(0.0, (y - 0.2) / 0.3)
+    s = max(0.0, (y - 0.3) / 0.48)
     return 0.05 * s * s
 
 
-# neck -> deep chest -> waist -> hips -> short tapering tail
+# neck -> deep chest -> waist -> hips -> long tapering tail (~1/3 of the length, as in restorations);
+# body carried low: belly clearance ~1/3 of the height (Tamura restoration, Knight 1931)
 TORSO = [
-    ((0.0, -0.40, 0.475), 0.072, 0.082),
-    ((0.0, -0.33, 0.460), 0.090, 0.104),
-    ((0.0, -0.23, 0.440), 0.118, 0.138),
-    ((0.0, -0.10, 0.432), 0.122, 0.135),
-    ((0.0, 0.03, 0.438), 0.110, 0.115),
-    ((0.0, 0.14, 0.448), 0.112, 0.112),
-    ((0.0, 0.23, 0.440), 0.084, 0.086),
-    ((tail_x(0.31), 0.31, 0.410), 0.050, 0.052),
-    ((tail_x(0.38), 0.38, 0.372), 0.032, 0.033),
-    ((tail_x(0.44), 0.44, 0.333), 0.016, 0.016),
-    ((tail_x(0.475), 0.475, 0.310), 0.0, 0.0),
+    ((0.0, -0.40, 0.305), 0.072, 0.082),
+    ((0.0, -0.33, 0.290), 0.090, 0.104),
+    ((0.0, -0.23, 0.270), 0.118, 0.136),
+    ((0.0, -0.10, 0.262), 0.122, 0.132),
+    ((0.0, 0.03, 0.268), 0.110, 0.113),
+    ((0.0, 0.14, 0.276), 0.108, 0.106),
+    ((tail_x(0.23), 0.23, 0.268), 0.086, 0.084),
+    ((tail_x(0.32), 0.32, 0.245), 0.060, 0.060),
+    ((tail_x(0.42), 0.42, 0.212), 0.044, 0.044),
+    ((tail_x(0.52), 0.52, 0.178), 0.032, 0.031),
+    ((tail_x(0.62), 0.62, 0.145), 0.021, 0.020),
+    ((tail_x(0.71), 0.71, 0.115), 0.011, 0.011),
+    ((tail_x(0.78), 0.78, 0.095), 0.0, 0.0),
 ]
 
 # Big skull, broad over the cheek arches; (y, top z, upper lip z, half width)
 SKULL_ROWS = [
-    (-0.37, 0.530, 0.410, 0.082),
-    (-0.42, 0.550, 0.398, 0.098),
-    (-0.47, 0.548, 0.392, 0.094),
-    (-0.52, 0.530, 0.390, 0.072),
-    (-0.57, 0.516, 0.389, 0.058),
-    (-0.62, 0.502, 0.390, 0.052),
-    (-0.655, 0.490, 0.392, 0.049),   # broad over the canine roots
-    (-0.685, 0.474, 0.395, 0.042),
-    (-0.705, 0.452, 0.398, 0.030),
-    (-0.714, 0.426, 0.401, 0.012),
+    (-0.37, 0.360, 0.240, 0.082),
+    (-0.42, 0.380, 0.228, 0.098),
+    (-0.47, 0.378, 0.222, 0.094),
+    (-0.52, 0.360, 0.220, 0.072),
+    (-0.57, 0.346, 0.219, 0.058),
+    (-0.62, 0.332, 0.220, 0.052),
+    (-0.655, 0.320, 0.222, 0.049),   # broad over the canine roots
+    (-0.685, 0.304, 0.225, 0.042),
+    (-0.705, 0.282, 0.228, 0.030),
+    (-0.714, 0.256, 0.231, 0.012),
 ]
 JAW_ROWS = [  # massive lower jaw (y, lip z, bottom z, half width), deep coronoid region behind
-    (-0.37, 0.415, 0.322, 0.080),
-    (-0.44, 0.402, 0.330, 0.077),
-    (-0.52, 0.394, 0.344, 0.060),
-    (-0.60, 0.393, 0.350, 0.046),
-    (-0.65, 0.396, 0.350, 0.040),
-    (-0.68, 0.399, 0.354, 0.033),
-    (-0.700, 0.402, 0.368, 0.017),
+    (-0.37, 0.245, 0.152, 0.080),
+    (-0.44, 0.232, 0.160, 0.077),
+    (-0.52, 0.224, 0.174, 0.060),
+    (-0.60, 0.223, 0.180, 0.046),
+    (-0.65, 0.226, 0.180, 0.040),
+    (-0.68, 0.229, 0.184, 0.033),
+    (-0.700, 0.232, 0.198, 0.017),
 ]
-HINGE = Vector((0.0, -0.39, 0.402))
-JAW_ROT = Matrix.Translation(HINGE) @ Matrix.Rotation(math.radians(11), 4, "X") @ Matrix.Translation(-HINGE)
+HINGE = Vector((0.0, -0.39, 0.232))
+JAW_ROT = Matrix.Translation(HINGE) @ Matrix.Rotation(math.radians(3), 4, "X") @ Matrix.Translation(-HINGE)
 EYE_Y = -0.535
 CANINE_Y = -0.652
-HIP_Z = 0.44
+HIP_Z = 0.25
 
 
 def row_at(rows, y):
@@ -213,10 +216,10 @@ LEG_DATA = []   # (side, foot centre, toe angles, toe lengths, toe radius)
 def limbs(b):
     for s, ph in ((1, 1.0), (-1, -1.0)):
         # forelimb: semi-erect, elbow a little out, forearm under the shoulder
-        sh = Vector((s * 0.095, -0.24, 0.40))
-        el = Vector((s * 0.140, -0.20 + 0.02 * ph, 0.235))
-        wr = Vector((s * 0.128, -0.25 - 0.05 * ph, 0.055))
-        b.add(oriented((s * 0.085, -0.24, 0.40), (0.06, 0.09, 0.10), pitch=-20), FUR)
+        sh = Vector((s * 0.095, -0.24, 0.235))
+        el = Vector((s * 0.150, -0.20 + 0.02 * ph, 0.135))
+        wr = Vector((s * 0.135, -0.25 - 0.04 * ph, 0.045))
+        b.add(oriented((s * 0.085, -0.24, 0.235), (0.06, 0.09, 0.09), pitch=-20), FUR)
         b.add(nh.tube([sh, sh.lerp(el, 0.5), el], [0.058, 0.048, 0.036], sides=14), FUR)
         b.add(nh.tube([el, el.lerp(wr, 0.45), wr], [0.036, 0.031, 0.022], sides=12), FUR)
         b.add(oriented(el.lerp(wr, 0.3), (0.032, 0.036, 0.06), pitch=15), FUR)          # forearm muscle
@@ -225,10 +228,10 @@ def limbs(b):
         b.add(oriented(hand, (0.030, 0.036, 0.016)), FUR)
         LEG_DATA.append((s, hand, (-30, -14, 0, 14, 30), (0.028, 0.034, 0.038, 0.035, 0.026), 0.0085))
         # hind limb: well under the hip, knee forward, ankle back
-        hip = Vector((s * 0.095, 0.15, 0.42))
-        kn = Vector((s * 0.125, 0.07 - 0.05 * ph, 0.25))
-        an = Vector((s * 0.122, 0.20 - 0.07 * ph, 0.065))
-        b.add(oriented((s * 0.09, 0.14, 0.39), (0.07, 0.13, 0.12), pitch=30), FUR)       # thigh
+        hip = Vector((s * 0.095, 0.15, 0.25))
+        kn = Vector((s * 0.130, 0.07 - 0.04 * ph, 0.145))
+        an = Vector((s * 0.125, 0.18 - 0.05 * ph, 0.055))
+        b.add(oriented((s * 0.09, 0.14, 0.235), (0.07, 0.12, 0.10), pitch=30), FUR)       # thigh
         b.add(nh.tube([hip, hip.lerp(kn, 0.5), kn], [0.066, 0.054, 0.040], sides=14), FUR)
         b.add(nh.tube([kn, kn.lerp(an, 0.5), an], [0.040, 0.031, 0.021], sides=12), FUR)
         b.add(oriented(kn.lerp(an, 0.25) + Vector((0, 0.008, 0)), (0.030, 0.034, 0.05), pitch=-30), FUR)  # calf
@@ -291,8 +294,8 @@ def body_paint(co, n):
     c = nh.lerp(BELLY, FLANK, nh.smoothstep(-0.7, -0.15, n.z))
     c = nh.lerp(c, FUR, nh.smoothstep(0.1, 0.75, n.z))
     c = nh.lerp(c, FUR_DARK, 0.45 * nh.smoothstep(0.75, 0.98, n.z) * nh.smoothstep(-0.45, -0.35, co.y))
-    if co.z < 0.25:
-        c = nh.lerp(LEG, c, nh.smoothstep(0.08, 0.25, co.z))
+    if co.z < 0.15:
+        c = nh.lerp(LEG, c, nh.smoothstep(0.06, 0.15, co.z))
     c = nh.lerp(c, FUR_DARK, 0.35 * nh.smoothstep(0.1, 0.5, noise.noise(co * 60.0)))   # guard hairs
     # faint stripes over the shoulders, back and haunches
     if -0.35 < co.y < 0.35:
@@ -385,12 +388,12 @@ def build():
     b = nh.MeshBuilder()
     b.add(loft(densify(TORSO, 4), sides=24, power=2.1), FUR)
     b.add(loft(densify(profile(SKULL_ROWS), 3), sides=20, power=2.4), FUR)
-    b.add(oriented((0, -0.38, 0.40), (0.075, 0.07, 0.07)), FUR)                       # throat
+    b.add(oriented((0, -0.38, 0.23), (0.075, 0.07, 0.07)), FUR)                       # throat
     for sx in (1, -1):
-        b.add(oriented((sx * 0.078, -0.42, 0.47), (0.04, 0.07, 0.058)), FUR)          # jaw muscles over the cheek arch
-        b.add(oriented((sx * 0.062, -0.44, 0.432), (0.03, 0.07, 0.026)), FUR)         # zygomatic arch
-        b.add(oriented((sx * 0.036, CANINE_Y, 0.43), (0.018, 0.03, 0.036)), FUR)      # canine root bulge
-        b.add(oriented((sx * 0.06, -0.22, 0.40), (0.07, 0.10, 0.11)), FUR)            # chest
+        b.add(oriented((sx * 0.078, -0.42, 0.30), (0.04, 0.07, 0.058)), FUR)          # jaw muscles over the cheek arch
+        b.add(oriented((sx * 0.062, -0.44, 0.262), (0.03, 0.07, 0.026)), FUR)         # zygomatic arch
+        b.add(oriented((sx * 0.036, CANINE_Y, 0.26), (0.018, 0.03, 0.036)), FUR)      # canine root bulge
+        b.add(oriented((sx * 0.06, -0.22, 0.235), (0.07, 0.10, 0.10)), FUR)            # chest
     limbs(b)
     claw_tips = toes(b)
     fused = b.fuse(voxel=0.0052, smooth=5, smooth_factor=0.5)
@@ -406,7 +409,7 @@ def build():
     teeth(mb, surf, jaw_surf)
     mb.add(fused, body_paint)
     mb.add(jfused, lambda co, n: nh.lerp(body_paint(co, n), BELLY, 0.5 * nh.smoothstep(0.1, -0.7, n.z)))
-    mb.add(oriented((0, -0.55, 0.392), (0.04, 0.15, 0.008), pitch=-6, segments=14, rings=6), MOUTH)
+    mb.add(oriented((0, -0.55, 0.222), (0.04, 0.15, 0.008), pitch=-6, segments=14, rings=6), MOUTH)
     head_details(mb, surf)
     claws(mb, claw_tips)
     obj = mb.to_object(NAME, roughness=0.75)
@@ -419,7 +422,7 @@ def build():
 def render_head(path):
     scene = bpy.context.scene
     cam = scene.camera
-    head = Vector((0.0, -0.56, 0.43))
+    head = Vector((0.0, -0.56, 0.26))
     out = Path(path)
     for i, off in enumerate((Vector((0.38, -0.38, 0.10)), Vector((-0.48, -0.08, 0.0)))):
         cam.location = head + off

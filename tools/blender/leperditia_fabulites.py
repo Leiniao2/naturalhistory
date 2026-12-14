@@ -30,13 +30,13 @@ SHELL = (0.66, 0.45, 0.22)
 LIGHT = (0.86, 0.66, 0.40)
 DARK = (0.30, 0.18, 0.08)
 LIMB = (0.80, 0.62, 0.42)
-EYE = (0.06, 0.05, 0.04)
+EYE = (0.22, 0.13, 0.06)
 H = 0.24   # hinge height above the centre
 
 
 def outline_for(scale):
     def outline(a):
-        r = 1.0 / math.sqrt((math.cos(a) / 0.55) ** 2 + (math.sin(a) / 0.34) ** 2)
+        r = 1.0 / math.sqrt((math.cos(a) / 0.55) ** 2 + (math.sin(a) / 0.36) ** 2)
         # front end a little narrower than the back
         r *= 1.0 - 0.08 * max(0.0, -math.cos(a))
         if math.sin(a) > 1e-3:
@@ -49,7 +49,7 @@ def col(co, n):
     c = nh.lerp(SHELL, LIGHT, 0.5 * max(0.0, n.z) + 0.25 * max(0.0, -n.y))
     # muscle-scar spot in the middle of each valve
     d = math.hypot(co.y - 0.02, co.z - 0.02)
-    c = nh.lerp(c, DARK, 0.55 * (1 - nh.smoothstep(0.03, 0.06, d)) * nh.smoothstep(0.1, 0.2, abs(co.x)))
+    c = nh.lerp(c, DARK, 0.15 * (1 - nh.smoothstep(0.03, 0.06, d)) * nh.smoothstep(0.1, 0.2, abs(co.x)))
     if abs(co.x) < 0.012 and co.z > H - 0.03:
         c = DARK
     return c
@@ -58,17 +58,17 @@ def col(co, n):
 def build():
     mb = nh.MeshBuilder()
     for side, sc in ((1, 1.0), (-1, 0.96)):
-        bm = kit.valve(outline_for(sc), 0.22, side=side, peak=(-0.05, 0.25), power=0.5)
+        bm = kit.valve(outline_for(sc), 0.24, side=side, n_r=22, n_a=72, peak=(0.04, 0.05), power=0.45)
         nh.transform(bm, Matrix.Translation((side * 0.004, 0, 0.02 if side < 0 else 0.0)))
         mb.add(bm, col)
         # eye tubercle near the front of the hinge
-        mb.add(nh.ellipsoid((side * 0.135, -0.32, 0.13), (0.03, 0.035, 0.03), 2), EYE)
+        mb.add(nh.ellipsoid((side * 0.16, -0.30, 0.14), (0.024, 0.028, 0.025), 2), EYE)
     # limbs from the ventral gape
     for k, (y, L) in enumerate(((-0.40, 0.22), (-0.30, 0.20), (-0.12, 0.16), (0.05, 0.15), (0.20, 0.12))):
         for sx in (-1, 1):
             b = Vector((sx * 0.03, y, -0.22))
             d = Vector((sx * 0.35, -0.5 if k < 2 else 0.1, -1.0)).normalized()
-            mb.add(nh.tube([b, b + d * L * 0.6, b + d * L + Vector((0, -0.04, 0.02))], [0.016, 0.012, 0.0],
+            mb.add(nh.tube([b, b + d * L * 0.42, b + d * L * 0.7 + Vector((0, -0.03, 0.02))], [0.016, 0.012, 0.0],
                            sides=5), LIMB)
     return kit.finish_swim(mb, NAME, roughness=0.3)
 

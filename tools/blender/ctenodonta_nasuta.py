@@ -30,20 +30,20 @@ SIPHON = (0.84, 0.70, 0.56)
 
 UMBO = (-0.12, 0.26)
 # rounded front, posterior drawn out into a blunt rostrum ("nasuta")
-OUT = sh.outline_from_pts([(-0.42, 0.16), (-0.24, 0.27), (0.0, 0.26), (0.30, 0.16), (0.54, 0.06), (0.56, -0.04),
-                           (0.36, -0.12), (0.02, -0.24), (-0.30, -0.20), (-0.46, -0.04)])
+OUT = sh.outline_from_pts([(-0.44, 0.12), (-0.32, 0.25), (-0.12, 0.29), (0.14, 0.24), (0.38, 0.15), (0.52, 0.08),
+                           (0.56, -0.02), (0.50, -0.10), (0.30, -0.17), (0.02, -0.23), (-0.28, -0.21), (-0.44, -0.08)])
 
 
 def col(p, n):
     d = sh.dist(p.y, p.z, UMBO)
-    g = 0.5 + 0.5 * math.sin(d * 60 + noise.noise(p * 6))
-    c = nh.lerp(OCHRE, BROWN, 0.55 * nh.smoothstep(0.6, 1.0, g) + 0.2 * nh.smoothstep(0.3, 0.6, d))
+    g = 0.5 + 0.5 * math.sin(d * 70 + 0.35 * noise.noise(p * 6))
+    c = nh.lerp(OCHRE, BROWN, 0.3 * nh.smoothstep(0.75, 1.0, g) + 0.2 * nh.smoothstep(0.3, 0.6, d))
     c = nh.lerp(c, PALE, 0.7 * nh.smoothstep(0.12, 0.03, d))
     return nh.lerp(c, BROWN, nh.smoothstep(0.02, 0.008, abs(p.x)))
 
 
 def clam(mb, m, siphon=True):
-    sh.clam(mb, m, OUT, 0.15, col, peak=(-0.15, 0.10), power=0.55, n_r=12, n_a=30, inner=False)
+    sh.clam(mb, m, OUT, 0.15, col, peak=(0.0, 0.05), power=0.42, n_r=12, n_a=30, inner=False)
     if siphon:
         s = m.to_scale().x
         sh.siphons(mb, m @ Vector((0, 0.52, 0.02)), (m.to_3x3() @ Vector((0, 1, 0.1))).normalized(), 0.14 * s,

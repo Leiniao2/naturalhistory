@@ -19,12 +19,12 @@ REVIEWED = {
     "sanctacaris_uniformis>offacolus_kingi": (["book_gills", "jointed_limbs"], ["hiding"], [], []),
     "sanctacaris_uniformis>haliestes_dasos": (["jointed_limbs", "open_circulation"], ["patch_foraging"], [], ["egg_guarding"]),
     "weygoldtina_anglica>rosamygale_grauvogeli": (["uric_acid", "blood_clotting"], ["burrow_systems"], [], []),  # whip spiders have no silk to balloon on
-    "weygoldtina_anglica>nephila_jurassica": (["book_lungs", "venom_glands"], ["ambush_hunting"], [], ["ballooning"]),  # whip spiders spin no silk: sit-and-wait hunting leads to webs
+    "weygoldtina_anglica>mongolarachne_jurassica": (["book_lungs", "venom_glands"], ["ambush_hunting"], [], ["ballooning"]),  # whip spiders spin no silk: sit-and-wait hunting leads to webs
     "weygoldtina_anglica>mastigoproctus_giganteus": (["exoskeleton", "uric_acid"], ["burrow_systems"], [], []),  # vinegaroons dig burrows
     "weygoldtina_anglica>palaeothele_montceauensis": (["uric_acid", "blood_clotting"], ["burrow_systems"], [], []),  # mesotheles live in burrows
     "waeringoscorpio_hefteri>pulmonoscorpius_kirktonensis": (["compound_eyes", "exoskeleton"], ["ambush_hunting"], [], []),  # scorpions spin no silk
     "pulmonoscorpius_kirktonensis>galeodes_arabs": (["jointed_limbs", "uric_acid"], ["pursuit_hunting"], [], []),  # camel spiders run their prey down
-    "nephila_jurassica>joro_spider": (["venom_glands", "book_lungs"], ["silk_traps"], [], ["female_choice"]),
+    "mongolarachne_jurassica>joro_spider": (["venom_glands", "book_lungs"], ["silk_traps"], [], ["female_choice"]),
     # --- Insects: the beetle line ---
     "mazothairos_enormis>tshekardocoleus_magnus": (["insect_wings", "complete_metamorphosis"], ["hiding"], [], ["burrowing_escape"]),
     "tshekardocoleus_magnus>kalligramma_haeckeli": (["complete_metamorphosis", "insect_wings"], ["active_predation"], ["structural_colour"], ["eyespot_display"]),

@@ -43,16 +43,19 @@ FIN = (0.52, 0.26, 0.14)
 FIN_EDGE = (0.86, 0.62, 0.40)
 RAY = (0.20, 0.18, 0.10)
 
+# Elongate Eusthenopteron-like body (Nobu Tamura restoration "Gogonasus_BW.jpg"; Long et al.
+# 2006): depth ~0.17 L, head ~0.21 L with a fairly pointed snout and a long gape (skull
+# "Gogonasus_NMNH.jpg": skull length ~1.7x its depth).
 PROF = ef.Profile([
-    (-0.80, 0.012, 0.024, 0.016, -0.010),
-    (-0.76, 0.060, 0.080, 0.064, -0.008),
-    (-0.68, 0.108, 0.132, 0.110, -0.004),
-    (-0.56, 0.140, 0.172, 0.150, 0.000),
-    (-0.40, 0.148, 0.188, 0.170, 0.004),
-    (-0.20, 0.134, 0.178, 0.162, 0.004),
-    (0.00, 0.108, 0.150, 0.136, 0.004),
-    (0.20, 0.072, 0.104, 0.094, 0.004),
-    (0.36, 0.044, 0.062, 0.058, 0.004),
+    (-0.80, 0.010, 0.018, 0.012, -0.012),
+    (-0.76, 0.040, 0.050, 0.036, -0.012),
+    (-0.68, 0.075, 0.085, 0.066, -0.008),
+    (-0.56, 0.105, 0.120, 0.100, -0.004),
+    (-0.40, 0.118, 0.142, 0.124, 0.000),
+    (-0.20, 0.112, 0.140, 0.124, 0.002),
+    (0.00, 0.094, 0.120, 0.108, 0.004),
+    (0.20, 0.066, 0.088, 0.080, 0.004),
+    (0.36, 0.042, 0.056, 0.052, 0.004),
     (0.52, 0.026, 0.034, 0.032, 0.004),
     (0.70, 0.012, 0.015, 0.014, 0.004),
     (0.80, 0.002, 0.003, 0.003, 0.004),
@@ -93,22 +96,23 @@ def lobe_paint(t, co):
 def fins(mb):
     rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
     # dorsal fins far back; anal fin opposite the second dorsal
-    df.web(mb, PROF, -0.04, 0.08, lambda u: (0.05 * u + 0.03, 0.10 * df.bump(u, 0.6, 0.15) + 0.006), rays(4),
-           side=1, n=ef.ray_cols(4), rows=2)
-    df.web(mb, PROF, 0.20, 0.31, lambda u: (0.05 * u + 0.03, 0.12 * df.bump(u, 0.6, 0.15) + 0.006), rays(4),
-           side=1, n=ef.ray_cols(4), rows=2)
-    df.web(mb, PROF, 0.20, 0.31, lambda u: (0.05 * u + 0.03, -0.09 * df.bump(u, 0.6, 0.15) - 0.006), rays(4),
-           side=-1, n=ef.ray_cols(4), rows=2)
+    # swept, pointed dorsal and anal fins (restoration)
+    df.web(mb, PROF, -0.04, 0.08, lambda u: (0.08 * u + 0.05, 0.085 * df.bump(u, 0.5, 0.30) + 0.006), rays(4),
+           side=1, n=ef.ray_cols(5), rows=2)
+    df.web(mb, PROF, 0.20, 0.31, lambda u: (0.08 * u + 0.05, 0.095 * df.bump(u, 0.5, 0.30) + 0.006), rays(4),
+           side=1, n=ef.ray_cols(5), rows=2)
+    df.web(mb, PROF, 0.20, 0.31, lambda u: (0.08 * u + 0.05, -0.08 * df.bump(u, 0.5, 0.30) - 0.006), rays(4),
+           side=-1, n=ef.ray_cols(5), rows=2)
     # three-lobed tail: equal upper and lower lobes, then a small central lobe
     for side in (1, -1):
         df.web(mb, PROF, 0.40, 0.66,
-               lambda u, s=side: (0.10 * u, s * (0.15 * df.bump(u, 0.9, 0.05) * (1 - 0.25 * u) + 0.005)), rays(8),
+               lambda u, s=side: (0.14 * u, s * (0.105 * df.bump(u, 0.8, 0.15) * (1 - 0.35 * u) + 0.005)), rays(8),
                side=side, n=ef.ray_cols(8), rows=3)
         df.web(mb, PROF, 0.645, 0.80, lambda u, s=side: (0.03, s * (0.05 * df.bump(u, 0.6) + 0.003)), rays(3),
                side=side, n=ef.ray_cols(3), rows=2)
     for s in (1, -1):
-        df.lobed_fin(mb, PROF, s, -0.42, -0.9, (0.55, 0.65, -0.45), 0.24, 0.032, lobe_paint, rays(5),
-                     web_w=0.06, cols=ef.ray_cols(5))
+        df.lobed_fin(mb, PROF, s, -0.42, -0.9, (0.55, 0.65, -0.45), 0.26, 0.034, lobe_paint, rays(5),
+                     web_w=0.075, cols=ef.ray_cols(5))
         df.lobed_fin(mb, PROF, s, 0.00, -1.25, (0.45, 0.8, -0.4), 0.17, 0.024, lobe_paint, rays(4),
                      web_w=0.045, cols=ef.ray_cols(4))
 
@@ -120,7 +124,7 @@ def build():
     fins(mb)
     ef.mouth_line(mb, PROF, -0.79, -0.58, mouth_z, MOUTH, grow=0.005)
     df.teeth(mb, PROF, -0.78, -0.62, mouth_z, 5, 0.014, TOOTH)
-    ef.surface_eye(mb, PROF, -0.64, 0.50, 0.046, (0.9, -0.3, 0.3), iris=(0.70, 0.55, 0.22))
+    ef.surface_eye(mb, PROF, -0.645, 0.50, 0.036, (0.9, -0.3, 0.3), iris=(0.70, 0.55, 0.22))
     return df.finish(mb, NAME)
 
 

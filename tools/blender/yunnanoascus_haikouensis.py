@@ -47,11 +47,12 @@ LAPPET_DEPTH = 0.05      # how far the notches between lappets cut into the marg
 LAPPET_DROOP = 0.035     # how far the lappet tips hang below the notches
 # bell profile (r, z) from the outer apex, down the exumbrella to the margin, then up the
 # subumbrella to the inner apex
-OUTER = [(0.0, 0.50), (0.12, 0.495), (0.24, 0.475), (0.34, 0.43), (0.42, 0.36), (0.48, 0.27), (0.515, 0.16),
-         (0.53, 0.07), (0.53, 0.025)]
+# bell height ~0.85x diameter... ~0.8 of radius*2 (Han et al. 2016 fossil and restoration: a tall bell)
+OUTER = [(0.0, 0.86), (0.12, 0.85), (0.24, 0.81), (0.33, 0.73), (0.40, 0.61), (0.45, 0.47), (0.49, 0.32),
+         (0.515, 0.17), (0.53, 0.07), (0.53, 0.025)]
 MARGIN = (0.52, 0.0)
-INNER = [(0.48, 0.03), (0.44, 0.13), (0.36, 0.24), (0.22, 0.31), (0.0, 0.33)]
-TENT_LEN = 0.95          # tentacle length
+INNER = [(0.48, 0.03), (0.44, 0.2), (0.36, 0.40), (0.22, 0.54), (0.0, 0.60)]
+TENT_LEN = 1.25          # tentacle length
 TENT_R = 0.022           # tentacle base radius
 TENT_SPLAY = 0.12        # angle (fraction of a lappet) between the two tentacles of a pair
 TENT_SEGS = 9

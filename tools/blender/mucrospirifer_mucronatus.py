@@ -8,8 +8,9 @@ Strong rounded radial costae run out from the beak over both flanks, interlockin
 zig-zag commissure; the dorsal valve carries a smooth, raised median fold and the deeper
 ventral valve the matching sulcus, so the front of the commissure arches up in the middle.
 Fine concentric growth lamellae, a small incurved ventral beak over a low triangular
-interarea with its dark delthyrium. Tan-grey calcite. Three shells lie ventral valve down
-(no mud modelled, only the animals), gaping slightly as in life; the widest-open one shows the
+interarea with its dark delthyrium. Tan-grey calcite. Three shells stand in life position, resting on
+the hinge line and interarea (pedicle end down) with the commissure raised 40-55 degrees and
+facing up into the current (no mud modelled, only the animals), gaping slightly as in life; the widest-open one shows the
 pale paired spiralia (the coiled supports of the feeding lophophore) whose cones point out
 into the ears. Shared spiriferid code lives in nh_brachiopod.py.
 
@@ -45,9 +46,9 @@ SPEC = br.SpiriferSpec(
 
 # (x, y, yaw deg, tilt deg about the hinge, gape deg, spiralia, scale, palette shift)
 SHELLS = (
-    (0.00, -0.12, 0, 4, 9, True, 1.0, 0.0),
-    (-0.42, 0.36, 155, 6, 4, False, 0.88, 0.4),
-    (0.55, 0.30, -35, -3, 3, False, 0.80, 0.8),
+    (0.00, -0.05, 0, -45, 9, True, 1.0, 0.0),
+    (-0.42, 0.42, 155, -38, 4, False, 0.88, 0.4),
+    (0.55, 0.36, -35, -52, 3, False, 0.80, 0.8),
 )
 GREY = ((0.66, 0.64, 0.58), (0.45, 0.44, 0.40))   # greyer shells mixed in
 

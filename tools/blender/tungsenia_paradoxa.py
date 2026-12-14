@@ -128,19 +128,19 @@ def fins(mb):
     for s in (1, -1):
         # fleshy lobed pectoral fins, low behind the head
         root = Vector((s * PROF.W(-0.50) * 0.85, -0.50, PROF.CZ(-0.50) - PROF.HB(-0.50) * 0.6))
-        tip = root + Vector((s * 0.17, 0.19, -0.07))
-        ef.lobe(mb, root, root.lerp(tip, 0.65), 0.034, lobe_paint, sides=8)
+        tip = root + Vector((s * 0.12, 0.16, -0.06))
+        ef.lobe(mb, root, root.lerp(tip, 0.6), 0.038, lobe_paint, sides=10)
         ef.lobe_fringe(mb, root, tip, (-s * 0.5, 1.0, -0.15),
-                       lambda t: 0.022 * math.sin(math.pi * t) + 0.005,
-                       lambda t: 0.055 * math.sin(math.pi * min(1.0, t * 1.1)) ** 0.7 + 0.005, rays(4),
+                       lambda t: 0.030 * math.sin(math.pi * t) ** 0.8 + 0.005,
+                       lambda t: 0.078 * math.sin(math.pi * min(1.0, t * 1.08)) ** 0.6 + 0.005, rays(4),
                        cols=ef.ray_cols(4))
         # lobed pelvic fins under the first dorsal
         root = Vector((s * PROF.W(0.02) * 0.6, 0.02, PROF.CZ(0.02) - PROF.HB(0.02) * 0.85))
         tip = root + Vector((s * 0.10, 0.14, -0.06))
-        ef.lobe(mb, root, root.lerp(tip, 0.6), 0.026, lobe_paint, sides=8)
+        ef.lobe(mb, root, root.lerp(tip, 0.6), 0.029, lobe_paint, sides=10)
         ef.lobe_fringe(mb, root, tip, (-s * 0.5, 1.0, -0.1),
-                       lambda t: 0.015 * math.sin(math.pi * t) + 0.004,
-                       lambda t: 0.04 * math.sin(math.pi * min(1.0, t * 1.1)) ** 0.7 + 0.004, rays(3),
+                       lambda t: 0.020 * math.sin(math.pi * t) ** 0.8 + 0.004,
+                       lambda t: 0.056 * math.sin(math.pi * min(1.0, t * 1.08)) ** 0.6 + 0.004, rays(3),
                        cols=ef.ray_cols(3))
 
 

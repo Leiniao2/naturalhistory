@@ -139,11 +139,11 @@ def body_color(p, n):
     c = nh.lerp(c, tuple(v * 0.85 for v in c), mott * 0.35)
     body = on_body(p)
     # vertebral rings and the row of neural arches along the back
-    c = nh.lerp(c, C["ring"], ring_amount(p) * 0.65 * body)
+    c = nh.lerp(c, C["ring"], ring_amount(p) * P.get("ring_tint", 0.65) * body)
     if p.y > P["y_skull"] and p.z > h(y) * 0.6 and body > 0.5:
         k = (p.y - P["y_skull"]) / P["centra"]
         arch = 1.0 - nh.smoothstep(0.15, 0.3, abs(k - math.floor(k) - 0.5))
-        c = nh.lerp(c, C["ring"], arch * 0.3)
+        c = nh.lerp(c, C["ring"], arch * 0.3 * P.get("ring_tint", 0.65) / 0.65)
     # fin fold: pale with forked radials, slanting back
     if body < 1.0:
         fin = C["fin"]
@@ -158,7 +158,7 @@ def skin_detail(bm):
     bm.normal_update()
     for v in bm.verts:
         p = v.co
-        d = noise.noise(p * 80.0) * 0.0005 - ring_amount(p) * on_body(p) * 0.004
+        d = noise.noise(p * 80.0) * 0.0005 - ring_amount(p) * on_body(p) * P.get("ring_depth", 0.004)
         v.co = p + v.normal * d
 
 
@@ -221,4 +221,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # P. gunni only (palaeospondylus_australis copies P at import, before this runs): the
+    # centra are internal cartilage, so they show only faintly through the skin and the animal
+    # reads as a small eel-like fish rather than a ringed worm.
+    P.update(ring_depth=0.0015, ring_tint=0.30)
     main()

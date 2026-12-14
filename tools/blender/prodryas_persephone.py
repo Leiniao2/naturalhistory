@@ -3,7 +3,7 @@ Procedural Prodryas persephone (a brush-footed butterfly, late Eocene, Florissan
 Colorado) for map swarms. One of the best-preserved fossil butterflies, with a wingspan of about
 5 cm and its wing pattern still visible: dark brown wings with a band of pale cream spots across
 the forewing and white dots near its tip, a warm orange-brown flush on the hindwings and a dark
-eyespot ringed in cream near the hindwing margin.
+eyespots ringed in cream near the hindwing margin.
 Mid-flap, wings open in a shallow V (reuses the slab-layer wing builder of monarch_butterfly.py).
 Faces -Y, pivot at the body centre (Swarm).
 
@@ -31,8 +31,10 @@ VEIN = tuple(c * 0.6 for c in BROWN)
 HIND_VEINS = [(1.6, "f", 0.25, -0.08), (3.0, "f", 1.0), (4.0, "e", 0.15), (5.0, "e", 0.6), (6.0, "e", 1.0),
               (7.2, "b", 0.75), (8.4, "b", 0.42), (10.0, "r", 0.0, 0.05), (11.0, "r", 0.0, 0.08)]
 
-FOREWING = [(0.030, -0.070), (0.110, -0.160), (0.230, -0.250), (0.360, -0.320), (0.470, -0.350),
-            (0.530, -0.340), (0.555, -0.290), (0.545, -0.210), (0.510, -0.130), (0.460, -0.060),
+# forewing: long, with a pointed, slightly produced apex and a straight-to-concave outer margin
+# (Scudder 1887 engraving of the fossil; living relatives Hypanartia / Antanartia)
+FOREWING = [(0.030, -0.070), (0.110, -0.160), (0.230, -0.250), (0.360, -0.325), (0.480, -0.358),
+            (0.548, -0.352), (0.560, -0.318), (0.528, -0.240), (0.500, -0.150), (0.468, -0.065),
             (0.400, -0.005), (0.320, 0.040), (0.220, 0.055), (0.120, 0.040), (0.050, 0.010)]
 HINDWING = [(0.030, 0.000), (0.120, -0.030), (0.240, -0.020), (0.330, 0.030), (0.385, 0.100),
             (0.400, 0.170), (0.375, 0.240), (0.330, 0.290), (0.260, 0.330), (0.180, 0.345),
@@ -61,10 +63,11 @@ def hind(seed):
     parts += mbf.venation(HINDWING, (0.05, 0.05), (0.21, 0.075), (0.19, 0.165), HIND_VEINS, seed,
                           col=VEIN, w=(0.0045, 0.0036, 0.0020), thickness=T1 + 0.0007)
     # eyespot: black with a cream ring and a white pupil, near the outer margin
-    c = (0.27, 0.235)
-    parts.append((mbf.disc(c, 0.05, T2, sides=14), CREAM))
-    parts.append((mbf.disc(c, 0.037, T3, sides=14), BLACK))
-    parts.append((mbf.disc((c[0] - 0.008, c[1] - 0.008), 0.012, T3 + 0.0015, sides=8), WHITE))
+    # small submarginal eyespots (the fossil shows small ones near the edge, not one big eye)
+    for c, r in (((0.285, 0.255), 0.032), ((0.205, 0.300), 0.024)):
+        parts.append((mbf.disc(c, r, T2, sides=14), CREAM))
+        parts.append((mbf.disc(c, r * 0.72, T3, sides=14), BLACK))
+        parts.append((mbf.disc((c[0] - 0.005, c[1] - 0.005), r * 0.25, T3 + 0.0015, sides=8), WHITE))
     for p in ((0.36, 0.14), (0.35, 0.08)):
         parts.append((mbf.disc(p, 0.014, T2), CREAM))
     return parts

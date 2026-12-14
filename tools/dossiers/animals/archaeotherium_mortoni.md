@@ -1,0 +1,58 @@
+# Archaeotherium mortoni
+
+## 1. Identity
+- Archaeotherium mortoni Leidy 1850; Artiodactyla, Entelodontidae ("hell pigs"). A pig-like
+  omnivore with a huge head. Look-alikes: wild boar / warthog (body), Daeodon (bigger relative).
+
+## 2. Age
+- Late Eocene to early Oligocene, 35-28 Ma, North America (White River Group) (Wikipedia).
+  Game Paleogene: OK.
+
+## 3. Size
+- A. mortoni ~150 kg, skull ~47 cm (Wikipedia); body ~2 m long incl. head; shoulder ~1 m in the
+  mounts (Royal Tyrrell, Field Museum style mounts). Game sizeCm 200: OK. The description's
+  "about 1.2 m at the shoulder" is at the top end for A. mortoni (uncertain, kept; see 11).
+
+## 4. Sexes and life stages
+- Jugal flanges and chin tubercles vary, possibly sexual dimorphism. Model: adult male with
+  flanges and tubercles.
+
+## 5. Body plan and proportions (Royal Tyrrell skeleton, A. mortoni mounts; Horsfall and
+  Harder restorations)
+- Head ~0.23-0.25 of total length; long, narrow wedge snout; large canines; jugal flanges hang
+  below the eyes; chin knobs under the mandible.
+- Shoulder hump from long thoracic spines, back sloping to a lower rump; deep chest.
+- Legs fairly long and slender (cursorial), two main toes, digitigrade/unguligrade;
+  belly clearance ~0.4 of height. Short thin tail with a tuft. Short thick neck, head low.
+
+## 6. Surface
+- Coarse bristly hair (inferred, normal map).
+
+## 7. Colour
+- Unknown; dark brown with darker back and legs (kept).
+
+## 8. Posture and movement
+- Walks/trots; head low when rooting. Fixed: mapHip 0.4 -> 0.45, mapLegFront 0.44,
+  mapLegRear 0.85 (measured from new FBX, snout = 0).
+
+## 9. Physiology and ecology
+- Omnivore: roots, carrion, cached small-camel (Poebrotherium) carcasses; face-biting fights.
+  Diet Omnivore: OK.
+
+## 10. References
+- Side: Horsfall restoration (commons File:Archaeotherium.jpg); Harder restoration
+  (File:Entelodon_Sp_Illustration.jpg, front-quarter).
+- Skeleton lateral: File:Archaeotherium_sp_TMP_2019.003.0004_Royal_Tyrrell_Museum;
+  File:Archaeotherium_mortoni.jpg (mount, three-quarter); File:Archaeotherium_mortoni_01.jpg.
+- Skull: File:Archaeotherium_skull.jpg; Entelodont_skull.jpg.
+- Top: no top view found (width inferred from the mounts and pigs).
+- Text: https://en.wikipedia.org/wiki/Archaeotherium
+
+## 11. Data problems
+- Map fields fixed. Description "about 1.2 m at the shoulder": high for A. mortoni (150 kg);
+  sources do not give a species value - left for the user.
+
+## Model notes (2026-12-13)
+- r0: narrow body (width 0.16), stick legs, cheek flanges sticking out sideways like ears,
+  blunt hippo head. Final: width 0.24, thicker columnar-ish legs (nh_pal_pillar thick 0.85),
+  taller (shoulder 0.98), flanges hanging down, narrower longer snout, upper+lower canines.

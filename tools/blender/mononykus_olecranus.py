@@ -37,7 +37,7 @@ def make():
         paint=None,
         hip_y=0.12, hip_z=0.62, body_len=0.32, torso_w=0.085, torso_h=0.10, belly=0.02, chest_dz=0.01,
         tail_len=0.85, tail_r=0.5, tail_droop=-0.02,
-        neck_len=0.25, neck_rise=0.15, neck_r=0.03, neck_s=0.03,
+        neck_len=0.25, neck_rise=0.19, neck_r=0.03, neck_s=0.03,
         head_len=0.14, head_h=0.032, head_w=0.03, snout_h=0.35, snout_w=0.4, snout_drop=0.012,
         leg_r=0.055, knee_fwd=0.11, ankle_back=0.05, toes=3, toe_len=0.07, toe_r=0.011, claw=0.012, stride=0.12,
         arm_len=0.12, arm_r=0.026, fingers=1, finger_len=0.035, hand_claw=0.075, finger_r=0.015,
@@ -61,8 +61,8 @@ def make():
             pairs = []
             for i in range(14):
                 t = i / 13
-                c, r = dn.tail_point(s, 0.45 + 0.55 * t)
-                w = 0.035 * math.sin(math.pi * (0.06 + 0.88 * t)) ** 0.8
+                c, r = dn.tail_point(s, 0.30 + 0.70 * t)
+                w = 0.055 * math.sin(math.pi * (0.06 + 0.88 * t)) ** 0.7
                 w *= 1.0 if i % 2 == 0 else 0.85
                 pairs.append((c + Vector((sx * r * 0.5, 0, 0)), c + Vector((sx * (r + w), w * 0.6, -0.003))))
             mb.add(cc.ribbon(pairs, 0.004, normal_hint=Vector((0, 0, 1))), lambda co, n: TAIL)

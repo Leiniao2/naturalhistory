@@ -113,6 +113,19 @@
    ]
   },
   {
+   "group": "Anomodont therapsid",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Synapsid"
+   ]
+  },
+  {
    "group": "Ant",
    "tags": [
     "Animal",
@@ -1468,6 +1481,14 @@
    ]
   },
   {
+   "group": "Eocrinoid",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Echinoderm"
+   ]
+  },
+  {
    "group": "Equid",
    "tags": [
     "Animal",
@@ -1978,6 +1999,18 @@
    ]
   },
   {
+   "group": "Holocephalan",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Fish",
+    "Jawed",
+    "Cartilaginous"
+   ]
+  },
+  {
    "group": "Hominin",
    "tags": [
     "Animal",
@@ -2045,6 +2078,20 @@
    ]
   },
   {
+   "group": "Hupehsuchian",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Marine reptile"
+   ]
+  },
+  {
    "group": "Hyaenodont",
    "tags": [
     "Animal",
@@ -2097,6 +2144,20 @@
   },
   {
    "group": "Ichthyosaur",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Marine reptile"
+   ]
+  },
+  {
+   "group": "Ichthyosauriform",
    "tags": [
     "Animal",
     "Bilaterian",
@@ -3449,6 +3510,20 @@
     "Animal",
     "Bilaterian",
     "Worm"
+   ]
+  },
+  {
+   "group": "Poposauroid pseudosuchian",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur"
    ]
   },
   {
@@ -13355,12 +13430,9 @@
    "functions": [],
    "behaviors": [
     "aggression",
-    "burrowing_escape",
     "egg_sites",
-    "hiding",
     "kin_recognition",
     "rafting",
-    "retreat",
     "shelter_resting",
     "winner_effect"
    ]
@@ -13839,7 +13911,7 @@
    ]
   },
   {
-   "species": "groenlandaspis_antarcticus",
+   "species": "groenlandaspis_antarctica",
    "functions": [
     "gliding"
    ],
@@ -15739,7 +15811,7 @@
    ]
   },
   {
-   "species": "nephila_jurassica",
+   "species": "mongolarachne_jurassica",
    "functions": [
     "live_birth",
     "tail_weapons"
@@ -16598,7 +16670,7 @@
    ]
   },
   {
-   "species": "platystrophia_ponderosa",
+   "species": "vinlandostrophia_ponderosa",
    "functions": [],
    "behaviors": [
     "aggression",
@@ -21892,7 +21964,7 @@
    ]
   },
   {
-   "species": "coelurosauravus_jaekeli",
+   "species": "weigeltisaurus_jaekeli",
    "functions": [
     "gliding"
    ],
@@ -25432,7 +25504,7 @@
    ]
   },
   {
-   "species": "nephila_jurassica",
+   "species": "mongolarachne_jurassica",
    "functions": [
     "book_lungs",
     "venom_glands"
@@ -29871,7 +29943,7 @@
    ]
   },
   {
-   "species": "nephila_jurassica",
+   "species": "mongolarachne_jurassica",
    "functions": [
     "compound_eyes"
    ],

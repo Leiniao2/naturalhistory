@@ -22,10 +22,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
-SHELL = (0.22, 0.24, 0.16)
-SHELL_RIM = (0.38, 0.36, 0.24)
+SHELL = (0.26, 0.22, 0.15)
+SHELL_RIM = (0.42, 0.36, 0.24)
 SEAM = (0.10, 0.11, 0.07)
-SKIN = (0.36, 0.38, 0.30)
+SKIN = (0.38, 0.35, 0.27)
 BELLY = (0.66, 0.62, 0.48)
 JAW = (0.50, 0.48, 0.38)
 EYE = (0.10, 0.08, 0.04)
@@ -33,21 +33,32 @@ EYE = (0.10, 0.08, 0.04)
 
 def build():
     b = nh.MeshBuilder()
-    b.add(nh.ellipsoid((0, 0, 0.0), (0.50, 0.58, 0.18), subdivisions=4,
-                       deform=lambda v: 1.0 + 0.10 * max(0.0, v.z) ** 2 - 0.3 * max(0.0, -v.z) ** 2), SHELL)
-    b.add(nh.ellipsoid((0, 0, -0.06), (0.42, 0.50, 0.08)), BELLY)                       # plastron
-    # neck folded a little to one side and a big, broad, heavy-jawed head
-    b.add(nh.tube([(0, -0.46, 0.0), (0.04, -0.62, 0.0), (0.07, -0.76, 0.0)], [0.10, 0.095, 0.09], sides=12), SKIN)
-    b.add(nh.ellipsoid((0.08, -0.88, 0.01), (0.13, 0.15, 0.08)), SKIN)                  # broad skull
-    b.add(nh.ellipsoid((0.08, -0.97, -0.035), (0.115, 0.10, 0.045)), JAW)               # deep lower jaw
-    b.add(nh.ellipsoid((0.08, -1.0, 0.0), (0.09, 0.07, 0.055)), SKIN)                   # blunt snout
+    # domed carapace, widest behind the middle (podocnemidid), shallow rim
+    def dome(v):
+        k = 1.0 + 0.10 * max(0.0, v.z) ** 2 - 0.35 * max(0.0, -v.z) ** 2
+        return k * (1.0 + 0.06 * v.y)
+    b.add(nh.ellipsoid((0, 0, 0.0), (0.50, 0.58, 0.25), subdivisions=5, deform=dome), SHELL)
+    b.add(nh.ellipsoid((0, 0, -0.07), (0.40, 0.50, 0.09), subdivisions=4), BELLY)       # plastron
+    # thick neck, held forward and a little to one side; big broad flat-topped head
+    b.add(nh.tube([(0, -0.40, -0.01), (0.02, -0.56, 0.0), (0.04, -0.66, 0.01)], [0.115, 0.10, 0.09], sides=14,
+                  scale_xy=(1.0, 0.8)), SKIN)
+    b.add(nh.ellipsoid((0.045, -0.75, 0.015), (0.105, 0.12, 0.062), subdivisions=4,
+                       deform=lambda v: 1.0 - 0.18 * max(0.0, -v.y) * abs(v.x)), SKIN)     # broad, triangular skull
+    b.add(nh.ellipsoid((0.045, -0.80, -0.035), (0.092, 0.095, 0.035), subdivisions=3), JAW)  # heavy lower jaw
+    b.add(nh.ellipsoid((0.045, -0.86, 0.005), (0.06, 0.05, 0.045), subdivisions=3), SKIN)    # blunt snout
     for sx in (-1, 1):
-        b.add(nh.tube([(sx * 0.38, -0.30, -0.03), (sx * 0.60, -0.22, -0.05), (sx * 0.76, -0.06, -0.06)],
-                      [0.065, 0.055, 0.02], sides=8, scale_xy=(1.0, 0.3)), SKIN)
-        b.add(nh.tube([(sx * 0.33, 0.40, -0.04), (sx * 0.47, 0.56, -0.05), (sx * 0.53, 0.68, -0.06)],
-                      [0.065, 0.05, 0.02], sides=8, scale_xy=(1.0, 0.3)), SKIN)
-    b.add(nh.tube([(0, 0.54, -0.02), (0, 0.68, -0.04)], [0.045, 0.0], sides=8), SKIN)
-    fused = b.fuse(voxel=0.016, smooth=3, smooth_factor=0.5, max_tris=7000)
+        # front limb: stout arm sweeping back into a broad webbed hand
+        b.add(nh.tube([(sx * 0.36, -0.30, -0.04), (sx * 0.52, -0.30, -0.06), (sx * 0.62, -0.24, -0.07)],
+                      [0.07, 0.06, 0.05], sides=10, scale_xy=(1.0, 0.55)), SKIN)
+        b.add(nh.tube([(sx * 0.60, -0.25, -0.07), (sx * 0.70, -0.19, -0.075), (sx * 0.77, -0.10, -0.08),
+                       (sx * 0.80, -0.02, -0.08)], [0.05, 0.085, 0.07, 0.025], sides=10, scale_xy=(1.0, 0.22)), SKIN)
+        # hind limb: thick thigh and a wide webbed foot
+        b.add(nh.tube([(sx * 0.32, 0.38, -0.05), (sx * 0.44, 0.50, -0.07), (sx * 0.50, 0.58, -0.08)],
+                      [0.08, 0.065, 0.05], sides=10, scale_xy=(1.0, 0.55)), SKIN)
+        b.add(nh.tube([(sx * 0.49, 0.57, -0.08), (sx * 0.55, 0.65, -0.085), (sx * 0.60, 0.74, -0.09),
+                       (sx * 0.62, 0.80, -0.09)], [0.05, 0.085, 0.07, 0.025], sides=10, scale_xy=(1.0, 0.22)), SKIN)
+    b.add(nh.tube([(0, 0.52, -0.04), (0, 0.66, -0.06)], [0.05, 0.0], sides=8), SKIN)
+    fused = b.fuse(voxel=0.012, smooth=3, smooth_factor=0.5, max_tris=12000)
     fused.normal_update()
     col = fused.loops.layers.color.get("Col")
     for f in fused.faces:
@@ -65,7 +76,7 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(fused)
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((0.08 + sx * 0.085, -0.96, 0.04), (0.018,) * 3, subdivisions=2), EYE)
+        mb.add(nh.ellipsoid((0.045 + sx * 0.072, -0.81, 0.04), (0.016,) * 3, subdivisions=2), EYE)
     obj = mb.to_object("CarbonemysCofrinii")
     vs = obj.data.vertices
     lo = Vector((min(v.co.x for v in vs), min(v.co.y for v in vs), min(v.co.z for v in vs)))

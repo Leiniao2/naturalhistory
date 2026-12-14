@@ -34,10 +34,11 @@ SEED = 4
 PORE_FREQ = 12.0      # Voronoi cells per unit (pore spacing)
 MAX_TRIS = 4800
 # (base xy, lean direction xy, lean, height, radii from base to rim, wall, rings left solid at the base)
-TUBES = [
-    ((0.0, 0.04), (0.0, 1.0), 0.04, 1.00, (0.22, 0.21, 0.18, 0.16, 0.2, 0.27, 0.31), 0.04, 1),  # funnel
-    ((-0.23, -0.03), (-1.0, -0.2), 0.16, 0.62, (0.19, 0.18, 0.16, 0.145, 0.14, 0.145, 0.15), 0.035, 2),
-    ((0.22, -0.07), (1.0, -0.4), 0.14, 0.50, (0.18, 0.17, 0.15, 0.135, 0.13, 0.135, 0.14), 0.035, 2),
+TUBES = [   # asymmetric: a large, slightly twisted central tube with a funnel; two smaller,
+            # bulging lateral tubes that close in to small openings (Yin et al. 2015)
+    ((0.02, 0.05), (0.4, 1.0), 0.12, 0.80, (0.23, 0.25, 0.23, 0.19, 0.18, 0.22, 0.26), 0.04, 1),  # funnel
+    ((-0.24, -0.04), (-1.0, -0.3), 0.18, 0.58, (0.21, 0.24, 0.24, 0.21, 0.17, 0.12, 0.085), 0.035, 2),
+    ((0.21, -0.10), (1.0, -0.5), 0.16, 0.46, (0.19, 0.22, 0.22, 0.19, 0.15, 0.11, 0.075), 0.035, 2),
 ]
 PROFILE = (0.0, 0.18, 0.38, 0.58, 0.76, 0.9, 1.0)   # ring heights along each tube
 
@@ -94,9 +95,9 @@ def build():
     # shared base: a low, lumpy foot joining the three tubes
     for _ in range(7):
         a = rng.uniform(0, math.tau)
-        r = rng.uniform(0.0, 0.2)
-        s = rng.uniform(0.14, 0.2)
-        mb.add(nh.ellipsoid((math.cos(a) * r, math.sin(a) * r - 0.02, 0.05), (s, s * 0.9, s * 0.6),
+        r = rng.uniform(0.05, 0.26)
+        s = rng.uniform(0.15, 0.23)
+        mb.add(nh.ellipsoid((math.cos(a) * r, math.sin(a) * r - 0.02, rng.uniform(0.06, 0.16)), (s, s * 0.9, s * 0.7),
                             subdivisions=3), TAN)
 
     bm = mb.fuse(voxel=0.019, smooth=6, smooth_factor=0.5)

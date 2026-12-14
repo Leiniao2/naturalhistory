@@ -83,6 +83,9 @@ class Spec:
     under: tuple = (0.42, 0.32, 0.22)
     leg: tuple = (0.55, 0.40, 0.25)
     spine: tuple = None            # defaults to shell
+    vault: float = 0.0             # opt-in: extra arch height - pleurae level beside the axis, bending down outside the fulcrum (Calymene ~0.2); 0 = old
+    vault_fulcrum: float = 0.42    # vault only: where the pleurae start to bend down (fraction of the half-width)
+    eye_tower: tuple = None        # opt-in (rx, ry, rz): raised kidney-shaped schizochroal eye tower on each cheek, dark outer lens field (phacopids)
     pleural_flat: float = 0.55     # opt-in: pleural spine cross-section height/width (0.55 = old; ~0.28 broad flat lichid spines)
     body_class: object = None      # opt-in: a Body subclass for a custom cephalon/relief (None = Body)
     extras: object = None          # opt-in: callable(mb, body) adding species-specific parts before the mesh is made
@@ -168,6 +171,8 @@ class Body:
     def envelope(self, y):
         L = self.s.length / 2
         v = abs(y) / L
+        if self.s.vault > 0:
+            return max(0.0, 1.0 - v ** 3.0) ** 0.5
         return max(0.0, 1.0 - v ** 4) ** 0.5
 
     def height(self, x, y):
@@ -205,6 +210,8 @@ class Body:
         if p is not None and aw > 0 and abs(x) > aw:
             q = (abs(x) - aw) / max(w - aw, 1e-3)
             h -= 0.008 * math.exp(-((p - (0.45 + 0.2 * q)) / 0.12) ** 2) * (1.0 - q)
+        if s.vault > 0:
+            h += s.vault * (1.0 - nh.smoothstep(s.vault_fulcrum, 1.02, u) ** 1.6) * env ** 0.7
         return h
 
     def color(self, co, n):
@@ -362,6 +369,9 @@ def build(s):
                     arc.append((x, y, body.height(x, y) + 0.004))
                 r = 0.014 * s.eye_size
                 mb.add(nh.tube(arc, [r * 0.4, r * 0.8, r, r, r, r, r, r * 0.8, r * 0.4], sides=6), s.eye)
+                if s.eye_tower:
+                    mb.add(nh.uv_ellipsoid((ex + sx * 0.012, ey, zb - 0.005), tuple(s.eye_tower), 14, 8),
+                           lambda co, n, sx=sx: s.groove if (n.x * sx) > 0.15 and n.z < 0.7 else s.shell_light)
         if s.antenna > 0:
             yf = body.y_front
             mb.add(nh.tube([(sx * 0.06, yf + 0.06, -0.02), (sx * 0.10, yf - 0.04, -0.018),

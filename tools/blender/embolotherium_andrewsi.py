@@ -20,38 +20,47 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import math  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_pal_quad as q  # noqa: E402
+import nh_pal_pillar as P  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
-SHIELD = (0.64, 0.57, 0.45)       # skin-covered bone: darker root, weathered pale rim
-SHIELD_TIP = (0.80, 0.75, 0.63)
+SHIELD = (0.46, 0.41, 0.36)       # skin-covered bone: the same hide as the face, a little darker
 
 SPEC = q.Spec(
     name="EmbolotheriumAndrewsi",
-    length=1.05, shoulder=0.98, hip=0.80, width=0.27, depth=0.30, hump=0.11, belly=1.08,
-    fore_r=0.09, hind_r=0.105, shin=0.82, foot="pad", foot_r=0.085, hock=0.0, stride=0.08,
-    neck_len=0.22, neck_angle=6, neck_r=0.18,
-    head_len=0.46, head_w=0.34, head_h=0.30, snout=0.9, snout_r=(0.25, 0.19), snout_tilt=6, head_tilt=8,
-    jaw=0.85, jaw_r=0.19, ear=0.15, ear_angle=30, eye=0.045, eye_pos=(0.3, -0.2, 0.06),
+    # shoulder ~2.5 m (Wikipedia); proportions after the Megacerops skeletal (Abel 1919) and AMNH
+    # Embolotherium restorations: long legs (belly ~0.4 of height), deep broad trunk, withers hump,
+    # long low skull carried low
+    length=1.08, shoulder=1.24, hip=1.03, width=0.3, depth=0.31, hump=0.12, belly=1.05,
+    fore_r=0.115, hind_r=0.13, shin=0.8, foot="pad", foot_r=0.1, hock=0.0, stride=0.08,
+    neck_len=0.32, neck_angle=-30, neck_r=0.19,
+    head_len=0.56, head_w=0.36, head_h=0.3, snout=0.8, snout_r=(0.24, 0.18), snout_tilt=8, head_tilt=-8,
+    jaw=0.85, jaw_r=0.19, ear=0.11, ear_angle=35, eye=0.045, eye_pos=(0.3, -0.24, 0.04),
     tail_len=0.3, tail_r=0.04, tail_angle=-72, tail_tuft=0.03,
     coat=(0.50, 0.45, 0.40), back=(0.38, 0.34, 0.30), pale=(0.64, 0.59, 0.52), pale_amt=0.55, skin=0.7, fur=0.3,
-    voxel=0.016, max_tris=15000, ground=(0.52, 0.48, 0.34),
+    voxel=0.014, max_tris=16000, ground=(0.52, 0.48, 0.34),
 )
 
 
 def shield(b, L):
-    """The nasal shield: a broad, tall plate rising from the snout and leaning forward, with a
-    thickened, slightly notched rim, plus a ridge joining it to the face."""
+    """The nasal ram: the co-ossified nasals rise from the snout into one tall, broad, nearly
+    vertical shield whose top stands above the eyes (E. andrewsi), skin-covered like the face,
+    with a thick rounded rim and a notch in the top. Plus columnar legs, deep chest, toes."""
     k = L.s.head_len
-    rot = Matrix.Rotation(math.radians(25 - L.s.head_tilt), 3, "X")
-    # bone, fused for a seamless join and re-marked afterwards (q.add_marked)
-    paint = nh.horn_gradient(L.h(0, -0.92, 0.0), L.h(0, -1.14, 0.86), nh.contrast(SHIELD, L.s.coat), SHIELD_TIP)
-    for (x, y, z, rx, ry, rz) in ((0, -0.98, 0.42, 0.42, 0.11, 0.42),       # the plate, leaning forward
-                                  (0, -0.92, 0.12, 0.30, 0.22, 0.24),       # its thick base on the nasals
-                                  (0.25, -1.14, 0.74, 0.17, 0.11, 0.13),    # rounded upper corners
-                                  (-0.25, -1.14, 0.74, 0.17, 0.11, 0.13)):
-        q.add_marked(b, L, nh.ellipsoid(L.h(x, y, z), (rx * k, ry * k, rz * k), subdivisions=3, rotation=rot), paint,
-                     nh.IVORY_ALPHA)
-
+    col = SHIELD
+    # the plate: a flattened tube rising from the nasals, nearly as wide as the skull, thick at the
+    # root and thinning to a rounded upper rim (scale_xy: thin front-to-back, wide side-to-side)
+    # (Osborn 1929 skull, front view: narrow stem widening to a broad, U-topped paddle with a
+    # median groove; height ~0.6-0.7 of skull length, rising from the front of the snout)
+    pts = [L.h(0, -0.9, 0.05), L.h(0, -1.0, 0.44), L.h(0, -1.13, 0.82), L.h(0, -1.24, 1.06)]
+    b.add(nh.tube(pts, [0.22 * k, 0.25 * k, 0.3 * k, 0.3 * k], sides=16, scale_xy=(0.62, 1.0)), col)
+    for sx in (-1, 1):                                                                      # rounded upper corners
+        b.add(nh.ellipsoid(L.h(sx * 0.14, -1.24, 1.06), (0.17 * k, 0.11 * k, 0.12 * k)), col)
+    b.add(nh.ellipsoid(L.h(0, -0.9, 0.06), (0.25 * k, 0.25 * k, 0.2 * k)), col)           # thick base on the nasals
+    b.add(nh.ellipsoid(L.h(0, -0.68, 0.2), (0.22 * k, 0.3 * k, 0.18 * k)), col)          # slope to the forehead
+    P.brisket(b, L, drop=0.22)
+    P.neck_fill(b, L)
+    P.pillar_legs(b, L)
+    P.toes(b, L, 3, 3)
 
 if __name__ == "__main__":
     q.main(SPEC, extra=shield)

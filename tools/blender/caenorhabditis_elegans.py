@@ -41,15 +41,13 @@ def build():
         elif t < 0.8:  # intestine
             g = 0.5 + 0.5 * noise.noise(co * 40)
             c = nh.lerp(CUT, GUT, (0.25 + 0.35 * g) * (0.4 + 0.6 * max(0.0, n.z)))
-        return wm.annuli(wm.underside(c, n), k, every=3, k=0.95)
+        if 0.36 < t < 0.62:  # the row of eggs in the uterus, seen through the cuticle as pale ovals
+            e = math.cos((t - 0.36) / 0.035 * math.pi)
+            if e > 0.2 and n.z > -0.2:
+                c = nh.lerp(c, EGG, 0.75)
+        return wm.annuli(wm.underside(c, n), k, every=2, k=0.97)
     pts, frame = wm.worm(mb, ctrl, rad, col, rings=180, sides=12)
-    # eggs bulging under the cuticle in the middle (vulva region)
-    for i in range(7):
-        t = 0.38 + i * 0.035
-        c, d, side, up = frame(t)
-        for s in (-1, 1):
-            p = c + up * R * 0.6 + side * s * R * 0.3
-            mb.add(nh.ellipsoid(p, (R * 0.42, R * 0.42, R * 0.36), subdivisions=1), EGG)
+    # eggs: painted in the colour above (the real cuticle outline stays smooth, no egg bumps)
     # mouth
     c, d, side, up = frame(0.0)
     mb.add(nh.ellipsoid(c - d * R * 0.2, (R * 0.18,) * 3, subdivisions=1), (0.40, 0.28, 0.18))

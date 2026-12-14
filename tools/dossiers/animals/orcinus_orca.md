@@ -1,0 +1,54 @@
+# Orcinus orca (orca, killer whale)
+
+## 1. Identity
+Odontoceti, Delphinidae; the largest oceanic dolphin. Game group "Oceanic dolphin". The closest living look-alike is the false killer whale (Pseudorca), which is all dark and lacks the tall fin.
+
+## 2. Age
+Fossil record from the Pliocene/Pleistocene onward; living today. Game: firstAge Quaternary, lastAge "" (living). OK; ages untouched (user decision).
+
+## 3. Size
+Males are typically 6-8 m (up to 9-10 m) and over 6 t; large males exceed 10 t. Females are 5-7 m (up to 8.5 m) and 3-4 t (Wikipedia "Orca"). NOAA Fisheries gives up to 32 ft and 11 tons. A calf is 2.4 m long. sizeCm 800 matches (adult male), so it is unchanged.
+
+## 4. Sexes
+Strong dimorphism. The male's dorsal fin is about 1.8 m tall: a straight, near-triangular blade more than twice the size of the female's falcate fin. Male flippers are also proportionally larger (Clark & Odell 1999, J. Mammal. 80:777). **The model shows the adult male.**
+
+## 5. Body plan
+Proportions were measured on the NOAA ID plate (side view, male), checked against SR3/NOAA drone photos (top view) and a NOAA field photo:
+- body depth (fin excluded) is about 0.21-0.22 L; the deepest point is under the dorsal fin;
+- body width is about 0.21 L at its widest, just behind the flippers (drone);
+- the head is a blunt rounded cone with only a hint of a beak. From above it tapers to a rounded point (drone);
+- the eye is about 0.10 L from the snout tip, just above the mouth line;
+- the dorsal fin sits at 0.35-0.52 L and stands 0.18 L (plate) to 0.22 L (1.8 m on 8 m) tall. It is near-triangular, with a convex leading edge and a straight trailing edge;
+- the flippers are large rounded ovals about 0.2 L long and about 0.6 times as wide as long, at 0.17-0.35 L. They hang down and out;
+- the fluke span is about 0.25-0.3 L. The flukes are swept back with rounded tips and a median notch;
+- the tail stock is laterally compressed.
+
+## 6. Surface
+Smooth and glossy, with no folds. Fine detail belongs in neither the geometry nor the normal map, so the quality detail is set to "none".
+
+## 7. Colour (known)
+- Glossy black overall.
+- The entire lower jaw and throat are white, running back as a belly band that narrows between the flippers.
+- A white flank lobe rises behind the dorsal fin with an upturned rear tip.
+- A white oval eye patch sits above and behind the eye and is visible from above as a stripe on each side of the head (drone).
+- A grey saddle lies behind the dorsal fin and wraps both sides of the back.
+- The underside of the flukes is white with a dark rim.
+
+## 8. Posture and movement
+Fast cruiser that surfaces in pods. mapStyle Swim, colonySize 3 and the Surfacer tag fit. Swims at up to 15 m/s.
+
+## 9. Physiology and ecology
+Apex predator. Ecotypes specialise on fish, pinnipeds, other cetaceans or sharks.
+
+## 10. References
+- Side view (best): NOAA Fisheries species ID plate, https://www.fisheries.noaa.gov/species/killer-whale (640x427-killer-whale.png).
+- Side/three-quarter (field): NOAA Fisheries photo of a pod with three male fins (killer_whale.jpg, same page).
+- Top: SR3/NOAA/OceanWise drone photos (J17 time series, SRGroup_Salmon), https://www.fisheries.noaa.gov/feature-story/body-condition-endangered-killer-whales-reflects-salmon-numbers-and-odds-survival.
+- Front (zoo): Wikimedia Commons File:Orcinus_orca_-_Loro_Parque_01.jpg (spyhop, head-on).
+- Field, oblique from above: Commons File:Killer_Whales_Hunting_a_Crabeater_Seal.jpg. This is a second, independent source for the top and three-quarter views.
+- Field: Commons File:Killer_Whales_Hunting_a_Seal.jpg (front-quarter heads, eye patches).
+- Morphometrics: Clark & Odell 1999, "Allometric relationships and sexual dimorphism in captive killer whales", J. Mammal. 80(3):777.
+- No skeleton is needed (living species). Wikimedia was rate-limited (429), so further Commons searches were skipped.
+
+## 11. Data problems
+The description said males reach "6 tonnes". Males typically exceed 6 t and large males exceed 10 t (Wikipedia; NOAA gives up to 11 tons). It was changed to "6-10 tonnes" in species.json and the 9 translations. sizeCm 800 is unchanged.

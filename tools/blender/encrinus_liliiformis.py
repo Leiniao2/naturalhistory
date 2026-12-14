@@ -40,35 +40,47 @@ def build():
         mb.add(nh.tube([(0, 0, 0.03), (math.cos(a) * 0.08, math.sin(a) * 0.08, 0.015),
                         (math.cos(a + 0.4) * 0.15, math.sin(a + 0.4) * 0.15, 0.005)], [0.028, 0.016, 0.0], sides=6),
                STEM_DARK)
-    n = 20
-    stem_h = 0.85
-    pts = [Vector((0.10 * math.sin(t * 2.0) * t, 0.04 * math.sin(t * 3.1) * t, 0.02 + stem_h * t))
-           for t in [i / n for i in range(n + 1)]]
-    mb.add(nh.tube(pts, [0.032 * (1.05 - 0.15 * i / n) for i in range(n + 1)], sides=12), ec._columnal_color(STEM, STEM_DARK))
+    # stem of round, coin-like columnals (a slight ridge at each joint)
+    n = 190
+    stem_h = 1.15   # crown ~10 cm on a stem several times longer (de.wikipedia; Muschelkalk slabs)
+    pts, rads = [], []
+    for i in range(n + 1):
+        t = i / n
+        pts.append(Vector((0.10 * math.sin(t * 2.0) * t, 0.04 * math.sin(t * 3.1) * t, 0.02 + stem_h * t)))
+        rads.append(0.030 * (1.05 - 0.15 * t) * (1.0 if i % 2 else 0.86))
+    mb.add(nh.tube(pts, rads, sides=14), ec._columnal_color(STEM, STEM_DARK))
     top = pts[-1]
-    up = (pts[-1] - pts[-2]).normalized()
-    # cup
-    mb.add(nh.tube([top, top + up * 0.05, top + up * 0.10], [0.035, 0.065, 0.085], sides=10), CUP)
-    base = top + up * 0.10
-    # ten thick arms, rising and bending inward a little at the tips: a half-open tulip crown
+    up = (pts[-1] - pts[-3]).normalized()
+    # low, bowl-shaped cup of stout plates
+    mb.add(nh.tube([top - up * 0.01, top + up * 0.02, top + up * 0.045, top + up * 0.065],
+                   [0.030, 0.045, 0.060, 0.064], sides=20), CUP)
+    base = top + up * 0.055
+    # ten thick biserial arms pressed together into a closed, tulip-shaped crown
+    H = 0.40
+    prof = [(0.0, 0.058), (0.30, 0.088), (0.62, 0.082), (0.86, 0.052), (1.0, 0.010)]
+
+    def crown_r(t):
+        for (t0, r0), (t1, r1) in zip(prof, prof[1:]):
+            if t <= t1:
+                k = (t - t0) / (t1 - t0)
+                k = k * k * (3 - 2 * k)
+                return r0 + (r1 - r0) * k
+        return prof[-1][1]
+
+    steps = 26
     for k in range(10):
         a = k / 10 * math.tau
         out = Vector((math.cos(a), math.sin(a), 0.0))
-        p = base + out * 0.07
-        arm_pts, rad = [p.copy()], [0.032]
-        steps = 7
-        for i in range(1, steps + 1):
+        out = (out - up * out.dot(up)).normalized()
+        arm_pts, rad = [], []
+        for i in range(steps + 1):
             t = i / steps
-            d = (out * (0.42 - 0.70 * t) + Vector((0, 0, 1.0))).normalized()
-            p = p + d * 0.06
-            arm_pts.append(p.copy())
-            rad.append(0.032 * (1.0 - 0.45 * t))
-        rad[-1] = 0.006
-        mb.add(nh.tube(arm_pts, rad, sides=8), arm_col)
-        # pinnules on the inner side, a fringe
-        for i in range(1, steps):
-            b = arm_pts[i]
-            mb.add(nh.tube([b, b - out * 0.045 + Vector((0, 0, 0.03))], [0.006, 0.0], sides=3), PINNULE, smooth=False)
+            rc = crown_r(t)
+            arm_pts.append(base + up * (H * t) + out * (rc * 0.80))
+            plate = 0.90 + 0.10 * abs(math.sin((t * 13.0 + 0.5 * (k % 2)) * math.pi))  # brachial plates
+            rad.append(rc * 0.30 * plate)
+        rad[-1] = 0.004
+        mb.add(nh.tube(arm_pts, rad, sides=10, scale_xy=(1.15, 0.9)), arm_col)
     return ec._finish(mb, "Encrinus")
 
 

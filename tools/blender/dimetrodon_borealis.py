@@ -81,29 +81,30 @@ oriented, loft, densify, profile, row_at = base.oriented, base.loft, base.densif
 
 
 def limbs(b):
-    """As D. grandis, with slimmer bones and muscles and a slightly narrower sprawl."""
+    """As D. grandis ("high walk": humerus and femur ~30 deg below horizontal, feet nearer the
+    body), with slimmer bones and muscles."""
     LEG_DATA = base.LEG_DATA
     k = 0.86
     for s in (-1, 1):
         sh = Vector((s * 0.105, -0.40, 0.29))
-        el = Vector((s * 0.305, -0.42, 0.24))
-        wr = Vector((s * 0.325, -0.47, 0.035))
+        el = Vector((s * 0.255, -0.42, 0.215))
+        wr = Vector((s * 0.270, -0.47, 0.035))
         b.add(nh.tube([sh, el], [0.070 * k, 0.052 * k], sides=14), LEG)
-        b.add(oriented((s * 0.21, -0.41, 0.27), (0.075, 0.046, 0.046)), LEG)
+        b.add(oriented((s * 0.19, -0.41, 0.26), (0.070, 0.046, 0.046)), LEG)
         b.add(oriented(el, (0.050 * k, 0.050 * k, 0.052 * k)), LEG)
         b.add(nh.tube([el, el.lerp(wr, 0.5) + Vector((s * 0.008, 0, 0)), wr],
                       [0.050 * k, 0.042 * k, 0.032 * k], sides=12), LEG)
-        hand = Vector((s * 0.335, -0.50, 0.022))
+        hand = Vector((s * 0.280, -0.50, 0.022))
         b.add(oriented(hand, (0.045, 0.055, 0.022)), LEG)
         LEG_DATA.append((s, hand, (-40, -18, 4, 26, 50), (0.048, 0.062, 0.068, 0.062, 0.044), 0.0115))
         hip = Vector((s * 0.095, 0.18, 0.29))
-        kn = Vector((s * 0.325, 0.12, 0.25))
-        an = Vector((s * 0.345, 0.20, 0.038))
+        kn = Vector((s * 0.265, 0.12, 0.215))
+        an = Vector((s * 0.285, 0.20, 0.038))
         b.add(nh.tube([hip, kn], [0.090 * k, 0.058 * k], sides=14), LEG)
-        b.add(oriented((s * 0.19, 0.17, 0.28), (0.088, 0.064, 0.060), yaw=-s * 8), LEG)
+        b.add(oriented((s * 0.17, 0.17, 0.27), (0.084, 0.064, 0.060), yaw=-s * 8), LEG)
         b.add(oriented(kn, (0.055 * k, 0.055 * k, 0.058 * k)), LEG)
         b.add(nh.tube([kn, kn.lerp(an, 0.5), an], [0.055 * k, 0.046 * k, 0.034 * k], sides=12), LEG)
-        foot = Vector((s * 0.355, 0.17, 0.022))
+        foot = Vector((s * 0.295, 0.17, 0.022))
         b.add(oriented(foot, (0.050, 0.065, 0.022), yaw=-s * 20), LEG)
         LEG_DATA.append((s, foot, (-28, -8, 12, 32, 58), (0.058, 0.076, 0.088, 0.080, 0.054), 0.0125))
 
@@ -156,7 +157,7 @@ def build():
     claw_tips = base.toes(b)
     fused = b.fuse(voxel=0.0075, smooth=5, smooth_factor=0.5)
     base.sculpt(fused)
-    fused = base.decimate(fused, 16000)
+    fused = base.decimate(fused, 12500)
 
     jb = nh.MeshBuilder()
     jb.add(loft(densify(profile(base.JAW_ROWS, 0.86), 3), sides=16, power=2.3), FLANK)

@@ -52,3 +52,6 @@
 
 ## 11. Data problems
 - None.
+
+## 2026-12-13 follow-up
+- Head zone now built with the opt-in `head_fuse` option: one smooth crescent dome, no midline crease or paired lumps (matches Ivantsov sketch: undivided head).

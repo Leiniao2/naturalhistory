@@ -101,7 +101,7 @@
         "expression": 0.2
       }
     ],
-    "description": "A giant oxyaenid from the late Eocene of Mongolia, a bear-sized and bear-shaped meat-eater about 3 m long that may have weighed 800 kg. Its broad skull held huge canines and blunt, crushing cheek teeth that could crack bones and turtle shells. Its bite was devastating, but it walked flat-footed on short legs and could not chase down fast prey."
+    "description": "A giant oxyaenid from the middle to late Eocene of Mongolia, a bear-sized and bear-shaped meat-eater about 3 m long that may have weighed 800 kg. Its broad skull held huge canines and blunt, crushing cheek teeth that could crack bones and turtle shells. Its bite was devastating, but it walked flat-footed on short legs and could not chase down fast prey."
   },
   {
     "id": "titanonarke_molini",
@@ -450,7 +450,7 @@
         "expression": 0.2
       }
     ],
-    "description": "A giant bony-toothed bird from the early Eocene coasts of England, with long, narrow wings spanning perhaps 4-5 m. Like a huge albatross it glided for days over the open sea, snatching fish and squid with a long bill lined with sharp bony spikes. It covered vast distances with ease, but its hollow bones made it fragile."
+    "description": "A giant bony-toothed bird from the early Eocene coasts of England, with long, narrow wings spanning about 5-6 m. Like a huge albatross it glided for days over the open sea, snatching fish and squid with a long bill lined with sharp bony spikes. It covered vast distances with ease, but its hollow bones made it fragile."
   },
   {
     "id": "anthropornis_nordenskjoeldi",
@@ -617,7 +617,7 @@
     "tags": [
       "Burrower"
     ],
-    "sizeCm": 5,
+    "sizeCm": 6,
     "startingPopulation": 100000,
     "playable": true,
     "model": "Models/Species/TitanomyrmaGigantea",

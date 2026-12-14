@@ -641,6 +641,11 @@
    "rank": "clade"
   },
   {
+   "name": "Anomodontia",
+   "parent": "Therapsida",
+   "rank": "clade"
+  },
+  {
    "name": "Cynodontia",
    "parent": "Therapsida",
    "rank": "clade"
@@ -1179,6 +1184,11 @@
    "name": "Pseudosuchia",
    "parent": "Archosauria",
    "rank": "clade"
+  },
+  {
+   "name": "Poposauroidea",
+   "parent": "Pseudosuchia",
+   "rank": "superfamily"
   },
   {
    "name": "Crocodylomorpha",
@@ -3377,7 +3387,7 @@
   },
   {
    "name": "Shuvosauridae",
-   "parent": "Pseudosuchia",
+   "parent": "Poposauroidea",
    "rank": "family"
   },
   {
@@ -5137,7 +5147,7 @@
   },
   {
    "name": "Bojophlebiidae",
-   "parent": "Ephemeroptera",
+   "parent": "Palaeoptera",
    "rank": "family"
   },
   {
@@ -6512,7 +6522,7 @@
   },
   {
    "name": "Ctenosauriscidae",
-   "parent": "Pseudosuchia",
+   "parent": "Poposauroidea",
    "rank": "family"
   },
   {
@@ -8147,7 +8157,7 @@
    "taxon": "Nephilidae"
   },
   {
-   "id": "nephila_jurassica",
+   "id": "mongolarachne_jurassica",
    "taxon": "Mongolarachnidae"
   },
   {
@@ -9207,7 +9217,7 @@
    "taxon": "Holopeidae"
   },
   {
-   "id": "platystrophia_ponderosa",
+   "id": "vinlandostrophia_ponderosa",
    "taxon": "Platystrophiidae"
   },
   {
@@ -9519,7 +9529,7 @@
    "taxon": "Mesosauridae"
   },
   {
-   "id": "coelurosauravus_jaekeli",
+   "id": "weigeltisaurus_jaekeli",
    "taxon": "Weigeltisauridae"
   },
   {
@@ -11279,7 +11289,7 @@
    "taxon": "Cheiracanthidae"
   },
   {
-   "id": "groenlandaspis_antarcticus",
+   "id": "groenlandaspis_antarctica",
    "taxon": "Groenlandaspididae"
   },
   {
@@ -11876,7 +11886,7 @@
   },
   {
    "id": "suminia_getmanovi",
-   "taxon": "Therapsida"
+   "taxon": "Anomodontia"
   },
   {
    "id": "dicynodon_lacerticeps",

@@ -1,12 +1,13 @@
 """
-Procedural Kumimanu biceae (New Zealand, late Paleocene, ~60-56 Ma) for map
-colonies. Built with nh_pal_bird.py (Penguin).
+Procedural Kumimanu biceae (New Zealand, late Paleocene, ~60-56 Ma) for map colonies.
 
-One of the oldest and largest penguins, about 1.6-1.8 m long and perhaps 100 kg,
+One of the oldest and largest penguins: about 1.77 m tall and ~101 kg (Mayr et al. 2017),
 already flightless and wing-propelled a few million years after the end-Cretaceous
-extinction. It had a long, narrow, dagger-like beak for catching fish and squid.
-Shown swimming with its flippers spread. Plumage: dark back and white front like
-living penguins (unknown).
+extinction. Shown standing upright, heavier-bodied than Anthropornis (a fuller belly and
+thicker neck), with a long, narrow bill (skull unknown: inferred from other early giant
+penguins such as Waimanu and Icadyptes) and stiff aerofoil flippers with rounded tips.
+Plumage: dark back and white front like living penguins (unknown).
+Built with the upright-penguin loft in anthropornis_nordenskjoeldi.py.
 Faces -Y, pivot at the body centre (Swim).
 
 Usage:
@@ -19,13 +20,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nh_pal_bird as nb  # noqa: E402
+import anthropornis_nordenskjoeldi as ap  # noqa: E402
 
-SPEC = nb.Penguin(
+SPEC = ap.Upright(
     name="KumimanuBiceae",
-    length=1.6, girth=0.27, beak_len=0.24, flipper=0.55,
-    back=(0.13, 0.14, 0.17), belly=(0.92, 0.91, 0.88), beak_col=(0.16, 0.14, 0.13),
+    height=1.77, girth=1.14, belly=1.08, neck=1.12, head=1.05, bill=0.16, bill_depth=0.8,
+    flipper=0.33, elbow=6.0,
+    back=(0.11, 0.11, 0.13), white=(0.92, 0.91, 0.88), bill_col=(0.15, 0.13, 0.12),
+    foot_col=(0.27, 0.23, 0.22), swim=True,
 )
 
 if __name__ == "__main__":
-    nb.main_penguin(SPEC)
+    ap.main(SPEC)

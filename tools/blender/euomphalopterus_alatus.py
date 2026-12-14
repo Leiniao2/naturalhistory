@@ -38,7 +38,7 @@ TURNS, W, SPIRE, SECTION, STEPS = 3.5, 2.4, 0.55, 0.55, 24
 SNAILS = ((0.0, -0.05, 200, 1.0), (-0.58, 0.42, 120, 0.75), (0.58, 0.38, 300, 0.7))
 
 
-def frill(matrix, width=0.9):
+def frill(matrix, width=1.4):
     """Thin flat flange round the periphery of every whorl, following the coil."""
     n = int(TURNS * STEPS)
     bm = bmesh.new()
@@ -52,12 +52,23 @@ def frill(matrix, width=0.9):
         rt = R * SECTION
         inner.append(c + out * rt * 0.85)
         outer.append(c + out * rt * (1.0 + width) + Vector((0, 0, -rt * 0.15)))
-    vt = [(bm.verts.new(a), bm.verts.new(b)) for a, b in zip(inner, outer)]
+    # explicit two-sided flange: top faces point up, bottom faces (a little lower) point down
+    t = Vector((0, 0, -0.02))
+    top = [(bm.verts.new(a), bm.verts.new(b)) for a, b in zip(inner, outer)]
+    bot = [(bm.verts.new(a + t), bm.verts.new(b + t)) for a, b in zip(inner, outer)]
     for i in range(n):
-        bm.faces.new([vt[i][0], vt[i][1], vt[i + 1][1], vt[i + 1][0]])
-    # give it a little thickness: solidify by duplicating downward
-    bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=0.012)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        f = bm.faces.new([top[i][0], top[i][1], top[i + 1][1], top[i + 1][0]])
+        f.normal_update()
+        if f.normal.z < 0:
+            f.normal_flip()
+        g = bm.faces.new([bot[i][0], bot[i][1], bot[i + 1][1], bot[i + 1][0]])
+        g.normal_update()
+        if g.normal.z > 0:
+            g.normal_flip()
+        e = bm.faces.new([top[i][1], bot[i][1], bot[i + 1][1], top[i + 1][1]])   # outer edge
+        e.normal_update()
+        if e.normal.dot(e.calc_center_median() - Vector((0, 0, e.calc_center_median().z))) < 0:
+            e.normal_flip()
     nh.transform(bm, matrix)
     return bm
 
@@ -72,7 +83,7 @@ def build():
                        shell=SHELL, cord=CORD, band=CORD, matrix=m)
         inv = m.inverted()
         mb.add(frill(m), lambda co, n, inv=inv: nh.lerp(
-            FRILL, FRILL_DARK, 0.6 * nh.smoothstep(0.5, 1.0, math.sin(math.atan2((inv @ co).y, (inv @ co).x) * 7))), smooth=False)
+            FRILL, FRILL_DARK, 0.3 * nh.smoothstep(0.6, 1.0, math.sin(math.atan2((inv @ co).y, (inv @ co).x) * 18))))   # growth lines
     obj = mb.to_object(NAME, roughness=0.55)
     nh.ground_to_zero(obj)
     return obj

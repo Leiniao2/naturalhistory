@@ -2,7 +2,7 @@
 Procedural Harpactocarcinus punctulatus (Eocene true crab, shallow seas of Europe) for map
 colonies. One of the commonest fossil crabs of the Eocene, about 10 cm across: a broad, smooth,
 oval carapace wider than long, finely dotted (punctate) all over, with a toothed front edge
-between small eyes on stalks, a pair of strong claws of unequal size (a heavy crusher and a
+between small eyes on stalks, a pair of strong claws of unequal size, folded in front of the shell (a heavy right crusher and a
 slimmer cutter), and four pairs of walking legs. Red-brown back fading to cream at the edges,
 dark claw tips.
 Faces -Y, pivot at the body centre (Swim, a seabed crawler).
@@ -24,6 +24,7 @@ from mathutils import Vector, noise  # noqa: E402
 SHELL = (0.62, 0.30, 0.17)
 EDGE = (0.88, 0.70, 0.48)
 DOT = (0.36, 0.15, 0.08)
+PUNCT = (0.46, 0.20, 0.11)
 UNDER = (0.90, 0.80, 0.62)
 LEG = (0.70, 0.40, 0.22)
 TIP = (0.12, 0.08, 0.06)
@@ -64,14 +65,14 @@ def build():
     # fine punctate dots over the top of the carapace
     import random
     rnd = random.Random(4)
-    for _ in range(90):
+    for _ in range(320):   # fine punctae: many small, low-contrast pits (not pox)
         x, y = rnd.uniform(-0.9, 0.9), rnd.uniform(-0.85, 0.9)
-        if x * x + y * y > 0.8:
+        if x * x + y * y > 0.75:
             continue
         z = 0.2 * math.sqrt(max(0.0, 1 - x * x - y * y))
         nrm = Vector((x / W, y / D, z / 0.04 if z > 0 else 1)).normalized()
         p = Vector((x * W, y * D, z))
-        mb.add(nh.ellipsoid(tuple(p), (0.012, 0.012, 0.006), subdivisions=1), DOT)
+        mb.add(nh.ellipsoid(tuple(p), (0.0075, 0.0075, 0.003), subdivisions=1), PUNCT)
     # small teeth along the front-lateral margin
     for i in range(7):
         a = math.radians(200 + i * 14)
@@ -101,27 +102,28 @@ def build():
             mb.add(nh.tube([tuple(knee), tuple(knee * 0.5 + tip * 0.5), tuple(tip)], [0.036, 0.028, 0.0],
                            sides=7), leg_col)
 
-    # claws: right one a heavy crusher, left one slimmer
-    for sx, big in ((1, 1.0), (-1, 0.72)):
-        b = Vector((sx * 0.4, -0.25, -0.03))
-        elbow = b + Vector((sx * 0.22, -0.18, 0.05))
-        wrist = elbow + Vector((-sx * 0.06, -0.18, 0.02))
-        mb.add(nh.tube([tuple(b), tuple(elbow)], [0.05, 0.055], sides=8), leg_col)
-        mb.add(nh.tube([tuple(elbow), tuple(wrist)], [0.055, 0.065], sides=8), leg_col)
-        palm_c = wrist + Vector((-sx * 0.05, -0.12 * big, 0.0))
-        mb.add(nh.uv_ellipsoid(tuple(palm_c), (0.11 * big, 0.17 * big, 0.1 * big), segments=14, rings=10),
-               leg_col)
-        fdir = Vector((-sx * 0.45, -1.0, 0)).normalized()
-        f0 = palm_c + fdir * 0.13 * big
-        # fixed finger and movable dactyl, slightly open, dark tips
-        fixed = [tuple(f0 + Vector((sx * 0.02, 0, -0.02))), tuple(f0 + fdir * 0.12 * big + Vector((0, 0, -0.03))),
-                 tuple(f0 + fdir * 0.2 * big + Vector((0, 0, -0.02)))]
-        dact = [tuple(f0 + Vector((sx * 0.02, 0, 0.04))), tuple(f0 + fdir * 0.12 * big + Vector((0, 0, 0.06))),
-                tuple(f0 + fdir * 0.21 * big + Vector((0, 0, 0.03)))]
-        tip_col = lambda co, n, f0=f0, big=big: TIP if (co - f0).length > 0.12 * big else LEG
-        mb.add(nh.tube(fixed, [0.045 * big, 0.03 * big, 0.0], sides=7), tip_col)
-        mb.add(nh.tube(dact, [0.04 * big, 0.028 * big, 0.0], sides=7), tip_col)
-
+    # claws (chelipeds) folded in front of the front edge, palms angled inward as in the fossils;
+    # the right one (animal's right = -X, facing -Y) a heavy crusher, the left slimmer
+    for sx, big in ((-1, 1.0), (1, 0.74)):
+        b = Vector((sx * 0.42, -0.22, -0.03))
+        elbow = Vector((sx * 0.64, -0.40, 0.0))
+        wrist = Vector((sx * 0.60, -0.56, 0.02))
+        mb.add(nh.tube([tuple(b), tuple(elbow)], [0.05, 0.058], sides=9), leg_col)
+        mb.add(nh.tube([tuple(elbow), tuple(wrist)], [0.058, 0.066], sides=9), leg_col)
+        fdir = Vector((-sx * 0.92, -0.38, 0)).normalized()
+        p0 = wrist
+        p1 = wrist + fdir * 0.16 * big
+        p2 = wrist + fdir * 0.32 * big
+        mb.add(nh.tube([tuple(p0), tuple(p1), tuple(p2)], [0.08 * big, 0.135 * big, 0.10 * big], sides=14), leg_col)
+        f0 = p2
+        side = Vector((-fdir.y, fdir.x, 0)) * (-sx)   # inner side of the hand
+        fixed = [tuple(f0 + Vector((0, 0, -0.03 * big))), tuple(f0 + fdir * 0.13 * big + side * 0.01 + Vector((0, 0, -0.035 * big))),
+                 tuple(f0 + fdir * 0.24 * big + side * 0.03 + Vector((0, 0, -0.025 * big)))]
+        dact = [tuple(f0 + Vector((0, 0, 0.035 * big))), tuple(f0 + fdir * 0.13 * big + side * 0.01 + Vector((0, 0, 0.05 * big))),
+                tuple(f0 + fdir * 0.25 * big + side * 0.03 + Vector((0, 0, 0.02 * big)))]
+        tip_col = lambda co, n, f0=f0, big=big: TIP if (co - f0).length > 0.15 * big else LEG
+        mb.add(nh.tube(fixed, [0.05 * big, 0.034 * big, 0.0], sides=8), tip_col)
+        mb.add(nh.tube(dact, [0.045 * big, 0.03 * big, 0.0], sides=8), tip_col)
     obj = mb.to_object("HarpactocarcinusPunctulatus", roughness=0.45)
     vs = obj.data.vertices
     lo = Vector((min(v.co.x for v in vs), min(v.co.y for v in vs), min(v.co.z for v in vs)))
