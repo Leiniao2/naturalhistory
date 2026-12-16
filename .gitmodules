@@ -1,0 +1,6 @@
+[submodule "mobile/ios"]
+	path = mobile/ios
+	url = https://github.com/Leiniao2/naturalhistory-ios.git
+[submodule "mobile/android"]
+	path = mobile/android
+	url = https://github.com/Leiniao2/naturalhistory-android.git
