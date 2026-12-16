@@ -21,7 +21,9 @@ namespace NaturalHistory.Players
     // and their groups have the same actions. How they play comes from their faction's personality
     // (factions.json "personality"): aggression (attacking other players, then wild animals), expansion
     // (reproducing, spreading out), evolution (buying the items their next species needs, evolving)
-    // and caution (how much a fight's risk puts them off). Each group, in turn:
+    // and caution (how much a fight's risk puts them off). How well they play it is their AiStrategy
+    // (Resources/Data/ai_strategy.json, tuned by the AI league: .claude/skills/ai-league). Each group,
+    // in turn (AiStrategy.order):
     //  1. evolves if a link is ready, preferring the latest, strongest target
     //  2. attacks a neighbour (or one a few tiles off, moving there first) it can eat or beat
     //  3. walks onto a rival's habitat center it can reach, which takes it over (more often the more aggressive)
@@ -195,73 +197,92 @@ namespace NaturalHistory.Players
         private IEnumerator PlayTurn(Player player)
         {
             if (Evolution == null) yield break;
-            var mood = Personality(player);
+            var strategy = AiStrategy.For(player);
+            var mood = strategy.Mood(Personality(player));
             // (their species' items come by their tasks, as the human player's: Progression/TreeTasks)
             foreach (var copy in Evolution.CopiesOf(player).ToList())
             {
                 var g = copy.group;
                 if (g == null || !Colonies.Groups.Contains(g) || g.JustBorn || g.IsBusy) continue;
-                if (TryEvolve(copy, mood)) continue;
-                AnimalActions.TryAi(g, rng); // a special action first, if a foe is next to it (World/AnimalActions)
-                var attack = ChooseAttack(g, mood);
-                if (attack.foe != null)
+                bool special = false, done = false;
+                foreach (var step in strategy.order)
                 {
-                    bool onHuman = attack.foe.Owner != null && attack.foe.Owner.IsHuman;
-                    if (onHuman) { var w = WaitForCamera(); while (w.MoveNext()) yield return w.Current; }
-                    if (Colonies.Groups.Contains(g) && !g.IsBusy && Attack(g, attack.tile, attack.from, attack.range))
+                    if (step != "evolve" && !special)
                     {
-                        if (onHuman) { var w = Shown(g); while (w.MoveNext()) yield return w.Current; }
-                        continue;
+                        special = true;
+                        AnimalActions.TryAi(g, rng); // a special action first, if a foe is next to it (World/AnimalActions)
                     }
-                }
-                var raid = RaidTarget(g, mood);
-                if (raid.center != null)
-                {
-                    bool onHuman = raid.center.Owner.IsHuman;
-                    if (onHuman) { var w = WaitForCamera(); while (w.MoveNext()) yield return w.Current; }
-                    if (Colonies.Groups.Contains(g) && !g.IsBusy && Colonies.Travel(g, raid.path))
+                    switch (step)
                     {
-                        if (onHuman) { var w = Shown(g); while (w.MoveNext()) yield return w.Current; }
-                        continue;
+                        case "evolve":
+                            done = TryEvolve(copy, mood, strategy);
+                            break;
+                        case "attack":
+                        {
+                            var attack = ChooseAttack(g, mood, strategy);
+                            if (attack.foe == null) break;
+                            bool onHuman = attack.foe.Owner != null && attack.foe.Owner.IsHuman;
+                            if (onHuman) { var w = WaitForCamera(); while (w.MoveNext()) yield return w.Current; }
+                            if (Colonies.Groups.Contains(g) && !g.IsBusy && Attack(g, attack.tile, attack.from, attack.range))
+                            {
+                                if (onHuman) { var w = Shown(g); while (w.MoveNext()) yield return w.Current; }
+                                done = true;
+                            }
+                            break;
+                        }
+                        case "raid":
+                        {
+                            var raid = RaidTarget(g, mood, strategy);
+                            if (raid.center == null) break;
+                            bool onHuman = raid.center.Owner.IsHuman;
+                            if (onHuman) { var w = WaitForCamera(); while (w.MoveNext()) yield return w.Current; }
+                            if (Colonies.Groups.Contains(g) && !g.IsBusy && Colonies.Travel(g, raid.path))
+                            {
+                                if (onHuman) { var w = Shown(g); while (w.MoveNext()) yield return w.Current; }
+                                done = true;
+                            }
+                            break;
+                        }
+                        case "build":     done = TryBuild(copy, mood, strategy); break;
+                        case "found":     done = TryFound(copy, mood, strategy); break;
+                        case "reproduce": done = TryReproduce(copy, mood, strategy); break;
+                        case "move":      done = TryMove(g, mood.expansion * strategy.wanderScale * 2f); break;
                     }
+                    if (done) break;
                 }
-                if (TryBuild(copy, mood)) continue;
-                if (TryFound(copy, mood)) continue;
-                if (TryReproduce(copy, mood)) continue;
-                TryMove(g, mood.expansion);
             }
         }
 
         // The link worth working towards: its target alive by now, the latest and strongest first
-        private static EvolutionLink BestLink(string species, GeologicalAge age) =>
+        private static EvolutionLink BestLink(string species, GeologicalAge age, AiStrategy strategy) =>
             EvolutionData.From(species)
                 .Select(l => (l, d: GameDataLoader.GetSpecies(l.to)))
                 .Where(x => x.d != null && !string.IsNullOrEmpty(x.d.model) && (!Enum.TryParse(x.d.firstAge, true, out GeologicalAge a) || a <= age))
-                .OrderByDescending(x => Strength(x.d))
+                .OrderByDescending(x => Strength(x.d, strategy))
                 .Select(x => x.l)
                 .FirstOrDefault();
 
-        private static float Strength(SpeciesDefinition d)
+        private static float Strength(SpeciesDefinition d, AiStrategy st)
         {
             var s = CombatStats.Of(d);
-            return s.attack + s.defense + s.hp * 0.5f + s.moves * 2f;
+            return s.attack * st.strengthAttack + s.defense * st.strengthDefense + s.hp * st.strengthHp + s.moves * st.strengthMoves;
         }
 
-        private bool TryEvolve(OwnedCopy copy, FactionPersonality mood)
+        private bool TryEvolve(OwnedCopy copy, FactionPersonality mood, AiStrategy st)
         {
             var ready = EvolutionData.From(copy.species).Where(l => Evolution.CanEvolve(l, copy))
-                .OrderByDescending(l => Strength(GameDataLoader.GetSpecies(l.to))).FirstOrDefault();
-            if (ready == null || rng.NextDouble() > 0.4 + 0.6 * mood.evolution) return false;
+                .OrderByDescending(l => Strength(GameDataLoader.GetSpecies(l.to), st)).FirstOrDefault();
+            if (ready == null || rng.NextDouble() > st.evolveBase + st.evolveByMood * mood.evolution) return false;
             return Evolution.Evolve(ready, copy, out _);
         }
 
         // ---------- Habitat centers ----------
 
         // A rival's habitat center it can walk onto this turn (its tile free), now and then
-        private (HabitatCenter center, List<HexCell> path) RaidTarget(ColonyGroup g, FactionPersonality mood)
+        private (HabitatCenter center, List<HexCell> path) RaidTarget(ColonyGroup g, FactionPersonality mood, AiStrategy st)
         {
             var territory = TerritoryManager.Instance;
-            if (territory == null || !g.CanMove || !g.HasActions() || rng.NextDouble() > 0.3 + 0.6 * mood.aggression) return default;
+            if (territory == null || !g.CanMove || !g.HasActions() || rng.NextDouble() > st.raidBase + st.raidByAggression * mood.aggression) return default;
             var range = MoveRange.For(g, Colonies);
             var center = territory.Centers.Where(c => c.Owner != null && c.Owner.Index != g.Owner.Index && range.Destinations.Contains(c.Cell))
                                           .OrderBy(c => range.StepsTo(c.Cell)).FirstOrDefault();
@@ -271,15 +292,15 @@ namespace NaturalHistory.Players
 
         // Settles a group down into a new habitat center once the player has animals to spare (two
         // more groups than twice its centers), more often the more expansive it is
-        private bool TryFound(OwnedCopy copy, FactionPersonality mood)
+        private bool TryFound(OwnedCopy copy, FactionPersonality mood, AiStrategy st)
         {
             var territory = TerritoryManager.Instance;
             var player = copy.group?.Owner;
             if (territory == null || player == null) return false;
-            if (Evolution.CopiesOf(player).Count(c => c.group != null) < 2 + 2 * player.Centers.Count) return false;
-            if (rng.NextDouble() > 0.1 + 0.3 * mood.expansion) return false;
+            if (Evolution.CopiesOf(player).Count(c => c.group != null) < st.foundSpareBase + st.foundSparePerCenter * player.Centers.Count) return false;
+            if (rng.NextDouble() > st.foundBase + st.foundByExpansion * mood.expansion) return false;
             // rather where the land is varied: a center earns for each landform in its range
-            if (rng.NextDouble() > territory.Preview(copy.group.Cell, player).landforms.Count / 3.0) return false;
+            if (rng.NextDouble() > territory.Preview(copy.group.Cell, player).landforms.Count / Mathf.Max(0.1f, st.foundLandforms)) return false;
             return territory.FoundBlocker(copy.group) == null && territory.Found(copy.group, out _);
         }
 
@@ -287,13 +308,13 @@ namespace NaturalHistory.Players
         // the player's habitat centers, once the player has animals to spare (three groups or more),
         // now and then: next to its own of the same kind if they
         // help each other (clusterIncome, clusterDefense), away from them if they don't
-        private bool TryBuild(OwnedCopy copy, FactionPersonality mood)
+        private bool TryBuild(OwnedCopy copy, FactionPersonality mood, AiStrategy st)
         {
             var works = Bioworks.Instance;
             var g = copy.group;
             if (works == null || g?.Owner == null || Bioworks.For(g.Definition) == null) return false;
-            if (Evolution.CopiesOf(g.Owner).Count(c => c.group != null) < 3) return false;
-            if (rng.NextDouble() > 0.08 + 0.2 * mood.expansion) return false;
+            if (Evolution.CopiesOf(g.Owner).Count(c => c.group != null) < st.buildMinGroups) return false;
+            if (rng.NextDouble() > st.buildBase + st.buildByExpansion * mood.expansion) return false;
             var def = Bioworks.For(g.Definition);
             int mates = HexGrid.Instance.GetNeighbors(g.Cell).Count(n => works.At(n) is Biowork w && w.Definition == def && w.Owner != null && w.Owner.Index == g.Owner.Index);
             float together = def.clusterIncome + def.clusterDefense * 10f;
@@ -302,10 +323,13 @@ namespace NaturalHistory.Players
             return works.Blocker(g) == null && works.Build(g, out _);
         }
 
-        private bool TryReproduce(OwnedCopy copy, FactionPersonality mood)
+        private bool TryReproduce(OwnedCopy copy, FactionPersonality mood, AiStrategy st)
         {
             if (Evolution.TurnsUntilReproduce(copy) > 0 || !Evolution.CanAffordReproduce(copy)) return false;
-            if (rng.NextDouble() > 0.2 + 0.7 * mood.expansion) return false;
+            // with EP to spare it always breeds: EP banked earns nothing (AiStrategy.spendReserve)
+            int cost = Evolution.ReproduceCostFor(copy);
+            bool sure = st.spendReserve >= 0f && copy.group?.Owner != null && Points(copy.group.Owner.Index) - cost >= st.spendReserve * Progression.EpCosts.Factor;
+            if (!sure && rng.NextDouble() > st.reproduceBase + st.reproduceByExpansion * mood.expansion) return false;
             var cells = Evolution.ReproduceCells(copy);
             if (cells.Count == 0) return false;
             return Evolution.Reproduce(copy, out _, cells[0]);
@@ -314,7 +338,7 @@ namespace NaturalHistory.Players
         // ---------- Fighting ----------
 
         // The most worthwhile foe it can reach this turn, if any is worth attacking
-        private (ColonyGroup foe, HexCell tile, HexCell from, MoveRange range) ChooseAttack(ColonyGroup g, FactionPersonality mood)
+        private (ColonyGroup foe, HexCell tile, HexCell from, MoveRange range) ChooseAttack(ColonyGroup g, FactionPersonality mood, AiStrategy st)
         {
             if (!g.CanAttack || !g.CanStrike) return default;
             var range = MoveRange.For(g, Colonies);
@@ -325,7 +349,7 @@ namespace NaturalHistory.Players
             {
                 var foe = Combat.Defender(g, kv.Key);
                 if (foe == null || !Combat.CanFight(g, foe)) continue;
-                float score = AttackScore(g, foe, mood);
+                float score = AttackScore(g, foe, mood, st);
                 if (score > bestScore) { bestScore = score; best = foe; bestTile = kv.Key; bestFrom = kv.Value; }
             }
             return best == null ? default : (best, bestTile, bestFrom, range);
@@ -348,7 +372,7 @@ namespace NaturalHistory.Players
 
         // How good an attack looks, 0 = not worth it: eating prey is always good; a fight is judged
         // by the damage dealt against the counterattack to come, weighed by the personality
-        private static float AttackScore(ColonyGroup g, ColonyGroup foe, FactionPersonality mood)
+        private static float AttackScore(ColonyGroup g, ColonyGroup foe, FactionPersonality mood, AiStrategy st)
         {
             if (Ink.CanEscape(foe, g)) return 0f; // it would only slip away
             bool predation = Combat.Swallows(g, foe);
@@ -357,15 +381,15 @@ namespace NaturalHistory.Players
             bool kills = predation || dealt >= foe.Hp;
             float back = kills ? 0f : forecast.canFight ? forecast.back : Combat.BackDamage(foe, g);
             float risk = back / Mathf.Max(0.1f, g.Hp); // 1 = the counterattack would kill it
-            if (risk >= 1f) return 0f;
-            float gain = predation ? 1.5f : kills ? 1.2f : dealt / Mathf.Max(1f, foe.MaxHp);
-            float value = gain - risk * (0.5f + mood.caution);
+            if (risk >= st.maxRisk) return 0f;
+            float gain = predation ? st.gainPredation : kills ? st.gainKill : dealt / Mathf.Max(1f, foe.MaxHp);
+            float value = gain - risk * (st.riskBase + mood.caution);
             // whom it's keen to fight
-            float keen = foe.Owner == null ? 0.4f + 0.6f * mood.aggression   // wild animals
-                       : foe.Owner.IsHuman ? mood.aggression * 1.1f         // the human player
-                       : mood.aggression;                                   // other AI players
-            if (predation && Diets.Starving(g)) keen = 1f;                  // hungry: it hunts
-            return value * keen > 0.15f ? value * keen : 0f;
+            float keen = foe.Owner == null ? st.keenWildBase + st.keenWildByAggression * mood.aggression // wild animals
+                       : foe.Owner.IsHuman ? mood.aggression * st.keenHuman                           // the human player
+                       : mood.aggression * st.keenAi;                                                 // other AI players
+            if (st.hungryAlwaysHunts && predation && Diets.Starving(g)) keen = 1f;                    // hungry: it hunts
+            return value * keen > st.attackThreshold ? value * keen : 0f;
         }
 
         // ---------- Moving ----------

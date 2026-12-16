@@ -1,0 +1,95 @@
+using System;
+using System.Collections.Generic;
+using NaturalHistory.Data;
+using UnityEngine;
+
+namespace NaturalHistory.Players
+{
+    // How the computer players play (Players/AiPlayers): every number and choice of their play that
+    // isn't the rules. The faction's personality (factions.json) says what a realm likes doing; this
+    // says how well it does it. The game plays by Resources/Data/ai_strategy.json (the champion of
+    // the AI league, .claude/skills/ai-league); a simulated game can give each seat its own (Overrides).
+    //
+    // A new kind of behaviour goes in as a new field whose default keeps the old play (a flag, or a
+    // weight of 0), so the champion and the challenger run in the same build and can be compared.
+    [Serializable]
+    public class AiStrategy
+    {
+        public string name = "default";
+
+        // The order in which a group tries its actions, the first that happens ends its turn:
+        // evolve, attack, raid, build, found, reproduce, move
+        public string[] order = { "evolve", "attack", "raid", "build", "found", "reproduce", "move" };
+
+        // Evolving: the chance it evolves when a link is ready = evolveBase + evolveByMood × evolution
+        public float evolveBase = 0.4f, evolveByMood = 0.6f;
+        // How strong a species looks (choosing what to evolve into)
+        public float strengthAttack = 1f, strengthDefense = 1f, strengthHp = 0.5f, strengthMoves = 2f;
+
+        // Raiding a rival's habitat center it can walk onto: chance raidBase + raidByAggression × aggression
+        public float raidBase = 0.3f, raidByAggression = 0.6f;
+
+        // Founding a habitat center: once it has foundSpareBase + foundSparePerCenter × centers groups,
+        // with chance foundBase + foundByExpansion × expansion, then × landforms in range / foundLandforms
+        public int   foundSpareBase = 2, foundSparePerCenter = 2;
+        public float foundBase = 0.1f, foundByExpansion = 0.3f, foundLandforms = 3f;
+
+        // Building a biowork: from buildMinGroups groups, chance buildBase + buildByExpansion × expansion
+        public int   buildMinGroups = 3;
+        public float buildBase = 0.08f, buildByExpansion = 0.2f;
+
+        // Reproducing when it can: chance reproduceBase + reproduceByExpansion × expansion
+        public float reproduceBase = 0.2f, reproduceByExpansion = 0.7f;
+        // ... but surely, without the dice, while it keeps at least spendReserve EP after paying (−1: never)
+        public float spendReserve = -1f;
+
+        // Attacking (AiPlayers.AttackScore): value = gain − risk × (riskBase + caution), risk = the
+        // counterattack / its HP; it attacks when value × keen > attackThreshold and risk < maxRisk
+        public float gainPredation = 1.5f, gainKill = 1.2f;
+        public float riskBase = 0.5f, maxRisk = 1f, attackThreshold = 0.15f;
+        public float keenWildBase = 0.4f, keenWildByAggression = 0.6f, keenHuman = 1.1f, keenAi = 1f;
+        public bool  hungryAlwaysHunts = true;
+
+        // Moving: not hungry, it wanders off with chance wanderScale × expansion
+        public float wanderScale = 0.5f;
+
+        // Personality on top of the faction's: each is added and clamped to 0..1
+        public float aggressionShift, expansionShift, evolutionShift, cautionShift;
+
+        public FactionPersonality Mood(FactionPersonality p) => new()
+        {
+            style      = p.style,
+            aggression = Mathf.Clamp01(p.aggression + aggressionShift),
+            expansion  = Mathf.Clamp01(p.expansion + expansionShift),
+            evolution  = Mathf.Clamp01(p.evolution + evolutionShift),
+            caution    = Mathf.Clamp01(p.caution + cautionShift),
+        };
+
+        // ---------- Which one plays ----------
+
+        private static AiStrategy champion;
+        public static AiStrategy Champion
+        {
+            get
+            {
+                if (champion != null) return champion;
+                var asset = Resources.Load<TextAsset>("Data/ai_strategy");
+                champion = asset != null ? Parse(asset.text) : new AiStrategy();
+                return champion;
+            }
+        }
+
+        // Seat (player index) → strategy, for simulated games (Editor/AiLeague); empty in a real game
+        public static readonly Dictionary<int, AiStrategy> Overrides = new();
+
+        public static AiStrategy For(Player p) =>
+            p != null && Overrides.TryGetValue(p.Index, out var s) ? s : Champion;
+
+        public static AiStrategy Parse(string json)
+        {
+            var s = new AiStrategy();
+            if (!string.IsNullOrWhiteSpace(json)) JsonUtility.FromJsonOverwrite(json, s);
+            return s;
+        }
+    }
+}
