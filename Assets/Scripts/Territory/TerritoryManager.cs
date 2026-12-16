@@ -46,6 +46,9 @@ namespace NaturalHistory.Territory
     //     builder lives in (a reef the seabed, a nest the surface), and those tiles join the range of
     //     the center they were built in.
     //
+    //   - Each player's first center, on their start tile, is their cradle (CradleOf). A rival who
+    //     takes it has conquered them (IsConquered: Victory's conquest); it can't be razed. Centers
+    //     taken from the player who founded them carry a mark under their name (IsTaken).
     // Other players' cores are never taken, but for the layers of their tiles a group of yours lives in.
     // Where two players' colonies claim the same layer of a
     // hex, whoever held it keeps it; otherwise the player listed first gets it.
@@ -170,7 +173,11 @@ namespace NaturalHistory.Territory
                     }
                     int stacked = centers.Count(c => c.Cell == cell); // another layer's center on the tile: its name a line lower
                     centers.Add(new HabitatCenter(player, site, Held(player, cell, core), name));
-                    labels.Add(CreateLabel(cell, Loc.T(name), player.Primary, stacked));
+                    bool cradle = CradleOf(site) != null;
+                    labels.Add(CreateLabel(cell, cradle ? Loc.F("{0} · Cradle", Loc.T(name)) : Loc.T(name), player.Primary, stacked));
+                    int founder = player.Founder(site);
+                    if (founder != player.Index && playerManager.Players.FirstOrDefault(p => p.Index == founder) is Player from)
+                        labels.Add(CreateTakenLabel(cell, Loc.F(cradle ? "Cradle taken from {0}" : "Taken from {0}", Loc.T(from.Name)), from.Primary, stacked));
                     // the start center has the player's ball or banner (PlayerManager); founded ones a banner
                     if (!site.Equals(player.StartSite) && stacked == 0) labels.Add(PlayerMarker.Create(player, cell.transform, cell.transform.InverseTransformPoint(cell.SurfacePosition)).gameObject);
                 }
@@ -442,6 +449,7 @@ namespace NaturalHistory.Territory
         // A center founded or destroyed, for the human player to hear about (the message and where)
         public static event Action<string, HexCell> Reported;
         public static event Action<HabitatCenter, SpeciesDefinition> Founded; // any player's, and the species that settled (the turn log)
+        public static event Action<Player, Player, bool> Conquered; // a center taken: from whom, by whom, and whether it was their cradle (Victory)
 
         private List<HexCell> CoreOf(HexCell cell)
         {
@@ -476,6 +484,22 @@ namespace NaturalHistory.Territory
         // The center on `cell` (in any layer), or the one in `layer` of it
         public HabitatCenter CenterAt(HexCell cell) => cell == null ? null : centers.FirstOrDefault(c => c.Cell == cell);
         public HabitatCenter CenterAt(HexCell cell, MapLayer layer) => cell == null ? null : centers.FirstOrDefault(c => c.Cell == cell && c.Layer == layer);
+
+        // The player whose cradle (first center, on their start tile) the site is, or null
+        public Player CradleOf(CenterSite site) =>
+            playerManager == null || site.Cell == null ? null : playerManager.Players.FirstOrDefault(p => p.StartCell != null && p.StartSite.Equals(site));
+        public Player CradleOf(HabitatCenter center) => center == null ? null : CradleOf(center.Site);
+
+        // Whether a center is held by someone other than the player who founded it
+        public static bool IsTaken(HabitatCenter center) => center != null && center.Owner.Founder(center.Site) != center.Owner.Index;
+
+        // The player who founded a center (its owner unless it was taken)
+        public Player FounderOf(HabitatCenter center) =>
+            center == null || playerManager == null ? null : playerManager.Players.FirstOrDefault(p => p.Index == center.Owner.Founder(center.Site)) ?? center.Owner;
+
+        // Whether `player` has been conquered: a rival holds their cradle
+        public bool IsConquered(Player player) =>
+            player?.StartCell != null && centers.Any(c => c.Site.Equals(player.StartSite) && c.Owner.Index != player.Index);
 
         // Whether `cell` is the tile of one of `player`'s centers
         public bool IsOwnCenter(HexCell cell, Player player) =>
@@ -535,6 +559,7 @@ namespace NaturalHistory.Territory
             bool keeps = Keeps(group);
             int cost = keeps ? EvolutionManager.Instance.FoundCost(group) : 0;
             owner.Centers.Add(new CenterSite(cell, layer));
+            owner.FoundedBy.Remove(new CenterSite(cell, layer)); // founded by its owner (Player.Founder)
             if (keeps)
             {
                 EvolutionManager.Instance.Pay(group, cost);
@@ -613,8 +638,11 @@ namespace NaturalHistory.Territory
             var owner = center.Owner;
             var site  = center.Site;
             var cell  = site.Cell;
+            int founder = owner.Founder(site);
             owner.Centers.Remove(site);
+            owner.FoundedBy.Remove(site);
             if (!by.Centers.Contains(site)) by.Centers.Add(site);
+            if (founder != by.Index) by.FoundedBy[site] = founder; else by.FoundedBy.Remove(site); // taken back: unmarked
             capturedAt[site] = (by.Index, Turn);
             ClearMarks(owner, site);
             centers[centers.IndexOf(center)] = new HabitatCenter(by, site, Held(by, cell, CoreOf(cell)), center.Name); // for the territory claimed right away
@@ -625,8 +653,12 @@ namespace NaturalHistory.Territory
             }
             RequestRebuild();
             var name = Loc.T(center.Name);
-            if (owner.IsHuman) Reported?.Invoke(Loc.F("{0} has been taken over by {1}", name, Loc.T(by.Name)), cell);
-            else if (by.IsHuman) Reported?.Invoke(Loc.F("You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).", name, Loc.T(owner.Name)), cell);
+            bool cradle = site.Equals(owner.StartSite);
+            if (owner.IsHuman) Reported?.Invoke(cradle ? Loc.F("{0} has taken your cradle, {1}: you are conquered until you take it back", Loc.T(by.Name), name)
+                                                       : Loc.F("{0} has been taken over by {1}", name, Loc.T(by.Name)), cell);
+            else if (by.IsHuman) Reported?.Invoke(cradle ? Loc.F("You took {0}, the cradle of {1}: they are conquered", name, Loc.T(owner.Name))
+                                                         : Loc.F("You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).", name, Loc.T(owner.Name)), cell);
+            Conquered?.Invoke(owner, by, cradle);
         }
 
         // The name and the ball or banner on a center's tile, for a center that changes hands or is
@@ -646,7 +678,7 @@ namespace NaturalHistory.Territory
         {
             if (group?.Owner == null || group.Cell == null) return null;
             var center = CenterAt(group.Cell, group.HoldLayer);
-            if (center != null && center.Owner.Index == group.Owner.Index && capturedAt.TryGetValue(center.Site, out var c)
+            if (center != null && center.Owner.Index == group.Owner.Index && CradleOf(center) == null && capturedAt.TryGetValue(center.Site, out var c)
                 && c.player == group.Owner.Index && c.turn == Turn) return center.Name;
             var work = Bioworks.Instance?.At(group.Cell);
             return work != null && work.Owner != null && work.Owner.Index == group.Owner.Index && work.TakenTurn == Turn
@@ -664,6 +696,7 @@ namespace NaturalHistory.Territory
             if (center != null && capturedAt.ContainsKey(center.Site))
             {
                 center.Owner.Centers.Remove(center.Site);
+                center.Owner.FoundedBy.Remove(center.Site);
                 centers.Remove(center);
                 centerNames.Remove(center.Site);
                 capturedAt.Remove(center.Site);
@@ -796,6 +829,20 @@ namespace NaturalHistory.Territory
             label.characterSize = 0.03f;
             label.fontStyle     = FontStyle.Bold;
             label.color         = Color.white;
+            PlayerMarker.Outline(label, new Color(0.05f, 0.07f, 0.08f, 0.9f));
+            return label.gameObject;
+        }
+
+        // The mark of a center taken from the player who founded it: a smaller line under its name,
+        // in that player's colour
+        private static GameObject CreateTakenLabel(HexCell cell, string text, Color founderColor, int line = 0)
+        {
+            var label = PlayerMarker.CreateLabel(cell.transform, text, founderColor, cell.SurfaceHeight + 0.08f);
+            label.gameObject.name = "HabitatName";
+            label.transform.localPosition += new Vector3(0f, 0f, -0.62f - 0.22f * line);
+            label.characterSize = 0.022f;
+            label.fontStyle     = FontStyle.Bold;
+            label.color         = Color.Lerp(founderColor, new Color(1f, 0.45f, 0.35f), 0.5f);
             PlayerMarker.Outline(label, new Color(0.05f, 0.07f, 0.08f, 0.9f));
             return label.gameObject;
         }

@@ -39155,6 +39155,330 @@
   {
    "k": "Tips",
    "v": "Советы"
+  },
+  {
+   "k": "At most {0} species at once",
+   "v": "Не более {0} видов одновременно"
+  },
+  {
+   "k": "{0} · Cradle",
+   "v": "{0} · Колыбель"
+  },
+  {
+   "k": "Cradle taken from {0}",
+   "v": "Колыбель, отнятая у {0}"
+  },
+  {
+   "k": "Taken from {0}",
+   "v": "Отнят у {0}"
+  },
+  {
+   "k": "{0} has taken your cradle, {1}: you are conquered until you take it back",
+   "v": "{0} захватил вашу колыбель, {1}: вы покорены, пока не вернёте её"
+  },
+  {
+   "k": "You took {0}, the cradle of {1}: they are conquered",
+   "v": "Вы захватили {0}, колыбель {1}: он покорён"
+  },
+  {
+   "k": "Habitat center {0} ({1}), the cradle of {2}",
+   "v": "Центр обитания {0} ({1}), колыбель {2}"
+  },
+  {
+   "k": "Habitat center {0} ({1})",
+   "v": "Центр обитания {0} ({1})"
+  },
+  {
+   "k": "EP a turn: +{0} ({1} for the center and {2} for each of its {3} landforms)",
+   "v": "ОЭ за ход: +{0} ({1} за центр и по {2} за каждую из {3} форм рельефа)"
+  },
+  {
+   "k": "Landforms: {0}",
+   "v": "Формы рельефа: {0}"
+  },
+  {
+   "k": "{0} plant species: your resting animals in its range heal {1}% more",
+   "v": "{0} видов растений: ваши отдыхающие животные в его зоне лечатся на {1}% больше"
+  },
+  {
+   "k": "Range: {0} tiles, {1} bioworks",
+   "v": "Зона: {0} клеток, биопостроек: {1}"
+  },
+  {
+   "k": "Winning",
+   "v": "Победа"
+  },
+  {
+   "k": "Ways to win",
+   "v": "Пути к победе"
+  },
+  {
+   "k": "Conquered by {0}",
+   "v": "Покорён: {0}"
+  },
+  {
+   "k": "Won by {0}",
+   "v": "Победа: {0}"
+  },
+  {
+   "k": "Wonders: {0}",
+   "v": "Чудеса: {0}"
+  },
+  {
+   "k": "{0}: {1} ({2}/{3})",
+   "v": "{0}: {1} ({2}/{3})"
+  },
+  {
+   "k": "{0} species of yours at once",
+   "v": "{0} ваших видов одновременно"
+  },
+  {
+   "k": "{0} groups of one species of yours at once",
+   "v": "{0} групп одного вашего вида одновременно"
+  },
+  {
+   "k": "{0} of your {1} side by side",
+   "v": "{0} ваших {1} рядом друг с другом"
+  },
+  {
+   "k": "{0} of your {1} at once",
+   "v": "{0} ваших {1} одновременно"
+  },
+  {
+   "k": "Supreme Wisdom",
+   "v": "Высшая мудрость"
+  },
+  {
+   "k": "Total Dominion",
+   "v": "Полное господство"
+  },
+  {
+   "k": "Living Wonders",
+   "v": "Чудеса жизни"
+  },
+  {
+   "k": "Whole Earth",
+   "v": "Вся Земля"
+  },
+  {
+   "k": "{0}: evolve Homo sapiens",
+   "v": "{0}: вывести Homo sapiens"
+  },
+  {
+   "k": "done",
+   "v": "выполнено"
+  },
+  {
+   "k": "{0}: hold every rival's cradle ({1} of {2})",
+   "v": "{0}: удерживать колыбель каждого соперника ({1} из {2})"
+  },
+  {
+   "k": "{0}: bring about {1} biological wonders ({2} so far)",
+   "v": "{0}: создать {1} биологических чудес (пока {2})"
+  },
+  {
+   "k": "{0}: explore every tile in every layer ({1}% so far)",
+   "v": "{0}: исследовать все клетки всех слоёв (пока {1}%)"
+  },
+  {
+   "k": "Biological wonder: {0}! {1} ({2} of {3} for Living Wonders)",
+   "v": "Биологическое чудо: {0}! {1} ({2} из {3} для «Чудес жизни»)"
+  },
+  {
+   "k": "{0} has brought about a biological wonder: {1} ({2} of {3})",
+   "v": "{0} создал биологическое чудо: {1} ({2} из {3})"
+  },
+  {
+   "k": "Victory! You have won by {0}. You can play on.",
+   "v": "Победа! Вы победили: {0}. Можно играть дальше."
+  },
+  {
+   "k": "{0} has won by {1}. You can play on.",
+   "v": "{0} победил: {1}. Можно играть дальше."
+  },
+  {
+   "k": "Sponge Reef Belt",
+   "v": "Пояс губковых рифов"
+  },
+  {
+   "k": "Glass and siliceous sponge reefs that once stretched along a whole ocean margin.",
+   "v": "Рифы стеклянных и кремнёвых губок, некогда тянувшиеся вдоль края целого океана."
+  },
+  {
+   "k": "First Reefs",
+   "v": "Первые рифы"
+  },
+  {
+   "k": "The first reefs built by animals: fields of tiny tubes on the Ediacaran seabed.",
+   "v": "Первые рифы, построенные животными: поля крошечных трубочек на дне эдиакарского моря."
+  },
+  {
+   "k": "Sea-lily Meadows",
+   "v": "Луга морских лилий"
+  },
+  {
+   "k": "Underwater meadows of crinoids whose stems later turned whole seabeds to stone.",
+   "v": "Подводные луга криноидей, чьи стебли потом превратили целые участки дна в камень."
+  },
+  {
+   "k": "Nummulite Limestone",
+   "v": "Нуммулитовый известняк"
+  },
+  {
+   "k": "Banks of coin-shaped forams thick enough to become the stone of the pyramids.",
+   "v": "Банки похожих на монеты фораминифер, столь мощные, что стали камнем пирамид."
+  },
+  {
+   "k": "Shell Beds",
+   "v": "Ракушечные банки"
+  },
+  {
+   "k": "Beds of brachiopods and bivalves that pave the sea floor for kilometres.",
+   "v": "Банки брахиопод и двустворок, на километры вымостившие морское дно."
+  },
+  {
+   "k": "Burrow Town",
+   "v": "Город нор"
+  },
+  {
+   "k": "A town of burrows reaching beyond the horizon, like the great prairie dog towns.",
+   "v": "Город нор, уходящий за горизонт, как большие города луговых собачек."
+  },
+  {
+   "k": "Great Bat Cave",
+   "v": "Великая пещера летучих мышей"
+  },
+  {
+   "k": "Millions of bats streaming out of their caves at dusk.",
+   "v": "Миллионы летучих мышей, вылетающих из пещер в сумерках."
+  },
+  {
+   "k": "Beaver Wetland",
+   "v": "Бобровое болото"
+  },
+  {
+   "k": "A chain of dams that turns a whole valley into wetland.",
+   "v": "Цепь плотин, превращающая целую долину в болото."
+  },
+  {
+   "k": "Termite Cathedrals",
+   "v": "Соборы термитов"
+  },
+  {
+   "k": "A landscape of mounds, ventilated and older than many forests.",
+   "v": "Ландшафт проветриваемых холмов, старше многих лесов."
+  },
+  {
+   "k": "Ant Supercolony",
+   "v": "Суперколония муравьёв"
+  },
+  {
+   "k": "Nests that share one colony across a whole region.",
+   "v": "Гнёзда, образующие одну колонию на целый край."
+  },
+  {
+   "k": "Glowworm Caves",
+   "v": "Пещеры светлячков"
+  },
+  {
+   "k": "Cave ceilings lit like a night sky by glowworm threads.",
+   "v": "Своды пещер, освещённые нитями светлячков, как ночное небо."
+  },
+  {
+   "k": "Silk Shroud",
+   "v": "Шёлковый покров"
+  },
+  {
+   "k": "Fields and trees wrapped in shining spider silk.",
+   "v": "Поля и деревья, окутанные блестящим паучьим шёлком."
+  },
+  {
+   "k": "Great Nesting Grounds",
+   "v": "Великие гнездовья"
+  },
+  {
+   "k": "Colonies of nests so large they can be seen from afar, as of flamingos or Maiasaura.",
+   "v": "Колонии гнёзд, видные издалека, как у фламинго или майязавров."
+  },
+  {
+   "k": "Adaptive Radiation",
+   "v": "Адаптивная радиация"
+  },
+  {
+   "k": "One line of descent branching into many species at once.",
+   "v": "Одна линия, разом ветвящаяся на множество видов."
+  },
+  {
+   "k": "Great Migration",
+   "v": "Великая миграция"
+  },
+  {
+   "k": "Herds or swarms of one species moving across the land in their thousands.",
+   "v": "Стада или рои одного вида, тысячами идущие по земле."
+  },
+  {
+   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
+   "v": "Крупнейшее сооружение живых существ: тысячи рифов, возведённых коралловыми полипами."
+  },
+  {
+   "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
+   "v": "Победить можно четырьмя путями. Высшая мудрость: вывести Homo sapiens. Полное господство: удерживать колыбель каждого соперника. Чудеса жизни: создать десять биологических чудес. Вся Земля: исследовать все клетки всех слоёв. Побеждает первый, кто этого добьётся, а игру можно продолжать."
+  },
+  {
+   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
+   "v": "Биологические чудеса — это то, что жизнь строит или чем становится в большом масштабе: семь ваших коралловых рифов рядом образуют Большой Барьерный риф, пятнадцать ваших видов одновременно — адаптивную радиацию. Созданное чудо остаётся вашим до конца игры. Нажмите на своё имя в списке игроков, чтобы увидеть цель каждого чуда и свой прогресс."
+  },
+  {
+   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
+   "v": "«Вся Земля» учитывает поверхность, небо и слой под ними. Каждый новый период снова скрывает под облаками все клетки вне вашего обзора, так что исследованное приходится исследовать заново."
+  },
+  {
+   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
+   "v": "Когда начинается новый период, все клетки вне вашего обзора снова уходят под облака: за прошедшие миллионы лет мир изменился."
+  },
+  {
+   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "Одновременно можно иметь не более 30 видов. При 30 группа может эволюционировать только в уже имеющийся вид или если она последняя из своего."
+  },
+  {
+   "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "Животное соперника, добравшееся до вашего центра в его собственном слое, захватывает его и может вместо этого снести его в тот же ход, если это не колыбель. Охраняйте их."
+  },
+  {
+   "k": "Your first center is your cradle. A rival who holds it has conquered you, until you take it back; holding every rival's cradle wins the game. A center taken from the player who founded it is marked under its name.",
+   "v": "Ваш первый центр — ваша колыбель. Соперник, удерживающий её, покорил вас, пока вы её не вернёте; удержание колыбели каждого соперника приносит победу. Центр, отнятый у основавшего его игрока, помечен под названием."
+  },
+  {
+   "k": "Click a center's tile to see all about it: whose it is, the EP it brings and from which landforms, its plants and healing, and its range.",
+   "v": "Нажмите на клетку центра, чтобы увидеть всё о нём: чей он, сколько ОЭ даёт и за какие формы рельефа, его растения и лечение, его зону."
+  },
+  {
+   "k": "A rival's animal that reaches one of your habitat centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "Животное соперника, добравшееся до вашего центра обитания в его собственном слое, захватывает его и может вместо этого снести его в тот же ход, если это не колыбель. Охраняйте их."
+  },
+  {
+   "k": "Your first habitat center is your cradle: a rival who holds it has conquered you until you take it back.",
+   "v": "Ваш первый центр обитания — ваша колыбель: соперник, удерживающий её, покорил вас, пока вы её не вернёте."
+  },
+  {
+   "k": "Four ways to win: evolve Homo sapiens, hold every rival's cradle, bring about ten biological wonders, or explore every tile in every layer.",
+   "v": "Четыре пути к победе: вывести Homo sapiens, удерживать колыбель каждого соперника, создать десять биологических чудес или исследовать все клетки всех слоёв."
+  },
+  {
+   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
+   "v": "Семь ваших коралловых рифов рядом образуют Большой Барьерный риф — одно из биологических чудес."
+  },
+  {
+   "k": "Each new period puts every tile out of your sight back under cloud.",
+   "v": "Каждый новый период снова скрывает под облаками все клетки вне вашего обзора."
+  },
+  {
+   "k": "A player can hold at most 30 species at once.",
+   "v": "Игрок может иметь не более 30 видов одновременно."
+  },
+  {
+   "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
+   "v": "Нажмите на свой центр обитания, чтобы увидеть, сколько ОЭ он даёт и откуда."
   }
  ]
 }

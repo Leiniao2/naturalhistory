@@ -21,6 +21,8 @@ namespace NaturalHistory.UI
         private readonly Label factionTitle, factionSubtitle, factionDescription, realmAbilities;
         private readonly IntegerField setupCount; // competitors; typed or stepped with − / +
         private List<PlayerSetup> draft = new();
+        private int draftMapSize = -1;  // the map size the number of seats was last fitted to
+        private bool countChosen;       // the number of competitors was set by hand: a new map size leaves it
         private readonly StarterPicker starters;
 
         public event Action NewGameStarting; // just before the new map is made
@@ -114,6 +116,32 @@ namespace NaturalHistory.UI
 
         // ---------- Faction ----------
 
+        // In a game: where the player stands toward each way of winning (Progression/Victory), the
+        // wonders they have brought about, and whether a rival holds their cradle
+        private void AddStanding(Player player)
+        {
+            var victory = NaturalHistory.Progression.Victory.Instance;
+            if (victory == null || player.StartCell == null) return;
+            var row = new VisualElement().WithClass("animal-row").WithClass("active");
+            var header = new VisualElement().WithClass("animal-header");
+            header.Add(new Label(Loc.T("Ways to win")).WithClass("animal-name"));
+            var holder = NaturalHistory.Progression.Victory.CradleHolder(player);
+            if (holder != null && holder != player) header.Add(new Label(Loc.F("Conquered by {0}", ShownName(holder))).WithClass("animal-status"));
+            else if (victory.Winner == player) header.Add(new Label(Loc.F("Won by {0}", NaturalHistory.Progression.Victory.Name(victory.WonBy))).WithClass("animal-status"));
+            row.Add(header);
+            row.Add(new Label(string.Join("\n", victory.Standing(player))).WithClass("animal-description"));
+            var reached = NaturalHistory.Progression.Victory.AllWonders.Where(w => victory.HasWonder(player, w.id)).Select(w => Loc.T(w.name)).ToList();
+            if (reached.Count > 0) row.Add(new Label(Loc.F("Wonders: {0}", string.Join(", ", reached))).WithClass("animal-description"));
+            if (player.IsHuman) // the ones still to come, and how far you are
+            {
+                var ahead = NaturalHistory.Progression.Victory.AllWonders.Where(w => !victory.HasWonder(player, w.id))
+                    .Select(w => Loc.F("{0}: {1} ({2}/{3})", Loc.T(w.name), NaturalHistory.Progression.Victory.Goal(w),
+                                       Mathf.Min(NaturalHistory.Progression.Victory.Progress(player, w), NaturalHistory.Progression.Victory.Need(w)), NaturalHistory.Progression.Victory.Need(w)));
+                if (ahead.Any()) row.Add(new Label(string.Join("\n", ahead)).WithClass("animal-description"));
+            }
+            factionAnimals.Add(row);
+        }
+
         public void OpenFaction(Player player)
         {
             var faction = player.Faction;
@@ -128,6 +156,7 @@ namespace NaturalHistory.UI
             factionDescription.text = Loc.T(faction?.description ?? "");
 
             factionAnimals.Clear();
+            AddStanding(player);
             if (faction?.abilities != null)
                 foreach (var ability in faction.abilities)
                 {
@@ -174,6 +203,8 @@ namespace NaturalHistory.UI
             if (Manager == null || Factions == null || Factions.Count == 0) return;
             draft = Manager.CurrentSetups();
             if (draft.Count == 0) draft = PlayerManager.RandomSetup(PlayerManager.DefaultPlayerCount, new System.Random());
+            draftMapSize = GameOptions.MapSizeTier(GameOptions.Next);
+            countChosen = false;
             RebuildSetup();
             ShowPage(0);
             setupOverlay.RemoveFromClassList("hidden");
@@ -203,17 +234,23 @@ namespace NaturalHistory.UI
         private static int MaxSeats => Mathf.Min(PlayerManager.MaxPlayers, Factions.Count);
 
         // The world settings changed
+        // The world settings changed: a new map size brings the number of players it suits
+        // (GameOptions.MapPlayers), unless the number was chosen by hand
         public void OnOptionsChanged()
         {
-            if (SetupOpen) RebuildSetup();
+            if (!SetupOpen) return;
+            int size = GameOptions.MapSizeTier(GameOptions.Next);
+            if (size != draftMapSize && !countChosen) { draftMapSize = size; SetCompetitors(PlayerManager.DefaultPlayersFor(size) - 1, byHand: false); }
+            else RebuildSetup();
         }
 
         private void ChangeCount(int delta) => SetCompetitors(draft.Count - 1 + delta);
 
         // New competitors get a random realm nobody has; removing takes the last ones (seat 1, the
         // human, is never removed)
-        private void SetCompetitors(int count)
+        private void SetCompetitors(int count, bool byHand = true)
         {
+            countChosen |= byHand;
             int seats = Mathf.Clamp(count + 1, PlayerManager.MinPlayers, MaxSeats);
             while (draft.Count < seats)
             {

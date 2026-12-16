@@ -40211,6 +40211,330 @@
   {
    "k": "Tips",
    "v": "ヒント"
+  },
+  {
+   "k": "At most {0} species at once",
+   "v": "同時に持てる種は最大{0}"
+  },
+  {
+   "k": "{0} · Cradle",
+   "v": "{0}・揺りかご"
+  },
+  {
+   "k": "Cradle taken from {0}",
+   "v": "{0}から奪った揺りかご"
+  },
+  {
+   "k": "Taken from {0}",
+   "v": "{0}から奪取"
+  },
+  {
+   "k": "{0} has taken your cradle, {1}: you are conquered until you take it back",
+   "v": "{0}があなたの揺りかご「{1}」を奪いました。取り戻すまであなたは征服された状態です"
+  },
+  {
+   "k": "You took {0}, the cradle of {1}: they are conquered",
+   "v": "{1}の揺りかご「{0}」を奪いました。{1}は征服されました"
+  },
+  {
+   "k": "Habitat center {0} ({1}), the cradle of {2}",
+   "v": "生息地の中心 {0}（{1}）、{2}の揺りかご"
+  },
+  {
+   "k": "Habitat center {0} ({1})",
+   "v": "生息地の中心 {0}（{1}）"
+  },
+  {
+   "k": "EP a turn: +{0} ({1} for the center and {2} for each of its {3} landforms)",
+   "v": "毎ターンのEP：+{0}（中心で{1}、{3}種の地形それぞれに{2}）"
+  },
+  {
+   "k": "Landforms: {0}",
+   "v": "地形：{0}"
+  },
+  {
+   "k": "{0} plant species: your resting animals in its range heal {1}% more",
+   "v": "植物{0}種：範囲内で休む自分の動物の回復が{1}%増える"
+  },
+  {
+   "k": "Range: {0} tiles, {1} bioworks",
+   "v": "範囲：{0}マス、生物建造物{1}個"
+  },
+  {
+   "k": "Winning",
+   "v": "勝利"
+  },
+  {
+   "k": "Ways to win",
+   "v": "勝利の方法"
+  },
+  {
+   "k": "Conquered by {0}",
+   "v": "{0}に征服された"
+  },
+  {
+   "k": "Won by {0}",
+   "v": "{0}で勝利"
+  },
+  {
+   "k": "Wonders: {0}",
+   "v": "奇観：{0}"
+  },
+  {
+   "k": "{0}: {1} ({2}/{3})",
+   "v": "{0}：{1}（{2}/{3}）"
+  },
+  {
+   "k": "{0} species of yours at once",
+   "v": "同時に自分の種を{0}種"
+  },
+  {
+   "k": "{0} groups of one species of yours at once",
+   "v": "自分の1種の群れを同時に{0}"
+  },
+  {
+   "k": "{0} of your {1} side by side",
+   "v": "自分の{1}を{0}個隣り合わせに"
+  },
+  {
+   "k": "{0} of your {1} at once",
+   "v": "自分の{1}を同時に{0}個"
+  },
+  {
+   "k": "Supreme Wisdom",
+   "v": "至高の知恵"
+  },
+  {
+   "k": "Total Dominion",
+   "v": "完全なる支配"
+  },
+  {
+   "k": "Living Wonders",
+   "v": "生命の奇観"
+  },
+  {
+   "k": "Whole Earth",
+   "v": "全景の地球"
+  },
+  {
+   "k": "{0}: evolve Homo sapiens",
+   "v": "{0}：ホモ・サピエンスに進化する"
+  },
+  {
+   "k": "done",
+   "v": "達成"
+  },
+  {
+   "k": "{0}: hold every rival's cradle ({1} of {2})",
+   "v": "{0}：全ライバルの揺りかごを保持（{2}中{1}）"
+  },
+  {
+   "k": "{0}: bring about {1} biological wonders ({2} so far)",
+   "v": "{0}：生物の奇観を{1}個実現（現在{2}）"
+  },
+  {
+   "k": "{0}: explore every tile in every layer ({1}% so far)",
+   "v": "{0}：全層の全マスを探索（現在{1}%）"
+  },
+  {
+   "k": "Biological wonder: {0}! {1} ({2} of {3} for Living Wonders)",
+   "v": "生物の奇観：{0}！ {1}（生命の奇観まで{3}中{2}）"
+  },
+  {
+   "k": "{0} has brought about a biological wonder: {1} ({2} of {3})",
+   "v": "{0}が生物の奇観を実現：{1}（{3}中{2}）"
+  },
+  {
+   "k": "Victory! You have won by {0}. You can play on.",
+   "v": "勝利！ {0}で勝ちました。このまま続けて遊べます。"
+  },
+  {
+   "k": "{0} has won by {1}. You can play on.",
+   "v": "{0}が{1}で勝ちました。このまま続けて遊べます。"
+  },
+  {
+   "k": "Sponge Reef Belt",
+   "v": "海綿礁の帯"
+  },
+  {
+   "k": "Glass and siliceous sponge reefs that once stretched along a whole ocean margin.",
+   "v": "かつて大洋の縁全体に沿って連なった、ガラス海綿や珪質海綿の礁。"
+  },
+  {
+   "k": "First Reefs",
+   "v": "最初の礁"
+  },
+  {
+   "k": "The first reefs built by animals: fields of tiny tubes on the Ediacaran seabed.",
+   "v": "動物が築いた最初の礁。エディアカラ紀の海底に広がる小さな管の群れ。"
+  },
+  {
+   "k": "Sea-lily Meadows",
+   "v": "ウミユリの草原"
+  },
+  {
+   "k": "Underwater meadows of crinoids whose stems later turned whole seabeds to stone.",
+   "v": "茎がのちに海底全体を岩に変えた、ウミユリの海中草原。"
+  },
+  {
+   "k": "Nummulite Limestone",
+   "v": "貨幣石石灰岩"
+  },
+  {
+   "k": "Banks of coin-shaped forams thick enough to become the stone of the pyramids.",
+   "v": "ピラミッドの石になるほど厚く積もった、硬貨形の有孔虫の堆積。"
+  },
+  {
+   "k": "Shell Beds",
+   "v": "貝殻層"
+  },
+  {
+   "k": "Beds of brachiopods and bivalves that pave the sea floor for kilometres.",
+   "v": "何キロにもわたって海底を敷きつめる腕足動物と二枚貝の層。"
+  },
+  {
+   "k": "Burrow Town",
+   "v": "巣穴の町"
+  },
+  {
+   "k": "A town of burrows reaching beyond the horizon, like the great prairie dog towns.",
+   "v": "地平線の彼方まで続く巣穴の町。プレーリードッグの大きな町のように。"
+  },
+  {
+   "k": "Great Bat Cave",
+   "v": "大コウモリ洞窟"
+  },
+  {
+   "k": "Millions of bats streaming out of their caves at dusk.",
+   "v": "夕暮れに洞窟から流れ出る何百万ものコウモリ。"
+  },
+  {
+   "k": "Beaver Wetland",
+   "v": "ビーバーの湿地"
+  },
+  {
+   "k": "A chain of dams that turns a whole valley into wetland.",
+   "v": "谷全体を湿地に変えるダムの連なり。"
+  },
+  {
+   "k": "Termite Cathedrals",
+   "v": "シロアリの大聖堂"
+  },
+  {
+   "k": "A landscape of mounds, ventilated and older than many forests.",
+   "v": "換気され、多くの森より古い塚が並ぶ風景。"
+  },
+  {
+   "k": "Ant Supercolony",
+   "v": "アリのスーパーコロニー"
+  },
+  {
+   "k": "Nests that share one colony across a whole region.",
+   "v": "地域全体でひとつのコロニーを成す巣の群れ。"
+  },
+  {
+   "k": "Glowworm Caves",
+   "v": "ツチボタルの洞窟"
+  },
+  {
+   "k": "Cave ceilings lit like a night sky by glowworm threads.",
+   "v": "ツチボタルの糸で夜空のように輝く洞窟の天井。"
+  },
+  {
+   "k": "Silk Shroud",
+   "v": "絹のとばり"
+  },
+  {
+   "k": "Fields and trees wrapped in shining spider silk.",
+   "v": "輝くクモの糸に包まれた野と木々。"
+  },
+  {
+   "k": "Great Nesting Grounds",
+   "v": "大営巣地"
+  },
+  {
+   "k": "Colonies of nests so large they can be seen from afar, as of flamingos or Maiasaura.",
+   "v": "フラミンゴやマイアサウラのように、遠くからでも見えるほど大きな巣のコロニー。"
+  },
+  {
+   "k": "Adaptive Radiation",
+   "v": "適応放散"
+  },
+  {
+   "k": "One line of descent branching into many species at once.",
+   "v": "ひとつの系統が一度に多くの種へ枝分かれすること。"
+  },
+  {
+   "k": "Great Migration",
+   "v": "大移動"
+  },
+  {
+   "k": "Herds or swarms of one species moving across the land in their thousands.",
+   "v": "ひとつの種の群れが何千と大地を移動していく。"
+  },
+  {
+   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
+   "v": "生き物が築いた最大の構造物。サンゴのポリプが積み上げた何千もの礁。"
+  },
+  {
+   "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
+   "v": "勝ち方は4つ。至高の知恵：ホモ・サピエンスに進化する。完全なる支配：全ライバルの揺りかごを保持する。生命の奇観：生物の奇観を10個実現する。全景の地球：全層の全マスを探索する。最初に達成した者が勝ち、そのあとも遊び続けられます。"
+  },
+  {
+   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
+   "v": "生物の奇観とは、生命が大規模に築くもの、あるいは成るもの。自分のサンゴ礁7つが隣り合えばグレートバリアリーフ、自分の種が同時に15種あれば適応放散です。実現した奇観はゲームの間ずっと自分のもの。プレイヤー一覧で自分の名前をクリックすると、各奇観の条件と進み具合が見られます。"
+  },
+  {
+   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
+   "v": "全景の地球は地表と空、その下の層を数えます。新しい時代になるたびに視界外のマスはすべて雲の下に戻るので、探索済みの場所も探索し直しです。"
+  },
+  {
+   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
+   "v": "新しい時代が始まると、視界外のマスはすべて雲の下に戻ります。その間の何百万年で世界は変わったのです。"
+  },
+  {
+   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "同時に持てる種は最大30。30種あるときは、すでに持っている種に進化するか、その種の最後の群れである場合にしか進化できません。"
+  },
+  {
+   "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "ライバルの動物が中心と同じ層であなたの中心に入ると、それを奪います。そのターンなら代わりに更地にもできますが、揺りかごは更地にできません。守りましょう。"
+  },
+  {
+   "k": "Your first center is your cradle. A rival who holds it has conquered you, until you take it back; holding every rival's cradle wins the game. A center taken from the player who founded it is marked under its name.",
+   "v": "最初の中心はあなたの揺りかごです。ライバルがそれを保持していれば、取り戻すまであなたは征服された状態。全ライバルの揺りかごを保持すれば勝利です。創設したプレイヤーから奪われた中心には、名前の下に印が付きます。"
+  },
+  {
+   "k": "Click a center's tile to see all about it: whose it is, the EP it brings and from which landforms, its plants and healing, and its range.",
+   "v": "中心のマスをクリックすると、その詳細が見られます。誰のものか、もたらすEPとその地形、植物と回復、範囲。"
+  },
+  {
+   "k": "A rival's animal that reaches one of your habitat centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "ライバルの動物が中心と同じ層であなたの生息地の中心に入ると、それを奪います。そのターンなら代わりに更地にもできますが、揺りかごは更地にできません。守りましょう。"
+  },
+  {
+   "k": "Your first habitat center is your cradle: a rival who holds it has conquered you until you take it back.",
+   "v": "最初の生息地の中心はあなたの揺りかご。ライバルがそれを保持していれば、取り戻すまであなたは征服された状態です。"
+  },
+  {
+   "k": "Four ways to win: evolve Homo sapiens, hold every rival's cradle, bring about ten biological wonders, or explore every tile in every layer.",
+   "v": "勝ち方は4つ：ホモ・サピエンスに進化する、全ライバルの揺りかごを保持する、生物の奇観を10個実現する、全層の全マスを探索する。"
+  },
+  {
+   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
+   "v": "自分のサンゴ礁7つが隣り合えば、生物の奇観のひとつグレートバリアリーフになります。"
+  },
+  {
+   "k": "Each new period puts every tile out of your sight back under cloud.",
+   "v": "新しい時代になるたびに、視界外のマスはすべて雲の下に戻ります。"
+  },
+  {
+   "k": "A player can hold at most 30 species at once.",
+   "v": "1人のプレイヤーが同時に持てる種は最大30です。"
+  },
+  {
+   "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
+   "v": "自分の生息地の中心をクリックすると、もたらすEPとその内訳が見られます。"
   }
  ]
 }

@@ -169,6 +169,8 @@ namespace NaturalHistory.UI
             Combat.Reported += OnPhenomenon;
             Territory.TerritoryManager.Reported += OnPhenomenon;
             World.Bioworks.Reported += OnPhenomenon;
+            NaturalHistory.Progression.Victory.WonderReached += OnWonder;
+            NaturalHistory.Progression.Victory.Won += OnWon;
             // the title screen goes first, so the new period's panel can show over the new game
             playersPanel.Loading = work => { heldToasts.Clear(); loading.Run("Creating the world…", work); }; // (the last game's held messages aren't this one's)
             playersPanel.NewGameStarting += () => { mainMenu.InGame = true; mainMenu.Hide(); };
@@ -278,6 +280,23 @@ namespace NaturalHistory.UI
 
         private void OnPhenomenon(string message, HexCell cell) => Notify(message);
 
+        // A biological wonder brought about (Progression/Victory): yours, or a rival's
+        private void OnWonder(NaturalHistory.Players.Player player, NaturalHistory.Progression.WonderDefinition wonder)
+        {
+            int n = NaturalHistory.Progression.Victory.Instance != null ? NaturalHistory.Progression.Victory.Instance.WonderCount(player) : 0;
+            Notify(player.IsHuman
+                ? Loc.F("Biological wonder: {0}! {1} ({2} of {3} for Living Wonders)", Loc.T(wonder.name), Loc.T(wonder.description), n, NaturalHistory.Progression.Victory.WondersToWin)
+                : Loc.F("{0} has brought about a biological wonder: {1} ({2} of {3})", Loc.T(player.Name), Loc.T(wonder.name), n, NaturalHistory.Progression.Victory.WondersToWin), 6f);
+        }
+
+        // Someone has won: said once; the game can go on
+        private void OnWon(NaturalHistory.Players.Player player, NaturalHistory.Progression.VictoryKind kind)
+        {
+            var how = NaturalHistory.Progression.Victory.Name(kind);
+            Notify(player.IsHuman ? Loc.F("Victory! You have won by {0}. You can play on.", how)
+                                  : Loc.F("{0} has won by {1}. You can play on.", Loc.T(player.Name), how), 15f);
+        }
+
         // The layer switch over the minimap: sky, surface, underground; the one shown is lit
         private (Button button, MapLayer layer)[] layerButtons;
         private void OnUnderViewChanged()
@@ -322,6 +341,8 @@ namespace NaturalHistory.UI
             Combat.Reported -= OnPhenomenon;
             Territory.TerritoryManager.Reported -= OnPhenomenon;
             World.Bioworks.Reported -= OnPhenomenon;
+            NaturalHistory.Progression.Victory.WonderReached -= OnWonder;
+            NaturalHistory.Progression.Victory.Won -= OnWon;
             if (Progression != null) Progression.Changed -= OnProgressionChanged;
             if (Progression != null) Progression.Earned -= Notify;
             turnLog?.Dispose();

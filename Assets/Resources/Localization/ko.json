@@ -38463,6 +38463,330 @@
   {
    "k": "Tips",
    "v": "팁"
+  },
+  {
+   "k": "At most {0} species at once",
+   "v": "동시에 최대 {0}종"
+  },
+  {
+   "k": "{0} · Cradle",
+   "v": "{0} · 요람"
+  },
+  {
+   "k": "Cradle taken from {0}",
+   "v": "{0}에게서 빼앗은 요람"
+  },
+  {
+   "k": "Taken from {0}",
+   "v": "{0}에게서 빼앗음"
+  },
+  {
+   "k": "{0} has taken your cradle, {1}: you are conquered until you take it back",
+   "v": "{0}이(가) 당신의 요람 {1}을(를) 빼앗았습니다: 되찾을 때까지 정복된 상태입니다"
+  },
+  {
+   "k": "You took {0}, the cradle of {1}: they are conquered",
+   "v": "{1}의 요람 {0}을(를) 빼앗았습니다: {1}은(는) 정복되었습니다"
+  },
+  {
+   "k": "Habitat center {0} ({1}), the cradle of {2}",
+   "v": "서식지 중심 {0} ({1}), {2}의 요람"
+  },
+  {
+   "k": "Habitat center {0} ({1})",
+   "v": "서식지 중심 {0} ({1})"
+  },
+  {
+   "k": "EP a turn: +{0} ({1} for the center and {2} for each of its {3} landforms)",
+   "v": "턴당 EP: +{0} (중심 {1}, 지형 {3}종마다 {2})"
+  },
+  {
+   "k": "Landforms: {0}",
+   "v": "지형: {0}"
+  },
+  {
+   "k": "{0} plant species: your resting animals in its range heal {1}% more",
+   "v": "식물 {0}종: 범위 안에서 쉬는 내 동물이 {1}% 더 회복"
+  },
+  {
+   "k": "Range: {0} tiles, {1} bioworks",
+   "v": "범위: {0}칸, 생물 건축물 {1}개"
+  },
+  {
+   "k": "Winning",
+   "v": "승리"
+  },
+  {
+   "k": "Ways to win",
+   "v": "승리 방법"
+  },
+  {
+   "k": "Conquered by {0}",
+   "v": "{0}에게 정복됨"
+  },
+  {
+   "k": "Won by {0}",
+   "v": "{0}(으)로 승리"
+  },
+  {
+   "k": "Wonders: {0}",
+   "v": "경이: {0}"
+  },
+  {
+   "k": "{0}: {1} ({2}/{3})",
+   "v": "{0}: {1} ({2}/{3})"
+  },
+  {
+   "k": "{0} species of yours at once",
+   "v": "동시에 내 종 {0}종"
+  },
+  {
+   "k": "{0} groups of one species of yours at once",
+   "v": "내 한 종의 무리를 동시에 {0}개"
+  },
+  {
+   "k": "{0} of your {1} side by side",
+   "v": "내 {1} {0}개를 나란히"
+  },
+  {
+   "k": "{0} of your {1} at once",
+   "v": "내 {1} 동시에 {0}개"
+  },
+  {
+   "k": "Supreme Wisdom",
+   "v": "지고의 지혜"
+  },
+  {
+   "k": "Total Dominion",
+   "v": "완전한 지배"
+  },
+  {
+   "k": "Living Wonders",
+   "v": "생명의 경이"
+  },
+  {
+   "k": "Whole Earth",
+   "v": "온 지구"
+  },
+  {
+   "k": "{0}: evolve Homo sapiens",
+   "v": "{0}: 호모 사피엔스로 진화"
+  },
+  {
+   "k": "done",
+   "v": "달성"
+  },
+  {
+   "k": "{0}: hold every rival's cradle ({1} of {2})",
+   "v": "{0}: 모든 경쟁자의 요람 차지 ({2} 중 {1})"
+  },
+  {
+   "k": "{0}: bring about {1} biological wonders ({2} so far)",
+   "v": "{0}: 생물 경이 {1}개 이루기 (지금까지 {2})"
+  },
+  {
+   "k": "{0}: explore every tile in every layer ({1}% so far)",
+   "v": "{0}: 모든 층의 모든 칸 탐험 (지금까지 {1}%)"
+  },
+  {
+   "k": "Biological wonder: {0}! {1} ({2} of {3} for Living Wonders)",
+   "v": "생물 경이: {0}! {1} (생명의 경이 {3} 중 {2})"
+  },
+  {
+   "k": "{0} has brought about a biological wonder: {1} ({2} of {3})",
+   "v": "{0}이(가) 생물 경이를 이루었습니다: {1} ({3} 중 {2})"
+  },
+  {
+   "k": "Victory! You have won by {0}. You can play on.",
+   "v": "승리! {0}(으)로 이겼습니다. 계속 플레이할 수 있습니다."
+  },
+  {
+   "k": "{0} has won by {1}. You can play on.",
+   "v": "{0}이(가) {1}(으)로 이겼습니다. 계속 플레이할 수 있습니다."
+  },
+  {
+   "k": "Sponge Reef Belt",
+   "v": "해면 암초 띠"
+  },
+  {
+   "k": "Glass and siliceous sponge reefs that once stretched along a whole ocean margin.",
+   "v": "한때 대양의 가장자리 전체를 따라 뻗어 있던 유리해면과 규질해면의 암초."
+  },
+  {
+   "k": "First Reefs",
+   "v": "최초의 암초"
+  },
+  {
+   "k": "The first reefs built by animals: fields of tiny tubes on the Ediacaran seabed.",
+   "v": "동물이 지은 최초의 암초: 에디아카라기 해저에 펼쳐진 작은 관들의 밭."
+  },
+  {
+   "k": "Sea-lily Meadows",
+   "v": "바다나리 초원"
+  },
+  {
+   "k": "Underwater meadows of crinoids whose stems later turned whole seabeds to stone.",
+   "v": "줄기가 훗날 해저 전체를 암석으로 바꾼 바다나리의 수중 초원."
+  },
+  {
+   "k": "Nummulite Limestone",
+   "v": "화폐석 석회암"
+  },
+  {
+   "k": "Banks of coin-shaped forams thick enough to become the stone of the pyramids.",
+   "v": "피라미드의 돌이 될 만큼 두껍게 쌓인 동전 모양 유공충의 퇴적층."
+  },
+  {
+   "k": "Shell Beds",
+   "v": "패각층"
+  },
+  {
+   "k": "Beds of brachiopods and bivalves that pave the sea floor for kilometres.",
+   "v": "수 킬로미터에 걸쳐 해저를 덮은 완족류와 이매패류의 층."
+  },
+  {
+   "k": "Burrow Town",
+   "v": "굴 마을"
+  },
+  {
+   "k": "A town of burrows reaching beyond the horizon, like the great prairie dog towns.",
+   "v": "지평선 너머까지 이어지는 굴 마을, 프레리도그의 거대한 마을처럼."
+  },
+  {
+   "k": "Great Bat Cave",
+   "v": "거대한 박쥐 동굴"
+  },
+  {
+   "k": "Millions of bats streaming out of their caves at dusk.",
+   "v": "해질녘 동굴에서 쏟아져 나오는 수백만 마리의 박쥐."
+  },
+  {
+   "k": "Beaver Wetland",
+   "v": "비버 습지"
+  },
+  {
+   "k": "A chain of dams that turns a whole valley into wetland.",
+   "v": "골짜기 전체를 습지로 바꾸는 댐의 사슬."
+  },
+  {
+   "k": "Termite Cathedrals",
+   "v": "흰개미 대성당"
+  },
+  {
+   "k": "A landscape of mounds, ventilated and older than many forests.",
+   "v": "환기 구조를 갖춘, 많은 숲보다 오래된 흙더미의 풍경."
+  },
+  {
+   "k": "Ant Supercolony",
+   "v": "개미 초군체"
+  },
+  {
+   "k": "Nests that share one colony across a whole region.",
+   "v": "한 지역 전체에서 하나의 군체를 이루는 둥지들."
+  },
+  {
+   "k": "Glowworm Caves",
+   "v": "반딧불이 동굴"
+  },
+  {
+   "k": "Cave ceilings lit like a night sky by glowworm threads.",
+   "v": "반딧불이 실로 밤하늘처럼 빛나는 동굴 천장."
+  },
+  {
+   "k": "Silk Shroud",
+   "v": "비단 장막"
+  },
+  {
+   "k": "Fields and trees wrapped in shining spider silk.",
+   "v": "반짝이는 거미줄에 감싸인 들판과 나무들."
+  },
+  {
+   "k": "Great Nesting Grounds",
+   "v": "거대한 둥지터"
+  },
+  {
+   "k": "Colonies of nests so large they can be seen from afar, as of flamingos or Maiasaura.",
+   "v": "플라밍고나 마이아사우라처럼 멀리서도 보일 만큼 큰 둥지 군락."
+  },
+  {
+   "k": "Adaptive Radiation",
+   "v": "적응 방산"
+  },
+  {
+   "k": "One line of descent branching into many species at once.",
+   "v": "하나의 계통이 한꺼번에 여러 종으로 갈라지는 것."
+  },
+  {
+   "k": "Great Migration",
+   "v": "대이동"
+  },
+  {
+   "k": "Herds or swarms of one species moving across the land in their thousands.",
+   "v": "한 종의 무리 수천이 땅을 가로질러 이동하는 것."
+  },
+  {
+   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
+   "v": "생물이 지은 가장 큰 구조물: 산호 폴립이 쌓아 올린 수천 개의 암초."
+  },
+  {
+   "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
+   "v": "승리 방법은 네 가지입니다. 지고의 지혜: 호모 사피엔스로 진화. 완전한 지배: 모든 경쟁자의 요람 차지. 생명의 경이: 생물 경이 10개 이루기. 온 지구: 모든 층의 모든 칸 탐험. 가장 먼저 달성한 쪽이 이기며, 그 뒤에도 계속 플레이할 수 있습니다."
+  },
+  {
+   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
+   "v": "생물 경이는 생명이 거대한 규모로 짓거나 이루어 내는 것입니다: 내 산호초 7개가 나란히 있으면 그레이트배리어리프, 내 종이 동시에 15종이면 적응 방산입니다. 이룬 경이는 게임 내내 내 것입니다. 플레이어 목록에서 내 이름을 클릭하면 각 경이의 조건과 진행 상황을 볼 수 있습니다."
+  },
+  {
+   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
+   "v": "온 지구는 지표와 하늘, 그 아래 층을 셉니다. 새 시대가 올 때마다 시야 밖의 모든 칸이 다시 구름에 덮이므로, 탐험했던 곳도 다시 탐험해야 합니다."
+  },
+  {
+   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
+   "v": "새 시대가 시작되면 시야 밖의 모든 칸이 다시 구름에 덮입니다: 그 사이 수백만 년 동안 세상이 달라졌기 때문입니다."
+  },
+  {
+   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "동시에 가질 수 있는 종은 최대 30종입니다. 30종일 때는 이미 가진 종으로 진화하거나, 그 종의 마지막 무리일 때만 진화할 수 있습니다."
+  },
+  {
+   "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "경쟁자의 동물이 중심과 같은 층에서 내 중심에 도달하면 그것을 차지하며, 그 턴에 대신 초토화할 수도 있습니다. 단, 요람은 초토화할 수 없습니다. 잘 지키세요."
+  },
+  {
+   "k": "Your first center is your cradle. A rival who holds it has conquered you, until you take it back; holding every rival's cradle wins the game. A center taken from the player who founded it is marked under its name.",
+   "v": "첫 번째 중심은 당신의 요람입니다. 경쟁자가 그것을 차지하면 되찾을 때까지 당신은 정복된 상태이며, 모든 경쟁자의 요람을 차지하면 승리합니다. 세운 플레이어에게서 빼앗긴 중심에는 이름 아래에 표시가 붙습니다."
+  },
+  {
+   "k": "Click a center's tile to see all about it: whose it is, the EP it brings and from which landforms, its plants and healing, and its range.",
+   "v": "중심의 칸을 클릭하면 모든 것을 볼 수 있습니다: 누구의 것인지, 주는 EP와 그 지형, 식물과 회복, 범위."
+  },
+  {
+   "k": "A rival's animal that reaches one of your habitat centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "경쟁자의 동물이 중심과 같은 층에서 내 서식지 중심에 도달하면 그것을 차지하며, 그 턴에 대신 초토화할 수도 있습니다. 단, 요람은 초토화할 수 없습니다. 잘 지키세요."
+  },
+  {
+   "k": "Your first habitat center is your cradle: a rival who holds it has conquered you until you take it back.",
+   "v": "첫 번째 서식지 중심은 당신의 요람입니다: 경쟁자가 차지하면 되찾을 때까지 정복된 상태입니다."
+  },
+  {
+   "k": "Four ways to win: evolve Homo sapiens, hold every rival's cradle, bring about ten biological wonders, or explore every tile in every layer.",
+   "v": "승리 방법 네 가지: 호모 사피엔스로 진화, 모든 경쟁자의 요람 차지, 생물 경이 10개 이루기, 모든 층의 모든 칸 탐험."
+  },
+  {
+   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
+   "v": "내 산호초 7개가 나란히 있으면 생물 경이 중 하나인 그레이트배리어리프가 됩니다."
+  },
+  {
+   "k": "Each new period puts every tile out of your sight back under cloud.",
+   "v": "새 시대가 올 때마다 시야 밖의 모든 칸이 다시 구름에 덮입니다."
+  },
+  {
+   "k": "A player can hold at most 30 species at once.",
+   "v": "플레이어 한 명은 동시에 최대 30종을 가질 수 있습니다."
+  },
+  {
+   "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
+   "v": "내 서식지 중심을 클릭하면 주는 EP와 그 출처를 볼 수 있습니다."
   }
  ]
 }

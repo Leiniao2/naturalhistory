@@ -199,10 +199,10 @@
                     <ui:Label name="tree-ep-label" class="ep-label" text="EP 0" />
                     <ui:Button name="tree-close-button" class="close-button" text="✕" />
                 </ui:VisualElement>
-                <!-- Whose trees these are: a tab per species of yours, to switch (SpeciesTabs) -->
-                <ui:ScrollView name="tree-species-scroll" class="species-tabs-scroll" mode="Horizontal">
+                <!-- Whose trees these are: a tab per species of yours, to switch (SpeciesTabs); ten a row, up to three rows -->
+                <ui:VisualElement name="tree-species-scroll" class="species-tabs-scroll">
                     <ui:VisualElement name="tree-species-tabs" class="species-tabs" />
-                </ui:ScrollView>
+                </ui:VisualElement>
                 <!-- One tab per branch (sub-tree); created in code -->
                 <ui:ScrollView name="tree-branches-scroll" class="tree-branches-scroll" mode="Horizontal">
                     <ui:VisualElement name="tree-branches" class="tree-branches" />
@@ -302,9 +302,9 @@
                     <ui:Label name="zoology-subtitle" class="tree-progress" text="" />
                     <ui:Button name="zoology-close-button" class="close-button" text="✕" />
                 </ui:VisualElement>
-                <ui:ScrollView name="zoology-species-scroll" class="species-tabs-scroll" mode="Horizontal">
+                <ui:VisualElement name="zoology-species-scroll" class="species-tabs-scroll">
                     <ui:VisualElement name="zoology-species-tabs" class="species-tabs" />
-                </ui:ScrollView>
+                </ui:VisualElement>
                 <ui:VisualElement class="zoology-body">
                     <ui:ScrollView name="zoology-scroll" class="tree-scroll" mode="VerticalAndHorizontal">
                         <ui:VisualElement name="zoology-canvas" class="tree-canvas" />

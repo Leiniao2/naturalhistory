@@ -37623,6 +37623,330 @@
   {
    "k": "Tips",
    "v": "Tipps"
+  },
+  {
+   "k": "At most {0} species at once",
+   "v": "Höchstens {0} Arten gleichzeitig"
+  },
+  {
+   "k": "{0} · Cradle",
+   "v": "{0} · Wiege"
+  },
+  {
+   "k": "Cradle taken from {0}",
+   "v": "Wiege von {0} erobert"
+  },
+  {
+   "k": "Taken from {0}",
+   "v": "Von {0} erobert"
+  },
+  {
+   "k": "{0} has taken your cradle, {1}: you are conquered until you take it back",
+   "v": "{0} hat deine Wiege {1} erobert: Du bist besiegt, bis du sie zurückholst"
+  },
+  {
+   "k": "You took {0}, the cradle of {1}: they are conquered",
+   "v": "Du hast {0} erobert, die Wiege von {1}: {1} ist besiegt"
+  },
+  {
+   "k": "Habitat center {0} ({1}), the cradle of {2}",
+   "v": "Lebensraumzentrum {0} ({1}), die Wiege von {2}"
+  },
+  {
+   "k": "Habitat center {0} ({1})",
+   "v": "Lebensraumzentrum {0} ({1})"
+  },
+  {
+   "k": "EP a turn: +{0} ({1} for the center and {2} for each of its {3} landforms)",
+   "v": "EP pro Runde: +{0} ({1} für das Zentrum und {2} für jede seiner {3} Landschaftsformen)"
+  },
+  {
+   "k": "Landforms: {0}",
+   "v": "Landschaftsformen: {0}"
+  },
+  {
+   "k": "{0} plant species: your resting animals in its range heal {1}% more",
+   "v": "{0} Pflanzenarten: Deine ruhenden Tiere in seiner Reichweite heilen {1} % mehr"
+  },
+  {
+   "k": "Range: {0} tiles, {1} bioworks",
+   "v": "Reichweite: {0} Felder, {1} Biobauten"
+  },
+  {
+   "k": "Winning",
+   "v": "Gewinnen"
+  },
+  {
+   "k": "Ways to win",
+   "v": "Wege zum Sieg"
+  },
+  {
+   "k": "Conquered by {0}",
+   "v": "Von {0} besiegt"
+  },
+  {
+   "k": "Won by {0}",
+   "v": "Gewonnen durch {0}"
+  },
+  {
+   "k": "Wonders: {0}",
+   "v": "Wunder: {0}"
+  },
+  {
+   "k": "{0}: {1} ({2}/{3})",
+   "v": "{0}: {1} ({2}/{3})"
+  },
+  {
+   "k": "{0} species of yours at once",
+   "v": "{0} deiner Arten gleichzeitig"
+  },
+  {
+   "k": "{0} groups of one species of yours at once",
+   "v": "{0} Gruppen einer deiner Arten gleichzeitig"
+  },
+  {
+   "k": "{0} of your {1} side by side",
+   "v": "{0} deiner {1} nebeneinander"
+  },
+  {
+   "k": "{0} of your {1} at once",
+   "v": "{0} deiner {1} gleichzeitig"
+  },
+  {
+   "k": "Supreme Wisdom",
+   "v": "Höchste Weisheit"
+  },
+  {
+   "k": "Total Dominion",
+   "v": "Totale Herrschaft"
+  },
+  {
+   "k": "Living Wonders",
+   "v": "Wunder des Lebens"
+  },
+  {
+   "k": "Whole Earth",
+   "v": "Ganze Erde"
+  },
+  {
+   "k": "{0}: evolve Homo sapiens",
+   "v": "{0}: Homo sapiens entwickeln"
+  },
+  {
+   "k": "done",
+   "v": "erreicht"
+  },
+  {
+   "k": "{0}: hold every rival's cradle ({1} of {2})",
+   "v": "{0}: die Wiege jedes Gegners halten ({1} von {2})"
+  },
+  {
+   "k": "{0}: bring about {1} biological wonders ({2} so far)",
+   "v": "{0}: {1} biologische Wunder schaffen (bisher {2})"
+  },
+  {
+   "k": "{0}: explore every tile in every layer ({1}% so far)",
+   "v": "{0}: jedes Feld in jeder Ebene erkunden (bisher {1} %)"
+  },
+  {
+   "k": "Biological wonder: {0}! {1} ({2} of {3} for Living Wonders)",
+   "v": "Biologisches Wunder: {0}! {1} ({2} von {3} für Wunder des Lebens)"
+  },
+  {
+   "k": "{0} has brought about a biological wonder: {1} ({2} of {3})",
+   "v": "{0} hat ein biologisches Wunder geschaffen: {1} ({2} von {3})"
+  },
+  {
+   "k": "Victory! You have won by {0}. You can play on.",
+   "v": "Sieg! Du hast durch {0} gewonnen. Du kannst weiterspielen."
+  },
+  {
+   "k": "{0} has won by {1}. You can play on.",
+   "v": "{0} hat durch {1} gewonnen. Du kannst weiterspielen."
+  },
+  {
+   "k": "Sponge Reef Belt",
+   "v": "Schwammriff-Gürtel"
+  },
+  {
+   "k": "Glass and siliceous sponge reefs that once stretched along a whole ocean margin.",
+   "v": "Riffe aus Glas- und Kieselschwämmen, die sich einst am Rand eines ganzen Ozeans entlangzogen."
+  },
+  {
+   "k": "First Reefs",
+   "v": "Erste Riffe"
+  },
+  {
+   "k": "The first reefs built by animals: fields of tiny tubes on the Ediacaran seabed.",
+   "v": "Die ersten von Tieren gebauten Riffe: Felder winziger Röhren auf dem Meeresboden des Ediacariums."
+  },
+  {
+   "k": "Sea-lily Meadows",
+   "v": "Seelilienwiesen"
+  },
+  {
+   "k": "Underwater meadows of crinoids whose stems later turned whole seabeds to stone.",
+   "v": "Unterwasserwiesen aus Seelilien, deren Stiele später ganze Meeresböden zu Stein werden ließen."
+  },
+  {
+   "k": "Nummulite Limestone",
+   "v": "Nummulitenkalk"
+  },
+  {
+   "k": "Banks of coin-shaped forams thick enough to become the stone of the pyramids.",
+   "v": "Bänke münzförmiger Foraminiferen, so mächtig, dass aus ihnen der Stein der Pyramiden wurde."
+  },
+  {
+   "k": "Shell Beds",
+   "v": "Muschelbänke"
+  },
+  {
+   "k": "Beds of brachiopods and bivalves that pave the sea floor for kilometres.",
+   "v": "Bänke aus Brachiopoden und Muscheln, die den Meeresboden kilometerweit pflastern."
+  },
+  {
+   "k": "Burrow Town",
+   "v": "Bautenstadt"
+  },
+  {
+   "k": "A town of burrows reaching beyond the horizon, like the great prairie dog towns.",
+   "v": "Eine Stadt aus Bauen bis über den Horizont, wie die großen Präriehundstädte."
+  },
+  {
+   "k": "Great Bat Cave",
+   "v": "Große Fledermaushöhle"
+  },
+  {
+   "k": "Millions of bats streaming out of their caves at dusk.",
+   "v": "Millionen Fledermäuse, die in der Dämmerung aus ihren Höhlen strömen."
+  },
+  {
+   "k": "Beaver Wetland",
+   "v": "Biberland"
+  },
+  {
+   "k": "A chain of dams that turns a whole valley into wetland.",
+   "v": "Eine Kette von Dämmen, die ein ganzes Tal in Sumpfland verwandelt."
+  },
+  {
+   "k": "Termite Cathedrals",
+   "v": "Termitenkathedralen"
+  },
+  {
+   "k": "A landscape of mounds, ventilated and older than many forests.",
+   "v": "Eine Landschaft aus belüfteten Hügeln, älter als viele Wälder."
+  },
+  {
+   "k": "Ant Supercolony",
+   "v": "Ameisen-Superkolonie"
+  },
+  {
+   "k": "Nests that share one colony across a whole region.",
+   "v": "Nester, die über eine ganze Region eine einzige Kolonie bilden."
+  },
+  {
+   "k": "Glowworm Caves",
+   "v": "Glühwürmchenhöhlen"
+  },
+  {
+   "k": "Cave ceilings lit like a night sky by glowworm threads.",
+   "v": "Höhlendecken, von den Fäden der Glühwürmchen erleuchtet wie ein Nachthimmel."
+  },
+  {
+   "k": "Silk Shroud",
+   "v": "Seidenschleier"
+  },
+  {
+   "k": "Fields and trees wrapped in shining spider silk.",
+   "v": "Felder und Bäume, in glänzende Spinnenseide gehüllt."
+  },
+  {
+   "k": "Great Nesting Grounds",
+   "v": "Große Brutkolonien"
+  },
+  {
+   "k": "Colonies of nests so large they can be seen from afar, as of flamingos or Maiasaura.",
+   "v": "Nestkolonien, so groß, dass man sie von Weitem sieht, wie die der Flamingos oder der Maiasaura."
+  },
+  {
+   "k": "Adaptive Radiation",
+   "v": "Adaptive Radiation"
+  },
+  {
+   "k": "One line of descent branching into many species at once.",
+   "v": "Eine Abstammungslinie, die sich auf einmal in viele Arten verzweigt."
+  },
+  {
+   "k": "Great Migration",
+   "v": "Große Wanderung"
+  },
+  {
+   "k": "Herds or swarms of one species moving across the land in their thousands.",
+   "v": "Herden oder Schwärme einer Art, die zu Tausenden über das Land ziehen."
+  },
+  {
+   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
+   "v": "Das größte Bauwerk von Lebewesen: Tausende Riffe, von Korallenpolypen errichtet."
+  },
+  {
+   "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
+   "v": "Es gibt vier Wege zum Sieg. Höchste Weisheit: Homo sapiens entwickeln. Totale Herrschaft: die Wiege jedes Gegners halten. Wunder des Lebens: zehn biologische Wunder schaffen. Ganze Erde: jedes Feld in jeder Ebene erkunden. Wer zuerst so weit ist, gewinnt, und das Spiel kann weitergehen."
+  },
+  {
+   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
+   "v": "Biologische Wunder sind, was das Leben im Großen baut oder wird: Sieben deiner Korallenriffe nebeneinander ergeben das Great Barrier Reef, fünfzehn deiner Arten gleichzeitig eine adaptive Radiation. Ein geschaffenes Wunder bleibt dir für das ganze Spiel. Klicke in der Spielerliste auf deinen Namen, um das Ziel jedes Wunders und deinen Stand zu sehen."
+  },
+  {
+   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
+   "v": "Ganze Erde zählt die Oberfläche, den Himmel und die Ebene darunter. Jedes neue Erdzeitalter legt jedes Feld außer Sicht wieder unter Wolken, sodass schon Erkundetes erneut erkundet werden muss."
+  },
+  {
+   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
+   "v": "Beginnt ein neues Erdzeitalter, liegt jedes Feld außer Sicht wieder unter Wolken: In den Jahrmillionen dazwischen hat sich die Welt verändert."
+  },
+  {
+   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "Du kannst höchstens 30 Arten gleichzeitig haben. Mit 30 kann eine Gruppe nur zu einer Art werden, die du schon hast, oder wenn sie die letzte ihrer Art ist."
+  },
+  {
+   "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "Ein gegnerisches Tier, das eines deiner Zentren in dessen eigener Ebene erreicht, übernimmt es und darf es in diesem Zug stattdessen schleifen, außer es ist eine Wiege. Bewache sie."
+  },
+  {
+   "k": "Your first center is your cradle. A rival who holds it has conquered you, until you take it back; holding every rival's cradle wins the game. A center taken from the player who founded it is marked under its name.",
+   "v": "Dein erstes Zentrum ist deine Wiege. Ein Gegner, der sie hält, hat dich besiegt, bis du sie zurückholst; wer die Wiege jedes Gegners hält, gewinnt das Spiel. Ein Zentrum, das seinem Gründer genommen wurde, trägt eine Markierung unter seinem Namen."
+  },
+  {
+   "k": "Click a center's tile to see all about it: whose it is, the EP it brings and from which landforms, its plants and healing, and its range.",
+   "v": "Klicke auf das Feld eines Zentrums, um alles darüber zu sehen: wem es gehört, welche EP es bringt und aus welchen Landschaftsformen, seine Pflanzen und Heilung und seine Reichweite."
+  },
+  {
+   "k": "A rival's animal that reaches one of your habitat centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "Ein gegnerisches Tier, das eines deiner Lebensraumzentren in dessen eigener Ebene erreicht, übernimmt es und darf es in diesem Zug stattdessen schleifen, außer es ist eine Wiege. Bewache sie."
+  },
+  {
+   "k": "Your first habitat center is your cradle: a rival who holds it has conquered you until you take it back.",
+   "v": "Dein erstes Lebensraumzentrum ist deine Wiege: Ein Gegner, der sie hält, hat dich besiegt, bis du sie zurückholst."
+  },
+  {
+   "k": "Four ways to win: evolve Homo sapiens, hold every rival's cradle, bring about ten biological wonders, or explore every tile in every layer.",
+   "v": "Vier Wege zum Sieg: Homo sapiens entwickeln, die Wiege jedes Gegners halten, zehn biologische Wunder schaffen oder jedes Feld in jeder Ebene erkunden."
+  },
+  {
+   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
+   "v": "Sieben deiner Korallenriffe nebeneinander ergeben das Great Barrier Reef, eines der biologischen Wunder."
+  },
+  {
+   "k": "Each new period puts every tile out of your sight back under cloud.",
+   "v": "Jedes neue Erdzeitalter legt jedes Feld außer Sicht wieder unter Wolken."
+  },
+  {
+   "k": "A player can hold at most 30 species at once.",
+   "v": "Ein Spieler kann höchstens 30 Arten gleichzeitig haben."
+  },
+  {
+   "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
+   "v": "Klicke auf eines deiner Lebensraumzentren, um zu sehen, welche EP es bringt und woher sie kommen."
   }
  ]
 }

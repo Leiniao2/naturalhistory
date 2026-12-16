@@ -166,11 +166,13 @@ namespace NaturalHistory.UI
         }
 
         // The habitat center whose range the tile is in (the human player's first), once explored:
-        // what its landforms and plants bring
+        // what its landforms and plants bring. On a center's own tile (clicked), all about it (CenterDetails).
         private static string CenterLine(HexCell cell)
         {
             var territory = NaturalHistory.Territory.TerritoryManager.Instance;
             if (territory == null || !FogOfWar.IsExplored(cell)) return "";
+            var here = territory.CenterAt(cell, Niches.HoldLayer(UnderView.Layer == MapLayer.Sky ? MapLayer.Surface : UnderView.Layer, cell)) ?? territory.CenterAt(cell);
+            if (here != null) return CenterDetails(territory, here);
             var human = NaturalHistory.Players.PlayerManager.Instance != null ? NaturalHistory.Players.PlayerManager.Instance.Human : null;
             var center = territory.RangeOf(cell, human);
             if (center == null) foreach (var c in territory.Centers) if (c.InRange(cell)) { center = c; break; }
@@ -179,6 +181,27 @@ namespace NaturalHistory.UI
             return "\n" + Loc.F("In the range of {0} ({1}): {2} landforms, +{3} EP a turn · {4} plant species, resting animals heal {5}% more",
                                 Loc.T(center.Name), whose, center.Landforms.Count, NaturalHistory.Territory.TerritoryManager.IncomeOf(center),
                                 center.PlantSpecies, Mathf.RoundToInt(center.HealShare * 100f));
+        }
+
+        // A center's details, for its own tile: whose it is (a cradle, taken from someone), its EP a
+        // turn and where they come from, its plants and healing, and its range
+        private static string CenterDetails(NaturalHistory.Territory.TerritoryManager territory, NaturalHistory.Territory.HabitatCenter center)
+        {
+            var whose = center.Owner.IsHuman ? Loc.T("yours") : Loc.T(center.Owner.Name);
+            var cradle = territory.CradleOf(center);
+            var lines = "\n" + (cradle != null ? Loc.F("Habitat center {0} ({1}), the cradle of {2}", Loc.T(center.Name), whose, Loc.T(cradle.Name))
+                                                : Loc.F("Habitat center {0} ({1})", Loc.T(center.Name), whose));
+            if (NaturalHistory.Territory.TerritoryManager.IsTaken(center) && territory.FounderOf(center) is { } founder)
+                lines += "\n" + Loc.F("Taken from {0}", Loc.T(founder.Name));
+            var landforms = center.Landforms;
+            lines += "\n" + Loc.F("EP a turn: +{0} ({1} for the center and {2} for each of its {3} landforms)",
+                                   NaturalHistory.Territory.TerritoryManager.IncomeOf(center),
+                                   NaturalHistory.Territory.HabitatCenter.CenterBasePoints, NaturalHistory.Territory.HabitatCenter.PointsPerLandform, landforms.Count);
+            if (landforms.Count > 0) lines += "\n" + Loc.F("Landforms: {0}", string.Join(", ", System.Linq.Enumerable.Select(landforms, Loc.T)));
+            lines += "\n" + Loc.F("{0} plant species: your resting animals in its range heal {1}% more", center.PlantSpecies, Mathf.RoundToInt(center.HealShare * 100f));
+            int works = Bioworks.Instance != null ? System.Linq.Enumerable.Count(Bioworks.Instance.Of(center.Owner), w => center.InRange(w.Cell)) : 0;
+            lines += "\n" + Loc.F("Range: {0} tiles, {1} bioworks", center.Range.Count, works);
+            return lines;
         }
 
         // The biowork on the tile (World/Bioworks), whose and what it does, once the tile is explored

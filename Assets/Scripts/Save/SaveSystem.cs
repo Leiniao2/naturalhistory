@@ -60,6 +60,8 @@ namespace NaturalHistory.Save
         public List<StormTraceSave> stormTraces; // snow or dust a storm left on the plants, and the turns it stays (World/StormTraces); null in older saves
         public List<CraterSave> craters;        // meteor craters on the land, and the turns until the plants grow back round them (World/MeteorCraters); null in older saves
         public List<TreeTaskSave> treeTasks;    // what each player's species have done toward their items' tasks (Progression/TreeTasks); null in older saves
+        public List<string> wonders;            // biological wonders each player brought about, "player:wonder:turn" (Progression/Victory); null in older saves
+        public string winner;                   // "player:kind" once someone has won (Progression/Victory); null until then
         public List<string> packs;              // content packs the game was played with: "base" and DLC ids (Data/ContentPacks); null before version 2 (the base game only)
 
         public DateTime SavedAt => DateTime.TryParse(savedAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t) ? t.ToLocalTime() : DateTime.MinValue;
@@ -308,6 +310,8 @@ namespace NaturalHistory.Save
             data.stormTraces = StormTraces.Instance?.Capture();
             data.craters = MeteorCraters.Instance?.Capture();
             data.treeTasks = TreeTasks.Instance?.Capture();
+            data.wonders = Victory.Instance?.Capture();
+            data.winner = Victory.Instance?.CaptureWinner();
             return data;
         }
 
@@ -356,6 +360,7 @@ namespace NaturalHistory.Save
             MeteorCraters.Instance?.Restore(data.craters); // and the meteor craters
             FogOfWar.Instance?.RestoreExplored(data.explored, data.exploredUnder);
             TreeTasks.Instance?.Restore(data.treeTasks, data.turn); // the turn's own counts were in the save
+            Victory.Instance?.Restore(data.wonders, data.winner);
         }
     }
 }

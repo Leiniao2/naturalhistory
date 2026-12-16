@@ -287,6 +287,19 @@ namespace NaturalHistory.Evolution
         public bool HumanOwns(string speciesId) => CopiesOf(Human).Any(c => c.species == speciesId);
         public IEnumerable<string> HumanSpecies => CopiesOf(Human).Select(c => c.species).Distinct();
 
+        // A player holds at most this many species at once (three rows of ten tabs, SpeciesTabs)
+        public const int MaxSpecies = 30;
+        public int SpeciesCount(int player) => copies.Where(c => c.player == player).Select(c => c.species).Distinct().Count();
+        // Whether `player` can take on `speciesId` without going over MaxSpecies (`leaving`: a species
+        // one of its groups turns away from, gone if that was its last group)
+        public bool HasRoomFor(int player, string speciesId, OwnedCopy leaving = null)
+        {
+            if (copies.Any(c => c.player == player && c.species == speciesId)) return true;
+            int count = SpeciesCount(player);
+            if (leaving != null && !copies.Any(c => c != leaving && c.player == player && c.species == leaving.species)) count--;
+            return count < MaxSpecies;
+        }
+
         // A copy wiped out in combat (World/Combat): it's gone for good; what its species evolved stays
         public void RemoveCopy(ColonyGroup group)
         {
@@ -490,6 +503,7 @@ namespace NaturalHistory.Evolution
             message = null;
             var def = GameDataLoader.GetSpecies(speciesId);
             if (def == null || !CanReappear(speciesId)) { message = Loc.T("Nothing to bring back"); return false; }
+            if (!HasRoomFor(Human.Index, speciesId)) { message = Loc.F("At most {0} species at once", MaxSpecies); return false; }
             int cost = ReappearCost(speciesId), ep = PointsFor(null);
             if (ep < cost) { message = Loc.F("Needs {0} EP (you have {1})", cost, ep); return false; }
             var cell = ReappearCell(speciesId);
@@ -742,6 +756,9 @@ namespace NaturalHistory.Evolution
             }
             if (copy != null && copy.JustBorn)
                 list.Add(new Requirement(Loc.T("New this turn: it can act from the next turn"), false));
+            int seat = copy != null ? copy.player : Human != null ? Human.Index : 0;
+            if (!HasRoomFor(seat, link.to, copy))
+                list.Add(new Requirement(Loc.F("At most {0} species at once", MaxSpecies), false));
             if (copy != null ? HasEvolved(link, copy.player) : HasEvolved(link))
                 list.Add(new Requirement(Loc.F("A {0} has already become a {1}; evolve another copy into a different species", Loc.T(origin.commonName), Loc.T(target.commonName)), false));
             return list;

@@ -14,6 +14,12 @@ namespace NaturalHistory.UI
                 "There is no single way to play. Some players race up the Evolution Tree towards dinosaurs or mammals, some hold a wide territory full of habitat centers and bioworks, and some hunt their rivals down. Evolution Points (EP) pay for nearly everything, so whatever brings them in, varied land, discoveries, kills or bioworks, keeps your line growing.",
                 "The last period, the Quaternary, runs up to the present day. Your animals and territory carry on from one period to the next: nothing is reset when the world changes, though the world itself may force you to move.",
             }),
+            ("Getting started", "Winning", new[]
+            {
+                "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
+                "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
+                "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
+            }),
             ("Getting started", "Starting a game", new[]
             {
                 "On the New Game screen you choose your realm, the map's size and how much of it is land, the game's length, the difficulty, how often natural disasters strike and the period to start in. A larger map holds more players: from 4 on a tiny one to 16 on a huge one.",
@@ -53,6 +59,7 @@ namespace NaturalHistory.UI
                 "Each of your groups sees its own tile and two rings around it; big animals and fliers see further, and keen eyes, echolocation and electroreception add a ring. All of your territory is always in sight.",
                 "The surface and the sky share one sight; the layer under them, the underground and the seabed, has its own. An animal on the ground sees what flies over it, but not what is burrowing beneath it.",
                 "Tiles you have seen but can't see now are dimmed, and their animals are hidden: what you remember of a tile is its ground, not who lives there now. Tiles you have never seen lie under cloud.",
+                "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
             }),
             ("The map", "Terrain and habitats", new[]
             {
@@ -162,6 +169,7 @@ namespace NaturalHistory.UI
             {
                 "Each species lists what it needs: certain Functions and Behaviors of the species it comes from, its period, EP, and a tile on or next to your animal where it can live.",
                 "Evolving changes only that one group, for good; your other groups of the species stay as they are. The new species keeps its ancestor's Functions and Behaviors, except any its new body can't have, and starts its own tasks from nothing.",
+                "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
                 "An evolved species is always at least a tenth stronger than the one it evolved from, so evolving never weakens you. Once one of your groups has evolved into a species, your other groups of its ancestor can't take the same step, but they can evolve into others. What one player evolves never stops another from evolving the same species.",
             }),
             ("Evolution", "Functions and Behaviors", new[]
@@ -182,7 +190,9 @@ namespace NaturalHistory.UI
             {
                 "Habitat centers are the heart of your territory. Each holds its tile and the six around it, in its own layer, and earns EP every turn, more for every different landform in its range: sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes and more. Your resting animals in its range heal faster, the more plant species grow there.",
                 "Found center settles a group down into a new center where it stands: the group is gone, and the center earns EP from then on. A new center must be more than three tiles from every other one in the same layer, anyone's; a burrow's center can lie right under a surface one. Your last animal can't settle down.",
-                "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead. Guard them.",
+                "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+                "Your first center is your cradle. A rival who holds it has conquered you, until you take it back; holding every rival's cradle wins the game. A center taken from the player who founded it is marked under its name.",
+                "Click a center's tile to see all about it: whose it is, the EP it brings and from which landforms, its plants and healing, and its range.",
             }),
             ("Territory", "Territory", new[]
             {

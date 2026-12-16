@@ -23,6 +23,7 @@ namespace NaturalHistory.Players
         public List<int> centers;      // the player's habitat centers, column and row of each in turn (Player.Centers)
         public List<int> centerLayers; // ... and the layer of each (MapLayer; missing in older saves: the surface)
         public bool hasCenters;        // false in saves from before more centers could be founded (the start cell is the one)
+        public List<int> centerFounders; // ... and the player who founded each (Player.Index; missing in older saves: its owner)
 
         public static PlayerSetup For(FactionDefinition faction, bool human) => new()
         {
@@ -39,6 +40,7 @@ namespace NaturalHistory.Players
             copy.starters = starters != null ? new List<string>(starters) : null;
             copy.centers  = centers != null ? new List<int>(centers) : null;
             copy.centerLayers = centerLayers != null ? new List<int>(centerLayers) : null;
+            copy.centerFounders = centerFounders != null ? new List<int>(centerFounders) : null;
             return copy;
         }
 
@@ -49,6 +51,7 @@ namespace NaturalHistory.Players
             copy.startCol = copy.startRow = -1;
             copy.centers = null;
             copy.centerLayers = null;
+            copy.centerFounders = null;
             copy.hasCenters = false;
             return copy;
         }
@@ -89,6 +92,10 @@ namespace NaturalHistory.Players
         public List<CenterSite> Centers { get; } = new();
         public const MapLayer StartLayer = MapLayer.Surface;
         public CenterSite StartSite => new(StartCell, StartLayer);
+        // The start center is the player's cradle (TerritoryManager.CradleOf): a rival who holds it has
+        // conquered them. Who founded each center the player holds, for those taken from another (Founder)
+        public Dictionary<CenterSite, int> FoundedBy { get; } = new();
+        public int Founder(CenterSite site) => FoundedBy.TryGetValue(site, out int i) ? i : Index;
 
         public Player(int index, PlayerSetup setup)
         {
@@ -123,6 +130,7 @@ namespace NaturalHistory.Players
                 starters       = Starters.ToList(),
                 centers        = new List<int>(),
                 centerLayers   = new List<int>(),
+                centerFounders = new List<int>(),
                 hasCenters     = true,
             };
             if (StartCell != null) (setup.startCol, setup.startRow) = StartCell.Coordinates.ToOffsetCoordinates();
@@ -132,6 +140,7 @@ namespace NaturalHistory.Players
                 setup.centers.Add(col);
                 setup.centers.Add(row);
                 setup.centerLayers.Add((int)c.Layer);
+                setup.centerFounders.Add(Founder(c));
             }
             return setup;
         }

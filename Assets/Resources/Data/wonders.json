@@ -1,0 +1,143 @@
+{
+  "wonders": [
+    {
+      "id": "great_barrier_reef",
+      "name": "Great Barrier Reef",
+      "description": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
+      "works": [
+        "coral_reef"
+      ],
+      "cluster": 7
+    },
+    {
+      "id": "sponge_reef_belt",
+      "name": "Sponge Reef Belt",
+      "description": "Glass and siliceous sponge reefs that once stretched along a whole ocean margin.",
+      "works": [
+        "sponge_reef"
+      ],
+      "cluster": 6
+    },
+    {
+      "id": "tube_reef_field",
+      "name": "First Reefs",
+      "description": "The first reefs built by animals: fields of tiny tubes on the Ediacaran seabed.",
+      "works": [
+        "tube_reef"
+      ],
+      "cluster": 5
+    },
+    {
+      "id": "sea_lily_meadows",
+      "name": "Sea-lily Meadows",
+      "description": "Underwater meadows of crinoids whose stems later turned whole seabeds to stone.",
+      "works": [
+        "crinoid_garden"
+      ],
+      "cluster": 5
+    },
+    {
+      "id": "nummulite_limestone",
+      "name": "Nummulite Limestone",
+      "description": "Banks of coin-shaped forams thick enough to become the stone of the pyramids.",
+      "works": [
+        "foram_bank"
+      ],
+      "cluster": 5
+    },
+    {
+      "id": "shell_beds",
+      "name": "Shell Beds",
+      "description": "Beds of brachiopods and bivalves that pave the sea floor for kilometres.",
+      "works": [
+        "brachiopod_bank",
+        "shell_bank"
+      ],
+      "cluster": 6
+    },
+    {
+      "id": "burrow_town",
+      "name": "Burrow Town",
+      "description": "A town of burrows reaching beyond the horizon, like the great prairie dog towns.",
+      "works": [
+        "burrow_warren"
+      ],
+      "cluster": 5
+    },
+    {
+      "id": "great_bat_cave",
+      "name": "Great Bat Cave",
+      "description": "Millions of bats streaming out of their caves at dusk.",
+      "works": [
+        "bat_roost"
+      ],
+      "cluster": 4
+    },
+    {
+      "id": "beaver_wetland",
+      "name": "Beaver Wetland",
+      "description": "A chain of dams that turns a whole valley into wetland.",
+      "works": [
+        "beaver_pond"
+      ],
+      "cluster": 4
+    },
+    {
+      "id": "termite_cathedrals",
+      "name": "Termite Cathedrals",
+      "description": "A landscape of mounds, ventilated and older than many forests.",
+      "works": [
+        "termite_mound"
+      ],
+      "count": 5
+    },
+    {
+      "id": "ant_supercolony",
+      "name": "Ant Supercolony",
+      "description": "Nests that share one colony across a whole region.",
+      "works": [
+        "ant_nest"
+      ],
+      "count": 6
+    },
+    {
+      "id": "glowworm_caves",
+      "name": "Glowworm Caves",
+      "description": "Cave ceilings lit like a night sky by glowworm threads.",
+      "works": [
+        "glowworm_grotto"
+      ],
+      "count": 3
+    },
+    {
+      "id": "silk_shroud",
+      "name": "Silk Shroud",
+      "description": "Fields and trees wrapped in shining spider silk.",
+      "works": [
+        "spider_web"
+      ],
+      "count": 6
+    },
+    {
+      "id": "great_nesting_grounds",
+      "name": "Great Nesting Grounds",
+      "description": "Colonies of nests so large they can be seen from afar, as of flamingos or Maiasaura.",
+      "works": [
+        "nesting_ground"
+      ],
+      "count": 5
+    },
+    {
+      "id": "adaptive_radiation",
+      "name": "Adaptive Radiation",
+      "description": "One line of descent branching into many species at once.",
+      "species": 15
+    },
+    {
+      "id": "great_migration",
+      "name": "Great Migration",
+      "description": "Herds or swarms of one species moving across the land in their thousands.",
+      "groups": 12
+    }
+  ]
+}

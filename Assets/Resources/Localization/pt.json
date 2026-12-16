@@ -37963,6 +37963,330 @@
   {
    "k": "Tips",
    "v": "Dicas"
+  },
+  {
+   "k": "At most {0} species at once",
+   "v": "No máximo {0} espécies ao mesmo tempo"
+  },
+  {
+   "k": "{0} · Cradle",
+   "v": "{0} · Berço"
+  },
+  {
+   "k": "Cradle taken from {0}",
+   "v": "Berço tomado de {0}"
+  },
+  {
+   "k": "Taken from {0}",
+   "v": "Tomado de {0}"
+  },
+  {
+   "k": "{0} has taken your cradle, {1}: you are conquered until you take it back",
+   "v": "{0} tomou seu berço, {1}: você está conquistado até retomá-lo"
+  },
+  {
+   "k": "You took {0}, the cradle of {1}: they are conquered",
+   "v": "Você tomou {0}, o berço de {1}: está conquistado"
+  },
+  {
+   "k": "Habitat center {0} ({1}), the cradle of {2}",
+   "v": "Centro de habitat {0} ({1}), berço de {2}"
+  },
+  {
+   "k": "Habitat center {0} ({1})",
+   "v": "Centro de habitat {0} ({1})"
+  },
+  {
+   "k": "EP a turn: +{0} ({1} for the center and {2} for each of its {3} landforms)",
+   "v": "EP por turno: +{0} ({1} pelo centro e {2} por cada uma de suas {3} formas de relevo)"
+  },
+  {
+   "k": "Landforms: {0}",
+   "v": "Formas de relevo: {0}"
+  },
+  {
+   "k": "{0} plant species: your resting animals in its range heal {1}% more",
+   "v": "{0} espécies de plantas: seus animais em repouso na área se curam {1}% a mais"
+  },
+  {
+   "k": "Range: {0} tiles, {1} bioworks",
+   "v": "Área: {0} casas, {1} bioconstruções"
+  },
+  {
+   "k": "Winning",
+   "v": "Vitória"
+  },
+  {
+   "k": "Ways to win",
+   "v": "Formas de vencer"
+  },
+  {
+   "k": "Conquered by {0}",
+   "v": "Conquistado por {0}"
+  },
+  {
+   "k": "Won by {0}",
+   "v": "Venceu por {0}"
+  },
+  {
+   "k": "Wonders: {0}",
+   "v": "Maravilhas: {0}"
+  },
+  {
+   "k": "{0}: {1} ({2}/{3})",
+   "v": "{0}: {1} ({2}/{3})"
+  },
+  {
+   "k": "{0} species of yours at once",
+   "v": "{0} espécies suas ao mesmo tempo"
+  },
+  {
+   "k": "{0} groups of one species of yours at once",
+   "v": "{0} grupos de uma de suas espécies ao mesmo tempo"
+  },
+  {
+   "k": "{0} of your {1} side by side",
+   "v": "{0} de seus {1} lado a lado"
+  },
+  {
+   "k": "{0} of your {1} at once",
+   "v": "{0} de seus {1} ao mesmo tempo"
+  },
+  {
+   "k": "Supreme Wisdom",
+   "v": "Sabedoria suprema"
+  },
+  {
+   "k": "Total Dominion",
+   "v": "Domínio total"
+  },
+  {
+   "k": "Living Wonders",
+   "v": "Maravilhas da vida"
+  },
+  {
+   "k": "Whole Earth",
+   "v": "Terra inteira"
+  },
+  {
+   "k": "{0}: evolve Homo sapiens",
+   "v": "{0}: evoluir o Homo sapiens"
+  },
+  {
+   "k": "done",
+   "v": "alcançado"
+  },
+  {
+   "k": "{0}: hold every rival's cradle ({1} of {2})",
+   "v": "{0}: ter o berço de cada rival ({1} de {2})"
+  },
+  {
+   "k": "{0}: bring about {1} biological wonders ({2} so far)",
+   "v": "{0}: realizar {1} maravilhas biológicas ({2} até agora)"
+  },
+  {
+   "k": "{0}: explore every tile in every layer ({1}% so far)",
+   "v": "{0}: explorar todas as casas de todas as camadas ({1}% até agora)"
+  },
+  {
+   "k": "Biological wonder: {0}! {1} ({2} of {3} for Living Wonders)",
+   "v": "Maravilha biológica: {0}! {1} ({2} de {3} para Maravilhas da vida)"
+  },
+  {
+   "k": "{0} has brought about a biological wonder: {1} ({2} of {3})",
+   "v": "{0} realizou uma maravilha biológica: {1} ({2} de {3})"
+  },
+  {
+   "k": "Victory! You have won by {0}. You can play on.",
+   "v": "Vitória! Você venceu por {0}. Pode continuar jogando."
+  },
+  {
+   "k": "{0} has won by {1}. You can play on.",
+   "v": "{0} venceu por {1}. Você pode continuar jogando."
+  },
+  {
+   "k": "Sponge Reef Belt",
+   "v": "Cinturão de recifes de esponjas"
+  },
+  {
+   "k": "Glass and siliceous sponge reefs that once stretched along a whole ocean margin.",
+   "v": "Recifes de esponjas vítreas e silicosas que um dia se estenderam por toda a margem de um oceano."
+  },
+  {
+   "k": "First Reefs",
+   "v": "Primeiros recifes"
+  },
+  {
+   "k": "The first reefs built by animals: fields of tiny tubes on the Ediacaran seabed.",
+   "v": "Os primeiros recifes construídos por animais: campos de tubinhos no fundo do mar do Ediacarano."
+  },
+  {
+   "k": "Sea-lily Meadows",
+   "v": "Prados de lírios-do-mar"
+  },
+  {
+   "k": "Underwater meadows of crinoids whose stems later turned whole seabeds to stone.",
+   "v": "Prados submarinos de crinoides cujos caules depois transformaram fundos inteiros em rocha."
+  },
+  {
+   "k": "Nummulite Limestone",
+   "v": "Calcário numulítico"
+  },
+  {
+   "k": "Banks of coin-shaped forams thick enough to become the stone of the pyramids.",
+   "v": "Bancos de foraminíferos em forma de moeda tão espessos que viraram a pedra das pirâmides."
+  },
+  {
+   "k": "Shell Beds",
+   "v": "Leitos de conchas"
+  },
+  {
+   "k": "Beds of brachiopods and bivalves that pave the sea floor for kilometres.",
+   "v": "Leitos de braquiópodes e bivalves que pavimentam o fundo do mar por quilômetros."
+  },
+  {
+   "k": "Burrow Town",
+   "v": "Cidade de tocas"
+  },
+  {
+   "k": "A town of burrows reaching beyond the horizon, like the great prairie dog towns.",
+   "v": "Uma cidade de tocas que vai além do horizonte, como as grandes cidades de cães-da-pradaria."
+  },
+  {
+   "k": "Great Bat Cave",
+   "v": "Grande caverna de morcegos"
+  },
+  {
+   "k": "Millions of bats streaming out of their caves at dusk.",
+   "v": "Milhões de morcegos saindo em torrente das cavernas ao anoitecer."
+  },
+  {
+   "k": "Beaver Wetland",
+   "v": "Pântano dos castores"
+  },
+  {
+   "k": "A chain of dams that turns a whole valley into wetland.",
+   "v": "Uma cadeia de represas que transforma um vale inteiro em pântano."
+  },
+  {
+   "k": "Termite Cathedrals",
+   "v": "Catedrais de cupins"
+  },
+  {
+   "k": "A landscape of mounds, ventilated and older than many forests.",
+   "v": "Uma paisagem de montes ventilados, mais antigos que muitas florestas."
+  },
+  {
+   "k": "Ant Supercolony",
+   "v": "Supercolônia de formigas"
+  },
+  {
+   "k": "Nests that share one colony across a whole region.",
+   "v": "Ninhos que formam uma só colônia por toda uma região."
+  },
+  {
+   "k": "Glowworm Caves",
+   "v": "Cavernas de vaga-lumes"
+  },
+  {
+   "k": "Cave ceilings lit like a night sky by glowworm threads.",
+   "v": "Tetos de cavernas iluminados como um céu noturno pelos fios das larvas luminosas."
+  },
+  {
+   "k": "Silk Shroud",
+   "v": "Manto de seda"
+  },
+  {
+   "k": "Fields and trees wrapped in shining spider silk.",
+   "v": "Campos e árvores envoltos em reluzente seda de aranha."
+  },
+  {
+   "k": "Great Nesting Grounds",
+   "v": "Grandes áreas de nidificação"
+  },
+  {
+   "k": "Colonies of nests so large they can be seen from afar, as of flamingos or Maiasaura.",
+   "v": "Colônias de ninhos tão grandes que se veem de longe, como as dos flamingos ou dos Maiasaura."
+  },
+  {
+   "k": "Adaptive Radiation",
+   "v": "Radiação adaptativa"
+  },
+  {
+   "k": "One line of descent branching into many species at once.",
+   "v": "Uma linhagem que se ramifica em muitas espécies de uma vez."
+  },
+  {
+   "k": "Great Migration",
+   "v": "Grande migração"
+  },
+  {
+   "k": "Herds or swarms of one species moving across the land in their thousands.",
+   "v": "Manadas ou enxames de uma espécie cruzando a terra aos milhares."
+  },
+  {
+   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
+   "v": "A maior estrutura construída por seres vivos: milhares de recifes erguidos por pólipos de coral."
+  },
+  {
+   "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
+   "v": "Há quatro formas de vencer. Sabedoria suprema: evoluir o Homo sapiens. Domínio total: ter o berço de cada rival. Maravilhas da vida: realizar dez maravilhas biológicas. Terra inteira: explorar todas as casas de todas as camadas. Vence quem chegar primeiro, e a partida pode continuar."
+  },
+  {
+   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
+   "v": "Maravilhas biológicas são o que a vida constrói ou se torna em grande escala: sete recifes de coral seus lado a lado formam a Grande Barreira de Coral; quinze espécies suas ao mesmo tempo, uma radiação adaptativa. Uma maravilha realizada é sua pelo resto da partida. Clique no seu nome na lista de jogadores para ver a meta de cada maravilha e quanto falta."
+  },
+  {
+   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
+   "v": "Terra inteira conta a superfície, o céu e a camada abaixo deles. Cada novo período cobre de nuvens todas as casas fora da sua vista, então o que já foi explorado precisa ser explorado de novo."
+  },
+  {
+   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
+   "v": "Quando começa um novo período, todas as casas fora da sua vista voltam para baixo das nuvens: o mundo mudou nos milhões de anos que se passaram."
+  },
+  {
+   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "Você pode ter no máximo 30 espécies ao mesmo tempo. Com 30, um grupo só pode evoluir para uma espécie que você já tem, ou se for o último da sua."
+  },
+  {
+   "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "Um animal rival que chegue a um dos seus centros na camada do próprio centro o toma, e pode arrasá-lo nesse turno em vez disso, a menos que seja um berço. Proteja-os."
+  },
+  {
+   "k": "Your first center is your cradle. A rival who holds it has conquered you, until you take it back; holding every rival's cradle wins the game. A center taken from the player who founded it is marked under its name.",
+   "v": "Seu primeiro centro é o seu berço. Um rival que o tenha conquistou você, até que o retome; ter o berço de cada rival vence a partida. Um centro tomado do jogador que o fundou leva uma marca sob o nome."
+  },
+  {
+   "k": "Click a center's tile to see all about it: whose it is, the EP it brings and from which landforms, its plants and healing, and its range.",
+   "v": "Clique na casa de um centro para ver tudo sobre ele: de quem é, os EP que rende e de quais formas de relevo, suas plantas e cura, e sua área."
+  },
+  {
+   "k": "A rival's animal that reaches one of your habitat centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
+   "v": "Um animal rival que chegue a um dos seus centros de habitat na camada do próprio centro o toma, e pode arrasá-lo nesse turno em vez disso, a menos que seja um berço. Proteja-os."
+  },
+  {
+   "k": "Your first habitat center is your cradle: a rival who holds it has conquered you until you take it back.",
+   "v": "Seu primeiro centro de habitat é o seu berço: um rival que o tenha conquistou você até que o retome."
+  },
+  {
+   "k": "Four ways to win: evolve Homo sapiens, hold every rival's cradle, bring about ten biological wonders, or explore every tile in every layer.",
+   "v": "Quatro formas de vencer: evoluir o Homo sapiens, ter o berço de cada rival, realizar dez maravilhas biológicas ou explorar todas as casas de todas as camadas."
+  },
+  {
+   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
+   "v": "Sete recifes de coral seus lado a lado formam a Grande Barreira de Coral, uma das maravilhas biológicas."
+  },
+  {
+   "k": "Each new period puts every tile out of your sight back under cloud.",
+   "v": "Cada novo período cobre de nuvens todas as casas fora da sua vista."
+  },
+  {
+   "k": "A player can hold at most 30 species at once.",
+   "v": "Um jogador pode ter no máximo 30 espécies ao mesmo tempo."
+  },
+  {
+   "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
+   "v": "Clique em um dos seus centros de habitat para ver os EP que ele rende e de onde vêm."
   }
  ]
 }

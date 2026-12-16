@@ -17,7 +17,9 @@ namespace NaturalHistory.Players
     {
         public const int MinPlayers = 1;
         public const int MaxPlayers = 16; // you and up to 15 competitors, each with their own realm
-        public const int DefaultPlayerCount = 4;
+        // You and the competitors a map of each size suits (GameOptions.MapPlayers: 8 on a medium map)
+        public static int DefaultPlayersFor(int mapSizeTier) => GameOptions.MapPlayers[Mathf.Clamp(mapSizeTier, 0, GameOptions.MapPlayers.Length - 1)];
+        public static int DefaultPlayerCount => DefaultPlayersFor(GameOptions.MapSizeTier(GameOptions.Next));
 
         public static PlayerManager Instance { get; private set; }
 
@@ -146,6 +148,7 @@ namespace NaturalHistory.Players
                 var player = players[i];
                 player.StartCell = starts[i];
                 player.Centers.Clear();
+                player.FoundedBy.Clear();
                 if (player.StartCell == null) continue;
                 // the saved centers (none left: none), else the start cell
                 if (setups[i].hasCenters)
@@ -155,6 +158,8 @@ namespace NaturalHistory.Players
                         var layers = setups[i].centerLayers;
                         var site = new CenterSite(c, layers != null && k / 2 < layers.Count ? (MapLayer)layers[k / 2] : Player.StartLayer);
                         if (c != null && !player.Centers.Contains(site)) player.Centers.Add(site);
+                        var founders = setups[i].centerFounders;
+                        if (c != null && founders != null && k / 2 < founders.Count && founders[k / 2] != i) player.FoundedBy[site] = founders[k / 2];
                     }
                 else player.Centers.Add(player.StartSite);
                 bool home = player.Centers.Contains(player.StartSite); // its ball or banner stands only while that center does

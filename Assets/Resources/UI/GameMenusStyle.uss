@@ -1104,14 +1104,17 @@
 
 .species-tabs {
     flex-direction: row;
+    flex-wrap: wrap; /* ten a row, more on the rows below: three rows hold a player's 30 species (EvolutionManager.MaxSpecies) */
 }
 
 .species-tab {
     flex-direction: row;
     align-items: center;
+    width: 9.4%;
+    overflow: hidden;
     height: 52px;
-    margin: 0 6px 0 0;
-    padding: 3px 14px 3px 3px;
+    margin: 0 0.6% 4px 0;
+    padding: 3px 6px 3px 3px;
     color: rgb(220, 214, 190);
     background-color: rgba(22, 29, 25, 0.93);
     border-width: 1px;
@@ -1132,9 +1135,10 @@
 }
 
 .species-tab-portrait {
+    flex-shrink: 0;
     width: 44px;
     height: 44px;
-    margin-right: 10px;
+    margin-right: 6px;
     -unity-background-scale-mode: scale-and-crop;
     border-width: 1px;
     border-color: rgba(190, 154, 88, 0.6);
@@ -1142,8 +1146,14 @@
 }
 
 .species-tab-name {
-    font-size: 17px;
+    flex-shrink: 1;
+    font-size: 15px;
     -unity-font-style: bold;
+    white-space: normal;
+    overflow: hidden;
+    -unity-text-overflow-position: end;
+    text-overflow: ellipsis;
+    max-height: 42px;
 }
 
 .tree-node.unavailable {

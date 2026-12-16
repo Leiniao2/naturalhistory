@@ -1,4 +1,5 @@
 using System;
+using NaturalHistory.Core;
 using NaturalHistory.Data;
 using NaturalHistory.Players;
 using NaturalHistory.Territory;
@@ -10,7 +11,9 @@ namespace NaturalHistory.World
     // seen before but out of sight now are dimmed and show no animals (their changes go unseen);
     // tiles in sight show everything. What is in sight: every tile within each of your groups'
     // vision (Vision: the tile itself and Vision - 1 rings round it) and your territory.
-    // Explored tiles are kept for the game (saved; a new map starts unexplored). Off in Safari Mode,
+    // Explored tiles are kept for the game (saved; a new map starts unexplored), until a new period
+    // begins: then every tile out of your sight goes back under the cloud (ForgetUnseen), the world
+    // having changed in the millions of years between. Off in Safari Mode,
     // and before the game has begun (no animals or territory of yours yet): everything is in sight.
     //
     // Each sight is kept apart: the surface and the sky share one (fliers look down on the ground,
@@ -42,6 +45,7 @@ namespace NaturalHistory.World
         private Color32[] pixels;
         private float refreshAt;
         private bool active, textureStale;
+        private bool forgetUnseen; // a new period has begun: the next refresh keeps only what is in sight
 
         private static readonly int FogTexId    = Shader.PropertyToID("_NHFogTex");
         private static readonly int FogParamsId = Shader.PropertyToID("_NHFogParams");
@@ -65,6 +69,16 @@ namespace NaturalHistory.World
             // a new game starts unexplored even on the same map (a loaded save restores its own right after)
             if (PlayerManager.Instance != null) PlayerManager.Instance.PlayersChanged += OnPlayersChanged;
             UnderView.Changed += OnViewChanged;
+            if (Core.AgeManager.Instance != null) Core.AgeManager.Instance.OnAgeTransition += OnAgeTransition;
+        }
+
+        // A new period: what lies out of sight is unknown again, once the groups stand in it (next Refresh)
+        private void OnAgeTransition(GeologicalAge from, GeologicalAge to) => ForgetUnseen();
+
+        public void ForgetUnseen()
+        {
+            forgetUnseen = true;
+            refreshAt = 0f;
         }
 
         // Another layer on view: draw its sight
@@ -84,6 +98,7 @@ namespace NaturalHistory.World
         {
             if (PlayerManager.Instance != null) PlayerManager.Instance.PlayersChanged -= OnPlayersChanged;
             UnderView.Changed -= OnViewChanged;
+            if (Core.AgeManager.Instance != null) Core.AgeManager.Instance.OnAgeTransition -= OnAgeTransition;
             if (Instance == this) Instance = null;
             if (texture != null) Destroy(texture);
             Shader.SetGlobalVector(FogParamsId, Vector4.zero);
@@ -100,6 +115,19 @@ namespace NaturalHistory.World
         // ... or in `layer`
         public static bool IsVisible(HexCell cell, MapLayer layer) => !Active || Instance.Get(Instance.visible, cell, layer);
         public static bool IsExplored(HexCell cell, MapLayer layer) => !Active || Instance.Get(Instance.explored, cell, layer);
+
+        // The share of all tiles explored, over both sights (the surface and sky, and the layer under
+        // sea level): Victory's Whole Earth. 0 with the fog off (nothing is being explored).
+        public static float ExploredShare()
+        {
+            var f = Instance;
+            if (f == null || f.explored == null || !f.active) return 0f;
+            int seen = 0, all = 0;
+            for (int s = 0; s < Sights; s++)
+                for (int r = 0; r < f.height; r++)
+                for (int q = 0; q < f.width; q++) { all++; if (f.explored[s][q, r]) seen++; }
+            return all > 0 ? (float)seen / all : 0f;
+        }
 
         // Which sight a layer sees in: the surface and the sky share one, the layer under sea level has its own
         private static int Sight(MapLayer layer) => layer == MapLayer.Under ? 1 : 0;
@@ -211,6 +239,12 @@ namespace NaturalHistory.World
             bool on = anySource && !SpeciesColonies.SafariMode;
             bool changed = on != active;
             active = on;
+            if (forgetUnseen && anySource) // your animals are in the new period: all else is cloud again
+            {
+                forgetUnseen = false;
+                for (int s = 0; s < Sights; s++) explored[s] = new bool[width, height];
+                changed = true;
+            }
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
             {
