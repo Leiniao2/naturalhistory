@@ -27,6 +27,7 @@ REVIEWED = {
  "aegyptopithecus_zeuxis>olive_baboon": (["neocortex","long_childhood"],["social_hierarchy"],[],["social_grooming"]),
  "sivapithecus_indicus>pan_troglodytes": (["prefrontal_cortex","long_childhood"],["tool_use"],[],["gestures"]),
  "australopithecus_afarensis>homo_neanderthalensis": (["prefrontal_cortex","brown_fat"],["tool_use"],[],["language"]),
+ "homo_neanderthalensis>homo_sapiens": (["prefrontal_cortex","long_childhood"],["language","traditions"],[],["large_societies"]),  # Supreme Wisdom (Progression/Victory)
  # --- Birds ---
  "gastornis_giganteus>presbyornis_pervetus": (["filter_apparatus","salt_glands"],["colonial_nesting"],[],[]),
  "gastornis_giganteus>pelagornis_chilensis": (["salt_glands","hollow_bones","gliding"],[],[],["ocean_migration"]),

@@ -4481,6 +4481,10 @@
    "v": "围攻是一种反击：猎物动物联合起来骚扰捕食者，高声鸣叫、俯冲逼近，有时甚至出手攻击，直到对方离开。小型鸣禽会围攻猫头鹰、鹰和蛇，乌鸦会围攻雕，海鸥和燕鸥会在繁殖群中俯冲轰炸入侵者。围攻还能提醒邻居，并教会幼年动物该害怕哪些捕食者。地松鼠、狐獴和一些猴子会围攻蛇，就连蓝鳃太阳鱼这样的鱼类也会在巢附近联手对付捕食者。"
   },
   {
+   "k": "Modern human",
+   "v": "智人"
+  },
+  {
    "k": "Mollisonia",
    "v": "莫里森虫"
   },
@@ -5007,6 +5011,10 @@
   {
    "k": "Ostrich",
    "v": "鸵鸟"
+  },
+  {
+   "k": "Our own species, which arose in Africa about 300,000 years ago and spread across every continent. Tall and lightly built, with a high, rounded skull, a small flat face and a chin, modern humans made ever finer tools, painted caves, traded over long distances and told one another about things far away in time and space. Language and culture let what one generation learned pass to the next, and in a few tens of thousands of years they changed the face of the Earth.",
+   "v": "我们自己的物种，约30万年前起源于非洲，后来遍布每一块大陆。现代人身材高而轻盈，颅骨高而圆，面部小而扁平，并有下巴。他们制作越来越精细的工具，在洞穴中作画，进行远距离交换，还会向彼此讲述时空上遥远的事物。语言和文化让一代人学到的东西传给下一代，短短几万年间，他们就改变了地球的面貌。"
   },
   {
    "k": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
@@ -42903,6 +42911,38 @@
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
    "v": "点击你的栖息地中心，可查看它提供的 EP 及其来源。"
+  },
+  {
+   "k": "Our own species, whose language and culture pass on what each generation learns.",
+   "v": "我们自己的物种，语言与文化把每一代学到的东西传承下去。"
+  },
+  {
+   "k": "The computer players aim for these too: they evolve toward Homo sapiens, raid their rivals' cradles, build toward wonders and explore the world. Homo sapiens comes from the Neanderthal, and only evolving it counts: a group taken over, tamed or brought back doesn't.",
+   "v": "电脑玩家也会追求这些胜利：它们朝智人演化、袭击对手的摇篮、为奇观建造生物工事，并探索世界。智人由尼安德特人演化而来，而且只有亲自演化出智人才算数：接管、驯服或带回的族群都不算。"
+  },
+  {
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
+   "v": "每个电脑玩家的探索也以同样方式记录：依据其动物和领地所见，并同样在每个新时期被遗忘。"
+  },
+  {
+   "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
+   "v": "无论新物种以何种方式到来，这个上限都适用：拥有30个物种时，你的动物占领一格后本可接管的族群会四散而去，也无法驯服族群或让族群加入你。"
+  },
+  {
+   "k": "The computer players race you to every way of winning.",
+   "v": "电脑玩家会与你争夺每一种胜利。"
+  },
+  {
+   "k": "At 30 species, a group you would take over scatters instead of joining you.",
+   "v": "拥有30个物种时，你本可接管的族群会四散而去，而不会加入你。"
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they scattered",
+   "v": "一群{0}占领了你的{1}所在的格：它们四散而去"
+  },
+  {
+   "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
+   "v": "你的{0}占领了这一格，但你最多只能拥有{1}个物种：那里的{2}四散而去"
   }
  ]
 }

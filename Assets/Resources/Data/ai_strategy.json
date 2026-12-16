@@ -42,5 +42,10 @@
   "expansionShift": 0,
   "evolutionShift": 0,
   "cautionShift": 0,
-  "spendReserve": 5
+  "spendReserve": 5,
+  "wisdomPull": 8,
+  "cradleRaid": 0.4,
+  "cradleMarch": 0.35,
+  "wonderBuild": 0.3,
+  "explorePull": 0.6
 }

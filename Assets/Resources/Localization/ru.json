@@ -4481,6 +4481,10 @@
    "v": "Окрикивание, или моббинг, — контратака, при которой потенциальные жертвы сообща донимают хищника: громко кричат, пикируют на него, а иногда и бьют, пока он не уйдёт. Мелкие певчие птицы окрикивают сов, ястребов и змей, вороны — орлов, а чайки и крачки пикируют на чужаков в своих колониях. Моббинг также предупреждает соседей и учит молодых, каких хищников бояться. Суслики, сурикаты и некоторые обезьяны окружают змей, и даже рыбы, например синежаберные солнечники, сообща нападают на хищников возле своих гнёзд."
   },
   {
+   "k": "Modern human",
+   "v": "Человек разумный"
+  },
+  {
    "k": "Mollisonia",
    "v": "Моллисония"
   },
@@ -5007,6 +5011,10 @@
   {
    "k": "Ostrich",
    "v": "Страус"
+  },
+  {
+   "k": "Our own species, which arose in Africa about 300,000 years ago and spread across every continent. Tall and lightly built, with a high, rounded skull, a small flat face and a chin, modern humans made ever finer tools, painted caves, traded over long distances and told one another about things far away in time and space. Language and culture let what one generation learned pass to the next, and in a few tens of thousands of years they changed the face of the Earth.",
+   "v": "Наш собственный вид, появившийся в Африке около 300 000 лет назад и расселившийся по всем континентам. Высокие и лёгкого сложения, с высоким округлым черепом, небольшим плоским лицом и подбородком, современные люди делали всё более тонкие орудия, расписывали пещеры, вели обмен на большие расстояния и рассказывали друг другу о далёком во времени и пространстве. Язык и культура передавали следующему поколению то, чему научилось одно, и за несколько десятков тысяч лет люди изменили облик Земли."
   },
   {
    "k": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
@@ -39479,6 +39487,38 @@
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
    "v": "Нажмите на свой центр обитания, чтобы увидеть, сколько ОЭ он даёт и откуда."
+  },
+  {
+   "k": "Our own species, whose language and culture pass on what each generation learns.",
+   "v": "Наш собственный вид: язык и культура передают то, чему научилось каждое поколение."
+  },
+  {
+   "k": "The computer players aim for these too: they evolve toward Homo sapiens, raid their rivals' cradles, build toward wonders and explore the world. Homo sapiens comes from the Neanderthal, and only evolving it counts: a group taken over, tamed or brought back doesn't.",
+   "v": "Компьютерные игроки тоже стремятся к этим победам: эволюционируют к человеку разумному, нападают на колыбели соперников, строят ради чудес и исследуют мир. Человек разумный происходит от неандертальца, и засчитывается только его эволюция: захваченная, приручённая или возвращённая группа не в счёт."
+  },
+  {
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
+   "v": "Исследования каждого компьютерного игрока учитываются так же — по тому, что видят его животные и территория, — и так же забываются в каждом новом периоде."
+  },
+  {
+   "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
+   "v": "Предел действует, как бы ни пришёл к вам новый вид: при 30 группа, которую ваше животное захватило бы, заняв её клетку, вместо этого разбегается, и ни одну группу нельзя приручить или принять к себе."
+  },
+  {
+   "k": "The computer players race you to every way of winning.",
+   "v": "Компьютерные игроки соперничают с вами за каждый путь к победе."
+  },
+  {
+   "k": "At 30 species, a group you would take over scatters instead of joining you.",
+   "v": "При 30 видах группа, которую вы захватили бы, разбегается, а не присоединяется к вам."
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they scattered",
+   "v": "{0} занял клетку ваших {1}: они разбежались"
+  },
+  {
+   "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
+   "v": "Ваш {0} занял клетку, но у вас не может быть больше {1} видов: {2} там разбежались"
   }
  ]
 }

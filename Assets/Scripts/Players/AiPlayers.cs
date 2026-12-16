@@ -246,7 +246,7 @@ namespace NaturalHistory.Players
                         case "build":     done = TryBuild(copy, mood, strategy); break;
                         case "found":     done = TryFound(copy, mood, strategy); break;
                         case "reproduce": done = TryReproduce(copy, mood, strategy); break;
-                        case "move":      done = TryMove(g, mood.expansion * strategy.wanderScale * 2f); break;
+                        case "move":      done = TryMarch(g, mood, strategy) || TryMove(g, mood.expansion * strategy.wanderScale * 2f, strategy.explorePull * mood.expansion); break;
                     }
                     if (done) break;
                 }
@@ -258,9 +258,57 @@ namespace NaturalHistory.Players
             EvolutionData.From(species)
                 .Select(l => (l, d: GameDataLoader.GetSpecies(l.to)))
                 .Where(x => x.d != null && !string.IsNullOrEmpty(x.d.model) && (!Enum.TryParse(x.d.firstAge, true, out GeologicalAge a) || a <= age))
-                .OrderByDescending(x => Strength(x.d, strategy))
+                .OrderByDescending(x => Strength(x.d, strategy) + (TowardWisdom(x.d.id) ? strategy.wisdomPull : 0f))
                 .Select(x => x.l)
                 .FirstOrDefault();
+
+        // ---------- Aiming to win (Progression/Victory) ----------
+
+        // Homo sapiens and every species that can evolve, link by link, into it
+        private static HashSet<string> wisdomPath;
+        private static bool TowardWisdom(string species)
+        {
+            if (wisdomPath == null)
+            {
+                wisdomPath = new HashSet<string>();
+                var open = new Stack<string>();
+                open.Push(Victory.IntelligenceSpecies);
+                while (open.Count > 0)
+                {
+                    var s = open.Pop();
+                    if (!wisdomPath.Add(s)) continue;
+                    foreach (var l in EvolutionData.To(s)) open.Push(l.from);
+                }
+            }
+            return wisdomPath.Contains(species);
+        }
+
+        // A rival's cradle, still in its founder's hands or another rival's (Victory.HasDominion)
+        private static bool RivalCradle(HabitatCenter c, Player me) =>
+            c?.Owner != null && c.Owner.Index != me.Index && TerritoryManager.Instance != null && TerritoryManager.Instance.CradleOf(c) != null;
+
+        // A wonder still to come that asks for this biowork (Victory.AllWonders)
+        private static WonderDefinition WonderFor(Player p, BioworkDefinition def) =>
+            def == null || Victory.Instance == null ? null
+            : Victory.AllWonders.FirstOrDefault(w => w.works.Contains(def.id) && !Victory.Instance.HasWonder(p, w.id));
+
+        // One step of a march toward the nearest rival cradle it can stand near: the reachable tile closest to it
+        private bool TryMarch(ColonyGroup g, FactionPersonality mood, AiStrategy st)
+        {
+            var territory = TerritoryManager.Instance;
+            if (territory == null || st.cradleMarch <= 0f || !g.CanMove || !g.HasActions() || !g.CanAttack) return false;
+            if (rng.NextDouble() > st.cradleMarch * mood.aggression) return false;
+            var target = territory.Centers.Where(c => c.Cell != null && RivalCradle(c, g.Owner))
+                                          .OrderBy(c => territory.Distance(c.Cell, g.Cell)).FirstOrDefault();
+            if (target == null) return false;
+            var range = MoveRange.For(g, Colonies);
+            int now = territory.Distance(target.Cell, g.Cell);
+            var to = range.Destinations.Where(c => c != g.Cell && g.CanLiveAt(c) && TerrainStress.Of(g, c) <= 0f && range.HurtTo(c) <= 0f)
+                                       .OrderBy(c => territory.Distance(target.Cell, c)).FirstOrDefault();
+            if (to == null || territory.Distance(target.Cell, to) >= now) return false;
+            var path = range.PathTo(to);
+            return path != null && path.Count > 0 && Colonies.Travel(g, path);
+        }
 
         private static float Strength(SpeciesDefinition d, AiStrategy st)
         {
@@ -270,9 +318,12 @@ namespace NaturalHistory.Players
 
         private bool TryEvolve(OwnedCopy copy, FactionPersonality mood, AiStrategy st)
         {
+            float pull = st.wisdomPull * (0.5f + mood.evolution);
             var ready = EvolutionData.From(copy.species).Where(l => Evolution.CanEvolve(l, copy))
-                .OrderByDescending(l => Strength(GameDataLoader.GetSpecies(l.to), st)).FirstOrDefault();
-            if (ready == null || rng.NextDouble() > st.evolveBase + st.evolveByMood * mood.evolution) return false;
+                .OrderByDescending(l => Strength(GameDataLoader.GetSpecies(l.to), st) + (TowardWisdom(l.to) ? pull : 0f)).FirstOrDefault();
+            if (ready == null) return false;
+            bool wisdom = st.wisdomPull > 0f && ready.to == Victory.IntelligenceSpecies; // the win itself: always
+            if (!wisdom && rng.NextDouble() > st.evolveBase + st.evolveByMood * mood.evolution) return false;
             return Evolution.Evolve(ready, copy, out _);
         }
 
@@ -282,10 +333,14 @@ namespace NaturalHistory.Players
         private (HabitatCenter center, List<HexCell> path) RaidTarget(ColonyGroup g, FactionPersonality mood, AiStrategy st)
         {
             var territory = TerritoryManager.Instance;
-            if (territory == null || !g.CanMove || !g.HasActions() || rng.NextDouble() > st.raidBase + st.raidByAggression * mood.aggression) return default;
+            if (territory == null || !g.CanMove || !g.HasActions()) return default;
             var range = MoveRange.For(g, Colonies);
+            // a rival's cradle first (Total Dominion), then the nearest
             var center = territory.Centers.Where(c => c.Owner != null && c.Owner.Index != g.Owner.Index && range.Destinations.Contains(c.Cell))
-                                          .OrderBy(c => range.StepsTo(c.Cell)).FirstOrDefault();
+                                          .OrderByDescending(c => RivalCradle(c, g.Owner)).ThenBy(c => range.StepsTo(c.Cell)).FirstOrDefault();
+            if (center == null) return default;
+            float chance = st.raidBase + st.raidByAggression * mood.aggression + (RivalCradle(center, g.Owner) ? st.cradleRaid * (0.5f + mood.aggression) : 0f);
+            if (rng.NextDouble() > chance) return default;
             var path = center != null ? range.PathTo(center.Cell) : null;
             return path != null && path.Count > 0 ? (center, path) : default;
         }
@@ -314,10 +369,12 @@ namespace NaturalHistory.Players
             var g = copy.group;
             if (works == null || g?.Owner == null || Bioworks.For(g.Definition) == null) return false;
             if (Evolution.CopiesOf(g.Owner).Count(c => c.group != null) < st.buildMinGroups) return false;
-            if (rng.NextDouble() > st.buildBase + st.buildByExpansion * mood.expansion) return false;
             var def = Bioworks.For(g.Definition);
+            var wonder = st.wonderBuild > 0f ? WonderFor(g.Owner, def) : null; // Living Wonders
+            if (rng.NextDouble() > st.buildBase + st.buildByExpansion * mood.expansion + (wonder != null ? st.wonderBuild * (0.5f + mood.expansion) : 0f)) return false;
             int mates = HexGrid.Instance.GetNeighbors(g.Cell).Count(n => works.At(n) is Biowork w && w.Definition == def && w.Owner != null && w.Owner.Index == g.Owner.Index);
             float together = def.clusterIncome + def.clusterDefense * 10f;
+            if (wonder != null && wonder.cluster > 0) together = Mathf.Max(together, 1f); // the wonder wants them side by side
             if (mates > 0 && together < 0f) return false;
             if (mates == 0 && together > 0f && works.Of(g.Owner).Any(w => w.Definition == def) && rng.NextDouble() < 0.5) return false; // rather by the others
             return works.Blocker(g) == null && works.Build(g, out _);
@@ -396,7 +453,7 @@ namespace NaturalHistory.Players
 
         // Hungry: to the nearest tile with food. Otherwise, with chance `wander`, outward: to a free
         // tile it can live on, away from its own kind
-        private bool TryMove(ColonyGroup g, float wander)
+        private bool TryMove(ColonyGroup g, float wander, float explore = 0f)
         {
             if (!g.CanMove || !g.HasActions()) return false;
             bool hungry = Diets.Starving(g);
@@ -409,6 +466,16 @@ namespace NaturalHistory.Players
             if (options.Count == 0) return false;
             HexCell to;
             if (hungry) to = options.OrderBy(c => range.StepsTo(c)).First();
+            else if (g.Owner != null && explore > 0f && rng.NextDouble() < explore)
+            {
+                // Whole Earth: where most of what it would see there is still unexplored
+                int vision = Mathf.Max(1, FogOfWar.Vision(g) - 1);
+                int Unknown(HexCell c) => HexGrid.Instance.GetCellsInRange(c, vision).Count(n => !FogOfWar.Explored(g.Owner, n, g.Layer));
+                int most = options.Max(Unknown);
+                if (most == 0) return TryMove(g, 1f);
+                var fresh = options.Where(c => Unknown(c) == most).ToList();
+                to = fresh[rng.Next(fresh.Count)];
+            }
             else
             {
                 // spread out: the tile with the fewest groups of the same owner around it

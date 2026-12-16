@@ -292,6 +292,9 @@ namespace NaturalHistory.Evolution
         public int SpeciesCount(int player) => copies.Where(c => c.player == player).Select(c => c.species).Distinct().Count();
         // Whether `player` can take on `speciesId` without going over MaxSpecies (`leaving`: a species
         // one of its groups turns away from, gone if that was its last group)
+        // ... for a group coming over to `player` (taken over, tamed, joining): always for the wild (null)
+        public bool HasRoomFor(Player player, ColonyGroup incoming) =>
+            player == null || incoming?.Definition == null || HasRoomFor(player.Index, incoming.Definition.id);
         public bool HasRoomFor(int player, string speciesId, OwnedCopy leaving = null)
         {
             if (copies.Any(c => c.player == player && c.species == speciesId)) return true;

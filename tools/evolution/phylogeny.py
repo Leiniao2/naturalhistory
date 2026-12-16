@@ -675,6 +675,7 @@ SPECIES = {
     "ardipithecus_ramidus":   HOMINOIDEA + "/Hominini",
     "australopithecus_afarensis": HOMINOIDEA + "/Hominini",
     "homo_neanderthalensis":  HOMINOIDEA + "/Hominini/Homo",
+    "homo_sapiens":           HOMINOIDEA + "/Hominini/Homo",  # evolves from the Neanderthal, standing in for the Homo they share
     # birds: Presbyornis is a duck relative
     "presbyornis_pervetus":   AVES + "/Neognathae/Galloanserae/Anseriformes",
     "mandarin_duck":          AVES + "/Neognathae/Galloanserae/Anseriformes",

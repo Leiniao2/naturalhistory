@@ -31,11 +31,11 @@ namespace NaturalHistory.Progression
     public enum VictoryKind { None, Wisdom, Dominion, Wonders, Panorama }
 
     // How a game is won, checked at the start of every turn for every player:
-    //   - Supreme Wisdom: a group of Homo sapiens (IntelligenceSpecies) of the player's;
+    //   - Supreme Wisdom: the player has evolved Homo sapiens (IntelligenceSpecies);
     //   - Total Dominion: the player holds the cradle of every other player (TerritoryManager.CradleOf);
     //   - Living Wonders: the player has brought about WondersToWin biological wonders;
-    //   - Whole Earth: every tile explored in every layer (the human only, whose map the fog keeps,
-    //     FogOfWar); a new period puts all out of sight back under the cloud.
+    //   - Whole Earth: every tile explored in every layer (FogOfWar: the human's fog, and what each
+    //     computer player has explored); a new period puts all out of sight back under the cloud.
     // The first to get there wins: the game says so once, and it can be played on.
     public class Victory : MonoBehaviour
     {
@@ -110,6 +110,7 @@ namespace NaturalHistory.Progression
         {
             var players = PlayerManager.Instance?.Players;
             if (players == null) return;
+            FogOfWar.Instance?.ExploreRivals(); // what the computer players see now counts as explored
             foreach (var p in players)
                 foreach (var w in AllWonders)
                     if (!HasWonder(p, w.id) && Reached(p, w))
@@ -135,12 +136,13 @@ namespace NaturalHistory.Progression
             if (HasWisdom(p)) return VictoryKind.Wisdom;
             if (HasDominion(p)) return VictoryKind.Dominion;
             if (WonderCount(p) >= WondersToWin) return VictoryKind.Wonders;
-            if (p.IsHuman && ExploredShare() >= 1f) return VictoryKind.Panorama;
+            if (ExploredShare(p) >= 1f) return VictoryKind.Panorama;
             return VictoryKind.None;
         }
 
+        // Homo sapiens evolved by the player (a group captured, brought back or chosen at the start doesn't count)
         public static bool HasWisdom(Player p) =>
-            EvolutionManager.Instance != null && EvolutionManager.Instance.CopiesOf(p).Any(c => c.species == IntelligenceSpecies);
+            p != null && EvolutionManager.Instance != null && EvolutionData.To(IntelligenceSpecies).Any(l => EvolutionManager.Instance.HasEvolved(l, p.Index));
 
         // Every other player's cradle in p's hands (and there is someone else)
         public static bool HasDominion(Player p)
@@ -158,7 +160,7 @@ namespace NaturalHistory.Progression
 
         // The share of all tiles the human has explored, over the surface and sky (one sight) and the
         // layer under sea level (the other)
-        public static float ExploredShare() => FogOfWar.ExploredShare();
+        public static float ExploredShare(Player p) => FogOfWar.ExploredShare(p);
 
         public bool HasWonder(Player p, string id) => p != null && wonders.TryGetValue(p.Index, out var m) && m.ContainsKey(id);
         public int WonderCount(Player p) => p != null && wonders.TryGetValue(p.Index, out var m) ? m.Count : 0;
@@ -244,8 +246,7 @@ namespace NaturalHistory.Progression
             var rivals = Rivals(p);
             lines.Add(Loc.F("{0}: hold every rival's cradle ({1} of {2})", Name(VictoryKind.Dominion), rivals.Count(o => CradleHolder(o) == p), rivals.Count));
             lines.Add(Loc.F("{0}: bring about {1} biological wonders ({2} so far)", Name(VictoryKind.Wonders), WondersToWin, WonderCount(p)));
-            if (p.IsHuman)
-                lines.Add(Loc.F("{0}: explore every tile in every layer ({1}% so far)", Name(VictoryKind.Panorama), Mathf.FloorToInt(ExploredShare() * 100f)));
+            lines.Add(Loc.F("{0}: explore every tile in every layer ({1}% so far)", Name(VictoryKind.Panorama), Mathf.FloorToInt(ExploredShare(p) * 100f)));
             return lines;
         }
 

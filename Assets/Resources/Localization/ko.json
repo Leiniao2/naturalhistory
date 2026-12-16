@@ -4481,6 +4481,10 @@
    "v": "모빙은 먹이가 되는 동물들이 힘을 합쳐 포식자를 괴롭히는 반격으로, 큰 소리로 울고 급강하해 덤비며 때로는 직접 공격해 상대가 물러갈 때까지 계속한다. 작은 명금류는 올빼미, 매, 뱀을, 까마귀는 독수리를 몰아세우며, 갈매기와 제비갈매기는 번식지에 들어온 침입자에게 급강하 공격을 퍼붓는다. 모빙은 이웃에게 위험을 알리고 어린 동물에게 어떤 포식자를 두려워해야 하는지 가르치기도 한다. 땅다람쥐, 미어캣, 일부 원숭이는 뱀을 몰아세우며, 블루길 같은 물고기조차 둥지 근처의 포식자에게 떼 지어 맞선다."
   },
   {
+   "k": "Modern human",
+   "v": "현생 인류"
+  },
+  {
    "k": "Mollisonia",
    "v": "몰리소니아"
   },
@@ -5007,6 +5011,10 @@
   {
    "k": "Ostrich",
    "v": "타조류"
+  },
+  {
+   "k": "Our own species, which arose in Africa about 300,000 years ago and spread across every continent. Tall and lightly built, with a high, rounded skull, a small flat face and a chin, modern humans made ever finer tools, painted caves, traded over long distances and told one another about things far away in time and space. Language and culture let what one generation learned pass to the next, and in a few tens of thousands of years they changed the face of the Earth.",
+   "v": "약 30만 년 전 아프리카에서 나타나 모든 대륙으로 퍼져 나간 우리 자신의 종. 키가 크고 가벼운 체격에, 높고 둥근 두개골과 작고 평평한 얼굴, 턱이 있다. 현생 인류는 점점 더 정교한 도구를 만들고, 동굴에 그림을 그리고, 먼 곳과 교역했으며, 시간과 공간으로 멀리 떨어진 일을 서로 이야기했다. 언어와 문화 덕분에 한 세대가 배운 것이 다음 세대로 전해졌고, 불과 수만 년 만에 지구의 모습을 바꾸었다."
   },
   {
    "k": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
@@ -38787,6 +38795,38 @@
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
    "v": "내 서식지 중심을 클릭하면 주는 EP와 그 출처를 볼 수 있습니다."
+  },
+  {
+   "k": "Our own species, whose language and culture pass on what each generation learns.",
+   "v": "우리 자신의 종. 언어와 문화가 각 세대가 배운 것을 전해 준다."
+  },
+  {
+   "k": "The computer players aim for these too: they evolve toward Homo sapiens, raid their rivals' cradles, build toward wonders and explore the world. Homo sapiens comes from the Neanderthal, and only evolving it counts: a group taken over, tamed or brought back doesn't.",
+   "v": "컴퓨터 플레이어도 이 승리들을 노린다. 현생 인류를 향해 진화하고, 경쟁자의 요람을 습격하고, 경이를 향해 생물 구조물을 짓고, 세계를 탐험한다. 현생 인류는 네안데르탈인에서 진화하며, 직접 진화시킨 경우만 인정된다. 차지하거나 길들이거나 되찾은 무리는 인정되지 않는다."
+  },
+  {
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
+   "v": "각 컴퓨터 플레이어의 탐험도 같은 방식으로 기록된다. 그 동물과 영토가 보는 것으로 기록되고, 새 시대마다 같은 방식으로 잊힌다."
+  },
+  {
+   "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
+   "v": "새 종이 어떤 방식으로 들어오든 이 한도는 적용된다. 30종일 때, 당신의 동물이 칸을 차지해 넘겨받을 무리는 대신 흩어지며, 무리를 길들이거나 합류시킬 수도 없다."
+  },
+  {
+   "k": "The computer players race you to every way of winning.",
+   "v": "컴퓨터 플레이어는 모든 승리 방식에서 당신과 경쟁한다."
+  },
+  {
+   "k": "At 30 species, a group you would take over scatters instead of joining you.",
+   "v": "30종일 때, 넘겨받을 무리는 합류하지 않고 흩어진다."
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they scattered",
+   "v": "{0}이(가) 당신의 {1} 칸을 차지했다: 그들은 흩어졌다"
+  },
+  {
+   "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
+   "v": "당신의 {0}이(가) 칸을 차지했지만 {1}종을 넘게 보유할 수 없다: 그곳의 {2}은(는) 흩어졌다"
   }
  ]
 }

@@ -474,7 +474,18 @@ namespace NaturalHistory.World
             foreach (var small in GroupsAt(big.Cell).Where(g => g.HoldLayer == layer && Takeable(big, g)).ToList())
             {
                 var was = small.Owner;
-                if (Evolution.EvolutionManager.Instance != null) Evolution.EvolutionManager.Instance.ChangeOwner(small, big.Owner);
+                var evolution = Evolution.EvolutionManager.Instance;
+                if (evolution != null && !evolution.HasRoomFor(big.Owner, small)) // a player already at MaxSpecies: the group scatters instead
+                {
+                    Combat.ReportFor(small, Loc.F("A {0} took the tile of your {1}: they scattered", Loc.T(big.Definition.commonName), Loc.T(small.Definition.commonName)));
+                    if (big.Owner != null && big.Owner.IsHuman)
+                        Combat.ReportFor(big, Loc.F("Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
+                                                    Loc.T(big.Definition.commonName), Evolution.EvolutionManager.MaxSpecies, Loc.T(small.Definition.commonName)));
+                    evolution.RemoveCopy(small);
+                    DespawnColony(small);
+                    continue;
+                }
+                if (evolution != null) evolution.ChangeOwner(small, big.Owner);
                 else small.Owner = big.Owner;
                 TakenOver?.Invoke(big, small, was);
             }

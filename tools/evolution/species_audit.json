@@ -8378,6 +8378,55 @@
    ]
   }
  },
+ "homo_sapiens": {
+  "addInnate": {
+   "behaviors": [
+    "active_predation",
+    "language",
+    "omnivory_node",
+    "persistence_hunting",
+    "tool_use",
+    "traditions"
+   ],
+   "functions": [
+    "antimicrobial_peptides",
+    "bilateral_body",
+    "chemoreceptors",
+    "coelom",
+    "complement",
+    "coronary_arteries",
+    "epidermis",
+    "hormone_signalling",
+    "inflammation",
+    "insulin_signalling",
+    "internal_fertilisation",
+    "large_brain",
+    "live_birth",
+    "long_childhood",
+    "neurosecretory_cells",
+    "pallium",
+    "pattern_receptors",
+    "phagocytes",
+    "prefrontal_cortex",
+    "raised_metabolism",
+    "sweat_glands",
+    "upright_stance",
+    "urea_cycle"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "persistence_hunting"
+   ]
+  },
+  "deny": {
+   "functions": [
+    "spines",
+    "warning_colours",
+    "yolky_eggs"
+   ]
+  }
+ },
  "hoplitomeryx_matthei": {
   "addInnate": {
    "behaviors": [

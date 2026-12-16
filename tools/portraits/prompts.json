@@ -2767,6 +2767,11 @@
    "prompt": "Neanderthal (Homo neanderthalensis), a hominin, about 1.65 m long, in a wide grassy steppe under a blue sky, Pleistocene-to-present. Appearance: Our closest extinct relatives, who lived in Europe and western Asia from about 400,000 to 40,000 years ago."
   },
   {
+   "id": "homo_sapiens",
+   "name": "Modern human",
+   "prompt": "Modern human (Homo sapiens), a hominin, about 1.72 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: Our own species, which arose in Africa about 300,000 years ago and spread across every continent."
+  },
+  {
    "id": "pambdelurion_whittingtoni",
    "name": "Pambdelurion",
    "prompt": "Pambdelurion (Pambdelurion whittingtoni), a stem arthropod, about 50 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: A huge, soft-bodied relative of the arthropods up to about half a metre long from Sirius Passet in northern Greenland, about 518 million years old."

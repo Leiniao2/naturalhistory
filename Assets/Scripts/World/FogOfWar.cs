@@ -46,6 +46,10 @@ namespace NaturalHistory.World
         private float refreshAt;
         private bool active, textureStale;
         private bool forgetUnseen; // a new period has begun: the next refresh keeps only what is in sight
+        // What each computer player has explored, by player index and sight, for Victory's Whole Earth:
+        // kept as they move (Explore) and at each turn's start (ExploreRivals), never drawn
+        private readonly System.Collections.Generic.Dictionary<int, bool[][,]> rivals = new();
+        private bool forgetRivals;
 
         private static readonly int FogTexId    = Shader.PropertyToID("_NHFogTex");
         private static readonly int FogParamsId = Shader.PropertyToID("_NHFogParams");
@@ -78,6 +82,7 @@ namespace NaturalHistory.World
         public void ForgetUnseen()
         {
             forgetUnseen = true;
+            forgetRivals = true;
             refreshAt = 0f;
         }
 
@@ -118,15 +123,81 @@ namespace NaturalHistory.World
 
         // The share of all tiles explored, over both sights (the surface and sky, and the layer under
         // sea level): Victory's Whole Earth. 0 with the fog off (nothing is being explored).
-        public static float ExploredShare()
+        public static float ExploredShare() => ExploredShare(PlayerManager.Instance?.Human);
+
+        // ... for any player: the human's from the fog, a computer player's from what it has explored
+        public static float ExploredShare(Player player)
         {
             var f = Instance;
-            if (f == null || f.explored == null || !f.active) return 0f;
+            if (f == null || player == null) return 0f;
+            bool[][,] maps = player.IsHuman ? (f.active ? f.explored : null) : f.rivals.TryGetValue(player.Index, out var m) ? m : null;
+            if (maps == null) return 0f;
             int seen = 0, all = 0;
             for (int s = 0; s < Sights; s++)
                 for (int r = 0; r < f.height; r++)
-                for (int q = 0; q < f.width; q++) { all++; if (f.explored[s][q, r]) seen++; }
+                for (int q = 0; q < f.width; q++) { all++; if (maps[s][q, r]) seen++; }
             return all > 0 ? (float)seen / all : 0f;
+        }
+
+        // ---------- What the computer players explore ----------
+
+        private bool[][,] RivalMaps(int player)
+        {
+            if (!rivals.TryGetValue(player, out var maps) || maps[0].GetLength(0) != width || maps[0].GetLength(1) != height)
+            {
+                maps = new bool[Sights][,];
+                for (int s = 0; s < Sights; s++) maps[s] = new bool[width, height];
+                rivals[player] = maps;
+            }
+            return maps;
+        }
+
+        // A computer player's group explores what it sees from where it stands (TerritoryManager, as it arrives)
+        public static void Explore(ColonyGroup g)
+        {
+            var f = Instance;
+            var grid = HexGrid.Instance;
+            if (f == null || f.explored == null || grid == null || g?.Cell == null || g.Owner == null || g.Owner.IsHuman) return;
+            f.MarkSight(f.RivalMaps(g.Owner.Index), grid, g.Cell, Vision(g), Sight(g.Layer));
+        }
+
+        // At the start of each turn (Victory): every computer player's groups and territory explore
+        // what they see; after a new period began, all else is forgotten first
+        public void ExploreRivals()
+        {
+            var grid = HexGrid.Instance;
+            var players = PlayerManager.Instance?.Players;
+            if (grid == null || explored == null || players == null) return;
+            if (forgetRivals) { rivals.Clear(); forgetRivals = false; }
+            var territory = TerritoryManager.Instance;
+            var colonies = SpeciesColonies.Instance;
+            foreach (var p in players)
+            {
+                if (p.IsHuman) continue;
+                var maps = RivalMaps(p.Index);
+                if (colonies != null)
+                    foreach (var g in colonies.Groups)
+                        if (g != null && g.Cell != null && g.Owner == p) MarkSight(maps, grid, g.Cell, Vision(g), Sight(g.Layer));
+                if (territory == null) continue;
+                for (int r = 0; r < height; r++)
+                for (int q = 0; q < width; q++)
+                {
+                    var cell = grid.GetCell(q, r);
+                    if (cell == null) continue;
+                    foreach (var l in TerritoryManager.Layers)
+                        if (territory.OwnerOf(cell, l)?.Index == p.Index) maps[Sight(l)][q, r] = true;
+                }
+            }
+        }
+
+        private void MarkSight(bool[][,] maps, HexGrid grid, HexCell at, int vision, int sight)
+        {
+            bool oneSea = !UnderView.SurfaceOpen; // before the Silurian the sea's surface and seabed are one
+            foreach (var c in grid.GetCellsInRange(at, vision - 1))
+            {
+                Mark(maps[sight], c);
+                if (oneSea && c.IsWater) Mark(maps[1 - sight], c);
+            }
         }
 
         // Which sight a layer sees in: the surface and the sky share one, the layer under sea level has its own
@@ -192,6 +263,7 @@ namespace NaturalHistory.World
             explored = new bool[Sights][,];
             visible = new bool[Sights][,];
             for (int s = 0; s < Sights; s++) { explored[s] = new bool[width, height]; visible[s] = new bool[width, height]; }
+            rivals.Clear();
             if (texture != null) Destroy(texture);
             texture = new Texture2D(width, height, TextureFormat.RGBA32, false, true)
             {
@@ -262,6 +334,18 @@ namespace NaturalHistory.World
             if (changed) Changed?.Invoke();
         }
 
+        // Whether `player` has explored `cell` in the sight of `layer` (the AI looks for the unknown, Players/AiPlayers)
+        public static bool Explored(Player player, HexCell cell, MapLayer layer)
+        {
+            var f = Instance;
+            if (f == null || player == null || cell == null || f.explored == null) return true;
+            bool[][,] maps = player.IsHuman ? f.explored : f.rivals.TryGetValue(player.Index, out var m) ? m : null;
+            if (maps == null) return false;
+            var (col, row) = cell.Coordinates.ToOffsetCoordinates();
+            col = ((col % f.width) + f.width) % f.width;
+            return row < 0 || row >= f.height || maps[Sight(layer)][col, row];
+        }
+
         private void Mark(bool[,] map, HexCell cell)
         {
             var (col, row) = cell.Coordinates.ToOffsetCoordinates();
@@ -292,13 +376,36 @@ namespace NaturalHistory.World
 
         // The surface's and the sky's explored tiles ...
         public string CaptureExplored() => Capture(0);
+
+        // The computer players' explored tiles: "player:surface:under" each
+        public System.Collections.Generic.List<string> CaptureRivals()
+        {
+            var list = new System.Collections.Generic.List<string>();
+            foreach (var (player, maps) in rivals) list.Add($"{player}:{Encode(maps[0])}:{Encode(maps[1])}");
+            return list;
+        }
+
+        public void RestoreRivals(System.Collections.Generic.List<string> saved)
+        {
+            rivals.Clear();
+            forgetRivals = false;
+            if (saved == null || explored == null) return;
+            foreach (var s in saved)
+            {
+                var parts = s.Split(':');
+                if (parts.Length != 3 || !int.TryParse(parts[0], out int p)) continue;
+                var maps = RivalMaps(p);
+                Decode(maps[0], parts[1]);
+                Decode(maps[1], parts[2]);
+            }
+        }
         // ... and those of the layer under sea level
         public string CaptureExploredUnder() => Capture(1);
 
-        private string Capture(int sight)
+        private string Capture(int sight) => explored == null ? null : Encode(explored[sight]);
+
+        private string Encode(bool[,] map)
         {
-            if (explored == null) return null;
-            var map = explored[sight];
             var bytes = new byte[(width * height + 7) / 8];
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
@@ -319,11 +426,12 @@ namespace NaturalHistory.World
             refreshAt = 0f;
         }
 
-        private void Restore(int sight, string data)
+        private void Restore(int sight, string data) => Decode(explored[sight], data);
+
+        private void Decode(bool[,] map, string data)
         {
             byte[] bytes;
             try { bytes = Convert.FromBase64String(data); } catch (FormatException) { return; }
-            var map = explored[sight];
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
             {

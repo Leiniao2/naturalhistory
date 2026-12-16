@@ -4481,6 +4481,10 @@
    "v": "モビングとは、獲物となる動物が団結して捕食者を悩ませる反撃で、大声で鳴き、急降下して迫り、ときには攻撃を加えて、相手が立ち去るまで続ける。小鳥はフクロウ、タカ、ヘビを、カラスはワシをモビングし、カモメやアジサシは集団繁殖地への侵入者に急降下攻撃をかける。モビングは近くの仲間に危険を知らせ、若い動物にどの捕食者を恐れるべきかを教える役目も果たす。ジリス、ミーアキャット、一部のサルはヘビをモビングし、ブルーギルのような魚でさえ巣の近くの捕食者に集団で立ち向かう。"
   },
   {
+   "k": "Modern human",
+   "v": "現生人類"
+  },
+  {
    "k": "Mollisonia",
    "v": "モリソニア"
   },
@@ -5007,6 +5011,10 @@
   {
    "k": "Ostrich",
    "v": "ダチョウ類"
+  },
+  {
+   "k": "Our own species, which arose in Africa about 300,000 years ago and spread across every continent. Tall and lightly built, with a high, rounded skull, a small flat face and a chin, modern humans made ever finer tools, painted caves, traded over long distances and told one another about things far away in time and space. Language and culture let what one generation learned pass to the next, and in a few tens of thousands of years they changed the face of the Earth.",
+   "v": "約30万年前にアフリカで生まれ、すべての大陸に広がった私たち自身の種。背が高くきゃしゃな体つきで、高く丸い頭骨に小さく平たい顔とあごをもつ。現生人類はますます精巧な道具を作り、洞窟に絵を描き、遠くと交易し、時間や空間の遠く離れたことを互いに語り合った。言語と文化によって、ある世代が学んだことは次の世代へ受け継がれ、わずか数万年で地球の姿を変えた。"
   },
   {
    "k": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
@@ -40535,6 +40543,38 @@
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
    "v": "自分の生息地の中心をクリックすると、もたらすEPとその内訳が見られます。"
+  },
+  {
+   "k": "Our own species, whose language and culture pass on what each generation learns.",
+   "v": "私たち自身の種。言語と文化が、各世代の学んだことを伝えていく。"
+  },
+  {
+   "k": "The computer players aim for these too: they evolve toward Homo sapiens, raid their rivals' cradles, build toward wonders and explore the world. Homo sapiens comes from the Neanderthal, and only evolving it counts: a group taken over, tamed or brought back doesn't.",
+   "v": "コンピュータープレイヤーもこれらを目指す：現生人類へ向けて進化し、ライバルの揺りかごを襲い、驚異に向けて生物構造物を築き、世界を探検する。現生人類はネアンデルタール人から進化し、自ら進化させた場合だけが数えられる。乗っ取った群れ、飼いならした群れ、連れ戻した群れは数えない。"
+  },
+  {
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
+   "v": "各コンピュータープレイヤーの探検も同じように記録される。その動物と領土から見えたものによって記録され、新しい時代ごとに同じように忘れられる。"
+  },
+  {
+   "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
+   "v": "新しい種がどのように加わる場合でも、この上限は変わらない。30種のとき、あなたの動物がマスを押さえて乗っ取るはずの群れは代わりに散り散りになり、群れを飼いならしたり仲間に加えたりすることもできない。"
+  },
+  {
+   "k": "The computer players race you to every way of winning.",
+   "v": "コンピュータープレイヤーはあらゆる勝利であなたと競う。"
+  },
+  {
+   "k": "At 30 species, a group you would take over scatters instead of joining you.",
+   "v": "30種のとき、乗っ取るはずの群れは仲間にならず散り散りになる。"
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they scattered",
+   "v": "{0}があなたの{1}のマスを奪った：散り散りになった"
+  },
+  {
+   "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
+   "v": "あなたの{0}がマスを奪ったが、保有できるのは{1}種まで：そこにいた{2}は散り散りになった"
   }
  ]
 }

@@ -12891,6 +12891,10 @@
   {
    "id": "bombus_terrestris",
    "taxon": "Apidae"
+  },
+  {
+   "id": "homo_sapiens",
+   "taxon": "Hominidae"
   }
  ]
 }

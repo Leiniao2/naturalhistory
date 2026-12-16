@@ -16834,6 +16834,23 @@
    "description": "Our own genus, with big brains and stone tools."
   },
   {
+   "from": "homo_neanderthalensis",
+   "to": "homo_sapiens",
+   "functions": [
+    "prefrontal_cortex",
+    "long_childhood"
+   ],
+   "behaviors": [
+    "language",
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "large_societies"
+   ],
+   "description": "Our own species, whose language and culture pass on what each generation learns."
+  },
+  {
    "from": "dinornis_robustus",
    "to": "struthio_camelus",
    "functions": [

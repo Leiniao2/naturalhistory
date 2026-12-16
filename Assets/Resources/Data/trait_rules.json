@@ -14346,6 +14346,15 @@
    "behaviors": []
   },
   {
+   "species": "homo_sapiens",
+   "functions": [
+    "spines",
+    "warning_colours",
+    "yolky_eggs"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "hoplitomeryx_matthei",
    "functions": [],
    "behaviors": [
@@ -19497,6 +19506,13 @@
    ]
   },
   {
+   "species": "homo_sapiens",
+   "functions": [],
+   "behaviors": [
+    "persistence_hunting"
+   ]
+  },
+  {
    "species": "neivamyrmex_ectopus",
    "functions": [],
    "behaviors": [
@@ -22034,6 +22050,42 @@
    ],
    "behaviors": [
     "active_predation"
+   ]
+  },
+  {
+   "species": "homo_sapiens",
+   "functions": [
+    "antimicrobial_peptides",
+    "bilateral_body",
+    "chemoreceptors",
+    "coelom",
+    "complement",
+    "coronary_arteries",
+    "epidermis",
+    "hormone_signalling",
+    "inflammation",
+    "insulin_signalling",
+    "internal_fertilisation",
+    "large_brain",
+    "live_birth",
+    "long_childhood",
+    "neurosecretory_cells",
+    "pallium",
+    "pattern_receptors",
+    "phagocytes",
+    "prefrontal_cortex",
+    "raised_metabolism",
+    "sweat_glands",
+    "upright_stance",
+    "urea_cycle"
+   ],
+   "behaviors": [
+    "active_predation",
+    "language",
+    "omnivory_node",
+    "persistence_hunting",
+    "tool_use",
+    "traditions"
    ]
   },
   {

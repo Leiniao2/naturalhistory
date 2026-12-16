@@ -716,6 +716,7 @@ namespace NaturalHistory.Territory
         private void OnColonyArrived(ColonyGroup group)
         {
             if (group == null || group.Owner == null) return;
+            FogOfWar.Explore(group); // a computer player's group explores as it goes (Victory: Whole Earth)
             lastColonyCell[group.Owner.Index] = group.Cell;
             RecomputeTerritory();
         }

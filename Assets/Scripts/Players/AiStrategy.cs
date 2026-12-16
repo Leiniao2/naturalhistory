@@ -53,6 +53,18 @@ namespace NaturalHistory.Players
         // Moving: not hungry, it wanders off with chance wanderScale × expansion
         public float wanderScale = 0.5f;
 
+        // Aiming to win (Progression/Victory), each weighed by the personality:
+        //   Supreme Wisdom: a link on the way to Homo sapiens counts wisdomPull × (0.5 + evolution) more
+        //     strength when choosing what to evolve into, and Homo sapiens itself is always taken;
+        //   Total Dominion: a raid on a rival's cradle gets cradleRaid × (0.5 + aggression) more chance, and an
+        //     idle group marches toward the nearest rival cradle with chance cradleMarch × aggression;
+        //   Living Wonders: a biowork a wonder still to come asks for gets wonderBuild × (0.5 + expansion) more
+        //     chance, and is built beside its own kind if the wonder wants them side by side;
+        //   Whole Earth: a wandering group heads where most of what it would see is still unexplored, with
+        //     chance explorePull × expansion
+        // (all 0: the play before victories)
+        public float wisdomPull, cradleRaid, cradleMarch, wonderBuild, explorePull;
+
         // Personality on top of the faction's: each is added and clamped to 0..1
         public float aggressionShift, expansionShift, evolutionShift, cautionShift;
 

@@ -4489,6 +4489,10 @@
    "v": "O assédio coletivo é um contra-ataque em que as presas se juntam para importunar um predador, gritando alto, mergulhando sobre ele e por vezes atingindo-o até que se afaste. Os pequenos passeriformes assediam corujas, aves de rapina e serpentes, os corvos assediam águias, e gaivotas e andorinhas-do-mar picam sobre intrusos nas suas colónias. O assédio também alerta os vizinhos e ensina os jovens a que predadores devem temer. Esquilos-terrestres, suricatas e alguns macacos assediam serpentes, e até peixes como o peixe-sol-de-guelras-azuis se unem contra predadores perto dos ninhos."
   },
   {
+   "k": "Modern human",
+   "v": "Humano moderno"
+  },
+  {
    "k": "Mollisonia",
    "v": "Mollisonia"
   },
@@ -5015,6 +5019,10 @@
   {
    "k": "Ostrich",
    "v": "Avestruz"
+  },
+  {
+   "k": "Our own species, which arose in Africa about 300,000 years ago and spread across every continent. Tall and lightly built, with a high, rounded skull, a small flat face and a chin, modern humans made ever finer tools, painted caves, traded over long distances and told one another about things far away in time and space. Language and culture let what one generation learned pass to the next, and in a few tens of thousands of years they changed the face of the Earth.",
+   "v": "Nossa própria espécie, surgida na África há cerca de 300 mil anos e espalhada por todos os continentes. Altos e de constituição leve, com crânio alto e arredondado, rosto pequeno e achatado e queixo, os humanos modernos faziam ferramentas cada vez mais finas, pintavam cavernas, trocavam bens a longas distâncias e contavam uns aos outros coisas distantes no tempo e no espaço. A linguagem e a cultura passavam à geração seguinte o que uma havia aprendido, e em poucas dezenas de milhares de anos mudaram a face da Terra."
   },
   {
    "k": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
@@ -38287,6 +38295,38 @@
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
    "v": "Clique em um dos seus centros de habitat para ver os EP que ele rende e de onde vêm."
+  },
+  {
+   "k": "Our own species, whose language and culture pass on what each generation learns.",
+   "v": "Nossa própria espécie, cuja linguagem e cultura transmitem o que cada geração aprende."
+  },
+  {
+   "k": "The computer players aim for these too: they evolve toward Homo sapiens, raid their rivals' cradles, build toward wonders and explore the world. Homo sapiens comes from the Neanderthal, and only evolving it counts: a group taken over, tamed or brought back doesn't.",
+   "v": "Os jogadores controlados pelo computador também buscam essas vitórias: evoluem rumo ao Homo sapiens, atacam os berços dos rivais, constroem visando às maravilhas e exploram o mundo. O Homo sapiens descende do neandertal, e só conta evoluí-lo: um grupo tomado, domesticado ou trazido de volta não conta."
+  },
+  {
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
+   "v": "A exploração de cada jogador controlado pelo computador é registrada da mesma forma, pelo que seus animais e território veem, e esquecida da mesma forma a cada novo período."
+  },
+  {
+   "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
+   "v": "O limite vale seja qual for a forma como uma nova espécie te chegaria: com 30, um grupo que o teu animal tomaria ao ocupar a sua casa se dispersa, e nenhum grupo pode ser domesticado nem se juntar a ti."
+  },
+  {
+   "k": "The computer players race you to every way of winning.",
+   "v": "Os jogadores controlados pelo computador disputam contigo cada forma de vencer."
+  },
+  {
+   "k": "At 30 species, a group you would take over scatters instead of joining you.",
+   "v": "Com 30 espécies, um grupo que tomarias se dispersa em vez de se juntar a ti."
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they scattered",
+   "v": "Um {0} tomou a casa dos teus {1}: eles se dispersaram"
+  },
+  {
+   "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
+   "v": "O teu {0} tomou a casa, mas não podes ter mais de {1} espécies: os {2} de lá se dispersaram"
   }
  ]
 }

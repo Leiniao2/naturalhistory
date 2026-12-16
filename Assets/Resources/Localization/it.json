@@ -4489,6 +4489,10 @@
    "v": "Il mobbing è un contrattacco in cui le prede si uniscono per molestare un predatore, chiamando a gran voce, piombandogli addosso e talvolta colpendolo finché non si allontana. I piccoli passeriformi molestano gufi, rapaci e serpenti, le cornacchie le aquile, e gabbiani e sterne si lanciano in picchiata sugli intrusi nelle loro colonie. Il mobbing avverte anche i vicini e insegna ai giovani quali predatori temere. Scoiattoli di terra, suricati e alcune scimmie molestano i serpenti, e persino pesci come il persico sole blu si coalizzano contro i predatori vicino ai nidi."
   },
   {
+   "k": "Modern human",
+   "v": "Uomo moderno"
+  },
+  {
    "k": "Mollisonia",
    "v": "Mollisonia"
   },
@@ -5015,6 +5019,10 @@
   {
    "k": "Ostrich",
    "v": "Struzzo"
+  },
+  {
+   "k": "Our own species, which arose in Africa about 300,000 years ago and spread across every continent. Tall and lightly built, with a high, rounded skull, a small flat face and a chin, modern humans made ever finer tools, painted caves, traded over long distances and told one another about things far away in time and space. Language and culture let what one generation learned pass to the next, and in a few tens of thousands of years they changed the face of the Earth.",
+   "v": "La nostra stessa specie, nata in Africa circa 300.000 anni fa e diffusa su ogni continente. Alti e di corporatura snella, con un cranio alto e arrotondato, un viso piccolo e piatto e il mento, gli uomini moderni fabbricavano strumenti sempre più fini, dipingevano le grotte, scambiavano merci su lunghe distanze e si raccontavano cose lontane nel tempo e nello spazio. Linguaggio e cultura trasmettevano alla generazione successiva ciò che una aveva imparato, e in poche decine di migliaia di anni cambiarono il volto della Terra."
   },
   {
    "k": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
@@ -38847,6 +38855,38 @@
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
    "v": "Clicca su uno dei tuoi centri di habitat per vedere gli EP che dà e da dove vengono."
+  },
+  {
+   "k": "Our own species, whose language and culture pass on what each generation learns.",
+   "v": "La nostra stessa specie, il cui linguaggio e la cui cultura tramandano ciò che ogni generazione impara."
+  },
+  {
+   "k": "The computer players aim for these too: they evolve toward Homo sapiens, raid their rivals' cradles, build toward wonders and explore the world. Homo sapiens comes from the Neanderthal, and only evolving it counts: a group taken over, tamed or brought back doesn't.",
+   "v": "Anche i giocatori del computer puntano a queste vittorie: si evolvono verso l'Homo sapiens, assaltano le culle dei rivali, costruiscono in vista delle meraviglie ed esplorano il mondo. L'Homo sapiens discende dal Neanderthal, e conta solo evolverlo: un gruppo conquistato, addomesticato o riportato indietro non conta."
+  },
+  {
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
+   "v": "L'esplorazione di ogni giocatore del computer è tenuta allo stesso modo, in base a ciò che vedono i suoi animali e il suo territorio, e viene dimenticata allo stesso modo a ogni nuovo periodo."
+  },
+  {
+   "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
+   "v": "Il limite vale in qualunque modo ti arrivi una nuova specie: a 30, un gruppo che il tuo animale conquisterebbe tenendone la casella si disperde invece, e nessun gruppo può essere addomesticato o unirsi a te."
+  },
+  {
+   "k": "The computer players race you to every way of winning.",
+   "v": "I giocatori del computer gareggiano con te per ogni modo di vincere."
+  },
+  {
+   "k": "At 30 species, a group you would take over scatters instead of joining you.",
+   "v": "A 30 specie, un gruppo che conquisteresti si disperde invece di unirsi a te."
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they scattered",
+   "v": "Un {0} ha preso la casella dei tuoi {1}: si sono dispersi"
+  },
+  {
+   "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
+   "v": "Il tuo {0} ha preso la casella, ma non puoi avere più di {1} specie: i {2} lì si sono dispersi"
   }
  ]
 }

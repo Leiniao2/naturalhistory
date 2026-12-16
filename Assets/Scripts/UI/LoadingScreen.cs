@@ -123,6 +123,8 @@ namespace NaturalHistory.UI
             "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
             "Each new period puts every tile out of your sight back under cloud.",
             "A player can hold at most 30 species at once.",
+            "At 30 species, a group you would take over scatters instead of joining you.",
+            "The computer players race you to every way of winning.",
             "Click one of your habitat centers to see the EP it brings and where they come from.",
             "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer, bioworks you build their tile and the six around it in their builder's layer; wild animals keep out of your territory, rivals don't.",
             "Territory follows your animals: tiles that no animal, center or biowork of yours holds any more fall back to unclaimed.",

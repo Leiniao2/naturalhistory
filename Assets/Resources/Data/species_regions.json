@@ -502,6 +502,7 @@
     {"species": "macrauchenia_patachonica", "factions": ["neotropic", "gondwana", "pangaea"]},
     {"species": "toxodon_platensis", "factions": ["neotropic", "gondwana", "pangaea"]},
     {"species": "homo_neanderthalensis", "factions": ["palearctic", "euramerica", "laurasia", "pangaea", "afrotropic", "gondwana"]},
+    {"species": "homo_sapiens", "factions": ["afrotropic", "palearctic", "oriental", "australasia", "nearctic", "neotropic", "gondwana", "laurasia", "pangaea"]},
     {"species": "pambdelurion_whittingtoni", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea", "panthalassa"]},
     {"species": "lyrarapax_unguispinus", "factions": ["cathaysia", "palearctic", "oriental", "laurasia", "tethys"]},
     {"species": "tokummia_katalepsis", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea", "panthalassa"]},

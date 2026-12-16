@@ -35177,6 +35177,39 @@
         { "gene": "toxin_production", "expression": 0.5 }
       ],
       "description": "A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm. By shivering its flight muscles it warms its body far above the air temperature, so it can forage on cold mornings and early in spring when other bees stay at home. Colonies of a few hundred nest in old mouse holes; it shakes pollen out of flowers by buzzing, and is used around the world to pollinate greenhouse tomatoes. Bumblebees first appear at the end of the Eocene."
+    },
+    {
+      "id": "homo_sapiens",
+      "commonName": "Modern human",
+      "scientificName": "Homo sapiens",
+      "kingdom": "Animalia",
+      "group": "Hominin",
+      "firstAge": "Quaternary",
+      "lastAge": "",
+      "habitats": ["Savanna", "Plain", "Steppe", "Hill", "Rainforest", "Desert", "Tundra", "Wetland"],
+      "diet": "Omnivore",
+      "prey": ["Deer", "megaloceros_giganteus", "Equid", "Bovid", "bison_priscus", "Proboscidean", "woolly_mammoth", "Pig", "Bony fish", "Bivalve"],
+      "mainDiet": "Omnivore",
+      "sizeCm": 172,
+      "startingPopulation": 100,
+      "playable": true,
+      "model": "Models/Species/HomoSapiens",
+      "mapStyle": "Ground",
+      "mapLegs": 1,
+      "mapHip": 0.51,
+      "colonySize": 3,
+      "attack": 6,
+      "defense": 3,
+      "hp": 7,
+      "moves": 3,
+      "genes": [
+        { "gene": "omnivory", "expression": 0.9 },
+        { "gene": "group_defense", "expression": 0.9 },
+        { "gene": "parental_care", "expression": 0.9 },
+        { "gene": "land_speed", "expression": 0.6 },
+        { "gene": "heat_tolerance", "expression": 0.7 }
+      ],
+      "description": "Our own species, which arose in Africa about 300,000 years ago and spread across every continent. Tall and lightly built, with a high, rounded skull, a small flat face and a chin, modern humans made ever finer tools, painted caves, traded over long distances and told one another about things far away in time and space. Language and culture let what one generation learned pass to the next, and in a few tens of thousands of years they changed the face of the Earth."
     }
   ]
 }

@@ -417,6 +417,7 @@ namespace NaturalHistory.Progression
                     var def = (d.species == null ? null : GameDataLoader.GetSpecies(d.species));
                     if (def == null || nearest == null || evolution == null) return null;
                     if (Owns(human, def.id)) return null; // the first wild group met may be of a species you have already
+                    if (!evolution.HasRoomFor(human.Index, def.id)) return null; // at MaxSpecies already
                     var group = SpawnNear(nearest, def, human);
                     return group == null ? null : Loc.F("A group of {0} joins you", Loc.T(def.commonName));
                 }
