@@ -387,8 +387,7 @@
       "lore": "Food caching is the storing of food in hidden places to eat later, a buffer against lean seasons. Squirrels bury nuts one by one, while jays, nutcrackers and chickadees hide thousands of seeds and remember where most of them are; Clark's nutcrackers can find their caches many months later. Forgotten caches help oaks, pines and other trees to spread, so cachers are important seed dispersers. The habit has evolved independently in many lines of mammals and birds, and also in insects such as harvester ants.",
       "task": {
         "kind": "famine",
-        "count": 1,
-        "at": "cold"
+        "count": 2
       },
       "effects": {
         "starveResist": 0.35
@@ -1215,8 +1214,8 @@
       "description": "Showing the young how to do things on purpose.",
       "lore": "Biologists count behaviour as teaching only if it costs the teacher something and helps the pupil learn faster than it would alone. Meerkat helpers give pups dead or disabled scorpions with the sting removed, then live ones as the pups grow more skilled. Cheetah mothers release live prey for their cubs to chase, and Temnothorax ants lead nestmates to food by tandem running, slowing down until the follower catches up. Such clear cases are rare outside humans.",
       "task": {
-        "kind": "eat",
-        "count": 4,
+        "kind": "famine",
+        "count": 2,
         "at": "crowd"
       },
       "effects": {
@@ -3461,8 +3460,7 @@
       "lore": "Male bowerbirds of Australia and New Guinea build elaborate structures of sticks that are not nests at all but stages for courtship; the female later builds a plain nest and raises the young alone. The satin bowerbird makes an avenue of two stick walls and decorates it with blue objects, while the Vogelkop bowerbird builds a roofed hut around a sapling with heaps of flowers and fruit. Great bowerbirds arrange pebbles by size to create a forced perspective. Females choose mates largely on bower quality.",
       "task": {
         "kind": "reproduce",
-        "count": 4,
-        "at": "forest"
+        "count": 6
       },
       "effects": {
         "breedDiscount": 0.2
@@ -3550,9 +3548,8 @@
       "description": "Warming up in the sun before becoming active.",
       "lore": "Animals that cannot make enough body heat of their own warm up by exposing themselves to the sun, often turning their flanks broadside to the rays and darkening their skin. Lizards, turtles and crocodiles bask each morning before hunting, Galápagos marine iguanas warm up on black lava after feeding in cold seas, and butterflies spread their wings to heat their flight muscles. Basking raises the speed of digestion, movement and immune defence. The idea that the sail of Dimetrodon helped it warm up is an old one but debated.",
       "task": {
-        "kind": "heal",
-        "count": 1,
-        "at": "cold"
+        "kind": "kin",
+        "count": 1
       },
       "effects": {
         "fieldHeal": 0.03
@@ -3887,8 +3884,8 @@
       "description": "Rubbing ants into the body coat for their formic acid.",
       "lore": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
       "task": {
-        "kind": "eat",
-        "count": 5
+        "kind": "heal",
+        "count": 4
       },
       "effects": {
         "poisonResist": 0.15

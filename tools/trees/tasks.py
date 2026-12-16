@@ -96,10 +96,10 @@ T = {
     "acid_stomach": "eat", "teeth": "attack", "spiral_valve": ("eat", "water"),
     "tooth_replacement": ("attack", "bigger"),
     "hindgut_fermentation": ("famine", "plants", ["Seed fern", "Fern", "Horsetail", "Cordaitale", "Gigantopterid"]),
-    "differentiated_teeth": "eat", "beak": ("reproduce", "plants", ["Cycad", "Bennettitale", "Conifer", "Flowering plant"]),
+    "differentiated_teeth": "range", "beak": ("reproduce", "plants", ["Cycad", "Bennettitale", "Conifer", "Flowering plant"]),
     "rumen": ("famine", "plants", ["Grass", "Sedge", "Lichen"]),  # gets by on poor food
     "dental_batteries": ("reproduce", "plants", ["Conifer", "Flowering plant", "Horsetail"]),
-    "cusped_molars": "eat", "secondary_palate": "eat",
+    "cusped_molars": "groups", "secondary_palate": "reproduce",  # teeth for many foods on many grounds; molars feed more mouths; the palate lets the young suckle and breathe
     # endocrine
     "neurosecretory_cells": "reproduce", "insulin_signalling": "famine", "diapause": ("famine", "dry"),
     "moulting_hormone": "heal", "pituitary": "reproduce", "pineal_clock": ("reproduce", "cold"),
@@ -112,7 +112,7 @@ T = {
     # excretory
     "osmoconformity": ("reproduce", "water"), "nephridia": "cure", "flame_cells": ("reproduce", "fresh"),
     "antennal_glands": ("heal", "water"), "ammonia_excretion": ("cure", "water"), "pronephros": ("found", "fresh"),
-    "malpighian_tubules": ("reproduce", "dry"), "detox_liver": "eat",  # clearing the toxins of what it eats
+    "malpighian_tubules": ("reproduce", "dry"), "detox_liver": "famine",  # a hungry animal eats what is left, bitter and toxic food too
     "gill_salt_cells": ("reproduce", "place", ["Coast"]), "glomerular_kidney": ("found", "fresh"),
     "water_saving_rectum": ("famine", "dry"), "rectal_gland": ("eat", "water"), "urea_cycle": ("reproduce", "dry"),
     "urinary_bladder": ("found", "dry"), "metanephros": ("found", "dry"),
@@ -195,7 +195,7 @@ T = {
     # foraging
     "scavenging": "famine", "active_predation": "eat", "patch_foraging": ("famine", "away"),
     "pursuit_hunting": ("eat", "plains"), "ambush_hunting": ("eat", "forest"),
-    "plant_feeding": ("famine", "plants", LAND_PLANTS), "food_caching": ("famine", "cold"), "silk_traps": "build",
+    "plant_feeding": ("famine", "plants", LAND_PLANTS), "food_caching": "famine", "silk_traps": "build",
     "omnivory_node": "famine", "stalking": ("kill", "forest"),
     "nectar_feeding_node": ("reproduce", "plants", ["Flowering plant"]),
     "fruit_eating": ("famine", "plants", ["Flowering plant", "Palm"]),
@@ -203,12 +203,12 @@ T = {
     "tool_use": ("eat", "hungry"), "persistence_hunting": ("kill", "dry"),
     "pack_hunting": ("use", ["howl"], "kill"),
     # maintenance
-    "moulting_behaviour": ("item", ["moulting_hormone"], "heal"), "basking": ("heal", "cold"),
+    "moulting_behaviour": ("item", ["moulting_hormone"], "heal"), "basking": "kin",  # basking in piles (turtles, lizards)
     "antenna_grooming": "cure", "scratching": "cure", "cleaning_stations": ("cure", "water"),
     "nest_sanitation": ("cure", "home"), "shade_seeking": ("heal", "dry"), "wound_licking": "heal",
     "skin_rubbing": "cure", "preening": ("item", ["feathers"], "heal"), "huddling": ("heal", "crowd"),
     "latrines": ("defend", "home"), "self_medication": ("heal", "forest"),  # latrines: also the border's scent marks; self-medication: bitter forest leaves and clay
-    "panting": ("escape", "dry"), "anting": "eat", "mud_wallowing": ("use", ["wallow"], "heal"),  # anting: picking up ants
+    "panting": ("escape", "dry"), "anting": "heal", "mud_wallowing": ("use", ["wallow"], "heal"),  # anting: the formic acid against parasites and sores
     "dust_bathing": "kin", "bathing": ("heal", "fresh"),  # dust baths are taken together
     # migration
     "light_following": "light", "home_range": "found", "facing_current": ("eat", "place", ["River"]),
@@ -225,7 +225,7 @@ T = {
     "mud_nests": ("build", "fresh"), "incubation": ("reproduce", "home"),
     "nest_defence": ("defend", "home"), "woven_nests": ("build", "plants", ["Grass", "Sedge", "Palm"]),
     "paper_nests": ("build", "forest"), "wax_combs": "groups", "bubble_nests": ("build", "fresh"),  # combs house a great colony
-    "colonial_nesting": ("build", "crowd"), "bowers": ("reproduce", "forest"),  # built to win a mate
+    "colonial_nesting": ("build", "crowd"), "bowers": "reproduce",  # built to win a mate
     # reproductive
     "synchronised_spawning": ("reproduce", "crowd"), "egg_sites": ("reproduce", "home"),
     "mate_guarding": ("rival", "crowd"), "egg_guarding": ("defend", "home"), "sperm_competition": ("reproduce", "crowd"),
@@ -233,7 +233,7 @@ T = {
     "female_choice": "reproduce", "nuptial_gifts": ("eat", "crowd"), "courtship_dance": "reproduce",
     "pair_bonds": ("reproduce", "crowd"), "biparental_care": ("defend", "home"),
     "brood_parasitism": ("reproduce", "away"), "leks": "groups", "alloparenting": ("defend", "crowd"),
-    "teaching": ("eat", "crowd"),
+    "teaching": ("famine", "crowd"),  # showing the young where food is when it runs short
     # resting
     "daily_rhythm": "heal", "shelter_resting": "burrow", "sleep": "heal",
     "mucus_cocoon": ("famine", "dry"), "nocturnal_refuge": ("escape", "forest"),

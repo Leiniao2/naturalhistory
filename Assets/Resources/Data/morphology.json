@@ -1720,8 +1720,8 @@
       "description": "Incisors, canines and molars for different jobs.",
       "lore": "Most reptiles and fishes have rows of similar, peg-like teeth, but mammals have a heterodont dentition: chisel-like incisors for nipping, pointed canines for gripping and stabbing, and premolars and molars for slicing and grinding. The pattern began among synapsids in the Permian. The name Dimetrodon means 'two measures of teeth', and therapsids such as the sabre-toothed gorgonopsians had clear incisors, canines and cheek teeth. Teeth of different shapes allowed precise chewing, a key to meeting the high energy needs of mammals.",
       "task": {
-        "kind": "eat",
-        "count": 5
+        "kind": "range",
+        "count": 3
       },
       "effects": {
         "killHeal": 0.1
@@ -1766,7 +1766,7 @@
       "description": "A bony roof to the mouth: breathe while chewing.",
       "lore": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water.",
       "task": {
-        "kind": "eat",
+        "kind": "reproduce",
         "count": 6
       },
       "effects": {
@@ -1846,8 +1846,8 @@
       "description": "Molars that both slice and crush (mammals).",
       "lore": "Mammal molars carry several pointed cusps arranged so that upper and lower teeth fit together precisely. In the tribosphenic molar, the ancestral pattern of marsupials and placentals, crests on the front of the lower tooth shear like scissors while an upper cusp, the protocone, grinds into a basin behind it like a pestle in a mortar. Tribosphenic-like teeth appear in the Jurassic, for example in Asfaltomylos from Argentina, though whether they arose more than once is debated. Human molars are a modified version of the same plan.",
       "task": {
-        "kind": "eat",
-        "count": 6
+        "kind": "groups",
+        "count": 7
       },
       "effects": {
         "starveResist": 0.15
@@ -2146,8 +2146,8 @@
       "description": "A liver that breaks down poisons and worn-out blood for disposal.",
       "lore": "The vertebrate liver is a large gland that processes almost everything absorbed from the gut. Its enzymes, such as the cytochrome P450 family, make poisons, drugs and plant chemicals easier to excrete, and it turns the pigment of worn-out red blood cells into bilirubin, which leaves the body in bile and colours the droppings. In land vertebrates it also converts ammonia into urea. Koalas depend on it to cope with toxic eucalyptus leaves. All living vertebrates, even lampreys and hagfish, have a liver, so it is at least as old as the first jawless fishes.",
       "task": {
-        "kind": "eat",
-        "count": 3
+        "kind": "famine",
+        "count": 2
       },
       "effects": {
         "poisonResist": 0.35

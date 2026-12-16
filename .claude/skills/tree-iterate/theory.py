@@ -22,6 +22,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[3] / "Assets" / "Resources" / "Data"
 HARD_TURNS = 25
+UNEVEN = 3  # an item is uneven when its slowest fifth of species take this many times its quickest fifth (and over HARD_TURNS)
 
 AGES = [a["id"] for a in json.load(open(DATA / "ages.json", encoding="utf-8"))["ages"]]
 AGE_TURNS = {a["id"]: a["turns"] for a in json.load(open(DATA / "ages.json", encoding="utf-8"))["ages"]}
@@ -174,6 +175,22 @@ def main(src, out, json_out=None):
         late = sum(r[2] > min(HARD_TURNS, r[5]) for r in live) / len(live)
         report.append((key, med, late, len(live), live))
     hard = sorted([r for r in report if r[1] > HARD_TURNS or r[2] > 0.5], key=lambda r: -r[1])
+
+    # Uneven: the item's own task is quick for some of its species and slow for others (a context
+    # half of them seldom meet, a moment only hunters live through): judged on the task itself,
+    # not the items before it. Fast = the quickest fifth, slow = the slowest fifth.
+    def q(xs, f):
+        xs = sorted(xs)
+        return xs[min(len(xs) - 1, int(f * len(xs)))]
+    uneven = []
+    for key, med, late, n, live in report:
+        if n < 4:
+            continue
+        own_t = [min(r[3], 999) for r in live]
+        lo, hi = q(own_t, 0.2), q(own_t, 0.8)
+        if hi > HARD_TURNS and hi >= UNEVEN * max(lo, 1):
+            uneven.append((key, lo, hi, live))
+    uneven.sort(key=lambda u: -u[2] / max(u[1], 1))
     unreachable = sorted(k for k, n in nodes.items() if n.get("task") and k not in rows)
 
     def task_text(t):
@@ -193,14 +210,23 @@ def main(src, out, json_out=None):
         worst = sorted(live, key=lambda r: -r[2])[:3]
         whys = "; ".join(f"{s} ({a}): {t:.0f}t, own {o:.0f}t {w}" for s, a, t, o, w, _ in worst)
         L.append(f"| {key} | {node['displayName']} | {node.get('age')} | {task_text(node.get('task') or {})} | {n} | {min(med, 999):.0f} | {late:.0%} | {whys} |")
+    L += [f"\n## Uneven ({len(uneven)}): quick for some species, slow for others\n",
+          "| item | name | task | quickest fifth | slowest fifth | slow species (period: own turns, why) | quick species |",
+          "|---|---|---|---|---|---|---|"]
+    for key, lo, hi, live in uneven:
+        node = nodes[key]
+        by = sorted(live, key=lambda r: r[3])
+        slow = "; ".join(f"{s} ({a}): {min(o, 999):.0f}t {w}" for s, a, _, o, w, _ in by[::-1][:3])
+        quick = ", ".join(f"{s} {o:.0f}t" for s, _, _, o, _, _ in by[:3])
+        L.append(f"| {key} | {node['displayName']} | {task_text(node.get('task') or {})} | {lo:.0f} | {min(hi, 999):.0f} | {slow} | {quick} |")
     L += [f"\n## No playable species can have it ({len(unreachable)})\n"]
     L += [f"- {k} {nodes[k]['displayName']} ({nodes[k].get('age')}): {task_text(nodes[k]['task'])}" for k in unreachable]
     L += ["\n## All items (median turns)\n", "| item | species | median | too slow for |", "|---|---|---|---|"]
     L += [f"| {k} | {n} | {min(m, 999):.0f} | {l:.0%} |" for k, m, l, n, _ in sorted(report, key=lambda r: -r[1])]
     Path(out).write_text("\n".join(L) + "\n", encoding="utf-8")
     if json_out:
-        Path(json_out).write_text(json.dumps({k: {"median": m, "late": l, "species": n} for k, m, l, n, _ in report}, indent=1), encoding="utf-8")
-    print(f"{len(hard)} hard, {len(unreachable)} no species, {len(report)} items -> {out}")
+        Path(json_out).write_text(json.dumps({k: {"median": m, "late": l, "species": n, "uneven": k in {u[0] for u in uneven}} for k, m, l, n, _ in report}, indent=1), encoding="utf-8")
+    print(f"{len(hard)} hard, {len(uneven)} uneven, {len(unreachable)} no species, {len(report)} items -> {out}")
 
 
 if __name__ == "__main__":
