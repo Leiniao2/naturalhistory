@@ -14,8 +14,8 @@ If you change a rule, change all three, regenerate the pack and run the tests on
 
 ## Board
 
-- 5 columns × 6 rows of hexes, pointy tops. Odd rows are shifted right ("odd-r").
-- Cell index = `row * 5 + col`.
+- 4 columns × 5 rows of hexes (20 cells), pointy tops. Odd rows are shifted right ("odd-r").
+- Cell index = `row * 4 + col`.
 - The neighbours of (c, r):
   - even r: (c−1,r−1) (c,r−1) (c−1,r) (c+1,r) (c−1,r+1) (c,r+1)
   - odd r: (c,r−1) (c+1,r−1) (c−1,r) (c+1,r) (c,r+1) (c+1,r+1)
@@ -188,3 +188,20 @@ Breadth-first order: a queue starting at the unit's cell, visiting neighbours in
 - **`rosterEats[age]`:** `[[hunter, prey]]` among that roster, used as the sandbox level's `eats`.
 - **`ages[]`:** `{id, zh, index}`.
 - **`abilities[id]`:** `{zh, zhDesc}`.
+
+## Events (for animation only)
+
+A game keeps a list `events` of what happened, in order, so the apps can play it back one step at a
+time: the player's action, then each wild animal's, then the upkeep. Events are not part of the
+state: `key()` ignores them, `clone()` starts with an empty list, and the solver never reads them.
+The app takes the list after each `act` / `endTurn` / `aiPhase` and clears it.
+
+| event | when | fields |
+|---|---|---|
+| `move` | a move, or the move part of an attack from another cell | unit id, species, from cell, to cell |
+| `strike` | every attack (player's or AI's) | attacker id and species, its cell when striking, target id and species, target cell, `eat` (the target was eaten whole), damage dealt, damage taken back (incl. spines), `killed` (target removed), `died` (attacker removed) |
+| `evolve` | an evolve action | unit id, old species, new species |
+| `breed` | a breed action | parent id, young id, young's cell |
+| `wither` | a unit removed in upkeep (poison, hunger) | unit id, species, cell |
+
+An AI attack from another cell gives a `move` then a `strike`.

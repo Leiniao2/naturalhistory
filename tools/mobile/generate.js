@@ -13,7 +13,7 @@ const ROOT = path.join(__dirname, "..", "..");
 require(path.join(ROOT, "tools/balance-sim/data.js"));
 require(path.join(ROOT, "tools/balance-sim/engine.js"));
 const N = globalThis.NH, D = globalThis.NH_DATA;
-const { Game, CELLS, NB } = require("./engine.js");
+const { Game, W, H, CELLS, NB } = require("./engine.js");
 
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf("--" + k); return i >= 0 ? argv[i + 1] : d; };
@@ -46,6 +46,29 @@ for (const [f, t] of D.links) {
   (parents.get(t) || parents.set(t, []).get(t)).push(f);
 }
 const alive = (s, age) => s.age <= age && s.lastAge >= age;
+
+// ---------- the campaign's lineage ----------
+// The three starting single-celled species of the main game (TerritoryManager.Starters), then the
+// longest line of descent from them, oldest first, through species the pack can use. Species the
+// pack can't use (no portrait, sessile...) are skipped: a pack species' lineage parent is its
+// nearest usable ancestor in the full tree.
+const STARTERS = ["telonema_subtile", "malawimonas_jakobiformis", "thecamonas_trahens"];
+function lineage(end = "homo_neanderthalensis") {
+  const fullParent = new Map(D.links.map(([f, t]) => [t, f]));
+  const all = new Map(D.species.map(s => [s.id, s]));
+  const usableParent = id => { let p = fullParent.get(id); while (p && !byId.has(p)) p = fullParent.get(p); return p; };
+  const memo = new Map();
+  const best = id => { // longest usable chain ending at id, ages never going back
+    if (memo.has(id)) return memo.get(id);
+    memo.set(id, [id]);
+    const p = usableParent(id);
+    const r = p && byId.get(p).age <= byId.get(id).age ? [...best(p), id] : [id];
+    memo.set(id, r); return r;
+  };
+  if (!byId.has(end)) end = ALL.filter(s => s.age === 12).map(s => s.id).sort((a, b) => best(b).length - best(a).length)[0];
+  const chain = best(end);
+  return [...STARTERS.filter(x => !chain.includes(x) && byId.has(x)), ...chain];
+}
 const poolOf = age => ALL.filter(s => alive(s, age));
 const evolveCost = (f, t) => (byId.get(f).group === byId.get(t).group ? 6 : 12);
 
@@ -54,11 +77,11 @@ function terrain(age, need) {
   // a few patches of the kinds the level's animals need, the rest of the period's ground
   const sea = age <= 3 ? 0.65 : 0.35;
   const seeds = [];
-  for (const k of need) seeds.push({ c: rnd() * 5, r: rnd() * 6, k });
-  while (seeds.length < 7) seeds.push({ c: rnd() * 5, r: rnd() * 6, k: rnd() < sea ? "SaltWater" : pick(["Plain", "Hill", "Wetland", "Rainforest", "Savanna", "Steppe", "Desert", "Mountain"]) });
+  for (const k of need) seeds.push({ c: rnd() * W, r: rnd() * H, k });
+  while (seeds.length < 5) seeds.push({ c: rnd() * W, r: rnd() * H, k: rnd() < sea ? "SaltWater" : pick(["Plain", "Hill", "Wetland", "Rainforest", "Savanna", "Steppe", "Desert", "Mountain"]) });
   const out = [];
   for (let i = 0; i < CELLS; i++) {
-    const c = i % 5 + (Math.floor(i / 5) % 2 ? 0.5 : 0), r = Math.floor(i / 5);
+    const c = i % W + (Math.floor(i / W) % 2 ? 0.5 : 0), r = Math.floor(i / W);
     let best = null, bd = 1e9;
     for (const s of seeds) { const d = (s.c - c) ** 2 + (s.r - r) ** 2 * 0.8; if (d < bd) { bd = d; best = s; } }
     out.push(best.k);
@@ -152,17 +175,27 @@ function place(t, s, taken, near) {
   return cells[0];
 }
 const dist = (a, b) => { // hex distance, odd-r
-  const ax = a % 5 - (Math.floor(a / 5) - (Math.floor(a / 5) & 1)) / 2, az = Math.floor(a / 5);
-  const bx = b % 5 - (Math.floor(b / 5) - (Math.floor(b / 5) & 1)) / 2, bz = Math.floor(b / 5);
+  const ax = a % W - (Math.floor(a / W) - (Math.floor(a / W) & 1)) / 2, az = Math.floor(a / W);
+  const bx = b % W - (Math.floor(b / W) - (Math.floor(b / W) & 1)) / 2, bz = Math.floor(b / W);
   const dx = ax - bx, dz = az - bz; return Math.max(Math.abs(dx), Math.abs(dz), Math.abs(dx + dz));
 };
 
-function candidate(age, type, tier) {
+// `fixed` (campaign): { player } plays that species; { player, from } evolves `from` into `player`
+function candidate(age, type, tier, fixed = null) {
   const pool = poolOf(age);
+  const choose = list => fixed ? (list.some(s => s.id === fixed.player) ? byId.get(fixed.player) : null) : pick(list);
   const level = { age, ep: 0, income: 2, units: [], evolve: [], eats: [] };
   let player, wild = [];
   const goal = { type };
-  if (type === "evolve") {
+  if (type === "evolve" && fixed) {
+    if (!fixed.from) return null;
+    player = byId.get(fixed.from);
+    level.evolve = [[fixed.from, fixed.player, evolveCost(fixed.from, fixed.player)]];
+    goal.species = fixed.player;
+    level.ep = Math.max(0, level.evolve[0][2] - 2 * (1 + Math.floor(rnd() * 3)) - tier);
+    level.income = 2 + Math.floor(rnd() * 2);
+    wild = shuffle(pool.filter(s => s.id !== player.id && s.id !== fixed.player && (eats(s, player) || rnd() < 0.3))).slice(0, 1 + Math.min(2, tier));
+  } else if (type === "evolve") {
     const steps = tier >= 2 && rnd() < 0.5 ? 2 : 1;
     const starts = pool.filter(s => (children.get(s.id) || []).some(c => alive(byId.get(c), age) && (steps === 1 || (children.get(c) || []).some(cc => alive(byId.get(cc), age)))));
     if (!starts.length) return null;
@@ -182,31 +215,35 @@ function candidate(age, type, tier) {
   } else if (type === "eat") {
     const hunters = pool.filter(s => ["Carnivore", "Omnivore"].includes(s.diet) && pool.some(p => eats(s, p)));
     if (!hunters.length) return null;
-    player = pick(hunters);
+    player = choose(hunters);
+    if (!player) return null;
     const prey = pool.filter(p => eats(player, p) && p.id !== player.id);
     goal.count = Math.min(prey.length >= 1 ? 1 + Math.min(2, tier) : 1, 3);
     wild = shuffle([...prey]).slice(0, goal.count + (rnd() < 0.5 ? 1 : 0));
     const threat = pool.filter(s => eats(s, player));
     if (tier >= 1 && threat.length && rnd() < 0.6) wild.push(pick(threat));
   } else if (type === "clear") {
-    player = pick(pool.filter(s => ["Carnivore", "Omnivore"].includes(s.diet)));
+    player = choose(pool.filter(s => ["Carnivore", "Omnivore"].includes(s.diet)));
     if (!player) return null;
     const foes = pool.filter(s => s.id !== player.id && N.raw(s).hp <= N.raw(player).hp * (1 + 0.15 * tier) && Math.max(s.sizeCm, player.sizeCm) <= 10 * Math.min(s.sizeCm, player.sizeCm));
     if (!foes.length) return null;
     wild = shuffle([...foes]).slice(0, 1 + Math.min(2, tier));
     if (tier >= 2 && rnd() < 0.5) level.units.push({ s: player.id, side: 0, cell: -1 });
   } else if (type === "spread") {
-    player = pick(pool.filter(s => !["Carnivore"].includes(s.diet)));
+    player = choose(pool.filter(s => !["Carnivore"].includes(s.diet)));
+    if (!player) return null;
     goal.count = 3 + Math.min(2, tier);
     level.ep = 4 + Math.floor(rnd() * 6); level.income = 3 + Math.floor(rnd() * 3);
     const threat = pool.filter(s => eats(s, player));
     wild = threat.length && tier >= 1 ? [pick(threat)] : [];
   } else if (type === "reach") {
-    player = pick(pool);
+    player = choose(pool);
+    if (!player) return null;
     const threat = pool.filter(s => eats(s, player) || (s.diet === "Carnivore" && Math.max(s.sizeCm, player.sizeCm) <= 10 * Math.min(s.sizeCm, player.sizeCm)));
     wild = shuffle([...threat]).slice(0, Math.min(3, tier + 1));
   } else if (type === "survive") {
-    player = pick(pool);
+    player = choose(pool);
+    if (!player) return null;
     const threat = pool.filter(s => eats(s, player));
     if (!threat.length) return null;
     wild = shuffle([...threat]).slice(0, 1 + Math.min(2, tier));
@@ -232,7 +269,7 @@ function candidate(age, type, tier) {
     units.push({ s: w.id, side: 1, cell: c });
   }
   if (type === "reach") {
-    const far = [...home].filter(c => dist(c, pc) >= 4 && !taken.has(c));
+    const far = [...home].filter(c => dist(c, pc) >= 3 && !taken.has(c));
     if (!far.length) return null;
     goal.cell = pick(far);
   }
@@ -246,17 +283,20 @@ function candidate(age, type, tier) {
 }
 
 // ---------- the campaign ----------
+// The campaign follows lineage(): every species on it gets levels in its own period, oldest first.
+// A species' first level evolves its predecessor into it (the three starters just play); its other
+// levels play it with the other goals.
 const PLAN = [ // levels per period: 100
-  [0, 6], [1, 9], [2, 8], [3, 7], [4, 9], [5, 8], [6, 8], [7, 8], [8, 8], [9, 8], [10, 7], [11, 7], [12, 7]];
-const TUTORIAL = ["reach", "eat", "spread", "evolve", "clear", "survive"];
+  [0, 8], [1, 8], [2, 7], [3, 7], [4, 8], [5, 8], [6, 8], [7, 7], [8, 8], [9, 7], [10, 8], [11, 7], [12, 9]];
+const TUTORIAL = ["reach", "eat", "spread", "clear", "survive"];
 const CYCLE = ["evolve", "eat", "reach", "clear", "spread", "survive", "evolve", "clear", "eat"];
 
-function build(age, type, n, difficulty, tries = 40) {
+function build(age, type, n, difficulty, tries = 40, fixed = null) {
   // `difficulty` 0..1: the wanted share of careless games lost
   let best = null;
   const tier = Math.min(3, Math.floor(difficulty * 4));
   for (let k = 0; k < tries; k++) {
-    const lv = candidate(age, type, tier);
+    const lv = candidate(age, type, tier, fixed);
     if (!lv) continue;
     const sp = speciesTable(lv.species);
     lv.limit = 12; lv.par = 99;
@@ -279,17 +319,30 @@ function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const levels = [];
   let n = 0;
+  const line = lineage();
+  const plays = CYCLE.filter(t => t !== "evolve");
   for (const [age, count] of PLAN) {
+    const nodes = line.filter(id => byId.get(id).age === age);
+    if (nodes.length > count) throw new Error(`${D.ages[age]}: ${nodes.length} lineage species, ${count} levels`);
+    const per = nodes.map(() => 1);
+    for (let i = 0, extra = count - nodes.length; extra > 0; i = (i + 1) % nodes.length, extra--) per[nodes.length - 1 - i]++;
+    const slots = nodes.flatMap((id, i) => Array.from({ length: per[i] }, (_, k) =>
+      ({ player: id, from: k === 0 && !STARTERS.includes(id) ? line[line.indexOf(id) - 1] : null })));
+    let turn = 0;
     for (let k = 0; k < count; k++) {
       n++;
-      const type = age === 0 ? TUTORIAL[k] : CYCLE[(k + age) % CYCLE.length];
-      const difficulty = age === 0 ? 0.05 + 0.05 * k : Math.min(0.97, 0.25 + 0.7 * (n / 100) + 0.08 * (k / count));
-      let lv = build(age, type, n, difficulty);
-      for (const alt of CYCLE) { if (lv) break; lv = build(age, alt, n, difficulty); }
-      if (!lv) throw new Error(`no level for ${D.ages[age]} #${k}`);
+      const fixed = slots[k];
+      const order = fixed.from ? ["evolve"] : [];
+      const list = age === 0 ? TUTORIAL : plays;
+      for (let j = 0; j < list.length; j++) order.push(list[(turn + j + (age === 0 ? 0 : age)) % list.length]);
+      if (!fixed.from) turn++;
+      const difficulty = age === 0 ? 0.05 + 0.04 * k : Math.min(0.97, 0.25 + 0.7 * (n / 100) + 0.08 * (k / count));
+      let lv = null;
+      for (const type of order) { lv = build(age, type, n, difficulty, age === 0 ? 80 : 40, fixed); if (lv) break; }
+      if (!lv) throw new Error(`no level for ${D.ages[age]} #${k} (${fixed.from || ""} → ${fixed.player})`);
       lv.id = "c" + n;
       levels.push(lv);
-      process.stdout.write(`${n} ${D.ages[age]} ${lv.goal.type} par ${lv.par}/${lv.limit} hard ${lv.difficulty}\n`);
+      process.stdout.write(`${n} ${D.ages[age]} ${fixed.player} ${lv.goal.type} par ${lv.par}/${lv.limit} hard ${lv.difficulty}\n`);
     }
   }
   const endless = [];
@@ -363,5 +416,8 @@ function vectors(list) {
   return out;
 }
 
-if (require.main === module) (argv.includes("--repack") ? repack : main)();
+if (require.main === module) {
+  if (argv.includes("--lineage")) { for (const id of lineage()) { const x = byId.get(id); console.log(x.age, x.lastAge, id, x.zh || "", x.diet, x.habitats.join("/")); } }
+  else (argv.includes("--repack") ? repack : main)();
+}
 module.exports = { solve, candidate, Game };

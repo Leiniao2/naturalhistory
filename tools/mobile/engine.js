@@ -2,7 +2,7 @@
 // this exactly. Recorded games in pack/vectors.json check that.
 "use strict";
 
-const W = 5, H = 6, CELLS = W * H;
+const W = 4, H = 5, CELLS = W * H;
 const NB_EVEN = [[-1, -1], [0, -1], [-1, 0], [1, 0], [-1, 1], [0, 1]];
 const NB_ODD = [[0, -1], [1, -1], [-1, 0], [1, 0], [0, 1], [1, 1]];
 const NB = [];
