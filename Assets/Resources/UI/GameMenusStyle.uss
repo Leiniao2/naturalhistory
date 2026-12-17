@@ -1852,6 +1852,52 @@
     margin-right: 0;
 }
 
+/* ---------- Pinyin input (PinyinInput): the spelling and its candidates under a text box ---------- */
+
+.pinyin-box {
+    position: absolute;
+    flex-direction: column;
+    padding: 6px 10px 8px 10px;
+    background-color: rgb(16, 22, 18);
+    border-width: 1px;
+    border-color: rgb(190, 154, 88);
+    border-radius: 4px;
+}
+
+.pinyin-spelling {
+    font-size: 15px;
+    color: rgb(200, 186, 150);
+    margin-bottom: 4px;
+}
+
+.pinyin-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 640px;
+}
+
+.pinyin-item {
+    font-size: 19px;
+    color: rgb(235, 228, 205);
+    margin-right: 14px;
+}
+
+.pinyin-item-first {
+    color: rgb(255, 225, 120);
+}
+
+/* 中 or 英 at the right end of the text box while a Chinese input method is on */
+.pinyin-mode {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    -unity-text-align: middle-center;
+    color: rgb(226, 196, 128);
+    background-color: rgba(190, 154, 88, 0.2);
+    border-radius: 3px;
+}
+
 /* ---------- Encyclopedia ---------- */
 
 .encyclopedia-search {

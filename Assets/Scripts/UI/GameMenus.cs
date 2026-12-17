@@ -104,6 +104,7 @@ namespace NaturalHistory.UI
                 else root.RegisterCallback<AttachToPanelEvent>(e => e.destinationPanel.visualTree.styleSheets.Add(controls));
             }
             root.pickingMode = PickingMode.Ignore;
+            gameObject.AddComponent<PinyinInput>().Init(root); // Chinese in the text boxes (the system's input methods give the Mac player no keys)
             LocalizedUI.Register(root); // before the panels fill in their own text
 
             epLabel      = root.Q<Label>("ep-label");
@@ -412,7 +413,7 @@ namespace NaturalHistory.UI
             if (intro != null && intro.IsOpen) { intro.Update(); mainMenu.Update(); UpdateMapInput(); return; }
             if (loading.IsOpen) { loading.HandleKeys(); if (loading.Covering) climateNotice.Update(); return; } // browsing species / Continue while it is up
             if (wonderPanel.IsOpen) { wonderPanel.Update(); UpdateMapInput(); return; } // a wonder's screen has the keys
-            if (Input.GetKeyDown(KeyCode.Escape)) HandleEscape();
+            if (Input.GetKeyDown(KeyCode.Escape) && !PinyinInput.TookEscape) HandleEscape(); // (not when it dropped a pinyin spelling)
             if (Input.GetKeyDown(KeyCode.BackQuote) && !Typing()) adminPanel.Toggle();
             if (Input.GetKeyDown(KeyCode.U) && !AnyModalOpen()) UnderView.Toggle();    // the layer under sea level
             if (Input.GetKeyDown(KeyCode.K) && !AnyModalOpen()) UnderView.ToggleSky(); // the sky layer
