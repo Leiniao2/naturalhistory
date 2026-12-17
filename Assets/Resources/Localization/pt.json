@@ -38795,6 +38795,22 @@
   {
    "k": "the open sea",
    "v": "o mar aberto"
+  },
+  {
+   "k": "{0} died out: your EP is below 0 and the upkeep of your animals is more than you earn.",
+   "v": "{0} extinguiu-se: os teus EP estão abaixo de 0 e a manutenção dos teus animais excede os teus rendimentos."
+  },
+  {
+   "k": "End the turn: the world moves on. You earn {0} EP and your animals' upkeep costs {1} EP.",
+   "v": "Terminar o turno: o mundo avança. Ganhas {0} EP e a manutenção dos teus animais custa {1} EP."
+  },
+  {
+   "k": "End the turn: the world moves on.",
+   "v": "Terminar o turno: o mundo avança."
+  },
+  {
+   "k": "EP {0} ({1})",
+   "v": "EP {0} ({1})"
   }
  ]
 }

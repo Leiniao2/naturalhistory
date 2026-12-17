@@ -182,9 +182,9 @@ namespace NaturalHistory.World
                 case "no_snakes":            if (!land) return false;
                                              e.poisonResist += 0.5f * s; return true;
                 // Iapetus
-                case "graptolite_drift":     if (!Salt(cell)) return false;
+                case "dobs_linn":            if (!Salt(cell)) return false;
                                              e.breedDiscount += 0.25f * s; return true;
-                case "giant_nautiloids":     if (!Salt(cell)) return false;
+                case "taconic_arc":          if (!Salt(cell)) return false;
                                              e.killHeal += 0.2f * s; return true;
                 case "iapetus_suture":       if (!OnBorder(g.Owner, cell, Niches.HoldLayer(g.Layer, cell))) return false;
                                              e.guard += 0.15f * s; e.counterBoost += 0.15f * s; return true;

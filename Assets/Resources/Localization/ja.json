@@ -41011,6 +41011,22 @@
   {
    "k": "the open sea",
    "v": "外洋"
+  },
+  {
+   "k": "{0} died out: your EP is below 0 and the upkeep of your animals is more than you earn.",
+   "v": "{0}が絶滅した：EP が 0 を下回り、動物の維持費が収入を上回っている。"
+  },
+  {
+   "k": "End the turn: the world moves on. You earn {0} EP and your animals' upkeep costs {1} EP.",
+   "v": "ターン終了：世界が先へ進む。{0} EP を得て、動物の維持費は {1} EP。"
+  },
+  {
+   "k": "End the turn: the world moves on.",
+   "v": "ターン終了：世界が先へ進む。"
+  },
+  {
+   "k": "EP {0} ({1})",
+   "v": "EP {0}（{1}）"
   }
  ]
 }

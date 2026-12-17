@@ -1388,13 +1388,13 @@
       ],
       "abilities": [
         {
-          "id": "graptolite_drift",
+          "id": "dobs_linn",
           "name": "Dob's Linn",
           "description": "In salt water, reproducing costs 25% less EP.",
           "early": true
         },
         {
-          "id": "giant_nautiloids",
+          "id": "taconic_arc",
           "name": "Taconic Arc",
           "description": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
           "early": true

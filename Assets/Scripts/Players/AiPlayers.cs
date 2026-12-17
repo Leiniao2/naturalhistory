@@ -102,7 +102,7 @@ namespace NaturalHistory.Players
         }
 
         public void AddPoints(int player, int amount) { points[player] = Points(player) + amount; Changed?.Invoke(); }
-        public void Spend(int player, int amount)     { points[player] = Mathf.Max(0, Points(player) - amount); Changed?.Invoke(); }
+        public void Spend(int player, int amount)     { points[player] = Mathf.Max(Mathf.Min(0, Points(player)), Points(player) - amount); Changed?.Invoke(); }
 
         private void ResetPoints() => points.Clear();
 
@@ -178,7 +178,11 @@ namespace NaturalHistory.Players
             rng = new System.Random((HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0) ^ (turn * 7919));
             var players = PlayerManager.Instance != null ? PlayerManager.Instance.Players.Where(p => !p.IsHuman).ToList() : new List<Player>();
             if (turn > 1)
-                foreach (var p in players) AddPoints(p.Index, Income(p));
+                foreach (var p in players)
+                {
+                    AddPoints(p.Index, Income(p) - Upkeep.For(p)); // its groups' upkeep, as for the human
+                    Upkeep.Settle(p, Points(p.Index), () => Income(p));
+                }
             frameTime.Restart();
             foreach (var p in players)
             {
@@ -419,6 +423,9 @@ namespace NaturalHistory.Players
             if (Evolution.TurnsUntilReproduce(copy) > 0 || !Evolution.CanAffordReproduce(copy)) return false;
             // it breeds only when it needs to (it used to breed whenever it had EP to spare, filling the map):
             if (!NeedsYoung(copy, mood, st)) return false;
+            // ... and not when the young's upkeep would leave it earning nothing (Upkeep)
+            var owner = PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == copy.player);
+            if (owner != null && Income(owner) - Upkeep.For(owner) - Upkeep.Of(GameDataLoader.GetSpecies(copy.species)) <= 0) return false;
             var cells = Evolution.ReproduceCells(copy);
             if (cells.Count == 0) return false;
             return Evolution.Reproduce(copy, out _, cells[0]);

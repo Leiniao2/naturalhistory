@@ -514,7 +514,9 @@ namespace NaturalHistory.UI
                 int waiting = UnitCycle.Instance != null ? UnitCycle.Instance.PendingCount : 0;
                 return waiting > 0
                     ? Loc.F("On to the next animal awaiting orders ({0} waiting). Shift+click or Shift+Enter ends the turn regardless.", waiting)
-                    : Loc.F("End the turn: the world moves on, and you get {0} EP.", ProgressionManager.Instance != null ? ProgressionManager.Instance.Income : 0);
+                    : ProgressionManager.Instance is ProgressionManager pm
+                        ? Loc.F("End the turn: the world moves on. You earn {0} EP and your animals' upkeep costs {1} EP.", pm.Income, pm.Upkeep)
+                        : Loc.T("End the turn: the world moves on.");
             });
             foreach (var (name, layer) in new[] { ("sky-button", MapLayer.Sky), ("surface-button", MapLayer.Surface), ("under-button", MapLayer.Under) })
                 Hint(root.Q(name), () => Loc.F("Show the {0} layer. Each layer has animals and territory of its own: holding the ground doesn't hold the sky above it or the burrows below.", LayerName(layer)));

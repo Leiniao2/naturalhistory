@@ -39263,6 +39263,22 @@
   {
    "k": "the open sea",
    "v": "먼바다"
+  },
+  {
+   "k": "{0} died out: your EP is below 0 and the upkeep of your animals is more than you earn.",
+   "v": "{0}이(가) 멸종했다: EP가 0 아래이고 동물 유지비가 수입보다 많다."
+  },
+  {
+   "k": "End the turn: the world moves on. You earn {0} EP and your animals' upkeep costs {1} EP.",
+   "v": "턴 종료: 세계가 앞으로 나아간다. {0} EP를 얻고, 동물 유지비는 {1} EP다."
+  },
+  {
+   "k": "End the turn: the world moves on.",
+   "v": "턴 종료: 세계가 앞으로 나아간다."
+  },
+  {
+   "k": "EP {0} ({1})",
+   "v": "EP {0} ({1})"
   }
  ]
 }

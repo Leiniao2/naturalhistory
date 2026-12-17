@@ -480,7 +480,8 @@ namespace NaturalHistory.UI
 
         private void OnProgressionChanged()
         {
-            if (epLabel != null && Progression != null) epLabel.text = Loc.F("EP {0} (+{1})", Progression.EvolutionPoints, Progression.Income);
+            if (epLabel != null && Progression != null) // what the next turn brings after the animals' upkeep
+                epLabel.text = Loc.F("EP {0} ({1})", Progression.EvolutionPoints, Progression.NetIncome >= 0 ? "+" + Progression.NetIncome : "−" + -Progression.NetIncome);
             if (treePanel != null && treePanel.IsOpen) treePanel.Refresh();
             if (zoologyPanel != null && zoologyPanel.IsOpen) zoologyPanel.Refresh();
         }

@@ -69,6 +69,10 @@ namespace NaturalHistory.Progression
             }
         }
 
+        // EP the human player's groups cost each turn (Upkeep), and what the turn brings after it
+        public int Upkeep => Progression.Upkeep.For(Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null);
+        public int NetIncome => Income - Upkeep;
+
         // Species the human player has seen (a first sighting earns DiscoveryReward)
         private readonly HashSet<string> discovered = new();
         public IEnumerable<string> Discovered => discovered;
@@ -114,7 +118,8 @@ namespace NaturalHistory.Progression
         {
             RequestDiscovery(); // groups have moved
             if (turn <= 1) return;
-            EvolutionPoints += Income;
+            EvolutionPoints += NetIncome;
+            Progression.Upkeep.Settle(Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null, EvolutionPoints, () => Income); // in debt and still falling: groups die out
             Changed?.Invoke();
         }
 
@@ -244,7 +249,7 @@ namespace NaturalHistory.Progression
         public void SpendPoints(int amount)
         {
             if (amount <= 0) return;
-            EvolutionPoints = Mathf.Max(0, EvolutionPoints - amount);
+            EvolutionPoints = Mathf.Max(Mathf.Min(0, EvolutionPoints), EvolutionPoints - amount); // not below 0 (nor lifting a debt to 0)
             Changed?.Invoke();
         }
 

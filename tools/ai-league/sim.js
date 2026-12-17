@@ -12,6 +12,9 @@
 //   - evolving along a link whose target lives by this period: 6 EP within a group, 12 to another
 //   - founding a habitat center: the group settles (it is gone), more than 3 tiles from any other
 //     center, for its birth price (FoundCost)
+//   - upkeep (Progression/Upkeep.cs): each group costs 1 + the species before it back to a root of
+//     the evolution tree, in flat EP (so over the period factor here) a turn, taken with the income;
+//     while EP is below 0 and the income doesn't cover it, the costliest groups die out
 //   - raiding: walking onto a rival's center takes it over
 //   - wild animals (one more side): strike back, hunt their prey, otherwise stay
 // Left out: tree items, bioworks, realm abilities, discoveries, fog, the sky layer, disasters,
@@ -79,6 +82,11 @@ for (const [f, t] of D.links) {
   if (!parents.has(t)) parents.set(t, []); parents.get(t).push(f);
   if (!children.has(f)) children.set(f, []); children.get(f).push(t);
 }
+const depthCache = new Map();
+function depthOf(id) { // species before it back to a root (Upkeep.Depth)
+  if (!depthCache.has(id)) { let n = 0; for (let at = id; parents.has(at) && n < 1000; at = parents.get(at)[0]) n++; depthCache.set(id, n); }
+  return depthCache.get(id);
+}
 const periodCache = new Map();
 function period(age) {
   if (periodCache.has(age)) return periodCache.get(age);
@@ -129,7 +137,7 @@ function playGame(opts) {
       ep: START_POINTS, centers: [], lastBred: new Map(), born: new Map(),
       stats: { evolve: 0, attackWild: 0, attackPlayer: 0, raid: 0, found: 0, reproduce: 0, move: 0, idle: 0,
                killWild: 0, killPlayer: 0, lostToWild: 0, lostToPlayer: 0, diedAttacking: 0, attrition: 0, epEarned: 0, epSpent: 0,
-               centersLost: 0, centersTaken: 0 },
+               centersLost: 0, centersTaken: 0, upkeep: 0, diedOut: 0 },
       rows: [],
     };
   });
@@ -180,6 +188,15 @@ function playGame(opts) {
   const landforms = c => { const set = new Set(); for (let i = 0; i < w * h; i++) if (game.dist(i, c) <= CENTER_RANGE) set.add(LANDFORM[game.cells[i].kind] || "plain"); return set.size; };
   const income = seat => seat.centers.reduce((t, c) => t + CENTER_BASE + PER_LANDFORM * landforms(c), 0);
   const starving = g => N.P.starvation && !game.hasFood(g);
+  const upkeepOf = def => (1 + depthOf(def.id)) / factor; // flat EP, in this file's Ediacaran EP
+  const upkeep = seat => groupsOf(seat.i).reduce((t, g) => t + upkeepOf(g.def), 0);
+  // in debt and still falling: the costliest group (the weakest of those) dies out, until the EP grows again
+  function settle(seat) {
+    while (seat.ep < 0 && groupsOf(seat.i).length && income(seat) - upkeep(seat) <= 0) {
+      const g = groupsOf(seat.i).sort((a, b) => upkeepOf(b.def) - upkeepOf(a.def) || a.hp - b.hp)[0];
+      game.remove(g); seat.stats.diedOut++;
+    }
+  }
 
   // a strike, with who killed whom counted
   function strike(g, tile) {
@@ -314,6 +331,7 @@ function playGame(opts) {
     if (game.turn - last < REPRODUCE_COOLDOWN || (seat.born.get(g.uid) ?? -99) === game.turn) return false;
     const cost = birthCost(g);
     if (seat.ep < cost) return false;
+    if (income(seat) - upkeep(seat) - upkeepOf(g.def) <= 0) return false; // the young's upkeep would leave it earning nothing
     const sure = st.spendReserve >= 0 && seat.ep - cost >= st.spendReserve;
     if (!sure && r() > st.reproduceBase + st.reproduceByExpansion * seat.mood.expansion) return false;
     const cells = game.nb[g.cell].filter(n => N.canPlace(g.def, game.cells[n], age) && game.openTo(n, g) && game.nicheFree(g.def, n)
@@ -417,7 +435,11 @@ function playGame(opts) {
   // ----- the turns -----
   let t = 0;
   for (; t < turns; t++) {
-    if (t > 0) for (const s of seats) { const inc = income(s); s.ep += inc; s.stats.epEarned += inc; }
+    if (t > 0) for (const s of seats) {
+      const inc = income(s), up = upkeep(s);
+      s.ep += inc - up; s.stats.epEarned += inc; s.stats.upkeep += up;
+      settle(s);
+    }
     snapshot();
     const order = seats.map(s => s.i);
     for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }

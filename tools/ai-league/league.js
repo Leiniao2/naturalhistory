@@ -79,7 +79,7 @@ function interval(wins, n) { // Wilson 95%
 }
 
 const STAT_KEYS = ["evolve", "attackWild", "attackPlayer", "raid", "found", "reproduce", "move", "idle", "killWild", "killPlayer",
-  "lostToWild", "lostToPlayer", "diedAttacking", "attrition", "epEarned", "epSpent", "centersLost", "centersTaken"];
+  "lostToWild", "lostToPlayer", "diedAttacking", "attrition", "epEarned", "epSpent", "centersLost", "centersTaken", "upkeep", "diedOut"];
 
 function summarize(results, A, B) {
   let winsA = 0, decided = 0, shareA = 0;
