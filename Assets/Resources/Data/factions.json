@@ -249,9 +249,9 @@
       ],
       "abilities": [
         {
-          "id": "ancient_craton",
-          "name": "Ancient Craton",
-          "description": "10% less damage taken in your territory.",
+          "id": "serengeti",
+          "name": "Serengeti",
+          "description": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
           "early": true
         },
         {
@@ -325,7 +325,7 @@
         {
           "id": "endless_forms",
           "name": "Endless Forms",
-          "description": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
+          "description": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function or Behavior, free.",
           "early": true
         },
         {
@@ -337,7 +337,7 @@
         {
           "id": "garden_of_species",
           "name": "Garden of Species",
-          "description": "3% less damage taken for every 3 species you have (up to 12%).",
+          "description": "Each new period lets you hold one more species at once (up to +12).",
           "early": true
         }
       ]
@@ -792,9 +792,9 @@
       ],
       "abilities": [
         {
-          "id": "cold_hunting_grounds",
-          "name": "Cold Hunting Grounds",
-          "description": "On tiles averaging below 5 °C: +10% attack.",
+          "id": "putorana_plateau",
+          "name": "Putorana Plateau",
+          "description": "When a natural disaster hurts one of your groups and it lives, its species gains 3 random Functions and 3 random Behaviors, and evolving costs no EP for the rest of that turn.",
           "early": true
         },
         {
@@ -1139,9 +1139,9 @@
           "early": false
         },
         {
-          "id": "northern_seasons",
-          "name": "Northern Seasons",
-          "description": "On tiles averaging below 15 °C: 30% less HP lost to hunger.",
+          "id": "grande_coupure",
+          "name": "Grande Coupure",
+          "description": "For the first 5 turns of each new period, your groups have +2 actions.",
           "early": true
         }
       ]
@@ -1263,7 +1263,7 @@
         {
           "id": "world_ocean",
           "name": "World Ocean",
-          "description": "+1 vision in salt water.",
+          "description": "Your animals see 1 tile further in the direction of their last step.",
           "early": true
         },
         {
@@ -1456,7 +1456,7 @@
         {
           "id": "armoured_fishes",
           "name": "Hunsrück Slate",
-          "description": "In water: 20% less damage taken back when attacking.",
+          "description": "Your animals take only a quarter of the usual damage back when they attack.",
           "early": true
         },
         {
@@ -1583,7 +1583,7 @@
         {
           "id": "nama_reefs",
           "name": "Nama Reefs",
-          "description": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
+          "description": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
           "early": true
         },
         {

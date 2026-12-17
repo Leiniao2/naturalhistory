@@ -37,9 +37,13 @@ namespace NaturalHistory.World
                             Tame = "fertile_crescent", OthersReappear = "bering_land_bridge", FreeActions = "ink_and_lightning",
                             FedAround = "billabongs", FreePassage = "open_continent", SpeciesFinds = "linnaean_catalogue",
                             GroundFinds = "huttons_unconformity", CalvingSeason = "calving_season", NoDisasters = "kellwasser_survivors",
-                            Exchange = "seaway_exchange", DoubleWorks = "great_carbonate_bank";
+                            Exchange = "seaway_exchange", DoubleWorks = "great_carbonate_bank",
+                            EasyWonders = "nama_reefs", MoreSpecies = "garden_of_species", PeriodDash = "grande_coupure",
+                            SightAhead = "world_ocean", CounterQuarter = "armoured_fishes", DisasterForms = "putorana_plateau",
+                            FedAfar = "serengeti";
         private static readonly HashSet<string> OneOfAKind = new() { AheadOfTime, KeepBuilders, RandomTraits, Tame, OthersReappear, FreeActions,
-            FedAround, FreePassage, SpeciesFinds, GroundFinds, CalvingSeason, NoDisasters, Exchange, DoubleWorks };
+            FedAround, FreePassage, SpeciesFinds, GroundFinds, CalvingSeason, NoDisasters, Exchange, DoubleWorks,
+            EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar };
         public static bool Has(Player player, string id) => Share(player, id) > 0f;
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
@@ -106,18 +110,11 @@ namespace NaturalHistory.World
                 case "himalaya":             if (!land) return false; // land animals up mountains, no hardship there (ColonyGroup.ClimbsMountain, TerrainStress)
                                              e.mountainClimb = true; return true;
                 // Afrotropic (homeGuard: Combat checks the territory; friendGuard: a friend next to it)
-                case "ancient_craton":       e.homeGuard += 0.1f * s; return true;
                 case "sahara_pump":          if (!land || !DesertEdge(cell)) return false;
                                              e.attackBoost += 0.1f * s; return true;
                 // Neotropic
                 case "amazon_rivers":        if (!cell.HasRiver) return false;
                                              e.attackBoost += 0.1f * s; e.guard += 0.1f * s; return true;
-                case "garden_of_species":
-                {
-                    int threes = Mathf.Min(SpeciesOf(g.Owner) / 3, 4);
-                    if (threes <= 0) return false;
-                    e.guard += 0.03f * threes * s; return true;
-                }
                 // Australasia
                 case "ediacara_hills":       if (!ShallowSeabed(cell)) return false;
                                              e.freeBreed = true; return true;
@@ -138,8 +135,6 @@ namespace NaturalHistory.World
                                              e.guard += 0.15f * s; e.heal += 0.1f * s; return true;
                 // (caledonian_collision: AttackBoost, on a foe in its own territory)
                 // Siberia
-                case "cold_hunting_grounds": if (Temperature(cell) >= 5f) return false;
-                                             e.attackBoost += 0.1f * s; return true;
                 case "siberian_traps":       if (!Hot(cell) && !Neighbors(cell).Any(Hot)) return false;
                                              e.attackBoost += 0.2f * s; e.guard += 0.2f * s; return true;
                 // Cathaysia
@@ -163,16 +158,12 @@ namespace NaturalHistory.World
                 // Laurasia (holarctic: AtCenters)
                 case "temperate_woodland":   { float t = Temperature(cell); if (!land || t < 5f || t > 20f) return false; }
                                              e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
-                case "northern_seasons":     if (Temperature(cell) >= 15f) return false;
-                                             e.starveResist += 0.3f * s; return true;
                 // Tethys
                 case "warm_seaway":          if (!Salt(cell) || Temperature(cell) < 22f) return false;
                                              e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
                 case "mediterranean_remnant": if (!land || !Neighbors(cell).Any(Salt)) return false;
                                              e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
                 // Panthalassa
-                case "world_ocean":          if (!Salt(cell)) return false;
-                                             e.vision += 1; return true;
                 case "ring_of_fire":         if (!Hot(cell)) return false;
                                              e.starveResist += 0.5f * s; e.heal += 0.15f * s; return true;
                 // Zealandia
@@ -198,8 +189,7 @@ namespace NaturalHistory.World
                 // Rheic
                 case "reef_crevices":        if (!ShallowSeabed(cell) && cell.Feature != TerrainFeature.Reef) return false;
                                              e.swallowImmune = true; return true;
-                case "armoured_fishes":      if (land) return false;
-                                             e.counterResist += 0.2f * s; return true;
+                case CounterQuarter:         e.counterQuarter = true; return true; // (Combat.CounterTaken)
                 // Ural
                 case "uralian_seaway":       if (!Salt(cell)) return false;
                                              e.holdImmune = true; e.guard += 0.05f * s; return true;
@@ -214,12 +204,6 @@ namespace NaturalHistory.World
                 // Mozambique Ocean (gondwana_assembly: Income)
                 case "first_predators":      if (!cell.IsWater || cell.Under is not (UnderKind.Seabed or UnderKind.DeepSeabed)) return false;
                                              e.freeHunt = true; return true;
-                case "nama_reefs":
-                {
-                    int friends = ShallowSeabed(cell) ? Mathf.Min(FriendsNextTo(g), 3) : 0;
-                    if (friends <= 0) return false;
-                    e.guard += 0.05f * friends * s; return true;
-                }
                 // Mongol-Okhotsk (closing_jaws: OnTurnBegin)
                 case "closing_gulf":         if (!Salt(cell) || !Neighbors(cell).Any(n => !n.IsWater)) return false;
                                              e.attackBoost += 0.1f * s; e.guard += 0.05f * s; return true;
@@ -279,15 +263,6 @@ namespace NaturalHistory.World
             return territory != null && territory.Centers.Any(c => c.Owner != null && c.Owner.Index == player.Index && c.Cell != null && territory.Distance(c.Cell, cell) <= 1);
         }
 
-        // The player's other groups on the tiles next to g's (nama_reefs)
-        private static int FriendsNextTo(ColonyGroup g)
-        {
-            var colonies = SpeciesColonies.Instance;
-            var territory = TerritoryManager.Instance;
-            if (colonies == null || territory == null) return 0;
-            return colonies.Groups.Count(o => o != null && o != g && o.Owner != null && o.Owner.Index == g.Owner.Index
-                                              && o.Cell != null && territory.Distance(o.Cell, g.Cell) == 1);
-        }
         // In the player's territory, in that layer (a territory to each, TerritoryManager)
         private static bool InOwnTerritory(Player player, HexCell cell, MapLayer layer)
         {
@@ -313,20 +288,17 @@ namespace NaturalHistory.World
             return false;
         }
 
-        private static int SpeciesOf(Player player) =>
-            EvolutionManager.Instance != null ? EvolutionManager.Instance.CopiesOf(player).Select(c => c.species).Distinct().Count() : 0;
-
         private static int GroupsOf(Player player, SpeciesDefinition def) =>
             EvolutionManager.Instance != null && def != null ? EvolutionManager.Instance.CopiesOf(player).Count(c => c.species == def.id && c.group != null) : 0;
 
         // The first 3 turns of a period after the one the game started in (recovery_pioneers)
-        private static bool Recovering
+        private static bool Recovering => NewPeriodTurn(3);
+
+        // Within the first `turns` turns of a period after the one the game started in
+        private static bool NewPeriodTurn(int turns)
         {
-            get
-            {
-                var ages = AgeManager.Instance;
-                return ages != null && ages.CurrentAge > GameOptions.StartAge && ages.TurnInAge <= 3;
-            }
+            var ages = AgeManager.Instance;
+            return ages != null && ages.CurrentAge > GameOptions.StartAge && ages.TurnInAge <= turns;
         }
 
         // Tiles of the land mass `cell` is part of (island_radiation), found once a map and coastline
@@ -591,6 +563,13 @@ namespace NaturalHistory.World
         //  kellwasser_survivors (NoDisasters): DisasterEffects.OnStruck
         //  seaway_exchange (Exchange): OnTurnBegin (Exchanges)
         //  great_carbonate_bank (DoubleWorks): Bioworks' effects (WorksFactor)
+        //  nama_reefs (EasyWonders): Victory.Need and the wonder's EP (WonderEase, WonderRewardFactor)
+        //  garden_of_species (MoreSpecies): EvolutionManager.SpeciesCap (ExtraSpecies)
+        //  grande_coupure (PeriodDash): ColonyGroup.BeginTurn (PeriodMoves)
+        //  world_ocean (SightAhead): FogOfWar's sight (SeenAhead), after ColonyGroup's last step
+        //  armoured_fishes (CounterQuarter): Apply, TraitEffects.counterQuarter, Combat.CounterTaken
+        //  putorana_plateau (DisasterForms): DisasterEffects.OnStruck (StruckByDisaster), EvolutionManager.EvolveCostFor (FreeEvolving)
+        //  serengeti (FedAfar): Diets.StarvingAt (FedWithin)
 
         // Periods past the current one the player may evolve into (chengjiang)
         public static int PeriodsAhead(Player player) => Has(player, AheadOfTime) ? 1 : 0;
@@ -629,30 +608,121 @@ namespace NaturalHistory.World
         }
 
         // endless_forms: a new animal of the player's (founded, born, evolved, brought back, taken
-        // over or tamed) gives its species one Function and one Behavior it can have now, at random, free.
+        // over or tamed) gives its species one Function or one Behavior it can have now, at random, free.
         // `announce` false: quietly, for the animals the game itself places (the founders a game begins
         // with), so a new game or a save of its first turn doesn't open on a string of these messages
         public static void NewIndividual(Player player, string speciesId, bool announce = true)
         {
             if (!Has(player, RandomTraits)) return;
+            GiveRandomItems(player, speciesId, 0, 0, 1, RandomTraits, announce);
+        }
+
+        // Gives `speciesId` of `player`'s, at random and free, `functions` Functions and `behaviors`
+        // Behaviors it can have now, then `either` more of whichever kind; a message naming ability `id`
+        private static void GiveRandomItems(Player player, string speciesId, int functions, int behaviors, int either, string id, bool announce = true)
+        {
             if (TurnManager.Restoring) return; // a save being put back: its animals are no new ones (their items are the save's)
             var evolution = EvolutionManager.Instance;
             var progression = ProgressionManager.Instance;
             var def = GameDataLoader.GetSpecies(speciesId);
             if (evolution == null || progression == null || def == null) return;
             var traits = evolution.TraitsOf(player.Index, speciesId);
-            var rng = new System.Random((HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0) ^ (CurrentTurn * 7919) ^ evolution.CopiesOf(player).Count() * 104729 ^ speciesId.GetHashCode());
+            var rng = new System.Random((HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0) ^ (CurrentTurn * 7919) ^ evolution.CopiesOf(player).Count() * 104729 ^ speciesId.GetHashCode() ^ id.GetHashCode());
             var got = new List<string>();
-            var f = Discoveries.Available(progression.Morphology, def, traits.functions, true).ToList();
-            if (f.Count > 0) { var n = f[rng.Next(f.Count)]; traits.functions.Add(n.id); got.Add(Loc.T(n.displayName)); }
-            var b = Discoveries.Available(progression.Ethology, def, traits.behaviors, false).ToList();
-            if (b.Count > 0) { var n = b[rng.Next(b.Count)]; traits.behaviors.Add(n.id); got.Add(Loc.T(n.displayName)); }
+            bool Take(bool function)
+            {
+                var pool = function ? Discoveries.Available(progression.Morphology, def, traits.functions, true).ToList()
+                                    : Discoveries.Available(progression.Ethology, def, traits.behaviors, false).ToList();
+                if (pool.Count == 0) return false;
+                var n = pool[rng.Next(pool.Count)];
+                (function ? traits.functions : traits.behaviors).Add(n.id);
+                got.Add(Loc.T(n.displayName));
+                return true;
+            }
+            for (int i = 0; i < functions; i++) Take(true);
+            for (int i = 0; i < behaviors; i++) Take(false);
+            for (int i = 0; i < either; i++) { bool f = rng.Next(2) == 0; if (!Take(f)) Take(!f); }
             if (got.Count == 0) return;
             progression.ItemsAcquired(); // the species' items are everyone's (EvolutionManager.TraitsOf): its groups' effects change
             if (!player.IsHuman) return;
             progression.AddPoints(0);
-            if (announce) Debug.Log($"[RealmAbilities] endless_forms: {speciesId} gains {string.Join(", ", got)} (turn {CurrentTurn}, frame {Time.frameCount})\n{System.Environment.StackTrace}"); // (tracing a stray message after loads)
-            if (announce) progression.Notify(Loc.F("{0}: your {1} gains {2}", Loc.T(NameOf(player, RandomTraits)), Loc.T(def.commonName), string.Join(", ", got)));
+            if (announce) progression.Notify(Loc.F("{0}: your {1} gains {2}", Loc.T(NameOf(player, id)), Loc.T(def.commonName), string.Join(", ", got)));
+        }
+
+        // putorana_plateau: one of the player's groups lived through a disaster that hurt it: its
+        // species gains DisasterItems Functions and as many Behaviors at random, and evolving costs
+        // the player no EP for the rest of the turn (kept with the milestones, so a save keeps it)
+        public const int DisasterItems = 3;
+        public static void StruckByDisaster(ColonyGroup g)
+        {
+            if (g?.Owner == null || g.Definition == null || g.Hp <= 0f || !Has(g.Owner, DisasterForms)) return;
+            GiveRandomItems(g.Owner, g.Definition.id, DisasterItems, DisasterItems, 0, DisasterForms);
+            ProgressionManager.Instance?.FirstTime(FreeEvolvingKey(g.Owner.Index, CurrentTurn));
+        }
+
+        // Whether evolving costs `player` no EP this turn (putorana_plateau)
+        public static bool FreeEvolving(int player) =>
+            ProgressionManager.Instance != null && ProgressionManager.Instance.Discovered.Contains(FreeEvolvingKey(player, CurrentTurn));
+        private static string FreeEvolvingKey(int player, int turn) => $"#free-evolving:{player}:{turn}";
+
+        // nama_reefs: each biological wonder asks WonderEase fewer of its works, species or groups
+        // (never under 1), and brings WonderRewardFactor times its EP (Victory)
+        public const int WonderEase = 2;
+        public static int WonderEaseFor(Player player) => Has(player, EasyWonders) ? WonderEase : 0;
+        public static float WonderRewardFactor(Player player) => Has(player, EasyWonders) ? 2f : 1f;
+
+        // garden_of_species: one more species allowed at once for each period the game has moved on
+        // since it began (EvolutionManager.SpeciesCap), at most MaxExtraSpecies
+        public const int MaxExtraSpecies = 12;
+        public static int ExtraSpecies(int player)
+        {
+            var p = PlayerManager.Instance?.Players?.FirstOrDefault(x => x.Index == player);
+            if (!Has(p, MoreSpecies)) return 0;
+            return Mathf.Clamp(EpCosts.Period - (int)GameOptions.StartAge, 0, MaxExtraSpecies);
+        }
+
+        // grande_coupure: PeriodMovesExtra more actions on each of the first PeriodMovesTurns turns of
+        // a new period (ColonyGroup.BeginTurn)
+        public const int PeriodMovesExtra = 2, PeriodMovesTurns = 5;
+        public static int PeriodMoves(ColonyGroup g) => Has(g?.Owner, PeriodDash) && NewPeriodTurn(PeriodMovesTurns) ? PeriodMovesExtra : 0;
+
+        // world_ocean: one ring further in sight, only in the direction of the group's last step: the
+        // tiles of that ring within a sixth of a turn of it (FogOfWar)
+        public static IEnumerable<HexCell> SeenAhead(ColonyGroup g, int vision)
+        {
+            var grid = HexGrid.Instance;
+            var territory = TerritoryManager.Instance;
+            var from = g?.LastStepFrom;
+            if (grid == null || territory == null || from == null || g.Cell == null || vision < 1 || !Has(g.Owner, SightAhead)) yield break;
+            int dir = -1;
+            for (int i = 0; i < 6 && dir < 0; i++) if (grid.GetCell(from.Coordinates.Neighbor(i)) == g.Cell) dir = i;
+            if (dir < 0) yield break;
+            var ahead = g.Cell;
+            for (int k = 0; k < vision && ahead != null; k++) ahead = grid.GetCell(ahead.Coordinates.Neighbor(dir));
+            if (ahead == null) yield break;
+            foreach (var c in grid.GetCellsInRange(g.Cell, vision))
+                if (territory.Distance(g.Cell, c) == vision && territory.Distance(c, ahead) <= vision / 2) yield return c;
+        }
+
+        // serengeti: food on any tile the group sees within FedReach of `cell` feeds it, not only on
+        // or next to its own (Diets.StarvingAt)
+        public const int FedReach = 2;
+        public static bool FedWithin(ColonyGroup g, HexCell cell)
+        {
+            var grid = HexGrid.Instance;
+            var territory = TerritoryManager.Instance;
+            var colonies = SpeciesColonies.Instance;
+            if (g?.Owner == null || g.Definition == null || cell == null || grid == null || territory == null || colonies == null || !Has(g.Owner, FedAfar)) return false;
+            int reach = Mathf.Min(FedReach, FogOfWar.Vision(g) - 1); // as far as it sees
+            foreach (var c in grid.GetCellsInRange(cell, reach))
+            {
+                if (c == cell || Ink.Hides(c)) continue;
+                int d = territory.Distance(cell, c);
+                // a tile within reach - 1 holds food on it or next to it (FoodWeb.HasFood); one at the
+                // edge of reach only on it (its plants: what the animal forages)
+                if (d < reach ? FoodWeb.HasFood(g.Definition, c, colonies, g) : d == reach && FoodWeb.ForagesOn(g.Definition, c)) return true;
+            }
+            return false;
         }
 
         // seaway_exchange: the first time a player's species is next to another player's group, for

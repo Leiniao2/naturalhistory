@@ -63,6 +63,10 @@ namespace NaturalHistory.World
             };
         }
 
+        // Whether a forager (or an omnivore) finds its plants on `cell` itself (RealmAbilities.FedWithin)
+        public static bool ForagesOn(SpeciesDefinition def, HexCell cell) =>
+            def != null && cell != null && SourceOf(def) is FoodSource.Forage or FoodSource.ForageOrPrey && SpeciesColonies.FitsHabitat(def, cell);
+
         // Whether the hunter can take `other`: it is on the hunter's prey list (species ids, species
         // groups or clade tags, EvolutionData.TagsOf), whatever the two animals' diets, and no
         // bigger than the hunter can manage (MaxPreySize). Nothing else is prey.

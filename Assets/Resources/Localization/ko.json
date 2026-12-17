@@ -28973,8 +28973,8 @@
    "v": "아마존 수계"
   },
   {
-   "k": "Ancient Craton",
-   "v": "오래된 강괴"
+   "k": "Serengeti",
+   "v": "세렝게티"
   },
   {
    "k": "Archaeocyath",
@@ -29005,8 +29005,8 @@
    "v": "중앙 인도-태평양"
   },
   {
-   "k": "Cold Hunting Grounds",
-   "v": "추운 사냥터"
+   "k": "Putorana Plateau",
+   "v": "푸토라나 고원"
   },
   {
    "k": "Continental Jigsaw",
@@ -29137,8 +29137,8 @@
    "v": "신열대구"
   },
   {
-   "k": "Northern Seasons",
-   "v": "북쪽의 계절"
+   "k": "Grande Coupure",
+   "v": "그랑드 쿠퓌르"
   },
   {
    "k": "Old Red Sandstone",
@@ -32665,8 +32665,8 @@
    "v": "갑주어"
   },
   {
-   "k": "In water: 20% less damage taken back when attacking.",
-   "v": "물에서: 공격할 때 받는 반격 피해 −20%."
+   "k": "Your animals take only a quarter of the usual damage back when they attack.",
+   "v": "내 동물이 공격할 때 받는 반격 피해가 평소의 4분의 1뿐이다."
   },
   {
    "k": "Kellwasser Survivors",
@@ -32745,8 +32745,8 @@
    "v": "나마 초"
   },
   {
-   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
-   "v": "얕은 해저에서: 옆에 있는 내 무리 1개마다 받는 피해 −5%(최대 −15%)."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
+   "v": "생물 경이에 필요한 수(생물 구조물, 종, 무리)가 2 줄고, 받는 EP가 두 배가 된다."
   },
   {
    "k": "Gondwana Assembly",
@@ -32837,8 +32837,8 @@
    "v": "끝없는 형태"
   },
   {
-   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
-   "v": "새 동물을 얻을 때마다(번식, 진화, 재현, 획득) 그 종이 무작위 기능 하나와 행동 하나를 무료로 얻는다."
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function or Behavior, free.",
+   "v": "새 동물을 얻을 때마다(번식, 진화, 재현, 획득) 그 종이 무작위 기능이나 행동 하나를 무료로 얻는다."
   },
   {
    "k": "Billabongs",
@@ -38827,6 +38827,34 @@
   {
    "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
    "v": "당신의 {0}이(가) 칸을 차지했지만 {1}종을 넘게 보유할 수 없다: 그곳의 {2}은(는) 흩어졌다"
+  },
+  {
+   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
+   "v": "내 동물은 2칸 이내에 먹이가 보이기만 하면 굶지 않는다(자기 칸이나 옆 칸에 없어도 된다)."
+  },
+  {
+   "k": "Each new period lets you hold one more species at once (up to +12).",
+   "v": "새 시대가 시작될 때마다 동시에 가질 수 있는 종이 1 늘어난다(최대 +12)."
+  },
+  {
+   "k": "When a natural disaster hurts one of your groups and it lives, its species gains 3 random Functions and 3 random Behaviors, and evolving costs no EP for the rest of that turn.",
+   "v": "자연재해로 내 무리가 다치고도 살아남으면 그 종이 무작위 기능 3개와 행동 3개를 얻고, 그 턴의 남은 동안 진화에 EP가 들지 않는다."
+  },
+  {
+   "k": "For the first 5 turns of each new period, your groups have +2 actions.",
+   "v": "새 시대의 처음 5턴 동안 내 무리의 행동 +2."
+  },
+  {
+   "k": "Your animals see 1 tile further in the direction of their last step.",
+   "v": "내 동물은 마지막으로 이동한 방향으로 1칸 더 멀리 본다."
+  },
+  {
+   "k": "A quarter of the damage back when it attacks",
+   "v": "공격 시 받는 반격 피해 4분의 1"
+  },
+  {
+   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
+   "v": "생물 경이는 이룬 턴에 EP도 준다(모든 보상처럼 뒤 시대일수록 더 많다)."
   }
  ]
 }

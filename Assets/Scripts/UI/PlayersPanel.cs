@@ -135,8 +135,8 @@ namespace NaturalHistory.UI
             if (player.IsHuman) // the ones still to come, and how far you are
             {
                 var ahead = NaturalHistory.Progression.Victory.AllWonders.Where(w => !victory.HasWonder(player, w.id))
-                    .Select(w => Loc.F("{0}: {1} ({2}/{3})", Loc.T(w.name), NaturalHistory.Progression.Victory.Goal(w),
-                                       Mathf.Min(NaturalHistory.Progression.Victory.Progress(player, w), NaturalHistory.Progression.Victory.Need(w)), NaturalHistory.Progression.Victory.Need(w)));
+                    .Select(w => Loc.F("{0}: {1} ({2}/{3})", Loc.T(w.name), NaturalHistory.Progression.Victory.Goal(w, player),
+                                       Mathf.Min(NaturalHistory.Progression.Victory.Progress(player, w), NaturalHistory.Progression.Victory.Need(w, player)), NaturalHistory.Progression.Victory.Need(w, player)));
                 if (ahead.Any()) row.Add(new Label(string.Join("\n", ahead)).WithClass("animal-description"));
             }
             factionAnimals.Add(row);

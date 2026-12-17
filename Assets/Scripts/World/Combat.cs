@@ -237,6 +237,14 @@ namespace NaturalHistory.World
             return Bioworks.Instance?.At(g.Cell) is Biowork work && work.Owner == g.Owner;
         }
 
+        // The share of the counterattack the attacker takes: less with its items (counterResist), half
+        // or a quarter with a signature effect or armoured_fishes (counterHalf, counterQuarter)
+        public static float CounterTaken(ColonyGroup attacker)
+        {
+            var e = TraitBonuses.Effects(attacker);
+            return (1f - e.counterResist) * (e.counterQuarter ? 0.25f : e.counterHalf ? 0.5f : 1f);
+        }
+
         // What an attack would do, without doing it (the hover preview, UI/AttackPreview): the same
         // reckoning as Strike, but with no chance in it, so autotomy, poisons and holds over the next
         // turns are left out. `moved`: the attacker gets there by moving first (a charge, no ambush).
@@ -288,7 +296,7 @@ namespace NaturalHistory.World
             f.ambush = (Abilities.Has(attacker, Abilities.Ambush) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
             float back = f.ambush || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                         * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist) * (TraitBonuses.Effects(attacker).counterHalf ? 0.5f : 1f);
+                                         * (1f + shield.counterBoost) * CounterTaken(attacker);
             f.back = attacker.Loss(back + hurt, false);
             return f;
         }
@@ -457,7 +465,7 @@ namespace NaturalHistory.World
             bool ambush = (Abilities.Has(attacker, Abilities.Ambush) || (Cloaked(attacker) && !SeesThrough(defender))) && !attacker.ActedThisTurn;
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune || AnimalActions.Alerted(defender))) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
             float back = ambush || roll || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist) * (TraitBonuses.Effects(attacker).counterHalf ? 0.5f : 1f);
+                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * CounterTaken(attacker);
             if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
             else if (AnimalActions.Sluggish(defender)) notes.Add(Loc.F("the {0} was too sluggish to fight back", D));
             else if (Abilities.Has(defender, Abilities.TailWeapon)) notes.Add(Loc.F("the {0} swung its tail", D));

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using NaturalHistory.Core;
 using NaturalHistory.Data;
 using NaturalHistory.Players;
@@ -158,7 +159,7 @@ namespace NaturalHistory.World
             var f = Instance;
             var grid = HexGrid.Instance;
             if (f == null || f.explored == null || grid == null || g?.Cell == null || g.Owner == null || g.Owner.IsHuman) return;
-            f.MarkSight(f.RivalMaps(g.Owner.Index), grid, g.Cell, Vision(g), Sight(g.Layer));
+            f.MarkSight(f.RivalMaps(g.Owner.Index), grid, g, Sight(g.Layer));
         }
 
         // At the start of each turn (Victory): every computer player's groups and territory explore
@@ -177,7 +178,7 @@ namespace NaturalHistory.World
                 var maps = RivalMaps(p.Index);
                 if (colonies != null)
                     foreach (var g in colonies.Groups)
-                        if (g != null && g.Cell != null && g.Owner == p) MarkSight(maps, grid, g.Cell, Vision(g), Sight(g.Layer));
+                        if (g != null && g.Cell != null && g.Owner == p) MarkSight(maps, grid, g, Sight(g.Layer));
                 if (territory == null) continue;
                 for (int r = 0; r < height; r++)
                 for (int q = 0; q < width; q++)
@@ -190,10 +191,10 @@ namespace NaturalHistory.World
             }
         }
 
-        private void MarkSight(bool[][,] maps, HexGrid grid, HexCell at, int vision, int sight)
+        private void MarkSight(bool[][,] maps, HexGrid grid, ColonyGroup g, int sight)
         {
             bool oneSea = !UnderView.SurfaceOpen; // before the Silurian the sea's surface and seabed are one
-            foreach (var c in grid.GetCellsInRange(at, vision - 1))
+            foreach (var c in SightOf(g, grid))
             {
                 Mark(maps[sight], c);
                 if (oneSea && c.IsWater) Mark(maps[1 - sight], c);
@@ -239,6 +240,15 @@ namespace NaturalHistory.World
             if (fixedInPlace) v = Mathf.Min(v, 2);
             if (at != null && at.IsMountain) v++;
             return v;
+        }
+
+        // The tiles a group sees: within its vision, and a ring further the way it last stepped
+        // with world_ocean (RealmAbilities.SeenAhead)
+        public static IEnumerable<HexCell> SightOf(ColonyGroup g, HexGrid grid)
+        {
+            int v = Vision(g);
+            foreach (var c in grid.GetCellsInRange(g.Cell, v - 1)) yield return c;
+            foreach (var c in RealmAbilities.SeenAhead(g, v)) yield return c;
         }
 
         public static int Vision(ColonyGroup g) => g == null ? DefaultVision : Vision(g.Definition, g.Cell, !g.CanMove) + Abilities.VisionBonus(g) + TraitBonuses.Effects(g).vision;
@@ -295,7 +305,7 @@ namespace NaturalHistory.World
                     if (g == null || g.Cell == null || g.Owner != human) continue;
                     anySource = true;
                     var map = next[Sight(g.Layer)]; // each group sees in its own layer's sight only
-                    foreach (var c in grid.GetCellsInRange(g.Cell, Vision(g) - 1)) Mark(map, c);
+                    foreach (var c in SightOf(g, grid)) Mark(map, c);
                 }
             if (human != null && territory != null)
                 for (int r = 0; r < height; r++)

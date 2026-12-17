@@ -396,7 +396,7 @@ namespace NaturalHistory.World
                 case Tame:
                 {
                     if (Evolution.EvolutionManager.Instance != null && !Evolution.EvolutionManager.Instance.HasRoomFor(g.Owner, foe))
-                    { message = Loc.F("At most {0} species at once", Evolution.EvolutionManager.MaxSpecies); return false; }
+                    { message = Loc.F("At most {0} species at once", Evolution.EvolutionManager.SpeciesCap(g.Owner.Index)); return false; }
                     int cost = RealmAbilities.TameCost(foe);
                     if (RealmAbilities.PointsOf(g.Owner) < cost) { message = Loc.F("Needs {0} EP (you have {1})", cost, RealmAbilities.PointsOf(g.Owner)); return false; }
                     RealmAbilities.SpendOf(g.Owner, cost);

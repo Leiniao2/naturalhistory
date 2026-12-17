@@ -28973,8 +28973,8 @@
    "v": "アマゾン水系"
   },
   {
-   "k": "Ancient Craton",
-   "v": "古いクラトン"
+   "k": "Serengeti",
+   "v": "セレンゲティ"
   },
   {
    "k": "Archaeocyath",
@@ -29005,8 +29005,8 @@
    "v": "中央インド太平洋"
   },
   {
-   "k": "Cold Hunting Grounds",
-   "v": "寒冷の狩り場"
+   "k": "Putorana Plateau",
+   "v": "プトラナ台地"
   },
   {
    "k": "Continental Jigsaw",
@@ -29137,8 +29137,8 @@
    "v": "新熱帯区"
   },
   {
-   "k": "Northern Seasons",
-   "v": "北の四季"
+   "k": "Grande Coupure",
+   "v": "グランド・クピュール"
   },
   {
    "k": "Old Red Sandstone",
@@ -34413,8 +34413,8 @@
    "v": "装甲魚"
   },
   {
-   "k": "In water: 20% less damage taken back when attacking.",
-   "v": "水中：攻撃時に受ける反撃ダメージ −20%。"
+   "k": "Your animals take only a quarter of the usual damage back when they attack.",
+   "v": "自分の動物が攻撃したときに受ける反撃ダメージは通常の 4 分の 1 だけ。"
   },
   {
    "k": "Kellwasser Survivors",
@@ -34493,8 +34493,8 @@
    "v": "ナマの礁"
   },
   {
-   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
-   "v": "浅い海底：隣にいる自分の群れ 1 つごとに被ダメージ −5%（最大 −15%）。"
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
+   "v": "生物の奇観に必要な数（生物の造形物・種・群れ）が 2 減り、得られる EP が 2 倍になる。"
   },
   {
    "k": "Gondwana Assembly",
@@ -34585,8 +34585,8 @@
    "v": "限りなき形"
   },
   {
-   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
-   "v": "新しい動物を得るたびに（繁殖・進化・再現・獲得）、その種は無料でランダムな機能と行動を 1 つずつ得る。"
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function or Behavior, free.",
+   "v": "新しい動物を得るたびに（繁殖・進化・再現・獲得）、その種は無料でランダムな機能か行動を 1 つ得る。"
   },
   {
    "k": "Billabongs",
@@ -40575,6 +40575,34 @@
   {
    "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
    "v": "あなたの{0}がマスを奪ったが、保有できるのは{1}種まで：そこにいた{2}は散り散りになった"
+  },
+  {
+   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
+   "v": "自分の動物は、2 マス以内に食べ物が見えていれば飢えない（自分のマスや隣のマスに限らない）。"
+  },
+  {
+   "k": "Each new period lets you hold one more species at once (up to +12).",
+   "v": "新しい時代が始まるたびに、同時に持てる種の上限が 1 増える（最大 +12）。"
+  },
+  {
+   "k": "When a natural disaster hurts one of your groups and it lives, its species gains 3 random Functions and 3 random Behaviors, and evolving costs no EP for the rest of that turn.",
+   "v": "自然災害で自分の群れが傷つき生き延びると、その種はランダムな機能 3 つと行動 3 つを得て、そのターンの残りは進化に EP がかからない。"
+  },
+  {
+   "k": "For the first 5 turns of each new period, your groups have +2 actions.",
+   "v": "新しい時代の最初の 5 ターン、自分の群れの行動 +2。"
+  },
+  {
+   "k": "Your animals see 1 tile further in the direction of their last step.",
+   "v": "自分の動物は、最後に進んだ方向に 1 マス遠くまで見える。"
+  },
+  {
+   "k": "A quarter of the damage back when it attacks",
+   "v": "攻撃時の反撃ダメージが 4 分の 1 になる"
+  },
+  {
+   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
+   "v": "生物の奇観は、実現したターンに EP ももたらす（あらゆる報酬と同じく、後の時代ほど多い）。"
   }
  ]
 }

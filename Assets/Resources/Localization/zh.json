@@ -27473,12 +27473,12 @@
    "v": "在丘陵和山地：受到伤害 −15%。"
   },
   {
-   "k": "Ancient Craton",
-   "v": "古老克拉通"
+   "k": "Serengeti",
+   "v": "塞伦盖蒂"
   },
   {
-   "k": "10% less damage taken in your territory.",
-   "v": "在自己领地内受到伤害 −10%。"
+   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
+   "v": "你的动物只要能看到 2 格内有食物就不会挨饿（不必在自己所在格或相邻格上）。"
   },
   {
    "k": "Sahara Pump",
@@ -27501,8 +27501,8 @@
    "v": "物种百花园"
   },
   {
-   "k": "3% less damage taken for every 3 species you have (up to 12%).",
-   "v": "每拥有 3 个物种，全体受到伤害 −3%（最多 −12%）。"
+   "k": "Each new period lets you hold one more species at once (up to +12).",
+   "v": "每进入一个新时期，同时可拥有的物种上限 +1（最多 +12）。"
   },
   {
    "k": "On shallow seabed, reproducing takes no action.",
@@ -27589,12 +27589,12 @@
    "v": "攻击 HP 低于一半的目标时伤害 +20%。"
   },
   {
-   "k": "Cold Hunting Grounds",
-   "v": "寒带猎场"
+   "k": "Putorana Plateau",
+   "v": "普托拉纳高原"
   },
   {
-   "k": "On tiles averaging below 5 °C: +10% attack.",
-   "v": "在均温低于 5 °C 的格：攻击 +10%。"
+   "k": "When a natural disaster hurts one of your groups and it lives, its species gains 3 random Functions and 3 random Behaviors, and evolving costs no EP for the rest of that turn.",
+   "v": "自然灾害伤到你的一群动物而它存活时，它的物种随机获得 3 项功能和 3 项行为，且本回合剩余时间内进化不消耗 EP。"
   },
   {
    "k": "Extinction Survivors",
@@ -27681,12 +27681,12 @@
    "v": "在均温 5–20 °C 的陆地：受到伤害 −10%，休息时额外回复 10% 最大 HP。"
   },
   {
-   "k": "Northern Seasons",
-   "v": "北方季节"
+   "k": "Grande Coupure",
+   "v": "大间断"
   },
   {
-   "k": "On tiles averaging below 15 °C: 30% less HP lost to hunger.",
-   "v": "在均温低于 15 °C 的格：饥饿损失 −30%。"
+   "k": "For the first 5 turns of each new period, your groups have +2 actions.",
+   "v": "每个新时期的前 5 回合，你的动物群行动 +2。"
   },
   {
    "k": "Warm Seaway",
@@ -27709,8 +27709,8 @@
    "v": "世界之洋"
   },
   {
-   "k": "+1 vision in salt water.",
-   "v": "在盐水中视野 +1。"
+   "k": "Your animals see 1 tile further in the direction of their last step.",
+   "v": "你的动物在最后一步移动的方向上视野 +1。"
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
@@ -36345,8 +36345,8 @@
    "v": "披甲鱼类"
   },
   {
-   "k": "In water: 20% less damage taken back when attacking.",
-   "v": "在水中：进攻时受到的反击伤害 −20%。"
+   "k": "Your animals take only a quarter of the usual damage back when they attack.",
+   "v": "你的动物进攻时受到的反击伤害只有正常的 1/4。"
   },
   {
    "k": "Kellwasser Survivors",
@@ -36425,8 +36425,8 @@
    "v": "纳马礁"
   },
   {
-   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
-   "v": "在浅海床：每有一个己方群体相邻，受到伤害 −5%（最多 −15%）。"
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
+   "v": "生物奇观所需的生物建筑、物种或动物群数量 −2，且奇观给你的 EP 翻倍。"
   },
   {
    "k": "Gondwana Assembly",
@@ -36517,8 +36517,8 @@
    "v": "无尽之形"
   },
   {
-   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
-   "v": "你每得到一群新动物（繁殖、进化、再现或收服），它的物种免费随机获得一项功能和一项行为。"
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function or Behavior, free.",
+   "v": "你每得到一群新动物（繁殖、进化、再现或收服），它的物种免费随机获得一项功能或一项行为。"
   },
   {
    "k": "Billabongs",
@@ -42943,6 +42943,14 @@
   {
    "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
    "v": "你的{0}占领了这一格，但你最多只能拥有{1}个物种：那里的{2}四散而去"
+  },
+  {
+   "k": "A quarter of the damage back when it attacks",
+   "v": "进攻时受到的反击伤害只有 1/4"
+  },
+  {
+   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
+   "v": "每个生物奇观在你触发它的那个回合还会给你 EP（像所有奖励一样，越往后的时期越多）。"
   }
  ]
 }

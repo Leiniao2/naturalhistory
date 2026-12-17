@@ -161,6 +161,7 @@ namespace NaturalHistory.Data
         public bool snowCloak;        // protective colouring on ice and tundra (Combat.Cloaked)
         public bool mountainClimb;    // a land animal can go up mountains, no hardship there (ColonyGroup.ClimbsMountain, TerrainStress; himalaya)
         public bool counterHalf;      // half the damage back when it attacks (Combat)
+        public bool counterQuarter;   // a quarter of the damage back when it attacks (Combat; armoured_fishes)
     }
 
     // A Functions / Behaviors item's stat bonus (tools/trees/bonuses.py): added to CombatStats

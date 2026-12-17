@@ -480,7 +480,7 @@ namespace NaturalHistory.World
                     Combat.ReportFor(small, Loc.F("A {0} took the tile of your {1}: they scattered", Loc.T(big.Definition.commonName), Loc.T(small.Definition.commonName)));
                     if (big.Owner != null && big.Owner.IsHuman)
                         Combat.ReportFor(big, Loc.F("Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
-                                                    Loc.T(big.Definition.commonName), Evolution.EvolutionManager.MaxSpecies, Loc.T(small.Definition.commonName)));
+                                                    Loc.T(big.Definition.commonName), Evolution.EvolutionManager.SpeciesCap(big.Owner.Index), Loc.T(small.Definition.commonName)));
                     evolution.RemoveCopy(small);
                     DespawnColony(small);
                     continue;

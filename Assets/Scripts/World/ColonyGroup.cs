@@ -292,6 +292,9 @@ namespace NaturalHistory.World
         // Travels through a chain of tiles, each a neighbour of the one before it, without stopping
         // in between. The group belongs to the last tile from the moment it sets out. Entering the
         // territory of a player with wallace_line halts it for the turn (RealmAbilities.Halts).
+        // The tile it left on its last step (the one before its own): the way it is heading (RealmAbilities.SeenAhead)
+        public HexCell LastStepFrom { get; private set; }
+
         public bool MoveAlong(IReadOnlyList<HexCell> path)
         {
             if (!CanMove || IsBusy || JustBorn || Halted || path == null || path.Count == 0) return false;
@@ -299,12 +302,14 @@ namespace NaturalHistory.World
             if (!HasActions(Mathf.Max(1, cost)) || path.Count > Mathf.Max(1, ActionsLeft) * MoveRange.FreeTilesShare) return false;
             var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight };
             var prev = Cell;
+            HexCell stepFrom = Cell;
             var offset = Vector3.zero;
             foreach (var next in path)
             {
                 if (next == null || next == prev || !CanEnter(next) || !AreNeighbors(prev, next)) return false;
                 offset += GridStep(prev, next);
                 points.Add(new Vector3(offset.x, next.SurfaceHeight, offset.z) + Spot);
+                stepFrom = prev;
                 prev = next;
             }
             // (it may stop where it finds no food, or on ground it isn't made for: it loses HP there
@@ -326,6 +331,7 @@ namespace NaturalHistory.World
             t.fly = !t.glide && FliesAcross;
             t.legs.Add(MakeLeg(points, t.glide ? GlideSpeed : t.fly ? FlySpeed : TravelSpeed()));
             Begin(t);
+            LastStepFrom = stepFrom;
             Cell = prev;
             return true;
         }
@@ -341,6 +347,7 @@ namespace NaturalHistory.World
             var t = new Trip { destination = target, fly = FliesAcross };
             t.legs.Add(MakeLeg(points, t.fly ? FlySpeed : TravelSpeed() * 1.6f));
             Begin(t);
+            LastStepFrom = Cell;
             Cell = target;
             return true;
         }

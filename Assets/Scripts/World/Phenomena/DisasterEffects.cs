@@ -141,6 +141,7 @@ namespace NaturalHistory.World
                     continue;
                 }
                 if (g.Owner != null) survivors[g.Owner.Index] = survivors.TryGetValue(g.Owner.Index, out int n) ? n + 1 : 1;
+                if (dealt > 0f) RealmAbilities.StruckByDisaster(g); // putorana_plateau: new forms out of the ashes
             }
             if (changed) TerritoryManager.Instance?.Refresh();
 

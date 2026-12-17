@@ -148,6 +148,7 @@ namespace NaturalHistory.Evolution
         // (TraitEffects.evolveDiscount) and, for a copy on the map, its player's realm abilities where it stands
         public static int EvolveCostFor(OwnedCopy copy, EvolutionLink link)
         {
+            if (copy != null && RealmAbilities.FreeEvolving(copy.player)) return 0; // putorana_plateau: the turn after a disaster
             int cost = EvolveCostBefore(copy, link);
             var effects = copy?.group != null && copy.species == link.from ? TraitBonuses.Effects(copy.group)
                         : TraitBonuses.Effects(GameDataLoader.GetSpecies(link.from), copy != null ? copy.player : -1);
@@ -289,6 +290,8 @@ namespace NaturalHistory.Evolution
 
         // A player holds at most this many species at once (three rows of ten tabs, SpeciesTabs)
         public const int MaxSpecies = 30;
+        // ... and with garden_of_species, one more for each period gone by (RealmAbilities.ExtraSpecies)
+        public static int SpeciesCap(int player) => MaxSpecies + RealmAbilities.ExtraSpecies(player);
         public int SpeciesCount(int player) => copies.Where(c => c.player == player).Select(c => c.species).Distinct().Count();
         // Whether `player` can take on `speciesId` without going over MaxSpecies (`leaving`: a species
         // one of its groups turns away from, gone if that was its last group)
@@ -300,7 +303,7 @@ namespace NaturalHistory.Evolution
             if (copies.Any(c => c.player == player && c.species == speciesId)) return true;
             int count = SpeciesCount(player);
             if (leaving != null && !copies.Any(c => c != leaving && c.player == player && c.species == leaving.species)) count--;
-            return count < MaxSpecies;
+            return count < SpeciesCap(player);
         }
 
         // A copy wiped out in combat (World/Combat): it's gone for good; what its species evolved stays
@@ -506,7 +509,7 @@ namespace NaturalHistory.Evolution
             message = null;
             var def = GameDataLoader.GetSpecies(speciesId);
             if (def == null || !CanReappear(speciesId)) { message = Loc.T("Nothing to bring back"); return false; }
-            if (!HasRoomFor(Human.Index, speciesId)) { message = Loc.F("At most {0} species at once", MaxSpecies); return false; }
+            if (!HasRoomFor(Human.Index, speciesId)) { message = Loc.F("At most {0} species at once", SpeciesCap(Human.Index)); return false; }
             int cost = ReappearCost(speciesId), ep = PointsFor(null);
             if (ep < cost) { message = Loc.F("Needs {0} EP (you have {1})", cost, ep); return false; }
             var cell = ReappearCell(speciesId);
@@ -761,7 +764,7 @@ namespace NaturalHistory.Evolution
                 list.Add(new Requirement(Loc.T("New this turn: it can act from the next turn"), false));
             int seat = copy != null ? copy.player : Human != null ? Human.Index : 0;
             if (!HasRoomFor(seat, link.to, copy))
-                list.Add(new Requirement(Loc.F("At most {0} species at once", MaxSpecies), false));
+                list.Add(new Requirement(Loc.F("At most {0} species at once", SpeciesCap(seat)), false));
             if (copy != null ? HasEvolved(link, copy.player) : HasEvolved(link))
                 list.Add(new Requirement(Loc.F("A {0} has already become a {1}; evolve another copy into a different species", Loc.T(origin.commonName), Loc.T(target.commonName)), false));
             return list;

@@ -121,6 +121,7 @@ namespace NaturalHistory.UI
             "Your first habitat center is your cradle: a rival who holds it has conquered you until you take it back.",
             "Four ways to win: evolve Homo sapiens, hold every rival's cradle, bring about ten biological wonders, or explore every tile in every layer.",
             "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
+            "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
             "Each new period puts every tile out of your sight back under cloud.",
             "A player can hold at most 30 species at once.",
             "At 30 species, a group you would take over scatters instead of joining you.",

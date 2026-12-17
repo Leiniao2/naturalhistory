@@ -32293,8 +32293,8 @@
    "v": "Pesci corazzati"
   },
   {
-   "k": "In water: 20% less damage taken back when attacking.",
-   "v": "In acqua: 20% di danni in meno subiti di ritorno quando attacca."
+   "k": "Your animals take only a quarter of the usual damage back when they attack.",
+   "v": "I tuoi animali subiscono solo un quarto dei soliti danni di ritorno quando attaccano."
   },
   {
    "k": "Kellwasser Survivors",
@@ -32373,8 +32373,8 @@
    "v": "Scogliere di Nama"
   },
   {
-   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
-   "v": "Sui fondali bassi: 5% di danni subiti in meno per ogni tuo gruppo accanto (fino al 15%)."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
+   "v": "Le meraviglie biologiche richiedono 2 in meno di ciò che chiedono (opere, specie o gruppi) e ti danno il doppio degli EP."
   },
   {
    "k": "Gondwana Assembly",
@@ -32465,8 +32465,8 @@
    "v": "Forme infinite"
   },
   {
-   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
-   "v": "Ogni nuovo animale che ottieni (nato, evoluto, riportato o conquistato) dà gratis alla sua specie una Funzione e un Comportamento a caso."
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function or Behavior, free.",
+   "v": "Ogni nuovo animale che ottieni (nato, evoluto, riportato o conquistato) dà gratis alla sua specie una Funzione o un Comportamento a caso."
   },
   {
    "k": "Billabongs",
@@ -38887,6 +38887,54 @@
   {
    "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
    "v": "Il tuo {0} ha preso la casella, ma non puoi avere più di {1} specie: i {2} lì si sono dispersi"
+  },
+  {
+   "k": "Serengeti",
+   "v": "Serengeti"
+  },
+  {
+   "k": "Putorana Plateau",
+   "v": "Altopiano di Putorana"
+  },
+  {
+   "k": "Grande Coupure",
+   "v": "Grande Coupure"
+  },
+  {
+   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
+   "v": "I tuoi animali non soffrono la fame finché vedono cibo entro 2 caselle (non solo sulla propria casella o accanto)."
+  },
+  {
+   "k": "Each new period lets you hold one more species at once (up to +12).",
+   "v": "Ogni nuovo periodo ti permette di avere una specie in più alla volta (fino a +12)."
+  },
+  {
+   "k": "When a natural disaster hurts one of your groups and it lives, its species gains 3 random Functions and 3 random Behaviors, and evolving costs no EP for the rest of that turn.",
+   "v": "Quando un disastro naturale ferisce uno dei tuoi gruppi e questo sopravvive, la sua specie ottiene 3 Funzioni e 3 Comportamenti a caso, ed evolvere non costa EP per il resto del turno."
+  },
+  {
+   "k": "For the first 5 turns of each new period, your groups have +2 actions.",
+   "v": "Nei primi 5 turni di ogni nuovo periodo, i tuoi gruppi hanno +2 azioni."
+  },
+  {
+   "k": "Your animals see 1 tile further in the direction of their last step.",
+   "v": "I tuoi animali vedono 1 casella più lontano nella direzione del loro ultimo passo."
+  },
+  {
+   "k": "A quarter of the damage back when it attacks",
+   "v": "Un quarto dei danni di ritorno attaccando"
+  },
+  {
+   "k": "Garden of Species",
+   "v": "Giardino delle specie"
+  },
+  {
+   "k": "World Ocean",
+   "v": "Oceano mondiale"
+  },
+  {
+   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
+   "v": "Ogni meraviglia biologica ti dà anche EP nel turno in cui la realizzi (di più nei periodi successivi, come ogni ricompensa)."
   }
  ]
 }

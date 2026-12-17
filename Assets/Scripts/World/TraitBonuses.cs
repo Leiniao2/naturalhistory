@@ -143,7 +143,7 @@ namespace NaturalHistory.World
             sum.rainBreedFree |= e.rainBreedFree; sum.riverBreedFree |= e.riverBreedFree;
             sum.desertAdapted |= e.desertAdapted; sum.coldAdapted |= e.coldAdapted; sum.bigGame |= e.bigGame;
             sum.underAccess |= e.underAccess; sum.shallowSea |= e.shallowSea; sum.skyAccess |= e.skyAccess;
-            sum.forestCloak |= e.forestCloak; sum.snowCloak |= e.snowCloak; sum.mountainClimb |= e.mountainClimb; sum.counterHalf |= e.counterHalf;
+            sum.forestCloak |= e.forestCloak; sum.snowCloak |= e.snowCloak; sum.mountainClimb |= e.mountainClimb; sum.counterHalf |= e.counterHalf; sum.counterQuarter |= e.counterQuarter;
             if (e.disasterHalf != null) foreach (var k in e.disasterHalf) if (!sum.disasterHalf.Contains(k)) sum.disasterHalf.Add(k);
             if (e.freeMove != null) foreach (var p in e.freeMove) if (!sum.freeMove.Contains(p)) sum.freeMove.Add(p);
             if (e.restoreAt != null) foreach (var p in e.restoreAt) if (!sum.restoreAt.Contains(p)) sum.restoreAt.Add(p);
@@ -250,6 +250,7 @@ namespace NaturalHistory.World
             else if (e.snowCloak)      lines.Add(Loc.T("Unseen on ice and tundra: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes"));
             if (e.mountainClimb)       lines.Add(Loc.T("Can climb mountains"));
             if (e.counterHalf)         lines.Add(Loc.T("Half the damage back when it attacks"));
+            if (e.counterQuarter)      lines.Add(Loc.T("A quarter of the damage back when it attacks"));
             return lines;
         }
 

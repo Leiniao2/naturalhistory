@@ -41,6 +41,9 @@ namespace NaturalHistory.Progression
     {
         public const string IntelligenceSpecies = "homo_sapiens";
         public const int WondersToWin = 10;
+        // EP a wonder brings the player who brings it about (Ediacaran EP, grown with the periods
+        // like every reward: EpCosts); twice as many with nama_reefs (RealmAbilities.WonderRewardFactor)
+        public const int WonderReward = 50;
 
         public static Victory Instance { get; private set; }
 
@@ -116,6 +119,7 @@ namespace NaturalHistory.Progression
                     if (!HasWonder(p, w.id) && Reached(p, w))
                     {
                         Of(p.Index)[w.id] = turn;
+                        Reward(p, w);
                         WonderReached?.Invoke(p, w);
                     }
             if (Winner != null) return;
@@ -171,10 +175,20 @@ namespace NaturalHistory.Progression
             return m;
         }
 
-        // Whether `p` meets the wonder now
-        public static bool Reached(Player p, WonderDefinition w) => Progress(p, w) >= Need(w);
+        // The wonder's EP for `p`, with a toast for the human
+        private static void Reward(Player p, WonderDefinition w)
+        {
+            int ep = EpCosts.Of(Mathf.RoundToInt(WonderReward * RealmAbilities.WonderRewardFactor(p)));
+            if (p.IsHuman) ProgressionManager.Instance?.Grant(ep, Loc.F("{0}: +{1} EP", Loc.T(w.name), ep));
+            else AiPlayers.Instance?.AddPoints(p.Index, ep);
+        }
 
-        public static int Need(WonderDefinition w) => Mathf.Max(1, w.cluster > 0 ? w.cluster : w.count > 0 ? w.count : w.species > 0 ? w.species : w.groups);
+        // Whether `p` meets the wonder now
+        public static bool Reached(Player p, WonderDefinition w) => Progress(p, w) >= Need(w, p);
+
+        // How many works, species or groups the wonder asks of `p` (fewer with nama_reefs: RealmAbilities.WonderEaseFor)
+        public static int Need(WonderDefinition w, Player p = null) =>
+            Mathf.Max(1, (w.cluster > 0 ? w.cluster : w.count > 0 ? w.count : w.species > 0 ? w.species : w.groups) - RealmAbilities.WonderEaseFor(p));
 
         // How far `p` has come toward the wonder (of Need)
         public static int Progress(Player p, WonderDefinition w)
@@ -219,13 +233,15 @@ namespace NaturalHistory.Progression
         }
 
         // What a wonder asks, in the current language
-        public static string Goal(WonderDefinition w)
+        // (for `p`: what it asks of that player, Need)
+        public static string Goal(WonderDefinition w, Player p = null)
         {
-            if (w.species > 0) return Loc.F("{0} species of yours at once", w.species);
-            if (w.groups > 0) return Loc.F("{0} groups of one species of yours at once", w.groups);
+            int n = Need(w, p);
+            if (w.species > 0) return Loc.F("{0} species of yours at once", n);
+            if (w.groups > 0) return Loc.F("{0} groups of one species of yours at once", n);
             var names = string.Join(Loc.T(" or "), w.works.Select(id => Loc.T(Bioworks.Get(id)?.name ?? id)));
-            return w.cluster > 0 ? Loc.F("{0} of your {1} side by side", w.cluster, names)
-                                 : Loc.F("{0} of your {1} at once", w.count, names);
+            return w.cluster > 0 ? Loc.F("{0} of your {1} side by side", n, names)
+                                 : Loc.F("{0} of your {1} at once", n, names);
         }
 
         public static string Name(VictoryKind kind) => kind switch

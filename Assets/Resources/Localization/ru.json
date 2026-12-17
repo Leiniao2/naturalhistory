@@ -28653,8 +28653,8 @@
    "v": "Реки Амазонии"
   },
   {
-   "k": "Ancient Craton",
-   "v": "Древний кратон"
+   "k": "Serengeti",
+   "v": "Серенгети"
   },
   {
    "k": "Archaeocyath",
@@ -28685,8 +28685,8 @@
    "v": "Центральная Индо-Пацифика"
   },
   {
-   "k": "Cold Hunting Grounds",
-   "v": "Холодные охотничьи угодья"
+   "k": "Putorana Plateau",
+   "v": "Плато Путорана"
   },
   {
    "k": "Continental Jigsaw",
@@ -28817,8 +28817,8 @@
    "v": "Неотропическая область"
   },
   {
-   "k": "Northern Seasons",
-   "v": "Северные времена года"
+   "k": "Grande Coupure",
+   "v": "Гранд-Купюр"
   },
   {
    "k": "Old Red Sandstone",
@@ -33037,8 +33037,8 @@
    "v": "Панцирные рыбы"
   },
   {
-   "k": "In water: 20% less damage taken back when attacking.",
-   "v": "В воде: на 20% меньше ответного урона при атаке."
+   "k": "Your animals take only a quarter of the usual damage back when they attack.",
+   "v": "Ваши животные получают при атаке лишь четверть обычного ответного урона."
   },
   {
    "k": "Kellwasser Survivors",
@@ -33117,8 +33117,8 @@
    "v": "Рифы Нама"
   },
   {
-   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
-   "v": "На мелководном дне: на 5% меньше получаемого урона за каждую вашу группу рядом (до 15%)."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
+   "v": "Биологическим чудесам нужно на 2 меньше (построек, видов или групп), и они приносят вам вдвое больше EP."
   },
   {
    "k": "Gondwana Assembly",
@@ -33209,8 +33209,8 @@
    "v": "Бесконечные формы"
   },
   {
-   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
-   "v": "Каждое новое животное (рождённое, эволюционировавшее, возвращённое или полученное) бесплатно даёт своему виду случайную функцию и случайное поведение."
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function or Behavior, free.",
+   "v": "Каждое новое животное (рождённое, эволюционировавшее, возвращённое или полученное) бесплатно даёт своему виду случайную функцию или случайное поведение."
   },
   {
    "k": "Billabongs",
@@ -39519,6 +39519,34 @@
   {
    "k": "Your {0} took the tile, but you can't hold more than {1} species: the {2} there scattered",
    "v": "Ваш {0} занял клетку, но у вас не может быть больше {1} видов: {2} там разбежались"
+  },
+  {
+   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
+   "v": "Ваши животные не голодают, пока видят пищу в пределах 2 клеток (а не только на своей или соседней клетке)."
+  },
+  {
+   "k": "Each new period lets you hold one more species at once (up to +12).",
+   "v": "Каждый новый период позволяет держать на один вид больше одновременно (до +12)."
+  },
+  {
+   "k": "When a natural disaster hurts one of your groups and it lives, its species gains 3 random Functions and 3 random Behaviors, and evolving costs no EP for the rest of that turn.",
+   "v": "Когда стихийное бедствие ранит вашу группу и она выживает, её вид получает 3 случайные функции и 3 случайных поведения, а эволюция до конца хода не стоит EP."
+  },
+  {
+   "k": "For the first 5 turns of each new period, your groups have +2 actions.",
+   "v": "В первые 5 ходов каждого нового периода ваши группы получают +2 действия."
+  },
+  {
+   "k": "Your animals see 1 tile further in the direction of their last step.",
+   "v": "Ваши животные видят на 1 клетку дальше в направлении своего последнего шага."
+  },
+  {
+   "k": "A quarter of the damage back when it attacks",
+   "v": "Лишь четверть ответного урона при атаке"
+  },
+  {
+   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
+   "v": "Каждое биологическое чудо также приносит вам EP в ход, когда вы его создаёте (в поздних периодах больше, как и любая награда)."
   }
  ]
 }
