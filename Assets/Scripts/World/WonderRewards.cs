@@ -30,6 +30,7 @@ namespace NaturalHistory.World
         public class Reward
         {
             public string wonder, kind, where;
+            public string arg; // a place for restoreAt (TreeTasks.PlaceIs names: "Wetland", "Reef"...)
             public float value;
         }
 
@@ -88,7 +89,7 @@ namespace NaturalHistory.World
             foreach (var r in Held(g?.Owner))
             {
                 if (!Where(r.where, g)) continue;
-                any |= AddEffect(r.kind, Value(r, g.Owner), e);
+                any |= AddEffect(r.kind, Value(r, g.Owner), e, r.arg);
             }
             return any;
         }
@@ -102,11 +103,16 @@ namespace NaturalHistory.World
                 "water" => cell.IsWater,
                 "land"  => !cell.IsWater,
                 "under" => g.Layer == MapLayer.Under,
+                "underground" => g.Layer == MapLayer.Under && !cell.IsWater,
                 "sky"   => g.Layer == MapLayer.Sky,
                 "cold"  => Climate.ClimateSystem.Instance != null && Climate.ClimateSystem.Instance.Get(cell).TemperatureC < 5f,
                 _       => true,
             };
         }
+
+        // Whether `g`'s upkeep is halved where it is (Progression/Upkeep): pterosaur_colony in the sky,
+        // burrow_town underground
+        public static bool HalfUpkeep(ColonyGroup g) => g != null && Held(g.Owner).Any(r => r.kind == "halfUpkeep" && Where(r.where, g));
 
         // More actions a turn for `p`'s groups (ColonyGroup.BeginTurn)
         public static int Actions(Player p) => Held(p).Where(r => r.kind == "actions").Sum(r => Count(r, p));
@@ -141,12 +147,13 @@ namespace NaturalHistory.World
                 "jaws"           => Loc.F("other players' groups that start a turn in your territory lose {0}% of their max HP", pc),
                 "attackBoost"    => Loc.F("+{0}% attack", pc),
                 "evolveDiscount" => Loc.F("evolving costs {0}% less EP and item tasks are {0}% shorter", pc),
+                "halfUpkeep"     => Loc.T("half the upkeep"),
                 _                => null,
             };
             if (what == null)
             {
                 var e = new TraitEffects();
-                if (AddEffect(r.kind, v, e)) what = TraitBonuses.EffectLines(e, true).FirstOrDefault();
+                if (AddEffect(r.kind, v, e, r.arg)) what = TraitBonuses.EffectLines(e, true).FirstOrDefault();
             }
             if (string.IsNullOrEmpty(what)) return null;
             return r.where switch
@@ -154,6 +161,7 @@ namespace NaturalHistory.World
                 "water" => Loc.F("in water: {0}", what),
                 "land"  => Loc.F("on land: {0}", what),
                 "under" => Loc.F("underground and on the seabed: {0}", what),
+                "underground" => Loc.F("underground: {0}", what),
                 "sky"   => Loc.F("in the sky: {0}", what),
                 "cold"  => Loc.F("below 5 °C: {0}", what),
                 _       => what,
@@ -161,7 +169,7 @@ namespace NaturalHistory.World
         }
 
         // Adds a TraitEffects reward's number to `e`; false for a kind that isn't one
-        private static bool AddEffect(string kind, float v, TraitEffects e)
+        private static bool AddEffect(string kind, float v, TraitEffects e, string arg = null)
         {
             switch (kind)
             {
@@ -180,6 +188,28 @@ namespace NaturalHistory.World
                 case "breedDiscount":  e.breedDiscount += v; break;
                 case "breedCooldown":  e.breedCooldown += Mathf.RoundToInt(v); break;
                 case "vision":         e.vision += Mathf.RoundToInt(v); break;
+                // the items' signature effects, a wonder giving one to all the player's animals
+                case "freeHunt":       e.freeHunt = true; break;
+                case "freeBreed":      e.freeBreed = true; break;
+                case "breedEveryTurn": e.breedEveryTurn = true; break;
+                case "kinBreedRefund": e.kinBreedRefund = true; break;
+                case "riverBreedFree": e.riverBreedFree = true; break;
+                case "evolveHalf":     e.evolveHalf = true; break;
+                case "foundKeeps":     e.foundKeeps = true; break;
+                case "holdImmune":     e.holdImmune = true; break;
+                case "swallowImmune":  e.swallowImmune = true; break;
+                case "ambushImmune":   e.ambushImmune = true; break;
+                case "counterHalf":    e.counterHalf = true; break;
+                case "kinGuard":       e.kinGuard = true; break;
+                case "kinStrength":    e.kinStrength = true; break;
+                case "bigGame":        e.bigGame = true; break;
+                case "forestCloak":    e.forestCloak = true; break;
+                case "groundFinds":    e.groundFinds = true; break;
+                case "desertAdapted":  e.desertAdapted = true; break;
+                case "coldAdapted":    e.coldAdapted = true; break;
+                case "shallowSea":     e.shallowSea = true; break;
+                case "underMoves":     e.underMoves = true; break;
+                case "restoreAt":      if (string.IsNullOrEmpty(arg)) return false; if (!e.restoreAt.Contains(arg)) e.restoreAt.Add(arg); break;
                 default: return false;
             }
             return true;

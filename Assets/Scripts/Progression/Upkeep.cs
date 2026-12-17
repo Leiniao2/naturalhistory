@@ -31,12 +31,14 @@ namespace NaturalHistory.Progression
             int ep = Of(def);
             return RealmAbilities.Has(owner, RealmAbilities.HalfUpkeep) ? (ep + 1) / 2 : ep;
         }
+        // halved (rounded up) in the sky or underground with pterosaur_colony or burrow_town (World/WonderRewards)
         public static int Of(ColonyGroup g)
         {
             if (g == null) return 0;
             if (RealmAbilities.UpkeepFree(g)) return 0; // canadian_shield: on and next to its habitat centers
             if (g.Owner != null && TraitBonuses.OnPlace(g.Cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0; // its items: none on this ground
-            return Of(g.Definition, g.Owner);
+            int ep = Of(g.Definition, g.Owner);
+            return WonderRewards.HalfUpkeep(g) ? (ep + 1) / 2 : ep;
         }
 
         // EP a turn for all of `player`'s groups
