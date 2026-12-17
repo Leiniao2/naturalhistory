@@ -112,8 +112,8 @@
     },
     {
       "id": "glowworm_caves",
-      "name": "Glowworm Caves",
-      "description": "Cave ceilings lit like a night sky by glowworm threads.",
+      "name": "Starry Grottoes",
+      "description": "Cave ceilings lit like a night sky by the larvae of fungus gnats, each hanging beaded silk threads to snare insects, as at Waitomo in New Zealand.",
       "works": [
         "glowworm_grotto"
       ],
