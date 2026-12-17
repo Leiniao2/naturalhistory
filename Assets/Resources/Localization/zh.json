@@ -28845,16 +28845,16 @@
    "v": "吃掉猎物"
   },
   {
-   "k": "Live through {0} attacks",
-   "v": "挺过 {0} 次攻击"
+   "k": "Come through {0} fights, attacking or attacked",
+   "v": "挺过 {0} 场战斗（主动攻击或被攻击均可）"
   },
   {
-   "k": "Attacks lived through",
-   "v": "挺过攻击"
+   "k": "Fights come through",
+   "v": "挺过的战斗"
   },
   {
-   "k": "Get away from an attacker {0} times",
-   "v": "从攻击者手下逃脱 {0} 次"
+   "k": "Get away from a foe {0} times (move off from beside it, or slip an attack)",
+   "v": "摆脱敌人 {0} 次（从敌人身旁离开，或躲开攻击）"
   },
   {
    "k": "Escapes",
@@ -40569,8 +40569,8 @@
    "v": "在地下的洞穴和岩层：受到伤害 −20%，免疫伏击。"
   },
   {
-   "k": "Barely live through {0} attacks",
-   "v": "九死一生挺过攻击 {0} 次"
+   "k": "Come out of {0} fights badly hurt, attacking or attacked",
+   "v": "在 {0} 场战斗中身受重伤而幸存（主动攻击或被攻击均可）"
   },
   {
    "k": "Rest off a bad wound {0} times",

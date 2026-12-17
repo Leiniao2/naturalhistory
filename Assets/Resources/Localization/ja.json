@@ -28429,16 +28429,16 @@
    "v": "食べた獲物"
   },
   {
-   "k": "Live through {0} attacks",
-   "v": "{0}回の攻撃を生き延びる"
+   "k": "Come through {0} fights, attacking or attacked",
+   "v": "{0}回の戦いを生き延びる（攻撃しても、されても可）"
   },
   {
-   "k": "Attacks lived through",
-   "v": "生き延びた攻撃"
+   "k": "Fights come through",
+   "v": "生き延びた戦い"
   },
   {
-   "k": "Get away from an attacker {0} times",
-   "v": "攻撃者から{0}回逃げ切る"
+   "k": "Get away from a foe {0} times (move off from beside it, or slip an attack)",
+   "v": "敵から{0}回逃れる（隣の敵から離れる、または攻撃をかわす）"
   },
   {
    "k": "Escapes",
@@ -38561,8 +38561,8 @@
    "v": "チャラン（センリョウ科）"
   },
   {
-   "k": "Barely live through {0} attacks",
-   "v": "瀕死で攻撃を{0}回生き延びる"
+   "k": "Come out of {0} fights badly hurt, attacking or attacked",
+   "v": "{0}回の戦いで深手を負って生き残る（攻撃しても、されても可）"
   },
   {
    "k": "Rest off a bad wound {0} times",

@@ -445,8 +445,20 @@ namespace NaturalHistory.Players
             float keen = foe.Owner == null ? st.keenWildBase + st.keenWildByAggression * mood.aggression // wild animals
                        : foe.Owner.IsHuman ? mood.aggression * st.keenHuman                           // the human player
                        : mood.aggression * st.keenAi;                                                 // other AI players
-            if (st.hungryAlwaysHunts && predation && Diets.Starving(g)) keen = 1f;                    // hungry: it hunts
+            if (st.hungryAlwaysHunts && predation && Diets.Starving(g)) keen = Mathf.Max(keen, 1f);   // hungry: it hunts
+            if (g.Owner != null && NearHome(g.Owner, foe.Cell, st.homeReach)) { value += st.homeGain; keen *= st.homeKeen; } // at home: drives it off
             return value * keen > st.attackThreshold ? value * keen : 0f;
+        }
+
+        // `cell` in one of the player's habitat centers' ranges, or within `reach` tiles of one
+        private static bool NearHome(Player owner, HexCell cell, int reach)
+        {
+            var territory = TerritoryManager.Instance;
+            if (territory == null || cell == null) return false;
+            foreach (var c in territory.Centers)
+                if (c.Owner != null && c.Owner.Index == owner.Index && c.Cell != null
+                    && (c.InRange(cell) || c.Cell.Coordinates.DistanceTo(cell.Coordinates) <= reach)) return true;
+            return false;
         }
 
         // ---------- Moving ----------

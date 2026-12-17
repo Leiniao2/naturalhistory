@@ -28117,16 +28117,16 @@
    "v": "Beute gefressen"
   },
   {
-   "k": "Live through {0} attacks",
-   "v": "{0} Angriffe überleben"
+   "k": "Come through {0} fights, attacking or attacked",
+   "v": "{0} Kämpfe überstehen, ob als Angreifer oder Angegriffener"
   },
   {
-   "k": "Attacks lived through",
-   "v": "Angriffe überlebt"
+   "k": "Fights come through",
+   "v": "Überstandene Kämpfe"
   },
   {
-   "k": "Get away from an attacker {0} times",
-   "v": "{0}-mal einem Angreifer entkommen"
+   "k": "Get away from a foe {0} times (move off from beside it, or slip an attack)",
+   "v": "{0}-mal einem Feind entkommen (sich von ihm entfernen oder einem Angriff ausweichen)"
   },
   {
    "k": "Escapes",
@@ -35873,8 +35873,8 @@
    "v": "Chloranthus"
   },
   {
-   "k": "Barely live through {0} attacks",
-   "v": "{0} Angriffe knapp überleben"
+   "k": "Come out of {0} fights badly hurt, attacking or attacked",
+   "v": "{0} Kämpfe schwer verwundet überstehen, ob als Angreifer oder Angegriffener"
   },
   {
    "k": "Rest off a bad wound {0} times",

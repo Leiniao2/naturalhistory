@@ -28109,16 +28109,16 @@
    "v": "Съедено добычи"
   },
   {
-   "k": "Live through {0} attacks",
-   "v": "Пережить {0} атак"
+   "k": "Come through {0} fights, attacking or attacked",
+   "v": "Пережить {0} схваток — нападая или защищаясь"
   },
   {
-   "k": "Attacks lived through",
-   "v": "Пережито атак"
+   "k": "Fights come through",
+   "v": "Пережитые схватки"
   },
   {
-   "k": "Get away from an attacker {0} times",
-   "v": "Уйти от нападающего {0} раз"
+   "k": "Get away from a foe {0} times (move off from beside it, or slip an attack)",
+   "v": "Уйти от врага {0} раз (отойти от него или увернуться от атаки)"
   },
   {
    "k": "Escapes",
@@ -37505,8 +37505,8 @@
    "v": "Хлорантус"
   },
   {
-   "k": "Barely live through {0} attacks",
-   "v": "Едва пережить {0} атак(и)"
+   "k": "Come out of {0} fights badly hurt, attacking or attacked",
+   "v": "Выйти из {0} схваток тяжело раненным — нападая или защищаясь"
   },
   {
    "k": "Rest off a bad wound {0} times",

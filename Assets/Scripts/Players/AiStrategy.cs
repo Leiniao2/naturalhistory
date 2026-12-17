@@ -46,8 +46,12 @@ namespace NaturalHistory.Players
         // Attacking (AiPlayers.AttackScore): value = gain − risk × (riskBase + caution), risk = the
         // counterattack / its HP; it attacks when value × keen > attackThreshold and risk < maxRisk
         public float gainPredation = 1.5f, gainKill = 1.2f;
-        public float riskBase = 0.5f, maxRisk = 1f, attackThreshold = 0.15f;
-        public float keenWildBase = 0.4f, keenWildByAggression = 0.6f, keenHuman = 1.1f, keenAi = 1f;
+        public float riskBase = 0.35f, maxRisk = 1f, attackThreshold = 0.06f;
+        public float keenWildBase = 0.6f, keenWildByAggression = 0.6f, keenHuman = 1.3f, keenAi = 1.2f;
+        // a foe in one of its habitat centers' ranges or within homeReach tiles of one: homeGain more
+        // value and homeKeen times as keen (it drives intruders off)
+        public int   homeReach = 3;
+        public float homeKeen = 2f, homeGain = 0.2f;
         public bool  hungryAlwaysHunts = true;
 
         // Moving: not hungry, it wanders off with chance wanderScale × expansion

@@ -84,10 +84,10 @@ namespace NaturalHistory.Progression
             ["kill"]       = new("Wipe out {0} groups",                              "Groups wiped out",       "attack"),
             ["eat"]        = new("Eat {0} prey",                                     "Prey eaten",             "famine",    Hunts),
             ["subdue"]     = new("Poison, stun or hold a foe {0} times",             "Foes subdued",           "attack"),
-            ["defend"]     = new("Live through {0} attacks",                         "Attacks lived through"),
-            ["escape"]     = new("Get away from an attacker {0} times",              "Escapes",                "defend",    Moves),
+            ["defend"]     = new("Come through {0} fights, attacking or attacked",   "Fights come through"),
+            ["escape"]     = new("Get away from a foe {0} times (move off from beside it, or slip an attack)", "Escapes", "defend", Moves),
             ["rival"]      = new("Fight an animal its own size {0} times",           "Fights with equals"),
-            ["close_call"] = new("Barely live through {0} attacks", "Close calls", "defend"),
+            ["close_call"] = new("Come out of {0} fights badly hurt, attacking or attacked", "Close calls", "defend"),
             ["cure"]       = new("Throw off poison or infection {0} times",          "Poisonings thrown off"),
             ["famine"]     = new("Find food again after going hungry, {0} times",    "Hungry spells ended"),
             ["heal"]       = new("Rest off a bad wound {0} times",   "Wounds rested off"),
@@ -311,6 +311,7 @@ namespace NaturalHistory.Progression
         private readonly Dictionary<(int player, string species), HashSet<string>> grounds = new();
         private readonly HashSet<(int player, string species)> dirty = new();
         private readonly Dictionary<ColonyGroup, int> escapedFrom = new(); // the attack (its turn) a group last got away from
+        private readonly Dictionary<ColonyGroup, int> slippedAway = new(); // the turn a group last slipped away from a foe beside it
         private int countedTurn = -1, mapSeed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -355,6 +356,7 @@ namespace NaturalHistory.Progression
             grounds.Clear();
             dirty.Clear();
             escapedFrom.Clear();
+            slippedAway.Clear();
             countedTurn = -1;
         }
 
@@ -426,6 +428,27 @@ namespace NaturalHistory.Progression
                 Instance.escapedFrom[g] = g.LastAttackedTurn;
                 Count(g, "escape", g.LastAttacker);
             }
+            // or of its own accord: from beside a foe that could fight it to where none is, once a turn
+            else if (path.Count > 0 && FoeBeside(g, from) is ColonyGroup foe && FoeBeside(g, path[path.Count - 1]) == null
+                     && (!Instance.slippedAway.TryGetValue(g, out int last) || last != Turn))
+            {
+                Instance.slippedAway[g] = Turn;
+                Count(g, "escape", foe);
+            }
+        }
+
+        // a group of another side on or next to `cell` that could attack g
+        private static ColonyGroup FoeBeside(ColonyGroup g, HexCell cell)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (cell == null || colonies == null || HexGrid.Instance == null) return null;
+            foreach (var c in HexGrid.Instance.GetNeighbors(cell).Prepend(cell))
+            {
+                if (c == null) continue;
+                foreach (var o in colonies.GroupsAt(c))
+                    if (o != g && !SpeciesColonies.SameSide(o.Owner, g.Owner) && Combat.CanFight(o, g)) return o;
+            }
+            return null;
         }
 
         // A kind of ground or landform: the cell's terrain, and its forest, oasis, volcano or landform if

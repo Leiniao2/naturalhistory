@@ -479,6 +479,13 @@ namespace NaturalHistory.World
                 Report(Loc.F("{0} attacked the {1} ({2} damage) but was wiped out by its counterattack", A, D, Hp(dealt)) + Notes(notes) + Reward(defender, attacker), cell, mine);
                 return;
             }
+            // the attacker came through the counterattack: it counts as a fight lived through, and a close
+            // call if it was left badly hurt, so these tasks can be done by going after foes, not only waiting for them
+            if (lost > 0f)
+            {
+                T(attacker, "defend", defender);
+                if (attacker.Hp < 0.25f * attacker.MaxHp) T(attacker, "close_call", defender);
+            }
             Report(Loc.F("{0} attacked the {1}: {2} damage, {3} back", A, D, Hp(dealt), Hp(lost)) + Notes(notes), cell, mine);
         }
 

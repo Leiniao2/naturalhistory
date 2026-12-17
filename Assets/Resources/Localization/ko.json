@@ -28429,16 +28429,16 @@
    "v": "먹은 먹이"
   },
   {
-   "k": "Live through {0} attacks",
-   "v": "공격 {0}번 견뎌 내기"
+   "k": "Come through {0} fights, attacking or attacked",
+   "v": "전투 {0}회에서 살아남기 (공격하든 공격받든)"
   },
   {
-   "k": "Attacks lived through",
-   "v": "견뎌 낸 공격"
+   "k": "Fights come through",
+   "v": "살아남은 전투"
   },
   {
-   "k": "Get away from an attacker {0} times",
-   "v": "공격자에게서 {0}번 도망치기"
+   "k": "Get away from a foe {0} times (move off from beside it, or slip an attack)",
+   "v": "적에게서 {0}회 벗어나기 (옆의 적에게서 떠나거나 공격을 피하기)"
   },
   {
    "k": "Escapes",
@@ -36813,8 +36813,8 @@
    "v": "금속란"
   },
   {
-   "k": "Barely live through {0} attacks",
-   "v": "공격을 간신히 {0}회 버티기"
+   "k": "Come out of {0} fights badly hurt, attacking or attacked",
+   "v": "전투 {0}회에서 큰 부상을 입고 살아남기 (공격하든 공격받든)"
   },
   {
    "k": "Rest off a bad wound {0} times",

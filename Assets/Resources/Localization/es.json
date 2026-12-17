@@ -28117,16 +28117,16 @@
    "v": "Presas comidas"
   },
   {
-   "k": "Live through {0} attacks",
-   "v": "Sobrevivir a {0} ataques"
+   "k": "Come through {0} fights, attacking or attacked",
+   "v": "Sobrevivir a {0} combates, atacando o atacado"
   },
   {
-   "k": "Attacks lived through",
-   "v": "Ataques sobrevividos"
+   "k": "Fights come through",
+   "v": "Combates superados"
   },
   {
-   "k": "Get away from an attacker {0} times",
-   "v": "Escapar de un atacante {0} veces"
+   "k": "Get away from a foe {0} times (move off from beside it, or slip an attack)",
+   "v": "Escapar de un enemigo {0} veces (alejarse de su lado o esquivar un ataque)"
   },
   {
    "k": "Escapes",
@@ -36565,8 +36565,8 @@
    "v": "Chloranthus"
   },
   {
-   "k": "Barely live through {0} attacks",
-   "v": "Sobrevivir por poco a {0} ataques"
+   "k": "Come out of {0} fights badly hurt, attacking or attacked",
+   "v": "Salir de {0} combates gravemente herido, atacando o atacado"
   },
   {
    "k": "Rest off a bad wound {0} times",
