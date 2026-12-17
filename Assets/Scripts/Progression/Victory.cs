@@ -133,9 +133,11 @@ namespace NaturalHistory.Progression
             var players = PlayerManager.Instance?.Players;
             if (players == null) return;
             FogOfWar.Instance?.ExploreRivals(); // what the computer players see now counts as explored
-            foreach (var p in players)
+            // each wonder is one player's alone: once someone has brought it about, nobody else can
+            // (on the same turn, the human first)
+            foreach (var p in players.OrderByDescending(p => p.IsHuman))
                 foreach (var w in AllWonders)
-                    if (!HasWonder(p, w.id) && Reached(p, w))
+                    if (Holder(w.id) == null && Reached(p, w))
                     {
                         Of(p.Index)[w.id] = turn;
                         WonderRewards.Reached(p, w); // what it gives (World/WonderRewards)
@@ -188,6 +190,14 @@ namespace NaturalHistory.Progression
         public bool HasWonder(Player p, string id) => p != null && wonders.TryGetValue(p.Index, out var m) && m.ContainsKey(id);
         public int WonderCount(Player p) => p != null && wonders.TryGetValue(p.Index, out var m) ? m.Count : 0;
 
+        // The player who brought the wonder about, or null while it is still to be had (wonders are exclusive)
+        public Player Holder(string id)
+        {
+            foreach (var (player, m) in wonders)
+                if (m.ContainsKey(id)) return PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == player);
+            return null;
+        }
+
         private Dictionary<string, int> Of(int player)
         {
             if (!wonders.TryGetValue(player, out var m)) wonders[player] = m = new Dictionary<string, int>();
@@ -237,6 +247,27 @@ namespace NaturalHistory.Progression
             var mine = bioworks.Of(p).Where(b => w.works.Contains(b.Definition.id)).ToList();
             if (w.cluster <= 0) return mine.Count;
             return LargestPatch(mine.Where(b => b.Cell != null).Select(b => b.Cell).Distinct().ToList());
+        }
+
+        // Whether one more group of copy `c`'s species would bring `p` closer to a wonder still to be had:
+        // one asking for many groups of one species (its most numerous), a herd or a patch of such
+        // groups (the computer players breed for this, Players/AiPlayers)
+        public static bool WantsMoreOf(Player p, OwnedCopy c)
+        {
+            var victory = Instance;
+            var evolution = EvolutionManager.Instance;
+            if (victory == null || evolution == null || p == null || c?.group == null) return false;
+            foreach (var w in AllWonders)
+            {
+                if (victory.Holder(w.id) != null || Progress(p, w) >= Need(w, p)) continue;
+                if (w.groups > 0)
+                {
+                    var counts = evolution.CopiesOf(p).Where(x => x.group != null).GroupBy(x => x.species).ToDictionary(x => x.Key, x => x.Count());
+                    if (counts.TryGetValue(c.species, out int mine) && mine >= counts.Values.Max()) return true;
+                }
+                else if ((w.herd > 0 || w.patch > 0) && Matches(w.who, c, p)) return true;
+            }
+            return false;
         }
 
         // Whether the group (`c`, `p`'s) is one the wonder counts (WonderWho)

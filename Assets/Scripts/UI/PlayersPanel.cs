@@ -135,7 +135,7 @@ namespace NaturalHistory.UI
             if (player.IsHuman) // the ones still to come, and how far you are
             {
                 // the closest first, the first ShownAhead of them (there are some thirty)
-                var ahead = NaturalHistory.Progression.Victory.AllWonders.Where(w => !victory.HasWonder(player, w.id))
+                var ahead = NaturalHistory.Progression.Victory.AllWonders.Where(w => victory.Holder(w.id) == null) // (one a rival has brought about is gone)
                     .Select(w => (w, got: Mathf.Min(NaturalHistory.Progression.Victory.Progress(player, w), NaturalHistory.Progression.Victory.Need(w, player)),
                                   need: NaturalHistory.Progression.Victory.Need(w, player)))
                     .OrderByDescending(x => (float)x.got / x.need).ToList();

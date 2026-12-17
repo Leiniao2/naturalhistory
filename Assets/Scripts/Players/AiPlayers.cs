@@ -28,12 +28,15 @@ namespace NaturalHistory.Players
     //  2. attacks a neighbour (or one a few tiles off, moving there first) it can eat or beat
     //  3. walks onto a rival's habitat center it can reach, which takes it over (more often the more aggressive)
     //  4. settles down into a new habitat center, now and then, once it has animals to spare
-    //  5. reproduces onto a free neighbouring tile
-    //  6. otherwise moves: to food if it is going hungry, else, now and then, outward to spread
+    //  5. reproduces onto a free neighbouring tile, only when it needs to (NeedsYoung: a wonder, its last
+    //     groups, a center to settle)
+    //  6. otherwise moves: to food if it is going hungry, else, now and then, outward to spread, looking
+    //     only at a few tiles it can reach (the one far goal it plans for is a rival cradle it has seen)
     // Wild groups (no owner) do the same without evolving or EP: they strike back at whoever attacked
     // them, hunters go for their prey, now and then one drives off a weaker neighbour of a player's,
     // hungry groups move to food, they reproduce now and then when healthy (capped so the map doesn't
-    // fill up), now and then one roams off (so animals turn up round the players' land too, never on it: SpeciesColonies.WildBarred), and a group that sits a turn out heals as a stationed one does.
+    // fill up), now and then one roams off; wild groups far from every player only rest, breed or step aside (so animals turn up round the players' land too, never on it: SpeciesColonies.WildBarred), and a group that sits a turn out heals as a stationed one does.
+    // The turn's thinking is spread over frames (FrameBudgetMs), so a big map doesn't freeze.
     public class AiPlayers : MonoBehaviour
     {
         public static AiPlayers Instance { get; private set; }
@@ -44,8 +47,16 @@ namespace NaturalHistory.Players
         private const float WildHuntChance  = 0.6f;
         private const float WildBullyChance = 0.25f; // a wild group drives off a weak neighbour of a player's
         private const float WildWander      = 0.3f;  // TryMove's wander: a settled wild group roams off now and then
+        // a wild group farther than this from every player's group plays a short turn: it rests, now and
+        // then steps onto a neighbouring tile or breeds, and looks for nothing (nobody sees it)
+        private const int WildActiveReach = 8;
+        // the turn's thinking is spread over frames: each frame works at most this long, then lets the
+        // map draw (it played everything in one frame, which froze the game on big maps)
+        private const double FrameBudgetMs = 5.0;
+        private const int SampledOptions = 6; // TryMove compares this many of the tiles it could go to
 
         private readonly Dictionary<int, int> points = new();
+        private readonly System.Diagnostics.Stopwatch frameTime = new();
         private System.Random rng = new();
         private bool hooked;
 
@@ -168,6 +179,7 @@ namespace NaturalHistory.Players
             var players = PlayerManager.Instance != null ? PlayerManager.Instance.Players.Where(p => !p.IsHuman).ToList() : new List<Player>();
             if (turn > 1)
                 foreach (var p in players) AddPoints(p.Index, Income(p));
+            frameTime.Restart();
             foreach (var p in players)
             {
                 var turnOf = PlayTurn(p);
@@ -192,6 +204,25 @@ namespace NaturalHistory.Players
 
         private static FactionPersonality Personality(Player p) => p.Faction?.personality ?? new FactionPersonality();
 
+        // This frame's share of the thinking is used up (FrameBudgetMs): the caller yields a frame
+        private bool OverBudget => frameTime.Elapsed.TotalMilliseconds > FrameBudgetMs;
+
+        // A group's reach this turn, worked out once and reused by every choice it makes (attack,
+        // raid, march, move); worked out again once it has moved, spent actions or the frame changed
+        private ColonyGroup rangeOf;
+        private MoveRange rangeCache;
+        private HexCell rangeCell;
+        private int rangeActions, rangeFrame = -1;
+        private MoveRange RangeOf(ColonyGroup g)
+        {
+            if (rangeCache == null || rangeOf != g || rangeCell != g.Cell || rangeActions != g.ActionsLeft || rangeFrame != Time.frameCount)
+            {
+                rangeCache = MoveRange.For(g, Colonies);
+                rangeOf = g; rangeCell = g.Cell; rangeActions = g.ActionsLeft; rangeFrame = Time.frameCount;
+            }
+            return rangeCache;
+        }
+
         // ---------- AI players ----------
 
         private IEnumerator PlayTurn(Player player)
@@ -202,6 +233,7 @@ namespace NaturalHistory.Players
             // (their species' items come by their tasks, as the human player's: Progression/TreeTasks)
             foreach (var copy in Evolution.CopiesOf(player).ToList())
             {
+                if (OverBudget) { yield return null; frameTime.Restart(); }
                 var g = copy.group;
                 if (g == null || !Colonies.Groups.Contains(g) || g.JustBorn || g.IsBusy) continue;
                 bool special = false, done = false;
@@ -290,18 +322,20 @@ namespace NaturalHistory.Players
         // A wonder still to come that asks for this biowork (Victory.AllWonders)
         private static WonderDefinition WonderFor(Player p, BioworkDefinition def) =>
             def == null || Victory.Instance == null ? null
-            : Victory.AllWonders.FirstOrDefault(w => w.works.Contains(def.id) && !Victory.Instance.HasWonder(p, w.id));
+            : Victory.AllWonders.FirstOrDefault(w => w.works.Contains(def.id) && Victory.Instance.Holder(w.id) == null); // (not one a rival already has)
 
-        // One step of a march toward the nearest rival cradle it can stand near: the reachable tile closest to it
+        // One step of a march toward the nearest rival cradle it can stand near: the reachable tile
+        // closest to it. The only far goal an AI group plans for, and only toward a center its player
+        // has seen (otherwise every choice of where to go is short-sighted: TryMove)
         private bool TryMarch(ColonyGroup g, FactionPersonality mood, AiStrategy st)
         {
             var territory = TerritoryManager.Instance;
             if (territory == null || st.cradleMarch <= 0f || !g.CanMove || !g.HasActions() || !g.CanAttack) return false;
             if (rng.NextDouble() > st.cradleMarch * mood.aggression) return false;
-            var target = territory.Centers.Where(c => c.Cell != null && RivalCradle(c, g.Owner))
+            var target = territory.Centers.Where(c => c.Cell != null && RivalCradle(c, g.Owner) && FogOfWar.Explored(g.Owner, c.Cell, g.Layer))
                                           .OrderBy(c => territory.Distance(c.Cell, g.Cell)).FirstOrDefault();
             if (target == null) return false;
-            var range = MoveRange.For(g, Colonies);
+            var range = RangeOf(g);
             int now = territory.Distance(target.Cell, g.Cell);
             var to = range.Destinations.Where(c => c != g.Cell && g.CanLiveAt(c) && TerrainStress.Of(g, c) <= 0f && range.HurtTo(c) <= 0f)
                                        .OrderBy(c => territory.Distance(target.Cell, c)).FirstOrDefault();
@@ -334,7 +368,7 @@ namespace NaturalHistory.Players
         {
             var territory = TerritoryManager.Instance;
             if (territory == null || !g.CanMove || !g.HasActions()) return default;
-            var range = MoveRange.For(g, Colonies);
+            var range = RangeOf(g);
             // a rival's cradle first (Total Dominion), then the nearest
             var center = territory.Centers.Where(c => c.Owner != null && c.Owner.Index != g.Owner.Index && range.Destinations.Contains(c.Cell))
                                           .OrderByDescending(c => RivalCradle(c, g.Owner)).ThenBy(c => range.StepsTo(c.Cell)).FirstOrDefault();
@@ -383,13 +417,26 @@ namespace NaturalHistory.Players
         private bool TryReproduce(OwnedCopy copy, FactionPersonality mood, AiStrategy st)
         {
             if (Evolution.TurnsUntilReproduce(copy) > 0 || !Evolution.CanAffordReproduce(copy)) return false;
-            // with EP to spare it always breeds: EP banked earns nothing (AiStrategy.spendReserve)
-            int cost = Evolution.ReproduceCostFor(copy);
-            bool sure = st.spendReserve >= 0f && copy.group?.Owner != null && Points(copy.group.Owner.Index) - cost >= st.spendReserve * Progression.EpCosts.Factor;
-            if (!sure && rng.NextDouble() > st.reproduceBase + st.reproduceByExpansion * mood.expansion) return false;
+            // it breeds only when it needs to (it used to breed whenever it had EP to spare, filling the map):
+            if (!NeedsYoung(copy, mood, st)) return false;
             var cells = Evolution.ReproduceCells(copy);
             if (cells.Count == 0) return false;
             return Evolution.Reproduce(copy, out _, cells[0]);
+        }
+
+        // Why a computer player breeds: one more group of this species would bring it closer to a
+        // wonder still to be had (Victory.WantsMoreOf); the species is down to its last group, or the
+        // player to very few (so it doesn't die out); or it wants to settle a new habitat center and has
+        // no animals to spare (TryFound), now and then, the more expansive the more often
+        private bool NeedsYoung(OwnedCopy copy, FactionPersonality mood, AiStrategy st)
+        {
+            var player = copy.group?.Owner;
+            if (player == null) return false;
+            if (Victory.WantsMoreOf(player, copy)) return true;
+            var mine = Evolution.CopiesOf(player).Where(c => c.group != null).ToList();
+            if (mine.Count(c => c.species == copy.species) <= 1 && mine.Count <= 3) return true;
+            int spare = st.foundSpareBase + st.foundSparePerCenter * player.Centers.Count;
+            return mine.Count < spare && rng.NextDouble() < st.reproduceBase + st.reproduceByExpansion * mood.expansion;
         }
 
         // ---------- Fighting ----------
@@ -398,7 +445,7 @@ namespace NaturalHistory.Players
         private (ColonyGroup foe, HexCell tile, HexCell from, MoveRange range) ChooseAttack(ColonyGroup g, FactionPersonality mood, AiStrategy st)
         {
             if (!g.CanAttack || !g.CanStrike) return default;
-            var range = MoveRange.For(g, Colonies);
+            var range = RangeOf(g);
             ColonyGroup best = null;
             HexCell bestTile = null, bestFrom = null;
             float bestScore = 0f;
@@ -470,7 +517,7 @@ namespace NaturalHistory.Players
             if (!g.CanMove || !g.HasActions()) return false;
             bool hungry = Diets.Starving(g);
             if (!hungry && rng.NextDouble() > wander * 0.5) return false;
-            var range = MoveRange.For(g, Colonies);
+            var range = RangeOf(g);
             var options = range.Destinations.Where(c => c != g.Cell && g.CanLiveAt(c)).ToList();
             // ground it is made for, where there is any (other ground costs HP, TerrainStress)
             var suited = options.Where(c => TerrainStress.Of(g, c) <= 0f && range.HurtTo(c) <= 0f).ToList();
@@ -478,23 +525,29 @@ namespace NaturalHistory.Players
             if (options.Count == 0) return false;
             HexCell to;
             if (hungry) to = options.OrderBy(c => range.StepsTo(c)).First();
-            else if (g.Owner != null && explore > 0f && rng.NextDouble() < explore)
-            {
-                // Whole Earth: where most of what it would see there is still unexplored
-                int vision = Mathf.Max(1, FogOfWar.Vision(g) - 1);
-                int Unknown(HexCell c) => HexGrid.Instance.GetCellsInRange(c, vision).Count(n => !FogOfWar.Explored(g.Owner, n, g.Layer));
-                int most = options.Max(Unknown);
-                if (most == 0) return TryMove(g, 1f);
-                var fresh = options.Where(c => Unknown(c) == most).ToList();
-                to = fresh[rng.Next(fresh.Count)];
-            }
             else
             {
-                // spread out: the tile with the fewest groups of the same owner around it
-                int Crowd(HexCell c) => HexGrid.Instance.GetNeighbors(c).Sum(n => Colonies.GroupsAt(n).Count(o => o != g && o.Owner == g.Owner));
-                int least = options.Min(Crowd);
-                var spread = options.Where(c => Crowd(c) == least).ToList();
-                to = spread[rng.Next(spread.Count)];
+                // short-sighted: it compares only a handful of the tiles it can reach this turn, and only
+                // what lies right round each (no search for a far goal: only TryMarch plans one)
+                var sample = options.Count <= SampledOptions ? options
+                           : options.OrderBy(_ => rng.Next()).Take(SampledOptions).ToList();
+                if (g.Owner != null && explore > 0f && rng.NextDouble() < explore)
+                {
+                    // Whole Earth: toward the unexplored next to it
+                    int Unknown(HexCell c) => HexGrid.Instance.GetNeighbors(c).Count(n => n != null && !FogOfWar.Explored(g.Owner, n, g.Layer))
+                                              + (FogOfWar.Explored(g.Owner, c, g.Layer) ? 0 : 1);
+                    int most = sample.Max(Unknown);
+                    var fresh = most > 0 ? sample.Where(c => Unknown(c) == most).ToList() : sample;
+                    to = fresh[rng.Next(fresh.Count)];
+                }
+                else
+                {
+                    // spread out: the tile with the fewest groups of the same owner around it
+                    int Crowd(HexCell c) => HexGrid.Instance.GetNeighbors(c).Sum(n => Colonies.GroupsAt(n).Count(o => o != g && o.Owner == g.Owner));
+                    int least = sample.Min(Crowd);
+                    var spread = sample.Where(c => Crowd(c) == least).ToList();
+                    to = spread[rng.Next(spread.Count)];
+                }
             }
             var path = range.PathTo(to);
             return path != null && path.Count > 0 && Colonies.Travel(g, path);
@@ -508,11 +561,31 @@ namespace NaturalHistory.Players
             int total = wild.Count;
             var perSpecies = wild.GroupBy(g => g.Definition.id).ToDictionary(x => x.Key, x => x.Count());
             int turn = TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
+            // the tiles near any player's group: wild groups there play a full turn, the rest a short one
+            var near = new HashSet<HexCell>();
+            foreach (var p in Colonies.Groups)
+                if (p != null && p.Owner != null && p.Cell != null)
+                    foreach (var c in HexGrid.Instance.GetCellsInRange(p.Cell, WildActiveReach)) near.Add(c);
             foreach (var g in wild)
             {
+                if (OverBudget) { yield return null; frameTime.Restart(); }
                 if (!Colonies.Groups.Contains(g) || g.IsBusy || g.JustBorn) continue;
                 // sits the turn out unless it acts (any action ends it): then it heals, as a stationed group
                 g.Stationed = true;
+
+                // far from every player: it rests, now and then breeds or steps onto a neighbouring tile
+                if (!near.Contains(g.Cell))
+                {
+                    if (total < WildTotal && perSpecies[g.Definition.id] < WildPerSpecies && g.Hp >= 0.6f * g.MaxHp
+                        && rng.NextDouble() < WildBreedChance && Breed(g))
+                    {
+                        g.Stationed = false;
+                        total++;
+                        perSpecies[g.Definition.id]++;
+                    }
+                    else if (rng.NextDouble() < WildWander * 0.5f || Diets.Starving(g)) StepAside(g);
+                    continue;
+                }
 
                 // 1. strikes back at whoever attacked it last turn or this one, if that is still next to it
                 //    and the fight doesn't look like suicide; 2. a hunter goes for its prey; 3. now and then
@@ -543,6 +616,19 @@ namespace NaturalHistory.Players
                 }
                 TryMove(g, WildWander); // roams, toward the fewest of its kind, never onto a player's territory
             }
+        }
+
+        // A far-off wild group's whole move: onto a random free neighbouring tile it is made for, never
+        // onto a player's territory (no search for where to go)
+        private void StepAside(ColonyGroup g)
+        {
+            if (!g.CanMove || !g.HasActions()) return;
+            var def = g.Definition;
+            var steps = HexGrid.Instance.GetNeighbors(g.Cell)
+                .Where(n => n != null && g.CanEnter(n) && g.CanLiveAt(n) && TerrainStress.Of(g, n) <= 0f
+                            && !SpeciesColonies.WildBarred(n, Niches.HoldLayer(def, n)) && Colonies.GroupAt(n, Niches.Of(def, n)) == null)
+                .ToList();
+            if (steps.Count > 0 && Colonies.Travel(g, new List<HexCell> { steps[rng.Next(steps.Count)] })) g.Stationed = false;
         }
 
         // A neighbouring foe the wild group could strike now (a fixed colony strikes in place)
