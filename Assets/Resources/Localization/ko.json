@@ -29161,8 +29161,8 @@
    "v": "번식"
   },
   {
-   "k": "Sahara Pump",
-   "v": "사하라 펌프"
+   "k": "Great Rift Valley",
+   "v": "동아프리카 지구대"
   },
   {
    "k": "Silk Road Corridor",
@@ -37513,8 +37513,8 @@
    "v": "{0}: 그 칸과 옆 칸으로 이동할 때 행동을 쓰지 않는다"
   },
   {
-   "k": "{0}: your animals on it and next to it take {1}% less damage",
-   "v": "{0}: 그 칸과 옆 칸에 있는 내 동물은 피해를 {1}% 덜 받는다"
+   "k": "{0}: your animals on it and next to it cost no EP upkeep",
+   "v": "{0}: 그 위와 옆 칸에 있는 동물은 EP 유지비가 들지 않는다"
   },
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
@@ -38845,8 +38845,8 @@
    "v": "공격 시 받는 반격 피해 4분의 1"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
-   "v": "생물 경이에 필요한 수(생물 구조물, 종, 무리)가 2 줄고, 경이 보상의 수치가 두 배가 된다."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups).",
+   "v": "생물 경이에 필요한 생물 건축물, 종, 무리의 수가 2 줄어든다."
   },
   {
    "k": "Starry Grottoes",
@@ -39299,6 +39299,34 @@
   {
    "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
    "v": "트라이아스기 첫 익룡이 나타난 뒤로, 높이 나는 동물만 탁 트인 하늘로 오를 수 있다: 새, 익룡, 박쥐, 그리고 모나크나비처럼 높은 바람을 타고 이동하는 곤충. 다른 곤충은 땅과 식물 가까이 낮게 날며 지표에 머문다."
+  },
+  {
+   "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
+   "v": "다른 플레이어의 무리를 전멸시킬 때 10% 확률로 대신 아군으로 삼는다. HP의 4분의 1로 합류한다."
+  },
+  {
+   "k": "Your animals on your habitat centers and the tiles next to them cost no EP upkeep.",
+   "v": "서식지 중심과 그 옆 칸에 있는 동물은 EP 유지비가 들지 않는다."
+  },
+  {
+   "k": "An attack doesn't end a group's turn: it takes one action, and the group can still move with the rest.",
+   "v": "공격해도 무리의 턴이 끝나지 않는다. 공격은 행동 1회를 쓰고, 남은 행동으로 이동할 수 있다."
+  },
+  {
+   "k": "your side",
+   "v": "당신 편"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) and beat it: it went over to {3}",
+   "v": "{0}이(가) {1}을(를) 공격해({2} 피해) 쓰러뜨렸다: {3} 편으로 넘어갔다"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) but was beaten by its counterattack: it went over to {3}",
+   "v": "{0}이(가) {1}을(를) 공격했지만({2} 피해) 반격에 쓰러졌다: {3} 편으로 넘어갔다"
+  },
+  {
+   "k": "The rewards of your biological wonders count double.",
+   "v": "생물 경이의 보상이 두 배가 된다."
   }
  ]
 }

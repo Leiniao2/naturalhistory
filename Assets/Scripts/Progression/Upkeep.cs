@@ -16,7 +16,7 @@ namespace NaturalHistory.Progression
     // back to the first single-celled animals (EvolutionData's links: one of the three starting
     // protists costs 1, a species two evolutions from one 3). Flat EP, not grown with the periods.
     // Some Functions and Behaviors items make it nothing on some ground (TraitEffects.upkeepFreeAt),
-    // and polar_night halves it.
+    // canadian_shield on and next to its habitat centers, and polar_night halves it.
     // When a player's EP is below 0 and still falling (the income doesn't cover the upkeep), their
     // groups die out, the costliest first (the weakest of those first), until the EP grows again.
     public static class Upkeep
@@ -34,6 +34,7 @@ namespace NaturalHistory.Progression
         public static int Of(ColonyGroup g)
         {
             if (g == null) return 0;
+            if (RealmAbilities.UpkeepFree(g)) return 0; // canadian_shield: on and next to its habitat centers
             if (g.Owner != null && TraitBonuses.OnPlace(g.Cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0; // its items: none on this ground
             return Of(g.Definition, g.Owner);
         }

@@ -27433,8 +27433,8 @@
    "v": "骨头大战"
   },
   {
-   "k": "40% more EP for wiping out a foe.",
-   "v": "消灭敌群获得的 EP +40%。"
+   "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
+   "v": "消灭其他玩家的种群时，有 10% 的几率将其收服：它以四分之一的 HP 加入你。"
   },
   {
    "k": "Great Plains",
@@ -27469,12 +27469,12 @@
    "v": "在丘陵和山地：受到伤害 −15%。"
   },
   {
-   "k": "Sahara Pump",
-   "v": "撒哈拉泵"
+   "k": "Great Rift Valley",
+   "v": "东非大裂谷"
   },
   {
-   "k": "Where desert meets other climates: +10% attack.",
-   "v": "在沙漠与其他气候的交界处：攻击 +10%。"
+   "k": "The rewards of your biological wonders count double.",
+   "v": "你的生物奇观奖励数值翻倍。"
   },
   {
    "k": "Amazon Rivers",
@@ -27545,8 +27545,8 @@
    "v": "大碳酸盐岩滩"
   },
   {
-   "k": "On your habitat center's 7 core tiles: 25% less damage taken.",
-   "v": "在栖息地中心的 7 个核心格：受到伤害 −25%。"
+   "k": "Your animals on your habitat centers and the tiles next to them cost no EP upkeep.",
+   "v": "你的动物在栖息地中心及其相邻格上不消耗 EP 维护费。"
   },
   {
    "k": "Drifter",
@@ -27569,8 +27569,8 @@
    "v": "趁虚而入"
   },
   {
-   "k": "+20% damage against targets below half HP.",
-   "v": "攻击 HP 低于一半的目标时伤害 +20%。"
+   "k": "An attack doesn't end a group's turn: it takes one action, and the group can still move with the rest.",
+   "v": "攻击不会结束种群的回合：攻击消耗一次行动，剩余行动仍可用于移动。"
   },
   {
    "k": "Extinction Survivors",
@@ -41265,8 +41265,8 @@
    "v": "{0}：移动到它及相邻格不消耗行动"
   },
   {
-   "k": "{0}: your animals on it and next to it take {1}% less damage",
-   "v": "{0}：你在它上面及相邻格的动物受到的伤害减少{1}%"
+   "k": "{0}: your animals on it and next to it cost no EP upkeep",
+   "v": "{0}：你在它上面及相邻格的动物不消耗 EP 维护费"
   },
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
@@ -42941,8 +42941,8 @@
    "v": "进攻时受到的反击伤害只有 1/4"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
-   "v": "生物奇观所需的生物建筑、物种或动物群数量 −2，且奇观奖励的数值翻倍。"
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups).",
+   "v": "生物奇观所需的生物建筑、物种或动物群数量 −2。"
   },
   {
    "k": "Starry Grottoes",
@@ -43391,6 +43391,18 @@
   {
    "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
    "v": "只有高飞者才能进入开阔的天空，从三叠纪第一批翼龙出现时开始：鸟、翼龙、蝙蝠，以及借高空风迁飞的昆虫，比如黑脉金斑蝶。其他昆虫只在贴近地面和植物的低处飞行，留在地表层。"
+  },
+  {
+   "k": "your side",
+   "v": "你方"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) and beat it: it went over to {3}",
+   "v": "{0}攻击了{1}（{2} 点伤害）并将其击败：它归顺了{3}"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) but was beaten by its counterattack: it went over to {3}",
+   "v": "{0}攻击了{1}（{2} 点伤害），却被它的反击击败：它归顺了{3}"
   }
  ]
 }

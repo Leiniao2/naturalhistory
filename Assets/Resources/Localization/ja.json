@@ -29161,8 +29161,8 @@
    "v": "繁殖"
   },
   {
-   "k": "Sahara Pump",
-   "v": "サハラ・ポンプ"
+   "k": "Great Rift Valley",
+   "v": "大地溝帯"
   },
   {
    "k": "Silk Road Corridor",
@@ -39261,8 +39261,8 @@
    "v": "{0}：その上と隣のマスへの移動は行動を消費しない"
   },
   {
-   "k": "{0}: your animals on it and next to it take {1}% less damage",
-   "v": "{0}：その上と隣にいるあなたの動物が受けるダメージが{1}%減る"
+   "k": "{0}: your animals on it and next to it cost no EP upkeep",
+   "v": "{0}：その上と隣のマスにいる動物はEPの維持費がかからない"
   },
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
@@ -40593,8 +40593,8 @@
    "v": "攻撃時の反撃ダメージが 4 分の 1 になる"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
-   "v": "生物の奇観に必要な数（生物の造形物・種・群れ）が 2 減り、奇観の報酬の数値が 2 倍になる。"
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups).",
+   "v": "生物の驚異に必要な生物建造物・種・群れの数が2少なくなる。"
   },
   {
    "k": "Starry Grottoes",
@@ -41047,6 +41047,34 @@
   {
    "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
    "v": "開けた空に上がれるのは高く飛ぶものだけで、最初の翼竜が現れる三畳紀から：鳥、翼竜、コウモリ、そしてオオカバマダラのように上空の風に乗って渡る昆虫。ほかの昆虫は地面や植物の近くを低く飛び、地表にとどまる。"
+  },
+  {
+   "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
+   "v": "他のプレイヤーの群れを全滅させたとき、10%の確率で代わりに味方にできる。HPの4分の1でこちらに加わる。"
+  },
+  {
+   "k": "Your animals on your habitat centers and the tiles next to them cost no EP upkeep.",
+   "v": "生息地の中心とその隣のマスにいる動物はEPの維持費がかからない。"
+  },
+  {
+   "k": "An attack doesn't end a group's turn: it takes one action, and the group can still move with the rest.",
+   "v": "攻撃しても群れのターンは終わらない。攻撃は行動を1回使い、残りの行動で移動できる。"
+  },
+  {
+   "k": "your side",
+   "v": "あなたの側"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) and beat it: it went over to {3}",
+   "v": "{0}が{1}を攻撃し（{2}ダメージ）、打ち負かした：{1}は{3}に寝返った"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) but was beaten by its counterattack: it went over to {3}",
+   "v": "{0}が{1}を攻撃したが（{2}ダメージ）、反撃で打ち負かされた：{0}は{3}に寝返った"
+  },
+  {
+   "k": "The rewards of your biological wonders count double.",
+   "v": "生物の驚異の報酬が2倍になる。"
   }
  ]
 }

@@ -28841,8 +28841,8 @@
    "v": "Размножение"
   },
   {
-   "k": "Sahara Pump",
-   "v": "Сахарский насос"
+   "k": "Great Rift Valley",
+   "v": "Великая рифтовая долина"
   },
   {
    "k": "Silk Road Corridor",
@@ -38205,8 +38205,8 @@
    "v": "{0}: перемещение на него и соседние клетки не тратит действий"
   },
   {
-   "k": "{0}: your animals on it and next to it take {1}% less damage",
-   "v": "{0}: ваши животные на нём и рядом получают на {1}% меньше урона"
+   "k": "{0}: your animals on it and next to it cost no EP upkeep",
+   "v": "{0}: ваши животные на нём и рядом не требуют содержания в EP"
   },
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
@@ -39537,8 +39537,8 @@
    "v": "Лишь четверть ответного урона при атаке"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
-   "v": "Биологическим чудесам нужно на 2 меньше (построек, видов или групп), а их награды считаются вдвойне."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups).",
+   "v": "Биологическим чудесам нужно на 2 меньше того, что они требуют (сооружений, видов или групп)."
   },
   {
    "k": "Starry Grottoes",
@@ -39991,6 +39991,34 @@
   {
    "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
    "v": "В открытое небо поднимаются только высоко летающие, начиная с триаса и первых птерозавров: птицы, птерозавры, летучие мыши и насекомые, мигрирующие с высотными ветрами, как бабочка-монарх. Остальные насекомые летают низко, у земли и растений, и остаются на поверхности."
+  },
+  {
+   "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
+   "v": "Уничтожая группу другого игрока, с вероятностью 10% вы вместо этого переманиваете её: она переходит к вам с четвертью ОЗ."
+  },
+  {
+   "k": "Your animals on your habitat centers and the tiles next to them cost no EP upkeep.",
+   "v": "Ваши животные на ваших центрах обитания и соседних клетках не требуют содержания в EP."
+  },
+  {
+   "k": "An attack doesn't end a group's turn: it takes one action, and the group can still move with the rest.",
+   "v": "Атака не завершает ход группы: она тратит одно действие, и группа может двигаться на оставшиеся."
+  },
+  {
+   "k": "your side",
+   "v": "вашу сторону"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) and beat it: it went over to {3}",
+   "v": "{0} атаковал {1} ({2} урона) и победил: тот перешёл на {3}"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) but was beaten by its counterattack: it went over to {3}",
+   "v": "{0} атаковал {1} ({2} урона), но был побеждён контратакой: перешёл на {3}"
+  },
+  {
+   "k": "The rewards of your biological wonders count double.",
+   "v": "Награды ваших биологических чудес удваиваются."
   }
  ]
 }

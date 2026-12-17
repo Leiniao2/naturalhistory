@@ -28,7 +28,10 @@ namespace NaturalHistory.World
     //    (rafting: EvolutionManager.ReproduceCells), vast_heartland (TerritoryManager), RelictShare
     //    (relict_ark's HP: ColonyGroup.Stats), healing at a new period (extinction_survivors),
     //    caledonian_collision (AttackBoost), closing_jaws (harm at the start of a turn: OnTurnBegin),
-    //    holarctic (young born at any habitat center: EvolutionManager.ReproduceCells, AtCenters).
+    //    holarctic (young born at any habitat center: EvolutionManager.ReproduceCells, AtCenters),
+    //    bone_wars (another player's group wiped out may join you instead: WinsOver, Combat),
+    //    canadian_shield (no upkeep on and next to its habitat centers: UpkeepFree, Progression.Upkeep),
+    //    opportunist (moving on after an attack: MovesAfterAttack, ColonyGroup.SpendAttack).
     public static class RealmAbilities
     {
         public const string WallaceLine = "wallace_line", Rafting = "rafting", VastHeartland = "vast_heartland", Holarctic = "holarctic";
@@ -38,12 +41,14 @@ namespace NaturalHistory.World
                             FedAround = "billabongs", FreePassage = "open_continent", SpeciesFinds = "linnaean_catalogue",
                             GroundFinds = "huttons_unconformity", CalvingSeason = "calving_season", NoDisasters = "kellwasser_survivors",
                             Exchange = "seaway_exchange", DoubleWorks = "great_carbonate_bank",
-                            EasyWonders = "nama_reefs", MoreSpecies = "garden_of_species", PeriodDash = "grande_coupure",
+                            EasyWonders = "nama_reefs", RichWonders = "great_rift_valley", MoreSpecies = "garden_of_species", PeriodDash = "grande_coupure",
                             SightAhead = "world_ocean", CounterQuarter = "armoured_fishes", DisasterForms = "putorana_plateau",
-                            FedAfar = "serengeti", HalfUpkeep = "polar_night";
+                            FedAfar = "serengeti", HalfUpkeep = "polar_night",
+                            WinOver = "bone_wars", CoreUpkeepFree = "canadian_shield", HitAndRun = "opportunist";
         private static readonly HashSet<string> OneOfAKind = new() { AheadOfTime, KeepBuilders, RandomTraits, Tame, OthersReappear, FreeActions,
             FedAround, FreePassage, SpeciesFinds, GroundFinds, CalvingSeason, NoDisasters, Exchange, DoubleWorks,
-            EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar, HalfUpkeep };
+            EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar, HalfUpkeep,
+            WinOver, CoreUpkeepFree, HitAndRun, RichWonders };
         public static bool Has(Player player, string id) => Share(player, id) > 0f;
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
@@ -102,7 +107,6 @@ namespace NaturalHistory.World
                 case "mammoth_steppe":       if (!land || Temperature(cell) >= 5f) return false;
                                              e.guard += 0.15f * s; e.starveResist += 0.3f * s; return true;
                 // Nearctic
-                case "bone_wars":            e.killEp += 0.4f * s; return true;
                 case "great_plains":         if (biome is not (TerrainKind.Plain or TerrainKind.Steppe or TerrainKind.Savanna)) return false;
                                              e.attackBoost += 0.1f * s; e.vision += 1; return true;
                 // Oriental
@@ -112,8 +116,6 @@ namespace NaturalHistory.World
                 case "himalaya":             if (!land) return false; // land animals up mountains, no hardship there (ColonyGroup.ClimbsMountain, TerrainStress)
                                              e.mountainClimb = true; return true;
                 // Afrotropic (homeGuard: Combat checks the territory; friendGuard: a friend next to it)
-                case "sahara_pump":          if (!land || !DesertEdge(cell)) return false;
-                                             e.attackBoost += 0.1f * s; return true;
                 // Neotropic
                 case "amazon_rivers":        if (!cell.HasRiver) return false;
                                              e.attackBoost += 0.1f * s; e.guard += 0.1f * s; return true;
@@ -128,9 +130,7 @@ namespace NaturalHistory.World
                                              e.starveResist += 0.4f * s; e.heal += 0.1f * s; return true;
                 case "ice_fortress":         if (Temperature(cell) >= 0f) return false;
                                              e.guard += 0.25f * s; return true;
-                // Laurentia
-                case "canadian_shield":      if (!OnOwnCore(g.Owner, cell)) return false;
-                                             e.guard += 0.25f * s; return true;
+                // (Laurentia: canadian_shield, UpkeepFree)
                 // Avalonia
                 case "mistaken_point":       if (land || cell.Under != UnderKind.DeepSeabed) return false;
                                              e.guard += 0.15f * s; e.heal += 0.1f * s; return true;
@@ -214,17 +214,35 @@ namespace NaturalHistory.World
             }
         }
 
-        // The attacker's harder blows on `to`: its abilities where it stands, opportunist on a
-        // foe below half its HP and caledonian_collision on another player's group in its own territory; to TraitBonuses.MaxAttackBoost
+        // The attacker's harder blows on `to`: its abilities where it stands and caledonian_collision
+        // on another player's group in its own territory; to TraitBonuses.MaxAttackBoost
         public static float AttackBoost(ColonyGroup from, ColonyGroup to)
         {
             if (from?.Owner == null) return 0f;
             float boost = TraitBonuses.Effects(from).attackBoost;
-            if (to != null && to.Hp < 0.5f * to.MaxHp) boost += 0.2f * Share(from.Owner, "opportunist");
             if (to?.Owner != null && to.Cell != null && to.Owner.Index != from.Owner.Index && InOwnTerritory(to.Owner, to.Cell, to.HoldLayer))
                 boost += 0.15f * Share(from.Owner, "caledonian_collision");
             return Mathf.Min(boost, TraitBonuses.MaxAttackBoost);
         }
+
+        // bone_wars: another player's group that `winner` has just wiped out joins winner's side
+        // instead, one time in ten, if winner's player has room for its species
+        public const float WinOverChance = 0.1f;
+        public static bool WinsOver(ColonyGroup winner, ColonyGroup loser)
+        {
+            if (winner?.Owner == null || loser?.Owner == null || loser.Owner.Index == winner.Owner.Index) return false;
+            float s = Share(winner.Owner, WinOver);
+            if (s <= 0f || Random.value >= WinOverChance * s) return false;
+            var evolution = EvolutionManager.Instance;
+            return evolution == null || evolution.HasRoomFor(winner.Owner, loser);
+        }
+
+        // canadian_shield: no EP upkeep for its groups on its habitat centers and the tiles next to them
+        public static bool UpkeepFree(ColonyGroup g) =>
+            g?.Owner != null && g.Cell != null && Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, g.Cell);
+
+        // opportunist: an attack doesn't end the group's turn; it moves on with the actions it has left
+        public static bool MovesAfterAttack(ColonyGroup g) => g?.Owner != null && Has(g.Owner, HitAndRun);
 
         // relict_ark: 4% more attack, defense and HP for each period the species' first one lies
         // before the one shown, up to five
@@ -247,12 +265,6 @@ namespace NaturalHistory.World
         // volcanoes and geothermal fields on land, seamounts, vents and geothermal fields under the sea
         private static bool Hot(HexCell cell) =>
             cell.Feature is TerrainFeature.Volcano or TerrainFeature.Geothermal || cell.UnderFeature is UnderFeature.Volcano or UnderFeature.Vents or UnderFeature.Geothermal;
-        // land where desert meets other land
-        private static bool DesertEdge(HexCell cell)
-        {
-            bool desert = cell.Biome == TerrainKind.Desert;
-            return Neighbors(cell).Any(n => !n.IsWater && (n.Biome == TerrainKind.Desert) != desert);
-        }
 
         private static IEnumerable<HexCell> Neighbors(HexCell cell) =>
             HexGrid.Instance != null ? HexGrid.Instance.GetNeighbors(cell).Where(n => n != null && n.Terrain != null) : Enumerable.Empty<HexCell>();
@@ -564,7 +576,7 @@ namespace NaturalHistory.World
         //  kellwasser_survivors (NoDisasters): DisasterEffects.OnStruck
         //  seaway_exchange (Exchange): OnTurnBegin (Exchanges)
         //  great_carbonate_bank (DoubleWorks): Bioworks' effects (WorksFactor)
-        //  nama_reefs (EasyWonders): Victory.Need and WonderRewards (WonderEase, WonderRewardFactor)
+        //  nama_reefs (EasyWonders): Victory.Need (WonderEase); great_rift_valley (RichWonders): WonderRewards (WonderRewardFactor)
         //  garden_of_species (MoreSpecies): EvolutionManager.SpeciesCap (ExtraSpecies)
         //  grande_coupure (PeriodDash): ColonyGroup.BeginTurn (PeriodMoves)
         //  world_ocean (SightAhead): FogOfWar's sight (SeenAhead), after ColonyGroup's last step
@@ -669,10 +681,11 @@ namespace NaturalHistory.World
         private static string FreeEvolvingKey(int player, int turn) => $"#free-evolving:{player}:{turn}";
 
         // nama_reefs: each biological wonder asks WonderEase fewer of its works, species or groups
-        // (never under 1, Victory.Need), and its rewards' numbers count WonderRewardFactor times (WonderRewards)
+        // (never under 1, Victory.Need)
         public const int WonderEase = 2;
         public static int WonderEaseFor(Player player) => Has(player, EasyWonders) ? WonderEase : 0;
-        public static float WonderRewardFactor(Player player) => Has(player, EasyWonders) ? 2f : 1f;
+        // great_rift_valley: the rewards of its biological wonders count double
+        public static float WonderRewardFactor(Player player) => Has(player, RichWonders) ? 2f : 1f;
 
         // garden_of_species: one more species allowed at once for each period the game has moved on
         // since it began (EvolutionManager.SpeciesCap), at most MaxExtraSpecies

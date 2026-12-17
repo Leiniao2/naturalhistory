@@ -37473,8 +37473,8 @@
    "v": "{0}: muoversi su di esso e sulle caselle vicine non costa azioni"
   },
   {
-   "k": "{0}: your animals on it and next to it take {1}% less damage",
-   "v": "{0}: i tuoi animali su di esso e accanto subiscono il {1}% di danni in meno"
+   "k": "{0}: your animals on it and next to it cost no EP upkeep",
+   "v": "{0}: i tuoi animali sopra e accanto non costano mantenimento in EP"
   },
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
@@ -38933,8 +38933,8 @@
    "v": "Oceano mondiale"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
-   "v": "Le meraviglie biologiche richiedono 2 in meno di ciò che chiedono (opere, specie o gruppi) e le loro ricompense valgono il doppio."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups).",
+   "v": "Le meraviglie biologiche chiedono 2 in meno di ciò che richiedono (opere, specie o gruppi)."
   },
   {
    "k": "Starry Grottoes",
@@ -39391,6 +39391,38 @@
   {
    "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
    "v": "Solo chi vola in alto sale nel cielo aperto, dal Triassico con i primi pterosauri: uccelli, pterosauri, pipistrelli e insetti che migrano con i venti d'alta quota, come la farfalla monarca. Gli altri insetti volano bassi, vicino al suolo e alle piante, e restano in superficie."
+  },
+  {
+   "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
+   "v": "Annientare il gruppo di un altro giocatore ha il 10% di probabilità di conquistarlo invece: si unisce a te con un quarto dei suoi PV."
+  },
+  {
+   "k": "Your animals on your habitat centers and the tiles next to them cost no EP upkeep.",
+   "v": "I tuoi animali sui tuoi centri di habitat e sulle caselle accanto non costano mantenimento in EP."
+  },
+  {
+   "k": "An attack doesn't end a group's turn: it takes one action, and the group can still move with the rest.",
+   "v": "Un attacco non termina il turno di un gruppo: costa un'azione e il gruppo può ancora muoversi con le altre."
+  },
+  {
+   "k": "your side",
+   "v": "la tua parte"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) and beat it: it went over to {3}",
+   "v": "{0} ha attaccato {1} ({2} danni) e l'ha sconfitto: è passato a {3}"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) but was beaten by its counterattack: it went over to {3}",
+   "v": "{0} ha attaccato {1} ({2} danni) ma è stato sconfitto dal suo contrattacco: è passato a {3}"
+  },
+  {
+   "k": "Great Rift Valley",
+   "v": "Great Rift Valley"
+  },
+  {
+   "k": "The rewards of your biological wonders count double.",
+   "v": "Le ricompense delle tue meraviglie biologiche contano il doppio."
   }
  ]
 }

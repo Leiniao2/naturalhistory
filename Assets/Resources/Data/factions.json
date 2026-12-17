@@ -117,7 +117,7 @@
         {
           "id": "bone_wars",
           "name": "Bone Wars",
-          "description": "40% more EP for wiping out a foe.",
+          "description": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
           "early": true
         },
         {
@@ -261,9 +261,9 @@
           "early": false
         },
         {
-          "id": "sahara_pump",
-          "name": "Sahara Pump",
-          "description": "Where desert meets other climates: +10% attack.",
+          "id": "great_rift_valley",
+          "name": "Great Rift Valley",
+          "description": "The rewards of your biological wonders count double.",
           "early": false
         }
       ]
@@ -605,7 +605,7 @@
         {
           "id": "canadian_shield",
           "name": "Canadian Shield",
-          "description": "On your habitat center's 7 core tiles: 25% less damage taken.",
+          "description": "Your animals on your habitat centers and the tiles next to them cost no EP upkeep.",
           "early": false
         }
       ]
@@ -733,7 +733,7 @@
         {
           "id": "opportunist",
           "name": "Opportunist",
-          "description": "+20% damage against targets below half HP.",
+          "description": "An attack doesn't end a group's turn: it takes one action, and the group can still move with the rest.",
           "early": true
         },
         {
@@ -1583,7 +1583,7 @@
         {
           "id": "nama_reefs",
           "name": "Nama Reefs",
-          "description": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
+          "description": "Biological wonders need 2 fewer of what they ask (works, species or groups).",
           "early": true
         },
         {

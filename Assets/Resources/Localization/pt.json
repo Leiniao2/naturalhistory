@@ -36913,8 +36913,8 @@
    "v": "{0}: mover-se para ele e para as casas vizinhas não gasta ação"
   },
   {
-   "k": "{0}: your animals on it and next to it take {1}% less damage",
-   "v": "{0}: os teus animais nele e ao lado sofrem menos {1}% de dano"
+   "k": "{0}: your animals on it and next to it cost no EP upkeep",
+   "v": "{0}: seus animais nele e ao lado não custam manutenção de EP"
   },
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
@@ -38373,8 +38373,8 @@
    "v": "Oceano mundial"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
-   "v": "As maravilhas biológicas pedem 2 a menos do que exigem (obras, espécies ou grupos), e as suas recompensas contam a dobrar."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups).",
+   "v": "As maravilhas biológicas pedem 2 a menos do que exigem (obras, espécies ou grupos)."
   },
   {
    "k": "Starry Grottoes",
@@ -38831,6 +38831,38 @@
   {
    "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
    "v": "Só os voadores de altitude sobem ao céu aberto, a partir do Triásico com os primeiros pterossauros: aves, pterossauros, morcegos e insetos que migram com os ventos altos, como a borboleta-monarca. Os outros insetos voam baixo, perto do solo e das plantas, e ficam na superfície."
+  },
+  {
+   "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
+   "v": "Ao aniquilar um grupo de outro jogador, há 10% de chance de conquistá-lo em vez disso: ele se junta a você com um quarto do seu PV."
+  },
+  {
+   "k": "Your animals on your habitat centers and the tiles next to them cost no EP upkeep.",
+   "v": "Seus animais nos seus centros de habitat e nas casas vizinhas não custam manutenção de EP."
+  },
+  {
+   "k": "An attack doesn't end a group's turn: it takes one action, and the group can still move with the rest.",
+   "v": "Um ataque não encerra o turno de um grupo: gasta uma ação, e o grupo ainda pode se mover com as restantes."
+  },
+  {
+   "k": "your side",
+   "v": "o seu lado"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) and beat it: it went over to {3}",
+   "v": "{0} atacou {1} ({2} de dano) e o venceu: passou para {3}"
+  },
+  {
+   "k": "{0} attacked the {1} ({2} damage) but was beaten by its counterattack: it went over to {3}",
+   "v": "{0} atacou {1} ({2} de dano) mas foi vencido pelo contra-ataque: passou para {3}"
+  },
+  {
+   "k": "Great Rift Valley",
+   "v": "Grande Vale do Rift"
+  },
+  {
+   "k": "The rewards of your biological wonders count double.",
+   "v": "As recompensas das suas maravilhas biológicas contam em dobro."
   }
  ]
 }

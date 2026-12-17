@@ -571,8 +571,8 @@ namespace NaturalHistory.UI
                 lines.Add(Loc.F("{0}: your animals next to it are fed too", RealmAbilities.Name(owner, RealmAbilities.FedAround)));
             if (RealmAbilities.Has(owner, "silk_road_corridor"))
                 lines.Add(Loc.F("{0}: moving onto it and the tiles next to it takes no action", RealmAbilities.Name(owner, "silk_road_corridor")));
-            if (RealmAbilities.Has(owner, "canadian_shield"))
-                lines.Add(Loc.F("{0}: your animals on it and next to it take {1}% less damage", RealmAbilities.Name(owner, "canadian_shield"), 25)); // (its guard, RealmAbilities.Apply)
+            if (RealmAbilities.Has(owner, RealmAbilities.CoreUpkeepFree))
+                lines.Add(Loc.F("{0}: your animals on it and next to it cost no EP upkeep", RealmAbilities.Name(owner, RealmAbilities.CoreUpkeepFree))); // (RealmAbilities.UpkeepFree)
             lines.Add(Loc.F("Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.", TerritoryManager.MinCenterGap));
             return string.Join("\n", lines);
         }

@@ -248,7 +248,8 @@ namespace NaturalHistory.World
             if (Ordered) ActionsLeft = Mathf.Max(0, ActionsLeft - n);
         }
 
-        // An attack ends the group's turn
+        // An attack ends the group's turn: it can't move on after it. With opportunist
+        // (RealmAbilities.MovesAfterAttack) it takes one action and the group moves on with the rest
         private void SpendAttack()
         {
             FoughtThisTurn = true;
@@ -256,7 +257,7 @@ namespace NaturalHistory.World
             actionsBeforeAttack = ActionsLeft;
             if (!Ordered) return;
             AttacksLeft = 0;
-            ActionsLeft = 0;
+            ActionsLeft = RealmAbilities.MovesAfterAttack(this) ? Mathf.Max(0, ActionsLeft - 1) : 0;
         }
     }
 }

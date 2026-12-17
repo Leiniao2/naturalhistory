@@ -436,6 +436,15 @@ namespace NaturalHistory.World
                 notes.Add(Loc.F("the {0} was sprayed and loses its next turn", A));
             }
 
+            if (defender.Hp <= 0f && RealmAbilities.WinsOver(attacker, defender))
+            {
+                T(attacker, "kill", defender);
+                attacker.Hp -= attacker.Loss(hurt);
+                string side = WinOver(attacker, defender);
+                if (attacker.Hp <= 0f) { Destroy(attacker); notes.Add(Loc.F("the {0} died of its wounds", A)); }
+                Report(Loc.F("{0} attacked the {1} ({2} damage) and beat it: it went over to {3}", A, D, Hp(dealt), side) + Notes(notes), cell, mine);
+                return;
+            }
             if (defender.Hp <= 0f)
             {
                 T(attacker, "kill", defender);
@@ -471,6 +480,13 @@ namespace NaturalHistory.World
             else if (Abilities.Has(defender, Abilities.TailWeapon)) notes.Add(Loc.F("the {0} swung its tail", D));
             float lost = attacker.Loss(back + hurt);
             attacker.Hp -= lost;
+            if (attacker.Hp <= 0f && RealmAbilities.WinsOver(defender, attacker))
+            {
+                T(defender, "kill", attacker);
+                string side = WinOver(defender, attacker);
+                Report(Loc.F("{0} attacked the {1} ({2} damage) but was beaten by its counterattack: it went over to {3}", A, D, Hp(dealt), side) + Notes(notes), cell, mine);
+                return;
+            }
             if (attacker.Hp <= 0f)
             {
                 T(defender, "kill", attacker);
@@ -586,6 +602,18 @@ namespace NaturalHistory.World
 
         // Gone without a fight (eaten whole by a lunge feed, AnimalActions)
         internal static void Remove(ColonyGroup g) => Destroy(g);
+
+        // bone_wars (RealmAbilities.WinsOver): the beaten group joins the winner's side with a quarter of
+        // its HP, acting for its new player from the next turn; the side's name, for the report
+        private static string WinOver(ColonyGroup winner, ColonyGroup loser)
+        {
+            loser.Hp = Mathf.Max(1f, 0.25f * loser.MaxHp);
+            if (EvolutionManager.Instance != null) EvolutionManager.Instance.ChangeOwner(loser, winner.Owner);
+            else loser.Owner = winner.Owner;
+            loser.BornTurn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
+            TerritoryManager.Instance?.Refresh();
+            return winner.Owner.IsHuman ? Loc.T("your side") : Loc.T(winner.Owner.Name);
+        }
 
         private static void Destroy(ColonyGroup g)
         {
