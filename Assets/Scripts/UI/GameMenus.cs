@@ -307,7 +307,7 @@ namespace NaturalHistory.UI
             {
                 button.text = Loc.T(layer switch { MapLayer.Sky => "Sky", MapLayer.Under => "Underground", _ => "Surface" });
                 button.EnableInClassList("selected", layer == UnderView.Layer);
-                button.SetEnabled(layer == MapLayer.Under || UnderView.SurfaceOpen); // before the Silurian: under only
+                button.SetEnabled(layer == MapLayer.Under || (layer == MapLayer.Surface ? UnderView.SurfaceOpen : UnderView.SkyOpen)); // under only before the Silurian, no sky before the Triassic
             }
         }
 

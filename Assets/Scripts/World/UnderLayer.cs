@@ -39,9 +39,9 @@ namespace NaturalHistory.World
         // surface's floaters too, see InLayer)
         public static bool SurfaceOpen => Age >= GeologicalAge.Silurian;
 
-        // Fliers take to the open sky (the Air niche) from the Triassic, with the first pterosaurs:
-        // before it the sky layer holds only the mountain tops (the Summit). Insects never do,
-        // nor do other low fliers (Niches.IsHighFlyer)
+        // The sky layer opens in the Triassic, with the first pterosaurs: before it nothing reaches
+        // the open sky (the Air niche) or the mountain tops (the Summit). Insects never take to the
+        // open sky, nor do other low fliers (Niches.IsHighFlyer)
         public static bool SkyOpen => Age >= GeologicalAge.Triassic;
 
         private static GeologicalAge Age
@@ -53,7 +53,7 @@ namespace NaturalHistory.World
                      : AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GeologicalAge.Quaternary;
             }
         }
-        private static bool wasOpen = true;
+        private static bool wasOpen = true, wasSkyOpen = true;
 
         // Whether anything can live on land tiles yet: from when the surface opens
         public static bool LandOpen => SurfaceOpen;
@@ -61,14 +61,15 @@ namespace NaturalHistory.World
         // Re-applies the lock (before the Silurian) after the map shows another period
         public static void Refresh()
         {
-            bool open = SurfaceOpen;
-            if (open != wasOpen) { wasOpen = open; Changed?.Invoke(); }
+            bool open = SurfaceOpen, sky = SkyOpen;
+            if (open != wasOpen || sky != wasSkyOpen) { wasOpen = open; wasSkyOpen = sky; Changed?.Invoke(); }
             Set(Layer);
         }
 
         public static void Set(MapLayer layer)
         {
             if (!SurfaceOpen) layer = MapLayer.Under;
+            else if (layer == MapLayer.Sky && !SkyOpen) layer = MapLayer.Surface; // before the Triassic
             if (layer == Layer) return;
             Layer = layer;
             Focus.Reset();

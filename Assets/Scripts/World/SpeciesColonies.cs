@@ -560,9 +560,10 @@ namespace NaturalHistory.World
             Select(g.CanAttack && !g.IsBusy ? g : null);
         }
 
-        // Mountain tiles are only for species that list "Mountain" among their habitats
+        // Mountain tiles are only for species that list "Mountain" among their habitats, and only
+        // from the Triassic, when the sky layer (the summits are in it) opens (UnderView.SkyOpen)
         public static bool LivesOnMountains(SpeciesDefinition def) =>
-            def != null && def.habitats != null && def.habitats.Contains(nameof(TerrainKind.Mountain));
+            def != null && def.habitats != null && UnderView.SkyOpen && def.habitats.Contains(nameof(TerrainKind.Mountain));
 
         // Raised after the groups for the displayed period have been (re)placed; all earlier groups,
         // including player-owned ones, are gone by then.

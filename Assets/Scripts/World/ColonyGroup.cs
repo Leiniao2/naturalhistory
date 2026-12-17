@@ -231,7 +231,7 @@ namespace NaturalHistory.World
         {
             if (cell == null || Style != ColonyStyle.Ground || !UnderView.LandOpen) return false;
             var e = TraitBonuses.Effects(this);
-            if (cell.IsMountain) return e.coldAdapted || e.mountainClimb;
+            if (cell.IsMountain) return UnderView.SkyOpen && (e.coldAdapted || e.mountainClimb); // the summits are in the sky layer, open from the Triassic
             return e.shallowSea && Layer == MapLayer.Surface && Niches.ShallowSea(cell);
         }
 

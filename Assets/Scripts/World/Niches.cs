@@ -129,9 +129,10 @@ namespace NaturalHistory.World
                     break;
                 case MapLayer.Under:
                     yield return Niche.Underground; break;
+                case MapLayer.Sky when !UnderView.SkyOpen: break; // before the Triassic
                 case MapLayer.Sky when cell.IsMountain:
                     yield return Niche.Summit; break;
-                case MapLayer.Sky when UnderView.SkyOpen:
+                case MapLayer.Sky:
                     yield return Niche.Air; break;
             }
         }
@@ -142,7 +143,7 @@ namespace NaturalHistory.World
         // niche's layer, or one it reaches by its tags: fliers rise from the surface (or the sea
         // surface) into the sky, air-breathers of the water come up to the sea surface, and
         // burrowers go down into the ground under land. Nothing reaches the surface or the sky
-        // before the Silurian, nor the open sky (the Air) before the Triassic.
+        // before the Silurian, nor the sky (the open air and the summits) before the Triassic.
         public static Niche? In(SpeciesDefinition def, HexCell cell, MapLayer layer)
         {
             var home = Of(def, cell);
@@ -151,8 +152,7 @@ namespace NaturalHistory.World
             if (def == null || cell == null || (layer != MapLayer.Under && !UnderView.SurfaceOpen)) return null;
             return layer switch
             {
-                MapLayer.Sky when IsHighFlyer(def) && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface) != null)
-                                  && (cell.IsMountain || UnderView.SkyOpen)
+                MapLayer.Sky when IsHighFlyer(def) && UnderView.SkyOpen && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface) != null)
                     => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when cell.IsWater && at == MapLayer.Under && IsSurfacer(def) => Niche.SeaSurface,
                 MapLayer.Under when !cell.IsWater && at == MapLayer.Surface && IsBurrower(def) => Niche.Underground,
@@ -175,7 +175,7 @@ namespace NaturalHistory.World
             return layer switch
             {
                 MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && !UnderView.Blocks(cell.Under) => Niche.Underground,
-                MapLayer.Sky when e.skyAccess && onSurface && !IsInsect(def) && (cell.IsMountain || UnderView.SkyOpen)
+                MapLayer.Sky when e.skyAccess && onSurface && !IsInsect(def) && UnderView.SkyOpen
                     => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when e.shallowSea && ShallowSea(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,
                 _ => null,
