@@ -38783,6 +38783,18 @@
   {
    "k": "{0} of {1} for Living Wonders",
    "v": "{0} de {1} para Maravilhas da vida"
+  },
+  {
+   "k": "the seabed",
+   "v": "o fundo do mar"
+  },
+  {
+   "k": "lakebeds",
+   "v": "os fundos de lago"
+  },
+  {
+   "k": "the open sea",
+   "v": "o mar aberto"
   }
  ]
 }

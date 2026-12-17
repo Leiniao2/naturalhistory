@@ -252,7 +252,7 @@ namespace NaturalHistory.Progression
             ["Hill"] = "hills", ["IceSheet"] = "ice sheets", ["Desert"] = "deserts", ["SaltLake"] = "salt lakes",
             ["Mesa"] = "cliffs and canyons", ["Canyon"] = "cliffs and canyons", ["Danxia"] = "cliffs and canyons", ["WhiteCliffs"] = "cliffs and canyons",
             ["Volcano"] = "volcanoes", ["Geothermal"] = "hot springs", ["Vents"] = "hydrothermal vents",
-            ["DeepSeabed"] = "the deep seabed", ["Reef"] = "reefs", ["Wetland"] = "wetlands", ["CoalSwamp"] = "coal swamps",
+            ["DeepSeabed"] = "the deep seabed", ["Seabed"] = "the seabed", ["Lakebed"] = "lakebeds", ["SaltWater"] = "the open sea", ["Reef"] = "reefs", ["Wetland"] = "wetlands", ["CoalSwamp"] = "coal swamps",
             ["FreshWater"] = "lakes", ["Oasis"] = "oases", ["BroadleafForest"] = "forests", ["ConiferForest"] = "forests", ["Jungle"] = "forests",
             ["Plain"] = "plains", ["Steppe"] = "steppe", ["Savanna"] = "savanna",
         };
@@ -478,13 +478,20 @@ namespace NaturalHistory.Progression
             var colonies = SpeciesColonies.Instance;
             if (colonies == null) return;
             var groups = new Dictionary<(int, string), int>();
+            var placedGroups = new Dictionary<((int, string), string), int>(); // and those somewhere or some way ("groups@water")
+            var tasks = Placed("groups");
             foreach (var g in colonies.Groups)
             {
                 if (g == null || g.Owner == null || g.Definition == null) continue;
                 var key = (g.Owner.Index, g.Definition.id);
                 groups[key] = (groups.TryGetValue(key, out int n) ? n : 0) + 1;
+                if (tasks == null || g.Cell == null) continue;
+                foreach (var t in tasks)
+                    if (Contexts[t.at].holds(g, g.Cell, null, t))
+                        placedGroups[(key, Key(t))] = (placedGroups.TryGetValue((key, Key(t)), out int m) ? m : 0) + 1;
             }
             foreach (var (key, n) in groups) { Peak(key, "groups", n); Stand(key); }
+            foreach (var ((key, kind), n) in placedGroups) Peak(key, kind, n);
             Flush();
         }
 

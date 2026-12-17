@@ -38443,6 +38443,18 @@
   {
    "k": "{0} of {1} for Living Wonders",
    "v": "{0} von {1} für Wunder des Lebens"
+  },
+  {
+   "k": "the seabed",
+   "v": "den Meeresboden"
+  },
+  {
+   "k": "lakebeds",
+   "v": "Seegründe"
+  },
+  {
+   "k": "the open sea",
+   "v": "die offene See"
   }
  ]
 }

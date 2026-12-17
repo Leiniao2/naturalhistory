@@ -39343,6 +39343,18 @@
   {
    "k": "{0} of {1} for Living Wonders",
    "v": "{0} su {1} per Meraviglie della vita"
+  },
+  {
+   "k": "the seabed",
+   "v": "il fondale marino"
+  },
+  {
+   "k": "lakebeds",
+   "v": "i fondali lacustri"
+  },
+  {
+   "k": "the open sea",
+   "v": "il mare aperto"
   }
  ]
 }

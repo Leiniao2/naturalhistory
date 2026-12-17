@@ -39251,6 +39251,18 @@
   {
    "k": "{0} of {1} for Living Wonders",
    "v": "생명의 경이 {1} 중 {0}"
+  },
+  {
+   "k": "the seabed",
+   "v": "해저"
+  },
+  {
+   "k": "lakebeds",
+   "v": "호수 바닥"
+  },
+  {
+   "k": "the open sea",
+   "v": "먼바다"
   }
  ]
 }

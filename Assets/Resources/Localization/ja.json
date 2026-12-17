@@ -40999,6 +40999,18 @@
   {
    "k": "{0} of {1} for Living Wonders",
    "v": "生命の奇観まで{1}中{0}"
+  },
+  {
+   "k": "the seabed",
+   "v": "海底"
+  },
+  {
+   "k": "lakebeds",
+   "v": "湖底"
+  },
+  {
+   "k": "the open sea",
+   "v": "外洋"
   }
  ]
 }

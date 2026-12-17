@@ -39227,6 +39227,18 @@
   {
    "k": "{0} of {1} for Living Wonders",
    "v": "{0} sur {1} pour Merveilles du vivant"
+  },
+  {
+   "k": "the seabed",
+   "v": "le fond marin"
+  },
+  {
+   "k": "lakebeds",
+   "v": "les fonds lacustres"
+  },
+  {
+   "k": "the open sea",
+   "v": "la haute mer"
   }
  ]
 }
