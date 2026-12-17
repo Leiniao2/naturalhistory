@@ -38689,8 +38689,8 @@
    "v": "Основной доход приносят ваши центры обитания: каждый из них даёт EP каждый ход за разные формы рельефа в своих пределах. Биопостройки, некоторые функции и поведение, а также некоторые способности царства увеличивают его. Разовые награды дают уничтожение чужих групп, открытия, встречи с соперниками, выживание в стихийных бедствиях и знаковые животные вашего царства."
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "Цены растут от периода к периоду по числам Фибоначчи: то, что в эдиакарии стоит 5 EP, в кембрии стоит 8, в ордовике 13 и так далее. Доход и награды растут так же, поэтому цены любого периода весят примерно столько же, сколько в эдиакарии."
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "Цены растут с периодами: ×1 в эдиакарии, ×1,5 в кембрии, ×2 в ордовике, затем ×2,5, ×3, ×4, ×5, ×6,5, ×8, ×10,5, ×13, ×17 и ×21 в четвертичном периоде (через период — шаг по числам Фибоначчи 1, 2, 3, 5, 8…, между ними — среднее). Доход и награды растут так же, поэтому цены каждого периода весят примерно столько же, сколько в эдиакарии."
   },
   {
    "k": "The map",
@@ -39971,6 +39971,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0} ({1})"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "вдвое меньше содержания"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "под землёй: {0}"
   }
  ]
 }

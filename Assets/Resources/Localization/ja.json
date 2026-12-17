@@ -39745,8 +39745,8 @@
    "v": "収入の大部分は生息地の中心から得られる。各中心は、範囲内にある地形の種類に応じて毎ターンEPを生む。生物建造物、一部の機能と行動、一部の生物区の能力も収入を増やす。一度きりの報酬は、よその群れの全滅、発見、ライバルとの出会い、自然現象を生き延びること、そして自分の生物区を代表する動物から得られる。"
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "価格は時代とともにフィボナッチ数に従って上がる。エディアカラ紀に5 EPだったものは、カンブリア紀には8、オルドビス紀には13、という具合だ。収入と報酬も同じように増えるので、どの時代でも価格の重みはエディアカラ紀とほぼ同じになる。"
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "価格は時代とともに上がる。エディアカラ紀は×1、カンブリア紀は×1.5、オルドビス紀は×2、その後×2.5、×3、×4、×5、×6.5、×8、×10.5、×13、×17、第四紀は×21（一つおきの時代にフィボナッチ数1、2、3、5、8…と一段上がり、その間の時代は両者の中間）。収入と報酬も同じように増えるので、どの時代でも価格の重みはエディアカラ紀とほぼ同じになる。"
   },
   {
    "k": "The map",
@@ -41027,6 +41027,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0}（{1}）"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "維持費が半分"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "地下：{0}"
   }
  ]
 }

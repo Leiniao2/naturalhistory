@@ -37869,8 +37869,8 @@
    "v": "Tus ingresos vienen sobre todo de tus centros de hábitat, cada uno de los cuales gana EP cada turno por los distintos relieves de su área. Las bioconstrucciones, algunas Funciones y Conductas y algunas habilidades de tu reino se suman a ellos. Las recompensas puntuales llegan al aniquilar grupos ajenos, con los descubrimientos, al encontrarte con rivales, al sobrevivir a eventos naturales y con los animales emblemáticos de tu reino."
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "Los precios crecen con los periodos siguiendo la sucesión de Fibonacci: lo que cuesta 5 EP en el Ediacárico cuesta 8 en el Cámbrico, 13 en el Ordovícico, y así sucesivamente. Los ingresos y las recompensas crecen igual, de modo que los precios de un periodo pesan más o menos lo mismo que los del Ediacárico."
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "Los precios suben con los periodos: ×1 en el Ediacárico, ×1,5 en el Cámbrico, ×2 en el Ordovícico, luego ×2,5, ×3, ×4, ×5, ×6,5, ×8, ×10,5, ×13, ×17 y ×21 en el Cuaternario (un paso de la serie de Fibonacci 1, 2, 3, 5, 8… cada dos periodos, el punto medio entre ambos). Los ingresos y las recompensas crecen igual, así que los precios de cada periodo pesan más o menos lo mismo que los del Ediacárico."
   },
   {
    "k": "The map",
@@ -39163,6 +39163,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0} ({1})"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "la mitad de mantenimiento"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "bajo tierra: {0}"
   }
  ]
 }

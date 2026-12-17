@@ -37961,8 +37961,8 @@
    "v": "Tes revenus viennent surtout de tes centres d'habitat, qui rapportent chacun des EP à chaque tour pour les différents reliefs de leur aire. Les bioconstructions, certaines Fonctions et certains Comportements, ainsi que certaines capacités de ton domaine, s'y ajoutent. Des récompenses ponctuelles viennent de l'anéantissement de groupes étrangers, des découvertes, de la rencontre de rivaux, de la survie aux événements naturels et des animaux emblématiques de ton domaine."
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "Les prix augmentent avec les périodes, selon la suite de Fibonacci : ce qui coûte 5 EP à l'Édiacarien en coûte 8 au Cambrien, 13 à l'Ordovicien, et ainsi de suite. Les revenus et les récompenses augmentent de la même façon, si bien que les prix d'une période pèsent à peu près autant que ceux de l'Édiacarien."
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "Les prix augmentent avec les périodes : ×1 à l'Édiacarien, ×1,5 au Cambrien, ×2 à l'Ordovicien, puis ×2,5, ×3, ×4, ×5, ×6,5, ×8, ×10,5, ×13, ×17 et ×21 au Quaternaire (un cran de la suite de Fibonacci 1, 2, 3, 5, 8… toutes les deux périodes, la moyenne entre les deux). Les revenus et les récompenses augmentent de la même façon, si bien que les prix d'une période pèsent à peu près autant que ceux de l'Édiacarien."
   },
   {
    "k": "The map",
@@ -39255,6 +39255,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0} ({1})"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "moitié moins d'entretien"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "sous terre : {0}"
   }
  ]
 }

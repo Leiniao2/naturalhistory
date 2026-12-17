@@ -37177,8 +37177,8 @@
    "v": "Dein Einkommen stammt vor allem aus deinen Lebensraumzentren, die jede Runde EP für die verschiedenen Landschaftsformen in ihrem Bereich einbringen. Biobauten, manche Funktionen und Verhalten sowie manche Fähigkeiten deines Reichs steuern etwas bei. Einmalige Belohnungen gibt es für das Auslöschen fremder Gruppen, für Entdeckungen, für die Begegnung mit Rivalen, für das Überleben von Naturereignissen und für die typischen Tiere deines Reichs."
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "Die Preise steigen mit den Zeitaltern entlang der Fibonacci-Zahlen: Was im Ediacarium 5 EP kostet, kostet im Kambrium 8, im Ordovizium 13 und so weiter. Einkommen und Belohnungen wachsen ebenso, sodass die Preise eines Zeitalters etwa so schwer wiegen wie die des Ediacariums."
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "Die Preise steigen mit den Zeitaltern: ×1 im Ediacarium, ×1,5 im Kambrium, ×2 im Ordovizium, dann ×2,5, ×3, ×4, ×5, ×6,5, ×8, ×10,5, ×13, ×17 und ×21 im Quartär (jedes zweite Zeitalter eine Stufe entlang der Fibonacci-Zahlen 1, 2, 3, 5, 8 …, dazwischen der Mittelwert). Einkommen und Belohnungen wachsen ebenso, sodass die Preise eines Zeitalters etwa so schwer wiegen wie die des Ediacariums."
   },
   {
    "k": "The map",
@@ -38471,6 +38471,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0} ({1})"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "halber Unterhalt"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "unter der Erde: {0}"
   }
  ]
 }

@@ -38077,8 +38077,8 @@
    "v": "Le tue entrate vengono soprattutto dai centri di habitat, ognuno dei quali frutta EP ogni turno per le diverse forme del terreno nella sua area. Biocostruzioni, alcune Funzioni e alcuni Comportamenti e certe abilità del dominio le aumentano. Ricompense una tantum arrivano dall'annientare gruppi altrui, dalle scoperte, dall'incontro con i rivali, dal sopravvivere agli eventi naturali e dagli animali iconici del tuo dominio."
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "I prezzi crescono con i periodi seguendo i numeri di Fibonacci: ciò che nell'Ediacarano costa 5 EP nel Cambriano ne costa 8, nell'Ordoviciano 13 e così via. Entrate e ricompense crescono allo stesso modo, così i prezzi di ogni periodo pesano più o meno quanto quelli dell'Ediacarano."
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "I prezzi crescono con i periodi: ×1 nell'Ediacarano, ×1,5 nel Cambriano, ×2 nell'Ordoviciano, poi ×2,5, ×3, ×4, ×5, ×6,5, ×8, ×10,5, ×13, ×17 e ×21 nel Quaternario (un passo lungo i numeri di Fibonacci 1, 2, 3, 5, 8… ogni due periodi, a metà strada in quello intermedio). Entrate e ricompense crescono allo stesso modo, quindi i prezzi di un periodo pesano più o meno come quelli dell'Ediacarano."
   },
   {
    "k": "The map",
@@ -39371,6 +39371,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0} ({1})"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "metà del mantenimento"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "sottoterra: {0}"
   }
  ]
 }

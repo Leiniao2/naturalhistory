@@ -37997,8 +37997,8 @@
    "v": "수입은 주로 서식지 중심에서 나온다. 각 중심은 범위 안의 서로 다른 지형에 따라 매 턴 EP를 벌어들인다. 생물 건축물, 일부 기능과 행동, 일부 생물구 능력도 수입을 늘려 준다. 일회성 보상은 다른 세력의 무리 전멸, 발견, 경쟁자와의 만남, 자연 현상에서 살아남기, 그리고 내 생물구의 대표 동물에게서 얻는다."
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "가격은 시대에 따라 피보나치 수를 따라 오른다. 에디아카라기에 5 EP인 것은 캄브리아기에는 8, 오르도비스기에는 13, 이런 식이다. 수입과 보상도 똑같이 늘어나므로, 어느 시대든 가격의 무게는 에디아카라기와 비슷하다."
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "가격은 시대에 따라 오른다. 에디아카라기 ×1, 캄브리아기 ×1.5, 오르도비스기 ×2, 이어서 ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17, 제4기 ×21이다(한 시대 걸러 피보나치 수 1, 2, 3, 5, 8…을 따라 한 단계씩 오르고, 그 사이 시대는 둘의 중간). 수입과 보상도 똑같이 늘어나므로 어느 시대든 가격의 무게는 에디아카라기와 거의 같다."
   },
   {
    "k": "The map",
@@ -39279,6 +39279,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0} ({1})"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "유지비 절반"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "지하에서: {0}"
   }
  ]
 }

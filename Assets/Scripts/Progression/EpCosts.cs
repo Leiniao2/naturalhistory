@@ -3,24 +3,30 @@ using UnityEngine;
 
 namespace NaturalHistory.Progression
 {
-    // EP prices grow with the periods, along the Fibonacci numbers from 5: the Ediacaran is 5, the
-    // Cambrian 8, the Ordovician 13, then 21, 34, 55... up to 1597 in the Quaternary. Every price
+    // EP prices grow with the periods, along the Fibonacci numbers a step every two periods, the
+    // period between taking the mean of its neighbours: ×1 in the Ediacaran, ×1.5 in the Cambrian,
+    // ×2, ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary. Every price
     // (Functions and Behaviors items, evolving; not reproducing) is its base, the Ediacaran price,
-    // times that number over 5, so ×1.6 in the Cambrian, ×2.6 in the Ordovician, ×319 in the
-    // Quaternary. The period is the one the game is in.
+    // times that; EP income grows by the same. The period is the one the game is in.
     public static class EpCosts
     {
-        private const int First = 5; // the Ediacaran's Fibonacci number
-
-        // The Fibonacci number of the period (Ediacaran = 0): 5, 8, 13, 21...
-        public static long FibonacciOf(int period)
+        // The factor of the period (Ediacaran = 0): Fibonacci 1, 2, 3, 5, 8... at the even
+        // periods, the mean of the two around it at the odd ones
+        public static float FactorOf(int period)
         {
-            long a = 3, b = First; // the two numbers before and at the Ediacaran
-            for (int i = 0; i < period; i++) (a, b) = (b, a + b);
+            if (period <= 0) return 1f;
+            return period % 2 == 0 ? FibonacciOf(period / 2) : 0.5f * (FibonacciOf(period / 2) + FibonacciOf(period / 2 + 1));
+        }
+
+        // 1, 2, 3, 5, 8, 13, 21...
+        private static long FibonacciOf(int step)
+        {
+            long a = 1, b = 1;
+            for (int i = 0; i < step; i++) (a, b) = (b, a + b);
             return b;
         }
 
-        public static float Factor => FibonacciOf(Period) / (float)First;
+        public static float Factor => FactorOf(Period);
 
         public static int Of(int baseCost) => baseCost <= 0 ? baseCost : Mathf.Max(1, Mathf.RoundToInt(baseCost * Factor));
 

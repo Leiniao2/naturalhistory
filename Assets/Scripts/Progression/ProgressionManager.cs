@@ -43,7 +43,7 @@ namespace NaturalHistory.Progression
 
         // EP the next turn brings: what each of the human player's habitat centers brings (TerritoryManager.Income),
         // scaled by the difficulty (GameOptions.IncomeShare) and grown with the periods like the
-        // prices (EpCosts.Factor: ×1 in the Ediacaran, ×1.6 in the Cambrian, ×2.6 in the Ordovician...)
+        // prices (EpCosts.Factor: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician... ×21 in the Quaternary)
         // EP for wiping out `loser`: KillReward for a group of about Ediacaran average strength
         // (attack + defense + HP ≈ 8), more the stronger it is (its numbers grow with its period,
         // CombatStats.Era) and a fifth more for each special ability it has

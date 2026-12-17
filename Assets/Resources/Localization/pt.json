@@ -37517,8 +37517,8 @@
    "v": "Sua renda vem principalmente dos centros de habitat, e cada um rende EP a cada turno pelos diferentes relevos na sua área. Bioconstruções, algumas Funções e Comportamentos e algumas habilidades do reino aumentam essa renda. Recompensas únicas vêm de aniquilar grupos alheios, de descobertas, de encontrar rivais, de sobreviver a eventos naturais e dos animais icônicos do seu reino."
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "Os preços sobem com os períodos, seguindo os números de Fibonacci: o que custa 5 EP no Ediacarano custa 8 no Cambriano, 13 no Ordoviciano e assim por diante. Renda e recompensas crescem da mesma forma, então os preços de cada período pesam mais ou menos o mesmo que os do Ediacarano."
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "Os preços sobem com os períodos: ×1 no Ediacarano, ×1,5 no Cambriano, ×2 no Ordoviciano, depois ×2,5, ×3, ×4, ×5, ×6,5, ×8, ×10,5, ×13, ×17 e ×21 no Quaternário (um passo na sequência de Fibonacci 1, 2, 3, 5, 8… a cada dois períodos, o meio-termo no período intermediário). Rendimentos e recompensas crescem da mesma forma, então os preços de cada período pesam mais ou menos o mesmo que os do Ediacarano."
   },
   {
    "k": "The map",
@@ -38811,6 +38811,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0} ({1})"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "metade da manutenção"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "no subsolo: {0}"
   }
  ]
 }

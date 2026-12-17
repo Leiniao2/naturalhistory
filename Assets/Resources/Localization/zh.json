@@ -42097,8 +42097,8 @@
    "v": "你的收入主要来自栖息地中心：每个中心每回合都会根据其范围内不同的地貌产出 EP。生物建筑、部分形态与行为以及部分生物区能力也会增加收入。一次性奖励则来自消灭外来族群、发现、结识对手、挺过自然事件，以及你所在生物区的标志性动物。"
   },
   {
-   "k": "Prices grow with the periods, following the Fibonacci numbers: whatever costs 5 EP in the Ediacaran costs 8 in the Cambrian, 13 in the Ordovician, and so on. Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
-   "v": "价格随时代按斐波那契数列增长：埃迪卡拉纪花 5 EP 的东西，在寒武纪要 8 EP，奥陶纪要 13 EP，依此类推。收入和奖励也同样增长，所以每个时代的价格分量与埃迪卡拉纪时大致相当。"
+   "k": "Prices grow with the periods: ×1 in the Ediacaran, ×1.5 in the Cambrian, ×2 in the Ordovician, then ×2.5, ×3, ×4, ×5, ×6.5, ×8, ×10.5, ×13, ×17 and ×21 in the Quaternary (a step along the Fibonacci numbers 1, 2, 3, 5, 8... every other period, halfway in between). Income and rewards grow the same way, so a period's prices weigh about as much as the Ediacaran's did.",
+   "v": "价格随时代上涨：埃迪卡拉纪 ×1，寒武纪 ×1.5，奥陶纪 ×2，之后依次为 ×2.5、×3、×4、×5、×6.5、×8、×10.5、×13、×17，第四纪 ×21（每隔一个时代沿斐波那契数列 1、2、3、5、8……升一级，中间的时代取两者的平均）。收入和奖励也同样增长，所以每个时代的价格分量与埃迪卡拉纪时大致相当。"
   },
   {
    "k": "The map",
@@ -43375,6 +43375,14 @@
   {
    "k": "EP {0} ({1})",
    "v": "EP {0}（{1}）"
+  },
+  {
+   "k": "half the upkeep",
+   "v": "维持费用减半"
+  },
+  {
+   "k": "underground: {0}",
+   "v": "在地下：{0}"
   }
  ]
 }
