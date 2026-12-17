@@ -90,8 +90,10 @@ namespace NaturalHistory.Territory
 
         private bool rebuildPending;
 
-        // Every player colony whose moves re-claim territory (founders, reproduced and evolved copies alike)
+        // Every player colony whose moves re-claim territory (founders, reproduced and evolved copies alike),
+        // and the wild ones, whose moves do when they stand in or at the edge of a player's territory
         private readonly HashSet<ColonyGroup> watched = new();
+        private readonly HashSet<ColonyGroup> wildAtTerritory = new();
 
         // Spawns the component in any scene that has a HexGrid, so Game.unity doesn't need editing.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -715,7 +717,12 @@ namespace NaturalHistory.Territory
 
         private void OnColonyArrived(ColonyGroup group)
         {
-            if (group == null || group.Owner == null) return;
+            if (group == null) return;
+            if (group.Owner == null) // a wild group: only when it comes into territory or leaves the hole it left there
+            {
+                if (wildAtTerritory.Contains(group) || AtTerritory(group)) RecomputeTerritory();
+                return;
+            }
             FogOfWar.Explore(group); // a computer player's group explores as it goes (Victory: Whole Earth)
             lastColonyCell[group.Owner.Index] = group.Cell;
             RecomputeTerritory();
@@ -732,8 +739,7 @@ namespace NaturalHistory.Territory
             var all = colonies != null ? colonies.Groups.Where(g => g != null).ToList() : new List<ColonyGroup>();
             // re-claim whenever any of the players' colonies finishes a move
             watched.RemoveWhere(g => g == null);
-            foreach (var g in all)
-                if (g.Owner != null) Watch(g);
+            foreach (var g in all) Watch(g);
 
             // Layers of hexes wild colonies live in: theirs, never claimed by a player
             var wild = new HashSet<(HexCell, MapLayer)>(all.Where(g => g.Owner == null && g.Cell != null).Select(g => (g.Cell, g.HoldLayer)));
@@ -779,8 +785,28 @@ namespace NaturalHistory.Territory
             foreach (var g in all)                                // 4. a player's group inside someone else's core shows its
                 if (g.Owner != null && g.Cell != null && cores.Contains(g.Cell)) //    colours there, centers of its own or not
                     result[(int)g.HoldLayer].TryAdd(g.Cell, g.Owner);
+            // 5. wherever it is, the tile a group stands on is its own side's: an intruding player's
+            //    colours there, none under a wild group, unless one of the holder's own groups is there too
+            var sides = new Dictionary<(HexCell, MapLayer), List<Player>>();
+            foreach (var g in all)
+            {
+                if (g.Cell == null) continue;
+                if (!sides.TryGetValue((g.Cell, g.HoldLayer), out var list)) sides[(g.Cell, g.HoldLayer)] = list = new List<Player>();
+                list.Add(g.Owner);
+            }
+            foreach (var ((c, layer), here) in sides)
+            {
+                var map = result[(int)layer];
+                if (!map.TryGetValue(c, out var holder) || holder == null || here.Any(o => SpeciesColonies.SameSide(o, holder))) continue;
+                var intruder = here.FirstOrDefault(o => o != null);
+                if (intruder != null) map[c] = intruder;
+                else map.Remove(c);
+            }
 
             ApplyOwners(result);
+            wildAtTerritory.Clear();
+            foreach (var g in all)
+                if (g.Owner == null && AtTerritory(g)) wildAtTerritory.Add(g);
         }
 
         // Each center's range: its core, and the tile and neighbours of every biowork of its owner's
@@ -809,6 +835,14 @@ namespace NaturalHistory.Territory
                 }
             }
             foreach (var (center, range) in ranges) center.SetRange(range);
+        }
+
+        // a wild group in a player's territory, or next to it in its layer (in the hole it makes there)
+        private bool AtTerritory(ColonyGroup g)
+        {
+            if (g.Cell == null || grid == null) return false;
+            var map = owners[(int)g.HoldLayer];
+            return map.ContainsKey(g.Cell) || grid.GetNeighbors(g.Cell).Any(n => n != null && map.ContainsKey(n));
         }
 
         private void ApplyOwners(Dictionary<HexCell, Player>[] result)
