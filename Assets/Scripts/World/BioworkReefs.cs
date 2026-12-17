@@ -26,10 +26,15 @@ namespace NaturalHistory.World
     // thickets, table tiers, sea-lily meadows, a raft of Uintacrinus, bryozoan groves
     public static partial class MapFeatureMeshes
     {
+        // The tile's size, for what depends on how big a part is against it (ReefTube's sides)
+        static float reefSize = 1f;
+
         // Each builder's reef is made of the builder (BioworkLook): mostly copies of its own model,
         // grown the way that species grew; no builder (older saves), the period's mixed reef
         static void FineTubeReef(Builder b, System.Random rng, float size, BioworkLook look)
         {
+            reefSize = Mathf.Max(size, 1e-4f);
+            ReefDense = ReefDenser;
             if (look.Builder == null) ReefNama(b, rng, size);
             else if (look.Is("funisia_dorothea")) ReefFunisiaClumps(b, rng, size, look);
             else if (look.Is("namacalathus_hermanastes")) ReefGobletMeadow(b, rng, size, look);
@@ -37,10 +42,13 @@ namespace NaturalHistory.World
             else if (look.Is("sinotubulites_baimatuoensis")) ReefSinotubulitesHeaps(b, rng, size, look);
             else if (look.Is("conotubus_hemiannulatus")) ReefConotubusBouquets(b, rng, size, look);
             else ReefCloudinaThickets(b, rng, size, look); // the Cloudinas, and any other tube builder
+            SeaFinish(b, size); // spread over the tile, varied in colour, crevices and undersides darker
         }
 
         static void FineSpongeReef(Builder b, System.Random rng, float size, BioworkLook look)
         {
+            reefSize = Mathf.Max(size, 1e-4f);
+            ReefDense = ReefDenser;
             if (look.Builder == null) ReefArchaeocyath(b, rng, size);
             else if (look.Is("Archaeocyath", "antarcticocyathus_webersi")) ReefArchaeocyathCups(b, rng, size, look);
             else if (look.Is("namapoikia_rietoogensis")) ReefNamapoikiaCrusts(b, rng, size, look);
@@ -50,10 +58,13 @@ namespace NaturalHistory.World
             else if (look.Is("eocyathispongia_qiania", "coronacollina_acula", "thectardis_avalonensis", "palaeophragmodictya_reticulata"))
                 ReefEdiacaranSponges(b, rng, size, look);
             else ReefSpongeMeadow(b, rng, size, look); // glass sponges, Hazelia, Choia and the rest of the soft bottoms
+            SeaFinish(b, size); // spread over the tile, varied in colour, crevices and undersides darker
         }
 
         static void FineCoralReef(Builder b, System.Random rng, float size, GeologicalAge age, BioworkLook look)
         {
+            reefSize = Mathf.Max(size, 1e-4f);
+            ReefDense = ReefDenser;
             if (look.Builder == null)
             {
                 if (age >= GeologicalAge.Triassic) ReefScleractinian(b, rng, size);
@@ -69,21 +80,32 @@ namespace NaturalHistory.World
             else if (look.Is("staghorn_coral", "thecosmilia_trichotoma", "retiophyllia_frechi")) ReefBranchingThicket(b, rng, size, look);
             else if (look.Is("Rugose coral")) ReefHornCorals(b, rng, size, look);
             else ReefMassiveHeads(b, rng, size, look); // Favosites, Columnaria, Moorowipora, brain coral, and any other
+            SeaFinish(b, size); // spread over the tile, varied in colour, crevices and undersides darker
         }
 
         static void FineCrinoidGarden(Builder b, System.Random rng, float size, BioworkLook look)
         {
+            reefSize = Mathf.Max(size, 1e-4f);
+            ReefDense = CrinoidDenser;
             if (look.Builder == null) ReefCrinoids(b, rng, size);
             else if (look.Is("uintacrinus_socialis")) ReefUintacrinusRaft(b, rng, size, look);
             else if (look.Is("scyphocrinites_elegans")) ReefScyphocrinitesFloats(b, rng, size, look);
             else if (look.Is("Bryozoan")) ReefBryozoanColonies(b, rng, size, look);
             else ReefCrinoidMeadow(b, rng, size, look);
+            SeaFinish(b, size); // spread over the tile, varied in colour, crevices and undersides darker
         }
 
         // ---------- The builder's own colony ----------
 
         // How many vertices of builder-model copies each reef takes (about the mixed reef's own count, less its bed)
-        const int TubeBudget = 26000, SpongeBudget = 28000, CoralBudget = 42000, CrinoidBudget = 42000;
+        const int TubeBudget = 26000, SpongeBudget = 28000, CoralBudget = 36000, CrinoidBudget = 36000; // (so no reef comes to 100k triangles)
+
+        // How much denser every reef's animals stand (ReefSpots, ReefClump) and how much bigger, above
+        // all taller, its colony members grow (ReefColony) than each reef asks: a reef is a thicket of
+        // its builders, standing well above the seabed, not a scatter over it
+        // (sea lilies 1.2 times only: each a stem, cirri and pinnulate arms, they are the heaviest)
+        const float ReefDenser = 1.6f, CrinoidDenser = 1.2f, ReefGrow = 1.45f;
+        static float ReefDense = ReefDenser; // the reef being built's (Fine*Reef, FineCrinoidGarden)
 
         // One member of a colony: where it stands, its size (its largest extent), turned and leaning
         // (radians, toward its yaw: AddBuilderModel)
@@ -105,8 +127,9 @@ namespace NaturalHistory.World
         static void ReefColony(Builder b, System.Random rng, BioworkLook look, List<ReefMember> members, int copies, System.Action<ReefMember> draw)
         {
             members.Sort((x, y) => y.Size.CompareTo(x.Size));
-            foreach (var m in members)
+            foreach (var m0 in members)
             {
+                var m = m0; m.Size *= ReefGrow;
                 if (copies > 0 && AddBuilderModel(b, look, m.Foot, m.Size, m.Yaw, m.Tilt, Range(rng, 0.84f, 1.06f), true)) { copies--; continue; }
                 draw?.Invoke(m);
             }
@@ -117,6 +140,7 @@ namespace NaturalHistory.World
         static void ReefClump(System.Random rng, List<ReefMember> into, int count, Vector2 centre, float spread, float min, float max, float lean,
                               System.Func<Vector2, Vector3> on)
         {
+            count = Mathf.CeilToInt(count * ReefDense);
             for (int k = 0; k < count; k++)
             {
                 float t = count == 1 ? 0f : Mathf.Sqrt((k + Range(rng, 0f, 1f)) / count), a = Range(rng, 0f, 6.28f);
@@ -162,19 +186,19 @@ namespace NaturalHistory.World
 
         static readonly Color ReefSand        = new(0.70f, 0.66f, 0.56f);
         static readonly Color ReefRock        = new(0.50f, 0.47f, 0.41f);
-        static readonly Color ReefCoralline   = new(0.60f, 0.48f, 0.50f); // crustose coralline algae
+        static readonly Color ReefCoralline   = new(0.74f, 0.50f, 0.58f); // crustose coralline algae
         static readonly Color ReefTurf        = new(0.44f, 0.42f, 0.36f); // dead, crusted skeleton
-        static readonly Color ReefStaghorn    = new(0.78f, 0.62f, 0.40f);
+        static readonly Color ReefStaghorn    = new(0.72f, 0.54f, 0.46f);
         static readonly Color ReefStagTip     = new(0.88f, 0.84f, 0.74f); // pale growing tips
-        static readonly Color ReefTablePlate  = new(0.46f, 0.44f, 0.28f);
-        static readonly Color ReefBrainRidge  = new(0.68f, 0.60f, 0.38f);
-        static readonly Color ReefBrainGroove = new(0.34f, 0.40f, 0.26f);
+        static readonly Color ReefTablePlate  = new(0.54f, 0.60f, 0.40f);
+        static readonly Color ReefBrainRidge  = new(0.76f, 0.66f, 0.40f);
+        static readonly Color ReefBrainGroove = new(0.30f, 0.42f, 0.28f);
         static readonly Color ReefPorites     = new(0.78f, 0.66f, 0.38f);
         static readonly Color ReefPillar      = new(0.72f, 0.64f, 0.48f);
         static readonly Color ReefFanPurple   = new(0.62f, 0.36f, 0.60f);
         static readonly Color ReefFanOrange   = new(0.78f, 0.42f, 0.22f);
-        static readonly Color ReefLeather     = new(0.70f, 0.66f, 0.50f);
-        static readonly Color ReefFinger      = new(0.52f, 0.50f, 0.38f);
+        static readonly Color ReefLeather     = new(0.80f, 0.74f, 0.50f);
+        static readonly Color ReefFinger      = new(0.58f, 0.46f, 0.58f);
         static readonly Color ReefClamShell   = new(0.82f, 0.78f, 0.68f);
         static readonly Color ReefClamMantle  = new(0.18f, 0.46f, 0.58f);
         static readonly Color ReefBarrel      = new(0.54f, 0.32f, 0.24f);
@@ -192,14 +216,37 @@ namespace NaturalHistory.World
         static readonly Color ReefBrachiopod  = new(0.74f, 0.66f, 0.52f);
         // Ediacaran and Cambrian
         static readonly Color ReefMat         = new(0.42f, 0.42f, 0.30f); // microbial mat
+        static readonly Color ReefPinkMat     = new(0.62f, 0.54f, 0.48f); // the Nama mats' pinkish cream
         static readonly Color ReefClot        = new(0.36f, 0.34f, 0.28f); // thrombolite clots
-        static readonly Color ReefCloudina    = new(1.08f, 1.02f, 0.90f);
-        static readonly Color ReefArchaeo     = new(1.0f, 0.92f, 0.74f);
+        static readonly Color ReefCloudina    = new(0.92f, 0.86f, 0.76f);
+        static readonly Color ReefArchaeo     = new(0.90f, 0.80f, 0.60f);
         static readonly Color ReefEpiphyton   = new(0.26f, 0.28f, 0.22f);
         static readonly Color ReefGlassSponge = new(0.80f, 0.80f, 0.74f);
+        // Living colours of modern reef corals, each colony tinted toward one (ReefTint): tans,
+        // ochres, greens, purples, pinks (white: as drawn)
+        static readonly Color[] ReefLiveTints =
+        {
+            Color.white, new(0.86f, 0.72f, 0.52f), new(0.92f, 0.70f, 0.36f), new(0.56f, 0.72f, 0.46f), new(0.64f, 0.50f, 0.70f),
+            new(0.90f, 0.60f, 0.64f), new(0.70f, 0.78f, 0.56f), new(0.80f, 0.62f, 0.44f),
+        };
+
+        // Everything added since `from` tinted toward `tint` (its lightness kept)
+        static void ReefTint(Builder b, int from, Color tint)
+        {
+            if (tint == Color.white) return;
+            float lum = Mathf.Max(0.05f, tint.grayscale);
+            var k = new Color(Mathf.Lerp(1f, tint.r / lum, 0.6f), Mathf.Lerp(1f, tint.g / lum, 0.6f), Mathf.Lerp(1f, tint.b / lum, 0.6f));
+            for (int i = from; i < b.VertexCount; i++)
+            {
+                var c = b.VertexColor(i);
+                b.SetVertexColor(i, new Color(c.r * k.r, c.g * k.g, c.b * k.b, c.a));
+            }
+        }
+
         static readonly Color[] ReefCrinoidColors =
         {
-            new(0.94f, 0.82f, 0.60f), new(0.84f, 0.46f, 0.34f), new(0.96f, 0.72f, 0.36f), new(0.62f, 0.42f, 0.46f), new(0.80f, 0.60f, 0.42f),
+            new(0.92f, 0.82f, 0.62f), new(0.80f, 0.32f, 0.26f), new(0.94f, 0.58f, 0.26f), new(0.56f, 0.32f, 0.54f), new(0.92f, 0.78f, 0.36f),
+            new(0.64f, 0.24f, 0.32f), new(0.86f, 0.56f, 0.58f),
         };
 
         // ---------- Surfaces ----------
@@ -267,6 +314,14 @@ namespace NaturalHistory.World
         static void ReefTube(Builder b, IList<Vector3> path, IList<float> radius, int sides, System.Func<int, int, Color> col,
                              System.Func<int, int, float> rmul = null)
         {
+            // the thicker tubes rounder than asked, so they don't show as prisms close up (not the
+            // ribbed ones, whose ribs are counted in sides)
+            if (rmul == null)
+            {
+                float thick = 0f;
+                foreach (var r in radius) thick = Mathf.Max(thick, r);
+                sides = Mathf.Max(sides, Mathf.Min(9, Mathf.RoundToInt(thick / reefSize * 950f)));
+            }
             int R = path.Count;
             var P = new Vector3[R, sides];
             var C = new Color[R, sides];
@@ -365,9 +420,9 @@ namespace NaturalHistory.World
                     float x = (-1f + 2f * i / n) * radius, z = (-1f + 2f * j / n) * radius;
                     float y = h(x, z);
                     P[i, j] = new Vector3(x, y, z);
-                    C[i, j] = col(x, z, y);
+                    C[i, j] = SeaFade(col(x, z, y), y, 0.012f * radius); // fading into the tile's floor where it sinks under it
                 }
-            ReefGrid(b, P, C, false, new Vector3(0f, -10f, 0f), -0.014f * radius);
+            ReefGrid(b, P, C, false, new Vector3(0f, -10f, 0f), 0.001f * radius); // (cut at the floor: the part faded into it would show its grid steps)
         }
 
         // ---------- Patterns ----------
@@ -406,10 +461,11 @@ namespace NaturalHistory.World
 
         static Vector3 ReefOffset(System.Random rng) => new(Range(rng, -50f, 50f), Range(rng, -50f, 50f), Range(rng, -50f, 50f));
 
-        // Places up to `count` things inside `radius`, at least `gap` from each other and from `taken` (added to it)
+        // Places up to `count` things inside `radius`, at least `gap` from each other and from `taken` (added to it):
+        // ReefDense times as many as asked, as much closer together
         static List<Vector2> ReefSpots(System.Random rng, int count, float radius, float gap, List<Vector2> taken)
         {
-            var spots = Scatter(rng, count, radius, gap, taken);
+            var spots = Scatter(rng, Mathf.CeilToInt(count * ReefDense), radius, gap / Mathf.Sqrt(ReefDense), taken);
             taken.AddRange(spots);
             return spots;
         }
@@ -439,7 +495,7 @@ namespace NaturalHistory.World
             float H(float x, float z)
             {
                 float body = Body(x, z);
-                return 0.07f * s * body + 0.014f * s * (ReefNoise(new Vector3(x, 0f, z) * 9f / s + o) - 0.5f) * body + 0.018f * s * Halo(x, z) - 0.016f * s;
+                return 0.13f * s * body + 0.02f * s * (ReefNoise(new Vector3(x, 0f, z) * 9f / s + o) - 0.5f) * body + 0.018f * s * Halo(x, z) - 0.016f * s;
             }
             Color BedColor(float x, float z, float y)
             {
@@ -468,38 +524,43 @@ namespace NaturalHistory.World
             // tables first, then branching thickets and the rest in the gaps; soft corals, fans and
             // sponges on the flanks; mushroom corals and rubble in the sand
             var taken = new List<Vector2>();
-            foreach (var p in ReefSpots(rng, 3, 0.32f * s, 0.2f * s, taken))
-                ReefPoritesBoulder(b, rng, On(p, 0.02f), Range(rng, 0.1f, 0.14f) * s);
+            foreach (var p in ReefSpots(rng, 4, 0.3f * s, 0.18f * s, taken)) // the big massive heads the knoll is built of
+                ReefPoritesBoulder(b, rng, On(p, 0.02f), Range(rng, 0.12f, 0.16f) * s);
             foreach (var p in ReefSpots(rng, 3, 0.4f * s, 0.18f * s, taken))
                 ReefTableCoral(b, rng, On(p), Range(rng, 0.11f, 0.16f) * s);
-            foreach (var p in ReefSpots(rng, 64, 0.56f * s, 0.062f * s, taken))
+            int v0 = b.VertexCount; var tint = Color.white;
+            foreach (var p in ReefSpots(rng, 56, 0.56f * s, 0.066f * s, taken))
             {
                 float body = Body(p.x, p.y), r = p.magnitude / R;
+                float g = 0.8f + 0.55f * body * (1f - 0.5f * r); // the biggest colonies up on the knoll's heart, smaller down its flanks
+                ReefTint(b, v0, tint); // the colony before this one in its own living colour
+                v0 = b.VertexCount; tint = ReefLiveTints[rng.Next(ReefLiveTints.Length)];
                 var at = On(p, 0.008f);
                 double roll = rng.NextDouble();
                 if (body < 0.2f)
                 {
-                    if (roll < 0.5 && Halo(p.x, p.y) > 0.5f) ReefMushroom(b, rng, On(p, 0.002f), Range(rng, 0.018f, 0.028f) * s);
+                    if (roll < 0.5 && Halo(p.x, p.y) > 0.5f) ReefMushroom(b, rng, On(p, 0.002f), Range(rng, 0.018f, 0.028f) * s * g);
                     continue;
                 }
                 if (r > 0.6f && roll < 0.3)
                 {
                     if (roll < 0.1) ReefSeaFan(b, rng, On(p), Range(rng, 0.09f, 0.14f) * s, current, rng.NextDouble() < 0.65 ? ReefFanPurple : ReefFanOrange);
                     else if (roll < 0.2) ReefTubeSponges(b, rng, at, s, rng.NextDouble() < 0.5 ? ReefTubePurple : ReefTubeYellow);
-                    else ReefLeatherCoral(b, rng, On(p), Range(rng, 0.04f, 0.06f) * s);
+                    else ReefLeatherCoral(b, rng, On(p), Range(rng, 0.04f, 0.06f) * s * g);
                     continue;
                 }
-                if (roll < 0.22) ReefStaghornClump(b, rng, at, s);
-                else if (roll < 0.40) ReefCorymbose(b, rng, at, Range(rng, 0.045f, 0.065f) * s);
-                else if (roll < 0.55) ReefBrain(b, rng, On(p, 0.012f), Range(rng, 0.05f, 0.08f) * s);
-                else if (roll < 0.68) ReefFoliaceous(b, rng, at, Range(rng, 0.05f, 0.075f) * s);
-                else if (roll < 0.74) ReefFingerCoral(b, rng, at, Range(rng, 0.035f, 0.05f) * s);
-                else if (roll < 0.78) ReefLeatherCoral(b, rng, On(p), Range(rng, 0.035f, 0.05f) * s);
-                else if (roll < 0.82) ReefGiantClam(b, rng, On(p, 0.01f), Range(rng, 0.03f, 0.042f) * s);
-                else if (roll < 0.84) ReefBarrelSponge(b, rng, On(p, 0.01f), Range(rng, 0.045f, 0.06f) * s);
-                else if (roll < 0.9) ReefPillarCoral(b, rng, at, s * 0.7f);
-                else ReefPoritesBoulder(b, rng, On(p, 0.01f), Range(rng, 0.05f, 0.075f) * s);
+                if (roll < 0.22) ReefStaghornClump(b, rng, at, s * g);
+                else if (roll < 0.40) ReefCorymbose(b, rng, at, Range(rng, 0.045f, 0.065f) * s * g);
+                else if (roll < 0.55) ReefBrain(b, rng, On(p, 0.012f), Range(rng, 0.05f, 0.08f) * s * g);
+                else if (roll < 0.68) ReefFoliaceous(b, rng, at, Range(rng, 0.05f, 0.075f) * s * g);
+                else if (roll < 0.74) ReefFingerCoral(b, rng, at, Range(rng, 0.035f, 0.05f) * s * g);
+                else if (roll < 0.78) ReefLeatherCoral(b, rng, On(p), Range(rng, 0.035f, 0.05f) * s * g);
+                else if (roll < 0.82) ReefGiantClam(b, rng, On(p, 0.01f), Range(rng, 0.03f, 0.042f) * s * g);
+                else if (roll < 0.84) ReefBarrelSponge(b, rng, On(p, 0.01f), Range(rng, 0.045f, 0.06f) * s * g);
+                else if (roll < 0.9) ReefPillarCoral(b, rng, at, s * 0.7f * g);
+                else ReefPoritesBoulder(b, rng, On(p, 0.01f), Range(rng, 0.05f, 0.075f) * s * g);
             }
+            ReefTint(b, v0, tint);
             // rubble and broken branches in the sand
             for (int k = 0; k < 70; k++)
             {
@@ -851,7 +912,7 @@ namespace NaturalHistory.World
                 float r = Mathf.Sqrt(x * x + z * z) / R;
                 float body = 1f - ReefStep(0.3f, 0.95f, r + 0.3f * (ReefNoise(new Vector3(x, 0f, z) * 2.2f / s + o) - 0.5f) * 2f);
                 float apron = 1f - ReefStep(0.8f, 1.12f, r + 0.3f * (ReefNoise(new Vector3(x, 0f, z) * 3.3f / s - o) - 0.5f) * 2f); // its skeletal debris
-                return 0.075f * s * body + 0.012f * s * (ReefNoise(new Vector3(x, 0f, z) * 8f / s - o) - 0.5f) * body + 0.018f * s * apron - 0.016f * s;
+                return 0.14f * s * body + 0.018f * s * (ReefNoise(new Vector3(x, 0f, z) * 8f / s - o) - 0.5f) * body + 0.018f * s * apron - 0.016f * s;
             }
             Color BedColor(float x, float z, float y)
             {
@@ -1097,7 +1158,7 @@ namespace NaturalHistory.World
             // the bank of ossicles and shells the meadow sheds, thinning out into the tile's seabed
             float Bank(float x, float z) =>
                 1f - ReefStep(0.75f, 1.2f, Mathf.Sqrt(x * x + z * z) / R + 0.35f * (ReefNoise(new Vector3(x, 0f, z) * 2.8f / s - o) - 0.5f) * 2f);
-            float H(float x, float z) => (0.006f * s * (ReefNoise(new Vector3(x, 0f, z) * 3f / s + o) - 0.5f) * 2f + 0.027f * s) * Bank(x, z) - 0.017f * s;
+            float H(float x, float z) => (0.006f * s * (ReefNoise(new Vector3(x, 0f, z) * 3f / s + o) - 0.5f) * 2f + 0.08f * s) * Bank(x, z) - 0.017f * s;
             Color BedColor(float x, float z, float y)
             {
                 var p = new Vector3(x, y, z);
@@ -1115,12 +1176,41 @@ namespace NaturalHistory.World
             var H = ReefDebrisBed(b, rng, s, ReefLimeMud, ReefSand * 0.9f);
             Vector3 On(Vector2 p, float sink = 0.003f) => new(p.x, H(p.x, p.y) - sink * s, p.y);
             var taken = new List<Vector2>();
-            foreach (var p in ReefSpots(rng, 17, 0.5f * s, 0.085f * s, taken))
-                ReefCrinoid(b, rng, On(p), Range(rng, 0.12f, 0.34f) * s, current, ReefCrinoidColors[rng.Next(ReefCrinoidColors.Length)]);
-            foreach (var p in ReefSpots(rng, 8, 0.52f * s, 0.06f * s, taken)) ReefFenestella(b, rng, On(p), Range(rng, 0.07f, 0.11f) * s, current);
-            foreach (var p in ReefSpots(rng, 4, 0.52f * s, 0.06f * s, taken)) ReefArchimedes(b, rng, On(p), Range(rng, 0.08f, 0.12f) * s);
-            foreach (var p in ReefSpots(rng, 20, 0.56f * s, 0.03f * s, taken)) ReefBrachiopodShell(b, rng, On(p, 0.004f), Range(rng, 0.016f, 0.024f) * s);
-            ReefBrokenStems(b, rng, s, 10, p => On(p, 0.001f), null);
+            // thickets of sea lilies on the bank, each mostly of one kind and colour, the tallest in
+            // the middle and younger ones crowding round; all leaning the same way, their crowns open
+            // downstream as filtering fans
+            var groves = ReefSpots(rng, 6, 0.42f * s, 0.17f * s, new List<Vector2>());
+            foreach (var g in groves)
+            {
+                var kind = ReefCrinoidColors[rng.Next(ReefCrinoidColors.Length)];
+                float tall = Range(rng, 0.28f, 0.4f) * s;
+                foreach (var p in ReefSpots(rng, rng.Next(3, 5), 0.07f * s, 0.035f * s, new List<Vector2>()))
+                {
+                    var q = g + p; taken.Add(q);
+                    float near = 1f - p.magnitude / (0.07f * s);
+                    var c = rng.NextDouble() < 0.15 ? ReefCrinoidColors[rng.Next(ReefCrinoidColors.Length)] : kind;
+                    ReefCrinoid(b, rng, On(q), tall * Mathf.Lerp(0.55f, 1f, near) * Range(rng, 0.9f, 1.1f), current, c);
+                }
+                for (int k = rng.Next(14, 19); k > 0; k--) // the young, low round the grove
+                {
+                    float a = Range(rng, 0f, 6.28f), d = Range(rng, 0.03f, 0.11f) * s;
+                    var q = g + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d;
+                    ReefYoungCrinoid(b, rng, On(q), Range(rng, 0.07f, 0.13f) * s, current, rng.NextDouble() < 0.8 ? kind : ReefCrinoidColors[rng.Next(ReefCrinoidColors.Length)]);
+                }
+            }
+            // between the groves: lacy bryozoan fronds facing the current, screw-shaped Archimedes,
+            // brachiopods, broken stems and shell debris
+            foreach (var p in ReefSpots(rng, 9, 0.52f * s, 0.06f * s, taken)) ReefFenestella(b, rng, On(p), Range(rng, 0.07f, 0.11f) * s, current);
+            foreach (var p in ReefSpots(rng, 3, 0.5f * s, 0.06f * s, taken)) ReefArchimedes(b, rng, On(p), Range(rng, 0.08f, 0.12f) * s);
+            foreach (var p in ReefSpots(rng, 18, 0.56f * s, 0.03f * s, taken)) ReefBrachiopodShell(b, rng, On(p, 0.004f), Range(rng, 0.016f, 0.024f) * s);
+            for (int k = 0; k < 90; k++)
+            {
+                float a = Range(rng, 0f, 6.28f), d = Mathf.Sqrt((float)rng.NextDouble()) * 0.55f * s;
+                var p = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d;
+                float cs = Range(rng, 0.008f, 0.018f) * s;
+                SeaShellChip(b, rng, On(p, 0f) + Vector3.up * 0.15f * cs, cs, ReefBrachiopod * 1.1f, ReefBrachiopod * 0.75f);
+            }
+            ReefBrokenStems(b, rng, s, 14, p => On(p, 0.001f), null);
         }
 
         // Broken crinoid stems lying on the bed, in `color` (null: the crinoids' many colours)
@@ -1298,7 +1388,7 @@ namespace NaturalHistory.World
             float H(float x, float z)
             {
                 float wall = ReefCellWall(new Vector2(x, z) * 30f / s, seed);
-                return (0.006f * s * (ReefNoise(new Vector3(x, 0f, z) * 3f / s + o) - 0.5f) + 0.003f * s * (1f - ReefStep(0f, 0.12f, wall)) + 0.02f * s) * Mat(x, z) - 0.016f * s;
+                return (0.006f * s * (ReefNoise(new Vector3(x, 0f, z) * 3f / s + o) - 0.5f) + 0.003f * s * (1f - ReefStep(0f, 0.12f, wall)) + 0.032f * s) * Mat(x, z) - 0.016f * s;
             }
             Color BedColor(float x, float z, float y)
             {
@@ -1313,24 +1403,55 @@ namespace NaturalHistory.World
         static void ReefNama(Builder b, System.Random rng, float s)
         {
             var taken = new List<Vector2>();
-            var mounds = ReefSpots(rng, 9, 0.44f * s, 0.15f * s, taken);
+            // a reef core of a few big clotted mounds grown together, smaller ones round it
+            var mounds = new List<Vector2> { new(Range(rng, -0.03f, 0.03f) * s, Range(rng, -0.03f, 0.03f) * s) };
+            mounds.AddRange(ReefSpots(rng, 3, 0.2f * s, 0.14f * s, new List<Vector2>(mounds)));
+            int core = mounds.Count;
+            mounds.AddRange(ReefSpots(rng, 4, 0.44f * s, 0.16f * s, new List<Vector2>(mounds)));
             var moundR = new List<float>();
-            foreach (var p in mounds) moundR.Add(Range(rng, 0.07f, 0.13f) * s);
-            var H = ReefMatBed(b, rng, s, mounds, moundR, ReefMat, ReefLimeMud);
+            for (int m = 0; m < mounds.Count; m++) moundR.Add((m == 0 ? Range(rng, 0.2f, 0.24f) : m < core ? Range(rng, 0.13f, 0.17f) : Range(rng, 0.07f, 0.1f)) * s);
+            var H = ReefMatBed(b, rng, s, mounds, moundR, ReefPinkMat, ReefSandMat); // a pinkish-cream microbial mat over the sand
             Vector3 On(Vector2 p, float sink = 0.002f) => new(p.x, H(p.x, p.y) - sink * s, p.y);
             for (int m = 0; m < mounds.Count; m++) ReefThrombolite(b, rng, On(mounds[m], 0.01f), moundR[m]);
-            // Cloudina thickets on and round the mounds, a few Namacalathus goblets among them
-            for (int k = 0; k < 340; k++)
+            Vector3 Up(int m, Vector2 p, out float over)
+            {
+                over = Mathf.Max(0f, 1f - (p - mounds[m]).magnitude / moundR[m]);
+                return On(p) + Vector3.up * moundR[m] * 0.47f * Mathf.Sqrt(over);
+            }
+            // Cloudina in tight thickets crowning the mounds (the biggest at the reef's heart, tubes
+            // growing up and out from where they settled, one in another), a few Namacalathus goblets
+            int thickets = 0;
+            for (int m = 0; m < mounds.Count; m++)
+            {
+                int clumps = m == 0 ? 4 : m < core ? 2 : 1;
+                for (int c = 0; c < clumps; c++, thickets++)
+                {
+                    float a0 = Range(rng, 0f, 6.28f), d0 = moundR[m] * (c == 0 ? Range(rng, 0f, 0.25f) : Range(rng, 0.35f, 0.65f));
+                    var centre = mounds[m] + new Vector2(Mathf.Cos(a0), Mathf.Sin(a0)) * d0;
+                    bool hero = m < core && c == 0;
+                    int tubes = hero ? rng.Next(16, 22) : rng.Next(8, 13);
+                    for (int k = 0; k < tubes; k++)
+                    {
+                        float a = Range(rng, 0f, 6.28f), d = Mathf.Sqrt((float)rng.NextDouble()) * (hero ? 0.05f : 0.035f) * s;
+                        var p = centre + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d;
+                        var foot = Up(m, p, out float over);
+                        var outward = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                        var dir = (Vector3.up * Range(rng, 0.8f, 1.3f) + outward * (0.25f + 0.5f * d / (0.05f * s)) + ReefRandomDir(rng) * 0.3f).normalized;
+                        float len = (hero ? Range(rng, 0.08f, 0.14f) : Range(rng, 0.05f, 0.1f)) * s * (1f - 0.4f * d / (0.05f * s));
+                        if (rng.NextDouble() < 0.05) ReefNamacalathus(b, rng, foot, dir, Range(rng, 0.035f, 0.055f) * s, s);
+                        else ReefCloudinaTube(b, rng, foot, dir, len, Range(rng, 0.007f, 0.0095f) * s);
+                    }
+                }
+            }
+            // stragglers on the mat between the mounds, and broken tubes lying on it
+            for (int k = 0; k < 40; k++)
             {
                 int m = rng.Next(mounds.Count);
-                float a = Range(rng, 0f, 6.28f), d = moundR[m] * Mathf.Sqrt(Range(rng, 0f, k % 3 == 0 ? 3.5f : 2.2f)); // some out on the mat between the mounds
+                float a = Range(rng, 0f, 6.28f), d = moundR[m] * Range(rng, 1f, 1.8f);
                 var p = mounds[m] + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d;
-                float over = Mathf.Max(0f, 1f - d / moundR[m]);
-                var foot = On(p) + Vector3.up * moundR[m] * 0.55f * Mathf.Sqrt(over) * 0.85f;
-                var outward = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
-                var dir = (Vector3.up * Range(rng, 0.6f, 1.2f) + outward * (0.3f + over * 0.6f) + ReefRandomDir(rng) * 0.45f).normalized;
-                if (rng.NextDouble() < 0.06) ReefNamacalathus(b, rng, foot, dir, Range(rng, 0.03f, 0.05f) * s, s);
-                else ReefCloudinaTube(b, rng, foot, dir, Range(rng, 0.04f, 0.09f) * s, Range(rng, 0.005f, 0.007f) * s);
+                bool lying = k % 2 == 0;
+                var dir = lying ? new Vector3(Mathf.Cos(a + 1.3f), 0.08f, Mathf.Sin(a + 1.3f)).normalized : (Vector3.up + ReefRandomDir(rng) * 0.5f).normalized;
+                ReefCloudinaTube(b, rng, On(p) + (lying ? Vector3.up * 0.004f * s : Vector3.zero), dir, Range(rng, 0.03f, 0.06f) * s, Range(rng, 0.005f, 0.007f) * s);
             }
         }
 
@@ -1344,7 +1465,7 @@ namespace NaturalHistory.World
             {
                 float clot = 0.12f * ReefStep(0.0f, 0.4f, ReefCellWall(new Vector2(dir.x * 6f + dir.y * 3f, dir.z * 6f - dir.y * 2f), seed));
                 return at + Vector3.Scale(dir * (1f + 0.2f * (ReefNoise(dir * 1.6f + o) - 0.5f) + clot), radii);
-            }, (dir, pos) => ReefMottle(Color.Lerp(ReefClot, ReefMat * 1.1f, ReefStep(0.3f, 0.7f, ReefNoise(dir * 4f - o))), pos * 3f, 0.1f));
+            }, (dir, pos) => ReefMottle(Color.Lerp(ReefClot * 1.3f, ReefMat * 1.3f, ReefStep(0.3f, 0.7f, ReefNoise(dir * 4f - o))) * (0.8f + 0.25f * Mathf.Clamp01(dir.y)), pos * 3f, 0.1f)); // the clots paler on top
         }
 
         // Cloudina: a slightly curved tube of funnels, each set in the flared rim of the one before
@@ -1403,7 +1524,7 @@ namespace NaturalHistory.World
                 float r = Mathf.Sqrt(x * x + z * z) / R;
                 float body = 1f - ReefStep(0.3f, 0.95f, r + 0.3f * (ReefNoise(new Vector3(x, 0f, z) * 2.5f / s + o) - 0.5f) * 2f);
                 float apron = 1f - ReefStep(0.8f, 1.12f, r + 0.3f * (ReefNoise(new Vector3(x, 0f, z) * 3.3f / s - o) - 0.5f) * 2f); // lime mud and debris shed round it
-                return 0.05f * s * body + 0.01f * s * (ReefNoise(new Vector3(x, 0f, z) * 9f / s - o) - 0.5f) * apron + 0.018f * s * apron - 0.016f * s;
+                return 0.1f * s * body + 0.014f * s * (ReefNoise(new Vector3(x, 0f, z) * 9f / s - o) - 0.5f) * apron + 0.018f * s * apron - 0.016f * s;
             }
             Color BedColor(float x, float z, float y)
             {
@@ -1420,26 +1541,47 @@ namespace NaturalHistory.World
             var H = ReefArchaeoBed(b, rng, s);
             Vector3 On(Vector2 p, float sink = 0.003f) => new(p.x, H(p.x, p.y) - sink * s, p.y);
             var taken = new List<Vector2>();
-            var mounds = ReefSpots(rng, 6, 0.36f * s, 0.16f * s, taken);
-            foreach (var p in mounds) ReefThrombolite(b, rng, On(p, 0.01f), Range(rng, 0.1f, 0.16f) * s);
+            var mounds = ReefSpots(rng, 5, 0.34f * s, 0.18f * s, taken);
+            var moundR = new List<float>();
+            foreach (var p in mounds) { moundR.Add(Range(rng, 0.12f, 0.17f) * s); ReefThrombolite(b, rng, On(p, 0.01f), moundR[moundR.Count - 1]); }
+            // a point on the mounds' clotted tops (or the bed between them)
+            Vector3 Up(Vector2 p)
+            {
+                float lift = 0f;
+                for (int m = 0; m < mounds.Count; m++)
+                    lift = Mathf.Max(lift, moundR[m] * 0.47f * Mathf.Sqrt(Mathf.Max(0f, 1f - (p - mounds[m]).magnitude / moundR[m])));
+                return On(p, 0.004f) + Vector3.up * lift;
+            }
             // Epiphyton: dark, bushy calcimicrobes hanging and branching in the framework
-            for (int k = 0; k < 26; k++)
+            for (int k = 0; k < 22; k++)
             {
                 float a = Range(rng, 0f, 6.28f), d = Mathf.Sqrt(Range(rng, 0f, 1f)) * 0.5f * s;
-                var at = On(new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d, 0.002f);
+                var at = Up(new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d);
                 for (int j = rng.Next(3, 5); j > 0; j--)
                     ReefEpiphytonBranch(b, rng, at, (Vector3.up + ReefRandomDir(rng) * 0.7f).normalized, Range(rng, 0.02f, 0.035f) * s, 0.0022f * s, 0);
             }
-            // archaeocyath cups: solitary, leaning, or budded in little clusters
-            foreach (var p in ReefSpots(rng, 70, 0.54f * s, 0.036f * s, new List<Vector2>()))
+            // archaeocyath cups crowded on the mounds, the biggest on their tops, budded in clusters;
+            // fewer and smaller on the mud between
+            for (int k = 0, made = 0; k < 400 && made < 58; k++)
             {
-                var foot = On(p, 0.004f);
-                int buds = rng.NextDouble() < 0.3 ? rng.Next(2, 4) : 1;
-                for (int k = 0; k < buds; k++)
+                Vector2 p; float big;
+                if (rng.NextDouble() < 0.72)
+                {
+                    int m = rng.Next(mounds.Count);
+                    float a = Range(rng, 0f, 6.28f), d = Mathf.Sqrt((float)rng.NextDouble()) * 0.85f;
+                    p = mounds[m] + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d * moundR[m];
+                    big = 1.25f - 0.5f * d;
+                }
+                else { float a = Range(rng, 0f, 6.28f), d = Mathf.Sqrt((float)rng.NextDouble()) * 0.52f * s; p = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * d; big = 0.8f; }
+                if (taken.Exists(q => (q - p).sqrMagnitude < 0.03f * 0.03f * s * s)) continue;
+                taken.Add(p); made++;
+                var foot = Up(p);
+                int buds = rng.NextDouble() < 0.35 ? rng.Next(2, 4) : 1;
+                for (int j = 0; j < buds; j++)
                 {
                     var axis = (Vector3.up + ReefRandomDir(rng) * (buds > 1 ? 0.45f : 0.25f)).normalized;
                     ReefArchaeocyathCup(b, rng, foot + new Vector3(Range(rng, -0.01f, 0.01f), 0f, Range(rng, -0.01f, 0.01f)) * s, axis,
-                                        Range(rng, 0.045f, 0.11f) * s, Range(rng, 0.012f, 0.022f) * s);
+                                        Range(rng, 0.06f, 0.12f) * s * big, Range(rng, 0.016f, 0.026f) * s * big, Color.Lerp(ReefArchaeo, SpongeOchre, Range(rng, 0f, 0.55f)));
                 }
             }
             foreach (var p in ReefSpots(rng, 4, 0.5f * s, 0.06f * s, taken)) ReefRadiocyath(b, rng, On(p, 0.004f), Range(rng, 0.014f, 0.02f) * s);
@@ -1481,7 +1623,7 @@ namespace NaturalHistory.World
             int segs = 16;
             ReefRevolve(b, foot, axis, profile, segs, (i, j) =>
             {
-                if (i >= 7 && i <= 8) return j % 2 == 0 ? c * 1.08f : c * 0.55f; // the septa across the rim
+                if (i >= 7 && i <= 8) return j % 2 == 0 ? c * 0.98f : c * 0.6f; // the septa across the rim
                 if (i >= 9) return c * 0.6f;                                         // inside the cup
                 bool pore = i >= 2 && (i + j) % 2 == 0;
                 return pore ? c * 0.72f : ReefMottle(c, foot + Vector3.one * (i * 0.5f + j * 0.21f), 0.05f);

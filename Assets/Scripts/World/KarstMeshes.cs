@@ -4,8 +4,8 @@ using UnityEngine;
 namespace NaturalHistory.World
 {
     // Karst tiles, in ten forms picked by the country they stand in:
-    //   tower forest (fenglin, Guilin): tall lone towers out of a flat green valley, a river
-    //     winding between them, now and then a natural arch
+    //   tower forest (fenglin, Guilin): tall lone towers out of a flat green valley, pools at their feet,
+    //     now and then a natural arch
     //   peak cluster (fengcong): steep cones rising from one shared forested pedestal, with sinkhole
     //     pools in the hollows between them
     //   stone forest (Shilin, Tsingy): crowds of thin grey blades and pinnacles
@@ -14,25 +14,76 @@ namespace NaturalHistory.World
     //     blue water at its bottom
     //   drowned towers (Ha Long Bay): towers rising sheer out of the sea, undercut at the waterline
     // and, mostly in hill country:
-    //   cave hill: a great cliffed massif with dark cave mouths at its foot, a river coming out of one
+    //   cave hill: a great cliffed range with one dark cave mouth at its foot, a stream coming out of it
     //   pierced hill (Moon Hill, Chuanyan): a thin tower with a window right through it, sometimes
     //     a great natural bridge between two towers
     //   cave doline: a collapse pit with a cave mouth opening at the foot of its wall
     //   great stone forest (Shilin): dense groves of tall fluted blades split by narrow corridors
     //     along the rock's joints, a pool among them
     // Towers are fluted, undercut at the foot and stepped into ledges; their bare rock is streaked
-    // black and ochre where water runs down it, and every ledge and top carries jungle.
+    // black and ochre where water runs down it, and its ledges and top carry the plants of the
+    // tile's climate (SetKarstClimate).
     public static partial class MapFeatureMeshes
     {
         static readonly Color Limestone     = new(0.66f, 0.66f, 0.62f);
         static readonly Color LimestonePale = new(0.80f, 0.79f, 0.74f);
         static readonly Color KarstStain    = new(0.24f, 0.25f, 0.27f);
         static readonly Color KarstOchre    = new(0.72f, 0.55f, 0.38f);
-        static readonly Color[] KarstJungle =
+        // The plants on the rock and the valley floor follow the tile's climate (SetKarstClimate):
+        // jungle where it is warm and wet, sparse olive and tan scrub where it is dry, dark conifers
+        // and bare rock where it is cold
+        static readonly Color[] WetJungle =
         {
             new(0.20f, 0.40f, 0.16f), new(0.26f, 0.46f, 0.18f), new(0.15f, 0.32f, 0.14f), new(0.33f, 0.50f, 0.22f),
         };
-        static readonly Color HillGrass = new(0.46f, 0.58f, 0.26f);
+        static readonly Color[] DryScrub =
+        {
+            new(0.44f, 0.43f, 0.25f), new(0.55f, 0.49f, 0.30f), new(0.36f, 0.37f, 0.22f), new(0.60f, 0.53f, 0.34f),
+        };
+        static readonly Color[] ColdConifer =
+        {
+            new(0.12f, 0.22f, 0.17f), new(0.16f, 0.26f, 0.19f), new(0.10f, 0.18f, 0.15f), new(0.30f, 0.33f, 0.27f),
+        };
+        static readonly Color KarstSnow = new(0.92f, 0.94f, 0.97f);
+        static Color[] KarstJungle = (Color[])WetJungle.Clone(); // this tile's plant colours
+        static Color HillGrass = new(0.46f, 0.58f, 0.26f);
+        static float plantShare = 1f; // 1 lush .. near 0 bare rock
+        static float coldness;         // 0 warm .. 1 cold: conifer shapes
+        static bool snowTops;          // snow on the flat tops and ledges
+        static Color? groundTint;      // the tile's own ground colour, which the floor goes over to at its rim
+
+        // Sets the plants for the tile being built. wet: effective moisture 0..1; cold 0..1; tint:
+        // the tile's own ground colour, which dry and cold plants take some of
+        static void SetKarstClimate(TerrainKind kind, float wet, float cold, Color? tint)
+        {
+            float lush = Mathf.InverseLerp(0.3f, 0.75f, wet);
+            if (kind == TerrainKind.Rainforest) lush = Mathf.Max(lush, 0.9f);
+            if (kind is TerrainKind.Savanna or TerrainKind.Steppe) lush = Mathf.Min(lush, 0.45f);
+            if (kind is TerrainKind.Desert or TerrainKind.Barren) lush = Mathf.Min(lush, 0.12f);
+            if (kind is TerrainKind.Tundra or TerrainKind.IceSheet) cold = Mathf.Max(cold, 0.85f);
+            coldness = Mathf.Clamp01(cold);
+            plantShare = Mathf.Lerp(0.2f, 1f, lush) * (1f - 0.55f * coldness);
+            snowTops = coldness > 0.6f;
+            groundTint = tint;
+            for (int i = 0; i < KarstJungle.Length; i++)
+            {
+                var c = Color.Lerp(WetJungle[i], DryScrub[i], 1f - lush);
+                c = Color.Lerp(c, ColdConifer[i], coldness);
+                if (tint is Color t) c = Color.Lerp(c, t, 0.3f * Mathf.Max(1f - lush, coldness)); // the tile's own ground colour
+                c.a = 1f;
+                KarstJungle[i] = c;
+            }
+            HillGrass = Color.Lerp(Color.Lerp(new Color(0.46f, 0.58f, 0.26f), new Color(0.62f, 0.55f, 0.34f), 1f - lush), new Color(0.45f, 0.48f, 0.4f), coldness);
+            HillGrass.a = 1f;
+        }
+
+        // A tree or shrub, as the climate allows: fewer where it is dry or cold, conifer-narrow where cold
+        static void AddPlant(Builder b, System.Random rng, Vector3 at, float r, float squash, int detail)
+        {
+            if (rng.NextDouble() > plantShare) return;
+            if (coldness > 0.5f) { AddBlob(b, rng, at + Vector3.up * r * 0.6f, r * 0.6f, 2.2f, detail, JungleClump(rng)); return; }
+            AddBlob(b, rng, at, r * Mathf.Lerp(0.7f, 1f, plantShare), squash, detail, JungleClump(rng));
+        }
         static readonly Color HillBrown = new(0.54f, 0.41f, 0.24f);
         static readonly Color CenoteBlue = new(0.16f, 0.60f, 0.66f);
 
@@ -40,9 +91,11 @@ namespace NaturalHistory.World
 
         // atSea: a shallow sea tile (its surface at y = 0, ground the sea floor). moisture 0..1.
         // kind: the tile's ground (hill karst is mostly caves and great stone forests). form: this one, not a random one.
+        // cold 0..1 and wet (effective moisture; NaN: moisture) set the plants (SetKarstClimate); tint: the tile's ground colour.
         public static Mesh CreateKarst(System.Random rng, float size, System.Func<Vector2, float> ground, bool atSea = false, float moisture = 0.7f,
-                                       TerrainKind kind = TerrainKind.Plain, KarstForm? form = null)
+                                       TerrainKind kind = TerrainKind.Plain, KarstForm? form = null, float cold = 0f, float wet = float.NaN, Color? tint = null)
         {
+            SetKarstClimate(kind, float.IsNaN(wet) ? moisture : wet, cold, tint);
             var b = new Builder();
             var f = form ?? (atSea ? KarstForm.Drowned : PickKarstForm(rng, moisture, kind));
             switch (f)
@@ -409,7 +462,7 @@ namespace NaturalHistory.World
                         {
                             float x = Range(rng, -0.9f, 0.9f);
                             var p = Surf(cv.top + (cv.top - cv.bottom) * Range(rng, 0.04f, 0.14f), cv.angle + x * wA) + cv.outward * 0.01f * size;
-                            AddBlob(b, rng, p, (cv.top - cv.bottom) * s.height * Range(rng, 0.08f, 0.13f), 1.4f, 1, Green());
+                            AddPlant(b, rng, p, (cv.top - cv.bottom) * s.height * Range(rng, 0.08f, 0.13f), 1.4f, 1);
                         }
                 }
 
@@ -425,10 +478,14 @@ namespace NaturalHistory.World
                 var nrm = Vector3.Cross(p1 - p0, p3 - p0).normalized;
                 if (Vector3.Dot(nrm, c - inside) < 0f) nrm = -nrm;
                 float t = (ty[k] + ty[k + 1]) * 0.5f;
-                bool top   = !s.sharp && s.jungle > 0f && nrm.y > 0.25f && t > 1f - s.dome * (0.45f + 0.6f * Mathf.PerlinNoise(seed + i * 0.7f, 3.1f)); // a ragged edge to the green cap
-                bool vines = nrm.y > -0.1f && t > 0.15f && Mathf.PerlinNoise(seed * 1.7f + i * 1.9f, t * 5f) > 0.68f;
-                bool green = nrm.y > s.cover || top || (vines && s.cover < 0.8f);
-                var col = green ? Green() : Rock(i, t);
+                // the climate thins the green: a full cap and creepers where it is wet, patches of scrub
+                // where it is dry or cold, snow on the flat tops where it is cold
+                bool top   = !s.sharp && s.jungle > 0f && nrm.y > 0.25f && t > 1f - s.dome * (0.45f + 0.6f * Mathf.PerlinNoise(seed + i * 0.7f, 3.1f)) // a ragged edge to the green cap
+                          && Mathf.PerlinNoise(seed + i * 1.3f, t * 4f) < plantShare + 0.2f;
+                bool vines = nrm.y > -0.1f && t > 0.15f && Mathf.PerlinNoise(seed * 1.7f + i * 1.9f, t * 5f) > 0.68f && plantShare > 0.55f;
+                bool snow  = snowTops && nrm.y > 0.5f && t > 0.4f;
+                bool green = !snow && (nrm.y > Mathf.Lerp(0.97f, s.cover, plantShare) || top || (vines && s.cover < 0.8f));
+                var col = snow ? KarstSnow * Range(rng, 0.96f, 1.02f) : green ? Green() : Rock(i, t);
                 if (!green && s.grooveStain > 0f) // the grooves hold the damp and darken; the ribs stay pale
                 {
                     float am = (i + 0.5f) * Mathf.PI * 2f / S;
@@ -442,25 +499,26 @@ namespace NaturalHistory.World
             }
             // close the top
             var apex = mid[K] + Vector3.up * (s.sharp ? 0.02f : 0.004f) * s.height;
-            var capCol = s.sharp ? Rock(0, 1f) : Green();
+            var capCol = s.sharp || plantShare < 0.35f ? Rock(0, 1f) : Green();
+            if (snowTops && !s.sharp) capCol = KarstSnow;
             for (int i = 0; i < S; i++) b.AddTri(g[K, i], g[K, (i + 1) % S], apex, capCol, mid[K] - Vector3.up * 0.01f * s.height);
 
             // leaf clumps on the shelves and the top
             if (s.jungle <= 0f) return;
             float crown = Mathf.Min(s.radius, 0.1f * size); // on a great massif no bigger than a big tree's, more of them instead
-            int clumps = Mathf.RoundToInt(Mathf.Min(spots.Count, (4 + s.height / size * 22f) * s.jungle * Mathf.Sqrt(s.radius / crown)));
+            int clumps = spots.Count == 0 ? 0 : Mathf.RoundToInt(Mathf.Min(spots.Count, (4 + s.height / size * 22f) * s.jungle * Mathf.Sqrt(s.radius / crown)));
             for (int c = 0; c < clumps; c++)
             {
                 var (p, nr) = spots[rng.Next(spots.Count)];
                 float r = crown * Range(rng, 0.18f, 0.32f);
-                AddBlob(b, rng, p + nr * r * 0.4f, r, 0.75f, 1, Green());
+                AddPlant(b, rng, p + nr * r * 0.4f, r, 0.75f, 1);
             }
             if (!s.sharp) // a few crowns over the rounded top, sitting on it rather than heaped on the tip
                 for (int c = Mathf.RoundToInt(rng.Next(2, 4) * s.radius / crown); c > 0; c--)
                 {
                     int k = K - 1 - rng.Next(0, Mathf.Max(1, K / 5)), i = rng.Next(S);
                     var nr = (g[k, i] - mid[k]).normalized + Vector3.up;
-                    AddBlob(b, rng, g[k, i] + nr.normalized * crown * 0.06f, crown * Range(rng, 0.2f, 0.3f), 0.7f, 1, Green());
+                    AddPlant(b, rng, g[k, i] + nr.normalized * crown * 0.06f, crown * Range(rng, 0.2f, 0.3f), 0.7f, 1);
                 }
         }
 
@@ -553,21 +611,11 @@ namespace NaturalHistory.World
 
         static Color JungleClump(System.Random rng) => Shade(rng, KarstJungle[rng.Next(KarstJungle.Length)], 0.08f);
 
-        static List<Vector2> EdgeToEdge(System.Random rng, float size, int points)
+        // Forest canopy seen from above, its shade drifting smoothly across a surface (not facet by facet)
+        static Color Canopy(Vector3 m, float size)
         {
-            float a = size * 0.8660254f;
-            int eIn = rng.Next(6), eOut = (eIn + 3 + rng.Next(-1, 2) + 6) % 6;
-            Vector2 Edge(int e) { float ang = (60f * e + 30f) * Mathf.Deg2Rad; return new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * a * 1.02f; }
-            var p0 = Edge(eIn); var p1 = Edge(eOut);
-            var side = new Vector2((p1 - p0).y, -(p1 - p0).x).normalized;
-            float wig = Range(rng, 0.1f, 0.18f) * size, phase = Range(rng, 0f, 6f);
-            var line = new List<Vector2>();
-            for (int k = 0; k <= points; k++)
-            {
-                float t = k / (float)points;
-                line.Add(Vector2.Lerp(p0, p1, t) + side * Mathf.Sin(t * Mathf.PI * 2.4f + phase) * wig * Mathf.Sin(t * Mathf.PI));
-            }
-            return line;
+            float k = Mathf.PerlinNoise(m.x / size * 6f + 31f, m.z / size * 6f) * 0.7f + Mathf.PerlinNoise(m.x / size * 19f, m.z / size * 19f + 7f) * 0.3f;
+            return Color.Lerp(KarstJungle[2], KarstJungle[3], k);
         }
 
         static float DistToLine(List<Vector2> line, Vector2 p)
@@ -582,26 +630,27 @@ namespace NaturalHistory.World
             return best;
         }
 
-        // ---- Tower forest: lone towers out of a green valley floor, a river winding through
+        // ---- Tower forest: lone towers out of a green valley floor, pools at their feet
 
         static void AddTowerForest(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
         {
             float a = size * 0.8660254f;
-            var river = EdgeToEdge(rng, size, 28);
+            // no river of its own: landforms only go on tiles without one (HexGrid.PlaceLandforms), and
+            // one drawn here would come from nowhere and go nowhere; pools lie at the towers' feet instead
             var towers = new List<(Vector2 p, float r)>();
             // clumps of towers of mixed heights, each led by one tall one, the smaller ones crowding its
             // foot, sometimes a lone one between; each clump stands on a low wooded mound of its own scree
-            foreach (var c in HexScatter(rng, rng.Next(3, 5), a * 0.62f, 0.26f * size, new List<Vector2>()))
+            foreach (var c in HexScatter(rng, rng.Next(5, 7), a * 0.72f, 0.2f * size, new List<Vector2>()))
             {
-                float tall = size * Range(rng, 0.34f, 0.5f);
-                int want = rng.NextDouble() < 0.3 ? 1 : rng.Next(2, 5), placed = 0;
+                float tall = size * Range(rng, 0.4f, 0.62f);
+                int want = rng.NextDouble() < 0.3 ? 1 : rng.Next(2, 4), placed = 0;
                 float reach = 0f;
                 for (int tries = 0; tries < want * 4 && placed < want; tries++)
                 {
                     float ang = Range(rng, 0f, Mathf.PI * 2f);
                     var p = placed == 0 ? c : c + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * size * Range(rng, 0.07f, 0.15f);
                     float r = size * (placed == 0 ? Range(rng, 0.07f, 0.09f) : Range(rng, 0.045f, 0.075f));
-                    if (!InHex(p, a * 0.84f) || DistToLine(river, p) < r + 0.04f * size) continue;
+                    if (!InHex(p, a * 0.84f)) continue;
                     if (towers.Exists(t => (t.p - p).magnitude < (t.r + r) * 0.8f)) continue;
                     float h = placed == 0 ? tall : tall * Range(rng, 0.35f, 0.8f);
                     towers.Add((p, r));
@@ -612,17 +661,17 @@ namespace NaturalHistory.World
                         radius = r, height = h, taper = Range(rng, 0.6f, 0.8f), dome = Range(rng, 0.3f, 0.5f),
                         notch = Range(rng, 0.06f, 0.16f), ledges = rng.Next(1, 3), lean = Range(rng, 0f, 0.1f),
                         flutes = rng.Next(6, 10), flute = Range(rng, 0.05f, 0.1f), cover = Range(rng, 0.5f, 0.6f),
-                        stretch = Range(rng, 1f, 1.25f),
+                        stretch = Range(rng, 1f, 1.25f), jungle = 0.55f, sides = 16, rings = 14,
                     });
                 }
                 if (placed > 0) // the mound: forest over the scree at the clump's foot, merging into the hill
                     AddMound(b, rng, size, c, reach * 1.45f, size * Range(rng, 0.045f, 0.065f), ground);
-                if (placed > 1 && rng.NextDouble() < 0.35) // a pool at the clump's foot
+                if (rng.NextDouble() < 0.55) // a pool at the clump's foot
                 {
                     float ang = Range(rng, 0f, Mathf.PI * 2f);
                     var q = c + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * (reach * 1.3f + 0.03f * size);
-                    if (InHex(q, a * 0.55f) && DistToLine(river, q) > 0.08f * size)
-                        AddPond(b, rng, new Vector3(q.x, ground(q) + 0.004f * size, q.y), size * Range(rng, 0.03f, 0.045f), Shade(rng, GorgeRiver, 0.05f));
+                    if (InHex(q, a * 0.72f))
+                        AddPond(b, rng, new Vector3(q.x, ground(q) + 0.014f * size, q.y), size * Range(rng, 0.03f, 0.045f), Shade(rng, GorgeRiver, 0.05f));
                 }
             }
             // now and then a natural arch (Moon Hill)
@@ -631,38 +680,20 @@ namespace NaturalHistory.World
                 {
                     float ang = Range(rng, 0f, Mathf.PI), half = size * Range(rng, 0.07f, 0.1f);
                     var d = new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * half;
-                    if (DistToLine(river, p) < half + 0.05f * size) break;
                     Vector3 On(Vector2 q) => new(q.x, ground(q), q.y);
                     AddArch(b, rng, size, On(p - d), On(p + d), size * Range(rng, 0.1f, 0.16f));
                     towers.Add((p, half));
                 }
-            bool Clear(Vector2 q, float pad)
-            {
-                foreach (var (p, r) in towers) if ((q - p).magnitude < r * 1.15f + pad) return false;
-                return DistToLine(river, q) > 0.045f * size + pad;
-            }
-            // the river
-            for (int k = 0; k + 1 < river.Count; k++)
-            {
-                Vector2 q0 = river[k], q1 = river[k + 1];
-                var sd = new Vector2((q1 - q0).y, -(q1 - q0).x).normalized * 0.03f * size;
-                Vector3 V(Vector2 q) => new(q.x, ground(q) + 0.004f * size, q.y);
-                b.AddQuad(V(q0 + sd), V(q1 + sd), V(q1 - sd), V(q0 - sd), Shade(rng, GorgeRiver, 0.04f), V((q0 + q1) * 0.5f) - Vector3.up);
-            }
-            // trees along the banks and round the tower feet
-            for (int i = 0; i < 14; i++)
-            {
-                var q = river[rng.Next(river.Count)] + new Vector2(Range(rng, -1f, 1f), Range(rng, -1f, 1f)).normalized * 0.06f * size;
-                if (!InHex(q, a * 0.9f) || !Clear(q, 0f)) continue;
-                AddBlob(b, rng, new Vector3(q.x, ground(q) + 0.02f * size, q.y), size * Range(rng, 0.018f, 0.03f), 0.85f, 1, JungleClump(rng));
-            }
+            // trees round the tower feet
             foreach (var (p, r) in towers)
                 for (int i = rng.Next(2, 4); i > 0; i--)
                 {
                     float ang = Range(rng, 0f, Mathf.PI * 2f);
                     var q = p + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * r * Range(rng, 1.05f, 1.3f);
-                    AddBlob(b, rng, new Vector3(q.x, ground(q) + 0.012f * size, q.y), size * Range(rng, 0.02f, 0.032f), 0.8f, 1, JungleClump(rng));
+                    AddPlant(b, rng, new Vector3(q.x, ground(q) + 0.012f * size, q.y), size * Range(rng, 0.02f, 0.032f), 0.8f, 1);
                 }
+            // the floor runs on in to the towers' feet (their faces wobble in to ~0.65 r), so no gap shows between
+            AddKarstFloor(b, rng, size, ground, towers.ConvertAll(t => (t.p, t.r * 0.6f)), 0f, 26);
         }
 
         // A low wooded mound of scree round a clump of towers: it follows the ground and swells gently out
@@ -712,7 +743,7 @@ namespace NaturalHistory.World
         static void AddPeakCluster(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
         {
             float a = size * 0.8660254f, seed = Range(rng, 0f, 100f);
-            var peaks = HexScatter(rng, rng.Next(5, 9), a * 0.6f, 0.17f * size, new List<Vector2>());
+            var peaks = HexScatter(rng, rng.Next(7, 11), a * 0.68f, 0.15f * size, new List<Vector2>());
             var radii = peaks.ConvertAll(_ => size * Range(rng, 0.08f, 0.12f));
             var hollows = HexScatter(rng, rng.Next(1, 4), a * 0.5f, 0.1f * size, peaks);
             float Hp = size * Range(rng, 0.05f, 0.08f);
@@ -726,20 +757,23 @@ namespace NaturalHistory.World
                 return Mathf.Max(0f, h) * RimFade(p, size);
             }
             AddHeightField(b, size, 30, Pedestal, ground, (m, h, nrm) =>
-                nrm.y > 0.72f ? JungleClump(rng) : Color.Lerp(Limestone, KarstStain, Mathf.PerlinNoise(m.x * 9f, m.z * 9f) * 0.5f) * Range(rng, 0.95f, 1.05f));
+                nrm.y > 0.72f ? Canopy(m, size) : Color.Lerp(Limestone, KarstStain, Mathf.PerlinNoise(m.x * 9f, m.z * 9f) * 0.5f) * Range(rng, 0.95f, 1.05f));
             for (int i = 0; i < peaks.Count; i++)
             {
                 var p = peaks[i];
                 float foot = FootY(p2 => ground(p2) + Pedestal(p2), p, radii[i] * 0.8f);
                 AddSpire(b, rng, size, p, foot, new Spire
                 {
-                    radius = radii[i], height = size * Range(rng, 0.18f, 0.32f), taper = Range(rng, 0.25f, 0.4f), dome = Range(rng, 0.35f, 0.5f),
+                    radius = radii[i], height = size * Range(rng, 0.26f, 0.42f), taper = Range(rng, 0.25f, 0.4f), dome = Range(rng, 0.35f, 0.5f),
                     notch = 0f, ledges = rng.Next(0, 2), lean = Range(rng, 0f, 0.06f), flutes = rng.Next(4, 7), flute = Range(rng, 0.06f, 0.12f),
-                    cover = Range(rng, 0.42f, 0.52f), jungle = 1.3f,
+                    cover = Range(rng, 0.42f, 0.52f), jungle = 0.8f,
                 });
             }
             foreach (var q in hollows)
-                AddPond(b, rng, new Vector3(q.x, ground(q) + Pedestal(q) + 0.004f * size, q.y), size * Range(rng, 0.035f, 0.055f), Shade(rng, GorgeRiver, 0.05f));
+                AddPond(b, rng, new Vector3(q.x, ground(q) + Pedestal(q) + 0.014f * size, q.y), size * Range(rng, 0.035f, 0.055f), Shade(rng, GorgeRiver, 0.05f));
+            var holes = new List<(Vector2 p, float r)>();
+            for (int i = 0; i < peaks.Count; i++) holes.Add((peaks[i], radii[i] * 0.9f));
+            AddKarstFloor(b, rng, size, ground, holes, 0f, 16);
         }
 
         // ---- Stone forest: crowds of thin grey blades and pinnacles
@@ -747,7 +781,7 @@ namespace NaturalHistory.World
         static void AddStoneForest(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
         {
             float a = size * 0.8660254f;
-            var groves = HexScatter(rng, rng.Next(3, 6), a * 0.55f, 0.22f * size, new List<Vector2>());
+            var groves = HexScatter(rng, rng.Next(5, 8), a * 0.66f, 0.2f * size, new List<Vector2>());
             var taken = new List<Vector2>();
             bool fine = rng.NextDouble() < 0.5; // Tsingy: finer, sharper, denser
             foreach (var g in groves)
@@ -762,7 +796,7 @@ namespace NaturalHistory.World
                     float r = size * Range(rng, 0.016f, 0.032f) * (fine ? 0.8f : 1f);
                     AddSpire(b, rng, size, p, FootY(ground, p, r), new Spire
                     {
-                        radius = r, height = size * Range(rng, 0.07f, 0.2f) * centre, sharp = true, dome = Range(rng, 0.3f, 0.5f),
+                        radius = r, height = size * Range(rng, 0.1f, 0.26f) * centre, sharp = true, dome = Range(rng, 0.3f, 0.5f),
                         taper = Range(rng, 0.45f, 0.7f), notch = Range(rng, 0.05f, 0.15f), ledges = 0, lean = Range(rng, 0f, 0.1f),
                         flutes = rng.Next(3, 6), flute = Range(rng, 0.15f, 0.28f), stretch = Range(rng, 1.2f, 2f),
                         cover = 0.9f, stains = 1.2f, jungle = 0f, rock = fine ? Limestone * 0.9f : LimestonePale * 0.95f,
@@ -770,9 +804,10 @@ namespace NaturalHistory.World
                     });
                 }
             }
-            // shrubs and grass tussocks between
-            foreach (var p in HexScatter(rng, 18, a * 0.85f, 0.04f * size, taken))
-                AddBlob(b, rng, new Vector3(p.x, ground(p) + 0.006f * size, p.y), size * Range(rng, 0.012f, 0.025f), 0.6f, 1, Shade(rng, rng.NextDouble() < 0.5 ? HillGrass : KarstJungle[1], 0.1f));
+            // shrubs and grass tussocks between, on bare pavement
+            foreach (var p in HexScatter(rng, 14, a * 0.85f, 0.04f * size, taken))
+                AddBlob(b, rng, new Vector3(p.x, ground(p) + 0.014f * size, p.y), size * Range(rng, 0.012f, 0.025f), 0.6f, 1, Shade(rng, rng.NextDouble() < 0.5 ? HillGrass : KarstJungle[1], 0.1f));
+            AddKarstFloor(b, rng, size, ground, taken.ConvertAll(t => (t, 0.012f * size)), 0.6f, 16);
         }
 
         // ---- Haystack hills: rounded grassy domes, brown where it is drier
@@ -781,10 +816,10 @@ namespace NaturalHistory.World
         {
             float a = size * 0.8660254f;
             var grass = Color.Lerp(HillBrown, HillGrass, Mathf.InverseLerp(0.4f, 0.75f, moisture));
-            var spots = HexScatter(rng, rng.Next(7, 13), a * 0.74f, 0.15f * size, new List<Vector2>());
+            var spots = HexScatter(rng, rng.Next(11, 17), a * 0.8f, 0.13f * size, new List<Vector2>());
             foreach (var p in spots)
             {
-                float r = size * Range(rng, 0.07f, 0.1f);
+                float r = size * Range(rng, 0.08f, 0.12f);
                 var low = Shade(rng, Color.Lerp(grass, HillGrass * 0.8f, 0.4f), 0.05f);
                 AddDome(b, rng, size, p, FootY(ground, p, r), r, r * Range(rng, 0.9f, 1.3f), low, Shade(rng, grass, 0.05f));
             }
@@ -793,8 +828,9 @@ namespace NaturalHistory.World
             {
                 bool nearHill = spots.Exists(s => (s - p).magnitude < 0.12f * size);
                 if (!nearHill && rng.NextDouble() < 0.5) continue;
-                AddBlob(b, rng, new Vector3(p.x, ground(p) + 0.015f * size, p.y), size * Range(rng, 0.018f, 0.03f), 0.85f, 1, JungleClump(rng));
+                AddPlant(b, rng, new Vector3(p.x, ground(p) + 0.025f * size, p.y), size * Range(rng, 0.018f, 0.03f), 0.85f, 1);
             }
+            AddKarstFloor(b, rng, size, ground, spots.ConvertAll(q => (q, 0.06f * size)), 0.12f, 10);
         }
 
         // ---- Tiankeng / cenote: a forested plateau broken by a great collapse pit. cave: a cave
@@ -825,22 +861,13 @@ namespace NaturalHistory.World
             }
             AddHeightField(b, size, 40, Plateau, ground, (m, h, nrm) =>
             {
-                if (nrm.y > 0.66f) return JungleClump(rng);
-                if (cave) // grey limestone cliffs, shrubs and creepers clinging in streaks down them
-                {
-                    float v = Mathf.PerlinNoise(m.x / size * 9f + seed, m.y / size * 4f);
-                    if (v > 0.7f || nrm.y > 0.86f) return JungleClump(rng) * 0.9f;
-                    var g = Color.Lerp(CliffGrey, LimestonePale, Mathf.PerlinNoise(m.x / size * 20f, m.z / size * 20f + m.y / size * 6f) * 0.35f);
-                    if (v < 0.3f) g = Color.Lerp(g, KarstStain, (0.3f - v) * 1.6f);
-                    return g * (h < H * 0.35f ? 0.75f : 1f) * Range(rng, 0.94f, 1.05f);
-                }
-                var d = new Vector2(m.x, m.z) - pit;
-                float streak = Mathf.PerlinNoise(seed + Mathf.Atan2(d.x, d.y) * 5f, 0.5f);
-                var c = Color.Lerp(Limestone, LimestonePale, Mathf.PerlinNoise(m.x * 12f, m.y * 30f) * 0.6f);
-                if (streak > 0.58f) c = Color.Lerp(c, KarstStain, (streak - 0.58f) * 2.5f);
-                else if (streak < 0.35f) c = Color.Lerp(c, KarstOchre, (0.35f - streak) * 2f);
-                if (h < H * 0.35f) c *= 0.75f; // the shadowed depths
-                return c * Range(rng, 0.95f, 1.05f);
+                if (nrm.y > 0.66f) return Canopy(m, size);
+                // grey limestone cliffs, shrubs and creepers clinging in streaks down them
+                float v = Mathf.PerlinNoise(m.x / size * 9f + seed, m.y / size * 4f);
+                if (v > 0.7f || nrm.y > 0.86f) return Canopy(m, size) * 0.92f;
+                var g = Color.Lerp(CliffGrey, LimestonePale, Mathf.PerlinNoise(m.x / size * 20f, m.z / size * 20f + m.y / size * 6f) * 0.35f);
+                if (v < 0.3f) g = Color.Lerp(g, KarstStain, (0.3f - v) * 1.6f);
+                return g * (h < H * 0.35f ? 0.75f : 1f) * Range(rng, 0.94f, 1.05f); // the shadowed depths darker
             });
             bool cenote = !cave && rng.NextDouble() < 0.5;
             var floor = new Vector3(pit.x, ground(pit), pit.y);
@@ -888,7 +915,7 @@ namespace NaturalHistory.World
                     float an = Range(rng, 0f, Mathf.PI * 2f), d = Mathf.Sqrt((float)rng.NextDouble()) * pr * 0.85f;
                     var q = pit + new Vector2(Mathf.Sin(an), Mathf.Cos(an)) * d;
                     if (DistToLine(line, q) < 0.035f * size || (q - new Vector2(mouth.sill.x, mouth.sill.z)).magnitude < 0.1f * size) continue;
-                    AddBlob(b, rng, new Vector3(q.x, ground(q) + 0.02f * size, q.y), size * Range(rng, 0.02f, 0.032f), 0.85f, 1, JungleClump(rng));
+                    AddPlant(b, rng, new Vector3(q.x, ground(q) + 0.02f * size, q.y), size * Range(rng, 0.02f, 0.032f), 0.85f, 1);
                 }
             }
             else if (cenote)
@@ -901,7 +928,7 @@ namespace NaturalHistory.World
                 {
                     float ang = Range(rng, 0f, Mathf.PI * 2f), d = Mathf.Sqrt((float)rng.NextDouble()) * pr * 0.8f;
                     var q = pit + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * d;
-                    AddBlob(b, rng, new Vector3(q.x, ground(q) + 0.02f * size, q.y), size * Range(rng, 0.02f, 0.035f), 0.85f, 1, JungleClump(rng));
+                    AddPlant(b, rng, new Vector3(q.x, ground(q) + 0.02f * size, q.y), size * Range(rng, 0.02f, 0.035f), 0.85f, 1);
                 }
             // vines hanging over the lip
             for (int i = 0; i < 16; i++)
@@ -909,31 +936,26 @@ namespace NaturalHistory.World
                 float ang = i / 16f * Mathf.PI * 2f + Range(rng, -0.1f, 0.1f);
                 var dir = new Vector2(Mathf.Sin(ang), Mathf.Cos(ang));
                 var q = pit + dir * (Edge(pit + dir * pr) + 0.025f * size);
-                AddBlob(b, rng, new Vector3(q.x, ground(q) + Plateau(q), q.y), size * Range(rng, 0.016f, 0.026f), 0.8f, 1, JungleClump(rng));
+                AddPlant(b, rng, new Vector3(q.x, ground(q) + Plateau(q), q.y), size * Range(rng, 0.016f, 0.026f), 0.8f, 1);
             }
             // a few small towers on the plateau (a crowd of peaks round a cave doline), and forest
             var onTop = new List<Vector2>();
-            foreach (var p in HexScatter(rng, cave ? rng.Next(5, 8) : rng.Next(1, 4), a * 0.66f, (cave ? 0.13f : 0.15f) * size, new List<Vector2> { pit, pit + Vector2.up * pr * 0.7f, pit - Vector2.up * pr * 0.7f }))
+            foreach (var p in HexScatter(rng, rng.Next(5, 8), a * 0.66f, 0.13f * size, new List<Vector2> { pit, pit + Vector2.up * pr * 0.7f, pit - Vector2.up * pr * 0.7f }))
             {
                 if ((p - pit).magnitude < pr + 0.1f * size) continue;
-                if (cave && p.y < pit.y - pr && Mathf.Abs(p.x - pit.x) < pr) continue; // not in front of the pit
+                if (p.y < pit.y - pr && Mathf.Abs(p.x - pit.x) < pr) continue; // not in front of the pit
                 float r = size * Range(rng, 0.05f, 0.075f);
                 onTop.Add(p);
-                AddSpire(b, rng, size, p, FootY(q => ground(q) + Plateau(q), p, r), cave ? new Spire
+                AddSpire(b, rng, size, p, FootY(q => ground(q) + Plateau(q), p, r), new Spire
                 {
                     radius = r * 1.2f, height = size * Range(rng, 0.18f, 0.34f), taper = Range(rng, 0.45f, 0.65f), dome = Range(rng, 0.35f, 0.45f), notch = 0.04f,
                     ledges = rng.Next(0, 2), cover = 0.52f, rock = Color.Lerp(CliffGrey, Limestone, 0.5f), pale = 0.7f, stains = 1.3f, jungle = 0.6f,
-                } : new Spire
-                {
-                    radius = r, height = size * Range(rng, 0.12f, 0.22f), taper = Range(rng, 0.4f, 0.6f), dome = 0.4f, notch = 0.05f,
-                    ledges = rng.Next(0, 2), cover = 0.5f,
                 });
             }
-            if (cave)
-                foreach (var q in HexScatter(rng, 24, a * 0.72f, 0.08f * size, onTop))
+            foreach (var q in HexScatter(rng, 24, a * 0.72f, 0.08f * size, onTop))
                 {
                     if ((q - pit).magnitude < pr + 0.05f * size) continue;
-                    AddBlob(b, rng, new Vector3(q.x, ground(q) + Plateau(q) + 0.015f * size, q.y), size * Range(rng, 0.025f, 0.04f), 0.85f, 1, JungleClump(rng));
+                    AddPlant(b, rng, new Vector3(q.x, ground(q) + Plateau(q) + 0.015f * size, q.y), size * Range(rng, 0.025f, 0.04f), 0.85f, 1);
                 }
         }
 
@@ -954,13 +976,13 @@ namespace NaturalHistory.World
             }
         }
 
-        // A line from `from`, heading `dir`, meandering out past the hex's edge
-        static List<Vector2> RunOut(System.Random rng, float size, Vector2 from, Vector2 dir)
+        // A line from `from`, heading `dir`, meandering until it is `length` long or near the hex's edge
+        static List<Vector2> RunOut(System.Random rng, float size, Vector2 from, Vector2 dir, float length)
         {
             float a = size * 0.8660254f, phase = Range(rng, 0f, 6f), turn = Range(rng, -0.5f, 0.5f);
             var line = new List<Vector2> { from };
             var p = from;
-            for (int k = 1; k < 40 && InHex(p, a * 1.02f); k++)
+            for (int k = 1; k * 0.035f * size <= length && InHex(p, a * 0.62f); k++)
             {
                 float ang = Mathf.Atan2(dir.x, dir.y) + Mathf.Sin(k * 0.55f + phase) * 0.45f + turn * k * 0.03f;
                 p += new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * 0.035f * size;
@@ -983,9 +1005,11 @@ namespace NaturalHistory.World
         {
             const int n = 26;
             float a = size * 0.8660254f, seed = Range(rng, 0f, 100f);
+            pavement = Mathf.Lerp(Mathf.Min(1f, pavement + 0.45f), pavement, plantShare); // dry or cold: more bare rock
+            float paved = Mathf.Clamp01(pavement / 0.1f); // none at all where the country is green (the tower forest and the peak cluster)
             float Noise(Vector2 p, float f, float o) => Mathf.PerlinNoise(seed + o + p.x / size * f, seed - o + p.y / size * f);
             // 0..1: how bare the rock is here (soft-edged patches), and how deep a hollow
-            float Bare(Vector2 p) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.62f - pavement * 0.3f, 0.72f - pavement * 0.3f, Noise(p, 4.5f, 0f) + 0.18f * (Noise(p, 13f, 7f) - 0.5f)));
+            float Bare(Vector2 p) => paved * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.7f - pavement * 0.3f, 0.8f - pavement * 0.3f, Noise(p, 4.5f, 0f) + 0.18f * (Noise(p, 13f, 7f) - 0.5f)));
             float Grike(Vector2 p) => Mathf.Clamp01(1f - Mathf.Abs(Noise(p, 11f, 31f) - 0.5f) / 0.035f) * Mathf.Clamp01(1f - Mathf.Abs(Noise(p, 3f, 53f) - 0.5f) / 0.25f);
             float Hole(Vector2 p)
             {
@@ -993,7 +1017,10 @@ namespace NaturalHistory.World
                 foreach (var (hp, hr) in holes) m = Mathf.Min(m, Mathf.InverseLerp(hr, hr + 0.015f * size, (hp - p).magnitude));
                 return m;
             }
-            float Height(Vector2 p, float bare) => (0.006f * size + 0.006f * size * bare) * RimFade(p, size) * Hole(p) - 0.004f * size * Grike(p) * bare;
+            // toward the rim and in the holes it dips just under the ground, so its edge there is the
+            // smooth line where it meets the tile rather than a row of cells
+            float Height(Vector2 p, float bare) => Mathf.Lerp(-0.005f * size, 0.006f * size + 0.006f * size * bare - 0.004f * size * Grike(p) * bare,
+                                                              Mathf.Clamp01(RimFade(p, size) * 1.6f - 0.3f) * Hole(p));
             var e1 = new Vector2(0f, 1f) * size * 0.985f / n;
             var e2 = new Vector2(0.8660254f, 0.5f) * size * 0.985f / n;
             int span = 2 * n + 1;
@@ -1011,10 +1038,11 @@ namespace NaturalHistory.World
                 // forest floor and moss, brown soil in the hollows, grey pavement, darker grikes
                 var green = Color.Lerp(KarstJungle[2], KarstJungle[3], Noise(p, 9f, 3f));
                 var soil = Color.Lerp(KarstSoil, KarstJungle[2], 0.35f);
-                var rock = Color.Lerp(Color.Lerp(CliffGrey, LimestonePale, 0.25f + 0.35f * Noise(p, 16f, 11f)), KarstOchre, 0.08f);
+                var rock = Color.Lerp(Color.Lerp(CliffGrey * 0.92f, LimestonePale, 0.05f + 0.25f * Noise(p, 16f, 11f)), KarstOchre, 0.08f);
                 var c = Color.Lerp(green, soil, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.42f, 0.28f, hollow)) * 0.8f);
-                c = Color.Lerp(c, rock, bare);
+                c = Color.Lerp(c, snowTops ? Color.Lerp(rock, KarstSnow, 0.6f) : rock, bare);
                 c = Color.Lerp(c, KarstStain * 0.9f, grike * 0.7f);
+                if (groundTint is Color t) c = Color.Lerp(c, t, 1f - RimFade(p, size)); // into the tile's own ground at the rim, no seam of colour
                 c.a = 1f;
                 col[i + n, j + n] = c;
             }
@@ -1029,10 +1057,10 @@ namespace NaturalHistory.World
             for (int i = -n; i <= n; i++)
             for (int j = -n; j <= n; j++)
                 if (In(i, j)) idx[i + n, j + n] = b.AddVertex(pos[i + n, j + n], Normal(i, j), col[i + n, j + n]);
-            float flat = 0.004f * size;
+            float under = -0.004f * size;
             void Tri(int ai, int aj, int bi, int bj, int ci, int cj)
             {
-                if (hgt[ai + n, aj + n] < flat && hgt[bi + n, bj + n] < flat && hgt[ci + n, cj + n] < flat) return; // the tile's own ground shows
+                if (hgt[ai + n, aj + n] < under && hgt[bi + n, bj + n] < under && hgt[ci + n, cj + n] < under) return; // under the tile's own ground
                 var m = (pos[ai + n, aj + n] + pos[bi + n, bj + n] + pos[ci + n, cj + n]) / 3f;
                 b.AddSharedTri(idx[ai + n, aj + n], idx[bi + n, bj + n], idx[ci + n, cj + n], m - Vector3.up);
             }
@@ -1048,13 +1076,14 @@ namespace NaturalHistory.World
                 if (Hole(q) < 1f || holes.Exists(t => (t.p - q).magnitude < t.r + 0.035f * size)) continue;
                 float bare = Bare(q), y = ground(q) + Height(q, bare);
                 if (bare > 0.6f) AddBlob(b, rng, new Vector3(q.x, y, q.y), size * Range(rng, 0.012f, 0.024f), 0.7f, 0, Shade(rng, Color.Lerp(CliffGrey, LimestonePale, 0.3f), 0.06f), true);
-                else AddBlob(b, rng, new Vector3(q.x, y + 0.016f * size, q.y), size * Range(rng, 0.024f, 0.038f), 0.85f, 1, JungleClump(rng));
+                else AddPlant(b, rng, new Vector3(q.x, y + 0.016f * size, q.y), size * Range(rng, 0.024f, 0.038f), 0.85f, 1);
             }
         }
 
         // ---- Cave hill: a long cliffed range of two or three massifs grown together across the back
-        //      of the tile, peaks on its top, a great cave mouth at the foot of its middle with a lit
-        //      pool and a river coming out, smaller caves along the cliff; towers round about
+        //      of the tile, peaks on its top, one great cave mouth at the foot of its middle with a lit
+        //      pool in it and a stream running out to a pool on the valley floor; towers round about.
+        //      (The caves themselves are in the layer below: HexGrid.Under puts one under every karst tile.)
 
         static void AddCaveHill(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
         {
@@ -1072,8 +1101,6 @@ namespace NaturalHistory.World
             great.bottom = Floor(at, r, foot, h);
             great.top = great.bottom + size * Range(rng, 0.27f, 0.32f) / h;
             var caves = new List<Cave> { great };
-            float hb = Range(rng, 0.5f, 0.62f), side = rng.NextDouble() < 0.5 ? 1f : -1f;
-            caves.Add(new Cave { angle = front + side * Range(rng, 0.6f, 0.8f), halfWidth = size * Range(rng, 0.04f, 0.055f), bottom = hb, top = hb + size * Range(rng, 0.07f, 0.09f) / h, depth = 0.5f });
             AddSpire(b, rng, size, at, foot, new Spire
             {
                 radius = r, height = h, taper = Range(rng, 0.72f, 0.8f), dome = Range(rng, 0.07f, 0.11f),
@@ -1083,24 +1110,17 @@ namespace NaturalHistory.World
             });
             var taken = new List<Vector2> { at };
             var massifs = new List<(Vector2 p, float r)> { (at, r * stretch) };
-            // the flanking massifs, set back a little, each with a smaller cave at its foot now and then
+            // the flanking massifs, set back a little
             foreach (float sgn in new[] { -1f, 1f })
             {
                 if (sgn > 0f && rng.NextDouble() < 0.3) continue;
                 var p = at + across * sgn * size * Range(rng, 0.32f, 0.38f) + Vector2.up * size * Range(rng, 0.03f, 0.08f);
                 float fr = size * Range(rng, 0.16f, 0.2f), fh = size * Range(rng, 0.45f, 0.6f), ff = FootY(ground, p, fr * 1.2f);
-                List<Cave> fc = null;
-                if (rng.NextDouble() < 0.6)
-                {
-                    var c = new Cave { angle = front + Range(rng, -0.3f, 0.3f), halfWidth = size * Range(rng, 0.05f, 0.07f), depth = 0.7f };
-                    c.bottom = Floor(p, fr, ff, fh); c.top = c.bottom + size * Range(rng, 0.1f, 0.14f) / fh;
-                    fc = new List<Cave> { c };
-                }
                 AddSpire(b, rng, size, p, ff, new Spire
                 {
                     radius = fr, height = fh, taper = Range(rng, 0.65f, 0.8f), dome = Range(rng, 0.12f, 0.25f), notch = 0.05f,
                     ledges = rng.Next(1, 3), lean = Range(rng, 0f, 0.03f), flutes = rng.Next(11, 15), flute = 0.06f, stretch = Range(rng, 1.1f, 1.3f),
-                    cover = 0.58f, stains = 1.5f, rock = CliffGrey, pale = 0.55f, sides = 26, rings = 15, jungle = 0.55f, caves = fc,
+                    cover = 0.58f, stains = 1.5f, rock = CliffGrey, pale = 0.55f, sides = 26, rings = 15, jungle = 0.55f,
                 });
                 taken.Add(p); massifs.Add((p, fr * 1.2f));
             }
@@ -1115,13 +1135,16 @@ namespace NaturalHistory.World
                     rock = CliffGrey, pale = 0.5f, jungle = 1f,
                 });
             }
-            // the great mouth: a lit pool in its throat and a river running out across the valley
+            // the great mouth: a lit pool in its throat and a stream running out to a pool on the valley floor
             var sill = new Vector2(great.sill.x, great.sill.z);
             var outward = new Vector2(great.outward.x, great.outward.z);
             var pool = sill + outward * 0.05f * size;
             AddPond(b, rng, new Vector3(pool.x, Mathf.Max(ground(pool) + 0.012f * size, great.sill.y + 0.003f * size), pool.y), size * Range(rng, 0.06f, 0.075f), Shade(rng, Color.Lerp(CenoteBlue, GorgeRiver, 0.3f), 0.04f));
-            var river = RunOut(rng, size, pool, outward);
-            AddStream(b, rng, size, river, 0.032f * size, q => Mathf.Max(ground(q), great.sill.y - 0.004f * size) + 0.012f * size);
+            var river = RunOut(rng, size, pool, outward, size * Range(rng, 0.22f, 0.34f));
+            AddStream(b, rng, size, river, 0.028f * size, q => Mathf.Max(ground(q), great.sill.y - 0.004f * size) + 0.012f * size);
+            var end = river[river.Count - 1];
+            AddPond(b, rng, new Vector3(end.x, ground(end) + 0.014f * size, end.y), size * Range(rng, 0.05f, 0.07f), Shade(rng, GorgeRiver, 0.05f));
+            taken.Add(end);
             taken.AddRange(river); taken.Add(pool);
             for (int i = rng.Next(5, 9); i > 0; i--) // blocks fallen from the lintel
             {
@@ -1151,6 +1174,7 @@ namespace NaturalHistory.World
             holes.Add((sill, great.halfWidth * 1.1f));
             holes.Add((pool, 0.08f * size));
             foreach (var q in river) holes.Add((q, 0.04f * size));
+            holes.Add((end, 0.075f * size));
             foreach (var t in taken) holes.Add((t, 0.03f * size));
             AddKarstFloor(b, rng, size, ground, holes);
         }
@@ -1218,7 +1242,7 @@ namespace NaturalHistory.World
                     rock = Color.Lerp(CliffGrey, Limestone, 0.5f), stains = 1.3f, pale = 0.7f, jungle = 0.6f,
                 });
             }
-            AddKarstFloor(b, rng, size, ground, towers.ConvertAll(t => (t.p, t.r * 0.9f)));
+            AddKarstFloor(b, rng, size, ground, towers.ConvertAll(t => (t.p, t.r * 0.6f))); // in to the feet, as AddTowerForest
         }
 
         // ---- Great stone forest (Shilin): ragged groves of tall limestone pillars over the whole
@@ -1365,12 +1389,12 @@ namespace NaturalHistory.World
         static void AddDrownedTowers(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
         {
             float a = size * 0.8660254f;
-            var spots = HexScatter(rng, rng.Next(8, 14), a * 0.8f, 0.13f * size, new List<Vector2>());
+            var spots = HexScatter(rng, rng.Next(11, 16), a * 0.84f, 0.12f * size, new List<Vector2>());
             foreach (var p in spots)
             {
-                float r = size * Range(rng, 0.04f, 0.1f);
+                float r = size * Range(rng, 0.045f, 0.1f);
                 float foot = FootY(ground, p, r);
-                float above = size * Range(rng, 0.12f, 0.36f) * Mathf.Lerp(0.6f, 1.1f, r / (0.1f * size));
+                float above = size * Range(rng, 0.16f, 0.46f) * Mathf.Lerp(0.6f, 1.1f, r / (0.1f * size));
                 float hgt = above - foot;
                 if (rng.NextDouble() < 0.2) // a low wooded islet
                 {
