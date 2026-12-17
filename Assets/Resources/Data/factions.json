@@ -251,7 +251,7 @@
         {
           "id": "serengeti",
           "name": "Serengeti",
-          "description": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
+          "description": "Your animals don't go hungry if food is on a tile they can see within 2 tiles, rather than the usual 1.",
           "early": true
         },
         {

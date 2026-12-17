@@ -38821,8 +38821,8 @@
    "v": "당신의 {0}이(가) 칸을 차지했지만 {1}종을 넘게 보유할 수 없다: 그곳의 {2}은(는) 흩어졌다"
   },
   {
-   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
-   "v": "내 동물은 2칸 이내에 먹이가 보이기만 하면 굶지 않는다(자기 칸이나 옆 칸에 없어도 된다)."
+   "k": "Your animals don't go hungry if food is on a tile they can see within 2 tiles, rather than the usual 1.",
+   "v": "2칸 이내의 보이는 칸에 먹이가 있으면 내 동물은 굶지 않는다(보통은 1칸)."
   },
   {
    "k": "Each new period lets you hold one more species at once (up to +12).",

@@ -38785,8 +38785,8 @@
    "v": "Grande Coupure"
   },
   {
-   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
-   "v": "Tes animaux ne souffrent pas de la faim tant qu'ils voient de la nourriture à 2 cases ou moins (pas seulement sur leur case ou à côté)."
+   "k": "Your animals don't go hungry if food is on a tile they can see within 2 tiles, rather than the usual 1.",
+   "v": "Tes animaux ne souffrent pas de la faim s'il y a de la nourriture sur une case visible à 2 cases ou moins, au lieu d'une seule d'habitude."
   },
   {
    "k": "Each new period lets you hold one more species at once (up to +12).",

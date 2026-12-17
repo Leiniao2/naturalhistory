@@ -38001,8 +38001,8 @@
    "v": "Grande Coupure"
   },
   {
-   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
-   "v": "Deine Tiere hungern nicht, solange sie Nahrung im Umkreis von 2 Feldern sehen (nicht nur auf oder neben ihrem eigenen Feld)."
+   "k": "Your animals don't go hungry if food is on a tile they can see within 2 tiles, rather than the usual 1.",
+   "v": "Deine Tiere hungern nicht, wenn auf einem sichtbaren Feld im Umkreis von 2 Feldern Nahrung liegt, statt wie üblich 1."
   },
   {
    "k": "Each new period lets you hold one more species at once (up to +12).",

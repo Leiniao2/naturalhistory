@@ -40569,8 +40569,8 @@
    "v": "あなたの{0}がマスを奪ったが、保有できるのは{1}種まで：そこにいた{2}は散り散りになった"
   },
   {
-   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
-   "v": "自分の動物は、2 マス以内に食べ物が見えていれば飢えない（自分のマスや隣のマスに限らない）。"
+   "k": "Your animals don't go hungry if food is on a tile they can see within 2 tiles, rather than the usual 1.",
+   "v": "2 マス以内の見えているマスに食べ物があれば、自分の動物は飢えない（通常は 1 マス）。"
   },
   {
    "k": "Each new period lets you hold one more species at once (up to +12).",

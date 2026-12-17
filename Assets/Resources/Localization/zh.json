@@ -42569,8 +42569,8 @@
    "v": "我们自己的物种，约30万年前起源于非洲，后来遍布每一块大陆。现代人身材高而轻盈，颅骨高而圆，面部小而扁平，并有下巴。他们制作越来越精细的工具，在洞穴中作画，进行远距离交换，还会向彼此讲述时空上遥远的事物。语言和文化让一代人学到的东西传给下一代，短短几万年间，他们就改变了地球的面貌。"
   },
   {
-   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
-   "v": "你的动物只要能看到 2 格内有食物就不会挨饿（不必在自己所在格或相邻格上）。"
+   "k": "Your animals don't go hungry if food is on a tile they can see within 2 tiles, rather than the usual 1.",
+   "v": "只要 2 格内可见的地块上有食物，你的动物就不会挨饿（通常是 1 格）。"
   },
   {
    "k": "Each new period lets you hold one more species at once (up to +12).",

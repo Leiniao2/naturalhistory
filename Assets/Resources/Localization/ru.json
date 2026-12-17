@@ -39513,8 +39513,8 @@
    "v": "Ваш {0} занял клетку, но у вас не может быть больше {1} видов: {2} там разбежались"
   },
   {
-   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
-   "v": "Ваши животные не голодают, пока видят пищу в пределах 2 клеток (а не только на своей или соседней клетке)."
+   "k": "Your animals don't go hungry if food is on a tile they can see within 2 tiles, rather than the usual 1.",
+   "v": "Ваши животные не голодают, если пища есть на видимой клетке в пределах 2 клеток, а не 1, как обычно."
   },
   {
    "k": "Each new period lets you hold one more species at once (up to +12).",

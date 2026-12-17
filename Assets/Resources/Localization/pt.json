@@ -38341,8 +38341,8 @@
    "v": "Grande Coupure"
   },
   {
-   "k": "Your animals don't go hungry while they can see food within 2 tiles (not only on or next to their own tile).",
-   "v": "Os teus animais não passam fome enquanto virem comida a 2 casas ou menos (não só na própria casa ou ao lado)."
+   "k": "Your animals don't go hungry if food is on a tile they can see within 2 tiles, rather than the usual 1.",
+   "v": "Os teus animais não passam fome se houver comida numa casa visível a 2 casas ou menos, em vez da habitual 1."
   },
   {
    "k": "Each new period lets you hold one more species at once (up to +12).",
