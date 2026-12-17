@@ -59,3 +59,15 @@
 ## 11. Data problems
 - None found: sizeCm 300, Neogene, Swim, description (3 m, spindle body, paddle flippers, fluke, down-turned snout,
   small tusks) all consistent.
+
+## Face (2026-12-14 face rework)
+- Face photos (dugong, closest living look-alike; two independent iNaturalist observers): front head-on grazing
+  (obs. photo 118403xxx series, "d19": muzzle ~0.55-0.6 of head width, nostrils on top of the muzzle, eyes small at
+  the head edges) and side profile (iNat obs 106760298: deep blunt muzzle, horseshoe upper-lip pad bulging below,
+  chin tucked behind, eye ~1/3 head length back at mid-height); front-below view iNat obs 59671110 (two-lobed lip pad).
+- Old head: a narrow (half-width 0.074 vs body 0.244) hose-like muzzle with a deep throat gap and a chin lump, box
+  front with nostrils low, bead eyes. Face score front 1 / side 0.
+- New head: muzzle half-width 0.095 (0.39 of body width), deeper (ht/hb 0.085/0.094 at q -0.93), shorter, steeper
+  bend (Q_HEAD -0.71 -> -0.78, 78 -> 84 deg), two-lobed upper-lip pad + tucked chin filling the throat, mouth slit,
+  nostrils moved up the muzzle, eyes moved forward (q -0.80) and sunk in sockets under a brow fold. Face 2/2.
+  LOD0 14198 -> 14398 tris.

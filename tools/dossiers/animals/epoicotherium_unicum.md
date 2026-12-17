@@ -20,6 +20,7 @@
   hind limbs, short tail (Rose & Emry 1983, J. Morphol. 175:33; Wikipedia Epoicotheriidae).
 - Model r2: compact egg-shaped trunk (length 0.72 -> 0.58), back continuous from snout to
   rump, 3 large claws per forefoot, tiny eyes, no ears, tail 0.12.
+- Face landmarks (golden moles Chrysochloridae as the living face analogue; palaeanodont skull): leathery shovel nose pad with forward nostrils, eyes tiny and hidden in fur, mouth small and under the snout, no external ears.
 
 ## 6. Surface
 - Fur (inferred). Normal map only.
@@ -46,3 +47,4 @@
 - 2026-12-13: removed squared hump (flat-capped neck tube r 0.15 -> 0.11, forelimb shoulder
   masses fore_r 0.07 -> 0.052) and covered the trunk with one smooth egg; shorter trunk,
   shorter tail. Tris 9544 -> 9544.
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): tiny set-in eyes instead of beads, nose pad with carved forward nostrils (face_res 1). Face 1 -> 2. Tris 9.5k -> 10.8k.

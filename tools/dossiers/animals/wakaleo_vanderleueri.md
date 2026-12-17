@@ -56,3 +56,9 @@
 - None clear-cut. Description "short, powerful head" is relative (Wakaleo's skull is longer and narrower than Thylacoleo's but still short-faced) - left. "Probably climbed well" is debated for this later species; left.
 
 - User decision (2026-12-13): "probably climbed well" vs a more ground-dwelling later Wakaleo (Warburton & Yates 2021) is disputed; text kept as is.
+
+## Face (face rework 2026-12-14)
+- References: Schouten's W. oldfieldi head (side; Wikimedia Commons), Thylacoleo carnifex skulls (side; Commons), common brushtail possum (Trichosurus vulpecula) front and side faces (iNaturalist taxon photos) as the closest living face type. No restoration of a Wakaleo face from the front found; front inferred from the possum and the broad thylacoleonid zygomatic arches.
+- Landmarks: straight, fairly deep muzzle (longer than Thylacoleo's) ending in a broad, blunt, bulbous nose with a dark pinkish-grey leather and lateral comma nostrils; moderately large, forward-lateral amber eyes (~0.12 of head length) sunk under a low brow with a dark lid rim; very wide zygomatic arches behind the eyes; long low lip pads giving a mouth line that rises toward the gape; deep lower jaw; rounded, cupped ears set on the back corners of the crown, leaning out and back, dark backs, paler pinkish insides.
+- Facial pattern (after Schouten): dark band from the nose through the eye toward the ear, pale lips, cheeks below the eye and chin.
+- Old model faults fixed: mouse-like disc ears on top of the crown, bead eyes, a ball nose, hamster-like cheek/whisker-pad lumps.

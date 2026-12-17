@@ -21,6 +21,7 @@
   hind limbs well developed (otter-like paddling).
 - Head long, rostrum deflected downward (sirenian), nostrils retracted; held low on a short neck.
 - Tail long, tapering, without a fluke (tail not well known).
+- Face landmarks (Pezosiren mount and skull; manatee / dugong as the living face analogue): downturned rostrum, small nostrils high at the front of the snout, fleshy bristly upper-lip pad (oral disc), tiny deep-set eyes, no external ears.
 
 ## 6. Surface
 - Thick, sparsely bristled skin (inferred from sirenians; normal map).
@@ -51,3 +52,6 @@
 - r0: narrow tube body (w/L 0.22), stick legs, stubby cone tail.
 - Final: broad barrel (width 0.29 + barrel fill), columnar legs (nh_pal_pillar) with belly
   clearance 0.31, longer down-turned head, long tapering lowered tail with a filled root.
+
+## Model log
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): tiny set eyes with lids, nostrils high on the snout front, fleshy lip-pad lobes, short pale bristles (nh_face_post), lip line. Face 1 -> 2. Tris 14.3k -> 16.4k.

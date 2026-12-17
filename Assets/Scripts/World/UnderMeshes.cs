@@ -277,7 +277,7 @@ namespace NaturalHistory.World
         const float FungusScale = 2f;
         // Bacterial life: mats, stromatolites, calcimicrobes
         static bool Microbial(PlantDefinition p) => p.form is "Mat" or "Stromatolite" or "Thrombolite"
-            || p.group is "Cyanobacteria" or "Cyanobacterium" or "Calcimicrobe" or "Sulphur bacteria";
+            || p.group is "Cyanobacteria" or "Cyanobacterium" or "Calcimicrobe" or "Sulphur bacteria" or "Microbial mat" or "Microbialite";
 
         static bool Fungal(string form) => form is "Mushroom" or "Toadstool" or "GlowCap" or "Inkcap" or "Funnel" or "Bracket"
             or "Puffball" or "Earthstar" or "Lattice" or "CoralFungus" or "Cup" or "Morel" or "Mycelium" or "SlimeMold"
@@ -569,7 +569,7 @@ namespace NaturalHistory.World
                             Bead(b, at + Random3(rng).normalized * 0.26f * r, Vector3.one * 0.08f * r, color * 1.05f, Random3(rng));
                     }
             }
-            else if (plant.group is "Calcimicrobe" or "Cyanobacteria")
+            else if (plant.group is "Calcimicrobe" or "Cyanobacteria" or "Cyanobacterium")
                 for (int i = rng.Next(2, 4); i > 0; i--) // tiny bushes of calcified threads
                     AddWeed(b, rng, root + Jitter(rng, 1.1f * r), 1.6f * r, Color.Lerp(color, Lime, 0.4f), Bushy);
         }

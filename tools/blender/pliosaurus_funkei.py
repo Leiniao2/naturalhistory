@@ -55,10 +55,14 @@ def make():
                 disp=cc.scales_disp(0.0012, 45.0), voxel=0.011, max_tris=13000)
     # big hydrofoil flippers broadest a third of the way out; P. funkei has unusually long
     # forelimbs (up to ~3 m in a ~10 m animal, Knutsen et al. 2012), longer than the hind pair
-    s.limbs = [mr.flipper([(0.17, -0.36, -0.06), (0.38, -0.31, -0.10), (0.59, -0.21, -0.12), (0.74, -0.12, -0.12)],
-                          [0.08, 0.10, 0.062, 0.012], flat=0.2),
-               mr.flipper([(0.17, 0.22, -0.05), (0.37, 0.28, -0.09), (0.56, 0.38, -0.11), (0.68, 0.45, -0.11)],
-                          [0.08, 0.10, 0.065, 0.012], flat=0.2)]
+    # swept back ~40 deg and tapering over the outer half to a rounded point (hydrofoil),
+    # not a parallel-sided paddle
+    s.limbs = [mr.flipper([(0.17, -0.36, -0.06), (0.35, -0.28, -0.10), (0.51, -0.17, -0.12), (0.63, -0.06, -0.12),
+                           (0.70, 0.02, -0.12)],
+                          [0.08, 0.10, 0.078, 0.042, 0.010], flat=0.2),
+               mr.flipper([(0.17, 0.22, -0.05), (0.34, 0.29, -0.09), (0.48, 0.39, -0.11), (0.58, 0.48, -0.11),
+                           (0.63, 0.55, -0.11)],
+                          [0.08, 0.095, 0.074, 0.038, 0.010], flat=0.2)]
 
     def crisp(mb, s):
         up = [(sx * (0.095 - 0.06 * k / 9), -0.70 - 0.038 * k, -0.035) for k in range(10) for sx in (1, -1)]

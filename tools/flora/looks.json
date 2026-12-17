@@ -280,8 +280,8 @@
   "why": "Tall stout hollow stems with large umbels"
  },
  "angulocellularia": {
-  "tall": 1.05,
-  "wide": 0.9,
+  "tall": 1.01,
+  "wide": 0.93,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -328,8 +328,8 @@
   "why": "Branched thicket-forming dasyclad, spreading"
  },
  "aphralysia": {
-  "tall": 0.7,
-  "wide": 1.1,
+  "tall": 1.01,
+  "wide": 1.04,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -408,8 +408,8 @@
   "why": "Low undulating leafy crusts and blades"
  },
  "archaeolithoporella": {
-  "tall": 0.75,
-  "wide": 1.3,
+  "tall": 1.01,
+  "wide": 1.05,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -536,8 +536,8 @@
   "why": "Tiny fronds in flat floating mats"
  },
  "bacinella": {
-  "tall": 1.0,
-  "wide": 1.25,
+  "tall": 1.01,
+  "wide": 1.09,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -704,8 +704,8 @@
   "why": "Trunks; tall slender, smooth paler bark"
  },
  "botomaella": {
-  "tall": 0.85,
-  "wide": 0.9,
+  "tall": 1.01,
+  "wide": 0.94,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -984,8 +984,8 @@
   "why": "Low pinnate fronds rising from creeping stolons"
  },
  "cayeuxia": {
-  "tall": 1.1,
-  "wide": 1.15,
+  "tall": 1.01,
+  "wide": 0.92,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -1207,7 +1207,7 @@
   "basis": "known",
   "why": "Woody climber with grey-brown ribbed stems, moderate drape"
  },
- "clypeina": {
+ "aloisalthella_sulcata": {
   "tall": 0.9,
   "wide": 1.2,
   "pose": "",
@@ -1464,12 +1464,12 @@
   "why": "Tiny charcoalified fragments; small thallus inferred"
  },
  "cycadeoidea": {
-  "tall": 0.75,
-  "wide": 1.3,
+  "tall": 1.0,
+  "wide": 1.0,
   "pose": "",
   "accent": "",
   "basis": "known",
-  "why": "Squat barrel trunk, leaves in a low spreading crown"
+  "why": "Squat barrel trunk, leaves in a low spreading crown (proportions drawn by its own shape, AddCycadeoidea)"
  },
  "cycas": {
   "tall": 1.0,
@@ -1976,8 +1976,8 @@
   "why": "Cylindrical dasyclad sleeve; inferred from plate fragments, living dasyclads"
  },
  "epiphyton": {
-  "tall": 1.15,
-  "wide": 0.95,
+  "tall": 1.01,
+  "wide": 0.90,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -2216,8 +2216,8 @@
   "why": "Kidney-shaped lacquered cap raised on lateral stalk"
  },
  "garwoodia": {
-  "tall": 0.85,
-  "wide": 1.0,
+  "tall": 1.01,
+  "wide": 0.99,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -2488,8 +2488,8 @@
   "why": "Root-clinging woody ivy, brownish stems, dense evergreen cover"
  },
  "hedstroemia": {
-  "tall": 0.9,
-  "wide": 1.2,
+  "tall": 1.01,
+  "wide": 0.98,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -2736,8 +2736,8 @@
   "why": "Erect tuft of stiff quill leaves"
  },
  "issinella": {
-  "tall": 1.1,
-  "wide": 0.85,
+  "tall": 1.01,
+  "wide": 1.03,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -2839,7 +2839,7 @@
   "basis": "known",
   "why": "Erect scapes from broad grassy leaf clump"
  },
- "kobresia_myosuroides": {
+ "carex_myosuroides": {
   "tall": 0.75,
   "wide": 0.85,
   "pose": "",
@@ -3104,8 +3104,8 @@
   "why": "very tall straight trunk, narrow crown"
  },
  "lithocodium": {
-  "tall": 0.9,
-  "wide": 1.3,
+  "tall": 1.01,
+  "wide": 1.08,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -3344,8 +3344,8 @@
   "why": "Hook-climbing seed fern reaching higher into scale-tree canopy than Lyginopteris"
  },
  "marpolia": {
-  "tall": 0.9,
-  "wide": 1.05,
+  "tall": 1.01,
+  "wide": 1.10,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -3520,8 +3520,8 @@
   "why": "Its own form: rootless, forking, densely small-leaved submerged stems"
  },
  "morania": {
-  "tall": 0.85,
-  "wide": 1.3,
+  "tall": 1.01,
+  "wide": 1.11,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -3760,12 +3760,12 @@
   "why": "tall tree with flat horizontal foliage tiers"
  },
  "nuia": {
-  "tall": 1.2,
-  "wide": 0.8,
+  "tall": 1.01,
+  "wide": 0.97,
   "pose": "",
   "accent": "",
   "basis": "inferred",
-  "why": "Tiny upright unbranched cylinders; inferred from thin sections"
+  "why": "Tiny radial-calcite rods lying in drifts on the shoal; proportions drawn in PlantShapesUnder"
  },
  "nuphar": {
   "tall": 1.15,
@@ -4232,12 +4232,12 @@
   "why": "Velvety raised colonies of brush-like conidiophores"
  },
  "penicillus": {
-  "tall": 1.2,
-  "wide": 0.8,
-  "pose": "Upswept",
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
   "accent": "",
   "basis": "known",
-  "why": "Stalk topped by erect brush of filaments"
+  "why": "Stalk topped by a rounded brush of filaments; proportions drawn by its own shape (PlantShapesUnder.UWPenicillus)"
  },
  "pentoxylon": {
   "tall": 1.15,
@@ -4520,8 +4520,8 @@
   "why": "Early stonewort; inferred slender Chara-like"
  },
  "proaulopora": {
-  "tall": 0.85,
-  "wide": 1.0,
+  "tall": 1.01,
+  "wide": 0.96,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -4648,8 +4648,8 @@
   "why": "Very tall, thick dark furrowed corky bark"
  },
  "pseudovermiporella": {
-  "tall": 0.75,
-  "wide": 1.1,
+  "tall": 1.01,
+  "wide": 1.06,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -4832,8 +4832,8 @@
   "why": "Delicate axes spreading widely by runners"
  },
  "renalcis": {
-  "tall": 1.0,
-  "wide": 1.0,
+  "tall": 1.01,
+  "wide": 0.91,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -4952,8 +4952,8 @@
   "why": "Slender upright stems with small leaves"
  },
  "rothpletzella": {
-  "tall": 0.8,
-  "wide": 1.05,
+  "tall": 1.01,
+  "wide": 1.00,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -5304,8 +5304,8 @@
   "why": "dense, upright, relatively narrow crown"
  },
  "sphaerocodium": {
-  "tall": 0.8,
-  "wide": 1.1,
+  "tall": 1.01,
+  "wide": 1.02,
   "pose": "",
   "accent": "",
   "basis": "known",
@@ -5568,8 +5568,8 @@
   "why": "Low rosette with yellow heads on hollow stalks"
  },
  "tarthinia": {
-  "tall": 0.85,
-  "wide": 1.0,
+  "tall": 1.01,
+  "wide": 0.95,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -5688,8 +5688,8 @@
   "why": "Small cushion-like pseudoparenchymatous thallus"
  },
  "thaumatoporella": {
-  "tall": 0.8,
-  "wide": 1.25,
+  "tall": 1.01,
+  "wide": 1.07,
   "pose": "",
   "accent": "",
   "basis": "inferred",
@@ -5904,12 +5904,12 @@
   "why": "Narrow erect clump of strap leaves and spikes"
  },
  "udotea": {
-  "tall": 1.25,
-  "wide": 0.85,
+  "tall": 1.0,
+  "wide": 1.0,
   "pose": "",
   "accent": "",
   "basis": "known",
-  "why": "Stiff fan held on distinct stalk"
+  "why": "Stiff fan, often wider than tall, on a short stalk; proportions drawn by its own shape (PlantShapesUnder.UWUdotea)"
  },
  "ullmannia": {
   "tall": 1.0,
@@ -6000,12 +6000,12 @@
   "why": "Long ribbon leaves arching over at surface"
  },
  "valonia": {
-  "tall": 1.2,
-  "wide": 0.9,
+  "tall": 1.05,
+  "wide": 1.0,
   "pose": "",
   "accent": "",
   "basis": "known",
-  "why": "Ovoid single-cell vesicle, taller than wide"
+  "why": "Round to slightly ovoid single-cell bubbles; proportions drawn by its own shape (PlantShapesUnder.UWValonia)"
  },
  "vendotaenia": {
   "tall": 0.7,
@@ -6168,8 +6168,8 @@
   "why": "Tiny compact globular thallus"
  },
  "wetheredella": {
-  "tall": 0.75,
-  "wide": 1.25,
+  "tall": 1.01,
+  "wide": 1.01,
   "pose": "",
   "accent": "",
   "basis": "inferred",

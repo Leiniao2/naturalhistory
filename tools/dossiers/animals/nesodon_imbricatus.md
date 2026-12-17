@@ -56,3 +56,18 @@
 - sizeCm 180 -> 250.
 - mapHip 0.37 -> 0.34.
 - Description "tapir-sized grazer" -> "plant-eater, bigger than a tapir" (550 kg vs tapir ~300 kg; microwear says browser) + 9 translations.
+
+## Face (face rework, 2026-12-14)
+- References: side face Uchytel 2014 and 2020 restorations (head crops) and Knight 1905; skulls AMNH (File:Nesodon_imbricatus.JPG),
+  Abel 1912 drawing, Sternberg Museum snout; front: no head-on Nesodon photo or restoration found, so the Toxodon platensis skull
+  in front view (File:Toxodon_platensis_skull_3.JPG, closest well-known relative) and Adinotherium skulls give the face width.
+- Landmarks: deep head with a very deep lower jaw and rounded angle; cheek arches flaring wider than the cranium; flat,
+  straight forehead and nose; small eyes high on the side a little behind mid-head under a low brow; blunt truncated
+  muzzle, narrower than the cheeks, with large oval nostrils high on its front corners; upper lip over the lower, long
+  mouth line; small upright oval ears high at the back of the skull.
+- Old model: drooping tube snout (pitch 50 deg) ending in a bulb as deep as the cranium, no nostrils or mouth line,
+  round disc ears, a separate jowl lump. Face 0-1.
+- Now: head pitch 50 -> 32 deg; snout_r (0.15, 0.14) -> (0.115, 0.10) with a squared muzzle pad; nostrils as dark inset
+  ovals; painted mouth line; cheek arches, forehead plate and brow; upright oval ears (ears="none" + own geometry);
+  eye_r 0.030, eye_t 0.38, eye_u 0.45. Face 2 from the side (Uchytel), 2 from the front against the Toxodon skull
+  (inferred: no front restoration of Nesodon exists). LOD0 11.6k -> 17.4k tris (max_tris 4000 -> 6000).

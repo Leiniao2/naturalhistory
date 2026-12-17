@@ -1,0 +1,32 @@
+# Store screenshots and key-art plates, taken by the built game (tools/steam/store_shots.sh).
+# Commands: see Assets/Scripts/UI/StoreShots.cs. ui 1 = with the HUD, at the window's size.
+# shot <name> <w> <h> <target> <height> <pitch> <yaw> <ui>
+
+new Cambrian 4
+spawn 40
+shot cambrian_ui 1920 1080 home 12 50 20 1
+shot cambrian_map 1920 1080 home 7 35 20 0
+
+new Carboniferous 4
+spawn 40
+shot carboniferous_ui 1920 1080 home 12 50 200 1
+shot carboniferous_map 1920 1080 home 7 32 200 0
+
+new Jurassic 4
+spawn 50
+shot jurassic_ui 1920 1080 home 14 50 30 1
+shot jurassic_map 1920 1080 home 7 30 30 0
+shot hero_jurassic 3840 1240 home 9 26 30 0
+shot capsule_jurassic 2464 1412 home 7 28 30 0
+
+new Cretaceous 4
+spawn 50
+shot cretaceous_ui 1920 1080 home 14 50 120 1
+shot cretaceous_map 1920 1080 home 7 30 120 0
+shot vertical_cretaceous 1496 1792 home 6 34 120 0
+
+new Neogene 4
+spawn 50
+shot neogene_ui 1920 1080 home 14 50 300 1
+shot neogene_map 1920 1080 home 7 30 300 0
+shot hero_neogene 3840 1240 home 9 26 300 0

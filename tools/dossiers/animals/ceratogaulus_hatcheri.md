@@ -50,3 +50,9 @@
 
 ## 11. Data problems
 - mapHip 0.29 -> 0.16 (to match the low-slung model). Others OK.
+
+## Face (face rework, 2026-12-14)
+- Refs: front = Horsfall 1913 restoration (rear animal, head-on) + Aplodontia rufa iNaturalist photo (in crate, head-on); side = Horsfall 1913 (front animal, profile) + Aplodontia iNaturalist profile photo.
+- Landmarks: wedge-shaped head tapering to a blunt rounded muzzle, top profile sloping gently to the nose; nose pad at the muzzle front; small eyes mid-way along the head, heavy-lidded under a low brow; small rounded ears low on the side of the head behind the eye; full cheeks and puffy whisker pads; long pale whiskers; orange upper incisors just visible under the lip; paired horns side by side in front of the eyes.
+- Old model: bulbous hippo-like muzzle, no ears, bead eyes high on the head, no mouth/incisors/whiskers (front 0, side 0).
+- New: snout_r 0.09x0.072 -> 0.045x0.040, head_len 0.19 -> 0.20, head_pitch 12 -> 8, jaw 0.75 -> 0.5, eye_t/u 0.42/0.45 -> 0.50/0.36, eye_r 0.010 -> 0.012; species-script face parts (whisker pads, brow ridges, cheeks, chin, nose bridge, small round ears), crisp rhinarium with nostrils, philtrum, two orange incisors, 8 whiskers. Front and side now match the references (face 2).

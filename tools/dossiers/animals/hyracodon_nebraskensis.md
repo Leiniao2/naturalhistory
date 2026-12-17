@@ -17,6 +17,7 @@ Unknown. Adult.
 - Long neck with robust vertebrae (Wikipedia); model neck 0.36, angle 40 deg.
 - Long slender legs, three toes (middle enlarged), unguligrade; model shoulder/length ~0.58 height:length.
 - Deep chest, short tail with tuft.
+- Face landmarks (Hyracodon skull, Horsfall 1912 restoration; horse as the living face analogue): eyes high and far back on a long straight face, deep rounded masseter jowls, face narrowing to a soft deep muzzle with large slit nostrils and a mobile upper lip, short gape far forward, tall pointed ears.
 
 ## 6. Surface
 Short coat; light skin folds (species surface hook). Bake "hide".
@@ -37,3 +38,6 @@ Browser/grazer of open woodland and plains (White River Group).
 
 ## 11. Data problems
 None.
+
+## Model log
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes under a brow, masseter jowls, tapered face (snout_r 0.34/0.16) ending in a soft rounded muzzle with slit nostrils and a fused upper lip, short lip line, larger cupped pointed ears (0.34). Face 1 -> 2. Tris 12.2k -> 14.9k.

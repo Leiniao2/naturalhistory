@@ -60,3 +60,16 @@
   may have been present but are unfossilised -> disputed, left as is (open question).
 - The old model used the machairodont cat head (round cranium, short muzzle, cat ears, yellow cat eyes) - wrong for
   a sparassodont; rebuilt in the species script.
+
+## Face (2026-12-14 face rework)
+- Photos: front = Jorge Blanco 2023 life restoration (AMNH/EurekAlert release for Gaillard et al. 2023); side = Wikimedia
+  "Thylacosmilus 3D model" restoration and Nobu Tamura's restoration; skulls (AMNH, Sternberg, FMNH holotype, Riggs 1934 plates).
+- Landmarks: eyes lateral and wide-set, high, ~mid-way between nose and ear, orbits protrude a little (Gaillard et al. 2023);
+  no stop, dorsal line straight to gently convex; rostrum tall and narrow with a big rounded nose pad; heavy upper lips
+  back to a gape below the eye; wide cheeks (zygomatic arches); rounded upright cupped ears at the back corners of the
+  skull; deep flat chin sheath hanging from the front of the lower jaw, sabres lying just outside it.
+- Old model (face score 0-1): narrow tube snout with a ball nose, knob ears, small beads for eyes, a hollow pocket under
+  the eye, the chin sheath a narrow sausage. New head (7 rounds): wider cheeks and masseter, protruding orbits with
+  almond-flattened amber-brown eyes set into the head, filled maxilla/lip region, broader nose pad (dusky pink-brown,
+  inferred), real cupped ears (unfused shells, pink inside), flatter and wider chin sheath, painted gape line, darker
+  bridge and eye mask, paler lips (colours inferred). Face now 2 from front and side. LOD0 20418 -> 19880 tris.

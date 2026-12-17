@@ -41,10 +41,11 @@ FIN = (0.15, 0.17, 0.20)
 # about 2 units long (1.0 + 0.8 + flukes). Beak 17 % of the length (tip to the forehead at
 # y = -0.66), skull 28 % (to y = -0.44), the eye at 24 % (y = -0.53).
 dd.HALF_W = [(-1.0, 0.012), (-0.99, 0.021), (-0.965, 0.025), (-0.92, 0.023), (-0.84, 0.024), (-0.74, 0.031),
-             (-0.67, 0.042), (-0.61, 0.064), (-0.54, 0.090), (-0.46, 0.110), (-0.34, 0.128), (-0.18, 0.138),
+             (-0.70, 0.035), (-0.665, 0.048), (-0.63, 0.064), (-0.59, 0.079), (-0.54, 0.093), (-0.46, 0.110), (-0.34, 0.128), (-0.18, 0.138),
              (0.0, 0.134), (0.18, 0.115), (0.36, 0.084), (0.54, 0.052), (0.68, 0.032), (0.80, 0.026)]
-dd.HALF_H_TOP = [(-1.0, 0.008), (-0.99, 0.013), (-0.92, 0.015), (-0.82, 0.018), (-0.72, 0.024), (-0.66, 0.036),
-                 (-0.60, 0.062), (-0.52, 0.096), (-0.42, 0.130), (-0.30, 0.160), (-0.14, 0.173), (0.04, 0.168),
+dd.HALF_H_TOP = [(-1.0, 0.008), (-0.99, 0.013), (-0.92, 0.015), (-0.82, 0.018), (-0.72, 0.024), (-0.69, 0.030),
+                 (-0.665, 0.047), (-0.635, 0.070), (-0.60, 0.089), (-0.56, 0.103), (-0.52, 0.112), (-0.47, 0.122),
+                 (-0.42, 0.130), (-0.30, 0.160), (-0.14, 0.173), (0.04, 0.168),
                  (0.22, 0.143), (0.40, 0.108), (0.56, 0.078), (0.68, 0.054), (0.80, 0.035)]
 # the head's underside is the palate (shallow); behind the gape's corner the throat deepens
 dd.HALF_H_BOT = [(-1.0, 0.006), (-0.99, 0.009), (-0.90, 0.010), (-0.76, 0.013), (-0.64, 0.018), (-0.58, 0.032),
@@ -193,10 +194,12 @@ def body_color(p, n):
 
 
 def sculpt(bm):
-    """A faint ripple so the big smooth flanks don't look like plastic."""
+    """A faint ripple so the big smooth flanks don't look like plastic (none on the head: the
+    melon and beak are smooth and taut in life)."""
     bm.normal_update()
     for v in bm.verts:
-        v.co = v.co + v.normal * noise.noise(v.co * 30.0) * 0.0007
+        k = nh.smoothstep(-0.52, -0.36, v.co.y)
+        v.co = v.co + v.normal * noise.noise(v.co * 30.0) * 0.0007 * k
     bm.normal_update()
 
 
@@ -229,10 +232,10 @@ def teeth(mb):
             root = Vector((x, y, palate_z(y) + 0.006))
             if front:
                 L, r = 0.030 - 0.003 * i, 0.0045
-                dirn = Vector((sx * 0.25, -1.0 + 0.22 * i, -0.55 - 0.15 * i))
+                dirn = Vector((sx * 0.12, -1.0 + 0.22 * i, -0.55 - 0.15 * i))
                 up.append((root, dirn, L, r, Vector((0, 0.3, -0.2)), 1.0))
             else:
-                L = 0.019 + 0.006 * math.sin(min(1.0, (t - 0.25) / 0.6) * math.pi)
+                L = 0.016 + 0.005 * math.sin(min(1.0, (t - 0.25) / 0.6) * math.pi)
                 up.append((root, Vector((sx * 0.30, 0.05, -1.0)), L, 0.0078, Vector((0, 0.15, 0)), 0.45))
     # lower: the same pattern on the jaw's rim, staggered half a tooth back
     for i in range(LOWER_TEETH):
@@ -245,10 +248,10 @@ def teeth(mb):
             root = jaw_rot(base)
             if front:
                 L, r = 0.028 - 0.003 * i, 0.0043
-                tipd = Vector((sx * 0.25, -1.0 + 0.22 * i, 0.55 + 0.15 * i))
+                tipd = Vector((sx * 0.12, -1.0 + 0.22 * i, 0.55 + 0.15 * i))
                 lo.append((root, jaw_rot(base + tipd) - root, L, r, Vector((0, 0.3, 0.2)), 1.0))
             else:
-                L = 0.016 + 0.005 * math.sin(min(1.0, (t - 0.25) / 0.6) * math.pi)
+                L = 0.014 + 0.004 * math.sin(min(1.0, (t - 0.25) / 0.6) * math.pi)
                 tipd = Vector((sx * 0.30, 0.05, 1.0))
                 lo.append((root, jaw_rot(base + tipd) - root, L, 0.0072, Vector((0, 0.15, 0)), 0.45))
     lower = []
@@ -273,13 +276,14 @@ def details(mb, tree):
     # small eyes just above and behind the corner of the mouth
     for sx in (-1, 1):
         y = -0.535
-        z = palate_z(HINGE_Y) + 0.045
+        z = palate_z(HINGE_Y) + 0.050
         at = Vector((sx * dd.w(y) * 1.5, y, z))
         out = Vector((sx, 0.0, 0.08)).normalized()
         hit = tree.ray_cast(at, -out, 0.4)
         if hit[0] is not None:
             at, out = hit[0], hit[1]
-        nh.eye(mb, at, out, 0.0085, FLANK, iris=(0.12, 0.08, 0.05), forward=(0, -1, 0))
+        at = at - out * 0.0035   # set into the head under a soft lid, not a bead on the skin
+        nh.eye(mb, at, out, 0.0075, FLANK, iris=(0.12, 0.08, 0.05), forward=(0, -1, 0))
 
 
 def build():
@@ -330,4 +334,7 @@ def build():
 
 
 if __name__ == "__main__":
-    nh.run(build, "SqualodonCalvertensis", background=(0.05, 0.18, 0.24), views=((35, 25), (-90, 4), (180, -40)))
+    kw = dict(background=(0.05, 0.18, 0.24), views=((35, 25), (-90, 4), (180, -40)))
+    if "--facecam" in sys.argv:   # a head close-up (beak tip to behind the eye) for face checks
+        kw["focus"] = ((0.0, -0.73, -0.03), 0.30)
+    nh.run(build, "SqualodonCalvertensis", **kw)

@@ -60,7 +60,7 @@ AT = {"water", "fresh", "land", "cold", "dry", "plains", "forest", "rough",
 FIGHTS = {"attack", "kill", "eat", "subdue", "defend", "escape", "rival", "close_call"}  # the ones with a foe ("bigger")
 
 LAND_PLANTS = ["Early land plant", "Early vascular plant", "Rhyniophyte", "Zosterophyll", "Moss", "Liverwort", "Lycopsid", "Trimerophyte"]
-ALGAE = ["Green alga", "Red alga", "Brown alga", "Alga", "Calcimicrobe", "Cyanobacteria"]
+ALGAE = ["Green alga", "Red alga", "Brown alga", "Alga", "Calcimicrobe", "Cyanobacteria"]  # TreeTasks.PlantKinds widens these to every algal and microbial group
 TREES_LATE_PALAEOZOIC = ["Lycopsid", "Horsetail", "Tree fern", "Cordaitale", "Seed fern"]
 FORESTS = ["BroadleafForest", "ConiferForest", "Jungle"]
 CLIFFS = ["Mountain", "Mesa", "Canyon", "Karst", "Danxia", "WhiteCliffs"]

@@ -172,7 +172,7 @@
     "expression": 0.4
    }
   ],
-  "description": "A tiny spider only a few millimetres long from the Late Jurassic lake beds of Karatau in Kazakhstan, about 155 million years ago, usually counted among the early relatives of the living pelican spiders. Pelican spiders carry their head high on a long 'neck', with very long jaws hanging in front like a pelican's bill. They hunt other spiders, creeping up on them and spearing them at arm's length, out of reach of their victims' fangs."
+  "description": "A tiny spider only a few millimetres long from the Late Jurassic lake beds of Karatau in Kazakhstan, about 155 million years ago, usually counted among the early relatives of the living pelican spiders, though some studies place it with related families instead. Pelican spiders carry their head high on a long 'neck', with very long jaws hanging in front like a pelican's bill. They hunt other spiders, creeping up on them and spearing them at arm's length, out of reach of their victims' fangs."
  },
  {
   "id": "chimerarachne_yingi",
@@ -192,7 +192,7 @@
    "Insect",
    "Fly"
   ],
-  "sizeCm": 0.25,
+  "sizeCm": 0.55,
   "startingPopulation": 20000,
   "playable": true,
   "model": "Models/Species/ChimerarachneYingi",

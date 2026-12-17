@@ -27,6 +27,18 @@
 - Ears: smallish, rounded-triangular, upright (restoration; inferred). Tail medium (~0.3 body), bushy (inferred).
 - Eyes mid-side, forward of the cheek, under the brow.
 
+- Face (2026-12-14 face rework). Photos: restoration side head (Commons Epicyon_haydeni_3.jpg), spotted hyena
+  front portrait (Commons Tuepfelhyaene_Crocuta_crocuta_Leipzig_2013_2.jpg), grey/red wolf profile (Commons
+  Wolf_Standing_Tall_41830604430), wolf front (Commons Front_view_of_a_resting_Canis_lupus), Borophagus and
+  E. saevus skulls. Old face scored 1: bulbous seal/bull-terrier muzzle with no stop, tiny recessed nose, thick
+  spike ears, narrow-topped pear-shaped head from the front. New head (custom superellipse lofts in the script):
+  domed forehead dropping in a short stop at t~0.55, eyes at the stop (t 0.585, r 0.023) with a dark almond rim,
+  straight muzzle tapering in side view to a wide black nose pad (half-width 0.035, ~0.6 of muzzle width) with
+  nostrils, rounded-box muzzle section, upper lip overhanging a narrower lower jaw with a receding chin, zygomatic /
+  masseter bulge as the widest point (~0.31 m) below the ears, cupped rounded-triangle ears (0.10 m, cream inside)
+  set on the top-back corners, cream lower face from below the eye, dark lip line, canine tips over the lower lip.
+  Front and side now score 2. Inferred: ear size/shape and facial colour (follow the restoration).
+
 ## 6. Surface
 - Fur (inferred), short to medium; shaggy displacement + skin normal map. No geometry-level folds needed.
 

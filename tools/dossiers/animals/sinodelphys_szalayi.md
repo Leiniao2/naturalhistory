@@ -27,3 +27,8 @@
 ## Model notes (2026-12-13)
 r0: leggy (belly clearance 0.50 of height), tail hooked down into the ground. r2: shoulder 0.30->0.25, hip
 0.34->0.28, wider/deeper torso, tail raised (angle 12, curl -45), slightly larger ears. 10280 tris (unchanged).
+
+- **Face landmarks:** no soft tissue known; face from Eomaia/Sinodelphys restorations with the Virginia opossum (Didelphis) as analogue: long pointed snout ~45% of head length ending in a pink rhinarium; large dark eyes ~1/3 back along the head, set in orbits with a weak brow; thin rounded ears behind the eyes; short mouth line. Photos: lf3/opossum, refs_eomaia/01.
+
+## Model log
+- 2026-12-14 face rework: large dark set eyes (eye 0.12, sink 0.3), pink nose pad + side nostrils, mouth line, cupped round ears (ear_cup 0.6); score 1 -> 2

@@ -28,7 +28,7 @@ DARK = (0.12, 0.07, 0.04)
 
 def build():
     B = 0.05
-    y0, y1 = -0.835, 0.92
+    y0, y1 = -0.835, 1.04
     w = k.Walker(B, y0, y1, LEG, DARK)
     zc = B + 0.035
     parts = [
@@ -43,15 +43,37 @@ def build():
         teg = [(0, -0.235, zc + 0.04), (s * 0.068, -0.225, zc + 0.032), (s * 0.068, -0.08, zc + 0.03), (0, -0.075, zc + 0.04)]
         w.mb.add(nh.flat_panel(teg if s > 0 else list(reversed(teg)), thickness=0.008), k.shade(TEG, 0.4))
         k.antenna(w.mb, (s * 0.02, -0.40, zc + 0.01), (s * 0.35, -1.0, 0.05), 0.46, 0.006, DARK, curl=0.08, beads=True)
-        # long, beaded, thread-like cerci
-        root = Vector((s * 0.02, 0.39, zc))
-        pts = [root + Vector((s * 0.12 * (j / 10) ** 0.8, 0.53 * j / 10, 0.01 * j / 10)) for j in range(11)]
-        w.mb.add(nh.tube(pts, [0.010 * (1 - 0.6 * j / 10) for j in range(10)] + [0.0], sides=4), DARK)
-        for p in pts[1:-1]:
-            w.mb.add(nh.ellipsoid(tuple(p), (0.009,) * 3, 1), DARK)
-    w.leg(0, 0.04, -0.26, 0.11, 0.70, 0.03, 0.15, 0.55, r=0.009, tarsus=0.05)
-    w.leg(1, 0.05, -0.17, 0.14, 0.25, 0.03, 0.21, 0.30, r=0.009, tarsus=0.05)
-    w.leg(2, 0.05, -0.10, 0.14, 0.06, 0.03, 0.20, 0.12, r=0.010, tarsus=0.05)
+        # long, many-segmented, thread-like cerci: about 80% of body length (Wikipedia), longer than the antennae
+        root = Vector((s * 0.022, 0.39, zc))
+        n = 22
+        pts = [root + Vector((s * 0.16 * (j / n) ** 0.9, 0.64 * j / n, 0.03 * (j / n) ** 2)) for j in range(n + 1)]
+        w.mb.add(nh.tube(pts, [0.009 * (1 - 0.65 * j / n) for j in range(n)] + [0.0], sides=5), DARK)
+        for j, p in enumerate(pts[1:-1], 1):
+            w.mb.add(nh.ellipsoid(tuple(p), (0.0085 * (1 - 0.6 * j / n),) * 3, 1), DARK)
+        # tips of the folded hind wings showing behind the tegmina (the earwig 'wing package')
+        wt = [(0, -0.085, zc + 0.036), (s * 0.045, -0.085, zc + 0.033), (s * 0.03, -0.035, zc + 0.03), (0, -0.04, zc + 0.034)]
+        w.mb.add(nh.flat_panel(wt if s > 0 else list(reversed(wt)), thickness=0.005), k.shade((0.72, 0.62, 0.45), 0.5))
+        # legs: all three pairs on the thorax, short and splayed as in earwigs (femur out and up,
+        # tibia down, three-part tarsus); hind feet stay beside the abdomen base, not trailing back
+        for hy, kx, ky, fx, fy, ln in ((-0.27, 0.12, -0.33, 0.17, -0.40, 1.0), (-0.19, 0.14, -0.18, 0.21, -0.16, 1.05),
+                                       (-0.12, 0.14, -0.04, 0.22, 0.06, 1.15)):
+            hip = Vector((s * 0.045, hy, B + 0.012))
+            knee = Vector((s * kx, ky, B + 0.06))
+            foot = Vector((s * fx, fy, 0.012))
+            mid = hip.lerp(knee, 0.5) + Vector((0, 0, 0.008))
+            w.mb.add(nh.tube([hip, mid, knee], [0.012, 0.0135, 0.010], sides=7), k.shade(LEG, 0.3))
+            w.mb.add(nh.ellipsoid(tuple(knee), (0.0105,) * 3, 1), DARK)
+            w.mb.add(nh.tube([knee, knee.lerp(foot, 0.5), foot], [0.0095, 0.0085, 0.007], sides=6), k.shade(LEG, 0.3))
+            d = Vector((foot.x - knee.x, foot.y - knee.y, 0)).normalized()
+            p0 = foot
+            for t in range(3):
+                q = foot + d * 0.022 * (t + 1) * ln
+                q.z = 0.004
+                w.mb.add(nh.tube([p0, q], [0.0062 - 0.0008 * t, 0.0055 - 0.0008 * t], sides=5), k.shade(LEG, 0.3))
+                p0 = q
+            for c in (-1, 1):
+                w.mb.add(nh.tube([p0, p0 + (d + Vector((-d.y * c, d.x * c, 0)) * 0.5).normalized() * 0.014
+                                  + Vector((0, 0, -0.003))], [0.003, 0.0], sides=3), DARK)
     return w.finish("Archidermapteron")
 
 

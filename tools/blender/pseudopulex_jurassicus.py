@@ -45,41 +45,65 @@ def shell(co, n):
 
 
 def build():
-    H = 0.16
-    rows = [(0, 0.5, H, 0.0, 0.0), (0, 0.47, H, 0.06, 0.03), (0, 0.38, H + 0.005, 0.16, 0.06),
-            (0, 0.2, H + 0.01, 0.21, 0.075), (0, 0.0, H + 0.01, 0.22, 0.075), (0, -0.16, H + 0.005, 0.18, 0.06),
-            (0, -0.27, H, 0.12, 0.05), (0, -0.33, H - 0.005, 0.09, 0.045), (0, -0.4, H - 0.01, 0.085, 0.045),
-            (0, -0.46, H - 0.015, 0.06, 0.035), (0, -0.49, H - 0.02, 0.0, 0.0)]
+    """Head : thorax : abdomen after the fossils (Huang et al. 2012) and the Wikipedia life
+    restoration: a rounded, distinct head about 1/6 of the body with tiny eyes and short
+    segmented antennae; a short, narrower three-part thorax carrying all six legs; a big broad
+    abdomen flattened top to bottom (Wikipedia: dorsoventrally flattened, unlike living fleas);
+    a stout siphon (3.4 mm on a 17 mm body) hanging down and forward under the head; long
+    legs with five-part tarsi and long paired claws, not jumping legs."""
+    H = 0.15
+    rows = [(0, 0.52, H + 0.005, 0.0, 0.0), (0, 0.49, H + 0.005, 0.08, 0.04), (0, 0.40, H + 0.01, 0.19, 0.075),
+            (0, 0.22, H + 0.015, 0.25, 0.095), (0, 0.04, H + 0.015, 0.245, 0.095), (0, -0.10, H + 0.01, 0.19, 0.08),
+            (0, -0.14, H + 0.005, 0.15, 0.07), (0, -0.20, H + 0.005, 0.145, 0.068), (0, -0.25, H, 0.13, 0.064),
+            (0, -0.31, H, 0.115, 0.06), (0, -0.33, H, 0.0, 0.0)]
     spine = kit.Spine(rows)
-    body = kit.fuse_parts([spine.mesh(sides=20)], 0.008, 6000, smooth=4)
+    body = kit.fuse_parts([spine.mesh(sides=24)], 0.007, 7000, smooth=4)
     mb = nh.MeshBuilder()
     mb.add(body, shell)
-    # long legs: coxa under the body, femur out and up, tibia down to the ground, long tarsus
+    # head: rounded, a little narrower than the thorax, set slightly low
+    hc = Vector((0, -0.41, H - 0.005))
+    mb.add(nh.uv_ellipsoid(hc, (0.112, 0.095, 0.075), 16, 10), shell)
+    kit.eyes(mb, (0.098, -0.435, H + 0.018), 0.009, iris=(0.05, 0.03, 0.02))
+    # short segmented antennae, up and forward from the front of the head
     for sx in (1, -1):
-        for y, spread, ln in ((-0.22, -0.5, 0.9), (-0.05, 0.1, 1.0), (0.12, 0.6, 1.15)):
-            c = Vector((sx * 0.08, y, H - 0.04))
+        a0 = Vector((sx * 0.045, -0.465, H + 0.03))
+        p = a0
+        for k in range(6):
+            q = a0 + Vector((sx * 0.012 * (k + 1), -0.016 * (k + 1), 0.018 * (k + 1)))
+            mb.add(nh.tube([p, q], [0.011 - 0.001 * k, 0.010 - 0.001 * k], sides=6), LEG)
+            mb.add(nh.uv_ellipsoid(q, (0.010 - 0.001 * k,) * 3, 6, 4), LEG)
+            p = q
+    # siphon: stout, hanging down and forward under the head, palps beside it
+    b = Vector((0, -0.45, H - 0.05))
+    tip = Vector((0, -0.53, 0.012))
+    mb.add(kit.limb([b, b.lerp(tip, 0.5) + Vector((0, -0.01, 0)), tip], [0.016, 0.012, 0.004], sides=8), SIPHON)
+    for sx in (1, -1):
+        p0 = Vector((sx * 0.03, -0.45, H - 0.04))
+        mb.add(kit.limb([p0, p0 + Vector((sx * 0.01, -0.04, -0.05)), p0 + Vector((sx * 0.012, -0.06, -0.09))],
+                        [0.009, 0.007, 0.005], sides=6), LEG)
+    # long legs from the thorax: coxa, femur out and up, tibia down, five-part tarsus to long claws
+    for sx in (1, -1):
+        for y, spread, ln in ((-0.29, -0.55, 0.95), (-0.22, 0.05, 1.05), (-0.15, 0.55, 1.25)):
+            c = Vector((sx * 0.10, y, H - 0.04))
             d = Vector((sx * math.cos(spread * 0.6), math.sin(spread * 0.6) * 0.8, 0)).normalized()
-            knee = c + d * 0.2 * ln + Vector((0, 0, 0.1))
-            ankle = knee + d * 0.17 * ln + Vector((0, 0, -0.2))
-            foot = ankle + d * 0.14 * ln + Vector((0, 0, -ankle.z + 0.008))
-            mb.add(kit.limb([c, knee, ankle, foot], [0.02, 0.014, 0.01, 0.006], sides=6), LEG)
+            knee = c + d * 0.19 * ln + Vector((0, 0, 0.10))
+            ankle = knee + d * 0.17 * ln + Vector((0, 0, -0.20))
+            foot = ankle + d * 0.16 * ln + Vector((0, 0, -ankle.z + 0.008))
+            mb.add(kit.limb([c, c.lerp(knee, 0.5) + Vector((0, 0, 0.02)), knee], [0.024, 0.022, 0.016], sides=8), LEG)
+            mb.add(kit.limb([knee, knee.lerp(ankle, 0.5), ankle], [0.015, 0.013, 0.011], sides=8), LEG)
+            p = ankle
+            for k in range(5):
+                q = ankle.lerp(foot, (k + 1) / 5)
+                mb.add(nh.tube([p, p.lerp(q, 0.5), q], [0.009 - 0.0008 * k, 0.0085 - 0.0008 * k, 0.007 - 0.0008 * k],
+                               sides=6), LEG)
+                mb.add(nh.uv_ellipsoid(q, (0.0085 - 0.0008 * k,) * 3, 6, 4), CLAW if k == 4 else LEG)
+                p = q
             for k in (-1, 1):
-                b = foot
-                t = foot + (d + Vector((-d.y * k * 0.5, d.x * k * 0.5, 0))).normalized() * 0.04 + Vector((0, 0, -0.006))
-                mb.add(kit.cone(b, t, 0.005, sides=4), CLAW, smooth=False)
-            # a row of short spines on the tibia
-            for t in (0.3, 0.6, 0.9):
-                p = knee.lerp(ankle, t)
-                mb.add(kit.cone(p, p + d * 0.02 + Vector((0, 0.01, 0.01)), 0.003, sides=3), CLAW, smooth=False)
-    # siphon: a long, straight piercing beak angled down and forward under the head
-    b = Vector((0, -0.46, H - 0.03))
-    tip = Vector((0, -0.7, 0.03))
-    mb.add(kit.limb([b, b.lerp(tip, 0.5), tip], [0.016, 0.01, 0.003], sides=6), SIPHON)
-    # short antennae and small eyes
-    for sx in (1, -1):
-        a0 = Vector((sx * 0.04, -0.44, H + 0.01))
-        mb.add(kit.limb([a0, a0 + Vector((sx * 0.05, -0.04, 0.03)), a0 + Vector((sx * 0.08, -0.03, 0.05))], [0.007, 0.006, 0.004], sides=5), LEG)
-    kit.eyes(mb, (0.06, -0.41, H + 0.005), 0.012, iris=(0.05, 0.03, 0.02))
+                t = foot + (d + Vector((-d.y * k * 0.5, d.x * k * 0.5, 0))).normalized() * 0.045 + Vector((0, 0, -0.006))
+                mb.add(kit.cone(foot, t, 0.0055, sides=5), CLAW, smooth=False)
+            for t in (0.25, 0.5, 0.75, 0.95):
+                q = knee.lerp(ankle, t)
+                mb.add(kit.cone(q, q + d * 0.022 + Vector((0, 0.01, 0.012)), 0.0035, sides=3), CLAW, smooth=False)
     return kit.finish(mb, "Pseudopulex", roughness=0.4)
 
 

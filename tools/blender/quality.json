@@ -622,7 +622,7 @@
       "detail": "shell"
     },
     "CommonDolphin": {
-      "detail": "skin"
+      "detail": "none"
     },
     "Compsognathus": {
       "detail": "scales"
@@ -1151,6 +1151,9 @@
       "detail": "scales"
     },
     "Groenlandaspis": {
+      "detail": "shell"
+    },
+    "Gryphaea": {
       "detail": "shell"
     },
     "Guanlong": {

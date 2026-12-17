@@ -348,7 +348,7 @@ giganotosaurus_carolinii | Giganotosaurus carolinii | Giganotosaurus | Theropod 
 hesperornis_regalis | Hesperornis regalis | Hesperornis | Avialan | Carnivore | 160cm | Swim
 iguanodon_bernissartensis | Iguanodon bernissartensis | Iguanodon | Ornithopod dinosaur | Herbivore | 1000cm | Ground
 kronosaurus_queenslandicus | Kronosaurus queenslandicus | Kronosaurus | Plesiosaur | Carnivore | 1000cm | Swim
-melittosphex_burmensis | Melittosphex burmensis | Melittosphex | Early bee | Herbivore | 0.3cm | Swarm
+melittosphex_burmensis | Melittosphex burmensis | Melittosphex | Aculeate wasp | Herbivore | 0.3cm | Swarm
 microraptor_gui | Microraptor gui | Microraptor | Theropod dinosaur | Carnivore | 90cm | Soar
 mosasaurus_hoffmannii | Mosasaurus hoffmannii | Mosasaurus | Mosasaur | Carnivore | 1200cm | Swim
 mosquito | Culicidae | Mosquito | Fly | Omnivore | 0.5cm | Swarm

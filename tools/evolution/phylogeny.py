@@ -338,7 +338,7 @@ GROUPS = {
     "Termite":              NEOPTERA + "/Dictyoptera/Blattodea",
     "Lacewing":             HOLO + "/Neuroptera",
     "Beetle":               HOLO + "/Coleoptera",
-    "Early bee":            HOLO + "/Hymenoptera",
+    "Aculeate wasp":        HOLO + "/Hymenoptera/Aculeata",
     "Bee":                  HOLO + "/Hymenoptera/Aculeata",
     "Ant":                  HOLO + "/Hymenoptera/Aculeata",
     "Flea":                 HOLO + "/Antliophora",

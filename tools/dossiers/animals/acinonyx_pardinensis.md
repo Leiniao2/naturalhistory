@@ -28,6 +28,22 @@
 - Eyes large, high, forward; ears small, rounded, set wide and low.
 - Giant cheetah skull less short and domed than A. jubatus (more pantherine) [Wikipedia]: muzzle made slightly longer. Humerus more robust, fibula unfused: limbs a little sturdier than a living cheetah.
 
+### Face (face rework 2026-12-14)
+- Refs: head-on Australia_Zoo_cheetah_face_closeup.jpg (Commons, CC BY-SA 3.0); profiles Cheetah_Profile_4510528820.jpg and
+  Cheetah_profile_39657507891.jpg (Commons, different photographers); 3/4 Cheetah_face_(14957875700).jpg. Living cheetah
+  used for soft tissue (giant cheetah known from skulls only; its muzzle kept slightly longer).
+- Landmarks (front photo): round head, width at cheekbones ~0.9 x crown-to-chin; eyes ~0.38 down from the crown, large,
+  almond, half-lidded, black-rimmed, with pale fur above and below; narrow nose bridge, small black nose; tear lines
+  from the inner eye corners beside the nose to the mouth corners; small rounded ears on the upper corners, black backs;
+  small dense spots on crown and forehead. Profile: forehead slopes smoothly to the nose (shallow stop), short muzzle,
+  nose at the tip, small receding chin, rounded ear set well back.
+- Old model scored face 1/0: tall narrow "otter" head, wide white muzzle bulb, bead eyes, tube muzzle, spiky ears,
+  tear lines wide and straight. Rework (species script only, body untouched): broader low-domed cranium + forehead
+  sloping to a narrow bridge, cheekbones and lower cheeks blending into whisker pads, narrower jaw, eyes 2.8 cm with
+  black-rimmed upper lids, squircle rounded ears 6 cm, tear lines laid on the skin by ray hits, finer head spots,
+  head-on and profile close-up renders (`--render` writes `_headfront`/`_headside`). Face now 2 front and side.
+  Body voxel 0.020 -> 0.0205 to pay for the head: LOD0 20508 -> 19936 tris.
+
 ## 6. Surface
 - Short coarse fur, no mane (cub mantle only in juveniles). Geometry: smooth fused body; normal map "skin" (the "fur" bake gave coarse vertical streaks at 512 px).
 

@@ -158,7 +158,7 @@
    "forests": [],
    "form": "Cooksonia",
    "shape": "Horn",
-   "fruit": "#D8B838",
+   "fruit": "#3A3226",
    "fruitForm": "Sporangia",
    "tall": 0.85,
    "wide": 0.9,
@@ -550,7 +550,7 @@
    "form": "Clubmoss",
    "shape": "Leafy",
    "fruit": "#E8BC48",
-   "fruitForm": "Strobilus",
+   "fruitForm": "Sporangia",
    "tall": 0.9,
    "wide": 1.05,
    "lookBasis": "known",
@@ -956,7 +956,7 @@
    "scientificName": "Neuropteris heterophylla",
    "group": "Seed fern",
    "firstAge": "Carboniferous",
-   "lastAge": "Permian",
+   "lastAge": "Carboniferous",
    "layer": "ground",
    "terrains": [
     "FernPrairie",
@@ -979,7 +979,7 @@
   {
    "id": "alethopteris",
    "commonName": "Alethopteris",
-   "scientificName": "Alethopteris serlii",
+   "scientificName": "Alethopteris",
    "group": "Seed fern",
    "firstAge": "Carboniferous",
    "lastAge": "Permian",
@@ -1006,7 +1006,7 @@
    "scientificName": "Sphenophyllum emarginatum",
    "group": "Horsetail",
    "firstAge": "Carboniferous",
-   "lastAge": "Triassic",
+   "lastAge": "Permian",
    "layer": "ground",
    "terrains": [
     "CoalSwamp",
@@ -1023,7 +1023,7 @@
    "lookBasis": "known",
    "tint": "#B0D878",
    "size": 0.8,
-   "description": "Sphenophyllum is an extinct relative of the horsetails, common from the Carboniferous into the Permian and surviving into the Triassic. It was a slender, scrambling or climbing plant with jointed, ribbed stems, bearing at each node a whorl of usually six wedge-shaped leaves with forking veins, and small cones at the shoot tips. It probably formed tangles in the undergrowth of the coal forests, leaning on other plants, and the triangular core of water-conducting tissue in its stems makes it easy to recognise in petrified coal balls."
+   "description": "Sphenophyllum is an extinct relative of the horsetails, common from the Carboniferous to the end of the Permian, and possibly surviving into the Early Triassic. It was a slender, scrambling or climbing plant with jointed, ribbed stems, bearing at each node a whorl of usually six wedge-shaped leaves with forking veins, and small cones at the shoot tips. It probably formed tangles in the undergrowth of the coal forests, leaning on other plants, and the triangular core of water-conducting tissue in its stems makes it easy to recognise in petrified coal balls."
   },
   {
    "id": "botryopteris",
@@ -1242,7 +1242,7 @@
    "commonName": "Taeniopteris",
    "scientificName": "Taeniopteris",
    "group": "Cycadophyte",
-   "firstAge": "Permian",
+   "firstAge": "Carboniferous",
    "lastAge": "Cretaceous",
    "layer": "ground",
    "terrains": [
@@ -1266,8 +1266,8 @@
    "commonName": "Giant horsetail",
    "scientificName": "Equisetites arenaceus",
    "group": "Horsetail",
-   "firstAge": "Permian",
-   "lastAge": "Jurassic",
+   "firstAge": "Triassic",
+   "lastAge": "Triassic",
    "layer": "ground",
    "terrains": [
     "FernPrairie",
@@ -1284,7 +1284,7 @@
    "lookBasis": "known",
    "tint": "#A0D070",
    "size": 1.6,
-   "description": "Equisetites is the name for fossil horsetails very like the living Equisetum but often much larger, known from the Permian to the Jurassic and later. Equisetites arenaceus of the Triassic of Germany had jointed, ribbed stems thicker than a wrist and several metres tall, with sheaths of fused leaves at each joint and cones at the tips, growing in dense stands along rivers and lakes. Its abundant stem remains gave the Schilfsandstein, the \u2018reed sandstone\u2019 of the German Keuper, its name."
+   "description": "Equisetites is the name for fossil horsetails very like the living Equisetum but often much larger, known from the Late Carboniferous to the Cretaceous. Equisetites arenaceus of the Triassic of Germany had jointed, ribbed stems thicker than a wrist and several metres tall, with sheaths of fused leaves at each joint and cones at the tips, growing in dense stands along rivers and lakes. Its abundant stem remains gave the Schilfsandstein, the \u2018reed sandstone\u2019 of the German Keuper, its name."
   },
   {
    "id": "osmunda",
@@ -1525,7 +1525,7 @@
    "scientificName": "Schizoneura gondwanensis",
    "group": "Horsetail",
    "firstAge": "Permian",
-   "lastAge": "Jurassic",
+   "lastAge": "Triassic",
    "layer": "ground",
    "terrains": [
     "Wetland",
@@ -1546,7 +1546,7 @@
   {
    "id": "lepidopteris",
    "commonName": "Lepidopteris",
-   "scientificName": "Lepidopteris ottonis",
+   "scientificName": "Lepidopteris",
    "group": "Seed fern",
    "firstAge": "Permian",
    "lastAge": "Jurassic",
@@ -1780,7 +1780,7 @@
    "scientificName": "Williamsonia gigas",
    "group": "Bennettitale",
    "firstAge": "Jurassic",
-   "lastAge": "Cretaceous",
+   "lastAge": "Jurassic",
    "layer": "ground",
    "terrains": [
     "FernPrairie",
@@ -1813,8 +1813,8 @@
    "forests": [],
    "form": "Bennettitalean",
    "blossom": "#F0B070",
-   "tall": 0.75,
-   "wide": 1.3,
+   "tall": 1.0,
+   "wide": 1.0,
    "lookBasis": "known",
    "tint": "#D8E0A0",
    "size": 1.0,
@@ -1990,7 +1990,7 @@
    "lookBasis": "known",
    "tint": "#A0D880",
    "size": 0.8,
-   "description": "Montsechia vidalii is one of the oldest known flowering plants, an aquatic herb from Early Cretaceous lake limestones about 130 million years old in the Montsec range of the Spanish Pyrenees and at Las Hoyas in central Spain. It lived entirely underwater, with branching stems covered in small leaves and tiny flowers without petals, each producing a single seed. A study of hundreds of fossils in 2015 suggested it is related to the living hornworts of the genus Ceratophyllum, and that such submerged plants were among the first flowering plants."
+   "description": "Montsechia vidalii is one of the oldest known flowering plants, an aquatic herb from Early Cretaceous lake limestones about 130 million years old in the Montsec range of the Spanish Pyrenees and at Las Hoyas in central Spain. It lived entirely underwater, with branching stems covered in small leaves and tiny flowers without petals, each producing a single seed. A study of hundreds of fossils in 2015 suggested it is related to the living hornworts or coontails of the genus Ceratophyllum, and that such submerged plants were among the first flowering plants."
   },
   {
    "id": "nymphaea",
@@ -2782,7 +2782,7 @@
    "commonName": "Spruce",
    "scientificName": "Picea",
    "group": "Conifer",
-   "firstAge": "Neogene",
+   "firstAge": "Paleogene",
    "lastAge": "",
    "layer": "canopy",
    "terrains": [
@@ -2810,7 +2810,7 @@
    "commonName": "Larch",
    "scientificName": "Larix",
    "group": "Conifer",
-   "firstAge": "Neogene",
+   "firstAge": "Paleogene",
    "lastAge": "",
    "layer": "canopy",
    "terrains": [
@@ -2837,7 +2837,7 @@
    "commonName": "Fir",
    "scientificName": "Abies",
    "group": "Conifer",
-   "firstAge": "Neogene",
+   "firstAge": "Paleogene",
    "lastAge": "",
    "layer": "canopy",
    "terrains": [
@@ -3255,9 +3255,9 @@
    "description": "Carex duriuscula, the needleleaf sedge, is a small sedge of dry steppes and cold grasslands from Siberia and Mongolia to the western prairies of North America. It spreads by thin runners into low swards of stiff, thread-like leaves only 5 to 20 cm tall, with small brownish flower spikes in spring. It is typical of the relict steppes of Yakutia, which preserve the plants of the Ice Age mammoth steppe, the cold, dry grassland that fed mammoths, woolly rhinos, bison and horses across northern Eurasia."
   },
   {
-   "id": "kobresia_myosuroides",
-   "commonName": "Bellard's kobresia",
-   "scientificName": "Kobresia myosuroides",
+   "id": "carex_myosuroides",
+   "commonName": "Bellard's bog sedge",
+   "scientificName": "Carex myosuroides",
    "group": "Sedge",
    "firstAge": "Quaternary",
    "lastAge": "",
@@ -3276,7 +3276,7 @@
    "lookBasis": "known",
    "tint": "#B0A870",
    "size": 0.7,
-   "description": "Kobresia myosuroides, Bellard's kobresia, is a small, densely tufted sedge of wind-swept ridges, dry tundra and alpine meadows around the Northern Hemisphere, from the Alps and the Himalaya to Siberia, Alaska and the Rocky Mountains. Its wiry leaves, a few centimetres to about 30 cm tall, grow in firm turfs that hold thin, frozen soils together, and its slender brown flower spikes look like a mouse's tail. It was common on the cold steppes of the Ice Ages, and on the Tibetan Plateau its relatives form vast pastures for yaks."
+   "description": "Carex myosuroides (formerly Kobresia myosuroides), Bellard's bog sedge, is a small, densely tufted sedge of wind-swept ridges, dry tundra and alpine meadows around the Northern Hemisphere, from the Alps and the Himalaya to Siberia, Alaska and the Rocky Mountains. Its wiry leaves, a few centimetres to about 30 cm tall, grow in firm turfs that hold thin, frozen soils together, and its slender brown flower spikes look like a mouse's tail. It was common on the cold steppes of the Ice Ages, and on the Tibetan Plateau its relatives form vast pastures for yaks."
   },
   {
    "id": "artemisia",
@@ -3470,7 +3470,7 @@
    "lookBasis": "known",
    "tint": "#FFFFFF",
    "size": 0.8,
-   "description": "Mountain avens (Dryas octopetala) is a low, creeping evergreen shrub of the rose family of the Arctic and of high mountains across the Northern Hemisphere. Its white flowers have usually eight petals and follow the sun, warming the insects that visit them, Its leaves are so common in late-glacial lake sediments of Scandinavia that the cold spells of the end of the last Ice Age, including the Younger Dryas about 12,900 to 11,700 years ago, are named after it."
+   "description": "Mountain avens (Dryas octopetala) is a low, creeping evergreen shrub of the rose family of the Arctic and of high mountains across the Northern Hemisphere. Its white flowers have usually eight petals and follow the sun, warming the insects that visit them. Its leaves are so common in late-glacial lake sediments of Scandinavia that the cold spells of the end of the last Ice Age, including the Younger Dryas about 12,900 to 11,700 years ago, are named after it."
   },
   {
    "id": "salix_arctica",
@@ -3545,7 +3545,7 @@
    "commonName": "Peat moss",
    "scientificName": "Sphagnum",
    "group": "Moss",
-   "firstAge": "Permian",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "ground",
    "terrains": [
@@ -3765,7 +3765,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#A890D0",
-   "shape": "Allium",
+   "shape": "Daisy",
    "tall": 1.05,
    "wide": 0.9,
    "lookBasis": "known",
@@ -3826,7 +3826,7 @@
    "commonName": "Banksia",
    "scientificName": "Banksia",
    "group": "Flowering plant",
-   "firstAge": "Neogene",
+   "firstAge": "Paleogene",
    "lastAge": "",
    "layer": "ground",
    "terrains": [
@@ -3850,7 +3850,7 @@
    "commonName": "Holly",
    "scientificName": "Ilex",
    "group": "Flowering plant",
-   "firstAge": "Paleogene",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "ground",
    "terrains": [
@@ -3997,7 +3997,7 @@
    "id": "ediacaran_matground",
    "commonName": "Microbial matground",
    "scientificName": "Cyanobacterial mats ('elephant skin' texture)",
-   "group": "Cyanobacteria",
+   "group": "Microbial mat",
    "firstAge": "Ediacaran",
    "lastAge": "Ordovician",
    "layer": "under",
@@ -4010,15 +4010,15 @@
    "tall": 0.8,
    "wide": 1.4,
    "lookBasis": "known",
-   "tint": "#FFFFFF",
+   "tint": "#78784C",
    "size": 1.0,
    "description": "A matground was a seafloor sealed by a tough, leathery film of microbes, mainly cyanobacteria, bound with slime. In the Ediacaran, over 550 million years ago, such mats covered much of the shallow seabed, and their fossils show a wrinkled \u2018elephant skin\u2019 texture on rock surfaces. Early animals such as Dickinsonia lived and fed on them, and the mats helped cast their bodies in sand, as at the Ediacara Hills of South Australia. In the Cambrian, grazing and burrowing animals broke the mats up, a change called the Cambrian substrate revolution."
   },
   {
    "id": "stromatolites",
    "commonName": "Stromatolites",
-   "scientificName": "Cyanobacterial mats",
-   "group": "Cyanobacteria",
+   "scientificName": "Stromatolites (layered microbialites)",
+   "group": "Microbialite",
    "firstAge": "Ediacaran",
    "lastAge": "",
    "layer": "under",
@@ -4048,8 +4048,8 @@
    ],
    "forests": [],
    "form": "Coralline",
-   "tall": 1.15,
-   "wide": 0.95,
+   "tall": 1.01,
+   "wide": 0.9,
    "lookBasis": "known",
    "tint": "#C8B090",
    "size": 0.9,
@@ -4059,9 +4059,9 @@
    "id": "receptaculites",
    "commonName": "Receptaculites",
    "scientificName": "Receptaculites oweni",
-   "group": "Calcareous alga",
+   "group": "Receptaculitid",
    "firstAge": "Ordovician",
-   "lastAge": "Permian",
+   "lastAge": "Devonian",
    "layer": "under",
    "terrains": [
     "Seabed"
@@ -4073,13 +4073,13 @@
    "lookBasis": "known",
    "tint": "#D8C8A0",
    "size": 1.1,
-   "description": "Receptaculites is a puzzling fossil nicknamed the \u2018sunflower coral\u2019, though it is no coral: its rounded, saucer- or pear-shaped body, up to about 30 cm across, is built of small diamond-shaped plates set in crossing spirals like seeds in a sunflower head. Receptaculitids lived on Palaeozoic seafloors from the Ordovician onward, and most researchers now take them for large calcareous green algae related to dasyclads, though some have argued for sponges. Receptaculites oweni is common in the Ordovician Galena dolomite of Wisconsin and Illinois."
+   "description": "Receptaculites is a puzzling fossil nicknamed the \u2018sunflower coral\u2019, though it is no coral: its rounded, saucer- or pear-shaped body, up to about 30 cm across, is built of small diamond-shaped plates set in crossing spirals like seeds in a sunflower head. Receptaculitids lived on Palaeozoic seafloors from the Ordovician onward, but what they were is still unresolved: many have compared them with dasyclad green algae, others with sponges. Receptaculites oweni is common in the Ordovician Galena dolomite of Wisconsin and Illinois."
   },
   {
    "id": "solenopora",
    "commonName": "Solenopora",
    "scientificName": "Solenopora",
-   "group": "Red alga",
+   "group": "Demosponge",
    "firstAge": "Ordovician",
    "lastAge": "Cretaceous",
    "layer": "under",
@@ -4093,7 +4093,7 @@
    "lookBasis": "known",
    "tint": "#D89898",
    "size": 1.0,
-   "description": "Solenopora was a calcified red alga, or a group of similar fossils, that grew as rounded nodules and crusts of tightly packed microscopic tubes, its growth layers visible like tree rings. It appears in the Ordovician and is found into the Mesozoic, and in the Ordovician it was an important reef builder. Some fossils once placed in Solenopora have since been reassigned to sponges. Solenopora jurassica, the \u2018beetroot stone\u2019 from the Jurassic of the Cotswolds in England, still keeps a pink-red colour from its original pigments."
+   "description": "Solenopora is a fossil of rounded nodules and crusts built of tightly packed microscopic tubes, its growth layers visible like tree rings. It appears in the Ordovician, when it was an important reef builder, and fossils placed in it are found into the Mesozoic. For over a century it was taken for a calcified red alga, but a 2004 study of its Ordovician type species showed it to be a chaetetid, a demosponge with a lime skeleton of fine tubes; many fossils once placed in Solenopora belong to other groups. Solenopora jurassica, the \u2018beetroot stone\u2019 from the Jurassic of the Cotswolds in England, keeps a pink-red colour from its original pigments and may still be a red alga."
   },
   {
    "id": "anchicodium",
@@ -4401,7 +4401,7 @@
    "id": "spirogyra",
    "commonName": "Filamentous algae",
    "scientificName": "Spirogyra",
-   "group": "Green alga",
+   "group": "Conjugating green alga",
    "firstAge": "Carboniferous",
    "lastAge": "",
    "layer": "under",
@@ -4422,7 +4422,7 @@
    "commonName": "Stonewort",
    "scientificName": "Chara",
    "group": "Charophyte",
-   "firstAge": "Silurian",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -4462,7 +4462,7 @@
    "commonName": "Nitella",
    "scientificName": "Nitella",
    "group": "Charophyte",
-   "firstAge": "Carboniferous",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -4482,7 +4482,7 @@
    "commonName": "Quillwort",
    "scientificName": "Isoetes",
    "group": "Lycopsid",
-   "firstAge": "Triassic",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -4523,7 +4523,7 @@
    "commonName": "Tape grass",
    "scientificName": "Vallisneria",
    "group": "Flowering plant",
-   "firstAge": "Neogene",
+   "firstAge": "Paleogene",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -4643,7 +4643,7 @@
    "id": "prototaxites",
    "commonName": "Prototaxites",
    "scientificName": "Prototaxites loganii",
-   "group": "Fungus",
+   "group": "Nematophyte",
    "firstAge": "Silurian",
    "lastAge": "Devonian",
    "layer": "under",
@@ -5696,7 +5696,7 @@
    "commonName": "Chocolate tube slime",
    "scientificName": "Stemonitis",
    "group": "Slime mould",
-   "firstAge": "Neogene",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -5797,7 +5797,7 @@
    "id": "thrombolites",
    "commonName": "Thrombolites",
    "scientificName": "Thrombolites (clotted microbialites)",
-   "group": "Cyanobacteria",
+   "group": "Microbialite",
    "firstAge": "Cambrian",
    "lastAge": "",
    "layer": "under",
@@ -5817,7 +5817,7 @@
    "id": "girvanella",
    "commonName": "Girvanella",
    "scientificName": "Girvanella",
-   "group": "Cyanobacteria",
+   "group": "Cyanobacterium",
    "firstAge": "Cambrian",
    "lastAge": "Cretaceous",
    "layer": "under",
@@ -5837,7 +5837,7 @@
    "id": "renalcis",
    "commonName": "Renalcis",
    "scientificName": "Renalcis",
-   "group": "Cyanobacteria",
+   "group": "Calcimicrobe",
    "firstAge": "Cambrian",
    "lastAge": "Devonian",
    "layer": "under",
@@ -5846,8 +5846,8 @@
    ],
    "forests": [],
    "form": "Coralline",
-   "tall": 1.0,
-   "wide": 1.0,
+   "tall": 1.01,
+   "wide": 0.91,
    "lookBasis": "known",
    "tint": "#B8A890",
    "size": 1.0,
@@ -5857,7 +5857,7 @@
    "id": "margaretia",
    "commonName": "Margaretia",
    "scientificName": "Margaretia dorus",
-   "group": "Green alga",
+   "group": "Hemichordate",
    "firstAge": "Cambrian",
    "lastAge": "Cambrian",
    "layer": "under",
@@ -5869,15 +5869,15 @@
    "tall": 1.2,
    "wide": 0.95,
    "lookBasis": "known",
-   "tint": "#6A9A50",
+   "tint": "#9A8A66",
    "size": 1.1,
-   "description": "Margaretia dorus is a fossil from the Burgess Shale of British Columbia, about 508 million years old, in the Middle Cambrian. It forms long, branching, tube-like strands up to tens of centimetres long, their surface dotted with rows of small holes, preserved as dark carbon films. For decades it was taken for a green alga, likened to living siphonous seaweeds; but a 2020 study argued that these are in fact the perforated tubes built and lived in by the acorn worm Oesia, a distant relative of the vertebrates."
+   "description": "Margaretia dorus is a fossil from the Burgess Shale of British Columbia, about 508 million years old, in the Middle Cambrian. It forms long, branching, tube-like strands up to tens of centimetres long, their surface dotted with rows of small holes, preserved as dark carbon films. For decades it was taken for a green alga, likened to living siphonous seaweeds; but a 2016 study argued that these are in fact the perforated tubes built and lived in by the acorn worm Oesia, a distant relative of the vertebrates."
   },
   {
    "id": "dalyia",
    "commonName": "Dalyia",
    "scientificName": "Dalyia racemata",
-   "group": "Green alga",
+   "group": "Hemichordate",
    "firstAge": "Cambrian",
    "lastAge": "Cambrian",
    "layer": "under",
@@ -5889,9 +5889,9 @@
    "tall": 1.0,
    "wide": 1.1,
    "lookBasis": "known",
-   "tint": "#5A8A40",
+   "tint": "#9A8A68",
    "size": 1.0,
-   "description": "Dalyia racemata is a small, bushy fossil seaweed from the Burgess Shale of British Columbia, about 508 million years old, in the Middle Cambrian. Only a few centimetres tall, it has slender stems that branch again and again into fine twigs, preserved as dark carbon films on the shale. Charles Walcott described it in 1919, and it is usually placed among the green algae, although with so few details preserved its exact group is uncertain. Algae like it fed the grazers of the Burgess Shale sea floor."
+   "description": "Dalyia racemata is a small, bushy fossil from the Burgess Shale of British Columbia, about 508 million years old, in the Middle Cambrian. Only a few centimetres tall, it has slender stems that branch again and again into fine twigs, preserved as dark carbon films on the shale. Charles Walcott described it in 1919 as an alga, but a 2015 restudy found it to be no alga at all: the branching twigs are the tubes of a colony of pterobranchs, tiny filter-feeding relatives of acorn worms."
   },
   {
    "id": "waputikia",
@@ -5917,8 +5917,8 @@
    "id": "cambrian_lake_mats",
    "commonName": "Freshwater microbial mats",
    "scientificName": "Cyanobacterial mats",
-   "group": "Cyanobacteria",
-   "firstAge": "Cambrian",
+   "group": "Microbial mat",
+   "firstAge": "Ediacaran",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -5937,7 +5937,7 @@
    "id": "mastopora",
    "commonName": "Mastopora",
    "scientificName": "Mastopora",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Ordovician",
    "lastAge": "Silurian",
    "layer": "under",
@@ -5996,8 +5996,8 @@
   {
    "id": "medusaegraptus",
    "commonName": "Medusaegraptus",
-   "scientificName": "Medusaegraptus",
-   "group": "Brown alga",
+   "scientificName": "Medusaegraptus mirabilis",
+   "group": "Dasyclad",
    "firstAge": "Silurian",
    "lastAge": "Devonian",
    "layer": "under",
@@ -6011,13 +6011,13 @@
    "lookBasis": "inferred",
    "tint": "#5A6A3A",
    "size": 1.0,
-   "description": "Medusaegraptus is a fossil seaweed from the Silurian and Devonian, first described from the Silurian of New York and later found in North America and Europe. Its fossils are dark carbon films of long, ribbon-like or thread-like branches spreading from a base, like the snaky hair of Medusa, and they were first mistaken for graptolites, hence the \u2018graptus\u2019 in its name. It had no lime skeleton, and so it is known only from rocks of exceptional preservation; it is usually taken for an alga, possibly a brown alga, but its true group is uncertain."
+   "description": "Medusaegraptus is a fossil seaweed from the Silurian and Devonian, first described from the Silurian of New York and later found in North America and Europe. Its fossils are dark carbon films of long, ribbon-like or thread-like branches spreading from a base, like the snaky hair of Medusa, and they were first mistaken for graptolites, hence the \u2018graptus\u2019 in its name. It had no lime skeleton, and so it is known only from rocks of exceptional preservation; a 1990 study showed it to be a dasyclad, a green alga of the order Dasycladales that never calcified."
   },
   {
    "id": "protosalvinia",
    "commonName": "Protosalvinia",
    "scientificName": "Protosalvinia",
-   "group": "Brown alga",
+   "group": "Alga",
    "firstAge": "Devonian",
    "lastAge": "Devonian",
    "layer": "under",
@@ -6031,21 +6031,22 @@
    "lookBasis": "known",
    "tint": "#6A5A30",
    "size": 1.0,
-   "description": "Protosalvinia is a puzzling fossil from Late Devonian black shales of eastern North America, such as the Ohio and Huron shales. It was a small, flat, forked or lobed body up to a few centimetres across with a thick, cuticle-like wall, and inside sunken pits it made spores in tetrads, groups of four, just like land plants. It was named after the water fern Salvinia, but most now see it as a seaweed, perhaps a brown alga with pits like those of wracks. It is so abundant in places that it is used to date and correlate the shales."
+   "description": "Protosalvinia is a puzzling fossil from Late Devonian black shales of eastern North America, such as the Ohio and Huron shales. It was a small, flat, forked or lobed body up to a few centimetres across with a thick, cuticle-like wall, and inside sunken pits it made spores in tetrads, groups of four, just like land plants. It was named after the water fern Salvinia, and its group is still argued: it has been seen as a brown alga with pits like those of wracks, while its spore tetrads point others toward land plants. It is so abundant in places that it is used to date and correlate the shales."
   },
   {
    "id": "nematothallus",
    "commonName": "Nematothallus",
    "scientificName": "Nematothallus",
-   "group": "Cyanobacteria",
+   "group": "Nematophyte",
    "firstAge": "Silurian",
    "lastAge": "Devonian",
    "layer": "under",
    "terrains": [
+    "Rock",
     "Lakebed"
    ],
    "forests": [],
-   "form": "Mat",
+   "form": "Cushion",
    "tall": 0.8,
    "wide": 0.9,
    "lookBasis": "inferred",
@@ -6117,7 +6118,7 @@
    "id": "mizzia",
    "commonName": "Mizzia",
    "scientificName": "Mizzia",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Permian",
    "lastAge": "Permian",
    "layer": "under",
@@ -6157,7 +6158,7 @@
    "id": "diplopora",
    "commonName": "Diplopora",
    "scientificName": "Diplopora annulata",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Triassic",
    "lastAge": "Triassic",
    "layer": "under",
@@ -6174,10 +6175,10 @@
    "description": "Diplopora annulata is a fossil dasyclad, a green alga of the order Dasycladales, from the Middle Triassic of the western Tethys. It grew as upright, ringed cylinders millimetres thick and centimetres long, a central stalk wrapped in whorls of branches, all encased in lime with rows of pores where the branches ran. In warm lagoons it grew in such numbers that its tubes make up whole limestones, notably the Wetterstein Limestone of the Northern Alps, the rock of the Zugspitze, Germany\u2019s highest mountain, and the platforms of the Dolomites."
   },
   {
-   "id": "clypeina",
-   "commonName": "Clypeina",
-   "scientificName": "Clypeina jurassica",
-   "group": "Green alga",
+   "id": "aloisalthella_sulcata",
+   "commonName": "Aloisalthella",
+   "scientificName": "Aloisalthella sulcata",
+   "group": "Dasyclad",
    "firstAge": "Jurassic",
    "lastAge": "Cretaceous",
    "layer": "under",
@@ -6191,14 +6192,14 @@
    "lookBasis": "inferred",
    "tint": "#8AA060",
    "size": 0.9,
-   "description": "Clypeina jurassica is a fossil dasyclad, a green alga of the order Dasycladales, from the Late Jurassic and earliest Cretaceous of the Tethys. Its tiny stalk carried whorls of fused, club-shaped branches that formed shallow calcified cups or shields, each a millimetre or two across, stacked one above the next; the name comes from Latin clypeus, \u2018shield\u2019. It thrived in warm, shallow lagoons on carbonate platforms, and is so widespread and short-lived that geologists use it to date Late Jurassic limestones from the Alps to the Middle East."
+   "description": "Aloisalthella sulcata, long known as Clypeina jurassica, is a fossil dasyclad, a green alga of the order Dasycladales, from the Late Jurassic and earliest Cretaceous of the Tethys. Its tiny stalk carried whorls of fused, club-shaped branches that formed shallow calcified cups or shields, each a millimetre or two across, stacked one above the next; its old name Clypeina comes from Latin clypeus, \u2018shield\u2019. It thrived in warm, shallow lagoons on carbonate platforms, and is so widespread and short-lived that geologists use it to date Late Jurassic limestones from the Alps to the Middle East."
   },
   {
    "id": "cayeuxia",
    "commonName": "Cayeuxia",
    "scientificName": "Cayeuxia",
-   "group": "Cyanobacteria",
-   "firstAge": "Jurassic",
+   "group": "Calcimicrobe",
+   "firstAge": "Ordovician",
    "lastAge": "Cretaceous",
    "layer": "under",
    "terrains": [
@@ -6206,18 +6207,18 @@
    ],
    "forests": [],
    "form": "Coralline",
-   "tall": 1.1,
-   "wide": 1.15,
+   "tall": 1.01,
+   "wide": 0.92,
    "lookBasis": "known",
    "tint": "#B8A890",
    "size": 1.0,
-   "description": "Cayeuxia is a fossil from the shallow, warm seas of the Jurassic and Cretaceous, named after the French geologist Lucien Cayeux. It forms small tufts and fans, a few millimetres to a couple of centimetres across, of calcified tubes that branch and spread upwards like a bush; it often grew around shell fragments into rounded nodules. Whether it was a cyanobacterium or a siphonous green alga related to Halimeda and Udotea has long been argued. It is common in the lagoonal limestones of the Tethys, from the Alps to the Middle East."
+   "description": "Cayeuxia is a fossil from the shallow, warm seas of the Ordovician to the Cretaceous, named after the French geologist Lucien Cayeux. It forms small tufts and fans, a few millimetres to a couple of centimetres across, of calcified tubes that branch and spread upwards like a bush; it often grew around shell fragments into rounded nodules. Whether it was a cyanobacterium or a siphonous green alga related to Halimeda and Udotea has long been argued. It is common in the lagoonal limestones of the Tethys, from the Alps to the Middle East."
   },
   {
    "id": "clavator",
    "commonName": "Clavator",
    "scientificName": "Clavator harrisii",
-   "group": "Green alga",
+   "group": "Charophyte",
    "firstAge": "Cretaceous",
    "lastAge": "Cretaceous",
    "layer": "under",
@@ -6277,8 +6278,8 @@
    "id": "acetabularia",
    "commonName": "Mermaid's wineglass",
    "scientificName": "Acetabularia",
-   "group": "Green alga",
-   "firstAge": "Cretaceous",
+   "group": "Dasyclad",
+   "firstAge": "Paleogene",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -6346,8 +6347,8 @@
    ],
    "forests": [],
    "form": "Bubble",
-   "tall": 1.2,
-   "wide": 0.9,
+   "tall": 1.05,
+   "wide": 1.0,
    "lookBasis": "known",
    "tint": "#3A8A60",
    "size": 1.0,
@@ -7193,7 +7194,6 @@
    "form": "Broadleaf",
    "shape": "Open",
    "rarity": 1.0,
-   "crown": "#D83030",
    "blossom": "#E02828",
    "tall": 0.85,
    "wide": 1.1,
@@ -7248,7 +7248,6 @@
    "form": "Broadleaf",
    "shape": "Spreading",
    "rarity": 1.0,
-   "crown": "#C060A0",
    "blossom": "#C8409A",
    "tall": 0.9,
    "wide": 1.0,
@@ -7303,7 +7302,6 @@
    "form": "Broadleaf",
    "shape": "Emergent",
    "rarity": 1.0,
-   "crown": "#F05A28",
    "blossom": "#F04A20",
    "tall": 1.0,
    "wide": 0.9,
@@ -7361,10 +7359,9 @@
    "form": "Broadleaf",
    "shape": "Round",
    "rarity": 1.0,
-   "crown": "#F0D040",
+   "blossom": "#F4D838",
    "fruit": "#C89050",
    "fruitForm": "Pod",
-   "blossom": "#F4D838",
    "tall": 0.95,
    "wide": 1.05,
    "lookBasis": "known",
@@ -7619,7 +7616,6 @@
    "form": "Broadleaf",
    "shape": "Round",
    "rarity": 1.0,
-   "crown": "#F4F2EA",
    "fruit": "#F4F0E4",
    "fruitForm": "Catkin",
    "tall": 1.2,
@@ -8200,7 +8196,7 @@
    "form": "GroundFern",
    "shape": "Thicket",
    "fruit": "#CC8A38",
-   "fruitForm": "Sori",
+   "fruitForm": "Sporangia",
    "tall": 1.2,
    "wide": 1.1,
    "lookBasis": "known",
@@ -8591,8 +8587,8 @@
    "commonName": "Sphenopteris",
    "scientificName": "Sphenopteris",
    "group": "Fern",
-   "firstAge": "Carboniferous",
-   "lastAge": "Jurassic",
+   "firstAge": "Devonian",
+   "lastAge": "Cretaceous",
    "layer": "ground",
    "terrains": [
     "FernPrairie",
@@ -8610,14 +8606,14 @@
    "lookBasis": "inferred",
    "tint": "#A8D088",
    "size": 1.0,
-   "description": "Sphenopteris is a form genus, a name palaeobotanists use for fossil fern-like foliage of a particular shape rather than for one natural group. Its fronds are finely divided into small, lobed leaflets narrowed to a wedge at the base, the meaning of the name, \u2018wedge fern\u2019. Such leaves were produced by both true ferns and seed ferns, including Lyginopteris, and occur from the Carboniferous coal swamps into the Mesozoic. They are among the most common plant fossils split from coal-measure shales."
+   "description": "Sphenopteris is a form genus, a name palaeobotanists use for fossil fern-like foliage of a particular shape rather than for one natural group. Its fronds are finely divided into small, lobed leaflets narrowed to a wedge at the base, the meaning of the name, \u2018wedge fern\u2019. Such leaves were produced by both true ferns and seed ferns, including Lyginopteris, and occur from the Late Devonian to the Cretaceous, most abundantly in the Carboniferous coal swamps. They are among the most common plant fossils split from coal-measure shales."
   },
   {
    "id": "autunia",
    "commonName": "Autunia",
    "scientificName": "Autunia conferta (Callipteris)",
    "group": "Seed fern",
-   "firstAge": "Permian",
+   "firstAge": "Carboniferous",
    "lastAge": "Permian",
    "layer": "ground",
    "terrains": [
@@ -8635,7 +8631,7 @@
    "lookBasis": "known",
    "tint": "#A8C080",
    "size": 1.1,
-   "description": "Autunia conferta, long known by its leaf name Callipteris conferta, is an extinct peltasperm seed fern of the Early Permian, named after Autun in France, whose rocks gave the old European stage name Autunian. Its stiff, once- or twice-divided fronds had leaflets attached along their whole base, and its seeds were carried on small fertile organs. Tolerant of seasonal drought, it spread widely as climates dried after the Carboniferous coal swamps, and its first appearance was long used by geologists to mark the base of the Permian in Europe."
+   "description": "Autunia conferta, long known by its leaf name Callipteris conferta, is an extinct peltasperm seed fern of the latest Carboniferous and Early Permian, named after Autun in France, whose rocks gave the old European stage name Autunian. Its stiff, once- or twice-divided fronds had leaflets attached along their whole base, and its seeds were carried on small fertile organs. Tolerant of seasonal drought, it spread widely as climates dried after the Carboniferous coal swamps, and its first appearance was long used by geologists to mark the base of the Permian in Europe."
   },
   {
    "id": "phyllotheca",
@@ -8788,7 +8784,7 @@
    "id": "yuknessia",
    "commonName": "Yuknessia",
    "scientificName": "Yuknessia simplex",
-   "group": "Green alga",
+   "group": "Hemichordate",
    "firstAge": "Cambrian",
    "lastAge": "Cambrian",
    "layer": "under",
@@ -8800,7 +8796,7 @@
    "tall": 1.1,
    "wide": 0.9,
    "lookBasis": "known",
-   "tint": "#5A8A48",
+   "tint": "#A09070",
    "size": 1.0,
    "description": "Yuknessia simplex is a Middle Cambrian fossil from the Burgess Shale of British Columbia, about 508 million years old, named after nearby Mount Yukness. It consists of tufts of long, unbranched strands, a few centimetres tall, rising from a common base. Charles Walcott described it in 1919 as a green alga, but a 2015 study of new specimens from Canada and Utah suggested instead that these may be the tubes of a colonial pterobranch, a small relative of acorn worms, a reminder of how hard simple fossils are to identify."
   },
@@ -8870,7 +8866,7 @@
    "commonName": "Botryococcus",
    "scientificName": "Botryococcus braunii",
    "group": "Green alga",
-   "firstAge": "Ordovician",
+   "firstAge": "Carboniferous",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -8929,7 +8925,7 @@
    "id": "cyclocrinites",
    "commonName": "Cyclocrinites",
    "scientificName": "Cyclocrinites",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Ordovician",
    "lastAge": "Silurian",
    "layer": "under",
@@ -8949,7 +8945,7 @@
    "id": "chaetocladus",
    "commonName": "Chaetocladus",
    "scientificName": "Chaetocladus",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Ordovician",
    "lastAge": "Silurian",
    "layer": "under",
@@ -8989,7 +8985,7 @@
    "id": "thalassocystis",
    "commonName": "Thalassocystis",
    "scientificName": "Thalassocystis striata",
-   "group": "Alga",
+   "group": "Green alga",
    "firstAge": "Silurian",
    "lastAge": "Silurian",
    "layer": "under",
@@ -9003,13 +8999,13 @@
    "lookBasis": "known",
    "tint": "#7A8A40",
    "size": 1.0,
-   "description": "Thalassocystis striata is an extinct seaweed known from compressed carbon films in Silurian marine rocks. It grew as clusters of elongated, bladder- or sac-like fronds marked by fine lengthwise striations, which may have rested on or risen from the shallow sea floor; its name means \u2018sea bladder\u2019. Like many early Paleozoic seaweeds preserved only as flattened films, it lacks the cellular detail needed to place it firmly, and it has been compared with both brown and green algae."
+   "description": "Thalassocystis striata is an extinct seaweed known from compressed carbon films in Silurian marine rocks. It grew as clusters of elongated, bladder- or sac-like fronds marked by fine lengthwise striations, which may have rested on or risen from the shallow sea floor; its name means \u2018sea bladder\u2019. Like many early Paleozoic seaweeds preserved only as flattened films, it was long hard to place, but a 2021 study grouped it with Codium-like green algae of the order Bryopsidales."
   },
   {
    "id": "inopinatella",
    "commonName": "Inopinatella",
    "scientificName": "Inopinatella lawsonii",
-   "group": "Alga",
+   "group": "Dasyclad",
    "firstAge": "Silurian",
    "lastAge": "Silurian",
    "layer": "under",
@@ -9023,15 +9019,15 @@
    "lookBasis": "known",
    "tint": "#7A8040",
    "size": 1.1,
-   "description": "Inopinatella lawsonii is an extinct seaweed known from Silurian marine rocks, preserved as thin carbon films. It had a fan-shaped body that spread out from a narrow base into a broad, flat, finely divided blade, perhaps anchored to the sea floor by a small holdfast. Its name comes from the Latin for \u2018unexpected\u2019. As with many early Paleozoic algae known only as flattened impressions, its exact relationships are unclear, but it shows that sizeable, complex seaweeds were growing in Silurian seas."
+   "description": "Inopinatella lawsonii is an extinct seaweed known only from the Aymestry Limestone near Aymestrey, on the English\u2013Welsh border, about 425 million years old, from the late Silurian. It is preserved as thin carbon films of slender, threadlike stems about a third of a millimetre wide and several centimetres long, ringed at regular intervals by whorls of usually four short side branches, each forking in two, with a tuft of finer branches at the tip. Its name comes from the Latin for \u2018unexpected\u2019. Described in 1971, it recalls a young stage of the living Neomeris and has been interpreted as a dasyclad green alga that never calcified, a glimpse of the soft, unlimed relatives of the lime-sheathed dasyclads."
   },
   {
    "id": "leveillites",
-   "commonName": "Leveillites",
-   "scientificName": "Leveillites",
+   "commonName": "Leveilleites",
+   "scientificName": "Leveilleites hartnageli",
    "group": "Alga",
-   "firstAge": "Silurian",
-   "lastAge": "Devonian",
+   "firstAge": "Ordovician",
+   "lastAge": "Silurian",
    "layer": "under",
    "terrains": [
     "Seabed"
@@ -9043,7 +9039,7 @@
    "lookBasis": "inferred",
    "tint": "#6A6A38",
    "size": 1.2,
-   "description": "Leveillites is an extinct seaweed of the Silurian and Devonian, known from carbon films of long, strap-like, sometimes forking fronds that could reach considerable lengths in shallow marine settings. Such ribbon-shaped fronds suggest a large, kelp-like habit, swaying in the water above the sea floor. Like most early Paleozoic algae preserved only as flattened impressions, its relationships are uncertain; it may have been a brown or a red alga, or belonged to a lineage with no living members."
+   "description": "Leveilleites hartnageli is an extinct seaweed first described in 1923 from Ordovician rocks of southern Ontario, Canada, and later found in great numbers in the Kalana Lagerst\u00e4tte of Estonia, from the early Silurian about 438 million years ago. It is preserved as carbon films of small, bushy thalli up to about 7 cm tall: a main axis 1\u20132 mm wide bearing some 10 to 20 side branches, which branch again into finer branchlets. It grew on both sides of the ancient Iapetus Ocean, in the shallow seas of Laurentia and Baltica. Like most early Palaeozoic algae preserved only as flattened films, its relationships are uncertain, but it has been tentatively placed among the red algae."
   },
   {
    "id": "pachytheca",
@@ -9171,7 +9167,7 @@
    "id": "koninckopora",
    "commonName": "Koninckopora",
    "scientificName": "Koninckopora",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Carboniferous",
    "lastAge": "Carboniferous",
    "layer": "under",
@@ -9211,7 +9207,7 @@
    "id": "anthracoporella",
    "commonName": "Anthracoporella",
    "scientificName": "Anthracoporella spectabilis",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Carboniferous",
    "lastAge": "Permian",
    "layer": "under",
@@ -9230,10 +9226,10 @@
   {
    "id": "tubiphytes",
    "commonName": "Tubiphytes",
-   "scientificName": "Tubiphytes obscurus",
-   "group": "Calcimicrobe",
+   "scientificName": "Shamovella obscura (Tubiphytes obscurus)",
+   "group": "Problematicum",
    "firstAge": "Carboniferous",
-   "lastAge": "Jurassic",
+   "lastAge": "Triassic",
    "layer": "under",
    "terrains": [
     "Seabed"
@@ -9245,13 +9241,13 @@
    "lookBasis": "known",
    "tint": "#C8B898",
    "size": 1.1,
-   "description": "Tubiphytes is an enigmatic encrusting fossil of the Carboniferous to Jurassic, made of dark, fine-grained lime built up in irregular knobs and finger-like growths a few millimetres across around a central tube. Its makers are still uncertain: it has been interpreted as a calcified microbe, an alga, a foraminiferan or the crust of another organism. It was a major reef builder in the Permian, binding sponges together, most famously in the Capitan Reef now exposed in the Guadalupe Mountains of Texas and New Mexico, including El Capitan."
+   "description": "Tubiphytes is an enigmatic encrusting fossil of the Carboniferous to Triassic, made of dark, fine-grained lime built up in irregular knobs and finger-like growths a few millimetres across around a central tube. Its makers are still uncertain: it has been interpreted as a calcified microbe, an alga, a foraminiferan or the crust of another organism. It was a major reef builder in the Permian, binding sponges together, most famously in the Capitan Reef now exposed in the Guadalupe Mountains of Texas and New Mexico, including El Capitan."
   },
   {
    "id": "archaeolithoporella",
    "commonName": "Archaeolithoporella",
    "scientificName": "Archaeolithoporella",
-   "group": "Red alga",
+   "group": "Calcimicrobe",
    "firstAge": "Permian",
    "lastAge": "Permian",
    "layer": "under",
@@ -9260,12 +9256,12 @@
    ],
    "forests": [],
    "form": "Coralline",
-   "tall": 0.75,
-   "wide": 1.3,
+   "tall": 1.01,
+   "wide": 1.05,
    "lookBasis": "known",
    "tint": "#C08888",
    "size": 1.1,
-   "description": "Archaeolithoporella is an extinct encrusting organism of the Permian, known from thin, wavy, layered crusts of fine lime a fraction of a millimetre thick, stacked in sheets that coated and cemented other reef dwellers. It was one of the chief binders of Permian reefs, together with Tubiphytes and sponges, most famously in the Capitan Reef of Texas and New Mexico. It is usually interpreted as a red alga, perhaps related to the living coralline algae that cement reefs today, though some researchers have suggested a microbial origin."
+   "description": "Archaeolithoporella is an extinct encrusting organism of the Permian, known from thin, wavy, layered crusts of fine lime a fraction of a millimetre thick, stacked in sheets that coated and cemented other reef dwellers. It was one of the chief binders of Permian reefs, together with Tubiphytes and sponges, most famously in the Capitan Reef of Texas and New Mexico. It was long interpreted as a red alga, perhaps related to the living coralline algae that cement reefs today, but recent studies place it among calcified cyanobacteria, and its nature is still debated."
   },
   {
    "id": "vendotaenia",
@@ -9401,8 +9397,8 @@
    ],
    "forests": [],
    "form": "Coralline",
-   "tall": 1.05,
-   "wide": 0.9,
+   "tall": 1.01,
+   "wide": 0.93,
    "lookBasis": "known",
    "tint": "#C0A888",
    "size": 0.9,
@@ -9421,8 +9417,8 @@
    ],
    "forests": [],
    "form": "Fan",
-   "tall": 0.85,
-   "wide": 0.9,
+   "tall": 1.01,
+   "wide": 0.94,
    "lookBasis": "inferred",
    "tint": "#B89C80",
    "size": 0.9,
@@ -9441,8 +9437,8 @@
    ],
    "forests": [],
    "form": "Calcareous",
-   "tall": 0.85,
-   "wide": 1.0,
+   "tall": 1.01,
+   "wide": 0.95,
    "lookBasis": "inferred",
    "tint": "#C8B494",
    "size": 0.8,
@@ -9461,8 +9457,8 @@
    ],
    "forests": [],
    "form": "Fingers",
-   "tall": 0.85,
-   "wide": 1.0,
+   "tall": 1.01,
+   "wide": 0.96,
    "lookBasis": "inferred",
    "tint": "#B8A486",
    "size": 0.9,
@@ -9471,8 +9467,8 @@
   {
    "id": "nuia",
    "commonName": "Nuia",
-   "scientificName": "Nuia siberica",
-   "group": "Calcareous alga",
+   "scientificName": "Nuia sibirica",
+   "group": "Calcimicrobe",
    "firstAge": "Cambrian",
    "lastAge": "Ordovician",
    "layer": "under",
@@ -9481,12 +9477,12 @@
    ],
    "forests": [],
    "form": "Calcareous",
-   "tall": 1.2,
-   "wide": 0.8,
+   "tall": 1.01,
+   "wide": 0.97,
    "lookBasis": "inferred",
    "tint": "#D0C4A0",
    "size": 0.7,
-   "description": "Nuia siberica is a tiny calcareous fossil of uncertain nature, usually treated as an alga or a calcified cyanobacterium, known from the late Cambrian and especially the Early Ordovician. Each specimen is a little cylinder of radiating calcite fibres around a central canal, only a few tenths of a millimetre thick. On warm, shallow shelves from Siberia to North America and China its broken rods piled up in such numbers that whole sandy shoals of Ordovician limestone are made of them."
+   "description": "Nuia sibirica is a tiny calcareous fossil of uncertain nature, usually treated as an alga or a calcified cyanobacterium, known from the late Cambrian and especially the Early Ordovician. Each specimen is a little cylinder of radiating calcite fibres around a central canal, only a few tenths of a millimetre thick. On warm, shallow shelves from Siberia to North America and China its broken rods piled up in such numbers that whole sandy shoals of Ordovician limestone are made of them."
   },
   {
    "id": "wahpia",
@@ -9541,8 +9537,8 @@
    ],
    "forests": [],
    "form": "Tuft",
-   "tall": 0.9,
-   "wide": 1.05,
+   "tall": 1.01,
+   "wide": 1.1,
    "lookBasis": "known",
    "tint": "#4A6A40",
    "size": 0.8,
@@ -9561,8 +9557,8 @@
    ],
    "forests": [],
    "form": "Mat",
-   "tall": 0.85,
-   "wide": 1.3,
+   "tall": 1.01,
+   "wide": 1.11,
    "lookBasis": "known",
    "tint": "#2E3A2A",
    "size": 1.1,
@@ -9620,7 +9616,7 @@
    "id": "gloeocapsomorpha",
    "commonName": "Gloeocapsomorpha",
    "scientificName": "Gloeocapsomorpha prisca",
-   "group": "Alga",
+   "group": "Green alga",
    "firstAge": "Ordovician",
    "lastAge": "Ordovician",
    "layer": "under",
@@ -9634,7 +9630,7 @@
    "lookBasis": "inferred",
    "tint": "#9A8A40",
    "size": 0.8,
-   "description": "Gloeocapsomorpha prisca is a colonial microbe of the Ordovician, known only from its fossil remains. Its colonies, a fraction of a millimetre across, were clusters of cells in thick, tough walls that floated or formed mats in shallow seas; whether it was a cyanobacterium or a green alga like the living Botryococcus is still argued. Its waxy remains piled up so thickly that they became kukersite, the organic-rich oil shale of northern Estonia, long mined and burned to make most of the country\u2019s electricity."
+   "description": "Gloeocapsomorpha prisca is a colonial microbe of the Ordovician, known only from its fossil remains. Its colonies, a fraction of a millimetre across, were clusters of cells in thick, tough walls that floated or formed mats in shallow seas; once thought a cyanobacterium, it is now generally taken for a green alga like the living Botryococcus, whose tough, waxy cell walls it shares. Its waxy remains piled up so thickly that they became kukersite, the organic-rich oil shale of northern Estonia, long mined and burned to make most of the country\u2019s electricity."
   },
   {
    "id": "hedstroemia",
@@ -9642,19 +9638,19 @@
    "scientificName": "Hedstroemia",
    "group": "Calcimicrobe",
    "firstAge": "Ordovician",
-   "lastAge": "Silurian",
+   "lastAge": "Permian",
    "layer": "under",
    "terrains": [
     "Seabed"
    ],
    "forests": [],
    "form": "Fingers",
-   "tall": 0.9,
-   "wide": 1.2,
+   "tall": 1.01,
+   "wide": 0.98,
    "lookBasis": "inferred",
    "tint": "#C4AE90",
    "size": 0.9,
-   "description": "Hedstroemia is a calcimicrobe, very probably a calcified cyanobacterium, known only from fossils in Ordovician and Silurian limestones. It grew as small rounded or fan-shaped colonies a few millimetres across, made of tightly packed, branching tubes that fork and spread outwards from the base, much like the living Rivularia. Such microbes coated grains and shells, bound reef rubble together and built small nodules on warm, shallow seafloors."
+   "description": "Hedstroemia is a calcimicrobe, very probably a calcified cyanobacterium, known only from fossils in Ordovician to Permian limestones. It grew as small rounded or fan-shaped colonies a few millimetres across, made of tightly packed, branching tubes that fork and spread outwards from the base, much like the living Rivularia. Such microbes coated grains and shells, bound reef rubble together and built small nodules on warm, shallow seafloors."
   },
   {
    "id": "ischadites",
@@ -9702,7 +9698,7 @@
    "scientificName": "Rhabdoporella",
    "group": "Dasyclad",
    "firstAge": "Ordovician",
-   "lastAge": "Carboniferous",
+   "lastAge": "Devonian",
    "layer": "under",
    "terrains": [
     "Seabed"
@@ -9781,8 +9777,8 @@
    "commonName": "Tasmanites",
    "scientificName": "Tasmanites",
    "group": "Prasinophyte",
-   "firstAge": "Ordovician",
-   "lastAge": "Jurassic",
+   "firstAge": "Ediacaran",
+   "lastAge": "Neogene",
    "layer": "under",
    "terrains": [
     "Seabed",
@@ -9795,7 +9791,7 @@
    "lookBasis": "known",
    "tint": "#C8A040",
    "size": 0.6,
-   "description": "Tasmanites is a prasinophyte, a primitive single-celled green alga, known from its tough-walled resting cysts, spheres a fraction of a millimetre across, in rocks from the Ordovician to the Jurassic and beyond. The cysts floated in the plankton and, after the alga\u2019s bloom, sank to the seafloor in vast numbers. Rich in a waxy, oily substance, they make up tasmanite, a Permian oil shale of Tasmania after which the genus is named, and are a major source of oil in other black shales worldwide."
+   "description": "Tasmanites is a prasinophyte, a primitive single-celled green alga, known from its tough-walled resting cysts, spheres a fraction of a millimetre across, in rocks from the late Precambrian to the Neogene. The cysts floated in the plankton and, after the alga\u2019s bloom, sank to the seafloor in vast numbers. Rich in a waxy, oily substance, they make up tasmanite, a Permian oil shale of Tasmania after which the genus is named, and are a major source of oil in other black shales worldwide."
   },
   {
    "id": "garwoodia",
@@ -9803,19 +9799,19 @@
    "scientificName": "Garwoodia",
    "group": "Calcimicrobe",
    "firstAge": "Ordovician",
-   "lastAge": "Carboniferous",
+   "lastAge": "Jurassic",
    "layer": "under",
    "terrains": [
     "Seabed"
    ],
    "forests": [],
    "form": "Tuft",
-   "tall": 0.85,
-   "wide": 1.0,
+   "tall": 1.01,
+   "wide": 0.99,
    "lookBasis": "inferred",
    "tint": "#B8A88A",
    "size": 0.9,
-   "description": "Garwoodia is a lime-encrusted microbe or alga known only from fossils in limestones of the Ordovician to the Carboniferous. It grew as small, bushy tufts and crusts of fine calcified filaments that branch repeatedly in a fan, often coating shells and pebbles on shallow, sunlit reef flats; experts still disagree whether it was a cyanobacterium or a green alga. The genus is named after the British geologist Edmund Garwood, who studied the lime-making algae of the Carboniferous limestone of northern England."
+   "description": "Garwoodia is a lime-encrusted microbe or alga known only from fossils in limestones of the Ordovician to the Jurassic. It grew as small, bushy tufts and crusts of fine calcified filaments that branch repeatedly in a fan, often coating shells and pebbles on shallow, sunlit reef flats; experts still disagree whether it was a cyanobacterium or a green alga. The genus is named after the British geologist Edmund Garwood, who studied the lime-making algae of the Carboniferous limestone of northern England."
   },
   {
    "id": "eohostimella",
@@ -9928,8 +9924,6 @@
    "forests": [],
    "form": "Horsetail",
    "shape": "Naked",
-   "fruit": "#E0B040",
-   "fruitForm": "Sporangia",
    "tall": 1.05,
    "wide": 1.05,
    "lookBasis": "inferred",
@@ -10054,27 +10048,27 @@
    "commonName": "Rothpletzella",
    "scientificName": "Rothpletzella",
    "group": "Calcimicrobe",
-   "firstAge": "Silurian",
+   "firstAge": "Ordovician",
    "lastAge": "Devonian",
    "layer": "under",
    "terrains": [
     "Seabed"
    ],
    "forests": [],
-   "form": "Mat",
-   "tall": 0.8,
-   "wide": 1.05,
+   "form": "Coralline",
+   "tall": 1.01,
+   "wide": 1.0,
    "lookBasis": "known",
    "tint": "#B8A080",
    "size": 1.0,
-   "description": "Rothpletzella is a calcimicrobe, very probably a calcified cyanobacterium, known only from fossils in Silurian and Devonian limestones. It grew as thin, layered crusts of tiny branching tubes, each a few hundredths of a millimetre wide, wrapped around shells, corals and grains, often rolling them into round nodules called oncoids. It is especially common in the Silurian reefs of Gotland in Sweden. The genus is named after the German geologist August Rothpletz, a pioneer of the study of lime-making algae."
+   "description": "Rothpletzella is a calcimicrobe, very probably a calcified cyanobacterium, known only from fossils in Ordovician to Devonian limestones. It grew as thin, layered crusts of tiny branching tubes, each a few hundredths of a millimetre wide, wrapped around shells, corals and grains, often rolling them into round nodules called oncoids. It is especially common in the Silurian reefs of Gotland in Sweden. The genus is named after the German geologist August Rothpletz, a pioneer of the study of lime-making algae."
   },
   {
    "id": "wetheredella",
    "commonName": "Wetheredella",
    "scientificName": "Wetheredella",
-   "group": "Calcimicrobe",
-   "firstAge": "Silurian",
+   "group": "Problematicum",
+   "firstAge": "Ordovician",
    "lastAge": "Devonian",
    "layer": "under",
    "terrains": [
@@ -10082,32 +10076,32 @@
    ],
    "forests": [],
    "form": "Calcareous",
-   "tall": 0.75,
-   "wide": 1.25,
+   "tall": 1.01,
+   "wide": 1.01,
    "lookBasis": "inferred",
    "tint": "#C0A888",
    "size": 0.8,
-   "description": "Wetheredella is a small encrusting fossil of the Silurian and Devonian, known from reef limestones. It formed thin crusts of tiny tubes, oval or flattened in cross-section and a few tenths of a millimetre wide, stuck to shells, corals and other surfaces, often alongside Rothpletzella in rolled nodules. Its nature is uncertain: it has been seen as a calcified cyanobacterium, an alga or even an encrusting foraminifer. The name honours Edward Wethered, a British pioneer in studying microscopic structures in limestone."
+   "description": "Wetheredella is a small encrusting fossil of the Ordovician to Devonian, known from reef limestones. It formed thin crusts of tiny tubes, oval or flattened in cross-section and a few tenths of a millimetre wide, stuck to shells, corals and other surfaces, often alongside Rothpletzella in rolled nodules. Its nature is uncertain: it has been seen as a calcified cyanobacterium, an alga or even an encrusting foraminifer. The name honours Edward Wethered, a British pioneer in studying microscopic structures in limestone."
   },
   {
    "id": "sphaerocodium",
    "commonName": "Sphaerocodium",
-   "scientificName": "Sphaerocodium",
+   "scientificName": "Sphaerocodium bornemanni",
    "group": "Calcimicrobe",
-   "firstAge": "Silurian",
-   "lastAge": "Devonian",
+   "firstAge": "Triassic",
+   "lastAge": "Triassic",
    "layer": "under",
    "terrains": [
     "Seabed"
    ],
    "forests": [],
    "form": "Bubble",
-   "tall": 0.8,
-   "wide": 1.1,
+   "tall": 1.01,
+   "wide": 1.02,
    "lookBasis": "known",
    "tint": "#C8B898",
    "size": 0.9,
-   "description": "Sphaerocodium is a name given to lime-encrusting microbes, probably cyanobacteria, known only from fossils in Silurian and Devonian limestones. They grew as thin, wavy layers of fine branching tubes around a shell fragment or grain, which was rolled about by waves and currents and so coated on all sides, building round nodules called oncoids from a few millimetres to several centimetres across. Much of what was once called Sphaerocodium is now placed in Rothpletzella, and such nodules are common on old reef flats."
+   "description": "Sphaerocodium is a lime-encrusting fossil microbe of the Triassic, named from Sphaerocodium bornemanni in Late Triassic reef limestones of the Alps, and probably a calcified cyanobacterium. It grew as thin, wavy layers of fine branching tubes around a shell fragment or grain, which was rolled about by waves and currents and so coated on all sides, building round nodules called oncoids from a few millimetres to several centimetres across. The name was long used for similar nodules in Silurian and Devonian limestones too, but those crusts are now read as a partnership of two other encrusters, Rothpletzella and Wetheredella."
   },
   {
    "id": "leptophloeum",
@@ -10638,7 +10632,7 @@
    "id": "issinella",
    "commonName": "Issinella",
    "scientificName": "Issinella",
-   "group": "Calcareous alga",
+   "group": "Problematicum",
    "firstAge": "Devonian",
    "lastAge": "Devonian",
    "layer": "under",
@@ -10647,12 +10641,12 @@
    ],
    "forests": [],
    "form": "Tubes",
-   "tall": 1.1,
-   "wide": 0.85,
+   "tall": 1.01,
+   "wide": 1.03,
    "lookBasis": "inferred",
    "tint": "#CFC49A",
    "size": 0.8,
-   "description": "Issinella is a calcareous alga known only from fossils in shallow-marine limestones of the Late Devonian, especially on the Russian Platform and in the Urals. Its remains are slender, slightly curved tubes with thin walls of lime, each a fraction of a millimetre wide, which sometimes branch; it is usually thought to be a green alga, though its exact relationships are unclear. In places its tubes are so abundant that they make up much of the rock, recording dense meadows of algae on warm, sunlit shelves."
+   "description": "Issinella is a puzzling calcareous fossil known only in shallow-marine limestones of the Late Devonian, especially on the Russian Platform and in the Urals. Its remains are slender, slightly curved tubes with thin walls of lime, each a fraction of a millimetre wide, which sometimes branch; it was long thought to be a green alga, but it is now placed among the algospongia, limy organisms of uncertain nature. In places its tubes are so abundant that they make up much of the rock, recording dense meadows of them on warm, sunlit shelves."
   },
   {
    "id": "spongiophyton",
@@ -10719,7 +10713,7 @@
    "id": "palaeoblastocladia",
    "commonName": "Palaeoblastocladia",
    "scientificName": "Palaeoblastocladia milleri",
-   "group": "Chytrid fungus",
+   "group": "Fungus",
    "firstAge": "Devonian",
    "lastAge": "Devonian",
    "layer": "under",
@@ -11364,7 +11358,7 @@
    "scientificName": "Paracalamites",
    "group": "Horsetail",
    "firstAge": "Carboniferous",
-   "lastAge": "Permian",
+   "lastAge": "Triassic",
    "layer": "ground",
    "terrains": [
     "FernPrairie",
@@ -11381,7 +11375,7 @@
    "lookBasis": "inferred",
    "tint": "#A8C878",
    "size": 1.3,
-   "description": "Paracalamites is a name for fossil stems of horsetail relatives from the Late Carboniferous and Permian, common in the floras of Angara (Siberia) and Gondwana (India, Australia, South America, Africa). Like Archaeocalamites, its jointed, ribbed stems have ribs that run straight through the nodes rather than alternating, as in the Calamites of the tropical coal swamps. These plants grew in dense stands on the floodplains and lake shores of the cool temperate lands that lay far from the equator."
+   "description": "Paracalamites is a name for fossil stems of horsetail relatives from the Late Carboniferous to the Early Triassic, common in the floras of Angara (Siberia) and Gondwana (India, Australia, South America, Africa). Like Archaeocalamites, its jointed, ribbed stems have ribs that run straight through the nodes rather than alternating, as in the Calamites of the tropical coal swamps. These plants grew in dense stands on the floodplains and lake shores of the cool temperate lands that lay far from the equator."
   },
   {
    "id": "beresella",
@@ -11407,7 +11401,7 @@
    "id": "epimastopora",
    "commonName": "Epimastopora",
    "scientificName": "Epimastopora",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Carboniferous",
    "lastAge": "Permian",
    "layer": "under",
@@ -11447,7 +11441,7 @@
    "id": "aphralysia",
    "commonName": "Aphralysia",
    "scientificName": "Aphralysia",
-   "group": "Alga",
+   "group": "Calcimicrobe",
    "firstAge": "Carboniferous",
    "lastAge": "Carboniferous",
    "layer": "under",
@@ -11456,12 +11450,12 @@
    ],
    "forests": [],
    "form": "Coralline",
-   "tall": 0.7,
-   "wide": 1.1,
+   "tall": 1.01,
+   "wide": 1.04,
    "lookBasis": "inferred",
    "tint": "#C8B898",
    "size": 0.9,
-   "description": "Aphralysia is a small encrusting fossil of the Carboniferous, known from shallow-marine limestones. It grew as thin crusts of tiny, closely packed tubes or cells that coated shells, grains and other fossils on the seafloor, sometimes building small nodules. Its nature is uncertain: it has usually been treated as an alga, possibly a red or green alga, though some researchers have suggested other kinds of encrusting organisms. Such crusts helped bind loose sediment together on warm, sunlit Carboniferous shelves."
+   "description": "Aphralysia is a small encrusting fossil of the Carboniferous, known from shallow-marine limestones. It grew as thin crusts of tiny, closely packed tubes or cells that coated shells, grains and other fossils on the seafloor, sometimes building small nodules. Its nature is uncertain: it was long treated as a red or green alga, but it is now usually read as a calcified cyanobacterium. Such crusts helped bind loose sediment together on warm, sunlit Carboniferous shelves."
   },
   {
    "id": "mycocarpon",
@@ -11980,7 +11974,7 @@
    "id": "gyroporella",
    "commonName": "Gyroporella",
    "scientificName": "Gyroporella",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Permian",
    "lastAge": "Triassic",
    "layer": "under",
@@ -12000,7 +11994,7 @@
    "id": "macroporella",
    "commonName": "Macroporella",
    "scientificName": "Macroporella",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Permian",
    "lastAge": "Triassic",
    "layer": "under",
@@ -12020,7 +12014,7 @@
    "id": "pseudovermiporella",
    "commonName": "Pseudovermiporella",
    "scientificName": "Pseudovermiporella",
-   "group": "Alga",
+   "group": "Foraminifer",
    "firstAge": "Permian",
    "lastAge": "Permian",
    "layer": "under",
@@ -12029,12 +12023,12 @@
    ],
    "forests": [],
    "form": "Calcareous",
-   "tall": 0.75,
-   "wide": 1.1,
+   "tall": 1.01,
+   "wide": 1.06,
    "lookBasis": "inferred",
    "tint": "#B8A890",
    "size": 0.9,
-   "description": "Pseudovermiporella is a small encrusting fossil of the Permian, known from reef and shelf limestones of the Tethys region and elsewhere. It grew as clusters of tiny, worm-like, curved tubes, each a fraction of a millimetre wide, cemented onto shells, sponges and other hard surfaces, and it was a common binder in Permian reefs. Long described as a calcareous alga, it has more recently been reinterpreted by some specialists as an encrusting foraminifer, a single-celled shelled protist, and its true nature is still debated."
+   "description": "Pseudovermiporella is a small encrusting fossil of the Permian, known from reef and shelf limestones of the Tethys region and elsewhere. It grew as clusters of tiny, worm-like, curved tubes, each a fraction of a millimetre wide, cemented onto shells, sponges and other hard surfaces, and it was a common binder in Permian reefs. Long described as a calcareous alga, it is now regarded as no alga at all but an encrusting foraminifer, a single-celled protist that built a shell."
   },
   {
    "id": "voltziopsis",
@@ -12419,7 +12413,7 @@
    "scientificName": "Dictyophyllum",
    "group": "Fern",
    "firstAge": "Triassic",
-   "lastAge": "Jurassic",
+   "lastAge": "Cretaceous",
    "layer": "ground",
    "terrains": [
     "Wetland",
@@ -12435,7 +12429,7 @@
    "lookBasis": "inferred",
    "tint": "#98D088",
    "size": 1.2,
-   "description": "Dictyophyllum is a fossil fern of the Dipteridaceae, a family that survives today only as a few species of Dipteris in South-East Asia. Its leaves are known from the Triassic and Jurassic of Europe, Greenland, Asia and beyond: a long stalk ended in a wheel of deeply lobed segments spread like an umbrella, with a fine net of veins between the main ribs. Spore clusters lay in rows on the underside. Such umbrella ferns were among the commonest plants of the warm, wet Late Triassic and Early Jurassic floras."
+   "description": "Dictyophyllum is a fossil fern of the Dipteridaceae, a family that survives today only as a few species of Dipteris in South-East Asia. Its leaves are known from the Triassic to the Early Cretaceous of Europe, Greenland, Asia and beyond: a long stalk ended in a wheel of deeply lobed segments spread like an umbrella, with a fine net of veins between the main ribs. Spore clusters lay in rows on the underside. Such umbrella ferns were among the commonest plants of the warm, wet Late Triassic and Early Jurassic floras."
   },
   {
    "id": "clathropteris",
@@ -12517,7 +12511,7 @@
    "scientificName": "Marattiopsis",
    "group": "Fern",
    "firstAge": "Triassic",
-   "lastAge": "Jurassic",
+   "lastAge": "Cretaceous",
    "layer": "ground",
    "terrains": [
     "Rainforest",
@@ -12533,7 +12527,7 @@
    "lookBasis": "inferred",
    "tint": "#98D090",
    "size": 1.2,
-   "description": "Marattiopsis is a fossil fern of the Marattiaceae, the family of the living king ferns such as Marattia and Angiopteris, whose huge fronds unfurl from fleshy, starchy stocks. It is known from fronds of the Triassic and Jurassic of Europe, Asia and elsewhere. The leaflets bore sunken, boat-shaped capsules in which the spore cases are fused together, exactly as in the modern Marattia, so that some botanists class the fossils in that living genus. The group is very old, with relatives already in the coal forests of the Carboniferous."
+   "description": "Marattiopsis is a fossil fern of the Marattiaceae, the family of the living king ferns such as Marattia and Angiopteris, whose huge fronds unfurl from fleshy, starchy stocks. It is known from fronds of the Triassic and Jurassic of Europe, Asia and elsewhere, and a last species from the Late Cretaceous of Antarctica. The leaflets bore sunken, boat-shaped capsules in which the spore cases are fused together, exactly as in the modern Marattia, so that some botanists class the fossils in that living genus. The group is very old, with relatives already in the coal forests of the Carboniferous."
   },
   {
    "id": "gleichenites",
@@ -12659,7 +12653,7 @@
    "id": "teutloporella",
    "commonName": "Teutloporella",
    "scientificName": "Teutloporella herculea",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Triassic",
    "lastAge": "Triassic",
    "layer": "under",
@@ -12679,7 +12673,7 @@
    "id": "physoporella",
    "commonName": "Physoporella",
    "scientificName": "Physoporella",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Triassic",
    "lastAge": "Triassic",
    "layer": "under",
@@ -12699,21 +12693,21 @@
    "id": "thaumatoporella",
    "commonName": "Thaumatoporella",
    "scientificName": "Thaumatoporella parvovesiculifera",
-   "group": "Alga",
+   "group": "Problematicum",
    "firstAge": "Triassic",
-   "lastAge": "Cretaceous",
+   "lastAge": "Paleogene",
    "layer": "under",
    "terrains": [
     "Seabed"
    ],
    "forests": [],
    "form": "Coralline",
-   "tall": 0.8,
-   "wide": 1.25,
+   "tall": 1.01,
+   "wide": 1.07,
    "lookBasis": "inferred",
    "tint": "#B0B888",
    "size": 0.9,
-   "description": "Thaumatoporella parvovesiculifera is a puzzling limy organism that encrusted shells, corals and sediment grains in warm, shallow lagoons from the Late Triassic to the end of the Cretaceous. It built thin crusts and small hollow tubes made of tiny polygonal chambers, and is common in the platform limestones of the Tethys, from the Alps to the Middle East. Most specialists think it was an alga, but whether green or red has been argued for decades. Its name, roughly \u2018wonder-pore\u2019, reflects that long confusion."
+   "description": "Thaumatoporella parvovesiculifera is a puzzling limy organism that encrusted shells, corals and sediment grains in warm, shallow lagoons from the Middle Triassic to the Eocene. It built thin crusts and small hollow tubes made of tiny polygonal chambers, and is common in the platform limestones of the Tethys, from the Alps to the Middle East. It has been taken for a green or a red alga, but after decades of argument specialists now leave its group open. Its name, roughly \u2018wonder-pore\u2019, reflects that long confusion."
   },
   {
    "id": "stellatochara",
@@ -12989,7 +12983,7 @@
    "commonName": "Ptilophyllum",
    "scientificName": "Ptilophyllum",
    "group": "Bennettitale",
-   "firstAge": "Jurassic",
+   "firstAge": "Triassic",
    "lastAge": "Cretaceous",
    "layer": "ground",
    "terrains": [
@@ -13005,14 +12999,14 @@
    "lookBasis": "inferred",
    "tint": "#C8D8A0",
    "size": 1.0,
-   "description": "Ptilophyllum is the leaf of a bennettitalean, one of an extinct group of seed plants with flower-like cones, found from the Jurassic to the Cretaceous on most continents and famously in the Early Cretaceous of the Rajmahal Hills in India. Its stiff, feathery leaves had narrow leaflets set close together and attached by their whole base, partly covering the upper side of the midrib. Thick cuticles and sunken pores suggest it grew in sunny, dry or salty coastal places. Its cones belong to the Williamsonia type."
+   "description": "Ptilophyllum is the leaf of a bennettitalean, one of an extinct group of seed plants with flower-like cones, found from the Late Triassic to the Cretaceous on most continents and famously in the Early Cretaceous of the Rajmahal Hills in India. Its stiff, feathery leaves had narrow leaflets set close together and attached by their whole base, partly covering the upper side of the midrib. Thick cuticles and sunken pores suggest it grew in sunny, dry or salty coastal places. Its cones belong to the Williamsonia type."
   },
   {
    "id": "otozamites",
    "commonName": "Otozamites",
    "scientificName": "Otozamites",
    "group": "Bennettitale",
-   "firstAge": "Jurassic",
+   "firstAge": "Triassic",
    "lastAge": "Cretaceous",
    "layer": "ground",
    "terrains": [
@@ -13027,7 +13021,7 @@
    "lookBasis": "inferred",
    "tint": "#B8E0A0",
    "size": 0.9,
-   "description": "Otozamites is a fossil leaf of the Bennettitales, extinct seed plants that bore flower-like cones, known from the latest Triassic through the Jurassic to the Cretaceous, especially in Europe. Its leaflets were joined to the midrib by a narrow point and carried a small rounded lobe, like an ear, on the lower edge of the base, which gave the genus its name, meaning \u2018ear zamia\u2019. Veins fanned out from the base of each leaflet. Its many species, separated by the fine detail of their cuticles, are useful guides to the age of Jurassic floras."
+   "description": "Otozamites is a fossil leaf of the Bennettitales, extinct seed plants that bore flower-like cones, known from the Late Triassic through the Jurassic to the Cretaceous, especially in Europe. Its leaflets were joined to the midrib by a narrow point and carried a small rounded lobe, like an ear, on the lower edge of the base, which gave the genus its name, meaning \u2018ear zamia\u2019. Veins fanned out from the base of each leaflet. Its many species, separated by the fine detail of their cuticles, are useful guides to the age of Jurassic floras."
   },
   {
    "id": "williamsoniella",
@@ -13105,7 +13099,7 @@
    "commonName": "Hausmannia",
    "scientificName": "Hausmannia",
    "group": "Fern",
-   "firstAge": "Jurassic",
+   "firstAge": "Triassic",
    "lastAge": "Cretaceous",
    "layer": "ground",
    "terrains": [
@@ -13123,7 +13117,7 @@
    "lookBasis": "known",
    "tint": "#90C880",
    "size": 0.9,
-   "description": "Hausmannia is an extinct fern of the Dipteridaceae, kin of the living Dipteris of South-East Asia, known from fossil leaves of the Jurassic and Cretaceous across Europe, Asia and the Americas. Each long stalk ended in a small, fan- or kidney-shaped blade, often split at the tip into a few lobes, crossed by a fine net of veins with round spore clusters scattered beneath. The leaves grew from creeping stems, and the plant seems to have favoured disturbed, open ground by rivers and coasts."
+   "description": "Hausmannia is an extinct fern of the Dipteridaceae, kin of the living Dipteris of South-East Asia, known from fossil leaves of the Late Triassic to the Cretaceous across Europe, Asia and the Americas. Each long stalk ended in a small, fan- or kidney-shaped blade, often split at the tip into a few lobes, crossed by a fine net of veins with round spore clusters scattered beneath. The leaves grew from creeping stems, and the plant seems to have favoured disturbed, open ground by rivers and coasts."
   },
   {
    "id": "eboracia",
@@ -13176,7 +13170,7 @@
    "id": "palaeodasycladus",
    "commonName": "Palaeodasycladus",
    "scientificName": "Palaeodasycladus mediterraneus",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Jurassic",
    "lastAge": "Jurassic",
    "layer": "under",
@@ -13196,7 +13190,7 @@
    "id": "salpingoporella",
    "commonName": "Salpingoporella",
    "scientificName": "Salpingoporella",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Jurassic",
    "lastAge": "Cretaceous",
    "layer": "under",
@@ -13216,7 +13210,7 @@
    "id": "actinoporella",
    "commonName": "Actinoporella",
    "scientificName": "Actinoporella podolica",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Jurassic",
    "lastAge": "Cretaceous",
    "layer": "under",
@@ -13236,7 +13230,7 @@
    "id": "lithocodium",
    "commonName": "Lithocodium",
    "scientificName": "Lithocodium aggregatum",
-   "group": "Alga",
+   "group": "Green alga",
    "firstAge": "Jurassic",
    "lastAge": "Cretaceous",
    "layer": "under",
@@ -13245,8 +13239,8 @@
    ],
    "forests": [],
    "form": "Coralline",
-   "tall": 0.9,
-   "wide": 1.3,
+   "tall": 1.01,
+   "wide": 1.08,
    "lookBasis": "inferred",
    "tint": "#C8B8A0",
    "size": 1.1,
@@ -13256,7 +13250,7 @@
    "id": "bacinella",
    "commonName": "Bacinella",
    "scientificName": "Bacinella irregularis",
-   "group": "Alga",
+   "group": "Green alga",
    "firstAge": "Jurassic",
    "lastAge": "Cretaceous",
    "layer": "under",
@@ -13264,13 +13258,13 @@
     "Seabed"
    ],
    "forests": [],
-   "form": "Mat",
-   "tall": 1.0,
-   "wide": 1.25,
+   "form": "Coralline",
+   "tall": 1.01,
+   "wide": 1.09,
    "lookBasis": "inferred",
    "tint": "#B8A888",
    "size": 1.0,
-   "description": "Bacinella irregularis is a puzzling limy fossil of the Jurassic and Cretaceous, made of an irregular, bubbly network of tiny chambers that grew as mats and crusts on shallow carbonate platforms of the Tethys. It almost always occurs with Lithocodium, the two together wrapping shells and grains into lumpy balls called oncoids. It has been read as a green alga, a cyanobacterial mat or a fungal-microbial growth, and no one is sure. Around 120 million years ago its mats briefly took over huge areas of shallow sea floor."
+   "description": "Bacinella irregularis is a puzzling limy fossil of the Jurassic and Cretaceous, made of an irregular, bubbly network of tiny chambers that grew as mats and crusts on shallow carbonate platforms of the Tethys. It almost always occurs with Lithocodium, the two together wrapping shells and grains into lumpy balls called oncoids. It has been read as a cyanobacterial mat or a fungal-microbial growth, but recent studies interpret it as a green alga that bored its way through the lime. Around 120 million years ago its mats briefly took over huge areas of shallow sea floor."
   },
   {
    "id": "aclistochara",
@@ -13991,7 +13985,7 @@
    "id": "neomeris",
    "commonName": "Neomeris",
    "scientificName": "Neomeris",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "under",
@@ -14011,7 +14005,7 @@
    "id": "cymopolia",
    "commonName": "Cymopolia",
    "scientificName": "Cymopolia",
-   "group": "Green alga",
+   "group": "Dasyclad",
    "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "under",
@@ -14025,7 +14019,7 @@
    "lookBasis": "known",
    "tint": "#B0C898",
    "size": 0.9,
-   "description": "Cymopolia is a living dasyclad green alga, a single giant cell that grows as a small, branching plant in warm, shallow tropical waters, best known from the Caribbean as Cymopolia barbata. Its stems are made of chalky white segments strung together like beads, linked by flexible uncalcified joints, and each branch tip ends in a soft tuft of green hairs. The beaded segments fossilise readily, and the genus is known from the Late Cretaceous and Paleogene onward. Grazing fish avoid it, perhaps because of its lime and bitter chemicals."
+   "description": "Cymopolia is a living dasyclad green alga, a single giant cell that grows as a small, branching plant in warm, shallow tropical waters, best known from the Caribbean as Cymopolia barbata. Its stems are made of chalky white segments strung together like beads, linked by flexible uncalcified joints, and each branch tip ends in a soft tuft of green hairs. The beaded segments fossilise readily, and the genus is known from the Early Cretaceous onward. Grazing fish avoid it, perhaps because of its lime and bitter chemicals."
   },
   {
    "id": "atopochara",
@@ -14835,13 +14829,12 @@
    "commonName": "Sensitive fern",
    "scientificName": "Onoclea",
    "group": "Fern",
-   "firstAge": "Paleogene",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "ground",
    "terrains": [
     "Wetland",
     "Plain",
-    "Tundra",
     "Hill"
    ],
    "forests": [],
@@ -14861,7 +14854,7 @@
    "commonName": "Chain fern",
    "scientificName": "Woodwardia",
    "group": "Fern",
-   "firstAge": "Paleogene",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "ground",
    "terrains": [
@@ -14880,7 +14873,7 @@
    "pose": "Droop",
    "tint": "#A8D880",
    "size": 1.1,
-   "description": "Woodwardia, the chain ferns, are about a dozen species of large ferns of wet ground, streamsides and damp forests in North America, Europe and Asia. The giant chain fern of California, Woodwardia fimbriata, grows fronds up to about three metres long, and the European Woodwardia radicans sprouts new plants from buds at the tips of its arching fronds. Fossil Woodwardia fronds are known from the Paleocene onward, including the warm Arctic of Greenland and Spitsbergen."
+   "description": "Woodwardia, the chain ferns, are about a dozen species of large ferns of wet ground, streamsides and damp forests in North America, Europe and Asia. The giant chain fern of California, Woodwardia fimbriata, grows fronds up to about three metres long, and the European Woodwardia radicans sprouts new plants from buds at the tips of its arching fronds. Fossil Woodwardia is known from the Late Cretaceous onward, and its fronds from the warm Paleocene Arctic of Greenland and Spitsbergen."
   },
   {
    "id": "acrostichum",
@@ -15154,7 +15147,7 @@
    "commonName": "Jujube",
    "scientificName": "Ziziphus",
    "group": "Flowering plant",
-   "firstAge": "Paleogene",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "ground",
    "terrains": [
@@ -15175,7 +15168,7 @@
    "accent": "#8a8478",
    "tint": "#B8D088",
    "size": 0.85,
-   "description": "Ziziphus, the jujubes, are some 50 to 100 species of thorny shrubs and small trees of the buckthorn family from the dry tropics and subtropics of Asia, Africa, Australia and the Americas. Their shiny, three-veined leaves come with a pair of spines at the base, one straight and one hooked. Their small, sweet, date-like fruits are eaten by birds, goats and people; the Chinese jujube, Ziziphus jujuba, has been grown in China for thousands of years. Fossils go back to the Paleogene."
+   "description": "Ziziphus, the jujubes, are some 50 to 100 species of thorny shrubs and small trees of the buckthorn family from the dry tropics and subtropics of Asia, Africa, Australia and the Americas. Their shiny, three-veined leaves come with a pair of spines at the base, one straight and one hooked. Their small, sweet, date-like fruits are eaten by birds, goats and people; the Chinese jujube, Ziziphus jujuba, has been grown in China for thousands of years. Fossils go back to the end of the Cretaceous."
   },
   {
    "id": "hydrangea",
@@ -15268,7 +15261,7 @@
    "commonName": "Amphiroa",
    "scientificName": "Amphiroa",
    "group": "Red alga",
-   "firstAge": "Paleogene",
+   "firstAge": "Cretaceous",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -15281,7 +15274,7 @@
    "lookBasis": "known",
    "tint": "#E0A0B0",
    "size": 0.9,
-   "description": "Amphiroa is a genus of jointed coralline red algae found in warm and temperate seas around the world, growing as bushy tufts a few centimetres high on rocks and reefs. Its forked branches are made of stiff segments of chalky calcite, linked by short flexible joints that let the plant bend with the waves instead of breaking. When it dies, the limy segments break up into sand and help to cement reefs. Its pink colour comes from red pigments that let it use the blue-green light of deeper water. Fossils of Amphiroa are known from the Paleogene."
+   "description": "Amphiroa is a genus of jointed coralline red algae found in warm and temperate seas around the world, growing as bushy tufts a few centimetres high on rocks and reefs. Its forked branches are made of stiff segments of chalky calcite, linked by short flexible joints that let the plant bend with the waves instead of breaking. When it dies, the limy segments break up into sand and help to cement reefs. Its pink colour comes from red pigments that let it use the blue-green light of deeper water. Fossils of Amphiroa are known from the Cretaceous onward."
   },
   {
    "id": "jania",
@@ -15403,7 +15396,7 @@
    "lookBasis": "known",
    "tint": "#4A3A30",
    "size": 0.7,
-   "description": "Chaenothecopsis is a genus of tiny pin-like fungi, each fruiting body a slender stalk only a millimetre or two tall topped by a little head of spores, related to the sac fungi. Many species grow only on fresh resin and sap oozing from wounded conifers and some flowering trees, a hard place to live that few other organisms can use. Specimens perfectly preserved in Eocene Baltic amber, about 40 million years old, still sit on the very resin that trapped them, and look almost exactly like living species."
+   "description": "Chaenothecopsis is a genus of tiny pin-like fungi, each fruiting body a slender stalk only a millimetre or two tall topped by a little head of spores; it is a sac fungus (Ascomycota) of the order Mycocaliciales. Many species grow only on fresh resin and sap oozing from wounded conifers and some flowering trees, a hard place to live that few other organisms can use. Specimens perfectly preserved in Eocene Baltic amber, about 40 million years old, still sit on the very resin that trapped them, and look almost exactly like living species."
   },
   {
    "id": "arcyria",
@@ -15422,7 +15415,7 @@
    "tall": 1.2,
    "wide": 0.85,
    "lookBasis": "known",
-   "tint": "#E898A8",
+   "tint": "#E0806E",
    "size": 0.8,
    "description": "Arcyria is a genus of slime moulds, or myxomycetes, which are not fungi at all but amoeba-like organisms that live in rotting wood, feeding on bacteria as creeping, jelly-like sheets. When food runs out, the sheet turns into clusters of tiny stalked spore cases a few millimetres tall; in Arcyria denudata these are bright pink, and as they open a fluffy net of threads swells out like candyfloss, scattering the spores on the wind. Delicate as they are, Arcyria fruiting bodies have been found preserved in Eocene Baltic amber."
   },
@@ -16743,10 +16736,9 @@
    ],
    "forests": [],
    "form": "Tuft",
-   "tall": 1.2,
-   "wide": 0.8,
+   "tall": 1.0,
+   "wide": 1.0,
    "lookBasis": "known",
-   "pose": "Upswept",
    "tint": "#98B870",
    "size": 0.7,
    "description": "Penicillus is a genus of green algae, not a plant, of the order Bryopsidales, growing in sandy lagoons and seagrass beds of the Caribbean and other warm seas. Each \u2018shaving brush\u2019 is a stalk topped by a tuft of fine filaments, anchored in the sand by a bulbous holdfast; remarkably, the whole alga is one giant cell with many nuclei. It hardens itself with tiny needles of aragonite. When it dies these crumble into lime mud, and in Florida Bay and the Bahamas such algae supply much of the fine carbonate sediment."
@@ -16764,8 +16756,8 @@
    ],
    "forests": [],
    "form": "Fan",
-   "tall": 1.25,
-   "wide": 0.85,
+   "tall": 1.0,
+   "wide": 1.0,
    "lookBasis": "known",
    "tint": "#A8C880",
    "size": 0.7,
@@ -17205,7 +17197,7 @@
    "commonName": "Meadow buttercup",
    "scientificName": "Ranunculus acris",
    "group": "Flowering plant",
-   "firstAge": "Paleogene",
+   "firstAge": "Neogene",
    "lastAge": "",
    "layer": "ground",
    "terrains": [
@@ -18064,7 +18056,7 @@
    "id": "duisbergia",
    "commonName": "Duisbergia",
    "scientificName": "Duisbergia mirabilis",
-   "group": "Lycopsid",
+   "group": "Cladoxylopsid",
    "firstAge": "Devonian",
    "lastAge": "Devonian",
    "layer": "ground",
@@ -18080,7 +18072,7 @@
    "lookBasis": "known",
    "tint": "#88A858",
    "size": 1.5,
-   "description": "Duisbergia mirabilis is a puzzling extinct plant from Middle Devonian rocks of the Rhineland in Germany, known from compression fossils. It was an unbranched, stout trunk up to about two metres tall, swollen at the base and densely set from bottom to top with spirally arranged, strap-like leaves, looking somewhat like a leafy column. Its spore-bearing organs are poorly known, so its relationships are debated; it is usually placed with the lycopsids. Its name, \u2018mirabilis\u2019, means \u2018wonderful\u2019, for its strange build."
+   "description": "Duisbergia mirabilis is a puzzling extinct plant from Middle Devonian rocks of the Rhineland in Germany, known from compression fossils. It was an unbranched, stout trunk up to about two metres tall, swollen at the base and densely set on its upper part with short, strap-like leaves, looking somewhat like a leafy column. It was long placed with the lycopsids, but in 2013 its \u2018leaves\u2019 were shown to be the stubs of shed branches and its trunks to carry the branches of Calamophyton, a cladoxylopsid related to the forerunners of ferns and horsetails. Its name, \u2018mirabilis\u2019, means \u2018wonderful\u2019, for its strange build."
   },
   {
    "id": "barinophyton",
@@ -18088,7 +18080,7 @@
    "scientificName": "Barinophyton citrulliforme",
    "group": "Barinophyte",
    "firstAge": "Devonian",
-   "lastAge": "Carboniferous",
+   "lastAge": "Devonian",
    "layer": "ground",
    "terrains": [
     "Wetland",
@@ -18186,7 +18178,7 @@
    "scientificName": "Selaginellites crassicinctus",
    "group": "Lycopsid",
    "firstAge": "Carboniferous",
-   "lastAge": "Triassic",
+   "lastAge": "Carboniferous",
    "layer": "ground",
    "terrains": [
     "CoalSwamp",
@@ -18203,7 +18195,7 @@
    "lookBasis": "known",
    "tint": "#80B060",
    "size": 0.9,
-   "description": "Selaginellites is a fossil genus for extinct spikemosses resembling the living Selaginella, known from the Carboniferous onwards. Like Selaginella, these small, creeping, branching herbs had tiny scale-like leaves and cones in which some sporangia held a few large megaspores and others thousands of tiny microspores. This heterospory was already established in the Carboniferous. The spikemoss lineage is one of the oldest surviving groups of vascular plants."
+   "description": "Selaginellites is a fossil genus for extinct spikemosses resembling the living Selaginella, known from the Devonian to the Cretaceous. Like Selaginella, these small, creeping, branching herbs had tiny scale-like leaves and cones in which some sporangia held a few large megaspores and others thousands of tiny microspores. This heterospory was already established in the Carboniferous. The spikemoss lineage is one of the oldest surviving groups of vascular plants."
   },
   {
    "id": "sphenopteridium",
@@ -18259,7 +18251,7 @@
    "scientificName": "Tedelea glabra",
    "group": "Fern",
    "firstAge": "Carboniferous",
-   "lastAge": "Permian",
+   "lastAge": "Carboniferous",
    "layer": "ground",
    "terrains": [
     "CoalSwamp",

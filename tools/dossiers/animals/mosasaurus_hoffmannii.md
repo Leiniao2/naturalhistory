@@ -50,3 +50,8 @@
 
 ## Model log
 - 2026-12-12: head shortened (0.68x), broad rounded paddles. Verdict improved; fluke still thin.
+- 2026-12-14 (r2-r4): hypocercal crescent fluke (Lindgren et al. 2013): tail axis bends down
+  ~20 deg into a large lower lobe (~0.14 L) with a fleshy upper lobe (~0.08 L), one aerofoil
+  loft with rounded tips (nh_mosa_tail.fluke), was two thin strips. Per the skeletal (side+top):
+  tail behind the hind paddles stretched 1.2x (tail ~0.48 of length), trunk width x0.80 and
+  depth x0.90 (width ~0.10, depth ~0.11 of length). 15.1k tris. good.

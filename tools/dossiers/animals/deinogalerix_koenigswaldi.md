@@ -59,3 +59,17 @@
 ## Model notes (2026-12-13)
 - nh_neo_quad; species script adds a cone fill for the snout and a neck/shoulder blend ellipsoid.
 - Head 0.40, trunk 0.40, tail 0.62 (model units); 11.2k tris LOD0.
+
+## Face (2026-12-14)
+- Refs: moonrat front (iNaturalist research-grade photo, head-on), moonrat side (Wikimedia "Haarigel Echinosorex
+  gymnura" mount), Deinogalerix skull (Wikimedia, lateral three-quarter) and the Naturalis mount.
+- Landmarks: head a deep cone with a straight dorsal line from crown to nose (no stop), deepest behind the eye;
+  small black eyes at ~0.44 of the head, mid-side; a dark band through the eye towards the ear (moonrat; inferred
+  for the fossil); upper lip and a pink, slightly bulbous rhinarium overhang a short slender lower jaw (chin ~0.12
+  head lengths behind the nose), with a mouth line running back to below the eye; full cheeks; small rounded
+  naked ears set low at the back of the head.
+- Old model faults: anteater/tapir-like tube snout ending in a large pink bulb, no mouth line or jaw, brown bead
+  eyes, teddy-bear ears on top of the skull, a cheek lump with a dent behind it.
+- Rework (species script only): head lofted from measured rows (top/bottom/half-width at 10 stations), separate
+  lower-jaw shell giving the mouth crease, smaller nose pad, low lateral ear discs, black eyes with catchlight, eye
+  band and lip colour; voxel 0.010 -> 0.008. LOD0 11.2k -> 16.6k tris. Face scored 2 front and side vs. the moonrat.

@@ -31,14 +31,14 @@ import math
 import sys
 from pathlib import Path
 
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import delphinus_delphis as dd  # noqa: E402
 
 VOXEL = 0.008
-MAX_TRIS = 12000
+MAX_TRIS = 11200
 
 BLACK = (0.07, 0.075, 0.09)
 SLATE = (0.16, 0.17, 0.20)
@@ -46,6 +46,7 @@ WHITE = (0.92, 0.92, 0.90)
 MOTTLE = (0.55, 0.56, 0.58)
 GROOVE = (0.30, 0.30, 0.33)
 KNOB = (0.10, 0.10, 0.12)
+JAW = (0.27, 0.28, 0.31)     # the lower jaws: a paler, mottled slate below the mouth line
 EYE = (0.02, 0.02, 0.025)
 
 # a stout body, deepest round the flippers; a broad, flat head and a deep tail stock
@@ -66,9 +67,48 @@ FLIP_ROOT = (-0.50, -0.38)   # leading / trailing edge of the flipper root (y)
 FLIP_LEN = 0.60
 
 
+# the face (measured on underwater side photos and the lunge / spyhop head-on photos): the eye sits
+# just above and behind the gape corner, behind the blowholes (~0.20 of the length from the tip);
+# the mouth line runs from low at the tip, rises a little along the rostrum, then bends down to the
+# gape corner under the eye; the flat-topped rostrum with its median ridge sits inside the wider,
+# out-bowed lower jaws, whose tip juts a little past it
+Y_GAPE = -0.615
+Y_EYE = -0.595
+HEAD_END = -0.50
+LIP = [(-1.0, -0.24), (-0.96, -0.14), (-0.88, -0.05), (-0.78, -0.03), (-0.70, -0.11), (-0.65, -0.26),
+       (Y_GAPE, -0.38), (-0.56, -0.50)]
+
+
 def lip_r(y):
-    """The mouth line as a fraction of the flank height (rel_z): it arches up behind the tip."""
-    return -0.18 + 0.10 * math.sin(nh.smoothstep(-1.0, -0.72, y) * math.pi) - 0.10 * nh.smoothstep(-0.80, -0.70, y)
+    """The mouth line as a fraction of the flank height (rel_z)."""
+    return dd._interp(LIP, min(y, -0.56))
+
+
+def head_section(y, a):
+    """dd.section reshaped on the head: a narrower, flat-topped rostrum with a low median ridge,
+    a lip step at the mouth line, the lower jaws bowed out below it and the chin jutting forward."""
+    p = dd.section(y, a)
+    f = nh.smoothstep(HEAD_END, HEAD_END - 0.15, y)
+    if f <= 0.0:
+        return p
+    zc = dd.zc(y)
+    h = dd.ht(y) if p.z >= zc else dd.hb(y)
+    r = (p.z - zc) / max(h, 1e-3)
+    W = dd.w(y)
+    lip = lip_r(y)
+    g = f * nh.smoothstep(Y_GAPE + 0.08, Y_GAPE - 0.03, y)       # the jaws: only ahead of the gape
+    up = nh.smoothstep(lip - 0.02, lip + 0.30, r)                 # 0 at the lip, 1 on the rostrum
+    sx = 1.0 if p.x >= 0 else -1.0
+    x = p.x * (1.0 - 0.20 * up * g)
+    x -= sx * W * 0.100 * math.exp(-((r - lip) / 0.09) ** 2) * g                 # the lip step
+    x += sx * W * 0.120 * math.exp(-((r - (lip - 0.20)) / 0.20) ** 2) * g * (1.0 - up)   # jaws bowed out
+    z = p.z
+    if r > 0.0:
+        z += h * 0.07 * math.sin(math.pi * min(r, 1.0)) * up * g            # flatter top, fuller shoulders
+        ridge = nh.smoothstep(-0.995, -0.96, y) * nh.smoothstep(-0.66, -0.74, y)
+        z += 0.0055 * ridge * math.exp(-(p.x / max(W * 0.09, 1e-3)) ** 2) * f   # median ridge
+    yy = p.y - 0.012 * (1.0 - up) * nh.smoothstep(-0.88, -0.99, y) * nh.smoothstep(lip, lip - 0.4, r)  # chin
+    return Vector((x, yy, z))
 
 
 # ---------------------------------------------------------------- fins
@@ -179,7 +219,7 @@ def groove_amount(p):
     if y > Y_NAVEL or y < -0.985:
         return 0.0
     r = dd.rel_z(p)
-    if r > -0.28:
+    if r > -0.28 or (y < Y_GAPE + 0.06 and r > lip_r(y) - 0.52):
         return 0.0
     xx = p.x / max(dd.w(y), 1e-3)
     g = 0.5 + 0.5 * math.cos(xx * 26.0)
@@ -222,14 +262,22 @@ def body_color(p, n):
     # white mottled belly and throat; white reaches higher on the flanks round the flippers
     belly_b = -0.35 + 0.12 * math.exp(-((y + 0.35) / 0.25) ** 2) - 0.25 * nh.smoothstep(0.15, 0.5, y)
     belly_b += noise.noise(Vector((y * 6.0, p.x * 4.0, 1.3))) * 0.10
-    belly_b -= 0.30 * nh.smoothstep(-0.62, -0.80, y)   # the jaws stay dark down past the lip
+    belly_b -= 0.30 * nh.smoothstep(-0.50, -0.66, y)   # the jaws stay dark down past the lip
+    if y < Y_GAPE + 0.08:   # the white throat starts below the bowed-out lower jaws
+        t = nh.smoothstep(Y_GAPE + 0.08, Y_GAPE, y)
+        belly_b = belly_b + (min(belly_b, lip_r(y) - 0.50) - belly_b) * t
     under = 1.0 - nh.smoothstep(belly_b - 0.06, belly_b + 0.06, r)
+    under *= nh.smoothstep(-0.97, -0.90, y)                   # the chin stays dark round its knobs
     belly = nh.lerp(WHITE, MOTTLE, 0.45 * nh.smoothstep(0.1, 0.5, noise.noise(p * 22.0 + Vector((2, 7, 1)))))
     col = nh.lerp(col, belly, under)
     col = nh.lerp(col, GROOVE, groove_amount(p) * 0.6)
-    # dark lip line along the arched mouth
-    if y < -0.70:
-        col = nh.lerp(col, BLACK, 1.0 - nh.smoothstep(0.02, 0.06, abs(r - lip_r(y))))
+    # the lower jaw a paler, mottled slate under a dark lip line along the arched mouth
+    if y < Y_GAPE + 0.03:
+        lip = lip_r(y)
+        jaw = nh.smoothstep(lip - 0.04, lip - 0.12, r) * nh.smoothstep(Y_GAPE + 0.03, Y_GAPE - 0.02, y) * (1.0 - under)
+        pale = nh.lerp(JAW, MOTTLE, 0.40 * nh.smoothstep(0.0, 0.6, noise.noise(p * 26.0 + Vector((4, 1, 3)))))
+        col = nh.lerp(col, pale, 0.9 * jaw)
+        col = nh.lerp(col, (0.02, 0.02, 0.025), 1.0 - nh.smoothstep(0.02, 0.05, abs(r - lip)))
     return col
 
 
@@ -252,61 +300,94 @@ def skin_detail(bm):
 
 # ---------------------------------------------------------------- tubercles, eyes, blowholes
 
-def _surface(y, a):
-    """A point on the body surface at y, angle a round the section (0 = +x, pi/2 = up)."""
-    return dd.section(y, a)
+def _on_skin(tree, y, u, r):
+    """The point on the fused skin seen from the head's axis towards (u * half-width, r * height)
+    at y, and the outward direction there."""
+    zc = dd.zc(y)
+    d = Vector((u * dd.w(y), 0.0, r * (dd.ht(y) if r >= 0 else dd.hb(y)))).normalized()
+    hit = tree.ray_cast(Vector((0.0, y, zc)) + d * 0.6, -d, 1.0)
+    if hit[0] is None:
+        return Vector((0.0, y, zc)) + d * dd.w(y), d
+    return hit[0], hit[1]
 
 
-def tubercles(mb):
+def _knob(mb, tree, y, u, r, rad):
+    """A tubercle: a low rounded knob, half sunk in the skin (not a bead stuck on)."""
+    c, n = _on_skin(tree, y, u, r)
+    q = Vector((0.0, 0.0, 1.0)).rotation_difference(n)
+    bm = nh.uv_ellipsoid((0, 0, 0), (rad, rad * 1.1, rad * 0.8), segments=8, rings=5)
+    nh.transform(bm, q.to_matrix().to_4x4())
+    nh.transform(bm, Matrix.Translation(c - n * rad * 0.42))
+    mb.add(bm, KNOB)
+
+
+def tubercles(mb, tree):
     rnd = lambda k: noise.noise(Vector((k * 1.37, 0.3, 2.1)))  # noqa: E731
     k = 0
-    # rows along the top of the snout, from near the tip back to the blowholes
-    for row, ang in enumerate((math.radians(78), math.radians(58))):
-        for i in range(7 - row * 2):
-            y = -0.972 + i * 0.042 + row * 0.02 + rnd(k) * 0.010
-            for sx in (1, -1):
-                a = ang + rnd(k + 20) * 0.12
-                a = a if sx > 0 else math.pi - a
-                c = _surface(y, a)
-                r = 0.0090 + 0.0025 * rnd(k + 50)
-                mb.add(nh.ellipsoid(tuple(c), (r, r * 1.1, r * 0.75), subdivisions=1), KNOB)
-                k += 1
-    # a row along each side of the lower jaw, just under the lip
+    for sx in (1, -1):
+        # a row each side of the median ridge, from near the tip back to the splash guard
+        for i in range(7):
+            y = -0.966 + i * 0.040 + rnd(k) * 0.008
+            _knob(mb, tree, y, sx * (0.20 + 0.03 * rnd(k + 9)), 0.9, 0.0085 + 0.002 * rnd(k + 50)); k += 1
+        # a row along the upper lip edge
+        for i in range(8):
+            y = -0.975 + i * 0.042 + rnd(k) * 0.008
+            _knob(mb, tree, y, sx * 1.0, lip_r(y) + 0.20, 0.0085 + 0.002 * rnd(k + 50)); k += 1
+        # a few scattered between
+        for i in range(3):
+            y = -0.93 + i * 0.07 + rnd(k) * 0.012
+            _knob(mb, tree, y, sx * 0.55, 0.75, 0.008); k += 1
+        # a row along the lower jaw, just under the lip
+        for i in range(8):
+            y = -0.972 + i * 0.044
+            _knob(mb, tree, y, sx * 1.0, lip_r(y) - 0.16, 0.0085); k += 1
+    # the knobbly cluster on the chin (the "chin knob")
     for i in range(7):
-        y = -0.962 + i * 0.036
-        for sx in (1, -1):
-            a = math.radians(-28 - 10 * (1 - i / 6))
-            a = a if sx > 0 else math.pi - a
-            c = _surface(y, a)
-            r = 0.0085
-            mb.add(nh.ellipsoid(tuple(c), (r, r * 1.1, r * 0.8), subdivisions=1), KNOB)
-    # the knobbly cluster on the chin
-    for i in range(7):
-        a = math.radians(-62 - i * 9.5 + rnd(i + 200) * 8.0)
-        y = -0.982 + 0.020 * rnd(i + 300) + 0.010 * (i % 2)
-        c = _surface(y, a)
-        r = 0.010 + 0.002 * rnd(i + 400)
-        mb.add(nh.ellipsoid(tuple(c), (r, r, r * 0.8), subdivisions=1), KNOB)
+        a = math.radians(-55 - i * 12.0 + rnd(i + 200) * 6.0)
+        y = -0.988 + 0.014 * (i % 2)
+        _knob(mb, tree, y, math.cos(a), math.sin(a), 0.0105 + 0.002 * rnd(i + 400))
+
+
+def eye(mb, at, out, r):
+    """A small, dark whale eye set in a socket under a heavy upper lid (like nh.eye, lighter)."""
+    up, fwd = Vector((0.0, 0.0, 1.0)), Vector((0.0, -1.0, 0.0))
+    mb.add(nh.ellipsoid(tuple(at - out * r * 0.75), (r * 1.6, r * 1.8, r * 1.2), subdivisions=2), (0.03, 0.03, 0.035))
+    mb.add(nh.ellipsoid(tuple(at - out * r * 0.3), (r, r * 1.15, r * 0.85), subdivisions=2), (0.10, 0.07, 0.05))
+    look = (out * 0.8 + fwd * 0.4).normalized()
+    mb.add(nh.ellipsoid(tuple(at - out * r * 0.3 + look * r * 0.6), (r * 0.5, r * 0.5, r * 0.45), subdivisions=2),
+           (0.01, 0.01, 0.01))
+    mb.add(nh.ellipsoid(tuple(at - out * r * 0.3 + (look + up * 0.5 + fwd * 0.2).normalized() * r * 0.93),
+                        (r * 0.17, r * 0.17, r * 0.17), subdivisions=1), (0.9, 0.9, 0.88))
+    mb.add(nh.ellipsoid(tuple(at + up * r * 0.80 - out * r * 0.30), (r * 1.3, r * 1.4, r * 0.40), subdivisions=2), BLACK)
 
 
 def details(mb, tree):
-    tubercles(mb)
+    tubercles(mb, tree)
     for sx in (-1, 1):
-        # small eye just above and behind the corner of the mouth, set in a socket
-        y = -0.70
-        z = dd.zc(y) + dd.hb(y) * 0.02
-        at = Vector((sx * dd.w(y) * 1.2, y, z))
-        out = Vector((sx, 0.0, 0.1)).normalized()
-        hit = tree.ray_cast(at + out * 0.05, -out, 0.3)
-        if hit[0] is not None:
-            at = hit[0]
-        nh.eye(mb, at, out, 0.0085, BLACK, iris=(0.10, 0.07, 0.05), forward=(0, -1, 0))
-        # paired blowholes behind a low splash guard
-        y = -0.66
-        mb.add(nh.ellipsoid((sx * 0.012, y, dd.zc(y) + dd.ht(y) - 0.001), (0.008, 0.018, 0.005), subdivisions=1),
-               (0.03, 0.03, 0.04))
-    y = -0.69
-    mb.add(nh.ellipsoid((0, y, dd.zc(y) + dd.ht(y)), (0.03, 0.012, 0.007), subdivisions=2), BLACK)
+        # small eye just above and behind the gape corner, on a low swelling, in a socket
+        c, n = _on_skin(tree, Y_EYE, sx * 1.0, lip_r(Y_GAPE) + 0.20)
+        eye(mb, c, n, 0.0080)
+        # paired blowhole slits just behind the splash guard, converging forward
+        y = -0.672
+        c, n = _on_skin(tree, y, sx * 0.12, 1.0)
+        bm = nh.ellipsoid((0, 0, 0), (0.0035, 0.017, 0.004), subdivisions=1)
+        nh.transform(bm, Matrix.Rotation(sx * math.radians(14), 4, "Z"))
+        nh.transform(bm, Matrix.Translation(c - n * 0.0015))
+        mb.add(bm, (0.02, 0.02, 0.03))
+
+
+def head_parts(parts):
+    """Swellings fused into the skin: the splash guard ahead of the blowholes, the eye mounds."""
+    grey = (0.5, 0.5, 0.5)
+    y = -0.700
+    parts.add(nh.ellipsoid((0, y, dd.zc(y) + dd.ht(y) - 0.004), (0.030, 0.020, 0.011), subdivisions=3), grey)
+    for sx in (-1, 1):
+        y = Y_EYE
+        r = lip_r(Y_GAPE) + 0.20
+        a = -math.asin(min(1.0, abs(r)) ** (2.25 / 2.0))
+        c = head_section(y, a)
+        parts.add(nh.ellipsoid((sx * (c.x - 0.009), y + 0.010, c.z + 0.004), (0.011, 0.060, 0.032), subdivisions=3),
+                  grey)
 
 
 def build():
@@ -314,7 +395,8 @@ def build():
     from mathutils.bvhtree import BVHTree
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)   # repainted after fusing
-    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 170, 56, dd.section), grey)
+    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 170, 72, head_section), grey)
+    head_parts(parts)
     parts.add(dorsal(), grey)
     parts.add(flukes(), grey)
     fused = parts.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)

@@ -50,3 +50,9 @@
 - 2026-12-12: head shortened to 0.62x (skull ~0.15 of length), broad swept paddles widest past
   mid-length with rounded tips (were pointed sticks), trunk deeper (0.10 -> 0.12 half height).
   Verdict improved.
+- 2026-12-14 (r3-r6): tail fluke rebuilt per Lindgren et al. 2013 (Prognathodon soft-tissue
+  specimen, Nat. Commun. 4:2423) and Lindgren et al. 2010 (Platecarpus): tail axis now bends
+  down at ~0.86 (about 20 deg), vertebrae run along the leading edge of a large lower lobe
+  (span ~0.27 below the bend) with a fleshy upper lobe (~0.17 above); one aerofoil crescent
+  loft (nh_mosa_tail.fluke) instead of two thin membrane strips. Top-view dorsal ref:
+  SGM M1 dorsal view (Commons). 14.3k -> 15.1k tris. good.

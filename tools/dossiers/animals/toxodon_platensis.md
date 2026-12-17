@@ -54,3 +54,15 @@
 ## 11. Data problems
 - mapHip 0.38 -> 0.34 (fixed).
 - sizeCm 270, ages, group, description: OK ("Darwin collected its skull" - he bought it from a farmer in Uruguay; acceptable wording).
+
+## Face (face rework 2026-12-14)
+- References: skull front/anterodorsal (File:Toxodon_platensis_skull_3.JPG), skull sides (File:Toxodon_skull.jpg, File:Toxodon_platensis_4354.jpg,
+  Valencia cranium), Owen 1840 skull top view (File:Toxodon-Schaedel.jpg), Horsfall 1913 and pencil restorations (side), museum life model (front-quarter).
+  No head-on life photo exists (extinct); the front is taken from the skull plus the restorations. Closest living look-alikes: hippo / rhino.
+- Landmarks: skull broadest across the zygomatic arches (~1.4x the muzzle width), arches long and low; forehead broad and flat, profile
+  nearly straight to a truncated, squared muzzle with a wide incisor arcade; nostrils terminal and high on the muzzle front; orbits small,
+  high, set back over the end of the tooth row under a low rim; mandible very deep with a broad rounded angle; ears small (restorations).
+- Old model: goggle eyes with a floating lid bar, lollipop ears on stalks, ball-shaped muzzle without nostrils or mouth, narrow tube head
+  from the front (face 1). New: long low cheek arches + masseter bulk (wide head from the front), flat forehead plate, low brow ridges,
+  small eyes (r 0.032, eye_t 0.40, eye_u 0.45), squared superellipsoid muzzle with nostril swellings and painted nostrils, overhanging
+  upper lip over a receding chin, painted mouth line, small leaf ears angled out/back; max_tris 4500 -> 6000 (LOD0 12.9k -> 16.8k).

@@ -51,3 +51,7 @@
 ## Model log
 - 2026-12-12: eye 0.062 -> 0.042 with skin-toned ring (no goggle), robust rostrum (+35% depth),
   body deeper (+12%), hind flipper = fore, smooth skin bake. Verdict improved.
+- 2026-12-14 recheck (not-boxy rule): opted into nh_ichthyosaur's section_n=2.0 (elliptic trunk)
+  and foil_fins (aerofoil, elliptic-planform flippers with rounded tips; crescent fluke) instead
+  of flat slabs; flipper spans 0.30/0.28 -> 0.36/0.34 (equal, narrow, elongated). 21608 -> 24156
+  tris. Verdict good.

@@ -49,3 +49,15 @@ Grazer of steppe-tundra grasses; fat in the shoulder hump; horn wear from sweepi
 
 ## 11. Data problems
 None found (sizeCm 380, ages, map fields, description consistent).
+
+## Face
+Face refs: front = Szymon Górnicki restoration (Commons, head-on) + white rhino head-on (grazer lip, living analogue);
+side = museum reconstruction (Commons Woolly_rhinoceros.JPG) + Sumatran rhino (closest living relative, Commons
+Sumatran_Rhino_2.jpg); skulls (Crane, Royal Tyrrell) for orbit and horn-boss positions. The old face (shared nh_rhino
+head) scored 0-1: bead eyes with a floating lid, bead nostrils, a dashed tube mouth, stub cone ears.
+Face rework (2026-12-14, 5 rounds, face code adapted from teleoceras_major.py / elasmotherium_sibiricum.py): own head
+loft (trapezoid section: narrow forehead, wide cheeks/jowls, broad flat-fronted grazer's lip), fused at full resolution
+and sculpted before a weighted decimate (head ~5k tris): almond eye (r 0.021) in a shallow socket under a heavy brow
+with a lid bag, comma nostrils on the muzzle corners, the lip line, nose wrinkles, the jaw crease, skin bosses round
+both horn roots, shaggy locks on the jowls/cheeks (face, eyes and muzzle kept crisp), pointed cupped ears.
+Body unchanged. LOD0 19832 -> 18918 tris. Unverified in-game (editor had not reimported).

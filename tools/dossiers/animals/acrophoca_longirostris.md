@@ -62,3 +62,15 @@ background)" and Ryan Somma's photo, checked on the Commons life restoration "Ac
 - Rebuilt: lofted egg-section body (allodesmus approach), neck lifted 0.065 and rostrum stretched 0.04 by
   head_pose(); short clawed phocid fore-flippers replace the long otariid wings; hind flippers are aerofoil
   fans with 5 digit lobes, outer ones longest. LOD0 10.8k tris.
+
+## Face (2026-12-14)
+- References: front face Mediterranean monk seal (commons File:Monachus_monachus_DSC_0274.jpg), side face Hawaiian
+  monk seal (File:Neomonachus_schauinslandi_on_Oahu_-_2017.jpg), three-quarter (File:Monachus_schauinslandi.jpg),
+  leopard seal head (File:Seal_Taronga_Zoo.jpg); long narrow rostrum kept from the Acrophoca skull/restoration.
+- Old face scored 0: small bead eyes under cap-like lids on the head top, a tube snout ending in a black ball nose,
+  no whisker pads, brow or cheeks.
+- Rework: denser head loft (6 rows per station, 48 sides) with gaussian face relief (swollen whisker pads,
+  shallow orbit, soft brow, stop, rounded forehead, cheeks, chin, gape groove); head spared by decimation.
+  Large dark eyes (r 0.0175, ~7% of skull length) in a dark periocular ring, looking out and forward; blunt nose
+  pad with a V of comma nostrils on its top front; pale pads with 3x5 whiskers and black root pores; two
+  eyebrow whiskers; ear hole only (no pinna). LOD0 10.8k -> 16.1k tris.

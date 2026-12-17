@@ -19,6 +19,7 @@
 - Head robust, ~0.2 of head+body; deep rodent skull with gnawing incisors.
 - Body squirrel-like, moderately stout; short limbs with clawed five-toed feet; probably
   arboreal (Wikipedia).
+- Face landmarks (red squirrel Sciurus vulgaris as the living face analogue; Messel skeletons): large dark eyes high on the side with a pale eye ring, short blunt muzzle, small nose pad with side nostrils, pale lips and chin, long dark whiskers, rounded upright ears.
 
 ## 6. Surface
 - Fur (normal map); tail plume as geometry (flattened wide tube).
@@ -43,3 +44,6 @@
 ## 11. Data problems
 - mapHip 0.2 -> 0.24; mapLegFront/Rear added. Wikipedia has no size/diet figures to check the
   description's 70 cm and leaf diet; left as is.
+
+## Model log
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): big set eyes (0.12) with a pale ring, shorter blunter muzzle (snout 0.45 -> 0.36), cheeks, nose pad + nostrils, pale chin, whiskers, cupped round ears 0.2 -> 0.3. Face 1 -> 2. Tris 9.5k -> 12.4k.

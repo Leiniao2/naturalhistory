@@ -63,3 +63,16 @@
 
 ## 11. Data problems
 - None found: sizeCm 1500, ages, description (9 Ma, 13-17 m, 36 cm teeth) agree with the sources.
+
+## Face (2026-12-14 face rework)
+- Refs: front = head-on juvenile sperm whale (Tony Wu, tonywublog.com) + Livyatan skull cast front (Commons
+  "Livyatan skull.jpg"); side = "LivyatanJF.png" restoration head + Pisa skull cast side.
+- Old face scored 1: a "mushroom" front (dome over a flat upper-lip ledge, narrow jaw below), a sausage-like lower
+  jaw whose rear end hung below the throat (palate sloped down to a low gape corner), a bead eye on the gape line,
+  and a see-through open mouth.
+- Fixes (species script only): head section with the equator lifted 0.045 and the lower half tapering to the lip
+  (front = rounded shield, lip as wide as the jaw rim); palate level/slightly rising to the corner (hinge z
+  -0.06 -> -0.02) with the throat dropping right behind it so the jaw blends in; lower jaw wider (0.92-1.04 x head
+  half-width at rim, was 0.80-0.97), deeper (0.050-0.108) with a flatter top; a pink mouth interior (tongue/floor
+  and back of the gape, darker toward the throat); eye moved up and back (0.052 above the corner, y -0.605),
+  r 0.0085 -> 0.0092, with a low eye mound and brow fold. Body, length and size unchanged; LOD0 17220 tris.

@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import bmesh  # noqa: E402
-from mathutils import Vector, noise  # noqa: E402
+from mathutils import Matrix, Vector, noise  # noqa: E402
 
 SHELL = (0.55, 0.46, 0.33)
 SHELL_PALE = (0.68, 0.59, 0.44)
@@ -36,7 +36,7 @@ SEAM = (0.24, 0.19, 0.14)
 SKIN = (0.40, 0.31, 0.24)
 HAIR = (0.40, 0.32, 0.23)
 FOOT = (0.27, 0.21, 0.16)
-NOSE = (0.55, 0.40, 0.36)
+NOSE = (0.17, 0.13, 0.12)
 HORN = (0.70, 0.63, 0.48)
 HORN_TIP = (0.22, 0.18, 0.14)
 CLAW = (0.20, 0.16, 0.12)
@@ -192,6 +192,259 @@ def tail_colour(co, _n):
 HB = Vector((0, -0.50, 0.27))     # back of the skull
 SN = Vector((0, -0.79, 0.165))    # snout tip
 
+# ---- the head: its own loft (t = 0 at the nose, 1 at the back under the nuchal band) ----
+# Measured on euphractine face photos (iNat front/side) and the Peltephilus skull figures:
+# flat-topped bony shield over a head that narrows downward (a wedge seen from the front),
+# short deep blunt snout (brachycephalic), small eyes just under the shield edge about half
+# way back, upright rounded ears behind the shield, a dark rounded nose pad.
+HY0, HL = -0.805, 0.31
+HEAD_TOP = [(0.0, 0.208), (0.06, 0.226), (0.3, 0.255), (0.55, 0.290), (0.8, 0.318), (1.0, 0.330)]
+HEAD_BOT = [(0.0, 0.162), (0.08, 0.150), (0.35, 0.140), (0.6, 0.144), (0.8, 0.165), (1.0, 0.200)]
+HEAD_WT = [(0.0, 0.026), (0.15, 0.040), (0.35, 0.064), (0.5, 0.074), (0.7, 0.080), (0.85, 0.082), (1.0, 0.080)]
+HEAD_WB = [(0.0, 0.020), (0.2, 0.028), (0.5, 0.046), (0.75, 0.056), (1.0, 0.065)]
+
+
+def _interp(table, t):
+    if t <= table[0][0]:
+        return table[0][1]
+    for (t0, v0), (t1, v1) in zip(table, table[1:]):
+        if t <= t1:
+            k = (t - t0) / (t1 - t0)
+            k = k * k * (3 - 2 * k)
+            return v0 + (v1 - v0) * k
+    return table[-1][1]
+
+
+def head_t(y):
+    return (y - HY0) / HL
+
+
+def mouth_z(t):
+    """Mouth line: low under the nose pad, rising a little to a corner well before the eye."""
+    return 0.158 - 0.012 * min(1.0, max(0.0, t) / 0.32)
+
+
+def head_mesh():
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=30, radius=1.0)
+    for v in bm.verts:
+        n = v.co.normalized()
+        ny = n.y
+        t = (ny + 1) / 2
+        s = (1 - abs(ny) ** 3.5) ** (1 / 3.5) if ny < 0 else (1 - abs(ny) ** 6) ** (1 / 6)
+        r = math.hypot(n.x, n.z)
+        cs, sn = (n.x / r, n.z / r) if r > 1e-6 else (0.0, 0.0)
+        X = math.copysign(abs(cs) ** (2 / 2.4), cs)
+        Z = math.copysign(abs(sn) ** (2 / 2.4), sn)
+        top, bot = _interp(HEAD_TOP, t), _interp(HEAD_BOT, t)
+        zf = (Z + 1) / 2
+        w = _interp(HEAD_WB, t) + (_interp(HEAD_WT, t) - _interp(HEAD_WB, t)) * zf ** 0.7
+        zc, hh = (top + bot) / 2, (top - bot) / 2
+        v.co = Vector((w * X * s, HY0 + HL * t, zc + hh * Z * s))
+    return bm
+
+
+SHIELD_T0, SHIELD_T1 = 0.08, 0.86
+SHIELD_W = [(0.0, 0.032), (0.12, 0.048), (0.35, 0.066), (0.65, 0.082), (0.9, 0.090), (1.0, 0.080)]
+
+
+def shield_mesh():
+    """The cephalic shield: a flat, slightly domed bony plate overhanging the head roof."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=1.0)
+    for v in bm.verts:
+        n = v.co.normalized()
+        u = (n.y + 1) / 2
+        t = SHIELD_T0 + (SHIELD_T1 - SHIELD_T0) * u
+        s = (1 - abs(n.y) ** 3) ** (1 / 3)
+        r = math.hypot(n.x, n.z)
+        cs, sn = (n.x / r, n.z / r) if r > 1e-6 else (0.0, 0.0)
+        X = math.copysign(abs(cs) ** (2 / 3.5), cs)
+        Z = math.copysign(abs(sn) ** (2 / 3.5), sn)
+        x = _interp(SHIELD_W, u) * X * s
+        base = _interp(HEAD_TOP, t) - 0.005
+        thick = 0.007 * (0.55 + 0.45 * s)
+        z = base + thick * Z + 0.006 * (1 - X * X) * s - 0.012 * X * X
+        v.co = Vector((x, HY0 + HL * t, z))
+    return bm
+
+
+def build_head():
+    hb = nh.MeshBuilder()
+    hb.add(head_mesh(), SKIN)
+    # neck: runs back under the nuchal band into the body
+    hb.add(nh.tube([(0, HY0 + HL - 0.07, 0.27), (0, -0.46, 0.27), (0, -0.40, 0.27)],
+                   [0.085, 0.10, 0.11], sides=20, scale_xy=(1.0, 0.95)), SKIN)
+    for sx in (-1, 1):
+        # broad cheeks (wide zygomatic arches) under and behind the eye, mostly sunk in
+        hb.add(nh.ellipsoid((sx * 0.040, HY0 + HL * 0.62, 0.215), (0.020, 0.060, 0.022), subdivisions=3), SKIN)
+    # blunt rounded nose pad, slightly swollen, tipped down
+    hb.add(nh.ellipsoid((0, HY0 + 0.008, 0.185), (0.026, 0.016, 0.020), subdivisions=3), NOSE)
+    head = hb.fuse(voxel=0.0055, smooth=3, smooth_factor=0.5, max_tris=4200)
+    head.normal_update()
+    col = head.loops.layers.color.get("Col")
+    for f in head.faces:
+        for l in f.loops:
+            v = l.vert
+            c = l[col]
+            c = (c[0], c[1], c[2])
+            t = head_t(v.co.y)
+            # the dark nose pad and a dark muzzle grading back
+            if t < 0.10:
+                c = nh.lerp(c, NOSE, nh.smoothstep(0.10, 0.04, t))
+            # paler chin and throat
+            if v.co.z < mouth_z(t) - 0.006 and t < 0.7:
+                c = nh.lerp(c, HAIR, 0.5)
+            # small scale-like tubercles on the cheeks
+            if 0.1 < t < 0.95 and v.co.z > 0.17:
+                dist, _p = noise.voronoi(v.co * 90.0, distance_metric="DISTANCE")
+                c = nh.lerp(nh.lerp(c, FOOT, 0.35), c, nh.smoothstep(0.02, 0.12, dist[1] - dist[0]))
+            l[col] = (c[0], c[1], c[2], 1.0)
+    return head
+
+
+def add_head_plates(mb, stree):
+    """The cephalic shield's polygonal osteoderms as real tiles: a Voronoi split of jittered
+    seeds over the shield, each cell a low dome sitting on the shield, gaps left as seams."""
+    seeds = []
+    rows = 7
+    for i in range(rows):
+        u = 0.06 + 0.88 * i / (rows - 1)
+        t = SHIELD_T0 + (SHIELD_T1 - SHIELD_T0) * u
+        half = _interp(SHIELD_W, u) * 0.92
+        ncol = max(2, int(round(2 * half / 0.034)))
+        for j in range(ncol):
+            x = -half + (j + 0.5 + (0.25 if i % 2 else -0.25)) * 2 * half / ncol
+            y = HY0 + HL * t
+            jit = noise.noise(Vector((x * 40, y * 40, 0.3)))
+            seeds.append(Vector((x + 0.006 * jit, y + 0.006 * noise.noise(Vector((y * 37, x * 37, 1.7))), 0)))
+
+    def inside(p):
+        u = (head_t(p.y) - SHIELD_T0) / (SHIELD_T1 - SHIELD_T0)
+        return 0.0 <= u <= 1.0 and abs(p.x) <= _interp(SHIELD_W, u) * 0.98
+
+    def owner(p):
+        return min(range(len(seeds)), key=lambda k: (seeds[k] - p).length_squared)
+
+    def drop(p, lift):
+        hit = stree.ray_cast(Vector((p.x, p.y, 0.6)), Vector((0, 0, -1)))
+        if hit[0] is None:
+            return None
+        return hit[0] + hit[1] * lift
+
+    nseg = 14
+    for k, c in enumerate(seeds):
+        if not inside(c):
+            continue
+        rim = []
+        for a in range(nseg):
+            ang = a / nseg * math.tau
+            d = Vector((math.cos(ang), math.sin(ang), 0))
+            r = 0.0
+            while r < 0.05:
+                q = c + d * (r + 0.001)
+                if owner(q) != k or not inside(q):
+                    break
+                r += 0.001
+            rim.append(c + d * max(r - 0.0017, 0.002))
+        bm = bmesh.new()
+        ctr = drop(c, 0.0045)
+        if ctr is None:
+            continue
+        ring_o, ring_m = [], []
+        ok = True
+        for q in rim:
+            o = drop(q, 0.0012)
+            m = drop(c.lerp(q, 0.6), 0.0036)
+            if o is None or m is None:
+                ok = False
+                break
+            ring_o.append(bm.verts.new(o))
+            ring_m.append(bm.verts.new(m))
+        if not ok:
+            bm.free()
+            continue
+        cv = bm.verts.new(ctr)
+        for a in range(nseg):
+            b2 = (a + 1) % nseg
+            bm.faces.new([ring_o[a], ring_o[b2], ring_m[b2], ring_m[a]])
+            bm.faces.new([ring_m[a], ring_m[b2], cv])
+        bm.normal_update()
+        shade = 0.5 + 0.5 * noise.noise(c * 53.0)
+        colr = nh.lerp(SHELL, SHELL_PALE, 0.25 + 0.6 * shade)
+        mb.add(bm, lambda co, n, colr=colr, cc=Vector(ctr): nh.lerp(colr, nh.lerp(SHELL, SEAM, 0.3),
+                                                                  0.5 * nh.smoothstep(0.004, 0.02, (co - cc).length)))
+
+
+def add_face(mb, head):
+    """Crisp face parts over the fused head: shield, horns, eyes, nostrils, mouth, ears."""
+    from mathutils.bvhtree import BVHTree
+    tree = BVHTree.FromBMesh(head)
+
+    def surface(y, z, sx):
+        hit = tree.ray_cast(Vector((sx * 0.4, y, z)), Vector((-sx, 0, 0)))
+        return hit[0], hit[1]
+
+    sh = shield_mesh()
+    sh.normal_update()
+    stree = BVHTree.FromBMesh(sh)
+    mb.add(sh, lambda co, n: nh.lerp(SEAM, SHELL, 0.4))   # dark seams show between the plates
+    add_head_plates(mb, stree)
+
+    # the mouth: a thin dark seam under the nose, back to a corner
+    pts = []
+    for k in range(7):
+        t = 0.34 * (1 - k / 6)
+        p, _n = surface(HY0 + HL * t, mouth_z(t), -1)
+        if p is not None:
+            pts.append(p + Vector((0.002, 0, 0)))
+    for k in range(1, 4):
+        x = -0.02 + 0.04 * k / 4
+        hit = tree.ray_cast(Vector((x, HY0 - 0.3, mouth_z(0.0))), Vector((0, 1, 0)))
+        if hit[0] is not None:
+            pts.append(hit[0] + Vector((0, 0.002, 0)))
+    for k in range(7):
+        t = 0.34 * k / 6
+        p, _n = surface(HY0 + HL * t, mouth_z(t), 1)
+        if p is not None:
+            pts.append(p + Vector((-0.002, 0, 0)))
+    if len(pts) > 4:
+        rr = [0.0028 if 0 < i < len(pts) - 1 else 0.0012 for i in range(len(pts))]
+        mb.add(nh.tube([tuple(q) for q in pts], rr, sides=6), (0.10, 0.07, 0.06))
+
+    for sx in (-1, 1):
+        # nostrils: down-and-forward slits on the front of the nose pad
+        hit = tree.ray_cast(Vector((sx * 0.009, HY0 - 0.3, 0.180)), Vector((0, 1, 0)))
+        if hit[0] is not None:
+            q = hit[0] + Vector((0, 0.003, 0))
+            mb.add(nh.ellipsoid(tuple(q), (0.0045, 0.003, 0.0075), subdivisions=2,
+                                rotation=Matrix.Rotation(sx * 0.5, 3, "Y")), (0.06, 0.04, 0.04))
+        # eyes: small, dark, just under the shield edge about half way back
+        p, nrm = surface(HY0 + HL * 0.49, 0.250, sx)
+        if p is not None:
+            nrm = (nrm + Vector((0, -0.45, 0))).normalized()
+            # a slightly bulging eye, so it shows from the front past the shield edge
+            nh.eye(mb, p + nrm * 0.008, nrm, 0.0115, SKIN, iris=(0.16, 0.10, 0.06), forward=(0, -1, 0), lid=False,
+                   socket=(0.10, 0.07, 0.06))
+            # a paler bare-skin ring round the eye, as on living euphractines
+            mb.add(nh.ellipsoid(tuple(p - nrm * 0.004), (0.0175, 0.0175, 0.015), subdivisions=2), (0.50, 0.42, 0.35))
+        # ears: upright, rounded, cupped leaves behind the shield, turned out and forward
+        p, nrm = surface(HY0 + HL * 0.86, 0.300, sx)
+        if p is not None:
+            rot = Matrix.Rotation(sx * -0.35, 3, "Y") @ Matrix.Rotation(-0.2, 3, "X") @ Matrix.Rotation(sx * 0.75, 3, "Z")
+            base = p + Vector((sx * -0.006, 0.004, 0.040))
+            mb.add(nh.ellipsoid(tuple(base), (0.008, 0.022, 0.036), subdivisions=3, rotation=rot), (0.33, 0.25, 0.20))
+            mb.add(nh.ellipsoid(tuple(base + rot @ Vector((sx * 0.0042, 0.0, 0.003))), (0.004, 0.015, 0.026),
+                                subdivisions=2, rotation=rot), (0.16, 0.11, 0.09))
+        # the paired nasal horns: tall, laterally flattened, pointed osteoderms side by side at the
+        # front of the shield, over the nasals, leaning a little back and out
+        root = Vector((sx * 0.022, HY0 + HL * 0.18, _interp(HEAD_TOP, 0.18) + 0.004))
+        mid = root + Vector((sx * 0.003, 0.006, 0.040))
+        tip = root + Vector((sx * 0.008, 0.020, 0.082))
+        mb.add(nh.tube([tuple(root + Vector((0, 0, -0.015))), tuple(root), tuple(mid), tuple(tip)],
+                       [0.026, 0.025, 0.014, 0.0], sides=12, scale_xy=(1.0, 0.5)),
+               nh.horn_gradient(root, tip, HORN, HORN_TIP), alpha=nh.HORN_ALPHA)
+
 
 def build():
     b = nh.MeshBuilder()
@@ -201,17 +454,6 @@ def build():
     b.add(nh.ellipsoid((0, 0.33, 0.26), (0.15, 0.13, 0.13), subdivisions=3), HAIR)   # rump to the tail
     # neck under the nuchal edge
     b.add(nh.ellipsoid((0, -0.48, 0.255), (0.12, 0.10, 0.105), subdivisions=3), SKIN)
-    # head: short, deep, broad behind, a wedge to the blunt snout
-    b.add(nh.ellipsoid(tuple(HB + Vector((0, -0.07, -0.025))), (0.105, 0.11, 0.095), subdivisions=4), SKIN)
-    b.add(nh.tube([tuple(HB + Vector((0, -0.07, -0.02))), tuple(HB.lerp(SN, 0.6) + Vector((0, 0, -0.01))),
-                   tuple(SN + Vector((0, 0.02, 0)))], [0.090, 0.070, 0.050], sides=16, scale_xy=(1.0, 1.08)), SKIN)
-    b.add(nh.ellipsoid(tuple(SN + Vector((0, 0.012, -0.003))), (0.030, 0.026, 0.028), subdivisions=3), NOSE)
-    # lower jaw, deep
-    b.add(nh.tube([tuple(HB + Vector((0, -0.05, -0.085))), tuple(SN + Vector((0, 0.05, -0.05)))],
-                  [0.06, 0.03], sides=12, scale_xy=(1.0, 0.8)), SKIN)
-    # head shield: a low bony cap over the skull roof, from behind the horns to the nape
-    b.add(nh.ellipsoid(tuple(HB + Vector((0, -0.085, 0.022))), (0.080, 0.150, 0.045), subdivisions=4,
-                       deform=lambda v: 1.0 - 0.28 * max(0.0, -v.y) * abs(v.x)), SHELL)
     # nuchal band: closes the shell's front opening over the neck
     b.add(nh.ellipsoid((0, -0.465, 0.345), (0.125, 0.055, 0.075), subdivisions=3), SHELL)
     # legs: short, stout, mostly under the skirt
@@ -228,18 +470,13 @@ def build():
     fused = b.fuse(voxel=0.010, smooth=3, smooth_factor=0.5, max_tris=4000)
     fused.normal_update()
     col = fused.loops.layers.color.get("Col")
-    # repaint: head shield plates, the shell colour on the filler
+    # repaint: darker fur low on the legs
     for f in fused.faces:
         for l in f.loops:
             co = l.vert.co
             c = l[col]
             c = (c[0], c[1], c[2])
-            if -0.70 < co.y < -0.47 and co.z > 0.295 + (co.y + 0.5) * 0.30 and abs(co.x) < 0.075 + (co.y + 0.5) * 0.12:
-                cell = noise.noise(Vector((co.x * 30, co.y * 24, 0.5)))
-                edge = 0.8 * (1.0 - nh.smoothstep(0.0, 0.03, abs(cell)))
-                base = nh.lerp(SHELL, SHELL_PALE, 0.5 + 0.5 * noise.noise(co * 17.0))
-                c = nh.lerp(base, SEAM, 0.75 * edge)
-            elif co.y > -0.47 and co.z < 0.21:
+            if co.y > -0.47 and co.z < 0.21:
                 c = nh.lerp(HAIR, FOOT, nh.smoothstep(0.12, 0.03, co.z))
             l[col] = (c[0], c[1], c[2], 1.0)
 
@@ -247,21 +484,10 @@ def build():
     mb.add(fused)
     mb.add(carapace(), carapace_colour)
     mb.add(tail(), tail_colour)
-    # the paired nasal horns: tall, laterally flattened cones over the nasals, in front of the eyes
-    for sx in (-1, 1):
-        root = Vector((sx * 0.032, -0.690, 0.268))
-        mid = root + Vector((sx * 0.007, 0.010, 0.065))
-        tip = root + Vector((sx * 0.016, 0.034, 0.128))
-        mb.add(nh.tube([tuple(root + Vector((0, 0, -0.02))), tuple(root), tuple(mid), tuple(tip)],
-                       [0.034, 0.032, 0.020, 0.0], sides=12, scale_xy=(0.62, 1.0)),
-               nh.horn_gradient(root, tip, HORN, HORN_TIP), alpha=nh.HORN_ALPHA)
-    # small rounded ears behind the head shield
-    for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.088, -0.462, 0.36), (0.016, 0.034, 0.052), subdivisions=2,
-                            rotation=None), FOOT)
-    # eyes: small, mid-side, below the shield edge
-    for sx in (-1, 1):
-        nh.eye(mb, (sx * 0.083, -0.625, 0.235), (sx * 0.9, -0.25, 0.2), 0.0105, SKIN)
+    # the head: its own finer fuse, with the shield, horns, eyes, ears and mouth added crisp
+    head = build_head()
+    add_face(mb, head)
+    mb.add(head)
     # claws: three long curved digging claws on the forefeet, five short ones behind
     for foot, front, sx in legs:
         spread = (-0.5, 0.0, 0.5) if front else (-0.7, -0.35, 0.0, 0.35, 0.7)

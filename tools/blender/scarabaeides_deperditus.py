@@ -63,9 +63,14 @@ def build():
         return mottle(c)(co, n)
     mb.add(body, plates)
     # head with eyes and beak
-    mb.add(nh.ellipsoid((0, -0.45, 0.015), (0.10, 0.07, 0.045), 3), mottle(PRON))
+    # small, flat triangular head tapering forward, its back as wide as the pronotum's front
+    mb.add(nh.ellipsoid((0, -0.445, 0.012), (0.11, 0.085, 0.035), 4,
+                        deform=lambda n: 1.0 - 0.45 * max(0.0, -n.y) * abs(n.x)), mottle(PRON))
     for s in (-1, 1):
-        mb.add(nh.ellipsoid((s * 0.08, -0.47, 0.03), (0.035, 0.035, 0.03), 2), k.shade((0.10, 0.08, 0.05), 0.6, 6))
+        # big dark compound eyes set into the head's rear corners, flush with its surface (no beads)
+        mb.add(nh.ellipsoid((s * 0.083, -0.43, 0.018), (0.034, 0.05, 0.026), 3,
+                            rotation=__import__("mathutils").Matrix.Rotation(math.radians(-25 * s), 3, "Z")),
+               k.shade((0.10, 0.08, 0.05), 0.6, 6))
     k.tube_col(mb, [(0, -0.51, -0.01), (0, -0.56, -0.04), (0, -0.55, -0.07)], [0.016, 0.012, 0.0], DARK)
     for s in (-1, 1):
         # raptorial forelegs: thick femur forward, tibia folded back like a jack-knife

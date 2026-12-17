@@ -46,6 +46,7 @@ namespace NaturalHistory.World
         // than having them dotted over the leaves (AddFruitAndBlossom)
         static bool DrawsOwnSpores(PlantDefinition p) =>
             GroundDrawsOwn.Contains(p.id) || // ground species with their own (PlantShapesGround.cs)
+            CanopyDrawsOwn.Contains(p.id) || // canopy species with their own (PlantShapesSpecies.cs)
             p.fruitForm is "Sporangia" or "Strobilus" && p.form switch
             {
                 "Lycopsid" or "Sigillaria" or "Calamites" or "Archaeopteris" or "Wattieza" => true,

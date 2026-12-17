@@ -12209,9 +12209,9 @@
   "id": "duisbergia",
   "commonName": "Duisbergia",
   "scientificName": "Duisbergia mirabilis",
-  "group": "Lycopsid",
+  "group": "Cladoxylopsid",
   "names": {
-   "zh": "杜伊斯堡石松",
+   "zh": "杜伊斯堡木",
    "ja": "デュイスベルギア",
    "ko": "두이스베르기아",
    "de": "Duisbergia",
@@ -13192,9 +13192,9 @@
   }
  },
  {
-  "id": "kobresia_myosuroides",
-  "commonName": "Bellard's kobresia",
-  "scientificName": "Kobresia myosuroides",
+  "id": "carex_myosuroides",
+  "commonName": "Bellard's bog sedge",
+  "scientificName": "Carex myosuroides",
   "group": "Sedge",
   "names": {
    "zh": "嵩草",
@@ -13202,10 +13202,10 @@
    "ko": "좀바늘사초",
    "de": "Nacktried",
    "fr": "Élyne queue-de-souris",
-   "es": "Kobresia",
+   "es": "Carex myosuroides",
    "it": "Elina",
-   "pt": "Kobresia",
-   "ru": "Кобрезия мышехвостниковидная"
+   "pt": "Carex myosuroides",
+   "ru": "Осока мышехвостниковидная"
   }
  },
  {

@@ -43,10 +43,14 @@ SPEC = st.Spec(
     tail_r=(0.075, 0.06, 0.047, 0.035, 0.022),
     coat=(0.47, 0.40, 0.33), coat_dark=(0.30, 0.25, 0.20), pale=(0.76, 0.70, 0.62),
     spot=(0.21, 0.17, 0.13), spots=0.0, tail_tip=0.3,
+    max_tris=18300,            # leaves room for the ear, eye and sabre details under ~20k
 )
 
 NECK_EXTRA = 0.13       # head carried further forward on a longer neck than the cats'
 LEATHER = (0.16, 0.12, 0.11)
+NOSE = (0.36, 0.22, 0.21)       # dusky pink-brown nose pad (inferred; restorations give pink to black)
+IRIS = (0.40, 0.26, 0.11)
+MASK = (0.24, 0.19, 0.16)       # darker eye mask and bridge (inferred, after Blanco 2023)
 EAR_IN = (0.62, 0.48, 0.44)
 
 
@@ -57,32 +61,6 @@ class Layout(_BaseLayout):
     @property
     def head_origin(self):
         return _BaseLayout.head_origin.fget(self) + Vector((0, -NECK_EXTRA, 0))
-
-
-def head(b, L):
-    """Long, tall, narrow-snouted sparassodont head with a pendant chin sheath."""
-    h, c = L.h, L.s.coat
-    b.add(nh.ellipsoid(h(0, 0.03, 0.0), (0.092, 0.115, 0.088), subdivisions=4), c)        # braincase
-    b.add(nh.ellipsoid(h(0, 0.05, 0.035), (0.062, 0.095, 0.07)), c)                       # temporal muscles
-    # tall, laterally narrow rostrum; dorsal line nearly straight, gently down to the nose
-    b.add(nh.tube([h(0, -0.01, 0.012), h(0, -0.09, 0.0), h(0, -0.16, -0.022), h(0, -0.205, -0.045)],
-                  [0.094, 0.088, 0.072, 0.050], sides=16, scale_xy=(0.68, 1.0)), c)
-    for sx in (-1, 1):
-        b.add(nh.ellipsoid(h(sx * 0.040, -0.10, -0.01), (0.032, 0.085, 0.07)), c)         # canine-root swelling
-        b.add(nh.ellipsoid(h(sx * 0.078, 0.0, -0.035), (0.038, 0.075, 0.035)), c)         # cheekbone
-        b.add(nh.ellipsoid(h(sx * 0.032, -0.16, -0.068), (0.030, 0.06, 0.03)), c)         # upper lip
-        # rounded upright ears at the back of the skull, opening forward and a little out
-        b.add(nh.ellipsoid(h(sx * 0.060, 0.065, 0.088), (0.032, 0.020, 0.042)), c)
-    b.add(nh.ellipsoid(h(0, -0.205, -0.045), (0.036, 0.03, 0.036)), c)                    # nose pad
-    # slender lower jaw
-    b.add(nh.tube([h(0, 0.06, -0.075), h(0, -0.06, -0.098), h(0, -0.15, -0.108)], [0.055, 0.042, 0.038],
-                  sides=12, scale_xy=(1.15, 1.0)), c)
-    b.add(nh.ellipsoid(h(0, -0.02, -0.10), (0.06, 0.07, 0.04)), c)                        # throat under the jaw
-    # the mandibular flanges: a deep, narrow pendant chin sheath reaching the sabre tips,
-    # growing straight out of the front of the lower jaw (a plate, broad fore-aft)
-    b.add(nh.ellipsoid(h(0, -0.150, -0.128), (0.046, 0.075, 0.050)), c)
-    b.add(nh.ellipsoid(h(0, -0.168, -0.195), (0.042, 0.068, 0.080)), c)
-    b.add(nh.ellipsoid(h(0, -0.160, -0.262), (0.036, 0.058, 0.052)), c)
 
 
 def torso(b, L):
@@ -102,13 +80,93 @@ def torso(b, L):
     b.add(nh.ellipsoid(tuple((base + top) * 0.5 + Vector((0, 0, -0.07))), (0.11 * n, 0.15, 0.10 * n)), s.coat)
 
 
+def head(b, L):
+    """Sparassodont head (after the Riggs/AMNH skulls and the Blanco, Tamura and Wikipedia 3D
+    restorations): tall, laterally narrow rostrum with a straight-to-convex dorsal line (the
+    canine roots arch back over the orbits, no stop), wide cheeks and protruding lateral orbits,
+    heavy upper lips, a big rounded nose pad, a slender lower jaw and the deep, flat, pendant
+    chin sheath (mandibular flanges) hanging between the sabres."""
+    h, c = L.h, L.s.coat
+    b.add(nh.ellipsoid(h(0, 0.045, 0.0), (0.084, 0.105, 0.082), subdivisions=4), c)        # braincase
+    b.add(nh.ellipsoid(h(0, 0.00, 0.040), (0.058, 0.10, 0.062)), c)                        # high forehead / canine roots
+    # tall, narrow rostrum: dorsal line gently convex, falling to the nose
+    b.add(nh.tube([h(0, 0.0, 0.020), h(0, -0.08, 0.012), h(0, -0.15, -0.008), h(0, -0.198, -0.030)],
+                  [0.090, 0.084, 0.070, 0.052], sides=18, scale_xy=(0.62, 1.0)), c)
+    for sx in (-1, 1):
+        b.add(nh.ellipsoid(h(sx * 0.034, -0.085, 0.012), (0.030, 0.085, 0.052)), c)       # canine-root swelling
+        b.add(nh.ellipsoid(h(sx * 0.066, 0.000, -0.045), (0.046, 0.095, 0.056)), c)       # wide cheek (zygoma)
+        b.add(nh.ellipsoid(h(sx * 0.062, -0.040, 0.022), (0.030, 0.036, 0.030)), c)       # protruding orbit
+        b.add(nh.ellipsoid(h(sx * 0.050, -0.010, -0.072), (0.040, 0.065, 0.042)), c)      # masseter behind the gape
+        b.add(nh.ellipsoid(h(sx * 0.044, -0.085, -0.028), (0.034, 0.075, 0.045)), c)      # fills under the orbit
+        # heavy upper lip / whisker pad running back to the gape below the eye
+        b.add(nh.tube([h(sx * 0.050, -0.03, -0.072), h(sx * 0.044, -0.11, -0.072), h(sx * 0.034, -0.175, -0.062)],
+                      [0.030, 0.034, 0.030], sides=12), c)
+    b.add(nh.ellipsoid(h(0, -0.085, -0.055), (0.056, 0.125, 0.050)), c)                   # maxilla: fills lips to rostrum
+    b.add(nh.ellipsoid(h(0, -0.202, -0.032), (0.044, 0.034, 0.038)), c)                   # nose pad
+    b.add(nh.ellipsoid(h(0, -0.180, -0.070), (0.034, 0.030, 0.026)), c)                   # upper lip under the nose
+    # slender lower jaw
+    b.add(nh.tube([h(0, 0.06, -0.080), h(0, -0.05, -0.100), h(0, -0.14, -0.108)], [0.052, 0.040, 0.036],
+                  sides=12, scale_xy=(1.1, 1.0)), c)
+    b.add(nh.ellipsoid(h(0, -0.01, -0.105), (0.058, 0.07, 0.042)), c)                     # throat under the jaw
+    b.add(nh.ellipsoid(h(0, 0.08, -0.100), (0.068, 0.11, 0.050)), c)                      # throat into the neck
+    # chin sheath: a deep, laterally flat blade hanging from the front of the lower jaw, front edge
+    # under the nose, rounded lower end curving back, reaching the sabre tips
+    b.add(nh.tube([h(0, -0.120, -0.100), h(0, -0.168, -0.150), h(0, -0.172, -0.215), h(0, -0.150, -0.262),
+                   h(0, -0.118, -0.280)],
+                  [0.058, 0.060, 0.056, 0.044, 0.020], sides=16, scale_xy=(0.74, 1.0)), c)
+    b.add(nh.ellipsoid(h(0, -0.120, -0.170), (0.034, 0.050, 0.070)), c)                   # sheath root / chin
+
+
 def find_eyes(L, surf):
     eyes, normals = [], []
     for sx in (-1, 1):
-        p, n = surf.hit(L.h(0, -0.030, 0.020), (sx * 1.0, -0.30, 0.10))
+        p, n = surf.hit(L.h(sx * 0.03, -0.042, 0.024), (sx * 1.0, -0.15, 0.12))
         eyes.append(p)
         normals.append(n)
     return eyes, normals
+
+
+def cup_ear(center, facing, size, tilt=0.0):
+    """A rounded, cupped ear shell (unfused detail): a rim-closed shell whose front face is
+    hollowed back into a bowl, opening along `facing`; size = (half width, depth, half height)."""
+    import bmesh
+    from mathutils import Matrix
+    w, d, ht = size
+    bm = bmesh.new()
+    R, N = 5, 14
+    def ring(sign):
+        rows = []
+        for i in range(1, R + 1):
+            r = i / R
+            row = []
+            for j in range(N):
+                a = j / N * math.tau
+                x, z = w * r * math.cos(a), ht * r * math.sin(a)
+                z += 0.25 * ht * r * r * max(0.0, math.sin(a))          # a little taller at the top
+                bowl = d * (1.0 - r * r)
+                y = bowl + (0.55 * d * math.sqrt(max(0.0, 1.0 - r ** 2)) if sign > 0 else 0.0)
+                row.append(bm.verts.new((x, y, z)))
+            rows.append(row)
+        return rows
+    c_front = bm.verts.new((0, d, 0))
+    c_back = bm.verts.new((0, 1.55 * d, 0))
+    front, back = ring(-1), ring(1)
+    for rows, c, flip in ((front, c_front, False), (back, c_back, True)):
+        for j in range(N):
+            f = [c, rows[0][j], rows[0][(j + 1) % N]]
+            bm.faces.new(f[::-1] if flip else f)
+        for i in range(R - 1):
+            for j in range(N):
+                f = [rows[i][j], rows[i + 1][j], rows[i + 1][(j + 1) % N], rows[i][(j + 1) % N]]
+                bm.faces.new(f[::-1] if flip else f)
+    for j in range(N):                                              # close the rim
+        f = [front[-1][j], back[-1][j], back[-1][(j + 1) % N], front[-1][(j + 1) % N]]
+        bm.faces.new(f)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    f = Vector(facing).normalized()
+    rot = Vector((0, -1, 0)).rotation_difference(f).to_matrix().to_4x4()
+    nh.transform(bm, Matrix.Translation(Vector(center)) @ rot @ Matrix.Rotation(tilt, 4, "Y"))
+    return bm
 
 
 def sabre(mb, L, sx, length, depth, flat):
@@ -133,20 +191,25 @@ def details(mb, L, surf, eyes, normals):
     s, h, k = L.s, L.h, L.s.head
     for i, sx in enumerate((-1, 1)):
         e = eyes[i]
-        look = (normals[i] * 0.7 + Vector((sx * 0.1, -0.6, 0.05))).normalized()
-        mb.add(nh.ellipsoid(tuple(e - look * 0.008 * k), (0.016 * k, 0.016 * k, 0.013 * k), subdivisions=3),
-               (0.22, 0.15, 0.08))
-        mb.add(nh.ellipsoid(tuple(e + look * 0.004 * k), (0.008 * k, 0.008 * k, 0.008 * k), subdivisions=2),
+        look = (normals[i] * 0.75 + Vector((sx * 0.1, -0.45, 0.08))).normalized()
+        mb.add(nh.ellipsoid(tuple(e - look * 0.0150 * k), (0.019 * k, 0.019 * k, 0.0145 * k), subdivisions=2),
+               IRIS)
+        mb.add(nh.ellipsoid(tuple(e - look * 0.0035 * k), (0.0075 * k, 0.0075 * k, 0.0075 * k), subdivisions=2),
                st.PUPIL)
+        # rounded, cupped ears high at the back corners of the skull, opening forward and out
+        mb.add(cup_ear(h(sx * 0.066, 0.078, 0.074), (sx * 0.55, -1.0, 0.12),
+                       (0.037 * k, 0.015 * k, 0.044 * k)),
+               lambda co, n, sx=sx: EAR_IN if n.y < -0.35 and n.x * sx < 0.75 else nh.lerp(s.coat, s.coat_dark, 0.35))
         for j in range(3):
             a = math.radians(-12 + j * 12)
             start, n = surf.hit(h(sx * 0.02, -0.17, -0.05 + j * 0.012), (sx, -0.3, 0))
             end = start + Vector((sx * math.cos(a) * 0.12, 0.05, math.sin(a) * 0.04)) * k
             mb.add(nh.tube([tuple(start - n * 0.003), tuple(end)], [0.002, 0.0], sides=3), st.WHISKER)
         sabre(mb, L, sx, s.sabre, s.sabre_depth, s.sabre_flat)
-    p, n = surf.hit(h(0, -0.40, -0.048), (0, 1, 0))
-    mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.009, 0))), (0.020 * k, 0.008 * k, 0.015 * k), subdivisions=2),
-           LEATHER)
+    for sx in (-1, 1):                                       # nostrils in the nose pad
+        p, n = surf.hit(h(sx * 0.016, -0.30, -0.040), (0, 1, 0))
+        mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.006, 0))), (0.0065 * k, 0.004 * k, 0.0045 * k), subdivisions=2),
+               LEATHER)
     claw = nh.contrast(st.CLAW, s.coat)
     for tip, d in s._claws:          # non-retractile claws, always showing
         base = tip - d * 0.012
@@ -208,16 +271,22 @@ class Painter(st.Painter):
         if td < max(s.tail_r) * 1.4 and p.y > self.tail_pts[0].y - 0.02:
             c = nh.lerp(c, s.coat_dark, s.tail_tip * nh.smoothstep(0.7, 0.95, tt) * 1.6)
         elif on_head:
-            chin = nh.smoothstep(-0.10, -0.16, q.z)
-            c = nh.lerp(c, s.pale, 0.75 * chin)
-            snout = nh.smoothstep(-0.15, -0.20, q.y) * nh.smoothstep(-0.10, -0.03, q.z)
-            c = nh.lerp(c, nh.lerp(s.coat, EAR_IN, 0.5), 0.5 * snout)
-            if q.z > 0.06 and abs(q.x) > 0.04 and q.y > 0.05 and n.y < -0.2:
-                c = nh.lerp(c, EAR_IN, 0.6)                       # inner ear
+            # darker bridge and eye mask, paler lips and chin sheath (inferred, after Blanco 2023 / Tamura)
+            bridge = nh.smoothstep(0.3, 0.8, n.z) * nh.smoothstep(0.0, -0.12, q.y) * nh.smoothstep(-0.02, 0.02, q.z)
+            c = nh.lerp(c, MASK, 0.45 * bridge)
             for e in self.eyes:
                 r = ((p - e) / self.hs).length
-                if r < 0.03:
-                    c = nh.lerp(c, LEATHER, 0.7 * (1.0 - nh.smoothstep(0.02, 0.03, r)))
+                c = nh.lerp(c, MASK, 0.65 * (1.0 - nh.smoothstep(0.022, 0.045, r)))
+            lips = nh.smoothstep(-0.040, -0.065, q.z) * nh.smoothstep(-0.02, -0.10, q.y)
+            c = nh.lerp(c, s.pale, 0.45 * lips)
+            chin = nh.smoothstep(-0.11, -0.17, q.z)
+            c = nh.lerp(c, nh.lerp(s.pale, s.coat, 0.5), 0.7 * chin)
+            # gape line: lips meet the lower jaw from under the nose back to below the eye
+            if -0.185 < q.y < -0.01 and abs(q.x) > 0.022:
+                g = 1.0 - nh.smoothstep(0.004, 0.011, abs(q.z + 0.094 + 0.05 * (q.y + 0.185)))
+                c = nh.lerp(c, LEATHER, 0.75 * g * nh.smoothstep(-0.01, -0.04, q.y))
+            nose = nh.smoothstep(-0.188, -0.205, q.y) * nh.smoothstep(-0.072, -0.058, q.z) * nh.smoothstep(0.006, -0.006, q.z)
+            c = nh.lerp(c, NOSE, nose)
         elif p.z > 0.35 and n.z > -0.2 and -0.25 < p.y < 0.62:
             # faint dark bands across the back and rump (reconstruction choice)
             w = 0.5 + 0.5 * math.sin(p.y * 2 * math.pi / 0.15 + 0.5 * noise.noise(p * 3.0))

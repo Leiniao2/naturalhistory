@@ -20,6 +20,7 @@ Unknown. Modelled: adult.
 - long thick tail (~20 caudals inferred), NO fluke.
 - long broad snout; eyes high on the head, facing up (crocodile-like).
 - semi-sprawling gait on land, like sea lions; swam by paddling with the hind feet (Thewissen).
+- **Face landmarks:** holotype skull / Melbourne mount + restorations: long crocodile-like toothed snout with an interlocking tooth row, eyes high on the head, tiny ears, nostrils at the tip. Photos: refs/02, refs/03.
 
 ## 6. Surface
 Short fur or thin hair inferred (mammal; mapFur 0.4 kept).
@@ -43,3 +44,7 @@ Carnivore; brackish/fresh/salt water (isotopes: drank both).
 ## 11. Data problems
 - mapHip 0.23 -> 0.29; added mapLegFront 0.29 / mapLegRear 0.60 (long tail).
 - Builder: nh_pal_quad (not nh_pal_whale), untouched.
+
+## Model log
+- 2026-12-14 face rework: tooth row (9 per side) replaces the two tusks, set eyes 0.095 high under a strong brow, long gape, slit nostrils; head narrowed (head_w 0.32 -> 0.27, snout_r 0.23/0.14 -> 0.22/0.12); front view still reads broad; score 0 -> 1-2
+- 2026-12-14 face rework 2: narrowed skull and snout for the front view (head_w 0.27->0.23, snout_r 0.21/0.11, snout_flat 0.7, carnivore wedge muzzle), eyes raised (z 0.28, eye_fwd 0.2). Face 1.5 -> 2. Tris 15.3k.

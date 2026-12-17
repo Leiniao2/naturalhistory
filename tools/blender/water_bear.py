@@ -1,8 +1,8 @@
 """
 Procedural water bear (tardigrade) for colony instancing: a plump, barrel-shaped body of
-four trunk segments behind a rounded head, with a tubular mouth cone, two dark eyespots,
-four pairs of stubby legs (the last pair pointing backwards) each ending in four dark,
-hooked claws. Translucent-looking tan-pink cuticle with soft segment creases and a darker
+four trunk segments behind a rounded head, with a wide round mouth ringed by six papillae (Milnesium), two dark eyespots,
+four pairs of stubby legs (the last pair pointing backwards) each ending in two double
+claws (long hooked primary + short secondary branch). Translucent-looking tan-pink cuticle with soft segment creases and a darker
 gut showing through the back.
 
 Drift style: pivot at the body centre, faces -Y.
@@ -21,11 +21,11 @@ from mathutils import Matrix, Vector, noise  # noqa: E402
 
 import nh_model as nh  # noqa: E402
 
-CUTICLE = (0.86, 0.70, 0.58)    # pale tan-pink
-BELLY = (0.95, 0.84, 0.74)
-CREASE = (0.66, 0.48, 0.40)
+CUTICLE = (0.84, 0.72, 0.52)    # pale yellowish-tan, smooth (Milnesium)
+BELLY = (0.93, 0.85, 0.70)
+CREASE = (0.70, 0.56, 0.40)
 GUT = (0.52, 0.42, 0.24)        # olive-brown gut contents seen through the back
-MOUTH = (0.92, 0.62, 0.58)
+MOUTH = (0.80, 0.66, 0.50)
 CLAW = (0.18, 0.12, 0.08)
 EYE = (0.06, 0.04, 0.04)
 
@@ -54,28 +54,30 @@ def leg(y, side, back=False):
 
 
 def claws(foot, axis, side):
-    """Four hooked claws fanned around the end of a leg."""
+    """Milnesium-type claws: two per leg, each a long thin hooked primary branch with a
+    short, separate secondary branch at its base."""
     out = []
     ref = Vector((0, -1, 0)) if abs(axis.y) < 0.8 else Vector((0, 0, -1))
     fwd = (ref - axis * ref.dot(axis)).normalized()
     lat = axis.cross(fwd).normalized()
-    for k in range(4):
-        a = (k - 1.5) * 0.45
-        spread = fwd * math.cos(a) + lat * math.sin(a)
-        p0 = foot - axis * 0.07 + spread * 0.03
-        p1 = foot + axis * 0.0 + spread * 0.06
-        p2 = p1 + spread * 0.06 + axis * 0.025
-        out.append(nh.tube([p0, p1, p2], [0.022, 0.016, 0.0], sides=5))
+    for k in (-1, 1):
+        spread = fwd * math.cos(k * 0.5) + lat * math.sin(k * 0.5)
+        p0 = foot - axis * 0.06 + spread * 0.02
+        p1 = foot + axis * 0.03 + spread * 0.05
+        p2 = p1 + spread * 0.08 + axis * 0.01
+        out.append(nh.tube([p0, p1, p2], [0.018, 0.012, 0.0], sides=5))
+        q1 = foot + axis * 0.015 + spread * 0.035 - lat * k * 0.03
+        out.append(nh.tube([p0, q1, q1 + spread * 0.035], [0.014, 0.01, 0.0], sides=4))
     return out
 
 
 def build():
     mb = nh.MeshBuilder()
     for y, w, h in SEGMENTS:
-        mb.add(nh.ellipsoid((0, y, arch(y)), (w, 0.25, h), subdivisions=3), CUTICLE)
-    mb.add(nh.ellipsoid((0, 0.0, arch(0) - 0.02), (0.29, 0.62, 0.26), subdivisions=3), CUTICLE)
+        mb.add(nh.ellipsoid((0, y, arch(y)), (w * 0.97, 0.30, h * 0.97), subdivisions=3), CUTICLE)
+    mb.add(nh.ellipsoid((0, 0.0, arch(0) - 0.01), (0.315, 0.66, 0.295), subdivisions=3), CUTICLE)
     # mouth cone poking out of the front of the head
-    mb.add(nh.tube([(0, -0.7, -0.03), (0, -0.86, -0.06), (0, -0.93, -0.07)], [0.12, 0.1, 0.085], sides=10),
+    mb.add(nh.tube([(0, -0.70, -0.04), (0, -0.82, -0.05), (0, -0.87, -0.055)], [0.15, 0.135, 0.125], sides=12),
            MOUTH)
     feet = []
     for y in LEG_Y:
@@ -100,7 +102,7 @@ def build():
 
     for v in body.verts:
         c = crease(v.co)
-        v.co += v.normal * (-0.03 * c + 0.006 * noise.noise(v.co * 30))
+        v.co += v.normal * (-0.014 * c + 0.002 * noise.noise(v.co * 30))
 
     def color(co, n):
         c = nh.lerp(BELLY, CUTICLE, nh.smoothstep(-0.25, 0.05, co.z))
@@ -116,10 +118,17 @@ def build():
 
     out = nh.MeshBuilder()
     out.add(body, color)
-    # dark mouth opening and eyespots
-    out.add(nh.ellipsoid((0, -0.915, -0.07), (0.04, 0.02, 0.04), subdivisions=1), EYE)
+    # wide round mouth opening ringed by six peribuccal papillae, plus two lateral
+    # (cephalic) papillae; the eyespots are small dark cups under the cuticle
+    mo = Vector((0, -0.875, -0.055))
+    out.add(nh.ellipsoid(mo + Vector((0, -0.004, 0)), (0.06, 0.012, 0.05), subdivisions=2), EYE)
+    for k in range(6):
+        a = (k + 0.5) / 6 * math.tau
+        p = mo + Vector((math.cos(a) * 0.10, 0.0, math.sin(a) * 0.09))
+        out.add(nh.tube([p + Vector((0, 0.03, 0)), p + Vector((math.cos(a) * 0.01, -0.02, math.sin(a) * 0.01))], [0.022, 0.017], sides=6), MOUTH)
     for s in (-1, 1):
-        out.add(nh.ellipsoid((s * 0.135, -0.755, 0.11), (0.026, 0.026, 0.026), subdivisions=1), EYE)
+        out.add(nh.ellipsoid((s * 0.20, -0.72, 0.02), (0.022, 0.035, 0.022), subdivisions=1), MOUTH)
+        out.add(nh.ellipsoid((s * 0.12, -0.73, 0.14), (0.028, 0.028, 0.014), subdivisions=2), EYE)
     for foot, axis, side in feet:
         for bm in claws(foot, axis, side):
             out.add(bm, CLAW, smooth=False)

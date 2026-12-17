@@ -45,3 +45,20 @@ Grazer of dry steppe grasses; hypsodont rootless molars.
 ## 11. Data problems
 - mapHip 0.27 -> 0.30 (rebuilt model belly/height).
 - Description (2 m tall, up to 4 t, extinct ~39 ka) consistent; no change.
+
+## Face (2026-12-14)
+Refs: front face = white rhino head-on (Commons "White Rhino (Ceratotherium simum) making a face 46443114005", closest
+living look-alike) and the Elasmotherium park model (Commons "Elasmotherium_model.jpg", front-quarter); side = Bogdanov
+restoration (Elasmotherium_sib1225), skull photos (Elasmotherium_sibiricum_skull_7, skull compilation: frontal dome over
+the orbit, long nasal region, deep mandible) and white rhino side photos. Old head scored 0-1: a smooth tube, bead eyes,
+bead nostrils, a dashed tube for the mouth, small stub ears, and a separate dome ellipsoid sticking out in front of the
+horn as a ball.
+Rework (species script only; nh_rhino untouched, its face code adapted from teleoceras_major.py): own head loft with
+separate upper/lower widths (forehead 0.19-0.195 over the dome, cheeks/jowls 0.25, muzzle 0.155 = trapezoid face from
+the front), deeper jaw (bottom 0.27 -> 0.30), deeper blunt lip (tip top/bottom 0.07/0.085 -> 0.10/0.125); the dome is
+now a skin swelling sculpted into the fused head (r 0.17, h 0.05) with a raised rim round the horn root instead of the
+ball. Skin fused at full resolution, face sculpted (eye socket under a brow, lid bag and wrinkles, oval nostrils with a
+rim at the upper muzzle corners, lip line with overhanging upper lip, jaw crease, cheek bulge, nose wrinkles), coat
+shag faded out over the face, then decimated in two parts (body 11k, head ~5k). Almond eyes with lids (r 0.022,
+t 0.50 -> 0.47, under the front edge of the horn base), tall pointed cupped ears 0.15 -> 0.24 long standing up and out,
+softer pale muzzle colour, lighter toe nails. Face now 2 front and side. LOD0 21356 -> 19048 tris.

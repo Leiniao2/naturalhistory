@@ -63,3 +63,17 @@ Omnivore with much plant matter plus scavenging/predation (Wikipedia; isotopes).
 - quality.json detail "skin" -> "fur" (furred bear).
 - Description "died out about 11,000 years ago" = radiocarbon years; calibrated ~12,800 yr. Not changed (open question).
 - mainDiet Carnivore vs isotopic evidence of a largely omnivorous/herbivorous diet: not changed (diet fields off-limits).
+
+## Face
+Face rework (2026-12-14, 8 rounds). Photos: front = Tremarctos ornatus, Duisburg zoo (Commons, head-on) and
+Ursus arctos, Kuterevo (Commons, front); side = Sergio De la Rosa restoration (Commons) checked on the Royal
+Tyrrell / Cleveland / Page Museum skulls (lateral). Old head: builder ellipsoid + cone snout, long tapering
+dog/tapir-like muzzle in profile, bead eyes on the sides, peg-like ears (face 1 front / 0-1 side).
+New head: own lofted head in the species script (13 rows, egg / flat-topped sections): broad round face
+widest over the furred cheeks (cheek width ~1.28 head_len), flat forehead with brow and steep rise behind a clear
+stop, short deep blunt muzzle (eye to nose ~0.43 of ear-back-to-nose, as on the restoration; muzzle width
+~0.43 of cheek width, as on the Tremarctos front photo), big black nose pad with comma nostrils at the top of
+the blunt muzzle front, thin dark mouth line from under the nose to below the eye, small forward-looking eyes
+(r 0.020 -> 0.026) set at the corners of the forehead beside the stop (the builder's sideways eye ray is
+redirected forward-out in the species script), round cupped ears high on the back corners; tan muzzle paint.
+head_len 0.28 -> 0.30. Body, size and proportions unchanged. LOD0 19600 -> 20840 tris.

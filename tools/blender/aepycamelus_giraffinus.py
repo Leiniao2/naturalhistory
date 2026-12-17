@@ -80,17 +80,149 @@ def camel_trunk(b, L):
     b.add(bm, c)
 
 
+# Head profile in head-length units along the head axis (t from occiput to nose, u up, w half width,
+# bias > 0: wider at the bottom). Measured on a guanaco side photo (Leona Amarga, Commons) and Horsfall's
+# Procamelus elrodi head: depth at the orbits 0.55, at mid-muzzle 0.32, at the lips 0.30; forehead
+# highest just behind the eyes with a slight dish in front of them; deep rounded jaw angle; narrow muzzle
+# swelling into the lip pad; skull 0.38 as wide as long across the orbits.
+HEAD = [  # (t, u top, u bottom, half width, bias)
+    (-0.06, 0.10, -0.02, 0.07, 0.0),
+    (0.00, 0.19, -0.13, 0.13, 0.0),
+    (0.06, 0.19, -0.24, 0.16, -0.05),
+    (0.14, 0.215, -0.31, 0.18, -0.10),
+    (0.25, 0.225, -0.33, 0.20, -0.12),
+    (0.36, 0.20, -0.31, 0.165, -0.10),
+    (0.46, 0.17, -0.27, 0.12, -0.04),
+    (0.58, 0.145, -0.23, 0.095, 0.02),
+    (0.72, 0.125, -0.205, 0.088, 0.06),
+    (0.84, 0.115, -0.195, 0.095, 0.10),
+    (0.93, 0.11, -0.19, 0.105, 0.10),
+    (0.99, 0.095, -0.175, 0.10, 0.08),
+    (1.03, 0.06, -0.13, 0.07, 0.04),
+    (1.05, 0.02, -0.07, 0.035, 0.0),
+]
+EYE_T, EYE_U = 0.33, 0.07          # eye: a third of the way from the occiput, high on the side
+MOUTH = [(1.0, -0.095), (0.94, -0.115), (0.85, -0.125), (0.76, -0.13)]   # gape, front to corner
+
+
+def head_frame(L):
+    s = L.s
+    HL = s.head_len
+    o = L.hb
+    return HL, o, L.F, L.U, Vector((1, 0, 0))
+
+
+def head_pt(L, t, w=0.0, u=0.0):
+    HL, o, F, U, X = head_frame(L)
+    return o + F * (t * HL) + X * (w * HL) + U * (u * HL)
+
+
+def camel_head(L, c):
+    """Lofted camelid head: egg sections that follow the measured profile."""
+    HL, o, F, U, X = head_frame(L)
+    bm = bmesh.new()
+    sides = 28
+    rings = []
+    for t, ut, ub, hw, bias in HEAD:
+        uc, hh = (ut + ub) / 2, (ut - ub) / 2
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            sa, ca = math.sin(a), math.cos(a)
+            w = hw * (1.0 - bias * sa) * (1.0 - 0.10 * max(0.0, sa) ** 2)
+            ring.append(bm.verts.new(o + F * (t * HL) + X * (ca * w * HL) + U * ((uc + sa * hh) * HL)))
+        rings.append(ring)
+    for a, d in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], d[j], d[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def camel_neck_head(b, L):
+    """The builder's neck, then this script's camelid head: bulging orbits under a bony brow, a
+    deep jaw angle with masseter cheeks, a narrow muzzle ending in a split upper lip and a
+    rounded drooping lower lip, and leaf-shaped ears set high behind the eyes."""
+    s = L.s
+    c = q.colour_of(s, q.COAT)
+    n0, n1 = L.neck0, L.head0
+    mid = (n0 + n1) * 0.5 + Vector((0, 0, s.neck_r[1] * 0.25))
+    b.add(nh.tube([tuple(n0 - L.neck_dir * s.neck_r[0] * 0.5), tuple(mid), tuple(n1)],
+                  [s.neck_r[0], (s.neck_r[0] + s.neck_r[1]) * 0.5, s.neck_r[1]], sides=14,
+                  scale_xy=(0.85, 1.0)), c)
+    HL = s.head_len
+    b.add(camel_head(L, c), c)
+    for sx in (-1, 1):
+        # orbit: the eye bulges out of the skull side under a bony supraorbital rim
+        b.add(nh.ellipsoid(tuple(head_pt(L, EYE_T, sx * 0.15, EYE_U)), (0.05 * HL, 0.08 * HL, 0.075 * HL)), c)
+        b.add(nh.ellipsoid(tuple(head_pt(L, EYE_T - 0.01, sx * 0.14, EYE_U + 0.065)),
+                           (0.035 * HL, 0.08 * HL, 0.025 * HL)), c)
+        # masseter / cheek below and behind the eye, over the deep mandible
+        b.add(nh.ellipsoid(tuple(head_pt(L, 0.24, sx * 0.105, -0.17)), (0.07 * HL, 0.15 * HL, 0.12 * HL)), c)
+        # split upper lip: two lobes either side of the cleft
+        b.add(nh.ellipsoid(tuple(head_pt(L, 0.99, sx * 0.045, -0.06)), (0.06 * HL, 0.065 * HL, 0.065 * HL)), c)
+        # nostril wings
+        b.add(nh.ellipsoid(tuple(head_pt(L, 0.955, sx * 0.055, 0.04)), (0.04 * HL, 0.06 * HL, 0.04 * HL)), c)
+    # nape and throat latch: blend the poll and the jaw angle smoothly into the neck
+    b.add(nh.ellipsoid(tuple(head_pt(L, -0.01, 0, 0.04) + L.neck_dir * 0.05), (0.12 * HL, 0.14 * HL, 0.13 * HL)), c)
+    b.add(nh.ellipsoid(tuple(head_pt(L, 0.06, 0, -0.20) + L.neck_dir * 0.02), (0.11 * HL, 0.16 * HL, 0.13 * HL)), c)
+    # lower lip and chin: a rounded pad hanging a little behind the upper lip
+    b.add(nh.ellipsoid(tuple(head_pt(L, 0.92, 0, -0.165)), (0.08 * HL, 0.10 * HL, 0.06 * HL)), c)
+    # ears: leaf-shaped, about 0.4 of the head long, set high behind the eyes, up and a little back
+    e = 0.19
+    for sx in (-1, 1):
+        base = head_pt(L, 0.07, sx * 0.13, 0.15)
+        tip = base + Vector((sx * e * 0.40, e * 0.30, e * 0.90))
+        b.add(nh.tube([tuple(base), tuple(base.lerp(tip, 0.35)), tuple(base.lerp(tip, 0.75)), tuple(tip)],
+                      [e * 0.20, e * 0.26, e * 0.17, 0.006], sides=12, scale_xy=(1.0, 0.40)), c)
+
+
 def camel_extra(b, L):
-    """Deep neck root blending into the chest, and short leaf-shaped ears laid up and back."""
+    """Deep neck root blending into the chest."""
     s = L.s
     c = q.colour_of(s, q.COAT)
     b.add(nh.ellipsoid(tuple(L.neck0 + L.neck_dir * 0.16 + Vector((0, 0.02, -0.03))), (0.14, 0.17, 0.24)), c)
-    hr, HL, e = s.head_r, s.head_len, 0.11
+
+
+def camel_face_details(mb, L, surf):
+    """Crisp face marks: slit nostrils angled up and back, the gape, the cleft of the upper lip."""
+    HL, o, F, U, X = head_frame(L)
+    dark = (0.10, 0.07, 0.06)
+    axis = lambda t, u: head_pt(L, t, 0, u)  # noqa: E731
     for sx in (-1, 1):
-        base = Vector(L.h(0.10, sx * hr[0] / HL * 0.6, hr[1] / HL * 0.75))
-        tip = base + Vector((sx * e * 0.45, e * 0.55, e * 0.75))
-        b.add(nh.tube([tuple(base), tuple(base.lerp(tip, 0.45)), tuple(tip)], [e * 0.28, e * 0.27, 0.006],
-                      sides=10, scale_xy=(1.0, 0.45)), c)
+        # nostril: a slit from low-front-outside to high-back-inside on the nose pad
+        a, _ = surf.near(head_pt(L, 1.035, sx * 0.06, -0.005))
+        bpt, _ = surf.near(head_pt(L, 1.02, sx * 0.022, 0.05))
+        mid = a.lerp(bpt, 0.5) + Vector((sx * 0.006, 0, 0))   # a comma bowed outward
+        mb.add(nh.tube([tuple(a), tuple(mid), tuple(bpt)], [0.004, 0.0055, 0.0025], sides=8), (0.16, 0.12, 0.10))
+        # gape along the side of the muzzle
+        pts = []
+        for t, u in MOUTH:
+            p, _n = surf.hit(axis(t, u), tuple(X * sx + F * 0.15))
+            pts.append(p + (p - axis(t, u)).normalized() * 0.0005)
+        mb.add(nh.tube([tuple(p) for p in pts], [0.004, 0.005, 0.0045, 0.003], sides=6), dark)
+    top, _ = surf.hit(axis(0.9, -0.03), tuple(F))
+    low, _ = surf.hit(axis(0.9, -0.085), tuple(F))
+    mb.add(nh.tube([tuple(top), tuple(low)], [0.0025, 0.003], sides=6), dark)
+
+
+def face_colour(co, n, c, s):
+    """Guanaco-like face: grey-brown muzzle and face, whitish lips, chin and brow patch."""
+    L = _L
+    HL, o, F, U, X = head_frame(L)
+    d = Vector(co) - o
+    t, u, w = d.dot(F) / HL, d.dot(U) / HL, abs(d.x) / HL
+    if t < -0.1 or t > 1.2 or abs(u) > 0.45:
+        return c
+    k = nh.smoothstep(0.02, 0.2, t)
+    c = nh.lerp(c, (0.44, 0.36, 0.30), 0.65 * k * nh.smoothstep(-0.25, 0.0, u))
+    lips = nh.smoothstep(0.80, 0.92, t) * nh.smoothstep(-0.02, -0.07, u)
+    chin = nh.smoothstep(0.45, 0.75, t) * nh.smoothstep(-0.15, -0.21, u)
+    brow = max(0.0, 1.0 - ((t - EYE_T) / 0.09) ** 2 - ((u - EYE_U - 0.07) / 0.045) ** 2) * nh.smoothstep(0.08, 0.13, w)
+    return nh.lerp(c, (0.90, 0.86, 0.78), min(1.0, max(lips, chin) * 0.85 + brow * 0.6))
 
 
 def _pad(L, foot, r):
@@ -152,17 +284,19 @@ SPEC = q.Spec(
     stride=0.20,
     neck_len=1.25, neck_angle=60, neck_r=(0.17, 0.095),
     head_len=0.48, head_r=(0.082, 0.105), snout_r=(0.055, 0.075), head_pitch=18, lips=0.04, jaw=1.2,
-    eye_t=0.30, eye_u=0.35, ears="none",
+    eye_t=EYE_T, eye_u=EYE_U / (0.105 / 0.48), eye_r=0.024, ears="none",
     tail_len=0.45, tail_r=0.03, tail_tuft=0.028, tail_droop=0.9,
     coat=(0.76, 0.60, 0.36), dark=(0.64, 0.36, 0.18), pale=(0.92, 0.86, 0.72),
-    hoof_col=(0.22, 0.18, 0.15), shag=0.0, countershade=0.95, pattern=q.lower_legs((0.88, 0.80, 0.64), z1=0.55, amount=0.55), voxel=0.018, max_tris=7600,
-    extra=camel_extra,
+    hoof_col=(0.22, 0.18, 0.15), shag=0.0, countershade=0.95, pattern=q.combine(q.lower_legs((0.88, 0.80, 0.64), z1=0.55, amount=0.55), face_colour), voxel=0.018, max_tris=7600,
+    extra=camel_extra, extra_details=camel_face_details,
 )
+_L = q.Layout(SPEC)
 
 # species-specific body parts (this process only; the shared builder is unchanged)
 q.torso = camel_trunk
 q.leg_front = camel_front_leg
 q.leg_hind = camel_hind_leg
+q.neck_head = camel_neck_head
 
 if __name__ == "__main__":
     q.main(SPEC)

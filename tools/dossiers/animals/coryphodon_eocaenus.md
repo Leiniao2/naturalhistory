@@ -21,6 +21,7 @@
 - Long upper limbs, short lower limbs; stout; five toes with small hooves, spreading.
 - Big head (~0.2 of length), short broad muzzle, flat skull roof, no proboscis; tusk-like
   upper canines; short neck, head carried low. Short tail. Small eyes, small rounded ears.
+- **Face landmarks:** FMNH skull + Knight restoration, hippo as analogue: broad short muzzle with upper-lip pads covering the canine roots, tusk tips just showing; nostrils at the front of the nasal; small eyes high on the side behind the muzzle; small rounded ears on top; broad flat skull roof with low crest. Photos: refs/06 Knight, lf3/hippo/02.
 
 ## 6. Surface
 - Sparsely haired thick skin (inferred, normal map).
@@ -51,3 +52,6 @@
 - r0: narrow tube body (w/L 0.28), stub legs, tapir/anteater snout with nose pad, no tusks.
 - Final: broad barrel (width 0.31, barrel fill), shoulder 0.62 -> 0.90 / hip 0.95, columnar
   legs (nh_pal_pillar), 5 toes, short broad muzzle without nose pad, larger canine tusks.
+
+## Model log
+- 2026-12-14 face rework: hippo-like face: lip pads, cheek fill (removed the muzzle step), nasal bridge, chin, crest; canines shortened 0.32 -> 0.17; slit nostrils; set eyes 0.1 high; cupped round ears 0.15; snout_r 0.36/0.29 -> 0.32/0.25; score 1 -> 2

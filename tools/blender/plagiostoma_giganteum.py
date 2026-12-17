@@ -40,7 +40,7 @@ HINGE = (0.0, 0.44)
 OUT = sh.outline_from_pts([(-0.20, 0.47), (-0.29, 0.36), (-0.38, 0.12), (-0.45, -0.16), (-0.44, -0.38),
                            (-0.28, -0.54), (0.02, -0.58), (0.30, -0.48), (0.48, -0.26), (0.52, 0.02),
                            (0.38, 0.26), (0.12, 0.42)])
-LINES = 13.0     # radial lines per radian of fan angle
+LINES = 34.0     # fine radial lines per radian of fan angle
 
 
 def line(u, v):
@@ -48,15 +48,17 @@ def line(u, v):
 
 
 def sculpt(u, v, t):
-    return 0.006 * line(u, v) * nh.smoothstep(0.2, 0.6, t)
+    d = sh.dist(u, v, UMBO)
+    stop = nh.smoothstep(0.75, 1.0, sh.conc(u, v, UMBO, 22.0)) * nh.smoothstep(0.25, 0.6, d)
+    return (0.0035 * line(u, v) - 0.007 * stop) * nh.smoothstep(0.15, 0.5, t)
 
 
 def col(p, n):
     d = sh.dist(p.x, p.y, UMBO)
     c = nh.lerp(CREAM, (0.84, 0.80, 0.70), 0.5 + 0.5 * noise.noise(p * 6))
-    c = nh.lerp(c, RAY, 0.45 * nh.smoothstep(0.6, 1.0, line(p.x, p.y)) * nh.smoothstep(0.1, 0.4, d))
+    c = nh.lerp(c, RAY, 0.14 * nh.smoothstep(0.6, 1.0, line(p.x, p.y)) * nh.smoothstep(0.1, 0.4, d))
     g = math.sin(d * 14)
-    c = nh.lerp(c, GROWTH, 0.45 * nh.smoothstep(0.8, 1.0, g) * nh.smoothstep(0.25, 0.5, d))
+    c = nh.lerp(c, GROWTH, 0.30 * nh.smoothstep(0.8, 1.0, g) * nh.smoothstep(0.25, 0.5, d))
     return nh.lerp(c, BEAK, nh.smoothstep(0.15, 0.04, d))
 
 
@@ -74,8 +76,8 @@ def ears(m):
 
 def plagiostoma(mb, m, rnd, gape):
     inv = m.inverted()
-    sh.clam(mb, m, OUT, 0.085, col, infl2=0.075, peak=(-0.14, 0.24), power=0.6, sculpt=sculpt,
-            kind="lay", gape=gape, hinge=HINGE, n_r=12, n_a=76)
+    sh.clam(mb, m, OUT, 0.17, col, infl2=0.15, peak=(-0.16, 0.22), power=0.55, sculpt=sculpt,
+            kind="lay", gape=gape, hinge=HINGE, n_r=14, n_a=88)
     for bm in ears(m):
         mb.add(bm, lambda co, n, inv=inv: col(inv @ co, n))
     # the dark mantle edge just inside the gape, along the front and lower margin
@@ -94,7 +96,7 @@ def build():
     mb = nh.MeshBuilder()
     rnd = sh.seeded(17)
     for x, y, yaw, tilt, k, gape in ((-0.08, -0.04, 15, -3, 1.05, 2.5), (0.56, 0.42, -130, 2, 0.55, 1.5)):
-        m = (Matrix.Translation((x, y, 0.10 * k)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
+        m = (Matrix.Translation((x, y, 0.16 * k)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(tilt), 4, "Y") @ Matrix.Scale(k, 4))
         plagiostoma(mb, m, rnd, math.radians(gape))
     return sh.finish_fixed(mb, NAME, roughness=0.5)

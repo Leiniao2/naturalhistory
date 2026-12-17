@@ -61,6 +61,25 @@
   the editor tool will refresh it on its next run). Description text: OK (3.6 m max span is the
   commonly cited figure).
 
+## Face (2026-12-14 face rework)
+- Photos: fallow deer buck (closest living relative) head-on (iNaturalist obs 321279672) and profile
+  (iNaturalist obs 188903924, 28505661); Megaloceros skull from the Cleveland/Dublin lateral mount
+  (refs_skel/04) and the 1856 Salle plate (skull three-quarter front). Wikimedia was rate-limited (no
+  extra skull photos).
+- Landmarks: a wedge-shaped head, broadest across the orbits (about 2.2x the muzzle width); large eyes
+  on the sides in the upper third of the head depth, about 0.35 of the head length behind the poll, eye
+  about 0.12 head lengths across; a low brow rim; a straight nasal line; a deep, blunt muzzle with a
+  bulging dark nose pad and comma nostrils; the mouth line low on the muzzle, a pale chin; a deep lower
+  jaw with a rounded angle; a dark preorbital gland slit in front of the eye; big leaf ears set out
+  sideways just under the antler burrs (stag), up and out on hinds.
+- Old model: face 0. A thin tube snout like an anteater's, no nose pad, mouth or chin, small bead eyes,
+  and ears hidden behind the burrs.
+- New model: a custom lofted deer head in the species script (12 egg-shaped rings, brow rims, masseter,
+  nose pad, chin), crisp nostrils, mouth line and preorbital slits, a dark inner ear, and face colours
+  (dark nose pad, pale lips, chin and eye ring). Stag ears go out and back under the beams, hind ears up
+  and out. Eye r 0.021 -> 0.028 (hind 0.024). Face scores 2 from the front and the side. LOD0 22600 ->
+  19904 (antler fuse 2400 -> 1500 per side, body max_tris 6400 -> 5800); hind 17798 -> 16900.
+
 ## Model history
 - 2026-12-13 model-iterate (10 rounds): trunk 0.80 -> 1.08 (was ~35% short), chest/legs rebalanced,
   thicker upper limbs, neck raised 40 -> 55 deg, deer ears angled out (custom), throat bell removed

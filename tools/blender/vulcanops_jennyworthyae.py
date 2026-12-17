@@ -35,7 +35,7 @@ SKIN = (0.36, 0.26, 0.21)
 EAR_IN = (0.42, 0.29, 0.24)
 MEM = (0.19, 0.145, 0.12)
 BONE = (0.24, 0.18, 0.15)
-NOSE = (0.22, 0.14, 0.12)
+NOSE = (0.16, 0.11, 0.10)
 EYE = (0.02, 0.02, 0.02)
 CLAW = (0.10, 0.08, 0.07)
 
@@ -104,14 +104,17 @@ def bone(mb, pts, radii, sides=7):
 
 def body_parts():
     rows = [  # (y, z, half width, half height): egg sections, nose to rump
-        (-0.272, 0.004, 0.0, 0.0),
-        (-0.268, 0.004, 0.016, 0.014),
-        (-0.255, 0.004, 0.024, 0.022),
-        (-0.235, 0.006, 0.032, 0.030),
-        (-0.205, 0.012, 0.046, 0.042),
-        (-0.170, 0.020, 0.058, 0.052),
-        (-0.135, 0.020, 0.060, 0.052),
-        (-0.100, 0.014, 0.062, 0.050),
+        # face (Mystacina photos): short blunt muzzle, a clear stop, then a high domed crown
+        (-0.271, 0.010, 0.0, 0.0),
+        (-0.267, 0.008, 0.015, 0.018),
+        (-0.258, 0.005, 0.023, 0.026),
+        (-0.246, 0.004, 0.029, 0.032),
+        (-0.232, 0.006, 0.033, 0.035),
+        (-0.216, 0.014, 0.039, 0.044),
+        (-0.198, 0.024, 0.049, 0.055),
+        (-0.176, 0.030, 0.057, 0.060),
+        (-0.148, 0.025, 0.060, 0.057),
+        (-0.118, 0.014, 0.061, 0.050),
         (-0.055, 0.010, 0.080, 0.058),
         (0.005, 0.006, 0.086, 0.062),
         (0.075, 0.002, 0.076, 0.056),
@@ -120,8 +123,13 @@ def body_parts():
         (0.215, 0.004, 0.0, 0.0),
     ]
     parts = [cc.axis(rows, sides=24, power=2.0, steps=3)]
-    # chin/lower jaw fullness
-    parts.append(nh.ellipsoid((0, -0.215, -0.014), (0.034, 0.045, 0.026), subdivisions=2))
+    # lower jaw and chin, set back under the overhanging upper lip
+    parts.append(nh.ellipsoid((0, -0.226, -0.017), (0.022, 0.030, 0.011), subdivisions=3))
+    # puffy upper-lip pads either side of the nose (the bristly "moustache" of Mystacina)
+    for sx in (-1, 1):
+        parts.append(nh.ellipsoid((sx * 0.022, -0.249, -0.002), (0.016, 0.019, 0.016), subdivisions=3))
+        # full cheeks below and behind the eye
+        parts.append(nh.ellipsoid((sx * 0.036, -0.205, 0.004), (0.020, 0.026, 0.020), subdivisions=3))
     # upper arms (furred) into the wing roots
     for sx in (-1, 1):
         parts.append(cc.limb([Vector((sx * 0.03, -0.04, 0.005)), Vector((sx * 0.10, -0.03, zf(0.10))),
@@ -133,41 +141,69 @@ def body_parts():
     return parts
 
 
+MUZZLE = (0.25, 0.18, 0.16)
+TRAGUS = (0.55, 0.40, 0.34)
+LIP = (0.09, 0.06, 0.055)
+
+
+def mouth_z(y):
+    """Mouth line: from under the nose pad back to below the eye."""
+    return -0.005 + 0.003 * (y + 0.262) / 0.060
+
+
 def paint(co, n):
     c = cc.countershade(n, BELLY, nh.lerp(BELLY, FUR, 0.6), FUR)
     c = nh.lerp(c, SKIN, nh.smoothstep(0.12, 0.20, abs(co.x)))   # bare forearm skin
-    return cc.mottle(c, co, amount=0.05, scale=35.0)
+    c = cc.mottle(c, co, amount=0.05, scale=35.0)
+    # sparsely furred, darker muzzle in front of the eyes
+    c = nh.lerp(c, MUZZLE, 0.75 * nh.smoothstep(-0.222, -0.248, co.y))
+    # bare nose pad
+    c = nh.lerp(c, NOSE, nh.smoothstep(-0.262, -0.268, co.y) * nh.smoothstep(-0.002, 0.006, co.z))
+    # mouth line between the upper-lip pads and the lower jaw
+    if -0.264 < co.y < -0.203 and abs(co.z - mouth_z(co.y)) < 0.0035 and n.y < 0.5:
+        c = nh.lerp(c, LIP, 0.92)
+    return c
 
 
 def ear(mb, sx):
-    """Big pointed-oval ear, cupped forward, with a long tragus."""
-    base = Vector((sx * 0.040, -0.150, 0.058))
-    tip = Vector((sx * 0.085, -0.190, 0.185))
-    mid = base.lerp(tip, 0.45) + Vector((sx * 0.012, 0.010, 0.0))
-    path = cc.polyline([base, mid, tip], 7)
-    widths = [0.030, 0.040, 0.043, 0.038, 0.028, 0.015, 0.0]
-    secs = [(tuple(p), w, 0.005 if w > 0 else 0.0) for p, w in zip(path, widths)]
-    bm = cc.loft(cc.densify(secs, 2), sides=14, power=2.0, ref=Vector((0, 1, 0)))
-    # cup it: push the middle of the ear's width backward (concave front)
+    """Big pointed-oval ear with a rounded tip, cupped and opening forward-outward, with a long tragus."""
+    base = Vector((sx * 0.042, -0.158, 0.056))
+    tip = Vector((sx * 0.110, -0.182, 0.185))
+    mid = base.lerp(tip, 0.45) + Vector((sx * 0.012, 0.004, 0.0))
+    # thickness axis: the opening faces forward and ~35 deg outward (seen broad in side photos)
+    ref = Vector((-sx * 0.72, 0.70, 0.0)).normalized()
+    ts = [0.0, 0.15, 0.30, 0.45, 0.60, 0.72, 0.82, 0.90, 0.95, 0.985, 1.0]
+    ws = [0.030, 0.040, 0.044, 0.044, 0.040, 0.034, 0.027, 0.019, 0.013, 0.007, 0.0]
+    def along(t):
+        return base.lerp(mid, t / 0.45) if t <= 0.45 else mid.lerp(tip, (t - 0.45) / 0.55)
+    secs = [(tuple(along(t)), w, 0.0045 if w > 0 else 0.0) for t, w in zip(ts, ws)]
+    bm = cc.loft(cc.densify(secs, 2), sides=14, power=2.0, ref=ref)
+    # cup it: push the middle of the ear's width away from the opening (concave front)
     axis_dir = (tip - base).normalized()
-    side = axis_dir.cross(Vector((0, 1, 0))).normalized()
+    side = axis_dir.cross(ref).normalized()
     for v in bm.verts:
         rel = v.co - base
-        along = rel.dot(axis_dir)
-        across = rel - axis_dir * along
-        w = across.dot(side)
-        v.co.y += 0.020 * (1.0 - min(1.0, (w / 0.042) ** 2)) * min(1.0, along / 0.05)
+        al = rel.dot(axis_dir)
+        w = (rel - axis_dir * al).dot(side)
+        v.co += ref * (0.018 * (1.0 - min(1.0, (w / 0.042) ** 2)) * min(1.0, al / 0.05) * (1.0 - 0.6 * min(1.0, al / 0.14)))
     bm = nh.outward(bm)
-    mb.add(bm, lambda co, n: nh.lerp(SKIN, EAR_IN, nh.smoothstep(-0.3, 0.4, -n.y)))
-    # tragus: narrow blade in front of the ear opening
-    tb = base + Vector((sx * 0.006, -0.010, 0.004))
-    mb.add(cc.limb([tb, tb + Vector((sx * 0.006, -0.014, 0.030)), tb + Vector((sx * 0.010, -0.020, 0.058))],
-                   [0.007, 0.006, 0.001], sides=6, flat=(1.0, 0.35)), EAR_IN)
+    mb.add(bm, lambda co, n: nh.lerp(SKIN, EAR_IN, nh.smoothstep(-0.3, 0.4, -n.dot(ref))))
+    # tragus: long, narrow, pale blade standing up inside the front of the ear opening
+    tb = base + Vector((sx * 0.006, -0.010, 0.004)) - ref * 0.007
+    mb.add(cc.limb([tb, tb + Vector((sx * 0.006, -0.010, 0.032)), tb + Vector((sx * 0.008, -0.014, 0.060)),
+                    tb + Vector((sx * 0.009, -0.015, 0.074))],
+                   [0.0080, 0.0072, 0.0048, 0.0014], sides=10, flat=(1.0, 0.45)), TRAGUS)
 
 
 def build():
-    body = cc.fuse([(p, FUR) for p in body_parts()], voxel=0.005, smooth=4, max_tris=4500,
-                   disp=cc.fuzz_disp(0.0006, 90.0))
+    fuzz = cc.fuzz_disp(0.0006, 90.0)
+
+    def disp(co, n):
+        # thick, slightly tousled fur on the crown and cheeks; the muzzle stays sleek
+        head = nh.smoothstep(-0.12, -0.16, co.y) * nh.smoothstep(-0.250, -0.222, co.y)
+        return fuzz(co, n) + head * 0.0016 * noise.noise(co * 150.0)
+
+    body = cc.fuse([(p, FUR) for p in body_parts()], voxel=0.005, smooth=4, max_tris=6500, disp=disp)
     mb = nh.MeshBuilder()
     mb.add(body, paint)
     for sx in (-1, 1):
@@ -196,10 +232,14 @@ def build():
             mb.add(cc.curved_cone(t1, t1 + Vector((0, 0.006, -0.002)), t1 + Vector((0, 0.008, -0.008)), 0.0025),
                    CLAW, smooth=False)
         ear(mb, sx)
-        # small eyes set in the fur in front of the ears
-        cc.eye(mb, (0.040, -0.205, 0.030), 0.0085, iris=EYE, pupil=EYE) if sx > 0 else None
-        # forward-facing tubular nostrils on the blunt muzzle
-        mb.add(nh.ellipsoid((sx * 0.009, -0.270, 0.010), (0.008, 0.008, 0.007), subdivisions=2), NOSE)
+        # small beady eyes set in the fur just in front of the ear base, with a dark lid rim
+        cc.eye(mb, (0.0415, -0.201, 0.041), 0.0066, iris=EYE, pupil=EYE, ring=LIP) if sx > 0 else None
+        # nostril openings flush on the front of the nose pad, facing forward and a little outward
+        mb.add(nh.ellipsoid((sx * 0.0068, -0.2800, 0.0158), (0.0030, 0.0010, 0.0036), subdivisions=2), EYE)
+        # paired short nostril tubes, separated by a shallow cleft (Mystacina's tubular nose)
+        mb.add(nh.ellipsoid((sx * 0.0058, -0.2735, 0.0145), (0.0078, 0.0068, 0.0098), subdivisions=3), NOSE)
+    # fleshy, upturned nose pad projecting from the blunt muzzle
+    mb.add(nh.ellipsoid((0, -0.264, 0.010), (0.0130, 0.0110, 0.0115), subdivisions=3), NOSE)
     # tail membrane between the ankles, with the short tail poking up through it near the middle
     lead, trail = [], []
     for i in range(17):

@@ -195,13 +195,14 @@ namespace NaturalHistory.Progression
         }
         // Broad kinds of plants: a task that lists two or more groups of one counts the whole kind
         // and names it as one (What, Names), so the gizzard's is "early land plants or algae", not
-        // fourteen groups. Groups in none (flowering plants, grass, palms, fungi) stay as listed.
+        // fourteen groups. Groups in none (flowering plants, grass, palms, fungi, nematophytes) stay as listed.
         private static readonly (string name, string[] groups)[] PlantKinds =
         {
             ("algae", new[] { "Green alga", "Red alga", "Brown alga", "Alga", "Charophyte", "Calcimicrobe", "Cyanobacteria", "Cyanobacterium",
-                              "Calcareous alga", "Dasyclad", "Haptophyte alga", "Prasinophyte", "Sulphur bacteria", "Receptaculitid" }),
+                              "Calcareous alga", "Dasyclad", "Haptophyte alga", "Prasinophyte", "Sulphur bacteria", "Receptaculitid",
+                              "Conjugating green alga", "Microbial mat", "Microbialite", "Problematicum" }),
             ("early land plants", new[] { "Early land plant", "Early vascular plant", "Rhyniophyte", "Rhyniophytoid", "Zosterophyll", "Moss",
-                              "Liverwort", "Hornwort", "Trimerophyte", "Nematophyte", "Gametophyte", "Horneophyte", "Polysporangiophyte",
+                              "Liverwort", "Hornwort", "Trimerophyte", "Gametophyte", "Horneophyte", "Polysporangiophyte",
                               "Barinophyte", "Euphyllophyte", "Soil crust" }),
             ("ferns and spore trees", new[] { "Lycopsid", "Horsetail", "Fern", "Tree fern", "Fern-like plant", "Cladoxylopsid",
                               "Iridopteridale", "Noeggerathiale", "Progymnosperm" }),
@@ -427,12 +428,22 @@ namespace NaturalHistory.Progression
             }
         }
 
-        // A kind of ground: the cell's terrain, and its forest, reef, oasis or landform if it has one
+        // A kind of ground or landform: the cell's terrain, and its forest, oasis, volcano or landform if
+        // it has one; in water also the bottom under it (sunlit seabed, dark deep seabed, lakebed, sea cave),
+        // its undersea volcano, vents or geothermal field, and a stromatolite floor, so a sea creature
+        // finds new kinds as a land one does
         private static bool NewGround(HashSet<string> seen, HexCell c)
         {
             if (c?.Terrain == null) return false;
             bool added = seen.Add(c.Terrain.kind.ToString());
-            if (c.Feature != TerrainFeature.None) added |= seen.Add(c.Feature.ToString());
+            // (a reef is a bioworks players build, not a kind of ground: it doesn't count)
+            if (c.Feature is not (TerrainFeature.None or TerrainFeature.Reef)) added |= seen.Add(c.Feature.ToString());
+            if (c.IsWater)
+            {
+                added |= seen.Add("under:" + c.Under);
+                if (c.UnderFeature != UnderFeature.None) added |= seen.Add("under:" + c.UnderFeature);
+                if (HexGrid.Instance != null && HexGrid.Instance.ShowsStromatoliteFloor(c)) added |= seen.Add("floor:stromatolites");
+            }
             return added;
         }
 

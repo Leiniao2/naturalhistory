@@ -63,3 +63,6 @@
   (max half depth 0.21/0.20 -> 0.27/0.255, height/length 0.485 incl. fins), hinge -0.64 -> -0.60
   and opercle 0.08 -> 0.10 (head ~0.20 -> ~0.25 of length), tail lobes shortened (0.60 -> 0.53),
   detail scales -> none. Verdict good.
+- 2026-12-14 recheck (not-boxy / reads-as-kind rules): sections elliptic, pectorals scythe
+  aerofoils; snout tapered from a rounded whale dome to a wedge (half width at 4% of length
+  0.11 -> 0.075, half top 0.11 -> 0.07). 24928 -> 24404 tris. Verdict good.

@@ -47,3 +47,21 @@
 
 ## Classification note (2026-12-13)
 - Kept in "Deer": hoplitomerycids are placed as stem cervoids by some authors and as a separate ruminant family by others; disputed.
+
+## Face (2026-12-14 face rework)
+- Photos: common duiker head-on (iNaturalist obs 125890150; living look-alike), Siberian musk deer
+  front-quarter (iNaturalist obs 17739097; sabre canines), Simeonovski life head in profile (Orgebin et al.
+  2025 fig. 1e), Anton head three-quarter front (Commons), skull casts IGF 2954 V and RGM 260965.
+- Landmarks: short wedge head, broadest across the horn-bearing orbital rims; large dark eyes on the sides
+  just below the supraorbital horns, ~0.36 head lengths behind the poll; straight nasal line to a slender but
+  deep muzzle; a big bulging dark nose pad with comma nostrils; the mouth line low on the muzzle with the
+  upper canine coming out from under the lip in front of the mouth corner; pale lips and chin; deep rounded
+  lower jaw; large leaf ears up and out behind the horns.
+- Old model: face 0-1. A long tube snout ending in a round blob (no nose pad, nostrils, mouth or chin),
+  bead eyes, the canines hanging free below the throat, round disc ears, lateral horns poking from the eye.
+- New model: a lofted duiker head in the species script (13 egg-shaped rings, orbital rims, jaw angles,
+  nose pad, chin), nostrils, mouth line, pale inner ears, face colours (dark nose pad, pale lips/chin, eye
+  ring, darker forehead); canines moved to the lip (t 0.70, s 0.076); lateral horns moved behind/above the
+  orbit and turned up-out (t 0.34 -> 0.25, dir up 0.6 -> 0.85); eye r 0.017 -> 0.019; horn bases thinner
+  (0.018/0.017 -> 0.015/0.014); ears 0.15 leaf ears. Face scores 2 front and side. LOD0 11092 -> 14196 tris.
+  Verified in Unity (head shot shows the new mesh).

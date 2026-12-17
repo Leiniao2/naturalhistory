@@ -55,7 +55,8 @@ def sculpt(u, v, t):
     k = keel(u, v)
     flank = nh.smoothstep(0.02, -0.02, k)
     return (0.028 * costae(u, v) * flank + 0.006 * fine(u, v) * (1 - flank)) * nh.smoothstep(0.05, 0.25, t) \
-        - 0.03 * (1 - flank) * nh.smoothstep(0.0, 0.15, k)
+        - 0.03 * (1 - flank) * nh.smoothstep(0.0, 0.15, k) \
+        + 0.022 * math.exp(-(k / 0.025) ** 2) * nh.smoothstep(0.03, 0.2, t)   # raised marginal carina
 
 
 def col(p, n):
@@ -74,7 +75,7 @@ def build():
     for x, y, yaw, sink, k in ((0.0, -0.12, -35, 0.10, 1.0), (-0.45, 0.32, 40, 0.14, 0.75), (0.46, 0.34, -140, 0.12, 0.8)):
         m = (Matrix.Translation((x, y, 0.36 * k - sink)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(-8), 4, "Y") @ Matrix.Scale(k * 0.85, 4))
-        sh.clam(mb, m, OUT, 0.17, col, peak=(-0.16, 0.36), power=0.5, sculpt=sculpt, n_r=28, n_a=36, inner=False)
+        sh.clam(mb, m, OUT, 0.25, col, peak=(-0.16, 0.36), power=0.5, sculpt=sculpt, n_r=32, n_a=44, inner=False)
     return sh.finish_buried(mb, NAME, roughness=0.55)
 
 

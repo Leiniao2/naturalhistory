@@ -58,3 +58,15 @@
 
 ## 11. Data problems
 - mapHip 0.47 -> 0.39 to match the rebuilt model's belly/height (builder print). sizeCm, ages, description: fine.
+
+## Face (2026-12-14 face rework)
+- Refs: spotted hyena front face (Commons "Hyena Standing in Profile (21819925310)", head-on crop) and side profile
+  (Commons "Crocuta crocuta.jpg"), plus the NNHM / Tianjin D. gigantea skulls for the domed forehead and short deep muzzle.
+- Old face scored 0-1: tube muzzle wider at the bulbous end than at its base, bead eyes with a floating lid, narrow
+  pointed ears, no cheeks, no mouth line.
+- New head (8 rounds): own lofted head with superellipse sections and radial offsets for brow ridges, broad zygomatic
+  cheeks (+0.095 L) and masseters, hanging upper lips over a set-in chin; muzzle tapering from 0.44 L wide / 0.57 L deep at
+  the stop to 0.28 / 0.39 L at the blunt front; dark almond eyes (r 0.026) under the brow at t 0.49, looking forward-out;
+  big round-topped cupped ears (0.15 m, half-width 0.064) set wide on the crown, pale inside with dark rims; a smaller,
+  deeper black rhinarium with nostrils; dark lip line round the front (arch + philtrum) back to the gape below the eye.
+  The forehead dome stays more arched than Crocuta's straight profile, following the Dinocrocuta skull. LOD0 12632 -> 18782 tris.

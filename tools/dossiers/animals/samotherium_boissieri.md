@@ -63,3 +63,13 @@ Mixed feeder to grazer (dental mesowear/microwear, Merceron et al. 2018); open w
 ## 11. Data problems
 - mapHip 0.45 -> 0.40 (fixed, matches model).
 - sizeCm, ages, description: OK.
+
+## Face (face rework, 2026-12-14)
+Refs: okapi head-on (Commons "Okapia johnstoni - Marwell Wildlife"), okapi side heads ("Okapi (Okapia johnstoni)",
+"Okapi head" mount), Samotherium skull side (NHM cast M33338). Old head was the builder's tube snout with bead eyes,
+no jaw or cheeks and thin spike ears (face 0-1). New head (species script, lofted from measured rows): deepest at the
+jaw angle (0.50 of head length), skull 0.42 wide across bulging orbits with a brow rim, big lateral eyes (r 0.024)
+a third of the way down, masseter cheeks, a broad rounded grazer muzzle (half-width 0.10) with nostril wings, comma
+nostrils, a gape line and a split upper lip; large cupped okapi ears (0.5 head length) out to the sides; ossicones
+rising from bony pedicles straight over the orbits (base spacing 0.20 head length). Face colour okapi-like (inferred):
+pale cream cheeks and jaw, brown forehead and nasal bridge, dark nose pad. Face scores 2 front and side.

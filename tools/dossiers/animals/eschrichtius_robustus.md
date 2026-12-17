@@ -56,3 +56,19 @@
 - 2026-12-13: body depth 0.177 -> 0.152 of length (HALF_H tables x~0.86, head and mid-body) to
   match the NOAA plate; flukes reshaped with pointed swept-back tips and a convex trailing
   edge; nh.run handling for --views/--quality. 18120 -> 17016 tris. Verdict improved.
+
+## Face
+- References: front = spyhop photo (Marc Webber/USFWS, Commons) and Commons "Gray_whale.jpg" spyhop;
+  side = NOAA Fisheries species illustration (head crop). Second side-angle check: breach photo
+  Eschrichtius_robustus_01.jpg.
+- Landmarks: top line of the head runs almost straight on from the back to a high, blunt snout tip;
+  chin and throat slope up to it from below. Rostrum a narrow ridge above broader lower jaws (front).
+  Mouth line low near the tip (~0.70 of head depth from the top), arching up to ~0.41 along the jaw,
+  then curving down to the corner (~0.58); the small eye sits right at the end of the line, a little
+  above, in a low mound. Blowholes a V on top. Barnacle crust on the top of the rostrum, lips clear.
+- 2026-12-14 face rework (5 rounds): head centre line raised (CENTER_Z tip -0.035 -> +0.060) so the top
+  line is flat and the chin slopes; head half-width -11 % (y -0.84: 0.094 -> 0.084); rostrum narrows
+  42 % toward the crown with a 13 % lower-lip flare below the mouth; new MOUTH_F arched mouth line cut
+  as a continuous 9 mm groove on locally subdivided mesh (barnacles kept off the lips); eye moved to the
+  end of the line, smaller (0.009 x 0.017), on a mound with dark lids. Face 1 -> 2 (front and side).
+  Tris 17016 -> 21160 (LOD1 7406, LOD2 2538). Unity shot still showed the old mesh: unverified in-game.

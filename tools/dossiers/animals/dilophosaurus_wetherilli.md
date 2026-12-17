@@ -51,3 +51,7 @@
 ## Model log
 - 2026-12-12: neck 46 -> 33 deg, skull 0.146 -> 0.10 of length, tail 0.54 -> 0.58, crests
   scaled with skull, mouth nearly closed, smaller teeth. Verdict improved.
+- 2026-12-14 recheck: re-exported with the fixed scales bake; all non-leg proportions x1.12 so
+  hip height / length 0.32 -> 0.29 (legs no longer read too long; h/l incl crests 0.485 -> 0.45);
+  crests lowered ~28% and extended toward the nostril (long low arched plates). 16807 -> 16806
+  tris. Verdict good.

@@ -65,3 +65,13 @@
 - 2026-12-13: rebuilt from tube/ellipsoid primitives (short muzzle, faceted trunk, stick hind flippers, narrow fore-flippers)
   to a lofted egg-section body (36 sides) with long low rostrum, big eyes, longer neck, NACA-section tapered fore-flippers
   with rounded tips, fan-shaped hind flippers with toe lobes. 10312 -> 10660 tris.
+
+## Face
+- References: front = Steller sea lion face (Commons "The face of a Steller sea lion"), side = California sea lion underwater
+  (La Paz DD 54); skull lateral LACM/NSM Allodesmus (long low rostrum, huge orbit), A. uraiporensis holotype skull.
+- 2026-12-14 face rework (6 rounds): old head had goggle eyes on 0.04-radius sockets with a flat lid hood, cone ear
+  stubs, a ball nose and a weasel-like straight profile. Now: sea-lion head lofted with face relief (stop and domed
+  forehead, brow ridge, eye sockets, swollen whisker pads, cheek/zygoma, chin, nostril dents), a large all-dark glossy
+  eye (r 0.023 = ~9% head length) sunk in its socket looking forward-out, rolled otariid ear pinnae pointing back,
+  nose pad with ray-cast nostril slits, curved mouth line, 3x5 long whiskers per side. Fused at voxel 0.0052
+  (was 0.0075) with the decimation sparing the head (vertex group). Body unchanged. 10660 -> 19072 tris.

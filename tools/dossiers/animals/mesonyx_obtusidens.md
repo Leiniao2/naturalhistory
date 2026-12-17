@@ -17,6 +17,7 @@ Unknown. Adult.
 - Digitigrade legs, long; toes ending in small hooves (Wikipedia); model 4 hoof-nails per foot.
 - Long tail (~0.5 of body), deep chest. Shoulder ~0.5 of head+body (restorations).
 - Model: shoulder 0.62 -> 0.74, width 0.13 -> 0.16, head_len 0.32 -> 0.38 with the carnivore wedge muzzle and a sagittal crest ridge.
+- Face landmarks (Mesonyx skull; wolf as the living face analogue): eyes set under a brow at the stop, broad zygomatic cheeks, long muzzle tapering in depth to a black nose leather with side nostrils, long gape with flews, large pointed ears.
 
 ## 6. Surface
 Short fur; bake only.
@@ -38,3 +39,6 @@ Carnivore/scavenger of floodplains and forests.
 
 ## 11. Data problems
 None.
+
+## Model log
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes (0.085) under a brow, stop, cheek flare, flews, muzzle tapering in depth (sculpt) to a nose pad with side nostrils, long lip line, cupped pointed ears 0.24 -> 0.34. Face 1 -> 2. Tris 12.8k -> 17.1k.

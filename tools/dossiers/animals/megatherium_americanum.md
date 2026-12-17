@@ -51,3 +51,18 @@
 
 ## 11. Data problems
 - None found: sizeCm 600, ages, habitats, description consistent with sources.
+
+## Face (face rework 2026-12-14)
+- References: Heureka life model FRONT (head-on) and three-quarter SIDE photos (Commons "Megatherium model at Heureka (front/side).jpg");
+  skulls from the side (MNHN-style mounted skull "Megatherium americanum skull 3/4", NHM London mount, Megatherium skull
+  drawings with mandible and dorsal/ventral views on Commons); sphenaphinae restoration (dark eye patch, paler muzzle);
+  closest living relative for soft tissue: three-toed sloth (Bradypus) face photos. No head-on photo of a skull found.
+- Landmarks: long low cranium, eye small and high on the side under the low cranial roof, about half the head length
+  behind the nose; snout narrows in width more than depth to a blunt bare dark nose pad with comma nostrils opening
+  forward; prehensile upper lip overhangs a short lower lip; very deep mandible with a convex ventral margin under the
+  tooth row; long flat cheek (zygomatic arch + descending process under the masseter); ears small, hidden in fur.
+- Old model: bead eyes stuck on the skull top, bead nostrils, no mouth line, a sagging jaw pouch, face scored 0-1.
+- New (species script only): own head primitives (cranium/occiput, narrower snout 0.64 W:D, nose pad, overhanging upper
+  lip, short lower lip, deep jaw + flange, cheek/masseter), carved eye sockets and mouth crease, small glossy eyes
+  (r 0.012) high on the side, comma-slit nostrils, short fur on muzzle and round the eyes, bare grey lips, dark nose,
+  dark eye mask; voxel 0.011 -> 0.0085 with the face spared from decimation. Face scored 2 front and side.

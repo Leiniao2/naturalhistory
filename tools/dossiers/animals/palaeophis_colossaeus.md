@@ -49,3 +49,8 @@
 - 2026-12-12: real paddle tail: depth scaled about each cross-section centre (was raising only
   the back into a hump), late taper (tail 0.2 -> 0.1), stronger squeeze toward the tail; head
   0.05 -> 0.037 of length; voxel 0.014 -> 0.012. Tris 14.1k -> 19.4k. Verdict improved, 4 rounds.
+- 2026-12-14 recheck: no geometry change needed under the not-boxy rule (egg-shaped trunk
+  sections, paddle tail); re-exported with the fixed scales bake. Second analogue source added:
+  refs_hyd2/02 Hydrophis elegans (top view on sand), refs_hyd2/04 H. ornatus (side). Straight body
+  kept: mapUndulate bends it on the map. Body plan still inferred (only vertebrae known).
+  19404 tris. Verdict good.

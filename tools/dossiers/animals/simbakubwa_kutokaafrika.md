@@ -59,3 +59,16 @@
 ## 11. Data problems
 - mapHip 0.35 -> 0.39 (model rebuilt).
 - Description says "slow and heavy on its short legs": restorations give moderately long legs and the paper infers a semidigitigrade, more efficient gait. Interpretive, left unchanged (land_speed gene 0.25 agrees with "slow").
+
+## Face (2026-12-14 face rework)
+- Refs: Simbakubwa skull reconstruction (Commons, side), Bogdanov's Megistotherium and Hyaenodon gigas restorations (side),
+  Hyaenodon horridus skulls (side/oblique); no front view of any hyainailourine found, so the front face follows the
+  spotted hyena (Commons: Crocuta_crocuta_(Etosha,_2011).jpg, Crocuta_crocuta_-_front.jpg) and wolf front portraits as
+  living analogues for soft tissue, with the wide zygomatic arches of Megistotherium (width/length 0.71).
+- Landmarks modelled: long deep muzzle with a straight top line (carnivore wedge, snout 0.66 head units) ending in small
+  dark nose leather with side nostrils; long dark lip line with the gape running back under the eye; upper canines just
+  showing below the lip (~0.11 head units); eyes small, set in under a brow at mid-height over the muzzle root; heavy
+  zygomatic cheeks flaring behind the eyes (wedge face from the front); sagittal crest; rounded, upright, cupped ears
+  turned forward; darker muzzle.
+- Old head: bulbous tube snout with a ball nose, bead eyes near the top line, stub/disc ears, no mouth line (face 0-1).
+  New: face 2 from front and side. LOD0 16.5k -> 19.7k tris.

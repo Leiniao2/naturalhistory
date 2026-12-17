@@ -62,3 +62,8 @@
   disc), thicker raised neck, hip 0.60 -> 0.73 for longer legs, chest lowered (back slopes from the
   hips), thicker tail base, spine ridge centred on the hips, mesh scales 0.002 -> 0.0008.
   Verdict improved; builder (nh_cre_dino voxel) limits limb detail.
+- 2026-12-14 (r6-r11): species-script hadrosaur limbs (massive thigh merging into the flank,
+  knee forward, sloping digitigrade metatarsus, 3 hoofed toes; slender straight forelimbs on 3
+  hoofed fingers), skull 0.30 -> 0.25 (0.11 of length), tail 0.92 -> 1.08 (~0.47 of length),
+  neck longer, mid-trunk wider and thighs tucked so the top view is a pear-shaped hadrosaur,
+  separate spine lumps -> one smooth ridge (back highest at the hips). 13.5k -> 15.8k tris. good.

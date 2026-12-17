@@ -67,7 +67,7 @@ namespace NaturalHistory.World
             float a0 = Range(rng, 0f, Mathf.PI * 2f);
             Vector3 Around(float a, float r, float y) => new(root.x + Mathf.Cos(a) * r, y, root.z + Mathf.Sin(a) * r);
 
-            switch (plant.shape)
+            if (!AddSpeciesClimber(b, rng, root, h, top, rim, trunk, crownBase, s, plant, a0)) switch (plant.shape) // species with their own habit, leaves, flowers and fruit first (PlantShapesSpecies.cs)
             {
                 case "Climbing":
                 {
@@ -305,7 +305,7 @@ namespace NaturalHistory.World
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
             PaintCrown(b, from);
             ApplyShape(b, rng, from, root, plant, posed: false);
-            AddFruitAndBlossom(b, rng, from, s, plant); // (after the shape, so the fruit isn't stretched with it)
+            if (!CanopyDrawsOwn.Contains(plant.id)) AddFruitAndBlossom(b, rng, from, s, plant); // (after the shape, so the fruit isn't stretched with it; species that draw their own skip it)
             hasCrown = false;
             leafTint = Color.white;
         }

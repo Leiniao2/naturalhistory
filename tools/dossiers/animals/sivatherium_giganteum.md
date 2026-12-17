@@ -45,6 +45,16 @@ the new model 0.38; skeletal 0.39).
 ## 9. Physiology / ecology
 Mixed feeder (browse + grass); savanna, open woodland. Herbivore OK.
 
+## Face (face rework 2026-12-14)
+Refs: okapi front + side head photos (Commons), Harder paintings (side), Warsaw model, Abel 1919 and MEPAN skulls (front).
+Old face scored front 1 / side 0-1: builder tube snout, bead eyes with a stuck-on lid, ears hidden under the ossicone
+stems. New: the script's own lofted head (14 measured rows): skull widest across the orbits (0.49 head length),
+flat broad forehead, deep jaw angle (0.60 HL deep) with masseter cheeks, slightly convex moose-like nose into a broad
+muzzle (0.35 HL wide) with overhanging upper-lip lobes, comma nostrils, mouth line and cleft, a small chin; eyes high on
+the side (t 0.31) under a bony rim, eye r 0.021->0.025; broad okapi-like ears (0.46 HL) set low behind the eyes under the
+rear ossicones, held out and up, dark inside; front ossicones moved back over the orbits (t 0.40->0.33). Darker muzzle,
+pale lips/chin (inferred). Body, neck and rear ossicones unchanged.
+
 ## 10. References
 - Side (skeletal): Ivan Iofrida 2022, https://commons.wikimedia.org/wiki/File:Sivatherium_giganteum_skeletal.png (best side view, scale bar)
 - Front (skull): Abel 1919, https://commons.wikimedia.org/wiki/File:Sivatherium_skull,_from_Abel,_O._(1919)._Die_St%C3%A4mme_der_Wirbeltiere.jpg

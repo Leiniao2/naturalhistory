@@ -21,6 +21,7 @@ import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
 import nh_cre_tetrapod as tp  # noqa: E402
 import nh_cre_marine as mr  # noqa: E402
+import nh_mosa_tail as mt  # noqa: E402
 
 BACK = (0.22, 0.28, 0.36)
 FLANK = (0.40, 0.46, 0.52)
@@ -40,7 +41,8 @@ def H(y):
 
 
 def make():
-    axis = [(1.10, -0.04, 0.0, 0.0), (1.0, -0.02, 0.01, 0.025), (0.80, 0.0, 0.025, 0.05),
+    # tail bends down at ~0.86 into the lower lobe of the fluke (hypocercal, Lindgren et al. 2013)
+    axis = [(1.15, -0.15, 0.0, 0.0), (1.06, -0.09, 0.009, 0.018), (0.94, -0.035, 0.016, 0.032), (0.80, -0.005, 0.026, 0.05),
             (0.50, 0.0, 0.055, 0.085), (0.20, 0.0, 0.09, 0.11), (-0.10, 0.0, 0.105, 0.12),
             (-0.35, 0.01, 0.085, 0.095), (-0.47, 0.02, 0.066, 0.068), (-0.57, 0.025, 0.06, 0.055),
             (-0.72, 0.02, 0.045, 0.042), (-0.86, 0.012, 0.03, 0.03), (-0.97, 0.005, 0.02, 0.02),
@@ -60,7 +62,8 @@ def make():
                           [0.025, 0.04, 0.036, 0.015])]
 
     def crisp(mb, s):
-        mr.tail_lobes(mb, 1.0, -0.02, (1.16, 0.08), (1.24, -0.20), FLANK, thickness=0.018, chord=0.09)
+        # crescent fluke: large lower lobe along the downturned vertebrae, fleshy upper lobe
+        mt.fluke(mb, (0.86, -0.012), (1.22, -0.28), (1.18, 0.16), 0.17, FLANK, th=0.032)
         up = [(sx * 0.04, H(-0.58 - 0.04 * k), -0.02) for k in range(7) for sx in (1, -1)]
         cc.teeth_row(mb, up, 0.022, 0.006, down=True)
         lo = [(sx * 0.035, H(-0.60 - 0.038 * k), -0.018) for k in range(6) for sx in (1, -1)]

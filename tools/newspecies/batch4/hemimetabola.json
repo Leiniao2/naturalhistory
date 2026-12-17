@@ -324,7 +324,7 @@
     "tags": [
       "Flyer"
     ],
-    "sizeCm": 4,
+    "sizeCm": 3,
     "startingPopulation": 6000,
     "playable": true,
     "model": "Models/Species/Yijenplatycnemis",

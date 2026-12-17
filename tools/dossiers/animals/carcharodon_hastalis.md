@@ -52,3 +52,9 @@
 ## 11. Data problems
 - Ages: real range ~late Oligocene to early Pleistocene vs game Neogene-Neogene (uncertain, left).
 - sizeCm, map fields, description: consistent. No changes.
+- 2026-12-14 (r6-r9): the remaining refinement defect (sawtooth on the thin fin trailing edges)
+  fixed: pectorals rebuilt as smooth aerofoil lofts (nh_foil.foil: convex swept leading edge,
+  falcate trailing edge, rounded tip, 0.50 span, root chord 0.19, droop 24 deg) added after
+  the body fuse with the root sunk into the flank; body remesh voxel 0.021 -> 0.013 and decimated
+  to 15.5k (finer edges on the dorsal, caudal and pelvic fins); no skin grain on the fins. LOD0
+  19.1k -> 20.7k tris (hero). good; caudal trailing edge has a faint jag only at close range.

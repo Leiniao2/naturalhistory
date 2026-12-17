@@ -30,9 +30,9 @@ DORSUM = (0.45, 0.40, 0.33)
 
 W = 1.55                       # slow whorl expansion: many whorls
 K = math.log(W) / math.tau
-WHORLS = 5.5
+WHORLS = 4.8
 A_END = -math.pi / 2
-PHI = [0.0, 0.25, 0.5, 0.8, 1.2, 1.6, 2.1, 2.6]
+PHI = [0.0, 0.15, 0.3, 0.45, 0.6, 0.8, 1.1, 1.5, 2.0, 2.6]
 PHI = PHI + [math.pi] + [-p for p in reversed(PHI[1:])]
 
 
@@ -50,38 +50,47 @@ def section(phi):
 
 
 def shell():
+    """Dense, sharp, straight ribs across the flanks that fork in two at the ventrolateral
+    shoulder and cross the venter without a break (rib phase integrated along the coil, so the
+    venter carries twice the flank count). Rib density grows towards the aperture."""
     rings, colors = [], []
-    a = A_END - WHORLS * math.tau
-    i = 0
+    a0 = A_END - WHORLS * math.tau
+    a = a0
+    phase = 0.0
     while True:
-        w = (a - (A_END - WHORLS * math.tau)) / (WHORLS * math.tau)
+        w = (a - a0) / (WHORLS * math.tau)
         ro = outer(a)
         rd = outer(a - math.tau) * 1.0
         rc, hh = (ro + rd) / 2, (ro - rd) / 2
-        hw = 0.95 * hh
+        hw = 1.0 * hh
         e = radial(a)
-        rib = 1.0 if i % 2 == 0 else 0.0
-        rib *= 1.0 - nh.smoothstep(0.95, 1.0, w)
+        fade = 1.0 - nh.smoothstep(0.985, 1.0, w)
         band = nh.smoothstep(0.7, 0.95, math.sin(a * 2.2 + 0.4))
         ring, cols = [], []
         for phi in PHI:
             u, v = section(phi)
             ap = abs(phi)
-            ribzone = 1.0 - nh.smoothstep(2.2, 2.7, ap)   # ribs cross flanks and venter
-            k = (1.0 + 0.09 * rib * ribzone) * (1.0 + 0.06 * nh.smoothstep(0.988, 1.0, w))
+            ribzone = 1.0 - nh.smoothstep(2.2, 2.7, ap)    # ribs cross flanks and venter, not the dorsum
+            fork = 1.0 - nh.smoothstep(0.45, 0.75, ap)    # venter: each rib splits in two
+            f1 = 0.5 + 0.5 * math.cos(math.tau * phase)
+            f2 = 0.5 + 0.5 * math.cos(math.tau * 2 * phase)
+            f = f1 + (max(f1 * 0.9, f2) - f1) * fork
+            f = nh.smoothstep(0.45, 1.0, f) * ribzone * fade
+            k = (1.0 + 0.11 * f) * (1.0 + 0.06 * nh.smoothstep(0.988, 1.0, w))
             ring.append(e * (rc + u * hh * k) + Vector((v * hw * k, 0, 0)))
             col = nh.lerp(PALE, GREY, nh.smoothstep(0.3, 1.4, ap))
             col = nh.lerp(col, BAND, 0.6 * band)
-            col = tuple(x * (1.08 if rib else 0.84) for x in col) if ribzone > 0.3 else col
+            col = tuple(x * (0.84 + 0.24 * f) for x in col) if ribzone > 0.3 else col
             col = nh.lerp(col, DORSUM, nh.smoothstep(2.3, 2.9, ap))
             cols.append(tuple(min(1.0, x) for x in col))
         rings.append(ring)
         colors.append(cols)
         if a >= A_END - 1e-6:
             break
-        ribs = 30 + 20 * w                                  # dense fine ribs
-        a = min(A_END, a + math.tau / (2 * ribs))
-        i += 1
+        ribs = 28 + 28 * w                                  # ~28 ribs/whorl inside, ~56 at the aperture
+        step = math.tau / (ribs * (3.3 if w > 0.55 else 2.4))
+        a = min(A_END, a + step)
+        phase += ribs * step / math.tau
     return am.grid_mesh(rings, colors), radial(A_END) * (outer(A_END) + outer(A_END - math.tau)) / 2, \
         (outer(A_END) - outer(A_END - math.tau)) / 2
 

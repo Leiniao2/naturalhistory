@@ -503,7 +503,7 @@ kaprosuchus_saharicus | Kaprosuchus saharicus | Kaprosuchus | Crocodyliform | Ca
 kronosaurus_queenslandicus | Kronosaurus queenslandicus | Kronosaurus | Plesiosaur | Carnivore | 1000cm | Swim
 leaellynasaura_amicagraphica | Leaellynasaura amicagraphica | Leaellynasaura | Ornithopod dinosaur | Herbivore | 200cm | Ground
 majungasaurus_crenatissimus | Majungasaurus crenatissimus | Majungasaurus | Theropod dinosaur | Carnivore | 700cm | Ground
-melittosphex_burmensis | Melittosphex burmensis | Melittosphex | Early bee | Herbivore | 0.3cm | Swarm
+melittosphex_burmensis | Melittosphex burmensis | Melittosphex | Aculeate wasp | Herbivore | 0.3cm | Swarm
 microraptor_gui | Microraptor gui | Microraptor | Theropod dinosaur | Carnivore | 90cm | Soar
 mosasaurus_hoffmannii | Mosasaurus hoffmannii | Mosasaurus | Mosasaur | Carnivore | 1200cm | Swim
 mosquito | Culicidae | Mosquito | Fly | Omnivore | 0.5cm | Swarm

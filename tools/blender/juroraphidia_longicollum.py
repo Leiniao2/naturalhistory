@@ -49,10 +49,12 @@ def build():
     mb = nh.MeshBuilder()
     bc = ik.shade(BODY, 0.55, power=12)
     # thorax (wing-bearing part) and slender abdomen
-    mb.add(ik.body([(0, -0.10, 0.02, 0.0, 0.0), (0, -0.09, 0.02, 0.04, 0.045), (0, 0.0, 0.02, 0.05, 0.05),
-                    (0, 0.06, 0.01, 0.04, 0.04), (0, 0.20, 0.0, 0.04, 0.035), (0, 0.34, -0.01, 0.03, 0.03),
-                    (0, 0.40, -0.01, 0.0, 0.0)], sides=12),
-           lambda co, n: (0.55, 0.45, 0.25) if co.y > 0.08 and ((co.y * 18) % 1.0) < 0.15 else bc(co, n))
+    # snakefly abdomen: slender, a little flattened, widest at segments 3-5 and tapering to the tip,
+    # pale intersegmental rings
+    mb.add(ik.body([(0, -0.10, 0.02, 0.0, 0.0), (0, -0.09, 0.02, 0.042, 0.045), (0, -0.02, 0.022, 0.054, 0.05),
+                    (0, 0.05, 0.012, 0.038, 0.034), (0, 0.16, 0.004, 0.046, 0.032), (0, 0.28, -0.004, 0.036, 0.026),
+                    (0, 0.36, -0.01, 0.02, 0.018), (0, 0.40, -0.01, 0.0, 0.0)], sides=18),
+           lambda co, n: nh.lerp(bc(co, n), (0.50, 0.40, 0.24), 0.6) if co.y > 0.06 and ((co.y * 20) % 1.0) < 0.08 else bc(co, n))
     # ovipositor
     mb.add(kit.limb([(0, 0.38, -0.01), (0, 0.48, 0.0), (0, 0.58, 0.02)], [0.008, 0.006, 0.003], sides=5), ik.shade(NECK, 0.4))
     # the long neck (prothorax) and flat head
@@ -70,11 +72,11 @@ def build():
             k = h + Vector((s * 0.05, d, -0.03))
             a = k + Vector((s * 0.01, 0.06, -0.04))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.03, -0.01))], [0.006, 0.006, 0.004, 0.003], LEG, tarsi=3, claw=False)
-    ik.place_wing(mb, lambda: ik.wing(0.44, ik.ellipse_chord(0.10, offset=0.3, tip_round=0.3, root=0.35), wing_col,
+    ik.place_wing(mb, lambda: ik.wing(0.64, ik.ellipse_chord(0.17, offset=0.3, tip_round=0.35, root=0.3), wing_col,
                                       nu=20, nv=5, vein_col=VEIN, vein_w=0.0019, clear=True, solid=stigma,
                                       venation=FORE_VEINS, seed=31),
                   hinge=(0.03, -0.07, 0.04), sweep=4, lift=6)
-    ik.place_wing(mb, lambda: ik.wing(0.40, ik.ellipse_chord(0.095, offset=0.3, tip_round=0.3, root=0.35), wing_col,
+    ik.place_wing(mb, lambda: ik.wing(0.58, ik.ellipse_chord(0.16, offset=0.3, tip_round=0.35, root=0.3), wing_col,
                                       nu=20, nv=5, vein_col=VEIN, vein_w=0.0019, clear=True, solid=stigma,
                                       venation=HIND_VEINS, seed=32),
                   hinge=(0.03, 0.0, 0.035), sweep=20, lift=4)

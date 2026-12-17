@@ -53,3 +53,7 @@ Sources: AMNH mount (lateral-quarter photo and white-background three-quarter ph
 
 ## 11. Data problems
 - None found. sizeCm 250, ages, map fields and description agree with the sources.
+
+## Face
+- Refs: front = grey wolf (Commons "Front view of a resting Canis lupus ssp.", PD) and brown bear (iNaturalist obs. 5162053, CC BY-NC) as the living face types; side = Uchytel A. ingens restoration and Siliceo et al. A. major restoration; skull = A. major MNHN (orbit ~0.46 of skull length from the front, broad zygomatic arches). No head-on restoration of Amphicyon found.
+- Face rework (2026-12-14, 10 rounds): new lofted head with a high crown, a clear stop and a straight-topped muzzle that tapers to a blunt end (depth at t 0.93 ~0.72 of mid-muzzle); wedge-shaped muzzle from the front (narrow bridge, flaring upper lips; half-width 0.30 L at the cheeks -> 0.11 at the nose); brow ridges, zygomatic cheeks and masseter jowls as loft offsets; eyes moved forward and up (t 0.42 -> 0.48, on the stop, eye_r 0.022 -> 0.026) in a dark almond surround; rounded, cupped crisp ears (0.145 m, darker inside) replacing the narrow pointed fused ones; large rhinarium at the top-front of the muzzle with nostrils; dark muzzle fading in from below the eyes; darker lip line to the commissure under the eye; canines a little shorter. Body unchanged. LOD0 20692 -> 20064 tris (max_tris 7300 -> 6600).

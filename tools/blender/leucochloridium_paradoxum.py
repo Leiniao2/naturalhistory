@@ -27,12 +27,12 @@ import nh_model as nh  # noqa: E402
 import nh_ammonite as am  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
-AMBER = (0.78, 0.50, 0.16)
-AMBER_LIGHT = (0.92, 0.72, 0.38)
+AMBER = (0.80, 0.62, 0.24)
+AMBER_LIGHT = (0.94, 0.82, 0.48)
 SUTURE = (0.45, 0.26, 0.08)
 LIP = (0.90, 0.78, 0.55)
-SKIN = (0.66, 0.60, 0.46)
-SKIN_DARK = (0.42, 0.37, 0.27)
+SKIN = (0.76, 0.70, 0.42)
+SKIN_DARK = (0.50, 0.46, 0.26)
 GREEN = (0.22, 0.62, 0.10)
 DEEP = (0.05, 0.24, 0.08)
 WHITE = (0.94, 0.94, 0.86)
@@ -48,7 +48,9 @@ TUBE_STRETCH = 1.45
 SHELL_SCALE = 0.0027
 SHELL_TILT = -45
 SHELL_SPIN = 165
-SHELL_POS = Vector((0.0, 0.14, 0.05))
+SHELL_POS = Vector((0.0, 0.16, 0.06))
+SHELL_STRETCH_Y = 1.3
+SHELL_SQUASH_Z = 0.8
 N_PHI = 16
 PER_TURN = 34
 
@@ -92,6 +94,9 @@ def to_model(bm):
     nh.transform(bm, Matrix.Scale(SHELL_SCALE, 4))
     nh.transform(bm, Matrix.Rotation(math.radians(SHELL_SPIN), 4, "Z"))
     nh.transform(bm, Matrix.Rotation(math.radians(SHELL_TILT), 4, "X"))
+    # Succinea shells are elongate ovals (length ~2x width, Wikipedia/AnimalBase): stretch the
+    # shell along the body and flatten it a little so it lies obliquely over the back
+    nh.transform(bm, Matrix.Diagonal((0.92, SHELL_STRETCH_Y, SHELL_SQUASH_Z, 1.0)))
     low = min(bm.verts, key=lambda v: v.co.z).co.copy()
     cy = sum(v.co.y for v in bm.verts) / len(bm.verts)
     nh.transform(bm, Matrix.Translation(SHELL_POS - Vector((0, cy, low.z))))
@@ -99,13 +104,16 @@ def to_model(bm):
 
 
 def body_parts():
+    """The amber snail's body: a broad, long, flat-soled foot that shows in front of and behind
+    the shell (photos: the foot is about half the shell's width and longer than the shell), a
+    thick neck rising to the head."""
     parts = []
-    foot = [(0, 0.55, 0.025), (0, 0.42, 0.04), (0, 0.25, 0.05), (0, 0.05, 0.055), (0, -0.15, 0.055),
-            (0, -0.30, 0.06)]
-    parts.append(nh.tube(foot, [0.0, 0.035, 0.06, 0.075, 0.075, 0.07], sides=14, scale_xy=(1.2, 0.95)))
-    neck = [(0, -0.20, 0.08), (0, -0.34, 0.11), (0, -0.44, 0.12), (0, -0.50, 0.105)]
-    parts.append(nh.tube(neck, [0.07, 0.066, 0.058, 0.045], sides=12, scale_xy=(1.1, 1.0)))
-    parts.append(nh.ellipsoid((0, -0.48, 0.075), (0.06, 0.05, 0.045), subdivisions=2))
+    foot = [(0, 0.66, 0.02), (0, 0.56, 0.035), (0, 0.40, 0.05), (0, 0.20, 0.06), (0, 0.0, 0.065), (0, -0.20, 0.065),
+            (0, -0.34, 0.06)]
+    parts.append(nh.tube(foot, [0.0, 0.04, 0.075, 0.095, 0.10, 0.095, 0.08], sides=16, scale_xy=(1.35, 0.7)))
+    neck = [(0, -0.22, 0.08), (0, -0.34, 0.105), (0, -0.44, 0.12), (0, -0.50, 0.11)]
+    parts.append(nh.tube(neck, [0.085, 0.078, 0.066, 0.05], sides=14, scale_xy=(1.15, 1.0)))
+    parts.append(nh.ellipsoid((0, -0.48, 0.08), (0.075, 0.06, 0.05), subdivisions=2))
     return parts
 
 
@@ -118,11 +126,11 @@ def skin(co, n):
 def broodsac(sx):
     """A swollen, banded eye tentacle: emerald and white rings, a dark-spotted brown tip."""
     base = Vector((sx * 0.03, -0.46, 0.13))
-    d = Vector((sx * 0.35, -0.55, 0.75)).normalized()
-    L = 0.30
+    d = Vector((sx * 0.30, -0.80, 0.55)).normalized()   # held forward and up (Commons photo)
+    L = 0.36
     n = 14
     pts = [base + d * L * k / n for k in range(n + 1)]
-    rad = [0.022 + 0.030 * math.sin(math.pi * min(1.0, 0.15 + 0.85 * k / n)) ** 0.5 for k in range(n + 1)]
+    rad = [0.020 + 0.024 * math.sin(math.pi * min(1.0, 0.15 + 0.85 * k / n)) ** 0.5 for k in range(n + 1)]
     rad[-1] = 0.012
     bm = nh.tube(pts, rad, sides=14)
 

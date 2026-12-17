@@ -65,3 +65,16 @@ Measured on Heinrich Harder side restoration (Tierwanderungen in der Urwelt, fig
 
 ## 11. Data problems
 - mapHip 0.46 -> 0.44 to match the rebuilt model. No other data changes; description text is accurate.
+
+## Face
+Face rework (2026-12-14), against a head-on guanaco photo (Commons "Guanaco (4232012324)"), the guanaco profile
+(Leona Amarga), Horsfall's *Procamelus elrodi* head and a llama close-up (Commons "Llama face closeup"). The old head was
+the builder's tube snout: no brow, cheeks or lips, a blunt rounded end, beady eye under a flat lid bar, short ears and a
+step where the neck stuck up behind the poll (face score 0-1). Now a custom lofted camelid head (head length 0.48 m):
+depth 0.55 head length at the orbits, 0.32 mid-muzzle, 0.30 at the lips; forehead highest just behind the eyes with a
+slight dish in front; skull 0.40 as wide as long across the bulging orbits, muzzle narrowing to 0.18 then swelling into
+the lip pad; eyes (r 2.4 cm) a third of the way from the occiput, high, under a low bony rim; masseter cheeks over the
+deep jaw angle; split upper lip (two lobes + cleft line), drooping rounded lower lip, gape to t~0.76; comma nostrils on
+the top-front of the nose; leaf ears 0.19 m (0.4 head length), up and slightly out; smooth poll and throat latch into
+the neck. Colour: grey-brown face and muzzle, whitish lips, chin and brow patch (guanaco pattern, inferred). Front and
+side now score 2. LOD0 21000 -> 21196 tris. Ears are a little shorter than a guanaco's, following Horsfall.

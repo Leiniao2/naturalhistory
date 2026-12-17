@@ -21,40 +21,79 @@ import nh_jur_kit as kit  # noqa: E402
 import nh_b3_insects_living_kit as ik  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
-SAND = (0.62, 0.52, 0.38)
+SAND = (0.58, 0.45, 0.30)          # sandy brown (Commons Euroleon_fg02)
 SPOT = (0.22, 0.16, 0.10)
 JAW = (0.42, 0.25, 0.10)
 LEG = (0.50, 0.40, 0.28)
 HIP = 0.05
 
 
+SEG0, SEG1, NSEG = -0.06, 0.43, 8
+
+
+def seg_phase(y):
+    t = (y - SEG0) / (SEG1 - SEG0) * NSEG
+    return t, t - math.floor(t)
+
+
 def body_col(co, n):
+    """Sandy grey-brown, the back with a pair of dark dashes on every segment and a dark
+    lateral band (photos of the larva); dark rings in the segment grooves."""
     c = SAND
-    m = noise.noise(Vector(co) * 30.0)
-    if m > 0.28 and n.z > -0.2:
-        c = SPOT
+    m = noise.noise(Vector(co) * 40.0)
+    c = nh.lerp(c, ik.darker(c, 0.8), max(0.0, m) * 0.6)
+    if co.y > SEG0 and n.z > 0.3:
+        t, f = seg_phase(co.y)
+        ax = abs(co.x)
+        if 0.03 < ax < 0.09 and 0.25 < f < 0.7:
+            c = SPOT
+        elif 0.13 < ax < 0.17 and 0.2 < f < 0.8 and t < NSEG - 1:
+            c = nh.lerp(c, SPOT, 0.7)
+        if f < 0.1 or f > 0.94:
+            c = nh.lerp(c, SPOT, 0.5)
     elif abs(co.x) < 0.02 and n.z > 0.5 and co.y < 0.1:
         c = SPOT
     c = nh.lerp(c, ik.darker(c, 0.6), max(0.0, -n.z) * 0.4)
     return nh.lerp(c, (1, 0.97, 0.88), max(0.0, n.dot(ik.LIGHT_DIR)) ** 8 * 0.25)
 
 
+def abdomen_rows():
+    """Plump, flattened, broadest at segments 3-5, with a constriction at each segment."""
+    rows = [(0, SEG0, HIP + 0.09, 0.0, 0.0)]
+    for i in range(NSEG):
+        for f, k in ((0.02, 0.9), (0.5, 1.0)):
+            y = SEG0 + (i + f) / NSEG * (SEG1 - SEG0)
+            u = (y - SEG0) / (SEG1 - SEG0)
+            w = 0.05 + 0.18 * math.sin(math.pi * min(1.0, 0.18 + u * 0.95)) ** 0.8
+            h = 0.065 + 0.055 * math.sin(math.pi * min(1.0, 0.15 + u * 0.95)) ** 0.8
+            z = HIP + 0.08 + 0.03 * math.sin(math.pi * u)
+            rows.append((0, y, z, w * k, h * (0.92 + 0.08 * k)))
+    rows.append((0, SEG1 - 0.01, HIP + 0.06, 0.05, 0.04))
+    rows.append((0, SEG1, HIP + 0.055, 0.0, 0.0))
+    return rows
+
+
 def build():
     mb = nh.MeshBuilder()
-    # pear-shaped abdomen, broadest at the back third
-    mb.add(ik.body([(0, -0.06, HIP + 0.09, 0.0, 0.0), (0, -0.05, HIP + 0.09, 0.10, 0.07), (0, 0.06, HIP + 0.11, 0.18, 0.11),
-                    (0, 0.20, HIP + 0.12, 0.22, 0.12), (0, 0.32, HIP + 0.10, 0.18, 0.10), (0, 0.40, HIP + 0.07, 0.08, 0.06),
-                    (0, 0.43, HIP + 0.06, 0.0, 0.0)], sides=22, power=2.0), body_col)
+    # plump, flattened, segmented abdomen, broadest at segments 3-5
+    mb.add(ik.body(abdomen_rows(), sides=26, power=2.0, steps=2), body_col)
     # narrow thorax and the 'neck'
     mb.add(ik.body([(0, -0.20, HIP + 0.07, 0.0, 0.0), (0, -0.19, HIP + 0.07, 0.06, 0.04), (0, -0.12, HIP + 0.08, 0.09, 0.06),
                     (0, -0.03, HIP + 0.09, 0.10, 0.07), (0, -0.01, HIP + 0.09, 0.0, 0.0)], sides=16), body_col)
-    # bristles along the sides
+    # a lateral tubercle on each segment carrying a tuft of bristles
     for s in (-1, 1):
-        for k in range(9):
-            y = -0.12 + 0.06 * k
-            r = 0.09 + 0.12 * math.sin(math.pi * min(1.0, (y + 0.12) / 0.55))
-            b = Vector((s * r * 0.95, y, HIP + 0.11))
-            mb.add(kit.cone(b, b + Vector((s * 0.05, 0.02, 0.03)), 0.006, sides=4), SPOT, smooth=False)
+        for i in range(1, NSEG - 1):
+            y = SEG0 + (i + 0.5) / NSEG * (SEG1 - SEG0)
+            u = (y - SEG0) / (SEG1 - SEG0)
+            r = 0.05 + 0.18 * math.sin(math.pi * min(1.0, 0.18 + u * 0.95)) ** 0.8
+            b = Vector((s * r * 0.96, y, HIP + 0.08 + 0.03 * math.sin(math.pi * u)))
+            mb.add(nh.uv_ellipsoid(b, (0.02, 0.022, 0.018), 6, 4), body_col)
+            for dy, dz in ((-0.012, 0.03), (0.0, 0.0), (0.012, 0.025)):
+                mb.add(kit.cone(b, b + Vector((s * 0.045, dy + 0.012, dz)), 0.0045, sides=3), SPOT, smooth=False)
+        for i in range(1, NSEG - 1, 2):  # a few dorsal bristles
+            y = SEG0 + (i + 0.5) / NSEG * (SEG1 - SEG0)
+            b = Vector((s * 0.06, y, HIP + 0.19))
+            mb.add(kit.cone(b, b + Vector((s * 0.01, 0.025, 0.03)), 0.004, sides=3), SPOT, smooth=False)
     # flat square head
     head = ik.shade((0.50, 0.40, 0.26), 0.3)
     mb.add(ik.body([(0, -0.30, HIP + 0.07, 0.0, 0.0), (0, -0.29, HIP + 0.07, 0.07, 0.03), (0, -0.24, HIP + 0.07, 0.08, 0.035),
@@ -78,9 +117,10 @@ def build():
     for s in (-1, 1):
         for y, fy, pair in legs:
             h = Vector((s * 0.07, y, HIP + 0.04))
-            k = Vector((s * 0.15, (y + fy) * 0.5, HIP + 0.05))
-            a = Vector((s * 0.18, fy - 0.01, 0.02))
-            f = Vector((s * 0.19, fy, 0.0))
+            # legs stick out beyond the abdomen's edge (photos)
+            k = Vector((s * 0.19, (y + fy) * 0.5, HIP + 0.06))
+            a = Vector((s * 0.27, fy - 0.01, 0.02))
+            f = Vector((s * 0.29, fy, 0.0))
             ik.leg(mb, [h, k, a, f], [0.014, 0.012, 0.009, 0.004], LEG, tarsi=1, claw=True)
             feet.append((pair, f))
     return ik.ground_finish(mb, "EuropeanAntlion", HIP, roughness=0.6, feet=feet)

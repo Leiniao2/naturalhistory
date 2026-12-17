@@ -772,7 +772,7 @@ maiasaura_peeblesorum | Maiasaura peeblesorum | Maiasaura | Ornithopod dinosaur 
 majungasaurus_crenatissimus | Majungasaurus crenatissimus | Majungasaurus | Theropod dinosaur | Carnivore | 700cm | Ground
 manipulator_modificaputis | Manipulator modificaputis | Manipulator | Cockroach | Omnivore | 1cm | Ground
 mawsonia_gigas | Mawsonia gigas | Mawsonia | Coelacanth | Carnivore | 400cm | Swim
-melittosphex_burmensis | Melittosphex burmensis | Melittosphex | Early bee | Herbivore | 0.3cm | Swarm
+melittosphex_burmensis | Melittosphex burmensis | Melittosphex | Aculeate wasp | Herbivore | 0.3cm | Swarm
 micraster_coranguinum | Micraster coranguinum | Micraster | Echinoderm | Detritivore | 6cm | Swim
 microraptor_gui | Microraptor gui | Microraptor | Theropod dinosaur | Carnivore | 90cm | Soar
 mononykus_olecranus | Mononykus olecranus | Mononykus | Theropod dinosaur | Carnivore | 100cm | Ground

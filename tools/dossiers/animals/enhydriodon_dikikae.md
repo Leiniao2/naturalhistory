@@ -71,3 +71,17 @@ Lutra, Lontra, Pteronura photos, side/front/oblique-dorsal).
 - sizeCm 200: possibly low if it means total length (estimate 2.2-2.6 m) - no published length, left unchanged.
 - Description "Early Pliocene ... 3.5 million years ago": the Hadar beds are ~4-3.2 Ma (straddling the Early/Middle
   Pliocene boundary at 3.6 Ma); acceptable, not changed.
+
+## Face (face rework 2026-12-14)
+- Photos: front Aonyx capensis (Wikimedia `Aonyx_capensis_ssp._capensis.jpg`) and Pteronura brasiliensis juvenile
+  (Wikimedia); side Aonyx capensis (iNaturalist 91107690 via Commons) and Lutra lutra (`European_otter_02.jpg`).
+  Skull: short, broad, non-prognathic snout (Geraads 2011; Grohe 2022 reconstruction).
+- Otter face landmarks: broad, flat-topped head wider than high; top line straight from forehead to nose (no stop);
+  muzzle about a third of the head, broad, with whisker pads flaring sideways; small dark nose pad at the top-front;
+  eyes small, high and forward just behind the muzzle; small round ears low on the sides behind the eyes; receding
+  pale chin and pale lips/cheeks; straight jaw line back into a neck as thick as the head.
+- Old model: bulbous tapir/dog muzzle with a huge black ball nose, jowls, nape notch, eyes on the cranium top, ears
+  lost in the voxel skin (face 0). Reworked in `otter_neck_head` / `otter_ears` (species script only): head depth
+  -20-30%, muzzle raised and shortened into a wedge, nose pad and dark area ~45% smaller, cheeks raised, under-jaw
+  filler, ears as crisp side parts (ear_size 0.055), eyes t 0.52->0.58, u 0.50->0.30, r 0.020->0.025, pale lower face.
+  Front and side now score 2 against the photos. LOD0 18.2k -> 18.5k tris. Body unchanged.

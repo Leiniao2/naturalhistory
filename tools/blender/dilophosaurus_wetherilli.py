@@ -36,7 +36,8 @@ def extras(ctx):
     crisp = []
     for sx in (1, -1):
         out = []
-        samples = [(0.12, 0.0), (0.2, 0.1), (0.32, 0.15), (0.46, 0.155), (0.6, 0.12), (0.74, 0.06), (0.84, 0.0)]
+        # long, low arched plate from over the orbit to the nostril (longer than tall)
+        samples = [(0.12, 0.0), (0.2, 0.075), (0.32, 0.108), (0.46, 0.112), (0.6, 0.095), (0.74, 0.055), (0.88, 0.0)]
         for t, z in samples:
             top, bot, w = ctx.head_row(t)
             p = ctx.head(t, z=top - 0.015 + z * ctx.spec.head_len / 0.38)  # scales with the skull
@@ -56,12 +57,13 @@ SPEC = th.Spec(
                     stripe=(0.18, 0.13, 0.08), freq=26.0, y_range=(-0.8, 1.6), stripe_sharp=(0.55, 0.85)),
     # slender, long-tailed (tail ~0.57 of length), small skull (~53 cm in 7 m: ~0.1 of length)
     # on a long S-neck raised ~30-35 deg (Marsh & Rowe 2020 skeletal, life restorations)
-    body_len=0.55, body_hw=0.13, body_hh=0.2, tail_len=1.8,
-    neck_len=0.5, neck_angle=33, neck_r=0.07, head_len=0.31, head_h=0.115, head_w=0.065, snout_taper=0.45,
+    # everything but the legs x1.12 so hip height / length is ~0.29 (was 0.32: legs read too long)
+    body_len=0.62, body_hw=0.145, body_hh=0.225, tail_len=2.02,
+    neck_len=0.56, neck_angle=33, neck_r=0.078, head_len=0.35, head_h=0.129, head_w=0.073, snout_taper=0.45,
     jaw_open=7,
     thigh_r=0.12, shin_r=0.06, meta_r=0.038, toe_len=0.15,
     tooth_len=0.024, teeth=11,
-    arm_len=0.34, arm_r=0.038, fingers=4, finger_len=0.08,
+    arm_len=0.38, arm_r=0.042, fingers=4, finger_len=0.09,
     extras=extras,
 )
 

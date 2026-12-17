@@ -70,3 +70,9 @@
 ## Model log
 - 2026-12-12: rebuilt on the new shared builder nh_sauropod.py (was nh_cre_dino tubes). See
   scratchpad log; verdict good, unverified in-game.
+- 2026-12-14 (leg splay): wide-gauge stance through nh_sauropod's opt-in Leg.splay (Wilson &
+  Carrano 1999), scaled from Saltasaurus segment by segment to this leg's joint heights: hind
+  0/0.024/0.052/0.063/0.069/0.072, fore 0/0.022/0.042/0.058/0.066/0.070 (builder units, top -> sole);
+  femur/humerus ~12 deg out, shin/forearm ~5 deg. Width/length 0.205 -> 0.228. FBX re-measured:
+  front 0.431, rear 0.563, hip 0.395: species.json 0.43/0.56/0.4 unchanged. Verified in Unity
+  (quarter + top).

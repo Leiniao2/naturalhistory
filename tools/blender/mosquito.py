@@ -1,5 +1,5 @@
 """
-Procedural low-poly mosquito (Culicidae, Aedes-style) in flight, for swarms over wetland tiles.
+Procedural low-poly mosquito (Culex pipiens) in flight, for swarms over wetland tiles.
 
 Round head with big dark compound eyes, long straight proboscis, bushy antennae,
 humped thorax, slender banded abdomen, two narrow glassy wings in a shallow V (see-through
@@ -25,12 +25,14 @@ from mathutils import Matrix, Vector  # noqa: E402
 import apis_mellifera as bee  # noqa: E402  (the shared few-celled wing veins)
 
 # Palette
-BODY_DARK = (0.10, 0.09, 0.10)
-BODY_MID = (0.22, 0.19, 0.18)
-THORAX = (0.30, 0.25, 0.20)
-SCALE_WHITE = (0.85, 0.85, 0.82)  # Aedes-style pale bands
-EYE = (0.05, 0.05, 0.07)
-EYE_SHEEN = (0.18, 0.16, 0.22)
+# Culex pipiens: light/grey-brown, golden-brown scutum, abdomen dark with pale
+# yellowish basal bands on each tergite, pale belly, legs dark and unbanded.
+BODY_DARK = (0.24, 0.17, 0.10)
+BODY_MID = (0.34, 0.25, 0.16)
+THORAX = (0.58, 0.40, 0.22)
+SCALE_WHITE = (0.80, 0.72, 0.52)  # pale buff basal bands
+EYE = (0.05, 0.05, 0.06)
+EYE_SHEEN = (0.22, 0.20, 0.24)
 WING_EDGE = (0.50, 0.52, 0.55)
 WING = (0.72, 0.74, 0.76)        # glassy grey: see-through (nh_model.WING_ALPHA)
 VEIN = (0.12, 0.11, 0.11)        # dark-scaled veins
@@ -54,8 +56,8 @@ WING_VEINS = [
     ([(0.48, 0.48), (0.50, 0.74)], 0.4),                                          # m-cu
     ([(0.03, 0.30), (0.26, 0.72), (0.40, 1.0)], 0.5),                             # anal vein
 ]
-LEG = (0.14, 0.12, 0.12)
-LEG_BAND = (0.80, 0.80, 0.78)
+LEG = (0.33, 0.26, 0.18)
+LEG_PALE = (0.50, 0.40, 0.28)
 HALTERE = (0.70, 0.62, 0.45)
 
 # Key positions (Y is the body axis, head toward -Y)
@@ -65,15 +67,22 @@ ABDOMEN_START = Vector((0.0, 0.04, 0.04))
 
 
 def build_head(mb):
-    mb.add(nh.uv_ellipsoid(HEAD, (0.075, 0.07, 0.07), segments=12, rings=8), BODY_MID)
-    # compound eyes wrap the front/sides of the head
-    for sx in (-1, 1):
-        c = HEAD + Vector((sx * 0.045, -0.025, 0.01))
+    # one rounded head; the big compound eyes are part of its surface (kidney-shaped,
+    # wrapping the front and sides, almost meeting above), not separate beads.
+    def bulge(n):
+        return 1.0 + 0.10 * max(0.0, abs(n.x) * 0.8 - 0.1 + max(0.0, -n.y) * 0.3)
 
-        def eye_col(co, n, c=c):
+    def col(co, n):
+        eye = abs(n.x) > 0.30 or (n.y < -0.35 and n.z > -0.35)
+        if n.y < -0.75 and n.z < 0.15:  # clypeus between the eyes, proboscis base
+            eye = False
+        if n.y > 0.35 or (n.z > 0.75 and n.y > -0.2):
+            eye = False  # occiput: brown with pale scales
+        if eye:
             return nh.lerp(EYE, EYE_SHEEN, max(0.0, n.z) * 0.8)
+        return nh.lerp(BODY_MID, SCALE_WHITE, 0.35 * max(0.0, n.z))
 
-        mb.add(nh.uv_ellipsoid(c, (0.05, 0.05, 0.06), segments=10, rings=7), eye_col)
+    mb.add(nh.uv_ellipsoid(HEAD, (0.078, 0.072, 0.074), segments=18, rings=12, deform=bulge), col)
 
     # proboscis: long, straight, angled slightly down
     tip = HEAD + Vector((0.0, -0.46, -0.10))
@@ -110,13 +119,13 @@ def build_thorax(mb):
         return 1.0 + 0.18 * max(0.0, n.z) * max(0.0, 1.0 - abs(n.y + 0.2))
 
     def col(co, n):
-        c = nh.lerp(THORAX, BODY_DARK, max(0.0, -n.z))
-        # lyre-like pale stripes on top (Aedes)
-        if n.z > 0.55 and abs(co.x) < 0.025:
-            c = nh.lerp(c, SCALE_WHITE, 0.8)
+        c = nh.lerp(THORAX, BODY_MID, max(0.0, -n.z) * 0.9)
+        # paler prescutellar area at the back of the scutum
+        if n.z > 0.5 and n.y > 0.35:
+            c = nh.lerp(c, SCALE_WHITE, 0.4)
         return c
 
-    mb.add(nh.uv_ellipsoid(THORAX_C, (0.10, 0.15, 0.11), segments=14, rings=10, deform=hump), col)
+    mb.add(nh.uv_ellipsoid(THORAX_C, (0.085, 0.16, 0.105), segments=16, rings=12, deform=hump), col)
     # scutellum / neck joint
     mb.add(nh.uv_ellipsoid(HEAD.lerp(THORAX_C, 0.55), (0.04, 0.05, 0.04), segments=8, rings=6), BODY_MID)
 
@@ -133,16 +142,18 @@ def build_abdomen(mb):
         pts.append(ABDOMEN_START + Vector((0.0, t * length, -0.07 * t * t)))
         seg_phase = (t * n_seg) % 1.0
         pinch = 1.0 - 0.12 * (1.0 - min(seg_phase, 1.0 - seg_phase) * 2.0) ** 4
-        radii.append(0.056 * (1.0 - 0.5 * t) * pinch)
+        radii.append(0.052 * (1.0 - 0.5 * t ** 2) * (0.82 + 0.18 * math.sin(math.pi * t)) * pinch)
     radii[0] *= 0.7
     radii[-1] = 0.0
 
     def col(co, n):
         t = max(0.0, min(0.999, (co.y - ABDOMEN_START.y) / length))
         phase = (t * n_seg) % 1.0
-        c = BODY_DARK if n.z > -0.2 else BODY_MID
-        if phase < 0.25 and t > 0.05:
-            c = nh.lerp(c, SCALE_WHITE, 0.9 if n.z > -0.2 else 0.6)
+        if n.z < -0.35:
+            return nh.lerp(BODY_MID, SCALE_WHITE, 0.55)  # pale, unbanded sternites
+        c = BODY_DARK
+        if phase < 0.22 and t > 0.05:
+            c = nh.lerp(c, SCALE_WHITE, 0.85)
         return c
 
     mb.add(nh.tube(pts, radii, sides=10, scale_xy=(1.0, 0.85)), col)
@@ -243,9 +254,8 @@ def build_legs(mb):
             mb.add(nh.tube([knee, ankle], [0.011, 0.008], sides=4), LEG)
             mid = ankle.lerp(toe, 0.5)
             mb.add(nh.tube([ankle, mid, toe], [0.007, 0.005, 0.0], sides=3), LEG)
-            # pale "knee" and tarsal bands (Aedes white socks)
-            for p, r in ((knee, 0.016), (ankle, 0.012), (mid, 0.009)):
-                mb.add(nh.uv_ellipsoid(p, (r, r, r), segments=6, rings=4), LEG_BAND)
+            # Culex legs are unbanded: only the knee tips are a little paler
+            mb.add(nh.uv_ellipsoid(knee, (0.012, 0.012, 0.012), segments=6, rings=4), LEG_PALE)
 
 
 def build():

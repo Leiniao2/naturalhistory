@@ -22,6 +22,7 @@
 - Body heavy, barrel-shaped; legs short and stout, plantigrade, five-toed with claws.
 - Tail thin, ~0.3 of total length (restoration).
 - Eyes mid-side of head; small rounded ears.
+- Face landmarks (Taeniolabis skull: short, deep and broad with huge zygomatic arches; beaver / marmot as the living face analogue): small eyes set in, broad cheeks, blunt muzzle with whisker pads, small nose with side nostrils, two big chisel incisors showing under the lip, small rounded ears.
 
 ## 6. Surface
 - Short fur (normal map).
@@ -46,3 +47,6 @@
 
 ## 11. Data problems
 - mapHip 0.18 -> 0.45; mapLegFront/Rear added. Description OK.
+
+## Model log
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes, broad cheeks, puffy whisker pads + whiskers, smoother skull roof (sculpt), small dark nose pad + nostrils, chisel incisors side by side, cupped round ears 0.14 -> 0.2. Face 1 -> 2. Tris 11.5k -> 16.0k.

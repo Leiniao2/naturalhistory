@@ -16,8 +16,11 @@ Usage:
 Output: Assets/Resources/Models/Species/BarbourofelisFricki.fbx
 """
 
+import math
 import sys
 from pathlib import Path
+
+from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_sabretooth as st  # noqa: E402
@@ -27,7 +30,7 @@ SPEC = st.Spec(
     # Anton 2015 / Uchytel: nose-rump ~2.0x shoulder height, belly clearance ~0.43 of
     # shoulder height, back nearly level, head ~0.24 of nose-rump, thick raised neck
     withers=0.90, croup=0.83, length=1.13, girth=0.97,
-    fore=1.20, hind=1.04, paw=1.05, neck=1.05, head=1.08, head_z=-0.03, muzzle=-0.01,
+    fore=1.20, hind=1.04, paw=1.05, neck=1.05, head=1.08, head_z=-0.03, muzzle=0.045,
     # broad, laterally flattened blades (UF24447: root depth ~1/7 of the exposed length)
     sabre=0.30, sabre_depth=0.040, sabre_flat=0.30,
     # "diminutive" tail (FLMNH), ~0.15 of nose-rump, hanging
@@ -35,31 +38,65 @@ SPEC = st.Spec(
     tail_r=(0.055, 0.046, 0.038, 0.030),
     coat=(0.56, 0.42, 0.27), coat_dark=(0.38, 0.27, 0.16), pale=(0.82, 0.74, 0.60),
     spots=0.0, tail_tip=0.3,
+    max_tris=18300,   # keeps LOD0 under ~20k with the face details
 )
 
 def head(b, L):
-    """Adapted from nh_sabretooth.head for B. fricki (Naples & Martin 2000 clay restoration,
-    Anton 2015): a broader, blockier skull with a wide muzzle, ears set low and lateral, and
-    the huge mandibular flange - a deep, fur-covered chin pad on each side reaching about two
-    thirds of the way down the closed sabres."""
+    """Face rework (Naples & Martin 2000 clay head, front + lateral; Anton 2015 head
+    painting and sketches; lioness for soft tissue): a broad, rounded skull with a long,
+    straight nasal bridge ending in a big rhinarium; one broad muzzle block whose upper
+    lips hang down over the sabre roots (no separate lip balls); modest zygomatic cheeks;
+    big, rounded ears set low and lateral, turned out sideways; a broad, fur-covered chin
+    flange the width of the muzzle with the blades lying against its sides."""
     nh, h, m, c = st.nh, L.h, L.s.muzzle, L.s.coat
-    b.add(nh.ellipsoid(h(0, 0, 0), (0.165, 0.155, 0.14), subdivisions=4), c)          # cranium
-    b.add(nh.ellipsoid(h(0, 0.05, 0.05), (0.09, 0.11, 0.10)), c)                      # temporal muscles
-    b.add(nh.tube([h(-0.09, -0.115, 0.045), h(0, -0.14, 0.06), h(0.09, -0.115, 0.045)], [0.03, 0.034, 0.03],
-                  sides=10), c)                                                       # brow
+    b.add(nh.ellipsoid(h(0, 0.02, 0), (0.15, 0.16, 0.13), subdivisions=4), c)          # cranium
+    b.add(nh.ellipsoid(h(0, 0.07, 0.04), (0.09, 0.11, 0.10)), c)                       # temporal muscles
+    b.add(nh.tube([h(-0.08, -0.10, 0.05), h(0, -0.11, 0.062), h(0.08, -0.10, 0.05)], [0.02, 0.022, 0.02],
+                  sides=10), c)                                                        # low brow
+    # forehead into a long, straight nasal bridge
+    b.add(nh.tube([h(0, -0.02, 0.09), h(0, -0.14, 0.06), h(0, -0.265 - m, 0.01)], [0.075, 0.062, 0.046],
+                  sides=14, scale_xy=(1.45, 0.8)), c)
+    b.add(nh.ellipsoid(h(0, -0.17 - m, -0.045), (0.118, 0.10, 0.075), subdivisions=4), c)  # broad muzzle block
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(h(sx * 0.125, -0.06, -0.05), (0.08, 0.09, 0.065)), c)     # wide cheekbones
-        b.add(nh.ellipsoid(h(sx * 0.056, -0.205 - m, -0.09), (0.058, 0.052, 0.064)), c)  # tall upper lip
-    b.add(nh.tube([h(0, -0.09, 0.06), h(0, -0.19 - m * 0.6, 0.02), h(0, -0.25 - m, -0.03)], [0.07, 0.066, 0.054],
-                  sides=12, scale_xy=(1.45, 0.8)), c)                                 # short, very broad muzzle
-    b.add(nh.tube([h(0, -0.03, -0.11), h(0, -0.20 - m, -0.145)], [0.085, 0.055], sides=12), c)  # mandible
+        b.add(nh.ellipsoid(h(sx * 0.12, -0.03, -0.05), (0.075, 0.10, 0.06)), c)       # zygomatic cheeks
+        b.add(nh.ellipsoid(h(sx * 0.048, -0.20 - m, -0.09), (0.05, 0.05, 0.062)), c)   # pendant upper lips
+    b.add(nh.tube([h(0, -0.03, -0.11), h(0, -0.19 - m, -0.14)], [0.085, 0.055], sides=12), c)   # mandible
     b.add(nh.tube([h(0, -0.06, -0.13), h(0, -0.17 - m, -0.17)], [0.075, 0.06], sides=12), c)    # deep jaw
+    b.add(nh.ellipsoid(h(0, -0.185 - m, -0.19), (0.07, 0.05, 0.065)), c)                # broad chin flange
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(h(sx * 0.038, -0.20 - m, -0.215), (0.038, 0.042, 0.075)), c)  # flange lobes
-        b.add(nh.ellipsoid(h(sx * 0.14, 0.03, 0.065), (0.036, 0.03, 0.04)), c)          # low lateral ears
-    b.add(nh.ellipsoid(h(0, -0.19 - m, -0.19), (0.052, 0.045, 0.06)), c)
+        b.add(nh.ellipsoid(h(sx * 0.048, -0.165 - m, -0.205), (0.04, 0.07, 0.08)), c)   # flange lobes (flat plates)
+        b.add(nh.ellipsoid(h(sx * 0.075, -0.12 - m, -0.12), (0.05, 0.08, 0.055)), c)   # jowl over the jaw
+        # big rounded ears, low on the side of the skull, opening forward-outward
+        rot = Matrix.Rotation(math.radians(sx * 40), 4, "Z") @ Matrix.Rotation(
+            st.math.radians(sx * 55), 4, "Y")
+        b.add(nh.ellipsoid(h(sx * 0.15, 0.06, 0.07), (0.06, 0.022, 0.066), rotation=rot), c)
+
+
+def find_eyes(L, surf):
+    """Small eyes, more laterally oriented than in cats (Naples & Martin 2000)."""
+    eyes, normals = [], []
+    for sx in (-1, 1):
+        p, n = surf.hit(L.h(sx * 0.06, -0.03, 0.04), (sx * 0.55, -1, 0.0))
+        eyes.append(p)
+        normals.append(n)
+    return eyes, normals
+
+
+_base_details = st.details
+
+
+def details(mb, L, surf, eyes, normals):
+    """Builder details, then a bigger, lion-like rhinarium over the builder's small one."""
+    _base_details(mb, L, surf, eyes, normals)
+    k, m = L.s.head, L.s.muzzle
+    p, n = surf.hit(L.h(0, -0.60, 0.10), st.Vector(L.h(0, -0.22 - m, -0.01)) - st.Vector(L.h(0, -0.60, 0.10)))
+    mb.add(st.nh.ellipsoid(tuple(p + st.Vector((0, 0.008 * k, 0.0))), (0.046 * k, 0.018 * k, 0.03 * k),
+                           subdivisions=3, deform=lambda v: 1.0 - 0.4 * max(0.0, -v.z)), st.NOSE)
+
 
 st.head = head
+st.find_eyes = find_eyes
+st.details = details
 
 
 def front_leg(b, L, x, stride):

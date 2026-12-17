@@ -38,7 +38,7 @@ SEED = 11
 TILT = math.radians(12)   # mouth end down
 SEGMENTS = 16             # base shell lathe segments (it's mostly hidden under the scales)
 ROWS = 10                 # longitudinal rows of body scales
-SCALE_SIDES = 8           # vertices round each scale
+SCALE_SIDES = 14          # vertices round each scale (oval, not hexagonal)
 
 # Outer profile (y, r): fundus at +Y round the egg to the mouth at -Y.
 PROFILE = [
@@ -248,7 +248,7 @@ def body_scales(mb, surf, rng):
         for j in range(n):
             phi = (j + 0.5 * (k % 2)) / n * math.tau
             bm, vcol = scale(surf, s, phi, half_u, half_v, rng)
-            nf.add_colored(mb, bm, vcol, smooth=False)
+            nf.add_colored(mb, bm, vcol, smooth=True)
             count += 1
         s += step
         k += 1

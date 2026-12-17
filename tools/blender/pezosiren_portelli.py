@@ -48,9 +48,9 @@ L = q.Layout(SPEC)
 k = SPEC.head_len
 # stiff bristles (vibrissae) over the lip pad, short and dense (nh_face_post)
 FACE = dict(
-    whiskers=[dict(at=L.h(0.13, -0.76, -0.6), n=7, length=0.13 * k, r=0.002, col=(0.72, 0.68, 0.6), out=1.4,
+    whiskers=[dict(at=L.h(0.2, -0.8, -0.6), n=7, length=0.16 * k, r=0.003, col=(0.86, 0.83, 0.76), out=1.4,
                    fan=1.2, droop=0.3, row=0.06 * k),
-              dict(at=L.h(0.07, -0.82, -0.66), n=6, length=0.11 * k, r=0.002, col=(0.72, 0.68, 0.6), out=0.6,
+              dict(at=L.h(0.09, -0.86, -0.68), n=6, length=0.14 * k, r=0.003, col=(0.86, 0.83, 0.76), out=0.6,
                    fan=1.0, droop=0.4, row=0.05 * k)],
     paint=[(L.h(0.0, -0.74, -0.62), (0.26 * k, 0.16 * k, 0.16 * k), (0.50, 0.47, 0.43), 0.7)],     # paler lip pad
 )

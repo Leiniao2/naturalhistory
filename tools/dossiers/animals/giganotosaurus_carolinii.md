@@ -49,3 +49,9 @@
 
 ## Model log
 - 2026-12-12: skull rebuilt and shortened, neck, longer legs. Verdict improved; arms still small.
+- 2026-12-14 (r3-r5): arms were inside the chest (only claw tips showed): arm 0.15 -> 0.24,
+  r 0.028 -> 0.036, set 0.045 out from the chest and hanging lower, 3 fingers 0.055 with 0.03
+  claws (short robust carcharodontosaurid arms as in the durbed restoration and the Fernbank
+  mount; Giganotosaurus forelimb itself is unknown, inferred from Mapusaurus/Acrocanthosaurus).
+  Neck rise 0.15 -> 0.11 (head about level with the back), skull depth -11% (long, low).
+  Legs r 0.11 -> 0.12. 16.6k tris. good.

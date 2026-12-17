@@ -73,3 +73,17 @@
 - mapHip 0.5 -> 0.42 (matches rebuilt model).
 - Genus Hipparion vs Cremohipparion: disputed, left as is (open question).
 - sizeCm 170: plausible, unchanged.
+
+## Face (2026-12-14 face rework)
+- Refs: Przewalski's horse (closest living look-alike) head-on face (iNaturalist photo 340770377, marleosch), side
+  profile head (iNat 708161516, tomfeild), three-quarter face (iNat 577971964); Hipparion mounts (NNHM, MNHN Paris)
+  for skull length. No Hipparion skull close-up or face restoration found on Commons (searches returned nothing).
+- Landmarks (head length L, poll to muzzle): jowl depth ~0.48 L with a round masseter; forehead broad and flat, the
+  orbits its widest point (~0.40 L across), eyes high and far back (~0.27 L from the poll, ~0.1 L below the profile),
+  set at the face edges so both show from the front; straight nasal line; muzzle a little deeper than mid-face, with
+  flared nostrils, a pale "mealy" band and a dark grey nose/lips; short mouth line; chin small; ears short (~0.25 L),
+  pointed, upright on the poll; no forelock, the upright mane runs to between the ears.
+- Old model: tube snout from builder ellipsoids, no jowl, stick ears, cranium knob; face 0.
+- New: head lofted from 40 cross-sections (HEAD_PROFILE in the script) with forehead plate, masseters, nostril
+  wings, chin and lip; cupped pointed ears; nostril slits; muzzle/nose/mouth-line paint; head pitch 62 -> 54 deg
+  (photos ~40-55 deg). The builder's own head is shrunk inside the loft. Face front 2, side 2. LOD0 12.2k -> 13.0k.

@@ -18,6 +18,7 @@ Unknown. Adult.
 - Head moderately long, low, with a tapering snout.
 - Restorations (Harder, Horsfall): trunk depth ~ leg length, back arched, head moderately long with a blunt muzzle.
 - Model: tail was a bushy club (tail_bush 0.45) -> long heavy tapering tail (r 0.08); trunk deepened 0.16 -> 0.21 and widened 0.14 -> 0.18, arch 0.06, hip 0.6 -> 0.67; thicker legs; short thick neck; blunt wedge head (snout 0.62).
+- **Face landmarks:** Harder/Horsfall restorations and skull; pig/tapir-like ungulate muzzle as soft-tissue analogue: moderately long blunt muzzle, upper lip over the jaw, small moist nose; eyes mid-head under a brow; upright pointed ears ~0.26 head units. Photos: refs/01_Phenacodus, lf/pig/03.
 
 ## 6. Surface
 Short coat; bake only.
@@ -40,3 +41,6 @@ Browser and fruit-eater of open woodland.
 
 ## 11. Data problems
 None.
+
+## Model log
+- 2026-12-14 face rework: set eyes + brow, cheeks, jowls, upper-lip flews, nose pad + slit nostrils, flat muzzle sides, cupped pointed ears 0.26; score 1 -> 2

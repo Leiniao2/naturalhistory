@@ -57,3 +57,18 @@
 
 ## 11. Data problems
 - None found. sizeCm 300, Neogene, description text all consistent.
+
+## Face (2026-12-14 face rework)
+- References: SIDE - Wikipedia S. calvertensis restoration (SqualodonJF.png, head crop) and a living Inia geoffrensis side
+  face (Commons, Inia_geoffrensis_geoffrensis_62673186.jpg); FRONT - no head-on Squalodon image exists, so the
+  closest living proxy, Commons "Common bottlenose dolphin face.jpg" (front three-quarter), plus Sousa chinensis head.
+- Landmarks: a rounded, convex melon rising steeply from a clear crease at the beak base (~17 % of length), then
+  flattening toward the blowhole; slender parallel-sided beak; small eye set into the head just above and slightly behind
+  the gape corner; pale chin/throat; procumbent front teeth pointing forward-down (not splayed), cheek teeth widely spaced.
+- Old model: forehead was a straight ramp from beak to body (no melon dome or crease), eye a protruding bead, front
+  incisors splayed sideways like tusks, cheek teeth a little oversized, lumpy ripple on the head. Face score 1.
+- Fix (head only, body unchanged): melon top half-height at y -0.665/-0.635/-0.60/-0.56 raised 0.036->0.047, ~0.05->0.070,
+  0.062->0.089, ~0.08->0.103 (convex dome with a crease), melon half-width at -0.665..-0.59 widened ~10-15 %;
+  eye radius 0.0085->0.0075, sunk 0.0035 into the skin, raised 0.005; front-teeth lateral splay 0.25->0.12; cheek teeth
+  ~15 % shorter; no skin ripple on the head (y < -0.45). Face now 2 from side and front. LOD0 15528 tris (unchanged).
+- Note: the Blender preview of the baked "skin" normal map looks bumpy on the head; the geometry itself is smooth.

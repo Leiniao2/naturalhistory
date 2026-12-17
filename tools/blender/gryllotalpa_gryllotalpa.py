@@ -30,7 +30,7 @@ DARK = (0.22, 0.13, 0.07)
 BELLY = (0.62, 0.48, 0.30)
 WING = (0.36, 0.25, 0.14)
 LEG = (0.52, 0.36, 0.20)
-BASE = 0.06
+BASE = 0.022  # body carried low, belly almost on the ground (photos)
 HIP = BASE + 0.02
 
 
@@ -43,8 +43,13 @@ def build():
                     (0, 0.30, BASE + 0.06, 0.06, 0.05), (0, 0.34, BASE + 0.06, 0.0, 0.0)], sides=16, steps=6),
            hk.seg_col(BELLY, BROWN, -0.08, 0.34, 7, edge_frac=0.25, gloss=0.2))
     # big oval pronotum shield + head
-    mb.add(nh.uv_ellipsoid((0, -0.21, BASE + 0.08), (0.10, 0.15, 0.085), 18, 10), ik.shade(DARK, 0.45, power=10, mottle=0.05))
-    mb.add(nh.uv_ellipsoid((0, -0.37, BASE + 0.06), (0.06, 0.06, 0.05), 12, 8), velvet)
+    # pronotum: a long, barrel-shaped velvety shield ~1/3 of the body, the small head sunk into it
+    mb.add(ik.body([(0, -0.355, BASE + 0.075, 0.0, 0.0), (0, -0.35, BASE + 0.078, 0.075, 0.062),
+                    (0, -0.30, BASE + 0.082, 0.095, 0.080), (0, -0.20, BASE + 0.084, 0.10, 0.085),
+                    (0, -0.11, BASE + 0.082, 0.095, 0.080), (0, -0.07, BASE + 0.08, 0.085, 0.072),
+                    (0, -0.065, BASE + 0.08, 0.0, 0.0)], sides=18, steps=5),
+           ik.shade(nh.lerp(BROWN, DARK, 0.35), 0.4, power=10, mottle=0.06))
+    mb.add(nh.uv_ellipsoid((0, -0.375, BASE + 0.062), (0.05, 0.05, 0.042), 14, 8), velvet)
     # short forewings over the front of the abdomen, long folded hind wings as "tails"
     for s in (-1, 1):
         mb.add(nh.uv_ellipsoid((s * 0.05, 0.02, BASE + 0.135), (0.07, 0.13, 0.018), 12, 6), ik.shade(WING, 0.3))
@@ -52,14 +57,14 @@ def build():
                        [0.018, 0.016, 0.006], sides=6), ik.shade(DARK, 0.3))
         hk.filament(mb, [(s * 0.03, 0.33, BASE + 0.06), (s * 0.08, 0.42, BASE + 0.07), (s * 0.12, 0.50, BASE + 0.06)],
                     0.009, 0.004, LEG, segs=7)
-        ik.compound_eye(mb, (s * 0.045, -0.39, BASE + 0.08), (0.016, 0.016, 0.016), (0.05, 0.04, 0.03))
-        ik.antenna(mb, [(s * 0.02, -0.42, BASE + 0.07), (s * 0.07, -0.50, BASE + 0.10), (s * 0.13, -0.55, BASE + 0.09)],
+        ik.compound_eye(mb, (s * 0.036, -0.388, BASE + 0.078), (0.010, 0.013, 0.009), (0.06, 0.05, 0.04))
+        ik.antenna(mb, [(s * 0.02, -0.41, BASE + 0.065), (s * 0.07, -0.50, BASE + 0.10), (s * 0.13, -0.55, BASE + 0.09)],
                    0.006, 0.003, LEG, segs=12)
         # spade-like front legs: stout femur, broad flat toothed tibia held out in front
         hip = Vector((s * 0.06, -0.30, HIP))
-        knee = Vector((s * 0.13, -0.38, BASE + 0.03))
+        knee = Vector((s * 0.12, -0.37, BASE + 0.03))
         mb.add(kit.limb([hip, hip.lerp(knee, 0.5) + Vector((0, 0, 0.01)), knee], [0.03, 0.035, 0.03], sides=10), velvet)
-        palm = knee + Vector((s * 0.01, -0.07, -0.04))
+        palm = knee + Vector((s * 0.0, -0.07, -0.02))
         mb.add(nh.uv_ellipsoid(tuple(knee.lerp(palm, 0.5)), (0.055, 0.045, 0.02), 12, 6), ik.shade(DARK, 0.4))
         for k in range(4):                         # dactyls: the digging teeth
             b = palm + Vector((s * (0.035 - 0.022 * k), 0.0, 0.0))

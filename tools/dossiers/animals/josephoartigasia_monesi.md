@@ -90,3 +90,14 @@ in Blanco et al. 2015).
 - The description says "Pliocene of Uruguay ... about 3 m long ... half a tonne to a tonne". That is acceptable
   (Late Pliocene to Early Pleistocene; 2.6 m head-body plus tail). Not changed.
 - The old model had walrus-like tusks 17 cm long. Fixed in the model, not in the data.
+
+## Face
+- Face photos: pacarana front (iNaturalist research photos, head-on and front-quarter), pacarana side head
+  (iNaturalist), Lecuona's side head restoration of *Josephoartigasia* (Commons, Blanco et al. 2015).
+- Face rework (2026-12-14): the builder's ellipsoid head gave a hippo-like hanging bulb muzzle with long orange pegs
+  below the chin. The head is now one lofted shell of rounded (superellipse 2.3) rings, drawn from Lecuona's profile:
+  a nearly straight, gently falling dorsal line; deepest at the jaw angle (t ~0.3, a rounded jowl over the throat);
+  the lower jaw line rising to a short chin set back under a blunt, overhanging nose; widest at the cheeks, the muzzle
+  about 0.43 of the cheek width. Small eyes high on the side at mid-head (t 0.50) under a low brow ridge; small cupped
+  round ears high at the back, opening forward and out; comma-shaped nostrils high on the front with a small dark nose
+  pad and a cleft to the mouth; only short orange incisor tips (about 2 cm) show under the upper lip.

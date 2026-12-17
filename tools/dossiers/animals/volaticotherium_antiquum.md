@@ -22,3 +22,4 @@
 - **Face landmarks (2026-12-14):** Face (restorations; flying squirrel as look-alike): squirrel-like eutriconodont head; big dark eyes mid-side, ~0.11 of head length, under a soft brow; small rounded ears just behind the eye; short pointed muzzle with a small pinkish nose pad and side nostrils; lip line; pale chin; whiskers.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes with lids/brow, cupped round ears (fused blobs removed), nose pad + nostrils, lip line, pale chin, whiskers (walk model; nh_face_post).
+- 2026-12-14 gliding model (Volaticotherium.fbx): the same face as the walking model (FACE_WALK mapped into the glide's frame by to_glide(); bead eyes dropped, fused ear blobs removed, cupped ears seated on the skull). Tris ~8.2k -> 10.6k.

@@ -49,3 +49,8 @@
 
 ## 11. Data problems
 - None: sizeCm 400, ages, group, habitats, description consistent with sources.
+
+## Face
+- References: Heureka life model (front close-up and three-quarter profile, CC0), M. americanum skulls (MNHN side view CC BY-SA 4.0; Commons "Megatherium skull", "Megatherium cuvieri - skull", Em - Megatherium americanum - 8), sphenaphinae restoration (side). No tarijense-specific face; congeneric face with the tarijense diagnosis (shorter premaxillae, shallower mandible).
+- Face reworked 2026-12-14 (old: blob head, bead eyes on the skull top, pin-head nostrils, no mouth line, no cheek): long low skull with rounded forehead; small eyes mid-way along the head at upper third, with iris/pupil/catchlight; one deep zygomatic cheek per side under the eye (arch + descending process); tapering muzzle to a broad rounded grey nose pad with comma nostrils on its upper front; prehensile upper lip overhanging the lower, flews, painted gape line; lower jaw with a modest ventral bulge; small rounded ears low behind the eyes, mostly in the fur.
+- Built in the species script: fused at a finer voxel (0.0065) and decimated with the face protected (head_decimate) so the head gets ~1/3 of the triangles; LOD0 19,920 tris.

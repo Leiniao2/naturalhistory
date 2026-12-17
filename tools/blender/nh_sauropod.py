@@ -12,6 +12,13 @@ run(spec). Rows:
   spine: (y, z, half width, half height above, half height below), tail tip -> back of skull
   head:  same, relative to the back of the skull, y < 0 forward, before head_pitch is applied
   legs:  Leg(x, y, joints=[(dy, z, r) ...] from the hip/shoulder down to the sole)
+
+Opt-in extras (defaults keep every species unchanged):
+  Leg.splay   sideways offset of the joints, outward on each side: a float (the sole's offset,
+              growing linearly with the drop from the top joint) or a per-joint list of dx;
+              0 = vertical columns. For wide-gauge titanosaurs.
+  Spec.crisp  crisp(mb, spec, ctx, tree): species-specific crisp details added after details()
+              (club spikes, tooth rows, bony plates) without copying build().
 """
 
 import math
@@ -36,6 +43,7 @@ class Leg:
     joints: list                 # (dy, z, r) from the top of the limb to the sole, right side
     front: bool = False
     muscle: Optional[tuple] = None   # (dx, dy, z, rx, ry, rz) mass over the top of the limb
+    splay: object = 0.0              # outward x offset: float at the sole (linear in drop) or per-joint list
 
 
 @dataclass
@@ -66,6 +74,7 @@ class Spec:
     mottle: float = 0.3
     throat: bool = True               # pale underside of the neck
     paint: Optional[Callable] = None  # paint(co, n, c) -> c, applied last
+    crisp: Optional[Callable] = None  # crisp(mb, spec, ctx, tree): extra crisp details after details()
     pebble: float = 0.0014
     tubercle: float = 0.003
     neck_folds: float = 0.0025
@@ -190,12 +199,23 @@ class Ctx:
         return (y,) + tuple(rows[-1][1:])
 
 
+def leg_splay(leg: Leg, i):
+    """Outward x offset of joint i (0 unless the species sets Leg.splay)."""
+    s = leg.splay
+    if not s:
+        return 0.0
+    if isinstance(s, (list, tuple)):
+        return s[i]
+    z0, z1 = leg.joints[0][1], leg.joints[-1][1]
+    return s * (z0 - leg.joints[i][1]) / max(1e-6, z0 - z1)
+
+
 def leg_points(leg: Leg, sx, phase):
     pts, radii = [], []
     n = len(leg.joints)
     for i, (dy, z, r) in enumerate(leg.joints):
         w = (i / (n - 1)) ** 1.2      # the hip stays put, the foot moves the most
-        pts.append((sx * leg.x, leg.y + dy + phase * w, z))
+        pts.append((sx * (leg.x + leg_splay(leg, i)), leg.y + dy + phase * w, z))
         radii.append(r)
     return pts, radii
 
@@ -235,8 +255,9 @@ def sculpt(bm, spec: Spec, ctx: Ctx):
     joints = []
     for leg in (spec.hind, spec.fore):
         for sx in (1, -1):
-            dy, z, r = leg.joints[len(leg.joints) // 2]
-            joints.append((Vector((sx * leg.x, leg.y + dy, z)), r * 1.6))
+            m = len(leg.joints) // 2
+            dy, z, r = leg.joints[m]
+            joints.append((Vector((sx * (leg.x + leg_splay(leg, m)), leg.y + dy, z)), r * 1.6))
     chest_y = spec.neck_base_y if spec.neck_base_y is not None else spec.fore.y - 0.2
     L = -spec.head[-1][0]
     inv = ctx.head_m.inverted()
@@ -386,6 +407,8 @@ def build(spec: Spec):
     mb = nh.MeshBuilder()
     mb.add(fused.copy(), skin)
     details(mb, spec, ctx, skin, tree)
+    if spec.crisp is not None:
+        spec.crisp(mb, spec, ctx, tree)
     fused.free()
     obj = mb.to_object(spec.name, roughness=0.75)
     nh.ground_to_zero(obj)

@@ -21,6 +21,7 @@
 - Neck carried at ~30-40 deg (mount, Knight), not upright like a modern horse; head long (~1/3 of
   body), straight dorsal profile, eye about halfway, deep cheek; short mane (Knight).
 - Tail: thin bony tail, short haired switch (inferred, Knight).
+- **Face landmarks:** Harvard mount, Knight restoration, domestic horse as face analogue: long straight face, eyes high and far back; deep rounded jowls; muzzle narrower than the jowls with large comma nostrils at the tip, mobile upper lip, small chin; tall pointed ears (~0.38 head units). Photos: lf3/horsehead/03 front, 01 side.
 
 ## 6. Surface
 - Short coat. Normal map only.
@@ -48,3 +49,6 @@
   upright neck.
 - r6: trunk 0.23, thicker upper limbs, straight-profile wedge head (muzzle="carnivore" option),
   bushy horse tail, neck lowered to 36 deg, loin arch.
+
+## Model log
+- 2026-12-14 face rework: horse face: jowls, flat face sides (sculpt), muzzle + blunt upper lip + chin, large slit nostrils, set eyes 0.085 with brow, short mouth line (corner 0.55), cupped pointed ears 0.38, no dog nose blob; score 1 -> 2

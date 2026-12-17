@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_pal_quad as q  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
@@ -28,11 +29,29 @@ SPEC = q.Spec(
     fore_r=0.02, hind_r=0.046, shin=0.5, foot="paw", foot_r=0.022, toes=4, hock=0.9, stride=0.03,
     neck_len=0.035, neck_angle=35, neck_r=0.065,
     head_len=0.15, head_w=0.4, head_h=0.42, snout=0.36, snout_r=(0.34, 0.26), snout_tilt=30, jaw=0.6, jaw_r=0.2,
-    ear=0.72, ear_angle=14, eye=0.13, eye_pos=(0.34, -0.12, 0.16), nose_col=(0.30, 0.22, 0.20),
+    ear=0.72, ear_angle=14, eye=0.14, eye_pos=(0.34, -0.12, 0.16), nose_col=(0.42, 0.28, 0.26),
     tail_len=0.04, tail_r=0.035, tail_angle=35, tail_tuft=0.04,
     coat=(0.50, 0.42, 0.32), back=(0.38, 0.32, 0.25), pale=(0.88, 0.84, 0.76), pale_amt=0.85,
     voxel=0.004, max_tris=9000, ground=(0.45, 0.45, 0.32),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face params): rabbit face (cottontail / European rabbit
+    # as the living look-alike): big dark eyes set high on the side of the head, a small pinkish nose
+    # with forward slit nostrils over a split upper lip, puffy whisker pads, tall cupped ears
+    eye_style="set", eye_fwd=0.05, eye_sink=0.4, lid=0.15, iris=(0.1, 0.06, 0.04), brow=0.3,
+    nose_pad=0.45, nostrils=0.18, nostril_style="front", nostril_z=0.3, nostril_spread=0.7,
+    lip=0.006, lip_corner=0.1, face_res=1,
+    ear_cup=0.5, ear_w=0.26, ear_turn=20,
 )
+
+L = q.Layout(SPEC)
+k = SPEC.head_len
+# whiskers from the whisker pads and a pale chin (nh_face_post)
+FACE = dict(
+    whiskers=[dict(at=L.h(0.12, -0.56, -0.3), n=5, length=0.55 * k, r=0.0006, col=(0.85, 0.82, 0.76), fan=0.8,
+                   droop=0.15)],
+    paint=[(L.h(0.0, -0.5, -0.42), (0.14 * k, 0.14 * k, 0.08 * k), (0.88, 0.84, 0.76), 0.9),
+           (L.h(0.31, -0.12, 0.16), (0.08 * k, 0.14 * k, 0.12 * k), (0.78, 0.70, 0.58), 0.5)],    # pale eye ring
+)
+fp.hook(FACE)
 
 
 def extra(b, L):
@@ -44,7 +63,15 @@ def extra(b, L):
     for x in (-1, 1):
         px = x * s.width * 1.05
         b.add(nh.ellipsoid((px, L.hp.y - 0.02, 0.018), (0.024, 0.075, 0.018)), s.coat)
+    h, k = L.h, s.head_len
+    for sx in (-1, 1):   # puffy whisker pads either side of the split upper lip
+        b.add(nh.ellipsoid(h(sx * 0.1, -0.5, -0.3), (0.12 * k, 0.12 * k, 0.11 * k)), s.coat)
+
+
+def surface(bm, L):
+    """The split upper lip: a narrow vertical cleft from under the nose down to the mouth."""
+    q.sculpt(bm, L, (0, -0.6, -0.34), (0.03, 0.1, 0.09), -0.025, axis=(0, -1, 0), res=1)
 
 
 if __name__ == "__main__":
-    q.main(SPEC, extra=extra)
+    q.main(SPEC, extra=extra, surface=surface)

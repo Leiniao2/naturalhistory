@@ -51,3 +51,8 @@
 - None clear-cut. Description says it browsed leaves; later isotope work suggests fruit too - disputed, left as is.
 
 - User decision (2026-12-13): diet wording (leaf browser vs isotope evidence for fruit) is disputed; text kept as is.
+
+## Face (mammal face rework, 2026-12-14)
+- Refs: front = common wombat, Maria Island (Wikimedia, CC BY-SA 3.0) and "A beautiful Face, Australia Zoo" (CC BY-SA 2.0); side = Schouten's restoration (Black et al. 2012 Fig. 2) and a juvenile common wombat, Maria Island (CC BY-SA 4.0); skulls as in section 10.
+- Landmarks: deep head with broad zygomatic cheeks (half-width ~0.47 head lengths), rostrum narrowing in front of the orbit and swelling into a bulbous snout; big bare black wombat-type nose pad with comma nostrils over a furred upper lip; small dark-amber eye at mid-side (t ~0.52), under a low brow; mouth line low on the muzzle; rounded, cupped ears with pale insides at the top back corners; blackish-brown face mask darkest over the muzzle (Schouten).
+- Model: head rebuilt as one lofted skull-and-muzzle shape (the diprotodon_optatum.py approach), head_len 0.25 -> 0.27, face sculpted after fusing (pad, nostrils, philtrum, lips, sockets, brow, cheek arch, jaw edge), head faces split once for detail and decimated on their own budget (body 7.8k, head 4.6k). LOD0 10.7k -> 15.4k tris. Face scores 2 front and side.

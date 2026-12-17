@@ -54,3 +54,14 @@
 
 ## 11. Data problems
 - None found (sizeCm 220, ages, description consistent).
+
+## Face (face rework 2026-12-14)
+- Photos: front = Hylochoerus meinertzhageni head-on (closest living-relative face; Commons), side = Kubanochoerus
+  A6 life restoration, three-quarter = Kubanochoerus 3D restoration (Commons), plus the NMNS K. gigas skull (lateral).
+- Old head: tapering cone snout ending in a pink bulb (no rhinarium), pointed cone ears that read as extra horns,
+  bead eyes with no brow, long straight tusks jutting sideways, no mouth line.
+- New head (custom lofted suid head in the species script, builder untouched): deep skull with broad cheek pads,
+  near-straight dorsal line, snout of almost even depth (~0.27 HL) ending in a flat, bevelled, forward-facing nose disc
+  with two nostrils; bony brow over each small high eye (eye_r 0.021 -> 0.022) under the supraorbital horn; frontal
+  boss under the male horn; long dark gape back to t~0.53 HL; lip flanges round short, upturned upper canines
+  (0.12 -> 0.10, curling up); upright leaf-shaped ears ~0.32 HL. Face scored 2 front and side. LOD0 19.6k -> 20.1k tris.

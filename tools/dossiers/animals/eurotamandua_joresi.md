@@ -21,6 +21,7 @@
 - Trunk stout, rounded, back gently arched; legs moderately short, stout; big curved claws
   on the forefeet (third digit largest); plantigrade hind feet.
 - Small round ears; small eyes.
+- Face landmarks (tamandua as the living face analogue; Messel skeleton): long slightly down-curved tube snout, tiny mouth at the tip, small dark eyes set in, small nose pad with forward nostrils, upright rounded oval ears clearly visible.
 
 ## 6. Surface
 - No scales preserved (scaleless). Short fur (inferred, normal map). quality.json detail
@@ -48,3 +49,6 @@
 
 ## Classification note (2026-12-13)
 - Kept in "Pangolin": first described as an anteater, later allied with pangolins (Pholidota) or palaeanodonts; disputed.
+
+## Model log
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes with lids, nose pad + nostrils, tiny mouth at the tip, snout tilt 8 -> 12 deg, cupped rounded ears 0.14 -> 0.24. Face 1 -> 2. Tris 11.4k -> 13.3k.

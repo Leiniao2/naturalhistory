@@ -51,3 +51,8 @@
 ## Model log
 - 2026-12-12: shrink_head() warp (skull 0.21 -> 0.14 of length), trunk slimmer, legs shorter
   (hips 0.35 -> ~0.30). Verdict improved; thighs still make the hips wide from above.
+- 2026-12-14 (r4): width across the thighs 0.28 -> 0.21 of length (Hutchinson et al. 2011
+  volumetric Sue ~0.17-0.19; "T. rex from above" mount): legs set in under the hips (hip x
+  0.19 -> 0.135, knee/ankle/foot moved in with them) and thigh sections 25% narrower sideways
+  (fore-aft depth unchanged, so the side profile and the measured proportions stay as the user
+  decided). Top view now a spindle instead of a disc at the hips. 28.3k tris. good.

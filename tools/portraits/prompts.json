@@ -2369,7 +2369,7 @@
   {
    "id": "melittosphex_burmensis",
    "name": "Melittosphex",
-   "prompt": "Melittosphex (Melittosphex burmensis), an early bee, in flight, about 3 mm long, in a lush emerald-green forest, Cretaceous. Appearance: A tiny insect about 3 mm long, preserved in Burmese amber about 99 million years old and described in 2006 as the oldest known bee-like fossil."
+   "prompt": "Melittosphex (Melittosphex burmensis), an early bee, in flight, about 3 mm long, in a lush emerald-green forest, Cretaceous. Appearance: A tiny insect about 3 mm long, preserved in Burmese amber about 99 million years old and described in 2006 as the oldest known bee-like fossil; it is now thought to be a stinging wasp of uncertain family rather than a true bee."
   },
   {
    "id": "eohippus_angustidens",
@@ -4034,7 +4034,7 @@
   {
    "id": "haidomyrmex_cerberus",
    "name": "Hell Ant",
-   "prompt": "Hell Ant (Haidomyrmex cerberus), an ant, about 5 mm long, in a lush emerald-green forest, Cretaceous. Appearance: One of the hell ants, an early branch of ants preserved in 99-million-year-old Burmese amber. Its scythe-shaped jaws swung upwards instead of sideways, snapping shut against a paddle-like horn on its forehead to pin its prey."
+   "prompt": "Hell Ant (Haidomyrmex cerberus), an ant, about 5 mm long, in a lush emerald-green forest, Cretaceous. Appearance: One of the hell ants, an early branch of ants preserved in 99-million-year-old Burmese amber. Its scythe-shaped jaws swung upwards instead of sideways, snapping shut against a bristly pad on the front of its face to pin its prey."
   },
   {
    "id": "enchodus_petrosus",
@@ -5829,12 +5829,12 @@
   {
    "id": "jurarchaea_zherikhini",
    "name": "Jurarchaea",
-   "prompt": "Jurarchaea (Jurarchaea zherikhini), a pelican spider, about 3 mm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: A tiny spider only a few millimetres long from the Late Jurassic lake beds of Karatau in Kazakhstan, about 155 million years ago, usually counted among the early relatives of the living pelican spiders."
+   "prompt": "Jurarchaea (Jurarchaea zherikhini), a pelican spider, about 3 mm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: A tiny spider only a few millimetres long from the Late Jurassic lake beds of Karatau in Kazakhstan, about 155 million years ago, usually counted among the early relatives of the living pelican spiders, though some studies place it with related families instead."
   },
   {
    "id": "chimerarachne_yingi",
    "name": "Chimerarachne",
-   "prompt": "Chimerarachne (Chimerarachne yingi), an uraraneid, about 2 mm long, in a lush emerald-green forest, Cretaceous. Appearance: A 'spider with a tail' preserved in amber from the rainforests of Myanmar, about 100 million years ago. Its body was only about 2.5 mm long, but behind it trailed a whip-like tail of about 3 mm."
+   "prompt": "Chimerarachne (Chimerarachne yingi), an uraraneid, about 5.5 mm long including its tail, in a lush emerald-green forest, Cretaceous. Appearance: A 'spider with a tail' preserved in amber from the rainforests of Myanmar, about 100 million years ago. Its body was only about 2.5 mm long, but behind it trailed a whip-like tail of about 3 mm."
   },
   {
    "id": "theraphosa_blondi",
@@ -6054,7 +6054,7 @@
   {
    "id": "yijenplatycnemis_huangi",
    "name": "Yijenplatycnemis",
-   "prompt": "Yijenplatycnemis (Yijenplatycnemis huangi), a damselfly, in flight, about 4 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs."
+   "prompt": "Yijenplatycnemis (Yijenplatycnemis huangi), a damselfly, in flight, about 3 cm across the wings, in a lush emerald-green forest, Cretaceous. Appearance: A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs."
   },
   {
    "id": "gryllotalpa_gryllotalpa",

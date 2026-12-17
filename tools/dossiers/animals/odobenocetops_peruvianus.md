@@ -79,3 +79,18 @@ skulls: holotype and O. leptodon MNHN SAO 202 photos)
   the right tusk was much longer, over a metre" -> about half a metre (the >1 m tusk is
   O. leptodon). Fixed in species.json and the 9 translations.
 - Old model had the long tusk on the animal's left and ~0.5 L long (leptodon-like): fixed.
+
+## Face (mammal-face rework, 2026-12-14)
+- Refs: Mary Parrish head sculpture (MNHN; side-rear three-quarter), Parrish life drawing
+  (front-quarter, several animals), MNHN skulls (front-quarter and side). No straight head-on
+  life view exists; front judged on the drawing and skull.
+- Landmarks: big dark eyes in raised fleshy rims at the upper front-side of the head, just
+  above the muzzle, looking forward-out (binocular orbits); domed cranium; deep blunt
+  walrus-like muzzle block as wide as the head, hanging below eye level, flat-fronted, with
+  horizontal skin folds on the sides; two moustache lobes at its lower front over a ventral
+  mouth; the tusk sheaths are part of heavy jowls at the lower rear of the muzzle and the tusks
+  leave them back and down. No external ears.
+- Model: muzzle rebuilt as a wide squarish block (superellipse) + jowls carrying the sheaths
+  (one mass instead of a separate stub), geometric fold displacement on the jowls, paler whisker
+  pad with vibrissa pits and a mouth crease, rimmed eyes (r 0.012 L) moved down to the
+  cranium/muzzle junction, face mottling reduced. Face scores 2 front and side.

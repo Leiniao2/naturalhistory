@@ -52,3 +52,16 @@ Herbivore of open woodland/grassland, Nebraska, Texas, Florida (Love Bone Bed). 
 ## 11. Data problems
 - mapHip 0.53 -> 0.38 (rebuilt model: belly 0.49 / height 1.36 incl. horns; hip socket ~0.44). Fixed.
 - sizeCm 200, ages, description OK. Female (hornless snout) not modelled.
+
+## Face
+Face rework (2026-12-14), against Bogdanov's front three-quarter restoration (Commons "Synthetoceras BW"), the
+paleoalberca head restoration (side), Anton's colour restoration, the lateral AMNH skull, and pronghorn face photos
+(Commons "Pronghorn at Seedskadee NWR 48138928153" head-on; NIE 1905 pronghorn head, side) for the soft parts. The old
+head was the builder's tube snout with a bead eye under a flat lid bar, no brow, cheeks, lips or nose, and small spike
+ears (face score 0-1). Now a custom lofted head (head length 0.50 m, 28-sided rings): long, low, nearly straight dorsal
+profile; depth 0.49 HL at the jaw angle tapering to 0.26 HL at the nostrils; widest (0.33 HL) across bulging orbits at
+0.30 HL under a bony supraorbital rim; masseter cheeks; narrow muzzle (0.16 HL) with a nasal swelling at the rostral-horn
+root, nostril wings, lip lobes, chin, gape line and lip cleft; long pointed ears (0.17 m) set behind the postorbital
+horns; eyes r 1.7 cm. Colour (inferred, Anton/paleoalberca/pronghorn): dark brown band from forehead down the nose to a
+black nose pad, pale masseter patch, cheeks and throat, white lips and chin, pale eye ring. Body, horns and proportions
+unchanged. Tris 14.06k -> 14.26k.

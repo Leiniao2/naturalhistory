@@ -67,3 +67,16 @@ None. sizeCm 400, ages Neogene, mapHip 0.17, description (small nasal horn, Ashf
 ## Model status (2026-12-13)
 Round 4 passes: L/H 2.37/1.03 = 2.31 (refs 2.16-2.35; was 2.58), egg-shaped top view, rounded rump,
 folds on flanks only, rounder ears, LOD0 19.4k tris (was 30.4k).
+
+## Face (2026-12-14)
+Refs: front face = white rhino head-on (Commons "White Rhino (Ceratotherium simum) making a face 46443114005");
+side = "Teleoceras proterum alive" restoration (CC0), white rhino head (Commons "Head Ceratotherium simum mexico"),
+T. major skull photos (orbit high over the molars, deep mandible with a rounded angle). Old head scored 0-1: a smooth
+tube, bead eye with a floating lid, bead nostrils, a dashed tube for the mouth, small horn-like cone ears.
+Rework (species script only, the shared nh_rhino builder untouched): own head loft with separate upper/lower widths
+(narrow forehead, cheeks/jowls 0.24 wide = trapezoid face from the front), jowl depth 0.235 -> 0.285, raised occiput,
+square lip; throat raised (neck belly z 0.35 -> 0.42) so the jaw line shows; the skin is fused at full resolution
+(voxel 0.011 -> 0.008), the face sculpted into it (eye socket under a brow ridge, lower-lid bag and two wrinkles,
+comma nostril slits with a rim, the lip line with overhanging upper lip, jaw crease, nose wrinkles), then decimated
+in two parts (body 9.6k, head 4.7k tris). Almond eye with lids (r 0.019, t 0.53, a little above the axis), cupped
+funnel ears 0.15 long, horn moved to the nose tip (t 0.92). Face now 2 front and side. LOD0 19.4k -> 20.0k tris.

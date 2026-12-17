@@ -33,8 +33,8 @@ FLANK = (0.42, 0.28, 0.13)      # golden-brown flanks
 BELLY = (0.80, 0.70, 0.50)      # cream-tan underside
 THROAT = (0.90, 0.84, 0.68)     # pale cream throat and chest
 TAIL = (0.22, 0.14, 0.07)
-BILL = (0.14, 0.14, 0.15)       # grey-black, leathery
-BILL_UNDER = (0.36, 0.31, 0.30)
+BILL = (0.21, 0.20, 0.20)       # grey-black, leathery
+BILL_UNDER = (0.40, 0.35, 0.33)
 FOOT = (0.18, 0.15, 0.14)
 CLAW = (0.30, 0.26, 0.20)
 DARK = (0.03, 0.03, 0.03)
@@ -68,8 +68,8 @@ def paint(co, n):
     if co.y > 0.20:  # tail: darker, coarser fur
         c = nh.lerp(c, TAIL, nh.smoothstep(0.20, 0.30, co.y) * nh.smoothstep(-0.4, 0.3, n.z))
     # the groove that holds the eye and ear: a dark streak on the side of the head
-    if -0.35 < co.y < -0.26 and abs(co.x) > 0.035 and 0.090 < co.z < 0.130:
-        g = 1.0 - abs(co.z - (0.111 - 0.08 * (co.y + 0.326))) / 0.011
+    if -0.35 < co.y < -0.26 and abs(co.x) > 0.035 and 0.085 < co.z < 0.125:
+        g = 1.0 - abs(co.z - (EYE[1] + 0.06 * (co.y - EYE[0]))) / 0.010
         c = nh.lerp(c, DARK, 0.7 * max(0.0, g))
     # pale cream throat and chest under the head
     if n.z < 0.2 and co.y < -0.15:
@@ -86,25 +86,73 @@ def body_parts():
 
 
 def bill():
-    """Broad flat spoon bill flaring toward the tip, with the fleshy shield collar at its base."""
+    """Broad flat spoon bill flaring toward the tip. Face rework (photos: iNat head close-ups,
+    AM restoration): the bill shield is a thin soft flange that stands up and out round the bill
+    base (eye right behind it), not a fat knob; the upper bill is a flat plate, level with the
+    forehead line and turned down a little at the tip; a narrower lower bill sits under it so
+    the overhanging upper margin gives the mouth line from the side."""
     secs = [
-        ((0, -0.345, 0.090), 0.060, 0.036),  # shield: the bill skin folds back over the face
-        ((0, -0.360, 0.088), 0.060, 0.030),
-        ((0, -0.376, 0.085), 0.050, 0.022),
-        ((0, -0.400, 0.083), 0.047, 0.018),
-        ((0, -0.430, 0.080), 0.058, 0.015),
-        ((0, -0.460, 0.077), 0.072, 0.013),
-        ((0, -0.486, 0.074), 0.078, 0.011),
-        ((0, -0.503, 0.072), 0.069, 0.0095),
-        ((0, -0.513, 0.071), 0.044, 0.008),
-        ((0, -0.518, 0.070), 0.0, 0.0),
+        ((0, -0.336, 0.089), 0.048, 0.020),   # inside the face
+        ((0, -0.346, 0.089), 0.066, 0.027),   # shield roll: a little wider than the face, below its top
+        ((0, -0.354, 0.088), 0.064, 0.023),
+        ((0, -0.362, 0.086), 0.054, 0.0155),  # fold back down onto the bill
+        ((0, -0.372, 0.085), 0.051, 0.0135),
+        ((0, -0.398, 0.083), 0.050, 0.0125),  # narrowest (Obdurodon rostrum waist)
+        ((0, -0.430, 0.081), 0.059, 0.0115),
+        ((0, -0.462, 0.078), 0.070, 0.0105),
+        ((0, -0.488, 0.075), 0.073, 0.0095),
+        ((0, -0.504, 0.072), 0.064, 0.0085),
+        ((0, -0.514, 0.0705), 0.040, 0.0070),
+        ((0, -0.5185, 0.070), 0.0, 0.0),
     ]
-    bm = cc.loft(cc.densify(secs, 3), sides=28, power=2.0)
+    up = cc.loft(cc.densify(secs, 3), sides=32, power=2.3)
+    lower = [
+        ((0, -0.356, 0.0745), 0.046, 0.0080),
+        ((0, -0.390, 0.0725), 0.043, 0.0062),
+        ((0, -0.430, 0.0700), 0.050, 0.0058),
+        ((0, -0.468, 0.0670), 0.058, 0.0054),
+        ((0, -0.492, 0.0650), 0.050, 0.0050),
+        ((0, -0.504, 0.0645), 0.0, 0.0),
+    ]
+    lo = cc.loft(cc.densify(lower, 3), sides=24, power=2.2)
 
     def color(co, n):
         c = nh.lerp(BILL_UNDER, BILL, nh.smoothstep(-0.5, 0.3, n.z))
         return cc.mottle(c, co, 0.12, 30.0)
-    return bm, color
+
+    def color_lo(co, n):
+        return cc.mottle(nh.lerp(BILL_UNDER, BILL, 0.35), co, 0.10, 30.0)
+    return (up, color), (lo, color_lo)
+
+
+EYE = (-0.333, 0.096)  # (y, z) of the eye: just behind the shield, level with its upper half
+
+
+def head_disp(base):
+    """Fur fuzz plus the eye-and-ear groove: a shallow furrow along the side of the head from
+    the shield past the eye toward the ear opening."""
+    ey, ez = EYE
+
+    def fn(co, n):
+        d = base(co, n)
+        if -0.352 < co.y < -0.27 and abs(co.x) > 0.03 and abs(n.x) > 0.4:
+            zg = ez + 0.06 * (co.y - ey)
+            w = max(0.0, 1.0 - ((co.z - zg) / 0.0065) ** 2)
+            along = nh.smoothstep(-0.352, -0.342, co.y) * nh.smoothstep(-0.27, -0.30, co.y)
+            d -= 0.0032 * w * along
+        return d
+    return fn
+
+
+def eyes(mb):
+    """Small sunk almond eyes in the groove: a dark rim round a dark-brown globe (r ~0.6% L)."""
+    ey, ez = EYE
+    r = 0.0058
+    for sx in (1, -1):
+        c = Vector((sx * 0.0585, ey, ez))
+        mb.add(nh.ellipsoid(c + Vector((-sx * 0.001, 0, 0)), (r * 0.85, r * 1.35, r * 0.95), subdivisions=2), DARK)
+        mb.add(nh.ellipsoid(c + Vector((sx * 0.0012, 0, 0)), (r * 0.7, r * 1.0, r * 0.7), subdivisions=2), (0.22, 0.13, 0.06))
+        mb.add(nh.ellipsoid(c + Vector((sx * 0.0040, -0.0008, 0)), (r * 0.22, r * 0.4, r * 0.45), subdivisions=1), (0.01, 0.01, 0.01))
 
 
 def web_foot(at, heading, reach, spread, back=0.02, thick=0.005, scallop=0.10):
@@ -138,12 +186,13 @@ def digits(mb, at, heading, length, spread, claw, n=5):
 
 
 def build():
-    body = cc.fuse(body_parts(), voxel=0.006, smooth=6, max_tris=5600, disp=cc.fuzz_disp(0.0012, 70.0))
+    body = cc.fuse(body_parts(), voxel=0.005, smooth=6, max_tris=8000, disp=head_disp(cc.fuzz_disp(0.0012, 70.0)))
     mb = nh.MeshBuilder()
     mb.add(body, paint)
-    mb.add(*bill())
+    for part in bill():
+        mb.add(*part)
     for sx in (1, -1):
-        mb.add(nh.ellipsoid((sx * 0.013, -0.478, 0.084), (0.004, 0.007, 0.0025), subdivisions=1), DARK)  # nostril
+        mb.add(nh.ellipsoid((sx * 0.0075, -0.487, 0.0845), (0.0032, 0.0045, 0.0018), subdivisions=1), DARK)  # nostril
         # front foot: broad fan, web reaching past the claws, turned a little outward
         fa = FRONT_LIMB[-1]
         fh = -sx * 0.35
@@ -156,7 +205,7 @@ def build():
         hpos = (sx * ha[0], ha[1], 0.006)
         mb.add(web_foot(hpos, hh, 0.050, 0.85, back=0.018, scallop=0.14), FOOT)
         digits(mb, hpos, hh, 0.046, 0.6, 0.016)
-    cc.eye(mb, (0.056, -0.326, 0.112), 0.0085, iris=(0.20, 0.12, 0.06), ring=(0.10, 0.07, 0.05))
+    eyes(mb)
     obj = mb.to_object("ObdurodonDicksoni", roughness=0.6)
     nh.ground_to_zero(obj)
     return obj

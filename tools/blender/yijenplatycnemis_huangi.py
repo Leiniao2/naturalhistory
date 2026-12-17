@@ -50,6 +50,19 @@ def wing_col(u, v):
     return nh.lerp(WING, (0.70, 0.72, 0.70), u * 0.3)
 
 
+def petiolate_chord(width, offset=0.3, petiole=0.14, root=0.10, tip_round=0.25):
+    """A zygopteran wing: a thin stalk (petiole) for the first `petiole` of the span, then a
+    quick widening to a narrow, parallel-sided blade with a rounded tip."""
+    def chord(u):
+        w = width * (root + (1 - root) * nh.smoothstep(petiole, petiole + 0.16, u))
+        if u > 1 - tip_round:
+            t = (u - (1 - tip_round)) / tip_round
+            w *= math.sqrt(max(0.0, 1 - t * t))
+        w = max(w, width * 0.02)
+        return (-w * offset, w * (1 - offset))
+    return chord
+
+
 def pod(mb, top, bottom, width, col_fn):
     """A flat, leaf-like swollen shin hanging from `top` to `bottom`, broad side facing sideways."""
     a, b = Vector(top), Vector(bottom)
@@ -104,9 +117,9 @@ def build():
                     return POD
             pod(mb, knee, foot, 0.05 if k == 2 else 0.035, fn)
     stalk = dict(offset=0.3, tip_round=0.25, root=0.12)
-    ik.place_wing(mb, lambda: ik.wing(0.50, ik.ellipse_chord(0.09, **stalk), wing_col, nu=32, nv=8, clear=True, solid=stigma,
+    ik.place_wing(mb, lambda: ik.wing(0.50, petiolate_chord(0.085), wing_col, nu=32, nv=8, clear=True, solid=stigma,
                                       venation=VENATION, seed=111, vein_col=VEIN, vein_w=0.0015), hinge=(0.03, -0.10, 0.04), sweep=-4, lift=6)
-    ik.place_wing(mb, lambda: ik.wing(0.48, ik.ellipse_chord(0.09, **stalk), wing_col, nu=32, nv=8, clear=True, solid=stigma,
+    ik.place_wing(mb, lambda: ik.wing(0.48, petiolate_chord(0.085), wing_col, nu=32, nv=8, clear=True, solid=stigma,
                                       venation=VENATION, seed=112, vein_col=VEIN, vein_w=0.0015), hinge=(0.03, -0.05, 0.04), sweep=10, lift=4)
     return ik.flier_finish(mb, "Yijenplatycnemis", roughness=0.4)
 

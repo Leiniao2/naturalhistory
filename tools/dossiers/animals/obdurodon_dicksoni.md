@@ -44,3 +44,9 @@
 
 ## 11. Data problems
 - None. sizeCm 60, ages Neogene, description (broad flared bill, adult teeth, crayfish/frogs, electroreception) all consistent.
+
+## Face (face rework, 2026-12-14)
+- Face photos: front = iNaturalist platypus head-on on a bank (inat/p20); side = iNat close side-quarter head in water (inat/p6) and p29; Obdurodon-specific: Australian Museum restoration (three-quarter) and AM skull dorsal drawing. Skull of the body unknown; face soft parts from the living platypus.
+- Landmarks (photos): eye small (~0.12 of bill length incl. groove, globe ~1.2% L), sunk in a furred groove right behind the bill shield, at mid head height; the shield is a soft roll standing a little proud of the face round the bill base, below the forehead line, with lateral flaps; bill a flat plate continuing the head line, tip slightly turned down; narrower lower bill under the overhanging upper margin gives the mouth line; nostrils paired, close together, dorsal ~1/5 of bill length from the tip. No external ear (opening in the same groove).
+- Old model: eyes glossy beads r 0.0085 L standing out high on the head (score 0), shield a fat knob, no lower bill / mouth line, nostrils too far apart. Face 1 -> rework.
+- New: eye globe r 0.0058 L, sunk ~1 mm proud of a 3 mm-deep groove carved into the head (y -0.35..-0.27 L) with a dark rim; shield rebuilt as a thin roll (half-width 0.066 vs face 0.062, top 0.115 vs head top 0.130); upper bill flat plate (half-height 0.0135 -> 0.007, slight down-turn), waist half-width 0.050 -> tip 0.073 (flare 1.46, matches the AM skull); new lower bill plate; nostrils 0.015 apart at y -0.487; bill a softer grey. Face now 2 from front and side. LOD0 10382 -> 14100 tris.

@@ -28,6 +28,7 @@
 - Neck medium, carried ~35-45 deg; head long, low, narrow snout; eye mid-side, behind the
   snout plates.
 - Short tail.
+- Face landmarks (Protoceras skull, Knight restoration; muntjac / roe deer as the living face analogue): large dark eyes high on a long narrow face, small dark rhinarium with side nostrils, short gape far forward, large pointed ears; bony knobs and snout flanges (kept as modelled).
 
 ## 6. Surface
 - Short hair (normal map); knobs skin-covered like giraffe ossicones (geometry).
@@ -53,3 +54,6 @@
 
 ## 11. Data problems
 - mapHip 0.43 -> 0.48 (measured). Description OK.
+
+## Model log
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes (0.085) with lids/brow, nose pad + side nostrils, short lip line with upper-lip roll, cupped pointed ears. Face 1 -> 2. Tris 12.5k -> 15.1k.

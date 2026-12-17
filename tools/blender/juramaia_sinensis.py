@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 import bpy  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
@@ -54,8 +55,8 @@ def fur(co, n):
     c = nh.lerp(c, FUR_DARK, 0.5 * nh.smoothstep(0.1, 0.5, noise.noise(co * 80.0)))     # guard hairs
     c = nh.lerp(c, FUR_DARK, 0.25 * nh.smoothstep(0.55, 1.0, n.z))                      # darker back line
     c = nh.lerp(c, BELLY, nh.smoothstep(-0.15, -0.55, n.z + 0.1 * noise.noise(co * 30.0)))
-    if co.y < HEAD.y - 0.075:                                # naked pink snout tip
-        c = nh.lerp(c, SKIN, nh.smoothstep(HEAD.y - 0.075, HEAD.y - 0.1, co.y))
+    if co.y < HEAD.y - 0.065:                                # naked pink snout tip
+        c = nh.lerp(c, SKIN, nh.smoothstep(HEAD.y - 0.065, HEAD.y - 0.088, co.y))
     if co.z < 0.014:                                         # pink feet
         c = nh.lerp(c, SKIN, nh.smoothstep(0.014, 0.006, co.z))
     return c
@@ -77,13 +78,13 @@ def body_parts():
         nh.uv_ellipsoid((0, 0.03, 0.09), (0.056, 0.10, 0.056), 24, 16),        # slender, arched body
         nh.uv_ellipsoid((0, 0.12, 0.08), (0.052, 0.06, 0.05), 20, 12),         # hips
         nh.tube([(0, -0.12, 0.085), (0, -0.17, 0.095), h + Vector((0, 0.03, 0))], [0.04, 0.035, 0.032], sides=16),
-        nh.uv_ellipsoid(h, (0.034, 0.045, 0.031), 20, 12),                     # small skull
-        # long, tapering, pointed snout dipping slightly at the tip
-        nh.tube([h + Vector((0, -0.025, -0.004)), h + Vector((0, -0.06, -0.012)), h + Vector((0, -0.09, -0.02)),
-                 h + Vector((0, -0.11, -0.026))], [0.024, 0.0175, 0.012, 0.008], sides=14, scale_xy=(1.0, 0.85)),
+        nh.uv_ellipsoid(h, (0.038, 0.046, 0.032), 20, 12),                     # small, broad-backed skull
+        # pointed snout tapering as a cone from the cheeks, dipping slightly at the tip
+        nh.tube([h + Vector((0, -0.022, -0.004)), h + Vector((0, -0.052, -0.012)), h + Vector((0, -0.078, -0.019)),
+                 h + Vector((0, -0.095, -0.024))], [0.027, 0.020, 0.0135, 0.0085], sides=16, scale_xy=(1.0, 0.85)),
     ]
     for sx in (1, -1):
-        parts.append(nh.uv_ellipsoid(h + Vector((sx * 0.02, -0.01, -0.01)), (0.02, 0.03, 0.02), 12, 8))  # cheeks
+        parts.append(nh.uv_ellipsoid(h + Vector((sx * 0.022, -0.02, -0.012)), (0.022, 0.034, 0.02), 12, 8))  # cheeks
         # front legs: slim, elbows a little out to the side
         parts.append(nh.tube([(sx * 0.03, -0.09, 0.07), (sx * 0.05, -0.095, 0.04), (sx * 0.055, -0.115, 0.014),
                               (sx * 0.056, -0.125, 0.008)], [0.021, 0.0135, 0.01, 0.009], sides=10))
@@ -153,26 +154,7 @@ def oriented(bm, normal, pos, spin=0.0):
 def details(surf):
     out = []
     h = HEAD
-    p, n = surf.snap(h + Vector((0, -0.12, -0.025)))
-    out.append((nh.uv_ellipsoid(p - n * 0.003, (0.005, 0.0035, 0.004), 10, 6), NOSE))
-    for sx in (1, -1):
-        # big dark eyes (a small nocturnal hunter)
-        p, n = surf.snap(h + Vector((sx * 0.026, -0.03, 0.012)))
-        out.append((nh.uv_ellipsoid(p - n * 0.002, (0.0085, 0.009, 0.008), 10, 8), EYE))
-        # small rounded ears, cupped forward and out
-        p, n = surf.snap(h + Vector((sx * 0.024, 0.012, 0.028)))
-        ear = nh.uv_ellipsoid((0, 0, 0), (0.014, 0.015, 0.0035), 12, 6)
-        for v in ear.verts:
-            v.co.z += 0.005 * (v.co.x / 0.014) ** 2
-        ear = oriented(ear, Vector((sx * 0.55, -0.75, 0.35)).normalized(), p + Vector((0, 0, 0.008)))
-        out.append((ear, lambda co, nn: EAR_INNER if nn.y < -0.3 else EAR))
-        # whiskers fanning from the sides of the snout
-        for k in range(5):
-            u = k / 4.0
-            p, n = surf.snap(h + Vector((sx * 0.012, -0.085 + 0.02 * u, -0.018 - 0.004 * u)))
-            d = (n * 0.4 + Vector((sx * 0.9, 0.3 + 0.2 * u, 0.1 - 0.25 * u))).normalized()
-            out.append((nh.tube([p - n * 0.001, p + d * 0.03, p + d * 0.055 + Vector((0, 0, -0.005))],
-                                [0.0007, 0.0005, 0.0], sides=3), WHISKER))
+    # eyes, nose, ears and whiskers: FACE (nh_face_post) below
     for base, d, L in TOES:
         tip = base + d * L
         out.append((nh.tube([base - d * 0.003, base + d * L * 0.5 + Vector((0, 0, 0.0012)), tip],
@@ -219,6 +201,28 @@ def closeup(path, target, dist, az, el, lens=60):
     scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
 
+
+# Face (nh_face_post), model units after the build (snout tip y -0.315, skull centre y -0.22).
+# Restorations (Klingler for Luo et al. 2011) and the closest living look-alikes (treeshrews,
+# shrews, small opossums) give a pointed, mobile snout with a small pink rhinarium and side
+# nostrils, a fine mouth line running back under the eye, whisker pads with long whiskers, dark
+# eyes set in the side of the head under a soft brow, and small rounded cupped ears.
+FACE = dict(
+    eye=dict(at=(0.031, -0.24, 0.115), out=(1, -0.35, 0.45), r=0.0078, sink=0.45, lid=0.2, brow=0.3,
+             iris=(0.03, 0.025, 0.02), skin=FUR),
+    sculpt=[((0.013, -0.288, 0.087), (0.011, 0.02, 0.010), 0.0022, (1, 0, 0)),     # whisker pads
+            ((0.020, -0.262, 0.090), (0.014, 0.014, 0.012), 0.0018, (1, 0, 0)),     # cheek under the eye
+            ((0.0, -0.200, 0.138), (0.022, 0.03, 0.01), 0.0015)],                    # domed braincase
+    nostrils=dict(at=(0.003, -0.315, 0.085), out=(0.6, -1, 0.25), r=0.0022, depth=0.8),
+    lip=dict(path=[(-0.314, 0.0805), (-0.298, 0.0805), (-0.278, 0.082), (-0.258, 0.084)], width=0.0016,
+             depth=0.0012, x_min=0.002, col=(0.25, 0.17, 0.14)),
+    paint=[((0.0, -0.316, 0.084), (0.008, 0.006, 0.007), (0.62, 0.38, 0.36)),
+           ((0.0, -0.28, 0.079), (0.018, 0.035, 0.006), BELLY, 0.6)],
+    whiskers=[dict(at=(0.012, -0.292, 0.087), n=5, length=0.05, r=0.0006, col=WHISKER, fan=0.8, droop=0.15)],
+    ears=[dict(base=(0.024, -0.203, 0.128), up=(0.45, 0.35, 1), open=(1, -0.6, 0.15), length=0.026, width=0.017,
+               cup=0.55, shape="round", coat=EAR, inner=EAR_INNER)],
+)
+fp.hook(FACE)
 
 if __name__ == "__main__":
     nh.run(build, "Juramaia", ground=(0.30, 0.34, 0.20), views=((35, 25), (-90, 8), (160, 60)))

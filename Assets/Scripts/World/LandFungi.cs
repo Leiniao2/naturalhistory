@@ -18,7 +18,8 @@ namespace NaturalHistory.World
                 float m = fungus.size * Mathf.Lerp(1f, AgeSize, 0.5f) * Range(rng, 0.85f, 1.15f) * (giant ? 1f : FungusScale);
                 leafTint = fungus.Tint;
                 int from = b.VertexCount;
-                AddUnderFlora(b, rng, new Vector3(p.x, 0f, p.y), size, fungus, m);
+                if (!AddUnderSpeciesShape(b, rng, new Vector3(p.x, 0f, p.y), size, fungus, m)) // species with their own shape first (PlantShapesUnder.cs)
+                    AddUnderFlora(b, rng, new Vector3(p.x, 0f, p.y), size, fungus, m);
                 ApplyAccent(b, from, fungus); // the species' own look (PlantLooks.cs)
                 ApplyShape(b, rng, from, new Vector3(p.x, 0f, p.y), fungus);
                 b.SinkBase(from, 0.005f * size, 0.04f * size);

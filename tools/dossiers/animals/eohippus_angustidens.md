@@ -17,6 +17,7 @@
 - Arched back, hindquarters higher than withers; slender legs, 4 front / 3 hind hoofed toes.
 - Head moderately long with a straight profile and a deep cheek; short neck carried ~40 deg.
 - Tail medium, hanging.
+- **Face landmarks:** Hyracotherium skull/mount + Knight restoration, domestic horse as face analogue: moderately long straight-profiled face, orbit about mid-head behind the tooth row; rounded jowls under the eye; blunt muzzle with mobile upper lip, nostrils at the tip; tall pointed ears ~0.3 head length. Photos: lf3/horsehead/03 (front), refs/02_Eohippus.
 
 ## 6. Surface
 - Short fur.
@@ -38,3 +39,6 @@
 - None. nh_pal_quad note: head_tilt + raises the nose (comment says "+ = nose down").
 - Model log: 2026-12-13: round-bulb tubular snout -> straight-topped wedge (muzzle="carnivore",
   snout 0.72, tip 0.2, flat 0.72), head pitched nose-down (head_tilt -18), arched back 0.08; good.
+
+## Model log
+- 2026-12-14 face rework: horse face: jowls, muzzle/upper-lip mass + chin, slit nostrils at the tip (new builder nostril_style 'slit'), set eyes under a brow, cupped pointed ears 0.34; score 1 -> 2

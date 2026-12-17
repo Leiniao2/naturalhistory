@@ -41,15 +41,18 @@ WHISKER = (0.62, 0.60, 0.56)
 # body stations: (y, centre z, half-width, half-height up, half-height down)
 # snout tip y=-0.80, tail tip y=+0.53; hind flippers reach ~+0.80 (total ~1.6 units)
 STATIONS = [
-    (-0.802, 0.168, 0.005, 0.005, 0.005),
-    (-0.794, 0.168, 0.016, 0.014, 0.016),
-    (-0.775, 0.168, 0.023, 0.022, 0.025),   # narrow, low rostrum
-    (-0.740, 0.169, 0.029, 0.029, 0.032),
-    (-0.700, 0.171, 0.034, 0.034, 0.036),
-    (-0.665, 0.174, 0.042, 0.041, 0.041),   # in front of the orbits
-    (-0.630, 0.176, 0.056, 0.047, 0.043),   # orbits / zygomatic arches
-    (-0.595, 0.175, 0.064, 0.055, 0.050),   # braincase, widest part of the head
-    (-0.560, 0.168, 0.062, 0.058, 0.056),   # occiput / throat
+    (-0.809, 0.172, 0.004, 0.004, 0.004),
+    (-0.806, 0.172, 0.013, 0.012, 0.014),   # blunt nose pad
+    (-0.799, 0.171, 0.021, 0.019, 0.023),
+    (-0.787, 0.170, 0.027, 0.025, 0.030),   # whisker pads (swollen by FACE_BUMPS)
+    (-0.765, 0.170, 0.030, 0.028, 0.033),
+    (-0.735, 0.171, 0.031, 0.030, 0.034),   # long, narrow rostrum
+    (-0.705, 0.173, 0.035, 0.034, 0.037),
+    (-0.676, 0.176, 0.043, 0.041, 0.041),   # stop, in front of the orbits
+    (-0.648, 0.178, 0.054, 0.049, 0.045),   # orbits
+    (-0.616, 0.178, 0.063, 0.055, 0.050),   # zygomatic arches
+    (-0.586, 0.174, 0.065, 0.058, 0.054),   # braincase, widest part of the head
+    (-0.556, 0.166, 0.062, 0.059, 0.058),   # occiput / throat
     (-0.520, 0.154, 0.060, 0.060, 0.062),   # long neck, rising to the head
     (-0.470, 0.130, 0.066, 0.068, 0.072),
     (-0.420, 0.106, 0.073, 0.075, 0.080),
@@ -106,10 +109,41 @@ def _skin(bm, rings, sides):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
 
-def loft_body(sides=36):
-    """Closed loft through STATIONS with egg-shaped (ellipse, fuller below) cross-sections."""
+# face relief (pre-pose coordinates): (centre, radius, amplitude) gaussian bumps (+) and dents (-),
+# mirrored in x; measured on monk seal face photos (front: Monachus DSC_0274; side: Neomonachus on Oahu)
+EYE_Y, EYE_Z, EYE_R = -0.646, 0.190, 0.0175
+FACE_BUMPS = [
+    ((0.024, -0.782, 0.159), 0.015, 0.012),    # whisker pads, swollen either side of the muzzle tip
+    ((0.026, -0.758, 0.156), 0.014, 0.005),    # back of the pads, fading into the rostrum
+    ((0.050, EYE_Y, EYE_Z), 0.016, -0.007),    # orbit: the eye sits in a shallow socket
+    ((0.040, -0.652, 0.214), 0.012, 0.004),    # soft brow over the eye
+    ((0.000, -0.684, 0.210), 0.012, -0.003),   # slight stop between forehead and rostrum
+    ((0.000, -0.612, 0.228), 0.026, 0.004),    # rounded forehead
+    ((0.054, -0.612, 0.160), 0.020, 0.005),    # cheek below and behind the eye
+    ((0.000, -0.772, 0.140), 0.014, 0.003),    # chin, tucked under the pads
+    ((0.0075, -0.806, 0.181), 0.0045, -0.004),  # nostrils on top of the nose pad
+]
+
+
+def face_relief(x, y, z):
+    d = 0.0
+    if y > -0.54:
+        return d
+    for (cx, cy, cz), r, a in FACE_BUMPS:
+        for sx in ((-1, 1) if cx else (1,)):
+            q = (x - sx * cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2
+            d += a * math.exp(-q / (r * r))
+    # the gape: a shallow groove from under the whisker pads back to below the eye
+    if -0.79 < y < -0.635 and abs(x) > 0.008:
+        d -= 0.0022 * math.exp(-((z - mouth_z(y)) / 0.0035) ** 2)
+    return d
+
+
+def loft_body(sides=48):
+    """Closed loft through STATIONS with egg-shaped (ellipse, fuller below) cross-sections,
+    plus the face relief on the head (denser rows on the head)."""
     bm = bmesh.new()
-    rows = _resample(STATIONS, 4)
+    rows = _resample(STATIONS[:13], 6)[:-1] + _resample(STATIONS[12:], 4)
     rings = []
     for (y, zc, hw, hu, hd) in rows:
         if hw <= 1e-5:
@@ -121,7 +155,13 @@ def loft_body(sides=36):
             s, c = math.sin(a), math.cos(a)
             h = hu if s > 0 else hd
             w = hw * (1.0 + 0.05 * max(0.0, -s) * (1 - abs(s)))   # flanks bulge a little low down
-            ring.append(bm.verts.new((c * w, y, zc + s * h)))
+            px, pz = c * w, zc + s * h
+            if y < -0.54:
+                nx, nz = c * h, s * w
+                ln = math.hypot(nx, nz) or 1.0
+                dd = face_relief(px, y, pz)
+                px, pz = px + nx / ln * dd, pz + nz / ln * dd
+            ring.append(bm.verts.new((px, y, pz)))
         rings.append(ring)
     _skin(bm, rings, sides)
     return bm
@@ -256,11 +296,12 @@ def body_parts(b):
         b.add(hind_flipper(sx), FLIP)
         hind_toes(b, sx)
     # lower jaw: a slim swell under the long rostrum
-    b.add(nh.ellipsoid((0, -0.700, 0.144), (0.026, 0.085, 0.016), subdivisions=3), FLANK)
+    b.add(nh.ellipsoid((0, -0.712, 0.146), (0.024, 0.074, 0.014), subdivisions=3), FLANK)
 
 
 def mouth_z(y):
-    return 0.155 + (y + 0.80) * 0.08
+    """The gape line: just under the whisker pads, sloping down a little to below the eye."""
+    return 0.151 - (y + 0.79) * 0.02
 
 
 def paint(co, n, c):
@@ -276,10 +317,34 @@ def paint(co, n, c):
     sp = nh.smoothstep(0.42, 0.55, noise.noise(co * 22.0))
     col = nh.lerp(col, (0.33, 0.32, 0.33), 0.55 * sp * (1.0 - nh.smoothstep(0.3, 0.8, n.z)))
     col = nh.lerp(col, BACK, 0.18 * max(0.0, noise.noise(co * 6.0)))
-    if co.y < -0.70 and n.z > -0.2:   # slightly darker muzzle
-        col = nh.lerp(col, BACK, 0.3)
-    if -0.80 < co.y < -0.64 and abs(co.z - mouth_z(co.y)) < 0.004 and abs(co.x) > 0.010:
-        col = NOSE                     # mouth line
+    if co.y < -0.54:
+        col = face_paint(co, n, col)
+    return col
+
+
+def face_paint(co, n, col):
+    """Monk-seal face: darker rostrum top, a dark ring round the eye, black whisker-root dots in
+    rows on the pale pads, a dark nose pad, the gape line and the ear hole."""
+    x, y, z = abs(co.x), co.y, co.z
+    if y < -0.68:   # rostrum a little darker above, pads paler below
+        col = nh.lerp(col, BACK, 0.30 * nh.smoothstep(-0.1, 0.6, n.z))
+    # dark eye ring (seals' wet, dark periocular skin)
+    de = math.sqrt((x - 0.050) ** 2 + (y - EYE_Y) ** 2 + (z - EYE_Z) ** 2)
+    col = nh.lerp(col, (0.13, 0.12, 0.12), 0.8 * (1 - nh.smoothstep(0.018, 0.028, de)))
+    # whisker pads: paler, with rows of black whisker-root dots
+    dp = math.sqrt(((x - 0.024) / 1.2) ** 2 + ((y + 0.772) / 1.8) ** 2 + (z - 0.158) ** 2)
+    pad = 1 - nh.smoothstep(0.012, 0.020, dp)
+    col = nh.lerp(col, nh.lerp(FLANK, BELLY, 0.5), 0.6 * pad)
+    # nose pad: dark, wet, only round the nostrils on the top front of the tip
+    if y < -0.796 and z > 0.170:
+        col = nh.lerp(col, nh.lerp(BACK, NOSE, 0.5), 0.8 * nh.smoothstep(-0.796, -0.804, y) * nh.smoothstep(0.170, 0.178, z))
+    # gape line
+    if -0.79 < y < -0.636 and x > 0.008:
+        g = 1 - nh.smoothstep(0.0015, 0.0035, abs(z - mouth_z(y)))
+        col = nh.lerp(col, NOSE, 0.75 * g * nh.smoothstep(-0.636, -0.650, y))
+    # ear hole: a small dark opening behind the eye, no flap
+    da = math.sqrt((x - 0.060) ** 2 + (y + 0.592) ** 2 + (z - 0.184) ** 2)
+    col = nh.lerp(col, NOSE, 1 - nh.smoothstep(0.0025, 0.0045, da))
     return col
 
 
@@ -297,10 +362,67 @@ def head_pose(co):
     return Vector((co.x, y - ROSTRUM_STRETCH * r, co.z + NECK_LIFT * t))
 
 
+def fuse_fine(b, voxel, smooth, smooth_factor, max_tris, head_y=-0.55, protect=4.0):
+    """nh MeshBuilder.fuse adapted (as in allodesmus_kernensis.py): voxel remesh + smoothing +
+    nearest-colour transfer, but the decimation spares the head (a vertex group), so the face
+    keeps its relief while the body is reduced to the budget."""
+    from mathutils.bvhtree import BVHTree
+    import bpy
+    src = b.bm
+    src.normal_update()
+    bmesh.ops.triangulate(src, faces=src.faces)
+    col = b.col
+    src.faces.ensure_lookup_table()
+    tree = BVHTree.FromBMesh(src)
+    mesh = bpy.data.meshes.new("_fuse_src")
+    src.to_mesh(mesh)
+    obj = bpy.data.objects.new("_fuse_src", mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    rem = obj.modifiers.new("remesh", "REMESH")
+    rem.mode, rem.voxel_size, rem.adaptivity = "VOXEL", voxel, 0.0
+    sm = obj.modifiers.new("smooth", "SMOOTH")
+    sm.factor, sm.iterations = smooth_factor, smooth
+    dg = bpy.context.evaluated_depsgraph_get()
+    mesh2 = bpy.data.meshes.new_from_object(obj.evaluated_get(dg))
+    bpy.data.objects.remove(obj)
+    bpy.data.meshes.remove(mesh)
+    obj2 = bpy.data.objects.new("_fuse_dec", mesh2)
+    bpy.context.scene.collection.objects.link(obj2)
+    vg = obj2.vertex_groups.new(name="head")
+    for v in mesh2.vertices:   # weight 1 = protected (inverted group below)
+        vg.add([v.index], nh.smoothstep(head_y + 0.04, head_y - 0.02, v.co.y), "REPLACE")
+    n = sum(len(p.vertices) - 2 for p in mesh2.polygons)
+    dec = obj2.modifiers.new("decimate", "DECIMATE")
+    dec.decimate_type = "COLLAPSE"
+    dec.ratio = min(1.0, max_tris / max(n, 1))
+    dec.vertex_group = "head"
+    dec.invert_vertex_group = True
+    dec.vertex_group_factor = protect
+    dg = bpy.context.evaluated_depsgraph_get()
+    dg.update()
+    out = bmesh.new()
+    ev = obj2.evaluated_get(dg)
+    out.from_mesh(ev.to_mesh())
+    ev.to_mesh_clear()
+    bpy.data.objects.remove(obj2)
+    bpy.data.meshes.remove(mesh2)
+    out_col = out.loops.layers.color.new("Col")
+    for f in out.faces:
+        f.smooth = True
+        for l in f.loops:
+            hit, _n, idx, _d = tree.find_nearest(l.vert.co)
+            c = src.faces[idx].loops[0][col] if idx is not None else (0.5, 0.5, 0.5, 1)
+            l[out_col] = (c[0], c[1], c[2], 1.0)
+    src.free()
+    return out
+
+
 def build():
+    from mathutils import Matrix
+    from mathutils.bvhtree import BVHTree
     b = nh.MeshBuilder()
     body_parts(b)
-    fused = b.fuse(voxel=0.0070, smooth=6, smooth_factor=0.5, max_tris=9400)
+    fused = fuse_fine(b, voxel=0.0050, smooth=6, smooth_factor=0.5, max_tris=14000)
     col = fused.loops.layers.color.get("Col")
     fused.normal_update()
     for f in fused.faces:
@@ -308,12 +430,29 @@ def build():
             c = l[col]
             nc = paint(l.vert.co, l.vert.normal, (c[0], c[1], c[2]))
             l[col] = (nc[0], nc[1], nc[2], 1.0)
+    tree = BVHTree.FromBMesh(fused)
     mb = nh.MeshBuilder()
+    for sx in (-1, 1):
+        # nostrils: two near-black slits on top of the nose pad, angled into a V (set on the surface)
+        # (seen from the front as the monk seal's V of comma-shaped slits)
+        ndir = Vector((0, 1.0, -0.75)).normalized()
+        hit = tree.ray_cast(Vector((sx * 0.0072, -0.806, 0.178)) - ndir * 0.05, ndir)[0]
+        if hit is not None:
+            rot = Matrix.Rotation(-0.65, 3, "X") @ Matrix.Rotation(sx * 0.40, 3, "Y")
+            mb.add(nh.ellipsoid(tuple(hit + ndir * 0.0008), (0.0019, 0.0016, 0.0050), subdivisions=2,
+                                rotation=rot), (0.015, 0.012, 0.01))
     mb.add(fused)
     for sx in (-1, 1):
-        # large phocid eyes, set high on the side of the head, ~60% back along the skull
-        nh.eye(mb, (sx * 0.036, -0.640, 0.197), (sx * 0.85, -0.25, 0.40), 0.018, FLANK,
-               iris=(0.04, 0.035, 0.03))
+        # large dark phocid eyes on the side of the head, looking out and well forward, in a socket
+        out = Vector((sx * 0.80, -0.48, 0.30)).normalized()
+        hit = tree.ray_cast(Vector((sx * 0.050, EYE_Y, EYE_Z)) + out * 0.08, -out)[0]
+        surf = hit if hit is not None else Vector((sx * 0.050, EYE_Y, EYE_Z))
+        cen = surf - out * 0.0115
+        mb.add(nh.uv_ellipsoid(tuple(cen), (EYE_R, EYE_R, EYE_R * 0.9), segments=20, rings=12),
+               (0.035, 0.028, 0.024))
+        look = (out * 0.8 + Vector((0, -0.5, 0.1))).normalized()
+        mb.add(nh.ellipsoid(tuple(cen + (look + Vector((0, 0, 0.45))).normalized() * EYE_R * 0.96),
+                            (EYE_R * 0.11,) * 3, subdivisions=1), (0.92, 0.92, 0.9))   # catchlight
         # five dark claws at the fore-flipper digit tips
         root = Vector((sx * FORE_ROOT.x, FORE_ROOT.y, FORE_ROOT.z))
         tip = Vector((sx * FORE_TIP.x, FORE_TIP.y, FORE_TIP.z))
@@ -327,13 +466,24 @@ def build():
             p0 = root + (tip - root) * (0.90 - 0.07 * abs(u * 2)) + across * (u * 0.050) + nrm * 0.004
             p1 = p0 + axis * 0.020
             mb.add(nh.tube([tuple(p0), tuple(p1)], [0.0035, 0.0], sides=5), CLAW)
-        for k in range(5):
-            a = -0.35 + 0.17 * k
-            p0 = Vector((sx * 0.019, -0.778 + 0.007 * k, 0.160 - 0.003 * k))
-            p1 = p0 + Vector((sx * 0.060 * math.cos(a), 0.026, -0.012 + 0.018 * math.sin(a)))
-            mb.add(nh.tube([tuple(p0), tuple(p1)], [0.0009, 0.0], sides=3), WHISKER)
-        mb.add(nh.ellipsoid((sx * 0.0065, -0.799, 0.178), (0.004, 0.004, 0.003), subdivisions=1), NOSE)  # nostril
-    mb.add(nh.ellipsoid((0, -0.797, 0.174), (0.012, 0.007, 0.009), subdivisions=2), NOSE)
+        # whiskers: pale vibrissae in rows on the pads, sweeping out, back and a little down
+        for row in range(3):
+            for k in range(5):
+                p0 = Vector((sx * (0.028 + 0.003 * row), -0.792 + 0.0062 * k, 0.163 - 0.0055 * row))
+                ln = 0.045 + 0.008 * k + 0.006 * (2 - row)
+                d = Vector((sx * 0.85, 0.45, -0.05 - 0.12 * row)).normalized()
+                p1 = p0 + d * ln * 0.55 + Vector((0, 0, -0.003))
+                p2 = p0 + d * ln + Vector((0, 0.004, -0.010))
+                mb.add(nh.tube([tuple(p0), tuple(p1), tuple(p2)], [0.0013, 0.0009, 0.0], sides=3), WHISKER)
+                hit = tree.ray_cast(p0 + Vector((sx * 0.03, 0, 0)), Vector((-sx, 0, 0)))[0]
+                if hit is not None:   # the black whisker-root pore on the pale pad
+                    mb.add(nh.ellipsoid(tuple(hit + Vector((sx * -0.0004, 0, 0))), (0.0013, 0.0013, 0.0013), subdivisions=1), (0.05, 0.045, 0.04))
+        # two eyebrow whiskers over each eye
+        for k in range(2):
+            p0 = Vector((sx * (0.040 + 0.006 * k), -0.656 + 0.008 * k, 0.212))
+            p2 = p0 + Vector((sx * 0.018, 0.016, 0.004))
+            mb.add(nh.tube([tuple(p0), tuple((p0 + p2) / 2 + Vector((0, 0, 0.0025))), tuple(p2)],
+                           [0.0010, 0.0007, 0.0], sides=3), WHISKER)
     obj = mb.to_object("AcrophocaLongirostris")
     for v in obj.data.vertices:
         v.co = head_pose(v.co)

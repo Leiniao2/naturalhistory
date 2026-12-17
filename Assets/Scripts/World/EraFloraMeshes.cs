@@ -548,7 +548,7 @@ namespace NaturalHistory.World
 
         static void AddGroundPlant(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, float scale)
         {
-            float m = plant.size * scale * AgeSize * HerbScale * Range(rng, 0.8f, 1.15f);
+            float m = plant.size * scale * AgeSize * HerbScale * (plant.form == "Shrub" ? 2f : 1f) * Range(rng, 0.8f, 1.15f);
             int from = b.VertexCount;
             leafTint = plant.form == "Flower" ? Color.white : plant.Tint; // flowers: the tint is the petal colour
             SetSpores(plant);

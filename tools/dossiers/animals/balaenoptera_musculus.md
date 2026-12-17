@@ -51,3 +51,18 @@
 - 2026-12-12: own build() in the species script (finer voxel 0.007 -> decimated 16k), broad
   U-shaped rostrum, geometric throat pleats and rostral ridge, fused splash guard (the old dark
   bead row removed), socketed eyes, finer mottling. Verdict good, unverified in-game.
+
+## Face
+- Photos: Phillip Colla / Oceanlight.com 27314 and 27317 (side of head, underwater), 27331
+  (near head-on from below), 07520 (splash guard head-on at the surface), 21250 and 02309
+  (aerial, rostrum from above); NOAA aerial on Commons (Blue_Whale_001_noaa_body_color).
+- Landmarks: gape low and almost straight from a blunt, rounded snout tip, sagging slightly
+  mid-jaw, then sweeping up behind to the mouth corner; the small eye just above and behind
+  the corner in a slight swelling; bowed lower jaws flare a little wider than the upper jaw
+  just under the lip; flat broad U-shaped rostrum with a median ridge to a raised fleshy
+  splash guard in front of the paired blowholes. No ears, no external facial hair visible.
+- 2026-12-14 face rework (species script only): head loft section with a flatter rostrum top,
+  a lower-jaw lip ledge (+5.5 %) and upper jaw tucked in (-3 %) along a sourced gape curve,
+  a sunk gape line that rises to the corner, eye moved up to the corner (rel_z -0.18 -> -0.04)
+  with a soft swelling, splash guard raised 0.006 -> 0.012, blunter snout tip; throat
+  pleats now start below the lip; face swellings no longer painted fin-dark. LOD0 17200 tris.

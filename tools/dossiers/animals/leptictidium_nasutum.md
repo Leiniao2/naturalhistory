@@ -21,6 +21,7 @@
 - Hind legs long (femur + tibia much longer than arm); forelimbs very short, held off the
   ground in a bipedal pose; body inclined up at the front.
 - Head with a long, mobile proboscis-like snout; big eye; rounded ears.
+- **Face landmarks:** Messel skeletons + restoration (lf3/lepti/02), Rhynchocyon sengi as analogue: very long thin mobile snout, big dark eyes, tall rounded ears. Photos: lf3/sengi/01, lf3/lepti/02.
 
 ## 6. Surface
 - Fur (normal map).
@@ -45,3 +46,6 @@
 
 ## 11. Data problems
 - None found.
+
+## Model log
+- 2026-12-14 face rework: big dark set eyes 0.14, nose pad + side nostrils, snout bridge, soft mouth line, tall cupped round ears; score 0 -> 2

@@ -56,3 +56,18 @@ Bone-cracking premolars; coprolites known (Orce). Savanna/steppe of Africa, Euro
 ## 11. Data problems
 - description "up to 110 kg" -> "around 110 kg" (110 kg is the average estimate; large ones ~150 kg). Fixed in species.json and 9 translations.
 - No other issues.
+
+## Face (2026-12-14 face rework)
+- Refs: spotted hyena front face (Commons "Hyena Standing in Profile (21819925310)", head-on crop; also
+  Crocuta_crocuta_-_front.jpg) and side profile (Commons "Crocuta crocuta.jpg"); Pachycrocuta skulls (Musee Crozatier,
+  Pachycrocuta_brevirostris(_1).JPG: towering sagittal crest, very short deep muzzle) and the Anton and Commons life
+  restorations (dark grey-brown face, rounded ears).
+- Old face scored 0-1: tube muzzle with a bulb nose ball, bead eyes under a floating lid, narrow pointed ears, no cheeks,
+  pale throat colour running up onto the cheeks.
+- New head (3 rounds), the hyena face of dinocrocuta_gigantea.py with the muzzle shortened: lofted head with superellipse
+  sections and radial offsets for brow ridges, broad zygomatic cheeks and masseters, hanging upper lips over a set-in chin;
+  everything ahead of the stop (t 0.47) pulled back by 0.85 (nose at t 0.96 instead of 1.055); crest rows raised
+  (0.31 -> 0.33, 0.385 -> 0.405 L); muzzle front deeper and blunter (+0.01-0.016 L); dark almond eyes (r 0.025, t 0.48)
+  looking forward-out; big round-topped cupped ears (0.15 m) set wide on the crown, pale inside with dark rims; black
+  rhinarium with nostrils set 1 cm into the muzzle; dark lip line round the front to the gape; dark face from t 0.50; pale
+  underside kept off the head (throat only). Body unchanged. LOD0 12630 -> 18784 tris.

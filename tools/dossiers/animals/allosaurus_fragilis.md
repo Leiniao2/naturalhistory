@@ -49,3 +49,6 @@
 ## Model log
 - 2026-12-12: neck 42 -> 27 deg, skull 0.17 -> 0.127 of length, tail 0.51 -> 0.57, mouth
   closed further, smaller teeth. Verdict improved.
+- 2026-12-14 recheck: re-exported with the fixed scales bake (small, even scales; no more lumpy
+  'scales'); thighs slimmed (thigh_r 0.15 -> 0.13, width/length 0.168 -> 0.156) so they don't
+  bulge from above or the front. 16708 tris. Verdict good.

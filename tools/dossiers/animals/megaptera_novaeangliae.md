@@ -74,3 +74,27 @@ Hawaii):
   edges), scalloped leading-edge tubercles; flukes redrawn as a swept crescent with pointed tips
   (were a half-disc/trapezoid); voxel 0.0155 -> 0.008 decimated; socketed eyes; skin bake
   "skin" -> "none" (hammered look removed). LOD0 22704 -> 18398 tris. Unverified in-game.
+
+## Face
+Face references: side = underwater adult with calf (Commons "Humpback whale with her calf"), head-on =
+lunge-feeding whale (Commons "Humpback whale lunge feeding 01006"), plus spyhop from front-above
+("Humpback Whale in antarctica"), rostrum close-up (Commons 16868219296) and a second lunge photo (01019).
+Landmarks: a slim, flat-topped rostrum with a low median ridge from the tip to the splash guard; a row
+of tubercles each side of the ridge, a row along the upper lip edge, a few between, a row along the
+lower jaw under the lip and a knobbly cluster on the chin; the rostrum sits inside the wider,
+out-bowed lower jaws (seen head-on); the mouth line runs low at the tip, rises a little, then hooks
+down to the gape corner; the small eye sits just above and behind the gape, behind the blowholes
+(~0.20 of the length from the tip); a raised splash guard ahead of paired, forward-converging
+blowhole slits. Tubercles are low half-sunk knobs, not beads.
+
+2026-12-14 face rework (8 rounds; old face scored 0-1: no mouth line in the geometry, eye in front
+of the blowholes at 0.15 of the length, a featureless ball head-on, glossy beads for tubercles, a
+stuck-on black disc for the splash guard, a white jagged chin): head-only loft reshaping in the
+species script (rostrum 20% narrower above the lip, lip step 0.10 x half-width, lower jaws bowed
+out 0.12 x half-width, median ridge, chin jutting 0.012 forward), mouth line hooked down to the
+gape (rel. height -0.03 -> -0.38), eye moved y -0.70 -> -0.595 (0.15 -> 0.20 of length) on a fused
+low mound, splash guard and eye mounds fused into the skin, 59 half-sunk tubercles placed on the
+fused surface by ray cast, paler mottled-slate lower jaw under a dark lip line, dark chin, throat
+white/grooves start below the jaws; lighter custom eye. Body, flippers, flukes unchanged.
+LOD0 18398 -> 19916 tris (body decimate 12000 -> 11200 to fit). Unverified in-game (editor had not
+reimported the FBX).

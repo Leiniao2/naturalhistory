@@ -4,7 +4,8 @@ Procedural Melittosphex burmensis (mid-Cretaceous bee-like wasp, Burmese amber, 
 A tiny insect, about 3 mm long, preserved in roughly 99-million-year-old amber and described
 in 2006 as the oldest bee-like fossil. It mixes wasp features (narrow hind legs, wing veins)
 with bee ones: branched, feathery body hairs of the kind bees use to pick up pollen, so it
-probably visited early flowers. Dark brown body, a fuzzy thorax, a slender waist, and two
+probably visited early flowers. Dark brown body, a fuzzy thorax, a short waist, jointed legs
+(five-part tarsi, slender hind legs), elbowed antennae, and two
 pairs of clear wings raised in flight: see-through membranes (nh_model.WING_ALPHA) with the
 few fine veins of a wasp's wing (laid out with apis_mellifera.vein_parts).
 Faces -Y, pivot at the body centre.
@@ -25,8 +26,8 @@ import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
 import apis_mellifera as bee  # noqa: E402  (the shared bee/wasp wing veins)
 
-BODY = (0.20, 0.13, 0.07)
-HAIR = (0.62, 0.46, 0.26)
+BODY = (0.17, 0.11, 0.06)
+HAIR = (0.58, 0.44, 0.27)
 EYE = (0.06, 0.05, 0.04)
 WING = (0.72, 0.72, 0.68)     # clear, faintly smoky (see-through: nh_model.WING_ALPHA)
 VEIN = (0.22, 0.16, 0.10)
@@ -94,40 +95,63 @@ def wing(mb, sx, root, length, width, sweep, lift, veins, seed):
         mb.add(bm, c, smooth=False)
 
 
+def leg(mb, sx, hip, knee, ankle, toe, r=0.012, hind=False):
+    """Coxa at the hip, femur, tibia and a five-part tarsus, so the joints read."""
+    mb.add(nh.uv_ellipsoid(hip, (0.018, 0.018, 0.02), segments=8, rings=5), BODY)    # coxa
+    mb.add(nh.tube([hip, knee], [r, r * 0.85], sides=6), LEG)                           # femur
+    mb.add(nh.tube([knee, ankle], [r * 0.75, r * (0.85 if hind else 0.6)], sides=6), LEG)  # tibia
+    prev = ankle
+    for j in range(1, 6):
+        t = j / 5
+        p = ankle.lerp(toe, 1 - (1 - t) ** 1.4)   # long basitarsus, short distal joints
+        mb.add(nh.tube([prev, p], [r * 0.5, r * 0.4], sides=5), nh.lerp(LEG, HAIR, 0.25))
+        prev = p
+    for k in (-1, 1):  # paired claws
+        mb.add(cc.cone(toe, toe + Vector((k * 0.008, 0.004, -0.012)), 0.003, sides=3), BODY)
+    if hind:  # branched hairs on the hind tibia
+        for j in range(5):
+            p = knee.lerp(ankle, 0.15 + j * 0.17)
+            mb.add(cc.cone(p, p + Vector((sx * 0.025, 0.012, -0.012)), 0.0035, sides=3), HAIR)
+
+
 def build():
     body = nh.MeshBuilder()
-    body.add(nh.ellipsoid((0, -0.36, 0.02), (0.09, 0.07, 0.085), subdivisions=3), BODY)      # head
-    body.add(nh.ellipsoid((0, -0.17, 0.04), (0.11, 0.15, 0.11), subdivisions=3), BODY)      # thorax
-    body.add(cc.limb([(0, -0.03, 0.03), (0, 0.02, 0.02)], [0.03, 0.025]), BODY)               # waist
-    body.add(nh.ellipsoid((0, 0.20, 0.0), (0.10, 0.20, 0.09), subdivisions=3), BODY)        # abdomen
-    fused = body.fuse(voxel=0.012, smooth=4)
-    fused = cc.sculpt(fused, cc.fuzz_disp(0.006, 45.0))
+    body.add(nh.ellipsoid((0, -0.36, 0.03), (0.095, 0.065, 0.085), subdivisions=3), BODY)     # head
+    body.add(nh.ellipsoid((0, -0.19, 0.04), (0.10, 0.15, 0.10), subdivisions=3), BODY)       # mesosoma
+    body.add(cc.limb([(0, -0.04, 0.03), (0, 0.02, 0.02)], [0.028, 0.03]), BODY)                # short petiole
+    body.add(nh.ellipsoid((0, 0.19, 0.0), (0.095, 0.19, 0.085), subdivisions=3), BODY)       # metasoma
+    fused = body.fuse(voxel=0.012, smooth=6)
+    fused = cc.sculpt(fused, cc.fuzz_disp(0.0018, 90.0))
 
     def paint(co, n):
         c = BODY
-        if -0.3 < co.y < -0.02:
-            c = fuzzy(BODY, HAIR)(co, n)                      # hairy thorax
-        if co.y > 0.05:
-            band = 0.5 + 0.5 * math.sin((co.y - 0.05) * 38.0)
-            c = nh.lerp(BODY, HAIR, 0.45 * nh.smoothstep(0.7, 0.9, band))
-        return cc.mottle(c, co, 0.1, 30.0)
+        if -0.32 < co.y < -0.03:
+            c = nh.lerp(BODY, HAIR, 0.35 * (0.5 + 0.5 * noise.noise(co * 40.0)))   # hairy mesosoma
+        if co.y > 0.03:
+            # dark tergites with narrow paler hind margins
+            ph = ((co.y - 0.03) / 0.07) % 1.0
+            c = nh.lerp(BODY, HAIR, 0.45 * nh.smoothstep(0.78, 0.95, ph) * max(0.0, n.z + 0.3))
+        return cc.mottle(c, co, 0.08, 30.0)
     mb = nh.MeshBuilder()
     mb.add(fused, paint)
     for sx in (1, -1):
-        mb.add(nh.ellipsoid((sx * 0.07, -0.38, 0.03), (0.035, 0.05, 0.06), subdivisions=2), EYE)
-        mb.add(nh.tube([(sx * 0.03, -0.42, 0.07), (sx * 0.08, -0.52, 0.14), (sx * 0.14, -0.64, 0.12)],
-                       [0.008, 0.007, 0.005], sides=5), LEG)
-        wing(mb, sx, (sx * 0.06, -0.22, 0.12), 0.55, 0.16, 18, 18, FORE_VEINS, 21 + sx)
-        wing(mb, sx, (sx * 0.06, -0.12, 0.10), 0.40, 0.11, 28, 12, HIND_VEINS, 25 + sx)
-        for k, (y, out, back) in enumerate(((-0.22, 0.20, -0.12), (-0.15, 0.24, 0.05), (-0.08, 0.26, 0.25))):
-            hip = Vector((sx * 0.07, y, -0.04))
-            knee = hip + Vector((sx * out * 0.6, back * 0.4, -0.06))
-            foot = hip + Vector((sx * out, back, -0.16))
-            mb.add(nh.tube([hip, knee, foot], [0.014, 0.011, 0.006], sides=5), LEG)
-            if k == 2:      # branched hairs on the hind legs
-                for j in range(5):
-                    p = knee.lerp(foot, j / 5)
-                    mb.add(cc.cone(p, p + Vector((sx * 0.03, 0.01, -0.01)), 0.004, sides=3), HAIR)
+        # large oval compound eyes, flush with the sides of the head
+        mb.add(nh.ellipsoid((sx * 0.066, -0.375, 0.035), (0.032, 0.042, 0.062), subdivisions=2), EYE)
+        # elbowed antenna: scape, then a filiform flagellum
+        sc0 = Vector((sx * 0.025, -0.42, 0.06))
+        sc1 = Vector((sx * 0.045, -0.47, 0.12))
+        mb.add(nh.tube([sc0, sc1], [0.009, 0.008], sides=5), LEG)
+        mb.add(nh.tube([sc1, Vector((sx * 0.09, -0.56, 0.15)), Vector((sx * 0.15, -0.65, 0.13)),
+                        Vector((sx * 0.19, -0.71, 0.09))], [0.007, 0.006, 0.006, 0.005], sides=5), LEG)
+        wing(mb, sx, (sx * 0.06, -0.23, 0.12), 0.62, 0.17, 18, 18, FORE_VEINS, 21 + sx)
+        wing(mb, sx, (sx * 0.06, -0.13, 0.10), 0.44, 0.115, 28, 12, HIND_VEINS, 25 + sx)
+        # legs hanging in flight: fore forward-down, mid down, hind trailing
+        leg(mb, sx, Vector((sx * 0.05, -0.26, -0.04)), Vector((sx * 0.13, -0.30, -0.10)),
+            Vector((sx * 0.15, -0.37, -0.20)), Vector((sx * 0.17, -0.42, -0.30)))
+        leg(mb, sx, Vector((sx * 0.06, -0.17, -0.05)), Vector((sx * 0.17, -0.12, -0.12)),
+            Vector((sx * 0.21, -0.06, -0.24)), Vector((sx * 0.24, 0.0, -0.35)), r=0.011)
+        leg(mb, sx, Vector((sx * 0.06, -0.09, -0.05)), Vector((sx * 0.18, 0.02, -0.12)),
+            Vector((sx * 0.20, 0.20, -0.20)), Vector((sx * 0.21, 0.38, -0.26)), r=0.012, hind=True)
     obj = mb.to_object("Melittosphex", roughness=0.5)
     cc.centre(obj)
     return obj

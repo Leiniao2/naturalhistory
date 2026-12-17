@@ -16,6 +16,7 @@ Unknown. Adult.
 - Deep, stocky trunk (depth about equal to leg length) on fairly slender legs with small hooves; r0 was a thin low body with short legs (height/length 0.30). Model: depth 0.14 -> 0.20, width 0.12 -> 0.16, shoulder 0.52 -> 0.64, short thick neck, big long head (head_len 0.33) with the carnivore wedge muzzle, thick tapering tail.
 - Long narrow snout, eyes high on top of the head facing upward (eye_up), small ears.
 - Long, robust tail.
+- **Face landmarks:** skull/skeleton (Thewissen 2001) + model/restorations: long narrow toothed snout, eyes high and close together on top of the head, small ears, small dark nose at the tip, long gape. Photos: refs/04 model, refs/03 restoration.
 
 ## 6. Surface
 Sparse short hair (inferred); bake only.
@@ -37,3 +38,6 @@ Ate fish and small animals in shallow streams; whale-type thickened ear bones.
 
 ## 11. Data problems
 None.
+
+## Model log
+- 2026-12-14 face rework: set eyes 0.095 high (eye_up) under a brow, long gape mouth line, row of conical teeth along the lip (species more()), small nose pad + slit nostrils, small cupped ears 0.11; score 0 -> 2

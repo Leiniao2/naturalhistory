@@ -24,6 +24,7 @@
 - Shoulder hump from long thoracic spines, back sloping to a lower rump; deep chest.
 - Legs fairly long and slender (cursorial), two main toes, digitigrade/unguligrade;
   belly clearance ~0.4 of height. Short thin tail with a tuft. Short thick neck, head low.
+- **Face landmarks:** skulls (refs/03, refs_common/04) + Harder/Horsfall restorations, boar/warthog as analogue: long snout with straight profile, jugal flanges under the eyes, chin tubercles, upper canine tips showing below the lip, pig-like nose disc, small eyes high, upright pointed ears (~0.28). Photos: refs_common/01, lf/pig/01.
 
 ## 6. Surface
 - Coarse bristly hair (inferred, normal map).
@@ -56,3 +57,6 @@
 - r0: narrow body (width 0.16), stick legs, cheek flanges sticking out sideways like ears,
   blunt hippo head. Final: width 0.24, thicker columnar-ish legs (nh_pal_pillar thick 0.85),
   taller (shoulder 0.98), flanges hanging down, narrower longer snout, upper+lower canines.
+
+## Model log
+- 2026-12-14 face rework: set eyes + brow, canine flews and upper lip, pig nose disc with slit nostrils, upper canine re-rooted so it no longer pokes through the snout top and its tip shows (0.3), muzzle hump flattened (sculpt), cupped pointed ears 0.28; score 1 -> 2

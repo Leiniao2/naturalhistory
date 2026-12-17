@@ -29,3 +29,5 @@ Also: Maasai giraffe (2026-12-13) - the longest side of the model is its height 
 Also: Archaeocidaris wortheni (2026-12-13) - sizeCm 6 is the test diameter (the standard echinoid measure), but the ~105 long spines spread about 3.3x the test, so the longest side is the spine span and the test draws at about 1.8 cm. Long-spined sea urchins (cidaroids) are probably affected the same way.
 
 Also: Palingenia longicauda (2026-12-13) - sizeCm 4 is the body length (insect rule, cerci excluded), but the two tail filaments take the model to ~12 cm, so the longest side is the filaments and the body draws at about a third of its size.
+
+Also: Megarhyssa macrurus (2026-12-14) - sizeCm is the body length (~5 cm), but the real-length ovipositor (~1.8x body) makes the model about 2.8x the body, so the longest side is the drill and the wasp body draws at well under half of sizeCm. Kept the real ovipositor (user decision: do not distort the model for the map). Other long-ovipositor parasitoids (Rhyssa, Megarhyssa spp.) are affected the same way.

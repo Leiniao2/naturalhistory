@@ -50,3 +50,15 @@ Herbivore (browser/grazer) of open woodland and grassland; pouch, young carried.
 
 ## 11. Data problems
 - mapHip 0.35 -> 0.29 (new model belly line). Size, ages, group, description all consistent.
+
+## Face
+Refs: front = common wombat face (Commons, Vombatus ursinus close-up), the female-with-joey restoration (three-quarter
+front); side = Bogdanov's restoration head, skulls (Commons "Diprotodon australis skull" x3 Paris MNHN, "Diprotodon
+skull jjron"). Restorations agree on a large bare dark wombat-type nose pad across the blunt front of the muzzle with
+comma nostrils, a broad furred upper lip under it, small eyes at mid-side under a brow, low wide zygomatic cheeks over a
+very deep mandible, small rounded ears at the top back corners. Old model (face 0-1): a fused grey ball for a nose,
+goggle eyes with a floating lid bar, no nostrils, mouth or ears visible. Face rework (2026-12-14, 5 rounds): one lofted
+head (11 profile keys: deep flat-browed skull, deepest jaw at t 0.22, broad squared muzzle, blunt front), sculpted after
+fusing (nose pad with raised rim, comma nostrils, philtrum groove, lip line + overhanging upper lip + chin, eye sockets
+and brow, cheek-arch ridge, jaw-edge crease), eyes r 0.019 sunk with lids, cupped rounded ears; head decimated on its
+own budget (head 5.6k / body 13.6k tris). Face scores 2 front and side.

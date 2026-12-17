@@ -42,23 +42,34 @@ def oval_col(rim_at, side=0.55):
     return fn
 
 
+def _half_w(rows, y):
+    # elytral half-width at y (linear between rows): the yellow rim is the outer ~0.018 of it
+    for a, b in zip(rows, rows[1:]):
+        if a[1] <= y <= b[1]:
+            t = (y - a[1]) / max(1e-6, b[1] - a[1])
+            return a[3] + (b[3] - a[3]) * t
+    return 0.0
+
+
 def build():
     mb = nh.MeshBuilder()
     # wing cases: broad flat oval, widest behind the middle
-    rows = [(0, -0.05, 0.0, 0.0, 0.0), (0, -0.04, 0.0, 0.20, 0.06), (0, 0.10, 0.0, 0.235, 0.075),
-            (0, 0.26, -0.005, 0.22, 0.065), (0, 0.40, -0.01, 0.14, 0.045), (0, 0.46, -0.015, 0.0, 0.0)]
-    mb.add(ik.body(rows, sides=28, power=2.2),
-           oval_col(lambda co: False, side=0.55))
+    # Dytiscus: length : width : thickness about 1 : 0.58 : 0.27, the back an even low dome,
+    # the belly flatter (centre raised so the underside is nearly flat)
+    rows = [(0, -0.05, 0.010, 0.0, 0.0), (0, -0.04, 0.010, 0.20, 0.085), (0, 0.10, 0.018, 0.235, 0.105),
+            (0, 0.26, 0.012, 0.22, 0.095), (0, 0.40, 0.002, 0.15, 0.06), (0, 0.47, -0.008, 0.0, 0.0)]
+    mb.add(ik.body(rows, sides=32, power=2.0),
+           oval_col(lambda co: 0.008 < co.z < 0.04 and abs(co.x) > _half_w(rows, co.y) - 0.022, side=2.0))
     # pronotum (shield) with yellow rim all round
-    mb.add(ik.body([(0, -0.20, 0.0, 0.0, 0.0), (0, -0.19, 0.0, 0.13, 0.04), (0, -0.10, 0.005, 0.18, 0.05),
-                    (0, -0.03, 0.0, 0.20, 0.055), (0, -0.01, 0.0, 0.0, 0.0)], sides=24, power=2.4),
-           oval_col(lambda co: co.y < -0.18, side=0.5))
+    mb.add(ik.body([(0, -0.20, 0.002, 0.0, 0.0), (0, -0.19, 0.002, 0.13, 0.05), (0, -0.10, 0.008, 0.18, 0.068),
+                    (0, -0.03, 0.010, 0.20, 0.082), (0, -0.01, 0.010, 0.0, 0.0)], sides=28, power=2.0),
+           oval_col(lambda co: co.y < -0.18, side=0.8))
     # head
-    mb.add(ik.body([(0, -0.30, -0.005, 0.0, 0.0), (0, -0.29, -0.005, 0.07, 0.03), (0, -0.24, 0.0, 0.11, 0.04),
-                    (0, -0.18, 0.0, 0.10, 0.035), (0, -0.17, 0.0, 0.0, 0.0)], sides=18, power=2.2),
+    mb.add(ik.body([(0, -0.30, -0.008, 0.0, 0.0), (0, -0.29, -0.008, 0.07, 0.03), (0, -0.24, -0.002, 0.11, 0.045),
+                    (0, -0.18, 0.0, 0.10, 0.045), (0, -0.17, 0.0, 0.0, 0.0)], sides=20, power=2.0),
            oval_col(lambda co: co.y < -0.275, side=2.0))
     for s in (-1, 1):
-        ik.compound_eye(mb, (s * 0.095, -0.245, 0.01), (0.022, 0.03, 0.025), (0.05, 0.04, 0.03))
+        ik.compound_eye(mb, (s * 0.092, -0.240, 0.008), (0.016, 0.036, 0.024), (0.05, 0.04, 0.03))
         ik.antenna(mb, [(s * 0.06, -0.28, 0.01), (s * 0.12, -0.34, 0.02), (s * 0.18, -0.38, 0.01)], 0.006, 0.004, LEG, segs=11)
         mb.add(kit.limb([(s * 0.03, -0.29, -0.02), (s * 0.03, -0.32, -0.025), (s * 0.005, -0.335, -0.025)], [0.012, 0.009, 0.003], sides=5),
                ik.shade((0.3, 0.15, 0.05), 0.4))

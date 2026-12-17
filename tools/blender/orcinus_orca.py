@@ -39,13 +39,14 @@ BLACK = (0.03, 0.03, 0.04)
 WHITE = (0.95, 0.95, 0.94)
 SADDLE = (0.56, 0.57, 0.60)
 
-# stocky body, blunt rounded head with no beak (Y_TIP -1 .. tail stock 0.80)
-dd.HALF_W = [(-1.0, 0.02), (-0.97, 0.06), (-0.92, 0.095), (-0.84, 0.13), (-0.72, 0.168), (-0.50, 0.215),
-             (-0.25, 0.225), (0.0, 0.21), (0.20, 0.175), (0.40, 0.12), (0.60, 0.065), (0.72, 0.040), (0.80, 0.032)]
-dd.HALF_H_TOP = [(-1.0, 0.02), (-0.97, 0.06), (-0.92, 0.10), (-0.84, 0.15), (-0.72, 0.19), (-0.50, 0.22),
-                 (-0.25, 0.235), (0.0, 0.22), (0.20, 0.19), (0.40, 0.14), (0.60, 0.10), (0.72, 0.07), (0.80, 0.04)]
-dd.HALF_H_BOT = [(-1.0, 0.02), (-0.97, 0.05), (-0.92, 0.09), (-0.84, 0.14), (-0.72, 0.18), (-0.50, 0.21),
-                 (-0.25, 0.22), (0.0, 0.20), (0.20, 0.16), (0.40, 0.11), (0.60, 0.075), (0.72, 0.05), (0.80, 0.035)]
+# stocky body; a conical head tapering to a blunt rounded snout with only a hint of a beak
+# (head depth after the NOAA plate: ~0.07 L at the eye, ~0.15 L at 0.17 L; Y_TIP -1 .. tail stock 0.80)
+dd.HALF_W = [(-1.0, 0.02), (-0.975, 0.05), (-0.93, 0.078), (-0.86, 0.108), (-0.78, 0.140), (-0.68, 0.172),
+             (-0.50, 0.215), (-0.25, 0.225), (0.0, 0.21), (0.20, 0.175), (0.40, 0.12), (0.60, 0.065), (0.72, 0.040), (0.80, 0.032)]
+dd.HALF_H_TOP = [(-1.0, 0.02), (-0.975, 0.045), (-0.93, 0.072), (-0.86, 0.105), (-0.78, 0.140), (-0.68, 0.178),
+                 (-0.50, 0.22), (-0.25, 0.235), (0.0, 0.22), (0.20, 0.19), (0.40, 0.14), (0.60, 0.10), (0.72, 0.07), (0.80, 0.04)]
+dd.HALF_H_BOT = [(-1.0, 0.02), (-0.975, 0.040), (-0.93, 0.066), (-0.86, 0.100), (-0.78, 0.135), (-0.68, 0.170),
+                 (-0.50, 0.21), (-0.25, 0.22), (0.0, 0.20), (0.20, 0.16), (0.40, 0.11), (0.60, 0.075), (0.72, 0.05), (0.80, 0.035)]
 dd.CENTER_Z = [(-1.0, -0.04), (-0.85, -0.02), (-0.60, 0.0), (0.8, 0.0)]
 dd.Y_MELON = -2.0   # no beak
 
@@ -162,6 +163,26 @@ def ell(p, c, r):
     return 1.0 - nh.smoothstep(0.85, 1.05, d)
 
 
+Y_EYE = -0.872       # eye 0.065 L behind the snout, just above the corner of the mouth
+Y_GAPE = -0.862      # corner of the mouth
+
+
+def lip_r(y):
+    """Height of the mouth line (rel_z) along the head: nearly level from the snout tip back
+    to the corner of the mouth, a little below the head's mid-line."""
+    return -0.30 + 0.06 * nh.smoothstep(-1.0, Y_GAPE, y)
+
+
+def eye_patch(y, r):
+    t = (y + 0.795) / 0.088                       # -1 front .. 1 rear
+    if abs(t) > 1.2:
+        return 0.0
+    rc = 0.17 + 0.06 * t                          # rises gently toward the rear
+    hh = 0.20 * (1.0 - 0.45 * nh.smoothstep(-0.2, 1.0, t))    # blunt front, tapering rear
+    d = math.sqrt(t * t + ((r - rc) / hh) ** 2)
+    return 1.0 - nh.smoothstep(0.90, 1.03, d)
+
+
 def body_color(p, n):
     y = p.y
     if dd.outside(p) > 0.012 or y > dd.Y_PED + 0.02:
@@ -173,9 +194,10 @@ def body_color(p, n):
     r = dd.rel_z(p)
     # white chin, throat and belly band, narrowing between the flippers
     belly = -0.55 + 0.15 * nh.smoothstep(-0.6, -0.3, y) - 0.2 * nh.smoothstep(0.35, 0.7, y)
-    if y < -0.55:
-        belly = -0.35
-    k = 1.0 - nh.smoothstep(belly - 0.05, belly + 0.05, r)
+    if y < -0.55:   # the whole lower jaw is white, right up to the lip line
+        t = nh.smoothstep(-0.80, -0.87, y)
+        belly = -0.33 * (1.0 - t) + (lip_r(y) - 0.03) * t
+    k = 1.0 - nh.smoothstep(belly - 0.03, belly + 0.03, r)
     if -0.5 < y < -0.25:   # black between the flippers
         k *= nh.smoothstep(0.08, 0.25, abs(p.x) / max(dd.w(y), 1e-3)) * 0.2 + 0.8 * (r < -0.85)
     # white flank lobe: rises from the belly behind the flippers, its top edge climbing
@@ -185,9 +207,16 @@ def body_color(p, n):
         top -= 0.75 * nh.smoothstep(0.42, 0.49, y)
         lobe = (1.0 - nh.smoothstep(top - 0.04, top + 0.04, r)) * nh.smoothstep(-0.18, -0.10, y)
         k = max(k, lobe)
-    # white eye patch: an oval above and behind the eye, sloping up toward the rear
-    k = max(k, ell((y, r - 0.35 * (y + 0.71)), (-0.71, 0.33), (0.11, 0.15)))
+    # white eye patch (NOAA plate): a sharp-edged oval from just above-behind the eye (0.06 L)
+    # back to 0.15 L, blunt in front, narrowing and turning up slightly at the rear
+    k = max(k, eye_patch(y, r))
     col = nh.lerp(BLACK, WHITE, k)
+    # thin black lip line from the snout tip back to the corner of the mouth under the eye
+    if y < Y_GAPE + 0.01:
+        lip = (1.0 - nh.smoothstep(0.035, 0.07, abs(r - lip_r(y)))) * nh.smoothstep(Y_GAPE + 0.01, Y_GAPE - 0.01, y)
+        col = nh.lerp(col, BLACK, lip)
+    if y < -0.975 and r > lip_r(y):   # upper jaw tip dark, lower jaw white to the lip
+        col = nh.lerp(col, BLACK, nh.smoothstep(-0.975, -0.99, y))
     # grey saddle behind the dorsal fin: seen from above a chevron that wraps both sides of
     # the back from the fin's trailing edge and fades rearward, darker along the midline
     if -0.02 < y < 0.40:
@@ -197,6 +226,36 @@ def body_color(p, n):
         s *= 0.55 + 0.45 * nh.smoothstep(0.03, 0.30, abs(p.x) / max(dd.w(y), 1e-3))
         col = nh.lerp(col, SADDLE, 0.8 * s)
     return nh.lerp(col, nh.lerp(col, BLACK, 0.3), 0.15 * max(0.0, noise.noise(p * 12.0)))
+
+
+def refine(bm, fn, passes=2, thresh=0.2, region=lambda co: True):
+    """Splits the edges that cross a colour boundary (vertex colours differ by more than
+    thresh) so the black-and-white markings come out crisp instead of as zig-zags of
+    decimated triangles. region(co) limits it to part of the body."""
+    for _ in range(passes):
+        bm.normal_update()
+        col = {v: Vector(fn(v.co, v.normal)) for v in bm.verts}
+        edges = [e for e in bm.edges
+                 if (col[e.verts[0]] - col[e.verts[1]]).length > thresh
+                 and region(e.verts[0].co) and region(e.verts[1].co)]
+        if not edges:
+            break
+        bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
+        bmesh.ops.triangulate(bm, faces=bm.faces)
+
+
+def mouth_crease(bm, depth=0.0035, width=0.006):
+    """A shallow groove along the mouth line, from the snout tip to the corner of the mouth."""
+    bm.normal_update()
+    for v in bm.verts:
+        y = v.co.y
+        if y > Y_GAPE + 0.02 or dd.outside(v.co) > 0.01:
+            continue
+        hz = dd.hb(y)
+        d = abs(v.co.z - (dd.zc(y) + lip_r(y) * hz))
+        f = (1.0 - nh.smoothstep(0.0, width, d)) * nh.smoothstep(Y_GAPE + 0.02, Y_GAPE - 0.005, y)
+        if f > 0:
+            v.co = v.co - v.normal * depth * f
 
 
 def section(y, a):
@@ -210,17 +269,23 @@ def build():
     fins = [dorsal()] + [f(sg) for sg in (-1, 1) for f in (fluke_half, flipper)]
     for spec in fins:   # only the fin roots go through the voxel fuse: a smooth fillet
         parts.add(fin_root(*spec), grey)
-    fused = parts.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5, max_tris=MAX_TRIS - 4000)
+    fused = parts.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5, max_tris=MAX_TRIS - 9200)
     dd.skin_detail(fused)
+    # crisp markings: split the triangles along every colour edge (three times on the face)
+    refine(fused, body_color, passes=3, region=lambda co: co.y < -0.55)
+    refine(fused, body_color, passes=1, region=lambda co: co.y >= -0.55)
+    mouth_crease(fused)
 
     mb = nh.MeshBuilder()
     mb.add(fused, body_color)
     for spec in fins:   # the blades themselves stay crisp aerofoils (voxels would serrate them)
         mb.add(aero_fin(*spec), body_color)
-    for sg in (-1, 1):   # small eyes just above the mouth line, in front of the eye patch
-        y = -0.80
-        z = dd.zc(y) + dd.ht(y) * 0.02
-        mb.add(nh.ellipsoid((sg * dd.w(y) * 0.95, y, z), (0.010, 0.014, 0.010), subdivisions=2), (0.02, 0.02, 0.025))
+    for sg in (-1, 1):   # small eyes set into the skin just above the corner of the mouth,
+        y = Y_EYE         # under the front of the eye patch
+        rz = lip_r(y) + 0.13
+        a = math.asin(rz)
+        p = dd.section(y, a, 2.0)
+        mb.add(nh.ellipsoid((sg * (abs(p.x) - 0.003), y, p.z), (0.006, 0.011, 0.008), subdivisions=2), (0.02, 0.02, 0.025))
     y = -0.62   # blowhole
     mb.add(nh.ellipsoid((0, y, dd.zc(y) + dd.ht(y) - 0.002), (0.020, 0.007, 0.006), subdivisions=1), (0.05, 0.05, 0.06))
     return mb.to_object("OrcinusOrca", roughness=0.3)

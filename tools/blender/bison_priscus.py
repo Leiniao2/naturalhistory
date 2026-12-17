@@ -16,13 +16,14 @@ Output: Assets/Resources/Models/Species/BisonPriscus.fbx
 """
 
 import math  # noqa: F401
+import random
 
 import bmesh  # noqa: E402
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mathutils import Vector, noise  # noqa: E402,F401
+from mathutils import Matrix, Vector, noise  # noqa: E402,F401
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 
@@ -30,6 +31,8 @@ import nh_neo_quad as q  # noqa: E402
 BODY = (0.25, 0.16, 0.10)      # short-haired barrel and rump, dark chocolate brown
 CAPE = (0.36, 0.24, 0.13)      # long wool over the hump and shoulders, a little lighter and warmer
 DARK = (0.10, 0.07, 0.05)      # head, beard, throat and the long hair of the forelegs, near black
+MUZZLE = (0.15, 0.12, 0.11)    # bare, greyish-black skin of the nose pad and lips
+FACE = (0.16, 0.10, 0.07)      # dark-brown short wool of the face below the eyes
 
 
 def mane_line(L):
@@ -110,17 +113,8 @@ def bison_extra(b, L):
     # neck: thick and deep, no gap between the hump and the head
     n0, n1 = L.neck0, L.head0
     b.add(nh.ellipsoid(tuple(n0.lerp(n1, 0.5) + Vector((0, 0, 0.02))), (gy * 1.0, 0.20, gz * 0.95), subdivisions=3), DARK)
-    # head hair: a bonnet of curly wool over the skull and between the horns, cheek tufts
-    HL = s.head_len
-    hr = s.head_r
-    b.add(nh.ellipsoid(L.h(0.16, 0, 0.06), (hr[0] * 1.40, HL * 0.30, HL * 0.30), subdivisions=3), DARK)
-    for sx in (-1, 1):
-        b.add(nh.ellipsoid(L.h(0.36, sx * hr[0] / HL * 0.75, -0.08), (hr[0] * 0.55, HL * 0.22, HL * 0.28)), DARK)
-    # beard and throat hair hanging below the jaw and neck
-    chin = Vector(L.h(0.62, 0, -hr[1] / HL * 0.9))
-    b.add(nh.tube([tuple(chin + Vector((0, 0.06, 0.06))), tuple(chin + Vector((0, 0.06, -0.10))),
-                   tuple(chin + Vector((0, 0.08, -0.24)))], [0.085, 0.07, 0.035], sides=10, scale_xy=(0.75, 1.0)), DARK)
-    b.add(nh.ellipsoid(tuple(n0.lerp(n1, 0.6) - Vector((0, -0.02, gz * 0.75))), (0.12, 0.18, 0.16)), DARK)
+    # the face (see bison_head): woolly bonnet, broad brow, tapering face, bare muzzle, beard, ears
+    bison_head(b, L)
     # the forelegs' long hair, from the shoulder down to just above the knee
     r = s.leg_r[0]
     zt = s.leg_f
@@ -139,6 +133,65 @@ def bison_extra(b, L):
                       [r * 1.45, r * 1.2, r * 0.95], sides=12), BODY)
 
 
+def head_frame(L):
+    """Rotation whose local x, y, z are the head's sideways, forward (down the face) and up
+    (out of the forehead) axes, for ellipsoids that follow the hanging head."""
+    X = Vector((1, 0, 0))
+    return Matrix((X, L.F, L.U)).transposed()
+
+
+def bison_head(b, L):
+    """A bison face, after head-on and profile photos of wisent and plains bison bulls and the
+    steppe-bison restorations: a big rounded cap of curly wool over the poll and forehead (wider
+    than the face, the horns rising out of its sides, a forelock hanging down between the eyes and
+    bulging forward of the face in profile), the face narrowing below the eyes to a bare, rounded
+    muzzle about a third of the bonnet's width, small ears half hidden in the wool under the
+    horns, woolly jowls behind the eyes and a long beard from the chin back along the throat."""
+    s = L.s
+    HL = s.head_len
+    R = head_frame(L)
+    rng = random.Random(7)
+
+    def ell(t, sd, u, rx, ra, ru, col=DARK, sub=3):
+        b.add(nh.ellipsoid(L.h(t, sd, u), (rx, ra, ru), subdivisions=sub, rotation=R), col)
+
+    # bonnet: the main cap of wool over poll and forehead, between and around the horn roots
+    ell(0.12, 0, 0.16, 0.185, 0.125, 0.150)
+    # forelock: hangs down the forehead to between the eyes, standing proud of the face
+    ell(0.35, 0, 0.30, 0.085, 0.11, 0.075)
+    # crown wool behind the horns, so the bonnet runs into the neck mane without a step
+    ell(0.02, 0, 0.02, 0.17, 0.14, 0.17)
+    # woolly jowls behind and below the eyes, widening the upper face
+    for sx in (-1, 1):
+        ell(0.40, sx * 0.20, -0.32, 0.05, 0.12, 0.09)
+        ell(0.26, sx * 0.28, -0.24, 0.05, 0.09, 0.09)
+        # orbits: the eyes sit on low bulges at the widest point of the face, under the bonnet's edge
+        ell(0.46, sx * 0.24, 0.09, 0.035, 0.05, 0.045)
+    # face below the eyes: a broad, flat-fronted bridge narrowing to the muzzle
+    ell(0.60, 0, 0.10, 0.090, 0.20, 0.075)
+    ell(0.80, 0, 0.05, 0.068, 0.12, 0.075)
+    # bare muzzle: a deep, rounded nose pad with the upper lip under it, the chin behind
+    ell(0.95, 0, 0.02, 0.078, 0.07, 0.080, MUZZLE)
+    ell(0.98, 0, -0.10, 0.052, 0.045, 0.040, MUZZLE)
+    ell(0.90, 0, -0.20, 0.045, 0.07, 0.045)
+    # ears: small leaves sticking out sideways and down from the wool under the horns
+    e = 0.085
+    for sx in (-1, 1):
+        base = Vector(L.h(0.27, sx * 0.36, -0.10))
+        tip = base + Vector((sx * e * 0.95, -e * 0.15, -e * 0.30))
+        b.add(nh.tube([tuple(base), tuple(base.lerp(tip, 0.5)), tuple(tip)], [e * 0.34, e * 0.30, e * 0.08],
+                      sides=8, scale_xy=(0.45, 1.0)), DARK)
+    # lower jaw: a straight, deep jaw line under the face, so the profile has no notch behind the chin
+    ell(0.62, 0, -0.26, 0.075, 0.20, 0.07)
+    # beard: hangs from under the jaw and chin, longest just behind the chin, running back into the
+    # throat hair
+    chin = Vector(L.h(0.80, 0, -0.30))
+    back = -L.F
+    for i in range(6):
+        k = i / 5
+        p = chin + back * (0.30 * k) + Vector((0, 0, -0.10 - 0.04 * math.sin(k * math.pi)))
+        b.add(nh.ellipsoid(tuple(p), (0.045 - 0.008 * k, 0.07, 0.12 - 0.02 * k), subdivisions=3), DARK)
+
 def coat(co, n, c, s):
     """Colour by region: the dark head, beard and leg hair, the tawny cape ending in a clear
     line behind the shoulders, the shorter, darker brown body."""
@@ -152,21 +205,41 @@ def coat(co, n, c, s):
     if co.z < s.leg_h * 0.7:                                             # lower legs dark
         c = nh.lerp(c, DARK, nh.smoothstep(s.leg_h * 0.7, s.leg_h * 0.45, co.z))
     c = nh.lerp(c, nh.lerp(c, (0.0, 0.0, 0.0), 0.5), 0.35 * max(0.0, noise.noise(Vector(co) * 6.0)))
+    t = head_t(L, co)
+    if t > 0.45:   # the face below the eyes a little browner than the black bonnet, then the bare muzzle
+        c = nh.lerp(c, FACE, 0.6 * nh.smoothstep(0.45, 0.62, t))
+        c = nh.lerp(c, MUZZLE, nh.smoothstep(0.86, 0.91, t))
     return c
+
+
+def head_t(L, co):
+    """Position along the head axis (0 at the back of the skull, 1 at the snout tip), or -1 off the head."""
+    d = Vector(co) - L.hb
+    t = d.dot(L.F) / L.s.head_len
+    if (d - L.F * d.dot(L.F)).length > L.s.head_r[1] * 1.6:
+        return -1.0
+    return t
 
 
 def shag(co, s):
     """Long, shaggy hair inside the mane, short on the barrel, rump and hind legs."""
     L = q.Layout(s)
     edge = mane_line(L)(co.z)
-    return 0.25 + 0.75 * nh.smoothstep(edge + 0.05, edge - 0.05, co.y)
+    bare = nh.smoothstep(0.80, 0.88, head_t(L, co))   # the muzzle is bare skin
+    return (0.25 + 0.75 * nh.smoothstep(edge + 0.05, edge - 0.05, co.y)) * (1.0 - bare)
 
 
-def nose(mb, L, surf, size=0.022, col=(0.05, 0.04, 0.04)):
-    """Dark nose pad at the tip of the muzzle."""
-    for sx in (-1, 1):  # the two nostrils on the broad, dark muzzle
-        p, n = surf.hit(L.h(0.9, sx * 0.09, 0.0), L.F)
-        mb.add(nh.ellipsoid(tuple(p - n * size * 0.3), (size, size * 0.8, size * 0.8), subdivisions=2), col)
+def nose(mb, L, surf, size=0.022, col=(0.02, 0.015, 0.015)):
+    """The two nostrils: dark, slanting commas on the front corners of the broad nose pad."""
+    R = head_frame(L)
+    for sx in (-1, 1):
+        p, n = surf.hit(L.h(0.80, sx * 0.055, 0.02), L.F + L.U * 0.25 + Vector((sx * 0.25, 0, 0)))
+        rot = R @ Matrix.Rotation(sx * 0.45, 3, 'Z')
+        mb.add(nh.ellipsoid(tuple(p - n * size * 0.35), (size * 0.55, size * 0.6, size * 1.15), subdivisions=2,
+                            rotation=rot), col)
+    # mouth line: a dark crease under the nose pad, across the front of the muzzle
+    p, n = surf.hit(L.h(0.84, 0, -0.10), L.F)
+    mb.add(nh.ellipsoid(tuple(p - n * 0.006), (0.045, 0.008, 0.008), subdivisions=2, rotation=R), col)
 
 
 SPEC = q.Spec(
@@ -175,16 +248,16 @@ SPEC = q.Spec(
     hump=0.0,
     leg_r=(0.082, 0.062), leg_taper=0.70, foot="hoof", foot_r=1.1, stride=0.12,
     neck_len=0.22, neck_angle=-22, neck_r=(0.25, 0.23),
-    head_len=0.40, head_r=(0.16, 0.17), snout_r=(0.12, 0.095), head_pitch=68, cranium=1.1,
-    eye_t=0.34, eye_u=0.35,
-    ears="point", ear_size=0.045, mane=0.0, beard=0.0,
+    head_len=0.40, head_r=(0.16, 0.17), snout_r=(0.07, 0.085), head_pitch=60, cranium=1.0,
+    eye_t=0.46, eye_u=0.22, eye_r=0.028,
+    ears="none", ear_size=0.045, mane=0.0, beard=0.0,
     tail_len=0.42, tail_r=0.028, tail_tuft=0.05, tail_droop=0.95,
-    horns=[dict(t=0.17, s=sx * 0.42, u=0.02, len=0.56, r=0.066, tip=0.008, dir=(sx * 1, -0.15, -0.40),
+    horns=[dict(t=0.17, s=sx * 0.36, u=0.02, len=0.56, r=0.066, tip=0.008, dir=(sx * 1, -0.15, -0.40),
                 bend=(-sx * 1.5, -0.45, 2.0), color=(0.40, 0.36, 0.30), tip_color=(0.07, 0.06, 0.05),
                 surface=False) for sx in (-1, 1)],
     coat=BODY, dark=(0.12, 0.08, 0.05), pale=(0.26, 0.18, 0.12), countershade=0.35,
     mane_col=DARK, leg_col=DARK,
-    pattern=coat, extra=bison_extra, extra_details=lambda mb, L, surf: nose(mb, L, surf, 0.022),
+    pattern=coat, extra=bison_extra, extra_details=lambda mb, L, surf: nose(mb, L, surf, 0.036),
     shag=0.022, shag_mask=shag, voxel=0.018, max_tris=7000,
 )
 

@@ -24,6 +24,7 @@
   up at ~30 deg; tail long and thin (~1/4 of total).
 - Legs short but not stubby: belly clearance ~0.35-0.4 of shoulder height; semi-digitigrade,
   four functional toes (5th front vestigial), small hooves.
+- Face landmarks (Merycoidodon skulls AMNH/WDC; pig / peccary and sheep as the living face analogues): short deep face, large orbits under a brow, deep lower jaw with a rounded angle (jowls), small pig-like nose pad with forward nostrils, lip line, pointed ears.
 
 ## 6. Surface
 - Short hair (inferred). Normal map only.
@@ -53,3 +54,6 @@
 - r5: straight-profile wedge muzzle (muzzle="carnivore", snout 0.6) with a deep jaw (jaw_r 0.3), as the
   skulls and the Commons "Oreodonts" restoration; nose pad smaller. Commons "Oreodonts" drawing
   (three-quarter, life) added as second source.
+
+## Model log
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes (0.075) under a brow, shorter face (snout 0.6 -> 0.5), jowls, pig-like nose disc with nostrils, lip line, cupped pointed ears. Face 1 -> 2. Tris 12.5k -> 15.3k.

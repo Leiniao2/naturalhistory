@@ -51,7 +51,7 @@ groups = {
  "Cystoid":B+["Echinoderm"], "Eocrinoid":B+["Echinoderm"],
  "Desmostylian":PLAC+["Afrothere"],
  "Dinocerate":PLAC+["Ungulate"],
- "Early bee":ART+["Insect","Terrestrial arthropod"],
+ "Aculeate wasp":ART+["Insect","Terrestrial arthropod"],
  "Edaphosaurid synapsid":AMN+["Synapsid"],
  "Eldonid":B+["Echinoderm","Hemichordate"],
  "Embrithopod":PLAC+["Afrothere"],
@@ -968,7 +968,7 @@ EXTRA_TAGS = {
  "Crocodilian": ["Crocodilian", "Crocodyliform", "Early crocodylomorph", "Phytosaur"],
  "Rookery": ["Pinniped"],
  "Crown bird": [g for g, t in groups.items() if "Bird" in t and g != "Avialan"],
- "Holometabolous": ["Ant", "Bee", "Beetle", "Butterfly", "Early bee", "Early beetle", "Flea", "Fly", "Lacewing"],
+ "Holometabolous": ["Ant", "Bee", "Beetle", "Butterfly", "Aculeate wasp", "Early beetle", "Flea", "Fly", "Lacewing"],
  "Cynodont": ["Cynodont therapsid", "Therocephalian therapsid"],
  "Insectivore": ["Gymnure", "Leptictid"],
 }

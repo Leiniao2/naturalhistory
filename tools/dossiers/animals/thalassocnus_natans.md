@@ -53,3 +53,8 @@ Measured on restoration 07 (T. carolomartini, Commons, standing) and NHM dorsal 
 
 ## 11. Data problems
 - None found. sizeCm 250, Neogene, mapHip 0.42 and the description agree with the sources.
+
+## Face
+Face references: the Boersma/NHM painting (head-on face of the lying animal, three-quarter front of the standing one), the Commons restorations 07 (side) and 06 (three-quarter side), and the skull photos 02/04 (lateral). No head-on photo of a skull or mount was found.
+Landmarks: a long, low head shaped like a tapir's, with a nearly straight top line. The snout tip turns down and is slightly broadened and rounded (the cropping pad), with the nostrils on its front. The lower jaw is long and deep and ends a little behind the upper tip, and a clear gape line runs back to below the front of the eye. A deep jugal cheek sits below and behind the eye. The eye is small, about 0.08 head lengths above the axis and 0.28 head lengths along it, or about 0.6 of the head length back from the tip. The ear is a small round pinna behind and above the eye. All of these are inferred from restorations and the skull.
+Model (face rework 2026-12-14): the head is now lofted in the species script from egg-shaped rings, with a separate lower jaw and a dark recessed gape strip. The builder's skull is shrunk inside it. The rework also adds a deep cheek flange, a small eye (r 0.014) under a low orbital rim, small rounded ears and sunk nostrils. Before, the snout ended in a swollen bulb, the eye was a bead with a floating lid, the ears were spikes and there was no mouth line. The body is unchanged.

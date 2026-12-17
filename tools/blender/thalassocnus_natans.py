@@ -80,33 +80,98 @@ def extra(b, L):
     end = pts[-1] + (d + Vector((0, 0, -0.25))).normalized() * s.tail_len * 0.28
     b.add(nh.tube([tuple(pts[-2]), tuple(pts[-1]), tuple(end)], [s.tail_r * 0.55, s.tail_r * 0.4, s.tail_r * 0.08],
                   sides=10), c)
-    # downturned premaxilla: the snout tip drops over the front of the lower jaw as a broad, flat
-    # spatula (the cropping pad)
-    HL = s.head_len
-    tip = Vector(L.h(1.0, 0, -0.07))
-    b.add(nh.tube([L.h(0.82, 0, -0.01), tuple(tip), tuple(tip + Vector((0, -HL * 0.05, -HL * 0.09)))],
-                  [s.snout_r[1] * 0.95, s.snout_r[1] * 0.85, s.snout_r[1] * 0.55], sides=12, scale_xy=(1.45, 0.8)),
-          s.skin)
-    # deep jugal flange under the eye and the masseter over it: the sloth's deep cheek
-    for sx in (-1, 1):
-        b.add(nh.ellipsoid(L.h(0.36, sx * s.head_r[0] / HL * 0.75, -0.13), (s.head_r[0] * 0.35, HL * 0.16, s.head_r[1] * 0.75)), c)
-    # deep lower jaw (long mandibular spout under the snout)
-    b.add(nh.tube([L.h(0.30, 0, -0.20), L.h(0.62, 0, -0.17), L.h(0.93, 0, -0.14)],
-                  [s.head_r[1] * 0.7, s.head_r[1] * 0.55, s.snout_r[1] * 0.6], sides=12, scale_xy=(1.15, 1.0)), c)
+    head(b, L)
 
+
+# ---------------------------------------------------------------- face
+# The head is lofted here (the builder's own cranium/snout are shrunk inside it, see SPEC):
+# a long, low, tapir-like skull, straight on top, with the deep jugal cheek under the eye and a
+# downturned, slightly broadened snout tip (the cropping pad), over a long, deep lower jaw that
+# stops short of the tip. A dark gape line separates the jaws back to the corner of the mouth
+# (refs: Commons restorations 07 and 06, Boersma/NHM painting, skull photos 02/04).
+# Rings: (t along the head axis, u centre, half width, half height above, half height below), all
+# in head lengths.
+UPPER = [(-0.10, 0.02, 0.19, 0.19, 0.20), (0.06, 0.03, 0.22, 0.21, 0.17), (0.24, 0.02, 0.215, 0.185, 0.13),
+         (0.42, 0.00, 0.15, 0.145, 0.095), (0.60, -0.02, 0.11, 0.115, 0.08), (0.78, -0.04, 0.105, 0.105, 0.075),
+         (0.91, -0.075, 0.14, 0.095, 0.075), (0.985, -0.11, 0.125, 0.07, 0.06), (1.01, -0.125, 0.06, 0.04, 0.035)]
+LOWER = [(0.10, -0.19, 0.17, 0.11, 0.12), (0.30, -0.185, 0.145, 0.085, 0.10), (0.50, -0.175, 0.105, 0.075, 0.08),
+         (0.70, -0.18, 0.09, 0.06, 0.065), (0.86, -0.195, 0.08, 0.05, 0.05), (0.93, -0.215, 0.045, 0.03, 0.03)]
+
+
+def loft(L, rings, sides=18):
+    """A closed tube through egg-shaped rings in the head frame (x across, U up)."""
+    import math
+    import bmesh
+    HL = L.s.head_len
+    X = Vector((1, 0, 0))
+    bm = bmesh.new()
+    loops = []
+    for t, u, w, ht, hb in rings:
+        c = Vector(L.h(t, 0, u))
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            sn = math.sin(a)
+            ring.append(bm.verts.new(c + X * (math.cos(a) * w * HL) + L.U * (sn * (ht if sn > 0 else hb) * HL)))
+        loops.append(ring)
+    for a, c in zip(loops, loops[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], c[j], c[k]])
+    bm.faces.new(list(reversed(loops[0])))
+    bm.faces.new(loops[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def head(b, L):
+    s = L.s
+    HL = s.head_len
+    c = s.coat
+    b.add(loft(L, UPPER), c)
+    b.add(loft(L, LOWER), c)
+    # dark gape: a thin, recessed strip between the jaws from the corner of the mouth to the tip
+    gape = [(0.46, -0.11, 0.07, 0.01, 0.01), (0.62, -0.125, 0.075, 0.012, 0.012), (0.80, -0.145, 0.08, 0.014, 0.014),
+            (0.93, -0.175, 0.05, 0.012, 0.012)]
+    b.add(loft(L, gape, sides=10), (0.07, 0.05, 0.04))
+    for sx in (-1, 1):
+        # deep jugal flange / masseter: the sloth's deep cheek below and behind the eye
+        b.add(nh.ellipsoid(L.h(0.24, sx * 0.15, -0.11), (HL * 0.075, HL * 0.17, HL * 0.12)), c)
+        # small rounded ear behind and above the eye, turned outward-back
+        e = s.ear_size
+        base = Vector(L.h(-0.03, sx * 0.19, 0.08))
+        b.add(nh.ellipsoid(tuple(base + Vector((sx * e * 0.35, e * 0.2, e * 0.2))), (e * 0.32, e * 0.5, e * 0.5)), c)
+        # low orbital rim over the small eye, so the lid sits on skin
+        b.add(nh.ellipsoid(L.h(0.28, sx * 0.165, 0.115), (HL * 0.045, HL * 0.09, HL * 0.035)), c)
+
+
+def face_details(mb, L, surf):
+    """Nostrils: two dark, sunk slits on the front of the downturned snout tip."""
+    HL = L.s.head_len
+    for sx in (-1, 1):
+        o = Vector(L.h(0.9, sx * 0.035, -0.115))
+        p, n = surf.hit(o, L.F + Vector((sx * 0.35, 0, 0)))
+        mb.add(nh.ellipsoid(tuple(p - n * HL * 0.012), (HL * 0.016, HL * 0.016, HL * 0.022)), (0.04, 0.03, 0.03))
+
+
+def details(mb, L, surf):
+    claws(mb, L, surf)
+    face_details(mb, L, surf)
 
 SPEC = q.Spec(
     name="ThalassocnusNatans",
     leg_f=0.46, leg_h=0.60, length=0.95, girth=(0.30, 0.27), belly=1.12,
     leg_r=(0.078, 0.085), leg_taper=0.70, foot="knuckle", foot_r=1.35, stride=0.10,
     neck_len=0.40, neck_angle=20, neck_r=(0.16, 0.105),
-    head_len=0.40, head_r=(0.095, 0.125), snout_r=(0.06, 0.055), head_pitch=26, cranium=1.1, jaw=0.0,
-    eye_t=0.30, eye_u=0.30,
-    ears="round", ear_size=0.035,
+    # the builder's skull is shrunk inside the lofted head (head()); head_r[1] / head_len * eye_u
+    # puts the eye 0.08 head lengths above the axis
+    head_len=0.40, head_r=(0.05, 0.06), snout_r=(0.012, 0.012), head_pitch=26, cranium=1.0, jaw=0.0,
+    eye_t=0.28, eye_u=0.53, eye_r=0.014,
+    ears="none", ear_size=0.04,
     tail_len=0.88, tail_r=0.13, tail_droop=0.42,
     coat=(0.34, 0.27, 0.20), dark=(0.21, 0.16, 0.12), pale=(0.50, 0.42, 0.33), skin=(0.24, 0.21, 0.18),
     shag=0.009, voxel=0.017, max_tris=6500,
-    extra=extra, extra_details=claws,
+    extra=extra, extra_details=details,
 )
 
 if __name__ == "__main__":

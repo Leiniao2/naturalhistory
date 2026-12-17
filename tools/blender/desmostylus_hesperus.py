@@ -20,8 +20,11 @@ Usage:
 Output: Assets/Resources/Models/Species/DesmostylusHesperus.fbx
 """
 
+import math
 import sys
 from pathlib import Path
+
+import bmesh
 
 from mathutils import Vector
 
@@ -81,31 +84,154 @@ def _hand(b, s, wrist, r, sx, front):
         s._claws.append((tip, Vector((ax * 0.4, -1, -0.35)).normalized(), fr * 0.32))
 
 
-def _muzzle(b, L):
-    """Broad, squared, fleshy muzzle over the flared rostrum, and the long, deep, downturned
-    chin of the mandibular symphysis that carries the lower tusks."""
+def _loft(L, rows, sides=20):
+    """A closed tube along the head axis through rows of (t, u, half-width, top, bottom) in metres
+    (t along the head, u up from the axis): an egg-shaped cross-section per row (flatter top or
+    deeper bottom), so the skull is not a round tube."""
+    HL = L.s.head_len
+    bm = bmesh.new()
+    rings = []
+    for t, u, w, ht, hb in rows:
+        c = Vector(L.h(t, 0, u / HL))
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            sa = math.sin(a)
+            hgt = ht if sa > 0 else hb
+            # superellipse-ish: a little fuller than an ellipse at the shoulders of the section
+            ca = math.cos(a)
+            x = math.copysign(abs(ca) ** 0.85, ca) * w
+            z = math.copysign(abs(sa) ** 0.9, sa) * hgt
+            ring.append(bm.verts.new(c + Vector((x, 0, 0)) + L.U * z))
+        rings.append(ring)
+    for a, c in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], c[j], c[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _neck_head(b, L):
+    """Neck and the long, deep desmostylian head (skull: Desmostylus mounts in NMNS Tokyo and
+    the ROM; flesh after N. Tamura 2021): a low, flat-topped cranium with very wide, deep
+    zygomatic arches; small eyes set high under a brow ridge; a long rostrum, narrowest at
+    two-thirds of its length and flaring again into a broad, blunt, fleshy muzzle with the
+    nostrils on top near the tip; heavy upper-lip pads hanging over a deep, spoon-shaped lower
+    jaw; a long mouth line rising slightly to the back; tusks in both jaws."""
     s = L.s
     c = q.colour_of(s, q.COAT)
     sk = q.colour_of(s, q.SKIN)
     HL = s.head_len
-    sr = s.snout_r
-    # flared upper lip pads either side of the rostrum tip (hippo / tapir-like square muzzle)
+
+    def P(t, x=0.0, u=0.0):
+        return L.h(t, x / HL, u / HL)
+
+    n0, n1 = L.neck0, L.head0
+    mid = (n0 + n1) * 0.5 + Vector((0, 0, s.neck_r[1] * 0.25))
+    b.add(nh.tube([tuple(n0 - L.neck_dir * s.neck_r[0] * 0.5), tuple(mid), tuple(n1)],
+                  [s.neck_r[0], (s.neck_r[0] + s.neck_r[1]) * 0.5, s.neck_r[1]], sides=16,
+                  scale_xy=(0.85, 1.0)), c)
+    # whole head, jaws closed, as one loft (t, u, half-width, top, bottom): cranium, rostrum and
+    # muzzle above, the deep mandible below; the mouth line is painted (_gape)
+    b.add(_loft(L, [
+        (-0.02, 0.01, 0.12, 0.12, 0.13),
+        (0.10, 0.02, 0.15, 0.145, 0.19),
+        (0.24, 0.015, 0.155, 0.14, 0.205),
+        (0.38, 0.0, 0.13, 0.12, 0.19),
+        (0.54, -0.012, 0.108, 0.10, 0.172),
+        (0.68, -0.022, 0.10, 0.092, 0.162),
+        (0.80, -0.026, 0.112, 0.098, 0.157),
+        (0.90, -0.03, 0.118, 0.095, 0.14),
+        (0.98, -0.036, 0.10, 0.078, 0.115),
+        (1.03, -0.04, 0.055, 0.04, 0.06),
+    ], sides=24), c)
+    # zygomatic arches: the skull is widest here, behind and below the eyes
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(L.h(0.94, sx * sr[0] / HL * 0.6, -0.005), (sr[0] * 0.6, sr[1] * 0.95, sr[1] * 0.8)), sk)
-    b.add(nh.ellipsoid(L.h(0.80, 0, -0.01), (sr[0] * 0.95, HL * 0.16, sr[1] * 0.95)), c)
-    # deep mandible and chin
-    b.add(nh.ellipsoid(L.h(0.36, 0, -s.head_r[1] / HL * 0.7), (s.head_r[0] * 0.75, HL * 0.24, s.head_r[1] * 0.5)), c)
-    b.add(nh.ellipsoid(L.h(0.84, 0, -sr[1] / HL * 0.95), (sr[0] * 0.85, HL * 0.15, sr[1] * 0.55)), sk)
-    # barrel: the trunk is widest at mid-belly and narrows to the chest and rump (egg-shaped from above)
+        b.add(nh.ellipsoid(P(0.25, sx * 0.128, -0.05), (0.05, HL * 0.19, 0.08)), c)
+        # brow ridge over the small eye
+        b.add(nh.ellipsoid(P(0.33, sx * 0.095, 0.095), (0.045, HL * 0.09, 0.028)), c)
+        # heavy upper-lip pads hanging over the jaw at the muzzle
+        b.add(nh.ellipsoid(P(0.86, sx * 0.068, -0.07), (0.06, HL * 0.15, 0.052)), sk)
+        # cheek / masseter over the back of the jaw
+        b.add(nh.ellipsoid(P(0.19, sx * 0.105, -0.085), (0.055, HL * 0.14, 0.072)), c)
+        # small rounded ears high behind the eyes
+        e = s.ear_size
+        base = Vector(P(0.05, sx * 0.105, 0.115))
+        b.add(nh.ellipsoid(tuple(base + Vector((sx * e * 0.25, e * 0.15, e * 0.35))), (e * 0.42, e * 0.22, e * 0.5)), c)
+    # upper-lip edge: a soft rounded ridge along the mouth line that overhangs the lower jaw and
+    # curves down round the muzzle (casts the shadow line of the closed mouth)
+    for sx in (-1, 1):
+        pts, rr = [], []
+        for t, x, r in ((0.30, 0.125, 0.008), (0.42, 0.122, 0.016), (0.56, 0.108, 0.02), (0.70, 0.102, 0.022),
+                        (0.82, 0.112, 0.024), (0.92, 0.105, 0.022), (0.99, 0.068, 0.018)):
+            gu = -0.087 - 0.012 * t - 0.03 * nh.smoothstep(0.7, 0.95, t) + 0.012
+            pts.append(P(t, sx * x, gu))
+            rr.append(r)
+        b.add(nh.tube(pts, rr, sides=10), sk)
+    # throat: fills between the back of the jaw and the neck
+    b.add(nh.ellipsoid(P(0.02, 0, -0.13), (0.11, HL * 0.14, 0.085)), c)
+    # nostril pad on top of the muzzle tip
+    b.add(nh.ellipsoid(P(0.93, 0, 0.035), (0.075, HL * 0.07, 0.04)), sk)
+
+
+def _barrel(b, L):
+    """Barrel: the trunk is widest at mid-belly and narrows to the chest and rump (egg-shaped
+    from above)."""
+    s = L.s
+    c = q.colour_of(s, q.COAT)
     gy, gz = s.girth
     b.add(nh.ellipsoid((0, s.length * 0.05, L.axis_z(0) - gz * 0.05), (0.40, s.length * 0.40, gz * 1.02),
                        subdivisions=3), c)
-    # zygomatic arches / cheeks: the skull is wide behind the eyes
+
+
+def _face_details(mb, L, surf):
+    """Nostril slits on top of the muzzle tip."""
+    s = L.s
+    HL = s.head_len
+    dark = tuple(x * 0.35 for x in q.colour_of(s, q.SKIN))
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(L.h(0.30, sx * s.head_r[0] / HL * 0.85, -0.02), (s.head_r[0] * 0.42, HL * 0.17, s.head_r[1] * 0.42)),
-              c)
+        o = Vector(L.h(0.92, sx * 0.04 / HL, 0.0))
+        p, n = surf.hit(o, tuple(L.U))
+        mb.add(nh.ellipsoid(tuple(p - n * 0.006), (0.011, 0.022, 0.009), subdivisions=2), dark)
+    # mouth line: a thin dark crease laid on the skin along the gape, under the lip edge
+    for sx in (-1, 1):
+        pts = []
+        for i in range(15):
+            t = 0.28 + 0.70 * i / 14
+            gu = -0.087 - 0.012 * t - 0.03 * nh.smoothstep(0.7, 0.95, t) - 0.012
+            w = 0.25 if t < 0.95 else 0.12
+            p, n = surf.near(Vector(L.h(t, sx * w / HL, gu / HL)))
+            pts.append(tuple(p - n * 0.002))
+        mb.add(nh.tube(pts, [0.003] + [0.0055] * 13 + [0.004], sides=6), dark)
 
 
+def _gape(co, n, c, s):
+    """Darkens the skin along the mouth line (the gape between the upper-lip pads and the lower
+    jaw), and pales the muzzle a little."""
+    L = _LAYOUT[0]
+    d = Vector(co) - L.hb
+    t = d.dot(L.F) / s.head_len
+    if t < 0.05 or t > 1.08:
+        return c
+    u = d.dot(L.U)
+    x = abs(co[0])
+    gu = -0.087 - 0.012 * t - 0.03 * nh.smoothstep(0.7, 0.95, t)
+    k = nh.smoothstep(0.026, 0.006, abs(u - gu)) * nh.smoothstep(0.03, 0.07, x if t < 0.95 else 0.08)
+    k *= nh.smoothstep(0.30, 0.45, t) * 0.8
+    c = nh.lerp(c, tuple(v * 0.35 for v in c), k)
+    m = nh.smoothstep(0.72, 0.95, t) * 0.4
+    return nh.lerp(c, s.skin, m)
+
+
+def _muzzle(b, L):
+    _barrel(b, L)
+
+
+q.neck_head = _neck_head
+_LAYOUT = []
 q.leg_front = _leg_front
 q.leg_hind = _leg_hind
 
@@ -115,19 +241,24 @@ SPEC = q.Spec(
     leg_r=(0.095, 0.10), leg_taper=0.8, foot="plantigrade", foot_r=1.7, stride=0.12,
     neck_len=0.12, neck_angle=8, neck_r=(0.24, 0.19),
     head_len=0.60, head_r=(0.165, 0.165), snout_r=(0.13, 0.10), head_pitch=12, jaw=1.0,
-    eye_t=0.30, eye_u=0.45, eye_r=0.018,
-    ears="round", ear_size=0.045,
+    eye_t=0.33, eye_u=0.45, eye_r=0.016,
+    ears="none", ear_size=0.045,
     lips=0.0,
     tail_len=0.16, tail_r=0.045, tail_droop=0.75,
-    tusks=[dict(t=0.97, s=sx * 0.075, u=-0.10, dir=(sx * 0.12, -1, -0.45), len=0.12, r=0.022, tip=0.008)
+    # upper tusks from the front of the upper jaw, down and forward; lower tusks procumbent
+    tusks=[dict(t=0.95, s=sx * 0.10, u=-0.14, dir=(sx * 0.10, -1, -0.55), len=0.085, r=0.018, tip=0.007)
            for sx in (-1, 1)]
-         + [dict(t=0.94, s=sx * 0.05, u=-0.24, dir=(sx * 0.10, -1, 0.05), len=0.12, r=0.02, tip=0.008)
+         + [dict(t=0.96, s=sx * 0.067, u=-0.20, dir=(sx * 0.08, -1, 0.12), len=0.11, r=0.017, tip=0.007)
             for sx in (-1, 1)],
     coat=(0.33, 0.30, 0.27), dark=(0.22, 0.20, 0.18), pale=(0.50, 0.46, 0.42), skin=(0.36, 0.31, 0.29),
     countershade=0.35,
     voxel=0.019, max_tris=4300,
     extra=_muzzle,
+    extra_details=_face_details,
+    pattern=_gape,
 )
+
+_LAYOUT.append(q.Layout(SPEC))
 
 if __name__ == "__main__":
     q.main(SPEC)

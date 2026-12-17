@@ -34,8 +34,10 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
+import nh_foil as nf  # noqa: E402
 
-VOXEL = 0.021           # body remesh resolution (sets the triangle budget)
+VOXEL = 0.013           # body remesh resolution (was 0.021: sawtooth on thin fin edges)
+BODY_TRIS = 15500       # decimated to this after the fine remesh
 JAW_VOXEL = 0.016
 JAW_OPEN = math.radians(9)
 
@@ -290,6 +292,25 @@ def pectoral(sign):
     return fin_slab(pts, th, frame)
 
 
+def pectoral_foil(sign):
+    """The same falcate pectoral as a smooth aerofoil loft (nh_foil), added after the body fuse:
+    the voxel remesh left a sawtooth on its thin trailing edge. Root sunk into the flank."""
+    droop = math.radians(24)
+    y0 = -0.56
+    o = Vector((sign * w(y0) * 0.62, y0, zc(y0) - hb(y0) * 0.50))
+    span = Vector((sign * math.cos(droop), 0.0, -math.sin(droop)))
+    L = 0.50
+    st = []
+    n = 12
+    for i in range(n + 1):
+        s = i / n
+        le = 0.365 * s - 0.035 * math.sin(math.pi * s)                 # convex leading edge, swept
+        te = 0.19 + (0.365 - 0.19) * s + 0.025 * math.sin(math.pi * s)  # falcate trailing edge
+        c = (te - le) * math.sqrt(max(0.0, 1.0 - s ** 5))               # rounded tip
+        st.append((L * s, le, le + max(c, 0.004)))
+    return nf.foil(o, (0, 1, 0), span, st, 0.05, rows=18, nc=10)
+
+
 def pelvic(sign):
     droop = math.radians(35)
 
@@ -449,6 +470,7 @@ def skin_detail(bm, with_gills=True):
         d = noise.noise(p * 55.0) * 0.0012 + noise.noise(p * 23.0 + Vector((3, 1, 2))) * 0.0014
         if with_gills:
             d -= gill_amount(p) * 0.009
+        d *= 1.0 - nh.smoothstep(0.005, 0.03, fin_distance(p))  # no grain on the thin fins (edge jitter)
         v.co = p + v.normal * d
 
 
@@ -557,10 +579,10 @@ def build_body():
     parts.add(small_fin(0.53, 0.60, zc(0.56) - hb(0.56) + 0.02, 0.048, 0.03, up=False), grey)
     parts.add(caudal(), grey)
     for sg in (-1, 1):
-        parts.add(pectoral(sg), grey)
         parts.add(pelvic(sg), grey)
         parts.add(keel(sg), grey)
-    fused = parts.fuse(voxel=VOXEL, smooth=7, smooth_factor=0.5)
+    # finer remesh then decimate: the thin fin trailing edges no longer come out sawtoothed
+    fused = parts.fuse(voxel=VOXEL, smooth=7, smooth_factor=0.5, max_tris=BODY_TRIS)
     skin_detail(fused)
     return fused
 
@@ -600,6 +622,7 @@ def build():
 
     for sg in (-1, 1):
         mb.add(eye(sg), EYE)
+        mb.add(pectoral_foil(sg), body_color)
 
     obj = mb.to_object("CarcharodonHastalis", roughness=0.45)
     return obj

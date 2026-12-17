@@ -50,10 +50,14 @@ def otter_extra(b, L):
 
 def otter_neck_head(b, L):
     """Replaces the builder's ungulate-style neck and head (nh_neo_quad.neck_head) for this
-    species: a thick, short otter neck about as wide as the head, and a broad, flat-topped
-    otter head - wide cranium, short blunt muzzle with puffy whisker pads, a big dark nose pad,
-    a shallow chin, and small round ears set low on the sides behind the eyes. Uses the same
-    head axis (L.h) as the builder, so the builder's eyes land on it."""
+    species with an otter head (face rework after Aonyx/Pteronura/Lutra face photos and the
+    short, broad Enhydriodon skull): a thick neck that runs into the head with no notch; a broad,
+    flat-topped cranium whose top line slopes straight down to the nose (no stop); a short, broad
+    muzzle about a third of the head; big whisker pads flaring sideways under the nose; a small
+    dark nose pad on the front of the muzzle (not a ball); a receding pale chin; heavy cheeks
+    (the crushing bite). Eyes (builder) sit high and forward, just behind the muzzle; the small
+    round ears are crisp parts (otter_ears) low on the back of the head. Uses the builder's head
+    axis (L.h): t along the head, s sideways and u up, in head lengths."""
     s = L.s
     c = s.coat
     HL = s.head_len
@@ -66,27 +70,44 @@ def otter_neck_head(b, L):
     # throat swelling under the neck into the chest
     b.add(nh.ellipsoid(tuple(n0.lerp(n1, 0.35) + Vector((0, 0, -s.neck_r[0] * 0.3))),
                        (s.neck_r[0] * 0.8, s.neck_len * 0.5, s.neck_r[0] * 0.6), subdivisions=3), c)
-    # broad, flat cranium
-    b.add(nh.ellipsoid(h(0.30), (hr[0], HL * 0.34, hr[1]), subdivisions=3), c)
-    # cheeks (masseters for the crushing bite): the head is widest here
+    ux, uz = hr[0] / HL, hr[1] / HL
+    # nape: fills the step between the neck and the back of the skull
+    b.add(nh.ellipsoid(h(0.02, 0, -uz * 0.12), (hr[0] * 0.92, HL * 0.30, hr[1] * 0.80), subdivisions=3), c)
+    # broad, flat-topped cranium (wider than high)
+    b.add(nh.ellipsoid(h(0.30, 0, -uz * 0.05), (hr[0], HL * 0.40, hr[1] * 0.70), subdivisions=3), c)
+    # forehead-to-nose bridge: keeps the top line straight and sloping, no stop
+    b.add(nh.ellipsoid(h(0.55, 0, -uz * 0.04), (hr[0] * 0.80, HL * 0.28, hr[1] * 0.58), subdivisions=3), c)
+    # cheeks (masseters): the head is widest here, just below and behind the eyes
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(h(0.40, sx * hr[0] / HL * 0.5, -hr[1] / HL * 0.45), (hr[0] * 0.55, HL * 0.22, hr[1] * 0.7),
+        b.add(nh.ellipsoid(h(0.40, sx * ux * 0.52, -uz * 0.24), (hr[0] * 0.50, HL * 0.22, hr[1] * 0.46),
                            subdivisions=3), c)
-    # short, broad, blunt muzzle, its top line nearly straight from the forehead
-    b.add(nh.ellipsoid(h(0.70, 0, -hr[1] / HL * 0.25), (sr[0], HL * 0.30, sr[1]), subdivisions=3), c)
-    # whisker pads
+    # short, broad muzzle
+    b.add(nh.ellipsoid(h(0.77, 0, -uz * 0.06), (sr[0] * 0.92, HL * 0.22, sr[1] * 0.60), subdivisions=3), c)
+    # whisker pads: broad puffs flaring to the sides under the nose
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(h(0.82, sx * sr[0] / HL * 0.5, -hr[1] / HL * 0.42), (sr[0] * 0.52, HL * 0.15, sr[1] * 0.55),
+        b.add(nh.ellipsoid(h(0.81, sx * sr[0] / HL * 0.54, -uz * 0.20), (sr[0] * 0.56, HL * 0.13, sr[1] * 0.36),
                            subdivisions=3), c)
-    # nose pad
-    b.add(nh.ellipsoid(h(0.95, 0, -hr[1] / HL * 0.2), (sr[0] * 0.55, HL * 0.08, sr[1] * 0.55), subdivisions=3), c)
-    # lower jaw / chin
-    b.add(nh.ellipsoid(h(0.55, 0, -hr[1] / HL * 0.75), (sr[0] * 0.78, HL * 0.30, sr[1] * 0.5), subdivisions=3), c)
-    # small round ears, low on the sides of the head
+    # small nose pad on the front of the muzzle, slightly above the pads
+    b.add(nh.ellipsoid(h(0.96, 0, uz * 0.02), (sr[0] * 0.38, HL * 0.05, sr[1] * 0.32), subdivisions=3), c)
+    # under-jaw to throat: a straight jaw line back to the neck (no jowls)
+    b.add(nh.ellipsoid(h(0.25, 0, -uz * 0.42), (hr[0] * 0.62, HL * 0.30, hr[1] * 0.40), subdivisions=3), c)
+    # lower jaw and receding chin
+    b.add(nh.ellipsoid(h(0.56, 0, -uz * 0.42), (sr[0] * 0.62, HL * 0.22, sr[1] * 0.32), subdivisions=3), c)
+
+
+def otter_ears(mb, L, surf):
+    """Small, rounded ears low on the back of the head, standing a little off the skin (fused,
+    they vanished into the voxel skin)."""
+    s = L.s
+    HL = s.head_len
     e = s.ear_size
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(h(0.16, sx * hr[0] / HL * 0.95, hr[1] / HL * 0.25), (e * 0.25, e * 0.3, e * 0.36),
-                           subdivisions=2), c)
+        o = Vector(L.h(0.16, 0, -s.head_r[1] / HL * 0.05))
+        p, n = surf.hit(o, (sx, 0.10, 0.22))
+        cen = p + n * e * 0.15
+        mb.add(nh.ellipsoid(tuple(cen), (e * 0.22, e * 0.34, e * 0.38), subdivisions=2), s.coat)
+        mb.add(nh.ellipsoid(tuple(cen + n * e * 0.10 + Vector((0, -e * 0.10, 0))), (e * 0.13, e * 0.10, e * 0.22),
+                            subdivisions=2), nh.lerp(s.coat, s.dark, 0.3))
 
 
 q.neck_head = otter_neck_head
@@ -98,11 +119,17 @@ def otter_colour(co, n, c, s):
     # pale cream throat, chin and lips
     if co.y < L.ys - s.girth[0] * 0.3 and n.z < -0.15 and co.z > L.zf - s.girth[1] * 0.3:
         c = nh.lerp(c, (0.70, 0.62, 0.50), 0.75 * nh.smoothstep(-0.15, -0.55, n.z))
+    # pale lips, lower cheeks and chin (Aonyx/Lutra face pattern): below the mouth-corner line
+    d = co - L.hb
+    t, u = d.dot(L.F) / HL, d.dot(L.U) / HL
+    uz = s.head_r[1] / HL
+    if t > 0.25:
+        c = nh.lerp(c, (0.70, 0.62, 0.50), 0.85 * nh.smoothstep(-uz * 0.08, -uz * 0.26, u))
     # dark leathery nose pad at the muzzle tip
-    tip = Vector(L.h(1.0, 0, 0.02))
+    tip = Vector(L.h(1.0, 0, s.head_r[1] / HL * 0.02))
     d = (co - tip).length
-    if d < s.snout_r[0] * 0.75 and n.dot(L.F) > 0.2:
-        c = nh.lerp(c, (0.07, 0.05, 0.045), nh.smoothstep(s.snout_r[0] * 0.75, s.snout_r[0] * 0.45, d))
+    if d < s.snout_r[0] * 0.42 and n.dot(L.F) > 0.35:
+        c = nh.lerp(c, (0.07, 0.05, 0.045), nh.smoothstep(s.snout_r[0] * 0.42, s.snout_r[0] * 0.28, d))
     # darker paws and lower legs
     if co.z < min(s.leg_f, s.leg_h) * 0.45:
         c = nh.lerp(c, s.dark, 0.6)
@@ -119,12 +146,12 @@ SPEC = q.Spec(
     neck_len=0.36, neck_angle=30, neck_r=(0.165, 0.14),
     # short, broad, flat-topped head with a blunt, wide muzzle (skull 25 cm, non-prognathic snout)
     head_len=0.30, head_r=(0.16, 0.122), snout_r=(0.108, 0.078), head_pitch=10, jaw=1.0, cranium=1.0,
-    eye_t=0.52, eye_u=0.50, eye_r=0.02,
-    ears="round", ear_size=0.045,
+    eye_t=0.58, eye_u=0.30, eye_r=0.025,
+    ears="round", ear_size=0.055,
     tail_len=0.78, tail_r=0.03, tail_droop=0.16,
     coat=(0.30, 0.21, 0.14), dark=(0.15, 0.10, 0.07), pale=(0.55, 0.45, 0.34), countershade=0.45,
     pattern=otter_colour, shag=0.0015, voxel=0.017, max_tris=6500,
-    extra=otter_extra,
+    extra=otter_extra, extra_details=otter_ears,
 )
 
 if __name__ == "__main__":

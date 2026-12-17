@@ -56,6 +56,7 @@ SPEC = th.Spec(
     body_len=0.62, body_hw=0.16, body_hh=0.25, tail_len=1.85,
     neck_len=0.4, neck_angle=27, head_len=0.41, head_h=0.17, head_w=0.088, snout_taper=0.5,
     jaw_open=8, tooth_len=0.028,
+    thigh_r=0.13,  # default 0.15 bulged past the slim torso (saddlebags from above)
     arm_len=0.36, arm_r=0.045, fingers=3, finger_len=0.1,
     extras=extras,
 )

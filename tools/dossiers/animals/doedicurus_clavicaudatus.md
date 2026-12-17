@@ -56,3 +56,10 @@ Sources: Burian restoration "Doedicurus BW" (side), Abel 1908 reconstruction (si
 
 ## 11. Data problems
 - None: sizeCm 360, ages, description (3.6 m, up to 1.5 t, extinct ~11 ka, spiked club, intraspecific combat) consistent with sources. (Description's "1.5 tonnes" vs Wikipedia 1.4 t average, up to ~2.4 t - within "up to".)
+
+## Face (2026-12-14 face rework)
+- Sources: skull plates in anterior and lateral view (Commons "Doedicurus skull.jpg"); life restorations (Tetrapod Zoology 2025 montage, the fighting Doedicurus pair: https://tetzoo.com/blog/2025/11/18/the-life-appearance-of-glyptodonts; Burian); Glyptodon skull and head as the closest-known glyptodont face; armadillos for soft tissue. No life front photo exists; soft tissue inferred.
+- Landmarks: head short and very tall (depth incl. mandible ~ length, skull plate 600/610); front face tall and nearly vertical; cephalic shield over the roof; orbits high, ~0.33 of the head length behind the front, just above the long descending jugal processes; lower cheeks flare wider than the narrow roof and nasal region (nasal region ~0.4 of the full width in anterior view); huge, very deep mandible with a rounded angle at the back; small ears behind the shield.
+- Old model: an egg-shaped head of 5 ellipsoids; from the front the two nostril beads read as cartoon eyes; no shield edge, cheek flare, nose or mouth.
+- New (species script): the Glyptodon lofted head from glyptodon_clavipes.py, built in its local frame and scaled 1.15 into place (snout 0.36 in front of the carapace, fused alone at voxel 0.008, 3.6k tris): head length 0.41, depth 0.40; taller blunt front (front height x1.4 of Glyptodon's), deeper jaw (bottom 0.11-0.12 local), cheek half-width up to 0.17 local (0.195 m) vs roof 0.112 local; thick overhanging shield with osteoderm relief; eyes r 0.021 m high under the shield edge; nose pad with oblique nostrils; lip seam; small cupped ears. Body fuse 14000 -> 9800 tris; LOD0 18228 -> 19898 tris.
+- Score: face 2 front and side against the skull plates and the restorations.

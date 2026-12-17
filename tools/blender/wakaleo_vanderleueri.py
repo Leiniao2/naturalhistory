@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_sabretooth as st  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
@@ -43,7 +44,10 @@ COAT_DARK = (0.33, 0.28, 0.22)   # back line, legs
 PALE = (0.82, 0.78, 0.70)        # cheeks, throat, belly
 SPECK = (0.90, 0.87, 0.80)       # pale speckling
 MASK = (0.16, 0.13, 0.11)        # dark face mask, feet
-NOSE = (0.18, 0.13, 0.12)
+NOSE = (0.30, 0.22, 0.21)         # dark pinkish-grey nose leather
+NOSTRIL = (0.06, 0.045, 0.04)
+FACE_DARK = (0.07, 0.06, 0.05)  # the facial band through the eye
+EAR_INNER = (0.55, 0.42, 0.38)
 EYE = (0.62, 0.46, 0.18)
 
 VOXEL = 0.0085
@@ -122,30 +126,32 @@ def torso(b):
 
 
 def head(b):
-    """Short, deep, broad-cheeked marsupial-lion head with a blunt, bulbous nose."""
+    """Possum-derived marsupial-lion head (Schouten's Wakaleo; Thylacoleo / Wakaleo skulls): a
+    domed cranium, very wide zygomatic arches behind the eyes, a straight, fairly deep muzzle
+    ending in a broad, blunt, bulbous nose, lip pads that make a long mouth line, and a deep
+    lower jaw. The ears are separate thin cupped shells (details())."""
     h = lambda x, y, z: tuple(HEAD_C + Vector((x, y, z)) * HK)
     b.add(nh.tube([h(0, 0.085, -0.024), h(0, 0.030, -0.008)], [0.044, 0.044], sides=16, scale_xy=(0.9, 1.0)),
           COAT)                                                                             # neck stub
-    b.add(nh.ellipsoid(h(0, 0.008, 0.004), (0.046, 0.058, 0.044), subdivisions=4), COAT)    # cranium
-    b.add(nh.ellipsoid(h(0, -0.028, 0.014), (0.040, 0.040, 0.040), subdivisions=4), COAT)   # forehead
+    b.add(nh.ellipsoid(h(0, 0.010, 0.004), (0.045, 0.060, 0.043), subdivisions=4), COAT)    # cranium
+    b.add(nh.ellipsoid(h(0, -0.024, 0.010), (0.037, 0.040, 0.036), subdivisions=4), COAT)   # forehead
     for sx in (-1, 1):
-        # wide zygomatic arches (thylacoleonids have very broad cheeks) and deep masseters
-        b.add(nh.ellipsoid(h(sx * 0.034, -0.014, -0.020), (0.022, 0.044, 0.030)), COAT)
-        b.add(nh.ellipsoid(h(sx * 0.022, -0.004, -0.036), (0.018, 0.034, 0.020)), COAT)
-        b.add(nh.ellipsoid(h(sx * 0.018, -0.066, -0.032), (0.019, 0.021, 0.021)), COAT)    # lip / whisker pad
-    # short, deep muzzle
-    b.add(nh.tube([h(0, -0.036, 0.002), h(0, -0.062, -0.008), h(0, -0.080, -0.013)], [0.036, 0.031, 0.025],
-                  sides=16, scale_xy=(1.10, 1.12)), COAT)
-    # bulbous possum-like nose pad
-    b.add(nh.ellipsoid(h(0, -0.086, -0.011), (0.022, 0.016, 0.020), subdivisions=3), COAT)
-    # deep lower jaw and chin
-    b.add(nh.tube([h(0, 0.005, -0.042), h(0, -0.048, -0.050), h(0, -0.074, -0.044)], [0.032, 0.026, 0.019],
+        # very wide zygomatic arches behind and below the eyes (thylacoleonid skulls) and deep masseters
+        b.add(nh.ellipsoid(h(sx * 0.036, -0.004, -0.012), (0.017, 0.044, 0.024)), COAT)
+        b.add(nh.ellipsoid(h(sx * 0.023, 0.008, -0.032), (0.017, 0.036, 0.022)), COAT)
+        # brow over the eye: a low ridge that hoods the upper lid
+        b.add(nh.ellipsoid(h(sx * 0.022, -0.032, 0.020), (0.013, 0.018, 0.0045),
+                           rotation=Matrix.Rotation(-sx * 0.35, 3, "Z")), COAT)
+        # upper lip pad: long and low, it carries the whiskers and makes the mouth line
+        b.add(nh.ellipsoid(h(sx * 0.014, -0.062, -0.029), (0.012, 0.030, 0.012)), COAT)
+    # straight, fairly deep muzzle (longer than Thylacoleo's) to a broad, blunt end
+    b.add(nh.tube([h(0, -0.036, 0.0), h(0, -0.066, -0.007), h(0, -0.088, -0.011)], [0.034, 0.029, 0.025],
+                  sides=16, scale_xy=(1.05, 1.08)), COAT)
+    b.add(nh.ellipsoid(h(0, -0.090, -0.010), (0.026, 0.016, 0.023), subdivisions=3), COAT)  # bulbous nose end
+    # deep lower jaw and chin, filled smoothly into the throat
+    b.add(nh.ellipsoid(h(0, 0.034, -0.040), (0.030, 0.042, 0.026)), COAT)
+    b.add(nh.tube([h(0, 0.006, -0.044), h(0, -0.048, -0.049), h(0, -0.076, -0.043)], [0.031, 0.024, 0.017],
                   sides=12, scale_xy=(1.05, 0.85)), COAT)
-    for sx in (-1, 1):
-        # rounded, upright ears at the back of the crown, cupped forward
-        b.add(nh.ellipsoid(h(sx * 0.036, 0.022, 0.048), (0.021, 0.008, 0.024),
-                           rotation=_rot_y(-sx * 0.38) @ _rot_x(0.15),
-                           deform=lambda v: 1.0 + 0.10 * max(0.0, v.z)), COAT)
 
 
 def front_leg(b, x, stride):
@@ -250,20 +256,25 @@ class Painter:
             t = nh.smoothstep(0.40, 0.72, p.y)
             return nh.lerp(c, COAT_DARK, 0.7 * t)
         if on_head:
-            # pale cheeks and chin; a dark mask through the eyes onto the muzzle top
-            cheek = nh.smoothstep(-0.008, -0.03, q.z) * nh.smoothstep(0.03, -0.01, q.y)
-            c = nh.lerp(c, PALE, 0.8 * cheek)
+            # face after Schouten: pale lips, cheeks and chin below a dark band that runs from the
+            # nose through the eye toward the ear, a dark bridge on the muzzle, a dark mouth line
+            mouth_z = -0.031 + 0.10 * (q.y + 0.060)          # the lip line rises a little toward the gape
+            lip_top = mouth_z + 0.008 + 0.30 * max(0.0, q.y + 0.055)   # pale climbs onto the cheek below the eye
+            lip = nh.smoothstep(lip_top + 0.004, lip_top - 0.006, q.z) * nh.smoothstep(0.016, -0.004, q.y)
+            c = nh.lerp(c, PALE, 0.85 * lip)
+            band_z = 0.012 + 0.10 * (q.y + 0.036)            # eye level, sloping down to the nose
+            band = (1 - nh.smoothstep(0.008, 0.018, abs(q.z - band_z))) * nh.smoothstep(0.02, -0.02, q.y) \
+                * nh.smoothstep(-0.088, -0.070, q.y) * nh.smoothstep(0.010, 0.024, abs(q.x))
+            c = nh.lerp(c, FACE_DARK, 0.85 * band)
             for e in self.eyes:
                 d = p - e
-                r = math.sqrt(d.x * d.x * 1.0 + d.y * d.y * 0.35 + d.z * d.z * 1.6)
-                c = nh.lerp(c, MASK, 0.85 * (1 - nh.smoothstep(0.009, 0.016, r)))
+                r = math.sqrt(d.x * d.x * 1.0 + d.y * d.y * 0.45 + d.z * d.z * 1.4)
+                c = nh.lerp(c, FACE_DARK, 0.95 * (1 - nh.smoothstep(0.012, 0.020, r)))
             ridge = nh.smoothstep(-0.03, -0.06, q.y) * nh.smoothstep(0.012, 0.0, abs(q.x) - 0.006) \
                 * nh.smoothstep(-0.012, 0.005, q.z)
-            c = nh.lerp(c, MASK, 0.75 * ridge)
-            # dark ear backs with pale rims inside
-            if q.z > 0.035 and abs(q.x) > 0.022:
-                c = nh.lerp(c, COAT_DARK, 0.6 if n.y > 0.0 else 0.0)
-                c = nh.lerp(c, PALE, 0.3 if n.y < -0.2 else 0.0)
+            c = nh.lerp(c, MASK, 0.35 * ridge)
+            if -0.088 < q.y < -0.030 and abs(q.x) > 0.008:
+                c = nh.lerp(c, FACE_DARK, 0.9 * (1 - nh.smoothstep(0.0015, 0.0040, abs(q.z - mouth_z))))
             return c
         if p.z > 0.18 and n.z > -0.3:
             # pale speckling over the back and flanks (Schouten), thinning toward the belly
@@ -277,28 +288,89 @@ class Painter:
 def find_eyes(surf):
     eyes, normals = [], []
     for sx in (-1, 1):
-        p, n = surf.hit(tuple(HEAD_C + Vector((sx * 0.024, -0.030, 0.016)) * HK), (sx * 0.45, -1, 0.05))
+        p, n = surf.hit(tuple(HEAD_C + Vector((sx * 0.022, -0.036, 0.012)) * HK), (sx * 0.62, -1, 0.06))
         eyes.append(p)
         normals.append(n)
     return eyes, normals
 
 
+def ear(mb, surf, sx):
+    """Rounded, cupped possum-like ear (Schouten's Wakaleo): a thin shell set on the back corner
+    of the crown, leaning out and back, its opening looking forward and out. Crisp, not fused."""
+    o = HEAD_C + Vector((sx * 0.026, 0.026, 0.020)) * HK
+    base, n = surf.hit(tuple(o), (sx * 0.75, 0.05, 1.0))
+    base = base - n * 0.006
+    up = Vector((sx * 0.62, 0.22, 1.0)).normalized()
+    face = Vector((sx * 0.55, -1.0, 0.05)).normalized()
+    face = (face - up * face.dot(up)).normalized()
+    side = up.cross(face).normalized()
+    H, W = 0.045, 0.029
+    rows, cols = 7, 9
+    bm = bmesh.new()
+    front, back = [], []
+    for i in range(rows + 1):
+        u = i / rows
+        w = W * max(0.0, 1.0 - u ** 5.0) ** 0.45 * (0.80 + 0.20 * math.sin(math.pi * min(1.0, u * 1.5)))
+        rf, rb = [], []
+        for j in range(cols + 1):
+            v = j / cols * 2 - 1
+            cup = 0.008 * (1 - v * v) * (1 - u * 0.6)
+            th = 0.0022 + 0.0035 * (1 - u)
+            p = base + up * (u * H) + side * (v * w)
+            rf.append(bm.verts.new(p - face * cup + face * th * 0.2))
+            rb.append(bm.verts.new(p - face * cup - face * th))
+        front.append(rf)
+        back.append(rb)
+    for i in range(rows):
+        for j in range(cols):
+            bm.faces.new([front[i][j], front[i + 1][j], front[i + 1][j + 1], front[i][j + 1]])
+            bm.faces.new([back[i][j], back[i][j + 1], back[i + 1][j + 1], back[i + 1][j]])
+    for i in range(rows):
+        for j in (0, cols):
+            q4 = [front[i][j], back[i][j], back[i + 1][j], front[i + 1][j]]
+            bm.faces.new(q4 if j == 0 else list(reversed(q4)))
+    for j in range(cols):
+        bm.faces.new([front[rows][j], front[rows][j + 1], back[rows][j + 1], back[rows][j]])
+        bm.faces.new([front[0][j], back[0][j], back[0][j + 1], front[0][j + 1]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    inner, rim = EAR_INNER, COAT_DARK
+
+    def col(co, nrm):
+        if Vector(nrm).dot(face) > 0.3:
+            k = nh.smoothstep(0.90, 0.45, abs((Vector(co) - base).dot(side)) / W)
+            return nh.lerp(nh.lerp(COAT, PALE, 0.4), inner, k)
+        return rim
+    mb.add(bm, col)
+
+
 def details(mb, surf, eyes, normals):
     for i, sx in enumerate((-1, 1)):
         e = eyes[i]
-        look = (normals[i] * 0.5 + Vector((sx * 0.35, -1, 0.0))).normalized()
-        mb.add(nh.ellipsoid(tuple(e - look * 0.0055), (0.0085, 0.0085, 0.0070), subdivisions=3), EYE)
-        mb.add(nh.ellipsoid(tuple(e + look * 0.0010), (0.0032, 0.0032, 0.0045), subdivisions=2), st.PUPIL)
-        for j in range(4):
-            a = math.radians(-14 + j * 9)
-            start, n = surf.hit(tuple(HEAD_C + Vector((sx * 0.020, -0.062, -0.034 + j * 0.005)) * HK), (0, -1, 0))
-            end = start + Vector((sx * math.cos(a) * 0.055, 0.02, math.sin(a) * 0.02))
+        look = (normals[i] * 0.6 + Vector((sx * 0.45, -1, 0.05))).normalized()
+        # a fairly large, forward-set eye sunk under the brow, with a dark lid rim
+        rot = look.to_track_quat("Z", "Y").to_matrix()
+        mb.add(nh.ellipsoid(tuple(e - look * 0.0080), (0.0146, 0.0130, 0.0100), subdivisions=3, rotation=rot),
+               MASK)                                                                     # lid rim
+        mb.add(nh.ellipsoid(tuple(e - look * 0.0072), (0.0131, 0.0116, 0.0100), subdivisions=3, rotation=rot),
+               EYE)
+        mb.add(nh.ellipsoid(tuple(e + look * 0.0024), (0.0047, 0.0053, 0.0012), subdivisions=2, rotation=rot),
+               st.PUPIL)                                                                 # flat round pupil
+        mb.add(nh.ellipsoid(tuple(e + look * 0.0030 + Vector((sx * -0.0025, 0, 0.0028))), (0.0012,) * 3,
+                            subdivisions=1), (0.95, 0.95, 0.92))                             # catch-light
+        ear(mb, surf, sx)
+        for j in range(5):
+            a = math.radians(-16 + j * 8)
+            start, n = surf.hit(tuple(HEAD_C + Vector((0.0, -0.070 + j * 0.006, -0.026 + j * 0.0015)) * HK),
+                                (sx, -0.25, 0))
+            end = start + Vector((sx * math.cos(a) * 0.060, 0.022, math.sin(a) * 0.022))
             mb.add(nh.tube([tuple(start - n * 0.0015), tuple(end)], [0.0008, 0.0], sides=3), st.WHISKER)
-    # dark, bulbous nose leather
-    tip = HEAD_C + Vector((0, -0.16, 0.0))
-    p, n = surf.hit(tuple(tip), (0, 1, -0.12))
-    mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.0025, 0.0))), (0.016, 0.007, 0.012), subdivisions=3,
-                        deform=lambda v: 1.0 - 0.3 * max(0.0, -v.z)), NOSE)
+    # broad, blunt nose leather on the front of the muzzle, with comma-shaped nostrils
+    p, n = surf.hit(tuple(HEAD_C + Vector((0, -0.16, -0.012)) * HK), (0, 1, 0))
+    mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.0035, 0.0015))), (0.0160, 0.0068, 0.0136), subdivisions=3,
+                        deform=lambda v: 1.0 - 0.22 * max(0.0, -v.z) - 0.08 * max(0.0, v.z) * (1 - abs(v.x))), NOSE)
+    for sx in (-1, 1):
+        mb.add(nh.ellipsoid(tuple(p + Vector((sx * 0.0078, -0.0016, -0.0008))), (0.0018, 0.0022, 0.0042),
+                            rotation=Matrix.Rotation(-sx * 0.55, 3, "Y")), NOSTRIL)      # lateral comma slits
     # claws at the toe tips; the thumb claw is the big one
     for tip, d, r in CLAWS:
         mb.add(nh.tube([tip - d * 0.004, tip + d * r * 3.2 + Vector((0, 0, -r * 2.2))], [r, 0.0], sides=6),

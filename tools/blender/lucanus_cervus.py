@@ -29,8 +29,8 @@ import nh_b3_insects_living_kit as ik  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 BLACK = (0.05, 0.035, 0.03)
-CHESTNUT = (0.36, 0.13, 0.05)
-MANDIBLE = (0.45, 0.15, 0.06)
+CHESTNUT = (0.26, 0.075, 0.05)     # dark chestnut-maroon elytra (photos)
+MANDIBLE = (0.34, 0.10, 0.05)
 LEG = (0.06, 0.04, 0.035)
 BASE = 0.07
 HIP = BASE + 0.012
@@ -48,14 +48,16 @@ def build():
                   hi_col=(0.40, 0.33, 0.30) if FEMALE else (0.85, 0.55, 0.40))  # her gloss not chestnut
     blk = ik.shade(BLACK, gloss=0.5, under=0.3, power=10)
     # elytra: long, parallel-sided, flattish
-    mb.add(ik.body([(0, 0.0, BASE + 0.06, 0.0, 0.0), (0, 0.02, BASE + 0.07, 0.15, 0.07),
-                    (0, 0.15, BASE + 0.08, 0.17, 0.085), (0, 0.36, BASE + 0.075, 0.16, 0.08),
-                    (0, 0.48, BASE + 0.05, 0.09, 0.05), (0, 0.52, BASE + 0.04, 0.0, 0.0)], sides=26, power=2.4),
+    # square shoulders, parallel sides, rounded tip (dorsal photos)
+    mb.add(ik.body([(0, 0.0, BASE + 0.06, 0.0, 0.0), (0, 0.005, BASE + 0.065, 0.12, 0.06),
+                    (0, 0.03, BASE + 0.075, 0.165, 0.075), (0, 0.15, BASE + 0.08, 0.17, 0.085),
+                    (0, 0.30, BASE + 0.078, 0.165, 0.082), (0, 0.42, BASE + 0.065, 0.13, 0.065),
+                    (0, 0.49, BASE + 0.05, 0.07, 0.045), (0, 0.515, BASE + 0.04, 0.0, 0.0)], sides=36, power=2.6, steps=5),
            lambda co, n: (0.08, 0.03, 0.02) if abs(co.x) < 0.005 and co.z > BASE + 0.1 else el(co, n))
     # pronotum
     mb.add(ik.body([(0, -0.14, BASE + 0.06, 0.0, 0.0), (0, -0.13, BASE + 0.065, 0.13, 0.06),
                     (0, -0.06, BASE + 0.07, 0.16, 0.075), (0, 0.01, BASE + 0.065, 0.14, 0.065),
-                    (0, 0.03, BASE + 0.06, 0.0, 0.0)], sides=24, power=2.6), blk)
+                    (0, 0.03, BASE + 0.06, 0.0, 0.0)], sides=32, power=2.6, steps=5), blk)
     if FEMALE:
         # her head: small and rounded, narrower than the pronotum, with short stout jaws
         mb.add(ik.body([(0, -0.26, BASE + 0.05, 0.0, 0.0), (0, -0.25, BASE + 0.055, 0.10, 0.04),
@@ -76,14 +78,14 @@ def build():
         # head: broad, flat, wider than the pronotum, with raised side keels
         mb.add(ik.body([(0, -0.31, BASE + 0.05, 0.0, 0.0), (0, -0.30, BASE + 0.055, 0.15, 0.04),
                         (0, -0.23, BASE + 0.06, 0.19, 0.05), (0, -0.16, BASE + 0.06, 0.15, 0.045),
-                        (0, -0.13, BASE + 0.055, 0.0, 0.0)], sides=22, power=2.8), blk)
+                        (0, -0.13, BASE + 0.055, 0.0, 0.0)], sides=30, power=2.8, steps=5), blk)
     mand = ik.shade(MANDIBLE, gloss=0.6, under=0.3, power=12, hi_col=(0.95, 0.65, 0.5))
     for s in (-1, 1) if not FEMALE else ():
         # mandible: out, forward, then curving in, with a mid tooth and a forked tip
         pts = [Vector((s * 0.09, -0.30, BASE + 0.05)), Vector((s * 0.15, -0.40, BASE + 0.07)),
                Vector((s * 0.15, -0.52, BASE + 0.10)), Vector((s * 0.10, -0.62, BASE + 0.12)),
                Vector((s * 0.04, -0.67, BASE + 0.13))]
-        mb.add(kit.limb(pts, [0.035, 0.03, 0.025, 0.018, 0.008], sides=8), mand)
+        mb.add(kit.limb(pts, [0.035, 0.03, 0.025, 0.018, 0.008], sides=12), mand)
         t = pts[2] + Vector((-s * 0.015, 0.0, 0.0))
         mb.add(kit.cone(t, t + Vector((-s * 0.06, -0.01, 0.01)), 0.014, sides=5), mand, smooth=False)
         f = pts[3]
@@ -105,7 +107,7 @@ def build():
             knee = Vector((s * kx, ky, BASE + kz))
             ankle = Vector((s * (fx - 0.025), fy - (0.05 if pair == 0 else -0.05 if pair == 2 else 0.0), 0.025))
             foot = Vector((s * fx, fy, 0.0))
-            ik.leg(mb, [hip, knee, ankle, foot], [0.02, 0.017, 0.011, 0.005], LEG, tarsi=4, spines=3)
+            ik.leg(mb, [hip, knee, ankle, foot], [0.02, 0.017, 0.011, 0.005], LEG, tarsi=4, spines=3, sides=8)
             feet.append((pair, foot))
     if FEMALE:  # smaller all over, in the male's frame (feet stay on z = 0)
         nh.transform(mb.bm, Matrix.Scale(FEMALE_SIZE, 4))

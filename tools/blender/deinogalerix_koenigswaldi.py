@@ -20,8 +20,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_quad as q  # noqa: E402
 
+import math  # noqa: E402
+
+import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
-from mathutils import Vector  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
 
 # Proportions (dossier tools/dossiers/animals/deinogalerix_koenigswaldi.md): head-and-body ~60 cm with a
 # 21 cm skull (head ~1/3 of head-body), deep wedge-shaped skull tapering to a conical snout (not a tube),
@@ -29,37 +32,150 @@ from mathutils import Vector  # noqa: E402
 # tapering naked tail ~0.55 head-body. Pale grizzled face, darker brown body, pink nose, ears and tail.
 
 FACE = (0.70, 0.62, 0.50)
-NOSE = (0.72, 0.50, 0.48)
+NOSE = (0.78, 0.52, 0.50)
+MASK = (0.24, 0.19, 0.15)    # darker eye band (moonrat-like; inferred)
+EAR = (0.42, 0.33, 0.30)     # naked dusky ear skin
+LIP = (0.30, 0.22, 0.19)
+
+# Head profile in head-axis units (fraction of head_len): t along the axis (0 = behind the occiput,
+# 1 = nose tip), with the dorsal and ventral line (u) and the half-width (s) at each t. Measured on the
+# Wikimedia moonrat mount (side) and iNat front photos, scaled to the Deinogalerix skull (deep, robust
+# braincase, long straight-topped rostrum, no stop; lower jaw ends ~0.12 behind the overhanging nose).
+HEAD_ROWS = (
+    # t     top    bottom  half-width
+    (0.00, 0.17, -0.18, 0.17),
+    (0.08, 0.235, -0.235, 0.225),
+    (0.22, 0.255, -0.245, 0.240),
+    (0.36, 0.215, -0.200, 0.228),
+    (0.43, 0.193, -0.165, 0.212),
+    (0.50, 0.170, -0.128, 0.185),
+    (0.57, 0.150, -0.110, 0.145),
+    (0.64, 0.130, -0.094, 0.112),
+    (0.78, 0.094, -0.068, 0.078),
+    (0.88, 0.070, -0.052, 0.058),
+    (0.96, 0.050, -0.040, 0.044),
+    (1.01, 0.030, -0.026, 0.030),
+)
+# the slender lower jaw, below the mouth line, ending at the chin well behind the overhanging nose
+JAW_ROWS = (
+    (0.34, -0.120, -0.180, 0.120),
+    (0.44, -0.108, -0.180, 0.118),
+    (0.56, -0.090, -0.155, 0.092),
+    (0.70, -0.072, -0.126, 0.064),
+    (0.82, -0.058, -0.100, 0.044),
+    (0.89, -0.052, -0.084, 0.030),
+)
+
+
+def _mouth_u(t):
+    """The mouth line (u) along the side of the snout: from the corner of the mouth under the eye to just
+    behind the nose, where the upper lip overhangs the short lower jaw."""
+    k = nh.smoothstep(0.40, 0.97, t)
+    return -0.115 * (1 - k) - 0.030 * k
+
+
+# the dark band runs from just in front of the eye back towards the ear (t, u in head units)
+EYE_BAND = ((0.56, 0.095), (0.16, 0.135))
+
+
+def _seg_dist(p, seg):
+    (ax, ay), (bx, by) = seg
+    dx, dy = bx - ax, by - ay
+    k = max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(p[0] - ax - k * dx, p[1] - ay - k * dy)
 
 
 def _face(co, n, c, s):
     L = q.Layout(s)
     d = Vector(co) - L.hb
-    t = d.dot(L.F) / s.head_len
+    HL = s.head_len
+    t = d.dot(L.F) / HL
+    u = d.dot(L.U) / HL
+    sd = d.x / HL
     off = (d - L.F * d.dot(L.F)).length
-    if t > -0.05 and off < s.head_r[1] * 1.7:
+    if t > -0.05 and off < s.head_r[1] * 1.9:
         c = nh.lerp(c, FACE, 0.75 * nh.smoothstep(-0.05, 0.35, t))
-        c = nh.lerp(c, NOSE, 0.9 * nh.smoothstep(0.90, 0.98, t))
+        # dark band through the eye towards the ear, like the moonrat's mask (pattern inferred)
+        if abs(sd) > 0.08 and 0.10 < t < 0.62:
+            c = nh.lerp(c, MASK, 0.8 * (1 - nh.smoothstep(0.035, 0.075, _seg_dist((t, u), EYE_BAND))))
+        # lips: a dark line along the mouth
+        if 0.38 < t < 0.98:
+            m = abs(u - _mouth_u(t))
+            c = nh.lerp(c, LIP, 0.6 * (1 - nh.smoothstep(0.015, 0.035, m)) * nh.smoothstep(0.38, 0.46, t))
+        # naked pink rhinarium with dark nostrils at the front
+        c = nh.lerp(c, NOSE, 0.95 * nh.smoothstep(0.93, 0.975, t))
+        if t > 0.99 and abs(abs(sd) - 0.014) < 0.010 and abs(u + 0.002) < 0.014:
+            c = nh.lerp(c, (0.18, 0.10, 0.10), 0.9)
     return c
 
 
-def _snout_cone(b, L):
-    """Fill the builder's narrow mid-snout so the face tapers as one long cone from the cheeks to the
-    nose (Deinogalerix skull: deep behind, evenly tapering rostrum), instead of a thin tube."""
+def _loft(L, rows, sides=22, pinch=0.30):
+    """A closed head shell through (t, top, bottom, half-width) rows: egg-shaped sections, full above,
+    narrowing below to the lower jaw (pinch), so the head reads as a deep cone, not a tube."""
+    bm = bmesh.new()
+    rings = []
+    for t, top, bot, w in rows:
+        mid, hh = (top + bot) * 0.5, (top - bot) * 0.5
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            sa, ca = math.sin(a), math.cos(a)
+            x = ca * w * (1 - pinch * max(0.0, -sa) ** 1.5)
+            ring.append(bm.verts.new(Vector(L.h(t, x, mid + sa * hh))))
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], b[j], b[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _head(b, L):
+    """The whole head as one lofted shell over the builder's cranium/snout, plus the overhanging upper lip,
+    a rounded nose pad and small, low-set, rounded naked ears at the back of the cheeks."""
     s = L.s
-    hr, sr = s.head_r, s.snout_r
-    ts = (0.20, 0.40, 0.60, 0.80, 0.95)
-    pts = [L.h(t, 0, -0.03 * t) for t in ts]
-    rad = [hr[1] * (1 - k) + sr[1] * 1.05 * k for k in (0.0, 0.28, 0.55, 0.80, 1.0)]
-    b.add(nh.tube(pts, rad, sides=14, scale_xy=(hr[0] / hr[1] * 0.95, 1.0)), s.coat)
+    HL = s.head_len
+    b.add(_loft(L, HEAD_ROWS, pinch=0.18), s.coat)
+    # lower jaw: its own narrower shell, so a crease (the mouth line) runs under the overhanging upper lip
+    b.add(_loft(L, JAW_ROWS, sides=18, pinch=0.15), s.coat)
+    # nose pad: slightly bulbous, tipped down over the lower jaw
+    b.add(nh.ellipsoid(L.h(0.995, 0, 0.002), (HL * 0.042, HL * 0.040, HL * 0.040), subdivisions=3), NOSE)
+    # ears: small rounded naked discs, set low on the side of the head behind the eye, facing forward-out
+    e = s.ear_size
+    for sx in (-1, 1):
+        base = Vector(L.h(0.12, sx * 0.20, 0.110))
+        out = Vector((sx * 0.55, -0.72, 0.22)).normalized()
+        up = Vector((sx * 0.25, 0.25, 1.0))
+        up = (up - out * up.dot(out)).normalized()
+        side = up.cross(out).normalized()
+        rot = Matrix((side, up, out)).transposed()
+        b.add(nh.ellipsoid(tuple(base + Vector((sx * e * 0.30, e * 0.12, e * 0.38))), (e * 0.46, e * 0.52, e * 0.13),
+                           subdivisions=3, rotation=rot), EAR)
     # one smooth taper from chest through the short neck into the head (no step at the withers)
     gy, gz = s.girth
     mid = L.neck0.lerp(L.head0, 0.3)
     b.add(nh.ellipsoid(tuple(mid + Vector((0, 0.02, -gz * 0.15))), (gy * 0.85, s.neck_len + gy * 0.6, gz * 0.78),
                        subdivisions=3), s.coat)
-    # lower jaw line: deep under the cheeks, tapering forward
-    jp = [L.h(t, 0, -(hr[1] / s.head_len) * (0.55 - 0.35 * t)) for t in (0.25, 0.55, 0.85)]
-    b.add(nh.tube(jp, [hr[1] * 0.55, hr[1] * 0.38, sr[1] * 0.75], sides=12, scale_xy=(1.15, 1.0)), s.coat)
+    # throat: fills the step between the neck and the back of the lower jaw
+    b.add(nh.ellipsoid(L.h(0.12, 0, -0.10), (HL * 0.20, HL * 0.22, HL * 0.17), subdivisions=3), s.coat)
+
+
+def _eyes(mb, L, surf):
+    """Moonrat eyes are small and black: cover the builder's brown iris with a black glossy cap and a
+    catchlight (same placement as nh_neo_quad.details)."""
+    s = L.s
+    HL = s.head_len
+    for sx in (-1, 1):
+        o = Vector(L.h(s.eye_t, 0, s.head_r[1] / HL * s.eye_u))
+        p, n = surf.hit(o, (sx, 0, 0.0))
+        r = s.eye_r
+        mb.add(nh.ellipsoid(tuple(p - n * r * 0.30), (r * 0.80,) * 3, subdivisions=3), (0.02, 0.015, 0.012))
+        up = Vector((0, 0, 1))
+        mb.add(nh.ellipsoid(tuple(p + n * r * 0.42 + up * r * 0.30 - L.F * r * 0.15), (r * 0.16,) * 3,
+                            subdivisions=1), (0.92, 0.92, 0.90))
 
 
 PATTERN = q.combine(q.pink_tail((0.70, 0.55, 0.50)), _face)
@@ -69,13 +185,13 @@ SPEC = q.Spec(
     leg_f=0.165, leg_h=0.22, length=0.40, girth=(0.12, 0.14), belly=1.0,
     leg_r=(0.034, 0.038), leg_taper=0.62, foot="plantigrade", stride=0.07,
     neck_len=0.07, neck_angle=4, neck_r=(0.105, 0.095),
-    head_len=0.40, head_r=(0.085, 0.095), snout_r=(0.028, 0.03), head_pitch=10,
-    cranium=1.05, jaw=1.0, eye_t=0.42, eye_u=0.35, eye_r=0.011,
-    ears="round", ear_size=0.058,
+    head_len=0.40, head_r=(0.085, 0.095), snout_r=(0.016, 0.017), head_pitch=10,
+    cranium=1.0, jaw=0.0, eye_t=0.44, eye_u=0.45, eye_r=0.012,
+    ears="none", ear_size=0.042,
     tail_len=0.62, tail_r=0.034, tail_droop=0.35,
     coat=(0.34, 0.27, 0.20), dark=(0.20, 0.15, 0.11), pale=(0.62, 0.54, 0.43),
     pattern=PATTERN,
-    shag=0.0045, extra=_snout_cone, voxel=0.010, max_tris=3800,
+    shag=0.0045, extra=_head, extra_details=_eyes, voxel=0.008, max_tris=5600,
 )
 
 if __name__ == "__main__":

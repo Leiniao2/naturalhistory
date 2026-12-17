@@ -11545,9 +11545,9 @@
       "model": "Models/Species/Argentinosaurus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.4,
+      "mapHip": 0.38,
       "mapLegFront": 0.38,
-      "mapLegRear": 0.51,
+      "mapLegRear": 0.52,
       "colonySize": 1,
       "genes": [
         { "gene": "herbivory", "expression": 0.95 },
@@ -12171,7 +12171,7 @@
       "commonName": "Melittosphex",
       "scientificName": "Melittosphex burmensis",
       "kingdom": "Animalia",
-      "group": "Early bee",
+      "group": "Aculeate wasp",
       "firstAge": "Cretaceous",
       "lastAge": "Cretaceous",
       "habitats": ["Rainforest"],
@@ -12191,7 +12191,7 @@
         { "gene": "nectar_feeding", "expression": 0.8 },
         { "gene": "reproduction_rate", "expression": 0.8 }
       ],
-      "description": "A tiny insect about 3 mm long, preserved in Burmese amber about 99 million years old and described in 2006 as the oldest known bee-like fossil. It combined wasp-like features, such as slender hind legs, with the branched body hairs that bees use to collect pollen, so it probably fed at the early flowers that were then spreading. Pollinating insects like it helped flowering plants spread and diversify across the world during the Cretaceous."
+      "description": "A tiny insect about 3 mm long, preserved in Burmese amber about 99 million years old and described in 2006 as the oldest known bee-like fossil; it is now thought to be a stinging wasp of uncertain family rather than a true bee. It combined wasp-like features, such as slender hind legs, with the branched body hairs that bees use to collect pollen, so it probably fed at the early flowers that were then spreading. Pollinating insects like it helped flowering plants spread and diversify across the world during the Cretaceous."
     },
     {
       "id": "eohippus_angustidens",
@@ -15698,7 +15698,9 @@
       "model": "Models/Species/Saltasaurus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.5,
+      "mapHip": 0.55,
+      "mapLegFront": 0.31,
+      "mapLegRear": 0.53,
       "colonySize": 1,
       "mapDefense": "Brace",
       "attack": 3,
@@ -17086,6 +17088,8 @@
       "mapStyle": "Ground",
       "mapLegs": 2,
       "mapHip": 0.5,
+      "mapLegFront": 0.31,
+      "mapLegRear": 0.61,
       "colonySize": 2,
       "mapAttack": "Lash",
       "mapDefense": "Brace",
@@ -22217,7 +22221,7 @@
         { "gene": "land_speed", "expression": 0.6 },
         { "gene": "chemoreception", "expression": 0.7 }
       ],
-      "description": "One of the hell ants, an early branch of ants preserved in 99-million-year-old Burmese amber. Its scythe-shaped jaws swung upwards instead of sideways, snapping shut against a paddle-like horn on its forehead to pin its prey. Hell ants lived in colonies like modern ants but vanished with the dinosaurs."
+      "description": "One of the hell ants, an early branch of ants preserved in 99-million-year-old Burmese amber. Its scythe-shaped jaws swung upwards instead of sideways, snapping shut against a bristly pad on the front of its face to pin its prey. Hell ants lived in colonies like modern ants but vanished with the dinosaurs."
     },
     {
       "id": "enchodus_petrosus",
@@ -22590,7 +22594,9 @@
       "model": "Models/Species/Nigersaurus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.7,
+      "mapHip": 0.47,
+      "mapLegFront": 0.32,
+      "mapLegRear": 0.57,
       "colonySize": 1,
       "mapDefense": "Brace",
       "attack": 2,
@@ -27878,7 +27884,7 @@
       "model": "Models/Species/CastoroidesOhioensis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.22,
+      "mapHip": 0.18,
       "colonySize": 1,
       "mapDefense": "Hide",
       "attack": 3,
@@ -31849,7 +31855,7 @@
       "model": "Models/Species/Manipulator",
       "mapStyle": "Ground",
       "mapLegs": 3,
-      "mapHip": 0.42,
+      "mapHip": 0.3,
       "colonySize": 4,
       "mapDefense": "Scatter",
       "attack": 1,
@@ -31881,7 +31887,7 @@
       "model": "Models/Species/Santanmantis",
       "mapStyle": "Ground",
       "mapLegs": 3,
-      "mapHip": 0.23,
+      "mapHip": 0.2,
       "colonySize": 3,
       "mapAttack": "Strike",
       "mapDefense": "Hide",
@@ -33214,7 +33220,7 @@
         { "gene": "camouflage", "expression": 0.5 },
         { "gene": "vision_acuity", "expression": 0.4 }
       ],
-      "description": "A tiny spider only a few millimetres long from the Late Jurassic lake beds of Karatau in Kazakhstan, about 155 million years ago, usually counted among the early relatives of the living pelican spiders. Pelican spiders carry their head high on a long 'neck', with very long jaws hanging in front like a pelican's bill. They hunt other spiders, creeping up on them and spearing them at arm's length, out of reach of their victims' fangs."
+      "description": "A tiny spider only a few millimetres long from the Late Jurassic lake beds of Karatau in Kazakhstan, about 155 million years ago, usually counted among the early relatives of the living pelican spiders, though some studies place it with related families instead. Pelican spiders carry their head high on a long 'neck', with very long jaws hanging in front like a pelican's bill. They hunt other spiders, creeping up on them and spearing them at arm's length, out of reach of their victims' fangs."
     },
     {
       "id": "chimerarachne_yingi",
@@ -33227,8 +33233,8 @@
       "habitats": ["Rainforest"],
       "diet": "Carnivore",
       "prey": ["Mite", "Springtail", "Aphid", "mosquito", "melittosphex_burmensis", "aethiocarenus_burmanicus"],
-      "sizeCm": 0.25,
-      "sizeRange": [0.25, 0.25],
+      "sizeCm": 0.55,
+      "sizeRange": [0.55, 0.55],
       "preyReach": 2,
       "startingPopulation": 20000,
       "playable": true,
@@ -34656,7 +34662,7 @@
       "diet": "Carnivore",
       "prey": ["Fly", "Mayfly", "Aphid"],
       "tags": ["Flyer"],
-      "sizeCm": 4,
+      "sizeCm": 3,
       "startingPopulation": 6000,
       "playable": true,
       "model": "Models/Species/Yijenplatycnemis",

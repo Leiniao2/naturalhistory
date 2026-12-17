@@ -45,7 +45,7 @@ SPOT = (0.05, 0.04, 0.03)
 NOSE = (0.12, 0.09, 0.08)
 EYE = (0.72, 0.52, 0.18)
 
-VOXEL = 0.020
+VOXEL = 0.0205
 HEAD_VOXEL = 0.0088
 MAX_TRIS = 19000
 
@@ -113,25 +113,60 @@ def torso(b):
 
 
 def head(b):
+    """Cheetah face: broad, high cranium and cheekbones at eye level tapering to a short,
+    narrow muzzle (a heart-shaped face from the front); large forward eyes set high under a
+    brow ridge with a clear stop; small nose on a narrow bridge; receding chin; small round
+    ears set wide and low on the sides of the crown."""
     h = lambda x, y, z: tuple(HEAD_C + Vector((x, y, z)))
     b.add(nh.tube([h(0, 0.13, -0.035), h(0, 0.05, -0.012)], [0.064, 0.064], sides=16, scale_xy=(0.85, 1.0)),
           COAT)                                                                            # neck stub
-    b.add(nh.ellipsoid(h(0, 0.010, 0), (0.068, 0.080, 0.063), subdivisions=4), COAT)       # round cranium
-    b.add(nh.ellipsoid(h(0, -0.040, 0.022), (0.058, 0.055, 0.058), subdivisions=4), COAT)  # domed forehead
-    b.add(nh.tube([h(-0.042, -0.070, 0.036), h(0, -0.086, 0.040), h(0.042, -0.070, 0.036)], [0.011, 0.012, 0.011],
-                  sides=10), COAT)                                                         # brow over the eyes
+    # broad, low-domed cranium
+    b.add(nh.ellipsoid(h(0, 0.015, 0.010), (0.066, 0.082, 0.064), subdivisions=4), COAT)
+    b.add(nh.ellipsoid(h(0, -0.024, 0.016), (0.056, 0.052, 0.052), subdivisions=4,
+                       rotation=_rot_x(-0.35)), COAT)                                    # forehead sloping to the nose
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(h(sx * 0.047, -0.035, -0.028), (0.032, 0.045, 0.030)), COAT)  # cheeks
-        b.add(nh.ellipsoid(h(sx * 0.020, -0.100, -0.040), (0.024, 0.024, 0.024)), COAT)  # whisker pads
-    # short, blunt muzzle (a touch longer than the living cheetah's)
-    b.add(nh.tube([h(0, -0.058, 0.002), h(0, -0.090, -0.010), h(0, -0.110, -0.019)], [0.039, 0.033, 0.024],
-                  sides=16, scale_xy=(1.22, 0.95)), COAT)
-    b.add(nh.tube([h(0, -0.010, -0.046), h(0, -0.098, -0.056)], [0.032, 0.020], sides=12, scale_xy=(1.1, 0.8)),
-          COAT)                                                                            # lower jaw / chin
+        # cheekbones (zygomatic arch) flaring at and behind the eyes: the widest part of the face
+        b.add(nh.ellipsoid(h(sx * 0.048, -0.016, -0.008), (0.034, 0.060, 0.031),
+                           rotation=_rot_z(sx * 0.25)), COAT)
+        # brow ridge arching over each eye
+        b.add(nh.tube([h(sx * 0.014, -0.078, 0.030), h(sx * 0.034, -0.080, 0.036), h(sx * 0.054, -0.060, 0.030)],
+                      [0.007, 0.008, 0.006], sides=10), COAT)
+        # masseter / jaw corner below the cheekbones
+        b.add(nh.ellipsoid(h(sx * 0.028, -0.012, -0.040), (0.021, 0.044, 0.022)), COAT)
+        # lower cheek filling out from the cheekbone to the whisker pad
+        b.add(nh.ellipsoid(h(sx * 0.034, -0.072, -0.026), (0.025, 0.036, 0.025)), COAT)
+        # whisker pads either side of the nose
+        b.add(nh.ellipsoid(h(sx * 0.019, -0.110, -0.031), (0.023, 0.025, 0.021)), COAT)
+    # narrow nose bridge from the stop between the eyes down to the nose
+    b.add(nh.tube([h(0, -0.050, 0.036), h(0, -0.098, 0.016), h(0, -0.134, -0.002)], [0.024, 0.019, 0.014],
+                  sides=14, scale_xy=(1.05, 0.9)), COAT)
+    # short muzzle body (narrower than the face)
+    b.add(nh.tube([h(0, -0.050, -0.010), h(0, -0.100, -0.020), h(0, -0.126, -0.026)], [0.034, 0.027, 0.019],
+                  sides=16, scale_xy=(1.05, 0.95)), COAT)
+    # lower jaw, small receding chin
+    b.add(nh.tube([h(0, -0.010, -0.046), h(0, -0.075, -0.053), h(0, -0.110, -0.051)], [0.030, 0.020, 0.012],
+                  sides=12, scale_xy=(1.1, 0.75)), COAT)
     for sx in (-1, 1):
-        # small, rounded ears set wide on the sides of the crown, flattened front-to-back
-        b.add(nh.ellipsoid(h(sx * 0.052, 0.014, 0.052), (0.025, 0.011, 0.021),
-                           rotation=_rot_y(-sx * 0.30), deform=lambda v: 1.0 + 0.12 * max(0.0, v.z)), COAT)
+        # small, rounded ears set wide on the sides of the crown, facing forward-out
+        rot = _rot_z(-sx * 0.55) @ _rot_y(-sx * 0.18)
+        b.add(nh.ellipsoid(h(sx * 0.054, 0.020, 0.064), (0.031, 0.016, 0.029), rotation=rot,
+                           deform=_ear_shape), COAT)
+
+
+def _ear_shape(v):
+    """Rounded, broad-topped ear outline (a squircle in x-z), narrowing into the skull below."""
+    k = (abs(v.x) ** 3 + abs(v.y) ** 3 + abs(v.z) ** 3) ** (-1.0 / 3.0)
+    return min(k, 1.18) * (1.0 - 0.22 * max(0.0, -v.z))
+
+
+def _rot_x(a):
+    from mathutils import Matrix
+    return Matrix.Rotation(a, 3, "X")
+
+
+def _rot_z(a):
+    from mathutils import Matrix
+    return Matrix.Rotation(a, 3, "Z")
 
 
 def _rot_y(a):
@@ -198,9 +233,10 @@ def spots(p, freq, size):
 
 
 class Painter:
-    def __init__(self, tail_pts, eyes):
+    def __init__(self, tail_pts, eyes, tears):
         self.tail_pts = tail_pts
         self.eyes = eyes
+        self.tears = tears
         lens = [(b - a).length for a, b in zip(tail_pts, tail_pts[1:])]
         self.lens, self.total = lens, sum(lens)
 
@@ -247,27 +283,30 @@ class Painter:
             return c
         if on_head:
             # pale muzzle, chin and eye-rings; black tear lines; spots only on the crown
-            muzzle = nh.smoothstep(-0.080, -0.10, q.y) * nh.smoothstep(-0.005, -0.03, q.z)
+            muzzle = nh.smoothstep(-0.095, -0.115, q.y) * nh.smoothstep(-0.018, -0.034, q.z)
             chin = nh.smoothstep(-0.04, -0.06, q.z)
             c = nh.lerp(c, PALE, max(muzzle, chin) * 0.85)
             for e in self.eyes:
                 d = p - e
                 r = d.length
-                c = nh.lerp(c, PALE, 0.7 * (1 - nh.smoothstep(0.012, 0.022, r)) * nh.smoothstep(0.0, -0.012, d.z))
+                c = nh.lerp(c, PALE, 0.8 * (1 - nh.smoothstep(0.016, 0.030, r)) * (0.55 + 0.45 * nh.smoothstep(0.0, -0.014, d.z)))
+                c = nh.lerp(c, SPOT, 0.9 * (1 - nh.smoothstep(0.0135, 0.0175, r)))     # black eye rim
                 # tear line: from the inner corner of the eye down the side of the muzzle to the lip
                 sx = math.copysign(1, e.x)
-                a = e + Vector((-sx * 0.010, -0.004, -0.004))
-                bpt = Vector((sx * 0.030, HEAD_C.y - 0.102, HEAD_C.z - 0.052))
-                ab = bpt - a
-                t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
-                dl = (p - (a + ab * t)).length
+                dl = 1e9
+                line = self.tears[0 if sx < 0 else 1]
+                for u, w in zip(line, line[1:]):
+                    ab = w - u
+                    t = max(0.0, min(1.0, (p - u).dot(ab) / ab.length_squared))
+                    dl = min(dl, (p - (u + ab * t)).length)
                 if p.x * sx > 0:
-                    c = nh.lerp(c, SPOT, 0.95 * (1 - nh.smoothstep(0.008, 0.012, dl)))
+                    c = nh.lerp(c, SPOT, 0.95 * (1 - nh.smoothstep(0.0065, 0.0095, dl)))
             # ear backs black
             if q.z > 0.045 and abs(q.x) > 0.035 and n.y > 0.15:
                 c = nh.lerp(c, SPOT, 0.7)
-            if q.z > 0.02 and q.y > -0.07 and n.z > 0.2:
-                c = nh.lerp(c, SPOT, 0.9 * spots(p, 30.0, 0.26))
+            # small spots over the crown, forehead and upper cheeks (clear of the eyes)
+            if q.z > -0.005 and q.y > -0.085 and n.z > -0.2 and min((p - e).length for e in self.eyes) > 0.026:
+                c = nh.lerp(c, SPOT, 0.9 * spots(p, 34.0, 0.30))
             return c
         if p.z > 0.06:
             # solid round black spots everywhere else, fewer and fainter on the white belly
@@ -281,27 +320,46 @@ class Painter:
 def find_eyes(surf):
     eyes, normals = [], []
     for sx in (-1, 1):
-        p, n = surf.hit(tuple(HEAD_C + Vector((sx * 0.030, -0.055, 0.020))), (sx * 0.40, -1, 0.05))
+        p, n = surf.hit(tuple(HEAD_C + Vector((sx * 0.033, -0.050, 0.018))), (sx * 0.45, -1, 0.0))
         eyes.append(p)
         normals.append(n)
     return eyes, normals
+
+
+def tear_lines(surf, eyes):
+    """The black tear lines, laid on the skin: from the inner eye corner down beside the nose
+    to the corner of the mouth (points found by shooting at the face from the front)."""
+    lines = []
+    for i, sx in enumerate((-1, 1)):
+        e = eyes[i] - HEAD_C
+        pts = [eyes[i] + Vector((-sx * 0.010, -0.006, -0.008))]
+        for x, y, z in ((0.022, e.y - 0.024, -0.012), (0.023, e.y - 0.034, -0.030), (0.027, e.y - 0.038, -0.046)):
+            # aimed from the front-side (45 degrees) so the line lies on the face seen head-on
+            target = HEAD_C + Vector((sx * x, y, z))
+            p, _n = surf.hit(tuple(target + Vector((sx * 0.15, -0.15, 0))), (-sx, 1, 0))
+            pts.append(p)
+        lines.append(pts)
+    return lines
 
 
 def details(mb, surf, eyes, normals):
     for i, sx in enumerate((-1, 1)):
         e = eyes[i]
         look = (normals[i] * 0.5 + Vector((sx * 0.25, -1, 0.0))).normalized()
-        mb.add(nh.ellipsoid(tuple(e - look * 0.0085), (0.0125, 0.0125, 0.010), subdivisions=3), EYE)
-        mb.add(nh.ellipsoid(tuple(e + look * 0.0012), (0.0045, 0.0045, 0.0065), subdivisions=2), st.PUPIL)
+        mb.add(nh.ellipsoid(tuple(e - look * 0.0080), (0.0140, 0.0140, 0.0115), subdivisions=2), EYE)
+        mb.add(nh.ellipsoid(tuple(e + look * 0.0022), (0.0050, 0.0050, 0.0055), subdivisions=1), st.PUPIL)
+        # heavy upper lid with a black rim: the cheetah's half-lidded, almond eye
+        mb.add(nh.ellipsoid(tuple(e - look * 0.0075 + Vector((0, 0, 0.0080))), (0.0155, 0.0150, 0.0095),
+                            subdivisions=2, rotation=_rot_y(sx * 0.20)), SPOT)
         for j in range(4):
             a = math.radians(-14 + j * 9)
-            start, n = surf.hit(tuple(HEAD_C + Vector((sx * 0.025, -0.08, -0.042 + j * 0.006))), (0, -1, 0))
-            end = start + Vector((sx * math.cos(a) * 0.085, 0.03, math.sin(a) * 0.03))
+            start, n = surf.hit(tuple(HEAD_C + Vector((sx * 0.025, -0.09, -0.042 + j * 0.006))), (0, -1, 0))
+            end = start + Vector((sx * math.cos(a) * 0.060, 0.025, math.sin(a) * 0.022))
             mb.add(nh.tube([tuple(start - n * 0.002), tuple(end)], [0.0012, 0.0], sides=3), st.WHISKER)
     # black nose leather at the tip of the muzzle
-    tip = HEAD_C + Vector((0, -0.20, -0.006))
-    p, n = surf.hit(tuple(tip), (0, 1, -0.15))
-    mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.002, 0.001))), (0.019, 0.008, 0.013), subdivisions=2,
+    tip = HEAD_C + Vector((0, -0.21, -0.010))
+    p, n = surf.hit(tuple(tip), (0, 1, -0.10))
+    mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.003, 0.0))), (0.018, 0.010, 0.012), subdivisions=2,
                         deform=lambda v: 1.0 - 0.35 * max(0.0, -v.z)), NOSE)
     # non-retractile claws showing at the toe tips
     for tip, d in CLAWS:
@@ -336,7 +394,7 @@ def build():
     hsurf = st.Surface(fhead)
     eyes, normals = find_eyes(hsurf)
     belly, _n = surf.hit((0, 0.0, 0.0), (0, 0, 1))
-    paint = Painter(tail_pts, eyes)
+    paint = Painter(tail_pts, eyes, tear_lines(hsurf, eyes))
     mb = nh.MeshBuilder()
     mb.add(fused, color=paint)
     mb.add(fhead, color=paint)
@@ -354,6 +412,9 @@ def main():
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])
         st.closeup(out.with_name(out.stem + "_head.png"), HEAD_C + Vector((0, -0.06, -0.02)), 0.6, 50, 8)
+        # face close-ups for the "Mammal faces" check: head-on and right profile
+        st.closeup(out.with_name(out.stem + "_headfront.png"), HEAD_C + Vector((0, -0.06, -0.01)), 0.55, 0, 4)
+        st.closeup(out.with_name(out.stem + "_headside.png"), HEAD_C + Vector((0, -0.05, -0.01)), 0.55, -90, 2)
 
 
 if __name__ == "__main__":

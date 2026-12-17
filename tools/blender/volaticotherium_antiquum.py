@@ -46,13 +46,6 @@ def mem(co, n):
     return tuple(v * (1 + 0.12 * m) for v in c)
 
 
-def extras(spine):
-    fused = []
-    for sx in (1, -1):
-        fused.append((nh.ellipsoid((sx * 0.026, -0.198, 0.042), (0.016, 0.009, 0.02), subdivisions=1), (0.5,) * 3))  # ears
-    return fused, []
-
-
 SPEC = fl.Spec(
     name="Volaticotherium",
     rows=[(0, 0.55, 0.0, 0, 0), (0, 0.45, 0.0, 0.016, 0.008), (0, 0.25, 0.0, 0.026, 0.015), (0, 0.1, 0.0, 0.038, 0.032),
@@ -64,7 +57,7 @@ SPEC = fl.Spec(
     arm=[(0.03, -0.1, 0.0), (0.18, -0.15, 0.0), (0.3, -0.16, 0.0)], arm_r=[0.016, 0.01, 0.007],
     legs=[(0.03, 0.06, -0.005), (0.16, 0.11, 0.0), (0.26, 0.15, 0.0)], leg_r=[0.018, 0.011, 0.007],
     eye=(0.024, -0.222, 0.029), eye_r=0.0085, eye_color=(0.08, 0.06, 0.05),
-    extras=extras,
+    # ears: cupped shells from the face pass (FACE_GLIDE), no fused blobs
 )
 
 # Face (2026-12 face rework), walking model, model units after grounding (snout tip y -0.300,
@@ -176,9 +169,53 @@ def build_walk():
     return fp.apply(obj, FACE_WALK)
 
 
+def to_glide(F, off):
+    """FACE_WALK (walking model, after grounding) -> the gliding model: the same head, unlifted
+    (walk z = spine z + LIFT + head_lift(y) + 0.001 grounding), then moved by the glide's
+    centre-pivot offset `off`."""
+    def p(c):
+        x, y, z = c
+        return (x, y + off.y, z - LIFT - head_lift(y) - 0.001 + off.z)
+
+    def yz(c):
+        return p((0.0,) + tuple(c))[1:]
+    G = {}
+    for k, v in F.items():
+        if k == "eye":
+            G[k] = dict(v, at=p(v["at"]))
+        elif k == "nostrils":
+            G[k] = dict(v, at=p(v["at"]))
+        elif k == "lip":
+            G[k] = dict(v, path=[yz(c) for c in v["path"]])
+        elif k in ("sculpt", "paint"):
+            G[k] = [(p(it[0]),) + tuple(it[1:]) for it in v]
+        elif k == "whiskers":
+            G[k] = [dict(w, at=p(w["at"])) for w in v]
+        elif k == "ears":
+            G[k] = [dict(e, base=p(e["base"])) for e in v]
+        else:
+            G[k] = v
+    return G
+
+
+def build_glide():
+    """The gliding model with the walking model's face (2026-12 face rework): set-in eyes under a
+    brow, nose pad and nostrils, lip line, whiskers and cupped ears instead of bead eyes and blob ears."""
+    obj = fl.build(SPEC)
+    vs = obj.data.vertices
+    tip = min(vs, key=lambda v: v.co.y).co           # snout tip, spine row (0, -0.304, 0.005)
+    off = Vector((0.0, tip.y + 0.304, tip.z - 0.005))
+    F = to_glide(FACE_WALK, off)
+    ex, ey, ez = SPEC.eye
+    for e in F["ears"]:      # the unlifted skull roof sits a little lower under the ears: seat them on it
+        e["base"] = (e["base"][0] - 0.002, e["base"][1], e["base"][2] - 0.006)
+    F["drop"] = [((ex, ey + off.y, ez + off.z), SPEC.eye_r * 2.2)]     # the old bead eyes
+    return fp.apply(obj, F)
+
+
 if __name__ == "__main__":
     if WALK:
         nh.run(build_walk, "VolaticotheriumWalk", ground=(0.48, 0.40, 0.30),
                views=((35, 22), (-90, 6), (25, 65), (0, 8)))
     else:
-        nh.run(lambda: fl.build(SPEC), "Volaticotherium", **fl.PREVIEW)
+        nh.run(build_glide, "Volaticotherium", **fl.PREVIEW)

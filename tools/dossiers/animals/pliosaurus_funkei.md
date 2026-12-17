@@ -54,3 +54,6 @@
 ## Model log
 - 2026-12-12: skull 0.37 -> 0.22 of length (hinge -0.42 -> -0.64), flippers broadened and fore
   pair lengthened beyond hind, round speckles instead of blocky cell noise. Verdict improved.
+- 2026-12-14 recheck (not-boxy rule): flippers re-lofted as swept (~40 deg) hydrofoils tapering
+  over the outer half to a rounded point (radii 0.10/0.078/0.042/0.010), not parallel paddles.
+  Trunk sections elliptic. 15004 tris (unchanged). Verdict good.

@@ -16,6 +16,7 @@
 ## 5. Body plan and proportions (Thewissen et al. 2007 skeletal; restorations)
 - Chevrotain-like: rounded body, hindquarters higher, slender legs, digitigrade small hooves,
   long snout for an artiodactyl, short neck, long tapering tail.
+- **Face landmarks:** cranium (refs/01) + Thewissen restorations, water chevrotain as analogue: narrow long muzzle with a moist nose, eyes large and high on the head, small rounded ears. Photos: lf3/chevrotain/01, refs/01_Indohyus_cranium.
 
 ## 6. Surface
 - Fur.
@@ -37,3 +38,6 @@
 - None clear. Model log: 2026-12-13: gaunt body and aardvark tube snout -> fuller chevrotain
   body (depth 0.13, belly 1.05, arch 0.045), shorter neck, wedge snout 0.62 nose-down, long thick
   tail; good.
+
+## Model log
+- 2026-12-14 face rework: large dark set eyes 0.1, nose pad + side nostrils, soft mouth line, smaller cupped round ears 0.18; score 1 -> 2

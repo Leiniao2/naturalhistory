@@ -65,7 +65,7 @@ Dinoflagellate :: Eukaryota/Diaphoretickes/SAR/Alveolata/Dinoflagellata
 Diplomonad :: Eukaryota/Excavata/Metamonada/Fornicata/Diplomonadida
 Discoidal organism :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa
 Drepanosaur :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Deuterostomia/Chordata/Vertebrata/Gnathostomata/Eugnathostomata/Osteichthyes/Sarcopterygii/Tetrapodomorpha/Eotetrapodiformes/Elpistostegalia/Tetrapoda/Reptiliomorpha/Amniota/Sauropsida/Eureptilia/Diapsida/Neodiapsida/Drepanosauromorpha
-Early bee :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Ecdysozoa/Panarthropoda/Arthropoda/Euarthropoda/Mandibulata/Pancrustacea/Hexapoda/Insecta/Pterygota/Neoptera/Holometabola/Hymenoptera
+Aculeate wasp :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Ecdysozoa/Panarthropoda/Arthropoda/Euarthropoda/Mandibulata/Pancrustacea/Hexapoda/Insecta/Pterygota/Neoptera/Holometabola/Hymenoptera/Aculeata
 Early beetle :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Ecdysozoa/Panarthropoda/Arthropoda/Euarthropoda/Mandibulata/Pancrustacea/Hexapoda/Insecta/Pterygota/Neoptera/Holometabola/Coleoptera
 Early bilaterian :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria
 Early bivalve :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Bivalvia

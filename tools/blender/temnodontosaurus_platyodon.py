@@ -38,13 +38,15 @@ SPEC = ich.IchthyosaurSpec(
     body_h=0.168, belly_k=1.05, body_w=0.125, y_max=-0.22, rear_k=0.70,
     y_ped=0.64, ped_h=0.028, ped_w=0.018,
     tail_bend=20.0, y_bend=0.52,
-    fore=(-0.42, 0.30, 0.10), fore_shape=0.30, fore_droop=30.0, fore_sweep=40.0,
-    hind=(0.10, 0.28, 0.088), hind_shape=0.30, hind_droop=32.0, hind_sweep=42.0,
+    fore=(-0.42, 0.36, 0.10), fore_shape=0.30, fore_droop=30.0, fore_sweep=40.0,
+    hind=(0.10, 0.34, 0.088), hind_shape=0.30, hind_droop=32.0, hind_sweep=42.0,
     dorsal=(0.02, 0.13, 0.26), dorsal_rake=0.6,
     fluke_up=0.30, fluke_down=0.32, fluke_sweep=0.28, fluke_chord=0.085, fluke_lunate=0.13,
     back=(0.11, 0.14, 0.20), flank=(0.32, 0.36, 0.42), belly=(0.86, 0.85, 0.80),
     fin=(0.09, 0.11, 0.15), mottle=(0.20, 0.23, 0.28), mottle_k=0.30, stripe=(0.12, 0.14, 0.18),
     shade_line=-0.18, ring=(0.42, 0.42, 0.40), ring_plates=14,
+    # elliptic trunk sections and aerofoil flippers / crescent fluke (nh_ichthyosaur opt-in)
+    section_n=2.0, foil_fins=True,
 )
 
 
@@ -55,15 +57,18 @@ def build():
     parts = nh.MeshBuilder()
     parts.add(ich.loft(-1.0, sp.y_ped + 0.02, 140, 40, ic.section), grey)
     for sg in (-1, 1):
-        parts.add(ic.flipper(sg, sp.fore, sp.fore_shape, sp.fore_droop, sp.fore_sweep), grey)
-        parts.add(ic.flipper(sg, sp.hind, sp.hind_shape, sp.hind_droop, sp.hind_sweep), grey)
         parts.add(ic.orbit(sg), grey)
     parts.add(ic.dorsal(), grey)
-    parts.add(ic.fluke(), grey)
     fused = parts.fuse(voxel=sp.voxel, smooth=6, smooth_factor=0.5, max_tris=sp.max_tris)
     ic.groove_mouth(fused)
     mb = nh.MeshBuilder()
     mb.add(fused, ic.colour)
+    # thin foils kept as their own shells (a voxel remesh would fatten them), as in ich.build
+    for sg in (-1, 1):
+        mb.add(ic.flipper_foil(sg, sp.fore, sp.fore_shape, sp.fore_droop, sp.fore_sweep), sp.fin)
+        mb.add(ic.flipper_foil(sg, sp.hind, sp.hind_shape, sp.hind_droop, sp.hind_sweep), sp.fin)
+    for lobe in ic.fluke_foil():
+        mb.add(lobe, sp.fin)
     for sg in (-1, 1):
         ic.eye(mb, sg)
         ic.nostril(mb, sg)

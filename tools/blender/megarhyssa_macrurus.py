@@ -86,7 +86,7 @@ def wing(length, hind, seed):
                               vein=VEIN, vein_fine=VEIN_FINE, vein_w=0.0050)
     return bee.build_wing(length, FORE_OUTLINE, FORE, seed, stigma=STIGMA, membrane=WING, vein=VEIN,
                           vein_fine=VEIN_FINE, stigma_col=DARK, vein_w=0.0045)
-A0, A1 = -0.02, 0.34
+A0, A1 = -0.02, 0.44  # abdomen ~2/3 of the body, as in photos
 
 
 def abd_col(co, n):
@@ -116,12 +116,15 @@ def build():
            lambda co, n: YELLOW if (n.z > 0.75 and abs(co.y + 0.12) < 0.015) or (abs(n.x) > 0.8 and co.y < -0.18) else rust(co, n))
     mb.add(nh.tube([(0, -0.07, 0.0), (0, -0.04, -0.005), (0, A0, -0.01)], [0.014, 0.01, 0.014], sides=6), ik.shade(DARK, 0.3))
     # long slender abdomen, slightly arched
-    mb.add(ik.body([(0, A0, -0.01, 0.0, 0.0), (0, A0 + 0.01, -0.01, 0.018, 0.02), (0, 0.06, -0.01, 0.03, 0.035),
-                    (0, 0.16, -0.015, 0.035, 0.04), (0, 0.26, -0.02, 0.03, 0.035), (0, A1, -0.03, 0.0, 0.0)], sides=12), abd_col)
+    # long, slender, laterally compressed abdomen (deeper than wide), slightly arched
+    mb.add(ik.body([(0, A0, -0.01, 0.0, 0.0), (0, A0 + 0.01, -0.01, 0.014, 0.018), (0, 0.06, -0.012, 0.024, 0.032),
+                    (0, 0.18, -0.016, 0.028, 0.040), (0, 0.32, -0.022, 0.026, 0.038), (0, 0.40, -0.03, 0.018, 0.028),
+                    (0, A1, -0.036, 0.0, 0.0)], sides=14), abd_col)
     # ovipositor and its two sheaths, trailing far behind
+    # ~1.8x the body length (body to 5 cm, ovipositor 7.5-10 cm), trailing and curving down a little
     for dx, r in ((0.0, 0.004), (0.008, 0.003), (-0.008, 0.003)):
-        mb.add(kit.limb([(dx, 0.30, -0.035), (dx * 1.3, 0.55, -0.05), (dx * 1.6, 0.80, -0.06), (dx * 1.6, 1.0, -0.06)],
-                        [r, r, r, r * 0.6], sides=4), DARK if dx else (0.30, 0.15, 0.06))
+        mb.add(kit.limb([(dx, 0.40, -0.04), (dx * 1.3, 0.70, -0.07), (dx * 1.6, 1.00, -0.095), (dx * 1.8, 1.25, -0.11),
+                         (dx * 2.0, 1.48, -0.115)], [r, r, r, r * 0.9, r * 0.6], sides=4), DARK if dx else (0.30, 0.15, 0.06))
     for s in (-1, 1):
         for y, d in ((-0.20, -0.05), (-0.14, 0.04), (-0.09, 0.12)):
             h = Vector((s * 0.025, y, -0.03))

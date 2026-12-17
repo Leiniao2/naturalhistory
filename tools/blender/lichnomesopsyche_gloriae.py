@@ -21,7 +21,7 @@ import nh_b3_insects_fossil_kit as k  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 BODY = (0.24, 0.18, 0.12)
-RING = (0.55, 0.42, 0.24)
+RING = (0.40, 0.30, 0.18)
 DARK = (0.10, 0.08, 0.06)
 WING = (0.78, 0.74, 0.62)
 MARK = (0.22, 0.15, 0.10)
@@ -30,18 +30,25 @@ VENATION = dict(preset="net", n_long=8, forks=0.9, cross=0.055, open_cells=4.0, 
 
 
 def mark(u, v):
-    du = 0.018 * noise.noise(Vector((u * 8.0, v * 6.0, 2.1)))  # ragged, uneven edges
-    m = max(k.gauss(u + du, v, 0.35, 0.5, 0.04, 0.6), k.gauss(u + du, v, 0.62, 0.45, 0.04, 0.5),
-            k.gauss(u + du, v, 0.88, 0.5, 0.06, 0.6) * 1.2, k.gauss(u + du, v, 0.18, 0.35, 0.05, 0.12))
-    return min(1.0, m * 1.3)
+    """Mesopsychid pattern (Lian et al. 2021 photos of L. daohugouensis; Ren et al. 2010): a dark
+    pterostigma, small brown clouds round the crossveins and a ragged partial band near the
+    apex -- not bold full-width bands. No eyespots are recorded for the genus."""
+    du = 0.012 * noise.noise(Vector((u * 9.0, v * 7.0, 2.1)))  # ragged, uneven edges
+    spots = [(0.80, 0.07, 0.08, 0.07, 1.4),                     # pterostigma
+             (0.28, 0.30, 0.04, 0.10, 1.0), (0.40, 0.58, 0.04, 0.10, 1.0), (0.50, 0.20, 0.035, 0.09, 1.0),
+             (0.58, 0.45, 0.04, 0.10, 1.0), (0.68, 0.70, 0.04, 0.08, 0.9), (0.18, 0.50, 0.045, 0.08, 0.9),
+             (0.46, 0.40, 0.03, 0.30, 0.85),                     # ragged mid band
+             (0.88, 0.42, 0.035, 0.30, 0.95)]                    # ragged band near the apex
+    m = max(g * k.gauss(u + du, v, u0, v0, su, sv) for u0, v0, su, sv, g in spots)
+    return min(1.0, m * 1.2)
 
 
 def build():
     mb = nh.MeshBuilder()
     parts = [
         (nh.ellipsoid((0, -0.30, 0.0), (0.040, 0.040, 0.042), 2), BODY),
-        (nh.uv_ellipsoid((0, -0.20, 0.0), (0.045, 0.075, 0.050), 14, 10), k.shade(BODY)),
-    ] + k.abdomen(-0.13, 0.36, 0.040, 0.018, n=9, cols=(BODY, RING))
+        (nh.uv_ellipsoid((0, -0.20, 0.0), (0.060, 0.085, 0.060), 16, 12), k.shade(BODY)),
+    ] + k.abdomen(-0.13, 0.38, 0.056, 0.020, n=9, cols=(BODY, RING), taper_pow=1.6)
     k.segs(mb, parts, voxel=0.006, max_tris=3000)
     k.eyes(mb, 0.035, -0.315, 0.012, 0.022)
     # the long siphon proboscis, hanging down and curving forward, fringed with hairs
@@ -62,9 +69,9 @@ def build():
     veined = dict(clear=True, venation=VENATION, vein_col=VEIN, vein_w=0.0016, th=0.0035, max_cross=80,
                   opaque=lambda u, v: mark(u, v) - 0.5)
     for s in (-1, 1):
-        mb.add(k.wing((0.035, -0.245, 0.02), 0.72, k.round_chord(0.05, 0.17, 0.5, 0.3), wc,
+        mb.add(k.wing((0.035, -0.245, 0.02), 0.72, k.round_chord(0.06, 0.225, 0.5, 0.35), wc,
                       lead_fn=lambda u: -0.04 * u, nu=20, nv=6, sx=s, seed=1 + 2 * (s > 0), **veined), smooth=False)
-        mb.add(k.wing((0.035, -0.17, 0.015), 0.66, k.round_chord(0.05, 0.16, 0.5, 0.3), wc,
+        mb.add(k.wing((0.035, -0.17, 0.015), 0.66, k.round_chord(0.07, 0.24, 0.45, 0.35), wc,
                       lead_fn=lambda u: 0.10 * u, nu=20, nv=6, sx=s, seed=2 + 2 * (s > 0), **veined), smooth=False)
     return k.finish_flier(mb, "Lichnomesopsyche", half_body=0.05)
 

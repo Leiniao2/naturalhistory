@@ -49,3 +49,9 @@
 
 ## Model log
 - 2026-12-12: head shortened (0.75x), broad rounded paddles. Verdict improved.
+- (Section 11 update 2026-12-14: species.json now has sizeCm 1000 and "about 10 metres", fixed
+  by an earlier session; no longer open.)
+- 2026-12-14 (r2): hypocercal crescent fluke (Lindgren et al. 2013, a Prognathodon with the fin
+  outline preserved): tail axis bends down ~20 deg into a large lower lobe with a fleshy upper
+  lobe, one aerofoil loft with rounded tips (nh_mosa_tail.fluke), was two thin strips; tail
+  behind the hind paddles x1.15 (~0.45 of length), trunk w x0.86, depth x0.93. 15.1k tris. good.

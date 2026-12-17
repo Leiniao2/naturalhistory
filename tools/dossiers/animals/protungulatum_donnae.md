@@ -14,3 +14,8 @@
    - O'Leary et al. 2013, Science 339:662 (placental ancestor reconstruction, similar body plan).
    - Commons refs.sh returned 0 images (HTTP 429). No top/front view found; inferred.
 11. **Data problems**: map fields above. Open: Wikipedia range starts 70.6 Ma (Maastrichtian), game firstAge Paleogene; the Cretaceous record is disputed, left for the user.
+
+- **Face landmarks:** dentition/restorations, treeshrew (Tupaia) as analogue: pointed snout with moist nose, large dark eyes, small rounded ears. Photos: lf/tupaia/02, 01.
+
+## Model log
+- 2026-12-14 face rework: large dark set eyes 0.11, nose pad + side nostrils, soft mouth line, cupped round ears; score 1 -> 2

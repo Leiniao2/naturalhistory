@@ -273,11 +273,11 @@ def leg_parts(side, hip, knee, ankle, ball, toe_spread=0.42):
     d, d2, d3 = knee - hip, ankle - knee, ball - ankle
     path = [
         (hip + Vector((-sx * 0.06, 0, 0.16)), 0.0, 0.0),
-        (hip + Vector((-sx * 0.04, 0, 0.12)), 0.20, 0.10),
-        (hip + d * 0.05, 0.26, 0.15),
-        (hip + d * 0.30, 0.255, 0.16),
-        (hip + d * 0.58, 0.20, 0.135),
-        (hip + d * 0.85, 0.135, 0.105),
+        (hip + Vector((-sx * 0.04, 0, 0.12)), 0.20, 0.085),
+        (hip + d * 0.05, 0.26, 0.115),
+        (hip + d * 0.30, 0.255, 0.125),
+        (hip + d * 0.58, 0.20, 0.11),
+        (hip + d * 0.85, 0.135, 0.095),
         (knee, 0.10, 0.088),
         (knee + d2 * 0.22, 0.118, 0.088),   # calf
         (knee + d2 * 0.55, 0.09, 0.072),
@@ -453,8 +453,10 @@ def build():
     KNEES.clear()
     hip_z = 0.86 + LIFT
     legs = [
-        leg_parts(1, hip=(0.19, 0.12, hip_z), knee=(0.21, -0.15, 0.62), ankle=(0.20, 0.04, 0.26), ball=(0.18, -0.12, 0.04)),
-        leg_parts(-1, hip=(0.19, 0.14, hip_z), knee=(0.21, 0.13, 0.60), ankle=(0.20, 0.44, 0.29), ball=(0.18, 0.40, 0.04)),
+        # legs set in under the hips: width across the thighs ~0.19 of length (Hutchinson et al.
+        # 2011 Sue volumetric model; "T. rex from above" mount), was 0.28 (thighs flared as a disc)
+        leg_parts(1, hip=(0.135, 0.12, hip_z), knee=(0.16, -0.15, 0.62), ankle=(0.155, 0.04, 0.26), ball=(0.145, -0.12, 0.04)),
+        leg_parts(-1, hip=(0.135, 0.14, hip_z), knee=(0.16, 0.13, 0.60), ankle=(0.155, 0.44, 0.29), ball=(0.145, 0.40, 0.04)),
     ]
     arms = [arm_parts(1), arm_parts(-1)]
 

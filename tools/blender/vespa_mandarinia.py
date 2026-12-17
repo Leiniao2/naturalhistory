@@ -104,12 +104,14 @@ def abd_col(co, n):
     t = (co.y - ABD0) / (ABD1 - ABD0)
     seg = int(t * 6)
     ph = (t * 6) % 1.0
+    # each tergite dark brown at the base, orange-yellow at the rear edge, the bands about equal
+    # (photos); the first mostly dark, the last orange
     if seg == 0:
-        c = BROWN if ph < 0.6 else ORANGE
+        c = BROWN if ph < 0.8 else ORANGE
     elif seg >= 5:
         c = ORANGE
     else:
-        c = ORANGE if ph < 0.55 else BROWN
+        c = BROWN if ph < 0.62 else ORANGE
     c = nh.lerp(c, ik.darker(c, 0.6), max(0.0, -n.z) * 0.4)
     return nh.lerp(c, (1, 1, 0.9), max(0.0, n.dot(ik.LIGHT_DIR)) ** 10 * 0.35)
 
@@ -131,9 +133,9 @@ def build():
     mb.add(nh.uv_ellipsoid((0, -0.07, 0.07), (0.07, 0.04, 0.03), 10, 6), ik.shade((0.7, 0.42, 0.1), 0.4))  # scutellum
     mb.add(nh.tube([(0, -0.04, 0.0), (0, 0.03, -0.01)], [0.03, 0.035], sides=8), ik.shade(BROWN, 0.4))
     # abdomen
-    rows = [(0, ABD0, -0.01, 0.04, 0.04), (0, 0.06, -0.01, 0.10, 0.09), (0, 0.18, -0.02, 0.135, 0.12),
-            (0, 0.32, -0.04, 0.12, 0.11), (0, 0.44, -0.06, 0.07, 0.065), (0, ABD1, -0.07, 0.0, 0.0)]
-    mb.add(ik.body(rows, sides=18), abd_col)
+    rows = [(0, ABD0, -0.01, 0.04, 0.04), (0, 0.06, -0.01, 0.088, 0.08), (0, 0.18, -0.02, 0.112, 0.10),
+            (0, 0.32, -0.04, 0.10, 0.092), (0, 0.44, -0.06, 0.06, 0.056), (0, ABD1, -0.07, 0.0, 0.0)]
+    mb.add(ik.body(rows, sides=22, steps=12), abd_col)   # fine rings: clean band edges
     mb.add(kit.cone((0, 0.49, -0.07), (0, 0.55, -0.08), 0.008, sides=4), BROWN, smooth=False)
     for s in (-1, 1):
         for y, d in ((-0.22, -0.06), (-0.15, 0.04), (-0.09, 0.12)):

@@ -28,7 +28,7 @@ SPEC = q.Spec(
     fore_r=0.03, hind_r=0.045, shin=0.6, foot="hoof", foot_r=0.024, hock=0.5, stride=0.07,
     neck_len=0.12, neck_angle=28, neck_r=0.065,
     head_len=0.2, head_w=0.32, head_h=0.32, snout=0.62, snout_r=(0.28, 0.13), snout_flat=0.85, snout_tilt=18, head_tilt=-10, muzzle="carnivore", jaw=0.9, jaw_r=0.14,
-    ear=0.22, ear_shape="round", ear_angle=18, eye=0.1, eye_pos=(0.28, -0.25, 0.16), nose_col=(0.1, 0.08, 0.07),
+    ear=0.18, ear_shape="round", ear_angle=18, eye=0.1, eye_pos=(0.28, -0.25, 0.16), nose_col=(0.1, 0.08, 0.07),
     tail_len=0.78, tail_r=0.045, tail_angle=-24, tail_curl=-10,
     coat=(0.46, 0.32, 0.20), back=(0.30, 0.20, 0.12), pale=(0.84, 0.76, 0.62), pale_amt=0.85,
     stripes=0, dapple=0.4, dapple_col=(0.82, 0.74, 0.60),
@@ -38,7 +38,7 @@ SPEC = q.Spec(
     # with a moist nose, small rounded ears
     eye_style="set", eye_fwd=0.1, eye_sink=0.3, lid=0.12, iris=(0.07, 0.05, 0.04), brow=0.45,
     nose_pad=0.75, nostrils=0.22, nostril_style="side", lip=0.004, lip_corner=0.0, lip_col=(0.33, 0.23, 0.14), face_res=1,
-    ear_cup=0.6, ear_w=0.5, ear_turn=30,
+    ear_cup=0.6, ear_w=0.45, ear_turn=40,
 )
 
 if __name__ == "__main__":

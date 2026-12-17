@@ -21,6 +21,7 @@
   locomotion). Ears shorter than a modern rabbit's (inferred; ears unknown).
 - Model r4: height/length 0.47 (incl. ears/tail), crouched with long hind feet flat, fore legs
   short, ears 0.72 head units.
+- Face landmarks (cottontail / European rabbit as the living face analogue; Palaeolagus skull and restoration): big dark eyes high on the side, small pinkish Y-shaped nose with slit nostrils over a split upper lip, puffy whisker pads, pale chin, tall ears (shorter than a modern rabbit's).
 
 ## 6. Surface
 - Fur (inferred). Geometry: body, legs, ears; fur in the normal map.
@@ -49,3 +50,4 @@
   crouched rabbit: shorter trunk (length 0.36->0.30), lower shoulder/hip (0.27/0.33 ->
   0.205/0.265), deeper wider trunk, long flat hind feet, short neck, blunter snout, bigger
   eyes, smooth egg back (extra shell over the 3-point back tube kink). Tris 8280 -> 9280.
+- 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes with lids and a pale ring, small nose with nostrils, split-lip cleft (sculpt), whisker pads + whiskers, pale chin, cupped pointed ears. Face 1 -> 2. Tris 9.3k -> 12.6k.

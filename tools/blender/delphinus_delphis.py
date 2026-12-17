@@ -265,26 +265,216 @@ def skin_detail(bm):
         v.co = v.co + v.normal * noise.noise(v.co * 30.0) * 0.0008
 
 
+# ---------------------------------------------------------------- dolphin-only shape (model-iterate 2026-12)
+# The helpers above (tables, section, loft, fin_slab, curve, dorsal, flukes, flipper, body_color, rel_z,
+# outside, skin_detail) are imported by other cetacean scripts and stay exactly as they were. The common
+# dolphin itself is built from the D_* tables and d_* functions below (measured on field photos, see
+# tools/dossiers/animals/delphinus_delphis.md): body width 0.17 TL (laterally a little compressed: width /
+# depth ~0.85), dorsal fin ~0.10 TL tall at mid-body, flippers ~0.11 TL inserted ~0.25 TL behind the beak tip,
+# fluke span ~0.25 TL, beak ~0.075 TL with a thicker base, eye ~0.13 TL behind the beak tip.
+
+D_VOXEL = 0.011          # finer remesh so the beak and melon crease survive; decimated back to D_MAX_TRIS
+D_MAX_TRIS = 12000
+D_EYE_Y = -0.755
+D_MOUTH_Y = -0.795       # mouth corner, just in front of and below the eye
+
+D_HALF_W = [(-1.0, 0.010), (-0.975, 0.024), (-0.92, 0.033), (-0.865, 0.042), (-0.83, 0.064), (-0.78, 0.090),
+            (-0.70, 0.112), (-0.55, 0.138), (-0.30, 0.153), (-0.08, 0.150), (0.15, 0.128), (0.40, 0.086),
+            (0.60, 0.046), (0.72, 0.030), (0.80, 0.027)]
+D_HALF_H_TOP = [(-1.0, 0.010), (-0.975, 0.020), (-0.92, 0.027), (-0.866, 0.034), (-0.835, 0.070), (-0.79, 0.112),
+                (-0.72, 0.140), (-0.60, 0.165), (-0.38, 0.186), (-0.10, 0.186), (0.15, 0.160), (0.40, 0.122),
+                (0.60, 0.090), (0.72, 0.060), (0.80, 0.038)]
+D_HALF_H_BOT = [(-1.0, 0.010), (-0.975, 0.020), (-0.92, 0.028), (-0.86, 0.036), (-0.80, 0.066), (-0.70, 0.110),
+                (-0.50, 0.160), (-0.20, 0.180), (0.10, 0.160), (0.40, 0.100), (0.60, 0.066), (0.72, 0.042),
+                (0.80, 0.030)]
+D_CENTER_Z = [(-1.0, -0.040), (-0.86, -0.034), (-0.72, -0.008), (-0.4, 0.0), (0.8, 0.0)]
+
+
+def d_w(y): return _interp(D_HALF_W, y)
+def d_ht(y): return _interp(D_HALF_H_TOP, y)
+def d_hb(y): return _interp(D_HALF_H_BOT, y)
+def d_zc(y): return _interp(D_CENTER_Z, y)
+
+
+def d_section(y, a, n=2.1):
+    """Near-elliptical section (no rounded-square flanks); a shallow mouth groove along the beak."""
+    c, s = math.cos(a), math.sin(a)
+    x = d_w(y) * math.copysign(abs(c) ** (2.0 / n), c)
+    hz = d_ht(y) if s >= 0 else d_hb(y)
+    z = d_zc(y) + hz * math.copysign(abs(s) ** (2.0 / n), s)
+    if y < D_MOUTH_Y + 0.02:
+        # mouth line: slightly below the beak's mid-height, curving up a touch at the corner
+        t = (y - Y_TIP) / (D_MOUTH_Y - Y_TIP)
+        zm = d_zc(y) - d_hb(y) * (0.25 - 0.20 * t * t)
+        fade = nh.smoothstep(D_MOUTH_Y + 0.02, D_MOUTH_Y - 0.01, y) * nh.smoothstep(Y_TIP + 0.002, Y_TIP + 0.03, y)
+        x *= 1.0 - 0.22 * fade * math.exp(-((z - zm) / 0.0045) ** 2)
+    return Vector((x, y, z))
+
+
+def d_rel_z(p):
+    y = max(min(p.y, Y_PED), Y_TIP)
+    d = p.z - d_zc(y)
+    return d / max(d_ht(y) if d >= 0 else d_hb(y), 1e-3)
+
+
+def d_outside(p):
+    y = max(min(p.y, Y_PED), Y_TIP)
+    hz = d_ht(y) if p.z >= d_zc(y) else d_hb(y)
+    r = math.sqrt((p.x / max(d_w(y), 1e-3)) ** 2 + ((p.z - d_zc(y)) / max(hz, 1e-3)) ** 2)
+    return max(0.0, r - 1.0) * min(d_w(y), hz)
+
+
+def d_dorsal():
+    """Falcate dorsal fin ~0.10 TL tall: convex leading edge, concave trailing edge, rounded tip."""
+    base_z = lambda y: d_zc(y) + d_ht(y) - 0.04  # noqa: E731
+    front, back = (-0.17, base_z(-0.17)), (0.15, base_z(0.15))
+    top = d_ht(0.0) + 0.205
+    apex = (0.15, top)
+    notch = (0.115, base_z(0.115) + 0.05)
+    pts = [front] + curve(front, apex, 0.09, 12) + [(0.165, top - 0.004), (0.16, top - 0.014)] \
+        + curve((0.155, top - 0.02), notch, -0.15, 10) + [notch, back]
+    pts += curve(back, front, 0.0, 4)[1:]
+    th = [0.064 - 0.040 * min(1.0, max(0.0, (v - d_ht(0.0)) / 0.205)) for _u, v in pts]
+    return fin_slab(pts, th, lambda u, v: (Vector((0.0, u, v)), Vector((1.0, 0.0, 0.0))))
+
+
+def d_flukes():
+    """Flukes spanning ~0.25 TL, swept back to rounded-pointed tips, with a median notch."""
+    half = [(0.0, 0.725), (0.03, 0.75)] + curve((0.03, 0.75), (0.235, 0.955), -0.10, 10) \
+        + [(0.242, 0.968), (0.236, 0.976)] + curve((0.228, 0.978), (0.025, 0.925), -0.06, 9) \
+        + [(0.025, 0.925), (0.0, 0.905)]
+    pts = half + [(-x, y) for x, y in reversed(half[1:-1])]
+    th = [0.048 - 0.030 * min(1.0, abs(x) / 0.24) for x, _y in pts]
+    return fin_slab(pts, th, lambda u, v: (Vector((u, v, d_zc(Y_PED))), Vector((0.0, 0.0, 1.0))))
+
+
+def d_flipper(sign):
+    """Tapering, swept-back pectoral flipper (~0.11 TL) inserted low on the flank ~0.25 TL behind the tip."""
+    droop, sweep = math.radians(36), 0.95
+    def frame(u, v):
+        x = sign * (d_w(u) * 0.72 + v * math.cos(droop))
+        z = d_zc(u) - d_hb(u) * 0.55 - v * math.sin(droop)
+        return Vector((x, u + v * sweep, z)), Vector((sign * math.sin(droop), 0.0, math.cos(droop)))
+    a, b = (-0.565, 0.0), (-0.47, 0.0)
+    tip = (-0.545, 0.215)
+    pts = [a] + curve(a, tip, 0.17, 9) + [(tip[0] + 0.006, tip[1] + 0.004)] + curve((tip[0] + 0.012, tip[1]), b, 0.10, 8) + [b]
+    th = [0.046 - 0.026 * min(1.0, v / 0.22) for _u, v in pts]
+    return fin_slab(pts, th, frame)
+
+
+D_CAPE = (0.23, 0.24, 0.28)       # dark grey cape (reads charcoal, not black, in photos)
+D_TAN = (0.86, 0.74, 0.52)       # buff / cream-tan thoracic patch (field photos), not olive-yellow
+D_GREY = (0.56, 0.58, 0.62)      # pale grey rear flank patch
+D_HEAD_GREY = (0.52, 0.54, 0.58)
+D_FIN = (0.19, 0.20, 0.23)
+
+
+def d_body_color(p, n):
+    y = p.y
+    yc = max(min(y, Y_PED), Y_TIP)
+    out = d_outside(p)
+    if y > Y_PED + 0.02 or (out > 0.012 and y > 0.55):
+        return D_FIN
+    if out > 0.012:   # dorsal fin dark; flippers dark with a slightly paler underside
+        return nh.lerp(D_FIN, STRIPE, nh.smoothstep(0.3, -0.5, n.z) * 0.4) if p.z < d_zc(yc) else D_FIN
+
+    r = d_rel_z(p)
+    wob = noise.noise(Vector((y * 4.0, 0.0, 2.1))) * 0.04 * nh.smoothstep(-0.70, -0.55, y)
+    # dark cape, dipping in a V below the dorsal fin, covering the melon and upper beak
+    v_dip = max(0.0, 1.0 - abs(y - 0.0) / 0.32) ** 1.2
+    cape_b = 0.50 - 0.80 * v_dip + wob
+    cape_b -= 0.12 * nh.smoothstep(-0.62, -0.76, y)
+    # white belly, rising toward the crossing point and dropping behind it
+    belly_b = -0.40 + 0.24 * max(0.0, 1.0 - abs(y - 0.0) / 0.4) - 0.6 * nh.smoothstep(0.42, 0.68, y)
+    belly_b -= 0.20 * nh.smoothstep(-0.68, -0.82, y)
+    # buff in front of the crossing, pale grey behind it
+    split = 0.02 + 0.10 * r
+    flank = nh.lerp(D_TAN, D_GREY, nh.smoothstep(split - 0.025, split + 0.025, y))
+    # the thoracic patch narrows to a point toward the eye; the face around it is grey
+    tan_front = -0.73 + 0.10 * max(0.0, abs(r + 0.05) - 0.10)
+    flank = nh.lerp(D_HEAD_GREY, flank, nh.smoothstep(tan_front - 0.02, tan_front + 0.04, y))
+
+    col = nh.lerp(flank, BELLY, 1.0 - nh.smoothstep(belly_b - 0.04, belly_b + 0.04, r))
+    soft = 0.05 + 0.08 * nh.smoothstep(-0.60, -0.74, y)   # softer cape edge on the small head (vertex colours)
+    col = nh.lerp(col, D_CAPE, nh.smoothstep(cape_b - soft, cape_b + soft, r))
+
+    side = Vector((y, r * 0.15))
+    # dark stripe from the mouth corner back to the flipper
+    col = nh.lerp(col, STRIPE, (1.0 - nh.smoothstep(0.007, 0.015, seg_dist(side, (D_MOUTH_Y + 0.01, -0.20 * 0.15), (-0.56, -0.66 * 0.15)))) * 0.85)
+    # dark eye patch, joined to the beak base by a thin line
+    ez = 0.06 * 0.15
+    col = nh.lerp(col, STRIPE, nh.smoothstep(0.034, 0.020, seg_dist(side, (D_EYE_Y - 0.006, ez), (D_EYE_Y + 0.016, ez))))
+    col = nh.lerp(col, STRIPE, (1.0 - nh.smoothstep(0.006, 0.012, seg_dist(side, (-0.862, 0.16 * 0.15), (D_EYE_Y, ez)))) * 0.85)
+    # beak: dark above, darker tip and lip line, paler below
+    if y < Y_MELON + 0.03:
+        beak = D_CAPE if r > 0.0 else nh.lerp(D_HEAD_GREY, BELLY, nh.smoothstep(-0.3, -0.8, r) * 0.5)
+        col = nh.lerp(col, beak, nh.smoothstep(Y_MELON + 0.03, Y_MELON - 0.01, y))
+        col = nh.lerp(col, STRIPE, 1.0 - nh.smoothstep(0.03, 0.07, abs(r + 0.22)))
+        col = nh.lerp(col, D_FIN, nh.smoothstep(-0.975, -0.995, y))
+    return col
+
+
+def d_eye(sign):
+    """Small almond eye sunk into the head: only a slim lens shows above the skin."""
+    y = D_EYE_Y
+    z = d_zc(y) + d_ht(y) * 0.06
+    x = sign * d_w(y) * 0.96
+    return nh.ellipsoid((x, y, z), (0.006, 0.012, 0.0075), subdivisions=2)
+
+
+def d_decimate(bm, max_tris, keep):
+    """Collapse-decimate bm to about max_tris, sparing vertices where keep(co) is 1 (the head, so the
+    vertex-painted face markings stay crisp). Returns a new bmesh."""
+    import bpy
+    mesh = bpy.data.meshes.new("_dd_dec")
+    bm.to_mesh(mesh)
+    obj = bpy.data.objects.new("_dd_dec", mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    vg = obj.vertex_groups.new(name="keep")
+    for v in mesh.vertices:
+        vg.add([v.index], 1.0 - keep(v.co), "REPLACE")
+    dec = obj.modifiers.new("decimate", "DECIMATE")
+    dec.decimate_type = "COLLAPSE"
+    dec.vertex_group = "keep"
+    dec.vertex_group_factor = 8.0
+    n0 = sum(len(p.vertices) - 2 for p in mesh.polygons)
+    dg = bpy.context.evaluated_depsgraph_get()
+    ratio = min(1.0, max_tris / max(n0, 1))
+    for _ in range(4):   # the protected head makes the result overshoot: refine the ratio
+        dec.ratio = ratio
+        dg.update()
+        n = sum(len(p.vertices) - 2 for p in obj.evaluated_get(dg).data.polygons)
+        if abs(n - max_tris) < max_tris * 0.04:
+            break
+        ratio = max(0.01, min(1.0, ratio * max_tris / max(n, 1)))
+    out = bmesh.new()
+    out.from_mesh(obj.evaluated_get(dg).to_mesh())
+    obj.evaluated_get(dg).to_mesh_clear()
+    bpy.data.objects.remove(obj)
+    bpy.data.meshes.remove(mesh)
+    bmesh.ops.triangulate(out, faces=out.faces)
+    return out
+
+
 def build():
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)   # repainted after fusing
-    parts.add(loft(Y_TIP, Y_PED + 0.02, 110, 40, section), grey)
-    parts.add(dorsal(), grey)
-    parts.add(flukes(), grey)
+    parts.add(loft(Y_TIP, Y_PED + 0.02, 150, 48, d_section), grey)
+    parts.add(d_dorsal(), grey)
+    parts.add(d_flukes(), grey)
     for sg in (-1, 1):
-        parts.add(flipper(sg), grey)
-    fused = parts.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)
+        parts.add(d_flipper(sg), grey)
+    fused = parts.fuse(voxel=D_VOXEL, smooth=6, smooth_factor=0.5)
+    fused = d_decimate(fused, D_MAX_TRIS, lambda co: nh.smoothstep(-0.56, -0.66, co.y))
     skin_detail(fused)
 
     mb = nh.MeshBuilder()
-    mb.add(fused, body_color)
+    mb.add(fused, d_body_color)
     for sg in (-1, 1):
-        y = -0.71
-        z = zc(y) + ht(y) * 0.05
-        mb.add(nh.ellipsoid((sg * w(y) * 0.93, y, z), (0.012, 0.016, 0.012), subdivisions=2), EYE)
-    # blowhole: a small dark crescent on top of the head
-    y = -0.60
-    mb.add(nh.ellipsoid((0, y, zc(y) + ht(y) - 0.002), (0.018, 0.006, 0.006), subdivisions=1), (0.05, 0.05, 0.06))
+        mb.add(d_eye(sg), EYE)
+    # blowhole: a small dark crescent on top of the head, above and just behind the eye
+    y = -0.665
+    mb.add(nh.ellipsoid((0, y, d_zc(y) + d_ht(y) - 0.002), (0.016, 0.005, 0.005), subdivisions=1), (0.05, 0.05, 0.06))
 
     return mb.to_object("CommonDolphin", roughness=0.35)
 

@@ -59,3 +59,16 @@ Hypercarnivore on medium-large ungulates; open woodland/savanna. Matches species
 
 ## 11. Data problems
 - mapHip 0.37 -> 0.34 (fixed). sizeCm, ages, description consistent with sources; no other changes.
+
+## Face (face rework, 2026-12-14)
+References: front = jaguar face (commons "Cheetah vs leopard vs jaguar comparison face"), Smilodon life model
+(commons "Smilodon fatalis 2.JPG", near-front); side = Anton-style Smilodon head series D (commons
+"Smilodon reconstructed.jpg"). Old face scored 0-1: bead eyes on stalks, small nose bead level with the eyes,
+one pale bulb muzzle over an open-looking jaw, stub ears, domed forehead (read as pug/sea lion). Rework in the
+species script only (head, eyes, nose; body unchanged): straight forehead-to-nose slope with the nose leather
+~0.06 head units below eye level at the muzzle tip (Anton: nose well below the eye); broad triangular nose;
+eyes set into the face along a forward orbit axis (~20 deg off the midline) under a brow ridge, larger
+(r 0.029 head units) and slightly almond, no bulge; wide zygomatic cheeks below the eyes (face width ~2x muzzle,
+jaguar ~2.4); two whisker pads with a long upper lip draping over the sabre roots and the closed jaw, small chin;
+rounded upright ears on the back corners of the skull, opening forward-outward. Face now 2 from front and side.
+LOD0 20368 -> 20608 tris.

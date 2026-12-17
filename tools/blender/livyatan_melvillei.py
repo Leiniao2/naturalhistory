@@ -38,6 +38,7 @@ FLANK = (0.34, 0.36, 0.40)
 BELLY = (0.56, 0.57, 0.60)
 LIP = (0.80, 0.80, 0.78)       # pale lips and chin, as in sperm whales
 MOUTH = (0.62, 0.40, 0.40)
+MOUTH_DEEP = (0.36, 0.20, 0.22)
 TOOTH = (0.93, 0.89, 0.78)
 EYE_SKIN = (0.16, 0.17, 0.19)
 
@@ -49,8 +50,10 @@ dd.HALF_H_TOP = [(-1.0, 0.020), (-0.995, 0.060), (-0.985, 0.084), (-0.965, 0.100
                  (-0.76, 0.132), (-0.62, 0.148), (-0.45, 0.166), (-0.25, 0.172), (-0.02, 0.163), (0.18, 0.138),
                  (0.38, 0.108), (0.55, 0.084), (0.68, 0.060), (0.76, 0.042), (0.80, 0.032)]
 # the head's underside is the palate (shallow); behind the gape's corner the throat and belly deepen
-dd.HALF_H_BOT = [(-1.0, 0.016), (-0.99, 0.030), (-0.96, 0.038), (-0.86, 0.044), (-0.74, 0.050), (-0.66, 0.075),
-                 (-0.58, 0.125), (-0.47, 0.162), (-0.30, 0.185), (-0.08, 0.180), (0.15, 0.148), (0.35, 0.100),
+# (face rework: the palate / mouth line now runs level to slightly rising toward the gape's corner, as in
+# the restorations, and the throat drops steeply right behind the corner so the deep lower jaw blends into it)
+dd.HALF_H_BOT = [(-1.0, 0.018), (-0.99, 0.034), (-0.96, 0.044), (-0.86, 0.048), (-0.74, 0.040), (-0.66, 0.031),
+                 (-0.635, 0.031), (-0.60, 0.105), (-0.56, 0.145), (-0.47, 0.162), (-0.30, 0.185), (-0.08, 0.180), (0.15, 0.148), (0.35, 0.100),
                  (0.52, 0.082), (0.66, 0.060), (0.76, 0.040), (0.80, 0.030)]
 dd.CENTER_Z = [(-1.0, 0.030), (-0.80, 0.025), (-0.60, 0.010), (-0.30, 0.0), (0.80, -0.005)]
 dd.Y_MELON = -2.0
@@ -66,7 +69,32 @@ def palate_z(y):
     return dd.zc(y) - dd.hb(y)
 
 
+def head_lift(y):
+    """How far the head's widest line sits above the body's centre line: the head is a rounded
+    shield in front view (broad dome over the spermaceti basin, cheeks tapering a little down to
+    the lips), not a dome over a flat ledge."""
+    return 0.045 * nh.smoothstep(-0.50, -0.68, y)
+
+
+def head_section(y, a):
+    """Body section; over the head the equator is lifted by head_lift and the lower half is a
+    boxy superellipse whose walls taper down to the lip (as wide as the lower jaw's rim)."""
+    c, s = math.cos(a), math.sin(a)
+    k = nh.smoothstep(-0.50, -0.66, y)   # 1 over the head
+    lift = head_lift(y)
+    zc, top, bot = dd.zc(y) + lift, dd.ht(y) - lift, dd.hb(y) + lift
+    if s >= 0:
+        x = dd.w(y) * math.copysign(abs(c) ** (2.0 / 2.1), c)
+        return Vector((x, y, zc + top * abs(s) ** (2.0 / 2.1)))
+    n = 2.1 + 2.6 * k
+    lip = min(1.0, jaw_w(min(y, HINGE_Y)) / max(dd.w(min(y, HINGE_Y)), 1e-4) * 0.98)
+    taper = 1.0 - k * (1.0 - lip) * abs(s) ** 1.6
+    x = dd.w(y) * math.copysign(abs(c) ** (2.0 / n), c) * taper
+    return Vector((x, y, zc - bot * abs(s) ** (2.0 / n)))
+
+
 HINGE = Vector((0.0, HINGE_Y, palate_z(HINGE_Y) + 0.004))
+EYE_Y, EYE_Z = -0.605, HINGE.z + 0.052   # just behind and above the gape's corner
 
 
 def jaw_rot(p):
@@ -80,17 +108,17 @@ def jaw_rot(p):
 # lower jaw, closed: top surface along the palate, a deep robust U in section
 def jaw_w(y):
     u = (y - JAW_TIP_Y) / (HINGE_Y - JAW_TIP_Y)   # 0 tip .. 1 hinge
-    return dd.w(y) * (0.80 + 0.17 * math.sqrt(max(0.0, min(1.0, u)))) * (0.7 + 0.3 * min(1.0, max(0.0, u * 8)))
+    return dd.w(y) * (0.92 + 0.12 * math.sqrt(max(0.0, min(1.0, u)))) * (0.80 + 0.20 * min(1.0, max(0.0, u * 8)))
 
 
 def jaw_d(y):
     u = (y - JAW_TIP_Y) / (HINGE_Y - JAW_TIP_Y)
-    return 0.048 + 0.050 * max(0.0, min(1.0, u)) ** 0.8
+    return 0.050 + 0.058 * max(0.0, min(1.0, u)) ** 0.8
 
 
 def jaw_point(y, a, n=2.3):
     c, s = math.cos(a), math.sin(a)
-    x = jaw_w(y) * math.copysign(abs(c) ** (2.0 / n), c)
+    x = jaw_w(y) * math.copysign(abs(c) ** (2.0 / (3.4 if s >= 0 else 3.0)), c)
     top = palate_z(y) - 0.002
     hz = 0.012 if s >= 0 else jaw_d(y)
     z = top + hz * math.copysign(abs(s) ** (2.0 / n), s)
@@ -98,7 +126,22 @@ def jaw_point(y, a, n=2.3):
 
 
 def lower_jaw():
-    return dd.loft(JAW_TIP_Y, HINGE_Y + 0.045, 70, 48, jaw_point)
+    return dd.loft(JAW_TIP_Y, HINGE_Y + 0.06, 76, 52, jaw_point)
+
+
+def mouth_fill():
+    """The inside of the mouth (tongue, floor and the back of the gape) so the open mouth reads
+    pink and closed at the corner instead of see-through."""
+    y0, y1 = JAW_TIP_Y + 0.07, HINGE_Y + 0.012
+
+    def pt(y, a):
+        u = (y - y0) / (y1 - y0)
+        c, s = math.cos(a), math.sin(a)
+        lo = jaw_point(y, math.pi / 2).z - 0.012
+        hi = nh.lerp((lo + 0.022,), (palate_z(y) + 0.008,), nh.smoothstep(0.02, 0.25, u))[0]
+        x = jaw_w(y) * 0.78 * math.copysign(abs(c) ** (2.0 / 3.0), c)
+        return Vector((x, y, (lo + hi) / 2 + (hi - lo) / 2 * math.copysign(abs(s) ** (2.0 / 2.6), s)))
+    return dd.loft(y0, y1, 30, 28, pt)
 
 
 def dorsal():
@@ -141,10 +184,10 @@ def in_mouth(p):
         return 0.0
     top = palate_z(p.y)
     low = jaw_point(p.y, math.pi / 2).z
-    if not (low - 0.006 < p.z < top + 0.006):
+    if not (low - 0.006 < p.z < top + 0.012):
         return 0.0
-    edge = jaw_w(p.y) * 0.90
-    return 1.0 - nh.smoothstep(edge * 0.85, edge, abs(p.x))
+    edge = jaw_w(p.y) * 0.86
+    return 1.0 - nh.smoothstep(edge * 0.98, edge * 1.04, abs(p.x))
 
 
 def body_color(p, n):
@@ -170,8 +213,12 @@ def body_color(p, n):
             pale = 1.0 - nh.smoothstep(0.012, 0.03, lipline - p.z - (lipline - jz) * 0.25)
             col = nh.lerp(col, LIP, 0.75 * max(pale, nh.smoothstep(-0.3, -0.8, n.z)))
         # a thin pale upper lip
-        col = nh.lerp(col, LIP, 0.6 * (1.0 - nh.smoothstep(0.004, 0.012, abs(p.z - lipline - 0.004))) * (n.z < 0.5))
-    return nh.lerp(col, MOUTH, m)
+        outer = nh.smoothstep(jaw_w(max(y, JAW_TIP_Y)) * 0.78, jaw_w(max(y, JAW_TIP_Y)) * 0.92, abs(p.x))
+        col = nh.lerp(col, LIP, 0.6 * outer * (1.0 - nh.smoothstep(0.004, 0.012, abs(p.z - lipline - 0.004)))
+                      * (n.z < 0.5))
+    # the mouth: pink, darker toward the throat
+    mouth = nh.lerp(MOUTH, MOUTH_DEEP, nh.smoothstep(-0.80, -0.66, y))
+    return nh.lerp(col, mouth, m)
 
 
 def sculpt(bm):
@@ -194,6 +241,13 @@ def sculpt(bm):
                 wav = math.sin(p.z * 260.0 + 6.0 * noise.noise(p * 9.0))
                 fade = nh.smoothstep(-0.55, -0.40, y) * nh.smoothstep(0.55, 0.30, y) * (1.0 - abs(r))
                 d += 0.0012 * wav * fade
+        # a low mound round the eye with a brow fold over it, and a faint cheek swell below
+        for sx in (-1, 1):
+            if p.x * sx > 0.05:
+                e = Vector((p.x, p.y - EYE_Y, p.z - EYE_Z))
+                ry = e.y / 0.045
+                d += 0.0045 * math.exp(-(ry * ry + (e.z / 0.035) ** 2))
+                d += 0.0035 * math.exp(-(((e.y + 0.004) / 0.040) ** 2 + ((e.z - 0.020) / 0.010) ** 2))
         offs.append((v, n * d))
     for v, o in offs:
         v.co += o
@@ -260,14 +314,13 @@ def details(mb, tree):
                         rotation=Matrix.Rotation(math.radians(-25), 3, "Z")), (0.05, 0.05, 0.06))
     # small eyes just above and behind the corner of the mouth
     for sx in (-1, 1):
-        y = -0.625
-        z = palate_z(y) + 0.035
+        y, z = EYE_Y, EYE_Z
         at = Vector((sx * dd.w(y) * 1.3, y, z))
-        out = Vector((sx, 0.0, 0.05)).normalized()
+        out = Vector((sx, -0.15, 0.10)).normalized()
         hit = tree.ray_cast(at, -out, 0.4)
         if hit[0] is not None:
             at = hit[0]
-        nh.eye(mb, at, out, 0.0085, EYE_SKIN, iris=(0.10, 0.07, 0.05), forward=(0, -1, 0))
+        nh.eye(mb, at, out, 0.0092, EYE_SKIN, iris=(0.10, 0.07, 0.05), forward=(0, -1, 0))
 
 
 def build():
@@ -275,8 +328,9 @@ def build():
     from mathutils.bvhtree import BVHTree
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)   # repainted after fusing
-    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 170, 64, lambda y, a: dd.section(y, a, 2.1)), grey)
+    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 170, 64, head_section), grey)
     parts.add(lower_jaw(), grey)
+    parts.add(mouth_fill(), grey)
     parts.add(dorsal(), grey)
     parts.add(flukes(), grey)
     for sg in (-1, 1):

@@ -61,15 +61,25 @@ HEAD = [
 ]
 
 
+# wide-gauge stance (Wilson & Carrano 1999: titanosaur femora angled outward with bevelled knee
+# condyles, the humeri flared; trackways put the feet well out from the midline): outward offset
+# of each leg joint, top -> sole, scaled from saltasaurus_loricatus.py segment by segment to this
+# leg's joint heights. Femur/humerus ~12 deg out, shin/forearm ~5 deg.
+HIND_SPLAY = [0.0, 0.024, 0.052, 0.064, 0.07, 0.073]
+FORE_SPLAY = [0.0, 0.025, 0.047, 0.063, 0.072, 0.075]
+
+
 def make():
     return sp.Spec(
         name="Argentinosaurus", spine=SPINE, head=HEAD, head_pitch=40,
         hind=sp.Leg(0.17, 0.39, [(0.0, 0.55, 0.14), (-0.02, 0.43, 0.118), (-0.04, 0.30, 0.092), (-0.02, 0.185, 0.075),
                                 (0.0, 0.088, 0.067), (-0.02, 0.026, 0.073)],
-                    muscle=(-0.03, 0.0, 0.45, 0.09, 0.17, 0.18)),
+                    muscle=(-0.03, 0.0, 0.45, 0.09, 0.17, 0.18),
+                    splay=HIND_SPLAY),
         fore=sp.Leg(0.165, 0.0, [(0.0, 0.50, 0.12), (0.02, 0.39, 0.10), (0.03, 0.29, 0.081), (0.01, 0.175, 0.065),
                                 (0.0, 0.088, 0.059), (-0.005, 0.021, 0.063)],
-                    front=True, muscle=(-0.02, 0.0, 0.47, 0.08, 0.16, 0.17)),
+                    front=True, muscle=(-0.02, 0.0, 0.47, 0.08, 0.16, 0.17),
+                    splay=FORE_SPLAY),
         head_extras=[(-0.032, 0.027, 0.027, 0.019, 0.010, 0), (-0.06, 0.031, 0.021, 0.025, 0.012, -10),
                      (-0.015, -0.031, 0.031, 0.031, 0.019, 0)],   # brow, raised nasal arch, jaw angle
         stride=0.05, thumb_claw=False, claw_len=0.062,

@@ -64,3 +64,15 @@
 ## 11. Data problems
 - mapHip 0.52 -> 0.44 (fixed, matches rebuilt model).
 - sizeCm 150, ages, description ("about 1 m tall at the shoulder", three toes, high-crowned teeth): consistent.
+
+## Face
+- Face photos: Przewalski's horse front face and profile (iNaturalist/Commons, living proxy) and two
+  Merychippus life restorations (Commons "Merychippus insignis" restorations, profile). Merychippus
+  skull: long face, orbit behind the tooth row, deep hypsodont jaw.
+- Old head (builder tube): straight tube muzzle, no jowl or forehead, no nostrils, spike ears (face 1).
+- Rework (2026-12-14): head lofted from measured cross-sections (after hipparion_mediterraneum.py):
+  poll-to-muzzle 0.48 m (~0.42 withers), deep round jowls (depth ~0.48 L) with masseters, broad flat
+  forehead widest at the orbits (~0.42 L across), narrow nasal bridge, deeper soft muzzle with flared
+  nostril wings, dark flat comma nostrils set wide, chin and upper lip, mouth line; pale mealy muzzle with
+  dark grey nose; cupped pointed upright ears; short mane brush between the ears (no forelock).
+  Head pitch 60 -> 58 deg. Front and side face now read as a wild equid (face 2).

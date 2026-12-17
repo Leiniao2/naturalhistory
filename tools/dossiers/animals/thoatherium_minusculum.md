@@ -49,3 +49,8 @@
 ## 11. Data problems
 - Description said side toes "shrunk to tiny splints"; Thoatherium lacked splint bones (Wikipedia: "Thoatherium even lacked splint bones"). Fixed to "tiny nubs, without even the splint bones a horse keeps" + 9 translations.
 - mapHip 0.51 -> 0.56 to match the rebuilt mesh.
+
+## Face (face rework 2026-12-14)
+- References: side = Knight 1905 heads (both animals) + AMNH T. crepidatum skull cast (lateral); front = common duiker (Sylvicapra grimmia) head-on and three-quarter faces, iNaturalist research-grade photos (living hornless-face look-alike; no head-on Thoatherium restoration found).
+- Measured on the skull/Knight: head length ~0.32 of withers height; short snout, orbit high and ~0.36-0.40 L from the poll; mandible very deep below the orbit (~0.5 L), a clear throat notch behind the jaw; nearly straight top line; blunt, slightly deep muzzle with soft lips. Knight's ears: medium, pointed, upright on the poll. Duiker front: face widest across the eyes, tapering to a small dark nose pad.
+- Model: head lofted from 9 measured cross-sections (HEAD_PROFILE in the species script, after hipparion_mediterraneum.py), widest at eye level (0.225 L half-width) and deepest at the jaw (0.32 L half-depth + jaw-angle and masseter lobes); eye at t 0.36 just under the top line; small nostril wings and comma nostrils; chin and upper lip; dark nose pad, pale chin/lips, mouth line, pale eye ring, darker brow/nasal bridge (colours inferred); cupped pointed ears 0.072 tall (replacing stick ears). Head pitch 48 deg kept; neck tip radius 0.062 -> 0.038 and the neck-base wedge shortened so the throat narrows under the jaw.

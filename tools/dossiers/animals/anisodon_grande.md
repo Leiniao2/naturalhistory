@@ -52,3 +52,9 @@
 - Fixed: description "about 2.6 m tall at the shoulder" (C. goldfussi figure) -> "about 1.5 m" (+9 translations).
 - Fixed: sizeCm 300 -> 220; mapHip 0.38 -> 0.27.
 - Open: scientificName could be updated to *Anisodon grande* (current usage); left as is.
+
+## Face (2026-12-14 face rework)
+- References: front = Anisodon grande museum models (Commons "Anisodon grande models", left animal, face raised head-on); side = Bogdanov DB24 (C. brevirostris) head, plus the right museum model (three-quarter side) and Bogdanov DB1 (C. goldfussi). Skull: Sansan cranium MNHN Sa 15670 described as orbit more anterior than in horses (Anquetin et al. 2007); A. grande maxilla/mandible photos on Commons.
+- Landmarks (all three restorations agree): short, deep head (ear-to-nose : depth at the eye ~1.15-1.3, DB24); blunt, tall, squared muzzle ending in a broad dark nose pad with large nostrils facing forward-out; fleshy upper lip over a small lower lip, short mouth line (corner ~3/4 along the head); deep rounded cheeks over the massive jaw; smallish eye about mid-head under a brow ridge; upright, oval, cupped ears behind the eyes; pale face/muzzle, darker forehead.
+- Old model: long tapering horse tube (ear-to-nose : depth ~1.75) pitched 40 deg down, no nostrils, lips or mouth line, bead eyes high on the head, horn-like spike ears. Face score 0.
+- New: custom lofted head (head_len 0.48 -> 0.40 m, depth +40%, neck_len 0.40 -> 0.44 to keep the total length), ratio ~1.3; head pitch 40 -> 30 deg; masseter cheeks, zygomatic + brow ridges, nose pad, alar folds, overhanging upper lip, set-back lower lip; nostril pits and mouth crease sculpted into the fused skin; pale muzzle, dark nose pad/nostrils/mouth line; cupped oval ears (0.34 head lengths) with dark insides. The decimation now spares the face (~3k of the 17.7k fused tris). Face score 2 front and side (lips the weakest item). LOD0 18960 -> 19600 tris.

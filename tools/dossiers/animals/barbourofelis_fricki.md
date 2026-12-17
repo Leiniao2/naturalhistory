@@ -49,3 +49,8 @@
 
 ## 11. Data problems
 - mapHip 0.29 -> 0.41 (rebuilt model's belly fraction). Others OK.
+
+## Face
+- References: front = Naples & Martin 2000 clay head (anterior view) + lioness head-on (Wikimedia, Kruger); side = Anton 2015 head painting and sketches + the same clay head (lateral view); skull UF24447 (FLMNH).
+- Old head (face score 1/0): two puffy lip balls (walrus look), tiny bean nose, short stubby muzzle that was no longer than eye-to-ear, knob ears 0.04 high on the skull top, a separate chin ball between the sabres.
+- Rework (face 2 front and side): long straight nasal bridge ending in a big rhinarium (0.046 x 0.03 head units) that is the most anterior point, with the upper lips hanging below and behind it (muzzle +0.055 head units, eye-to-nose ~1.6x eye-to-ear as in Anton); one broad muzzle block (half-width 0.118); zygomatic cheeks lower and further back; low brow; big rounded ears (0.06 x 0.066) set low on the sides and turned 40 deg out and tilted 55 deg sideways (clay head: "ears lower and more lateral"); eyes aimed more to the side (clay head: "more laterally oriented"); jowls over the jaw and flat, front-to-back chin flange plates the width of the muzzle, with the blades lying against them. Body, size and proportions unchanged; LOD0 19988 tris (max_tris 18300).

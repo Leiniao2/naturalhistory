@@ -49,3 +49,9 @@
 
 ## 11. Data problems
 - None found. sizeCm 300, ages, group, map fields consistent.
+
+## Face (face rework 2026-12-14)
+- Refs: front face commons File:Bison_head.png (plains bison bull, head-on); side faces File:Portrait_of_a_Bison_(18998790694).jpg (plains bison) and File:European_Bison_portrait.png (wisent); restoration File:Steppe_Bison.jpg; skulls File:Bison_priscus_skull_MUSE.jpg; cave art File:Altamira,_bison.jpg (woolly head, beard, low head).
+- Landmarks measured on the head-on photo (bonnet top to muzzle = 1): horn bases at 0.35, eyes at 0.58, forelock reaches ~0.50 between the eyes; bonnet width ~0.7 of that height, face at eye level ~0.52, muzzle pad ~0.33 of the bonnet width. Profile: face ~55-60 deg from horizontal, forehead wool bulging ahead of the face line, deep jaw, beard hanging from chin back along the throat; ears mostly hidden in the wool under the horns.
+- Old model: a smooth tube face with a crease across the forehead, eyes right under the horns, muzzle as wide as the skull, beard a dangling stick, no forelock (face score 0-1).
+- New (species script only, bison_head/nose/head_t): woolly bonnet + forelock ellipsoids in the head frame, orbit bulges, tapered face to a bare grey-brown nose pad (MUZZLE colour, no shag), slanted comma nostrils and mouth crease, straight deep jaw line, beard wedge, small leaf ears; snout_r 0.12x0.095 -> 0.07x0.085, eye_t 0.34 -> 0.46, eye_r 0.028, head_pitch 68 -> 60, horn roots moved in (s 0.42 -> 0.36) so they rise out of the wool. Body unchanged. LOD0 19830 -> 19910 tris.

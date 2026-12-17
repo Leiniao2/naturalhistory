@@ -53,3 +53,8 @@
 ## 11. Data problems
 - mapHip 0.35 -> 0.22 (fixed; follows new model belly height).
 - Description says "probably grazed seagrass and algae"; newer isotope work suggests freshwater/estuarine plants — disputed, left as is.
+
+## Face
+- References: N. Tamura 2021 restoration (side/three-quarter flesh head), Desmostylus skulls (lateral; NMNS Tokyo mounts front-quarter), Desmostylus skeletal diagram (Commons); no head-on life restoration found, so the front face uses the hippo (the usual flesh analogue in restorations; no close living relative) for flesh only.
+- Landmarks: long, deep head (~1/4 body length) with closed jaws ~0.55 as deep as long; low flat-topped cranium; very wide, deep zygomatic arches behind/below the eyes; small eyes set high under a brow ridge at ~1/3 of head length; rostrum narrowest at ~2/3 and flaring into a broad, blunt, fleshy muzzle; nostrils on top near the tip; heavy upper-lip pads over a deep, spoon-shaped mandible; long mouth line; short procumbent tusks in both jaws; small rounded ears.
+- Face rework (2026-12-14): head rebuilt in the species script as one egg-section loft (cranium, rostrum, muzzle, mandible) + zygomas, brows, cheeks, throat, lip pads, ears, a lip-edge ridge and a crisp mouth crease; nostril slits on top; upper tusks shortened 0.12 -> 0.085. Replaces the tube snout with a big round knob, the separate plank jaw and the bead eyes without brows. LOD0 13123 -> 13635 tris.

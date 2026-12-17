@@ -48,17 +48,24 @@ def teg_col(u, v):
 def build():
     mb = nh.MeshBuilder()
     col = hk.seg_col(BODY, BODY_D, -0.12, 0.30, 8, edge_frac=0.2, gloss=0.35)
-    mb.add(ik.body([(0, -0.40, BASE + 0.06, 0.0, 0.0), (0, -0.39, BASE + 0.06, 0.06, 0.07),
-                    (0, -0.33, BASE + 0.08, 0.08, 0.09), (0, -0.24, BASE + 0.09, 0.085, 0.09),
+    # head hypognathous: a tall, blunt vertical face (mouthparts pointing down), not a snout
+    mb.add(ik.body([(0, -0.415, BASE + 0.07, 0.0, 0.0), (0, -0.41, BASE + 0.07, 0.05, 0.075),
+                    (0, -0.39, BASE + 0.075, 0.07, 0.105), (0, -0.35, BASE + 0.085, 0.08, 0.10), (0, -0.24, BASE + 0.09, 0.085, 0.09),
                     (0, -0.12, BASE + 0.08, 0.08, 0.08), (0, 0.05, BASE + 0.07, 0.08, 0.075),
                     (0, 0.22, BASE + 0.06, 0.06, 0.06), (0, 0.32, BASE + 0.06, 0.03, 0.035),
                     (0, 0.35, BASE + 0.06, 0.0, 0.0)], sides=16, steps=6), col)
     # saddle-shaped pronotum
-    mb.add(nh.uv_ellipsoid((0, -0.25, BASE + 0.13), (0.09, 0.08, 0.05), 14, 8), ik.shade(BODY_D, 0.4))
+    # saddle-shaped pronotum: a shield over the thorax with lateral lobes hanging down the sides
+    mb.add(nh.uv_ellipsoid((0, -0.26, BASE + 0.115), (0.082, 0.075, 0.045), 16, 10), ik.shade(BODY, 0.4, mottle=0.2))
     for s in (-1, 1):
-        ik.compound_eye(mb, (s * 0.055, -0.37, BASE + 0.10), (0.024, 0.026, 0.028), (0.12, 0.08, 0.04), (0.8, 0.6, 0.4))
-        ik.antenna(mb, [(s * 0.03, -0.42, BASE + 0.12), (s * 0.08, -0.52, BASE + 0.22), (s * 0.16, -0.62, BASE + 0.26),
-                        (s * 0.28, -0.70, BASE + 0.22)], 0.007, 0.0025, LEG, segs=26)
+        mb.add(nh.uv_ellipsoid((s * 0.068, -0.26, BASE + 0.075), (0.022, 0.065, 0.045), 10, 8), ik.shade(BODY, 0.4, mottle=0.2))
+    for s in (-1, 1):
+        ik.compound_eye(mb, (s * 0.062, -0.385, BASE + 0.125), (0.024, 0.026, 0.028), (0.12, 0.08, 0.04), (0.8, 0.6, 0.4))
+        # thread antennae longer than the body, arching forward then sweeping out and back
+        ik.antenna(mb, [(s * 0.03, -0.415, BASE + 0.15), (s * 0.09, -0.56, BASE + 0.26), (s * 0.17, -0.64, BASE + 0.32),
+                        (s * 0.28, -0.58, BASE + 0.31), (s * 0.36, -0.36, BASE + 0.26), (s * 0.42, -0.04, BASE + 0.18),
+                        (s * 0.46, 0.22, BASE + 0.10)],
+                   0.006, 0.0018, LEG, segs=48)
         # jumping hind legs: thick thigh angled up and back, shin down to the foot
         hip = Vector((s * 0.07, -0.04, HIP + 0.01))
         knee = Vector((s * 0.15, 0.30, BASE + 0.22))

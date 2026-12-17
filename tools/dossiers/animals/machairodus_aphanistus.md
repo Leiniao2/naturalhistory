@@ -54,3 +54,19 @@ Hypercarnivore, Hipparion/large ungulate prey; open woodland/savanna.
 
 ## 11. Data problems
 - mapHip 0.44 -> 0.47 (fixed). Description text consistent with sources. No other changes.
+
+## Face (face rework, 2026-12-14)
+Refs: front = Anton "machairodus-couple" (head-on male, chasingsabretooths 2018); side = Anton "machairodus-dimorfismo"
+profile; skull = Commons "Machairodus aphanistus female skull - Batallones" (long low cranium, straight nasal line, canine
+tip at the mandibular flange); soft parts checked on lion photos (Commons "Male lion face", "Battle Face" profile).
+Old face scored front 0 / side 1: bead eyes at the forehead corners, nose leather level with the eyes on a short
+round snout, a bulbous all-white muzzle with a wide dark band reading as an open mouth, tiny disc ears, notch
+behind the skull. New head (species script only, builder untouched): lower, longer cranium + occiput blended into the
+neck; taller forehead; one straight ~27 deg slope from forehead to a pinkish-brown triangular nose leather now well
+below the eyes (top : eye : nose : chin ~ 0.39 : 0.61 : 1 of face height, as in Anton/lion); almond eyes sunk
+under brow ridges with dark rims, slit-round pupils and pale under-eye patches; narrower cheeks; smaller whisker pads
+and a closed mouth with a thin lip seam; pale chin/pad fronts only, darker bridge and small forehead spots; larger
+rounded upright ears with dark backs. Sabres raised 0.025 head units so only the tips clear the chin (Anton shows
+them sheathed). Head remeshed at 6.5 mm voxel and spared from decimation (body decimated harder); LOD0 20368 -> 19876.
+Face now 2 front / 2 side. mapHip hint 0.47 -> 0.46 only because the taller ears raise the top (belly unchanged; data
+left at 0.47).

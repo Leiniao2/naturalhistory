@@ -24,32 +24,47 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bmesh  # noqa: E402
-from mathutils import Vector  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 
 
-# Head profile in head-axis units (fractions of head_len): t along the axis (0 = occiput,
-# 1 = nose), top / bottom of the outline above / below the axis, half-width. From the Epicyon
-# skulls (E. haydeni LACM mount, E. saevus UFPH 835) fleshed out as in the restoration: a domed
-# forehead over the eyes, broad zygomatic arches and masseters (breadth ~0.6 L), a deep mandible,
-# and a short, deep, blunt muzzle (depth ~0.30 L near the nose).
-HEAD = [
-    (-0.06, 0.12, -0.14, 0.15),
-    (0.05, 0.25, -0.27, 0.25),
-    (0.18, 0.31, -0.34, 0.32),
-    (0.32, 0.34, -0.34, 0.34),
-    (0.45, 0.29, -0.30, 0.27),
-    (0.58, 0.21, -0.27, 0.20),
-    (0.72, 0.18, -0.25, 0.18),
-    (0.87, 0.165, -0.23, 0.165),
-    (0.97, 0.14, -0.19, 0.15),
-    (1.03, 0.09, -0.12, 0.105),
-    (1.06, 0.03, -0.05, 0.05),
+# Head in head-axis units (fractions of head_len): t along the axis (0 = occiput, 1 = nose),
+# top / bottom of the outline above / below the axis, half-width, superellipse exponent n (2 =
+# ellipse, larger = squarer: the muzzle is a rounded box with near-vertical sides), and how much
+# the half-width narrows toward the top (kt) and the bottom (kb) of the section. From the Epicyon
+# skulls (E. haydeni LACM mount, E. saevus UFPH 835, Borophagus) fleshed out as in the
+# restoration and on the spotted hyena / grey wolf face photos: broad zygomatic arches and
+# masseters (the head's widest point, below the ears), a high domed forehead that drops in a
+# short stop in front of the eyes, a straight, short, deep, blunt muzzle with a square front
+# under a wide nose pad, and an upper lip that overhangs a narrower lower jaw.
+SKULL = [
+    (-0.06, 0.17, -0.18, 0.19, 2.0, 0.20, 0.20),
+    (0.05, 0.32, -0.33, 0.33, 2.0, 0.30, 0.25),
+    (0.18, 0.40, -0.37, 0.41, 2.0, 0.34, 0.25),
+    (0.32, 0.43, -0.34, 0.42, 2.1, 0.36, 0.30),
+    (0.45, 0.40, -0.28, 0.35, 2.2, 0.38, 0.28),
+    (0.55, 0.31, -0.24, 0.26, 2.4, 0.32, 0.15),
+    (0.63, 0.225, -0.22, 0.20, 2.7, 0.20, 0.06),
+    (0.76, 0.195, -0.205, 0.18, 2.9, 0.16, 0.02),
+    (0.88, 0.175, -0.18, 0.17, 3.0, 0.16, 0.0),
+    (0.97, 0.155, -0.145, 0.16, 3.0, 0.16, 0.0),
+    (1.02, 0.125, -0.10, 0.14, 2.9, 0.16, 0.0),
+    (1.05, 0.08, -0.05, 0.095, 2.5, 0.12, 0.0),
 ]
-
-# the restoration's head is short and blunt for its depth: the profile is drawn on a shorter axis
-HEAD_DEPTH = 1.22
+# lower jaw: deep below the cheek, narrower than the upper lip, the chin set back behind the nose
+JAW = [
+    (0.20, -0.06, -0.38, 0.21, 2.0, 0.20, 0.35),
+    (0.38, -0.12, -0.35, 0.155, 2.2, 0.10, 0.35),
+    (0.56, -0.15, -0.30, 0.14, 2.4, 0.05, 0.30),
+    (0.74, -0.16, -0.26, 0.12, 2.4, 0.0, 0.30),
+    (0.86, -0.15, -0.23, 0.105, 2.4, 0.0, 0.30),
+    (0.92, -0.15, -0.205, 0.08, 2.2, 0.0, 0.3),
+    (0.95, -0.155, -0.18, 0.04, 2.0, 0.0, 0.3),
+]
+EAR_COL = (0.50, 0.36, 0.22)      # back of the ear, a little darker than the coat
+EAR_IN = (0.84, 0.78, 0.66)       # cream fur inside (restoration)
+NOSE = (0.05, 0.04, 0.04)
 
 
 def _catmull(rows, n):
@@ -65,19 +80,22 @@ def _catmull(rows, n):
     return out
 
 
-def _head(L, sides=22):
+def _sgnpow(x, e):
+    return math.copysign(abs(x) ** e, x)
+
+
+def _loft(L, rows, sides=28, steps=4):
     bm = bmesh.new()
     rings = []
-    for t, top, bot, w in _catmull(HEAD, 4):
-        top, bot, w = top * HEAD_DEPTH, bot * HEAD_DEPTH, w * HEAD_DEPTH
-        mid = (top + bot) * 0.5
-        hh = (top - bot) * 0.5
+    for t, top, bot, w, n, kt, kb in _catmull(rows, steps):
         ring = []
         for k in range(sides):
             a = k / sides * math.tau
-            z = math.sin(a)
-            ww = w * (1.0 - 0.22 * max(0.0, -z))   # egg section: widest over the cheeks, narrower at the jaw
-            ring.append(bm.verts.new(Vector(L.h(t, math.cos(a) * ww, mid + z * hh))))
+            zz = _sgnpow(math.sin(a), 2.0 / n)
+            cc = _sgnpow(math.cos(a), 2.0 / n)
+            ww = w * (1.0 - kt * max(0.0, zz) ** 2 - kb * max(0.0, -zz) ** 2)
+            u = top * zz if zz > 0 else -bot * zz
+            ring.append(bm.verts.new(Vector(L.h(t, cc * ww, u))))
         rings.append(ring)
     for r0, r1 in zip(rings, rings[1:]):
         for k in range(sides):
@@ -89,11 +107,20 @@ def _head(L, sides=22):
     return bm
 
 
+def _head(b, L, c):
+    HL = L.s.head_len
+    b.add(_loft(L, SKULL), c)
+    b.add(_loft(L, JAW, sides=20), c)
+    for sx in (-1, 1):
+        # zygomatic arch / masseter bulge: the widest point of the face, below and behind the eye
+        b.add(nh.ellipsoid(L.h(0.38, sx * 0.29, 0.04), (HL * 0.10, HL * 0.18, HL * 0.12), subdivisions=3), c)
+
+
 def extra(b, L):
     """Lofted lion-like head, deep chest, thick neck, rounded ears, bushy tail."""
     s = L.s
     c = q.colour_of(s, q.COAT)
-    b.add(_head(L), c)
+    _head(b, L, c)
     gy, gz = s.girth
     # deep, broad chest and a little higher withers
     b.add(nh.ellipsoid((0, L.ys + 0.08, L.zf - gz * 0.10), (gy * 1.0, s.length * 0.28, gz * 1.12), subdivisions=3), c)
@@ -117,25 +144,19 @@ def extra(b, L):
         pts.append(pts[-1] + d * 0.085)
     rr += [0.048, 0.060, 0.066, 0.058, 0.026]
     b.add(nh.tube([tuple(p) for p in pts], rr, sides=12, scale_xy=(0.85, 1.0)), c)
-    # ears: smallish, rounded-triangular, upright, set at the back corners of the skull
-    e = 0.12
-    for sx in (-1, 1):
-        base = Vector(L.h(0.12, sx * 0.20, 0.24))
-        tip = base + Vector((sx * e * 0.30, e * 0.22, e * 0.85))
-        b.add(nh.tube([tuple(base), tuple(base.lerp(tip, 0.5)), tuple(tip)], [e * 0.46, e * 0.40, e * 0.22],
-                      sides=10, scale_xy=(1.0, 0.40)), c)
 
 
-def mouth(color=(0.12, 0.09, 0.08)):
+
+def mouth(color=(0.07, 0.05, 0.045)):
     """Dark lip line along the muzzle, curving up at the corner of the mouth."""
     def f(co, n, c, s):
         L = q.Layout(s)
         d = Vector(co) - L.hb
         t = d.dot(L.F) / s.head_len
         u = d.dot(L.U) / s.head_len
-        if 0.48 < t < 1.05 and abs(d.x) > 0.02:
-            lip = -0.11 + 0.05 * nh.smoothstep(0.62, 0.48, t)
-            k = 1.0 - min(1.0, abs(u - lip) / 0.025)
+        if 0.46 < t < 1.05 and abs(d.x) > 0.02:
+            lip = -0.165 + 0.06 * nh.smoothstep(0.86, 1.02, t) + 0.05 * nh.smoothstep(0.60, 0.46, t)
+            k = 1.0 - min(1.0, abs(u - lip) / 0.03)
             if k > 0:
                 return nh.lerp(c, color, k)
         return c
@@ -149,11 +170,28 @@ def cheeks(color, amount=0.75):
         d = Vector(co) - L.hb
         t = d.dot(L.F) / s.head_len
         u = d.dot(L.U) / s.head_len
-        if 0.25 < t < 1.06 and u < -0.03:
-            return nh.lerp(c, color, amount * nh.smoothstep(-0.03, -0.12, u) * nh.smoothstep(0.25, 0.4, t))
+        if 0.25 < t < 1.08 and u < 0.10:
+            k = nh.smoothstep(0.08, -0.06, u + 0.12 * nh.smoothstep(0.62, 0.9, t)) * nh.smoothstep(0.25, 0.42, t)
+            return nh.lerp(c, color, amount * k)
         if co.y < L.ys and n.z < -0.1 and co.z > s.leg_f * 0.9:   # throat and fore-chest
             return nh.lerp(c, color, amount * 0.8 * nh.smoothstep(-0.1, -0.5, n.z))
         return c
+    return f
+
+
+def eye_liner(color=(0.16, 0.12, 0.09), amount=0.85):
+    """Dark almond rim of bare skin round the eye, drawn out toward the nose (wolf, hyena)."""
+    def f(co, n, c, s):
+        L = q.Layout(s)
+        d = Vector(co) - L.hb
+        t = d.dot(L.F) / s.head_len
+        u = d.dot(L.U) / s.head_len
+        if abs(d.x) < 0.04:
+            return c
+        eu = s.head_r[1] / s.head_len * s.eye_u
+        dt = (t - s.eye_t) * (0.75 if t > s.eye_t else 1.0)
+        r = math.hypot(dt / 1.35, u - eu)
+        return nh.lerp(c, color, amount * nh.smoothstep(0.078, 0.062, r))
     return f
 
 
@@ -168,15 +206,79 @@ def grey_saddle(color, amount=0.45):
     return f
 
 
-def nose_and_canines(mb, L, surf):
-    p, _n = surf.hit(L.h(0.8, 0, 0.03), L.F)
-    mb.add(nh.ellipsoid(tuple(p - L.F * 0.008), (0.036, 0.016, 0.024), subdivisions=2), (0.05, 0.04, 0.04))
-    for sx in (-1, 1):   # upper canine tips just showing below the lip
-        o = Vector(L.h(0.90, sx * 0.075, -0.06))
+def _ear(base, up, front, H, W, D, T, sx):
+    """A cupped, rounded-triangular ear shell: the concave inner side faces `front`; closed, with
+    a thin rim. Returns (bmesh, colour fn)."""
+    up = Vector(up).normalized()
+    front = (Vector(front) - up * Vector(front).dot(up)).normalized()
+    side = up.cross(front).normalized()
+    nu, nv = 9, 10
+    bm = bmesh.new()
+
+    def wid(u):
+        return W * max(0.0, 1.0 - u ** 2.6) ** 0.45 * (1.0 - 0.2 * u)
+
+    fr, bk = [], []
+    for i in range(nu + 1):
+        u = i / nu
+        rf, rb = [], []
+        for j in range(nv + 1):
+            v = -1.0 + 2.0 * j / nv
+            cup = D * (1.0 - v * v) * (1.0 - u ** 1.6)
+            p = Vector(base) + up * (u * H) + side * (v * wid(u)) - front * cup
+            th = T * (0.35 + 0.65 * (1.0 - v * v)) * (1.0 - 0.5 * u)
+            rf.append(bm.verts.new(p))
+            rb.append(bm.verts.new(p - front * th))
+        fr.append(rf)
+        bk.append(rb)
+    for i in range(nu):
+        for j in range(nv):
+            bm.faces.new([fr[i][j], fr[i][j + 1], fr[i + 1][j + 1], fr[i + 1][j]])
+            bm.faces.new([bk[i][j], bk[i + 1][j], bk[i + 1][j + 1], bk[i][j + 1]])
+    for i in range(nu):   # rims along both edges
+        for j in (0, nv):
+            bm.faces.new([fr[i][j], fr[i + 1][j], bk[i + 1][j], bk[i][j]])
+    for j in range(nv):   # tip and buried base
+        bm.faces.new([fr[nu][j], fr[nu][j + 1], bk[nu][j + 1], bk[nu][j]])
+        bm.faces.new([fr[0][j], bk[0][j], bk[0][j + 1], fr[0][j + 1]])
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+    def col(co, n):
+        d = Vector(co) - Vector(base)
+        u = max(0.0, d.dot(up) / H)
+        v = abs(d.dot(side)) / max(wid(min(u, 0.99)), 1e-4)
+        if n.dot(front) > 0.25:
+            k = nh.smoothstep(0.95, 0.6, v) * nh.smoothstep(0.92, 0.7, u)
+            return nh.lerp(EAR_COL, EAR_IN, k)
+        return EAR_COL
+    return bm, col
+
+
+def face_details(mb, L, surf):
+    """Wide black nose pad with nostrils, cupped ears, upper canine tips over the lip."""
+    F, U, X = L.F, L.U, Vector((1, 0, 0))
+    rot = Matrix((X, F, U)).transposed()
+    p, _n = surf.hit(L.h(0.9, 0, 0.07), F)
+    pad = p - F * 0.002
+    mb.add(nh.ellipsoid(tuple(pad), (0.035, 0.018, 0.022), subdivisions=3, rotation=rot,
+                       deform=lambda v: 1.0 - 0.18 * max(0.0, v.z) ** 2), NOSE)
+    for sx in (-1, 1):   # nostrils: dark commas on the front of the pad
+        o = pad + F * 0.013 + X * (sx * 0.015) - U * 0.005
+        r2 = Matrix.Rotation(sx * 0.5, 3, F) @ rot
+        mb.add(nh.ellipsoid(tuple(o), (0.010, 0.006, 0.0065), subdivisions=2, rotation=r2), (0.005, 0.004, 0.004))
+    for sx in (-1, 1):   # ears
+        o = Vector(L.h(0.22, sx * 0.27, 0.36))
+        q0, qn = surf.near(o)
+        base = q0 - qn * 0.012
+        bm, col = _ear(base, (sx * 0.38, 0.22, 1.0), (sx * 0.55, -1.0, 0.05), 0.100, 0.048, 0.017, 0.008, sx)
+        mb.add(bm, col)
+    for sx in (-1, 1):   # upper canine tips just showing over the lower lip
+        o = Vector(L.h(0.86, sx * 0.145, -0.06))
         lip, _n = surf.hit(o, (0, 0, -1))
-        root = lip + Vector((0, 0, 0.015))
-        mb.add(q.bent_tube(root, (0, -0.10, -1), 0.032, 0.011, tip_r=0.003, bend=(0, 0.2, 0)),
-               nh.horn_gradient(root, root + Vector((0, 0, -0.04)), (0.82, 0.78, 0.66), (0.94, 0.92, 0.86)),
+        root = lip + Vector((0, 0, 0.012))
+        mb.add(q.bent_tube(root, (0, -0.10, -1), 0.024, 0.009, tip_r=0.003, bend=(0, 0.2, 0)),
+               nh.horn_gradient(root, root + Vector((0, 0, -0.035)), (0.82, 0.78, 0.66), (0.94, 0.92, 0.86)),
                alpha=nh.IVORY_ALPHA)
 
 
@@ -185,14 +287,14 @@ SPEC = q.Spec(
     leg_f=0.44, leg_h=0.43, length=0.90, girth=(0.185, 0.24), belly=0.95,
     leg_r=(0.064, 0.056), leg_taper=0.55, foot="paw", foot_r=1.1, stride=0.14,
     neck_len=0.17, neck_angle=9, neck_r=(0.17, 0.13),
-    head_len=0.37, head_r=(0.08, 0.09), snout_r=(0.035, 0.04), head_pitch=14, cranium=1.0, jaw=0.6,
-    eye_t=0.47, eye_u=0.85, eye_r=0.021,
+    head_len=0.37, head_r=(0.08, 0.09), snout_r=(0.035, 0.04), head_pitch=14, cranium=1.0, jaw=0.0,
+    eye_t=0.585, eye_u=0.82, eye_r=0.023,
     ears="none", tail_len=0.0,
     coat=(0.64, 0.47, 0.28), dark=(0.40, 0.37, 0.32), pale=(0.86, 0.80, 0.68),
     pattern=q.combine(grey_saddle((0.48, 0.45, 0.40)), cheeks((0.86, 0.81, 0.70)),
-                      q.lower_legs((0.36, 0.31, 0.26), z1=0.75, amount=0.85),
+                      q.lower_legs((0.36, 0.31, 0.26), z1=0.75, amount=0.85), eye_liner(),
                       mouth()),
-    extra=extra, extra_details=nose_and_canines,
+    extra=extra, extra_details=face_details,
     shag=0.006, voxel=0.016, max_tris=4200,
 )
 

@@ -10,7 +10,10 @@ Velez-Juarbe et al. and the living dugong (closest look-alike) photographed from
 - a small head with no distinct neck and a strongly down-turned (dugong-like) muzzle that
   ends in a broad, flat, bristly oral disc facing down and forward, the paired crescent
   nostrils on top of the muzzle near its tip, a short chin below and behind the disc;
-- small eyes high on the side of the head;
+  face (2026-12 rework, dugong face photos): a deep blunt muzzle ~0.39 of body width with no
+  hose-like throat gap, the horseshoe upper-lip pad as two lobes over the disc, a mouth slit,
+  a tucked chin;
+- small eyes high on the side of the head, sunk in a socket under a soft brow fold;
 - short, tapering paddle flippers just behind the head, hanging down and back;
 - a whale-like crescent fluke with pointed tips and a median notch (dugong-type tail);
 - no hind limbs, no dorsal fin; tusks very small and hidden in life.
@@ -44,18 +47,18 @@ BELLY = (0.72, 0.68, 0.62)
 DISC = (0.30, 0.27, 0.24)
 SCAR = (0.72, 0.70, 0.66)
 
-Q0, Q_HEAD, Q1 = -1.0, -0.71, 0.72     # muzzle disc, where the muzzle bends, end of the tail stock
-SNOUT_BEND = math.radians(78)          # muzzle deflection at the disc (M. floridanum: dugong-like)
+Q0, Q_HEAD, Q1 = -1.0, -0.78, 0.72     # muzzle disc, where the muzzle bends, end of the tail stock
+SNOUT_BEND = math.radians(84)          # muzzle deflection at the disc (M. floridanum: dugong-like)
 
 # half sizes along the body (q ~ y on the straight part)
-HALF_W = [(-1.0, 0.052), (-0.995, 0.068), (-0.975, 0.076), (-0.94, 0.074), (-0.88, 0.074), (-0.82, 0.088),
-          (-0.74, 0.110), (-0.62, 0.148), (-0.45, 0.200), (-0.20, 0.240), (0.02, 0.244), (0.22, 0.214),
+HALF_W = [(-1.0, 0.066), (-0.99, 0.088), (-0.97, 0.097), (-0.93, 0.095), (-0.88, 0.099), (-0.83, 0.110),
+          (-0.77, 0.126), (-0.70, 0.142), (-0.62, 0.160), (-0.45, 0.200), (-0.20, 0.240), (0.02, 0.244), (0.22, 0.214),
           (0.40, 0.150), (0.55, 0.090), (0.66, 0.054), (0.72, 0.044)]
-HALF_H_TOP = [(-1.0, 0.034), (-0.995, 0.056), (-0.975, 0.068), (-0.94, 0.072), (-0.88, 0.075), (-0.82, 0.084),
-              (-0.74, 0.098), (-0.62, 0.128), (-0.45, 0.165), (-0.20, 0.195), (0.02, 0.200), (0.22, 0.180),
+HALF_H_TOP = [(-1.0, 0.046), (-0.99, 0.070), (-0.97, 0.080), (-0.93, 0.085), (-0.88, 0.090), (-0.83, 0.100),
+              (-0.77, 0.112), (-0.70, 0.122), (-0.62, 0.136), (-0.45, 0.165), (-0.20, 0.195), (0.02, 0.200), (0.22, 0.180),
               (0.40, 0.135), (0.55, 0.090), (0.66, 0.058), (0.72, 0.046)]
-HALF_H_BOT = [(-1.0, 0.034), (-0.995, 0.054), (-0.975, 0.064), (-0.94, 0.066), (-0.88, 0.070), (-0.82, 0.084),
-              (-0.74, 0.104), (-0.62, 0.138), (-0.45, 0.180), (-0.20, 0.210), (0.02, 0.212), (0.22, 0.185),
+HALF_H_BOT = [(-1.0, 0.046), (-0.99, 0.072), (-0.97, 0.086), (-0.93, 0.100), (-0.88, 0.112), (-0.83, 0.124),
+              (-0.77, 0.126), (-0.70, 0.134), (-0.62, 0.146), (-0.45, 0.180), (-0.20, 0.210), (0.02, 0.212), (0.22, 0.185),
               (0.40, 0.120), (0.55, 0.075), (0.66, 0.048), (0.72, 0.040)]
 CENTER_Z = [(-0.71, 0.0), (-0.5, 0.0), (0.3, 0.0), (0.72, -0.03)]
 
@@ -132,10 +135,25 @@ def sweep(nq, na):
     return bm
 
 
-def chin():
-    """Short lower jaw under and behind the oral disc."""
-    p, _a = spine(-0.90)
-    return nh.ellipsoid(tuple(p + Vector((0.0, 0.035, -0.060))), (0.050, 0.060, 0.032), subdivisions=3)
+def _disc_frame(q):
+    """(centre, forward, up) of the bent muzzle at q: forward is the way the muzzle points
+    (down at the disc), up is the muzzle's dorsal side (mostly -Y at the disc)."""
+    c, a = spine(q)
+    return c, Vector((0.0, -math.cos(a), -math.sin(a))), Vector((0.0, -math.sin(a), math.cos(a)))
+
+
+def mouth_parts():
+    """Dugong mouth seen on the disc: the big horseshoe upper lip (two fleshy lobes split by a
+    midline groove) filling the down-facing oral disc, and a small lower lip / chin tucked
+    behind it, joined back into the throat so there is no gap under the muzzle."""
+    c, fwd, up = _disc_frame(-0.975)
+    out = []
+    for sx in (-1, 1):   # upper-lip lobes, bulging down past the disc
+        at = c + fwd * 0.024 + Vector((sx * 0.040, 0.0, 0.0)) - up * 0.016
+        out.append(nh.ellipsoid(tuple(at), (0.056, 0.058, 0.046), subdivisions=3))
+    c2, fwd2, up2 = _disc_frame(-0.95)   # lower lip / chin tucked just behind the disc
+    out.append(nh.ellipsoid(tuple(c2 + fwd2 * 0.012 - up2 * 0.064), (0.052, 0.050, 0.044), subdivisions=3))
+    return out
 
 
 def flipper(sign):
@@ -205,24 +223,53 @@ def sculpt(bm):
     bm.normal_update()
 
 
-def details(mb, tree):
-    # crescent nostrils on top of the muzzle near its tip
-    c, a = spine(-0.955)
-    up = Vector((0.0, -math.sin(a), math.cos(a)))
+def eye_spots(tree):
+    """Where the small eyes sit: high on the side of the head, a little behind the muzzle bend."""
+    spots = []
     for sx in (-1, 1):
-        at = c + Vector((sx * 0.024, 0.0, 0.0)) + up * ht(-0.955) * 2.0
-        hit = tree.ray_cast(at, -up, 0.3)
-        if hit[0] is not None:
-            mb.add(nh.ellipsoid(tuple(hit[0] - hit[1] * 0.002), (0.012, 0.006, 0.004), subdivisions=1),
-                   (0.08, 0.07, 0.06))
-    # small eyes high on the side of the head
-    for sx in (-1, 1):
-        q = -0.74
+        q = -0.80
         c, _a = spine(q)
-        start = c + Vector((sx * 0.3, 0.0, ht(q) * 0.35))
+        start = c + Vector((sx * 0.3, 0.0, ht(q) * 0.40))
         hit = tree.ray_cast(start, Vector((-sx, 0.0, 0.0)), 0.5)
         if hit[0] is not None:
-            nh.eye(mb, hit[0], hit[1], 0.0085, FLANK, iris=(0.10, 0.07, 0.05), forward=(0, -1, 0))
+            spots.append((hit[0].copy(), hit[1].copy()))
+    return spots
+
+
+def eye_sockets(bm, spots):
+    """Dugong eyes sit deep in a wrinkled socket under a soft brow fold: sink the skin round
+    each eye and raise a low fold above it."""
+    for v in bm.verts:
+        for at, nrm in spots:
+            d = v.co - at
+            r = d.length
+            if r < 0.05:
+                v.co -= nrm * 0.0055 * math.exp(-(r / 0.017) ** 2)
+                above = d.z - 0.016
+                v.co += nrm * 0.0035 * math.exp(-(above / 0.008) ** 2 - (d.y / 0.024) ** 2)
+    bm.normal_update()
+
+
+def details(mb, tree):
+    # crescent nostrils on top of the muzzle near its tip
+    c, a = spine(-0.93)
+    up = Vector((0.0, -math.sin(a), math.cos(a)))
+    for sx in (-1, 1):
+        at = c + Vector((sx * 0.030, 0.0, 0.0)) + up * ht(-0.93) * 2.0
+        hit = tree.ray_cast(at, -up, 0.3)
+        if hit[0] is not None:
+            mb.add(nh.ellipsoid(tuple(hit[0] - hit[1] * 0.002), (0.016, 0.008, 0.005), subdivisions=2),
+                   (0.08, 0.07, 0.06))
+    # mouth: a dark crescent slit between the upper-lip pad and the chin
+    c, fwd, up = _disc_frame(-0.962)
+    at = c + fwd * 0.3 - up * 0.034
+    hit = tree.ray_cast(at, -fwd, 0.5)
+    if hit[0] is not None:
+        mb.add(nh.ellipsoid(tuple(hit[0] - hit[1] * 0.003), (0.050, 0.007, 0.005), subdivisions=2),
+               (0.06, 0.05, 0.05))
+    # small eyes high on the side of the head
+    for at, nrm in eye_spots(tree):
+        nh.eye(mb, at - nrm * 0.003, nrm, 0.010, FLANK, iris=(0.10, 0.07, 0.05), forward=(0, -1, 0))
 
 
 def build():
@@ -231,13 +278,15 @@ def build():
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)
     parts.add(sweep(150, 48), grey)
-    parts.add(chin(), grey)
+    for m in mouth_parts():
+        parts.add(m, grey)
     parts.add(flukes(), grey)
     for sg in (-1, 1):
         parts.add(flipper(sg), grey)
     fused = parts.fuse(voxel=0.008, smooth=6, smooth_factor=0.5)
     sculpt(fused)
     fused = cc.decimate(fused, 13000)
+    eye_sockets(fused, eye_spots(BVHTree.FromBMesh(fused)))
     tree = BVHTree.FromBMesh(fused)
     mb = nh.MeshBuilder()
     mb.add(fused.copy(), body_color)

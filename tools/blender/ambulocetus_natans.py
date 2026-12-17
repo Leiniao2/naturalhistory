@@ -31,8 +31,9 @@ SPEC = q.Spec(
     length=0.9, shoulder=0.4, hip=0.44, width=0.2, depth=0.15, belly=1.05,
     fore_r=0.052, hind_r=0.064, shin=0.8, foot="web", foot_r=0.055, hock=0.15, stride=0.08,
     neck_len=0.22, neck_angle=8, neck_r=0.11,
-    head_len=0.34, head_w=0.32, head_h=0.27, snout=1.3, snout_r=(0.23, 0.14), snout_flat=1.05, snout_tilt=0,
-    jaw=0.95, jaw_r=0.16, ear=0.06, ear_shape="round", eye=0.095, eye_pos=(0.2, -0.22, 0.24), eye_up=True,
+    head_len=0.34, head_w=0.23, head_h=0.27, snout=1.3, snout_r=(0.21, 0.11), snout_flat=0.7, snout_tilt=0,
+    muzzle="carnivore",   # face rework 2: long narrow wedge snout tapering in width and depth (skull from the front)
+    jaw=0.95, jaw_r=0.16, ear=0.06, ear_shape="round", eye=0.095, eye_pos=(0.19, -0.22, 0.28), eye_up=True,
     nose_col=(0.12, 0.1, 0.09),
     tail_len=0.9, tail_r=0.09, tail_angle=-6, tail_curl=-6,
     coat=(0.33, 0.30, 0.25), back=(0.22, 0.21, 0.18), pale=(0.58, 0.53, 0.44), pale_amt=0.8, skin=0.3, fur=0.5,
@@ -40,7 +41,7 @@ SPEC = q.Spec(
     # face rework 2026-12-14 (nh_pal_quad opt-in face fields + teeth() below): archaeocete face (Ambulocetus
     # skull / Melbourne mount, Thewissen restorations; crocodile-like ambusher): a long toothed snout with
     # an interlocking tooth row, eyes high on the head under a brow, tiny ears, nostrils at the tip
-    eye_style="set", eye_sink=0.35, lid=0.15, iris=(0.12, 0.09, 0.05), brow=0.9,
+    eye_style="set", eye_fwd=0.2, eye_sink=0.35, lid=0.15, iris=(0.12, 0.09, 0.05), brow=0.9,
     nose_pad=0.5, nostrils=0.3, nostril_style="slit", nostril_z=0.35, nostril_spread=0.9,
     lip=0.01, lip_corner=-0.25, lip_col=(0.23, 0.21, 0.17), face_res=1, ear_cup=0.4, ear_turn=10,
 )

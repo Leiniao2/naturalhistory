@@ -51,3 +51,6 @@
 ## Model log
 - 2026-12-12: neck 38 -> 22 deg (head no longer raised T. rex style), skull 0.19 -> 0.13 of
   length, tail 1.45 -> 1.85 (0.48 -> 0.56 of length), smaller teeth. Verdict improved.
+- 2026-12-14 recheck: re-exported with the fixed scales bake (now small, even scales). Thighs
+  slimmed (thigh_r 0.18 -> 0.15) so they sit under the torso instead of bulging out from the
+  top and front views (width/length 0.20 -> 0.18). 16704 tris. Verdict good.

@@ -56,3 +56,19 @@
   and total length (head-body + tail) is ~4.6-5.7 m. Not changed: whether giraffe size should be total length or height is a
   convention question - open question for the user.
 - Description (5.8 m "nearly 6 m", tongue up to 45-50 cm, seven neck vertebrae) - fine.
+
+## Face (face rework, 2026-12-14)
+- Photos: front refs_side/04 (Amboseli DD_02, head-on), side refs_side/03 (Amboseli DD_03, profile); second source
+  refs_zoo/03-05 (Cleveland Zoo, Flickr; front/three-quarter). Measured on the profile: head length L (poll-nose)
+  ~0.135 of standing height, depth at the eye 0.43 L, at the muzzle 0.22 L, face ~32 deg below horizontal; eye at
+  ~0.36 L from the poll, a third down from the forehead, length ~0.12 L. Head-on: width at the eyes ~2.2x the muzzle,
+  ossicones close at the base and diverging ~15-20 deg each, ~0.4 L long, thick (0.1 L), black tufts; ears out at
+  ~20-30 deg above horizontal and back, ~0.35-0.45 L, white rim, dark hair inside; dark skin round large nostrils,
+  orange-tan lips; forehead and nasal bridge plain orange-tan, cheeks cream with small spots.
+- Old head (score 0): a tube muzzle as wide as the neck, bead eyes stuck on, thin parallel ossicones with flat caps,
+  flat disc ears, coarse body-size patches over the whole face, ~1.5k tris.
+- New head (score 2 front and side): lofted from measured rows (deep cheeks/jaw angle, falling nasal line, blunt
+  bulbous nose with an overhanging upper lip and chin), raised orbits with hooded lids and large almond eyes plus lash
+  lines, a median boss, thick fused V ossicones with bristly black tufts, cupped leaf ears, slit nostrils and a mouth
+  line snapped to the surface, face colour pattern as above; the head is fused finer (voxel 0.0045) and decimated
+  separately (~4.6k tris). Upper neck made 20% narrower sideways (the neck is deeper than wide) where it meets the head.

@@ -21,6 +21,7 @@ import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
 import nh_cre_tetrapod as tp  # noqa: E402
 import nh_cre_marine as mr  # noqa: E402
+import nh_mosa_tail as mt  # noqa: E402
 
 BACK = (0.22, 0.25, 0.22)
 FLANK = (0.38, 0.42, 0.38)
@@ -43,11 +44,17 @@ def H(y):
 
 
 def make():
-    axis = [(1.05, -0.05, 0.0, 0.0), (0.95, -0.03, 0.012, 0.03), (0.75, 0.0, 0.03, 0.06),
+    # tail bends down into the lower lobe of the fluke (hypocercal; Lindgren et al. 2013 was a
+    # Prognathodon specimen with the fluke outline preserved)
+    axis = [(1.08, -0.20, 0.0, 0.0), (1.00, -0.11, 0.010, 0.020), (0.90, -0.03, 0.018, 0.038), (0.75, -0.005, 0.03, 0.06),
             (0.45, 0.0, 0.065, 0.09), (0.15, 0.0, 0.11, 0.115), (-0.15, 0.0, 0.12, 0.12),
             (-0.36, 0.01, 0.10, 0.10), (-0.46, 0.025, 0.09, 0.09), (-0.56, 0.03, 0.085, 0.08),
             (-0.68, 0.025, 0.07, 0.065), (-0.79, 0.015, 0.05, 0.05), (-0.85, 0.005, 0.03, 0.035),
             (-0.87, 0.0, 0.0, 0.0)]
+    # mosasaurine proportions (tail ~0.45 of length, trunk depth ~0.11): tail behind the hind
+    # paddles stretched 1.15x, trunk slightly slimmer (Prognathodon is robust, less than Mosasaurus)
+    axis = [(y if y <= 0.30 else 0.30 + (y - 0.30) * 1.15, z,
+             w * (0.86 if -0.40 < y < 0.5 else 1.0), h * (0.93 if -0.40 < y < 0.5 else 1.0)) for y, z, w, h in axis]
     axis = [(H(y), z, w, h) for y, z, w, h in axis]
     jaw = [(-0.47, -0.06, 0.08, 0.04), (-0.60, -0.06, 0.065, 0.034), (-0.74, -0.05, 0.048, 0.028),
            (-0.82, -0.045, 0.03, 0.02), (-0.85, -0.04, 0.0, 0.0)]
@@ -63,7 +70,8 @@ def make():
                           [0.03, 0.045, 0.04, 0.017])]
 
     def crisp(mb, s):
-        mr.tail_lobes(mb, 0.96, -0.03, (1.10, 0.10), (1.20, -0.22), FLANK, thickness=0.02, chord=0.1)
+        # crescent fluke: large lower lobe along the downturned vertebrae, fleshy upper lobe
+        mt.fluke(mb, (0.88, -0.012), (1.29, -0.30), (1.21, 0.17), 0.18, FLANK, th=0.036)
         up = [(sx * 0.06 * (1 - 0.05 * k), H(-0.55 - 0.045 * k), -0.045) for k in range(7) for sx in (1, -1)]
         cc.teeth_row(mb, up, 0.03, 0.011, down=True)
         lo = [(sx * 0.055 * (1 - 0.06 * k), H(-0.56 - 0.045 * k), -0.04) for k in range(6) for sx in (1, -1)]

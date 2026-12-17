@@ -57,3 +57,17 @@ Subtropical forest.
 
 ## 11. Data problems
 None found: sizeCm 12, Neogene, Swarm map fields and description are consistent with sources.
+
+## Face (2026-12-14 face rework, from *Mystacina tuberculata*)
+Face photos: FRONT - iNaturalist 38205816 (Michael Jones, CC BY-NC), head-on in a glove; SIDE - iNaturalist 20865684
+(Kirsty Myron, CC BY-NC), near-lateral profile; 3/4 side - Wikimedia Mystacina_tuberculata_13020651.
+Landmarks: high domed, thick-furred crown with a clear stop in front of the eyes; short blunt muzzle (eye to nose tip
+~ head height at the eye) with puffy bristly upper-lip pads; a fleshy, upturned nose of two short nostril tubes
+separated by a shallow cleft, nostrils opening forward-outward; long mouth line from under the nose to below the eye;
+small beady black eyes (~0.06-0.07 of head length) set at ~0.75 of the way from nose tip to ear base, mid-height;
+large separate pointed-oval ears with rounded tips, splayed ~30-40 deg from vertical, openings facing forward-outward,
+with a long narrow pale tragus (~half ear length). The old model had a long sloping shrew-like wedge head, two
+separate nostril balls, no mouth, eyes halfway along the muzzle and forward-facing, blade-like ears with jagged tragi.
+Rework (species script only): new head loft rows (stop + crown), lip pads, cheeks, recessed jaw, paired tubular nose
+on a nose pad, mouth line and bare darker muzzle in the paint, eyes moved back/up, rounded ear tips, ears rotated
+~45 deg outward and splayed, long pale tragus, tousled crown/cheek fur displacement. Whiskers not modelled (too fine).

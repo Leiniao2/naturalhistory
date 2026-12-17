@@ -21,6 +21,7 @@
 - Heavy, five-toed plantigrade limbs; massive tail vertebrae, tail ~0.3 of length, thick at the
   base (may have reared on hind legs and tail).
 - No top view found: width inferred from the mount (broad pelvis).
+- **Face landmarks:** FMNH skull/mount and restoration; tapir/pig-like muzzle as analogue: small head, deep blunt muzzle with upper-lip mass and moist nose, small eyes under a brow, small rounded ears low on the back of the head. Photos: refs_Barylambda/03, lf3/tapir/01.
 
 ## 6. Surface
 - Unknown; restored with sparse hair. Normal map only.
@@ -48,3 +49,4 @@
 ## Model log
 - 2026-12-13: longer legs (belly 0.235 -> 0.30 of height) built as smooth columns (species-
   script tubes), deeper trunk. Verdict good; unverified in-game.
+- 2026-12-14 face rework: set eyes 0.08 + brow, cheeks, jowls, upper-lip masses, nose pad + slit nostrils, cupped round ears placed on the head sides (ear_pos) instead of a disc on top; score 1 -> 2

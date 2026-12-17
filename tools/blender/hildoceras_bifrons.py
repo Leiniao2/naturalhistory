@@ -31,9 +31,9 @@ GROOVE = (0.30, 0.26, 0.22)
 
 W = 1.85
 K = math.log(W) / math.tau
-WHORLS = 4.5
+WHORLS = 3.7
 A_END = -math.pi / 2
-PHI = [0.0, 0.1, 0.22, 0.4, 0.7, 1.0, 1.25, 1.45, 1.55, 1.65, 1.9, 2.3, 2.7]
+PHI = [0.0, 0.1, 0.22, 0.34, 0.5, 0.66, 0.82, 0.98, 1.14, 1.27, 1.38, 1.47, 1.55, 1.65, 1.9, 2.2, 2.5, 2.8]
 PHI = PHI + [math.pi] + [-p for p in reversed(PHI[1:])]
 
 
@@ -57,29 +57,41 @@ def section(phi):
 
 
 def shell():
+    """Falcate ribs as real ridges across the outer half of each flank: each rib starts at the
+    spiral groove, leans back, then sweeps forward towards the keel (a sickle). The inner half of
+    the flank, inside the groove, carries only faint growth folds. The rib phase is integrated
+    along the coil so rib density can grow towards the aperture."""
     rings, colors = [], []
     a0 = A_END - WHORLS * math.tau
     a = a0
-    i = 0
+    phase = 0.0
     while True:
         w = (a - a0) / (WHORLS * math.tau)
         ro = outer(a)
         rd = outer(a - math.tau) * 1.0
         rc, hh = (ro + rd) / 2, (ro - rd) / 2
-        hw = 0.5 * hh
+        hw = 0.56 * hh
         e = radial(a)
-        rib = (1.0 if i % 2 == 0 else 0.0) * (1.0 - nh.smoothstep(0.94, 1.0, w))
+        ribs = 24 + 12 * w                                  # ~22 ribs/whorl inside, ~36 at the aperture
+        fade = 1.0 - nh.smoothstep(0.95, 1.0, w)           # smooth peristome
         ring, cols = [], []
         for phi in PHI:
             u, v = section(phi)
             ap = abs(phi)
-            outer_flank = nh.smoothstep(0.3, 0.5, ap) * (1 - nh.smoothstep(1.35, 1.45, ap))
-            # falcate ribs: shift the rib phase along the flank so they curve forward
-            k = 1.0 + 0.12 * rib * outer_flank
-            ring.append(e * (rc + u * hh * k) + Vector((v * hw * k, 0, 0)))
+            # outer flank: from the keel shoulder (0.4) to the spiral groove (1.45)
+            t = min(1.0, max(0.0, (ap - 0.38) / 1.12))
+            on = nh.smoothstep(0.30, 0.45, ap) * (1 - nh.smoothstep(1.47, 1.53, ap))
+            # sickle: rib swept forward near the venter, slightly back near the groove
+            lag = 0.38 * (1.0 - t) ** 2 - 0.08 * t
+            f = 0.5 + 0.5 * math.cos(math.tau * (phase + lag))
+            f = nh.smoothstep(0.25, 1.0, f) * on * fade
+            inner = nh.smoothstep(1.6, 1.8, ap) * (1 - nh.smoothstep(2.3, 2.6, ap))   # faint folds inside the groove
+            g = 0.5 + 0.5 * math.cos(math.tau * phase * 1.0)
+            k = 1.0 + 0.30 * f * (0.85 + 0.15 * (1 - t)) + 0.04 * g * inner
+            ring.append(e * (rc + u * hh * (1.0 + 0.05 * f)) + Vector((v * hw * k, 0, 0)))
             col = nh.lerp(CREAM, GREY, nh.smoothstep(1.3, 2.4, ap))
-            if rib and outer_flank > 0.3:
-                col = RIB
+            col = nh.lerp(col, RIB, 0.55 * f)
+            col = nh.lerp(col, tuple(x * 0.8 for x in CREAM), 0.6 * on * (1 - f))
             if 1.47 < ap < 1.63:
                 col = GROOVE
             cols.append(col)
@@ -87,9 +99,9 @@ def shell():
         colors.append(cols)
         if a >= A_END - 1e-6:
             break
-        ribs = 14 + 18 * w
-        a = min(A_END, a + math.tau / (2 * ribs))
-        i += 1
+        step = math.tau / (ribs * (2.7 if w > 0.35 else 2.2))
+        a = min(A_END, a + step)
+        phase += ribs * step / math.tau
     ap_c = radial(A_END) * (outer(A_END) + outer(A_END - math.tau)) / 2
     return am.grid_mesh(rings, colors), ap_c, (outer(A_END) - outer(A_END - math.tau)) / 2
 

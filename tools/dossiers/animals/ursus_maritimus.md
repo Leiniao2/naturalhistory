@@ -65,3 +65,19 @@ tundra in summer.
 ## 11. Data problems
 - mapHip 0.41 -> 0.36 (model belly height after the fix).
 - sizeCm 250, ages, group, description: OK (description "up to 2.6 m and 700 kg" is within sourced ranges).
+
+## Face (2026-12-14 face rework)
+Photos: front - "Churchill Wildlife Management Area polar bear10" (wild, head-on) and "Polarbaer 1 2004-11-17";
+side - "Ursus maritimus, ZOO Praha 675" and "Ursus maritimus 02"; quarter - "Bear (6356713059)" (all Wikimedia
+Commons, Category:Ursus maritimus heads). Landmarks: long narrow head with a near-straight, faintly Roman
+profile and almost no stop; small dark almond eyes a little in front of mid-head (~0.53 of head length from
+the occiput, ~70% up the head depth), set forward-out on the corners of the flat forehead; long blunt muzzle
+about as wide as deep (depth at the nose ~0.55 of depth at the eye), not tapering to a point; big black nose
+pad (~0.3 of face width from the front) overhanging the tip; long dark lip line back to below the eye; muzzle
+tip, lips and chin washed grey (black skin through short fur); small round furred ears low on the back
+corners, angled out; face widest across the cheeks below the ears.
+Old model: builder ellipsoid + cone snout tapered to a point (tapir/anteater side face), tiny nose ball at
+the tip, sagging throat lump, large light-brown eyes with pale lids, no lip line - face score 1.
+New (tools/blender/ursus_maritimus.py): lofted head from a measured profile table (HEAD), brow/cheek/lip
+offsets, cupped crisp ears, black nose pad with nostrils, dark lip line, small dark eyes rayed forward-out,
+grey muzzle wash. Body unchanged. Face now 2 front and side. LOD0 19640 -> 19604 tris.

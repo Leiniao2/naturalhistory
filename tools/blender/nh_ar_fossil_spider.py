@@ -200,6 +200,66 @@ def flagellum(mb, start, n, seg, r0, col, knob, rise=0.012, curl=0.0016):
     return pts[-1]
 
 
+LEG_FRACS = ((0.05, 0.30), (0.33, 1.00), (0.41, 0.97), (0.66, 0.55), (0.93, 0.08), (1.0, 0.0))
+LEG_RADII = (1.10, 1.0, 0.88, 0.84, 0.66, 0.42, 0.24)
+
+
+def fine_legs(mb, c, radii, base, spec, r, light, dark, light_frac=0.4, bands=(0, 2, 0, 2, 2, 0),
+              tufts=(), tuft_col=None, spines=0, seed=1, sides=8):
+    """Opt-in finer legs (new; legs() is unchanged): the seven real podomeres per leg -- coxa+
+    trochanter, femur, patella, tibia, metatarsus, tarsus -- as tapered, slightly bowed tubes
+    with jointed rings. spec as in legs(): per pair (hip y factor, foot reach y, foot splay x,
+    knee height above base). bands: light rings per podomere (0 = plain dark). tufts: leg pair
+    indices (0..3) carrying a brush of setae (a 'gaiter') round the distal tibia. spines: short
+    bristles per femur/tibia/metatarsus."""
+    cx, cy, cz = radii
+    rng = random.Random(seed)
+    tcol = tuft_col or dark
+    for s in (-1, 1):
+        for li, (hy_f, reach, splay, knee_h) in enumerate(spec):
+            hip = Vector((s * cx * 0.82, c.y + hy_f * cy * 0.8, base + cz * 0.45))
+            foot = Vector((s * splay, hip.y + reach, 0.0))
+            d = Vector((foot.x - hip.x, foot.y - hip.y, 0.0))
+            pts = [hip]
+            for k, (t, h) in enumerate(LEG_FRACS):
+                z = hip.z + 0.004 if k == 0 else (base + knee_h) * h
+                pts.append(Vector((hip.x + d.x * t, hip.y + d.y * t, z)))
+            for i in range(6):
+                a, b = pts[i], pts[i + 1]
+                r0, r1 = r * LEG_RADII[i], r * LEG_RADII[i + 1]
+                seg = b - a
+                bow = Vector((0, 0, seg.length * 0.04)) if i in (1, 3, 4) else Vector()
+                nb = bands[i]
+                fn = banded(a, b, light, dark, nb, light_frac) if nb else banded(a, b, dark, dark, 1, 0.0)
+                mb.add(nh.tube([a, a.lerp(b, 0.5) + bow, b], [r0, (r0 + r1) * 0.52, r1], sides=sides), fn)
+                if 0 < i < 6:
+                    mb.add(nh.uv_ellipsoid(a, (r0 * 1.06, r0 * 1.06, r0 * 1.06), 6, 4), glossy(dark))
+                if spines and i in (1, 3, 4):
+                    dn = seg.normalized()
+                    for _ in range(spines):
+                        t = rng.uniform(0.1, 0.9)
+                        p = a.lerp(b, t)
+                        out = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(0, 1)))
+                        out = (out - dn * out.dot(dn)).normalized()
+                        rr = r0 + (r1 - r0) * t
+                        q = p + out * rr * 0.8
+                        mb.add(nh.tube([q, q + (out + dn * 0.9).normalized() * rr * 2.2], [rr * 0.18, 0.0], sides=3),
+                               dark)
+                if i == 3 and li in tufts:
+                    dn = seg.normalized()
+                    ref = Vector((0, 0, 1)) if abs(dn.z) < 0.9 else Vector((1, 0, 0))
+                    u = dn.cross(ref).normalized()
+                    v = dn.cross(u).normalized()
+                    for k in range(22):
+                        t = 0.45 + 0.5 * (k % 11) / 10.0
+                        ang = k * 2.39996
+                        out = (u * math.cos(ang) + v * math.sin(ang))
+                        p = a.lerp(b, t) + out * r0 * 0.7
+                        L = r0 * rng.uniform(2.2, 3.2)
+                        mb.add(nh.tube([p, p + (out * 0.9 + dn * 0.45).normalized() * L], [r0 * 0.22, 0.0], sides=3),
+                               tcol)
+
+
 def finish(mb, name, hip_z):
     return ar.finish_ground(mb, name, hip_z)
 
