@@ -38485,8 +38485,8 @@
    "v": "自分の生息地センターとその隣のマスへの移動は行動を消費しない。"
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
-   "v": "自分の陸生動物は山（上空層の山頂）に登れ、山はその動物にとって不適な土地にならない。"
+   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "自分の陸生動物は山（空の層の山頂、三畳紀から開く）に登れ、山はその動物にとって不適な土地にならず、ほかの勢力にはできない生息地の中心を山に築ける。"
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -40585,8 +40585,8 @@
    "v": "新しい時代の最初の 5 ターン、自分の群れの行動 +2。"
   },
   {
-   "k": "Your animals see 1 tile further in the direction of their last step.",
-   "v": "自分の動物は、最後に進んだ方向に 1 マス遠くまで見える。"
+   "k": "Your animals see 1 tile further in the direction of each step of their last move.",
+   "v": "自分の動物は、直前の移動で進んだそれぞれの方向に 1 マス遠くまで見える。"
   },
   {
    "k": "A quarter of the damage back when it attacks",
@@ -41075,6 +41075,30 @@
   {
    "k": "The rewards of your biological wonders count double.",
    "v": "生物の驚異の報酬が2倍になる。"
+  },
+  {
+   "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
+   "v": "三時代以上前に現れた種ならどれでも再出現させられるが、再出現の EP は倍になる。"
+  },
+  {
+   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
+   "v": "新しい時代が始まってから 5 ターンの間、繁殖に行動を使わず、待ち時間も 1 ターン短くなる。"
+  },
+  {
+   "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
+   "v": "山には生息地の中心を築けない（ヒマラヤの能力のみ可能）"
+  },
+  {
+   "k": "Borrowdale Tracks",
+   "v": "ボローデールの足跡"
+  },
+  {
+   "k": "Your animals can go onto land a period sooner, from the Ordovician, and you can evolve or bring back the Silurian's first land animals (and the species on the way to them) a period early.",
+   "v": "自分の動物は一時代早くオルドビス紀から上陸でき、シルル紀最初の陸上動物（とそこへ至る種）を一時代早く進化・再出現させられる。"
+  },
+  {
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
+   "v": "自分の動物は一時代早くペルム紀から空の層（開けた空と山頂）に入れ、三畳紀最初の翼竜（とそこへ至る種）を一時代早く進化・再出現させられる。"
   }
  ]
 }

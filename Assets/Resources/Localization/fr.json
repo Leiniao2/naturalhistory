@@ -36581,8 +36581,8 @@
    "v": "Se déplacer sur tes centres d'habitat et les cases voisines ne coûte aucune action."
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
-   "v": "Tes animaux terrestres peuvent gravir les montagnes (les sommets de la couche du ciel), et les montagnes ne sont jamais un terrain inadapté pour eux."
+   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "Tes animaux terrestres peuvent gravir les montagnes (les sommets de la couche du ciel, ouverte dès le Trias), les montagnes ne sont jamais un terrain inadapté pour eux, et ils peuvent y fonder des centres d'habitat, ce qu'aucun autre royaume ne peut."
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -38801,8 +38801,8 @@
    "v": "Pendant les 5 premiers tours de chaque nouvelle période, tes groupes ont +2 actions."
   },
   {
-   "k": "Your animals see 1 tile further in the direction of their last step.",
-   "v": "Tes animaux voient 1 case plus loin dans la direction de leur dernier pas."
+   "k": "Your animals see 1 tile further in the direction of each step of their last move.",
+   "v": "Tes animaux voient 1 case plus loin dans la direction de chaque pas de leur dernier déplacement."
   },
   {
    "k": "A quarter of the damage back when it attacks",
@@ -39307,6 +39307,30 @@
   {
    "k": "The rewards of your biological wonders count double.",
    "v": "Les récompenses de vos merveilles biologiques comptent double."
+  },
+  {
+   "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
+   "v": "Tu peux faire revenir toute espèce apparue il y a trois périodes ou plus, mais faire revenir une espèce te coûte deux fois plus d'EP."
+  },
+  {
+   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
+   "v": "Pendant 5 tours après le début d'une nouvelle période, se reproduire ne coûte aucune action et peut se faire 1 tour plus tôt."
+  },
+  {
+   "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
+   "v": "Pas de centre d'habitat sur une montagne (seule la capacité Himalaya le permet)"
+  },
+  {
+   "k": "Borrowdale Tracks",
+   "v": "Traces de Borrowdale"
+  },
+  {
+   "k": "Your animals can go onto land a period sooner, from the Ordovician, and you can evolve or bring back the Silurian's first land animals (and the species on the way to them) a period early.",
+   "v": "Tes animaux peuvent aller à terre une période plus tôt, dès l'Ordovicien, et tu peux faire évoluer ou revenir les premiers animaux terrestres du Silurien (et les espèces qui y mènent) une période en avance."
+  },
+  {
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
+   "v": "Tes animaux atteignent la couche du ciel (le ciel ouvert et les sommets) une période plus tôt, dès le Permien, et tu peux faire évoluer ou revenir les premiers ptérosaures du Trias (et les espèces qui y mènent) une période en avance."
   }
  ]
 }

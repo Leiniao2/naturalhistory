@@ -242,7 +242,7 @@ namespace NaturalHistory.World
             return v;
         }
 
-        // The tiles a group sees: within its vision, and a ring further the way it last stepped
+        // The tiles a group sees: within its vision, and a ring further each way its last move went
         // with world_ocean (RealmAbilities.SeenAhead)
         public static IEnumerable<HexCell> SightOf(ColonyGroup g, HexGrid grid)
         {

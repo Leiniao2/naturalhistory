@@ -325,6 +325,7 @@ namespace NaturalHistory.Players
         private static bool OpenStart(HexCell cell, bool sea, bool center)
         {
             if (cell?.Terrain == null || cell.IsMountain) return false;
+            if (center && cell.Elevation >= WorldGenerator.MountainElevation) return false; // a cradle is never on a mountain, even one an ice age covers later
             if (sea) return cell.IsWater && !UnderView.Blocks(cell.Under) && (cell.Under == UnderKind.Seabed || (!center && cell.Under == UnderKind.DeepSeabed));
             return !cell.IsWater && cell.Terrain.kind != TerrainKind.IceSheet; // (the rock below the land doesn't matter to animals on it)
         }

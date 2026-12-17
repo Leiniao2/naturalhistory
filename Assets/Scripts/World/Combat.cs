@@ -617,7 +617,6 @@ namespace NaturalHistory.World
 
         private static void Destroy(ColonyGroup g)
         {
-            RealmAbilities.WipedOut(g); // its player's realm may make something of it
             EvolutionManager.Instance?.RemoveCopy(g);
             SpeciesColonies.Instance?.DespawnColony(g);
             TerritoryManager.Instance?.Refresh();

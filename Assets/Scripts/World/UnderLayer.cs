@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using NaturalHistory.Core;
 using NaturalHistory.Data;
+using NaturalHistory.Players;
 
 namespace NaturalHistory.World
 {
@@ -44,6 +45,17 @@ namespace NaturalHistory.World
         // open sky, nor do other low fliers (Niches.IsHighFlyer)
         public static bool SkyOpen => Age >= GeologicalAge.Triassic;
 
+        // ... for `player`'s animals: a period sooner with borrowdale_tracks (land) or kupferschiefer
+        // (sky, RealmAbilities.EarlyLand, EarlySky)
+        public static bool LandOpenFor(Player player) =>
+            LandOpen || (Age >= GeologicalAge.Ordovician && RealmAbilities.Has(player, RealmAbilities.EarlyLand));
+        public static bool SkyOpenFor(Player player) =>
+            SkyOpen || (Age >= GeologicalAge.Permian && RealmAbilities.Has(player, RealmAbilities.EarlySky));
+        // ... and for the view, which is the human player's
+        private static Player Viewer => PlayerManager.Instance != null ? PlayerManager.Instance.Human : null;
+        public static bool SurfaceViewOpen => LandOpenFor(Viewer);
+        public static bool SkyViewOpen => SkyOpenFor(Viewer);
+
         private static GeologicalAge Age
         {
             get
@@ -61,15 +73,15 @@ namespace NaturalHistory.World
         // Re-applies the lock (before the Silurian) after the map shows another period
         public static void Refresh()
         {
-            bool open = SurfaceOpen, sky = SkyOpen;
+            bool open = SurfaceViewOpen, sky = SkyViewOpen;
             if (open != wasOpen || sky != wasSkyOpen) { wasOpen = open; wasSkyOpen = sky; Changed?.Invoke(); }
             Set(Layer);
         }
 
         public static void Set(MapLayer layer)
         {
-            if (!SurfaceOpen) layer = MapLayer.Under;
-            else if (layer == MapLayer.Sky && !SkyOpen) layer = MapLayer.Surface; // before the Triassic
+            if (!SurfaceViewOpen) layer = MapLayer.Under;
+            else if (layer == MapLayer.Sky && !SkyViewOpen) layer = MapLayer.Surface; // before the Triassic (the Permian with kupferschiefer)
             if (layer == Layer) return;
             Layer = layer;
             Focus.Reset();

@@ -134,7 +134,6 @@ namespace NaturalHistory.World
                 if (g.Hp <= 0f)
                 {
                     if (human) humanWiped++;
-                    RealmAbilities.WipedOut(g);
                     EvolutionManager.Instance?.RemoveCopy(g);
                     colonies.DespawnColony(g);
                     changed = true;

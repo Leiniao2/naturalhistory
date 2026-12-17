@@ -37429,8 +37429,8 @@
    "v": "Перемещение на свои центры обитания и соседние с ними клетки не тратит действий."
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
-   "v": "Ваши наземные животные могут подниматься в горы (вершины небесного слоя), и горы для них никогда не бывают неподходящей местностью."
+   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "Ваши наземные животные могут подниматься в горы (вершины небесного слоя, открытого с триаса), горы для них никогда не бывают неподходящей местностью, и они могут основывать там центры обитания, чего не может ни одно другое царство."
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -39529,8 +39529,8 @@
    "v": "В первые 5 ходов каждого нового периода ваши группы получают +2 действия."
   },
   {
-   "k": "Your animals see 1 tile further in the direction of their last step.",
-   "v": "Ваши животные видят на 1 клетку дальше в направлении своего последнего шага."
+   "k": "Your animals see 1 tile further in the direction of each step of their last move.",
+   "v": "Ваши животные видят на 1 клетку дальше в направлении каждого шага своего последнего перемещения."
   },
   {
    "k": "A quarter of the damage back when it attacks",
@@ -40019,6 +40019,30 @@
   {
    "k": "The rewards of your biological wonders count double.",
    "v": "Награды ваших биологических чудес удваиваются."
+  },
+  {
+   "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
+   "v": "Вы можете вернуть любой вид, появившийся три или более периода назад, но возвращение вида стоит вдвое больше EP."
+  },
+  {
+   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
+   "v": "В течение 5 ходов после начала нового периода размножение не тратит действие и может произойти на 1 ход раньше."
+  },
+  {
+   "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
+   "v": "Нельзя основать центр обитания на горе (только способность «Гималаи» позволяет это)"
+  },
+  {
+   "k": "Borrowdale Tracks",
+   "v": "Следы Борроудейла"
+  },
+  {
+   "k": "Your animals can go onto land a period sooner, from the Ordovician, and you can evolve or bring back the Silurian's first land animals (and the species on the way to them) a period early.",
+   "v": "Ваши животные могут выходить на сушу на период раньше, с ордовика, и вы можете вывести или вернуть первых наземных животных силура (и виды на пути к ним) на период раньше."
+  },
+  {
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
+   "v": "Ваши животные попадают в небесный слой (открытое небо и горные вершины) на период раньше, с перми, и вы можете вывести или вернуть первых птерозавров триаса (и виды на пути к ним) на период раньше."
   }
  ]
 }

@@ -27557,8 +27557,8 @@
    "v": "琥珀封存"
   },
   {
-   "k": "+5 EP whenever one of your groups is wiped out (EP grow with the period, like every reward).",
-   "v": "你的群体每被消灭一个 +5 EP（EP 随时期增长，与其他奖励相同）。"
+   "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
+   "v": "你可以再现任何三个时期以前就已出现的物种，但再现物种花费的 EP 加倍。"
   },
   {
    "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
@@ -27637,8 +27637,8 @@
    "v": "复苏先锋"
   },
   {
-   "k": "For 3 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
-   "v": "进入新时期后的 3 回合内，繁殖不消耗行动，且冷却缩短 1 回合。"
+   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
+   "v": "进入新时期后的 5 回合内，繁殖不消耗行动，且冷却缩短 1 回合。"
   },
   {
    "k": "Megamonsoon Interior",
@@ -40481,8 +40481,8 @@
    "v": "在己方栖息中心及相邻格移动不消耗行动。"
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
-   "v": "己方陆生动物可以登上山脉（即高空层的山顶），山地对它们不算环境不适宜的地块。"
+   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "己方陆生动物可以登上山脉（即天空层的山顶，三叠纪起开放），山地对它们不算不适宜的地块，并且可以在山上建立栖息地中心，其他势力都不能。"
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -42589,8 +42589,8 @@
    "v": "每个新时期的前 5 回合，你的动物群行动 +2。"
   },
   {
-   "k": "Your animals see 1 tile further in the direction of their last step.",
-   "v": "你的动物在最后一步移动的方向上视野 +1。"
+   "k": "Your animals see 1 tile further in the direction of each step of their last move.",
+   "v": "你的动物在每一步移动的方向上视野 +1。"
   },
   {
    "k": "Your animals take only a quarter of the usual damage back when they attack.",
@@ -43403,6 +43403,22 @@
   {
    "k": "{0} attacked the {1} ({2} damage) but was beaten by its counterattack: it went over to {3}",
    "v": "{0}攻击了{1}（{2} 点伤害），却被它的反击击败：它归顺了{3}"
+  },
+  {
+   "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
+   "v": "不能在山上建立栖息地中心（只有喜马拉雅能力可以）"
+  },
+  {
+   "k": "Borrowdale Tracks",
+   "v": "博罗代尔足迹"
+  },
+  {
+   "k": "Your animals can go onto land a period sooner, from the Ordovician, and you can evolve or bring back the Silurian's first land animals (and the species on the way to them) a period early.",
+   "v": "你的动物可以提前一个时期登陆，从奥陶纪开始；志留纪最早的陆生动物（以及通往它们的物种）你也可以提前一个时期进化或再现。"
+  },
+  {
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
+   "v": "你的动物可以提前一个时期进入天空层（开阔天空和山顶），从二叠纪开始；三叠纪最早的翼龙（以及通往它们的物种）你也可以提前一个时期进化或再现。"
   }
  ]
 }

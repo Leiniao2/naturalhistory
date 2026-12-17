@@ -22,19 +22,20 @@ namespace NaturalHistory.World
     //    (TraitEffects.attackBoost) count in Combat.Damage, with the blow on a hurt foe (AttackBoost).
     //  - EP, for the human (ProgressionManager) and the AI players (AiPlayers) alike: each turn
     //    (Income), meeting a rival and the first landfall (ContactShare, LandfallShare; AI players,
-    //    who have no such milestones, get just the extra), a new period, a group wiped out (WipedOut).
+    //    who have no such milestones, get just the extra), a new period.
     //    Flat amounts are Ediacaran EP, grown with the periods like every reward (EpCosts).
     //  - rules of their own: Halts (wallace_line: MoveRange, ColonyGroup.MoveAlong), AcrossWater
     //    (rafting: EvolutionManager.ReproduceCells), vast_heartland (TerritoryManager), RelictShare
     //    (relict_ark's HP: ColonyGroup.Stats), healing at a new period (extinction_survivors),
-    //    caledonian_collision (AttackBoost), closing_jaws (harm at the start of a turn: OnTurnBegin),
+    //    closing_jaws (harm at the start of a turn: OnTurnBegin),
     //    holarctic (young born at any habitat center: EvolutionManager.ReproduceCells, AtCenters),
     //    bone_wars (another player's group wiped out may join you instead: WinsOver, Combat),
     //    canadian_shield (no upkeep on and next to its habitat centers: UpkeepFree, Progression.Upkeep),
     //    opportunist (moving on after an attack: MovesAfterAttack, ColonyGroup.SpendAttack).
     public static class RealmAbilities
     {
-        public const string WallaceLine = "wallace_line", Rafting = "rafting", VastHeartland = "vast_heartland", Holarctic = "holarctic";
+        public const string WallaceLine = "wallace_line", Rafting = "rafting", VastHeartland = "vast_heartland", Holarctic = "holarctic",
+                            MountainCenters = "himalaya"; // habitat centers on mountains (TerritoryManager.FoundBlocker)
         // Rules of a single realm's own (they change how the game works, not a number)
         public const string AheadOfTime = "chengjiang", KeepBuilders = "living_atolls", RandomTraits = "endless_forms",
                             Tame = "fertile_crescent", OthersReappear = "bering_land_bridge", FreeActions = "ink_and_lightning",
@@ -44,11 +45,12 @@ namespace NaturalHistory.World
                             EasyWonders = "nama_reefs", RichWonders = "great_rift_valley", MoreSpecies = "garden_of_species", PeriodDash = "grande_coupure",
                             SightAhead = "world_ocean", CounterQuarter = "armoured_fishes", DisasterForms = "putorana_plateau",
                             FedAfar = "serengeti", HalfUpkeep = "polar_night",
-                            WinOver = "bone_wars", CoreUpkeepFree = "canadian_shield", HitAndRun = "opportunist";
+                            WinOver = "bone_wars", CoreUpkeepFree = "canadian_shield", HitAndRun = "opportunist",
+                            EarlyLand = "borrowdale_tracks", EarlySky = "kupferschiefer", AmberPast = "baltic_amber";
         private static readonly HashSet<string> OneOfAKind = new() { AheadOfTime, KeepBuilders, RandomTraits, Tame, OthersReappear, FreeActions,
             FedAround, FreePassage, SpeciesFinds, GroundFinds, CalvingSeason, NoDisasters, Exchange, DoubleWorks,
             EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar, HalfUpkeep,
-            WinOver, CoreUpkeepFree, HitAndRun, RichWonders };
+            WinOver, CoreUpkeepFree, HitAndRun, RichWonders, EarlyLand, EarlySky, AmberPast };
         public static bool Has(Player player, string id) => Share(player, id) > 0f;
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
@@ -134,7 +136,6 @@ namespace NaturalHistory.World
                 // Avalonia
                 case "mistaken_point":       if (land || cell.Under != UnderKind.DeepSeabed) return false;
                                              e.guard += 0.15f * s; e.heal += 0.1f * s; return true;
-                // (caledonian_collision: AttackBoost, on a foe in its own territory)
                 // Siberia
                 case "siberian_traps":       if (!Hot(cell) && !Neighbors(cell).Any(Hot)) return false;
                                              e.attackBoost += 0.2f * s; e.guard += 0.2f * s; return true;
@@ -154,8 +155,6 @@ namespace NaturalHistory.World
                 // Pangaea
                 case "recovery_pioneers":    if (!Recovering) return false;
                                              e.freeBreed = true; e.breedCooldown += 1; return true;
-                case "megamonsoon_interior": if (!land || !Dry(cell)) return false;
-                                             e.starveResist += 0.4f * s; e.guard += 0.1f * s; return true;
                 // Laurasia (holarctic: AtCenters)
                 case "temperate_woodland":   { float t = Temperature(cell); if (!land || t < 5f || t > 20f) return false; }
                                              e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
@@ -214,15 +213,11 @@ namespace NaturalHistory.World
             }
         }
 
-        // The attacker's harder blows on `to`: its abilities where it stands and caledonian_collision
-        // on another player's group in its own territory; to TraitBonuses.MaxAttackBoost
+        // The attacker's harder blows on `to`: its abilities where it stands; to TraitBonuses.MaxAttackBoost
         public static float AttackBoost(ColonyGroup from, ColonyGroup to)
         {
             if (from?.Owner == null) return 0f;
-            float boost = TraitBonuses.Effects(from).attackBoost;
-            if (to?.Owner != null && to.Cell != null && to.Owner.Index != from.Owner.Index && InOwnTerritory(to.Owner, to.Cell, to.HoldLayer))
-                boost += 0.15f * Share(from.Owner, "caledonian_collision");
-            return Mathf.Min(boost, TraitBonuses.MaxAttackBoost);
+            return Mathf.Min(TraitBonuses.Effects(from).attackBoost, TraitBonuses.MaxAttackBoost);
         }
 
         // bone_wars: another player's group that `winner` has just wiped out joins winner's side
@@ -304,8 +299,8 @@ namespace NaturalHistory.World
         private static int GroupsOf(Player player, SpeciesDefinition def) =>
             EvolutionManager.Instance != null && def != null ? EvolutionManager.Instance.CopiesOf(player).Count(c => c.species == def.id && c.group != null) : 0;
 
-        // The first 3 turns of a period after the one the game started in (recovery_pioneers)
-        private static bool Recovering => NewPeriodTurn(3);
+        // The first 5 turns of a period after the one the game started in (recovery_pioneers)
+        private static bool Recovering => NewPeriodTurn(5);
 
         // Within the first `turns` turns of a period after the one the game started in
         private static bool NewPeriodTurn(int turns)
@@ -430,12 +425,6 @@ namespace NaturalHistory.World
         public static float ContactShare(Player player) => 1f + 2f * Share(player, "burgess_shale"); // three times as much
         public static float LandfallShare(Player player) => 1f + Share(player, "landfall_pioneers");
 
-        // One of the player's groups was wiped out (Combat, DisasterEffects): baltic_amber's EP
-        public static void WipedOut(ColonyGroup g)
-        {
-            float amber = Share(g?.Owner, "baltic_amber");
-            if (amber > 0f) Give(g.Owner, EpCosts.Of(Mathf.RoundToInt(5 * amber)), "baltic_amber");
-        }
         // EP for `player`, with a toast for the human
         private static void Give(Player player, int ep, string id)
         {
@@ -579,14 +568,48 @@ namespace NaturalHistory.World
         //  nama_reefs (EasyWonders): Victory.Need (WonderEase); great_rift_valley (RichWonders): WonderRewards (WonderRewardFactor)
         //  garden_of_species (MoreSpecies): EvolutionManager.SpeciesCap (ExtraSpecies)
         //  grande_coupure (PeriodDash): ColonyGroup.BeginTurn (PeriodMoves)
-        //  world_ocean (SightAhead): FogOfWar's sight (SeenAhead), after ColonyGroup's last step
+        //  world_ocean (SightAhead): FogOfWar's sight (SeenAhead), the ways of ColonyGroup's last move
         //  armoured_fishes (CounterQuarter): Apply, TraitEffects.counterQuarter, Combat.CounterTaken
         //  putorana_plateau (DisasterForms): DisasterEffects.OnStruck (StruckByDisaster), EvolutionManager.EvolveCostFor (FreeEvolving)
         //  serengeti (FedAfar): Diets.StarvingAt (FedWithin)
         //  polar_night (HalfUpkeep): Progression.Upkeep.Of, every group's upkeep halved
+        //  borrowdale_tracks, kupferschiefer (EarlyLand, EarlySky): the land / the sky a period sooner
+        //    (UnderView.LandOpenFor / SkyOpenFor), and the first land animals / pterosaurs a period
+        //    ahead (PeriodsAhead)
+        //  baltic_amber (AmberPast): EvolutionManager.CanReappear (AmberOld) and ReappearCost, doubled
 
-        // Periods past the current one the player may evolve into (chengjiang)
-        public static int PeriodsAhead(Player player) => Has(player, AheadOfTime) ? 1 : 0;
+        // Periods past the current one the player may evolve `def` in (or bring it back): any species
+        // with chengjiang; with borrowdale_tracks the Silurian's first land animals and the species
+        // of that period on the way to them, with kupferschiefer the Triassic's first high fliers
+        // (pterosaurs) and those on the way to them
+        public static int PeriodsAhead(Player player, SpeciesDefinition def = null)
+        {
+            if (Has(player, AheadOfTime)) return 1;
+            if (def == null || !System.Enum.TryParse(def.firstAge, true, out GeologicalAge first)) return 0;
+            if (first == GeologicalAge.Silurian && Has(player, EarlyLand) && Leads(def, false)) return 1;
+            if (first == GeologicalAge.Triassic && Has(player, EarlySky) && Leads(def, true)) return 1;
+            return 0;
+        }
+
+        // `def` is (sky: a high flier; else a land animal), or evolves into one through species of its own period
+        private static readonly Dictionary<(string, bool), bool> leads = new();
+        private static bool Leads(SpeciesDefinition def, bool sky)
+        {
+            if (leads.TryGetValue((def.id, sky), out bool known)) return known;
+            bool Is(SpeciesDefinition d) => sky ? Niches.IsHighFlyer(d)
+                : d.mapStyle == "Ground" && d.habitats != null && d.habitats.Any(h => h != nameof(TerrainKind.SaltWater) && h != nameof(TerrainKind.FreshWater));
+            bool found = false;
+            var seen = new HashSet<string> { def.id };
+            var todo = new Stack<SpeciesDefinition>(new[] { def });
+            while (todo.Count > 0 && !found)
+            {
+                var d = todo.Pop();
+                if (Is(d)) { found = true; break; }
+                foreach (var l in EvolutionData.From(d.id))
+                    if (seen.Add(l.to) && GameDataLoader.GetSpecies(l.to) is { } next && next.firstAge == def.firstAge) todo.Push(next);
+            }
+            return leads[(def.id, sky)] = found;
+        }
 
         // How many times its works' bonuses count for the player (great_carbonate_bank)
         public static float WorksFactor(Player player) => Has(player, DoubleWorks) ? 2f : 1f;
@@ -702,22 +725,25 @@ namespace NaturalHistory.World
         public const int PeriodMovesExtra = 2, PeriodMovesTurns = 5;
         public static int PeriodMoves(ColonyGroup g) => Has(g?.Owner, PeriodDash) && NewPeriodTurn(PeriodMovesTurns) ? PeriodMovesExtra : 0;
 
-        // world_ocean: one ring further in sight, only in the direction of the group's last step: the
-        // tiles of that ring within a sixth of a turn of it (FogOfWar)
+        // world_ocean: one ring further in sight in the direction of each step of the group's last
+        // move: for each way it went, the tiles of that ring within a sixth of a turn of it (FogOfWar)
         public static IEnumerable<HexCell> SeenAhead(ColonyGroup g, int vision)
         {
             var grid = HexGrid.Instance;
             var territory = TerritoryManager.Instance;
-            var from = g?.LastStepFrom;
-            if (grid == null || territory == null || from == null || g.Cell == null || vision < 1 || !Has(g.Owner, SightAhead)) yield break;
-            int dir = -1;
-            for (int i = 0; i < 6 && dir < 0; i++) if (grid.GetCell(from.Coordinates.Neighbor(i)) == g.Cell) dir = i;
-            if (dir < 0) yield break;
-            var ahead = g.Cell;
-            for (int k = 0; k < vision && ahead != null; k++) ahead = grid.GetCell(ahead.Coordinates.Neighbor(dir));
-            if (ahead == null) yield break;
-            foreach (var c in grid.GetCellsInRange(g.Cell, vision))
-                if (territory.Distance(g.Cell, c) == vision && territory.Distance(c, ahead) <= vision / 2) yield return c;
+            if (grid == null || territory == null || g?.LastSteps == null || g.Cell == null || vision < 1 || !Has(g.Owner, SightAhead)) yield break;
+            var dirs = new HashSet<int>();
+            foreach (var (from, to) in g.LastSteps)
+                for (int i = 0; i < 6 && from != null; i++) if (grid.GetCell(from.Coordinates.Neighbor(i)) == to) { dirs.Add(i); break; }
+            var seen = new HashSet<HexCell>();
+            foreach (int dir in dirs)
+            {
+                var ahead = g.Cell;
+                for (int k = 0; k < vision && ahead != null; k++) ahead = grid.GetCell(ahead.Coordinates.Neighbor(dir));
+                if (ahead == null) continue;
+                foreach (var c in grid.GetCellsInRange(g.Cell, vision))
+                    if (territory.Distance(g.Cell, c) == vision && territory.Distance(c, ahead) <= vision / 2 && seen.Add(c)) yield return c;
+            }
         }
 
         // serengeti: food on any tile the group sees within FedReach of `cell` feeds it, not only on

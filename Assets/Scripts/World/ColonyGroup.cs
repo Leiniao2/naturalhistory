@@ -223,28 +223,29 @@ namespace NaturalHistory.World
         // Up in the sky a flier passes over any ground: water, land and summits alike
         public bool CanEnter(HexCell cell) =>
             Layer == MapLayer.Sky ? cell?.Terrain != null
-            : (CanEnter(Definition, Style, cell) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
+            : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
 
         // coldAdapted or mountainClimb (items' signature effects): a land animal goes up mountains too;
         // shallowSea: it wades and swims out into the shallow sea (at the surface)
         private bool ClimbsMountain(HexCell cell)
         {
-            if (cell == null || Style != ColonyStyle.Ground || !UnderView.LandOpen) return false;
+            if (cell == null || Style != ColonyStyle.Ground || !UnderView.LandOpenFor(Owner)) return false;
             var e = TraitBonuses.Effects(this);
-            if (cell.IsMountain) return UnderView.SkyOpen && (e.coldAdapted || e.mountainClimb); // the summits are in the sky layer, open from the Triassic
+            if (cell.IsMountain) return UnderView.SkyOpenFor(Owner) && (e.coldAdapted || e.mountainClimb); // the summits are in the sky layer, open from the Triassic
             return e.shallowSea && Layer == MapLayer.Surface && Niches.ShallowSea(cell);
         }
 
         // Whether a group of `def` moving in `style` can go onto `cell`. Other terrain its habitats
         // don't list it can enter, at a cost in HP (TerrainStress); mountains only mountain species.
-        public static bool CanEnter(SpeciesDefinition def, ColonyStyle style, HexCell cell)
+        // (`owner`: whose, for the realms that open the land and sky a period sooner; null: wild)
+        public static bool CanEnter(SpeciesDefinition def, ColonyStyle style, HexCell cell, Players.Player owner = null)
         {
             if (cell == null || cell.Terrain == null) return false;
-            if (!cell.Terrain.IsWater && !UnderView.LandOpen) return false; // before the Silurian all life is in the water
+            if (!cell.Terrain.IsWater && !UnderView.LandOpenFor(owner)) return false; // before the Silurian all life is in the water
             // the walls of the underground maze: no way through for soil animals, nor for microbes in the land's soil
             if ((Niches.InSoil(def) || (style == ColonyStyle.Drift && !cell.Terrain.IsWater)) && UnderView.Blocks(cell.Under)) return false;
             if (def != null && !UnderView.FitsBelow(def, cell)) return false; // seabed animals keep to the seabed
-            if (cell.IsMountain && !SpeciesColonies.LivesOnMountains(def)) return false; // only mountain species go up to the summit
+            if (cell.IsMountain && !SpeciesColonies.LivesOnMountains(def, owner)) return false; // only mountain species go up to the summit
             return style switch
             {
                 ColonyStyle.Ground => !cell.Terrain.IsWater,
@@ -264,11 +265,11 @@ namespace NaturalHistory.World
         // Whether a new group of `def` can be put on `cell`: its habitat, and somewhere it can move
         // (or, for colonies fixed in place, just its habitat). Every placement goes through this, so
         // a group never appears where it couldn't move: founders, gifts, births, young, revivals.
-        public static bool CanPlace(SpeciesDefinition def, HexCell cell)
+        public static bool CanPlace(SpeciesDefinition def, HexCell cell, Players.Player owner = null)
         {
-            if (def == null || !SpeciesColonies.FitsHabitat(def, cell)) return false;
+            if (def == null || !SpeciesColonies.FitsHabitat(def, cell, owner)) return false;
             if (!System.Enum.TryParse(def.mapStyle, true, out ColonyStyle style)) style = ColonyStyle.Drift;
-            return style == ColonyStyle.Fixed ? UnderView.FitsBelow(def, cell) : CanEnter(def, style, cell);
+            return style == ColonyStyle.Fixed ? UnderView.FitsBelow(def, cell) : CanEnter(def, style, cell, owner);
         }
 
         // Whether an animal can stand on a habitat center tile whatever its habitat: the center keeps
@@ -292,8 +293,8 @@ namespace NaturalHistory.World
         // Travels through a chain of tiles, each a neighbour of the one before it, without stopping
         // in between. The group belongs to the last tile from the moment it sets out. Entering the
         // territory of a player with wallace_line halts it for the turn (RealmAbilities.Halts).
-        // The tile it left on its last step (the one before its own): the way it is heading (RealmAbilities.SeenAhead)
-        public HexCell LastStepFrom { get; private set; }
+        // The steps of its last move, each tile it left and the one it went to: the ways it went (RealmAbilities.SeenAhead)
+        public IReadOnlyList<(HexCell from, HexCell to)> LastSteps { get; private set; } = System.Array.Empty<(HexCell, HexCell)>();
 
         public bool MoveAlong(IReadOnlyList<HexCell> path)
         {
@@ -302,14 +303,14 @@ namespace NaturalHistory.World
             if (!HasActions(Mathf.Max(1, cost)) || path.Count > Mathf.Max(1, ActionsLeft) * MoveRange.FreeTilesShare) return false;
             var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight };
             var prev = Cell;
-            HexCell stepFrom = Cell;
+            var steps = new List<(HexCell, HexCell)>();
             var offset = Vector3.zero;
             foreach (var next in path)
             {
                 if (next == null || next == prev || !CanEnter(next) || !AreNeighbors(prev, next)) return false;
                 offset += GridStep(prev, next);
                 points.Add(new Vector3(offset.x, next.SurfaceHeight, offset.z) + Spot);
-                stepFrom = prev;
+                steps.Add((prev, next));
                 prev = next;
             }
             // (it may stop where it finds no food, or on ground it isn't made for: it loses HP there
@@ -331,7 +332,7 @@ namespace NaturalHistory.World
             t.fly = !t.glide && FliesAcross;
             t.legs.Add(MakeLeg(points, t.glide ? GlideSpeed : t.fly ? FlySpeed : TravelSpeed()));
             Begin(t);
-            LastStepFrom = stepFrom;
+            LastSteps = steps;
             Cell = prev;
             return true;
         }
@@ -347,7 +348,7 @@ namespace NaturalHistory.World
             var t = new Trip { destination = target, fly = FliesAcross };
             t.legs.Add(MakeLeg(points, t.fly ? FlySpeed : TravelSpeed() * 1.6f));
             Begin(t);
-            LastStepFrom = Cell;
+            LastSteps = new[] { (Cell, target) };
             Cell = target;
             return true;
         }

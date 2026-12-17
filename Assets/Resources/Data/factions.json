@@ -196,7 +196,7 @@
         {
           "id": "himalaya",
           "name": "Himalaya",
-          "description": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
+          "description": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
           "early": false
         }
       ]
@@ -672,8 +672,8 @@
         {
           "id": "baltic_amber",
           "name": "Baltic Amber",
-          "description": "+5 EP whenever one of your groups is wiped out (EP grow with the period, like every reward).",
-          "early": true
+          "description": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
+          "early": false
         }
       ]
     },
@@ -737,9 +737,9 @@
           "early": true
         },
         {
-          "id": "caledonian_collision",
-          "name": "Caledonian Collision",
-          "description": "+15% damage against another player's group inside its own territory.",
+          "id": "borrowdale_tracks",
+          "name": "Borrowdale Tracks",
+          "description": "Your animals can go onto land a period sooner, from the Ordovician, and you can evolve or bring back the Silurian's first land animals (and the species on the way to them) a period early.",
           "early": false
         }
       ]
@@ -1062,13 +1062,13 @@
         {
           "id": "recovery_pioneers",
           "name": "Recovery Pioneers",
-          "description": "For 3 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
+          "description": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
           "early": true
         },
         {
-          "id": "megamonsoon_interior",
-          "name": "Megamonsoon Interior",
-          "description": "In desert and dry climates: 40% less HP lost to hunger, 10% less damage taken.",
+          "id": "kupferschiefer",
+          "name": "Kupferschiefer",
+          "description": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
           "early": false
         },
         {
@@ -1263,7 +1263,7 @@
         {
           "id": "world_ocean",
           "name": "World Ocean",
-          "description": "Your animals see 1 tile further in the direction of their last step.",
+          "description": "Your animals see 1 tile further in the direction of each step of their last move.",
           "early": true
         },
         {

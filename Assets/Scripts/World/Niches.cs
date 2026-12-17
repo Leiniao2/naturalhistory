@@ -129,7 +129,7 @@ namespace NaturalHistory.World
                     break;
                 case MapLayer.Under:
                     yield return Niche.Underground; break;
-                case MapLayer.Sky when !UnderView.SkyOpen: break; // before the Triassic
+                case MapLayer.Sky when !UnderView.SkyViewOpen: break; // before the Triassic (for the view: the human's)
                 case MapLayer.Sky when cell.IsMountain:
                     yield return Niche.Summit; break;
                 case MapLayer.Sky:
@@ -144,15 +144,16 @@ namespace NaturalHistory.World
         // surface) into the sky, air-breathers of the water come up to the sea surface, and
         // burrowers go down into the ground under land. Nothing reaches the surface or the sky
         // before the Silurian, nor the sky (the open air and the summits) before the Triassic.
-        public static Niche? In(SpeciesDefinition def, HexCell cell, MapLayer layer)
+        // (`owner`: whose animal, for the realms that open the land and sky a period sooner)
+        public static Niche? In(SpeciesDefinition def, HexCell cell, MapLayer layer, Players.Player owner = null)
         {
             var home = Of(def, cell);
             var at = LayerOf(home);
             if (layer == at) return home;
-            if (def == null || cell == null || (layer != MapLayer.Under && !UnderView.SurfaceOpen)) return null;
+            if (def == null || cell == null || (layer != MapLayer.Under && !UnderView.LandOpenFor(owner))) return null;
             return layer switch
             {
-                MapLayer.Sky when IsHighFlyer(def) && UnderView.SkyOpen && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface) != null)
+                MapLayer.Sky when IsHighFlyer(def) && UnderView.SkyOpenFor(owner) && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface, owner) != null)
                     => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when cell.IsWater && at == MapLayer.Under && IsSurfacer(def) => Niche.SeaSurface,
                 MapLayer.Under when !cell.IsWater && at == MapLayer.Surface && IsBurrower(def) => Niche.Underground,
@@ -166,16 +167,16 @@ namespace NaturalHistory.World
         public static Niche? In(ColonyGroup g, HexCell cell, MapLayer layer)
         {
             var def = g?.Definition;
-            var n = In(def, cell, layer);
+            var n = In(def, cell, layer, g.Owner);
             if (n != null || def == null || cell == null) return n;
-            if (layer != MapLayer.Under && !UnderView.SurfaceOpen) return null;
+            if (layer != MapLayer.Under && !UnderView.LandOpenFor(g.Owner)) return null;
             var e = TraitBonuses.Effects(g);
             var at = LayerOf(Of(def, cell));
             bool onSurface = at == MapLayer.Surface || (e.shallowSea && ShallowSea(cell));
             return layer switch
             {
                 MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && !UnderView.Blocks(cell.Under) => Niche.Underground,
-                MapLayer.Sky when e.skyAccess && onSurface && !IsInsect(def) && UnderView.SkyOpen
+                MapLayer.Sky when e.skyAccess && onSurface && !IsInsect(def) && UnderView.SkyOpenFor(g.Owner)
                     => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when e.shallowSea && ShallowSea(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,
                 _ => null,

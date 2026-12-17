@@ -525,14 +525,17 @@ namespace NaturalHistory.Territory
         }
 
         // Why `group` can't found a habitat center where it stands, or null if it can: it needs an
-        // action left, the tile must be more than MinCenterGap from every center in the layer it lives in, and it can't be
-        // the player's last animal
+        // action left, the tile must be more than MinCenterGap from every center in the layer it lives in, it can't be
+        // the player's last animal, and only the himalaya realm settles on a mountain (no cradle is ever on one:
+        // PlayerManager.OpenStart)
         public string FoundBlocker(ColonyGroup group)
         {
             if (group?.Owner == null || group.Cell == null || grid == null) return Loc.T("Nothing selected");
             if (group.JustBorn) return Loc.T("New this turn: it can act from the next turn");
             if (!group.HasActions()) return Loc.T("No actions left this turn");
             if (Bioworks.Instance?.At(group.Cell) is Biowork work) return Loc.F("Not on a {0}", Loc.T(work.Definition.name));
+            if (group.Cell.IsMountain && !RealmAbilities.Has(group.Owner, RealmAbilities.MountainCenters))
+                return Loc.T("No habitat center on a mountain (only the Himalaya ability allows it)");
             var near = CenterWithin(group.Cell, MinCenterGap, group.HoldLayer);
             if (near != null) return Loc.F("Too close to {0}: habitat centers must be more than {1} tiles apart", Loc.T(near.Name), MinCenterGap);
             var evolution = EvolutionManager.Instance;

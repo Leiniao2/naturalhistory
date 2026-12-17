@@ -373,7 +373,7 @@ namespace NaturalHistory.Evolution
                 if (def == null) continue;
                 // Not yet evolved in the period the map shows (the admin bar jumped back in time): keep
                 // the copy, but only put it back on the map once its period comes round again
-                if (!HasAppeared(def, RealmAbilities.PeriodsAhead(player))) continue;
+                if (!HasAppeared(def, RealmAbilities.PeriodsAhead(player, def))) continue;
                 var cell = FreeCellNear(def, copy.cell, RespawnReach, player) ?? fallback?.FirstOrDefault(c => IsFree(def, c, player));
                 if (cell == null) { Debug.Log($"[Evolution] No room to put back {player.Name}'s {def.commonName}."); continue; }
                 var group = colonies.SpawnColony(def, cell, player, Seed(player.Index, i));
@@ -402,7 +402,7 @@ namespace NaturalHistory.Evolution
 
         // where it can move, its niche there free, and no other side's group in the layer of the tile it would live in (one side a layer of a tile)
         private static bool IsFree(SpeciesDefinition def, HexCell cell, Player owner) =>
-            cell != null && ColonyGroup.CanPlace(def, cell) && SpeciesColonies.Instance.GroupAt(cell, Niches.Of(def, cell)) == null
+            cell != null && ColonyGroup.CanPlace(def, cell, owner) && SpeciesColonies.Instance.GroupAt(cell, Niches.Of(def, cell)) == null
             && !SpeciesColonies.Instance.HeldByOther(cell, owner, def);
 
         // Nearest free habitat tile within `radius` steps of `from` (including `from`)
@@ -453,7 +453,7 @@ namespace NaturalHistory.Evolution
             return ages != null && (ages.IsPresentDay || ages.CurrentAge > last);
         }
 
-        public int ReappearCost(string speciesId)
+        private int BaseReappearCost(string speciesId)
         {
             if (EverOwned(speciesId))
             {
@@ -462,13 +462,19 @@ namespace NaturalHistory.Evolution
             }
             return EpCosts.Of(ReappearBase + ReappearPerBranch * EvolutionData.From(speciesId).Count());
         }
+        // baltic_amber brings species back for twice the EP
+        public int ReappearCost(string speciesId) => BaseReappearCost(speciesId) * (RealmAbilities.Has(Human, RealmAbilities.AmberPast) ? 2 : 1);
 
         // None of it now, its period has come, and once had, or a (playable) key species or root of
         // the tree whose first period is over (one that has only just appeared can't be called back
         // yet: it isn't gone), or one of an earlier period another player or the wild has (bering_land_bridge)
         public bool CanReappear(string speciesId) =>
-            GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def) && !HumanOwns(speciesId)
-            && (EverOwned(speciesId) || ((KeyOfPast(def) || OthersHave(speciesId)) && def.playable && SpeciesColonies.HasModel(def)));
+            GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def, RealmAbilities.PeriodsAhead(Human, def)) && !HumanOwns(speciesId)
+            && (EverOwned(speciesId) || ((KeyOfPast(def) || OthersHave(speciesId) || AmberOld(def)) && def.playable && SpeciesColonies.HasModel(def)));
+
+        // baltic_amber: any species that first appeared three periods or more before the one the game is in
+        private bool AmberOld(SpeciesDefinition def) =>
+            Human != null && RealmAbilities.Has(Human, RealmAbilities.AmberPast) && HasAppeared(def, -3);
 
         // A key species or root of the tree, in a later period than its first (HasAppeared a period back)
         private static bool KeyOfPast(SpeciesDefinition def) =>
@@ -751,7 +757,7 @@ namespace NaturalHistory.Evolution
                 list.Add(new Requirement(Loc.F("Behavior: {0}", Loc.T(progression.Ethology.Get(id)?.displayName ?? id)), t.behaviors.Contains(id)));
 
             // chengjiang (RealmAbilities.PeriodsAhead): a species of the next period too
-            int ahead = RealmAbilities.PeriodsAhead(copy?.group != null ? copy.group.Owner : Human);
+            int ahead = RealmAbilities.PeriodsAhead(copy?.group != null ? copy.group.Owner : Human, target);
             bool periodMet = !Enum.TryParse(target.firstAge, true, out GeologicalAge first) || AgeManager.Instance == null || (int)AgeManager.Instance.CurrentAge + ahead >= (int)first;
             list.Add(new Requirement(Loc.F("The {0} has begun", Loc.T(target.firstAge)), periodMet));
             list.Add(new Requirement(Loc.F("On or next to {0}", HabitatText(target)), originCopies.Any(c => EvolveCell(c, target) != null)));
@@ -779,7 +785,7 @@ namespace NaturalHistory.Evolution
         {
             var cell = copy?.group != null ? copy.group.Cell : null;
             if (cell == null || target == null) return null;
-            if (ColonyGroup.CanPlace(target, cell)) return cell; // where the new species can move
+            if (ColonyGroup.CanPlace(target, cell, copy.group.Owner)) return cell; // where the new species can move
             return HexGrid.Instance.GetNeighbors(cell).FirstOrDefault(c => IsFree(target, c, copy.group.Owner));
         }
 

@@ -562,8 +562,8 @@ namespace NaturalHistory.World
 
         // Mountain tiles are only for species that list "Mountain" among their habitats, and only
         // from the Triassic, when the sky layer (the summits are in it) opens (UnderView.SkyOpen)
-        public static bool LivesOnMountains(SpeciesDefinition def) =>
-            def != null && def.habitats != null && UnderView.SkyOpen && def.habitats.Contains(nameof(TerrainKind.Mountain));
+        public static bool LivesOnMountains(SpeciesDefinition def, Players.Player owner = null) =>
+            def != null && def.habitats != null && UnderView.SkyOpenFor(owner) && def.habitats.Contains(nameof(TerrainKind.Mountain));
 
         // Raised after the groups for the displayed period have been (re)placed; all earlier groups,
         // including player-owned ones, are gone by then.
@@ -807,9 +807,9 @@ namespace NaturalHistory.World
         public bool IsAliveNow(SpeciesDefinition def) => AliveIn(def, grid.DisplayedAge);
 
         // Same habitat test as wild placement: the tile's terrain or its present-day biome is listed.
-        public static bool FitsHabitat(SpeciesDefinition def, HexCell cell) =>
-            cell != null && cell.Terrain != null && def.habitats != null && (!cell.IsMountain || LivesOnMountains(def)) &&
-            (cell.Terrain.IsWater || UnderView.LandOpen) && // before the Silurian nothing lives on land
+        public static bool FitsHabitat(SpeciesDefinition def, HexCell cell, Players.Player owner = null) =>
+            cell != null && cell.Terrain != null && def.habitats != null && (!cell.IsMountain || LivesOnMountains(def, owner)) &&
+            (cell.Terrain.IsWater || UnderView.LandOpenFor(owner)) && // before the Silurian nothing lives on land (borrowdale_tracks: a period sooner)
             UnderView.FitsBelow(def, cell) && // no way into solid bedrock; seabed animals on a seabed
             (def.habitats.Contains(cell.Terrain.kind.ToString()) || def.habitats.Contains(cell.Biome.ToString()));
 
