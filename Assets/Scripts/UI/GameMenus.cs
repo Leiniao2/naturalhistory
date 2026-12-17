@@ -37,6 +37,7 @@ namespace NaturalHistory.UI
         private EncyclopediaPanel encyclopedia;
         private LoadingScreen loading;
         private DiscoveryPanel discoveryPanel;
+        private WonderPanel wonderPanel;
         private SettingsPanel settings;
         private bool settingsFromPause; // reopen the pause menu when Settings closes
         private MiniMap miniMap;
@@ -145,6 +146,7 @@ namespace NaturalHistory.UI
             HexGrid.CoverRedraw = work => mainMenu != null && mainMenu.InGame && !mainMenu.IsOpen && !loading.IsOpen &&
                                           loading.Cover("The land is changing…", work);
             discoveryPanel = new DiscoveryPanel(root);
+            wonderPanel = new WonderPanel(root);
             TurnWait.Init(root, this);
             encyclopedia = new EncyclopediaPanel(root);
             miniMap      = new MiniMap(root);
@@ -284,9 +286,8 @@ namespace NaturalHistory.UI
         private void OnWonder(NaturalHistory.Players.Player player, NaturalHistory.Progression.WonderDefinition wonder)
         {
             int n = NaturalHistory.Progression.Victory.Instance != null ? NaturalHistory.Progression.Victory.Instance.WonderCount(player) : 0;
-            Notify(player.IsHuman
-                ? Loc.F("Biological wonder: {0}! {1} ({2} of {3} for Living Wonders)", Loc.T(wonder.name), Loc.T(wonder.description), n, NaturalHistory.Progression.Victory.WondersToWin)
-                : Loc.F("{0} has brought about a biological wonder: {1} ({2} of {3})", Loc.T(player.Name), Loc.T(wonder.name), n, NaturalHistory.Progression.Victory.WondersToWin), 6f);
+            if (player.IsHuman) return; // its own screen (WonderPanel)
+            Notify(Loc.F("{0} has brought about a biological wonder: {1} ({2} of {3})", Loc.T(player.Name), Loc.T(wonder.name), n, NaturalHistory.Progression.Victory.WondersToWin), 6f);
         }
 
         // Someone has won: said once; the game can go on
@@ -330,6 +331,7 @@ namespace NaturalHistory.UI
         private void OnDestroy()
         {
             discoveryPanel?.Dispose();
+            wonderPanel?.Dispose();
             UnderView.Changed -= OnUnderViewChanged;
             Loc.Changed -= OnLanguageChanged;
             miniMap?.Dispose();
@@ -409,6 +411,7 @@ namespace NaturalHistory.UI
             MusicManager.Title = (loading.IsOpen && !loading.Covering) || !mainMenu.InGame;
             if (intro != null && intro.IsOpen) { intro.Update(); mainMenu.Update(); UpdateMapInput(); return; }
             if (loading.IsOpen) { loading.HandleKeys(); if (loading.Covering) climateNotice.Update(); return; } // browsing species / Continue while it is up
+            if (wonderPanel.IsOpen) { wonderPanel.Update(); UpdateMapInput(); return; } // a wonder's screen has the keys
             if (Input.GetKeyDown(KeyCode.Escape)) HandleEscape();
             if (Input.GetKeyDown(KeyCode.BackQuote) && !Typing()) adminPanel.Toggle();
             if (Input.GetKeyDown(KeyCode.U) && !AnyModalOpen()) UnderView.Toggle();    // the layer under sea level
@@ -462,7 +465,7 @@ namespace NaturalHistory.UI
             if (cameraController != null) cameraController.enabled = !modal; // keep edge/WASD panning near the HUD
         }
 
-        private bool AnyModalOpen() => (intro != null && intro.IsOpen) || (loading != null && loading.IsOpen) || (unitPanel != null && unitPanel.CullOpen) || (discoveryPanel != null && discoveryPanel.IsOpen) || mainMenu.IsOpen || settings.IsOpen || IsOpen(pauseOverlay) || IsOpen(slotsOverlay) || treePanel.IsOpen || agePanel.IsOpen || zoologyPanel.IsOpen || encyclopedia.IsOpen
+        private bool AnyModalOpen() => (intro != null && intro.IsOpen) || (loading != null && loading.IsOpen) || (unitPanel != null && unitPanel.CullOpen) || (discoveryPanel != null && discoveryPanel.IsOpen) || (wonderPanel != null && wonderPanel.IsOpen) || mainMenu.IsOpen || settings.IsOpen || IsOpen(pauseOverlay) || IsOpen(slotsOverlay) || treePanel.IsOpen || agePanel.IsOpen || zoologyPanel.IsOpen || encyclopedia.IsOpen
                                        || playersPanel.FactionOpen || playersPanel.SetupOpen;
 
         private bool PointerOverUI()

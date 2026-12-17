@@ -11,6 +11,7 @@ Steam 上架时的 AI 内容披露要用到这份记录。新增一类 AI 生成
 | 阵营徽章（25 个） | `Assets/Resources/Emblems/` | Google Flow | `tools/emblems/prompts.md` | `key_white.py` 抠白底，1024 px | 预先生成 |
 | 地形贴图 | `Assets/Textures/Terrain/` | Google Flow | — | `Assets/Editor/TerrainSetup.cs` 导入 | 预先生成 |
 | 海床覆盖贴图 | `Assets/Resources/TerrainSurfaces/` | Google Flow（以 Under* 基础贴图为输入） | — | `tools/terrain/seabed_covers.py` | 预先生成 |
+| 生物奇观画（33 张，达成奇观时全屏显示） | `Assets/Resources/UI/Wonders/` | Google Flow（Nano Banana 3，16:9） | `tools/wonders/prompts.py` | `prompts.py import` 裁成 16:9、1920×1080 JPEG；原图在 `tools/wonders/raw/` | 预先生成 |
 | 物种 3D 模型（约 1,065 个） | `Assets/Resources/Models/Species/` | AI 编程助手编写的 Blender Python 脚本，程序化生成 | `tools/blender/*.py` | 无，脚本直接导出 FBX | 预先生成（AI 辅助制作） |
 | 时代背景音乐（目前 27 首：埃迪卡拉纪–侏罗纪，每纪 3 首） | `Assets/Resources/Music/`（OGG；WAV 原件在本地 `audio-src/suno/`，不入库） | Suno v6（Pro 会员，可商用） | `docs/music-suno.md`（提示词 + Suno 歌曲 ID：`audio-src/suno/manifest.tsv`） | — | 预先生成 |
 | 片头动画视频（约 2:45） | 成片不进 git（片段在本地 `~/Downloads/NaturalHistory_intro_clips/`） | Google Flow（Nano Banana 定调图 + Omni 1.2 Flash 视频） | `tools/intro/prompts.md` | `tools/intro/make_intro.swift` 拼接、混音、加字幕和 logo | 预先生成 |
