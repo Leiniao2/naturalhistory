@@ -32373,8 +32373,8 @@
    "v": "Scogliere di Nama"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
-   "v": "Le meraviglie biologiche richiedono 2 in meno di ciò che chiedono (opere, specie o gruppi) e ti danno il doppio degli EP."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
+   "v": "Le meraviglie biologiche richiedono 2 in meno di ciò che chiedono (opere, specie o gruppi) e le loro ricompense valgono il doppio."
   },
   {
    "k": "Gondwana Assembly",
@@ -38793,16 +38793,12 @@
    "v": "Mandrie o sciami di una specie che attraversano la terra a migliaia."
   },
   {
-   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
-   "v": "La più grande struttura costruita da esseri viventi: migliaia di scogliere innalzate da polipi di corallo."
+   "k": "The largest structure built by living things: reef after reef, each raised by its own colonies of coral polyps.",
+   "v": "La più grande struttura costruita da esseri viventi: barriera dopo barriera, ognuna innalzata dalle sue colonie di polipi."
   },
   {
    "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
    "v": "Ci sono quattro modi per vincere. Saggezza suprema: far evolvere l'Homo sapiens. Dominio totale: tenere la culla di ogni rivale. Meraviglie della vita: realizzare dieci meraviglie biologiche. Terra intera: esplorare ogni casella di ogni strato. Vince chi ci arriva per primo, e la partita può continuare."
-  },
-  {
-   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
-   "v": "Le meraviglie biologiche sono ciò che la vita costruisce o diventa in grande: sette tue barriere coralline una accanto all'altra formano la Grande barriera corallina, quindici tue specie alla volta una radiazione adattativa. Una meraviglia realizzata resta tua per tutta la partita. Clicca sul tuo nome nell'elenco dei giocatori per vedere l'obiettivo di ogni meraviglia e a che punto sei."
   },
   {
    "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
@@ -38841,8 +38837,8 @@
    "v": "Quattro modi per vincere: far evolvere l'Homo sapiens, tenere la culla di ogni rivale, realizzare dieci meraviglie biologiche o esplorare ogni casella di ogni strato."
   },
   {
-   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
-   "v": "Sette tue barriere coralline una accanto all'altra formano la Grande barriera corallina, una delle meraviglie biologiche."
+   "k": "Eight coral reefs of yours side by side, each with a coral group of yours on it, make the Great Barrier Reef, one of the biological wonders.",
+   "v": "Otto tue barriere coralline una accanto all'altra, ognuna con un tuo gruppo di coralli, formano la Grande barriera corallina, una delle meraviglie biologiche."
   },
   {
    "k": "Each new period puts every tile out of your sight back under cloud.",
@@ -38933,8 +38929,396 @@
    "v": "Oceano mondiale"
   },
   {
-   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
-   "v": "Ogni meraviglia biologica ti dà anche EP nel turno in cui la realizzi (di più nei periodi successivi, come ogni ricompensa)."
+   "k": "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
+   "v": "Ogni meraviglia biologica dà anche una ricompensa sua per il resto della partita; l'elenco dei giocatori mostra cosa dà ciascuna."
+  },
+  {
+   "k": "each of your species gains {0} random Functions or Behaviors",
+   "v": "ogni tua specie ottiene {0} Funzioni o Comportamenti a caso"
+  },
+  {
+   "k": "each of your species gains {0} random Functions",
+   "v": "ogni tua specie ottiene {0} Funzioni a caso"
+  },
+  {
+   "k": "each of your species gains {0} random Behaviors",
+   "v": "ogni tua specie ottiene {0} Comportamenti a caso"
+  },
+  {
+   "k": "room for {0} more species at once",
+   "v": "spazio per {0} specie in più alla volta"
+  },
+  {
+   "k": "+{0} actions a turn for all your animals",
+   "v": "+{0} azioni a turno per tutti i tuoi animali"
+  },
+  {
+   "k": "other players' groups that start a turn in your territory lose {0}% of their max HP",
+   "v": "i gruppi degli altri giocatori che iniziano un turno nel tuo territorio perdono il {0}% dei PS massimi"
+  },
+  {
+   "k": "+{0}% attack",
+   "v": "+{0}% di attacco"
+  },
+  {
+   "k": "evolving costs {0}% less EP and item tasks are {0}% shorter",
+   "v": "evolvere costa il {0}% di EP in meno e i compiti sono più brevi del {0}%"
+  },
+  {
+   "k": "in water: {0}",
+   "v": "in acqua: {0}"
+  },
+  {
+   "k": "on land: {0}",
+   "v": "sulla terraferma: {0}"
+  },
+  {
+   "k": "underground and on the seabed: {0}",
+   "v": "sottoterra e sul fondale: {0}"
+  },
+  {
+   "k": "in the sky: {0}",
+   "v": "in cielo: {0}"
+  },
+  {
+   "k": "below 5 °C: {0}",
+   "v": "sotto i 5 °C: {0}"
+  },
+  {
+   "k": "Great Smoky Mountains Fireflies",
+   "v": "Lucciole delle Great Smoky Mountains"
+  },
+  {
+   "k": "Monarch Overwintering Forest",
+   "v": "Foresta di svernamento delle monarca"
+  },
+  {
+   "k": "Penguin Empire",
+   "v": "Impero dei pinguini"
+  },
+  {
+   "k": "Krill Superswarm",
+   "v": "Supersciame di krill"
+  },
+  {
+   "k": "Mass Spawning",
+   "v": "Deposizione di massa"
+  },
+  {
+   "k": "Mammoth Steppe",
+   "v": "Steppa dei mammut"
+  },
+  {
+   "k": "Land of Giants",
+   "v": "Terra dei giganti"
+  },
+  {
+   "k": "Pterosaur City",
+   "v": "Città degli pterosauri"
+  },
+  {
+   "k": "Trilobite Seas",
+   "v": "Mari dei trilobiti"
+  },
+  {
+   "k": "Sea Scorpion Lagoon",
+   "v": "Laguna degli scorpioni marini"
+  },
+  {
+   "k": "Forest of Giant Insects",
+   "v": "Foresta degli insetti giganti"
+  },
+  {
+   "k": "Cambrian Explosion",
+   "v": "Esplosione cambriana"
+  },
+  {
+   "k": "Lystrosaurus World",
+   "v": "Mondo di Lystrosaurus"
+  },
+  {
+   "k": "Living Fossil",
+   "v": "Fossile vivente"
+  },
+  {
+   "k": "In early summer the fireflies of the Smoky Mountains flash in unison, waves of light rolling across whole valleys.",
+   "v": "All'inizio dell'estate le lucciole delle Smoky Mountains lampeggiano all'unisono, e onde di luce attraversano intere valli."
+  },
+  {
+   "k": "Millions of monarch butterflies hang in the fir forests of central Mexico, turning the trees orange through the winter.",
+   "v": "Milioni di farfalle monarca si appendono agli abeti del Messico centrale, tingendo gli alberi d'arancione per tutto l'inverno."
+  },
+  {
+   "k": "Penguin colonies of tens of thousands, huddled on the ice or crowding the shore, as of emperor and giant fossil penguins.",
+   "v": "Colonie di decine di migliaia di pinguini, stretti sul ghiaccio o ammassati sulla riva, come i pinguini imperatori e i pinguini giganti fossili."
+  },
+  {
+   "k": "Swarms of Antarctic krill so dense they colour the sea red and show from space, the food of the great whales.",
+   "v": "Sciami di krill antartico così fitti da tingere di rosso il mare ed essere visibili dallo spazio: il cibo delle grandi balene."
+  },
+  {
+   "k": "On a few nights a year whole reefs release their eggs at once, a snowstorm of life rising through the sea.",
+   "v": "Per poche notti all'anno intere barriere rilasciano le uova tutte insieme: una tempesta di neve viva che sale nel mare."
+  },
+  {
+   "k": "The grassland of the Ice Age, grazed by mammoths, bison, horses and many other great herds side by side.",
+   "v": "La prateria dell'era glaciale, pascolata fianco a fianco da mammut, bisonti, cavalli e molte altre grandi mandrie."
+  },
+  {
+   "k": "Herds of long-necked sauropods, the largest animals ever to walk, browsing across the Jurassic floodplains.",
+   "v": "Mandrie di sauropodi dal collo lungo, i più grandi animali che abbiano mai camminato, brucano nelle pianure alluvionali del Giurassico."
+  },
+  {
+   "k": "A nesting colony of pterosaurs by a lake, thousands of eggs laid side by side, as found in the deserts of Xinjiang.",
+   "v": "Una colonia di nidificazione di pterosauri presso un lago, migliaia di uova deposte una accanto all'altra, come nei deserti dello Xinjiang."
+  },
+  {
+   "k": "Seas where trilobites of every shape crowd the floor: spiny, blind, goggle-eyed, giant and minute.",
+   "v": "Mari il cui fondo brulica di trilobiti di ogni forma: spinosi, ciechi, dagli occhi sporgenti, giganti e minuscoli."
+  },
+  {
+   "k": "Lagoons where sea scorpions gathered by the thousand to moult and mate, leaving their shed skins in layers of rock.",
+   "v": "Lagune dove gli scorpioni marini si radunavano a migliaia per mutare e accoppiarsi, lasciando le loro esuvie negli strati di roccia."
+  },
+  {
+   "k": "Coal forests in an air rich in oxygen, where dragonflies spanned 70 cm and millipedes grew longer than a man.",
+   "v": "Foreste del carbone in un'aria ricca di ossigeno, dove le libellule raggiungevano 70 cm di apertura alare e i millepiedi crescevano più di un uomo."
+  },
+  {
+   "k": "In a few million years nearly every great body plan of animals appears: eyes, shells, legs, jaws and hunters.",
+   "v": "In pochi milioni di anni compaiono quasi tutti i grandi piani corporei degli animali: occhi, gusci, zampe, mascelle e cacciatori."
+  },
+  {
+   "k": "After the greatest extinction one stocky plant-eater, Lystrosaurus, is almost every land animal from pole to pole.",
+   "v": "Dopo la più grande estinzione, un erbivoro tozzo, Lystrosaurus, è quasi ogni animale terrestre da un polo all'altro."
+  },
+  {
+   "k": "A river of grass kept alive through the dry season by the water holes alligators dig.",
+   "v": "Un fiume d'erba tenuto in vita nella stagione secca dalle pozze che scavano gli alligatori."
+  },
+  {
+   "k": "A form that outlives the worlds around it, as the horseshoe crab, the coelacanth and the nautilus.",
+   "v": "Una forma che sopravvive ai mondi intorno a sé, come il limulo, il celacanto e il nautilo."
+  },
+  {
+   "k": "corals",
+   "v": "coralli"
+  },
+  {
+   "k": "fireflies that flash in sync",
+   "v": "lucciole che lampeggiano all'unisono"
+  },
+  {
+   "k": "monarch butterflies",
+   "v": "farfalle monarca"
+  },
+  {
+   "k": "penguins",
+   "v": "pinguini"
+  },
+  {
+   "k": "Antarctic krill",
+   "v": "krill antartico"
+  },
+  {
+   "k": "animals that spawn together",
+   "v": "animali che depongono insieme"
+  },
+  {
+   "k": "herding animals",
+   "v": "animali gregari"
+  },
+  {
+   "k": "sauropods",
+   "v": "sauropodi"
+  },
+  {
+   "k": "pterosaurs",
+   "v": "pterosauri"
+  },
+  {
+   "k": "trilobites",
+   "v": "trilobiti"
+  },
+  {
+   "k": "sea scorpions",
+   "v": "scorpioni marini"
+  },
+  {
+   "k": "giant insects and myriapods",
+   "v": "insetti e miriapodi giganti"
+  },
+  {
+   "k": "Cambrian animals",
+   "v": "animali cambriani"
+  },
+  {
+   "k": "{0} groups of your {1} on tiles side by side",
+   "v": "{0} gruppi tuoi di {1} su caselle una accanto all'altra"
+  },
+  {
+   "k": "{0} groups of your {1} at once",
+   "v": "{0} gruppi tuoi di {1} alla volta"
+  },
+  {
+   "k": "{0} species of your {1} at once",
+   "v": "{0} specie tue di {1} alla volta"
+  },
+  {
+   "k": "One of your {1} still alive {0} periods after its species first appeared",
+   "v": "Uno dei tuoi {1} ancora vivo {0} periodi dopo la comparsa della sua specie"
+  },
+  {
+   "k": "{0} of your {1} side by side, each with a group of your {2}",
+   "v": "{0} tuoi {1} uno accanto all'altro, ognuno con un gruppo tuo di {2}"
+  },
+  {
+   "k": "and {0} more",
+   "v": "e altre {0}"
+  },
+  {
+   "k": "lystrosaurs",
+   "v": "listrosauri"
+  },
+  {
+   "k": "animals",
+   "v": "animali"
+  },
+  {
+   "k": "Biological wonders are life's great spectacles, from the first reefs to the river of hooves: eight coral reefs of yours side by side, each with a coral group of yours, make the Great Barrier Reef; five groups of synchronous fireflies on tiles side by side light up the Great Smoky Mountains. A wonder brought about stays yours for the game. Click your name in the list of players to see the wonders closest to hand and how far you are.",
+   "v": "Le meraviglie biologiche sono i grandi spettacoli della vita, dalle prime scogliere al fiume di zoccoli: otto tue barriere coralline affiancate, ciascuna con un tuo gruppo di coralli, formano la Grande Barriera Corallina; cinque gruppi di lucciole sincrone su caselle vicine illuminano le Great Smoky Mountains. Una meraviglia realizzata resta tua per tutta la partita. Clicca sul tuo nome nell'elenco dei giocatori per vedere le meraviglie più vicine e a che punto sei."
+  },
+  {
+   "k": "Five groups of fireflies that flash in sync, on tiles side by side, make the Great Smoky Mountains Fireflies; ten biological wonders win the game.",
+   "v": "Cinque gruppi di lucciole sincrone su caselle vicine formano le lucciole delle Great Smoky Mountains; dieci meraviglie biologiche vincono la partita."
+  },
+  {
+   "k": "River of Hooves",
+   "v": "Fiume di zoccoli"
+  },
+  {
+   "k": "Pilgrims of the Ordovician Sea",
+   "v": "Pellegrini del mare ordoviciano"
+  },
+  {
+   "k": "Seventeen Summers",
+   "v": "Diciassette estati"
+  },
+  {
+   "k": "When the River Blooms",
+   "v": "Quando il fiume fiorisce"
+  },
+  {
+   "k": "Rivers of Return",
+   "v": "Fiumi del ritorno"
+  },
+  {
+   "k": "Night of Arrivals",
+   "v": "Notte degli arrivi"
+  },
+  {
+   "k": "The Living Tide",
+   "v": "La marea vivente"
+  },
+  {
+   "k": "Hill of Good Mothers",
+   "v": "Collina delle buone madri"
+  },
+  {
+   "k": "Bay of Leviathans",
+   "v": "Baia dei leviatani"
+  },
+  {
+   "k": "Moon-tide Spawning",
+   "v": "Deposizione della marea lunare"
+  },
+  {
+   "k": "Over a million wildebeest with zebras and gazelles circling the Serengeti and the Mara after the rains, the largest overland migration on Earth.",
+   "v": "Oltre un milione di gnu, con zebre e gazzelle, girano per il Serengeti e il Mara dopo le piogge: la più grande migrazione terrestre del pianeta."
+  },
+  {
+   "k": "Ordovician rocks of Morocco hold trilobites caught walking nose to tail in long lines, perhaps on a seasonal migration: the oldest known group behaviour.",
+   "v": "Le rocce ordoviciane del Marocco conservano trilobiti sorpresi in lunghe file, uno dietro l'altro, forse in migrazione stagionale: il più antico comportamento di gruppo conosciuto."
+  },
+  {
+   "k": "After 17 years underground, billions of cicadas climb out on the same spring nights, so many that predators can't eat them all.",
+   "v": "Dopo 17 anni sottoterra, miliardi di cicale escono nelle stesse notti di primavera, così tante che i predatori non riescono a mangiarle tutte."
+  },
+  {
+   "k": "For a few June evenings giant mayflies rise from the Tisza in clouds, mate and die within hours, carpeting the river like petals.",
+   "v": "In poche sere di giugno, efemere giganti si levano a nuvole dal Tibisco, si accoppiano e muoiono in poche ore, coprendo il fiume come petali."
+  },
+  {
+   "k": "Salmon crowd up the rivers from the sea to spawn where they hatched, feeding bears, eagles and the forest itself on the way.",
+   "v": "I salmoni risalgono in massa i fiumi dal mare per deporre le uova dove sono nati, nutrendo lungo la strada orsi, aquile e la foresta stessa."
+  },
+  {
+   "k": "Tens of thousands of sea turtles come ashore on one beach over a few nights to lay their eggs, as the ridleys still do in Costa Rica and Mexico.",
+   "v": "Decine di migliaia di tartarughe marine salgono su una stessa spiaggia in poche notti per deporre le uova, come fanno ancora le tartarughe olivacee in Costa Rica e Messico."
+  },
+  {
+   "k": "A swarm of army ants a hundred thousand strong sweeps the rainforest floor, everything that runs before it followed by birds.",
+   "v": "Uno sciame di centomila formiche legionarie spazza il suolo della foresta pluviale, e tutto ciò che fugge davanti è seguito dagli uccelli."
+  },
+  {
+   "k": "A Cretaceous hillside in Montana with nest after nest of Maiasaura, the 'good mother lizard', who raised their young in colonies.",
+   "v": "Un pendio cretaceo del Montana con nido dopo nido di Maiasaura, la «lucertola buona madre», che allevava i piccoli in colonie."
+  },
+  {
+   "k": "Dozens of giant Shonisaurus lie together in the rocks of Nevada and Chile, where ichthyosaurs gathered, perhaps to give birth.",
+   "v": "Decine di giganteschi Shonisaurus giacciono insieme nelle rocce del Nevada e del Cile, dove gli ittiosauri si radunavano, forse per partorire."
+  },
+  {
+   "k": "On spring tides the horseshoe crabs, unchanged for 450 million years, crowd the beaches of Delaware Bay to spawn, their eggs feeding the migrating shorebirds.",
+   "v": "Con le maree sizigiali, i limuli, quasi immutati da 450 milioni di anni, affollano le spiagge della baia del Delaware per deporre le uova, che nutrono i limicoli in migrazione."
+  },
+  {
+   "k": "zebras, horses and wild cattle",
+   "v": "zebre, cavalli e bovini selvatici"
+  },
+  {
+   "k": "periodical cicadas",
+   "v": "cicale periodiche"
+  },
+  {
+   "k": "mayflies",
+   "v": "efemere"
+  },
+  {
+   "k": "salmon",
+   "v": "salmoni"
+  },
+  {
+   "k": "sea turtles",
+   "v": "tartarughe marine"
+  },
+  {
+   "k": "army ants",
+   "v": "formiche legionarie"
+  },
+  {
+   "k": "duck-billed and other ornithopod dinosaurs",
+   "v": "adrosauri e altri ornitopodi"
+  },
+  {
+   "k": "ichthyosaurs",
+   "v": "ittiosauri"
+  },
+  {
+   "k": "horseshoe crabs",
+   "v": "limuli"
+  },
+  {
+   "k": "Biological wonder",
+   "v": "Meraviglia biologica"
+  },
+  {
+   "k": "Effect: {0}",
+   "v": "Effetto: {0}"
+  },
+  {
+   "k": "{0} of {1} for Living Wonders",
+   "v": "{0} su {1} per Meraviglie della vita"
   }
  ]
 }

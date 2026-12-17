@@ -17,8 +17,8 @@ namespace NaturalHistory.UI
             ("Getting started", "Winning", new[]
             {
                 "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
-                "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
-                "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
+                "Biological wonders are life's great spectacles, from the first reefs to the river of hooves: eight coral reefs of yours side by side, each with a coral group of yours, make the Great Barrier Reef; five groups of synchronous fireflies on tiles side by side light up the Great Smoky Mountains. A wonder brought about stays yours for the game. Click your name in the list of players to see the wonders closest to hand and how far you are.",
+                "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
                 "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
                 "The computer players aim for these too: they evolve toward Homo sapiens, raid their rivals' cradles, build toward wonders and explore the world. Homo sapiens comes from the Neanderthal, and only evolving it counts: a group taken over, tamed or brought back doesn't.",
                 "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",

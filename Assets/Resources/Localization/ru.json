@@ -33117,8 +33117,8 @@
    "v": "Рифы Нама"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
-   "v": "Биологическим чудесам нужно на 2 меньше (построек, видов или групп), и они приносят вам вдвое больше EP."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
+   "v": "Биологическим чудесам нужно на 2 меньше (построек, видов или групп), а их награды считаются вдвойне."
   },
   {
    "k": "Gondwana Assembly",
@@ -39425,16 +39425,12 @@
    "v": "Стада или рои одного вида, тысячами идущие по земле."
   },
   {
-   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
-   "v": "Крупнейшее сооружение живых существ: тысячи рифов, возведённых коралловыми полипами."
+   "k": "The largest structure built by living things: reef after reef, each raised by its own colonies of coral polyps.",
+   "v": "Крупнейшее сооружение живых существ: риф за рифом, и каждый возведён своими колониями коралловых полипов."
   },
   {
    "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
    "v": "Победить можно четырьмя путями. Высшая мудрость: вывести Homo sapiens. Полное господство: удерживать колыбель каждого соперника. Чудеса жизни: создать десять биологических чудес. Вся Земля: исследовать все клетки всех слоёв. Побеждает первый, кто этого добьётся, а игру можно продолжать."
-  },
-  {
-   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
-   "v": "Биологические чудеса — это то, что жизнь строит или чем становится в большом масштабе: семь ваших коралловых рифов рядом образуют Большой Барьерный риф, пятнадцать ваших видов одновременно — адаптивную радиацию. Созданное чудо остаётся вашим до конца игры. Нажмите на своё имя в списке игроков, чтобы увидеть цель каждого чуда и свой прогресс."
   },
   {
    "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
@@ -39473,8 +39469,8 @@
    "v": "Четыре пути к победе: вывести Homo sapiens, удерживать колыбель каждого соперника, создать десять биологических чудес или исследовать все клетки всех слоёв."
   },
   {
-   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
-   "v": "Семь ваших коралловых рифов рядом образуют Большой Барьерный риф — одно из биологических чудес."
+   "k": "Eight coral reefs of yours side by side, each with a coral group of yours on it, make the Great Barrier Reef, one of the biological wonders.",
+   "v": "Восемь ваших коралловых рифов рядом, и на каждом ваша группа кораллов, образуют Большой Барьерный риф — одно из биологических чудес."
   },
   {
    "k": "Each new period puts every tile out of your sight back under cloud.",
@@ -39545,8 +39541,392 @@
    "v": "Лишь четверть ответного урона при атаке"
   },
   {
-   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
-   "v": "Каждое биологическое чудо также приносит вам EP в ход, когда вы его создаёте (в поздних периодах больше, как и любая награда)."
+   "k": "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
+   "v": "Каждое биологическое чудо также даёт свою награду до конца игры; в списке игроков видно, что даёт каждое."
+  },
+  {
+   "k": "each of your species gains {0} random Functions or Behaviors",
+   "v": "каждый ваш вид получает {0} случайных функций или поведений"
+  },
+  {
+   "k": "each of your species gains {0} random Functions",
+   "v": "каждый ваш вид получает {0} случайных функций"
+  },
+  {
+   "k": "each of your species gains {0} random Behaviors",
+   "v": "каждый ваш вид получает {0} случайных поведений"
+  },
+  {
+   "k": "room for {0} more species at once",
+   "v": "на {0} видов больше одновременно"
+  },
+  {
+   "k": "+{0} actions a turn for all your animals",
+   "v": "+{0} действий за ход для всех ваших животных"
+  },
+  {
+   "k": "other players' groups that start a turn in your territory lose {0}% of their max HP",
+   "v": "группы других игроков, начинающие ход на вашей территории, теряют {0}% макс. HP"
+  },
+  {
+   "k": "+{0}% attack",
+   "v": "+{0}% к атаке"
+  },
+  {
+   "k": "evolving costs {0}% less EP and item tasks are {0}% shorter",
+   "v": "эволюция стоит на {0}% меньше EP, а задания на {0}% короче"
+  },
+  {
+   "k": "in water: {0}",
+   "v": "в воде: {0}"
+  },
+  {
+   "k": "on land: {0}",
+   "v": "на суше: {0}"
+  },
+  {
+   "k": "underground and on the seabed: {0}",
+   "v": "под землёй и на морском дне: {0}"
+  },
+  {
+   "k": "in the sky: {0}",
+   "v": "в небе: {0}"
+  },
+  {
+   "k": "below 5 °C: {0}",
+   "v": "ниже 5 °C: {0}"
+  },
+  {
+   "k": "Great Smoky Mountains Fireflies",
+   "v": "Светлячки Грейт-Смоки-Маунтинс"
+  },
+  {
+   "k": "Monarch Overwintering Forest",
+   "v": "Лес зимовки монархов"
+  },
+  {
+   "k": "Penguin Empire",
+   "v": "Пингвинья империя"
+  },
+  {
+   "k": "Krill Superswarm",
+   "v": "Суперрой криля"
+  },
+  {
+   "k": "Mass Spawning",
+   "v": "Массовый нерест"
+  },
+  {
+   "k": "Land of Giants",
+   "v": "Земля гигантов"
+  },
+  {
+   "k": "Pterosaur City",
+   "v": "Город птерозавров"
+  },
+  {
+   "k": "Trilobite Seas",
+   "v": "Моря трилобитов"
+  },
+  {
+   "k": "Sea Scorpion Lagoon",
+   "v": "Лагуна ракоскорпионов"
+  },
+  {
+   "k": "Forest of Giant Insects",
+   "v": "Лес гигантских насекомых"
+  },
+  {
+   "k": "Cambrian Explosion",
+   "v": "Кембрийский взрыв"
+  },
+  {
+   "k": "Lystrosaurus World",
+   "v": "Мир листрозавра"
+  },
+  {
+   "k": "Living Fossil",
+   "v": "Живое ископаемое"
+  },
+  {
+   "k": "In early summer the fireflies of the Smoky Mountains flash in unison, waves of light rolling across whole valleys.",
+   "v": "В начале лета светлячки Грейт-Смоки-Маунтинс вспыхивают в унисон, и волны света катятся по целым долинам."
+  },
+  {
+   "k": "Millions of monarch butterflies hang in the fir forests of central Mexico, turning the trees orange through the winter.",
+   "v": "Миллионы бабочек-монархов облепляют пихтовые леса центральной Мексики, и всю зиму деревья стоят оранжевыми."
+  },
+  {
+   "k": "Penguin colonies of tens of thousands, huddled on the ice or crowding the shore, as of emperor and giant fossil penguins.",
+   "v": "Колонии в десятки тысяч пингвинов, теснящихся на льду или на берегу, — как у императорских и древних гигантских пингвинов."
+  },
+  {
+   "k": "Swarms of Antarctic krill so dense they colour the sea red and show from space, the food of the great whales.",
+   "v": "Стаи антарктического криля так плотны, что окрашивают море в красный цвет и видны из космоса; это пища больших китов."
+  },
+  {
+   "k": "On a few nights a year whole reefs release their eggs at once, a snowstorm of life rising through the sea.",
+   "v": "Несколько ночей в году целые рифы выпускают икру одновременно — живая метель поднимается сквозь толщу моря."
+  },
+  {
+   "k": "The grassland of the Ice Age, grazed by mammoths, bison, horses and many other great herds side by side.",
+   "v": "Травяная равнина ледникового периода, где бок о бок паслись мамонты, бизоны, лошади и множество других больших стад."
+  },
+  {
+   "k": "Herds of long-necked sauropods, the largest animals ever to walk, browsing across the Jurassic floodplains.",
+   "v": "Стада длинношеих зауроподов, крупнейших животных, когда-либо ходивших по земле, кормятся на юрских поймах."
+  },
+  {
+   "k": "A nesting colony of pterosaurs by a lake, thousands of eggs laid side by side, as found in the deserts of Xinjiang.",
+   "v": "Гнездовая колония птерозавров у озера, тысячи яиц бок о бок — такую нашли в пустынях Синьцзяна."
+  },
+  {
+   "k": "Seas where trilobites of every shape crowd the floor: spiny, blind, goggle-eyed, giant and minute.",
+   "v": "Моря, где дно усеяно трилобитами всех форм: шипастыми, слепыми, пучеглазыми, гигантскими и крошечными."
+  },
+  {
+   "k": "Lagoons where sea scorpions gathered by the thousand to moult and mate, leaving their shed skins in layers of rock.",
+   "v": "Лагуны, где ракоскорпионы тысячами собирались линять и спариваться, оставляя сброшенные панцири в слоях породы."
+  },
+  {
+   "k": "Coal forests in an air rich in oxygen, where dragonflies spanned 70 cm and millipedes grew longer than a man.",
+   "v": "Каменноугольные леса в богатом кислородом воздухе, где стрекозы достигали 70 см в размахе крыльев, а многоножки вырастали длиннее человека."
+  },
+  {
+   "k": "In a few million years nearly every great body plan of animals appears: eyes, shells, legs, jaws and hunters.",
+   "v": "За несколько миллионов лет появляются почти все основные планы строения животных: глаза, раковины, ноги, челюсти и хищники."
+  },
+  {
+   "k": "After the greatest extinction one stocky plant-eater, Lystrosaurus, is almost every land animal from pole to pole.",
+   "v": "После величайшего вымирания один коренастый травоядный, листрозавр, — это почти все наземные животные от полюса до полюса."
+  },
+  {
+   "k": "A river of grass kept alive through the dry season by the water holes alligators dig.",
+   "v": "Река травы, которую в сухой сезон поддерживают ямы с водой, вырытые аллигаторами."
+  },
+  {
+   "k": "A form that outlives the worlds around it, as the horseshoe crab, the coelacanth and the nautilus.",
+   "v": "Форма, пережившая окружавшие её миры, как мечехвост, латимерия и наутилус."
+  },
+  {
+   "k": "corals",
+   "v": "кораллов"
+  },
+  {
+   "k": "fireflies that flash in sync",
+   "v": "синхронно мерцающих светлячков"
+  },
+  {
+   "k": "monarch butterflies",
+   "v": "бабочек-монархов"
+  },
+  {
+   "k": "penguins",
+   "v": "пингвинов"
+  },
+  {
+   "k": "Antarctic krill",
+   "v": "антарктического криля"
+  },
+  {
+   "k": "animals that spawn together",
+   "v": "синхронно нерестящихся животных"
+  },
+  {
+   "k": "herding animals",
+   "v": "стадных животных"
+  },
+  {
+   "k": "sauropods",
+   "v": "зауроподов"
+  },
+  {
+   "k": "pterosaurs",
+   "v": "птерозавров"
+  },
+  {
+   "k": "trilobites",
+   "v": "трилобитов"
+  },
+  {
+   "k": "sea scorpions",
+   "v": "ракоскорпионов"
+  },
+  {
+   "k": "giant insects and myriapods",
+   "v": "гигантских насекомых и многоножек"
+  },
+  {
+   "k": "Cambrian animals",
+   "v": "кембрийских животных"
+  },
+  {
+   "k": "{0} groups of your {1} on tiles side by side",
+   "v": "{0} групп ваших {1} на соседних клетках"
+  },
+  {
+   "k": "{0} groups of your {1} at once",
+   "v": "{0} групп ваших {1} одновременно"
+  },
+  {
+   "k": "{0} species of your {1} at once",
+   "v": "{0} видов ваших {1} одновременно"
+  },
+  {
+   "k": "One of your {1} still alive {0} periods after its species first appeared",
+   "v": "Одно из ваших {1} живо спустя {0} периодов после появления его вида"
+  },
+  {
+   "k": "{0} of your {1} side by side, each with a group of your {2}",
+   "v": "{0} ваших {1} рядом друг с другом, на каждом — группа ваших {2}"
+  },
+  {
+   "k": "and {0} more",
+   "v": "и ещё {0}"
+  },
+  {
+   "k": "lystrosaurs",
+   "v": "листрозавров"
+  },
+  {
+   "k": "animals",
+   "v": "животных"
+  },
+  {
+   "k": "Biological wonders are life's great spectacles, from the first reefs to the river of hooves: eight coral reefs of yours side by side, each with a coral group of yours, make the Great Barrier Reef; five groups of synchronous fireflies on tiles side by side light up the Great Smoky Mountains. A wonder brought about stays yours for the game. Click your name in the list of players to see the wonders closest to hand and how far you are.",
+   "v": "Биологические чудеса — великие зрелища жизни, от первых рифов до реки копыт: восемь ваших коралловых рифов рядом, на каждом ваша группа кораллов, — это Большой Барьерный риф; пять групп синхронно мигающих светлячков на соседних клетках зажигают Грейт-Смоки-Маунтинс. Созданное чудо остаётся вашим до конца игры. Нажмите на своё имя в списке игроков, чтобы увидеть ближайшие чудеса и свой прогресс."
+  },
+  {
+   "k": "Five groups of fireflies that flash in sync, on tiles side by side, make the Great Smoky Mountains Fireflies; ten biological wonders win the game.",
+   "v": "Пять групп синхронно мигающих светлячков на соседних клетках — это светлячки Грейт-Смоки-Маунтинс; десять биологических чудес приносят победу."
+  },
+  {
+   "k": "River of Hooves",
+   "v": "Река копыт"
+  },
+  {
+   "k": "Pilgrims of the Ordovician Sea",
+   "v": "Паломники ордовикского моря"
+  },
+  {
+   "k": "Seventeen Summers",
+   "v": "Семнадцать лет"
+  },
+  {
+   "k": "When the River Blooms",
+   "v": "Когда река цветёт"
+  },
+  {
+   "k": "Rivers of Return",
+   "v": "Реки возвращения"
+  },
+  {
+   "k": "Night of Arrivals",
+   "v": "Ночь прибытия"
+  },
+  {
+   "k": "The Living Tide",
+   "v": "Живой прилив"
+  },
+  {
+   "k": "Hill of Good Mothers",
+   "v": "Холм добрых матерей"
+  },
+  {
+   "k": "Bay of Leviathans",
+   "v": "Залив левиафанов"
+  },
+  {
+   "k": "Moon-tide Spawning",
+   "v": "Нерест лунного прилива"
+  },
+  {
+   "k": "Over a million wildebeest with zebras and gazelles circling the Serengeti and the Mara after the rains, the largest overland migration on Earth.",
+   "v": "Более миллиона гну вместе с зебрами и газелями идут по кругу через Серенгети и Масаи-Мару вслед за дождями — крупнейшая миграция на суше."
+  },
+  {
+   "k": "Ordovician rocks of Morocco hold trilobites caught walking nose to tail in long lines, perhaps on a seasonal migration: the oldest known group behaviour.",
+   "v": "В ордовикских породах Марокко сохранились трилобиты, шедшие длинными цепочками голова к хвосту, возможно, в сезонной миграции, — древнейшее известное групповое поведение."
+  },
+  {
+   "k": "After 17 years underground, billions of cicadas climb out on the same spring nights, so many that predators can't eat them all.",
+   "v": "Проведя 17 лет под землёй, миллиарды цикад выходят наружу в одни и те же весенние ночи — столько, что хищники не в силах съесть всех."
+  },
+  {
+   "k": "For a few June evenings giant mayflies rise from the Tisza in clouds, mate and die within hours, carpeting the river like petals.",
+   "v": "Несколько июньских вечеров гигантские подёнки тучами поднимаются над Тисой, спариваются и за считаные часы умирают, устилая реку, словно лепестки."
+  },
+  {
+   "k": "Salmon crowd up the rivers from the sea to spawn where they hatched, feeding bears, eagles and the forest itself on the way.",
+   "v": "Лосось массово поднимается из моря по рекам на нерест туда, где сам вылупился, по пути кормя медведей, орланов и сам лес."
+  },
+  {
+   "k": "Tens of thousands of sea turtles come ashore on one beach over a few nights to lay their eggs, as the ridleys still do in Costa Rica and Mexico.",
+   "v": "Десятки тысяч морских черепах за несколько ночей выходят на один пляж отложить яйца — так до сих пор делают оливковые черепахи в Коста-Рике и Мексике."
+  },
+  {
+   "k": "A swarm of army ants a hundred thousand strong sweeps the rainforest floor, everything that runs before it followed by birds.",
+   "v": "Рой из ста тысяч муравьёв-кочевников прочёсывает лесную подстилку, а за всем, что бежит от него, следуют птицы."
+  },
+  {
+   "k": "A Cretaceous hillside in Montana with nest after nest of Maiasaura, the 'good mother lizard', who raised their young in colonies.",
+   "v": "Меловой склон в Монтане, где гнездо за гнездом оставили майазавры — «ящеры-заботливые матери», растившие детёнышей колониями."
+  },
+  {
+   "k": "Dozens of giant Shonisaurus lie together in the rocks of Nevada and Chile, where ichthyosaurs gathered, perhaps to give birth.",
+   "v": "Десятки гигантских шонизавров лежат вместе в породах Невады и Чили, где ихтиозавры собирались — возможно, чтобы рожать."
+  },
+  {
+   "k": "On spring tides the horseshoe crabs, unchanged for 450 million years, crowd the beaches of Delaware Bay to spawn, their eggs feeding the migrating shorebirds.",
+   "v": "В сизигийные приливы мечехвосты, почти не изменившиеся за 450 миллионов лет, заполняют пляжи залива Делавэр, чтобы отложить икру, которой кормятся пролётные кулики."
+  },
+  {
+   "k": "zebras, horses and wild cattle",
+   "v": "зебр, лошадей и диких быков"
+  },
+  {
+   "k": "periodical cicadas",
+   "v": "периодических цикад"
+  },
+  {
+   "k": "mayflies",
+   "v": "подёнок"
+  },
+  {
+   "k": "salmon",
+   "v": "лососей"
+  },
+  {
+   "k": "sea turtles",
+   "v": "морских черепах"
+  },
+  {
+   "k": "army ants",
+   "v": "муравьёв-кочевников"
+  },
+  {
+   "k": "duck-billed and other ornithopod dinosaurs",
+   "v": "утконосых и других орнитопод"
+  },
+  {
+   "k": "ichthyosaurs",
+   "v": "ихтиозавров"
+  },
+  {
+   "k": "horseshoe crabs",
+   "v": "мечехвостов"
+  },
+  {
+   "k": "Biological wonder",
+   "v": "Биологическое чудо"
+  },
+  {
+   "k": "Effect: {0}",
+   "v": "Эффект: {0}"
+  },
+  {
+   "k": "{0} of {1} for Living Wonders",
+   "v": "{0} из {1} для «Чудес жизни»"
   }
  ]
 }

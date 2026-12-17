@@ -374,7 +374,7 @@ namespace NaturalHistory.Players
             if (rng.NextDouble() > st.buildBase + st.buildByExpansion * mood.expansion + (wonder != null ? st.wonderBuild * (0.5f + mood.expansion) : 0f)) return false;
             int mates = HexGrid.Instance.GetNeighbors(g.Cell).Count(n => works.At(n) is Biowork w && w.Definition == def && w.Owner != null && w.Owner.Index == g.Owner.Index);
             float together = def.clusterIncome + def.clusterDefense * 10f;
-            if (wonder != null && wonder.cluster > 0) together = Mathf.Max(together, 1f); // the wonder wants them side by side
+            if (wonder != null && (wonder.cluster > 0 || wonder.patch > 0)) together = Mathf.Max(together, 1f); // the wonder wants them side by side
             if (mates > 0 && together < 0f) return false;
             if (mates == 0 && together > 0f && works.Of(g.Owner).Any(w => w.Definition == def) && rng.NextDouble() < 0.5) return false; // rather by the others
             return works.Blocker(g) == null && works.Build(g, out _);

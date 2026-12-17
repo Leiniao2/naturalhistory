@@ -1583,7 +1583,7 @@
         {
           "id": "nama_reefs",
           "name": "Nama Reefs",
-          "description": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
+          "description": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
           "early": true
         },
         {

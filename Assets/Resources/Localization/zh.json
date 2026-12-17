@@ -36425,8 +36425,8 @@
    "v": "纳马礁"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
-   "v": "生物奇观所需的生物建筑、物种或动物群数量 −2，且奇观给你的 EP 翻倍。"
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
+   "v": "生物奇观所需的生物建筑、物种或动物群数量 −2，且奇观奖励的数值翻倍。"
   },
   {
    "k": "Gondwana Assembly",
@@ -42849,16 +42849,12 @@
    "v": "同一物种成千上万的兽群或虫群跨越大地迁徙。"
   },
   {
-   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
-   "v": "生物建造的最大结构：由珊瑚虫筑起的数千座礁。"
+   "k": "The largest structure built by living things: reef after reef, each raised by its own colonies of coral polyps.",
+   "v": "生物建造的最大结构：一座又一座礁，各由自己的珊瑚虫群落筑起。"
   },
   {
    "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
    "v": "共有四种胜利方式。至高智慧：进化出智人。终极统治：占领所有对手的摇篮。唯美生命：触发十个生物奇观。全景地球：探索所有层的全部地块。最先达成者获胜，之后仍可继续游戏。"
-  },
-  {
-   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
-   "v": "生物奇观是生命在宏大尺度上建造或演化出的成就：你的 7 座珊瑚礁相连就是大堡礁，同时拥有 15 个物种就是一次适应辐射。触发的奇观在整局游戏中都归你所有。在玩家列表中点击你的名字，可以看到每个奇观的条件和你的进度。"
   },
   {
    "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
@@ -42897,8 +42893,8 @@
    "v": "四种胜利方式：进化出智人、占领所有对手的摇篮、触发十个生物奇观，或探索所有层的全部地块。"
   },
   {
-   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
-   "v": "你的 7 座珊瑚礁相连即成大堡礁，这是生物奇观之一。"
+   "k": "Eight coral reefs of yours side by side, each with a coral group of yours on it, make the Great Barrier Reef, one of the biological wonders.",
+   "v": "你的 8 座珊瑚礁相连、且每座上都有你的珊瑚族群，即成大堡礁，这是生物奇观之一。"
   },
   {
    "k": "Each new period puts every tile out of your sight back under cloud.",
@@ -42949,8 +42945,392 @@
    "v": "进攻时受到的反击伤害只有 1/4"
   },
   {
-   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
-   "v": "每个生物奇观在你触发它的那个回合还会给你 EP（像所有奖励一样，越往后的时期越多）。"
+   "k": "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
+   "v": "每个生物奇观还会带来它独有的奖励，整局有效；玩家列表里可以看到每个奇观给什么。"
+  },
+  {
+   "k": "each of your species gains {0} random Functions or Behaviors",
+   "v": "你的每个物种随机获得 {0} 项功能或行为"
+  },
+  {
+   "k": "each of your species gains {0} random Functions",
+   "v": "你的每个物种随机获得 {0} 项功能"
+  },
+  {
+   "k": "each of your species gains {0} random Behaviors",
+   "v": "你的每个物种随机获得 {0} 项行为"
+  },
+  {
+   "k": "room for {0} more species at once",
+   "v": "同时可拥有的物种上限 +{0}"
+  },
+  {
+   "k": "+{0} actions a turn for all your animals",
+   "v": "你的所有动物每回合行动 +{0}"
+  },
+  {
+   "k": "other players' groups that start a turn in your territory lose {0}% of their max HP",
+   "v": "对手的动物群在你的领地内开始回合时损失其最大生命的 {0}%"
+  },
+  {
+   "k": "+{0}% attack",
+   "v": "攻击 +{0}%"
+  },
+  {
+   "k": "evolving costs {0}% less EP and item tasks are {0}% shorter",
+   "v": "进化花费的 EP 减少 {0}%，能力任务缩短 {0}%"
+  },
+  {
+   "k": "in water: {0}",
+   "v": "在水中：{0}"
+  },
+  {
+   "k": "on land: {0}",
+   "v": "在陆地上：{0}"
+  },
+  {
+   "k": "underground and on the seabed: {0}",
+   "v": "在地下与海床：{0}"
+  },
+  {
+   "k": "in the sky: {0}",
+   "v": "在空中：{0}"
+  },
+  {
+   "k": "below 5 °C: {0}",
+   "v": "在平均气温低于 5 °C 处：{0}"
+  },
+  {
+   "k": "Great Smoky Mountains Fireflies",
+   "v": "大雾山萤群"
+  },
+  {
+   "k": "Monarch Overwintering Forest",
+   "v": "帝王斑蝶越冬林"
+  },
+  {
+   "k": "Penguin Empire",
+   "v": "企鹅帝国"
+  },
+  {
+   "k": "Krill Superswarm",
+   "v": "磷虾超级群"
+  },
+  {
+   "k": "Mass Spawning",
+   "v": "集体产卵"
+  },
+  {
+   "k": "Land of Giants",
+   "v": "巨人之地"
+  },
+  {
+   "k": "Pterosaur City",
+   "v": "翼龙之城"
+  },
+  {
+   "k": "Trilobite Seas",
+   "v": "三叶虫之海"
+  },
+  {
+   "k": "Sea Scorpion Lagoon",
+   "v": "海蝎潟湖"
+  },
+  {
+   "k": "Forest of Giant Insects",
+   "v": "巨虫森林"
+  },
+  {
+   "k": "Cambrian Explosion",
+   "v": "寒武纪大爆发"
+  },
+  {
+   "k": "Lystrosaurus World",
+   "v": "水龙兽的世界"
+  },
+  {
+   "k": "Living Fossil",
+   "v": "活化石"
+  },
+  {
+   "k": "In early summer the fireflies of the Smoky Mountains flash in unison, waves of light rolling across whole valleys.",
+   "v": "初夏时节，大雾山的萤火虫齐声闪烁，光的波浪滚过整片山谷。"
+  },
+  {
+   "k": "Millions of monarch butterflies hang in the fir forests of central Mexico, turning the trees orange through the winter.",
+   "v": "数以百万计的帝王斑蝶挂满墨西哥中部的冷杉林，整个冬天把树木染成橙色。"
+  },
+  {
+   "k": "Penguin colonies of tens of thousands, huddled on the ice or crowding the shore, as of emperor and giant fossil penguins.",
+   "v": "数以万计的企鹅聚成群落，或在冰上相拥取暖，或挤满海岸，如帝企鹅和远古的巨型企鹅。"
+  },
+  {
+   "k": "Swarms of Antarctic krill so dense they colour the sea red and show from space, the food of the great whales.",
+   "v": "南极磷虾群密集得把海水染红、从太空都能看见，是巨鲸的食粮。"
+  },
+  {
+   "k": "On a few nights a year whole reefs release their eggs at once, a snowstorm of life rising through the sea.",
+   "v": "每年只在少数几个夜晚，整片礁同时释放卵子，一场生命的暴风雪在海中升起。"
+  },
+  {
+   "k": "The grassland of the Ice Age, grazed by mammoths, bison, horses and many other great herds side by side.",
+   "v": "冰期的大草原，猛犸、野牛、野马和许多别的大型兽群在此比邻而食。"
+  },
+  {
+   "k": "Herds of long-necked sauropods, the largest animals ever to walk, browsing across the Jurassic floodplains.",
+   "v": "长颈的蜥脚类恐龙成群结队，在侏罗纪的泛滥平原上啃食，它们是有史以来行走于陆地的最大动物。"
+  },
+  {
+   "k": "A nesting colony of pterosaurs by a lake, thousands of eggs laid side by side, as found in the deserts of Xinjiang.",
+   "v": "湖畔的翼龙筑巢群落，成千上万枚蛋并排而卧，正如新疆戈壁中发现的那样。"
+  },
+  {
+   "k": "Seas where trilobites of every shape crowd the floor: spiny, blind, goggle-eyed, giant and minute.",
+   "v": "各种形态的三叶虫挤满海底：多刺的、无眼的、突眼的、巨大的和微小的。"
+  },
+  {
+   "k": "Lagoons where sea scorpions gathered by the thousand to moult and mate, leaving their shed skins in layers of rock.",
+   "v": "海蝎成千上万地聚到潟湖里蜕皮和交配，把蜕下的外壳留在一层层岩石中。"
+  },
+  {
+   "k": "Coal forests in an air rich in oxygen, where dragonflies spanned 70 cm and millipedes grew longer than a man.",
+   "v": "富氧空气中的成煤森林，巨脉蜻蜓翼展达70厘米，马陆长得比人还长。"
+  },
+  {
+   "k": "In a few million years nearly every great body plan of animals appears: eyes, shells, legs, jaws and hunters.",
+   "v": "短短几百万年间，几乎所有动物的主要身体构型相继出现：眼睛、外壳、附肢、口器，还有猎手。"
+  },
+  {
+   "k": "After the greatest extinction one stocky plant-eater, Lystrosaurus, is almost every land animal from pole to pole.",
+   "v": "最大的灭绝之后，一种矮壮的植食动物——水龙兽——几乎成了从南极到北极的全部陆生动物。"
+  },
+  {
+   "k": "A river of grass kept alive through the dry season by the water holes alligators dig.",
+   "v": "一条草之河，旱季里靠短吻鳄挖出的水坑维系生机。"
+  },
+  {
+   "k": "A form that outlives the worlds around it, as the horseshoe crab, the coelacanth and the nautilus.",
+   "v": "一种比周遭世界活得更久的形态，如鲎、腔棘鱼和鹦鹉螺。"
+  },
+  {
+   "k": "corals",
+   "v": "珊瑚"
+  },
+  {
+   "k": "fireflies that flash in sync",
+   "v": "同步闪光的萤火虫"
+  },
+  {
+   "k": "monarch butterflies",
+   "v": "帝王斑蝶"
+  },
+  {
+   "k": "penguins",
+   "v": "企鹅"
+  },
+  {
+   "k": "Antarctic krill",
+   "v": "南极磷虾"
+  },
+  {
+   "k": "animals that spawn together",
+   "v": "同步产卵的动物"
+  },
+  {
+   "k": "herding animals",
+   "v": "结群的兽类"
+  },
+  {
+   "k": "sauropods",
+   "v": "蜥脚类恐龙"
+  },
+  {
+   "k": "pterosaurs",
+   "v": "翼龙"
+  },
+  {
+   "k": "trilobites",
+   "v": "三叶虫"
+  },
+  {
+   "k": "sea scorpions",
+   "v": "海蝎"
+  },
+  {
+   "k": "giant insects and myriapods",
+   "v": "巨型昆虫与多足类"
+  },
+  {
+   "k": "Cambrian animals",
+   "v": "寒武纪动物"
+  },
+  {
+   "k": "{0} groups of your {1} on tiles side by side",
+   "v": "{0} 个你的{1}族群占据相连的地块"
+  },
+  {
+   "k": "{0} groups of your {1} at once",
+   "v": "同时拥有 {0} 个{1}族群"
+  },
+  {
+   "k": "{0} species of your {1} at once",
+   "v": "同时拥有 {0} 种{1}"
+  },
+  {
+   "k": "One of your {1} still alive {0} periods after its species first appeared",
+   "v": "你的某个{1}在其物种首次出现 {0} 个纪之后仍然存活"
+  },
+  {
+   "k": "{0} of your {1} side by side, each with a group of your {2}",
+   "v": "{0} 座相连的{1}，每座上都有你的{2}族群"
+  },
+  {
+   "k": "and {0} more",
+   "v": "另有 {0} 项"
+  },
+  {
+   "k": "lystrosaurs",
+   "v": "水龙兽"
+  },
+  {
+   "k": "animals",
+   "v": "动物"
+  },
+  {
+   "k": "Biological wonders are life's great spectacles, from the first reefs to the river of hooves: eight coral reefs of yours side by side, each with a coral group of yours, make the Great Barrier Reef; five groups of synchronous fireflies on tiles side by side light up the Great Smoky Mountains. A wonder brought about stays yours for the game. Click your name in the list of players to see the wonders closest to hand and how far you are.",
+   "v": "生物奇观是生命最壮丽的景象，从最早的礁到万蹄之河：你的 8 座珊瑚礁相连、每座上都有你的珊瑚族群，即成大堡礁；5 个同步闪光的萤火虫族群占据相连地块，就点亮了大雾山。触发的奇观整局归你所有。在玩家列表中点击你的名字，可以看到离你最近的奇观和进度。"
+  },
+  {
+   "k": "Five groups of fireflies that flash in sync, on tiles side by side, make the Great Smoky Mountains Fireflies; ten biological wonders win the game.",
+   "v": "五个同步闪光的萤火虫族群占据相连地块，即成大雾山萤群；达成 10 个生物奇观即可获胜。"
+  },
+  {
+   "k": "River of Hooves",
+   "v": "万蹄之河"
+  },
+  {
+   "k": "Pilgrims of the Ordovician Sea",
+   "v": "奥陶海的朝圣者"
+  },
+  {
+   "k": "Seventeen Summers",
+   "v": "十七度夏"
+  },
+  {
+   "k": "When the River Blooms",
+   "v": "河上花开"
+  },
+  {
+   "k": "Rivers of Return",
+   "v": "归乡之河"
+  },
+  {
+   "k": "Night of Arrivals",
+   "v": "月夜归滩"
+  },
+  {
+   "k": "The Living Tide",
+   "v": "林下蚁潮"
+  },
+  {
+   "k": "Hill of Good Mothers",
+   "v": "慈母之丘"
+  },
+  {
+   "k": "Bay of Leviathans",
+   "v": "巨鳍海湾"
+  },
+  {
+   "k": "Moon-tide Spawning",
+   "v": "月潮之约"
+  },
+  {
+   "k": "Over a million wildebeest with zebras and gazelles circling the Serengeti and the Mara after the rains, the largest overland migration on Earth.",
+   "v": "上百万头角马与斑马、瞪羚一起，随雨季绕着塞伦盖蒂和马赛马拉迁徙，这是地球上最大的陆地迁徙。"
+  },
+  {
+   "k": "Ordovician rocks of Morocco hold trilobites caught walking nose to tail in long lines, perhaps on a seasonal migration: the oldest known group behaviour.",
+   "v": "摩洛哥的奥陶纪岩层里，三叶虫首尾相接排成长队被定格，也许正在季节性迁徙：这是已知最古老的群体行为。"
+  },
+  {
+   "k": "After 17 years underground, billions of cicadas climb out on the same spring nights, so many that predators can't eat them all.",
+   "v": "在地下度过 17 年后，数十亿只周期蝉在同一个春夜破土而出，多到捕食者根本吃不完。"
+  },
+  {
+   "k": "For a few June evenings giant mayflies rise from the Tisza in clouds, mate and die within hours, carpeting the river like petals.",
+   "v": "六月的几个傍晚，巨型蜉蝣成群从蒂萨河上升起，几小时内交配、死去，像花瓣一样铺满河面。"
+  },
+  {
+   "k": "Salmon crowd up the rivers from the sea to spawn where they hatched, feeding bears, eagles and the forest itself on the way.",
+   "v": "鲑鱼从大海涌入河流，逆流而上回到出生地产卵，一路喂饱了熊、鹰，甚至整片森林。"
+  },
+  {
+   "k": "Tens of thousands of sea turtles come ashore on one beach over a few nights to lay their eggs, as the ridleys still do in Costa Rica and Mexico.",
+   "v": "短短几个夜晚，数以万计的海龟在同一片海滩上岸产卵，至今哥斯达黎加和墨西哥的丽龟仍是如此。"
+  },
+  {
+   "k": "A swarm of army ants a hundred thousand strong sweeps the rainforest floor, everything that runs before it followed by birds.",
+   "v": "十万之众的行军蚁扫过雨林地面，前方一切能跑的都在奔逃，后面跟着一群群捕食的鸟。"
+  },
+  {
+   "k": "A Cretaceous hillside in Montana with nest after nest of Maiasaura, the 'good mother lizard', who raised their young in colonies.",
+   "v": "蒙大拿一处白垩纪山坡上，满是慈母龙（意为“好妈妈蜥蜴”）一窝接一窝的巢，它们成群繁殖、抚养幼崽。"
+  },
+  {
+   "k": "Dozens of giant Shonisaurus lie together in the rocks of Nevada and Chile, where ichthyosaurs gathered, perhaps to give birth.",
+   "v": "内华达和智利的岩层里躺着成群的巨型萨斯特鱼龙，鱼龙曾在这里聚集，也许是为了生产。"
+  },
+  {
+   "k": "On spring tides the horseshoe crabs, unchanged for 450 million years, crowd the beaches of Delaware Bay to spawn, their eggs feeding the migrating shorebirds.",
+   "v": "大潮来时，四亿五千万年几乎未变的鲎挤满特拉华湾的海滩产卵，它们的卵喂饱了迁徙途中的鸻鹬。"
+  },
+  {
+   "k": "zebras, horses and wild cattle",
+   "v": "斑马、马和野牛"
+  },
+  {
+   "k": "periodical cicadas",
+   "v": "周期蝉"
+  },
+  {
+   "k": "mayflies",
+   "v": "蜉蝣"
+  },
+  {
+   "k": "salmon",
+   "v": "鲑鱼"
+  },
+  {
+   "k": "sea turtles",
+   "v": "海龟"
+  },
+  {
+   "k": "army ants",
+   "v": "行军蚁"
+  },
+  {
+   "k": "duck-billed and other ornithopod dinosaurs",
+   "v": "鸭嘴龙等鸟脚类恐龙"
+  },
+  {
+   "k": "ichthyosaurs",
+   "v": "鱼龙"
+  },
+  {
+   "k": "horseshoe crabs",
+   "v": "鲎"
+  },
+  {
+   "k": "Biological wonder",
+   "v": "生物奇观"
+  },
+  {
+   "k": "Effect: {0}",
+   "v": "效果：{0}"
+  },
+  {
+   "k": "{0} of {1} for Living Wonders",
+   "v": "唯美生命：{0}/{1}"
   }
  ]
 }

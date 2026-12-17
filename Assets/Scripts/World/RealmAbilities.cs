@@ -76,15 +76,17 @@ namespace NaturalHistory.World
 
         // ---------- Where a group stands ----------
 
-        // What the owner's abilities do for `g` on its tile (null: nothing, or a wild group)
+        // What the owner's abilities, and the rewards of its biological wonders (WonderRewards), do
+        // for `g` on its tile (null: nothing, or a wild group)
         public static TraitEffects For(ColonyGroup g)
         {
             var cell = g?.Cell;
-            if (g?.Owner?.Faction?.abilities == null || cell == null || cell.Terrain == null) return null;
+            if (g?.Owner == null || cell == null || cell.Terrain == null) return null;
             Hook();
             var e = new TraitEffects();
             bool any = false;
             foreach (var (id, share) in Of(g.Owner)) any |= Apply(id, share, g, cell, e);
+            any |= WonderRewards.Apply(g, e);
             return any ? e : null;
         }
 
@@ -543,7 +545,7 @@ namespace NaturalHistory.World
                 if (g == null || g.Owner == null || g.Cell == null || g.Hp <= 1) continue;
                 var holder = territory.OwnerOf(g); // in its layer
                 if (holder == null || holder.Index == g.Owner.Index) continue;
-                float share = ClosingJawsShare * Share(holder, "closing_jaws");
+                float share = ClosingJawsShare * Share(holder, "closing_jaws") + WonderRewards.Jaws(holder); // and silk_shroud's
                 if (share > 0f) g.Hp = Mathf.Max(1f, g.Hp - g.Loss(Mathf.Min(share * g.MaxHp, g.Hp - 1)));
             }
         }
@@ -563,7 +565,7 @@ namespace NaturalHistory.World
         //  kellwasser_survivors (NoDisasters): DisasterEffects.OnStruck
         //  seaway_exchange (Exchange): OnTurnBegin (Exchanges)
         //  great_carbonate_bank (DoubleWorks): Bioworks' effects (WorksFactor)
-        //  nama_reefs (EasyWonders): Victory.Need and the wonder's EP (WonderEase, WonderRewardFactor)
+        //  nama_reefs (EasyWonders): Victory.Need and WonderRewards (WonderEase, WonderRewardFactor)
         //  garden_of_species (MoreSpecies): EvolutionManager.SpeciesCap (ExtraSpecies)
         //  grande_coupure (PeriodDash): ColonyGroup.BeginTurn (PeriodMoves)
         //  world_ocean (SightAhead): FogOfWar's sight (SeenAhead), after ColonyGroup's last step
@@ -614,12 +616,13 @@ namespace NaturalHistory.World
         public static void NewIndividual(Player player, string speciesId, bool announce = true)
         {
             if (!Has(player, RandomTraits)) return;
-            GiveRandomItems(player, speciesId, 0, 0, 1, RandomTraits, announce);
+            GiveRandomItems(player, speciesId, 0, 0, 1, Loc.T(NameOf(player, RandomTraits)), announce);
         }
 
         // Gives `speciesId` of `player`'s, at random and free, `functions` Functions and `behaviors`
-        // Behaviors it can have now, then `either` more of whichever kind; a message naming ability `id`
-        private static void GiveRandomItems(Player player, string speciesId, int functions, int behaviors, int either, string id, bool announce = true)
+        // Behaviors it can have now, then `either` more of whichever kind; a message naming `source`
+        // (a realm ability, a biological wonder: WonderRewards), already in the player's language
+        public static void GiveRandomItems(Player player, string speciesId, int functions, int behaviors, int either, string source, bool announce = true)
         {
             if (TurnManager.Restoring) return; // a save being put back: its animals are no new ones (their items are the save's)
             var evolution = EvolutionManager.Instance;
@@ -627,7 +630,7 @@ namespace NaturalHistory.World
             var def = GameDataLoader.GetSpecies(speciesId);
             if (evolution == null || progression == null || def == null) return;
             var traits = evolution.TraitsOf(player.Index, speciesId);
-            var rng = new System.Random((HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0) ^ (CurrentTurn * 7919) ^ evolution.CopiesOf(player).Count() * 104729 ^ speciesId.GetHashCode() ^ id.GetHashCode());
+            var rng = new System.Random((HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0) ^ (CurrentTurn * 7919) ^ evolution.CopiesOf(player).Count() * 104729 ^ speciesId.GetHashCode() ^ source.GetHashCode());
             var got = new List<string>();
             bool Take(bool function)
             {
@@ -646,7 +649,7 @@ namespace NaturalHistory.World
             progression.ItemsAcquired(); // the species' items are everyone's (EvolutionManager.TraitsOf): its groups' effects change
             if (!player.IsHuman) return;
             progression.AddPoints(0);
-            if (announce) progression.Notify(Loc.F("{0}: your {1} gains {2}", Loc.T(NameOf(player, id)), Loc.T(def.commonName), string.Join(", ", got)));
+            if (announce) progression.Notify(Loc.F("{0}: your {1} gains {2}", source, Loc.T(def.commonName), string.Join(", ", got)));
         }
 
         // putorana_plateau: one of the player's groups lived through a disaster that hurt it: its
@@ -656,7 +659,7 @@ namespace NaturalHistory.World
         public static void StruckByDisaster(ColonyGroup g)
         {
             if (g?.Owner == null || g.Definition == null || g.Hp <= 0f || !Has(g.Owner, DisasterForms)) return;
-            GiveRandomItems(g.Owner, g.Definition.id, DisasterItems, DisasterItems, 0, DisasterForms);
+            GiveRandomItems(g.Owner, g.Definition.id, DisasterItems, DisasterItems, 0, Loc.T(NameOf(g.Owner, DisasterForms)));
             ProgressionManager.Instance?.FirstTime(FreeEvolvingKey(g.Owner.Index, CurrentTurn));
         }
 
@@ -666,7 +669,7 @@ namespace NaturalHistory.World
         private static string FreeEvolvingKey(int player, int turn) => $"#free-evolving:{player}:{turn}";
 
         // nama_reefs: each biological wonder asks WonderEase fewer of its works, species or groups
-        // (never under 1), and brings WonderRewardFactor times its EP (Victory)
+        // (never under 1, Victory.Need), and its rewards' numbers count WonderRewardFactor times (WonderRewards)
         public const int WonderEase = 2;
         public static int WonderEaseFor(Player player) => Has(player, EasyWonders) ? WonderEase : 0;
         public static float WonderRewardFactor(Player player) => Has(player, EasyWonders) ? 2f : 1f;

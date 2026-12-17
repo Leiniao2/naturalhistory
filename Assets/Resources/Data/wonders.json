@@ -3,11 +3,21 @@
     {
       "id": "great_barrier_reef",
       "name": "Great Barrier Reef",
-      "description": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
+      "description": "The largest structure built by living things: reef after reef, each raised by its own colonies of coral polyps.",
       "works": [
         "coral_reef"
       ],
-      "cluster": 7
+      "patch": 8,
+      "who": {
+        "label": "corals",
+        "groups": [
+          "Coral",
+          "Coralomorph",
+          "Rugose coral",
+          "Tabulate coral",
+          "Stony coral"
+        ]
+      }
     },
     {
       "id": "sponge_reef_belt",
@@ -128,16 +138,232 @@
       "count": 5
     },
     {
-      "id": "adaptive_radiation",
-      "name": "Adaptive Radiation",
-      "description": "One line of descent branching into many species at once.",
-      "species": 15
+      "id": "smoky_mountain_fireflies",
+      "name": "Great Smoky Mountains Fireflies",
+      "description": "In early summer the fireflies of the Smoky Mountains flash in unison, waves of light rolling across whole valleys.",
+      "patch": 5,
+      "who": {
+        "label": "fireflies that flash in sync",
+        "actions": [
+          "synchronous_flash"
+        ]
+      }
+    },
+    {
+      "id": "monarch_overwintering",
+      "name": "Monarch Overwintering Forest",
+      "description": "Millions of monarch butterflies hang in the fir forests of central Mexico, turning the trees orange through the winter.",
+      "patch": 4,
+      "who": {
+        "label": "monarch butterflies",
+        "species": [
+          "monarch_butterfly"
+        ]
+      }
+    },
+    {
+      "id": "penguin_colony",
+      "name": "Penguin Empire",
+      "description": "Penguin colonies of tens of thousands, huddled on the ice or crowding the shore, as of emperor and giant fossil penguins.",
+      "patch": 4,
+      "who": {
+        "label": "penguins",
+        "groups": [
+          "Penguin"
+        ]
+      }
+    },
+    {
+      "id": "krill_superswarm",
+      "name": "Krill Superswarm",
+      "description": "Swarms of Antarctic krill so dense they colour the sea red and show from space, the food of the great whales.",
+      "patch": 6,
+      "who": {
+        "label": "Antarctic krill",
+        "species": [
+          "euphausia_superba"
+        ]
+      }
+    },
+    {
+      "id": "mass_spawning",
+      "name": "Mass Spawning",
+      "description": "On a few nights a year whole reefs release their eggs at once, a snowstorm of life rising through the sea.",
+      "patch": 6,
+      "who": {
+        "label": "animals that spawn together",
+        "traits": [
+          "synchronised_spawning"
+        ]
+      }
+    },
+    {
+      "id": "sauropod_land",
+      "name": "Land of Giants",
+      "description": "Herds of long-necked sauropods, the largest animals ever to walk, browsing across the Jurassic floodplains.",
+      "patch": 5,
+      "who": {
+        "label": "sauropods",
+        "groups": [
+          "Sauropod dinosaur"
+        ]
+      }
+    },
+    {
+      "id": "pterosaur_colony",
+      "name": "Pterosaur City",
+      "description": "A nesting colony of pterosaurs by a lake, thousands of eggs laid side by side, as found in the deserts of Xinjiang.",
+      "patch": 5,
+      "who": {
+        "label": "pterosaurs",
+        "groups": [
+          "Pterosaur"
+        ]
+      }
+    },
+    {
+      "id": "sea_scorpion_lagoon",
+      "name": "Sea Scorpion Lagoon",
+      "description": "Lagoons where sea scorpions gathered by the thousand to moult and mate, leaving their shed skins in layers of rock.",
+      "patch": 5,
+      "who": {
+        "label": "sea scorpions",
+        "groups": [
+          "Eurypterid"
+        ]
+      }
+    },
+    {
+      "id": "everglades",
+      "name": "Everglades",
+      "description": "A river of grass kept alive through the dry season by the water holes alligators dig.",
+      "works": [
+        "gator_hole"
+      ],
+      "cluster": 4
     },
     {
       "id": "great_migration",
-      "name": "Great Migration",
-      "description": "Herds or swarms of one species moving across the land in their thousands.",
-      "groups": 12
+      "name": "River of Hooves",
+      "description": "Over a million wildebeest with zebras and gazelles circling the Serengeti and the Mara after the rains, the largest overland migration on Earth.",
+      "patch": 6,
+      "who": {
+        "label": "zebras, horses and wild cattle",
+        "groups": [
+          "Equid",
+          "Bovid"
+        ]
+      }
+    },
+    {
+      "id": "trilobite_processions",
+      "name": "Pilgrims of the Ordovician Sea",
+      "description": "Ordovician rocks of Morocco hold trilobites caught walking nose to tail in long lines, perhaps on a seasonal migration: the oldest known group behaviour.",
+      "patch": 5,
+      "who": {
+        "label": "trilobites",
+        "groups": [
+          "Trilobite"
+        ]
+      }
+    },
+    {
+      "id": "cicada_emergence",
+      "name": "Seventeen Summers",
+      "description": "After 17 years underground, billions of cicadas climb out on the same spring nights, so many that predators can't eat them all.",
+      "patch": 5,
+      "who": {
+        "label": "periodical cicadas",
+        "groups": [
+          "Cicada"
+        ]
+      }
+    },
+    {
+      "id": "tisza_blooming",
+      "name": "When the River Blooms",
+      "description": "For a few June evenings giant mayflies rise from the Tisza in clouds, mate and die within hours, carpeting the river like petals.",
+      "patch": 4,
+      "who": {
+        "label": "mayflies",
+        "groups": [
+          "Mayfly"
+        ]
+      }
+    },
+    {
+      "id": "salmon_run",
+      "name": "Rivers of Return",
+      "description": "Salmon crowd up the rivers from the sea to spawn where they hatched, feeding bears, eagles and the forest itself on the way.",
+      "patch": 5,
+      "who": {
+        "label": "salmon",
+        "species": [
+          "salmo_salar",
+          "oncorhynchus_rastrosus"
+        ]
+      }
+    },
+    {
+      "id": "arribada",
+      "name": "Night of Arrivals",
+      "description": "Tens of thousands of sea turtles come ashore on one beach over a few nights to lay their eggs, as the ridleys still do in Costa Rica and Mexico.",
+      "patch": 4,
+      "who": {
+        "label": "sea turtles",
+        "groups": [
+          "Sea turtle"
+        ]
+      }
+    },
+    {
+      "id": "army_ant_raid",
+      "name": "The Living Tide",
+      "description": "A swarm of army ants a hundred thousand strong sweeps the rainforest floor, everything that runs before it followed by birds.",
+      "patch": 4,
+      "who": {
+        "label": "army ants",
+        "species": [
+          "eciton_burchellii",
+          "neivamyrmex_ectopus"
+        ]
+      }
+    },
+    {
+      "id": "egg_mountain",
+      "name": "Hill of Good Mothers",
+      "description": "A Cretaceous hillside in Montana with nest after nest of Maiasaura, the 'good mother lizard', who raised their young in colonies.",
+      "patch": 4,
+      "who": {
+        "label": "duck-billed and other ornithopod dinosaurs",
+        "groups": [
+          "Ornithopod dinosaur"
+        ]
+      }
+    },
+    {
+      "id": "ichthyosaur_gathering",
+      "name": "Bay of Leviathans",
+      "description": "Dozens of giant Shonisaurus lie together in the rocks of Nevada and Chile, where ichthyosaurs gathered, perhaps to give birth.",
+      "patch": 4,
+      "who": {
+        "label": "ichthyosaurs",
+        "groups": [
+          "Ichthyosaur"
+        ]
+      }
+    },
+    {
+      "id": "horseshoe_crab_spawning",
+      "name": "Moon-tide Spawning",
+      "description": "On spring tides the horseshoe crabs, unchanged for 450 million years, crowd the beaches of Delaware Bay to spawn, their eggs feeding the migrating shorebirds.",
+      "patch": 4,
+      "who": {
+        "label": "horseshoe crabs",
+        "groups": [
+          "Horseshoe crab"
+        ]
+      }
     }
   ]
 }

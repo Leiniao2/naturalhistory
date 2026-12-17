@@ -6278,7 +6278,7 @@
   },
   {
    "k": "The great wild bison of the Ice Age mammoth steppe, from Europe across Siberia to Alaska, up to 3 m long and 2 m tall at the shoulder. It had a towering hump, a shaggy dark mane and long, curving horns, and is the bison painted on the walls of Lascaux and Altamira. Herds grazed the cold grasslands and fed wolves, lions and human hunters.",
-   "v": "氷河期のマンモス・ステップにすんだ大型の野生バイソンで、ヨーロッパからシベリアを経てアラスカまで分布し、体長3m、肩高2mに達した。高い肩のこぶ、もじゃもじゃの黒っぽいたてがみ、長く曲がった角をもち、ラスコーやアルタミラの洞窟壁画に描かれたバイソンである。群れで寒い草原の草を食べ、オオカミやライオン、人間の狩人の獲物となった。"
+   "v": "氷河期のマンモスステップにすんだ大型の野生バイソンで、ヨーロッパからシベリアを経てアラスカまで分布し、体長3m、肩高2mに達した。高い肩のこぶ、もじゃもじゃの黒っぽいたてがみ、長く曲がった角をもち、ラスコーやアルタミラの洞窟壁画に描かれたバイソンである。群れで寒い草原の草を食べ、オオカミやライオン、人間の狩人の獲物となった。"
   },
   {
    "k": "The heaviest spider alive, a brown, hairy tarantula of the rainforests of northern South America, with a body up to about 12 cm long, legs spanning up to 30 cm and a weight of up to 175 g. It lives in deep burrows in the damp forest floor and hunts at night for earthworms, insects and other small animals, now and then a frog, lizard or mouse, but rarely a bird despite its name. When threatened it hisses by rubbing its legs, rears up to show its 2 cm fangs, and kicks clouds of barbed, itching hairs off its abdomen.",
@@ -11898,7 +11898,7 @@
   },
   {
    "k": "Cold-adapted elephant of the Ice Age mammoth steppe.",
-   "v": "氷河時代のマンモス・ステップに適応した寒冷地のゾウ。"
+   "v": "氷河時代のマンモスステップに適応した寒冷地のゾウ。"
   },
   {
    "k": "Collared Trichonympha",
@@ -34493,8 +34493,8 @@
    "v": "ナマの礁"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
-   "v": "生物の奇観に必要な数（生物の造形物・種・群れ）が 2 減り、得られる EP が 2 倍になる。"
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
+   "v": "生物の奇観に必要な数（生物の造形物・種・群れ）が 2 減り、奇観の報酬の数値が 2 倍になる。"
   },
   {
    "k": "Gondwana Assembly",
@@ -38318,7 +38318,7 @@
   },
   {
    "k": "Steppes are dry grasslands with hot summers and cold winters, too dry for forest; the Eurasian Steppe runs some 8,000 km from Hungary to Manchuria, and North America's prairies and Argentina's pampas are similar. With little cover, its animals rely on speed, herds and burrows: saiga, wild horses, ground squirrels and bustards. In the Pleistocene a colder mammoth steppe stretched from Spain across Siberia to Canada, grazed by woolly mammoths, steppe bison and woolly rhinoceroses. Its deep black chernozem soil is among the most fertile on Earth.",
-   "v": "ステップは夏暑く冬寒い、冷涼で乾燥した草原で、森ができるには乾きすぎている。ユーラシア・ステップはハンガリーから満州まで約8000キロにわたって続き、北アメリカのプレーリーやアルゼンチンのパンパもよく似ている。身を隠す場所が少ないため、動物たちは速さと群れと巣穴に頼る。サイガ、野生馬、ジリス、ノガンなどである。更新世には、より寒く広大なマンモス・ステップがスペインからシベリアを越えてカナダまで広がり、ケナガマンモスやステップバイソン、ケブカサイが草を食んだ。その厚い黒土チェルノーゼムは地球で最も肥沃な土壌のひとつである。"
+   "v": "ステップは夏暑く冬寒い、冷涼で乾燥した草原で、森ができるには乾きすぎている。ユーラシア・ステップはハンガリーから満州まで約8000キロにわたって続き、北アメリカのプレーリーやアルゼンチンのパンパもよく似ている。身を隠す場所が少ないため、動物たちは速さと群れと巣穴に頼る。サイガ、野生馬、ジリス、ノガンなどである。更新世には、より寒く広大なマンモスステップがスペインからシベリアを越えてカナダまで広がり、ケナガマンモスやステップバイソン、ケブカサイが草を食んだ。その厚い黒土チェルノーゼムは地球で最も肥沃な土壌のひとつである。"
   },
   {
    "k": "Tundra is cold, treeless land where the subsoil stays frozen all year as permafrost and plants grow for only a couple of months. Its plants hug the ground: mosses, lichens, sedges, dwarf willows and birches. In summer the thawed bogs swarm with insects and millions of migrant birds arrive to breed, while caribou, musk oxen, lemmings and Arctic foxes stay all year. Arctic tundra rings the Arctic Ocean, and alpine tundra lies above the tree line on mountains. Permafrost holds about twice as much carbon as the air, and preserves Ice Age mammoths.",
@@ -40481,16 +40481,12 @@
    "v": "ひとつの種の群れが何千と大地を移動していく。"
   },
   {
-   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
-   "v": "生き物が築いた最大の構造物。サンゴのポリプが積み上げた何千もの礁。"
+   "k": "The largest structure built by living things: reef after reef, each raised by its own colonies of coral polyps.",
+   "v": "生き物が築いた最大の構造。礁に次ぐ礁、それぞれが自らのサンゴ虫の群体に築かれる。"
   },
   {
    "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
    "v": "勝ち方は4つ。至高の知恵：ホモ・サピエンスに進化する。完全なる支配：全ライバルの揺りかごを保持する。生命の奇観：生物の奇観を10個実現する。全景の地球：全層の全マスを探索する。最初に達成した者が勝ち、そのあとも遊び続けられます。"
-  },
-  {
-   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
-   "v": "生物の奇観とは、生命が大規模に築くもの、あるいは成るもの。自分のサンゴ礁7つが隣り合えばグレートバリアリーフ、自分の種が同時に15種あれば適応放散です。実現した奇観はゲームの間ずっと自分のもの。プレイヤー一覧で自分の名前をクリックすると、各奇観の条件と進み具合が見られます。"
   },
   {
    "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
@@ -40529,8 +40525,8 @@
    "v": "勝ち方は4つ：ホモ・サピエンスに進化する、全ライバルの揺りかごを保持する、生物の奇観を10個実現する、全層の全マスを探索する。"
   },
   {
-   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
-   "v": "自分のサンゴ礁7つが隣り合えば、生物の奇観のひとつグレートバリアリーフになります。"
+   "k": "Eight coral reefs of yours side by side, each with a coral group of yours on it, make the Great Barrier Reef, one of the biological wonders.",
+   "v": "自分のサンゴ礁8つが隣り合い、それぞれに自分のサンゴの群れがいれば、生物の奇観のひとつグレートバリアリーフになります。"
   },
   {
    "k": "Each new period puts every tile out of your sight back under cloud.",
@@ -40601,8 +40597,392 @@
    "v": "攻撃時の反撃ダメージが 4 分の 1 になる"
   },
   {
-   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
-   "v": "生物の奇観は、実現したターンに EP ももたらす（あらゆる報酬と同じく、後の時代ほど多い）。"
+   "k": "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
+   "v": "生物の奇観はそれぞれ独自の報酬もくれ、ゲームの最後まで続く。プレイヤー一覧で各奇観の報酬を確認できる。"
+  },
+  {
+   "k": "each of your species gains {0} random Functions or Behaviors",
+   "v": "自分の各種がランダムな機能か行動を {0} つ得る"
+  },
+  {
+   "k": "each of your species gains {0} random Functions",
+   "v": "自分の各種がランダムな機能を {0} つ得る"
+  },
+  {
+   "k": "each of your species gains {0} random Behaviors",
+   "v": "自分の各種がランダムな行動を {0} つ得る"
+  },
+  {
+   "k": "room for {0} more species at once",
+   "v": "同時に持てる種の上限 +{0}"
+  },
+  {
+   "k": "+{0} actions a turn for all your animals",
+   "v": "自分のすべての動物の行動が毎ターン +{0}"
+  },
+  {
+   "k": "other players' groups that start a turn in your territory lose {0}% of their max HP",
+   "v": "自分の領域でターンを始めた他プレイヤーの群れは最大 HP の {0}% を失う"
+  },
+  {
+   "k": "+{0}% attack",
+   "v": "攻撃 +{0}%"
+  },
+  {
+   "k": "evolving costs {0}% less EP and item tasks are {0}% shorter",
+   "v": "進化の EP が {0}% 減り、能力の課題が {0}% 短くなる"
+  },
+  {
+   "k": "in water: {0}",
+   "v": "水中：{0}"
+  },
+  {
+   "k": "on land: {0}",
+   "v": "陸上：{0}"
+  },
+  {
+   "k": "underground and on the seabed: {0}",
+   "v": "地下と海底：{0}"
+  },
+  {
+   "k": "in the sky: {0}",
+   "v": "空中：{0}"
+  },
+  {
+   "k": "below 5 °C: {0}",
+   "v": "平均 5 °C 未満の地：{0}"
+  },
+  {
+   "k": "Great Smoky Mountains Fireflies",
+   "v": "グレート・スモーキー山脈のホタル"
+  },
+  {
+   "k": "Monarch Overwintering Forest",
+   "v": "オオカバマダラの越冬林"
+  },
+  {
+   "k": "Penguin Empire",
+   "v": "ペンギン帝国"
+  },
+  {
+   "k": "Krill Superswarm",
+   "v": "オキアミの超群"
+  },
+  {
+   "k": "Mass Spawning",
+   "v": "一斉産卵"
+  },
+  {
+   "k": "Land of Giants",
+   "v": "巨人の大地"
+  },
+  {
+   "k": "Pterosaur City",
+   "v": "翼竜の都"
+  },
+  {
+   "k": "Trilobite Seas",
+   "v": "三葉虫の海"
+  },
+  {
+   "k": "Sea Scorpion Lagoon",
+   "v": "ウミサソリの潟湖"
+  },
+  {
+   "k": "Forest of Giant Insects",
+   "v": "巨大昆虫の森"
+  },
+  {
+   "k": "Cambrian Explosion",
+   "v": "カンブリア爆発"
+  },
+  {
+   "k": "Lystrosaurus World",
+   "v": "リストロサウルスの世界"
+  },
+  {
+   "k": "Living Fossil",
+   "v": "生きた化石"
+  },
+  {
+   "k": "In early summer the fireflies of the Smoky Mountains flash in unison, waves of light rolling across whole valleys.",
+   "v": "初夏、スモーキー山脈のホタルは一斉に明滅し、光の波が谷全体を渡っていく。"
+  },
+  {
+   "k": "Millions of monarch butterflies hang in the fir forests of central Mexico, turning the trees orange through the winter.",
+   "v": "何百万匹ものオオカバマダラがメキシコ中部のモミの森に群がり、冬のあいだ木々をオレンジ色に染める。"
+  },
+  {
+   "k": "Penguin colonies of tens of thousands, huddled on the ice or crowding the shore, as of emperor and giant fossil penguins.",
+   "v": "何万羽ものペンギンのコロニー。氷の上で身を寄せ合い、あるいは岸を埋め尽くす。コウテイペンギンや化石の巨大ペンギンのように。"
+  },
+  {
+   "k": "Swarms of Antarctic krill so dense they colour the sea red and show from space, the food of the great whales.",
+   "v": "海を赤く染め、宇宙からも見えるほど密なナンキョクオキアミの群れ。大型のクジラの糧となる。"
+  },
+  {
+   "k": "On a few nights a year whole reefs release their eggs at once, a snowstorm of life rising through the sea.",
+   "v": "年に数夜だけ、礁全体がいっせいに卵を放ち、命の吹雪が海中を立ちのぼる。"
+  },
+  {
+   "k": "The grassland of the Ice Age, grazed by mammoths, bison, horses and many other great herds side by side.",
+   "v": "氷河期の草原。マンモス、バイソン、ウマ、そのほか多くの大きな群れが並んで草を食む。"
+  },
+  {
+   "k": "Herds of long-necked sauropods, the largest animals ever to walk, browsing across the Jurassic floodplains.",
+   "v": "地上を歩いた最大の動物、首の長い竜脚類の群れが、ジュラ紀の氾濫原で木々の葉を食む。"
+  },
+  {
+   "k": "A nesting colony of pterosaurs by a lake, thousands of eggs laid side by side, as found in the deserts of Xinjiang.",
+   "v": "湖のほとりの翼竜の営巣地。何千もの卵が並んで産まれた跡が、新疆の砂漠で見つかっている。"
+  },
+  {
+   "k": "Seas where trilobites of every shape crowd the floor: spiny, blind, goggle-eyed, giant and minute.",
+   "v": "あらゆる姿の三葉虫が海底を埋める海。とげだらけのもの、目のないもの、目の飛び出たもの、巨大なもの、ごく小さなもの。"
+  },
+  {
+   "k": "Lagoons where sea scorpions gathered by the thousand to moult and mate, leaving their shed skins in layers of rock.",
+   "v": "ウミサソリが何千匹も集まって脱皮し交尾した潟湖。抜け殻は岩の層に残された。"
+  },
+  {
+   "k": "Coal forests in an air rich in oxygen, where dragonflies spanned 70 cm and millipedes grew longer than a man.",
+   "v": "酸素に富む大気のもとの石炭の森。翅を広げると70cmのトンボがいて、ヤスデは人の背丈より長く育った。"
+  },
+  {
+   "k": "In a few million years nearly every great body plan of animals appears: eyes, shells, legs, jaws and hunters.",
+   "v": "わずか数百万年のうちに、動物のほぼすべての大きな体のつくりが現れる。目、殻、脚、顎、そして捕食者。"
+  },
+  {
+   "k": "After the greatest extinction one stocky plant-eater, Lystrosaurus, is almost every land animal from pole to pole.",
+   "v": "史上最大の絶滅のあと、ずんぐりした草食動物リストロサウルスが、極から極まで陸の動物のほとんどを占める。"
+  },
+  {
+   "k": "A river of grass kept alive through the dry season by the water holes alligators dig.",
+   "v": "草の川。乾季にはアリゲーターの掘った水たまりがその命をつなぐ。"
+  },
+  {
+   "k": "A form that outlives the worlds around it, as the horseshoe crab, the coelacanth and the nautilus.",
+   "v": "周りの世界より長く生き延びる姿。カブトガニ、シーラカンス、オウムガイのように。"
+  },
+  {
+   "k": "corals",
+   "v": "サンゴ"
+  },
+  {
+   "k": "fireflies that flash in sync",
+   "v": "同期して光るホタル"
+  },
+  {
+   "k": "monarch butterflies",
+   "v": "オオカバマダラ"
+  },
+  {
+   "k": "penguins",
+   "v": "ペンギン"
+  },
+  {
+   "k": "Antarctic krill",
+   "v": "ナンキョクオキアミ"
+  },
+  {
+   "k": "animals that spawn together",
+   "v": "一斉に産卵する動物"
+  },
+  {
+   "k": "herding animals",
+   "v": "群れで暮らす動物"
+  },
+  {
+   "k": "sauropods",
+   "v": "竜脚類"
+  },
+  {
+   "k": "pterosaurs",
+   "v": "翼竜"
+  },
+  {
+   "k": "trilobites",
+   "v": "三葉虫"
+  },
+  {
+   "k": "sea scorpions",
+   "v": "ウミサソリ"
+  },
+  {
+   "k": "giant insects and myriapods",
+   "v": "巨大昆虫と多足類"
+  },
+  {
+   "k": "Cambrian animals",
+   "v": "カンブリア紀の動物"
+  },
+  {
+   "k": "{0} groups of your {1} on tiles side by side",
+   "v": "自分の{1}の群れ{0}つを隣り合うマスに"
+  },
+  {
+   "k": "{0} groups of your {1} at once",
+   "v": "自分の{1}の群れを同時に{0}"
+  },
+  {
+   "k": "{0} species of your {1} at once",
+   "v": "自分の{1}を同時に{0}種"
+  },
+  {
+   "k": "One of your {1} still alive {0} periods after its species first appeared",
+   "v": "自分の{1}が、その種が初めて現れてから{0}紀を経てもなお生きている"
+  },
+  {
+   "k": "{0} of your {1} side by side, each with a group of your {2}",
+   "v": "自分の{1}を{0}個隣り合わせに、それぞれに自分の{2}の群れ"
+  },
+  {
+   "k": "and {0} more",
+   "v": "ほか{0}件"
+  },
+  {
+   "k": "lystrosaurs",
+   "v": "リストロサウルス"
+  },
+  {
+   "k": "animals",
+   "v": "動物"
+  },
+  {
+   "k": "Biological wonders are life's great spectacles, from the first reefs to the river of hooves: eight coral reefs of yours side by side, each with a coral group of yours, make the Great Barrier Reef; five groups of synchronous fireflies on tiles side by side light up the Great Smoky Mountains. A wonder brought about stays yours for the game. Click your name in the list of players to see the wonders closest to hand and how far you are.",
+   "v": "生物の奇観は生命の壮大な光景だ。最初の礁から蹄の大河まで。自分のサンゴ礁 8 つが隣り合い、それぞれに自分のサンゴの群れがいればグレートバリアリーフ。同期して光るホタルの群れ 5 つが隣り合うマスにいればグレート・スモーキー山脈が輝く。実現した奇観はゲームの最後まで自分のもの。プレイヤー一覧で自分の名前をクリックすると、手の届きそうな奇観と進み具合が見られる。"
+  },
+  {
+   "k": "Five groups of fireflies that flash in sync, on tiles side by side, make the Great Smoky Mountains Fireflies; ten biological wonders win the game.",
+   "v": "同期して光るホタルの群れ 5 つが隣り合うマスにいれば、グレート・スモーキー山脈のホタルになる。生物の奇観を 10 個実現すれば勝利。"
+  },
+  {
+   "k": "River of Hooves",
+   "v": "蹄の大河"
+  },
+  {
+   "k": "Pilgrims of the Ordovician Sea",
+   "v": "オルドビスの海の巡礼者"
+  },
+  {
+   "k": "Seventeen Summers",
+   "v": "十七度目の夏"
+  },
+  {
+   "k": "When the River Blooms",
+   "v": "川に花咲くとき"
+  },
+  {
+   "k": "Rivers of Return",
+   "v": "帰郷の川"
+  },
+  {
+   "k": "Night of Arrivals",
+   "v": "月夜の上陸"
+  },
+  {
+   "k": "The Living Tide",
+   "v": "生ける潮"
+  },
+  {
+   "k": "Hill of Good Mothers",
+   "v": "良き母の丘"
+  },
+  {
+   "k": "Bay of Leviathans",
+   "v": "巨鰭の入り江"
+  },
+  {
+   "k": "Moon-tide Spawning",
+   "v": "月の潮の契り"
+  },
+  {
+   "k": "Over a million wildebeest with zebras and gazelles circling the Serengeti and the Mara after the rains, the largest overland migration on Earth.",
+   "v": "100 万頭を超えるヌーがシマウマやガゼルとともに、雨を追ってセレンゲティとマサイマラを巡る。地球最大の陸上の大移動。"
+  },
+  {
+   "k": "Ordovician rocks of Morocco hold trilobites caught walking nose to tail in long lines, perhaps on a seasonal migration: the oldest known group behaviour.",
+   "v": "モロッコのオルドビス紀の地層には、頭と尾をつなげて長い列で歩く三葉虫が残る。季節の移動だったのかもしれない。知られる最古の集団行動だ。"
+  },
+  {
+   "k": "After 17 years underground, billions of cicadas climb out on the same spring nights, so many that predators can't eat them all.",
+   "v": "地中で 17 年を過ごした何十億匹ものセミが、同じ春の夜にいっせいに地上へ出てくる。捕食者が食べきれないほどの数で。"
+  },
+  {
+   "k": "For a few June evenings giant mayflies rise from the Tisza in clouds, mate and die within hours, carpeting the river like petals.",
+   "v": "6 月のいく晩か、巨大なカゲロウがティサ川から雲のように舞い上がり、数時間で交尾して死に、花びらのように川面を覆う。"
+  },
+  {
+   "k": "Salmon crowd up the rivers from the sea to spawn where they hatched, feeding bears, eagles and the forest itself on the way.",
+   "v": "サケが海から川へ押し寄せ、生まれた場所で産卵するために遡る。その道すがら、クマやワシ、そして森そのものを養う。"
+  },
+  {
+   "k": "Tens of thousands of sea turtles come ashore on one beach over a few nights to lay their eggs, as the ridleys still do in Costa Rica and Mexico.",
+   "v": "数万匹のウミガメがわずか数夜のうちに同じ浜へ上がって卵を産む。コスタリカやメキシコのヒメウミガメは今もそうしている。"
+  },
+  {
+   "k": "A swarm of army ants a hundred thousand strong sweeps the rainforest floor, everything that runs before it followed by birds.",
+   "v": "10 万匹のグンタイアリが熱帯雨林の林床を掃くように進む。その前から逃げ出す生き物を、鳥たちが追いかける。"
+  },
+  {
+   "k": "A Cretaceous hillside in Montana with nest after nest of Maiasaura, the 'good mother lizard', who raised their young in colonies.",
+   "v": "モンタナの白亜紀の丘には、マイアサウラ（「良き母のトカゲ」）の巣がずらりと並ぶ。彼らは集団で子を育てた。"
+  },
+  {
+   "k": "Dozens of giant Shonisaurus lie together in the rocks of Nevada and Chile, where ichthyosaurs gathered, perhaps to give birth.",
+   "v": "ネバダとチリの地層には巨大なショニサウルスが何十体も並んで眠る。魚竜たちはここに集まった。出産のためだったのかもしれない。"
+  },
+  {
+   "k": "On spring tides the horseshoe crabs, unchanged for 450 million years, crowd the beaches of Delaware Bay to spawn, their eggs feeding the migrating shorebirds.",
+   "v": "大潮の夜、4 億 5000 万年ほとんど姿を変えていないカブトガニがデラウェア湾の浜を埋めて産卵する。その卵が渡りのシギやチドリを養う。"
+  },
+  {
+   "k": "zebras, horses and wild cattle",
+   "v": "シマウマ・ウマ・野生のウシ"
+  },
+  {
+   "k": "periodical cicadas",
+   "v": "周期ゼミ"
+  },
+  {
+   "k": "mayflies",
+   "v": "カゲロウ"
+  },
+  {
+   "k": "salmon",
+   "v": "サケ"
+  },
+  {
+   "k": "sea turtles",
+   "v": "ウミガメ"
+  },
+  {
+   "k": "army ants",
+   "v": "グンタイアリ"
+  },
+  {
+   "k": "duck-billed and other ornithopod dinosaurs",
+   "v": "カモノハシ竜などの鳥脚類"
+  },
+  {
+   "k": "ichthyosaurs",
+   "v": "魚竜"
+  },
+  {
+   "k": "horseshoe crabs",
+   "v": "カブトガニ"
+  },
+  {
+   "k": "Biological wonder",
+   "v": "生物の奇観"
+  },
+  {
+   "k": "Effect: {0}",
+   "v": "効果：{0}"
+  },
+  {
+   "k": "{0} of {1} for Living Wonders",
+   "v": "生命の奇観まで{1}中{0}"
   }
  ]
 }

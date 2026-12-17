@@ -32745,8 +32745,8 @@
    "v": "나마 초"
   },
   {
-   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups) and bring you twice the EP.",
-   "v": "생물 경이에 필요한 수(생물 구조물, 종, 무리)가 2 줄고, 받는 EP가 두 배가 된다."
+   "k": "Biological wonders need 2 fewer of what they ask (works, species or groups), and their rewards count double.",
+   "v": "생물 경이에 필요한 수(생물 구조물, 종, 무리)가 2 줄고, 경이 보상의 수치가 두 배가 된다."
   },
   {
    "k": "Gondwana Assembly",
@@ -38733,16 +38733,12 @@
    "v": "한 종의 무리 수천이 땅을 가로질러 이동하는 것."
   },
   {
-   "k": "The largest structure built by living things: thousands of reefs raised by coral polyps.",
-   "v": "생물이 지은 가장 큰 구조물: 산호 폴립이 쌓아 올린 수천 개의 암초."
+   "k": "The largest structure built by living things: reef after reef, each raised by its own colonies of coral polyps.",
+   "v": "생물이 지은 가장 큰 구조물. 산호초가 줄지어 이어지고, 저마다 제 산호충 군체가 쌓아 올린다."
   },
   {
    "k": "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
    "v": "승리 방법은 네 가지입니다. 지고의 지혜: 호모 사피엔스로 진화. 완전한 지배: 모든 경쟁자의 요람 차지. 생명의 경이: 생물 경이 10개 이루기. 온 지구: 모든 층의 모든 칸 탐험. 가장 먼저 달성한 쪽이 이기며, 그 뒤에도 계속 플레이할 수 있습니다."
-  },
-  {
-   "k": "Biological wonders are what life builds or becomes on a grand scale: seven coral reefs of yours side by side make the Great Barrier Reef, fifteen species of yours at once an adaptive radiation. A wonder brought about stays yours for the game. Click your name in the list of players to see every wonder's goal and how far you are.",
-   "v": "생물 경이는 생명이 거대한 규모로 짓거나 이루어 내는 것입니다: 내 산호초 7개가 나란히 있으면 그레이트배리어리프, 내 종이 동시에 15종이면 적응 방산입니다. 이룬 경이는 게임 내내 내 것입니다. 플레이어 목록에서 내 이름을 클릭하면 각 경이의 조건과 진행 상황을 볼 수 있습니다."
   },
   {
    "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
@@ -38781,8 +38777,8 @@
    "v": "승리 방법 네 가지: 호모 사피엔스로 진화, 모든 경쟁자의 요람 차지, 생물 경이 10개 이루기, 모든 층의 모든 칸 탐험."
   },
   {
-   "k": "Seven coral reefs of yours side by side make the Great Barrier Reef, one of the biological wonders.",
-   "v": "내 산호초 7개가 나란히 있으면 생물 경이 중 하나인 그레이트배리어리프가 됩니다."
+   "k": "Eight coral reefs of yours side by side, each with a coral group of yours on it, make the Great Barrier Reef, one of the biological wonders.",
+   "v": "내 산호초 8개가 나란히 있고 각각에 내 산호 무리가 있으면 생물 경이 중 하나인 그레이트배리어리프가 됩니다."
   },
   {
    "k": "Each new period puts every tile out of your sight back under cloud.",
@@ -38853,8 +38849,392 @@
    "v": "공격 시 받는 반격 피해 4분의 1"
   },
   {
-   "k": "Each biological wonder also brings you EP the turn you bring it about (more in later periods, like every reward).",
-   "v": "생물 경이는 이룬 턴에 EP도 준다(모든 보상처럼 뒤 시대일수록 더 많다)."
+   "k": "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
+   "v": "생물 경이마다 고유한 보상도 주며, 게임이 끝날 때까지 유지된다. 플레이어 목록에서 각 경이가 무엇을 주는지 볼 수 있다."
+  },
+  {
+   "k": "each of your species gains {0} random Functions or Behaviors",
+   "v": "내 모든 종이 무작위 기능이나 행동 {0}개를 얻는다"
+  },
+  {
+   "k": "each of your species gains {0} random Functions",
+   "v": "내 모든 종이 무작위 기능 {0}개를 얻는다"
+  },
+  {
+   "k": "each of your species gains {0} random Behaviors",
+   "v": "내 모든 종이 무작위 행동 {0}개를 얻는다"
+  },
+  {
+   "k": "room for {0} more species at once",
+   "v": "동시에 가질 수 있는 종 +{0}"
+  },
+  {
+   "k": "+{0} actions a turn for all your animals",
+   "v": "내 모든 동물의 턴당 행동 +{0}"
+  },
+  {
+   "k": "other players' groups that start a turn in your territory lose {0}% of their max HP",
+   "v": "내 영역에서 턴을 시작하는 다른 플레이어의 무리는 최대 HP의 {0}%를 잃는다"
+  },
+  {
+   "k": "+{0}% attack",
+   "v": "공격 +{0}%"
+  },
+  {
+   "k": "evolving costs {0}% less EP and item tasks are {0}% shorter",
+   "v": "진화 EP {0}% 감소, 능력 과제 {0}% 단축"
+  },
+  {
+   "k": "in water: {0}",
+   "v": "물속: {0}"
+  },
+  {
+   "k": "on land: {0}",
+   "v": "땅 위: {0}"
+  },
+  {
+   "k": "underground and on the seabed: {0}",
+   "v": "땅속과 해저: {0}"
+  },
+  {
+   "k": "in the sky: {0}",
+   "v": "하늘: {0}"
+  },
+  {
+   "k": "below 5 °C: {0}",
+   "v": "평균 5 °C 미만: {0}"
+  },
+  {
+   "k": "Great Smoky Mountains Fireflies",
+   "v": "그레이트스모키산맥 반딧불이"
+  },
+  {
+   "k": "Monarch Overwintering Forest",
+   "v": "제왕나비 월동 숲"
+  },
+  {
+   "k": "Penguin Empire",
+   "v": "펭귄 제국"
+  },
+  {
+   "k": "Krill Superswarm",
+   "v": "크릴 초군집"
+  },
+  {
+   "k": "Mass Spawning",
+   "v": "집단 산란"
+  },
+  {
+   "k": "Land of Giants",
+   "v": "거인의 땅"
+  },
+  {
+   "k": "Pterosaur City",
+   "v": "익룡의 도시"
+  },
+  {
+   "k": "Trilobite Seas",
+   "v": "삼엽충의 바다"
+  },
+  {
+   "k": "Sea Scorpion Lagoon",
+   "v": "바다전갈 석호"
+  },
+  {
+   "k": "Forest of Giant Insects",
+   "v": "거대 곤충의 숲"
+  },
+  {
+   "k": "Cambrian Explosion",
+   "v": "캄브리아기 대폭발"
+  },
+  {
+   "k": "Lystrosaurus World",
+   "v": "리스트로사우루스의 세계"
+  },
+  {
+   "k": "Living Fossil",
+   "v": "살아 있는 화석"
+  },
+  {
+   "k": "In early summer the fireflies of the Smoky Mountains flash in unison, waves of light rolling across whole valleys.",
+   "v": "초여름이면 스모키산맥의 반딧불이가 한꺼번에 깜박여 빛의 물결이 골짜기 전체를 휩쓴다."
+  },
+  {
+   "k": "Millions of monarch butterflies hang in the fir forests of central Mexico, turning the trees orange through the winter.",
+   "v": "수백만 마리의 제왕나비가 멕시코 중부의 전나무 숲에 매달려 겨우내 나무를 주황빛으로 물들인다."
+  },
+  {
+   "k": "Penguin colonies of tens of thousands, huddled on the ice or crowding the shore, as of emperor and giant fossil penguins.",
+   "v": "수만 마리가 모인 펭귄 번식지. 얼음 위에서 몸을 맞대거나 해안을 가득 메운다. 황제펭귄과 화석 속 거대 펭귄처럼."
+  },
+  {
+   "k": "Swarms of Antarctic krill so dense they colour the sea red and show from space, the food of the great whales.",
+   "v": "바다를 붉게 물들이고 우주에서도 보일 만큼 빽빽한 남극 크릴 떼. 거대한 고래들의 먹이다."
+  },
+  {
+   "k": "On a few nights a year whole reefs release their eggs at once, a snowstorm of life rising through the sea.",
+   "v": "해마다 며칠 밤, 산호초 전체가 한꺼번에 알을 내보내 생명의 눈보라가 바닷속으로 피어오른다."
+  },
+  {
+   "k": "The grassland of the Ice Age, grazed by mammoths, bison, horses and many other great herds side by side.",
+   "v": "빙하기의 초원. 매머드와 들소, 말, 그 밖의 많은 큰 무리가 나란히 풀을 뜯는다."
+  },
+  {
+   "k": "Herds of long-necked sauropods, the largest animals ever to walk, browsing across the Jurassic floodplains.",
+   "v": "땅을 걸었던 가장 큰 동물, 목이 긴 용각류 무리가 쥐라기 범람원을 누비며 잎을 뜯는다."
+  },
+  {
+   "k": "A nesting colony of pterosaurs by a lake, thousands of eggs laid side by side, as found in the deserts of Xinjiang.",
+   "v": "호숫가의 익룡 둥지 군락. 수천 개의 알이 나란히 놓인 모습이 신장의 사막에서 발견되었다."
+  },
+  {
+   "k": "Seas where trilobites of every shape crowd the floor: spiny, blind, goggle-eyed, giant and minute.",
+   "v": "온갖 모양의 삼엽충이 바닥을 메운 바다. 가시투성이, 눈먼 것, 눈이 튀어나온 것, 거대한 것과 아주 작은 것."
+  },
+  {
+   "k": "Lagoons where sea scorpions gathered by the thousand to moult and mate, leaving their shed skins in layers of rock.",
+   "v": "바다전갈이 수천 마리씩 모여 허물을 벗고 짝짓기한 석호. 벗은 허물이 암석층에 남았다."
+  },
+  {
+   "k": "Coal forests in an air rich in oxygen, where dragonflies spanned 70 cm and millipedes grew longer than a man.",
+   "v": "산소가 풍부한 공기 속 석탄 숲. 날개 폭 70cm의 잠자리가 날고, 노래기는 사람 키보다 길게 자랐다."
+  },
+  {
+   "k": "In a few million years nearly every great body plan of animals appears: eyes, shells, legs, jaws and hunters.",
+   "v": "불과 수백만 년 사이에 동물의 거의 모든 큰 몸 설계가 나타난다. 눈, 껍데기, 다리, 턱, 그리고 사냥꾼."
+  },
+  {
+   "k": "After the greatest extinction one stocky plant-eater, Lystrosaurus, is almost every land animal from pole to pole.",
+   "v": "가장 큰 멸종 뒤, 땅딸막한 초식동물 리스트로사우루스가 극에서 극까지 육상 동물의 거의 전부가 된다."
+  },
+  {
+   "k": "A river of grass kept alive through the dry season by the water holes alligators dig.",
+   "v": "풀의 강. 건기에는 앨리게이터가 판 웅덩이가 그 생명을 잇는다."
+  },
+  {
+   "k": "A form that outlives the worlds around it, as the horseshoe crab, the coelacanth and the nautilus.",
+   "v": "주변의 세계보다 오래 살아남는 형태. 투구게, 실러캔스, 앵무조개처럼."
+  },
+  {
+   "k": "corals",
+   "v": "산호"
+  },
+  {
+   "k": "fireflies that flash in sync",
+   "v": "동시에 빛나는 반딧불이"
+  },
+  {
+   "k": "monarch butterflies",
+   "v": "제왕나비"
+  },
+  {
+   "k": "penguins",
+   "v": "펭귄"
+  },
+  {
+   "k": "Antarctic krill",
+   "v": "남극 크릴"
+  },
+  {
+   "k": "animals that spawn together",
+   "v": "함께 산란하는 동물"
+  },
+  {
+   "k": "herding animals",
+   "v": "무리 짓는 동물"
+  },
+  {
+   "k": "sauropods",
+   "v": "용각류"
+  },
+  {
+   "k": "pterosaurs",
+   "v": "익룡"
+  },
+  {
+   "k": "trilobites",
+   "v": "삼엽충"
+  },
+  {
+   "k": "sea scorpions",
+   "v": "바다전갈"
+  },
+  {
+   "k": "giant insects and myriapods",
+   "v": "거대 곤충과 다지류"
+  },
+  {
+   "k": "Cambrian animals",
+   "v": "캄브리아기 동물"
+  },
+  {
+   "k": "{0} groups of your {1} on tiles side by side",
+   "v": "내 {1} 무리 {0}개를 서로 붙은 칸에"
+  },
+  {
+   "k": "{0} groups of your {1} at once",
+   "v": "내 {1} 무리를 동시에 {0}개"
+  },
+  {
+   "k": "{0} species of your {1} at once",
+   "v": "내 {1} {0}종을 동시에"
+  },
+  {
+   "k": "One of your {1} still alive {0} periods after its species first appeared",
+   "v": "내 {1} 하나가 그 종이 처음 나타난 뒤 {0}개 기가 지나도록 살아 있음"
+  },
+  {
+   "k": "{0} of your {1} side by side, each with a group of your {2}",
+   "v": "내 {1} {0}개를 나란히, 각각에 내 {2} 무리"
+  },
+  {
+   "k": "and {0} more",
+   "v": "외 {0}개"
+  },
+  {
+   "k": "lystrosaurs",
+   "v": "리스트로사우루스"
+  },
+  {
+   "k": "animals",
+   "v": "동물"
+  },
+  {
+   "k": "Biological wonders are life's great spectacles, from the first reefs to the river of hooves: eight coral reefs of yours side by side, each with a coral group of yours, make the Great Barrier Reef; five groups of synchronous fireflies on tiles side by side light up the Great Smoky Mountains. A wonder brought about stays yours for the game. Click your name in the list of players to see the wonders closest to hand and how far you are.",
+   "v": "생물 경이는 생명의 장대한 광경이다. 최초의 초부터 발굽의 강까지. 내 산호초 8개가 나란히 있고 각각에 내 산호 무리가 있으면 대보초가 되고, 동시에 빛나는 반딧불이 무리 5개가 이웃한 칸에 있으면 그레이트스모키산맥이 빛난다. 이룬 경이는 게임 내내 내 것이다. 플레이어 목록에서 내 이름을 누르면 가장 가까운 경이와 진행도를 볼 수 있다."
+  },
+  {
+   "k": "Five groups of fireflies that flash in sync, on tiles side by side, make the Great Smoky Mountains Fireflies; ten biological wonders win the game.",
+   "v": "동시에 빛나는 반딧불이 무리 5개가 이웃한 칸에 있으면 그레이트스모키산맥의 반딧불이가 된다. 생물 경이 10개를 이루면 승리한다."
+  },
+  {
+   "k": "River of Hooves",
+   "v": "발굽의 강"
+  },
+  {
+   "k": "Pilgrims of the Ordovician Sea",
+   "v": "오르도비스 바다의 순례자"
+  },
+  {
+   "k": "Seventeen Summers",
+   "v": "열일곱 번의 여름"
+  },
+  {
+   "k": "When the River Blooms",
+   "v": "강에 꽃이 필 때"
+  },
+  {
+   "k": "Rivers of Return",
+   "v": "귀향의 강"
+  },
+  {
+   "k": "Night of Arrivals",
+   "v": "도착의 밤"
+  },
+  {
+   "k": "The Living Tide",
+   "v": "살아 있는 물결"
+  },
+  {
+   "k": "Hill of Good Mothers",
+   "v": "좋은 어미의 언덕"
+  },
+  {
+   "k": "Bay of Leviathans",
+   "v": "거대 지느러미의 만"
+  },
+  {
+   "k": "Moon-tide Spawning",
+   "v": "달물결의 약속"
+  },
+  {
+   "k": "Over a million wildebeest with zebras and gazelles circling the Serengeti and the Mara after the rains, the largest overland migration on Earth.",
+   "v": "백만 마리가 넘는 누가 얼룩말, 가젤과 함께 비를 따라 세렝게티와 마라를 돈다. 지구에서 가장 큰 육상 이동이다."
+  },
+  {
+   "k": "Ordovician rocks of Morocco hold trilobites caught walking nose to tail in long lines, perhaps on a seasonal migration: the oldest known group behaviour.",
+   "v": "모로코의 오르도비스기 암석에는 머리와 꼬리를 이어 긴 줄로 걷던 삼엽충이 남아 있다. 계절 이동이었을지도 모른다. 알려진 가장 오래된 무리 행동이다."
+  },
+  {
+   "k": "After 17 years underground, billions of cicadas climb out on the same spring nights, so many that predators can't eat them all.",
+   "v": "땅속에서 17년을 보낸 수십억 마리의 매미가 같은 봄밤에 한꺼번에 나온다. 포식자가 다 먹을 수 없을 만큼 많다."
+  },
+  {
+   "k": "For a few June evenings giant mayflies rise from the Tisza in clouds, mate and die within hours, carpeting the river like petals.",
+   "v": "6월의 며칠 저녁, 거대한 하루살이들이 티서강에서 구름처럼 솟아올라 몇 시간 만에 짝짓고 죽으며, 꽃잎처럼 강을 뒤덮는다."
+  },
+  {
+   "k": "Salmon crowd up the rivers from the sea to spawn where they hatched, feeding bears, eagles and the forest itself on the way.",
+   "v": "연어가 바다에서 강으로 몰려들어 태어난 곳에서 알을 낳으려 거슬러 오르며, 가는 길에 곰과 독수리, 숲 자체를 먹여 살린다."
+  },
+  {
+   "k": "Tens of thousands of sea turtles come ashore on one beach over a few nights to lay their eggs, as the ridleys still do in Costa Rica and Mexico.",
+   "v": "수만 마리의 바다거북이 며칠 밤 사이 한 해변에 올라와 알을 낳는다. 코스타리카와 멕시코의 올리브각시바다거북은 지금도 그렇다."
+  },
+  {
+   "k": "A swarm of army ants a hundred thousand strong sweeps the rainforest floor, everything that runs before it followed by birds.",
+   "v": "십만 마리의 군대개미 떼가 열대우림 바닥을 휩쓸고, 그 앞에서 달아나는 모든 것을 새들이 뒤쫓는다."
+  },
+  {
+   "k": "A Cretaceous hillside in Montana with nest after nest of Maiasaura, the 'good mother lizard', who raised their young in colonies.",
+   "v": "몬태나의 백악기 언덕에는 마이아사우라(‘좋은 어미 도마뱀’)의 둥지가 줄지어 있다. 이들은 무리 지어 새끼를 길렀다."
+  },
+  {
+   "k": "Dozens of giant Shonisaurus lie together in the rocks of Nevada and Chile, where ichthyosaurs gathered, perhaps to give birth.",
+   "v": "네바다와 칠레의 암석에는 거대한 쇼니사우루스 수십 마리가 함께 누워 있다. 어룡들이 이곳에 모였는데, 아마 새끼를 낳기 위해서였을 것이다."
+  },
+  {
+   "k": "On spring tides the horseshoe crabs, unchanged for 450 million years, crowd the beaches of Delaware Bay to spawn, their eggs feeding the migrating shorebirds.",
+   "v": "사리 때면 4억 5천만 년 동안 거의 변하지 않은 투구게가 델라웨어만 해변을 메우며 알을 낳고, 그 알이 이동하는 도요새를 먹여 살린다."
+  },
+  {
+   "k": "zebras, horses and wild cattle",
+   "v": "얼룩말, 말, 들소"
+  },
+  {
+   "k": "periodical cicadas",
+   "v": "주기매미"
+  },
+  {
+   "k": "mayflies",
+   "v": "하루살이"
+  },
+  {
+   "k": "salmon",
+   "v": "연어"
+  },
+  {
+   "k": "sea turtles",
+   "v": "바다거북"
+  },
+  {
+   "k": "army ants",
+   "v": "군대개미"
+  },
+  {
+   "k": "duck-billed and other ornithopod dinosaurs",
+   "v": "오리주둥이 공룡 등 조각류"
+  },
+  {
+   "k": "ichthyosaurs",
+   "v": "어룡"
+  },
+  {
+   "k": "horseshoe crabs",
+   "v": "투구게"
+  },
+  {
+   "k": "Biological wonder",
+   "v": "생물 경이"
+  },
+  {
+   "k": "Effect: {0}",
+   "v": "효과: {0}"
+  },
+  {
+   "k": "{0} of {1} for Living Wonders",
+   "v": "생명의 경이 {1} 중 {0}"
   }
  ]
 }

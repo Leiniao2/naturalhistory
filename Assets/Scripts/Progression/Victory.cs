@@ -18,12 +18,34 @@ namespace NaturalHistory.Progression
     //   works + count:   that many of these bioworks of the player's anywhere at once
     //   species:         that many species of the player's at once
     //   groups:          that many groups of one species of the player's at once
+    // and of the player's groups that match `who` (WonderWho):
+    //   patch:           that many tiles side by side (one connected patch), each with such a group
+    //                    (and with works: each also one of these bioworks of the player's)
+    //   herd:            that many such groups at once, anywhere
+    //   kinds:           that many species of such groups at once
+    //   relict:          a species of the player's (of `who`) alive that many periods after it first appeared
     [Serializable]
     public class WonderDefinition
     {
         public string id, name, description;
         public List<string> works = new();
         public int cluster, count, species, groups;
+        public int patch, herd, kinds, relict;
+        public WonderWho who = new();
+    }
+
+    // Which of a player's groups a wonder counts: every list given must match (any one entry of it)
+    [Serializable]
+    public class WonderWho
+    {
+        public string label;                         // what they are, for the goal text: "synchronous fireflies"
+        public List<string> species = new();         // species ids
+        public List<string> groups = new();          // species.json groups ("Penguin")
+        public List<string> tags = new();            // clade tags (EvolutionData.TagsOf: "Fish")
+        public List<string> abilities = new();       // abilities it can use now (Abilities.Has)
+        public List<string> actions = new();         // actions it can take (AnimalActions.Of)
+        public List<string> traits = new();          // Functions or Behaviors its species has acquired
+        public string firstAge;                      // its species first appeared in this period
     }
 
     [Serializable] public class WondersFile { public List<WonderDefinition> wonders; }
@@ -41,9 +63,6 @@ namespace NaturalHistory.Progression
     {
         public const string IntelligenceSpecies = "homo_sapiens";
         public const int WondersToWin = 10;
-        // EP a wonder brings the player who brings it about (Ediacaran EP, grown with the periods
-        // like every reward: EpCosts); twice as many with nama_reefs (RealmAbilities.WonderRewardFactor)
-        public const int WonderReward = 50;
 
         public static Victory Instance { get; private set; }
 
@@ -119,7 +138,7 @@ namespace NaturalHistory.Progression
                     if (!HasWonder(p, w.id) && Reached(p, w))
                     {
                         Of(p.Index)[w.id] = turn;
-                        Reward(p, w);
+                        WonderRewards.Reached(p, w); // what it gives (World/WonderRewards)
                         WonderReached?.Invoke(p, w);
                     }
             if (Winner != null) return;
@@ -175,20 +194,16 @@ namespace NaturalHistory.Progression
             return m;
         }
 
-        // The wonder's EP for `p`, with a toast for the human
-        private static void Reward(Player p, WonderDefinition w)
-        {
-            int ep = EpCosts.Of(Mathf.RoundToInt(WonderReward * RealmAbilities.WonderRewardFactor(p)));
-            if (p.IsHuman) ProgressionManager.Instance?.Grant(ep, Loc.F("{0}: +{1} EP", Loc.T(w.name), ep));
-            else AiPlayers.Instance?.AddPoints(p.Index, ep);
-        }
-
         // Whether `p` meets the wonder now
         public static bool Reached(Player p, WonderDefinition w) => Progress(p, w) >= Need(w, p);
 
         // How many works, species or groups the wonder asks of `p` (fewer with nama_reefs: RealmAbilities.WonderEaseFor)
         public static int Need(WonderDefinition w, Player p = null) =>
-            Mathf.Max(1, (w.cluster > 0 ? w.cluster : w.count > 0 ? w.count : w.species > 0 ? w.species : w.groups) - RealmAbilities.WonderEaseFor(p));
+            Mathf.Max(1, Size(w) - RealmAbilities.WonderEaseFor(p));
+
+        private static int Size(WonderDefinition w) =>
+            w.cluster > 0 ? w.cluster : w.count > 0 ? w.count : w.species > 0 ? w.species : w.groups > 0 ? w.groups
+            : w.patch > 0 ? w.patch : w.herd > 0 ? w.herd : w.kinds > 0 ? w.kinds : w.relict;
 
         // How far `p` has come toward the wonder (of Need)
         public static int Progress(Player p, WonderDefinition w)
@@ -199,22 +214,71 @@ namespace NaturalHistory.Progression
                 return evolution == null ? 0 : evolution.SpeciesCount(p.Index);
             if (w.groups > 0)
                 return evolution == null ? 0 : evolution.CopiesOf(p).Where(c => c.group != null).GroupBy(c => c.species).Select(g => g.Count()).DefaultIfEmpty(0).Max();
+            if (w.relict > 0)
+                return evolution == null || AgeManager.Instance == null ? 0
+                    : evolution.CopiesOf(p).Where(c => c.group != null && Matches(w.who, c, p)).Select(c => GameDataLoader.GetSpecies(c.species)).Where(d => d != null)
+                        .Select(d => (int)AgeManager.Instance.CurrentAge - FirstAge(d)).DefaultIfEmpty(0).Max();
+            if (w.patch > 0 || w.herd > 0 || w.kinds > 0)
+            {
+                if (evolution == null) return 0;
+                var who = evolution.CopiesOf(p).Where(c => c.group != null && Matches(w.who, c, p)).ToList();
+                if (w.herd > 0) return who.Count;
+                if (w.kinds > 0) return who.Select(c => c.species).Distinct().Count();
+                var cells = who.Select(c => c.group.Cell).Where(c => c != null).Distinct().ToList();
+                if (w.works.Count > 0) // and each tile one of these bioworks of the player's (a reef with its own coral group)
+                {
+                    var built = Bioworks.Instance?.Of(p).Where(b => w.works.Contains(b.Definition.id) && b.Cell != null).Select(b => b.Cell).ToHashSet();
+                    cells = built == null ? new List<HexCell>() : cells.Where(built.Contains).ToList();
+                }
+                return LargestPatch(cells);
+            }
             var bioworks = Bioworks.Instance;
             if (bioworks == null || w.works.Count == 0) return 0;
             var mine = bioworks.Of(p).Where(b => w.works.Contains(b.Definition.id)).ToList();
             if (w.cluster <= 0) return mine.Count;
-            return LargestPatch(mine);
+            return LargestPatch(mine.Where(b => b.Cell != null).Select(b => b.Cell).Distinct().ToList());
         }
 
-        // The most of `works` side by side in one connected patch
-        private static int LargestPatch(List<Biowork> works)
+        // Whether the group (`c`, `p`'s) is one the wonder counts (WonderWho)
+        private static bool Matches(WonderWho who, OwnedCopy c, Player p)
+        {
+            if (who == null) return true;
+            var def = c.group.Definition ?? GameDataLoader.GetSpecies(c.species);
+            if (def == null) return false;
+            if (who.species.Count > 0 && !who.species.Contains(def.id)) return false;
+            if (who.groups.Count > 0 && !who.groups.Contains(def.group ?? "")) return false;
+            if (who.tags.Count > 0)
+            {
+                var tags = EvolutionData.TagsOf(def);
+                if (!who.tags.Any(t => tags.Contains(t))) return false;
+            }
+            if (who.abilities.Count > 0 && !who.abilities.Any(a => Abilities.Has(c.group, a))) return false;
+            if (who.actions.Count > 0)
+            {
+                var actions = AnimalActions.Of(c.group);
+                if (!who.actions.Any(a => actions.Any(x => x.id == a))) return false;
+            }
+            if (who.traits.Count > 0)
+            {
+                var t = EvolutionManager.Instance?.TraitsOf(p.Index, def.id);
+                if (t == null || !who.traits.Any(x => t.functions.Contains(x) || t.behaviors.Contains(x))) return false;
+            }
+            if (!string.IsNullOrEmpty(who.firstAge) && !string.Equals(who.firstAge, def.firstAge, StringComparison.OrdinalIgnoreCase)) return false;
+            return true;
+        }
+
+        private static int FirstAge(SpeciesDefinition d) =>
+            Enum.TryParse(d.firstAge, true, out GeologicalAge a) ? (int)a : 0;
+
+        // The most of `cells` side by side in one connected patch
+        private static int LargestPatch(List<HexCell> cells)
         {
             var grid = HexGrid.Instance;
-            if (grid == null || works.Count == 0) return 0;
-            var at = works.Where(w => w.Cell != null).GroupBy(w => w.Cell).ToDictionary(g => g.Key, g => g.First());
+            if (grid == null || cells.Count == 0) return 0;
+            var at = cells.ToHashSet();
             var seen = new HashSet<HexCell>();
             int best = 0;
-            foreach (var start in at.Keys)
+            foreach (var start in at)
             {
                 if (!seen.Add(start)) continue;
                 int n = 0;
@@ -225,7 +289,7 @@ namespace NaturalHistory.Progression
                     var c = open.Pop();
                     n++;
                     foreach (var nb in grid.GetNeighbors(c))
-                        if (nb != null && at.ContainsKey(nb) && seen.Add(nb)) open.Push(nb);
+                        if (nb != null && at.Contains(nb) && seen.Add(nb)) open.Push(nb);
                 }
                 best = Mathf.Max(best, n);
             }
@@ -239,6 +303,14 @@ namespace NaturalHistory.Progression
             int n = Need(w, p);
             if (w.species > 0) return Loc.F("{0} species of yours at once", n);
             if (w.groups > 0) return Loc.F("{0} groups of one species of yours at once", n);
+            var who = Loc.T(w.who?.label ?? "");
+            if (w.patch > 0 && w.works.Count > 0)
+                return Loc.F("{0} of your {1} side by side, each with a group of your {2}", n,
+                             string.Join(Loc.T(" or "), w.works.Select(id => Loc.T(Bioworks.Get(id)?.name ?? id))), who);
+            if (w.patch > 0) return Loc.F("{0} groups of your {1} on tiles side by side", n, who);
+            if (w.herd > 0) return Loc.F("{0} groups of your {1} at once", n, who);
+            if (w.kinds > 0) return Loc.F("{0} species of your {1} at once", n, who);
+            if (w.relict > 0) return Loc.F("One of your {1} still alive {0} periods after its species first appeared", n, who);
             var names = string.Join(Loc.T(" or "), w.works.Select(id => Loc.T(Bioworks.Get(id)?.name ?? id)));
             return w.cluster > 0 ? Loc.F("{0} of your {1} side by side", n, names)
                                  : Loc.F("{0} of your {1} at once", n, names);

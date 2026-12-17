@@ -134,13 +134,20 @@ namespace NaturalHistory.UI
             if (reached.Count > 0) row.Add(new Label(Loc.F("Wonders: {0}", string.Join(", ", reached))).WithClass("animal-description"));
             if (player.IsHuman) // the ones still to come, and how far you are
             {
+                // the closest first, the first ShownAhead of them (there are some thirty)
                 var ahead = NaturalHistory.Progression.Victory.AllWonders.Where(w => !victory.HasWonder(player, w.id))
-                    .Select(w => Loc.F("{0}: {1} ({2}/{3})", Loc.T(w.name), NaturalHistory.Progression.Victory.Goal(w, player),
-                                       Mathf.Min(NaturalHistory.Progression.Victory.Progress(player, w), NaturalHistory.Progression.Victory.Need(w, player)), NaturalHistory.Progression.Victory.Need(w, player)));
-                if (ahead.Any()) row.Add(new Label(string.Join("\n", ahead)).WithClass("animal-description"));
+                    .Select(w => (w, got: Mathf.Min(NaturalHistory.Progression.Victory.Progress(player, w), NaturalHistory.Progression.Victory.Need(w, player)),
+                                  need: NaturalHistory.Progression.Victory.Need(w, player)))
+                    .OrderByDescending(x => (float)x.got / x.need).ToList();
+                var lines = ahead.Take(ShownAhead).Select(x => Loc.F("{0}: {1} ({2}/{3})", Loc.T(x.w.name), NaturalHistory.Progression.Victory.Goal(x.w, player), x.got, x.need)
+                                                          + " → " + NaturalHistory.World.WonderRewards.Text(x.w, player)).ToList();
+                if (ahead.Count > ShownAhead) lines.Add(Loc.F("and {0} more", ahead.Count - ShownAhead));
+                if (lines.Count > 0) row.Add(new Label(string.Join("\n", lines)).WithClass("animal-description"));
             }
             factionAnimals.Add(row);
         }
+
+        private const int ShownAhead = 8; // wonders still to come listed on the faction card
 
         public void OpenFaction(Player player)
         {

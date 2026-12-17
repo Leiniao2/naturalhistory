@@ -290,8 +290,9 @@ namespace NaturalHistory.Evolution
 
         // A player holds at most this many species at once (three rows of ten tabs, SpeciesTabs)
         public const int MaxSpecies = 30;
-        // ... and with garden_of_species, one more for each period gone by (RealmAbilities.ExtraSpecies)
-        public static int SpeciesCap(int player) => MaxSpecies + RealmAbilities.ExtraSpecies(player);
+        // ... and with garden_of_species, one more for each period gone by (RealmAbilities.ExtraSpecies),
+        // and more for some biological wonders (WonderRewards)
+        public static int SpeciesCap(int player) => MaxSpecies + RealmAbilities.ExtraSpecies(player) + WonderRewards.SpeciesCap(player);
         public int SpeciesCount(int player) => copies.Where(c => c.player == player).Select(c => c.species).Distinct().Count();
         // Whether `player` can take on `speciesId` without going over MaxSpecies (`leaving`: a species
         // one of its groups turns away from, gone if that was its last group)
