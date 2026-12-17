@@ -147,6 +147,7 @@ namespace NaturalHistory.World
             if (e.disasterHalf != null) foreach (var k in e.disasterHalf) if (!sum.disasterHalf.Contains(k)) sum.disasterHalf.Add(k);
             if (e.freeMove != null) foreach (var p in e.freeMove) if (!sum.freeMove.Contains(p)) sum.freeMove.Add(p);
             if (e.restoreAt != null) foreach (var p in e.restoreAt) if (!sum.restoreAt.Contains(p)) sum.restoreAt.Add(p);
+            if (e.upkeepFreeAt != null) foreach (var p in e.upkeepFreeAt) if (!sum.upkeepFreeAt.Contains(p)) sum.upkeepFreeAt.Add(p);
         }
 
         public const int SignatureMoves = 2; // underMoves, skyMoves, rainMoves
@@ -218,6 +219,7 @@ namespace NaturalHistory.World
             if (e.foundKeeps)          lines.Add(Loc.T("Settling a habitat center costs EP instead of the group, which stays"));
             if (e.freeMove?.Count > 0) lines.Add(Loc.F("Moving onto {0} takes no action", PlaceList(e.freeMove)));
             if (e.restoreAt?.Count > 0) lines.Add(Loc.F("Resting a turn on {0} heals it to full", PlaceList(e.restoreAt)));
+            if (e.upkeepFreeAt?.Count > 0) lines.Add(Loc.F("No EP upkeep on {0}", PlaceList(e.upkeepFreeAt)));
             if (e.tame)                lines.Add(Loc.T("Can tame a wild group next to it for EP: it joins you"));
             if (e.kinGuard)            lines.Add(Loc.F("+{0} defense for each of your groups of its species next to it", Combat.KinBonus));
             if (e.kinStrength)         lines.Add(Loc.F("+{0} attack for each of your groups of its species next to it", Combat.KinBonus));

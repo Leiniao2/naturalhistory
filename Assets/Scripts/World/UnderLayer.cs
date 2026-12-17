@@ -37,14 +37,20 @@ namespace NaturalHistory.World
         // Life goes ashore in the Silurian (the first land arthropods): before it there is nothing on
         // land or in the air, and only the layer under sea level can be shown (it shows the sea
         // surface's floaters too, see InLayer)
-        public static bool SurfaceOpen
+        public static bool SurfaceOpen => Age >= GeologicalAge.Silurian;
+
+        // Fliers take to the open sky (the Air niche) from the Triassic, with the first pterosaurs:
+        // before it the sky layer holds only the mountain tops (the Summit). Insects never do,
+        // nor do other low fliers (Niches.IsHighFlyer)
+        public static bool SkyOpen => Age >= GeologicalAge.Triassic;
+
+        private static GeologicalAge Age
         {
             get
             {
                 var grid = HexGrid.Instance;
-                var age = grid != null && grid.IsGenerated ? grid.DisplayedAge
-                        : AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GeologicalAge.Quaternary;
-                return age >= GeologicalAge.Silurian;
+                return grid != null && grid.IsGenerated ? grid.DisplayedAge
+                     : AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GeologicalAge.Quaternary;
             }
         }
         private static bool wasOpen = true;

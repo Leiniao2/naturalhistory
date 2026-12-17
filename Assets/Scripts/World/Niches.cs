@@ -17,7 +17,8 @@ namespace NaturalHistory.World
     //           Cretaceous on, where flowering plants grow; water tiles have the Sea surface
     //  Under:   land tiles have Underground; water tiles have Plankton, Filter feeder, Predator and
     //           Benthic, plus Grazer from the Jurassic on, where large seaweeds grow
-    //  Sky:     mountain tiles have the Summit; other tiles the Air, for fliers that have taken off
+    //  Sky:     mountain tiles have the Summit; other tiles the Air, for high fliers that have taken
+    //           off (birds, pterosaurs, bats and a few migrant insects, from the Triassic on)
     public enum Niche
     {
         Microbe,      // land animals < 1 cm
@@ -130,7 +131,7 @@ namespace NaturalHistory.World
                     yield return Niche.Underground; break;
                 case MapLayer.Sky when cell.IsMountain:
                     yield return Niche.Summit; break;
-                case MapLayer.Sky when UnderView.SurfaceOpen:
+                case MapLayer.Sky when UnderView.SkyOpen:
                     yield return Niche.Air; break;
             }
         }
@@ -141,7 +142,7 @@ namespace NaturalHistory.World
         // niche's layer, or one it reaches by its tags: fliers rise from the surface (or the sea
         // surface) into the sky, air-breathers of the water come up to the sea surface, and
         // burrowers go down into the ground under land. Nothing reaches the surface or the sky
-        // before the Silurian.
+        // before the Silurian, nor the open sky (the Air) before the Triassic.
         public static Niche? In(SpeciesDefinition def, HexCell cell, MapLayer layer)
         {
             var home = Of(def, cell);
@@ -150,7 +151,8 @@ namespace NaturalHistory.World
             if (def == null || cell == null || (layer != MapLayer.Under && !UnderView.SurfaceOpen)) return null;
             return layer switch
             {
-                MapLayer.Sky when IsFlyer(def) && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface) != null)
+                MapLayer.Sky when IsHighFlyer(def) && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface) != null)
+                                  && (cell.IsMountain || UnderView.SkyOpen)
                     => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when cell.IsWater && at == MapLayer.Under && IsSurfacer(def) => Niche.SeaSurface,
                 MapLayer.Under when !cell.IsWater && at == MapLayer.Surface && IsBurrower(def) => Niche.Underground,
@@ -173,7 +175,8 @@ namespace NaturalHistory.World
             return layer switch
             {
                 MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && !UnderView.Blocks(cell.Under) => Niche.Underground,
-                MapLayer.Sky when e.skyAccess && onSurface => cell.IsMountain ? Niche.Summit : Niche.Air,
+                MapLayer.Sky when e.skyAccess && onSurface && !IsInsect(def) && (cell.IsMountain || UnderView.SkyOpen)
+                    => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when e.shallowSea && ShallowSea(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,
                 _ => null,
             };
@@ -192,6 +195,21 @@ namespace NaturalHistory.World
         // Fliers (species.json tag "Flyer", or soaring/swarming, or a good flier by its genes): can rise into the sky
         public static bool IsFlyer(SpeciesDefinition def) =>
             HasTag(def, "Flyer") || StyleOf(def) is ColonyStyle.Soar or ColonyStyle.Swarm || Gene(def, "flight_capability") >= 0.4f;
+
+        // ... that fly high and far, so can rise into the sky layer: birds, pterosaurs and bats, and
+        // the insects that migrate on the high winds (HighMigrants). Other insects fly low, in the
+        // still air near the ground and plants, so they stay on the surface (flying there)
+        public static bool IsHighFlyer(SpeciesDefinition def)
+        {
+            if (def == null || !IsFlyer(def)) return false;
+            if (HighMigrants.Contains(def.id ?? "")) return true;
+            var tags = EvolutionData.TagsOf(def);
+            return System.Linq.Enumerable.Contains(tags, "Bird") || System.Linq.Enumerable.Contains(tags, "Pterosaur") || System.Linq.Enumerable.Contains(tags, "Bat");
+        }
+        // monarchs ride the winds a kilometre and more up on their way to Mexico
+        private static readonly HashSet<string> HighMigrants = new() { "monarch_butterfly" };
+
+        private static bool IsInsect(SpeciesDefinition def) => System.Linq.Enumerable.Contains(EvolutionData.TagsOf(def), "Insect") && !HighMigrants.Contains(def.id ?? "");
 
         // Air-breathers of the water that come up to the surface (tag "Surfacer", or water tetrapods):
         // whales, turtles, crocodiles, otters, the platypus; flying fish by tag

@@ -425,7 +425,7 @@ namespace NaturalHistory.Players
             if (!NeedsYoung(copy, mood, st)) return false;
             // ... and not when the young's upkeep would leave it earning nothing (Upkeep)
             var owner = PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == copy.player);
-            if (owner != null && Income(owner) - Upkeep.For(owner) - Upkeep.Of(GameDataLoader.GetSpecies(copy.species)) <= 0) return false;
+            if (owner != null && Income(owner) - Upkeep.For(owner) - Upkeep.Of(GameDataLoader.GetSpecies(copy.species), owner) <= 0) return false;
             var cells = Evolution.ReproduceCells(copy);
             if (cells.Count == 0) return false;
             return Evolution.Reproduce(copy, out _, cells[0]);

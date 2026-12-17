@@ -427,8 +427,7 @@ SIGNATURE = {
     "altitudinal_migration": {"freeMove": ["Mountain", "Hill"]}, "land_excursions": {"freeMove": ["Wetland", "CoalSwamp", "Coast"]},
     "nomadic_herds": {"freeMove": ["Plain", "Steppe", "Savanna"]},
     # resting a turn on these tiles heals it to full
-    "hanging_roost": {"restoreAt": ["Cave", "Karst"]}, "shelter_resting": {"restoreAt": ["Reef", "Cave"]},
-    "winter_dens": {"restoreAt": ["Cave", "Mountain"]}, "mud_wallowing": {"restoreAt": ["Wetland", "River"]},
+    "hanging_roost": {"restoreAt": ["Cave", "Karst"]}, "mud_wallowing": {"restoreAt": ["Wetland", "River"]},
     "bathing": {"restoreAt": ["Oasis", "Geothermal", "FreshWater"]},
     # the "tame" action: a wild group next to it joins you, for EP
     "mixed_species_flocks": {"tame": True}, "superorganism": {"tame": True}, "coalitions": {"tame": True},
@@ -472,6 +471,14 @@ SIGNATURE = {
     "desert_kidneys": {"desertAdapted": True}, "loop_of_henle": {"desertAdapted": True}, "uric_acid": {"desertAdapted": True},
     "antifreeze_proteins": {"coldAdapted": True}, "fur_and_glands": {"coldAdapted": True},
     "turbinates": {"coldAdapted": True}, "countercurrent_exchange": {"coldAdapted": True},
+    # its groups on these tiles cost no EP upkeep (Progression/Upkeep): they live slowly or on
+    # partners there, or sleep the lean season through
+    "aestivation": {"upkeepFreeAt": ["Desert", "Savanna"]},     # lungfish in dried-out mud
+    "torpor": {"upkeepFreeAt": ["Mountain", "Hill"]},            # hummingbirds through cold mountain nights
+    "hibernation_node": {"upkeepFreeAt": ["Tundra", "IceSheet"]},
+    "filter_apparatus": {"upkeepFreeAt": ["Reef"]},              # the current brings the food
+    "shelter_resting": {"upkeepFreeAt": ["Reef", "Cave"]},
+    "winter_dens": {"upkeepFreeAt": ["Cave", "Mountain"]},
     # can attack animals up to 100 times smaller, not 10
     "echolocating_ears": {"bigGame": True}, "beak": {"bigGame": True}, "tool_use": {"bigGame": True},
 }

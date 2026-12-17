@@ -27533,8 +27533,8 @@
    "v": "极夜蛰伏"
   },
   {
-   "k": "Groups that rest heal an extra 15% of their max HP.",
-   "v": "休整（不行动）的群体额外回复 15% 最大 HP。"
+   "k": "Every one of your groups costs half the EP upkeep (rounded up).",
+   "v": "你所有种群的 EP 维护费减半（向上取整）。"
   },
   {
    "k": "60% more EP for first contact with each rival realm.",
@@ -43383,6 +43383,14 @@
   {
    "k": "underground: {0}",
    "v": "在地下：{0}"
+  },
+  {
+   "k": "No EP upkeep on {0}",
+   "v": "在{0}不消耗 EP 维护费"
+  },
+  {
+   "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
+   "v": "只有高飞者才能进入开阔的天空，从三叠纪第一批翼龙出现时开始：鸟、翼龙、蝙蝠，以及借高空风迁飞的昆虫，比如黑脉金斑蝶。其他昆虫只在贴近地面和植物的低处飞行，留在地表层。"
   }
  ]
 }

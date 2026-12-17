@@ -40,10 +40,10 @@ namespace NaturalHistory.World
                             Exchange = "seaway_exchange", DoubleWorks = "great_carbonate_bank",
                             EasyWonders = "nama_reefs", MoreSpecies = "garden_of_species", PeriodDash = "grande_coupure",
                             SightAhead = "world_ocean", CounterQuarter = "armoured_fishes", DisasterForms = "putorana_plateau",
-                            FedAfar = "serengeti";
+                            FedAfar = "serengeti", HalfUpkeep = "polar_night";
         private static readonly HashSet<string> OneOfAKind = new() { AheadOfTime, KeepBuilders, RandomTraits, Tame, OthersReappear, FreeActions,
             FedAround, FreePassage, SpeciesFinds, GroundFinds, CalvingSeason, NoDisasters, Exchange, DoubleWorks,
-            EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar };
+            EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar, HalfUpkeep };
         public static bool Has(Player player, string id) => Share(player, id) > 0f;
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
@@ -128,7 +128,6 @@ namespace NaturalHistory.World
                                              e.starveResist += 0.4f * s; e.heal += 0.1f * s; return true;
                 case "ice_fortress":         if (Temperature(cell) >= 0f) return false;
                                              e.guard += 0.25f * s; return true;
-                case "polar_night":          e.heal += 0.15f * s; return true;
                 // Laurentia
                 case "canadian_shield":      if (!OnOwnCore(g.Owner, cell)) return false;
                                              e.guard += 0.25f * s; return true;
@@ -572,6 +571,7 @@ namespace NaturalHistory.World
         //  armoured_fishes (CounterQuarter): Apply, TraitEffects.counterQuarter, Combat.CounterTaken
         //  putorana_plateau (DisasterForms): DisasterEffects.OnStruck (StruckByDisaster), EvolutionManager.EvolveCostFor (FreeEvolving)
         //  serengeti (FedAfar): Diets.StarvingAt (FedWithin)
+        //  polar_night (HalfUpkeep): Progression.Upkeep.Of, every group's upkeep halved
 
         // Periods past the current one the player may evolve into (chengjiang)
         public static int PeriodsAhead(Player player) => Has(player, AheadOfTime) ? 1 : 0;

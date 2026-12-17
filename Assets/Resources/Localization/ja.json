@@ -41035,6 +41035,18 @@
   {
    "k": "underground: {0}",
    "v": "地下：{0}"
+  },
+  {
+   "k": "Every one of your groups costs half the EP upkeep (rounded up).",
+   "v": "自分のすべての群れの EP 維持費が半分になる（端数切り上げ）。"
+  },
+  {
+   "k": "No EP upkeep on {0}",
+   "v": "{0}では EP 維持費がかからない"
+  },
+  {
+   "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
+   "v": "開けた空に上がれるのは高く飛ぶものだけで、最初の翼竜が現れる三畳紀から：鳥、翼竜、コウモリ、そしてオオカバマダラのように上空の風に乗って渡る昆虫。ほかの昆虫は地面や植物の近くを低く飛び、地表にとどまる。"
   }
  ]
 }

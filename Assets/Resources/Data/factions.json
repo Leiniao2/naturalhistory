@@ -538,7 +538,7 @@
         {
           "id": "polar_night",
           "name": "Polar Night",
-          "description": "Groups that rest heal an extra 15% of their max HP.",
+          "description": "Every one of your groups costs half the EP upkeep (rounded up).",
           "early": true
         }
       ]

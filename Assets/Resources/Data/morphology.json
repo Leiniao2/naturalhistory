@@ -1561,7 +1561,9 @@
         ]
       },
       "effects": {
-        "starveResist": 0.25
+        "upkeepFreeAt": [
+          "Reef"
+        ]
       }
     },
     {
@@ -2832,8 +2834,10 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.3,
-        "starveResist": 0.3
+        "upkeepFreeAt": [
+          "Desert",
+          "Savanna"
+        ]
       }
     },
     {
@@ -2933,7 +2937,10 @@
         "at": "forest"
       },
       "effects": {
-        "starveResist": 0.3
+        "upkeepFreeAt": [
+          "Mountain",
+          "Hill"
+        ]
       }
     },
     {
@@ -3007,7 +3014,10 @@
         "at": "cold"
       },
       "effects": {
-        "starveResist": 0.4
+        "upkeepFreeAt": [
+          "Tundra",
+          "IceSheet"
+        ]
       }
     },
     {

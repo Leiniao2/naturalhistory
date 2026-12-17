@@ -38479,6 +38479,18 @@
   {
    "k": "underground: {0}",
    "v": "unter der Erde: {0}"
+  },
+  {
+   "k": "Every one of your groups costs half the EP upkeep (rounded up).",
+   "v": "Jede deiner Gruppen kostet nur den halben EP-Unterhalt (aufgerundet)."
+  },
+  {
+   "k": "No EP upkeep on {0}",
+   "v": "Kein EP-Unterhalt auf {0}"
+  },
+  {
+   "k": "Only high fliers take to the open sky, from the Triassic on, with the first pterosaurs: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
+   "v": "Nur hohe Flieger steigen in den offenen Himmel, ab der Trias mit den ersten Flugsauriern: Vögel, Flugsaurier, Fledermäuse und Insekten, die mit den Höhenwinden wandern, wie der Monarchfalter. Andere Insekten fliegen tief, nahe am Boden und an den Pflanzen, und bleiben an der Oberfläche."
   }
  ]
 }

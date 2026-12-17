@@ -132,6 +132,7 @@ namespace NaturalHistory.Data
         public bool foundKeeps;       // settling a habitat center costs EP (a birth's price) and the group stays (TerritoryManager.Found)
         public List<string> freeMove = new();  // moving onto these tiles (TreeTasks.PlaceIs names) takes no action (MoveRange, ColonyGroup.MoveAlong)
         public List<string> restoreAt = new(); // resting a turn on these tiles heals it to full (ColonyGroup.Stats)
+        public List<string> upkeepFreeAt = new(); // its groups on these tiles cost no EP upkeep (Progression.Upkeep)
         public bool tame;             // the "tame" action: a wild group next to it joins you, for EP (AnimalActions)
         public bool kinGuard;         // +KinBonus defence for each of your groups of its species next to it (Combat)
         public bool kinStrength;      // +KinBonus attack for each of your groups of its species next to it (Combat)
