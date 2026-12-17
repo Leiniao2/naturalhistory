@@ -58,8 +58,8 @@ namespace NaturalHistory.Players
     }
 
     // A habitat center's place: its tile and the layer of the map it is in (TerritoryManager). The
-    // start center is on the surface (StartLayer); a founded one in the layer its founder lived in,
-    // so a tile can have a center in each layer.
+    // start center is on the surface (StartLayer), or the seabed for a start in the sea; a founded
+    // one in the layer its founder lived in, so a tile can have a center in each layer.
     public readonly struct CenterSite : IEquatable<CenterSite>
     {
         public readonly HexCell Cell;
@@ -91,7 +91,9 @@ namespace NaturalHistory.Players
         // player's animals, gone when a rival's animal walks in. Set when the map is made.
         public List<CenterSite> Centers { get; } = new();
         public const MapLayer StartLayer = MapLayer.Surface;
-        public CenterSite StartSite => new(StartCell, StartLayer);
+        // a start in the sea is a seabed center: from the Silurian the sea's surface is a layer of its
+        // own (Niches.HoldLayer), and the game opens on the seabed with the animals there
+        public CenterSite StartSite => new(StartCell, StartCell != null && StartCell.IsWater ? MapLayer.Under : StartLayer);
         // The start center is the player's cradle (TerritoryManager.CradleOf): a rival who holds it has
         // conquered them. Who founded each center the player holds, for those taken from another (Founder)
         public Dictionary<CenterSite, int> FoundedBy { get; } = new();

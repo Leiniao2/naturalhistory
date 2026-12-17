@@ -97,9 +97,9 @@
                         <ui:Button name="unit-behaviors" class="unit-button" text="Behaviors" />
                         <ui:Button name="unit-reproduce" class="unit-button" text="Reproduce" />
                         <ui:Button name="unit-evolve" class="unit-button unit-evolve" text="Evolve" />
-                    </ui:VisualElement>
-                    <!-- the less used ones, below (UnitPanel adds Station and Cull after Skip) -->
-                    <ui:VisualElement class="unit-actions unit-actions-minor">
+                        <!-- the less used ones follow in the same flow, so a row is only cut short at the end
+                             (UnitPanel puts Found, Build and Raze after Evolve, the special actions, Rise and
+                             Sink before Skip, Station and Cull after it) -->
                         <!-- sit this turn out: the next animal awaiting orders comes up (UnitCycle) -->
                         <ui:Button name="unit-skip" class="unit-button unit-skip" text="Skip turn" />
                     </ui:VisualElement>

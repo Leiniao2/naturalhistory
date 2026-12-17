@@ -157,6 +157,7 @@ namespace NaturalHistory.Players
                         var c = grid.GetCell(setups[i].centers[k], setups[i].centers[k + 1]);
                         var layers = setups[i].centerLayers;
                         var site = new CenterSite(c, layers != null && k / 2 < layers.Count ? (MapLayer)layers[k / 2] : Player.StartLayer);
+                        if (c != null && c == player.StartCell && site.Layer == Player.StartLayer) site = player.StartSite; // older saves: a sea start on the surface
                         if (c != null && !player.Centers.Contains(site)) player.Centers.Add(site);
                         var founders = setups[i].centerFounders;
                         if (c != null && founders != null && k / 2 < founders.Count && founders[k / 2] != i) player.FoundedBy[site] = founders[k / 2];

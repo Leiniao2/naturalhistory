@@ -1212,18 +1212,7 @@
     flex-direction: row;
 }
 
-/* the less used actions (an animal's special actions, Skip turn, Station, Cull): a second row,
-   five buttons at most (5 x (136 + 6) px), the rest wrapping onto more rows below */
-.unit-actions-minor {
-    flex-wrap: wrap;
-    max-width: 710px;
-}
-
-.unit-actions-minor .unit-button {
-    margin-top: 6px;
-}
-
-/* every action button the same width, in both rows */
+/* every action button the same width */
 .unit-actions .unit-button {
     width: 136px;
     min-width: 136px;
@@ -3520,9 +3509,9 @@
     background-image: url("Frames/hud-hover.png");
 }
 
-/* every row of the unit panel's buttons five at most, the first row too (Found, Build and Raze join
-   it): 5 x (136 + 6) = 710 px, with a little room so rounding can't push the fifth onto the next
-   row and leave a gap; the rest wrap onto rows below */
+/* all the unit panel's buttons in one flow, five to a row: 5 x (136 + 6) = 710 px, with a little
+   room so rounding can't push the fifth onto the next row and leave a gap; the rest wrap onto rows
+   below. (They were two blocks, which left a short row whenever the first spilled over by one.) */
 .unit-actions {
     flex-wrap: wrap;
     max-width: 716px;

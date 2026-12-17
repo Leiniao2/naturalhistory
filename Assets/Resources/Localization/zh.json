@@ -27594,7 +27594,7 @@
   },
   {
    "k": "When a natural disaster hurts one of your groups and it lives, its species gains 3 random Functions and 3 random Behaviors, and evolving costs no EP for the rest of that turn.",
-   "v": "自然灾害伤到你的一群动物而它存活时，它的物种随机获得 3 项功能和 3 项行为，且本回合剩余时间内进化不消耗 EP。"
+   "v": "自然灾害伤到你的一群动物而它存活时，它的物种随机获得 3 项形态和 3 项行为，且本回合剩余时间内进化不消耗 EP。"
   },
   {
    "k": "Extinction Survivors",
@@ -35710,7 +35710,7 @@
   },
   {
    "k": "Functions and Behaviors aren't bought: a species gains each one by living through the moment it is for, such as gills from getting away in water or armour from living through a bigger animal's attack.",
-   "v": "功能和行为不是买来的：物种要经历它们所对应的时刻才能获得，例如在水中逃脱获得鳃，挺过比自己大的动物的攻击获得护甲。"
+   "v": "形态和行为不是买来的：物种要经历它们所对应的时刻才能获得，例如在水中逃脱获得鳃，挺过比自己大的动物的攻击获得护甲。"
   },
   {
    "k": "Point at a Function or Behavior to see its task and how far your species has got with it.",
@@ -36518,7 +36518,7 @@
   },
   {
    "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function or Behavior, free.",
-   "v": "你每得到一群新动物（繁殖、进化、再现或收服），它的物种免费随机获得一项功能或一项行为。"
+   "v": "你每得到一群新动物（繁殖、进化、再现或收服），它的物种免费随机获得一项形态或一项行为。"
   },
   {
    "k": "Billabongs",
@@ -41254,7 +41254,7 @@
   },
   {
    "k": "Open the Functions tree of the {0}: the body parts and functions it acquires by living through their tasks ({1} of {2} acquired).",
-   "v": "打开{0}的形态：它通过完成任务获得的身体部位和功能（已获得 {1}/{2}）。"
+   "v": "打开{0}的形态：它通过完成任务获得的身体部位和能力（已获得 {1}/{2}）。"
   },
   {
    "k": "Open the Behaviors tree of the {0}: the behaviors it acquires by living through their tasks ({1} of {2} acquired).",
@@ -42950,11 +42950,11 @@
   },
   {
    "k": "each of your species gains {0} random Functions or Behaviors",
-   "v": "你的每个物种随机获得 {0} 项功能或行为"
+   "v": "你的每个物种随机获得 {0} 项形态或行为"
   },
   {
    "k": "each of your species gains {0} random Functions",
-   "v": "你的每个物种随机获得 {0} 项功能"
+   "v": "你的每个物种随机获得 {0} 项形态"
   },
   {
    "k": "each of your species gains {0} random Behaviors",
