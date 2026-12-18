@@ -113,6 +113,7 @@ namespace NaturalHistory.World
 
         public void Poison()
         {
+            if (Bioworks.Bathes(this)) return; // nothing takes hold in a wallow
             PoisonPerTurn = PoisonShare * MaxHp;
             PoisonTurns   = PoisonDuration;
         }
@@ -207,7 +208,8 @@ namespace NaturalHistory.World
                 Hp -= Loss(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));
             else if (PoisonTurns == 0 && Hp < MaxHp) Hp = Mathf.Min(MaxHp, Hp + Gain(MaxHp * heal));
             // a signature effect (TraitEffects.restoreAt): a turn's rest in a cave, a reef... heals it to full
-            if (rested && Hp > 0f && TraitBonuses.OnPlace(Cell, effects.restoreAt)) { Hp = MaxHp; PoisonTurns = 0; PoisonPerTurn = 0f; }
+            if (rested && Hp > 0f && (TraitBonuses.OnPlace(Cell, effects.restoreAt) || Bioworks.RestsFull(this))) { Hp = MaxHp; PoisonTurns = 0; PoisonPerTurn = 0f; } // (or a termite mound)
+            if (PoisonTurns > 0 && Bioworks.Bathes(this)) CurePoison(); // a wallow: rid of it
             if (PoisonTurns > 0)
             {
                 Hp -= Loss(PoisonPerTurn * (1f - effects.poisonResist));

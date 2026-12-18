@@ -33,6 +33,7 @@ namespace NaturalHistory.World
         public bool snare;                    // other animals entering its tile stop there for the turn (a web)
         public float sting;                   // other animals on its tile and next to it lose this share of their HP each turn
         public bool wreckable;                // its builders are the work or live in it (reefs, nests, webs): their hunters wreck it
+        public string ability;                // what it does of its own (Bioworks' "Abilities" below): tube_reef, ant_nest... (its id)
     }
 
     [Serializable] public class BioworksFile { public List<BioworkDefinition> bioworks; }
@@ -164,6 +165,7 @@ namespace NaturalHistory.World
             foreach (var t in def.terrains)
             {
                 if (t == "Land" && !cell.IsWater && !cell.IsMountain && kind != TerrainKind.IceSheet) return true;
+                if (t == "River" && cell.HasRiver && !cell.IsMountain) return true; // a tile a river runs through
                 if (Enum.TryParse(t, out TerrainKind k) && k == kind) return true;
             }
             return false;
@@ -183,6 +185,7 @@ namespace NaturalHistory.World
         {
             if (def == null) return "";
             var parts = new List<string>();
+            if (AbilityText(def) is string own) parts.Add(own);
             if (def.defense > 0f) parts.Add(Loc.F("your animals on it take {0}% less damage", Pct(def.defense)));
             if (def.heal > 1f) parts.Add(Loc.F("your animals on it heal {0}× as fast", def.heal.ToString("0.#")));
             if (def.income > 0) parts.Add(Loc.F("+{0} EP a turn", IncomeFor(def.income, true)));
@@ -201,6 +204,29 @@ namespace NaturalHistory.World
             else if (def.maxTemp < 100f) parts.Add(Loc.F("dies off above {0} °C", def.maxTemp));
             return string.Join(" · ", parts);
         }
+
+        // Its own ability in words (BioworkDefinition.ability)
+        public static string AbilityText(BioworkDefinition def) => def?.ability switch
+        {
+            "tube_reef"          => Loc.T("Shelter in the tubes: your animals on it can't be swallowed whole or ambushed"),
+            "sponge_reef"        => Loc.T("Spicules: whoever attacks your animals on it is poisoned"),
+            "coral_reef"         => Loc.T("Cradle of species: your groups on it evolve for half the EP"),
+            "crinoid_garden"     => Loc.T("Crinoid forest: your animals on it are hidden from other players"),
+            "foram_bank"         => Loc.T("Foram ooze: your groups on it and next to it cost no upkeep"),
+            "brachiopod_bank"    => Loc.T("Hard shells: a single attack can't kill your animals on it (they keep 1 HP)"),
+            "shell_bank"         => Loc.T("Breakwater: your animals on it and next to it take no harm from tsunamis or storms"),
+            "bioturbated_seabed" => Loc.T("Nutrient cycle: your animals on it and next to it never go hungry"),
+            "termite_mound"      => Loc.F("Climate-controlled mound: your animals under {0} cm on it take no harm from the ground or the climate, and a turn's rest heals them to full", SmallCm),
+            "ant_nest"           => Loc.F("Nest below ground: your animals under {0} cm on it can go down into the ground at any time, and from one of your ant nests to another for an action", SmallCm),
+            "beehive"            => Loc.F("Scout bees: everything within {0} tiles of it is in your sight", ScoutReach),
+            "beaver_pond"        => Loc.T("Beaver pond: your animals on it and next to it take no harm from wildfire or floods and never go hungry"),
+            "gator_hole"         => Loc.T("Ambush at the water hole: your animals strike from it by ambush"),
+            "wallow"             => Loc.T("Mud bath: your animals on it are rid of poison and infection, and take none"),
+            "bat_roost"          => Loc.F("Echolocation: hidden animals within {0} tiles of it are revealed", EchoReach),
+            "burrow_warren"      => Loc.F("Escape burrows: your animals of {0} to {1} cm on it can go down into the ground at any time", WarrenMinCm, WarrenMaxCm),
+            "nesting_ground"     => Loc.T("Colonial nesting: births on it and next to it cost no EP"),
+            _ => null,
+        };
 
         private static int Pct(float share) => Mathf.RoundToInt(share * 100f);
         private static string Signed(int n) => n > 0 ? "+" + n : n.ToString();
@@ -297,6 +323,115 @@ namespace NaturalHistory.World
                     by = w;
                 }
             return (share, by);
+        }
+
+        // ---------- Abilities: each kind of work has one of its own (BioworkDefinition.ability) ----------
+        // Read where the game decides the thing: Combat (spicules, hard shell, escape tunnels,
+        // ambush from a gator hole), TraitBonuses.Effects (tube reef, crinoid garden, coral reef,
+        // wallow), Upkeep (foram bank), Diets (bioturbated seabed), DisasterEffects (shell bank,
+        // beaver pond), TerrainStress and ColonyGroup.Stats (termite mound), EvolutionManager
+        // (nesting ground), FogOfWar (beehive, bat roost), UnitPanel (ant nest tunnels), and the web
+        // and the grotto as before (Snares, Sting). Each is for its owner's animals (the web's and
+        // grotto's for everyone else's), on its tile or, where said, next to it too.
+        public const float SmallCm = 5f; // ant nests and termite mounds shelter animals smaller than this
+        public const float WarrenMinCm = 5f, WarrenMaxCm = 50f; // burrow warrens: animals of this size go down them
+
+        private static bool Is(Biowork w, string ability) => w != null && w.Definition.ability == ability;
+
+        // `g`'s owner's work with `ability` on g's tile (around: or next to it)
+        private static Biowork Own(ColonyGroup g, string ability, bool around = false) => g?.Cell == null ? null : OwnAt(g.Owner, g.Cell, ability, around);
+        private static Biowork OwnAt(Player owner, HexCell cell, string ability, bool around)
+        {
+            if (Instance == null || owner == null || cell == null || Instance.works.Count == 0) return null;
+            if (Instance.At(cell) is Biowork w && Is(w, ability) && SameOwner(w.Owner, owner)) return w;
+            if (!around || HexGrid.Instance == null) return null;
+            foreach (var n in HexGrid.Instance.GetNeighbors(cell))
+                if (Instance.At(n) is Biowork m && Is(m, ability) && SameOwner(m.Owner, owner)) return m;
+            return null;
+        }
+        private static bool Small(ColonyGroup g) => g?.Definition != null && g.Definition.sizeCm < SmallCm;
+
+        // What its work does for `g` as item effects (TraitBonuses.Effects): a tube reef can't be
+        // swallowed whole nor ambushed in; a crinoid garden hides it; on a coral reef evolving costs
+        // half
+        public static TraitEffects EffectsFor(ColonyGroup g)
+        {
+            if (Instance == null || g?.Owner == null || g.Cell == null || Instance.works.Count == 0) return null;
+            var w = Instance.At(g.Cell);
+            if (w == null || !SameOwner(w.Owner, g.Owner)) return null;
+            switch (w.Definition.ability)
+            {
+                case "tube_reef":      return new TraitEffects { swallowImmune = true, ambushImmune = true };
+                case "crinoid_garden": return new TraitEffects { cloak = true };
+                case "coral_reef":     return new TraitEffects { evolveHalf = true };
+                case "ant_nest":       return Small(g) ? new TraitEffects { underAccess = true } : null;  // down into the nest
+                case "burrow_warren":  return Warren(g) ? new TraitEffects { underAccess = true } : null; // down a burrow
+                default:               return null;
+            }
+        }
+
+        // sponge_reef: whoever attacks one of its owner's animals on it is poisoned by the spicules
+        public static bool Spicules(ColonyGroup defender) => Own(defender, "sponge_reef") != null;
+        // brachiopod_bank: a hit can't kill one of its owner's animals on it that had more than 1 HP: it keeps 1
+        public static bool HardShell(ColonyGroup defender) => Own(defender, "brachiopod_bank") != null;
+        // gator_hole: its owner's animals strike from it by ambush
+        public static bool Lurks(ColonyGroup attacker) => Own(attacker, "gator_hole") != null;
+        // foram_bank: its owner's groups on it or next to it cost no upkeep
+        public static bool UpkeepFree(ColonyGroup g) => Own(g, "foram_bank", around: true) != null;
+        // bioturbated_seabed and beaver_pond: its owner's animals on it or next to it never go hungry
+        public static bool Nourishes(ColonyGroup g, HexCell cell) => g != null &&
+            (OwnAt(g.Owner, cell, "bioturbated_seabed", true) != null || OwnAt(g.Owner, cell, "beaver_pond", true) != null);
+        // termite_mound: its owner's small animals on it take no harm from ground or climate, and a turn's rest heals them to full
+        public static bool Climatized(ColonyGroup g, HexCell cell = null) => Small(g) && OwnAt(g.Owner, cell ?? g.Cell, "termite_mound", false) != null;
+        // wallow: its owner's animals on it are rid of poison and infection, and none takes hold
+        public static bool Bathes(ColonyGroup g) => Own(g, "wallow") != null;
+        // A turn's rest heals its owner's animal to full: a termite mound (small ones)
+        public static bool RestsFull(ColonyGroup g) => Climatized(g);
+        // nesting_ground: a birth on it or next to it costs its owner no EP
+        public static bool Nesting(ColonyGroup g) => Own(g, "nesting_ground", around: true) != null;
+
+        // shell_bank (tsunamis and storms) and beaver_pond (wildfire and floods): no harm from them
+        // to its owner's animals on it or next to it
+        public static bool Shields(ColonyGroup g, Phenomenon kind) =>
+            (kind is Phenomenon.Tsunami or Phenomenon.Tornado && Own(g, "shell_bank", around: true) != null)
+            || (kind is Phenomenon.Wildfire or Phenomenon.Flood && Own(g, "beaver_pond", around: true) != null);
+
+        // beehive: everything within ScoutReach of the player's hives is in their sight (FogOfWar)
+        public const int ScoutReach = 4, EchoReach = 3;
+        public static IEnumerable<HexCell> Scouted(Player player)
+        {
+            var grid = HexGrid.Instance;
+            if (Instance == null || grid == null || player == null) yield break;
+            foreach (var w in Instance.Of(player))
+                if (Is(w, "beehive")) foreach (var c in grid.GetCellsInRange(w.Cell, ScoutReach)) yield return c;
+        }
+        // bat_roost: hidden animals within EchoReach of the player's roosts are seen through (FogOfWar.Reveals)
+        public static bool Echoes(Player player, HexCell cell)
+        {
+            var territory = Territory.TerritoryManager.Instance;
+            if (Instance == null || player == null || cell == null || territory == null) return false;
+            foreach (var w in Instance.Of(player))
+                if (Is(w, "bat_roost") && territory.Distance(w.Cell, cell) <= EchoReach) return true;
+            return false;
+        }
+
+        // ant_nest and burrow_warren: built on the land but dug into the ground below it too, so
+        // the right-sized animals of their owner on it can go down into the underground there at
+        // any time (Niches.In: underAccess, EffectsFor), even where the rock is too hard elsewhere
+        public static bool DugUnder(HexCell cell) =>
+            Instance?.At(cell) is Biowork w && (Is(w, "ant_nest") || Is(w, "burrow_warren"));
+        private static bool Warren(ColonyGroup g) => g?.Definition != null && g.Definition.sizeCm >= WarrenMinCm && g.Definition.sizeCm <= WarrenMaxCm;
+
+        // ant_nest: a small animal of its owner on one goes through the tunnels to another of the
+        // owner's nests for an action (UnitPanel); the nests it can reach
+        public static List<HexCell> TunnelsFrom(ColonyGroup g)
+        {
+            var colonies = SpeciesColonies.Instance;
+            var list = new List<HexCell>();
+            if (!Small(g) || Own(g, "ant_nest") == null || colonies == null || !g.CanMove || g.IsBusy || !g.HasActions()) return list;
+            foreach (var w in Instance.Of(g.Owner))
+                if (Is(w, "ant_nest") && w.Cell != g.Cell && g.CanEnter(w.Cell) && colonies.OpenTo(w.Cell, g) && colonies.NicheFreeFor(w.Cell, g)) list.Add(w.Cell);
+            return list;
         }
 
         // Whether `hunter` wrecks the work: it is one whose builders are the work or live in it

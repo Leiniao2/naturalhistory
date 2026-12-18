@@ -175,7 +175,7 @@ namespace NaturalHistory.World
             bool onSurface = at == MapLayer.Surface || (e.shallowSea && ShallowSea(cell));
             return layer switch
             {
-                MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && !UnderView.Blocks(cell.Under) => Niche.Underground,
+                MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && (!UnderView.Blocks(cell.Under) || Bioworks.DugUnder(cell)) => Niche.Underground, // (an ant nest or warren digs through)
                 MapLayer.Sky when e.skyAccess && onSurface && !IsInsect(def) && UnderView.SkyOpenFor(g.Owner)
                     => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when e.shallowSea && ShallowSea(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,

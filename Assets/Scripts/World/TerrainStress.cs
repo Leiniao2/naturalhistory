@@ -24,6 +24,7 @@ namespace NaturalHistory.World
         public static float Of(ColonyGroup group, HexCell cell) =>
             group == null ? 0f
             : Territory.TerritoryManager.Instance?.CenterAt(cell) != null ? 0f
+            : Bioworks.Climatized(group, cell) ? 0f // a termite mound of its owner's, for a small animal
             : Adapted(group, cell) ? 0f
             : Of(group.Definition, cell, group.Layer);
 

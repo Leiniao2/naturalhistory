@@ -223,7 +223,7 @@ namespace NaturalHistory.World
         // Up in the sky a flier passes over any ground: water, land and summits alike
         public bool CanEnter(HexCell cell) =>
             Layer == MapLayer.Sky ? cell?.Terrain != null
-            : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
+            : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under) && !Bioworks.DugUnder(cell));
 
         // coldAdapted or mountainClimb (items' signature effects): a land animal goes up mountains too;
         // shallowSea: it wades and swims out into the shallow sea (at the surface)
@@ -349,6 +349,23 @@ namespace NaturalHistory.World
             t.legs.Add(MakeLeg(points, t.fly ? FlySpeed : TravelSpeed() * 1.6f));
             Begin(t);
             LastSteps = new[] { (Cell, target) };
+            Cell = target;
+            return true;
+        }
+
+        // Through its owner's ant nests' tunnels to another nest (Bioworks.TunnelsFrom), for an
+        // action, however far: underground, a quick run straight there
+        public bool TunnelTo(HexCell target)
+        {
+            if (!CanMove || IsBusy || target == null || target == Cell || !CanEnter(target) || !HasActions()) return false;
+            SpendActions(1);
+            var offset = GridStep(Cell, target);
+            var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight, new Vector3(offset.x, target.SurfaceHeight, offset.z) + Spot };
+            tripFrom = Cell;
+            var t = new Trip { destination = target };
+            t.legs.Add(MakeLeg(points, TravelSpeed() * 4f));
+            Begin(t);
+            LastSteps = System.Array.Empty<(HexCell, HexCell)>();
             Cell = target;
             return true;
         }

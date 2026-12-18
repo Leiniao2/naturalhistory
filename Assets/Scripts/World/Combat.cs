@@ -293,7 +293,7 @@ namespace NaturalHistory.World
             if (Abilities.Has(defender, Abilities.Spines)) hurt += 0.33f * f.dealt;
             if (Abilities.Has(defender, Abilities.ChemicalSpray)) hurt += 0.1f * attacker.MaxHp;
             if (f.dealt >= defender.Hp) { f.back = attacker.Loss(hurt, false); return f; } // no counterattack from the dead
-            f.ambush = (Abilities.Has(attacker, Abilities.Ambush) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
+            f.ambush = (Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
             float back = f.ambush || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
                                          * (1f + shield.counterBoost) * CounterTaken(attacker);
@@ -408,7 +408,13 @@ namespace NaturalHistory.World
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
             dealt = defender.Loss(dealt * guard); // no floor: protection has no cap
 
+            float hpBefore = defender.Hp;
             defender.Hp -= dealt;
+            if (defender.Hp <= 0f && hpBefore > 1f && Bioworks.HardShell(defender)) // a brachiopod bank: no killing it in one blow
+            {
+                defender.Hp = 1f;
+                notes.Add(Loc.F("the {0} held on in its shell bed", D));
+            }
             if (defender.Hp <= 0f && !defender.LimbShed && Abilities.Has(defender, Abilities.Autotomy))
             {
                 defender.Hp = 1f;
@@ -426,6 +432,7 @@ namespace NaturalHistory.World
             // touching the defender: what that costs the attacker, whether or not the defender survives
             float hurt = 0f;
             if (!predation && Abilities.Has(defender, Abilities.Poisonous)) Poison(attacker, A, notes);
+            else if (Bioworks.Spicules(defender)) Poison(attacker, A, notes); // a sponge reef's spicules
             if (AnimalActions.Repel(defender, attacker) is string repelled) notes.Add(repelled); // bitter blood, slime (AnimalActions)
             if (Abilities.Has(defender, Abilities.StingingCells)) { hurt += 0.25f * dealt; notes.Add(Loc.F("the {0} was stung", A)); }
             if (Abilities.Has(defender, Abilities.Spines)) { hurt += 0.33f * dealt; notes.Add(Loc.F("the {0} was pricked by the spines", A)); }
@@ -471,7 +478,7 @@ namespace NaturalHistory.World
 
             if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore) T(attacker, "subdue", defender);
 
-            bool ambush = (Abilities.Has(attacker, Abilities.Ambush) || (Cloaked(attacker) && !SeesThrough(defender))) && !attacker.ActedThisTurn;
+            bool ambush = (Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !attacker.ActedThisTurn; // a gator hole: from the water's edge
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune || AnimalActions.Alerted(defender))) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
             float back = ambush || roll || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
                                        * (1f + TraitBonuses.Effects(defender).counterBoost) * CounterTaken(attacker);

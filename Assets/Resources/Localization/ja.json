@@ -41479,6 +41479,98 @@
   {
    "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
    "v": "現在の時代より前に現れたあなたの種は EP の維持費がかからず、そこからの進化も EP がかからない。ただし、前の時代の種は「再現」で呼び戻せない。"
+  },
+  {
+   "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
+   "v": "管の隠れ家：ここにいる自分の動物は丸呑みされず、待ち伏せも受けない"
+  },
+  {
+   "k": "Spicules: whoever attacks your animals on it is poisoned",
+   "v": "骨片：ここにいる自分の動物を攻撃した者は毒を受ける"
+  },
+  {
+   "k": "Cradle of species: your groups on it evolve for half the EP",
+   "v": "種のゆりかご：ここにいる群れは半分の EP で進化する"
+  },
+  {
+   "k": "Crinoid forest: your animals on it are hidden from other players",
+   "v": "ウミユリの森：ここにいる自分の動物はほかのプレイヤーから見えない"
+  },
+  {
+   "k": "Foram ooze: your groups on it and next to it cost no upkeep",
+   "v": "有孔虫軟泥：ここと隣のマスにいる群れは維持費がかからない"
+  },
+  {
+   "k": "Hard shells: a single attack can't kill your animals on it (they keep 1 HP)",
+   "v": "硬い殻：ここにいる自分の動物は一度の攻撃では死なない（HP 1 が残る）"
+  },
+  {
+   "k": "Breakwater: your animals on it and next to it take no harm from tsunamis or storms",
+   "v": "防波堤：ここと隣のマスにいる自分の動物は津波や嵐の害を受けない"
+  },
+  {
+   "k": "Nutrient cycle: your animals on it and next to it never go hungry",
+   "v": "栄養循環：ここと隣のマスにいる自分の動物は飢えない"
+  },
+  {
+   "k": "Climate-controlled mound: your animals under {0} cm on it take no harm from the ground or the climate, and a turn's rest heals them to full",
+   "v": "空調付きの塚：ここにいる体長 {0} cm 未満の自分の動物は地形や気候の害を受けず、1 ターン休めば全回復する"
+  },
+  {
+   "k": "Nest below ground: your animals under {0} cm on it can go down into the ground at any time, and from one of your ant nests to another for an action",
+   "v": "地下の巣：ここにいる体長 {0} cm 未満の自分の動物はいつでも地下に潜れ、1 行動で自分のアリの巣から別の巣へ移れる"
+  },
+  {
+   "k": "Scout bees: everything within {0} tiles of it is in your sight",
+   "v": "偵察バチ：その周囲 {0} マス以内はすべて視界に入る"
+  },
+  {
+   "k": "Beaver pond: your animals on it and next to it take no harm from wildfire or floods and never go hungry",
+   "v": "ビーバーの池：ここと隣のマスにいる自分の動物は山火事や洪水の害を受けず、飢えない"
+  },
+  {
+   "k": "Ambush at the water hole: your animals strike from it by ambush",
+   "v": "水場の待ち伏せ：ここから仕掛ける攻撃はすべて待ち伏せになる"
+  },
+  {
+   "k": "Mud bath: your animals on it are rid of poison and infection, and take none",
+   "v": "泥浴び：ここにいる自分の動物は毒と感染が消え、新たにかからない"
+  },
+  {
+   "k": "Echolocation: hidden animals within {0} tiles of it are revealed",
+   "v": "エコーロケーション：その周囲 {0} マス以内の隠れた動物が見える"
+  },
+  {
+   "k": "Escape burrows: your animals of {0} to {1} cm on it can go down into the ground at any time",
+   "v": "逃げ穴：ここにいる体長 {0}〜{1} cm の自分の動物はいつでも地下に潜れる"
+  },
+  {
+   "k": "Colonial nesting: births on it and next to it cost no EP",
+   "v": "集団営巣：ここと隣のマスでの繁殖は EP がかからない"
+  },
+  {
+   "k": "Tunnel",
+   "v": "トンネル"
+  },
+  {
+   "k": "Through the tunnels to another of your ant nests, for an action",
+   "v": "トンネルを通って自分の別のアリの巣へ（1 行動）"
+  },
+  {
+   "k": "The {0} went through the tunnels",
+   "v": "{0}はトンネルを通った"
+  },
+  {
+   "k": "Click one of your ant nests to go to",
+   "v": "行き先のアリの巣をクリック"
+  },
+  {
+   "k": "the {0} held on in its shell bed",
+   "v": "{0}は殻の床で持ちこたえた"
+  },
+  {
+   "k": "{0} reproduced at a nesting ground: no EP spent",
+   "v": "{0}が営巣地で繁殖：EP は使わず"
   }
  ]
 }

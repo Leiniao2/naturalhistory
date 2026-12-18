@@ -54,10 +54,12 @@ namespace NaturalHistory.World
             if (g == null) return None;
             var items = Effects(g.Definition, g.Owner);
             var realm = RealmAbilities.For(g);
-            if (realm == null) return items;
+            var work = Bioworks.EffectsFor(g); // its owner's biowork on its tile (a tube reef, a crinoid garden...)
+            if (realm == null && work == null) return items;
             var sum = new TraitEffects();
             Add(sum, items);
-            Add(sum, realm);
+            if (realm != null) Add(sum, realm);
+            if (work != null) Add(sum, work);
             Cap(sum);
             return sum;
         }

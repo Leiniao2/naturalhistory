@@ -266,6 +266,14 @@ namespace NaturalHistory.World
             return true;
         }
 
+        // Through the ant nests' tunnels to another nest (Bioworks, ant_nest) and its niche there
+        public bool Tunnel(ColonyGroup group, HexCell to)
+        {
+            if (group == null || !group.TunnelTo(to)) return false;
+            Occupy(group);
+            return true;
+        }
+
         // Slips away to a neighbouring tile out of turn (Ink) and takes its niche there
         public bool Flee(ColonyGroup group, HexCell to)
         {

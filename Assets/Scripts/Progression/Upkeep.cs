@@ -38,6 +38,7 @@ namespace NaturalHistory.Progression
             if (g == null) return 0;
             if (RealmAbilities.UpkeepFree(g)) return 0; // canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers: where they stand
             if (g.Owner != null && TraitBonuses.OnPlace(g.Cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0; // its items: none on this ground
+            if (Bioworks.UpkeepFree(g)) return 0; // a foram bank of its owner's on or next to its tile
             int ep = Of(g.Definition, g.Owner);
             return WonderRewards.HalfUpkeep(g) ? (ep + 1) / 2 : ep;
         }

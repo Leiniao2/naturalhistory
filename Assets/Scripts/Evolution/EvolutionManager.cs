@@ -644,6 +644,7 @@ namespace NaturalHistory.Evolution
             if (e.kinBreedRefund && Combat.KinNear(g) > 0) return "{0} reproduced, helped by its kin: no EP spent";
             if (e.rainBreedFree && SkyLayer.Raining(g.Cell)) return "{0} reproduced in the rain: no EP spent";
             if (e.riverBreedFree && (g.Cell.HasRiver || g.Cell.Floodplain)) return "{0} reproduced on the river: no EP spent";
+            if (Bioworks.Nesting(g)) return "{0} reproduced at a nesting ground: no EP spent";
             return null;
         }
 

@@ -40423,6 +40423,98 @@
   {
    "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
    "v": "Ваши виды из периодов раньше текущего не требуют содержания в EP, и эволюция из них не стоит EP; но ни один вид прежнего периода нельзя вернуть «Возвращением»."
+  },
+  {
+   "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
+   "v": "Укрытие в трубках: ваших животных здесь нельзя проглотить целиком и атаковать из засады"
+  },
+  {
+   "k": "Spicules: whoever attacks your animals on it is poisoned",
+   "v": "Спикулы: напавший на ваших животных здесь отравляется"
+  },
+  {
+   "k": "Cradle of species: your groups on it evolve for half the EP",
+   "v": "Колыбель видов: ваши группы здесь эволюционируют за половину EP"
+  },
+  {
+   "k": "Crinoid forest: your animals on it are hidden from other players",
+   "v": "Лес морских лилий: ваши животные здесь скрыты от других игроков"
+  },
+  {
+   "k": "Foram ooze: your groups on it and next to it cost no upkeep",
+   "v": "Фораминиферовый ил: ваши группы здесь и рядом не требуют содержания"
+  },
+  {
+   "k": "Hard shells: a single attack can't kill your animals on it (they keep 1 HP)",
+   "v": "Твёрдые раковины: одна атака не может убить ваших животных здесь (остаётся 1 ОЗ)"
+  },
+  {
+   "k": "Breakwater: your animals on it and next to it take no harm from tsunamis or storms",
+   "v": "Волнолом: ваши животные здесь и рядом не страдают от цунами и бурь"
+  },
+  {
+   "k": "Nutrient cycle: your animals on it and next to it never go hungry",
+   "v": "Круговорот питательных веществ: ваши животные здесь и рядом никогда не голодают"
+  },
+  {
+   "k": "Climate-controlled mound: your animals under {0} cm on it take no harm from the ground or the climate, and a turn's rest heals them to full",
+   "v": "Холм с климат-контролем: ваши животные короче {0} см здесь не страдают от местности и климата, а ход отдыха полностью их лечит"
+  },
+  {
+   "k": "Nest below ground: your animals under {0} cm on it can go down into the ground at any time, and from one of your ant nests to another for an action",
+   "v": "Подземное гнездо: ваши животные короче {0} см здесь могут в любой момент уйти под землю и за одно действие перейти из одного вашего муравейника в другой"
+  },
+  {
+   "k": "Scout bees: everything within {0} tiles of it is in your sight",
+   "v": "Пчёлы-разведчицы: всё в пределах {0} клеток у вас на виду"
+  },
+  {
+   "k": "Beaver pond: your animals on it and next to it take no harm from wildfire or floods and never go hungry",
+   "v": "Бобровый пруд: ваши животные здесь и рядом не страдают от пожаров и наводнений и никогда не голодают"
+  },
+  {
+   "k": "Ambush at the water hole: your animals strike from it by ambush",
+   "v": "Засада у водопоя: ваши животные нападают отсюда из засады"
+  },
+  {
+   "k": "Mud bath: your animals on it are rid of poison and infection, and take none",
+   "v": "Грязевая ванна: ваши животные здесь избавляются от яда и инфекции и не заражаются"
+  },
+  {
+   "k": "Echolocation: hidden animals within {0} tiles of it are revealed",
+   "v": "Эхолокация: скрытые животные в пределах {0} клеток видны"
+  },
+  {
+   "k": "Escape burrows: your animals of {0} to {1} cm on it can go down into the ground at any time",
+   "v": "Норы для бегства: ваши животные длиной от {0} до {1} см здесь могут в любой момент уйти под землю"
+  },
+  {
+   "k": "Colonial nesting: births on it and next to it cost no EP",
+   "v": "Колониальное гнездование: размножение здесь и рядом не стоит EP"
+  },
+  {
+   "k": "Tunnel",
+   "v": "Тоннель"
+  },
+  {
+   "k": "Through the tunnels to another of your ant nests, for an action",
+   "v": "По тоннелям в другой ваш муравейник, за одно действие"
+  },
+  {
+   "k": "The {0} went through the tunnels",
+   "v": "{0} прошёл по тоннелям"
+  },
+  {
+   "k": "Click one of your ant nests to go to",
+   "v": "Нажмите на муравейник, куда идти"
+  },
+  {
+   "k": "the {0} held on in its shell bed",
+   "v": "{0} удержался в своей ракушечной банке"
+  },
+  {
+   "k": "{0} reproduced at a nesting ground: no EP spent",
+   "v": "{0} размножился на гнездовье: EP не потрачены"
   }
  ]
 }

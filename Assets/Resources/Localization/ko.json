@@ -39731,6 +39731,98 @@
   {
    "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
    "v": "현재 시대 이전에 나타난 내 종은 EP 유지비가 없고, 그 종에서 진화할 때도 EP가 들지 않는다. 대신 이전 시대의 종은 \"재현\"으로 되살릴 수 없다."
+  },
+  {
+   "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
+   "v": "관 속 피난처: 여기 있는 내 동물은 통째로 삼켜지지 않고 매복도 당하지 않는다"
+  },
+  {
+   "k": "Spicules: whoever attacks your animals on it is poisoned",
+   "v": "골편: 여기 있는 내 동물을 공격한 자는 중독된다"
+  },
+  {
+   "k": "Cradle of species: your groups on it evolve for half the EP",
+   "v": "종의 요람: 여기 있는 무리는 절반의 EP로 진화한다"
+  },
+  {
+   "k": "Crinoid forest: your animals on it are hidden from other players",
+   "v": "바다나리 숲: 여기 있는 내 동물은 다른 플레이어에게 보이지 않는다"
+  },
+  {
+   "k": "Foram ooze: your groups on it and next to it cost no upkeep",
+   "v": "유공충 연니: 여기와 이웃 칸의 무리는 유지비가 들지 않는다"
+  },
+  {
+   "k": "Hard shells: a single attack can't kill your animals on it (they keep 1 HP)",
+   "v": "단단한 껍데기: 여기 있는 내 동물은 한 번의 공격으로 죽지 않는다(HP 1이 남는다)"
+  },
+  {
+   "k": "Breakwater: your animals on it and next to it take no harm from tsunamis or storms",
+   "v": "방파제: 여기와 이웃 칸의 내 동물은 해일과 폭풍의 피해를 입지 않는다"
+  },
+  {
+   "k": "Nutrient cycle: your animals on it and next to it never go hungry",
+   "v": "영양 순환: 여기와 이웃 칸의 내 동물은 굶지 않는다"
+  },
+  {
+   "k": "Climate-controlled mound: your animals under {0} cm on it take no harm from the ground or the climate, and a turn's rest heals them to full",
+   "v": "냉난방 둔덕: 여기 있는 몸길이 {0}cm 미만의 내 동물은 지형과 기후의 피해를 입지 않고, 한 턴 쉬면 모두 회복한다"
+  },
+  {
+   "k": "Nest below ground: your animals under {0} cm on it can go down into the ground at any time, and from one of your ant nests to another for an action",
+   "v": "땅속 둥지: 여기 있는 몸길이 {0}cm 미만의 내 동물은 언제든 땅속으로 들어갈 수 있고, 행동 하나로 내 개미집에서 다른 개미집으로 간다"
+  },
+  {
+   "k": "Scout bees: everything within {0} tiles of it is in your sight",
+   "v": "정찰벌: 주변 {0}칸 안은 모두 시야에 들어온다"
+  },
+  {
+   "k": "Beaver pond: your animals on it and next to it take no harm from wildfire or floods and never go hungry",
+   "v": "비버 연못: 여기와 이웃 칸의 내 동물은 산불과 홍수의 피해를 입지 않고 굶지 않는다"
+  },
+  {
+   "k": "Ambush at the water hole: your animals strike from it by ambush",
+   "v": "물웅덩이 매복: 내 동물이 여기서 하는 공격은 모두 매복이다"
+  },
+  {
+   "k": "Mud bath: your animals on it are rid of poison and infection, and take none",
+   "v": "진흙 목욕: 여기 있는 내 동물은 독과 감염이 사라지고 새로 걸리지 않는다"
+  },
+  {
+   "k": "Echolocation: hidden animals within {0} tiles of it are revealed",
+   "v": "반향정위: 주변 {0}칸 안의 숨은 동물이 드러난다"
+  },
+  {
+   "k": "Escape burrows: your animals of {0} to {1} cm on it can go down into the ground at any time",
+   "v": "탈출 굴: 여기 있는 몸길이 {0}~{1}cm의 내 동물은 언제든 땅속으로 들어갈 수 있다"
+  },
+  {
+   "k": "Colonial nesting: births on it and next to it cost no EP",
+   "v": "집단 번식지: 여기와 이웃 칸에서의 번식은 EP가 들지 않는다"
+  },
+  {
+   "k": "Tunnel",
+   "v": "굴 통과"
+  },
+  {
+   "k": "Through the tunnels to another of your ant nests, for an action",
+   "v": "굴을 지나 내 다른 개미집으로 (행동 하나)"
+  },
+  {
+   "k": "The {0} went through the tunnels",
+   "v": "{0}이(가) 굴을 지나갔다"
+  },
+  {
+   "k": "Click one of your ant nests to go to",
+   "v": "갈 개미집을 클릭하세요"
+  },
+  {
+   "k": "the {0} held on in its shell bed",
+   "v": "{0}이(가) 껍데기 바닥에서 버텼다"
+  },
+  {
+   "k": "{0} reproduced at a nesting ground: no EP spent",
+   "v": "{0}이(가) 번식지에서 번식했다: EP를 쓰지 않음"
   }
  ]
 }

@@ -7,13 +7,14 @@
       "lore": "Tube reefs were built at the very end of the Ediacaran, around 550 million years ago, by small animals such as Cloudina that secreted stacked, cone-in-cone tubes of calcium carbonate, together with the goblet-shaped Namacalathus. The tubes, only millimetres wide, grew upwards and budded off one another, and in Namibia they were bound with microbial mats into thickets and small reef mounds metres across. They are the oldest known reefs in which animals played a part. Some Cloudina tubes carry tiny bore holes, a sign that predators were already at work, which may be why a mineral tube and a crowded thicket were worth building. Most of these builders vanished around the start of the Cambrian.",
       "groups": ["Tubular animal"],
       "terrains": ["SaltWater"],
-      "defense": 0.25,
+      "defense": 0,
       "income": 0,
       "heal": 1,
       "feeds": ["Filter feeder", "Detritivore"],
-      "clusterIncome": 1,
-      "clusterDefense": 0.05,
-      "wreckable": true
+      "clusterIncome": 0,
+      "clusterDefense": 0,
+      "wreckable": true,
+      "ability": "tube_reef"
     },
     {
       "id": "sponge_reef",
@@ -22,12 +23,13 @@
       "lore": "Sponge reefs grow where sponges build rigid frameworks on the seabed. In the early Cambrian, archaeocyathans, cup-shaped sponges with double porous walls, joined microbes to build the first great animal reefs, in Siberia, South Australia and elsewhere, before they disappeared within the Cambrian. Much later, siliceous sponges built vast reef belts along the northern shores of the Tethys in the Jurassic, from Spain to Poland, and living reefs of glass sponges, a kind long thought extinct, were discovered off British Columbia in 1987. A sponge pumps many times its own volume of water each day through its pores, filtering out bacteria and fine particles, and its canals and the crevices between sponges shelter shrimps, worms, brittle stars and young fish.",
       "groups": ["Sponge", "Demosponge", "Archaeocyath"],
       "terrains": ["SaltWater"],
-      "defense": 0.2,
-      "income": 1,
+      "defense": 0,
+      "income": 0,
       "heal": 1,
       "feeds": ["Filter feeder", "Detritivore"],
-      "clusterIncome": 1,
-      "wreckable": true
+      "clusterIncome": 0,
+      "wreckable": true,
+      "ability": "sponge_reef"
     },
     {
       "id": "coral_reef",
@@ -36,15 +38,16 @@
       "lore": "A coral reef is built by colonies of tiny polyps that lay down skeletons of calcium carbonate, each generation growing on the remains of the last, with coralline algae cementing the whole together. The first reef-building corals, the tabulate and rugose corals, appeared in the Ordovician and built reefs alongside sponges for some 200 million years, but both died out at the end of the Permian; the stony corals that build reefs today arose in the Triassic. Most reef corals carry single-celled algae in their tissues that feed them with the products of photosynthesis, letting them grow fast in clear, warm, nutrient-poor water. Coral reefs cover well under one percent of the seafloor yet shelter perhaps a quarter of all marine species, from parrotfish and moray eels to giant clams, and the Great Barrier Reef is the largest structure built by living things.",
       "groups": ["Coral", "Coralomorph", "Rugose coral", "Tabulate coral", "Stony coral"],
       "terrains": ["SaltWater"],
-      "defense": 0.3,
-      "income": 1,
+      "defense": 0,
+      "income": 0,
       "heal": 1,
       "feeds": ["Filter feeder", "Herbivore", "Detritivore", "Omnivore"],
-      "clusterIncome": 1,
-      "clusterDefense": 0.05,
+      "clusterIncome": 0,
+      "clusterDefense": 0,
       "minTemp": 18,
       "maxTemp": 31,
-      "wreckable": true
+      "wreckable": true,
+      "ability": "coral_reef"
     },
     {
       "id": "crinoid_garden",
@@ -54,11 +57,12 @@
       "groups": ["Crinoid", "Bryozoan"],
       "terrains": ["SaltWater"],
       "defense": 0,
-      "income": 2,
+      "income": 0,
       "heal": 1,
       "feeds": ["Filter feeder"],
-      "clusterIncome": 1,
-      "wreckable": true
+      "clusterIncome": 0,
+      "wreckable": true,
+      "ability": "crinoid_garden"
     },
     {
       "id": "foram_bank",
@@ -67,13 +71,14 @@
       "lore": "Nummulites are giant single-celled foraminifera that built flat, coin-shaped shells of calcium carbonate, divided inside into hundreds of tiny chambers along a spiral; some grew several centimetres across, enormous for a single cell. They thrived in the warm, shallow seas of the Tethys in the Paleogene, especially the Eocene, probably helped by symbiotic algae in their shells, and their shells piled up into banks that stretched for hundreds of kilometres. The nummulitic limestone they formed runs from Spain through Egypt to the Himalayas, and the Great Pyramids of Giza were built of it; the Greek geographer Strabo took the fossils for petrified lentils left over from the workers' meals. A few small relatives of the nummulites still live in the Indo-Pacific today.",
       "groups": ["Foraminifer"],
       "terrains": ["SaltWater"],
-      "defense": 0.1,
-      "income": 2,
+      "defense": 0,
+      "income": 0,
       "heal": 1,
       "feeds": ["Detritivore"],
-      "clusterIncome": 1,
+      "clusterIncome": 0,
       "minTemp": 15,
-      "wreckable": true
+      "wreckable": true,
+      "ability": "foram_bank"
     },
     {
       "id": "brachiopod_bank",
@@ -82,12 +87,13 @@
       "lore": "Brachiopods, or lamp shells, look like clams but form a separate group: their two valves lie top and bottom rather than left and right, and they filter food with a coiled, ciliated feeding organ called a lophophore. They appeared in the Cambrian and dominated the Paleozoic seafloor, crowding into dense banks, some anchored by a fleshy stalk, others resting on the mud or propped up on long spines like the productids. In the Permian, odd lyttoniids such as Leptodus, with flattened, leaf-like shells, even built reefs in the Tethys. The end-Permian extinction devastated them, and bivalves have ruled shelly seafloors ever since, yet a few, such as Lingula, have changed remarkably little since the early Paleozoic and still live in muddy burrows.",
       "groups": ["Lingulid brachiopod", "Spiriferid brachiopod", "Productid brachiopod", "Orthide brachiopod", "Pentamerid brachiopod", "Strophomenid brachiopod"],
       "terrains": ["SaltWater"],
-      "defense": 0.3,
-      "income": 1,
+      "defense": 0,
+      "income": 0,
       "heal": 1,
       "feeds": ["Filter feeder"],
-      "clusterDefense": 0.05,
-      "wreckable": true
+      "clusterDefense": 0,
+      "wreckable": true,
+      "ability": "brachiopod_bank"
     },
     {
       "id": "shell_bank",
@@ -97,14 +103,15 @@
       "groups": ["Rudist", "Giant clam", "Scallop", "Early bivalve"],
       "tags": ["Bivalve"],
       "terrains": ["SaltWater", "FreshWater"],
-      "defense": 0.35,
+      "defense": 0,
       "income": 0,
-      "heal": 1.5,
+      "heal": 1,
       "feeds": ["Filter feeder"],
-      "clusterDefense": 0.05,
+      "clusterDefense": 0,
       "minTemp": -2,
       "maxTemp": 34,
-      "wreckable": true
+      "wreckable": true,
+      "ability": "shell_bank"
     },
     {
       "id": "bioturbated_seabed",
@@ -113,11 +120,12 @@
       "lore": "Before the Cambrian, much of the seafloor was sealed by tough microbial mats, and animals grazed on them or burrowed only just beneath. Early in the Cambrian, worms and other animals began to dig deeper and in every direction, churning the sediment; this Cambrian substrate revolution, also called the agronomic revolution, let oxygen into the mud, recycled nutrients and broke up the mat world, driving out animals that depended on it. Trace fossils record the change, from Treptichnus pedum, the branching burrow that marks the base of the Cambrian, to the dense box-work burrows of Thalassinoides in later seas. Today worms, shrimps, clams and sea cucumbers still turn over the seabed and the beds of lakes and rivers, and lugworms leave their coiled casts on muddy shores.",
       "tags": ["Burrower"],
       "terrains": ["SaltWater", "FreshWater"],
-      "defense": 0.25,
-      "income": 1,
+      "defense": 0,
+      "income": 0,
       "heal": 1,
       "feeds": ["Detritivore", "Filter feeder"],
-      "clusterIncome": 1
+      "clusterIncome": 0,
+      "ability": "bioturbated_seabed"
     },
     {
       "id": "termite_mound",
@@ -126,13 +134,14 @@
       "lore": "Some termites build great mounds of soil cemented with saliva and dung, in parts of Africa several metres tall. Inside the mounds of the fungus-farming termites of Africa and Asia, the colony grows a Termitomyces fungus on combs of chewed plant matter; the fungus breaks down tough plant material that the termites then eat. A network of tunnels and air shafts uses wind and daily changes in temperature to exchange gases with the outside, keeping the nest breathable, though how far it also steadies the temperature is still debated. Termites are social relatives of cockroaches, first known from the Cretaceous, and their mounds create islands of richer soil that support trees on the savanna; aardvarks and pangolins feed on them, and abandoned mounds become dens for many other animals.",
       "groups": ["Termite"],
       "terrains": ["Land"],
-      "defense": 0.2,
-      "income": 3,
+      "defense": 0,
+      "income": 0,
       "heal": 1,
       "feeds": ["Detritivore", "Herbivore"],
-      "clusterIncome": -1,
+      "clusterIncome": 0,
       "minTemp": 15,
-      "wreckable": true
+      "wreckable": true,
+      "ability": "termite_mound"
     },
     {
       "id": "ant_nest",
@@ -141,14 +150,15 @@
       "lore": "An ant nest is a network of galleries and chambers dug by workers, with separate rooms for the queen, eggs, larvae and stored food, sometimes reaching several metres below ground. Ants evolved from wasps in the Cretaceous, and the oldest known are preserved in amber about 100 million years old. The leafcutter ants of the Americas carry cut leaves into the nest to feed a fungus that they cultivate and that in turn feeds their larvae, a farming partnership tens of millions of years old in their lineage; a single colony can hold millions of ants and move tonnes of soil. Ant nests aerate and enrich the soil and spread seeds, and they host many guests, from beetles to the caterpillars of some butterflies, that live among the ants, while the workers defend the nest fiercely with bites and stings.",
       "groups": ["Ant"],
       "terrains": ["Land"],
-      "defense": 0.25,
-      "income": 2,
+      "defense": 0,
+      "income": 0,
       "heal": 1,
       "feeds": ["Omnivore", "Herbivore"],
-      "clusterIncome": -1,
-      "clusterDefense": -0.05,
+      "clusterIncome": 0,
+      "clusterDefense": 0,
       "minTemp": 0,
-      "wreckable": true
+      "wreckable": true,
+      "ability": "ant_nest"
     },
     {
       "id": "beehive",
@@ -158,13 +168,14 @@
       "groups": ["Bee"],
       "terrains": ["Land"],
       "defense": 0,
-      "income": 3,
-      "heal": 1.5,
+      "income": 0,
+      "heal": 1,
       "feeds": ["Omnivore", "Herbivore"],
-      "clusterIncome": -1,
+      "clusterIncome": 0,
       "minTemp": -10,
       "maxTemp": 36,
-      "wreckable": true
+      "wreckable": true,
+      "ability": "beehive"
     },
     {
       "id": "spider_web",
@@ -175,13 +186,14 @@
       "species": ["attercopus_fimbriunguis"],
       "terrains": ["Land"],
       "defense": 0,
-      "income": 1,
+      "income": 0,
       "heal": 1,
       "feeds": [],
       "snare": true,
-      "clusterIncome": -1,
+      "clusterIncome": 0,
       "minTemp": -5,
-      "wreckable": true
+      "wreckable": true,
+      "ability": "spider_web"
     },
     {
       "id": "glowworm_grotto",
@@ -190,15 +202,16 @@
       "lore": "In the caves and damp, shaded gullies of New Zealand, larvae of the fungus gnat Arachnocampa luminosa hang from the ceiling in their thousands, each lying in a mucus tube and letting down dozens of silk threads beaded with sticky droplets. A light organ at the tail end of the larva glows blue-green through a reaction between luciferin and the enzyme luciferase, and small flying insects, many hatching from the stream below, are drawn towards the lights and caught in the threads. Hungry larvae are reported to glow brighter. The larvae grow for many months before pupating, and the short-lived adults lack working mouthparts. Related Arachnocampa species live in eastern Australia, and the most famous colonies, in New Zealand's Waitomo Caves, draw visitors from around the world.",
       "species": ["arachnocampa_luminosa"],
       "terrains": ["Land"],
-      "defense": 0.1,
-      "income": 1,
+      "defense": 0,
+      "income": 0,
       "heal": 1,
       "feeds": [],
       "sting": 0.1,
-      "clusterIncome": -1,
+      "clusterIncome": 0,
       "minTemp": 0,
       "maxTemp": 28,
-      "wreckable": true
+      "wreckable": true,
+      "ability": "glowworm_grotto"
     },
     {
       "id": "beaver_pond",
@@ -206,13 +219,14 @@
       "description": "Beaver ponds form where beavers fell trees and pile branches, stones and mud across a stream into a dam, flooding the land behind to make a safe pond around their lodge, whose entrance lies underwater. The ponds trap silt, raise the water table and create wetlands for fish, frogs, insects and birds; the longest known dam, in Canada's Wood Buffalo National Park, is about 850 m long. The bear-sized giant beaver Castoroides of Ice Age North America lived in such wetlands but probably did not fell trees.",
       "lore": "Beavers fell trees with their ever-growing incisors and pile branches, stones and mud across streams into dams, some hundreds of metres long, raising the water into a pond deep enough not to freeze to the bottom. In the pond they build a lodge of sticks and mud with underwater entrances, safe from wolves, and sink a store of branches beside it for the winter. The pond slows floods, traps sediment, raises the water table and creates a wetland rich in insects, fish, frogs, waterbirds and moose that can outlast the beavers by decades. The giant beaver Castoroides of Quaternary North America was as heavy as a black bear, though it probably did not fell trees or build dams, and much earlier the Jurassic Castorocauda swam like a beaver without being related to one.",
       "species": ["castoroides_ohioensis", "castorocauda_lutrasimilis"],
-      "terrains": ["FreshWater", "Wetland", "Plain"],
-      "defense": 0.15,
-      "income": 1,
-      "heal": 1.5,
+      "terrains": ["FreshWater", "Wetland", "River"],
+      "defense": 0,
+      "income": 0,
+      "heal": 1,
       "feeds": ["Herbivore", "Omnivore", "Filter feeder", "Detritivore"],
-      "clusterIncome": 1,
-      "maxTemp": 24
+      "clusterIncome": 0,
+      "maxTemp": 24,
+      "ability": "beaver_pond"
     },
     {
       "id": "gator_hole",
@@ -221,13 +235,14 @@
       "lore": "In the Everglades of Florida, American alligators clear depressions in the marsh with their snouts, tails and bodies, pulling out plants and mud to keep a pool of open water. In the dry season, when the surrounding marsh dries out, these gator holes are often the only water for kilometres, and fish, turtles, snails, wading birds and mammals crowd into them; the alligator eats some of its visitors, but many survive until the rains return and then repopulate the marsh. The mud piled up around the rim becomes raised ground where trees and shrubs take root, giving nesting sites to birds. Crocodilians first appeared in the Cretaceous, and other species, such as Nile crocodiles, likewise dig burrows and pools that hold water through droughts.",
       "groups": ["Crocodilian"],
       "terrains": ["FreshWater", "Wetland"],
-      "defense": 0.2,
-      "income": 1,
-      "heal": 1.5,
+      "defense": 0,
+      "income": 0,
+      "heal": 1,
       "feeds": ["*"],
-      "clusterIncome": -1,
-      "clusterDefense": -0.05,
-      "minTemp": 12
+      "clusterIncome": 0,
+      "clusterDefense": 0,
+      "minTemp": 12,
+      "ability": "gator_hole"
     },
     {
       "id": "wallow",
@@ -238,9 +253,10 @@
       "species": ["bison_priscus"],
       "terrains": ["Land", "FreshWater", "Wetland"],
       "defense": 0,
-      "income": 1,
-      "heal": 1.5,
-      "feeds": ["Herbivore", "Omnivore"]
+      "income": 0,
+      "heal": 1,
+      "feeds": ["Herbivore", "Omnivore"],
+      "ability": "wallow"
     },
     {
       "id": "bat_roost",
@@ -249,12 +265,13 @@
       "lore": "Bats spend the day hanging upside down in caves, mines, hollow trees and roof spaces, sometimes in enormous numbers: in summer Bracken Cave in Texas holds millions of Mexican free-tailed bats, perhaps the largest gathering of mammals on Earth. Clustering together keeps them and their young warm. Their droppings, guano, build up into deep heaps on the cave floor that feed a whole community of beetles, mites, millipedes, fungi and bacteria, some of them found nowhere else. Bats were already flying in the early Eocene of the Paleogene, about 52 million years ago, as Onychonycteris shows, and its near contemporary Icaronycteris could probably echolocate. Some caves hold layers of guano thousands of years old, which record past climates and were once mined as fertiliser.",
       "groups": ["Bat"],
       "terrains": ["Land"],
-      "defense": 0.15,
-      "income": 2,
-      "heal": 1.5,
+      "defense": 0,
+      "income": 0,
+      "heal": 1,
       "feeds": ["Detritivore"],
-      "clusterIncome": 1,
-      "minTemp": -5
+      "clusterIncome": 0,
+      "minTemp": -5,
+      "ability": "bat_roost"
     },
     {
       "id": "burrow_warren",
@@ -264,11 +281,12 @@
       "tags": ["Burrower"],
       "species": ["lystrosaurus_murrayi"],
       "terrains": ["Land"],
-      "defense": 0.4,
+      "defense": 0,
       "income": 0,
-      "heal": 1.5,
+      "heal": 1,
       "feeds": [],
-      "clusterDefense": 0.05
+      "clusterDefense": 0,
+      "ability": "burrow_warren"
     },
     {
       "id": "nesting_ground",
@@ -277,12 +295,13 @@
       "lore": "Many animals nest in colonies, where safety in numbers and shared information about food outweigh the crowding. The hadrosaur Maiasaura, the good mother lizard, nested in colonies in the Late Cretaceous near Choteau in Montana, where bowl-shaped mud nests spaced roughly an adult's length apart held eggs and young; the hatchlings' poorly formed leg joints suggest they stayed in the nest and were fed by their parents, though this is debated. Today flamingos raise mud-mound nests by the thousand on the shores of soda lakes, and penguins, gannets and terns pack onto islands. Their droppings, washed into the water, fertilise it and fuel blooms of plankton and algae that feed fish and the birds themselves; the guano islands of Peru were once mined for it on a vast scale.",
       "species": ["maiasaura_peeblesorum"],
       "terrains": ["Land"],
-      "defense": 0.1,
-      "income": 1,
-      "heal": 2,
+      "defense": 0,
+      "income": 0,
+      "heal": 1,
       "feeds": ["Filter feeder"],
-      "clusterDefense": 0.05,
-      "groups": ["Flamingo"]
+      "clusterDefense": 0,
+      "groups": ["Flamingo"],
+      "ability": "nesting_ground"
     }
   ]
 }

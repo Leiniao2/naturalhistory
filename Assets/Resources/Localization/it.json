@@ -39827,6 +39827,98 @@
   {
    "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
    "v": "Le tue specie di periodi precedenti a quello attuale non hanno mantenimento in EP, ed evolvere da esse non costa EP; ma nessuna specie di un periodo precedente può tornare con Ricomparsa."
+  },
+  {
+   "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
+   "v": "Rifugio nei tubi: i tuoi animali qui non possono essere inghiottiti interi né subire imboscate"
+  },
+  {
+   "k": "Spicules: whoever attacks your animals on it is poisoned",
+   "v": "Spicole: chi attacca i tuoi animali qui viene avvelenato"
+  },
+  {
+   "k": "Cradle of species: your groups on it evolve for half the EP",
+   "v": "Culla delle specie: i tuoi gruppi qui evolvono per metà degli EP"
+  },
+  {
+   "k": "Crinoid forest: your animals on it are hidden from other players",
+   "v": "Foresta di crinoidi: i tuoi animali qui sono nascosti agli altri giocatori"
+  },
+  {
+   "k": "Foram ooze: your groups on it and next to it cost no upkeep",
+   "v": "Fango a foraminiferi: i tuoi gruppi qui e accanto non costano mantenimento"
+  },
+  {
+   "k": "Hard shells: a single attack can't kill your animals on it (they keep 1 HP)",
+   "v": "Gusci duri: un solo attacco non può uccidere i tuoi animali qui (restano con 1 PV)"
+  },
+  {
+   "k": "Breakwater: your animals on it and next to it take no harm from tsunamis or storms",
+   "v": "Frangiflutti: i tuoi animali qui e accanto non subiscono danni da tsunami o tempeste"
+  },
+  {
+   "k": "Nutrient cycle: your animals on it and next to it never go hungry",
+   "v": "Ciclo dei nutrienti: i tuoi animali qui e accanto non soffrono mai la fame"
+  },
+  {
+   "k": "Climate-controlled mound: your animals under {0} cm on it take no harm from the ground or the climate, and a turn's rest heals them to full",
+   "v": "Termitaio climatizzato: i tuoi animali sotto i {0} cm qui non subiscono danni da terreno o clima, e un turno di riposo li cura del tutto"
+  },
+  {
+   "k": "Nest below ground: your animals under {0} cm on it can go down into the ground at any time, and from one of your ant nests to another for an action",
+   "v": "Nido sotterraneo: i tuoi animali sotto i {0} cm qui possono scendere sottoterra in qualsiasi momento, e passare da un tuo formicaio a un altro per un'azione"
+  },
+  {
+   "k": "Scout bees: everything within {0} tiles of it is in your sight",
+   "v": "Api esploratrici: tutto entro {0} caselle è alla tua vista"
+  },
+  {
+   "k": "Beaver pond: your animals on it and next to it take no harm from wildfire or floods and never go hungry",
+   "v": "Stagno dei castori: i tuoi animali qui e accanto non subiscono danni da incendi o alluvioni e non soffrono mai la fame"
+  },
+  {
+   "k": "Ambush at the water hole: your animals strike from it by ambush",
+   "v": "Agguato alla pozza: i tuoi animali attaccano da qui con un agguato"
+  },
+  {
+   "k": "Mud bath: your animals on it are rid of poison and infection, and take none",
+   "v": "Bagno di fango: i tuoi animali qui si liberano di veleno e infezioni, e non ne prendono"
+  },
+  {
+   "k": "Echolocation: hidden animals within {0} tiles of it are revealed",
+   "v": "Ecolocalizzazione: gli animali nascosti entro {0} caselle vengono scoperti"
+  },
+  {
+   "k": "Escape burrows: your animals of {0} to {1} cm on it can go down into the ground at any time",
+   "v": "Tane di fuga: i tuoi animali da {0} a {1} cm qui possono scendere sottoterra in qualsiasi momento"
+  },
+  {
+   "k": "Colonial nesting: births on it and next to it cost no EP",
+   "v": "Nidificazione coloniale: riprodursi qui e accanto non costa EP"
+  },
+  {
+   "k": "Tunnel",
+   "v": "Galleria"
+  },
+  {
+   "k": "Through the tunnels to another of your ant nests, for an action",
+   "v": "Per le gallerie verso un altro tuo formicaio, per un'azione"
+  },
+  {
+   "k": "The {0} went through the tunnels",
+   "v": "{0} è passato per le gallerie"
+  },
+  {
+   "k": "Click one of your ant nests to go to",
+   "v": "Clicca sul formicaio dove andare"
+  },
+  {
+   "k": "the {0} held on in its shell bed",
+   "v": "il {0} ha resistito nel suo banco di conchiglie"
+  },
+  {
+   "k": "{0} reproduced at a nesting ground: no EP spent",
+   "v": "{0} si è riprodotto in una colonia di nidificazione: nessun EP speso"
   }
  ]
 }

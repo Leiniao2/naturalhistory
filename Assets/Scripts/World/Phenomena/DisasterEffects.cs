@@ -123,6 +123,7 @@ namespace NaturalHistory.World
             foreach (var g in groups)
             {
                 if (RealmAbilities.Has(g.Owner, RealmAbilities.NoDisasters)) continue; // kellwasser_survivors
+                if (Bioworks.Shields(g, kind)) continue; // a shell bank or beaver pond of its owner's on or next to its tile
                 float share = LossFor(kind, g, impact);
                 if (share <= 0f) continue; // out of its reach: not hit, not a survivor either
                 var e = TraitBonuses.Effects(g);

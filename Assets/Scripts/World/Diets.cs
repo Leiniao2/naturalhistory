@@ -23,7 +23,8 @@ namespace NaturalHistory.World
             && Territory.TerritoryManager.Instance?.CenterAt(cell) == null && !RealmAbilities.FedNearCenter(g, cell) // billabongs: next to one's own too
             && !FoodWeb.HasFood(g.Definition, cell, SpeciesColonies.Instance, g)
             && !EatsFungi(g, cell)
-            && !RealmAbilities.FedWithin(g, cell); // serengeti: food it sees within two tiles
+            && !RealmAbilities.FedWithin(g, cell) // serengeti: food it sees within two tiles
+            && !Bioworks.Nourishes(g, cell); // a bioturbated seabed of its owner's on or next to it
 
         // An item's signature effect (TraitEffects.fungusFood): fungi on or next to its tile feed it
         private static bool EatsFungi(ColonyGroup g, HexCell cell)

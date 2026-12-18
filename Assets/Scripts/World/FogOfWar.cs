@@ -215,7 +215,8 @@ namespace NaturalHistory.World
         // or electroreceptive group of yours near it that sees that layer: Combat.Cloaked; the
         // territory still shows)
         public static bool Reveals(ColonyGroup g) =>
-            g == null || (g.Owner != null && g.Owner.IsHuman) || (InSight(g) && (!Combat.Cloaked(g) || Combat.HumanSensesNear(g.Cell, layer: g.Layer)));
+            g == null || (g.Owner != null && g.Owner.IsHuman) || (InSight(g) && (!Combat.Cloaked(g) || Combat.HumanSensesNear(g.Cell, layer: g.Layer)
+                || Bioworks.Echoes(PlayerManager.Instance?.Human, g.Cell))); // (or near a bat roost of the human's)
 
         private bool Get(bool[][,] maps, HexCell cell, MapLayer layer)
         {
@@ -307,6 +308,7 @@ namespace NaturalHistory.World
                     var map = next[Sight(g.Layer)]; // each group sees in its own layer's sight only
                     foreach (var c in SightOf(g, grid)) Mark(map, c);
                 }
+            if (human != null) foreach (var c in Bioworks.Scouted(human)) { Mark(next[Sight(MapLayer.Surface)], c); anySource = true; } // beehives' scouts
             if (human != null && territory != null)
                 for (int r = 0; r < height; r++)
                 for (int q = 0; q < width; q++)

@@ -30,6 +30,7 @@ namespace NaturalHistory.UI
         private readonly Button foundButton;
         private string foundBlocker; // why founding a center is greyed out (TerritoryManager.FoundBlocker), or null
         private readonly Button buildButton;
+        private readonly Button tunnelButton; // through its ant nests' tunnels to another nest (Bioworks.TunnelsFrom)
         private string buildBlocker; // why building is greyed out (Bioworks.Blocker), or null
         private readonly Button razeButton; // razing a center or biowork taken over this turn (TerritoryManager.Raze)
         private readonly VisualElement root;
@@ -124,6 +125,12 @@ namespace NaturalHistory.UI
             });
             buildButton.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
             buildButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
+
+            // Tunnel: a small animal on one of its owner's ant nests goes to another of them, for an action
+            tunnelButton = new Button(AskTunnel) { name = "unit-tunnel" };
+            tunnelButton.AddToClassList("unit-button");
+            buildButton.parent.Insert(buildButton.parent.IndexOf(buildButton) + 1, tunnelButton);
+            Hint(tunnelButton, () => Loc.T("Through the tunnels to another of your ant nests, for an action"));
 
             // Raze: what the group took over this turn, a center or a biowork, is razed instead of kept (after a yes)
             razeButton = new Button(AskRaze) { name = "unit-raze" };
@@ -448,6 +455,9 @@ namespace NaturalHistory.UI
             buildBlocker = builds ? Bioworks.Instance.Blocker(group) : null;
             buildButton.text = builds ? Loc.F("Build {0}", Loc.T(work.name)) : "";
             buildButton.SetEnabled(builds && buildBlocker == null);
+            bool tunnels = group.Owner != null && group.Owner.IsHuman && Bioworks.TunnelsFrom(group).Count > 0;
+            tunnelButton.style.display = tunnels ? DisplayStyle.Flex : DisplayStyle.None;
+            tunnelButton.text = Loc.T("Tunnel");
             var razable = group.Owner != null && group.Owner.IsHuman ? TerritoryManager.Instance?.RazeTarget(group) : null;
             razeButton.style.display = razable != null ? DisplayStyle.Flex : DisplayStyle.None;
             razeButton.text = razable != null ? Loc.F("Raze {0}", Loc.T(razable)) : "";
@@ -684,6 +694,19 @@ namespace NaturalHistory.UI
             });
             if (SpeciesColonies.Instance.IsChoosingTile) choosingFor = copy;
             Message?.Invoke(Loc.T("Click a marked tile to place the young"));
+        }
+
+        // Through the tunnels: pick which of the player's other ant nests (Bioworks.TunnelsFrom)
+        private void AskTunnel()
+        {
+            var g = Copy?.group;
+            var cells = Bioworks.TunnelsFrom(g);
+            if (g == null || cells.Count == 0 || SpeciesColonies.Instance == null) return;
+            SpeciesColonies.Instance.ChooseTile(cells, cell =>
+            {
+                if (SpeciesColonies.Instance.Tunnel(g, cell)) Message?.Invoke(Loc.F("The {0} went through the tunnels", Loc.T(g.Definition.commonName)));
+            });
+            Message?.Invoke(Loc.T("Click one of your ant nests to go to"));
         }
     }
 }
