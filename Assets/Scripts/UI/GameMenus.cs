@@ -461,7 +461,7 @@ namespace NaturalHistory.UI
             if (Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2)) return;
 
             bool modal = AnyModalOpen();
-            bool mapInput = !modal && !PointerOverUI();
+            bool mapInput = !modal && !PointerOverUI() && !TurnWait.Busy; // nothing to pick while the others play
             if (cellSelector != null)     cellSelector.enabled     = mapInput;
             if (cameraController != null) cameraController.enabled = !modal; // keep edge/WASD panning near the HUD
         }

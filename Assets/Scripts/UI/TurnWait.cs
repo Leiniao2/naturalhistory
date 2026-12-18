@@ -5,10 +5,11 @@ using UnityEngine.UIElements;
 
 namespace NaturalHistory.UI
 {
-    // While a turn ends (the world moves on, AI players and wild animals act), a turning gold ring
-    // by the mouse pointer shows the game is busy, instead of the system's wait cursor: Run shows it,
-    // lets it be drawn, then ends the turn; it goes once the AI players are done (AiPlayers.Thinking)
-    // and has shown for at least MinSeconds. Further End Turn clicks meanwhile are ignored.
+    // While a turn ends (the world moves on, AI players and wild animals act), the mouse pointer
+    // becomes a turning gold ring, and nothing on the map can be picked (GameMenus.UpdateMapInput):
+    // you wait for the others. Run shows it, lets it be drawn, then ends the turn; it goes once the AI
+    // players are done (AiPlayers.Thinking) and has shown for at least MinSeconds. Further End Turn
+    // clicks meanwhile are ignored.
     public static class TurnWait
     {
         private const float MinSeconds = 0.5f;
@@ -24,6 +25,8 @@ namespace NaturalHistory.UI
         {
             root = panelRoot;
             host = coroutineHost;
+            Busy = false;
+            UnityEngine.Cursor.visible = true; // (a wait cut short, e.g. by leaving the game, gave it back too)
             ring = new VisualElement { pickingMode = PickingMode.Ignore, name = "turn-wait" };
             ring.style.position = Position.Absolute;
             ring.style.width = ring.style.height = Size;
@@ -42,6 +45,7 @@ namespace NaturalHistory.UI
         private static IEnumerator Wait(Action endTurn)
         {
             Busy = true;
+            UnityEngine.Cursor.visible = false; // the ring is the pointer now
             ring.style.display = DisplayStyle.Flex;
             ring.BringToFront();
             Follow();
@@ -54,6 +58,7 @@ namespace NaturalHistory.UI
             while (Players.AiPlayers.Instance != null && Players.AiPlayers.Instance.Thinking) yield return null;
             while (Time.unscaledTime - shown < MinSeconds) yield return null;
             ring.style.display = DisplayStyle.None;
+            UnityEngine.Cursor.visible = true;
             Busy = false;
         }
 
@@ -71,8 +76,8 @@ namespace NaturalHistory.UI
             if (root?.panel == null) return;
             var mouse = Input.mousePosition;
             var p = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(mouse.x, Screen.height - mouse.y));
-            ring.style.left = p.x + 14f;
-            ring.style.top  = p.y + 14f;
+            ring.style.left = p.x - Size * 0.5f; // centred on the pointer, in its place
+            ring.style.top  = p.y - Size * 0.5f;
         }
 
         // A dark track with a bright gold arc on it, like the frames' brass
