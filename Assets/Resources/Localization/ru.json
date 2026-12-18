@@ -40603,6 +40603,42 @@
   {
    "k": "No food: it starves (−{0}% HP a turn)",
    "v": "Нет пищи: голодает (−{0}% ОЗ за ход)"
+  },
+  {
+   "k": "Great American Interchange",
+   "v": "Великий американский обмен"
+  },
+  {
+   "k": "Lazarus Taxa",
+   "v": "Таксоны Лазаря"
+  },
+  {
+   "k": "Wegener's Map",
+   "v": "Карта Вегенера"
+  },
+  {
+   "k": "+1 EP a turn for each other player's group inside your territory (EP grow with the period, like every reward).",
+   "v": "+1 EP за ход за каждую группу другого игрока на вашей территории (EP растут с периодом, как любая награда)."
+  },
+  {
+   "k": "Once each period, bringing a species back with Reappear costs no EP.",
+   "v": "Раз в период возвращение вида через «Повторное появление» не стоит EP."
+  },
+  {
+   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
+   "v": "С началом нового периода случайная половина разведанных клеток остаётся известной, а не скрывается снова под облаками."
+  },
+  {
+   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
+   "v": "С началом нового периода колыбель каждого встреченного соперника и два кольца клеток вокруг неё остаются известными."
+  },
+  {
+   "k": "Messinian Salinity Crisis",
+   "v": "Мессинский кризис солёности"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "Уничтожение биопостройки другого игрока или снос биопостройки или центра обитания, отнятых у другого игрока, приносит дополнительную случайную награду, как встреча с новым царством."
   }
  ]
 }

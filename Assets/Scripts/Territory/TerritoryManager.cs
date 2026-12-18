@@ -718,8 +718,14 @@ namespace NaturalHistory.Territory
                 capturedAt.Remove(center.Site);
                 ClearMarks(center.Owner, center.Site);
                 RequestRebuild();
+                RealmAbilities.Destroyed(group.Owner, cell); // messinian_crisis: taken from another player (CaptureCenter)
             }
-            else Bioworks.Instance.Raze(Bioworks.Instance.At(cell));
+            else
+            {
+                var work = Bioworks.Instance.At(cell);
+                if (work?.TakenFrom != null) RealmAbilities.Destroyed(group.Owner, cell); // messinian_crisis: taken from another player
+                Bioworks.Instance.Raze(work);
+            }
             message = group.Owner.IsHuman ? Loc.F("{0} razed", Loc.T(what)) : null;
             return true;
         }

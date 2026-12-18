@@ -349,6 +349,11 @@ namespace NaturalHistory.Progression
             return d.kind is Kind.Animal or Kind.Plant ? e.speciesFinds : d.kind == Kind.Terrain && e.groundFinds;
         }
 
+        // A gift as for meeting a new rival, near `cell` (World/RealmAbilities: messinian_crisis); its text
+        public string RivalGift(HexCell cell) =>
+            cell == null || Human == null ? null : Reward(new Discovery { kind = Kind.Rival, cell = cell, layer = UnderView.Layer });
+        public const int RivalPoints = 8; // the EP gift for a new animal or rival (Ediacaran EP)
+
         private string Reward(Discovery d)
         {
             var weights = d.kind switch
@@ -388,7 +393,7 @@ namespace NaturalHistory.Progression
             {
                 case Gift.Points:
                 {
-                    int ep = EpCosts.Of(d.kind is Kind.Animal or Kind.Rival ? 8 : 6);
+                    int ep = EpCosts.Of(d.kind is Kind.Animal or Kind.Rival ? RivalPoints : 6);
                     progression?.AddPoints(ep);
                     return Loc.F("+{0} EP", ep);
                 }

@@ -39911,6 +39911,42 @@
   {
    "k": "No food: it starves (−{0}% HP a turn)",
    "v": "먹이 없음: 굶주림 (턴당 HP −{0}%)"
+  },
+  {
+   "k": "Great American Interchange",
+   "v": "아메리카 대교환"
+  },
+  {
+   "k": "Lazarus Taxa",
+   "v": "라자로 분류군"
+  },
+  {
+   "k": "Wegener's Map",
+   "v": "베게너의 지도"
+  },
+  {
+   "k": "+1 EP a turn for each other player's group inside your territory (EP grow with the period, like every reward).",
+   "v": "내 영토 안에 있는 다른 플레이어의 무리 하나마다 매 턴 +1 EP(EP는 다른 보상과 마찬가지로 시대에 따라 증가)."
+  },
+  {
+   "k": "Once each period, bringing a species back with Reappear costs no EP.",
+   "v": "시대마다 한 번, \"재출현\"으로 종을 되살리는 데 EP가 들지 않음."
+  },
+  {
+   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
+   "v": "새 시대가 시작되면 탐험한 타일 중 무작위로 절반이 구름에 다시 덮이지 않고 알려진 채로 남음."
+  },
+  {
+   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
+   "v": "새 시대가 시작되어도 만난 적 있는 모든 상대의 요람과 그 주변 두 겹의 타일은 알려진 채로 남음."
+  },
+  {
+   "k": "Messinian Salinity Crisis",
+   "v": "메시나절 염분 위기"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "다른 플레이어의 생물 건축물을 파괴하거나, 다른 플레이어에게서 빼앗은 생물 건축물이나 서식지 중심을 허물면 새 세력을 만났을 때처럼 무작위 보상을 하나 더 받음."
   }
  ]
 }

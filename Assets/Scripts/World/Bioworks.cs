@@ -58,6 +58,7 @@ namespace NaturalHistory.World
         public GameObject View { get; set; }
         public SpeciesDefinition Builder { get; set; } // the species that built it: the model is its own (BioworkLook)
         public int TakenTurn { get; set; } = -1; // the turn its owner took it over in: until it ends they may raze it (TerritoryManager.Raze)
+        public Player TakenFrom { get; set; }    // the player it was taken over from then (null: claimed from the wild)
         public Biowork(BioworkDefinition def, int col, int row) { Definition = def; Col = col; Row = row; }
         // The layer it is in, for territory and for who takes or wrecks it: its builder's on its tile (a reef the seabed, a nest the surface)
         public MapLayer Layer => Builder != null && Cell != null ? Niches.HoldLayer(Builder, Cell) : MapLayer.Surface;
@@ -563,6 +564,7 @@ namespace NaturalHistory.World
                     Remove(work);
                     any = true;
                     var by = Loc.T(wrecker.Definition.commonName);
+                    if (work.Owner != null && wrecker.Owner != null) RealmAbilities.Destroyed(wrecker.Owner, work.Cell); // messinian_crisis
                     if (work.Owner != null && work.Owner.IsHuman) Reported?.Invoke(Loc.F("Your {0} was wrecked by a {1}", name, by), work.Cell);
                     else if (wrecker.Owner != null && wrecker.Owner.IsHuman) Reported?.Invoke(Loc.F("Your {0} wrecked a {1}", by, name), work.Cell);
                     continue;
@@ -572,6 +574,7 @@ namespace NaturalHistory.World
                 var was = work.Owner;
                 work.Owner = taker.Owner;
                 work.TakenTurn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
+                work.TakenFrom = was;
                 Show(work);
                 any = true;
                 var razable = Loc.T("Until this turn ends you can raze it instead (Raze).");

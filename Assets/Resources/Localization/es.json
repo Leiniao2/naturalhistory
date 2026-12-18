@@ -39799,6 +39799,42 @@
   {
    "k": "No food: it starves (−{0}% HP a turn)",
    "v": "Sin comida: pasa hambre (−{0} % de PV por turno)"
+  },
+  {
+   "k": "Great American Interchange",
+   "v": "Gran Intercambio Biótico Americano"
+  },
+  {
+   "k": "Lazarus Taxa",
+   "v": "Taxones Lázaro"
+  },
+  {
+   "k": "Wegener's Map",
+   "v": "El mapa de Wegener"
+  },
+  {
+   "k": "+1 EP a turn for each other player's group inside your territory (EP grow with the period, like every reward).",
+   "v": "+1 EP por turno por cada grupo de otro jugador dentro de tu territorio (los EP crecen con el periodo, como toda recompensa)."
+  },
+  {
+   "k": "Once each period, bringing a species back with Reappear costs no EP.",
+   "v": "Una vez por periodo, traer de vuelta una especie con «Reaparecer» no cuesta EP."
+  },
+  {
+   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
+   "v": "Al empezar un nuevo periodo, la mitad de las casillas exploradas, al azar, sigue conocida en vez de volver bajo las nubes."
+  },
+  {
+   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
+   "v": "Al empezar un nuevo periodo, la cuna de cada rival que hayas conocido, y los dos anillos de casillas a su alrededor, siguen conocidos."
+  },
+  {
+   "k": "Messinian Salinity Crisis",
+   "v": "Crisis salina del Messiniense"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "Destruir la bioconstrucción de otro jugador, o arrasar una bioconstrucción o un centro de hábitat quitado a otro jugador, da una recompensa aleatoria extra, como conocer un nuevo reino."
   }
  ]
 }

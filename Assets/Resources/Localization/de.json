@@ -39107,6 +39107,42 @@
   {
    "k": "No food: it starves (−{0}% HP a turn)",
    "v": "Keine Nahrung: es hungert (−{0}% LP pro Runde)"
+  },
+  {
+   "k": "Great American Interchange",
+   "v": "Großer Amerikanischer Faunenaustausch"
+  },
+  {
+   "k": "Lazarus Taxa",
+   "v": "Lazarus-Taxa"
+  },
+  {
+   "k": "Wegener's Map",
+   "v": "Wegeners Karte"
+  },
+  {
+   "k": "+1 EP a turn for each other player's group inside your territory (EP grow with the period, like every reward).",
+   "v": "+1 EP pro Zug für jede Gruppe eines anderen Spielers in deinem Gebiet (EP wachsen wie jede Belohnung mit dem Zeitalter)."
+  },
+  {
+   "k": "Once each period, bringing a species back with Reappear costs no EP.",
+   "v": "Einmal pro Zeitalter kostet das Zurückholen einer Art mit „Wiederauftauchen“ keine EP."
+  },
+  {
+   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
+   "v": "Beginnt ein neues Zeitalter, bleibt zufällig die Hälfte der erkundeten Felder bekannt, statt wieder unter die Wolken zu fallen."
+  },
+  {
+   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
+   "v": "Beginnt ein neues Zeitalter, bleiben die Wiege jedes Rivalen, dem du begegnet bist, und die zwei Feldringe darum bekannt."
+  },
+  {
+   "k": "Messinian Salinity Crisis",
+   "v": "Messinische Salinitätskrise"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "Das Zerstören eines Biobauwerks eines anderen Spielers oder das Schleifen eines Biobauwerks oder Lebensraumzentrums, das du einem anderen Spieler abgenommen hast, bringt eine zusätzliche zufällige Belohnung, wie die Begegnung mit einem neuen Reich."
   }
  ]
 }

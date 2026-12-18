@@ -467,7 +467,9 @@ namespace NaturalHistory.Evolution
             return EpCosts.Of(ReappearBase + ReappearPerBranch * EvolutionData.From(speciesId).Count());
         }
         // baltic_amber brings species back for twice the EP
-        public int ReappearCost(string speciesId) => BaseReappearCost(speciesId) * (RealmAbilities.Has(Human, RealmAbilities.AmberPast) ? 2 : 1);
+        // ... and lazarus_taxa once each period for nothing
+        public int ReappearCost(string speciesId) =>
+            RealmAbilities.FreeReappear(Human) ? 0 : BaseReappearCost(speciesId) * (RealmAbilities.Has(Human, RealmAbilities.AmberPast) ? 2 : 1);
 
         // None of it now, its period has come, and once had, or a (playable) key species or root of
         // the tree whose first period is over (one that has only just appeared can't be called back
@@ -530,6 +532,7 @@ namespace NaturalHistory.Evolution
             var group = SpeciesColonies.Instance.SpawnColony(def, cell, Human, Seed(Human.Index, copies.Count + 7) ^ CurrentTurn);
             if (group == null) { message = Loc.T("Couldn't place it"); return false; }
             Spend(null, cost);
+            RealmAbilities.Reappeared(Human); // lazarus_taxa: the period's free one used
             group.BornTurn = CurrentTurn;
             RegisterFounder(Human, group);
             TerritoryManager.Instance?.Refresh();

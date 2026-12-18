@@ -14,7 +14,7 @@ namespace NaturalHistory.World
     // vision (Vision: the tile itself and Vision - 1 rings round it) and your territory.
     // Explored tiles are kept for the game (saved; a new map starts unexplored), until a new period
     // begins: then every tile out of your sight goes back under the cloud (ForgetUnseen), the world
-    // having changed in the millions of years between. Off in Safari Mode,
+    // having changed in the millions of years between (some realm abilities keep some: Keep). Off in Safari Mode,
     // and before the game has begun (no animals or territory of yours yet): everything is in sight.
     //
     // Each sight is kept apart: the surface and the sky share one (fliers look down on the ground,
@@ -169,7 +169,15 @@ namespace NaturalHistory.World
             var grid = HexGrid.Instance;
             var players = PlayerManager.Instance?.Players;
             if (grid == null || explored == null || players == null) return;
-            if (forgetRivals) { rivals.Clear(); forgetRivals = false; }
+            if (forgetRivals)
+            {
+                var before = new System.Collections.Generic.Dictionary<int, bool[][,]>(rivals);
+                rivals.Clear();
+                forgetRivals = false;
+                foreach (var p in players)
+                    if (!p.IsHuman && before.TryGetValue(p.Index, out var was) && was[0].GetLength(0) == width && was[0].GetLength(1) == height)
+                        Keep(p, was, RivalMaps(p.Index), grid);
+            }
             var territory = TerritoryManager.Instance;
             var colonies = SpeciesColonies.Instance;
             foreach (var p in players)
@@ -326,7 +334,10 @@ namespace NaturalHistory.World
             if (forgetUnseen && anySource) // your animals are in the new period: all else is cloud again
             {
                 forgetUnseen = false;
+                var was = explored;
+                explored = new bool[Sights][,];
                 for (int s = 0; s < Sights; s++) explored[s] = new bool[width, height];
+                Keep(human, was, explored, grid);
                 changed = true;
             }
             for (int r = 0; r < height; r++)
@@ -356,6 +367,32 @@ namespace NaturalHistory.World
             var (col, row) = cell.Coordinates.ToOffsetCoordinates();
             col = ((col % f.width) + f.width) % f.width;
             return row < 0 || row >= f.height || maps[Sight(layer)][col, row];
+        }
+
+        // What a player still knows when a new period begins (RealmAbilities): with wegeners_map half
+        // the tiles it had explored, at random; with iapetus_suture the lands round the cradles of the
+        // rivals it has met. `was`: its explored tiles before, by sight; `now`: the new ones
+        private void Keep(Player player, bool[][,] was, bool[][,] now, HexGrid grid)
+        {
+            if (player == null || was == null) return;
+            if (RealmAbilities.KeepsHalfMap(player))
+            {
+                int age = AgeManager.Instance != null ? (int)AgeManager.Instance.CurrentAge : 0;
+                var rng = new System.Random(grid.WorldSeed ^ (player.Index * 7919) ^ (age * 104729));
+                for (int s = 0; s < Sights; s++)
+                for (int r = 0; r < height; r++)
+                for (int q = 0; q < width; q++)
+                    if (was[s][q, r] && rng.NextDouble() < RealmAbilities.KeptMap) now[s][q, r] = true;
+            }
+            foreach (var c in RealmAbilities.MetCradles(player, c => Marked(was[0], c) || Marked(was[1], c)))
+                for (int s = 0; s < Sights; s++) Mark(now[s], c);
+        }
+
+        private bool Marked(bool[,] map, HexCell cell)
+        {
+            var (col, row) = cell.Coordinates.ToOffsetCoordinates();
+            col = ((col % width) + width) % width;
+            return row >= 0 && row < height && map[col, row];
         }
 
         private void Mark(bool[,] map, HexCell cell)

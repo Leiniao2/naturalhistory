@@ -41659,6 +41659,42 @@
   {
    "k": "No food: it starves (−{0}% HP a turn)",
    "v": "食物なし：飢える（毎ターン HP −{0}%）"
+  },
+  {
+   "k": "Great American Interchange",
+   "v": "アメリカ大陸間大交差"
+  },
+  {
+   "k": "Lazarus Taxa",
+   "v": "ラザロ分類群"
+  },
+  {
+   "k": "Wegener's Map",
+   "v": "ウェゲナーの地図"
+  },
+  {
+   "k": "+1 EP a turn for each other player's group inside your territory (EP grow with the period, like every reward).",
+   "v": "自分の領地内にいる他プレイヤーの群れ 1 つにつき毎ターン +1 EP（EP は他の報酬と同じく時代とともに増える）。"
+  },
+  {
+   "k": "Once each period, bringing a species back with Reappear costs no EP.",
+   "v": "各時代に一度、「再出現」で種を呼び戻すのに EP がかからない。"
+  },
+  {
+   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
+   "v": "新しい時代が始まると、探索済みのタイルのうちランダムな半分が雲に戻らず既知のまま残る。"
+  },
+  {
+   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
+   "v": "新しい時代が始まっても、出会ったことのある全てのライバルの揺りかごと、その周囲 2 リングのタイルは既知のまま残る。"
+  },
+  {
+   "k": "Messinian Salinity Crisis",
+   "v": "メッシニアン塩分危機"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "他プレイヤーの生物建築を破壊するか、他プレイヤーから奪った生物建築や生息地の中心を取り壊すと、新しい勢力に出会ったときと同じくランダムな報酬をもう一つ得る。"
   }
  ]
 }

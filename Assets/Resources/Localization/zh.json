@@ -7286,7 +7286,7 @@
   },
   {
    "k": "{0}% less damage taken with a friendly group next to it",
-   "v": "相邻有友方群体时受到伤害减少 {0}%"
+   "v": "相邻有友方族群时受到伤害减少 {0}%"
   },
   {
    "k": "{0}% less damage back when it attacks",
@@ -7426,7 +7426,7 @@
   },
   {
    "k": "Lives in herds: it takes 30% less damage when another group of its side, or of its species if wild, is next to it.",
-   "v": "群居生活：己方（野生则为同物种）的另一个群体与其相邻时，受到的伤害减少30%。"
+   "v": "群居生活：己方（野生则为同物种）的另一个族群与其相邻时，受到的伤害减少30%。"
   },
   {
    "k": "School",
@@ -7434,7 +7434,7 @@
   },
   {
    "k": "Swims in schools: it takes 30% less damage when another group of its side, or of its species if wild, is next to it.",
-   "v": "成群游动：己方（野生则为同物种）的另一个群体与其相邻时，受到的伤害减少30%。"
+   "v": "成群游动：己方（野生则为同物种）的另一个族群与其相邻时，受到的伤害减少30%。"
   },
   {
    "k": "Vigilance",
@@ -7466,7 +7466,7 @@
   },
   {
    "k": "So heavy it crushes what is underfoot: its attacks also deal half damage to one more foreign group on the target tile.",
-   "v": "体型庞大，足下之物尽被碾碎：攻击时还会对目标格上另一个外来群体造成一半伤害。"
+   "v": "体型庞大，足下之物尽被碾碎：攻击时还会对目标格上另一个外来族群造成一半伤害。"
   },
   {
    "k": "Sprint",
@@ -7498,7 +7498,7 @@
   },
   {
    "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
-   "v": "咬伤带菌：被击中的群体会受到感染，效果与中毒相同：回合结束时损失五分之一的生命值。"
+   "v": "咬伤带菌：被击中的族群会受到感染，效果与中毒相同：回合结束时损失五分之一的生命值。"
   },
   {
    "k": "Dormancy",
@@ -7522,7 +7522,7 @@
   },
   {
    "k": "Your groups of it: {0}",
-   "v": "你的该物种群体：{0}"
+   "v": "你的该物种族群：{0}"
   },
   {
    "k": "the {0} charged",
@@ -7570,7 +7570,7 @@
   },
   {
    "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
-   "v": "咬或蜇会注入毒液：被命中但未被击杀的群体会中毒，回合结束时损失五分之一生命值。"
+   "v": "咬或蜇会注入毒液：被命中但未被击杀的族群会中毒，回合结束时损失五分之一生命值。"
   },
   {
    "k": "Stinging cells",
@@ -7602,7 +7602,7 @@
   },
   {
    "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and loses its actions next turn.",
-   "v": "用黏性蛛丝捕获猎物：被攻击但未被击杀的群体会被困住，下回合无法行动。"
+   "v": "用黏性蛛丝捕获猎物：被攻击但未被击杀的族群会被困住，下回合无法行动。"
   },
   {
    "k": "Ink cloud",
@@ -7646,7 +7646,7 @@
   },
   {
    "k": "Hunts in packs: it deals half again as much damage when another group of its side, or of its species if wild, is on or next to the target's tile.",
-   "v": "成群狩猎：当己方（野生则为同物种）的另一个群体位于目标所在格或相邻格时，造成的伤害增加一半。"
+   "v": "成群狩猎：当己方（野生则为同物种）的另一个族群位于目标所在格或相邻格时，造成的伤害增加一半。"
   },
   {
    "k": "Ambush",
@@ -7662,7 +7662,7 @@
   },
   {
    "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and loses its actions next turn.",
-   "v": "盘绕并勒紧猎物：被攻击但未被击杀的群体会被缠住，下回合无法行动。"
+   "v": "盘绕并勒紧猎物：被攻击但未被击杀的族群会被缠住，下回合无法行动。"
   },
   {
    "k": "Regrows lost parts: it heals a fifth of its HP each turn instead of a tenth.",
@@ -26722,7 +26722,7 @@
   },
   {
    "k": "You begin with three single-celled founders, one from each great branch of life, living around your habitat center. Guide them through 600 million years: spread out, compete, and evolve into the animals of later periods.",
-   "v": "你将从三种单细胞始祖起步，它们分别来自生命的三大分支，生活在你的栖息地中心周围。带领它们走过6亿年：扩散、竞争，并进化成后来各个时期的动物。"
+   "v": "你将从三种单细胞始祖起步，它们分别来自生命的三大分支，生活在你的栖息地中心周围。带领它们走过6亿年：扩散、竞争，并进化成后来各个时代的动物。"
   },
   {
    "k": "Layers of the map",
@@ -26774,7 +26774,7 @@
   },
   {
    "k": "One of your groups can now evolve. Press Evolve on its card, or open the Evolution Tree to see every species it can become and what each needs. Later species are stronger: their attack, defense and health grow with each period.",
-   "v": "你的一个群现在可以进化了。在它的卡片上按“进化”，或打开“进化”，查看它能变成的所有物种以及各自的条件。越晚出现的物种越强：它们的攻击、防御和生命值会随每个时期提升。"
+   "v": "你的一个群现在可以进化了。在它的卡片上按“进化”，或打开“进化”，查看它能变成的所有物种以及各自的条件。越晚出现的物种越强：它们的攻击、防御和生命值会随每个时代提升。"
   },
   {
    "k": "Wild relatives",
@@ -26794,11 +26794,11 @@
   },
   {
    "k": "A new period",
-   "v": "新的时期"
+   "v": "新的时代"
   },
   {
    "k": "A new geological period has begun. The land, the climate and the wild animals change; your animals and territory carry on. New species can now evolve.",
-   "v": "一个新的地质时期开始了。陆地、气候和野生动物都会改变，而你的动物和领地会延续下去。现在可以进化出新的物种了。"
+   "v": "一个新的地质时代开始了。陆地、气候和野生动物都会改变，而你的动物和领地会延续下去。现在可以进化出新的物种了。"
   },
   {
    "k": "Got it",
@@ -26882,11 +26882,11 @@
   },
   {
    "k": "{0} group of yours nearby is healed",
-   "v": "附近你的{0}个群体得到治疗"
+   "v": "附近你的{0}个族群得到治疗"
   },
   {
    "k": "{0} groups of yours nearby are healed",
-   "v": "附近你的{0}个群体得到治疗"
+   "v": "附近你的{0}个族群得到治疗"
   },
   {
    "k": "A group of {0} joins you",
@@ -26898,11 +26898,11 @@
   },
   {
    "k": "A second wind: every group of yours gets an extra action this turn",
-   "v": "重振旗鼓：你的每个群体本回合都获得一次额外行动"
+   "v": "重振旗鼓：你的每个族群本回合都获得一次额外行动"
   },
   {
    "k": "Fertile ground: your groups nearby can reproduce again at once",
-   "v": "沃土：你附近的群体可以立即再次繁殖"
+   "v": "沃土：你附近的族群可以立即再次繁殖"
   },
   {
    "k": "New animal discovered",
@@ -27718,7 +27718,7 @@
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
-   "v": "消灭其他玩家的种群时，有 10% 的几率将其收服：它以四分之一的 HP 加入你。"
+   "v": "消灭其他玩家的族群时，有 10% 的几率将其收服：它以四分之一的 HP 加入你。"
   },
   {
    "k": "Great Plains",
@@ -27734,7 +27734,7 @@
   },
   {
    "k": "Every group heals 5% HP each turn, even after acting.",
-   "v": "所有群体每回合回复 5% HP，行动过也有效。"
+   "v": "所有族群每回合回复 5% HP，行动过也有效。"
   },
   {
    "k": "Rainforest Maze",
@@ -27782,7 +27782,7 @@
   },
   {
    "k": "Other players' groups that enter your territory can't move again that turn.",
-   "v": "其他玩家的群体进入你的领地后，当回合不能再移动。"
+   "v": "其他玩家的族群进入你的领地后，当回合不能再移动。"
   },
   {
    "k": "A reproduced copy can be placed up to 2 tiles away, across one water tile.",
@@ -27818,7 +27818,7 @@
   },
   {
    "k": "Every one of your groups costs half the EP upkeep (rounded up).",
-   "v": "你所有种群的 EP 维护费减半（向上取整）。"
+   "v": "你所有族群的 EP 维护费减半（向上取整）。"
   },
   {
    "k": "60% more EP for first contact with each rival realm.",
@@ -27842,7 +27842,7 @@
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
-   "v": "你可以再现任何三个时期以前就已出现的物种，但再现物种花费的 EP 加倍。"
+   "v": "你可以再现任何三个时代以前就已出现的物种，但再现物种花费的 EP 加倍。"
   },
   {
    "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
@@ -27854,7 +27854,7 @@
   },
   {
    "k": "An attack doesn't end a group's turn: it takes one action, and the group can still move with the rest.",
-   "v": "攻击不会结束种群的回合：攻击消耗一次行动，剩余行动仍可用于移动。"
+   "v": "攻击不会结束族群的回合：攻击消耗一次行动，剩余行动仍可用于移动。"
   },
   {
    "k": "Extinction Survivors",
@@ -27862,7 +27862,7 @@
   },
   {
    "k": "Every group heals 50% HP when a new period begins.",
-   "v": "每进入一个新时期，所有群体回复 50% HP。"
+   "v": "每进入一个新时代，所有族群回复 50% HP。"
   },
   {
    "k": "Karst",
@@ -27874,7 +27874,7 @@
   },
   {
    "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
-   "v": "每与一个其他玩家的领地接壤，每回合 +1 EP（最多 +2）（EP 随时期增长，与其他奖励相同）。"
+   "v": "每与一个其他玩家的领地接壤，每回合 +1 EP（最多 +2）（EP 随时代增长，与其他奖励相同）。"
   },
   {
    "k": "Continental Jigsaw",
@@ -27882,7 +27882,7 @@
   },
   {
    "k": "10% less damage taken next to a friendly group.",
-   "v": "有友方群体相邻时受到伤害 −10%。"
+   "v": "有友方族群相邻时受到伤害 −10%。"
   },
   {
    "k": "Vast Heartland",
@@ -27898,7 +27898,7 @@
   },
   {
    "k": "A species with 4 or more of your groups gets +10% attack.",
-   "v": "同一物种的己方群体不少于 4 个时，该物种攻击 +10%。"
+   "v": "同一物种的己方族群不少于 4 个时，该物种攻击 +10%。"
   },
   {
    "k": "Old Red Sandstone",
@@ -27914,7 +27914,7 @@
   },
   {
    "k": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn and the next.",
-   "v": "首次登陆的 EP 翻倍；从水中上岸的群体在当回合及下一回合受到伤害 −30%。"
+   "v": "首次登陆的 EP 翻倍；从水中上岸的族群在当回合及下一回合受到伤害 −30%。"
   },
   {
    "k": "Recovery Pioneers",
@@ -27922,7 +27922,7 @@
   },
   {
    "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
-   "v": "进入新时期后的 5 回合内，所有物种繁殖和进化都不消耗行动。"
+   "v": "进入新时代后的 5 回合内，所有物种繁殖和进化都不消耗行动。"
   },
   {
    "k": "Megamonsoon Interior",
@@ -27970,7 +27970,7 @@
   },
   {
    "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
-   "v": "5 格内没有其他玩家的群体时：受到伤害 −10%，繁殖间隔 −1 回合。"
+   "v": "5 格内没有其他玩家的族群时：受到伤害 −10%，繁殖间隔 −1 回合。"
   },
   {
    "k": "Relict Ark",
@@ -27978,7 +27978,7 @@
   },
   {
    "k": "+4% attack, defense and HP for each period a species predates the current one (up to +20%).",
-   "v": "物种的起源时期每比当前早一个，攻击、防御、HP 各 +4%（最多 +20%）。"
+   "v": "物种的起源时代每比当前早一个，攻击、防御、HP 各 +4%（最多 +20%）。"
   },
   {
    "k": "Realm ability",
@@ -28878,7 +28878,7 @@
   },
   {
    "k": "{0} groups",
-   "v": "{0}个群体"
+   "v": "{0}个族群"
   },
   {
    "k": "No foe next to it",
@@ -29010,7 +29010,7 @@
   },
   {
    "k": "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
-   "v": "选中一个群体，按“繁殖”，再选一个相邻的格子，就会在那里诞生一个新群体，花费的 EP 取决于这种动物有多强。群体越多，占的领地越多，收入也越多。"
+   "v": "选中一个族群，按“繁殖”，再选一个相邻的格子，就会在那里诞生一个新族群，花费的 EP 取决于这种动物有多强。族群越多，占的领地越多，收入也越多。"
   },
   {
    "k": "can reproduce for {0} EP",
@@ -29078,7 +29078,7 @@
   },
   {
    "k": "You once had it, and all your groups of it are gone.",
-   "v": "你曾拥有过它，而它的种群已全部消失。"
+   "v": "你曾拥有过它，而它的族群已全部消失。"
   },
   {
    "k": "A key species of the tree: the first of the {0}.",
@@ -29114,7 +29114,7 @@
   },
   {
    "k": "Wipe out {0} groups",
-   "v": "消灭 {0} 个群体"
+   "v": "消灭 {0} 个族群"
   },
   {
    "k": "Groups wiped out",
@@ -29170,11 +29170,11 @@
   },
   {
    "k": "Have {0} groups of it at once",
-   "v": "同时拥有 {0} 个该物种群体"
+   "v": "同时拥有 {0} 个该物种族群"
   },
   {
    "k": "Most groups at once",
-   "v": "同时最多群体"
+   "v": "同时最多族群"
   },
   {
    "k": "Build {0} bioworks",
@@ -36298,7 +36298,7 @@
   },
   {
    "k": "Flashes in time with every firefly around it, as these fireflies do together on early summer nights to find mates: its side's groups of its species within 3 tiles can reproduce again at once (they still pay for it as usual).",
-   "v": "与周围每只萤火虫同步闪光，就像这种萤火虫在初夏夜晚一起闪光寻找配偶那样：3格内己方的同种群体可以立即再次繁殖（仍需照常支付代价）。"
+   "v": "与周围每只萤火虫同步闪光，就像这种萤火虫在初夏夜晚一起闪光寻找配偶那样：3格内己方的同种族群可以立即再次繁殖（仍需照常支付代价）。"
   },
   {
    "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
@@ -36318,7 +36318,7 @@
   },
   {
    "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
-   "v": "工蚁撑破自己的身体，向攻击者喷洒黏稠的黄色毒液：每个相邻的外来动物损失八分之一生命值并被粘住（下回合无法行动）。该群体自身随之消失。"
+   "v": "工蚁撑破自己的身体，向攻击者喷洒黏稠的黄色毒液：每个相邻的外来动物损失八分之一生命值并被粘住（下回合无法行动）。该族群自身随之消失。"
   },
   {
    "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
@@ -36502,7 +36502,7 @@
   },
   {
    "k": "+15% damage against another player's group inside its own territory.",
-   "v": "攻击位于其自身领地内的其他玩家群体时，伤害 +15%。"
+   "v": "攻击位于其自身领地内的其他玩家族群时，伤害 +15%。"
   },
   {
    "k": "No Snakes",
@@ -36550,7 +36550,7 @@
   },
   {
    "k": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
-   "v": "在盐水中，群体每消灭一个敌人，回复 20% 最大 HP。"
+   "v": "在盐水中，族群每消灭一个敌人，回复 20% 最大 HP。"
   },
   {
    "k": "Iapetus Suture",
@@ -36662,7 +36662,7 @@
   },
   {
    "k": "On the seabed, eating prey doesn't end a group's turn.",
-   "v": "在海床上，捕食猎物不会结束群体的回合。"
+   "v": "在海床上，捕食猎物不会结束族群的回合。"
   },
   {
    "k": "Nama Reefs",
@@ -36710,7 +36710,7 @@
   },
   {
    "k": "Other players' groups that start a turn inside your territory lose 5% of their max HP (never their last point).",
-   "v": "其他玩家的群体在你的领地内开始回合时，失去 5% 最大 HP（不会因此失去最后 1 点）。"
+   "v": "其他玩家的族群在你的领地内开始回合时，失去 5% 最大 HP（不会因此失去最后 1 点）。"
   },
   {
    "k": "Yanliao Forests",
@@ -36750,7 +36750,7 @@
   },
   {
    "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
-   "v": "你可以“再现”其他玩家或野生动物在场上已有的任何物种，但仅限本纪元以前出现的物种。"
+   "v": "你可以“再现”其他玩家或野生动物在场上已有的任何物种，但仅限本时代以前出现的物种。"
   },
   {
    "k": "Endless Forms",
@@ -36786,7 +36786,7 @@
   },
   {
    "k": "You can evolve into species of the next period before it begins.",
-   "v": "你可以在下一个时期开始之前，就进化出那个时期的物种。"
+   "v": "你可以在下一个时代开始之前，就进化出那个时代的物种。"
   },
   {
    "k": "Open Continent",
@@ -36822,7 +36822,7 @@
   },
   {
    "k": "The first time one of your species is next to another player's group, you earn what evolving that species costs (once for each species and player).",
-   "v": "你的某个物种第一次与其他玩家的群体相邻时，获得相当于进化出该物种所需的 EP（每个物种对每个玩家各一次）。"
+   "v": "你的某个物种第一次与其他玩家的族群相邻时，获得相当于进化出该物种所需的 EP（每个物种对每个玩家各一次）。"
   },
   {
    "k": "Ink and Lightning",
@@ -36830,7 +36830,7 @@
   },
   {
    "k": "Special actions (ink, shocks and the like) take no action (an attack one still takes the attack), but each group can use only one a turn.",
-   "v": "特殊行动（喷墨、电击等）不消耗行动力（属于攻击的仍消耗攻击），但每个群体每回合只能发动一次。"
+   "v": "特殊行动（喷墨、电击等）不消耗行动力（属于攻击的仍消耗攻击），但每个族群每回合只能发动一次。"
   },
   {
    "k": "Tame",
@@ -36950,7 +36950,7 @@
   },
   {
    "k": "next to another of your groups",
-   "v": "在你的其他群体旁"
+   "v": "在你的其他族群旁"
   },
   {
    "k": "while starving",
@@ -36982,23 +36982,23 @@
   },
   {
    "k": "Can tame a wild group next to it for EP: it joins you",
-   "v": "可花费 EP 驯服相邻的野生群体，使其加入你"
+   "v": "可花费 EP 驯服相邻的野生族群，使其加入你"
   },
   {
    "k": "+{0} defense for each of your groups of its species next to it",
-   "v": "每有一个相邻的己方同种群体，防御 +{0}"
+   "v": "每有一个相邻的己方同种族群，防御 +{0}"
   },
   {
    "k": "+{0} attack for each of your groups of its species next to it",
-   "v": "每有一个相邻的己方同种群体，攻击 +{0}"
+   "v": "每有一个相邻的己方同种族群，攻击 +{0}"
   },
   {
    "k": "Reproduces with no wait, but each group once a turn",
-   "v": "繁殖没有冷却，但每个群体每回合最多一次"
+   "v": "繁殖没有冷却，但每个族群每回合最多一次"
   },
   {
    "k": "Reproducing next to another of your groups of its species costs no EP",
-   "v": "在己方其他同种群体旁繁殖时返还所耗 EP"
+   "v": "在己方其他同种族群旁繁殖时返还所耗 EP"
   },
   {
    "k": "Evolving this species costs half the EP",
@@ -37026,7 +37026,7 @@
   },
   {
    "k": "{0} founded (−{1} EP), and the group stays: +{2} EP a turn",
-   "v": "{0}已建立（−{1} EP），群体留下：每回合+{2} EP"
+   "v": "{0}已建立（−{1} EP），族群留下：每回合+{2} EP"
   },
   {
    "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
@@ -37214,7 +37214,7 @@
   },
   {
    "k": "Each of a player's groups that lives through it earns {0} EP (at most {1} for one disaster)",
-   "v": "玩家每有一个群体挺过灾害，获得 {0} EP（每次灾害最多 {1}）"
+   "v": "玩家每有一个族群挺过灾害，获得 {0} EP（每次灾害最多 {1}）"
   },
   {
    "k": "Every species that can have it starts with it",
@@ -37390,15 +37390,15 @@
   },
   {
    "k": "Every group on the tile it strikes loses all its HP",
-   "v": "受灾中心地块上的每个群体损失全部生命值"
+   "v": "受灾中心地块上的每个族群损失全部生命值"
   },
   {
    "k": "Every group on the tile below the slope loses all its HP",
-   "v": "山坡下方地块上的每个群体损失全部生命值"
+   "v": "山坡下方地块上的每个族群损失全部生命值"
   },
   {
    "k": "Every group on the tiles around it loses {0}% of its HP",
-   "v": "周围地块上的每个群体损失 {0}% 生命值"
+   "v": "周围地块上的每个族群损失 {0}% 生命值"
   },
   {
    "k": "It doesn't reach animals underground or under the sea",
@@ -37426,7 +37426,7 @@
   },
   {
    "k": "Every group on the tiles it burns loses {0}% of its HP",
-   "v": "被烧到的地块上的每个群体损失 {0}% 生命值"
+   "v": "被烧到的地块上的每个族群损失 {0}% 生命值"
   },
   {
    "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
@@ -40774,7 +40774,7 @@
   },
   {
    "k": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn.",
-   "v": "首次登陆获得的 EP 翻倍；从水中上岸的群体在当回合受到伤害 −30%。"
+   "v": "首次登陆获得的 EP 翻倍；从水中上岸的族群在当回合受到伤害 −30%。"
   },
   {
    "k": "Permafrost Plains",
@@ -40794,7 +40794,7 @@
   },
   {
    "k": "Have a group underground, on the seabed, or on a hill or mountain",
-   "v": "让一个群体处于地下、海底，或丘陵、山地上"
+   "v": "让一个族群处于地下、海底，或丘陵、山地上"
   },
   {
    "k": "Groups underground or on high ground",
@@ -40802,7 +40802,7 @@
   },
   {
    "k": "Have a group next to another group of its species",
-   "v": "让一个群体紧邻同物种的另一个群体"
+   "v": "让一个族群紧邻同物种的另一个族群"
   },
   {
    "k": "Groups next to their own kind",
@@ -40822,7 +40822,7 @@
   },
   {
    "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
-   "v": "每回合 +1 EP，每进入一个新时期再 +40 EP（EP 随时期增长，与其他奖励相同）。"
+   "v": "每回合 +1 EP，每进入一个新时代再 +40 EP（EP 随时代增长，与其他奖励相同）。"
   },
   {
    "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
@@ -40842,7 +40842,7 @@
   },
   {
    "k": "+10 EP each time a new period begins (EP grow with the period, like every reward).",
-   "v": "每进入一个新时期 +10 EP（EP 随时期增长，与其他奖励相同）。"
+   "v": "每进入一个新时代 +10 EP（EP 随时代增长，与其他奖励相同）。"
   },
   {
    "k": "On or next to volcanoes, geothermal fields and vents: +10% attack, 10% less damage taken.",
@@ -40986,7 +40986,7 @@
   },
   {
    "k": "Every group on the other tiles it sweeps over loses {0}% of its HP",
-   "v": "它扫过的其他地块上的每个群体损失 {0}% 生命值"
+   "v": "它扫过的其他地块上的每个族群损失 {0}% 生命值"
   },
   {
    "k": "It sweeps over {0} to {1} tiles, as far as the freezing land runs",
@@ -42858,7 +42858,7 @@
   },
   {
    "k": "Each new period lets you hold one more species at once (up to +12).",
-   "v": "每进入一个新时期，同时可拥有的物种上限 +1（最多 +12）。"
+   "v": "每进入一个新时代，同时可拥有的物种上限 +1（最多 +12）。"
   },
   {
    "k": "When a natural disaster hurts one of your groups and it lives, its species gains 3 random Functions and 3 random Behaviors, and evolving costs no EP for the rest of that turn.",
@@ -42870,7 +42870,7 @@
   },
   {
    "k": "For the first 5 turns of each new period, your groups have +2 actions.",
-   "v": "每个新时期的前 5 回合，你的动物群行动 +2。"
+   "v": "每个新时代的前 5 回合，你的族群行动 +2。"
   },
   {
    "k": "Your animals see 1 tile further in the direction of each step of their last move.",
@@ -43150,7 +43150,7 @@
   },
   {
    "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "开局时你最多同时拥有 12 个物种，之后每进入一个新时期上限 +1。达到上限时，一群动物只能进化成你已有的物种，或者在它是本物种最后一群时进化。"
+   "v": "开局时你最多同时拥有 12 个物种，之后每进入一个新时代上限 +1。达到上限时，一群动物只能进化成你已有的物种，或者在它是本物种最后一群时进化。"
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -43182,7 +43182,7 @@
   },
   {
    "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
-   "v": "开局时每位玩家最多同时拥有 12 个物种，之后每进入一个新时期上限 +1。"
+   "v": "开局时每位玩家最多同时拥有 12 个物种，之后每进入一个新时代上限 +1。"
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
@@ -43198,7 +43198,7 @@
   },
   {
    "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
-   "v": "每个电脑玩家的探索也以同样方式记录：依据其动物和领地所见，并同样在每个新时期被遗忘。"
+   "v": "每个电脑玩家的探索也以同样方式记录：依据其动物和领地所见，并同样在每个新时代被遗忘。"
   },
   {
    "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
@@ -43226,7 +43226,7 @@
   },
   {
    "k": "Biological wonders need 2 fewer of what they ask (works, species or groups).",
-   "v": "生物奇观所需的生物建筑、物种或动物群数量 −2。"
+   "v": "生物奇观所需的生物建筑、物种或族群数量 −2。"
   },
   {
    "k": "Starry Grottoes",
@@ -43270,7 +43270,7 @@
   },
   {
    "k": "other players' groups that start a turn in your territory lose {0}% of their max HP",
-   "v": "对手的动物群在你的领地内开始回合时损失其最大生命的 {0}%"
+   "v": "对手的族群在你的领地内开始回合时损失其最大生命的 {0}%"
   },
   {
    "k": "+{0}% attack",
@@ -43698,11 +43698,11 @@
   },
   {
    "k": "Your animals can go onto land a period sooner, from the Ordovician, and you can evolve or bring back the Silurian's first land animals (and the species on the way to them) a period early.",
-   "v": "你的动物可以提前一个时期登陆，从奥陶纪开始；志留纪最早的陆生动物（以及通往它们的物种）你也可以提前一个时期进化或再现。"
+   "v": "你的动物可以提前一个时代登陆，从奥陶纪开始；志留纪最早的陆生动物（以及通往它们的物种）你也可以提前一个时代进化或再现。"
   },
   {
    "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
-   "v": "你的动物可以提前一个时期进入天空层（开阔天空和山顶），从二叠纪开始；三叠纪最早的翼龙（以及通往它们的物种）你也可以提前一个时期进化或再现。"
+   "v": "你的动物可以提前一个时代进入天空层（开阔天空和山顶），从二叠纪开始；三叠纪最早的翼龙（以及通往它们的物种）你也可以提前一个时代进化或再现。"
   },
   {
    "k": "EP {0}: next turn {1}",
@@ -43718,11 +43718,11 @@
   },
   {
    "k": "{0} × {1} (period) = {2}",
-   "v": "{0} × {1}（时期）= {2}"
+   "v": "{0} × {1}（时代）= {2}"
   },
   {
    "k": "{0} × {1} (difficulty) × {2} (period) = {3}",
-   "v": "{0} × {1}（难度）× {2}（时期）= {3}"
+   "v": "{0} × {1}（难度）× {2}（时代）= {3}"
   },
   {
    "k": "Bioworks ({0}): {1}",
@@ -43778,11 +43778,11 @@
   },
   {
    "k": "Three times the EP for first contact with each rival realm, and again for the first contact with each in every new period.",
-   "v": "与每个对手势力首次接触获得的 EP 变为三倍；每进入一个新时期，与每个对手的首次接触都会再得一次。"
+   "v": "与每个对手势力首次接触获得的 EP 变为三倍；每进入一个新时代，与每个对手的首次接触都会再得一次。"
   },
   {
    "k": "On the ground of tiles with a river (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
-   "v": "在有河流的格的地面上（空中和地下不算）：不消耗 EP 维护费，从那里开始回合的群体行动 +2。"
+   "v": "在有河流的格的地面上（空中和地下不算）：不消耗 EP 维护费，从那里开始回合的族群行动 +2。"
   },
   {
    "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
@@ -43790,11 +43790,11 @@
   },
   {
    "k": "Met {1} again in a new period (+{0} EP)",
-   "v": "在新时期再次遇到{1}（+{0} EP）"
+   "v": "在新时代再次遇到{1}（+{0} EP）"
   },
   {
    "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
-   "v": "你那些出现于当前时期以前的物种不消耗 EP 维护费，从它们进化也不消耗 EP；但不能用“再现”召回任何以前时期的物种。"
+   "v": "你那些出现于当前时代以前的物种不消耗 EP 维护费，从它们进化也不消耗 EP；但不能用“再现”召回任何以前时代的物种。"
   },
   {
    "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
@@ -43971,6 +43971,42 @@
   {
    "k": "No food: it starves (−{0}% HP a turn)",
    "v": "没有食物：会挨饿（每回合 −{0}% 生命）"
+  },
+  {
+   "k": "Great American Interchange",
+   "v": "美洲生物大交换"
+  },
+  {
+   "k": "Lazarus Taxa",
+   "v": "拉撒路类群"
+  },
+  {
+   "k": "Wegener's Map",
+   "v": "魏格纳的地图"
+  },
+  {
+   "k": "+1 EP a turn for each other player's group inside your territory (EP grow with the period, like every reward).",
+   "v": "你的领地内每有一个其他玩家的族群，每回合 +1 EP（EP 随时代增长，与其他奖励相同）。"
+  },
+  {
+   "k": "Once each period, bringing a species back with Reappear costs no EP.",
+   "v": "每个时代一次，用“再现”召回物种不花 EP。"
+  },
+  {
+   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
+   "v": "进入新时代时，你已探索的地块会随机保留一半，不会全部重新被云雾覆盖。"
+  },
+  {
+   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
+   "v": "进入新时代时，你遇到过的每个对手的摇篮及其周围两圈地块仍然保持已探索。"
+  },
+  {
+   "k": "Messinian Salinity Crisis",
+   "v": "墨西拿盐度危机"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "摧毁其他玩家的生物建筑，或夷平你从其他玩家手中夺来的生物建筑或栖息地中心，额外获得一份随机奖励，和遇到新势力时一样。"
   }
  ]
 }

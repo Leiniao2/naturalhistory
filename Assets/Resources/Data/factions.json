@@ -121,9 +121,9 @@
           "early": true
         },
         {
-          "id": "great_plains",
-          "name": "Great Plains",
-          "description": "In plain, steppe and savanna climates: +10% attack, +1 vision.",
+          "id": "great_interchange",
+          "name": "Great American Interchange",
+          "description": "+1 EP a turn for each other player's group inside your territory (EP grow with the period, like every reward).",
           "early": false
         },
         {
@@ -188,9 +188,9 @@
           "early": true
         },
         {
-          "id": "rainforest_maze",
-          "name": "Rainforest Maze",
-          "description": "In rainforest and wetland climates: 15% less damage taken, can't be ambushed.",
+          "id": "lazarus_taxa",
+          "name": "Lazarus Taxa",
+          "description": "Once each period, bringing a species back with Reappear costs no EP.",
           "early": false
         },
         {
@@ -938,9 +938,9 @@
           "early": true
         },
         {
-          "id": "widespread_species",
-          "name": "Widespread Species",
-          "description": "A species with 4 or more of your groups gets +10% attack.",
+          "id": "wegeners_map",
+          "name": "Wegener's Map",
+          "description": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
           "early": false
         }
       ]
@@ -1206,9 +1206,9 @@
           "early": true
         },
         {
-          "id": "mediterranean_remnant",
-          "name": "Mediterranean Remnant",
-          "description": "On coastal land: 10% less damage taken, resting heals an extra 10% of max HP.",
+          "id": "messinian_crisis",
+          "name": "Messinian Salinity Crisis",
+          "description": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
           "early": false
         }
       ]
@@ -1402,7 +1402,7 @@
         {
           "id": "iapetus_suture",
           "name": "Iapetus Suture",
-          "description": "On your territory's tiles next to another player's: 15% less damage taken, counterattacks 15% harder.",
+          "description": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
           "early": false
         }
       ]
