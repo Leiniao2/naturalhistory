@@ -136,6 +136,7 @@ Triceratops skull. The paleontologist is seen from behind and in profile. Soft r
 - 片段：Google Flow 的 Omni 1.2 Flash，720p，下载到本地 `~/Downloads/NaturalHistory_intro_clips/`（不进 git）。各段的第二个片段换成了用"首帧 + 尾帧"生成的过渡镜头 T1–T5，所以各段之间是连续的一个镜头，提示词见 `tools/intro/prompts.md`
 - 合成：`swift tools/intro/make_intro.swift <片段目录> steam/trailer/voiceover/final <输出.mp4> music=<音乐.m4a> logo=<透明 PNG>`。脚本按顺序拼片段，按 `voCues` 放旁白，旁白时环境音和音乐自动压低
 - 字幕：`tools/intro/subtitles_en.json`，每句旁白拆成 2–3 条，时间来自语音识别的词时间点（相对每句旁白的开头）。烧进画面，同时输出同名 `.en.srt`。进游戏时用 `subs=none` 导出无字幕版，由游戏按语言显示字幕
+- **各语言配音（2026-12-17）**：游戏里用的片子加 `voice=game` 导出：片子里不放旁白、不烧字幕，环境音和音乐仍在旁白处压低（按各语言里最长的那句算），并在输出旁边写 `<输出>.cues.json`（每句旁白从第几秒开始）。把片子复制成 `Assets/StreamingAssets/Intro/intro.mp4`，cues 文件复制成同目录的 `intro.cues.json`。游戏（`UI/IntroVideo.cs`）看到 cues 文件就按玩家语言播 `Assets/Resources/Voice/Intro/<语言>/V1–V9`，字幕来自 `Assets/Resources/Data/intro_subtitles.json`；没有 cues 文件时当作旧片子（英语旁白和字幕在片子里）。台词在 `tools/intro/lines.json`（10 种语言，每句拆成的字幕条数与英语相同），配音用 `python3 -I tools/narration/make_intro_voice.py <token 文件>` 生成：英语用片头原来那一整条录音，其他语言逐条字幕合成、按英语的停顿拼接，所以字幕时间是准的。每种语言的每句都比它在片子里的空档短
 - 结尾：博物馆画面在最后一句旁白后约 4 秒淡到黑，logo 淡入并停留约 6 秒。不传 `logo=` 时用文字 "NATURAL HISTORY" 占位
 - 鸟叫：侏罗纪之前不能有鸟。石炭纪片段的环境音里有鸟叫，用低通滤波去掉后放在片段旁边的 `<片段名>.ambient.m4a`，脚本会优先用它
 - 检查衔接：`swift tools/intro/frames.swift <视频> <输出.jpg> <秒> …` 拼出指定时间点的画面

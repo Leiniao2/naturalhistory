@@ -9,7 +9,8 @@ using UnityEngine.UIElements;
 namespace NaturalHistory.UI
 {
     // Geologic timeline: every period of the Phanerozoic on the left (past / current / future),
-    // details of the selected one on the right. Opens automatically when a new period begins.
+    // details of the selected one on the right. Opens automatically when a new period begins, and
+    // then the narrator introduces it (Core/Narrator, Resources/Voice/Periods/<language>/<period id>).
     public class AgePanel
     {
         private readonly VisualElement overlay, list, climate;
@@ -51,9 +52,15 @@ namespace NaturalHistory.UI
             selectedIndex = (int)ages.CurrentAge;
             overlay.RemoveFromClassList("hidden");
             Refresh();
+            if (newAge) Narrator.Play("Periods", ages.CurrentAgeData.id);
         }
 
-        public void Close() => overlay.AddToClassList("hidden");
+        public void Close()
+        {
+            if (!IsOpen) return;
+            overlay.AddToClassList("hidden");
+            Narrator.Stop();
+        }
 
         public void Refresh()
         {

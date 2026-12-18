@@ -30,8 +30,7 @@ namespace NaturalHistory.Core
 
         // The opening cinematic is playing (IntroVideo): silent, the theme starts after it
         public static bool Hushed { get; set; }
-        // Turned down under a narrator (UI/WonderPanel) to DuckedShare of its volume
-        public static bool Ducked { get; set; }
+        // Turned down to DuckedShare of its volume while the narrator speaks (Core/Narrator)
         private const float DuckedShare = 0.3f;
 
         private enum Role { Explore, Flourish, Tension }
@@ -120,7 +119,7 @@ namespace NaturalHistory.Core
             else if (!Title && theme) EnterGame();
 
             if (fade < 1f) fade = Mathf.MoveTowards(fade, 1f, Time.unscaledDeltaTime / fadeSeconds);
-            float v = Hushed ? 0f : UserSettings.MusicVolume * (Ducked ? DuckedShare : 1f);
+            float v = Hushed ? 0f : UserSettings.MusicVolume * (Narrator.Speaking ? DuckedShare : 1f);
             a.volume = v * fade;
             b.volume = v * (1f - fade);
             if (fade >= 1f && b.isPlaying) b.Stop();

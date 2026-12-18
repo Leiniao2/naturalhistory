@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using NaturalHistory.Core;
 using UnityEngine;
@@ -13,15 +14,24 @@ namespace NaturalHistory.UI
     // It starts once the game behind the title screen has begun (Ready), so that work's stall
     // falls on the black screen before the first picture rather than in the film; if the film
     // ends or is skipped first, it holds on "Creating the world…" until then.
+    // The voice: a film made with make_intro.swift voice=game has none of its own and comes with
+    // Intro/intro.cues.json (when each line starts). The narrator then speaks the lines in the player's
+    // language (Core/Narrator, Resources/Voice/Intro/<language>/V1–V9) and the subtitles are shown from
+    // Resources/Data/intro_subtitles.json. A film without the cues file has the English voice and
+    // subtitles in it.
     public class IntroVideo
     {
         public const string FileName = "Intro/intro.mp4"; // under StreamingAssets
+        private const string CuesFile = "Intro/intro.cues.json";
         private const float HintDelay = 1.5f;      // seconds before "click to skip" fades in
         private const float PrepareTimeout = 15f;  // a film that won't load is given up on (seconds of running frames)
         private const float FadeSeconds = 0.6f;    // into the title screen
 
         private readonly VisualElement screen;
-        private readonly Label hint;
+        private readonly Label hint, subtitle;
+        private List<Cue> cues;        // null: the voice is in the film
+        private List<Sub> subs;
+        private int nextCue;
         private GameObject host;
         private VideoPlayer player;
         private RenderTexture frame;
@@ -52,6 +62,19 @@ namespace NaturalHistory.UI
             h.color = new Color(1f, 1f, 1f, 0.7f);
             h.opacity = 0f;
             screen.Add(hint);
+
+            subtitle = new Label { pickingMode = PickingMode.Ignore };
+            var u = subtitle.style;
+            u.position = Position.Absolute;
+            u.left = new Length(10, LengthUnit.Percent); u.right = new Length(10, LengthUnit.Percent);
+            u.bottom = new Length(7, LengthUnit.Percent);
+            u.fontSize = 30;
+            u.unityTextAlign = TextAnchor.MiddleCenter;
+            u.unityFontStyleAndWeight = FontStyle.Italic;
+            u.whiteSpace = WhiteSpace.Normal;
+            u.color = Color.white;
+            u.textShadow = new TextShadow { offset = new Vector2(0f, 2f), blurRadius = 6f, color = new Color(0f, 0f, 0f, 0.9f) };
+            screen.Add(subtitle);
             root.Add(screen); // last: over everything
             screen.style.display = DisplayStyle.None;
         }
@@ -65,6 +88,7 @@ namespace NaturalHistory.UI
 
             host = new GameObject("IntroVideo");
             if (film) Load(path);
+            LoadVoice();
             hint.text = Loc.T("Click anywhere to skip");
             hint.style.opacity = 0f;
             screen.style.opacity = 1f;
@@ -99,6 +123,43 @@ namespace NaturalHistory.UI
             player.loopPointReached += _ => Skip();
             player.errorReceived += (_, message) => { Debug.LogWarning($"[IntroVideo] {message}"); Skip(); };
             player.Prepare();
+        }
+
+        [System.Serializable] private class Cue { public string line; public float at; }
+        [System.Serializable] private class CueFile { public List<Cue> cues; }
+        [System.Serializable] private class Sub { public string line, text; public float start, end; }
+        [System.Serializable] private class LangSubs { public string lang; public List<Sub> subs; }
+        [System.Serializable] private class SubFile { public List<LangSubs> languages; }
+
+        // The cues next to the film, and the subtitles in the player's language (else English)
+        private void LoadVoice()
+        {
+            cues = null; subs = null; nextCue = 0;
+            subtitle.text = "";
+            string path = Path.Combine(Application.streamingAssetsPath, CuesFile);
+            if (!File.Exists(path)) return;
+            cues = JsonUtility.FromJson<CueFile>(File.ReadAllText(path))?.cues;
+            var asset = Resources.Load<TextAsset>("Data/intro_subtitles");
+            var all = asset != null ? JsonUtility.FromJson<SubFile>(asset.text)?.languages : null;
+            if (all != null) subs = (all.Find(l => l.lang == Loc.Current) ?? all.Find(l => l.lang == "en"))?.subs;
+        }
+
+        // The lines and subtitles at the film's own clock
+        private void UpdateVoice()
+        {
+            if (cues == null || player == null) return;
+            float now = (float)player.time;
+            while (nextCue < cues.Count && now >= cues[nextCue].at) Narrator.Play("Intro", cues[nextCue++].line);
+            string text = "";
+            if (subs != null)
+                foreach (var c in cues)
+                {
+                    float t = now - c.at;
+                    if (t < -0.2f) break;
+                    foreach (var sub in subs)
+                        if (sub.line == c.line && t >= sub.start - 0.1f && t <= sub.end + 0.5f) text = sub.text;
+                }
+            if (subtitle.text != text) subtitle.text = text;
         }
 
         private void OnPrepared(VideoPlayer vp)
@@ -142,6 +203,7 @@ namespace NaturalHistory.UI
             if (!player.isPrepared && (waited += Mathf.Min(Time.unscaledDeltaTime, 0.1f)) > PrepareTimeout)
             { Debug.LogWarning($"[IntroVideo] The film didn't load: {player.url}"); Skip(); return; }
             hint.style.opacity = rolling ? Mathf.Clamp01((t - HintDelay) / 0.8f) : 0f;
+            if (rolling) UpdateVoice();
             screen.MarkDirtyRepaint(); // the render texture's new frame
         }
 
@@ -151,6 +213,8 @@ namespace NaturalHistory.UI
             if (!IsOpen || closingAt >= 0f) return;
             closingAt = Time.unscaledTime;
             if (player != null) player.Pause();
+            if (cues != null) Narrator.Stop();
+            subtitle.text = "";
             MusicManager.Hushed = false; // the theme fades in under the fade-out
         }
 

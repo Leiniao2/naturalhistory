@@ -9,9 +9,9 @@ namespace NaturalHistory.UI
     // The screen for a biological wonder the human brings about (Progression/Victory), in the
     // manner of a new period: the wonder's painting fills the screen and slowly draws closer, its
     // name, description, effect (World/WonderRewards) and progress toward Living Wonders rise
-    // beneath it, and a narrator reads it out while the music sinks (MusicManager.Ducked).
+    // beneath it, and a narrator reads it out while the music sinks (Core/Narrator).
     //   painting: Resources/UI/Wonders/<wonder id> (made in Google Flow)
-    //   narration: Resources/Voice/Wonders/<language>/<wonder id>, else the English one, else none
+    //   narration: Resources/Voice/Wonders/<language>/<wonder id> (tools/narration), else the English one
     // Several at once come one after another; Continue (or Enter / Esc) moves on.
     public class WonderPanel
     {
@@ -21,7 +21,6 @@ namespace NaturalHistory.UI
         private readonly VisualElement overlay, picture, band;
         private readonly Label kind, title, text, effect, progress;
         private readonly Queue<WonderDefinition> queue = new();
-        private AudioSource voice;
         private float shownAt;
         private bool voiceStarted;
         private WonderDefinition current;
@@ -133,8 +132,7 @@ namespace NaturalHistory.UI
         {
             if (!IsOpen || current == null) return;
             Animate();
-            if (!voiceStarted && Time.unscaledTime - shownAt >= VoiceDelay) { voiceStarted = true; PlayVoice(current.id); }
-            MusicManager.Ducked = voice != null && voice.isPlaying;
+            if (!voiceStarted && Time.unscaledTime - shownAt >= VoiceDelay) { voiceStarted = true; Narrator.Play("Wonders", current.id); }
             if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Escape)) Next();
         }
 
@@ -147,27 +145,6 @@ namespace NaturalHistory.UI
             band.style.opacity = Mathf.SmoothStep(0f, 1f, (t - TextDelay) / TextFade);
         }
 
-        private void PlayVoice(string id)
-        {
-            var clip = Resources.Load<AudioClip>($"Voice/Wonders/{Loc.Current}/{id}") ?? Resources.Load<AudioClip>($"Voice/Wonders/en/{id}");
-            if (clip == null) return;
-            if (voice == null)
-            {
-                var go = new GameObject("WonderVoice");
-                Object.DontDestroyOnLoad(go);
-                voice = go.AddComponent<AudioSource>();
-                voice.playOnAwake = false;
-                voice.spatialBlend = 0f;
-            }
-            voice.clip = clip;
-            voice.volume = UserSettings.EffectsVolume; // the master volume is the listener's (UserSettings)
-            voice.Play();
-        }
-
-        private void StopVoice()
-        {
-            if (voice != null) voice.Stop();
-            MusicManager.Ducked = false;
-        }
+        private static void StopVoice() => Narrator.Stop();
     }
 }

@@ -1,7 +1,12 @@
 // Assemble the intro cinematic: clips in order + voiceover lines + ducked ambient sound + optional music,
 // burned-in subtitles, a fade to black and an end card with the game logo. Also writes <output>.en.srt.
 // Usage: swift tools/intro/make_intro.swift <clips dir> <voiceover dir> <output.mp4>
-//            [music=<file.m4a>] [logo=<transparent.png>] [subs=<subtitles.json>|none]
+//            [music=<file.m4a>] [logo=<transparent.png>] [subs=<subtitles.json>|none] [voice=game]
+// voice=game: the film for the game, with no voice and no subtitles in it. The game speaks the lines
+// itself in the player's language (UI/IntroVideo): Assets/Resources/Voice/Intro/<language>/V1–V9 (made by
+// tools/intro/make_voice.py), subtitles from tools/intro/lines.json. The music and ambience still dip
+// where the lines fall, for as long as the longest language takes, and <output>.cues.json says when each
+// line starts; copy it next to the film (StreamingAssets/Intro/intro.cues.json).
 // Without logo= the end card shows the title as text (placeholder until the logo exists).
 import AVFoundation
 import AppKit
@@ -15,7 +20,10 @@ for a in args.dropFirst(4) {
     if let eq = a.firstIndex(of: "=") { opts[String(a[..<eq])] = String(a[a.index(after: eq)...]) } else { opts["music"] = a }
 }
 let scriptDir = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-let subsPath = opts["subs"] ?? scriptDir.appendingPathComponent("subtitles_en.json").path
+let voiceInGame = opts["voice"] == "game"
+let subsPath = voiceInGame ? "none" : opts["subs"] ?? scriptDir.appendingPathComponent("subtitles_en.json").path
+// voice=game: every language's lines, to dip the sound for the longest of each
+let gameVoiceDir = scriptDir.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Assets/Resources/Voice/Intro")
 
 // Clip files in order, and which voiceover line starts how many seconds into which clip.
 // T1–T5 are bridge shots generated with both a first frame (the previous clip's frame at 7.96 s) and a
@@ -327,13 +335,24 @@ let total = videoEnd + CMTime(seconds: endCard, preferredTimescale: 600)
 var voRanges: [CMTimeRange] = []
 var voStart: [String: Double] = [:]
 for cue in voCues {
-    let (asset, dur) = try await load(voDir.appendingPathComponent(cue.line + ".wav"))
+    var (asset, dur) = try await load(voDir.appendingPathComponent(cue.line + ".wav"))
+    if voiceInGame {
+        let langs = (try? FileManager.default.contentsOfDirectory(atPath: gameVoiceDir.path)) ?? []
+        for lang in langs {
+            let f = gameVoiceDir.appendingPathComponent("\(lang)/\(cue.line).mp3")
+            guard FileManager.default.fileExists(atPath: f.path) else { continue }
+            let d = try await AVURLAsset(url: f).load(.duration)
+            if d > dur { dur = d }
+        }
+    }
     var at = clipStart[cue.clip]! + CMTime(seconds: cue.offset, preferredTimescale: 600)
     if let last = voRanges.last, at < last.end + CMTime(seconds: 0.6, preferredTimescale: 600) {
         at = last.end + CMTime(seconds: 0.6, preferredTimescale: 600)   // retiming shortened the clips before it
     }
-    let a = try await asset.loadTracks(withMediaType: .audio).first!
-    try voTrack.insertTimeRange(CMTimeRange(start: .zero, duration: dur), of: a, at: at)
+    if !voiceInGame {
+        let a = try await asset.loadTracks(withMediaType: .audio).first!
+        try voTrack.insertTimeRange(CMTimeRange(start: .zero, duration: dur), of: a, at: at)
+    }
     voRanges.append(CMTimeRange(start: at, duration: dur))
     voStart[cue.line] = at.seconds
     print(String(format: "%@ %5.1f s  at %6.2f → %6.2f", cue.line, dur.seconds, at.seconds, (at + dur).seconds))
@@ -529,6 +548,11 @@ if export.status == .completed {
     if !srt.isEmpty {
         let srtURL = outURL.deletingPathExtension().appendingPathExtension("en.srt")
         try srt.write(to: srtURL, atomically: true, encoding: .utf8); print("srt:", srtURL.path)
+    }
+    if voiceInGame {
+        let cuesURL = outURL.deletingPathExtension().appendingPathExtension("cues.json")
+        let cues = voCues.map { String(format: "  {\"line\": \"%@\", \"at\": %.2f}", $0.line, voStart[$0.line]!) }.joined(separator: ",\n")
+        try "{\"cues\": [\n\(cues)\n]}\n".write(to: cuesURL, atomically: true, encoding: .utf8); print("cues:", cuesURL.path)
     }
     print(String(format: "OK %@  (%.1f s)", outURL.path, total.seconds))
 } else {

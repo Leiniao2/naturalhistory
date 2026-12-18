@@ -16,5 +16,6 @@ Steam 上架时的 AI 内容披露要用到这份记录。新增一类 AI 生成
 | 时代背景音乐（目前 27 首：埃迪卡拉纪–侏罗纪，每纪 3 首） | `Assets/Resources/Music/`（OGG；WAV 原件在本地 `audio-src/suno/`，不入库） | Suno v6（Pro 会员，可商用） | `docs/music-suno.md`（提示词 + Suno 歌曲 ID：`audio-src/suno/manifest.tsv`） | — | 预先生成 |
 | 片头动画视频（约 2:45） | 成片不进 git（片段在本地 `~/Downloads/NaturalHistory_intro_clips/`） | Google Flow（Nano Banana 定调图 + Omni 1.2 Flash 视频） | `tools/intro/prompts.md` | `tools/intro/make_intro.swift` 拼接、混音、加字幕和 logo | 预先生成 |
 | 片头旁白（英语，9 句） | `steam/trailer/voiceover/`（整段原件 `vo_gemini_Algenib_full.wav`，逐句 `final/V1–V9.wav`） | Google Cloud Text-to-Speech，Gemini TTS（gemini-2.5-pro-tts），预置音色 Algenib，没有克隆任何真人声音 | `docs/intro-cinematic.md` 第 3 节的台词 + 风格说明 | 按语音识别给出的词时间点切成 9 句 | 预先生成 |
+| 奇观、新时代和片头旁白（10 种语言，33 个奇观 + 12 个时代 + 片头 9 句） | `Assets/Resources/Voice/Wonders/<语言>/`、`Periods/<语言>/`、`Intro/<语言>/`（英语片头是上一行那条录音） | Google Cloud Text-to-Speech，Gemini TTS（gemini-2.5-pro-tts），预置音色 Algenib（与片头相同），没有克隆任何真人声音 | `tools/narration/scripts_<语言>.json` 和 `tools/intro/lines.json` 的台词（Claude 撰写并翻译）+ `tools/narration/make_voice.py` 里的风格说明 | ffmpeg 转成 96 kbps 单声道 MP3，首尾短淡入淡出 | 预先生成 |
 
 **不是 AI 素材，不要披露：** 主菜单和加载画面上的画作（`Assets/Resources/UI/MainMenu/`）是 Charles R. Knight 的公有领域作品，来自 Wikimedia Commons，来源见同目录的 `CREDITS.txt`。如果用 Google Flow 让这些画动起来，生成出来的视频要在上表另加一行。
