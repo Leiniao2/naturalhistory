@@ -35,11 +35,12 @@ namespace NaturalHistory.World
         private static readonly Dictionary<(int player, string species), (int version, TraitEffects effects)> effectCache = new();
         private static readonly TraitEffects None = new();
 
-        // Caps on the summed effects
-        private const float MaxHeal = 0.3f, MaxFieldHeal = 0.15f, MaxResist = 0.8f, MaxGuard = 0.5f,
-                            MaxCounterBoost = 1f, MaxKillHeal = 0.5f, MaxKillEp = 1f, MaxBreedDiscount = 0.75f,
+        // Caps on the summed effects. Harder blows (attackBoost) and less damage taken (guard,
+        // homeGuard, friendGuard) have none: the shares of less damage multiply (Add), so they never
+        // reach all of it; births can get as cheap as free
+        private const float MaxHeal = 0.3f, MaxFieldHeal = 0.15f, MaxResist = 0.8f, MaxCounterResist = 0.5f,
+                            MaxCounterBoost = 1f, MaxKillHeal = 0.5f, MaxKillEp = 1f, MaxBreedDiscount = 1f,
                             MaxEvolveDiscount = 0.5f;
-        public const float MaxAttackBoost = 0.5f;
         private const int MaxBreedCooldown = 2, MaxVision = 2;
 
         // What `owner`'s items of `def` do for its groups; wild groups (no owner) have the wild's
@@ -89,10 +90,7 @@ namespace NaturalHistory.World
             sum.poisonResist   = Mathf.Min(sum.poisonResist, MaxResist);
             sum.starveResist   = Mathf.Min(sum.starveResist, MaxResist);
             sum.disasterResist = Mathf.Min(sum.disasterResist, MaxResist);
-            sum.guard          = Mathf.Min(sum.guard, MaxGuard);
-            sum.homeGuard      = Mathf.Min(sum.homeGuard, MaxGuard);
-            sum.friendGuard    = Mathf.Min(sum.friendGuard, MaxGuard);
-            sum.counterResist  = Mathf.Min(sum.counterResist, MaxGuard);
+            sum.counterResist  = Mathf.Min(sum.counterResist, MaxCounterResist);
             sum.counterBoost   = Mathf.Min(sum.counterBoost, MaxCounterBoost);
             sum.killHeal       = Mathf.Min(sum.killHeal, MaxKillHeal);
             sum.killEp         = Mathf.Min(sum.killEp, MaxKillEp);
@@ -100,7 +98,6 @@ namespace NaturalHistory.World
             sum.evolveDiscount = Mathf.Min(sum.evolveDiscount, MaxEvolveDiscount);
             sum.breedCooldown  = Mathf.Min(sum.breedCooldown, MaxBreedCooldown);
             sum.vision         = Mathf.Min(sum.vision, MaxVision);
-            sum.attackBoost    = Mathf.Min(sum.attackBoost, MaxAttackBoost);
         }
 
         // An EP price for `player`'s `def` after its evolution discount
@@ -123,12 +120,15 @@ namespace NaturalHistory.World
             return sum <= 0 ? 0 : Mathf.RoundToInt(sum * EpCosts.Factor);
         }
 
+        // Two shares of less damage together: what the one lets through, the other cuts again
+        private static float Less(float a, float b) => 1f - (1f - a) * (1f - b);
+
         private static void Add(TraitEffects sum, TraitEffects e)
         {
             if (e == null) return;
             sum.heal += e.heal; sum.fieldHeal += e.fieldHeal;
             sum.poisonResist += e.poisonResist; sum.starveResist += e.starveResist; sum.disasterResist += e.disasterResist;
-            sum.guard += e.guard; sum.homeGuard += e.homeGuard; sum.friendGuard += e.friendGuard;
+            sum.guard = Less(sum.guard, e.guard); sum.homeGuard = Less(sum.homeGuard, e.homeGuard); sum.friendGuard = Less(sum.friendGuard, e.friendGuard);
             sum.counterResist += e.counterResist; sum.counterBoost += e.counterBoost;
             sum.killHeal += e.killHeal; sum.killEp += e.killEp;
             sum.breedDiscount += e.breedDiscount; sum.evolveDiscount += e.evolveDiscount;
@@ -307,7 +307,7 @@ namespace NaturalHistory.World
         }
 
         // Items change when one is acquired, a copy evolves (granted items) or a game is loaded; a
-        // new date may change a realm ability's stats (RealmAbilities.RelictShare)
+        // new date may change what a realm ability does (RealmAbilities)
         private static AgeManager hookedAges;
         private static void Hook()
         {

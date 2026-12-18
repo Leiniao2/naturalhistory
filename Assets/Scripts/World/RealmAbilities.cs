@@ -21,16 +21,19 @@ namespace NaturalHistory.World
     //    Combat, ColonyGroup.Stats, FogOfWar and EvolutionManager the way the items do. Harder blows
     //    (TraitEffects.attackBoost) count in Combat.Damage, with the blow on a hurt foe (AttackBoost).
     //  - EP, for the human (ProgressionManager) and the AI players (AiPlayers) alike: each turn
-    //    (Income), meeting a rival and the first landfall (ContactShare, LandfallShare; AI players,
+    //    (Income), meeting a rival (ContactShare; burgess_shale again in every period; AI players,
     //    who have no such milestones, get just the extra), a new period.
     //    Flat amounts are Ediacaran EP, grown with the periods like every reward (EpCosts).
     //  - rules of their own: Halts (wallace_line: MoveRange, ColonyGroup.MoveAlong), AcrossWater
-    //    (rafting: EvolutionManager.ReproduceCells), vast_heartland (TerritoryManager), RelictShare
-    //    (relict_ark's HP: ColonyGroup.Stats), healing at a new period (extinction_survivors),
+    //    (rafting: EvolutionManager.ReproduceCells), vast_heartland (TerritoryManager), relict_ark
+    //    (species of earlier periods: no upkeep, free evolving, no Reappear: Relict), healing at a new period (extinction_survivors),
     //    closing_jaws (harm at the start of a turn: OnTurnBegin),
     //    holarctic (young born at any habitat center: EvolutionManager.ReproduceCells, AtCenters),
     //    bone_wars (another player's group wiped out may join you instead: WinsOver, Combat),
-    //    canadian_shield (no upkeep on and next to its habitat centers: UpkeepFree, Progression.Upkeep),
+    //    canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers (no upkeep on and next to its
+    //    habitat centers, in the sea under ice, on dry land, on rivers: UpkeepFree, Progression.Upkeep),
+    //    amazon_rivers' actions on a turn begun on a river (StartMoves, ColonyGroup.BeginTurn),
+    //    rhynie_chert (a species' further evolutions in a turn free: FreeRadiation, EvolutionManager),
     //    opportunist (moving on after an attack: MovesAfterAttack, ColonyGroup.SpendAttack).
     public static class RealmAbilities
     {
@@ -46,11 +49,13 @@ namespace NaturalHistory.World
                             SightAhead = "world_ocean", CounterQuarter = "armoured_fishes", DisasterForms = "putorana_plateau",
                             FedAfar = "serengeti", HalfUpkeep = "polar_night",
                             WinOver = "bone_wars", CoreUpkeepFree = "canadian_shield", HitAndRun = "opportunist",
-                            EarlyLand = "borrowdale_tracks", EarlySky = "kupferschiefer", AmberPast = "baltic_amber";
+                            EarlyLand = "borrowdale_tracks", EarlySky = "kupferschiefer", AmberPast = "baltic_amber",
+                            IceFortress = "ice_fortress", RedBeds = "red_beds_of_perm", AmazonRivers = "amazon_rivers",
+                            Radiation = "rhynie_chert", BurgessShale = "burgess_shale", RelictArk = "relict_ark";
         private static readonly HashSet<string> OneOfAKind = new() { AheadOfTime, KeepBuilders, RandomTraits, Tame, OthersReappear, FreeActions,
             FedAround, FreePassage, SpeciesFinds, GroundFinds, CalvingSeason, NoDisasters, Exchange, DoubleWorks,
             EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar, HalfUpkeep,
-            WinOver, CoreUpkeepFree, HitAndRun, RichWonders, EarlyLand, EarlySky, AmberPast };
+            WinOver, CoreUpkeepFree, HitAndRun, RichWonders, EarlyLand, EarlySky, AmberPast, Radiation, RelictArk };
         public static bool Has(Player player, string id) => Share(player, id) > 0f;
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
@@ -118,9 +123,7 @@ namespace NaturalHistory.World
                 case "himalaya":             if (!land) return false; // land animals up mountains, no hardship there (ColonyGroup.ClimbsMountain, TerrainStress)
                                              e.mountainClimb = true; return true;
                 // Afrotropic (homeGuard: Combat checks the territory; friendGuard: a friend next to it)
-                // Neotropic
-                case "amazon_rivers":        if (!cell.HasRiver) return false;
-                                             e.attackBoost += 0.1f * s; e.guard += 0.1f * s; return true;
+                // Neotropic (amazon_rivers: UpkeepFree, StartMoves)
                 // Australasia
                 case "ediacara_hills":       if (!ShallowSeabed(cell)) return false;
                                              e.freeBreed = true; return true;
@@ -130,8 +133,8 @@ namespace NaturalHistory.World
                 // Antarctic
                 case "southern_ocean_upwelling": if (land || Temperature(cell) >= 12f) return false;
                                              e.starveResist += 0.4f * s; e.heal += 0.1f * s; return true;
-                case "ice_fortress":         if (Temperature(cell) >= 0f) return false;
-                                             e.guard += 0.25f * s; return true;
+                case IceFortress:            if (!UnderIce(cell)) return false; // (and no upkeep there: UpkeepFree)
+                                             e.guard += DefenseGuard(0.25f * s); return true;
                 // (Laurentia: canadian_shield, UpkeepFree)
                 // Avalonia
                 case "mistaken_point":       if (land || cell.Under != UnderKind.DeepSeabed) return false;
@@ -150,8 +153,7 @@ namespace NaturalHistory.World
                 // Euramerica
                 case "old_red_sandstone":    if (cell.Terrain.kind != TerrainKind.FreshWater && cell.Under != UnderKind.Lakebed) return false;
                                              e.attackBoost += 0.1f * s; return true;
-                case "landfall_pioneers":    if (!CameAshore(g)) return false;
-                                             e.guard += 0.3f * s; return true;
+                // (rhynie_chert: FreeRadiation)
                 // Pangaea
                 case "recovery_pioneers":    if (!Recovering) return false;
                                              e.freeBreed = true; e.breedCooldown += 1; return true;
@@ -169,19 +171,12 @@ namespace NaturalHistory.World
                 // Zealandia
                 case "fragment_of_gondwana": if (RivalNear(g, RivalDistance)) return false;
                                              e.guard += 0.1f * s; e.breedCooldown += 1; return true;
-                case "relict_ark":
-                {
-                    // attack as harder blows, defense as less damage taken (the same as defense × 1 + r),
-                    // HP in ColonyGroup.Stats (RelictShare)
-                    float r = RelictShare(g.Definition, g.Owner);
-                    if (r <= 0f) return false;
-                    e.attackBoost += r; e.guard += 1f - 1f / (1f + r); return true;
-                }
+                // (relict_ark: Relict)
                 case "no_snakes":            if (!land) return false;
                                              e.poisonResist += 0.5f * s; return true;
                 // Iapetus
                 case "dobs_linn":            if (!Salt(cell)) return false;
-                                             e.breedDiscount += 0.25f * s; return true;
+                                             e.breedDiscount += 0.75f * s; return true;
                 case "taconic_arc":          if (!Salt(cell)) return false;
                                              e.killHeal += 0.2f * s; return true;
                 case "iapetus_suture":       if (!OnBorder(g.Owner, cell, Niches.HoldLayer(g.Layer, cell))) return false;
@@ -199,8 +194,8 @@ namespace NaturalHistory.World
                     if (borders <= 0) return false;
                     e.guard += 0.05f * borders * s; return true;
                 }
-                case "red_beds_of_perm":     if (!land || !Dry(cell)) return false;
-                                             e.counterBoost += 0.2f * s; return true;
+                case RedBeds:                if (!land || !Dry(cell)) return false; // (and no upkeep there: UpkeepFree)
+                                             e.attackBoost += 0.25f * s; return true;
                 // Mozambique Ocean (gondwana_assembly: Income)
                 case "first_predators":      if (!cell.IsWater || cell.Under is not (UnderKind.Seabed or UnderKind.DeepSeabed)) return false;
                                              e.freeHunt = true; return true;
@@ -213,11 +208,11 @@ namespace NaturalHistory.World
             }
         }
 
-        // The attacker's harder blows on `to`: its abilities where it stands; to TraitBonuses.MaxAttackBoost
+        // The attacker's harder blows on `to`: its abilities where it stands (no cap)
         public static float AttackBoost(ColonyGroup from, ColonyGroup to)
         {
             if (from?.Owner == null) return 0f;
-            return Mathf.Min(TraitBonuses.Effects(from).attackBoost, TraitBonuses.MaxAttackBoost);
+            return TraitBonuses.Effects(from).attackBoost;
         }
 
         // bone_wars: another player's group that `winner` has just wiped out joins winner's side
@@ -232,23 +227,47 @@ namespace NaturalHistory.World
             return evolution == null || evolution.HasRoomFor(winner.Owner, loser);
         }
 
-        // canadian_shield: no EP upkeep for its groups on its habitat centers and the tiles next to them
-        public static bool UpkeepFree(ColonyGroup g) =>
-            g?.Owner != null && g.Cell != null && Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, g.Cell);
+        // No EP upkeep for its groups: canadian_shield on its habitat centers and the tiles next to
+        // them, ice_fortress in the sea under ice, red_beds_of_perm on dry land, amazon_rivers on rivers
+        public static bool UpkeepFree(ColonyGroup g)
+        {
+            var c = g?.Cell;
+            if (g?.Owner == null || c == null || c.Terrain == null) return false;
+            if (Relict(g.Owner, g.Definition)) return true; // relict_ark: a species of an earlier period, anywhere
+            return (Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, c)) || (Has(g.Owner, IceFortress) && UnderIce(c))
+                || (Has(g.Owner, RedBeds) && !c.IsWater && Dry(c)) || (Has(g.Owner, AmazonRivers) && c.HasRiver);
+        }
+
+        // amazon_rivers: more actions on a turn its group begins on a river (ColonyGroup.BeginTurn)
+        public const int RiverMoves = 2;
+        public static int StartMoves(ColonyGroup g) =>
+            g?.Owner != null && g.Cell != null && Has(g.Owner, AmazonRivers) && g.Cell.HasRiver ? RiverMoves : 0;
+
+        // rhynie_chert: once a player's species has evolved this turn, its further evolutions that
+        // turn cost no EP (EvolutionManager.EvolveCostFor). Kept with the milestones, so a save keeps it.
+        public static bool FreeRadiation(int player, string from) =>
+            ProgressionManager.Instance != null && ProgressionManager.Instance.Discovered.Contains(RadiationKey(player, from, CurrentTurn));
+        public static void Evolved(Player player, string from)
+        {
+            if (player != null && Has(player, Radiation)) ProgressionManager.Instance?.FirstTime(RadiationKey(player.Index, from, CurrentTurn));
+        }
+        private static string RadiationKey(int player, string species, int turn) => $"#radiated:{player}:{turn}:{species}";
 
         // opportunist: an attack doesn't end the group's turn; it moves on with the actions it has left
         public static bool MovesAfterAttack(ColonyGroup g) => g?.Owner != null && Has(g.Owner, HitAndRun);
 
-        // relict_ark: 4% more attack, defense and HP for each period the species' first one lies
-        // before the one shown, up to five
-        public static float RelictShare(SpeciesDefinition def, Player owner)
+        // relict_ark: `owner`'s species that first appeared before the period the game is in cost no
+        // EP upkeep (UpkeepFree) and evolve from for no EP (EvolutionManager.EvolveCostFor), but can't
+        // be brought back with Reappear (EvolutionManager.CanReappear)
+        public static bool Relict(Player owner, SpeciesDefinition def)
         {
-            float s = Share(owner, "relict_ark");
-            if (s <= 0f || def == null || !System.Enum.TryParse(def.firstAge, true, out GeologicalAge first)) return 0f;
+            if (!Has(owner, RelictArk) || def == null || !System.Enum.TryParse(def.firstAge, true, out GeologicalAge first)) return false;
             var grid = HexGrid.Instance;
             var now = grid != null && grid.IsGenerated ? grid.DisplayedAge : AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : first;
-            return 0.04f * Mathf.Clamp(now - first, 0, 5) * s;
+            return first < now;
         }
+        public static bool Relict(int player, string species) =>
+            Relict(PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == player), GameDataLoader.GetSpecies(species));
 
         // ---------- Places ----------
 
@@ -257,6 +276,11 @@ namespace NaturalHistory.World
         private static bool ShallowSeabed(HexCell cell) => cell.IsWater && cell.Under == UnderKind.Seabed;
         // as HexGrid judges dry country
         private static bool Dry(HexCell cell) => cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
+        // sea under ice: frozen over (as ClimateSystem.Classify's sea ice), or by an ice sheet, under its shelf
+        private static bool UnderIce(HexCell cell) =>
+            Salt(cell) && (Temperature(cell) < -1.8f || Neighbors(cell).Any(n => !n.IsWater && n.Terrain != null && n.Terrain.kind == TerrainKind.IceSheet));
+        // `more` defense as less damage taken: the same as defense × (1 + more)
+        private static float DefenseGuard(float more) => 1f - 1f / (1f + more);
         // volcanoes and geothermal fields on land, seamounts, vents and geothermal fields under the sea
         private static bool Hot(HexCell cell) =>
             cell.Feature is TerrainFeature.Volcano or TerrainFeature.Geothermal || cell.UnderFeature is UnderFeature.Volcano or UnderFeature.Vents or UnderFeature.Geothermal;
@@ -371,24 +395,6 @@ namespace NaturalHistory.World
             return list;
         }
 
-        // landfall_pioneers: groups that came ashore from the water, and when. It lasts that turn, until
-        // the group's player moves again, so the rivals' answer to the landing meets it: the AI players
-        // and the wild animals act as a turn begins (AiPlayers.Thinking) and the human after them, so a
-        // human's group keeps it through the next turn's AI moves, an AI player's through the human's.
-        private static readonly Dictionary<ColonyGroup, int> ashore = new();
-
-        private static bool CameAshore(ColonyGroup g) =>
-            ashore.TryGetValue(g, out int turn)
-            && (turn == CurrentTurn || (turn == CurrentTurn - 1 && g.Owner != null && g.Owner.IsHuman && AiPlayers.Instance != null && AiPlayers.Instance.Thinking));
-
-        private static void OnTravelled(ColonyGroup g, HexCell from)
-        {
-            if (g?.Owner == null || from == null || g.Cell == null || !from.IsWater || g.Cell.IsWater) return;
-            if (Share(g.Owner, "landfall_pioneers") <= 0f) return;
-            foreach (var old in ashore.Where(kv => kv.Key == null || kv.Value < CurrentTurn - 1).Select(kv => kv.Key).ToList()) ashore.Remove(old);
-            ashore[g] = CurrentTurn;
-        }
-
         private static int CurrentTurn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
 
         // ---------- EP ----------
@@ -421,9 +427,9 @@ namespace NaturalHistory.World
             return Mathf.RoundToInt(gondwana * AssemblyShare * (now + income)) - Mathf.RoundToInt(gondwana * AssemblyShare * now);
         }
 
-        // What a milestone's EP are multiplied by: burgess_shale for meeting each rival, landfall_pioneers for the first landfall
-        public static float ContactShare(Player player) => 1f + 2f * Share(player, "burgess_shale"); // three times as much
-        public static float LandfallShare(Player player) => 1f + Share(player, "landfall_pioneers");
+        // What meeting a rival's EP are multiplied by: burgess_shale, three times as much (and again in
+        // every period: ProgressionManager.CheckMilestones, OnTurnBegin)
+        public static float ContactShare(Player player) => 1f + 2f * Share(player, BurgessShale);
 
         // EP for `player`, with a toast for the human
         private static void Give(Player player, int ep, string id)
@@ -504,9 +510,9 @@ namespace NaturalHistory.World
             }
         }
 
-        // Each turn, the AI players' milestones (the human's are ProgressionManager's): the extra EP
-        // of landfall_pioneers for their first group on land and of burgess_shale for first meeting
-        // each rival (a group of theirs within sight). Kept with the human's milestones, so a save keeps them.
+        // Each turn, the AI players' milestones (the human's are ProgressionManager's): the extra EP of
+        // burgess_shale for first meeting each rival (a group of theirs within sight), and the whole
+        // of it for the first meeting in each later period. Kept with the human's milestones, so a save keeps them.
         private static void OnTurnBegin(int turn)
         {
             var players = PlayerManager.Instance != null ? PlayerManager.Instance.Players : null;
@@ -519,18 +525,17 @@ namespace NaturalHistory.World
             foreach (var p in players)
             {
                 if (p.IsHuman) continue;
-                float contact = Share(p, "burgess_shale"), landfall = Share(p, "landfall_pioneers");
-                if (contact <= 0f && landfall <= 0f) continue;
-                var mine = colonies.Groups.Where(g => g != null && g.Cell != null && g.Owner != null && g.Owner.Index == p.Index).ToList();
-                if (landfall > 0f && mine.Any(g => !g.Cell.IsWater) && progression.FirstTime($"#ai-land:{p.Index}"))
-                    Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.LandfallReward * landfall)), "landfall_pioneers");
+                float contact = Share(p, BurgessShale);
                 if (contact <= 0f) continue;
+                var mine = colonies.Groups.Where(g => g != null && g.Cell != null && g.Owner != null && g.Owner.Index == p.Index).ToList();
                 foreach (var other in colonies.Groups)
                 {
                     if (other == null || other.Cell == null || other.Owner == null || other.Owner.Index == p.Index) continue;
                     if (!mine.Any(g => FogOfWar.SameSight(g.Layer, other.Layer) && territory.Distance(g.Cell, other.Cell) < FogOfWar.Vision(g))) continue; // (in a layer it sees)
-                    if (progression.FirstTime($"#ai-met:{p.Index}:{other.Owner.Index}"))
-                        Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.ContactReward * 2f * contact)), "burgess_shale");
+                    bool first = progression.FirstTime($"#ai-met:{p.Index}:{other.Owner.Index}");
+                    bool inPeriod = progression.FirstTime($"#ai-met:{p.Index}:{other.Owner.Index}@{EpCosts.Period}");
+                    if (first) Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.ContactReward * 2f * contact)), BurgessShale);
+                    else if (inPeriod) Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.ContactReward * ContactShare(p))), BurgessShale);
                 }
             }
         }
@@ -818,9 +823,6 @@ namespace NaturalHistory.World
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
         {
-            ColonyGroup.Travelled -= OnTravelled;
-            ColonyGroup.Travelled += OnTravelled;
-            ashore.Clear();
             Hook();
         }
 

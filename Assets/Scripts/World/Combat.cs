@@ -286,7 +286,7 @@ namespace NaturalHistory.World
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
                 && TerritoryManager.Instance.OwnerOf(defender) == defender.Owner) guard *= 1f - shield.homeGuard;
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
-            f.dealt = defender.Loss(dealt * Mathf.Max(0.25f, guard), false);
+            f.dealt = defender.Loss(dealt * guard, false); // no floor: protection has no cap
 
             float hurt = 0f;
             if (Abilities.Has(defender, Abilities.StingingCells)) hurt += 0.25f * f.dealt;
@@ -406,7 +406,7 @@ namespace NaturalHistory.World
                 && TerritoryManager.Instance.OwnerOf(defender) == defender.Owner)
             { guard *= 1f - shield.homeGuard; notes.Add(Loc.F("the {0} defended its home ground", D)); }
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
-            dealt = defender.Loss(dealt * Mathf.Max(0.25f, guard));
+            dealt = defender.Loss(dealt * guard); // no floor: protection has no cap
 
             defender.Hp -= dealt;
             if (defender.Hp <= 0f && !defender.LimbShed && Abilities.Has(defender, Abilities.Autotomy))

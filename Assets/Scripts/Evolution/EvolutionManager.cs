@@ -149,6 +149,8 @@ namespace NaturalHistory.Evolution
         public static int EvolveCostFor(OwnedCopy copy, EvolutionLink link)
         {
             if (copy != null && RealmAbilities.FreeEvolving(copy.player)) return 0; // putorana_plateau: the turn after a disaster
+            if (copy != null && RealmAbilities.FreeRadiation(copy.player, link.from)) return 0; // rhynie_chert: its species evolved already this turn
+            if (copy != null && RealmAbilities.Relict(copy.player, link.from)) return 0; // relict_ark: from a species of an earlier period
             int cost = EvolveCostBefore(copy, link);
             var effects = copy?.group != null && copy.species == link.from ? TraitBonuses.Effects(copy.group)
                         : TraitBonuses.Effects(GameDataLoader.GetSpecies(link.from), copy != null ? copy.player : -1);
@@ -467,9 +469,11 @@ namespace NaturalHistory.Evolution
 
         // None of it now, its period has come, and once had, or a (playable) key species or root of
         // the tree whose first period is over (one that has only just appeared can't be called back
-        // yet: it isn't gone), or one of an earlier period another player or the wild has (bering_land_bridge)
+        // yet: it isn't gone), or one of an earlier period another player or the wild has (bering_land_bridge);
+        // with relict_ark none of an earlier period
         public bool CanReappear(string speciesId) =>
             GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def, RealmAbilities.PeriodsAhead(Human, def)) && !HumanOwns(speciesId)
+            && !(RealmAbilities.Has(Human, RealmAbilities.RelictArk) && HasAppeared(def, -1))
             && (EverOwned(speciesId) || ((KeyOfPast(def) || OthersHave(speciesId) || AmberOld(def)) && def.playable && SpeciesColonies.HasModel(def)));
 
         // baltic_amber: any species that first appeared three periods or more before the one the game is in
@@ -822,6 +826,7 @@ namespace NaturalHistory.Evolution
             to.behaviors.UnionWith(link.grantBehaviors);
 
             Spend(copy, EvolveCostFor(copy, link));
+            RealmAbilities.Evolved(owner, link.from); // rhynie_chert: its further evolutions this turn free
             EvolvedBy(copy.player).Add(link.Key);
             copy.species  = link.to;
             copy.group    = group;

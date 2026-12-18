@@ -37,8 +37,7 @@ namespace NaturalHistory.World
         public float CenterHeal => Territory.TerritoryManager.Instance != null ? Territory.TerritoryManager.Instance.HealShareAt(Cell, Owner) : 0f;
 
         // The species' stats plus what its owner's Functions and Behaviors items add (TraitBonuses),
-        // and its realm's relict_ark HP (RealmAbilities.RelictShare), worked out again when those
-        // change or the group changes hands; HP it gains comes on top
+        // worked out again when those change or the group changes hands; HP it gains comes on top
         public CombatStats Stats
         {
             get
@@ -61,8 +60,8 @@ namespace NaturalHistory.World
             {
                 attack  = baseStats.attack  + b.attack,
                 defense = baseStats.defense + b.defense,
-                hp      = Mathf.RoundToInt((baseStats.hp + b.hp) * (1f + RealmAbilities.RelictShare(Definition, Owner))),
-                moves   = Mathf.Min(baseStats.moves + b.moves, 5),
+                hp      = baseStats.hp + b.hp,
+                moves   = baseStats.moves + b.moves, // no cap on actions
             };
             bonusVersion = TraitBonuses.Version;
             bonusOwner   = Owner;
@@ -193,7 +192,7 @@ namespace NaturalHistory.World
             if ((effects.underMoves && Layer == MapLayer.Under) || (effects.skyMoves && Layer == MapLayer.Sky)
                 || (effects.rainMoves && SkyLayer.Raining(Cell)))
                 ActionsLeft += TraitBonuses.SignatureMoves;
-            ActionsLeft += RealmAbilities.PeriodMoves(this) + WonderRewards.Actions(Owner); // grande_coupure: the first turns of a new period; great_migration
+            ActionsLeft += RealmAbilities.PeriodMoves(this) + RealmAbilities.StartMoves(this) + WonderRewards.Actions(Owner); // grande_coupure: the first turns of a new period; amazon_rivers: begun on a river; great_migration
             if (HeldTurns > 0) { HeldTurns--; ActionsLeft = 0; AttacksLeft = 0; }
             float heal = (rested ? (HealPerTurn + effects.heal) * (Abilities.Has(this, Abilities.Regeneration) ? 2f : 1f) : 0f) + effects.fieldHeal;
             if (rested) heal += CenterHeal;

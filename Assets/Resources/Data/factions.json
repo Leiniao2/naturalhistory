@@ -331,7 +331,7 @@
         {
           "id": "amazon_rivers",
           "name": "Amazon Rivers",
-          "description": "On tiles with a river: +10% attack, 10% less damage taken.",
+          "description": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
           "early": false
         },
         {
@@ -532,7 +532,7 @@
         {
           "id": "ice_fortress",
           "name": "Ice Fortress",
-          "description": "On tiles averaging below 0 °C: 25% less damage taken.",
+          "description": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
           "early": false
         },
         {
@@ -593,7 +593,7 @@
         {
           "id": "burgess_shale",
           "name": "Burgess Shale",
-          "description": "Three times the EP for first contact with each rival realm.",
+          "description": "Three times the EP for first contact with each rival realm, and again for the first contact with each in every new period.",
           "early": true
         },
         {
@@ -999,10 +999,10 @@
           "early": true
         },
         {
-          "id": "landfall_pioneers",
-          "name": "Landfall Pioneers",
-          "description": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn.",
-          "early": false
+          "id": "rhynie_chert",
+          "name": "Rhynie Chert",
+          "description": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
+          "early": true
         },
         {
           "id": "huttons_unconformity",
@@ -1336,7 +1336,7 @@
         {
           "id": "relict_ark",
           "name": "Relict Ark",
-          "description": "+4% attack, defense and HP for each period a species predates the current one (up to +20%).",
+          "description": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
           "early": false
         },
         {
@@ -1390,7 +1390,7 @@
         {
           "id": "dobs_linn",
           "name": "Dob's Linn",
-          "description": "In salt water, reproducing costs 25% less EP.",
+          "description": "In salt water, reproducing costs 75% less EP.",
           "early": true
         },
         {
@@ -1522,7 +1522,7 @@
         {
           "id": "red_beds_of_perm",
           "name": "Red Beds of Perm",
-          "description": "On dry land: counterattacks 20% harder.",
+          "description": "On dry land: no EP upkeep, +25% attack.",
           "early": false
         }
       ]

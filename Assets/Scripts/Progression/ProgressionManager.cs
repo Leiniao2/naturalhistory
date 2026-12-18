@@ -164,7 +164,8 @@ namespace NaturalHistory.Progression
         }
 
         // Milestones are kept with the discovered species, as "#met:<player>" and "#land", so a save
-        // keeps them; realm abilities may make them worth more (RealmAbilities.ContactShare, LandfallShare)
+        // keeps them; realm abilities may make them worth more (RealmAbilities.ContactShare), and with
+        // burgess_shale the first meeting of each rival in every later period brings it again ("#met:<player>@<period>")
         private void CheckMilestones(SpeciesColonies colonies, Players.Player human)
         {
             foreach (var g in colonies.Groups)
@@ -173,10 +174,17 @@ namespace NaturalHistory.Progression
                 if (g.Owner == human)
                 {
                     if (!g.Cell.Terrain.IsWater && discovered.Add("#land"))
-                        Reward(Mathf.RoundToInt(LandfallReward * World.RealmAbilities.LandfallShare(human)), "Your animals set foot on land (+{0} EP)");
+                        Reward(LandfallReward, "Your animals set foot on land (+{0} EP)");
                 }
-                else if (g.Owner != null && FogOfWar.InSight(g) && discovered.Add("#met:" + g.Owner.Index))
-                    Reward(Mathf.RoundToInt(ContactReward * World.RealmAbilities.ContactShare(human)), "Met {1} (+{0} EP)", Loc.T(g.Owner.Name));
+                else if (g.Owner != null && FogOfWar.InSight(g))
+                {
+                    bool first = discovered.Add("#met:" + g.Owner.Index);
+                    bool inPeriod = discovered.Add($"#met:{g.Owner.Index}@{EpCosts.Period}");
+                    if (first)
+                        Reward(Mathf.RoundToInt(ContactReward * World.RealmAbilities.ContactShare(human)), "Met {1} (+{0} EP)", Loc.T(g.Owner.Name));
+                    else if (inPeriod && World.RealmAbilities.Has(human, World.RealmAbilities.BurgessShale))
+                        Reward(Mathf.RoundToInt(ContactReward * World.RealmAbilities.ContactShare(human)), "Met {1} again in a new period (+{0} EP)", Loc.T(g.Owner.Name));
+                }
             }
         }
 
