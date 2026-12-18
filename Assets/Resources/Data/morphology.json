@@ -136,7 +136,8 @@
         "count": 2,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -570,7 +571,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -740,7 +742,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -811,7 +814,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -1562,7 +1566,8 @@
       },
       "effects": {
         "upkeepFreeAt": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       }
     },
@@ -2625,7 +2630,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -3056,7 +3062,8 @@
         "count": 3,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -3236,7 +3243,8 @@
         "at": "place",
         "what": [
           "Coast",
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -3262,7 +3270,8 @@
         "count": 2,
         "at": "place",
         "what": [
-          "Reef",
+          "SaltWater",
+          "FreshWater",
           "Seabed"
         ]
       },
@@ -3735,7 +3744,8 @@
         "count": 2,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "bonus": {
@@ -3786,7 +3796,8 @@
         "count": 2,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -4073,7 +4084,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
@@ -4611,7 +4623,8 @@
         "count": 2,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "bonus": {

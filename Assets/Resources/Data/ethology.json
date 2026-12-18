@@ -1342,7 +1342,8 @@
         "count": 2,
         "at": "place",
         "what": [
-          "Reef",
+          "SaltWater",
+          "FreshWater",
           "Coast"
         ]
       },
@@ -3266,7 +3267,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Reef",
+          "SaltWater",
+          "FreshWater",
           "Seabed"
         ]
       },
@@ -3984,7 +3986,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Reef",
+          "SaltWater",
+          "FreshWater",
           "Coast"
         ]
       },
@@ -4201,7 +4204,8 @@
       },
       "effects": {
         "upkeepFreeAt": [
-          "Reef",
+          "SaltWater",
+          "FreshWater",
           "Cave"
         ]
       }
@@ -4225,7 +4229,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Reef"
+          "SaltWater",
+          "FreshWater"
         ]
       },
       "effects": {
