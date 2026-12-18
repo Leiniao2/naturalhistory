@@ -38549,8 +38549,8 @@
    "v": "Quando começa um novo período, todas as casas fora da sua vista voltam para baixo das nuvens: o mundo mudou nos milhões de anos que se passaram."
   },
   {
-   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "Você pode ter no máximo 30 espécies ao mesmo tempo. Com 30, um grupo só pode evoluir para uma espécie que você já tem, ou se for o último da sua."
+   "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "No início podes ter 12 espécies ao mesmo tempo, e mais uma a cada novo período. No limite, um grupo só pode evoluir para uma espécie que já tens, ou quando é o último da sua."
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -38581,8 +38581,8 @@
    "v": "Cada novo período cobre de nuvens todas as casas fora da sua vista."
   },
   {
-   "k": "A player can hold at most 30 species at once.",
-   "v": "Um jogador pode ter no máximo 30 espécies ao mesmo tempo."
+   "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
+   "v": "No início um jogador pode ter 12 espécies ao mesmo tempo, e mais uma por cada período que passa."
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
@@ -38609,8 +38609,8 @@
    "v": "Os jogadores controlados pelo computador disputam contigo cada forma de vencer."
   },
   {
-   "k": "At 30 species, a group you would take over scatters instead of joining you.",
-   "v": "Com 30 espécies, um grupo que tomarias se dispersa em vez de se juntar a ti."
+   "k": "At your species limit, a group you would take over scatters instead of joining you.",
+   "v": "No teu limite de espécies, um grupo que tomarias dispersa-se em vez de se juntar a ti."
   },
   {
    "k": "A {0} took the tile of your {1}: they scattered",

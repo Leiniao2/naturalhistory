@@ -39033,8 +39033,8 @@
    "v": "새 시대가 시작되면 시야 밖의 모든 칸이 다시 구름에 덮입니다: 그 사이 수백만 년 동안 세상이 달라졌기 때문입니다."
   },
   {
-   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "동시에 가질 수 있는 종은 최대 30종입니다. 30종일 때는 이미 가진 종으로 진화하거나, 그 종의 마지막 무리일 때만 진화할 수 있습니다."
+   "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "처음에는 동시에 12종까지 가질 수 있고, 새 시대마다 1종씩 늘어난다. 한도에 이르면 무리는 이미 가진 종으로만, 또는 그 종의 마지막 무리일 때만 진화할 수 있다."
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -39065,8 +39065,8 @@
    "v": "새 시대가 올 때마다 시야 밖의 모든 칸이 다시 구름에 덮입니다."
   },
   {
-   "k": "A player can hold at most 30 species at once.",
-   "v": "플레이어 한 명은 동시에 최대 30종을 가질 수 있습니다."
+   "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
+   "v": "플레이어는 처음에 동시에 12종까지 가질 수 있고, 시대가 지날 때마다 1종씩 늘어난다."
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
@@ -39093,8 +39093,8 @@
    "v": "컴퓨터 플레이어는 모든 승리 방식에서 당신과 경쟁한다."
   },
   {
-   "k": "At 30 species, a group you would take over scatters instead of joining you.",
-   "v": "30종일 때, 넘겨받을 무리는 합류하지 않고 흩어진다."
+   "k": "At your species limit, a group you would take over scatters instead of joining you.",
+   "v": "종 한도에 이르면, 데려올 수 있었던 무리가 합류하지 않고 흩어진다."
   },
   {
    "k": "A {0} took the tile of your {1}: they scattered",

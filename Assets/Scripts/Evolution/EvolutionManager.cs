@@ -291,11 +291,12 @@ namespace NaturalHistory.Evolution
         public bool HumanOwns(string speciesId) => CopiesOf(Human).Any(c => c.species == speciesId);
         public IEnumerable<string> HumanSpecies => CopiesOf(Human).Select(c => c.species).Distinct();
 
-        // A player holds at most this many species at once (three rows of ten tabs, SpeciesTabs)
-        public const int MaxSpecies = 30;
-        // ... and with garden_of_species, one more for each period gone by (RealmAbilities.ExtraSpecies),
-        // and more for some biological wonders (WonderRewards)
-        public static int SpeciesCap(int player) => MaxSpecies + RealmAbilities.ExtraSpecies(player) + WonderRewards.SpeciesCap(player);
+        // A player holds at most this many species at once in the period the game began in, and one
+        // more for each period since; with garden_of_species one more again for each
+        // (RealmAbilities.ExtraSpecies), and more for some biological wonders (WonderRewards)
+        public const int BaseSpecies = 12;
+        public static int SpeciesCap(int player) =>
+            BaseSpecies + Mathf.Max(0, EpCosts.Period - (int)GameOptions.StartAge) + RealmAbilities.ExtraSpecies(player) + WonderRewards.SpeciesCap(player);
         public int SpeciesCount(int player) => copies.Where(c => c.player == player).Select(c => c.species).Distinct().Count();
         // Whether `player` can take on `speciesId` without going over MaxSpecies (`leaving`: a species
         // one of its groups turns away from, gone if that was its last group)

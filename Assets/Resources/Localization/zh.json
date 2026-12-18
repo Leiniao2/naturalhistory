@@ -43149,8 +43149,8 @@
    "v": "新时代开始时，所有在你视野外的地块都会重新被迷雾覆盖：其间的数百万年里，世界已经改变。"
   },
   {
-   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "你同时最多拥有 30 个物种。达到 30 个时，族群只能进化成你已有的物种，或是在它是该物种最后一个族群时进化。"
+   "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "开局时你最多同时拥有 12 个物种，之后每进入一个新时期上限 +1。达到上限时，一群动物只能进化成你已有的物种，或者在它是本物种最后一群时进化。"
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -43181,8 +43181,8 @@
    "v": "每进入新的时代，所有在你视野外的地块都会重新被迷雾覆盖。"
   },
   {
-   "k": "A player can hold at most 30 species at once.",
-   "v": "每位玩家同时最多拥有 30 个物种。"
+   "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
+   "v": "开局时每位玩家最多同时拥有 12 个物种，之后每进入一个新时期上限 +1。"
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
@@ -43209,8 +43209,8 @@
    "v": "电脑玩家会与你争夺每一种胜利。"
   },
   {
-   "k": "At 30 species, a group you would take over scatters instead of joining you.",
-   "v": "拥有30个物种时，你本可接管的族群会四散而去，而不会加入你。"
+   "k": "At your species limit, a group you would take over scatters instead of joining you.",
+   "v": "物种数达到上限时，你本可收服的群会四散而去，不会加入你。"
   },
   {
    "k": "A {0} took the tile of your {1}: they scattered",

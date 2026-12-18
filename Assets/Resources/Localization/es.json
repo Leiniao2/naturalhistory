@@ -38901,8 +38901,8 @@
    "v": "Cuando empieza un nuevo periodo, todas las casillas fuera de tu vista vuelven a quedar bajo las nubes: el mundo ha cambiado en los millones de años transcurridos."
   },
   {
-   "k": "You can hold at most 30 species at once. With 30, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "Puedes tener como máximo 30 especies a la vez. Con 30, un grupo solo puede evolucionar a una especie que ya tengas, o si es el último de la suya."
+   "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "Al principio puedes tener 12 especies a la vez, y una más con cada nuevo periodo. En el límite, un grupo solo puede evolucionar a una especie que ya tienes, o cuando es el último de la suya."
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -38933,8 +38933,8 @@
    "v": "Cada nuevo periodo vuelve a cubrir de nubes todas las casillas fuera de tu vista."
   },
   {
-   "k": "A player can hold at most 30 species at once.",
-   "v": "Un jugador puede tener como máximo 30 especies a la vez."
+   "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
+   "v": "Al principio un jugador puede tener 12 especies a la vez, y una más por cada periodo que pasa."
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",
@@ -38961,8 +38961,8 @@
    "v": "Los jugadores controlados por el ordenador compiten contigo por cada forma de ganar."
   },
   {
-   "k": "At 30 species, a group you would take over scatters instead of joining you.",
-   "v": "Con 30 especies, un grupo que tomarías se dispersa en lugar de unirse a ti."
+   "k": "At your species limit, a group you would take over scatters instead of joining you.",
+   "v": "En tu límite de especies, un grupo que tomarías se dispersa en lugar de unirse a ti."
   },
   {
    "k": "A {0} took the tile of your {1}: they scattered",
