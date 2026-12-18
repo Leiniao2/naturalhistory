@@ -6,7 +6,8 @@
 // itself in the player's language (UI/IntroVideo): Assets/Resources/Voice/Intro/<language>/V1–V9 (made by
 // tools/intro/make_voice.py), subtitles from tools/intro/lines.json. The music and ambience still dip
 // where the lines fall, for as long as the longest language takes, and <output>.cues.json says when each
-// line starts; copy it next to the film (StreamingAssets/Intro/intro.cues.json).
+// line starts, in English and in each language on its own clock (a longer translation pushes back only
+// its own next line); copy it next to the film (StreamingAssets/Intro/intro.cues.json).
 // Without logo= the end card shows the title as text (placeholder until the logo exists).
 import AVFoundation
 import AppKit
@@ -43,8 +44,8 @@ let clips = allClips.filter { c in
 let voCues: [(line: String, clip: String, offset: Double)] = [
     ("V1", "01_Prologue_P1", 0.2),                      // runs on into the dive under the sea
     ("V2", "03_Ordovician_O1_eurypterid", -3.1),        // "To hunt" (4.7 s into the line) as the sea scorpion seizes its prey
-    ("V3", "T3_ordovician_to_devonian", 0.3),           // "toward the land" as the camera surfaces
-    ("V4", "04_Devonian_D1", 4.0),                      // "one bold fish" on the lobe-finned fish
+    ("V3", "T3_ordovician_to_devonian", 0.7),           // "toward the land" as the camera surfaces (slowed: linger)
+    ("V4", "04_Devonian_D1", 5.0),                      // "one bold fish" on the lobe-finned fish (slowed: linger)
     ("V5", "05_Carboniferous-Permian_K1-K3_v2", 13.0),     // "the world burned" on the eruptions (~19 s)
     ("V6", "06a_Triassic_J1", 1.5),
     ("V7", "07_Cretaceous_R1-R2_v2", 5.5),                 // "until the sky fell" on the fireball (~10 s)
@@ -136,7 +137,13 @@ let calmEnds: Set<String> = ["07_Cretaceous_R1-R2_v2", "05b_Permian_ash", "06a_T
 let hurry: [String: [(Double, Double, Double)]] = [:]
 // Stretches to play slowed down (source seconds, factor < 1): the museum take is 10 s but the last line
 // runs 13 s from 1.2 s before it: from the lift it plays at 0.9 and the line ends as the logo comes in.
-let linger: [String: [(Double, Double, Double)]] = ["09_Museum_M5": [(3.0, 10.0, 0.9)]]
+// The Cambrian to the Devonian is slowed a little too (0.85–0.9, their heads and tails left to the
+// hand-off speed-ups): the four lines there are long in most languages, and this gives them ~3.5 s more.
+let linger: [String: [(Double, Double, Double)]] = ["09_Museum_M5": [(3.0, 10.0, 0.9)],
+                                                     "02_Cambrian_C7": [(0.5, 7.5, 0.9)],
+                                                     "03_Ordovician_O1_eurypterid": [(1.5, 7.25, 0.85)],
+                                                     "T3_ordovician_to_devonian": [(0.5, 5.5, 0.85)],
+                                                     "04_Devonian_D1": [(0.5, 7.25, 0.85)]]
 var lastTailOut = 0.0   // motion of the last half second after retiming, set by `pieces`
 // `nextHead`: mean motion of the next clip's first half second. Flow's clips coast to a stop at the end
 // while the next one starts at full speed, so the tail is sped up until its motion meets the next head.
@@ -334,25 +341,120 @@ let total = videoEnd + CMTime(seconds: endCard, preferredTimescale: 600)
 
 var voRanges: [CMTimeRange] = []
 var voStart: [String: Double] = [:]
-for cue in voCues {
-    var (asset, dur) = try await load(voDir.appendingPathComponent(cue.line + ".wav"))
-    if voiceInGame {
-        let langs = (try? FileManager.default.contentsOfDirectory(atPath: gameVoiceDir.path)) ?? []
-        for lang in langs {
-            let f = gameVoiceDir.appendingPathComponent("\(lang)/\(cue.line).mp3")
-            guard FileManager.default.fileExists(atPath: f.path) else { continue }
-            let d = try await AVURLAsset(url: f).load(.duration)
-            if d > dur { dur = d }
+// voice=game: each language's lines fitted to the picture. Every line has an anchor, the subtitle chunk
+// that belongs on a moment of the film ("To hunt" on the sea scorpion's strike, "toward the land" as the
+// camera surfaces...): it is placed so that chunk starts where the English one does. A line that would
+// begin before the same language's previous one has ended (`gap` after it) is made to fit by speeding up
+// the previous line and then this one, each at most `maxTempo` (pitch kept, ffmpeg atempo), and only
+// then pushed later. The sources are tools/narration/intro_voice/<lang>/V*.mp3 and
+// intro_subtitles_raw.json (make_intro_voice.py); the fitted lines go to Assets/Resources/Voice/Intro and
+// their subtitles, scaled with them, to Assets/Resources/Data/intro_subtitles.json. The sound dips from the
+// first language's start of a line to the last one's end, joined to the dip before when they nearly meet.
+let gap = CMTime(seconds: 0.5, preferredTimescale: 600), maxTempo = 1.10
+let anchorChunk: [String: Int] = ["V2": 1, "V3": 1, "V4": 1, "V5": 1, "V7": 1, "V8": 1]
+let repo = scriptDir.deletingLastPathComponent().deletingLastPathComponent()
+let rawVoiceDir = repo.appendingPathComponent("tools/narration/intro_voice")
+let rawSubsURL = repo.appendingPathComponent("tools/narration/intro_subtitles_raw.json")
+let gameSubsURL = repo.appendingPathComponent("Assets/Resources/Data/intro_subtitles.json")
+var rawSubs: [String: [[String: Any]]] = [:]
+if voiceInGame, let data = try? Data(contentsOf: rawSubsURL),
+   let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let ls = j["languages"] as? [[String: Any]] {
+    for l in ls { if let lang = l["lang"] as? String, let subs = l["subs"] as? [[String: Any]] { rawSubs[lang] = subs } }
+}
+func chunkStart(_ lang: String, _ line: String, _ k: Int) -> Double {
+    let c = (rawSubs[lang] ?? []).filter { $0["line"] as? String == line }
+    return k < c.count ? (c[k]["start"] as? Double ?? 0) : 0
+}
+let gameLangs = voiceInGame ? ((try? FileManager.default.contentsOfDirectory(atPath: rawVoiceDir.path)) ?? [])
+    .filter { FileManager.default.fileExists(atPath: rawVoiceDir.appendingPathComponent("\($0)/V1.mp3").path) }.sorted() : []
+var rawDur: [String: [String: Double]] = [:]
+for lang in gameLangs { for cue in voCues {
+    let f = rawVoiceDir.appendingPathComponent("\(lang)/\(cue.line).mp3")
+    if FileManager.default.fileExists(atPath: f.path) { rawDur[lang, default: [:]][cue.line] = try await AVURLAsset(url: f).load(.duration).seconds }
+} }
+var langStart: [String: [String: Double]] = [:], langTempo: [String: [String: Double]] = [:]
+if voiceInGame {
+    for lang in gameLangs {
+        var prev: String? = nil, prevEnd = -1.0
+        for cue in voCues {
+            guard let d = rawDur[lang]?[cue.line] else { continue }
+            let k = anchorChunk[cue.line] ?? 0
+            let planned = (clipStart[cue.clip]! + CMTime(seconds: cue.offset, preferredTimescale: 600)).seconds + chunkStart("en", cue.line, k)
+            let cs = chunkStart(lang, cue.line, k)
+            var t = 1.0, at = planned - cs
+            if at < prevEnd + gap.seconds, let p = prev, let ps = langStart[lang]?[p], let pd = rawDur[lang]?[p] {
+                // the previous line a little faster, so it ends sooner
+                let need = prevEnd + gap.seconds - at, now = pd / langTempo[lang]![p]!
+                let pt = min(maxTempo, pd / max(0.1, now - need))
+                langTempo[lang]![p] = max(langTempo[lang]![p]!, pt)
+                prevEnd = ps + pd / langTempo[lang]![p]!
+            }
+            if at < prevEnd + gap.seconds {   // this one faster: its anchor comes sooner after its start
+                t = min(maxTempo, max(1, cs / max(0.01, planned - prevEnd - gap.seconds)))
+                at = planned - cs / t
+            }
+            if at < prevEnd + gap.seconds { at = prevEnd + gap.seconds }
+            langStart[lang, default: [:]][cue.line] = at
+            langTempo[lang, default: [:]][cue.line] = t
+            prevEnd = at + d / t; prev = cue.line
         }
     }
+    // the fitted voices and their subtitles for the game
+    var subsOut: [[String: Any]] = []
+    for lang in gameLangs {
+        let dir = gameVoiceDir.appendingPathComponent(lang)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        for cue in voCues {
+            guard let t = langTempo[lang]?[cue.line] else { continue }
+            let src = rawVoiceDir.appendingPathComponent("\(lang)/\(cue.line).mp3"), dst = dir.appendingPathComponent("\(cue.line).mp3")
+            let p = Process()
+            p.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+            p.arguments = t > 1.0005 ? ["ffmpeg", "-loglevel", "error", "-y", "-i", src.path, "-filter:a", String(format: "atempo=%.4f", t), "-ac", "1", "-c:a", "libmp3lame", "-b:a", "96k", dst.path]
+                                     : ["cp", src.path, dst.path]
+            try p.run(); p.waitUntilExit()
+        }
+        let subs = (rawSubs[lang] ?? []).map { s -> [String: Any] in
+            let t = langTempo[lang]?[s["line"] as? String ?? ""] ?? 1
+            var o = s
+            o["start"] = ((s["start"] as? Double ?? 0) / t * 100).rounded() / 100
+            o["end"] = ((s["end"] as? Double ?? 0) / t * 100).rounded() / 100
+            return o
+        }
+        subsOut.append(["lang": lang, "subs": subs])
+    }
+    let order = ["en", "zh", "ja", "ko", "fr", "it", "es", "pt", "ru", "de"]
+    subsOut.sort { (order.firstIndex(of: $0["lang"] as! String) ?? 99) < (order.firstIndex(of: $1["lang"] as! String) ?? 99) }
+    let sj = try JSONSerialization.data(withJSONObject: ["languages": subsOut], options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
+    try sj.write(to: gameSubsURL)
+}
+for cue in voCues where voiceInGame {
+    var lo = Double.infinity, hi = 0.0, notes: [String] = []
+    let k = anchorChunk[cue.line] ?? 0
+    let planned = (clipStart[cue.clip]! + CMTime(seconds: cue.offset, preferredTimescale: 600)).seconds + chunkStart("en", cue.line, k)
+    for lang in gameLangs {
+        guard let at = langStart[lang]?[cue.line], let d = rawDur[lang]?[cue.line], let t = langTempo[lang]?[cue.line] else { continue }
+        lo = min(lo, at); hi = max(hi, at + d / t)
+        let late = at + chunkStart(lang, cue.line, k) / t - planned
+        if t > 1.0005 || abs(late) > 0.05 { notes.append(String(format: "%@%@%@", lang, t > 1.0005 ? String(format: " ×%.2f", t) : "", abs(late) > 0.05 ? String(format: " %+.1f s", late) : "")) }
+    }
+    let lo2 = CMTime(seconds: lo, preferredTimescale: 600), hi2 = CMTime(seconds: hi, preferredTimescale: 600)
+    if let last = voRanges.last, lo2 < last.end + CMTime(seconds: 2 * ramp, preferredTimescale: 600) {
+        voRanges[voRanges.count - 1] = CMTimeRange(start: last.start, end: CMTimeMaximum(hi2, last.end))
+    } else {
+        voRanges.append(CMTimeRange(start: lo2, end: hi2))
+    }
+    voStart[cue.line] = langStart["en"]?[cue.line] ?? lo
+    print(String(format: "%@ anchor at %6.2f, spoken %6.2f → %6.2f in all languages%@", cue.line, planned, lo, hi,
+                 notes.isEmpty ? "" : "  (" + notes.joined(separator: ", ") + ")"))
+}
+for cue in voCues where !voiceInGame {
+    let (asset, dur) = try await load(voDir.appendingPathComponent(cue.line + ".wav"))
     var at = clipStart[cue.clip]! + CMTime(seconds: cue.offset, preferredTimescale: 600)
     if let last = voRanges.last, at < last.end + CMTime(seconds: 0.6, preferredTimescale: 600) {
         at = last.end + CMTime(seconds: 0.6, preferredTimescale: 600)   // retiming shortened the clips before it
     }
-    if !voiceInGame {
-        let a = try await asset.loadTracks(withMediaType: .audio).first!
-        try voTrack.insertTimeRange(CMTimeRange(start: .zero, duration: dur), of: a, at: at)
-    }
+    let a = try await asset.loadTracks(withMediaType: .audio).first!
+    try voTrack.insertTimeRange(CMTimeRange(start: .zero, duration: dur), of: a, at: at)
     voRanges.append(CMTimeRange(start: at, duration: dur))
     voStart[cue.line] = at.seconds
     print(String(format: "%@ %5.1f s  at %6.2f → %6.2f", cue.line, dur.seconds, at.seconds, (at + dur).seconds))
@@ -551,8 +653,13 @@ if export.status == .completed {
     }
     if voiceInGame {
         let cuesURL = outURL.deletingPathExtension().appendingPathExtension("cues.json")
-        let cues = voCues.map { String(format: "  {\"line\": \"%@\", \"at\": %.2f}", $0.line, voStart[$0.line]!) }.joined(separator: ",\n")
-        try "{\"cues\": [\n\(cues)\n]}\n".write(to: cuesURL, atomically: true, encoding: .utf8); print("cues:", cuesURL.path)
+        // "cues": the English times (and the fallback); "languages": each language's own
+        func list(_ starts: [String: Double], _ indent: String) -> String {
+            voCues.compactMap { c in starts[c.line].map { String(format: "%@{\"line\": \"%@\", \"at\": %.2f}", indent, c.line, $0) } }.joined(separator: ",\n")
+        }
+        let perLang = gameLangs.map { "  {\"lang\": \"\($0)\", \"cues\": [\n\(list(langStart[$0] ?? [:], "    "))\n  ]}" }.joined(separator: ",\n")
+        try "{\"cues\": [\n\(list(voStart, "  "))\n],\n\"languages\": [\n\(perLang)\n]}\n".write(to: cuesURL, atomically: true, encoding: .utf8)
+        print("cues:", cuesURL.path)
     }
     print(String(format: "OK %@  (%.1f s)", outURL.path, total.seconds))
 } else {
