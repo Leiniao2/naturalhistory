@@ -30,3 +30,6 @@ Builder: AddConiferTree (PlantShapesSpecies.cs), ConSpecFor("pseudotsuga")
 Refs: refs/pseudotsuga (cones and shoots only); whole-tree fetch failed. Not compared against a whole-tree photo; left unchanged.
 
 Verdict: needs-work after 0 round(s). no change: whole-tree photo fetch returned nothing (rate-limited); current conifer cone W/H 0.30, crown from 0.4H looks plausible for a forest-grown Douglas fir but is unverified
+
+## Model log (mi-g4, 2026-12-17)
+Fetched again ("Pseudotsuga menziesii tree", "Douglas fir tree", "Pseudotsuga menziesii"): only cones, shoots, bark and forest floor, no whole-tree photo. No change.

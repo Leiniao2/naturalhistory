@@ -30,3 +30,6 @@ None.
 ## Model log (mi-g3, 2026-12-17)
 r1 (old GroundFern/Tongue): few broad dark fronds, tile 14245. Scores 1/1/1 (no seeds, too coarse).
 r7-r9 own AddG3Fern kind 3: triangular bipinnate fronds of oblong tongue pinnules with seeds; 4 pinna pairs: specimen 3742, tile 35076 (plant size 1.2; above 30k, kept). Scores 2/2/2, refinement 1. Unverified in-game.
+
+## Tile budget (mi-g4, 2026-12-17)
+Fewer, larger: 2-3 fronds a plant (was 3-4), scale 0.09->0.1. Tile ~35k -> 23060.

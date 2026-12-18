@@ -29,3 +29,6 @@ Refs: refs/aesculus_f 04 (crown from below, autumn), 01-03 (buds, fruit); no who
 Reference form (horse chestnut, from botanical description): broad dense dome W/H ~0.8-0.9, crown low (~0.15-0.2H), stout bole, white flower candles. Model before: all-vertex W/H 0.85, crown from 0.32H, slim bole. Changed slender 18->14, fork 0.28, crownBase 0.2->0.18, width 0.75->0.8, clumps 16, blob 0.36, leafC (0.24,0.44,0.16). Not verified against a side photo.
 
 Verdict: needs-work after 3 round(s). crown base 0.32->0.29H, slender 18->14, clumps 12->16; needs whole-tree photo check; tile 34579->24077 (single 5282->3944)
+
+## Model log (mi-g4, 2026-12-17)
+Fetched again ("Aesculus hippocastanum tree", "Horse chestnut tree", "Aesculus hippocastanum"): conkers, buds, leaves, one leafless avenue in fog; no whole-tree leafy photo. No change.

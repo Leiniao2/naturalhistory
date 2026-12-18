@@ -29,3 +29,6 @@ Refs: none: all fetches failed (rate-limited)
 Reference form (Illawarra flame tree, from description): upright pyramidal-oval crown W/H ~0.55-0.65, leafless when in scarlet bloom (data crown colour), crown from ~0.2H. Model before: W/H 0.59. Changed width 0.55->0.6, crownBase 0.25->0.2, fork 0.25, slender 18, clumps 16. Not verified against photos.
 
 Verdict: needs-work after 2 round(s). W/H 0.59->0.64, clumps 12->16; needs photo check; tile 138036->23739 (single 17254->3471)
+
+## Model log (mi-g4, 2026-12-17)
+Whole-tree photos fetched: w_ground4/refs/brachy2/01, 03, 04 (B. acerifolius in flower, red crowns; refs/brachychiton was B. populneus, discarded). The red flowering crown is right; crown slightly fuller: width 0.6->0.72, slender 18->16 (looks.json still says pyramidal, kept the cone). Stand 28562->29395. Unverified in-game.

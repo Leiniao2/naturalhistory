@@ -30,3 +30,6 @@ None.
 ## Model log (mi-g3, 2026-12-17)
 r1 (old Clubmoss/Leafy): dark grassy tufts, tile 42732. Scores 0 silhouette.
 r10 drawn with the existing AddLeclercqia (w12; another forked-leaf protolepidodendralean of the same habit): creeping-ascending forking leafy stems with sporangia on upper leaves; specimen 3912, tile 40232 (same as leclercqia's own tile). Scores 2/2/1 (leaf tips 3 not 5 not modelled), refinement 1. Unverified in-game.
+
+## Tile budget (mi-g4, 2026-12-17)
+AddLeclercqia got nMin/nMax (defaults 3,5 keep leclercqia unchanged); colpodexylon passes (2,3) = 2 stems, scale 0.07->0.085. Tile 42732 -> 20842.

@@ -14706,20 +14706,20 @@ namespace NaturalHistory.World
             petal.a = 1f;
             var green = new Color(0.52f, 0.64f, 0.28f);
             float a0 = Turn(rng);
-            for (int i = 0, n = rng.Next(6, 10); i < n; i++)
+            for (int i = 0, n = rng.Next(5, 9); i < n; i++)
             {
                 var d = Around(a0 + i * 2.39996f);
-                var foot = root + d * s * Range(rng, 0.005f, 0.03f);
-                float h = s * Range(rng, 0.14f, 0.22f);
-                var dir = (up + d * Range(rng, 0.04f, 0.14f)).normalized;
+                var foot = root + d * s * Range(rng, 0.01f, 0.04f);
+                float h = s * Range(rng, 0.12f, 0.22f);
+                var dir = (up + d * Range(rng, 0.1f, 0.28f)).normalized;
                 var mid = foot + dir * h * 0.55f;
                 var top = foot + dir * h;
                 var c = Vary(rng, green, 0.06f);
-                var rim = Color.Lerp(c, petal, Range(rng, 0.35f, 0.75f));
-                TubeG(b, foot, mid, s * 0.0025f, s * 0.006f, c, 6);
-                TubeG(b, mid, top, s * 0.006f, s * 0.013f, Color.Lerp(c, rim, 0.5f), 7);
+                var rim = Color.Lerp(c, petal, Range(rng, 0.25f, 0.6f));
+                TubeG(b, foot, mid, s * 0.0015f, s * 0.004f, c, 6);
+                TubeG(b, mid, top, s * 0.004f, s * 0.014f, Color.Lerp(c, rim, 0.3f), 7);
                 Bead(b, top, new Vector3(s * 0.0135f, s * 0.002f, s * 0.0135f), Tone(rim, 0.85f), dir, 0); // the rolled lip
-                G4Petal(b, top - d * s * 0.01f, (dir * 1.2f + d * 0.25f).normalized, d, s * 0.03f, s * 0.026f, Vary(rng, rim, 0.05f)); // the hood
+                G4Petal(b, top - d * s * 0.012f, (dir * 1.2f + d * 0.5f).normalized, d, s * 0.042f, s * 0.036f, Vary(rng, rim, 0.05f)); // the hood
             }
             for (int i = 0, n = rng.Next(1, 3); i < n; i++) // nodding flowers above the pitchers
             {
@@ -14747,10 +14747,10 @@ namespace NaturalHistory.World
                 float t = k / (n - 1f);
                 var d = Around(a0 + k * 2.39996f);
                 var c = Vary(rng, Color.Lerp(leaf, new Color(0.5f, 0.36f, 0.36f), Range(rng, 0f, 0.3f)), 0.05f);
-                float len = s * Mathf.Lerp(0.15f, 0.1f, t);
-                Blade(b, root + up * 0.004f * s, (d + up * Mathf.Lerp(0.55f, 1.6f, t)).normalized, len, s * 0.012f, len * 0.35f, c, LeafCut.Lance);
+                float len = s * Mathf.Lerp(0.24f, 0.15f, t);
+                Blade(b, root + up * 0.004f * s, (d + up * Mathf.Lerp(0.7f, 1.8f, t)).normalized, len, s * 0.011f, len * 0.4f, c, LeafCut.Lance);
             }
-            if (rng.NextDouble() < 0.85) BromeliadFruit(b, rng, root + up * 0.02f * s, s * 1.25f, petal);
+            if (rng.NextDouble() < 0.85) BromeliadFruit(b, rng, root + up * 0.03f * s, s * 1.1f, petal);
         }
 
         // Barnebyanthus buchananensis (Crepet & Taylor 1986/ Eocene Claiborne Fm.): only the flower is known: a small

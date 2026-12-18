@@ -32,3 +32,6 @@ r1 (old, Cooksonia/Kidney): short thick sticks with flat yellow discs, no main a
 r2 own AddG3Early kind 1: straight main axis, 6-8 helical forking laterals, kidney sporangia with a pale rim; sporangia read too small, tile 91036.
 r3 1-2 main axes, 5-7 laterals, own kidney sac r*2.6; tile 39190.
 r4 kidney r*3.6 reads as in the reconstruction; specimen 3616, tile 39190 (above 30k: tall plant, kept). Scores 2/2/2/2/2, refinement 1. Unverified in-game.
+
+## Tile budget (mi-g4, 2026-12-17)
+One plant a clump (was 1-2), scale 0.06->0.068. Tile ~39k -> 26646.

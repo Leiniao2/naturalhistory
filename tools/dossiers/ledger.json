@@ -233,6 +233,15 @@
   "note": "no reference image; own shape: slender forking axes ending in strobili of bracts with axillary sporangia in four rows (was stubs with lateral sporangia); tile 19192->31384",
   "dossier": "tools/dossiers/plants/adoketophyton.md"
  },
+ "aechmea_fasciata": {
+  "kind": "plant",
+  "model": "Flower/Tank",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "own tank: silver-banded grey-green urn, stout stalk with pink spiny bract pyramid and blue flowers (was shared spike); tile 3748->5504",
+  "dossier": "tools/dossiers/plants/aechmea_fasciata.md"
+ },
  "aegagropila": {
   "kind": "plant",
   "model": "Bubble/",
@@ -300,9 +309,9 @@
   "kind": "plant",
   "model": "Broadleaf/Flowering",
   "verdict": "needs-work",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "crown base 0.32->0.29H, slender 18->14, clumps 12->16; needs whole-tree photo check; tile 34579->24077 (single 5282->3944)",
+  "rounds": 6,
+  "date": "2026-12-18",
+  "note": "still no leafy whole-tree photo after 3 fetches; no change",
   "dossier": "tools/dossiers/plants/aesculus.md"
  },
  "aethiocarenus_burmanicus": {
@@ -673,6 +682,15 @@
   "date": "2026-12-13",
   "note": "Hexagonal angular shield rounded (ceph_p/q 1.2/1.1->1.5/1.7, rounded pygidium, vault 0.08); genal spines now bow outward (genal_curve 0.12, spread 0.10) instead of straight parallel rods; frontal spine upturned (rise 0.10->0.30); glabella inflated (h 0.13). 3522->3682 tris. Unverified in-game (stale).",
   "dossier": "tools/dossiers/animals/ampyx_priscus.md"
+ },
+ "ananas_comosus": {
+  "kind": "plant",
+  "model": "Flower/Bromeliad",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "long arching spiny-looking leaf rosette 0.15-0.24 s with fruit on stalk (was short leaves); tile 16708->18620",
+  "dossier": "tools/dossiers/plants/ananas_comosus.md"
  },
  "anax_imperator": {
   "kind": "animal",
@@ -1101,9 +1119,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "needs-work",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.99->1.05, stouter stems, clumps 12->16; needs photo check; tile 27792->19508 (single 4745->3822)",
+  "rounds": 5,
+  "date": "2026-12-18",
+  "note": "no whole-tree photo (branches/bark only; bark colour matches); no change",
   "dossier": "tools/dossiers/plants/arbutus.md"
  },
  "arcella_vulgaris": {
@@ -1871,6 +1889,15 @@
   "note": "own shape: slender forking leafless axes with nodding fertile tips bearing comb-like two-rowed strobili; lastAge Carboniferous->Devonian (species is Upper Devonian); tris/plant 802->584, tile 4.5k->19.6k; unverified in-game",
   "dossier": "tools/dossiers/plants/barinophyton.md"
  },
+ "barnebyanthus": {
+  "kind": "plant",
+  "model": "Flower/Spike",
+  "verdict": "improved",
+  "rounds": 1,
+  "date": "2026-12-18",
+  "note": "pea-flowered legume herb: pinnate leaves, racemes of standard+keel flowers (was bead spikes); plant habit unknown, no photos; tile 24456->22816",
+  "dossier": "tools/dossiers/plants/barnebyanthus.md"
+ },
  "barylambda_faberi": {
   "kind": "animal",
   "model": "BarylambdaFaberi",
@@ -2270,10 +2297,10 @@
  "brachychiton": {
   "kind": "plant",
   "model": "Broadleaf/Oval",
-  "verdict": "needs-work",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.59->0.64, clumps 12->16; needs photo check; tile 138036->23739 (single 17254->3471)",
+  "verdict": "improved",
+  "rounds": 6,
+  "date": "2026-12-18",
+  "note": "B. acerifolius whole-tree photos: red flowering crown confirmed, width 0.6->0.72, slender 18->16; stand 28562->29395",
   "dossier": "tools/dossiers/plants/brachychiton.md"
  },
  "brachydectes_newberryi": {
@@ -5375,10 +5402,10 @@
  "elaeocarpus": {
   "kind": "plant",
   "model": "Broadleaf/Bushy",
-  "verdict": "needs-work",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "no change: whole-tree photo fetch returned nothing; current tall column W/H ~0.69 with buttresses is plausible for E. angustifolius but unverified",
+  "verdict": "improved",
+  "rounds": 4,
+  "date": "2026-12-18",
+  "note": "whole-tree photo found: crown base 0.3->0.42H, width 0.55->0.7, paler bark; stand 26489->26471",
   "dossier": "tools/dossiers/plants/elaeocarpus.md"
  },
  "elasmosaurus_platyurus": {
@@ -6596,6 +6623,15 @@
   "note": "Dorsal outline redrawn after Hunsrück fossils: rounded paddle pectorals instead of a stingray diamond (span/length 0.82->0.55), distinct head and head/pectoral notches, trunk ridge (r 0.085) running from the disc into the tail, smaller sunk upward eyes, tail painted like the disc. 4482->3288 tris. In-game shot still old mesh (Editor not reimported).",
   "dossier": "tools/dossiers/animals/gemuendina_stuertzi.md"
  },
+ "gentiana": {
+  "kind": "plant",
+  "model": "Flower/Trumpet",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "stemless gentian: ovate-leaf rosettes with large upright blue trumpets on short stalks; tile 2684->5128",
+  "dossier": "tools/dossiers/plants/gentiana.md"
+ },
  "gerris_lacustris": {
   "kind": "animal",
   "model": "PondSkater",
@@ -7099,6 +7135,15 @@
   "date": "2026-12-13",
   "note": "Rescaled 1.62 -> 0.33 m (sizeCm 33); body deepened (shoulder depth 0.18 -> 0.23 L, peduncle 0.085 L) per Zhu 2009/Choo reconstructions; single trailing caudal flag -> forked hemi-heterocercal tail (upper lobe 0.15, lower 0.24) like Megamastax. 4640 -> 4888 tris. Colour inferred. Unity shot stale (old bounds): unverified in-game.",
   "dossier": "tools/dossiers/animals/guiyu_oneiros.md"
+ },
+ "guzmania_lingulata": {
+  "kind": "plant",
+  "model": "Flower/Tank",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "own tank: upright vase of broad strap leaves, low star of 14 scarlet bracts round white flowers (was shared narrow spike); tile 3748->4668",
+  "dossier": "tools/dossiers/plants/guzmania_lingulata.md"
  },
  "gymnocodium": {
   "kind": "plant",
@@ -9521,6 +9566,15 @@
   "note": "Body raised on longer legs (belly clearance/height 0.13->0.24), forelimbs semi-sprawled not fully splayed (w/l 0.53->0.45), trunk 12% narrower, tusks shorter/thinner, chest raised to remove neck dip; mapHip 0.3->0.34. Head still slightly tapir-like; colour inferred. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/lystrosaurus_murrayi.md"
  },
+ "lythrum": {
+  "kind": "plant",
+  "model": "Flower/Spike",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-18",
+  "note": "loosestrife: 4-6 leafy stems with opposite lance leaves and tapering magenta spikes (was leafless spikes); tile 24456->23564",
+  "dossier": "tools/dossiers/plants/lythrum.md"
+ },
  "maasai_giraffe": {
   "kind": "animal",
   "model": "MaasaiGiraffe",
@@ -11006,6 +11060,15 @@
   "note": "shared GlowCap -> clusters of ochre funnel caps (glow-tinted decurrent gills) at the foot of a young palm",
   "dossier": "tools/dossiers/plants/neonothopanus.md"
  },
+ "nepenthes": {
+  "kind": "plant",
+  "model": "Flower/Nepenthes",
+  "verdict": "improved",
+  "rounds": 1,
+  "date": "2026-12-18",
+  "note": "zigzag climbing stems with lance leaves, tendrils hanging lidded pitchers with peristome (was rosette); habit photo limited; tile 2986->8770",
+  "dossier": "tools/dossiers/plants/nepenthes.md"
+ },
  "nereocystis": {
   "kind": "plant",
   "model": "Kelp/",
@@ -12076,6 +12139,24 @@
   "date": "2026-12-13",
   "note": "Male tail rebuilt: thicker segments 6-8 curling up behind the wings (not a stalk high over the back) to a large orange-red genital bulb (~head-sized, was a tiny ball) with claspers; orange-brown head with longer rostrum (0.15) and black jaws; antennae ~body length (were ~0.6); long slender yellow legs with 5 tarsi; yellow thorax with black dorsal stripe, abdomen black above with yellow sides/seams; real spot pattern on the wings (basal spots, broken median band, forked pterostigma band, apical band). Kept flight pose (sizeCm 3 = wingspan). 9994->12786 tris. Ages untouched (living). Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/panorpa_communis.md"
+ },
+ "papaver": {
+  "kind": "plant",
+  "model": "Flower/Poppy",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-18",
+  "note": "reviewed vs photos, no change needed; tile 5824",
+  "dossier": "tools/dossiers/plants/papaver.md"
+ },
+ "papaver_radicatum": {
+  "kind": "plant",
+  "model": "Flower/Poppy",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-18",
+  "note": "reviewed vs photos, no change needed; tile 5824",
+  "dossier": "tools/dossiers/plants/papaver_radicatum.md"
  },
  "papyrus": {
   "kind": "plant",
@@ -13674,9 +13755,9 @@
   "kind": "plant",
   "model": "Conifer/Spruce",
   "verdict": "needs-work",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "no change: whole-tree photo fetch returned nothing (rate-limited); current conifer cone W/H 0.30, crown from 0.4H looks plausible for a forest-grown Douglas fir but is unverified",
+  "rounds": 3,
+  "date": "2026-12-18",
+  "note": "still no whole-tree photo after 3 fetches (cones/shoots/bark only); no change",
   "dossier": "tools/dossiers/plants/pseudotsuga.md"
  },
  "pseudovermiporella": {
@@ -13930,6 +14011,15 @@
   "date": "2026-12-14",
   "note": "own AddWoollyFringeMoss: lumpy hoary grey-white hummocks with olive-brown sides and hair-tipped shoots instead of flat green discs; specimen(3) 964->2946, tile 1.8k->11.1k; unverified in-game",
   "dossier": "tools/dossiers/plants/racomitrium_lanuginosum.md"
+ },
+ "rafflesia": {
+  "kind": "plant",
+  "model": "Flower/Rafflesia",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "added the brown cabbage-like buds beside the flower; lobes still flat red without raised rim; tile 21476->23244",
+  "dossier": "tools/dossiers/plants/rafflesia.md"
  },
  "rafinesquina_alternata": {
   "kind": "animal",
@@ -14669,6 +14759,15 @@
   "note": "face rework 2: broad blunt bear muzzle, forehead stop, zygomatic cheeks, upper-lip flews, smaller nose leather, bigger forward-turned round ears; face 1.5 -> 2",
   "dossier": "tools/dossiers/animals/sarkastodon_mongoliensis.md"
  },
+ "sarracenia": {
+  "kind": "plant",
+  "model": "Flower/Pitcher",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "slender flaring green trumpets with red-tinted tops and big hoods, nodding flowers (was thick brown columns); tile 2350->5954",
+  "dossier": "tools/dossiers/plants/sarracenia.md"
+ },
  "sassafras": {
   "kind": "plant",
   "model": "Broadleaf/Oval",
@@ -15307,6 +15406,15 @@
   "date": "2026-12-14",
   "note": "own AddGoldenrod: clonal clump of leafy stems with nodding pyramidal plumes of arching one-sided golden racemes; tris/plant 4082->2034, tile 5.6k->19.4k; racemes are smooth strips (no fuzz); unverified in-game",
   "dossier": "tools/dossiers/plants/solidago.md"
+ },
+ "spartina_anglica": {
+  "kind": "plant",
+  "model": "Grass/Tall",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "cordgrass: stiff erect culms, spreading sharp leaves, 2-4 slim appressed spikes (was cattail heads); tile 22936->8096",
+  "dossier": "tools/dossiers/plants/spartina_anglica.md"
  },
  "spartobranchus_tenuis": {
   "kind": "animal",
@@ -16829,6 +16937,15 @@
   "note": "No reference image of the species found (Mehl & Reitner 1993 not online); r1 (ovoid diagonal-lattice glass-sponge sac, 3690 tris) matches the written diagnosis, left unchanged; needs a figure to verify",
   "dossier": "tools/dossiers/animals/triticispongia_diagonata.md"
  },
+ "triticum_dicoccoides": {
+  "kind": "plant",
+  "model": "Grass/Tall",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "wild emmer: 3-5 culms, two-rowed awned nodding ears (was cattail heads); tile 22936->12300",
+  "dossier": "tools/dossiers/plants/triticum_dicoccoides.md"
+ },
  "trizygia": {
   "kind": "plant",
   "model": "Horsetail/Whorled",
@@ -16927,6 +17044,15 @@
   "date": "2026-12-13",
   "note": "Stocky stem-tetrapod: trunk depth 0.09->0.13 L with local spindle (mid-trunk +11%) patch, broad rounded deeper head (w 0.070->0.084, h 0.026->0.046), robust short 6-toed limbs (r 0.016->0.022) with body lifted, lower tail fin folds; streaky sliver shading gone; 7194->11220 tris. Colour inferred; no front/top refs. Unverified in-game (Editor hadn't reimported). Description's 'better on land' claim disputed.",
   "dossier": "tools/dossiers/animals/tulerpeton_curtum.md"
+ },
+ "tulipa": {
+  "kind": "plant",
+  "model": "Flower/Tulip",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-18",
+  "note": "reviewed vs photos, no change needed; tile 1320",
+  "dossier": "tools/dossiers/plants/tulipa.md"
  },
  "tullimonstrum_gregarium": {
   "kind": "animal",
@@ -17422,6 +17548,15 @@
   "date": "2026-12-14",
   "note": "AddConiferTree per-species params; extinct/whole-plant habit inferred from living relatives (whorled walchian/araucarian, cheirolepid sprays)",
   "dossier": "tools/dossiers/plants/voltziopsis.md"
+ },
+ "vriesea_splendens": {
+  "kind": "plant",
+  "model": "Flower/Tank",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-18",
+  "note": "own tank: dark-crossbanded leaves, tall flat red sword spike (was shared spike); tile 3748->2572",
+  "dossier": "tools/dossiers/plants/vriesea_splendens.md"
  },
  "vulcanops_jennyworthyae": {
   "kind": "animal",
