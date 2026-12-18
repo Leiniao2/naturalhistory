@@ -31665,8 +31665,8 @@
    "v": "Riffspalten"
   },
   {
-   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
-   "v": "Auf flachem Meeresboden und auf Riffen können deine Tiere nicht im Ganzen verschluckt werden."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
+   "v": "Auf jedem Feld mit einem Biobauwerk (egal wessen): Deine Tiere sind durch Tarnfärbung verborgen und können an Land jederzeit in den Boden abtauchen, wie an einem Bausystem."
   },
   {
    "k": "Armoured Fishes",
@@ -31701,8 +31701,8 @@
    "v": "Pangaeas letzte Naht"
   },
   {
-   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
-   "v": "An Land: 5 % weniger Schaden für jeden anderen Spieler, dessen Gebiet an deines grenzt (bis 15 %)."
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours, with no cap.",
+   "v": "An Land: 5 % weniger erlittener Schaden für jeden anderen Spieler, dessen Gebiet an deines grenzt, ohne Obergrenze."
   },
   {
    "k": "Red Beds of Perm",
@@ -31841,8 +31841,8 @@
    "v": "Billabongs"
   },
   {
-   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
-   "v": "Auf deinen Lebensraumzentren und den Feldern daneben hungern deine Tiere nie."
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them (normally only the center tile itself keeps animals fed).",
+   "v": "Deine Tiere hungern nie auf deinen Lebensraumzentren oder den Feldern daneben (sonst schützt nur das Zentrumsfeld selbst vor Hunger)."
   },
   {
    "k": "Living Atolls",
@@ -38813,8 +38813,8 @@
    "v": "Du kannst jede Art zurückholen, die vor drei oder mehr Perioden zuerst auftrat, aber eine Art zurückzuholen kostet dich doppelt so viele EP."
   },
   {
-   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
-   "v": "5 Züge lang nach Beginn einer neuen Periode kostet Fortpflanzung keine Aktion und geht 1 Zug früher."
+   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
+   "v": "In den 5 Zügen nach Beginn eines neuen Zeitalters kosten Fortpflanzen und Entwickeln bei allen Arten keine Aktion."
   },
   {
    "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
@@ -38897,8 +38897,8 @@
    "v": "Gibt: {0}"
   },
   {
-   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
-   "v": "Im Meer unter Eis (zugefroren oder neben einem Eisschild): kein EP-Unterhalt, +25 % Verteidigung."
+   "k": "In polar seas (below 5 °C, or beside an ice sheet), not in the sky: no EP upkeep, 20% less damage taken.",
+   "v": "In polaren Meeren (unter 5 °C oder neben einem Eisschild), nicht in der Luft: keine EP-Unterhaltskosten, 20 % weniger erlittener Schaden."
   },
   {
    "k": "On dry land: no EP upkeep, +25% attack.",
@@ -38913,8 +38913,8 @@
    "v": "Dreifache EP für den ersten Kontakt mit jedem rivalisierenden Reich, und erneut für den ersten Kontakt mit jedem in jedem neuen Zeitalter."
   },
   {
-   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
-   "v": "Auf Feldern mit Fluss: kein EP-Unterhalt, und eine Gruppe, die ihren Zug dort beginnt, hat 2 Aktionen mehr."
+   "k": "On the ground of tiles with a river (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "Am Boden von Feldern mit Fluss (nicht in der Luft oder unter der Erde): keine EP-Unterhaltskosten, und eine Gruppe, die ihren Zug dort beginnt, hat 2 Aktionen mehr."
   },
   {
    "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
@@ -39019,6 +39019,22 @@
   {
    "k": "{0} reproduced at a nesting ground: no EP spent",
    "v": "{0} pflanzte sich an einem Brutplatz fort: keine EP ausgegeben"
+  },
+  {
+   "k": "Upkeep {0}",
+   "v": "Unterhalt {0}"
+  },
+  {
+   "k": "In the sea (at the surface or on the seabed): reproducing and evolving take no action.",
+   "v": "Im Meer (an der Oberfläche oder am Meeresboden): Fortpflanzen und Entwickeln kosten keine Aktion."
+  },
+  {
+   "k": "Evolving takes no action",
+   "v": "Entwickeln kostet keine Aktion"
+  },
+  {
+   "k": "Evolved this turn: it can evolve again from the next turn",
+   "v": "Diesen Zug entwickelt: ab dem nächsten Zug kann es sich wieder entwickeln"
   }
  ]
 }

@@ -32005,8 +32005,8 @@
    "v": "Fendas do recife"
   },
   {
-   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
-   "v": "No fundo marinho raso e nos recifes, os teus animais não podem ser engolidos inteiros."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
+   "v": "Em qualquer casa com uma bioconstrução (de quem for): seus animais ficam ocultos pela coloração protetora e, em terra, podem descer ao subsolo a qualquer momento, como numa toca coletiva."
   },
   {
    "k": "Armoured Fishes",
@@ -32041,8 +32041,8 @@
    "v": "Última costura da Pangeia"
   },
   {
-   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
-   "v": "Em terra: menos 5% de dano sofrido por cada outro jogador cujo território faça fronteira com o teu (até 15%)."
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours, with no cap.",
+   "v": "Em terra: 5% menos dano recebido para cada outro jogador cujo território faz fronteira com o seu, sem limite."
   },
   {
    "k": "Red Beds of Perm",
@@ -32181,8 +32181,8 @@
    "v": "Billabongs"
   },
   {
-   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
-   "v": "Os teus animais nunca passam fome nos teus centros de hábitat nem nas casas ao lado."
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them (normally only the center tile itself keeps animals fed).",
+   "v": "Seus animais nunca passam fome nos seus centros de habitat nem nas casas vizinhas (normalmente só a casa do centro os mantém alimentados)."
   },
   {
    "k": "Living Atolls",
@@ -39153,8 +39153,8 @@
    "v": "Podes trazer de volta qualquer espécie que apareceu há três ou mais períodos, mas trazer de volta uma espécie custa-te o dobro dos EP."
   },
   {
-   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
-   "v": "Durante 5 turnos após o início de um novo período, reproduzir-se não gasta ação e pode acontecer 1 turno mais cedo."
+   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
+   "v": "Durante 5 turnos após o início de um novo período, reproduzir e evoluir não gastam ação, para todas as espécies."
   },
   {
    "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
@@ -39237,8 +39237,8 @@
    "v": "Dá: {0}"
   },
   {
-   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
-   "v": "No mar sob o gelo (congelado, ou junto a um manto de gelo): sem manutenção de EP, +25% de defesa."
+   "k": "In polar seas (below 5 °C, or beside an ice sheet), not in the sky: no EP upkeep, 20% less damage taken.",
+   "v": "Em mares polares (abaixo de 5 °C, ou junto a um manto de gelo), não no ar: sem manutenção de EP, 20% menos dano recebido."
   },
   {
    "k": "On dry land: no EP upkeep, +25% attack.",
@@ -39253,8 +39253,8 @@
    "v": "O triplo de EP pelo primeiro contato com cada reino rival, e de novo pelo primeiro contato com cada um em cada novo período."
   },
   {
-   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
-   "v": "Em casas com rio: sem manutenção de EP, e um grupo que começa o turno ali tem 2 ações a mais."
+   "k": "On the ground of tiles with a river (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "No solo de casas com rio (não no ar nem no subsolo): sem manutenção de EP, e um grupo que começa o turno ali tem 2 ações a mais."
   },
   {
    "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
@@ -39359,6 +39359,22 @@
   {
    "k": "{0} reproduced at a nesting ground: no EP spent",
    "v": "{0} reproduziu-se numa colónia de nidificação: sem gastar EP"
+  },
+  {
+   "k": "Upkeep {0}",
+   "v": "Manutenção {0}"
+  },
+  {
+   "k": "In the sea (at the surface or on the seabed): reproducing and evolving take no action.",
+   "v": "No mar (na superfície ou no fundo): reproduzir e evoluir não gastam ação."
+  },
+  {
+   "k": "Evolving takes no action",
+   "v": "Evoluir não gasta ação"
+  },
+  {
+   "k": "Evolved this turn: it can evolve again from the next turn",
+   "v": "Evoluiu neste turno: pode evoluir de novo a partir do próximo"
   }
  ]
 }

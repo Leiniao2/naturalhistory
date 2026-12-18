@@ -16,7 +16,7 @@ namespace NaturalHistory.Progression
     // back to the first single-celled animals (EvolutionData's links: one of the three starting
     // protists costs 1, a species two evolutions from one 3). Flat EP, not grown with the periods.
     // Some Functions and Behaviors items make it nothing on some ground (TraitEffects.upkeepFreeAt),
-    // canadian_shield on and next to its habitat centers (ice_fortress in the sea under ice,
+    // canadian_shield on and next to its habitat centers (ice_fortress in polar seas,
     // red_beds_of_perm on dry land, amazon_rivers on rivers: RealmAbilities.UpkeepFree), and polar_night halves it.
     // When a player's EP is below 0 and still falling (the income doesn't cover the upkeep), their
     // groups die out, the costliest first (the weakest of those first), until the EP grows again.
@@ -33,12 +33,14 @@ namespace NaturalHistory.Progression
             return RealmAbilities.Has(owner, RealmAbilities.HalfUpkeep) ? (ep + 1) / 2 : ep;
         }
         // halved (rounded up) in the sky or underground with pterosaur_colony or burrow_town (World/WonderRewards)
-        public static int Of(ColonyGroup g)
+        public static int Of(ColonyGroup g) => At(g, g?.Cell);
+        // ... were it on `cell` (a tile it might move to: MovePathView's badge)
+        public static int At(ColonyGroup g, HexCell cell)
         {
-            if (g == null) return 0;
-            if (RealmAbilities.UpkeepFree(g)) return 0; // canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers: where they stand
-            if (g.Owner != null && TraitBonuses.OnPlace(g.Cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0; // its items: none on this ground
-            if (Bioworks.UpkeepFree(g)) return 0; // a foram bank of its owner's on or next to its tile
+            if (g == null || cell == null) return 0;
+            if (RealmAbilities.UpkeepFree(g, cell)) return 0; // canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers: where they stand
+            if (g.Owner != null && TraitBonuses.OnPlace(cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0; // its items: none on this ground
+            if (Bioworks.UpkeepFree(g, cell)) return 0; // a foram bank of its owner's on or next to its tile
             int ep = Of(g.Definition, g.Owner);
             return WonderRewards.HalfUpkeep(g) ? (ep + 1) / 2 : ep;
         }

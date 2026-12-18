@@ -377,7 +377,7 @@ namespace NaturalHistory.World
         // gator_hole: its owner's animals strike from it by ambush
         public static bool Lurks(ColonyGroup attacker) => Own(attacker, "gator_hole") != null;
         // foram_bank: its owner's groups on it or next to it cost no upkeep
-        public static bool UpkeepFree(ColonyGroup g) => Own(g, "foram_bank", around: true) != null;
+        public static bool UpkeepFree(ColonyGroup g, HexCell cell = null) => (cell ?? g?.Cell) is { } c && g != null && OwnAt(g.Owner, c, "foram_bank", true) != null;
         // bioturbated_seabed and beaver_pond: its owner's animals on it or next to it never go hungry
         public static bool Nourishes(ColonyGroup g, HexCell cell) => g != null &&
             (OwnAt(g.Owner, cell, "bioturbated_seabed", true) != null || OwnAt(g.Owner, cell, "beaver_pond", true) != null);

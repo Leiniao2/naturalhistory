@@ -32925,8 +32925,8 @@
    "v": "산호초 틈"
   },
   {
-   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
-   "v": "얕은 해저와 산호초에서는 내 동물이 통째로 삼켜지지 않는다."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
+   "v": "생물 건축물이 있는 모든 타일(누구의 것이든)에서: 당신의 동물은 보호색으로 숨고, 육지에서는 굴 군락처럼 언제든 지하로 들어가 피할 수 있음."
   },
   {
    "k": "Armoured Fishes",
@@ -32961,8 +32961,8 @@
    "v": "판게아의 마지막 한 땀"
   },
   {
-   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
-   "v": "육지에서: 내 영역과 맞닿은 다른 플레이어 1명마다 받는 피해 −5%(최대 −15%)."
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours, with no cap.",
+   "v": "육지에서: 내 영토와 맞닿은 다른 플레이어의 영토 하나마다 받는 피해 −5%(상한 없음)."
   },
   {
    "k": "Red Beds of Perm",
@@ -33101,8 +33101,8 @@
    "v": "빌라봉"
   },
   {
-   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
-   "v": "내 서식지 중심과 그 옆 칸에서는 내 동물이 절대 굶지 않는다."
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them (normally only the center tile itself keeps animals fed).",
+   "v": "당신의 동물은 자신의 서식지 중심과 그 인접 타일에서 절대 굶주리지 않습니다(보통은 중심 타일에서만 굶주리지 않음)."
   },
   {
    "k": "Living Atolls",
@@ -39617,8 +39617,8 @@
    "v": "세 시대 이상 전에 처음 나타난 종이라면 무엇이든 되살릴 수 있지만, 종을 되살리는 EP는 두 배가 된다."
   },
   {
-   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
-   "v": "새 시대가 시작된 뒤 5턴 동안 번식에 행동이 들지 않고, 대기 시간도 1턴 짧아진다."
+   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
+   "v": "새 시대가 시작된 뒤 5턴 동안, 모든 종의 번식과 진화에 행동을 소모하지 않음."
   },
   {
    "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
@@ -39701,8 +39701,8 @@
    "v": "효과: {0}"
   },
   {
-   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
-   "v": "얼음 아래 바다(얼어붙은 바다, 또는 빙상 옆 바다)에서: EP 유지비 없음, 방어 +25%."
+   "k": "In polar seas (below 5 °C, or beside an ice sheet), not in the sky: no EP upkeep, 20% less damage taken.",
+   "v": "극지 바다(5 °C 미만, 또는 빙상 옆 바다)에서, 공중 제외: EP 유지비 없음, 받는 피해 −20%."
   },
   {
    "k": "On dry land: no EP upkeep, +25% attack.",
@@ -39717,8 +39717,8 @@
    "v": "각 경쟁 세력과 처음 만나면 EP를 세 배로 얻고, 새 시대마다 각 세력과 처음 만날 때 다시 얻는다."
   },
   {
-   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
-   "v": "강이 있는 칸에서: EP 유지비 없음, 그곳에서 턴을 시작한 무리는 행동 +2."
+   "k": "On the ground of tiles with a river (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "강이 있는 타일의 지상(공중과 지하 제외): EP 유지비 없음, 그곳에서 턴을 시작한 무리는 행동 +2."
   },
   {
    "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
@@ -39823,6 +39823,22 @@
   {
    "k": "{0} reproduced at a nesting ground: no EP spent",
    "v": "{0}이(가) 번식지에서 번식했다: EP를 쓰지 않음"
+  },
+  {
+   "k": "Upkeep {0}",
+   "v": "유지비 {0}"
+  },
+  {
+   "k": "In the sea (at the surface or on the seabed): reproducing and evolving take no action.",
+   "v": "바다(해수면 또는 해저)에서: 번식과 진화에 행동을 소모하지 않음."
+  },
+  {
+   "k": "Evolving takes no action",
+   "v": "진화에 행동을 소모하지 않음"
+  },
+  {
+   "k": "Evolved this turn: it can evolve again from the next turn",
+   "v": "이번 턴에 진화함: 다음 턴부터 다시 진화 가능"
   }
  ]
 }

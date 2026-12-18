@@ -27,6 +27,7 @@ namespace NaturalHistory.Evolution
         public HexCell cell;            // where it was last
         public int lastBred = -999;     // turn it last reproduced
         public int bornTurn = -1;       // turn it was born or evolved: no actions until the next (ColonyGroup.JustBorn)
+        public int evolvedTurn = -1;    // turn it last evolved: once a turn, even when evolving takes no action (TraitEffects.freeEvolve)
         public CombatState combat;      // its group's HP and the turn's actions left while the group is re-spawned or saved (ColonyGroup.Stats)
         public bool JustBorn => group != null ? group.JustBorn : bornTurn >= 0 && bornTurn == (TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0);
     }
@@ -774,6 +775,8 @@ namespace NaturalHistory.Evolution
             }
             if (copy != null && copy.JustBorn)
                 list.Add(new Requirement(Loc.T("New this turn: it can act from the next turn"), false));
+            else if (copy != null && copy.evolvedTurn == CurrentTurn)
+                list.Add(new Requirement(Loc.T("Evolved this turn: it can evolve again from the next turn"), false));
             int seat = copy != null ? copy.player : Human != null ? Human.Index : 0;
             if (!HasRoomFor(seat, link.to, copy))
                 list.Add(new Requirement(Loc.F("At most {0} species at once", SpeciesCap(seat)), false));
@@ -802,6 +805,9 @@ namespace NaturalHistory.Evolution
             var target = GameDataLoader.GetSpecies(link.to);
             var cell   = EvolveCell(copy, target);
             var owner  = copy.group.Owner;
+            // evolving takes no action (TraitEffects.freeEvolve, where it stands): the new species keeps the turn's actions left
+            var before = TraitBonuses.Effects(copy.group).freeEvolve ? copy.group.CombatNow : null;
+            int bornBefore = copy.group.BornTurn;
 
             SpeciesColonies.Instance.DespawnColony(copy.group);
             var group = SpeciesColonies.Instance.SpawnColony(target, cell, owner, Seed(copy.player, copies.IndexOf(copy)) ^ CurrentTurn);
@@ -832,7 +838,14 @@ namespace NaturalHistory.Evolution
             copy.species  = link.to;
             copy.group    = group;
             copy.cell     = cell;
-            copy.bornTurn = group.BornTurn = CurrentTurn;
+            copy.bornTurn = group.BornTurn = before != null ? bornBefore : CurrentTurn;
+            copy.evolvedTurn = CurrentTurn;
+            if (before != null)
+            {
+                var now = group.CombatNow;
+                now.actionsLeft = before.actionsLeft; now.attacksLeft = before.attacksLeft; now.turn = before.turn; now.acted = before.acted;
+                group.RestoreCombat(now);
+            }
             Track(copy);
             NoteOwned(copy);
             RealmAbilities.NewIndividual(owner, copy.species);

@@ -331,7 +331,7 @@
         {
           "id": "amazon_rivers",
           "name": "Amazon Rivers",
-          "description": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
+          "description": "On the ground of tiles with a river (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
           "early": false
         },
         {
@@ -392,13 +392,13 @@
         {
           "id": "ediacara_hills",
           "name": "Ediacara Hills",
-          "description": "On shallow seabed, reproducing takes no action.",
+          "description": "In the sea (at the surface or on the seabed): reproducing and evolving take no action.",
           "early": true
         },
         {
           "id": "billabongs",
           "name": "Billabongs",
-          "description": "Your animals never starve on your habitat centers or on the tiles next to them.",
+          "description": "Your animals never starve on your habitat centers or on the tiles next to them (normally only the center tile itself keeps animals fed).",
           "early": true
         },
         {
@@ -532,7 +532,7 @@
         {
           "id": "ice_fortress",
           "name": "Ice Fortress",
-          "description": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
+          "description": "In polar seas (below 5 °C, or beside an ice sheet), not in the sky: no EP upkeep, 20% less damage taken.",
           "early": false
         },
         {
@@ -1062,7 +1062,7 @@
         {
           "id": "recovery_pioneers",
           "name": "Recovery Pioneers",
-          "description": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
+          "description": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
           "early": true
         },
         {
@@ -1450,7 +1450,7 @@
         {
           "id": "reef_crevices",
           "name": "Reef Crevices",
-          "description": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
+          "description": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
           "early": true
         },
         {
@@ -1516,7 +1516,7 @@
         {
           "id": "last_stitch",
           "name": "Last Stitch of Pangaea",
-          "description": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
+          "description": "On land: 5% less damage taken for each other player whose territory borders yours, with no cap.",
           "early": false
         },
         {

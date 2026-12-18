@@ -135,7 +135,7 @@ namespace NaturalHistory.World
             sum.killHeal += e.killHeal; sum.killEp += e.killEp;
             sum.breedDiscount += e.breedDiscount; sum.evolveDiscount += e.evolveDiscount;
             sum.breedCooldown += e.breedCooldown; sum.vision += e.vision; sum.income += e.income; sum.attackBoost += e.attackBoost;
-            sum.freeHunt |= e.freeHunt; sum.freeBreed |= e.freeBreed;
+            sum.freeHunt |= e.freeHunt; sum.freeBreed |= e.freeBreed; sum.freeEvolve |= e.freeEvolve;
             sum.holdImmune |= e.holdImmune; sum.swallowImmune |= e.swallowImmune; sum.ambushImmune |= e.ambushImmune;
             sum.foundKeeps |= e.foundKeeps; sum.tame |= e.tame; sum.kinGuard |= e.kinGuard; sum.kinStrength |= e.kinStrength;
             sum.breedEveryTurn |= e.breedEveryTurn; sum.kinBreedRefund |= e.kinBreedRefund; sum.evolveHalf |= e.evolveHalf;
@@ -215,6 +215,7 @@ namespace NaturalHistory.World
             if (e.income > 0)          lines.Add(Loc.F("+{0} EP a turn while you have the species", Mathf.RoundToInt(e.income * EpCosts.Factor)));
             if (e.freeHunt)            lines.Add(Loc.T("Eating prey doesn't end its turn"));
             if (e.freeBreed)           lines.Add(Loc.T("Reproducing takes no action"));
+            if (e.freeEvolve)          lines.Add(Loc.T("Evolving takes no action"));
             if (e.holdImmune)          lines.Add(Loc.T("Can't be held or stunned"));
             if (e.swallowImmune)       lines.Add(Loc.T("Can't be swallowed whole"));
             if (e.ambushImmune)        lines.Add(Loc.T("Can't be ambushed"));

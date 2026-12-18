@@ -34673,8 +34673,8 @@
    "v": "礁の隙間"
   },
   {
-   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
-   "v": "浅い海底と礁の上では、自分の動物は丸呑みされない。"
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
+   "v": "生物建築のあるタイル（誰のものでも）で：あなたの動物は保護色で隠れ、陸上では巣穴群と同じくいつでも地下に潜って逃げられる。"
   },
   {
    "k": "Armoured Fishes",
@@ -34709,8 +34709,8 @@
    "v": "パンゲア最後の縫い目"
   },
   {
-   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
-   "v": "陸上：縄張りが接している他プレイヤー 1 人ごとに被ダメージ −5%（最大 −15%）。"
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours, with no cap.",
+   "v": "陸上で：自分の領地と接する他プレイヤーの領地 1 つにつき受けるダメージ −5%（上限なし）。"
   },
   {
    "k": "Red Beds of Perm",
@@ -34849,8 +34849,8 @@
    "v": "ビラボン"
   },
   {
-   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
-   "v": "自分の生息地の中心とその隣のマスでは、自分の動物は決して飢えない。"
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them (normally only the center tile itself keeps animals fed).",
+   "v": "あなたの動物は自分の生息地の中心とその隣のタイルでは決して飢えない（通常、飢えないのは中心のタイルだけ）。"
   },
   {
    "k": "Living Atolls",
@@ -41365,8 +41365,8 @@
    "v": "三時代以上前に現れた種ならどれでも再出現させられるが、再出現の EP は倍になる。"
   },
   {
-   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
-   "v": "新しい時代が始まってから 5 ターンの間、繁殖に行動を使わず、待ち時間も 1 ターン短くなる。"
+   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
+   "v": "新しい時代が始まってから 5 ターンの間、すべての種の繁殖と進化に行動を消費しない。"
   },
   {
    "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
@@ -41449,8 +41449,8 @@
    "v": "効果：{0}"
   },
   {
-   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
-   "v": "氷の下の海（凍った海、または氷床のそばの海）：EP の維持費なし、防御 +25%。"
+   "k": "In polar seas (below 5 °C, or beside an ice sheet), not in the sky: no EP upkeep, 20% less damage taken.",
+   "v": "極地の海（5 °C 未満、または氷床の隣の海）で、空中は除く：EP 維持費なし、受けるダメージ −20%。"
   },
   {
    "k": "On dry land: no EP upkeep, +25% attack.",
@@ -41465,8 +41465,8 @@
    "v": "各ライバル勢力との初接触で得る EP が 3 倍になり、新しい時代ごとに各勢力との初接触でもう一度得られる。"
   },
   {
-   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
-   "v": "川のあるタイル：EP の維持費なし、そこでターンを始めた群れは行動 +2。"
+   "k": "On the ground of tiles with a river (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "川のあるタイルの地上（空中と地下は除く）：EP 維持費なし、そこでターンを始めた群れは行動 +2。"
   },
   {
    "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
@@ -41571,6 +41571,22 @@
   {
    "k": "{0} reproduced at a nesting ground: no EP spent",
    "v": "{0}が営巣地で繁殖：EP は使わず"
+  },
+  {
+   "k": "Upkeep {0}",
+   "v": "維持費 {0}"
+  },
+  {
+   "k": "In the sea (at the surface or on the seabed): reproducing and evolving take no action.",
+   "v": "海（海面または海底）で：繁殖と進化に行動を消費しない。"
+  },
+  {
+   "k": "Evolving takes no action",
+   "v": "進化に行動を消費しない"
+  },
+  {
+   "k": "Evolved this turn: it can evolve again from the next turn",
+   "v": "このターンに進化済み：再び進化できるのは次のターンから"
   }
  ]
 }

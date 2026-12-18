@@ -27773,8 +27773,8 @@
    "v": "物种百花园"
   },
   {
-   "k": "On shallow seabed, reproducing takes no action.",
-   "v": "在浅海床，繁殖不消耗行动。"
+   "k": "In the sea (at the surface or on the seabed): reproducing and evolving take no action.",
+   "v": "在海洋中（海面或海底）：繁殖和进化不消耗行动。"
   },
   {
    "k": "Wallace Line",
@@ -27921,8 +27921,8 @@
    "v": "复苏先锋"
   },
   {
-   "k": "For 5 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
-   "v": "进入新时期后的 5 回合内，繁殖不消耗行动，且冷却缩短 1 回合。"
+   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
+   "v": "进入新时期后的 5 回合内，所有物种繁殖和进化都不消耗行动。"
   },
   {
    "k": "Megamonsoon Interior",
@@ -36585,8 +36585,8 @@
    "v": "礁隙藏身"
   },
   {
-   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
-   "v": "在浅海床和礁石上，你的动物不会被整个吞下。"
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
+   "v": "在任何有生物建筑的格上（无论是谁的）：你的动物隐身（保护色），在陆地上还能像在洞穴群一样随时钻进地下层逃走。"
   },
   {
    "k": "Armoured Fishes",
@@ -36621,8 +36621,8 @@
    "v": "盘古最后一针"
   },
   {
-   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
-   "v": "在陆地上：每与一个其他玩家的领地接壤，受到伤害 −5%（最多 −15%）。"
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours, with no cap.",
+   "v": "在陆地上：每与一个其他玩家的领地接壤，受到伤害 −5%，不设上限。"
   },
   {
    "k": "Red Beds of Perm",
@@ -36761,8 +36761,8 @@
    "v": "水潭"
   },
   {
-   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
-   "v": "你的动物在自己的栖息地中心及其相邻格上永远不会挨饿。"
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them (normally only the center tile itself keeps animals fed).",
+   "v": "你的动物在自己的栖息地中心及其相邻格上永远不会挨饿（通常只有中心格本身才能保证不挨饿）。"
   },
   {
    "k": "Living Atolls",
@@ -43765,8 +43765,8 @@
    "v": "每触发一个都计入唯美生命：{0} 个即获胜"
   },
   {
-   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
-   "v": "在冰下海域（封冻海面，或冰盖旁的海）：不消耗 EP 维护费，防御 +25%。"
+   "k": "In polar seas (below 5 °C, or beside an ice sheet), not in the sky: no EP upkeep, 20% less damage taken.",
+   "v": "在极地海域（低于 5 °C，或冰盖旁的海），空中不算：不消耗 EP 维护费，受到伤害 −20%。"
   },
   {
    "k": "On dry land: no EP upkeep, +25% attack.",
@@ -43781,8 +43781,8 @@
    "v": "与每个对手势力首次接触获得的 EP 变为三倍；每进入一个新时期，与每个对手的首次接触都会再得一次。"
   },
   {
-   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
-   "v": "在有河流的格：不消耗 EP 维护费，从那里开始回合的群体行动 +2。"
+   "k": "On the ground of tiles with a river (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "在有河流的格的地面上（空中和地下不算）：不消耗 EP 维护费，从那里开始回合的群体行动 +2。"
   },
   {
    "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
@@ -43887,6 +43887,18 @@
   {
    "k": "{0} reproduced at a nesting ground: no EP spent",
    "v": "{0}在筑巢地繁殖：未花费 EP"
+  },
+  {
+   "k": "Upkeep {0}",
+   "v": "维护费 {0}"
+  },
+  {
+   "k": "Evolving takes no action",
+   "v": "进化不消耗行动"
+  },
+  {
+   "k": "Evolved this turn: it can evolve again from the next turn",
+   "v": "本回合已进化：下回合才能再次进化"
   }
  ]
 }

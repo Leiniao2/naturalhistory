@@ -7,7 +7,7 @@ namespace NaturalHistory.World
     // reach this turn are washed green and the groups it can attack red (HexCell.SetGroupTarget),
     // with a fine, soft line round the edge of the range and round each target; and, for the
     // tile under the mouse, an arrow along the path it would take, a dot at each tile it passes and
-    // a badge at the end with the number of turns it takes to get there. Tiles beyond this turn's
+    // a badge at the end with the number of turns it takes to get there and the EP upkeep there. Tiles beyond this turn's
     // reach can be pointed at too (MoveRange.FarPath, MoveOrders): the arrow goes on, paler, with a
     // gold marker where each turn ends. With nothing pointed at, a group under orders shows the
     // way it is going. Drawn over everything (Shaders/MoveOverlay), at the height of the layer on
@@ -354,9 +354,13 @@ namespace NaturalHistory.World
             int hurt = Mathf.RoundToInt(range.HurtTo(attack ? from : target));
             // and whether it goes hungry there (no food on the tile or next to it, Diets)
             bool hungry = !attack && !range.Group.CanLiveAt(target);
-            var text = "1" + (hungry ? "  " + Core.Loc.T("no food") : "");
+            var text = "1" + (hungry ? "  " + Core.Loc.T("no food") : "") + (attack ? "" : UpkeepThere(target));
             ShowBadge(pts[^1], text, hurt > 0 || hungry ? HurtColor : attack ? new Color(1f, 0.75f, 0.7f) : Color.white);
         }
+
+        // The EP upkeep the group would cost a turn on `cell` (Progression.Upkeep: none on some ground)
+        private string UpkeepThere(HexCell cell) =>
+            "  " + Core.Loc.F("Upkeep {0}", Progression.Upkeep.At(range.Group, cell));
 
         // The number of turns over the end of the path (tinted when the way costs HP)
         private void ShowBadge(Vector3 at, string text, Color color)
@@ -408,7 +412,7 @@ namespace NaturalHistory.World
             var stops = new HashSet<int>(legs) { cells.Count };
             for (int i = 1; i <= cells.Count; i++)
                 hurt += Mathf.RoundToInt(stops.Contains(i) ? TerrainStress.LossOf(range.Group, cells[i - 1]) : TerrainStress.PassLossOf(range.Group, cells[i - 1]));
-            ShowBadge(pts[^1], turns.ToString(), hurt > 0 ? HurtColor : turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f));
+            ShowBadge(pts[^1], turns + UpkeepThere(cells[^1]), hurt > 0 ? HurtColor : turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f));
         }
 
         // A ribbon along `pts`, with an arrowhead at the end unless `head` is false

@@ -124,6 +124,7 @@ namespace NaturalHistory.Data
         public int income;            // EP a turn while the player has the species
         public bool freeHunt;         // eating prey doesn't end its turn
         public bool freeBreed;        // reproducing takes no action
+        public bool freeEvolve;       // evolving takes no action: the new species acts on this turn (realm abilities, EvolutionManager.Evolve)
         public bool holdImmune;       // can't be held or stunned
         public bool swallowImmune;    // can't be swallowed whole
         public bool ambushImmune;     // can't be ambushed

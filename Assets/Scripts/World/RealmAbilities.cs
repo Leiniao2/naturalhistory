@@ -31,7 +31,7 @@ namespace NaturalHistory.World
     //    holarctic (young born at any habitat center: EvolutionManager.ReproduceCells, AtCenters),
     //    bone_wars (another player's group wiped out may join you instead: WinsOver, Combat),
     //    canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers (no upkeep on and next to its
-    //    habitat centers, in the sea under ice, on dry land, on rivers: UpkeepFree, Progression.Upkeep),
+    //    habitat centers, in polar seas, on dry land, on rivers: UpkeepFree, Progression.Upkeep),
     //    amazon_rivers' actions on a turn begun on a river (StartMoves, ColonyGroup.BeginTurn),
     //    rhynie_chert (a species' further evolutions in a turn free: FreeRadiation, EvolutionManager),
     //    opportunist (moving on after an attack: MovesAfterAttack, ColonyGroup.SpendAttack).
@@ -125,15 +125,15 @@ namespace NaturalHistory.World
                 // Afrotropic (homeGuard: Combat checks the territory; friendGuard: a friend next to it)
                 // Neotropic (amazon_rivers: UpkeepFree, StartMoves)
                 // Australasia
-                case "ediacara_hills":       if (!ShallowSeabed(cell)) return false;
-                                             e.freeBreed = true; return true;
+                case "ediacara_hills":       if (!Salt(cell) || g.Layer == MapLayer.Sky) return false; // the sea, at the surface or on the seabed
+                                             e.freeBreed = true; e.freeEvolve = true; return true;
                 // Oceanian
                 case "island_radiation":     if (!land || LandMass(cell) > SmallIsland) return false;
                                              e.evolveDiscount += 0.15f * s; return true;
                 // Antarctic
                 case "southern_ocean_upwelling": if (land || Temperature(cell) >= 12f) return false;
                                              e.starveResist += 0.4f * s; e.heal += 0.1f * s; return true;
-                case IceFortress:            if (!UnderIce(cell)) return false; // (and no upkeep there: UpkeepFree)
+                case IceFortress:            if (g.Layer == MapLayer.Sky || !PolarSea(cell)) return false; // (and no upkeep there: UpkeepFree)
                                              e.guard += DefenseGuard(0.25f * s); return true;
                 // (Laurentia: canadian_shield, UpkeepFree)
                 // Avalonia
@@ -156,7 +156,7 @@ namespace NaturalHistory.World
                 // (rhynie_chert: FreeRadiation)
                 // Pangaea
                 case "recovery_pioneers":    if (!Recovering) return false;
-                                             e.freeBreed = true; e.breedCooldown += 1; return true;
+                                             e.freeBreed = true; e.freeEvolve = true; return true;
                 // Laurasia (holarctic: AtCenters)
                 case "temperate_woodland":   { float t = Temperature(cell); if (!land || t < 5f || t > 20f) return false; }
                                              e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
@@ -182,15 +182,15 @@ namespace NaturalHistory.World
                 case "iapetus_suture":       if (!OnBorder(g.Owner, cell, Niches.HoldLayer(g.Layer, cell))) return false;
                                              e.guard += 0.15f * s; e.counterBoost += 0.15f * s; return true;
                 // Rheic
-                case "reef_crevices":        if (!ShallowSeabed(cell) && cell.Feature != TerrainFeature.Reef) return false;
-                                             e.swallowImmune = true; return true;
+                case "reef_crevices":        if (Bioworks.Instance == null || Bioworks.Instance.At(cell) == null) return false; // any biowork, anyone's
+                                             e.cloak = true; e.underAccess = true; return true; // hidden, and down into the ground on land as at a burrow warren (Niches.In)
                 case CounterQuarter:         e.counterQuarter = true; return true; // (Combat.CounterTaken)
                 // Ural
                 case "uralian_seaway":       if (!Salt(cell)) return false;
                                              e.holdImmune = true; e.guard += 0.05f * s; return true;
                 case "last_stitch":
                 {
-                    int borders = land ? Mathf.Min(TerritoryOf(g.Owner).borders, 3) : 0;
+                    int borders = land ? TerritoryOf(g.Owner).borders : 0; // no cap
                     if (borders <= 0) return false;
                     e.guard += 0.05f * borders * s; return true;
                 }
@@ -227,21 +227,24 @@ namespace NaturalHistory.World
             return evolution == null || evolution.HasRoomFor(winner.Owner, loser);
         }
 
-        // No EP upkeep for its groups: canadian_shield on its habitat centers and the tiles next to
-        // them, ice_fortress in the sea under ice, red_beds_of_perm on dry land, amazon_rivers on rivers
-        public static bool UpkeepFree(ColonyGroup g)
+        // No EP upkeep for its groups on `cell` (where it stands, or a tile it might move to):
+        // canadian_shield on its habitat centers and the tiles next to them, ice_fortress in polar
+        // seas (not in the sky over them), red_beds_of_perm on dry land, amazon_rivers on rivers (on the ground)
+        public static bool UpkeepFree(ColonyGroup g, HexCell cell = null)
         {
-            var c = g?.Cell;
+            var c = cell ?? g?.Cell;
             if (g?.Owner == null || c == null || c.Terrain == null) return false;
             if (Relict(g.Owner, g.Definition)) return true; // relict_ark: a species of an earlier period, anywhere
-            return (Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, c)) || (Has(g.Owner, IceFortress) && UnderIce(c))
-                || (Has(g.Owner, RedBeds) && !c.IsWater && Dry(c)) || (Has(g.Owner, AmazonRivers) && c.HasRiver);
+            return (Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, c)) || (Has(g.Owner, IceFortress) && g.Layer != MapLayer.Sky && PolarSea(c))
+                || (Has(g.Owner, RedBeds) && !c.IsWater && Dry(c)) || (Has(g.Owner, AmazonRivers) && OnRiver(g, c));
         }
 
         // amazon_rivers: more actions on a turn its group begins on a river (ColonyGroup.BeginTurn)
         public const int RiverMoves = 2;
         public static int StartMoves(ColonyGroup g) =>
-            g?.Owner != null && g.Cell != null && Has(g.Owner, AmazonRivers) && g.Cell.HasRiver ? RiverMoves : 0;
+            g?.Owner != null && g.Cell != null && Has(g.Owner, AmazonRivers) && OnRiver(g, g.Cell) ? RiverMoves : 0;
+        // on the ground by a river, not over it in the sky or under it in the ground
+        private static bool OnRiver(ColonyGroup g, HexCell c) => g.Layer == MapLayer.Surface && c.HasRiver;
 
         // rhynie_chert: once a player's species has evolved this turn, its further evolutions that
         // turn cost no EP (EvolutionManager.EvolveCostFor). Kept with the milestones, so a save keeps it.
@@ -276,9 +279,9 @@ namespace NaturalHistory.World
         private static bool ShallowSeabed(HexCell cell) => cell.IsWater && cell.Under == UnderKind.Seabed;
         // as HexGrid judges dry country
         private static bool Dry(HexCell cell) => cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
-        // sea under ice: frozen over (as ClimateSystem.Classify's sea ice), or by an ice sheet, under its shelf
-        private static bool UnderIce(HexCell cell) =>
-            Salt(cell) && (Temperature(cell) < -1.8f || Neighbors(cell).Any(n => !n.IsWater && n.Terrain != null && n.Terrain.kind == TerrainKind.IceSheet));
+        // polar sea: below 5 °C (ClimateSystem.Classify's polar ocean and sea ice), or by an ice sheet
+        private static bool PolarSea(HexCell cell) =>
+            Salt(cell) && (Temperature(cell) < 5f || Neighbors(cell).Any(n => !n.IsWater && n.Terrain != null && n.Terrain.kind == TerrainKind.IceSheet));
         // `more` defense as less damage taken: the same as defense × (1 + more)
         private static float DefenseGuard(float more) => 1f - 1f / (1f + more);
         // volcanoes and geothermal fields on land, seamounts, vents and geothermal fields under the sea
