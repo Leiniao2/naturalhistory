@@ -28,10 +28,10 @@ from mathutils import Matrix, Vector, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 FUR = (0.045, 0.040, 0.037)       # coarse black hair
-FUR_SHEEN = (0.15, 0.12, 0.10)    # brownish highlights on the guard hairs
-SKIN = (0.80, 0.62, 0.52)         # bare pinkish-tan face, ears, hands, feet
-SKIN_DARK = (0.60, 0.44, 0.37)    # creases, brow, around the eyes
-LIP = (0.66, 0.50, 0.44)
+FUR_SHEEN = (0.08, 0.065, 0.055)  # faint brownish highlights (stronger read as a brown coat)
+SKIN = (0.36, 0.25, 0.19)         # bare tan-brown face, ears, hands, feet (linear: the old 0.80 read as a pale pink mask)
+SKIN_DARK = (0.13, 0.09, 0.07)    # creases, brow, around the eyes (adults darken with age)
+LIP = (0.32, 0.23, 0.18)
 EYE = (0.24, 0.13, 0.06)
 PUPIL = (0.02, 0.015, 0.01)
 NOSTRIL = (0.12, 0.08, 0.07)
@@ -184,7 +184,7 @@ def paint(bm, w):
             if rel.length < 0.23:
                 # darker skin on the brow and around the eyes, paler muzzle
                 if rel.z > 0.0 and rel.y < -0.05:
-                    skin = nh.lerp(skin, SKIN_DARK, 0.45)
+                    skin = nh.lerp(skin, SKIN_DARK, 0.6)
                 if rel.z < -0.04:
                     skin = nh.lerp(skin, SKIN, 0.6)
             c = nh.lerp(hair, skin, s)
@@ -203,8 +203,8 @@ def details(tree):
     for sx in (-1, 1):
         # deep-set eyes under the brow
         hit, n = snap(h(sx * 0.037, -0.16, 0.014))
-        e = hit - n * 0.004
-        out.append((nh.ellipsoid(e, hr(0.017, 0.012, 0.014), subdivisions=2), EYE))
+        e = hit - n * 0.002
+        out.append((nh.ellipsoid(e, hr(0.019, 0.013, 0.016), subdivisions=2), EYE))
         out.append((nh.ellipsoid(e + n * 0.011, (0.008, 0.005, 0.008), subdivisions=1), PUPIL))
         # nostrils on the flat nose
         hit, n = snap(h(sx * 0.013, -0.22, -0.035))

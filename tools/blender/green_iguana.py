@@ -28,24 +28,24 @@ import bpy  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-GREEN = (0.30, 0.60, 0.20)
-GREEN_LIGHT = (0.52, 0.74, 0.30)
-BAND = (0.21, 0.34, 0.31)        # bluish-grey bands
+GREEN = (0.36, 0.47, 0.29)       # adults are grey-green to olive (photos), not lime
+GREEN_LIGHT = (0.50, 0.58, 0.40)
+BAND = (0.24, 0.29, 0.26)        # bluish-grey bands
 TAIL_RING = (0.12, 0.17, 0.13)
-HEAD = (0.56, 0.72, 0.42)
-BELLY = (0.62, 0.74, 0.40)
-DEWLAP = (0.50, 0.66, 0.36)
+HEAD = (0.60, 0.63, 0.52)        # pale grey head
+BELLY = (0.60, 0.64, 0.48)
+DEWLAP = (0.56, 0.58, 0.46)
 SHIELD = (0.70, 0.80, 0.60)
-SPINE = (0.42, 0.60, 0.26)
+SPINE = (0.46, 0.52, 0.36)
 SPINE_TIP = (0.80, 0.72, 0.40)
-EAR = (0.18, 0.22, 0.17)
+EAR = (0.34, 0.37, 0.30)        # ear drum: grey, not black (a black disc read as a second eye)
 IRIS = (0.80, 0.52, 0.18)
 PUPIL = (0.02, 0.02, 0.02)
 CLAW = (0.20, 0.18, 0.15)
-TOE = (0.34, 0.50, 0.24)
+TOE = (0.40, 0.46, 0.32)
 
 HEAD_Y = -0.29
-DEWLAP_Z, DEWLAP_RZ = 0.072, 0.058
+DEWLAP_Z, DEWLAP_RZ = 0.078, 0.05
 
 # tail centre line (base at the hips -> tip), curling round to the right side
 TAIL_PTS = [Vector(p) for p in (
@@ -144,14 +144,14 @@ def body_parts():
     parts.append(nh.uv_ellipsoid((0, -0.13, 0.11), (0.072, 0.09, 0.066), 20, 12))   # shoulders
     parts.append(nh.uv_ellipsoid((0, -0.2, 0.12), (0.056, 0.07, 0.06), 20, 12))     # neck
     # head: boxy cranium, blunt snout, heavy jowls, brow ridges
-    parts.append(nh.uv_ellipsoid((0, HEAD_Y, 0.14), (0.044, 0.07, 0.034), 20, 12,
+    parts.append(nh.uv_ellipsoid((0, HEAD_Y, 0.14), (0.040, 0.075, 0.032), 20, 12,
                                  deform=lambda v: 1.0 - 0.12 * max(0.0, v.z) ** 2))   # flat crown
-    parts.append(nh.uv_ellipsoid((0, HEAD_Y - 0.058, 0.134), (0.029, 0.042, 0.023), 16, 10))
+    parts.append(nh.uv_ellipsoid((0, HEAD_Y - 0.062, 0.134), (0.026, 0.048, 0.022), 16, 10))  # wedge snout
     for sx in (1, -1):
-        parts.append(nh.uv_ellipsoid((sx * 0.036, HEAD_Y + 0.025, 0.112), (0.033, 0.048, 0.04), 16, 10))
+        parts.append(nh.uv_ellipsoid((sx * 0.03, HEAD_Y + 0.025, 0.118), (0.026, 0.044, 0.032), 16, 10))  # jowls, narrower
         parts.append(nh.uv_ellipsoid((sx * 0.028, HEAD_Y - 0.012, 0.167), (0.014, 0.024, 0.009), 12, 8))
     # dewlap: a deep thin flap under the chin and throat
-    parts.append(nh.uv_ellipsoid((0, HEAD_Y + 0.03, DEWLAP_Z), (0.011, 0.075, DEWLAP_RZ), 16, 12,
+    parts.append(nh.uv_ellipsoid((0, HEAD_Y + 0.03, DEWLAP_Z), (0.007, 0.075, DEWLAP_RZ), 16, 12,
                                  deform=lambda v: 1.0 - 0.15 * v.y))
     # sprawling legs
     for sx in (1, -1):
@@ -218,7 +218,7 @@ def crest(surf):
         hit, nrm = surf.top(0.0, y)
         if hit is not None:
             t = (y + 0.235) / 0.4
-            h = 0.048 * (1.0 - nh.smoothstep(0.0, 0.18, abs(t - 0.12))) * 0.35 + 0.03 * (1.0 - 0.45 * t)
+            h = 1.5 * (0.048 * (1.0 - nh.smoothstep(0.0, 0.18, abs(t - 0.12))) * 0.35 + 0.03 * (1.0 - 0.45 * t))  # tall crest (photos)
             out.append(spine(hit, Vector((0, 0, 1)), Vector((0, 1, 0)), Vector((1, 0, 0)), h, 0.008))
         y += 0.0155
     # first third of the tail
@@ -256,10 +256,10 @@ def details(surf):
         side = Vector((sx, 0, 0))
         # big round subtympanic shield on the cheek, ear drum above and behind it
         p, n = surf.snap((sx * 0.075, HEAD_Y + 0.004, 0.116))
-        out.append((oriented(nh.uv_ellipsoid((0, 0, 0), (0.0145, 0.0145, 0.0028), 16, 8), n, p + n * 0.0005),
+        out.append((oriented(nh.uv_ellipsoid((0, 0, 0), (0.018, 0.018, 0.003), 16, 8), n, p + n * 0.0005),
                     lambda co, nn: nh.lerp(SHIELD, (0.92, 0.95, 0.86), 0.35 * max(0.0, nn.z))))
         p, n = surf.snap((sx * 0.065, HEAD_Y + 0.036, 0.138))
-        out.append((oriented(nh.uv_ellipsoid((0, 0, 0), (0.01, 0.013, 0.002), 12, 6), n, p), EAR))
+        out.append((oriented(nh.uv_ellipsoid((0, 0, 0), (0.007, 0.009, 0.0015), 12, 6), n, p), EAR))
         # eyes under the brow ridge
         p, n = surf.snap((sx * 0.04, HEAD_Y - 0.018, 0.152))
         out.append((nh.ellipsoid(p - n * 0.002, (0.0095, 0.0095, 0.0095), subdivisions=2), IRIS))

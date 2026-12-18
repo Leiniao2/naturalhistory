@@ -12,8 +12,10 @@ Crisp details on top: bulging scarlet eyes with vertical black slit pupils,
 nostrils, and long orange fingers and toes ending in round sticky pads.
 Faces -Y, pivot on the ground.
 
+--tadpole: the tadpole (RedEyedTreeFrogTadpole.fbx, a species.json form) at its true size beside the adult.
+
 Usage:
-  blender --background --python tools/blender/agalychnis_callidryas.py -- [--render out.png]
+  blender --background --python tools/blender/agalychnis_callidryas.py -- [--tadpole] [--render out.png]
 
 Output: Assets/Resources/Models/Species/RedEyedTreeFrog.fbx
 """
@@ -42,8 +44,8 @@ IRIS_DARK = (0.55, 0.02, 0.02)
 PUPIL = (0.01, 0.01, 0.01)
 NOSTRIL = (0.06, 0.12, 0.04)
 
-EYE_R = 0.034
-EYES = [Vector((sx * 0.066, -0.106, 0.136)) for sx in (1, -1)]
+EYE_R = 0.032
+EYES = [Vector((sx * 0.074, -0.106, 0.124)) for sx in (1, -1)]  # bulging out at the sides of the head, not on top
 
 FOOTPRINTS = []   # (palm, forward, lengths, spread, radius) for the crisp digits
 
@@ -126,7 +128,7 @@ def paint(co, n):
 
 def eye(centre, sx):
     out = []
-    look = Vector((sx * 0.75, -0.55, 0.38)).normalized()
+    look = Vector((sx * 0.85, -0.45, 0.22)).normalized()
 
     def iris(co, n, c=centre):
         # scarlet iris with dark veins and a faint darker ring
@@ -138,9 +140,9 @@ def eye(centre, sx):
     # vertical slit pupil on the front of the eye
     side = look.cross(Vector((0, 0, 1))).normalized()
     up = side.cross(look).normalized()
-    pup = nh.ellipsoid((0, 0, 0), (0.0045, 0.019, 0.004), subdivisions=2)
+    pup = nh.ellipsoid((0, 0, 0), (0.0065, 0.02, 0.0035), subdivisions=2)  # a slit that reads
     nh.transform(pup, Matrix((side, up, look)).transposed().to_4x4())
-    nh.transform(pup, Matrix.Translation(centre + look * (EYE_R * 0.97 - 0.0022)))
+    nh.transform(pup, Matrix.Translation(centre + look * (EYE_R * 0.97 - 0.0024)))
     out.append((pup, PUPIL))
     return out
 
@@ -188,7 +190,34 @@ def refine(bm, contrast=0.15):
     bm.normal_update()
 
 
+TADPOLE = "--tadpole" in sys.argv
+NAME = "RedEyedTreeFrogTadpole" if TADPOLE else "RedEyedTreeFrog"
+TAD = (0.34, 0.29, 0.16)          # olive-tan (refs: pale yellow-tan with fine dark speckles)
+TAD_BELLY = (0.58, 0.52, 0.36)
+TAD_FIN = (0.45, 0.42, 0.32)
+
+
+def build_tadpole():
+    """The tadpole at its true size beside the adult (6 cm snout-vent = ~0.31 units, so 1 cm = 0.05):
+    big for a tadpole, up to ~4.5 cm, a mid-water swimmer with an oval body, eyes at the sides
+    and a long tail with tall clear-edged fins (it drops from the egg mass on a leaf into the pond)."""
+    mb = nh.MeshBuilder()
+    mb.add(nh.ellipsoid((0, -0.06, 0.026), (0.030, 0.042, 0.025), subdivisions=3),
+           lambda co, n: nh.lerp(TAD, TAD_BELLY, nh.smoothstep(-0.3, -0.8, n.z)))
+    spine = [(0, -0.03, 0.026), (0, 0.02, 0.028), (0, 0.08, 0.028), (0, 0.14, 0.026), (0, 0.17, 0.025)]
+    mb.add(nh.tube(spine, [0.016, 0.012, 0.007, 0.003, 0.0], sides=10, scale_xy=(0.6, 1.0)), TAD)     # tail muscle
+    mb.add(nh.tube(spine, [0.02, 0.026, 0.022, 0.012, 0.0], sides=10, scale_xy=(0.08, 1.0)), TAD_FIN)  # tall fins
+    for sx in (1, -1):
+        mb.add(nh.ellipsoid((sx * 0.024, -0.082, 0.032), (0.008, 0.008, 0.008), subdivisions=2), (0.03, 0.03, 0.03))  # big dark eyes
+        mb.add(nh.ellipsoid((sx * 0.029, -0.083, 0.032), (0.0035, 0.0035, 0.0035), subdivisions=1), PUPIL)
+    obj = mb.to_object(NAME, roughness=0.3)
+    nh.ground_to_zero(obj)
+    return obj
+
+
 def build():
+    if TADPOLE:
+        return build_tadpole()
     body = nh.MeshBuilder()
     for p in body_parts():
         body.add(p, GREEN)
@@ -199,7 +228,7 @@ def build():
     mb.add(fused, color=paint)
     for bm, col in details():
         mb.add(bm, col)
-    obj = mb.to_object("RedEyedTreeFrog", roughness=0.35)
+    obj = mb.to_object(NAME, roughness=0.35)
     nh.ground_to_zero(obj)
     return obj
 
@@ -217,9 +246,9 @@ def closeup(path, target, dist, az, el, lens=60):
 
 
 if __name__ == "__main__":
-    nh.run(build, "RedEyedTreeFrog", background=(0.55, 0.60, 0.55), ground=(0.30, 0.42, 0.20),
+    nh.run(build, NAME, background=(0.55, 0.60, 0.55), ground=(0.30, 0.42, 0.20),
            views=((35, 25), (-90, 8), (160, 55)))
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    if "--render" in argv:
+    if "--render" in argv and not TADPOLE:
         out = Path(argv[argv.index("--render") + 1])
         closeup(out.with_name(out.stem + "_head.png"), (0.0, -0.11, 0.1), 0.42, 30, 20)

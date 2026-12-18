@@ -24,11 +24,11 @@ import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
-FUR = (0.36, 0.29, 0.23)
-FUR_DARK = (0.22, 0.17, 0.14)
-FUR_BELLY = (0.56, 0.49, 0.42)
-SKIN = (0.40, 0.30, 0.28)      # bare snout, ears
-NOSE = (0.48, 0.33, 0.31)
+FUR = (0.17, 0.12, 0.09)        # grey-brown (photos; linear values, so darker than they look)
+FUR_DARK = (0.09, 0.065, 0.05)
+FUR_BELLY = (0.40, 0.34, 0.29)  # pale grey belly
+SKIN = (0.30, 0.19, 0.17)      # bare snout, ears
+NOSE = (0.36, 0.25, 0.23)       # dark fleshy nose-leaf (a pale disc read as a pig snout)
 MEMBRANE = (0.20, 0.15, 0.14)
 MEMBRANE_ROOT = (0.27, 0.20, 0.17)
 MEMBRANE_EDGE = (0.34, 0.26, 0.22)
@@ -195,8 +195,8 @@ def body_shells():
     for sx in (-1, 1):
         s.append(nh.ellipsoid((sx * 0.07, -0.07, 0.01), (0.055, 0.06, 0.042), subdivisions=2))
     # head: rounded skull, short pug snout
-    s.append(nh.ellipsoid((0, -0.21, 0.025), (0.075, 0.075, 0.066), subdivisions=3))
-    s.append(nh.ellipsoid((0, -0.28, 0.01), (0.042, 0.036, 0.036), subdivisions=2))
+    s.append(nh.ellipsoid((0, -0.21, 0.028), (0.082, 0.078, 0.07), subdivisions=3))   # big domed skull
+    s.append(nh.ellipsoid((0, -0.272, 0.012), (0.05, 0.03, 0.036), subdivisions=2))   # short, flat pug snout
     # chin / lower lip with the grooved vampire lip
     s.append(nh.ellipsoid((0, -0.27, -0.022), (0.032, 0.028, 0.02), subdivisions=2))
     return s
@@ -204,7 +204,7 @@ def body_shells():
 
 def body_color(co, n):
     # bare snout and chin, fur elsewhere; paler belly, darker crown and back
-    snout = nh.smoothstep(-0.255, -0.29, co.y)
+    snout = nh.smoothstep(-0.285, -0.30, co.y)  # furred face right up to the nose-leaf
     c = nh.lerp(FUR, FUR_DARK, nh.smoothstep(0.2, 0.9, n.z) * 0.5)
     c = nh.lerp(c, FUR_BELLY, nh.smoothstep(-0.1, -0.8, n.z))
     c = nh.lerp(c, FUR_DARK, max(0.0, noise.noise(co * 60.0)) * 0.35)
@@ -213,33 +213,33 @@ def body_color(co, n):
 
 def ear(sx):
     """Pointed, slightly cupped ear: a flattened cone leaning out and back."""
-    base = Vector((sx * 0.048, -0.195, 0.07))
-    tip = base + Vector((sx * 0.04, 0.035, 0.085))
+    base = Vector((sx * 0.058, -0.19, 0.055))  # set to the sides of the head (photos)
+    tip = base + Vector((sx * 0.07, 0.03, 0.088))
     pts = [base, base.lerp(tip, 0.35), base.lerp(tip, 0.7), tip]
-    return nh.tube(pts, [0.032, 0.029, 0.019, 0.0], sides=8, scale_xy=(1.0, 0.45))
+    return nh.tube(pts, [0.05, 0.045, 0.028, 0.0], sides=10, scale_xy=(1.0, 0.35))  # broad, cupped
 
 
 def build():
     parts = nh.MeshBuilder()
     for shell in body_shells():
         parts.add(shell, FUR)
-    body = parts.fuse(voxel=0.011, smooth=5, smooth_factor=0.5, max_tris=1800)
+    body = parts.fuse(voxel=0.008, smooth=5, smooth_factor=0.5, max_tris=5000)
 
     mb = nh.MeshBuilder()
     mb.add(body, body_color)
     for sx in (-1, 1):
         mb.add(ear(sx), SKIN)
-        mb.add(nh.ellipsoid((sx * 0.047, -0.265, 0.05), (0.014, 0.014, 0.014), subdivisions=1), EYE)
+        mb.add(nh.ellipsoid((sx * 0.045, -0.268, 0.045), (0.014, 0.014, 0.014), subdivisions=2), EYE)
         # razor upper incisors peeking below the lip
-        mb.add(nh.tube([(sx * 0.01, -0.296, -0.01), (sx * 0.01, -0.298, -0.034)], [0.006, 0.0], sides=4), TOOTH)
+        mb.add(nh.tube([(sx * 0.01, -0.286, -0.01), (sx * 0.01, -0.288, -0.034)], [0.006, 0.0], sides=4), TOOTH)
         mem, col = membrane(sx)
         mb.add(mem, col)
         for shell in bones(sx) + legs(sx):
             mb.add(shell, BONE)
     # flat horseshoe nose-leaf on the snout tip
-    mb.add(nh.ellipsoid((0, -0.316, 0.016), (0.03, 0.01, 0.02), subdivisions=2), NOSE)
+    mb.add(nh.ellipsoid((0, -0.302, 0.016), (0.036, 0.009, 0.026), subdivisions=2), NOSE)  # broad horseshoe nose-leaf
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.01, -0.325, 0.018), (0.005, 0.004, 0.005), subdivisions=1), EYE)
+        mb.add(nh.ellipsoid((sx * 0.009, -0.311, 0.02), (0.0028, 0.003, 0.004), subdivisions=1), EYE)
     # vestigial tail membrane: a narrow strip between the ankles
     strip = [(-ANKLE[0], ANKLE[1] - 0.02, wing_z(ANKLE[0])), (-0.02, 0.22, -0.025), (0.02, 0.22, -0.025),
              (ANKLE[0], ANKLE[1] - 0.02, wing_z(ANKLE[0])), (0.0, 0.28, -0.02)]

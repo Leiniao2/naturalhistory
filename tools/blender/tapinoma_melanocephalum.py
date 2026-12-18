@@ -23,9 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_ant  # noqa: E402
 
 DARK = (0.15, 0.08, 0.045)
-PALE = (0.94, 0.88, 0.70)
-PALE_TIP = (0.80, 0.74, 0.60)
-LEG = (0.95, 0.90, 0.74)
+PALE = (0.90, 0.78, 0.48)   # translucent straw-yellow (AntWeb photos)
+PALE_TIP = (0.78, 0.66, 0.40)
+LEG = (0.93, 0.83, 0.56)
 
 PARAMS = dict(
     head_w=0.105, head_l=0.120, head_h=0.072, head_heart=0.12,
@@ -45,4 +45,7 @@ PARAMS = dict(
 )
 
 if __name__ == "__main__":
-    nh_ant.run(PARAMS, "GhostAnt")
+    if "--queen" in sys.argv:  # caste form (species.json forms): queen about 2.5 mm beside a 1.5 mm worker
+        nh_ant.run(nh_ant.queen(PARAMS, 1.6), "GhostAntQueen")
+    else:
+        nh_ant.run(PARAMS, "GhostAnt")

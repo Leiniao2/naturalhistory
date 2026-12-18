@@ -28,8 +28,8 @@ from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_tri_tetrapod as tt  # noqa: E402
 
-GILL = (0.62, 0.16, 0.24)
-GILL_TIP = (0.85, 0.40, 0.45)
+GILL = (0.15, 0.04, 0.06)        # wild type: dark red-purple (linear)
+GILL_TIP = (0.20, 0.06, 0.09)
 
 
 def sway(y):
@@ -74,21 +74,22 @@ def flecks(co, n, c, spec):
 def gills(mb, surf, spec):
     """Three feathery gill stalks on each side of the head, sweeping back and up."""
     for sx in (-1, 1):
-        for k, (dz, ln) in enumerate(((0.07, 0.26), (0.035, 0.30), (0.0, 0.24))):
+        for k, (dz, ln) in enumerate(((0.07, 0.15), (0.035, 0.17), (0.0, 0.14))):   # short bushy plumes
             root = Vector((sx * 0.15, -0.69, 0.02 + dz))
             d = Vector((sx * 0.85, 0.50, 0.25 + dz * 7.0)).normalized()
             tip = root + d * ln
             mb.add(nh.tube([tuple(root), tuple(root.lerp(tip, 0.5) + Vector((0, 0, 0.015))), tuple(tip)],
-                           [0.018, 0.014, 0.006], sides=6), GILL)
+                           [0.016, 0.012, 0.006], sides=6), GILL)
             # filaments fringing the back edge of each stalk
-            for j in range(9):
-                t = 0.15 + 0.85 * j / 8
+            # dense fine filaments: a feathery plume, not a comb of spikes
+            for j in range(10):
+                t = 0.08 + 0.92 * j / 9
                 p = root.lerp(tip, t)
-                f = (Vector((0, 0.35, -0.6)) + d * 0.3).normalized() * (0.075 * (1 - 0.4 * t))
+                ln_f = 0.05 * (1 - 0.4 * t)
                 for side in (-1, 1):
-                    q = p + Vector((side * 0.01, 0, 0))
-                    mb.add(nh.tube([tuple(q), tuple(q + f + Vector((side * 0.012, 0, 0)))], [0.007, 0.0], sides=4),
-                           GILL_TIP)
+                    f = (Vector((side * 0.5, 0.5, -0.5 if side < 0 else 0.5)) + d * 0.3).normalized() * ln_f
+                    q = p + Vector((side * 0.006, 0, 0))
+                    mb.add(nh.tube([tuple(q), tuple(q + f)], [0.006, 0.0], sides=4), GILL_TIP)
 
 
 SPEC = tt.TetrapodSpec(

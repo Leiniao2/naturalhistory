@@ -1,7 +1,7 @@
 """
 Procedural fire sponge (Tedania ignis) for the map: a bright red-orange encrusting mass of
-soft lobes, topped by volcano-like oscular chimneys with dark open vents, spreading over a
-little rubble patch. Ground style: pivot at the base (z = 0).
+soft lobes, topped by low volcano-like oscular cones with dark open vents. Only the sponge is
+modelled (no rubble). Ground style: pivot at the base (z = 0).
 
 Usage:
   blender --background --python tools/blender/tedania_ignis.py -- [--render out.png]
@@ -90,13 +90,13 @@ def build():
     for i in range(n):
         a = i / (n - 1) * math.tau + rng.uniform(-0.3, 0.3)
         r = rng.uniform(0.22, 0.4) if i else 0.0
-        h = rng.uniform(0.2, 0.42) if i else 0.55
-        ro = rng.uniform(0.07, 0.09) if i else 0.1
+        h = rng.uniform(0.14, 0.24) if i else 0.30
+        ro = rng.uniform(0.065, 0.085) if i else 0.09
         base = Vector((math.cos(a) * r, math.sin(a) * r, 0.04))
         lean = Vector((math.cos(a), math.sin(a), 0)) * h * rng.uniform(0.15, 0.35)
         top = base + lean + Vector((0, 0, h))
         mid = base.lerp(top, 0.5) - lean * 0.1
-        mb.add(chimney([base, mid, top], [ro * 1.9, ro * 1.0, ro * 1.1], wall=0.035, depth=min(h, 0.3)), ORANGE)
+        mb.add(chimney([base, mid, top], [ro * 2.3, ro * 1.3, ro * 1.05], wall=0.035, depth=min(h, 0.22)), ORANGE)
         chimneys.append((top, (top - mid).normalized(), ro * 1.1 - 0.035))
 
     bm = mb.fuse(voxel=0.016, smooth=6, smooth_factor=0.5)
@@ -128,7 +128,6 @@ def build():
 
     out = nh.MeshBuilder()
     out.add(bm, color)
-    nc.rubble(out, rng, RADIUS * 0.8, RADIUS * 1.15, count=10, size=(0.05, 0.1))
     obj = out.to_object("FireSponge", roughness=0.8)
     nh.ground_to_zero(obj)
     return obj

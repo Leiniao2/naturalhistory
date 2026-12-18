@@ -45,9 +45,9 @@ SPEC = br.LingulidSpec(
 # (x, y) of the pedicle end on the floor, beak height above it, lean azimuth/angle (deg),
 # facing azimuth (deg)
 INDIVIDUALS = (
-    ((-0.24, 0.10), 0.30, 0, 4, 10),
-    ((0.04, -0.06), 0.40, 210, 10, -10),
-    ((0.24, 0.16), 0.50, 40, 26, 25),
+    ((-0.24, 0.10), 0.62, 0, 4, 10),
+    ((0.04, -0.06), 0.75, 210, 10, -10),
+    ((0.24, 0.16), 0.86, 40, 22, 25),
 )
 
 

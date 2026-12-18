@@ -79,10 +79,10 @@ def body_color(co):
     sheen = 0.5 + 0.5 * noise.noise(Vector((y * 18.0, z * 30.0, 0.4)))
     back = nh.lerp(BLUE, BLUE_SHEEN, sheen * 0.6)
     col = nh.lerp(SILVER, BELLY, nh.smoothstep(-0.2, -0.7, rel))
-    col = nh.lerp(col, back, nh.smoothstep(0.05, 0.28, rel))
+    col = nh.lerp(col, back, nh.smoothstep(0.30, 0.52, rel))  # blue only on the upper third
     # faint scale rows on the flank
     rows = 0.5 + 0.5 * math.sin(y * 160.0 + rel * 6.0)
-    col = nh.lerp(col, (0.62, 0.68, 0.78), rows * 0.15 * (1 - nh.smoothstep(0.0, 0.3, rel)))
+    col = nh.lerp(col, (0.62, 0.68, 0.78), rows * 0.10 * (1 - nh.smoothstep(0.2, 0.45, rel)))
     # dark snout tip and a thin mouth line
     col = nh.lerp(col, BLUE, nh.smoothstep(-0.395, -0.415, y) * 0.8)
     return col
@@ -131,8 +131,8 @@ def build():
         ra = (fish.surface_x(top, bot, width, y0, z0) - 0.004, y0, z0)
         rb = (fish.surface_x(top, bot, width, y1, z0) - 0.004, y1, z0)
         base, edge = fan(ra, rb,
-                         lengths=lambda u: 0.56 + 0.05 * math.sin(math.pi * min(1.0, u / 0.4)) - 0.36 * nh.smoothstep(0.3, 1.0, u),
-                         angles=lambda u: 16.0 + 66.0 * u,
+                         lengths=lambda u: 0.56 + 0.05 * math.sin(math.pi * min(1.0, u / 0.4)) - 0.46 * nh.smoothstep(0.4, 1.0, u) ** 0.7,
+                         angles=lambda u: 24.0 + 58.0 * u,
                          z_rise=lambda r: 0.10 * r * r, cols=cols)
         base, edge = mirror(base, edge, sx)
         fish.fin(mb, base, edge, ray_color(WING_RAY, WING, WING_EDGE, cols), rows=6, th0=0.010, th1=0.003)

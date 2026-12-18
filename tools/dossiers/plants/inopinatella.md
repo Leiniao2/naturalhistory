@@ -35,3 +35,9 @@ UW10Tuft Whorl: 4 flexuous axes, 18 whorls x 4 laterals each forking once, termi
 
 ## 11. Data problems
 FIXED description: it described a 'fan-shaped broad flat finely divided blade' - wrong; rewritten from Elliott 1971 (plants.py + 9 translations).
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (search "Inopinatella" empty). Elliott 1971 (Palaeontology) measurements as in section 3: a thread-like main axis 0.2-0.3 mm wide and >30 mm long, whorls every c. 0.4 mm of usually 4 primaries c. 0.7 mm long, each forking into 2 secondaries; terminal tuft; thalli tangled.
+- r0: 4 flexuous axes, 18 whorls x 4 laterals forking once, terminal tuft: a fine, feathery, tangled tuft; lateral length/axis width c. 3, as measured. Proportions 2, silhouette 2 (inferred upright), anatomy 2, colour 1 (inferred green).
+- No change made. Tris: specimen 34014; seabed tile 14552.
+- Unverified in-game. No reference image: verdict 'improved' (re-recorded from 'good' - a 'good' needs a check against real figures).

@@ -30,8 +30,8 @@ import megalochelys_atlas as ma  # noqa: E402
 ma.SHELL = (0.17, 0.17, 0.16)
 ma.SHELL_PALE = (0.32, 0.31, 0.28)
 ma.SEAM = (0.07, 0.07, 0.06)
-ma.SKIN = (0.36, 0.35, 0.33)
-ma.SKIN_DARK = (0.20, 0.20, 0.19)
+ma.SKIN = (0.26, 0.23, 0.19)       # grey-brown wrinkled skin
+ma.SKIN_DARK = (0.15, 0.13, 0.11)
 ma.PLASTRON = (0.30, 0.28, 0.24)
 ma.SC = Vector((0, 0, 0.36))
 ma.RX, ma.RY, ma.RZ = 0.44, 0.56, 0.52
@@ -47,7 +47,29 @@ def build():
             v.co.y -= 0.10 * t
             v.co.z += 0.08 * t
     obj.data.update()
+    jaw_yellow(obj)
     return obj
+
+
+JAW = (0.42, 0.33, 0.10)   # yellowish horny jaws and chin (linear)
+
+
+def jaw_yellow(obj):
+    """The beak and chin of Galapagos tortoises are yellowish to tan, set off from the grey head."""
+    me = obj.data
+    vs = me.vertices
+    ymin = min(v.co.y for v in vs)
+    head = [v.co for v in vs if v.co.y < ymin + 0.10]
+    zc = sum(c.z for c in head) / len(head)
+    col = me.color_attributes.get("Col") or me.color_attributes[0]
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            c = vs[me.loops[li].vertex_index].co
+            k = nh.smoothstep(ymin + 0.08, ymin + 0.03, c.y) * nh.smoothstep(zc - 0.005, zc - 0.03, c.z)
+            if k > 0:
+                old = col.data[li].color
+                new = nh.lerp(tuple(old[:3]), JAW, 0.85 * k)
+                col.data[li].color = (*new, old[3])
 
 
 if __name__ == "__main__":

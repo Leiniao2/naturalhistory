@@ -39,7 +39,7 @@ CLAW = (0.38, 0.26, 0.15)
 SETA = (0.90, 0.86, 0.78)
 
 HALF_LEN, WIDTH, HEIGHT = 0.45, 0.31, 0.17
-BODY_Z = 0.20
+BODY_Z = 0.13   # 2026-12-17: was 0.20; legs shortened to match the slide photos
 
 
 def body_color(co, n):
@@ -60,13 +60,13 @@ def build():
                      center_z=BODY_Z, belly=0.55,
                      deform=lambda co, n: 0.002 * noise.noise(co * 20))
     legs = [
-        mite.Leg(t=-0.66, length=0.50, angle=62, lift=0.24, radius=0.050, taper=0.45, tip="sucker",
+        mite.Leg(t=-0.66, length=0.28, angle=62, lift=0.20, radius=0.058, taper=0.45, tip="sucker",
                  tip_size=0.065, stalk=0.13),
-        mite.Leg(t=-0.40, length=0.50, angle=28, lift=0.25, radius=0.050, taper=0.45, tip="sucker",
+        mite.Leg(t=-0.40, length=0.27, angle=28, lift=0.20, radius=0.058, taper=0.45, tip="sucker",
                  tip_size=0.065, stalk=0.13),
-        mite.Leg(t=0.18, length=0.46, angle=-40, lift=0.20, radius=0.046, taper=0.45, tip="setae",
+        mite.Leg(t=0.18, length=0.25, angle=-40, lift=0.16, radius=0.052, taper=0.45, tip="setae",
                  phi=-0.5),
-        mite.Leg(t=0.45, length=0.24, angle=-62, lift=0.18, radius=0.040, taper=0.45, tip="claw",
+        mite.Leg(t=0.45, length=0.16, angle=-62, lift=0.14, radius=0.044, taper=0.45, tip="claw",
                  tip_size=0.02, phi=-0.55, segments=4),
     ]
     down = Vector((0, 0, -0.4))

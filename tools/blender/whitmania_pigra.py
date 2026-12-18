@@ -35,7 +35,7 @@ BELLY_LINE = (0.42, 0.36, 0.18)
 
 SPEC = lc.Spec(
     name="WhitmaniaLeech",
-    half_width=0.30,
+    half_width=0.20,   # w/L about 0.2 (Commons Leech_Whitmania_pigra.JPG; was 0.30, too broad)
     top=0.30,
     belly=0.14,
     dome=2.8,

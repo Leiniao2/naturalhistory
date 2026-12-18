@@ -30,10 +30,10 @@ import bpy  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-FUR = (0.27, 0.17, 0.095)        # dark brown back
-FUR_RED = (0.42, 0.26, 0.13)     # reddish-brown guard-hair tips
+FUR = (0.20, 0.15, 0.10)        # dark brown back
+FUR_RED = (0.38, 0.30, 0.20)     # reddish-brown guard-hair tips
 FUR_DARK = (0.12, 0.08, 0.05)
-FLANK = (0.34, 0.24, 0.16)
+FLANK = (0.27, 0.22, 0.16)
 BELLY = (0.46, 0.40, 0.33)       # paler grey-brown belly
 MUZZLE = (0.88, 0.86, 0.80)      # white muzzle and chin
 SKIN = (0.22, 0.17, 0.15)        # dark feet
@@ -48,7 +48,7 @@ TOOTH_TIP = (0.98, 0.66, 0.30)
 WHISKER = (0.92, 0.90, 0.85)
 CLAW = (0.10, 0.08, 0.07)
 
-HEAD = Vector((0.0, -0.33, 0.175))
+HEAD = Vector((0.0, -0.30, 0.175))   # short neck: the head sits close to the hunched body
 TOES = []        # (base, direction, length, hind) of every finger and toe
 HIND_FEET = []   # (sx, heel, toe base y) for the webbing
 
@@ -91,11 +91,11 @@ def fur_displace(co, n):
 def body_parts():
     h = HEAD
     parts = [
-        nh.uv_ellipsoid((0, -0.13, 0.14), (0.10, 0.13, 0.10), 24, 16),          # chest
-        nh.uv_ellipsoid((0, 0.05, 0.175), (0.128, 0.17, 0.128), 26, 18),        # deep hunched barrel
-        nh.uv_ellipsoid((0, 0.19, 0.135), (0.115, 0.10, 0.105), 24, 16),        # broad rump
-        nh.tube([(0, -0.18, 0.15), (0, -0.25, 0.165), h + Vector((0, 0.03, 0))], [0.09, 0.082, 0.074], sides=18),
-        nh.uv_ellipsoid(h, (0.072, 0.075, 0.064), 22, 14),                      # broad skull
+        nh.uv_ellipsoid((0, -0.11, 0.155), (0.112, 0.14, 0.12), 24, 16),       # chest
+        nh.uv_ellipsoid((0, 0.07, 0.19), (0.13, 0.165, 0.14), 26, 18),        # deep hunched barrel
+        nh.uv_ellipsoid((0, 0.17, 0.165), (0.12, 0.11, 0.13), 24, 16),        # broad rump
+        nh.tube([(0, -0.16, 0.16), (0, -0.22, 0.17), h + Vector((0, 0.03, 0))], [0.10, 0.09, 0.078], sides=18),
+        nh.uv_ellipsoid(h, (0.078, 0.08, 0.068), 22, 14),                      # broad skull
         # blunt, boxy muzzle
         nh.tube([h + Vector((0, -0.03, -0.005)), h + Vector((0, -0.07, -0.012)), h + Vector((0, -0.1, -0.02))],
                 [0.055, 0.047, 0.036], sides=16, scale_xy=(1.15, 0.9)),

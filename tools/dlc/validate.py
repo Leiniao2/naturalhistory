@@ -195,6 +195,13 @@ def check_assets(layers):
             sid = s['id']
             if not s.get('model') or not l.has_model(s['model']):
                 errors.append(f'{l.id}: {sid} has no model ({s.get("model")})')
+            for f in s.get('forms') or []:  # castes and life stages (SpeciesForm)
+                if not f.get('model') or not l.has_model(f['model']):
+                    errors.append(f'{l.id}: {sid} form {f.get("label")} has no model ({f.get("model")})')
+                if not 0 < f.get('share', 0) < 1:
+                    errors.append(f'{l.id}: {sid} form {f.get("label")} share {f.get("share")} not between 0 and 1')
+            if sum(f.get('share', 0) for f in s.get('forms') or []) >= 1:
+                errors.append(f'{l.id}: {sid} forms take every member (shares add up to 1 or more)')
             if not l.has_portrait(sid):
                 errors.append(f'{l.id}: {sid} has no portrait')
             for lang in LANGS:

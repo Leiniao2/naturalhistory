@@ -187,5 +187,40 @@ def build():
     return mb.to_object("Entamoeba", roughness=0.4)
 
 
-if __name__ == "__main__":
+CYST_WALL = (0.86, 0.88, 0.92)
+CYST_NUC = (0.55, 0.50, 0.68)
+CHROMATOID = (0.36, 0.30, 0.48)
+
+
+def build_cyst():
+    """The infective mature cyst (10-15 um, round, ~0.4 of a 30 um trophozoite): a smooth
+    refractile sphere showing four small nuclei with dark central karyosomes and one or two
+    blunt-ended rod-shaped chromatoid bodies (vertex colours)."""
+    R = 0.33
+    bm = nh.ellipsoid((0, 0, 0), (R, R, R * 0.96), subdivisions=4)
+    nuclei = [Vector(v).normalized() * R for v in ((0.5, -0.4, 0.75), (-0.55, -0.3, 0.7), (0.1, 0.45, 0.85), (-0.3, 0.1, -0.9))]
+    rod = (Vector((-0.13, -0.02, R * 0.92)), Vector((0.10, 0.16, R * 0.92)))
+
+    def col(co, n):
+        c = CYST_WALL
+        for q in nuclei:
+            d = (co - q).length
+            c = nh.lerp(c, CYST_NUC, 1.0 - nh.smoothstep(0.05, 0.085, d))
+            c = nh.lerp(c, CHROMATOID, 1.0 - nh.smoothstep(0.015, 0.035, d))
+        a, b = rod
+        ab = b - a
+        t = max(0.0, min(1.0, (co - a).dot(ab) / ab.length_squared))
+        d = (co - (a + ab * t)).length
+        if co.z > 0:
+            c = nh.lerp(c, CHROMATOID, 1.0 - nh.smoothstep(0.025, 0.04, d))
+        return tuple(k * (1.0 + 0.03 * noise.noise(co * 18)) for k in c)
+
+    mb = nh.MeshBuilder()
+    mb.add(bm, col)
+    return mb.to_object("EntamoebaCyst", roughness=0.3)
+
+
+if __name__ == "__main__" and "--cyst" in sys.argv:
+    nh.run(build_cyst, "EntamoebaCyst", views=((35, 35), (0, 80)))
+elif __name__ == "__main__":
     nh.run(build, "Entamoeba", views=((35, 35), (0, 80), (-110, 12)))

@@ -33,5 +33,7 @@ SPEC = flea.Spec(
 )
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--larva" in sys.argv:  # life-stage form (species.json forms)
+    flea.run_larva("DogFleaLarva")
+elif __name__ == "__main__":
     flea.run(SPEC)

@@ -40,7 +40,7 @@ FIN_WAVES = 3.5
 FIN_RUFFLE = 0.035
 SPIKE = 0.24           # how far the axostyle sticks out behind
 FLAGELLA = 4
-FLAG_LEN = 0.55
+FLAG_LEN = 0.75
 NUCLEUS_T = 0.24
 
 BODY = (0.72, 0.80, 0.68)

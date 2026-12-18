@@ -24,6 +24,7 @@ from mathutils import Vector  # noqa: E402
 
 import nh_birds_raptors_kit as kit  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_b2_quaternary_kit as qk  # noqa: E402
 
 NAME = "PeregrineFalcon"
 SLATE = (0.40, 0.46, 0.55)
@@ -36,9 +37,9 @@ BAR = (0.22, 0.22, 0.25)
 YELLOW = (0.98, 0.78, 0.10)
 BILL = (0.42, 0.46, 0.55)
 
-H = Vector((0.0, -0.215, 0.028))
+H = Vector((0.0, -0.222, 0.024))
 HR = (0.038, 0.047, 0.040)
-EYE_Z = H.z + 0.012
+EYE_Z = H.z + 0.008
 
 
 def head_color(co, n):
@@ -56,8 +57,8 @@ def body_color(co, n):
     if n.z > -0.15:
         return kit.mottle(SLATE if y > -0.12 else SLATE_DARK, co, 0.12, 30)
     base = nh.lerp(WHITE, BUFF, nh.smoothstep(-0.12, 0.05, y))
-    if y > -0.10 and math.sin(y * 230 + abs(co[0]) * 40) > 0.35:
-        return BAR
+    if y > -0.12 and math.sin(y * 420 + abs(co[0]) * 60) > 0.55:
+        return nh.lerp(base, BAR, 0.45)
     return base
 
 
@@ -80,30 +81,52 @@ def wing_color(t, c, top):
     return col
 
 
+# head + neck + body as one loft (no ball head): (y, centre z, half width, up, down)
+TRUNK = [
+    (-0.252, 0.024, 0.015, 0.016, 0.015),
+    (-0.241, 0.026, 0.024, 0.025, 0.023),
+    (-0.226, 0.027, 0.031, 0.031, 0.030),
+    (-0.205, 0.025, 0.035, 0.033, 0.037),
+    (-0.182, 0.019, 0.040, 0.034, 0.044),
+    (-0.150, 0.012, 0.053, 0.045, 0.056),
+    (-0.110, 0.004, 0.066, 0.056, 0.066),
+    (-0.050, 0.000, 0.070, 0.058, 0.068),
+    (0.030, -0.002, 0.062, 0.052, 0.058),
+    (0.100, 0.004, 0.042, 0.035, 0.040),
+    (0.145, 0.008, 0.026, 0.022, 0.024),
+]
+
+
+def trunk():
+    return qk.loft([((0, y, z), w, u, d) for y, z, w, u, d in TRUNK], sides=26, sub=4)
+
+
+def trunk_color(co, n):
+    w = nh.smoothstep(-0.15, -0.175, co[1])
+    return nh.lerp(body_color(co, n), head_color(co, n), w)
+
+
 def body(b):
-    ys = [-0.18, -0.13, -0.05, 0.03, 0.10, 0.14]
-    rs = [0.040, 0.062, 0.070, 0.062, 0.042, 0.028]
-    zs = [0.018, 0.008, 0.0, -0.002, 0.004, 0.008]
-    b.add(nh.tube([(0, y, z) for y, z in zip(ys, zs)], rs, sides=18, scale_xy=(1.0, 0.85)), body_color)
-    b.add(nh.ellipsoid(tuple(H), HR, subdivisions=4), head_color)
+    b.add(trunk(), trunk_color)
     b.add(kit.tail_panel(0.10, 0.15, 0.03, 0.05, z=0.006, thickness=0.014), tail_color)
 
 
 def details(mb):
-    bm, pts = kit.hooked_bill(H + Vector((0, -0.040, -0.004)), 0.032, 0.026, 0.020, hook=1.0)
+    base = Vector((0, -0.246, 0.024))
 
     def bill_color(co, n):
-        t = (H.y - 0.040 - co[1]) / 0.032
-        return YELLOW if t < 0.18 else (BILL if t < 0.7 else (0.08, 0.08, 0.10))
-    mb.add(bm, bill_color, alpha=nh.HORN_ALPHA)
-    for sx in (-1, 1):
-        at = H + Vector((sx * 0.029, -0.027, EYE_Z - H.z))
-        kit.bird_eye(mb, at, (sx * 0.85, -0.45, 0.2), 0.0095, HOOD, iris=(0.12, 0.07, 0.04), ring=YELLOW, ring_r=1.15)
+        t = (base.y - co[1]) / 0.028
+        return YELLOW if t < 0.2 else (BILL if t < 0.7 else (0.08, 0.08, 0.10))
+    mb.add(qk.bill(base, 0.028, 0.023, 0.018, hook=0.75, ridge=0.3, keel=0.25, taper=0.6), bill_color,
+           alpha=nh.HORN_ALPHA)
+    ref = trunk()
+    qk.fix_eyes(mb, ref, (0.2, -0.228, 0.035), 0.0105, HOOD, (0.10, 0.06, 0.035), ring=YELLOW, ring_r=1.22)
+    ref.free()
     kit.feet(mb, (0, 0.055, -0.045), YELLOW, r=0.009, length=0.05, spread=0.022)
 
 
 WING = dict(
-    leading=((0.0, -0.075), (0.3, -0.092), (0.6, -0.065), (1.0, 0.10)),
+    leading=((0.0, -0.075), (0.3, -0.092), (0.6, -0.07), (1.0, 0.05)),
     chord=((0.0, 0.17), (0.3, 0.16), (0.6, 0.115), (0.85, 0.06), (1.0, 0.01)),
     dihedral=((0.0, 0.0), (0.4, 0.012), (1.0, -0.005)),
     thickness=((0.0, 0.032), (0.4, 0.018), (1.0, 0.004)),

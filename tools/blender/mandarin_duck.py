@@ -28,6 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_flight  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_b2_quaternary_kit as qk  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 MAROON = (0.34, 0.07, 0.22)
@@ -58,12 +59,12 @@ HEN_BELLY = (0.90, 0.88, 0.82)
 HEN_BILL = (0.48, 0.44, 0.42)
 HEN_NAIL = (0.80, 0.66, 0.58)
 
-BODY_C = Vector((0.0, 0.01, 0.032))
-BODY_R = (0.098, 0.245, 0.068)
-HEAD = Vector((0.0, -0.215, 0.165))
-HEAD_R = (0.042, 0.054, 0.048)
+BODY_C = Vector((0.0, 0.01, 0.036))
+BODY_R = (0.102, 0.215, 0.09)
+HEAD = Vector((0.0, -0.19, 0.198))
+HEAD_R = (0.049, 0.062, 0.055)
 CREST_C = HEAD + Vector((0.0, 0.05, -0.008))
-CREST_R = (0.03, 0.085, 0.03)
+CREST_R = (0.04, 0.11, 0.042)
 CREST_TILT = -0.5  # radians about X: slopes down toward the back
 
 
@@ -151,26 +152,96 @@ def inside_hen_head(p):
     return (d.x / HEAD_R[0]) ** 2 + (d.y / HEAD_R[1]) ** 2 + (d.z / HEAD_R[2]) ** 2 < 1.0
 
 
-def build_hen_head(mb):
-    """The duck's head at HEAD: round, no crest, a white eye-ring and stripe, a grey bill."""
-    # the slight bushy nape of the duck: a soft swelling, not the drake's crest
-    mb.add(nh.ellipsoid(HEAD, HEAD_R, subdivisions=3), hen_head_color)
-    mb.add(nh.ellipsoid(HEAD + Vector((0, 0.022, -0.006)), (0.036, 0.046, 0.04), subdivisions=3), hen_head_color)
-    for sx in (-1, 1):
-        eye = surface_point(inside_hen_head, HEAD + Vector((0, -0.02, 0.004)), (sx, -0.25, 0))
-        out = Vector((sx, -0.25, 0)).normalized()
-        # white eye-ring, then the thin white stripe curving back and down from it
-        mb.add(nh.ellipsoid(eye - out * 0.005, (0.0125, 0.0125, 0.0125), subdivisions=2), WHITE)
-        pts = []
-        for k in range(5):
-            t = k / 4
-            p = surface_point(inside_hen_head, HEAD + Vector((0, -0.006 + 0.058 * t, 0.003 - 0.014 * t)), (sx, 0, 0.05))
-            pts.append(p + Vector((sx * 0.001, 0, 0)))
-        mb.add(nh.tube(pts, [0.006, 0.0055, 0.005, 0.004, 0.0], sides=6, scale_xy=(0.3, 1.0)), WHITE)
-        mb.add(nh.ellipsoid(eye, (0.009, 0.009, 0.009), subdivisions=1), EYE)
-    bill = [HEAD + Vector((0, -0.045, -0.006)), HEAD + Vector((0, -0.07, -0.013)), HEAD + Vector((0, -0.088, -0.02))]
-    mb.add(nh.tube(bill, [0.017, 0.012, 0.007], sides=6, scale_xy=(1.0, 0.7)), HEN_BILL)
-    mb.add(nh.ellipsoid(HEAD + Vector((0, -0.09, -0.02)), (0.008, 0.006, 0.005), subdivisions=1), HEN_NAIL)
+# the duck's head as one loft (no ball head): a steep forehead rising from the bill, a rounded
+# crown and a soft, bushy nape swelling back into the neck. (dy, dz, half width, up, down) from HEAD
+HEN_HEAD = (
+    (-0.050, -0.010, 0.016, 0.017, 0.013),
+    (-0.044, -0.004, 0.026, 0.029, 0.021),
+    (-0.030, 0.002, 0.037, 0.043, 0.033),
+    (-0.010, 0.004, 0.045, 0.051, 0.041),
+    (0.012, 0.002, 0.047, 0.053, 0.045),
+    (0.032, -0.004, 0.044, 0.053, 0.047),
+    (0.048, -0.016, 0.040, 0.046, 0.049),
+    (0.058, -0.034, 0.036, 0.032, 0.044),
+    (0.062, -0.052, 0.034, 0.024, 0.036),
+    (0.064, -0.060, 0.0, 0.0, 0.0),
+)
+HEN_EYE = (-0.026, 0.006)       # (dy, dz) from HEAD
+HEN_STRIPE = ((-0.018, 0.004), (0.020, -0.004), (0.050, -0.016))   # the white line back from the eye
+
+
+def hen_head_loft(at):
+    return qk.loft([(tuple(at + Vector((0, dy, dz))), w, u, d) for dy, dz, w, u, d in HEN_HEAD], sides=28, sub=3)
+
+
+def _seg_dist(py, pz, a, b):
+    ay, az = a
+    by, bz = b
+    vy, vz = by - ay, bz - az
+    t = max(0.0, min(1.0, ((py - ay) * vy + (pz - az) * vz) / (vy * vy + vz * vz)))
+    return math.hypot(py - ay - vy * t, pz - az - vz * t)
+
+
+def hen_face_color(at):
+    """Grey head, darker crown, pale throat; a white eye-ring and a thin white line running back
+    from it, painted flush on the head (no raised blade)."""
+    def col(co, n):
+        d = co - at
+        c = nh.lerp(HEN_GREY, HEN_CROWN, nh.smoothstep(0.01, 0.04, d.z))
+        c = nh.lerp(c, HEN_BELLY, 0.8 * nh.smoothstep(-0.02, -0.035, d.z) * nh.smoothstep(-0.07, -0.05, d.z)
+                    * nh.smoothstep(0.005, -0.03, d.y))
+        if abs(co.x) < 0.02:
+            return c
+        ring = math.hypot(d.y - HEN_EYE[0], d.z - HEN_EYE[1])
+        line = min(_seg_dist(d.y, d.z, HEN_STRIPE[0], HEN_STRIPE[1]), _seg_dist(d.y, d.z, HEN_STRIPE[1], HEN_STRIPE[2]))
+        taper = 0.0034 - 0.0016 * nh.smoothstep(0.0, 0.05, d.y)
+        w = max(1.0 - nh.smoothstep(0.009, 0.0125, ring), 1.0 - nh.smoothstep(taper, taper + 0.0015, line))
+        return nh.lerp(c, WHITE, w)
+    return col
+
+
+def hen_bill(at):
+    """A small, flat duck bill: wide, shallow, its tip rounded with a pale nail; lofted from
+    inside the face (tip first)."""
+    st = []
+    n = 8
+    for i in range(n + 1):
+        t = i / n
+        c = at + Vector((0, -0.046 - 0.042 * t, -0.010 - 0.012 * t))
+        hw = 0.015 - 0.004 * t
+        up = 0.012 - 0.007 * t
+        dn = 0.008 - 0.005 * t
+        if i == n:
+            hw, up, dn = hw * 0.6, up * 0.7, dn * 0.7
+        st.append((tuple(c), hw, up, dn))
+    st.append((tuple(at + Vector((0, -0.091, -0.0225))), 0.0, 0.0, 0.0))
+
+    def col(co, n_):
+        t = (at.y - 0.046 - co.y) / 0.042
+        return nh.lerp(HEN_BILL, HEN_NAIL, nh.smoothstep(0.88, 0.96, t))
+    return qk.loft(list(reversed(st)), sides=16, sub=2, ridge=0.1, keel=0.0, square=0.35), col
+
+
+def build_hen_head(mb, neck=None, neck_col=None):
+    """The duck's head at HEAD: one lofted shell (fused with the neck when given), a flush white
+    eye-ring and eye-stripe, a flat grey bill with a pale nail."""
+    parts = nh.MeshBuilder()
+    parts.add(hen_head_loft(HEAD), hen_face_color(HEAD))
+    if neck is not None:
+        parts.add(nh.tube(neck[0], neck[1], sides=16), neck_col)
+    face = hen_face_color(HEAD)
+
+    def col(co, n):
+        if neck is not None and co.z < HEAD.z - 0.04 and co.y > HEAD.y - 0.01:
+            return nh.lerp(neck_col(co, n), face(co, n), nh.smoothstep(HEAD.z - 0.09, HEAD.z - 0.04, co.z))
+        return face(co, n)
+    mb.add(parts.fuse(voxel=0.003, smooth=3, smooth_factor=0.5, max_tris=3500), col)
+    ref = hen_head_loft(HEAD)
+    qk.fix_eyes(mb, ref, (0.2, HEAD.y + HEN_EYE[0], HEAD.z + HEN_EYE[1]), 0.0075, HEN_GREY, EYE, ring=WHITE,
+                ring_r=1.3)
+    ref.free()
+    bm, bcol = hen_bill(HEAD)
+    mb.add(bm, bcol)
 
 
 def make_sail(side):
@@ -182,11 +253,11 @@ def make_sail(side):
     rim = [(y + 0.009, h) for y, h in fan]
     shells = []
     for outline, col, thick in ((fan, ORANGE, 0.012), (rim, OLIVE_DARK, 0.008)):
-        pts = [(h, y, 0.0) for y, h in outline]  # height along X for now
+        pts = [(h * 1.02, y * 1.5, 0.0) for y, h in outline]  # height along X for now
         bm = nh.flat_panel(pts, thick)
         nh.transform(bm, Matrix.Rotation(-math.pi / 2, 4, "Y"))  # X (height) -> Z
         nh.transform(bm, Matrix.Rotation(side * 0.22, 4, "Y"))   # lean outward
-        nh.transform(bm, Matrix.Translation((side * 0.026, -0.005, 0.085)))
+        nh.transform(bm, Matrix.Translation((side * 0.03, 0.0, 0.112)))
         shells.append((bm, col))
     return shells
 
@@ -195,29 +266,28 @@ def build():
     mb = nh.MeshBuilder()
 
     # Long, low body; the stern sweeps up into the raised tail
-    body = nh.uv_ellipsoid(BODY_C, BODY_R, segments=28, rings=18, deform=body_deform)
+    body = nh.uv_ellipsoid(BODY_C, BODY_R, segments=40, rings=26, deform=body_deform)
     for v in body.verts:
         if v.co.y > 0.1:
             v.co.z += (v.co.y - 0.1) ** 2 * 2.2
     mb.add(body, hen_body_color if FEMALE else body_color)
 
     # Raised, pointed tail
-    mb.add(nh.tube([(0, 0.2, 0.07), (0, 0.26, 0.1), (0, 0.31, 0.13)], [0.035, 0.022, 0.0], sides=8,
+    mb.add(nh.tube([(0, 0.18, 0.09), (0, 0.24, 0.12), (0, 0.29, 0.15)], [0.04, 0.025, 0.0], sides=8,
                    scale_xy=(1.0, 0.4)), OLIVE_DARK)
 
     # Slim folded wings on the back, dark olive with a blue speculum at the rear
     for sx in (-1, 1):
         def wing_col(co, n):
             return nh.lerp(OLIVE, BLUE, nh.smoothstep(0.12, 0.16, co.y) * nh.smoothstep(0.4, -0.1, n.z))
-        mb.add(nh.ellipsoid((sx * 0.03, 0.1, 0.086), (0.03, 0.125, 0.018), subdivisions=3,
+        mb.add(nh.ellipsoid((sx * 0.032, 0.08, 0.112), (0.032, 0.13, 0.02), subdivisions=3,
                             rotation=Matrix.Rotation(sx * 0.15, 3, "Y")), wing_col)
 
     if FEMALE:
         # the duck: no breast bars or sails; a grey-brown neck, the plain head
-        neck = [(0, -0.14, 0.05), (0, -0.175, 0.09), (0, -0.195, 0.125), (0, -0.207, 0.15)]
-        mb.add(nh.tube(neck, [0.055, 0.045, 0.04, 0.038], sides=12, cap_start=False),
-               lambda co, n: nh.lerp(HEN_BROWN, HEN_GREY, nh.smoothstep(0.07, 0.13, co.z)))
-        build_hen_head(mb)
+        neck = [(0, -0.12, 0.07), (0, -0.155, 0.115), (0, -0.172, 0.15), (0, -0.182, 0.18)]
+        build_hen_head(mb, (neck, [0.065, 0.055, 0.05, 0.045]),
+                       lambda co, n: nh.lerp(HEN_BROWN, HEN_GREY, nh.smoothstep(0.07, 0.13, co.z)))
         return mb.to_object("MandarinDuckFemale", roughness=0.55)
 
     # Two bold white bars edged in black on each side of the breast, hugging the body surface
@@ -226,7 +296,7 @@ def build():
             for col, rad, out in ((BLACK, 0.017, -0.007), (WHITE, 0.0115, 0.002)):
                 pts = []
                 for k in range(7):
-                    z = -0.002 + 0.092 * k / 6
+                    z = -0.002 + 0.115 * k / 6
                     p = surface_point(inside_body, Vector((0, y0, z)), (sx, 0, 0))
                     pts.append(p + Vector((sx * out, 0, 0)))
                 radii = [rad * (0.5 if k in (0, 6) else 1.0) for k in range(7)]
@@ -238,9 +308,9 @@ def build():
             mb.add(bm, col, smooth=False)
 
     # Neck: maroon low, orange ruff high
-    neck = [(0, -0.14, 0.05), (0, -0.175, 0.09), (0, -0.195, 0.125), (0, -0.207, 0.15)]
-    mb.add(nh.tube(neck, [0.055, 0.045, 0.04, 0.038], sides=12, cap_start=False),
-           lambda co, n: nh.lerp(MAROON, ORANGE, nh.smoothstep(0.08, 0.13, co.z)))
+    neck = [(0, -0.12, 0.07), (0, -0.155, 0.115), (0, -0.172, 0.15), (0, -0.182, 0.18)]
+    mb.add(nh.tube(neck, [0.065, 0.055, 0.05, 0.047], sides=16, cap_start=False),
+           lambda co, n: nh.lerp(MAROON, ORANGE, nh.smoothstep(0.11, 0.16, co.z)))
 
     # Head and the swept-back crest
     mb.add(nh.ellipsoid(HEAD, HEAD_R, subdivisions=3), head_color)
@@ -260,7 +330,7 @@ def build():
     # sweeping back and widening into the crest
     for sx in (-1, 1):
         path = [(-0.035, 0.024), (-0.012, 0.022), (0.015, 0.012), (0.045, -0.002), (0.075, -0.018), (0.1, -0.032)]
-        widths = [0.006, 0.012, 0.016, 0.018, 0.015, 0.0]
+        widths = [0.009, 0.02, 0.027, 0.03, 0.025, 0.0]
         pts = []
         for dy, dz in path:
             origin = HEAD + Vector((0, dy * 0.6, dz * 0.5))
@@ -285,7 +355,7 @@ def build():
 
     # Red bill with a pale nail at the tip
     bill = [HEAD + Vector((0, -0.045, -0.006)), HEAD + Vector((0, -0.07, -0.013)), HEAD + Vector((0, -0.088, -0.02))]
-    mb.add(nh.tube(bill, [0.017, 0.012, 0.007], sides=6, scale_xy=(1.0, 0.7)), BILL)
+    mb.add(nh.tube(bill, [0.019, 0.013, 0.008], sides=12, scale_xy=(1.0, 0.7)), BILL)
     mb.add(nh.ellipsoid(HEAD + Vector((0, -0.09, -0.02)), (0.008, 0.006, 0.005), subdivisions=1), NAIL)
 
     return mb.to_object("MandarinDuck", roughness=0.55)
@@ -322,7 +392,7 @@ def build_head(mb):
         mb.add(nh.tube([base, (base + tip) / 2, tip], [0.012, 0.008, 0.0], sides=4), COPPER)
     for sx in (-1, 1):
         path = [(-0.035, 0.024), (-0.012, 0.022), (0.015, 0.012), (0.045, -0.002), (0.075, -0.018), (0.1, -0.032)]
-        widths = [0.006, 0.012, 0.016, 0.018, 0.015, 0.0]
+        widths = [0.009, 0.02, 0.027, 0.03, 0.025, 0.0]
         pts = []
         for dy, dz in path:
             p = surface_point(inside_head, HEAD + Vector((0, dy * 0.6, dz * 0.5)), (sx, 0, 0.15))
@@ -339,7 +409,7 @@ def build_head(mb):
         p = surface_point(inside_head, HEAD + Vector((0, -0.02, 0.004)), (sx, -0.25, 0))
         mb.add(nh.ellipsoid(p, (0.009, 0.009, 0.009), subdivisions=1), EYE)
     bill = [HEAD + Vector((0, -0.045, -0.006)), HEAD + Vector((0, -0.07, -0.013)), HEAD + Vector((0, -0.088, -0.02))]
-    mb.add(nh.tube(bill, [0.017, 0.012, 0.007], sides=6, scale_xy=(1.0, 0.7)), BILL)
+    mb.add(nh.tube(bill, [0.019, 0.013, 0.008], sides=12, scale_xy=(1.0, 0.7)), BILL)
     mb.add(nh.ellipsoid(HEAD + Vector((0, -0.09, -0.02)), (0.008, 0.006, 0.005), subdivisions=1), NAIL)
 
 
@@ -347,7 +417,7 @@ def build_flight():
     mb = nh.MeshBuilder()
 
     # The body, its stern only a little raised in flight
-    body = nh.uv_ellipsoid(BODY_C, BODY_R, segments=28, rings=18, deform=body_deform)
+    body = nh.uv_ellipsoid(BODY_C, BODY_R, segments=40, rings=26, deform=body_deform)
     for v in body.verts:
         if v.co.y > 0.1:
             v.co.z += (v.co.y - 0.1) ** 2 * 0.8

@@ -18,8 +18,12 @@ Faces -Y, pivot on the ground.
 scale beside him: no antlers (nor their burrs), a slimmer neck, and a little smaller overall
 (FEMALE_SCALE).
 
+--fawn: the spotted fawn (WhiteTailedDeerFawn.fbx, a species.json form), drawn at the buck's scale
+beside him: about half his height (FAWN_SCALE), no antlers, a big head and ears on a short
+body, a redder coat with rows of white spots along the back and flanks.
+
 Usage:
-  blender --background --python tools/blender/white_tailed_deer.py -- [--female] [--render out.png]
+  blender --background --python tools/blender/white_tailed_deer.py -- [--female | --fawn] [--render out.png]
 
 Output: Assets/Resources/Models/Species/WhiteTailedDeer.fbx (WhiteTailedDeerFemale.fbx)
 """
@@ -34,8 +38,8 @@ import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
-COAT = (0.62, 0.40, 0.22)       # tan / reddish-brown
-COAT_DARK = (0.46, 0.29, 0.15)  # darker back line
+COAT = (0.60, 0.43, 0.28)       # tan / reddish-brown (summer), less orange
+COAT_DARK = (0.45, 0.32, 0.21)  # darker back line
 WHITE = (0.95, 0.93, 0.88)
 HOOF = (0.10, 0.08, 0.07)
 NOSE = (0.05, 0.04, 0.04)
@@ -45,9 +49,41 @@ ANTLER_TIP = (0.76, 0.68, 0.54)
 EYE = (0.03, 0.02, 0.02)
 EYE_SHINE = (0.85, 0.85, 0.85)
 
-FEMALE = "--female" in sys.argv
+FAWN = "--fawn" in sys.argv
+FEMALE = "--female" in sys.argv or FAWN  # the fawn is built on the doe: no antlers, slim neck
 FEMALE_SCALE = 0.9  # a doe stands a little lower and is lighter than a buck
-NAME = "WhiteTailedDeerFemale" if FEMALE else "WhiteTailedDeer"
+FAWN_SCALE = 0.5    # a summer fawn stands about half the buck's shoulder height
+NAME = "WhiteTailedDeerFawn" if FAWN else ("WhiteTailedDeerFemale" if FEMALE else "WhiteTailedDeer")
+if FAWN:
+    COAT = (0.70, 0.47, 0.31)       # warmer, redder tan than the adults
+    COAT_DARK = (0.56, 0.37, 0.24)
+
+
+def _fawn_spots():
+    """Spot centres: two rows either side of the spine (x, y) and staggered rows on the flanks (y, z)."""
+    back = [(x, -0.24 + 0.045 * i) for x in (0.05, -0.05, 0.10, -0.10) for i in range(14)]
+    flank = []
+    for r, z in enumerate((0.95, 0.90, 0.85, 0.80, 0.75)):
+        for i in range(12):
+            flank.append((-0.22 + 0.05 * i + 0.025 * (r % 2), z))
+    return back, flank
+
+
+SPOTS = _fawn_spots() if FAWN else None
+
+
+def spot(co, n):
+    """1 inside a fawn spot, else 0."""
+    if SPOTS is None or co.z < 0.72 or co.y < -0.30 or co.y > 0.40:
+        return 0.0
+    back, flank = SPOTS
+    r = 0.013
+    d = 1.0
+    if n.z > 0.5:
+        d = min(math.hypot(co.x - x, co.y - y) for x, y in back)
+    elif abs(n.x) > 0.3:
+        d = min(math.hypot(co.y - y, co.z - z) for y, z in flank)
+    return nh.smoothstep(r, r * 0.8, d)
 
 
 # ---------------------------------------------------------------- shape helpers
@@ -103,6 +139,7 @@ def coat(belly=-0.45):
     def color(co, n):
         c = nh.lerp(COAT, COAT_DARK, nh.smoothstep(0.55, 0.95, n.z))
         c = nh.lerp(c, COAT, 0.3 * max(0.0, noise.noise(co * 12.0)))
+        c = nh.lerp(c, WHITE, spot(co, n))
         return nh.lerp(c, WHITE, nh.smoothstep(belly + 0.12, belly - 0.12, n.z))
     return color
 
@@ -170,7 +207,7 @@ def build():
     def head_color(co, n):
         c = coat(-0.6)(co, n)
         return nh.lerp(c, WHITE, nh.smoothstep(-0.3, -0.7, n.z))  # white chin/jaw
-    body.add(oriented((0, -0.50, 1.245), (0.072, 0.095, 0.078), pitch=-22), head_color)
+    body.add(oriented((0, -0.50, 1.245), (0.084, 0.095, 0.08), pitch=-22), head_color)  # broad across the eyes
     for sx in (-1, 1):
         body.add(oriented((sx * 0.047, -0.515, 1.292), (0.03, 0.042, 0.02), pitch=-15), head_color)  # brow
         body.add(oriented((sx * 0.048, -0.57, 1.215), (0.028, 0.06, 0.032), pitch=-28), head_color)  # cheek
@@ -182,7 +219,7 @@ def build():
         return c
     snout = nh.tube([(0, -0.47, 1.27), (0, -0.55, 1.235), (0, -0.62, 1.19), (0, -0.68, 1.155), (0, -0.705, 1.14),
                      (0, -0.712, 1.137)],
-                    [0.072, 0.064, 0.048, 0.037, 0.031, 0.02], sides=18, scale_xy=(1.0, 1.15))
+                    [0.074, 0.066, 0.053, 0.044, 0.038, 0.025], sides=18, scale_xy=(1.0, 1.1))
     body.add(snout, muzzle_color)
     body.add(oriented((0, -0.64, 1.128), (0.03, 0.05, 0.02), pitch=-25), WHITE)               # chin
 
@@ -200,11 +237,11 @@ def build():
     mb.add(fused)
 
     # ---- crisp details
-    mb.add(oriented((0, -0.706, 1.146), (0.03, 0.016, 0.026), pitch=-20), NOSE)             # moist nose pad
+    mb.add(oriented((0, -0.708, 1.148), (0.037, 0.018, 0.03), pitch=-20), NOSE)             # moist nose pad
     for sx in (-1, 1):
         # eyes in white rings under the brow, preorbital gland in front, nostrils
-        mb.add(nh.ellipsoid((sx * 0.06, -0.535, 1.266), (0.012, 0.028, 0.022), subdivisions=3), WHITE)
-        mb.add(nh.ellipsoid((sx * 0.067, -0.538, 1.266), (0.01, 0.018, 0.016), subdivisions=2), EYE)
+        mb.add(nh.ellipsoid((sx * 0.06, -0.535, 1.266), (0.011, 0.025, 0.02), subdivisions=3), WHITE)
+        mb.add(nh.ellipsoid((sx * 0.067, -0.538, 1.266), (0.01, 0.02, 0.017), subdivisions=2), EYE)
         mb.add(nh.ellipsoid((sx * 0.074, -0.545, 1.272), (0.003, 0.003, 0.003), subdivisions=1), EYE_SHINE)
         mb.add(oriented((sx * 0.055, -0.575, 1.252), (0.006, 0.022, 0.006), pitch=-25, segments=8, rings=6), GLAND)
         mb.add(oriented((sx * 0.0135, -0.723, 1.151), (0.0055, 0.004, 0.008), roll=sx * 25, segments=8, rings=6), (0.01, 0.01, 0.01))
@@ -212,8 +249,10 @@ def build():
         # cupped ears out to the sides, pale inside with a dark rim
         def ear_color(co, n):
             inner = nh.smoothstep(-0.4, -0.8, n.y)
-            return nh.lerp(COAT_DARK, nh.lerp(COAT, WHITE, 0.75), inner)
-        mb.add(cup_ear((sx * 0.055, -0.455, 1.30), 0.17, 0.055, 0.026, tilt_x=-10, splay=sx * 58), ear_color)
+            rim = nh.smoothstep(1.47, 1.51, co.z)  # dark tip and rim
+            return nh.lerp(nh.lerp(COAT, nh.lerp(COAT, WHITE, 0.45), inner), COAT_DARK, rim)
+        # big oval ears, about 0.6 of the head length, held out to the sides
+        mb.add(cup_ear((sx * 0.058, -0.455, 1.30), 0.25, 0.068, 0.03, tilt_x=-12, splay=sx * 42), ear_color)
 
         # cloven hooves and dewclaws
         for leg, (lx, ly) in ((front_leg, (FRONT_X, -0.322)), (hind_leg, (HIND_X, 0.315))):
@@ -253,10 +292,27 @@ def build():
                    antler_color, alpha=nh.IVORY_ALPHA)
 
     obj = mb.to_object(NAME)
+    if FAWN:
+        fawn_proportions(obj)
     nh.ground_to_zero(obj)
-    if FEMALE:
+    if FAWN:
+        obj.data.transform(Matrix.Scale(FAWN_SCALE, 4))
+    elif FEMALE:
         obj.data.transform(Matrix.Scale(FEMALE_SCALE, 4))  # about the pivot on the ground
     return obj
+
+
+def fawn_proportions(obj):
+    """A fawn's head and ears are big for its body, and its body short."""
+    head = Vector((0, -0.52, 1.24))
+    for v in obj.data.vertices:
+        p = v.co.copy()
+        if p.z > 0.6:  # shorten the body (not the legs' feet), pulling the head and rump in
+            p.y *= 1.0 - 0.14 * nh.smoothstep(0.6, 0.8, p.z)
+        h = Vector((0, head.y * 0.86, head.z))  # the head after the body is shortened
+        w = nh.smoothstep(0.26, 0.12, (p - h).length)
+        p = h + (p - h) * (1.0 + 0.32 * w)  # bigger head and ears
+        v.co = p
 
 
 if __name__ == "__main__":

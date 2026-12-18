@@ -203,5 +203,37 @@ def build():
     return obj
 
 
-if __name__ == "__main__":
+CYST_WALL = (0.84, 0.88, 0.90)
+CYST_NUC = (0.48, 0.56, 0.72)
+CYST_FIB = (0.58, 0.64, 0.76)
+
+
+def build_cyst():
+    """The infective cyst (8-12 x 7-10 um, ~0.7 of the trophozoite's body length): a smooth,
+    refractile oval with four nuclei clustered at one pole and the axonemes and median bodies
+    showing through as a diagonal streak (vertex colours)."""
+    L, W, H = 0.36, 0.25, 0.22   # half-axes
+    bm = nh.ellipsoid((0, 0, 0), (W, L, H), subdivisions=4)
+    def on_surface(x, y):
+        return Vector((x, y, H * max(0.0, 1.0 - (x / W) ** 2 - (y / L) ** 2) ** 0.5))
+    nuclei = [on_surface(sx * 0.08, -0.20 + dy) for sx in (-1, 1) for dy in (0.0, 0.13)]
+
+    def col(co, n):
+        c = CYST_WALL
+        for q in nuclei:
+            d = (Vector((co.x, co.y, abs(co.z))) - q).length
+            c = nh.lerp(c, CYST_NUC, 1.0 - nh.smoothstep(0.045, 0.075, d))
+        # axonemes / median bodies: a faint diagonal streak through the middle
+        streak = abs((co.x * 0.8 - co.y * 0.6) + 0.02)
+        c = nh.lerp(c, CYST_FIB, 0.6 * (1.0 - nh.smoothstep(0.015, 0.04, streak)) * nh.smoothstep(-0.15, 0.05, co.y))
+        return tuple(k * (1.0 + 0.03 * noise.noise(co * 20)) for k in c)
+
+    mb = nh.MeshBuilder()
+    mb.add(bm, col)
+    return mb.to_object("GiardiaCyst", roughness=0.3)
+
+
+if __name__ == "__main__" and "--cyst" in sys.argv:
+    nh.run(build_cyst, "GiardiaCyst", views=((25, 45), (0, 88)))
+elif __name__ == "__main__":
     nh.run(build, "Giardia", views=((25, 45), (0, 88), (180, -60)))

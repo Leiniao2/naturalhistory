@@ -19,14 +19,15 @@ from mathutils import Vector  # noqa: E402
 from mathutils.kdtree import KDTree  # noqa: E402
 
 
-WORM_TAIL = (0.62, 0.30, 0.30)     # pinkish-red
-WORM_MID = (0.55, 0.22, 0.24)
-WORM_HEAD = (0.35, 0.12, 0.16)     # darker, purplish-brown front
-CLITELLUM = (0.86, 0.52, 0.42)     # paler, orange-pink saddle
+WORM_TAIL = (0.80, 0.48, 0.44)     # pinkish-red
+WORM_MID = (0.68, 0.33, 0.32)
+WORM_HEAD = (0.48, 0.17, 0.21)     # darker, purplish-brown front
+CLITELLUM = (0.82, 0.42, 0.30)     # paler, orange-pink saddle
 
 WORM_R = 0.04
-SEGMENTS = 95           # visible annuli
-CLITELLUM_SEGS = (26, 34)  # counted from the head
+SEGMENTS = 150          # visible annuli (L. terrestris has 110-180 segments)
+CLITELLUM_SEGS = (31, 37)  # counted from the head: segments 31/32-37 in L. terrestris
+SIDES = 14
 
 
 def catmull_rom(ctrl, per_span=40):
@@ -79,18 +80,26 @@ def build():
         groove = 0.93 if k % 2 == 0 else 1.0
         r = WORM_R
         # pointed prostomium / tapering head, slight thickening behind it
-        r *= nh.smoothstep(0.0, 0.035, t) * 0.75 + 0.25 if t < 0.035 else 1.0
-        r *= 1.0 + 0.08 * math.exp(-((t - 0.12) / 0.06) ** 2)
-        # the tail narrows a little and ends in a blunt, rounded tip
-        r *= 1.0 - 0.25 * nh.smoothstep(0.6, 1.0, t)
+        if t < 0.05:
+            r *= math.sqrt(max(0.0, 1.0 - ((0.05 - t) / 0.05) ** 2)) * 0.85 + 0.15
+        r *= 1.0 + 0.10 * math.exp(-((t - 0.10) / 0.07) ** 2)
+        # the body narrows slowly behind the clitellum; the tail end is flattened (below)
+        r *= 1.0 - 0.22 * nh.smoothstep(0.35, 0.85, t)
         if t > 0.97:
             r *= math.sqrt(max(0.0, 1.0 - ((t - 0.97) / 0.03) ** 2)) * 0.8 + 0.2
         if CLITELLUM_SEGS[0] <= seg <= CLITELLUM_SEGS[1]:
-            r *= 1.16
-            groove = 0.98 if groove < 1 else 1.0
+            r *= 1.13
+            groove = 0.99 if groove < 1 else 1.0
         radii.append(r * groove)
     radii[0] = 0.0
-    tube = nh.tube(pts, radii, sides=8, cap_start=False, cap_end=True, scale_xy=(1.0, 0.9))
+    tube = nh.tube(pts, radii, sides=SIDES, cap_start=False, cap_end=True, scale_xy=(1.0, 0.9))
+    # the hind third of L. terrestris is flattened top to bottom into a broad paddle
+    y0, y1 = pts[0].y, pts[-1].y
+    for v in tube.verts:
+        t = (v.co.y - y0) / (y1 - y0)
+        f = nh.smoothstep(0.62, 0.92, t)
+        v.co.x *= 1.0 + 0.35 * f
+        v.co.z = pts[0].z + (v.co.z - pts[0].z) * (1.0 - 0.30 * f)
 
     kd = KDTree(len(pts))
     for k, p in enumerate(pts):

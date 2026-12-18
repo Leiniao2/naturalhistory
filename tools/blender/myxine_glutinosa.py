@@ -37,15 +37,17 @@ import nh_model as nh  # noqa: E402
 
 VOXEL = 0.0105
 
-BACK = (0.56, 0.42, 0.39)        # pinkish grey-brown back
-FLANK = (0.72, 0.56, 0.52)
-BELLY = (0.88, 0.70, 0.66)       # pinker underside
-PORE = (0.93, 0.86, 0.80)
+# linear values: the old ones (0.56-0.88) rendered as pale pink; live hagfish are
+# reddish grey-brown, pinker below
+BACK = (0.28, 0.15, 0.12)        # pinkish grey-brown back
+FLANK = (0.38, 0.22, 0.18)
+BELLY = (0.52, 0.33, 0.29)       # pinker underside
+PORE = (0.72, 0.62, 0.55)
 PORE_DOT = (0.25, 0.15, 0.14)
 MOUTH = (0.20, 0.08, 0.08)
-BARBEL = (0.80, 0.62, 0.58)
-FOLD = (0.66, 0.50, 0.47)
-FOLD_EDGE = (0.86, 0.74, 0.70)
+BARBEL = (0.50, 0.31, 0.27)
+FOLD = (0.34, 0.20, 0.17)
+FOLD_EDGE = (0.52, 0.36, 0.31)
 
 Y_TIP, Y_END = -1.0, 1.0
 Y_MOUTH = -0.968        # the mouth slit, on the underside just behind the snout tip

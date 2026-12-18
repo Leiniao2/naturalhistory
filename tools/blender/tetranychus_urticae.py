@@ -1,8 +1,8 @@
 """
-Procedural two-spotted spider mite (Tetranychus urticae) colony, for map colonies.
+Procedural two-spotted spider mite (Tetranychus urticae), an adult female, for map colonies.
 
-Under a loose tent of fine white silk threads of their own spinning stand an adult female and
-a smaller, narrower male (only the mites and their silk are modelled: no leaf, no eggs). The mites are rounded, domed and pale yellow-green with the two big dark
+Only the animal is modelled (no silk tent, leaf or eggs; the map repeats it into a colony, and
+the old model's second mite and silk were dropped on 2026-12-17). The mite is rounded, domed and pale yellow-green with the two big dark
 blotches (food seen through the body wall) on either side of the back that give the species
 its name, two pairs of red eyespots at the front corners, rows of fine pale dorsal setae, a
 small gnathosoma with palps and eight pale legs ending in tiny claws.
@@ -113,9 +113,7 @@ def silk(mb, rng):
 def build():
     rng = random.Random(7)
     mb = nh.MeshBuilder()
-    mite.place(spider_mite(), mb, (-0.06, 0.02, 0.0), yaw=-15, scale=0.42)
-    mite.place(spider_mite(male=True), mb, (0.22, -0.36, 0.0), yaw=35, scale=0.32)
-    silk(mb, rng)
+    mite.place(spider_mite(), mb, (0.0, 0.0, 0.0), yaw=0, scale=0.42)
 
     obj = mb.to_object("SpiderMite", roughness=0.45)
     nh.ground_to_zero(obj)

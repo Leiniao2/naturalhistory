@@ -22,12 +22,12 @@ SEED = 11
 TEST_R = 0.42          # test (shell) radius
 TEST_FLAT = 0.68       # vertical squash
 TEST_Z = 0.34          # centre height above the rock base
-SPINES = 340
+SPINES = 560
 
 TEST_DARK = (0.16, 0.03, 0.20)
 TEST_MID = (0.30, 0.06, 0.38)
-SPINE_BASE = (0.30, 0.05, 0.42)
-SPINE_TIP = (0.62, 0.26, 0.85)
+SPINE_BASE = (0.30, 0.05, 0.30)
+SPINE_TIP = (0.70, 0.40, 0.76)
 TUBE_FOOT = (0.75, 0.45, 0.80)
 ROCK_DARK = (0.30, 0.28, 0.26)
 ROCK_LIGHT = (0.52, 0.48, 0.43)
@@ -58,29 +58,7 @@ def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
 
-    # Rock base: a lumpy, flattened boulder
-    def rock_deform(n):
-        return 1.0 + noise.noise(n * 2.2 + Vector((4.0, 1.0, 2.0))) * 0.22
-
-    rock = nh.ellipsoid((0.04, 0.06, 0.05), (0.58, 0.50, 0.15), subdivisions=2, deform=rock_deform)
-
-    def rock_col(co, n):
-        t = 0.5 + 0.5 * noise.noise(co * 6.0)
-        c = nh.lerp(ROCK_DARK, ROCK_LIGHT, t)
-        crust = noise.noise(co * 3.3 + Vector((9.0, 2.0, 0.0)))
-        if crust > 0.0 and n.z > 0.0:
-            c = nh.lerp(c, CORALLINE, min(1.0, crust * 3.0))
-        return c
-
-    mb.add(rock, rock_col)
-
-    # Kelp holdfast: a few root-like strands gripping the rock edge
-    for k in range(5):
-        a = rng.uniform(0, math.tau)
-        p0 = Vector((math.cos(a) * 0.40, math.sin(a) * 0.34 + 0.05, 0.08))
-        p1 = p0 + Vector((math.cos(a) * 0.12, math.sin(a) * 0.12, -0.06))
-        p2 = p1 + Vector((math.cos(a + 0.6) * 0.1, math.sin(a + 0.6) * 0.1, -0.05))
-        mb.add(nh.tube([p0, p1, p2], [0.025, 0.018, 0.008], sides=5), KELP)
+    # no rock or kelp: the model is the animal alone (models carry no props)
 
     # Test (shell): flattened sphere with tubercle bumps
     def test_deform(n):
@@ -96,20 +74,20 @@ def build():
     mb.add(test, test_col)
 
     # Spines: stout 5-sided cones, longest around the equator, shorter on top and below
-    dirs = fib_dirs(SPINES, rng, zmin=-0.45)
+    dirs = fib_dirs(SPINES, rng, zmin=-0.75)
     # extra short, splayed spines on the crown so the test doesn't show through from above
     dirs += [d for d in fib_dirs(260, rng) if d.z > 0.55]
     for d in dirs:
         base = test_point(d) - d * 0.02
         lat = abs(d.z)
-        length = (0.30 - 0.05 * lat) * rng.uniform(0.75, 1.15)
+        length = (0.30 - 0.05 * lat) * rng.uniform(0.8, 1.1) * (0.75 if d.z < -0.3 else 1.0)
         # tilt a little toward random neighbours, droop the lower ones downward
         tilt = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * (0.18 + 0.25 * max(0.0, d.z - 0.5))
-        out_dir = (d + tilt + Vector((0, 0, -0.15 if d.z < 0 else 0.0))).normalized()
+        out_dir = (d + tilt + Vector((0, 0, -0.25 if d.z < 0 else 0.0))).normalized()
         mid = base + out_dir * length * 0.45
         tip = base + out_dir * length
-        r0 = 0.024 * rng.uniform(0.85, 1.15)
-        spine = nh.tube([base, mid, tip], [r0, r0 * 0.62, 0.0], sides=4, cap_start=False)
+        r0 = 0.017 * rng.uniform(0.85, 1.15)   # slender, blunt-tipped spines (photos)
+        spine = nh.tube([base, mid, tip], [r0, r0 * 0.75, r0 * 0.3], sides=5, cap_start=False)
         total = length
 
         def spine_col(co, n, b=base, L=total):

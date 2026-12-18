@@ -35,3 +35,10 @@ UW10Ischadites: egg with Vogel-spiral diamond plates.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (searches "Ischadites", "Ischadites fossil", "Receptaculitid" gave nothing usable). Text sources: Nitecki 1972 redescription of Ischadites koenigii (Fieldiana Geology; archive.org) - ovoid, the growing point (basal nucleus) narrower and somewhat pointed; meromes with rhombic outer plates in crossing spirals; older accounts (Phillips; Eichwald's 'Tetragonis') call it pear-shaped, partly embedded, surface of hexagonal plates. UCMP receptaculitid page: thallus globose to elongate or conical.
+- r0: 2-3 eggs per clump, H/W c. 1.4, Vogel-spiral diamond plates, small apical opening: right plan, but almost symmetric (10% fuller above).
+- r1: pear factor 0.2 - fuller above, narrowing to the base. Proportions 2 (as described), silhouette 2, anatomy 2, colour 1 (inferred buff).
+- Tris: specimen 19514 -> 19514; seabed tile 9642 -> 9640.
+- Unverified in-game. No reference image: verdict improved.

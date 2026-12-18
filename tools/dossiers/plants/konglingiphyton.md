@@ -36,3 +36,10 @@ UW10Tuft Fork: 3 stems, 3 forks, holdfast + 7 rhizoid threads.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: Commons, Lantian biota life reconstruction (Ye et al. 2026; lateral): the erect forked algae drawn as single stalks forking once or twice into a Y, branches c. 1/15-1/20 as wide as tall. Xiao et al. 2002 (J. Paleont.) description: few stout axes from a holdfast with rhizoids, dichotomous. No Commons fossil photo found.
+- r0: 3 stems forking 3x (8 tips each), thin (r 0.014): a fine bush. Proportions 1, silhouette 1, anatomy 1.
+- r2/r3: 2 stems, depth 2, len 0.5, r 0.02, spread 32: erect Y-forked stalks with rhizoids. Proportions 2, silhouette 2, anatomy 2, colour 1 (inferred green).
+- Tris: specimen 8118 -> 2838; seabed tile 16164 -> 5444 (light, fits the sparse erect habit).
+- Unverified in-game.

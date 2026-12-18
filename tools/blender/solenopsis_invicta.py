@@ -38,4 +38,7 @@ PARAMS = dict(
 )
 
 if __name__ == "__main__":
-    nh_ant.run(PARAMS, "FireAnt")
+    if "--queen" in sys.argv:  # caste form (species.json forms): queen 6-8 mm beside a 4 mm worker
+        nh_ant.run(nh_ant.queen(PARAMS, 1.7), "FireAntQueen")
+    else:
+        nh_ant.run(PARAMS, "FireAnt")

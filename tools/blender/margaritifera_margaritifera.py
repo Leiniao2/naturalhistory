@@ -31,7 +31,7 @@ MANTLE_DARK = (0.24, 0.16, 0.10)
 
 UMBO = (-0.30, 0.22)
 OUT = sh.outline_from_pts([(-0.56, 0.02), (-0.48, 0.16), (-0.26, 0.23), (0.15, 0.25), (0.50, 0.19), (0.63, 0.02),
-                           (0.52, -0.13), (0.12, -0.16), (-0.18, -0.12), (-0.46, -0.11)])
+                           (0.52, -0.14), (0.20, -0.13), (-0.05, -0.10), (-0.30, -0.12), (-0.48, -0.10)])
 
 
 def col(p, n):
@@ -43,18 +43,18 @@ def col(p, n):
 
 
 def mussel(mb, m):
-    sh.clam(mb, m, OUT, 0.13, col, peak=(-0.15, 0.10), power=0.5, gape=math.radians(4), hinge=(0.0, 0.24),
+    sh.clam(mb, m, OUT, 0.12, col, peak=(-0.15, 0.10), power=0.7, gape=math.radians(4), hinge=(0.0, 0.24),
             n_r=9, n_a=32)
     s = m.to_scale().x
     # mantle openings between the gaping valves at the hind end
-    for zc, rr, fr in ((0.04, 0.05, True), (0.16, 0.035, False)):
+    for zc, rr, fr in ((0.04, 0.05, True), (0.12, 0.025, False)):
         c = m @ Vector((0.01, 0.60, zc))
-        mb.add(nh.ellipsoid(tuple(c), (0.04 * s, rr * s * 1.2, rr * s * 1.3), subdivisions=2), MANTLE_DARK)
+        mb.add(nh.ellipsoid(tuple(c), (0.025 * s, rr * s * 0.5, rr * s * 1.2), subdivisions=2), MANTLE_DARK)
         if fr:
-            for k in range(7):
-                a = k / 7 * math.tau
+            for k in range(12):
+                a = k / 12 * math.tau
                 q = m @ Vector((0.02, 0.60 + math.cos(a) * rr, zc + math.sin(a) * rr))
-                mb.add(nh.ellipsoid(tuple(q), (0.015 * s,) * 3, subdivisions=1), MANTLE)
+                mb.add(nh.ellipsoid(tuple(q), (0.007 * s, 0.011 * s, 0.007 * s), subdivisions=1), MANTLE)
 
 
 def grounded(mb, part, *args, **kw):

@@ -10,8 +10,11 @@ male. Coat tan-cinnamon above with a white belly and flanks, two white bands
 across the throat, white cheeks, a black face patch and a big white rump patch
 around the short tail. Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
+--female: the doe (AntilocapraAmericanaFemale.fbx, species.json femaleModel): short straight
+horn spikes no longer than a third of the ear, no prong, and a brown (not black) face mask.
+
 Usage:
-  blender --background --python tools/blender/antilocapra_americana.py -- [--render out.png]
+  blender --background --python tools/blender/antilocapra_americana.py -- [--female] [--render out.png]
 
 Output: Assets/Resources/Models/Species/AntilocapraAmericana.fbx
 """
@@ -27,7 +30,10 @@ import nh_neo_quad as q  # noqa: E402
 WHITE = (0.94, 0.92, 0.88)
 
 
+FEMALE = "--female" in sys.argv
+NAME = "AntilocapraAmericanaFemale" if FEMALE else "AntilocapraAmericana"
 BLACK = (0.07, 0.05, 0.04)
+MASK = (0.30, 0.19, 0.11) if FEMALE else BLACK   # does have a brown face, bucks a black mask
 TAN = (0.74, 0.50, 0.27)
 
 
@@ -76,7 +82,7 @@ def markings(co, n, c, s):
     on_head = (d - L.F * d.dot(L.F)).length < s.head_r[1] * 1.8
     if on_head and -0.1 < tt < 1.15:
         if 0.22 < tt < 0.93 and up > 0.0 and side < s.head_r[0] * (0.62 - tt * 0.25):   # dark mask down the face
-            c = nh.lerp(c, BLACK, 0.85)
+            c = nh.lerp(c, MASK, 0.85)
         elif 0.30 < tt < 0.95 and up < 0.02:                                          # white cheeks and lips
             c = nh.lerp(c, WHITE, 0.85)
         elif tt > 0.95:
@@ -98,12 +104,19 @@ def horns(mb, L, surf):
     for sx in (-1, 1):
         o = Vector(L.h(0.30, sx * 0.20, 0.18))
         p, nrm = surf.near(o)
-        dirn, bend, ln = (sx * 0.34, -0.05, 1), (-sx * 0.35, 1.0, -0.2), 0.30
+        if FEMALE:   # short straight spikes, no prong
+            dirn, ln = (sx * 0.25, 0.05, 1), 0.07
+            root = p - nrm * 0.02 - Vector(dirn).normalized() * 0.02
+            col = nh.horn_gradient(root, q.tube_tip(root, dirn, ln, (0, 0, 0)), nh.contrast(HORN, L.s.coat), HORN_TIP, start=0.05)
+            mb.add(q.bent_tube(root, dirn, ln + 0.02, 0.016, bend=(0, 0, 0), tip_r=0.004, flat=0.7), col, alpha=nh.HORN_ALPHA)
+            continue
+        # erect lyre: straight up, only the top third hooks back and in
+        dirn, bend, ln = (sx * 0.30, -0.08, 1), (-sx * 0.55, 0.55, -0.1), 0.30
         # start well inside the skull so the sheath's flat base cap is buried, not a dark block by the eye
         root = p - nrm * 0.03 - Vector(dirn).normalized() * 0.03
         col = nh.horn_gradient(root, q.tube_tip(root, dirn, ln, bend), nh.contrast(HORN, L.s.coat), HORN_TIP, start=0.05)
         mb.add(q.bent_tube(root, dirn, ln + 0.03, 0.034, bend=bend, tip_r=0.005, flat=0.62), col, alpha=nh.HORN_ALPHA)
-        mb.add(q.bent_tube(root + Vector((sx * 0.004, -0.016, 0.135)), (sx * 0.05, -1, 0.75), 0.065, 0.02,
+        mb.add(q.bent_tube(root + Vector((sx * 0.040, -0.022, 0.13)), (sx * 0.05, -1, 0.75), 0.065, 0.02,  # prong on the horn's front
                            bend=(0, 0, 0.5), tip_r=0.004, flat=0.55), col, alpha=nh.HORN_ALPHA)
 
 
@@ -146,7 +159,7 @@ def body_extra(b, L):
 
 
 SPEC = q.Spec(
-    name="AntilocapraAmericana",
+    name=NAME,
     leg_f=0.62, leg_h=0.65, length=0.66, girth=(0.155, 0.215),
     leg_r=(0.042, 0.05), leg_taper=0.5, foot="hoof", foot_r=0.75, stride=0.15,
     neck_len=0.40, neck_angle=52, neck_r=(0.085, 0.058),

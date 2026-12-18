@@ -44,7 +44,7 @@ SKIN = (0.10, 0.08, 0.075)        # bare feet, nose
 CLAW = (0.16, 0.14, 0.12)
 EAR = (0.16, 0.12, 0.11)
 Q_BLACK = (0.035, 0.03, 0.03)
-Q_WHITE = (0.93, 0.91, 0.85)
+Q_WHITE = (0.80, 0.76, 0.66)   # creamy, not paper-white (linear)
 Q_ROOT = (0.32, 0.27, 0.22)       # pale brownish root of each quill
 CREST_BASE = (0.30, 0.27, 0.24)
 
@@ -173,7 +173,7 @@ def quills(tree, rng):
             r = 0.0045 + 0.004 * nh.smoothstep(0.6, 1.0, fy) * (1.0 - L / 0.4)   # rump spines thicker
             bm, tip = spike(hit - n * 0.01, d, L + 0.01, r, droop=0.08 + 0.06 * rng.random())
             bands = rng.choice((2, 3, 3, 4))
-            out.append((bm, banded(hit, tip, bands, white_tip=0.18 + 0.12 * rng.random())))
+            out.append((bm, banded(hit, tip, bands, white_tip=0.10 + 0.08 * rng.random())))
     return out
 
 

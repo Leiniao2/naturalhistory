@@ -54,7 +54,7 @@ SPEC = acari.Spec(
     festoons=11, festoon_arc=1.0, festoon_color=(0.54, 0.29, 0.16),
     basis_len=0.075, basis_w=0.10, basis_h=0.04, hypo_len=0.15, palp_len=0.16, palp_w=0.018,
     mouth_color=MOUTH,
-    leg_y=(-0.62, -0.42, -0.22, -0.02), leg_len=(0.40, 0.36, 0.38, 0.43), leg_r=0.015,
+    leg_y=(-0.62, -0.42, -0.22, -0.02), leg_len=(0.40, 0.36, 0.38, 0.43), leg_r=0.020, knee=0.055,
     leg_color=LEG, leg_joint=JOINT, leg_tip=(0.40, 0.21, 0.11),
     grip=0.05,
 )

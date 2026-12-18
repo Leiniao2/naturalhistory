@@ -55,7 +55,7 @@ def build():
                         t_max=0.19, twist=0.3, lift=0.03, radius=0.006))
     mb.add(*tr.flagella(cell, rng, rows=28, per_row=8, t_range=(0.22, 0.52), length=(0.24, 0.22),
                         t_max=0.70, twist=0.35, lift=0.05, radius=0.0065))
-    tr.wood_particles(cell, rng, mb, count=34, t_range=(0.68, 0.99), size=(0.045, 0.08))
+    tr.wood_particles(cell, rng, mb, count=34, t_range=(0.68, 0.99), size=(0.045, 0.08), inside=True)
     obj = mb.to_object("TrichonymphaCollaris", roughness=0.35)
     corners = [Vector(c) for c in obj.bound_box]
     mid = sum(corners, Vector()) / 8

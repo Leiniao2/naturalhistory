@@ -34,9 +34,9 @@ import nh_model as nh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-COAT = (0.84, 0.60, 0.24)        # golden yellow
-COAT_DEEP = (0.74, 0.46, 0.16)   # richer orange inside rosettes and along the back
-COAT_SIDE = (0.90, 0.72, 0.42)   # paler lower flanks
+COAT = (0.76, 0.49, 0.15)        # golden yellow
+COAT_DEEP = (0.64, 0.36, 0.09)   # richer orange inside rosettes and along the back
+COAT_SIDE = (0.86, 0.66, 0.36)   # paler lower flanks
 WHITE = (0.93, 0.90, 0.82)       # belly, throat, inner legs, muzzle
 SPOT = (0.06, 0.04, 0.03)        # black markings
 NOSE = (0.42, 0.24, 0.21)
@@ -103,21 +103,22 @@ def torso(b):
 
 
 def head(b):
-    b.add(nh.ellipsoid((0, -0.775, 0.80), (0.165, 0.165, 0.152), subdivisions=4), COAT)  # massive round cranium
+    b.add(nh.ellipsoid((0, -0.775, 0.815), (0.158, 0.160, 0.165), subdivisions=4), COAT)  # massive round, domed cranium
     b.add(nh.tube([(-0.095, -0.895, 0.845), (0, -0.925, 0.865), (0.095, -0.895, 0.845)], [0.034, 0.04, 0.034],
                   sides=10), COAT)                                                      # brow
     for s in (-1, 1):
         b.add(nh.ellipsoid((s * 0.12, -0.86, 0.745), (0.085, 0.10, 0.075)), COAT)      # heavy cheeks
-        b.add(nh.ellipsoid((s * 0.05, -1.025, 0.695), (0.062, 0.06, 0.054)), COAT)     # whisker pads
-    b.add(nh.tube([(0, -0.87, 0.85), (0, -0.975, 0.80), (0, -1.05, 0.755)], [0.07, 0.066, 0.054], sides=12,
-                  scale_xy=(1.3, 0.8)), COAT)                                           # broad muzzle
-    b.add(nh.tube([(0, -0.81, 0.675), (0, -0.985, 0.648)], [0.085, 0.056], sides=12), COAT)  # heavy jaw
+        b.add(nh.ellipsoid((s * 0.04, -1.03, 0.705), (0.046, 0.05, 0.045)), COAT)      # whisker pads
+    b.add(nh.tube([(0, -0.87, 0.865), (0, -0.97, 0.815), (0, -1.06, 0.765)], [0.064, 0.056, 0.046], sides=12,
+                  scale_xy=(1.05, 0.85)), COAT)                                           # short broad muzzle, steep nose bridge
+    b.add(nh.tube([(0, -0.81, 0.68), (0, -1.0, 0.66)], [0.072, 0.046], sides=12), COAT)  # jaw
     b.add(nh.ellipsoid((0, -1.0, 0.628), (0.05, 0.045, 0.036)), COAT)                  # chin
 
 
 def ears(b):
     for s in (-1, 1):
-        b.add(nh.ellipsoid((s * 0.128, -0.735, 0.915), (0.05, 0.026, 0.05)), COAT)
+        b.add(nh.ellipsoid((s * 0.122, -0.735, 0.955), (0.055, 0.024, 0.058),
+                           deform=lambda v: 1.0 - 0.25 * max(0.0, v.z)), COAT)        # small rounded ears, clear of the skull
 
 
 def tail(b):
@@ -217,10 +218,10 @@ def paint(co, n):
         c = nh.lerp(c, SPOT, dark)
     elif is_head > 0.5:
         # small solid spots, densest on the crown and cheeks; clear muzzle and chin
-        muzzle = nh.smoothstep(-0.99, -1.025, p.y) * nh.smoothstep(0.73, 0.71, p.z)
+        muzzle = nh.smoothstep(-0.995, -1.03, p.y) * nh.smoothstep(0.715, 0.695, p.z) * nh.smoothstep(0.015, 0.04, abs(p.x))
         chin = nh.smoothstep(0.685, 0.655, p.z) * nh.smoothstep(-0.9, -0.95, p.y)
         c = nh.lerp(c, WHITE, max(muzzle, chin) * 0.9)
-        spot = solid_spots(p, 34.0, 0.3, 1.0) * (1.0 - max(muzzle, chin))
+        spot = solid_spots(p, 30.0, 0.32, 1.0) * (1.0 - max(muzzle, chin))
         c = nh.lerp(c, SPOT, spot)
         # dark eye-liner with pale fur just below each eye
         for e in EYES:
@@ -230,11 +231,11 @@ def paint(co, n):
                 c = nh.lerp(c, nh.lerp(WHITE, COAT, 0.4), nh.smoothstep(-0.01, -0.03, q.z) * (1 - nh.smoothstep(0.035, 0.05, r)))
                 c = nh.lerp(c, SPOT, 1.0 - nh.smoothstep(0.034, 0.042, r))
         # black lip line under the whisker pads
-        if p.y < -0.93 and 0.643 < p.z < 0.668 and abs(p.x) < 0.11:
+        if p.y < -0.92 and 0.655 < p.z < 0.68 and abs(p.x) < 0.10:
             c = nh.lerp(c, LIP, 0.85)
         # ear backs black with a pale central spot
-        if p.z > 0.88 and abs(p.x) > 0.075 and n.y > 0.1:
-            e = Vector((abs(p.x) - 0.128, p.y + 0.725, p.z - 0.925)).length
+        if p.z > 0.91 and abs(p.x) > 0.07 and n.y > 0.1:
+            e = Vector((abs(p.x) - 0.122, p.y + 0.72, p.z - 0.96)).length
             c = SPOT if e > 0.02 else nh.lerp(WHITE, COAT, 0.3)
     else:
         if leg > 0.5 or white > 0.5:
@@ -244,7 +245,7 @@ def paint(co, n):
             c = nh.lerp(c, SPOT, spot)
         else:
             # rosettes on the body, smaller on the neck and shoulders; a line of spots down the spine
-            freq = 9.0 if p.y > -0.45 else 11.5
+            freq = 10.5 if p.y > -0.45 else 13.0
             dark, inside = rosette(p, freq, 3.0)
             c = nh.lerp(c, COAT_DEEP, 0.75 * inside)
             c = nh.lerp(c, SPOT, dark)
@@ -277,7 +278,7 @@ def find_eyes(surf):
     EYES.clear()
     EYE_NORMALS.clear()
     for s in (-1, 1):
-        p, n = surf.hit((s * 0.066, -0.7, 0.818), (s * 0.1, -1, 0))
+        p, n = surf.hit((s * 0.06, -0.7, 0.818), (s * 0.1, -1, 0))
         EYES.append(p)
         EYE_NORMALS.append(n)
 
@@ -307,8 +308,8 @@ def details(mb, surf):
         # yellow-amber eyes set into the face under the brow, with round pupils
         e = EYES[0 if s < 0 else 1]
         look = (EYE_NORMALS[0 if s < 0 else 1] * 0.4 + Vector((s * 0.15, -1, 0.05))).normalized()
-        mb.add(nh.ellipsoid(tuple(e - look * 0.014), (0.026, 0.026, 0.02), subdivisions=3), EYE)
-        mb.add(nh.ellipsoid(tuple(e + look * 0.0075), (0.0105, 0.0105, 0.0115), subdivisions=2), PUPIL)
+        mb.add(nh.ellipsoid(tuple(e - look * 0.014), (0.029, 0.029, 0.021), subdivisions=3), EYE)
+        mb.add(nh.ellipsoid(tuple(e + look * 0.0075), (0.011, 0.011, 0.0125), subdivisions=2), PUPIL)
         # whiskers fanning out from the pads
         for k in range(4):
             a = math.radians(-16 + k * 10)
@@ -316,7 +317,7 @@ def details(mb, surf):
             end = start + Vector((s * math.cos(a) * 0.17, 0.06, math.sin(a) * 0.05))
             mb.add(nh.tube([tuple(start - n * 0.004), tuple(end)], [0.0025, 0.0], sides=3), WHISKER)
     # nose leather: broad and flat on the end of the muzzle
-    p, n = surf.hit((0, -0.85, 0.77), (0, -1, -0.1))
+    p, n = surf.hit((0, -0.85, 0.785), (0, -1, -0.1))
     mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.004, 0))), (0.034, 0.012, 0.019), subdivisions=2,
                         deform=lambda v: 1.0 - 0.35 * max(0.0, -v.z)), NOSE)
     # claws peeking out of the toe fur

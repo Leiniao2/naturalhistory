@@ -29,7 +29,7 @@ ORANGE = (1.00, 0.48, 0.10)
 WHITE = (0.97, 0.97, 0.95)
 
 TAIL_Y = 0.235
-SNOUT_Z = -0.06    # the snout sticks out below the middle of the face
+SNOUT_Z = -0.075   # the snout sticks out below the middle of the face
 EYE = (-0.2, 0.06)
 FILAMENT_START = (-0.05, 0.80)
 
@@ -41,7 +41,7 @@ def _disc(y):
 
 
 def _snout(y):
-    return 0.034 * nh.smoothstep(-0.528, -0.49, y)
+    return (0.016 + 0.032 * nh.smoothstep(-0.52, -0.34, y)) * nh.smoothstep(-0.535, -0.515, y)  # tapering tube
 
 
 def _peduncle(y):
@@ -61,7 +61,7 @@ def width(y):
 
 
 def band_coord(y, z):
-    return y + 0.08 * z  # bands lean back toward the belly
+    return y - 0.12 * z  # bands lean back toward the top (photos: the dorsal end of each bar lies behind its belly end)
 
 
 def in_band(y_t, a, b, soft=0.008):
@@ -70,15 +70,15 @@ def in_band(y_t, a, b, soft=0.008):
 
 def pattern(y, z):
     y_t = band_coord(y, z)
-    col = nh.lerp(CREAM, YELLOW, nh.smoothstep(-0.02, 0.09, y_t))   # yellow wash on the rear half
+    col = nh.lerp(CREAM, YELLOW, nh.smoothstep(-0.07, -0.02, y_t))   # the middle band turns yellow behind a pale front edge
     col = nh.lerp(col, CREAM, nh.smoothstep(0.17, 0.2, y_t))         # pale tail stalk
     if y < -0.3:                                                     # snout: orange saddle, black tip
         saddle = nh.smoothstep(SNOUT_Z - 0.005, SNOUT_Z + 0.01, z) * (1.0 - nh.smoothstep(SNOUT_Z + 0.05, SNOUT_Z + 0.08, z))
         col = nh.lerp(col, ORANGE, saddle * nh.smoothstep(-0.29, -0.33, y))
         col = nh.lerp(col, BLACK, nh.smoothstep(-0.485, -0.5, y))
-    col = nh.lerp(col, BLACK, in_band(y_t, -0.24, -0.04))
-    col = nh.lerp(col, BLACK, in_band(y_t, 0.09, 0.19))
-    return nh.lerp(col, WHITE, in_band(y_t, 0.115, 0.128, 0.004))   # thin white line in the rear band
+    col = nh.lerp(col, BLACK, in_band(y_t, -0.30, -0.10))   # the front bar takes in the eye
+    col = nh.lerp(col, BLACK, in_band(y_t, 0.07, 0.19))
+    return nh.lerp(col, WHITE, in_band(y_t, 0.095, 0.108, 0.004))   # thin white line in the rear band
 
 
 def build():
@@ -96,18 +96,18 @@ def build():
         if u <= split:
             p = fish.bezier((0, y_a, top(y_a)), (0, -0.14, 0.55), (0, *FILAMENT_START), u / split)
         else:
-            p = fish.bezier((0, *FILAMENT_START), (0, 0.14, 0.55), (0, y_b + 0.03, top(y_b) + 0.03),
+            p = fish.bezier((0, *FILAMENT_START), (0, 0.20, 0.60), (0, y_b + 0.03, top(y_b) + 0.03),  # a broad sail, nearly straight to the stalk
                             (u - split) / (1 - split))
         edge.append(tuple(p))
 
     def dorsal_color(u, v, co):
-        return nh.lerp(pattern(co.y, co.z), WHITE, nh.smoothstep(0.6, 1.0, v) * (1.0 - in_band(band_coord(co.y, co.z), -0.24, -0.04)))
+        return nh.lerp(pattern(co.y, co.z), WHITE, nh.smoothstep(0.6, 1.0, v) * (1.0 - in_band(band_coord(co.y, co.z), -0.30, -0.10)))
 
     fish.fin(mb, base, edge, dorsal_color, rows=5, th0=0.02, th1=0.004)
 
     # The long white sickle filament trailing from the dorsal fin
-    pts = [tuple(fish.bezier((0, *FILAMENT_START), (0, 0.22, 0.95), (0, 0.66, 0.52), i / 11)) for i in range(12)]
-    radii = [0.019 * (1 - i / 11) ** 0.8 + 0.003 for i in range(12)]
+    pts = [tuple(fish.bezier((0, *FILAMENT_START), (0, 0.30, 0.95), (0, 0.88, 0.36), i / 15)) for i in range(16)]  # longer than the body
+    radii = [0.019 * (1 - i / 15) ** 0.8 + 0.003 for i in range(16)]
     radii[-1] = 0.0
     mb.add(nh.tube(pts, radii, sides=5, cap_start=False), WHITE)
 
@@ -122,7 +122,7 @@ def build():
         if u <= split:
             p = fish.bezier((0, y_a, bot(y_a)), (0, -0.07, -0.5), tip, u / split)
         else:
-            p = fish.bezier(tip, (0, 0.1, -0.42), (0, y_b + 0.03, bot(y_b) - 0.03), (u - split) / (1 - split))
+            p = fish.bezier(tip, (0, 0.16, -0.46), (0, y_b + 0.03, bot(y_b) - 0.03), (u - split) / (1 - split))
         edge.append(tuple(p))
     fish.fin(mb, base, edge,
              lambda u, v, co: nh.lerp(pattern(co.y, co.z), BLACK, nh.smoothstep(0.75, 0.9, v)),

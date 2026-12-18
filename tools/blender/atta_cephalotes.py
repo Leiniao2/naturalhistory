@@ -47,4 +47,12 @@ PARAMS = dict(
 
 
 if __name__ == "__main__":
-    nh_ant.run(PARAMS, "LeafcutterAnt", roughness=0.6)
+    if "--soldier" in sys.argv:  # caste form: the major (soldier), ~16 mm beside a 10 mm media,
+        # a huge heart-shaped head as wide as the gaster with big occipital spines and mandibles
+        nh_ant.run(dict(PARAMS, head_w=0.30, head_l=0.25, head_h=0.17, head_heart=1.8, head_lobes=1.1,
+                        occipital_spines=0.08, eye_r=0.022, mandible=1.15, scape=0.30, funiculus=0.36,
+                        scale=1.45), "LeafcutterAntSoldier", roughness=0.6)
+    elif "--queen" in sys.argv:  # caste form (species.json forms): queen about 20-22 mm beside a 10 mm media worker
+        nh_ant.run(nh_ant.queen(PARAMS, 2.0), "LeafcutterAntQueen", roughness=0.6)
+    else:
+        nh_ant.run(PARAMS, "LeafcutterAnt", roughness=0.6)

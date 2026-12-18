@@ -35,3 +35,9 @@ UW10Tuft Fork depth 1 with pore dots.
 
 ## 11. Data problems
 Group open question: PBDB treats it as a land plant (Psilophytales); game 'Alga'.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (search "Orestovia" empty). Literature (Ergolskaya 1936; Krassilov 1981; Devonian 'paper coal' of Siberia): ribbon-like or cylindrical axes up to c. 2 cm wide covered in a thick cuticle, sparsely forking, dotted with pore- or stoma-like structures; habit (upright clumps in shallow water or lakes) inferred.
+- r0: 5 thick axes (r 0.034, len 0.8) forking once, with pore dots and blunt tips, olive-brown: matches. Proportions 2 (as described), silhouette 2, anatomy 2, colour 1 (inferred).
+- No change made. Tris: specimen 13054; seabed tile 10220.
+- Unverified in-game. No reference image: verdict 'improved' (re-recorded from 'good' - a 'good' needs a check against real figures).

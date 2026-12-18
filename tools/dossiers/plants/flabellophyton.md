@@ -36,3 +36,11 @@ UW10Tuft Simple: 22 fine threads splaying in one plane from a disc holdfast.
 
 ## 11. Data problems
 Form 'Algae': on water tiles painted as algal turf (3D only in encyclopedia / non-water). No data errors found.
+
+## Model-iterate 2026-12-17
+- Refs viewed: Steiner 1994 line drawings of the holotype (Commons, lateral, the only view; no top/front view exists for a flattened film), a museum slab photo (Commons, Flabellophyton lantianensis, Nanjing). The thallus is a narrow fan: top width/height c. 0.35-0.45, the filaments nearly parallel, packed, rising from a small disc holdfast.
+- r0: 22 threads splayed to W/H c. 0.8 (lean 0.75) - too open, read as grass tuft. Scores: proportions 1, silhouette 1, anatomy 2, posture 2, surface 2, colour 1 (inferred), refinement 2.
+- r1: 30 threads, lean 0.3, wander 0.08, len 0.95: W/H c. 0.4, threads near-parallel and packed like the drawing. Proportions 2, silhouette 2, anatomy 2.
+- Tris: specimen 8444 -> 12004; seabed tile 680 -> 680 (form Algae: painted as turf on water tiles).
+- Unverified in-game. Colour remains inferred (carbon film).
+- Round 3-4 (later the same day): a new reference, the Lantian biota life reconstruction (Ye et al. 2026, Commons "Lantian Biota reconstruction Ye et al 2026", lateral, 5 mm scale bar), draws Flabellophyton as radially symmetric, densely filamentous cones c. 15-30 mm tall, from slender (W/H c. 0.4) to bowl-like (W/H c. 1), not a flat one-plane fan. r3: radial cone (fan 0), 56 threads r 0.011, lean 0.42: W/H c. 0.5-0.8, dense. Tris: specimen 16514 (was 8444 at r0); tile 680.

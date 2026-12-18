@@ -443,13 +443,15 @@ namespace NaturalHistory.World
                 var off = at - root;
                 at.y += 0.1f * s * Mathf.Sqrt(Mathf.Max(0f, 1f - off.sqrMagnitude / (0.36f * s * s))) + (cut ? r * 0.3f : r * Range(rng, 0.3f, 0.5f));
                 var cutFace = (Vector3.up + Jitter(rng, 0.5f)).normalized;
-                int detail = i == 0 && fineDetail ? 2 : 1;
-                WartyTuber(b, rng, at, r, Shade(rng, c, 0.06f), warts * (detail == 2 ? 0.6f : 1f), detail, cut ? cutFace : Vector3.zero, flesh);
+                bool black = id == "tuber_melanosporum"; // small, fine warts all over a lumpy, irregular body
+                int detail = (i == 0 || black) && fineDetail ? 2 : 1;
+                WartyTuber(b, rng, at, r, Shade(rng, c, 0.06f), warts * (detail == 2 ? (black ? 0.5f : 0.6f) : 1f), detail, cut ? cutFace : Vector3.zero, flesh, black);
             }
         }
 
         // For each corner of an icosphere, the faces round it in order (the Goldberg-style warts of a
         // truffle are built on these: one pyramid per corner, its base through the faces' middles)
+        static readonly Color TruffleSoil = new(0.40f, 0.28f, 0.19f);
         static readonly int[][][] wartRings = new int[3][][];
         static int[][] WartRings(int detail)
         {
@@ -481,19 +483,38 @@ namespace NaturalHistory.World
         // A knobbly tuber of radius r: a lumpy ball tiled with flat-faced polygonal pyramids, `warts`
         // high (× r). With `cut` (the cut face's normal), sliced through its middle: everything beyond
         // the cut is pressed flat onto it and painted as flesh marbled with white veins.
-        static void WartyTuber(Builder b, System.Random rng, Vector3 center, float r, Color skin, float warts, int detail, Vector3 cut, Color flesh)
+        static void WartyTuber(Builder b, System.Random rng, Vector3 center, float r, Color skin, float warts, int detail, Vector3 cut, Color flesh, bool lumpy = false)
         {
             var (dirs, faces) = Icosphere(detail);
             var rings = WartRings(detail);
             // the lumps: a few broad swellings and a dent
-            var lobe = new Vector3[4]; var amp = new float[4];
-            for (int k = 0; k < 4; k++) { lobe[k] = Random3(rng).normalized; amp[k] = k == 3 ? -Range(rng, 0.08f, 0.15f) : Range(rng, 0.1f, 0.25f); }
+            // (lumpy, the black truffle: far from round - five or six broad knobs, two or three dents
+            // and a cleft, and stretched one way, like a potato)
+            int nl = lumpy ? rng.Next(8, 10) : 4;
+            var lobe = new Vector3[nl]; var amp = new float[nl]; var pw = new float[nl];
+            for (int k = 0; k < nl; k++)
+            {
+                lobe[k] = Random3(rng).normalized;
+                if (!lumpy) { amp[k] = k == 3 ? -Range(rng, 0.08f, 0.15f) : Range(rng, 0.1f, 0.25f); pw[k] = 3f; continue; }
+                bool dent = k >= nl - 3;
+                amp[k] = dent ? -Range(rng, 0.2f, 0.38f) : Range(rng, 0.24f, 0.48f);
+                pw[k] = dent ? Range(rng, 6f, 12f) : Range(rng, 3f, 7f); // dents narrow, knobs rounded
+            }
             float squash = Range(rng, 0.8f, 0.95f);
+            var stretch = Vector3.right; float elong = 1f;
+            if (lumpy)
+            {
+                float sa = Range(rng, 0f, Mathf.PI * 2f);
+                stretch = new Vector3(Mathf.Cos(sa), 0f, Mathf.Sin(sa));
+                elong = Range(rng, 1.04f, 1.25f);
+                squash = Range(rng, 0.72f, 0.9f);
+            }
             Vector3 Surface(Vector3 d, float lift)
             {
                 float k = 1f + lift;
-                for (int l = 0; l < 4; l++) { float t = Mathf.Max(0f, Vector3.Dot(d, lobe[l])); k += amp[l] * t * t * t; }
+                for (int l = 0; l < nl; l++) { float t = Mathf.Max(0f, Vector3.Dot(d, lobe[l])); k += amp[l] * (pw[l] == 3f ? t * t * t : Mathf.Pow(t, pw[l])); }
                 var p = d * r * k;
+                if (lumpy) p += stretch * Vector3.Dot(p, stretch) * (elong - 1f);
                 p.y *= squash;
                 return p;
             }
@@ -520,6 +541,7 @@ namespace NaturalHistory.World
                 var apex = Clip(Surface(dirs[v], hgt * 0.75f));
                 var tip = skin * Range(rng, 1.05f, 1.35f); // the warts' points catch the light
                 var foot = skin * 0.8f;
+                if (lumpy) foot = Color.Lerp(foot, TruffleSoil, Range(rng, 0.15f, 0.45f)); // earth caught between the warts
                 for (int k = 0; k < ring.Length; k++)
                 {
                     var p0 = Clip(mids[ring[k]]); var p1 = Clip(mids[ring[(k + 1) % ring.Length]]);
@@ -594,49 +616,69 @@ namespace NaturalHistory.World
             b.AddSharedTri(i0, i2, i3, below);
         }
 
-        // Prototaxites: a giant fungal trunk of the Silurian and Devonian, up to 8 m tall and a metre
-        // thick, towering over knee-high plants. A swollen foot, a trunk tapering and bending gently
-        // up to a blunt, rounded top, its skin banded pale and dark in layers (its growth rings
-        // showing through) and split by long fissures; now and then a second, shorter trunk forks
-        // from low down. No two alike: lean, girth, taper, bands and cracks all vary.
+        // Prototaxites: a giant fungal trunk of the Silurian and Devonian, up to 8.8 m tall and a metre
+        // thick (diameter about an eighth of the height), towering over knee-high plants. A columnar,
+        // unbranched trunk, spreading a little at the foot into short root-like lobes, tapering
+        // slowly to a blunt, rounded top that now and then splits into two or three short knobby
+        // lobes (the "branching apex" of the Schunnemunk tree). Its skin is not bark but packed
+        // tubes: coarse lengthwise fibres and ridges, broken into irregular knobbly plates and
+        // fissures, pale grey-tan, mottled, with faint bands where its growth layers show. No two
+        // alike: lean, girth, taper, ridges, cracks and the apex all vary.
         static void AddPrototaxites(Builder b, System.Random rng, Vector3 root, float h, Color c)
         {
-            float r = h * Range(rng, 0.085f, 0.11f), a = Range(rng, 0f, Mathf.PI * 2f);
-            var lean = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * Range(rng, 0.03f, 0.13f);
-            FungalTrunk(b, rng, root - Vector3.up * 0.01f * h, h, r, lean, c, true);
-            if (rng.NextDouble() < 0.3)
+            float r = h * Range(rng, 0.06f, 0.075f), a = Range(rng, 0f, Mathf.PI * 2f);
+            var lean = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * Range(rng, 0.02f, 0.09f);
+            var foot = root - Vector3.up * 0.01f * h;
+            var top = FungalTrunk(b, rng, foot, h, r, lean, c, true);
+            // the foot: short root-like lobes spreading into the ground
+            AddRootFlare(b, rng, root - Vector3.up * r * 0.12f, r * 0.9f, rng.Next(3, 5), c * 0.6f);
+            // the apex: sometimes split into two or three short, knobby lobes
+            if (rng.NextDouble() < 0.45)
             {
-                float a2 = a + Range(rng, 2f, 4.3f);
-                var out2 = new Vector3(Mathf.Cos(a2), 0f, Mathf.Sin(a2));
-                FungalTrunk(b, rng, root + out2 * r * 0.75f + Vector3.up * h * Range(rng, 0.05f, 0.12f),
-                            h * Range(rng, 0.4f, 0.62f), r * Range(rng, 0.55f, 0.7f), out2 * Range(rng, 0.2f, 0.32f), c, false);
+                float a2 = Range(rng, 0f, Mathf.PI * 2f);
+                for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+                {
+                    float ai = a2 + i * Mathf.PI * 2f / n + Range(rng, -0.3f, 0.3f);
+                    var o = new Vector3(Mathf.Cos(ai), 0f, Mathf.Sin(ai));
+                    var from = top.at - Vector3.up * top.r * 1.1f + o * top.r * 0.42f;
+                    FungalTrunk(b, rng, from, h * Range(rng, 0.035f, 0.06f), top.r * Range(rng, 0.62f, 0.8f), o * Range(rng, 0.4f, 0.9f), c, false);
+                }
             }
         }
 
-        // One Prototaxites trunk from `foot`, `h` tall, `r` its radius above the foot, bending by
-        // `lean` (× h at the top): rings of shared vertices, so it shades round, closed by a dome
-        static void FungalTrunk(Builder b, System.Random rng, Vector3 foot, float h, float r, Vector3 lean, Color c, bool bulb)
+        // One Prototaxites trunk (or apex lobe) from `foot`, `h` tall, `r` its radius above the foot,
+        // bending by `lean` (× h at the top): rings of shared vertices with their normals from the
+        // surface itself, so its fibres, knobs and fissures shade as relief; closed by a dome.
+        // Returns the top's centre and radius.
+        static (Vector3 at, float r) FungalTrunk(Builder b, System.Random rng, Vector3 foot, float h, float r, Vector3 lean, Color c, bool main)
         {
-            const int sides = 12, body = 14, dome = 3;
+            int sides = main ? 20 : 10, body = main ? 34 : 5, dome = main ? 4 : 3;
             int rings = body + dome;
-            float ph = Range(rng, 0f, 6.3f), taper = Range(rng, 0.6f, 0.8f), twist = Range(rng, -0.25f, 0.25f);
+            float ph = Range(rng, 0f, 6.3f), taper = Range(rng, 0.62f, 0.8f), twist = Range(rng, -0.2f, 0.2f);
             // the long fissures: where round the trunk, from and to what height, how deep
-            int nf = rng.Next(3, 6);
+            int nf = main ? rng.Next(3, 6) : 0;
             var fa = new float[nf]; var f0 = new float[nf]; var f1 = new float[nf]; var fd = new float[nf];
             for (int k = 0; k < nf; k++)
             {
-                fa[k] = Range(rng, 0f, Mathf.PI * 2f); f0[k] = Range(rng, 0f, 0.45f);
-                f1[k] = Mathf.Min(0.98f, f0[k] + Range(rng, 0.3f, 0.65f)); fd[k] = Range(rng, 0.16f, 0.28f);
+                fa[k] = Range(rng, 0f, Mathf.PI * 2f); f0[k] = Range(rng, 0f, 0.5f);
+                f1[k] = Mathf.Min(0.97f, f0[k] + Range(rng, 0.2f, 0.55f)); fd[k] = Range(rng, 0.18f, 0.3f);
             }
-            // the bands: a tone for each ring, pale and dark layers of uneven width
+            // lengthwise fibres: each side's ridge or furrow, and its shade (streaks down the trunk)
+            var ridge = new float[sides]; var streak = new float[sides];
+            for (int j = 0; j < sides; j++) { ridge[j] = Range(rng, -1f, 1f); streak[j] = Range(rng, 0.8f, 1.14f); }
+            // knobbly plates: a few soft bulges scattered over the surface
+            int nk = main ? rng.Next(7, 12) : 2;
+            var ka = new float[nk]; var kt = new float[nk]; var ks = new float[nk];
+            for (int k = 0; k < nk; k++) { ka[k] = Range(rng, 0f, Mathf.PI * 2f); kt[k] = Range(rng, 0.05f, 0.95f); ks[k] = Range(rng, 0.1f, 0.2f); }
+            // faint bands where the growth layers show: a tone per ring, uneven
             var tone = new float[rings];
             for (int k = 0; k < rings; k++)
-                tone[k] = 0.5f + 0.45f * Mathf.Sin(k * 2.3f + ph) + Range(rng, -0.25f, 0.25f);
-            var pale = Color.Lerp(c, Color.white, 0.3f);
-            var dark = c * 0.6f;
-            float topR = r * taper;
+                tone[k] = 0.5f + 0.22f * Mathf.Sin(k * 1.9f + ph) + Range(rng, -0.18f, 0.18f);
+            var pale = Color.Lerp(c, Color.white, 0.22f);
+            var dark = c * 0.66f;
+            float topR = r * (main ? taper : 0.7f);
             Vector3 Axis(float t) => foot + Vector3.up * h * t + lean * h * t * t
-                                   + new Vector3(Mathf.Sin(ph + t * 5f), 0f, Mathf.Cos(ph * 1.3f + t * 4f)) * r * 0.18f * t;
+                                   + new Vector3(Mathf.Sin(ph + t * 5f), 0f, Mathf.Cos(ph * 1.3f + t * 4f)) * r * 0.14f * t;
             var P = new Vector3[rings, sides];
             var C = new Color[rings, sides];
             var centre = new Vector3[rings];
@@ -647,9 +689,8 @@ namespace NaturalHistory.World
                 if (k < body)
                 {
                     t = k / (body - 1f);
-                    // a swollen foot, a slow taper, and faint ridges where the layers stand out
-                    rad = r * Mathf.Lerp(1f, taper, t) * (bulb ? 1f + 0.5f * Mathf.Exp(-t * 11f) : 1f + 0.15f * Mathf.Exp(-t * 11f))
-                        * (1f + 0.045f * Mathf.Sin(t * 26f + ph));
+                    // spreading a little at the foot, then a slow taper
+                    rad = r * Mathf.Lerp(1f, main ? taper : 0.75f, t) * (main ? 1f + 0.38f * Mathf.Exp(-t * 14f) : 1f);
                     ax = Axis(t);
                 }
                 else // the blunt, rounded top
@@ -657,11 +698,11 @@ namespace NaturalHistory.World
                     float q = (k - body + 1f) / (dome + 0.6f) * Mathf.PI * 0.5f;
                     t = 1f;
                     rad = topR * Mathf.Cos(q);
-                    ax = Axis(1f) + Vector3.up * topR * 0.75f * Mathf.Sin(q);
+                    ax = Axis(1f) + Vector3.up * topR * 0.7f * Mathf.Sin(q);
                 }
                 centre[k] = ax;
                 var band = Color.Lerp(dark, pale, Mathf.Clamp01(tone[k]));
-                if (k < 2) band = Color.Lerp(band, dark * 0.75f, 0.5f); // soil-stained foot
+                if (main && k < 3) band = Color.Lerp(band, dark * 0.7f, 0.6f - 0.2f * k); // soil-stained foot
                 for (int j = 0; j < sides; j++)
                 {
                     float a = j * Mathf.PI * 2f / sides + twist * t;
@@ -671,14 +712,22 @@ namespace NaturalHistory.World
                         if (k >= body || t < f0[f] || t > f1[f]) continue;
                         float d = Mathf.Abs(Mathf.DeltaAngle(a * Mathf.Rad2Deg, fa[f] * Mathf.Rad2Deg)) * Mathf.Deg2Rad;
                         float along = Mathf.Sin((t - f0[f]) / (f1[f] - f0[f]) * Mathf.PI); // closing at both ends
-                        dip = Mathf.Max(dip, fd[f] * along * Mathf.Clamp01(1f - d / 0.42f));
+                        dip = Mathf.Max(dip, fd[f] * along * Mathf.Clamp01(1f - d / 0.4f));
                     }
-                    float rr = rad * (1f - dip) * (k < rings - 1 ? Range(rng, 0.96f, 1.04f) : 1f);
+                    float bulge = 0f;
+                    for (int q = 0; q < nk; q++)
+                    {
+                        float d = Mathf.Abs(Mathf.DeltaAngle(a * Mathf.Rad2Deg, ka[q] * Mathf.Rad2Deg)) * Mathf.Deg2Rad;
+                        float dt = (t - kt[q]) * h / r; // in trunk radii
+                        bulge += ks[q] * Mathf.Exp(-(d * d) / 0.18f - dt * dt / 1.6f);
+                    }
+                    // fibres: ridges and furrows running lengthwise, wavering a little up the trunk
+                    float fibre = k < body ? 0.07f * ridge[j] + 0.035f * Mathf.Sin(t * 31f + j * 2.1f + ph) : 0f;
+                    float rr = rad * (1f - dip + fibre + bulge) * (k < rings - 1 ? Range(rng, 0.98f, 1.02f) : 1f);
                     P[k, j] = ax + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * rr;
-                    C[k, j] = Color.Lerp(band, dark * 0.45f, dip * 5f) * Range(rng, 0.95f, 1.05f);
+                    C[k, j] = Color.Lerp(band * streak[j] * (1f + 2.2f * fibre + 1.1f * bulge), dark * 0.35f, Mathf.Clamp01(dip * 5f)) * Range(rng, 0.96f, 1.04f);
                 }
             }
-            // normals from the surface itself, so the fissures and ridges shade as relief
             var idx = new int[rings, sides];
             for (int k = 0; k < rings; k++)
                 for (int j = 0; j < sides; j++)
@@ -700,6 +749,7 @@ namespace NaturalHistory.World
             var apex = b.AddVertex(centre[rings - 1] + Vector3.up * topR * 0.04f, Vector3.up, Color.Lerp(pale, c, 0.4f));
             for (int j = 0; j < sides; j++)
                 b.AddSharedTri(idx[rings - 1, j], idx[rings - 1, (j + 1) % sides], apex, centre[rings - 1] - Vector3.up * topR);
+            return (Axis(1f), topR);
         }
 
         // ---- Water plants ----

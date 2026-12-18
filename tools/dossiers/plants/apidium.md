@@ -36,3 +36,9 @@ UWDasyclad with a new club setting (UW10Apidium).
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no reference image. Commons searches (genus, genus + "fossil", and related terms: Apidium alga) returned nothing or only unrelated files; web search found only text (see section 10 and below). Spjeldnaes & Nitecki 1990 (Ordovician, Norway; text only): a small club-shaped dasyclad thallus a few mm to 1 cm, swelling upward, with whorled laterals/pores. Apidium specimen tris 35.5k are encyclopedia-only; the tile is 11.9k.
+- r0: clustered lime-sheathed clubs with whorled pores and green tips. Proportions 2 (as described), silhouette 2 (inferred), anatomy 2, colour 1 (inferred). No change made.
+- Tris: spec 35520, tile 11857.
+- Unverified in-game. No reference image: verdict improved.

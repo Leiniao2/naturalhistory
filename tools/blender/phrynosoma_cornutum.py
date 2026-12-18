@@ -31,16 +31,17 @@ import nh_model as nh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-SAND = (0.70, 0.52, 0.33)
-SAND_LIGHT = (0.80, 0.64, 0.44)
-BLOTCH = (0.27, 0.16, 0.09)
-RIM = (0.90, 0.82, 0.64)
-STRIPE = (0.88, 0.78, 0.58)
+# linear values: the old sand (0.70) rendered pinkish-tan; photos show grey-brown
+SAND = (0.36, 0.29, 0.21)
+SAND_LIGHT = (0.48, 0.40, 0.30)
+BLOTCH = (0.11, 0.075, 0.05)
+RIM = (0.66, 0.60, 0.48)
+STRIPE = (0.64, 0.58, 0.44)
 BELLY = (0.90, 0.85, 0.72)
-HORN = (0.80, 0.68, 0.50)
+HORN = (0.60, 0.52, 0.40)
 HORN_TIP = (0.40, 0.30, 0.20)
-FRINGE = (0.86, 0.76, 0.58)
-SPINE = (0.62, 0.46, 0.30)
+FRINGE = (0.62, 0.56, 0.44)
+SPINE = (0.42, 0.34, 0.25)
 IRIS = (0.62, 0.48, 0.22)
 PUPIL = (0.02, 0.02, 0.02)
 NOSTRIL = (0.20, 0.14, 0.10)

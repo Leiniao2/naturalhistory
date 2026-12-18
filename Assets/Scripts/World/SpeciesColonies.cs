@@ -1154,6 +1154,9 @@ namespace NaturalHistory.World
             // the female and her flight model, where she looks quite different (species.json femaleModel)
             var femaleMesh   = FemaleMesh(def);
             var femaleFlight = femaleMesh != null && !string.IsNullOrEmpty(def.femaleFlightModel) ? LoadMesh(def.femaleFlightModel) : null;
+            // its other castes and life stages (species.json forms), each with its share of the members
+            var forms      = def.forms?.Where(f => f != null && !string.IsNullOrEmpty(f.model) && f.share > 0f).ToArray() ?? System.Array.Empty<SpeciesForm>();
+            var formMeshes = forms.Select(f => LoadMesh(def, f.model)).ToArray();
             float flapAmplitude = style switch
             {
                 ColonyStyle.Soar  => SoarFlap,
@@ -1166,9 +1169,19 @@ namespace NaturalHistory.World
             {
                 // every second member the female where the sexes differ (stable across redraws);
                 // drawn at the male's scale, so she keeps her size beside him
-                bool female = femaleMesh != null && (i & 1) == 1;
-                var body    = female ? femaleMesh : mesh;
-                float bodyHalf = female ? Mathf.Max(-body.bounds.min.x, body.bounds.max.x) : halfSpan;
+                // ...or one of its other forms (a queen, a tadpole) for that form's share of the members,
+                // picked by a golden-ratio spread so each share holds in small groups too (never the middle one)
+                SpeciesForm form = null; Mesh formMesh = null;
+                if (i > 0 && forms.Length > 0)
+                {
+                    float u = Mathf.Repeat(i * 0.618034f + 0.31f, 1f), sum = 0f;
+                    for (int k = 0; k < forms.Length && form == null; k++)
+                        if (u < (sum += forms[k].share) && formMeshes[k] != null) { form = forms[k]; formMesh = formMeshes[k]; }
+                }
+                bool female = form == null && femaleMesh != null && (i & 1) == 1;
+                string altModel = form != null ? form.model : female ? def.femaleModel : null; // its own normal map and LODs
+                var body    = formMesh != null ? formMesh : female ? femaleMesh : mesh;
+                float bodyHalf = body != mesh ? Mathf.Max(-body.bounds.min.x, body.bounds.max.x) : halfSpan;
                 // One member in the middle, the rest scattered around it
                 float angle = (i / (float)Mathf.Max(1, count - 1) + R(-0.06f, 0.06f)) * Mathf.PI * 2f;
                 float dist  = i == 0 ? 0f : colonyRadius * R(0.55f, 1f);
@@ -1181,7 +1194,10 @@ namespace NaturalHistory.World
                     baseRotation = Quaternion.Euler(0f, R(0f, 360f), 0f),
                 };
                 bool oozes = false;
-                switch (style)
+                // a flier's stage that can't fly (species.json forms: grounded) sits on the ground below the swarm
+                bool grounded = form != null && form.grounded && style is ColonyStyle.Swarm or ColonyStyle.Soar;
+                if (grounded) pos.y = -body.bounds.min.y * (span / meshSpan);
+                else switch (style)
                 {
                     case ColonyStyle.Drift:
                         pos.y        = span * R(0.35f, 0.5f);
@@ -1231,7 +1247,7 @@ namespace NaturalHistory.World
                         break;
                 }
                 member.basePosition = pos;
-                member.still = RestsStill(def) || LivesInside(def, style);
+                member.still = grounded || RestsStill(def) || LivesInside(def, style);
 
                 var go = new GameObject(def.id);
                 go.transform.SetParent(root, false);
@@ -1263,9 +1279,10 @@ namespace NaturalHistory.World
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));
                 block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, body));
                 block.SetVector(CreatureId, CreatureFlags(body));
-                SpeciesDetail.ApplyNormalMap(block, def, SpeciesDetail.Strength(def), female ? def.femaleModel : null); // baked scales/wrinkles, if the species has them
+                SpeciesDetail.ApplyNormalMap(block, def, SpeciesDetail.Strength(def), altModel); // baked scales/wrinkles, if the species has them
                 if (ColonyGroup.HasJaw(body)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(body)); } // its mouth opens (ColonyGroup.Jaw)
-                if (def.wingBeat > 0f && flapAmplitude > 0f && !perched)
+                if (grounded) { } // no wings to beat
+                else if (def.wingBeat > 0f && flapAmplitude > 0f && !perched)
                 {
                     block.SetFloat(FlapRootId, (def.wingRoot > 0f ? def.wingRoot : 0.15f) * bodyHalf);
                     block.SetFloat(FlapSpanId, bodyHalf);
@@ -1289,7 +1306,8 @@ namespace NaturalHistory.World
                     // a flier that walks, swims or sits in its colony: still in the colony, beating
                     // its wings once it takes off in the sky view (ColonyGroup.Flight)
                     // its flight model, wings spread, is swapped in on take-off and beats them
-                    var flight = female && femaleFlight != null ? femaleFlight : string.IsNullOrEmpty(def.flightModel) ? null : LoadMesh(def.flightModel);
+                    var flight = form != null ? (string.IsNullOrEmpty(form.flightModel) ? null : LoadMesh(form.flightModel))
+                               : female && femaleFlight != null ? femaleFlight : string.IsNullOrEmpty(def.flightModel) ? null : LoadMesh(def.flightModel);
                     float wingHalf = flight != null ? Mathf.Max(-flight.bounds.min.x, flight.bounds.max.x) : bodyHalf;
                     block.SetFloat(FlapRootId, (def.wingRoot > 0f ? def.wingRoot : 0.15f) * wingHalf);
                     block.SetFloat(FlapSpanId, wingHalf);
@@ -1305,7 +1323,7 @@ namespace NaturalHistory.World
                     // (the female's own femaleMapHip where her height differs in shape, not just size:
                     // a peahen without the peacock's train, a doe without antlers)
                     var b      = body.bounds;
-                    float hip  = female && def.femaleMapHip > 0f ? def.femaleMapHip : def.mapHip;
+                    float hip  = form != null && form.mapHip > 0f ? form.mapHip : female && def.femaleMapHip > 0f ? def.femaleMapHip : def.mapHip;
                     float hipY = b.min.y + (hip > 0f ? hip : 0.45f) * b.size.y;
                     block.SetVector(StrideLegsId, new Vector4(hipY, hipY - b.min.y, b.min.z, b.max.z));
                     // where the legs are along the body, for long necks and tails (mapLegFront / mapLegRear,
@@ -1399,7 +1417,7 @@ namespace NaturalHistory.World
                 member.renderer  = mr;
                 member.filter    = filter;
                 member.block     = block;
-                member.lodMeshes = SpeciesDetail.Lods(def, body, female ? def.femaleModel : null);
+                member.lodMeshes = SpeciesDetail.Lods(def, body, altModel);
                 if (member.limbRate > 0f) member.lodMeshes = LimbMeshes.For(member.lodMeshes, FusedLegs(def));
                 else if (LimbMeshes.Walks(body)) member.lodMeshes = LimbMeshes.ForWalker(member.lodMeshes);
                 group.AddMember(member);

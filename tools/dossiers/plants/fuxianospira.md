@@ -35,3 +35,10 @@ UW10Ribbons coil: flat ribbons in low, loose spirals (pose Twist applies).
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: Commons museum slab of Fuxianospira gyrata (a faint spiral carbon film, lateral/top in one: the fossil lies flat) and an aff. Fuxianospira life restoration (Commons, Saureal): ribbons wound in tight helices like coiled tape, pitch c. 0.5x the coil diameter, the ribbon nearly as wide as the pitch. The restoration's float bladder is speculative and not drawn.
+- r0: half the ribbons as low planispiral coils on the mud (the fossil look), half as arching helices with loose pitch (c. 0.9x diameter) and narrow ribbon. Proportions 1, silhouette 2, anatomy 1-2.
+- r1: helices 7-9 turns over the same length, coil radius 0.07-0.09 s, ribbon 0.055-0.065 s, 96 segments in close-ups (40 on tiles): read as tightly coiled springs of tape. Proportions 2, silhouette 2, anatomy 2, colour 1 (inferred olive-green).
+- Tris: specimen 6198 -> 9270; seabed tile 10100 -> 13140.
+- Unverified in-game.

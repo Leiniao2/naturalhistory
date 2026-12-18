@@ -28,15 +28,15 @@ import bpy  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-FUR = (0.42, 0.34, 0.25)         # grizzled grey-brown back
-FUR_DARK = (0.22, 0.18, 0.14)    # dark guard-hair tips
-FUR_FLANK = (0.56, 0.50, 0.42)   # greyer flanks
-BELLY = (0.74, 0.71, 0.65)       # pale grey-buff belly
+FUR = (0.27, 0.19, 0.12)         # grizzled grey-brown back
+FUR_DARK = (0.10, 0.075, 0.05)    # dark guard-hair tips
+FUR_FLANK = (0.38, 0.30, 0.22)   # greyer flanks
+BELLY = (0.56, 0.52, 0.46)       # pale grey-buff belly
 SKIN = (0.86, 0.62, 0.58)        # pink feet, nose
 TAIL = (0.66, 0.54, 0.50)        # pink-grey scaly tail
 TAIL_TOP = (0.44, 0.38, 0.35)
-EAR = (0.48, 0.40, 0.36)
-EAR_INNER = (0.70, 0.55, 0.52)
+EAR = (0.34, 0.27, 0.23)
+EAR_INNER = (0.50, 0.38, 0.35)
 EYE = (0.02, 0.02, 0.02)
 NOSE = (0.80, 0.52, 0.50)
 WHISKER = (0.20, 0.18, 0.16)
@@ -164,7 +164,7 @@ def details(surf):
         out.append((nh.uv_ellipsoid(p - n * 0.003, (0.0085, 0.0085, 0.008), 10, 8), EYE))
         # small rounded ears, furry, cupped forward and out
         p, n = surf.snap((sx * 0.035, -0.225, 0.162))
-        ear = nh.uv_ellipsoid((0, 0, 0), (0.019, 0.02, 0.005), 12, 6,
+        ear = nh.uv_ellipsoid((0, 0, 0), (0.016, 0.017, 0.005), 12, 6,
                               deform=lambda v: 1.0 + 0.0 * v.z)
         for v in ear.verts:                      # cup it: rim bends forward
             v.co.z += 0.006 * (v.co.x / 0.019) ** 2

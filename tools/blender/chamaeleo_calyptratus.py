@@ -14,8 +14,12 @@ turrets, and the zygodactyl feet, each split into two opposed toe bundles that
 clasp from both sides.
 Faces -Y, pivot on the ground (toe tips and tail coil at z = 0).
 
+--female: the adult female (VeiledChameleonFemale.fbx, species.json femaleModel), drawn at the
+male's scale beside him: ~0.7 of his length, a casque under half as tall, plain mid-green mottled
+with pale and yellow spots instead of the male's bands.
+
 Usage:
-  blender --background --python tools/blender/chamaeleo_calyptratus.py -- [--render out.png]
+  blender --background --python tools/blender/chamaeleo_calyptratus.py -- [--female] [--render out.png]
 
 Output: Assets/Resources/Models/Species/VeiledChameleon.fbx
 """
@@ -30,11 +34,15 @@ import bpy  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-GREEN = (0.22, 0.56, 0.18)
-GREEN_LIGHT = (0.44, 0.72, 0.24)
-YELLOW = (0.94, 0.80, 0.20)
-ORANGE = (0.94, 0.52, 0.12)
-TURQUOISE = (0.16, 0.62, 0.58)
+FEMALE = "--female" in sys.argv
+FEMALE_SCALE = 0.70   # females ~25-35 cm total vs 43-61 cm males
+CASQUE_H = 0.045 if FEMALE else 0.105
+NAME = "VeiledChameleonFemale" if FEMALE else "VeiledChameleon"
+GREEN = (0.12, 0.40, 0.09)
+GREEN_LIGHT = (0.26, 0.56, 0.13)
+YELLOW = (0.82, 0.64, 0.08)
+ORANGE = (0.78, 0.34, 0.04)
+TURQUOISE = (0.06, 0.44, 0.40)
 PALE = (0.86, 0.90, 0.62)
 CREST = (0.62, 0.76, 0.36)
 WHITE = (0.92, 0.92, 0.82)
@@ -105,12 +113,19 @@ def paint(co, n):
         c = nh.lerp(GREEN, GREEN_LIGHT, 0.35 + 0.3 * noise.noise(co * 14.0))
         rel = co - BODY_C
         torso = abs(co.x) < 0.05 and co.z > BR_Z + 0.075
-        if abs(rel.y) < 0.15 and abs(n.x) > 0.25 and torso:
+        if FEMALE and torso and abs(n.x) > 0.25:
+            # plain green with scattered pale and yellow spots
+            sp = noise.noise(co * 55.0)
+            if sp > 0.45:
+                c = nh.lerp(c, PALE, 0.7)
+            elif sp < -0.5:
+                c = nh.lerp(c, YELLOW, 0.5)
+        elif abs(rel.y) < 0.15 and abs(n.x) > 0.25 and torso:
             # broad vertical bands: yellow above, orange low on the flank
             ph = ((rel.y + 0.15) / 0.07 + 0.25 * noise.noise(co * 18.0)) % 1.0
-            if ph < 0.42:
+            if ph < 0.34:
                 c = nh.lerp(YELLOW, ORANGE, nh.smoothstep(0.04, -0.06, rel.z))
-            elif ph < 0.62:
+            elif ph < 0.54:
                 c = nh.lerp(c, TURQUOISE, 0.5 + 0.3 * noise.noise(co * 30.0))
             elif noise.noise(co * 40.0) > 0.3:
                 c = nh.lerp(c, TURQUOISE, 0.6)
@@ -150,28 +165,28 @@ def paint(co, n):
 def body_parts():
     parts = []
     # deep, flattened torso with a strongly arched back and a keeled belly
-    parts.append(nh.uv_ellipsoid(BODY_C, (0.037, 0.155, 0.100), 24, 16,
+    parts.append(nh.uv_ellipsoid(BODY_C + Vector((0, 0, 0.01)), (0.035, 0.165, 0.084), 24, 16,
                                  deform=lambda v: 1.0 + 0.10 * max(0.0, v.z) * (1 - v.y * v.y)
                                  - 0.06 * abs(v.x)))
     parts.append(nh.uv_ellipsoid(BODY_C + Vector((0, 0.11, -0.02)), (0.036, 0.06, 0.06), 16, 10))   # hips
     parts.append(nh.uv_ellipsoid(BODY_C + Vector((0, -0.12, 0.0)), (0.036, 0.06, 0.07), 16, 10))    # shoulders
     # neck and head: blunt snout, wide jaws, cheeks
     parts.append(nh.uv_ellipsoid(HEAD_C + Vector((0, 0.06, -0.01)), (0.032, 0.05, 0.045), 16, 10))
-    parts.append(nh.uv_ellipsoid(HEAD_C + Vector((0, 0.0, -0.012)), (0.034, 0.065, 0.036), 18, 12))
-    parts.append(nh.uv_ellipsoid(HEAD_C + Vector((0, -0.062, -0.010)), (0.017, 0.030, 0.019), 14, 10))
+    parts.append(nh.uv_ellipsoid(HEAD_C + Vector((0, 0.0, -0.012)), (0.034, 0.056, 0.036), 18, 12))
+    parts.append(nh.uv_ellipsoid(HEAD_C + Vector((0, -0.040, -0.010)), (0.022, 0.024, 0.022), 14, 10))  # short blunt snout
     # tall helmet casque, flattened side to side: it rises from above the eyes to a peak
     # over the back of the head, then drops steeply to the neck
     parts.append(nh.uv_ellipsoid(HEAD_C + Vector((0, 0.012, 0.03)), (0.026, 0.06, 0.045), 16, 12))
-    casque = nh.uv_ellipsoid((0, 0, 0), (0.018, 0.062, 0.105), 18, 14,
+    casque = nh.uv_ellipsoid((0, 0, 0), (0.018, 0.062, CASQUE_H), 18, 14,
                              deform=lambda v: 1.0 - 0.12 * max(0.0, -v.y) * max(0.0, v.z))
     nh.transform(casque, Matrix.Rotation(math.radians(-38), 4, "X"))
     nh.transform(casque, Matrix.Translation(HEAD_C + Vector((0, 0.035, 0.06))))
     parts.append(casque)
     # turret eyes: big scaly cones on the sides of the head
     for e, sx in zip(EYE_C, (1, -1)):
-        look = Vector((sx * 1.0, -0.4, 0.1)).normalized()
-        parts.append(nh.uv_ellipsoid(e, (0.019, 0.021, 0.021), 14, 10))
-        parts.append(nh.tube([e, e + look * 0.02, e + look * 0.034], [0.019, 0.0135, 0.007], sides=12))
+        look = Vector((sx * 1.0, -0.38, 0.12)).normalized()
+        parts.append(nh.uv_ellipsoid(e, (0.022, 0.023, 0.023), 14, 10))       # big domed turret
+        parts.append(nh.tube([e, e + look * 0.016, e + look * 0.027], [0.021, 0.017, 0.010], sides=12))
     # thin legs: shoulder/hip -> elbow/knee (out to the side) -> wrist on the branch top
     for sx in (1, -1):
         for y_shoulder, y_foot, knee_back in ((-0.11, -0.16 if sx > 0 else -0.12, -0.02),
@@ -253,10 +268,11 @@ def foot(sx, y):
 def details(surf):
     out = crests(surf)
     for e, sx in zip(EYE_C, (1, -1)):
-        look = Vector((sx * 1.0, -0.4, 0.1)).normalized()
+        look = Vector((sx * 1.0, -0.38, 0.12)).normalized()
         hit, nrm = surf.ray(e + look * 0.08, -look)
         if hit is not None:
-            out.append((nh.ellipsoid(hit, (0.0040, 0.0040, 0.0040), subdivisions=1), PUPIL))
+            out.append((nh.ellipsoid(hit - look * 0.001, (0.0085, 0.0085, 0.0085), subdivisions=2), YELLOW))  # gold ring
+            out.append((nh.ellipsoid(hit + look * 0.0015, (0.0048, 0.0048, 0.0048), subdivisions=2), PUPIL))
     for sx in (1, -1):
         out += foot(sx, -0.16 if sx > 0 else -0.12)
         out += foot(sx, 0.13 if sx > 0 else 0.09)
@@ -275,8 +291,10 @@ def build():
     mb.add(fused, color=paint)
     for bm, col in extra:
         mb.add(bm, col)
-    obj = mb.to_object("VeiledChameleon", roughness=0.45)
+    obj = mb.to_object(NAME, roughness=0.45)
     nh.ground_to_zero(obj)
+    if FEMALE:
+        obj.data.transform(Matrix.Scale(FEMALE_SCALE, 4))  # about the pivot on the ground
     return obj
 
 
@@ -293,7 +311,7 @@ def closeup(path, target, dist, az, el, lens=60):
 
 
 if __name__ == "__main__":
-    nh.run(build, "VeiledChameleon", ground=(0.40, 0.36, 0.26), views=((35, 20), (-90, 5), (150, 40)))
+    nh.run(build, NAME, ground=(0.40, 0.36, 0.26), views=((35, 20), (-90, 5), (150, 40)))
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])

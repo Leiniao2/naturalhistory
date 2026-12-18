@@ -32,10 +32,10 @@ import nh_model as nh  # noqa: E402
 import nh_tapeworm as tw  # noqa: E402
 
 SEED = 2
-NECK_LEN, NECK_W = 0.16, 0.13
+NECK_LEN, NECK_W = 0.10, 0.13   # 2026-12-17: was 0.16 (life-cycle figure: short neck)
 SCOLEX_R = 0.12
 # (length, width, stage): immature, mature, gravid
-PROGS = [(0.14, 0.17, 0.3), (0.26, 0.22, 1.0), (0.78, 0.30, 2.0)]
+PROGS = [(0.12, 0.19, 0.3), (0.26, 0.26, 1.0), (0.60, 0.40, 2.0)]   # 2026-12-17: gravid segment broader (was 0.78 x 0.30)
 PORE = (0.45, 0.33, 0.22)
 UTERUS = (0.66, 0.52, 0.30)     # egg-packed uterus showing through
 

@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_b2_quaternary_kit as kit  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 SLATE = (0.20, 0.21, 0.23)
@@ -199,12 +200,9 @@ def body_shells():
     s.append(nh.ellipsoid((0, -0.13, -0.045), (0.12, 0.15, 0.11), subdivisions=3))
     for sx in (-1, 1):
         s.append(nh.ellipsoid((sx * 0.10, -0.02, 0.02), (0.07, 0.17, 0.05), subdivisions=3))
-    # fully feathered, fairly thick neck into a rounded head
-    neck = [(0, -0.24, 0.015), (0, -0.31, 0.02), (0, -0.37, 0.022), (0, -0.41, 0.025)]
-    s.append(nh.tube(neck, [0.075, 0.064, 0.058, 0.056], sides=14))
-    s.append(nh.ellipsoid((0, -0.435, 0.03), (0.058, 0.08, 0.06), subdivisions=3))
-    # cere / bill base
-    s.append(nh.ellipsoid((0, -0.495, 0.024), (0.03, 0.04, 0.032), subdivisions=2))
+    # fully feathered, fairly thick neck and a flat-crowned head as one loft (no ball head):
+    # the forehead runs straight on into the culmen
+    s.append(head_neck())
     # rusty feathered "trousers" tucked back under the tail
     for sx in (-1, 1):
         s.append(nh.tube([(sx * 0.06, 0.10, -0.09), (sx * 0.065, 0.22, -0.11), (sx * 0.06, 0.31, -0.095)],
@@ -213,6 +211,23 @@ def body_shells():
 
 
 EYE_AT = Vector((0.046, -0.465, 0.045))
+
+# head + neck stations (y, centre z, half width, up, down), bill base -> shoulders
+HEAD = [
+    (-0.515, 0.032, 0.020, 0.022, 0.020),
+    (-0.490, 0.036, 0.034, 0.032, 0.029),
+    (-0.455, 0.040, 0.048, 0.044, 0.040),
+    (-0.415, 0.036, 0.054, 0.049, 0.050),
+    (-0.370, 0.027, 0.058, 0.050, 0.060),
+    (-0.310, 0.020, 0.066, 0.056, 0.068),
+    (-0.250, 0.012, 0.082, 0.070, 0.082),
+    (-0.190, 0.000, 0.110, 0.090, 0.105),
+]
+
+
+def head_neck():
+    return kit.loft([((0, y, z), hw, up, dn) for y, z, hw, up, dn in HEAD], sides=28, sub=4)
+
 
 
 def mask_amount(co):
@@ -258,8 +273,8 @@ def beard(rng):
     shells = []
     for k in range(14):
         sx = rng.uniform(-0.016, 0.016)
-        base = Vector((sx, -0.49 + rng.uniform(-0.01, 0.01), -0.005 + rng.uniform(-0.006, 0.004)))
-        tip = base + Vector((sx * 0.6, -0.035 + rng.uniform(-0.01, 0.01), -0.05 * rng.uniform(0.8, 1.2)))
+        base = Vector((sx, -0.495 + rng.uniform(-0.008, 0.008), 0.012 + rng.uniform(-0.004, 0.002)))
+        tip = base + Vector((sx * 0.4, -0.022 + rng.uniform(-0.006, 0.006), -0.032 * rng.uniform(0.8, 1.2)))
         shells.append(nh.tube([base, base.lerp(tip, 0.5) + Vector((0, -0.006, 0)), tip], [0.007, 0.005, 0.0], sides=5))
     # lore bristles over the bill base
     for sx in (-1, 1):
@@ -270,10 +285,8 @@ def beard(rng):
 
 
 def bill():
-    """Grey hooked bill, longer and slimmer than a condor's."""
-    pts = [(0, -0.51, 0.03), (0, -0.55, 0.03), (0, -0.59, 0.025), (0, -0.615, 0.012), (0, -0.622, -0.008),
-           (0, -0.615, -0.02)]
-    return nh.tube(pts, [0.024, 0.02, 0.017, 0.013, 0.007, 0.0], sides=10, scale_xy=(0.7, 1.0))
+    """Grey hooked bill, longer and slimmer than a condor's: a keeled loft from inside the face."""
+    return kit.bill((0, -0.505, 0.031), 0.115, 0.044, 0.03, hook=0.75, ridge=0.35, keel=0.25, taper=0.6)
 
 
 def tail():
@@ -310,8 +323,11 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(body, body_color)
     mb.add(bill(), lambda co, n: nh.lerp(BILL, BILL_TIP, nh.smoothstep(-0.57, -0.61, co.y)))
+    ref = head_neck()
     for sx in (-1, 1):
-        at = Vector((sx * EYE_AT.x, EYE_AT.y, EYE_AT.z))
+        at, _nrm = kit.surface_point(ref, (sx * 0.3, EYE_AT.y, EYE_AT.z), (-sx, 0, 0))
+        at = at if at is not None else Vector((sx * EYE_AT.x, EYE_AT.y, EYE_AT.z))
+        at = at - Vector((sx * 0.006, 0, 0))
         mb.add(nh.ellipsoid(at, (0.012, 0.016, 0.014), subdivisions=2), EYE_RING)
         mb.add(nh.ellipsoid(at + Vector((sx * 0.004, 0, 0)), (0.010, 0.010, 0.010), subdivisions=2), IRIS)
         mb.add(nh.ellipsoid(at + Vector((sx * 0.0115, -0.001, 0)), (0.003, 0.004, 0.004), subdivisions=1), PUPIL)

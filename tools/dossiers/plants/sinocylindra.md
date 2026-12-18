@@ -35,3 +35,9 @@ UW10Tuft Simple: 18 slender upright strands.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: 4 Commons photos of Sinocylindra yunnanensis slabs (Chengjiang biota, museum displays; flattened, seen from above): masses of long, unbranched, uniform-width strands, tangled and looping (loops c. 1/4-1/3 of the strand length), strand width c. 1/80-1/100 of the length.
+- r0: 14 slender strands (r 0.016, len 1.1), curling 38 deg a segment, 20% lying on the bed, some rising: a tangled looping mass from above and a loose tuft from the side. Proportions 2, silhouette 2 (top), anatomy 2, posture 1-2 (the upright share is inferred; fossils are flat), colour 1 (inferred green).
+- No change made. Tris: specimen 11718; seabed tile 9888.
+- Unverified in-game. Colour and upright share inferred.

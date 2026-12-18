@@ -43,23 +43,35 @@ def build():
         base = o * rr
         d = (o * (0.25 + 0.9 * rr) + Vector((0, 0, 1.0))).normalized()
         top = base + d * rng.uniform(0.42, 0.62)
-        mb.add(nh.tube([base, base.lerp(top, 0.5), top], [0.05, 0.052, 0.056], sides=8, cap_end=False),
-               aw.mottled(TUBE, TUBE_B, 18.0, seed=k))
+        # papery tube: a slightly wandering path, uneven growth rings and a flared, ragged lip
+        n_pts = 9
+        side0 = d.cross(Vector((0, 0, 1))).normalized() if abs(d.z) < 0.999 else Vector((1, 0, 0))
+        side1 = d.cross(side0)
+        pts, rads = [], []
+        for i in range(n_pts):
+            t = i / (n_pts - 1)
+            wob = (side0 * math.sin(t * 5.0 + k) + side1 * math.cos(t * 4.0 + k * 1.7)) * 0.010 * t
+            pts.append(base.lerp(top, t) + wob)
+            ring = 0.004 * math.sin(t * 38.0 + k) + rng.uniform(-0.002, 0.002)
+            rads.append(0.048 + 0.008 * t + ring + 0.012 * max(0.0, t - 0.85) / 0.15)
+        mb.add(nh.tube(pts, rads, sides=14, cap_end=False), aw.mottled(TUBE, TUBE_B, 18.0, seed=k))
         # worm front: fleece-covered back, red gill tuft at the mouth
         w0, w1 = top - d * 0.04, top + d * 0.05
-        mb.add(nh.tube([w0, w1], [0.04, 0.036], sides=8), WORM)
+        mb.add(nh.tube([w0, w1], [0.04, 0.036], sides=12), WORM)
         up = d.cross(o.cross(Vector((0, 0, 1)))).normalized()
         for j in range(16):
             q = w0.lerp(w1, rng.random()) + up * 0.02 + d.cross(up) * rng.uniform(-0.02, 0.02)
             mb.add(aw.spike(q, q + (up + d * 0.2 + Vector((rng.uniform(-.4, .4),) * 3)).normalized() * 0.03,
                             r=0.005, sides=3), FLEECE, smooth=False)
         side = d.cross(up)
-        for j in range(8):
-            ang = j / 8 * math.tau
+        # gills and buccal tentacles: a crown of curling red filaments
+        for j in range(12):
+            ang = j / 12 * math.tau + rng.uniform(-0.15, 0.15)
             oo = side * math.cos(ang) + up * math.sin(ang)
-            q = w1 + oo * 0.012
-            tip = q + (d + oo * 0.8).normalized() * 0.07
-            mb.add(nh.tube([q, q.lerp(tip, 0.5) + oo * 0.008, tip], [0.007, 0.006, 0.0], sides=4), GILL)
+            q = w1 + oo * 0.014
+            ln = rng.uniform(0.06, 0.09)
+            gp = [q + (d * (0.9 - 0.5 * u) + oo * (0.5 + 0.9 * u)).normalized() * ln * u for u in (0.0, 0.35, 0.7, 1.0)]
+            mb.add(nh.tube(gp, [0.008, 0.007, 0.005, 0.0], sides=5), GILL)
     return aw.ground(mb.to_object(NAME, roughness=0.55))
 
 

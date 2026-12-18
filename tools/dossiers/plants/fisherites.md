@@ -35,3 +35,10 @@ Reuses UWReceptaculites (same body plan).
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: 4 Commons photos: Fisherites reticulatus, Kimmswick Formation (slab, top: rows of round dark pits in crossing spirals); "Fisherites fossil calcareous algae, Ordovician" 1-3 (a whole specimen, top: rounded plates with pits between them, finer toward a dark central area; side/three-quarter: a domed bun, H/W c. 0.4-0.5, plated all over the sides).
+- r0: the shared Receptaculites builder - a low dish (H/W c. 0.12 visible), diamond plates on the top only, pale seams. Proportions 1, silhouette 1, anatomy 1 (no pits, bare sides).
+- r1-r3: two opt-in parameters on UWReceptaculites (defaults keep Receptaculites unchanged): dome (H x dome, less sunk, shallower top hollow) and pitted (dark seams, slightly smaller raised plates, the spiral continued 30% further so plates cover the sides). Fisherites uses dome 1.9, pitted: a plated, pitted bun, H/W c. 0.25. Proportions 1-2 (still lower than the photos' 0.4: the profile keeps a flat top), silhouette 2 from above, anatomy 2, colour 2 (buff-grey).
+- Tris: specimen 11206 -> 13430; seabed tile 10518 -> 13496.
+- Left: a rounder, higher dome profile would need its own lathe profile. Unverified in-game.

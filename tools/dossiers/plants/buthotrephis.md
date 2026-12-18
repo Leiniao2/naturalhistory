@@ -35,3 +35,10 @@ UW10Tuft Pinnate depth 2.
 
 ## 11. Data problems
 Form 'Algae' painted on water tiles.
+
+## Model-iterate 2026-12-17
+- Refs: Commons, David White's figure of Buthotrephis newlini (slab, flattened lateral) and a Buthotrephis rebskei slab (Waxweiler, Eifel; scattered fragments). B. newlini: a few thick branches (width c. 1/12-1/15 of their length) forking at narrow angles but spreading as a broad V, W/H c. 1.5 on the slab (flattening exaggerates the spread), with fine branchlets.
+- r0: 4 thin stems (r 0.045) forking 3x into a compact upright twiggy bush, W/H c. 0.8. Proportions 1, silhouette 1, anatomy 1.
+- r1: r 0.07, 3 stems - still upright. r2: lean 0.85, shrink 0.9, spread 24: a wide V of thick forking branches, W/H c. 1.3. Proportions 2, silhouette 2, anatomy 1-2 (the fine branchlets are not drawn), colour 1 (inferred).
+- Tris: specimen 14678 -> 11126; seabed tile 680 (form Algae, painted as turf).
+- Unverified in-game.

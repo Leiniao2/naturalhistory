@@ -64,7 +64,7 @@ HIND_VEINS = [
 PRONOTUM = Vector((0.0, -0.27, 0.03))
 HEAD = Vector((0.0, -0.32, -0.005))
 ABD_START = Vector((0.0, -0.14, 0.0))
-ABD_LEN = 0.60
+ABD_LEN = 0.50
 LANTERN_FROM = 0.66               # fraction of the abdomen length where the lantern segments start
 
 
@@ -85,10 +85,12 @@ def pronotum():
     def color(co, n):
         d = co - PRONOTUM
         r = math.hypot(d.x / 0.14, d.y / 0.13)
-        # rosy-red patches either side of the middle, pale yellow rim
-        col = nh.lerp(SHIELD_RED, SHIELD_YELLOW, nh.smoothstep(0.4, 0.7, r))
-        # black spot down the middle, widest toward the back
-        spot = nh.smoothstep(0.03, 0.02, abs(d.x) - 0.25 * max(0.0, d.y)) * nh.smoothstep(0.075, 0.05, abs(d.y - 0.015))
+        # photo (Commons PhotinusCarolinus.jpg, dorsal): a rosy-red patch either side of
+        # the middle on a pale yellow-tan disc, and a black band from front to back
+        ax = abs(d.x) / 0.14
+        red = nh.smoothstep(0.75, 0.6, r) * nh.smoothstep(0.12, 0.2, ax) * nh.smoothstep(0.58, 0.48, ax)
+        col = nh.lerp(SHIELD_YELLOW, SHIELD_RED, red)
+        spot = nh.smoothstep(0.03, 0.018, abs(d.x)) * nh.smoothstep(0.11, 0.08, abs(d.y - 0.01))
         col = nh.lerp(col, BLACK, spot)
         return nh.lerp(col, SHIELD_YELLOW, nh.smoothstep(0.0, -0.6, n.z) * 0.5)
     return bm, color
@@ -104,7 +106,7 @@ def abdomen():
         pts.append(ABD_START + Vector((0.0, t * ABD_LEN, -0.05 * t * t)))
         phase = (t * n_seg) % 1.0
         step = 1.0 - 0.08 * nh.smoothstep(0.75, 1.0, phase)
-        r = 0.088 * math.sin(math.pi * (0.2 + t * 0.8)) ** 0.5 * (1.0 - 0.25 * t)
+        r = 0.102 * math.sin(math.pi * (0.2 + t * 0.8)) ** 0.5 * (1.0 - 0.25 * t)
         radii.append(max(r * step, 0.0))
     radii[-1] = 0.0
     cut = int(LANTERN_FROM * steps)
@@ -148,7 +150,7 @@ def legs(mb):
 
 def elytron(side):
     """Raised wing case: a long, curved, leathery shell with a pale outer edge, opened up and out."""
-    L, W = 0.42, 0.075
+    L, W = 0.52, 0.08
     bm = nh.uv_ellipsoid((0, 0, 0), (W, L * 0.5, 0.018), segments=16, rings=12)
     for v in bm.verts:
         v.co.z -= 2.2 * v.co.x * v.co.x          # curved cross-section, convex upward
@@ -251,5 +253,23 @@ def build():
     return obj
 
 
-if __name__ == "__main__":
+# The larva (species.json forms "larva"): a flattened, campodeiform grub about 1.2-1.5 cm long,
+# dark grey-brown tergites each with a pair of pale pinkish spots at the side margins and a pale
+# midline, a small retractable head with sickle jaws, three pairs of short legs, and the pair of
+# glowing lantern spots under the second-last segment. It lives in leaf litter and eats snails
+# and worms, so it is modelled walking on the ground at its true size beside the adult.
+LARVA = dict(length=1.05, segs=12, half_w=0.085, height=0.55,
+             width=((0.0, 0.55), (0.2, 0.9), (0.55, 1.0), (0.85, 0.8), (1.0, 0.35)),
+             col=(0.20, 0.16, 0.14), band=(0.12, 0.10, 0.09), belly=(0.62, 0.52, 0.44),
+             spots=((-0.75, (0.88, 0.62, 0.58), 0.22), (0.75, (0.88, 0.62, 0.58), 0.22)),
+             stripe=((0.55, 0.45, 0.40), 0.07),
+             head_r=0.035, head_col=(0.10, 0.08, 0.07), mandibles=0.03, mandible_col=(0.35, 0.22, 0.12),
+             antennae=0.03, legs=0.11, leg_col=(0.55, 0.45, 0.36), tail_spots=(0.95, 0.95, 0.55), gloss=0.35)
+
+
+if __name__ == "__main__" and "--larva" in sys.argv:
+    import nh_b3_insects_living_kit as lk
+    nh.run(lambda: lk.larva(LARVA, "SynchronousFireflyLarva"), "SynchronousFireflyLarva",
+           **lk.GROUND_VIEWS)
+elif __name__ == "__main__":
     nh.run(build, "SynchronousFirefly", background=(0.05, 0.08, 0.10), views=((35, 25), (0, 80), (-90, 8), (160, -25)))

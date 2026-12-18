@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_flight  # noqa: E402
+import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
@@ -45,8 +46,8 @@ BILL_RIDGE = (0.55, 0.62, 0.72)   # grey-blue culmen
 BILL_PINK = (0.95, 0.62, 0.58)
 BILL_EDGE = (0.98, 0.80, 0.40)
 NAIL = (0.88, 0.18, 0.12)
-POUCH = (1.00, 0.70, 0.16)
-POUCH_DEEP = (0.95, 0.55, 0.12)
+POUCH = (1.00, 0.84, 0.24)
+POUCH_DEEP = (0.96, 0.70, 0.16)
 
 BODY_C = Vector((0.0, 0.14, 0.09))
 BODY_R = (0.25, 0.50, 0.20)
@@ -73,6 +74,36 @@ def bill_point(t, dz=0.0):
     return p + Vector((0, 0, -0.025 * math.sin(math.pi * t) + dz))
 
 
+HEAD_STATIONS = [  # (y, top, bottom, half-width) from HEAD: a wedge whose forehead slopes onto the bill
+    (0.10, 0.045, -0.07, 0.068),
+    (0.05, 0.080, -0.075, 0.075),
+    (0.0, 0.085, -0.070, 0.073),
+    (-0.04, 0.066, -0.052, 0.062),
+    (-0.07, 0.036, -0.036, 0.047),
+    (-0.095, 0.012, -0.028, 0.040),
+]
+
+
+def head_loft(sides=24):
+    """Lofted wedge head (no ball): flat crown, forehead running straight down onto the bill."""
+    bm = bmesh.new()
+    rings = []
+    for y, top, bot, hw in HEAD_STATIONS:
+        cz, hh = (top + bot) / 2, (top - bot) / 2
+        rings.append([bm.verts.new(HEAD + Vector((math.cos(a) * hw * (1 + 0.1 * max(0.0, math.sin(a))), y,
+                                                  cz + math.sin(a) * hh)))
+                      for a in (k / sides * math.tau for k in range(sides))])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], b[j], b[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
 def body_shells():
     s = []
     body = nh.uv_ellipsoid(BODY_C, BODY_R, segments=32, rings=20, deform=body_deform)
@@ -86,9 +117,7 @@ def body_shells():
     neck = [(0, -0.22, 0.18), (0, -0.31, 0.29), (0, -0.33, 0.40), (0, -0.30, 0.50), (0, -0.33, 0.58),
             (0, -0.36, 0.63)]
     s.append(nh.tube(neck, [0.13, 0.105, 0.09, 0.085, 0.08, 0.075], sides=16))
-    s.append(nh.ellipsoid(HEAD, HEAD_R, subdivisions=3))
-    # forehead feathering running forward onto the bill base
-    s.append(nh.ellipsoid(HEAD + Vector((0, -0.065, 0.0)), (0.035, 0.05, 0.035), subdivisions=2))
+    s.append(head_loft())
     return s
 
 
@@ -223,7 +252,7 @@ def build():
 
     # dark eyes set in a patch of bare pink facial skin, with a pale yellow ring
     for sx in (-1, 1):
-        eye = HEAD + Vector((sx * 0.058, -0.02, 0.012))
+        eye = HEAD + Vector((sx * 0.066, -0.02, 0.014))
         mb.add(nh.ellipsoid(eye + Vector((-sx * 0.004, -0.008, -0.002)), (0.02, 0.036, 0.022), subdivisions=2), FACE)
         mb.add(nh.ellipsoid(eye, (0.016, 0.02, 0.016), subdivisions=2), FACE_YELLOW)
         mb.add(nh.ellipsoid(eye + Vector((sx * 0.007, 0, 0)), (0.012, 0.013, 0.012), subdivisions=2), EYE)
@@ -270,14 +299,13 @@ def build_flight():
     # Head, bill, pouch, crest and eyes: built and painted where they sit on the swimming bird,
     # then moved onto the shoulders, the bill tipped up a little to lie forward on the breast
     hb = nh.MeshBuilder()
-    hb.add(nh.ellipsoid(HEAD, HEAD_R, subdivisions=3), body_color)
-    hb.add(nh.ellipsoid(HEAD + Vector((0, -0.065, 0.0)), (0.035, 0.05, 0.035), subdivisions=2), body_color)
+    hb.add(head_loft(), body_color)
     # (no crest: it lies flat in flight, and its fanned tuft read as a ring round the head from above)
     hb.add(*bill())
     hb.add(*nail())
     hb.add(*pouch())
     for sx in (-1, 1):
-        eye = HEAD + Vector((sx * 0.058, -0.02, 0.012))
+        eye = HEAD + Vector((sx * 0.066, -0.02, 0.014))
         hb.add(nh.ellipsoid(eye + Vector((-sx * 0.004, -0.008, -0.002)), (0.02, 0.036, 0.022), subdivisions=2), FACE)
         hb.add(nh.ellipsoid(eye, (0.016, 0.02, 0.016), subdivisions=2), FACE_YELLOW)
         hb.add(nh.ellipsoid(eye + Vector((sx * 0.007, 0, 0)), (0.012, 0.013, 0.012), subdivisions=2), EYE)

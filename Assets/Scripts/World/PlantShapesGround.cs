@@ -18,6 +18,35 @@ namespace NaturalHistory.World
         static readonly HashSet<string> GroundDrawsOwn = new()
         {
             "otozamites", // (w16)
+            "cryptospore_moss", "tetrad_plant", "dyad_spore_plant", "oman_sporangia", // (mi-g)
+            "drepanophycus", "protolepidodendron", // (mi-g)
+            "yuccites", "archaefructus", "nymphaea", "welwitschia", "larrea", "saguaro", // (mi-g)
+            "carex_duriuscula", "changii_indicum", // (mi-g)
+            "salix_arctica", "betula_nana", // (mi-g)
+            "phragmites", "typha", "papyrus", // (mi-g)
+            "ibyka", // (mi-g)
+            "horneophyton", "nothia", // (mi-g)
+            "salopella", "tortilicaulis", "steganotheca", "uskiella", "caia", "aberlemnia", "junggaria", "hicklingia", "cooksonia_barrandei", "trilete_spore_plant", // (mi-g)
+            "elkinsia", // (mi-g)
+            "runcaria", "sporogonites", // (mi-g2)
+            "sawdonia", "crenaticaulis", "serrulacaulis", "discalis", "gosslingia", "tingia", "psygmophyllum", "lobatannularia", // (mi-g2)
+            "eohostimella", "ventarura", "bathurstia", "moresnetia", "taeniocrada", "eviostachya", "iridopteris", "trizygia", // (mi-g2)
+            "monetianthus", "microvictoria", "pluricarpellatia", "cobbania", "eichhornia", "azolla_arctica", // (mi-g2)
+            "muscites", "hepaticites", "protosphagnum", "naiadita", // (mi-g2)
+            "polysporia", "paurodendron", "oxroadia", // (mi-g2)
+            "yarravia", "renalia", "huvenia", "stockmansella", "lyonophyton", "sciadophyton", "kidstonophyton", "remyophyton", // (mi-g3)
+            "hyenia", "trimerophyton", "stauropteris", "eophyllophyton", // (mi-g3)
+            "metzgeriothallus", "pallaviciniites", // (mi-g3)
+            "wielandiella", "williamsoniella", // (mi-g3)
+            "eusphenopteris", "corynepteris", "ankyropteris", "emplectopteris", "eboracia", "onychiopsis", "rhacopteris", // (mi-g3)
+            "lycopodiopsis", "annalepis", "adoketophyton", "colpodexylon", // (mi-g3)
+            "phylladoderma", "pachypteris", "pentoxylon", "aethophyllum", "leptocycas", "sanmiguelia", // (mi-g3)
+            "sarracenia", "ananas_comosus", "barnebyanthus", // (mi-g4)
+            "guzmania_lingulata", "aechmea_fasciata", "vriesea_splendens", "nepenthes", "triticum_dicoccoides", "spartina_anglica", "lythrum", "gentiana", "rafflesia", // (mi-g4)
+            "lavandula", "yucca", "fouquieria", "lithops", "iris_pseudacorus", "echinocactus", "syntrichia_caninervis", // (mi-g4)
+            "phalaenopsis_amabilis", "cypripedium_calceolus", "ophrys_apifera", "meliorchis", "succinanthera", // (mi-g4)
+            "welwitschiophyllum", "monanthesia", "azolla", "cladium", "zingiberopsis", // (mi-g4)
+            "canrightia", "leefructus", "hyrcantha", "callianthus", "silvianthemum", "teixeiraea", "klitzschophyllites", "araripia", "endressinia", "virginianthus", // (mi-g4)
             "caltha", // (w15)
             "eopolytrichum", // (w15)
             "tatarina", // (w15)
@@ -310,6 +339,143 @@ namespace NaturalHistory.World
                 case "digitalis": AddFoxglove(b, rng, root, size * m, plant); return true; // (w14)
                 case "otozamites": AddOtozamites(b, rng, root, size * 0.8f * m, plant); return true; // (w16)
                 case "klukia": AddKlukia(b, rng, root, size * 0.09f * m * 1.3f, plant); return true; // (w16)
+                case "yarravia": AddG3Early(b, rng, root, size * 0.06f * m, plant, 0); return true; // (mi-g3)
+                case "renalia": AddG3Early(b, rng, root, size * 0.068f * m, plant, 1); return true; // (mi-g3; mi-g4: one larger plant per clump, tile budget)
+                case "huvenia": AddG3Early(b, rng, root, size * 0.06f * m, plant, 2); return true; // (mi-g3)
+                case "stockmansella": AddG3Early(b, rng, root, size * 0.06f * m, plant, 3); return true; // (mi-g3)
+                case "lyonophyton": AddG3Early(b, rng, root, size * 0.06f * m, plant, 4); return true; // (mi-g3)
+                case "sciadophyton": AddG3Early(b, rng, root, size * 0.06f * m, plant, 5); return true; // (mi-g3)
+                case "kidstonophyton": AddG3Early(b, rng, root, size * 0.06f * m, plant, 6); return true; // (mi-g3)
+                case "remyophyton": AddG3Early(b, rng, root, size * 0.06f * m, plant, 7); return true; // (mi-g3)
+                case "hyenia": AddG3Devonian(b, rng, root, size * 0.09f * m, plant, 0); return true; // (mi-g3)
+                case "trimerophyton": AddG3Devonian(b, rng, root, size * 0.09f * m, plant, 1); return true; // (mi-g3)
+                case "stauropteris": AddG3Devonian(b, rng, root, size * 0.09f * m, plant, 2); return true; // (mi-g3)
+                case "eophyllophyton": AddG3Devonian(b, rng, root, size * 0.09f * m, plant, 3); return true; // (mi-g3)
+                case "metzgeriothallus": AddG3Thalloid(b, rng, root, size * 0.04f * m, plant, 0); return true; // (mi-g3)
+                case "pallaviciniites": AddG3Thalloid(b, rng, root, size * 0.04f * m, plant, 1); return true; // (mi-g3)
+                case "wielandiella": AddG3Wielandiella(b, rng, root, size * 0.8f * m, plant, 0); return true; // (mi-g3)
+                case "williamsoniella": AddG3Wielandiella(b, rng, root, size * 0.8f * m, plant, 1); return true; // (mi-g3)
+                case "eusphenopteris": AddG3Fern(b, rng, root, size * 0.09f * m, plant, 0); return true; // (mi-g3)
+                case "corynepteris": AddG3Fern(b, rng, root, size * 0.09f * m, plant, 1); return true; // (mi-g3)
+                case "ankyropteris": AddG3Fern(b, rng, root, size * 0.09f * m, plant, 2); return true; // (mi-g3)
+                case "emplectopteris": AddG3Fern(b, rng, root, size * 0.1f * m, plant, 3); return true; // (mi-g3; mi-g4: fewer, larger fronds, tile budget)
+                case "eboracia": AddG3Fern(b, rng, root, size * 0.09f * m, plant, 4); return true; // (mi-g3)
+                case "onychiopsis": AddG3Fern(b, rng, root, size * 0.09f * m, plant, 5); return true; // (mi-g3)
+                case "rhacopteris": AddG3Fern(b, rng, root, size * 0.09f * m, plant, 6); return true; // (mi-g3)
+                case "lycopodiopsis": AddG3Lycopsid(b, rng, root, size * 0.07f * m, plant, 0); return true; // (mi-g3)
+                case "annalepis": AddG3Lycopsid(b, rng, root, size * 0.07f * m, plant, 1); return true; // (mi-g3)
+                case "adoketophyton": AddG3Lycopsid(b, rng, root, size * 0.07f * m, plant, 2); return true; // (mi-g3)
+                case "colpodexylon": AddLeclercqia(b, rng, root, size * 0.085f * m, plant, 2, 3); return true; // (mi-g4: 2 larger stems, tile budget) // (mi-g3: forked-leaf protolepidodendralean like Leclercqia)
+                case "phylladoderma": AddG3SeedShrub(b, rng, root, size * 0.045f * m, plant, 0); return true; // (mi-g3)
+                case "pachypteris": AddG3SeedShrub(b, rng, root, size * 0.045f * m, plant, 1); return true; // (mi-g3)
+                case "pentoxylon": AddG3SeedShrub(b, rng, root, size * 0.045f * m, plant, 2); return true; // (mi-g3)
+                case "aethophyllum": AddG3SeedShrub(b, rng, root, size * 0.045f * m, plant, 3); return true; // (mi-g3)
+                case "leptocycas": AddG3Leptocycas(b, rng, root, size * 0.8f * m, plant); return true; // (mi-g3)
+                case "sanmiguelia": AddG3Sanmiguelia(b, rng, root, size * m, plant); return true; // (mi-g3)
+                case "sarracenia": AddG4Sarracenia(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "ananas_comosus": AddG4Pineapple(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "barnebyanthus": AddG4PeaHerb(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "guzmania_lingulata": AddG4Tank(b, rng, root, size * m, plant, 0); return true; // (mi-g4)
+                case "aechmea_fasciata": AddG4Tank(b, rng, root, size * m, plant, 1); return true; // (mi-g4)
+                case "vriesea_splendens": AddG4Tank(b, rng, root, size * m, plant, 2); return true; // (mi-g4)
+                case "nepenthes": AddG4Nepenthes(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "triticum_dicoccoides": AddG4Grass(b, rng, root, size * m, plant, 0); return true; // (mi-g4)
+                case "spartina_anglica": AddG4Grass(b, rng, root, size * m, plant, 1); return true; // (mi-g4)
+                case "lythrum": AddG4Loosestrife(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "gentiana": AddG4Gentian(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "rafflesia": AddG4Rafflesia(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "lavandula": AddG4Lavender(b, rng, root, size * 0.045f * m, plant); return true; // (mi-g4)
+                case "yucca": AddG4JoshuaTree(b, rng, root, size * 0.18f * m, plant); return true; // (mi-g4: Yucca brevifolia)
+                case "fouquieria": AddG4Ocotillo(b, rng, root, size * 0.045f * m, plant); return true; // (mi-g4)
+                case "lithops": AddG4Lithops(b, rng, root, size * 0.18f * m, plant); return true; // (mi-g4)
+                case "iris_pseudacorus": AddG4YellowFlag(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "echinocactus": AddG4GoldenBarrel(b, rng, root, size * 0.2f * m, plant); return true; // (mi-g4)
+                case "syntrichia_caninervis": AddG4DesertMoss(b, rng, root, size * 0.04f * m); return true; // (mi-g4)
+                case "phalaenopsis_amabilis": AddG4Orchid(b, rng, root, size * m, plant, 0); return true; // (mi-g4)
+                case "cypripedium_calceolus": AddG4Orchid(b, rng, root, size * m, plant, 1); return true; // (mi-g4)
+                case "ophrys_apifera": AddG4Orchid(b, rng, root, size * m, plant, 2); return true; // (mi-g4)
+                case "meliorchis": AddG4Orchid(b, rng, root, size * m, plant, 3); return true; // (mi-g4)
+                case "succinanthera": AddG4Orchid(b, rng, root, size * m, plant, 4); return true; // (mi-g4)
+                case "welwitschiophyllum": AddWelwitschia(b, rng, root, size * 0.18f * m * 1.3f, plant); return true; // (mi-g4: leaves only known; habit after Welwitschia)
+                case "monanthesia": AddCycadeoidea(b, rng, root, size * 0.8f * m * 1.4f, plant); return true; // (mi-g4: a cycadeoid trunk with cones among the leaf bases)
+                case "azolla": AddG4Azolla(b, rng, root, size * m, plant.Tint, size); return true; // (mi-g4)
+                case "cladium": AddG4Sawgrass(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "zingiberopsis": AddG4Zingiberopsis(b, rng, root, size * m, plant); return true; // (mi-g4)
+                case "canrightia": AddG4CretHerb(b, rng, root, size * m, plant, 0); return true; // (mi-g4)
+                case "leefructus": AddG4CretHerb(b, rng, root, size * m, plant, 1); return true; // (mi-g4)
+                case "hyrcantha": AddG4CretHerb(b, rng, root, size * m, plant, 2); return true; // (mi-g4)
+                case "callianthus": AddG4CretHerb(b, rng, root, size * m, plant, 3); return true; // (mi-g4)
+                case "silvianthemum": AddG4CretHerb(b, rng, root, size * m, plant, 4); return true; // (mi-g4)
+                case "teixeiraea": AddG4CretHerb(b, rng, root, size * m, plant, 5); return true; // (mi-g4)
+                case "klitzschophyllites": AddG4CretHerb(b, rng, root, size * m, plant, 6); return true; // (mi-g4)
+                case "araripia": AddG4MagShrub(b, rng, root, size * 0.045f * m, plant, 0); return true; // (mi-g4)
+                case "endressinia": AddG4MagShrub(b, rng, root, size * 0.045f * m, plant, 1); return true; // (mi-g4)
+                case "virginianthus": AddG4MagShrub(b, rng, root, size * 0.045f * m, plant, 2); return true; // (mi-g4)
+                case "riccardiothallus": AddRiccardiothallus(b, rng, root, size * 0.04f * m, plant); return true; // (mi-g)
+                case "horneophyton": AddMiRhynie(b, rng, root, size * 0.06f * m * 1.3f, plant, 0); return true; // (mi-g)
+                case "nothia": AddMiRhynie(b, rng, root, size * 0.06f * m * 1.3f, plant, 1); return true; // (mi-g)
+                case "ibyka": AddIbyka(b, rng, root, size * 0.09f * m, plant); return true; // (mi-g)
+                case "phragmites": AddMiReed(b, rng, root, size * m, plant, 0); return true; // (mi-g)
+                case "typha": AddMiReed(b, rng, root, size * m, plant, 1); return true; // (mi-g)
+                case "papyrus": AddMiReed(b, rng, root, size * m, plant, 2); return true; // (mi-g)
+                case "salopella": AddMiRhyniophyte(b, rng, root, size * 0.06f * m, plant, 0); return true; // (mi-g)
+                case "tortilicaulis": AddMiRhyniophyte(b, rng, root, size * 0.06f * m, plant, 1); return true; // (mi-g)
+                case "steganotheca": AddMiRhyniophyte(b, rng, root, size * 0.06f * m, plant, 2); return true; // (mi-g)
+                case "uskiella": AddMiRhyniophyte(b, rng, root, size * 0.06f * m, plant, 3); return true; // (mi-g)
+                case "caia": AddMiRhyniophyte(b, rng, root, size * 0.06f * m, plant, 4); return true; // (mi-g)
+                case "aberlemnia": AddMiRhyniophyte(b, rng, root, size * 0.06f * m, plant, 5); return true; // (mi-g)
+                case "junggaria": AddMiRhyniophyte(b, rng, root, size * 0.06f * m, plant, 6); return true; // (mi-g)
+                case "hicklingia": AddMiRhyniophyte(b, rng, root, size * 0.06f * m, plant, 7); return true; // (mi-g)
+                case "cooksonia_barrandei": case "trilete_spore_plant": AddCooksonia(b, rng, root, size * 0.06f * m, plant); return true; // (mi-g: Cooksonia trumpets)
+                case "salix_arctica": AddMiDwarfShrub(b, rng, root, size * 0.045f * m, plant, 0); return true; // (mi-g)
+                case "betula_nana": AddMiDwarfShrub(b, rng, root, size * 0.045f * m, plant, 1); return true; // (mi-g)
+                case "carex_duriuscula": AddMiGrass(b, rng, root, size * m, plant, 0); return true; // (mi-g)
+                case "changii_indicum": AddMiGrass(b, rng, root, size * m, plant, 1); return true; // (mi-g)
+                case "saguaro": AddSaguaro(b, rng, root, size * 0.42f * m, plant); return true; // (mi-g)
+                case "larrea": AddCreosote(b, rng, root, size * 0.045f * m, plant); return true; // (mi-g)
+                case "welwitschia": AddWelwitschia(b, rng, root, size * 0.18f * m * 1.3f, plant); return true; // (mi-g)
+                case "nymphaea": AddNymphaea(b, rng, root, size * m, plant); return true; // (mi-g)
+                case "archaefructus": AddArchaefructus(b, rng, root, size * m * 0.15f, plant); return true; // (mi-g)
+                case "yuccites": AddYuccites(b, rng, root, size * 0.18f * m, plant); return true; // (mi-g)
+                case "protolepidodendron": AddDrepanophycus(b, rng, root, size * 0.07f * m * 1.25f, plant, true); return true; // (mi-g)
+                case "sporogonites": AddSporogonites(b, rng, root, size * 0.04f * m, plant); return true; // (mi-g2)
+                case "sawdonia": AddMiSpinyZoster(b, rng, root, size * 0.07f * m, plant, 0); return true; // (mi-g2)
+                case "crenaticaulis": AddMiSpinyZoster(b, rng, root, size * 0.07f * m, plant, 1); return true; // (mi-g2)
+                case "serrulacaulis": AddMiSpinyZoster(b, rng, root, size * 0.07f * m, plant, 2); return true; // (mi-g2)
+                case "discalis": AddMiSpinyZoster(b, rng, root, size * 0.07f * m, plant, 3); return true; // (mi-g2)
+                case "gosslingia": AddMiSpinyZoster(b, rng, root, size * 0.07f * m, plant, 4); return true; // (mi-g2)
+                case "tingia": AddTingia(b, rng, root, size * 0.8f * m, plant); return true; // (mi-g2)
+                case "psygmophyllum": AddPsygmophyllum(b, rng, root, size * 0.045f * m, plant); return true; // (mi-g2)
+                case "lobatannularia": AddLobatannularia(b, rng, root, size * 0.09f * m, plant); return true; // (mi-g2)
+                case "eohostimella": AddMiSpinyZoster(b, rng, root, size * 0.07f * m, plant, 5); return true; // (mi-g2)
+                case "ventarura": AddMiSpinyZoster(b, rng, root, size * 0.07f * m, plant, 6); return true; // (mi-g2)
+                case "bathurstia": AddMiSpinyZoster(b, rng, root, size * 0.07f * m, plant, 6); return true; // (mi-g2)
+                case "moresnetia": AddElkinsia(b, rng, root, size * 0.09f * m * 3f, plant); return true; // (mi-g2: cupulate seed fern like Elkinsia)
+                case "taeniocrada": AddTaeniocrada(b, rng, root, size * m, plant); return true; // (mi-g2)
+                case "eviostachya": AddMiWhorledSphen(b, rng, root, size * 0.09f * m, plant, 0); return true; // (mi-g2)
+                case "iridopteris": AddMiWhorledSphen(b, rng, root, size * 0.09f * m, plant, 1); return true; // (mi-g2)
+                case "trizygia": AddMiWhorledSphen(b, rng, root, size * 0.09f * m, plant, 2); return true; // (mi-g2)
+                case "monetianthus": AddMiFloater(b, rng, root, size * m, plant, 0); return true; // (mi-g2)
+                case "microvictoria": AddMiFloater(b, rng, root, size * m, plant, 1); return true; // (mi-g2)
+                case "pluricarpellatia": AddMiFloater(b, rng, root, size * m, plant, 2); return true; // (mi-g2)
+                case "cobbania": AddMiFloater(b, rng, root, size * m, plant, 3); return true; // (mi-g2)
+                case "eichhornia": AddMiFloater(b, rng, root, size * m, plant, 4); return true; // (mi-g2)
+                case "azolla_arctica": AddAzolla(b, rng, root, size * m, plant.Tint); return true; // (mi-g2: a floating fern, no flowers)
+                case "muscites": AddMiLeafyMoss(b, rng, root, size * 0.04f * m, plant, 0); return true; // (mi-g2)
+                case "hepaticites": AddMiLeafyMoss(b, rng, root, size * 0.04f * m, plant, 1); return true; // (mi-g2)
+                case "protosphagnum": AddMiLeafyMoss(b, rng, root, size * 0.04f * m, plant, 2); return true; // (mi-g2)
+                case "naiadita": AddMiLeafyMoss(b, rng, root, size * 0.04f * m, plant, 3); return true; // (mi-g2)
+                case "polysporia": AddMiSmallLycopsid(b, rng, root, size * 0.07f * m, plant, 0); return true; // (mi-g2)
+                case "paurodendron": AddMiSmallLycopsid(b, rng, root, size * 0.07f * m, plant, 1); return true; // (mi-g2)
+                case "oxroadia": AddMiSmallLycopsid(b, rng, root, size * 0.07f * m, plant, 2); return true; // (mi-g2)
+                case "runcaria": AddRuncaria(b, rng, root, size * 0.045f * m, plant); return true; // (mi-g2)
+                case "elkinsia": AddElkinsia(b, rng, root, size * 0.09f * m * 1.2f, plant); return true; // (mi-g)
+                case "drepanophycus": AddDrepanophycus(b, rng, root, size * 0.07f * m * 1.25f, plant); return true; // (mi-g)
+                case "frullania_cretacea": AddFrullania(b, rng, root, size * 0.04f * m, plant); return true; // (mi-g)
+                case "cryptospore_moss": AddCryptophyte(b, rng, root, size * 0.04f * m, plant, 0); return true; // (mi-g)
+                case "tetrad_plant": AddCryptophyte(b, rng, root, size * 0.04f * m, plant, 1); return true; // (mi-g)
+                case "dyad_spore_plant": AddCryptophyte(b, rng, root, size * 0.04f * m, plant, 2); return true; // (mi-g)
+                case "oman_sporangia": AddCryptophyte(b, rng, root, size * 0.04f * m, plant, 3); return true; // (mi-g)
                 default:
                     if (!oldShrub) return false;
                     AddShapedShrub(b, rng, root, size * 0.045f * m, plant.shape); // the form's shape, damped
@@ -8285,13 +8451,13 @@ namespace NaturalHistory.World
         // small leaves ~4-6 mm long, each split into five pointed tips and curving upward, so a stem
         // reads as a slender, bristly bottlebrush; no cones - single sporangia sit on the upper side
         // of ordinary-looking fertile leaves in zones along the upper stems. `s` = Clubmoss scale.
-        static void AddLeclercqia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        static void AddLeclercqia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int nMin = 3, int nMax = 5)
         {
             var up = Vector3.up;
             var leaf = Vary(rng, Color.Lerp(L(LycopsidLeaf), new Color(0.5f, 0.66f, 0.3f), 0.55f), 0.06f);
             var spor = TryColor(plant.fruit, out var fc) ? fc : new Color(0.9f, 0.72f, 0.3f);
             float a0 = Turn(rng);
-            int n = rng.Next(3, 5);
+            int n = rng.Next(nMin, nMax); // colpodexylon passes fewer (mi-g4)
             for (int i = 0; i < n; i++)
             {
                 var d = Around(a0 + i * Mathf.PI * 2f / n + Range(rng, -0.3f, 0.3f));
@@ -10308,16 +10474,16 @@ namespace NaturalHistory.World
         static void AddAsteroxylon(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
         {
             var up = Vector3.up;
-            var leaf = Vary(rng, new Color(0.56f, 0.7f, 0.32f), 0.06f);
+            var leaf = Vary(rng, Color.Lerp(new Color(0.56f, 0.7f, 0.32f), L(Color.white) * 1.15f, 0.8f), 0.06f); // (mi-g: toward the light tint)
             var spor = TryColor(plant.fruit, out var fc) ? fc : new Color(0.9f, 0.76f, 0.32f);
             float a0 = Turn(rng);
             float lift = s * 0.06f;
-            int creep = rng.Next(2, 4);
+            int creep = rng.NextDouble() < 0.75 ? 2 : 3; // (mi-g: was 2-3 evenly; fewer, fuller shoots)
             for (int i = 0; i < creep; i++)
             {
                 var d = Around(a0 + i * Mathf.PI * 2f / creep + Range(rng, -0.4f, 0.4f));
                 float H = s * Range(rng, 0.8f, 1.05f);
-                float w = H * 0.042f;
+                float w = H * 0.062f; // (mi-g: was 0.042, wiry; the brush of leaves is ~1/14 of the height)
                 // the creeping leafy axis, lying just above the ground, with a short side branch
                 var p0 = root + up * lift;
                 var p1 = p0 + (d + Around(Turn(rng)) * 0.25f).normalized * H * Range(rng, 0.35f, 0.5f);
@@ -10373,22 +10539,24 @@ namespace NaturalHistory.World
         static void AsteroShoot(Builder b, System.Random rng, Vector3 a, Vector3 e, float w, Color leaf, bool fertile, Color spor)
         {
             var c = Vary(rng, leaf, 0.05f);
-            Rod(b, a, e, w * 0.5f, w * 0.45f, Tone(c, 0.78f), Tone(c, 0.82f), false);
+            // (mi-g) the overlapping leaf bases read as a green sleeve around the axis, the free leaf
+            // tips standing out of it at ~35 deg; was a dark rod with sparse spines
+            TubeG(b, a, e, w * 0.62f, w * 0.56f, Tone(c, 0.9f), 6);
             var ax = e - a; float L = ax.magnitude; if (L < 1e-6f) return; var an = ax / L;
             var (u, v) = Across(an);
-            float ll = w * 1.6f;
-            int rows = Mathf.Max(2, Mathf.RoundToInt(L / (w * 1.05f)));
+            float ll = w * 1.3f;
+            int rows = Mathf.Max(2, Mathf.RoundToInt(L / (w * 1.1f)));
             float spin = Turn(rng);
             for (int r = 0; r < rows; r++)
             {
                 var p = a + ax * ((r + 0.5f) / rows);
-                for (int k = 0; k < 5; k++)
+                for (int k = 0; k < 6; k++)
                 {
-                    float ang = spin + r * 0.63f + k * 1.2566f + Range(rng, -0.2f, 0.2f);
+                    float ang = spin + r * 0.52f + k * 1.0472f + Range(rng, -0.2f, 0.2f);
                     var o = u * Mathf.Cos(ang) + v * Mathf.Sin(ang);
-                    var ld = (o + an * 0.85f).normalized;
-                    var t = Vector3.Cross(o, an).normalized * w * 0.16f;
-                    var bs = p + o * w * 0.4f;
+                    var ld = (o + an * 1.1f).normalized;
+                    var t = Vector3.Cross(o, an).normalized * w * 0.26f;
+                    var bs = p + o * w * 0.5f;
                     Sheet(b, bs - t, bs + t, bs + ld * ll * Range(rng, 0.85f, 1.15f), (k & 1) == 0 ? c : Tone(c, 0.9f));
                 }
                 if (fertile && r % 3 == 1 && r > rows / 3)
@@ -10416,6 +10584,4217 @@ namespace NaturalHistory.World
                 var c1 = b.Foliage ? color * (0.82f + 0.3f * Hash01(from + d1 * r0 + to)) : color;
                 b.AddSmoothTri(from + d0 * r0, from + d1 * r0, to + d1 * r1, d0, d1, d1, c0, c1, c1, inside);
                 b.AddSmoothTri(from + d0 * r0, to + d1 * r1, to + d0 * r1, d0, d1, d0, c0, c1, c0, inside);
+            }
+        }
+
+        // ---- mi-g: ground species from the model-iterate pass (tools/dossiers/plants/<id>.md) ----
+
+        // Riccardiothallus (mi-g): a low mat of narrow, flat ribbons without a midrib that fork
+        // regularly again and again (Guo et al. 2012; like Riccardia), the ribbons overlapping
+        static void AddRiccardiothallus(Builder b, System.Random rng, Vector3 root, float r, PlantDefinition plant)
+        {
+            var green = Shade(rng, L(new Color(1f, 1f, 0.92f)), 0.06f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(9, 12); i < n; i++)
+            {
+                float a = a0 + i * 2.39996f;
+                var foot = root + Around(a + 1.6f) * r * Range(rng, 0.05f, 0.55f) + Vector3.up * 0.01f * r * i;
+                MiRibbon(b, rng, foot, Around(a + Range(rng, -0.4f, 0.4f)), r * Range(rng, 0.32f, 0.42f), r * Range(rng, 0.11f, 0.14f),
+                         3, Tone(green, Range(rng, 0.88f, 1.1f)), 0.38f);
+            }
+        }
+
+        // One flat, slightly domed ribbon from `foot` along `dir`, `width` across, forking `levels`
+        // more times at about ±`spread` radians; the last forks end in a rounded, notched tip lifted a little
+        static void MiRibbon(Builder b, System.Random rng, Vector3 foot, Vector3 dir, float len, float width, int levels, Color c, float spread, float lift = 0.18f)
+        {
+            var up = Vector3.up;
+            dir.y = 0f; dir.Normalize();
+            var side = new Vector3(-dir.z, 0f, dir.x);
+            var end = foot + dir * len + up * len * (levels == 0 ? lift : lift * 0.22f);
+            float h = width * 0.5f, dome = width * 0.12f;
+            var below = (foot + end) * 0.5f - up * width;
+            for (int k = -1; k <= 1; k += 2)
+                b.AddQuad(foot + up * dome, foot + side * (k * h), end + side * (k * h * 1.05f), end + up * dome,
+                          Tone(c, k < 0 ? 1.05f : 0.95f), below);
+            if (levels > 0)
+            {
+                float s = spread * Range(rng, 0.85f, 1.15f), tw = Range(rng, -0.12f, 0.12f);
+                for (int k = -1; k <= 1; k += 2)
+                    MiRibbon(b, rng, end - dir * h * 0.3f, Quaternion.AngleAxis((k * s + tw) * Mathf.Rad2Deg, up) * dir,
+                             len * Range(rng, 0.72f, 0.9f), width * 0.9f, levels - 1, Tone(c, Range(rng, 1f, 1.05f)), spread, lift);
+                return;
+            }
+            var tip = end + dir * h * 0.75f + up * dome;
+            var notch = end + dir * h * 0.45f + up * dome;
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var e = end + side * (k * h * 1.05f);
+                var round = end + dir * h * 0.6f + side * (k * h * 0.75f);
+                var cc = Tone(c, k < 0 ? 1.08f : 1f);
+                b.AddTri(end + up * dome, e, round, cc, below);
+                b.AddTri(end + up * dome, round, notch, cc, below);
+            }
+        }
+
+        // Frullania (mi-g): flat, creeping, regularly once- to twice-pinnate shoots pressed to
+        // the ground or bark, each axis a chain of two rows of small, round, overlapping leaves;
+        // green to red-brown (Frullania tamarisci, F. eboracensis photos)
+        static void AddFrullania(Builder b, System.Random rng, Vector3 root, float r, PlantDefinition plant)
+        {
+            var green = Shade(rng, L(new Color(1f, 1f, 0.95f)), 0.06f);
+            var brown = new Color(0.40f, 0.22f, 0.15f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(4, 6); i < n; i++)
+            {
+                var c = Color.Lerp(green, brown, Range(rng, 0f, 0.5f));
+                float a = a0 + i * Mathf.PI * 2f / n + Range(rng, -0.3f, 0.3f);
+                var foot = root + Around(a + Mathf.PI) * r * Range(rng, 0.1f, 0.3f) + Vector3.up * 0.01f * r * i;
+                MiLeafyShoot(b, rng, foot, Around(a), r * Range(rng, 1.1f, 1.4f), r * 0.15f, 8, 2, Range(rng, -0.3f, 0.3f), c);
+            }
+        }
+
+        // A creeping leafy shoot from `foot` along `dir`, `len` long, its leaves `leaf` across in two
+        // alternating rows (`pairs` per row), curving by `bend` radians over its length; `orders`
+        // > 1 sends alternate side shoots off at ~55 degrees
+        static void MiLeafyShoot(Builder b, System.Random rng, Vector3 foot, Vector3 dir, float len, float leaf, int pairs, int orders, float bend, Color c)
+        {
+            var up = Vector3.up;
+            dir.y = 0f; dir.Normalize();
+            float step = len / pairs;
+            var p = foot;
+            for (int i = 0; i < pairs; i++)
+            {
+                var d = Quaternion.AngleAxis(bend * Mathf.Rad2Deg * (i + 0.5f) / pairs, up) * dir;
+                var side = new Vector3(-d.z, 0f, d.x);
+                float shrink = Mathf.Lerp(1f, 0.6f, i / (float)pairs);
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    var at = p + d * step * (k < 0 ? 0.25f : 0.75f) + side * (k * leaf * 0.55f * shrink) + up * leaf * 0.08f;
+                    MiRoundLeaf(b, at, (d + side * k * 0.9f).normalized, leaf * shrink, Tone(c, (k < 0 ? 1.06f : 0.94f) * Range(rng, 0.94f, 1.06f)));
+                }
+                if (orders > 1 && i >= 1 && i < pairs - 1 && rng.NextDouble() < 0.8)
+                {
+                    int k = (i & 1) == 0 ? 1 : -1;
+                    var sd = (d * 0.6f + side * k).normalized;
+                    MiLeafyShoot(b, rng, p + d * step * 0.5f, sd, len * Range(rng, 0.3f, 0.42f) * shrink, leaf * 0.85f,
+                                 Mathf.Max(3, pairs / 2), orders - 1, k * Range(rng, 0.1f, 0.3f), Tone(c, Range(rng, 0.95f, 1.08f)));
+                }
+                p += d * step;
+            }
+        }
+
+        // A small round leaf lying almost flat at `at`, pointing along `dir`, `w` across: a domed fan of 5 tris
+        static void MiRoundLeaf(Builder b, Vector3 at, Vector3 dir, float w, Color c)
+        {
+            var up = Vector3.up;
+            var side = new Vector3(-dir.z, 0f, dir.x);
+            var top = at + up * w * 0.16f;
+            var below = at - up * w;
+            Vector3 prev = default;
+            for (int j = 0; j <= 5; j++)
+            {
+                float t = Mathf.PI * (-0.5f + j / 5f) * 1.6f;
+                var e = at + dir * (Mathf.Cos(t) * w * 0.55f) + side * (Mathf.Sin(t) * w * 0.5f) - dir * w * 0.12f;
+                if (j > 0) b.AddTri(top, prev, e, c, below);
+                prev = e;
+            }
+        }
+
+        // The cryptospore plants (mi-g), known from spores and from the minute charred "cryptophytes"
+        // of the Welsh Borderland (Edwards et al. 2014, New Phytol. 202: Partitatheca, Cymbohilarium,
+        // Grisellatheca): a low, pale liverwort-like crust of flat lobes, and over it tiny, leafless
+        // sporophyte axes each ending in a small spore sac. `kind`: 0 cryptospore_moss (axes forking
+        // once, Partitatheca), 1 tetrad_plant (unbranched axes, round sacs), 2 dyad_spore_plant (mostly
+        // crust, a few short axes with flattened, disc-like sacs), 3 oman_sporangia (sacs sitting on
+        // the crust and on very short stalks, with loose sheets of cuticle)
+        static void AddCryptophyte(Builder b, System.Random rng, Vector3 root, float r, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var green = Shade(rng, L(new Color(1f, 1f, 0.95f)), 0.05f);
+            var crust = Color.Lerp(green, CrustDark, 0.35f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(4, 7); i < n; i++)
+            {
+                float a = a0 + i * 2.39996f;
+                var foot = root + Around(a + 1.9f) * r * Range(rng, 0f, 0.35f) + up * 0.008f * r * i;
+                MiRibbon(b, rng, foot, Around(a), r * Range(rng, 0.34f, 0.44f), r * Range(rng, 0.22f, 0.28f), 2,
+                         Color.Lerp(green, crust, Range(rng, 0f, 1f)), 0.5f, 0.06f);
+            }
+            var stalk = Color.Lerp(green, new Color(0.55f, 0.45f, 0.25f), 0.45f);
+            int axes = kind switch { 0 => rng.Next(5, 8), 1 => rng.Next(6, 9), 2 => rng.Next(3, 5), _ => rng.Next(3, 5) };
+            for (int i = 0; i < axes; i++)
+            {
+                var foot = root + Around(Turn(rng)) * r * Range(rng, 0.05f, 0.6f) + up * 0.04f * r;
+                float h = r * (kind switch { 0 => Range(rng, 0.7f, 1.0f), 1 => Range(rng, 0.55f, 0.85f), 2 => Range(rng, 0.3f, 0.45f), _ => Range(rng, 0.12f, 0.3f) });
+                var tip = foot + new Vector3(Range(rng, -0.12f, 0.12f) * r, h, Range(rng, -0.12f, 0.12f) * r);
+                float rad = 0.022f * r;
+                if (kind == 0)
+                {
+                    var fork = Vector3.Lerp(foot, tip, Range(rng, 0.5f, 0.65f));
+                    AddLimb(b, foot, fork, rad, rad * 0.9f, stalk);
+                    var side = Around(Turn(rng)) * h * 0.22f;
+                    for (int k = -1; k <= 1; k += 2)
+                    {
+                        var t2 = tip + side * k;
+                        AddLimb(b, fork, t2, rad * 0.85f, rad * 0.75f, stalk);
+                        SporeBall(b, rng, t2 + up * 0.05f * r, 0.065f * r, 1.25f);
+                    }
+                }
+                else
+                {
+                    AddLimb(b, foot, tip, rad, rad * 0.8f, stalk);
+                    SporeBall(b, rng, tip + up * 0.04f * r, (kind == 2 ? 0.085f : 0.075f) * r, kind == 2 ? 0.55f : 1f);
+                }
+            }
+            if (kind == 3)
+            {
+                for (int i = 0, n = rng.Next(5, 8); i < n; i++) // sacs sitting on the crust
+                    SporeBall(b, rng, root + Around(Turn(rng)) * r * Range(rng, 0.1f, 0.65f) + up * 0.07f * r, 0.07f * r, 0.85f);
+                for (int i = 0, n = rng.Next(2, 4); i < n; i++) // loose, pale sheets of cuticle
+                {
+                    var c = root + Around(Turn(rng)) * r * Range(rng, 0.5f, 0.9f) + up * 0.05f * r;
+                    var rim = Ring(rng, c, r * Range(rng, 0.12f, 0.2f), 5, 0.4f);
+                    var col = Color.Lerp(green, new Color(0.85f, 0.78f, 0.55f), 0.5f);
+                    for (int k = 0; k < rim.Length; k++) b.AddTri(c + up * 0.01f * r, rim[k], rim[(k + 1) % rim.Length], col, c - up);
+                }
+            }
+        }
+
+        // Drepanophycus spinaeformis (mi-g): a thick creeping, rooting rhizome lying on the ground
+        // sends up a row of stout, mostly unbranched upright stems (rarely forking once), clothed
+        // in rather sparse, stiff, sickle-shaped spine leaves curving upward; kidney-shaped spore sacs
+        // sit on some leaves in the upper part (Stubblefield & Banks 1978; Li & Edwards 1995).
+        // `s` = the plant's height scale. `proto`: Protolepidodendron scharyanum (Middle Devonian;
+        // Schweitzer & Giesen 1980): the same creeping-and-upright habit, ~1 cm stems forking more often,
+        // clothed more densely in short leaves forked at the tip, spore sacs on the upper side of some.
+        static void AddDrepanophycus(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, bool proto = false)
+        {
+            var up = Vector3.up;
+            var green = Vary(rng, L(Color.white) * 1.05f, 0.05f);
+            var spor = TryColor(plant.fruit, out var fc) ? fc : new Color(0.85f, 0.66f, 0.3f);
+            float a = Turn(rng);
+            var d = Around(a);
+            float w = s * 0.05f;
+            var p0 = root - d * s * 0.55f + up * w * 0.6f;
+            var p1 = root + d * s * 0.55f + up * w * 0.6f;
+            var bend = Around(a + Mathf.PI * 0.5f) * s * Range(rng, -0.15f, 0.15f);
+            var pm = (p0 + p1) * 0.5f + bend;
+            DrepShoot(b, rng, p0, pm, w * 1.1f, Tone(green, 0.85f), false, spor, proto);
+            DrepShoot(b, rng, pm, p1, w * 1.05f, Tone(green, 0.85f), false, spor, proto);
+            for (int i = 0, n = proto ? rng.Next(2, 4) : rng.Next(2, 5); i < n; i++)
+            {
+                float t = (i + Range(rng, 0.2f, 0.8f)) / n;
+                var foot = t < 0.5f ? Vector3.Lerp(p0, pm, t * 2f) : Vector3.Lerp(pm, p1, t * 2f - 1f);
+                float H = s * Range(rng, 0.55f, 1f);
+                var dir = (up * 4f + Around(Turn(rng))).normalized;
+                var mid = foot + dir * H * 0.55f;
+                DrepShoot(b, rng, foot, mid, w, green, false, spor, proto);
+                if (rng.NextDouble() < (proto ? 0.65 : 0.3))
+                {
+                    var side = Around(Turn(rng));
+                    for (int k = -1; k <= 1; k += 2)
+                        DrepShoot(b, rng, mid, mid + (dir + side * (k * 0.35f)).normalized * H * 0.45f, w * 0.85f, green, true, spor, proto);
+                }
+                else DrepShoot(b, rng, mid, mid + (dir + Around(Turn(rng)) * 0.1f).normalized * H * 0.45f, w * 0.9f, green, true, spor, proto);
+            }
+        }
+
+        // one piece of Drepanophycus axis `w` thick: a green tube with helical rows of 4 stiff, upcurved
+        // spine leaves (each two narrow pieces, ~1.6w long); fertile pieces have spore sacs on some leaves
+        static void DrepShoot(Builder b, System.Random rng, Vector3 a, Vector3 e, float w, Color c, bool fertile, Color spor, bool proto = false)
+        {
+            c = Vary(rng, c, 0.04f);
+            TubeG(b, a, e, w * 0.5f, w * 0.46f, Tone(c, 0.92f), 5);
+            var ax = e - a; float L = ax.magnitude; if (L < 1e-6f) return; var an = ax / L;
+            var (u, v) = Across(an);
+            int rows = Mathf.Max(2, Mathf.RoundToInt(L / (w * (proto ? 1.45f : 1.5f))));
+            float spin = Turn(rng), ll = w * (proto ? 1.2f : 1.7f);
+            for (int r = 0; r < rows; r++)
+            {
+                var p = a + ax * ((r + 0.5f) / rows);
+                for (int k = 0; k < 3; k++)
+                {
+                    float ang = spin + r * 1.047f + k * Mathf.PI * 0.6667f + Range(rng, -0.2f, 0.2f);
+                    var o = u * Mathf.Cos(ang) + v * Mathf.Sin(ang);
+                    var t = Vector3.Cross(o, an).normalized * w * 0.17f;
+                    var bs = p + o * w * 0.42f;
+                    var knee = bs + (o * 1.0f + an * 0.35f).normalized * ll * 0.55f;
+                    var tip = knee + (o * 0.35f + an).normalized * ll * 0.5f; // sickle: curving up toward the tip
+                    var cc = (k & 1) == 0 ? c : Tone(c, 0.9f);
+                    Sheet(b, bs - t, bs + t, knee, cc);
+                    if (proto) // the leaf tip forked in two
+                    {
+                        var fork = (tip - knee).magnitude * 0.6f;
+                        Sheet(b, knee - t * 0.6f, knee + t * 0.6f, tip - t * 1.6f, cc);
+                        Sheet(b, knee - t * 0.6f, knee + t * 0.6f, tip + t * 1.6f + an * fork * 0.1f, cc);
+                    }
+                    else Sheet(b, knee - t * 0.6f, knee + t * 0.6f, tip, cc);
+                    if (fertile && k == 0 && r % 2 == 1)
+                        Bead(b, Vector3.Lerp(bs, knee, 0.6f) + an * w * 0.25f, new Vector3(w * 0.36f, w * 0.22f, w * 0.36f), Vary(rng, spor, 0.07f), an, 0);
+                }
+            }
+        }
+
+        // Elkinsia polymorpha (mi-g; Rothwell, Scheckler & Gillespie 1989, Serbet & Rothwell 1992):
+        // the oldest seed plant. Sterile fronds as the early seed ferns' (Sphenopteridium-type: a
+        // rachis forking mid-frond into two lacy bipinnate arms), plus one or two fertile fronds:
+        // naked axes forking dichotomously three times, every tip a small cupule of 4 spreading lobes
+        // around a pale ovule. `s` = frond length.
+        static void AddElkinsia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            AddSphenopteridium(b, rng, root, s, plant);
+            var up = Vector3.up;
+            var stalk = new Color(0.42f, 0.42f, 0.26f);
+            var cup = TryColor(plant.fruit, out var fc) ? fc : new Color(0.62f, 0.56f, 0.3f);
+            for (int i = 0, n = rng.NextDouble() < 0.7 ? 1 : 2; i < n; i++)
+            {
+                var az = Around(Turn(rng));
+                var foot = root + az * 0.03f * s + up * 0.02f * s;
+                var dir = (az * 0.5f + up).normalized;
+                ElkFork(b, rng, foot, dir, s * 0.3f, s * 0.012f, 2, stalk, cup);
+            }
+        }
+
+        static void ElkFork(Builder b, System.Random rng, Vector3 a, Vector3 dir, float len, float r, int levels, Color stalk, Color cup)
+        {
+            var e = a + dir * len;
+            Rod(b, a, e, r, r * 0.85f, stalk, stalk, false);
+            if (levels > 0)
+            {
+                var side = Vector3.Cross(dir, Around(Turn(rng))).normalized;
+                for (int k = -1; k <= 1; k += 2)
+                    ElkFork(b, rng, e, (dir + side * (k * 0.5f)).normalized, len * 0.62f, r * 0.8f, levels - 1, stalk, cup);
+                return;
+            }
+            // the cupule: 4 lobes spreading from the tip like a little crown, the ovule inside
+            var (u, v) = Across(dir);
+            float c = len * 0.75f;
+            for (int k = 0; k < 4; k++)
+            {
+                float ang = k * Mathf.PI * 0.5f;
+                var o = u * Mathf.Cos(ang) + v * Mathf.Sin(ang);
+                var t = Vector3.Cross(o, dir).normalized * c * 0.22f;
+                Sheet(b, e - t, e + t, e + (dir + o * 0.45f).normalized * c, Tone(cup, k % 2 == 0 ? 1f : 0.9f));
+            }
+            Bead(b, e + dir * c * 0.4f, new Vector3(c * 0.2f, c * 0.35f, c * 0.2f), new Color(0.82f, 0.78f, 0.55f), dir, 0);
+        }
+
+        // Sporogonites exuberans (mi-g2; Halle 1916, Early Devonian of Norway; Andersson et al.): a
+        // moss-like plant of many straight, parallel, unbranched stalks up to ~5 cm tall rising from a
+        // flat, thin basal sheet (the presumed gametophyte), each ending in one elongate club-shaped,
+        // longitudinally ribbed capsule ~1/7 of the stalk. `r` = Moss scale.
+        static void AddSporogonites(Builder b, System.Random rng, Vector3 root, float r, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var green = Vary(rng, L(Color.white) * 0.9f, 0.05f);
+            Thallus(b, rng, root, r * 1.1f, rng.Next(3, 5), green);
+            var stalk = new Color(0.62f, 0.56f, 0.34f);
+            var cap = TryColor(plant.fruit, out var fc) ? fc : new Color(0.75f, 0.48f, 0.2f);
+            var lean = Around(Turn(rng)) * 0.08f;
+            for (int i = 0, n = rng.Next(8, 14); i < n; i++)
+            {
+                var foot = root + Around(Turn(rng)) * Range(rng, 0f, 0.45f) * r + Vector3.up * 0.03f * r;
+                float h = r * Range(rng, 0.8f, 1.5f);
+                var dir = (up + lean + Around(Turn(rng)) * 0.06f).normalized;
+                var tip = foot + dir * h;
+                Rod(b, foot, tip, r * 0.016f, r * 0.012f, Vary(rng, stalk, 0.06f), stalk, false);
+                float cl = h * Range(rng, 0.13f, 0.17f);
+                Bead(b, tip + dir * cl * 0.5f, new Vector3(cl * 0.3f, cl * 0.55f, cl * 0.3f), Vary(rng, cap, 0.07f), dir, 0);
+            }
+        }
+
+        // Spiny and toothed zosterophylls (mi-g2), `s` = Clubmoss scale. Slender leafless axes rising
+        // from a creeping base, forking unequally (pseudomonopodial, K/H-branching) two or three times,
+        // the sterile tips rolled into fiddlehead coils, kidney-shaped sporangia on short stalks
+        // standing out from the axis below the fertile tips.
+        //   kind 0 Sawdonia ornata (Hueber 1971, Gaspé/Wales): axes ~2-3 mm wide prickled all round with
+        //          dense spines ~1-3 mm, sporangia scattered singly, 30-40 cm tall.
+        //   kind 1 Crenaticaulis verruculosus (Banks & Davis 1969): two opposite rows of short teeth
+        //          (the crenulate flanks), sporangia in two rows on one side.
+        //   kind 2 Serrulacaulis furcatus (Hueber & Banks 1979): two rows of sharp teeth along the axis
+        //          flanks, sporangia in two rows on the inner side of the fertile tip.
+        //   kind 3 Discalis longistipa (Hao 1989, Posongchong Fm): spiny all round like Sawdonia, the
+        //          sporangia on long stalks in a loose spike.
+        //   kind 4 Gosslingia breconensis (Heard 1927, Edwards 1970, Senni Beds, Wales): smooth naked axes
+        //          to ~5 mm wide with an axillary tubercle below each fork, kidney sporangia scattered singly
+        //          (also Ventarura lyonii, Rhynie chert: smooth, H-branching, coiled tips, lateral kidney sporangia).
+        //   kind 6 Bathurstia denticulata (Hueber 1972, Early Devonian, Bathurst Island): axes with two rows of
+        //          tiny teeth, fertile tips a dense spike of kidney sporangia in two rows.
+        //   kind 5 Eohostimella heathana (Schopf et al. 1966, Llandovery, Maine): slender, smooth, dichotomous
+        //          upright axes with sparse tiny spines, some tips ending in small sporangium clusters.
+        static void AddMiSpinyZoster(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var green = Color.Lerp(Vary(rng, L(Color.white) * 0.85f, 0.05f), new Color(0.42f, 0.46f, 0.24f), 0.25f);
+            var spor = TryColor(plant.fruit, out var fc) ? fc : new Color(0.88f, 0.6f, 0.18f);
+            float a0 = Turn(rng);
+            var feet = new List<Vector3>();
+            for (int i = 0, nr = rng.Next(2, 4); i < nr; i++) // the creeping base, rooting along the ground
+            {
+                var d = Around(a0 + i * 2.1f);
+                var a = root - d * s * 0.15f + Around(a0 + 1.57f) * s * (i - 1) * 0.07f + up * s * 0.005f;
+                var e = a + d * s * Range(rng, 0.28f, 0.36f);
+                var c = Color.Lerp(green, new Color(0.4f, 0.34f, 0.22f), 0.45f);
+                Rod(b, a, e, s * 0.01f, s * 0.009f, c, c, false);
+                feet.Add(Vector3.Lerp(a, e, Range(rng, 0.3f, 0.7f)));
+            }
+            foreach (var f in feet)
+            {
+                var lean = (up + Around(Turn(rng)) * Range(rng, 0.05f, 0.18f)).normalized;
+                SpinyAxis(b, rng, f, lean, s * Range(rng, 0.32f, 0.44f), s * 0.016f, 2, green, spor, s, kind);
+            }
+        }
+
+        static void SpinyAxis(Builder b, System.Random rng, Vector3 a, Vector3 dir, float len, float r, int depth, Color c, Color spor, float s, int kind)
+        {
+            var up = Vector3.up;
+            var bend = (dir + Around(Turn(rng)) * 0.1f).normalized;
+            var e = a + bend * len;
+            Rod(b, a, e, r, r * 0.85f, c, c, false);
+            var (u, v) = Across(dir);
+            bool rows = kind == 1 || kind == 2 || kind == 6;
+            // spines all round (Sawdonia, Discalis) or two rows of teeth along the flanks
+            int ns = kind == 4 || kind == 6 ? 0 : kind == 5 ? 4 : rows ? 8 : 7;
+            float spin = Turn(rng);
+            for (int k = 0; k < ns; k++)
+            {
+                float t = (k + 0.5f) / ns;
+                var at = Vector3.Lerp(a, e, t);
+                Vector3 o;
+                if (rows) o = (k % 2 == 0 ? u : -u);
+                else { float ang = spin + k * 2.39996f; o = u * Mathf.Cos(ang) + v * Mathf.Sin(ang); }
+                float sl = kind == 5 || kind == 6 ? r * 0.9f : rows ? (kind == 1 ? r * 1.3f : r * 2f) : r * 2.6f;
+                var tip = at + (o + dir * 0.5f).normalized * (r + sl);
+                var w = dir * sl * (rows ? 0.45f : 0.25f);
+                Sheet(b, at - w, at + w, tip, Tone(c, 0.92f));
+            }
+            if (depth > 0)
+            {
+                var side = Vector3.Cross(dir, Around(Turn(rng))).normalized;
+                float k = Range(rng, 0.5f, 0.75f);
+                if (kind == 4) Bead(b, e - dir * r * 1.5f + side * r * 1.2f, Vector3.one * r * 0.8f, Tone(c, 0.9f), dir, 0); // the axillary tubercle
+                SpinyAxis(b, rng, e, (dir + side * k * 0.25f).normalized, len * Range(rng, 0.75f, 0.9f), r * 0.85f, depth - 1, c, spor, s, kind);
+                SpinyAxis(b, rng, e, (dir - side * k * 0.6f).normalized, len * Range(rng, 0.55f, 0.7f), r * 0.8f, depth - 1, c, spor, s, kind);
+                return;
+            }
+            if (kind == 5) // Eohostimella: straight tips, some ending in a small cluster of sporangia
+            {
+                if (rng.NextDouble() < 0.4)
+                    for (int k = 0; k < 4; k++)
+                        Bead(b, e + (dir + Around(Turn(rng)) * 0.5f).normalized * r * 2.2f, new Vector3(r * 1.3f, r * 2.2f, r * 1.3f), Vary(rng, spor, 0.08f), dir, 0);
+                return;
+            }
+            bool fertile = rng.NextDouble() < (kind == 4 || kind == 6 ? 0.7 : 0.45);
+            if (fertile)
+            {
+                // sporangia along the last part of the axis, each kidney-shaped on a short stalk
+                var face = Vector3.Cross(dir, u).normalized; // the side the rows face (kinds 1, 2)
+                for (int k = 0, n = kind == 6 ? rng.Next(5, 7) : rng.Next(3, 6); k < n; k++)
+                {
+                    float t = (kind == 6 ? 0.55f : 0.35f) + (kind == 6 ? 0.42f : 0.6f) * k / (n - 1f);
+                    var at = Vector3.Lerp(a, e, t);
+                    Vector3 o = kind == 1 || kind == 2 || kind == 6 ? (face + (k % 2 == 0 ? u : -u) * 0.7f).normalized
+                                                        : Around(Turn(rng));
+                    float stalk = kind == 3 ? s * 0.035f : s * 0.012f;
+                    var st = at + (o + dir * 0.6f).normalized * (r + stalk);
+                    Rod(b, at, st, r * 0.4f, r * 0.35f, c, c, false);
+                    float sr = s * 0.016f;
+                    var axis = (st - at).normalized;
+                    Bead(b, st + axis * sr * 0.4f, new Vector3(sr * 1.15f, sr * 0.75f, sr * 0.45f), Vary(rng, spor, 0.08f),
+                         Quaternion.LookRotation(axis, dir), 0);
+                }
+            }
+            // the tip rolled into a coil
+            var sideC = Around(Turn(rng));
+            float cl = len * 0.16f;
+            var p = e; var d = dir;
+            for (int k = 0; k < 3; k++)
+            {
+                d = Quaternion.AngleAxis(70f, Vector3.Cross(d, sideC).normalized) * d;
+                var q = p + d * cl * (1f - k * 0.18f);
+                Rod(b, p, q, r * (0.85f - k * 0.15f), r * (0.7f - k * 0.15f), c, c, false);
+                p = q;
+            }
+        }
+
+        // Tingia (mi-g2; T. unita whole plant, Wang 2006, Wang et al. 2021 Rev. Palaeobot. Palynol. 294:
+        // 104204; T. carbonica slabs): a noeggerathialean small tree of the Early Permian Wuda peat swamps,
+        // a slender unbranched stem crowned by a rosette of arching, once-pinnate leafy shoots and long
+        // cylindrical strobili. Each shoot carries four rows of linear leaves (~15 x 80 mm) toothed at the
+        // tip: two rows of large ones spreading on top, two rows of small ones beneath. The strobili are
+        // > 20 cm long and ~2 cm wide on ~7 cm stalks, sporophylls in whorls of 8-10. `s` = Cycad scale.
+        static void AddTingia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white) * 0.85f, 0.05f);
+            var bark = new Color(0.36f, 0.31f, 0.24f);
+            var cone = TryColor(plant.fruit, out var fc) ? Color.Lerp(fc, bark, 0.35f) : new Color(0.6f, 0.45f, 0.26f);
+            float H = s * Range(rng, 0.2f, 0.3f);
+            var top = root + up * H + Around(Turn(rng)) * H * 0.05f;
+            AddLimb(b, root - up * 0.01f * s, top, 0.02f * s, 0.014f * s, bark);
+            float a0 = Turn(rng);
+            int n = rng.Next(7, 10);
+            for (int i = 0; i < n; i++)
+            {
+                var az = Around(a0 + i * Mathf.PI * 2f / n + Range(rng, -0.15f, 0.15f));
+                float rise = Range(rng, 0.25f, 0.7f), len = s * Range(rng, 0.14f, 0.18f);
+                var d0 = (az * Mathf.Cos(rise) + up * Mathf.Sin(rise)).normalized;
+                // the shoot arches out and down: 3 segments
+                var pts = new Vector3[4];
+                pts[0] = top;
+                var d = d0;
+                for (int k = 1; k < 4; k++)
+                {
+                    d = (d - up * 0.28f).normalized;
+                    pts[k] = pts[k - 1] + d * len / 3f;
+                }
+                for (int k = 0; k < 3; k++) Rod(b, pts[k], pts[k + 1], s * 0.004f, s * 0.003f, Tone(leaf, 0.8f), leaf, false);
+                var side = Vector3.Cross(up, az).normalized;
+                for (int j = 0; j < 6; j++)
+                {
+                    float t = 0.12f + 0.85f * j / 5f;
+                    int seg = Mathf.Min(2, (int)(t * 3f));
+                    var at = Vector3.Lerp(pts[seg], pts[seg + 1], t * 3f - seg);
+                    var along = (pts[seg + 1] - pts[seg]).normalized;
+                    float ll = s * 0.05f * Mathf.Lerp(1f, 0.6f, t);
+                    for (int k = -1; k <= 1; k += 2)
+                    {
+                        // the large upper leaves, spread flat and a little forward
+                        Blade(b, at, side * k + along * 0.5f + up * 0.15f, ll, s * 0.011f, ll * 0.1f, Vary(rng, leaf, 0.05f), LeafCut.Strap);
+                        // the small lower leaves, angled down
+                        Sliver(b, at, at + (side * k * 0.7f + along * 0.5f - up * 0.5f).normalized * ll * 0.45f, s * 0.006f, Tone(leaf, 0.85f));
+                    }
+                }
+            }
+            for (int i = 0, m = rng.Next(2, 5); i < m; i++)
+            {
+                var az = Around(Turn(rng));
+                var st = top + (az * 0.5f + up).normalized * s * 0.025f;
+                AddLimb(b, top, st, 0.003f * s, 0.003f * s, bark);
+                var dir = (az * 0.25f + up).normalized;
+                float cl = s * Range(rng, 0.07f, 0.09f), cr = s * 0.007f;
+                var (u, v) = Across(dir);
+                AddLimb(b, st, st + dir * cl, cr * 0.9f, cr * 0.7f, Tone(cone, 0.85f));
+                for (int k = 0; k < 4; k++) // whorls of sporophylls: rings standing out of the cylinder
+                    Bead(b, st + dir * cl * (k + 0.5f) / 4f, new Vector3(cr * 1.15f, cl / 14f, cr * 1.15f), Tone(cone, k % 2 == 0 ? 1f : 0.9f), dir, 0);
+            }
+        }
+
+        // Psygmophyllum (mi-g2; P. expansum, P. cuneifolium, Naugolnykh 2007 Paleont. J. 41: 815; Permian
+        // Angara and North China): known mostly from its leaves - broad fans, wedge-shaped at the base,
+        // deeply cut into a few narrow wedge lobes with fine fanning veins, like a deeply split ginkgo
+        // leaf, on a short stalk. Drawn (habit inferred, as for the ginkgophyte reconstructions) as a
+        // low woody shrub of a few rising shoots with fan leaves set spirally along them. `s` = Shrub scale.
+        static void AddPsygmophyllum(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white) * 0.85f, 0.05f);
+            var bark = new Color(0.38f, 0.32f, 0.24f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+            {
+                float tilt = Range(rng, 0.2f, 0.6f);
+                var az = Around(a0 + i * 2.39996f);
+                var dir = (up * Mathf.Cos(tilt) + az * Mathf.Sin(tilt)).normalized;
+                float len = s * Range(rng, 0.3f, 0.42f);
+                var mid = root + az * s * 0.02f + dir * len * 0.5f + Around(Turn(rng)) * len * 0.05f;
+                var tip = mid + (dir + up * 0.3f).normalized * len * 0.5f;
+                Rod(b, root + az * s * 0.02f, mid, s * 0.009f, s * 0.007f, bark, bark, false);
+                Rod(b, mid, tip, s * 0.007f, s * 0.004f, bark, bark, false);
+                int nl = rng.Next(8, 11);
+                for (int k = 0; k < nl; k++)
+                {
+                    float t = 0.2f + 0.8f * k / (nl - 1f);
+                    var at = t < 0.5f ? Vector3.Lerp(root, mid, t * 2f) : Vector3.Lerp(mid, tip, t * 2f - 1f);
+                    var out_ = Around(Turn(rng) + k * 2.39996f);
+                    var ldir = (out_ + up * Range(rng, 0.3f, 0.8f)).normalized;
+                    PsygmoLeaf(b, rng, at, ldir, s * Range(rng, 0.1f, 0.13f), Vary(rng, leaf, 0.06f));
+                }
+            }
+        }
+
+        // One fan leaf from `at` along `dir`: a short stalk, then 4-7 narrow wedge lobes spread over ~110°
+        static void PsygmoLeaf(Builder b, System.Random rng, Vector3 at, Vector3 dir, float len, Color c)
+        {
+            var side = Vector3.Cross(Vector3.up, dir);
+            side = side.sqrMagnitude < 1e-4f ? Vector3.right : side.normalized;
+            var face = Vector3.Cross(dir, side).normalized;
+            if (face.y < 0f) face = -face;
+            var foot = at + dir * len * 0.25f;
+            Sliver(b, at, foot, len * 0.05f, Tone(c, 0.85f));
+            int lobes = rng.Next(4, 7);
+            float spread = Range(rng, 1.6f, 2.1f);
+            for (int k = 0; k < lobes; k++)
+            {
+                float t = lobes > 1 ? k / (lobes - 1f) - 0.5f : 0f;
+                float a = t * spread;
+                var d = (dir * Mathf.Cos(a) + side * Mathf.Sin(a) - face * 0.15f * Mathf.Abs(t)).normalized;
+                float l = len * 0.75f * Range(rng, 0.85f, 1.05f);
+                var w = Vector3.Cross(face, d).normalized * l * spread / lobes * 0.45f;
+                var tip = foot + d * l;
+                var col = Tone(c, Range(rng, 0.94f, 1.05f));
+                Sheet(b, foot, tip - w, tip + w, col); // a narrow wedge, broad and squarish at its end
+                Sheet(b, tip - w, tip + d * l * 0.06f, tip + w, col);
+            }
+        }
+
+        // Lobatannularia (mi-g2; L. sinensis, L. ensifolia, L. linjiaensis slabs; Kawasaki 1927, Halle
+        // 1927; Permian-Triassic Cathaysia): calamitalean shoots whose branches lie in one plane, each
+        // node of a branch with a flat whorl of linear leaves split into two lobes, one either side of the
+        // branch, fanning like a split wheel (the leaves facing the branch tip shorter). Drawn as a clump of
+        // 2-3 jointed upright stems with opposite branches in one plane at the upper nodes, a lobed leaf
+        // whorl at each branch node and at the stem nodes, a slender cone on some tips. `s` = Horsetail scale.
+        static void AddLobatannularia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white) * 0.85f, 0.05f);
+            var stem = Tone(leaf, 0.82f);
+            var joint = Tone(leaf, 0.55f);
+            var cone = TryColor(plant.fruit, out var fc) ? fc : new Color(0.85f, 0.7f, 0.32f);
+            for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+            {
+                var foot = root + Around(Turn(rng)) * Range(rng, 0f, 0.25f) * s;
+                float H = s * Range(rng, 0.6f, 0.85f);
+                var lean = (up + Around(Turn(rng)) * 0.08f).normalized;
+                float plane = Turn(rng);
+                const int nodes = 5;
+                var prev = foot;
+                for (int k = 1; k <= nodes; k++)
+                {
+                    var at = foot + lean * H * k / nodes;
+                    Rod(b, prev, at, s * Mathf.Lerp(0.018f, 0.01f, k / (float)nodes), s * Mathf.Lerp(0.016f, 0.009f, k / (float)nodes), stem, joint, true);
+                    prev = at;
+                    if (k >= 3 && k < nodes)
+                        for (int sg = -1; sg <= 1; sg += 2)
+                        {
+                            var bd = (Around(plane + (sg < 0 ? Mathf.PI : 0f) + (k % 2) * 0.35f) + up * 0.45f).normalized;
+                            float bl = s * Mathf.Lerp(0.3f, 0.2f, (k - 3) / 2f);
+                            var b1 = at + bd * bl * 0.4f;
+                            var b2 = b1 + (bd + up * 0.15f).normalized * bl * 0.35f;
+                            var b3 = b2 + (bd + up * 0.3f).normalized * bl * 0.25f;
+                            Rod(b, at, b1, s * 0.007f, s * 0.006f, stem, joint, false);
+                            Rod(b, b1, b3, s * 0.006f, s * 0.004f, stem, joint, false);
+                            LobedWhorl(b, rng, b1, bd, s * 0.11f, leaf);
+                            LobedWhorl(b, rng, b2, bd, s * 0.09f, leaf);
+                            LobedWhorl(b, rng, b3, bd, s * 0.07f, leaf);
+                        }
+                    
+                }
+                if (rng.NextDouble() < 0.5) Strobilus(b, rng, prev, lean, s * 0.1f, s * 0.018f, Vary(rng, cone, 0.08f));
+                else LobedWhorl(b, rng, prev, Around(plane), s * 0.05f, leaf);
+            }
+        }
+
+        // A flat, two-lobed leaf whorl at `at` round a branch running along `dir`: linear leaves fanning to
+        // either side, the ones turned toward the branch tip shorter
+        static void LobedWhorl(Builder b, System.Random rng, Vector3 at, Vector3 dir, float len, Color c)
+        {
+            var up = Vector3.up;
+            var fwd = new Vector3(dir.x, 0f, dir.z);
+            fwd = fwd.sqrMagnitude < 1e-6f ? Vector3.forward : fwd.normalized;
+            var side = Vector3.Cross(up, fwd);
+            for (int sg = -1; sg <= 1; sg += 2)
+                for (int k = 0; k < 6; k++)
+                {
+                    float a = Mathf.Lerp(-1.1f, 1.1f, k / 5f); // across the lobe, from the base side to the tip side
+                    var d = (side * sg * Mathf.Cos(a) + fwd * Mathf.Sin(a)).normalized;
+                    float l = len * Mathf.Lerp(1f, 0.6f, Mathf.Clamp01(a / 1.1f)) * Range(rng, 0.9f, 1.05f);
+                    var w = Vector3.Cross(up, d) * len * 0.07f;
+                    Sheet(b, at + w, at - w, at + d * l + up * l * 0.05f, Tone(c, Range(rng, 0.94f, 1.05f)));
+                }
+        }
+
+        // Taeniocrada (mi-g2; T. decheniana, Kräusel & Weyland 1930, Early Devonian Rhineland): a plant of
+        // shallow water with flat, ribbon-like axes several mm to ~2 cm wide, each with a darker central
+        // strand, forking dichotomously, partly floating and partly rising out of the water, the upper
+        // ribbons ending in loose clusters of elongate sporangia on short branches. `s` = Reed scale.
+        static void AddTaeniocrada(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var green = Vary(rng, L(Color.white) * 0.85f, 0.05f);
+            var spor = TryColor(plant.fruit, out var fc) ? fc : new Color(0.85f, 0.62f, 0.2f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(3, 5); i < n; i++)
+            {
+                var az = Around(a0 + i * 2.39996f);
+                bool rising = i % 3 != 2;
+                float tilt = rising ? Range(rng, 0.05f, 0.3f) : Range(rng, 1.25f, 1.45f); // some lie on the water
+                var dir = (up * Mathf.Cos(tilt) + az * Mathf.Sin(tilt)).normalized;
+                Ribbon(b, rng, root + az * s * 0.01f, dir, s * Range(rng, 0.08f, 0.11f), s * 0.024f, 2, green, spor, s);
+            }
+        }
+
+        static void Ribbon(Builder b, System.Random rng, Vector3 a, Vector3 dir, float len, float w, int depth, Color c, Color spor, float s)
+        {
+            var up = Vector3.up;
+            var e = a + (dir + Around(Turn(rng)) * 0.08f).normalized * len;
+            var flat = Vector3.Cross(dir, up);
+            if (flat.sqrMagnitude < 1e-4f) flat = Vector3.right;
+            flat = Quaternion.AngleAxis(Range(rng, -40f, 40f), dir) * flat.normalized; // ribbons twist a little
+            var w0 = flat * w * 0.5f; var w1 = flat * w * 0.42f;
+            Sheet(b, a - w0, a + w0, e + w1, c);
+            Sheet(b, a - w0, e + w1, e - w1, Tone(c, 0.95f));
+            if (depth > 0)
+            {
+                float k = Range(rng, 0.3f, 0.5f);
+                var side = flat.normalized;
+                Ribbon(b, rng, e, (dir + side * k).normalized, len * 0.9f, w * 0.84f, depth - 1, c, spor, s);
+                Ribbon(b, rng, e, (dir - side * k).normalized, len * 0.9f, w * 0.84f, depth - 1, c, spor, s);
+                return;
+            }
+            if (dir.y > 0.5f && rng.NextDouble() < 0.6) // a fertile tip: a loose cluster of elongate sporangia
+                for (int j = 0; j < 4; j++)
+                {
+                    var d = (dir + Around(Turn(rng)) * 0.7f).normalized;
+                    var st = e + d * s * 0.012f;
+                    Sliver(b, e, st, w * 0.25f, Tone(c, 0.9f));
+                    Bead(b, st + d * s * 0.008f, new Vector3(s * 0.004f, s * 0.009f, s * 0.004f), Vary(rng, spor, 0.08f), d, 0);
+                }
+        }
+
+        // Whorled early sphenopsids and iridopterids (mi-g2), `s` = Horsetail scale.
+        //   kind 0 Eviostachya hoegii (Stockmans 1948, Givetian Belgium; Leclercq 1957): upright jointed axes
+        //          with whorls of 3 slender, repeatedly forked branchlets at the nodes, terminal cones whose
+        //          whorled sporangiophores make them look ringed.
+        //   kind 1 Iridopteris eriensis (Arnold 1940; Stein 1982, Givetian New York): upright axes with whorls
+        //          of 4-5 slender ultimate appendages that fork once or twice, curled at the tips; no cones.
+        //   kind 2 Trizygia speciosa (Royle 1839; Permian Gondwana/Cathaysia sphenophyll): slender, jointed,
+        //          scrambling stems with flat whorls of 6 wedge leaves in three unequal pairs (two big, two
+        //          middle, two small), like a three-armed propeller.
+        static void AddMiWhorledSphen(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white) * 0.85f, 0.05f);
+            var stem = Tone(leaf, 0.82f);
+            var joint = Tone(leaf, 0.55f);
+            var cone = TryColor(plant.fruit, out var fc) ? fc : new Color(0.85f, 0.7f, 0.32f);
+            for (int i = 0, n = rng.Next(kind == 2 ? 3 : 2, kind == 2 ? 5 : 4); i < n; i++)
+            {
+                var foot = root + Around(Turn(rng)) * Range(rng, 0f, 0.22f) * s;
+                float H = s * Range(rng, 0.55f, 0.8f) * (kind == 2 ? 0.85f : 1f);
+                float tilt = kind == 2 ? Range(rng, 0.5f, 1f) : Range(rng, 0f, 0.15f); // trizygia leans and scrambles
+                var lean = (up * Mathf.Cos(tilt) + Around(Turn(rng)) * Mathf.Sin(tilt)).normalized;
+                int nodes = kind == 2 ? 6 : kind == 0 ? 4 : 5;
+                var prev = foot; var d = lean;
+                float spin = Turn(rng);
+                for (int k = 1; k <= nodes; k++)
+                {
+                    if (kind == 2) d = (d - up * 0.06f + Around(Turn(rng)) * 0.06f).normalized; // the arching stem
+                    var at = prev + d * H / nodes;
+                    Rod(b, prev, at, s * Mathf.Lerp(0.014f, 0.008f, k / (float)nodes), s * Mathf.Lerp(0.013f, 0.007f, k / (float)nodes), stem, joint, true);
+                    prev = at;
+                    if (k == nodes && kind == 0) break;
+                    float wl = s * Mathf.Lerp(0.16f, 0.09f, k / (float)nodes) * (kind == 1 ? 1.3f : 1f);
+                    if (kind == 2)
+                    {
+                        // three pairs of wedge leaves, flat, big - middle - small
+                        float t0 = spin + k * 0.5f;
+                        for (int j = 0; j < 6; j++)
+                        {
+                            float ang = t0 + (j / 2) * 2.094f + (j % 2 == 0 ? -0.25f : 0.25f);
+                            float ll = s * 0.1f * (j / 2 == 0 ? 1f : j / 2 == 1 ? 0.75f : 0.5f);
+                            var ld = (Around(ang) + up * 0.15f).normalized;
+                            var side = Vector3.Cross(up, ld) * ll * 0.32f;
+                            var tip = at + ld * ll;
+                            Sheet(b, at, tip + side, tip - side, Tone(leaf, Range(rng, 0.95f, 1.05f)));
+                        }
+                        continue;
+                    }
+                    int nb = kind == 0 ? 3 : 4;
+                    for (int j = 0; j < nb; j++)
+                    {
+                        var bd = (Around(spin + k * 0.6f + j * Mathf.PI * 2f / nb) + up * 0.9f).normalized;
+                        var m1 = at + bd * wl * 0.45f;
+                        Sliver(b, at, m1, s * 0.018f, leaf);
+                        var side = Vector3.Cross(bd, up).normalized;
+                        for (int f = -1; f <= 1; f += 2) // forking once (twice in Eviostachya), the tips curling in Iridopteris
+                        {
+                            var fd = (bd + side * f * 0.45f).normalized;
+                            var m2 = m1 + fd * wl * 0.35f;
+                            Sliver(b, m1, m2, s * 0.014f, leaf);
+                            if (kind == 0)
+                                for (int g = -1; g <= 1; g += 2)
+                                    Sliver(b, m2, m2 + (fd + side * g * 0.4f + up * 0.2f).normalized * wl * 0.25f, s * 0.011f, leaf);
+                            else
+                                Sliver(b, m2, m2 + (fd - up * 0.7f).normalized * wl * 0.22f, s * 0.011f, Tone(leaf, 0.9f));
+                        }
+                    }
+                }
+                if (kind == 0) // the terminal cone, ringed by its whorled sporangiophores
+                {
+                    var c = Vary(rng, cone, 0.08f);
+                    AddLimb(b, prev, prev + lean * s * 0.12f, s * 0.018f, s * 0.012f, Tone(c, 0.85f));
+                    for (int k = 0; k < 4; k++)
+                        Bead(b, prev + lean * s * 0.12f * (k + 0.5f) / 4f, new Vector3(s * 0.024f, s * 0.01f, s * 0.024f), Tone(c, k % 2 == 0 ? 1f : 0.9f), lean, 0);
+                }
+            }
+        }
+
+        // Floating aquatics of the WaterLily form drawn by id (mi-g2). The form's shared drawing
+        // (AddWaterLilies) colours its flowers with the plant's tint, which for these is a leaf green, so
+        // their flowers came out green with dark sepals; here each uses its blossom colour and its own habit.
+        //   kind 0 Monetianthus mirus (Friis et al. 2009) and kind 1 Microvictoria svitkoana (Gandolfo et al.
+        //          2004): known only from tiny charcoalified flowers; drawn as notched floating pads (inferred
+        //          from living Nymphaeales; Microvictoria's pads with Victoria's upturned rim) with cream
+        //          many-tepalled flowers.
+        //   kind 2 Pluricarpellatia peltata (Mohr et al. 2008, Crato Fm): Cabombaceae with round peltate floating
+        //          leaves (stalk at the centre, no notch) and small six-tepalled flowers held just above the water.
+        //   kind 3 Cobbania corrugata (Stockey et al. 2007, Dinosaur Park Fm): Pistia-like floating rosettes of
+        //          ribbed, wrinkled obovate leaves joined by runners.
+        //   kind 4 water hyacinth (Pontederia crassipes): rosettes of glossy round leaves on swollen spongy
+        //          stalks, and spikes of lilac flowers with a yellow-spotted upper lobe.
+        static void AddMiFloater(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var bloom = TryColor(plant.blossom, out var bc) ? bc : new Color(0.97f, 0.94f, 0.9f);
+            var green = Vary(rng, L(new Color(0.3f, 0.55f, 0.28f)), 0.06f);
+            if (kind <= 1)
+            {
+                for (int i = rng.Next(4, 7); i > 0; i--)
+                {
+                    var c = root + new Vector3(Range(rng, -0.055f, 0.055f), 0.004f, Range(rng, -0.055f, 0.055f)) * size;
+                    float r = Range(rng, 0.02f, 0.032f) * size;
+                    MiLilyPad(b, rng, c, r, Shade(rng, new Color(0.24f, 0.5f, 0.24f), 0.08f));
+                    if (kind == 1) // Victoria-like: the rim turned up
+                        for (int k = 0; k < 14; k++)
+                        {
+                            var d0 = Around(k * Mathf.PI / 7f); var d1 = Around((k + 1) * Mathf.PI / 7f);
+                            Sheet(b, c + d0 * r, c + d1 * r, c + d0 * r * 1.04f + up * r * 0.12f, new Color(0.45f, 0.3f, 0.25f));
+                        }
+                }
+                for (int i = rng.Next(1, 3); i > 0; i--)
+                {
+                    var c = root + new Vector3(Range(rng, -0.04f, 0.04f), 0.01f, Range(rng, -0.04f, 0.04f)) * size;
+                    MiLilyFlower(b, rng, c, Range(rng, 0.016f, 0.022f) * size, bloom);
+                }
+                return;
+            }
+            if (kind == 2)
+            {
+                for (int i = rng.Next(5, 8); i > 0; i--) // round shields, the stalk joined at the centre
+                {
+                    var c = root + new Vector3(Range(rng, -0.05f, 0.05f), 0.004f, Range(rng, -0.05f, 0.05f)) * size;
+                    float r = Range(rng, 0.014f, 0.022f) * size;
+                    var pad = Shade(rng, new Color(0.26f, 0.5f, 0.25f), 0.08f);
+                    for (int k = 0; k < 12; k++)
+                        b.AddTri(c + up * r * 0.04f, c + Around((k + 1) * Mathf.PI / 6f) * r, c + Around(k * Mathf.PI / 6f) * r, Tone(pad, k % 2 == 0 ? 1f : 0.96f), c - up);
+                    Bead(b, c + up * r * 0.05f, new Vector3(r * 0.08f, r * 0.03f, r * 0.08f), Tone(pad, 0.7f), up, 0); // the peltate stalk scar
+                }
+                for (int i = rng.Next(2, 4); i > 0; i--)
+                {
+                    var c = root + new Vector3(Range(rng, -0.04f, 0.04f), 0.02f, Range(rng, -0.04f, 0.04f)) * size;
+                    Rod(b, c - up * 0.016f * size, c, 0.0015f * size, 0.0012f * size, green, green, false);
+                    float pr = 0.008f * size, turn = Turn(rng);
+                    for (int k = 0; k < 6; k++)
+                    {
+                        var d = (Around(turn + k * Mathf.PI / 3f) + up * 0.5f).normalized;
+                        var w = Vector3.Cross(up, d).normalized * pr * 0.35f;
+                        Sheet(b, c, c + d * pr * 0.6f + w, c + d * pr, Vary(rng, bloom, 0.05f));
+                        Sheet(b, c, c + d * pr, c + d * pr * 0.6f - w, Vary(rng, bloom, 0.05f));
+                    }
+                    Bead(b, c + up * pr * 0.2f, Vector3.one * pr * 0.25f, new Color(0.95f, 0.85f, 0.4f), up, 0);
+                }
+                return;
+            }
+            // kinds 3, 4: floating rosettes
+            var light = kind == 3 ? Vary(rng, L(new Color(0.48f, 0.66f, 0.36f)), 0.05f) : Vary(rng, L(new Color(0.24f, 0.5f, 0.22f)), 0.05f);
+            for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+            {
+                var c = root + new Vector3(Range(rng, -0.05f, 0.05f), 0.004f, Range(rng, -0.05f, 0.05f)) * size;
+                float rs = Range(rng, 0.7f, 1.1f);
+                float turn = Turn(rng);
+                int nl = kind == 3 ? rng.Next(7, 11) : rng.Next(5, 8);
+                for (int k = 0; k < nl; k++)
+                {
+                    float rise = kind == 3 ? Range(rng, 0.35f, 0.7f) : Range(rng, 0.6f, 1.0f);
+                    var d = (Around(turn + k * 2.39996f) * Mathf.Cos(rise) + up * Mathf.Sin(rise)).normalized;
+                    if (kind == 3) // Pistia-like: wedge-based, broad-tipped, ribbed leaves
+                        Blade(b, c, d, 0.03f * size * rs, 0.016f * size * rs, 0.002f * size, Vary(rng, light, 0.06f), LeafCut.Obovate, true);
+                    else
+                    {
+                        // a swollen spongy stalk, then a round glossy blade
+                        var bulb = c + d * 0.012f * size * rs;
+                        Bead(b, Vector3.Lerp(c, bulb, 0.55f), new Vector3(0.004f, 0.008f, 0.004f) * size * rs, Tone(light, 1.1f), d, 0);
+                        Blade(b, bulb, (d + up * 0.3f).normalized, 0.022f * size * rs, 0.02f * size * rs, 0.002f * size, Vary(rng, light, 0.05f), LeafCut.Ovate);
+                    }
+                }
+                if (kind == 4 && rng.NextDouble() < 0.6) // a spike of lilac flowers
+                {
+                    var top = c + up * 0.05f * size * rs;
+                    Rod(b, c, top, 0.002f * size, 0.0016f * size, light, light, false);
+                    for (int k = 0; k < 6; k++)
+                    {
+                        var at = Vector3.Lerp(c, top, 0.55f + 0.45f * k / 5f);
+                        var d = (Around(turn + k * 2.1f) + up * 0.3f).normalized;
+                        float pr = 0.009f * size;
+                        var (u, v) = Across(d);
+                        for (int j = 0; j < 6; j++)
+                        {
+                            var o = (u * Mathf.Cos(j * 1.047f) + v * Mathf.Sin(j * 1.047f));
+                            var w = Vector3.Cross(d, o).normalized * pr * 0.3f;
+                            Sheet(b, at, at + o * pr * 0.6f + d * pr * 0.2f + w, at + o * pr + d * pr * 0.25f, Vary(rng, bloom, 0.05f));
+                        }
+                        Bead(b, at + d * pr * 0.25f, Vector3.one * pr * 0.15f, new Color(0.98f, 0.82f, 0.2f), d, 0);
+                    }
+                }
+            }
+        }
+
+        // Leafy bryophytes (mi-g2), drawn as real leafy shoots instead of the Moss/Leafy blobs. `r` = Moss scale.
+        //   kind 0 Muscites bertrandii (Lignier 1914, Carboniferous, France): a turf of upright moss shoots with
+        //          spirally set narrow lance leaves (Polytrichum/Bryum-like).
+        //   kind 1 Hepaticites kidstonii (Walton 1925, Carboniferous, England): a leafy liverwort, prostrate,
+        //          flattened branching shoots with two rows of rounded overlapping leaves, pressed to the ground.
+        //   kind 2 Protosphagnum nervatum (Neuburg 1960, Permian, Russia): Sphagnum-like; inferred peat-moss
+        //          habit, crowded upright pale shoots each topped by a head (capitulum) of short spreading branches.
+        //   kind 3 Naiadita lanceolata (Buckman 1850; Harris 1938, Late Triassic, England): a small aquatic
+        //          liverwort of upright unbranched shoots ~1-2 cm with three ranks of lance leaves, some tipped with
+        //          a gemma cup or a stalked capsule.
+        static void AddMiLeafyMoss(Builder b, System.Random rng, Vector3 root, float r, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white) * 0.85f, 0.05f);
+            var dark = Tone(leaf, 0.7f);
+            var cap = TryColor(plant.fruit, out var fc) ? fc : new Color(0.65f, 0.35f, 0.18f);
+            if (kind == 1)
+            {
+                float a0 = Turn(rng);
+                for (int i = 0, n = rng.Next(7, 10); i < n; i++)
+                {
+                    var d = Around(a0 + i * 2.39996f);
+                    var p = root + d * r * Range(rng, 0f, 0.2f) + up * r * 0.02f;
+                    for (int k = 0, m = rng.Next(5, 8); k < m; k++) // a creeping shoot, wandering a little, leaves in two rows
+                    {
+                        d = (d + Around(Turn(rng)) * 0.25f).normalized;
+                        var q = p + d * r * 0.11f;
+                        Sliver(b, p, q, r * 0.03f, dark);
+                        var side = Vector3.Cross(up, d);
+                        for (int sg = -1; sg <= 1; sg += 2)
+                        {
+                            var at = Vector3.Lerp(p, q, 0.5f);
+                            var tip = at + (side * sg + d * 0.5f).normalized * r * 0.13f + up * r * 0.015f;
+                            var w = d * r * 0.065f;
+                            Sheet(b, at - w, at + w, tip, Tone(leaf, Range(rng, 0.92f, 1.06f)));
+                        }
+                        if (k == 2 && rng.NextDouble() < 0.5) // a side branch
+                        {
+                            var bd = (d + Vector3.Cross(up, d) * (rng.NextDouble() < 0.5 ? 1f : -1f)).normalized;
+                            var bq = q + bd * r * 0.2f;
+                            Sliver(b, q, bq, r * 0.025f, dark);
+                            var bs = Vector3.Cross(up, bd);
+                            for (int sg = -1; sg <= 1; sg += 2)
+                                Sheet(b, q, bq, Vector3.Lerp(q, bq, 0.5f) + bs * sg * r * 0.07f + up * r * 0.01f, leaf);
+                        }
+                        p = q;
+                    }
+                }
+                return;
+            }
+            int shoots = kind == 3 ? rng.Next(16, 22) : rng.Next(30, 40);
+            for (int i = 0; i < shoots; i++)
+            {
+                var foot = root + Around(Turn(rng)) * r * Mathf.Sqrt(Range(rng, 0f, 1f)) * 0.5f;
+                float h = r * (kind == 2 ? Range(rng, 0.25f, 0.4f) : kind == 3 ? Range(rng, 0.25f, 0.45f) : Range(rng, 0.2f, 0.38f));
+                var dir = (up + Around(Turn(rng)) * 0.15f).normalized;
+                var top = foot + dir * h;
+                Rod(b, foot, top, r * 0.014f, r * 0.01f, dark, dark, false);
+                int nl = kind == 2 ? 3 : 6;
+                float spin = Turn(rng);
+                for (int k = 0; k < nl; k++) // leaves up the shoot, spiralling
+                {
+                    float t = 0.2f + 0.75f * k / (nl - 1f);
+                    var at = Vector3.Lerp(foot, top, t);
+                    var o = Around(spin + k * 2.4f);
+                    var tip = at + (o * (kind == 0 ? 0.8f : 1f) + dir * (kind == 3 ? 0.9f : 0.6f)).normalized * r * (kind == 3 ? 0.13f : 0.12f);
+                    var w = Vector3.Cross(o, up) * r * (kind == 3 ? 0.035f : 0.03f);
+                    Sheet(b, at - w, at + w, tip, Tone(leaf, Mathf.Lerp(0.85f, 1.05f, t)));
+                }
+                if (kind == 2) // the capitulum: a tuft of short spreading branches
+                    for (int k = 0; k < 5; k++)
+                    {
+                        var o = Around(spin + k * 1.2566f);
+                        Sliver(b, top, top + (o + up * 0.3f).normalized * r * 0.11f, r * 0.05f, Tone(leaf, 1.08f));
+                    }
+                else if (kind == 3 && rng.NextDouble() < 0.3) // a gemma cup or a stalked capsule
+                {
+                    if (rng.NextDouble() < 0.5)
+                        for (int k = 0; k < 5; k++)
+                        {
+                            var o = Around(spin + k * 1.2566f);
+                            Sheet(b, top, top + o * r * 0.035f + up * r * 0.04f, top + Around(spin + (k + 1) * 1.2566f) * r * 0.035f + up * r * 0.04f, Tone(leaf, 1.1f));
+                        }
+                    else
+                    {
+                        var st = top + up * r * 0.25f;
+                        Rod(b, top, st, r * 0.008f, r * 0.007f, new Color(0.8f, 0.78f, 0.6f), leaf, false);
+                        Bead(b, st, Vector3.one * r * 0.035f, Vary(rng, cap, 0.08f), up, 0);
+                    }
+                }
+                else if (kind == 0 && rng.NextDouble() < 0.2) // now and then a capsule on a long seta
+                {
+                    var st = top + (up + Around(Turn(rng)) * 0.15f).normalized * r * 0.45f;
+                    Rod(b, top, st, r * 0.007f, r * 0.006f, new Color(0.6f, 0.35f, 0.2f), leaf, false);
+                    Bead(b, st, new Vector3(r * 0.03f, r * 0.06f, r * 0.03f), Vary(rng, cap, 0.08f), (st - top).normalized, 0);
+                }
+            }
+        }
+
+        // Small Carboniferous lycopsids (mi-g2), `s` = Clubmoss scale.
+        //   kind 0 Polysporia mirabilis / Chaloneria cormosa (Pigg & Rothwell 1983, DiMichele et al. 1979): squat
+        //          unbranched upright stems on a cormose base, clothed in long narrow leaves, with fertile zones of
+        //          sporophylls along the upper stem; quillwort-like.
+        //   kind 1 Paurodendron fraipontii (Phillips & Leisman 1966): Selaginella-like, a few cm tall, slender forking
+        //          leafy stems on a tiny rhizomorph.
+        //   kind 2 Oxroadia gracilis (Alvin 1965; Bateman 1992): slender forking leafy stems some tens of cm long,
+        //          small cones at the branch tips.
+        static void MiLeafyAxis(Builder b, System.Random rng, Vector3 a, Vector3 c, float r, float ll, int rings, Color stem, Color leaf)
+        {
+            Rod(b, a, c, r, r * 0.8f, stem, stem, false);
+            var d = (c - a).normalized; var (u, v) = Across(d); float spin = Turn(rng);
+            for (int k = 0; k < rings; k++)
+            {
+                var at = Vector3.Lerp(a, c, (k + 0.5f) / rings);
+                for (int j = 0; j < 2; j++)
+                {
+                    float ang = spin + k * 1.57f + j * 3.1416f;
+                    var o = u * Mathf.Cos(ang) + v * Mathf.Sin(ang);
+                    Sliver(b, at, at + (o * 0.7f + d * 0.75f).normalized * ll, ll * 0.22f, Vary(rng, leaf, 0.06f));
+                }
+            }
+        }
+
+        static void MiLycoFork(Builder b, System.Random rng, Vector3 p, Vector3 d, float len, int depth, float s, Color stem, Color leaf, Color cone, bool cones)
+        {
+            var q = p + d * len;
+            MiLeafyAxis(b, rng, p, q, s * 0.008f, s * 0.05f, 3, stem, leaf);
+            if (depth == 0)
+            {
+                if (cones && rng.NextDouble() < 0.6)
+                    AddLimb(b, q, q + (d + Vector3.up * 2f).normalized * s * 0.08f, s * 0.016f, s * 0.012f, Vary(rng, cone, 0.06f)); // cones stand upright
+                return;
+            }
+            var side = Vector3.Cross(d, Vector3.up); if (side.sqrMagnitude < 1e-4f) side = Vector3.right; side.Normalize();
+            side = Quaternion.AngleAxis(Range(rng, 0f, 360f), d) * side;
+            float sp = Range(rng, 0.35f, 0.55f);
+            float lift = cones ? -0.05f : 0.2f; // Oxroadia sprawls; Paurodendron rises
+            MiLycoFork(b, rng, q, (d + side * sp + Vector3.up * lift).normalized, len * 0.85f, depth - 1, s, stem, leaf, cone, cones);
+            MiLycoFork(b, rng, q, (d - side * sp + Vector3.up * lift).normalized, len * 0.85f, depth - 1, s, stem, leaf, cone, cones);
+        }
+
+        static void AddMiSmallLycopsid(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white) * 0.9f, 0.05f);
+            var stem = Tone(leaf, 0.65f);
+            var cone = TryColor(plant.fruit, out var fc) ? fc : new Color(0.75f, 0.62f, 0.3f);
+            if (kind == 0)
+            {
+                for (int i = rng.Next(2, 5); i > 0; i--)
+                {
+                    var foot = root + Around(Turn(rng)) * s * Range(rng, 0f, 0.25f);
+                    float h = s * Range(rng, 0.35f, 0.55f);
+                    var dir = (up + Around(Turn(rng)) * 0.08f).normalized;
+                    Bead(b, foot + up * s * 0.03f, new Vector3(s * 0.06f, s * 0.04f, s * 0.06f), stem, up, 0); // the cormose base
+                    var top = foot + dir * h;
+                    MiLeafyAxis(b, rng, foot + up * s * 0.04f, Vector3.Lerp(foot, top, 0.5f), s * 0.03f, s * 0.12f, 6, stem, leaf);
+                    // a fertile zone of sporophylls, then more leaves, then a tuft at the top
+                    AddLimb(b, Vector3.Lerp(foot, top, 0.5f), Vector3.Lerp(foot, top, 0.72f), s * 0.042f, s * 0.04f, Vary(rng, Color.Lerp(cone, leaf, 0.45f), 0.06f));
+                    MiLeafyAxis(b, rng, Vector3.Lerp(foot, top, 0.72f), top, s * 0.026f, s * 0.13f, 4, stem, leaf);
+                    for (int k = 0; k < 7; k++)
+                    {
+                        var o = Around(Turn(rng));
+                        Sliver(b, top, top + (o * 0.5f + up).normalized * s * 0.16f, s * 0.025f, Vary(rng, leaf, 0.06f));
+                    }
+                }
+                return;
+            }
+            int n = kind == 1 ? rng.Next(3, 5) : 2;
+            for (int i = 0; i < n; i++)
+            {
+                var foot = root + Around(Turn(rng)) * s * Range(rng, 0f, 0.3f);
+                // the rhizomorph: a few short forking rootlets
+                for (int k = 0; k < 3; k++)
+                    Sliver(b, foot, foot + Around(Turn(rng)) * s * 0.06f - up * s * 0.005f, s * 0.006f, stem);
+                var d = kind == 1 ? (up + Around(Turn(rng)) * 0.35f).normalized : (up * 0.35f + Around(Turn(rng))).normalized; // Oxroadia: low, spreading axes
+                MiLycoFork(b, rng, foot, d, s * (kind == 1 ? 0.09f : 0.16f), kind == 1 ? 2 : 3, s, stem, leaf, cone, kind == 2);
+            }
+        }
+
+        // Runcaria heinzelinii (mi-g2; Gerrienne et al. 2004 Science 306: 856, Gerrienne et al.
+        // 2005 Carnets de Géologie): only the fertile parts are known - short, repeatedly forked
+        // naked axes ending in cupules. Each cupule is a ring of ~4 segments split into narrow
+        // halves, standing round a preovule ~5 mm long: a fringe of ~16 thread-like integument
+        // lobes free to the base around the megasporangium, whose slender tubular extension sticks
+        // out above them. The vegetative plant is unknown; drawn (inferred) as a low clump of leafless,
+        // dichotomously forked green axes, like the trimerophyte/aneurophyte progymnosperms of its
+        // time, the upper forks ending in clusters of these crowned cupules. `s` = Shrub scale.
+        static void AddRuncaria(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var axis = Vary(rng, L(Color.white) * 0.9f, 0.05f);
+            var cup = TryColor(plant.fruit, out var fc) ? fc : new Color(0.78f, 0.56f, 0.22f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(3, 5); i < n; i++)
+            {
+                float tilt = Range(rng, 0.12f, 0.45f);
+                var az = Around(a0 + i * 2.39996f + Range(rng, -0.25f, 0.25f));
+                var dir = (up * Mathf.Cos(tilt) + az * Mathf.Sin(tilt)).normalized;
+                RuncAxis(b, rng, root + az * s * 0.025f, dir, s * Range(rng, 0.26f, 0.34f), s * 0.014f, 2, axis, cup, s);
+            }
+        }
+
+        static void RuncAxis(Builder b, System.Random rng, Vector3 a, Vector3 dir, float len, float r, int depth, Color axis, Color cup, float s)
+        {
+            var bend = (dir + Around(Turn(rng)) * 0.12f).normalized;
+            var mid = a + bend * len * 0.5f;
+            var e = mid + dir * len * 0.5f;
+            Rod(b, a, mid, r, r * 0.92f, axis, axis, false);
+            Rod(b, mid, e, r * 0.92f, r * 0.82f, axis, axis, false);
+            if (depth > 0)
+            {
+                // unequal forks: one arm carries on, the other turns aside (anisotomous)
+                var side = Vector3.Cross(dir, Around(Turn(rng))).normalized;
+                float k = Range(rng, 0.45f, 0.7f);
+                RuncAxis(b, rng, e, (dir + side * k * 0.6f).normalized, len * Range(rng, 0.75f, 0.9f), r * 0.82f, depth - 1, axis, cup, s);
+                RuncAxis(b, rng, e, (dir - side * k).normalized, len * Range(rng, 0.6f, 0.75f), r * 0.78f, depth - 1, axis, cup, s);
+                return;
+            }
+            if (rng.NextDouble() < 0.35) // a sterile tip, curled over a little
+            {
+                var c = (dir + Around(Turn(rng)) * 0.6f).normalized;
+                Rod(b, e, e + c * len * 0.4f, r * 0.8f, r * 0.4f, axis, axis, false);
+                return;
+            }
+            // a fertile tip: a short fork of 2-3 stalked cupules
+            for (int j = 0, m = rng.Next(1, 3); j < m; j++)
+            {
+                var d = (dir * 1.4f + Around(Turn(rng))).normalized;
+                var st = e + d * s * 0.035f;
+                Rod(b, e, st, r * 0.75f, r * 0.7f, axis, axis, false);
+                RuncCupule(b, rng, st, (d + Vector3.up * 0.6f).normalized, s * Range(rng, 0.065f, 0.08f), cup);
+            }
+        }
+
+        // One cupule of length `c` along `d` round its preovule
+        static void RuncCupule(Builder b, System.Random rng, Vector3 at, Vector3 d, float c, Color cup)
+        {
+            var (u, v) = Across(d);
+            float turn = Turn(rng);
+            for (int k = 0; k < 8; k++) // 4 segments, each split into 2 narrow lobes, flaring as a vase
+            {
+                float ang = turn + k * Mathf.PI * 0.25f + (k % 2 == 0 ? 0.08f : -0.08f);
+                var o = u * Mathf.Cos(ang) + v * Mathf.Sin(ang);
+                var t = Vector3.Cross(o, d).normalized * c * 0.13f;
+                var foot = at + o * c * 0.06f;
+                var tip = at + (d + o * 0.38f).normalized * c;
+                Sheet(b, foot - t, foot + t, tip, Tone(cup, k % 2 == 0 ? 1f : 0.88f));
+            }
+            var lobe = Color.Lerp(cup, new Color(0.9f, 0.84f, 0.6f), 0.45f);
+            for (int k = 0; k < 8; k++) // the laciniate integument: thread-like lobes, a little longer than the cupule
+            {
+                float ang = turn + (k + 0.5f) * Mathf.PI * 2f / 8f;
+                var o = u * Mathf.Cos(ang) + v * Mathf.Sin(ang);
+                Sliver(b, at + d * c * 0.15f + o * c * 0.03f, at + (d + o * 0.2f).normalized * c * 1.18f, c * 0.06f, Tone(lobe, Range(rng, 0.92f, 1.05f)));
+            }
+            // the megasporangium, its slender tubular extension standing out of the fringe
+            Bead(b, at + d * c * 0.45f, new Vector3(c * 0.14f, c * 0.3f, c * 0.14f), Tone(lobe, 1.05f), d, 0);
+            Rod(b, at + d * c * 0.7f, at + d * c * 1.45f, c * 0.035f, c * 0.03f, Tone(lobe, 1.1f), lobe, false);
+        }
+
+        // Yuccites vogesiacus (mi-g; Schimper & Mougeot 1844, Grauvogel-Stamm 1978): a Middle Triassic
+        // conifer of the Grès à Voltzia with long, narrow, strap-shaped, parallel-veined leaves set
+        // helically and crowded at the ends of stout shoots, seed cones at some shoot tips. Drawn as a
+        // low clump of 2-3 short stout stems, each crowned by a tuft of long arching straps (older,
+        // lower ones drooping), not a stemless agave rosette. `s` = Succulent scale.
+        static void AddYuccites(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white), 0.05f);
+            var bark = new Color(0.42f, 0.36f, 0.27f);
+            var cone = TryColor(plant.fruit, out var fc) ? fc : new Color(0.55f, 0.4f, 0.24f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+            {
+                var lean = (up * 3f + Around(a0 + i * Mathf.PI * 2f / n)).normalized;
+                var foot = root + Around(a0 + i * Mathf.PI * 2f / n) * s * 0.06f;
+                float H = s * (i == 0 ? Range(rng, 0.45f, 0.6f) : Range(rng, 0.25f, 0.45f));
+                var top = foot + lean * H;
+                Rod(b, foot - up * 0.02f * s, top, s * 0.04f, s * 0.03f, bark, bark, false);
+                int nl = rng.Next(22, 28);
+                float spin = Turn(rng);
+                for (int k = 0; k < nl; k++)
+                {
+                    float t = k / (float)(nl - 1); // 0 = lowest, oldest
+                    var at = Vector3.Lerp(foot, top, Mathf.Lerp(0.55f, 1f, t));
+                    float ang = spin + k * 2.39996f;
+                    float rise = Mathf.Lerp(0.05f, 1.1f, t);
+                    var dir = (Around(ang) * Mathf.Cos(rise) + up * Mathf.Sin(rise)).normalized;
+                    float len = s * Range(rng, 0.5f, 0.62f) * Mathf.Lerp(1f, 0.75f, t);
+                    Blade(b, at, dir, len, s * 0.065f, len * Mathf.Lerp(0.5f, 0.15f, t), Tone(leaf, Mathf.Lerp(0.85f, 1.05f, t)), LeafCut.Strap);
+                }
+                if (rng.NextDouble() < 0.45)
+                    Bead(b, top + lean * s * 0.06f, new Vector3(s * 0.035f, s * 0.07f, s * 0.035f), Vary(rng, cone, 0.06f), lean, 0);
+            }
+        }
+
+        // Archaefructus (mi-g; Sun et al. 1998, 2002; Yixian Fm. fossils): an aquatic herb with
+        // slender, sparsely forking stems carrying finely dissected leaves (a small fan of thread-like
+        // segments at each node), the fertile shoots ending in a long axis with paired stamens below
+        // and many small pod-like carpels set alternately along its upper part, no petals. `s` = height.
+        static void AddArchaefructus(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var green = Vary(rng, L(Color.white) * 0.9f, 0.05f);
+            var stem = Tone(green, 0.8f);
+            var pod = TryColor(plant.fruit, out var fc) ? fc : new Color(0.6f, 0.55f, 0.3f);
+            for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+            {
+                var lean = (up * 3.2f + Around(Turn(rng))).normalized;
+                var foot = root + Around(Turn(rng)) * s * 0.05f;
+                float H = s * Range(rng, 0.6f, 1f);
+                ArchShoot(b, rng, foot, lean, H, s * 0.012f, i == 0 || rng.NextDouble() < 0.5 ? 1 : 0, green, stem, pod);
+            }
+        }
+
+        static void ArchShoot(Builder b, System.Random rng, Vector3 foot, Vector3 dir, float H, float r, int forks, Color green, Color stem, Color pod)
+        {
+            var up = Vector3.up;
+            int nodes = 4;
+            var p = foot;
+            var d = dir;
+            for (int k = 0; k < nodes; k++)
+            {
+                d = (d + Around(Turn(rng)) * 0.12f).normalized;
+                var q = p + d * H * 0.6f / nodes;
+                Rod(b, p, q, r, r * 0.9f, stem, stem, false);
+                // a dissected leaf: a short stalk and a fan of 4 thread-like segments
+                var az = Around(Turn(rng));
+                var lf = (az + up * 0.35f).normalized;
+                var lb = q + lf * H * 0.06f;
+                Sliver(b, q, lb, r * 1.4f, green);
+                var side = Vector3.Cross(up, az).normalized;
+                for (int j = 0; j < 4; j++)
+                {
+                    float t = -0.6f + 1.2f * j / 3f;
+                    var sd = (lf + side * t + up * Range(rng, -0.1f, 0.2f)).normalized;
+                    Sliver(b, lb, lb + sd * H * Range(rng, 0.13f, 0.18f), r * 1.6f, Tone(green, Range(rng, 0.95f, 1.08f)));
+                }
+                p = q;
+            }
+            if (forks > 0)
+            {
+                var sd = Around(Turn(rng));
+                ArchShoot(b, rng, p, (d + sd * 0.5f).normalized, H * 0.55f, r * 0.85f, forks - 1, green, stem, pod);
+            }
+            // the fertile axis: stamens in pairs below, then alternating carpels
+            var top = p + (d + up).normalized * H * 0.4f;
+            Rod(b, p, top, r * 0.85f, r * 0.6f, stem, stem, false);
+            var ax = (top - p).normalized;
+            var (u, v) = Across(ax);
+            for (int k = 0; k < 9; k++)
+            {
+                float t = 0.12f + 0.86f * k / 8f;
+                var at = Vector3.Lerp(p, top, t);
+                var o = (k & 1) == 0 ? u : -u;
+                o = (o + v * Range(rng, -0.3f, 0.3f)).normalized;
+                if (k < 2)
+                {   // a pair of stamens on a short stalk
+                    for (int j = -1; j <= 1; j += 2)
+                        Bead(b, at + (o + v * 0.5f * j).normalized * H * 0.035f, new Vector3(r * 0.8f, r * 1.8f, r * 0.8f), new Color(0.85f, 0.78f, 0.45f), ax, 0);
+                }
+                else // a small pod-like carpel, pointing up and out
+                {
+                    var cd = (o + ax * 1.2f).normalized;
+                    Bead(b, at + cd * H * 0.04f, new Vector3(r * 1.2f, H * 0.04f, r * 1.2f), Vary(rng, pod, 0.06f), cd, 0);
+                }
+            }
+        }
+
+        // Water lily, Nymphaea (mi-g): 4-6 round floating pads, each with its deep narrow notch
+        // (sinus) to the stalk, a slightly raised rim, and 1-2 flowers held just above the water:
+        // 4 green sepals, then whorls of ~14, 12 and 8 pointed petals rising ever steeper round a
+        // golden crown of upright stamens (N. alba, N. 'Peach Glow', N. nouchali photos). White or pink
+        // (plants.json tint white = the species' mix). `size` = AddGroundPlant's size * m.
+        static void AddNymphaea(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            for (int i = rng.Next(4, 7); i > 0; i--)
+            {
+                var c = root + new Vector3(Range(rng, -0.055f, 0.055f), 0.004f, Range(rng, -0.055f, 0.055f)) * size;
+                MiLilyPad(b, rng, c, Range(rng, 0.022f, 0.036f) * size, Shade(rng, new Color(0.24f, 0.5f, 0.24f), 0.08f));
+            }
+            var tint = plant.Tint;
+            bool white = tint.r > 0.99f && tint.g > 0.99f && tint.b > 0.99f;
+            for (int i = rng.Next(1, 4); i > 0; i--)
+            {
+                var c = root + new Vector3(Range(rng, -0.045f, 0.045f), 0.01f, Range(rng, -0.045f, 0.045f)) * size;
+                var petal = !white ? tint : rng.NextDouble() < 0.6 ? new Color(0.99f, 0.98f, 0.95f) : new Color(0.97f, 0.62f, 0.78f);
+                MiLilyFlower(b, rng, c, Range(rng, 0.02f, 0.027f) * size, petal);
+            }
+        }
+
+        // A round floating leaf of radius `r` with its notch, the rim lifted a little
+        static void MiLilyPad(Builder b, System.Random rng, Vector3 c, float r, Color pad)
+        {
+            var up = Vector3.up;
+            const int segs = 14;
+            float notch = Turn(rng), gap = 0.22f;
+            var mid = c + up * r * 0.01f;
+            for (int k = 0; k < segs; k++)
+            {
+                float a0 = notch + gap + k * (Mathf.PI * 2f - 2f * gap) / segs, a1 = notch + gap + (k + 1) * (Mathf.PI * 2f - 2f * gap) / segs;
+                var p0 = c + new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)) * r + up * r * 0.05f;
+                var p1 = c + new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1)) * r + up * r * 0.05f;
+                var pc = Tone(pad, k % 2 == 0 ? 1f : 0.96f);
+                b.AddTri(mid, p0, p1, pc, c - up);
+            }
+        }
+
+        // A water-lily flower of radius `r`: sepals, three whorls of pointed petals, stamens
+        static void MiLilyFlower(Builder b, System.Random rng, Vector3 c, float r, Color petal)
+        {
+            var up = Vector3.up;
+            float turn = Turn(rng);
+            void Ring(int n, float len, float wid, float rise, float lift, float off, Color col)
+            {
+                for (int k = 0; k < n; k++)
+                {
+                    float a = turn + (k + off) * Mathf.PI * 2f / n;
+                    var d = Around(a);
+                    var dir = (d * Mathf.Cos(rise) + up * Mathf.Sin(rise)).normalized;
+                    var side = Vector3.Cross(up, d).normalized;
+                    var foot = c + up * lift + d * r * 0.08f;
+                    var w = foot + dir * len * 0.45f + up * len * 0.04f;
+                    var tip = foot + dir * len;
+                    var cc = Tone(col, Range(rng, 0.95f, 1.04f));
+                    Sheet(b, foot, w + side * wid, tip, cc);
+                    Sheet(b, foot, tip, w - side * wid, Tone(cc, 0.97f));
+                }
+            }
+            Ring(4, r * 0.95f, r * 0.22f, 0.12f, 0f, 0.3f, new Color(0.3f, 0.48f, 0.26f));
+            Ring(14, r, r * 0.17f, 0.3f, r * 0.03f, 0f, petal);
+            Ring(12, r * 0.82f, r * 0.16f, 0.62f, r * 0.06f, 0.5f, Color.Lerp(petal, Color.white, 0.15f));
+            Ring(8, r * 0.6f, r * 0.14f, 1.0f, r * 0.08f, 0.25f, Color.Lerp(petal, Color.white, 0.25f));
+            var gold = new Color(0.98f, 0.8f, 0.22f);
+            Bead(b, c + up * r * 0.14f, new Vector3(0.22f, 0.08f, 0.22f) * r, gold, up, 0);
+            for (int k = 0; k < 12; k++)
+            {
+                var d = Around(turn + k * Mathf.PI * 2f / 12f);
+                var foot = c + up * r * 0.12f + d * r * 0.18f;
+                Sliver(b, foot, foot + (d * 0.35f + up).normalized * r * 0.3f, r * 0.07f, gold);
+            }
+        }
+
+        // Welwitschia mirabilis (mi-g): a low, dark, cracked woody crown, longer than wide and
+        // hollowed along its top, with just two strap leaves growing from its two long rims; each
+        // leaf lies on the sand, as wide as the crown is long, torn into many wavy ribbons that
+        // spread in a fan and dry tan at their tips. Cones on short branched stalks from the rim
+        // (photos: female plants, Namib). `s` = the plant's spread.
+        static void AddWelwitschia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white) * 1.1f, 0.05f);
+            var dry = new Color(0.8f, 0.7f, 0.54f);
+            var wood = new Color(0.27f, 0.23f, 0.2f);
+            var cone = TryColor(plant.fruit, out var fc) ? fc : new Color(0.8f, 0.36f, 0.24f);
+            float a = Turn(rng);
+            var along = Around(a);                  // the crown's long axis
+            var side = Around(a + Mathf.PI * 0.5f); // the leaves grow out to either side
+            float cl = s * Range(rng, 0.26f, 0.32f), cw = cl * 0.42f, ch = s * 0.055f;
+            // the crown: two low woody lobes either side of the central groove
+            for (int k = -1; k <= 1; k += 2)
+                Bead(b, root + side * (k * cw * 0.32f) + up * ch * 0.35f, new Vector3(cw * 0.42f, ch, cl * 0.5f), Tone(wood, k < 0 ? 1f : 0.9f),
+                     Quaternion.LookRotation(along, up), 1);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                int n = rng.Next(5, 8);
+                float spread = Range(rng, 0.55f, 0.85f); // the fan's half-angle, radians
+                for (int i = 0; i < n; i++)
+                {
+                    float t = (i + 0.5f) / n;
+                    var foot = root + side * (k * cw * 0.55f) + along * (cl * (t - 0.5f) * 0.95f) + up * ch * 0.3f;
+                    float ang = (t - 0.5f) * 2f * spread * 0.5f + Range(rng, -0.08f, 0.08f);
+                    var dir = (side * k * Mathf.Cos(ang) + along * Mathf.Sin(ang)).normalized;
+                    float len = s * Range(rng, 0.3f, 0.42f) * (1f - 0.3f * Mathf.Abs(t - 0.5f));
+                    MiRibbonLeaf(b, rng, foot + up * ch * 0.05f * i, dir, len, cl * 1.5f / n, leaf, dry, ch);
+                }
+            }
+            for (int i = 0, n = rng.Next(2, 5); i < n; i++)
+            {
+                int k = rng.NextDouble() < 0.5 ? -1 : 1;
+                var foot = root + side * (k * cw * 0.5f) + along * (cl * Range(rng, -0.4f, 0.4f)) + up * ch * 1.2f;
+                var tip = foot + (up + side * k * 0.4f).normalized * s * 0.07f;
+                Rod(b, foot, tip, s * 0.006f, s * 0.005f, Tone(cone, 0.7f), Tone(cone, 0.7f), false);
+                for (int j = 0, m = rng.Next(3, 6); j < m; j++)
+                {
+                    var d = (up * 0.7f + Around(Turn(rng))).normalized;
+                    var e = tip + d * s * 0.03f;
+                    Rod(b, tip, e, s * 0.004f, s * 0.004f, Tone(cone, 0.7f), Tone(cone, 0.7f), false);
+                    Bead(b, e + d * s * 0.02f, new Vector3(s * 0.014f, s * 0.026f, s * 0.014f), Vary(rng, cone, 0.08f), d, 0);
+                }
+            }
+        }
+
+        // One torn ribbon of a Welwitschia leaf: from `foot` along `dir` on the ground, `width`
+        // across, rising a little off the crown then lying down with a gentle wave and a curl, its
+        // tip fading from `c` to `dry`
+        static void MiRibbonLeaf(Builder b, System.Random rng, Vector3 foot, Vector3 dir, float len, float width, Color c, Color dry, float h)
+        {
+            var up = Vector3.up;
+            dir.y = 0f; dir.Normalize();
+            var side = Vector3.Cross(up, dir).normalized;
+            float phase = Turn(rng), curl = Range(rng, -0.25f, 0.25f);
+            const int seg = 5;
+            Vector3 P(float t) => foot + Quaternion.AngleAxis(curl * Mathf.Rad2Deg * t, up) * dir * len * t
+                                  + up * (h * 1.8f * (1f - t) * (1f - t) * Mathf.Min(1f, t * 4f + 0.6f) + len * 0.025f * Mathf.Sin(t * 9f + phase) + len * 0.01f);
+            float W(float t) => width * Mathf.Lerp(1f, 0.55f, t);
+            for (int i = 0; i < seg; i++)
+            {
+                float t0 = i / (float)seg, t1 = (i + 1) / (float)seg;
+                var p0 = P(t0); var p1 = P(t1);
+                var s0 = Quaternion.AngleAxis(curl * Mathf.Rad2Deg * t0, up) * side * W(t0) * 0.5f;
+                var s1 = Quaternion.AngleAxis(curl * Mathf.Rad2Deg * t1, up) * side * W(t1) * 0.5f;
+                var col = Color.Lerp(c, dry, Mathf.Clamp01((t1 - 0.7f) * 2.8f));
+                Sheet(b, p0 - s0, p0 + s0, p1 + s1, Tone(col, 1.02f));
+                Sheet(b, p0 - s0, p1 + s1, p1 - s1, Tone(col, 0.97f));
+            }
+        }
+
+        // Creosote bush, Larrea tridentata (mi-g): an open, airy, vase-shaped evergreen shrub,
+        // 1-3 m, a little wider than tall: many slender grey-black stems (ringed at the nodes) rise
+        // from the base at 20-45 degrees and branch in their upper half; small olive, resinous
+        // leaves in sparse clusters along the twigs, so the bush is see-through; small yellow
+        // five-petalled flowers and white fuzzy fruit balls (photos, Anza-Borrego, Furnace Creek).
+        // `s` = height.
+        static void AddCreosote(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var bark = new Color(0.30f, 0.28f, 0.26f);
+            var leaf = Vary(rng, L(Color.white) * 0.95f, 0.05f);
+            bool flowering = rng.NextDouble() < 0.5;
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(10, 15); i < n; i++)
+            {
+                float tilt = Range(rng, 0.45f, 0.95f);
+                var az = Around(a0 + i * 2.39996f + Range(rng, -0.2f, 0.2f));
+                var dir = (up * Mathf.Cos(tilt) + az * Mathf.Sin(tilt)).normalized;
+                CreoStem(b, rng, root + az * s * 0.02f, dir, s * Range(rng, 0.42f, 0.55f), s * 0.014f, 2, bark, leaf, flowering, s);
+            }
+        }
+
+        static void CreoStem(Builder b, System.Random rng, Vector3 from, Vector3 dir, float len, float r, int depth, Color bark, Color leaf, bool flowering, float s)
+        {
+            var up = Vector3.up;
+            var kink = (dir + Around(Turn(rng)) * 0.15f).normalized;
+            var mid = from + kink * len * 0.5f;
+            var to = mid + dir * len * 0.5f;
+            Rod(b, from, mid, r, r * 0.9f, bark, bark, false);
+            Rod(b, mid, to, r * 0.9f, r * 0.75f, bark, bark, false);
+            if (depth < 2) // leaf clusters along the upper twigs
+                for (int k = 0, m = depth == 0 ? 4 : 2; k < m; k++)
+                    CreoTuft(b, rng, Vector3.Lerp(from, to, (k + 0.6f) / m), s * 0.095f, leaf, flowering, s);
+            if (depth > 0)
+            {
+                var side = Around(Turn(rng));
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    var d = (dir + side * (k * Range(rng, 0.3f, 0.5f)) + up * 0.05f).normalized;
+                    CreoStem(b, rng, to, d, len * Range(rng, 0.55f, 0.7f), r * 0.72f, depth - 1, bark, leaf, flowering, s);
+                }
+            }
+        }
+
+        // a sparse cluster of small paired leaves, now and then a yellow flower or a fuzzy white fruit
+        static void CreoTuft(Builder b, System.Random rng, Vector3 at, float r, Color leaf, bool flowering, float s)
+        {
+            var up = Vector3.up;
+            for (int k = 0; k < 3; k++)
+            {
+                var d = (Around(Turn(rng)) + up * Range(rng, 0f, 0.6f)).normalized;
+                var side = Vector3.Cross(d, up).normalized * r * 0.28f;
+                var c = Tone(leaf, Range(rng, 0.9f, 1.08f));
+                var foot = at + Around(Turn(rng)) * r * 0.2f;
+                Sheet(b, foot, foot + d * r * 0.5f + side, foot + d * r, c);
+                Sheet(b, foot, foot + d * r, foot + d * r * 0.5f - side, Tone(c, 0.95f));
+            }
+            double roll = rng.NextDouble();
+            if (flowering && roll < 0.25)
+            {
+                var c = at + up * r * 0.4f;
+                for (int k = 0; k < 5; k++)
+                {
+                    var d = Around(k * 1.2566f);
+                    Sheet(b, c, c + d * r * 0.45f + Vector3.Cross(d, up) * r * 0.15f, c + d * r * 0.45f - Vector3.Cross(d, up) * r * 0.15f, new Color(0.98f, 0.84f, 0.2f));
+                }
+            }
+            else if (roll < 0.33)
+                Bead(b, at + up * r * 0.35f, new Vector3(r * 0.22f, r * 0.22f, r * 0.22f), new Color(0.92f, 0.9f, 0.86f), up, 0);
+        }
+
+        // Saguaro, Carnegiea gigantea (mi-g): a massive pleated column, ~1/8 as thick as tall,
+        // with a rounded crown; old plants carry 1-4 thick arms that leave the trunk at 1/3-2/3 of
+        // its height, bend out briefly and turn up parallel to it, reaching 0.6-0.85 of its height.
+        // 12-24 rounded ribs; pale grey-green; in May-June white flowers crowd the very tips of
+        // trunk and arms, ripening into red fruit (photos: Saguaro N.P.). `s` = height.
+        static void AddSaguaro(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var green = Vary(rng, new Color(0.62f, 0.74f, 0.56f), 0.05f);
+            float H = s * Range(rng, 0.8f, 1.05f), r = H * 0.08f;
+            int ribs = 14;
+            var top = root + up * H;
+            MiRibbedColumn(b, root - up * 0.02f * H, top, r, r * 0.97f, ribs, green, true);
+            int arms = rng.NextDouble() < 0.15 ? 0 : rng.Next(1, 5);
+            float a0 = Turn(rng);
+            var tips = new List<Vector3> { top };
+            for (int i = 0; i < arms; i++)
+            {
+                var d = Around(a0 + i * Mathf.PI * 2f / arms + Range(rng, -0.4f, 0.4f));
+                float h0 = H * Range(rng, 0.35f, 0.6f), ra = r * Range(rng, 0.7f, 0.8f);
+                var at = root + up * h0 + d * r * 0.5f;
+                var elbow = at + (d * 1.4f + up * 0.6f).normalized * r * 3.2f;
+                var tip = elbow + up * (H * Range(rng, 0.6f, 0.85f) - (elbow.y - root.y));
+                MiRibbedColumn(b, at, elbow, ra, ra, ribs, Tone(green, 0.97f), false);
+                Bead(b, elbow, new Vector3(ra, ra, ra), Tone(green, 0.97f), up, 1);
+                MiRibbedColumn(b, elbow, tip, ra, ra * 0.97f, ribs, Tone(green, 0.97f), true);
+                tips.Add(tip);
+            }
+            if (rng.NextDouble() < 0.5) // the crown of flowers (or red fruit) at the tips
+            {
+                bool fruit = rng.NextDouble() < 0.4;
+                foreach (var t in tips)
+                    for (int k = 0; k < 5; k++)
+                    {
+                        var d = Around(Turn(rng));
+                        var p = t + d * r * Range(rng, 0.2f, 0.6f) + up * r * 0.3f;
+                        if (fruit) Bead(b, p, new Vector3(r * 0.18f, r * 0.25f, r * 0.18f), new Color(0.78f, 0.16f, 0.16f), up, 0);
+                        else
+                            for (int j = 0; j < 5; j++)
+                            {
+                                var pd = (Around(j * 1.2566f) + up * 0.6f).normalized;
+                                var sd = Vector3.Cross(pd, up).normalized * r * 0.1f;
+                                Sheet(b, p, p + pd * r * 0.32f + sd, p + pd * r * 0.32f - sd, new Color(0.97f, 0.96f, 0.9f));
+                            }
+                    }
+            }
+        }
+
+        // A pleated column from `from` to `to`: `ribs` rounded ribs (crest radius r, grooves 0.84 r)
+        // in 4 lengths, closed by a rounded top if `cap`
+        static void MiRibbedColumn(Builder b, Vector3 from, Vector3 to, float r0, float r1, int ribs, Color c, bool cap)
+        {
+            var axis = to - from; float L = axis.magnitude; if (L < 1e-6f) return; var an = axis / L;
+            var (u, v) = Across(an);
+            int n = ribs * 2;
+            const int seg = 4;
+            Vector3 Pt(int k, float t, float shrink)
+            {
+                float a = k * Mathf.PI * 2f / n;
+                float rr = Mathf.Lerp(r0, r1, t) * (k % 2 == 0 ? 1f : 0.84f) * shrink;
+                return from + axis * t + (u * Mathf.Cos(a) + v * Mathf.Sin(a)) * rr;
+            }
+            for (int i = 0; i < seg; i++)
+            {
+                float t0 = i / (float)seg, t1 = (i + 1) / (float)seg;
+                var inside = from + axis * ((t0 + t1) * 0.5f);
+                for (int k = 0; k < n; k++)
+                {
+                    var cc = Tone(c, k % 2 == 0 ? 1.05f : 0.86f);
+                    b.AddQuad(Pt(k, t0, 1f), Pt(k + 1, t0, 1f), Pt(k + 1, t1, 1f), Pt(k, t1, 1f), cc, inside);
+                }
+            }
+            if (!cap) return;
+            var mid = to + an * r1 * 0.45f;
+            var top = to + an * r1 * 0.75f;
+            for (int k = 0; k < n; k++)
+            {
+                var cc = Tone(c, k % 2 == 0 ? 1.05f : 0.86f);
+                var a0 = Pt(k, 1f, 1f); var a1 = Pt(k + 1, 1f, 1f);
+                var m0 = mid + (a0 - to) * 0.75f; var m1 = mid + (a1 - to) * 0.75f;
+                b.AddQuad(a0, a1, m1, m0, cc, to - an * r1);
+                b.AddTri(m0, m1, top, cc, to - an * r1);
+            }
+        }
+
+        // Two small grasses (mi-g). kind 0, needleleaf sedge (Carex duriuscula): a loose tuft of
+        // many stiff, thread-like grey-green leaves 5-20 cm, older ones curling, and 2-4 thin culms
+        // a little taller, each topped by a small ovoid brown spike (photos, Alberta/Montana).
+        // kind 1, Changii indicum (a Cretaceous rice-tribe grass known from phytoliths and
+        // cuticle only; habit inferred from living Oryzeae such as Leersia): a tuft of flat, broader,
+        // drooping leaves and 1-3 culms with a loose, nodding open panicle. `size` = cell size * m.
+        static void AddMiGrass(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(Color.white), 0.05f);
+            var seed = TryColor(plant.fruit, out var fc) ? fc : new Color(0.7f, 0.5f, 0.25f);
+            bool sedge = kind == 0;
+            float H = size * (sedge ? 0.11f : 0.13f);
+            for (int i = 0, n = sedge ? rng.Next(16, 22) : rng.Next(9, 13); i < n; i++)
+            {
+                var dir = Around(Turn(rng));
+                var foot = root + dir * size * Range(rng, 0f, 0.012f);
+                GrassBlade(b, foot, dir, H * Range(rng, 0.55f, 1f), Range(rng, sedge ? 0.15f : 0.35f, sedge ? 0.8f : 0.95f),
+                           size * (sedge ? 0.0022f : 0.0065f), Tone(leaf, Range(rng, 0.88f, 1.1f)));
+            }
+            for (int i = 0, n = sedge ? rng.Next(2, 5) : rng.Next(1, 4); i < n; i++)
+            {
+                var foot = root + Around(Turn(rng)) * size * 0.006f;
+                var tip = foot + (up + Around(Turn(rng)) * 0.15f).normalized * H * Range(rng, 1.05f, 1.3f);
+                AddLimb(b, foot, tip, size * 0.0016f, size * 0.0012f, Tone(leaf, 0.9f));
+                if (sedge)
+                    Bead(b, tip + up * H * 0.06f, new Vector3(H * 0.045f, H * 0.09f, H * 0.045f), Vary(rng, seed, 0.06f), up, 0);
+                else
+                {
+                    var nod = Around(Turn(rng));
+                    for (int k = 0; k < 6; k++) // the open panicle: drooping branches with spikelets
+                    {
+                        var d = (nod * Range(rng, 0.5f, 1f) + Around(Turn(rng)) * 0.5f - up * Range(rng, 0.1f, 0.6f)).normalized;
+                        var at = tip - up * H * 0.04f * k;
+                        var e = at + d * H * Range(rng, 0.14f, 0.24f);
+                        AddLimb(b, at, e, size * 0.0008f, size * 0.0006f, Tone(leaf, 0.9f));
+                        Bead(b, e, new Vector3(H * 0.02f, H * 0.045f, H * 0.02f), Vary(rng, seed, 0.06f), d, 0);
+                    }
+                }
+            }
+        }
+
+        // Tundra dwarf shrubs (mi-g). kind 0, Arctic willow (Salix arctica): woody branches creeping
+        // flat along the ground from the root crown, forking, with elliptic grey-green silky leaves
+        // and upright catkins (female reddish, male silvery-yellow), a mat a few cm tall
+        // (photos: Greenland, Alaska). kind 1, dwarf birch (Betula nana): low, ascending, wiry red-brown
+        // branches to ~0.5 m, small round toothed dark green leaves, small upright catkins.
+        // `s` = shrub scale (size * 0.045 * m).
+        static void AddMiDwarfShrub(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            bool willow = kind == 0;
+            var bark = willow ? new Color(0.42f, 0.32f, 0.26f) : new Color(0.46f, 0.26f, 0.2f);
+            var leaf = Vary(rng, Color.Lerp(L(Color.white), willow ? new Color(0.5f, 0.64f, 0.4f) : new Color(0.3f, 0.48f, 0.22f), 0.45f), 0.05f);
+            var cat = TryColor(plant.fruit, out var fc) ? fc : new Color(0.85f, 0.8f, 0.6f);
+            bool female = rng.NextDouble() < 0.5;
+            if (willow && female) cat = new Color(0.72f, 0.36f, 0.34f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = willow ? rng.Next(4, 7) : rng.Next(7, 11); i < n; i++)
+            {
+                var az = Around(a0 + i * Mathf.PI * 2f / n + Range(rng, -0.3f, 0.3f));
+                float rise = willow ? Range(rng, 0.05f, 0.15f) : Range(rng, 0.6f, 1.05f);
+                var dir = (az * Mathf.Cos(rise) + up * Mathf.Sin(rise)).normalized;
+                MiDwarfBranch(b, rng, root + up * s * 0.01f, dir, s * Range(rng, 0.4f, 0.55f), s * 0.018f, 2, bark, leaf, cat, willow, s);
+            }
+        }
+
+        static void MiDwarfBranch(Builder b, System.Random rng, Vector3 from, Vector3 dir, float len, float r, int depth, Color bark, Color leaf, Color cat, bool willow, float s)
+        {
+            var up = Vector3.up;
+            var to = from + (dir + Around(Turn(rng)) * 0.15f).normalized * len;
+            if (willow) to.y = Mathf.Max(from.y, to.y) * 0.5f + from.y * 0.5f + s * 0.004f; // hugging the ground
+            Rod(b, from, to, r, r * 0.8f, bark, bark, false);
+            // leaves along it, alternate, lying open toward the sky
+            int nl = willow ? 6 : 6;
+            for (int k = 0; k < nl; k++)
+            {
+                var at = Vector3.Lerp(from, to, (k + 0.6f) / nl);
+                var d = (Vector3.Cross(dir, up).normalized * ((k & 1) == 0 ? 1f : -1f) + dir * 0.6f + up * 0.5f).normalized;
+                float ll = s * (willow ? 0.14f : 0.08f);
+                Blade(b, at, d, ll, ll * (willow ? 0.5f : 0.85f), ll * 0.1f, Tone(leaf, Range(rng, 0.9f, 1.08f)), willow ? LeafCut.Lance : LeafCut.Ovate);
+            }
+            if (rng.NextDouble() < (willow ? 0.7 : 0.45)) // an upright catkin near the tip
+            {
+                var c = to + up * s * (willow ? 0.05f : 0.03f);
+                Rod(b, to, c, r * 0.4f, r * 0.4f, bark, bark, false);
+                Bead(b, c + up * s * (willow ? 0.04f : 0.025f), new Vector3(s * 0.018f, s * (willow ? 0.045f : 0.03f), s * 0.018f), Vary(rng, cat, 0.06f), up, 0);
+            }
+            if (depth > 0)
+            {
+                var side = Vector3.Cross(dir, up).normalized;
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    var d = (dir + side * (k * Range(rng, 0.4f, 0.7f)) + up * (willow ? 0f : 0.2f)).normalized;
+                    MiDwarfBranch(b, rng, to, d, len * Range(rng, 0.6f, 0.75f), r * 0.75f, depth - 1, bark, leaf, cat, willow, s);
+                }
+            }
+        }
+
+        // Rhyniophytoids of the Silurian-Early Devonian (mi-g; Edwards 1970, 1979; Edwards &
+        // Richardson 1974; Fanning et al. 1990; Shute & Edwards 1989; Gonez & Gerrienne 2010;
+        // Kidston & Lang 1923): small tufts of smooth, leafless axes ~1 mm wide, a few cm tall,
+        // forking dichotomously, each told apart by its spore sac. `kind`:
+        //   0 Salopella      long spindle-shaped sacs (~4:1), pointed at both ends, forking 2-3 times
+        //   1 Tortilicaulis  elongate sacs with a twisted look, sinuous axes
+        //   2 Steganotheca   sacs longer than wide, widening upward to a flat, squared-off top
+        //   3 Uskiella       oval sacs, some split along the rim into two gaping valves
+        //   4 Caia           small ellipsoid sacs on slender, short axes
+        //   5 Aberlemnia     kidney-shaped sacs, wider than tall, with a pale rim (slit) round them
+        //   6 Junggaria      small round sacs; axes with tiny spines ("spinosa")
+        //   7 Hicklingia     a dense bushy tuft (to ~15 cm) of many forking axes; rounded-kidney
+        //                    sacs on short stalks along the upper axes, zosterophyll-like
+        // `s` = Cooksonia scale.
+        static void AddMiRhyniophyte(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var green = Color.Lerp(L(Rhynia), L(new Color(0.55f, 0.62f, 0.32f)), 0.45f);
+            var spor = TryColor(plant.fruit, out var fc) ? Color.Lerp(fc, new Color(0.62f, 0.38f, 0.16f), 0.35f) : new Color(0.72f, 0.45f, 0.18f);
+            int axes = kind == 7 ? rng.Next(4, 7) : rng.Next(3, 6);
+            float a0 = Turn(rng);
+            for (int i = 0; i < axes; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * s * Range(rng, 0.02f, kind == 7 ? 0.1f : 0.16f);
+                float H = s * Range(rng, 0.75f, 1.05f) * (kind == 7 ? 1.4f : kind == 4 ? 0.8f : 1f);
+                float r = H * (kind == 7 ? 0.011f : 0.015f);
+                var c = Vary(rng, green, 0.07f);
+                var lean = (up + d * Range(rng, 0.05f, 0.22f)).normalized;
+                var p1 = foot + lean * H * 0.4f;
+                MiRhyStem(b, rng, foot - up * H * 0.02f, p1, r, c, kind);
+                int forks = kind == 0 ? (rng.NextDouble() < 0.4 ? 3 : 2) : kind == 7 ? 2 : (rng.NextDouble() < 0.4 ? 2 : 1);
+                MiRhyFork(b, rng, p1, lean, H * 0.6f / (forks + 0.4f), r * 0.95f, forks, Turn(rng), c, spor, kind, H);
+            }
+        }
+
+        static void MiRhyStem(Builder b, System.Random rng, Vector3 from, Vector3 to, float r, Color c, int kind)
+        {
+            if (kind == 1) // sinuous
+            {
+                var mid = Vector3.Lerp(from, to, 0.5f) + Around(Turn(rng)) * (to - from).magnitude * 0.08f;
+                TubeG(b, from, mid, r, r * 0.97f, c, 5);
+                TubeG(b, mid, to, r * 0.97f, r * 0.95f, c, 5);
+            }
+            else TubeG(b, from, to, r, r * 0.95f, c, 5);
+            if (kind == 6) // tiny spines
+            {
+                var ax = to - from;
+                for (int k = 0; k < 2; k++)
+                {
+                    var at = from + ax * ((k + 0.5f) / 2f);
+                    var o = Around(Turn(rng));
+                    AddLimb(b, at, at + (o + ax.normalized * 0.5f).normalized * r * 2.2f, r * 0.35f, r * 0.05f, Tone(c, 0.9f));
+                }
+            }
+        }
+
+        static void MiRhyFork(Builder b, System.Random rng, Vector3 from, Vector3 dir, float len, float r, int depth, float plane, Color c, Color spor, int kind, float H)
+        {
+            var side = Around(plane);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var d = (dir + side * (k * Range(rng, 0.35f, 0.5f))).normalized;
+                var td = (d + Vector3.up * 0.6f).normalized;
+                var to = from + (d + td).normalized * len;
+                MiRhyStem(b, rng, from, to, r, c, kind);
+                if (kind == 7 && rng.NextDouble() < 0.6) // Hicklingia: sacs on short side stalks along the upper axes
+                {
+                    var at = Vector3.Lerp(from, to, Range(rng, 0.3f, 0.7f));
+                    var o = Around(Turn(rng));
+                    var e = at + (o + td * 0.5f).normalized * r * 3f;
+                    Rod(b, at, e, r * 0.5f, r * 0.45f, c, c, false);
+                    Bead(b, e + td * r * 0.6f, new Vector3(r * 1.9f, r * 1.4f, r * 1.9f), Vary(rng, spor, 0.07f), td, 0);
+                }
+                if (depth > 1)
+                {
+                    MiRhyFork(b, rng, to, td, len * Range(rng, 0.78f, 0.92f), r * 0.9f, depth - 1, plane + 1.5708f + Range(rng, -0.4f, 0.4f), c, spor, kind, H);
+                    continue;
+                }
+                MiRhySac(b, rng, to, td, r * 0.9f, Vary(rng, spor, 0.07f), c, kind);
+            }
+        }
+
+        // the terminal spore sac on a tip at `at` pointing along `d`; `r` = the tip's radius
+        static void MiRhySac(Builder b, System.Random rng, Vector3 at, Vector3 d, float r, Color spor, Color stem, int kind)
+        {
+            switch (kind)
+            {
+                case 0: // long spindle
+                    Bead(b, at + d * r * 4.2f, new Vector3(r * 1.7f, r * 4.4f, r * 1.7f), spor, d, 0);
+                    break;
+                case 1: // elongate, twisted: two offset halves, a little turned
+                {
+                    var (u, v) = Across(d);
+                    Bead(b, at + d * r * 3.2f + u * r * 0.35f, new Vector3(r * 1.5f, r * 3.4f, r * 1.3f), spor, (d + v * 0.15f).normalized, 0);
+                    Bead(b, at + d * r * 3.4f - u * r * 0.35f, new Vector3(r * 1.3f, r * 3.2f, r * 1.5f), Tone(spor, 0.86f), (d - v * 0.15f).normalized, 0);
+                    break;
+                }
+                case 2: // widening up to a flat squared top
+                {
+                    var top = at + d * r * 6f;
+                    Rod(b, at, top, r * 1.2f, r * 2.2f, spor, Tone(spor, 1.05f), false);
+                    Bead(b, top, new Vector3(r * 2.2f, r * 0.35f, r * 2.2f), Tone(spor, 0.92f), d, 0);
+                    break;
+                }
+                case 3: // oval; some split into two gaping valves
+                    if (rng.NextDouble() < 0.35)
+                    {
+                        var (u, v) = Across(d);
+                        for (int k = -1; k <= 1; k += 2)
+                            Bead(b, at + d * r * 2.6f + u * (k * r * 1.1f), new Vector3(r * 0.7f, r * 2.6f, r * 1.7f), spor, (d + u * (k * 0.35f)).normalized, 0);
+                    }
+                    else Bead(b, at + d * r * 2.8f, new Vector3(r * 2f, r * 3.1f, r * 2f), spor, d, 0);
+                    break;
+                case 4: // small ellipsoid
+                    Bead(b, at + d * r * 1.8f, new Vector3(r * 1.6f, r * 2.1f, r * 1.6f), spor, d, 0);
+                    break;
+                case 5: // kidney, wider than tall, pale rim
+                    Bead(b, at + d * r * 1.8f, new Vector3(r * 3.2f, r * 1.9f, r * 2.2f), spor, d, 0);
+                    Bead(b, at + d * r * 1.8f, new Vector3(r * 3.35f, r * 0.35f, r * 2.3f), Color.Lerp(spor, Color.white, 0.4f), d, 0);
+                    break;
+                default: // round
+                    Bead(b, at + d * r * 2f, new Vector3(r * 2.1f, r * 2.1f, r * 2.1f), spor, d, 0);
+                    break;
+            }
+        }
+
+        // Three wetland monocots (mi-g), `size` = cell size * m, heights relative to the generic Reed (0.1-0.19 size).
+        // kind 0, common reed (Phragmites australis): a stand of tall, straight, unbranched culms clothed in
+        //   alternate, flat, grey-green leaves that spread at 45-60 degrees and droop at the tips, each culm
+        //   topped by a large, soft, feathery, purple-brown plume (panicle) that nods to one side.
+        // kind 1, cattail (Typha latifolia): a fan of flat, erect, sword-shaped leaves from the base, and
+        //   round stems about as tall carrying the dark brown "cigar" (female spike) with a thin tan spike
+        //   (male) just above it.
+        // kind 2, papyrus (Cyperus papyrus): leafless, smooth, dark green triangular culms, tallest of the
+        //   three, each crowned by a globe "mop" of 100+ thread-like green rays with brown spikelets at the tips.
+        static void AddMiReed(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, Color.Lerp(L(Color.white), new Color(0.42f, 0.56f, 0.3f), 0.55f), 0.05f);
+            var fruit = TryColor(plant.fruit, out var fc) ? fc : new Color(0.5f, 0.35f, 0.25f);
+            float a0 = Turn(rng);
+            if (kind == 0)
+            {
+                for (int i = 0, n = rng.Next(4, 7); i < n; i++)
+                {
+                    var d = Around(a0 + i * 2.39996f);
+                    var foot = root + d * size * Range(rng, 0f, 0.035f);
+                    float H = size * Range(rng, 0.17f, 0.23f);
+                    var lean = (up + d * Range(rng, 0.02f, 0.1f)).normalized;
+                    var top = foot + lean * H;
+                    AddLimb(b, foot, top, size * 0.0022f, size * 0.0015f, Tone(leaf, 0.85f));
+                    for (int k = 0; k < 6; k++) // alternate spreading leaves
+                    {
+                        var at = Vector3.Lerp(foot, top, 0.12f + k * 0.12f);
+                        var ld = (Around(Turn(rng)) * 1.1f + up).normalized;
+                        Blade(b, at, ld, H * Range(rng, 0.28f, 0.36f), size * 0.0055f, H * 0.08f, Tone(leaf, Range(rng, 0.9f, 1.08f)), LeafCut.Strap);
+                    }
+                    var nod = Around(Turn(rng));
+                    var plume = Vary(rng, Color.Lerp(fruit, new Color(0.6f, 0.48f, 0.42f), 0.3f), 0.06f);
+                    for (int k = 0; k < 11; k++) // the feathery plume: soft drooping branches
+                    {
+                        var at = top - lean * H * 0.022f * k;
+                        var bd = (up * 0.8f + nod * 0.7f + Around(Turn(rng)) * 0.45f).normalized;
+                        Sliver(b, at, at + bd * H * Range(rng, 0.16f, 0.24f), size * 0.012f, Tone(plume, Range(rng, 0.9f, 1.1f)));
+                    }
+                }
+                return;
+            }
+            if (kind == 1)
+            {
+                for (int i = 0, n = rng.Next(9, 13); i < n; i++)
+                {
+                    var d = Around(a0 + i * 2.39996f);
+                    GrassBlade(b, root + d * size * Range(rng, 0f, 0.012f), d, size * Range(rng, 0.13f, 0.19f), Range(rng, 0.05f, 0.4f),
+                               size * 0.0075f, Tone(leaf, Range(rng, 0.88f, 1.1f)));
+                }
+                for (int i = 0, n = rng.Next(1, 4); i < n; i++)
+                {
+                    var foot = root + Around(Turn(rng)) * size * 0.01f;
+                    float H = size * Range(rng, 0.15f, 0.19f);
+                    var dir = (up + Around(Turn(rng)) * 0.05f).normalized;
+                    var c0 = foot + dir * H * 0.68f; var c1 = foot + dir * H * 0.86f;
+                    AddLimb(b, foot, c0, size * 0.002f, size * 0.0018f, Tone(leaf, 0.85f));
+                    TubeG(b, c0, c1, size * 0.0065f, size * 0.0065f, Vary(rng, fruit, 0.05f), 6);
+                    Bead(b, c1, new Vector3(size * 0.0065f, size * 0.003f, size * 0.0065f), Vary(rng, fruit, 0.05f), dir, 0);
+                    Bead(b, c0, new Vector3(size * 0.0065f, size * 0.003f, size * 0.0065f), Vary(rng, fruit, 0.05f), dir, 0);
+                    AddLimb(b, c1, foot + dir * H, size * 0.0022f, size * 0.0008f, new Color(0.72f, 0.6f, 0.4f));
+                }
+                return;
+            }
+            for (int i = 0, n = rng.Next(5, 9); i < n; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * size * Range(rng, 0f, 0.04f);
+                float H = size * Range(rng, 0.17f, 0.25f);
+                var lean = (up + d * Range(rng, 0.05f, 0.25f)).normalized;
+                var top = foot + lean * H;
+                TubeG(b, foot, top, size * 0.0035f, size * 0.0018f, Tone(leaf, 0.82f), 3);
+                var green = Tone(leaf, 1.1f);
+                for (int k = 0; k < 22; k++) // the mop: thin rays radiating to a globe, spikelets at tips
+                {
+                    float el = Range(rng, -0.5f, 1.3f);
+                    var rd = (Around(Turn(rng)) * Mathf.Cos(el) + up * Mathf.Sin(el) + lean * 0.4f).normalized;
+                    var e = top + rd * H * Range(rng, 0.22f, 0.3f);
+                    Sliver(b, top, e, size * 0.0026f, green);
+                    Sliver(b, e, e + rd * H * 0.03f, size * 0.003f, Vary(rng, fruit, 0.06f));
+                }
+            }
+        }
+
+        // Ibyka amphikoma (Skog & Banks 1973; Middle Devonian, New York; iridopterid): a small bushy plant,
+        // a main axis (~5 mm) bearing first-order branches in a loose helix,
+        // each carrying helically to sub-whorled ultimate branchlets that fork 1-2 times into fine, slightly
+        // incurved tips; some branchlets end in paired, recurved elongate sporangia. `s` = Horsetail scale.
+        static void AddIbyka(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var green = Vary(rng, Color.Lerp(L(Color.white), new Color(0.42f, 0.55f, 0.3f), 0.5f), 0.05f);
+            var spor = TryColor(plant.fruit, out var fc) ? fc : new Color(0.7f, 0.55f, 0.25f);
+            for (int t = 0, nt = rng.Next(1, 3); t < nt; t++)
+            {
+                var foot = root + Around(Turn(rng)) * s * (t == 0 ? 0f : 0.15f);
+                float H = s * Range(rng, 0.85f, 1.1f) * (t == 0 ? 1f : 0.75f);
+                float r = H * 0.032f;
+                var top = foot + (up + Around(Turn(rng)) * 0.08f).normalized * H;
+                TubeG(b, foot - up * H * 0.02f, top, r, r * 0.6f, Tone(green, 0.85f), 5);
+                float az = Turn(rng);
+                for (int i = 0, n = rng.Next(6, 9); i < n; i++)
+                {
+                    float h = 0.25f + 0.7f * i / n;
+                    az += 2.39996f;
+                    var at = Vector3.Lerp(foot, top, h);
+                    var d = (Around(az) * 1.1f + up * 0.8f).normalized;
+                    float len = H * 0.36f * (1.1f - h * 0.6f);
+                    var e = at + d * len;
+                    TubeG(b, at, e, r * 0.55f, r * 0.35f, green, 4);
+                    for (int k = 0; k < 5; k++) // ultimate branchlets, sub-whorled
+                    {
+                        var p = Vector3.Lerp(at, e, 0.3f + 0.14f * k);
+                        var o = (Around(az + k * 1.9f) + up * 0.6f).normalized;
+                        var q = p + o * len * 0.4f;
+                        Sliver(b, p, q, r * 0.6f, Tone(green, 1.05f));
+                        bool fert = rng.NextDouble() < 0.18;
+                        for (int f = -1; f <= 1; f += 2)
+                        {
+                            var fd = (o + Vector3.Cross(o, up).normalized * f * 0.6f + up * 0.3f).normalized;
+                            if (fert)
+                                Bead(b, q + fd * len * 0.07f, new Vector3(r * 0.35f, len * 0.08f, r * 0.35f), Vary(rng, spor, 0.06f), (fd - up * 0.6f).normalized, 0);
+                            else Sliver(b, q, q + fd * len * 0.2f, r * 0.45f, Tone(green, 1.1f));
+                        }
+                    }
+                }
+            }
+        }
+
+        // Two Rhynie chert plants (Early Devonian, Scotland; mi-g), both ~ 15-20 cm.
+        // kind 0, Horneophyton lignieri (Kidston & Lang 1920; Eggert 1974): a lobed, tuberous corm on the
+        //   ground from which smooth, naked axes ~2 mm rise and fork dichotomously 2-3 times; the tips end
+        //   in elongate cylindrical sporangia, often themselves forked into 2-4 lobes (a columella inside).
+        // kind 1, Nothia aphylla (El-Saadawy & Lacey 1979; Kerp et al. 2001): a creeping rhizome sending up
+        //   slender axes covered in low, rounded emergences (bumpy), forking dichotomously and laterally;
+        //   kidney-shaped sporangia on short, recurved stalks spread helically along the upper axes.
+        // `s` = Cooksonia scale * 1.3.
+        static void AddMiRhynie(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var green = Color.Lerp(L(Rhynia), L(new Color(0.55f, 0.62f, 0.32f)), 0.45f);
+            var spor = TryColor(plant.fruit, out var fc) ? Color.Lerp(fc, new Color(0.62f, 0.38f, 0.16f), 0.35f) : new Color(0.72f, 0.45f, 0.18f);
+            float a0 = Turn(rng);
+            var feet = new List<Vector3>();
+            if (kind == 0)
+            {
+                for (int i = 0, n = rng.Next(3, 5); i < n; i++) // one bulbous, lobed corm under each axis
+                {
+                    var p = root + Around(a0 + i * 1.7f) * s * 0.08f;
+                    Bead(b, p + up * s * 0.03f, new Vector3(s * 0.045f, s * 0.04f, s * 0.045f), Tone(green, 0.8f), up, 0);
+                    feet.Add(p + up * s * 0.06f);
+                }
+            }
+            else
+            {
+                var d = Around(a0);
+                var a = root - d * s * 0.25f;
+                var e = root + d * s * 0.25f;
+                TubeG(b, a + up * s * 0.005f, e + up * s * 0.005f, s * 0.012f, s * 0.011f, Tone(green, 0.8f), 5);
+                for (int i = 0, n = rng.Next(2, 4); i < n; i++) feet.Add(Vector3.Lerp(a, e, (i + 0.5f) / n) + up * s * 0.01f);
+            }
+            foreach (var foot in feet)
+            {
+                float H = s * Range(rng, 0.75f, 1.05f);
+                float r = H * 0.014f;
+                var c = Vary(rng, green, 0.07f);
+                var lean = (up + Around(Turn(rng)) * Range(rng, 0.05f, 0.2f)).normalized;
+                var p1 = foot + lean * H * (kind == 0 ? 0.55f : 0.4f);
+                MiRhynAxis(b, rng, foot, p1, r, c, kind, spor);
+                MiRhynFork(b, rng, p1, lean, H * 0.24f, r * 0.95f, 2, Turn(rng), c, spor, kind);
+            }
+        }
+
+        static void MiRhynAxis(Builder b, System.Random rng, Vector3 from, Vector3 to, float r, Color c, int kind, Color spor)
+        {
+            TubeG(b, from, to, r, r * 0.95f, c, 5);
+            if (kind != 1) return;
+            var ax = to - from;
+            for (int k = 0; k < 1; k++) // low rounded emergences
+            {
+                var at = from + ax * 0.5f + Around(Turn(rng)) * r * 0.8f;
+                Bead(b, at, new Vector3(r * 0.6f, r * 0.9f, r * 0.6f), Tone(c, 0.92f), ax.normalized, 0);
+            }
+        }
+
+        static void MiRhynFork(Builder b, System.Random rng, Vector3 from, Vector3 dir, float len, float r, int depth, float plane, Color c, Color spor, int kind)
+        {
+            var side = Around(plane);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var d = (dir + side * (k * Range(rng, 0.3f, 0.5f))).normalized;
+                var td = (d + Vector3.up * 0.6f).normalized;
+                var to = from + (d + td).normalized * len;
+                MiRhynAxis(b, rng, from, to, r, c, kind, spor);
+                if (kind == 1 && depth <= 1) // Nothia: stalked kidney sporangia along the upper axes
+                    for (int q = 0; q < 1; q++)
+                    {
+                        var at = Vector3.Lerp(from, to, 0.55f);
+                        var o = Around(Turn(rng));
+                        var e = at + (o + td * 0.3f).normalized * r * 2.5f;
+                        TubeG(b, at, e, r * 0.4f, r * 0.35f, c, 4);
+                        Bead(b, e - td * r * 0.6f, new Vector3(r * 1.9f, r * 1.3f, r * 1.4f), Vary(rng, spor, 0.07f), (o - td).normalized, 0);
+                    }
+                if (depth > 1)
+                {
+                    MiRhynFork(b, rng, to, td, len * Range(rng, 0.8f, 0.95f), r * 0.9f, depth - 1, plane + 1.5708f + Range(rng, -0.4f, 0.4f), c, spor, kind);
+                    continue;
+                }
+                if (kind == 0) // elongate sporangium, often forked into lobes
+                {
+                    int lobes = rng.NextDouble() < 0.5 ? 1 : rng.Next(2, 4);
+                    for (int l = 0; l < lobes; l++)
+                    {
+                        var ld = lobes == 1 ? td : (td + Around(plane + l * 2.1f) * 0.35f).normalized;
+                        Bead(b, to + ld * r * 1.8f, new Vector3(r * 1.1f, r * 2f, r * 1.1f), Vary(rng, spor, 0.07f), ld, 0);
+                    }
+                }
+                else Bead(b, to + td * r * 0.6f, new Vector3(r * 0.8f, r * 1.5f, r * 0.8f), Tone(c, 1.05f), td, 0); // blunt tip
+            }
+        }
+
+        // ---- mi-g3: ground species from the third model-iterate pass (tools/dossiers/plants/<id>.md) ----
+
+        // Small Silurian-Devonian vascular plants and Rhynie-type gametophytes (mi-g3). `s` = Cooksonia scale.
+        //   0 Yarravia oblonga (Lang & Cookson 1935): smooth axes forking 2-3 times, each tip a terminal oblong
+        //     synangium of ~5-6 elongate sporangia fused side by side round the axis (a ribbed little barrel)
+        //   1 Renalia hueberi (Gensel 1976; Commons reconstruction): a straight main axis to ~30 cm bearing
+        //     alternate laterals in a helix, each forking 2-3 times, the tips with kidney sporangia (wider than
+        //     tall, a pale slit round the rim) in twos and threes; sterile laterals end in small hooks
+        //   2 Huvenia kleui (Hass & Remy 1991): ridged axes forking a few times; elongate spindle sporangia
+        //     borne singly along the upper axes on short pads, held close and upright
+        //   3 Stockmansella langii (Fairon-Demaret 1985-86): slender, partly creeping sinuous axes; elongate
+        //     ellipsoid sporangia attached singly at the side of the axes, angled out
+        //   4 Lyonophyton rhyniensis (Remy & Remy 1980; gametophyte of Aglaophyton): unbranched upright axes
+        //     (rarely forked near the top) each topped by a shallow, lobed cup bearing the antheridia
+        //   5 Sciadophyton (Kidston & Lang; Remy et al. 1993): a flat rosette of 8-14 axes radiating from one
+        //     point, ascending and forking once, each tip a small cup gametangiophore
+        //   6 Kidstonophyton discoides (Remy & Hass 1991; male gametophyte of Nothia): upright axes topped by
+        //     a broad flat disc (wider than a cup, its rim barely raised) studded with antheridia
+        //   7 Remyophyton delicatulum (Kerp et al. 2004; gametophyte of Rhynia gwynne-vaughanii): a creeping
+        //     rhizome with delicate upright axes forking 1-2 times, the tips with tiny cup gametangiophores
+        static void AddG3Early(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var green = Color.Lerp(L(Rhynia), L(new Color(0.55f, 0.62f, 0.32f)), 0.45f);
+            var spor = TryColor(plant.fruit, out var fc) ? Color.Lerp(fc, new Color(0.62f, 0.38f, 0.16f), 0.3f) : new Color(0.72f, 0.45f, 0.18f);
+            float a0 = Turn(rng);
+            if (kind == 1) // Renalia: tall main axes with helical forking laterals
+            {
+                for (int t = 0, nt = 1; t < nt; t++) // (mi-g4) one plant a clump, drawn larger: tile budget
+                {
+                    var foot = root + Around(a0 + t * 2.4f) * s * (t == 0 ? 0.02f : Range(rng, 0.14f, 0.24f));
+                    float H = s * Range(rng, 1.35f, 1.7f) * (t == 0 ? 1f : 0.8f);
+                    float r = s * 0.022f;
+                    var c = Vary(rng, green, 0.06f);
+                    var top = foot + (up + Around(Turn(rng)) * 0.06f).normalized * H;
+                    var mid = Vector3.Lerp(foot, top, 0.5f) + Around(Turn(rng)) * H * 0.025f;
+                    TubeG(b, foot - up * H * 0.02f, mid, r, r * 0.85f, c, 5);
+                    TubeG(b, mid, top, r * 0.85f, r * 0.55f, c, 5);
+                    G3Fork(b, rng, top, up, H * 0.07f, r * 0.5f, 1, Turn(rng), c, spor, 1);
+                    float az = Turn(rng);
+                    for (int i = 0, n = rng.Next(5, 8); i < n; i++)
+                    {
+                        float h = 0.28f + 0.62f * i / n;
+                        az += 2.39996f;
+                        var at = Vector3.Lerp(foot, top, h) + (h < 0.5f ? (mid - Vector3.Lerp(foot, top, 0.5f)) * (h / 0.5f) : (mid - Vector3.Lerp(foot, top, 0.5f)) * ((1f - h) / 0.5f));
+                        var d = (Around(az) * 1.0f + up * 0.75f).normalized;
+                        float len = H * Range(rng, 0.13f, 0.18f) * (1.15f - h * 0.5f);
+                        var e = at + d * len;
+                        TubeG(b, at, e, r * 0.55f, r * 0.45f, c, 3);
+                        var td = (d + up * 0.6f).normalized;
+                        if (h < 0.4f && rng.NextDouble() < 0.5) { G3Fork(b, rng, e, td, len * 0.45f, r * 0.42f, 1, az + 1.57f, c, spor, 9); continue; } // sterile, hooked
+                        G3Fork(b, rng, e, td, len * 0.42f, r * 0.42f, rng.NextDouble() < 0.4 ? 2 : 1, az + 1.57f, c, spor, 1);
+                    }
+                }
+                return;
+            }
+            if (kind == 5) // Sciadophyton: a radiating rosette
+            {
+                var c = Vary(rng, green, 0.06f);
+                for (int i = 0, n = rng.Next(10, 15); i < n; i++)
+                {
+                    float az = a0 + i * Mathf.PI * 2f / n + Range(rng, -0.2f, 0.2f);
+                    var d = Around(az);
+                    float len = s * Range(rng, 0.45f, 0.7f);
+                    float r = s * 0.021f;
+                    var p1 = root + d * len * 0.55f + up * len * 0.12f;
+                    var p2 = root + d * len + up * len * Range(rng, 0.35f, 0.6f);
+                    TubeG(b, root + up * s * 0.005f, p1, r, r * 0.9f, c, 3);
+                    if (rng.NextDouble() < 0.45)
+                        for (int k = -1; k <= 1; k += 2)
+                        {
+                            var q = p2 + Vector3.Cross(d, up) * (k * len * 0.14f);
+                            TubeG(b, p1, q, r * 0.85f, r * 0.75f, c, 4);
+                            G3Cup(b, rng, q, (q - p1).normalized, r * 2.4f, spor, c, false, true);
+                        }
+                    else
+                    {
+                        TubeG(b, p1, p2, r * 0.9f, r * 0.8f, c, 4);
+                        G3Cup(b, rng, p2, (p2 - p1).normalized, r * 2.6f, spor, c, false, true);
+                    }
+                }
+                return;
+            }
+            if (kind == 7) // Remyophyton: creeping rhizome, delicate forking uprights with tiny cups
+            {
+                var d = Around(a0);
+                var a = root - d * s * 0.3f; var e = root + d * s * 0.3f;
+                var mid = root + Vector3.Cross(d, up) * s * 0.06f;
+                var c0 = Tone(green, 0.85f);
+                TubeG(b, a + up * s * 0.006f, mid + up * s * 0.006f, s * 0.011f, s * 0.011f, c0, 4);
+                TubeG(b, mid + up * s * 0.006f, e + up * s * 0.006f, s * 0.011f, s * 0.01f, c0, 4);
+                for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+                {
+                    float t = (i + 0.5f) / n;
+                    var foot = (t < 0.5f ? Vector3.Lerp(a, mid, t * 2f) : Vector3.Lerp(mid, e, t * 2f - 1f)) + up * s * 0.008f;
+                    float H = s * Range(rng, 0.5f, 0.85f);
+                    float r = s * 0.013f;
+                    var c = Vary(rng, green, 0.07f);
+                    var lean = (up + Around(Turn(rng)) * Range(rng, 0.05f, 0.25f)).normalized;
+                    var p1 = foot + lean * H * 0.5f;
+                    TubeG(b, foot, p1, r, r * 0.95f, c, 4);
+                    G3Fork(b, rng, p1, lean, H * 0.28f, r * 0.9f, rng.NextDouble() < 0.5 ? 2 : 1, Turn(rng), c, spor, 7);
+                }
+                return;
+            }
+            int axes = kind == 4 || kind == 6 ? rng.Next(4, 7) : kind == 0 ? rng.Next(2, 5) : rng.Next(3, 5);
+            for (int i = 0; i < axes; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * s * Range(rng, 0.02f, 0.18f);
+                float H = s * Range(rng, 0.75f, 1.05f) * (kind == 2 ? 1.3f : kind == 0 ? 1.1f : kind == 3 ? 0.85f : kind == 6 ? 0.75f : 0.85f);
+                float r = H * (kind == 2 ? 0.016f : kind == 3 ? 0.017f : kind == 4 || kind == 6 ? 0.024f : 0.017f);
+                var c = Vary(rng, green, 0.07f);
+                if (kind == 4 || kind == 6) // gametophyte uprights topped by a cup or disc
+                {
+                    var lean = (up + d * Range(rng, 0.05f, 0.25f)).normalized;
+                    var top = foot + lean * H;
+                    var mid = Vector3.Lerp(foot, top, 0.5f) + Around(Turn(rng)) * H * 0.03f;
+                    TubeG(b, foot - up * H * 0.02f, mid, r * 1.1f, r, c, 5);
+                    if (kind == 4 && rng.NextDouble() < 0.25) // forked near the top: two cups
+                    {
+                        var side = Vector3.Cross(lean, up).normalized;
+                        for (int k = -1; k <= 1; k += 2)
+                        {
+                            var q = top + side * (k * H * 0.12f);
+                            TubeG(b, mid, q, r, r * 0.95f, c, 5);
+                            G3Cup(b, rng, q, (q - mid).normalized, r * 3.2f, spor, c, false);
+                        }
+                        continue;
+                    }
+                    TubeG(b, mid, top, r, r * 1.05f, c, 5);
+                    G3Cup(b, rng, top, (top - mid).normalized, r * (kind == 6 ? 5f : 3.6f), spor, c, kind == 6);
+                    continue;
+                }
+                var lean2 = (up + d * Range(rng, 0.05f, kind == 3 ? 0.6f : 0.22f)).normalized;
+                if (kind == 3) // creeping first, then up
+                {
+                    var bend = foot + (d + up * 0.15f).normalized * H * 0.3f;
+                    TubeG(b, foot + up * s * 0.005f, bend, r, r, c, 4);
+                    foot = bend;
+                    lean2 = (up + d * 0.35f).normalized;
+                }
+                var p1 = foot + lean2 * H * 0.4f;
+                G3Stem(b, rng, foot - up * H * 0.02f, p1, r, c, kind == 3);
+                if (kind == 2) G3Ridges(b, foot, p1, r, c);
+                int forks = kind == 0 ? (rng.NextDouble() < 0.6 ? 1 : 2) : 2;
+                G3Fork(b, rng, p1, lean2, H * 0.6f / (forks + 0.4f), r * 0.95f, forks, Turn(rng), c, spor, kind);
+            }
+        }
+
+        static void G3Stem(Builder b, System.Random rng, Vector3 from, Vector3 to, float r, Color c, bool sinuous)
+        {
+            if (sinuous)
+            {
+                var mid = Vector3.Lerp(from, to, 0.5f) + Around(Turn(rng)) * (to - from).magnitude * 0.1f;
+                TubeG(b, from, mid, r, r * 0.97f, c, 4);
+                TubeG(b, mid, to, r * 0.97f, r * 0.95f, c, 4);
+            }
+            else TubeG(b, from, to, r, r * 0.95f, c, 4);
+        }
+
+
+        // Devonian-Carboniferous leafless or tiny-leaved branching plants (mi-g3). `s` = Horsetail / GroundFern scale.
+        //   0 Hyenia elegans (Schweitzer 1972; Fairon-Demaret & Berry): a creeping rhizome sending up 3-6 slender
+        //     shoots densely set with helical, upward-angled appendages that fork 1-2 times (~1/6 the shoot);
+        //     near the tops, fertile appendages with paired, recurved elongate sporangia
+        //   1 Trimerophyton robustius (Hopping 1956; Kasper & Andrews 1972): a stout main axis to ~1 m with helical
+        //     laterals that split into three, each forking again 2-3 times into drooping clusters of fusiform sporangia
+        //   2 Stauropteris oldhamia (Surange 1952; Taylor et al. 2009): a leafless, finely branched bush, every axis
+        //     bearing its branches in opposite pairs, pair after pair at right angles (four ranks), the finest
+        //     tips ending in tiny round sporangia
+        //   3 Eophyllophyton bellum (Hao & Beck 1993): a few cm high; slender forking axes bearing helically set
+        //     tiny fan leaves (wedge-shaped, cut 2-3 times into narrow lobes); fertile leaves with paired
+        //     sporangia in their cup
+        static void AddG3Devonian(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var green = Vary(rng, Color.Lerp(L(Color.white), new Color(0.42f, 0.55f, 0.3f), 0.5f), 0.05f);
+            var spor = TryColor(plant.fruit, out var fc) ? Color.Lerp(fc, new Color(0.6f, 0.4f, 0.18f), 0.25f) : new Color(0.7f, 0.5f, 0.22f);
+            float a0 = Turn(rng);
+            if (kind == 0)
+            {
+                var d = Around(a0);
+                var a = root - d * s * 0.3f; var e = root + d * s * 0.3f;
+                TubeG(b, a + up * s * 0.004f, e + up * s * 0.004f, s * 0.012f, s * 0.011f, Tone(green, 0.7f), 4);
+                for (int i = 0, n = rng.Next(3, 5); i < n; i++)
+                {
+                    var foot = Vector3.Lerp(a, e, (i + Range(rng, 0.2f, 0.8f)) / n);
+                    float H = s * Range(rng, 0.65f, 1f);
+                    float r = s * 0.012f;
+                    var top = foot + (up + Around(Turn(rng)) * Range(rng, 0.05f, 0.18f)).normalized * H;
+                    TubeG(b, foot, top, r, r * 0.6f, Tone(green, 0.88f), 4);
+                    float az = Turn(rng);
+                    for (int k = 0, nk = rng.Next(12, 15); k < nk; k++)
+                    {
+                        float h = 0.18f + 0.8f * k / nk;
+                        az += 2.39996f;
+                        var at = Vector3.Lerp(foot, top, h);
+                        var o = (Around(az) + up * 1.3f).normalized;
+                        float len = H * Range(rng, 0.2f, 0.26f);
+                        var m = at + o * len * 0.45f;
+                        Sliver(b, at, m, r * 1.6f, green);
+                        bool fert = h > 0.6f && rng.NextDouble() < 0.5;
+                        for (int f = -1; f <= 1; f += 2)
+                        {
+                            var od = (o + Vector3.Cross(o, up).normalized * (f * 0.45f) + up * 0.2f).normalized;
+                            var q = m + od * len * 0.55f;
+                            if (fert)
+                            {
+                                Sliver(b, m, q, r * 1.1f, green);
+                                Bead(b, q - up * len * 0.08f, new Vector3(r * 0.8f, len * 0.13f, r * 0.8f), Vary(rng, spor, 0.06f), (od - up * 1.4f).normalized, 0);
+                            }
+                            else Sliver(b, m, q, r * 1.4f, Tone(green, 1.06f));
+                        }
+                    }
+                }
+                return;
+            }
+            if (kind == 1)
+            {
+                for (int t = 0, nt = rng.Next(1, 3); t < nt; t++)
+                {
+                    var foot = root + Around(a0 + t * 2.5f) * s * (t == 0 ? 0f : 0.25f);
+                    float H = s * Range(rng, 1.1f, 1.4f) * (t == 0 ? 1f : 0.75f);
+                    float r = s * 0.018f;
+                    var top = foot + (up + Around(Turn(rng)) * 0.06f).normalized * H;
+                    TubeG(b, foot - up * H * 0.02f, top, r, r * 0.45f, Tone(green, 0.85f), 5);
+                    float az = Turn(rng);
+                    for (int i = 0, n = rng.Next(4, 6); i < n; i++)
+                    {
+                        float h = 0.3f + 0.65f * i / n;
+                        az += 2.39996f;
+                        var at = Vector3.Lerp(foot, top, h);
+                        var o = (Around(az) + up * 0.7f).normalized;
+                        float len = H * 0.24f * (1.2f - h * 0.5f);
+                        var e = at + o * len;
+                        TubeG(b, at, e, r * 0.45f, r * 0.35f, green, 4);
+                        for (int k = 0; k < 3; k++) // trifurcation
+                        {
+                            var kd = (o + Around(az + (k - 1) * 1.3f) * 0.6f + up * 0.35f).normalized;
+                            var q = e + kd * len * 0.45f;
+                            TubeG(b, e, q, r * 0.32f, r * 0.26f, green, 3);
+                            bool fert = h > 0.4f && rng.NextDouble() < 0.6;
+                            for (int f = -1; f <= 1; f += 2)
+                            {
+                                var fd = (kd + Vector3.Cross(kd, up).normalized * (f * 0.5f)).normalized;
+                                var w = q + fd * len * 0.28f;
+                                Sliver(b, q, w, r * 0.7f, green);
+                                if (fert) // a drooping cluster of fusiform sporangia
+                                    for (int c = 0; c < 2; c++)
+                                    {
+                                        var cd = (-up * 1.2f + fd * 0.5f + Around(az + c * 3.1f) * 0.35f).normalized;
+                                        Bead(b, w + cd * len * 0.13f, new Vector3(r * 0.42f, len * 0.15f, r * 0.42f), Vary(rng, spor, 0.07f), cd, 0);
+                                    }
+                            }
+                        }
+                    }
+                }
+                return;
+            }
+            if (kind == 2)
+            {
+                for (int t = 0, nt = rng.Next(1, 3); t < nt; t++)
+                {
+                    var foot = root + Around(a0 + t * 2.3f) * s * (t == 0 ? 0f : 0.15f);
+                    float H = s * Range(rng, 0.7f, 0.95f);
+                    var dir = (up + Around(Turn(rng)) * 0.15f).normalized;
+                    G3Stauro(b, rng, foot, dir, H, s * 0.018f, 3, Turn(rng), green, spor);
+                }
+                return;
+            }
+            // Eophyllophyton
+            for (int t = 0, nt = rng.Next(3, 6); t < nt; t++)
+            {
+                var d = Around(a0 + t * 2.39996f);
+                var foot = root + d * s * Range(rng, 0.02f, 0.15f);
+                float H = s * Range(rng, 0.45f, 0.65f);
+                float r = s * 0.008f;
+                var lean = (up + d * Range(rng, 0.1f, 0.35f)).normalized;
+                var mid = foot + lean * H * 0.5f;
+                TubeG(b, foot, mid, r, r * 0.9f, Tone(green, 0.85f), 4);
+                for (int f = -1; f <= 1; f += 2)
+                {
+                    var fd = (lean + Vector3.Cross(lean, up).normalized * (f * 0.4f)).normalized;
+                    var top = mid + fd * H * 0.5f;
+                    TubeG(b, mid, top, r * 0.85f, r * 0.6f, Tone(green, 0.85f), 3);
+                    float az = Turn(rng);
+                    var ax = top - foot;
+                    for (int k = 0; k < 6; k++)
+                    {
+                        float h = 0.2f + 0.8f * k / 6f;
+                        az += 2.39996f;
+                        var at = k < 3 ? Vector3.Lerp(foot, mid, 0.4f + h) : Vector3.Lerp(mid, top, (k - 3) / 3f + 0.15f);
+                        var o = (Around(az) + up * 0.5f).normalized;
+                        float ll = H * 0.3f;
+                        G3Fan(b, at, o, ll, ll * 0.9f, 3, Vary(rng, Tone(green, 1.08f), 0.06f));
+                        if (h > 0.5f && rng.NextDouble() < 0.4)
+                            Bead(b, at + o * ll * 0.45f + up * ll * 0.12f, new Vector3(ll * 0.1f, ll * 0.14f, ll * 0.1f), Vary(rng, spor, 0.06f), o, 0);
+                    }
+                }
+            }
+        }
+
+        // a small wedge-shaped leaf cut into `lobes` narrow lobes, from `at` along `dir`
+        static void G3Fan(Builder b, Vector3 at, Vector3 dir, float len, float width, int lobes, Color c)
+        {
+            dir.Normalize();
+            var side = Vector3.Cross(Vector3.up, dir);
+            side = side.sqrMagnitude < 1e-4f ? Vector3.right : side.normalized;
+            var neck = at + dir * len * 0.4f;
+            Sheet(b, at, neck + side * width * 0.12f, neck - side * width * 0.12f, c);
+            for (int k = 0; k < lobes; k++)
+            {
+                float x0 = (k / (float)lobes - 0.5f), x1 = ((k + 0.85f) / lobes - 0.5f), xm = (x0 + x1) * 0.5f;
+                var tip = at + dir * len * (0.92f + 0.08f * Mathf.Cos(xm * 3f)) + side * width * xm * 1.1f + Vector3.up * len * 0.05f;
+                var tip0 = tip - side * width * (x1 - x0) * 0.35f; var tip1 = tip + side * width * (x1 - x0) * 0.35f;
+                Sheet(b, neck + side * width * x0 * 0.3f, neck + side * width * x1 * 0.3f, tip1, Tone(c, k % 2 == 0 ? 1f : 0.94f));
+                Sheet(b, neck + side * width * x0 * 0.3f, tip1, tip0, Tone(c, k % 2 == 0 ? 1.03f : 0.97f));
+            }
+        }
+
+        // Stauropteris: an axis with opposite pairs of branches, each pair turned 90 degrees from the last
+        static void G3Stauro(Builder b, System.Random rng, Vector3 from, Vector3 dir, float len, float r, int depth, float plane, Color c, Color spor)
+        {
+            var to = from + dir * len;
+            if (depth == 0)
+            {
+                Sliver(b, from, to, r * 2.2f, c);
+                if (rng.NextDouble() < 0.4) Bead(b, to, new Vector3(r * 2.2f, r * 2.2f, r * 2.2f), Vary(rng, spor, 0.08f), dir, 0);
+                return;
+            }
+            TubeG(b, from, to, r, r * 0.7f, Tone(c, 0.9f), depth >= 2 ? 4 : 3);
+            int pairs = depth == 3 ? 3 : depth == 2 ? 2 : 1;
+            for (int k = 0; k < pairs; k++)
+            {
+                float h = 0.3f + 0.65f * k / pairs;
+                var at = Vector3.Lerp(from, to, h);
+                var side = Around(plane + k * 1.5708f);
+                side = (side - dir * Vector3.Dot(side, dir)).normalized;
+                for (int f = -1; f <= 1; f += 2)
+                {
+                    var bd = (dir * 0.9f + side * f).normalized;
+                    G3Stauro(b, rng, at, (bd + Vector3.up * 0.25f).normalized, len * (depth == 3 ? 0.42f : 0.5f) * (1.1f - h * 0.4f), r * 0.62f, depth - 1, plane + 0.8f, c, spor);
+                }
+            }
+        }
+
+
+        // Devonian simple thalloid liverworts (mi-g3), lying flat in overlapping, dichotomously forking ribbons
+        // with a raised midrib (costa). `r` = Moss scale.
+        //   0 Metzgeriothallus sharonae (Hernick et al. 2008, Givetian, Cairo NY): narrow ribbons ~1-2 mm wide,
+        //     forking 3 times, a distinct thick costa, lamina one cell thick (pale and thin), like living Metzgeria
+        //   1 Pallaviciniites devonicus (Hueber 1961; Schuster 1966, Frasnian NY): broader ribbons with a costa and
+        //     wide wavy wings (Pallavicinia-like), forking only 1-2 times
+        static void AddG3Thalloid(Builder b, System.Random rng, Vector3 root, float r, PlantDefinition plant, int kind)
+        {
+            var green = Vary(rng, L(new Color(1f, 1f, 0.92f)), 0.05f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = kind == 0 ? rng.Next(5, 7) : rng.Next(4, 6); i < n; i++)
+            {
+                float a = a0 + i * 2.39996f;
+                var foot = root + Around(a + 1.6f) * r * Range(rng, 0.05f, 0.45f) + Vector3.up * 0.008f * r * i;
+                float len = r * (kind == 0 ? Range(rng, 0.3f, 0.4f) : Range(rng, 0.42f, 0.55f));
+                float w = r * (kind == 0 ? Range(rng, 0.08f, 0.1f) : Range(rng, 0.16f, 0.2f));
+                G3Thallus(b, rng, foot, Around(a + Range(rng, -0.4f, 0.4f)), len, w, kind == 0 ? 2 : (rng.NextDouble() < 0.5 ? 1 : 2),
+                          Tone(green, Range(rng, 0.9f, 1.08f)), kind == 0 ? 0.42f : 0.5f, kind == 1);
+            }
+        }
+
+        static void G3Thallus(Builder b, System.Random rng, Vector3 foot, Vector3 dir, float len, float width, int levels, Color c, float spread, bool wavy)
+        {
+            var up = Vector3.up;
+            dir.y = 0f; dir.Normalize();
+            var side = new Vector3(-dir.z, 0f, dir.x);
+            int seg = levels == 0 ? 2 : 1;
+            float lift = levels == 0 ? 0.16f : 0.04f;
+            Vector3 P(float t) => foot + dir * len * t + up * len * lift * t * t;
+            float W(float t) => width * 0.5f * (0.75f + 0.25f * Mathf.Sin(Mathf.PI * Mathf.Min(1f, t * 1.2f)));
+            var costa = Tone(c, 0.72f);
+            for (int i = 0; i < seg; i++)
+            {
+                float t0 = i / (float)seg, t1 = (i + 1) / (float)seg;
+                var p0 = P(t0); var p1 = P(t1);
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    float wv0 = wavy ? width * 0.12f * Mathf.Sin(t0 * 9f + k) : 0f, wv1 = wavy ? width * 0.12f * Mathf.Sin(t1 * 9f + k) : 0f;
+                    var e0 = p0 + side * (k * W(t0)) + up * wv0;
+                    var e1 = p1 + side * (k * W(t1)) + up * wv1;
+                    Sheet(b, p0 + up * width * 0.06f, e0, e1, Tone(c, k < 0 ? 1.05f : 0.96f));
+                    Sheet(b, p0 + up * width * 0.06f, e1, p1 + up * width * 0.06f, Tone(c, k < 0 ? 1.02f : 0.94f));
+                }
+                Sliver(b, p0 + up * width * 0.08f, p1 + up * width * 0.08f, width * 0.16f, costa); // the costa
+            }
+            var end = P(1f);
+            if (levels > 0)
+            {
+                float s = spread * Range(rng, 0.85f, 1.15f), tw = Range(rng, -0.12f, 0.12f);
+                for (int k = -1; k <= 1; k += 2)
+                    G3Thallus(b, rng, end - dir * width * 0.2f, Quaternion.AngleAxis((k * s + tw) * Mathf.Rad2Deg, up) * dir,
+                              len * Range(rng, 0.75f, 0.92f), width * 0.92f, levels - 1, Tone(c, Range(rng, 1f, 1.05f)), spread, wavy);
+                return;
+            }
+            // a rounded, slightly notched tip
+            var tip = end + dir * width * 0.4f;
+            for (int k = -1; k <= 1; k += 2)
+                Sheet(b, end + side * (k * W(1f)), end + dir * width * 0.35f + side * (k * width * 0.3f), tip - side * (k * width * 0.02f), Tone(c, 1.06f));
+            Sheet(b, end - side * W(1f), end + side * W(1f), tip, Tone(c, 1.04f));
+        }
+
+
+        // Slender forking bennettitalean shrubs (mi-g3). `s` = Bennettitalean scale (0.8 x cell).
+        //   0 Wielandiella angustifolia (Nathorst 1909 restoration; Rhaetian, Sweden): a thin stem forking
+        //     dichotomously 2-3 times; at every fork a tuft of narrow Anomozamites leaves (short blunt segments)
+        //     and, in the fork, a small short-stalked flower (an ovulate cone in a cup of bracts)
+        //   1 Williamsoniella coronata (Thomas 1915; Bajocian, Yorkshire): the same slender forking habit, but the
+        //     leaves are simple, entire, strap-shaped Nilssoniopteris with a midrib, and the small bisexual
+        //     flowers on stalks among them carry a crown of ~12 upturned microsporophylls round a central cone
+        static void AddG3Wielandiella(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = L(new Color(0.25f, 0.43f, 0.2f));
+            var bark = new Color(0.36f, 0.3f, 0.22f);
+            var flower = TryColor(plant.blossom, out var bc) ? bc : new Color(0.9f, 0.7f, 0.4f);
+            float H = s * Range(rng, 0.16f, 0.22f);
+            float r = s * 0.0065f;
+            var lean = (up + Around(Turn(rng)) * 0.08f).normalized;
+            var top = root + lean * H * 0.45f;
+            TubeG(b, root - up * 0.005f * s, top, r * 1.25f, r, bark, 5);
+            G3WielFork(b, rng, top, lean, H * 0.3f, r * 0.85f, rng.NextDouble() < 0.7 ? 2 : 3, Turn(rng), leaf, bark, flower, s, kind);
+        }
+
+        static void G3WielFork(Builder b, System.Random rng, Vector3 at, Vector3 dir, float len, float r, int depth, float plane, Color leaf, Color bark, Color flower, float s, int kind)
+        {
+            var up = Vector3.up;
+            // the leaf tuft at the fork
+            int nl = kind == 0 ? rng.Next(4, 6) : rng.Next(5, 8);
+            float a0 = Turn(rng);
+            for (int i = 0; i < nl; i++)
+            {
+                var az = Around(a0 + i * 2.39996f);
+                float l = s * Range(rng, 0.05f, 0.065f) * (depth == 0 ? 0.9f : 1f);
+                var c = Vary(rng, leaf, 0.07f);
+                if (kind == 0) // a long narrow Anomozamites leaf, its short segments drawn as faint cross-bands
+                {
+                    var d = (az * Mathf.Cos(0.55f) + up * Mathf.Sin(0.55f) * Range(rng, 0.7f, 1.3f)).normalized;
+                    Blade(b, at, d, l * 1.5f, l * 0.11f, l * 0.3f, c, LeafCut.Strap);
+                }
+                else
+                {
+                    var d = (az * Mathf.Cos(0.6f) + up * Mathf.Sin(0.6f) * Range(rng, 0.7f, 1.3f)).normalized;
+                    Blade(b, at, d, l * 1.1f, l * 0.16f, l * 0.25f, c, LeafCut.Strap);
+                    Sliver(b, at + up * l * 0.01f, at + d * l * 0.95f + Vector3.down * l * 0.15f, l * 0.02f, Tone(c, 0.75f)); // the midrib
+                }
+            }
+            // the flower in the fork
+            if (depth > 0 || rng.NextDouble() < 0.5)
+            {
+                var fd = (up * 1.6f + Around(plane + 1.57f) * 0.4f).normalized;
+                var fc = at + fd * s * (kind == 0 ? 0.022f : 0.012f);
+                TubeG(b, at, fc, r * 0.55f, r * 0.5f, bark, 4);
+                float R = s * 0.006f;
+                if (kind == 0)
+                {
+                    Cup(b, rng, fc, fd, R * 1.2f, R * 1.4f, 7, 0.3f, Vary(rng, Color.Lerp(flower, bark, 0.35f), 0.05f));
+                    Bead(b, fc + fd * R * 1.2f, new Vector3(R * 0.9f, R * 1.4f, R * 0.9f), Vary(rng, flower, 0.06f), fd, 0);
+                }
+                else
+                {
+                    var (u, v) = Across(fd);
+                    for (int k = 0; k < 10; k++) // the crown of microsporophylls
+                    {
+                        float a = k * Mathf.PI * 2f / 10f;
+                        var rad = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                        Sliver(b, fc + rad * R * 0.4f, fc + rad * R * 1.3f + fd * R * 2.2f, R * 0.55f, Vary(rng, flower, 0.07f));
+                    }
+                    Bead(b, fc + fd * R * 0.9f, new Vector3(R * 0.6f, R * 1.1f, R * 0.6f), Tone(flower, 0.75f), fd, 0);
+                }
+            }
+            if (depth == 0) return;
+            var side = Around(plane);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var d = (dir + side * (k * Range(rng, 0.55f, 0.75f))).normalized;
+                d = (d + up * 0.25f).normalized;
+                var to = at + d * len;
+                TubeG(b, at, to, r, r * 0.85f, bark, 4);
+                G3WielFork(b, rng, to, d, len * Range(rng, 0.75f, 0.9f), r * 0.8f, depth - 1, plane + 1.5708f + Range(rng, -0.4f, 0.4f), leaf, bark, flower, s, kind);
+            }
+        }
+
+
+        // Late Palaeozoic-Mesozoic ground ferns and seed ferns drawn from the shared GFrond (mi-g3). `s` = GroundFern scale.
+        //   0 Eusphenopteris (Lyginopteridales; van Amerom 1975): long, low-arching tripinnate fronds of small,
+        //     rounded, lobed (sphenopteroid) pinnules, scrambling over each other; small seeds at some pinna tips
+        //   1 Corynepteris (Zygopteridales; Galtier & Scott): a small tangled fern of low fronds, pinnae close-set
+        //     with toothed Alloiopteris pinnules, rings of 5-7 synangial sporangia under the fertile pinnae
+        //   2 Ankyropteris (Zygopteridales): a creeping-scrambling rhizome with spaced, upright, finely
+        //     bipinnate fronds whose pinnae stand in four rows (two planes), aphlebiae at the frond bases
+        //   3 Emplectopteris triangularis (Cathaysian seed fern, Halle 1927): broad, triangular bipinnate fronds of
+        //     blunt tongue-shaped pinnules; oval seeds borne on the pinnule surfaces
+        //   4 Eboracia lobifolia (Dicksoniaceae; Thomas 1911): tufted bipinnate fronds, pinnules oblong and lobed,
+        //     fertile pinnae contracted with marginal sori
+        //   5 Onychiopsis psilotoides (Stokes & Webb): tufts of erect, finely dissected fronds of narrow linear
+        //     segments (like Onychium), the fertile ones of pod-like segments
+        //   6 Rhacopteris (Early Carboniferous; Kidston): once-pinnate fronds with alternate fan- or rhomb-shaped
+        //     pinnae deeply cut into narrow lobes along a slender rachis, fertile pinnae as sporangial tufts
+        static void AddG3Fern(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Color.Lerp(L(FernGreen), L(FernLight), Range(rng, 0.4f, 0.75f));
+            var stalk = Tone(leaf, 0.75f);
+            var spore = TryColor(plant.fruit, out var fc) ? fc : new Color(0.72f, 0.42f, 0.18f);
+            float a0 = Turn(rng);
+            if (kind == 2) // rhizome with spaced upright fronds
+            {
+                var d = Around(a0);
+                var a = root - d * s * 0.35f; var e = root + d * s * 0.35f;
+                Rod(b, a + up * s * 0.01f, e + up * s * 0.01f, s * 0.018f, s * 0.016f, new Color(0.3f, 0.24f, 0.16f), stalk, false);
+                for (int i = 0, n = rng.Next(3, 5); i < n; i++)
+                {
+                    var foot = Vector3.Lerp(a, e, (i + 0.5f) / n) + up * s * 0.015f;
+                    var az = Around(a0 + Mathf.PI * 0.5f * ((i & 1) == 0 ? 1f : -1f) + Range(rng, -0.4f, 0.4f));
+                    float L = s * Range(rng, 0.55f, 0.75f);
+                    var c = Vary(rng, leaf, 0.06f);
+                    GFrond(b, foot, az, L, Range(rng, 1.05f, 1.3f), 0.12f, 0.15f, 5, 0.3f, 0.5f, 3, 0.22f, false, c, stalk, 0.2f, spore, 0.8f);
+                    // the second plane of pinnae (quadriseriate), set at right angles
+                    var side = Vector3.Cross(up, az).normalized;
+                    GFrond(b, foot + up * L * 0.2f, (az + side * 0.01f).normalized, L * 0.8f, Range(rng, 1.2f, 1.4f), 0.08f, 0.2f, 3, 0.22f, 0.5f, 2, 0.22f, false, Tone(c, 0.94f), stalk, 0f, spore, 0.8f);
+                    for (int k = -1; k <= 1; k += 2) // aphlebiae: small dissected leaflets at the frond base
+                        G3Fan(b, foot + up * L * 0.03f, (side * k + az * 0.3f + up * 0.4f).normalized, L * 0.12f, L * 0.1f, 4, Tone(c, 0.9f));
+                }
+                return;
+            }
+            int nf = kind switch { 0 => rng.Next(3, 5), 1 => rng.Next(4, 6), 3 => rng.Next(3, 5), 4 => rng.Next(4, 6), 5 => rng.Next(6, 9), _ => rng.Next(5, 8) };
+            if (kind == 3) nf = rng.Next(2, 4); // (mi-g4) Emplectopteris: 2-3 broad fronds (drawn larger), tile budget
+            for (int i = 0; i < nf; i++)
+            {
+                float t = nf > 1 ? i / (float)(nf - 1) : 0f;
+                var az = Around(a0 + i * 2.39996f);
+                var foot = root + az * s * 0.03f + up * s * 0.01f;
+                var c = Vary(rng, leaf, 0.07f);
+                bool fert = rng.NextDouble() < 0.35;
+                switch (kind)
+                {
+                    case 0: // long low arching scramblers, lacy tripinnate (pinnae of lobed pinnules)
+                    {
+                        float L = s * Range(rng, 0.95f, 1.25f);
+                        GFrond(b, foot, az, L, Range(rng, 0.45f, 0.75f), Range(rng, 0.35f, 0.5f), 0.1f, 6, 0.3f, 0.45f, 4, 0.22f, false, c, stalk, 0f, spore, 0.8f);
+                        if (fert) Bead(b, foot + az * L * 0.55f + up * L * 0.12f, new Vector3(L * 0.018f, L * 0.025f, L * 0.018f), Vary(rng, spore, 0.06f), up, 0);
+                        break;
+                    }
+                    case 1: // low tangled small fronds, close-set toothed pinnae
+                    {
+                        float L = s * Range(rng, 0.5f, 0.7f);
+                        GFrond(b, foot, az, L, Range(rng, 0.5f, 0.9f), 0.25f, 0.08f, 6, 0.28f, 0.35f, 3, 0.22f, false, c, stalk, fert ? 0.3f : 0f, spore, 0.85f);
+                        break;
+                    }
+                    case 3: // broad triangular fronds, tongue pinnules, seeds on them
+                    {
+                        float L = s * Range(rng, 0.9f, 1.15f);
+                        GFrond(b, foot, az, L, Mathf.Lerp(0.6f, 1f, t) + Range(rng, -0.1f, 0.1f), 0.25f, 0.12f, 4, 0.45f, 0.35f, 4, 0.17f, true, c, stalk, 0f, spore, 1f);
+                        if (fert)
+                            for (int k = 0; k < 3; k++)
+                            {
+                                var sp = foot + (az * Mathf.Cos(0.7f) + up * Mathf.Sin(0.7f)) * L * (0.35f + 0.18f * k) + Vector3.Cross(up, az).normalized * L * 0.12f * (k % 2 == 0 ? 1f : -1f);
+                                Bead(b, sp, new Vector3(L * 0.018f, L * 0.012f, L * 0.025f), Vary(rng, spore, 0.06f), up, 0);
+                            }
+                        break;
+                    }
+                    case 4: // tufted bipinnate, oblong lobed pinnules, fertile contracted
+                    {
+                        float L = s * Range(rng, 0.7f, 0.9f);
+                        GFrond(b, foot, az, L, Mathf.Lerp(0.75f, 1.15f, t) + Range(rng, -0.1f, 0.1f), 0.22f, 0.15f, 6, 0.3f, 0.5f, 3, 0.22f, true, c, stalk, fert ? 0.35f : 0f, spore, 0.75f);
+                        break;
+                    }
+                    case 5: // erect finely dissected, narrow linear segments
+                    {
+                        float L = s * Range(rng, 0.6f, 0.8f);
+                        GFrond(b, foot, az, L, Mathf.Lerp(1f, 1.35f, t) + Range(rng, -0.1f, 0.1f), 0.12f, 0.2f, 9, 0.26f, 0.75f, 0, 0.06f, false, Tone(c, 1.06f), stalk, fert ? 0.3f : 0f, spore, 0.7f);
+                        break;
+                    }
+                    default: // Rhacopteris: once-pinnate, alternate fan pinnae on a slender rachis
+                    {
+                        float L = s * Range(rng, 0.7f, 0.95f);
+                        float rise = Mathf.Lerp(0.7f, 1.1f, t) + Range(rng, -0.1f, 0.1f), arch = 0.25f;
+                        var d0 = az * Mathf.Cos(rise) + up * Mathf.Sin(rise);
+                        Vector3 P(float u) => foot + d0 * (L * u) + Vector3.down * (arch * L * u * u);
+                        Rod(b, P(0f), P(0.5f), L * 0.012f, L * 0.009f, stalk, stalk, false);
+                        Rod(b, P(0.5f), P(1f), L * 0.009f, L * 0.005f, stalk, stalk, false);
+                        var side = Vector3.Cross(up, az).normalized;
+                        for (int k = 0; k < 8; k++)
+                        {
+                            float u = 0.15f + 0.85f * k / 8f;
+                            int sg = (k & 1) == 0 ? 1 : -1;
+                            var tan = (P(u + 0.02f) - P(u)).normalized;
+                            var pd = (side * sg + tan * 0.6f).normalized;
+                            float pl = L * 0.27f * (1f - 0.45f * u);
+                            if (fert && u > 0.65f) Bead(b, P(u) + pd * pl * 0.4f, new Vector3(pl * 0.18f, pl * 0.25f, pl * 0.18f), Vary(rng, spore, 0.07f), up, 0);
+                            else G3Fan(b, P(u), pd, pl, pl * 0.95f, 4, Tone(c, sg > 0 ? 1.03f : 0.97f));
+                        }
+                        break;
+                    }
+                }
+            }
+            if (kind == 1) // synangia: little rings of sporangia under the fertile fronds, seen as dots near the foot
+                for (int k = 0, n = rng.Next(2, 4); k < n; k++)
+                {
+                    var p = root + Around(Turn(rng)) * s * Range(rng, 0.15f, 0.3f) + up * s * 0.04f;
+                    for (int q = 0; q < 5; q++)
+                        Bead(b, p + Around(q * 1.2566f) * s * 0.012f, new Vector3(s * 0.009f, s * 0.013f, s * 0.009f), Vary(rng, spore, 0.07f), up, 0);
+                }
+        }
+
+
+        // Permian-Triassic lycopsids and a Devonian zosterophyll (mi-g3). `s` = Clubmoss scale.
+        //   0 Lycopodiopsis derbyi (Renault 1890; Faria et al. 2009; Paraná Basin, Guadalupian): an unbranched
+        //     stem forking dichotomously 1-2 times near the top, clothed in rhomboid leaf cushions that shrink
+        //     toward the tips; short needle leaves in tufts at the branch ends; terminal cones (inferred)
+        //   1 Annalepis zeilleri (Fliche 1910; Grauvogel-Stamm & Lugardon 2001; Kustatscher et al. 2010): an
+        //     Isoetes-like isoetalean: a short lobed corm with a dense tuft of long, narrow, quill leaves, the outer
+        //     ones with broad spoon-shaped sporophyll bases each carrying an oval sporangium
+        //   2 Adoketophyton subverticillatum (Li & Edwards 1992; Posongchong Fm., Yunnan): smooth slender axes
+        //     forking 2-3 times, each fertile tip a compact strobilus of sub-whorled fan bracts in four rows,
+        //     a kidney sporangium in the axil of each
+        static void AddG3Lycopsid(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, Color.Lerp(L(LycopsidLeaf), new Color(0.45f, 0.6f, 0.28f), 0.45f), 0.06f);
+            var spor = TryColor(plant.fruit, out var fc) ? fc : new Color(0.85f, 0.65f, 0.3f);
+            float a0 = Turn(rng);
+            if (kind == 0)
+            {
+                var bark = new Color(0.46f, 0.48f, 0.32f);
+                float H = s * Range(rng, 1.3f, 1.7f), r = H * 0.045f;
+                var fork = root + (up + Around(Turn(rng)) * 0.04f).normalized * H * Range(rng, 0.6f, 0.72f);
+                CushionTrunk(b, rng, root - up * 0.01f * s, fork, r * 1.2f, r * 0.85f, 7, 9, 0.2f, Vary(rng, bark, 0.05f));
+                G3LycoFork(b, rng, fork, up, H * 0.2f, r * 0.85f, rng.NextDouble() < 0.5 ? 1 : 2, Turn(rng), leaf, bark, spor);
+                return;
+            }
+            if (kind == 1)
+            {
+                Bead(b, root + up * s * 0.02f, new Vector3(s * 0.07f, s * 0.045f, s * 0.07f), new Color(0.42f, 0.36f, 0.24f), up, 0); // the corm
+                int n = rng.Next(16, 22);
+                for (int i = 0; i < n; i++)
+                {
+                    float t = i / (float)(n - 1);
+                    var az = Around(a0 + i * 2.39996f);
+                    float rise = Mathf.Lerp(0.55f, 1.4f, t) + Range(rng, -0.1f, 0.1f);
+                    var d = (az * Mathf.Cos(rise) + up * Mathf.Sin(rise)).normalized;
+                    var foot = root + az * s * 0.04f + up * s * 0.04f;
+                    float l = s * Range(rng, 0.65f, 0.9f) * Mathf.Lerp(0.8f, 1f, t);
+                    Blade(b, foot, d, l, s * 0.035f, l * Mathf.Lerp(0.35f, 0.1f, t), Vary(rng, leaf, 0.07f), LeafCut.Strap);
+                    if (t < 0.45f) // outer sporophylls: a spoon-shaped base with its sporangium
+                    {
+                        var sb = foot + d * s * 0.03f;
+                        Blade(b, foot, d, s * 0.11f, s * 0.07f, 0f, Tone(leaf, 0.85f), LeafCut.Obovate);
+                        Bead(b, sb + d * s * 0.03f + up * s * 0.012f, new Vector3(s * 0.022f, s * 0.012f, s * 0.032f), Vary(rng, spor, 0.07f), up, 0);
+                    }
+                }
+                return;
+            }
+            // Adoketophyton
+            var green = Color.Lerp(L(Rhynia), L(new Color(0.55f, 0.62f, 0.32f)), 0.45f);
+            for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * s * Range(rng, 0.02f, 0.15f);
+                float H = s * Range(rng, 0.8f, 1.05f);
+                float r = H * 0.018f;
+                var lean = (up + d * Range(rng, 0.05f, 0.25f)).normalized;
+                var p1 = foot + lean * H * 0.4f;
+                G3Stem(b, rng, foot - up * H * 0.02f, p1, r, Vary(rng, green, 0.06f), false);
+                G3AdoFork(b, rng, p1, lean, H * 0.3f, r * 0.9f, rng.NextDouble() < 0.3 ? 2 : 1, Turn(rng), Vary(rng, green, 0.06f), spor, leaf);
+            }
+        }
+
+        static void G3AdoFork(Builder b, System.Random rng, Vector3 from, Vector3 dir, float len, float r, int depth, float plane, Color c, Color spor, Color bract)
+        {
+            var side = Around(plane);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var d = (dir + side * (k * Range(rng, 0.3f, 0.5f))).normalized;
+                var td = (d + Vector3.up * 0.6f).normalized;
+                var to = from + (d + td).normalized * len;
+                G3Stem(b, rng, from, to, r, c, false);
+                if (depth > 1) { G3AdoFork(b, rng, to, td, len * 0.85f, r * 0.9f, depth - 1, plane + 1.5708f, c, spor, bract); continue; }
+                if (rng.NextDouble() < 0.25) continue; // a sterile tip
+                // the strobilus: tiers of four fan bracts, each with a kidney sporangium
+                var (u, v) = Across(td);
+                float sl = len * 0.9f;
+                for (int q = 0; q < 5; q++)
+                {
+                    var at = to + td * sl * (q + 0.5f) / 5f;
+                    float sp = q * 0.785f;
+                    for (int w = 0; w < 4; w += 2)
+                    {
+                        float a = sp + (w + (q & 1)) * 1.5708f;
+                        var o = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                        var bd = (o + td * 0.9f).normalized;
+                        var bs = Vector3.Cross(bd, td).normalized * r * 1.3f;
+                        Sheet(b, at - bs, at + bs, at + bd * r * 3.6f, Vary(rng, Tone(bract, 1.05f), 0.06f));
+                        Bead(b, at + o * r * 1.3f + td * r * 0.6f, new Vector3(r * 1.1f, r * 0.75f, r * 0.9f), Vary(rng, spor, 0.07f), td, 0);
+                    }
+                }
+            }
+        }
+
+        // Lycopodiopsis crowns: a fork into cushioned branches, each ending in a tuft of needle leaves and a cone
+        static void G3LycoFork(Builder b, System.Random rng, Vector3 at, Vector3 dir, float len, float r, int depth, float plane, Color leaf, Color bark, Color spor)
+        {
+            var up = Vector3.up;
+            var side = Around(plane);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var d = (dir + side * (k * Range(rng, 0.45f, 0.65f))).normalized;
+                var to = at + d * len;
+                CushionTrunk(b, rng, at, to, r, r * 0.8f, 6, 3, 0.12f, Vary(rng, bark, 0.05f));
+                if (depth > 1) { G3LycoFork(b, rng, to, (d + up * 0.4f).normalized, len * 0.85f, r * 0.8f, depth - 1, plane + 1.5708f, leaf, bark, spor); continue; }
+                // the leafy tip: whorls of short needles round the last stretch
+                var tip = to + (d + up * 0.6f).normalized * len * 0.6f;
+                TubeG(b, to, tip, r * 0.8f, r * 0.5f, Tone(leaf, 0.8f), 5);
+                var ax = tip - to;
+                var (u, v) = Across(ax.normalized);
+                for (int q = 0; q < 7; q++)
+                {
+                    var p = to - ax * 0.35f + ax * (q / 5f);
+                    for (int w = 0; w < 7; w++)
+                    {
+                        float a = w * 0.898f + q * 0.45f;
+                        var o = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                        Sliver(b, p, p + (o + ax.normalized * 0.7f).normalized * len * 0.55f, r * 0.6f, Vary(rng, leaf, 0.07f));
+                    }
+                }
+                if (rng.NextDouble() < 0.7) // a terminal cone
+                    Bead(b, tip + ax.normalized * len * 0.18f, new Vector3(r * 0.9f, len * 0.22f, r * 0.9f), Vary(rng, spor, 0.06f), ax.normalized, 0);
+            }
+        }
+
+
+        // Permian-Cretaceous seed-plant shrubs and a herbaceous conifer (mi-g3). `s` = Shrub scale (0.045 x cell).
+        //   0 Phylladoderma (Peltaspermales/Cardiolepidaceae; Meyen 1987; Permian Russia): a low shrub of a few
+        //     stout shoots, each crowned by a spiral rosette of long, entire, strap-shaped leaves (to ~20-30 cm,
+        //     parallel-veined, blunt), with small ovulate cones (Cardiolepis) among them
+        //   1 Pachypteris papillosa (Harris 1964; Jurassic, Yorkshire; a corystosperm of salt marshes): a woody,
+        //     spreading shrub whose shoots end in stiff bipinnate fronds of small thick, narrow pinnules
+        //   2 Pentoxylon sahnii (Srivastava 1946; Sahni 1948; Rajmahal, India): a shrub of long shoots bearing
+        //     knobby short shoots, each a tuft of thick strap Nipaniophyllum leaves (~7 cm, blunt, midrib), and
+        //     stalked mulberry-like seed clusters (Carnoconites) red-brown when ripe
+        //   3 Aethophyllum stipulare (Grauvogel-Stamm 1978; Grès à Voltzia, Vosges): a herbaceous conifer ~1 m,
+        //     a single straight stem densely clothed in long narrow needle leaves, branching only at the top
+        //     into a few short shoots tipped with small cones
+        static void AddG3SeedShrub(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(new Color(0.3f, 0.47f, 0.22f)), 0.05f);
+            var bark = new Color(0.36f, 0.3f, 0.22f);
+            var fruit = TryColor(plant.fruit, out var fc) ? fc : new Color(0.6f, 0.35f, 0.25f);
+            float a0 = Turn(rng);
+            if (kind == 3)
+            {
+                for (int t = 0, nt = rng.Next(2, 4); t < nt; t++)
+                {
+                    var foot = root + Around(a0 + t * 2.6f) * s * (t == 0 ? 0f : 0.12f);
+                    float H = s * Range(rng, 0.8f, 1.05f) * (t == 0 ? 1f : 0.8f);
+                    var top = foot + (up + Around(Turn(rng)) * 0.05f).normalized * H;
+                    TubeG(b, foot, top, s * 0.016f, s * 0.01f, Tone(leaf, 0.75f), 4);
+                    var (u, v) = Across(up);
+                    for (int q = 0; q < 12; q++) // needle leaves all along, longest low down
+                    {
+                        var p = Vector3.Lerp(foot, top, 0.05f + 0.85f * q / 12f);
+                        for (int w = 0; w < 4; w++)
+                        {
+                            float a = w * 1.5708f + q * 0.7f;
+                            var o = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                            float ll = H * Mathf.Lerp(0.3f, 0.16f, q / 12f);
+                            Sliver(b, p, p + (o + up * 0.9f).normalized * ll, s * 0.024f, Vary(rng, leaf, 0.07f));
+                        }
+                    }
+                    for (int k = 0, nk = rng.Next(3, 5); k < nk; k++) // the cone-bearing top shoots
+                    {
+                        var d = (Around(a0 + k * 2.1f) * 0.6f + up).normalized;
+                        var e = top + d * H * 0.14f;
+                        TubeG(b, top, e, s * 0.006f, s * 0.005f, Tone(leaf, 0.8f), 3);
+                        Bead(b, e + d * H * 0.03f, new Vector3(s * 0.016f, H * 0.045f, s * 0.016f), Vary(rng, fruit, 0.07f), d, 0);
+                    }
+                }
+                return;
+            }
+            int shoots = kind == 0 ? rng.Next(2, 4) : kind == 1 ? rng.Next(4, 6) : rng.Next(3, 5);
+            for (int i = 0; i < shoots; i++)
+            {
+                var az = Around(a0 + i * 2.39996f);
+                float tilt = kind == 1 ? Range(rng, 0.5f, 0.95f) : Range(rng, 0.15f, 0.5f);
+                var dir = (up * Mathf.Cos(tilt) + az * Mathf.Sin(tilt)).normalized;
+                float len = s * (kind == 0 ? Range(rng, 0.25f, 0.4f) : kind == 1 ? Range(rng, 0.35f, 0.5f) : Range(rng, 0.5f, 0.7f));
+                var foot = root + az * s * 0.02f;
+                var top = foot + dir * len;
+                TubeG(b, foot - up * s * 0.01f, top, s * (kind == 0 ? 0.03f : 0.02f), s * 0.014f, Vary(rng, bark, 0.06f), 5);
+                if (kind == 0)
+                {
+                    for (int k = 0, n = rng.Next(9, 13); k < n; k++)
+                    {
+                        float t = k / (float)(n - 1);
+                        var la = Around(a0 + i + k * 2.39996f);
+                        var d = (la * Mathf.Cos(Mathf.Lerp(0.3f, 1.1f, t)) + up * Mathf.Sin(Mathf.Lerp(0.3f, 1.1f, t))).normalized;
+                        Blade(b, top, d, s * Range(rng, 0.38f, 0.5f), s * 0.055f, s * 0.12f, Vary(rng, leaf, 0.07f), LeafCut.Strap);
+                    }
+                    if (rng.NextDouble() < 0.6)
+                        Bead(b, top + up * s * 0.06f, new Vector3(s * 0.025f, s * 0.045f, s * 0.025f), Vary(rng, fruit, 0.07f), up, 0);
+                    continue;
+                }
+                if (kind == 1)
+                {
+                    var side = Vector3.Cross(up, az).normalized;
+                    for (int k = 0; k < 2; k++) // stiff fronds of small thick pinnules at the shoot end
+                    {
+                        var fa = (az + side * ((k - 0.5f) * 1.2f)).normalized;
+                        GFrond(b, top, fa, s * Range(rng, 0.28f, 0.36f), Range(rng, 0.4f, 0.8f), 0.12f, 0.08f, 6, 0.24f, 0.6f, 3, 0.22f, true,
+                               Vary(rng, Tone(leaf, 0.85f), 0.06f), Tone(bark, 1.1f), 0f, fruit, 0.8f);
+                    }
+                    continue;
+                }
+                // Pentoxylon: knobby short shoots along the long shoot, each a tuft of strap leaves
+                for (int k = 0; k < 4; k++)
+                {
+                    var p = Vector3.Lerp(foot, top, 0.35f + 0.65f * k / 3f);
+                    var o = (Around(a0 + i * 1.3f + k * 2.2f) + up * 0.6f).normalized;
+                    var ss = p + o * s * 0.04f;
+                    TubeG(b, p, ss, s * 0.012f, s * 0.011f, Tone(bark, 0.9f), 4);
+                    for (int w = 0; w < 6; w++)
+                    {
+                        var d = (Around(a0 + w * 1.047f + k) + up * 1.1f).normalized;
+                        Blade(b, ss, d, s * Range(rng, 0.12f, 0.16f), s * 0.03f, s * 0.03f, Vary(rng, leaf, 0.07f), LeafCut.Strap);
+                    }
+                    if (rng.NextDouble() < 0.4) // a stalked mulberry-like seed cluster
+                    {
+                        var fd = (o - up * 0.6f).normalized;
+                        var fe = ss + fd * s * 0.05f;
+                        TubeG(b, ss, fe, s * 0.004f, s * 0.004f, Tone(bark, 1.1f), 3);
+                        Bead(b, fe, new Vector3(s * 0.022f, s * 0.03f, s * 0.022f), Vary(rng, fruit, 0.07f), fd, 1);
+                    }
+                }
+            }
+        }
+
+        // Leptocycas gracilis (Delevoryas & Hope 1971; Late Triassic, North Carolina): a slender cycad, the stem
+        // ~1.5 m tall and only ~5 cm thick (much slimmer than living cycads), bare below and roughened by old
+        // leaf bases, crowned by a loose rosette of ~8-12 pinnate Pseudoctenis leaves with long linear leaflets,
+        // a small cone in the centre. `s` = Cycad scale (0.8 x cell).
+        static void AddG3Leptocycas(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(new Color(0.24f, 0.44f, 0.2f)), 0.05f);
+            var cone = TryColor(plant.fruit, out var fc) ? fc : new Color(0.7f, 0.5f, 0.25f);
+            float H = s * Range(rng, 0.17f, 0.22f), r = H * 0.035f;
+            var top = root + (up + Around(Turn(rng)) * 0.05f).normalized * H;
+            CushionTrunk(b, rng, root - up * 0.01f * s, top, r * 1.2f, r, 7, 10, 0.18f, Vary(rng, CycadTrunk, 0.05f));
+            int n = rng.Next(8, 12);
+            float a0 = Turn(rng);
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)(n - 1);
+                var az = Around(a0 + i * 2.39996f);
+                float l = s * Range(rng, 0.1f, 0.13f);
+                W4ZamitesLeaf(b, top + az * r * 0.5f, az, l, Mathf.Lerp(0.25f, 0.95f, t) + Range(rng, -0.1f, 0.1f), Mathf.Lerp(0.45f, 0.15f, t),
+                              11, l * 0.26f, Vary(rng, leaf, 0.07f));
+            }
+            Bead(b, top + up * H * 0.06f, new Vector3(r * 1.1f, H * 0.08f, r * 1.1f), Vary(rng, cone, 0.06f), up, 0);
+        }
+
+        // Sanmiguelia lewisii (Brown 1956; Cornet 1986, 1989; Late Triassic, Colorado and Texas): a herb or low
+        // plant ~1 m, a short stout stem bearing helically set, large, broadly elliptic, strongly pleated (plicate)
+        // leaves ~25-40 cm with a clasping sheath, like a Veratrum or a palm seedling, and short spikes of
+        // flowers/ovules on the upper stem. `size` = cell size x m (Reed scale).
+        static void AddG3Sanmiguelia(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(new Color(0.34f, 0.5f, 0.24f)), 0.05f);
+            var fruit = TryColor(plant.fruit, out var fc) ? fc : new Color(0.75f, 0.55f, 0.3f);
+            for (int t = 0, nt = rng.Next(1, 3); t < nt; t++)
+            {
+                var foot = root + Around(Turn(rng)) * size * (t == 0 ? 0f : 0.03f);
+                float H = size * Range(rng, 0.09f, 0.12f) * (t == 0 ? 1f : 0.8f);
+                var top = foot + up * H;
+                TubeG(b, foot, top, size * 0.004f, size * 0.003f, Tone(leaf, 0.8f), 5);
+                float a0 = Turn(rng);
+                for (int k = 0, n = rng.Next(6, 9); k < n; k++)
+                {
+                    float h = 0.1f + 0.75f * k / n;
+                    var at = Vector3.Lerp(foot, top, h);
+                    var az = Around(a0 + k * 2.39996f);
+                    float rise = Mathf.Lerp(0.35f, 0.9f, h);
+                    var d = (az * Mathf.Cos(rise) + up * Mathf.Sin(rise)).normalized;
+                    float L = size * Range(rng, 0.075f, 0.095f) * (1.1f - 0.4f * h);
+                    G3Plicate(b, at, d, L, L * 0.55f, Vary(rng, leaf, 0.06f));
+                }
+                for (int k = 0, n = rng.Next(1, 3); k < n; k++) // short fertile spikes at the top
+                {
+                    var d = (up * 1.5f + Around(a0 + k * 3f)).normalized;
+                    var e = top + d * H * 0.25f;
+                    TubeG(b, top, e, size * 0.0015f, size * 0.0012f, Tone(leaf, 0.85f), 3);
+                    for (int q = 0; q < 4; q++)
+                        Bead(b, Vector3.Lerp(top, e, 0.4f + 0.2f * q) + Around(q * 1.6f) * size * 0.002f, new Vector3(size * 0.0025f, size * 0.003f, size * 0.0025f), Vary(rng, fruit, 0.07f), d, 0);
+                }
+            }
+        }
+
+        // a broad elliptic leaf folded into lengthwise pleats, from `at` along `dir`
+        static void G3Plicate(Builder b, Vector3 at, Vector3 dir, float len, float width, Color c)
+        {
+            dir.Normalize();
+            var side = Vector3.Cross(Vector3.up, dir);
+            side = side.sqrMagnitude < 1e-4f ? Vector3.right : side.normalized;
+            var face = Vector3.Cross(dir, side).normalized; if (face.y < 0f) face = -face;
+            const int pleats = 6, rows = 4;
+            for (int r = 0; r < rows; r++)
+            {
+                float t0 = r / (float)rows, t1 = (r + 1) / (float)rows;
+                float w0 = Mathf.Sin(Mathf.PI * Mathf.Lerp(0.06f, 1f, t0)) * width * 0.5f, w1 = Mathf.Sin(Mathf.PI * Mathf.Lerp(0.06f, 1f, t1)) * width * 0.5f;
+                var p0 = at + dir * len * t0 + Vector3.down * len * 0.25f * t0 * t0;
+                var p1 = at + dir * len * t1 + Vector3.down * len * 0.25f * t1 * t1;
+                for (int k = 0; k < pleats; k++)
+                {
+                    float x0 = -1f + 2f * k / pleats, x1 = -1f + 2f * (k + 1) / pleats;
+                    float z0 = (k & 1) == 0 ? 0f : 1f, z1 = (k & 1) == 0 ? 1f : 0f; // ridge, valley, ridge...
+                    var a0 = p0 + side * w0 * x0 + face * w0 * 0.12f * z0; var a1 = p0 + side * w0 * x1 + face * w0 * 0.12f * z1;
+                    var b0 = p1 + side * w1 * x0 + face * w1 * 0.12f * z0; var b1 = p1 + side * w1 * x1 + face * w1 * 0.12f * z1;
+                    var col = Tone(c, (k & 1) == 0 ? 1.06f : 0.9f);
+                    Sheet(b, a0, a1, b1, col);
+                    Sheet(b, a0, b1, b0, col);
+                }
+            }
+        }
+
+        // a few raised ribs along an axis (Huvenia's ridged axes)
+        static void G3Ridges(Builder b, Vector3 from, Vector3 to, float r, Color c)
+        {
+            var (u, v) = Across(to - from);
+            for (int k = 0; k < 3; k++)
+            {
+                var o = (u * Mathf.Cos(k * 2.094f) + v * Mathf.Sin(k * 2.094f)) * r * 0.85f;
+                TubeG(b, from + o, to + o, r * 0.3f, r * 0.28f, Tone(c, 0.9f), 3);
+            }
+        }
+
+        // a gametangiophore: a shallow cup with a lobed rim (or a flat disc), dotted with gametangia
+        static void G3Cup(Builder b, System.Random rng, Vector3 at, Vector3 axis, float r, Color spor, Color stem, bool disc, bool small = false)
+        {
+            axis = (axis + Vector3.up * 1.2f).normalized;
+            var rim = Color.Lerp(stem, spor, 0.45f);
+            Cup(b, rng, at - axis * r * 0.1f, axis, r, r * (disc ? 0.18f : 0.55f), disc ? 9 : small ? 5 : 7, disc ? 0.25f : 0.35f, Vary(rng, rim, 0.05f));
+            Bead(b, at + axis * r * (disc ? 0.05f : 0.12f), new Vector3(r * 0.75f, r * 0.12f, r * 0.75f), Tone(spor, 0.95f), axis, 0);
+            var (u, v) = Across(axis);
+            for (int k = 0, n = disc ? 6 : small ? 0 : 4; k < n; k++) // antheridia / archegonia: little beads on the upper face
+            {
+                float a = k * Mathf.PI * 2f / n + Range(rng, -0.3f, 0.3f);
+                var p = at + axis * r * (disc ? 0.12f : 0.2f) + (u * Mathf.Cos(a) + v * Mathf.Sin(a)) * r * Range(rng, 0.3f, 0.55f);
+                Bead(b, p, new Vector3(r * 0.13f, r * 0.13f, r * 0.13f), Vary(rng, spor, 0.1f), axis, 0);
+            }
+        }
+
+        static void G3Fork(Builder b, System.Random rng, Vector3 from, Vector3 dir, float len, float r, int depth, float plane, Color c, Color spor, int kind)
+        {
+            var side = Around(plane);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var d = (dir + side * (k * Range(rng, 0.3f, 0.48f))).normalized;
+                var td = (d + Vector3.up * 0.6f).normalized;
+                var to = from + (d + td).normalized * len;
+                G3Stem(b, rng, from, to, r, c, kind == 3);
+                if (kind == 2 && depth <= 2) // Huvenia: spindle sporangia on short pads along the upper axes, held upright
+                {
+                    var at = Vector3.Lerp(from, to, Range(rng, 0.35f, 0.7f));
+                    var o = Vector3.Cross(td, side).normalized * (rng.NextDouble() < 0.5 ? 1f : -1f);
+                    var sd = (td * 1.6f + o * 0.5f).normalized;
+                    Bead(b, at + o * r * 1.2f + sd * r * 2.6f, new Vector3(r * 1.25f, r * 3.2f, r * 1.25f), Vary(rng, spor, 0.07f), sd, 0);
+                }
+                if (kind == 3 && depth <= 2 && rng.NextDouble() < 0.75) // Stockmansella: single lateral ellipsoid sporangia, angled out
+                {
+                    var at = Vector3.Lerp(from, to, Range(rng, 0.3f, 0.8f));
+                    var o = Around(Turn(rng));
+                    var sd = (td + o * 0.9f).normalized;
+                    Bead(b, at + sd * r * 2.8f, new Vector3(r * 1.7f, r * 3.1f, r * 1.7f), Vary(rng, spor, 0.07f), sd, 0);
+                }
+                if (depth > 1)
+                {
+                    G3Fork(b, rng, to, td, len * Range(rng, 0.78f, 0.92f), r * 0.9f, depth - 1, plane + 1.5708f + Range(rng, -0.4f, 0.4f), c, spor, kind);
+                    continue;
+                }
+                switch (kind)
+                {
+                    case 0: // Yarravia: a synangium of 5-6 oblong sporangia fused round the tip
+                    {
+                        var (u, v) = Across(td);
+                        int n = 5;
+                        float ring = r * 1.3f;
+                        var col = Vary(rng, spor, 0.06f);
+                        for (int q = 0; q < n; q++)
+                        {
+                            float a = q * Mathf.PI * 2f / n;
+                            var o = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                            Bead(b, to + td * r * 3.4f + o * ring, new Vector3(r * 1.05f, r * 3.6f, r * 1.05f), Tone(col, q % 2 == 0 ? 1f : 0.9f), (td + o * 0.08f).normalized, 0);
+                        }
+                        break;
+                    }
+                    case 4: case 7: // gametophyte tip cup
+                        G3Cup(b, rng, to, td, r * 3.2f, spor, c, false, kind == 7);
+                        break;
+                    case 1: // Renalia: a kidney sporangium, wider than tall, the pale dehiscence slit round its rim
+                    {
+                        float kr = r * 3.6f;
+                        var c0 = Vary(rng, spor, 0.07f);
+                        Bead(b, to + td * kr * 0.75f, new Vector3(kr * 1.35f, kr * 0.85f, kr * 0.8f), c0, td, 0);
+                        Bead(b, to + td * kr * 0.75f, new Vector3(kr * 1.42f, kr * 0.16f, kr * 0.86f), Color.Lerp(c0, Color.white, 0.4f), td, 0);
+                        break;
+                    }
+                    case 9: // Renalia's sterile tips: a small hook
+                    {
+                        var hk = to + td * len * 0.25f;
+                        TubeG(b, to, hk, r, r * 0.8f, c, 4);
+                        TubeG(b, hk, hk + (side * k * 0.7f - Vector3.up * 0.7f).normalized * len * 0.15f, r * 0.8f, r * 0.5f, c, 4);
+                        break;
+                    }
+                    case 2: case 3: // sterile pointed tip
+                        Bead(b, to + td * r * 0.9f, new Vector3(r * 0.8f, r * 1.8f, r * 0.8f), Tone(c, 1.05f), td, 0);
+                        break;
+                }
+            }
+        }
+    
+
+        // Early Cretaceous herbs known from Jehol, Crato and Portuguese/Swedish mesofossil flowers (mi-g4).
+        // `s` = Flower scale (cell size x m; a herb stem ~0.08-0.15 s). Whole-plant habit is inferred for the
+        // mesofossils from their living relatives (dossiers tools/dossiers/plants/<id>.md):
+        //   0 Canrightia resinifera (Friis & Pedersen 2010; stem Chloranthaceae): a Chloranthus-like herb, a jointed
+        //     stem topped by a whorl of four broad toothed leaves and a few slender spikes of tiny apetalous flowers
+        //   1 Leefructus mirus (Sun et al. 2011, Yixian): a small herb, long-stalked deeply three-lobed leaves and one
+        //     fruit of five follicles in a star on a long peduncle, small perianth scars below it
+        //   2 Hyrcantha decussata (Leng & Friis 2003; Dilcher et al. 2007): slender stems forking in opposite pairs,
+        //     each branch tipped by a small flower or a fruit of 3-4 carpels joined at the base
+        //   3 Callianthus dilae (Wang & Zheng 2009, Yixian): leafy shoots with small flowers in terminal clusters
+        //   4 Silvianthemum suecicum (Friis 1990): tiny five-parted white flowers (5 sepals, 5 petals, glandular
+        //     hairs); habit inferred as a saxifrage-like rosette herb with branched cymes
+        //   5 Teixeiraea lusitanica (von Balthazar et al. 2005; Ranunculales): many spiral tepals and stamens on a
+        //     short axis; drawn as an anemone-like herb with lobed basal leaves
+        //   6 Klitzschophyllites flabellatus (Crato): slender stems with small fan-shaped leaves, veins spreading from
+        //     the base, tiny flowers and fruits at the tips
+        static void AddG4CretHerb(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var leaf = Vary(rng, HerbLeaf, 0.05f);
+            var stem = Vary(rng, HerbStem, 0.05f);
+            float a0 = Turn(rng);
+            switch (kind)
+            {
+                case 0: // Canrightia
+                    for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+                    {
+                        var foot = Spread(rng, root, 0.035f * s);
+                        float H = Range(rng, 0.1f, 0.15f) * s;
+                        var top = Stem(b, rng, foot, H, 0.0032f * s, 0.08f, stem);
+                        var node = Vector3.Lerp(foot, top, 0.5f); // a pair of scale leaves at the joint
+                        float a = a0 + i * 1.3f;
+                        Blade(b, node, Around(a) + up * 0.5f, 0.018f * s, 0.006f * s, 0.002f * s, leaf);
+                        Blade(b, node, Around(a + Mathf.PI) + up * 0.5f, 0.018f * s, 0.006f * s, 0.002f * s, leaf);
+                        for (int k = 0; k < 4; k++) // the whorl of four broad toothed leaves
+                            Blade(b, top, Around(a + 0.78f + k * 1.5708f) + up * 0.12f, Range(rng, 0.06f, 0.075f) * s, 0.032f * s, 0.012f * s,
+                                  Vary(rng, leaf, 0.06f), LeafCut.Ovate, true);
+                        for (int k = 0, ns = rng.Next(1, 4); k < ns; k++) // slender spikes of tiny flowers
+                        {
+                            var sd = (up * 2.2f + Around(a + k * 2.1f)).normalized;
+                            var s0 = top + sd * 0.008f * s;
+                            var s1 = top + sd * Range(rng, 0.06f, 0.08f) * s;
+                            AddLimb(b, top, s1, 0.0015f * s, 0.001f * s, stem);
+                            for (int q = 0; q < 9; q++) // tiny apetalous flowers in a spiral up the spike
+                            {
+                                var o = Around(a + q * 2.39996f);
+                                Bead(b, Vector3.Lerp(s0 + sd * 0.01f * s, s1, q / 8f) + o * 0.003f * s, Vector3.one * 0.0042f * s * (1f - 0.04f * q),
+                                     Vary(rng, petal, 0.05f), o + up * 0.5f, 0);
+                            }
+                        }
+                    }
+                    break;
+                case 1: // Leefructus
+                {
+                    for (int k = 0, n = rng.Next(4, 6); k < n; k++) // long-stalked, deeply three-lobed leaves
+                    {
+                        var az = Around(a0 + k * 2.39996f);
+                        var d = (az + up * Range(rng, 1.2f, 2f)).normalized;
+                        var pe = root + d * Range(rng, 0.06f, 0.09f) * s;
+                        AddLimb(b, root, pe, 0.0018f * s, 0.0012f * s, stem);
+                        var fwd = (az + up * 0.15f).normalized;
+                        var sd = Vector3.Cross(up, az).normalized;
+                        for (int l = -1; l <= 1; l++)
+                            Blade(b, pe, (fwd + sd * l * 0.9f).normalized, (l == 0 ? 0.045f : 0.036f) * s, 0.014f * s, 0.006f * s,
+                                  Vary(rng, leaf, 0.05f), LeafCut.Obovate, true);
+                    }
+                    for (int i = 0, n = rng.Next(1, 3); i < n; i++) // one fruit on a long peduncle per shoot
+                    {
+                        var top = Stem(b, rng, Spread(rng, root, 0.02f * s), Range(rng, 0.13f, 0.17f) * s, 0.0022f * s, 0.12f, stem);
+                        if (i == 1) // a second shoot still in flower (inferred: buttercup-like)
+                        {
+                            Cup(b, rng, top, up, 0.02f * s, 0.008f * s, 5, 0.15f, Vary(rng, petal, 0.04f));
+                            AddGem(b, top + up * 0.005f * s, Vector3.one * 0.006f * s, new Color(0.55f, 0.6f, 0.25f), up);
+                            continue;
+                        }
+                        for (int k = 0; k < 5; k++) // five follicles in a star, tips curving up
+                        {
+                            var o = Around(a0 + k * 1.2566f);
+                            var d = (o + up * 0.9f).normalized;
+                            Bead(b, top + d * 0.011f * s, new Vector3(0.0045f * s, 0.012f * s, 0.0045f * s), Vary(rng, new Color(0.5f, 0.52f, 0.28f), 0.06f), d, 0);
+                        }
+                        for (int k = 0; k < 5; k++) // perianth scars / shrivelled tepals
+                            Sheet(b, top, top + Around(a0 + 0.6f + k * 1.2566f) * 0.009f * s - up * 0.004f * s,
+                                  top + Around(a0 + 1.0f + k * 1.2566f) * 0.009f * s - up * 0.004f * s, Tone(petal, 0.7f));
+                    }
+                    break;
+                }
+                case 2: // Hyrcantha: decussate forking
+                    for (int i = 0, n = rng.Next(1, 3); i < n; i++)
+                    {
+                        var foot = Spread(rng, root, 0.03f * s);
+                        var top = Stem(b, rng, foot, Range(rng, 0.07f, 0.1f) * s, 0.0026f * s, 0.06f, stem);
+                        G4Fork(b, rng, top, up, 0.05f * s, 0.0018f * s, a0 + i, 3, stem, petal, s);
+                    }
+                    break;
+                case 3: // Callianthus: leafy shoots, small flowers clustered at the top
+                    for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+                    {
+                        var foot = Spread(rng, root, 0.03f * s);
+                        var top = Stem(b, rng, foot, Range(rng, 0.09f, 0.13f) * s, 0.003f * s, 0.12f, stem);
+                        for (int k = 0; k < 6; k++)
+                        {
+                            var at = Vector3.Lerp(foot, top, 0.2f + 0.13f * k);
+                            Blade(b, at, Around(a0 + i + k * 2.39996f) + up * 0.45f, Range(rng, 0.03f, 0.04f) * s, 0.008f * s, 0.004f * s, Vary(rng, leaf, 0.06f));
+                        }
+                        for (int k = 0, nf = rng.Next(3, 6); k < nf; k++)
+                        {
+                            var o = Around(a0 + k * 2.39996f);
+                            var fp = top + o * Range(rng, 0.006f, 0.014f) * s + up * Range(rng, 0f, 0.012f) * s;
+                            AddLimb(b, top, fp, 0.0009f * s, 0.0008f * s, stem);
+                            var face = (up + o * 0.5f).normalized;
+                            Cup(b, rng, fp, face, 0.009f * s, 0.004f * s, 5, 0.2f, Vary(rng, petal, 0.04f));
+                            AddGem(b, fp + face * 0.003f * s, Vector3.one * 0.0028f * s, GoldHeart, face);
+                        }
+                    }
+                    break;
+                case 4: // Silvianthemum: a rosette and branched cymes of tiny five-petalled flowers
+                {
+                    LeafRosette(b, rng, root, rng.Next(7, 10), 0.03f * s, 0.016f * s, 0.15f, 0.003f * s, leaf, LeafCut.Obovate);
+                    for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+                    {
+                        var top = Stem(b, rng, Spread(rng, root, 0.012f * s), Range(rng, 0.07f, 0.1f) * s, 0.0018f * s, 0.15f, stem);
+                        for (int k = 0, nf = rng.Next(4, 7); k < nf; k++)
+                        {
+                            var o = Around(a0 + i + k * 2.39996f);
+                            var fp = top + o * Range(rng, 0.01f, 0.022f) * s + up * Range(rng, -0.004f, 0.01f) * s;
+                            AddLimb(b, top, fp, 0.0008f * s, 0.0007f * s, stem);
+                            var face = (up + o * 0.4f).normalized;
+                            Cup(b, rng, fp, face, 0.008f * s, 0.002f * s, 5, 0.35f, Vary(rng, petal, 0.03f));
+                            AddGem(b, fp + face * 0.002f * s, Vector3.one * 0.0025f * s, new Color(0.75f, 0.78f, 0.45f), face);
+                        }
+                    }
+                    break;
+                }
+                case 5: // Teixeiraea: anemone-like, many spiral tepals
+                {
+                    for (int k = 0, n = rng.Next(5, 7); k < n; k++)
+                    {
+                        var az = Around(a0 + k * 2.39996f);
+                        var sd = Vector3.Cross(up, az).normalized;
+                        var pe = root + (az + up * 1.2f).normalized * 0.035f * s;
+                        AddLimb(b, root, pe, 0.0014f * s, 0.001f * s, stem);
+                        for (int l = -1; l <= 1; l++)
+                            Blade(b, pe, (az + sd * l * 0.8f).normalized, 0.03f * s, 0.01f * s, 0.006f * s, Vary(rng, leaf, 0.05f), LeafCut.Lance, true);
+                    }
+                    for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+                    {
+                        var top = Stem(b, rng, Spread(rng, root, 0.025f * s), Range(rng, 0.08f, 0.13f) * s, 0.0024f * s, 0.18f, stem);
+                        var face = (up + Around(Turn(rng)) * 0.25f).normalized;
+                        Cup(b, rng, top, face, 0.022f * s, 0.006f * s, 7, 0.3f, Vary(rng, petal, 0.04f));
+                        Cup(b, rng, top + face * 0.002f * s, face, 0.015f * s, 0.008f * s, 9, 0.1f, Vary(rng, Tone(petal, 1.05f), 0.04f));
+                        FlowerBall(b, rng, top + face * 0.005f * s, 0.0055f * s, 14, 0.0018f * s, new Color(0.9f, 0.78f, 0.3f), -0.1f);
+                    }
+                    break;
+                }
+                default: // Klitzschophyllites: slender stems with small fan-shaped leaves
+                    for (int i = 0, n = rng.Next(3, 5); i < n; i++)
+                    {
+                        var foot = Spread(rng, root, 0.03f * s);
+                        var top = Stem(b, rng, foot, Range(rng, 0.08f, 0.12f) * s, 0.0018f * s, 0.18f, stem);
+                        for (int k = 0; k < 6; k++)
+                        {
+                            var at = Vector3.Lerp(foot, top, 0.18f + 0.14f * k);
+                            var d = (Around(a0 + i * 1.7f + k * Mathf.PI) + up * 0.7f).normalized;
+                            FanLeaf(b, at, d, 0.008f * s, Range(rng, 0.016f, 0.022f) * s * (1.1f - 0.08f * k), 0.75f, 6, 0.003f * s, Vary(rng, leaf, 0.06f));
+                        }
+                        for (int k = 0, nf = rng.Next(2, 4); k < nf; k++)
+                        {
+                            var o = Around(a0 + k * 2.1f);
+                            var fp = top + (o * 0.6f + up).normalized * 0.01f * s;
+                            AddLimb(b, top, fp, 0.0007f * s, 0.0006f * s, stem);
+                            Bead(b, fp, new Vector3(0.003f * s, 0.0045f * s, 0.003f * s), Vary(rng, petal, 0.06f), (fp - top).normalized, 0);
+                        }
+                    }
+                    break;
+            }
+        }
+
+        // Hyrcantha's forking: each tip divides into an opposite pair, the pairs turned 90 degrees at each level
+        // (decussate); the last tips carry a small flower or a fruit of 3-4 carpels joined at the base
+        static void G4Fork(Builder b, System.Random rng, Vector3 at, Vector3 dir, float len, float r, float a, int depth, Color stem, Color petal, float s)
+        {
+            if (depth == 0)
+            {
+                if (rng.NextDouble() < 0.4)
+                {
+                    Cup(b, rng, at, dir, 0.007f * s, 0.003f * s, 4, 0.25f, Vary(rng, petal, 0.04f));
+                    AddGem(b, at + dir * 0.002f * s, Vector3.one * 0.0022f * s, new Color(0.7f, 0.66f, 0.4f), dir);
+                }
+                else
+                    for (int k = 0, n = rng.Next(3, 5); k < n; k++)
+                    {
+                        var d = (dir * 1.2f + Around(a + k * 6.283f / n)).normalized;
+                        Bead(b, at + d * 0.005f * s, new Vector3(0.0022f * s, 0.006f * s, 0.0022f * s), Vary(rng, new Color(0.55f, 0.5f, 0.3f), 0.06f), d, 0);
+                    }
+                return;
+            }
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var d = (Vector3.up * 1.1f + Around(a) * k).normalized;
+                var e = at + d * len * Range(rng, 0.85f, 1.1f);
+                AddLimb(b, at, e, r, r * 0.8f, stem);
+                if (depth == 2) Blade(b, at, (Around(a + 1.5708f * k) + Vector3.up * 0.4f), 0.022f * s, 0.006f * s, 0.003f * s, Vary(rng, HerbLeaf, 0.06f));
+                G4Fork(b, rng, e, d, len * 0.7f, r * 0.8f, a + 1.5708f, depth - 1, stem, petal, s);
+            }
+        }
+
+        // Crato and Potomac magnoliid shrubs (mi-g4). `s` = Shrub scale (0.045 x cell; the generic shrub stands ~1.8 s).
+        // Woody stems branching from the base into leafy twigs of simple elliptic leaves, with flowers at the twig ends:
+        //   0 Araripia florifera (Mohr & Eklund 2003; Laurales/Calycanthaceae-like): opposite elliptic leaves, cream flowers
+        //     of many spirally set strap tepals round a cup (after Calycanthus)
+        //   1 Endressinia brasiliana (Mohr & Bernardes-de-Oliveira 2004; Magnoliales, near Eupomatia): alternate leaves,
+        //     flowers on short side shoots, a flat cup of many stamens ringed by petal-like staminodes
+        //   2 Virginianthus calycanthoides (Friis et al. 1994; Calycanthaceae): a sweetshrub, opposite leaves, dark red
+        //     flowers of many narrow spiral tepals, the outer spreading, the inner erect
+        static void AddG4MagShrub(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(new Color(0.27f, 0.45f, 0.2f)), 0.05f);
+            var bark = new Color(0.4f, 0.32f, 0.24f);
+            var petal = TryColor(plant.blossom, out var bl) ? bl : new Color(0.9f, 0.85f, 0.7f);
+            petal.a = 1f;
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(4, 7); i < n; i++)
+            {
+                var az = Around(a0 + i * 2.39996f);
+                float tilt = Range(rng, 0.2f, 0.6f);
+                var dir = (up * Mathf.Cos(tilt) + az * Mathf.Sin(tilt)).normalized;
+                float len = s * Range(rng, 1.9f, 2.5f);
+                var foot = root + az * s * 0.05f;
+                var mid = foot + dir * len * 0.5f;
+                var top = foot + (dir + az * 0.15f).normalized * len;
+                TubeG(b, foot - up * s * 0.02f, mid, s * 0.045f, s * 0.032f, Vary(rng, bark, 0.06f), 5);
+                TubeG(b, mid, top, s * 0.032f, s * 0.016f, Vary(rng, bark, 0.06f), 4);
+                // two or three twigs from the upper half, each leafy to its tip
+                for (int t = 0, nt = rng.Next(3, 5); t < nt; t++)
+                {
+                    var tf = Vector3.Lerp(foot, top, Range(rng, 0.3f, 0.85f));
+                    var td = (up * 0.7f + Around(a0 + i * 2.4f + t * 2.1f)).normalized;
+                    var te = tf + td * s * Range(rng, 0.6f, 0.85f);
+                    TubeG(b, tf, te, s * 0.016f, s * 0.009f, Tone(bark, 1.1f), 3);
+                    G4LeafyTwig(b, rng, tf, te, s, leaf, kind != 1, 4);
+                    G4MagFlower(b, rng, te, (td + up).normalized, s, petal, kind);
+                }
+                G4LeafyTwig(b, rng, mid, top, s, leaf, kind != 1, 5);
+                G4MagFlower(b, rng, top, (dir + up).normalized, s, petal, kind);
+            }
+        }
+
+        static void G4LeafyTwig(Builder b, System.Random rng, Vector3 from, Vector3 to, float s, Color leaf, bool opposite, int nodes)
+        {
+            var axis = (to - from).normalized;
+            float a = Turn(rng);
+            for (int k = 0; k < nodes; k++)
+            {
+                var p = Vector3.Lerp(from, to, 0.15f + 0.8f * k / nodes);
+                a += opposite ? 1.5708f : 2.39996f;
+                for (int sgn = opposite ? -1 : 1; sgn <= 1; sgn += 2)
+                {
+                    var o = Around(a) * sgn;
+                    var d = (o + axis * 0.5f + Vector3.up * 0.15f).normalized;
+                    Blade(b, p, d, s * Range(rng, 0.5f, 0.64f), s * 0.18f, s * 0.1f, Vary(rng, leaf, 0.07f), LeafCut.Ovate);
+                }
+            }
+        }
+
+        static void G4MagFlower(Builder b, System.Random rng, Vector3 at, Vector3 face, float s, Color petal, int kind)
+        {
+            if (kind == 1) // Endressinia: flat cup, staminodes and a boss of stamens
+            {
+                Cup(b, rng, at, face, s * 0.16f, s * 0.035f, 8, 0.25f, Vary(rng, petal, 0.04f));
+                FlowerBall(b, rng, at + face * s * 0.04f, s * 0.065f, 9, s * 0.022f, new Color(0.88f, 0.75f, 0.35f), 0.2f);
+                return;
+            }
+            Cup(b, rng, at, face, s * 0.17f, s * 0.07f, 9, 0.5f, Vary(rng, petal, 0.05f));          // outer tepals, spreading
+            Cup(b, rng, at + face * s * 0.01f, face, s * 0.085f, s * 0.11f, 8, 0.05f, Vary(rng, Tone(petal, 0.85f), 0.05f)); // inner, erect
+        }
+    
+
+        // Azolla (mi-g4): the mosquito fern's floating mats, drawn as fewer, larger fronds than the shared AddAzolla
+        // (tile 40.8k -> about half). Each plant is a small triangular-pinnate frond, ~1-2.5 cm: a main axis with
+        // two side branches, each a double row of overlapping rounded leaflets, green to red-brown. `size` = cell x m.
+        static void AddG4Azolla(Builder b, System.Random rng, Vector3 root, float size, Color tint, float cell)
+        {
+            var red = Color.Lerp(AzollaRed, tint, 0.4f);
+            for (int p = rng.Next(2, 4); p > 0; p--)
+            {
+                var patch = root + new Vector3(Range(rng, -0.05f, 0.05f), 0f, Range(rng, -0.05f, 0.05f)) * size;
+                float spread = Range(rng, 0.028f, 0.04f) * size;
+                var mat = Color.Lerp(new Color(0.5f, 0.66f, 0.28f), Color.Lerp(new Color(0.74f, 0.36f, 0.36f), red, 0.3f), Range(rng, 0f, 0.85f)); // each mat its own shade, bright green to pink-red (photos), not the dark tint
+                for (int f = rng.Next(4, 6); f > 0; f--)
+                {
+                    float a = Turn(rng), d = Mathf.Sqrt((float)rng.NextDouble()) * spread;
+                    var at = patch + new Vector3(Mathf.Cos(a) * d, 0.0056f * cell, Mathf.Sin(a) * d); // (above CreatePlantGround's SinkBase line, 0.005 x cell, or the leaflets' rims are pulled down into spikes)
+                    var col = Vary(rng, mat, 0.08f);
+                    var axis = Around(Turn(rng));
+                    var across = Vector3.Cross(Vector3.up, axis);
+                    for (int br = 0; br < 3; br++) // the main axis and two side branches
+                    {
+                        var o = br == 0 ? at : at + axis * 0.008f * size * br;
+                        var ax = br == 0 ? axis : (axis + across * (br == 1 ? 1.1f : -1.1f)).normalized;
+                        var ac = Vector3.Cross(Vector3.up, ax);
+                        int n = br == 0 ? 6 : 4;
+                        float len = (br == 0 ? 0.026f : 0.015f) * size;
+                        for (int k = 0; k < n; k++)
+                        {
+                            float t = k / (n - 1f);
+                            var lp = o + ax * t * len + ac * ((k % 2 == 0 ? 1f : -1f) * 0.0036f * size);
+                            float r = Mathf.Lerp(0.0062f, 0.0038f, t) * size;
+                            Disc(b, lp + Vector3.up * 0.0004f * size * (k + br), r, Tone(col, Range(rng, 0.92f, 1.06f)));
+                        }
+                    }
+                }
+            }
+        }
+
+        // Cladium, sawgrass (mi-g4; C. jamaicense, C. mariscus): a dense tussock of long, stiff, keeled leaves 1-3 m,
+        // finely saw-toothed, grey- to yellow-green, arching outward; a few taller culms carrying a loose, much-branched
+        // panicle of clustered red-brown spikelets in its upper half. `size` = cell x m (Reed scale).
+        static void AddG4Sawgrass(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, Color.Lerp(L(Color.white), new Color(0.42f, 0.58f, 0.28f), 0.6f), 0.05f);
+            var spk = new Color(0.64f, 0.42f, 0.22f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(10, 14); i < n; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                GrassBlade(b, root + d * size * Range(rng, 0f, 0.015f), d, size * Range(rng, 0.13f, 0.2f), Range(rng, 0.15f, 0.55f),
+                           size * 0.008f, Tone(leaf, Range(rng, 0.85f, 1.1f)));
+            }
+            for (int i = 0, n = rng.Next(1, 3); i < n; i++)
+            {
+                var foot = root + Around(Turn(rng)) * size * 0.008f;
+                float H = size * Range(rng, 0.2f, 0.25f);
+                var dir = (up + Around(Turn(rng)) * 0.08f).normalized;
+                var top = foot + dir * H;
+                AddLimb(b, foot, top, size * 0.0022f, size * 0.0012f, Tone(leaf, 0.85f));
+                for (int k = 0; k < 5; k++) // panicle branches from the upper half, each with clusters of spikelets
+                {
+                    float t = 0.5f + 0.11f * k;
+                    var at = Vector3.Lerp(foot, top, t);
+                    var bd = (up * 1.3f + Around(a0 + i + k * 2.39996f)).normalized;
+                    float bl = H * Mathf.Lerp(0.2f, 0.08f, k / 4f);
+                    var be = at + bd * bl;
+                    AddLimb(b, at, be, size * 0.0009f, size * 0.0006f, Tone(leaf, 0.9f));
+                    Blade(b, at, (bd + Around(a0 + k) * 0.6f).normalized, bl * 0.9f, size * 0.003f, bl * 0.2f, Tone(leaf, 0.95f), LeafCut.Strap); // the bract
+                    for (int q = 0; q < 3; q++)
+                    {
+                        var cp = Vector3.Lerp(at, be, 0.45f + 0.27f * q) + Around(Turn(rng)) * size * 0.004f;
+                        for (int g = 0; g < 2; g++)
+                            Bead(b, cp + Around(g * 3.1f + q) * size * 0.0025f, new Vector3(size * 0.0022f, size * 0.0035f, size * 0.0022f),
+                                 Vary(rng, spk, 0.08f), up, 0);
+                    }
+                }
+            }
+        }
+
+        // Zingiberopsis (mi-g4; Hickey & Peterson 1978): a large ginger known from leaves 40-60 cm long and 8-14 cm wide
+        // with a strong midrib and close parallel veins. Drawn after the living gingers (Alpinia, Zingiber): a clump of
+        // leafy pseudostems, each with two ranks of broad lanceolate leaves arching out, and (inferred) a red
+        // flower cone at the foot of some. `s` = Flower scale.
+        static void AddG4Zingiberopsis(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var leaf = Vary(rng, new Color(0.26f, 0.48f, 0.2f), 0.05f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(4, 7); i < n; i++)
+            {
+                var az = Around(a0 + i * 2.39996f);
+                var foot = root + az * s * Range(rng, 0f, 0.04f);
+                float H = s * Range(rng, 0.2f, 0.3f);
+                var top = foot + (up + az * 0.12f).normalized * H;
+                TubeG(b, foot, top, s * 0.0065f, s * 0.004f, Tone(leaf, 0.85f), 5);
+                float plane = a0 + i * 0.4f; // two ranks in one plane per shoot
+                for (int k = 0; k < 6; k++)
+                {
+                    float t = 0.35f + 0.13f * k;
+                    var at = Vector3.Lerp(foot, top, Mathf.Min(t, 1f));
+                    var d = (Around(plane + (k % 2 == 0 ? 0f : Mathf.PI)) + up * Mathf.Lerp(0.5f, 1.2f, k / 5f)).normalized;
+                    float len = s * Range(rng, 0.13f, 0.17f) * (k == 5 ? 0.7f : 1f);
+                    Blade(b, at, d, len, len * 0.22f, len * 0.3f, Vary(rng, leaf, 0.07f), LeafCut.Lance);
+                }
+            }
+            for (int i = 0, n = rng.Next(0, 3); i < n; i++) // a red cone-like spike at the foot (inferred, as in Zingiber)
+            {
+                var d = (up * 2f + Around(Turn(rng))).normalized;
+                var c = root + Around(Turn(rng)) * s * 0.04f + d * s * 0.04f;
+                AddLimb(b, root, c, s * 0.002f, s * 0.002f, Tone(leaf, 0.8f));
+                Bead(b, c + d * s * 0.015f, new Vector3(s * 0.009f, s * 0.022f, s * 0.009f), Vary(rng, petal, 0.05f), d, 1);
+            }
+        }
+    
+
+        // Orchids (mi-g4), each drawn from photos (or, for the two pollinarium fossils, from their nearest living
+        // relatives). `s` = Flower scale (cell x m). Kinds:
+        //   0 Phalaenopsis amabilis, moth orchid: 3-5 broad, thick, elliptic leaves in a low two-ranked rosette, an arching
+        //     spike of 6-10 large flat white flowers (two broad round petals, three narrower sepals, a small yellow-marked lip)
+        //   1 Cypripedium calceolus, lady's slipper: leafy stems with 3-4 broad pleated ovate leaves, one or two flowers on top,
+        //     a swollen yellow slipper lip under maroon-brown twisted petals and sepals
+        //   2 Ophrys apifera, bee orchid: a basal rosette of grey-green lanceolate leaves, a stem of 3-6 spaced flowers with
+        //     three spreading pink sepals, tiny green petals and a velvety brown bee-like lip
+        //   3 Meliorchis caribea (Goodyerinae, after Goodyera): a rosette of ovate dark leaves, a single upright spike of
+        //     small white hairy flowers in a spiral
+        //   4 Succinanthera baltica (pollinia only; after a small terrestrial epidendroid): two broad basal leaves and a
+        //     raceme of small pale pink flowers
+        static void AddG4Orchid(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var leaf = Vary(rng, kind == 2 ? HerbGrey : HerbLeaf, 0.05f);
+            var stem = Vary(rng, HerbStem, 0.05f);
+            float a0 = Turn(rng);
+            switch (kind)
+            {
+                case 0:
+                {
+                    for (int k = 0, n = rng.Next(3, 6); k < n; k++) // two-ranked thick leaves, spreading and drooping
+                        Blade(b, root + up * 0.004f * s * k, Around(a0 + (k % 2) * Mathf.PI + k * 0.25f) + up * 0.15f,
+                              Range(rng, 0.1f, 0.13f) * s, 0.045f * s, 0.03f * s, Vary(rng, Tone(leaf, 0.9f), 0.06f), LeafCut.Obovate);
+                    for (int i = 0, ns = rng.Next(1, 3); i < ns; i++) // the arching spike
+                    {
+                        var out_ = Around(a0 + Mathf.PI * 0.5f + i * 2.6f);
+                        Vector3 P(float t) => root + up * (0.17f * s * Mathf.Sin(t * 1.7f)) + out_ * (0.13f * s * t * t);
+                        for (int q = 0; q < 6; q++)
+                            AddLimb(b, P(q / 6f), P((q + 1) / 6f), 0.0024f * s, 0.0018f * s, Tone(stem, 0.8f));
+                        var flat = Vector3.Cross(up, out_).normalized * (rng.NextDouble() < 0.5 ? 1f : -1f);
+                        for (int f = 0, nf = rng.Next(4, 7); f < nf; f++) // flowers hang along the arch, all facing one way
+                        {
+                            float t = 0.5f + 0.5f * f / nf;
+                            var at = P(t) - up * 0.012f * s;
+                            var face = (flat + out_ * 0.35f + Around(a0 + f * 2.3f) * 0.15f).normalized;
+                            G4OrchidFlower(b, at + face * 0.006f * s, face, 0.033f * s, Vary(rng, petal, 0.03f), Vary(rng, petal, 0.03f), new Color(0.95f, 0.75f, 0.3f), 0);
+                        }
+                    }
+                    break;
+                }
+                case 1:
+                    for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+                    {
+                        var foot = Spread(rng, root, 0.03f * s);
+                        var top = Stem(b, rng, foot, Range(rng, 0.12f, 0.16f) * s, 0.0032f * s, 0.08f, stem);
+                        for (int k = 0; k < 4; k++)
+                        {
+                            var at = Vector3.Lerp(foot, top, 0.15f + 0.2f * k);
+                            Blade(b, at, Around(a0 + i + k * 2.6f) + up * 0.9f, Range(rng, 0.055f, 0.07f) * s, 0.026f * s, 0.012f * s,
+                                  Vary(rng, leaf, 0.06f), LeafCut.Ovate);
+                        }
+                        var face = (Around(a0 + i * 1.9f) + up * 0.2f).normalized;
+                        G4OrchidFlower(b, top + face * 0.006f * s, face, 0.03f * s, new Color(0.42f, 0.18f, 0.1f), new Color(0.38f, 0.16f, 0.1f), Vary(rng, petal, 0.04f), 1);
+                    }
+                    break;
+                case 2:
+                {
+                    LeafRosette(b, rng, root, rng.Next(4, 7), 0.05f * s, 0.014f * s, 0.25f, 0.008f * s, leaf);
+                    for (int i = 0, n = rng.Next(1, 3); i < n; i++)
+                    {
+                        var foot = Spread(rng, root, 0.015f * s);
+                        var top = Stem(b, rng, foot, Range(rng, 0.12f, 0.17f) * s, 0.0022f * s, 0.06f, stem);
+                        for (int f = 0, nf = rng.Next(2, 5); f < nf; f++)
+                        {
+                            var at = Vector3.Lerp(foot, top, 0.45f + 0.55f * f / nf);
+                            var face = (Around(a0 + f * 2.4f) + up * 0.1f).normalized;
+                            Blade(b, at, face + up * 0.8f, 0.018f * s, 0.006f * s, 0.002f * s, leaf); // the bract
+                            G4OrchidFlower(b, at + face * 0.01f * s, face, 0.018f * s, Vary(rng, petal, 0.04f), new Color(0.5f, 0.62f, 0.3f), new Color(0.36f, 0.22f, 0.12f), 2);
+                        }
+                    }
+                    break;
+                }
+                case 3:
+                {
+                    var dark = new Color(0.18f, 0.32f, 0.16f);
+                    LeafRosette(b, rng, root, rng.Next(5, 8), 0.035f * s, 0.018f * s, 0.12f, 0.004f * s, dark, LeafCut.Ovate);
+                    for (int i = 0, n = rng.Next(1, 3); i < n; i++)
+                    {
+                        var foot = Spread(rng, root, 0.01f * s);
+                        var top = Stem(b, rng, foot, Range(rng, 0.09f, 0.12f) * s, 0.0018f * s, 0.05f, stem);
+                        for (int f = 0; f < 12; f++)
+                        {
+                            var o = Around(a0 + f * 0.9f);
+                            var at = Vector3.Lerp(foot, top, 0.5f + 0.5f * f / 12f) + o * 0.004f * s;
+                            Bead(b, at, new Vector3(0.0025f * s, 0.0038f * s, 0.0025f * s), Vary(rng, petal, 0.04f), (o + up * 0.6f).normalized, 0);
+                        }
+                    }
+                    break;
+                }
+                default:
+                {
+                    for (int k = 0; k < 2; k++)
+                        Blade(b, root, Around(a0 + k * Mathf.PI) + up * 0.35f, 0.06f * s, 0.026f * s, 0.01f * s, leaf, LeafCut.Ovate);
+                    for (int i = 0, n = rng.Next(1, 3); i < n; i++)
+                    {
+                        var top = Stem(b, rng, Spread(rng, root, 0.01f * s), Range(rng, 0.1f, 0.13f) * s, 0.002f * s, 0.06f, stem);
+                        var foot = top - up * 0.06f * s;
+                        for (int f = 0, nf = rng.Next(5, 8); f < nf; f++)
+                        {
+                            var at = Vector3.Lerp(foot, top, f / (float)nf);
+                            var face = (Around(a0 + f * 2.4f) + up * 0.2f).normalized;
+                            G4OrchidFlower(b, at + face * 0.006f * s, face, 0.012f * s, Vary(rng, petal, 0.04f), Vary(rng, petal, 0.04f), Tone(petal, 0.8f), 0);
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+
+        // A thin oval petal from `at` along `dir`, its flat side toward `face`
+        static void G4Petal(Builder b, Vector3 at, Vector3 dir, Vector3 face, float len, float wid, Color c)
+        {
+            dir.Normalize();
+            Bead(b, at + dir * len * 0.5f, new Vector3(wid * 0.5f, len * 0.5f, len * 0.05f), c, Quaternion.LookRotation(face, dir), 0);
+        }
+
+        // One orchid flower at `at` facing `face`, `r` the sepal length: a dorsal sepal up, two lateral sepals down and
+        // out, two petals to the sides, and the lip below: 0 a small flat lip, 1 a swollen slipper, 2 a round brown bee
+        static void G4OrchidFlower(Builder b, Vector3 at, Vector3 face, float r, Color sepal, Color petal, Color lip, int lipKind)
+        {
+            face.Normalize();
+            var side = Vector3.Cross(Vector3.up, face);
+            side = side.sqrMagnitude < 1e-4f ? Vector3.right : side.normalized;
+            var u = Vector3.Cross(face, side).normalized;
+            float pw = lipKind == 0 ? 0.55f : lipKind == 1 ? 0.14f : 0.12f, pl = lipKind == 2 ? 0.45f : lipKind == 1 ? 1.15f : 0.95f;
+            if (lipKind == 0) // broad, rounded, flat-spread segments (moth orchid): thin ovals, not pointed blades
+            {
+                G4Petal(b, at, u + face * 0.2f, face, r, r * 0.55f, sepal);
+                G4Petal(b, at, -u * 0.85f + side * 0.6f + face * 0.2f, face, r * 0.9f, r * 0.45f, Tone(sepal, 0.97f));
+                G4Petal(b, at, -u * 0.85f - side * 0.6f + face * 0.2f, face, r * 0.9f, r * 0.45f, Tone(sepal, 0.97f));
+                G4Petal(b, at, side + u * 0.2f + face * 0.2f, face, r * 1.05f, r * 0.95f, petal);
+                G4Petal(b, at, -side + u * 0.2f + face * 0.2f, face, r * 1.05f, r * 0.95f, petal);
+                G4Petal(b, at + face * r * 0.1f, -u + face * 0.6f, face, r * 0.6f, r * 0.35f, Color.Lerp(sepal, lip, 0.5f));
+                Bead(b, at + face * r * 0.12f, Vector3.one * r * 0.12f, lip, face, 0);
+                return;
+            }
+            Blade(b, at, u + face * 0.25f, r, r * (lipKind == 1 ? 0.3f : 0.36f), 0f, sepal, LeafCut.Ovate);
+            Blade(b, at, -u * 0.8f + side * 0.75f + face * 0.25f, r * 0.95f, r * 0.3f, 0f, Tone(sepal, 0.97f), LeafCut.Ovate);
+            Blade(b, at, -u * 0.8f - side * 0.75f + face * 0.25f, r * 0.95f, r * 0.3f, 0f, Tone(sepal, 0.97f), LeafCut.Ovate);
+            Blade(b, at, side + u * 0.15f + face * 0.3f, r * pl, r * pw, lipKind == 1 ? r * 0.3f : 0f, petal, lipKind == 0 ? LeafCut.Obovate : LeafCut.Strap);
+            Blade(b, at, -side + u * 0.15f + face * 0.3f, r * pl, r * pw, lipKind == 1 ? r * 0.3f : 0f, petal, lipKind == 0 ? LeafCut.Obovate : LeafCut.Strap);
+            switch (lipKind)
+            {
+                case 1:
+                    Bead(b, at - u * r * 0.35f + face * r * 0.28f, new Vector3(r * 0.28f, r * 0.26f, r * 0.38f), lip, face, 1);
+                    break;
+                case 2:
+                    Bead(b, at - u * r * 0.25f + face * r * 0.2f, new Vector3(r * 0.3f, r * 0.42f, r * 0.26f), lip, u, 0);
+                    Bead(b, at - u * r * 0.15f + face * r * 0.38f, new Vector3(r * 0.12f, r * 0.1f, r * 0.06f), new Color(0.85f, 0.7f, 0.35f), u, 0);
+                    break;
+                default:
+                    Blade(b, at, -u + face * 0.5f, r * 0.55f, r * 0.22f, 0f, Color.Lerp(sepal, lip, 0.6f), LeafCut.Obovate);
+                    Bead(b, at + face * r * 0.08f, Vector3.one * r * 0.1f, lip, face, 0);
+                    break;
+            }
+        }
+    
+
+        // Modern dry-land and wetland plants drawn from photos (mi-g4). Scales as their forms give them (see the cases).
+        // Lavender (Lavandula angustifolia; Kew POWO): a dense rounded mound 40-80 cm of narrow grey-green leaves on woody
+        // bases, overtopped by many long, straight, leafless stalks each ending in a slender spike of violet whorled flowers.
+        // `s` = Shrub scale (the generic shrub stands ~1.8 s).
+        static void AddG4Lavender(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var grey = Vary(rng, L(new Color(0.62f, 0.7f, 0.56f)), 0.05f);
+            var petal = TryColor(plant.blossom, out var bl) ? bl : new Color(0.6f, 0.47f, 0.82f);
+            petal.a = 1f;
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(36, 48); i < n; i++) // the leafy mound: short shoots of needle-like leaves
+            {
+                float t = Mathf.Sqrt((float)rng.NextDouble());
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * s * 0.45f * t;
+                var dir = (up * Mathf.Lerp(2.2f, 0.7f, t) + d).normalized;
+                var tip = foot + dir * s * Range(rng, 0.8f, 1.1f);
+                for (int k = 0; k < 5; k++)
+                {
+                    var at = Vector3.Lerp(foot, tip, 0.2f + 0.2f * k);
+                    Sliver(b, at, at + (dir + Around(a0 + i + k * 2.1f) * 0.6f).normalized * s * 0.4f, s * 0.08f, Vary(rng, grey, 0.08f));
+                }
+            }
+            for (int i = 0, n = rng.Next(16, 24); i < n; i++) // the long flower stalks
+            {
+                float t = Mathf.Sqrt((float)rng.NextDouble());
+                var d = Around(a0 + 0.5f + i * 2.39996f);
+                var foot = root + d * s * 0.5f * t + up * s * 0.6f;
+                var dir = (up * 1.6f + d * (0.2f + 0.8f * t)).normalized;
+                var top = foot + dir * s * Range(rng, 1.3f, 1.7f);
+                AddLimb(b, foot, top, s * 0.016f, s * 0.012f, Tone(grey, 0.9f));
+                for (int k = 0; k < 6; k++) // whorls of flowers up the spike, a gap below
+                {
+                    var at = Vector3.Lerp(top - dir * s * 0.45f, top, k / 5f);
+                    Bead(b, at, new Vector3(s * 0.055f, s * 0.06f, s * 0.055f) * (1f - 0.08f * k), Vary(rng, petal, 0.06f), dir, 0);
+                }
+            }
+        }
+
+        // Joshua tree (Yucca brevifolia; Wikipedia, NPS): a tree-yucca 5-12 m, a stout trunk shaggy with dead leaves forking
+        // a few times into thick arms, each tipped by a dense ball-like rosette of short (15-35 cm), stiff, dagger-shaped
+        // blue-green leaves, the older ones hanging dead below; greenish-white flower panicles on some tips.
+        // `s` = Succulent scale (0.18 x cell x m; the generic rosette has radius s).
+        static void AddG4JoshuaTree(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, L(new Color(0.48f, 0.58f, 0.4f)), 0.05f);
+            var dead = new Color(0.55f, 0.46f, 0.34f);
+            var bark = new Color(0.42f, 0.36f, 0.3f);
+            var bloom = TryColor(plant.blossom, out var bl) ? bl : new Color(0.92f, 0.9f, 0.78f);
+            float H = s * Range(rng, 1.3f, 1.8f), r = s * 0.14f;
+            var fork = root + (up + Around(Turn(rng)) * 0.08f).normalized * H * 0.55f;
+            G4ShaggyLimb(b, rng, root - up * 0.02f * s, fork, r, r * 0.85f, bark, dead, s);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+            {
+                var d = Around(a0 + i * 6.283f / n + Range(rng, -0.3f, 0.3f));
+                var mid = fork + (d * 1.2f + up * 0.6f).normalized * H * Range(rng, 0.22f, 0.3f);
+                G4ShaggyLimb(b, rng, fork, mid, r * 0.8f, r * 0.65f, bark, dead, s);
+                var tips = new List<Vector3>();
+                if (rng.NextDouble() < 0.75) // a second fork on most arms
+                    for (int k = -1; k <= 1; k += 2)
+                    {
+                        var e = mid + (d * 0.7f + Vector3.Cross(up, d) * 0.8f * k + up * 0.8f).normalized * H * Range(rng, 0.16f, 0.24f);
+                        G4ShaggyLimb(b, rng, mid, e, r * 0.6f, r * 0.5f, bark, dead, s);
+                        tips.Add(e);
+                    }
+                else
+                {
+                    var e = mid + (d * 0.3f + up).normalized * H * Range(rng, 0.15f, 0.22f);
+                    G4ShaggyLimb(b, rng, mid, e, r * 0.6f, r * 0.5f, bark, dead, s);
+                    tips.Add(e);
+                }
+                foreach (var tip in tips)
+                {
+                    for (int k = 0; k < 22; k++) // a ball of stiff daggers
+                    {
+                        float y = 1f - 1.6f * k / 21f;
+                        var o = (Around(a0 + k * 2.39996f) * Mathf.Sqrt(Mathf.Max(0f, 1f - y * y)) + up * y).normalized;
+                        Sliver(b, tip, tip + o * s * Range(rng, 0.3f, 0.4f), s * 0.05f, Vary(rng, leaf, 0.07f));
+                    }
+                    if (rng.NextDouble() < 0.35) // a creamy flower panicle
+                        Bead(b, tip + up * s * 0.2f, new Vector3(s * 0.07f, s * 0.13f, s * 0.07f), Vary(rng, bloom, 0.05f), up, 1);
+                }
+            }
+        }
+
+        // A woody limb wrapped in a skirt of dead, down-pointing leaves (Joshua tree)
+        static void G4ShaggyLimb(Builder b, System.Random rng, Vector3 from, Vector3 to, float r0, float r1, Color bark, Color dead, float s)
+        {
+            TubeG(b, from, to, r0, r1, Vary(rng, bark, 0.05f), 6);
+            var axis = (to - from).normalized;
+            var (u, v) = Across(axis);
+            int rings = Mathf.Max(2, Mathf.RoundToInt((to - from).magnitude / (s * 0.14f)));
+            for (int q = 0; q < rings; q++)
+            {
+                var p = Vector3.Lerp(from, to, (q + 0.5f) / rings);
+                float rr = Mathf.Lerp(r0, r1, (q + 0.5f) / rings);
+                for (int w = 0; w < 6; w++)
+                {
+                    float a = w * 1.047f + q * 0.5f;
+                    var o = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                    Sliver(b, p + o * rr, p + o * rr * 1.6f - axis * s * 0.12f, s * 0.035f, Vary(rng, dead, 0.08f));
+                }
+            }
+        }
+
+        // Ocotillo (Fouquieria splendens): 6-30 long, straight, unbranched, spiny cane-like stems 2-6 m fanning up from a
+        // short base like an inverted cone, clothed in small leaves after rain, each tipped by a dense panicle of scarlet
+        // tubular flowers 10-25 cm long. `s` = Shrub scale.
+        static void AddG4Ocotillo(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var cane = Vary(rng, new Color(0.46f, 0.44f, 0.34f), 0.05f);
+            var leaf = Vary(rng, L(new Color(0.4f, 0.56f, 0.28f)), 0.06f);
+            var red = TryColor(plant.blossom, out var bl) ? bl : new Color(0.9f, 0.2f, 0.12f);
+            red.a = 1f;
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(10, 16); i < n; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                float tilt = Range(rng, 0.15f, 0.55f);
+                var dir = (up * Mathf.Cos(tilt) + d * Mathf.Sin(tilt)).normalized;
+                float len = s * Range(rng, 2.2f, 3.2f);
+                var foot = root + d * s * 0.06f;
+                var mid = foot + dir * len * 0.5f + d * len * 0.03f; // a slight outward bow
+                var top = foot + dir * len;
+                TubeG(b, foot - up * s * 0.02f, mid, s * 0.03f, s * 0.024f, cane, 4);
+                TubeG(b, mid, top, s * 0.024f, s * 0.012f, cane, 4);
+                for (int k = 0; k < 7; k++) // little leaf tufts along the cane
+                {
+                    var at = Vector3.Lerp(foot, top, 0.15f + 0.1f * k);
+                    Blade(b, at, (Around(a0 + i + k * 2.4f) + dir).normalized, s * 0.14f, s * 0.05f, s * 0.02f, Vary(rng, leaf, 0.07f), LeafCut.Obovate);
+                }
+                if (rng.NextDouble() < 0.75) // the scarlet flower panicle at the tip
+                {
+                    TubeG(b, top, top + dir * s * 0.22f, s * 0.05f, s * 0.025f, Vary(rng, red, 0.06f), 5);
+                    Bead(b, top + dir * s * 0.24f, new Vector3(s * 0.03f, s * 0.05f, s * 0.03f), Tone(red, 1.05f), dir, 0);
+                }
+            }
+        }
+
+        // Living stones (Lithops): each plant a pair of thick, fused, half-buried leaves 1.5-3 cm across, flat-topped and
+        // split by a fissure, tan to grey with darker translucent "windows" and dots on top; clumps of a few heads; a
+        // white or yellow daisy-like flower from the fissure in autumn. `s` = Succulent scale.
+        static void AddG4Lithops(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var body = Vary(rng, Color.Lerp(L(Color.white), new Color(0.72f, 0.64f, 0.52f), 0.4f), 0.06f);
+            var window = Tone(Color.Lerp(body, new Color(0.45f, 0.42f, 0.36f), 0.6f), 1f);
+            var flower = TryColor(plant.blossom, out var bl) ? bl : new Color(0.97f, 0.94f, 0.85f);
+            flower.a = 1f;
+            for (int i = 0, n = rng.Next(3, 7); i < n; i++)
+            {
+                var c = root + Around(Turn(rng)) * s * Range(rng, 0f, 0.28f);
+                float R = s * Range(rng, 0.1f, 0.14f);
+                float a = Turn(rng);
+                var across = Around(a);
+                var col = Vary(rng, body, 0.05f);
+                for (int k = -1; k <= 1; k += 2) // the two half-domes either side of the fissure
+                {
+                    var hc = c + across * R * 0.48f * k + up * R * 0.35f;
+                    Bead(b, hc, new Vector3(R * 0.5f, R * 0.75f, R * 0.95f), col, Quaternion.LookRotation(Vector3.Cross(across, up), up), 1);
+                    Bead(b, hc + up * R * 0.62f, new Vector3(R * 0.36f, R * 0.14f, R * 0.7f), window, Quaternion.LookRotation(Vector3.Cross(across, up), up), 0);
+                }
+                if (rng.NextDouble() < 0.3)
+                    AddFlowerHead(b, rng, c + up * R * 1.2f, R * 0.7f, Vary(rng, flower, 0.03f), GoldHeart, up);
+            }
+        }
+
+        // Yellow flag (Iris pseudacorus): flat fans of stiff sword-shaped leaves 0.5-1.5 m, edge-on to each other, and
+        // stems a little shorter carrying 2-4 bright yellow flowers, each with three broad drooping falls (brown-veined),
+        // three small upright standards and three style arms. `size` = Reed scale (cell x m).
+        static void AddG4YellowFlag(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var leaf = Vary(rng, new Color(0.36f, 0.54f, 0.3f), 0.05f);
+            var yellow = TryColor(plant.blossom, out var bl) ? bl : new Color(0.95f, 0.82f, 0.12f);
+            yellow.a = 1f;
+            float a0 = Turn(rng);
+            for (int f = 0, nf = rng.Next(2, 4); f < nf; f++) // fans of leaves, each in its own plane
+            {
+                var foot = root + Around(a0 + f * 2.2f) * size * Range(rng, 0f, 0.025f);
+                var plane = Around(a0 + f * 1.3f);
+                for (int k = 0, nk = rng.Next(5, 8); k < nk; k++)
+                {
+                    float spread = (k - (nk - 1) * 0.5f) * 0.18f;
+                    var d = (up + plane * spread).normalized;
+                    var tip = foot + d * size * Range(rng, 0.15f, 0.21f) * (1f - Mathf.Abs(spread) * 0.6f);
+                    var side = Vector3.Cross(plane, up).normalized * 0f + plane; // blades face across the fan
+                    float w = size * 0.008f;
+                    var m = Vector3.Lerp(foot, tip, 0.55f) + plane * spread * size * 0.01f;
+                    var col = Vary(rng, leaf, 0.06f);
+                    Sheet(b, foot - side * w, foot + side * w, m + side * w * 0.9f, col);
+                    Sheet(b, foot - side * w, m + side * w * 0.9f, m - side * w * 0.9f, col);
+                    Sheet(b, m - side * w * 0.9f, m + side * w * 0.9f, tip, Tone(col, 1.05f));
+                }
+            }
+            for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+            {
+                var foot = root + Around(Turn(rng)) * size * 0.015f;
+                var top = foot + (up + Around(Turn(rng)) * 0.06f).normalized * size * Range(rng, 0.14f, 0.18f);
+                AddLimb(b, foot, top, size * 0.0025f, size * 0.0018f, Tone(leaf, 0.9f));
+                for (int k = 0, nfl = rng.Next(1, 3); k < nfl; k++)
+                {
+                    var at = k == 0 ? top : Vector3.Lerp(foot, top, 0.8f) + Around(Turn(rng)) * size * 0.012f;
+                    if (k > 0) AddLimb(b, Vector3.Lerp(foot, top, 0.75f), at, size * 0.0015f, size * 0.0012f, Tone(leaf, 0.9f));
+                    float r = size * 0.034f, ta = Turn(rng);
+                    for (int p = 0; p < 3; p++)
+                    {
+                        var o = Around(ta + p * 2.094f);
+                        G4Petal(b, at, o + up * 0.15f - up * 0.5f, (up + o * 0.3f).normalized, r, r * 0.6f, Vary(rng, yellow, 0.04f));                 // the falls
+                        G4Petal(b, at, Around(ta + 1.047f + p * 2.094f) * 0.35f + up, Around(ta + 1.047f + p * 2.094f), r * 0.55f, r * 0.22f, Tone(yellow, 0.95f)); // standards
+                    }
+                    Bead(b, at + up * r * 0.05f, Vector3.one * r * 0.15f, Tone(yellow, 0.85f), up, 0);
+                }
+            }
+        }
+
+        // Golden barrel cactus (Echinocactus grusonii): a globe to 60 cm+, 21-37 sharp ribs closely set with stout golden-yellow
+        // spines (3-5 cm) that make the whole plant look golden, a woolly yellow crown and a ring of small yellow flowers.
+        // The shared barrel puts 5 bead spines per rib; here spines are thin slivers in clusters along each rib crest,
+        // cheaper and far more of them. `h` = Barrel scale (0.2 x cell x m).
+        static void AddG4GoldenBarrel(Builder b, System.Random rng, Vector3 root, float h, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var green = Shade(rng, L(new Color(0.36f, 0.52f, 0.28f)), 0.05f);
+            var gold = new Color(0.97f, 0.86f, 0.46f);
+            float r = h * 0.55f;
+            var pts = new List<Vector3> { root - up * 0.01f, root + up * h * 0.25f, root + up * h * 0.55f, root + up * h * 0.75f };
+            var radii = new List<float> { r * 0.8f, r, r * 0.98f, r * 0.82f };
+            int ribs = rng.Next(22, 28);
+            SmoothTube(b, pts, radii, Gradient(green * 0.9f, green * 1.05f, pts.Count), true, 48, 0.16f, ribs);
+            float rEnd = r * 0.82f;
+            for (int k = 0; k < ribs; k++)
+            {
+                float a = k * Mathf.PI * 2f / ribs;
+                var d = new Vector3(-Mathf.Sin(a), 0f, -Mathf.Cos(a)); // a rib crest (as SmoothTube turns its rings; see RibSpines)
+                var side = Vector3.Cross(up, d);
+                for (int j = 0; j < 9; j++)
+                {
+                    Vector3 p, n;
+                    if (j < 5) // areoles down the side, on the crest of the profile
+                    {
+                        float y = Mathf.Lerp(0.12f, 0.72f, j / 4f);
+                        float rr = y < 0.25f ? Mathf.Lerp(0.8f, 1f, y / 0.25f) : y < 0.55f ? Mathf.Lerp(1f, 0.98f, (y - 0.25f) / 0.3f) : Mathf.Lerp(0.98f, 0.82f, (y - 0.55f) / 0.2f);
+                        p = root + up * h * y + d * r * rr * 1.14f;
+                        n = (d + up * 0.25f).normalized;
+                    }
+                    else // and over the dome
+                    {
+                        float phi = (j - 4.5f) / 4.5f * Mathf.PI * 0.45f;
+                        p = root + up * (h * 0.75f + rEnd * Mathf.Sin(phi)) + d * rEnd * Mathf.Cos(phi) * 1.14f;
+                        n = (d * Mathf.Cos(phi) + up * (Mathf.Sin(phi) + 0.3f)).normalized;
+                    }
+                    for (int q = -1; q <= 1; q++) // a radiating cluster of stout golden spines
+                        Sliver(b, p, p + (n + side * q * 0.7f).normalized * h * 0.17f, h * 0.035f, Vary(rng, gold, 0.06f));
+                }
+            }
+            Bead(b, root + up * (h * 0.75f + rEnd * 0.92f), new Vector3(r * 0.32f, h * 0.06f, r * 0.32f), new Color(0.95f, 0.85f, 0.45f), up, 1); // the woolly crown
+            var flower = TryColor(plant.blossom, out var bl) ? bl : gold;
+            for (int k = 0, n = rng.Next(0, 6); k < n; k++)
+            {
+                var o = Around(k * 1.2566f + Turn(rng) * 0.1f);
+                Cup(b, rng, root + up * (h * 0.75f + rEnd * 0.9f) + o * r * 0.3f, (up + o * 0.4f).normalized, r * 0.12f, r * 0.08f, 8, 0.3f, flower);
+            }
+        }
+
+        // Syntrichia caninervis (desert moss; Zander 1993; Wu et al.): low cushions and turfs 0.5-2 cm tall of crowded
+        // shoots, each a little rosette of tongue-shaped leaves with a long white hair-point; dark green when wet, the
+        // hairs giving dry cushions a frosted whitish-brown look. `s` = Moss scale (0.04 x cell x m).
+        static void AddG4DesertMoss(Builder b, System.Random rng, Vector3 root, float s)
+        {
+            var up = Vector3.up;
+            var green = Vary(rng, new Color(0.36f, 0.42f, 0.22f), 0.06f);
+            var hair = new Color(0.88f, 0.86f, 0.8f);
+            for (int c = 0, nc = rng.Next(2, 4); c < nc; c++)
+            {
+                var cc = root + Around(Turn(rng)) * s * Range(rng, 0f, 0.8f);
+                float cr = s * Range(rng, 0.45f, 0.7f);
+                Bead(b, cc + up * cr * 0.05f, new Vector3(cr * 1.05f, cr * 0.35f, cr * 1.05f), Vary(rng, Tone(green, 1.1f), 0.06f), up, 1); // the cushion's body
+                for (int i = 0, n = rng.Next(7, 11); i < n; i++)
+                {
+                    float t = Mathf.Sqrt((float)rng.NextDouble());
+                    var foot = cc + Around(Turn(rng)) * cr * t;
+                    float h = s * 0.3f * (1f - 0.6f * t * t);
+                    var top = foot + up * (h + cr * 0.3f * (1f - t * t));
+                    var col = Vary(rng, Color.Lerp(green, new Color(0.45f, 0.38f, 0.24f), Range(rng, 0f, 0.5f)), 0.06f);
+                    float a = Turn(rng);
+                    for (int k = 0; k < 4; k++)
+                    {
+                        var d = (Around(a + k * 1.5708f) + up * 0.9f).normalized;
+                        var e = top + d * s * 0.14f;
+                        Sliver(b, top - up * h * 0.4f, e, s * 0.07f, col);
+                        Sliver(b, e, e + d * s * 0.1f, s * 0.02f, Vary(rng, hair, 0.05f)); // the white hair point
+                    }
+                }
+            }
+        }
+    
+
+        // Tank bromeliads (mi-g4), from photos: a rosette of broad, arching strap leaves holding water, and
+        //   0 Guzmania lingulata (scarlet star): glossy plain green leaves, a low star of long scarlet bracts spreading
+        //     from the centre with small white flowers in the middle
+        //   1 Aechmea fasciata (urn plant): stiff, broad grey-green leaves banded silver, in an upright urn; a pink pyramidal
+        //     head of spiny bracts on a stout stalk, small blue flowers among them
+        //   2 Vriesea splendens (flaming sword): leaves crossbanded dark purple, a tall flat red sword-shaped spike of
+        //     two-ranked overlapping bracts on a stalk
+        // `s` = Flower scale.
+        static void AddG4Tank(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var leaf = kind == 1 ? new Color(0.46f, 0.56f, 0.46f) : new Color(0.24f, 0.46f, 0.2f);
+            float a0 = Turn(rng);
+            int n = rng.Next(12, 16);
+            for (int k = 0; k < n; k++)
+            {
+                float t = k / (n - 1f);
+                var d = Around(a0 + k * 2.39996f);
+                float rise = kind == 1 ? Mathf.Lerp(1.0f, 2.2f, t) : Mathf.Lerp(0.6f, 1.6f, t); // an upright vase
+                float len = s * Mathf.Lerp(0.14f, 0.1f, t);
+                var c = Vary(rng, leaf, 0.05f);
+                if (kind == 2 && k % 2 == 0) c = Color.Lerp(c, new Color(0.3f, 0.16f, 0.2f), 0.55f); // the dark crossbands, leaf by leaf
+                if (kind == 1 && k % 3 == 0) c = Color.Lerp(c, new Color(0.82f, 0.84f, 0.8f), 0.35f); // silvery bands
+                Blade(b, root + up * 0.004f * s, (d + up * rise).normalized, len, s * (kind == 1 ? 0.03f : 0.024f), len * 0.3f, c, LeafCut.Strap);
+            }
+            switch (kind)
+            {
+                case 0:
+                {
+                    var c0 = root + up * 0.05f * s;
+                    for (int k = 0; k < 14; k++)
+                    {
+                        float t = k / 13f;
+                        var d = (Around(a0 + 1f + k * 2.39996f) + up * Mathf.Lerp(0.25f, 1.3f, t)).normalized;
+                        Blade(b, c0 + up * 0.02f * s * t, d, s * Mathf.Lerp(0.075f, 0.04f, t), s * 0.016f, s * 0.008f, Vary(rng, petal, 0.05f), LeafCut.Lance);
+                    }
+                    FlowerBall(b, rng, c0 + up * 0.022f * s, 0.006f * s, 8, 0.0025f * s, new Color(0.96f, 0.94f, 0.85f), 0.2f);
+                    break;
+                }
+                case 1:
+                {
+                    var foot = root + up * 0.02f * s;
+                    var h0 = foot + up * 0.08f * s;
+                    AddLimb(b, foot, h0, 0.006f * s, 0.006f * s, Tone(petal, 0.8f));
+                    for (int k = 0; k < 30; k++) // a pyramid of spiny pink bracts
+                    {
+                        float t = k / 29f;
+                        var at = h0 + up * 0.055f * s * t;
+                        var o = Around(a0 + k * 2.39996f);
+                        float rr = 0.034f * s * (1f - 0.7f * t);
+                        Sliver(b, at, at + (o * 1.2f + up * 0.7f).normalized * rr * 1.4f, rr * 0.7f, Vary(rng, petal, 0.06f));
+                        if (k % 4 == 0) Bead(b, at + o * rr * 0.5f, Vector3.one * 0.0022f * s, new Color(0.35f, 0.35f, 0.75f), o, 0);
+                    }
+                    break;
+                }
+                default:
+                {
+                    var foot = root + up * 0.02f * s;
+                    var dir = (up + Around(Turn(rng)) * 0.06f).normalized;
+                    var h0 = foot + dir * 0.08f * s;
+                    AddLimb(b, foot, h0, 0.0045f * s, 0.004f * s, Tone(leaf, 0.85f));
+                    var face = Around(a0);
+                    G4Petal(b, h0, dir, face, 0.11f * s, 0.032f * s, Vary(rng, petal, 0.04f));           // the flat sword
+                    G4Petal(b, h0, dir, Vector3.Cross(up, face), 0.105f * s, 0.008f * s, Tone(petal, 0.85f)); // its thickness, edge-on
+                    break;
+                }
+            }
+        }
+
+        // Nepenthes (tropical pitcher plants): a climbing, zigzag stem with alternate lance-shaped leaves; each midrib runs
+        // into a tendril that coils and hangs a pitcher: lower pitchers squat and resting on the ground, upper ones
+        // funnel-shaped on curled tendrils, green to red with a ribbed peristome and a lid. `s` = Flower scale.
+        static void AddG4Nepenthes(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var leaf = Vary(rng, new Color(0.34f, 0.52f, 0.22f), 0.05f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(1, 3); i < n; i++)
+            {
+                var p = root + Around(a0 + i * 3f) * 0.02f * s;
+                var lean = Around(a0 + i * 3f + 0.5f);
+                for (int k = 0; k < 6; k++) // zigzag climbing stem, a leaf and a pitcher at each node
+                {
+                    var q = p + (up + lean * 0.25f + Around(a0 + k * 2f) * 0.15f).normalized * 0.035f * s;
+                    AddLimb(b, p, q, 0.003f * s, 0.0025f * s, Tone(leaf, 0.8f));
+                    var d = Around(a0 + i + k * 2.6f);
+                    var lt = q + (d + up * 0.1f).normalized * 0.05f * s;
+                    Blade(b, q, d + up * 0.1f, 0.05f * s, 0.014f * s, 0.006f * s, Vary(rng, leaf, 0.06f), LeafCut.Lance);
+                    if (k % 2 == 0 || k == 0)
+                    {
+                        var hang = lt + d * 0.01f * s - up * (k == 0 ? 0.03f : 0.02f) * s;
+                        AddLimb(b, lt, hang + up * 0.03f * s, 0.0012f * s, 0.0012f * s, Tone(leaf, 0.9f)); // the tendril
+                        G4Pitcher(b, rng, hang, 0.032f * s, Color.Lerp(new Color(0.55f, 0.62f, 0.28f), petal, Range(rng, 0.4f, 0.9f)), d);
+                    }
+                    p = q;
+                }
+            }
+        }
+
+        static void G4Pitcher(Builder b, System.Random rng, Vector3 foot, float h, Color c, Vector3 face)
+        {
+            var up = Vector3.up;
+            c = Vary(rng, c, 0.06f);
+            Bead(b, foot + up * h * 0.3f, new Vector3(h * 0.28f, h * 0.32f, h * 0.28f), c, up, 1);                        // the swollen base
+            TubeG(b, foot + up * h * 0.45f, foot + up * h * 0.95f, h * 0.22f, h * 0.24f, Tone(c, 1.04f), 7);            // the upper tube
+            Bead(b, foot + up * h * 0.97f, new Vector3(h * 0.27f, h * 0.05f, h * 0.27f), Tone(c, 0.7f), up, 0);           // the ribbed peristome
+            var lidAt = foot + up * h * 1.0f - face * h * 0.2f;
+            G4Petal(b, lidAt, (up * 1.2f + face * 0.6f).normalized, -face, h * 0.4f, h * 0.38f, Tone(c, 1.1f));        // the lid
+        }
+
+        // Wild emmer (Triticum dicoccoides): tufts of 3-8 culms 60-100+ cm, flat leaves, and a flattened two-rowed ear
+        // 6-10 cm of 10-20 spikelets with long rough awns 10-15 cm, the ear nodding a little, straw-gold when ripe.
+        // Smooth cordgrass's hybrid, common cordgrass (Spartina anglica): dense clumps of stiff, erect grey-green culms 30-130 cm,
+        // leaves spreading at an angle with sharp tips, and 2-6 long narrow spikes held erect against the top of the culm.
+        // `size` = Grass scale (cell x m).
+        static void AddG4Grass(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, int kind)
+        {
+            var up = Vector3.up;
+            var straw = Color.Lerp(L(Color.white), new Color(0.84f, 0.8f, 0.5f), 0.5f);
+            var green = kind == 0 ? new Color(0.46f, 0.58f, 0.3f) : new Color(0.5f, 0.6f, 0.38f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = kind == 0 ? rng.Next(3, 6) : rng.Next(7, 11); i < n; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * size * Range(rng, 0f, kind == 0 ? 0.01f : 0.018f);
+                float H = size * (kind == 0 ? Range(rng, 0.12f, 0.16f) : Range(rng, 0.09f, 0.13f));
+                var lean = (up + d * (kind == 0 ? Range(rng, 0.08f, 0.25f) : Range(rng, 0.02f, 0.1f))).normalized;
+                var top = foot + lean * H;
+                AddLimb(b, foot, top, size * 0.0016f, size * 0.0011f, Vary(rng, kind == 0 ? Color.Lerp(green, straw, 0.4f) : green, 0.05f));
+                for (int k = 0; k < (kind == 0 ? 3 : 4); k++)
+                {
+                    var at = Vector3.Lerp(foot, top, 0.12f + 0.2f * k);
+                    var ld = (Around(a0 + i + k * 2.6f) + up * (kind == 0 ? 0.6f : 0.75f)).normalized;
+                    Blade(b, at, ld, H * (kind == 0 ? 0.35f : 0.42f), size * (kind == 0 ? 0.004f : 0.003f), H * (kind == 0 ? 0.12f : 0.03f), Vary(rng, green, 0.07f), LeafCut.Lance);
+                }
+                if (kind == 0) // the two-rowed awned ear, nodding a little
+                {
+                    var ed = (lean + d * 0.35f).normalized;
+                    var side = Vector3.Cross(up, ed).normalized;
+                    for (int q = 0; q < 8; q++)
+                    {
+                        var at = top + ed * size * 0.006f * q;
+                        var sd = side * (q % 2 == 0 ? 1f : -1f);
+                        var c = Vary(rng, straw, 0.06f);
+                        Bead(b, at + sd * size * 0.0028f, new Vector3(size * 0.0024f, size * 0.005f, size * 0.0036f), c, (ed + sd * 0.4f).normalized, 0);
+                        Sliver(b, at + ed * size * 0.003f, at + (ed + sd * 0.15f).normalized * size * 0.05f, size * 0.0012f, Tone(c, 1.05f)); // the awn
+                    }
+                }
+                else // erect narrow spikes against the culm top
+                    for (int q = 0, nq = rng.Next(2, 5); q < nq; q++)
+                    {
+                        var o = Around(a0 + i + q * 2.1f);
+                        var s0 = top - lean * H * 0.05f * q;
+                        var s1 = s0 + (lean + o * 0.12f).normalized * H * 0.2f;
+                        TubeG(b, s0, s1, size * 0.0016f, size * 0.0008f, Vary(rng, Color.Lerp(straw, green, 0.15f), 0.06f), 3);
+                    }
+            }
+        }
+
+        // Purple loosestrife (Lythrum salicaria): a bushy clump of 4-8 upright square stems 0.5-1.5 m with opposite
+        // lance-shaped leaves, the upper third a dense spike of magenta six-petalled flowers in whorls. `s` = Flower scale.
+        static void AddG4Loosestrife(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var leaf = Vary(rng, HerbLeaf, 0.05f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(4, 7); i < n; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * s * Range(rng, 0f, 0.025f);
+                var dir = (up + d * Range(rng, 0.05f, 0.2f)).normalized;
+                float H = s * Range(rng, 0.17f, 0.24f);
+                var top = foot + dir * H;
+                AddLimb(b, foot, top, s * 0.0028f, s * 0.0018f, Tone(leaf, 0.85f));
+                for (int k = 0; k < 5; k++) // opposite leaf pairs, turning at each node
+                {
+                    var at = Vector3.Lerp(foot, top, 0.12f + 0.1f * k);
+                    var o = Around(a0 + i + k * 1.5708f);
+                    Blade(b, at, o + up * 0.35f, s * 0.035f, s * 0.008f, s * 0.004f, Vary(rng, leaf, 0.06f));
+                    Blade(b, at, -o + up * 0.35f, s * 0.035f, s * 0.008f, s * 0.004f, Vary(rng, leaf, 0.06f));
+                }
+                for (int k = 0; k < 14; k++) // the flower spike: whorls of magenta flowers, tapering
+                {
+                    float t = k / 13f;
+                    var at = Vector3.Lerp(foot, top, 0.62f + 0.38f * t);
+                    var o = Around(a0 + k * 2.39996f);
+                    float rr = s * Mathf.Lerp(0.007f, 0.003f, t);
+                    Bead(b, at + o * rr, new Vector3(rr, rr * 0.7f, rr), Vary(rng, petal, 0.06f), (o + up * 0.5f).normalized, 0);
+                }
+            }
+        }
+
+        // Stemless gentian (Gentiana acaulis): a flat rosette of glossy elliptic leaves and, on stalks only a few cm,
+        // huge upright deep-blue trumpets 5-7 cm with five pointed flaring lobes, green-spotted inside. `s` = Flower scale.
+        static void AddG4Gentian(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            for (int r = 0, nr = rng.Next(2, 4); r < nr; r++)
+            {
+                var c = Spread(rng, root, 0.035f * s);
+                LeafRosette(b, rng, c, rng.Next(6, 9), 0.04f * s, 0.018f * s, 0.12f, 0.002f * s, Color.Lerp(HerbLeaf, HerbDark, 0.4f), LeafCut.Ovate);
+                for (int i = 0, n = rng.Next(1, 3); i < n; i++)
+                {
+                    var foot = c + Around(Turn(rng)) * 0.006f * s;
+                    var top = foot + (up + Around(Turn(rng)) * 0.12f).normalized * Range(rng, 0.012f, 0.022f) * s;
+                    AddLimb(b, foot, top, 0.0025f * s, 0.0025f * s, HerbStem);
+                    var dir = (up + Around(Turn(rng)) * 0.2f).normalized;
+                    Cup(b, rng, top, dir, 0.018f * s, 0.045f * s, 5, 0.45f, Vary(rng, petal, 0.04f));
+                    Cup(b, rng, top, dir, 0.012f * s, 0.03f * s, 5, 0.05f, Tone(petal, 0.75f)); // the deep throat
+                }
+            }
+        }
+
+        // Rafflesia arnoldii: the shared corpse-lily flower (HerbRafflesia) plus the round, cabbage-like brown buds that
+        // swell for months on the host's roots before opening (photos: refs/rafflesia/04). `s` = Flower scale.
+        static void AddG4Rafflesia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            HerbRafflesia(b, rng, root, s, petal);
+            for (int i = 0, n = rng.Next(1, 3); i < n; i++)
+            {
+                var at = root + Around(Turn(rng)) * s * Range(rng, 0.11f, 0.15f);
+                float r = s * Range(rng, 0.025f, 0.038f);
+                Bead(b, at + Vector3.up * r * 0.6f, new Vector3(r, r * 0.85f, r), new Color(0.32f, 0.2f, 0.16f), Vector3.up, 1);
+                Bead(b, at + Vector3.up * r * 1.3f, new Vector3(r * 0.45f, r * 0.2f, r * 0.45f), new Color(0.5f, 0.24f, 0.18f), Vector3.up, 0);
+            }
+        }
+    
+
+        // Trumpet pitchers (Sarracenia; photos of S. leucophylla, flava, rubra, purpurea): a clump of 5-10 slender, erect,
+        // funnel-shaped pitchers 30-90 cm, narrow at the foot and flaring to the mouth, green with red veins (white-netted
+        // tops in leucophylla), each with an upright, wavy hood leaning over the mouth; a few nodding, umbrella-styled flowers
+        // on taller leafless stalks. `s` = Flower scale.
+        static void AddG4Sarracenia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var green = new Color(0.52f, 0.64f, 0.28f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(6, 10); i < n; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * s * Range(rng, 0.005f, 0.03f);
+                float h = s * Range(rng, 0.14f, 0.22f);
+                var dir = (up + d * Range(rng, 0.04f, 0.14f)).normalized;
+                var mid = foot + dir * h * 0.55f;
+                var top = foot + dir * h;
+                var c = Vary(rng, green, 0.06f);
+                var rim = Color.Lerp(c, petal, Range(rng, 0.35f, 0.75f));
+                TubeG(b, foot, mid, s * 0.0025f, s * 0.006f, c, 6);
+                TubeG(b, mid, top, s * 0.006f, s * 0.013f, Color.Lerp(c, rim, 0.5f), 7);
+                Bead(b, top, new Vector3(s * 0.0135f, s * 0.002f, s * 0.0135f), Tone(rim, 0.85f), dir, 0); // the rolled lip
+                G4Petal(b, top - d * s * 0.01f, (dir * 1.2f + d * 0.25f).normalized, d, s * 0.03f, s * 0.026f, Vary(rng, rim, 0.05f)); // the hood
+            }
+            for (int i = 0, n = rng.Next(1, 3); i < n; i++) // nodding flowers above the pitchers
+            {
+                var foot = root + Around(Turn(rng)) * s * 0.015f;
+                var top = foot + (up + Around(Turn(rng)) * 0.08f).normalized * s * Range(rng, 0.22f, 0.27f);
+                AddLimb(b, foot, top, s * 0.0018f, s * 0.0015f, Tone(green, 0.85f));
+                var hang = top + Vector3.down * s * 0.008f + Around(Turn(rng)) * s * 0.006f;
+                AddLimb(b, top, hang, s * 0.0015f, s * 0.0015f, Tone(green, 0.85f));
+                Cup(b, rng, hang, Vector3.down, s * 0.016f, s * 0.012f, 5, 0.15f, Vary(rng, petal, 0.05f));
+            }
+        }
+
+        // Pineapple (Ananas comosus): a rosette about a metre across of 30-40 long, stiff, arching, channelled grey-green
+        // leaves edged with spines, reddish at the base in some forms; from its heart a stout stalk carries the single
+        // fruit (a cone of fused fruitlets, green ripening gold) under its own crown of short leaves. `s` = Flower scale.
+        static void AddG4Pineapple(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var leaf = new Color(0.4f, 0.54f, 0.34f);
+            float a0 = Turn(rng);
+            for (int k = 0, n = rng.Next(22, 28); k < n; k++)
+            {
+                float t = k / (n - 1f);
+                var d = Around(a0 + k * 2.39996f);
+                var c = Vary(rng, Color.Lerp(leaf, new Color(0.5f, 0.36f, 0.36f), Range(rng, 0f, 0.3f)), 0.05f);
+                float len = s * Mathf.Lerp(0.15f, 0.1f, t);
+                Blade(b, root + up * 0.004f * s, (d + up * Mathf.Lerp(0.55f, 1.6f, t)).normalized, len, s * 0.012f, len * 0.35f, c, LeafCut.Lance);
+            }
+            if (rng.NextDouble() < 0.85) BromeliadFruit(b, rng, root + up * 0.02f * s, s * 1.25f, petal);
+        }
+
+        // Barnebyanthus buchananensis (Crepet & Taylor 1986/ Eocene Claiborne Fm.): only the flower is known: a small
+        // papilionoid pea flower ~1 cm, a broad upright standard over two wings and a keel. The plant is unknown; drawn as
+        // a low legume herb (the general look of the papilionoids' herbs): stems of pinnate leaves with oval leaflets and
+        // short racemes of yellow pea flowers. `s` = Flower scale.
+        static void AddG4PeaHerb(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var up = Vector3.up;
+            var petal = TryColor(plant.blossom, out var bl) ? bl : plant.Tint;
+            petal.a = 1f;
+            var leaf = Vary(rng, HerbLeaf, 0.05f);
+            float a0 = Turn(rng);
+            for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+            {
+                var d = Around(a0 + i * 2.39996f);
+                var foot = root + d * s * Range(rng, 0f, 0.02f);
+                var dir = (up + d * Range(rng, 0.25f, 0.6f)).normalized;
+                float H = s * Range(rng, 0.09f, 0.14f);
+                var top = foot + dir * H;
+                AddLimb(b, foot, top, s * 0.0018f, s * 0.0013f, Tone(leaf, 0.85f));
+                for (int k = 0; k < 3; k++) // pinnate leaves: a rachis with paired oval leaflets
+                {
+                    var at = Vector3.Lerp(foot, top, 0.25f + 0.22f * k);
+                    var ld = (Around(a0 + i + k * 2.5f) + up * 0.3f).normalized;
+                    var le = at + ld * s * 0.04f;
+                    AddLimb(b, at, le, s * 0.0008f, s * 0.0006f, leaf);
+                    var side = Vector3.Cross(up, ld).normalized;
+                    for (int q = 0; q < 3; q++)
+                    {
+                        var p = Vector3.Lerp(at, le, 0.35f + 0.3f * q);
+                        for (int sg = -1; sg <= 1; sg += 2)
+                            Blade(b, p, side * sg + up * 0.3f, s * 0.011f, s * 0.006f, s * 0.001f, Vary(rng, leaf, 0.05f), LeafCut.Ovate);
+                    }
+                }
+                for (int q = 0; q < 5; q++) // a short raceme of pea flowers
+                {
+                    var at = top + dir * s * 0.007f * q;
+                    var o = Around(a0 + q * 2.2f + i);
+                    var face = (o + up * 0.2f).normalized;
+                    var c = Vary(rng, petal, 0.05f);
+                    G4Petal(b, at + face * s * 0.002f, (up + o * 0.2f).normalized, face, s * 0.012f, s * 0.011f, c);                 // the standard
+                    Bead(b, at + face * s * 0.006f - up * s * 0.002f, new Vector3(s * 0.003f, s * 0.0025f, s * 0.005f), Tone(c, 0.9f), face, 0); // wings and keel
+                }
             }
         }
     }

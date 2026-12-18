@@ -35,3 +35,10 @@ UW10Tuft Fork depth 1, ribbed fat tubes with club tips.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (search "Thalassocystis" empty). Literature (Taylor 1951; LoDuca et al. on Silurian non-calcified algae): clusters of elongate, sac-like cylindrical axes several cm long and up to c. 1 cm wide, finely striated lengthwise, sparsely branched, with a Codium-like medulla and cortex. Habit inferred from living Codium fragile (blunt, round-ended, spongy cylinders).
+- r0: 6 fat ribbed tubes forking once from a holdfast, each ending in a swollen knob 1.1x the tube radius - read as matchsticks, unlike Codium's blunt, same-width ends. Proportions 2, silhouette 1, anatomy 1-2.
+- r1: clubSize 0.93: blunt rounded ends flush with the tube. Proportions 2, silhouette 2, anatomy 2, colour 1 (inferred dark green).
+- Tris: specimen 9006 -> 9006; seabed tile 7820 -> 7820.
+- Unverified in-game. Verdict capped at improved (no image).

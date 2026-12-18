@@ -28,13 +28,13 @@ BLACK = (0.05, 0.05, 0.06)
 FIN_CLEAR = (0.84, 0.88, 0.88)
 
 EYE = (-0.27, 0.05)
-TAIL_Y = 0.265
+TAIL_Y = 0.30
 
 
 def half_height(y):
-    disc = 0.34 * math.sqrt(max(0.0, 1.0 - ((y + 0.04) / 0.34) ** 2))
-    snout = 0.05 * nh.smoothstep(-0.465, -0.39, y)
-    peduncle = 0.075 * nh.smoothstep(0.05, 0.2, y)
+    disc = 0.255 * math.sqrt(max(0.0, 1.0 - ((y + 0.02) / 0.375) ** 2))  # oval: height ~0.85 of length
+    snout = 0.05 * nh.smoothstep(-0.475, -0.40, y)
+    peduncle = 0.075 * nh.smoothstep(0.08, 0.24, y)
     return fish.smax(fish.smax(disc, snout, 60), peduncle, 60)
 
 
@@ -47,7 +47,7 @@ def bot(y):
 
 
 def width(y):
-    return 0.07 * (half_height(y) / 0.34) ** 0.6
+    return 0.068 * (half_height(y) / 0.255) ** 0.6
 
 
 def bar(y, center, half_width, soft=0.008):
@@ -66,8 +66,8 @@ def pattern(y, z):
     col = nh.lerp(col, BLACK, bar(y, snout_c, 0.014))
     col = nh.lerp(col, (0.55, 0.40, 0.18), nh.smoothstep(-0.43, -0.46, y))  # mouth
     # tail base: yellow-bordered black bar, yellow peduncle behind it
-    col = nh.lerp(col, YELLOW, nh.smoothstep(0.17, 0.19, y))
-    col = nh.lerp(col, BLACK, bar(y, 0.215, 0.028))
+    col = nh.lerp(col, YELLOW, nh.smoothstep(0.215, 0.235, y))
+    col = nh.lerp(col, BLACK, bar(y, 0.255, 0.026))
     return col
 
 
@@ -75,24 +75,23 @@ def stripes(mb):
     """Diagonal orange stripes across the flank, rising toward the tail."""
     n = (-0.57, 0.82)   # across the stripes (side view y, z)
     d = (0.82, 0.57)    # along them
-    for k in range(-3, 4):
-        s = k * 0.112 + 0.02
+    for k in range(-5, 6):  # six to seven thin stripes cross the flank, about a third of their spacing wide
+        s = k * 0.076 + 0.02
         line = []
-        for i in range(46):
-            t = -0.6 + 1.2 * i / 45
-            y, z = s * n[0] + t * d[0], s * n[1] + t * d[1]
-            if -0.19 < y < 0.165:
+        for i in range(121):
+            t = -0.6 + 1.2 * i / 120
+            y, z = s * n[0] + t * d[0], s * n[1] + t * d[1] - 0.05 * t * t  # slightly bowed
+            if -0.215 < y < 0.21:
                 line.append((y, z))
         if len(line) > 2:
-            fish.stripe(mb, top, bot, width, line, 0.027,
+            fish.stripe(mb, top, bot, width, line, 0.0135,
                         lambda across, along: nh.lerp(ORANGE, YELLOW, abs(across) * 0.6),
-                        offset=0.0035, inset=0.96)
+                        offset=0.0035, inset=0.99)
 
 
 def fin_color(u, v, co):
-    col = pattern(co.y, co.z)
-    col = nh.lerp(col, YELLOW, nh.smoothstep(0.2, 0.35, v))
-    col = nh.lerp(col, ORANGE, nh.smoothstep(0.4, 0.65, v) * 0.7)
+    col = pattern(co.y, co.z)  # the soft fins continue the white flank, then a yellow margin
+    col = nh.lerp(col, YELLOW, nh.smoothstep(0.45, 0.65, v))
     col = BLACK if 0.74 < v < 0.9 else col  # crisp black margin line (rows land on these values)
     return YELLOW if v >= 0.9 else col
 
@@ -116,9 +115,9 @@ def build():
               stations=40, ring=32, close_end=False)
     stripes(mb)
 
-    base, edge = median_fin(-0.22, 0.2, 1, 0.11, 0.07, cols=15)
+    base, edge = median_fin(-0.24, 0.26, 1, 0.075, 0.05, cols=19)
     fish.fin(mb, base, edge, fin_color, rows=5, th0=0.02, th1=0.004)
-    base, edge = median_fin(-0.02, 0.2, -1, 0.10, 0.06, cols=11)
+    base, edge = median_fin(-0.06, 0.26, -1, 0.07, 0.045, cols=15)
     fish.fin(mb, base, edge, fin_color, rows=5, th0=0.02, th1=0.004)
 
     # Tail: yellow base, black band, clear margin
@@ -126,7 +125,8 @@ def build():
     for i in range(11):
         u = i / 10
         base.append((0.0, TAIL_Y, -0.07 + 0.14 * u))
-        edge.append((0.0, TAIL_Y + 0.17 + 0.02 * math.sin(math.pi * u), -0.15 + 0.30 * u))
+        # short, rounded-truncate tail: the corners fall back so the outline is a gentle fan
+        edge.append((0.0, TAIL_Y + 0.11 + 0.06 * math.sin(math.pi * u) ** 0.6, -0.13 + 0.26 * u))
 
     def tail_color(u, v, co):
         if v < 0.3:

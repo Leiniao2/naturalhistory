@@ -53,7 +53,13 @@ def main():
     q = urllib.parse.urlencode(dict(action="query", format="json", generator="search", gsrnamespace=6,
                                     gsrsearch=f"{words} filetype:bitmap", gsrlimit=40, prop="imageinfo",
                                     iiprop="url|extmetadata|mime", iiurlwidth=960))
-    pages = json.loads(get(f"{API}?{q}")).get("query", {}).get("pages", {})
+    import time
+    for k in range(6):  # Commons search answers "cirrussearch-too-busy-error" under load: wait and ask again
+        d = json.loads(get(f"{API}?{q}"))
+        if "error" not in d:
+            break
+        time.sleep(10 * (k + 1))
+    pages = d.get("query", {}).get("pages", {})
     pages = sorted(pages.values(), key=lambda p: p.get("index", 0))
     lines, n = [], 0
     for p in pages:

@@ -28,9 +28,9 @@ import bmesh  # noqa: E402
 import bpy  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
-SAND = (0.80, 0.65, 0.53)      # pinkish-tan ground colour
+SAND = (0.76, 0.66, 0.54)      # tan ground colour
 GREY = (0.72, 0.69, 0.64)      # pale grey ground colour
-BAND = (0.45, 0.33, 0.28)      # crossbands
+BAND = (0.56, 0.46, 0.38)      # soft speckled crossbands (photos: low contrast, not bold bars)
 SPECK_DARK = (0.24, 0.17, 0.14)
 SPECK_LIGHT = (0.95, 0.90, 0.82)
 BELLY = (0.90, 0.84, 0.72)
@@ -49,6 +49,8 @@ SIDES = 26          # vertices around the body
 RINGS = 285         # rings along the body
 BODY_R = 0.046      # radius of the thick mid-body
 HEAD_LEN = 0.112
+HEAD_W, HEAD_H = 1.15, 1.35  # a broad spade head, clearly wider than the neck (photos)
+NECK_R = 0.024              # was 0.019: the thin neck folded where the head lifts
 
 
 # ---------------------------------------------------------------- centre line
@@ -109,7 +111,7 @@ def centre_line():
         y = y_tail - s * (y_tail - neck_y)
         pts.append(Vector((0.0, y, rest(s * (y_tail - neck_y) / length))))
     head_base = neck_y - 0.14
-    pts += [Vector((0.0, neck_y - 0.07, BODY_R * 0.82 + 0.012)),
+    pts += [Vector((0.0, neck_y - 0.07, BODY_R * 0.82 + 0.018)),  # an even lift (no fold on the nape)
             Vector((0.0, head_base, BODY_R * 0.82 + 0.03)),           # head base, raised to look ahead
             Vector((0.0, head_base - HEAD_LEN, BODY_R * 0.82 + 0.022))]  # snout tip
     return pts
@@ -121,19 +123,19 @@ def head_shape(u):
     """Width / height multipliers of the head along u (0 = neck, 1 = snout)."""
     # from above: a broad, flat triangle - narrow neck, swollen venom glands at the back
     # of the jaws, straight sides tapering to a blunt snout
-    if u < 0.22:
-        k = nh.smoothstep(0.0, 0.22, u)
-        w = 0.019 + (0.066 - 0.019) * k
-        h = 0.019 + (0.021 - 0.019) * k
+    if u < 0.35:  # a longer flare from neck to jaws (a short one folded at the nape)
+        k = nh.smoothstep(0.0, 0.35, u)
+        w = NECK_R / HEAD_W + (0.066 - NECK_R / HEAD_W) * k
+        h = NECK_R / HEAD_H + (0.021 - NECK_R / HEAD_H) * k
     elif u < 0.88:
-        k = (u - 0.22) / 0.66
+        k = (u - 0.35) / 0.53
         w = 0.066 + (0.024 - 0.066) * k
         h = 0.021 + (0.016 - 0.021) * k
     else:
         k = (u - 0.88) / 0.12
         c = math.sqrt(max(0.0, 1.0 - k * k))
         w, h = 0.024 * c, 0.016 * c
-    return w, h
+    return w * HEAD_W, h * HEAD_H
 
 
 def profile(ell, total):
@@ -145,7 +147,7 @@ def profile(ell, total):
         return w, h, u
     s = ell / total
     r = 0.013 + (BODY_R - 0.013) * nh.smoothstep(0.0, 0.27, s)
-    r += (0.019 - r) * nh.smoothstep(total - 0.5, head_start, ell) ** 0.8
+    r += (NECK_R - r) * nh.smoothstep(total - 0.5, head_start, ell) ** 0.8
     return r, r, None
 
 
@@ -183,7 +185,7 @@ def body_colour(co, ell, total, a, u, i=0, k=0):
         # dark post-ocular stripe: from the eye back and down to the corner of the jaw
         line = -0.15 + (u - 0.1) / 0.5 * 0.5
         if 0.04 < u < 0.62 and lat > 0.3 and abs(up - line) < 0.14:
-            return pepper(BAND, i, k, 0.05, 0.03)
+            return pepper(nh.lerp(c, BAND, 0.5), i, k, 0.05, 0.03)  # faint in this species
         return pepper(c, i, k, 0.05, 0.03)
 
     tail_end = 0.13 * total
@@ -206,10 +208,10 @@ def body_colour(co, ell, total, a, u, i=0, k=0):
     if up < -0.35:
         half *= max(0.0, (up + 0.6) / 0.25)
     if d < half:
-        return pepper(BAND, i, k, 0.1, 0.12)
+        return pepper(BAND, i, k, 0.22, 0.16)
     if d < half + 0.008:                               # pale band edging
-        return pepper(nh.lerp(c, SPECK_LIGHT, 0.5), i, k, 0.08, 0.0)
-    return pepper(c, i, k, 0.14, 0.08)
+        return pepper(nh.lerp(c, SPECK_LIGHT, 0.25), i, k, 0.14, 0.06)
+    return pepper(c, i, k, 0.2, 0.12)
 
 
 def scale_bump(ell, a, u):

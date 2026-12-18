@@ -29,7 +29,9 @@ SEED = 11
 
 BROWN = (0.30, 0.19, 0.11)
 BROWN_DARK = (0.20, 0.12, 0.07)
-BELLY = (0.48, 0.38, 0.28)
+BELLY = (0.50, 0.48, 0.46)
+GREY_BROWN = (0.30, 0.28, 0.26)
+RUFOUS = (0.40, 0.20, 0.09)
 THROAT = (0.55, 0.30, 0.17)    # rufous throat
 LEG = (0.38, 0.38, 0.40)
 BEAK = (0.12, 0.11, 0.10)
@@ -46,7 +48,7 @@ HEN_TAIL = (0.27, 0.17, 0.10)
 HEN_TAIL_DARK = (0.17, 0.10, 0.06)
 HEN_SCALE = 0.93               # the female is a little smaller
 
-TAIL_TILT = math.radians(-22)  # lean the tail back (+Y) so it shows from above
+TAIL_TILT = math.radians(-42)  # lean the tail back (+Y) so it shows from above
 TAIL_BASE = Vector((0.0, 0.24, 0.50))
 
 
@@ -104,48 +106,54 @@ def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
 
-    # ---- body: plump, slightly tilted forward, fur-ish lumpy silhouette
-    def body_deform(n):
-        return 1.0 + noise.noise(n * 2.5 + Vector((1.3, 4.1, 0.7))) * 0.04
-
-    def body_color(co, n):
-        t = nh.smoothstep(0.30, 0.55, co.z)
-        c = nh.lerp(BELLY, BROWN, t)
-        return nh.lerp(c, BROWN_DARK, max(0.0, n.z) * 0.25)
-
-    body = nh.uv_ellipsoid((0, 0.02, 0.52), (0.15, 0.25, 0.16), segments=16, rings=10, deform=body_deform)
+    # ---- body, neck and head fused into one shell: a plump, slightly forward-tilted body, a
+    # medium neck and a small pheasant-like head with a flat crown
+    parts = nh.MeshBuilder()
+    body = nh.uv_ellipsoid((0, 0.02, 0.52), (0.14, 0.25, 0.155), segments=24, rings=14)
     nh.transform(body, Matrix.Translation((0, 0.02, 0.52)) @ Matrix.Rotation(math.radians(-12), 4, "X")
                  @ Matrix.Translation((0, -0.02, -0.52)))
-    mb.add(body, body_color)
-
-    # ---- neck + head
-    neck = [(0, -0.16, 0.58), (0, -0.23, 0.68), (0, -0.27, 0.78)]
-    mb.add(nh.tube(neck, [0.085, 0.07, 0.06], sides=10), lambda co, n: nh.lerp(THROAT, BROWN, nh.smoothstep(0.62, 0.8, co.z) * 0.5 + max(0.0, n.z) * 0.5))
+    parts.add(body, BROWN)
+    parts.add(nh.ellipsoid((0, -0.12, 0.53), (0.12, 0.13, 0.13), subdivisions=3), BROWN)   # full breast
+    parts.add(nh.tube([(0, -0.15, 0.58), (0, -0.22, 0.67), (0, -0.26, 0.76), (0, -0.28, 0.80)],
+                      [0.085, 0.064, 0.052, 0.05], sides=16), BROWN)
     head_c = Vector((0, -0.30, 0.82))
-    mb.add(nh.uv_ellipsoid(head_c, (0.062, 0.075, 0.062), segments=12, rings=8),
-           lambda co, n: nh.lerp(BROWN, BROWN_DARK, max(0.0, n.z) * 0.6))
-    # beak: short, slightly downcurved
-    mb.add(nh.tube([(0, -0.36, 0.82), (0, -0.41, 0.815), (0, -0.445, 0.80)], [0.022, 0.013, 0.0], sides=6), BEAK)
+    parts.add(nh.ellipsoid(head_c, (0.052, 0.07, 0.052), subdivisions=3), BROWN)
+    parts.add(nh.ellipsoid(head_c + Vector((0, -0.045, -0.008)), (0.032, 0.04, 0.032), subdivisions=2), BROWN)
+    # thighs, feathered down to the hock
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.05, -0.325, 0.835), (0.014, 0.014, 0.014), subdivisions=1), EYE)
+        parts.add(nh.ellipsoid((sx * 0.07, 0.05, 0.40), (0.05, 0.065, 0.08), subdivisions=2), BROWN)
+    fused = parts.fuse(voxel=0.011, smooth=6, smooth_factor=0.5, max_tris=9000)
 
-    # ---- folded wings on the flanks
+    def body_color(co, n):
+        grain = noise.noise(co * 30.0) * 0.06
+        col = nh.lerp(BELLY, GREY_BROWN, nh.smoothstep(0.38, 0.6, co.z))            # pale grey-brown below
+        col = nh.lerp(col, BROWN_DARK, max(0.0, n.z) * 0.2)
+        # rufous throat and foreneck
+        throat = nh.smoothstep(-0.2, -0.27, co.y) * nh.smoothstep(0.58, 0.68, co.z) * nh.smoothstep(0.1, -0.6, n.z + n.y * 0.3)
+        col = nh.lerp(col, THROAT, throat * 0.85)
+        return tuple(max(0.0, c * (1 + grain)) for c in col)
+    mb.add(fused, body_color)
+    # beak: slender, slightly downcurved, longer than in r1
+    mb.add(nh.tube([(0, -0.365, 0.815), (0, -0.40, 0.812), (0, -0.43, 0.805), (0, -0.455, 0.795)],
+                   [0.016, 0.012, 0.008, 0.0], sides=10, scale_xy=(0.75, 1.0)), BEAK)
     for sx in (-1, 1):
-        wing = nh.uv_ellipsoid((sx * 0.115, 0.06, 0.56), (0.04, 0.19, 0.10), segments=10, rings=8)
-        nh.transform(wing, Matrix.Translation((sx * 0.115, 0.06, 0.56)) @ Matrix.Rotation(math.radians(-14), 4, "X")
-                     @ Matrix.Translation((-sx * 0.115, -0.06, -0.56)))
-        mb.add(wing, lambda co, n: nh.lerp(BROWN_DARK, BROWN, nh.smoothstep(0.46, 0.62, co.z)))
-
+        nh.eye(mb, (sx * 0.045, -0.33, 0.832), (sx * 0.9, -0.3, 0.2), 0.011, GREY_BROWN, iris=EYE, lid=False)
+    # ---- folded wings on the flanks: rufous-brown, rounded and short
+    for sx in (-1, 1):
+        wing = nh.uv_ellipsoid((sx * 0.088, 0.06, 0.575), (0.03, 0.2, 0.095), segments=16, rings=10)
+        nh.transform(wing, Matrix.Translation((sx * 0.1, 0.06, 0.57)) @ Matrix.Rotation(math.radians(-14), 4, "X")
+                     @ Matrix.Translation((-sx * 0.1, -0.06, -0.57)))
+        mb.add(wing, lambda co, n: nh.lerp(RUFOUS, BROWN, nh.smoothstep(0.14, 0.25, co.y) * 0.6))
     # ---- strong grey legs with long toes
     for sx in (-1, 1):
         x = sx * 0.065
         leg = [(x, 0.03, 0.42), (x * 1.1, 0.07, 0.26), (x * 1.15, 0.0, 0.10), (x * 1.15, -0.02, 0.02)]
-        mb.add(nh.tube(leg, [0.05, 0.032, 0.026, 0.022], sides=6), lambda co, n: nh.lerp(LEG, BROWN, nh.smoothstep(0.3, 0.42, co.z)))
+        mb.add(nh.tube(leg, [0.03, 0.024, 0.021, 0.02], sides=10), LEG)
         foot = Vector((x * 1.15, -0.02, 0.015))
         for ang in (-28, 0, 28):
             a = math.radians(ang + sx * 6)
             tip = foot + Vector((math.sin(a) * 0.11, -math.cos(a) * 0.11, -0.01))
-            mb.add(nh.tube([foot, (foot + tip) / 2 + Vector((0, 0, 0.01)), tip], [0.016, 0.012, 0.0], sides=4), LEG)
+            mb.add(nh.tube([foot, (foot + tip) / 2 + Vector((0, 0, 0.01)), tip], [0.014, 0.011, 0.0], sides=6), LEG)
         mb.add(nh.tube([foot, foot + Vector((0, 0.07, -0.005))], [0.012, 0.0], sides=4), LEG)  # hind toe
 
     if FEMALE:

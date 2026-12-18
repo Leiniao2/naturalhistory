@@ -34,7 +34,7 @@ UNDER = (0.93, 0.80, 0.64)
 SPINE_TIP = (0.98, 0.78, 0.55)
 ANTENNA = (0.58, 0.14, 0.14)
 ANTENNA_TIP = (0.80, 0.40, 0.28)
-LEG = (0.80, 0.30, 0.18)
+LEG = (0.70, 0.20, 0.14)
 LEG_BAND = (0.98, 0.84, 0.62)
 TAIL = (0.62, 0.16, 0.16)
 TAIL_EDGE = (0.98, 0.70, 0.40)
@@ -93,7 +93,7 @@ def body():
     pts.append((0, ABD_BACK + 0.01, axis_z(ABD_BACK)))
     radii.append(0.06)
     radii[0] = 0.06
-    return nh.tube(pts, radii, sides=14, scale_xy=(1.12, 0.74))
+    return nh.tube(pts, radii, sides=18, scale_xy=(1.40, 0.88))
 
 
 def cone(base, direction, length, radius, sides=4):
@@ -114,7 +114,7 @@ def carapace_spines(mb):
         r = 0.095 + 0.055 * math.sin(math.pi * min(1.0, 0.25 + t * 0.85)) ** 0.6
         for a_deg in (-60, -30, 30, 60) if row % 2 == 0 else (-75, -45, -15, 15, 45, 75):
             a = math.radians(a_deg + 90)
-            p = Vector((math.cos(a) * r * 1.12, y, axis_z(y) + math.sin(a) * r * 0.74))
+            p = Vector((math.cos(a) * r * 1.40, y, axis_z(y) + math.sin(a) * r * 0.88))
             out = Vector((math.cos(a), 0, math.sin(a)))
             d = (out * 0.6 + Vector((0, -1.0, 0.25))).normalized()
             ln = 0.04 + 0.015 * (row == 0)
@@ -141,11 +141,13 @@ def antenna(mb, side):
     base = Vector((s * 0.075, CEPH_FRONT + 0.03, BODY_Z - 0.0))
     for i in range(n + 1):
         t = i / n
-        ang = math.radians(18 + 28 * t ** 1.2)          # sweeps outward along its length
-        L = 1.15 * t
+        # photos (Commons PC068914, 468363222): held forward in a V, each about 25-35 deg
+        # off the midline, rising, then the whip bends gently out; about 1.3 body lengths
+        ang = math.radians(22 + 14 * t ** 1.5)
+        L = 1.25 * t
         x = s * (math.sin(ang) * L + 0.04 * t)
         y = -math.cos(ang) * L
-        z = 0.10 * math.sin(t * math.pi * 0.8) - 0.10 * t ** 2
+        z = 0.30 * t - 0.12 * t ** 2
         pts.append(base + Vector((x, y, z)))
     radii = [0.05 * (1.0 - t) ** 1.1 + 0.004 for t in (i / n for i in range(n + 1))]
     radii[-1] = 0.0
@@ -183,12 +185,12 @@ def walking_leg(mb, i, side):
     """Slender jointed leg from the underside of the cephalothorax to the ground (z = 0)."""
     s = side
     y = -0.36 + i * 0.075
-    deg = -35 + i * 22                                # front legs reach forward, back legs back
+    deg = -60 + i * 32                                # front legs reach forward, back legs back
     a = math.radians(deg)
     out = Vector((s * math.cos(a), math.sin(a), 0))
-    base = Vector((s * 0.08, y, BODY_Z - 0.07))
-    reach = 0.36 - 0.02 * abs(i - 2)
-    knee = base + out * reach * 0.45 + Vector((0, 0, 0.09))
+    base = Vector((s * 0.11, y, BODY_Z - 0.07))
+    reach = 0.40 - 0.02 * abs(i - 2)
+    knee = base + out * reach * 0.42 + Vector((0, 0, 0.13))
     ankle = base + out * reach * 0.8 + Vector((0, 0, 0.0))
     tip = base + out * reach + Vector((0, 0, -base.z))
     pts = [base, knee, ankle, tip]
@@ -199,9 +201,10 @@ def walking_leg(mb, i, side):
         def color(co, n, p0=p0, p1=p1):
             d = p1 - p0
             t = max(0.0, min(1.0, (co - p0).dot(d) / d.length_squared))
-            return LEG_BAND if t > 0.8 or t < 0.08 else LEG
-        mid = p0.lerp(p1, 0.5)
-        mb.add(nh.tube([p0, mid, p1], [r0, (r0 + r1) / 2 + 0.002, r1], sides=5), color)
+            return LEG_BAND if t > 0.95 else LEG
+        ts = (0.0, 0.12, 0.5, 0.88, 1.0)
+        mb.add(nh.tube([p0.lerp(p1, u) for u in ts],
+                       [r0 + (r1 - r0) * u + (0.002 if 0 < u < 1 else 0.0) for u in ts], sides=7), color)
 
 
 def pleuron(y, side, length):
@@ -212,7 +215,7 @@ def pleuron(y, side, length):
     mirror(bm, side)
     t = (y - CEPH_BACK) / (ABD_BACK - CEPH_BACK)
     r = 0.13 - 0.04 * t
-    nh.transform(bm, Matrix.Translation((side * r * 1.0, y, axis_z(y) - 0.005)))
+    nh.transform(bm, Matrix.Translation((side * r * 1.35, y, axis_z(y) - 0.005)))
     return bm
 
 
@@ -223,20 +226,20 @@ def tail_fan(mb):
     tilt = Matrix.Rotation(math.radians(12), 4, "X")  # trailing edge dips a little
 
     def fan_color(co, n):
-        return nh.lerp(TAIL, TAIL_EDGE, nh.smoothstep(y0 + 0.12, y0 + 0.21, co.y))
-    telson = nh.flat_panel([(-0.05, 0, 0), (0.05, 0, 0), (0.07, 0.19, 0), (0.0, 0.21, 0), (-0.07, 0.19, 0)],
+        return nh.lerp(TAIL, TAIL_EDGE, nh.smoothstep(y0 + 0.16, y0 + 0.23, co.y))
+    telson = nh.flat_panel([(-0.06, 0, 0), (0.06, 0, 0), (0.085, 0.20, 0), (0.0, 0.23, 0), (-0.085, 0.20, 0)],
                            thickness=0.012)
     nh.transform(telson, tilt)
     nh.transform(telson, Matrix.Translation((0, y0, z0)))
     mb.add(telson, fan_color, smooth=False)
     for s in (-1, 1):
-        for k, (yaw, ln) in enumerate(((16, 0.20), (36, 0.19))):
-            pts = [(-0.025, 0, 0), (0.025, 0, 0), (0.065, ln * 0.75, 0), (0.0, ln, 0), (-0.055, ln * 0.8, 0)]
+        for k, (yaw, ln) in enumerate(((20, 0.22), (44, 0.21))):
+            pts = [(-0.03, 0, 0), (0.03, 0, 0), (0.085, ln * 0.75, 0), (0.0, ln, 0), (-0.07, ln * 0.8, 0)]
             bm = nh.flat_panel(pts, thickness=0.01)
             nh.transform(bm, tilt)
             nh.transform(bm, Matrix.Rotation(math.radians(-yaw), 4, "Z"))
             mirror(bm, s)
-            nh.transform(bm, Matrix.Translation((s * 0.03, y0 - 0.005, z0 + 0.004 * k)))
+            nh.transform(bm, Matrix.Translation((s * 0.05, y0 - 0.005, z0 + 0.004 * k)))
             mb.add(bm, fan_color, smooth=False)
 
 
@@ -251,9 +254,9 @@ def abdomen_spots(mb):
             if a_deg == 90 and sidx % 2:
                 continue
             a = math.radians(a_deg)
-            p = Vector((math.cos(a) * r * 1.12, y, axis_z(y) + math.sin(a) * r * 0.74))
-            spot = nh.uv_ellipsoid((0, 0, 0), (0.024 * size, 0.017 * size, 0.007), segments=6, rings=3)
-            out = Vector((math.cos(a) / 1.12, 0, math.sin(a) / 0.74)).normalized()
+            p = Vector((math.cos(a) * r * 1.40, y, axis_z(y) + math.sin(a) * r * 0.88))
+            spot = nh.uv_ellipsoid((0, 0, 0), (0.013 * size, 0.010 * size, 0.003), segments=8, rings=3)
+            out = Vector((math.cos(a) / 1.40, 0, math.sin(a) / 0.88)).normalized()
             rot = out.to_track_quat("Z", "Y").to_matrix().to_4x4()
             nh.transform(spot, rot)
             nh.transform(spot, Matrix.Translation(p))

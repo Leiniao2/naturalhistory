@@ -166,7 +166,7 @@ namespace NaturalHistory.World
                 case "protosalvinia":    UW10Protosalvinia(b, rng, root, s, c); return true;
                 case "apidium":          UWDasyclad(b, rng, root, s, c, UW10Apidium); return true;
                 case "ischadites":       UW10Ischadites(b, rng, root, s, c); return true;
-                case "fisherites":       UWReceptaculites(b, rng, root, s, c); return true; // a broad receptaculitid dish, as Receptaculites
+                case "fisherites":       UWReceptaculites(b, rng, root, s, c, dome: 1.9f, pitted: true); return true; // a domed receptaculitid bun, pits between the plates
                 case "gloeocapsomorpha": UW10Gloeocapsomorpha(b, rng, root, s, c); return true;
                 case "gymnocodium":      UW10Chains(b, rng, root, s, c, ovulites: false); return true;
                 case "ovulites":         UW10Chains(b, rng, root, s, c, ovulites: true); return true;
@@ -1400,15 +1400,16 @@ namespace NaturalHistory.World
         // dish on top; its wall is a mosaic of small diamond-shaped plates set in two families of
         // crossing spirals, like the seeds of a sunflower head, the plates smallest at the centre.
         // Buff-grey (the fossils' colour; the living colour is unknown).
-        static void UWReceptaculites(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        // `dome` > 1: a taller, rounder bun (Fisherites) with less sunk in the mud; `pitted`: dark seams read as the pits between the plates
+        static void UWReceptaculites(Builder b, System.Random rng, Vector3 root, float s, Color c, float dome = 1f, bool pitted = false)
         {
             bool close = UWCloseUp;
             var buff = Color.Lerp(c, new Color(0.74f, 0.7f, 0.62f), 0.3f);
             for (int n = close ? rng.Next(1, 3) : 1; n > 0; n--)
             {
                 var foot = root + Jitter(rng, 0.5f * s);
-                float R = s * Range(rng, 0.75f, 1f), H = R * Range(rng, 0.32f, 0.45f), seed = Range(rng, 0f, 100f);
-                float dish = Range(rng, 0.12f, 0.22f) * H; // the hollow on top
+                float R = s * Range(rng, 0.75f, 1f), H = R * Range(rng, 0.32f, 0.45f) * dome, seed = Range(rng, 0f, 100f);
+                float dish = Range(rng, 0.12f, 0.22f) * H / (dome * dome); // the hollow on top
                 Vector2 Prof(float t)
                 {
                     // sunk foot, swelling to the widest at 40%, rounding over the shoulder, then down into the dish
@@ -1418,13 +1419,13 @@ namespace NaturalHistory.World
                     return new Vector2(R * 0.72f * (1f - v), H - dish * Mathf.Sin(v * Mathf.PI * 0.5f));
                 }
                 // the body, its colour that of the seams between the plates
-                var o = foot - Vector3.up * 0.25f * H;
+                var o = foot - Vector3.up * 0.25f * H / dome;
                 UWLathe(b, o, close ? 40 : 18, close ? 16 : 8, Prof, (a, t) => 0f,
-                    (a, t, y) => buff * 0.62f * Mathf.Lerp(0.8f, 1f, Mathf.Clamp01(t * 2f)));
+                    (a, t, y) => buff * (pitted ? 0.3f : 0.62f) * Mathf.Lerp(0.8f, 1f, Mathf.Clamp01(t * 2f)));
                 // the plates: a low, four-sided diamond round each point of a sunflower (Vogel)
                 // spiral, so they fall into crossing spiral rows and shrink toward the centre; the
                 // spiral runs on past the rim and down the sides
-                int seeds = close ? 420 : 70, total = (int)(seeds * 0.97f);
+                int seeds = close ? 420 : 70, total = (int)(seeds * (pitted ? 1.3f : 0.97f)); // pitted: the plates run on down the sides
                 float spacing = Mathf.Sqrt(Mathf.PI / seeds) * R;
                 float TopT(float rho) // the profile's t whose radius is rho × R, on the top (0.45..1, radius falling)
                 {
@@ -1447,7 +1448,7 @@ namespace NaturalHistory.World
                     // on the top the plates are spaced evenly as seen from above, so stretch them up the slope
                     float slope = rho <= 1f ? 1f / Mathf.Max(0.6f, Mathf.Abs(nrm.y)) : 0.8f;
                     if (rho > 0.97f) p -= nrm * spacing * 0.15f; // round the shoulder: tucked in, not sticking out
-                    float dr = spacing * 0.62f * slope, dt = spacing * 0.62f, h = spacing * 0.12f;
+                    float dr = spacing * (pitted ? 0.55f : 0.62f) * slope, dt = spacing * (pitted ? 0.55f : 0.62f), h = spacing * (pitted ? 0.2f : 0.12f);
                     var col = buff * Range(rng, 0.9f, 1.1f) * (0.92f + 0.16f * Mathf.PerlinNoise(seed + outward.x * rho * 3f, outward.z * rho * 3f));
                     int top = b.AddVertex(p + nrm * h, nrm, col * 1.05f);
                     var corners = new[] { p + along * dr, p + round * dt, p - along * dr, p - round * dt };
@@ -5691,55 +5692,56 @@ namespace NaturalHistory.World
             public float footSpread;                              // stems standing apart, this far out (× s)
             public int minSegs;                                   // at least this many segments per stem in a close-up (curly strands)
             public float curl;                                    // > 0: sinuous, looping strands turning this many degrees a segment
+            public float crown;                                   // Whorl irregular: > 0 crowds the laterals toward the top (power on the height)
         }
 
         static readonly Dictionary<string, UW10Kind> UW10Kinds = new()
         {
             // Ediacaran: Lantian (c. 600 Ma) and Miaohe (c. 551 Ma) carbon films
             // a fan of fine, unbranched threads splaying in one plane from a small holdfast
-            ["flabellophyton"] = new UW10Kind { mode = UW10Mode.Simple, stems = 22, len = 0.85f, r = 0.006f, fan = 1f, lean = 0.75f, wander = 0.15f, holdfast = 0.04f,
+            ["flabellophyton"] = new UW10Kind { mode = UW10Mode.Simple, stems = 56, len = 0.95f, r = 0.011f, lean = 0.42f, wander = 0.06f, holdfast = 0.04f,
                                                 col0 = new(0.28f, 0.38f, 0.18f), col1 = new(0.48f, 0.6f, 0.3f) },
             // tufts of very thin threads forking again and again at narrow angles
-            ["doushantuophyton"] = new UW10Kind { mode = UW10Mode.Fork, far = 0.34f, stems = 6, depth = 4, len = 0.3f, r = 0.0065f, spread = 13f, shrink = 0.88f, rshrink = 0.9f, lean = 0.3f, wander = 0.25f,
+            ["doushantuophyton"] = new UW10Kind { mode = UW10Mode.Fork, far = 0.17f, stems = 6, depth = 4, len = 0.3f, r = 0.0075f, spread = 15f, shrink = 0.88f, rshrink = 0.9f, lean = 0.75f, wander = 0.25f,
                                                   col0 = new(0.2f, 0.34f, 0.16f), col1 = new(0.34f, 0.5f, 0.24f) },
             // erect, a few stout stems from a holdfast with rhizoids, forking into slender fronds
-            ["konglingiphyton"] = new UW10Kind { mode = UW10Mode.Fork, stems = 3, depth = 3, len = 0.42f, r = 0.014f, spread = 20f, shrink = 0.78f, rshrink = 0.8f, lean = 0.2f, wander = 0.2f, rhizoids = true, holdfast = 0.05f,
+            ["konglingiphyton"] = new UW10Kind { mode = UW10Mode.Fork, stems = 2, depth = 2, len = 0.5f, r = 0.02f, spread = 32f, shrink = 0.78f, rshrink = 0.8f, lean = 0.2f, wander = 0.2f, rhizoids = true, holdfast = 0.05f,
                                                  col0 = new(0.24f, 0.36f, 0.16f), col1 = new(0.4f, 0.54f, 0.26f) },
             // phosphatised, a few mm: a stubby, lobed, branching thallus with swollen growing tips
             ["thallophyca"] = new UW10Kind { mode = UW10Mode.Fork, stems = 6, depth = 3, len = 0.16f, r = 0.042f, spread = 36f, shrink = 0.82f, rshrink = 0.86f, lean = 0.75f, wander = 0.4f, club = true, clubSize = 1.2f, holdfast = 0.1f,
                                              col0 = new(0.5f, 0.2f, 0.22f), col1 = new(0.72f, 0.36f, 0.36f) },
             // Cambrian: Burgess Shale (c. 508 Ma) and Chengjiang (c. 518 Ma)
             // animal: the acorn worm Oesia's long, perforated dwelling tubes, a few branching, rising like chimneys
-            ["margaretia"] = new UW10Kind { mode = UW10Mode.Fork, far = 1f, stems = 4, depth = 1, len = 1.25f, r = 0.15f, spread = 22f, shrink = 0.55f, rshrink = 0.85f, lean = 0.12f, wander = 0.08f, pores = 1.15f, holesRound = 7, footSpread = 0.4f,
+            ["margaretia"] = new UW10Kind { mode = UW10Mode.Fork, far = 1f, stems = 5, depth = 1, len = 1.55f, r = 0.07f, spread = 20f, shrink = 0.5f, rshrink = 0.9f, lean = 0.14f, wander = 0.1f, pores = 1.55f, holesRound = 5, footSpread = 0.45f,
                                             open = true, worm = true, holdfast = 0.02f,
                                             col0 = new(0.72f, 0.68f, 0.58f), col1 = new(0.84f, 0.8f, 0.7f), tint = 0.15f },
             // animal: a pterobranch colony, a tuft of long, unbranched, banded tubes from a basal bulb
-            ["yuknessia"] = new UW10Kind { mode = UW10Mode.Simple, far = 1f, stems = 14, len = 0.8f, r = 0.012f, rings = 2.2f, open = true, bulb = true, lean = 0.45f, wander = 0.18f, holdfast = 0.07f,
+            ["yuknessia"] = new UW10Kind { mode = UW10Mode.Simple, far = 1f, stems = 22, len = 0.62f, r = 0.012f, rings = 2.2f, open = true, bulb = true, lean = 1.7f, wander = 0.35f, droop = 0.12f, holdfast = 0.12f,
                                            col0 = new(0.55f, 0.48f, 0.36f), col1 = new(0.7f, 0.64f, 0.5f), tint = 0.2f },
             // animal: a pterobranch colony of banded tubes branching again and again into fine twigs
-            ["dalyia"] = new UW10Kind { mode = UW10Mode.Fork, stems = 6, depth = 3, len = 0.4f, r = 0.02f, spread = 30f, shrink = 0.8f, rshrink = 0.82f, rings = 2.4f, open = true, lean = 0.4f, wander = 0.12f,
+            ["dalyia"] = new UW10Kind { mode = UW10Mode.Fork, stems = 2, depth = 5, len = 0.5f, r = 0.022f, spread = 25f, shrink = 0.7f, rshrink = 0.78f, rings = 2.4f, open = true, lean = 0.12f, wander = 0.1f, footSpread = 0.15f,
                                         col0 = new(0.52f, 0.45f, 0.33f), col1 = new(0.68f, 0.6f, 0.46f), tint = 0.2f },
             // a small, freely branching red thallus: axes with alternate side branches, branching again
-            ["waputikia"] = new UW10Kind { mode = UW10Mode.Pinnate, stems = 2, depth = 2, len = 0.8f, r = 0.016f, laterals = 11, latLen = 0.5f, spread = 42f, fan = 0.7f, rshrink = 0.7f, lean = 0.25f, wander = 0.35f, droop = 0.08f,
+            ["waputikia"] = new UW10Kind { mode = UW10Mode.Pinnate, stems = 2, depth = 2, len = 0.8f, r = 0.026f, laterals = 5, latLen = 0.5f, spread = 45f, fan = 0.7f, rshrink = 0.6f, lean = 0.4f, wander = 0.55f, droop = 0.08f,
                                            col0 = new(0.42f, 0.16f, 0.16f), col1 = new(0.66f, 0.3f, 0.28f) },
             // a stout central stem clothed in short side branches: a bushy club
-            ["bosworthia"] = new UW10Kind { mode = UW10Mode.Whorl, irregular = true, stems = 4, len = 0.8f, r = 0.03f, laterals = 70, per = 1, latLen = 0.2f, latR = 0.35f, spread = 50f, lean = 0.35f, wander = 0.3f, club = true, clubSize = 1f,
+            ["bosworthia"] = new UW10Kind { mode = UW10Mode.Whorl, irregular = true, stems = 3, len = 0.8f, r = 0.034f, laterals = 66, per = 1, latLen = 0.13f, latR = 0.55f, spread = 45f, lean = 0.35f, wander = 0.3f, club = true, clubSize = 1f,
                                             col0 = new(0.34f, 0.38f, 0.18f), col1 = new(0.5f, 0.54f, 0.28f) },
             // clusters of long, slender, unbranched cylindrical strands
             ["sinocylindra"] = new UW10Kind { mode = UW10Mode.Simple, stems = 14, len = 1.1f, r = 0.016f, lean = 0.6f, wander = 0.3f, curl = 38f, crawl = 0.2f, club = true, clubSize = 1f, minSegs = 16,
                                               col0 = new(0.26f, 0.42f, 0.2f), col1 = new(0.42f, 0.6f, 0.3f) },
             // a slender, flattened frond branching alternately, three times over
-            ["wahpia"] = new UW10Kind { mode = UW10Mode.Pinnate, far = 1f, stems = 2, depth = 2, len = 0.85f, r = 0.012f, laterals = 11, latLen = 0.26f, spread = 55f, fan = 0.9f, rshrink = 0.7f, lean = 0.3f, wander = 0.25f, droop = 0.05f,
+            ["wahpia"] = new UW10Kind { mode = UW10Mode.Pinnate, far = 1f, stems = 2, depth = 2, len = 0.8f, r = 0.014f, laterals = 7, latLen = 0.42f, spread = 50f, fan = 0.9f, rshrink = 0.7f, lean = 0.35f, wander = 0.4f, droop = 0.05f,
                                         col0 = new(0.4f, 0.22f, 0.16f), col1 = new(0.6f, 0.36f, 0.28f) },
             // Ordovician to Devonian
             // large, much-branched fronds of slender, round branches with alternate branchlets
-            ["buthotrephis"] = new UW10Kind { mode = UW10Mode.Fork, stems = 4, depth = 3, len = 0.5f, r = 0.045f, spread = 26f, shrink = 0.85f, rshrink = 0.86f, lean = 0.4f, wander = 0.35f, droop = 0.12f, club = true, clubSize = 1f,
+            ["buthotrephis"] = new UW10Kind { mode = UW10Mode.Fork, stems = 3, depth = 3, len = 0.5f, r = 0.07f, spread = 24f, shrink = 0.9f, rshrink = 0.8f, lean = 0.85f, wander = 0.3f, droop = 0.1f, club = true, clubSize = 1f,
                                               col0 = new(0.32f, 0.32f, 0.18f), col1 = new(0.48f, 0.48f, 0.28f), tint = 0.15f },
             // non-calcified dasyclad: an unbranched axis bristling irregularly with long, unbranched, snaky laterals
-            ["medusaegraptus"] = new UW10Kind { mode = UW10Mode.Whorl, irregular = true, stems = 3, len = 1.4f, r = 0.032f, laterals = 90, per = 1, latLen = 0.3f, latR = 0.32f, spread = 60f, droop = 0.05f, tuft = true, lean = 0.3f, wander = 0.25f,
+            ["medusaegraptus"] = new UW10Kind { mode = UW10Mode.Whorl, irregular = true, crown = 2f, stems = 2, footSpread = 0.12f, len = 1.4f, r = 0.042f, laterals = 120, per = 1, latLen = 0.42f, latR = 0.27f, spread = 50f, droop = 0.2f, tuft = true, lean = 0.2f, wander = 0.2f,
                                                 col0 = new(0.24f, 0.36f, 0.18f), col1 = new(0.38f, 0.5f, 0.26f) },
             // non-calcified dasyclad: a tall axis ringed by close whorls of fine hair-like laterals, a bottlebrush
-            ["chaetocladus"] = new UW10Kind { mode = UW10Mode.Whorl, stems = 3, len = 1f, r = 0.014f, laterals = 16, per = 7, latLen = 0.22f, latR = 0.4f, spread = 55f, tuft = true, lean = 0.25f, wander = 0.2f,
+            ["chaetocladus"] = new UW10Kind { mode = UW10Mode.Whorl, far = 0.34f, stems = 3, len = 1f, r = 0.022f, laterals = 24, per = 8, latLen = 0.12f, latR = 0.3f, spread = 38f, tuft = true, lean = 0.25f, wander = 0.2f,
                                               col0 = new(0.26f, 0.44f, 0.2f), col1 = new(0.42f, 0.62f, 0.3f) },
             // non-calcified dasyclad (Elliott 1971): a thread-thin axis with whorls of four short laterals, each forking in two
             ["inopinatella"] = new UW10Kind { mode = UW10Mode.Whorl, stems = 4, len = 0.85f, r = 0.007f, laterals = 18, per = 4, latLen = 0.12f, latR = 0.6f, latForks = 1, spread = 60f, tuft = true, lean = 0.45f, wander = 0.55f,
@@ -5750,7 +5752,7 @@ namespace NaturalHistory.World
             ["palaeoporella"] = new UW10Kind { mode = UW10Mode.Fork, stems = 6, depth = 3, len = 0.26f, r = 0.04f, spread = 26f, shrink = 0.82f, rshrink = 0.88f, lean = 0.5f, wander = 0.3f, lime = 0.6f, club = true, clubSize = 1.05f,
                                                col0 = new(0.4f, 0.5f, 0.3f), col1 = new(0.56f, 0.66f, 0.4f) },
             // Codium-like: a cluster of fat, sac-like, finely striated axes, a few forking once
-            ["thalassocystis"] = new UW10Kind { mode = UW10Mode.Fork, stems = 6, depth = 1, len = 0.55f, r = 0.065f, spread = 22f, shrink = 0.7f, rshrink = 0.9f, ribs = 14f, club = true, clubSize = 1.1f, lean = 0.5f, wander = 0.2f, holdfast = 0.08f,
+            ["thalassocystis"] = new UW10Kind { mode = UW10Mode.Fork, stems = 6, depth = 1, len = 0.55f, r = 0.065f, spread = 22f, shrink = 0.7f, rshrink = 0.9f, ribs = 14f, club = true, clubSize = 0.93f, lean = 0.5f, wander = 0.2f, holdfast = 0.08f,
                                                 col0 = new(0.2f, 0.32f, 0.14f), col1 = new(0.32f, 0.46f, 0.22f) },
             // (Mastik & Tinn 2017) up to 7 cm, a 1-2 mm axis with 10-20 alternate primary branches, re-branched
             ["leveillites"] = new UW10Kind { mode = UW10Mode.Pinnate, far = 1f, stems = 2, depth = 2, len = 0.95f, r = 0.022f, laterals = 11, latLen = 0.32f, spread = 55f, rshrink = 0.75f, lean = 0.2f, wander = 0.35f, droop = 0.1f,
@@ -5760,7 +5762,7 @@ namespace NaturalHistory.World
                                            col0 = new(0.3f, 0.26f, 0.15f), col1 = new(0.44f, 0.4f, 0.22f) },
             // Carboniferous calcified tubes
             // thin, tangled, irregularly branching lime tubes, half creeping
-            ["vermiporella"] = new UW10Kind { mode = UW10Mode.Fork, stems = 6, depth = 4, len = 0.2f, r = 0.015f, spread = 45f, shrink = 0.9f, rshrink = 0.95f, lean = 1f, wander = 0.9f, crawl = 0.4f, lime = 0.7f, open = true,
+            ["vermiporella"] = new UW10Kind { mode = UW10Mode.Fork, far = 0.34f, stems = 6, depth = 4, len = 0.2f, r = 0.019f, spread = 45f, shrink = 0.9f, rshrink = 0.95f, lean = 1f, wander = 0.9f, crawl = 0.4f, lime = 0.7f, open = true,
                                               col0 = new(0.5f, 0.56f, 0.4f), col1 = new(0.62f, 0.68f, 0.5f) },
             // upright meadows of slender, thin-walled lime tubes, now and then forking
             ["beresella"] = new UW10Kind { mode = UW10Mode.Fork, stems = 9, depth = 2, len = 0.42f, r = 0.018f, spread = 16f, shrink = 0.85f, rshrink = 0.92f, lean = 0.35f, wander = 0.2f, lime = 0.65f, open = true, far = 0.8f,
@@ -5948,7 +5950,7 @@ namespace NaturalHistory.World
                 float phase = Range(rng, 0f, 360f);
                 for (int w = 0; w < whorls; w++)
                 {
-                    float t = k.irregular ? Range(rng, 0.08f, 0.97f) : Mathf.Lerp(0.1f, 0.97f, (w + 0.5f) / whorls);
+                    float t = k.irregular ? (k.crown > 0f ? Mathf.Lerp(0.08f, 0.97f, 1f - Mathf.Pow(Range(rng, 0f, 1f), 1f + k.crown)) : Range(rng, 0.08f, 0.97f)) : Mathf.Lerp(0.1f, 0.97f, (w + 0.5f) / whorls);
                     Along(t, out var tan);
                     var u = Vector3.Cross(tan, Mathf.Abs(tan.y) < 0.95f ? Vector3.up : Vector3.right).normalized;
                     var p = At(t);
@@ -5994,7 +5996,7 @@ namespace NaturalHistory.World
             {
                 var at = root + Jitter(rng, (coil ? 0.42f : 0.3f) * s);
                 float y0 = 0.004f * s * (i + 1);
-                int segs = close ? (coil ? 64 : 20) : (coil ? 30 : 7);
+                int segs = close ? (coil ? 96 : 20) : (coil ? 40 : 7);
                 var sp = new Vector3[segs + 1];
                 var tone = Shade(rng, c, 0.12f);
                 float w;
@@ -6005,7 +6007,7 @@ namespace NaturalHistory.World
                     // and a published life restoration of an aff. Fuxianospira)
                     var o = Random3(rng); o.y = 0f; o.Normalize();
                     var side = Vector3.Cross(up, o);
-                    float Lax = Range(rng, 0.7f, 1.0f) * s, hgt = Range(rng, 0.35f, 0.6f) * s, rh = Range(rng, 0.08f, 0.11f) * s, turns = Range(rng, 4f, 5.5f), ph = Range(rng, 0f, 6.3f);
+                    float Lax = Range(rng, 0.7f, 1.0f) * s, hgt = Range(rng, 0.35f, 0.6f) * s, rh = Range(rng, 0.07f, 0.09f) * s, turns = Range(rng, 7f, 9f), ph = Range(rng, 0f, 6.3f);
                     strap = new Vector3[segs + 1];
                     Vector3 Ax(float t) => at + o * Lax * t + up * (hgt * Mathf.Sin(Mathf.PI * Mathf.Min(1f, t * 1.15f)) + rh + y0);
                     for (int k = 0; k <= segs; k++)
@@ -6017,7 +6019,7 @@ namespace NaturalHistory.World
                         if (sp[k].y < root.y + 0.004f * s) sp[k].y = root.y + 0.004f * s;
                         strap[k] = tan;
                     }
-                    w = Range(rng, 0.04f, 0.05f) * s;
+                    w = Range(rng, 0.055f, 0.065f) * s;
                 }
                 else if (coil)
                 {
@@ -6150,17 +6152,17 @@ namespace NaturalHistory.World
             bool close = UWCloseUp;
             var up = Vector3.up;
             var brown = Color.Lerp(c, new Color(0.36f, 0.27f, 0.16f), 0.3f);
-            for (int n = close ? rng.Next(4, 7) : 2; n > 0; n--)
+            for (int n = close ? rng.Next(3, 6) : 2; n > 0; n--)
             {
                 var at = root + Jitter(rng, 0.5f * s) + up * 0.003f * s * n;
                 var d = Random3(rng); d.y = 0f; d.Normalize();
-                float L = s * Range(rng, 0.3f, 0.42f), seed = Range(rng, 0f, 100f);
+                float L = s * Range(rng, 0.44f, 0.6f), seed = Range(rng, 0f, 100f);
                 var tone = Shade(rng, brown, 0.1f);
                 void Lobe(Vector3 p, Vector3 dir, float len, int depth)
                 {
                     var across = Vector3.Cross(up, dir);
                     bool tipLobe = depth == 0;
-                    UW10Blade(b, p - dir * len * 0.08f, dir, across, up * 0.03f, len, len * (tipLobe ? 0.42f : 0.36f), close ? 9 : 4, close ? 10 : 4,
+                    UW10Blade(b, p - dir * len * 0.08f, dir, across, up * 0.03f, len, len * (tipLobe ? 0.5f : 0.42f), close ? 9 : 4, close ? 10 : 4,
                               t => tipLobe ? Mathf.Sqrt(Mathf.Clamp01(Mathf.Sin(Mathf.PI * Mathf.Lerp(0.12f, 1f, t)))) : Mathf.Lerp(0.8f, 1.05f, t),
                               (u, t) => 0.18f * (1f - u * u) * (tipLobe ? Mathf.Sin(Mathf.PI * Mathf.Lerp(0.12f, 1f, t)) : 1f),
                               (u, t) =>
@@ -6309,7 +6311,7 @@ namespace NaturalHistory.World
                 var rot = Quaternion.AngleAxis(Range(rng, -14f, 14f), axis.sqrMagnitude > 1e-4f ? axis.normalized : Vector3.right);
                 var centre = root + Jitter(rng, 0.45f * s) + Vector3.up * H * 0.82f;
                 var sc = new Vector3(R, H, R);
-                float Rm(Vector3 d) => 1f + 0.1f * d.y; // a pear: fuller above
+                float Rm(Vector3 d) => 1f + 0.2f * d.y; // a pear: fuller above, narrowing to the pointed basal nucleus (Nitecki 1972)
                 UW10Lump(b, centre, sc, rot, close ? 36 : 14, close ? 22 : 9, Rm, (d, m) => buff * 0.6f * Mathf.Lerp(0.75f, 1f, 0.5f + 0.5f * d.y));
                 int N = close ? 340 : 60;
                 float spacing = Mathf.Sqrt(4f * Mathf.PI / N) * (R + H) * 0.5f;
@@ -6354,7 +6356,7 @@ namespace NaturalHistory.World
                 float a = spin + i * Mathf.PI * 2f / n + Range(rng, -0.4f, 0.4f);
                 var o = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
                 UWBeadChain(b, rng, root + up * 0.01f * H, (up * Range(rng, 1.4f, 2.6f) + o).normalized, o * 0.4f,
-                            close ? rng.Next(7, 11) : 5, (ovulites ? 0.042f : 0.05f) * H, close ? 2 : 1, Shade(rng, col, 0.06f), close, root.y);
+                            close ? rng.Next(7, 11) : 5, (ovulites ? 0.042f : 0.058f) * H, close ? (ovulites ? 2 : 3) : 1, Shade(rng, col, 0.06f), close, root.y);
             }
         }
 

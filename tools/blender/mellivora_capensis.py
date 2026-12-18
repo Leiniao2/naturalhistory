@@ -39,16 +39,16 @@ def mantle(co, n, c, s):
     if co.y > L.yh + s.girth[0] * 0.9:                    # tail black beyond the root
         k *= nh.smoothstep(L.yh + s.girth[0] * 1.3, L.yh + s.girth[0] * 0.9, co.y)
     black = (0.05, 0.05, 0.05)
-    silver = (0.82, 0.81, 0.76)
+    silver = (0.56, 0.55, 0.51)   # renders as the grizzled grey-white cape (0.82 read as blue-white)
     return nh.lerp(black, silver, k)
 
 
 SPEC = q.Spec(
     name="MellivoraCapensis",
-    leg_f=0.24, leg_h=0.25, length=0.80, girth=(0.21, 0.20), belly=1.0,
+    leg_f=0.24, leg_h=0.25, length=0.80, girth=(0.21, 0.20), belly=1.0, hump=0.25, hump_y=0.05,   # back arched over the loins
     leg_r=(0.068, 0.068), leg_taper=0.72, foot="plantigrade", foot_r=1.2, stride=0.10,
     neck_len=0.16, neck_angle=12, neck_r=(0.17, 0.14),
-    head_len=0.30, head_r=(0.12, 0.10), snout_r=(0.055, 0.05), head_pitch=18, eye_t=0.45,
+    head_len=0.21, head_r=(0.125, 0.105), snout_r=(0.07, 0.06), head_pitch=20, eye_t=0.42,   # short broad head, blunt muzzle
     ears="none",
     tail_len=0.30, tail_r=0.05, tail_droop=0.35,
     coat=(0.06, 0.06, 0.06), dark=(0.04, 0.04, 0.04), pale=(0.08, 0.08, 0.08), countershade=0.0,

@@ -1,7 +1,7 @@
 """
 Procedural staghorn coral (Acropora cervicornis) for the map: a thicket of antler-like
 cylindrical branches forking upward and outward, fused into one seamless surface, studded
-with small corallite bumps and pale growing tips, planted on a little rubble patch.
+with small corallite bumps and pale growing tips. Only the colony is modelled (no rubble).
 Ground style: pivot at the base (z = 0).
 
 Usage:
@@ -22,8 +22,8 @@ import nh_model as nh  # noqa: E402
 import nh_coral as nc  # noqa: E402
 
 SEED = 21
-TRUNKS = 7
-DEPTH = 3
+TRUNKS = 8
+DEPTH = 2
 VOXEL = 0.0105
 MAX_TRIS = 10000
 
@@ -40,11 +40,11 @@ def grow(mb, rng, start, direction, length, radius, depth, tips):
     p, d = start.copy(), direction.normalized()
     steps = 4
     for i in range(1, steps + 1):
-        jitter = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.18
-        d = (d + jitter + UP * 0.06).normalized()
+        jitter = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.12
+        d = (d + jitter + UP * 0.03).normalized()
         p = p + d * (length / steps)
         pts.append(p.copy())
-        rads.append(radius * (1.0 - 0.22 * i / steps))
+        rads.append(radius * (1.0 - 0.10 * i / steps))
     mb.add(nh.tube(pts, rads, sides=10), GOLD)
 
     end_r = rads[-1]
@@ -61,10 +61,10 @@ def grow(mb, rng, start, direction, length, radius, depth, tips):
     base_rot = rng.uniform(0, math.tau)
     for c in range(n_children):
         ang = base_rot + c * math.tau / n_children
-        spread = rng.uniform(0.4, 0.7)
+        spread = rng.uniform(0.45, 0.8)
         perp = (side * math.cos(ang) + d.cross(side) * math.sin(ang)).normalized()
-        cd = (d + perp * spread + UP * 0.25).normalized()
-        grow(mb, rng, p, cd, length * rng.uniform(0.72, 0.88), end_r * 0.95, depth - 1, tips)
+        cd = (d + perp * spread + UP * 0.12).normalized()
+        grow(mb, rng, p, cd, length * rng.uniform(0.80, 1.0), end_r * 0.97, depth - 1, tips)
     # occasional short side spur from mid-branch
     if rng.random() < 0.45:
         mid = pts[2]
@@ -80,9 +80,9 @@ def build():
         a = i / TRUNKS * math.tau + rng.uniform(-0.3, 0.3)
         r0 = rng.uniform(0.04, 0.14)
         start = Vector((math.cos(a) * r0, math.sin(a) * r0, -0.02))
-        elev = math.radians(rng.uniform(34, 66))
+        elev = math.radians(rng.uniform(22, 55))
         d = Vector((math.cos(a) * math.cos(elev), math.sin(a) * math.cos(elev), math.sin(elev)))
-        grow(body, rng, start, d, rng.uniform(0.24, 0.30), rng.uniform(0.032, 0.038), DEPTH, tips)
+        grow(body, rng, start, d, rng.uniform(0.26, 0.34), rng.uniform(0.036, 0.042), DEPTH, tips)
     # a dead, algae-covered stump at the heart of the thicket
     body.add(nh.uv_ellipsoid((0, 0, 0.02), (0.13, 0.13, 0.07), 14, 8), BROWN)
 
@@ -114,7 +114,6 @@ def build():
 
     mb = nh.MeshBuilder()
     mb.add(fused, color)
-    nc.rubble(mb, rng, 0.15, 0.6, count=12, size=(0.03, 0.075))
     obj = mb.to_object("StaghornCoral", roughness=0.7)
     nh.ground_to_zero(obj)
     return obj

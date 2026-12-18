@@ -43,7 +43,7 @@ def build():
         nucleus_t=0.40, rostrum_t=0.10,
         flagella_args=dict(rows=34, per_row=9, t_range=(0.03, 0.5), length=(0.24, 0.30),
                            t_max=0.68, twist=0.4, lift=0.06, radius=0.0065),
-        wood_args=dict(count=46, t_range=(0.66, 0.99), size=(0.05, 0.09)),
+        wood_args=dict(count=46, t_range=(0.66, 0.99), size=(0.05, 0.09), inside=True),
     )
 
 

@@ -169,16 +169,27 @@ def flagella(cell, rng, rows=26, per_row=11, t_range=(0.03, 0.55), length=(0.28,
     return bm, color
 
 
-def wood_particles(cell, rng, mb, count=34, t_range=(0.5, 0.95), size=(0.035, 0.07)):
-    """Angular splinters of chewed wood, half-sunk into the rear of the cell."""
+def wood_particles(cell, rng, mb, count=34, t_range=(0.5, 0.95), size=(0.035, 0.07), inside=False):
+    """Angular splinters of chewed wood, half-sunk into the rear of the cell.
+    inside=True (opt-in): the splinters lie flat just under the cell surface, so only a thin
+    flush sliver of each shows - wood seen through the membrane, not flakes stuck on it."""
     for _ in range(count):
         t = rng.uniform(*t_range)
         phi = rng.uniform(0, math.tau)
         p, n = cell.surface(t, phi)
         L = rng.uniform(*size)
-        rot = Euler((rng.uniform(0, math.tau), rng.uniform(0, math.tau), rng.uniform(0, math.tau))).to_matrix()
-        bm = nh.ellipsoid(radii=(L * 0.35, L, L * 0.28), subdivisions=0, rotation=rot)
-        nh.transform(bm, Matrix.Translation(p - n * L * 0.22))
+        if inside:
+            spin = rng.uniform(0, math.tau)
+            a = n.orthogonal().normalized()
+            b = n.cross(a)
+            along = a * math.cos(spin) + b * math.sin(spin)
+            rot = Matrix((n.cross(along), along, n)).transposed()
+            bm = nh.ellipsoid(radii=(L * 0.32, L, L * 0.12), subdivisions=0, rotation=rot)
+            nh.transform(bm, Matrix.Translation(p - n * L * 0.09))
+        else:
+            rot = Euler((rng.uniform(0, math.tau), rng.uniform(0, math.tau), rng.uniform(0, math.tau))).to_matrix()
+            bm = nh.ellipsoid(radii=(L * 0.35, L, L * 0.28), subdivisions=0, rotation=rot)
+            nh.transform(bm, Matrix.Translation(p - n * L * 0.22))
         mb.add(bm, rng.choice(WOOD), smooth=False)
 
 

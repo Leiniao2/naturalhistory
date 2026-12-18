@@ -66,6 +66,9 @@ class TreeSlothSpec:
     limbs: tuple = (0.36, 0.31, 0.25)
     face: tuple = (0.80, 0.75, 0.64)
     mask: tuple = None       # dark eye stripe colour, None = no stripe
+    mask_w: float = 1.0      # width of the eye stripe (1 = the old broad band)
+    hood: tuple = None       # dark frame of hair round the pale face, None = none
+    speculum: tuple = None   # male three-toed sloths: orange patch between the shoulders, None = none
     throat: tuple = None     # pale throat colour, None = like the coat
     skin: tuple = (0.12, 0.10, 0.09)
     claw: tuple = (0.55, 0.50, 0.42)
@@ -185,6 +188,12 @@ def paint(bm, s):
         c = nh.lerp(c, s.limbs, 0.7 * limb)
         if s.algae_k > 0:
             c = nh.lerp(c, s.algae, s.algae_k * max(0.0, n.z) * (0.6 + 0.4 * noise.noise(co * 12.0)))
+        if s.speculum is not None and n.z > 0.3:
+            # oval orange patch on the upper back with a black stripe down its middle
+            d = ((co.x / 0.075) ** 2 + ((co.y + 0.10) / 0.10) ** 2) ** 0.5
+            sp = 1.0 - nh.smoothstep(0.8, 1.0, d)
+            c = nh.lerp(c, s.speculum, 0.95 * sp)
+            c = nh.lerp(c, (0.05, 0.04, 0.03), 0.95 * sp * nh.smoothstep(0.018, 0.008, abs(co.x)))
         rel = co - h
         # pale throat running down the underside of the neck
         if s.throat is not None and rel.y > -r * 0.3 and co.y < -0.16 and n.z < 0.1:
@@ -192,12 +201,18 @@ def paint(bm, s):
         # pale face
         if rel.length < r * 1.6:
             front = nh.smoothstep(-0.1, -0.6, rel.normalized().y)
-            c = nh.lerp(c, s.face, 0.9 * front * (1.0 - nh.smoothstep(r * 1.05, r * 1.4, rel.length)))
+            if s.hood is None:
+                c = nh.lerp(c, s.face, 0.9 * front * (1.0 - nh.smoothstep(r * 1.05, r * 1.4, rel.length)))
+            else:   # smaller pale face inside a dark hood
+                wide = nh.smoothstep(0.1, -0.4, rel.normalized().y)
+                c = nh.lerp(c, s.hood, 0.85 * wide * (1.0 - nh.smoothstep(r * 1.35, r * 1.65, rel.length)))
+                c = nh.lerp(c, s.face, 0.95 * nh.smoothstep(-0.35, -0.7, rel.normalized().y)
+                            * (1.0 - nh.smoothstep(r * 1.15, r * 1.35, rel.length)))
             # dark stripe from the eye back toward the ear
             if s.mask is not None:
                 ez = h.z + r * 0.05
                 ez = ez + max(0.0, rel.y + r * 0.6) * 0.25  # rising slightly toward the ear
-                band = nh.smoothstep(r * 0.42, r * 0.22, abs(co.z - ez))
+                band = nh.smoothstep(r * 0.42 * s.mask_w, r * 0.22 * s.mask_w, abs(co.z - ez))
                 side = nh.smoothstep(r * 0.18, r * 0.32, abs(rel.x))
                 back = nh.smoothstep(r * 0.9, r * 0.4, rel.y)
                 c = nh.lerp(c, s.mask, 0.95 * band * side * back)
@@ -223,7 +238,8 @@ def details(tree, s):
                 q = h + Vector((sx * r * (0.42 + 0.5 * u), -r * (0.9 - 0.85 * u), r * (0.05 + 0.18 * u)))
                 hit, n, _i, _d = tree.find_nearest(q)
                 pts.append(hit + n * 0.0015)
-            out.append((nh.tube(pts, [r * 0.24, r * 0.25, r * 0.23, r * 0.20, r * 0.14, 0.0], sides=6,
+            mw = s.mask_w
+            out.append((nh.tube(pts, [r * 0.24 * mw, r * 0.25 * mw, r * 0.23 * mw, r * 0.20 * mw, r * 0.14 * mw, 0.0], sides=6,
                                 scale_xy=(1.0, 0.3)), s.mask))
     return out
 

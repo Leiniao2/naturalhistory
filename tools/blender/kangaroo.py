@@ -11,8 +11,11 @@ The body is built from overlapping parts and fused into one seamless,
 voxel-remeshed surface with a little fur displacement; eyes, claws, nostrils
 and the cupped ears are crisp details on top. Faces -Y, pivot on the ground.
 
+--female: the doe (KangarooFemale.fbx, species.json femaleModel), drawn at the boomer's scale
+beside him: blue-grey, smaller (FEMALE_SCALE) and less muscular in the chest and forearms.
+
 Usage:
-  blender --background --python tools/blender/kangaroo.py -- [--render out.png]
+  blender --background --python tools/blender/kangaroo.py -- [--female] [--render out.png]
 
 Output: Assets/Resources/Models/Species/Kangaroo.fbx
 """
@@ -27,8 +30,16 @@ import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
-RED = (0.66, 0.30, 0.15)        # reddish-brown back
-RED_DARK = (0.48, 0.20, 0.09)
+FEMALE = "--female" in sys.argv
+FEMALE_SCALE = 0.74  # does are ~0.95 m head-body vs ~1.4 m for boomers (and a third of the weight)
+NAME = "KangarooFemale" if FEMALE else "Kangaroo"
+if FEMALE:  # "blue flier": blue-grey, paler below; slimmer chest and forearms
+    RED = (0.56, 0.56, 0.58)
+    RED_DARK = (0.43, 0.43, 0.46)
+else:
+    RED = (0.62, 0.36, 0.22)        # brick-red to sandy rufous back (males)
+    RED_DARK = (0.47, 0.26, 0.15)
+ARM = 0.75 if FEMALE else 1.0       # forearm and chest muscle bulk
 CREAM = (0.93, 0.84, 0.70)      # chest / belly
 DARK = (0.13, 0.08, 0.06)       # paws, toes, ear tips
 CLAW = (0.10, 0.08, 0.07)
@@ -126,7 +137,7 @@ def fur(co, n):
 def body_color(co, n):
     c = fur(co, n)
     if co.z > 1.0 and co.y < -0.08:  # head
-        if co.y < -0.335:
+        if co.y < -0.35 and co.z > 1.08:
             return NOSE
         c = nh.lerp(c, CREAM, nh.smoothstep(-0.2, -0.7, n.z))            # pale chin and lips
         # pale stripe from the mouth corner back along the side of the muzzle
@@ -156,14 +167,14 @@ def build():
         ((0, -0.01, 0.60), 0.170, 0.185),
         ((0, -0.035, 0.73), 0.140, 0.150),   # broad boomer chest/shoulders
         ((0, -0.055, 0.84), 0.100, 0.110),
-        ((0, -0.07, 0.93), 0.074, 0.082),
-        ((0, -0.085, 1.01), 0.066, 0.072),
+        ((0, -0.07, 0.93), 0.084, 0.094),    # thick, short-looking neck
+        ((0, -0.085, 1.01), 0.074, 0.084),
         ((0, -0.105, 1.08), 0.074, 0.080),
         ((0, -0.135, 1.125), 0.080, 0.082),
         ((0, -0.18, 1.135), 0.070, 0.072),
-        ((0, -0.235, 1.118), 0.054, 0.058),
-        ((0, -0.29, 1.095), 0.041, 0.046),
-        ((0, -0.335, 1.08), 0.030, 0.034),
+        ((0, -0.235, 1.115), 0.060, 0.066),   # deep, deer-like muzzle rather than a tube
+        ((0, -0.29, 1.095), 0.050, 0.056),
+        ((0, -0.335, 1.08), 0.040, 0.045),
     ]
     body.add(loft(sections), body_color)
 
@@ -172,20 +183,20 @@ def build():
         body.add(oriented((sx * 0.045, -0.165, 1.185), (0.03, 0.045, 0.018), pitch=-8), fur)
         body.add(oriented((sx * 0.058, -0.19, 1.115), (0.026, 0.055, 0.03), pitch=-10, yaw=sx * 8), fur)
     body.add(oriented((0, -0.235, 1.078), (0.038, 0.075, 0.026), pitch=-12), CREAM)          # lower jaw / chin
-    body.add(oriented((0, -0.338, 1.088), (0.03, 0.02, 0.026)), NOSE)                         # nose pad
+    body.add(oriented((0, -0.345, 1.095), (0.03, 0.018, 0.022)), NOSE)                         # nose pad
 
     # Chest: pectorals and a deep breastbone
     for sx in (-1, 1):
-        body.add(oriented((sx * 0.065, -0.10, 0.70), (0.075, 0.06, 0.085), pitch=-10), CREAM)
+        body.add(oriented((sx * 0.065, -0.10, 0.70), (0.075 * ARM, 0.06 * ARM, 0.085), pitch=-10), CREAM)
 
     # Muscular forearms: shoulder, bulging upper arm, forearm, wrist, paw and fingers
     for sx in (-1, 1):
-        body.add(oriented((sx * 0.10, -0.07, 0.80), (0.06, 0.06, 0.07)), fur)                 # deltoid
+        body.add(oriented((sx * 0.10, -0.07, 0.80), (0.06 * ARM, 0.06 * ARM, 0.07 * ARM)), fur)  # deltoid
         arm = nh.tube([(sx * 0.08, -0.08, 0.82), (sx * 0.12, -0.13, 0.76), (sx * 0.13, -0.17, 0.69),
                        (sx * 0.11, -0.23, 0.655), (sx * 0.09, -0.27, 0.64)],
                       [0.055, 0.05, 0.04, 0.032, 0.024], sides=14)
         body.add(arm, fur)
-        body.add(oriented((sx * 0.125, -0.13, 0.75), (0.04, 0.05, 0.055), pitch=40), fur)    # biceps
+        body.add(oriented((sx * 0.125, -0.13, 0.75), (0.04 * ARM, 0.05 * ARM, 0.055 * ARM), pitch=40), fur)  # biceps
         body.add(oriented((sx * 0.12, -0.21, 0.67), (0.034, 0.05, 0.03), pitch=-25), fur)    # forearm
         body.add(oriented((sx * 0.085, -0.285, 0.633), (0.026, 0.028, 0.022)), DARK)        # paw
         for f in (-1, 0, 1):
@@ -196,8 +207,8 @@ def build():
     # Hind legs: powerful haunch + quad, knee, calf, defined heel, long foot with toes
     for sx in (-1, 1):
         x = sx * 0.135
-        body.add(oriented((x * 0.92, 0.0, 0.25), (0.115, 0.24, 0.17), pitch=-22), limb_fur)       # haunch
-        body.add(oriented((x * 1.02, -0.09, 0.22), (0.08, 0.10, 0.10), pitch=-30), limb_fur)      # quadriceps
+        body.add(oriented((x * 0.85, 0.01, 0.26), (0.10, 0.23, 0.16), pitch=-22), limb_fur)       # haunch
+        body.add(oriented((x * 0.98, -0.08, 0.22), (0.07, 0.09, 0.09), pitch=-30), limb_fur)      # quadriceps
         body.add(oriented((x * 1.05, -0.15, 0.20), (0.05, 0.04, 0.05)), fur)                       # knee
         body.add(nh.tube([(x, -0.14, 0.21), (x * 1.05, -0.05, 0.15), (x * 1.08, 0.08, 0.075), (x * 1.08, 0.15, 0.05)],
                          [0.07, 0.062, 0.045, 0.036], sides=14), fur)
@@ -243,7 +254,7 @@ def build():
             inner = nh.smoothstep(-0.45, -0.8, n.y)
             c = nh.lerp(RED, EAR_INNER, inner)
             return nh.lerp(c, DARK, nh.smoothstep(1.34, 1.38, co.z))
-        mb.add(cup_ear((sx * 0.042, -0.095, 1.16), 0.22, 0.042, 0.022, tilt_x=-6, splay=sx * 10), ear_color)
+        mb.add(cup_ear((sx * 0.042, -0.095, 1.16), 0.21, 0.052, 0.024, tilt_x=-22, splay=sx * 12), ear_color)
 
         # claws: on fingers and on the two big toes
         for f in (-1, 0, 1):
@@ -256,9 +267,24 @@ def build():
             mb.add(nh.tube([tip, tip + Vector((0, -0.012, -0.006)), tip + Vector((0, -0.022, -0.016))],
                            [0.009, 0.006, 0.0], sides=6), CLAW)
 
-    obj = mb.to_object("Kangaroo")
+    obj = mb.to_object(NAME)
+    lean(obj)
     nh.ground_to_zero(obj)
+    if FEMALE:
+        obj.data.transform(Matrix.Scale(FEMALE_SCALE, 4))  # about the pivot on the ground
     return obj
+
+
+LEAN = 0.38   # forward shear of the upper body: the alert stance leans ~25-30 deg from vertical
+
+
+def lean(obj):
+    """Tilts everything above the hips forward (a soft-started shear, so no kink at the hips)."""
+    z0, ramp = 0.25, 0.15
+    for v in obj.data.vertices:
+        d = v.co.z - z0
+        if d > 0:
+            v.co.y -= LEAN * (d * d / (2 * ramp) if d < ramp else d - ramp / 2)
 
 
 def render_closeups(path, target, dist, views):
@@ -274,8 +300,8 @@ def render_closeups(path, target, dist, views):
 
 
 if __name__ == "__main__":
-    nh.run(build, "Kangaroo", ground=(0.55, 0.42, 0.25), views=((35, 25), (-90, 8), (20, 65), (200, 20)))
+    nh.run(build, NAME, ground=(0.55, 0.42, 0.25), views=((35, 25), (-90, 8), (20, 65), (200, 20)))
     if "--render" in sys.argv:
-        obj = bpy.data.objects["Kangaroo"]
+        obj = bpy.data.objects[NAME]
         zmax = max(v.co.z for v in obj.data.vertices)
         render_closeups(sys.argv[sys.argv.index("--render") + 1], (0, -0.2, zmax - 0.27), 0.75, ((30, 10), (-80, 5)))

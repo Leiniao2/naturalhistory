@@ -50,11 +50,19 @@ def build():
     for sx in (-1, 1):
         rot = Matrix.Rotation(math.radians(sx * 12), 3, "Y")
         mb.add(nh.ellipsoid((sx * 0.16, -0.02, 0.30), (0.05, 0.30, 0.14), subdivisions=3, rotation=rot), BASE)
+    # free upper edges of the parapodia, fused into the body: thin flaps leaning in over the back,
+    # leaving a slit between them (no separate discs sitting on top)
+    for sx in (-1, 1):
+        rot = Matrix.Rotation(math.radians(sx * 28), 3, "Y")
+        mb.add(nh.ellipsoid((sx * 0.105, -0.02, 0.37), (0.03, 0.27, 0.12), subdivisions=3, rotation=rot), BASE)
     # sole
     mb.add(nh.ellipsoid((0, 0.0, 0.03), (0.20, 0.52, 0.04), subdivisions=3), BASE)
     fused = mb.fuse(voxel=0.018, smooth=8)
     out = nh.MeshBuilder()
-    out.add(fused, skin)
+
+    def body_col(co, n):
+        return nh.lerp(skin(co, n), EDGE, nh.smoothstep(0.42, 0.48, co.z))
+    out.add(fused, body_col)
     # rhinophores: rolled ear-like horns
     for sx in (-1, 1):
         b = Vector((sx * 0.05, -0.55, 0.14))
@@ -65,14 +73,6 @@ def build():
         o = Vector((sx * 0.05, -0.64, 0.07))
         out.add(nh.ellipsoid(tuple(o + Vector((sx * 0.04, -0.03, 0))), (0.06, 0.035, 0.012), subdivisions=2), BASE)
         out.add(nh.ellipsoid((sx * 0.045, -0.60, 0.13), (0.012,) * 3, subdivisions=1), (0.02, 0.02, 0.02))
-    # free upper edges of the parapodia, rising above the back with a slit between them
-    for sx in (-1, 1):
-        rot = Matrix.Rotation(math.radians(sx * 22), 3, "Y")
-        flap = nh.ellipsoid((sx * 0.10, -0.02, 0.44), (0.025, 0.27, 0.11), subdivisions=3, rotation=rot)
-
-        def rim(co, n):
-            return nh.lerp(skin(co, n), EDGE, nh.smoothstep(0.48, 0.55, co.z))
-        out.add(flap, rim)
     obj = out.to_object("AplysiaCalifornica", roughness=0.45)
     nh.ground_to_zero(obj)
     return obj

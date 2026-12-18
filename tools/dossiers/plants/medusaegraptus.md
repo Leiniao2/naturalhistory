@@ -36,3 +36,11 @@ UW10Tuft Whorl irregular: 3 axes with 40 long laterals each.
 
 ## 11. Data problems
 Description says 'North America and Europe'; M. mirabilis is North American only - other Medusaegraptus species may explain 'Europe'; left, flagged.
+
+## Model-iterate 2026-12-17
+- Refs: Commons "Medusaegraptus mirabilis fossil green algae, Goat Island Formation" (slab, lateral, flattened): one thick unbranched axis c. 15-20x as long as wide, bare in the middle, with a dense mop of fine, wavy laterals at the apex (laterals c. 1/4-1/3 axis length) and a second shaggy mass at the base (fallen laterals or holdfast region). Second search result was an unrelated jellyfish photo (discarded).
+- r0: 3 axes, 90 laterals spread evenly from foot to tip, stiff, sticking out at 60 deg: a fir-like bottlebrush. Proportions 1, silhouette 0 (no bare stalk, no crown), anatomy 1.
+- r1: new opt-in field `crown` in UW10Kind (Whorl irregular only; 0 keeps the old uniform placement) crowds laterals toward the top: t = lerp(0.08, 0.97, 1 - u^(1+crown)). 2 axes r 0.042, laterals too thin.
+- r2: crown 2, 120 laterals, latLen 0.42, latR 0.27, 50 deg, droop 0.2, terminal tuft: bare lower stalk, shaggy crown. Proportions 2, silhouette 2, anatomy 2, colour 1 (inferred green).
+- Tris: specimen 12066 -> 10254; seabed tile 17848 -> 12420.
+- Unverified in-game. No top view exists.

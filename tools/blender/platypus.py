@@ -48,24 +48,26 @@ def body():
         if n.z < 0:
             k *= 1.0 - 0.25 * (-n.z) ** 2    # flatter belly
         return k
-    return nh.uv_ellipsoid((0, 0.02, BODY_Z), (0.19, 0.40, 0.11), segments=20, rings=12, deform=deform)
+    return nh.uv_ellipsoid((0, 0.02, BODY_Z), (0.19, 0.40, 0.105), segments=32, rings=18, deform=deform)
 
 
 def head():
     # long and low so it flows out of the shoulders instead of sitting on them like a ball
-    return nh.uv_ellipsoid((0, -0.36, BODY_Z + 0.005), (0.13, 0.19, 0.085), segments=16, rings=10)
+    def deform(n):  # tapers toward the bill so the head flows from the shoulders into the bill
+        return 1.0 - 0.18 * max(0.0, -n.y) ** 2
+    return nh.uv_ellipsoid((0, -0.38, BODY_Z - 0.005), (0.12, 0.19, 0.075), segments=24, rings=14, deform=deform)
 
 
 def bill():
     """Broad, flat, duck-like bill that widens toward a rounded tip."""
-    bm = nh.uv_ellipsoid((0, 0, 0), (0.12, 0.19, 0.028), segments=18, rings=8)
+    bm = nh.uv_ellipsoid((0, 0, 0), (0.10, 0.12, 0.026), segments=28, rings=10)
     for v in bm.verts:
-        t = nh.smoothstep(0.14, -0.19, v.co.y)  # 0 at base, 1 at tip
-        v.co.x *= 0.85 + 0.4 * t
+        t = nh.smoothstep(0.09, -0.12, v.co.y)  # 0 at base, 1 at tip
+        v.co.x *= 0.80 + 0.35 * t
         v.co.z *= 1.0 - 0.25 * t
         v.co.z += 0.012 * t                       # tip turns up slightly
     nh.transform(bm, Matrix.Rotation(math.radians(6), 4, "X"))  # nose dips a touch
-    nh.transform(bm, Matrix.Translation(Vector((0, -0.66, BODY_Z - 0.01))))
+    nh.transform(bm, Matrix.Translation(Vector((0, -0.60, BODY_Z - 0.012))))
 
     def color(co, n):
         return nh.lerp(BILL, BILL_TOP, nh.smoothstep(0.0, 0.8, n.z))
@@ -74,13 +76,13 @@ def bill():
 
 def tail():
     """Flat, broad paddle, slightly narrower at the root."""
-    bm = nh.uv_ellipsoid((0, 0, 0), (0.16, 0.23, 0.032), segments=16, rings=8)
+    bm = nh.uv_ellipsoid((0, 0, 0), (0.15, 0.21, 0.03), segments=24, rings=10)
     for v in bm.verts:
         t = nh.smoothstep(0.22, -0.22, v.co.y)  # 1 at the root, 0 at the tip
-        v.co.x *= 1.0 - 0.3 * t
+        v.co.x *= 1.0 - 0.1 * t
         v.co.z *= 1.0 + 0.6 * t
     nh.transform(bm, Matrix.Rotation(math.radians(-8), 4, "X"))  # tip dips toward the ground
-    nh.transform(bm, Matrix.Translation(Vector((0, 0.56, BODY_Z - 0.035))))
+    nh.transform(bm, Matrix.Translation(Vector((0, 0.52, BODY_Z - 0.03))))
     return bm, (lambda co, n: nh.lerp(nh.lerp(TAIL, BELLY, 0.3), TAIL, nh.smoothstep(-0.5, 0.5, n.z)))
 
 
@@ -90,14 +92,14 @@ def leg(side, front):
     y = -0.22 if front else 0.24
     # reptile-like sprawl: the elbow sticks out sideways at body height, the foot plants beside it
     hip = Vector((sx * 0.12, y, BODY_Z - 0.02))
-    knee = Vector((sx * 0.22, y - 0.01, BODY_Z - 0.01))
-    ankle = Vector((sx * 0.26, y - 0.03, 0.02))
-    limb = nh.tube([hip, knee, ankle], [0.05, 0.042, 0.03], sides=7)
+    knee = Vector((sx * 0.20, y - 0.01, BODY_Z - 0.02))
+    ankle = Vector((sx * 0.23, y - 0.03, 0.02))
+    limb = nh.tube([hip, knee, ankle], [0.05, 0.04, 0.028], sides=10)
 
     # webbed foot: flat fan of toes; front feet broader (they paddle)
     spread = 0.13 if front else 0.09
     reach = 0.11 if front else 0.09
-    fx = sx * 0.28
+    fx = sx * 0.25
     fy = y - 0.05
     outline = []
     toes = 5
@@ -118,13 +120,15 @@ def leg(side, front):
 
 
 def eye(side):
-    return nh.ellipsoid((side * 0.085, -0.44, BODY_Z + 0.04), (0.022, 0.022, 0.022), subdivisions=1)
+    return nh.ellipsoid((side * 0.072, -0.47, BODY_Z + 0.035), (0.014, 0.016, 0.012), subdivisions=2)
 
 
 def build():
     mb = nh.MeshBuilder()
     mb.add(body(), fur(BODY_Z - 0.05))
     mb.add(head(), fur(BODY_Z - 0.04))
+    # neck: no waist between head and shoulders, the outline narrows smoothly into the head
+    mb.add(nh.uv_ellipsoid((0, -0.27, BODY_Z - 0.003), (0.155, 0.16, 0.088), segments=24, rings=12), fur(BODY_Z - 0.045))
     mb.add(*bill())
     mb.add(*tail())
     for side in (1, -1):

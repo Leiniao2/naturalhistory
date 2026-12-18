@@ -35,3 +35,9 @@ UW10Hungerfordia: 4-5 UWForkFan fronds.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (search "Hungerfordia" empty). Hall & Clarke / Fry 1983: Late Devonian (New York) flat, fan-shaped fronds a few cm across, spreading from a narrow base and forking repeatedly into lobes; possibly a red alga.
+- r0: 4-5 fan fronds of repeatedly forking flat lobes on short stalks, red: matches. Proportions 2, silhouette 2, anatomy 2, colour 1 (inferred red).
+- No change made. Tris: specimen 4398; seabed tile 9688.
+- Unverified in-game. No reference image: verdict 'improved' (re-recorded from 'good' - a 'good' needs a check against real figures).

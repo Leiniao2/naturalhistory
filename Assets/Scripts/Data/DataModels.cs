@@ -219,6 +219,20 @@ namespace NaturalHistory.Data
         public float expression;      // 0..1
     }
 
+    // Another form a group of the species shows beside the main one (species.json "forms"): a caste
+    // (the queen and the drones beside the workers of "model"), or a life stage (tadpoles beside the
+    // frogs, larvae beside the beetles). Modelled at its true size beside the main model, like femaleModel.
+    [Serializable]
+    public class SpeciesForm
+    {
+        public string model;          // Resources path, e.g. "Models/Species/FormicaRufaQueen"
+        public float share;           // the share of the group's members drawn with it (never the middle one)
+        public string flightModel;    // optional: this form in flight (a winged queen, a drone)
+        public float mapHip;          // its mapHip where its legs sit differently (a legless larva: 0.01); 0 = the species' mapHip
+        public string label;          // what it is, for the people who read the data: "queen", "soldier", "tadpole"
+        public bool grounded;         // a stage that can't fly (a caterpillar, a grub): in a flying colony it sits on the ground and never beats wings
+    }
+
     [Serializable]
     public class SpeciesDefinition
     {
@@ -245,6 +259,7 @@ namespace NaturalHistory.Data
         public string femaleModel;    // optional: the female, where the sexes look very different (a peahen beside the peacock of "model"); every second member of a group is drawn with it
         public string femaleFlightModel; // optional: the female's flightModel
         public float femaleMapHip;    // the female's mapHip, where her model's height differs from the male's in shape (no train, no antlers); 0 = mapHip
+        public SpeciesForm[] forms;   // optional: castes and life stages that look very different (SpeciesForm), each drawn for its share of a group
         public float mapRear;         // snakes: the share of the body reared straight up while resting (cobras; MapFeatureFlap.cginc); 0 = head barely raised
         public bool mapGlide;         // Ground fliers that only glide (Coelurosauravus, Draco-like lizards): walk on level ground and uphill, glide down to lower tiles, never beat their wings
         public string mapStyle;       // ColonyStyle name: Drift, Fixed, Float, Ground, Soar, Swarm, Swim (default Drift)

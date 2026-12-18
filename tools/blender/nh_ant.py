@@ -68,6 +68,8 @@ DEFAULTS = dict(
     head_col=(0.4, 0.2, 0.1), meso_col=None, waist_col=None, gaster_col=(0.2, 0.1, 0.05),
     gaster_tip=None, tip_start=0.45, band_col=None, leg_col=None, scape_col=None, antenna_col=None,
     mandible_col=None,
+    scale=1.0,                # opt-in: uniform scale of the finished model (castes at true size
+                              # beside the worker, e.g. a queen 1.7x); 1.0 keeps the old output
 )
 
 
@@ -434,8 +436,29 @@ def build_ant(params, name, extra=None, roughness=0.45):
     height = ant.check_legs(obj) - zmin
     hip = ant.hip - zmin
     nh.ground_to_zero(obj)
+    k = ant.p.get("scale", 1.0)
+    if k != 1.0:
+        for v in obj.data.vertices:
+            v.co *= k
     print(f"height {height:.3f}, hip {hip:.3f} -> mapHip {hip / height:.2f}")
     return obj
+
+
+def queen(params, scale, **over):
+    """Parameters for a dealate queen from a worker's: a much deeper, longer mesosoma (the
+    flight-muscle thorax, wings shed), a bigger gaster, larger eyes, no metanotal groove; the
+    whole model scaled to the queen's true size beside the worker. Opt-in helper."""
+    p = dict(DEFAULTS)
+    p.update(params)
+    q = dict(params)
+    q.update(meso_len=p["meso_len"] * 1.22, meso_h=p["meso_h"] * 1.5, meso_w=p["meso_w"] * 1.12,
+             groove=min(p["groove"], 0.06), gaster_l=p["gaster_l"] * 1.45, gaster_w=p["gaster_w"] * 1.35,
+             gaster_h=p["gaster_h"] * 1.35, eye_r=p["eye_r"] * 1.35,
+             meso_profile=((0.0, 0.55), (0.12, 0.92), (0.30, 1.00), (0.55, 0.98), (0.75, 0.88),
+                           (0.90, 0.72), (1.0, 0.45)),
+             scale=scale)
+    q.update(over)
+    return q
 
 
 def run(params, name, extra=None, roughness=0.45):

@@ -35,3 +35,9 @@ UW10Tuft Fork with growth/septum bands.
 
 ## 11. Data problems
 PBDB last appearance Early Permian vs game Carboniferous (minor).
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (search "Donezella" empty). Thin-section literature (Maslov 1929; Mamet & Roux; Carboniferous Donezella buildups): thin (<1 mm) tubes with closely spaced septa, branching repeatedly into small bushy tufts that form meadows and mounds. No external view exists; habit inferred.
+- r0: 5 stems forking 4 times (r 0.012, 30 deg) with septum bands, lime-tinted, open tips: a small bushy tuft. Proportions 2 (as known), silhouette 2, anatomy 2, colour 1 (inferred).
+- No change made. Tris: specimen 33078 (encyclopedia only); seabed tile 17940.
+- Unverified in-game. No reference image: verdict 'improved' (re-recorded from 'good' - a 'good' needs a check against real figures).

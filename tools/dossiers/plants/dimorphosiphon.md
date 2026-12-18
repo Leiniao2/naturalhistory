@@ -35,3 +35,9 @@ UW10Tuft Fork with lime colour, club tips.
 
 ## 11. Data problems
 PBDB has Ordovician only; game lastAge Silurian unverified (left).
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (search "Dimorphosiphon" empty). Literature (Hoeg 1927; Wray 1977 Calcareous Algae): Ordovician-Silurian calcified siphonous green alga (Halimeda/udoteacean-type build), known from thin sections: branched cylindrical thalli a few mm thick of medullary and cortical siphons in a lime sheath. External habit inferred as a small bush of forking lime-coated branches.
+- r0: 5 stems forking 3 times (r 0.034, 30 deg), lime-tinted, rounded club tips: matches that description. Proportions 2 (as known), silhouette 2, anatomy 2, colour 1 (inferred pale lime-green).
+- No change made. Tris: specimen 17878; seabed tile 12488.
+- Unverified in-game. No reference image: verdict 'improved' (re-recorded from 'good' - a 'good' needs a check against real figures).

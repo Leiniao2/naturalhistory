@@ -385,3 +385,191 @@ def flier_finish(mb, name, roughness=0.45, centre=None):
 GROUND_VIEWS = dict(ground=(0.40, 0.34, 0.24), views=((35, 25), (0, 80), (-90, 8)))
 FLIER_VIEWS = dict(background=(0.22, 0.32, 0.20), views=((35, 25), (0, 80), (-90, 8)))
 WATER_VIEWS = dict(background=(0.10, 0.22, 0.28), views=((35, 25), (0, 80), (-90, 8)))
+
+
+# ---------------------------------------------------------------- larvae (opt-in, added 2026-12-17)
+
+LARVA = dict(
+    length=1.0,            # head tip to tail tip
+    segs=12,               # visible body segments behind the head (3 thoracic + abdominal)
+    width=((0.0, 0.45), (0.15, 0.80), (0.5, 1.0), (0.8, 0.85), (1.0, 0.25)),  # (t, rel half-width)
+    half_w=0.09,           # widest half-width
+    height=0.75,           # half-height / half-width (flattened < 1)
+    groove=0.88,           # segment groove scale
+    col=(0.9, 0.85, 0.7), band=None, belly=None,
+    spots=(),              # ((x across the back -1..1, colour, radius as a fraction of half_w), ...)
+    spot_segs=(0, 99),     # segments carrying the spots
+    stripe=None,           # (colour, half-width as a fraction of half_w): a dorsal midline stripe
+    head_r=0.05, head_col=(0.3, 0.2, 0.1), head_ratio=(1.0, 1.0, 0.85),
+    mandibles=0.0, mandible_col=(0.3, 0.15, 0.05), mandible_spread=0.5,  # sickle jaws (lacewing)
+    antennae=0.0,
+    legs=0.0,              # length of the 3 thoracic leg pairs (0 = legless)
+    leg_col=None,
+    prolegs=(),            # abdominal segments with stubby prolegs (caterpillars)
+    horn=0.0, horn_col=None,  # dorsal horn on the last segment (silkworm, hornworms)
+    setae=0, seta_len=0.03, seta_col=(0.9, 0.9, 0.85),  # bristles per segment per side
+    tubercles=False,       # setae on little lateral knobs (lacewing larvae)
+    tail_spots=None,       # colour of two spots under the second-last segment (firefly lantern)
+    gloss=0.3,
+    rings_per_seg=4,       # body rings per segment (raise for fine bands)
+    bands=(),              # ((phase from, phase to, colour), ...): transverse bands within each segment (monarch)
+    band_segs=(0, 99),     # segments carrying the bands
+    filaments=(),          # ((segment, length, colour), ...): a pair of fleshy dorsal filaments (monarch)
+    head_bands=None,       # (colour, count): pale stripes across the head capsule (monarch)
+    crescents=None,        # (segment, colour, dark colour): a pair of eyespot crescents on the back (silkworm)
+    spot_seg_list=None,    # exact segments carrying the spots (overrides spot_segs; ladybird larva)
+)
+
+
+def larva(spec, name):
+    """A generic segmented insect larva lying on the ground, head at -Y: grub, maggot,
+    campodeiform (lacewing, ladybird, firefly) or caterpillar, from LARVA-style settings.
+    Returns the object, pivot on the ground; prints mapHip (about 0.01 for legless ones)."""
+    s = dict(LARVA)
+    s.update(spec)
+    mb = nh.MeshBuilder()
+    L, n, hw = s["length"], s["segs"], s["half_w"]
+    head_len = s["head_r"] * 2 * s["head_ratio"][1]
+    y0, y1 = -L * 0.5 + head_len * 0.8, L * 0.5
+    prof = s["width"]
+
+    def wfun(t):
+        for (ta, wa), (tb, wb) in zip(prof, prof[1:]):
+            if ta <= t <= tb:
+                u = (t - ta) / max(tb - ta, 1e-6)
+                return wa + (wb - wa) * (0.5 - 0.5 * math.cos(math.pi * u))
+        return prof[-1][1]
+    rows = []
+    steps = n * s["rings_per_seg"]
+    for i in range(steps + 1):
+        t = i / steps
+        ph = (t * n) % 1.0
+        g = s["groove"] if (ph < 0.12 or ph > 0.88) and 0 < i < steps else 1.0
+        w = hw * wfun(t) * g
+        h = w * s["height"]
+        rows.append((0.0, y0 + (y1 - y0) * t, h, w, h))
+    zc = max(r[2] for r in rows)   # every ring rests on the ground (z = its half-height)
+    band = s["band"] or darker(s["col"], 0.7)
+    belly = s["belly"] or nh.lerp(s["col"], (1.0, 1.0, 1.0), 0.25)
+
+    def bcol(co, nn):
+        t = (co.y - y0) / (y1 - y0)
+        seg = int(max(0.0, min(0.9999, t)) * n)
+        ph = (t * n) % 1.0
+        c = s["col"]
+        if ph < 0.16 or ph > 0.9:
+            c = band
+        if s["bands"] and s["band_segs"][0] <= seg <= s["band_segs"][1]:
+            for a, b, bc in s["bands"]:
+                if a <= ph < b:
+                    c = bc
+        wl = hw * wfun(max(0.0, min(1.0, t)))
+        xr = co.x / max(wl, 1e-6)
+        if s["stripe"] and abs(co.x) < hw * s["stripe"][1] and nn.z > 0.3:
+            c = s["stripe"][0]
+        on = seg in s["spot_seg_list"] if s["spot_seg_list"] is not None else s["spot_segs"][0] <= seg <= s["spot_segs"][1]
+        if on and nn.z > -0.1:
+            for sx, sc, sr in s["spots"]:
+                dx = (xr - sx) * wl
+                dy = (ph - 0.5) * (y1 - y0) / n
+                if dx * dx + dy * dy < (sr * hw) ** 2:
+                    c = sc
+        if s["crescents"] and seg == s["crescents"][0] and nn.z > 0.2:
+            r0 = math.hypot(abs(xr) - 0.4, (ph - 0.5) * 2.0)
+            if r0 < 0.32:
+                c = s["crescents"][2] if (ph - 0.5) > 0.05 and r0 > 0.12 else s["crescents"][1]
+        c = nh.lerp(c, belly, nh.smoothstep(-0.2, -0.7, nn.z))
+        return shade(c, s["gloss"])(co, nn)
+    bm = body([(x, y, z, w, h) for x, y, z, w, h in rows], sides=18)
+    mb.add(bm, bcol)
+
+    # head capsule
+    hr = s["head_r"]
+    hc = Vector((0.0, y0 - head_len * 0.35, hr * s["head_ratio"][2] * 1.02))
+    rx, ry, rz = (hr * k for k in s["head_ratio"])
+    if s["head_bands"]:
+        hb_col, hb_n = s["head_bands"]
+
+        def hcol(co, nn, hb_col=hb_col, hb_n=hb_n):
+            u = (co.z - (hc.z - rz)) / (2 * rz) + 0.15 * abs(co.x) / rx
+            return hb_col if (u * hb_n * 2) % 2.0 < 0.7 else s["head_col"]
+        mb.add(nh.uv_ellipsoid(hc, (rx, ry, rz), 14, 8), hcol)
+    else:
+        mb.add(nh.uv_ellipsoid(hc, (rx, ry, rz), 14, 8), shade(s["head_col"], 0.5))
+    for sx in (-1, 1):
+        mb.add(nh.uv_ellipsoid(hc + Vector((sx * rx * 0.6, -ry * 0.55, rz * 0.35)), (hr * 0.12,) * 3, 6, 4),
+               (0.03, 0.03, 0.03))
+        if s["mandibles"]:
+            m = s["mandibles"]
+            b = hc + Vector((sx * rx * 0.45, -ry * 0.8, -rz * 0.1))
+            pts = [b, b + Vector((sx * m * 0.25 * s["mandible_spread"], -m * 0.5, 0.0)),
+                   b + Vector((sx * m * 0.05, -m * 0.95, 0.0)), b + Vector((-sx * m * 0.18, -m * 1.1, 0.0))]
+            mb.add(nh.tube(pts, [hr * 0.16, hr * 0.13, hr * 0.09, 0.0], sides=6), shade(s["mandible_col"], 0.5))
+        if s["antennae"]:
+            a = s["antennae"]
+            b = hc + Vector((sx * rx * 0.7, -ry * 0.6, rz * 0.3))
+            mb.add(nh.tube([b, b + Vector((sx * a * 0.4, -a * 0.9, a * 0.2))], [hr * 0.08, hr * 0.04], sides=4),
+                   shade(s["head_col"], 0.3))
+    # thoracic legs
+    lc = s["leg_col"] or darker(s["col"], 0.8)
+    feet = []
+    if s["legs"]:
+        for k in range(3):
+            t = (k + 0.5) / n
+            y = y0 + (y1 - y0) * t
+            w = hw * wfun(t)
+            for sx in (-1, 1):
+                hip = Vector((sx * w * 0.6, y, w * s["height"] * 0.6))
+                knee = hip + Vector((sx * s["legs"] * 0.55, (k - 1) * s["legs"] * 0.15, s["legs"] * 0.1))
+                foot = Vector((sx * (w * 0.6 + s["legs"] * 0.75), y + (k - 1) * s["legs"] * 0.25, 0.0))
+                ankle = knee.lerp(foot, 0.6)
+                leg(mb, [hip, knee, ankle, foot], (hr * 0.22, hr * 0.18, hr * 0.13, hr * 0.06), lc, tarsi=1)
+                feet.append(foot)
+    for seg in s["prolegs"]:
+        t = (seg + 0.5) / n
+        y = y0 + (y1 - y0) * t
+        w = hw * wfun(t)
+        for sx in (-1, 1):
+            a = Vector((sx * w * 0.55, y, w * s["height"] * 0.6))
+            b = Vector((sx * w * 0.6, y, 0.004))
+            mb.add(nh.tube([a, b], [w * 0.28, w * 0.22], sides=8), shade(lc, 0.2))
+    if s["horn"]:
+        t = (n - 1.0) / n
+        y = y0 + (y1 - y0) * t
+        w = hw * wfun(t)
+        b = Vector((0.0, y, w * s["height"] * 1.85))
+        mb.add(kit.cone(b, b + Vector((0.0, s["horn"] * 0.6, s["horn"] * 0.8)), w * 0.18, sides=6),
+               shade(s["horn_col"] or darker(s["col"], 0.6), 0.3))
+    if s["setae"]:
+        for seg in range(n):
+            t = (seg + 0.5) / n
+            y = y0 + (y1 - y0) * t
+            w = hw * wfun(t)
+            for sx in (-1, 1):
+                for k in range(s["setae"]):
+                    a = (k + 0.5) / s["setae"] * math.pi * 0.8 + 0.1
+                    base = Vector((sx * math.cos(a) * w, y, w * s["height"] * (1.0 + math.sin(a))))
+                    if s["tubercles"] and k == 0:
+                        mb.add(nh.uv_ellipsoid(base, (w * 0.18,) * 3, 6, 4), shade(darker(s["col"], 0.9), 0.2))
+                    d = Vector((sx * math.cos(a), 0.15, math.sin(a))).normalized()
+                    mb.add(kit.cone(base, base + d * s["seta_len"], hr * 0.05, sides=3), s["seta_col"], smooth=False)
+    for seg, flen, fcol in s["filaments"]:
+        t = (seg + 0.5) / n
+        y = y0 + (y1 - y0) * t
+        w = hw * wfun(t)
+        lean = -1.0 if seg < n / 2 else 1.0      # front pair leans forward, hind pair back
+        for sx in (-1, 1):
+            a = Vector((sx * w * 0.55, y, w * s["height"] * 1.85))
+            b = a + Vector((sx * flen * 0.12, lean * flen * 0.30, flen * 0.55))
+            c2 = b + Vector((sx * flen * 0.18, lean * flen * 0.45, flen * 0.02))
+            c3 = c2 + Vector((sx * flen * 0.08, lean * flen * 0.20, -flen * 0.12))   # soft, drooping tip
+            mb.add(nh.tube([a, b, c2, c3], [w * 0.12, w * 0.09, w * 0.06, w * 0.02], sides=5), shade(fcol, 0.4))
+    if s["tail_spots"]:
+        t = (n - 1.5) / n
+        y = y0 + (y1 - y0) * t
+        w = hw * wfun(t)
+        for sx in (-1, 1):
+            mb.add(nh.uv_ellipsoid(Vector((sx * w * 0.35, y, w * s["height"] * 0.25)), (w * 0.22, w * 0.25, w * 0.06), 8, 4),
+                   s["tail_spots"])
+    hip = hw * s["height"] * 0.6 if s["legs"] else 0.0
+    return ground_finish(mb, name, hip if s["legs"] else 0.002, roughness=0.5)

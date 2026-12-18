@@ -23,6 +23,7 @@ from mathutils import Vector  # noqa: E402
 import nh_birds_raptors_kit as kit  # noqa: E402
 import nh_flight  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_b2_quaternary_kit as qk  # noqa: E402
 
 NAME = "CommonRaven"
 BLACK = (0.035, 0.035, 0.045)
@@ -50,28 +51,45 @@ def wing_color(t, c, top):
     return nh.lerp(col, BLACK, 0.5 * nh.smoothstep(0.6, 1.0, c))
 
 
+# head + neck + body as one loft (no ball head): flat crown sloping into the culmen, the shaggy
+# throat hackles as a fuller underside; (y, centre z, half width, up, down)
+TRUNK = [
+    (-0.325, 0.028, 0.018, 0.022, 0.020),
+    (-0.310, 0.031, 0.028, 0.031, 0.029),
+    (-0.290, 0.032, 0.039, 0.038, 0.039),
+    (-0.265, 0.030, 0.045, 0.042, 0.047),
+    (-0.240, 0.024, 0.050, 0.043, 0.056),
+    (-0.205, 0.014, 0.060, 0.051, 0.068),
+    (-0.160, 0.006, 0.075, 0.063, 0.074),
+    (-0.070, 0.000, 0.085, 0.071, 0.072),
+    (0.030, 0.000, 0.078, 0.066, 0.066),
+    (0.120, 0.006, 0.055, 0.046, 0.046),
+    (0.170, 0.010, 0.035, 0.030, 0.030),
+]
+
+
+def trunk():
+    return qk.loft([((0, y, z), w, u, d) for y, z, w, u, d in TRUNK], sides=26, sub=4)
+
+
 def body(b):
-    ys = [-0.23, -0.17, -0.07, 0.03, 0.12, 0.17]
-    rs = [0.05, 0.075, 0.085, 0.078, 0.055, 0.035]
-    zs = [0.02, 0.008, 0.0, 0.0, 0.006, 0.01]
-    b.add(nh.tube([(0, y, z) for y, z in zip(ys, zs)], rs, sides=18, scale_xy=(1.0, 0.85)), sheen)
-    b.add(nh.ellipsoid(tuple(H), HR, subdivisions=4), head_color)
-    # shaggy throat hackles: a ragged bulge under the chin
-    b.add(nh.ellipsoid(tuple(H + Vector((0, 0.03, -0.035))), (0.038, 0.05, 0.03), subdivisions=3,
-                       deform=lambda u: 1.0 + 0.18 * math.sin(u.x * 30) * math.sin(u.y * 25)), BLACK)
+    b.add(trunk(), sheen)
+    # shaggy throat hackles: a ragged fringe under the chin
+    b.add(nh.ellipsoid((0, -0.235, -0.018), (0.034, 0.045, 0.024), subdivisions=3,
+                       deform=lambda u: 1.0 + 0.2 * math.sin(u.x * 30) * math.sin(u.y * 25)), BLACK)
     b.add(kit.tail_panel(0.13, 0.20, 0.035, 0.075, wedge=0.32, thickness=0.016, n=12), sheen)
 
 
 def details(mb):
     # long, deep, slightly arched bill
-    bm, _ = kit.hooked_bill(H + Vector((0, -0.05, -0.006)), 0.09, 0.048, 0.034, hook=0.35, droop=0.04)
-    mb.add(bm, BILL, alpha=nh.HORN_ALPHA)
-    # nasal bristles over the base of the bill
+    mb.add(qk.bill((0, -0.318, 0.028), 0.082, 0.044, 0.026, hook=0.1, droop=0.006, ridge=0.35, keel=0.3,
+                   taper=0.85), BILL, alpha=nh.HORN_ALPHA)
+    # nasal bristles lying forward over the base of the bill
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid(tuple(H + Vector((sx * 0.010, -0.066, 0.008))), (0.010, 0.022, 0.008), subdivisions=2),
-               BLACK)
-        at = H + Vector((sx * 0.037, -0.030, 0.014))
-        nh.eye(mb, at, (sx * 0.85, -0.4, 0.2), 0.0095, BLACK, iris=(0.16, 0.09, 0.05))
+        mb.add(nh.ellipsoid((sx * 0.008, -0.334, 0.040), (0.008, 0.02, 0.0045), subdivisions=2), BLACK)
+    ref = trunk()
+    qk.fix_eyes(mb, ref, (0.2, -0.293, 0.044), 0.0095, BLACK, (0.08, 0.05, 0.035), ring=(0.05, 0.05, 0.06), ring_r=1.15)
+    ref.free()
     # five splayed primaries at each wing tip
     le = nh_flight.interp(WING["leading"], 1.0)
     te = le + nh_flight.interp(WING["chord"], 1.0)
@@ -81,7 +99,7 @@ def details(mb):
     kit.feet(mb, (0, 0.08, -0.06), (0.05, 0.05, 0.05), r=0.011, length=0.06, spread=0.025)
 
 
-HALF = 0.52
+HALF = 0.62
 WING = dict(
     leading=((0.0, -0.09), (0.45, -0.105), (0.8, -0.085), (1.0, -0.06)),
     chord=((0.0, 0.23), (0.45, 0.215), (0.8, 0.17), (1.0, 0.13)),

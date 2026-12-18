@@ -36,3 +36,9 @@ UW10Ribbons: 9 flat tapered ribbons on the mud, some ends curling up.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: Commons figure plate of Vendotaenia antiqua (slab close-ups A-I with 1 mm scale bars, seen from above): flat, unbranched, uniform ribbons c. 0.5-1 mm wide and tens of mm long (width/length c. 1/30-1/60), straight to gently sinuous, scattered and crossing on the bedding plane; some preserved pink/orange (Raman maps) - not living colour.
+- r0: 9 flat tapered ribbons on the mud, width 0.018-0.03 s, length 0.6-1.05 s (c. 1/35), gently sinuous, 40% with one end curling up. Proportions 2, silhouette 2 (top), anatomy 2, posture 2, colour 1 (inferred olive-brown).
+- No change made. Tris: specimen 4374; seabed tile 5840.
+- Unverified in-game.

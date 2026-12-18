@@ -248,5 +248,25 @@ def build():
     return mb.to_object("MonarchButterfly", roughness=0.5)
 
 
-if __name__ == "__main__":
+# The caterpillar (species.json forms "caterpillar"): the final instar is about 4.5 cm long,
+# beside the adult's ~10 cm wingspan (the model's span is ~1.08 units, so ~0.48 units long).
+# A smooth, plump cylinder ringed on every segment with black, white and yellow bands; a black
+# head with pale stripes; a pair of long black fleshy filaments on the mesothorax and a shorter
+# pair near the tail; black thoracic legs and prolegs (photos: Commons "Monarch caterpillar
+# 23229", "Monarch Butterfly Danaus plexippus Feeding Down", Fairchild Tropical Garden).
+BLACK, WHITE, YELLOW = (0.03, 0.03, 0.03), (0.90, 0.90, 0.86), (0.95, 0.80, 0.10)
+LARVA = dict(length=0.48, segs=12, rings_per_seg=7, half_w=0.036, height=0.92, groove=0.94,
+             width=((0.0, 0.70), (0.12, 0.92), (0.5, 1.0), (0.85, 0.95), (1.0, 0.55)),
+             col=WHITE, band=BLACK, belly=(0.30, 0.30, 0.22),
+             bands=((0.0, 0.18, BLACK), (0.18, 0.32, WHITE), (0.32, 0.48, BLACK), (0.48, 0.70, YELLOW),
+                    (0.70, 0.84, BLACK), (0.84, 0.92, WHITE), (0.92, 1.0, BLACK)),
+             head_r=0.024, head_col=BLACK, head_ratio=(1.0, 0.9, 0.95), head_bands=((0.92, 0.92, 0.80), 3),
+             antennae=0.006, legs=0.022, leg_col=BLACK, prolegs=(5, 6, 7, 8, 11),
+             filaments=((1, 0.10, BLACK), (10, 0.055, BLACK)), gloss=0.45)
+
+
+if __name__ == "__main__" and "--larva" in sys.argv:
+    import nh_b3_insects_living_kit as lk
+    nh.run(lambda: lk.larva(LARVA, "MonarchCaterpillar"), "MonarchCaterpillar", **lk.GROUND_VIEWS)
+elif __name__ == "__main__":
     nh.run(build, "MonarchButterfly", views=((35, 30), (0, 75), (-90, 10)))

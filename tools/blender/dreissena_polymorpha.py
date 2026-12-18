@@ -25,10 +25,11 @@ import nh_b3_bivalves_shell as sh  # noqa: E402
 NAME = "DreissenaPolymorpha"
 CREAM = (0.92, 0.84, 0.62)
 BROWN = (0.16, 0.10, 0.05)
-UMBO = (-0.50, 0.0)
-# a triangle: pointed beak in front (-u), straight ventral side below (-v), keeled hump above
-OUT = sh.outline_from_pts([(-0.52, -0.02), (-0.30, -0.16), (0.10, -0.20), (0.42, -0.14), (0.50, 0.02),
-                           (0.38, 0.16), (0.10, 0.26), (-0.30, 0.12)])
+UMBO = (-0.52, -0.10)
+# a triangle: pointed terminal beak at the front-bottom corner (-u, -v), nearly straight ventral
+# side below, dorsal margin rising to an angle behind the middle, rounded posterior (L:H ~2:1)
+OUT = sh.outline_from_pts([(-0.54, -0.11), (-0.25, -0.17), (0.15, -0.18), (0.44, -0.12), (0.52, 0.01),
+                           (0.42, 0.14), (0.14, 0.23), (-0.22, 0.08)])
 
 
 def col(p, n):
@@ -61,7 +62,7 @@ def build():
         m = (Matrix.Translation((x, y, z)) @ Matrix.Rotation(a + math.pi / 2, 4, "Z") @
              Matrix.Rotation(-tilt, 4, "Y") @ Matrix.Rotation(rnd.uniform(-1.2, 1.2), 4, "Z") @
              Matrix.Rotation(math.radians(70), 4, "Y") @ Matrix.Scale(k * 2.0, 4))
-        sh.clam(mb, m, OUT, 0.13, col, peak=(-0.35, 0.05), power=0.45, n_r=6, n_a=24, inner=False)
+        sh.clam(mb, m, OUT, 0.16, col, peak=(-0.38, -0.06), power=0.35, n_r=6, n_a=32, inner=False)
         n += 1
     return sh.finish_buried(mb, NAME, roughness=0.45)
 

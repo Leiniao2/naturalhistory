@@ -67,6 +67,15 @@ class Spec:
     lashes: int = 0              # > 0: this many black lashes along each upper lid (and a short
                                  # row on the lower), curling out from a wide-open eye
     lash_col: tuple = (0.03, 0.025, 0.02)
+    head_stations: tuple = None  # opt-in lofted head (no ball head): sections (dy, dz, half width,
+                                 # up, down) relative to the head centre, from the bill base back
+                                 # to the nape, lofted into one shell that the neck fuses into;
+                                 # the eyes are then seated on its surface (eye_at: (dy, dz))
+    eye_at: tuple = (-0.3, 0.22)  # with head_stations: eye position (dy, dz) in head_r units
+    bill_fn: object = None       # opt-in bill: bill_fn(base, s) -> bmesh replacing the tube beak
+                                 # (e.g. nh_b2_quaternary_kit.bill, a keeled loft); base as usual
+    gape: tuple = None           # opt-in (hinge, tip, half width) offsets from the head centre for
+                                 # the mouth cut, for a bill_fn bill that isn't straight along -Y
 
 
 def build(s):
@@ -90,7 +99,13 @@ def build(s):
     radii = [s.neck_r[0] * 1.1] + list(s.neck_r)
     b.add(nh.tube([tuple(p) for p in pts], radii, sides=12), FEA)
     hc = pts[-1] + Vector((0, -s.head_r * 0.4, s.head_r * 0.3))
-    b.add(nh.ellipsoid(tuple(hc), (s.head_r * 0.85, s.head_r * 1.2, s.head_r)), HEAD)
+    if s.head_stations:
+        import nh_b2_quaternary_kit as qk
+        head_shell = lambda: qk.loft([(tuple(hc + Vector((0, dy, dz))), w, u, d)  # noqa: E731
+                                      for dy, dz, w, u, d in s.head_stations], sides=28, sub=4)
+        b.add(head_shell(), HEAD)
+    else:
+        b.add(nh.ellipsoid(tuple(hc), (s.head_r * 0.85, s.head_r * 1.2, s.head_r)), HEAD)
     # beak: tall, laterally compressed tube with a downward hook
     base = hc + Vector((0, -s.head_r * 0.8, -s.head_r * 0.1))
     n = 6
@@ -104,7 +119,9 @@ def build(s):
             br.append(max(s.beak_h * 0.5 * (1 - 0.15 * t) * math.sqrt(max(0.0, 1 - nh.smoothstep(0.78, 1.0, t) ** 2)), s.voxel * 0.6))
         else:
             br.append(max(s.beak_h * 0.5 * (1 - 0.55 * t ** 2.0) * (1 - 0.6 * nh.smoothstep(0.8, 1.0, t)), s.voxel * 0.6))
-    if s.beak_wide > 0:
+    if s.bill_fn is not None:
+        b.add(s.bill_fn(base, s), BEAK)
+    elif s.beak_wide > 0:
         b.add(nh.tube(bpts, br, sides=14, scale_xy=(s.beak_wide, 1.0)), BEAK)
     else:
         b.add(nh.tube(bpts, br, sides=12, scale_xy=(0.45 if s.hook > 0.3 else 0.8, 1.0)), BEAK)
@@ -142,6 +159,8 @@ def build(s):
     gape_hinge = hc + Vector((0, -s.head_r * 0.55, -s.head_r * 0.15))
     gape_tip = Vector(bpts[round(tip_t * n)])
     beak_w = s.beak_h * 0.5 * (s.beak_wide if s.beak_wide > 0 else 0.45 if s.hook > 0.3 else 0.8)
+    if s.gape is not None:
+        gape_hinge, gape_tip, beak_w = hc + Vector(s.gape[0]), hc + Vector(s.gape[1]), s.gape[2]
     reach = 1.0 if s.hook > 0.3 else 1.25
     if s.jaw:
         nh.cut_mouth(fused, gape_hinge, gape_tip, beak_w, reach=reach)
@@ -186,12 +205,20 @@ def build(s):
     if s.jaw:
         nh.mouth_inside(mb, gape_hinge, gape_tip, beak_w, gape=s.beak_h * 0.16)
     head_skin = s.head_col or s.feather
+    ref = head_shell() if s.head_stations else None
     for sx in (-1, 1):
         out = Vector((sx * 0.9, -0.3, 0.25)).normalized()
         e = hc + Vector((sx * s.head_r * 0.85, -s.head_r * 0.3, s.head_r * 0.22))
+        if ref is not None:
+            o = hc + Vector((sx * s.head_r * 4, s.head_r * s.eye_at[0], s.head_r * s.eye_at[1]))
+            hit, nrm = qk.surface_point(ref, o, (-sx, 0, 0))
+            if hit is not None:
+                e, out = hit, (nrm + Vector((0, -0.15, 0.05))).normalized()
         nh.eye(mb, e, out, s.head_r * s.eye_r, head_skin, iris=s.eye_col, lid=s.eye_lid, socket=s.eye_ring)
         if s.lashes > 0:
             add_lashes(mb, e, out, s.head_r * s.eye_r, s.lashes, s.lash_col)
+    if ref is not None:
+        ref.free()
     for tip, d, r in claws:
         mb.add(nh.tube([tuple(tip - d * r * 0.3), tuple(tip + d * r * 1.2 + Vector((0, 0, -r * 0.3)))], [r * 0.3, 0.0],
                        sides=6), CLAW)

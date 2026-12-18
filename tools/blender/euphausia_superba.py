@@ -33,12 +33,17 @@ BODY = (0.95, 0.62, 0.52)
 RED = (0.85, 0.20, 0.16)
 LEG = (0.98, 0.78, 0.68)
 GLOW = (0.30, 0.90, 0.80)
+GLAND = (0.78, 0.76, 0.24)
 
 
 def body_col(co, n):
     c = nh.lerp((0.98, 0.86, 0.80), BODY, nh.smoothstep(-0.6, 0.2, n.z))
     if n.z > 0.2 and math.sin(co.y * 75) > 0.55:        # red chromatophore band on each segment
         c = nh.lerp(c, RED, 0.8)
+    # the yellow-green digestive gland shows through the glassy carapace (photos: Uwe Kils)
+    g = ((co.y + 0.20) / 0.08) ** 2 + ((co.z - 0.03) / 0.055) ** 2
+    if g < 1.0 and abs(n.x) > 0.25:
+        c = nh.lerp(c, GLAND, 0.85 * (1 - g) ** 0.3)
     return c
 
 
@@ -58,9 +63,9 @@ def build():
     # big black stalked eyes
     for sx in (1, -1):
         b = Vector((sx * 0.03, -0.33, 0.05))
-        e = b + Vector((sx * 0.035, -0.02, 0.01))
-        mb.add(nh.tube([b, e], [0.010, 0.010], sides=6), BODY)
-        mb.add(nh.ellipsoid(tuple(e + Vector((sx * 0.01, -0.005, 0))), (0.026, 0.026, 0.026), subdivisions=2),
+        e = b + Vector((sx * 0.015, -0.025, 0.012))    # short stalks: the eyes sit close to the head
+        mb.add(nh.tube([b, e], [0.011, 0.011], sides=6), BODY)
+        mb.add(nh.ellipsoid(tuple(e + Vector((sx * 0.008, -0.006, 0))), (0.022, 0.024, 0.022), subdivisions=2),
                (0.03, 0.03, 0.03))
         # two pairs of antennae: long whips forward and outward
         mb.add(kit.limb([(sx * 0.02, -0.36, 0.03), (sx * 0.10, -0.60, 0.06), (sx * 0.22, -0.78, 0.04)],

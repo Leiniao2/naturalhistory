@@ -47,6 +47,15 @@ DEFAULTS = dict(
     leg_light=(0.95, 0.78, 0.12), leg_dark=(0.06, 0.08, 0.16), leg_light_frac=0.45,
     tufts=False,                # dark hair tufts on the tibiae (thickened rings)
     eye=(0.05, 0.05, 0.05),
+    # opt-in refinements (defaults keep the original look)
+    abd_dark_frac=0.38,         # share of each stripe period that is dark
+    abd_tip_from=0.55,          # spinneret patch starts this far back (-1 front .. 1 tip)
+    abd_tip_nz=-0.2,            # and below this normal z (higher = reaches up the flanks)
+    abd_res=(14, 16),           # abdomen ellipsoid segments
+    ceph_top=None,              # colour of the carapace top (silvery hair) or None
+    leg_sides=5,                # sides of each leg tube
+    scale=1.0,                  # uniform scale of the finished model (a small male at true size
+                                # beside the female); 1.0 keeps the old output
 )
 
 
@@ -71,9 +80,13 @@ def build_spider(p, name):
     abd_c = Vector((0.0, ceph_c.y + cy + ay * 0.92, base + cz + p["abd_lift"]))
 
     # cephalothorax: flattened, slightly narrower at the head
+    ceph_paint = ar.glossy(p["ceph_col"])
+    if p["ceph_top"] is not None:
+        _cg = ceph_paint
+        ceph_paint = lambda co, n: p["ceph_top"] if n.z > 0.45 else (_cg(co, n) if callable(_cg) else _cg)
     mb.add(nh.uv_ellipsoid(ceph_c, (cx, cy, cz), 14, 8,
                            deform=lambda n: (0.75 if n.z < 0 else 1.0) * (1.0 - 0.15 * max(0.0, -n.y))),
-           ar.glossy(p["ceph_col"]))
+           ceph_paint)
     # eye group and chelicerae
     for s in (-1, 1):
         for k in range(2):
@@ -92,13 +105,13 @@ def build_spider(p, name):
         c = p["abd_col"]
         if p["abd_stripes"] > 0:
             f = ((v + 1.0) * p["abd_stripes"] * 0.5) % 1.0
-            c = p["abd_col"] if f < 0.62 else p["abd_dark"]
+            c = p["abd_col"] if f < 1.0 - p["abd_dark_frac"] else p["abd_dark"]
         if p["abd_mid"] is not None and abs(co.x - abd_c.x) < ax * 0.22 and n.z > 0.3:
             c = nh.lerp(c, p["abd_mid"], 0.7)
-        if p["abd_tip"] is not None and v > 0.55 and n.z < -0.2:
+        if p["abd_tip"] is not None and v > p["abd_tip_from"] and n.z < p["abd_tip_nz"]:
             c = p["abd_tip"]
         return c
-    mb.add(nh.uv_ellipsoid(abd_c, (ax, ay, az), 14, 16,
+    mb.add(nh.uv_ellipsoid(abd_c, (ax, ay, az), p["abd_res"][0], p["abd_res"][1],
                            deform=lambda n: 0.85 if n.z < 0 else 1.0), abd_color)
     # pedicel joining them
     mb.add(nh.tube([ceph_c + Vector((0, cy * 0.85, 0)), abd_c - Vector((0, ay * 0.9, 0))], [0.025, 0.025], sides=6),
@@ -116,14 +129,18 @@ def build_spider(p, name):
             segs = ((hip, knee, r, r * 0.95, nb[0]), (knee, ankle, r * 0.95, r * 0.7, nb[1]),
                     (ankle, foot, r * 0.7, r * 0.3, nb[2]))
             for i, (a, b, r0, r1, bands) in enumerate(segs):
-                mb.add(nh.tube([a, b], [r0, r1], sides=5),
+                mb.add(nh.tube([a, b], [r0, r1], sides=p["leg_sides"]),
                        banded(a, b, p["leg_light"], p["leg_dark"], bands, p["leg_light_frac"]))
                 if i == 1 and p["tufts"]:
                     mid = a.lerp(b, 0.45)
                     d = (b - a).normalized()
                     mb.add(nh.tube([mid - d * 0.03, mid + d * 0.03], [r * 1.6, r * 1.6], sides=6), p["leg_dark"])
             mb.add(nh.ellipsoid(knee, (r * 1.05,) * 3, 1), p["leg_dark"])
-    return ar.finish_ground(mb, name, base)
+    obj = ar.finish_ground(mb, name, base)
+    if p.get("scale", 1.0) != 1.0:
+        for v in obj.data.vertices:
+            v.co *= p["scale"]
+    return obj
 
 
 def run(params, name):

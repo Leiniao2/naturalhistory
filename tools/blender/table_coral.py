@@ -1,7 +1,8 @@
 """
 Procedural table coral (Acropora hyacinthus) for the map: a broad, lobed horizontal plate on a
 short stalk, its top a dense carpet of tiny upturned branchlet tips with pale blue-violet
-growing edges, plus a smaller second tier, planted on a little rubble patch.
+growing edges and a serrated rim of outward branchlets, plus a smaller second tier. Only the
+colony is modelled (no rubble).
 Ground style: pivot at the base (z = 0).
 
 Usage:
@@ -19,7 +20,6 @@ import bmesh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 
 SEED = 5
 
@@ -127,9 +127,9 @@ def branchlets(center, radius, edge_r, top_z, spacing, rng):
             a = math.atan2(py - cy, px - cx)
             if math.hypot(px - cx, py - cy) < edge_r(a) * 0.96:
                 z, t = top_z(px, py)
-                h = rng.uniform(0.025, 0.045) * (1.0 - 0.4 * t)
-                w = spacing * 0.28
-                lean = Vector((math.cos(a), math.sin(a), 0.0)) * (0.35 * t * h)
+                h = rng.uniform(0.035, 0.06) * (1.0 - 0.3 * t)
+                w = spacing * 0.34
+                lean = Vector((math.cos(a), math.sin(a), 0.0)) * ((0.35 * t + 0.6 * t ** 6) * h)
                 base = Vector((px, py, z - 0.004))
                 tip = base + Vector((0, 0, h)) + lean
                 ring = [bm.verts.new(base + Vector((math.cos(k * math.pi / 2 + a) * w,
@@ -142,6 +142,25 @@ def branchlets(center, radius, edge_r, top_z, spacing, rng):
             x += spacing
         y += spacing * 0.866
         row += 1
+    # rim fringe: the outermost branchlets grow sideways out of the plate edge, so the table's
+    # outline (and its side view) is serrated rather than a smooth disc
+    n_rim = max(12, round(math.tau * radius / (spacing * 0.75)))
+    for k in range(n_rim):
+        a = (k + rng.uniform(-0.3, 0.3)) / n_rim * math.tau
+        er = edge_r(a)
+        d = Vector((math.cos(a), math.sin(a), 0.0))
+        z, _ = top_z(cx + d.x * er * 0.97, cy + d.y * er * 0.97)
+        base = Vector((cx, cy, 0.0)) + d * er * 0.95 + Vector((0, 0, z - 0.012))
+        h = rng.uniform(0.035, 0.06)
+        tip = base + (d * 0.85 + Vector((0, 0, 0.55))).normalized() * h
+        w = spacing * 0.30
+        side = Vector((-d.y, d.x, 0.0))
+        up = side.cross(d)
+        ring = [bm.verts.new(base + side * math.cos(q * math.pi / 2) * w + up * math.sin(q * math.pi / 2) * w)
+                for q in range(4)]
+        apex = bm.verts.new(tip)
+        for q in range(4):
+            bm.faces.new([ring[q], ring[(q + 1) % 4], apex])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return bm
 
@@ -171,12 +190,12 @@ def build():
             return nh.lerp(c, EDGE, nh.smoothstep(0.9, 1.0, t))  # narrow pale growing rim
 
         mb.add(bm, color)
-        tips = branchlets(center, radius, edge_r, top_z, 0.062, rng)
+        tips = branchlets(center, radius, edge_r, top_z, 0.046, rng)
 
         def tip_color(co, n):
             t = rim_t(co)
             z0, _ = top_z(co.x, co.y)
-            up = nh.smoothstep(0.0, 0.035, co.z - z0)  # 0 at the root, 1 at the tip
+            up = nh.smoothstep(0.0, 0.045, co.z - z0)  # 0 at the root, 1 at the tip
             c = nh.lerp(nh.lerp(TAN, OCHRE, 0.5), TIP, up * 0.8)
             return nh.lerp(c, EDGE, nh.smoothstep(0.75, 1.0, t) * up)
 
@@ -201,8 +220,6 @@ def build():
     stalk(Vector((0.0, 0.0, -0.01)), Vector((0.0, 0.0, 0.32)), 0.085, 0.09)
     stalk(Vector((0.82, -0.58, -0.01)), Vector((0.82, -0.58, 0.15)), 0.05, 0.05)
 
-    nc.rubble(mb, rng, 0.12, 0.35, count=5, size=(0.04, 0.08))   # around the stalk
-    nc.rubble(mb, rng, 0.75, 1.05, count=8, size=(0.04, 0.10))   # spilling out past the rim
     obj = mb.to_object("TableCoral", roughness=0.75)
     nh.ground_to_zero(obj)
     return obj

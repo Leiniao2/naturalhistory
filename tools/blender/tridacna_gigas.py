@@ -37,7 +37,7 @@ EYES = (0.30, 0.85, 0.80)
 def build():
     return tc.build(
         "GiantClam", seed=4, length=1.6, height=0.95, inflation=0.44, spread=1.80,
-        centre=(0.0, 0.38), ribs=5, rib_amp=0.075, rib_sharp=0.75, scallop=0.12,
+        centre=(0.0, 0.38), ribs=5, rib_amp=0.12, rib_sharp=0.9, scallop=0.22,
         gape=0.22, lip=0.06, n_theta=84, n_u=20,
         shell=SHELL, shell_dark=SHELL_DARK, fouling=FOULING, foul=0.55,
         mantle=MANTLE, mantle2=MANTLE2, pattern="spots", pattern_col=SPOTS, pattern_scale=9.0,

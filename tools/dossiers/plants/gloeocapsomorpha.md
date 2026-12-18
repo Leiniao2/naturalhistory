@@ -35,3 +35,9 @@ UW10Gloeocapsomorpha: drifting cell-pitted colonies over a settled amber film.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: Commons, Zalessky 1918 (Bull. Soc. bot. Genève) plate: Gloeocapsomorpha prisca colonies as rounded to lobed clusters of thick-walled, cup-like cells, single colonies and budding groups (seen in section). Commons kukersite slabs (Viivikonna Formation, Kohtla-Järve, Middle Ordovician): the rock built of the colonies is orange-brown organic oil shale, here full of bryozoan fragments.
+- r0: small knobbly colonies (Worley-pitted, lobed clusters) drifting above an amber-olive film settled on the bed: colony shape and the mat both read as in the references. Proportions 2, silhouette 2, anatomy 2, posture 2 (planktonic and mat-forming), colour 1-2 (amber-brown film; the living colour is inferred).
+- No change made. Tris: specimen 23574; seabed tile 10964.
+- Unverified in-game.

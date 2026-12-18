@@ -23,6 +23,7 @@ from mathutils import Vector  # noqa: E402
 
 import nh_birds_raptors_kit as kit  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_b2_quaternary_kit as qk  # noqa: E402
 
 NAME = "TocoToucan"
 BLACK = (0.03, 0.03, 0.035)
@@ -62,17 +63,42 @@ def wing_color(t, c, top):
     return nh.lerp(BLACK, (0.08, 0.08, 0.09), 0.5 * nh.smoothstep(0.5, 1.0, c))
 
 
+# head + body as one loft (no ball head): a small head whose face is as deep as the bill base,
+# the forehead running straight into the culmen; (y, centre z, half width, up, down)
+TRUNK = [
+    (-0.250, 0.034, 0.022, 0.044, 0.042),
+    (-0.235, 0.034, 0.033, 0.047, 0.045),
+    (-0.215, 0.033, 0.044, 0.048, 0.049),
+    (-0.190, 0.029, 0.050, 0.047, 0.053),
+    (-0.160, 0.020, 0.056, 0.049, 0.060),
+    (-0.120, 0.008, 0.065, 0.057, 0.064),
+    (-0.040, 0.000, 0.072, 0.064, 0.066),
+    (0.040, 0.000, 0.066, 0.060, 0.060),
+    (0.110, 0.004, 0.048, 0.043, 0.043),
+    (0.150, 0.008, 0.030, 0.027, 0.027),
+]
+EYE_AT = Vector((0.2, -0.224, 0.050))
+
+
+def trunk():
+    return qk.loft([((0, y, z), w, u, d) for y, z, w, u, d in TRUNK], sides=26, sub=4)
+
+
+def trunk_color(co, n):
+    w = nh.smoothstep(-0.13, -0.16, co[1])
+    col = nh.lerp(body_color(co, n), head_color(co, n), w)
+    # bare orange skin round the eye
+    d = ((co[1] - EYE_AT.y) ** 2 + (co[2] - EYE_AT.z) ** 2) ** 0.5
+    return nh.lerp(col, SKIN, (1 - nh.smoothstep(0.016, 0.022, d)) * nh.smoothstep(0.02, 0.03, abs(co[0])))
+
+
 def body(b):
-    ys = [-0.17, -0.12, -0.04, 0.04, 0.11, 0.15]
-    rs = [0.048, 0.065, 0.072, 0.066, 0.048, 0.03]
-    zs = [0.015, 0.006, 0.0, 0.0, 0.004, 0.008]
-    b.add(nh.tube([(0, y, z) for y, z in zip(ys, zs)], rs, sides=18, scale_xy=(1.0, 0.9)), body_color)
-    b.add(nh.ellipsoid(tuple(H), HR, subdivisions=4), head_color)
+    b.add(trunk(), trunk_color)
     b.add(kit.tail_tube(0.13, 0.20, 0.035, 0.05, thickness=0.016), BLACK)
 
 
 def bill_color(co, n):
-    t = (H.y - 0.045 - co[1]) / BILL_LEN
+    t = (BILL_BASE.y - co[1]) / BILL_LEN
     if t < 0.04:
         return BLACK                                  # the thin black line at the base
     if t > 0.80:
@@ -91,27 +117,33 @@ def bill_drop(t):
     return ARCH * BILL_LEN * t ** 1.6 + HOOK * BILL_LEN * nh.smoothstep(0.75, 1.0, t)
 
 
-def arched_bill(base, length, r0, r1, n=16):
-    """The toco's bill: its ridge arches down evenly from the forehead to the tip (a steady
-    curve, not a straight cone that droops at the end), staying deep for most of its length,
-    with the tip hooked down a little more."""
-    pts, rr = [], []
+BILL_BASE = Vector((0, -0.243, 0.034))
+
+
+def arched_bill(base, length):
+    """The toco's bill: laterally compressed, as deep at the base as the face, its ridge arching
+    down evenly to the tip (a steady curve), staying deep for most of its length, the tip hooked
+    down a little more; lofted from the tip back into the face (no tube, no seam)."""
+    st = []
+    n = 16
     for i in range(n + 1):
         t = i / n
-        pts.append(tuple(base + Vector((0, -length * t * (1 - 0.06 * t), -bill_drop(t)))))
-        rr.append(r0 + (r1 - r0) * t ** 1.35)
-    return nh.tube(pts, rr, sides=12, scale_xy=(0.5, 1.0))
+        c = base + Vector((0, -length * t * (1 - 0.06 * t), -bill_drop(t)))
+        k = (1 - t) ** 0.75
+        hw = 0.022 * k + 0.002
+        up = 0.044 * (1 - 0.55 * t) * k ** 0.5 + 0.002
+        dn = 0.042 * (1 - 0.6 * t) * k ** 0.5 + 0.002
+        if i == n:
+            hw = up = dn = 0.0
+        st.append((tuple(c), hw, up, dn))
+    return qk.loft(list(reversed(st)), sides=22, sub=2, ridge=0.25, keel=0.2)
 
 
 def details(mb):
-    bm = arched_bill(H + Vector((0, -0.045, 0.004)), BILL_LEN, 0.054, 0.010)
-    mb.add(bm, bill_color, alpha=nh.HORN_ALPHA)
-    for sx in (-1, 1):
-        at = H + Vector((sx * 0.036, -0.026, 0.014))
-        # bare orange skin round the eye, ringed with blue
-        mb.add(nh.ellipsoid(tuple(at + Vector((sx * -0.006, 0, 0))), (0.012, 0.024, 0.02), subdivisions=2), SKIN)
-        kit.bird_eye(mb, at + Vector((sx * 0.004, 0, 0)), (sx * 0.85, -0.4, 0.2), 0.008, BLUE,
-                     iris=(0.10, 0.18, 0.30), ring=BLUE, ring_r=1.35)
+    mb.add(arched_bill(BILL_BASE, BILL_LEN), bill_color, alpha=nh.HORN_ALPHA)
+    ref = trunk()
+    qk.fix_eyes(mb, ref, EYE_AT, 0.0085, SKIN, (0.10, 0.18, 0.30), ring=BLUE, ring_r=1.35)
+    ref.free()
     kit.feet(mb, (0, 0.06, -0.05), (0.25, 0.35, 0.60), r=0.009, length=0.05, spread=0.02)
 
 

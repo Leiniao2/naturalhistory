@@ -26,6 +26,7 @@ from mathutils import Vector  # noqa: E402
 import nh_birds_raptors_kit as kit  # noqa: E402
 import nh_flight  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_b2_quaternary_kit as qk  # noqa: E402
 
 NAME = "HarpyEagle"
 SLATE = (0.10, 0.10, 0.11)
@@ -40,7 +41,7 @@ TALON = (0.05, 0.05, 0.05)
 
 H = Vector((0.0, -0.33, 0.04))
 HR = (0.065, 0.075, 0.066)
-HALF = 0.62
+HALF = 0.84
 
 
 def body_color(co, n):
@@ -57,7 +58,35 @@ def body_color(co, n):
 
 
 def head_color(co, n):
-    return kit.mottle(GREY_HEAD, co, 0.08, 30)
+    # grey head, a darker grey facial disc round each eye
+    d = ((abs(co[0]) - 0.05) ** 2 + (co[1] + 0.362) ** 2 * 0.6 + (co[2] - 0.05) ** 2) ** 0.5
+    c = nh.lerp((0.40, 0.40, 0.41), GREY_HEAD, nh.smoothstep(0.018, 0.032, d))
+    return kit.mottle(c, co, 0.08, 30)
+
+
+# head + neck + body as one loft (no ball head): (y, centre z, half width, up, down)
+TRUNK = [
+    (-0.400, 0.036, 0.026, 0.030, 0.028),
+    (-0.385, 0.038, 0.046, 0.042, 0.043),
+    (-0.360, 0.038, 0.062, 0.052, 0.058),
+    (-0.330, 0.036, 0.068, 0.056, 0.064),
+    (-0.295, 0.030, 0.072, 0.056, 0.074),
+    (-0.250, 0.020, 0.085, 0.070, 0.095),
+    (-0.200, 0.008, 0.110, 0.090, 0.108),
+    (-0.120, 0.000, 0.125, 0.100, 0.110),
+    (-0.020, -0.002, 0.120, 0.095, 0.100),
+    (0.080, 0.000, 0.100, 0.080, 0.080),
+    (0.160, 0.006, 0.070, 0.050, 0.050),
+    (0.210, 0.010, 0.045, 0.030, 0.030),
+]
+
+
+def trunk():
+    return qk.loft([((0, y, z), w, u, d) for y, z, w, u, d in TRUNK], sides=28, sub=4)
+
+
+def trunk_color(co, n):
+    return nh.lerp(body_color(co, n), head_color(co, n), nh.smoothstep(-0.24, -0.29, co[1]))
 
 
 def tail_color(co, n):
@@ -81,11 +110,7 @@ def wing_color(t, c, top):
 
 
 def body(b):
-    ys = [-0.28, -0.21, -0.09, 0.03, 0.14, 0.20]
-    rs = [0.07, 0.11, 0.125, 0.115, 0.08, 0.05]
-    zs = [0.02, 0.008, 0.0, -0.004, 0.004, 0.01]
-    b.add(nh.tube([(0, y, z) for y, z in zip(ys, zs)], rs, sides=20, scale_xy=(1.0, 0.85)), body_color)
-    b.add(nh.ellipsoid(tuple(H), HR, subdivisions=4), head_color)
+    b.add(trunk(), trunk_color)
     # feathered "trousers" over the thighs
     for sx in (-1, 1):
         b.add(nh.ellipsoid((sx * 0.055, 0.02, -0.07), (0.045, 0.08, 0.045), subdivisions=3), body_color)
@@ -93,23 +118,20 @@ def body(b):
 
 
 def details(mb):
-    bm, _ = kit.hooked_bill(H + Vector((0, -0.062, -0.006)), 0.065, 0.058, 0.040, hook=1.0)
-
-    def bill_color(co, n):
-        return (0.20, 0.20, 0.22) if co[1] > H.y - 0.075 else TALON
-    mb.add(bm, bill_color, alpha=nh.HORN_ALPHA)
+    mb.add(qk.bill((0, -0.392, 0.036), 0.058, 0.054, 0.038, hook=0.65, ridge=0.35, keel=0.3, taper=0.6),
+           lambda co, n: (0.20, 0.20, 0.22) if co[1] > -0.425 else TALON, alpha=nh.HORN_ALPHA)
+    ref = trunk()
+    qk.fix_eyes(mb, ref, (0.3, -0.374, 0.05), 0.015, GREY_HEAD, (0.10, 0.07, 0.05), ring=(0.30, 0.30, 0.31), ring_r=1.2)
+    ref.free()
     # the split double crest: two fans of long dark feathers raised behind the head
     for sx in (-1, 1):
         for k in range(4):
-            base = H + Vector((sx * (0.018 + 0.008 * k), 0.02 + 0.01 * k, 0.045))
-            tip = base + Vector((sx * (0.035 + 0.012 * k), 0.08 + 0.012 * k, 0.095 - 0.01 * k))
-            mb.add(nh.tube([tuple(base), tuple(base.lerp(tip, 0.6)), tuple(tip)], [0.016, 0.013, 0.0], sides=6,
-                           scale_xy=(1.0, 0.35)), CREST)
-        at = H + Vector((sx * 0.05, -0.035, 0.016))
-        nh.eye(mb, at, (sx * 0.8, -0.5, 0.15), 0.016, GREY_HEAD, iris=(0.10, 0.07, 0.05))
-        # dark facial disc feathering round the eye
-        mb.add(nh.ellipsoid(tuple(at + Vector((sx * -0.004, 0.01, -0.012))), (0.02, 0.03, 0.022), subdivisions=2),
-               (0.42, 0.42, 0.43))
+            # the split crest lies back along the nape (raised only in display)
+            base = H + Vector((sx * (0.016 + 0.008 * k), 0.015 + 0.012 * k, 0.045 - 0.004 * k))
+            tip = base + Vector((sx * (0.022 + 0.008 * k), 0.10 + 0.012 * k, 0.035 - 0.008 * k))
+            mid = base.lerp(tip, 0.55) + Vector((0, 0, 0.012))
+            mb.add(nh.tube([tuple(base), tuple(mid), tuple(tip)], [0.013, 0.011, 0.0], sides=6,
+                           scale_xy=(1.0, 0.35)), (0.12, 0.12, 0.13))
     # massive yellow legs held forward under the belly, talons curled
     for sx in (-1, 1):
         a = Vector((sx * 0.055, 0.03, -0.09))
@@ -128,7 +150,7 @@ def details(mb):
 
 WING = dict(
     leading=((0.0, -0.12), (0.45, -0.15), (0.8, -0.12), (1.0, -0.08)),
-    chord=((0.0, 0.31), (0.45, 0.31), (0.8, 0.26), (1.0, 0.19)),
+    chord=((0.0, 0.34), (0.45, 0.36), (0.8, 0.30), (1.0, 0.22)),
     dihedral=((0.0, 0.0), (0.45, 0.015), (1.0, 0.02)),
     thickness=((0.0, 0.05), (0.45, 0.028), (1.0, 0.01)),
     stations=24, chord_points=(0.0, 0.06, 0.15, 0.3, 0.45, 0.55, 0.7, 0.85, 1.0),

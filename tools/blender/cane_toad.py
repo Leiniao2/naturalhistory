@@ -11,8 +11,10 @@ Crisp details on top: bulging golden eyes with horizontal pupils, ear drums,
 nostrils, and blunt fingers and toes.
 Faces -Y, pivot on the ground.
 
+--tadpole: the tadpole (CaneToadTadpole.fbx, a species.json form) at its true size beside the adult.
+
 Usage:
-  blender --background --python tools/blender/cane_toad.py -- [--render out.png]
+  blender --background --python tools/blender/cane_toad.py -- [--tadpole] [--render out.png]
 
 Output: Assets/Resources/Models/Species/CaneToad.fbx
 """
@@ -29,7 +31,7 @@ from mathutils.bvhtree import BVHTree  # noqa: E402
 
 BROWN = (0.44, 0.36, 0.20)       # olive-tan ground colour
 OLIVE = (0.48, 0.43, 0.24)
-BLOTCH = (0.20, 0.12, 0.06)      # dark chocolate blotches
+BLOTCH = (0.26, 0.17, 0.09)      # dark chocolate blotches (soft: the photos are mostly even tan-brown)
 WART_TIP = (0.09, 0.06, 0.04)
 PAROTOID = (0.62, 0.50, 0.29)
 PORE = (0.25, 0.17, 0.09)
@@ -37,14 +39,14 @@ BELLY = (0.86, 0.80, 0.62)
 BELLY_SPECK = (0.62, 0.52, 0.36)
 LIP = (0.16, 0.11, 0.07)
 RIDGE = (0.16, 0.10, 0.06)
-IRIS = (0.85, 0.62, 0.18)
-IRIS_DARK = (0.45, 0.28, 0.08)
+IRIS = (0.42, 0.28, 0.07)       # golden-brown (linear; the old 0.85 read cartoon yellow)
+IRIS_DARK = (0.14, 0.08, 0.03)
 PUPIL = (0.02, 0.02, 0.02)
 EAR = (0.36, 0.27, 0.16)
 DIGIT = (0.50, 0.40, 0.25)
 DIGIT_TIP = (0.30, 0.20, 0.12)
 
-EYE_R = 0.021
+EYE_R = 0.024   # big bulging eyes (photos)
 EYES = [Vector((sx * 0.073, -0.16, 0.173)) for sx in (1, -1)]
 
 # bony ridges over the eyes (canthal + supraorbital + postorbital), one side (+x)
@@ -111,7 +113,7 @@ def dorsal(co, n):
 
 
 def displace(co, n):
-    d = 0.014 * wart_field(co) * dorsal(co, n)
+    d = 0.02 * wart_field(co) * dorsal(co, n)  # warts read in the silhouette (photos)
     if in_parotoid(co):                                # pitted with pores
         dist, _pts = noise.voronoi(co * 45.0, distance_metric="DISTANCE")
         d -= 0.0015 * (1.0 - nh.smoothstep(0.0, 0.3, dist[0]))
@@ -135,7 +137,7 @@ def paint(co, n):
     c = nh.lerp(BROWN, OLIVE, 0.5 + 0.5 * noise.noise(co * 5.0))
     # dark blotches on the back
     b = noise.noise(co * 9.0 + Vector((3.1, 0.7, 1.9))) + 0.3 * noise.noise(co * 25.0)
-    c = nh.lerp(c, BLOTCH, (0.4 if co.y < -0.15 else 0.9) * nh.smoothstep(-0.08, 0.18, b))   # lighter on the face
+    c = nh.lerp(c, BLOTCH, (0.25 if co.y < -0.15 else 0.45) * nh.smoothstep(-0.08, 0.18, b))   # lighter on the face
     w = wart_field(co) * dorsal(co, n)
     c = nh.lerp(c, nh.lerp(BLOTCH, OLIVE, 0.3), 0.5 * nh.smoothstep(0.1, 0.4, w))   # wart flanks
     c = nh.lerp(c, WART_TIP, nh.smoothstep(0.5, 0.7, w))
@@ -176,9 +178,9 @@ def body_parts():
     torso = nh.uv_ellipsoid((0, 0, 0), (0.14, 0.165, 0.085), 28, 18,
                             deform=lambda v: 1.0 + 0.10 * max(0.0, v.y) - 0.05 * max(0.0, v.z) * max(0.0, -v.y))
     nh.transform(torso, rot_x(-14))
-    nh.transform(torso, Matrix.Translation((0, 0.03, 0.092)))
+    nh.transform(torso, Matrix.Translation((0, 0.03, 0.082)))  # squat low (photos)
     parts.append(torso)
-    parts.append(nh.uv_ellipsoid((0, 0.12, 0.075), (0.115, 0.075, 0.066), 20, 12))       # rump
+    parts.append(nh.uv_ellipsoid((0, 0.12, 0.066), (0.115, 0.075, 0.062), 20, 12))       # rump
     # broad flat head, rounded snout
     parts.append(nh.uv_ellipsoid((0, -0.15, 0.135), (0.115, 0.085, 0.05), 24, 14,
                                  deform=lambda v: 1.0 - 0.08 * max(0.0, v.z) ** 2))
@@ -187,7 +189,7 @@ def body_parts():
     for sx in (1, -1):
         # eye sockets (the eyeballs sit in them as details)
         parts.append(nh.ellipsoid(EYES[0] * Vector((sx, 1, 1)) + Vector((0, 0.004, -0.008)),
-                                  (EYE_R * 1.15, EYE_R * 1.15, EYE_R * 1.0), subdivisions=3))
+                                  (EYE_R * 0.95, EYE_R * 0.95, EYE_R * 0.85), subdivisions=3))  # the eyeball bulges out of it
         # bony ridges over the eyes (canthal + supraorbital + postorbital)
         parts.append(nh.tube([p * Vector((sx, 1, 1)) for p in RIDGE_PTS], RIDGE_R, sides=10))
         # big triangular parotoid glands behind the eyes, angling back and out
@@ -240,7 +242,7 @@ def eye(centre, sx):
     # horizontal pupil: flat dark lozenge on the front of the eye
     side = look.cross(Vector((0, 0, 1))).normalized()
     up = side.cross(look).normalized()
-    pup = nh.ellipsoid((0, 0, 0), (0.0125, 0.0055, 0.0035), subdivisions=2)
+    pup = nh.ellipsoid((0, 0, 0), (0.015, 0.0075, 0.004), subdivisions=2)
     nh.transform(pup, Matrix((side, up, look)).transposed().to_4x4())
     nh.transform(pup, Matrix.Translation(centre + look * (EYE_R - 0.0012)))
     out.append((pup, PUPIL))
@@ -284,7 +286,33 @@ def details(surf):
     return out
 
 
+TADPOLE = "--tadpole" in sys.argv
+NAME = "CaneToadTadpole" if TADPOLE else "CaneToad"
+TAD_BLACK = (0.03, 0.03, 0.035)
+TAD_BELLY = (0.10, 0.10, 0.11)
+
+
+def build_tadpole():
+    """The tadpole (a species.json form) at its true size beside the adult: cane toad tadpoles are
+    small (about 2.5 cm in all, against a 15 cm adult; 1 cm = 0.03 units here) and jet black, with
+    a plump oval body, eyes on top at the sides and a short tail with low fins."""
+    mb = nh.MeshBuilder()
+    body = nh.ellipsoid((0, -0.018, 0.009), (0.0115, 0.016, 0.0085), subdivisions=3)
+    mb.add(body, lambda co, n: nh.lerp(TAD_BLACK, TAD_BELLY, nh.smoothstep(-0.3, -0.8, n.z)))
+    spine = [(0, -0.006, 0.009), (0, 0.012, 0.0095), (0, 0.032, 0.0095), (0, 0.052, 0.009)]
+    mb.add(nh.tube(spine, [0.0055, 0.004, 0.0024, 0.0], sides=10, scale_xy=(0.7, 1.0)), TAD_BLACK)   # tail muscle
+    mb.add(nh.tube(spine, [0.0075, 0.0085, 0.0065, 0.0], sides=10, scale_xy=(0.12, 1.0)),
+           lambda co, n: nh.lerp(TAD_BLACK, (0.16, 0.15, 0.14), 0.4))                         # dusky fins
+    for sx in (1, -1):
+        mb.add(nh.ellipsoid((sx * 0.0068, -0.026, 0.0135), (0.0022, 0.0022, 0.0022), subdivisions=2), (0.25, 0.20, 0.10))
+    obj = mb.to_object(NAME, roughness=0.3)
+    nh.ground_to_zero(obj)
+    return obj
+
+
 def build():
+    if TADPOLE:
+        return build_tadpole()
     body = nh.MeshBuilder()
     for p in body_parts():
         body.add(p, BROWN)
@@ -299,7 +327,7 @@ def build():
     mb.add(fused, color=paint)
     for bm, col in extra:
         mb.add(bm, col)
-    obj = mb.to_object("CaneToad", roughness=0.5)
+    obj = mb.to_object(NAME, roughness=0.5)
     nh.ground_to_zero(obj)
     return obj
 
@@ -317,8 +345,8 @@ def closeup(path, target, dist, az, el, lens=60):
 
 
 if __name__ == "__main__":
-    nh.run(build, "CaneToad", background=(0.55, 0.58, 0.55), ground=(0.42, 0.38, 0.26), views=((35, 25), (-90, 8), (160, 55)))
+    nh.run(build, NAME, background=(0.55, 0.58, 0.55), ground=(0.42, 0.38, 0.26), views=((35, 25), (-90, 8), (160, 55)))
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    if "--render" in argv:
+    if "--render" in argv and not TADPOLE:
         out = Path(argv[argv.index("--render") + 1])
         closeup(out.with_name(out.stem + "_head.png"), (0.0, -0.15, 0.14), 0.42, 30, 20)

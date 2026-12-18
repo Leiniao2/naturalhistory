@@ -37,7 +37,7 @@ SPEC = acari.Spec(
     scutum=(-0.56, 0.48, 0.60, 0.15), scutum_color=SCUTUM,
     basis_len=0.075, basis_w=0.09, basis_h=0.04, hypo_len=0.13, palp_len=0.14, palp_w=0.017,
     mouth_color=MOUTH,
-    leg_y=(-0.62, -0.42, -0.22, -0.02), leg_len=(0.40, 0.36, 0.38, 0.42), leg_r=0.0145,
+    leg_y=(-0.62, -0.42, -0.22, -0.02), leg_len=(0.40, 0.36, 0.38, 0.42), leg_r=0.0195, knee=0.055,
     leg_color=LEG, leg_joint=(0.09, 0.06, 0.05),
     grip=0.05,
 )

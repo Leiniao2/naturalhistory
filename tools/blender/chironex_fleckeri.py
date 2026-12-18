@@ -11,7 +11,7 @@ the inner rim of the bell is closed by a shelf (velarium) that jets water out, s
 swims actively rather than drifting. Adapted from yunnanoascus_haikouensis.py.
   * Bell: a closed lathe shell whose cross-section is a rounded square (superellipse),
     taller than wide, with a slightly domed top.
-  * Four pedalia at the corners, each with 9 tentacles fanning out and trailing down
+  * Four pedalia at the corners, each with 13 tentacles fanning out and trailing down
     with a gentle wave, faintly banded with nematocyst rings.
   * Four rhopalia, a velarium shelf and a short manubrium inside.
 Colours: translucent pale blue-white (vertex colours only), the pedalia a little milkier,
@@ -38,14 +38,14 @@ import nh_model as nh  # noqa: E402
 
 SEED = 5
 SEGMENTS = 64
-SQUARE = 4.0             # superellipse exponent of the cross-section (2 = round)
+SQUARE = 3.2             # superellipse exponent of the cross-section (2 = round)
 # bell profile (r, z): outer apex down to the margin, then up the inside
-OUTER = [(0.0, 0.62), (0.14, 0.61), (0.26, 0.58), (0.32, 0.52), (0.35, 0.42), (0.36, 0.28), (0.36, 0.14),
+OUTER = [(0.0, 0.66), (0.12, 0.65), (0.22, 0.62), (0.29, 0.57), (0.33, 0.50), (0.35, 0.42), (0.36, 0.28), (0.36, 0.14),
          (0.355, 0.04)]
 MARGIN = (0.345, 0.0)
 INNER = [(0.30, 0.03), (0.30, 0.18), (0.27, 0.36), (0.18, 0.48), (0.0, 0.52)]
-TENT_PER = 9
-TENT_LEN = 1.35
+TENT_PER = 13
+TENT_LEN = 1.8
 TENT_R = 0.010
 TENT_SEGS = 12
 TENT_SIDES = 4
@@ -114,14 +114,14 @@ def pedalia(mb, rng):
         tu = Vector((-d.y, d.x, 0.0))
         r0 = MARGIN[0] * sq(a + math.pi / 4)
         root = d * (r0 - 0.035) + Vector((0, 0, 0.12))
-        hand = d * (r0 + 0.06) + Vector((0, 0, -0.14))
+        hand = d * (r0 + 0.15) + Vector((0, 0, -0.22))
         # a flat, blade-like arm, broadening into the "hand"
-        bm = nh.tube([tuple(root), tuple(root.lerp(hand, 0.5)), tuple(hand)], [0.045, 0.05, 0.065], sides=10,
-                     scale_xy=(1.0, 0.5))
+        bm = nh.tube([tuple(root), tuple(root.lerp(hand, 0.5)), tuple(hand)], [0.055, 0.075, 0.11], sides=10,
+                     scale_xy=(1.0, 0.40))
         mb.add(bm, PEDAL)
         for i in range(TENT_PER):
             u = (i / (TENT_PER - 1) - 0.5)
-            base = hand + tu * (u * 0.09) + Vector((0, 0, 0.0))
+            base = hand + tu * (u * 0.16) + Vector((0, 0, 0.01))
             phase = rng.uniform(0, math.tau)
             out = rng.uniform(0.04, 0.12)
             ln = TENT_LEN * rng.uniform(0.8, 1.05)
@@ -129,7 +129,7 @@ def pedalia(mb, rng):
             for s in range(TENT_SEGS + 1):
                 t = s / TENT_SEGS
                 wave = 0.06 * math.sin(t * 6.0 + phase) * t
-                pts.append(base + d * (out * t ** 0.7) + tu * (u * 0.12 * t + wave) + Vector((0, 0, -ln * t)))
+                pts.append(base + d * (out * t ** 0.7) + tu * (u * 0.18 * t + wave) + Vector((0, 0, -ln * t)))
                 radii.append(TENT_R * (1.0 - 0.6 * t) + 0.002)
             tb = nh.tube(pts, radii, sides=TENT_SIDES, cap_start=False, cap_end=True)
 

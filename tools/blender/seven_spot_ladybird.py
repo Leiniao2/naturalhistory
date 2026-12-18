@@ -88,21 +88,22 @@ def build_beetle(mb, z0):
     pts = [Vector((0, y, dome_z(elytra_c, er, 0, y) + 0.002)) for y in (-0.16, -0.08, 0.0, 0.08, 0.16, 0.21)]
     mb.add(nh.tube(pts, [0.006, 0.006, 0.006, 0.006, 0.005, 0.003], sides=4), BLACK)
     # the seven spots
-    spots = [(0.0, -0.135, 0.040)]
+    spots = [(0.0, -0.135, 0.034)]   # spots ~15% smaller than r1 (photos)
     for s in (-1, 1):
-        spots += [(s * 0.098, -0.075, 0.034), (s * 0.072, 0.045, 0.046), (s * 0.090, 0.150, 0.034)]
+        spots += [(s * 0.098, -0.075, 0.029), (s * 0.072, 0.045, 0.039), (s * 0.090, 0.150, 0.029)]
     for x, y, r in spots:
         mb.add(cap(elytra_c, er, x, y, r), BLACK)
 
     # pronotum with white front corners
-    pc = Vector((0.0, -0.175, z0 - 0.015))
-    pr = (0.115, 0.070, 0.085)
+    # wide, short, low shield tucked under the front of the elytra (photos: Luc Viatour, qtl1)
+    pc = Vector((0.0, -0.165, z0 - 0.02))
+    pr = (0.135, 0.062, 0.062)
     mb.add(nh.uv_ellipsoid(pc, pr, 20, 12), glossy(BLACK, BLACK))
     for s in (-1, 1):
-        mb.add(cap(pc, pr, s * 0.080, -0.212, 0.024, lift=0.003), WHITE)
+        mb.add(cap(pc, pr, s * 0.092, -0.192, 0.026, lift=0.003), WHITE)
     # head
-    hc = Vector((0.0, -0.235, z0 - 0.035))
-    mb.add(nh.uv_ellipsoid(hc, (0.060, 0.040, 0.045), 14, 10), BLACK)
+    hc = Vector((0.0, -0.228, z0 - 0.045))   # head half hidden under the pronotum
+    mb.add(nh.uv_ellipsoid(hc, (0.058, 0.036, 0.038), 14, 10), BLACK)
     for s in (-1, 1):
         mb.add(nh.uv_ellipsoid(hc + Vector((s * 0.040, -0.012, 0.010)), (0.014, 0.012, 0.014), 8, 6),
                (0.10, 0.09, 0.08))
@@ -209,7 +210,7 @@ def build_flight():
     pr = (0.115, 0.070, 0.085)
     mb.add(nh.uv_ellipsoid(pc, pr, 20, 12), glossy(BLACK, BLACK))
     for s in (-1, 1):
-        mb.add(cap(pc, pr, s * 0.080, -0.212, 0.024, lift=0.003), WHITE)
+        mb.add(cap(pc, pr, s * 0.092, -0.192, 0.026, lift=0.003), WHITE)
     hc = Vector((0.0, -0.235, -0.035))
     mb.add(nh.uv_ellipsoid(hc, (0.060, 0.040, 0.045), 14, 10), BLACK)
     for s in (-1, 1):
@@ -232,7 +233,25 @@ def build_flight():
     return mb.to_object("SevenSpotLadybirdFlight", roughness=0.35)
 
 
-if __name__ == "__main__":
+# The larva (species.json forms "larva"): campodeiform, ~10-11 mm in the last instar (adult 7 mm),
+# slate grey-black and tapering to the tail, every segment with rows of black spiny tubercles,
+# bright orange patches at the sides of the pronotum and on abdominal segments 1 and 4, long
+# black legs (photos: "7 spot Ladybird larva" geograph, "Coccinella septempunctata larva",
+# "... larva on the leaf 1", "... larva eating aphids").
+LARVA = dict(length=0.80, segs=13, half_w=0.085, height=0.62,
+             width=((0.0, 0.62), (0.12, 0.88), (0.35, 1.0), (0.7, 0.75), (1.0, 0.22)),
+             col=(0.30, 0.30, 0.35), band=(0.16, 0.16, 0.19), belly=(0.36, 0.34, 0.36),
+             spots=((-0.85, (0.95, 0.45, 0.10), 0.26), (0.85, (0.95, 0.45, 0.10), 0.26)),
+             spot_seg_list=(0, 3, 6),
+             head_r=0.032, head_col=(0.07, 0.07, 0.08), antennae=0.03,
+             legs=0.20, leg_col=(0.06, 0.06, 0.07),
+             setae=4, seta_len=0.03, seta_col=(0.05, 0.05, 0.06), tubercles=True, gloss=0.25)
+
+
+if __name__ == "__main__" and "--larva" in sys.argv:
+    import nh_b3_insects_living_kit as lk
+    nh.run(lambda: lk.larva(LARVA, "SevenSpotLadybirdLarva"), "SevenSpotLadybirdLarva", **lk.GROUND_VIEWS)
+elif __name__ == "__main__":
     if "--flight" in sys.argv:
         nh.run(build_flight, "SevenSpotLadybirdFlight", views=((35, 25), (20, 70), (180, -35)))
     else:

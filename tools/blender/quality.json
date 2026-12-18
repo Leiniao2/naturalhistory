@@ -6,6 +6,9 @@
     "hero": false
   },
   "models": {
+    "GiantRoundworm": {
+      "detail": "none"
+    },
     "Icarosaurus": {
       "detail": "scales"
     },
@@ -883,7 +886,7 @@
       "hero": true
     },
     "ElectricEel": {
-      "detail": "scales"
+      "detail": "none"
     },
     "Electrotettix": {
       "detail": "shell"
@@ -1227,7 +1230,12 @@
       "detail": "scales"
     },
     "HomoNeanderthalensis": {
-      "detail": "skin"
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoSapiens": {
+      "detail": "skin",
+      "mapSize": 1024
     },
     "HoplitomeryxMatthei": {
       "detail": "skin"
@@ -2181,6 +2189,9 @@
     "SalmoSalar": {
       "detail": "scales"
     },
+    "SalmoSalarKype": {
+      "detail": "scales"
+    },
     "Saltasaurus": {
       "detail": "scales",
       "mapSize": 1024,
@@ -2607,10 +2618,16 @@
       "mapSize": 1024,
       "hero": true
     },
+    "VampireBat": {
+      "detail": "skin"
+    },
     "Varanops": {
       "detail": "skin"
     },
     "VeiledChameleon": {
+      "detail": "scales"
+    },
+    "VeiledChameleonFemale": {
       "detail": "scales"
     },
     "Velociraptor": {

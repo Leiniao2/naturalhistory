@@ -24,14 +24,15 @@ CAPSULE = (0.62, 0.46, 0.30)
 DARK = (0.22, 0.08, 0.08)
 PLATE = (0.92, 0.84, 0.62)
 BURSA = (0.90, 0.64, 0.60)
-R = 0.075
+R = 0.042   # L/W ~20 (whole-worm photo YPM IZ 095224; 1 cm x 0.4-0.5 mm)
 
 
 def build():
     mb = nh.MeshBuilder()
     # head first: the mouth points up and back, the neck bends hard (the 'hook')
-    ctrl = [Vector((0, -0.62, 0.42)), Vector((0, -0.78, 0.30)), Vector((0, -0.80, 0.12)),
-            Vector((0, -0.66, 0.02)), Vector((0.05, -0.35, 0.0)), Vector((0.0, 0.0, 0.0)),
+    # a short dorsal hook at the front end, not a tall cane
+    ctrl = [Vector((0, -0.66, 0.17)), Vector((0, -0.75, 0.11)), Vector((0, -0.74, 0.04)),
+            Vector((0, -0.64, 0.01)), Vector((0.05, -0.35, 0.0)), Vector((0.0, 0.0, 0.0)),
             Vector((-0.06, 0.35, 0.0)), Vector((0.0, 0.66, 0.02))]
 
     def col(t, co, n, k):
@@ -53,10 +54,10 @@ def build():
     for k in range(9):
         a = math.radians(-80 + k * 20)
         o = (side * math.sin(a) + up * math.cos(a) * 0.55 - up * 0.15)
-        rays.append(base + d * 0.16 + o * 0.17)
-        mb.add(nh.tube([base, base + d * 0.08 + o * 0.08, base + d * 0.16 + o * 0.17],
+        rays.append(base + d * 0.09 + o * 0.08)
+        mb.add(nh.tube([base, base + d * 0.045 + o * 0.04, base + d * 0.09 + o * 0.08],
                        [R * 0.35, R * 0.28, R * 0.15], sides=5), BURSA)
-    mb.add(nh.tube([base, base + d * 0.05, base + d * 0.10 - up * 0.02],
+    mb.add(nh.tube([base, base + d * 0.03, base + d * 0.06 - up * 0.01],
                    [R * 0.7, R * 1.05, R * 1.45], sides=14, cap_start=True, cap_end=False), BURSA)
     return ec.centre(mb.to_object("Hookworm", roughness=0.35))
 

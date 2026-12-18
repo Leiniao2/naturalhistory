@@ -23,14 +23,16 @@ import nh_neo_quad as q  # noqa: E402
 
 SPEC = q.Spec(
     name="ThylacoleoCarnifex",
-    leg_f=0.40, leg_h=0.40, length=0.72, girth=(0.18, 0.21),
-    leg_r=(0.068, 0.06), leg_taper=0.65, foot="paw", foot_r=1.15, stride=0.12,
-    neck_len=0.20, neck_angle=20, neck_r=(0.15, 0.12),
-    head_len=0.30, head_r=(0.11, 0.11), snout_r=(0.07, 0.07), head_pitch=10,
-    ears="round", ear_size=0.07,
-    tail_len=0.60, tail_r=0.05, tail_droop=0.55,
-    coat=(0.68, 0.52, 0.32), dark=(0.40, 0.29, 0.17), pale=(0.86, 0.78, 0.64),
-    pattern=q.back_stripes((0.18, 0.12, 0.08), freq=9.0, amount=0.85, y0=0.0, y1=1.0),
+    # front higher than the hips (back slopes down to a low rump), massive forelimbs
+    leg_f=0.46, leg_h=0.36, length=0.70, girth=(0.20, 0.23),
+    leg_r=(0.088, 0.072), leg_taper=0.78, foot="paw", foot_r=1.3, stride=0.12,
+    neck_len=0.14, neck_angle=22, neck_r=(0.17, 0.15),
+    # short, deep, broad cat-like head: blunt snout, heavy jaw (skull refs: shorter than a lion's)
+    head_len=0.23, head_r=(0.13, 0.14), snout_r=(0.07, 0.075), head_pitch=24, jaw=1.4, cranium=1.15,
+    ears="round", ear_size=0.065,
+    tail_len=0.62, tail_r=0.07, tail_droop=0.45,
+    coat=(0.50, 0.36, 0.20), dark=(0.30, 0.21, 0.12), pale=(0.74, 0.64, 0.48),
+    pattern=q.back_stripes((0.14, 0.10, 0.07), freq=9.0, amount=0.85, y0=0.0, y1=1.0),
     shag=0.004, voxel=0.015,
 )
 

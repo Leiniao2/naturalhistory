@@ -41,7 +41,7 @@ def build():
         gape=0.15, lip=0.03, n_theta=56, n_u=10,
         shell=SHELL, shell_dark=SHELL_DARK, fouling=FOULING, foul=0.4,
         mantle=MANTLE, mantle2=MANTLE2, pattern="streaks", pattern_col=STREAKS, pattern_scale=3.5,
-        pattern_amt=0.6, edge_col=EDGE, edge_width=0.16, eye_col=EYES, eyes=36,
+        pattern_amt=0.6, edge_col=EDGE, edge_width=0.06, eye_col=EYES, eyes=36,
         over=0.10, droop=0.03, bulge=0.10, ruffle=0.03, mantle_frac=0.66, n_w=14, mantle_smooth=0.75,
         seat=None)   # no rock: only the clam (nh_tridacna adds a seat only for "rubble"/"rock")
 

@@ -563,7 +563,7 @@ namespace NaturalHistory.World
                 case "Shrub":          AddShapedShrub(b, rng, root, size * 0.045f * m, plant.shape); break;
                 case "Flower":         AddHerb(b, rng, root, size * m, plant); break; // by its shape (HerbShapes.cs)
                 case "Reed":           AddReeds(b, rng, root, size * m); break;
-                case "WaterLily":      AddWaterLilies(b, rng, root, size * m, plant.Tint); break;
+                case "WaterLily":      AddWaterLilies(b, rng, root, size * m, TryColor(plant.blossom, out var lily) ? lily : Color.white); break; // its flower colour, not the leaf tint (white: white or pink)
                 case "FloatingFern":   AddAzolla(b, rng, root, size * m, plant.Tint); break;
                 case "Succulent": // desert plants drawn big enough to read from above
                     if (plant.shape == "Pads") AddPricklyPear(b, rng, root, size * 0.3f * m, plant); // (flowers and fruit its own)

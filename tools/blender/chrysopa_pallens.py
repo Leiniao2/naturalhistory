@@ -43,7 +43,7 @@ T_MEMBRANE, T_VEIN = 0.003, 0.006
 HEAD = Vector((0.0, -0.255, 0.012))
 THORAX = Vector((0.0, -0.165, 0.010))
 ABD_START = Vector((0.0, -0.10, 0.004))
-ABD_LEN = 0.36
+ABD_LEN = 0.28   # body : forewing about 0.8 (C. pallens body ~15 mm, forewing ~19 mm)
 
 
 # ---------------------------------------------------------------- body
@@ -224,5 +224,21 @@ def build():
     return obj
 
 
-if __name__ == "__main__":
+# The larva ("aphid lion", species.json forms "larva"): about 8-10 mm, spindle-shaped and
+# flattened, greyish-cream with paired reddish-brown dorsal bands, warty lateral tubercles
+# carrying long bristles, a small head with long forward sickle jaws and three pairs of
+# legs; the adult body is about 12-15 mm, so the larva is about 0.7 of the body (model body ~0.5).
+LARVA = dict(length=0.38, segs=11, half_w=0.040, height=0.55,
+             width=((0.0, 0.5), (0.25, 0.95), (0.45, 1.0), (0.8, 0.6), (1.0, 0.15)),
+             col=(0.80, 0.74, 0.60), band=(0.62, 0.52, 0.40), belly=(0.85, 0.80, 0.68),
+             spots=((-0.45, (0.55, 0.22, 0.14), 0.30), (0.45, (0.55, 0.22, 0.14), 0.30)),
+             head_r=0.018, head_col=(0.72, 0.58, 0.38), mandibles=0.055, mandible_col=(0.50, 0.30, 0.15),
+             mandible_spread=1.0, antennae=0.025, legs=0.05, leg_col=(0.78, 0.70, 0.55),
+             setae=2, seta_len=0.022, seta_col=(0.85, 0.82, 0.74), tubercles=True, gloss=0.25)
+
+
+if __name__ == "__main__" and "--larva" in sys.argv:
+    import nh_b3_insects_living_kit as lk
+    nh.run(lambda: lk.larva(LARVA, "GreenLacewingLarva"), "GreenLacewingLarva", **lk.GROUND_VIEWS)
+elif __name__ == "__main__":
     nh.run(build, "GreenLacewing", background=(0.20, 0.28, 0.18), views=((35, 30), (0, 80), (-90, 8)))

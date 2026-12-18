@@ -31,11 +31,12 @@ import nh_tree_sloth as ts  # noqa: E402
 SPEC = ts.TreeSlothSpec(
     name="TwoToedSloth",
     voxel=0.009, max_tris=3800,
-    head_r=0.095, snout_len=0.065, snout_r=0.040, neck_len=0.10, arm_len=1.0,
+    head_r=0.095, snout_len=0.065, snout_r=0.050, neck_len=0.10, arm_len=1.0,
     fore_claws=2, hind_claws=3, claw_len=0.11, tail=0.0, hair_len=0.028,
     coat=(0.60, 0.48, 0.33), coat_tip=(0.76, 0.66, 0.50), underfur=(0.33, 0.25, 0.16),
     algae_k=0.0, limbs=(0.42, 0.31, 0.20),
     face=(0.74, 0.64, 0.49), mask=None, throat=None,
+    hood=(0.30, 0.20, 0.12),   # darker brown hair framing the pale face
 )
 
 

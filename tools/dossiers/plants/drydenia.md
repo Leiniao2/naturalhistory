@@ -35,3 +35,9 @@ UW10Drydenia: 4-6 stalked ruffled blades.
 
 ## 11. Data problems
 Form 'Algae' painted on water tiles.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (search "Drydenia" empty). Hall 1843 / Fry 1983 descriptions of D. foliata (Late Devonian, New York): broad, flat, undivided leaf-like blades several cm long, narrowing to a short stalk from a small holdfast.
+- r0: 4-6 stalked, broad, gently ruffled blades rising from a holdfast, blade W/L c. 0.4-0.5: matches. Proportions 2, silhouette 2, anatomy 2, colour 1 (inferred olive-brown).
+- No change made. Tris: specimen 12894; seabed tile 1040 (form Algae, painted as turf on water tiles).
+- Unverified in-game. No reference image: verdict 'improved' (re-recorded from 'good' - a 'good' needs a check against real figures).

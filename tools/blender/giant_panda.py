@@ -11,7 +11,7 @@ Markings are painted procedurally on the fused surface: a signed "black field"
 (saddle band, legs, haunches, ears, eye patches) whose zero line the vertices are
 snapped onto, then each face is coloured by its centre, so the black/white edges
 are clean lines. Crisp separate details on top: wet nose with nostrils, eyes with
-glints, claws, paw pads, and the bamboo stalk held up to the mouth.
+glints, claws and toe bumps. Stands on all fours (no prop: models are animal only).
 
 Usage:
   blender --background --python tools/blender/giant_panda.py -- [--render out.png]
@@ -38,7 +38,7 @@ WHITE = (0.95, 0.94, 0.89)
 WHITE_UNDER = (0.74, 0.72, 0.66)  # shaded, slightly dingy belly and inner legs
 BLACK = (0.05, 0.05, 0.06)
 BLACK_SHEEN = (0.13, 0.12, 0.13)  # tips of the black fur catch a little light
-EAR_INNER = (0.30, 0.24, 0.24)
+EAR_INNER = (0.10, 0.09, 0.09)  # the ears are black inside too, just a little duller
 MOUTH = (0.12, 0.08, 0.08)
 PAD = (0.22, 0.19, 0.19)
 CLAW = (0.80, 0.76, 0.66)
@@ -58,20 +58,21 @@ SADDLE_HALF = 0.12
 SADDLE_SLANT = 0.35
 
 HEAD_C = Vector((0.02, -0.60, 0.60))
-HEAD_TURN = 20   # degrees toward the raised paw (+X)
+HEAD_TURN = 6    # degrees, a slight turn so it doesn't look stiff
+HEAD_SCALE = 1.12  # the head is big and round: about 0.6 of shoulder height across
 HEAD_DIP = 8     # degrees nose-down
 
 # Limb skeletons: (points, radii). x < 0 is the panda's left.
 FRONT_LEFT = ([(-0.12, -0.24, 0.56), (-0.18, -0.26, 0.40), (-0.185, -0.27, 0.27), (-0.175, -0.28, 0.15),
                (-0.17, -0.29, 0.07)],
               [0.13, 0.15, 0.125, 0.095, 0.088])
-RAISED_RIGHT = ([(0.12, -0.25, 0.52), (0.20, -0.33, 0.38), (0.25, -0.42, 0.25), (0.25, -0.64, 0.38)],
-                [0.13, 0.14, 0.11, 0.085])
+# no prop (models are animal only): the right foreleg stands like the left one
+RAISED_RIGHT = ([(-x, y, z) for x, y, z in FRONT_LEFT[0]], FRONT_LEFT[1])
 HIND = [([(sx * 0.11, 0.31, 0.52), (sx * 0.19, 0.34, 0.36), (sx * 0.19, 0.34, 0.24), (sx * 0.19, 0.32, 0.14),
           (sx * 0.19, 0.30, 0.07)],
          [0.13, 0.16, 0.135, 0.10, 0.092]) for sx in (-1, 1)]
 HAUNCHES = [(Vector((sx * 0.175, 0.31, 0.37)), Vector((0.135, 0.19, 0.18))) for sx in (-1, 1)]
-PAWS = [Vector((-0.17, -0.32, 0.0)), Vector((-0.19, 0.27, 0.0)), Vector((0.19, 0.27, 0.0))]
+PAWS = [Vector((-0.17, -0.32, 0.0)), Vector((0.17, -0.32, 0.0)), Vector((-0.19, 0.27, 0.0)), Vector((0.19, 0.27, 0.0))]
 RAISED_PAW = Vector((0.24, -0.69, 0.42))
 
 
@@ -80,12 +81,13 @@ RAISED_PAW = Vector((0.24, -0.69, 0.42))
 def head_matrix():
     return (Matrix.Translation(HEAD_C)
             @ Matrix.Rotation(math.radians(HEAD_TURN), 4, "Z")
-            @ Matrix.Rotation(math.radians(HEAD_DIP), 4, "X"))
+            @ Matrix.Rotation(math.radians(HEAD_DIP), 4, "X")
+            @ Matrix.Scale(HEAD_SCALE, 4))
 
 
 HEAD_M = head_matrix()
 HEAD_INV = HEAD_M.inverted()
-HEAD_ROT = HEAD_M.to_3x3()
+HEAD_ROT = HEAD_M.to_3x3().normalized()
 
 
 def hl(x, y, z):
@@ -127,9 +129,9 @@ def add_head_parts(body):
     for sx in (-1, 1):
         put(nh.ellipsoid((sx * 0.125, -0.06, -0.07), (0.135, 0.125, 0.115), subdivisions=3))   # cheek fluff
         put(nh.ellipsoid((sx * 0.085, -0.155, 0.075), (0.07, 0.05, 0.035), subdivisions=3))    # brow
-        put(nh.ellipsoid((sx * 0.17, 0.04, 0.17), (0.085, 0.05, 0.08), subdivisions=3,           # ear
+        put(nh.ellipsoid((sx * 0.17, 0.04, 0.17), (0.095, 0.055, 0.09), subdivisions=3,           # ear
                          rotation=Euler((math.radians(-15), 0, math.radians(sx * -20))).to_matrix()))
-    put(nh.ellipsoid((0, -0.17, -0.07), (0.105, 0.115, 0.085), subdivisions=3))   # muzzle
+    put(nh.ellipsoid((0, -0.19, -0.075), (0.10, 0.13, 0.08), subdivisions=3))     # muzzle: a short snout that juts past the cheeks
     put(nh.ellipsoid((0, -0.13, -0.135), (0.075, 0.08, 0.045), subdivisions=3))   # chin
 
 
@@ -157,7 +159,6 @@ def build_body():
             t = (i - 1.5) / 1.5
             body.add(nh.ellipsoid(p + Vector((t * 0.065, -0.13 + 0.02 * t * t, 0.045)), (0.032, 0.035, 0.03),
                                   subdivisions=2), BLACK)
-    body.add(nh.ellipsoid(RAISED_PAW, (0.075, 0.08, 0.09), subdivisions=3), BLACK)
     body.add(nh.ellipsoid((0, 0.54, 0.50), (0.07, 0.06, 0.07), subdivisions=2), WHITE)       # tail
     return body.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)
 
@@ -215,9 +216,9 @@ def ear_cup(local, n_local):
 
 def mouth_curve():
     # philtrum down from the nose, then a gentle smile out to each side (head-local)
-    return [[(0, -0.284, -0.065), (0, -0.282, -0.098)],
-            [(0, -0.282, -0.098), (-0.035, -0.272, -0.11), (-0.068, -0.245, -0.098)],
-            [(0, -0.282, -0.098), (0.035, -0.272, -0.11), (0.068, -0.245, -0.098)]]
+    return [[(0, -0.312, -0.065), (0, -0.310, -0.098)],
+            [(0, -0.310, -0.098), (-0.035, -0.300, -0.11), (-0.068, -0.273, -0.098)],
+            [(0, -0.310, -0.098), (0.035, -0.300, -0.11), (0.068, -0.273, -0.098)]]
 
 
 def mouth_dist(local):
@@ -242,8 +243,9 @@ def saddle_centre(z):
 
 EYE_PATCHES = []
 for sx in (-1, 1):
-    rot = HEAD_ROT @ Euler((math.radians(-15), math.radians(sx * -35), math.radians(sx * 22))).to_matrix()
-    EYE_PATCHES.append((hl(sx * 0.09, -0.17, 0.03), (0.082, 0.07, 0.06), rot))
+    # big slanting teardrops, drooping out and down toward the cheeks
+    rot = HEAD_ROT @ Euler((math.radians(-15), math.radians(sx * -35), math.radians(sx * 32))).to_matrix()
+    EYE_PATCHES.append((hl(sx * 0.095, -0.17, 0.02), tuple(HEAD_SCALE * r for r in (0.092, 0.075, 0.072)), rot))
 
 
 def black_field(p):
@@ -258,14 +260,13 @@ def black_field(p):
         f = max(f, ellipsoid_field(p, c, r * 1.12))
     if p.z < 0.13:
         f = max(f, (0.13 - p.z) / 0.13)                      # paws
-    f = max(f, ellipsoid_field(p, RAISED_PAW, (0.11, 0.12, 0.13)))
     if on_head:
         if local.z > 0.10:
             for sx in (-1, 1):                               # ears
                 f = max(f, ellipsoid_field(local, Vector((sx * 0.17, 0.04, 0.17)), (0.12, 0.10, 0.11)))
         for c, r, rot in EYE_PATCHES:
             q = rot.transposed() @ (p - c)
-            k = 1.0 + 0.35 * max(0.0, -q.z / r[2])          # teardrop: wider toward the cheek
+            k = 1.0 + 0.55 * max(0.0, -q.z / r[2])          # teardrop: wider toward the cheek
             f = max(f, 1.0 - Vector((q.x / (r[0] * k), q.y / r[1], q.z / r[2])).length)
     return f
 
@@ -357,7 +358,7 @@ class Surface:
 
 def add_face_details(mb, surf):
     # wet nose: wide, flat-topped, with a highlight and two nostrils
-    nose_c, nose_n = surf.on(hl(0, -0.27, -0.035), lift=0.012)
+    nose_c, nose_n = surf.on(hl(0, -0.30, -0.04), lift=0.012)
     nose = nh.ellipsoid((0, 0, 0), (0.052, 0.034, 0.032), subdivisions=3,
                         deform=lambda v: 1.0 - 0.3 * max(0.0, -v.z) * abs(v.x))
     mb.add(nh.transform(nh.transform(nose, HEAD_ROT.to_4x4()), Matrix.Translation(nose_c)),
@@ -369,9 +370,9 @@ def add_face_details(mb, surf):
     # eyes: dark, slightly proud of the patch, with a glint up and out
     for sx in (-1, 1):
         c, n = surf.on(hl(sx * 0.088, -0.20, 0.045), lift=0.006)
-        mb.add(nh.ellipsoid(c, (0.021, 0.021, 0.021), subdivisions=2), EYE)
+        mb.add(nh.ellipsoid(c, (0.018, 0.018, 0.018), subdivisions=2), EYE)
         g = c + n * 0.016 + HEAD_ROT @ Vector((sx * -0.006, 0, 0.008))
-        mb.add(nh.ellipsoid(g, (0.0065, 0.0065, 0.0065), subdivisions=1), GLINT)
+        mb.add(nh.ellipsoid(g, (0.004, 0.004, 0.004), subdivisions=1), GLINT)
 
 
 def add_claws(mb, surf):
@@ -382,15 +383,6 @@ def add_claws(mb, surf):
             base, n = surf.on(toe)
             tip = base + Vector((0, -0.045, -0.025))
             mb.add(nh.tube([base + Vector((0, 0.01, 0.004)), tip], [0.011, 0.0], sides=5), CLAW)
-    # raised paw: palm pad and toe beans facing the bamboo, claws curled round it
-    palm_dir = Vector((-1.0, -0.3, 0.0)).normalized()
-    c, n = surf.on(RAISED_PAW + palm_dir * 0.08, lift=0.004)
-    mb.add(nh.ellipsoid(c, (0.03, 0.04, 0.045), subdivisions=2), PAD)
-    for i in range(3):
-        bean, _n = surf.on(RAISED_PAW + palm_dir * 0.06 + Vector((0, -0.03 + i * 0.03, 0.07 - i * 0.012)),
-                           lift=0.003)
-        mb.add(nh.ellipsoid(bean, (0.016, 0.016, 0.016), subdivisions=1), PAD)
-        mb.add(nh.tube([bean, bean + Vector((-0.032, -0.012, -0.012))], [0.009, 0.0], sides=5), CLAW)
 
 
 def add_bamboo(mb, grip, mouth):
@@ -429,7 +421,6 @@ def build():
     mb.add(fused)
     add_face_details(mb, surf)
     add_claws(mb, surf)
-    add_bamboo(mb, RAISED_PAW + Vector((-0.02, -0.03, 0.0)), hl(0.06, -0.24, -0.10))
     copy.free()
 
     obj = mb.to_object("GiantPanda", roughness=0.75)

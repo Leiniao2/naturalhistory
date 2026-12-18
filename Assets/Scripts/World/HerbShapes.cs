@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace NaturalHistory.World
@@ -31,7 +32,7 @@ namespace NaturalHistory.World
                 case "Trumpet":   HerbTrumpet(b, rng, root, s, petal); break;
                 case "Tulip":     HerbTulip(b, rng, root, s, petal); break;
                 case "Poppy":     HerbPoppy(b, rng, root, s, petal); break;
-                case "Cushion":   HerbCushion(b, rng, root, s, petal); break;
+                case "Cushion":   HerbCushion(b, rng, root, s, petal, plant.id == "saxifraga"); break; // (mi-g2)
                 case "Mat":       HerbMat(b, rng, root, s, mixed ? new Color(0.97f, 0.96f, 0.9f) : petal); break;
                 case "Cotton":    HerbCotton(b, rng, root, s); break;
                 case "Heliconia": HerbHeliconia(b, rng, root, s, petal); break;
@@ -345,17 +346,70 @@ namespace NaturalHistory.World
         }
 
         // Moss campion, purple saxifrage: a tight green cushion studded with small flowers
-        static void HerbCushion(Builder b, System.Random rng, Vector3 root, float s, Color petal)
+        static void HerbCushion(Builder b, System.Random rng, Vector3 root, float s, Color petal, bool mat = false)
         {
+            // Arctic-alpine cushion plants (mi-g2; Silene acaulis, Saxifraga oppositifolia photos):
+            // a cushion of tightly packed leafy shoots whose tips stud the surface, covered in
+            // small five-petalled flowers sitting on it. Moss campion (default) is one firm dome;
+            // purple saxifrage (`mat`) is a looser, lower, irregular mat of trailing shoots, its
+            // flowers larger and cup-shaped.
             float r = Range(rng, 0.055f, 0.075f) * s;
-            var centre = root + Vector3.up * r * 0.15f;
-            AddBlob(b, rng, centre, r, 0.45f, 1, Vary(rng, HerbDark));
-            for (int i = rng.Next(18, 28); i > 0; i--)
+            var lumps = new List<(Vector3 c, float r, float h)>();
+            if (mat)
             {
-                float a = Turn(rng), t = Mathf.Sqrt(Range(rng, 0f, 1f)) * 0.92f;
+                float a0 = Turn(rng);
+                for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+                {
+                    float lr = r * Range(rng, 0.45f, 0.7f);
+                    var c = root + Around(a0 + i * 2.39996f) * r * (i == 0 ? 0f : Range(rng, 0.45f, 0.8f)) + Vector3.up * lr * 0.05f;
+                    lumps.Add((c, lr, 0.32f));
+                }
+            }
+            else lumps.Add((root + Vector3.up * r * 0.15f, r, 0.45f));
+            foreach (var (c, lr, h) in lumps) AddBlob(b, rng, c, lr, h, 1, Vary(rng, HerbDark));
+            // the shoot tips: little crosses of leaves standing out of the surface
+            var tip = Color.Lerp(HerbDark, HerbLeaf, 0.6f);
+            Vector3 OnLump(out Vector3 n)
+            {
+                var (c, lr, h) = lumps[rng.Next(lumps.Count)];
+                float a = Turn(rng), t = Mathf.Sqrt(Range(rng, 0f, 1f)) * 0.9f;
                 var d = Around(a) * t;
-                var at = centre + new Vector3(d.x * r, Mathf.Sqrt(1f - t * t) * r * 0.45f + 0.003f * s, d.z * r);
-                AddGem(b, at, new Vector3(0.009f, 0.004f, 0.009f) * s, Vary(rng, petal, 0.08f), Vector3.up);
+                float y = Mathf.Sqrt(1f - t * t);
+                n = new Vector3(d.x, y / h, d.z).normalized;
+                return c + new Vector3(d.x * lr, y * lr * h, d.z * lr);
+            }
+            for (int i = mat ? 40 : 46; i > 0; i--)
+            {
+                var at = OnLump(out var n);
+                float l = 0.007f * s * Range(rng, 0.8f, 1.2f), turn = Turn(rng);
+                for (int k = 0; k < 4; k++)
+                {
+                    var d = (Around(turn + k * Mathf.PI * 0.5f) + n * 0.8f).normalized;
+                    var side = Vector3.Cross(d, n).normalized * l * 0.3f;
+                    Sheet(b, at - side, at + side, at + d * l, Vary(rng, tip, 0.1f));
+                }
+            }
+            // the flowers: five broad petals round a darker eye
+            float pr = (mat ? 0.015f : 0.013f) * s;
+            for (int i = rng.Next(mat ? 20 : 44, mat ? 28 : 54); i > 0; i--)
+            {
+                var at = OnLump(out var n) + Vector3.up * 0.002f * s;
+                var face = (n + Vector3.up).normalized;
+                var (u, v) = Across(face);
+                float turn = Turn(rng), cup = mat ? 0.45f : 0.15f;
+                var col = Vary(rng, petal, 0.07f);
+                for (int k = 0; k < 5; k++)
+                {
+                    float a = turn + k * Mathf.PI * 0.4f;
+                    var o = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                    var w = (u * Mathf.Cos(a + 1.5708f) + v * Mathf.Sin(a + 1.5708f)) * pr * 0.42f;
+                    var dir = (o + face * cup).normalized;
+                    var mid = at + dir * pr * 0.6f;
+                    var end = at + dir * pr;
+                    Sheet(b, at, mid - w, end, Tone(col, 0.97f));
+                    Sheet(b, at, end, mid + w, col);
+                }
+                Bead(b, at + face * pr * 0.08f, new Vector3(pr * 0.18f, pr * 0.1f, pr * 0.18f), Tone(petal, 0.55f), face, 0);
             }
         }
 
@@ -392,23 +446,70 @@ namespace NaturalHistory.World
             Blade(b, top, Around(a) * 0.55f + Vector3.up, length, width, length * 0.25f, Vary(rng, c), LeafCut.Strap);
         }
 
-        // Heliconia: paddle leaves and stalks of red, gold-tipped bracts zigzagging up
+        // Heliconia (mi-g2; H. bihai, H. psittacorum, H. rostrata photos): a clump of banana-like
+        // pseudostems, each carrying a few big oblong paddle leaves on long stalks in one plane;
+        // the inflorescence is a zigzag of boat-shaped bracts set alternately in two ranks, red with
+        // a yellow-green lip, either held erect or hanging (lobster-claw) from an arching stalk.
         static void HerbHeliconia(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            for (int i = rng.Next(3, 6); i > 0; i--)
-                Paddle(b, rng, Spread(rng, root, 0.03f * s), Range(rng, 0.08f, 0.14f) * s, 0.14f * s, 0.032f * s, HerbLeaf);
-            for (int i = rng.Next(1, 3); i > 0; i--)
+            float plane = Turn(rng);
+            var sheath = Tone(HerbStem, 0.9f);
+            for (int i = 0, n = rng.Next(3, 6); i < n; i++)
             {
-                var foot = Spread(rng, root, 0.02f * s);
-                var top = Stem(b, rng, foot, Range(rng, 0.2f, 0.26f) * s, 0.004f * s, 0.05f, HerbStem);
-                float a = Turn(rng);
-                for (int k = 0; k < 6; k++)
+                var foot = Spread(rng, root, 0.035f * s);
+                float H = Range(rng, 0.09f, 0.15f) * s;
+                var top = foot + Vector3.up * H + Around(Turn(rng)) * H * 0.06f;
+                AddLimb(b, foot - Vector3.up * 0.002f * s, top, 0.006f * s, 0.0045f * s, sheath);
+                float pa = plane + Range(rng, -0.4f, 0.4f);
+                for (int k = 0, m = rng.Next(2, 4); k < m; k++)
                 {
-                    var at = Vector3.Lerp(foot, top, 0.55f + k * 0.08f);
-                    var dir = Around(a + (k % 2 == 0 ? 0f : Mathf.PI)) + Vector3.up * 0.9f;
-                    float r = Mathf.Lerp(0.012f, 0.007f, k / 5f) * s;
-                    AddGem(b, at + dir.normalized * r * 1.4f, new Vector3(r * 0.6f, r * 1.8f, r * 0.9f), Vary(rng, petal, 0.05f), dir);
-                    AddGem(b, at + dir.normalized * r * 3f, Vector3.one * r * 0.45f, GoldHeart, dir);
+                    var at = Vector3.Lerp(foot, top, 0.65f + 0.35f * k / Mathf.Max(1, m - 1));
+                    var side = Around(pa + (k % 2 == 0 ? 0f : Mathf.PI));
+                    var stalkTop = at + (side * 0.35f + Vector3.up).normalized * Range(rng, 0.05f, 0.08f) * s;
+                    AddLimb(b, at, stalkTop, 0.0025f * s, 0.002f * s, sheath);
+                    Blade(b, stalkTop, side * 0.8f + Vector3.up * 0.8f, Range(rng, 0.13f, 0.17f) * s, 0.05f * s, 0.04f * s,
+                          Vary(rng, HerbLeaf, 0.07f), LeafCut.Strap);
+                }
+            }
+            var lip = new Color(0.95f, 0.82f, 0.25f);
+            for (int i = rng.Next(1, 4); i > 0; i--)
+            {
+                var foot = Spread(rng, root, 0.025f * s);
+                bool hanging = rng.NextDouble() < 0.4;
+                float H = Range(rng, 0.26f, 0.33f) * s;
+                var top = Stem(b, rng, foot, H, 0.004f * s, 0.05f, HerbStem);
+                float a = Turn(rng);
+                Vector3 axis = Vector3.up, start = top;
+                if (hanging)
+                {
+                    var over = top + Around(a) * 0.03f * s + Vector3.up * 0.01f * s;
+                    AddLimb(b, top, over, 0.003f * s, 0.0025f * s, Tone(petal, 0.6f));
+                    start = over; axis = Vector3.down;
+                }
+                int nb = rng.Next(5, 8);
+                float len = 0.15f * s, step = len / nb;
+                var side0 = Around(a + Mathf.PI * 0.5f);
+                var prev = start;
+                for (int k = 0; k < nb; k++)
+                {
+                    float sg = k % 2 == 0 ? 1f : -1f;
+                    var at = start + axis * step * (k + 0.5f) + side0 * sg * step * 0.25f;
+                    AddLimb(b, prev, at, 0.0022f * s, 0.002f * s, Tone(petal, 0.85f)); // the zigzag rachis
+                    prev = at;
+                    float bl = Mathf.Lerp(0.075f, 0.045f, k / (float)nb) * s;
+                    // the bract points out to its side and opens upward, whichever way the spike hangs
+                    var d = (side0 * sg + Vector3.up * (hanging ? 0.25f : 0.7f)).normalized;
+                    var w = Vector3.Cross(Vector3.up, d).normalized * bl * 0.3f;
+                    var keel = at + d * bl * 0.45f - Vector3.up * bl * 0.24f;
+                    var rimMid = at + d * bl * 0.5f + Vector3.up * bl * 0.06f;
+                    var tip = at + d * bl;
+                    var col = Vary(rng, Tone(petal, 1.15f), 0.05f);
+                    var lc = Color.Lerp(col, lip, 0.5f);
+                    Sheet(b, at, rimMid + w, keel, col);
+                    Sheet(b, at, keel, rimMid - w, Tone(col, 0.92f));
+                    Sheet(b, rimMid + w, tip, keel, lc);
+                    Sheet(b, keel, tip, rimMid - w, Tone(lc, 0.92f));
+                    if (k % 2 == 0) Sliver(b, at + d * bl * 0.3f + Vector3.up * bl * 0.05f, at + d * bl * 0.55f + Vector3.up * bl * 0.25f, bl * 0.08f, lip);
                 }
             }
         }

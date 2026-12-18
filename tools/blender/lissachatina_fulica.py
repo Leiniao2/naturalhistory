@@ -27,7 +27,7 @@ import nh_ammonite as am  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
 SHELL = (0.52, 0.34, 0.16)        # chestnut-brown
-SHELL_LIGHT = (0.72, 0.55, 0.32)
+SHELL_LIGHT = (0.78, 0.62, 0.36)
 FLAME = (0.25, 0.12, 0.06)        # dark reddish-brown streaks
 SUTURE = (0.20, 0.12, 0.07)
 APEX = (0.86, 0.76, 0.58)         # pale creamy early whorls
@@ -49,7 +49,7 @@ SHELL_TILT = -48      # degrees: apex leans back over the tail
 SHELL_SPIN = 165      # degrees about the shell axis: turns the aperture down onto the foot
 SHELL_POS = Vector((0.0, 0.08, 0.075))  # where the lowest point of the body whorl sits
 N_PHI = 16
-PER_TURN = 30
+PER_TURN = 40
 
 
 def tube_r(g):
@@ -74,7 +74,7 @@ def shell():
         r = tube_r(g)
         turn = t / math.tau
         # flames: zig-zag dark streaks along the growth lines, irregularly spaced
-        streak_phase = t * 4.2 + 1.7 * math.sin(t * 0.9) + 2.5 * noise.noise(Vector((t * 0.7, 0.3, 1.1)))
+        streak_phase = t * 7.0 + 1.7 * math.sin(t * 0.9) + 2.5 * noise.noise(Vector((t * 0.7, 0.3, 1.1)))
         ring, ring_c = [], []
         for k in range(N_PHI):
             phi = k / N_PHI * math.tau
@@ -84,7 +84,7 @@ def shell():
             up = math.sin(phi)
             near_suture = nh.smoothstep(0.55, 0.9, abs(up)) * nh.smoothstep(-0.2, 0.3, -math.cos(phi) * 0 + 1)
             zig = math.sin(streak_phase + up * 1.6)
-            flame = nh.smoothstep(0.2, 0.55, zig)
+            flame = nh.smoothstep(0.35, 0.75, zig)
             col = nh.lerp(SHELL, SHELL_LIGHT, 0.35 + 0.35 * math.cos(phi))   # paler on the whorl shoulder
             col = nh.lerp(col, FLAME, flame * 0.95)
             col = nh.lerp(col, SUTURE, near_suture * 0.7)

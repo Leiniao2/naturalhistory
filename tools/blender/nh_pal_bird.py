@@ -53,6 +53,12 @@ class Spec:
     eye_r: float = 0.02
     eye_fn: object = None              # optional fn(mb, centre, sx, spec, head_centre) drawing an eye instead of the ring and ball
     beak_fn: object = None             # optional fn(builder, spec, beak_base) adding a beak (in beak_col) instead of the default
+    # opt-in lofted head (no ball head): stations (dy, dz, half width, up, down) from the head
+    # centre, front (bill base) to back (nape, overlapping the neck top); eyes are then snapped onto
+    # the loft at eye_at = (dy, dz) in head_r units, in a thin ring of eye_ring
+    head_stations: tuple = None
+    eye_at: tuple = (-0.35, 0.2)
+    eye_ring: tuple = None
     shaggy: float = 0.5
     voxel: float = 0.014
     max_tris: int = 12000
@@ -84,7 +90,15 @@ def build(s):
     b.add(nh.ellipsoid(tuple(n0 + Vector((0, by * 0.05, -bz * 0.1))),
                        (s.neck_r * 1.45, s.neck_r * 1.5, s.neck_r * 1.7)), s.plumage)
     hc = n2 + Vector((0, -s.head_r * 0.3, s.head_r * 0.3))
-    b.add(nh.ellipsoid(tuple(hc), (s.head_r * 0.85, s.head_r * 1.1, s.head_r)), s.head_col or s.plumage)
+    if s.head_stations:
+        import nh_b2_quaternary_kit as qk
+
+        def head_loft():
+            return qk.loft([(tuple(hc + Vector((0, dy, dz))), w, u, d) for dy, dz, w, u, d in s.head_stations],
+                           sides=24, sub=3)
+        b.add(head_loft(), s.head_col or s.plumage)
+    else:
+        b.add(nh.ellipsoid(tuple(hc), (s.head_r * 0.85, s.head_r * 1.1, s.head_r)), s.head_col or s.plumage)
     # beak: one smooth horn sheath whose ridge (culmen) arches forward and down to the tip; a
     # hooked beak curls its last part further down (no separate hook blob, which left a lump)
     bb = hc + Vector((0, -s.head_r * 0.75, -s.head_r * 0.1))
@@ -163,7 +177,12 @@ def build(s):
         fused.normal_update()
     mb = nh.MeshBuilder()
     mb.add(fused)
-    for sx in (-1, 1):
+    if s.head_stations and s.eye_fn is None:
+        ref = head_loft()
+        qk.fix_eyes(mb, ref, (s.head_r * 3.0, hc.y + s.eye_at[0] * s.head_r, hc.z + s.eye_at[1] * s.head_r),
+                    s.eye_r, s.head_col or s.plumage, EYE, ring=s.eye_ring or EYE_RING, ring_r=1.25)
+        ref.free()
+    for sx in ((-1, 1) if not (s.head_stations and s.eye_fn is None) else ()):
         e = hc + Vector((sx * s.head_r * 0.72, -s.head_r * 0.35, s.head_r * 0.2))
         if s.eye_fn is not None:
             s.eye_fn(mb, e, sx, s, hc)

@@ -35,3 +35,10 @@ UW10Tuft Fork depth 4, high wander, 40% creeping, open tips.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image of Vermiporella (search empty). Only thin-section figures exist in the literature (e.g. Stolley 1893; Riding & Wray 1972 on Silurian Vermiporella): narrow (<1 mm) porous calcified tubes, curved, irregularly branching, tangled, partly creeping, forming crusts and small masses. No external view, side or top, exists; growth habit inferred.
+- r0: 6 stems forking 4 times, 40% creeping, high wander, open tips, pale lime colour: matches that description. Proportions 2 (as known), silhouette 1-2, anatomy 2 (pores are below render scale), colour 1 (inferred lime-grey).
+- r1: tubes slightly thicker (r 0.015 -> 0.019) so they read as lime tubes; the seabed tile draws a third of the stems (far 0.34), as its 22.7k tile was well above neighbours (10-17k).
+- Tris: specimen 22186 -> 22186; seabed tile 22704 -> 18244.
+- Unverified in-game. Verdict capped at improved (no external reference exists).

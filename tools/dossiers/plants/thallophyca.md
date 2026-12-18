@@ -36,3 +36,9 @@ UW10Tuft Fork: stubby fat branches with club tips (magnified).
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no reference image. Commons searches (genus, genus + "fossil", and related terms: Doushantuo phosphorite alga, Wengan biota) returned nothing or only unrelated files; web search found only text (see section 10 and below). Xiao & Knoll 1999 / Xiao 2004 (Weng'an phosphorite): Thallophyca ramosa, a pseudoparenchymatous thallus a few mm across, medulla and cortex, branching into stubby lobes with swollen growing tips.
+- r0: a few-mm stubby, lobed, red thallus forking 3x with club tips (drawn magnified). Proportions 2 (as described), silhouette 2 (inferred), anatomy 2, colour 1 (inferred). No change made.
+- Tris: spec 20550, tile 17352.
+- Unverified in-game. No reference image: verdict improved.

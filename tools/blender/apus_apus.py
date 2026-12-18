@@ -22,6 +22,7 @@ from mathutils import Vector  # noqa: E402
 
 import nh_birds_raptors_kit as kit  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_b2_quaternary_kit as qk  # noqa: E402
 
 NAME = "CommonSwift"
 SOOT = (0.11, 0.095, 0.085)
@@ -34,7 +35,7 @@ HR = (0.036, 0.040, 0.032)
 
 def head_color(co, n):
     # the pale throat patch under the chin
-    if co[2] < H.z - 0.012 and co[1] < H.y + 0.005 and abs(co[0]) < 0.022:
+    if co[2] < H.z - 0.008 and co[1] < H.y + 0.002 and abs(co[0]) < 0.018:
         return THROAT
     return SOOT
 
@@ -50,26 +51,50 @@ def wing_color(t, c, top):
     return col
 
 
+# head + body as one cigar-shaped loft: the broad, flat head is nearly as wide as the body and
+# runs into it with no neck; a tiny bill over a wide gape. (y, centre z, half width, up, down)
+TRUNK = [
+    (-0.172, 0.008, 0.012, 0.010, 0.010),
+    (-0.165, 0.010, 0.022, 0.017, 0.018),
+    (-0.152, 0.012, 0.031, 0.023, 0.026),
+    (-0.135, 0.012, 0.036, 0.027, 0.030),
+    (-0.115, 0.008, 0.039, 0.030, 0.034),
+    (-0.080, 0.002, 0.042, 0.033, 0.036),
+    (-0.020, 0.000, 0.043, 0.034, 0.036),
+    (0.040, 0.000, 0.037, 0.030, 0.031),
+    (0.090, 0.002, 0.025, 0.020, 0.021),
+    (0.120, 0.003, 0.015, 0.012, 0.012),
+]
+
+
+def trunk():
+    return qk.loft([((0, y, z), w, u, d) for y, z, w, u, d in TRUNK], sides=24, sub=4)
+
+
+def trunk_color(co, n):
+    if co[1] < -0.12:
+        return head_color(co, n)
+    return body_color(co, n)
+
+
 def body(b):
-    ys = [-0.12, -0.08, -0.02, 0.04, 0.09, 0.12]
-    rs = [0.032, 0.040, 0.042, 0.036, 0.024, 0.014]
-    b.add(nh.tube([(0, y, 0) for y in ys], rs, sides=16, scale_xy=(1.0, 0.85)), body_color)
-    b.add(nh.ellipsoid(tuple(H), HR, subdivisions=4), head_color)
+    b.add(trunk(), trunk_color)
     b.add(kit.tail_panel(0.10, 0.085, 0.016, 0.042, fork=0.55, thickness=0.008), SOOT)
 
 
 def details(mb):
-    bm, _ = kit.hooked_bill(H + Vector((0, -0.036, -0.004)), 0.012, 0.012, 0.014, hook=0.6)
-    mb.add(bm, (0.04, 0.04, 0.04), alpha=nh.HORN_ALPHA)
-    for sx in (-1, 1):
-        at = H + Vector((sx * 0.026, -0.024, 0.006))
-        nh.eye(mb, at, (sx * 0.85, -0.45, 0.15), 0.008, SOOT, iris=(0.08, 0.05, 0.03))
+    mb.add(qk.bill((0, -0.168, 0.008), 0.011, 0.008, 0.012, hook=0.6, taper=0.7), (0.04, 0.04, 0.04),
+           alpha=nh.HORN_ALPHA)
+    ref = trunk()
+    qk.fix_eyes(mb, ref, (0.2, -0.150, 0.018), 0.0056, SOOT, (0.06, 0.04, 0.03), ring=(0.05, 0.045, 0.04),
+                ring_r=1.15)
+    ref.free()
 
 
 WING = dict(
-    leading=((0.0, -0.045), (0.22, -0.055), (0.5, -0.025), (1.0, 0.20)),
-    chord=((0.0, 0.10), (0.22, 0.085), (0.6, 0.055), (0.9, 0.025), (1.0, 0.006)),
-    dihedral=((0.0, 0.0), (0.3, 0.008), (1.0, 0.0)),
+    leading=((0.0, -0.045), (0.4, -0.05), (1.0, 0.10)),
+    chord=((0.0, 0.09), (0.35, 0.07), (1.0, 0.008)),
+    dihedral=((0.0, 0.0), (0.3, 0.006), (1.0, -0.012)),
     thickness=((0.0, 0.02), (0.3, 0.01), (1.0, 0.003)),
     stations=24,
 )

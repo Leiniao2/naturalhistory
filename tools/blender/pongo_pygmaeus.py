@@ -3,54 +3,202 @@ Procedural Bornean orangutan (Pongo pygmaeus, Pleistocene to today; orangutans
 once ranged across mainland Southeast Asia and southern China) for map colonies.
 
 The largest tree-living animal, adult males about 1.4 m tall and 80-100 kg:
-extremely long arms (spanning over 2 m), short bowed legs, no tail, a bulging
-belly and long, shaggy orange-red hair. Shown on all fours with fists curled,
-and the grey face of a flanged male framed by broad cheek pads and a throat sac.
-Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
+extremely long arms (spanning over 2 m), short bowed legs, no tail, a pot belly
+and long, shaggy rust-red hair hanging from the arms and flanks. Shown on the
+ground as orangutans move there: on fists and on the curled edges of the feet,
+the trunk sloping up to heavy shoulders. The flanged male's ape face: flat and
+dished, small close-set eyes under a brow, a small flat nose, a jutting mouth
+with thick lips, broad cheek pads (flanges) framing it and a big throat sac.
+Own geometry (helpers from nh_neo_hominin.py). Faces -Y, pivot on the ground.
+
+--female: the adult female (PongoPygmaeusFemale.fbx, species.json femaleModel), also how
+unflanged males look: about half the male's weight (x0.82 linear), a bare, narrow face with no
+cheek pads and no throat sac.
 
 Usage:
-  blender --background --python tools/blender/pongo_pygmaeus.py -- [--render out.png]
+  blender --background --python tools/blender/pongo_pygmaeus.py -- [--female] [--render out.png]
 
 Output: Assets/Resources/Models/Species/PongoPygmaeus.fbx
 """
 
-import math  # noqa: F401
+import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mathutils import Vector  # noqa: E402,F401
+import bmesh  # noqa: E402
+from mathutils import Matrix, Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
-import nh_neo_quad as q  # noqa: E402
+from nh_neo_hominin import _frame_ellipsoid, _ik  # noqa: E402
+
+FEMALE = "--female" in sys.argv
+NAME = "PongoPygmaeusFemale" if FEMALE else "PongoPygmaeus"
+COAT = (0.38, 0.12, 0.03)       # deep rust-red hair (linear)
+COAT_DARK = (0.20, 0.06, 0.015)
+FACE = (0.17, 0.15, 0.14)     # dark grey-black bare skin
+HAIR, SKIN, SAC = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 
 
-def nose(mb, L, surf, size=0.022, col=(0.05, 0.04, 0.04)):
-    """Dark nose pad at the tip of the muzzle."""
-    p, _n = surf.hit(L.h(0.8, 0, 0.02), L.F)
-    mb.add(nh.ellipsoid(tuple(p), (size, size * 0.72, size * 0.72), subdivisions=2), col)
+def axis_loft(p0, p1, rows, sides=28):
+    """Tube along p0->p1 with egg sections: rows of (t, half-width, belly depth, back depth)."""
+    ax = (p1 - p0).normalized()
+    back = (Z - ax * Z.dot(ax)).normalized()     # the back side of the trunk (up, away from the belly)
+    bm = bmesh.new()
+    rings = []
+    for t, a, dbelly, dback in rows:
+        c = p0.lerp(p1, t)
+        ring = []
+        for k in range(sides):
+            u = k / sides * math.tau
+            sn = math.sin(u)
+            ring.append(bm.verts.new(c + X * a * math.cos(u) + back * (dback if sn > 0 else dbelly) * sn))
+        rings.append(ring)
+    for r0, r1 in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([r0[k], r0[j], r1[j], r1[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm, back
 
 
-def flanges(b, L):
-    s = L.s
-    HL = s.head_len
+def lock(b, top, down, ln, r, out=Vector((0, 0, 0))):
+    """A hanging lock of long hair (length, thickness and sway varied, so the fringe isn't a comb)."""
+    h = noise.noise(top * 37.0)
+    ln *= 0.75 + 0.6 * abs(h)
+    r *= 0.85 + 0.4 * abs(noise.noise(top * 53.0))
+    out = out + Vector((h * 0.4, noise.noise(top * 29.0) * 0.4, 0))
+    mid = top + down * ln * 0.5 + out * ln * 0.15
+    b.add(nh.tube([tuple(top), tuple(mid), tuple(top + down * ln + out * ln * 0.25)], [r, r * 0.85, r * 0.55], sides=8), HAIR)
+
+
+def head(b, hc, flanged):
+    """Ape face toward -Y: flat dished face, forward orbits under a brow, small flat nose, jutting
+    mouth with thick lips; the flanged male adds cheek pads and a throat sac."""
+    def P(x, y, z):
+        return hc + Vector((x, y, z))
+    k = 1.0 if flanged else 0.9
+    b.add(nh.ellipsoid(tuple(P(0, 0.03, 0.035 * k)), (0.080 * k, 0.090, 0.085 * k)), HAIR)        # cranium (high crown)
+    b.add(nh.ellipsoid(tuple(P(0, -0.045, -0.005)), (0.068 * k, 0.050, 0.080 * k)), SKIN)          # face: broad and flat
+    b.add(nh.tube([tuple(P(-0.058 * k, -0.082, 0.032)), tuple(P(0, -0.095, 0.040)), tuple(P(0.058 * k, -0.082, 0.032))],
+                  [0.014, 0.015, 0.014], sides=10), SKIN)                                               # brow over the orbits
+    b.add(nh.ellipsoid(tuple(P(0, -0.088, -0.010)), (0.022, 0.016, 0.040)), SKIN)                  # low flat nose bridge
+    b.add(nh.ellipsoid(tuple(P(0, -0.100, -0.036)), (0.026, 0.016, 0.016)), SKIN)                  # nose pad
+    b.add(nh.ellipsoid(tuple(P(0, -0.088, -0.080)), (0.058 * k, 0.055, 0.046)), SKIN)              # muzzle: jutting jaws
+    b.add(nh.ellipsoid(tuple(P(0, -0.130, -0.062)), (0.048 * k, 0.022, 0.020)), SKIN)              # upper lip (long, thick)
+    b.add(nh.ellipsoid(tuple(P(0, -0.124, -0.102)), (0.042 * k, 0.024, 0.022)), SKIN)              # lower lip, pouting
+    b.add(nh.ellipsoid(tuple(P(0, -0.080, -0.125)), (0.050 * k, 0.045, 0.030)), SKIN)              # chin and jaw
+    if flanged:
+        for sx in (-1, 1):   # cheek pads: tall flat ovals standing out either side, facing forward
+            yaw = Matrix.Rotation(math.radians(-sx * 4), 3, 'Z')
+            b.add(_frame_ellipsoid(P(sx * 0.098, -0.052, -0.020), (0.078, 0.030, 0.105), yaw @ X, yaw @ Y, Z), SKIN)
+        # throat sac: a broad bag draped from the chin over the chest, not a ball
+        b.add(_frame_ellipsoid(P(0, -0.035, -0.175), (0.125, 0.075, 0.095), X, Vector((0, 1, 0.5)).normalized(),
+                               Vector((0, -0.5, 1)).normalized()), SAC)
+        b.add(nh.ellipsoid(tuple(P(0, -0.110, -0.160)), (0.050, 0.030, 0.050)), HAIR)             # beard
+    else:
+        for sx in (-1, 1):
+            b.add(nh.ellipsoid(tuple(P(sx * 0.065, -0.040, -0.030)), (0.022, 0.030, 0.040)), SKIN)  # cheeks
+    return [P(sx * 0.026 * k, -0.098, 0.012) for sx in (-1, 1)]
+
+
+def build():
+    b = nh.MeshBuilder()
+    flanged = not FEMALE
+    m = 1.0 if flanged else 0.85            # the male's heavier shoulders and trunk
+    p0, p1 = Vector((0, 0.26, 0.50)), Vector((0, -0.14, 0.84))
+    rows = [(-0.10, 0.10, 0.09, 0.09), (0.08, 0.15, 0.13, 0.10), (0.33, 0.19, 0.19, 0.11),
+            (0.58, 0.21 * m, 0.17, 0.12), (0.80, 0.23 * m, 0.14, 0.14 * m), (1.00, 0.22 * m, 0.11, 0.16 * m),
+            (1.10, 0.13, 0.08, 0.12 * m)]
+    trunk, back = axis_loft(p0, p1, rows)
+    b.add(trunk, HAIR)
+    ax = (p1 - p0).normalized()
+    # short thick neck, the head hanging forward and low between the shoulders
+    hc = Vector((0, -0.31, 0.93))
+    b.add(nh.tube([tuple(p1 + back * 0.04), tuple(hc + Vector((0, 0.06, -0.03)))], [0.11 * m, 0.08], sides=14), HAIR)
+    eyes = head(b, hc, flanged)
+    # arms: very long, nearly straight, coming down to fists on the ground
+    lu, lf = 0.40, 0.39
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(L.h(0.40, sx * 0.52, 0.0), (0.022, 0.045, 0.065)), s.skin)
-    b.add(nh.ellipsoid(L.h(0.50, 0, -0.50), (0.08, 0.07, 0.06)), s.coat)  # throat sac
+        J = p1 + X * sx * 0.20 * m - back * 0.02
+        b.add(nh.ellipsoid(tuple(J + Z * 0.02), (0.085 * m, 0.10 * m, 0.09 * m)), HAIR)   # shoulder mass
+        G = Vector((sx * 0.32, -0.27, 0.055))
+        W = G + Vector((0, 0.01, 0.075))
+        E = _ik(J, W, lu, lf, Vector((sx * 0.6, 0.8, 0)).normalized())
+        b.add(nh.tube([tuple(J), tuple(J.lerp(E, 0.5)), tuple(E), tuple(E.lerp(W, 0.5)), tuple(W)],
+                      [0.068 * m, 0.060 * m, 0.052 * m, 0.050 * m, 0.040], sides=14), HAIR)
+        # fist: long fingers curled under, walked on the backs of the knuckles
+        b.add(_frame_ellipsoid(G + Vector((0, -0.01, 0.02)), (0.050, 0.065, 0.052), X, Y, Z), SKIN)
+        for i in range(4):
+            kx = sx * (-0.030 + 0.020 * i)
+            b.add(nh.ellipsoid(tuple(G + Vector((kx, -0.055, -0.012))), (0.014, 0.018, 0.016)), SKIN)
+        b.add(nh.tube([tuple(G + Vector((-sx * 0.035, -0.02, 0.03))), tuple(G + Vector((-sx * 0.045, -0.05, 0.0)))],
+                      [0.014, 0.010], sides=8), SKIN)                                              # short thumb
+        # long hair hanging from the arm like a curtain
+        for f in (0.10, 0.22, 0.34, 0.46, 0.58, 0.70, 0.82):
+            top = J.lerp(E, f / 0.5) if f < 0.5 else E.lerp(W, (f - 0.5) / 0.5)
+            for side in (Vector((sx * 0.8, 0.6, 0)), Vector((sx * 0.1, 1.0, 0))):   # outer and back of the arm
+                out = side.normalized()
+                lock(b, top + out * 0.045, Vector((0, 0.25, -1)).normalized(), 0.24 - 0.12 * f, 0.036, out)
+    # legs: short and bowed, knees out, feet hooked on their curled edges
+    lt, ls = 0.27, 0.25
+    for sx in (-1, 1):
+        H = p0 + X * sx * 0.12 - Z * 0.02
+        F = Vector((sx * 0.25, 0.30, 0.06))
+        K = _ik(H, F, lt, ls, Vector((sx, -0.6, 0.2)).normalized())
+        b.add(nh.tube([tuple(H), tuple(K), tuple(F)], [0.075, 0.058, 0.042], sides=14), HAIR)
+        fw = Vector((-sx * 0.25, -1, 0)).normalized()
+        b.add(_frame_ellipsoid(F + fw * 0.05 + Vector((0, 0, -0.015)), (0.045, 0.095, 0.035),
+                               fw.cross(Z).normalized(), fw, Z), SKIN)                             # long foot
+        for i in range(4):   # toes curled down and back: a hooked foot
+            base = F + fw * 0.13 + fw.cross(Z).normalized() * (0.025 - 0.016 * i) * -sx + Vector((0, 0, -0.01))
+            b.add(nh.tube([tuple(base), tuple(base + fw * 0.025 - Z * 0.025), tuple(base - Z * 0.04 - fw * 0.005)],
+                          [0.012, 0.011, 0.009], sides=8), SKIN)
+        b.add(nh.tube([tuple(F + fw * 0.02 - fw.cross(Z).normalized() * sx * 0.04), tuple(F + fw * 0.06 + Vector((-sx * 0.07, 0, -0.03)))],
+                      [0.014, 0.010], sides=8), SKIN)                                              # short big toe
+        lock(b, H.lerp(K, 0.5) + Vector((sx * 0.05, 0.03, 0)), -Z, 0.13, 0.03, Vector((sx, 0, 0)))
+    # shaggy fringe hanging from the flanks and belly
+    for i in range(12):
+        t = 0.10 + 0.07 * i
+        c = p0.lerp(p1, t)
+        for sx in (-1, 1):
+            lock(b, c + X * sx * 0.17 - back * 0.06, Vector((sx * 0.25, 0, -1)).normalized(), 0.16, 0.04, X * sx)
+        if 2 <= i <= 6:
+            lock(b, c - back * 0.16, -Z, 0.10, 0.045)
+    fused = b.fuse(voxel=0.0075, smooth=10, smooth_factor=0.5, max_tris=17000)
+    col = fused.loops.layers.color.get("Col")
+    for f in fused.faces:
+        for l in f.loops:
+            t = l[col]
+            p = l.vert.co
+            hair = nh.lerp(COAT, COAT_DARK, 0.6 * max(0.0, noise.noise(p * 14)) + 0.25 * nh.smoothstep(0.5, 0.1, p.z))
+            c = nh.lerp(FACE, hair, min(1.0, t[0]))
+            if t[2] > 0.5:   # throat sac: dark skin under sparse hair
+                c = nh.lerp(FACE, COAT_DARK, 0.45)
+            c = nh.lerp(c, nh.lerp(c, (0, 0, 0), 0.3), 0.3 * max(0.0, noise.noise(p * 40)))
+            l[col] = (c[0], c[1], c[2], 1.0)
+    mb = nh.MeshBuilder()
+    from mathutils.bvhtree import BVHTree
+    tree = BVHTree.FromBMesh(fused)
+    for e in eyes:   # small, close-set, forward-facing eyes sunk under the brow
+        hit, nrm, _i, _d = tree.ray_cast(e + Vector((0, -0.2, 0)), Vector((0, 1, 0)))
+        at = (hit + Vector((0, 0.006, 0))) if hit is not None else e
+        nh.eye(mb, at, Vector((0, -1, 0)), 0.0135, FACE, iris=(0.16, 0.08, 0.03))
+    for sx in (-1, 1):   # nostrils
+        hit, _n, _i, _d = tree.ray_cast(hc + Vector((sx * 0.010, -0.3, -0.040)), Vector((0, 1, 0)))
+        if hit is not None:
+            mb.add(nh.ellipsoid(tuple(hit + Vector((0, 0.002, 0))), (0.006, 0.004, 0.004), subdivisions=2), (0.02, 0.015, 0.015))
+    mb.add(fused)
+    obj = mb.to_object(NAME)
+    if FEMALE:
+        obj.data.transform(Matrix.Scale(0.82, 4))
+    nh.ground_to_zero(obj)
+    top = max(v.co.z for v in obj.data.vertices)
+    print(f"{NAME}: height {top:.3f}, hip ~ {0.48 * (0.82 if FEMALE else 1) / top:.2f}")
+    return obj
 
-
-SPEC = q.Spec(
-    name="PongoPygmaeus",
-    leg_f=0.62, leg_h=0.34, length=0.40, girth=(0.20, 0.22), belly=1.2,
-    leg_r=(0.055, 0.06), leg_taper=0.65, foot="knuckle", stride=0.12,
-    neck_len=0.08, neck_angle=30, neck_r=(0.14, 0.12),
-    head_len=0.22, head_r=(0.11, 0.11), snout_r=(0.075, 0.07), head_pitch=0, cranium=1.1, eye_t=0.48, eye_u=0.30,
-    ears="none",
-    tail_len=0.0,
-    coat=(0.70, 0.32, 0.10), dark=(0.50, 0.20, 0.06), pale=(0.78, 0.42, 0.16), skin=(0.36, 0.32, 0.30),
-    pattern=q.face((0.36, 0.32, 0.30), 0.45),
-    extra=flanges,
-    shag=0.02, voxel=0.012, max_tris=9000,
-)
 
 if __name__ == "__main__":
-    q.main(SPEC)
+    nh.run(build, NAME, ground=(0.45, 0.42, 0.30), views=((35, 20), (-90, 5), (0, 10)))

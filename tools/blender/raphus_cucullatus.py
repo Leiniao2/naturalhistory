@@ -47,7 +47,7 @@ FACE = (0.86, 0.83, 0.77)        # bare, pale facial skin
 BILL = (0.80, 0.80, 0.54)        # pale greenish-yellow
 BILL_BASE = (0.66, 0.66, 0.56)   # yellowish-grey where it meets the face
 SHEATH = (0.20, 0.20, 0.17)      # the darker, blackish sheath near the base
-HOOK = (0.80, 0.52, 0.42)        # pinkish-red tinge of the hooked tip
+HOOK = (0.88, 0.78, 0.42)        # yellowish horn of the hooked tip
 CLAW = (0.05, 0.045, 0.04)
 IRIS = (0.94, 0.91, 0.70)        # pale yellow-white
 PUPIL = (0.015, 0.012, 0.01)
@@ -90,7 +90,7 @@ def bill(b, s, bb):
     straight forward, swelling a little before the tip, which bends down into a strong hook."""
     L = s.beak_len
     keys = [(0.0, 0.0, 0.56), (0.25, -0.012, 0.48), (0.5, -0.026, 0.41), (0.7, -0.036, 0.37),
-            (0.82, -0.046, 0.36), (0.9, -0.072, 0.31), (0.95, -0.11, 0.22), (0.97, -0.15, 0.1)]
+            (0.82, -0.046, 0.36), (0.9, -0.08, 0.32), (0.95, -0.13, 0.24), (0.965, -0.19, 0.1)]
     rows = kit.catmull([(0.0, -L * y, z * L / 0.3, r * s.beak_h) for y, z, r in keys], 4)
     pts = [bb + Vector(r[:3]) for r in rows]
     radii = [max(s.voxel * 1.2, r[3]) for r in rows]
@@ -99,11 +99,11 @@ def bill(b, s, bb):
 
 SPEC = nb.Spec(
     name="RaphusCucullatus",
-    body=(0.30, 0.40, 0.32), body_z=0.62, body_pitch=8,
-    neck_len=0.22, neck_r=0.13, neck_lean=25, head_r=0.13,
+    body=(0.29, 0.42, 0.30), body_z=0.62, body_pitch=8,
+    neck_len=0.29, neck_r=0.12, neck_lean=25, head_r=0.13,
     beak_len=0.31, beak_h=0.17, beak_w=0.095,
     leg_len=0.34, leg_r=0.05, thigh_r=0.12, toe_len=0.11,
-    wing=0.10, tail=0.14,
+    wing=0.14, tail=0.14,
     plumage=FLANK, back=BACK, pale=BELLY, head_col=HEAD,
     wing_col=WING,
     beak_col=(0.80, 0.78, 0.55), leg_col=(0.88, 0.72, 0.22), eye_r=0.024, eye_fn=eye, beak_fn=bill, shaggy=0.8,

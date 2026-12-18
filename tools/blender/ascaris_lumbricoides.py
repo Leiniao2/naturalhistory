@@ -17,8 +17,8 @@ import nh_edicam as ec  # noqa: E402
 import nh_b3_nematodes_minor_worm as wm  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-BODY = (0.93, 0.76, 0.68)
-BODY_M = (0.90, 0.72, 0.62)
+BODY = (0.95, 0.85, 0.77)   # creamy white-pink (photos: Ascaris_lumbricoides.jpeg, adult worms png)
+BODY_M = (0.93, 0.82, 0.74)
 LINE = (0.99, 0.93, 0.86)
 LIP = (0.80, 0.56, 0.50)
 
@@ -43,12 +43,12 @@ def lips(mb, frame, r):
 
 def build():
     mb = nh.MeshBuilder()
-    R = 0.055
+    R = 0.03    # L/W ~40 (20-35 cm x 3-6 mm)
     ctrl = [Vector((0.25 * math.sin(i * 0.9), -1.1 + i * 0.32, 0.0)) for i in range(8)]
     _, fr = wm.worm(mb, ctrl, lambda t: R * wm.taper(t, 0.08, 0.14, 0.5, 0.25), painter(BODY), rings=200, sides=12)
     lips(mb, fr, R * 0.5)
     # the male: smaller, tail curled into a hook
-    Rm = 0.04
+    Rm = 0.022
     ctrl = [Vector((0.34 + 0.12 * math.sin(i * 1.2 + 1.0), -0.85 + i * 0.27, 0.01)) for i in range(6)]
     end = ctrl[-1]
     ctrl += [end + Vector((0.08, 0.10, 0)), end + Vector((0.18, 0.06, 0)), end + Vector((0.16, -0.04, 0))]

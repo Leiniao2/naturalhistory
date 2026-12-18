@@ -46,8 +46,8 @@ EYE = (-0.375, 0.078)            # big eye high on the head, close to the snout
 # Side-view outline: a straight back from the snout up to the dorsal fin, a deep keel of a belly.
 TOP = [(-0.50, 0.060), (-0.48, 0.072), (-0.45, 0.088), (-0.30, 0.130), (-0.10, 0.168), (0.06, 0.195),
        (0.13, 0.198), (0.22, 0.165), (0.30, 0.088), (0.34, 0.068), (0.37, 0.064)]
-BOT = [(-0.50, 0.054), (-0.48, 0.034), (-0.44, 0.000), (-0.38, -0.060), (-0.30, -0.130), (-0.16, -0.198),
-       (-0.02, -0.212), (0.10, -0.192), (0.20, -0.140), (0.28, -0.080), (0.33, -0.062), (0.37, -0.058)]
+BOT = [(-0.50, 0.054), (-0.48, 0.034), (-0.44, 0.002), (-0.38, -0.052), (-0.30, -0.112), (-0.16, -0.170),
+       (-0.02, -0.182), (0.10, -0.168), (0.20, -0.128), (0.28, -0.078), (0.33, -0.062), (0.37, -0.058)]
 
 
 def top(y):
@@ -64,8 +64,8 @@ def width(y):
 
 # The black bars: (y where the bar meets the back, half-width there, how far down the flank it hangs
 # as a fraction of the half height below the back, lean backward per unit of depth)
-BARS = [(-0.335, 0.030, 0.55, 0.10), (-0.165, 0.042, 0.95, 0.12), (0.005, 0.044, 1.00, 0.10),
-        (0.165, 0.040, 0.85, 0.06), (0.322, 0.020, 0.60, 0.0)]
+BARS = [(-0.335, 0.028, 0.45, 0.10), (-0.165, 0.040, 0.72, 0.12), (0.005, 0.042, 0.78, 0.10),
+        (0.165, 0.038, 0.65, 0.06), (0.322, 0.020, 0.50, 0.0)]
 
 
 def bar_amount(y, z):
@@ -76,7 +76,7 @@ def bar_amount(y, z):
     for yb, half, reach, lean in BARS:
         if down > reach + 0.1:
             continue
-        taper = max(0.0, 1.0 - down / reach) ** 0.8   # wedge: wide at the back, pointed below
+        taper = max(0.0, 1.0 - down / reach) ** 0.5   # blotchy wedge: broad, rounding off below
         hw = half * taper
         dy = abs(y - (yb + lean * down * hz))
         best = max(best, 1.0 - nh.smoothstep(hw - 0.006, hw + 0.004, dy))
@@ -127,7 +127,7 @@ def build():
         u = i / 20
         y = y_a + (y_b - y_a) * u
         base.append((0.0, y, top(y) - 0.012))
-        h = 0.035 + 0.085 * math.sin(min(1.0, u * 1.25) * math.pi * 0.62) ** 1.3
+        h = 0.025 + 0.055 * math.sin(min(1.0, u * 1.25) * math.pi * 0.62) ** 1.3   # small, set far back
         h *= 1.0 - 0.75 * nh.smoothstep(0.82, 1.0, u)
         edge.append((0.0, y + 0.07 * u * u + 0.02, top(y) + h))
     fish.fin(mb, base, edge, **edge_fin(base, edge, 6, 0.62))
@@ -144,7 +144,7 @@ def build():
         u = i / 24
         y = y_a + (y_b - y_a) * u
         base.append((0.0, y, bot(y) + 0.012))
-        h = 0.03 + 0.11 * math.sin(min(1.0, u * 1.15) * math.pi * 0.66) ** 1.2
+        h = 0.025 + 0.085 * math.sin(min(1.0, u * 1.15) * math.pi * 0.66) ** 1.2
         h *= 1.0 - 0.8 * nh.smoothstep(0.85, 1.0, u)
         edge.append((0.0, y + 0.08 * u * u + 0.015, bot(y) - h))
     fish.fin(mb, base, edge, **edge_fin(base, edge, 6, 0.58))
@@ -174,7 +174,7 @@ def build():
         zp = -0.065
         x = fish.surface_x(top, bot, width, -0.25, zp)
         base = [(sx * x, -0.255, zp + 0.025 - 0.05 * u) for u in (i / 5 for i in range(6))]
-        edge = [(sx * (x + 0.04), -0.15 + 0.03 * math.sin(math.pi * u), zp + 0.02 - 0.07 * u) for u in (i / 5 for i in range(6))]
+        edge = [(sx * (x + 0.022), -0.185 + 0.02 * math.sin(math.pi * u), zp + 0.02 - 0.045 * u) for u in (i / 5 for i in range(6))]
         fish.fin(mb, base, edge, lambda u, v, co: nh.lerp(SILVER, (0.86, 0.84, 0.66), v), rows=3, th0=0.008, th1=0.003)
 
     ex = fish.surface_x(top, bot, width, *EYE)

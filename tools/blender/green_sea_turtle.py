@@ -39,11 +39,11 @@ SHELL_OLIVE = (0.28, 0.27, 0.12)
 SHELL_BROWN = (0.27, 0.17, 0.08)
 SHELL_AMBER = (0.62, 0.42, 0.14)
 SHELL_DARK = (0.12, 0.08, 0.04)
-SEAM = (0.78, 0.70, 0.46)
+SEAM = (0.66, 0.57, 0.36)       # thin, muted seams (photos), not a bright grid
 PLASTRON = (0.88, 0.80, 0.52)
 SKIN_DARK = (0.20, 0.15, 0.09)
 SKIN_MID = (0.34, 0.27, 0.15)
-SKIN_EDGE = (0.86, 0.80, 0.62)
+SKIN_EDGE = (0.72, 0.62, 0.40)  # yellowish scale edges (was near-white, read blotchy)
 SKIN_UNDER = (0.80, 0.76, 0.62)
 BEAK = (0.18, 0.15, 0.11)
 EYE = (0.03, 0.03, 0.03)
@@ -168,7 +168,7 @@ def scute_colour(x, y):
     # dark speckles
     speck = noise.noise(p * 38.0 + Vector((0, 0, 3.0)))
     c = nh.lerp(c, SHELL_DARK, nh.smoothstep(0.32, 0.5, speck) * 0.8)
-    return nh.lerp(c, SEAM, groove * 0.9)
+    return nh.lerp(c, SEAM, nh.smoothstep(0.45, 1.0, groove) * 0.75)
 
 
 def build_shell():

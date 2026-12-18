@@ -35,3 +35,9 @@ UW10Tuft Fork with lime colour.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no reference image. Commons searches (genus, genus + "fossil", and related terms: Palaeoporella variabilis) returned nothing or only unrelated files; web search found only text (see section 10 and below). Stolley 1893; Wray 1977 (Calcareous Algae): Palaeoporella variabilis, Ordovician-Silurian udoteacean, branching lime-coated cylindrical segments 1-2 mm thick with dense fine medullary/cortical pores; known from thin sections.
+- r0: a small branching bush of lime-coated forking branches with rounded tips. Proportions 2 (as described), silhouette 2 (inferred), anatomy 2, colour 1 (inferred). No change made.
+- Tris: spec 20550, tile 17352.
+- Unverified in-game. No reference image: verdict improved.

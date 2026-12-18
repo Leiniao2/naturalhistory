@@ -36,3 +36,11 @@ UW10Tuft Fork: 6 banded tubes forking 3 times, open tips.
 
 ## 11. Data problems
 FIXED tint #5A8A40 -> #9A8A68.
+
+## Model-iterate 2026-12-17
+- Refs: Walcott 1919/1924 Smithsonian Misc. Coll. plates of Dalyia racemata (Commons, flattened lateral views, two plates); aff. Dalyia life restoration (Eager Formation, by Saureal, Commons) - single stalk from an attachment, branching dichotomously, open tube tips.
+- r0: 6 stems branching from the very foot at 30 deg into a low bush, W/H c. 1.3. The plates show one slender stalk bare for 40-50% of the height, then repeated narrow forks into a broom of fine twigs, W/H c. 0.5-0.7. Proportions 1, silhouette 0, anatomy 1.
+- r1: 2 stems depth 4 (fork too low). r2: depth 3, len 0.52, shrink 0.7 - bare stalk right but too few twigs.
+- r3: 2 stalks, len 0.5, shrink 0.7, depth 5, spread 25 deg, lean 0.12: bare stalk c. 40% of height, c. 30 twig tips; W/H c. 0.6. Proportions 2, silhouette 2, anatomy 2, colour 1 (inferred brown, banded tubes).
+- Tris: specimen 23726 -> 23150; seabed tile 12312 -> 16988.
+- Unverified in-game. No top view exists; inferred radial from the restoration.

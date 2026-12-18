@@ -43,7 +43,8 @@ def col(p, n):
 
 
 def mussel(mb, m, rnd):
-    sh.clam(mb, m, OUT, 0.11, col, peak=(-0.3, 0.02), power=0.55, gape=math.radians(4), hinge=(0.0, 0.18))
+    sh.clam(mb, m, OUT, 0.11, col, peak=(-0.3, 0.02), power=0.55, gape=math.radians(4), hinge=(0.0, 0.18),
+            n_r=6, n_a=40)
     # mantle fringe at the rounded posterior gape
     pts = [m @ Vector((0.0, 0.25 + 0.2 * math.cos(a), 0.02 + 0.17 * math.sin(a))) for a in
            [math.radians(x) for x in range(-50, 51, 10)]]

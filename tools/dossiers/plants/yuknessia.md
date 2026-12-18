@@ -36,3 +36,10 @@ UW10Tuft Simple: 14 banded open tubes from a basal bulb studded with small cones
 
 ## 11. Data problems
 FIXED tint #5A8A48 -> #A09070 (tan tube).
+
+## Model-iterate 2026-12-17
+- Refs: Commons "Yuknessia simplex" museum slab (two pieces; the fossil is too faint to measure). Walcott 1919/1924 plate (Commons, Smithsonian Misc. Coll. 1924, 14740828896) figs 1, 1a, 1b: a central bulb studded with small knobs, the tubes radiating from it over 120-180 deg like a pom-pom, slightly curved, length c. 2-3x the bulb's diameter. LoDuca et al. 2015 (Palaeontology) reinterpret it as a pterobranch colony with tubes radiating from a central bulb covered in cones.
+- r0: 14 straight tubes in a near-vertical tuft (spread c. 40 deg) on a small bulb. Proportions 1, silhouette 0 (vase, not radial pom-pom), anatomy 2.
+- r1: lean 0.95 - still a vase. r2: 22 tubes, len 0.62, lean 1.7, wander 0.35, droop 0.12, bulb radius 0.12 s: tubes radiate 120-160 deg, slightly curved; top view a starburst round the bulb. Proportions 2, silhouette 2, anatomy 2; colour 1 (inferred tan).
+- Tris: specimen 16530 -> 22254; seabed tile 8180 -> 14104 (within the 8-25k range of neighbours).
+- Unverified in-game. Plate caption not in the image: figure identification is inferred.

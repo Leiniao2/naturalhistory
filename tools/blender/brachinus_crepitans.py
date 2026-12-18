@@ -43,14 +43,15 @@ LIGHT_DIR = Vector((-0.45, -0.55, 0.70)).normalized()
 
 BASE = 0.075                     # underside of the body above the ground
 EL_Y0, EL_Y1 = -0.17, 0.36       # elytra base and their square-cut tip
-EL_W, EL_H = 0.15, 0.10          # half width and height of the closed elytra
+EL_W, EL_H = 0.19, 0.12          # half width and height of the closed elytra (2026-12-17: was 0.15, 0.10)
 STRIAE = 8                       # grooves per elytron
 
 
 def el_row(t):
     """Elytra cross-section at t (0 base .. 1 tip): (y, centre z, half width, half height)."""
     y = EL_Y0 + (EL_Y1 - EL_Y0) * t
-    w = EL_W * (0.80 + 0.20 * math.sin(math.pi * min(1.0, 0.25 + t * 0.9)) ** 0.6) * (1.0 - 0.18 * t ** 3)
+    # widest behind the middle (Commons dorsal photo), was widest near the base
+    w = EL_W * (0.72 + 0.28 * math.sin(math.pi * min(1.0, t * 0.83)) ** 0.6) * (1.0 - 0.18 * t ** 3)
     h = EL_H * (0.75 + 0.25 * math.sin(math.pi * min(1.0, 0.15 + t)) ** 0.5) * (1.0 - 0.25 * t ** 4)
     return y, BASE + 0.045, w, h
 
@@ -130,7 +131,7 @@ def build():
     for k in range(9):
         t = k / 8
         y = pc.y - 0.105 + 0.21 * t
-        w = 0.098 * (0.78 + 0.32 * math.sin(math.pi * min(1.0, 0.15 + t * 1.15)) ** 0.7 - 0.12 * t * t)
+        w = 0.074 * (0.78 + 0.32 * math.sin(math.pi * min(1.0, 0.15 + t * 1.15)) ** 0.7 - 0.12 * t * t)  # was 0.098
         rows.append((0, y, pc.z - 0.006 * math.sin(t * math.pi), w, 0.050 * (0.85 + 0.15 * math.sin(math.pi * t))))
     parts.append((kit.Spine(rows, steps=2).mesh(sides=20, power=2.4), HEAD))
     # neck and head with jaws

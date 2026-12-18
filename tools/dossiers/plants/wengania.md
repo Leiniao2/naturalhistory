@@ -36,3 +36,9 @@ UW10Wengania: fused lobes with a Worley-cell surface (packed cells), magnified.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no reference image. Commons searches (genus, genus + "fossil", and related terms: Wengan biota) returned nothing or only unrelated files; web search found only text (see section 10 and below). Zhang et al. 1998 / Xiao & Knoll 1999 (Weng'an): Wengania globosa, globose to lobate clusters well under 1 mm of tightly packed cells a few microns across.
+- r0: fused globose lobes with a packed-cell (Worley) surface, dark red, drawn magnified. Proportions 2 (as described), silhouette 2 (inferred), anatomy 2, colour 1 (inferred). No change made.
+- Tris: spec 36774, tile 10000.
+- Unverified in-game. No reference image: verdict improved.

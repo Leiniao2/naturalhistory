@@ -79,7 +79,8 @@ def fuzz_col(base, light, dark, scale=38.0):
 
 # ---------------------------------------------------------------- body
 
-def build_head(mb):
+def build_head(mb, holoptic=False):
+    """holoptic (drone, opt-in): the huge compound eyes wrap up and meet on the crown."""
     # heart-shaped from the front: wide at the eyes, narrowing to the mouth
     def heart(n):
         return 1.0 - 0.18 * max(0.0, -n.z) * (1.0 - abs(n.x))
@@ -95,7 +96,11 @@ def build_head(mb):
         def eye_col(co, n):
             return nh.lerp(EYE, EYE_SHEEN, max(0.0, n.z) * 0.6 + max(0.0, -n.y) * 0.3)
 
-        mb.add(nh.uv_ellipsoid(c, (0.040, 0.050, 0.085), 10, 8), eye_col)
+        if holoptic:
+            c = HEAD + Vector((s * 0.050, 0.000, 0.048))
+            mb.add(nh.uv_ellipsoid(c, (0.064, 0.074, 0.118), 12, 10), eye_col)
+        else:
+            mb.add(nh.uv_ellipsoid(c, (0.040, 0.050, 0.085), 10, 8), eye_col)
     # pale hairy face patch and mandibles
     face = nh.uv_ellipsoid(HEAD + Vector((0, -0.045, 0.000)), (0.055, 0.025, 0.058), 12, 8)
     fuzz_displace(face, 0.008, 45.0)
@@ -105,7 +110,10 @@ def build_head(mb):
                        [0.011, 0.006], sides=5), HEAD_COL)
     # three ocelli on the crown
     for x, y in ((0.0, -0.01), (-0.022, 0.012), (0.022, 0.012)):
-        mb.add(nh.uv_ellipsoid(HEAD + Vector((x, y, 0.104)), (0.009, 0.009, 0.007), 6, 4), EYE_SHEEN)
+        z = 0.104
+        if holoptic:          # pushed forward and down onto the face by the eyes
+            y, z = y - 0.06, 0.07
+        mb.add(nh.uv_ellipsoid(HEAD + Vector((x, y, z)), (0.009, 0.009, 0.007), 6, 4), EYE_SHEEN)
     # elbowed antennae: scape up and forward, flagellum bending down and out
     for s in (-1, 1):
         base = HEAD + Vector((s * 0.020, -0.055, 0.035))
@@ -116,27 +124,37 @@ def build_head(mb):
                        [0.008, 0.008, 0.006], sides=5), HEAD_COL)
 
 
-def build_thorax(mb):
+def build_thorax(mb, scale=1.0, fuzz=(FUZZ, FUZZ_LIGHT, FUZZ_DARK)):
     # thorax, neck and petiole fused into one soft lump, then given a matted pile
     fb = nh.MeshBuilder()
-    fb.add(nh.uv_ellipsoid(THORAX, (0.125, 0.140, 0.125), 16, 12), FUZZ)
+    fb.add(nh.uv_ellipsoid(THORAX, (0.125 * scale, 0.140 * scale, 0.125 * scale), 16, 12), FUZZ)
     fb.add(nh.uv_ellipsoid(HEAD.lerp(THORAX, 0.55), (0.042, 0.042, 0.042), 8, 6), FUZZ)
     fb.add(nh.uv_ellipsoid(THORAX.lerp(ABD_START, 0.8), (0.035, 0.040, 0.035), 8, 6), FUZZ)
     body = fb.fuse(voxel=0.024, smooth=4)
     fuzz_displace(body, 0.011, 58.0)
-    mb.add(body, fuzz_col(FUZZ, FUZZ_LIGHT, FUZZ_DARK))
+    mb.add(body, fuzz_col(*fuzz))
 
 
-def build_abdomen(mb):
+def build_abdomen(mb, length=ABD_LEN, radius=0.150, taper=0.30, sting=True, drop=0.10,
+                  amber=(AMBER, AMBER_DEEP), dark_from=4, band_dark=BAND_DARK, pale_band=True, start=ABD_START,
+                  blunt=False):
+    """Defaults: the worker. Queen and drone (opt-in) change the length, girth, taper and bands."""
+    ABD_LEN = length
+    ABD_START = start
+    AMBER, AMBER_DEEP = amber
+    BAND_DARK = band_dark
     n_seg = 6
     steps = 36
     pts, radii = [], []
     for i in range(steps + 1):
         t = i / steps
-        pts.append(ABD_START + Vector((0.0, t * ABD_LEN, -0.10 * t * t)))
+        pts.append(ABD_START + Vector((0.0, t * ABD_LEN, -drop * t * t)))
         phase = (t * n_seg) % 1.0
         step = 1.0 - 0.07 * nh.smoothstep(0.75, 1.0, phase)  # overlapping tergite edges
-        r = 0.150 * math.sin(math.pi * (0.14 + t * 0.86)) ** 0.7 * (1.0 - 0.30 * t)  # tapers to the tip
+        if blunt:   # drone: a broad, round-ended abdomen
+            r = radius * math.sin(math.pi * (0.14 + t * 0.86)) ** 0.45 * (1.0 - taper * t)
+        else:
+            r = radius * math.sin(math.pi * (0.14 + t * 0.86)) ** 0.7 * (1.0 - taper * t)  # tapers to the tip
         radii.append(r * step)
     radii[0] = 0.04
     radii[-1] = 0.0
@@ -154,10 +172,10 @@ def build_abdomen(mb):
         if t < 0.06:
             return front(co, n)
         amber = nh.lerp(AMBER, AMBER_DEEP, min(1.0, seg * 0.22))
-        if phase < 0.18 and seg >= 1:
+        if phase < 0.18 and seg >= 1 and pale_band:
             c = pile(co, n)                      # pale hair band at the segment front
         elif phase < 0.70:
-            c = nh.lerp(amber, BAND_DARK, 0.85 if seg >= 4 else 0.0)
+            c = nh.lerp(amber, BAND_DARK, 0.85 if seg >= dark_from else 0.0)
         else:
             c = BAND_DARK                        # brown-black hind margin
         f = fbm(co * 60.0)
@@ -167,11 +185,16 @@ def build_abdomen(mb):
     mb.add(abd, col)
     # sting tip
     end = pts[-1]
-    mb.add(nh.tube([end + Vector((0, -0.03, 0.006)), end + Vector((0, 0.025, -0.008))], [0.008, 0.002], sides=4),
+    if sting:
+        mb.add(nh.tube([end + Vector((0, -0.03, 0.006)), end + Vector((0, 0.025, -0.008))], [0.008, 0.002], sides=4),
            BAND_DARK)
 
 
 def leg(mb, points, radii, color=LEG):
+    return leg_(mb, points, radii, color)
+
+
+def leg_(mb, points, radii, color=LEG):
     """Segmented leg: a slim tube per segment with darker rounded joints and a blunt foot."""
     for a, b, ra, rb in zip(points, points[1:], radii, radii[1:]):
         mb.add(nh.tube([a, b], [ra, rb], sides=5), color)
@@ -179,7 +202,11 @@ def leg(mb, points, radii, color=LEG):
         mb.add(nh.uv_ellipsoid(p, (r * 1.25,) * 3, 5, 3), LEG_JOINT)
 
 
-def build_legs(mb):
+def build_legs(mb, pollen=True, reach=1.0):
+    """pollen=False (queen, drone: opt-in) leaves off the pollen loads; reach stretches the legs."""
+    def leg(mb, points, radii, color=LEG):
+        p0 = points[0]
+        leg_(mb, [p0 + (p - p0) * reach for p in points], radii, color)
     for s in (-1, 1):
         # front legs tucked forward under the head
         hip = THORAX + Vector((s * 0.040, -0.075, -0.095))
@@ -198,7 +225,8 @@ def build_legs(mb):
         foot = ankle + Vector((s * 0.005, 0.085, -0.010))
         leg(mb, [hip, knee, ankle, foot], [0.012, 0.010, 0.012, 0.006])
         basket = knee.lerp(ankle, 0.62) + Vector((s * 0.014, 0, 0.004))
-        mb.add(nh.uv_ellipsoid(basket, (0.032, 0.046, 0.032), 10, 7,
+        if pollen:
+            mb.add(nh.uv_ellipsoid(basket, (0.032, 0.046, 0.032), 10, 7,
                                deform=lambda n: 1.0 + 0.06 * math.sin(n.x * 9 + n.y * 7)), POLLEN)
 
 
@@ -393,5 +421,56 @@ def build():
     return obj
 
 
-if __name__ == "__main__":
+# Castes (species.json forms), at true size beside the 12-13 mm worker:
+# - queen (18-20 mm): same head and thorax, a long, slender, tapering abdomen reaching well past
+#   the wing tips (the wings cover only about half of it), shiny amber-brown with faint darker
+#   hind margins and little pale hair; longer legs, no pollen loads (photos: queen-and-workers
+#   top views, Apis_mellifera_Queen_side MD Talbot County side view);
+# - drone (15-17 mm): heavier, with a big hairy thorax, huge eyes meeting on the crown, a broad
+#   blunt abdomen with no sting, dark brown with narrow amber bands, and long wings reaching
+#   the abdomen tip (photos: Apis mellifera carnica drone aborning/postnatal).
+def build_queen():
+    mb = nh.MeshBuilder()
+    build_head(mb)
+    build_thorax(mb, scale=1.06)
+    build_abdomen(mb, length=0.92, radius=0.135, taper=0.30, drop=0.06, amber=((0.72, 0.38, 0.12), (0.62, 0.30, 0.10)),
+                  dark_from=99, band_dark=(0.42, 0.20, 0.07), pale_band=False)
+    build_legs(mb, pollen=False, reach=1.2)
+    for mirror in (False, True):
+        place(build_wing(0.50, APIS_FORE_OUTLINE, APIS_FORE, 11 + mirror, stigma=APIS_STIGMA), mb, mirror,
+              hinge=(0.06, -0.19, 0.13), sweep_deg=72, lift_deg=6)
+        place(build_wing(0.34, APIS_HIND_OUTLINE, APIS_HIND, 13 + mirror, hamuli=APIS_HAMULI), mb, mirror,
+              hinge=(0.06, -0.12, 0.12), sweep_deg=76, lift_deg=4)
+    obj = mb.to_object("HoneyBeeQueen", roughness=0.45)
+    centre = Vector((0.0, 0.05, 0.02))
+    for v in obj.data.vertices:
+        v.co -= centre
+    return obj
+
+
+def build_drone():
+    mb = nh.MeshBuilder()
+    build_head(mb, holoptic=True)
+    build_thorax(mb, scale=1.25)
+    build_abdomen(mb, length=0.62, radius=0.19, taper=0.18, drop=0.08, sting=False, blunt=True,
+                  start=ABD_START + Vector((0.0, 0.03, 0.0)),
+                  amber=((0.55, 0.34, 0.14), (0.40, 0.24, 0.10)), dark_from=1, band_dark=(0.16, 0.10, 0.05))
+    build_legs(mb, pollen=False, reach=1.1)
+    for mirror in (False, True):
+        place(build_wing(0.66, APIS_FORE_OUTLINE, APIS_FORE, 11 + mirror, stigma=APIS_STIGMA), mb, mirror,
+              hinge=(0.08, -0.20, 0.15), sweep_deg=70, lift_deg=8)
+        place(build_wing(0.45, APIS_HIND_OUTLINE, APIS_HIND, 13 + mirror, hamuli=APIS_HAMULI), mb, mirror,
+              hinge=(0.08, -0.12, 0.14), sweep_deg=74, lift_deg=6)
+    obj = mb.to_object("HoneyBeeDrone", roughness=0.5)
+    centre = Vector((0.0, -0.04, 0.02))
+    for v in obj.data.vertices:
+        v.co -= centre
+    return obj
+
+
+if __name__ == "__main__" and "--queen" in sys.argv:
+    nh.run(build_queen, "HoneyBeeQueen", background=(0.22, 0.32, 0.20), views=((35, 25), (0, 80), (-90, 8), (180, 15)))
+elif __name__ == "__main__" and "--drone" in sys.argv:
+    nh.run(build_drone, "HoneyBeeDrone", background=(0.22, 0.32, 0.20), views=((35, 25), (0, 80), (-90, 8), (180, 15)))
+elif __name__ == "__main__":
     nh.run(build, "HoneyBee", background=(0.22, 0.32, 0.20), views=((35, 25), (0, 80), (-90, 8), (180, 15)))

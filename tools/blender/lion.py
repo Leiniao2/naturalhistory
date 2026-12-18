@@ -34,11 +34,11 @@ FEMALE = "--female" in sys.argv
 FEMALE_SCALE = 0.88  # a lioness is about this much shorter than a lion (and a third lighter)
 NAME = "LionFemale" if FEMALE else "Lion"
 
-COAT = (0.78, 0.58, 0.31)       # tawny gold
-COAT_DARK = (0.62, 0.43, 0.21)  # back line, ear backs
-PALE = (0.93, 0.83, 0.64)       # belly, inner legs, muzzle, chin
-MANE_LIGHT = (0.72, 0.50, 0.21) # golden ruff around the face
-MANE_DARK = (0.26, 0.13, 0.05)  # long dark locks behind and on the chest
+COAT = (0.70, 0.50, 0.27)       # tawny gold
+COAT_DARK = (0.56, 0.38, 0.19)  # back line, ear backs
+PALE = (0.86, 0.75, 0.56)       # belly, inner legs, muzzle, chin
+MANE_LIGHT = (0.70, 0.49, 0.22) # golden ruff around the face
+MANE_DARK = (0.34, 0.19, 0.08)  # long dark locks behind and on the chest
 TUFT = (0.18, 0.09, 0.04)
 NOSE = (0.36, 0.17, 0.13)
 EYE = (0.62, 0.42, 0.12)
@@ -55,6 +55,44 @@ VOXEL = 0.011
 MAX_TRIS = 21000
 
 FACE = Vector((0, -1.06, 0.95))  # where the mane's locks start flowing from
+
+
+# ---------------------------------------------------------------- lofted shells
+
+def loft(sections, sides=28, cap=(0.6, 0.6)):
+    """Closed shell through (center, half_width_x, half_depth) sections along a path in the YZ
+    plane, Catmull-Rom smoothed. cap: how far each end's pole sticks out, in ring radii."""
+    vals = [(Vector(c), rx, rd) for c, rx, rd in sections]
+    sm = []
+    for i in range(len(vals) - 1):
+        ps = (vals[max(0, i - 1)], vals[i], vals[i + 1], vals[min(len(vals) - 1, i + 2)])
+        for k in range(4):
+            t = k / 4
+            w = (-0.5 * t ** 3 + t * t - 0.5 * t, 1.5 * t ** 3 - 2.5 * t * t + 1,
+                 -1.5 * t ** 3 + 2 * t * t + 0.5 * t, 0.5 * t ** 3 - 0.5 * t * t)
+            sm.append((sum((pj[0] * wj for wj, pj in zip(w, ps)), Vector()),
+                       sum(wj * pj[1] for wj, pj in zip(w, ps)), sum(wj * pj[2] for wj, pj in zip(w, ps))))
+    sm.append(vals[-1])
+    bm = bmesh.new()
+    pts = [q[0] for q in sm]
+    rings = []
+    for i, (c, rx, rd) in enumerate(sm):
+        fwd = (pts[min(len(pts) - 1, i + 1)] - pts[max(0, i - 1)]).normalized()
+        side = Vector((1, 0, 0))
+        up = side.cross(fwd).normalized()
+        rings.append([bm.verts.new(c + side * math.cos(k / sides * math.tau) * rx
+                                   + up * math.sin(k / sides * math.tau) * rd) for k in range(sides)])
+    for ra, rb in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([ra[k], ra[j], rb[j], rb[k]])
+    for ring, end, prev, c in ((rings[0], pts[0], pts[1], cap[0]), (rings[-1], pts[-1], pts[-2], cap[1])):
+        r = (ring[0].co - end).length
+        pole = bm.verts.new(end + (end - prev).normalized() * r * c)
+        for k in range(sides):
+            bm.faces.new([ring[k], ring[(k + 1) % sides], pole])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
 
 
 # ---------------------------------------------------------------- anatomy
@@ -100,10 +138,12 @@ def paw(b, center, big):
 
 
 def torso(b):
-    b.add(nh.ellipsoid((0, -0.25, 0.68), (0.22, 0.36, 0.27), subdivisions=4), TAG_COAT)  # ribcage
-    b.add(nh.ellipsoid((0, 0.12, 0.66), (0.18, 0.32, 0.20), subdivisions=4), TAG_COAT)   # loin, tucked
-    b.add(nh.ellipsoid((0, 0.06, 0.50), (0.14, 0.27, 0.09)), TAG_COAT)                   # loose belly skin
-    b.add(nh.ellipsoid((0, 0.42, 0.70), (0.19, 0.22, 0.20), subdivisions=4), TAG_COAT)   # croup
+    # one lofted barrel, rump -> tucked loin -> deep chest, so the back line and belly are smooth
+    # (no ribcage / loin / croup segments showing from above)
+    b.add(loft([((0, 0.66, 0.70), 0.10, 0.10), ((0, 0.55, 0.71), 0.17, 0.19), ((0, 0.38, 0.71), 0.19, 0.21),
+                ((0, 0.15, 0.68), 0.18, 0.19), ((0, -0.08, 0.67), 0.20, 0.24), ((0, -0.30, 0.69), 0.215, 0.27),
+                ((0, -0.48, 0.73), 0.19, 0.25), ((0, -0.58, 0.78), 0.14, 0.18)]), TAG_COAT)
+    b.add(nh.ellipsoid((0, 0.06, 0.52), (0.13, 0.25, 0.07)), TAG_COAT)                   # loose belly skin
     neck_r = [0.16, 0.14, 0.12] if FEMALE else [0.19, 0.17, 0.14]  # the lioness's slimmer, sleeker neck
     b.add(nh.tube([(0, -0.40, 0.80), (0, -0.62, 0.92), (0, -0.82, 0.97)], neck_r, sides=14),
           TAG_COAT)                                                                     # neck
@@ -124,12 +164,12 @@ def head(b):
 
 
 def mane_volume(b):
-    def shaggy(seed):
-        return lambda n: 1.0 + 0.07 * noise.noise(n * 3.0 + Vector((seed, 0, 0))) + 0.03 * noise.noise(n * 7.0)
-    b.add(nh.ellipsoid((0, -0.62, 0.92), (0.30, 0.27, 0.35), subdivisions=4, deform=shaggy(1)), TAG_MANE)  # ruff
-    b.add(nh.ellipsoid((0, -0.45, 0.93), (0.23, 0.22, 0.17), deform=shaggy(2)), TAG_MANE)   # over the shoulders
-    b.add(nh.ellipsoid((0, -0.62, 0.62), (0.17, 0.18, 0.25), deform=shaggy(3)), TAG_MANE)   # chest bib
-    b.add(nh.ellipsoid((0, -0.58, 0.45), (0.11, 0.12, 0.12), deform=shaggy(4)), TAG_MANE)   # belly fringe start
+    """One continuous collar: from a rim around the face (cheeks, crown) back over the neck to
+    behind the shoulders, hanging deepest at the chest."""
+    b.add(loft([((0, -0.95, 0.95), 0.20, 0.21), ((0, -0.86, 0.93), 0.255, 0.28), ((0, -0.72, 0.85), 0.265, 0.37),
+                ((0, -0.57, 0.81), 0.245, 0.35), ((0, -0.44, 0.82), 0.215, 0.26), ((0, -0.33, 0.82), 0.17, 0.17),
+                ((0, -0.25, 0.82), 0.10, 0.09)],
+               cap=(0.15, 0.6)), TAG_MANE)  # hangs low on the chest, thins out over the shoulders
 
 
 def tail(b):
@@ -177,7 +217,7 @@ def mane_length(p):
     """How long the mane is at p: short ruff at the face, long behind the head and on the chest."""
     back = nh.smoothstep(-0.95, -0.55, p.y)
     chest = nh.smoothstep(0.85, 0.45, p.z) * nh.smoothstep(-0.35, -0.6, p.y)
-    return 0.016 + 0.05 * max(back, chest)
+    return 0.012 + 0.036 * max(back, chest)
 
 
 def displace(bm, tags):
@@ -192,12 +232,10 @@ def displace(bm, tags):
             amt = mane_length(p) * t.y
             # locks puff outward and droop a little along their flow
             d += n * amt * (0.2 + 0.8 * pat) + f * amt * 0.5 * pat
-            d += n * amt * 0.45 * noise.noise(p * 2.5)  # big shaggy clumps
+            d += n * amt * 0.15 * noise.noise(p * 2.5)  # gentle clumping, the locks do the rest
         if t.z > 0.05:
             spike = 1.0 - abs(noise.noise(n * 9.0 + Vector((3, 1, 2))))
             d += n * 0.03 * t.z * spike ** 2
-        if t.x > 0.5:
-            d += n * 0.003 * noise.noise(p * 30.0)  # faint fur texture on the coat
         moves[v] = d
     for v, d in moves.items():
         v.co += d
@@ -241,7 +279,7 @@ def paint(bm):
         c = nh.lerp(c, PALE, min(1.0, under * 0.9 + inner * 0.6))
         # muzzle, whisker pads and chin are pale; dark lip line under the whisker pads
         if p.y < -1.04:
-            c = nh.lerp(c, PALE, nh.smoothstep(0.98, 0.9, p.z))
+            c = nh.lerp(c, PALE, 0.65 * nh.smoothstep(0.98, 0.9, p.z))
             if 0.84 < p.z < 0.865 and p.y < -1.07:
                 c = nh.lerp(c, LIP, 0.8)
         # pale fur under the eyes
@@ -254,7 +292,7 @@ def paint(bm):
         # mane: golden at the face to dark behind, lighter on lock crests
         if t.y > 0.02:
             pat, _ = lock_pattern(p, n)
-            depth = nh.smoothstep(-0.98, -0.5, p.y) * 0.8 + nh.smoothstep(0.85, 0.45, p.z) * 0.4
+            depth = nh.smoothstep(-0.88, -0.45, p.y) * 0.85 + nh.smoothstep(0.80, 0.50, p.z) * 0.35  # light at the face
             m = nh.lerp(MANE_LIGHT, MANE_DARK, min(1.0, depth))
             m = nh.lerp(m, MANE_DARK, 0.35 * (1.0 - pat))
             m = nh.lerp(m, MANE_LIGHT, 0.25 * pat * pat)
@@ -297,7 +335,7 @@ def build():
     if not FEMALE:
         mane_volume(b)
     tail(b)
-    fused = b.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5)
+    fused = b.fuse(voxel=VOXEL, smooth=8, smooth_factor=0.5)
     tags = vertex_tags(fused)
     displace(fused, tags)
     fused = decimate(fused, MAX_TRIS)

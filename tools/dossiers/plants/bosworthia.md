@@ -35,3 +35,10 @@ UW10Tuft Pinnate depth 1: 18 short laterals, club tips.
 
 ## 11. Data problems
 Affinity: PBDB lists Problematica; game group Alga - acceptable but uncertain.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image of Bosworthia (search empty). Walcott 1919 (Smithsonian Misc. Coll. 67(5)) describes and figures B. simulans as a stout main stem densely clothed in short, stout branchlets, a club-like thallus a few cm tall; the plate was not found on Commons.
+- r0: 4 stems with 70 long thin laterals each (latLen 0.2, latR 0.35) sticking out at 50 deg - a spiky fir/horsetail look. Proportions 1, silhouette 1, anatomy 1.
+- r1/r2: 3 stems r 0.034, 66 short stout branchlets (latLen 0.13, latR 0.55, 45 deg): dense bushy clubs. Proportions 2, silhouette 2 (as described), anatomy 2, colour 1 (inferred olive).
+- Tris: specimen 11926 -> 8574; seabed tile 16480 -> 15964.
+- Unverified in-game. Verdict capped at improved (no image).

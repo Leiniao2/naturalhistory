@@ -36,7 +36,7 @@ WHISKER = (0.92, 0.90, 0.84)
 # marker colours for the parts (repainted after fusing)
 M_BODY, M_HEAD, M_FLIP = (0.5, 0.0, 0.0), (0.0, 0.5, 0.0), (0.0, 0.0, 0.5)
 
-Y_NOSE = -0.66
+Y_NOSE = -0.65
 
 
 def body_parts(b):
@@ -49,13 +49,14 @@ def body_parts(b):
     b.add(nh.tube([(0, -0.30, 0.03), (0, -0.40, 0.06), (0, -0.48, 0.09)], [0.118, 0.108, 0.095], sides=18,
                   scale_xy=(1.0, 0.92)), M_HEAD)
     # blunt, round head
-    b.add(nh.uv_ellipsoid((0, -0.52, 0.108), (0.095, 0.088, 0.083), segments=24, rings=14), M_HEAD)
-    # short, broad muzzle with puffy whisker pads and a chin
-    b.add(nh.uv_ellipsoid((0, -0.60, 0.085), (0.048, 0.05, 0.042), segments=18, rings=12), M_HEAD)
-    b.add(nh.uv_ellipsoid((0, -0.585, 0.055), (0.036, 0.04, 0.026), segments=14, rings=10), M_HEAD)
+    # broad, flat-topped round head (wider than deep), the face flat in front
+    b.add(nh.uv_ellipsoid((0, -0.52, 0.105), (0.108, 0.085, 0.076), segments=24, rings=14), M_HEAD)
+    # very short, broad muzzle: two big puffy whisker pads either side of the nose, and a chin
+    b.add(nh.uv_ellipsoid((0, -0.585, 0.088), (0.062, 0.045, 0.045), segments=18, rings=12), M_HEAD)
+    b.add(nh.uv_ellipsoid((0, -0.585, 0.052), (0.040, 0.036, 0.024), segments=14, rings=10), M_HEAD)
     for sx in (-1, 1):
-        b.add(nh.uv_ellipsoid((sx * 0.03, -0.615, 0.075), (0.032, 0.03, 0.03), segments=14, rings=10), M_HEAD)
-        b.add(nh.uv_ellipsoid((sx * 0.055, -0.51, 0.085), (0.045, 0.06, 0.05), segments=14, rings=10), M_HEAD)  # cheeks
+        b.add(nh.uv_ellipsoid((sx * 0.036, -0.612, 0.078), (0.040, 0.032, 0.034), segments=14, rings=10), M_HEAD)
+        b.add(nh.uv_ellipsoid((sx * 0.065, -0.51, 0.085), (0.050, 0.06, 0.05), segments=14, rings=10), M_HEAD)  # cheeks
 
         # small forepaws tucked under the chest
         sh = Vector((sx * 0.085, -0.27, -0.05))
@@ -136,11 +137,14 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(fused)
     # dark nose pad on the front of the muzzle
-    p, nrm = snap((0, Y_NOSE, 0.10))
-    mb.add(nh.ellipsoid(tuple(p - nrm * 0.004), (0.022, 0.014, 0.014), subdivisions=2), NOSE)
+    p, nrm = snap((0, Y_NOSE, 0.105))   # big, rounded-triangular nose pad
+    mb.add(nh.ellipsoid(tuple(p - nrm * 0.003), (0.030, 0.016, 0.021), subdivisions=3,
+                        deform=lambda n: 1.0 - 0.18 * max(0.0, -n.z)), NOSE)
     for sx in (-1, 1):
-        p, nrm = snap((sx * 0.045, -0.575, 0.14))
-        nh.eye(mb, p, nrm, 0.0125, HEAD, iris=(0.04, 0.03, 0.02))
+        # small round dark eyes on the front of the face, looking forward, no heavy lid
+        p, nrm = snap((sx * 0.050, -0.60, 0.135))
+        nh.eye(mb, p, (nrm + Vector((0, -0.8, 0))).normalized(), 0.014, HEAD, iris=(0.03, 0.022, 0.018), lid=False,
+               socket=(0.30, 0.26, 0.22))
         # tiny rounded ears, low on the sides of the head
         p, nrm = snap((sx * 0.08, -0.49, 0.15))
         mb.add(nh.ellipsoid(tuple(p + nrm * 0.004), (0.012, 0.01, 0.014), subdivisions=2), (0.45, 0.40, 0.34))

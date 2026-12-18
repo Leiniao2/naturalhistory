@@ -75,7 +75,7 @@ def spine_color(base, direction, length, root=SPINE):
 
 def carapace_spines(mb):
     """Stout conical spines scattered over the dome (golden-angle spiral), bigger near the middle."""
-    count = 46
+    count = 72
     for i in range(count):
         t = (i + 0.5) / count
         r = math.sqrt(t) * 0.92
@@ -115,17 +115,19 @@ def densify(pts, radii, k):
     return out + [pts[-1]], out_r + [radii[-1]]
 
 
-def leg(mb, base, angle, reach, knee_h, thick, spines=True):
+def leg(mb, base, angle, reach, knee_h, thick, spines=True, bend=0.0):
     """Walking leg arching out from the body: up to a high knee, then down to the tip at z = 0."""
     out = Vector((math.cos(angle), math.sin(angle), 0.0))
+    # distal segments turn at the knee (front legs reach forward, hind legs back), as seen from above
+    out2 = Vector((math.cos(angle + bend), math.sin(angle + bend), 0.0))
     b = Vector(base)
     pts = [
         b,
         b + out * 0.08 + Vector((0, 0, 0.02)),             # coxa/basis
         b + out * reach * 0.42 + Vector((0, 0, knee_h)),   # merus up to the knee
-        b + out * reach * 0.62 + Vector((0, 0, knee_h * 0.85)),  # carpus
-        b + out * reach * 0.88 + Vector((0, 0, 0.10 - b.z + 0.04)),  # propodus down
-        b + out * reach * 0.98 + Vector((0, 0, -b.z)),     # dactyl tip on the ground
+        b + out * reach * 0.42 + out2 * reach * 0.20 + Vector((0, 0, knee_h * 0.85)),  # carpus
+        b + out * reach * 0.42 + out2 * reach * 0.46 + Vector((0, 0, 0.10 - b.z + 0.04)),  # propodus down
+        b + out * reach * 0.42 + out2 * reach * 0.56 + Vector((0, 0, -b.z)),     # dactyl tip on the ground
     ]
     radii = [thick, thick * 0.95, thick * 0.85, thick * 0.75, thick * 0.55, 0.0]
 
@@ -143,7 +145,7 @@ def leg(mb, base, angle, reach, knee_h, thick, spines=True):
     if not spines:
         return
     # spines along the top of the merus and propodus
-    for a, b2, count in ((1, 2, 4), (2, 3, 2), (3, 4, 3)):
+    for a, b2, count in ((1, 2, 6), (2, 3, 3), (3, 4, 5)):
         for k in range(count):
             t = (k + 0.5) / count
             p = pts[a].lerp(pts[b2], t)
@@ -205,11 +207,13 @@ def build():
 
     # three pairs of walking legs: front pair angled forward, rear pair back
     for side in (-1, 1):
-        for k, (deg, reach, knee) in enumerate(((-28, 0.86, 0.28), (2, 0.9, 0.30), (32, 0.84, 0.26))):
+        # legs span ~4x the carapace width (photos: YPM IZ 107084 dorsal specimen with 10 cm bar, Birch Aquarium)
+        for k, (deg, reach, knee, bend) in enumerate(((-12, 1.10, 0.34, -55), (6, 1.16, 0.36, 12), (24, 1.06, 0.32, 50))):
             a = math.radians(deg)
             ang = a if side > 0 else math.pi - a
+            bd = math.radians(bend) * (1 if side > 0 else -1)
             base = BODY_C + Vector((side * 0.26, -0.10 + 0.13 * k, -0.06))
-            leg(mb, base, ang, reach, knee, 0.06)
+            leg(mb, base, ang, reach, knee, 0.075, bend=bd)
         # tiny fifth pair tucked under the back of the shell
         base = BODY_C + Vector((side * 0.12, 0.26, -0.08))
         leg(mb, base, math.radians(70) if side > 0 else math.radians(110), 0.14, 0.02, 0.012, spines=False)

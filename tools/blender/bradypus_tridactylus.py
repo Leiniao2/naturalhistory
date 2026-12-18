@@ -12,8 +12,9 @@ tail, three claws on the forelimbs and arms clearly longer than the legs.
 Shaggy coarse greyish-brown coat with a greenish algal tinge along the back, darker
 brown limbs, a pale cream face with the dark stripe running back from each eye, a
 pale yellowish throat (the feature that tells this species from the brown-throated
-sloth), bare dark nose. Males also carry an orange-and-black patch between the
-shoulders (the speculum); this model shows a generic adult without it. Crisp claws,
+sloth), bare dark nose. The male (main model) carries the orange patch with a black
+central stripe between the shoulders (the speculum); --female builds the female without it
+(ThreeToedSlothFemale.fbx, species.json femaleModel). Crisp claws,
 eyes on top.
 
 Usage:
@@ -30,14 +31,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_tree_sloth as ts  # noqa: E402
 
+FEMALE = "--female" in sys.argv   # the female lacks the male's orange speculum (ThreeToedSlothFemale.fbx)
+NAME = "ThreeToedSlothFemale" if FEMALE else "ThreeToedSloth"
+
 SPEC = ts.TreeSlothSpec(
-    name="ThreeToedSloth",
+    name=NAME,
     voxel=0.009, max_tris=3800,
     head_r=0.09, snout_len=0.012, snout_r=0.040, neck_len=0.12, arm_len=1.12,
     fore_claws=3, hind_claws=3, claw_len=0.11, tail=0.06, hair_len=0.024,
-    coat=(0.47, 0.42, 0.35), coat_tip=(0.64, 0.60, 0.52), underfur=(0.24, 0.21, 0.17),
+    coat=(0.36, 0.33, 0.28), coat_tip=(0.56, 0.53, 0.47), underfur=(0.18, 0.16, 0.13),
     algae=(0.42, 0.47, 0.32), algae_k=0.55, limbs=(0.38, 0.33, 0.27),
-    face=(0.78, 0.74, 0.62), mask=(0.12, 0.09, 0.07), throat=(0.86, 0.80, 0.60),
+    face=(0.70, 0.56, 0.30), mask=(0.10, 0.07, 0.05), throat=(0.80, 0.70, 0.42),
+    mask_w=0.55, hood=(0.17, 0.13, 0.09),   # golden-buff face in a dark brown hood, narrow eye stripes
+    speculum=None if FEMALE else (0.85, 0.45, 0.08),
 )
 
 
@@ -46,5 +52,5 @@ def build():
 
 
 if __name__ == "__main__":
-    nh.run(build, "ThreeToedSloth", ground=(0.36, 0.44, 0.26),
+    nh.run(build, NAME, ground=(0.36, 0.44, 0.26),
            views=((35, 20), (-90, 6), (0, 12), (20, 60)))

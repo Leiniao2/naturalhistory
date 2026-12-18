@@ -109,9 +109,11 @@ Dossier sections. Write measured numbers, not impressions, and give a source for
 3. **Size**: length, height (shoulder or hip; for plants, height and crown spread), mass,
    with ranges, compared with sizeCm or plants.json size. Size here also decides how big it
    draws on the map.
-4. **Sexes and life stages**: how male and female differ (size, colour, crests, horns, manes,
-   plumage, tusks), and juveniles. Model the form a player would recognise, usually the adult
-   male of strongly dimorphic species, and say which one.
+4. **Sexes, castes and life stages**: how male and female differ (size, colour, crests, horns,
+   manes, plumage, tusks), the castes of social species (queen, worker, soldier, drone), and
+   juveniles and larvae. The main model is the form a player would recognise: the adult male of
+   a strongly dimorphic species, or the worker of a social insect. Say which form it is, and
+   list every form that looks very different (see "Every form in the group" below).
 5. **Body plan and proportions**, measured on a side photo or skeleton:
    - length : height;
    - leg length : height;
@@ -284,6 +286,47 @@ colour, then refinement. Fix the top 1-3 items per round, re-render, and go back
 - **Data fixes.** Correct sizeCm, ages and map fields in the data source, re-run `plants.py`
   for plants, and run `python3 tools/dlc/validate.py` (expect 0 errors). If a fix changes what
   the map animation should do (gait, legs, hip height), update those fields too.
+
+## Every form in the group
+
+A group on the map is a population, so it must show every form that looks very different. This
+applies to:
+- **Castes of social species.** The queen (and drones and soldiers where they differ) beside the
+  workers: ants, termites, bees, wasps, naked mole-rats.
+- **Strong sexual dimorphism.** The peahen beside the peacock, the doe beside the antlered stag,
+  the small male beside the huge female orb-weaver, the bird of paradise's dull female.
+- **Very different life stages.** Metamorphosis: tadpoles beside frogs, caterpillars beside
+  butterflies, grubs beside beetles, nymphs beside dragonflies, larvae beside flies. Also young
+  that look unlike the adults: spotted fawns and piglets, striped wild boar young.
+
+Skip a form only when there is truly nothing to model it from: no photo, figure or careful
+description of it can be found, as with many fossil species whose larvae or other sex are
+unknown. Say so in the dossier ("female unknown", "larva not described"). A form that merely
+wasn't searched for doesn't count as missing.
+
+How:
+- **Sexes:** the species' `femaleModel` (and `femaleFlightModel`, `femaleMapHip`). Every second
+  member is drawn with it.
+- **Castes and life stages:** the species' `forms` in species.json, a list of
+  `{"model": "Models/Species/<Name>", "share": 0.2, "label": "queen", "mapHip": 0, "flightModel": ""}`.
+  - Each form is drawn for its `share` of the members, never the middle one, and the shares
+    together stay under 1.
+  - Pick shares so a group of 3-8 shows each form at least once without hiding the main one:
+    the queen 0.15-0.2, drones or soldiers 0.2, larvae or tadpoles 0.25-0.35.
+  - A form beats `femaleModel` for its members.
+- **Building a form:** build it in the species' script, exported under its own name (the
+  `--quality` run writes its LODs and normal map too), or in its own script.
+  - Model it at its **true size beside the main model**: a group draws every form at the main
+    model's scale, like `femaleModel`. A queen ant is about 1.5-2 times the worker; a tadpole is
+    a fraction of the frog.
+  - A legless larva or tadpole needs its `mapHip` (about 0.01) so no "legs" swing.
+- **Checking:** score each form like a model of its own (dossier references for it, sheet,
+  pass bar). Then render or describe a mixed group and check that the forms read at map size.
+  Run `python3 tools/dlc/validate.py`, which checks that the form models exist and that the
+  shares are sane.
+- **Missing forms:** if any form is still missing, the organism is at most `improved`, with the
+  note naming the missing form. The exception is a form that truly can't be found; say that in
+  the note.
 
 ## Finish each organism
 

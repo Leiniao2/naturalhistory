@@ -27,7 +27,7 @@ import nh_flight  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
-BROWN = (0.42, 0.36, 0.27)       # barred grey-brown plumage
+BROWN = (0.46, 0.34, 0.22)       # barred grey-brown plumage
 BROWN_DARK = (0.18, 0.14, 0.10)
 GREY = (0.58, 0.56, 0.50)
 BUFF = (0.92, 0.80, 0.48)        # eyespot centre
@@ -125,7 +125,9 @@ def tail_color(rf, tf):
 
 def body_color(co, n):
     base = nh.lerp(BROWN, GREY, nh.smoothstep(0.0, -0.8, n.z) * 0.6)  # paler underneath
-    return barred(base, co.y * 1.3 + co.z, freq=95.0, depth=0.5)
+    col = barred(base, co.y * 1.3 + co.z, freq=110.0, depth=0.7)
+    # pale throat/belly
+    return nh.lerp(col, nh.lerp(WHITE, GREY, 0.5), nh.smoothstep(-0.5, -0.9, n.z) * 0.6)
 
 
 def head_color(co, n):
@@ -140,47 +142,65 @@ def head_color(co, n):
     return col
 
 
+def add_head(parts, hc):
+    """Elongated head with a flat crown, tapering into the bill base."""
+    parts.add(nh.ellipsoid(hc, (0.034, 0.055, 0.036), subdivisions=3), BLACK)
+    parts.add(nh.ellipsoid(hc + Vector((0, -0.04, -0.006)), (0.02, 0.03, 0.02), subdivisions=2), BLACK)
+
+
+def plumage(co, n, hc):
+    """Head pattern near hc, barred neck and body elsewhere, blended."""
+    w = nh.smoothstep(0.075, 0.045, (co - hc - Vector((0, 0.01, 0))).length)
+    neck = barred(nh.lerp(BROWN, GREY, 0.25), co.z * 0.7 - co.y * 0.7, freq=150.0, depth=0.55)
+    body = body_color(co, n)
+    base = nh.lerp(body, neck, nh.smoothstep(-0.1, -0.16, co.y))
+    return nh.lerp(base, head_color(co - hc + HEAD_C, n), w)
+
+
+def add_face(mb, hc):
+    for sx in (-1, 1):
+        nh.eye(mb, hc + Vector((sx * 0.031, -0.016, 0.004)), (sx * 0.9, -0.3, 0.15), 0.0075, BLACK, iris=EYE,
+               lid=False, socket=BLACK)
+    bill_pts = [hc + Vector((0, -0.05 - 0.15 * t, -0.006 - 0.012 * t)) for t in (0, 0.25, 0.5, 0.75, 1.0)]
+    mb.add(nh.tube(bill_pts, [0.0115, 0.0095, 0.007, 0.004, 0.0], sides=12, scale_xy=(0.7, 1.0)),
+           lambda co, n: BILL_LOW if n.z < -0.15 else BILL_TOP)
+
+
 def build():
     mb = nh.MeshBuilder()
 
-    # Slim body, tilted slightly tail-up as in display
-    body = nh.ellipsoid((0, 0, 0), (0.085, 0.19, 0.09), subdivisions=3)
+    # Body, neck and head as one fused shell: slim body tilted slightly tail-up as in display,
+    # long thin neck curving forward to a level, elongated head
+    parts = nh.MeshBuilder()
+    body = nh.ellipsoid((0, 0, 0), (0.08, 0.19, 0.085), subdivisions=4)
     nh.transform(body, Matrix.Rotation(math.radians(-12), 4, "X"))
     nh.transform(body, Matrix.Translation(BODY_C))
-    mb.add(body, body_color)
-
-    # Long thin neck curving forward and down to a level head
-    neck_pts = [BODY_C + Vector(p) for p in ((0, -0.14, 0.03), (0, -0.21, 0.09), (0, -0.27, 0.13), (0, -0.32, 0.14))]
-    neck_pts.append(HEAD_C + Vector((0, 0.02, -0.005)))
-    mb.add(nh.tube(neck_pts, [0.055, 0.035, 0.028, 0.027, 0.028], sides=8),
-           lambda co, n: barred(nh.lerp(BROWN, GREY, 0.3), co.z, freq=120.0, depth=0.4))
-
-    mb.add(nh.ellipsoid(HEAD_C, (0.04, 0.056, 0.04), subdivisions=4), head_color)
-    for sx in (-1, 1):
-        mb.add(nh.ellipsoid(HEAD_C + Vector((sx * 0.036, -0.014, 0.003)), (0.008, 0.009, 0.009), subdivisions=1), EYE)
-
-    # Long straight dagger bill: dark upper, orange lower mandible
-    bill_pts = [HEAD_C + Vector(p) for p in ((0, -0.035, -0.004), (0, -0.09, -0.008), (0, -0.15, -0.013), (0, -0.19, -0.016))]
-    mb.add(nh.tube(bill_pts, [0.013, 0.010, 0.006, 0.0], sides=6, scale_xy=(0.7, 1.0)),
-           lambda co, n: BILL_LOW if n.z < -0.2 else BILL_TOP)
+    parts.add(body, BROWN)
+    neck_pts = [BODY_C + Vector(p) for p in ((0, -0.12, 0.02), (0, -0.19, 0.07), (0, -0.25, 0.11), (0, -0.31, 0.135))]
+    neck_pts.append(HEAD_C + Vector((0, 0.03, -0.004)))
+    parts.add(nh.tube(neck_pts, [0.06, 0.036, 0.03, 0.029, 0.031], sides=14), BROWN)
+    add_head(parts, HEAD_C)
+    fused = parts.fuse(voxel=0.006, smooth=5, smooth_factor=0.5, max_tris=8000)
+    mb.add(fused, lambda co, n: plumage(co, n, HEAD_C))
+    add_face(mb, HEAD_C)
 
     # Fanned wings, tilted to face forward and up
     for sx in (-1, 1):
         shoulder = BODY_C + Vector((sx * 0.06, -0.02, 0.06))
         u = Vector((sx * 1.0, 0.0, 0.0))
         v = Vector((0.0, 0.35, 0.94))
-        mb.add(*fan(shoulder, u, v, 0.42, -22, 100, wing_color, n_r=14, n_t=26), smooth=True)
+        mb.add(*fan(shoulder, u, v, 0.42, -22, 100, wing_color, n_r=26, n_t=48), smooth=True)
 
     # Fanned tail behind, raised
     tail_o = BODY_C + Vector((0, 0.15, 0.02))
-    mb.add(*fan(tail_o, Vector((1, 0, 0)), Vector((0, 0.75, 0.66)), 0.2, 25, 155, tail_color, n_r=6, n_t=12))
+    mb.add(*fan(tail_o, Vector((1, 0, 0)), Vector((0, 0.75, 0.66)), 0.2, 25, 155, tail_color, n_r=12, n_t=24))
 
     # Orange legs with a backward-bending ankle and three forward toes
     for sx in (-1, 1):
         hip = BODY_C + Vector((sx * 0.035, 0.03, -0.06))
         knee = Vector((sx * 0.045, 0.06, 0.2))
         foot = Vector((sx * 0.05, 0.0, 0.012))
-        mb.add(nh.tube([hip, knee, foot], [0.016, 0.011, 0.01], sides=5), LEGS)
+        mb.add(nh.tube([hip, knee, foot], [0.016, 0.011, 0.01], sides=8), LEGS)
         for ang in (-28, 0, 28):
             a = math.radians(ang)
             tip = foot + Vector((math.sin(a) * 0.06, -math.cos(a) * 0.06, -0.008))
@@ -215,28 +235,19 @@ def flight_wing_color(t, c, top):
 def build_flight():
     mb = nh.MeshBuilder()
 
-    # The slim body, level, at the pivot
-    body = nh.ellipsoid((0, 0, 0), (0.085, 0.19, 0.08), subdivisions=3)
-    mb.add(body, body_color)
-
-    # Neck stretched forward, head and bill leading
+    # Body, neck stretched forward and head as one fused shell
     head_c = Vector((0.0, -0.36, 0.03))
-    neck_pts = [Vector(p) for p in ((0, -0.13, 0.01), (0, -0.20, 0.02), (0, -0.27, 0.03), (0, -0.32, 0.03))]
-    mb.add(nh.tube(neck_pts, [0.055, 0.034, 0.028, 0.028], sides=8),
-           lambda co, n: barred(nh.lerp(BROWN, GREY, 0.3), co.y, freq=120.0, depth=0.4))
-
-    def flying_head(co, n):
-        return head_color(co - head_c + HEAD_C, n)
-
-    mb.add(nh.ellipsoid(head_c, (0.04, 0.056, 0.04), subdivisions=4), flying_head)
-    for sx in (-1, 1):
-        mb.add(nh.ellipsoid(head_c + Vector((sx * 0.036, -0.014, 0.003)), (0.008, 0.009, 0.009), subdivisions=1), EYE)
-    bill_pts = [head_c + Vector(p) for p in ((0, -0.035, -0.004), (0, -0.09, -0.006), (0, -0.15, -0.008), (0, -0.19, -0.009))]
-    mb.add(nh.tube(bill_pts, [0.013, 0.010, 0.006, 0.0], sides=6, scale_xy=(0.7, 1.0)),
-           lambda co, n: BILL_LOW if n.z < -0.2 else BILL_TOP)
+    parts = nh.MeshBuilder()
+    parts.add(nh.ellipsoid((0, 0, 0), (0.08, 0.19, 0.075), subdivisions=4), BROWN)
+    parts.add(nh.tube([(0, -0.12, 0.01), (0, -0.20, 0.02), (0, -0.27, 0.03), (0, -0.33, 0.03)],
+                      [0.058, 0.034, 0.029, 0.03], sides=14), BROWN)
+    add_head(parts, head_c)
+    fused = parts.fuse(voxel=0.006, smooth=5, smooth_factor=0.5, max_tris=7000)
+    mb.add(fused, lambda co, n: plumage(co, n, head_c))
+    add_face(mb, head_c)
 
     # Tail fanned flat behind
-    mb.add(*fan(Vector((0, 0.14, 0.01)), Vector((1, 0, 0)), Vector((0, 1, 0)), 0.19, 30, 150, tail_color, n_r=6, n_t=12))
+    mb.add(*fan(Vector((0, 0.14, 0.01)), Vector((1, 0, 0)), Vector((0, 1, 0)), 0.19, 30, 150, tail_color, n_r=12, n_t=24))
 
     # Orange legs trailing straight back under the tail
     for sx in (-1, 1):

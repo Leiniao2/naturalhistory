@@ -36,14 +36,15 @@ SPEC = q.Spec(
     hump=0.14, hump_y=-0.40,
     leg_r=(0.055, 0.058), leg_taper=0.62, foot="paw", stride=0.14,
     neck_len=0.17, neck_angle=26, neck_r=(0.15, 0.14),
-    head_len=0.29, head_r=(0.12, 0.105), snout_r=(0.036, 0.04), head_pitch=10, cranium=1.2, jaw=1.15,
+    head_len=0.32, head_r=(0.12, 0.105), snout_r=(0.046, 0.054), head_pitch=10, cranium=1.15, jaw=1.25,   # big deep muzzle
     eye_t=0.40, eye_u=0.40,
-    ears="point", ear_size=0.11, mane=0.045,
-    tail_len=0.40, tail_r=0.07, tail_tuft=0.075, tail_droop=0.8,
-    coat=(0.62, 0.47, 0.30), dark=(0.36, 0.26, 0.16), pale=(0.86, 0.78, 0.64),
-    mane_col=(0.40, 0.29, 0.18),
-    pattern=q.combine(q.lower_legs((0.74, 0.60, 0.42), z1=0.6, amount=0.6),
-                      q.face((0.82, 0.74, 0.60), t0=0.75, amount=0.5)),
+    ears="point", ear_size=0.10, mane=0.05,
+    tail_len=0.40, tail_r=0.08, tail_tuft=0.085, tail_droop=0.55,
+    # reddish brown (inferred from its separate, warm-climate lineage: Perri et al. 2021), linear values
+    coat=(0.44, 0.25, 0.12), dark=(0.24, 0.13, 0.06), pale=(0.66, 0.52, 0.36),
+    mane_col=(0.22, 0.12, 0.06),
+    pattern=q.combine(q.lower_legs((0.14, 0.09, 0.05), z1=0.40, amount=0.6),
+                      q.face((0.58, 0.42, 0.28), t0=0.6, amount=0.45)),
     extra_details=nose,
     shag=0.009, voxel=0.014,
 )

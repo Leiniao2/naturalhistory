@@ -31,7 +31,7 @@ GUT = (0.45, 0.14, 0.08)
 SPOT = (0.22, 0.15, 0.10)
 LEG = (0.66, 0.56, 0.40)
 CLAW = (0.25, 0.16, 0.08)
-BASE = 0.10
+BASE = 0.055   # flat louse: body low between the short legs (photos: Male human head louse, YPM IZ 093603)
 HIP = BASE + 0.0
 
 
@@ -50,9 +50,9 @@ def build():
         t = k / 6
         y = -0.02 + 0.40 * t
         w = 0.20 * math.sin(math.pi * (0.25 + 0.7 * t)) + 0.02
-        mb.add(nh.uv_ellipsoid((0, y, BASE + 0.05), (w, 0.055, 0.045), 18, 8), abdo_col)
+        mb.add(nh.uv_ellipsoid((0, y, BASE + 0.04), (w, 0.072, 0.034), 18, 8), abdo_col)
         for s in (-1, 1):
-            mb.add(nh.uv_ellipsoid((s * (w - 0.015), y, BASE + 0.06), (0.016, 0.016, 0.01), 6, 4), SPOT)
+            mb.add(nh.uv_ellipsoid((s * (w - 0.012), y, BASE + 0.045), (0.016, 0.016, 0.01), 6, 4), SPOT)
     # compact thorax, cone-shaped head
     mb.add(nh.uv_ellipsoid((0, -0.11, BASE + 0.05), (0.11, 0.08, 0.045), 14, 8), ik.shade(TAN, 0.4))
     mb.add(ik.body([(0, -0.32, BASE + 0.05, 0.0, 0.0), (0, -0.31, BASE + 0.05, 0.03, 0.025),
@@ -67,11 +67,12 @@ def build():
     for s in (-1, 1):
         for pair, (hy, fy) in enumerate(((-0.15, -0.24), (-0.10, -0.03), (-0.06, 0.24))):
             hip = Vector((s * 0.08, hy, HIP))
-            knee = Vector((s * 0.20, (hy + fy) / 2, BASE + 0.07))
-            ankle = Vector((s * 0.25, fy, 0.035))
-            mb.add(kit.limb([hip, knee], [0.03, 0.026], sides=8), ik.shade(LEG, 0.35))
-            mb.add(kit.limb([knee, ankle], [0.026, 0.024], sides=8), ik.shade(LEG, 0.35))
-            mb.add(nh.uv_ellipsoid(tuple(knee), (0.026, 0.026, 0.026), 6, 4), ik.darker(LEG, 0.8))
+            # short stout legs: femur out sideways, thick tibia down to a big claw
+            knee = Vector((s * 0.17, (hy * 2 + fy) / 3, BASE + 0.06))
+            ankle = Vector((s * 0.21, fy * 0.85, 0.035))
+            mb.add(kit.limb([hip, knee], [0.042, 0.036], sides=8), ik.shade(LEG, 0.35))
+            mb.add(kit.limb([knee, ankle], [0.036, 0.03], sides=8), ik.shade(LEG, 0.35))
+            mb.add(nh.uv_ellipsoid(tuple(knee), (0.036, 0.036, 0.036), 6, 4), ik.darker(LEG, 0.8))
             claw = [ankle, ankle + Vector((s * 0.045, 0.0, 0.025)), ankle + Vector((s * 0.06, 0.0, -0.02)),
                     ankle + Vector((s * 0.02, 0.0, -0.035))]
             mb.add(nh.tube(claw, [0.02, 0.016, 0.01, 0.003], sides=6), ik.shade(CLAW, 0.4))

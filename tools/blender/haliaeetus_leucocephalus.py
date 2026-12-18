@@ -177,6 +177,44 @@ def primary(side, chord_frac, angle, length, stations=10):
 HEAD_Y = -0.25   # where the white hood begins
 
 
+HEAD_STATIONS = [  # (y, top z, bottom z, half-width): flat crown, heavy brow, wedge into the cere
+    (-0.30, 0.100, -0.060, 0.082),
+    (-0.36, 0.098, -0.035, 0.076),
+    (-0.40, 0.097, -0.018, 0.071),
+    (-0.43, 0.092, -0.006, 0.066),
+    (-0.455, 0.080, 0.000, 0.052),
+    (-0.475, 0.066, 0.006, 0.037),
+    (-0.488, 0.054, 0.014, 0.024),
+]
+
+
+def head_loft(sides=24):
+    """Closed loft through elliptical sections; the top of each section is widened a little
+    (brow shelf) so the crown is flat rather than round."""
+    import bmesh
+    bm = bmesh.new()
+    rings = []
+    for y, top, bot, hw in HEAD_STATIONS:
+        cz, hh = (top + bot) / 2, (top - bot) / 2
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            sx, sz = math.cos(a), math.sin(a)
+            w = hw * (1 + 0.12 * max(0.0, sz))
+            z = cz + hh * (sz if sz < 0 else sz ** 0.7)
+            ring.append(bm.verts.new((sx * w, y, z)))
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], b[j], b[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
 def body_shells():
     s = []
     # deep-chested torso tapering into the tail base
@@ -190,10 +228,10 @@ def body_shells():
     # thick feathered neck into a big, flat-crowned head
     neck = [(0, -0.22, 0.02), (0, -0.30, 0.03), (0, -0.37, 0.035)]
     s.append(nh.tube(neck, [0.09, 0.075, 0.068], sides=14))
-    s.append(nh.ellipsoid((0, -0.415, 0.04), (0.066, 0.085, 0.06), subdivisions=3))
-    # heavy brow ridges over the eyes
+    s.append(head_loft())
+    # heavy brow ridges shading the eyes
     for sx in (-1, 1):
-        s.append(nh.ellipsoid((sx * 0.038, -0.45, 0.07), (0.03, 0.04, 0.018), subdivisions=2))
+        s.append(nh.ellipsoid((sx * 0.046, -0.442, 0.074), (0.026, 0.042, 0.015), subdivisions=2))
     # feathered legs ("trousers") tucked back under the tail
     for sx in (-1, 1):
         s.append(nh.tube([(sx * 0.065, 0.10, -0.09), (sx * 0.07, 0.22, -0.11), (sx * 0.065, 0.30, -0.10)],
@@ -219,8 +257,8 @@ def bill():
 
 
 def lower_bill():
-    pts = [(0, -0.47, 0.0), (0, -0.51, 0.002), (0, -0.54, 0.004)]
-    return nh.tube(pts, [0.026, 0.02, 0.0], sides=10, scale_xy=(0.7, 0.6))
+    pts = [(0, -0.462, 0.012), (0, -0.50, 0.008), (0, -0.535, 0.008), (0, -0.548, 0.01)]
+    return nh.tube(pts, [0.03, 0.024, 0.014, 0.0], sides=12, scale_xy=(0.68, 0.55))
 
 
 def bill_color(co, n):
@@ -259,8 +297,8 @@ def build():
     mb.add(bill(), bill_color)
     mb.add(lower_bill(), YELLOW_DEEP)
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.047, -0.448, 0.052), (0.012, 0.016, 0.014), subdivisions=2), IRIS)
-        mb.add(nh.ellipsoid((sx * 0.055, -0.452, 0.052), (0.006, 0.008, 0.008), subdivisions=1), PUPIL)
+        nh.eye(mb, Vector((sx * 0.056, -0.447, 0.054)), (sx * 0.85, -0.45, 0.05), 0.0145, WHITE,
+               iris=IRIS, lid=False)
         mb.add(nh.ellipsoid((sx * 0.016, -0.49, 0.05), (0.005, 0.008, 0.004), subdivisions=1), (0.3, 0.2, 0.05))
     mb.add(tail(), tail_color, smooth=False)
     # yellow feet with black talons, drawn up under the tail

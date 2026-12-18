@@ -35,3 +35,10 @@ UW10Protosalvinia: twice-forked flat lobes lying on mud with dark pits.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (searches "Protosalvinia" and its synonym "Foerstia" empty). Literature (Niklas & Phillips 1976; Taylor et al. Paleobotany): Late Devonian black-shale thalli (P. furcata, P. ravenna) a few cm across, flat, thick-walled, dichotomously forked once or twice into broad lobes with sunken conceptacles near the lobe tips; lying flat. Seen only from above (compressions); no side view.
+- r0: 4-6 Y-shaped forked lobes per specimen, small (L 0.3-0.42 s) and narrow, crowded: shape right but they read as crumbs. Proportions 1, silhouette 2, anatomy 2 (pits), colour 1 (inferred brown).
+- r1: thalli L 0.44-0.6 s, lobes broader (0.5 x length at the tips), 3-5 per specimen. Tile shows scattered flat Y-forked brown thalli.
+- Tris: specimen 23734 -> 18998; seabed tile 9480 -> 9480.
+- Unverified in-game. Verdict capped at improved (no external reference).

@@ -89,14 +89,77 @@ def neck_color(co, n):
 def bill_color(co, n):
     # bend point is where the bill turns down; everything well past it is black
     d = (co - HEAD_C).length
-    c = BILL if d < 0.135 else BILL_TIP
+    c = BILL if d < 0.112 else BILL_TIP
     if d < 0.06:
         c = FACE
     return c
 
 
+HEAD_STATIONS = [  # (y, top, bottom, half-width) from the head centre: small wedge, forehead into the bill
+    (0.04, 0.020, -0.024, 0.022),
+    (0.015, 0.033, -0.029, 0.029),
+    (-0.012, 0.035, -0.030, 0.030),
+    (-0.035, 0.028, -0.029, 0.026),
+    (-0.052, 0.022, -0.028, 0.021),
+]
+
+
+def head_loft(hc, sides=20):
+    import bmesh
+    bm = bmesh.new()
+    rings = []
+    for y, top, bot, hw in HEAD_STATIONS:
+        cz, hh = (top + bot) / 2, (top - bot) / 2
+        rings.append([bm.verts.new(hc + Vector((math.cos(a) * hw * (1 + 0.1 * max(0.0, math.sin(a))), y,
+                                                cz + math.sin(a) * hh)))
+                      for a in (k / sides * math.tau for k in range(sides))])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], b[j], b[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+BILL_PTS = ((0, -0.045, -0.004), (0, -0.075, -0.006), (0, -0.10, -0.012), (0, -0.117, -0.028),
+            (0, -0.126, -0.05), (0, -0.128, -0.073), (0, -0.122, -0.09))
+BILL_R = [0.028, 0.026, 0.022, 0.017, 0.012, 0.008, 0.0]
+
+
+def add_head(mb_parts, hc):
+    mb_parts.add(head_loft(hc), PINK_PALE)
+
+
+def add_face(mb, hc, colour_fn):
+    for sx in (-1, 1):
+        nh.eye(mb, hc + Vector((sx * 0.027, -0.012, 0.01)), (sx * 0.9, -0.3, 0.2), 0.0075, PINK_PALE,
+               iris=EYE, lid=False)
+    bill, br = spline([hc + Vector(p) for p in BILL_PTS], BILL_R, per=3)
+    mb.add(nh.tube(bill, br, sides=14, scale_xy=(0.72, 1.0)), colour_fn)
+
+
+def plumage(co, n):
+    """Fused body/neck/head colour by position: pale pink body, deeper neck, pale face."""
+    if co.z > BODY_Z + 0.12 or co.y < -0.6:
+        return neck_color(co, n)
+    return body_color(co, n)
+
+
+def fused_color(co, n):
+    side = 1 if co.x >= 0 else -1
+    on_wing = (abs(co.x) > 0.035 and abs(co.z - (BODY_Z + 0.03)) < 0.06 and -0.16 < co.y < 0.28
+               and n.z > -0.4 and abs(n.x) > 0.35)
+    if co.z > BODY_Z + 0.06 and abs(co.x) < 0.06 and 0.0 < co.y < 0.25:
+        return COVERT_LIGHT  # loose scapulars over the back
+    return wing_color(side)(co, n) if on_wing else plumage(co, n)
+
+
 def build():
-    mb = nh.MeshBuilder()
+    parts = nh.MeshBuilder()
+    mb = parts
 
     # Plump, boat-shaped body: rounded breast at -Y, tapering to a short tail at +Y
     profile = [(-0.20, 0.0, 0.02), (-0.19, 0.04, 0.018), (-0.165, 0.072, 0.012), (-0.12, 0.092, 0.006),
@@ -106,13 +169,14 @@ def build():
                    sides=24, scale_xy=(0.82, 1.0)), body_color)
 
     # Folded wings along the flanks and back, primaries crossing over the tail
+    wings_black = []
     for side in (-1, 1):
         wing = nh.ellipsoid((side * 0.052, 0.06, BODY_Z + 0.03), (0.05, 0.22, 0.06), subdivisions=4,
                             deform=lambda v: 1.0 - 0.18 * max(0.0, v.y) ** 2)
-        mb.add(wing, wing_color(side))
-        mb.add(nh.tube([(side * 0.04, 0.20, BODY_Z + 0.04), (side * 0.025, 0.30, BODY_Z + 0.05),
+        parts.add(wing, wing_color(side))
+        wings_black.append(nh.tube([(side * 0.04, 0.20, BODY_Z + 0.04), (side * 0.025, 0.30, BODY_Z + 0.05),
                         (side * 0.01, 0.37, BODY_Z + 0.045)], [0.032, 0.018, 0.0], sides=6,
-                       scale_xy=(1.0, 0.45)), BLACK)
+                       scale_xy=(1.0, 0.45)))
     # loose, drooping scapulars over the back in deep pink
     mb.add(nh.ellipsoid((0, 0.10, BODY_Z + 0.075), (0.06, 0.15, 0.03), subdivisions=2), COVERT_LIGHT)
 
@@ -122,21 +186,16 @@ def build():
             (0, -0.165, BODY_Z + 0.42), (0, -0.19, BODY_Z + 0.49), (0, -0.235, BODY_Z + 0.52),
             HEAD_C + Vector((0, 0.03, -0.005))]
     neck, nr = spline(neck, [0.055, 0.032, 0.025, 0.022, 0.021, 0.021, 0.021, 0.022, 0.024, 0.027])
-    mb.add(nh.tube(neck, nr, sides=12, cap_start=False), neck_color)
+    parts.add(nh.tube(neck, nr, sides=12, cap_start=False), neck_color)
+    add_head(parts, HEAD_C)
 
-    # Small head, a little longer than tall
-    mb.add(nh.ellipsoid(HEAD_C, (0.031, 0.045, 0.034), subdivisions=3), PINK_PALE)
-    for sx in (-1, 1):
-        e = HEAD_C + Vector((sx * 0.026, -0.012, 0.008))
-        mb.add(nh.ellipsoid(e, (0.008, 0.009, 0.009), subdivisions=1), EYE)
-        mb.add(nh.ellipsoid(e + Vector((sx * 0.004, -0.002, 0)), (0.005, 0.005, 0.005), subdivisions=1), PUPIL)
-
-    # Thick bill, straight for a short way then bent sharply down
-    bill = [HEAD_C + Vector(p) for p in ((0, -0.03, -0.004), (0, -0.07, -0.004), (0, -0.10, -0.008),
-                                         (0, -0.118, -0.025), (0, -0.128, -0.05), (0, -0.13, -0.075),
-                                         (0, -0.125, -0.092))]
-    bill, br = spline(bill, [0.024, 0.022, 0.019, 0.016, 0.012, 0.009, 0.0], per=3)
-    mb.add(nh.tube(bill, br, sides=10, scale_xy=(0.8, 1.0)), bill_color)
+    # one seamless shell: body, folded wings, scapulars, S-neck and wedge head
+    shell = parts.fuse(voxel=0.0055, smooth=4, smooth_factor=0.5, max_tris=9000)
+    mb = nh.MeshBuilder()
+    mb.add(shell, fused_color)
+    for w in wings_black:
+        mb.add(w, BLACK)
+    add_face(mb, HEAD_C, bill_color)
 
     # Very long pink legs: thigh hidden in the belly, the backward "knee" (ankle) halfway down
     for sx in (-1, 1):
@@ -174,6 +233,7 @@ def flight_wing_color(t, c, top):
 
 def build_flight():
     mb = nh.MeshBuilder()
+    parts = mb
 
     # The same boat-shaped body, level, its axis through the pivot
     profile = [(-0.20, 0.0, 0.02), (-0.19, 0.04, 0.018), (-0.165, 0.072, 0.012), (-0.12, 0.092, 0.006),
@@ -187,24 +247,16 @@ def build_flight():
     neck = [(0, -0.15, 0.0), (0, -0.30, -0.01), (0, -0.45, -0.02), (0, -0.60, -0.025), (0, -0.72, -0.022),
             head_c + Vector((0, 0.03, -0.002))]
     neck, nr = spline(neck, [0.055, 0.026, 0.022, 0.021, 0.023, 0.027])
-    mb.add(nh.tube(neck, nr, sides=12, cap_start=False), neck_color)
-
-    mb.add(nh.ellipsoid(head_c, (0.031, 0.045, 0.034), subdivisions=3), PINK_PALE)
-    for sx in (-1, 1):
-        e = head_c + Vector((sx * 0.026, -0.012, 0.008))
-        mb.add(nh.ellipsoid(e, (0.008, 0.009, 0.009), subdivisions=1), EYE)
-        mb.add(nh.ellipsoid(e + Vector((sx * 0.004, -0.002, 0)), (0.005, 0.005, 0.005), subdivisions=1), PUPIL)
-
-    # The bent bill, pointing forward and down
-    bill = [head_c + Vector(p) for p in ((0, -0.03, -0.004), (0, -0.07, -0.004), (0, -0.10, -0.008),
-                                         (0, -0.118, -0.025), (0, -0.128, -0.05), (0, -0.13, -0.075),
-                                         (0, -0.125, -0.092))]
-    bill, br = spline(bill, [0.024, 0.022, 0.019, 0.016, 0.012, 0.009, 0.0], per=3)
+    parts.add(nh.tube(neck, nr, sides=12, cap_start=False), neck_color)
+    add_head(parts, head_c)
+    shell = parts.fuse(voxel=0.0065, smooth=4, smooth_factor=0.5, max_tris=7000)
+    mb = nh.MeshBuilder()
+    mb.add(shell, plumage)
 
     def flying_bill(co, n):
         return bill_color(co - head_c + HEAD_C, n)
 
-    mb.add(nh.tube(bill, br, sides=10, scale_xy=(0.8, 1.0)), flying_bill)
+    add_face(mb, head_c, flying_bill)
 
     # Very long pink legs trailing straight out behind the tail, feet together
     for sx in (-1, 1):

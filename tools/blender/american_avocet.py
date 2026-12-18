@@ -76,7 +76,7 @@ def build():
 
     # Folded wings lying along the back, crossing slightly over the tail
     for side in (-1, 1):
-        wing = nh.ellipsoid((side * 0.05, 0.08, BODY_Z + 0.04), (0.05, 0.20, 0.035), subdivisions=3,
+        wing = nh.ellipsoid((side * 0.043, 0.08, BODY_Z + 0.045), (0.046, 0.20, 0.035), subdivisions=3,
                             deform=lambda v: 1.0 - 0.15 * max(0.0, v.y) ** 2)
         mb.add(wing, wing_color(side))
         # wing tips extending past the tail
@@ -84,32 +84,45 @@ def build():
                         (side * 0.012, 0.36, BODY_Z + 0.055)], [0.028, 0.016, 0.0], sides=6,
                        scale_xy=(1.0, 0.45)), BLACK)
 
-    # Slender S-curved neck rising from the breast to the head
-    neck = [(0, -0.13, BODY_Z + 0.02), (0, -0.165, BODY_Z + 0.065), (0, -0.185, BODY_Z + 0.12),
-            (0, -0.195, BODY_Z + 0.18), (0, -0.21, BODY_Z + 0.235), (0, -0.23, BODY_Z + 0.27)]
-    mb.add(nh.tube(neck, [0.05, 0.032, 0.022, 0.02, 0.021, 0.025], sides=10, cap_start=False), neck_color)
+    # Neck, head and body fused into one shell: a moderately long, fairly thick neck in a soft S,
+    # a small elongated head with a sloping forehead running into the bill
+    neck = [(0, -0.12, BODY_Z + 0.01), (0, -0.16, BODY_Z + 0.06), (0, -0.18, BODY_Z + 0.11),
+            (0, -0.19, BODY_Z + 0.16), (0, -0.205, BODY_Z + 0.2), (0, -0.225, BODY_Z + 0.225)]
+    hc = Vector((0, -0.245, BODY_Z + 0.235))
+    hp = nh.MeshBuilder()
+    hp.add(nh.tube(neck, [0.055, 0.036, 0.027, 0.025, 0.025, 0.027], sides=14), WHITE)
+    hp.add(nh.ellipsoid(hc, (0.03, 0.05, 0.032), subdivisions=3), WHITE)
+    hp.add(nh.ellipsoid(hc + Vector((0, -0.035, -0.006)), (0.018, 0.03, 0.018), subdivisions=2), WHITE)
+    hp.add(nh.tube([(0, y, BODY_Z + dz) for y, _, dz in profile[:7]], [r for _, r, _ in profile[:7]],
+                   sides=16, scale_xy=(0.85, 1.0)), WHITE)
+    fused = hp.fuse(voxel=0.0045, smooth=5, smooth_factor=0.5, max_tris=7000)
 
-    # Small rounded head, a little longer than tall
-    hc = Vector((0, -0.245, BODY_Z + 0.285))
-    mb.add(nh.ellipsoid(hc, (0.032, 0.047, 0.034), subdivisions=3), CINNAMON)
+    def head_neck_color(co, n):
+        if co.z < BODY_Z + 0.03 or (co.y > -0.15 and co.z < BODY_Z + 0.1):
+            return body_color(co, n)
+        col = neck_color(co, n)
+        # a pale eye-ring area and whiter face toward the bill base
+        return nh.lerp(col, CINNAMON_PALE, nh.smoothstep(-0.25, -0.28, co.y) * 0.4)
+    mb.add(fused, head_neck_color)
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.026, -0.255, BODY_Z + 0.295), (0.008, 0.009, 0.008), subdivisions=1), EYE)
+        nh.eye(mb, (sx * 0.026, -0.262, BODY_Z + 0.245), (sx * 0.9, -0.3, 0.25), 0.0068, CINNAMON, iris=EYE)
 
     # Long, thin, sharply upcurved bill
     bill = []
-    for i in range(7):
-        t = i / 6
-        y = -0.28 - 0.24 * t
-        z = BODY_Z + 0.275 - 0.01 * t + 0.075 * t ** 2.4
+    for i in range(9):
+        t = i / 8
+        y = -0.285 - 0.235 * t
+        z = BODY_Z + 0.228 - 0.012 * t + 0.072 * t ** 2.4
         bill.append((0, y, z))
-    mb.add(nh.tube(bill, [0.011, 0.009, 0.007, 0.0055, 0.0045, 0.003, 0.0], sides=5, scale_xy=(0.8, 1.0)), BILL)
+    mb.add(nh.tube(bill, [0.0105, 0.009, 0.0075, 0.0062, 0.0052, 0.0043, 0.0034, 0.0022, 0.0], sides=10,
+                   scale_xy=(0.75, 1.0)), BILL)
 
     # Very long legs: thigh hidden in the belly, backward-bending "knee" (ankle), long shin
     for sx in (-1, 1):
         x = sx * 0.028
         leg = [(x, 0.04, BODY_Z - 0.04), (x * 1.1, 0.05, BODY_Z - 0.12), (x * 1.2, 0.075, 0.22),
                (x * 1.25, 0.04, 0.10), (x * 1.3, 0.01, 0.012)]
-        mb.add(nh.tube(leg, [0.013, 0.009, 0.0095, 0.0075, 0.007], sides=5), LEG)
+        mb.add(nh.tube(leg, [0.013, 0.009, 0.0095, 0.0075, 0.007], sides=8), LEG)
         # three forward toes and one small hind toe
         foot = Vector((x * 1.3, 0.01, 0.008))
         for ang in (-28, 0, 28):
@@ -140,34 +153,43 @@ def build_flight():
     profile = [(-0.185, 0.0, 0.03), (-0.175, 0.03, 0.025), (-0.155, 0.052, 0.018), (-0.12, 0.068, 0.01),
                (-0.07, 0.078, 0.0), (-0.01, 0.081, -0.004), (0.05, 0.079, -0.004), (0.11, 0.071, 0.0),
                (0.17, 0.056, 0.01), (0.22, 0.038, 0.022), (0.26, 0.022, 0.032), (0.29, 0.0, 0.04)]
-    mb.add(nh.tube([(0, y, dz - 0.01) for y, _, dz in profile], [r for _, r, _ in profile],
-                   sides=16, scale_xy=(0.85, 1.0)), lambda co, n: body_color(co + Vector((0, 0, BODY_Z)), n))
+    # Body, neck and head as one fused shell; neck stretched forward, head leading
+    parts = nh.MeshBuilder()
+    parts.add(nh.tube([(0, y, dz - 0.01) for y, _, dz in profile], [r for _, r, _ in profile],
+                      sides=16, scale_xy=(0.85, 1.0)), WHITE)
+    neck = [(0, -0.14, 0.01), (0, -0.20, 0.03), (0, -0.26, 0.05), (0, -0.31, 0.062)]
+    parts.add(nh.tube(neck, [0.05, 0.032, 0.026, 0.027], sides=14), WHITE)
+    hc = Vector((0, -0.34, 0.072))
+    parts.add(nh.ellipsoid(hc, (0.03, 0.05, 0.032), subdivisions=3), WHITE)
+    parts.add(nh.ellipsoid(hc + Vector((0, -0.035, -0.006)), (0.018, 0.03, 0.018), subdivisions=2), WHITE)
+    fused = parts.fuse(voxel=0.0045, smooth=5, smooth_factor=0.5, max_tris=6000)
 
-    # Neck stretched forward and a little up, head and upcurved bill leading
-    neck = [(0, -0.14, 0.01), (0, -0.20, 0.03), (0, -0.26, 0.05), (0, -0.32, 0.065)]
-    mb.add(nh.tube(neck, [0.05, 0.03, 0.022, 0.024], sides=10, cap_start=False), CINNAMON)
-    hc = Vector((0, -0.35, 0.075))
-    mb.add(nh.ellipsoid(hc, (0.032, 0.047, 0.034), subdivisions=3), CINNAMON)
+    def fcol(co, n):
+        w = nh.smoothstep(-0.12, -0.17, co.y)
+        return nh.lerp(body_color(co + Vector((0, 0, BODY_Z)), n), CINNAMON, w)
+    mb.add(fused, fcol)
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.026, -0.36, 0.085), (0.008, 0.009, 0.008), subdivisions=1), EYE)
+        nh.eye(mb, (sx * 0.026, -0.357, 0.082), (sx * 0.9, -0.3, 0.25), 0.0068, CINNAMON, iris=EYE)
     bill = []
-    for i in range(7):
-        t = i / 6
-        bill.append((0, -0.385 - 0.24 * t, 0.068 + 0.06 * t ** 2.4))
-    mb.add(nh.tube(bill, [0.011, 0.009, 0.007, 0.0055, 0.0045, 0.003, 0.0], sides=5, scale_xy=(0.8, 1.0)), BILL)
+    for i in range(9):
+        t = i / 8
+        bill.append((0, -0.38 - 0.24 * t, 0.066 + 0.06 * t ** 2.4))
+    mb.add(nh.tube(bill, [0.0105, 0.009, 0.0075, 0.0062, 0.0052, 0.0043, 0.0034, 0.0022, 0.0], sides=10,
+                   scale_xy=(0.75, 1.0)), BILL)
 
     # Long legs trailing straight out behind the tail, toes together
     for sx in (-1, 1):
         x = sx * 0.022
         leg = [(x, 0.06, -0.05), (x, 0.16, -0.045), (x, 0.32, -0.02), (x, 0.47, -0.005), (x, 0.53, 0.0)]
-        mb.add(nh.tube(leg, [0.013, 0.01, 0.008, 0.007, 0.0], sides=5), LEG)
+        mb.add(nh.tube(leg, [0.013, 0.01, 0.008, 0.007, 0.0], sides=8), LEG)
 
     # Wings spread, about 1.25 across: broad inner wing, pointed hand
     for side in (1, -1):
         mb.add(*nh_flight.make_wing(side, 0.62, flight_wing_color, root_x=0.045, y0=0.03, z0=0.02,
                                     leading=((0.0, -0.10), (0.45, -0.12), (0.8, -0.04), (1.0, 0.08)),
                                     chord=((0.0, 0.20), (0.45, 0.17), (0.8, 0.11), (1.0, 0.02)),
-                                    thickness=((0.0, 0.05), (0.45, 0.025), (1.0, 0.005))))
+                                    thickness=((0.0, 0.05), (0.45, 0.025), (1.0, 0.005)),
+                                    stations=24))
 
     return mb.to_object("AmericanAvocetFlight", roughness=0.65)
 

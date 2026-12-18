@@ -35,3 +35,9 @@ UW10Chains ovulites: chalky egg-bead chains.
 
 ## 11. Data problems
 firstAge could be Cretaceous (PBDB 72 Ma); left.
+
+## Model-iterate 2026-12-17
+- Refs: no reference image. Commons searches (genus, genus + "fossil", and related terms: Ovulites fossil) returned nothing or only unrelated files; web search found only text (see section 10 and below). Lamarck 1816 / Elliott 1960s: Ovulites margaritula (Paris Basin Eocene), hollow, egg- to club-shaped porous calcified segments a few mm long, the joints of an articulated udoteacean (Penicillus/Halimeda-like) thallus.
+- r0: chains of chalky egg-shaped segments branching from a holdfast. Proportions 2 (as described), silhouette 2 (inferred), anatomy 2, colour 1 (inferred). No change made.
+- Tris: spec 26894, tile 17420.
+- Unverified in-game. No reference image: verdict improved.

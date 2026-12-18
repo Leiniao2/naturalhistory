@@ -11,8 +11,8 @@ radular tooth loaded with venom. Modelled crawling on the sand:
   * Colours: pinkish white, covered with a fine brown-orange network ("tents" of
     white triangles), darker brown cloudy blotches and two broad, darker spiral bands.
   * Soft parts: a mottled grey-brown foot under the shell, a striped siphon raised
-    from the front like a snorkel, two small eye stalks and the pink proboscis reaching
-    forward along the sand with a white harpoon tooth at its tip.
+    from the front like a snorkel, two small eye stalks and the short pink, trumpet-flared
+    false mouth (rostrum) it nets fish with.
 Faces -Y, pivot on the ground (sole of the foot at z = 0).
 
 Usage:
@@ -37,7 +37,6 @@ FOOT = (0.45, 0.40, 0.35)
 FOOT_DARK = (0.25, 0.21, 0.18)
 SIPHON = (0.80, 0.45, 0.20)
 PROB = (0.88, 0.62, 0.60)
-HARPOON = (0.96, 0.95, 0.90)
 EYE = (0.03, 0.03, 0.03)
 
 Y0, Y1, YA = -0.50, 0.24, 0.46       # front tip, shoulder, spire apex
@@ -137,10 +136,10 @@ def build():
         return nh.lerp(SIPHON, (0.25, 0.14, 0.08), 0.7 * nh.smoothstep(0.6, 0.85, band))
 
     mb.add(nh.tube([tuple(p) for p in pts], [0.03, 0.026, 0.024, 0.03], sides=10, cap_end=False), siphon_col)
-    # proboscis reaching forward along the sand, harpoon tooth at the tip
-    pp = [Vector((0, -0.60, 0.05)), Vector((0.02, -0.72, 0.035)), Vector((0.0, -0.84, 0.03)), Vector((-0.01, -0.93, 0.03))]
-    mb.add(nh.tube([tuple(p) for p in pp], [0.022, 0.017, 0.013, 0.011], sides=8), PROB)
-    mb.add(nh.tube([(-0.01, -0.93, 0.03), (-0.012, -0.985, 0.032)], [0.005, 0.0], sides=5), HARPOON)
+    # the distensible false mouth (rostrum): geography cones net fish with a flared funnel
+    # rather than stabbing with a long proboscis, so it is short and trumpet-shaped
+    pp = [Vector((0, -0.59, 0.06)), Vector((0, -0.64, 0.065)), Vector((0, -0.69, 0.072)), Vector((0, -0.72, 0.075))]
+    mb.add(nh.tube([tuple(p) for p in pp], [0.028, 0.034, 0.052, 0.068], sides=12, cap_end=False), PROB)
     obj = mb.to_object("ConusGeographus", roughness=0.35)
     nh.ground_to_zero(obj)
     return obj

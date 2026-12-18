@@ -31,8 +31,8 @@ import nh_model as nh  # noqa: E402
 
 VOXEL = 0.0105
 
-BACK = (0.33, 0.34, 0.24)       # dark olive-slate
-FLANK = (0.60, 0.60, 0.46)      # lighter grey-olive
+BACK = (0.36, 0.33, 0.34)       # dark grey-brown (photos: slate with a purplish-brown cast)
+FLANK = (0.60, 0.55, 0.55)      # lighter grey-brown
 UNDER = (0.84, 0.58, 0.20)       # orange-yellow       # warm underside of the front half
 THROAT = (0.86, 0.36, 0.10)      # orange-red chin and throat
 PORE = (0.62, 0.60, 0.50)
@@ -186,8 +186,8 @@ def body_color(p, n):
     col = nh.lerp(col, LIP, mouth_amount(p))
     # sparse pale spots along the flanks
     if -0.7 < y < 0.8 and -0.5 < rel < 0.6:
-        spot = noise.noise(Vector((p.x * 30.0, y * 26.0, p.z * 30.0)))
-        col = nh.lerp(col, (0.44, 0.41, 0.33), nh.smoothstep(0.40, 0.55, spot) * 0.6)
+        spot = noise.noise(Vector((p.x * 55.0, y * 60.0, p.z * 55.0)))  # small round spots, not streaks
+        col = nh.lerp(col, (0.80, 0.76, 0.68), nh.smoothstep(0.42, 0.52, spot) * 0.8)  # pale cream spots, clear in photos
     col = nh.lerp(col, PORE, pore_amount(p) * 0.9)
     return col
 

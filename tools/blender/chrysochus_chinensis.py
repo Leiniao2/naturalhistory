@@ -29,10 +29,12 @@ import apis_mellifera as bee  # noqa: E402  (the shared few-celled wing veins)
 import seven_spot_ladybird as ladybird  # noqa: E402  (a beetle's hind wing veins)
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
-TOP = (0.06, 0.62, 0.50)      # blue-green on top
-FLANK = (0.10, 0.30, 0.80)    # cobalt
-LOW = (0.42, 0.12, 0.62)      # violet low on the sides
-SHINE = (0.70, 0.98, 0.92)
+# C. chinensis is deep metallic blue to blue-violet (photo "Chrysochus chinensis.jpg"), not the
+# green-copper of the American C. auratus
+TOP = (0.08, 0.13, 0.42)      # deep metallic blue on top
+FLANK = (0.15, 0.08, 0.36)    # blue-violet
+LOW = (0.05, 0.03, 0.14)      # dark violet low on the sides
+SHINE = (0.50, 0.66, 0.98)
 DARK = (0.05, 0.05, 0.12)     # antennae, legs
 PIT = 0.55                    # puncture darkening
 LIGHT_DIR = Vector((-0.45, -0.55, 0.70)).normalized()
@@ -64,14 +66,19 @@ def beetle_mesh():
     def flatten(n):
         return 1.0 if n.z >= 0 else 1.0 - 0.55 * min(1.0, -n.z)
     ec = Vector((0.0, 0.0, 0.050))
-    mb.add(nh.uv_ellipsoid(ec, (0.072, 0.112, 0.068), 36, 20, deform=flatten), metallic)
+    el = nh.uv_ellipsoid(ec, (0.072, 0.112, 0.068), 36, 20, deform=flatten)
+    # oblong wing cases with square shoulders (no waist behind the pronotum)
+    for v in el.verts:
+        u = (v.co.y - ec.y) / 0.112
+        v.co.x *= 1.0 + 0.22 * nh.smoothstep(0.2, 0.95, u)
+    mb.add(el, metallic)
     # suture
     pts = [Vector((0, y, ec.z + 0.068 * math.sqrt(max(0.0, 1 - (y / 0.112) ** 2)) + 0.0015))
            for y in (-0.10, -0.05, 0.0, 0.05, 0.09)]
     mb.add(nh.tube(pts, [0.0025] * 5, sides=4), DARK)
-    pc = Vector((0.0, 0.118, 0.044))
-    mb.add(nh.uv_ellipsoid(pc, (0.055, 0.038, 0.040), 20, 12), metallic)
-    hc = Vector((0.0, 0.158, 0.030))
+    pc = Vector((0.0, 0.114, 0.042))
+    mb.add(nh.uv_ellipsoid(pc, (0.060, 0.036, 0.036), 20, 12), metallic)
+    hc = Vector((0.0, 0.142, 0.018))   # head bent down (hypognathous)
     mb.add(nh.uv_ellipsoid(hc, (0.038, 0.026, 0.030), 14, 10), metallic)
     for s in (-1, 1):
         mb.add(nh.uv_ellipsoid(hc + Vector((s * 0.030, 0.008, 0.008)), (0.010, 0.010, 0.011), 8, 6), DARK)
@@ -84,8 +91,8 @@ def beetle_mesh():
         # legs
         for y, reach in ((0.10, 0.05), (0.03, 0.0), (-0.04, -0.05)):
             hip = Vector((s * 0.045, y, 0.022))
-            knee = Vector((s * 0.105, y + reach * 0.5, 0.040))
-            foot = Vector((s * 0.125, y + reach, 0.002))
+            knee = Vector((s * 0.094, y + reach * 0.5, 0.038))
+            foot = Vector((s * 0.110, y + reach, 0.002))
             mb.add(nh.tube([hip, knee, foot], [0.008, 0.006, 0.004], sides=5), DARK)
             mb.add(nh.uv_ellipsoid(foot, (0.008, 0.012, 0.004), 6, 4), DARK)
     return mb

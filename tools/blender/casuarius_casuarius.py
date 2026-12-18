@@ -23,6 +23,7 @@ from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_bigbird as q  # noqa: E402
 import nh_birds_ratites_kit as kit  # noqa: E402
+import nh_b2_quaternary_kit as qk  # noqa: E402
 
 BLUE = (0.10, 0.38, 0.85)
 BLUE_DEEP = (0.10, 0.18, 0.62)
@@ -37,13 +38,47 @@ SPEC = q.Spec(
     feather=(0.05, 0.05, 0.06), dark=(0.02, 0.02, 0.03), pale=(0.10, 0.10, 0.11),
     head_col=BLUE,
     beak_col=(0.18, 0.16, 0.14), leg_col=(0.36, 0.38, 0.33), eye_col=(0.45, 0.25, 0.08), stride=0.22,
-    shag=0.02, hair=0.8, hair_len=0.20, max_tris=11000, voxel=0.015,
+    shag=0.02, hair=0.8, hair_len=0.20, max_tris=12000, voxel=0.013,
+    # small head lofted from the bill base to the nape into the neck (no ball head); the casque
+    # rises from the forehead; laterally compressed, slightly decurved bill
+    head_stations=(
+        (-0.085, -0.008, 0.021, 0.028, 0.024),
+        (-0.060, -0.004, 0.033, 0.041, 0.034),
+        (-0.030, 0.000, 0.043, 0.049, 0.042),
+        (0.000, -0.004, 0.047, 0.049, 0.048),
+        (0.035, -0.020, 0.045, 0.045, 0.050),
+        (0.062, -0.045, 0.046, 0.040, 0.052),
+    ),
+    eye_at=(-0.25, 0.28),
+    bill_fn=lambda base, s: qk.bill(base + Vector((0, -0.022, -0.001)), 0.11, 0.050, 0.030, hook=0.15,
+                                    droop=0.016, ridge=0.4, keel=0.3, taper=0.8),
 )
+
+
+CASQUE_ST = (    # (dy, dz, half width, up, down) from the head centre: a tall, thin helmet rising
+    # from the culmen and raking back over the crown, its base sunk into the skull
+    (-0.092, 0.018, 0.008, 0.006, 0.006),
+    (-0.072, 0.036, 0.014, 0.024, 0.022),
+    (-0.046, 0.060, 0.018, 0.044, 0.036),
+    (-0.016, 0.084, 0.019, 0.060, 0.050),
+    (0.014, 0.104, 0.017, 0.060, 0.064),
+    (0.040, 0.116, 0.012, 0.042, 0.076),
+    (0.056, 0.122, 0.0, 0.0, 0.0),
+)
+BILL_OFF = Vector((0, -SPEC.head_r * 0.8 - 0.022, -SPEC.head_r * 0.1 - 0.001))
+
+
+def head_centre(obj):
+    """The head centre on the finished, grounded object: from the bill tip (the most forward
+    point), whose offset from the head centre is known."""
+    tip = min(obj.data.vertices, key=lambda v: v.co.y).co
+    exp = BILL_OFF + Vector((0, -0.11, -0.016))
+    return Vector((0.0, tip.y - exp.y, tip.z - exp.z))
 
 
 def build():
     obj = q.build(SPEC)
-    hc = kit.bigbird_head(SPEC)
+    hc = head_centre(obj)
     bw, bl, bh = SPEC.body
     body_top = SPEC.hip + bh * 1.2
 
@@ -64,18 +99,16 @@ def build():
     kit.repaint(obj, paint)
 
     mb = nh.MeshBuilder()
-    # casque: a tall, laterally flattened helmet from the bill base back over the crown
-    r = SPEC.head_r
-    pts = [hc + Vector((0, -r * 1.25, r * 0.3)), hc + Vector((0, -r * 0.7, r * 1.4)),
-           hc + Vector((0, r * 0.1, r * 2.5)), hc + Vector((0, r * 0.6, r * 2.9))]
-    mb.add(nh.tube([tuple(p) for p in pts], [r * 0.45, r * 0.95, r * 0.8, 0.0], sides=14, scale_xy=(0.42, 1.0)),
-           nh.horn_gradient(pts[0], pts[-1], (0.30, 0.22, 0.14), CASQUE), alpha=nh.HORN_ALPHA)
+    # casque: a tall, laterally flattened helmet rising straight from the culmen over the crown
+    mb.add(qk.loft([(tuple(hc + Vector((0, dy - 0.045, dz - 0.03))), w, u * 1.5, d) for dy, dz, w, u, d in CASQUE_ST], sides=20, sub=4),
+           lambda co, n: nh.lerp((0.16, 0.12, 0.09), CASQUE, nh.smoothstep(hc.z + 0.04, hc.z + 0.15, co[2])),
+           alpha=nh.HORN_ALPHA)
     # two red wattles hanging from the front of the neck
     for sx in (-1, 1):
-        w0 = hc + Vector((sx * 0.022, -0.035, -0.08))
-        w1 = w0 + Vector((sx * 0.012, -0.03, -0.17))
-        mb.add(nh.tube([tuple(w0), tuple(w0.lerp(w1, 0.5) + Vector((0, -0.012, 0))), tuple(w1)],
-                       [0.024, 0.028, 0.014], sides=8, scale_xy=(0.7, 1.0)), RED, alpha=kit.BARE)
+        w0 = hc + Vector((sx * 0.016, -0.02, -0.06))
+        w1 = w0 + Vector((sx * 0.01, -0.025, -0.16))
+        mb.add(nh.tube([tuple(w0), tuple(w0.lerp(w1, 0.55) + Vector((0, -0.01, 0))), tuple(w1)],
+                       [0.016, 0.022, 0.0], sides=12, scale_xy=(0.55, 1.0)), (0.80, 0.10, 0.14), alpha=kit.BARE)
     # the dagger claw on each inner toe
     for sx, sw in ((-1, 1), (1, -1)):
         foot = Vector((sx * bw * 0.45, 0.05 - sw * SPEC.stride, 0.0))

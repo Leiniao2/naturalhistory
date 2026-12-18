@@ -519,3 +519,24 @@ def run(spec, ground=(0.55, 0.50, 0.42)):
         path = argv[argv.index("--render") + 1]
         nh.render_preview(obj, path, ground=ground, views=((35, 22), (-90, 4), (0, 82), (-150, 25)))
         render_extra(path)
+
+
+# ---------------------------------------------------------------- larva (opt-in, added 2026-12-17)
+# A flea larva (species.json forms "larva"): legless, eyeless, slender and whitish, 13 body
+# segments each with a girdle of long pale bristles, a small amber-brown head capsule with
+# chewing jaws and short antennae, and the pair of anal struts at the tail. A mature larva
+# is about twice the adult's length (4-6 mm against 2-3 mm), so length 2.0 beside the ~1.1
+# adult. It lies in nest debris, so the game needs mapHip about 0.01.
+LARVA = dict(length=2.0, segs=13, half_w=0.075, height=0.9,
+             width=((0.0, 0.7), (0.15, 0.9), (0.6, 1.0), (0.9, 0.85), (1.0, 0.45)),
+             col=(0.93, 0.90, 0.82), band=(0.86, 0.82, 0.72), belly=(0.95, 0.93, 0.86),
+             head_r=0.06, head_col=(0.70, 0.45, 0.20), antennae=0.05,
+             setae=3, seta_len=0.09, seta_col=(0.80, 0.70, 0.50), gloss=0.35)
+
+
+def run_larva(name, **over):
+    import nh_model as nh
+    import nh_b3_insects_living_kit as lk
+    spec = dict(LARVA, **over)
+
+    nh.run(lambda: lk.larva(spec, name), name, ground=(0.55, 0.50, 0.42), views=((35, 22), (-90, 4), (0, 82)))

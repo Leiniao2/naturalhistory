@@ -1,6 +1,6 @@
 """
 Procedural grooved brain coral (Diploria labyrinthiformis) for the map: a squat boulder dome
-covered in meandering labyrinth ridges and valleys, planted on a little rubble patch.
+covered in meandering labyrinth ridges and valleys. Only the colony is modelled (no rubble).
 Ground style: pivot at the base (z = 0).
 
 Usage:
@@ -22,13 +22,15 @@ import nh_coral as nc  # noqa: E402
 
 SEED = 11
 RADIUS = 0.55      # dome footprint radius
-HEIGHT = 0.40      # dome height
+HEIGHT = 0.62      # dome height (hemispherical boulder, h/w ~0.55)
 RD_STEPS = 14000   # reaction-diffusion iterations (more = more settled labyrinth)
-AMP = 0.038        # ridge height
+AMP = 0.026        # ridge height
+SUBDIV = 7         # icosphere level: sets how fine the labyrinth is
+MAX_TRIS = 18000
 
 RIDGE_TOP = (0.86, 0.72, 0.36)    # yellow-tan ridge crests
 RIDGE_SIDE = (0.70, 0.60, 0.30)
-VALLEY = (0.36, 0.45, 0.22)       # olive-green grooves
+VALLEY = (0.44, 0.43, 0.25)       # olive-brown grooves
 BASE_DARK = (0.40, 0.36, 0.22)
 
 WARP = Vector((3.7, 1.3, 8.1))
@@ -79,26 +81,36 @@ def dome_point(d):
 def build():
     rng = random.Random(SEED)
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1.0)
+    bmesh.ops.create_icosphere(bm, subdivisions=SUBDIV, radius=1.0)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.02], context="VERTS")
 
     maze = labyrinth(bm, rng)
-    by_pos = {}
+    from mathutils.kdtree import KDTree
+    pos, vals = [], []
     for v in bm.verts:
         d = v.co.normalized()
         base = dome_point(d)
-        rim = nh.smoothstep(0.0, 0.25, d.z)  # ridges fade out where the dome meets the rubble
+        rim = nh.smoothstep(0.0, 0.12, d.z)  # ridges fade out at the base
         m = maze[v]
         polyp = 0.004 * noise.noise(d * 60.0)
-        base.z -= 0.02  # sink the rim slightly into the rubble
+        base.z -= 0.01
         v.co = base + d * (AMP * rim * (m - 0.5) + polyp * rim)
-        by_pos[v.co.to_tuple(5)] = m
+        pos.append(v.co.copy())
+        vals.append(m)
     bm.normal_update()
+    bm = nc.decimate(bm, MAX_TRIS)
+    kd = KDTree(len(pos))
+    for i, q in enumerate(pos):
+        kd.insert(q, i)
+    kd.balance()
 
     def color(co, n):
-        m = by_pos.get(co.to_tuple(5), 0.5)
+        found = kd.find_n(co, 3)
+        m = sum(vals[i] for _, i, _ in found) / max(1, len(found))
         c = nh.lerp(VALLEY, RIDGE_SIDE, nh.smoothstep(0.1, 0.6, m))
-        c = nh.lerp(c, RIDGE_TOP, nh.smoothstep(0.6, 0.95, m))
+        c = nh.lerp(c, RIDGE_TOP, nh.smoothstep(0.6, 0.9, m))
+        # the groove along each ridge crest that names the grooved brain coral
+        c = nh.lerp(c, RIDGE_SIDE, 0.6 * nh.smoothstep(0.93, 0.99, m))
         # polyp speckle in the valleys, slight greenish tint toward the top
         speck = noise.noise(co * 90.0)
         if m < 0.35 and speck > 0.35:
@@ -108,7 +120,6 @@ def build():
 
     mb = nh.MeshBuilder()
     mb.add(bm, color)
-    nc.rubble(mb, rng, RADIUS * 0.95, RADIUS * 1.35, count=11, size=(0.05, 0.11))
     obj = mb.to_object("BrainCoral", roughness=0.7)
     nh.ground_to_zero(obj)
     return obj

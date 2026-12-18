@@ -6,9 +6,9 @@ A small Bornean formicine carpenter ant (Camponotini, minor worker about 0.6 cm)
 glossy reddish-brown, rather rectangular head with moderate eyes and short toothed
 mandibles; 12-segmented elbowed antennae without a club; an evenly convex reddish-brown
 mesosoma with only a faint metanotal groove and no spines; a one-segmented waist (an
-upright formicine petiole scale); and a swollen, glossy, amber-yellow gaster - the huge
-mandibular glands packed with sticky yellow toxic goo shine through the thin cuticle -
-with narrow brownish tergite margins and no sting (formicines have an acidopore). Six
+upright formicine petiole scale); and a swollen, glossy, dark brown gaster (ZooKeys 751
+Fig. 5 / Commons "Colobopsis explodens minor worker": the yellow goo is only seen when it
+bursts; the old amber-yellow gaster was wrong, fixed 2026-12-17) with narrow tergite margins and no sting (formicines have an acidopore). Six
 reddish-brown legs, knees above the body line. Built with tools/blender/nh_ant.py.
 Faces -Y, pivot on the ground (feet at z = 0).
 
@@ -27,9 +27,9 @@ import nh_ant  # noqa: E402
 HEAD = (0.42, 0.15, 0.06)
 BODY = (0.48, 0.19, 0.07)
 LEG = (0.50, 0.24, 0.10)
-GOO = (0.88, 0.62, 0.14)        # amber-yellow gaster, goo-filled glands showing through
-GOO_TIP = (0.74, 0.46, 0.08)
-BAND = (0.60, 0.36, 0.09)
+GOO = (0.30, 0.15, 0.08)        # dark brown gaster (photos)
+GOO_TIP = (0.24, 0.12, 0.06)
+BAND = (0.18, 0.09, 0.05)
 
 PARAMS = dict(
     head_w=0.115, head_l=0.130, head_h=0.082, head_heart=0.10,
@@ -48,5 +48,26 @@ PARAMS = dict(
     gloss=0.60,
 )
 
+def plug(ant):
+    """The major's head front is cut off flat into a round, dark, rough disc (phragmosis:
+    it plugs the nest entrance with it)."""
+    import nh_model as nh
+    from mathutils import Vector
+    p = ant.p
+    c0 = ant.head_point((0.0, -p["head_l"] * 0.78, p["head_h"] * 0.05))
+    c1 = ant.head_point((0.0, -p["head_l"] * 0.98, p["head_h"] * 0.05))
+    disc = nh.tube([c0, c1], [p["head_w"] * 0.82, p["head_w"] * 0.80], sides=20)
+    for v in disc.verts:  # the disc is a little taller than wide, like the real plug
+        v.co.z = c0.z + (v.co.z - c0.z) * 0.85
+    ant.mb.add(disc, nh_ant.shade((0.16, 0.07, 0.035), 0.2))
+
+
 if __name__ == "__main__":
-    nh_ant.run(PARAMS, "ColobopsisExplodens")
+    if "--major" in sys.argv:  # caste form: the phragmotic major, about 1.3x the minor
+        nh_ant.run(dict(PARAMS, head_w=0.150, head_l=0.165, head_h=0.115, head_heart=0.0, eye_y=0.05,
+                        mandible=0.55, scape=0.17, funiculus=0.24, scale=1.3),
+                   "ColobopsisExplodensMajor", extra=plug)
+    elif "--queen" in sys.argv:  # caste form (species.json forms): queen about 8 mm beside a 4.5 mm minor worker
+        nh_ant.run(nh_ant.queen(PARAMS, 1.7), "ColobopsisExplodensQueen")
+    else:
+        nh_ant.run(PARAMS, "ColobopsisExplodens")

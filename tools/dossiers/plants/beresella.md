@@ -35,3 +35,9 @@ UW10Tuft Fork depth 2, open tubes.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no reference image. Commons searches (genus, genus + "fossil", and related terms: Beresellidae) returned nothing or only unrelated files; web search found only text (see section 10 and below). Maslov & Kulik; Mamet: Beresella (Beresellidae), Carboniferous, slender thin-walled perforate lime tubes a fraction of a mm wide, sparsely branching, in upright meadows; known from thin sections.
+- r0: an upright meadow tuft of slender open lime tubes forking now and then. Proportions 2 (as described), silhouette 2 (inferred), anatomy 2, colour 1 (inferred). No change made.
+- Tris: spec 9166, tile 14644.
+- Unverified in-game. No reference image: verdict improved.

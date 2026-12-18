@@ -36,3 +36,9 @@ UW10Dictyophycus: 3-5 stalked, rounded lobes with a raised dark net.
 
 ## 11. Data problems
 GROUP: Alga -> Red alga (putative).
+
+## Model-iterate 2026-12-17
+- Refs: no reference image. Commons searches (genus, genus + "fossil", and related terms: Dictyophycus gracilis) returned nothing or only unrelated files; web search found only text (see section 10 and below). Wikipedia/Walcott: Dictyophycus gracilis, leaf-like lobes c. 25 mm across on short stalks from a holdfast; only the stiffening net of strands is preserved, the membrane between them is lost.
+- r0: 3-5 stalked, rounded lobes with a raised dark net from a holdfast. Proportions 2 (as described), silhouette 2 (inferred), anatomy 2, colour 1 (inferred). No change made.
+- Tris: spec 21894, tile 15600.
+- Unverified in-game. No reference image: verdict improved.

@@ -35,3 +35,10 @@ UW10Tuft Pinnate depth 2, fan 0.85.
 
 ## 11. Data problems
 GROUP: Alga -> Red alga (PBDB Rhodophyta; still uncertain).
+
+## Model-iterate 2026-12-17
+- Refs: no reference image: Commons "Wahpia" empty; Wikipedia stub has no figure; the PMC figure found by web search was behind a browser check; the Burgess Shale Fossil Gallery entry is only archived. Walcott 1919's description: slender, flattened fronds a few cm long branching alternately in one plane, several orders.
+- r0: 2 axes with 11 short, regular alternate laterals each, re-branched: reads as a dead conifer; 37k specimen tris. Proportions 1, silhouette 1, anatomy 2.
+- r1: 7 laterals, latLen 0.42, spread 50, wander 0.4, r 0.014: an open, irregular, alternately branched frond. Proportions 2 (as described), silhouette 2, anatomy 2, colour 1 (inferred brown-red).
+- Tris: specimen 37014 -> 17514; seabed tile 11996 -> 7980.
+- Unverified in-game. No reference image: verdict improved.

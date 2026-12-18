@@ -31,6 +31,7 @@ from mathutils import Matrix, Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_pal_bird as nb  # noqa: E402
 import nh_birds_ratites_kit as kit  # noqa: E402
+import nh_b2_quaternary_kit as qk  # noqa: E402
 
 BLUE = (0.04, 0.22, 0.70)
 BLUE_DEEP = (0.02, 0.10, 0.40)
@@ -41,15 +42,35 @@ TURQ = (0.10, 0.65, 0.62)
 WING = (0.62, 0.52, 0.36)
 WHITE = (0.95, 0.95, 0.92)
 
+# a slim, small head lofted into the slim neck (no ball head): (dy, dz, half width, up, down) from
+# the head centre, bill base to nape
+HEAD = (
+    (-0.050, -0.006, 0.012, 0.014, 0.013),
+    (-0.040, -0.004, 0.021, 0.023, 0.021),
+    (-0.022, 0.000, 0.030, 0.032, 0.028),
+    (0.000, 0.000, 0.034, 0.035, 0.032),
+    (0.024, -0.008, 0.034, 0.032, 0.034),
+    (0.042, -0.024, 0.034, 0.029, 0.035),
+    (0.052, -0.044, 0.036, 0.028, 0.036),
+)
+
+
+def beak(b, s, bb):
+    """Slender, slightly arched pale bill lofted from the face."""
+    b.add(qk.bill(bb + Vector((0, 0.004, 0.0)), s.beak_len, s.beak_h * 1.1, s.beak_w, hook=0.35, droop=0.006,
+                  ridge=0.3, keel=0.2, taper=0.8), s.beak_col)
+
+
 SPEC = nb.Spec(
     name="PavoCristatus",
     body=(0.13, 0.24, 0.15), body_z=0.41, body_pitch=4,
-    neck_len=0.23, neck_r=0.055, neck_lean=16, head_r=0.057,
+    neck_len=0.23, neck_r=0.040, neck_lean=16, head_r=0.057,
     beak_len=0.06, beak_h=0.03, beak_w=0.025, beak_hook=0.1,
     leg_len=0.28, leg_r=0.024, thigh_r=0.07, toe_len=0.08,
     wing=0.24, tail=0.0,
     plumage=BLUE, back=GREEN, pale=BLUE_DEEP, head_col=BLUE, wing_col=WING,
-    beak_col=(0.72, 0.66, 0.55), leg_col=(0.55, 0.52, 0.50), eye_r=0.012, shaggy=0.3,
+    beak_col=(0.72, 0.66, 0.55), leg_col=(0.55, 0.52, 0.50), eye_r=0.009, shaggy=0.3,
+    head_stations=HEAD, eye_at=(-0.25, 0.15), eye_ring=WHITE, beak_fn=beak,
     voxel=0.008, max_tris=7000, ground=(0.45, 0.42, 0.30),
 )
 
@@ -63,7 +84,7 @@ HEN_WING = (0.46, 0.38, 0.28)
 HEN = replace(
     SPEC, name="PavoCristatusFemale",
     body=(0.13, 0.215, 0.145), body_z=0.38, body_pitch=2,
-    neck_len=0.21, neck_r=0.052, neck_lean=16, head_r=0.054, beak_len=0.055, beak_h=0.028, beak_w=0.023,
+    neck_len=0.21, neck_r=0.038, neck_lean=16, head_r=0.054, eye_ring=(0.20, 0.16, 0.12), beak_len=0.055, beak_h=0.028, beak_w=0.023,
     leg_len=0.26, leg_r=0.022, thigh_r=0.065, toe_len=0.075,
     wing=0.22, tail=0.08,
     plumage=HEN_BROWN, back=HEN_DARK, pale=HEN_PALE, head_col=HEN_GREEN, wing_col=HEN_WING,
@@ -123,13 +144,13 @@ def head_of(obj, spec):
 
 
 def crest(mb, head, r, length, shaft, tip):
-    """A little fan of bare shafts with coloured tips on top of the head."""
-    for k in range(6):
-        a = math.radians(-25 + 10 * k)
-        r0 = head + Vector((0, r * 0.1, r * 0.8))
-        end = r0 + Vector((length * math.sin(a * 1.6), 0.02 * length / 0.09, length * math.cos(a * 1.6)))
-        mb.add(nh.tube([tuple(r0), tuple(end)], [0.003, 0.002], sides=4), shaft)
-        mb.add(nh.ellipsoid(tuple(end), (0.006, 0.012, 0.010), subdivisions=1), tip)
+    """The crest: a narrow fan of bare shafts, spread across, each with a small flat tip."""
+    for k in range(11):
+        a = math.radians(-32 + 64 * k / 10)
+        r0 = head + Vector((0, r * 0.1, r * 0.55))
+        end = r0 + Vector((length * math.sin(a), 0.02 * length / 0.09, length * math.cos(a)))
+        mb.add(nh.tube([tuple(r0), tuple(end)], [0.0022, 0.0015], sides=4), shaft)
+        mb.add(nh.ellipsoid(tuple(end), (0.0065, 0.0025, 0.009), subdivisions=1), tip)
 
 
 def build_hen():
@@ -196,6 +217,11 @@ def build():
         if abs(co.x) > SPEC.head_r * 0.5 and -SPEC.head_r * 0.6 < d.y < SPEC.head_r * 0.5:
             if abs(d.z - SPEC.head_r * 0.42) < SPEC.head_r * 0.12 or abs(d.z + SPEC.head_r * 0.12) < SPEC.head_r * 0.12:
                 return WHITE
+        # the folded wings along the flanks: barred buff coverts, chestnut primaries behind
+        if co.y > -by * 0.35 and abs(n.x) > 0.45 and co.z > SPEC.body_z - bz * 0.35:
+            bar = math.sin(co.y * 140 + co.z * 40) > 0.4
+            col = nh.lerp(WING, (0.20, 0.16, 0.10), 0.6 if bar else 0.0)
+            return nh.lerp(col, (0.55, 0.25, 0.10), nh.smoothstep(by * 0.3, by * 0.8, co.y))
         # green scaly back behind the neck, barred buff wings, chestnut primaries
         if co.y > -by * 0.2 and n.z > 0.3 and co.z > SPEC.body_z:
             scale = noise.noise(co * 80)

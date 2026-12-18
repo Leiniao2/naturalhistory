@@ -35,3 +35,10 @@ UW10Chains -> UWBeadChain.
 
 ## 11. Data problems
 None.
+
+## Model-iterate 2026-12-17
+- Refs: no Commons image (search "Gymnocodium" empty). Literature (Pia 1937; Elliott; Bellerophon Fm thin sections): an articulated, dichotomously branched thallus of hollow, club- to barrel-shaped calcified segments c. 1-4 mm wide and 3-8 mm long, compared with the living Galaxaura. No external view exists; habit inferred from Galaxaura.
+- r0: 6-8 chains of egg-shaped segments (length/width c. 2.5), forking once: segment shape right, bush a little sparse and the segments slightly thin. Proportions 2, silhouette 1-2, anatomy 2, colour 1 (pink-red inferred for a red alga).
+- r1: segments 0.058 H wide (was 0.05), chains fork up to 3 times in close-ups: denser, Galaxaura-like articulated bush.
+- Tris: specimen 26894 -> 27694; seabed tile 10780 -> 10780.
+- Unverified in-game. Verdict capped at improved (no external reference).

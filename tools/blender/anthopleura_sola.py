@@ -29,7 +29,7 @@ SEED = 7
 COL_R = 0.30        # column radius at mid height
 COL_H = 0.24        # column height (to the disc margin)
 DISC_R = 0.42       # oral disc radius (to the tentacle ring)
-STRIPES = 22        # radiating sunburst stripes on the oral disc
+STRIPES = 33        # radiating sunburst stripes on the oral disc
 RINGS = ((42, 0.98, 0.12, 68), (36, 0.89, 0.13, 45), (30, 0.80, 0.12, 26), (20, 0.71, 0.10, 12))
 # tentacle rings, outer to inner: (count, radius as a fraction of DISC_R, length, tip tilt from vertical in degrees)
 
@@ -38,7 +38,7 @@ COLUMN_DARK = (0.22, 0.27, 0.15)
 VERRUCA = (0.62, 0.66, 0.46)      # pale warts
 DISC = (0.24, 0.55, 0.28)         # green oral disc
 DISC_DARK = (0.14, 0.36, 0.18)
-STRIPE = (0.86, 0.58, 0.84)       # pink-lavender sunburst rays
+STRIPE = (0.70, 0.42, 0.60)       # thin rose-lavender sunburst lines
 MOUTH = (0.92, 0.50, 0.62)
 MOUTH_DARK = (0.35, 0.12, 0.18)
 TENT_BASE = (0.30, 0.52, 0.30)
@@ -121,8 +121,8 @@ def oral_disc():
             return MOUTH
         # radiating stripes, narrow near the mouth, widening outward, softly edged
         s = 0.5 + 0.5 * math.cos(a * STRIPES + 0.6 * math.sin(a * 3))
-        width = 0.62 - 0.18 * rf
-        ray = nh.smoothstep(width, width + 0.18, s) * nh.smoothstep(0.18, 0.35, rf)
+        width = 0.78 - 0.10 * rf
+        ray = nh.smoothstep(width, width + 0.14, s) * nh.smoothstep(0.18, 0.35, rf)
         base = nh.lerp(DISC_DARK, DISC, nh.smoothstep(0.1, 0.8, rf))
         return nh.lerp(base, STRIPE, ray)
     return bm, color

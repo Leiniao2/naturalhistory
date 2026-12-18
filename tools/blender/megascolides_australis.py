@@ -24,8 +24,8 @@ from mathutils import Vector  # noqa: E402
 
 NAME = "MegascolidesAustralis"
 HEAD = (0.30, 0.14, 0.24)
-BODY = (0.74, 0.62, 0.62)
-BODY_B = (0.62, 0.50, 0.52)
+BODY = (0.72, 0.62, 0.56)
+BODY_B = (0.60, 0.50, 0.46)
 CLIT = (0.86, 0.66, 0.56)
 BELLY = (0.84, 0.74, 0.70)
 SEG = 110
@@ -34,7 +34,7 @@ R = 0.032
 
 def color(t, s, up):
     c = nh.lerp(BODY, BODY_B, 0.6 if s % 2 else 0.0)
-    c = nh.lerp(HEAD, c, nh.smoothstep(0.0, 0.12, t))
+    c = nh.lerp(HEAD, c, nh.smoothstep(0.02, 0.28, t))   # dark purplish front quarter (Bartholomew plate)
     if 0.18 < t < 0.27:
         c = CLIT
     return nh.lerp(BELLY, c, nh.smoothstep(-0.6, 0.1, up) * 0.7 + 0.3)

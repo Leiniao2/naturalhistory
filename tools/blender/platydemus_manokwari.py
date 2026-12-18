@@ -25,7 +25,7 @@ import nh_b3_flatworms_flat as fw  # noqa: E402
 
 BLACK = (0.07, 0.06, 0.04)
 OLIVE = (0.16, 0.14, 0.08)
-CREAM = (0.82, 0.76, 0.58)
+CREAM = (0.62, 0.56, 0.42)   # dull pale stripe (photos: PeerJ 2015 figs 1-4)
 GREY = (0.45, 0.42, 0.38)
 SOLE = (0.62, 0.60, 0.56)
 
@@ -34,7 +34,7 @@ def paint(t, xr, top):
     if not top:
         return SOLE
     c = nh.lerp(BLACK, OLIVE, 0.5 + 0.5 * math.cos(abs(xr) * math.pi))
-    c = nh.lerp(c, CREAM, fw.band(xr, 0.0, 0.07, 0.025) * nh.smoothstep(0.02, 0.10, t) * (1 - nh.smoothstep(0.92, 1.0, t)))
+    c = nh.lerp(c, CREAM, fw.band(xr, 0.0, 0.05, 0.02) * nh.smoothstep(0.02, 0.10, t) * (1 - nh.smoothstep(0.92, 1.0, t)))
     c = nh.lerp(c, GREY, nh.smoothstep(0.86, 1.0, abs(xr)) * 0.6)
     return c
 
@@ -54,7 +54,7 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(f.body(), None)
     for sd in (-1, 1):
-        fw.add_all(mb, f.eye_spot(0.045, sd * 0.42, 0.010, white=(0.75, 0.70, 0.55), white_r=1.6))
+        fw.add_all(mb, f.eye_spot(0.045, sd * 0.42, 0.006, white=(0.20, 0.18, 0.12), white_r=1.2))
     fw.ground(mb)
     return mb.to_object("NewGuineaFlatworm")
 

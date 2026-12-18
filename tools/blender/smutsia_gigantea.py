@@ -26,15 +26,16 @@ import nh_model as nh  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-SCALE = (0.42, 0.34, 0.20)
-SCALE_EDGE = (0.62, 0.52, 0.34)
-SKIN = (0.55, 0.45, 0.40)
+SCALE = (0.30, 0.17, 0.08)        # warm brown keratin (linear values)
+SCALE_EDGE = (0.46, 0.30, 0.16)
+SKIN = (0.22, 0.17, 0.14)         # dark grey-brown face, belly and legs
 EYE = (0.05, 0.04, 0.03)
 CLAW = (0.25, 0.21, 0.16)
 
 # body axis: (y, z, radius) from snout tip to tail tip
-AXIS = [(-0.86, 0.225, 0.014), (-0.81, 0.24, 0.038), (-0.73, 0.27, 0.068), (-0.62, 0.30, 0.10), (-0.48, 0.33, 0.15),
-        (-0.30, 0.355, 0.19), (-0.10, 0.36, 0.20), (0.10, 0.35, 0.19), (0.26, 0.32, 0.155), (0.42, 0.27, 0.13),
+# the back arches high over the loins, the head hangs low
+AXIS = [(-0.86, 0.16, 0.014), (-0.81, 0.18, 0.038), (-0.73, 0.22, 0.068), (-0.62, 0.27, 0.10), (-0.48, 0.32, 0.15),
+        (-0.30, 0.37, 0.19), (-0.10, 0.40, 0.20), (0.10, 0.39, 0.19), (0.26, 0.34, 0.155), (0.42, 0.27, 0.13),
         (0.60, 0.20, 0.105), (0.78, 0.13, 0.08), (0.92, 0.08, 0.05), (1.02, 0.055, 0.02)]
 
 
@@ -94,8 +95,11 @@ def build():
             side = nrm.cross(fwd).normalized()
             tilt = 0.25
             up = (nrm * math.cos(tilt) - fwd * math.sin(tilt)).normalized()
-            fwd2 = side.cross(up).normalized() * -1
-            rot = Matrix((side, fwd2 if fwd2.dot(fwd) > 0 else -fwd2, up)).transposed()
+            # right-handed frame (side x f = up) so the plate's faces point outward, not inward
+            f2 = up.cross(side).normalized()
+            if f2.dot(fwd) < 0:
+                side, f2 = -side, -f2
+            rot = Matrix((side, f2, up)).transposed()
             c = loc + up * (ln * 0.10) + fwd * ln * 0.25
 
             def pointed(v):
@@ -115,7 +119,7 @@ def build():
         row += 1
     # head: eyes, nostril
     for sx in (-1, 1):
-        nh.eye(mb, (sx * 0.05, -0.745, 0.285), (sx, -0.2, 0.35), 0.011, SKIN)
+        nh.eye(mb, (sx * 0.05, -0.745, 0.245), (sx, -0.2, 0.35), 0.011, SKIN)
     for p, front in claws:
         if front:
             # big curved claws folded back under the wrist

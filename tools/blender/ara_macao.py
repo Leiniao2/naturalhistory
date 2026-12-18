@@ -49,7 +49,7 @@ HEAD_R = (0.062, 0.072, 0.064)
 
 HALF_SPAN = 0.60
 WING_ROOT = 0.045
-WING_STATIONS = 22
+WING_STATIONS = 36
 CHORD = (0.0, 0.06, 0.16, 0.28, 0.40, 0.52, 0.64, 0.76, 0.88, 0.95, 1.0)
 
 
@@ -63,7 +63,7 @@ def interp(keys, t):
 
 # Planform in span fraction t (0 = root, 1 = tip): broad inner wing, pointed swept-back hand
 LEADING = [(0.0, -0.11), (0.42, -0.135), (0.75, -0.08), (1.0, 0.07)]
-CHORD_LEN = [(0.0, 0.22), (0.42, 0.21), (0.75, 0.15), (1.0, 0.02)]
+CHORD_LEN = [(0.0, 0.27), (0.42, 0.26), (0.75, 0.19), (1.0, 0.035)]
 DIHEDRAL = [(0.0, 0.0), (0.42, 0.04), (0.8, 0.05), (1.0, 0.03)]
 THICKNESS = [(0.0, 0.05), (0.42, 0.028), (1.0, 0.005)]
 
@@ -135,13 +135,41 @@ def make_wing(side):
 
 # ---------------------------------------------------------------- body
 
+HEAD_STATIONS = [  # (y, top, bottom, half-width) from HEAD: deep head, steep forehead into the bill
+    (0.07, 0.048, -0.058, 0.052),
+    (0.025, 0.068, -0.064, 0.062),
+    (-0.015, 0.068, -0.06, 0.062),
+    (-0.042, 0.056, -0.052, 0.052),
+    (-0.062, 0.04, -0.042, 0.036),
+]
+
+
+def head_loft(sides=24):
+    """Lofted head (not a ball): high crown dropping steeply to the bill base."""
+    bm = bmesh.new()
+    rings = []
+    for y, top, bot, hw in HEAD_STATIONS:
+        cz, hh = (top + bot) / 2, (top - bot) / 2
+        rings.append([bm.verts.new(HEAD + Vector((math.cos(a) * hw, y, cz + math.sin(a) * hh)))
+                      for a in (k / sides * math.tau for k in range(sides))])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], b[j], b[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
 def body_shells():
     s = []
     ys = [-0.20, -0.14, -0.06, 0.02, 0.10, 0.17]
     rs = [0.058, 0.075, 0.082, 0.075, 0.058, 0.035]
     zs = [0.02, 0.01, 0.0, 0.0, 0.004, 0.01]
     s.append(nh.tube([(0, y, z) for y, z in zip(ys, zs)], rs, sides=16, scale_xy=(1.0, 0.9)))
-    s.append(nh.ellipsoid(HEAD, HEAD_R, subdivisions=3))
+    s.append(head_loft())
     # rounded cheeks behind the face patch
     s.append(nh.ellipsoid(HEAD + Vector((0, 0.03, -0.01)), (0.06, 0.05, 0.055), subdivisions=2))
     # feet tucked under the vent
@@ -175,14 +203,14 @@ def bill():
     base = HEAD + Vector((0, -0.055, 0.0))
     upper = [base + Vector(p) for p in ((0, 0.0, 0.012), (0, -0.035, 0.02), (0, -0.065, 0.006),
                                         (0, -0.08, -0.025), (0, -0.074, -0.055), (0, -0.064, -0.068))]
-    up = nh.tube(upper, [0.036, 0.032, 0.026, 0.018, 0.009, 0.0], sides=10, scale_xy=(0.8, 1.0))
+    up = nh.tube(upper, [0.036, 0.032, 0.026, 0.018, 0.009, 0.0], sides=16, scale_xy=(0.8, 1.0))
 
     def up_col(co, n):
         dark = nh.smoothstep(0.012, 0.0, co.y - base.y) * nh.smoothstep(base.z + 0.02, base.z - 0.01, co.z)
         return nh.lerp(BILL_UPPER, BILL_BASE, dark * 0.85)
 
     lower = [base + Vector(p) for p in ((0, 0.005, -0.028), (0, -0.03, -0.04), (0, -0.052, -0.05))]
-    lo = nh.tube(lower, [0.03, 0.024, 0.0], sides=8, scale_xy=(0.9, 1.0))
+    lo = nh.tube(lower, [0.03, 0.024, 0.0], sides=12, scale_xy=(0.9, 1.0))
     return [(up, up_col), (lo, BILL_LOWER)]
 
 
@@ -218,16 +246,15 @@ def build():
     parts = nh.MeshBuilder()
     for shell in body_shells():
         parts.add(shell, RED)
-    body = parts.fuse(voxel=0.008, smooth=6, smooth_factor=0.5, max_tris=4500)
+    body = parts.fuse(voxel=0.008, smooth=6, smooth_factor=0.5, max_tris=7000)
 
     mb = nh.MeshBuilder()
     mb.add(body, body_color)
     for bm, col in bill():
         mb.add(bm, col)
     for sx in (-1, 1):
-        eye = HEAD + Vector((sx * 0.052, -0.022, 0.018))
-        mb.add(nh.ellipsoid(eye, (0.011, 0.012, 0.011), subdivisions=2), EYE_RING)
-        mb.add(nh.ellipsoid(eye + Vector((sx * 0.006, -0.002, 0)), (0.0065, 0.007, 0.0065), subdivisions=1), EYE)
+        nh.eye(mb, HEAD + Vector((sx * 0.059, -0.022, 0.02)), (sx * 0.9, -0.25, 0.2), 0.011, FACE,
+               iris=EYE_RING, lid=False)
     for bm, col in tail():
         mb.add(bm, col, smooth=False)
     for side in (1, -1):

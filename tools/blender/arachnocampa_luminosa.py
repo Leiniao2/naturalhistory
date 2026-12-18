@@ -1,5 +1,9 @@
 """
-Procedural New Zealand glowworm (Arachnocampa luminosa) colony under a small rock
+Procedural New Zealand glowworm (Arachnocampa luminosa) larva, for the map (Fixed style).
+Since 2026-12-17 the default build is the animal alone (build_animal); the old diorama
+below (--diorama) is kept only for reference:
+
+Glowworm colony under a small rock
 arch, a cave mouth in a damp forest gully, for the map (Fixed style).
 
 A weathered, mossy natural arch (a thick lintel on two heavy buttress feet, with
@@ -312,6 +316,48 @@ def build():
     return obj
 
 
-if __name__ == "__main__":
+def build_animal():
+    """The animal alone (2026-12-17, models are animal only: no rock arch, ferns, litter, silk
+    hammock or fishing lines). One larva lying on the ground, about 3 cm: long, slender,
+    soft and translucent grey with darker gut showing, 12 body segments, a small dark-brown
+    head capsule at -Y, and the swollen last segment glowing blue-green (GLOW > 1)."""
+    mb = nh.MeshBuilder()
+    L, steps = 1.0, 48
+    pts, rs = [], []
+    for i in range(steps + 1):
+        u = i / steps
+        ph = (u * 12) % 1.0
+        seg = 1.0 - 0.10 * nh.smoothstep(0.75, 1.0, ph)
+        r = 0.045 * math.sin(math.pi * (0.10 + 0.84 * u)) ** 0.30 * seg
+        x = 0.05 * math.sin(u * math.pi * 1.6)
+        pts.append(Vector((x, (u - 0.5) * L, r)))
+        rs.append(r)
+    rs[0] = 0.012
+    cut = int(steps * 0.88)
+
+    def body_col(co, nn):
+        gut = nh.smoothstep(0.6, 0.1, abs(nn.z)) * 0.0 + nh.smoothstep(0.2, 0.9, nn.z) * 0.35
+        return nh.lerp(LARVA, LARVA_GUT, gut)
+    mb.add(nh.tube(pts[:cut + 2], rs[:cut + 2], sides=12), body_col)
+    head_c = pts[0] + Vector((0, -0.022, 0.004))
+    mb.add(nh.uv_ellipsoid(head_c, (0.026, 0.032, 0.024), 10, 7), HEAD)
+    lo = len(mb.bm.verts)
+    r_end = rs[cut] * 1.12   # the lantern: last segment a touch fatter, rounded off
+    gpts = pts[cut:] + [pts[-1] + Vector((0, 0.015, 0.0)), pts[-1] + Vector((0, 0.028, 0.0))]
+    grs = [r_end] * (len(pts) - cut) + [r_end * 0.75, 0.0]
+    gpts = [Vector((q.x, q.y, r_end)) for q in gpts]
+    mb.add(nh.tube(gpts, grs, sides=12), GLOW_BASE)
+    hi = len(mb.bm.verts)
+    obj = mb.to_object("NZGlowworm", roughness=0.4)
+    light(obj, [(lo, hi, GLOW)])
+    nh.ground_to_zero(obj)
+    zs = [v.co.z for v in obj.data.vertices]
+    print(f"height {max(zs):.3f} -> mapHip 0.01 (legless)")
+    return obj
+
+
+if __name__ == "__main__" and "--diorama" not in sys.argv:
+    nh.run(build_animal, "NZGlowworm", ground=(0.10, 0.12, 0.09), views=((35, 25), (0, 80), (-90, 8)))
+elif __name__ == "__main__":  # the old rock-arch diorama, kept for reference only
     nh.run(build, "NZGlowworm", background=(0.02, 0.04, 0.05), ground=(0.10, 0.12, 0.09),
            views=((20, 20), (0, 55), (-60, 35), (180, 45)))

@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Matrix, Vector, noise  # noqa: E402
+import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_b3_gastropods_shell as gs  # noqa: E402
 
@@ -35,6 +36,20 @@ def shell_col(u, th, a, p):
     c = nh.lerp(IRON, RUST, 0.9 * k + 0.3 * (1 - u))
     g = 0.5 + 0.5 * math.sin(th * 30)
     return tuple(x * (0.85 + 0.15 * g) for x in c)
+
+
+def scale_plate(rx, ry, dome, n=12):
+    """A flat, slightly domed oval plate (a sclerite): a fan on top, a flat underside."""
+    bm = bmesh.new()
+    top = bm.verts.new((0, 0, dome))
+    bot = bm.verts.new((0, 0, -0.002))
+    ring = [bm.verts.new((math.cos(k / n * math.tau) * rx, math.sin(k / n * math.tau) * ry, 0.0)) for k in range(n)]
+    for k in range(n):
+        j = (k + 1) % n
+        bm.faces.new([top, ring[k], ring[j]])
+        bm.faces.new([bot, ring[j], ring[k]])
+    bm.normal_update()
+    return bm
 
 
 def build():
@@ -62,10 +77,11 @@ def build():
                 z = 0.09 + 0.10 * half * math.sin(ang) + 0.01
                 nrm = Vector((sx * math.cos(ang), 0, math.sin(ang)))
                 rot = nrm.to_track_quat("Z", "Y").to_matrix().to_4x4()
-                plate = nh.ellipsoid((0, 0, 0), (0.045, 0.062, 0.007), subdivisions=1)
+                plate = scale_plate(0.045, 0.062, 0.010)
                 nh.transform(plate, Matrix.Translation(Vector((x, y, z)) + nrm * 0.004) @ rot
-                             @ Matrix.Rotation(math.radians(-8), 4, "X"))
-                mb.add(plate, lambda co, n: nh.lerp(SCALE, SCALE_EDGE, 0.5 * max(0.0, noise.noise(co * 40))))
+                             @ Matrix.Rotation(math.radians(-22), 4, "X"))
+                mb.add(plate, lambda co, n: nh.lerp(SCALE, SCALE_EDGE, 0.5 * max(0.0, noise.noise(co * 40))),
+                       smooth=False)
     obj = mb.to_object("ChrysomallonSquamiferum", roughness=0.45)
     nh.ground_to_zero(obj)
     return obj
