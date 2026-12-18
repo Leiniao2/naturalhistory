@@ -146,6 +146,10 @@ namespace NaturalHistory.UI
             // game loads or is made, or behind the title screen: the map is then redrawn at once)
             HexGrid.CoverRedraw = work => mainMenu != null && mainMenu.InGame && !mainMenu.IsOpen && !loading.IsOpen &&
                                           loading.Cover("The land is changing…", work);
+            // a new period: its redraw over many frames behind the loading screen, under the period's
+            // title, while the narrator speaks it (AgePanel, behind the screen)
+            HexGrid.NewPeriodScreen = (age, steps) => mainMenu != null && mainMenu.InGame && !mainMenu.IsOpen && !loading.IsOpen &&
+                loading.RunPeriod(age, Loc.F("A new period begins: the {0}", Loc.T(GameDataLoader.GetAge(age.ToString())?.displayName ?? age.ToString())), steps);
             discoveryPanel = new DiscoveryPanel(root);
             wonderPanel = new WonderPanel(root);
             TurnWait.Init(root, this);

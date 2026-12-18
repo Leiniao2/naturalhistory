@@ -1,0 +1,1314 @@
+{
+ "languages": [
+  {
+   "lang": "en",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "Four billion years ago, the Earth was fire and water.",
+     "start": 0.12,
+     "end": 4.92
+    },
+    {
+     "line": "V1",
+     "text": "For most of its long history, life was small, and silent.",
+     "start": 5.92,
+     "end": 11.12
+    },
+    {
+     "line": "V2",
+     "text": "Then, all at once, it learned to see.",
+     "start": 0.11,
+     "end": 3.71
+    },
+    {
+     "line": "V2",
+     "text": "To hunt. To hide.",
+     "start": 4.71,
+     "end": 6.61
+    },
+    {
+     "line": "V2",
+     "text": "The age of forms had begun.",
+     "start": 7.41,
+     "end": 10.51
+    },
+    {
+     "line": "V3",
+     "text": "Life spread through the shallows,",
+     "start": 0,
+     "end": 2.43
+    },
+    {
+     "line": "V3",
+     "text": "and reached, at last, toward the land.",
+     "start": 2.43,
+     "end": 5.03
+    },
+    {
+     "line": "V4",
+     "text": "Jaws. Armour.",
+     "start": 0.16,
+     "end": 1.96
+    },
+    {
+     "line": "V4",
+     "text": "And one bold fish that lifted its head into the air.",
+     "start": 2.26,
+     "end": 6.56
+    },
+    {
+     "line": "V5",
+     "text": "Forests rose, and fell. Continents joined.",
+     "start": 0.01,
+     "end": 4.31
+    },
+    {
+     "line": "V5",
+     "text": "And then the world burned,",
+     "start": 5.21,
+     "end": 7.41
+    },
+    {
+     "line": "V5",
+     "text": "and nearly all of life was lost.",
+     "start": 7.81,
+     "end": 10.41
+    },
+    {
+     "line": "V6",
+     "text": "But life never stops.",
+     "start": 0,
+     "end": 2.12
+    },
+    {
+     "line": "V6",
+     "text": "From the ashes came the giants.",
+     "start": 2.82,
+     "end": 5.52
+    },
+    {
+     "line": "V7",
+     "text": "For a hundred and fifty million years they ruled.",
+     "start": 0,
+     "end": 3.98
+    },
+    {
+     "line": "V7",
+     "text": "Until the sky fell.",
+     "start": 4.68,
+     "end": 6.88
+    },
+    {
+     "line": "V8",
+     "text": "The ice came, and went.",
+     "start": 0,
+     "end": 2.08
+    },
+    {
+     "line": "V8",
+     "text": "And one by one, the great beasts passed into the stone.",
+     "start": 2.88,
+     "end": 7.98
+    },
+    {
+     "line": "V9",
+     "text": "Everything we know of them, the earth has kept for us.",
+     "start": 0,
+     "end": 4.37
+    },
+    {
+     "line": "V9",
+     "text": "A story written in bone.",
+     "start": 4.97,
+     "end": 7.87
+    },
+    {
+     "line": "V9",
+     "text": "Now, it is yours to write again.",
+     "start": 8.57,
+     "end": 12.37
+    }
+   ]
+  },
+  {
+   "lang": "zh",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "四十亿年前，地球只有火与水。",
+     "start": 0.1,
+     "end": 4.38
+    },
+    {
+     "line": "V1",
+     "text": "在漫长的岁月里，生命渺小，而沉默。",
+     "start": 5.38,
+     "end": 12.41
+    },
+    {
+     "line": "V2",
+     "text": "然后，忽然之间，生命学会了看见。",
+     "start": 0.1,
+     "end": 5.7
+    },
+    {
+     "line": "V2",
+     "text": "学会捕猎，学会躲藏。",
+     "start": 6.7,
+     "end": 10.59
+    },
+    {
+     "line": "V2",
+     "text": "形态的时代，就此开启。",
+     "start": 11.39,
+     "end": 14.96
+    },
+    {
+     "line": "V3",
+     "text": "生命在浅海中蔓延，",
+     "start": 0.1,
+     "end": 2.9
+    },
+    {
+     "line": "V3",
+     "text": "终于，向陆地伸出了手。",
+     "start": 2.9,
+     "end": 6.56
+    },
+    {
+     "line": "V4",
+     "text": "颌骨。甲胄。",
+     "start": 0.1,
+     "end": 2.38
+    },
+    {
+     "line": "V4",
+     "text": "还有一条大胆的鱼，将头探入了空气。",
+     "start": 2.68,
+     "end": 8.35
+    },
+    {
+     "line": "V5",
+     "text": "森林兴起，又倒下。大陆相连。",
+     "start": 0.1,
+     "end": 5.95
+    },
+    {
+     "line": "V5",
+     "text": "然后，世界燃起大火，",
+     "start": 6.85,
+     "end": 11.06
+    },
+    {
+     "line": "V5",
+     "text": "生命几乎尽数消逝。",
+     "start": 11.46,
+     "end": 14.81
+    },
+    {
+     "line": "V6",
+     "text": "但生命从不停歇。",
+     "start": 0.1,
+     "end": 3.25
+    },
+    {
+     "line": "V6",
+     "text": "巨兽从灰烬中崛起。",
+     "start": 3.95,
+     "end": 7.31
+    },
+    {
+     "line": "V7",
+     "text": "它们统治了一亿五千万年。",
+     "start": 0.1,
+     "end": 3.53
+    },
+    {
+     "line": "V7",
+     "text": "直到天空坠落。",
+     "start": 4.23,
+     "end": 7.06
+    },
+    {
+     "line": "V8",
+     "text": "冰期来了，又走了。",
+     "start": 0.1,
+     "end": 3.25
+    },
+    {
+     "line": "V8",
+     "text": "那些巨兽一个接一个，化入了岩石。",
+     "start": 4.05,
+     "end": 10.3
+    },
+    {
+     "line": "V9",
+     "text": "关于它们的一切，大地都为我们留存了下来。",
+     "start": 0.1,
+     "end": 6.53
+    },
+    {
+     "line": "V9",
+     "text": "一部用骨骼写成的故事。",
+     "start": 7.13,
+     "end": 10.27
+    },
+    {
+     "line": "V9",
+     "text": "现在，由你再次书写。",
+     "start": 10.97,
+     "end": 14.41
+    }
+   ]
+  },
+  {
+   "lang": "ja",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "四十億年前、地球は炎と水の世界だった。",
+     "start": 0.1,
+     "end": 5.33
+    },
+    {
+     "line": "V1",
+     "text": "その長い歴史の大半、生命は小さく、静かだった。",
+     "start": 6.33,
+     "end": 11.83
+    },
+    {
+     "line": "V2",
+     "text": "そして突然、生命は見ることを覚えた。",
+     "start": 0.1,
+     "end": 4.79
+    },
+    {
+     "line": "V2",
+     "text": "狩ることを。隠れることを。",
+     "start": 5.79,
+     "end": 9.28
+    },
+    {
+     "line": "V2",
+     "text": "形の時代が始まったのだ。",
+     "start": 10.08,
+     "end": 12.57
+    },
+    {
+     "line": "V3",
+     "text": "生命は浅瀬に広がり、",
+     "start": 0.1,
+     "end": 2.43
+    },
+    {
+     "line": "V3",
+     "text": "そしてついに、陸へと手を伸ばした。",
+     "start": 2.43,
+     "end": 5.95
+    },
+    {
+     "line": "V4",
+     "text": "顎。鎧。",
+     "start": 0.1,
+     "end": 2.55
+    },
+    {
+     "line": "V4",
+     "text": "そして一匹の勇敢な魚が、空気の中へ頭をもたげた。",
+     "start": 2.85,
+     "end": 8.99
+    },
+    {
+     "line": "V5",
+     "text": "森は生まれ、そして倒れた。大陸はひとつになった。",
+     "start": 0.1,
+     "end": 5.36
+    },
+    {
+     "line": "V5",
+     "text": "やがて世界は燃え上がり、",
+     "start": 6.26,
+     "end": 9.24
+    },
+    {
+     "line": "V5",
+     "text": "生命のほとんどが失われた。",
+     "start": 9.64,
+     "end": 12.56
+    },
+    {
+     "line": "V6",
+     "text": "それでも、生命は止まらない。",
+     "start": 0.1,
+     "end": 3.51
+    },
+    {
+     "line": "V6",
+     "text": "灰の中から、巨人たちが現れた。",
+     "start": 4.21,
+     "end": 7.99
+    },
+    {
+     "line": "V7",
+     "text": "一億五千万年にわたり、彼らは君臨した。",
+     "start": 0.1,
+     "end": 4.46
+    },
+    {
+     "line": "V7",
+     "text": "空が落ちてくるまで。",
+     "start": 5.16,
+     "end": 6.89
+    },
+    {
+     "line": "V8",
+     "text": "氷河が訪れ、そして去った。",
+     "start": 0.1,
+     "end": 3.06
+    },
+    {
+     "line": "V8",
+     "text": "巨大な獣たちは一頭、また一頭と、石の中へ消えていった。",
+     "start": 3.86,
+     "end": 10.87
+    },
+    {
+     "line": "V9",
+     "text": "彼らについて知るすべては、大地が守ってきたものだ。",
+     "start": 0.1,
+     "end": 5.02
+    },
+    {
+     "line": "V9",
+     "text": "骨に刻まれた物語。",
+     "start": 5.62,
+     "end": 8.23
+    },
+    {
+     "line": "V9",
+     "text": "今、それを再び書くのはあなただ。",
+     "start": 8.93,
+     "end": 11.91
+    }
+   ]
+  },
+  {
+   "lang": "ko",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "사십억 년 전, 지구는 불과 물의 세계였다.",
+     "start": 0.1,
+     "end": 4.87
+    },
+    {
+     "line": "V1",
+     "text": "그 긴 역사의 대부분 동안, 생명은 작고 고요했다.",
+     "start": 5.87,
+     "end": 11.61
+    },
+    {
+     "line": "V2",
+     "text": "그러다 한순간, 생명은 보는 법을 배웠다.",
+     "start": 0.1,
+     "end": 3.66
+    },
+    {
+     "line": "V2",
+     "text": "사냥하는 법. 숨는 법.",
+     "start": 4.66,
+     "end": 7.21
+    },
+    {
+     "line": "V2",
+     "text": "형태의 시대가 시작된 것이다.",
+     "start": 8.01,
+     "end": 10.9
+    },
+    {
+     "line": "V3",
+     "text": "생명은 얕은 바다로 퍼져 나갔고,",
+     "start": 0.1,
+     "end": 3.07
+    },
+    {
+     "line": "V3",
+     "text": "마침내 육지를 향해 손을 뻗었다.",
+     "start": 3.07,
+     "end": 7.08
+    },
+    {
+     "line": "V4",
+     "text": "턱. 갑옷.",
+     "start": 0.1,
+     "end": 1.74
+    },
+    {
+     "line": "V4",
+     "text": "그리고 대담한 물고기 하나가 공기 속으로 머리를 들어 올렸다.",
+     "start": 2.04,
+     "end": 7.77
+    },
+    {
+     "line": "V5",
+     "text": "숲이 일어섰다가 쓰러졌다. 대륙이 하나로 모였다.",
+     "start": 0.1,
+     "end": 7.51
+    },
+    {
+     "line": "V5",
+     "text": "그리고 세상이 불타올랐고,",
+     "start": 8.41,
+     "end": 10.93
+    },
+    {
+     "line": "V5",
+     "text": "거의 모든 생명이 사라졌다.",
+     "start": 11.33,
+     "end": 14.37
+    },
+    {
+     "line": "V6",
+     "text": "하지만 생명은 멈추지 않는다.",
+     "start": 0.1,
+     "end": 3.0
+    },
+    {
+     "line": "V6",
+     "text": "잿더미 속에서 거인들이 나타났다.",
+     "start": 3.7,
+     "end": 6.58
+    },
+    {
+     "line": "V7",
+     "text": "일억 오천만 년 동안 그들은 지배했다.",
+     "start": 0.1,
+     "end": 3.87
+    },
+    {
+     "line": "V7",
+     "text": "하늘이 무너져 내릴 때까지.",
+     "start": 4.57,
+     "end": 7.43
+    },
+    {
+     "line": "V8",
+     "text": "빙하가 왔다가, 물러갔다.",
+     "start": 0.1,
+     "end": 2.98
+    },
+    {
+     "line": "V8",
+     "text": "그리고 거대한 짐승들은 하나둘, 돌 속으로 사라졌다.",
+     "start": 3.78,
+     "end": 10.85
+    },
+    {
+     "line": "V9",
+     "text": "우리가 그들에 대해 아는 모든 것은, 대지가 지켜 준 것이다.",
+     "start": 0.1,
+     "end": 4.95
+    },
+    {
+     "line": "V9",
+     "text": "뼈로 쓰인 이야기.",
+     "start": 5.55,
+     "end": 7.17
+    },
+    {
+     "line": "V9",
+     "text": "이제, 다시 쓰는 것은 당신의 몫이다.",
+     "start": 7.87,
+     "end": 12.04
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "Il y a quatre milliards d'années, la Terre n'était que feu et eau.",
+     "start": 0.1,
+     "end": 4.82
+    },
+    {
+     "line": "V1",
+     "text": "Pendant presque toute sa longue histoire, la vie fut petite, et silencieuse.",
+     "start": 5.82,
+     "end": 12.08
+    },
+    {
+     "line": "V2",
+     "text": "Puis, soudain, elle apprit à voir.",
+     "start": 0.1,
+     "end": 4.07
+    },
+    {
+     "line": "V2",
+     "text": "À chasser. À se cacher.",
+     "start": 5.07,
+     "end": 10.24
+    },
+    {
+     "line": "V2",
+     "text": "L'âge des formes avait commencé.",
+     "start": 11.04,
+     "end": 14.21
+    },
+    {
+     "line": "V3",
+     "text": "La vie se répandit dans les eaux peu profondes,",
+     "start": 0.1,
+     "end": 4.53
+    },
+    {
+     "line": "V3",
+     "text": "et se tendit enfin vers la terre ferme.",
+     "start": 4.53,
+     "end": 7.63
+    },
+    {
+     "line": "V4",
+     "text": "Des mâchoires. Des cuirasses.",
+     "start": 0.1,
+     "end": 3.21
+    },
+    {
+     "line": "V4",
+     "text": "Et un poisson hardi qui sortit la tête à l'air libre.",
+     "start": 3.51,
+     "end": 7.98
+    },
+    {
+     "line": "V5",
+     "text": "Les forêts s'élevèrent, puis tombèrent. Les continents s'unirent.",
+     "start": 0.1,
+     "end": 5.81
+    },
+    {
+     "line": "V5",
+     "text": "Puis le monde brûla,",
+     "start": 6.71,
+     "end": 9.3
+    },
+    {
+     "line": "V5",
+     "text": "et presque toute vie disparut.",
+     "start": 9.7,
+     "end": 12.03
+    },
+    {
+     "line": "V6",
+     "text": "Mais la vie ne s'arrête jamais.",
+     "start": 0.1,
+     "end": 2.1
+    },
+    {
+     "line": "V6",
+     "text": "Des cendres naquirent les géants.",
+     "start": 2.8,
+     "end": 5.97
+    },
+    {
+     "line": "V7",
+     "text": "Cent cinquante millions d'années durant, ils régnèrent.",
+     "start": 0.1,
+     "end": 5.08
+    },
+    {
+     "line": "V7",
+     "text": "Jusqu'à ce que le ciel s'effondre.",
+     "start": 5.78,
+     "end": 8.31
+    },
+    {
+     "line": "V8",
+     "text": "Les glaces vinrent, puis repartirent.",
+     "start": 0.1,
+     "end": 3.83
+    },
+    {
+     "line": "V8",
+     "text": "Et une à une, les grandes bêtes entrèrent dans la pierre.",
+     "start": 4.63,
+     "end": 9.06
+    },
+    {
+     "line": "V9",
+     "text": "Tout ce que nous savons d'eux, la terre l'a gardé pour nous.",
+     "start": 0.1,
+     "end": 3.84
+    },
+    {
+     "line": "V9",
+     "text": "Une histoire écrite dans l'os.",
+     "start": 4.44,
+     "end": 7.64
+    },
+    {
+     "line": "V9",
+     "text": "À vous, maintenant, de la réécrire.",
+     "start": 8.34,
+     "end": 11.49
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "Quattro miliardi di anni fa, la Terra era fuoco e acqua.",
+     "start": 0.1,
+     "end": 5.31
+    },
+    {
+     "line": "V1",
+     "text": "Per quasi tutta la sua storia, la vita fu piccola e muta.",
+     "start": 6.31,
+     "end": 11.54
+    },
+    {
+     "line": "V2",
+     "text": "Poi, all'improvviso, imparò a vedere.",
+     "start": 0.1,
+     "end": 4.07
+    },
+    {
+     "line": "V2",
+     "text": "A cacciare. A nascondersi.",
+     "start": 5.07,
+     "end": 8.84
+    },
+    {
+     "line": "V2",
+     "text": "L'era delle forme era cominciata.",
+     "start": 9.64,
+     "end": 13.02
+    },
+    {
+     "line": "V3",
+     "text": "La vita si diffuse nelle acque basse,",
+     "start": 0.1,
+     "end": 3.81
+    },
+    {
+     "line": "V3",
+     "text": "e si protese, infine, verso la terra.",
+     "start": 3.81,
+     "end": 7.54
+    },
+    {
+     "line": "V4",
+     "text": "Mascelle. Corazze.",
+     "start": 0.1,
+     "end": 2.63
+    },
+    {
+     "line": "V4",
+     "text": "E un pesce audace che sollevò la testa nell'aria.",
+     "start": 2.93,
+     "end": 7.16
+    },
+    {
+     "line": "V5",
+     "text": "Le foreste sorsero, e caddero. I continenti si unirono.",
+     "start": 0.1,
+     "end": 6.55
+    },
+    {
+     "line": "V5",
+     "text": "E poi il mondo bruciò,",
+     "start": 7.45,
+     "end": 10.08
+    },
+    {
+     "line": "V5",
+     "text": "e quasi tutta la vita andò perduta.",
+     "start": 10.48,
+     "end": 14.81
+    },
+    {
+     "line": "V6",
+     "text": "Ma la vita non si ferma mai.",
+     "start": 0.1,
+     "end": 3.15
+    },
+    {
+     "line": "V6",
+     "text": "Dalle ceneri nacquero i giganti.",
+     "start": 3.85,
+     "end": 8.34
+    },
+    {
+     "line": "V7",
+     "text": "Per centocinquanta milioni di anni regnarono.",
+     "start": 0.1,
+     "end": 4.27
+    },
+    {
+     "line": "V7",
+     "text": "Finché il cielo non cadde.",
+     "start": 4.97,
+     "end": 7.41
+    },
+    {
+     "line": "V8",
+     "text": "Il ghiaccio venne, e se ne andò.",
+     "start": 0.1,
+     "end": 3.29
+    },
+    {
+     "line": "V8",
+     "text": "E una dopo l'altra, le grandi bestie passarono nella pietra.",
+     "start": 4.09,
+     "end": 9.99
+    },
+    {
+     "line": "V9",
+     "text": "Tutto ciò che sappiamo di loro, la terra lo ha custodito per noi.",
+     "start": 0.1,
+     "end": 5.95
+    },
+    {
+     "line": "V9",
+     "text": "Una storia scritta nelle ossa.",
+     "start": 6.55,
+     "end": 9.85
+    },
+    {
+     "line": "V9",
+     "text": "Ora, tocca a te scriverla di nuovo.",
+     "start": 10.55,
+     "end": 13.63
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "Hace cuatro mil millones de años, la Tierra era fuego y agua.",
+     "start": 0.1,
+     "end": 4.65
+    },
+    {
+     "line": "V1",
+     "text": "Durante casi toda su historia, la vida fue pequeña y muda.",
+     "start": 5.65,
+     "end": 11.29
+    },
+    {
+     "line": "V2",
+     "text": "Entonces, de repente, aprendió a ver.",
+     "start": 0.1,
+     "end": 4.66
+    },
+    {
+     "line": "V2",
+     "text": "A cazar. A esconderse.",
+     "start": 5.66,
+     "end": 9.15
+    },
+    {
+     "line": "V2",
+     "text": "Había comenzado la era de las formas.",
+     "start": 9.95,
+     "end": 12.96
+    },
+    {
+     "line": "V3",
+     "text": "La vida se extendió por las aguas someras,",
+     "start": 0.1,
+     "end": 3.4
+    },
+    {
+     "line": "V3",
+     "text": "y avanzó, por fin, hacia la tierra.",
+     "start": 3.4,
+     "end": 7.46
+    },
+    {
+     "line": "V4",
+     "text": "Mandíbulas. Corazas.",
+     "start": 0.1,
+     "end": 3.25
+    },
+    {
+     "line": "V4",
+     "text": "Y un pez audaz que alzó la cabeza hacia el aire.",
+     "start": 3.55,
+     "end": 7.57
+    },
+    {
+     "line": "V5",
+     "text": "Los bosques se alzaron, y cayeron. Los continentes se unieron.",
+     "start": 0.1,
+     "end": 6.46
+    },
+    {
+     "line": "V5",
+     "text": "Y entonces el mundo ardió,",
+     "start": 7.36,
+     "end": 10.4
+    },
+    {
+     "line": "V5",
+     "text": "y casi toda la vida se perdió.",
+     "start": 10.8,
+     "end": 13.79
+    },
+    {
+     "line": "V6",
+     "text": "Pero la vida nunca se detiene.",
+     "start": 0.1,
+     "end": 2.6
+    },
+    {
+     "line": "V6",
+     "text": "De las cenizas surgieron los gigantes.",
+     "start": 3.3,
+     "end": 6.82
+    },
+    {
+     "line": "V7",
+     "text": "Durante ciento cincuenta millones de años reinaron.",
+     "start": 0.1,
+     "end": 4.97
+    },
+    {
+     "line": "V7",
+     "text": "Hasta que cayó el cielo.",
+     "start": 5.67,
+     "end": 7.83
+    },
+    {
+     "line": "V8",
+     "text": "El hielo llegó, y se fue.",
+     "start": 0.1,
+     "end": 2.6
+    },
+    {
+     "line": "V8",
+     "text": "Y una a una, las grandes bestias se volvieron piedra.",
+     "start": 3.4,
+     "end": 9.07
+    },
+    {
+     "line": "V9",
+     "text": "Todo lo que sabemos de ellas, la tierra lo ha guardado para nosotros.",
+     "start": 0.1,
+     "end": 6.55
+    },
+    {
+     "line": "V9",
+     "text": "Una historia escrita en hueso.",
+     "start": 7.15,
+     "end": 10.0
+    },
+    {
+     "line": "V9",
+     "text": "Ahora, te toca a ti volver a escribirla.",
+     "start": 10.7,
+     "end": 14.68
+    }
+   ]
+  },
+  {
+   "lang": "pt",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "Há quatro bilhões de anos, a Terra era fogo e água.",
+     "start": 0.1,
+     "end": 5.13
+    },
+    {
+     "line": "V1",
+     "text": "Por quase toda a sua história, a vida foi pequena e silenciosa.",
+     "start": 6.13,
+     "end": 12.26
+    },
+    {
+     "line": "V2",
+     "text": "Então, de repente, ela aprendeu a ver.",
+     "start": 0.1,
+     "end": 4.29
+    },
+    {
+     "line": "V2",
+     "text": "A caçar. A se esconder.",
+     "start": 5.29,
+     "end": 8.59
+    },
+    {
+     "line": "V2",
+     "text": "A era das formas havia começado.",
+     "start": 9.39,
+     "end": 13.18
+    },
+    {
+     "line": "V3",
+     "text": "A vida se espalhou pelas águas rasas,",
+     "start": 0.1,
+     "end": 3.61
+    },
+    {
+     "line": "V3",
+     "text": "e avançou, enfim, rumo à terra firme.",
+     "start": 3.61,
+     "end": 8.18
+    },
+    {
+     "line": "V4",
+     "text": "Mandíbulas. Armaduras.",
+     "start": 0.1,
+     "end": 3.7
+    },
+    {
+     "line": "V4",
+     "text": "E um peixe ousado que ergueu a cabeça para o ar.",
+     "start": 4.0,
+     "end": 7.7
+    },
+    {
+     "line": "V5",
+     "text": "Florestas surgiram, e caíram. Continentes se uniram.",
+     "start": 0.1,
+     "end": 6.56
+    },
+    {
+     "line": "V5",
+     "text": "E então o mundo queimou,",
+     "start": 7.46,
+     "end": 10.35
+    },
+    {
+     "line": "V5",
+     "text": "e quase toda a vida se perdeu.",
+     "start": 10.75,
+     "end": 13.43
+    },
+    {
+     "line": "V6",
+     "text": "Mas a vida nunca para.",
+     "start": 0.1,
+     "end": 2.25
+    },
+    {
+     "line": "V6",
+     "text": "Das cinzas, vieram os gigantes.",
+     "start": 2.95,
+     "end": 6.46
+    },
+    {
+     "line": "V7",
+     "text": "Por cento e cinquenta milhões de anos, eles reinaram.",
+     "start": 0.1,
+     "end": 4.25
+    },
+    {
+     "line": "V7",
+     "text": "Até que o céu caiu.",
+     "start": 4.95,
+     "end": 7.06
+    },
+    {
+     "line": "V8",
+     "text": "O gelo veio, e se foi.",
+     "start": 0.1,
+     "end": 2.58
+    },
+    {
+     "line": "V8",
+     "text": "E, uma a uma, as grandes feras se tornaram pedra.",
+     "start": 3.38,
+     "end": 8.58
+    },
+    {
+     "line": "V9",
+     "text": "Tudo o que sabemos sobre elas, a terra guardou para nós.",
+     "start": 0.1,
+     "end": 4.97
+    },
+    {
+     "line": "V9",
+     "text": "Uma história escrita em ossos.",
+     "start": 5.57,
+     "end": 9.2
+    },
+    {
+     "line": "V9",
+     "text": "Agora, cabe a você escrevê-la de novo.",
+     "start": 9.9,
+     "end": 13.59
+    }
+   ]
+  },
+  {
+   "lang": "ru",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "Четыре миллиарда лет назад Земля была огнём и водой.",
+     "start": 0.1,
+     "end": 5.39
+    },
+    {
+     "line": "V1",
+     "text": "Почти всю свою историю жизнь была мала и безмолвна.",
+     "start": 6.39,
+     "end": 12.02
+    },
+    {
+     "line": "V2",
+     "text": "А потом, внезапно, она научилась видеть.",
+     "start": 0.1,
+     "end": 5.97
+    },
+    {
+     "line": "V2",
+     "text": "Охотиться. Прятаться.",
+     "start": 6.97,
+     "end": 10.41
+    },
+    {
+     "line": "V2",
+     "text": "Началась эпоха форм.",
+     "start": 11.21,
+     "end": 14.07
+    },
+    {
+     "line": "V3",
+     "text": "Жизнь расселилась по мелководьям",
+     "start": 0.1,
+     "end": 3.13
+    },
+    {
+     "line": "V3",
+     "text": "и наконец потянулась к суше.",
+     "start": 3.13,
+     "end": 6.73
+    },
+    {
+     "line": "V4",
+     "text": "Челюсти. Панцири.",
+     "start": 0.1,
+     "end": 3.02
+    },
+    {
+     "line": "V4",
+     "text": "И одна смелая рыба подняла голову над водой.",
+     "start": 3.32,
+     "end": 9.64
+    },
+    {
+     "line": "V5",
+     "text": "Леса вырастали и падали. Континенты сходились.",
+     "start": 0.1,
+     "end": 5.27
+    },
+    {
+     "line": "V5",
+     "text": "А потом мир охватило пламя,",
+     "start": 6.17,
+     "end": 9.09
+    },
+    {
+     "line": "V5",
+     "text": "и почти вся жизнь погибла.",
+     "start": 9.49,
+     "end": 11.99
+    },
+    {
+     "line": "V6",
+     "text": "Но жизнь не останавливается никогда.",
+     "start": 0.1,
+     "end": 3.42
+    },
+    {
+     "line": "V6",
+     "text": "Из пепла поднялись гиганты.",
+     "start": 4.12,
+     "end": 7.53
+    },
+    {
+     "line": "V7",
+     "text": "Сто пятьдесят миллионов лет они правили миром.",
+     "start": 0.1,
+     "end": 4.16
+    },
+    {
+     "line": "V7",
+     "text": "Пока не рухнуло небо.",
+     "start": 4.86,
+     "end": 7.35
+    },
+    {
+     "line": "V8",
+     "text": "Пришли льды — и отступили.",
+     "start": 0.1,
+     "end": 3.31
+    },
+    {
+     "line": "V8",
+     "text": "И один за другим великие звери ушли в камень.",
+     "start": 4.11,
+     "end": 9.97
+    },
+    {
+     "line": "V9",
+     "text": "Всё, что мы знаем о них, земля сохранила для нас.",
+     "start": 0.1,
+     "end": 6.22
+    },
+    {
+     "line": "V9",
+     "text": "История, написанная в костях.",
+     "start": 6.82,
+     "end": 10.4
+    },
+    {
+     "line": "V9",
+     "text": "Теперь вам писать её заново.",
+     "start": 11.1,
+     "end": 14.67
+    }
+   ]
+  },
+  {
+   "lang": "de",
+   "subs": [
+    {
+     "line": "V1",
+     "text": "Vor vier Milliarden Jahren war die Erde Feuer und Wasser.",
+     "start": 0.1,
+     "end": 4.89
+    },
+    {
+     "line": "V1",
+     "text": "Den größten Teil ihrer langen Geschichte war das Leben klein, und still.",
+     "start": 5.89,
+     "end": 11.94
+    },
+    {
+     "line": "V2",
+     "text": "Dann, ganz plötzlich, lernte es zu sehen.",
+     "start": 0.1,
+     "end": 4.3
+    },
+    {
+     "line": "V2",
+     "text": "Zu jagen. Sich zu verstecken.",
+     "start": 5.3,
+     "end": 9.19
+    },
+    {
+     "line": "V2",
+     "text": "Das Zeitalter der Formen hatte begonnen.",
+     "start": 9.99,
+     "end": 13.54
+    },
+    {
+     "line": "V3",
+     "text": "Das Leben breitete sich in den flachen Meeren aus,",
+     "start": 0.1,
+     "end": 4.21
+    },
+    {
+     "line": "V3",
+     "text": "und streckte sich endlich dem Land entgegen.",
+     "start": 4.21,
+     "end": 7.37
+    },
+    {
+     "line": "V4",
+     "text": "Kiefer. Panzer.",
+     "start": 0.1,
+     "end": 2.55
+    },
+    {
+     "line": "V4",
+     "text": "Und ein kühner Fisch, der seinen Kopf in die Luft hob.",
+     "start": 2.85,
+     "end": 6.45
+    },
+    {
+     "line": "V5",
+     "text": "Wälder wuchsen, und fielen. Kontinente vereinten sich.",
+     "start": 0.1,
+     "end": 6.37
+    },
+    {
+     "line": "V5",
+     "text": "Und dann brannte die Welt,",
+     "start": 7.27,
+     "end": 10.2
+    },
+    {
+     "line": "V5",
+     "text": "und fast alles Leben ging verloren.",
+     "start": 10.6,
+     "end": 13.57
+    },
+    {
+     "line": "V6",
+     "text": "Doch das Leben hält niemals inne.",
+     "start": 0.1,
+     "end": 3.05
+    },
+    {
+     "line": "V6",
+     "text": "Aus der Asche erhoben sich die Giganten.",
+     "start": 3.75,
+     "end": 7.37
+    },
+    {
+     "line": "V7",
+     "text": "Hundertfünfzig Millionen Jahre lang herrschten sie.",
+     "start": 0.1,
+     "end": 3.39
+    },
+    {
+     "line": "V7",
+     "text": "Bis der Himmel einstürzte.",
+     "start": 4.09,
+     "end": 6.82
+    },
+    {
+     "line": "V8",
+     "text": "Das Eis kam, und ging.",
+     "start": 0.1,
+     "end": 2.79
+    },
+    {
+     "line": "V8",
+     "text": "Und eines nach dem anderen gingen die großen Tiere in den Stein ein.",
+     "start": 3.59,
+     "end": 9.26
+    },
+    {
+     "line": "V9",
+     "text": "Alles, was wir von ihnen wissen, hat die Erde für uns bewahrt.",
+     "start": 0.1,
+     "end": 5.14
+    },
+    {
+     "line": "V9",
+     "text": "Eine Geschichte, geschrieben in Knochen.",
+     "start": 5.74,
+     "end": 9.17
+    },
+    {
+     "line": "V9",
+     "text": "Nun liegt es an dir, sie neu zu schreiben.",
+     "start": 9.87,
+     "end": 14.1
+    }
+   ]
+  }
+ ]
+}

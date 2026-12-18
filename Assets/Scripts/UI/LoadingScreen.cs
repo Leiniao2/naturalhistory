@@ -228,6 +228,15 @@ namespace NaturalHistory.UI
 
         private static IEnumerator Once(Action work) { work(); yield break; }
 
+        // A new period: its title over the redraw of the map (HexGrid.NewPeriodScreen), a species of
+        // the period on show, then Continue as after a load. False if the screen is busy.
+        public bool RunPeriod(GeologicalAge age, string titleText, IEnumerator steps)
+        {
+            if (running) return false;
+            host.StartCoroutine(Show(null, () => steps, titleText: titleText, of: age));
+            return true;
+        }
+
         // Over a redraw of the map within a period: up, drawn, then the work, then what changed
         // (Describe) for a while, then it fades out. False if the screen is busy.
         public bool Cover(string titleKey, Action work)
@@ -256,16 +265,17 @@ namespace NaturalHistory.UI
             while (show.MoveNext()) yield return show.Current;
         }
 
-        private IEnumerator Show(string titleKey, Func<IEnumerator> work, bool covered = false)
+        private IEnumerator Show(string titleKey, Func<IEnumerator> work, bool covered = false, string titleText = null, GeologicalAge? of = null)
         {
             running = true;
             overlay.style.opacity = 1f;
             change.AddToClassList("hidden");
-            title.text = Loc.T(titleKey);
+            title.text = titleText ?? Loc.T(titleKey);
             var rng = new System.Random();
             var tex = MenuArt.Next()?.Load(); // dealt from the same deck as the title screen's
             art.style.backgroundImage = tex != null ? new StyleBackground(tex) : new StyleBackground(StyleKeyword.None);
             var shown = GameDataLoader.Species?.Where(s => !string.IsNullOrEmpty(s.model)).ToList();
+            if (of != null && shown != null && shown.Where(s => s.firstAge == of.ToString()).ToList() is { Count: > 0 } newcomers) shown = newcomers; // one of the new period's
             ShowSpecies(shown != null && shown.Count > 0 ? shown[rng.Next(shown.Count)] : null);
             NextTip();
             continueButton.AddToClassList("hidden");

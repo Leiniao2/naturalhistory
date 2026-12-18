@@ -76,7 +76,11 @@ namespace NaturalHistory.World
         // runs the work once it is on display, so the stall it causes isn't seen. False if it can't
         // now (a game loading, the title screen): the map is then redrawn at once.
         public static System.Func<System.Action, bool> CoverRedraw;
-        // A redraw within a period is waiting for its screen (the computer players and the autosave wait for it)
+        // Set by the UI (GameMenus): a new period's redraw runs behind the loading screen, which drains
+        // the steps it is given a frame at a time (the period's title and narration on it). False if
+        // it can't now: the map is then redrawn at once.
+        public static System.Func<GeologicalAge, System.Collections.IEnumerator, bool> NewPeriodScreen;
+        // A redraw is waiting for its screen or under way behind it (the computer players and the autosave wait for it)
         public bool RedrawPending { get; private set; }
 
         // Re-dress for a new period, or the same one when its climate has moved enough
@@ -91,7 +95,37 @@ namespace NaturalHistory.World
                 if (CoverRedraw(RedrawCovered)) return;
                 RedrawPending = false;
             }
+            if (age != DisplayedAge && Application.isPlaying && NewPeriodScreen != null && !TurnManager.Restoring)
+            {
+                RedrawPending = true;
+                if (NewPeriodScreen(age, RedrawSteps(age))) return;
+                RedrawPending = false;
+            }
             Redraw(age);
+        }
+
+        // Redraw for a new period over many frames: DressSteps with the frame given back every
+        // `budget` seconds, as a new game's map is made (GenerateSteps). The map counts as being
+        // built (IsGenerated false) until it is whole; then the groups are put back (TerrainChanged).
+        private System.Collections.IEnumerator RedrawSteps(GeologicalAge age, float budget = 0.04f)
+        {
+            TerrainChanging?.Invoke();
+            building = true;
+            int frames = 0; float longest = 0f, since = Time.realtimeSinceStartup;
+            try
+            {
+                var dress = DressSteps(age);
+                while (dress.MoveNext())
+                    if (Time.realtimeSinceStartup - since > budget)
+                    {
+                        frames++; longest = Mathf.Max(longest, Time.realtimeSinceStartup - since);
+                        yield return null;
+                        since = Time.realtimeSinceStartup;
+                    }
+            }
+            finally { building = false; RedrawPending = false; }
+            Debug.Log($"[HexGrid] Map now shows the {age} at {DisplayedMillionYearsAgo:0.#} Ma (over {frames + 1} frames, longest step {longest * 1000f:0} ms)");
+            TerrainChanged?.Invoke();
         }
 
         // Within a period: only when the climate has moved enough, and only if a tile would show it
