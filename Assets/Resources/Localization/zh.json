@@ -505,6 +505,10 @@
    "v": "一种生活在新几内亚和澳大利亚东北部雨林中的大型不会飞的鸟，身高可达1.8米、体重60千克，羽毛粗硬乌黑，颈部裸露呈蓝色并垂着红色肉垂，头顶有高耸的角质盔。它主要吃落果，整个吞下，为许多雨林树木传播种子。它的内趾长着长达12厘米的匕首状利爪，被逼入绝境的鹤鸵一脚足以致命。只由雄鸟孵卵并照看身上有条纹的雏鸟。"
   },
   {
+   "k": "A heavy, slow lizard of the deserts of the south-western United States and north-western Mexico, 30-56 cm long, with a broad black head and a body covered in bead-like scales in a net of pink-orange and black. One of the few venomous lizards, it chews venom from glands in its lower jaw into a bite it holds on to. It raids nests for eggs and young birds and rodents, stores fat in its thick tail, and spends most of the year underground, eating only a few big meals.",
+   "v": "美国西南部和墨西哥西北部荒漠中一种笨重、行动迟缓的蜥蜴，体长30-56厘米，头宽而黑，全身覆盖着珠粒状鳞片，组成粉橙色与黑色交织的网纹。它是少数有毒的蜥蜴之一，咬住猎物后不松口，把下颌毒腺分泌的毒液嚼入伤口。它掏食鸟蛋和雏鸟、幼鼠，把脂肪储存在粗尾中，一年中大部分时间待在地下，只吃寥寥几顿大餐。"
+  },
+  {
    "k": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time.",
    "v": "一种沉重而鼓胀的蛤类，宽8-12厘米，生活在约5000万年前始新世欧洲和北美的海洋中。它厚实的圆三角形壳上有约20条宽阔、顶部平坦的放射肋，壳顶向前卷曲。它浅浅地钻在温暖近海的沙中滤食浮游生物，是当时最常见的大型蛤类之一。"
   },
@@ -559,6 +563,10 @@
   {
    "k": "A jawed bristle worm a few centimetres long from the Late Carboniferous coastal waters of Illinois. Unlike most fossil worms, which are known only from scattered jaws, it is preserved with its soft body and its whole set of hooked, toothed jaws in place. It was a relative of today's eunicid worms and probably hunted or scavenged small animals on the muddy sea floor.",
    "v": "一种长几厘米、有颚的多毛类蠕虫，来自伊利诺伊州石炭纪晚期的近岸水域。大多数蠕虫化石只留下零散的颚，而它却保存了柔软的身体以及原位完整的一整套带钩、带齿的颚。它是现今矶沙蚕类的近亲，可能在泥泞的海底捕食或觅食小动物的尸体。"
+  },
+  {
+   "k": "A jumping spider only 4-5 mm long from the heaths and open woodland of eastern Australia. To court a female, the male raises his abdomen and unfolds two flaps into a fan patterned in red-orange, iridescent blue and yellow, waving it and his white-tipped third legs in a dance; a female that is not impressed may eat him. Like other jumping spiders it hunts by sight, stalking flies and other small insects and pouncing from several body lengths away.",
+   "v": "澳大利亚东部灌丛和疏林中的一种跳蛛，体长仅4-5毫米。求偶时，雄蛛竖起腹部，展开两片侧瓣形成一把扇子，上面有红橙、闪光蓝和黄色的花纹，并挥舞扇子和尖端雪白的第三对足跳舞；不为所动的雌蛛可能会把它吃掉。和其他跳蛛一样，它靠视觉捕猎，悄悄接近苍蝇等小昆虫，从数倍体长之外扑上去。"
   },
   {
    "k": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils.",
@@ -881,6 +889,10 @@
    "v": "一种生活在白垩纪末期比利时、鹧鸪大小（约400克）的鸟，绰号“奇迹鸡”。它是已知最古老的现代鸟类之一，是鸡和鸭共同的早期亲戚，长着适合在岸边涉水的长腿。它的亲族在那次消灭了其他恐龙的小行星撞击中幸存了下来。"
   },
   {
+   "k": "A python of the rainforests of New Guinea and the tip of Cape York, 1.5-2 m long, emerald green with a broken line of white scales along its back. It rests looped in neat coils over a branch with its head in the middle, waits for a rodent or bird to pass, strikes, and kills it by constriction, finding warm prey in the dark with heat-sensing pits along its lips. The young hatch yellow or brick red and turn green in their first year.",
+   "v": "新几内亚和约克角半岛顶端雨林中的一种蟒蛇，体长1.5-2米，翠绿色，背脊上有一条断续的白色鳞片线。它在树枝上盘成整齐的环圈休息，头放在中间，等待鼠类或鸟经过时出击，再缠绕勒死猎物；唇边的热感应颊窝让它在黑暗中也能找到温血猎物。幼蛇孵出时呈黄色或砖红色，第一年内转为绿色。"
+  },
+  {
    "k": "A quarter-sized crab from 95 million years ago with such an odd mix of features that scientists called it the platypus of crabs. It had huge unprotected eyes, a long narrow body and flat, paddle-like legs, and it probably swam in open water like a larva that never grew up. It hunted small animals in the coastal seas of what is now Colombia.",
    "v": "一种生活在9500万年前、只有25美分硬币大小的螃蟹，其特征组合极为古怪，被科学家称为“螃蟹中的鸭嘴兽”。它长着没有保护的巨大眼睛、狭长的身体和扁平的桨状足，很可能像一只永远长不大的幼体那样在开阔水域中游泳。它在今哥伦比亚一带的沿海捕食小动物。"
   },
@@ -1055,6 +1067,10 @@
   {
    "k": "A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found. It probably walked the forest floor and lake shores picking up insects, worms and small animals, flying only short distances. It belonged to an extinct family related to today's rails and cranes.",
    "v": "麦塞尔鸟是一种身形纤细、像秧鸡一样的地栖鸟类，腿长、趾长，尾巴格外长。它是约4700万年前德国麦塞尔湖畔森林中最常见的鸟类，那里已发现了数百具它的骨架。它大概在林地和湖岸上行走，啄食昆虫、蠕虫和小动物，只做短距离飞行。它属于一个已灭绝的科，与今天的秧鸡和鹤是近亲。"
+  },
+  {
+   "k": "A slender, shy cobra relative of the south-eastern United States, usually 50-80 cm long, ringed in black, yellow and red, with the red rings touching the yellow ones. Its small fangs deliver a venom that attacks the nerves and can stop a person's breathing. It spends most of its time hidden under leaf litter and hunts other snakes and lizards; harmless kingsnakes and milk snakes copy its rings to borrow its warning.",
+   "v": "美国东南部一种细长而胆小的眼镜蛇近亲，体长通常50-80厘米，身上环绕着黑、黄、红三色环纹，红环紧挨着黄环。它的毒牙虽小，毒液却攻击神经，可使人呼吸停止。它大部分时间藏在落叶层下，捕食其他蛇和蜥蜴；无毒的王蛇和奶蛇模仿它的环纹，借用它的警戒色。"
   },
   {
    "k": "A slender, straw-yellow scorpion of the deserts and dry scrub of North Africa and the Middle East, 8-11 cm long, with a darkened last tail segment and thin, weak-looking pincers. Its venom, a mix of nerve toxins, is among the most dangerous of any scorpion, extremely painful and sometimes deadly to children; it relies on its sting, not its claws, to overpower prey. It hides under stones and in burrows by day and hunts insects, spiders and other small invertebrates at night.",
@@ -1307,6 +1323,10 @@
   {
    "k": "A small, long-snouted mammal about 20 centimetres long from the Late Cretaceous of Mongolia, an early relative of placental mammals. Its long hind legs and fused shin bones suggest it hopped like an elephant shrew. It sniffed out insects among the dunes and scrub with its long, mobile nose.",
    "v": "一种生活在蒙古晚白垩世、长约20厘米、吻部细长的小型哺乳动物，是有胎盘类哺乳动物的早期亲戚。它后腿很长，胫骨愈合，表明它可能像象鼩一样跳跃前进。它用灵活的长鼻子在沙丘和灌丛间嗅寻昆虫。"
+  },
+  {
+   "k": "A small, plump poison frog about 5 cm long from the rainforests of the Pacific coast of Colombia, usually an even golden yellow, the warning colour of the most poisonous frog known. Its skin holds batrachotoxin, which it builds from the ants and beetles it eats, and a single frog carries enough to kill several people; the Emberá hunters wiped their blowgun darts on its back. It hops about boldly by day, and the father carries the tadpoles on his back to small pools.",
+   "v": "哥伦比亚太平洋沿岸雨林中一种体长约5厘米、体态圆胖的箭毒蛙，通常通体金黄，这是已知毒性最强的蛙所披的警戒色。它的皮肤含有蛙毒素，由所吃的蚂蚁和甲虫中的物质合成，一只蛙所含的毒素足以毒死数人；恩贝拉猎人曾把吹箭在它背上擦一擦。它白天大胆地四处跳动，雄蛙会把蝌蚪背到小水洼中。"
   },
   {
    "k": "A small, rounded trilobite a few centimetres long from the middle Cambrian of Utah, with a broad head shield, thirteen body segments and a tiny tail shield. It lived in huge numbers on soft, oxygen-poor mud, sifting the sediment for food, and is probably the most collected trilobite in the world. Lightly armoured and harmless, it survives by sheer numbers.",
@@ -2193,6 +2213,10 @@
    "v": "蛭态纲"
   },
   {
+   "k": "Beaded lizard",
+   "v": "毒蜥"
+  },
+  {
    "k": "Bearded Fireworm",
    "v": "须火虫"
   },
@@ -2299,6 +2323,10 @@
   {
    "k": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals.",
    "v": "鲸脂是夹杂着胶原纤维的厚厚脂肪层，位于鲸、海豹、海象和海牛的皮肤之下。在水中，它的保温效果远胜毛皮；它还能使身体变得流线型、增加浮力，并在长期禁食时作为能量储备，例如座头鲸迁徙去繁殖时。北极的弓头鲸鲸脂厚达约半米。鲸脂是随着哺乳动物重返海洋而演化出来的，先出现在古近纪的鲸类中，后来又出现在海豹中。"
+  },
+  {
+   "k": "Blue Morpho",
+   "v": "梦幻闪蝶"
   },
   {
    "k": "Blue Mussel",
@@ -2841,6 +2869,10 @@
    "v": "树匐螈"
   },
   {
+   "k": "Dendrobatidae",
+   "v": "箭毒蛙科"
+  },
+  {
    "k": "Dendropupa",
    "v": "树蛹螺"
   },
@@ -2979,6 +3011,10 @@
   {
    "k": "Earwig",
    "v": "蠼螋"
+  },
+  {
+   "k": "Eastern Coral Snake",
+   "v": "东部珊瑚蛇"
   },
   {
    "k": "Eastern Dobsonfly",
@@ -3165,6 +3201,10 @@
    "v": "欧美大陆，又称劳俄大陆或老红砂岩大陆，形成于志留纪和泥盆纪：巨神海闭合时，劳伦大陆、波罗的古陆和阿瓦隆尼亚相撞，隆起了从挪威经苏格兰到阿巴拉契亚北段的加里东山脉。它横跨赤道，从新生山脉奔流而下的河流铺开了老红砂岩的红色砂泥；在锡卡角，老红砂岩覆盖在倾斜的更古老岩层之上，詹姆斯·赫顿正是在那里读出了地球的悠久年龄。它的海洋中有邓氏鱼等盾皮鱼，岸边则有提塔利克鱼等肉鳍鱼率先走向陆地生活。石炭纪时，它低洼的沼泽变成了广袤的煤炭森林，是巨型马陆节胸蜈蚣和巨脉蜻蜓的家园，之后它与冈瓦纳合并成为盘古大陆。"
   },
   {
+   "k": "Europe's best-known salamander, 15-25 cm long, glossy black with bright yellow blotches that warn of the poison in its skin. Glands behind its eyes and along its back ooze an alkaloid toxin, which it can even squirt at an attacker. It comes out on damp nights in hill and mountain forests to hunt worms, slugs and insects, and the female gives birth to live larvae in cool streams. Salamanders of its genus already lived in Europe in the Paleogene.",
+   "v": "欧洲最著名的蝾螈，体长15-25厘米，通体乌黑发亮，带有鲜黄色斑块，警示其皮肤有毒。眼后和背部的腺体分泌生物碱毒素，它甚至能把毒液喷向攻击者。它在潮湿的夜晚出现在丘陵和山地森林中，捕食蚯蚓、蛞蝓和昆虫，雌螈在清凉的溪流中产下幼体。它所属的属早在古近纪就已生活在欧洲。"
+  },
+  {
    "k": "Europe's largest beetle, the males up to 8 cm long with huge, chestnut-red, antler-like mandibles. Rival males wrestle with them on tree trunks, trying to lift each other and throw the loser off. The larvae spend three to seven years eating rotting wood underground, while the short-lived adults only lick tree sap. Stag beetles were already around in the Jurassic.",
    "v": "欧洲最大的甲虫，雄虫连同巨大的栗红色鹿角状上颚可长达8厘米。竞争的雄虫在树干上用上颚角力，试图把对方举起并摔下去。幼虫在地下以朽木为食，生活三到七年，而短命的成虫只舔食树液。锹甲在侏罗纪时就已出现。"
   },
@@ -3255,6 +3295,10 @@
   {
    "k": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton.",
    "v": "滤食动物用黏液网、触手或梳状结构组成的筛子，从水中滤出细小颗粒。海鞘和文昌鱼用一条名为内柱的沟所分泌的黏液层捕捉食物，内柱在脊椎动物中演变成了甲状腺；鲱鱼和姥鲨等鱼类则用鳃耙筛取浮游生物。滤食是非常古老的取食方式：一些寒武纪动物，例如放射齿类的筛虾（Tamisiocaris），就已拥有细密如网、用来扫取浮游生物的摄食附肢。"
+  },
+  {
+   "k": "Fire Salamander",
+   "v": "火蝾螈"
   },
   {
    "k": "Flamboyant Cuttlefish",
@@ -3437,6 +3481,10 @@
    "v": "泰坦巨虫"
   },
   {
+   "k": "Gila Monster",
+   "v": "吉拉毒蜥"
+  },
+  {
    "k": "Gill arches are hoops of cartilage or bone set in the throat between the gill slits, holding the gill filaments in place and carrying the blood vessels that serve them. On their inner side many fish bear gill rakers that strain food, and some, such as cichlids and moray eels, have turned the rear arches into a second set of throat jaws. In the earliest jawed fish the front arch is thought to have become the jaws themselves, and in land animals the arches were rebuilt into the hyoid, parts of the larynx and the bones of the middle ear.",
    "v": "鳃弓是位于咽部、夹在鳃裂之间的软骨或硬骨环，用于固定鳃丝并承载为其供血的血管。许多鱼类的鳃弓内侧长有用于滤食的鳃耙；慈鲷和海鳝等鱼还把后部的鳃弓改造成第二副咽颌。在最早的有颌鱼类中，最前面的鳃弓被认为变成了颌本身；而在陆生动物中，鳃弓被改造成舌骨、喉的部分结构以及中耳的骨头。"
   },
@@ -3479,6 +3527,10 @@
   {
    "k": "Golden Pheasant",
    "v": "红腹锦鸡"
+  },
+  {
+   "k": "Golden Poison Frog",
+   "v": "黄金箭毒蛙"
   },
   {
    "k": "Goldenrod",
@@ -3547,6 +3599,10 @@
   {
    "k": "Green River Gar",
    "v": "绿河雀鳝"
+  },
+  {
+   "k": "Green Tree Python",
+   "v": "绿树蟒"
   },
   {
    "k": "Green-banded Broodsac",
@@ -3667,6 +3723,10 @@
   {
    "k": "Hell Ant",
    "v": "幽冥蚁"
+  },
+  {
+   "k": "Helodermatidae",
+   "v": "毒蜥科"
   },
   {
    "k": "Hemiptera",
@@ -4953,6 +5013,10 @@
    "v": "热河鸟是约1.2亿年前中国东北早白垩世森林中最大的鸟类之一。它和始祖鸟一样仍长着长长的骨质尾巴，尾端有一片羽状排列的羽毛，尾基部还有一小簇扇形羽毛，可能用于炫耀。它短短的吻部只有几颗细小的牙齿，一些化石的胃里保存着几十粒种子，表明它以种子为食。"
   },
   {
+   "k": "One of the largest butterflies of the rainforests of Central and South America, 13-15 cm across, whose upper wings flash a metallic blue made not by pigment but by tiny ridges on the scales that reflect blue light. The undersides are brown with rows of eye-spots, so a flying morpho seems to blink in and out of sight, confusing birds that chase it. The adults sip the juice of rotting fruit, and the caterpillars feed on the leaves of legumes.",
+   "v": "中南美洲雨林中最大的蝴蝶之一，翅展13-15厘米，翅膀正面闪耀金属蓝光，这种蓝色并非来自色素，而是鳞片上细小的脊纹反射蓝光形成的。翅膀反面为褐色，带有成排的眼斑，所以飞行中的闪蝶仿佛时隐时现，让追捕的鸟眼花缭乱。成虫吸食腐烂水果的汁液，幼虫以豆科植物的叶子为食。"
+  },
+  {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
    "v": "世界上最大的蚯蚓之一，只分布在澳大利亚维多利亚州东南部的一小片地区，通常长约1米，最长可达3米。它生活在溪流附近潮湿的蓝灰色黏土深处的永久洞穴中，很少到地面上来；它在洞穴中移动时，会发出从地面上就能听到的咕噜声。它繁殖缓慢，每次只产下一个大型卵囊，作为受威胁物种受到保护。"
   },
@@ -5297,6 +5361,10 @@
    "v": "雀尾螳螂虾"
   },
   {
+   "k": "Peacock Spider",
+   "v": "孔雀蜘蛛"
+  },
+  {
    "k": "Pediculidae",
    "v": "虱科"
   },
@@ -5477,6 +5545,10 @@
    "v": "翁戎螺科"
   },
   {
+   "k": "Poison dart frog",
+   "v": "箭毒蛙"
+  },
+  {
    "k": "Polar Bear",
    "v": "北极熊"
   },
@@ -5643,6 +5715,14 @@
   {
    "k": "Pyrotherium",
    "v": "焦兽"
+  },
+  {
+   "k": "Python",
+   "v": "蟒"
+  },
+  {
+   "k": "Pythonidae",
+   "v": "蟒科"
   },
   {
    "k": "Quills are hairs grown into stiff, sharp spines of keratin. A North American porcupine carries about 30,000 of them, loosely attached and tipped with microscopic backward-facing barbs that drive them deeper into an attacker's flesh; contrary to legend they cannot be thrown. Hedgehogs instead roll into a spiny ball, and spines also evolved in tenrecs and echidnas. Old World and New World porcupines acquired their quills independently, and Spinolestes, a small mammal from the Cretaceous of Spain, already had spines on its back.",

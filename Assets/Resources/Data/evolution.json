@@ -16064,20 +16064,6 @@
    "description": "Vipers, with long folding fangs."
   },
   {
-   "from": "titanoboa_cerrejonensis",
-   "to": "ophiophagus_hannah",
-   "functions": [
-    "uric_acid",
-    "three_chambered_heart"
-   ],
-   "behaviors": [
-    "half_brain_sleep"
-   ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Snakes lost their legs."
-  },
-  {
    "from": "ophiophagus_hannah",
    "to": "naja_nigricollis",
    "functions": [
@@ -17500,6 +17486,120 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Kingfishers and their kin."
+  },
+  {
+   "from": "chelotriton_paradoxus",
+   "to": "salamandra_salamandra",
+   "functions": [
+    "toxic_skin",
+    "throat_pumping"
+   ],
+   "behaviors": [
+    "bubble_nests"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Modern amphibians breathe partly through their skin."
+  },
+  {
+   "from": "mosasaurus_hoffmannii",
+   "to": "heloderma_suspectum",
+   "functions": [
+    "osteoderms",
+    "venom_glands"
+   ],
+   "behaviors": [
+    "half_brain_sleep"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "nesting"
+   ],
+   "description": "Squamates with venom glands: snakes, monitors and mosasaurs."
+  },
+  {
+   "from": "titanoboa_cerrejonensis",
+   "to": "micrurus_fulvius",
+   "functions": [
+    "osteoderms",
+    "venom_glands"
+   ],
+   "behaviors": [
+    "half_brain_sleep"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snakes lost their legs."
+  },
+  {
+   "from": "titanoboa_cerrejonensis",
+   "to": "morelia_viridis",
+   "functions": [
+    "venom_glands",
+    "osteoderms"
+   ],
+   "behaviors": [
+    "half_brain_sleep"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snakes lost their legs."
+  },
+  {
+   "from": "portia_fimbriata",
+   "to": "maratus_volans",
+   "functions": [
+    "jointed_limbs",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "ballooning"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders spin silk."
+  },
+  {
+   "from": "monarch_butterfly",
+   "to": "morpho_menelaus",
+   "functions": [
+    "hindgut_fermentation",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Butterflies and moths."
+  },
+  {
+   "from": "beelzebufo_ampinga",
+   "to": "phyllobates_terribilis",
+   "functions": [
+    "toxic_skin",
+    "throat_pumping"
+   ],
+   "behaviors": [
+    "bubble_nests"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Frogs and toads leap on long hind legs."
+  },
+  {
+   "from": "micrurus_fulvius",
+   "to": "ophiophagus_hannah",
+   "functions": [
+    "venom_glands",
+    "osteoderms"
+   ],
+   "behaviors": [
+    "half_brain_sleep"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snakes lost their legs."
   }
  ]
 }

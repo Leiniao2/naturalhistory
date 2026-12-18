@@ -505,6 +505,10 @@
    "v": "ニューギニアとオーストラリア北東部の熱帯雨林にすむ、体高1.8 m、体重60 kgにもなる飛べない大型の鳥。粗く黒い羽毛、赤い肉垂れのある裸の青い首、頭には高い角質のとさかを持つ。主に落ちた果実を丸のみし、多くの熱帯雨林の木の種子を広める。内側の指には長さ12 cmにもなる短剣のような爪があり、追い詰められたヒクイドリの蹴りは命取りになる。卵を温め、しま模様のひなを守るのは雄だけである。"
   },
   {
+   "k": "A heavy, slow lizard of the deserts of the south-western United States and north-western Mexico, 30-56 cm long, with a broad black head and a body covered in bead-like scales in a net of pink-orange and black. One of the few venomous lizards, it chews venom from glands in its lower jaw into a bite it holds on to. It raids nests for eggs and young birds and rodents, stores fat in its thick tail, and spends most of the year underground, eating only a few big meals.",
+   "v": "アメリカ合衆国南西部とメキシコ北西部の砂漠にすむ、重く動きの遅いトカゲで、体長30-56 cm。頭は幅広く黒く、体はビーズのような鱗に覆われ、ピンクがかったオレンジと黒の網目模様をなす。数少ない毒をもつトカゲの一つで、下あごの毒腺から出る毒を、噛みついて離さずに噛み込む。巣を襲って卵やひな鳥、子ネズミを食べ、太い尾に脂肪を蓄え、一年の大半を地下で過ごして、わずかな大食いの食事だけで暮らす。"
+  },
+  {
    "k": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time.",
    "v": "約5000万年前の始新世にヨーロッパと北アメリカの海にいた、幅8〜12cmの重くふくらんだ二枚貝。厚い丸みのある三角形の殻には、上面が平らな幅広い放射肋が約20本あり、殻頂は前へ巻いていた。暖かい沿岸の海の砂に浅く潜ってプランクトンをこし取り、当時最もありふれた大型二枚貝のひとつだった。"
   },
@@ -559,6 +563,10 @@
   {
    "k": "A jawed bristle worm a few centimetres long from the Late Carboniferous coastal waters of Illinois. Unlike most fossil worms, which are known only from scattered jaws, it is preserved with its soft body and its whole set of hooked, toothed jaws in place. It was a relative of today's eunicid worms and probably hunted or scavenged small animals on the muddy sea floor.",
    "v": "イリノイ州の後期石炭紀の沿岸の海から見つかった、体長数cmの顎をもつ多毛類。ほとんどの化石ゴカイ類はばらばらの顎しか知られていないが、この種は柔らかい体とともに、鉤状で歯のある顎一式が本来の位置のまま保存されている。現在のイソメ類の仲間で、おそらく泥の海底で小動物を狩ったり死骸をあさったりしていた。"
+  },
+  {
+   "k": "A jumping spider only 4-5 mm long from the heaths and open woodland of eastern Australia. To court a female, the male raises his abdomen and unfolds two flaps into a fan patterned in red-orange, iridescent blue and yellow, waving it and his white-tipped third legs in a dance; a female that is not impressed may eat him. Like other jumping spiders it hunts by sight, stalking flies and other small insects and pouncing from several body lengths away.",
+   "v": "オーストラリア東部の荒れ地や疎林にすむ、体長わずか4-5 mmのハエトリグモ。雄は雌に求愛するとき、腹部を持ち上げて2枚の側弁を扇のように広げる。扇には赤橙色、虹色に輝く青、黄色の模様があり、それと先の白い第3脚を振って踊る。気に入らなかった雌は雄を食べてしまうこともある。ほかのハエトリグモと同じく視覚で狩りをし、ハエなどの小さな昆虫に忍び寄って、体長の数倍の距離から飛びかかる。"
   },
   {
    "k": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils.",
@@ -881,6 +889,10 @@
    "v": "白亜紀の最末期のベルギーにいたヤマウズラほどの大きさ（約400g）の鳥で、「ワンダーチキン」とあだ名される。知られている中で最も古い現代型の鳥のひとつで、ニワトリとカモの両方の初期の親戚にあたり、岸辺を歩くための長い脚を持っていた。その仲間は、ほかの恐竜を滅ぼした小惑星衝突を生き延びた。"
   },
   {
+   "k": "A python of the rainforests of New Guinea and the tip of Cape York, 1.5-2 m long, emerald green with a broken line of white scales along its back. It rests looped in neat coils over a branch with its head in the middle, waits for a rodent or bird to pass, strikes, and kills it by constriction, finding warm prey in the dark with heat-sensing pits along its lips. The young hatch yellow or brick red and turn green in their first year.",
+   "v": "ニューギニアとケープヨーク半島先端の熱帯雨林にすむニシキヘビで、体長1.5-2 m。エメラルドグリーンで、背中に白い鱗が途切れ途切れの線をなす。枝の上にきれいなとぐろを巻いて頭を真ん中に置いて休み、ネズミや鳥が通るのを待って襲いかかり、巻きついて絞め殺す。唇に並ぶ熱を感じるピット器官で、暗闇でも温かい獲物を見つける。子ヘビは黄色や赤褐色で生まれ、1年目のうちに緑色に変わる。"
+  },
+  {
    "k": "A quarter-sized crab from 95 million years ago with such an odd mix of features that scientists called it the platypus of crabs. It had huge unprotected eyes, a long narrow body and flat, paddle-like legs, and it probably swam in open water like a larva that never grew up. It hunted small animals in the coastal seas of what is now Colombia.",
    "v": "9500万年前の、25セント硬貨ほどの大きさのカニで、あまりに奇妙な特徴の組み合わせから、科学者に「カニのカモノハシ」と呼ばれた。守るもののない巨大な目、細長い体、平たいオールのような脚を持ち、大人にならない幼生のように開けた水中を泳いでいたらしい。今のコロンビアにあたる沿岸の海で小さな動物を狩った。"
   },
@@ -1055,6 +1067,10 @@
   {
    "k": "A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found. It probably walked the forest floor and lake shores picking up insects, worms and small animals, flying only short distances. It belonged to an extinct family related to today's rails and cranes.",
    "v": "細身でクイナに似た地上性の鳥で、長い脚と長いあし指、とても長い尾をもっていた。約4700万年前のドイツ・メッセルの湖畔の森で最もありふれた鳥で、そこからは数百体の骨格が見つかっている。おそらく林床や湖岸を歩いて昆虫やミミズ、小動物をついばみ、飛ぶのは短い距離だけだった。現生のクイナやツルに近い、絶滅した科に属する。"
+  },
+  {
+   "k": "A slender, shy cobra relative of the south-eastern United States, usually 50-80 cm long, ringed in black, yellow and red, with the red rings touching the yellow ones. Its small fangs deliver a venom that attacks the nerves and can stop a person's breathing. It spends most of its time hidden under leaf litter and hunts other snakes and lizards; harmless kingsnakes and milk snakes copy its rings to borrow its warning.",
+   "v": "アメリカ合衆国南東部にすむ、細く臆病なコブラの仲間で、ふつう体長50-80 cm。黒・黄・赤の輪模様に囲まれ、赤い輪は黄色い輪に接している。小さな毒牙から注がれる毒は神経を侵し、人の呼吸を止めることがある。ほとんどの時間を落ち葉の下に隠れて過ごし、ほかのヘビやトカゲを狩る。無毒のキングヘビやミルクヘビはこの輪模様をまねて、その警告を借りている。"
   },
   {
    "k": "A slender, straw-yellow scorpion of the deserts and dry scrub of North Africa and the Middle East, 8-11 cm long, with a darkened last tail segment and thin, weak-looking pincers. Its venom, a mix of nerve toxins, is among the most dangerous of any scorpion, extremely painful and sometimes deadly to children; it relies on its sting, not its claws, to overpower prey. It hides under stones and in burrows by day and hunts insects, spiders and other small invertebrates at night.",
@@ -1307,6 +1323,10 @@
   {
    "k": "A small, long-snouted mammal about 20 centimetres long from the Late Cretaceous of Mongolia, an early relative of placental mammals. Its long hind legs and fused shin bones suggest it hopped like an elephant shrew. It sniffed out insects among the dunes and scrub with its long, mobile nose.",
    "v": "モンゴルの白亜紀後期にいた体長約20センチの、鼻先の長い小さな哺乳類で、有胎盤類の初期の親戚。長い後ろ脚とくっついたすねの骨から、ハネジネズミのように跳ねて動いていたと考えられる。よく動く長い鼻で、砂丘や茂みの間の昆虫をかぎ出した。"
+  },
+  {
+   "k": "A small, plump poison frog about 5 cm long from the rainforests of the Pacific coast of Colombia, usually an even golden yellow, the warning colour of the most poisonous frog known. Its skin holds batrachotoxin, which it builds from the ants and beetles it eats, and a single frog carries enough to kill several people; the Emberá hunters wiped their blowgun darts on its back. It hops about boldly by day, and the father carries the tadpoles on his back to small pools.",
+   "v": "コロンビアの太平洋岸の熱帯雨林にすむ体長約5 cmのずんぐりしたヤドクガエルで、ふつう全身が均一な黄金色をしており、知られている中で最も毒の強いカエルの警告色である。皮膚にはバトラコトキシンを含み、食べたアリや甲虫から作り出す。1匹で数人を殺せるほどの毒をもち、エンベラ族の狩人は吹き矢の矢をその背にこすりつけた。昼間に大胆に跳ね回り、父親がオタマジャクシを背負って小さな水たまりへ運ぶ。"
   },
   {
    "k": "A small, rounded trilobite a few centimetres long from the middle Cambrian of Utah, with a broad head shield, thirteen body segments and a tiny tail shield. It lived in huge numbers on soft, oxygen-poor mud, sifting the sediment for food, and is probably the most collected trilobite in the world. Lightly armoured and harmless, it survives by sheer numbers.",
@@ -2193,6 +2213,10 @@
    "v": "ヒルガタワムシ綱"
   },
   {
+   "k": "Beaded lizard",
+   "v": "ドクトカゲ"
+  },
+  {
    "k": "Bearded Fireworm",
    "v": "ヒゲウミケムシ"
   },
@@ -2299,6 +2323,10 @@
   {
    "k": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals.",
    "v": "脂皮はコラーゲン繊維が織り込まれた厚い脂肪の層で、クジラ、アザラシ、セイウチ、海牛類の皮膚のすぐ下にある。水中では毛皮よりはるかによく断熱し、体をなめらかな流線形に整え、浮力を加え、ザトウクジラが繁殖のために回遊するときのような長い絶食の間のエネルギー貯蔵にもなる。北極のホッキョククジラの脂皮は厚さ約50センチにもなる。哺乳類が海へ戻るなかで、古第三紀のクジラ類で、のちにアザラシで進化した。"
+  },
+  {
+   "k": "Blue Morpho",
+   "v": "メネラウスモルフォ"
   },
   {
    "k": "Blue Mussel",
@@ -2841,6 +2869,10 @@
    "v": "デンドレルペトン"
   },
   {
+   "k": "Dendrobatidae",
+   "v": "ヤドクガエル科"
+  },
+  {
    "k": "Dendropupa",
    "v": "デンドロプパ"
   },
@@ -2979,6 +3011,10 @@
   {
    "k": "Earwig",
    "v": "ハサミムシ"
+  },
+  {
+   "k": "Eastern Coral Snake",
+   "v": "トウブサンゴヘビ"
   },
   {
    "k": "Eastern Dobsonfly",
@@ -3165,6 +3201,10 @@
    "v": "ユーラメリカはローラッシア、あるいは旧赤色砂岩大陸とも呼ばれ、シルル紀からデボン紀にイアペトゥス海が閉じてローレンシア、バルティカ、アヴァロニアが衝突したときに生まれた。このときノルウェーからスコットランドを経てアパラチア山脈北部に至るカレドニア山脈が隆起した。大陸は赤道にまたがり、新しい山々から流れ下る川が旧赤色砂岩の赤い砂と泥を広げた。シッカー・ポイントでは、この砂岩が傾いた古い地層の上に重なっており、ジェームズ・ハットンはそこに地球の途方もない年齢を読み取った。海にはダンクルオステウスのような甲冑魚がおり、岸辺ではティクターリクのような肉鰭類が陸上生活への道を切り開いた。石炭紀には低湿地が巨大な石炭林となり、巨大なヤスデ類アースロプレウラやオオトンボ類メガネウラが暮らしたのち、ゴンドワナと合わさってパンゲアとなった。"
   },
   {
+   "k": "Europe's best-known salamander, 15-25 cm long, glossy black with bright yellow blotches that warn of the poison in its skin. Glands behind its eyes and along its back ooze an alkaloid toxin, which it can even squirt at an attacker. It comes out on damp nights in hill and mountain forests to hunt worms, slugs and insects, and the female gives birth to live larvae in cool streams. Salamanders of its genus already lived in Europe in the Paleogene.",
+   "v": "ヨーロッパで最もよく知られたサンショウウオで、体長15-25 cm。光沢のある黒地に鮮やかな黄色の斑紋があり、皮膚の毒を警告している。目の後ろと背中の腺からアルカロイドの毒を出し、敵に吹きつけることさえある。湿った夜に丘や山の森に現れてミミズやナメクジ、昆虫を狩り、雌は冷たい渓流に幼生を産み落とす。この属のサンショウウオは古第三紀にはすでにヨーロッパにいた。"
+  },
+  {
    "k": "Europe's largest beetle, the males up to 8 cm long with huge, chestnut-red, antler-like mandibles. Rival males wrestle with them on tree trunks, trying to lift each other and throw the loser off. The larvae spend three to seven years eating rotting wood underground, while the short-lived adults only lick tree sap. Stag beetles were already around in the Jurassic.",
    "v": "ヨーロッパ最大の甲虫で、雄は栗赤色の巨大な角のような大あごを含めて最大8センチになる。ライバルの雄は木の幹の上で大あごを使って組み合い、相手を持ち上げて投げ落とそうとする。幼虫は地中で朽ち木を食べて3〜7年を過ごし、寿命の短い成虫は樹液をなめるだけである。クワガタムシはジュラ紀にはすでに存在していた。"
   },
@@ -3255,6 +3295,10 @@
   {
    "k": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton.",
    "v": "濾過食者は、粘液の網や触手、くし状の構造でできたふるいで、水中の小さな粒子をこし取る。ホヤやナメクジウオは内柱と呼ばれる溝が作る粘液のシートで餌を捕らえるが、この内柱は脊椎動物では甲状腺になった。一方、ニシンやウバザメのような魚は鰓耙でプランクトンをこし取る。濾過食は非常に古く、ラディオドンタ類のタミシオカリスのように、カンブリア紀の動物の中にはすでにプランクトンをすくい取る目の細かい摂食肢を持つものがいた。"
+  },
+  {
+   "k": "Fire Salamander",
+   "v": "ファイアサラマンダー"
   },
   {
    "k": "Flamboyant Cuttlefish",
@@ -3437,6 +3481,10 @@
    "v": "ギガティタン"
   },
   {
+   "k": "Gila Monster",
+   "v": "アメリカドクトカゲ"
+  },
+  {
    "k": "Gill arches are hoops of cartilage or bone set in the throat between the gill slits, holding the gill filaments in place and carrying the blood vessels that serve them. On their inner side many fish bear gill rakers that strain food, and some, such as cichlids and moray eels, have turned the rear arches into a second set of throat jaws. In the earliest jawed fish the front arch is thought to have become the jaws themselves, and in land animals the arches were rebuilt into the hyoid, parts of the larynx and the bones of the middle ear.",
    "v": "鰓弓は喉の中で鰓裂の間にある軟骨または骨の輪で、鰓弁を所定の位置に保ち、それを養う血管を通している。多くの魚では内側に餌をこし取る鰓耙が並び、シクリッドやウツボなどは後方の鰓弓を二組目の顎である咽頭顎につくり変えた。最初の顎をもつ魚では、最前部の鰓弓が顎そのものになったと考えられており、陸上の動物では鰓弓が舌骨、喉頭の一部、中耳の骨へとつくり直された。"
   },
@@ -3479,6 +3527,10 @@
   {
    "k": "Golden Pheasant",
    "v": "キンケイ"
+  },
+  {
+   "k": "Golden Poison Frog",
+   "v": "モウドクフキヤガエル"
   },
   {
    "k": "Goldenrod",
@@ -3547,6 +3599,10 @@
   {
    "k": "Green River Gar",
    "v": "アトラクトステウス・シンプレックス"
+  },
+  {
+   "k": "Green Tree Python",
+   "v": "ミドリニシキヘビ"
   },
   {
    "k": "Green-banded Broodsac",
@@ -3667,6 +3723,10 @@
   {
    "k": "Hell Ant",
    "v": "ハイドミルメクス"
+  },
+  {
+   "k": "Helodermatidae",
+   "v": "ドクトカゲ科"
   },
   {
    "k": "Hemiptera",
@@ -4953,6 +5013,10 @@
    "v": "約1億2000万年前、中国東北部の白亜紀前期の森にすんでいた最大級の鳥の一つ。始祖鳥のようにまだ長い骨の尾をもち、その先には羽根が葉状に並び、付け根にはおそらくディスプレイ用の小さな扇形の羽根がもう一組あった。短い吻には小さな歯が数本あるだけで、胃に数十個の種子が残る化石もあり、種子を食べていたことがわかる。"
   },
   {
+   "k": "One of the largest butterflies of the rainforests of Central and South America, 13-15 cm across, whose upper wings flash a metallic blue made not by pigment but by tiny ridges on the scales that reflect blue light. The undersides are brown with rows of eye-spots, so a flying morpho seems to blink in and out of sight, confusing birds that chase it. The adults sip the juice of rotting fruit, and the caterpillars feed on the leaves of legumes.",
+   "v": "中南米の熱帯雨林で最大級のチョウで、開張13-15 cm。翅の表は金属的な青に輝くが、この青は色素ではなく、鱗粉の細かな溝が青い光を反射して生まれる構造色である。翅の裏は褐色で目玉模様が並ぶため、飛ぶモルフォは見え隠れするように明滅し、追う鳥を惑わせる。成虫は腐った果実の汁を吸い、幼虫はマメ科植物の葉を食べる。"
+  },
+  {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
    "v": "世界最大級のミミズのひとつで、オーストラリアのビクトリア州南東部の狭い地域にだけ生息し、体長はふつう約1m、最大で3mに達する。小川近くの湿った青灰色の粘土層の深くにある恒久的な巣穴で暮らし、地表に出てくることはめったにない。巣穴の中を移動するとき、地上まで聞こえるゴボゴボという音を立てることがある。繁殖は遅く、一度に大きな卵包を1つだけ産む。絶滅危惧種として保護されている。"
   },
@@ -5297,6 +5361,10 @@
    "v": "モンハナシャコ"
   },
   {
+   "k": "Peacock Spider",
+   "v": "ピーコックスパイダー"
+  },
+  {
    "k": "Pediculidae",
    "v": "ヒトジラミ科"
   },
@@ -5477,6 +5545,10 @@
    "v": "オキナエビスガイ科"
   },
   {
+   "k": "Poison dart frog",
+   "v": "ヤドクガエル"
+  },
+  {
    "k": "Polar Bear",
    "v": "ホッキョクグマ"
   },
@@ -5643,6 +5715,14 @@
   {
    "k": "Pyrotherium",
    "v": "ピロテリウム"
+  },
+  {
+   "k": "Python",
+   "v": "ニシキヘビ"
+  },
+  {
+   "k": "Pythonidae",
+   "v": "ニシキヘビ科"
   },
   {
    "k": "Quills are hairs grown into stiff, sharp spines of keratin. A North American porcupine carries about 30,000 of them, loosely attached and tipped with microscopic backward-facing barbs that drive them deeper into an attacker's flesh; contrary to legend they cannot be thrown. Hedgehogs instead roll into a spiny ball, and spines also evolved in tenrecs and echidnas. Old World and New World porcupines acquired their quills independently, and Spinolestes, a small mammal from the Cretaceous of Spain, already had spines on its back.",

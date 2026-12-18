@@ -542,6 +542,10 @@ GROUPS = {
     "Trogon": NEOAVES + '/Telluraves/Afroaves/Coraciimorphae/Trogoniformes',
     "Bird-of-paradise": NEOAVES + '/Telluraves/Australaves/Psittacopasserae/Passeriformes/Paradisaeidae',
     "Bee-eater": NEOAVES + '/Telluraves/Afroaves/Coraciimorphae/Coraciiformes/Meropidae',
+    # added with the colourful batch
+    "Poison dart frog": AMPHIBIA + '/Temnospondyli/Lissamphibia/Anura/Neobatrachia/Hyloidea/Dendrobatidae',
+    "Beaded lizard": LEPIDO + '/Toxicofera/Anguimorpha/Helodermatidae',
+    "Python": LEPIDO + '/Toxicofera/Serpentes/Pythonidae',
 }
 
 # Species of a group that sit elsewhere in the tree (the group lumps sub-clades together)

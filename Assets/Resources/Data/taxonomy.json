@@ -8079,6 +8079,21 @@
    "name": "Meropidae",
    "parent": "Coraciiformes",
    "rank": "family"
+  },
+  {
+   "name": "Dendrobatidae",
+   "parent": "Anura",
+   "rank": "family"
+  },
+  {
+   "name": "Helodermatidae",
+   "parent": "Squamata",
+   "rank": "family"
+  },
+  {
+   "name": "Pythonidae",
+   "parent": "Squamata",
+   "rank": "family"
   }
  ],
  "species": [
@@ -13041,6 +13056,34 @@
   {
    "id": "caihong_juji",
    "taxon": "Anchiornithidae"
+  },
+  {
+   "id": "phyllobates_terribilis",
+   "taxon": "Dendrobatidae"
+  },
+  {
+   "id": "heloderma_suspectum",
+   "taxon": "Helodermatidae"
+  },
+  {
+   "id": "micrurus_fulvius",
+   "taxon": "Elapidae"
+  },
+  {
+   "id": "morelia_viridis",
+   "taxon": "Pythonidae"
+  },
+  {
+   "id": "salamandra_salamandra",
+   "taxon": "Salamandridae"
+  },
+  {
+   "id": "maratus_volans",
+   "taxon": "Salticidae"
+  },
+  {
+   "id": "morpho_menelaus",
+   "taxon": "Nymphalidae"
   }
  ]
 }

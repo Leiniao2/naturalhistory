@@ -337,6 +337,20 @@
    ]
   },
   {
+   "group": "Beaded lizard",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Squamate"
+   ]
+  },
+  {
    "group": "Bear",
    "tags": [
     "Animal",
@@ -3564,6 +3578,18 @@
    ]
   },
   {
+   "group": "Poison dart frog",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amphibian"
+   ]
+  },
+  {
    "group": "Polychaete",
    "tags": [
     "Animal",
@@ -3794,6 +3820,20 @@
     "Mammal",
     "Placental",
     "Ungulate"
+   ]
+  },
+  {
+   "group": "Python",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Squamate"
    ]
   },
   {

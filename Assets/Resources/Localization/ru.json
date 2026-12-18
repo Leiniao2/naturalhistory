@@ -505,6 +505,10 @@
    "v": "Тяжёлая нелетающая птица тропических лесов Новой Гвинеи и северо-востока Австралии высотой до 1,8 м и весом до 60 кг, с грубым чёрным оперением, голой синей шеей с красными серёжками и высоким роговым шлемом на голове. Ест в основном упавшие плоды, глотая их целиком и разнося семена многих деревьев леса. На внутреннем пальце у неё коготь-кинжал длиной до 12 см, и удар ногой загнанного в угол казуара может быть смертельным. Яйца насиживает и полосатых птенцов охраняет только самец."
   },
   {
+   "k": "A heavy, slow lizard of the deserts of the south-western United States and north-western Mexico, 30-56 cm long, with a broad black head and a body covered in bead-like scales in a net of pink-orange and black. One of the few venomous lizards, it chews venom from glands in its lower jaw into a bite it holds on to. It raids nests for eggs and young birds and rodents, stores fat in its thick tail, and spends most of the year underground, eating only a few big meals.",
+   "v": "Тяжёлая медлительная ящерица пустынь юго-запада США и северо-запада Мексики длиной 30-56 см, с широкой чёрной головой и телом, покрытым бисерной чешуёй с розово-оранжевым и чёрным сетчатым узором. Одна из немногих ядовитых ящериц: она вгрызается в жертву, не разжимая челюстей, и яд из желёз нижней челюсти стекает в рану. Разоряет гнёзда ради яиц, птенцов и детёнышей грызунов, запасает жир в толстом хвосте и большую часть года проводит под землёй, обходясь несколькими крупными трапезами."
+  },
+  {
    "k": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time.",
    "v": "Тяжёлый вздутый двустворчатый моллюск шириной 8-12 см из эоценовых морей Европы и Северной Америки, около 50 миллионов лет назад. Его толстая округло-треугольная раковина несла около 20 широких радиальных рёбер с плоской вершиной, а макушка была завёрнута вперёд. Он жил, неглубоко зарывшись в песок тёплых прибрежных морей, фильтровал планктон и был одним из самых обычных крупных моллюсков своего времени."
   },
@@ -559,6 +563,10 @@
   {
    "k": "A jawed bristle worm a few centimetres long from the Late Carboniferous coastal waters of Illinois. Unlike most fossil worms, which are known only from scattered jaws, it is preserved with its soft body and its whole set of hooked, toothed jaws in place. It was a relative of today's eunicid worms and probably hunted or scavenged small animals on the muddy sea floor.",
    "v": "Челюстной многощетинковый червь длиной несколько сантиметров из прибрежных вод позднего карбона Иллинойса. В отличие от большинства ископаемых червей, известных лишь по разрозненным челюстям, он сохранился вместе с мягким телом и полным набором крючковатых зубчатых челюстей на своих местах. Он был родственником современных эуницид и, вероятно, охотился на мелких животных или питался падалью на илистом морском дне."
+  },
+  {
+   "k": "A jumping spider only 4-5 mm long from the heaths and open woodland of eastern Australia. To court a female, the male raises his abdomen and unfolds two flaps into a fan patterned in red-orange, iridescent blue and yellow, waving it and his white-tipped third legs in a dance; a female that is not impressed may eat him. Like other jumping spiders it hunts by sight, stalking flies and other small insects and pouncing from several body lengths away.",
+   "v": "Паук-скакунчик длиной всего 4-5 мм из вересковых пустошей и редколесий востока Австралии. Ухаживая за самкой, самец поднимает брюшко и раскрывает две боковые лопасти в веер с красно-оранжевым, переливчато-синим и жёлтым узором и танцует, размахивая им и третьей парой ног с белыми кончиками; неубеждённая самка может его съесть. Как и другие скакунчики, он охотится с помощью зрения: подкрадывается к мухам и другим мелким насекомым и прыгает на них с расстояния в несколько длин своего тела."
   },
   {
    "k": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils.",
@@ -881,6 +889,10 @@
    "v": "Птица размером с куропатку (около 400 г) из самого конца мелового периода в Бельгии, прозванная «чудо-курицей». Это одна из древнейших известных современных птиц, ранний родственник и кур, и уток, с длинными ногами для хождения по мелководью у берега. Её родичи пережили падение астероида, уничтожившее остальных динозавров."
   },
   {
+   "k": "A python of the rainforests of New Guinea and the tip of Cape York, 1.5-2 m long, emerald green with a broken line of white scales along its back. It rests looped in neat coils over a branch with its head in the middle, waits for a rodent or bird to pass, strikes, and kills it by constriction, finding warm prey in the dark with heat-sensing pits along its lips. The young hatch yellow or brick red and turn green in their first year.",
+   "v": "Питон влажных лесов Новой Гвинеи и северной оконечности полуострова Кейп-Йорк длиной 1,5-2 м, изумрудно-зелёный, с прерывистой линией белых чешуй вдоль спины. Он отдыхает, свернувшись аккуратными петлями на ветке с головой посередине, поджидает грызуна или птицу, бросается и душит добычу кольцами; термочувствительные ямки на губах позволяют ему находить теплокровную добычу в темноте. Детёныши вылупляются жёлтыми или кирпично-красными и зеленеют на первом году жизни."
+  },
+  {
    "k": "A quarter-sized crab from 95 million years ago with such an odd mix of features that scientists called it the platypus of crabs. It had huge unprotected eyes, a long narrow body and flat, paddle-like legs, and it probably swam in open water like a larva that never grew up. It hunted small animals in the coastal seas of what is now Colombia.",
    "v": "Краб размером с монету, живший 95 миллионов лет назад, с таким странным сочетанием признаков, что учёные назвали его «утконосом среди крабов». У него были огромные незащищённые глаза, длинное узкое тело и плоские ноги-вёсла, и он, вероятно, плавал в открытой воде, как никогда не повзрослевшая личинка. Он охотился на мелких животных в прибрежных морях нынешней Колумбии."
   },
@@ -1055,6 +1067,10 @@
   {
    "k": "A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found. It probably walked the forest floor and lake shores picking up insects, worms and small animals, flying only short distances. It belonged to an extinct family related to today's rails and cranes.",
    "v": "Стройная наземная птица, похожая на пастушка, с длинными ногами, длинными пальцами и необычно длинным хвостом — самая обычная птица озёрного леса Мессель в Германии около 47 миллионов лет назад, где нашли сотни её скелетов. Вероятно, она ходила по лесной подстилке и берегам озера, склёвывая насекомых, червей и мелких животных, и летала лишь на короткие расстояния. Она относилась к вымершему семейству, родственному современным пастушковым и журавлям."
+  },
+  {
+   "k": "A slender, shy cobra relative of the south-eastern United States, usually 50-80 cm long, ringed in black, yellow and red, with the red rings touching the yellow ones. Its small fangs deliver a venom that attacks the nerves and can stop a person's breathing. It spends most of its time hidden under leaf litter and hunts other snakes and lizards; harmless kingsnakes and milk snakes copy its rings to borrow its warning.",
+   "v": "Стройный и скрытный родственник кобр с юго-востока США, обычно 50-80 см длиной, опоясанный чёрными, жёлтыми и красными кольцами, причём красные кольца соприкасаются с жёлтыми. Маленькие ядовитые зубы впрыскивают нервно-паралитический яд, способный остановить дыхание человека. Почти всё время он прячется в лесной подстилке и охотится на других змей и ящериц; безвредные королевские и молочные змеи подражают его кольцам и пользуются его предупреждением."
   },
   {
    "k": "A slender, straw-yellow scorpion of the deserts and dry scrub of North Africa and the Middle East, 8-11 cm long, with a darkened last tail segment and thin, weak-looking pincers. Its venom, a mix of nerve toxins, is among the most dangerous of any scorpion, extremely painful and sometimes deadly to children; it relies on its sting, not its claws, to overpower prey. It hides under stones and in burrows by day and hunts insects, spiders and other small invertebrates at night.",
@@ -1307,6 +1323,10 @@
   {
    "k": "A small, long-snouted mammal about 20 centimetres long from the Late Cretaceous of Mongolia, an early relative of placental mammals. Its long hind legs and fused shin bones suggest it hopped like an elephant shrew. It sniffed out insects among the dunes and scrub with its long, mobile nose.",
    "v": "Небольшое длиннорылое млекопитающее длиной около 20 сантиметров из позднего мела Монголии, ранний родственник плацентарных. Длинные задние ноги и сросшиеся кости голени говорят о том, что оно прыгало, как прыгунчик. Своим длинным подвижным носом оно вынюхивало насекомых среди дюн и кустарника."
+  },
+  {
+   "k": "A small, plump poison frog about 5 cm long from the rainforests of the Pacific coast of Colombia, usually an even golden yellow, the warning colour of the most poisonous frog known. Its skin holds batrachotoxin, which it builds from the ants and beetles it eats, and a single frog carries enough to kill several people; the Emberá hunters wiped their blowgun darts on its back. It hops about boldly by day, and the father carries the tadpoles on his back to small pools.",
+   "v": "Маленькая пухлая лягушка-древолаз длиной около 5 см из влажных лесов тихоокеанского побережья Колумбии, обычно ровного золотисто-жёлтого цвета — предупреждающей окраски самой ядовитой из известных лягушек. Её кожа содержит батрахотоксин, который она получает из съеденных муравьёв и жуков, и одной лягушки хватит, чтобы убить нескольких человек; охотники-эмбера натирали о её спину стрелы для духовых трубок. Днём она смело прыгает по лесной подстилке, а самец переносит головастиков на спине в маленькие лужицы."
   },
   {
    "k": "A small, rounded trilobite a few centimetres long from the middle Cambrian of Utah, with a broad head shield, thirteen body segments and a tiny tail shield. It lived in huge numbers on soft, oxygen-poor mud, sifting the sediment for food, and is probably the most collected trilobite in the world. Lightly armoured and harmless, it survives by sheer numbers.",
@@ -2193,6 +2213,10 @@
    "v": "Бделлоидные коловратки"
   },
   {
+   "k": "Beaded lizard",
+   "v": "Ядозуб"
+  },
+  {
    "k": "Bearded Fireworm",
    "v": "Бородатый огненный червь"
   },
@@ -2299,6 +2323,10 @@
   {
    "k": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals.",
    "v": "Ворвань — толстый слой жира, пронизанный коллагеновыми волокнами, лежащий прямо под кожей китов, тюленей, моржей и сирен. В воде он утепляет гораздо лучше меха, придаёт телу обтекаемую форму, добавляет плавучести и служит запасом энергии во время долгих голодовок, например когда горбачи мигрируют к местам размножения. У арктического гренландского кита этот слой достигает примерно полуметра. Он возник, когда млекопитающие вернулись в море, — у китов эпохи Палеоген, а позже у тюленей."
+  },
+  {
+   "k": "Blue Morpho",
+   "v": "Морфо менелай"
   },
   {
    "k": "Blue Mussel",
@@ -2841,6 +2869,10 @@
    "v": "Дендрерпетон"
   },
   {
+   "k": "Dendrobatidae",
+   "v": "Древолазы"
+  },
+  {
    "k": "Dendropupa",
    "v": "Дендропупа"
   },
@@ -2979,6 +3011,10 @@
   {
    "k": "Earwig",
    "v": "Уховёртка"
+  },
+  {
+   "k": "Eastern Coral Snake",
+   "v": "Восточный коралловый аспид"
   },
   {
    "k": "Eastern Dobsonfly",
@@ -3165,6 +3201,10 @@
    "v": "Еврамерика, называемая также Лавруссией или континентом древнего красного песчаника, сложилась в силуре и девоне, когда при закрытии океана Япетус столкнулись Лаврентия, Балтика и Авалония и поднялись каледонские горы — от Норвегии через Шотландию до северных Аппалачей. Она лежала на экваторе, и реки, сбегавшие с новых гор, разносили красные пески и илы древнего красного песчаника; у мыса Сиккар-Пойнт, где он лежит на наклонённых более древних породах, Джеймс Хаттон прочёл огромный возраст Земли. В её морях жили панцирные рыбы вроде дунклеостея, а на её берегах лопастепёрые рыбы вроде тиктаалика прокладывали путь к жизни на суше. В карбоне её заболоченные низменности превратились в великие каменноугольные леса — дом гигантской многоножки артроплевры и гигантской стрекозы меганевры, — а затем она слилась с Гондваной в Пангею."
   },
   {
+   "k": "Europe's best-known salamander, 15-25 cm long, glossy black with bright yellow blotches that warn of the poison in its skin. Glands behind its eyes and along its back ooze an alkaloid toxin, which it can even squirt at an attacker. It comes out on damp nights in hill and mountain forests to hunt worms, slugs and insects, and the female gives birth to live larvae in cool streams. Salamanders of its genus already lived in Europe in the Paleogene.",
+   "v": "Самая известная саламандра Европы длиной 15-25 см, блестяще-чёрная с ярко-жёлтыми пятнами, предупреждающими о яде в коже. Железы за глазами и на спине выделяют алкалоидный яд, который она может даже брызнуть в нападающего. Сырыми ночами она охотится на червей, слизней и насекомых в холмистых и горных лесах, а самка рождает живых личинок в прохладных ручьях. Саламандры её рода жили в Европе уже в палеогене."
+  },
+  {
    "k": "Europe's largest beetle, the males up to 8 cm long with huge, chestnut-red, antler-like mandibles. Rival males wrestle with them on tree trunks, trying to lift each other and throw the loser off. The larvae spend three to seven years eating rotting wood underground, while the short-lived adults only lick tree sap. Stag beetles were already around in the Jurassic.",
    "v": "Самый крупный жук Европы: самцы вместе с огромными каштаново-красными, похожими на оленьи рога жвалами достигают 8 см. Соперничающие самцы борются ими на стволах деревьев, стараясь поднять и сбросить противника. Личинки от трёх до семи лет живут в земле и питаются гнилой древесиной, а недолго живущие взрослые жуки лишь слизывают древесный сок. Жуки-олени существовали уже в юрском периоде."
   },
@@ -3255,6 +3295,10 @@
   {
    "k": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton.",
    "v": "Фильтраторы отцеживают мелкие частицы из воды ситами из слизи, щупалец или гребневидных структур. Асцидии и ланцетники ловят пищу на слизистую плёнку, которую выделяет желобок — эндостиль, превратившийся у позвоночных в щитовидную железу, а такие рыбы, как сельдь и гигантская акула, процеживают планктон жаберными тычинками. Фильтрация очень древняя: у некоторых животных кембрия, например радиодонта тамизиокариса, уже были частые, как сеть, ротовые конечности для сбора планктона."
+  },
+  {
+   "k": "Fire Salamander",
+   "v": "Огненная саламандра"
   },
   {
    "k": "Flamboyant Cuttlefish",
@@ -3437,6 +3481,10 @@
    "v": "Гигатитан"
   },
   {
+   "k": "Gila Monster",
+   "v": "Ядозуб-жилатье"
+  },
+  {
    "k": "Gill arches are hoops of cartilage or bone set in the throat between the gill slits, holding the gill filaments in place and carrying the blood vessels that serve them. On their inner side many fish bear gill rakers that strain food, and some, such as cichlids and moray eels, have turned the rear arches into a second set of throat jaws. In the earliest jawed fish the front arch is thought to have become the jaws themselves, and in land animals the arches were rebuilt into the hyoid, parts of the larynx and the bones of the middle ear.",
    "v": "Жаберные дуги — хрящевые или костные обручи в глотке между жаберными щелями, которые удерживают жаберные лепестки и несут питающие их сосуды. На внутренней стороне дуг у многих рыб сидят жаберные тычинки, процеживающие пищу, а некоторые, например цихлиды и мурены, превратили задние дуги во вторую пару глоточных челюстей. Считается, что у первых челюстных рыб передняя дуга стала самими челюстями, а у наземных животных дуги перестроились в подъязычную кость, части гортани и косточки среднего уха."
   },
@@ -3479,6 +3527,10 @@
   {
    "k": "Golden Pheasant",
    "v": "Золотой фазан"
+  },
+  {
+   "k": "Golden Poison Frog",
+   "v": "Ужасный листолаз"
   },
   {
    "k": "Goldenrod",
@@ -3547,6 +3599,10 @@
   {
    "k": "Green River Gar",
    "v": "Панцирная щука Грин-Ривер"
+  },
+  {
+   "k": "Green Tree Python",
+   "v": "Зелёный древесный питон"
   },
   {
    "k": "Green-banded Broodsac",
@@ -3667,6 +3723,10 @@
   {
    "k": "Hell Ant",
    "v": "Адский муравей"
+  },
+  {
+   "k": "Helodermatidae",
+   "v": "Ядозубы"
   },
   {
    "k": "Hemiptera",
@@ -4953,6 +5013,10 @@
    "v": "Одна из самых крупных птиц раннемеловых лесов северо-восточного Китая, живших около 120 миллионов лет назад. Как и у археоптерикса, у неё ещё был длинный костный хвост, заканчивавшийся опахалом из перьев, а у его основания был второй маленький веер перьев, вероятно, для демонстраций. Короткая морда несла лишь несколько крошечных зубов, а в желудке некоторых окаменелостей сохранились десятки семян: она питалась семенами."
   },
   {
+   "k": "One of the largest butterflies of the rainforests of Central and South America, 13-15 cm across, whose upper wings flash a metallic blue made not by pigment but by tiny ridges on the scales that reflect blue light. The undersides are brown with rows of eye-spots, so a flying morpho seems to blink in and out of sight, confusing birds that chase it. The adults sip the juice of rotting fruit, and the caterpillars feed on the leaves of legumes.",
+   "v": "Одна из крупнейших бабочек влажных лесов Центральной и Южной Америки с размахом крыльев 13-15 см. Верх её крыльев сверкает металлической синевой, которую создаёт не пигмент, а мельчайшие рёбрышки на чешуйках, отражающие синий свет. Низ крыльев бурый с рядами глазков, поэтому летящая морфо будто то появляется, то исчезает, сбивая с толку преследующих птиц. Взрослые бабочки пьют сок гниющих плодов, а гусеницы едят листья бобовых."
+  },
+  {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
    "v": "Один из крупнейших дождевых червей в мире, обитающий только на небольшом участке юго-востока штата Виктория в Австралии; обычно его длина около метра, а бывает и до трёх. Он живёт глубоко во влажной серо-голубой глине у ручьёв в постоянных норах и редко выходит на поверхность; передвигаясь по норе, он может издавать булькающие звуки, слышные сверху. Он медленно размножается, откладывая по одному крупному кокону за раз, и охраняется как вид, находящийся под угрозой."
   },
@@ -5297,6 +5361,10 @@
    "v": "Павлиний рак-богомол"
   },
   {
+   "k": "Peacock Spider",
+   "v": "Паук-павлин"
+  },
+  {
    "k": "Pediculidae",
    "v": "Вши"
   },
@@ -5477,6 +5545,10 @@
    "v": "Плевротомарииды"
   },
   {
+   "k": "Poison dart frog",
+   "v": "Древолаз"
+  },
+  {
    "k": "Polar Bear",
    "v": "Белый медведь"
   },
@@ -5643,6 +5715,14 @@
   {
    "k": "Pyrotherium",
    "v": "Пиротерий"
+  },
+  {
+   "k": "Python",
+   "v": "Питон"
+  },
+  {
+   "k": "Pythonidae",
+   "v": "Питоны"
   },
   {
    "k": "Quills are hairs grown into stiff, sharp spines of keratin. A North American porcupine carries about 30,000 of them, loosely attached and tipped with microscopic backward-facing barbs that drive them deeper into an attacker's flesh; contrary to legend they cannot be thrown. Hedgehogs instead roll into a spiny ball, and spines also evolved in tenrecs and echidnas. Old World and New World porcupines acquired their quills independently, and Spinolestes, a small mammal from the Cretaceous of Spain, already had spines on its back.",

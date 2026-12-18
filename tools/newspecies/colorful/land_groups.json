@@ -1,0 +1,14 @@
+{
+  "Poison dart frog": {
+    "tags": "TET+['Amphibian']",
+    "path": "AMPHIBIA + '/Temnospondyli/Lissamphibia/Anura/Neobatrachia/Hyloidea/Dendrobatidae'"
+  },
+  "Beaded lizard": {
+    "tags": "REP+['Squamate']",
+    "path": "LEPIDO + '/Toxicofera/Anguimorpha/Helodermatidae'"
+  },
+  "Python": {
+    "tags": "REP+['Squamate']",
+    "path": "LEPIDO + '/Toxicofera/Serpentes/Pythonidae'"
+  }
+}

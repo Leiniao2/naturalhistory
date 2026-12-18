@@ -1144,6 +1144,13 @@
     {"species": "paradisaea_raggiana", "factions": ["australasia", "gondwana"]},
     {"species": "merops_apiaster", "factions": ["palearctic", "euramerica", "laurasia", "pangaea", "afrotropic", "gondwana"]},
     {"species": "mandrillus_sphinx", "factions": ["afrotropic", "gondwana", "pangaea"]},
-    {"species": "caihong_juji", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]}
+    {"species": "caihong_juji", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
+    {"species": "phyllobates_terribilis", "factions": ["neotropic", "gondwana", "pangaea", "oceanian"]},
+    {"species": "heloderma_suspectum", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea"]},
+    {"species": "micrurus_fulvius", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea"]},
+    {"species": "morelia_viridis", "factions": ["australasia", "gondwana"]},
+    {"species": "salamandra_salamandra", "factions": ["palearctic", "euramerica", "laurasia", "pangaea"]},
+    {"species": "maratus_volans", "factions": ["australasia", "gondwana"]},
+    {"species": "morpho_menelaus", "factions": ["neotropic", "gondwana", "pangaea"]}
   ]
 }

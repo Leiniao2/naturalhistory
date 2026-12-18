@@ -6200,6 +6200,41 @@
    "id": "caihong_juji",
    "name": "Caihong",
    "prompt": "Caihong (Caihong juji), an avialan, in flight, wings spread, about 40 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: A crow-sized feathered dinosaur from Hebei, China, about 161 million years old and a close relative of Anchiornis."
+  },
+  {
+   "id": "phyllobates_terribilis",
+   "name": "Golden Poison Frog",
+   "prompt": "Golden Poison Frog (Phyllobates terribilis), a poison dart frog, about 5 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A small, plump poison frog about 5 cm long from the rainforests of the Pacific coast of Colombia, usually an even golden yellow, the warning colour of the most poisonous frog known."
+  },
+  {
+   "id": "heloderma_suspectum",
+   "name": "Gila Monster",
+   "prompt": "Gila Monster (Heloderma suspectum), a beaded lizard, about 50 cm long, in a bright desert with blue sky, Neogene. Appearance: A heavy, slow lizard of the deserts of the south-western United States and north-western Mexico, 30-56 cm long, with a broad black head and a body covered in bead-like scales in a net of pink-orange and black."
+  },
+  {
+   "id": "micrurus_fulvius",
+   "name": "Eastern Coral Snake",
+   "prompt": "Eastern Coral Snake (Micrurus fulvius), an elapid snake, about 80 cm long, in open green plains under a crisp blue sky, Neogene. Appearance: A slender, shy cobra relative of the south-eastern United States, usually 50-80 cm long, ringed in black, yellow and red, with the red rings touching the yellow ones. Its small fangs deliver a venom that attacks the nerves and can stop a person's breathing."
+  },
+  {
+   "id": "morelia_viridis",
+   "name": "Green Tree Python",
+   "prompt": "Green Tree Python (Morelia viridis), a python, about 1.7 m long, in a lush emerald-green forest, Neogene. Appearance: A python of the rainforests of New Guinea and the tip of Cape York, 1.5-2 m long, emerald green with a broken line of white scales along its back."
+  },
+  {
+   "id": "salamandra_salamandra",
+   "name": "Fire Salamander",
+   "prompt": "Fire Salamander (Salamandra salamandra), a salamander, about 20 cm long, in green rolling hills under a blue sky, Paleogene. Appearance: Europe's best-known salamander, 15-25 cm long, glossy black with bright yellow blotches that warn of the poison in its skin. Glands behind its eyes and along its back ooze an alkaloid toxin, which it can even squirt at an attacker."
+  },
+  {
+   "id": "maratus_volans",
+   "name": "Peacock Spider",
+   "prompt": "Peacock Spider (Maratus volans), a jumping spider, about 5 mm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A jumping spider only 4-5 mm long from the heaths and open woodland of eastern Australia."
+  },
+  {
+   "id": "morpho_menelaus",
+   "name": "Blue Morpho",
+   "prompt": "Blue Morpho (Morpho menelaus), a butterfly, in flight, about 7 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: One of the largest butterflies of the rainforests of Central and South America, 13-15 cm across, whose upper wings flash a metallic blue made not by pigment but by tiny ridges on the scales that reflect blue light."
   }
  ]
 }

@@ -332,6 +332,10 @@ groups = {
  "Trogon":BIRD,
  "Bird-of-paradise":BIRD,
  "Bee-eater":BIRD,
+ # added with the colourful batch
+ "Poison dart frog":TET+['Amphibian'],
+ "Beaded lizard":REP+['Squamate'],
+ "Python":REP+['Squamate'],
 }
 # Tree items need any one of these tags, and none of the "!" ones (unlisted items need "Animal").
 # Each list names the clades that really have the item: a species can't take up a trait of
