@@ -218,7 +218,6 @@ def genes(sid):
 
 def pick(kind, frm, to, n, granted):
     A, B = gtags[species[frm]["group"]], gtags[species[to]["group"]]
-    tage = age[to]
     go, gt = genes(frm), genes(to)
     scored = []
     for item, node in nodes[kind].items():
@@ -226,7 +225,7 @@ def pick(kind, frm, to, n, granted):
         # requirements and grants are traits the target really has (trait_rules.json); a
         # requirement is open to the origin whatever its body plan (EvolutionData.CanAcquire), a
         # grant is new to the line
-        if AGES.index(node["age"]) > tage or not fits(kind, item, to): continue
+        if not fits(kind, item, to): continue
         if granted and ok(nd, A): continue
         novelty = len(pos(nd) & (B - A))
         spec = sum(1.0 / tagfreq.get(tg, 1) for tg in pos(nd) & B)
@@ -303,7 +302,6 @@ for frm, to, fr, br, fg, bg, why in L:
             n = nodes[k].get(i)
             if n is None: errs.append(f"{frm}>{to}: unknown {k} {i}"); continue
             if not plan(k, i, to): errs.append(f"{frm}>{to}: {i} not a trait of {t['group']}")
-            if AGES.index(n["age"]) > AGES.index(t["firstAge"]): errs.append(f"{frm}>{to}: {i} ({n['age']}) after target appears ({t['firstAge']})")
     for k, items in (("morphology", fg), ("ethology", bg)):
         for i in items:
             if i not in nodes[k]: errs.append(f"{frm}>{to}: unknown granted {k} {i}")

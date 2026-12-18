@@ -89,7 +89,6 @@ namespace NaturalHistory.Data
         public int tier;                  // column in the tree view (left → right)
         public int row;                   // vertical slot within the column
         public int cost;                  // how far along the tree it is (sets its task's size, tools/trees/tasks.py); 0 = had from the start
-        public string age;                // earliest GeologicalAge it can be unlocked in
         public List<string> prerequisites;
         public List<string> unlocksGenes; // gene ids from genes.json
         public string description;

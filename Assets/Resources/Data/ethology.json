@@ -59,7 +59,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [
         "filter_feeding"
@@ -74,7 +73,6 @@
       "tier": 1,
       "row": 0,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "foraging"
       ],
@@ -99,7 +97,6 @@
       "tier": 1,
       "row": 1,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "foraging"
       ],
@@ -123,7 +120,6 @@
       "tier": 2,
       "row": 1,
       "cost": 5,
-      "age": "Ediacaran",
       "prerequisites": [
         "active_predation"
       ],
@@ -147,7 +143,6 @@
       "tier": 1,
       "row": 2,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "foraging"
       ],
@@ -170,7 +165,6 @@
       "tier": 2,
       "row": 0,
       "cost": 6,
-      "age": "Ordovician",
       "prerequisites": [
         "active_predation"
       ],
@@ -193,7 +187,6 @@
       "tier": 2,
       "row": 2,
       "cost": 6,
-      "age": "Silurian",
       "prerequisites": [
         "patch_foraging"
       ],
@@ -228,7 +221,6 @@
       "tier": 3,
       "row": 0,
       "cost": 9,
-      "age": "Carboniferous",
       "prerequisites": [
         "ambush_hunting"
       ],
@@ -251,7 +243,6 @@
       "tier": 3,
       "row": 2,
       "cost": 10,
-      "age": "Permian",
       "prerequisites": [
         "scavenging",
         "plant_feeding"
@@ -277,7 +268,6 @@
       "tier": 3,
       "row": 3,
       "cost": 10,
-      "age": "Permian",
       "prerequisites": [
         "ambush_hunting"
       ],
@@ -300,7 +290,6 @@
       "tier": 4,
       "row": 3,
       "cost": 12,
-      "age": "Jurassic",
       "prerequisites": [
         "stalking"
       ],
@@ -326,7 +315,6 @@
       "tier": 3,
       "row": 4,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "plant_feeding"
       ],
@@ -354,7 +342,6 @@
       "tier": 3,
       "row": 5,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "plant_feeding"
       ],
@@ -381,7 +368,6 @@
       "tier": 2,
       "row": 3,
       "cost": 11,
-      "age": "Paleogene",
       "prerequisites": [
         "patch_foraging"
       ],
@@ -407,7 +393,6 @@
       "tier": 3,
       "row": 7,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "plant_feeding"
       ],
@@ -433,7 +418,6 @@
       "tier": 3,
       "row": 8,
       "cost": 13,
-      "age": "Neogene",
       "prerequisites": [
         "plant_feeding"
       ],
@@ -460,7 +444,6 @@
       "tier": 3,
       "row": 9,
       "cost": 13,
-      "age": "Neogene",
       "prerequisites": [
         "food_caching"
       ],
@@ -483,7 +466,6 @@
       "tier": 3,
       "row": 10,
       "cost": 14,
-      "age": "Quaternary",
       "prerequisites": [
         "pursuit_hunting"
       ],
@@ -506,7 +488,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Pulling back into a tube or shell when touched.",
@@ -519,7 +500,6 @@
       "tier": 1,
       "row": 0,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "withdrawal"
       ],
@@ -548,7 +528,6 @@
       "tier": 1,
       "row": 1,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "withdrawal"
       ],
@@ -575,7 +554,6 @@
       "tier": 1,
       "row": 2,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "withdrawal"
       ],
@@ -602,7 +580,6 @@
       "tier": 1,
       "row": 3,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "withdrawal"
       ],
@@ -625,7 +602,6 @@
       "tier": 2,
       "row": 0,
       "cost": 6,
-      "age": "Ordovician",
       "prerequisites": [
         "hiding"
       ],
@@ -652,7 +628,6 @@
       "tier": 1,
       "row": 4,
       "cost": 5,
-      "age": "Silurian",
       "prerequisites": [
         "withdrawal"
       ],
@@ -678,7 +653,6 @@
       "tier": 3,
       "row": 1,
       "cost": 10,
-      "age": "Permian",
       "prerequisites": [
         "freezing"
       ],
@@ -701,7 +675,6 @@
       "tier": 4,
       "row": 0,
       "cost": 11,
-      "age": "Permian",
       "prerequisites": [
         "freezing"
       ],
@@ -724,7 +697,6 @@
       "tier": 3,
       "row": 2,
       "cost": 10,
-      "age": "Triassic",
       "prerequisites": [
         "freezing"
       ],
@@ -751,7 +723,6 @@
       "tier": 4,
       "row": 2,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "group_vigilance"
       ],
@@ -777,7 +748,6 @@
       "tier": 4,
       "row": 3,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "playing_dead"
       ],
@@ -803,7 +773,6 @@
       "tier": 2,
       "row": 4,
       "cost": 12,
-      "age": "Neogene",
       "prerequisites": [
         "startle_escape"
       ],
@@ -829,7 +798,6 @@
       "tier": 2,
       "row": 2,
       "cost": 6,
-      "age": "Ordovician",
       "prerequisites": [
         "hiding"
       ],
@@ -852,7 +820,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Gathering in one place to spawn.",
@@ -865,7 +832,6 @@
       "tier": 1,
       "row": 1,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "spawning_aggregations"
       ],
@@ -888,7 +854,6 @@
       "tier": 1,
       "row": 2,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "spawning_aggregations"
       ],
@@ -911,7 +876,6 @@
       "tier": 1,
       "row": 3,
       "cost": 5,
-      "age": "Silurian",
       "prerequisites": [
         "spawning_aggregations"
       ],
@@ -934,7 +898,6 @@
       "tier": 2,
       "row": 2,
       "cost": 6,
-      "age": "Silurian",
       "prerequisites": [
         "egg_sites"
       ],
@@ -960,7 +923,6 @@
       "tier": 2,
       "row": 3,
       "cost": 6,
-      "age": "Silurian",
       "prerequisites": [
         "mate_guarding"
       ],
@@ -986,7 +948,6 @@
       "tier": 2,
       "row": 4,
       "cost": 8,
-      "age": "Carboniferous",
       "prerequisites": [
         "mate_guarding"
       ],
@@ -1012,7 +973,6 @@
       "tier": 3,
       "row": 4,
       "cost": 10,
-      "age": "Permian",
       "prerequisites": [
         "courtship"
       ],
@@ -1035,7 +995,6 @@
       "tier": 3,
       "row": 3,
       "cost": 10,
-      "age": "Permian",
       "prerequisites": [
         "courtship"
       ],
@@ -1063,7 +1022,6 @@
       "tier": 3,
       "row": 5,
       "cost": 10,
-      "age": "Triassic",
       "prerequisites": [
         "courtship"
       ],
@@ -1090,7 +1048,6 @@
       "tier": 3,
       "row": 2,
       "cost": 10,
-      "age": "Triassic",
       "prerequisites": [
         "egg_guarding"
       ],
@@ -1113,7 +1070,6 @@
       "tier": 3,
       "row": 6,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "courtship"
       ],
@@ -1142,7 +1098,6 @@
       "tier": 4,
       "row": 5,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "courtship_dance"
       ],
@@ -1166,7 +1121,6 @@
       "tier": 4,
       "row": 1,
       "cost": 12,
-      "age": "Jurassic",
       "prerequisites": [
         "feeding_young"
       ],
@@ -1193,7 +1147,6 @@
       "tier": 3,
       "row": 1,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "egg_guarding"
       ],
@@ -1219,7 +1172,6 @@
       "tier": 5,
       "row": 1,
       "cost": 15,
-      "age": "Paleogene",
       "prerequisites": [
         "biparental_care"
       ],
@@ -1242,7 +1194,6 @@
       "tier": 4,
       "row": 3,
       "cost": 14,
-      "age": "Neogene",
       "prerequisites": [
         "feeding_young"
       ],
@@ -1269,7 +1220,6 @@
       "tier": 6,
       "row": 1,
       "cost": 17,
-      "age": "Neogene",
       "prerequisites": [
         "alloparenting"
       ],
@@ -1292,7 +1242,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Gathering where conditions are good.",
@@ -1305,7 +1254,6 @@
       "tier": 1,
       "row": 1,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "aggregation"
       ],
@@ -1330,7 +1278,6 @@
       "tier": 1,
       "row": 2,
       "cost": 5,
-      "age": "Silurian",
       "prerequisites": [
         "aggregation"
       ],
@@ -1358,7 +1305,6 @@
       "tier": 1,
       "row": 3,
       "cost": 7,
-      "age": "Permian",
       "prerequisites": [
         "aggregation"
       ],
@@ -1381,7 +1327,6 @@
       "tier": 2,
       "row": 1,
       "cost": 9,
-      "age": "Triassic",
       "prerequisites": [
         "schooling"
       ],
@@ -1404,7 +1349,6 @@
       "tier": 2,
       "row": 3,
       "cost": 10,
-      "age": "Cretaceous",
       "prerequisites": [
         "family_groups"
       ],
@@ -1428,7 +1372,6 @@
       "tier": 3,
       "row": 3,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "eusociality"
       ],
@@ -1451,7 +1394,6 @@
       "tier": 3,
       "row": 1,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "herding"
       ],
@@ -1477,7 +1419,6 @@
       "tier": 2,
       "row": 2,
       "cost": 11,
-      "age": "Paleogene",
       "prerequisites": [
         "family_groups"
       ],
@@ -1503,7 +1444,6 @@
       "tier": 2,
       "row": 4,
       "cost": 10,
-      "age": "Cretaceous",
       "prerequisites": [
         "family_groups"
       ],
@@ -1526,7 +1466,6 @@
       "tier": 4,
       "row": 1,
       "cost": 14,
-      "age": "Paleogene",
       "prerequisites": [
         "social_hierarchy"
       ],
@@ -1549,7 +1488,6 @@
       "tier": 4,
       "row": 3,
       "cost": 14,
-      "age": "Paleogene",
       "prerequisites": [
         "castes"
       ],
@@ -1571,7 +1509,6 @@
       "tier": 4,
       "row": 0,
       "cost": 14,
-      "age": "Neogene",
       "prerequisites": [
         "social_hierarchy"
       ],
@@ -1594,7 +1531,6 @@
       "tier": 5,
       "row": 0,
       "cost": 16,
-      "age": "Neogene",
       "prerequisites": [
         "coalitions"
       ],
@@ -1617,7 +1553,6 @@
       "tier": 5,
       "row": 1,
       "cost": 16,
-      "age": "Neogene",
       "prerequisites": [
         "social_grooming"
       ],
@@ -1640,7 +1575,6 @@
       "tier": 3,
       "row": 0,
       "cost": 13,
-      "age": "Neogene",
       "prerequisites": [
         "herding"
       ],
@@ -1666,7 +1600,6 @@
       "tier": 6,
       "row": 0,
       "cost": 17,
-      "age": "Neogene",
       "prerequisites": [
         "fission_fusion"
       ],
@@ -1692,7 +1625,6 @@
       "tier": 7,
       "row": 0,
       "cost": 19,
-      "age": "Quaternary",
       "prerequisites": [
         "matriarchs"
       ],
@@ -1719,7 +1651,6 @@
       "tier": 8,
       "row": 0,
       "cost": 20,
-      "age": "Quaternary",
       "prerequisites": [
         "traditions",
         "reciprocal_altruism"
@@ -1743,7 +1674,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Pushing, nipping or chasing a rival away from food or space.",
@@ -1756,7 +1686,6 @@
       "tier": 1,
       "row": 0,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "aggression"
       ],
@@ -1778,7 +1707,6 @@
       "tier": 1,
       "row": 1,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "aggression"
       ],
@@ -1804,7 +1732,6 @@
       "tier": 1,
       "row": 2,
       "cost": 5,
-      "age": "Silurian",
       "prerequisites": [
         "aggression"
       ],
@@ -1830,7 +1757,6 @@
       "tier": 2,
       "row": 0,
       "cost": 6,
-      "age": "Silurian",
       "prerequisites": [
         "retreat"
       ],
@@ -1853,7 +1779,6 @@
       "tier": 1,
       "row": 3,
       "cost": 6,
-      "age": "Devonian",
       "prerequisites": [
         "aggression"
       ],
@@ -1876,7 +1801,6 @@
       "tier": 2,
       "row": 1,
       "cost": 7,
-      "age": "Silurian",
       "prerequisites": [
         "threat_display"
       ],
@@ -1898,7 +1822,6 @@
       "tier": 2,
       "row": 3,
       "cost": 8,
-      "age": "Permian",
       "prerequisites": [
         "threat_display"
       ],
@@ -1921,7 +1844,6 @@
       "tier": 3,
       "row": 0,
       "cost": 10,
-      "age": "Permian",
       "prerequisites": [
         "submission"
       ],
@@ -1944,7 +1866,6 @@
       "tier": 3,
       "row": 1,
       "cost": 10,
-      "age": "Permian",
       "prerequisites": [
         "ritualised_fighting"
       ],
@@ -1971,7 +1892,6 @@
       "tier": 2,
       "row": 4,
       "cost": 10,
-      "age": "Cretaceous",
       "prerequisites": [
         "territoriality"
       ],
@@ -1994,7 +1914,6 @@
       "tier": 4,
       "row": 1,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "male_combat"
       ],
@@ -2023,7 +1942,6 @@
       "tier": 1,
       "row": 4,
       "cost": 9,
-      "age": "Cretaceous",
       "prerequisites": [
         "aggression"
       ],
@@ -2046,7 +1964,6 @@
       "tier": 1,
       "row": 5,
       "cost": 9,
-      "age": "Cretaceous",
       "prerequisites": [
         "aggression"
       ],
@@ -2069,7 +1986,6 @@
       "tier": 4,
       "row": 0,
       "cost": 14,
-      "age": "Paleogene",
       "prerequisites": [
         "male_combat"
       ],
@@ -2092,7 +2008,6 @@
       "tier": 5,
       "row": 0,
       "cost": 15,
-      "age": "Paleogene",
       "prerequisites": [
         "harems"
       ],
@@ -2115,7 +2030,6 @@
       "tier": 4,
       "row": 2,
       "cost": 14,
-      "age": "Neogene",
       "prerequisites": [
         "male_combat"
       ],
@@ -2142,7 +2056,6 @@
       "tier": 4,
       "row": 3,
       "cost": 14,
-      "age": "Neogene",
       "prerequisites": [
         "male_combat"
       ],
@@ -2165,7 +2078,6 @@
       "tier": 2,
       "row": 5,
       "cost": 12,
-      "age": "Neogene",
       "prerequisites": [
         "territoriality"
       ],
@@ -2188,7 +2100,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Leaving chemical traces for others to detect.",
@@ -2201,7 +2112,6 @@
       "tier": 1,
       "row": 0,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "chemical_signals"
       ],
@@ -2227,7 +2137,6 @@
       "tier": 1,
       "row": 1,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "chemical_signals"
       ],
@@ -2256,7 +2165,6 @@
       "tier": 1,
       "row": 2,
       "cost": 5,
-      "age": "Silurian",
       "prerequisites": [
         "chemical_signals"
       ],
@@ -2283,7 +2191,6 @@
       "tier": 2,
       "row": 2,
       "cost": 6,
-      "age": "Silurian",
       "prerequisites": [
         "colour_signals"
       ],
@@ -2309,7 +2216,6 @@
       "tier": 2,
       "row": 1,
       "cost": 8,
-      "age": "Carboniferous",
       "prerequisites": [
         "substrate_vibration"
       ],
@@ -2336,7 +2242,6 @@
       "tier": 2,
       "row": 3,
       "cost": 8,
-      "age": "Permian",
       "prerequisites": [
         "colour_signals"
       ],
@@ -2359,7 +2264,6 @@
       "tier": 2,
       "row": 0,
       "cost": 9,
-      "age": "Triassic",
       "prerequisites": [
         "pheromones"
       ],
@@ -2382,7 +2286,6 @@
       "tier": 3,
       "row": 1,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "stridulation"
       ],
@@ -2409,7 +2312,6 @@
       "tier": 4,
       "row": 1,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "vocal_communication"
       ],
@@ -2436,7 +2338,6 @@
       "tier": 1,
       "row": 3,
       "cost": 10,
-      "age": "Paleogene",
       "prerequisites": [
         "chemical_signals"
       ],
@@ -2462,7 +2363,6 @@
       "tier": 2,
       "row": 4,
       "cost": 11,
-      "age": "Paleogene",
       "prerequisites": [
         "substrate_vibration"
       ],
@@ -2488,7 +2388,6 @@
       "tier": 4,
       "row": 0,
       "cost": 14,
-      "age": "Paleogene",
       "prerequisites": [
         "vocal_communication"
       ],
@@ -2516,7 +2415,6 @@
       "tier": 3,
       "row": 3,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "display_postures"
       ],
@@ -2542,7 +2440,6 @@
       "tier": 5,
       "row": 0,
       "cost": 16,
-      "age": "Neogene",
       "prerequisites": [
         "learned_song"
       ],
@@ -2568,7 +2465,6 @@
       "tier": 5,
       "row": 1,
       "cost": 16,
-      "age": "Neogene",
       "prerequisites": [
         "alarm_calls"
       ],
@@ -2596,7 +2492,6 @@
       "tier": 4,
       "row": 2,
       "cost": 14,
-      "age": "Neogene",
       "prerequisites": [
         "vocal_communication"
       ],
@@ -2626,7 +2521,6 @@
       "tier": 5,
       "row": 2,
       "cost": 16,
-      "age": "Neogene",
       "prerequisites": [
         "learned_song"
       ],
@@ -2654,7 +2548,6 @@
       "tier": 4,
       "row": 3,
       "cost": 14,
-      "age": "Neogene",
       "prerequisites": [
         "facial_expressions"
       ],
@@ -2681,7 +2574,6 @@
       "tier": 6,
       "row": 2,
       "cost": 18,
-      "age": "Quaternary",
       "prerequisites": [
         "referential_calls",
         "gestures"
@@ -2710,7 +2602,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Steering toward food and away from danger by following gradients.",
@@ -2723,7 +2614,6 @@
       "tier": 1,
       "row": 0,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "taxis"
       ],
@@ -2745,7 +2635,6 @@
       "tier": 1,
       "row": 1,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "taxis"
       ],
@@ -2768,7 +2657,6 @@
       "tier": 2,
       "row": 0,
       "cost": 6,
-      "age": "Ordovician",
       "prerequisites": [
         "light_following"
       ],
@@ -2794,7 +2682,6 @@
       "tier": 1,
       "row": 2,
       "cost": 5,
-      "age": "Silurian",
       "prerequisites": [
         "taxis"
       ],
@@ -2822,7 +2709,6 @@
       "tier": 2,
       "row": 1,
       "cost": 6,
-      "age": "Silurian",
       "prerequisites": [
         "home_range"
       ],
@@ -2849,7 +2735,6 @@
       "tier": 2,
       "row": 2,
       "cost": 8,
-      "age": "Carboniferous",
       "prerequisites": [
         "home_range"
       ],
@@ -2878,7 +2763,6 @@
       "tier": 2,
       "row": 3,
       "cost": 8,
-      "age": "Carboniferous",
       "prerequisites": [
         "light_following"
       ],
@@ -2905,7 +2789,6 @@
       "tier": 3,
       "row": 1,
       "cost": 9,
-      "age": "Carboniferous",
       "prerequisites": [
         "land_excursions"
       ],
@@ -2928,7 +2811,6 @@
       "tier": 4,
       "row": 1,
       "cost": 11,
-      "age": "Permian",
       "prerequisites": [
         "mass_dispersal"
       ],
@@ -2954,7 +2836,6 @@
       "tier": 2,
       "row": 4,
       "cost": 9,
-      "age": "Triassic",
       "prerequisites": [
         "home_range"
       ],
@@ -2977,7 +2858,6 @@
       "tier": 3,
       "row": 2,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "seasonal_migration"
       ],
@@ -3003,7 +2883,6 @@
       "tier": 4,
       "row": 2,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "natal_homing"
       ],
@@ -3025,7 +2904,6 @@
       "tier": 3,
       "row": 3,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "sun_compass"
       ],
@@ -3051,7 +2929,6 @@
       "tier": 3,
       "row": 4,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "sun_compass"
       ],
@@ -3074,7 +2951,6 @@
       "tier": 5,
       "row": 2,
       "cost": 15,
-      "age": "Paleogene",
       "prerequisites": [
         "magnetic_navigation"
       ],
@@ -3097,7 +2973,6 @@
       "tier": 3,
       "row": 5,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "land_excursions"
       ],
@@ -3126,7 +3001,6 @@
       "tier": 3,
       "row": 6,
       "cost": 13,
-      "age": "Neogene",
       "prerequisites": [
         "seasonal_migration"
       ],
@@ -3156,7 +3030,6 @@
       "tier": 3,
       "row": 7,
       "cost": 13,
-      "age": "Neogene",
       "prerequisites": [
         "seasonal_migration"
       ],
@@ -3190,7 +3063,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Choosing a good spot on the sea floor to settle.",
@@ -3203,7 +3075,6 @@
       "tier": 1,
       "row": 0,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "settling"
       ],
@@ -3226,7 +3097,6 @@
       "tier": 1,
       "row": 1,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "settling"
       ],
@@ -3255,7 +3125,6 @@
       "tier": 2,
       "row": 0,
       "cost": 5,
-      "age": "Ediacaran",
       "prerequisites": [
         "tube_building"
       ],
@@ -3283,7 +3152,6 @@
       "tier": 2,
       "row": 1,
       "cost": 6,
-      "age": "Ordovician",
       "prerequisites": [
         "burrow_systems"
       ],
@@ -3309,7 +3177,6 @@
       "tier": 2,
       "row": 2,
       "cost": 8,
-      "age": "Permian",
       "prerequisites": [
         "burrow_systems"
       ],
@@ -3333,7 +3200,6 @@
       "tier": 2,
       "row": 3,
       "cost": 8,
-      "age": "Permian",
       "prerequisites": [
         "tube_building"
       ],
@@ -3360,7 +3226,6 @@
       "tier": 3,
       "row": 2,
       "cost": 10,
-      "age": "Triassic",
       "prerequisites": [
         "burrow_nests"
       ],
@@ -3384,7 +3249,6 @@
       "tier": 4,
       "row": 2,
       "cost": 12,
-      "age": "Triassic",
       "prerequisites": [
         "nesting"
       ],
@@ -3407,7 +3271,6 @@
       "tier": 3,
       "row": 1,
       "cost": 11,
-      "age": "Jurassic",
       "prerequisites": [
         "burrow_nests"
       ],
@@ -3429,7 +3292,6 @@
       "tier": 4,
       "row": 1,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "nesting"
       ],
@@ -3456,7 +3318,6 @@
       "tier": 5,
       "row": 2,
       "cost": 14,
-      "age": "Cretaceous",
       "prerequisites": [
         "nest_defence"
       ],
@@ -3479,7 +3340,6 @@
       "tier": 4,
       "row": 3,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "nesting"
       ],
@@ -3507,7 +3367,6 @@
       "tier": 4,
       "row": 0,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "nesting"
       ],
@@ -3530,7 +3389,6 @@
       "tier": 4,
       "row": 4,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "provisioned_cells"
       ],
@@ -3553,7 +3411,6 @@
       "tier": 2,
       "row": 4,
       "cost": 11,
-      "age": "Paleogene",
       "prerequisites": [
         "burrow_systems"
       ],
@@ -3576,7 +3433,6 @@
       "tier": 4,
       "row": 5,
       "cost": 14,
-      "age": "Paleogene",
       "prerequisites": [
         "provisioned_cells"
       ],
@@ -3602,7 +3458,6 @@
       "tier": 4,
       "row": 6,
       "cost": 14,
-      "age": "Paleogene",
       "prerequisites": [
         "nesting"
       ],
@@ -3628,7 +3483,6 @@
       "tier": 5,
       "row": 3,
       "cost": 16,
-      "age": "Neogene",
       "prerequisites": [
         "woven_nests"
       ],
@@ -3654,7 +3508,6 @@
       "tier": 2,
       "row": 5,
       "cost": 12,
-      "age": "Neogene",
       "prerequisites": [
         "burrow_systems"
       ],
@@ -3681,7 +3534,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Wiping sediment and fouling off the body with cilia or limbs.",
@@ -3694,7 +3546,6 @@
       "tier": 1,
       "row": 0,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "self_cleaning"
       ],
@@ -3721,7 +3572,6 @@
       "tier": 1,
       "row": 1,
       "cost": 6,
-      "age": "Devonian",
       "prerequisites": [
         "self_cleaning"
       ],
@@ -3744,7 +3594,6 @@
       "tier": 2,
       "row": 1,
       "cost": 7,
-      "age": "Devonian",
       "prerequisites": [
         "basking"
       ],
@@ -3767,7 +3616,6 @@
       "tier": 1,
       "row": 2,
       "cost": 6,
-      "age": "Devonian",
       "prerequisites": [
         "self_cleaning"
       ],
@@ -3794,7 +3642,6 @@
       "tier": 1,
       "row": 3,
       "cost": 6,
-      "age": "Carboniferous",
       "prerequisites": [
         "self_cleaning"
       ],
@@ -3821,7 +3668,6 @@
       "tier": 2,
       "row": 3,
       "cost": 8,
-      "age": "Permian",
       "prerequisites": [
         "scratching"
       ],
@@ -3844,7 +3690,6 @@
       "tier": 3,
       "row": 3,
       "cost": 10,
-      "age": "Triassic",
       "prerequisites": [
         "skin_rubbing"
       ],
@@ -3873,7 +3718,6 @@
       "tier": 2,
       "row": 2,
       "cost": 9,
-      "age": "Triassic",
       "prerequisites": [
         "scratching"
       ],
@@ -3896,7 +3740,6 @@
       "tier": 3,
       "row": 1,
       "cost": 10,
-      "age": "Triassic",
       "prerequisites": [
         "shade_seeking"
       ],
@@ -3919,7 +3762,6 @@
       "tier": 2,
       "row": 4,
       "cost": 10,
-      "age": "Jurassic",
       "prerequisites": [
         "scratching"
       ],
@@ -3945,7 +3787,6 @@
       "tier": 2,
       "row": 5,
       "cost": 10,
-      "age": "Cretaceous",
       "prerequisites": [
         "basking"
       ],
@@ -3974,7 +3815,6 @@
       "tier": 1,
       "row": 4,
       "cost": 9,
-      "age": "Cretaceous",
       "prerequisites": [
         "self_cleaning"
       ],
@@ -4003,7 +3843,6 @@
       "tier": 3,
       "row": 4,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "preening"
       ],
@@ -4029,7 +3868,6 @@
       "tier": 3,
       "row": 5,
       "cost": 12,
-      "age": "Cretaceous",
       "prerequisites": [
         "preening"
       ],
@@ -4056,7 +3894,6 @@
       "tier": 1,
       "row": 5,
       "cost": 9,
-      "age": "Cretaceous",
       "prerequisites": [
         "self_cleaning"
       ],
@@ -4079,7 +3916,6 @@
       "tier": 3,
       "row": 2,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "preening"
       ],
@@ -4102,7 +3938,6 @@
       "tier": 2,
       "row": 6,
       "cost": 11,
-      "age": "Paleogene",
       "prerequisites": [
         "nest_sanitation"
       ],
@@ -4128,7 +3963,6 @@
       "tier": 3,
       "row": 0,
       "cost": 13,
-      "age": "Neogene",
       "prerequisites": [
         "wound_licking"
       ],
@@ -4151,7 +3985,6 @@
       "tier": 0,
       "row": 0,
       "cost": 0,
-      "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "Periods of stillness that save energy.",
@@ -4164,7 +3997,6 @@
       "tier": 1,
       "row": 0,
       "cost": 4,
-      "age": "Ediacaran",
       "prerequisites": [
         "quiescence"
       ],
@@ -4190,7 +4022,6 @@
       "tier": 1,
       "row": 1,
       "cost": 5,
-      "age": "Ordovician",
       "prerequisites": [
         "quiescence"
       ],
@@ -4217,7 +4048,6 @@
       "tier": 2,
       "row": 0,
       "cost": 6,
-      "age": "Ordovician",
       "prerequisites": [
         "daily_rhythm"
       ],
@@ -4244,7 +4074,6 @@
       "tier": 2,
       "row": 1,
       "cost": 7,
-      "age": "Devonian",
       "prerequisites": [
         "shelter_resting"
       ],
@@ -4270,7 +4099,6 @@
       "tier": 3,
       "row": 0,
       "cost": 10,
-      "age": "Permian",
       "prerequisites": [
         "sleep"
       ],
@@ -4296,7 +4124,6 @@
       "tier": 2,
       "row": 3,
       "cost": 9,
-      "age": "Triassic",
       "prerequisites": [
         "daily_rhythm"
       ],
@@ -4322,7 +4149,6 @@
       "tier": 2,
       "row": 4,
       "cost": 10,
-      "age": "Jurassic",
       "prerequisites": [
         "shelter_resting"
       ],
@@ -4351,7 +4177,6 @@
       "tier": 4,
       "row": 0,
       "cost": 12,
-      "age": "Jurassic",
       "prerequisites": [
         "deep_sleep"
       ],
@@ -4378,7 +4203,6 @@
       "tier": 4,
       "row": 1,
       "cost": 13,
-      "age": "Cretaceous",
       "prerequisites": [
         "deep_sleep"
       ],
@@ -4404,7 +4228,6 @@
       "tier": 3,
       "row": 4,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "roosting"
       ],
@@ -4431,7 +4254,6 @@
       "tier": 3,
       "row": 3,
       "cost": 12,
-      "age": "Paleogene",
       "prerequisites": [
         "roosting"
       ],
@@ -4457,7 +4279,6 @@
       "tier": 2,
       "row": 5,
       "cost": 11,
-      "age": "Paleogene",
       "prerequisites": [
         "daily_rhythm"
       ],
@@ -4483,7 +4304,6 @@
       "tier": 2,
       "row": 6,
       "cost": 11,
-      "age": "Paleogene",
       "prerequisites": [
         "shelter_resting"
       ],
@@ -4510,7 +4330,6 @@
       "tier": 3,
       "row": 5,
       "cost": 13,
-      "age": "Neogene",
       "prerequisites": [
         "roosting"
       ],
@@ -4537,7 +4356,6 @@
       "tier": 5,
       "row": 1,
       "cost": 16,
-      "age": "Neogene",
       "prerequisites": [
         "half_brain_sleep"
       ],
@@ -4563,7 +4381,6 @@
       "tier": 4,
       "row": 4,
       "cost": 14,
-      "age": "Neogene",
       "prerequisites": [
         "communal_roosts"
       ],
@@ -4586,7 +4403,6 @@
       "tier": 4,
       "row": 3,
       "cost": 14,
-      "age": "Neogene",
       "prerequisites": [
         "communal_roosts"
       ],

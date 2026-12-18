@@ -512,6 +512,9 @@ def build(branches, out_path):
         age_index = list(AGES.values()).index(n["age"])
         n["cost"] = 0 if not n["prerequisites"] else max(4, round((4 + 2 * n["tier"] + age_index) * 0.65))
 
+    # the period only orders the tree and sizes the tasks here: items aren't tied to a period in the game
+    for n in nodes:
+        del n["age"]
     data = {"branches": [{"id": b, "displayName": name, "description": desc} for b, name, desc, _ in branches],
             "nodes": nodes}
     Path(out_path).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
