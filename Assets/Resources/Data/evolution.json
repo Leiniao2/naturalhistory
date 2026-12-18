@@ -17304,6 +17304,104 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Kingfishers and their kin."
+  },
+  {
+   "from": "glaucus_atlanticus",
+   "to": "hexabranchus_sanguineus",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "mola_mola",
+   "to": "synchiropus_splendidus",
+   "functions": [
+    "chromatophores",
+    "electric_organs"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "enteroctopus_dofleini",
+   "to": "hapalochlaena_lunulata",
+   "functions": [
+    "chromatophores",
+    "large_brain"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Coleoids hid the shell inside the body."
+  },
+  {
+   "from": "mola_mola",
+   "to": "pterois_volitans",
+   "functions": [
+    "chromatophores",
+    "electric_organs"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "mola_mola",
+   "to": "amphiprion_ocellaris",
+   "functions": [
+    "electric_organs",
+    "swim_bladder"
+   ],
+   "behaviors": [
+    "schooling"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "architeuthis_dux",
+   "to": "metasepia_pfefferi",
+   "functions": [
+    "chromatophores",
+    "large_brain"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Coleoids hid the shell inside the body."
+  },
+  {
+   "from": "red_king_crab",
+   "to": "odontodactylus_scyllarus",
+   "functions": [
+    "compound_eyes",
+    "exoskeleton"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Crabs, lobsters and prawns."
   }
  ]
 }

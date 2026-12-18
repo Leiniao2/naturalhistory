@@ -325,6 +325,9 @@ groups = {
  "Caddisfly":ART+['Insect','Terrestrial arthropod','Holometabolous'],
  "Snakefly":ART+['Insect','Terrestrial arthropod','Holometabolous'],
  "Parasitoid wasp":ART+['Insect','Terrestrial arthropod','Holometabolous'],
+ # added with the colourful batch
+ "Mantis shrimp":ART+['Crustacean'],
+ "Cuttlefish":B+['Mollusc','Cephalopod'],
 }
 # Tree items need any one of these tags, and none of the "!" ones (unlisted items need "Animal").
 # Each list names the clades that really have the item: a species can't take up a trait of

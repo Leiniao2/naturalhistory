@@ -7989,6 +7989,71 @@
    "name": "Ichneumonidae",
    "parent": "Hymenoptera",
    "rank": "family"
+  },
+  {
+   "name": "Hoplocarida",
+   "parent": "Eumalacostraca",
+   "rank": "superorder"
+  },
+  {
+   "name": "Stomatopoda",
+   "parent": "Hoplocarida",
+   "rank": "order"
+  },
+  {
+   "name": "Odontodactylidae",
+   "parent": "Stomatopoda",
+   "rank": "family"
+  },
+  {
+   "name": "Octopodidae",
+   "parent": "Octopoda",
+   "rank": "family"
+  },
+  {
+   "name": "Sepiida",
+   "parent": "Decapodiformes",
+   "rank": "order"
+  },
+  {
+   "name": "Sepiidae",
+   "parent": "Sepiida",
+   "rank": "family"
+  },
+  {
+   "name": "Hexabranchidae",
+   "parent": "Nudibranchia",
+   "rank": "family"
+  },
+  {
+   "name": "Perciformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Scorpaenidae",
+   "parent": "Perciformes",
+   "rank": "family"
+  },
+  {
+   "name": "Ovalentaria",
+   "parent": "Teleostei",
+   "rank": "clade"
+  },
+  {
+   "name": "Pomacentridae",
+   "parent": "Ovalentaria",
+   "rank": "family"
+  },
+  {
+   "name": "Syngnathiformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Callionymidae",
+   "parent": "Syngnathiformes",
+   "rank": "family"
   }
  ],
  "species": [
@@ -12895,6 +12960,34 @@
   {
    "id": "homo_sapiens",
    "taxon": "Hominidae"
+  },
+  {
+   "id": "odontodactylus_scyllarus",
+   "taxon": "Odontodactylidae"
+  },
+  {
+   "id": "synchiropus_splendidus",
+   "taxon": "Callionymidae"
+  },
+  {
+   "id": "hapalochlaena_lunulata",
+   "taxon": "Octopodidae"
+  },
+  {
+   "id": "pterois_volitans",
+   "taxon": "Scorpaenidae"
+  },
+  {
+   "id": "amphiprion_ocellaris",
+   "taxon": "Pomacentridae"
+  },
+  {
+   "id": "hexabranchus_sanguineus",
+   "taxon": "Hexabranchidae"
+  },
+  {
+   "id": "metasepia_pfefferi",
+   "taxon": "Sepiidae"
   }
  ]
 }

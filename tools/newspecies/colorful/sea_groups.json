@@ -1,0 +1,10 @@
+{
+  "Mantis shrimp": {
+    "tags": "ART+['Crustacean']",
+    "path": "PANCRUST + '/Malacostraca/Eumalacostraca/Hoplocarida/Stomatopoda'"
+  },
+  "Cuttlefish": {
+    "tags": "B+['Mollusc','Cephalopod']",
+    "path": "CEPH + '/Neocephalopoda/Coleoidea/Decapodiformes/Sepiida'"
+  }
+}

@@ -4,57 +4,57 @@
   {
    "id": "thecamonas_trahens",
    "name": "Thecamonas",
-   "prompt": "Thecamonas (Thecamonas trahens), an apusomonad, drifting in the water, microscopic, about 10 micrometres, in a magnified view inside a drop of rose-red tinted sea water, with soft out-of-focus particles. Appearance: A tiny gliding flagellate of mud and soil that slides along on its long trailing flagellum, feeling the way with a short one sheathed in a stiff snout, and eats bacteria."
+   "prompt": "Thecamonas (Thecamonas trahens), an apusomonad, drifting in the water, microscopic, about 6 micrometres, in a magnified view inside a drop of rose-red tinted sea water, with soft out-of-focus particles. Appearance: A tiny gliding flagellate of mud and soil that slides along on its long trailing flagellum, feeling the way with a short one sheathed in a stiff snout, and eats bacteria."
   },
   {
    "id": "telonema_subtile",
    "name": "Telonema",
-   "prompt": "Telonema (Telonema subtile), a telonemid, drifting in the water, microscopic, about 10 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A small predatory flagellate of seas and lakes that swims with two unequal flagella and swallows bacteria and smaller flagellates whole."
+   "prompt": "Telonema (Telonema subtile), a telonemid, drifting in the water, microscopic, about 8 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A small predatory flagellate of seas and lakes that swims with two unequal flagella and swallows bacteria and smaller flagellates whole."
   },
   {
    "id": "malawimonas_jakobiformis",
    "name": "Malawimonas",
-   "prompt": "Malawimonas (Malawimonas jakobiformis), a malawimonad, drifting in the water, microscopic, about 10 micrometres, in a magnified view inside a drop of cobalt-blue tinted sea water, with soft out-of-focus particles. Appearance: A tiny freshwater flagellate that beats a long flagellum inside a deep groove along its underside, sweeping bacteria into it to eat."
+   "prompt": "Malawimonas (Malawimonas jakobiformis), a malawimonad, drifting in the water, microscopic, about 5 micrometres, in a magnified view inside a drop of cobalt-blue tinted sea water, with soft out-of-focus particles. Appearance: A tiny freshwater flagellate that beats a long flagellum inside a deep groove along its underside, sweeping bacteria into it to eat."
   },
   {
    "id": "dickinsonia_costata",
    "name": "Dickinsonia",
-   "prompt": "Dickinsonia (Dickinsonia costata), a proarticulate, about 30 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A flat, ribbed oval, usually a few centimetres to about 20 cm long (the giant 1.4 m specimens are usually placed in Dickinsonia rex), that grazed microbial mats; fat molecules in its fossils show it was an animal."
+   "prompt": "Dickinsonia (Dickinsonia costata), a proarticulate, about 15 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: One of the best-known animals of the Ediacaran, found in rocks about 558 to 550 million years old in South Australia and on the White Sea coast of Russia. Its body was a flat, ribbed oval, usually a few centimetres and at most about 17 cm long;"
   },
   {
    "id": "yorgia_waggoneri",
    "name": "Yorgia",
-   "prompt": "Yorgia (Yorgia waggoneri), a proarticulate, about 25 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A broad, quilted Ediacaran animal that left trails of feeding marks on the mats."
+   "prompt": "Yorgia (Yorgia waggoneri), a proarticulate, about 25 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A broad, quilted animal of the Ediacaran, best known from rocks about 555 million years old on the White Sea coast of Russia, and also reported from South Australia."
   },
   {
    "id": "spriggina_floundersi",
    "name": "Spriggina",
-   "prompt": "Spriggina (Spriggina floundersi), a proarticulate, about 3 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small segmented animal with a horseshoe-shaped head, once thought to be an early arthropod."
+   "prompt": "Spriggina (Spriggina floundersi), a proarticulate, about 3 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small segmented animal of the Ediacaran, about 3 cm long, found in rocks some 555 million years old in the Ediacara Hills of South Australia."
   },
   {
    "id": "kimberella_quadrata",
    "name": "Kimberella",
-   "prompt": "Kimberella (Kimberella quadrata), a stem mollusc, about 10 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A slug-like animal that scraped microbial mats with a toothed proboscis; perhaps an early relative of molluscs."
+   "prompt": "Kimberella (Kimberella quadrata), a stem mollusc, about 10 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A slug-like animal of the Ediacaran, up to about 10–15 cm long, known from hundreds of fossils about 555 million years old on the White Sea coast of Russia and from South Australia."
   },
   {
    "id": "ikaria_wariootia",
    "name": "Ikaria",
-   "prompt": "Ikaria (Ikaria wariootia), an early bilaterian, about 5 mm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A grain-sized burrower, one of the earliest known bilaterian animals, with a front, a back and a gut."
+   "prompt": "Ikaria (Ikaria wariootia), an early bilaterian, about 5 mm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A grain-sized burrower of the Ediacaran, described in 2020 from rocks about 555 million years old at Nilpena in South Australia."
   },
   {
    "id": "charnia_masoni",
    "name": "Charnia",
-   "prompt": "Charnia (Charnia masoni), a rangeomorph, growing in place, about 30 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A deep-sea frond anchored by a disc; the first Precambrian fossil recognised, found in Charnwood Forest."
+   "prompt": "Charnia (Charnia masoni), a rangeomorph, growing in place, about 30 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A feather-like frond of the Ediacaran, found in rocks about 562 million years old in Charnwood Forest, Leicestershire, England, and later in Newfoundland, Russia and elsewhere."
   },
   {
    "id": "tribrachidium_heraldicum",
    "name": "Tribrachidium",
-   "prompt": "Tribrachidium (Tribrachidium heraldicum), a trilobozoan, growing in place, about 3 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A disc with three curved arms: a body plan found in no living animal."
+   "prompt": "Tribrachidium (Tribrachidium heraldicum), a trilobozoan, growing in place, about 3 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small, button-like animal of the Ediacaran, a few centimetres across, known from rocks about 555 million years old in South Australia and on the White Sea coast of Russia."
   },
   {
    "id": "cloudina_hartmannae",
    "name": "Cloudina",
-   "prompt": "Cloudina (Cloudina hartmannae), a tubular animal, growing in place, about 1 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: Stacked cone-in-cone tubes: one of the first animals with a mineral skeleton and the first reef builder."
+   "prompt": "Cloudina (Cloudina hartmannae), a tubular animal, growing in place, about 1 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A tiny tube-dwelling animal of the latest Ediacaran, about 550 to 539 million years ago, first described from the Nama Group of Namibia and since found on almost every continent."
   },
   {
    "id": "trilobite",
@@ -64,7 +64,7 @@
   {
    "id": "anomalocaris",
    "name": "Anomalocaris",
-   "prompt": "Anomalocaris (Anomalocaris canadensis), a radiodont, about 38 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A Cambrian apex predator from the Burgess Shale: a stem-group arthropod with grasping frontal appendages and large compound eyes."
+   "prompt": "Anomalocaris (Anomalocaris canadensis), a radiodont, about 38 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: The best-known radiodont, an apex predator of the Cambrian seas about 508 million years ago, first found in the Burgess Shale of British Columbia, Canada. Recent estimates put large individuals at about 38 cm long, giants among the animals of their time."
   },
   {
    "id": "opabinia",
@@ -79,12 +79,12 @@
   {
    "id": "pikaia",
    "name": "Pikaia",
-   "prompt": "Pikaia (Pikaia gracilens), a chordate, about 4 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: An early chordate with a notochord and zig-zag muscle blocks, related to the ancestors of all vertebrates."
+   "prompt": "Pikaia (Pikaia gracilens), a chordate, about 4 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: An early chordate from the Burgess Shale of British Columbia, Canada, about 508 million years old, in the middle of the Cambrian."
   },
   {
    "id": "haikouichthys",
    "name": "Haikouichthys",
-   "prompt": "Haikouichthys (Haikouichthys ercaicunensis), a jawless vertebrate, about 2.5 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the earliest known vertebrates, from the Chengjiang biota of China: a tiny jawless fish with eyes and a skull of cartilage."
+   "prompt": "Haikouichthys (Haikouichthys ercaicunensis), a jawless vertebrate, about 2.5 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the earliest known vertebrates, a tiny jawless fish about 2.5 cm long from the Chengjiang biota of Yunnan, China, about 518 million years old, early in the Cambrian."
   },
   {
    "id": "cameroceras",
@@ -99,12 +99,12 @@
   {
    "id": "paramecium",
    "name": "Paramecium",
-   "prompt": "Paramecium (Paramecium caudatum), a ciliate, drifting in the water, microscopic, about 250 micrometres, in a magnified view inside a drop of green tinted fresh water, with soft out-of-focus particles. Appearance: A slipper-shaped ciliate about a quarter of a millimetre long, rowing through ponds on thousands of beating cilia and sweeping bacteria into its oral groove. Like most protists it leaves no fossils; it stands in for the ancient freshwater plankton."
+   "prompt": "Paramecium (Paramecium caudatum), a ciliate, drifting in the water, microscopic, about 250 micrometres, in a magnified view inside a drop of green tinted fresh water, with soft out-of-focus particles. Appearance: A slipper-shaped ciliate about a quarter of a millimetre long, common in ponds, ditches and slow streams around the world."
   },
   {
    "id": "amoeba",
    "name": "Proteus amoeba",
-   "prompt": "Proteus amoeba (Amoeba proteus), an amoebozoan, floating at the surface, microscopic, about 700 micrometres, in a magnified view inside a drop of rose-red tinted fresh water, with soft out-of-focus particles. Appearance: A shapeless single cell that crawls by flowing into finger-like pseudopods and engulfs bacteria, algae and smaller protists whole. Soft-bodied amoebae leave almost no fossil record, so it stands in for the ancient protists of every age."
+   "prompt": "Proteus amoeba (Amoeba proteus), an amoebozoan, floating at the surface, microscopic, about 700 micrometres, in a magnified view inside a drop of rose-red tinted fresh water, with soft out-of-focus particles. Appearance: A large freshwater amoeba, up to about 0.7 mm across and just visible to the naked eye, that lives on the bottom of ponds and slow streams."
   },
   {
    "id": "choanoflagellate",
@@ -134,12 +134,12 @@
   {
    "id": "echidnina_runnegari",
    "name": "Echidnina",
-   "prompt": "Echidnina (Echidnina runnegari), a radiolarian, drifting in the water, microscopic, about 200 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: One of the oldest known radiolarians, from the middle Cambrian of Australia: a drifting single cell with a spherical lattice shell of glass (silica) bristling with long radial spines. Along the spines it spread threads of cytoplasm to catch smaller plankton."
+   "prompt": "Echidnina (Echidnina runnegari), a radiolarian, drifting in the water, microscopic, about 250 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: One of the oldest known radiolarians, from the middle Cambrian of Australia: a drifting single cell with a spherical lattice shell of glass (silica) bristling with long radial spines. Along the spines it spread threads of cytoplasm to catch smaller plankton."
   },
   {
    "id": "chaos_carolinense",
    "name": "Giant amoeba",
-   "prompt": "Giant amoeba (Chaos carolinense), an amoebozoan, floating at the surface, about 4 mm long, in a magnified view inside a drop of rose-red tinted fresh water, with soft out-of-focus particles. Appearance: One of the biggest amoebae, a sprawling single cell up to five millimetres across, just visible to the naked eye, with hundreds of small nuclei instead of one."
+   "prompt": "Giant amoeba (Chaos carolinense), an amoebozoan, floating at the surface, about 2 mm long, in a magnified view inside a drop of rose-red tinted fresh water, with soft out-of-focus particles. Appearance: One of the biggest amoebae, a sprawling single cell up to five millimetres across, just visible to the naked eye, with hundreds of small nuclei instead of one."
   },
   {
    "id": "difflugia_oblonga",
@@ -204,7 +204,7 @@
   {
    "id": "physalia_physalis",
    "name": "Portuguese Man o' War",
-   "prompt": "Portuguese Man o' War (Physalia physalis), a siphonophore, floating at the surface, about 25 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Cambrian. Appearance: Not one animal but a colony of specialised zooids: a gas-filled float that sails on the wind, trailing stinging tentacles many metres long that paralyse fish. Siphonophores are soft-bodied and essentially absent from the fossil record;"
+   "prompt": "Portuguese Man o' War (Physalia physalis), a siphonophore, floating at the surface, about 25 cm long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: Not one animal but a colony of specialised zooids: a gas-filled float that sails on the wind, trailing stinging tentacles many metres long that paralyse fish. Siphonophores are soft-bodied and essentially absent from the fossil record;"
   },
   {
    "id": "platypus",
@@ -214,7 +214,7 @@
   {
    "id": "wandering_albatross",
    "name": "Wandering Albatross",
-   "prompt": "Wandering Albatross (Diomedea exulans), a seabird, in flight, wings spread, about 1.2 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: The bird with the longest wingspan alive, over three metres. It can glide for hours over the Southern Ocean without flapping, feeding on squid and fish, and returns to sub-Antarctic islands to raise a single chick every two years."
+   "prompt": "Wandering Albatross (Diomedea exulans), a seabird, in flight, wings spread, about 1.2 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: The bird with the longest wingspan alive, regularly over three metres from tip to tip."
   },
   {
    "id": "giant_panda",
@@ -229,92 +229,92 @@
   {
    "id": "redlichia",
    "name": "Redlichia",
-   "prompt": "Redlichia (Redlichia rex), a trilobite, about 10 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A big, spiny trilobite from the Emu Bay Shale of Kangaroo Island, South Australia, about 510 million years old, with a crescent-shaped head and long spines at its corners."
+   "prompt": "Redlichia (Redlichia rex), a trilobite, about 25 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A big, spiny trilobite from the Emu Bay Shale of Kangaroo Island, South Australia, about 510 million years old, with a crescent-shaped head and long spines at its corners."
   },
   {
    "id": "joro_spider",
    "name": "Joro Spider",
-   "prompt": "Joro Spider (Trichonephila clavata), an orb-weaver spider, about 2.5 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A large golden orb-weaver from East Asia, now spreading across the south-eastern United States. Females spin webs up to a metre across from golden silk; young spiders disperse by 'ballooning' on silk threads carried by the wind."
+   "prompt": "Joro Spider (Trichonephila clavata), an orb-weaver spider, about 2.5 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A large golden orb-weaver native to Japan, Korea, China and Taiwan, and now spreading across the south-eastern United States, where it was first noticed in Georgia around 2013."
   },
   {
    "id": "mongolarachne_jurassica",
    "name": "Mongolarachne",
-   "prompt": "Mongolarachne (Mongolarachne jurassica), a web-spinning spider, about 2.5 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: The largest fossil spider known, from the 165-million-year-old lake beds of Daohugou in Inner Mongolia, China."
+   "prompt": "Mongolarachne (Mongolarachne jurassica), an orb-weaver spider, about 2.5 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: One of the largest fossil spiders known, from the 165-million-year-old lake beds of Daohugou in Inner Mongolia, China."
   },
   {
    "id": "common_kingfisher",
    "name": "Common Kingfisher",
-   "prompt": "Common Kingfisher (Alcedo atthis), a kingfisher, in flight, wings spread, about 16 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A sparrow-sized bird of Eurasian rivers and lakes that watches from a low perch, then plunges headfirst into the water after small fish. Its brilliant blue is structural colour, made by light scattering in the feathers rather than by pigment."
+   "prompt": "Common Kingfisher (Alcedo atthis), a kingfisher, in flight, wings spread, about 16 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A sparrow-sized bird, about 16 cm long, of rivers, streams and lakes across Europe, Asia and North Africa."
   },
   {
    "id": "american_avocet",
    "name": "American Avocet",
-   "prompt": "American Avocet (Recurvirostra americana), a shorebird, about 45 cm long, in a lush green swamp with clear shallow water, Pleistocene-to-present. Appearance: A long-legged shorebird of western North American wetlands that sweeps its upturned bill from side to side through shallow water to catch insects and crustaceans. Its head and neck turn cinnamon in the breeding season."
+   "prompt": "American Avocet (Recurvirostra americana), a shorebird, about 45 cm long, in a lush green swamp with clear shallow water, Pleistocene-to-present. Appearance: A long-legged shorebird of western North American wetlands, about 45 cm long, with boldly black-and-white wings, long blue-grey legs and a thin, upturned bill."
   },
   {
    "id": "superb_lyrebird",
    "name": "Superb Lyrebird",
-   "prompt": "Superb Lyrebird (Menura novaehollandiae), a songbird, about 90 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A ground-dwelling songbird of south-eastern Australian forests, famous for mimicry: displaying males copy other birds, and even chainsaws and camera shutters, while fanning a lacy silver tail over their heads."
+   "prompt": "Superb Lyrebird (Menura novaehollandiae), a songbird, about 90 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A large ground-dwelling songbird of the wet forests of south-eastern Australia; the male reaches about 90 cm, much of it his long tail."
   },
   {
    "id": "red_kangaroo",
    "name": "Red Kangaroo",
-   "prompt": "Red Kangaroo (Osphranter rufus), a marsupial, about 1.4 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The largest living marsupial, hopping across the Australian interior at up to 60 km/h on springy tendons that recycle energy with every bound. The joey is born the size of a bean and grows for months in its mother's pouch."
+   "prompt": "Red Kangaroo (Osphranter rufus), a marsupial, about 1.4 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The largest living marsupial: big males stand about 1.5 m tall and can weigh over 80 kg, while the females are much smaller."
   },
   {
    "id": "sunbittern",
    "name": "Sunbittern",
-   "prompt": "Sunbittern (Eurypyga helias), an eurypygiform bird, about 46 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A heron-like bird of forest streams in Central and South America. Finely barred and well hidden at rest, it startles predators by spreading its wings into a display of two huge 'sunburst' eyespots."
+   "prompt": "Sunbittern (Eurypyga helias), an eurypygiform bird, about 46 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A heron-like bird of forest streams and rivers in Central and South America, about 46 cm long, and the only member of its family."
   },
   {
    "id": "mandarin_duck",
    "name": "Mandarin Duck",
-   "prompt": "Mandarin Duck (Aix galericulata), a waterfowl, floating at the surface, about 45 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A perching duck of wooded lakes and rivers in East Asia that nests in tree holes; the ducklings leap to the ground soon after hatching. The drake's upright orange 'sails' and whiskers make it one of the most ornate ducks in the world."
+   "prompt": "Mandarin Duck (Aix galericulata), a waterfowl, floating at the surface, about 45 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A perching duck of wooded lakes and rivers in East Asia, about 45 cm long, native to eastern Russia, China, Korea and Japan, with introduced populations in Britain and elsewhere. It nests in tree holes, sometimes high above the ground;"
   },
   {
    "id": "white_tailed_deer",
    "name": "White-tailed Deer",
-   "prompt": "White-tailed Deer (Odocoileus virginianus), a deer, about 1.8 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: The most widespread large mammal of the Americas, from Canada to Peru. When alarmed it bounds away with its tail raised, flashing the white underside as a warning to the herd. Bucks regrow their antlers every year."
+   "prompt": "White-tailed Deer (Odocoileus virginianus), a deer, about 1.8 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: The most widespread large mammal of the Americas, ranging from southern Canada to Peru. Its size varies greatly across that range, from big northern bucks of over 100 kg to the tiny Key deer of the Florida Keys."
   },
   {
    "id": "lion",
    "name": "Lion",
-   "prompt": "Lion (Panthera leo), a big cat, about 2 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The only truly social cat: prides of related females hunt together while males defend the territory. Lions ranged across Africa, Eurasia and the Americas during the Pleistocene; today they survive in sub-Saharan Africa and India's Gir Forest."
+   "prompt": "Lion (Panthera leo), a big cat, about 2 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The only truly social cat: a pride of related females and their cubs shares a territory with a coalition of one or more males, the females doing most of the hunting together while the males defend the territory and proclaim it with roars heard kilometres away."
   },
   {
    "id": "olive_baboon",
    "name": "Olive Baboon",
-   "prompt": "Olive Baboon (Papio anubis), a primate, about 80 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: A large, adaptable monkey of African savannas and woodland that lives in troops of up to 150 with complex social ranks. It eats almost anything, from grass and fruit to insects and the occasional small antelope."
+   "prompt": "Olive Baboon (Papio anubis), a primate, about 80 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: A large, adaptable monkey of African savannas, woodland and hills, the most widespread of the baboons, found in a broad belt from Mali to Ethiopia and Tanzania."
   },
   {
    "id": "american_manatee",
    "name": "American Manatee",
-   "prompt": "American Manatee (Trichechus manatus), a sirenian, about 3.5 m long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A slow, gentle grazer of warm coasts and rivers from Florida to Brazil that can eat a tenth of its body weight in seagrass a day. Sea cows are distant relatives of elephants; their lineage goes back to the Eocene."
+   "prompt": "American Manatee (Trichechus manatus), a sirenian, about 3.5 m long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A slow, gentle grazer of warm coasts, estuaries and rivers from Florida and the Caribbean to Brazil, up to about 3.5 m long and often over 500 kg."
   },
   {
    "id": "giant_otter",
    "name": "Giant Otter",
-   "prompt": "Giant Otter (Pteronura brasiliensis), a mustelid, about 1.7 m long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: The longest member of the weasel family, up to 1.8 m, living in noisy family groups along Amazonian rivers. Each otter's creamy throat patch is unique, and families together will chase off caimans."
+   "prompt": "Giant Otter (Pteronura brasiliensis), a mustelid, about 1.7 m long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: The longest member of the weasel family, up to 1.8 m including its flattened, paddle-like tail, living in noisy family groups along the rivers, lakes and swamps of the Amazon and neighbouring basins of South America."
   },
   {
    "id": "mobula_alfredi",
    "name": "Reef Manta Ray",
-   "prompt": "Reef Manta Ray (Mobula alfredi), a ray, about 4 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A gentle giant of tropical Indo-Pacific reefs, up to 5 m across, that filters plankton by gliding with its mouth wide open and its head fins unrolled. Mantas visit 'cleaning stations' where small fish pick parasites from their skin."
+   "prompt": "Reef Manta Ray (Mobula alfredi), a ray, about 3.5 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A gentle giant of tropical and subtropical Indo-Pacific reefs and coasts, up to about 5 m across, and one of the largest rays."
   },
   {
    "id": "mola_mola",
    "name": "Ocean Sunfish",
-   "prompt": "Ocean Sunfish (Mola mola), a bony fish, about 1.8 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: One of the heaviest bony fish, over two tonnes, shaped like a swimming head with tall fins and no real tail. It eats mostly jellyfish, basks on its side at the surface to warm up, and a female can carry 300 million eggs."
+   "prompt": "Ocean Sunfish (Mola mola), a bony fish, about 1.8 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: One of the heaviest bony fish, reaching over two tonnes, shaped like a swimming head with tall fins and no real tail: in place of a tail it has a stiff, rudder-like flap called the clavus."
   },
   {
    "id": "ornate_butterflyfish",
    "name": "Ornate Butterflyfish",
-   "prompt": "Ornate Butterflyfish (Chaetodon ornatissimus), a reef fish, about 18 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A small reef fish of the Indian and Pacific Oceans that feeds almost only on coral polyps, usually in faithful pairs. The black bar through its eye hides the real eye from predators."
+   "prompt": "Ornate Butterflyfish (Chaetodon ornatissimus), a reef fish, about 18 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A small reef fish of the tropical Indian and Pacific Oceans, about 18 cm long, white with slanting orange stripes along its flat, disc-shaped body and black bars across its face."
   },
   {
    "id": "moorish_idol",
    "name": "Moorish Idol",
-   "prompt": "Moorish Idol (Zanclus cornutus), a reef fish, about 22 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A striking reef fish of the Indo-Pacific with bold black, white and yellow bands, a long snout for picking sponges from crevices, and a trailing white dorsal filament. It is the only living member of its family."
+   "prompt": "Moorish Idol (Zanclus cornutus), a reef fish, about 22 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A striking reef fish of the Indo-Pacific, found from East Africa across to Hawaii and the Pacific coast of the Americas, about 22 cm long, with bold black, white and yellow bands across its tall, flat body."
   },
   {
    "id": "quetzalcoatlus",
@@ -339,17 +339,17 @@
   {
    "id": "brain_coral",
    "name": "Brain Coral",
-   "prompt": "Brain Coral (Diploria labyrinthiformis), a stony coral, growing in place, about 1.2 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A slow-growing Caribbean coral whose boulder-shaped colonies are covered in maze-like grooves, each groove lined with polyps. Large heads can be several hundred years old and help build the backbone of the reef."
+   "prompt": "Brain Coral (Diploria labyrinthiformis), a stony coral, growing in place, about 1.2 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A slow-growing reef-building coral of the Caribbean, the Gulf of Mexico and Bermuda, whose boulder-shaped colonies are covered in maze-like grooves, each groove lined with polyps."
   },
   {
    "id": "staghorn_coral",
    "name": "Staghorn Coral",
-   "prompt": "Staghorn Coral (Acropora cervicornis), a stony coral, growing in place, about 2 m long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A branching Caribbean coral that grows in dense antler-like thickets, sheltering huge numbers of reef fish. Broken branches can regrow into new colonies. Once dominant on Caribbean reefs, it is now critically endangered."
+   "prompt": "Staghorn Coral (Acropora cervicornis), a stony coral, growing in place, about 2 m long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A branching Caribbean coral that grows fast, often 10–20 cm a year, into dense antler-like thickets in shallow, sunlit water, sheltering huge numbers of reef fish and invertebrates."
   },
   {
    "id": "monarch_butterfly",
    "name": "Monarch Butterfly",
-   "prompt": "Monarch Butterfly (Danaus plexippus), a butterfly, in flight, about 5 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A North American butterfly whose caterpillars feed on milkweed and store its toxins, so the bright orange adults are poisonous to birds. Each autumn millions migrate up to 4,000 km to overwinter in the mountain forests of Mexico."
+   "prompt": "Monarch Butterfly (Danaus plexippus), a butterfly, in flight, about 5 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A North American butterfly with a wingspan of about 10 cm, whose caterpillars feed only on milkweed and store its toxins, so the bright orange-and-black adults are poisonous to birds; the similar-looking viceroy butterfly shares the same warning pattern."
   },
   {
    "id": "otodus_megalodon",
@@ -359,22 +359,22 @@
   {
    "id": "seven_spot_ladybird",
    "name": "Seven-spot Ladybird",
-   "prompt": "Seven-spot Ladybird (Coccinella septempunctata), a beetle, in flight, about 7 mm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: Europe's most familiar ladybird, which can eat thousands of aphids in its lifetime. Its red-and-black colours warn predators of bitter alkaloids it oozes from its leg joints when disturbed. Adults overwinter in clusters."
+   "prompt": "Seven-spot Ladybird (Coccinella septempunctata), a beetle, in flight, about 7 mm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: Europe's most familiar ladybird, about 7 mm long, with a domed red back marked with seven black spots; it is also found across Asia and North Africa and has been introduced to North America."
   },
   {
    "id": "chrysochus_chinensis",
    "name": "Chrysochus Leaf Beetle",
-   "prompt": "Chrysochus Leaf Beetle (Chrysochus chinensis), a beetle, in flight, about 1.2 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A brilliantly metallic leaf beetle of East Asia that feeds on dogbane and milkweed relatives, tolerating their toxic sap. Its shining blue-green colour comes from microscopic layers in the wing cases rather than pigment."
+   "prompt": "Chrysochus Leaf Beetle (Chrysochus chinensis), a beetle, about 1.2 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A brilliantly metallic leaf beetle of East Asia, about 1 to 1.3 cm long, with a rounded, shining body."
   },
   {
    "id": "lumbricus_terrestris",
    "name": "Common Earthworm",
-   "prompt": "Common Earthworm (Lumbricus terrestris), an annelid, about 20 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A large European earthworm that digs vertical burrows up to two metres deep and drags fallen leaves down into them at night. Its feeding and burrowing mix and aerate the soil; Darwin called earthworms some of the most important animals in history."
+   "prompt": "Common Earthworm (Lumbricus terrestris), an annelid, about 20 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A large European earthworm, up to about 20–25 cm long, now carried by people to North America and many other parts of the world."
   },
   {
    "id": "american_alligator",
    "name": "American Alligator",
-   "prompt": "American Alligator (Alligator mississippiensis), a crocodilian, about 4 m long, in a lush green swamp with clear shallow water, Pleistocene-to-present. Appearance: A large crocodilian of the swamps and rivers of the south-eastern United States, with a broad rounded snout. Females guard their nests and carry the hatchlings in their jaws. Its genus goes back over 30 million years to the Oligocene."
+   "prompt": "American Alligator (Alligator mississippiensis), a crocodilian, about 4 m long, in a lush green swamp with clear shallow water, Pleistocene-to-present. Appearance: A large crocodilian of the swamps, rivers and lakes of the south-eastern United States, with a broad, rounded snout; big males reach over 4 m."
   },
   {
    "id": "green_iguana",
@@ -384,7 +384,7 @@
   {
    "id": "crotalus_mitchellii",
    "name": "Speckled Rattlesnake",
-   "prompt": "Speckled Rattlesnake (Crotalus mitchellii), a pit viper, about 1 m long, in a bright desert with blue sky, Pleistocene-to-present. Appearance: A rattlesnake of the deserts of the south-western United States and north-west Mexico whose speckled colours match the local rock, from pale granite to dark lava. Heat-sensing pits on its face let it strike warm-blooded prey in the dark."
+   "prompt": "Speckled Rattlesnake (Crotalus mitchellii), a pit viper, about 1 m long, in a bright desert with blue sky, Pleistocene-to-present. Appearance: A rattlesnake of the deserts of the south-western United States and north-west Mexico, about 1 m long, whose speckled colours match the local rock, from pale granite to dark lava, so well that each population tends to resemble the ground it lives on."
   },
   {
    "id": "green_sea_turtle",
@@ -394,7 +394,7 @@
   {
    "id": "purple_sea_urchin",
    "name": "Purple Sea Urchin",
-   "prompt": "Purple Sea Urchin (Strongylocentrotus purpuratus), an echinoderm, about 10 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A spiny grazer of the kelp forests of North America's Pacific coast that scrapes algae with a five-toothed jaw. Where sea otters, its main predator, disappear, urchin swarms can mow kelp forests down to bare 'urchin barrens'."
+   "prompt": "Purple Sea Urchin (Strongylocentrotus purpuratus), an echinoderm, about 10 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A spiny grazer of the kelp forests of North America's Pacific coast, from Alaska to Baja California, about 10 cm across including its purple spines."
   },
   {
    "id": "tedania_ignis",
@@ -434,7 +434,7 @@
   {
    "id": "asteroceras",
    "name": "Asteroceras",
-   "prompt": "Asteroceras (Asteroceras obtusum), an ammonite, about 20 cm long, in a bright sunlit sea with vivid turquoise and teal water, Jurassic. Appearance: The 'star ammonite' of the Early Jurassic seas, about 195 million years ago. Its loosely coiled shell, usually about 14 cm and up to 20 cm across, has bold straight ribs and a sharp keel flanked by two grooves."
+   "prompt": "Asteroceras (Asteroceras obtusum), an ammonoid, about 14 cm long, in a bright sunlit sea with vivid turquoise and teal water, Jurassic. Appearance: The 'star ammonite' of the Early Jurassic seas, about 195 million years ago. Its loosely coiled shell, usually about 14 cm and up to 20 cm across, has bold straight ribs and a sharp keel flanked by two grooves."
   },
   {
    "id": "nipponites_mirabilis",
@@ -649,12 +649,12 @@
   {
    "id": "inostrancevia_alexandri",
    "name": "Inostrancevia",
-   "prompt": "Inostrancevia (Inostrancevia alexandri), a gorgonopsian therapsid, about 3.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: The largest gorgonopsian, about 3.5 metres long, and the top predator of the Late Permian of Russia, with a long, low skull and sabre-like upper canines more than 12 centimetres long."
+   "prompt": "Inostrancevia (Inostrancevia alexandri), a gorgonopsian therapsid, about 3 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: One of the largest gorgonopsians, about 3 metres long, and the top predator of the Late Permian of Russia, with a long, heavy skull and sabre-like upper canines more than 12 centimetres long."
   },
   {
    "id": "inostrancevia_latifrons",
    "name": "Broad-headed Inostrancevia",
-   "prompt": "Broad-headed Inostrancevia (Inostrancevia latifrons), a gorgonopsian therapsid, about 3.9 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A larger, more robust species of Inostrancevia from the Late Permian of the Russian platform, about 254 million years ago, known from a big skull found at the same Northern Dvina locality as I. alexandri."
+   "prompt": "Broad-headed Inostrancevia (Inostrancevia latifrons), a gorgonopsian therapsid, about 3.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A larger, more robust species of Inostrancevia from the Late Permian of the Russian platform, about 254 million years ago, known from a big skull found at the same Northern Dvina locality as I. alexandri."
   },
   {
    "id": "lystrosaurus_murrayi",
@@ -714,7 +714,7 @@
   {
    "id": "eoraptor_lunensis",
    "name": "Eoraptor",
-   "prompt": "Eoraptor (Eoraptor lunensis), an early dinosaur, about 1 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: One of the earliest known dinosaurs, a lightly built biped about 1 metre long from the roughly 231-million-year-old Ischigualasto Formation of north-western Argentina."
+   "prompt": "Eoraptor (Eoraptor lunensis), an early dinosaur, about 1.2 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: One of the earliest known dinosaurs, a lightly built biped about 1.2 metres long from the roughly 231-million-year-old Ischigualasto Formation of north-western Argentina."
   },
   {
    "id": "lagerpeton_chanarensis",
@@ -724,7 +724,7 @@
   {
    "id": "megachirella_wachtleri",
    "name": "Megachirella",
-   "prompt": "Megachirella (Megachirella wachtleri), a squamate, about 20 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A small lizard about 20 cm long from the 240-million-year-old rocks of the Dolomites in northern Italy, and the oldest known squamate: the group of lizards and snakes. Its name means 'big hand', for its large clawed hands."
+   "prompt": "Megachirella (Megachirella wachtleri), a squamate, about 20 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A small lizard-like reptile about 20 cm long from the 240-million-year-old rocks of the Dolomites in northern Italy. Its name means 'big hand', for its large clawed hands."
   },
   {
    "id": "shonisaurus_popularis",
@@ -789,7 +789,7 @@
   {
    "id": "sinodelphys_szalayi",
    "name": "Sinodelphys",
-   "prompt": "Sinodelphys (Sinodelphys szalayi), an early eutherian mammal, about 15 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A mouse-sized climber from the 125-million-year-old Yixian Formation of Liaoning, China, about 15 cm long with its tail, preserved with traces of fur."
+   "prompt": "Sinodelphys (Sinodelphys szalayi), an eutherian mammal, about 15 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A mouse-sized climber from the 125-million-year-old Yixian Formation of Liaoning, China, about 15 cm long with its tail, preserved with traces of fur. Its ankle and foot bones are those of a tree-climber."
   },
   {
    "id": "trichonympha_campanula",
@@ -1009,7 +1009,7 @@
   {
    "id": "pholiderpeton_attheyi",
    "name": "Pholiderpeton",
-   "prompt": "Pholiderpeton (Pholiderpeton attheyi), an embolomere, about 4 m long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A large embolomere, a long-bodied relative of early tetrapods, from Late Carboniferous coal-swamp deposits of northern England about 310 million years old."
+   "prompt": "Pholiderpeton (Pholiderpeton attheyi), an embolomere, about 4 m long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A large embolomere, a long-bodied relative of early tetrapods, from Late Carboniferous coal-swamp deposits of northern England about 310 million years old. It was long known as Eogyrinus, until that genus was merged into Pholiderpeton."
   },
   {
    "id": "archimylacris_eggintoni",
@@ -1044,12 +1044,12 @@
   {
    "id": "dickinsonia_tenuis",
    "name": "Slender Dickinsonia",
-   "prompt": "Slender Dickinsonia (Dickinsonia tenuis), a proarticulate, about 8 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A narrow, elongated species of Dickinsonia from the Ediacara Hills of South Australia, with very many fine segments packed either side of its midline."
+   "prompt": "Slender Dickinsonia (Dickinsonia tenuis), a proarticulate, about 20 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A large species of Dickinsonia from the Ediacara Hills of South Australia, with very many fine segments packed either side of its midline; it averaged bigger than D. costata, and the largest reached over 80 cm."
   },
   {
    "id": "dickinsonia_menneri",
    "name": "White Sea Dickinsonia",
-   "prompt": "White Sea Dickinsonia (Dickinsonia menneri), a proarticulate, about 3 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small, broad Dickinsonia from the White Sea coast of Russia, usually only a few centimetres long, with fewer and wider segments than its larger relatives."
+   "prompt": "White Sea Dickinsonia (Dickinsonia menneri), a proarticulate, about 8 mm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small, broad Dickinsonia from the White Sea coast of Russia, less than a centimetre long, with fewer and wider segments than its larger relatives."
   },
   {
    "id": "parvancorina_minchami",
@@ -1059,7 +1059,7 @@
   {
    "id": "parvancorina_sagitta",
    "name": "Arrow Parvancorina",
-   "prompt": "Arrow Parvancorina (Parvancorina sagitta), a parvancorinomorph, about 1.5 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A narrower species of Parvancorina described from Ediacaran rocks on the White Sea coast of Russia; its name means 'arrow'. Like its Australian relative it bore a raised anchor-shaped ridge on its back."
+   "prompt": "Arrow Parvancorina (Parvancorina sagitta), a parvancorinomorph, about 1.5 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A narrower species of Parvancorina described from Ediacaran rocks, about 555 million years old, on the White Sea coast of Russia; its name, sagitta, means 'arrow' in Latin."
   },
   {
    "id": "cloudina_riemkeae",
@@ -1069,7 +1069,7 @@
   {
    "id": "cloudina_carinata",
    "name": "Ridged Cloudina",
-   "prompt": "Ridged Cloudina (Cloudina carinata), a tubular animal, growing in place, about 1 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A Cloudina from the latest Ediacaran of Spain whose stacked funnel-shaped collars bear longitudinal ridges, giving the tube a fluted, spiny look. These ornamented tubes are among the oldest mineralised animal skeletons known."
+   "prompt": "Ridged Cloudina (Cloudina carinata), a tubular animal, growing in place, about 1 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A Cloudina from the latest Ediacaran of Spain, about 550 to 539 million years ago, described in 2010 from rocks of the Ibor Group in Extremadura."
   },
   {
    "id": "namacalathus_hermanastes",
@@ -1158,13 +1158,13 @@
   },
   {
    "id": "cyathophycus_rhenanus",
-   "name": "Hunsrück Protospongia",
-   "prompt": "Hunsrück Cyathophycus (Cyathophycus rhenanus), a sponge, growing in place, about 4 cm long, in a bright sunlit sea with vivid turquoise and teal water, Devonian. Appearance: A vase- or flask-shaped glass sponge from the Early Devonian Hunsrück Slate of Bundenbach, Germany, about 407 million years old, often preserved in pyrite."
+   "name": "Hunsrück Cyathophycus",
+   "prompt": "Hunsrück Cyathophycus (Cyathophycus rhenanus), a sponge, growing in place, about 20 cm long, in a bright sunlit sea with deep cobalt-blue water, Devonian. Appearance: A vase- or flask-shaped glass sponge from the Early Devonian Hunsrück Slate of Bundenbach, Germany, about 407 million years old, often preserved in pyrite."
   },
   {
    "id": "moorowipora_chamberensis",
    "name": "Moorowipora",
-   "prompt": "Moorowipora (Moorowipora chamberensis), a coral, growing in place, about 30 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the oldest undisputed corals, from early Cambrian (Botoman) reef rocks of the Moorowie Formation in the Flinders Ranges, South Australia."
+   "prompt": "Moorowipora (Moorowipora chamberensis), a coral, growing in place, about 12 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the oldest undisputed corals, from early Cambrian (Botoman) reef rocks of the Moorowie Formation in the Flinders Ranges, South Australia."
   },
   {
    "id": "yunnanoascus_haikouensis",
@@ -1399,7 +1399,7 @@
   {
    "id": "arborea_arborea",
    "name": "Arborea",
-   "prompt": "Arborea (Arborea arborea), a petalonamid, growing in place, about 25 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A frond from the Ediacara Member of South Australia, about 555 million years old, and among the commonest fronds there. A leaf-shaped blade of many side-by-side primary branches sat on a long, bare, cylindrical stalk anchored in the sand by a bulbous holdfast."
+   "prompt": "Arborea (Arborea arborea), a petalonamid, growing in place, about 15 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A frond from the Ediacara Member of South Australia, about 555 million years old, and among the commonest fronds there. A leaf-shaped blade of many side-by-side primary branches sat on a long, bare, cylindrical stalk anchored in the sand by a bulbous holdfast."
   },
   {
    "id": "marrella_splendens",
@@ -1409,7 +1409,7 @@
   {
    "id": "sanctacaris_uniformis",
    "name": "Sanctacaris",
-   "prompt": "Sanctacaris (Sanctacaris uniformis), a stem chelicerate, about 9 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Cambrian. Appearance: An early relative of the chelicerates, the group of horseshoe crabs, sea scorpions and spiders, from the Burgess Shale of British Columbia."
+   "prompt": "Sanctacaris (Sanctacaris uncata), a stem chelicerate, about 9 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Cambrian. Appearance: An early relative of the chelicerates, the group of horseshoe crabs, sea scorpions and spiders, from the Burgess Shale of British Columbia."
   },
   {
    "id": "wiwaxia_corrugata",
@@ -1429,7 +1429,7 @@
   {
    "id": "waptia_fieldensis",
    "name": "Waptia",
-   "prompt": "Waptia (Waptia fieldensis), an arthropod, about 6 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A shrimp-like Burgess Shale arthropod up to about 8 cm long, with a two-valved carapace over its front half, stalked eyes, long antennae and a slender segmented abdomen ending in two paddle-like tail flaps."
+   "prompt": "Waptia (Waptia fieldensis), an arthropod, about 6 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A shrimp-like Burgess Shale arthropod up to about 7 cm long, with a two-valved carapace over its front half, stalked eyes, long antennae and a slender segmented abdomen ending in two paddle-like tail flaps."
   },
   {
    "id": "leanchoilia_superlata",
@@ -1563,8 +1563,8 @@
   },
   {
    "id": "vinlandostrophia_ponderosa",
-   "name": "Platystrophia",
-   "prompt": "Platystrophia (Platystrophia ponderosa), an orthide brachiopod, growing in place, about 4 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: A large, thick-shelled brachiopod from the Late Ordovician of the Cincinnati region, a few centimetres wide."
+   "name": "Vinlandostrophia",
+   "prompt": "Vinlandostrophia (Vinlandostrophia ponderosa), an orthide brachiopod, growing in place, about 4 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: A large, thick-shelled brachiopod from the Late Ordovician of the Cincinnati region, a few centimetres wide."
   },
   {
    "id": "prasopora_simulatrix",
@@ -1619,7 +1619,7 @@
   {
    "id": "palaeotarbus_jerami",
    "name": "Palaeotarbus",
-   "prompt": "Palaeotarbus (Palaeotarbus jerami), a trigonotarbid, about 4 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Silurian. Appearance: A tiny trigonotarbid, a few millimetres long, from the Late Silurian of Ludford Lane in Shropshire, England, about 420 million years ago, and the oldest known arachnid that lived on land."
+   "prompt": "Palaeotarbus (Palaeotarbus jerami), a trigonotarbid, about 1 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Silurian. Appearance: A tiny trigonotarbid, only about 1.4 mm long, from the Late Silurian of Ludford Lane in Shropshire, England, about 420 million years ago, and the oldest known arachnid that lived on land."
   },
   {
    "id": "kampecaris_obanensis",
@@ -1679,7 +1679,7 @@
   {
    "id": "crotalocrinites_rugosus",
    "name": "Crotalocrinites",
-   "prompt": "Crotalocrinites (Crotalocrinites rugosus), an echinoderm, growing in place, about 50 cm long, in a bright sunlit sea with dark indigo-blue water, Silurian. Appearance: A sea lily (crinoid) from the mid-Silurian reefs of Gotland, Sweden, and the Wenlock Limestone of England, about 428 million years ago."
+   "prompt": "Crotalocrinites (Crotalocrinites rugosus), a crinoid, growing in place, about 50 cm long, in a bright sunlit sea with dark indigo-blue water, Silurian. Appearance: A sea lily (crinoid) from the mid-Silurian reefs of Gotland, Sweden, and the Wenlock Limestone of England, about 428 million years ago."
   },
   {
    "id": "eusthenopteron_foordi",
@@ -1774,7 +1774,7 @@
   {
    "id": "agoniatites_vanuxemi",
    "name": "Agoniatites",
-   "prompt": "Agoniatites (Agoniatites vanuxemi), an ammonite, about 12 cm long, in a bright sunlit sea with vivid turquoise and teal water, Devonian. Appearance: One of the early goniatites, ammonoids from the Middle Devonian seas of New York, Europe and North Africa, about 390 million years ago."
+   "prompt": "Agoniatites (Agoniatites vanuxemi), an ammonoid, about 12 cm long, in a bright sunlit sea with vivid turquoise and teal water, Devonian. Appearance: One of the early goniatites, ammonoids from the Middle Devonian seas of New York, Europe and North Africa, about 390 million years ago."
   },
   {
    "id": "palaeocharinus_rhyniensis",
@@ -1809,7 +1809,7 @@
   {
    "id": "westlothiana_lizziae",
    "name": "Westlothiana",
-   "prompt": "Westlothiana (Westlothiana lizziae), a reptiliomorph, about 20 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A small, long-bodied tetrapod about 20 cm long from East Kirkton in Scotland, about 338 million years old, where it lived around a volcanic lake together with early scorpions and amphibians."
+   "prompt": "Westlothiana (Westlothiana lizziae), an early tetrapod, about 20 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A small, long-bodied tetrapod about 20 cm long from East Kirkton in Scotland, about 338 million years old, where it lived around a volcanic lake together with early scorpions and amphibians."
   },
   {
    "id": "crassigyrinus_scoticus",
@@ -1829,7 +1829,7 @@
   {
    "id": "amphibamus_grandiceps",
    "name": "Amphibamus",
-   "prompt": "Amphibamus (Amphibamus grandiceps), a temnospondyl, about 12 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A small temnospondyl amphibian about 12 cm long from the Mazon Creek fossil beds of Illinois, about 309 million years old."
+   "prompt": "Amphibamus (Amphibamus grandiceps), a temnospondyl, about 20 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A small temnospondyl amphibian about 20 cm long from the Mazon Creek fossil beds of Illinois, about 309 million years old."
   },
   {
    "id": "triadobatrachus_massinoti",
@@ -1859,7 +1859,7 @@
   {
    "id": "rhizodus_hibberti",
    "name": "Rhizodus",
-   "prompt": "Rhizodus (Rhizodus hibberti), a lobe-finned fish, about 7 m long, in a clear river or lake with teal water and green plants, Carboniferous. Appearance: The largest known lobe-finned fish, a rhizodont from Early Carboniferous rivers and lagoons of Scotland, about 335 million years ago, estimated at up to about 7 metres long."
+   "prompt": "Rhizodus (Rhizodus hibberti), a lobe-finned fish, about 5.5 m long, in a clear river or lake with teal water and green plants, Carboniferous. Appearance: The largest known lobe-finned fish, a rhizodont from Early Carboniferous rivers and lagoons of Scotland, about 335 million years ago, estimated at about 5 to 6 metres long."
   },
   {
    "id": "megarachne_servinei",
@@ -1874,7 +1874,7 @@
   {
    "id": "weygoldtina_anglica",
    "name": "Weygoldtina",
-   "prompt": "Weygoldtina (Weygoldtina anglica), a whip spider, about 1.5 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A small whip spider from the Middle Coal Measures of Coseley in England, about 315 million years old, long known as Graeophonus anglicus."
+   "prompt": "Weygoldtina (Weygoldtina anglica), a whip spider, about 1.2 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A small whip spider from the Middle Coal Measures of Coseley in England, about 315 million years old, long known as Graeophonus anglicus."
   },
   {
    "id": "mazothairos_enormis",
@@ -1884,7 +1884,7 @@
   {
    "id": "stenodictya_lobata",
    "name": "Stenodictya",
-   "prompt": "Stenodictya (Stenodictya lobata), a palaeodictyopteran, in flight, about 12 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A palaeodictyopteran insect from the Late Carboniferous shales of Commentry in France, about 300 million years old, one of the best known members of this extinct order."
+   "prompt": "Stenodictya (Stenodictya lobata), a palaeodictyopteran, in flight, about 14 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A palaeodictyopteran insect from the Late Carboniferous shales of Commentry in France, about 300 million years old, one of the best known members of this extinct order."
   },
   {
    "id": "tullimonstrum_gregarium",
@@ -1949,12 +1949,12 @@
   {
    "id": "mesosaurus_tenuidens",
    "name": "Mesosaurus",
-   "prompt": "Mesosaurus (Mesosaurus tenuidens), a mesosaur, about 1 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Permian. Appearance: One of the first reptiles to return to the water, about 1 metre long, from the Early Permian of Brazil, Uruguay and southern Africa, around 280 million years ago."
+   "prompt": "Mesosaurus (Mesosaurus tenuidens), a mesosaur, about 70 cm long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Permian. Appearance: One of the first reptiles to return to the water, usually about 70 centimetres long, from the Early Permian of Brazil, Uruguay and southern Africa, around 280 million years ago."
   },
   {
    "id": "weigeltisaurus_jaekeli",
    "name": "Weigeltisaurus",
-   "prompt": "Weigeltisaurus (Weigeltisaurus jaekeli), a weigeltisaurid, about 40 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: One of the earliest gliding vertebrates, a lizard-like reptile about 40 cm long from the Late Permian of Germany, England and Madagascar, around 255 million years ago."
+   "prompt": "Weigeltisaurus (Weigeltisaurus jaekeli), a weigeltisaurid, about 40 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: One of the earliest gliding vertebrates, a lizard-like reptile about 40 cm long from the Late Permian of Germany and England, around 255 million years ago. It was long known as Coelurosauravus jaekeli, until a 2015 study moved it to a genus of its own."
   },
   {
    "id": "helicoprion_bessonovi",
@@ -1964,12 +1964,12 @@
   {
    "id": "meganeuropsis_permiana",
    "name": "Meganeuropsis",
-   "prompt": "Meganeuropsis (Meganeuropsis permiana), a griffinfly, in flight, wings spread, about 71 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: The largest insect known, a griffinfly with a wingspan of about 71 centimetres from the Early Permian of Kansas and Oklahoma, around 275 million years ago."
+   "prompt": "Meganeuropsis (Meganeuropsis permiana), a griffinfly, in flight, wings spread, about 71 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: The largest insect known, a griffinfly with a wingspan of about 71 centimetres from the Early Permian of Kansas and Oklahoma, around 285 million years ago."
   },
   {
    "id": "perrinites_hilli",
    "name": "Perrinites",
-   "prompt": "Perrinites (Perrinites hilli), an ammonite, about 10 cm long, in a bright sunlit sea with dark indigo-blue water, Permian. Appearance: An ammonoid from the Early Permian seas of west Texas and Mexico, around 280 million years ago. Its smooth, disc-shaped shell, about 10 cm across, was tightly coiled so that each whorl almost hid the one before."
+   "prompt": "Perrinites (Perrinites hilli), an ammonoid, about 10 cm long, in a bright sunlit sea with dark indigo-blue water, Permian. Appearance: An ammonoid from the Early Permian seas of west Texas and Mexico, around 280 million years ago. Its smooth, disc-shaped shell, about 10 cm across, was tightly coiled so that each whorl almost hid the one before."
   },
   {
    "id": "coelophysis_bauri",
@@ -2024,7 +2024,7 @@
   {
    "id": "longisquama_insignis",
    "name": "Longisquama",
-   "prompt": "Longisquama (Longisquama insignis), an archosauromorph, about 25 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A small lizard-like reptile, its body only about 15 cm long, known from a single partial skeleton from the Triassic Madygen Formation of Kyrgyzstan, about 230 million years ago. Close-up: the small lizard-like reptile fills most of the frame and is clearly visible, sharp and in focus, with its row of long, tall, feather-like plumes standing up along its back; the plants are only a soft, blurred background."
+   "prompt": "Longisquama (Longisquama insignis), a drepanosaur, about 20 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A small lizard-like reptile, its body only about 5 cm long, known from a single partial skeleton from the Triassic Madygen Formation of Kyrgyzstan, about 230 million years ago. Close-up: the small lizard-like reptile fills most of the frame and is clearly visible, sharp and in focus, with its row of long, tall, feather-like plumes standing up along its back; the plants are only a soft, blurred background."
   },
   {
    "id": "sharovipteryx_mirabilis",
@@ -2079,7 +2079,7 @@
   {
    "id": "ceratites_nodosus",
    "name": "Ceratites",
-   "prompt": "Ceratites (Ceratites nodosus), an ammonite, about 10 cm long, in a bright sunlit sea with emerald-green water, Triassic. Appearance: A Middle Triassic ammonoid from the Muschelkalk sea of Germany, about 240 million years ago, with a shell about 10 cm across. Its flat-sided shell is crossed by strong ribs that swell into knobs at the edge of the broad, flat outer rim."
+   "prompt": "Ceratites (Ceratites nodosus), an ammonoid, about 10 cm long, in a bright sunlit sea with emerald-green water, Triassic. Appearance: A Middle Triassic ammonoid from the Muschelkalk sea of Germany, about 240 million years ago, with a shell about 10 cm across. Its flat-sided shell is crossed by strong ribs that swell into knobs at the edge of the broad, flat outer rim."
   },
   {
    "id": "allosaurus_fragilis",
@@ -2174,7 +2174,7 @@
   {
    "id": "thalattosuchus_superciliosus",
    "name": "Thalattosuchus",
-   "prompt": "Thalattosuchus (Thalattosuchus superciliosus), a thalattosuchian, about 3 m long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: A fully marine relative of crocodiles, long known as Metriorhynchus, about 3 metres long, from the Middle to Late Jurassic seas of Europe, about 165-160 million years old."
+   "prompt": "Thalattosuchus (Thalattosuchus superciliosus), a thalattosuchian, about 3 m long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: A fully marine relative of crocodiles, long known as Metriorhynchus, about 3 metres long, from the Middle to Late Jurassic seas of Europe, about 165-160 million years old."
   },
   {
    "id": "dakosaurus_maximus",
@@ -2194,12 +2194,12 @@
   {
    "id": "hildoceras_bifrons",
    "name": "Hildoceras",
-   "prompt": "Hildoceras (Hildoceras bifrons), an ammonite, about 10 cm long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: An ammonite of the Early Jurassic Toarcian seas, about 180 million years old, so widespread and short-lived that it marks a zone of time across Europe."
+   "prompt": "Hildoceras (Hildoceras bifrons), an ammonoid, about 10 cm long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: An ammonite of the Early Jurassic Toarcian seas, about 180 million years old, so widespread and short-lived that it marks a zone of time across Europe."
   },
   {
    "id": "pentacrinites_fossilis",
    "name": "Pentacrinites",
-   "prompt": "Pentacrinites (Pentacrinites fossilis), an echinoderm, drifting in the water, about 60 cm long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: A sea lily of the Early Jurassic, about 195 million years old, that lived not on the seabed but hanging from floating driftwood in the open sea."
+   "prompt": "Pentacrinites (Pentacrinites fossilis), a crinoid, drifting in the water, about 60 cm long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: A sea lily of the Early Jurassic, about 195 million years old, that lived not on the seabed but hanging from floating driftwood in the open sea."
   },
   {
    "id": "mesolimulus_walchi",
@@ -2264,7 +2264,7 @@
   {
    "id": "microraptor_gui",
    "name": "Microraptor",
-   "prompt": "Microraptor (Microraptor gui), a theropod dinosaur, in flight, wings spread, about 80 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A crow-sized dromaeosaurid about 80 cm long from the forests of north-eastern China around 120 million years ago."
+   "prompt": "Microraptor (Microraptor gui), a theropod dinosaur, in flight, wings spread, about 90 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A crow-sized dromaeosaurid about 80 cm long from the forests of north-eastern China around 120 million years ago."
   },
   {
    "id": "sinosauropteryx_prima",
@@ -2354,7 +2354,7 @@
   {
    "id": "confuciusornis_sanctus",
    "name": "Confuciusornis",
-   "prompt": "Confuciusornis (Confuciusornis sanctus), an avialan, in flight, wings spread, about 70 cm across the wings, in a lush emerald-green forest, Cretaceous. Appearance: A crow-sized early bird from the Jehol forests and lakes of north-eastern China, about 125-120 million years ago, and the oldest known bird with a toothless horny beak."
+   "prompt": "Confuciusornis (Confuciusornis sanctus), an avialan, in flight, wings spread, about 70 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A crow-sized early bird from the Jehol forests and lakes of north-eastern China, about 125-120 million years ago, and the oldest known bird with a toothless horny beak."
   },
   {
    "id": "repenomamus_giganticus",
@@ -2369,7 +2369,7 @@
   {
    "id": "melittosphex_burmensis",
    "name": "Melittosphex",
-   "prompt": "Melittosphex (Melittosphex burmensis), an early bee, in flight, about 3 mm long, in a lush emerald-green forest, Cretaceous. Appearance: A tiny insect about 3 mm long, preserved in Burmese amber about 99 million years old and described in 2006 as the oldest known bee-like fossil; it is now thought to be a stinging wasp of uncertain family rather than a true bee."
+   "prompt": "Melittosphex (Melittosphex burmensis), an aculeate wasp, in flight, about 3 mm long, in a lush emerald-green forest, Cretaceous. Appearance: A tiny insect about 3 mm long, preserved in Burmese amber about 99 million years old and described in 2006 as the oldest known bee-like fossil; it is now thought to be a stinging wasp of uncertain family rather than a true bee."
   },
   {
    "id": "eohippus_angustidens",
@@ -2489,7 +2489,7 @@
   {
    "id": "presbyornis_pervetus",
    "name": "Presbyornis",
-   "prompt": "Presbyornis (Presbyornis pervetus), a waterfowl, in flight, wings spread, about 1 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: An early relative of ducks from the late Paleocene and early Eocene of North America that looked like a duck on a flamingo's legs."
+   "prompt": "Presbyornis (Presbyornis pervetus), a waterfowl, about 1 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: An early relative of ducks from the late Paleocene and early Eocene of North America that looked like a duck on a flamingo's legs."
   },
   {
    "id": "vegavis_iaai",
@@ -2499,7 +2499,7 @@
   {
    "id": "kumimanu_biceae",
    "name": "Kumimanu",
-   "prompt": "Kumimanu (Kumimanu biceae), a penguin, about 1.8 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: One of the oldest and largest penguins, from the late Paleocene of New Zealand, about 1.6 m long and perhaps 100 kg. It shows that penguins became flightless, wing-propelled divers and giants within a few million years of the end-Cretaceous extinction."
+   "prompt": "Kumimanu (Kumimanu biceae), a penguin, about 1.77 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: One of the oldest and largest penguins, from the late Paleocene of New Zealand, about 1.8 m long and perhaps 100 kg. It shows that penguins became flightless, wing-propelled divers and giants within a few million years of the end-Cretaceous extinction."
   },
   {
    "id": "icaronycteris_index",
@@ -2574,7 +2574,7 @@
   {
    "id": "platybelodon_grangeri",
    "name": "Platybelodon",
-   "prompt": "Platybelodon (Platybelodon grangeri), a proboscidean, about 6 m long, in open green plains under a crisp blue sky, Neogene. Appearance: The \"shovel-tusker\", an elephant relative of the Middle Miocene of China, Mongolia and Kazakhstan, about 3 m tall. Its very long lower jaw ended in two broad, flat incisors forming a scoop, and a broad trunk rested on top of it."
+   "prompt": "Platybelodon (Platybelodon grangeri), a proboscidean, about 3.8 m long, in open green plains under a crisp blue sky, Neogene. Appearance: The \"shovel-tusker\", an elephant relative of the Middle Miocene of China, Mongolia and Kazakhstan, about 2.2 m tall. Its very long lower jaw ended in two broad, flat incisors forming a scoop, and a broad trunk rested on top of it."
   },
   {
    "id": "gomphotherium_angustidens",
@@ -2584,7 +2584,7 @@
   {
    "id": "anisodon_grande",
    "name": "Anisodon",
-   "prompt": "Anisodon (Anisodon grande), a chalicothere, about 2.2 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A strange relative of horses and rhinos from the Middle Miocene of Europe, formerly placed in Chalicotherium, about 1.5 m tall at the shoulder. Its long forelimbs and short hind legs gave it a gorilla-like sloping back, and it walked on its knuckles to keep its long hooked claws sharp."
+   "prompt": "Anisodon (Anisodon grande), a chalicothere, about 2.2 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A strange relative of horses and rhinos from the Middle Miocene of Europe, formerly placed in Chalicotherium, about 1.5 m tall at the shoulder."
   },
   {
    "id": "hipparion_mediterraneum",
@@ -2644,7 +2644,7 @@
   {
    "id": "phorusrhacos_longissimus",
    "name": "Phorusrhacos",
-   "prompt": "Phorusrhacos (Phorusrhacos longissimus), a terror bird, about 2.5 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A flightless \"terror bird\" about 2.5 m tall from the Early and Middle Miocene of Patagonia, which gave the family Phorusrhacidae its name. It had long running legs, tiny wings and a huge head with a deep, hooked beak."
+   "prompt": "Phorusrhacos (Phorusrhacos longissimus), a terror bird, about 2.5 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A flightless \"terror bird\" up to about 2 m tall from the Early and Middle Miocene of Patagonia, which gave the family Phorusrhacidae its name. It had long running legs, tiny wings and a huge head with a deep, hooked beak."
   },
   {
    "id": "kelenken_guillermoi",
@@ -2654,7 +2654,7 @@
   {
    "id": "argentavis_magnificens",
    "name": "Argentavis",
-   "prompt": "Argentavis (Argentavis magnificens), a teratorn, in flight, wings spread, about 2 m long, in a wide grassy steppe under a blue sky, Neogene. Appearance: One of the largest flying birds known, from the Late Miocene of Argentina, with a wingspan of about 6-7 m and a weight of some 70 kg."
+   "prompt": "Argentavis (Argentavis magnificens), a teratorn, in flight, wings spread, about 2 m long, in a wide grassy steppe under a blue sky, Neogene. Appearance: One of the largest flying birds known, from the Late Miocene of Argentina, with a wingspan of about 5-6 m and a weight of some 70 kg."
   },
   {
    "id": "pelagornis_chilensis",
@@ -2669,7 +2669,7 @@
   {
    "id": "odobenocetops_peruvianus",
    "name": "Walrus Whale",
-   "prompt": "Walrus Whale (Odobenocetops peruvianus), a toothed whale, about 3.5 m long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: A small whale related to narwhals from the Late Miocene and Pliocene of Peru that evolved a walrus-like face."
+   "prompt": "Walrus Whale (Odobenocetops peruvianus), a toothed whale, about 3.5 m long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: A small whale related to narwhals from the Late Miocene of Peru that evolved a walrus-like face."
   },
   {
    "id": "thalassocnus_natans",
@@ -2767,19 +2767,14 @@
    "prompt": "Neanderthal (Homo neanderthalensis), a hominin, about 1.65 m long, in a wide grassy steppe under a blue sky, Pleistocene-to-present. Appearance: Our closest extinct relatives, who lived in Europe and western Asia from about 400,000 to 40,000 years ago."
   },
   {
-   "id": "homo_sapiens",
-   "name": "Modern human",
-   "prompt": "Modern human (Homo sapiens), a hominin, about 1.72 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: Our own species, which arose in Africa about 300,000 years ago and spread across every continent."
-  },
-  {
    "id": "pambdelurion_whittingtoni",
    "name": "Pambdelurion",
-   "prompt": "Pambdelurion (Pambdelurion whittingtoni), a stem arthropod, about 50 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: A huge, soft-bodied relative of the arthropods up to about half a metre long from Sirius Passet in northern Greenland, about 518 million years old."
+   "prompt": "Pambdelurion (Pambdelurion whittingtoni), a stem arthropod, about 50 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Cambrian. Appearance: A huge, soft-bodied relative of the arthropods up to about half a metre long from Sirius Passet in northern Greenland, about 518 million years old."
   },
   {
    "id": "lyrarapax_unguispinus",
    "name": "Lyrarapax",
-   "prompt": "Lyrarapax (Lyrarapax unguispinus), a radiodont, about 6 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A small radiodont about 6 cm long from the Chengjiang biota of Yunnan, China, about 518 million years old, its name meaning \"lyre-tailed predator with claw-like spines\"."
+   "prompt": "Lyrarapax (Lyrarapax unguispinus), a radiodont, about 8 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A small radiodont about 8 cm long from the Chengjiang biota of Yunnan, China, about 518 million years old, its name meaning \"lyre-tailed predator with claw-like spines\"."
   },
   {
    "id": "tokummia_katalepsis",
@@ -2859,7 +2854,7 @@
   {
    "id": "gigantoscorpio_willsi",
    "name": "Gigantoscorpio",
-   "prompt": "Gigantoscorpio (Gigantoscorpio willsi), a scorpion, about 30 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A large scorpion about 30 centimetres long from the Early Carboniferous of southern Scotland, about 340 million years ago. It had big, strong pincers and a long tail ending in a large venom bulb and sting."
+   "prompt": "Gigantoscorpio (Gigantoscorpio willsi), a scorpion, about 40 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A large scorpion about 40 centimetres long from the Early Carboniferous of southern Scotland, about 340 million years ago. It had long, slender pincers and a long tail ending in a large venom bulb and sting."
   },
   {
    "id": "stethacanthus_altonensis",
@@ -2899,7 +2894,7 @@
   {
    "id": "iniopteryx_rushlaui",
    "name": "Iniopteryx",
-   "prompt": "Iniopteryx (Iniopteryx rushlaui), a chimaera, about 40 cm long, in a bright sunlit sea with vivid turquoise and teal water, Carboniferous. Appearance: A small relative of the ratfishes, about 40 centimetres long, from the Late Carboniferous seas of North America, about 305 million years ago."
+   "prompt": "Iniopteryx (Iniopteryx rushlaui), a holocephalan, about 40 cm long, in a bright sunlit sea with vivid turquoise and teal water, Carboniferous. Appearance: A small relative of the ratfishes, about 40 centimetres long, from the Late Carboniferous seas of North America, about 305 million years ago."
   },
   {
    "id": "mischoptera_nigra",
@@ -2924,7 +2919,7 @@
   {
    "id": "essexella_asherae",
    "name": "Essexella",
-   "prompt": "Essexella (Essexella asherae), a jellyfish, drifting in the water, about 12 cm long, in a bright sunlit sea with deep cobalt-blue water, Carboniferous. Appearance: A jellyfish about 10 to 15 centimetres across from the Late Carboniferous of Mazon Creek in Illinois, about 307 million years ago, where it is by far the most common fossil of the shallow coastal waters."
+   "prompt": "Essexella (Essexella asherae), a sea anemone, growing in place, about 12 cm long, in a bright sunlit sea with deep cobalt-blue water, Carboniferous. Appearance: A soft-bodied sea anemone up to about 13 centimetres tall from the Late Carboniferous of Mazon Creek in Illinois, about 307 million years ago, where it is by far the most common fossil of the shallow coastal waters."
   },
   {
    "id": "tarbosaurus_bataar",
@@ -2959,7 +2954,7 @@
   {
    "id": "kaprosuchus_saharicus",
    "name": "Kaprosuchus",
-   "prompt": "Kaprosuchus (Kaprosuchus saharicus), a crocodyliform, about 3.8 m long, in open green plains under a crisp blue sky, Cretaceous. Appearance: Nicknamed 'BoarCroc', a crocodyliform about 3-4 metres long from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming."
+   "prompt": "Kaprosuchus (Kaprosuchus saharicus), a crocodyliform, about 3.8 m long, in open green plains under a crisp blue sky, Cretaceous. Appearance: Nicknamed 'BoarCroc', a crocodyliform about 3-4 metres long from the Sahara of Niger about 95 million years ago."
   },
   {
    "id": "euoplocephalus_tutus",
@@ -3009,7 +3004,7 @@
   {
    "id": "ichthyornis_dispar",
    "name": "Ichthyornis",
-   "prompt": "Ichthyornis (Ichthyornis dispar), an avialan, in flight, wings spread, about 24 cm long, 60 cm wingspan, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A gull-sized seabird about 24 cm long with a 60 cm wingspan that flew over the inland sea of North America about 95-83 million years ago."
+   "prompt": "Ichthyornis (Ichthyornis dispar), an avialan, in flight, wings spread, about 60 cm long, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A gull-sized seabird about 24 cm long with a 60 cm wingspan that flew over the inland sea of North America about 95-83 million years ago."
   },
   {
    "id": "leaellynasaura_amicagraphica",
@@ -3024,7 +3019,7 @@
   {
    "id": "beelzebufo_ampinga",
    "name": "Beelzebufo",
-   "prompt": "Beelzebufo (Beelzebufo ampinga), a horned frog, about 23 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: Nicknamed the 'devil frog', one of the largest frogs ever, at least 23 cm from snout to vent, about the size of an African bullfrog, from Madagascar about 70 million years ago. Related to the modern South American horned frogs, it had a huge, wide mouth, powerful jaws and a bony shield on its skull."
+   "prompt": "Beelzebufo (Beelzebufo ampinga), a horned frog, about 23 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: Nicknamed the 'devil frog', one of the largest frogs ever, at least 23 cm from snout to vent, about the size of an African bullfrog, from Madagascar about 70 million years ago."
   },
   {
    "id": "halszkaraptor_escuilliei",
@@ -3074,7 +3069,7 @@
   {
    "id": "manticoceras_sinuosum",
    "name": "Manticoceras",
-   "prompt": "Manticoceras (Manticoceras sinuosum), an ammonite, about 15 cm long, in a bright sunlit sea with dark indigo-blue water, Devonian. Appearance: A goniatite ammonoid from the Late Devonian seas, about 375 million years ago, so common around the world that it marks a whole stretch of geological time."
+   "prompt": "Manticoceras (Manticoceras sinuosum), an ammonoid, about 15 cm long, in a bright sunlit sea with dark indigo-blue water, Devonian. Appearance: A goniatite ammonoid from the Late Devonian seas, about 375 million years ago, so common around the world that it marks a whole stretch of geological time."
   },
   {
    "id": "terataspis_grandis",
@@ -3099,7 +3094,7 @@
   {
    "id": "rhyniognatha_hirsti",
    "name": "Rhyniognatha",
-   "prompt": "Rhyniognatha (Rhyniognatha hirsti), an early insect, about 3 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Devonian. Appearance: One of the oldest insects known, from the hot-spring wetlands of Rhynie in Scotland, about 410 million years ago."
+   "prompt": "Rhyniognatha (Rhyniognatha hirsti), an early insect, about 3 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Devonian. Appearance: An arthropod from the hot-spring wetlands of Rhynie in Scotland, about 410 million years ago, known only from a tiny partial head."
   },
   {
    "id": "schinderhannes_bartelsi",
@@ -3129,7 +3124,7 @@
   {
    "id": "eoporpita_medusa",
    "name": "Eoporpita",
-   "prompt": "Eoporpita (Eoporpita medusa), an early cnidarian, floating at the surface, about 8 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A round, many-ringed disc up to about 8 cm across, fringed with a crowd of short radiating tentacles, from the Ediacaran of South Australia."
+   "prompt": "Eoporpita (Eoporpita medusa), an early cnidarian, floating at the surface, about 8 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A round, many-ringed disc up to about 16 cm across, fringed with a crowd of short radiating tentacles, from the Ediacaran of South Australia."
   },
   {
    "id": "namapoikia_rietoogensis",
@@ -3264,7 +3259,7 @@
   {
    "id": "pachycrocuta_brevirostris",
    "name": "Giant Short-faced Hyena",
-   "prompt": "Giant Short-faced Hyena (Pachycrocuta brevirostris), a hyena, about 1.7 m long, in a sunny savanna under a blue sky, Neogene. Appearance: The largest hyena that ever lived, about lion-sized at up to 110 kg, ranging across Africa and Eurasia from the Late Pliocene to the Middle Pleistocene."
+   "prompt": "Giant Short-faced Hyena (Pachycrocuta brevirostris), a hyena, about 1.7 m long, in a sunny savanna under a blue sky, Neogene. Appearance: The largest hyena that ever lived, about lion-sized at around 110 kg, ranging across Africa and Eurasia from the Late Pliocene to the Middle Pleistocene."
   },
   {
    "id": "enhydriodon_dikikae",
@@ -3304,7 +3299,7 @@
   {
    "id": "carcharodon_hastalis",
    "name": "Broad-toothed Mako",
-   "prompt": "Broad-toothed Mako (Carcharodon hastalis), a mackerel shark, about 6 m long, in a bright sunlit sea with violet dusk-lit water, Neogene. Appearance: A large, mako-like shark of seas from the late Oligocene to the early Pleistocene, up to about 6 m long, now thought to be the direct ancestor of the great white shark."
+   "prompt": "Broad-toothed Mako (Carcharodon hastalis), a mackerel shark, about 6 m long, in a bright sunlit sea with violet dusk-lit water, Paleogene. Appearance: A large, mako-like shark of seas from the late Oligocene to the early Pleistocene, up to about 6 m long, now thought to be the direct ancestor of the great white shark."
   },
   {
    "id": "allodesmus_kernensis",
@@ -3314,7 +3309,7 @@
   {
    "id": "andrias_matthewi",
    "name": "Matthew's Giant Salamander",
-   "prompt": "Matthew's Giant Salamander (Andrias matthewi), a salamander, about 2.3 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A giant salamander up to about 2.3 m long from the Miocene and Pliocene rivers of North America, a close relative of today's Chinese and Japanese giant salamanders."
+   "prompt": "Matthew's Giant Salamander (Andrias matthewi), a salamander, about 2.3 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A giant salamander up to about 2.3 m long from the early to middle Miocene rivers of North America, a close relative of today's Chinese and Japanese giant salamanders."
   },
   {
    "id": "mourasuchus_arendsi",
@@ -3334,7 +3329,7 @@
   {
    "id": "proterovaginoceras_incognitum",
    "name": "Proterovaginoceras",
-   "prompt": "Proterovaginoceras (Proterovaginoceras incognitum), a nautiloid cephalopod, about 1.2 m long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: The commonest cephalopod of the Early and Middle Ordovician seas of Baltica, so abundant that a Scandinavian limestone was once named after it."
+   "prompt": "Proterovaginoceras (Proterovaginoceras incognitum), a nautiloid cephalopod, about 90 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: The commonest cephalopod of the Early and Middle Ordovician seas of Baltica, so abundant that a Scandinavian limestone was once named after it."
   },
   {
    "id": "gonioceras_anceps",
@@ -3434,7 +3429,7 @@
   {
    "id": "perucetus_colossus",
    "name": "Perucetus",
-   "prompt": "Perucetus (Perucetus colossus), an archaeocete whale, about 18 m long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: A colossal early whale from the middle Eocene of Peru, about 17-20 m long and possibly the heaviest animal that ever lived."
+   "prompt": "Perucetus (Perucetus colossus), an archaeocete whale, about 18 m long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: A colossal early whale from the middle Eocene of Peru, about 17-20 m long and one of the heaviest animals ever. Its ribs and backbone were enormously thickened and dense, ballast for a slow life in shallow coastal water, where it probably fed on the sea floor."
   },
   {
    "id": "carbonemys_cofrinii",
@@ -3509,7 +3504,7 @@
   {
    "id": "sarcoprion_edax",
    "name": "Sarcoprion",
-   "prompt": "Sarcoprion (Sarcoprion edax), an eugeneodont, about 3 m long, in a bright sunlit sea with emerald-green water, Permian. Appearance: A cartilaginous fish from the Late Permian seas of East Greenland, around 258 million years ago, probably about 3 metres long and a relative of Helicoprion."
+   "prompt": "Sarcoprion (Sarcoprion edax), an eugeneodont, about 6 m long, in a bright sunlit sea with emerald-green water, Permian. Appearance: A cartilaginous fish from the Late Permian seas of East Greenland, around 258 million years ago, and a relative of Helicoprion. Its skull and jaws were nearly 90 cm long, ending in a long, pointed snout, and the whole fish may have reached about 6 metres."
   },
   {
    "id": "secodontosaurus_obtusidens",
@@ -3519,7 +3514,7 @@
   {
    "id": "elginia_mirabilis",
    "name": "Elginia",
-   "prompt": "Elginia (Elginia mirabilis), a pareiasaur, about 60 cm long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A small pareiasaur, only about 60 centimetres long, from the Late Permian of northern Scotland, around 255 million years ago."
+   "prompt": "Elginia (Elginia mirabilis), a pareiasaur, about 1 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A small pareiasaur, only about 1 metre long, from the Late Permian of northern Scotland, around 255 million years ago."
   },
   {
    "id": "bunostegos_akokanensis",
@@ -3549,7 +3544,7 @@
   {
    "id": "dunbaria_fasciipennis",
    "name": "Dunbaria",
-   "prompt": "Dunbaria (Dunbaria fasciipennis), a palaeodictyopteran, in flight, about 2 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A small palaeodictyopteran insect from the Early Permian of Kansas, around 275 million years ago, with a wingspan of only a few centimetres."
+   "prompt": "Dunbaria (Dunbaria fasciipennis), a palaeodictyopteran, in flight, about 3.6 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A small palaeodictyopteran insect from the Early Permian of Kansas, around 275 million years ago, with a wingspan of only a few centimetres."
   },
   {
    "id": "eudibamus_cursoris",
@@ -3619,7 +3614,7 @@
   {
    "id": "parioscorpio_venator",
    "name": "Parioscorpio",
-   "prompt": "Parioscorpio (Parioscorpio venator), a scorpion, about 2.5 cm long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Silurian. Appearance: One of the oldest known scorpions, about 2.5 cm long, from the Early Silurian of Wisconsin, about 437 million years ago."
+   "prompt": "Parioscorpio (Parioscorpio venator), an arthropod, about 2.5 cm long, in a bright sunlit sea with vivid turquoise and teal water, Silurian. Appearance: A small sea-floor arthropod 1.6-4.5 cm long from the Early Silurian of Wisconsin, about 437 million years ago. First described in 2020 as the oldest known scorpion, it was re-studied and turned out to be an early arthropod of uncertain kinship, not a scorpion."
   },
   {
    "id": "bunodes_lunula",
@@ -3684,7 +3679,7 @@
   {
    "id": "pneumodesmus_newmani",
    "name": "Pneumodesmus",
-   "prompt": "Pneumodesmus (Pneumodesmus newmani), a myriapod, about 2 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Silurian. Appearance: A small millipede from near Stonehaven in Scotland, dated to about 425 million years ago, one of the oldest land animals known. Its body rings carry spiracles, the openings of breathing tubes, the earliest direct evidence of an animal breathing air."
+   "prompt": "Pneumodesmus (Pneumodesmus newmani), a myriapod, about 2 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Silurian. Appearance: A small millipede from near Stonehaven in Scotland, between about 430 and 414 million years old (its exact age is debated), one of the oldest land animals known."
   },
   {
    "id": "smok_wawelski",
@@ -3719,7 +3714,7 @@
   {
    "id": "lisowicia_bojani",
    "name": "Lisowicia",
-   "prompt": "Lisowicia (Lisowicia bojani), a dicynodont therapsid, about 4.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: The largest known relative of mammals that was not itself a mammal: an elephant-sized dicynodont about 4.5 metres long and weighing about 9 tonnes, from Poland about 210 million years ago."
+   "prompt": "Lisowicia (Lisowicia bojani), a dicynodont therapsid, about 4.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: The largest known relative of mammals that was not itself a mammal: an elephant-sized dicynodont about 4.5 metres long and weighing roughly 5 to 9 tonnes, from Poland about 210 million years ago."
   },
   {
    "id": "cyamodus_hildegardis",
@@ -3734,7 +3729,7 @@
   {
    "id": "icarosaurus_siefkeri",
    "name": "Icarosaurus",
-   "prompt": "Icarosaurus (Icarosaurus siefkeri), a kuehneosaurid, about 20 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A small gliding reptile about 20 centimetres long including its tail, from New Jersey about 220 million years ago."
+   "prompt": "Icarosaurus (Icarosaurus siefkeri), a kuehneosaurid, about 33 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A small gliding reptile about 33 centimetres long including its long tail, from New Jersey about 220 million years ago."
   },
   {
    "id": "austriadactylus_cristatus",
@@ -3759,12 +3754,12 @@
   {
    "id": "hupehsuchus_nanchangensis",
    "name": "Hupehsuchus",
-   "prompt": "Hupehsuchus (Hupehsuchus nanchangensis), an ichthyosaur, about 1 m long, in a bright sunlit sea with emerald-green water, Triassic. Appearance: An odd marine reptile about 1 metre long from the Early Triassic seas of Hubei, China, about 248 million years ago, a close relative of the ichthyosaurs."
+   "prompt": "Hupehsuchus (Hupehsuchus nanchangensis), a hupehsuchian, about 1 m long, in a bright sunlit sea with emerald-green water, Triassic. Appearance: An odd marine reptile about 1 metre long from the Early Triassic seas of Hubei, China, about 248 million years ago, a close relative of the ichthyosaurs."
   },
   {
    "id": "gerrothorax_pulcherrimus",
    "name": "Gerrothorax",
-   "prompt": "Gerrothorax (Gerrothorax pulcherrimus), a temnospondyl, about 1 m long, in a clear river or lake with teal water and green plants, Triassic. Appearance: A flat, armoured amphibian about 1 metre long that lived on the bottom of Late Triassic lakes and rivers in Germany and Greenland, about 210 million years ago."
+   "prompt": "Gerrothorax (Gerrothorax pulcherrimus), a temnospondyl, about 1 m long, in a clear river or lake with teal water and green plants, Triassic. Appearance: A flat, armoured amphibian about 1 metre long that lived on the bottom of Middle and Late Triassic lakes and rivers in Germany and Greenland, about 240 to 210 million years ago."
   },
   {
    "id": "trucidocynodon_riograndensis",
@@ -3779,7 +3774,7 @@
   {
    "id": "paradoxides_davidis",
    "name": "Paradoxides",
-   "prompt": "Paradoxides (Paradoxides davidis), a trilobite, about 37 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the largest trilobites ever, reaching about 37 cm, from the middle Cambrian of Newfoundland and Wales. It had a wide head with long, backswept spines at its corners, around twenty spiny body segments and a tiny tail plate."
+   "prompt": "Paradoxides (Paradoxides davidis), a trilobite, about 30 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the largest trilobites ever, reaching about 37 cm, from the middle Cambrian of Newfoundland and Wales. It had a wide head with long, backswept spines at its corners, around twenty spiny body segments and a tiny tail plate."
   },
   {
    "id": "agnostus_pisiformis",
@@ -3854,7 +3849,7 @@
   {
    "id": "gogia_spiralis",
    "name": "Gogia",
-   "prompt": "Gogia (Gogia spiralis), a cystoid, growing in place, about 5 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: An eocrinoid, an early stalked echinoderm, from the middle Cambrian of North America. Its small cup of plates sat on a short stalk, and from the top rose a few long feeding arms coiled in a spiral, which caught particles drifting by."
+   "prompt": "Gogia (Gogia spiralis), an eocrinoid, growing in place, about 5 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: An eocrinoid, an early stalked echinoderm, from the middle Cambrian of North America. Its small cup of plates sat on a short stalk, and from the top rose a few long feeding arms coiled in a spiral, which caught particles drifting by."
   },
   {
    "id": "mackenzia_costalis",
@@ -3869,7 +3864,7 @@
   {
    "id": "dinomischus_isolatus",
    "name": "Dinomischus",
-   "prompt": "Dinomischus (Dinomischus isolatus), a problematic animal, growing in place, about 3 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A small, goblet-shaped animal from the Burgess Shale of Canada and Chengjiang in China: a cup on a slender stalk, ringed at the top by about eighteen stiff, petal-like plates."
+   "prompt": "Dinomischus (Dinomischus isolatus), a problematic animal, growing in place, about 2 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A small, goblet-shaped animal from the Burgess Shale of Canada and Chengjiang in China: a cup on a slender stalk, ringed at the top by about eighteen stiff, petal-like plates."
   },
   {
    "id": "yunnanozoon_lividum",
@@ -3889,7 +3884,7 @@
   {
    "id": "goniatites_crenistria",
    "name": "Goniatites",
-   "prompt": "Goniatites (Goniatites crenistria), an ammonite, about 5 cm long, in a bright sunlit sea with deep cobalt-blue water, Carboniferous. Appearance: The classic goniatite of the Early Carboniferous seas, about 330 million years ago, so common in the limestones of Europe and North Africa that it is used to tell the age of the rocks."
+   "prompt": "Goniatites (Goniatites crenistria), an ammonoid, about 5 cm long, in a bright sunlit sea with deep cobalt-blue water, Carboniferous. Appearance: The classic goniatite of the Early Carboniferous seas, about 330 million years ago, so common in the limestones of Europe and North Africa that it is used to tell the age of the rocks."
   },
   {
    "id": "pentremites_pyriformis",
@@ -3904,7 +3899,7 @@
   {
    "id": "lithostrotion_vorticale",
    "name": "Lithostrotion",
-   "prompt": "Lithostrotion (Lithostrotion vorticale), a rugose coral, growing in place, about 30 cm long, in a bright sunlit sea with emerald-green water, Carboniferous. Appearance: A colonial rugose coral that built thickets in the warm, clear Early Carboniferous seas of Europe, about 340 million years ago."
+   "prompt": "Lithostrotion (Lithostrotion vorticale), a rugose coral, growing in place, about 30 cm long, in a bright sunlit sea with emerald-green water, Carboniferous. Appearance: A colonial rugose coral that grew in the warm, clear Early Carboniferous seas of Europe, about 340 million years ago."
   },
   {
    "id": "archaeocidaris_wortheni",
@@ -3914,12 +3909,12 @@
   {
    "id": "phillipsia_gemmulifera",
    "name": "Phillipsia",
-   "prompt": "Phillipsia (Phillipsia gemmulifera), a trilobite, about 3 cm long, in a bright sunlit sea with violet dusk-lit water, Carboniferous. Appearance: One of the last trilobites, from the Early Carboniferous seas of Europe about 340 million years ago, when only a single family of these once dominant arthropods survived."
+   "prompt": "Phillipsia (Phillipsia gemmulifera), a trilobite, about 3 cm long, in a bright sunlit sea with violet dusk-lit water, Carboniferous. Appearance: One of the last trilobites, from the Early Carboniferous seas of Europe about 340 million years ago, when only a single order of these once dominant arthropods, the Proetida, survived."
   },
   {
    "id": "bojophlebia_prokopi",
    "name": "Bojophlebia",
-   "prompt": "Bojophlebia (Bojophlebia prokopi), a mayfly, in flight, wings spread, about 45 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: One of the largest mayfly-like insects ever, with a wingspan of about 45 centimetres, from Late Carboniferous rocks near Prague in the Czech Republic, about 310 million years old."
+   "prompt": "Bojophlebia (Bojophlebia prokopi), an early insect, in flight, wings spread, about 40 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: One of the largest mayfly-like insects ever, with a wingspan of about 40 centimetres, from Late Carboniferous rocks near Prague in the Czech Republic, about 310 million years old."
   },
   {
    "id": "acantherpestes_major",
@@ -3929,7 +3924,7 @@
   {
    "id": "latzelia_primordialis",
    "name": "Latzelia",
-   "prompt": "Latzelia (Latzelia primordialis), a myriapod, about 4 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: One of the oldest known centipedes, an early relative of today's long-legged house centipedes, from the Mazon Creek fossil beds of Illinois, about 309 million years old."
+   "prompt": "Latzelia (Latzelia primordialis), a myriapod, about 4 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A Carboniferous centipede, an early relative of today's long-legged house centipedes, from the Mazon Creek fossil beds of Illinois, about 309 million years old."
   },
   {
    "id": "acanthotelson_stimpsoni",
@@ -3954,7 +3949,7 @@
   {
    "id": "belantsea_montana",
    "name": "Belantsea",
-   "prompt": "Belantsea (Belantsea montana), a chimaera, about 25 cm long, in a bright sunlit sea with deep cobalt-blue water, Carboniferous. Appearance: A petalodont, an extinct relative of the ratfishes, from the Bear Gulch Limestone of Montana, about 320 million years ago."
+   "prompt": "Belantsea (Belantsea montana), a holocephalan, about 25 cm long, in a bright sunlit sea with deep cobalt-blue water, Carboniferous. Appearance: A petalodont, an extinct relative of the ratfishes, from the Bear Gulch Limestone of Montana, about 320 million years ago."
   },
   {
    "id": "elonichthys_peltigerus",
@@ -3974,7 +3969,7 @@
   {
    "id": "dendrerpeton_acadianum",
    "name": "Dendrerpeton",
-   "prompt": "Dendrerpeton (Dendrerpeton acadianum), a temnospondyl, about 1 m long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A temnospondyl amphibian about a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees."
+   "prompt": "Dendrerpeton (Dendrerpeton acadianum), a temnospondyl, about 50 cm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A temnospondyl amphibian about half a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees."
   },
   {
    "id": "eucritta_melanolimnetes",
@@ -4004,7 +3999,7 @@
   {
    "id": "parapuzosia_seppenradensis",
    "name": "Parapuzosia",
-   "prompt": "Parapuzosia (Parapuzosia seppenradensis), an ammonite, about 1.8 m long, in a bright sunlit sea with emerald-green water, Cretaceous. Appearance: The largest ammonite ever found, with a coiled shell up to about 1.8 metres across that may have reached 2 metres or more in life."
+   "prompt": "Parapuzosia (Parapuzosia seppenradensis), an ammonoid, about 1.8 m long, in a bright sunlit sea with emerald-green water, Cretaceous. Appearance: The largest ammonite ever found, with a coiled shell up to about 1.8 metres across that may have reached 2 metres or more in life."
   },
   {
    "id": "belemnitella_americana",
@@ -4049,7 +4044,7 @@
   {
    "id": "mawsonia_gigas",
    "name": "Mawsonia",
-   "prompt": "Mawsonia (Mawsonia gigas), a lobe-finned fish, about 4 m long, in a clear river or lake with teal water and green plants, Cretaceous, the water emerald-green. Appearance: A giant coelacanth about 4 metres long, a cousin of the living coelacanth, from the rivers and lagoons of Cretaceous Brazil and Africa."
+   "prompt": "Mawsonia (Mawsonia gigas), a coelacanth, about 4 m long, in a clear river or lake with teal water and green plants, Cretaceous, the water emerald-green. Appearance: A giant coelacanth about 4 metres long, a cousin of the living coelacanth, from the rivers and lagoons of Cretaceous Brazil and Africa."
   },
   {
    "id": "sanajeh_indicus",
@@ -4129,7 +4124,7 @@
   {
    "id": "ventastega_curonica",
    "name": "Ventastega",
-   "prompt": "Ventastega (Ventastega curonica), an early tetrapod, about 1.2 m long, in a clear river or lake with teal water and green plants, Devonian. Appearance: One of the most fish-like of the early four-limbed animals, about 1.2 metres long, from the Late Devonian lagoons of Latvia some 372 million years ago. It had a broad, flat head full of sharp teeth and a fin-fringed tail;"
+   "prompt": "Ventastega (Ventastega curonica), an early tetrapod, about 1.2 m long, in a clear river or lake with teal water and green plants, Devonian. Appearance: One of the most fish-like of the early four-limbed animals, about 1.2 metres long, from the Late Devonian lagoons of Latvia some 365 million years ago. It had a broad, flat head full of sharp teeth and a fin-fringed tail;"
   },
   {
    "id": "gogonasus_andrewsae",
@@ -4169,7 +4164,7 @@
   {
    "id": "euphanerops_longaevus",
    "name": "Euphanerops",
-   "prompt": "Euphanerops (Euphanerops longaevus), a jawless vertebrate, about 12 cm long, in a bright sunlit sea with vivid turquoise and teal water, Devonian. Appearance: A slender, eel-like jawless fish about 12 centimetres long from the Late Devonian of Miguasha in Quebec, about 380 million years ago. It had no armour, a long fin fold under its body and as many as 30 gill openings in a row."
+   "prompt": "Euphanerops (Euphanerops longaevus), a jawless vertebrate, about 12 cm long, in a bright sunlit sea with vivid turquoise and teal water, Devonian. Appearance: A slender, eel-like jawless fish about 12 centimetres long from the Late Devonian of Miguasha in Quebec, about 380 million years ago. It had no armour, a pair of fins side by side under the rear of its body and as many as 30 gill openings in a row."
   },
   {
    "id": "palmatolepis_gigas",
@@ -4179,7 +4174,7 @@
   {
    "id": "palaeopalaemon_newberryi",
    "name": "Palaeopalaemon",
-   "prompt": "Palaeopalaemon (Palaeopalaemon newberryi), a prawn, about 6 cm long, in a bright sunlit sea with violet dusk-lit water, Devonian. Appearance: The oldest known decapod crustacean, a small lobster-like shrimp about 6 centimetres long from the Late Devonian seas of North America, about 365 million years ago. It had a hard shell, slender claws and long antennae."
+   "prompt": "Palaeopalaemon (Palaeopalaemon newberryi), a lobster, about 6 cm long, in a bright sunlit sea with violet dusk-lit water, Devonian. Appearance: The oldest known decapod crustacean, a small early lobster, related to the blind deep-sea polychelid lobsters, about 6 centimetres long from the Late Devonian seas of North America, about 365 million years ago."
   },
   {
    "id": "weinbergina_opitzi",
@@ -4229,12 +4224,12 @@
   {
    "id": "actinostroma_clathratum",
    "name": "Actinostroma",
-   "prompt": "Actinostroma (Actinostroma clathratum), a sponge, growing in place, about 60 cm long, in a bright sunlit sea with emerald-green water, Devonian. Appearance: A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was drawn in."
+   "prompt": "Actinostroma (Actinostroma clathratum), a sponge, growing in place, about 60 cm long, in a bright sunlit sea with emerald-green water, Devonian. Appearance: A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas."
   },
   {
    "id": "anetoceras_arduennense",
    "name": "Anetoceras",
-   "prompt": "Anetoceras (Anetoceras arduennense), an ammonite, about 10 cm long, in a bright sunlit sea with violet dusk-lit water, Devonian. Appearance: One of the earliest ammonoids, about 10 centimetres across, from the Early Devonian seas of Germany and Morocco, about 405 million years ago."
+   "prompt": "Anetoceras (Anetoceras arduennense), an ammonoid, about 10 cm long, in a bright sunlit sea with violet dusk-lit water, Devonian. Appearance: One of the earliest ammonoids, about 10 centimetres across, from the Early Devonian seas of Germany and Morocco, about 405 million years ago."
   },
   {
    "id": "bradgatia_linfordensis",
@@ -4259,12 +4254,12 @@
   {
    "id": "ventogyrus_chistyakovi",
    "name": "Ventogyrus",
-   "prompt": "Ventogyrus (Ventogyrus chistyakovi), a petalonamid, growing in place, about 20 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ediacaran. Appearance: An egg- or boat-shaped animal up to about 20 cm long from the White Sea coast of Russia, about 555 million years old. Three lengthwise vanes, each divided into stacked tube-like chambers, gave its body three-fold symmetry."
+   "prompt": "Ventogyrus (Ventogyrus chistyakovi), a petalonamid, growing in place, about 12 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ediacaran. Appearance: An egg- or boat-shaped animal up to about 12 cm long from the White Sea coast of Russia, about 555 million years old. Three lengthwise vanes, each divided into stacked tube-like chambers, gave its body three-fold symmetry."
   },
   {
    "id": "namalia_villiersiensis",
    "name": "Namalia",
-   "prompt": "Namalia (Namalia villiersiensis), a petalonamid, growing in place, about 6 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small cup- or bag-shaped animal a few centimetres high from Namibia, about 545 million years old. Its walls were quilted into narrow tube-like chambers that zig-zagged up the sides, and it lived partly buried in the sand."
+   "prompt": "Namalia (Namalia villiersiensis), a petalonamid, growing in place, about 6 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small cone-shaped animal 5 to 9 centimetres long from Namibia, about 545 million years old. Its soft wall was folded into 27 to 40 lengthwise ridges running from its blunt tip up to the open top, and it lived partly buried in the sand."
   },
   {
    "id": "aspidella_terranovica",
@@ -4284,12 +4279,12 @@
   {
    "id": "albumares_brunsae",
    "name": "Albumares",
-   "prompt": "Albumares (Albumares brunsae), a trilobozoan, growing in place, about 3 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small, flat disc about 3 cm across from the White Sea coast of Russia, about 555 million years old, built on three-fold symmetry like its relative Tribrachidium."
+   "prompt": "Albumares (Albumares brunsae), a trilobozoan, growing in place, about 1.5 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A small, flat disc about 1 to 1.5 cm across from the White Sea coast of Russia, about 555 million years old, built on three-fold symmetry like its relative Tribrachidium."
   },
   {
    "id": "anfesta_stankovskii",
    "name": "Anfesta",
-   "prompt": "Anfesta (Anfesta stankovskii), a trilobozoan, growing in place, about 6 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A domed disc up to about 6 cm wide from the White Sea coast of Russia, about 555 million years old. Three broad, curved tubes crossed by fine ridges radiated from its centre, giving it the three-fold symmetry of the trilobozoans, a group with no living members."
+   "prompt": "Anfesta (Anfesta stankovskii), a trilobozoan, growing in place, about 2 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A domed disc about 2 cm wide from the White Sea coast of Russia, about 555 million years old. Three broad, curved tubes crossed by fine ridges radiated from its centre, giving it the three-fold symmetry of the trilobozoans, a group with no living members."
   },
   {
    "id": "arkarua_adami",
@@ -4304,12 +4299,12 @@
   {
    "id": "marywadea_ovata",
    "name": "Marywadea",
-   "prompt": "Marywadea (Marywadea ovata), a proarticulate, about 4 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ediacaran. Appearance: An oval, flattened animal about 4 cm long from South Australia, about 555 million years old, like a broader relative of Spriggina. A crescent-shaped head shield sat at the front and many fine segments ran back on either side of the midline."
+   "prompt": "Marywadea (Marywadea ovata), a proarticulate, about 3 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ediacaran. Appearance: An oval, flattened animal about 3 cm long from South Australia, about 555 million years old, like a broader relative of Spriggina. A crescent-shaped head shield sat at the front and many fine segments ran back on either side of the midline."
   },
   {
    "id": "praecambridium_sigillum",
    "name": "Praecambridium",
-   "prompt": "Praecambridium (Praecambridium sigillum), a proarticulate, about 6 mm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A tiny shield-shaped animal less than 1 cm long from South Australia, about 555 million years old. A broad, smooth head shield was followed by a few chevron-shaped segments that alternated either side of the midline."
+   "prompt": "Praecambridium (Praecambridium sigillum), a proarticulate, about 5 mm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A tiny shield-shaped animal less than 1 cm long from South Australia, about 555 million years old. A broad, smooth head shield was followed by a few chevron-shaped segments that alternated either side of the midline."
   },
   {
    "id": "palaeophragmodictya_reticulata",
@@ -4334,7 +4329,7 @@
   {
    "id": "sinotubulites_baimatuoensis",
    "name": "Sinotubulites",
-   "prompt": "Sinotubulites (Sinotubulites baimatuoensis), a tubular animal, growing in place, about 4 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A calcified tube a few centimetres long from China, Namibia and other places, about 545 million years old."
+   "prompt": "Sinotubulites (Sinotubulites baimatuoensis), a tubular animal, growing in place, about 2 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A calcified tube up to about 2 centimetres long from China, Namibia and other places, about 545 million years old."
   },
   {
    "id": "conotubus_hemiannulatus",
@@ -4434,12 +4429,12 @@
   {
    "id": "undina_penicillata",
    "name": "Undina",
-   "prompt": "Undina (Undina penicillata), a lobe-finned fish, about 50 cm long, in a bright sunlit sea with emerald-green water, Jurassic. Appearance: A Jurassic coelacanth about 50 cm long from the Late Jurassic lagoons of southern Germany, about 150 million years ago, a relative of the living Latimeria."
+   "prompt": "Undina (Undina penicillata), a coelacanth, about 50 cm long, in a bright sunlit sea with emerald-green water, Jurassic. Appearance: A Jurassic coelacanth about 50 cm long from the Late Jurassic lagoons of southern Germany, about 150 million years ago, a relative of the living Latimeria."
   },
   {
    "id": "dactylioceras_commune",
    "name": "Dactylioceras",
-   "prompt": "Dactylioceras (Dactylioceras commune), an ammonite, about 8 cm long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: A small ammonite of the Early Jurassic seas, about 180 million years ago, with a flat shell up to about 8 cm across."
+   "prompt": "Dactylioceras (Dactylioceras commune), an ammonoid, about 8 cm long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: A small ammonite of the Early Jurassic seas, about 180 million years ago, with a flat shell up to about 8 cm across."
   },
   {
    "id": "palaeocoma_egertoni",
@@ -4449,7 +4444,7 @@
   {
    "id": "gryphaea_arcuata",
    "name": "Gryphaea",
-   "prompt": "Gryphaea (Gryphaea arcuata), an early bivalve, growing in place, about 8 cm long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: The 'Devil's toenail', an oyster 5-10 cm long from the Early Jurassic seas of Europe, about 200-190 million years ago. Its thick lower shell grew in a tight, curling hook like a giant toenail, with the small, flat upper shell sitting in it like a lid."
+   "prompt": "Gryphaea (Gryphaea arcuata), an oyster, growing in place, about 8 cm long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: The 'Devil's toenail', an oyster 5-10 cm long from the Early Jurassic seas of Europe, about 200-190 million years ago. Its thick lower shell grew in a tight, curling hook like a giant toenail, with the small, flat upper shell sitting in it like a lid."
   },
   {
    "id": "eryon_arctiformis",
@@ -4464,7 +4459,7 @@
   {
    "id": "archaeolepis_mane",
    "name": "Archaeolepis",
-   "prompt": "Archaeolepis (Archaeolepis mane), a butterfly, in flight, about 1 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: The oldest known moth, from Early Jurassic rocks of Dorset in England, about 190 million years ago. It is known from wings covered in the tiny overlapping scales that give moths and butterflies their name, 'scale wings'."
+   "prompt": "Archaeolepis (Archaeolepis mane), a moth, in flight, about 1 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: The oldest known moth, from Early Jurassic rocks of Dorset in England, about 190 million years ago. It is known from wings covered in the tiny overlapping scales that give moths and butterflies their name, 'scale wings'."
   },
   {
    "id": "sahelanthropus_tchadensis",
@@ -4519,7 +4514,7 @@
   {
    "id": "nesodon_imbricatus",
    "name": "Nesodon",
-   "prompt": "Nesodon (Nesodon imbricatus), a notoungulate, about 1.8 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A heavy, tapir-sized grazer from the Early Miocene of Patagonia, an early member of the toxodonts, hoofed mammals found only in South America."
+   "prompt": "Nesodon (Nesodon imbricatus), a notoungulate, about 2.5 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A heavy plant-eater, bigger than a tapir, from the Early Miocene of Patagonia, an early member of the toxodonts, hoofed mammals found only in South America."
   },
   {
    "id": "squalodon_calvertensis",
@@ -4534,7 +4529,7 @@
   {
    "id": "acrophoca_longirostris",
    "name": "Swan-necked Seal",
-   "prompt": "Swan-necked Seal (Acrophoca longirostris), a pinniped, about 1.8 m long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: An unusual seal from the Late Miocene coast of Peru, a slender relative of the monk seals. It had a remarkably long neck and a long, narrow snout, and probably darted its head sideways to snap up fish."
+   "prompt": "Swan-necked Seal (Acrophoca longirostris), a pinniped, about 1.5 m long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: An unusual seal from the Late Miocene coast of Peru, a slender relative of the monk seals. It had a remarkably long neck and a long, narrow snout, and probably darted its head sideways to snap up fish."
   },
   {
    "id": "oncorhynchus_rastrosus",
@@ -4564,7 +4559,7 @@
   {
    "id": "rhamphosuchus_crassidens",
    "name": "Rhamphosuchus",
-   "prompt": "Rhamphosuchus (Rhamphosuchus crassidens), a crocodilian, about 9 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A giant relative of the gharials from the Miocene to Pliocene rivers of India and Pakistan, perhaps 8 to 11 metres long. Its long, narrow snout was lined with many sharp teeth, but it was stouter than a living gharial's, so it may have taken larger prey as well as fish."
+   "prompt": "Rhamphosuchus (Rhamphosuchus crassidens), a crocodilian, about 9 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A giant relative of the gharials from the Miocene to Pliocene rivers of India and Pakistan, perhaps 8 to 11 metres long."
   },
   {
    "id": "hoplitomeryx_matthei",
@@ -4579,12 +4574,12 @@
   {
    "id": "spheniscus_urbinai",
    "name": "Urbina's Penguin",
-   "prompt": "Urbina's Penguin (Spheniscus urbinai), a penguin, about 90 cm long, in a bright sunlit sea with dark indigo-blue water, Neogene. Appearance: An extinct banded penguin from the Late Miocene coasts of Peru and Chile, larger than its living relative the Humboldt penguin. It had a long, heavy bill, sturdier than its living relatives', for catching fish and probably the black breast band of its living kin."
+   "prompt": "Urbina's Penguin (Spheniscus urbinai), a penguin, about 90 cm long, in a bright sunlit sea with dark indigo-blue water, Neogene. Appearance: An extinct banded penguin from the Late Miocene coasts of Peru and Chile, larger than its living relative the Humboldt penguin."
   },
   {
    "id": "furca_mauritanica",
    "name": "Furca",
-   "prompt": "Furca (Furca mauritanica), an arthropod, about 4 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: A small marrellomorph arthropod a few centimetres across, a late cousin of the Cambrian Marrella."
+   "prompt": "Furca (Furca mauritanica), an arthropod, about 4 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: A small marrellomorph arthropod a few centimetres across from the Early Ordovician Fezouata sea of Morocco, a late cousin of the Cambrian Marrella."
   },
   {
    "id": "triarthrus_eatoni",
@@ -4604,7 +4599,7 @@
   {
    "id": "tremaglaspis_unite",
    "name": "Tremaglaspis",
-   "prompt": "Tremaglaspis (Tremaglaspis unite), an aglaspidid, about 3 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, a few centimetres long."
+   "prompt": "Tremaglaspis (Tremaglaspis unite), an aglaspidid, about 13 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, up to about 13 cm long."
   },
   {
    "id": "caryocaris_wrightii",
@@ -4629,7 +4624,7 @@
   {
    "id": "ambonychia_radiata",
    "name": "Ambonychia",
-   "prompt": "Ambonychia (Ambonychia radiata), an early bivalve, growing in place, about 5 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ordovician. Appearance: A thick, strongly ribbed clam about 5 cm tall, taller than long, with a pointed beak at the top front. It stood upright on its edge, anchored to shells and other hard bits on the sea floor by a tuft of threads, filtering food from the water."
+   "prompt": "Ambonychia (Ambonychia radiata), a pteriomorph bivalve, growing in place, about 4 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ordovician. Appearance: A thick, strongly ribbed clam about 4 cm tall, taller than long, with a pointed beak at the top front. It stood upright on its edge, anchored to shells and other hard bits on the sea floor by a tuft of threads, filtering food from the water."
   },
   {
    "id": "babinka_prima",
@@ -4794,7 +4789,7 @@
   {
    "id": "prodryas_persephone",
    "name": "Prodryas",
-   "prompt": "Prodryas (Prodryas persephone), a butterfly, in flight, about 5 cm across the wings, in open green plains under a crisp blue sky, Paleogene. Appearance: A brush-footed butterfly with a wingspan of about 5 cm from the late Eocene lake beds of Florissant, Colorado, one of the finest fossil butterflies ever found."
+   "prompt": "Prodryas (Prodryas persephone), a butterfly, in flight, about 5 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: A brush-footed butterfly with a wingspan of about 5 cm from the late Eocene lake beds of Florissant, Colorado, one of the finest fossil butterflies ever found."
   },
   {
    "id": "harpactocarcinus_punctulatus",
@@ -4839,7 +4834,7 @@
   {
    "id": "janassa_bituminosa",
    "name": "Janassa",
-   "prompt": "Janassa (Janassa bituminosa), a chimaera, about 60 cm long, in a bright sunlit sea with dark indigo-blue water, Permian. Appearance: A strange, flattened relative of the ratfishes from the Late Permian Zechstein Sea of Germany and England. With its broad body and huge, wing-like pectoral fins it looked much like a skate, and it lay on or glided over the sea floor."
+   "prompt": "Janassa (Janassa bituminosa), a holocephalan, about 60 cm long, in a bright sunlit sea with dark indigo-blue water, Permian. Appearance: A strange, flattened relative of the ratfishes from the Late Permian Zechstein Sea of Germany and England. With its broad body and huge, wing-like pectoral fins it looked much like a skate, and it lay on or glided over the sea floor."
   },
   {
    "id": "campylocephalus_permianus",
@@ -4849,7 +4844,7 @@
   {
    "id": "shikamaia_akasakaensis",
    "name": "Shikamaia",
-   "prompt": "Shikamaia (Shikamaia akasakaensis), an early bivalve, growing in place, about 1 m long, in a bright sunlit sea with vivid turquoise and teal water, Permian. Appearance: A giant clam from the Middle Permian reef lagoons of Japan and the warm Tethys Ocean, around 265 million years ago, up to about a metre across."
+   "prompt": "Shikamaia (Shikamaia akasakaensis), a pteriomorph bivalve, growing in place, about 1 m long, in a bright sunlit sea with vivid turquoise and teal water, Permian. Appearance: A giant clam from the Middle Permian carbonate platforms of Japan and the warm Tethys Ocean, around 265 million years ago, with a shell more than a metre long."
   },
   {
    "id": "leptodus_americanus",
@@ -4864,17 +4859,17 @@
   {
    "id": "gigantospongia_discoforma",
    "name": "Gigantospongia",
-   "prompt": "Gigantospongia (Gigantospongia discoforma), a sponge, growing in place, about 1.5 m long, in a bright sunlit sea with violet dusk-lit water, Permian. Appearance: One of the largest sponges of the Permian, from the Middle Permian reefs of west Texas, around 265 million years ago."
+   "prompt": "Gigantospongia (Gigantospongia discoforma), a sponge, growing in place, about 2.5 m long, in a bright sunlit sea with violet dusk-lit water, Permian. Appearance: One of the largest sponges of the Permian, from the Middle Permian Capitan reef of the Guadalupe Mountains in New Mexico and west Texas, around 260 million years ago."
   },
   {
    "id": "deltoblastus_permicus",
    "name": "Deltoblastus",
-   "prompt": "Deltoblastus (Deltoblastus permicus), an echinoderm, growing in place, about 4 cm long, in a bright sunlit sea with emerald-green water, Permian. Appearance: One of the last blastoids, extinct relatives of the sea lilies, so common in the Permian rocks of Timor that many thousands have been collected."
+   "prompt": "Deltoblastus (Deltoblastus permicus), a blastoid, growing in place, about 4 cm long, in a bright sunlit sea with emerald-green water, Permian. Appearance: One of the last blastoids, extinct relatives of the sea lilies, so common in the Permian rocks of Timor that many thousands have been collected."
   },
   {
    "id": "protereisma_permianum",
    "name": "Protereisma",
-   "prompt": "Protereisma (Protereisma permianum), an early insect, in flight, about 2 cm long, in a clear river or lake with teal water and green plants, Permian. Appearance: An early mayfly from the Early Permian of Kansas, around 280 million years ago. Unlike living mayflies, its fore and hind wings were almost the same size, and it had three long tail threads."
+   "prompt": "Protereisma (Protereisma permianum), a mayfly, in flight, about 4 cm long, in a clear river or lake with teal water and green plants, Permian. Appearance: An early mayfly from the Early Permian of Kansas, around 280 million years ago. Unlike living mayflies, its fore and hind wings were almost the same size, and it had three long tail threads."
   },
   {
    "id": "diadectes_sideropelicus",
@@ -4884,7 +4879,7 @@
   {
    "id": "sphenacodon_ferox",
    "name": "Sphenacodon",
-   "prompt": "Sphenacodon (Sphenacodon ferox), a sphenacodont synapsid, about 3 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A large predatory synapsid about 3 metres long from the Early Permian of New Mexico and Utah, around 295 million years ago, and a close relative of Dimetrodon."
+   "prompt": "Sphenacodon (Sphenacodon ferox), a sphenacodont synapsid, about 2 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A large predatory synapsid about 2 metres long from the Early Permian of New Mexico and Utah, around 295 million years ago, and a close relative of Dimetrodon."
   },
   {
    "id": "casea_broilii",
@@ -4904,7 +4899,7 @@
   {
    "id": "suminia_getmanovi",
    "name": "Suminia",
-   "prompt": "Suminia (Suminia getmanovi), a dicynodont therapsid, about 50 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A small plant-eating anomodont about 50 centimetres long from the Late Permian of Russia, around 255 million years ago, and the oldest known backboned animal adapted to climbing trees."
+   "prompt": "Suminia (Suminia getmanovi), an anomodont therapsid, about 50 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A small plant-eating anomodont about 50 centimetres long from the Late Permian of Russia, around 255 million years ago, and the oldest known backboned animal adapted to climbing trees."
   },
   {
    "id": "dicynodon_lacerticeps",
@@ -4914,7 +4909,7 @@
   {
    "id": "lycosuchus_vanderrieti",
    "name": "Lycosuchus",
-   "prompt": "Lycosuchus (Lycosuchus vanderrieti), a therocephalian therapsid, about 2 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A large therocephalian about 2 metres long from the Middle Permian of South Africa, around 262 million years ago, one of the top predators of its time."
+   "prompt": "Lycosuchus (Lycosuchus vanderrieti), a therocephalian therapsid, about 1.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A large therocephalian about 1.5 metres long from the Middle Permian of South Africa, around 262 million years ago, one of the top predators of its time."
   },
   {
    "id": "procynosuchus_delaharpeae",
@@ -4994,7 +4989,7 @@
   {
    "id": "orcinus_orca",
    "name": "Orca",
-   "prompt": "Orca (Orcinus orca), an oceanic dolphin, about 8 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: The largest dolphin, also called the killer whale, with males up to 8-9 m long and 6 tonnes and a dorsal fin up to 1.8 m tall."
+   "prompt": "Orca (Orcinus orca), an oceanic dolphin, about 8 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: The largest dolphin, also called the killer whale, with males up to 8-9 m long and 6-10 tonnes and a dorsal fin up to 1.8 m tall."
   },
   {
    "id": "balaenoptera_musculus",
@@ -5064,7 +5059,7 @@
   {
    "id": "shenacanthus_vermiformis",
    "name": "Shenacanthus",
-   "prompt": "Shenacanthus (Shenacanthus vermiformis), an acanthodian, about 5 cm long, in a bright sunlit sea with emerald-green water, Silurian. Appearance: A small, slender early relative of the sharks from the early Silurian of Chongqing, China, described in 2022. Its long body was covered in tiny shark-like scales, but its shoulders were boxed in large bony plates like those of placoderms."
+   "prompt": "Shenacanthus (Shenacanthus vermiformis), an acanthodian, about 2.2 cm long, in a bright sunlit sea with emerald-green water, Silurian. Appearance: A small, slender early relative of the sharks from the early Silurian of Chongqing, China, described in 2022. Its long body was covered in tiny shark-like scales, but its shoulders were boxed in large bony plates like those of placoderms."
   },
   {
    "id": "xiushanosteus_mirabilis",
@@ -5079,12 +5074,12 @@
   {
    "id": "eusarcana_obesa",
    "name": "Eusarcana",
-   "prompt": "Eusarcana (Eusarcana obesa), an eurypterid, about 13 cm long, in a bright sunlit sea with emerald-green water, Silurian. Appearance: The most scorpion-like sea scorpion, about 10-15 cm long, from the Late Silurian of New York and Ontario. It had a small head, a very broad, bulging body and a short, narrow tail held curled up over its back, ending in a curved, sting-like spike."
+   "prompt": "Eusarcana (Eusarcana obesa), an eurypterid, about 13 cm long, in a bright sunlit sea with emerald-green water, Silurian. Appearance: The most scorpion-like sea scorpion, about 10-15 cm long, from mid-Silurian rocks of Scotland. It had a small head, a very broad, bulging body and a short, narrow tail held curled up over its back, ending in a curved, sting-like spike."
   },
   {
    "id": "brontoscorpio_anglicus",
    "name": "Brontoscorpio",
-   "prompt": "Brontoscorpio (Brontoscorpio anglicus), a scorpion, about 90 cm long, in a bright sunlit sea with vivid turquoise and teal water, Silurian. Appearance: A giant scorpion from the Late Silurian of England, estimated at about 90 cm long from a single, massive pincer finger, making it the largest scorpion that ever lived. Like other early scorpions it probably still lived in water."
+   "prompt": "Brontoscorpio (Brontoscorpio anglicus), a scorpion, about 90 cm long, in a bright sunlit sea with vivid turquoise and teal water, Devonian. Appearance: A giant scorpion from the Early Devonian of England, now often placed in Praearcturus gigas, estimated at about 90 cm long from a single, massive pincer finger, making it the largest scorpion that ever lived."
   },
   {
    "id": "trimerus_delphinocephalus",
@@ -5119,7 +5114,7 @@
   {
    "id": "cardiola_interrupta",
    "name": "Cardiola",
-   "prompt": "Cardiola (Cardiola interrupta), an early bivalve, growing in place, about 3 cm long, in a bright sunlit sea with deep cobalt-blue water, Silurian. Appearance: A small, strongly swollen clam about 3 cm across from the Silurian of Europe and North Africa. Its rounded shell had prominent beaks and strong radiating ribs cut by growth lines into rows of beads."
+   "prompt": "Cardiola (Cardiola interrupta), a praecardiid bivalve, growing in place, about 3 cm long, in a bright sunlit sea with deep cobalt-blue water, Silurian. Appearance: A small, strongly swollen clam about 3 cm across from the Silurian of Europe and North Africa. Its rounded shell had prominent beaks and strong radiating ribs cut by growth lines into rows of beads."
   },
   {
    "id": "eospirifer_radiatus",
@@ -5169,12 +5164,12 @@
   {
    "id": "gigatitan_vulcanicus",
    "name": "Gigatitan",
-   "prompt": "Gigatitan (Gigatitan vulcanicus), an early insect, in flight, about 12 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A giant relative of grasshoppers and crickets from the Late Triassic lake shores of Madygen in Kyrgyzstan, about 230 million years ago, with wings spanning around 30 centimetres or more. Its long, spiny forelegs were made for grabbing other insects."
+   "prompt": "Gigatitan (Gigatitan vulcanicus), a titanopteran, in flight, about 30 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A giant relative of grasshoppers and crickets from the Late Triassic lake shores of Madygen in Kyrgyzstan, about 230 million years ago, with wings spanning around 30 centimetres or more. Its long, spiny forelegs were made for grabbing other insects."
   },
   {
    "id": "austrolimulus_fletcheri",
    "name": "Austrolimulus",
-   "prompt": "Austrolimulus (Austrolimulus fletcheri), a horseshoe crab, about 8 cm long, in a clear river or lake with teal water and green plants, Triassic. Appearance: A strange horseshoe crab, about 8 centimetres long, that lived in rivers and lakes near today's Sydney, Australia, in the Middle Triassic, about 240 million years ago."
+   "prompt": "Austrolimulus (Austrolimulus fletcheri), a horseshoe crab, about 15 cm long, in a clear river or lake with teal water and green plants, Triassic. Appearance: A strange horseshoe crab, about 15 centimetres long including its tail spine, that lived in rivers and lakes near today's Sydney, Australia, in the Middle Triassic, about 240 million years ago."
   },
   {
    "id": "aulacoceras_sulcatum",
@@ -5184,7 +5179,7 @@
   {
    "id": "triamyxa_coprolithica",
    "name": "Triamyxa",
-   "prompt": "Triamyxa (Triamyxa coprolithica), an early beetle, about 2 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A tiny beetle, under 2 millimetres long, from the Late Triassic of Poland, about 230 million years ago."
+   "prompt": "Triamyxa (Triamyxa coprolithica), a beetle, about 2 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A tiny beetle, under 2 millimetres long, from the Late Triassic of Poland, about 230 million years ago."
   },
   {
    "id": "saurichthys_curionii",
@@ -5193,8 +5188,8 @@
   },
   {
    "id": "italopterus_magnificus",
-   "name": "Thoracopterus",
-   "prompt": "Italopterus (Italopterus magnificus), a bony fish, about 9 cm long, in a bright sunlit sea with deep cobalt-blue water, Triassic. Appearance: One of the oldest gliding fishes, from the Late Triassic seas of the Alps, more than 200 million years before modern flying fish."
+   "name": "Italopterus",
+   "prompt": "Italopterus (Italopterus magnificus), a bony fish, about 9 cm long, in a bright sunlit sea with dark indigo-blue water, Triassic. Appearance: One of the oldest gliding fishes, from the Late Triassic seas of the Alps, more than 200 million years before modern flying fish."
   },
   {
    "id": "ceratodus_sturii",
@@ -5204,7 +5199,7 @@
   {
    "id": "whiteia_woodwardi",
    "name": "Whiteia",
-   "prompt": "Whiteia (Whiteia woodwardi), a lobe-finned fish, about 25 cm long, in a bright sunlit sea with violet dusk-lit water, Triassic. Appearance: A coelacanth from the coastal seas of Madagascar in the Early Triassic, about 250 million years ago. It had a deep body, a large head, fleshy lobed fins that moved like legs and the three-lobed tail typical of coelacanths."
+   "prompt": "Whiteia (Whiteia woodwardi), a coelacanth, about 25 cm long, in a bright sunlit sea with violet dusk-lit water, Triassic. Appearance: A coelacanth from the coastal seas of Madagascar in the Early Triassic, about 250 million years ago. It had a slender body, a large head, fleshy lobed fins that moved like legs and the three-lobed tail typical of coelacanths."
   },
   {
    "id": "keichousaurus_hui",
@@ -5224,7 +5219,7 @@
   {
    "id": "cartorhynchus_lenticarpus",
    "name": "Cartorhynchus",
-   "prompt": "Cartorhynchus (Cartorhynchus lenticarpus), an ichthyosaur, about 40 cm long, in a bright sunlit sea with deep cobalt-blue water, Triassic. Appearance: A small early relative of the ichthyosaurs, about 40 centimetres long, from the Early Triassic of Anhui, China, about 248 million years ago."
+   "prompt": "Cartorhynchus (Cartorhynchus lenticarpus), an ichthyosauriform, about 40 cm long, in a bright sunlit sea with deep cobalt-blue water, Triassic. Appearance: A small early relative of the ichthyosaurs, about 40 centimetres long, from the Early Triassic of Anhui, China, about 248 million years ago."
   },
   {
    "id": "kannemeyeria_simocephalus",
@@ -5234,7 +5229,7 @@
   {
    "id": "massetognathus_pascuali",
    "name": "Massetognathus",
-   "prompt": "Massetognathus (Massetognathus pascuali), a cynodont therapsid, about 50 cm long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A cat-sized relative of mammals, about 50 centimetres long, from the Middle Triassic of Argentina, about 235 million years ago."
+   "prompt": "Massetognathus (Massetognathus pascuali), a cynodont therapsid, about 50 cm long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A cat-sized relative of mammals, about 50 centimetres long, from the early Late Triassic of Argentina and Brazil, about 235 million years ago."
   },
   {
    "id": "proterosuchus_fergusi",
@@ -5259,12 +5254,12 @@
   {
    "id": "clevosaurus_hudsoni",
    "name": "Clevosaurus",
-   "prompt": "Clevosaurus (Clevosaurus hudsoni), a rhynchocephalian, about 30 cm long, in green rolling hills under a blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A lizard-like reptile about 30 centimetres long, an early relative of the living tuatara of New Zealand, from the Late Triassic of south-west England, about 205 million years ago."
+   "prompt": "Clevosaurus (Clevosaurus hudsoni), a rhynchocephalian, about 25 cm long, in green rolling hills under a blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A lizard-like reptile about 25 centimetres long, an early relative of the living tuatara of New Zealand, from the Late Triassic of south-west England, about 205 million years ago."
   },
   {
    "id": "lotosaurus_adentus",
    "name": "Lotosaurus",
-   "prompt": "Lotosaurus (Lotosaurus adentus), a rauisuchian pseudosuchian, about 2.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A plant-eating relative of crocodiles, about 2.5 metres long, from the Middle Triassic of Hunan, China, about 245 million years ago."
+   "prompt": "Lotosaurus (Lotosaurus adentus), a poposauroid pseudosuchian, about 2.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A plant-eating relative of crocodiles, about 2.5 metres long, from the Middle Triassic of Hunan, China, about 238 million years ago."
   },
   {
    "id": "riojasaurus_incertus",
@@ -5379,12 +5374,12 @@
   {
    "id": "ctenodonta_nasuta",
    "name": "Ctenodonta",
-   "prompt": "Ctenodonta (Ctenodonta nasuta), an early bivalve, growing in place, about 2.5 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: A small nut clam about 2-3 cm long from the Middle and Late Ordovician seas of North America."
+   "prompt": "Ctenodonta (Ctenodonta nasuta), a protobranch bivalve, growing in place, about 2.5 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: A small nut clam about 2-3 cm long from the Middle and Late Ordovician seas of North America."
   },
   {
    "id": "panenka_canadensis",
    "name": "Panenka",
-   "prompt": "Panenka (Panenka canadensis), an early bivalve, growing in place, about 7 cm long, in a bright sunlit sea with emerald-green water, Devonian. Appearance: A large, round clam 6-8 cm across from the Devonian seas of eastern North America. Its thin, strongly swollen shell had its beaks in the middle of the hinge and was covered with many fine, crowded radial ribs."
+   "prompt": "Panenka (Panenka canadensis), a praecardiid bivalve, growing in place, about 7 cm long, in a bright sunlit sea with emerald-green water, Devonian. Appearance: A large, round clam 6-8 cm across from the Devonian seas of eastern North America. Its thin, strongly swollen shell had its beaks in the middle of the hinge and was covered with many fine, crowded radial ribs."
   },
   {
    "id": "carbonicola_communis",
@@ -5394,12 +5389,12 @@
   {
    "id": "daonella_lommeli",
    "name": "Daonella",
-   "prompt": "Daonella (Daonella lommeli), an early bivalve, growing in place, about 8 cm long, in a bright sunlit sea with violet dusk-lit water, Triassic. Appearance: A thin, almost flat clam 5-10 cm wide from the Middle Triassic seas of the Alps and the Tethys Ocean. Its half-moon-shaped shell had a long, straight hinge and fine radial ribs grouped in bundles."
+   "prompt": "Daonella (Daonella lommeli), a pteriomorph bivalve, growing in place, about 8 cm long, in a bright sunlit sea with violet dusk-lit water, Triassic. Appearance: A thin, almost flat clam 5-10 cm wide from the Middle Triassic seas of the Alps and the Tethys Ocean. Its half-moon-shaped shell had a long, straight hinge and fine radial ribs grouped in bundles."
   },
   {
    "id": "trigonia_costata",
    "name": "Trigonia",
-   "prompt": "Trigonia (Trigonia costata), an early bivalve, growing in place, about 6 cm long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: A thick, three-cornered clam 5-7 cm long from the Middle Jurassic seas of Europe."
+   "prompt": "Trigonia (Trigonia costata), a trigoniid bivalve, growing in place, about 6 cm long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: A thick, three-cornered clam 5-7 cm long from the Middle Jurassic seas of Europe."
   },
   {
    "id": "platyceramus_platinus",
@@ -5449,22 +5444,22 @@
   {
    "id": "macrostomum_lignano",
    "name": "Macrostomum",
-   "prompt": "Macrostomum (Macrostomum lignano), a macrostomid flatworm, about 2 mm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: A slender, almost transparent flatworm about 1.5 mm long that glides between the sand grains of the northern Adriatic shore, grazing on diatoms and holding on with sticky glands in its spatula-shaped tail plate."
+   "prompt": "Macrostomum (Macrostomum lignano), a macrostomid flatworm, about 2 mm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A slender, almost transparent flatworm about 1.5 mm long that glides between the sand grains of the northern Adriatic shore, grazing on diatoms and holding on with sticky glands in its spatula-shaped tail plate."
   },
   {
    "id": "pseudobiceros_hancockanus",
    "name": "Hancock's Flatworm",
-   "prompt": "Hancock's Flatworm (Pseudobiceros hancockanus), a polyclad flatworm, about 6 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Ordovician. Appearance: A polyclad flatworm 5-8 cm long of Indo-Pacific coral reefs, velvety black with a margin of bright orange, translucent grey and a fine white rim, and two ear-like folds at the front with which it tastes the water."
+   "prompt": "Hancock's Flatworm (Pseudobiceros hancockanus), a polyclad flatworm, about 6 cm long, in a bright sunlit sea with violet dusk-lit water, Pleistocene-to-present. Appearance: A polyclad flatworm 5-8 cm long of Indo-Pacific coral reefs, velvety black with a margin of bright orange, translucent grey and a fine white rim, and two ear-like folds at the front with which it tastes the water."
   },
   {
    "id": "schmidtea_mediterranea",
    "name": "Mediterranean Planarian",
-   "prompt": "Mediterranean Planarian (Schmidtea mediterranea), a planarian, about 1 cm long, in a clear river or lake with teal water and green plants, Devonian, the water emerald-green. Appearance: A brown freshwater planarian about a centimetre long from streams and ponds around the western Mediterranean, with a triangular head, two pointed auricles and two eye cups that give it a cross-eyed look."
+   "prompt": "Mediterranean Planarian (Schmidtea mediterranea), a planarian, about 1 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present, the water emerald-green. Appearance: A brown freshwater planarian about a centimetre long from streams and ponds around the western Mediterranean, with a triangular head, two pointed auricles and two eye cups that give it a cross-eyed look."
   },
   {
    "id": "bipalium_kewense",
    "name": "Hammerhead Flatworm",
-   "prompt": "Hammerhead Flatworm (Bipalium kewense), a planarian, about 25 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground."
+   "prompt": "Hammerhead Flatworm (Bipalium kewense), a planarian, about 25 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground."
   },
   {
    "id": "gyrodactylus_salaris",
@@ -5494,7 +5489,7 @@
   {
    "id": "aldanella_attleborensis",
    "name": "Aldanella",
-   "prompt": "Aldanella (Aldanella attleborensis), a sea snail, about 4 mm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the oldest snail-like molluscs, found in rocks just over 530 million years old in Massachusetts, Newfoundland, Siberia and China."
+   "prompt": "Aldanella (Aldanella attleborensis), a sea snail, about 2 mm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the oldest snail-like molluscs, found in rocks just over 530 million years old in Massachusetts, Newfoundland, Siberia and China."
   },
   {
    "id": "bellerophon_vasulites",
@@ -5574,7 +5569,7 @@
   {
    "id": "strudiella_devonica",
    "name": "Strudiella",
-   "prompt": "Strudiella (Strudiella devonica), an early insect, about 8 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Devonian. Appearance: A tiny, wingless insect about 8 millimetres long from the Late Devonian of Strud in Belgium, about 370 million years old, and one of the oldest complete insects known."
+   "prompt": "Strudiella (Strudiella devonica), an early insect, about 8 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Devonian. Appearance: A tiny, wingless insect about 8 millimetres long from the Late Devonian of Strud in Belgium, about 370 million years old, and possibly one of the oldest complete insects known."
   },
   {
    "id": "lithomantis_carbonarius",
@@ -5654,7 +5649,7 @@
   {
    "id": "palingenia_longicauda",
    "name": "Tisza Mayfly",
-   "prompt": "Tisza Mayfly (Palingenia longicauda), a mayfly, in flight, about 12 cm long, in a clear river or lake with teal water and green plants, Permian. Appearance: Europe's largest mayfly, its yellowish-brown body 3-4 cm long with two tail filaments that take it to about 12 cm. The larvae spend three years in burrows in the clay of river beds, eating decaying matter."
+   "prompt": "Tisza Mayfly (Palingenia longicauda), a mayfly, in flight, about 4 cm long, in a clear river or lake with teal water and green plants, Permian. Appearance: Europe's largest mayfly, its yellowish-brown body 3-4 cm long with two tail filaments that take it to about 12 cm. The larvae spend three years in burrows in the clay of river beds, eating decaying matter."
   },
   {
    "id": "panorpa_communis",
@@ -5664,12 +5659,12 @@
   {
    "id": "schistocerca_gregaria",
    "name": "Desert Locust",
-   "prompt": "Desert Locust (Schistocerca gregaria), a grasshopper, in flight, about 7 cm long, in a bright desert with blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A large grasshopper of the deserts from West Africa to India, 6-8 cm long."
+   "prompt": "Desert Locust (Schistocerca gregaria), a grasshopper, about 7 cm long, in a bright desert with blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A large grasshopper of the deserts from West Africa to India, 6-8 cm long."
   },
   {
    "id": "magicicada_septendecim",
    "name": "Periodical Cicada",
-   "prompt": "Periodical Cicada (Magicicada septendecim), a cicada, in flight, about 3.5 cm long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A black, red-eyed cicada of the forests of eastern North America, about 3.5 cm long, with orange-veined wings. Its nymphs live underground for exactly 17 years, sucking sap from tree roots, then crawl out together in the same spring by the million."
+   "prompt": "Periodical Cicada (Magicicada septendecim), a cicada, in flight, about 3 cm long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A black, red-eyed cicada of the forests of eastern North America, about 3 cm long, with orange-veined wings. Its nymphs live underground for exactly 17 years, sucking sap from tree roots, then crawl out together in the same spring by the million."
   },
   {
    "id": "lucanus_cervus",
@@ -5824,7 +5819,7 @@
   {
    "id": "rosamygale_grauvogeli",
    "name": "Rosamygale",
-   "prompt": "Rosamygale (Rosamygale grauvogeli), a tarantula, about 6 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: The oldest known mygalomorph spider, the group of tarantulas and funnel-web spiders, from the Middle Triassic of the northern Vosges in France, about 245 million years ago."
+   "prompt": "Rosamygale (Rosamygale grauvogeli), a mygalomorph spider, about 6 mm long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: The oldest known mygalomorph spider, the group of tarantulas and funnel-web spiders, from the Middle Triassic of the northern Vosges in France, about 245 million years ago."
   },
   {
    "id": "jurarchaea_zherikhini",
@@ -5834,7 +5829,7 @@
   {
    "id": "chimerarachne_yingi",
    "name": "Chimerarachne",
-   "prompt": "Chimerarachne (Chimerarachne yingi), an uraraneid, about 5.5 mm long including its tail, in a lush emerald-green forest, Cretaceous. Appearance: A 'spider with a tail' preserved in amber from the rainforests of Myanmar, about 100 million years ago. Its body was only about 2.5 mm long, but behind it trailed a whip-like tail of about 3 mm."
+   "prompt": "Chimerarachne (Chimerarachne yingi), an uraraneid, about 6 mm long, in a lush emerald-green forest, Cretaceous. Appearance: A 'spider with a tail' preserved in amber from the rainforests of Myanmar, about 100 million years ago. Its body was only about 2.5 mm long, but behind it trailed a whip-like tail of about 3 mm."
   },
   {
    "id": "theraphosa_blondi",
@@ -5869,7 +5864,7 @@
   {
    "id": "leiurus_quinquestriatus",
    "name": "Deathstalker",
-   "prompt": "Deathstalker (Leiurus quinquestriatus), a scorpion, about 9 cm long, in a bright desert with blue sky, Paleogene. Appearance: A slender, straw-yellow scorpion of the deserts and dry scrub of North Africa and the Middle East, 8-11 cm long, with a darkened last tail segment and thin, weak-looking pincers."
+   "prompt": "Deathstalker (Leiurus quinquestriatus), a scorpion, about 8 cm long, in a bright desert with blue sky, Paleogene. Appearance: A slender, straw-yellow scorpion of the deserts and dry scrub of North Africa and the Middle East, 8-11 cm long, with a darkened last tail segment and thin, weak-looking pincers."
   },
   {
    "id": "jeholornis_prima",
@@ -5879,17 +5874,17 @@
   {
    "id": "sapeornis_chaoyangensis",
    "name": "Sapeornis",
-   "prompt": "Sapeornis (Sapeornis chaoyangensis), an avialan, in flight, wings spread, about 35 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A large early bird from the Jehol forests of China, about 120 million years ago, with very long, broad wings: its arms were about half as long again as its legs, a build suited to soaring."
+   "prompt": "Sapeornis (Sapeornis chaoyangensis), an avialan, in flight, wings spread, about 88 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A large early bird from the Jehol forests of China, about 120 million years ago, with very long, broad wings: its arms were about half as long again as its legs, a build suited to soaring."
   },
   {
    "id": "longipteryx_chaoyangensis",
    "name": "Longipteryx",
-   "prompt": "Longipteryx (Longipteryx chaoyangensis), an avialan, in flight, wings spread, about 46 cm wingspan, in a lush emerald-green forest, Cretaceous. Appearance: A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs."
+   "prompt": "Longipteryx (Longipteryx chaoyangensis), an avialan, in flight, wings spread, about 46 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs."
   },
   {
    "id": "yanornis_martini",
    "name": "Yanornis",
-   "prompt": "Yanornis (Yanornis martini), an avialan, in flight, wings spread, about 35 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers."
+   "prompt": "Yanornis (Yanornis martini), an avialan, in flight, wings spread, about 70 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers."
   },
   {
    "id": "eocypselus_rowei",
@@ -5979,12 +5974,12 @@
   {
    "id": "myalina_subquadrata",
    "name": "Myalina",
-   "prompt": "Myalina (Myalina subquadrata), an early bivalve, growing in place, about 8 cm long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Carboniferous. Appearance: A mussel-like bivalve about 5-10 cm long from the shallow Carboniferous and Permian seas of North America, with a thick, pointed, slightly twisted shell."
+   "prompt": "Myalina (Myalina subquadrata), a pteriomorph bivalve, growing in place, about 8 cm long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Carboniferous. Appearance: A mussel-like bivalve about 5-10 cm long from the shallow Carboniferous and Permian seas of North America, with a thick, heavy, almost square shell, taller than long, its pointed beak at the front end of a long straight hinge."
   },
   {
    "id": "claraia_clarai",
    "name": "Claraia",
-   "prompt": "Claraia (Claraia clarai), an early bivalve, growing in place, about 4 cm long, in a bright sunlit sea with emerald-green water, Triassic. Appearance: A small, thin, almost flat scallop-like bivalve about 3-5 cm across with fine concentric ribs."
+   "prompt": "Claraia (Claraia clarai), a pteriomorph bivalve, growing in place, about 4 cm long, in a bright sunlit sea with emerald-green water, Triassic. Appearance: A small, thin, almost flat scallop-like bivalve about 3-5 cm across with fine concentric ribs."
   },
   {
    "id": "plagiostoma_giganteum",
@@ -5994,7 +5989,7 @@
   {
    "id": "crassostrea_gigantissima",
    "name": "Giant Oyster",
-   "prompt": "Giant Oyster (Crassostrea gigantissima), an oyster, growing in place, about 35 cm long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Paleogene. Appearance: An enormous oyster from the warm Eocene coasts of the Gulf of Mexico, its long, thick, rough shell reaching 30-40 cm and weighing several kilograms."
+   "prompt": "Giant Oyster (Crassostrea gigantissima), an oyster, growing in place, about 35 cm long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: An enormous oyster from the warm Eocene coasts of the Gulf of Mexico, its long, thick, rough shell reaching 30-40 cm and weighing several kilograms."
   },
   {
    "id": "pinna_nobilis",
@@ -6054,7 +6049,7 @@
   {
    "id": "yijenplatycnemis_huangi",
    "name": "Yijenplatycnemis",
-   "prompt": "Yijenplatycnemis (Yijenplatycnemis huangi), a damselfly, in flight, about 3 cm across the wings, in a lush emerald-green forest, Cretaceous. Appearance: A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs."
+   "prompt": "Yijenplatycnemis (Yijenplatycnemis huangi), a damselfly, in flight, about 3 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs."
   },
   {
    "id": "gryllotalpa_gryllotalpa",
@@ -6130,6 +6125,46 @@
    "id": "bombus_terrestris",
    "name": "Buff-tailed Bumblebee",
    "prompt": "Buff-tailed Bumblebee (Bombus terrestris), a bee, in flight, about 2 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm."
+  },
+  {
+   "id": "homo_sapiens",
+   "name": "Modern human",
+   "prompt": "Modern human (Homo sapiens), a hominin, about 1.72 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: Our own species, which arose in Africa about 300,000 years ago and spread across every continent."
+  },
+  {
+   "id": "odontodactylus_scyllarus",
+   "name": "Peacock Mantis Shrimp",
+   "prompt": "Peacock Mantis Shrimp (Odontodactylus scyllarus), a mantis shrimp, about 15 cm long, in a bright sunlit sea with violet dusk-lit water, Pleistocene-to-present. Appearance: A mantis shrimp of Indo-Pacific reefs, up to about 15 cm long, with a green body, red legs and leopard-spotted forelimbs."
+  },
+  {
+   "id": "synchiropus_splendidus",
+   "name": "Mandarinfish",
+   "prompt": "Mandarinfish (Synchiropus splendidus), a reef fish, about 6 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A small dragonet of western Pacific reefs, about 6 cm long, orange with a maze of wavy blue and green lines, one of the very few animals coloured by a true blue pigment. It has no scales;"
+  },
+  {
+   "id": "hapalochlaena_lunulata",
+   "name": "Greater Blue-ringed Octopus",
+   "prompt": "Greater Blue-ringed Octopus (Hapalochlaena lunulata), an octopus, about 10 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A small octopus of shallow Indo-Pacific reefs and tide pools, about 10 cm across the arms, sandy yellow with about sixty rings that flash electric blue when it is alarmed."
+  },
+  {
+   "id": "pterois_volitans",
+   "name": "Red Lionfish",
+   "prompt": "Red Lionfish (Pterois volitans), a reef fish, about 38 cm long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A scorpionfish of Indo-Pacific reefs, up to about 38 cm long, banded red-brown and white, with a crown of long, separate dorsal spines and huge fan-like pectoral fins. Its 18 spines carry a venom that is very painful though rarely deadly to people."
+  },
+  {
+   "id": "amphiprion_ocellaris",
+   "name": "Clown Anemonefish",
+   "prompt": "Clown Anemonefish (Amphiprion ocellaris), a reef fish, about 9 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A small reef fish of the eastern Indian Ocean and western Pacific, about 9 cm long, bright orange with three white bands edged in thin black lines."
+  },
+  {
+   "id": "hexabranchus_sanguineus",
+   "name": "Spanish Dancer",
+   "prompt": "Spanish Dancer (Hexabranchus sanguineus), a sea slug, about 40 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: One of the largest sea slugs, a nudibranch of Indo-Pacific reefs up to about 40 cm long, blood red with a pale edge to its broad, frilled mantle."
+  },
+  {
+   "id": "metasepia_pfefferi",
+   "name": "Flamboyant Cuttlefish",
+   "prompt": "Flamboyant Cuttlefish (Metasepia pfefferi), a cuttlefish, about 8 cm long, in a bright sunlit sea with violet dusk-lit water, Pleistocene-to-present. Appearance: A small cuttlefish of sandy and muddy sea floors from northern Australia to the Philippines, only about 8 cm long."
   }
  ]
 }

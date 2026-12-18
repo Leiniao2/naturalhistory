@@ -535,6 +535,9 @@ GROUPS = {
     "Caddisfly": HOLO + '/Trichoptera',
     "Snakefly": HOLO + '/Raphidioptera',
     "Parasitoid wasp": HOLO + '/Hymenoptera',
+    # added with the colourful batch
+    "Mantis shrimp": PANCRUST + '/Malacostraca/Eumalacostraca/Hoplocarida/Stomatopoda',
+    "Cuttlefish": CEPH + '/Neocephalopoda/Coleoidea/Decapodiformes/Sepiida',
 }
 
 # Species of a group that sit elsewhere in the tree (the group lumps sub-clades together)

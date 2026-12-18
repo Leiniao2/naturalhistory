@@ -32,6 +32,18 @@
    ]
   },
   {
+   "group": "Aculeate wasp",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
+   ]
+  },
+  {
    "group": "Aetosaur",
    "tags": [
     "Animal",
@@ -896,6 +908,15 @@
    ]
   },
   {
+   "group": "Cuttlefish",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Cephalopod"
+   ]
+  },
+  {
    "group": "Cynodont therapsid",
    "tags": [
     "Animal",
@@ -1115,18 +1136,6 @@
     "Theropod",
     "Bird",
     "Crown bird"
-   ]
-  },
-  {
-   "group": "Aculeate wasp",
-   "tags": [
-    "Animal",
-    "Bilaterian",
-    "Ecdysozoan",
-    "Arthropod",
-    "Insect",
-    "Terrestrial arthropod",
-    "Holometabolous"
    ]
   },
   {
@@ -2560,6 +2569,16 @@
     "Arthropod",
     "Insect",
     "Terrestrial arthropod"
+   ]
+  },
+  {
+   "group": "Mantis shrimp",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Crustacean"
    ]
   },
   {
@@ -11040,6 +11059,21 @@
    ]
   },
   {
+   "species": "anisodon_grande",
+   "functions": [
+    "mimicry",
+    "spines",
+    "warning_colours",
+    "yolky_eggs"
+   ],
+   "behaviors": [
+    "antler_tournaments",
+    "nest_sanitation",
+    "rafting",
+    "stotting"
+   ]
+  },
+  {
    "species": "ankylosaurus_magniventris",
    "functions": [],
    "behaviors": [
@@ -12015,21 +12049,6 @@
    ]
   },
   {
-   "species": "anisodon_grande",
-   "functions": [
-    "mimicry",
-    "spines",
-    "warning_colours",
-    "yolky_eggs"
-   ],
-   "behaviors": [
-    "antler_tournaments",
-    "nest_sanitation",
-    "rafting",
-    "stotting"
-   ]
-  },
-  {
    "species": "chancelloria_eros",
    "functions": [],
    "behaviors": [
@@ -12529,6 +12548,17 @@
     "pursuit_hunting",
     "rafting",
     "stalking"
+   ]
+  },
+  {
+   "species": "cyathophycus_rhenanus",
+   "functions": [],
+   "behaviors": [
+    "aggression",
+    "egg_sites",
+    "foraging",
+    "hiding",
+    "spawning_aggregations"
    ]
   },
   {
@@ -13503,9 +13533,12 @@
    "functions": [],
    "behaviors": [
     "aggression",
+    "burrowing_escape",
     "egg_sites",
+    "hiding",
     "kin_recognition",
     "rafting",
+    "retreat",
     "shelter_resting",
     "winner_effect"
    ]
@@ -15533,13 +15566,6 @@
    ]
   },
   {
-   "species": "thalattosuchus_superciliosus",
-   "functions": [],
-   "behaviors": [
-    "rafting"
-   ]
-  },
-  {
    "species": "microraptor_gui",
    "functions": [],
    "behaviors": [
@@ -15671,6 +15697,16 @@
     "nesting",
     "provisioned_cells",
     "social_hierarchy"
+   ]
+  },
+  {
+   "species": "mongolarachne_jurassica",
+   "functions": [
+    "live_birth",
+    "tail_weapons"
+   ],
+   "behaviors": [
+    "antenna_grooming"
    ]
   },
   {
@@ -15890,16 +15926,6 @@
    "functions": [],
    "behaviors": [
     "wax_combs"
-   ]
-  },
-  {
-   "species": "mongolarachne_jurassica",
-   "functions": [
-    "live_birth",
-    "tail_weapons"
-   ],
-   "behaviors": [
-    "antenna_grooming"
    ]
   },
   {
@@ -16752,16 +16778,6 @@
    ]
   },
   {
-   "species": "vinlandostrophia_ponderosa",
-   "functions": [],
-   "behaviors": [
-    "aggression",
-    "egg_sites",
-    "foraging",
-    "winner_effect"
-   ]
-  },
-  {
    "species": "plectronoceras_cambrense",
    "functions": [
     "flame_cells",
@@ -17039,17 +17055,6 @@
   },
   {
    "species": "protospongia_novaki",
-   "functions": [],
-   "behaviors": [
-    "aggression",
-    "egg_sites",
-    "foraging",
-    "hiding",
-    "spawning_aggregations"
-   ]
-  },
-  {
-   "species": "cyathophycus_rhenanus",
    "functions": [],
    "behaviors": [
     "aggression",
@@ -18280,6 +18285,13 @@
    ]
   },
   {
+   "species": "thalattosuchus_superciliosus",
+   "functions": [],
+   "behaviors": [
+    "rafting"
+   ]
+  },
+  {
    "species": "thecosmilia_trichotoma",
    "functions": [],
    "behaviors": [
@@ -18734,6 +18746,16 @@
     "gizzard"
    ],
    "behaviors": []
+  },
+  {
+   "species": "vinlandostrophia_ponderosa",
+   "functions": [],
+   "behaviors": [
+    "aggression",
+    "egg_sites",
+    "foraging",
+    "winner_effect"
+   ]
   },
   {
    "species": "volaticotherium_antiquum",
@@ -19499,34 +19521,6 @@
    "behaviors": []
   },
   {
-   "species": "euroleon_nostras",
-   "functions": [],
-   "behaviors": [
-    "silk_shelters"
-   ]
-  },
-  {
-   "species": "homo_sapiens",
-   "functions": [],
-   "behaviors": [
-    "persistence_hunting"
-   ]
-  },
-  {
-   "species": "neivamyrmex_ectopus",
-   "functions": [],
-   "behaviors": [
-    "silk_shelters"
-   ]
-  },
-  {
-   "species": "pholiderpeton_attheyi",
-   "functions": [
-    "aquatic_larvae"
-   ],
-   "behaviors": []
-  },
-  {
    "species": "eohippus_angustidens",
    "functions": [],
    "behaviors": [
@@ -19539,6 +19533,13 @@
    "functions": [],
    "behaviors": [
     "whale_song"
+   ]
+  },
+  {
+   "species": "euroleon_nostras",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
    ]
   },
   {
@@ -19651,6 +19652,13 @@
   },
   {
    "species": "homo_neanderthalensis",
+   "functions": [],
+   "behaviors": [
+    "persistence_hunting"
+   ]
+  },
+  {
+   "species": "homo_sapiens",
    "functions": [],
    "behaviors": [
     "persistence_hunting"
@@ -19866,6 +19874,13 @@
    "behaviors": []
   },
   {
+   "species": "neivamyrmex_ectopus",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
    "species": "nothosaurus_mirabilis",
    "functions": [],
    "behaviors": [
@@ -19952,6 +19967,13 @@
    "behaviors": [
     "scratching"
    ]
+  },
+  {
+   "species": "pholiderpeton_attheyi",
+   "functions": [
+    "aquatic_larvae"
+   ],
+   "behaviors": []
   },
   {
    "species": "phragmoceras_ventricosum",
@@ -20616,6 +20638,35 @@
     "beak"
    ],
    "behaviors": []
+  },
+  {
+   "species": "anisodon_grande",
+   "functions": [
+    "antimicrobial_peptides",
+    "bilateral_body",
+    "chemoreceptors",
+    "coelom",
+    "complement",
+    "coronary_arteries",
+    "epidermis",
+    "hindgut_fermentation",
+    "hormone_signalling",
+    "inflammation",
+    "insulin_signalling",
+    "internal_fertilisation",
+    "large_brain",
+    "live_birth",
+    "neurosecretory_cells",
+    "pallium",
+    "pattern_receptors",
+    "phagocytes",
+    "raised_metabolism",
+    "upright_stance",
+    "urea_cycle"
+   ],
+   "behaviors": [
+    "plant_feeding"
+   ]
   },
   {
    "species": "ankylosaurus_magniventris",
@@ -21783,35 +21834,6 @@
    "behaviors": []
   },
   {
-   "species": "anisodon_grande",
-   "functions": [
-    "antimicrobial_peptides",
-    "bilateral_body",
-    "chemoreceptors",
-    "coelom",
-    "complement",
-    "coronary_arteries",
-    "epidermis",
-    "hindgut_fermentation",
-    "hormone_signalling",
-    "inflammation",
-    "insulin_signalling",
-    "internal_fertilisation",
-    "large_brain",
-    "live_birth",
-    "neurosecretory_cells",
-    "pallium",
-    "pattern_receptors",
-    "phagocytes",
-    "raised_metabolism",
-    "upright_stance",
-    "urea_cycle"
-   ],
-   "behaviors": [
-    "plant_feeding"
-   ]
-  },
-  {
    "species": "chamaeleo_calyptratus",
    "functions": [
     "camera_eyes",
@@ -22051,49 +22073,6 @@
    "behaviors": [
     "active_predation"
    ]
-  },
-  {
-   "species": "homo_sapiens",
-   "functions": [
-    "antimicrobial_peptides",
-    "bilateral_body",
-    "chemoreceptors",
-    "coelom",
-    "complement",
-    "coronary_arteries",
-    "epidermis",
-    "hormone_signalling",
-    "inflammation",
-    "insulin_signalling",
-    "internal_fertilisation",
-    "large_brain",
-    "live_birth",
-    "long_childhood",
-    "neurosecretory_cells",
-    "pallium",
-    "pattern_receptors",
-    "phagocytes",
-    "prefrontal_cortex",
-    "raised_metabolism",
-    "sweat_glands",
-    "upright_stance",
-    "urea_cycle"
-   ],
-   "behaviors": [
-    "active_predation",
-    "language",
-    "omnivory_node",
-    "persistence_hunting",
-    "tool_use",
-    "traditions"
-   ]
-  },
-  {
-   "species": "weigeltisaurus_jaekeli",
-   "functions": [
-    "gliding"
-   ],
-   "behaviors": []
   },
   {
    "species": "collinsium_ciliosum",
@@ -23101,16 +23080,6 @@
     "egg_guarding",
     "egg_sites",
     "shelter_resting"
-   ]
-  },
-  {
-   "species": "pholiderpeton_attheyi",
-   "functions": [
-    "tail_fin",
-    "three_chambered_heart"
-   ],
-   "behaviors": [
-    "ambush_hunting"
    ]
   },
   {
@@ -24123,6 +24092,42 @@
    ]
   },
   {
+   "species": "homo_sapiens",
+   "functions": [
+    "antimicrobial_peptides",
+    "bilateral_body",
+    "chemoreceptors",
+    "coelom",
+    "complement",
+    "coronary_arteries",
+    "epidermis",
+    "hormone_signalling",
+    "inflammation",
+    "insulin_signalling",
+    "internal_fertilisation",
+    "large_brain",
+    "live_birth",
+    "long_childhood",
+    "neurosecretory_cells",
+    "pallium",
+    "pattern_receptors",
+    "phagocytes",
+    "prefrontal_cortex",
+    "raised_metabolism",
+    "sweat_glands",
+    "upright_stance",
+    "urea_cycle"
+   ],
+   "behaviors": [
+    "active_predation",
+    "language",
+    "omnivory_node",
+    "persistence_hunting",
+    "tool_use",
+    "traditions"
+   ]
+  },
+  {
    "species": "hoplitomeryx_matthei",
    "functions": [],
    "behaviors": [
@@ -24355,6 +24360,16 @@
    "behaviors": [
     "active_predation",
     "pursuit_hunting"
+   ]
+  },
+  {
+   "species": "italopterus_magnificus",
+   "functions": [
+    "gliding"
+   ],
+   "behaviors": [
+    "active_predation",
+    "startle_escape"
    ]
   },
   {
@@ -25354,15 +25369,6 @@
    ]
   },
   {
-   "species": "thalattosuchus_superciliosus",
-   "functions": [
-    "tail_fin"
-   ],
-   "behaviors": [
-    "active_predation"
-   ]
-  },
-  {
    "species": "miacis_parvivorus",
    "functions": [
     "live_birth"
@@ -25450,6 +25456,14 @@
     "plant_feeding",
     "sun_compass"
    ]
+  },
+  {
+   "species": "mongolarachne_jurassica",
+   "functions": [
+    "book_lungs",
+    "venom_glands"
+   ],
+   "behaviors": []
   },
   {
    "species": "monograptus_priodon",
@@ -25627,14 +25641,6 @@
     "active_predation",
     "superorganism"
    ]
-  },
-  {
-   "species": "mongolarachne_jurassica",
-   "functions": [
-    "book_lungs",
-    "venom_glands"
-   ],
-   "behaviors": []
   },
   {
    "species": "nesodon_imbricatus",
@@ -26312,6 +26318,16 @@
     "colonial_nesting",
     "courtship_dance",
     "creches"
+   ]
+  },
+  {
+   "species": "pholiderpeton_attheyi",
+   "functions": [
+    "tail_fin",
+    "three_chambered_heart"
+   ],
+   "behaviors": [
+    "ambush_hunting"
    ]
   },
   {
@@ -27876,6 +27892,15 @@
    ]
   },
   {
+   "species": "thalattosuchus_superciliosus",
+   "functions": [
+    "tail_fin"
+   ],
+   "behaviors": [
+    "active_predation"
+   ]
+  },
+  {
    "species": "thecosmilia_trichotoma",
    "functions": [
     "blind_gut",
@@ -27896,16 +27921,6 @@
    "functions": [],
    "behaviors": [
     "plant_feeding"
-   ]
-  },
-  {
-   "species": "italopterus_magnificus",
-   "functions": [
-    "gliding"
-   ],
-   "behaviors": [
-    "active_predation",
-    "startle_escape"
    ]
   },
   {
@@ -28457,6 +28472,13 @@
     "active_predation",
     "quiescence"
    ]
+  },
+  {
+   "species": "weigeltisaurus_jaekeli",
+   "functions": [
+    "gliding"
+   ],
+   "behaviors": []
   },
   {
    "species": "western_rock_lobster",
@@ -29985,6 +30007,13 @@
    ]
   },
   {
+   "species": "mongolarachne_jurassica",
+   "functions": [
+    "compound_eyes"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "monograptus_priodon",
    "functions": [
     "parthenogenesis"
@@ -30066,13 +30095,6 @@
    "behaviors": [
     "selfish_herd"
    ]
-  },
-  {
-   "species": "mongolarachne_jurassica",
-   "functions": [
-    "compound_eyes"
-   ],
-   "behaviors": []
   },
   {
    "species": "obamus_coronatus",
