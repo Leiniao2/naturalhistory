@@ -39699,6 +39699,38 @@
   {
    "k": "Gives: {0}",
    "v": "효과: {0}"
+  },
+  {
+   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
+   "v": "얼음 아래 바다(얼어붙은 바다, 또는 빙상 옆 바다)에서: EP 유지비 없음, 방어 +25%."
+  },
+  {
+   "k": "On dry land: no EP upkeep, +25% attack.",
+   "v": "건조한 땅에서: EP 유지비 없음, 공격 +25%."
+  },
+  {
+   "k": "In salt water, reproducing costs 75% less EP.",
+   "v": "바닷물에서 번식 EP가 75% 줄어든다."
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm, and again for the first contact with each in every new period.",
+   "v": "각 경쟁 세력과 처음 만나면 EP를 세 배로 얻고, 새 시대마다 각 세력과 처음 만날 때 다시 얻는다."
+  },
+  {
+   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "강이 있는 칸에서: EP 유지비 없음, 그곳에서 턴을 시작한 무리는 행동 +2."
+  },
+  {
+   "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
+   "v": "내 종이 이번 턴에 한 번 진화하면, 같은 턴에 그 종에서 이어지는 진화는 EP가 들지 않는다."
+  },
+  {
+   "k": "Met {1} again in a new period (+{0} EP)",
+   "v": "새 시대에 {1}와 다시 만남 (+{0} EP)"
+  },
+  {
+   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
+   "v": "현재 시대 이전에 나타난 내 종은 EP 유지비가 없고, 그 종에서 진화할 때도 EP가 들지 않는다. 대신 이전 시대의 종은 \"재현\"으로 되살릴 수 없다."
   }
  ]
 }

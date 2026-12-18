@@ -40391,6 +40391,38 @@
   {
    "k": "Gives: {0}",
    "v": "Даёт: {0}"
+  },
+  {
+   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
+   "v": "В море подо льдом (замёрзшем или у ледникового щита): без содержания в EP, защита +25%."
+  },
+  {
+   "k": "On dry land: no EP upkeep, +25% attack.",
+   "v": "На сухой земле: без содержания в EP, атака +25%."
+  },
+  {
+   "k": "In salt water, reproducing costs 75% less EP.",
+   "v": "В солёной воде размножение стоит на 75% меньше EP."
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm, and again for the first contact with each in every new period.",
+   "v": "Втрое больше EP за первый контакт с каждым соперничающим царством, и снова за первый контакт с каждым в каждом новом периоде."
+  },
+  {
+   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "На клетках с рекой: без содержания в EP, а группа, начавшая там ход, получает 2 действия сверху."
+  },
+  {
+   "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
+   "v": "Если один из ваших видов уже эволюционировал в этот ход, каждая следующая эволюция из этого вида в тот же ход не стоит EP."
+  },
+  {
+   "k": "Met {1} again in a new period (+{0} EP)",
+   "v": "Снова встреча с {1} в новом периоде (+{0} EP)"
+  },
+  {
+   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
+   "v": "Ваши виды из периодов раньше текущего не требуют содержания в EP, и эволюция из них не стоит EP; но ни один вид прежнего периода нельзя вернуть «Возвращением»."
   }
  ]
 }

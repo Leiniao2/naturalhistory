@@ -20274,7 +20274,7 @@
   },
   {
    "k": "Rhynie Chert",
-   "v": "ライニー・チャート"
+   "v": "ライニーチャート"
   },
   {
    "k": "Rhyniella",
@@ -41447,6 +41447,38 @@
   {
    "k": "Gives: {0}",
    "v": "効果：{0}"
+  },
+  {
+   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
+   "v": "氷の下の海（凍った海、または氷床のそばの海）：EP の維持費なし、防御 +25%。"
+  },
+  {
+   "k": "On dry land: no EP upkeep, +25% attack.",
+   "v": "乾いた陸地：EP の維持費なし、攻撃 +25%。"
+  },
+  {
+   "k": "In salt water, reproducing costs 75% less EP.",
+   "v": "塩水では、繁殖の EP が 75% 安い。"
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm, and again for the first contact with each in every new period.",
+   "v": "各ライバル勢力との初接触で得る EP が 3 倍になり、新しい時代ごとに各勢力との初接触でもう一度得られる。"
+  },
+  {
+   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "川のあるタイル：EP の維持費なし、そこでターンを始めた群れは行動 +2。"
+  },
+  {
+   "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
+   "v": "あなたの種がこのターンに一度進化すると、同じターン中のその種からのさらなる進化は EP がかからない。"
+  },
+  {
+   "k": "Met {1} again in a new period (+{0} EP)",
+   "v": "新しい時代に{1}と再会（+{0} EP）"
+  },
+  {
+   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
+   "v": "現在の時代より前に現れたあなたの種は EP の維持費がかからず、そこからの進化も EP がかからない。ただし、前の時代の種は「再現」で呼び戻せない。"
   }
  ]
 }

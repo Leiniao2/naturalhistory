@@ -38895,6 +38895,38 @@
   {
    "k": "Gives: {0}",
    "v": "Gibt: {0}"
+  },
+  {
+   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
+   "v": "Im Meer unter Eis (zugefroren oder neben einem Eisschild): kein EP-Unterhalt, +25 % Verteidigung."
+  },
+  {
+   "k": "On dry land: no EP upkeep, +25% attack.",
+   "v": "Auf trockenem Land: kein EP-Unterhalt, +25 % Angriff."
+  },
+  {
+   "k": "In salt water, reproducing costs 75% less EP.",
+   "v": "In Salzwasser kostet Fortpflanzen 75 % weniger EP."
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm, and again for the first contact with each in every new period.",
+   "v": "Dreifache EP für den ersten Kontakt mit jedem rivalisierenden Reich, und erneut für den ersten Kontakt mit jedem in jedem neuen Zeitalter."
+  },
+  {
+   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "Auf Feldern mit Fluss: kein EP-Unterhalt, und eine Gruppe, die ihren Zug dort beginnt, hat 2 Aktionen mehr."
+  },
+  {
+   "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
+   "v": "Hat sich eine deiner Arten in dieser Runde entwickelt, kostet jede weitere Entwicklung aus dieser Art in derselben Runde keine EP."
+  },
+  {
+   "k": "Met {1} again in a new period (+{0} EP)",
+   "v": "{1} in einem neuen Zeitalter wieder getroffen (+{0} EP)"
+  },
+  {
+   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
+   "v": "Deine Arten aus früheren Zeitaltern als dem jetzigen kosten keinen EP-Unterhalt, und Entwicklungen aus ihnen kosten keine EP; aber keine Art eines früheren Zeitalters kann mit Wiedererscheinen zurückgeholt werden."
   }
  ]
 }

@@ -43763,6 +43763,38 @@
   {
    "k": "Each one brought about counts toward Living Wonders: {0} win the game",
    "v": "每触发一个都计入唯美生命：{0} 个即获胜"
+  },
+  {
+   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
+   "v": "在冰下海域（封冻海面，或冰盖旁的海）：不消耗 EP 维护费，防御 +25%。"
+  },
+  {
+   "k": "On dry land: no EP upkeep, +25% attack.",
+   "v": "在干燥陆地上：不消耗 EP 维护费，攻击 +25%。"
+  },
+  {
+   "k": "In salt water, reproducing costs 75% less EP.",
+   "v": "在盐水中，繁殖消耗的 EP −75%。"
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm, and again for the first contact with each in every new period.",
+   "v": "与每个对手势力首次接触获得的 EP 变为三倍；每进入一个新时期，与每个对手的首次接触都会再得一次。"
+  },
+  {
+   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "在有河流的格：不消耗 EP 维护费，从那里开始回合的群体行动 +2。"
+  },
+  {
+   "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
+   "v": "你的某个物种本回合进化过一次后，同一回合内该物种的后续进化都不消耗 EP。"
+  },
+  {
+   "k": "Met {1} again in a new period (+{0} EP)",
+   "v": "在新时期再次遇到{1}（+{0} EP）"
+  },
+  {
+   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
+   "v": "你那些出现于当前时期以前的物种不消耗 EP 维护费，从它们进化也不消耗 EP；但不能用“再现”召回任何以前时期的物种。"
   }
  ]
 }

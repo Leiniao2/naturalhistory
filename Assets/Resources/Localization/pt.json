@@ -39235,6 +39235,38 @@
   {
    "k": "Gives: {0}",
    "v": "Dá: {0}"
+  },
+  {
+   "k": "In the sea under ice (frozen over, or beside an ice sheet): no EP upkeep, +25% defense.",
+   "v": "No mar sob o gelo (congelado, ou junto a um manto de gelo): sem manutenção de EP, +25% de defesa."
+  },
+  {
+   "k": "On dry land: no EP upkeep, +25% attack.",
+   "v": "Em terra seca: sem manutenção de EP, +25% de ataque."
+  },
+  {
+   "k": "In salt water, reproducing costs 75% less EP.",
+   "v": "Em água salgada, reproduzir custa 75% menos EP."
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm, and again for the first contact with each in every new period.",
+   "v": "O triplo de EP pelo primeiro contato com cada reino rival, e de novo pelo primeiro contato com cada um em cada novo período."
+  },
+  {
+   "k": "On tiles with a river: no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "Em casas com rio: sem manutenção de EP, e um grupo que começa o turno ali tem 2 ações a mais."
+  },
+  {
+   "k": "Once one of your species has evolved this turn, every further evolution from that species the same turn costs no EP.",
+   "v": "Depois que uma das suas espécies evoluiu neste turno, cada evolução seguinte a partir dessa espécie no mesmo turno não custa EP."
+  },
+  {
+   "k": "Met {1} again in a new period (+{0} EP)",
+   "v": "Reencontro com {1} em um novo período (+{0} EP)"
+  },
+  {
+   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
+   "v": "Suas espécies de períodos anteriores ao atual não têm manutenção de EP, e evoluir a partir delas não custa EP; mas nenhuma espécie de um período anterior pode voltar com Reaparecer."
   }
  ]
 }
