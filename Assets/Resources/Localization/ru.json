@@ -33150,7 +33150,7 @@
   },
   {
    "k": "cliffs and canyons",
-   "v": "обрывы и каньоны"
+   "v": "обрывами и каньонами"
   },
   {
    "k": "{0} of yours",
@@ -33750,15 +33750,15 @@
   },
   {
    "k": "plains",
-   "v": "равнины"
+   "v": "равнинами"
   },
   {
    "k": "steppe",
-   "v": "степь"
+   "v": "степью"
   },
   {
    "k": "savanna",
-   "v": "саванна"
+   "v": "саванной"
   },
   {
    "k": "Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
@@ -40230,15 +40230,15 @@
   },
   {
    "k": "the seabed",
-   "v": "морское дно"
+   "v": "морским дном"
   },
   {
    "k": "lakebeds",
-   "v": "дно озёр"
+   "v": "дном озёр"
   },
   {
    "k": "the open sea",
-   "v": "открытое море"
+   "v": "открытым морем"
   },
   {
    "k": "{0} died out: your EP is below 0 and the upkeep of your animals is more than you earn.",
@@ -40639,6 +40639,30 @@
   {
    "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
    "v": "Уничтожение биопостройки другого игрока или снос биопостройки или центра обитания, отнятых у другого игрока, приносит дополнительную случайную награду, как встреча с новым царством."
+  },
+  {
+   "k": "On {0}: {1}",
+   "v": "Рядом с {0}: {1}"
+  },
+  {
+   "k": "Attacks {0}% harder",
+   "v": "Атакует на {0}% сильнее"
+  },
+  {
+   "k": "+{0} action on a turn it starts there",
+   "v": "+{0} действие в ход, начатый там"
+  },
+  {
+   "k": "+{0} actions on a turn it starts there",
+   "v": "+{0} действия в ход, начатый там"
+  },
+  {
+   "k": "tundra",
+   "v": "тундрой"
+  },
+  {
+   "k": "rainforest",
+   "v": "тропическим лесом"
   }
  ]
 }

@@ -235,7 +235,7 @@ namespace NaturalHistory.UI
             if (n.prerequisites is { Count: > 0 })
                 lines.Add(Loc.F("Needs: {0}", string.Join(", ", n.prerequisites.Select(id => Loc.T(tree.Get(id)?.displayName ?? id)))));
             if (n.cost <= 0 && (n.prerequisites == null || n.prerequisites.Count == 0)) lines.Add(Loc.T("Every species that can have it starts with it"));
-            var does = TraitBonuses.EffectLines(n.effects);
+            var does = TraitBonuses.EffectLines(n);
             if (n.bonus != null)
             {
                 // before the period's factor, which raises every species' stats

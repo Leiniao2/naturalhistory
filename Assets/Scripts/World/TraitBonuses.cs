@@ -34,6 +34,8 @@ namespace NaturalHistory.World
         private static readonly Dictionary<(int player, string species), (int version, CombatStats bonus)> cache = new();
         private static readonly Dictionary<(int player, string species), (int version, TraitEffects effects)> effectCache = new();
         private static readonly TraitEffects None = new();
+        // the items of a player's species whose effects hold only on some ground (TreeNodeDefinition.at)
+        private static readonly Dictionary<(int player, string species), (int version, List<TreeNodeDefinition> nodes)> placedCache = new();
 
         // Caps on the summed effects. Harder blows (attackBoost) and less damage taken (guard,
         // homeGuard, friendGuard) have none: the shares of less damage multiply (Add), so they never
@@ -41,7 +43,7 @@ namespace NaturalHistory.World
         private const float MaxHeal = 0.3f, MaxFieldHeal = 0.15f, MaxResist = 0.8f, MaxCounterResist = 0.5f,
                             MaxCounterBoost = 1f, MaxKillHeal = 0.5f, MaxKillEp = 1f, MaxBreedDiscount = 1f,
                             MaxEvolveDiscount = 0.5f;
-        private const int MaxBreedCooldown = 2, MaxVision = 2;
+        private const int MaxBreedCooldown = 2, MaxVision = 2, MaxStartMoves = 2;
 
         // What `owner`'s items of `def` do for its groups; wild groups (no owner) have the wild's
         // items of their species (EvolutionManager.WildPlayer)
@@ -55,9 +57,14 @@ namespace NaturalHistory.World
             var items = Effects(g.Definition, g.Owner);
             var realm = RealmAbilities.For(g);
             var work = Bioworks.EffectsFor(g); // its owner's biowork on its tile (a tube reef, a crinoid garden...)
-            if (realm == null && work == null) return items;
+            var placed = Placed(g.Definition, g.Owner?.Index ?? EvolutionManager.WildPlayer);
+            bool here = false;
+            if (placed != null && g.Cell != null)
+                foreach (var n in placed) if (OnPlace(g.Cell, n.at)) { here = true; break; }
+            if (realm == null && work == null && !here) return items;
             var sum = new TraitEffects();
             Add(sum, items);
+            if (here) foreach (var n in placed) if (OnPlace(g.Cell, n.at)) Add(sum, n.effects); // its items that hold on this ground
             if (realm != null) Add(sum, realm);
             if (work != null) Add(sum, work);
             Cap(sum);
@@ -77,12 +84,36 @@ namespace NaturalHistory.World
             var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
             if (progression != null && traits != null)
             {
-                foreach (var id in traits.functions) Add(sum, progression.Morphology.Get(id)?.effects);
-                foreach (var id in traits.behaviors) Add(sum, progression.Ethology.Get(id)?.effects);
+                foreach (var id in traits.functions) AddUnplaced(sum, progression.Morphology.Get(id));
+                foreach (var id in traits.behaviors) AddUnplaced(sum, progression.Ethology.Get(id));
             }
             Cap(sum);
             effectCache[key] = (Version, sum);
             return sum;
+        }
+
+        private static void AddUnplaced(TraitEffects sum, TreeNodeDefinition node)
+        {
+            if (node != null && (node.at == null || node.at.Count == 0)) Add(sum, node.effects);
+        }
+
+        // The species' items that hold only on some ground (null if none), for Effects(ColonyGroup)
+        private static List<TreeNodeDefinition> Placed(SpeciesDefinition def, int player)
+        {
+            if (def == null) return null;
+            var key = (player, def.id);
+            if (placedCache.TryGetValue(key, out var known) && known.version == Version) return known.nodes;
+            List<TreeNodeDefinition> nodes = null;
+            var progression = ProgressionManager.Instance;
+            var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
+            if (progression != null && traits != null)
+            {
+                void Take(TreeNodeDefinition n) { if (n?.effects != null && n.at is { Count: > 0 }) (nodes ??= new List<TreeNodeDefinition>()).Add(n); }
+                foreach (var id in traits.functions) Take(progression.Morphology.Get(id));
+                foreach (var id in traits.behaviors) Take(progression.Ethology.Get(id));
+            }
+            placedCache[key] = (Version, nodes);
+            return nodes;
         }
 
         private static void Cap(TraitEffects sum)
@@ -99,6 +130,7 @@ namespace NaturalHistory.World
             sum.breedDiscount  = Mathf.Min(sum.breedDiscount, MaxBreedDiscount);
             sum.evolveDiscount = Mathf.Min(sum.evolveDiscount, MaxEvolveDiscount);
             sum.breedCooldown  = Mathf.Min(sum.breedCooldown, MaxBreedCooldown);
+            sum.startMoves     = Mathf.Min(sum.startMoves, MaxStartMoves);
             sum.vision         = Mathf.Min(sum.vision, MaxVision);
         }
 
@@ -134,7 +166,7 @@ namespace NaturalHistory.World
             sum.counterResist += e.counterResist; sum.counterBoost += e.counterBoost;
             sum.killHeal += e.killHeal; sum.killEp += e.killEp;
             sum.breedDiscount += e.breedDiscount; sum.evolveDiscount += e.evolveDiscount;
-            sum.breedCooldown += e.breedCooldown; sum.vision += e.vision; sum.income += e.income; sum.attackBoost += e.attackBoost;
+            sum.breedCooldown += e.breedCooldown; sum.vision += e.vision; sum.income += e.income; sum.attackBoost += e.attackBoost; sum.startMoves += e.startMoves;
             sum.freeHunt |= e.freeHunt; sum.freeBreed |= e.freeBreed; sum.freeEvolve |= e.freeEvolve;
             sum.holdImmune |= e.holdImmune; sum.swallowImmune |= e.swallowImmune; sum.ambushImmune |= e.ambushImmune;
             sum.foundKeeps |= e.foundKeeps; sum.tame |= e.tame; sum.kinGuard |= e.kinGuard; sum.kinStrength |= e.kinStrength;
@@ -191,6 +223,16 @@ namespace NaturalHistory.World
 
         // One item's effects for the cards, one phrase each ("Heals 5% more when resting")
         // brief: the cards' short form of the long rules (hidden by its colours), the rest as they are
+        // An item's: its effects, each "On rivers: ..." when it holds only on some ground (TreeNodeDefinition.at)
+        public static List<string> EffectLines(TreeNodeDefinition node, bool brief = false)
+        {
+            var lines = EffectLines(node?.effects, brief);
+            if (node?.at is not { Count: > 0 }) return lines;
+            var where = PlaceList(node.at);
+            for (int i = 0; i < lines.Count; i++) lines[i] = Loc.F("On {0}: {1}", where, lines[i]);
+            return lines;
+        }
+
         public static List<string> EffectLines(TraitEffects e, bool brief = false)
         {
             var lines = new List<string>();
@@ -206,6 +248,8 @@ namespace NaturalHistory.World
             if (e.friendGuard > 0f)    lines.Add(Loc.F("{0}% less damage taken with a friendly group next to it", P(e.friendGuard)));
             if (e.counterResist > 0f)  lines.Add(Loc.F("{0}% less damage back when it attacks", P(e.counterResist)));
             if (e.counterBoost > 0f)   lines.Add(Loc.F("Counterattacks {0}% harder", P(e.counterBoost)));
+            if (e.attackBoost > 0f)    lines.Add(Loc.F("Attacks {0}% harder", P(e.attackBoost)));
+            if (e.startMoves > 0)      lines.Add(Loc.F(e.startMoves == 1 ? "+{0} action on a turn it starts there" : "+{0} actions on a turn it starts there", e.startMoves));
             if (e.killHeal > 0f)       lines.Add(Loc.F("Heals {0}% of its HP when it wipes out a foe", P(e.killHeal)));
             if (e.killEp > 0f)         lines.Add(Loc.F("{0}% more EP for wiping out a foe", P(e.killEp)));
             if (e.breedDiscount > 0f)  lines.Add(Loc.F("Reproducing costs {0}% less EP", P(e.breedDiscount)));

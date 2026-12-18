@@ -39483,6 +39483,30 @@
   {
    "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
    "v": "Destruir a bioconstrução de outro jogador, ou arrasar uma bioconstrução ou centro de habitat tomado de outro jogador, dá uma recompensa aleatória extra, como encontrar um novo reino."
+  },
+  {
+   "k": "On {0}: {1}",
+   "v": "Em {0}: {1}"
+  },
+  {
+   "k": "Attacks {0}% harder",
+   "v": "Ataca {0}% mais forte"
+  },
+  {
+   "k": "+{0} action on a turn it starts there",
+   "v": "+{0} ação num turno que começa ali"
+  },
+  {
+   "k": "+{0} actions on a turn it starts there",
+   "v": "+{0} ações num turno que começa ali"
+  },
+  {
+   "k": "tundra",
+   "v": "tundra"
+  },
+  {
+   "k": "rainforest",
+   "v": "floresta tropical"
   }
  ]
 }

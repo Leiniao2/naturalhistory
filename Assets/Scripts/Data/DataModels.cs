@@ -96,6 +96,7 @@ namespace NaturalHistory.Data
         public TraitBonus bonus;          // flat stats the player's groups of a species with it gain (World/TraitBonuses); few items have one
         public TraitEffects effects;      // what else it does for them (World/TraitBonuses.Effects); most items have one
         public NaturalHistory.Progression.TreeTask task; // what the species has to do to acquire it (Progression/TreeTasks); null for the free roots
+        public List<string> at;           // where its effects hold (TreeTasks.PlaceIs names: "River", "Desert"...): only for its groups on these tiles; none = everywhere
     }
 
     // What a Functions / Behaviors item does for its species' groups beyond flat stats
@@ -127,7 +128,8 @@ namespace NaturalHistory.Data
         public bool holdImmune;       // can't be held or stunned
         public bool swallowImmune;    // can't be swallowed whole
         public bool ambushImmune;     // can't be ambushed
-        public float attackBoost;     // harder blows (realm abilities only, World/RealmAbilities; Combat.Damage)
+        public float attackBoost;     // harder blows (Combat.Damage; realm abilities, and items with a place)
+        public int startMoves;        // more actions on a turn it starts where the item holds (an item with a place; ColonyGroup.Stats)
         // signature effects (tools/trees/bonuses.py SIGNATURE): rules of their own
         public bool foundKeeps;       // settling a habitat center costs EP (a birth's price) and the group stays (TerritoryManager.Found)
         public List<string> freeMove = new();  // moving onto these tiles (TreeTasks.PlaceIs names) takes no action (MoveRange, ColonyGroup.MoveAlong)

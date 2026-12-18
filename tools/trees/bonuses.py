@@ -16,6 +16,13 @@ in a cave, taming wild neighbours, fighting harder beside their own kind or on t
 breeding every turn, or halving the price of evolving. The free root items (cost 0, every species
 starts with them) give nothing.
 
+The tables below are the starting point. The final word is tools/trees/abilities.json: every item's
+ability as it stands, with where it holds ("at": TreeTasks.PlaceIs names; none = everywhere) and why.
+No two items of a tree may give the same ability: the same effect is allowed again only on other
+ground (an item's place, TreeNodeDefinition.at), which the script checks before it writes anything.
+Flat stats always hold everywhere, so a placed item gives its placed counterpart instead (harder
+attacks, less damage taken, more actions on a turn it starts there).
+
 Edits the two JSON files in place (they are hand-tuned, so build_trees.py isn't re-run); safe to
 run again.   python3 tools/trees/bonuses.py
 """
@@ -516,7 +523,29 @@ EXTRA = {
 }
 
 
+ABILITIES = Path(__file__).resolve().parent / "abilities.json"
+LISTED = {"freeMove", "restoreAt", "upkeepFreeAt", "disasterHalf"}
+SAME_GROUND = {"Jungle": "Rainforest"}  # jungle grows on rainforest: one ground for the check
+
+
+def duplicates(nodes):
+    """Pairs of items of one tree giving the same ability: the same effect (with its list) or flat
+    stat everywhere, or the same effect on ground they share"""
+    seen, out = {}, []
+    for n in nodes:
+        at = {SAME_GROUND.get(p, p) for p in n.get("at") or []}
+        keys = [k + ("=" + ",".join(sorted(v)) if k in LISTED else "") for k, v in (n.get("effects") or {}).items()]
+        keys += ["bonus." + k for k, v in (n.get("bonus") or {}).items() if v]
+        for k in keys:
+            for other, oat in seen.get(k, []):
+                if (not at and not oat) or (at & oat):
+                    out.append(f"{k}: {other} and {n['id']}")
+            seen.setdefault(k, []).append((n["id"], at))
+    return out
+
+
 def main():
+    final = json.loads(ABILITIES.read_text(encoding="utf-8")) if ABILITIES.exists() else {}
     for tree in ("morphology", "ethology"):
         path = DATA / f"{tree}.json"
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -542,6 +571,23 @@ def main():
                 missing.append(n["id"])
             if n["id"] in EXTRA:
                 n["effects"] = {**n.get("effects", {}), **EXTRA[n["id"]]}
+        # the final abilities (abilities.json), each with its place
+        for n in data["nodes"]:
+            n.pop("at", None)
+            a = final.get(tree, {}).get(n["id"])
+            if a is None:
+                continue
+            n.pop("bonus", None)
+            n.pop("effects", None)
+            if a.get("effects"):
+                n["effects"] = a["effects"]
+            if a.get("bonus"):
+                n["bonus"] = a["bonus"]
+            if a.get("at"):
+                n["at"] = a["at"]
+        clash = duplicates(data["nodes"])
+        if clash:
+            raise SystemExit(f"{tree}: the same ability twice (nothing written):\n  " + "\n  ".join(clash))
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(tree, "effects:", effects, "flat stats:", flat, "nothing:", missing)
     known = set()

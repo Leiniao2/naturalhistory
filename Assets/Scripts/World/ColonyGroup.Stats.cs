@@ -193,6 +193,7 @@ namespace NaturalHistory.World
             if ((effects.underMoves && Layer == MapLayer.Under) || (effects.skyMoves && Layer == MapLayer.Sky)
                 || (effects.rainMoves && SkyLayer.Raining(Cell)))
                 ActionsLeft += TraitBonuses.SignatureMoves;
+            ActionsLeft += effects.startMoves; // items that hold where it stands (TreeNodeDefinition.at)
             ActionsLeft += RealmAbilities.PeriodMoves(this) + RealmAbilities.StartMoves(this) + WonderRewards.Actions(Owner); // grande_coupure: the first turns of a new period; amazon_rivers: begun on a river; great_migration
             if (HeldTurns > 0) { HeldTurns--; ActionsLeft = 0; AttacksLeft = 0; }
             float heal = (rested ? (HealPerTurn + effects.heal) * (Abilities.Has(this, Abilities.Regeneration) ? 2f : 1f) : 0f) + effects.fieldHeal;

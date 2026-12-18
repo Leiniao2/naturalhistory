@@ -387,7 +387,7 @@ namespace NaturalHistory.UI
         // era factor included)
         private string BonusText(TreeNodeDefinition node, string separator = "  ·  ", bool brief = false)
         {
-            var parts = World.TraitBonuses.EffectLines(node.effects, brief);
+            var parts = World.TraitBonuses.EffectLines(node, brief);
             var b = World.TraitBonuses.Scaled(node, Progression.Species);
             if (b != null)
             {

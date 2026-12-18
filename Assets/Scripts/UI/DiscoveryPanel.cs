@@ -65,7 +65,7 @@ namespace NaturalHistory.UI
         private void ShowItem(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
         {
             var lines = new List<string> { Loc.T(node.description) };
-            var does = World.TraitBonuses.EffectLines(node.effects);
+            var does = World.TraitBonuses.EffectLines(node);
             var b = World.TraitBonuses.Scaled(node, species);
             if (b != null)
             {

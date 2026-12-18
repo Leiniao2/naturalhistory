@@ -254,7 +254,7 @@ namespace NaturalHistory.Progression
             ["Volcano"] = "volcanoes", ["Geothermal"] = "hot springs", ["Vents"] = "hydrothermal vents",
             ["DeepSeabed"] = "the deep seabed", ["Seabed"] = "the seabed", ["Lakebed"] = "lakebeds", ["SaltWater"] = "the open sea", ["Reef"] = "reefs", ["Wetland"] = "wetlands", ["CoalSwamp"] = "coal swamps",
             ["FreshWater"] = "lakes", ["Oasis"] = "oases", ["BroadleafForest"] = "forests", ["ConiferForest"] = "forests", ["Jungle"] = "forests",
-            ["Plain"] = "plains", ["Steppe"] = "steppe", ["Savanna"] = "savanna",
+            ["Plain"] = "plains", ["Steppe"] = "steppe", ["Savanna"] = "savanna", ["Tundra"] = "tundra", ["Rainforest"] = "rainforest",
         };
 
         // Whether `name` is on `cell`: its ground (the period's or its climate biome), feature or landform,

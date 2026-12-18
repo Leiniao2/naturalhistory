@@ -87,8 +87,12 @@
         "at": "wounded"
       },
       "effects": {
-        "starveResist": 0.25
-      }
+        "starveResist": 0.3
+      },
+      "at": [
+        "Seabed",
+        "DeepSeabed"
+      ]
     },
     {
       "id": "active_predation",
@@ -156,7 +160,10 @@
       },
       "effects": {
         "speciesFinds": true
-      }
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "pursuit_hunting",
@@ -176,9 +183,12 @@
         "count": 1,
         "at": "plains"
       },
-      "bonus": {
-        "attack": 1
-      }
+      "effects": {
+        "attackBoost": 0.15
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "plant_feeding",
@@ -211,8 +221,12 @@
         ]
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.25
+      },
+      "at": [
+        "Wetland",
+        "CoalSwamp"
+      ]
     },
     {
       "id": "silk_traps",
@@ -281,7 +295,12 @@
       },
       "effects": {
         "freeHunt": true
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "pack_hunting",
@@ -332,8 +351,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.15
-      }
+        "startMoves": 1
+      },
+      "at": [
+        "Rainforest"
+      ]
     },
     {
       "id": "fruit_eating",
@@ -358,8 +380,12 @@
         ]
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.25
+      },
+      "at": [
+        "Jungle",
+        "BroadleafForest"
+      ]
     },
     {
       "id": "food_caching",
@@ -434,8 +460,12 @@
         ]
       },
       "effects": {
-        "starveResist": 0.25
-      }
+        "starveResist": 0.3
+      },
+      "at": [
+        "Steppe",
+        "Savanna"
+      ]
     },
     {
       "id": "tool_use",
@@ -478,8 +508,11 @@
         "at": "dry"
       },
       "effects": {
-        "counterResist": 0.25
-      }
+        "counterResist": 0.3
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "withdrawal",
@@ -592,7 +625,7 @@
         "at": "rough"
       },
       "effects": {
-        "heal": 0.05
+        "holdImmune": true
       }
     },
     {
@@ -617,9 +650,11 @@
         ]
       },
       "effects": {
-        "guard": 0.1,
-        "forestCloak": true
-      }
+        "cloak": true
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "startle_escape",
@@ -644,7 +679,10 @@
       },
       "effects": {
         "ambushImmune": true
-      }
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "playing_dead",
@@ -666,7 +704,12 @@
       },
       "effects": {
         "swallowImmune": true
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "eyespot_display",
@@ -687,8 +730,13 @@
         "at": "hungry"
       },
       "effects": {
-        "guard": 0.1
-      }
+        "guard": 0.15
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "group_vigilance",
@@ -714,7 +762,10 @@
       },
       "effects": {
         "ambushImmune": true
-      }
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "mobbing",
@@ -739,7 +790,11 @@
       },
       "effects": {
         "kinStrength": true
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "distraction_display",
@@ -763,8 +818,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "stotting",
@@ -788,8 +846,11 @@
         ]
       },
       "effects": {
-        "guard": 0.15
-      }
+        "guard": 0.2
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "selfish_herd",
@@ -888,8 +949,11 @@
         "at": "crowd"
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "egg_guarding",
@@ -914,7 +978,10 @@
       },
       "effects": {
         "homeFury": true
-      }
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "sperm_competition",
@@ -939,7 +1006,10 @@
       },
       "effects": {
         "evolveHalf": true
-      }
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "courtship",
@@ -963,8 +1033,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "nuptial_gifts",
@@ -985,8 +1058,11 @@
         "at": "crowd"
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "female_choice",
@@ -1038,8 +1114,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Rainforest"
+      ]
     },
     {
       "id": "feeding_young",
@@ -1060,8 +1139,11 @@
         "at": "home"
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "ConiferForest"
+      ]
     },
     {
       "id": "pair_bonds",
@@ -1089,7 +1171,10 @@
       },
       "effects": {
         "breedCooldown": 1
-      }
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "leks",
@@ -1110,9 +1195,11 @@
         "at": "plains"
       },
       "effects": {
-        "evolveDiscount": 0.05,
-        "breedDiscount": 0.1
-      }
+        "breedDiscount": 0.15
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "biparental_care",
@@ -1162,8 +1249,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "Lakebed"
+      ]
     },
     {
       "id": "alloparenting",
@@ -1185,7 +1275,10 @@
       },
       "effects": {
         "kinBreedRefund": true
-      }
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "brood_parasitism",
@@ -1232,8 +1325,11 @@
         "at": "crowd"
       },
       "effects": {
-        "evolveDiscount": 0.15
-      }
+        "freeHunt": true
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "aggregation",
@@ -1269,7 +1365,10 @@
       },
       "effects": {
         "kinGuard": true
-      }
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "kin_recognition",
@@ -1295,8 +1394,11 @@
         ]
       },
       "effects": {
-        "friendGuard": 0.1
-      }
+        "friendGuard": 0.15
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "family_groups",
@@ -1340,7 +1442,12 @@
       },
       "effects": {
         "kinGuard": true
-      }
+      },
+      "at": [
+        "Plain",
+        "Steppe",
+        "Savanna"
+      ]
     },
     {
       "id": "eusociality",
@@ -1385,7 +1492,11 @@
       },
       "effects": {
         "kinStrength": true
-      }
+      },
+      "at": [
+        "Jungle",
+        "Rainforest"
+      ]
     },
     {
       "id": "social_hierarchy",
@@ -1409,8 +1520,11 @@
         ]
       },
       "effects": {
-        "heal": 0.05
-      }
+        "heal": 0.1
+      },
+      "at": [
+        "FreshWater"
+      ]
     },
     {
       "id": "cooperative_breeding",
@@ -1457,7 +1571,10 @@
       },
       "effects": {
         "kinBreedRefund": true
-      }
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "social_grooming",
@@ -1478,8 +1595,12 @@
         "at": "crowd"
       },
       "effects": {
-        "heal": 0.05
-      }
+        "heal": 0.1
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "superorganism",
@@ -1499,8 +1620,12 @@
         "count": 7
       },
       "effects": {
-        "tame": true
-      }
+        "kinGuard": true
+      },
+      "at": [
+        "Jungle",
+        "Rainforest"
+      ]
     },
     {
       "id": "coalitions",
@@ -1522,7 +1647,10 @@
       },
       "effects": {
         "tame": true
-      }
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "fission_fusion",
@@ -1544,7 +1672,10 @@
       },
       "effects": {
         "foundKeeps": true
-      }
+      },
+      "at": [
+        "Jungle"
+      ]
     },
     {
       "id": "reciprocal_altruism",
@@ -1565,8 +1696,12 @@
         "at": "hungry"
       },
       "effects": {
-        "starveResist": 0.25
-      }
+        "starveResist": 0.3
+      },
+      "at": [
+        "Cave",
+        "Karst"
+      ]
     },
     {
       "id": "mixed_species_flocks",
@@ -1591,7 +1726,10 @@
       },
       "effects": {
         "tame": true
-      }
+      },
+      "at": [
+        "Rainforest"
+      ]
     },
     {
       "id": "matriarchs",
@@ -1615,8 +1753,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.25
-      }
+        "disasterResist": 0.3
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "traditions",
@@ -1642,7 +1783,11 @@
       },
       "effects": {
         "evolveHalf": true
-      }
+      },
+      "at": [
+        "Jungle",
+        "Rainforest"
+      ]
     },
     {
       "id": "large_societies",
@@ -1664,7 +1809,7 @@
         "at": "land"
       },
       "effects": {
-        "income": 1
+        "counterBoost": 0.2
       }
     },
     {
@@ -1723,7 +1868,10 @@
       },
       "effects": {
         "kinFury": true
-      }
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "threat_display",
@@ -1747,8 +1895,11 @@
         "or": "defend"
       },
       "effects": {
-        "guard": 0.1
-      }
+        "guard": 0.15
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "submission",
@@ -1769,8 +1920,11 @@
         "at": "wounded"
       },
       "effects": {
-        "guard": 0.1
-      }
+        "guard": 0.15
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "territoriality",
@@ -1812,8 +1966,11 @@
         "count": 3
       },
       "effects": {
-        "counterResist": 0.2
-      }
+        "counterResist": 0.25
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "rival_assessment",
@@ -1834,8 +1991,11 @@
         "at": "hungry"
       },
       "effects": {
-        "counterResist": 0.15
-      }
+        "counterResist": 0.2
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "winner_effect",
@@ -1856,7 +2016,7 @@
         "at": "home"
       },
       "effects": {
-        "killHeal": 0.2
+        "killEp": 0.2
       }
     },
     {
@@ -1881,9 +2041,12 @@
         ],
         "or": "rival"
       },
-      "bonus": {
-        "attack": 1
-      }
+      "effects": {
+        "attackBoost": 0.15
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "dear_enemy",
@@ -1928,11 +2091,9 @@
         ],
         "or": "rival"
       },
-      "bonus": {
-        "attack": 1
-      },
       "effects": {
-        "mountainClimb": true
+        "mountainClimb": true,
+        "attackBoost": 0.1
       }
     },
     {
@@ -1976,8 +2137,11 @@
         "at": "hungry"
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.3
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "harems",
@@ -1999,7 +2163,10 @@
       },
       "effects": {
         "breedCooldown": 1
-      }
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "infanticide",
@@ -2021,7 +2188,10 @@
       },
       "effects": {
         "kinFury": true
-      }
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "antler_tournaments",
@@ -2045,9 +2215,13 @@
         ],
         "or": "rival"
       },
-      "bonus": {
-        "attack": 1
-      }
+      "effects": {
+        "attackBoost": 0.15
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "rutting_season",
@@ -2069,7 +2243,10 @@
       },
       "effects": {
         "kinFury": true
-      }
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "border_patrols",
@@ -2091,7 +2268,10 @@
       },
       "effects": {
         "kinStrength": true
-      }
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "chemical_signals",
@@ -2127,8 +2307,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "substrate_vibration",
@@ -2181,8 +2364,11 @@
         "or": "reproduce"
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "cloak": true
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "light_signals",
@@ -2206,8 +2392,11 @@
         "or": "reproduce"
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "DeepSeabed"
+      ]
     },
     {
       "id": "stridulation",
@@ -2232,8 +2421,11 @@
         "or": "reproduce"
       },
       "effects": {
-        "breedDiscount": 0.1
-      }
+        "breedDiscount": 0.15
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "display_postures",
@@ -2254,8 +2446,14 @@
         "at": "forest"
       },
       "effects": {
-        "guard": 0.1
-      }
+        "guard": 0.15
+      },
+      "at": [
+        "Canyon",
+        "Mesa",
+        "Danxia",
+        "WhiteCliffs"
+      ]
     },
     {
       "id": "scent_marking",
@@ -2302,8 +2500,12 @@
         "or": "defend"
       },
       "effects": {
-        "friendGuard": 0.1
-      }
+        "friendGuard": 0.15
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "alarm_calls",
@@ -2329,7 +2531,12 @@
       },
       "effects": {
         "ambushImmune": true
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "electric_signals",
@@ -2353,8 +2560,11 @@
         "or": "reproduce"
       },
       "effects": {
-        "friendGuard": 0.1
-      }
+        "friendGuard": 0.15
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "waggle_dance",
@@ -2378,8 +2588,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.25
-      }
+        "starveResist": 0.3
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "learned_song",
@@ -2404,9 +2617,13 @@
         "or": "reproduce"
       },
       "effects": {
-        "evolveDiscount": 0.05,
-        "breedDiscount": 0.1
-      }
+        "speciesFinds": true
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "facial_expressions",
@@ -2430,8 +2647,11 @@
         ]
       },
       "effects": {
-        "friendGuard": 0.1
-      }
+        "friendGuard": 0.15
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "duets",
@@ -2455,8 +2675,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedCooldown": 1
+      },
+      "at": [
+        "Jungle"
+      ]
     },
     {
       "id": "referential_calls",
@@ -2483,7 +2706,10 @@
       "effects": {
         "ambushImmune": true,
         "vision": 1
-      }
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "infrasound",
@@ -2538,8 +2764,11 @@
         "or": "reproduce"
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "gestures",
@@ -2564,8 +2793,12 @@
         "or": "attack"
       },
       "effects": {
-        "evolveDiscount": 0.05
-      }
+        "friendGuard": 0.15
+      },
+      "at": [
+        "Jungle",
+        "Rainforest"
+      ]
     },
     {
       "id": "language",
@@ -2592,7 +2825,7 @@
       },
       "effects": {
         "evolveDiscount": 0.2,
-        "income": 1
+        "tame": true
       }
     },
     {
@@ -2625,8 +2858,11 @@
         "count": 2
       },
       "effects": {
-        "starveResist": 0.1
-      }
+        "starveResist": 0.15
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "home_range",
@@ -2672,8 +2908,11 @@
         ]
       },
       "effects": {
-        "guard": 0.1
-      }
+        "guard": 0.15
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "facing_current",
@@ -2780,7 +3019,10 @@
       },
       "effects": {
         "vision": 1
-      }
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "mass_dispersal",
@@ -2800,9 +3042,12 @@
         "count": 4,
         "at": "away"
       },
-      "bonus": {
-        "moves": 1
-      }
+      "effects": {
+        "startMoves": 1
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "ballooning",
@@ -2821,9 +3066,6 @@
         "kind": "range",
         "count": 2,
         "at": "plains"
-      },
-      "bonus": {
-        "moves": 1
       },
       "effects": {
         "skyAccess": true
@@ -2849,7 +3091,13 @@
       },
       "effects": {
         "groundFinds": true
-      }
+      },
+      "at": [
+        "Canyon",
+        "Mesa",
+        "Danxia",
+        "WhiteCliffs"
+      ]
     },
     {
       "id": "natal_homing",
@@ -2895,7 +3143,10 @@
       },
       "effects": {
         "groundFinds": true
-      }
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "path_integration",
@@ -2920,7 +3171,10 @@
       },
       "effects": {
         "groundFinds": true
-      }
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "star_navigation",
@@ -2942,7 +3196,10 @@
       },
       "effects": {
         "groundFinds": true
-      }
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "ocean_migration",
@@ -2963,8 +3220,11 @@
         "at": "water"
       },
       "effects": {
-        "riverBreedFree": true
-      }
+        "startMoves": 1
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "rafting",
@@ -2988,10 +3248,10 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.2,
         "disasterHalf": [
           "Flood"
-        ]
+        ],
+        "groundFinds": true
       }
     },
     {
@@ -3087,8 +3347,11 @@
         "at": "water"
       },
       "effects": {
-        "homeGuard": 0.15
-      }
+        "homeGuard": 0.2
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "burrow_systems",
@@ -3142,8 +3405,11 @@
         ]
       },
       "effects": {
-        "homeGuard": 0.2
-      }
+        "homeGuard": 0.3
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "rock_boring",
@@ -3167,8 +3433,11 @@
         ]
       },
       "effects": {
-        "underMoves": true
-      }
+        "homeGuard": 0.2
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "burrow_nests",
@@ -3189,9 +3458,11 @@
         "at": "rough"
       },
       "effects": {
-        "underMoves": true,
-        "underAccess": true
-      }
+        "homeGuard": 0.2
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "silk_shelters",
@@ -3216,8 +3487,13 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "nesting",
@@ -3239,8 +3515,11 @@
         "count": 2
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "nest_defence",
@@ -3262,7 +3541,10 @@
       },
       "effects": {
         "homeFury": true
-      }
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "provisioned_cells",
@@ -3282,8 +3564,11 @@
         "count": 3
       },
       "effects": {
-        "breedDiscount": 0.25
-      }
+        "breedDiscount": 0.3
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "incubation",
@@ -3309,7 +3594,10 @@
       },
       "effects": {
         "breedCooldown": 1
-      }
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "colonial_nesting",
@@ -3331,7 +3619,13 @@
       },
       "effects": {
         "kinBreedRefund": true
-      }
+      },
+      "at": [
+        "Canyon",
+        "Mesa",
+        "Danxia",
+        "WhiteCliffs"
+      ]
     },
     {
       "id": "woven_nests",
@@ -3357,8 +3651,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "mud_nests",
@@ -3379,8 +3676,14 @@
         "at": "fresh"
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Canyon",
+        "Mesa",
+        "Danxia",
+        "WhiteCliffs"
+      ]
     },
     {
       "id": "paper_nests",
@@ -3401,8 +3704,13 @@
         "at": "forest"
       },
       "effects": {
-        "homeGuard": 0.15
-      }
+        "homeGuard": 0.2
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "termite_mounds",
@@ -3424,7 +3732,10 @@
       },
       "effects": {
         "homeFury": true
-      }
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "wax_combs",
@@ -3448,8 +3759,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.25
-      }
+        "starveResist": 0.3
+      },
+      "at": [
+        "ConiferForest"
+      ]
     },
     {
       "id": "bubble_nests",
@@ -3473,8 +3787,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "FreshWater"
+      ]
     },
     {
       "id": "bowers",
@@ -3498,8 +3815,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "BroadleafForest"
+      ]
     },
     {
       "id": "dam_building",
@@ -3523,9 +3843,11 @@
         ]
       },
       "effects": {
-        "homeGuard": 0.15,
-        "income": 1
-      }
+        "homeGuard": 0.2
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "self_cleaning",
@@ -3606,8 +3928,11 @@
         "at": "dry"
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "antenna_grooming",
@@ -3632,8 +3957,12 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.1
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "Cave",
+        "Karst"
+      ]
     },
     {
       "id": "scratching",
@@ -3658,8 +3987,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.1
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "skin_rubbing",
@@ -3680,8 +4012,11 @@
         "at": "dry"
       },
       "effects": {
-        "poisonResist": 0.1
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "mud_wallowing",
@@ -3730,8 +4065,11 @@
         "at": "home"
       },
       "effects": {
-        "heal": 0.1
-      }
+        "heal": 0.15
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "panting",
@@ -3752,8 +4090,11 @@
         "at": "dry"
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "preening",
@@ -3777,8 +4118,11 @@
         "or": "heal"
       },
       "effects": {
-        "heal": 0.05
-      }
+        "heal": 0.1
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "huddling",
@@ -3832,9 +4176,12 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.15,
+        "poisonResist": 0.2,
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "dust_bathing",
@@ -3906,8 +4253,12 @@
         "at": "home"
       },
       "effects": {
-        "fungusFood": true
-      }
+        "breedCooldown": 1
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "anting",
@@ -3929,7 +4280,11 @@
       },
       "effects": {
         "poisonResist": 0.15
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "latrines",
@@ -3953,8 +4308,11 @@
         ]
       },
       "effects": {
-        "centerFreeMove": true
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "self_medication",
@@ -3976,7 +4334,11 @@
       },
       "effects": {
         "poisonResist": 0.35
-      }
+      },
+      "at": [
+        "Jungle",
+        "Rainforest"
+      ]
     },
     {
       "id": "quiescence",
@@ -4012,8 +4374,11 @@
         ]
       },
       "effects": {
-        "heal": 0.05
-      }
+        "heal": 0.1
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "shelter_resting",
@@ -4064,8 +4429,11 @@
         ]
       },
       "effects": {
-        "heal": 0.05
-      }
+        "heal": 0.1
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "mucus_cocoon",
@@ -4089,8 +4457,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "deep_sleep",
@@ -4114,8 +4485,12 @@
         ]
       },
       "effects": {
-        "heal": 0.1
-      }
+        "heal": 0.15
+      },
+      "at": [
+        "Cave",
+        "Karst"
+      ]
     },
     {
       "id": "nocturnal_refuge",
@@ -4136,11 +4511,11 @@
         "at": "forest"
       },
       "effects": {
-        "guard": 0.1,
-        "disasterHalf": [
-          "Tornado"
-        ]
-      }
+        "cloak": true
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "roosting",
@@ -4167,8 +4542,14 @@
         ]
       },
       "effects": {
-        "heal": 0.05
-      }
+        "heal": 0.1
+      },
+      "at": [
+        "Canyon",
+        "Mesa",
+        "Danxia",
+        "WhiteCliffs"
+      ]
     },
     {
       "id": "dreaming_sleep",
@@ -4193,8 +4574,12 @@
         "or": "heal"
       },
       "effects": {
-        "evolveDiscount": 0.05
-      }
+        "evolveHalf": true
+      },
+      "at": [
+        "Cave",
+        "Karst"
+      ]
     },
     {
       "id": "half_brain_sleep",
@@ -4219,7 +4604,10 @@
       },
       "effects": {
         "ambushImmune": true
-      }
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "communal_roosts",
@@ -4244,8 +4632,11 @@
         ]
       },
       "effects": {
-        "friendGuard": 0.1
-      }
+        "friendGuard": 0.15
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "hanging_roost",
@@ -4294,8 +4685,11 @@
         ]
       },
       "effects": {
-        "guard": 0.1
-      }
+        "guard": 0.15
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "winter_dens",
@@ -4319,8 +4713,7 @@
         "upkeepFreeAt": [
           "Cave",
           "Mountain"
-        ],
-        "mountainClimb": true
+        ]
       }
     },
     {
@@ -4346,8 +4739,11 @@
         ]
       },
       "effects": {
-        "heal": 0.05
-      }
+        "heal": 0.1
+      },
+      "at": [
+        "Rainforest"
+      ]
     },
     {
       "id": "sleeping_on_the_wing",
@@ -4394,7 +4790,10 @@
       },
       "effects": {
         "ambushImmune": true
-      }
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "rafting_rest",
@@ -4419,8 +4818,11 @@
         ]
       },
       "effects": {
-        "heal": 0.05
-      }
+        "heal": 0.1
+      },
+      "at": [
+        "Coast"
+      ]
     }
   ]
 }

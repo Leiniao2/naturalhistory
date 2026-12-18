@@ -41695,6 +41695,30 @@
   {
    "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
    "v": "他プレイヤーの生物建築を破壊するか、他プレイヤーから奪った生物建築や生息地の中心を取り壊すと、新しい勢力に出会ったときと同じくランダムな報酬をもう一つ得る。"
+  },
+  {
+   "k": "On {0}: {1}",
+   "v": "{0}では：{1}"
+  },
+  {
+   "k": "Attacks {0}% harder",
+   "v": "攻撃が{0}%強くなる"
+  },
+  {
+   "k": "+{0} action on a turn it starts there",
+   "v": "そこでターンを始めると行動 +{0}"
+  },
+  {
+   "k": "+{0} actions on a turn it starts there",
+   "v": "そこでターンを始めると行動 +{0}"
+  },
+  {
+   "k": "tundra",
+   "v": "ツンドラ"
+  },
+  {
+   "k": "rainforest",
+   "v": "熱帯雨林"
   }
  ]
 }

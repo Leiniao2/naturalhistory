@@ -86,8 +86,11 @@
         ]
       },
       "effects": {
-        "counterResist": 0.1
-      }
+        "counterResist": 0.15
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "cephalisation",
@@ -111,8 +114,11 @@
         ]
       },
       "effects": {
-        "evolveDiscount": 0.05
-      }
+        "vision": 1
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "ganglia",
@@ -137,8 +143,11 @@
         ]
       },
       "effects": {
-        "counterResist": 0.1
-      }
+        "counterResist": 0.15
+      },
+      "at": [
+        "DeepSeabed"
+      ]
     },
     {
       "id": "chemoreceptors",
@@ -161,7 +170,10 @@
       },
       "effects": {
         "starveResist": 0.25
-      }
+      },
+      "at": [
+        "DeepSeabed"
+      ]
     },
     {
       "id": "compound_eyes",
@@ -208,9 +220,12 @@
           "Seabed"
         ]
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "camera_eyes",
@@ -252,7 +267,7 @@
         "count": 2
       },
       "effects": {
-        "evolveDiscount": 0.05
+        "freeEvolve": true
       }
     },
     {
@@ -302,7 +317,11 @@
       },
       "effects": {
         "ambushImmune": true
-      }
+      },
+      "at": [
+        "River",
+        "FreshWater"
+      ]
     },
     {
       "id": "myelin",
@@ -323,8 +342,11 @@
         "at": "water"
       },
       "effects": {
-        "counterBoost": 0.2
-      }
+        "counterBoost": 0.25
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "cerebellum",
@@ -345,8 +367,11 @@
         "at": "forest"
       },
       "effects": {
-        "counterResist": 0.15
-      }
+        "counterResist": 0.2
+      },
+      "at": [
+        "Mountain"
+      ]
     },
     {
       "id": "electroreceptors",
@@ -373,8 +398,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.25
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "pallium",
@@ -395,7 +423,7 @@
         "at": "fresh"
       },
       "effects": {
-        "evolveDiscount": 0.05
+        "evolveHalf": true
       }
     },
     {
@@ -461,7 +489,7 @@
         "at": "away"
       },
       "effects": {
-        "evolveDiscount": 0.1
+        "groundFinds": true
       }
     },
     {
@@ -490,7 +518,10 @@
       },
       "effects": {
         "bigGame": true
-      }
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "prefrontal_cortex",
@@ -516,7 +547,7 @@
         "or": "rival"
       },
       "effects": {
-        "evolveDiscount": 0.1
+        "kinStrength": true
       }
     },
     {
@@ -554,8 +585,11 @@
         ]
       },
       "effects": {
-        "heal": 0.03
-      }
+        "heal": 0.05
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "open_circulation",
@@ -579,8 +613,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.15
-      }
+        "starveResist": 0.2
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "closed_circulation",
@@ -600,9 +637,12 @@
         "count": 2,
         "at": "away"
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Vents"
+      ]
     },
     {
       "id": "haemocyanin",
@@ -623,8 +663,11 @@
         "at": "cold"
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "DeepSeabed"
+      ]
     },
     {
       "id": "haemoglobin",
@@ -649,7 +692,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Vents"
+      ]
     },
     {
       "id": "red_blood_cells",
@@ -669,9 +715,12 @@
         "count": 1,
         "at": "cold"
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Mountain"
+      ]
     },
     {
       "id": "two_chambered_heart",
@@ -693,7 +742,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "three_hearts",
@@ -718,8 +770,11 @@
         ]
       },
       "effects": {
-        "fieldHeal": 0.03
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "capillaries",
@@ -741,7 +796,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Mountain"
+      ]
     },
     {
       "id": "blood_clotting",
@@ -788,7 +846,11 @@
       },
       "effects": {
         "poisonResist": 0.25
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "three_chambered_heart",
@@ -810,7 +872,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "coronary_arteries",
@@ -831,8 +896,11 @@
         "at": "rough"
       },
       "effects": {
-        "fieldHeal": 0.03
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "accessory_hearts",
@@ -858,7 +926,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "four_chambered_heart",
@@ -878,9 +949,12 @@
         "count": 2,
         "at": "cold"
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Hill"
+      ]
     },
     {
       "id": "high_blood_pressure",
@@ -903,9 +977,12 @@
           "Mountain"
         ]
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "countercurrent_exchange",
@@ -929,8 +1006,11 @@
         ]
       },
       "effects": {
-        "coldAdapted": true
-      }
+        "starveResist": 0.2
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "diving_reflex",
@@ -954,9 +1034,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.25,
-        "shallowSea": true
-      }
+        "disasterResist": 0.25
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "myoglobin_stores",
@@ -977,8 +1059,11 @@
         "at": "water"
       },
       "effects": {
-        "fieldHeal": 0.03
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "skin_breathing",
@@ -1011,8 +1096,11 @@
         "at": "water"
       },
       "effects": {
-        "heal": 0.03
-      }
+        "heal": 0.05
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "pharyngeal_slits",
@@ -1033,8 +1121,11 @@
         "at": "water"
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.25
+      },
+      "at": [
+        "Vents"
+      ]
     },
     {
       "id": "book_gills",
@@ -1059,8 +1150,11 @@
         ]
       },
       "effects": {
-        "heal": 0.03
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "gill_arches",
@@ -1084,9 +1178,12 @@
           "Prasinophyte"
         ]
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "FreshWater"
+      ]
     },
     {
       "id": "tracheae",
@@ -1112,7 +1209,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "CoalSwamp"
+      ]
     },
     {
       "id": "spiracles",
@@ -1137,8 +1237,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.2
-      }
+        "disasterResist": 0.25
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "book_lungs",
@@ -1160,7 +1263,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "gill_cover",
@@ -1184,8 +1290,11 @@
         ]
       },
       "effects": {
-        "fieldHeal": 0.03
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "FreshWater"
+      ]
     },
     {
       "id": "lungs",
@@ -1208,8 +1317,11 @@
         "at": "fresh"
       },
       "effects": {
-        "disasterResist": 0.2
-      }
+        "disasterResist": 0.25
+      },
+      "at": [
+        "CoalSwamp"
+      ]
     },
     {
       "id": "swim_bladder",
@@ -1230,8 +1342,11 @@
         "at": "fresh"
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.25
+      },
+      "at": [
+        "FreshWater"
+      ]
     },
     {
       "id": "throat_pumping",
@@ -1255,8 +1370,11 @@
         ]
       },
       "effects": {
-        "rainMoves": true
-      }
+        "startMoves": 1
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "larynx",
@@ -1277,8 +1395,11 @@
         "at": "rough"
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Volcano"
+      ]
     },
     {
       "id": "rib_breathing",
@@ -1298,9 +1419,12 @@
         "count": 3,
         "at": "land"
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "diaphragm",
@@ -1322,7 +1446,10 @@
       },
       "effects": {
         "fieldHeal": 0.05
-      }
+      },
+      "at": [
+        "Mountain"
+      ]
     },
     {
       "id": "turbinates",
@@ -1343,8 +1470,11 @@
         "at": "cold"
       },
       "effects": {
-        "coldAdapted": true
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "air_sacs",
@@ -1365,8 +1495,11 @@
         "at": "dry"
       },
       "effects": {
-        "skyMoves": true
-      }
+        "startMoves": 1
+      },
+      "at": [
+        "Mountain"
+      ]
     },
     {
       "id": "plastron_gill",
@@ -1387,8 +1520,11 @@
         "at": "fresh"
       },
       "effects": {
-        "disasterResist": 0.2
-      }
+        "disasterResist": 0.25
+      },
+      "at": [
+        "FreshWater"
+      ]
     },
     {
       "id": "syrinx",
@@ -1410,7 +1546,12 @@
       },
       "effects": {
         "ambushImmune": true
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "labyrinth_organ",
@@ -1436,7 +1577,10 @@
       },
       "effects": {
         "disasterResist": 0.25
-      }
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "blind_gut",
@@ -1468,8 +1612,11 @@
         "count": 1
       },
       "effects": {
-        "starveResist": 0.15
-      }
+        "starveResist": 0.2
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "filter_apparatus",
@@ -1535,8 +1682,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.15
-      }
+        "starveResist": 0.2
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "mandibles",
@@ -1560,9 +1710,12 @@
           "Moss"
         ]
       },
-      "bonus": {
-        "attack": 1
-      }
+      "effects": {
+        "attackBoost": 0.15
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "jaws",
@@ -1622,8 +1775,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.25
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "acid_stomach",
@@ -1644,8 +1800,7 @@
         "at": "bigger"
       },
       "effects": {
-        "killHeal": 0.15,
-        "poisonResist": 0.15
+        "killHeal": 0.15
       }
     },
     {
@@ -1689,8 +1844,11 @@
         "at": "water"
       },
       "effects": {
-        "killHeal": 0.1
-      }
+        "killHeal": 0.15
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "tooth_replacement",
@@ -1711,8 +1869,11 @@
         "at": "wounded"
       },
       "effects": {
-        "counterResist": 0.15
-      }
+        "counterResist": 0.2
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "hindgut_fermentation",
@@ -1742,8 +1903,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.25
-      }
+        "starveResist": 0.3
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "differentiated_teeth",
@@ -1768,8 +1932,11 @@
         ]
       },
       "effects": {
-        "killHeal": 0.1
-      }
+        "killHeal": 0.15
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "venom_glands",
@@ -1790,9 +1957,13 @@
         "at": "bigger"
       },
       "effects": {
-        "poisonResist": 0.25,
+        "poisonResist": 0.3,
         "counterHalf": true
-      }
+      },
+      "at": [
+        "Jungle",
+        "Rainforest"
+      ]
     },
     {
       "id": "secondary_palate",
@@ -1813,8 +1984,11 @@
         "at": "plains"
       },
       "effects": {
-        "starveResist": 0.15
-      }
+        "starveResist": 0.2
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "gastroliths",
@@ -1841,8 +2015,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.25
+      },
+      "at": [
+        "ConiferForest"
+      ]
     },
     {
       "id": "beak",
@@ -1891,8 +2068,11 @@
         "at": "rough"
       },
       "effects": {
-        "starveResist": 0.15
-      }
+        "starveResist": 0.2
+      },
+      "at": [
+        "BroadleafForest"
+      ]
     },
     {
       "id": "dental_batteries",
@@ -1918,8 +2098,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.25
-      }
+        "starveResist": 0.3
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "rumen",
@@ -1982,8 +2165,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "nephridia",
@@ -2008,8 +2194,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.1
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "flame_cells",
@@ -2033,8 +2222,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.1
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "Lakebed"
+      ]
     },
     {
       "id": "ammonia_excretion",
@@ -2055,8 +2247,11 @@
         "at": "water"
       },
       "effects": {
-        "heal": 0.03
-      }
+        "heal": 0.05
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "antennal_glands",
@@ -2077,8 +2272,11 @@
         "at": "water"
       },
       "effects": {
-        "poisonResist": 0.1
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "pronephros",
@@ -2099,8 +2297,11 @@
         "at": "fresh"
       },
       "effects": {
-        "poisonResist": 0.1
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "glomerular_kidney",
@@ -2124,8 +2325,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "FreshWater"
+      ]
     },
     {
       "id": "malpighian_tubules",
@@ -2150,8 +2354,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Steppe"
+      ]
     },
     {
       "id": "gill_salt_cells",
@@ -2175,8 +2382,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.2
-      }
+        "disasterResist": 0.25
+      },
+      "at": [
+        "SaltLake"
+      ]
     },
     {
       "id": "detox_liver",
@@ -2223,8 +2433,11 @@
         "at": "dry"
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "Oasis"
+      ]
     },
     {
       "id": "urea_cycle",
@@ -2248,8 +2461,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "SaltLake"
+      ]
     },
     {
       "id": "rectal_gland",
@@ -2273,8 +2489,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "water_saving_rectum",
@@ -2299,9 +2518,12 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.2,
-        "starveResist": 0.1
-      }
+        "disasterResist": 0.25,
+        "starveResist": 0.15
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "uric_acid",
@@ -2322,8 +2544,11 @@
         "at": "dry"
       },
       "effects": {
-        "desertAdapted": true
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "metanephros",
@@ -2344,8 +2569,11 @@
         "at": "land"
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "salt_glands",
@@ -2370,7 +2598,6 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.2,
         "shallowSea": true
       }
     },
@@ -2393,8 +2620,11 @@
         "at": "dry"
       },
       "effects": {
-        "desertAdapted": true
-      }
+        "heal": 0.05
+      },
+      "at": [
+        "SaltLake"
+      ]
     },
     {
       "id": "desert_kidneys",
@@ -2454,8 +2684,11 @@
         ]
       },
       "effects": {
-        "heal": 0.03
-      }
+        "breedCooldown": 1
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "insulin_signalling",
@@ -2479,8 +2712,11 @@
         ]
       },
       "effects": {
-        "starveResist": 0.2
-      }
+        "starveResist": 0.25
+      },
+      "at": [
+        "Cave"
+      ]
     },
     {
       "id": "moulting_hormone",
@@ -2505,7 +2741,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "pituitary",
@@ -2530,8 +2769,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.25
-      }
+        "breedDiscount": 0.3
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "pineal_clock",
@@ -2556,8 +2798,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "breedCooldown": 1
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "antifreeze_proteins",
@@ -2583,8 +2828,12 @@
         ]
       },
       "effects": {
-        "coldAdapted": true
-      }
+        "heal": 0.05
+      },
+      "at": [
+        "IceSheet",
+        "Tundra"
+      ]
     },
     {
       "id": "thyroid",
@@ -2605,8 +2854,11 @@
         "at": "water"
       },
       "effects": {
-        "fieldHeal": 0.03
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "stress_hormones",
@@ -2648,8 +2900,11 @@
         "count": 3
       },
       "effects": {
-        "breedDiscount": 0.25
-      }
+        "breedDiscount": 0.3
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "juvenile_hormone",
@@ -2674,8 +2929,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "CoalSwamp"
+      ]
     },
     {
       "id": "metamorphosis_hormones",
@@ -2700,8 +2958,11 @@
         ]
       },
       "effects": {
-        "evolveDiscount": 0.1
-      }
+        "breedCooldown": 1
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "aestivation",
@@ -2777,8 +3038,11 @@
         "or": "reproduce"
       },
       "effects": {
-        "breedDiscount": 0.25
-      }
+        "breedDiscount": 0.3
+      },
+      "at": [
+        "FreshWater"
+      ]
     },
     {
       "id": "endothermy_node",
@@ -2800,12 +3064,13 @@
         "count": 4,
         "at": "cold"
       },
-      "bonus": {
-        "hp": 2
-      },
       "effects": {
-        "disasterResist": 0.2
-      }
+        "startMoves": 1
+      },
+      "at": [
+        "IceSheet",
+        "Tundra"
+      ]
     },
     {
       "id": "torpor",
@@ -2851,8 +3116,11 @@
         "at": "cold"
       },
       "effects": {
-        "disasterResist": 0.2
-      }
+        "disasterResist": 0.25
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "oxytocin_bonding",
@@ -2967,8 +3235,11 @@
         "at": "water"
       },
       "effects": {
-        "breedDiscount": 0.25
-      }
+        "breedDiscount": 0.3
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "yolky_eggs",
@@ -2994,8 +3265,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "DeepSeabed"
+      ]
     },
     {
       "id": "regeneration_node",
@@ -3045,7 +3319,10 @@
       },
       "effects": {
         "breedCooldown": 1
-      }
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "spermatophores",
@@ -3070,8 +3347,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "parthenogenesis",
@@ -3119,8 +3399,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "egg_cases",
@@ -3146,8 +3429,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "aquatic_larvae",
@@ -3190,8 +3476,11 @@
         "at": "cold"
       },
       "effects": {
-        "breedDiscount": 0.25
-      }
+        "breedDiscount": 0.3
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "amniotic_egg",
@@ -3214,8 +3503,7 @@
         "at": "land"
       },
       "effects": {
-        "breedDiscount": 0.25,
-        "disasterResist": 0.1
+        "breedDiscount": 0.25
       }
     },
     {
@@ -3237,9 +3525,11 @@
         "at": "forest"
       },
       "effects": {
-        "evolveDiscount": 0.1,
-        "starveResist": 0.1
-      }
+        "starveResist": 0.15
+      },
+      "at": [
+        "Jungle"
+      ]
     },
     {
       "id": "temperature_sex",
@@ -3264,8 +3554,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "hard_eggshell",
@@ -3289,8 +3582,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "Desert"
+      ]
     },
     {
       "id": "mammary_glands",
@@ -3315,8 +3611,11 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.25
-      }
+        "breedDiscount": 0.3
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "placenta",
@@ -3389,7 +3688,7 @@
         "or": "reproduce"
       },
       "effects": {
-        "evolveDiscount": 0.15
+        "kinBreedRefund": true
       }
     },
     {
@@ -3425,8 +3724,11 @@
         "count": 1
       },
       "effects": {
-        "counterResist": 0.1
-      }
+        "counterResist": 0.15
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "segmentation",
@@ -3450,8 +3752,11 @@
         ]
       },
       "effects": {
-        "evolveDiscount": 0.1
-      }
+        "startMoves": 1
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "coelom",
@@ -3475,9 +3780,12 @@
           "Seabed"
         ]
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "exoskeleton",
@@ -3527,8 +3835,11 @@
         ]
       },
       "effects": {
-        "counterBoost": 0.15
-      }
+        "counterBoost": 0.2
+      },
+      "at": [
+        "Seabed"
+      ]
     },
     {
       "id": "notochord",
@@ -3550,9 +3861,12 @@
         "count": 1,
         "at": "home"
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "myomeres",
@@ -3574,8 +3888,11 @@
         "at": "away"
       },
       "effects": {
-        "counterResist": 0.15
-      }
+        "counterResist": 0.2
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "vertebral_column",
@@ -3621,9 +3938,12 @@
         "count": 2,
         "at": "fresh"
       },
-      "bonus": {
-        "moves": 1
-      }
+      "effects": {
+        "startMoves": 1
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "paired_fins",
@@ -3650,8 +3970,11 @@
         ]
       },
       "effects": {
-        "counterResist": 0.15
-      }
+        "counterResist": 0.2
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "endochondral_bone",
@@ -3671,9 +3994,15 @@
         "count": 1,
         "at": "land"
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Canyon",
+        "Mesa",
+        "Danxia",
+        "WhiteCliffs"
+      ]
     },
     {
       "id": "terrestrial_legs",
@@ -3692,9 +4021,12 @@
         "kind": "cross",
         "count": 4
       },
-      "bonus": {
-        "moves": 1
-      }
+      "effects": {
+        "startMoves": 1
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "lobe_fins",
@@ -3717,8 +4049,11 @@
         "at": "fresh"
       },
       "effects": {
-        "evolveDiscount": 0.1
-      }
+        "startMoves": 1
+      },
+      "at": [
+        "Lakebed"
+      ]
     },
     {
       "id": "digits",
@@ -3743,8 +4078,13 @@
         ]
       },
       "effects": {
-        "counterResist": 0.1
-      }
+        "counterResist": 0.15
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest",
+        "Jungle"
+      ]
     },
     {
       "id": "weight_bearing_girdles",
@@ -3764,9 +4104,12 @@
         "count": 3,
         "at": "fresh"
       },
-      "bonus": {
-        "hp": 2
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "insect_wings",
@@ -3795,9 +4138,12 @@
           "Seed fern"
         ]
       },
-      "bonus": {
-        "moves": 1
-      }
+      "effects": {
+        "startMoves": 1
+      },
+      "at": [
+        "CoalSwamp"
+      ]
     },
     {
       "id": "upright_stance",
@@ -3820,7 +4166,10 @@
       },
       "effects": {
         "fieldHeal": 0.05
-      }
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "hollow_bones",
@@ -3862,9 +4211,15 @@
         "kind": "climb",
         "count": 6
       },
-      "bonus": {
-        "moves": 1
-      }
+      "effects": {
+        "startMoves": 1
+      },
+      "at": [
+        "Canyon",
+        "Mesa",
+        "Danxia",
+        "WhiteCliffs"
+      ]
     },
     {
       "id": "phagocytes",
@@ -3901,7 +4256,10 @@
       },
       "effects": {
         "poisonResist": 0.15
-      }
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "pattern_receptors",
@@ -3926,8 +4284,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.1
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "Vents"
+      ]
     },
     {
       "id": "encapsulation",
@@ -3948,8 +4309,11 @@
         "at": "wounded"
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "complement",
@@ -3970,8 +4334,11 @@
         "at": "crowd"
       },
       "effects": {
-        "heal": 0.05
-      }
+        "poisonResist": 0.15
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "melanisation",
@@ -3992,8 +4359,11 @@
         "at": "wounded"
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "CoalSwamp"
+      ]
     },
     {
       "id": "inflammation",
@@ -4014,7 +4384,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Rainforest"
+      ]
     },
     {
       "id": "variable_receptors",
@@ -4038,8 +4411,11 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "DeepSeabed"
+      ]
     },
     {
       "id": "adaptive_immunity",
@@ -4060,8 +4436,11 @@
         "at": "water"
       },
       "effects": {
-        "poisonResist": 0.2
-      }
+        "poisonResist": 0.25
+      },
+      "at": [
+        "Oasis"
+      ]
     },
     {
       "id": "antibodies",
@@ -4082,8 +4461,11 @@
         "at": "crowd"
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "thymus",
@@ -4104,7 +4486,7 @@
         "at": "wounded"
       },
       "effects": {
-        "heal": 0.05
+        "homeGuard": 0.1
       }
     },
     {
@@ -4126,8 +4508,11 @@
         "at": "fresh"
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Lakebed"
+      ]
     },
     {
       "id": "spleen",
@@ -4148,8 +4533,11 @@
         "at": "home"
       },
       "effects": {
-        "fieldHeal": 0.03
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "IceSheet"
+      ]
     },
     {
       "id": "lymphatic_system",
@@ -4175,7 +4563,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "BroadleafForest"
+      ]
     },
     {
       "id": "immune_memory",
@@ -4196,8 +4587,11 @@
         "at": "away"
       },
       "effects": {
-        "poisonResist": 0.2
-      }
+        "poisonResist": 0.25
+      },
+      "at": [
+        "Cave"
+      ]
     },
     {
       "id": "bone_marrow",
@@ -4219,7 +4613,10 @@
       },
       "effects": {
         "heal": 0.05
-      }
+      },
+      "at": [
+        "Cave"
+      ]
     },
     {
       "id": "fever",
@@ -4239,8 +4636,11 @@
         "count": 1
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Geothermal"
+      ]
     },
     {
       "id": "maternal_antibodies",
@@ -4261,8 +4661,11 @@
         "at": "cold"
       },
       "effects": {
-        "breedDiscount": 0.2
-      }
+        "breedDiscount": 0.25
+      },
+      "at": [
+        "Cave"
+      ]
     },
     {
       "id": "lymph_nodes",
@@ -4283,8 +4686,11 @@
         "at": "land"
       },
       "effects": {
-        "fieldHeal": 0.03
-      }
+        "fieldHeal": 0.05
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "germinal_centres",
@@ -4305,8 +4711,11 @@
         "at": "hungry"
       },
       "effects": {
-        "poisonResist": 0.15
-      }
+        "poisonResist": 0.2
+      },
+      "at": [
+        "Tundra"
+      ]
     },
     {
       "id": "epidermis",
@@ -4363,9 +4772,12 @@
         "count": 1,
         "at": "land"
       },
-      "bonus": {
-        "defense": 1
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Coast"
+      ]
     },
     {
       "id": "spines",
@@ -4415,7 +4827,10 @@
       },
       "effects": {
         "cloak": true
-      }
+      },
+      "at": [
+        "Reef"
+      ]
     },
     {
       "id": "dermal_armour",
@@ -4441,9 +4856,12 @@
           "FreshWater"
         ]
       },
-      "bonus": {
-        "defense": 1
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "River"
+      ]
     },
     {
       "id": "placoid_scales",
@@ -4464,8 +4882,11 @@
         "at": "water"
       },
       "effects": {
-        "counterResist": 0.1
-      }
+        "counterResist": 0.15
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "bioluminescence",
@@ -4518,8 +4939,14 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.2
-      }
+        "disasterResist": 0.25
+      },
+      "at": [
+        "Canyon",
+        "Mesa",
+        "Danxia",
+        "WhiteCliffs"
+      ]
     },
     {
       "id": "toxic_skin",
@@ -4542,8 +4969,12 @@
         "at": "fresh"
       },
       "effects": {
-        "poisonResist": 0.2
-      }
+        "counterBoost": 0.25
+      },
+      "at": [
+        "Jungle",
+        "Rainforest"
+      ]
     },
     {
       "id": "keratin_scales",
@@ -4566,12 +4997,13 @@
           "Desert"
         ]
       },
-      "bonus": {
-        "defense": 1
-      },
       "effects": {
-        "disasterResist": 0.1
-      }
+        "disasterResist": 0.15,
+        "guard": 0.1
+      },
+      "at": [
+        "Volcano"
+      ]
     },
     {
       "id": "osteoderms",
@@ -4592,9 +5024,12 @@
         "count": 1,
         "at": "dry"
       },
-      "bonus": {
-        "defense": 1
-      }
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Wetland"
+      ]
     },
     {
       "id": "protofeathers",
@@ -4618,8 +5053,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "ConiferForest"
+      ]
     },
     {
       "id": "fur_and_glands",
@@ -4671,8 +5109,11 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "Mountain"
+      ]
     },
     {
       "id": "structural_colour",
@@ -4696,8 +5137,11 @@
         "or": "reproduce"
       },
       "effects": {
-        "breedDiscount": 0.15
-      }
+        "breedDiscount": 0.2
+      },
+      "at": [
+        "Rainforest"
+      ]
     },
     {
       "id": "horns",
@@ -4717,9 +5161,12 @@
         "count": 2,
         "at": "bigger"
       },
-      "bonus": {
-        "attack": 1
-      }
+      "effects": {
+        "attackBoost": 0.15
+      },
+      "at": [
+        "Plain"
+      ]
     },
     {
       "id": "sweat_glands",
@@ -4740,8 +5187,11 @@
         "at": "plains"
       },
       "effects": {
-        "disasterResist": 0.15
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "Savanna"
+      ]
     },
     {
       "id": "blubber",
@@ -4766,11 +5216,12 @@
       },
       "effects": {
         "starveResist": 0.3,
-        "disasterResist": 0.15,
-        "disasterHalf": [
-          "GlacierCalving"
-        ]
-      }
+        "disasterResist": 0.2
+      },
+      "at": [
+        "IceSheet",
+        "SaltWater"
+      ]
     },
     {
       "id": "quills",
@@ -4792,7 +5243,11 @@
       },
       "effects": {
         "swallowImmune": true
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "warning_colours",
@@ -4820,7 +5275,10 @@
       },
       "effects": {
         "swallowImmune": true
-      }
+      },
+      "at": [
+        "Rainforest"
+      ]
     },
     {
       "id": "countershading",
@@ -4845,7 +5303,10 @@
       },
       "effects": {
         "cloak": true
-      }
+      },
+      "at": [
+        "SaltWater"
+      ]
     },
     {
       "id": "ink_cloud",
@@ -4891,8 +5352,12 @@
         "at": "dry"
       },
       "effects": {
-        "counterBoost": 0.2
-      }
+        "counterBoost": 0.25
+      },
+      "at": [
+        "BroadleafForest",
+        "ConiferForest"
+      ]
     },
     {
       "id": "mimicry",
@@ -4964,7 +5429,10 @@
       },
       "effects": {
         "breedCooldown": 1
-      }
+      },
+      "at": [
+        "DeepSeabed"
+      ]
     },
     {
       "id": "colonial_living",
@@ -5069,8 +5537,12 @@
         "at": "water"
       },
       "effects": {
-        "counterBoost": 0.25
-      }
+        "counterBoost": 0.3
+      },
+      "at": [
+        "River",
+        "FreshWater"
+      ]
     }
   ]
 }
