@@ -39663,6 +39663,22 @@
   {
    "k": "{0} other species: −{1}",
    "v": "{0} autres espèces : −{1}"
+  },
+  {
+   "k": "Biological wonders",
+   "v": "Merveilles biologiques"
+  },
+  {
+   "k": "To bring it about: {0}",
+   "v": "Pour la faire naître : {0}"
+  },
+  {
+   "k": "Each one brought about counts toward Living Wonders: {0} win the game",
+   "v": "Chacune compte pour Merveilles du vivant : {0} font gagner la partie"
+  },
+  {
+   "k": "Gives: {0}",
+   "v": "Donne : {0}"
   }
  ]
 }

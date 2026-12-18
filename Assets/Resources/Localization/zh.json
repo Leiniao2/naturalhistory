@@ -43751,6 +43751,18 @@
   {
    "k": "{0} other species: −{1}",
    "v": "其他 {0} 个物种：−{1}"
+  },
+  {
+   "k": "Biological wonders",
+   "v": "生物奇观"
+  },
+  {
+   "k": "To bring it about: {0}",
+   "v": "达成条件：{0}"
+  },
+  {
+   "k": "Each one brought about counts toward Living Wonders: {0} win the game",
+   "v": "每触发一个都计入唯美生命：{0} 个即获胜"
   }
  ]
 }

@@ -183,6 +183,9 @@ namespace NaturalHistory.UI
         }
 
         // A realm's range map (Resources/UI/Realms/<id>, made by tools/realm_maps), shown whole; none if missing
+        // A biological wonder's painting (Resources/UI/Wonders, as on its screen)
+        public static Picture Wonder(string id) => new($"wonder|{id}", TileView, () => null, $"UI/Wonders/{id}");
+
         public static Picture Realm(string id) => new($"realm|{id}", TileView, () => null, $"UI/Realms/{id}") { Map = true };
 
         // ---------- Rendering ----------

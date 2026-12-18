@@ -41431,6 +41431,22 @@
   {
    "k": "{0} other species: −{1}",
    "v": "ほか {0} 種：−{1}"
+  },
+  {
+   "k": "Biological wonders",
+   "v": "生物の奇観"
+  },
+  {
+   "k": "To bring it about: {0}",
+   "v": "達成条件：{0}"
+  },
+  {
+   "k": "Each one brought about counts toward Living Wonders: {0} win the game",
+   "v": "起こした奇観はすべて生命の奇観に数えられる：{0} 個で勝利"
+  },
+  {
+   "k": "Gives: {0}",
+   "v": "効果：{0}"
   }
  ]
 }

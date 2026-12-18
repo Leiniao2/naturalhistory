@@ -39683,6 +39683,22 @@
   {
    "k": "{0} other species: −{1}",
    "v": "그 밖의 {0}종: −{1}"
+  },
+  {
+   "k": "Biological wonders",
+   "v": "생물 경이"
+  },
+  {
+   "k": "To bring it about: {0}",
+   "v": "달성 조건: {0}"
+  },
+  {
+   "k": "Each one brought about counts toward Living Wonders: {0} win the game",
+   "v": "일으킨 경이는 모두 생명의 경이에 포함된다: {0}개면 승리"
+  },
+  {
+   "k": "Gives: {0}",
+   "v": "효과: {0}"
   }
  ]
 }

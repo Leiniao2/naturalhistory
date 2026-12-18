@@ -40375,6 +40375,22 @@
   {
    "k": "{0} other species: −{1}",
    "v": "Ещё {0} видов: −{1}"
+  },
+  {
+   "k": "Biological wonders",
+   "v": "Биологические чудеса"
+  },
+  {
+   "k": "To bring it about: {0}",
+   "v": "Как его добиться: {0}"
+  },
+  {
+   "k": "Each one brought about counts toward Living Wonders: {0} win the game",
+   "v": "Каждое идёт в счёт Чудес жизни: {0} приносят победу"
+  },
+  {
+   "k": "Gives: {0}",
+   "v": "Даёт: {0}"
   }
  ]
 }

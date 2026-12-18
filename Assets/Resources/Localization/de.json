@@ -38879,6 +38879,22 @@
   {
    "k": "{0} other species: −{1}",
    "v": "{0} weitere Arten: −{1}"
+  },
+  {
+   "k": "Biological wonders",
+   "v": "Biologische Wunder"
+  },
+  {
+   "k": "To bring it about: {0}",
+   "v": "So entsteht es: {0}"
+  },
+  {
+   "k": "Each one brought about counts toward Living Wonders: {0} win the game",
+   "v": "Jedes zählt für Wunder des Lebens: {0} gewinnen das Spiel"
+  },
+  {
+   "k": "Gives: {0}",
+   "v": "Gibt: {0}"
   }
  ]
 }

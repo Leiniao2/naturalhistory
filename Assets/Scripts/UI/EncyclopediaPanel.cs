@@ -17,6 +17,7 @@ namespace NaturalHistory.UI
     // Behaviors items (morphology.json, ethology.json), the game's concepts (GameConcepts, and
     // the loading screen's tips), the geological periods (ages.json), the realms players
     // choose (factions.json: their abilities and iconic animals), the bioworks (bioworks.json),
+    // the biological wonders (wonders.json: what each asks and gives),
     // the natural disasters (NaturalEvents), the ground (Grounds) and the plants (PlantCatalog).
     // Each is a list with a search box over names; where the entries belong to periods (animals,
     // plants) the periods run down the left (each with its entries, and All); the Functions and
@@ -30,10 +31,10 @@ namespace NaturalHistory.UI
     // entry (Linked). It is static: nothing in it depends on the game being played.
     public class EncyclopediaPanel
     {
-        private enum Tab { Animals, Functions, Behaviors, Concepts, Periods, Realms, Bioworks, Disasters, Terrain, Plants }
+        private enum Tab { Animals, Functions, Behaviors, Concepts, Periods, Realms, Bioworks, Wonders, Disasters, Terrain, Plants }
 
         private static readonly string[] TabNames =
-            { "Animals", "Functions", "Behaviors", "Game concepts", "Geological periods", "Realms", "Bioworks", "Natural disasters", "Terrain", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
+            { "Animals", "Functions", "Behaviors", "Game concepts", "Geological periods", "Realms", "Bioworks", "Biological wonders", "Natural disasters", "Terrain", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
 
         // One entry of a tab's list
         private sealed class Entry
@@ -181,6 +182,7 @@ namespace NaturalHistory.UI
                 Tab.Periods   => Periods(),
                 Tab.Realms    => Realms(),
                 Tab.Bioworks  => BioworkEntries(),
+                Tab.Wonders   => WonderEntries(),
                 Tab.Disasters => Disasters(),
                 Tab.Terrain   => Ground(),
                 _             => Plants(),
@@ -369,6 +371,24 @@ namespace NaturalHistory.UI
                 facts = () => BioworkFacts(w), picture = EncyclopediaPictures.Biowork(w),
             })
             .OrderBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        // The biological wonders (Progression/Victory): what each asks of a player, and gives
+        private static List<Entry> WonderEntries() => Victory.AllWonders
+            .Select(w => new Entry
+            {
+                name = Loc.T(w.name), english = w.name, description = Loc.T(w.description),
+                sub = Victory.Goal(w), facts = () => WonderFacts(w), picture = EncyclopediaPictures.Wonder(w.id),
+            })
+            .OrderBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        private static string WonderFacts(WonderDefinition w)
+        {
+            var lines = new List<string> { Loc.F("To bring it about: {0}", Victory.Goal(w)) };
+            var gives = WonderRewards.Text(w);
+            if (!string.IsNullOrEmpty(gives)) lines.Add(Loc.F("Gives: {0}", gives));
+            lines.Add(Loc.F("Each one brought about counts toward Living Wonders: {0} win the game", Victory.WondersToWin));
+            return string.Join("\n", lines);
+        }
 
         private static string Place(string terrain) => terrain == "Land" ? Loc.T("Land") : AnimalPanel.HabitatName(terrain);
 
