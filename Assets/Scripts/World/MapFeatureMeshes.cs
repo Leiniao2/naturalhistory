@@ -34,6 +34,7 @@ namespace NaturalHistory.World
             public Core.GeologicalAge Period; // which trees grow up mountains (MountainTree): none before the Permian
             public bool Table;          // a mesa: a flat top at one height, sheer banded walls down to the ground
             public float TableTop;      // a mesa's top, world height: the same for every tile of one table, so they meet without a step
+            public bool Saddle;         // a volcano's tile: the range comes in over the joined edges and sinks toward the middle, where the cone rises
             public System.Func<Vector2, float> GroundAt; // tile surface at a local point, relative to the tile top
             public System.Func<Vector2, float> Relief;   // 0..1 ruggedness, continuous over the whole map
             public System.Func<Vector2, float> Detail;   // 0..1 smooth small-scale noise for colour variation, also map-wide
@@ -94,6 +95,7 @@ namespace NaturalHistory.World
                 float m = 1f;
                 for (int e = 0; e < 6; e++)
                     if (!site.Joined[e]) m *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(EdgeDistance(e, p) / site.Apothem));
+                if (site.Saddle) m *= Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.05f, 1f, p.magnitude / site.Apothem)); // (1 all along the edges)
                 if (m >= 1f) return 1f;
                 // The foot ends along an irregular line (map-wide noise, so neighbours agree) rather
                 // than tracing the hex outline

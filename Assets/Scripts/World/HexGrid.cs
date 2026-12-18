@@ -408,7 +408,7 @@ namespace NaturalHistory.World
                 SetGroundLook(cell, noiseOffset);
                 cell.SetPlants();
 
-                Mesh mesh   = null;
+                Mesh mesh   = null, saddle = null;
                 bool unique = false;
                 hexStand    = false;
                 switch (cell.Feature)
@@ -416,6 +416,8 @@ namespace NaturalHistory.World
                     case TerrainFeature.Volcano:
                         mesh = Track(MapFeatureMeshes.CreateVolcano(rng, cellSize, R(1.1f, 1.75f), p => LocalGround(cell, p),
                                      MapFeatureMeshes.PickVolcanoForm(rng, ColdPeak(cell, r), false))); unique = true; others++;
+                        saddle = CreateMountainFor(cell, r, rng, age, saddle: true); // joined to the mountains or volcanoes beside it
+                        if (saddle != null) Track(saddle);
                         break;
                     case TerrainFeature.ConiferForest:   mesh = Forest(cell, "Conifer",   conifers);  forests++; break;
                     case TerrainFeature.BroadleafForest: mesh = Forest(cell, "Broadleaf", broadleaf); forests++; break;
@@ -475,6 +477,7 @@ namespace NaturalHistory.World
                 // ridges, so they keep their orientation and colour (it varies inside the mesh)
                 if (unique) { yaw = 0f; tint = Color.white; }
                 var feature = AddFeatureObject(cell, mesh, yaw, scale, tint);
+                if (saddle != null) AddFeatureObject(cell, saddle, 0f, Vector3.one, Color.white);
                 if (!unique) MarkPlantProp(cell, feature, under: false); // plants, reefs, details (a habitat grove may stand in for them)
                 if (cell.Feature == TerrainFeature.Volcano && Application.isPlaying)
                     feature.AddComponent<VolcanoSmoke>().Init(cellSize, WorldSeed ^ (q * 7919 + r * 104729));
@@ -491,7 +494,9 @@ namespace NaturalHistory.World
         // colour comes from the land around (red sandstone near deserts, blue-grey near ice,
         // grey/brown elsewhere) and snow from latitude; both ease to the pair's shared value at each
         // edge. Trees only where the land around is green and the period has upland trees.
-        private Mesh CreateMountainFor(HexCell cell, int row, System.Random rng, GeologicalAge age)
+        // saddle: for a volcano's tile, only the range coming in from the mountains and volcanoes beside
+        // it, up to the foot of its cone (null if none is joined to it)
+        private Mesh CreateMountainFor(HexCell cell, int row, System.Random rng, GeologicalAge age, bool saddle = false)
         {
             var (_, _, _, green) = Surroundings(cell);
             bool icy  = cell.Terrain.kind == TerrainKind.IceSheet;
@@ -524,6 +529,11 @@ namespace NaturalHistory.World
                 site.Joined[e]   = InSameMassif(cell, n);
                 site.EdgeRock[e] = site.Joined[e] ? (site.Rock + MountainRock(n)) * 0.5f : site.Rock;
                 site.EdgeSnow[e] = site.Joined[e] ? (site.Snow + MountainSnow(n)) * 0.5f : site.Snow;
+            }
+            if (saddle)
+            {
+                if (System.Array.IndexOf(site.Joined, true) < 0) return null;
+                site.Saddle = true;
             }
             return MapFeatureMeshes.CreateMassif(rng, cellSize, site);
         }
@@ -565,9 +575,10 @@ namespace NaturalHistory.World
             return highest + MapFeatureMeshes.MassifHeight * cellSize * (low * 2 >= seen.Count ? 0.24f : 0.62f);
         }
 
-        // Volcanoes stand alone; other neighbouring mountains are one massif.
+        // Neighbouring mountains are one massif; a volcano joins the range too (its tile carries the
+        // range up to the foot of its cone, CreateMountainFor saddle), and so do volcanoes side by side.
         private static bool InSameMassif(HexCell a, HexCell b) =>
-            b != null && a.IsMountain && b.IsMountain && a.Feature != TerrainFeature.Volcano && b.Feature != TerrainFeature.Volcano
+            b != null && a.IsMountain && b.IsMountain
             && (a.Feature == TerrainFeature.Mesa) == (b.Feature == TerrainFeature.Mesa); // a mesa's table ends in its own cliff
 
         // Snow line (fraction of the massif height from the top): low on ice sheets; elsewhere from how

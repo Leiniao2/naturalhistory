@@ -124,32 +124,88 @@ namespace NaturalHistory.World
                     var radial = new Vector3(p.x - c.at.x, 0f, p.z - c.at.z);
                     if (radial.sqrMagnitude > 1e-8f)
                         p += radial.normalized * (n1 * 0.09f + n2 * 0.05f) * c.radius * 1.7f * rough;
-                    p.y += (n1 * 0.03f + n2 * 0.045f + Range(rng, -0.012f, 0.012f)) * h * rough;
+                    p.y += (n1 * 0.03f + n2 * 0.045f) * h * rough;
                     g[k, i] = p;
                 }
             }
 
-            // flat-shaded facets: ash and scree on gentle ground, bare rock on steep faces and toward
-            // the summit, in noisy patches; snow above the snowline on all but the steepest faces
-            Color Face(Vector3 p0, Vector3 p1, Vector3 p2)
+            // ease out the point-to-point jitter (twice over, ring by ring), keeping the broad ridges,
+            // gullies and noise above: otherwise each bump shows as a facet even when smooth-shaded
+            var smooth = new Vector3[sides];
+            for (int pass = 0; pass < 2; pass++)
+            for (int k = 1; k < rings; k++)
             {
-                var m  = (p0 + p1 + p2) / 3f;
-                float t  = Mathf.Clamp01((m.y - c.at.y) / Mathf.Max(h, 1e-4f));
-                float up = FaceUp(p0, p1, p2, below);
-                float patch = Mathf.PerlinNoise(seed + m.x / size * 6f, seed - m.z / size * 6f);
-                var ground = t < 0.25f ? c.ash : Color.Lerp(c.ash, c.rock, Mathf.InverseLerp(0.25f, 0.7f, t + (patch - 0.5f) * 0.3f));
-                var col = Color.Lerp(ground, c.rock * 0.85f, Mathf.InverseLerp(0.75f, 0.35f, up));
-                if (patch > 0.68f && up > 0.6f) col = Color.Lerp(col, c.ash * 1.15f, 0.5f);
-                if (t + (patch - 0.5f) * 0.25f > c.snowline && up > 0.4f) col = Color.Lerp(Snow, Snow * 0.88f, patch);
-                if (c.cover is Color cov && up > 0.62f) col = Color.Lerp(cov, cov * 0.8f, patch);
-                return Shade(rng, col, 0.08f) * Mathf.Lerp(0.82f, 1.04f, up);
+                for (int i = 0; i < sides; i++)
+                    smooth[i] = (g[k, (i + sides - 1) % sides] + 2f * g[k, i] + g[k, (i + 1) % sides]
+                                 + g[k - 1, i] * 0.5f + g[k + 1, i] * 0.5f) / 5f;
+                for (int i = 0; i < sides; i++)
+                {
+                    // keep the ring's height (its profile), smooth its outline and its bumps
+                    var q = g[k, i];
+                    g[k, i] = new Vector3(Mathf.Lerp(q.x, smooth[i].x, 0.7f), Mathf.Lerp(q.y, smooth[i].y, 0.5f), Mathf.Lerp(q.z, smooth[i].z, 0.7f));
+                }
+            }
+
+            // smooth-shaded slopes (as the mountain ranges, CreateMassif): each grid point gets the
+            // normal of the surface around it and a colour from smooth noise, never a random shade
+            // per triangle, so the cone reads as one landform rather than a mosaic of facets. Ash and
+            // scree on gentle ground, bare rock on steep faces and toward the summit, in soft
+            // patches; snow above the snowline on all but the steepest faces
+            var nrm = new Vector3[rings + 1, sides];
+            for (int k = 0; k < rings; k++)
+            for (int i = 0; i < sides; i++)
+            {
+                int j = (i + 1) % sides;
+                void Accumulate(Vector3 p0, Vector3 p1, Vector3 p2, int k0, int i0, int k1, int i1, int k2, int i2)
+                {
+                    var fn = Vector3.Cross(p1 - p0, p2 - p0);
+                    if (Vector3.Dot(fn, (p0 + p1 + p2) / 3f - below) < 0f) fn = -fn;
+                    nrm[k0, i0] += fn; nrm[k1, i1] += fn; nrm[k2, i2] += fn;
+                }
+                Accumulate(g[k, i], g[k, j], g[k + 1, j], k, i, k, j, k + 1, j);
+                Accumulate(g[k, i], g[k + 1, j], g[k + 1, i], k, i, k + 1, j, k + 1, i);
+            }
+            static float Step(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
+            Color ColorAt(Vector3 p, float up)
+            {
+                float t  = Mathf.Clamp01((p.y - c.at.y) / Mathf.Max(h, 1e-4f));
+                float patch = Mathf.PerlinNoise(seed + p.x / size * 6f, seed - p.z / size * 6f);
+                float fine  = Mathf.PerlinNoise(seed * 0.6f + p.x / size * 17f, seed + p.z / size * 17f);
+                var ground = Color.Lerp(c.ash, c.rock, Step(0.2f, 0.7f, t + (patch - 0.5f) * 0.3f));
+                var col = Color.Lerp(ground, c.rock * 0.85f, Step(0.75f, 0.35f, up));
+                col = Color.Lerp(col, c.ash * 1.15f, 0.5f * Step(0.62f, 0.75f, patch) * Step(0.5f, 0.7f, up));
+                float snow = Step(c.snowline - 0.04f, c.snowline + 0.04f, t + (patch - 0.5f) * 0.25f)
+                           * Step(0.12f, 0.3f, up);
+                col = Color.Lerp(col, Color.Lerp(Snow, Snow * 0.88f, patch), snow);
+                if (c.cover is Color cov) col = Color.Lerp(col, Color.Lerp(cov, cov * 0.8f, patch), Step(0.55f, 0.7f, up));
+                col *= (0.94f + 0.12f * fine) * Mathf.Lerp(0.82f, 1.04f, up);
+                col.a = 1f;
+                return col;
+            }
+            // (the colour goes by the slope over a few grid steps, so it changes in broad patches
+            // rather than flickering from point to point)
+            var idx = new int[rings + 1, sides];
+            for (int k = 0; k <= rings; k++)
+            for (int i = 0; i < sides; i++)
+            {
+                var n = nrm[k, i].sqrMagnitude > 1e-12f ? nrm[k, i].normalized : Vector3.up;
+                var wide = Vector3.zero;
+                for (int dk = -1; dk <= 1; dk++)
+                for (int di = -2; di <= 2; di++)
+                {
+                    int kk = Mathf.Clamp(k + dk, 0, rings);
+                    var m = nrm[kk, (i + di + sides) % sides];
+                    if (m.sqrMagnitude > 1e-12f) wide += m.normalized;
+                }
+                float up = wide.sqrMagnitude > 1e-12f ? wide.normalized.y : n.y;
+                idx[k, i] = b.AddVertex(g[k, i], n, ColorAt(g[k, i], up));
             }
             for (int k = 0; k < rings; k++)
             for (int i = 0; i < sides; i++)
             {
                 int j = (i + 1) % sides;
-                b.AddTri(g[k, i], g[k, j], g[k + 1, j], Face(g[k, i], g[k, j], g[k + 1, j]), below);
-                b.AddTri(g[k, i], g[k + 1, j], g[k + 1, i], Face(g[k, i], g[k + 1, j], g[k + 1, i]), below);
+                b.AddSharedTri(idx[k, i], idx[k, j], idx[k + 1, j], below);
+                b.AddSharedTri(idx[k, i], idx[k + 1, j], idx[k + 1, i], below);
             }
 
             // blocks of lava and tephra strewn over the flanks

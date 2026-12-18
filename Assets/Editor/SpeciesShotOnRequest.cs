@@ -110,12 +110,45 @@ namespace NaturalHistory.EditorTools
             return mesh;
         }
 
+        // A volcano tile whose first two edges join mountain tiles (MassifSite.Saddle, as HexGrid builds
+        // it), and those two mountain tiles (joined to each other too), on flat ground
+        private static Mesh VolcanoSaddle(string[] args)
+        {
+            int seed = int.Parse(args[2]);
+            const float apothem = 0.8660254f;
+            Vector2 Off(int e) { float a = (60f * e + 30f) * Mathf.Deg2Rad; return new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * 2f * apothem; }
+            float Relief(Vector2 w) => Mathf.Clamp01(Mathf.PerlinNoise(seed + w.x * 1.3f, w.y * 1.3f) * 0.7f + Mathf.PerlinNoise(w.x * 5f, seed + w.y * 5f) * 0.4f);
+            MapFeatureMeshes.MassifSite Site(Vector2 origin, bool[] joined, bool saddle) => new()
+            {
+                Apothem = apothem, Joined = joined, Rock = Color.white, EdgeRock = new[] { Color.white, Color.white, Color.white, Color.white, Color.white, Color.white },
+                Snow = 0.3f, EdgeSnow = new[] { 0.3f, 0.3f, 0.3f, 0.3f, 0.3f, 0.3f }, Saddle = saddle, GroundAt = _ => 0f,
+                Relief = p => Relief(origin + p), Detail = p => Mathf.PerlinNoise((origin.x + p.x) * 4f, (origin.y + p.y) * 4f),
+            };
+            var parts = new System.Collections.Generic.List<CombineInstance>
+            {
+                new() { mesh = MapFeatureMeshes.CreateVolcano(new System.Random(seed), 1f, 1.4f, form: System.Enum.Parse<VolcanoForm>(args[1])), transform = Matrix4x4.identity },
+                new() { mesh = MapFeatureMeshes.CreateMassif(new System.Random(seed), 1f, Site(Vector2.zero, new[] { true, true, false, false, false, false }, true)), transform = Matrix4x4.identity },
+            };
+            for (int e = 0; e < 2; e++) // the mountain beyond edge e: joined back across its edge e + 3
+            {
+                var o = Off(e);
+                var joined = new bool[6]; joined[e + 3] = true; joined[e == 0 ? 2 : 5] = true; // and to each other
+                parts.Add(new() { mesh = MapFeatureMeshes.CreateMassif(new System.Random(seed + e), 1f, Site(o, joined, false)),
+                                  transform = Matrix4x4.Translate(new Vector3(o.x, 0f, o.y)) });
+            }
+            var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            mesh.CombineMeshes(parts.ToArray(), true, true);
+            return mesh;
+        }
+
         private static float Arg(string[] a, int i, float fallback) =>
             a.Length > i && float.TryParse(a[i], NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : fallback;
 
         private static void Shoot(string[] args)
         {
             // "volcano <form> [seed]" shoots a freshly built volcano prop instead (MapFeatureMeshes.CreateVolcano)
+            // "volcano <form> <seed> saddle": the volcano on a tile joined to the range on two sides, with
+            // the mountain tiles beyond those edges (VolcanoSaddle)
             // "plant <id> [seed]" shoots a tile planted with that one species, the way its layer is built:
             // under-layer plants on their bed (MapFeatureMeshes.CreateUnderDetail), trees as a stand
             // (CreatePlantStand), climbers on a stand of broadleaf trees, the rest as ground cover (CreatePlantGround);
@@ -126,8 +159,9 @@ namespace NaturalHistory.EditorTools
             bool volcano = args[0] == "volcano", plant = args[0] == "plant", feature = args[0] == "feature";
             var model = volcano ? null : Resources.Load<GameObject>(args[0]);
             var mesh = volcano
-                ? MapFeatureMeshes.CreateVolcano(new System.Random(args.Length > 2 ? int.Parse(args[2]) : 1), 1f, 1.4f,
-                                                 form: System.Enum.Parse<VolcanoForm>(args[1]))
+                ? (args.Length > 3 && args[3] == "saddle" ? VolcanoSaddle(args)
+                   : MapFeatureMeshes.CreateVolcano(new System.Random(args.Length > 2 ? int.Parse(args[2]) : 1), 1f, 1.4f,
+                                                    form: System.Enum.Parse<VolcanoForm>(args[1])))
                 : plant ? PlantTile(args)
                 : feature ? FeatureTile(args)
                 : model != null ? model.GetComponentInChildren<MeshFilter>()?.sharedMesh : null;

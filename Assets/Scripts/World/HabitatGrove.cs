@@ -12,9 +12,8 @@ namespace NaturalHistory.World
     //     round the middle, under the period's trees (the tile's forest type, any tree if none grows
     //     here) with a tall copse in the middle. Before land plants: microbial mats and stromatolites
     //     (Ediacaran, Cambrian), then mosses and the first small plants (Ordovician, Silurian).
-    //   - Sea: a reef of the period on the surface (stromatolites and Cloudina, archaeocyathid
-    //     sponges, Paleozoic corals, modern corals); in the under view a thick bed of the tile's water
-    //     plants and algae round a reef, on the early seabed over a field of mats and stromatolites.
+    //   - Sea: nothing on the surface (as on any sea tile); in the under view a thick bed of the
+    //     tile's water plants and algae, on the early seabed over a field of mats and stromatolites.
     //
     // Under the cell, so it follows the east–west wrap and goes away when the map regenerates.
     // Rebuilt when the map shows another period (the coast may move too); the surface and under
@@ -89,14 +88,13 @@ namespace NaturalHistory.World
 
             surface = Layer("Surface", cell.SurfaceHeight);
             if (!sea) BuildLand(surface.transform, rng, plants, age);
-            else if (cell.Terrain.kind == TerrainKind.SaltWater) BuildReef(surface.transform, rng, age, 1f);
             if (sea)
             {
                 under = Layer("Under", grid.UnderSurface(cell));
                 BuildBed(under.transform, rng, plants, age);
             }
             current[cell] = this;
-            grid.SetGrove(cell, cell.Terrain.kind != TerrainKind.FreshWater, sea); // (a lake's surface keeps its own props)
+            grid.SetGrove(cell, !sea, sea); // (a sea or lake keeps its surface props)
             ShowLayer();
         }
 
@@ -150,15 +148,9 @@ namespace NaturalHistory.World
             _                           => TerrainKind.Plain,
         };
 
-        private void BuildReef(Transform at, System.Random rng, GeologicalAge age, float scale)
-        {
-            float size = grid.CellSize;
-            Part(at, Track(MapFeatureMeshes.CreateEraReef(rng, size, age)), 60f * rng.Next(6), Vector3.one * scale);
-            Part(at, Track(MapFeatureMeshes.CreateEraReef(rng, size, age)), 60f * rng.Next(6) + 30f, Vector3.one * scale * 0.62f);
-        }
-
-        // Under the sea: the tile's water plants nearly twice as thick (and again round the middle), a reef
-        // in the middle on the sunlit seabed, mats and stromatolites while they ruled the sea floor
+        // Under the sea: the tile's water plants nearly twice as thick (and again round the middle),
+        // mats and stromatolites while they ruled the sea floor. (No reef: its coloured coral heads
+        // read as blotches among the plants; reefs are what players build, Bioworks.)
         private const float BedDensity = 1.8f;
 
         private void BuildBed(Transform at, System.Random rng, PlantPlanner plants, GeologicalAge age)
@@ -166,8 +158,7 @@ namespace NaturalHistory.World
             var own = cell.UnderPlants;
             var (main, second) = own.Count > 0 ? (own[0], own.Count > 1 ? own[1] : null) : plants.ChooseUnder(cell);
             // a crust of microbes (stromatolites, thrombolites, mats) reads as a heap of bare rock,
-            // not a grove: the nearest algae and fronds make the bed instead (the reef in the
-            // middle still has the period's stromatolites)
+            // not a grove: the nearest algae and fronds make the bed instead
             if (Crust(main))
             {
                 var growth = NearbyGrowth();
@@ -185,7 +176,6 @@ namespace NaturalHistory.World
             if (age <= GeologicalAge.Cambrian)
                 for (int i = 0; i < 2; i++)
                     Part(at, Track(MapFeatureMeshes.CreateEraDetail(rng, grid.CellSize, TerrainKind.MicrobialMat, age)), 60f * rng.Next(6) + 30f * i, Vector3.one * (1f - 0.3f * i));
-            if (cell.Under == UnderKind.Seabed) BuildReef(at, rng, age, 0.75f);
             foreach (var rend in at.GetComponentsInChildren<MeshRenderer>()) grid.FitPropsToSeabed(cell, rend); // follow the floor's slope
         }
 

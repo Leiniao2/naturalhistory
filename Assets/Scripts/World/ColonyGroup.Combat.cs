@@ -214,7 +214,7 @@ namespace NaturalHistory.World
         private void DefensePose(Member m, float t, ref Vector3 pos, ref Quaternion rot, ref Vector3 scale)
         {
             float dw = defenseWeight;
-            if (dw <= 0f) return;
+            if (dw <= 0f || Style == ColonyStyle.Fixed) return; // sponges, corals, crinoids and the like just hold still
             float s   = Mathf.Max(m.span, 0.3f);
             var away  = -defenseDir;
             var face  = Quaternion.LookRotation(defenseDir);
