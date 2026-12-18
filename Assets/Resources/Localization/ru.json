@@ -40327,6 +40327,54 @@
   {
    "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
    "v": "Ваши животные попадают в небесный слой (открытое небо и горные вершины) на период раньше, с перми, и вы можете вывести или вернуть первых птерозавров триаса (и виды на пути к ним) на период раньше."
+  },
+  {
+   "k": "EP {0}: next turn {1}",
+   "v": "EP {0}: следующий ход {1}"
+  },
+  {
+   "k": "Habitat centers: {0} + {1} for each landform in range",
+   "v": "Центры обитания: {0} + {1} за каждую форму рельефа в зоне"
+  },
+  {
+   "k": "{0}: {1} + {2} × {3} landforms = {4}",
+   "v": "{0}: {1} + {2} × {3} форм рельефа = {4}"
+  },
+  {
+   "k": "{0} × {1} (period) = {2}",
+   "v": "{0} × {1} (период) = {2}"
+  },
+  {
+   "k": "{0} × {1} (difficulty) × {2} (period) = {3}",
+   "v": "{0} × {1} (сложность) × {2} (период) = {3}"
+  },
+  {
+   "k": "Bioworks ({0}): {1}",
+   "v": "Биопостройки ({0}): {1}"
+  },
+  {
+   "k": "Functions and Behaviors: +{0}",
+   "v": "Функции и поведение: +{0}"
+  },
+  {
+   "k": "Realm abilities: +{0}",
+   "v": "Способности царства: +{0}"
+  },
+  {
+   "k": "Income: +{0}",
+   "v": "Доход: +{0}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, 1 EP + 1 for each species before it in its line)",
+   "v": "Содержание: −{0} ({1} групп, по 1 EP + 1 за каждый вид перед ним в его линии)"
+  },
+  {
+   "k": "{0} ×{1}: −{2}",
+   "v": "{0} ×{1}: −{2}"
+  },
+  {
+   "k": "{0} other species: −{1}",
+   "v": "Ещё {0} видов: −{1}"
   }
  ]
 }

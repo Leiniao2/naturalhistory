@@ -39635,6 +39635,54 @@
   {
    "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
    "v": "내 동물은 한 시대 일찍 페름기부터 하늘 층(탁 트인 하늘과 산꼭대기)에 오를 수 있고, 트라이아스기 최초의 익룡(과 그에 이르는 종)을 한 시대 일찍 진화시키거나 되살릴 수 있다."
+  },
+  {
+   "k": "EP {0}: next turn {1}",
+   "v": "EP {0}: 다음 턴 {1}"
+  },
+  {
+   "k": "Habitat centers: {0} + {1} for each landform in range",
+   "v": "서식지 중심: {0} + 범위 안 지형 한 종류마다 {1}"
+  },
+  {
+   "k": "{0}: {1} + {2} × {3} landforms = {4}",
+   "v": "{0}: {1} + {2} × 지형 {3}종 = {4}"
+  },
+  {
+   "k": "{0} × {1} (period) = {2}",
+   "v": "{0} × {1} (시대) = {2}"
+  },
+  {
+   "k": "{0} × {1} (difficulty) × {2} (period) = {3}",
+   "v": "{0} × {1} (난이도) × {2} (시대) = {3}"
+  },
+  {
+   "k": "Bioworks ({0}): {1}",
+   "v": "생물 건축물 ({0}): {1}"
+  },
+  {
+   "k": "Functions and Behaviors: +{0}",
+   "v": "기능과 행동: +{0}"
+  },
+  {
+   "k": "Realm abilities: +{0}",
+   "v": "생물구 능력: +{0}"
+  },
+  {
+   "k": "Income: +{0}",
+   "v": "수입: +{0}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, 1 EP + 1 for each species before it in its line)",
+   "v": "유지비: −{0} (무리 {1}개, 무리마다 1 EP + 계통에서 앞선 종 하나마다 1)"
+  },
+  {
+   "k": "{0} ×{1}: −{2}",
+   "v": "{0} ×{1}: −{2}"
+  },
+  {
+   "k": "{0} other species: −{1}",
+   "v": "그 밖의 {0}종: −{1}"
   }
  ]
 }

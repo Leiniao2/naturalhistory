@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """The opening film's voiceover in every language, for the film made with make_intro.swift voice=game.
 
-Reads tools/intro/lines.json ({language: {"V1": [chunk, ...], ...}}) and writes the sources
-  tools/narration/intro_voice/<lang>/V1.mp3 … V9.mp3
-  tools/narration/intro_subtitles_raw.json     ({"languages": [{lang, subs: [{line, text, start, end}]}]},
-                                               seconds into the line)
-make_intro.swift voice=game then fits them to the film (each line's key chunk on its moment, long lines
-up to 10% faster) and writes what the game plays: Assets/Resources/Voice/Intro/<lang>/ and
-Assets/Resources/Data/intro_subtitles.json (UI/IntroVideo reads it).
+Reads tools/intro/lines.json ({language: {"V1": [chunk, ...], ...}}) and writes
+  Assets/Resources/Voice/Intro/<lang>/V1.mp3 … V9.mp3
+  Assets/Resources/Data/intro_subtitles.json   ({"languages": [{lang, subs: [{line, text, start, end}]}]},
+                                               seconds into the line; UI/IntroVideo reads it)
 
 English is the trailer's own take (steam/trailer/voiceover/final, cut from one Gemini TTS reading) with
 the timings of tools/intro/subtitles_en.json. Other languages: each chunk is spoken on its own (the same
@@ -25,8 +22,8 @@ from make_voice import ROOT, synth  # noqa: E402
 LINES = os.path.join(ROOT, "tools", "intro", "lines.json")
 SUBS_EN = os.path.join(ROOT, "tools", "intro", "subtitles_en.json")
 EN_TAKE = os.path.join(ROOT, "steam", "trailer", "voiceover", "final")
-OUT = os.path.join(ROOT, "tools", "narration", "intro_voice")
-SUBS_OUT = os.path.join(ROOT, "tools", "narration", "intro_subtitles_raw.json")
+OUT = os.path.join(ROOT, "Assets", "Resources", "Voice", "Intro")
+SUBS_OUT = os.path.join(ROOT, "Assets", "Resources", "Data", "intro_subtitles.json")
 RATE = 24000
 LEAD = 0.1          # seconds of silence before the first word
 QUIET = 400         # sample level below which the ends count as silence

@@ -43703,6 +43703,54 @@
   {
    "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
    "v": "你的动物可以提前一个时期进入天空层（开阔天空和山顶），从二叠纪开始；三叠纪最早的翼龙（以及通往它们的物种）你也可以提前一个时期进化或再现。"
+  },
+  {
+   "k": "EP {0}: next turn {1}",
+   "v": "EP {0}：下一回合 {1}"
+  },
+  {
+   "k": "Habitat centers: {0} + {1} for each landform in range",
+   "v": "栖息地中心：{0} + 每种范围内地貌 {1}"
+  },
+  {
+   "k": "{0}: {1} + {2} × {3} landforms = {4}",
+   "v": "{0}：{1} + {2} × {3} 种地貌 = {4}"
+  },
+  {
+   "k": "{0} × {1} (period) = {2}",
+   "v": "{0} × {1}（时期）= {2}"
+  },
+  {
+   "k": "{0} × {1} (difficulty) × {2} (period) = {3}",
+   "v": "{0} × {1}（难度）× {2}（时期）= {3}"
+  },
+  {
+   "k": "Bioworks ({0}): {1}",
+   "v": "生物建筑（{0}）：{1}"
+  },
+  {
+   "k": "Functions and Behaviors: +{0}",
+   "v": "形态与行为：+{0}"
+  },
+  {
+   "k": "Realm abilities: +{0}",
+   "v": "生物区能力：+{0}"
+  },
+  {
+   "k": "Income: +{0}",
+   "v": "收入：+{0}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, 1 EP + 1 for each species before it in its line)",
+   "v": "维持费用：−{0}（{1} 个族群，每个 1 EP，其谱系中每个更早的物种再加 1）"
+  },
+  {
+   "k": "{0} ×{1}: −{2}",
+   "v": "{0} ×{1}：−{2}"
+  },
+  {
+   "k": "{0} other species: −{1}",
+   "v": "其他 {0} 个物种：−{1}"
   }
  ]
 }

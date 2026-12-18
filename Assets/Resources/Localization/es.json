@@ -39523,6 +39523,54 @@
   {
    "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
    "v": "Tus animales llegan a la capa del cielo (el cielo abierto y las cumbres) un periodo antes, desde el Pérmico, y puedes evolucionar o recuperar los primeros pterosaurios del Triásico (y las especies que llevan a ellos) un periodo antes."
+  },
+  {
+   "k": "EP {0}: next turn {1}",
+   "v": "EP {0}: próximo turno {1}"
+  },
+  {
+   "k": "Habitat centers: {0} + {1} for each landform in range",
+   "v": "Centros de hábitat: {0} + {1} por cada relieve en su área"
+  },
+  {
+   "k": "{0}: {1} + {2} × {3} landforms = {4}",
+   "v": "{0}: {1} + {2} × {3} relieves = {4}"
+  },
+  {
+   "k": "{0} × {1} (period) = {2}",
+   "v": "{0} × {1} (periodo) = {2}"
+  },
+  {
+   "k": "{0} × {1} (difficulty) × {2} (period) = {3}",
+   "v": "{0} × {1} (dificultad) × {2} (periodo) = {3}"
+  },
+  {
+   "k": "Bioworks ({0}): {1}",
+   "v": "Bioconstrucciones ({0}): {1}"
+  },
+  {
+   "k": "Functions and Behaviors: +{0}",
+   "v": "Funciones y Conductas: +{0}"
+  },
+  {
+   "k": "Realm abilities: +{0}",
+   "v": "Habilidades del reino: +{0}"
+  },
+  {
+   "k": "Income: +{0}",
+   "v": "Ingresos: +{0}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, 1 EP + 1 for each species before it in its line)",
+   "v": "Mantenimiento: −{0} ({1} grupos, 1 EP cada uno + 1 por cada especie anterior en su linaje)"
+  },
+  {
+   "k": "{0} ×{1}: −{2}",
+   "v": "{0} ×{1}: −{2}"
+  },
+  {
+   "k": "{0} other species: −{1}",
+   "v": "Otras {0} especies: −{1}"
   }
  ]
 }

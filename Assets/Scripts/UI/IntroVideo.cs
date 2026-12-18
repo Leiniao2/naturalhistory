@@ -15,7 +15,7 @@ namespace NaturalHistory.UI
     // falls on the black screen before the first picture rather than in the film; if the film
     // ends or is skipped first, it holds on "Creating the world…" until then.
     // The voice: a film made with make_intro.swift voice=game has none of its own and comes with
-    // Intro/intro.cues.json (when each line starts, per language). The narrator then speaks the lines in the player's
+    // Intro/intro.cues.json (when each line starts). The narrator then speaks the lines in the player's
     // language (Core/Narrator, Resources/Voice/Intro/<language>/V1–V9) and the subtitles are shown from
     // Resources/Data/intro_subtitles.json. A film without the cues file has the English voice and
     // subtitles in it.
@@ -126,8 +126,7 @@ namespace NaturalHistory.UI
         }
 
         [System.Serializable] private class Cue { public string line; public float at; }
-        [System.Serializable] private class LangCues { public string lang; public List<Cue> cues; }
-        [System.Serializable] private class CueFile { public List<Cue> cues; public List<LangCues> languages; }
+        [System.Serializable] private class CueFile { public List<Cue> cues; }
         [System.Serializable] private class Sub { public string line, text; public float start, end; }
         [System.Serializable] private class LangSubs { public string lang; public List<Sub> subs; }
         [System.Serializable] private class SubFile { public List<LangSubs> languages; }
@@ -139,10 +138,7 @@ namespace NaturalHistory.UI
             subtitle.text = "";
             string path = Path.Combine(Application.streamingAssetsPath, CuesFile);
             if (!File.Exists(path)) return;
-            // each language's lines on its own clock (a longer translation starts its next line later),
-            // else the English times
-            var file = JsonUtility.FromJson<CueFile>(File.ReadAllText(path));
-            cues = file?.languages?.Find(l => l.lang == Loc.Current)?.cues is { Count: > 0 } own ? own : file?.cues;
+            cues = JsonUtility.FromJson<CueFile>(File.ReadAllText(path))?.cues;
             var asset = Resources.Load<TextAsset>("Data/intro_subtitles");
             var all = asset != null ? JsonUtility.FromJson<SubFile>(asset.text)?.languages : null;
             if (all != null) subs = (all.Find(l => l.lang == Loc.Current) ?? all.Find(l => l.lang == "en"))?.subs;

@@ -537,6 +537,65 @@ namespace NaturalHistory.UI
                                                        ThemedButtons.HumanCopies.Count(c => ThemedButtons.EvolutionReady(new[] { c }))));
             Hint(root.Q("age-button"), () => Loc.T("Geologic time: this period, the world's climate and the periods ahead."));
             Hint(root.Q("menu-button"), () => Loc.T("The pause menu: save, load, settings and the encyclopedia (Esc)."));
+            Hint(root.Q("ep-label"), EpTip);
+        }
+
+        // The EP in the top bar: how the next turn's change is worked out (ProgressionManager.Income
+        // and Upkeep), term by term: each habitat center's landforms, the bioworks, both times the
+        // difficulty and the period; the items and realm abilities that earn EP; the groups' upkeep
+        private static string EpTip()
+        {
+            var pm = ProgressionManager.Instance;
+            var human = Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null;
+            if (pm == null || human == null) return null;
+            float share = GameOptions.IncomeShare, factor = EpCosts.Factor;
+            string Times(int points) => share == 1f
+                ? Loc.F("{0} × {1} (period) = {2}", points, factor.ToString("0.##"), Bioworks.IncomeFor(points, true))
+                : Loc.F("{0} × {1} (difficulty) × {2} (period) = {3}", points, share.ToString("0.##"), factor.ToString("0.##"), Bioworks.IncomeFor(points, true));
+            var lines = new List<string> { Loc.F("EP {0}: next turn {1}", pm.EvolutionPoints, pm.NetIncome >= 0 ? "+" + pm.NetIncome : "−" + -pm.NetIncome) };
+
+            var centers = TerritoryManager.Instance != null
+                ? TerritoryManager.Instance.Centers.Where(c => c.Owner != null && c.Owner.Index == human.Index).ToList()
+                : new List<HabitatCenter>();
+            if (centers.Count > 0)
+            {
+                lines.Add("");
+                lines.Add(Loc.F("Habitat centers: {0} + {1} for each landform in range", HabitatCenter.CenterBasePoints, HabitatCenter.PointsPerLandform));
+                foreach (var c in centers)
+                    lines.Add("   " + Loc.F("{0}: {1} + {2} × {3} landforms = {4}", Loc.T(c.Name), HabitatCenter.CenterBasePoints,
+                                                HabitatCenter.PointsPerLandform, c.Landforms.Count, c.Points));
+                lines.Add("   " + Times(centers.Sum(c => c.Points)));
+            }
+            var works = Bioworks.Instance != null ? Bioworks.Instance.Of(human).ToList() : new List<Biowork>();
+            if (works.Count > 0)
+            {
+                int points = works.Sum(Bioworks.Instance.Points);
+                lines.Add(Loc.F("Bioworks ({0}): {1}", works.Count, points > 0 ? Times(points) : "0"));
+            }
+            int items = EvolutionManager.Instance != null ? TraitBonuses.Income(-1, EvolutionManager.Instance.HumanSpecies) : 0;
+            if (items > 0) lines.Add(Loc.F("Functions and Behaviors: +{0}", items));
+            int realm = RealmAbilities.Income(human);
+            if (realm > 0) lines.Add(Loc.F("Realm abilities: +{0}", realm));
+            lines.Add(Loc.F("Income: +{0}", pm.Income));
+
+            // Upkeep by species, the costliest first
+            var groups = SpeciesColonies.Instance != null
+                ? SpeciesColonies.Instance.Groups.Where(g => g != null && g.Definition != null && g.Owner != null && g.Owner.Index == human.Index).ToList()
+                : new List<ColonyGroup>();
+            if (groups.Count > 0)
+            {
+                lines.Add("");
+                lines.Add(Loc.F("Upkeep: −{0} ({1} groups, 1 EP + 1 for each species before it in its line)", pm.Upkeep, groups.Count));
+                var bySpecies = groups.GroupBy(g => g.Definition)
+                                      .Select(s => (def: s.Key, count: s.Count(), ep: s.Sum(Upkeep.Of)))
+                                      .OrderByDescending(s => s.ep).ToList();
+                const int Shown = 6;
+                foreach (var s in bySpecies.Take(Shown))
+                    lines.Add("   " + Loc.F("{0} ×{1}: −{2}", Loc.T(s.def.commonName), s.count, s.ep));
+                if (bySpecies.Count > Shown)
+                    lines.Add("   " + Loc.F("{0} other species: −{1}", bySpecies.Count - Shown, bySpecies.Skip(Shown).Sum(s => s.ep)));
+            }
+            return string.Join("\n", lines);
         }
 
         // A Functions / Behaviors tree's button: what it opens, and how far the species has come in it

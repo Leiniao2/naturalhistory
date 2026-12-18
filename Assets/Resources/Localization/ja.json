@@ -41383,6 +41383,54 @@
   {
    "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
    "v": "自分の動物は一時代早くペルム紀から空の層（開けた空と山頂）に入れ、三畳紀最初の翼竜（とそこへ至る種）を一時代早く進化・再出現させられる。"
+  },
+  {
+   "k": "EP {0}: next turn {1}",
+   "v": "EP {0}：次のターン {1}"
+  },
+  {
+   "k": "Habitat centers: {0} + {1} for each landform in range",
+   "v": "生息地の中心：{0} ＋ 範囲内の地形1種につき {1}"
+  },
+  {
+   "k": "{0}: {1} + {2} × {3} landforms = {4}",
+   "v": "{0}：{1} ＋ {2} × 地形 {3} 種 ＝ {4}"
+  },
+  {
+   "k": "{0} × {1} (period) = {2}",
+   "v": "{0} × {1}（時代）＝ {2}"
+  },
+  {
+   "k": "{0} × {1} (difficulty) × {2} (period) = {3}",
+   "v": "{0} × {1}（難易度）× {2}（時代）＝ {3}"
+  },
+  {
+   "k": "Bioworks ({0}): {1}",
+   "v": "生物建造物（{0}）：{1}"
+  },
+  {
+   "k": "Functions and Behaviors: +{0}",
+   "v": "機能と行動：+{0}"
+  },
+  {
+   "k": "Realm abilities: +{0}",
+   "v": "生物区の能力：+{0}"
+  },
+  {
+   "k": "Income: +{0}",
+   "v": "収入：+{0}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, 1 EP + 1 for each species before it in its line)",
+   "v": "維持費：−{0}（{1} 群、1群 1 EP ＋ 系統でその前にいる種1つにつき 1）"
+  },
+  {
+   "k": "{0} ×{1}: −{2}",
+   "v": "{0} ×{1}：−{2}"
+  },
+  {
+   "k": "{0} other species: −{1}",
+   "v": "ほか {0} 種：−{1}"
   }
  ]
 }
