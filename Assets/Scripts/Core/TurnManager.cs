@@ -53,18 +53,35 @@ namespace NaturalHistory.Core
             if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing) return;
             if (AgeManager.Instance != null && AgeManager.Instance.IsPresentDay) return; // reached 0 Ma
 
-            OnTurnEnd?.Invoke(CurrentTurn);
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            Timed(OnTurnEnd, CurrentTurn, "end");
             foreach (var l in listeners) l.OnTurnEnd(CurrentTurn);
 
             CurrentTurn++;
             BroadcastTurnBegin();
+            if (clock.ElapsedMilliseconds > SlowMs) Debug.Log($"[TurnManager] Ending the turn took {clock.ElapsedMilliseconds} ms in one frame");
         }
 
         private void BroadcastTurnBegin()
         {
             Debug.Log($"[TurnManager] Turn {CurrentTurn} begins");
-            OnTurnBegin?.Invoke(CurrentTurn);
+            Timed(OnTurnBegin, CurrentTurn, "begin");
             foreach (var l in listeners) l.OnTurnBegin(CurrentTurn);
+        }
+
+        // Calls each handler in turn, as the event would, and logs any that holds the frame up for
+        // more than SlowMs (the game can't answer the mouse meanwhile), so a slow turn can be traced
+        private const long SlowMs = 150;
+        private static void Timed(Action<int> handlers, int turn, string when)
+        {
+            if (handlers == null) return;
+            foreach (var h in handlers.GetInvocationList())
+            {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                ((Action<int>)h)(turn);
+                if (watch.ElapsedMilliseconds > SlowMs)
+                    Debug.Log($"[TurnManager] Slow turn {when}: {h.Method.DeclaringType?.Name}.{h.Method.Name} took {watch.ElapsedMilliseconds} ms");
+            }
         }
     }
 
