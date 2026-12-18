@@ -328,6 +328,10 @@ groups = {
  # added with the colourful batch
  "Mantis shrimp":ART+['Crustacean'],
  "Cuttlefish":B+['Mollusc','Cephalopod'],
+ # added with the colourful batch
+ "Trogon":BIRD,
+ "Bird-of-paradise":BIRD,
+ "Bee-eater":BIRD,
 }
 # Tree items need any one of these tags, and none of the "!" ones (unlisted items need "Animal").
 # Each list names the clades that really have the item: a species can't take up a trait of

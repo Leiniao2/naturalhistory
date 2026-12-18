@@ -1,0 +1,14 @@
+{
+  "Trogon": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Telluraves/Afroaves/Coraciimorphae/Trogoniformes'"
+  },
+  "Bird-of-paradise": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Telluraves/Australaves/Psittacopasserae/Passeriformes/Paradisaeidae'"
+  },
+  "Bee-eater": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Telluraves/Afroaves/Coraciimorphae/Coraciiformes/Meropidae'"
+  }
+}

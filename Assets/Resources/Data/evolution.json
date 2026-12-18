@@ -17402,6 +17402,104 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Crabs, lobsters and prawns."
+  },
+  {
+   "from": "archaeopteryx_lithographica",
+   "to": "caihong_juji",
+   "functions": [
+    "feathered_wings",
+    "turbinates"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Avialans: the line of birds."
+  },
+  {
+   "from": "mesopithecus_pentelicus",
+   "to": "mandrillus_sphinx",
+   "functions": [
+    "fur_and_glands",
+    "prefrontal_cortex"
+   ],
+   "behaviors": [
+    "large_societies"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Primates: grasping hands, forward-facing eyes and big brains."
+  },
+  {
+   "from": "pavo_cristatus",
+   "to": "chrysolophus_pictus",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Fowl and waterfowl."
+  },
+  {
+   "from": "superb_lyrebird",
+   "to": "trichoglossus_moluccanus",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "nectar_feeding_node"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Parrots and songbirds."
+  },
+  {
+   "from": "common_kingfisher",
+   "to": "pharomachrus_mocinno",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Kingfishers and their kin."
+  },
+  {
+   "from": "superb_lyrebird",
+   "to": "paradisaea_raggiana",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Parrots and songbirds."
+  },
+  {
+   "from": "common_kingfisher",
+   "to": "merops_apiaster",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Kingfishers and their kin."
   }
  ]
 }

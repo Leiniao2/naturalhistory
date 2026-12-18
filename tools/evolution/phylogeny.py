@@ -538,6 +538,10 @@ GROUPS = {
     # added with the colourful batch
     "Mantis shrimp": PANCRUST + '/Malacostraca/Eumalacostraca/Hoplocarida/Stomatopoda',
     "Cuttlefish": CEPH + '/Neocephalopoda/Coleoidea/Decapodiformes/Sepiida',
+    # added with the colourful batch
+    "Trogon": NEOAVES + '/Telluraves/Afroaves/Coraciimorphae/Trogoniformes',
+    "Bird-of-paradise": NEOAVES + '/Telluraves/Australaves/Psittacopasserae/Passeriformes/Paradisaeidae',
+    "Bee-eater": NEOAVES + '/Telluraves/Afroaves/Coraciimorphae/Coraciiformes/Meropidae',
 }
 
 # Species of a group that sit elsewhere in the tree (the group lumps sub-clades together)

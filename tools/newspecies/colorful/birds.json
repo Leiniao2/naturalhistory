@@ -1,0 +1,386 @@
+[
+  {
+    "id": "pharomachrus_mocinno",
+    "commonName": "Resplendent Quetzal",
+    "scientificName": "Pharomachrus mocinno",
+    "kingdom": "Animalia",
+    "group": "Trogon",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest",
+      "Mountain"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect",
+      "Lizard",
+      "Tree frog"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 40,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/ResplendentQuetzal",
+    "flightModel": "Models/Species/ResplendentQuetzalFlight",
+    "mapStyle": "Soar",
+    "colonySize": 2,
+    "wingBeat": 2.5,
+    "wingRoot": 0.13,
+    "mapDefense": "Hide",
+    "attack": 1,
+    "defense": 2,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.75
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.5
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.6
+      }
+    ],
+    "description": "A trogon of the misty cloud forests from southern Mexico to Panama, about 38 cm long, the breeding male trailing two green tail streamers up to 65 cm long. Its emerald plumage shimmers from gold to blue, set off by a crimson belly, a bristly green crest and a white undertail. It swallows small wild avocados and other laurel fruits whole and spits out the stones, spreading the trees, and feeds its chicks insects and small lizards. Sitting still in the canopy, its green back blends with the leaves; the Maya and Aztecs prized its feathers above gold."
+  },
+  {
+    "id": "chrysolophus_pictus",
+    "commonName": "Golden Pheasant",
+    "scientificName": "Chrysolophus pictus",
+    "kingdom": "Animalia",
+    "group": "Gamebird",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Hill",
+      "Mountain"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect",
+      "Beetle"
+    ],
+    "mainDiet": "Herbivore",
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 100,
+    "startingPopulation": 400,
+    "playable": true,
+    "model": "Models/Species/GoldenPheasant",
+    "mapStyle": "Ground",
+    "mapLegs": 1,
+    "mapHip": 0.45,
+    "colonySize": 3,
+    "mapAttack": "Strike",
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "land_speed",
+        "expression": 0.8
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.4
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.25
+      }
+    ],
+    "description": "A pheasant of the mountain forests and bamboo thickets of central China, the male about a metre long, two thirds of it the long, black-mottled cinnamon tail. He has a silky golden crest, an orange cape barred blue-black that he fans across his face in display, a green mantle, a golden rump and a scarlet body. Shy and hard to see in dense cover, it runs rather than flies from danger and feeds on the ground on leaves, seeds, berries and beetles. The brown, barred female sits on the eggs alone."
+  },
+  {
+    "id": "trichoglossus_moluccanus",
+    "commonName": "Rainbow Lorikeet",
+    "scientificName": "Trichoglossus moluccanus",
+    "kingdom": "Animalia",
+    "group": "Parrot",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest",
+      "Savanna"
+    ],
+    "diet": "Herbivore",
+    "tags": [
+      "Pollinator"
+    ],
+    "sizeCm": 28,
+    "startingPopulation": 500,
+    "playable": true,
+    "model": "Models/Species/RainbowLorikeet",
+    "flightModel": "Models/Species/RainbowLorikeetFlight",
+    "mapStyle": "Soar",
+    "colonySize": 3,
+    "wingBeat": 4.0,
+    "wingRoot": 0.14,
+    "mapDefense": "Mob",
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 4,
+    "genes": [
+      {
+        "gene": "nectar_feeding",
+        "expression": 0.9
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.85
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      }
+    ],
+    "description": "A slim, fast parrot about 28 cm long from the forests, woodlands and gardens of eastern Australia, with a violet-blue head, an orange-red and yellow breast, a deep blue belly and grass-green wings and tail. Its tongue ends in a brush of fine bristles for mopping up nectar and pollen, and it pollinates eucalyptus and other flowering trees as it feeds. Noisy flocks dash between flowering trees at high speed and gather in roosts of thousands, mobbing birds that come too close."
+  },
+  {
+    "id": "paradisaea_raggiana",
+    "commonName": "Raggiana Bird-of-paradise",
+    "scientificName": "Paradisaea raggiana",
+    "kingdom": "Animalia",
+    "group": "Bird-of-paradise",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest",
+      "Hill"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect",
+      "Orb-weaver spider"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 34,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/RaggianaBirdOfParadise",
+    "flightModel": "Models/Species/RaggianaBirdOfParadiseFlight",
+    "mapStyle": "Soar",
+    "colonySize": 2,
+    "wingBeat": 2.5,
+    "wingRoot": 0.13,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.6
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      }
+    ],
+    "description": "The national bird of Papua New Guinea, a crow-sized songbird about 34 cm long. The male has a yellow crown, an emerald throat, a maroon-brown body, two long tail wires and great cascades of filmy red-orange plumes under his wings. Groups of males gather at display trees, where they lean forward, raise the plumes over their backs in a quivering fountain and call loudly while the females choose. It eats mostly fruit, along with insects and spiders, and the plain brown females raise the chicks alone."
+  },
+  {
+    "id": "merops_apiaster",
+    "commonName": "European Bee-eater",
+    "scientificName": "Merops apiaster",
+    "kingdom": "Animalia",
+    "group": "Bee-eater",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Savanna",
+      "Steppe",
+      "Hill"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bee",
+      "Social wasp",
+      "Dragonfly",
+      "Butterfly",
+      "Insect"
+    ],
+    "sizeCm": 28,
+    "startingPopulation": 400,
+    "playable": true,
+    "model": "Models/Species/EuropeanBeeEater",
+    "flightModel": "Models/Species/EuropeanBeeEaterFlight",
+    "mapStyle": "Soar",
+    "colonySize": 3,
+    "wingBeat": 3.5,
+    "wingRoot": 0.13,
+    "mapAttack": "Snap",
+    "mapDefense": "Scatter",
+    "attack": 4,
+    "defense": 1,
+    "hp": 3,
+    "moves": 4,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.9
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.8
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.6
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.4
+      }
+    ],
+    "description": "A slender, brightly coloured bird about 28 cm long, with a chestnut crown and back, a golden band on the shoulders, a yellow throat edged with black and a turquoise belly. It hunts bees, wasps, dragonflies and other flying insects in the air, then beats a stinging insect against a perch and rubs it to squeeze out the venom before swallowing it. Colonies dig nest tunnels a metre or more long into sandy banks. It breeds from southern Europe to central Asia and migrates to Africa for the winter."
+  },
+  {
+    "id": "mandrillus_sphinx",
+    "commonName": "Mandrill",
+    "scientificName": "Mandrillus sphinx",
+    "kingdom": "Animalia",
+    "group": "Primate",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect",
+      "Rodent",
+      "Tree frog"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 80,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/Mandrill",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.49,
+    "colonySize": 3,
+    "mapAttack": "Bite",
+    "mapDefense": "Mob",
+    "attack": 5,
+    "defense": 3,
+    "hp": 8,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "group_defense",
+        "expression": 0.8
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.6
+      }
+    ],
+    "description": "The largest monkey, from the rainforests of Cameroon, Gabon and the Congo; a big male is about 80 cm long and weighs up to 35 kg, three times as heavy as a female. His long muzzle has a scarlet stripe down the nose and swollen, ribbed blue cheeks, with a yellow beard below, and his rump is bare blue and pink; the colours are brightest in the dominant males. Hordes of several hundred forage on the forest floor for fruit, seeds, roots, insects and small animals. When threatened, males bare canines up to 6 cm long."
+  },
+  {
+    "id": "caihong_juji",
+    "commonName": "Caihong",
+    "scientificName": "Caihong juji",
+    "kingdom": "Animalia",
+    "group": "Avialan",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "Rainforest",
+      "Wetland",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Lizard",
+      "Squamate"
+    ],
+    "sizeCm": 40,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/Caihong",
+    "mapStyle": "Soar",
+    "colonySize": 2,
+    "wingBeat": 3,
+    "wingRoot": 0.12,
+    "mapAttack": "Pounce",
+    "mapDefense": "Scatter",
+    "attack": 3,
+    "defense": 1,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.35
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.7
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      }
+    ],
+    "description": "A crow-sized feathered dinosaur from Hebei, China, about 161 million years old and a close relative of Anchiornis. Its name means 'rainbow with the big crest', for the low bony crest over each eye and its colours: the feathers of its head, neck and chest hold flat, pancake-shaped melanosomes like those of hummingbirds, so they shimmered with iridescent colours, while the rest of its plumage was dark. Its tail feathers were lopsided like a modern bird's flight feathers, and it probably glided between trees after small prey."
+  }
+]

@@ -8054,6 +8054,31 @@
    "name": "Callionymidae",
    "parent": "Syngnathiformes",
    "rank": "family"
+  },
+  {
+   "name": "Trogoniformes",
+   "parent": "Neoaves",
+   "rank": "order"
+  },
+  {
+   "name": "Trogonidae",
+   "parent": "Trogoniformes",
+   "rank": "family"
+  },
+  {
+   "name": "Psittaculidae",
+   "parent": "Psittaciformes",
+   "rank": "family"
+  },
+  {
+   "name": "Paradisaeidae",
+   "parent": "Passeriformes",
+   "rank": "family"
+  },
+  {
+   "name": "Meropidae",
+   "parent": "Coraciiformes",
+   "rank": "family"
   }
  ],
  "species": [
@@ -12988,6 +13013,34 @@
   {
    "id": "metasepia_pfefferi",
    "taxon": "Sepiidae"
+  },
+  {
+   "id": "pharomachrus_mocinno",
+   "taxon": "Trogonidae"
+  },
+  {
+   "id": "chrysolophus_pictus",
+   "taxon": "Phasianidae"
+  },
+  {
+   "id": "trichoglossus_moluccanus",
+   "taxon": "Psittaculidae"
+  },
+  {
+   "id": "paradisaea_raggiana",
+   "taxon": "Paradisaeidae"
+  },
+  {
+   "id": "merops_apiaster",
+   "taxon": "Meropidae"
+  },
+  {
+   "id": "mandrillus_sphinx",
+   "taxon": "Cercopithecidae"
+  },
+  {
+   "id": "caihong_juji",
+   "taxon": "Anchiornithidae"
   }
  ]
 }

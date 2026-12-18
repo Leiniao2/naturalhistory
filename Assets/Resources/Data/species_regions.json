@@ -1137,6 +1137,13 @@
     {"species": "pterois_volitans", "factions": ["neotropic", "gondwana", "pangaea", "panthalassa", "australasia", "oceanian"]},
     {"species": "amphiprion_ocellaris", "factions": ["oceanian", "panthalassa"]},
     {"species": "hexabranchus_sanguineus", "factions": ["palearctic", "euramerica", "laurasia", "pangaea", "tethys", "australasia", "gondwana", "oceanian", "panthalassa"]},
-    {"species": "metasepia_pfefferi", "factions": ["oriental", "cathaysia", "australasia", "gondwana"]}
+    {"species": "metasepia_pfefferi", "factions": ["oriental", "cathaysia", "australasia", "gondwana"]},
+    {"species": "pharomachrus_mocinno", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea", "neotropic", "gondwana"]},
+    {"species": "chrysolophus_pictus", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
+    {"species": "trichoglossus_moluccanus", "factions": ["australasia", "gondwana"]},
+    {"species": "paradisaea_raggiana", "factions": ["australasia", "gondwana"]},
+    {"species": "merops_apiaster", "factions": ["palearctic", "euramerica", "laurasia", "pangaea", "afrotropic", "gondwana"]},
+    {"species": "mandrillus_sphinx", "factions": ["afrotropic", "gondwana", "pangaea"]},
+    {"species": "caihong_juji", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]}
   ]
 }

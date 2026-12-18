@@ -6165,6 +6165,41 @@
    "id": "metasepia_pfefferi",
    "name": "Flamboyant Cuttlefish",
    "prompt": "Flamboyant Cuttlefish (Metasepia pfefferi), a cuttlefish, about 8 cm long, in a bright sunlit sea with violet dusk-lit water, Pleistocene-to-present. Appearance: A small cuttlefish of sandy and muddy sea floors from northern Australia to the Philippines, only about 8 cm long."
+  },
+  {
+   "id": "pharomachrus_mocinno",
+   "name": "Resplendent Quetzal",
+   "prompt": "Resplendent Quetzal (Pharomachrus mocinno), a trogon, in flight, wings spread, about 40 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A trogon of the misty cloud forests from southern Mexico to Panama, about 38 cm long, the breeding male trailing two green tail streamers up to 65 cm long."
+  },
+  {
+   "id": "chrysolophus_pictus",
+   "name": "Golden Pheasant",
+   "prompt": "Golden Pheasant (Chrysolophus pictus), a gamebird, about 1 m long, in green rolling hills under a blue sky, Pleistocene-to-present. Appearance: A pheasant of the mountain forests and bamboo thickets of central China, the male about a metre long, two thirds of it the long, black-mottled cinnamon tail."
+  },
+  {
+   "id": "trichoglossus_moluccanus",
+   "name": "Rainbow Lorikeet",
+   "prompt": "Rainbow Lorikeet (Trichoglossus moluccanus), a parrot, in flight, wings spread, about 28 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A slim, fast parrot about 28 cm long from the forests, woodlands and gardens of eastern Australia, with a violet-blue head, an orange-red and yellow breast, a deep blue belly and grass-green wings and tail."
+  },
+  {
+   "id": "paradisaea_raggiana",
+   "name": "Raggiana Bird-of-paradise",
+   "prompt": "Raggiana Bird-of-paradise (Paradisaea raggiana), a bird-of-paradise, in flight, wings spread, about 34 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The national bird of Papua New Guinea, a crow-sized songbird about 34 cm long. The male has a yellow crown, an emerald throat, a maroon-brown body, two long tail wires and great cascades of filmy red-orange plumes under his wings."
+  },
+  {
+   "id": "merops_apiaster",
+   "name": "European Bee-eater",
+   "prompt": "European Bee-eater (Merops apiaster), a bee-eater, in flight, wings spread, about 28 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A slender, brightly coloured bird about 28 cm long, with a chestnut crown and back, a golden band on the shoulders, a yellow throat edged with black and a turquoise belly."
+  },
+  {
+   "id": "mandrillus_sphinx",
+   "name": "Mandrill",
+   "prompt": "Mandrill (Mandrillus sphinx), a primate, about 80 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest monkey, from the rainforests of Cameroon, Gabon and the Congo; a big male is about 80 cm long and weighs up to 35 kg, three times as heavy as a female."
+  },
+  {
+   "id": "caihong_juji",
+   "name": "Caihong",
+   "prompt": "Caihong (Caihong juji), an avialan, in flight, wings spread, about 40 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: A crow-sized feathered dinosaur from Hebei, China, about 161 million years old and a close relative of Anchiornis."
   }
  ]
 }
