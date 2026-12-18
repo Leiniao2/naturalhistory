@@ -40531,6 +40531,78 @@
   {
    "k": "Evolved this turn: it can evolve again from the next turn",
    "v": "Эволюционировал в этом ходу: снова сможет со следующего хода"
+  },
+  {
+   "k": "Landforms",
+   "v": "Рельеф"
+  },
+  {
+   "k": "Centers",
+   "v": "Центры"
+  },
+  {
+   "k": "Upkeep",
+   "v": "Содержание"
+  },
+  {
+   "k": "Food",
+   "v": "Пища"
+  },
+  {
+   "k": "Rock",
+   "v": "Скала"
+  },
+  {
+   "k": "Bedrock",
+   "v": "Коренная порода"
+  },
+  {
+   "k": "A habitat center earns more EP for each kind of landform in its range",
+   "v": "Центр обитания приносит больше EP за каждый вид рельефа в своей зоне"
+  },
+  {
+   "k": "Can found a habitat center (brighter: more EP, up to {0} a turn)",
+   "v": "Можно основать центр обитания (светлее — больше EP, до {0} за ход)"
+  },
+  {
+   "k": "Within {0} tiles of a habitat center",
+   "v": "Не дальше {0} клеток от центра обитания"
+  },
+  {
+   "k": "Not on a biowork",
+   "v": "Не на биопостройке"
+  },
+  {
+   "k": "Not on a mountain or a biowork",
+   "v": "Не на горе и не на биопостройке"
+  },
+  {
+   "k": "Select one of your animals to see only the tiles it can reach",
+   "v": "Выберите своё животное, чтобы видеть только доступные ему клетки"
+  },
+  {
+   "k": "Select one of your animals",
+   "v": "Выберите своё животное"
+  },
+  {
+   "k": "No upkeep here",
+   "v": "Здесь нет содержания"
+  },
+  {
+   "k": "Upkeep {0} EP a turn",
+   "v": "Содержание {0} EP за ход"
+  },
+  {
+   "k": "{0}: where it can go",
+   "v": "{0}: куда может пойти"
+  },
+  {
+   "k": "Food here",
+   "v": "Здесь есть пища"
+  },
+  {
+   "k": "No food: it starves (−{0}% HP a turn)",
+   "v": "Нет пищи: голодает (−{0}% ОЗ за ход)"
   }
  ]
 }

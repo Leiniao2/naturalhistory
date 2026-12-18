@@ -39839,6 +39839,78 @@
   {
    "k": "Evolved this turn: it can evolve again from the next turn",
    "v": "이번 턴에 진화함: 다음 턴부터 다시 진화 가능"
+  },
+  {
+   "k": "Landforms",
+   "v": "지형 특징"
+  },
+  {
+   "k": "Centers",
+   "v": "서식지 중심"
+  },
+  {
+   "k": "Upkeep",
+   "v": "유지비"
+  },
+  {
+   "k": "Food",
+   "v": "먹이"
+  },
+  {
+   "k": "Rock",
+   "v": "암석"
+  },
+  {
+   "k": "Bedrock",
+   "v": "기반암"
+  },
+  {
+   "k": "A habitat center earns more EP for each kind of landform in its range",
+   "v": "서식지 중심 범위 안의 지형 종류가 많을수록 매 턴 EP가 늘어난다"
+  },
+  {
+   "k": "Can found a habitat center (brighter: more EP, up to {0} a turn)",
+   "v": "서식지 중심를 세울 수 있음 (밝을수록 EP가 많음, 최대 턴당 {0})"
+  },
+  {
+   "k": "Within {0} tiles of a habitat center",
+   "v": "서식지 중심에서 {0}칸 이내"
+  },
+  {
+   "k": "Not on a biowork",
+   "v": "생물 건축물 위에는 세울 수 없음"
+  },
+  {
+   "k": "Not on a mountain or a biowork",
+   "v": "산지나 생물 건축물 위에는 세울 수 없음"
+  },
+  {
+   "k": "Select one of your animals to see only the tiles it can reach",
+   "v": "내 동물을 선택하면 갈 수 있는 칸만 표시"
+  },
+  {
+   "k": "Select one of your animals",
+   "v": "내 동물을 선택하세요"
+  },
+  {
+   "k": "No upkeep here",
+   "v": "여기서는 유지비 없음"
+  },
+  {
+   "k": "Upkeep {0} EP a turn",
+   "v": "유지비 턴당 {0} EP"
+  },
+  {
+   "k": "{0}: where it can go",
+   "v": "{0}: 갈 수 있는 칸"
+  },
+  {
+   "k": "Food here",
+   "v": "여기에 먹이 있음"
+  },
+  {
+   "k": "No food: it starves (−{0}% HP a turn)",
+   "v": "먹이 없음: 굶주림 (턴당 HP −{0}%)"
   }
  ]
 }

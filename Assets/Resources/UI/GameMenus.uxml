@@ -50,7 +50,8 @@
             </ui:Button>
         </ui:VisualElement>
 
-        <!-- Bottom-left corner: overview map (MiniMap.cs) with the layer switch (sky / surface / underground) above it -->
+        <!-- Bottom-left corner: overview map (MiniMap.cs) with the layer switch (sky / surface / underground) above it
+             and the map filters below it -->
         <ui:VisualElement name="minimap-dock" class="minimap-dock" picking-mode="Ignore">
             <ui:VisualElement name="layer-switch" class="layer-switch">
                 <ui:Button name="sky-button" class="hud-button layer-button" text="Sky" />
@@ -58,6 +59,15 @@
                 <ui:Button name="under-button" class="hud-button layer-button" text="Underground" />
             </ui:VisualElement>
             <ui:VisualElement name="minimap" class="minimap" />
+            <!-- map filters (MapLens): a row of buttons, and the legend of the one in use -->
+            <ui:VisualElement name="lens-switch" class="lens-switch">
+                <ui:Button name="lens-terrain" class="hud-button lens-button" text="Terrain" />
+                <ui:Button name="lens-landform" class="hud-button lens-button" text="Landforms" />
+                <ui:Button name="lens-center" class="hud-button lens-button" text="Centers" />
+                <ui:Button name="lens-upkeep" class="hud-button lens-button" text="Upkeep" />
+                <ui:Button name="lens-food" class="hud-button lens-button" text="Food" />
+            </ui:VisualElement>
+            <ui:VisualElement name="lens-legend" class="lens-legend hidden" />
         </ui:VisualElement>
 
         <!-- Bottom-right: the animals on the selected tile (AnimalPanel.cs; a tab per group along

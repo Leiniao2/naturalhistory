@@ -39935,6 +39935,78 @@
   {
    "k": "Evolved this turn: it can evolve again from the next turn",
    "v": "Si è evoluto in questo turno: potrà evolversi di nuovo dal prossimo"
+  },
+  {
+   "k": "Landforms",
+   "v": "Morfologie"
+  },
+  {
+   "k": "Centers",
+   "v": "Centri"
+  },
+  {
+   "k": "Upkeep",
+   "v": "Mantenimento"
+  },
+  {
+   "k": "Food",
+   "v": "Cibo"
+  },
+  {
+   "k": "Rock",
+   "v": "Roccia"
+  },
+  {
+   "k": "Bedrock",
+   "v": "Roccia madre"
+  },
+  {
+   "k": "A habitat center earns more EP for each kind of landform in its range",
+   "v": "Un centro di habitat guadagna più EP per ogni tipo di morfologia nel suo raggio"
+  },
+  {
+   "k": "Can found a habitat center (brighter: more EP, up to {0} a turn)",
+   "v": "Si può fondare un centro di habitat (più chiaro: più EP, fino a {0} a turno)"
+  },
+  {
+   "k": "Within {0} tiles of a habitat center",
+   "v": "Entro {0} caselle da un centro di habitat"
+  },
+  {
+   "k": "Not on a biowork",
+   "v": "Non su una biocostruzione"
+  },
+  {
+   "k": "Not on a mountain or a biowork",
+   "v": "Non su una montagna o una biocostruzione"
+  },
+  {
+   "k": "Select one of your animals to see only the tiles it can reach",
+   "v": "Seleziona uno dei tuoi animali per vedere solo le caselle che raggiunge"
+  },
+  {
+   "k": "Select one of your animals",
+   "v": "Seleziona uno dei tuoi animali"
+  },
+  {
+   "k": "No upkeep here",
+   "v": "Qui nessun mantenimento"
+  },
+  {
+   "k": "Upkeep {0} EP a turn",
+   "v": "Mantenimento {0} EP a turno"
+  },
+  {
+   "k": "{0}: where it can go",
+   "v": "{0}: dove può andare"
+  },
+  {
+   "k": "Food here",
+   "v": "Qui c'è cibo"
+  },
+  {
+   "k": "No food: it starves (−{0}% HP a turn)",
+   "v": "Niente cibo: soffre la fame (−{0}% PV a turno)"
   }
  ]
 }

@@ -41587,6 +41587,78 @@
   {
    "k": "Evolved this turn: it can evolve again from the next turn",
    "v": "このターンに進化済み：再び進化できるのは次のターンから"
+  },
+  {
+   "k": "Landforms",
+   "v": "地形の特徴"
+  },
+  {
+   "k": "Centers",
+   "v": "生息地の中心"
+  },
+  {
+   "k": "Upkeep",
+   "v": "維持費"
+  },
+  {
+   "k": "Food",
+   "v": "食物"
+  },
+  {
+   "k": "Rock",
+   "v": "岩"
+  },
+  {
+   "k": "Bedrock",
+   "v": "基盤岩"
+  },
+  {
+   "k": "A habitat center earns more EP for each kind of landform in its range",
+   "v": "生息地の中心の範囲にある地形の種類が多いほど、毎ターンのEPが増える"
+  },
+  {
+   "k": "Can found a habitat center (brighter: more EP, up to {0} a turn)",
+   "v": "生息地の中心を作れる（明るいほどEPが多い、最大で毎ターン {0}）"
+  },
+  {
+   "k": "Within {0} tiles of a habitat center",
+   "v": "生息地の中心から {0} マス以内"
+  },
+  {
+   "k": "Not on a biowork",
+   "v": "生物建造物の上には作れない"
+  },
+  {
+   "k": "Not on a mountain or a biowork",
+   "v": "山地や生物建造物の上には作れない"
+  },
+  {
+   "k": "Select one of your animals to see only the tiles it can reach",
+   "v": "自分の動物を選ぶと、行けるマスだけを表示"
+  },
+  {
+   "k": "Select one of your animals",
+   "v": "自分の動物を選んでください"
+  },
+  {
+   "k": "No upkeep here",
+   "v": "ここでは維持費なし"
+  },
+  {
+   "k": "Upkeep {0} EP a turn",
+   "v": "維持費 毎ターン {0} EP"
+  },
+  {
+   "k": "{0}: where it can go",
+   "v": "{0}：行けるマス"
+  },
+  {
+   "k": "Food here",
+   "v": "ここに食物あり"
+  },
+  {
+   "k": "No food: it starves (−{0}% HP a turn)",
+   "v": "食物なし：飢える（毎ターン HP −{0}%）"
   }
  ]
 }

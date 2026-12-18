@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NaturalHistory.Core;
 using NaturalHistory.Territory;
 using NaturalHistory.World;
 using UnityEngine;
@@ -8,7 +9,8 @@ namespace NaturalHistory.UI
 {
     // Bottom-left overview of the whole map: every hex in its terrain colour (or the layer below
     // in the Underground view), territory edged in its owner's colour, and the camera's view as a
-    // frame. Click or drag on it to move the camera there.
+    // frame. Click or drag on it to move the camera there. Under it, the map filters (MapLens):
+    // a button for each, the one in use coloured on the map and here, with its legend.
     public class MiniMap
     {
         private const int   CellPixels = 12;     // texture pixels between hex centres in a row
@@ -54,9 +56,57 @@ namespace NaturalHistory.UI
             {
                 Grid.Generated      += MarkDirty;
                 Grid.TerrainChanged += MarkDirty;
+                Grid.Generated      += MapLens.Refresh; // the new map's tiles
             }
             UnderView.Changed += MarkDirty;
             FogOfWar.Changed  += MarkDirty;
+
+            legend = root.Q("lens-legend");
+            foreach (var (name, lens) in LensButtons)
+                if (root.Q<Button>(name) is Button button)
+                {
+                    lensButtons[lens] = button;
+                    button.clicked += () => MapLens.Toggle(lens);
+                }
+            MapLensOverlay.Hook();
+            MapLens.Changed += OnLensChanged;
+            Loc.Changed     += MapLens.Refresh; // the legend in the new language
+        }
+
+        private static readonly (string, Lens)[] LensButtons =
+        {
+            ("lens-terrain", Lens.Terrain), ("lens-landform", Lens.Landform), ("lens-center", Lens.Center),
+            ("lens-upkeep", Lens.Upkeep), ("lens-food", Lens.Food),
+        };
+        private readonly Dictionary<Lens, Button> lensButtons = new();
+        private readonly VisualElement legend;
+
+        private void OnLensChanged()
+        {
+            dirty = true;
+            foreach (var (lens, button) in lensButtons) button.EnableInClassList("selected", lens == MapLens.Current);
+            if (legend == null) return;
+            legend.Clear();
+            legend.EnableInClassList("hidden", MapLens.Current == Lens.None);
+            foreach (var key in MapLens.Legend)
+            {
+                var row = new VisualElement();
+                row.AddToClassList("lens-key");
+                var swatch = new VisualElement();
+                swatch.AddToClassList("lens-swatch");
+                swatch.style.backgroundColor = key.color;
+                row.Add(swatch);
+                var label = new Label(key.text);
+                label.AddToClassList("lens-key-label");
+                row.Add(label);
+                legend.Add(row);
+            }
+            if (MapLens.Note != null)
+            {
+                var note = new Label(MapLens.Note);
+                note.AddToClassList("lens-note");
+                legend.Add(note);
+            }
         }
 
         public void Dispose()
@@ -66,8 +116,11 @@ namespace NaturalHistory.UI
                 Grid.Generated      -= MarkDirty;
                 Grid.TerrainChanged -= MarkDirty;
             }
+            if (Grid != null) Grid.Generated -= MapLens.Refresh;
             UnderView.Changed -= MarkDirty;
             FogOfWar.Changed  -= MarkDirty;
+            MapLens.Changed   -= OnLensChanged;
+            Loc.Changed       -= MapLens.Refresh;
             if (territory != null) territory.TerritoryChanged -= MarkDirty;
             if (texture != null) Object.Destroy(texture);
         }
@@ -79,6 +132,7 @@ namespace NaturalHistory.UI
         public void Update()
         {
             if (map == null || Grid == null || !Grid.IsGenerated) return;
+            MapLens.Update();
             if (territory == null && TerritoryManager.Instance != null)
             {
                 territory = TerritoryManager.Instance;
@@ -121,7 +175,7 @@ namespace NaturalHistory.UI
             for (int c = 0; c < cols; c++)
             {
                 var cell = Grid.GetCell(c, r);
-                colors[c, r] = FoggedColor(cell, CellColor(cell));
+                colors[c, r] = FoggedColor(cell, LensColor(cell, CellColor(cell)));
                 owners[c, r] = territory != null && FogOfWar.IsExplored(cell) ? territory.OwnerOf(cell, UnderView.Layer) : null; // the territory of the layer in view
             }
 
@@ -195,6 +249,15 @@ namespace NaturalHistory.UI
             var dim = Color.Lerp(color, new Color(lum * 0.82f, lum * 0.88f, lum), 0.6f) * 0.55f;
             dim.a = 1f;
             return dim;
+        }
+
+        // With a map filter on: its colour on the tiles it colours, the others greyed and darkened
+        private static Color LensColor(HexCell cell, Color color)
+        {
+            if (MapLens.Current == Lens.None) return color;
+            if (MapLens.Colors.TryGetValue(cell, out var lens)) { lens.a = 1f; return lens; }
+            float lum = color.r * 0.3f + color.g * 0.59f + color.b * 0.11f;
+            return new Color(lum * 0.4f, lum * 0.4f, lum * 0.42f, 1f);
         }
 
         private static Color CellColor(HexCell cell)

@@ -43899,6 +43899,78 @@
   {
    "k": "Evolved this turn: it can evolve again from the next turn",
    "v": "本回合已进化：下回合才能再次进化"
+  },
+  {
+   "k": "Landforms",
+   "v": "地貌"
+  },
+  {
+   "k": "Centers",
+   "v": "栖息中心"
+  },
+  {
+   "k": "Upkeep",
+   "v": "维护费"
+  },
+  {
+   "k": "Food",
+   "v": "食物"
+  },
+  {
+   "k": "Rock",
+   "v": "岩石"
+  },
+  {
+   "k": "Bedrock",
+   "v": "基岩"
+  },
+  {
+   "k": "A habitat center earns more EP for each kind of landform in its range",
+   "v": "栖息中心范围内每多一种地貌，每回合多得 EP"
+  },
+  {
+   "k": "Can found a habitat center (brighter: more EP, up to {0} a turn)",
+   "v": "可建立栖息中心（越亮 EP 越多，最多每回合 {0}）"
+  },
+  {
+   "k": "Within {0} tiles of a habitat center",
+   "v": "距栖息中心 {0} 格以内"
+  },
+  {
+   "k": "Not on a biowork",
+   "v": "不能建在生物建筑上"
+  },
+  {
+   "k": "Not on a mountain or a biowork",
+   "v": "不能建在山地或生物建筑上"
+  },
+  {
+   "k": "Select one of your animals to see only the tiles it can reach",
+   "v": "选中你的一只动物，只显示它能到达的地块"
+  },
+  {
+   "k": "Select one of your animals",
+   "v": "请选中你的一只动物"
+  },
+  {
+   "k": "No upkeep here",
+   "v": "这里没有维护费"
+  },
+  {
+   "k": "Upkeep {0} EP a turn",
+   "v": "维护费每回合 {0} EP"
+  },
+  {
+   "k": "{0}: where it can go",
+   "v": "{0}：能去的地块"
+  },
+  {
+   "k": "Food here",
+   "v": "这里有食物"
+  },
+  {
+   "k": "No food: it starves (−{0}% HP a turn)",
+   "v": "没有食物：会挨饿（每回合 −{0}% 生命）"
   }
  ]
 }

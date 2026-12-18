@@ -1,0 +1,280 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using NaturalHistory.Core;
+using NaturalHistory.Progression;
+using NaturalHistory.Territory;
+using UnityEngine;
+
+namespace NaturalHistory.World
+{
+    // Map filters, like Civilization's lenses, picked under the minimap: each colours the explored
+    // tiles of the layer in view by one question, on the map (MapLensOverlay) and the minimap alike.
+    //   Terrain    the ground of each tile
+    //   Landform   the landforms a habitat center's range counts for its EP (HabitatCenter.LandformsOf)
+    //   Center     where a habitat center can be founded, brighter for more EP (TerritoryManager.FoundBlocker)
+    //   Upkeep     the selected animal's upkeep on each tile (Upkeep.At)
+    //   Food       where the selected animal finds food, and where it would starve (Diets.StarvingAt)
+    public enum Lens { None, Terrain, Landform, Center, Upkeep, Food }
+
+    public static class MapLens
+    {
+        public static Lens Current { get; private set; }
+        public static event Action Changed; // the lens, or what it shows (the selected animal, the layer, a turn)
+
+        // A second click on the lens in use turns it off
+        public static void Toggle(Lens lens) => Set(Current == lens ? Lens.None : lens);
+
+        public static void Set(Lens lens)
+        {
+            if (Current == lens) return;
+            Current = lens;
+            Refresh();
+        }
+
+        // Whether the lens is about one animal: it shows nothing until one of yours is selected
+        public static bool NeedsAnimal => Current is Lens.Upkeep or Lens.Food;
+
+        // One line of the legend under the minimap
+        public readonly struct Key
+        {
+            public readonly Color color;
+            public readonly string text;
+            public Key(Color color, string text) { this.color = color; this.text = text; }
+        }
+
+        // Each tile's colour (none: left as it is), and the legend for them, worked out together
+        public static IReadOnlyDictionary<HexCell, Color> Colors => colors;
+        public static IReadOnlyList<Key> Legend => legend;
+        public static string Note { get; private set; } // a line under the legend (e.g. "Select one of your animals"), or null
+        private static readonly Dictionary<HexCell, Color> colors = new();
+        private static readonly List<Key> legend = new();
+
+        private static ColonyGroup shownGroup;
+        private static HexCell shownCell;
+        private static int shownTurn = -1;
+        private static MapLayer shownLayer;
+        private static bool hooked;
+
+        // Called every frame (GameMenus via MiniMap): works the colours out again when what they
+        // depend on has changed
+        public static void Update()
+        {
+            if (Current == Lens.None) return;
+            Hook();
+            var group = Selected;
+            int turn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
+            if (group == shownGroup && group?.Cell == shownCell && turn == shownTurn && UnderView.Layer == shownLayer) return;
+            Refresh();
+        }
+
+        private static void Hook()
+        {
+            if (hooked) return;
+            hooked = true;
+            UnderView.Changed += Refresh;
+            FogOfWar.Changed  += Refresh;
+        }
+
+        // Your animal that is selected, or null
+        private static ColonyGroup Selected
+        {
+            get
+            {
+                var g = SpeciesColonies.Instance != null ? SpeciesColonies.Instance.Selected : null;
+                return g != null && g.Owner != null && g.Owner.IsHuman && g.Cell != null ? g : null;
+            }
+        }
+
+        public static void Refresh()
+        {
+            colors.Clear();
+            legend.Clear();
+            Note = null;
+            shownGroup = Selected;
+            shownCell  = shownGroup?.Cell;
+            shownTurn  = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
+            shownLayer = UnderView.Layer;
+            var grid = HexGrid.Instance;
+            if (Current != Lens.None && grid != null && grid.IsGenerated)
+            {
+                switch (Current)
+                {
+                    case Lens.Terrain:  Terrain(grid); break;
+                    case Lens.Landform: Landforms(grid); break;
+                    case Lens.Center:   Centers(grid); break;
+                    case Lens.Upkeep:   Upkeeps(grid); break;
+                    case Lens.Food:     Food(grid); break;
+                }
+            }
+            Changed?.Invoke();
+        }
+
+        private static IEnumerable<HexCell> Explored(HexGrid grid)
+        {
+            for (int r = 0; r < grid.Height; r++)
+                for (int c = 0; c < grid.Width; c++)
+                {
+                    var cell = grid.GetCell(c, r);
+                    if (cell?.Terrain != null && FogOfWar.IsExplored(cell)) yield return cell;
+                }
+        }
+
+        // ---------- Terrain ----------
+
+        private static void Terrain(HexGrid grid)
+        {
+            var seen = new Dictionary<string, Color>();
+            foreach (var cell in Explored(grid))
+            {
+                var (color, name) = GroundOf(cell);
+                colors[cell] = color;
+                seen.TryAdd(name, color);
+            }
+            foreach (var (name, color) in seen.OrderBy(k => k.Key)) legend.Add(new Key(color, name));
+        }
+
+        // The ground's colour and name: the layer below in the underground view
+        private static (Color, string) GroundOf(HexCell cell)
+        {
+            if (UnderView.On)
+                return cell.Under switch
+                {
+                    UnderKind.Rock       => (new Color(0.45f, 0.36f, 0.27f), Loc.T("Rock")),
+                    UnderKind.Cave       => (new Color(0.30f, 0.26f, 0.24f), Loc.T("Caves")),
+                    UnderKind.Seabed     => (new Color(0.30f, 0.62f, 0.78f), Loc.T("Seabed")),
+                    UnderKind.DeepSeabed => (new Color(0.12f, 0.26f, 0.50f), Loc.T("Deep sea")),
+                    UnderKind.Lakebed    => (new Color(0.38f, 0.64f, 0.70f), Loc.T("Lakebed")),
+                    _                    => (new Color(0.16f, 0.15f, 0.15f), Loc.T("Bedrock")),
+                };
+            var color = cell.Terrain.color;
+            color.a = 1f;
+            return (color, EraFlora.DisplayName(cell.Terrain.kind));
+        }
+
+        // ---------- Landforms ----------
+
+        // Each landform a range can count, beyond the ground itself (the Terrain lens shows that)
+        private static readonly (string name, Color color)[] Landform =
+        {
+            ("Volcano",            new Color(0.86f, 0.25f, 0.16f)),
+            ("Geothermal field",   new Color(0.95f, 0.55f, 0.20f)),
+            ("High mountain",      new Color(0.92f, 0.94f, 0.98f)),
+            ("River",              new Color(0.25f, 0.55f, 0.95f)),
+            ("Reef",               new Color(0.98f, 0.50f, 0.62f)),
+            ("Oasis",              new Color(0.35f, 0.82f, 0.55f)),
+            ("Mesa",               new Color(0.80f, 0.45f, 0.25f)),
+            ("Canyon",             new Color(0.65f, 0.32f, 0.20f)),
+            ("White cliffs",       new Color(0.97f, 0.96f, 0.88f)),
+            ("Salt lake",          new Color(0.85f, 0.90f, 0.95f)),
+            ("Danxia (rainbow hills)", new Color(0.92f, 0.35f, 0.45f)),
+            ("Karst towers",       new Color(0.55f, 0.75f, 0.55f)),
+            ("Caves",              new Color(0.55f, 0.45f, 0.38f)),
+            ("Seamount",           new Color(0.70f, 0.35f, 0.70f)),
+            ("Hydrothermal vents", new Color(0.98f, 0.80f, 0.20f)),
+            ("Hydrothermal field", new Color(0.95f, 0.70f, 0.35f)),
+        };
+
+        private static void Landforms(HexGrid grid)
+        {
+            var seen = new HashSet<string>();
+            foreach (var cell in Explored(grid))
+            {
+                var here = HabitatCenter.LandformsOf(new[] { cell });
+                foreach (var (name, color) in Landform)
+                {
+                    if (!here.Contains(name)) continue;
+                    colors[cell] = color; // the first, most striking one, where a tile has several
+                    seen.Add(name);
+                    break;
+                }
+            }
+            foreach (var (name, color) in Landform)
+                if (seen.Contains(name)) legend.Add(new Key(color, Loc.T(name)));
+            Note = Loc.T("A habitat center earns more EP for each kind of landform in its range");
+        }
+
+        // ---------- Habitat centers ----------
+
+        private static readonly Color CanFound = new(0.30f, 0.85f, 0.35f);
+        private static readonly Color TooClose = new(0.85f, 0.25f, 0.20f);
+        private static readonly Color Blocked  = new(0.45f, 0.45f, 0.45f);
+
+        private static void Centers(HexGrid grid)
+        {
+            var territory = TerritoryManager.Instance;
+            var group = Selected;
+            var player = group?.Owner ?? Players.PlayerManager.Instance?.Players.FirstOrDefault(p => p.IsHuman);
+            if (territory == null || player == null) return;
+            bool mountains = RealmAbilities.Has(player, RealmAbilities.MountainCenters);
+            int best = 1;
+            var points = new Dictionary<HexCell, int>();
+            bool anyClose = false, anyBlocked = false;
+            foreach (var cell in Explored(grid))
+            {
+                if (group != null && cell != group.Cell && !group.CanEnter(cell)) continue; // where it can't go
+                var layer = group != null ? Niches.HoldLayer(UnderView.Layer, cell) : UnderView.Layer;
+                if (Bioworks.Instance?.At(cell) != null || (cell.IsMountain && !mountains)) { colors[cell] = Blocked; anyBlocked = true; continue; }
+                if (territory.CenterWithin(cell, TerritoryManager.MinCenterGap, layer) != null) { colors[cell] = TooClose; anyClose = true; continue; }
+                var core = new List<HexCell> { cell };
+                core.AddRange(grid.GetNeighbors(cell));
+                int ep = HabitatCenter.PointsFor(HabitatCenter.LandformsOf(core).Count);
+                points[cell] = ep;
+                best = Mathf.Max(best, ep);
+            }
+            foreach (var (cell, ep) in points)
+                colors[cell] = Color.Lerp(CanFound * 0.45f, CanFound, (ep - 1f) / Mathf.Max(1, best - 1));
+            legend.Add(new Key(CanFound, Loc.F("Can found a habitat center (brighter: more EP, up to {0} a turn)", best)));
+            if (anyClose) legend.Add(new Key(TooClose, Loc.F("Within {0} tiles of a habitat center", TerritoryManager.MinCenterGap)));
+            if (anyBlocked) legend.Add(new Key(Blocked, Loc.T(mountains ? "Not on a biowork" : "Not on a mountain or a biowork")));
+            if (group == null) Note = Loc.T("Select one of your animals to see only the tiles it can reach");
+        }
+
+        // ---------- Upkeep ----------
+
+        private static readonly Color Free = new(0.30f, 0.85f, 0.35f);
+        private static readonly Color Pays = new(0.95f, 0.70f, 0.20f);
+
+        private static void Upkeeps(HexGrid grid)
+        {
+            var group = Selected;
+            if (group == null) { Note = Loc.T("Select one of your animals"); return; }
+            var costs = new SortedSet<int>();
+            bool anyFree = false;
+            int full = Upkeep.Of(group.Definition, group.Owner);
+            foreach (var cell in Explored(grid))
+            {
+                if (cell != group.Cell && !group.CanEnter(cell)) continue;
+                int ep = Upkeep.At(group, cell);
+                if (ep <= 0) { colors[cell] = Free; anyFree = true; continue; }
+                colors[cell] = ep < full ? Color.Lerp(Free, Pays, 0.5f) : Pays;
+                costs.Add(ep);
+            }
+            if (anyFree) legend.Add(new Key(Free, Loc.T("No upkeep here")));
+            foreach (var ep in costs) legend.Add(new Key(ep < full ? Color.Lerp(Free, Pays, 0.5f) : Pays, Loc.F("Upkeep {0} EP a turn", ep)));
+            Note = Loc.F("{0}: where it can go", Loc.T(group.Definition.commonName ?? group.Definition.id));
+        }
+
+        // ---------- Food ----------
+
+        private static readonly Color Fed     = new(0.30f, 0.85f, 0.35f);
+        private static readonly Color Starves = new(0.90f, 0.25f, 0.20f);
+
+        private static void Food(HexGrid grid)
+        {
+            var group = Selected;
+            if (group == null) { Note = Loc.T("Select one of your animals"); return; }
+            bool anyFed = false, anyStarves = false;
+            foreach (var cell in Explored(grid))
+            {
+                if (cell != group.Cell && !group.CanEnter(cell)) continue;
+                bool starves = Diets.StarvingAt(group, cell);
+                colors[cell] = starves ? Starves : Fed;
+                if (starves) anyStarves = true; else anyFed = true;
+            }
+            if (anyFed) legend.Add(new Key(Fed, Loc.T("Food here")));
+            if (anyStarves) legend.Add(new Key(Starves, Loc.F("No food: it starves (−{0}% HP a turn)", Mathf.RoundToInt(Diets.StarveLoss * 100f))));
+            Note = Loc.F("{0}: where it can go", Loc.T(group.Definition.commonName ?? group.Definition.id));
+        }
+    }
+}

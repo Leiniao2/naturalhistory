@@ -39035,6 +39035,78 @@
   {
    "k": "Evolved this turn: it can evolve again from the next turn",
    "v": "Diesen Zug entwickelt: ab dem nächsten Zug kann es sich wieder entwickeln"
+  },
+  {
+   "k": "Landforms",
+   "v": "Landformen"
+  },
+  {
+   "k": "Centers",
+   "v": "Zentren"
+  },
+  {
+   "k": "Upkeep",
+   "v": "Unterhalt"
+  },
+  {
+   "k": "Food",
+   "v": "Nahrung"
+  },
+  {
+   "k": "Rock",
+   "v": "Fels"
+  },
+  {
+   "k": "Bedrock",
+   "v": "Grundgestein"
+  },
+  {
+   "k": "A habitat center earns more EP for each kind of landform in its range",
+   "v": "Ein Lebensraumzentrum bringt für jede Art Landform in seiner Reichweite mehr EP"
+  },
+  {
+   "k": "Can found a habitat center (brighter: more EP, up to {0} a turn)",
+   "v": "Lebensraumzentrum möglich (heller: mehr EP, bis zu {0} pro Runde)"
+  },
+  {
+   "k": "Within {0} tiles of a habitat center",
+   "v": "Höchstens {0} Felder von einem Lebensraumzentrum"
+  },
+  {
+   "k": "Not on a biowork",
+   "v": "Nicht auf einem Biobau"
+  },
+  {
+   "k": "Not on a mountain or a biowork",
+   "v": "Nicht auf Gebirge oder einem Biobau"
+  },
+  {
+   "k": "Select one of your animals to see only the tiles it can reach",
+   "v": "Wähle eines deiner Tiere, um nur die Felder zu sehen, die es erreicht"
+  },
+  {
+   "k": "Select one of your animals",
+   "v": "Wähle eines deiner Tiere"
+  },
+  {
+   "k": "No upkeep here",
+   "v": "Hier kein Unterhalt"
+  },
+  {
+   "k": "Upkeep {0} EP a turn",
+   "v": "Unterhalt {0} EP pro Runde"
+  },
+  {
+   "k": "{0}: where it can go",
+   "v": "{0}: wohin es kann"
+  },
+  {
+   "k": "Food here",
+   "v": "Hier gibt es Nahrung"
+  },
+  {
+   "k": "No food: it starves (−{0}% HP a turn)",
+   "v": "Keine Nahrung: es hungert (−{0}% LP pro Runde)"
   }
  ]
 }

@@ -601,6 +601,62 @@
     left: 0; top: 0; right: 0; bottom: 0;
 }
 
+/* Map filters under the minimap (MapLens): a row of small buttons, the one in use gold, and its legend */
+.lens-switch {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 330px;
+    margin: 6px 0 0 0;
+}
+
+.lens-button {
+    min-width: 0;
+    height: 30px;
+    margin: 0 4px 4px 0;
+    padding: 0 7px;
+    font-size: 13px;
+}
+
+.lens-legend {
+    max-width: 330px;
+    margin: 6px 0 0 0;
+    padding: 6px 8px;
+    background-color: rgba(20, 26, 22, 0.9);
+    border-color: rgb(110, 130, 100);
+    border-width: 1px;
+    border-radius: 4px;
+}
+
+.lens-key {
+    flex-direction: row;
+    align-items: center;
+    margin: 1px 0;
+}
+
+.lens-swatch {
+    width: 14px;
+    height: 14px;
+    margin-right: 7px;
+    flex-shrink: 0;
+    border-color: rgba(0, 0, 0, 0.6);
+    border-width: 1px;
+}
+
+.lens-key-label {
+    font-size: 13px;
+    color: rgb(225, 222, 208);
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.lens-note {
+    font-size: 12px;
+    color: rgb(190, 186, 170);
+    -unity-font-style: italic;
+    white-space: normal;
+    margin-top: 3px;
+}
+
 /* Right column: animal card over the tile panel, both growing upward from the bottom corner */
 .right-dock {
     position: absolute;
@@ -1642,6 +1698,7 @@
 }
 
 .layer-button.selected,
+.lens-button.selected,
 .setup-option.selected,
 .unit-evolve.ready {
     color: rgb(255, 246, 214);
@@ -1650,6 +1707,7 @@
 }
 
 .layer-button.selected:hover,
+.lens-button.selected:hover,
 .setup-option.selected:hover,
 .unit-evolve.ready:hover {
     background-image: url("Frames/button-gold-hover.png");
