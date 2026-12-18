@@ -10,7 +10,8 @@ namespace NaturalHistory.Territory
     // secondary colour inside it, and a soft glow fading into the territory.
     //
     // Each bordered hex gets its own small mesh as a child of the cell, so borders follow the
-    // east–west wrap (which moves whole cells) and are destroyed with the map.
+    // east–west wrap (which moves whole cells) and are destroyed with the map. A rebuild redraws
+    // only the hexes whose border changed.
     public static class TerritoryBorders
     {
         // Must match HexGrid.TileRadius / TileSolid
@@ -27,30 +28,48 @@ namespace NaturalHistory.Territory
 
         private const int Steps = 4; // segments along each edge, so the band follows the tile's slope
 
-        private static readonly List<GameObject> borders = new();
         private static Material material;
         // the last territory, a map to each layer (TerritoryManager): the view's layer is drawn, again
-        // when the view changes
+        // when the view changes. TerritoryManager hands over a fresh map each time and doesn't change
+        // it afterwards, so it is kept as it is.
         private static Dictionary<HexCell, Player>[] lastOwners;
         private static HexGrid lastGrid;
+        private static MapLayer builtLayer;
         private static bool viewHooked;
+
+        // The border drawn on each tile, kept from one rebuild to the next: a tile whose owner, bordered
+        // edges and ground are the same keeps its mesh, so a move redraws only the few tiles it changed
+        // instead of the whole map's borders
+        private class Drawn
+        {
+            public GameObject go;
+            public Mesh mesh;
+            public Player player;
+            public int edges;     // bit e: edge e has a border
+            public float height;  // the ground it was laid on
+            public float[] rim;
+        }
+        private static readonly Dictionary<HexCell, Drawn> drawn = new();
+        private static readonly Dictionary<HexCell, HexCell[]> across = new(); // each tile's neighbour over each edge
+        private static readonly List<HexCell> stale = new();
+        private static readonly HashSet<HexCell> current = new();
+        private static readonly List<Vector3> verts  = new();
+        private static readonly List<Color>   colors = new();
+        private static readonly List<int>     tris   = new();
 
         public static void Clear()
         {
-            foreach (var b in borders) if (b != null) Object.Destroy(b);
-            borders.Clear();
+            foreach (var d in drawn.Values) if (d.go != null) Object.Destroy(d.go);
+            drawn.Clear();
+            across.Clear();
         }
 
         public static void Rebuild(Dictionary<HexCell, Player>[] byLayer, HexGrid grid)
         {
-            Clear();
-            lastOwners = new Dictionary<HexCell, Player>[byLayer.Length];
-            for (int i = 0; i < byLayer.Length; i++)
-            {
-                lastOwners[i] = new Dictionary<HexCell, Player>();
-                foreach (var kv in byLayer[i]) lastOwners[i][kv.Key] = kv.Value;
-            }
+            if (grid != lastGrid || UnderView.Layer != builtLayer) Clear(); // another map, or the other layer's ground
+            lastOwners = byLayer;
             lastGrid = grid;
+            builtLayer = UnderView.Layer;
             var owners = lastOwners[(int)UnderView.Layer];
             if (!viewHooked)
             {
@@ -65,41 +84,61 @@ namespace NaturalHistory.Territory
             }
 
             float cellSize = grid.WrapWidth / (Mathf.Sqrt(3f) * grid.Width);
-            var verts  = new List<Vector3>();
-            var colors = new List<Color>();
-            var tris   = new List<int>();
+            if (across.Count > 2 * grid.Width * grid.Height) across.Clear(); // tiles of earlier maps
 
+            current.Clear();
+            var bordered = new bool[6];
             foreach (var (cell, player) in owners)
             {
                 if (cell == null || player == null) continue;
-                var across = EdgeNeighbors(cell, grid);
-                verts.Clear(); colors.Clear(); tris.Clear();
-                var bordered = new bool[6];
+                if (!across.TryGetValue(cell, out var next)) across[cell] = next = EdgeNeighbors(cell, grid);
+                int edges = 0;
                 for (int e = 0; e < 6; e++)
                 {
-                    var n = across[e];
+                    var n = next[e];
                     bordered[e] = !(n != null && owners.TryGetValue(n, out var other) && other == player);
+                    if (bordered[e]) edges |= 1 << e;
                 }
+                if (edges == 0) continue;
+                current.Add(cell);
+                if (drawn.TryGetValue(cell, out var d) && d.go != null && d.player == player && d.edges == edges
+                    && d.height == cell.SurfaceHeight && d.rim == cell.RimHeights) continue; // as drawn
+
+                verts.Clear(); colors.Clear(); tris.Clear();
                 for (int e = 0; e < 6; e++)
                     if (bordered[e])
                         AddEdge(cell, e, cellSize, player, !bordered[(e + 5) % 6], !bordered[(e + 1) % 6], verts, colors, tris);
-                if (tris.Count == 0) continue;
 
-                var mesh = new Mesh { name = "TerritoryBorder" };
-                mesh.SetVertices(verts);
-                mesh.SetColors(colors);
-                mesh.SetTriangles(tris, 0);
-                mesh.RecalculateBounds();
+                if (d == null || d.go == null)
+                {
+                    d = new Drawn { mesh = new Mesh { name = "TerritoryBorder" } };
+                    d.go = new GameObject("TerritoryBorder");
+                    d.go.transform.SetParent(cell.transform, false);
+                    d.go.AddComponent<MeshFilter>().sharedMesh = d.mesh;
+                    var mr = d.go.AddComponent<MeshRenderer>();
+                    mr.sharedMaterial = material;
+                    mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    mr.receiveShadows = false;
+                    d.go.AddComponent<DestroyMeshWithObject>();
+                    drawn[cell] = d;
+                }
+                d.mesh.Clear();
+                d.mesh.SetVertices(verts);
+                d.mesh.SetColors(colors);
+                d.mesh.SetTriangles(tris, 0);
+                d.mesh.RecalculateBounds();
+                d.player = player; d.edges = edges; d.height = cell.SurfaceHeight; d.rim = cell.RimHeights;
+            }
 
-                var go = new GameObject("TerritoryBorder");
-                go.transform.SetParent(cell.transform, false);
-                go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                var mr = go.AddComponent<MeshRenderer>();
-                mr.sharedMaterial = material;
-                mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                mr.receiveShadows = false;
-                go.AddComponent<DestroyMeshWithObject>();
-                borders.Add(go);
+            // tiles that lost their border (or their owner), and borders destroyed with their tile
+            stale.Clear();
+            foreach (var (cell, d) in drawn)
+                if (cell == null || d.go == null || !current.Contains(cell)) stale.Add(cell);
+            foreach (var cell in stale)
+            {
+                var d = drawn[cell];
+                if (d.go != null) Object.Destroy(d.go);
+                drawn.Remove(cell);
             }
         }
 

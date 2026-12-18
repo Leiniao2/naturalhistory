@@ -334,18 +334,28 @@ namespace NaturalHistory.UI
             if (Evolution.Cull(copy, out var message) && message != null) Message?.Invoke(message);
         }
 
+        private const float RefreshEvery = 0.15f;
+        private float nextRefresh;
+
         // Polled every frame: follows the group selected on the map
         public void Update()
         {
             var group = SpeciesColonies.Instance != null ? SpeciesColonies.Instance.Selected : null;
             var copy  = group != null && group.Owner != null && group.Owner.IsHuman && Evolution != null ? Evolution.CopyOf(group) : null;
-            if (copy != Copy)
+            bool changed = copy != Copy;
+            if (changed)
             {
                 Copy = copy;
                 panel.EnableInClassList("hidden", copy == null);
                 if (copy != null) Evolution.Focus(copy.species); // the trees follow the selected animal
             }
-            if (Copy != null) Refresh();
+            // a few times a second, not every frame: it works out what the animal could evolve
+            // into, where it could breed, its food... (the actions refresh it straight away)
+            if (Copy != null && (changed || Time.unscaledTime >= nextRefresh))
+            {
+                nextRefresh = Time.unscaledTime + RefreshEvery;
+                Refresh();
+            }
             BreedTip();
             actionButtons.Update();
         }

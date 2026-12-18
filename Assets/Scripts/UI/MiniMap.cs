@@ -15,6 +15,7 @@ namespace NaturalHistory.UI
         private const float RowPixels  = CellPixels * 0.8660254f;
         private const float MaxWidth   = 300f;   // panel pixels
         private const float MaxHeight  = 300f;
+        private const float RedrawEvery = 0.3f;  // seconds: changes in between are drawn together
 
         private readonly VisualElement map;
         private readonly VisualElement view;     // the camera frame, drawn over the map
@@ -23,6 +24,15 @@ namespace NaturalHistory.UI
         private bool dragging;
         private readonly Vector2[] viewCorners = new Vector2[4]; // camera frame, in texture pixels
         private bool viewValid;
+        private float nextRedraw;
+        // Which hex each pixel shows, and the second nearest (for the border test): fixed for a map
+        // size, so worked out once rather than on every redraw
+        private int[] nearest, secondNearest;
+        private bool[] nearEdge;
+        private int lookupCols, lookupRows;
+        private Vector3 viewCamPos;
+        private Quaternion viewCamRot;
+        private int viewScreenW, viewScreenH;
 
         private static HexGrid Grid => HexGrid.Instance;
 
@@ -75,7 +85,7 @@ namespace NaturalHistory.UI
                 territory.TerritoryChanged += MarkDirty;
                 dirty = true;
             }
-            if (dirty) { Redraw(); dirty = false; }
+            if (dirty && Time.unscaledTime >= nextRedraw) { Redraw(); dirty = false; nextRedraw = Time.unscaledTime + RedrawEvery; }
             UpdateView();
         }
 
@@ -101,6 +111,7 @@ namespace NaturalHistory.UI
                 map.style.width  = w * scale;
                 map.style.height = h * scale;
                 map.style.backgroundImage = new StyleBackground(texture);
+                viewValid = false; // the frame is in this texture's pixels
             }
 
             int cols = Grid.Width, rows = Grid.Height;
@@ -117,7 +128,33 @@ namespace NaturalHistory.UI
             // Each pixel takes the nearest hex centre, which draws the hexes' true shapes. Where
             // the two nearest centres are almost equally close, the pixel is on an edge: drawn in
             // the owner's colour if it is a border of their territory.
-            var pixels = new Color32[w * h];
+            if (nearest == null || nearest.Length != w * h || lookupCols != cols || lookupRows != rows) BuildLookup(w, h, cols, rows);
+            if (pixels == null || pixels.Length != w * h) pixels = new Color32[w * h];
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                int b = nearest[i], bc = b % cols, br = b / cols;
+                var color = colors[bc, br];
+                var owner = owners[bc, br];
+                if (owner != null)
+                {
+                    color = Color.Lerp(color, owner.Primary, 0.25f);
+                    int sn = secondNearest[i];
+                    if (nearEdge[i] && owners[sn % cols, sn / cols] != owner) color = owner.Primary;
+                }
+                pixels[i] = color;
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(false);
+        }
+
+        private Color32[] pixels;
+
+        private void BuildLookup(int w, int h, int cols, int rows)
+        {
+            lookupCols = cols; lookupRows = rows;
+            nearest = new int[w * h];
+            secondNearest = new int[w * h];
+            nearEdge = new bool[w * h];
             for (int y = 0; y < h; y++)
             {
                 // Texture row 0 is the bottom, like map row 0 (south)
@@ -141,20 +178,12 @@ namespace NaturalHistory.UI
                             else if (d < second) { second = d; sc = wc; sr = r; }
                         }
                     }
-
-                    var color = colors[bc, br];
-                    var owner = owners[bc, br];
-                    if (owner != null)
-                    {
-                        color = Color.Lerp(color, owner.Primary, 0.25f);
-                        bool edge = Mathf.Sqrt(second) - Mathf.Sqrt(best) < 2.2f;
-                        if (edge && owners[sc, sr] != owner) color = owner.Primary;
-                    }
-                    pixels[y * w + x] = color;
+                    int i = y * w + x;
+                    nearest[i] = br * cols + bc;
+                    secondNearest[i] = sr * cols + sc;
+                    nearEdge[i] = Mathf.Sqrt(second) - Mathf.Sqrt(best) < 2.2f;
                 }
             }
-            texture.SetPixels32(pixels);
-            texture.Apply(false);
         }
 
         // Fog of war (FogOfWar): unexplored tiles dark, explored ones out of sight dimmed
@@ -217,8 +246,12 @@ namespace NaturalHistory.UI
         private void UpdateView()
         {
             var cam = Camera.main;
-            viewValid = false;
-            if (cam == null || texture == null) return;
+            if (cam == null || texture == null) { viewValid = false; return; }
+            // the frame only moves with the camera (or the window's size)
+            if (viewValid && cam.transform.position == viewCamPos && cam.transform.rotation == viewCamRot
+                && Screen.width == viewScreenW && Screen.height == viewScreenH) return;
+            viewCamPos = cam.transform.position; viewCamRot = cam.transform.rotation;
+            viewScreenW = Screen.width; viewScreenH = Screen.height;
             var ground = new Plane(Vector3.up, Vector3.zero);
             var screen = new[] { new Vector3(0, 0), new Vector3(Screen.width, 0), new Vector3(Screen.width, Screen.height), new Vector3(0, Screen.height) };
             for (int i = 0; i < 4; i++)

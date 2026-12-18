@@ -13,8 +13,9 @@ namespace NaturalHistory.Core
     //    at MusicVolume / EffectsVolume (the master volume is applied on top by the listener).
     //  - Fullscreen switches between borderless fullscreen and a window, at the chosen resolution
     //    (the screen's own until one is chosen). Neither applies in the Editor.
-    //  - Graphics: the quality level (QualitySettings), anti-aliasing and render scale (the URP
-    //    asset's; in the Editor put back as Play mode ends, so the asset isn't changed for good),
+    //  - Graphics: the quality level (QualitySettings, which also sets the shadows), anti-aliasing
+    //    and render scale (the URP asset's; in the Editor put back as Play mode ends, so the asset
+    //    isn't changed for good),
     //    the frame rate limit (FrameRateLimiter) and vsync.
     public static class UserSettings
     {
@@ -120,6 +121,16 @@ namespace NaturalHistory.Core
         private static UniversalRenderPipelineAsset saved;
         private static int savedMsaa;
         private static float savedScale;
+        private static float savedShadowDistance;
+        private static int savedCascades, savedShadowMap;
+
+        // Shadows by quality level: every level shares the one URP asset, which ignores the levels'
+        // own shadow settings, so they are set here. Ultra is the asset as made (UrpSetup); the
+        // lower levels draw fewer, coarser shadow maps, the biggest saving on a full late-game map.
+        //                                                  Very Low  Low   Medium  High  Very High
+        private static readonly float[] ShadowDistances = { 0f,       25f,  35f,    50f,  60f  };
+        private static readonly int[]   ShadowCascades  = { 1,        1,    2,      2,    4    };
+        private static readonly int[]   ShadowMaps      = { 1024,     1024, 2048,   2048, 4096 };
 
         private static void ApplyUrp()
         {
@@ -131,16 +142,29 @@ namespace NaturalHistory.Core
                 if (saved == null) Application.quitting += RestoreUrp;
                 else RestoreUrp();
                 saved = urp; savedMsaa = urp.msaaSampleCount; savedScale = urp.renderScale;
+                savedShadowDistance = urp.shadowDistance; savedCascades = urp.shadowCascadeCount; savedShadowMap = urp.mainLightShadowmapResolution;
             }
+            if (!shadowsKept) { shadowsKept = true; ultraShadowDistance = urp.shadowDistance; ultraCascades = urp.shadowCascadeCount; ultraShadowMap = urp.mainLightShadowmapResolution; }
             urp.msaaSampleCount = Msaa;
             urp.renderScale     = Mathf.Clamp(RenderScale, 0.1f, 2f);
+            int level = QualitySettings.GetQualityLevel();
+            bool lower = level < ShadowDistances.Length;
+            urp.shadowDistance               = lower ? ShadowDistances[level] : ultraShadowDistance;
+            urp.shadowCascadeCount           = lower ? ShadowCascades[level]  : ultraCascades;
+            urp.mainLightShadowmapResolution = lower ? ShadowMaps[level]      : ultraShadowMap;
         }
+        private static bool shadowsKept;
+        private static float ultraShadowDistance;
+        private static int ultraCascades, ultraShadowMap;
 
         private static void RestoreUrp()
         {
             if (saved == null) return;
             saved.msaaSampleCount = savedMsaa;
             saved.renderScale     = savedScale;
+            saved.shadowDistance               = savedShadowDistance;
+            saved.shadowCascadeCount           = savedCascades;
+            saved.mainLightShadowmapResolution = savedShadowMap;
         }
 
         private static void Save(string key, float v)

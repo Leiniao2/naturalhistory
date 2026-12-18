@@ -23,7 +23,7 @@ namespace NaturalHistory.World
 
         private readonly Dictionary<ColonyGroup, Bar> bars = new();
         private readonly Stack<Bar> spare = new();
-        private readonly List<ColonyGroup> gone = new();
+        private readonly HashSet<ColonyGroup> gone = new();
         private Material material;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

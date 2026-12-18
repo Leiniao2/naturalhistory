@@ -115,6 +115,7 @@ namespace NaturalHistory.Territory
 
             grid.Generated += RequestRebuild;
             grid.Generated += () => focusDue = true;
+            grid.TerrainChanged += HabitatCenter.GroundChanged;
             if (colonies != null) colonies.ColoniesPlaced += RequestRebuild;
             if (playerManager != null) { playerManager.PlayersChanged += RequestRebuild; playerManager.CentersMoved += RequestRebuild; }
             Loc.Changed += RequestRebuild;
@@ -123,7 +124,7 @@ namespace NaturalHistory.Territory
 
         private void OnDestroy()
         {
-            if (grid != null) grid.Generated -= RequestRebuild;
+            if (grid != null) { grid.Generated -= RequestRebuild; grid.TerrainChanged -= HabitatCenter.GroundChanged; }
             if (colonies != null) colonies.ColoniesPlaced -= RequestRebuild;
             if (playerManager != null) { playerManager.PlayersChanged -= RequestRebuild; playerManager.CentersMoved -= RequestRebuild; }
             Loc.Changed -= RequestRebuild;
@@ -137,10 +138,20 @@ namespace NaturalHistory.Territory
 
         private void LateUpdate()
         {
-            if (!rebuildPending) return;
-            rebuildPending = false;
-            Rebuild();
+            if (rebuildPending)
+            {
+                rebuildPending = false;
+                Rebuild();
+            }
+            // the borders once a frame, however many times the territory changed in it (every
+            // move and birth of an AI turn changes it)
+            if (bordersPending)
+            {
+                bordersPending = false;
+                if (grid != null) TerritoryBorders.Rebuild(owners, grid);
+            }
         }
+        private bool bordersPending;
 
         private void Rebuild()
         {
@@ -749,11 +760,14 @@ namespace NaturalHistory.Territory
 
             // What each player would hold on their own: every colony's own hex in its layer, and
             // every tile of a biowork and the ones around it in its builder's layer (not wild ones)
-            var wanted = new Dictionary<Player, HashSet<(HexCell, MapLayer)>>();
+            var wanted = new Dictionary<Player, HashSet<(HexCell, MapLayer)>>(); // (in the order players are first met)
+            var byIndex = new Dictionary<int, HashSet<(HexCell, MapLayer)>>();
+            var withCenters = new HashSet<int>(centers.Select(c => c.Owner.Index));
             HashSet<(HexCell, MapLayer)> Wanted(Player p)
             {
-                var set = wanted.FirstOrDefault(kv => kv.Key.Index == p.Index).Value;
-                return set ?? (centers.Any(c => c.Owner.Index == p.Index) ? wanted[p] = new HashSet<(HexCell, MapLayer)>() : null);
+                if (byIndex.TryGetValue(p.Index, out var set)) return set;
+                if (!withCenters.Contains(p.Index)) return null;
+                return byIndex[p.Index] = wanted[p] = new HashSet<(HexCell, MapLayer)>();
             }
             foreach (var center in centers) Wanted(center.Owner); // (in the centers' order, for 3. below)
             foreach (var g in all)
@@ -851,7 +865,7 @@ namespace NaturalHistory.Territory
         private void ApplyOwners(Dictionary<HexCell, Player>[] result)
         {
             owners = result;
-            if (grid != null) TerritoryBorders.Rebuild(owners, grid);
+            bordersPending = true; // drawn in LateUpdate
             TerritoryChanged?.Invoke();
         }
 

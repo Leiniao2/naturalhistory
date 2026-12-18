@@ -43,15 +43,19 @@ namespace NaturalHistory.UI
         {
             var g = group();
             var actions = g != null && g.Owner != null && g.Owner.IsHuman ? AnimalActions.Of(g) : new List<ActionDefinition>();
-            if (g != shownFor || actions.Count != shownCount) Rebuild(g, actions);
+            bool rebuilt = g != shownFor || actions.Count != shownCount;
+            if (rebuilt) Rebuild(g, actions);
+            Tip(g);
+            if (!rebuilt && Time.unscaledTime < nextCheck) return; // what blocks each action: a few times a second
+            nextCheck = Time.unscaledTime + 0.15f;
             foreach (var (button, a) in buttons)
             {
                 button.text = Loc.T(a.name);
                 button.style.fontSize = button.text.Length > 14 ? 12 : 15; // long names still fit the 136 px button
                 button.SetEnabled(AnimalActions.Blocker(g, a) == null);
             }
-            Tip(g);
         }
+        private float nextCheck;
 
         private void Rebuild(ColonyGroup g, List<ActionDefinition> actions)
         {

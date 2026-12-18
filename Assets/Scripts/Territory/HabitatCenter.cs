@@ -39,10 +39,24 @@ namespace NaturalHistory.Territory
             range = new HashSet<HexCell>(core.Where(c => c != null));
         }
 
-        internal void SetRange(HashSet<HexCell> cells) => range = cells;
+        internal void SetRange(HashSet<HexCell> cells) { range = cells; countedFrame = -1; }
 
-        public List<string> Landforms   => LandformsOf(range);
-        public int PlantSpecies         => PlantsOf(range);
+        // Counted at most once a frame (income, healing and the panels all ask, for every center):
+        // the ground and plants don't change within one
+        public List<string> Landforms   { get { Count(); return landforms; } }
+        public int PlantSpecies         { get { Count(); return plantSpecies; } }
+        private List<string> landforms;
+        private int plantSpecies, countedFrame = -1, countedGround = -1;
+        private static int groundChanges;
+        internal static void GroundChanged() => groundChanges++; // (HexGrid.TerrainChanged): count again
+        private void Count()
+        {
+            if (countedFrame == Time.frameCount && countedGround == groundChanges && landforms != null) return;
+            countedFrame  = Time.frameCount;
+            countedGround = groundChanges;
+            landforms    = LandformsOf(range);
+            plantSpecies = PlantsOf(range);
+        }
         public int Points               => PointsFor(Landforms.Count);
         public float HealShare          => HealFor(PlantSpecies);
 
