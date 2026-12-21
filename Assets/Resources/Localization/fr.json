@@ -39951,6 +39951,14 @@
   {
    "k": "rainforest",
    "v": "la forêt tropicale"
+  },
+  {
+   "k": "Half upkeep: {0} EP a turn",
+   "v": "Demi-entretien : {0} EP par tour"
+  },
+  {
+   "k": "Full upkeep: {0} EP a turn",
+   "v": "Entretien complet : {0} EP par tour"
   }
  ]
 }

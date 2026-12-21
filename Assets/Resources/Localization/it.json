@@ -40067,6 +40067,14 @@
   {
    "k": "rainforest",
    "v": "la foresta pluviale"
+  },
+  {
+   "k": "Half upkeep: {0} EP a turn",
+   "v": "Metà mantenimento: {0} EP a turno"
+  },
+  {
+   "k": "Full upkeep: {0} EP a turn",
+   "v": "Mantenimento pieno: {0} EP a turno"
   }
  ]
 }

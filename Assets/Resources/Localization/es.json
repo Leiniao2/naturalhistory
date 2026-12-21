@@ -39859,6 +39859,14 @@
   {
    "k": "rainforest",
    "v": "la selva"
+  },
+  {
+   "k": "Half upkeep: {0} EP a turn",
+   "v": "Medio mantenimiento: {0} EP por turno"
+  },
+  {
+   "k": "Full upkeep: {0} EP a turn",
+   "v": "Mantenimiento completo: {0} EP por turno"
   }
  ]
 }

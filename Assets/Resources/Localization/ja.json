@@ -41719,6 +41719,14 @@
   {
    "k": "rainforest",
    "v": "熱帯雨林"
+  },
+  {
+   "k": "Half upkeep: {0} EP a turn",
+   "v": "維持費半額：毎ターン {0} EP"
+  },
+  {
+   "k": "Full upkeep: {0} EP a turn",
+   "v": "維持費全額：毎ターン {0} EP"
   }
  ]
 }

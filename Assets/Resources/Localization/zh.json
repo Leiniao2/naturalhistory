@@ -44031,6 +44031,14 @@
   {
    "k": "rainforest",
    "v": "雨林"
+  },
+  {
+   "k": "Half upkeep: {0} EP a turn",
+   "v": "半价维护费：每回合 {0} EP"
+  },
+  {
+   "k": "Full upkeep: {0} EP a turn",
+   "v": "全价维护费：每回合 {0} EP"
   }
  ]
 }

@@ -39167,6 +39167,14 @@
   {
    "k": "rainforest",
    "v": "Regenwald"
+  },
+  {
+   "k": "Half upkeep: {0} EP a turn",
+   "v": "Halber Unterhalt: {0} EP pro Runde"
+  },
+  {
+   "k": "Full upkeep: {0} EP a turn",
+   "v": "Voller Unterhalt: {0} EP pro Runde"
   }
  ]
 }

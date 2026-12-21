@@ -39507,6 +39507,14 @@
   {
    "k": "rainforest",
    "v": "floresta tropical"
+  },
+  {
+   "k": "Half upkeep: {0} EP a turn",
+   "v": "Meia manutenção: {0} EP por turno"
+  },
+  {
+   "k": "Full upkeep: {0} EP a turn",
+   "v": "Manutenção completa: {0} EP por turno"
   }
  ]
 }

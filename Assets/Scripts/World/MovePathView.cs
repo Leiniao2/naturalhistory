@@ -7,7 +7,8 @@ namespace NaturalHistory.World
     // reach this turn are washed green and the groups it can attack red (HexCell.SetGroupTarget),
     // with a fine, soft line round the edge of the range and round each target; and, for the
     // tile under the mouse, an arrow along the path it would take, a dot at each tile it passes and
-    // a badge at the end with the number of turns it takes to get there and the EP upkeep there. Tiles beyond this turn's
+    // a badge at the end with the number of turns it takes to get there, and under it a leaf for
+    // whether it finds food there and a face for the EP upkeep there (StatusIcons). Tiles beyond this turn's
     // reach can be pointed at too (MoveRange.FarPath, MoveOrders): the arrow goes on, paler, with a
     // gold marker where each turn ends. With nothing pointed at, a group under orders shows the
     // way it is going. Drawn over everything (Shaders/MoveOverlay), at the height of the layer on
@@ -38,6 +39,7 @@ namespace NaturalHistory.World
         private MeshRenderer outlineRenderer, pathRenderer;
         private TextMesh label;
         private Transform badge;
+        private Mesh iconMesh; // the leaf and the face under the badge
         private List<HexCell> places; // tiles on offer (ShowPlaces)
 
         public static void Show(MoveRange range)
@@ -98,6 +100,14 @@ namespace NaturalHistory.World
             label.fontSize = 64;
             label.characterSize = 0.06f;
             label.color = Color.white;
+            var icons = new GameObject("Icons");
+            icons.transform.SetParent(badge, false);
+            iconMesh = new Mesh { name = "BadgeIcons" };
+            icons.AddComponent<MeshFilter>().sharedMesh = iconMesh;
+            var ir = icons.AddComponent<MeshRenderer>();
+            ir.sharedMaterial = StatusIcons.Overlay;
+            ir.sortingOrder = 4;
+            ir.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             badge.gameObject.SetActive(false);
         }
 
@@ -352,24 +362,28 @@ namespace NaturalHistory.World
 
             // within reach: this turn, and the HP unsuited ground there costs at the turn's end (TerrainStress)
             int hurt = Mathf.RoundToInt(range.HurtTo(attack ? from : target));
-            // and whether it goes hungry there (no food on the tile or next to it, Diets)
-            bool hungry = !attack && !range.Group.CanLiveAt(target);
-            var text = "1" + (hungry ? "  " + Core.Loc.T("no food") : "") + (attack ? "" : UpkeepThere(target));
-            ShowBadge(pts[^1], text, hurt > 0 || hungry ? HurtColor : attack ? new Color(1f, 0.75f, 0.7f) : Color.white);
+            // (and under the badge, whether it finds food there and its upkeep there: StatusIcons)
+            ShowBadge(pts[^1], "1", hurt > 0 ? HurtColor : attack ? new Color(1f, 0.75f, 0.7f) : Color.white, attack ? null : target);
         }
 
-        // The EP upkeep the group would cost a turn on `cell` (Progression.Upkeep: none on some ground)
-        private string UpkeepThere(HexCell cell) =>
-            "  " + Core.Loc.F("Upkeep {0}", Progression.Upkeep.At(range.Group, cell));
-
-        // The number of turns over the end of the path (tinted when the way costs HP)
-        private void ShowBadge(Vector3 at, string text, Color color)
+        // The number of turns over the end of the path (tinted when the way costs HP), and for a
+        // move, under it, a leaf for whether the group finds food on `end` and a face for its upkeep there
+        private void ShowBadge(Vector3 at, string text, Color color, HexCell end = null)
         {
             badge.gameObject.SetActive(true);
             badge.position = at + Vector3.up * radius * 0.45f;
             badge.localScale = Vector3.one * radius * 0.24f;
             label.text = text;
             label.color = color;
+            iconMesh.Clear();
+            if (end == null || range?.Group == null) return;
+            var v = new List<Vector3>(); var uv = new List<Vector2>(); var c = new List<Color>(); var t = new List<int>();
+            var g = range.Group;
+            // side by side under the turn count (the badge's disc has radius 1)
+            StatusIcons.AddQuad(v, uv, c, t, new Vector3(-0.68f, -1.68f, -0.02f), Vector3.right * 0.62f, Vector3.up * 0.62f, StatusIcons.Food(!Diets.StarvingAt(g, end)));
+            StatusIcons.AddQuad(v, uv, c, t, new Vector3(0.68f, -1.68f, -0.02f), Vector3.right * 0.62f, Vector3.up * 0.62f, StatusIcons.Upkeep(g, end));
+            iconMesh.SetVertices(v); iconMesh.SetUVs(0, uv); iconMesh.SetColors(c); iconMesh.SetTriangles(t, 0);
+            iconMesh.RecalculateBounds();
         }
 
         // Beyond this turn's reach: the whole way, white as far as this turn goes and paler after,
@@ -412,7 +426,7 @@ namespace NaturalHistory.World
             var stops = new HashSet<int>(legs) { cells.Count };
             for (int i = 1; i <= cells.Count; i++)
                 hurt += Mathf.RoundToInt(stops.Contains(i) ? TerrainStress.LossOf(range.Group, cells[i - 1]) : TerrainStress.PassLossOf(range.Group, cells[i - 1]));
-            ShowBadge(pts[^1], turns + UpkeepThere(cells[^1]), hurt > 0 ? HurtColor : turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f));
+            ShowBadge(pts[^1], turns.ToString(), hurt > 0 ? HurtColor : turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f), cells[^1]);
         }
 
         // A ribbon along `pts`, with an arrowhead at the end unless `head` is false

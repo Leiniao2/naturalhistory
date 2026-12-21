@@ -9,8 +9,8 @@ namespace NaturalHistory.UI
 {
     // Bottom-left overview of the whole map: every hex in its terrain colour (or the layer below
     // in the Underground view), territory edged in its owner's colour, and the camera's view as a
-    // frame. Click or drag on it to move the camera there. Under it, the map filters (MapLens):
-    // a button for each, the one in use coloured on the map and here, with its legend.
+    // frame. Click or drag on it to move the camera there. Over it, the map filters (MapLens): a
+    // button for each, the one in use coloured on the map and here, with its legend above.
     public class MiniMap
     {
         private const int   CellPixels = 12;     // texture pixels between hex centres in a row
@@ -94,7 +94,12 @@ namespace NaturalHistory.UI
                 row.AddToClassList("lens-key");
                 var swatch = new VisualElement();
                 swatch.AddToClassList("lens-swatch");
-                swatch.style.backgroundColor = key.color;
+                if (key.icon is StatusIcon icon && StatusIcons.Of(icon) is Texture2D picture)
+                {
+                    swatch.AddToClassList("lens-swatch-icon"); // the icon on the tiles (StatusIcons)
+                    swatch.style.backgroundImage = new StyleBackground(picture);
+                }
+                else swatch.style.backgroundColor = key.color;
                 row.Add(swatch);
                 var label = new Label(key.text);
                 label.AddToClassList("lens-key-label");

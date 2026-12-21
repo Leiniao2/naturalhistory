@@ -5,7 +5,8 @@ using UnityEngine;
 namespace NaturalHistory.World
 {
     // The map filter's colours on the map itself (MapLens): a translucent wash over each coloured
-    // tile, a little stronger toward its rim so neighbouring tiles read apart. Like the territory
+    // tile, a little stronger toward its rim so neighbouring tiles read apart, and the filter's
+    // status icon lying on the tile where it has one (a leaf for food, a face for upkeep: StatusIcons). Like the territory
     // borders (TerritoryBorders), each tile gets a small mesh as a child of the cell, so it follows
     // the east–west wrap, lies on the ground of the layer in view and is destroyed with the map.
     public static class MapLensOverlay
@@ -21,10 +22,13 @@ namespace NaturalHistory.World
         private static Material material;
         private static bool hooked;
         private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> drawn = new();
+        private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> iconDrawn = new();
+        private const float IconSize = 0.37f; // half the icon's width, of the cell size
         private static readonly List<HexCell> stale = new();
         private static readonly List<Vector3> verts  = new();
         private static readonly List<Color>   cols   = new();
         private static readonly List<int>     tris   = new();
+        private static readonly List<Vector2> uvs    = new();
 
         // Draws the lens again whenever it changes (call once)
         public static void Hook()
@@ -63,6 +67,39 @@ namespace NaturalHistory.World
                 }
                 Fill(cell, cellSize, color, d.mesh);
             }
+            foreach (var (cell, icon) in MapLens.Icons)
+            {
+                if (cell == null) continue;
+                if (!iconDrawn.TryGetValue(cell, out var d) || d.go == null)
+                {
+                    d.mesh = new Mesh { name = "MapLensIcon" };
+                    d.go = new GameObject("MapLensIcon");
+                    d.go.transform.SetParent(cell.transform, false);
+                    d.go.AddComponent<MeshFilter>().sharedMesh = d.mesh;
+                    var mr = d.go.AddComponent<MeshRenderer>();
+                    mr.sharedMaterial = StatusIcons.OnGround;
+                    mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    mr.receiveShadows = false;
+                    d.go.AddComponent<DestroyMeshWithObject>();
+                    iconDrawn[cell] = d;
+                }
+                float r = cellSize * IconSize;
+                float apothem = cellSize * TileRadius * Inset * 0.8660254f;
+                var at = Point(cell, 0, 0f, Vector2.zero, 0f, apothem) + Vector3.up * 0.02f;
+                verts.Clear(); uvs.Clear(); cols.Clear(); tris.Clear();
+                StatusIcons.AddQuad(verts, uvs, cols, tris, at, Vector3.right * r, Vector3.forward * r, icon); // lying on the tile, north up
+                d.mesh.Clear();
+                d.mesh.SetVertices(verts); d.mesh.SetUVs(0, uvs); d.mesh.SetColors(cols); d.mesh.SetTriangles(tris, 0);
+                d.mesh.RecalculateBounds();
+            }
+            stale.Clear();
+            foreach (var (cell, d) in iconDrawn)
+                if (cell == null || d.go == null || !MapLens.Icons.ContainsKey(cell)) stale.Add(cell);
+            foreach (var cell in stale)
+            {
+                if (iconDrawn[cell].go != null) Object.Destroy(iconDrawn[cell].go);
+                iconDrawn.Remove(cell);
+            }
             stale.Clear();
             foreach (var (cell, d) in drawn)
                 if (cell == null || d.go == null || !MapLens.Colors.ContainsKey(cell)) stale.Add(cell);
@@ -77,6 +114,8 @@ namespace NaturalHistory.World
         {
             foreach (var d in drawn.Values) if (d.go != null) Object.Destroy(d.go);
             drawn.Clear();
+            foreach (var d in iconDrawn.Values) if (d.go != null) Object.Destroy(d.go);
+            iconDrawn.Clear();
         }
 
         // A fan from the centre: the flat middle, then out over the sloping rim to the edge

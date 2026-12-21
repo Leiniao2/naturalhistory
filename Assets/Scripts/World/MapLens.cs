@@ -13,8 +13,8 @@ namespace NaturalHistory.World
     //   Terrain    the ground of each tile
     //   Landform   the landforms a habitat center's range counts for its EP (HabitatCenter.LandformsOf)
     //   Center     where a habitat center can be founded, brighter for more EP (TerritoryManager.FoundBlocker)
-    //   Upkeep     the selected animal's upkeep on each tile (Upkeep.At)
-    //   Food       where the selected animal finds food, and where it would starve (Diets.StarvingAt)
+    //   Upkeep     the selected animal's upkeep on each tile (Upkeep.At), a face on each (StatusIcons)
+    //   Food       where the selected animal finds food, and where it would starve (Diets.StarvingAt), a leaf on each
     public enum Lens { None, Terrain, Landform, Center, Upkeep, Food }
 
     public static class MapLens
@@ -40,15 +40,18 @@ namespace NaturalHistory.World
         {
             public readonly Color color;
             public readonly string text;
-            public Key(Color color, string text) { this.color = color; this.text = text; }
+            public readonly StatusIcon? icon; // shown in place of the colour swatch
+            public Key(Color color, string text, StatusIcon? icon = null) { this.color = color; this.text = text; this.icon = icon; }
         }
 
         // Each tile's colour (none: left as it is), and the legend for them, worked out together
         public static IReadOnlyDictionary<HexCell, Color> Colors => colors;
         public static IReadOnlyList<Key> Legend => legend;
+        public static IReadOnlyDictionary<HexCell, StatusIcon> Icons => icons; // a status icon on the tile (Food, Upkeep)
         public static string Note { get; private set; } // a line under the legend (e.g. "Select one of your animals"), or null
         private static readonly Dictionary<HexCell, Color> colors = new();
         private static readonly List<Key> legend = new();
+        private static readonly Dictionary<HexCell, StatusIcon> icons = new();
 
         private static ColonyGroup shownGroup;
         private static HexCell shownCell;
@@ -90,6 +93,7 @@ namespace NaturalHistory.World
         {
             colors.Clear();
             legend.Clear();
+            icons.Clear();
             Note = null;
             shownGroup = Selected;
             shownCell  = shownGroup?.Cell;
@@ -232,33 +236,36 @@ namespace NaturalHistory.World
 
         // ---------- Upkeep ----------
 
-        private static readonly Color Free = new(0.30f, 0.85f, 0.35f);
-        private static readonly Color Pays = new(0.95f, 0.70f, 0.20f);
+        // the faces' colours (StatusIcons): none, half, the full upkeep
+        private static readonly Color Free = new(1f, 0.84f, 0.22f);
+        private static readonly Color Half = new(0.98f, 0.52f, 0.18f);
+        private static readonly Color Full = new(0.2f, 0.2f, 0.2f);
 
         private static void Upkeeps(HexGrid grid)
         {
             var group = Selected;
             if (group == null) { Note = Loc.T("Select one of your animals"); return; }
-            var costs = new SortedSet<int>();
-            bool anyFree = false;
-            int full = Upkeep.Of(group.Definition, group.Owner);
+            var shown = new HashSet<StatusIcon>();
+            int full = Upkeep.Of(group.Definition, group.Owner), half = 0;
             foreach (var cell in Explored(grid))
             {
                 if (cell != group.Cell && !group.CanEnter(cell)) continue;
-                int ep = Upkeep.At(group, cell);
-                if (ep <= 0) { colors[cell] = Free; anyFree = true; continue; }
-                colors[cell] = ep < full ? Color.Lerp(Free, Pays, 0.5f) : Pays;
-                costs.Add(ep);
+                var face = StatusIcons.Upkeep(group, cell);
+                if (face == StatusIcon.UpkeepHalf) half = Upkeep.At(group, cell);
+                icons[cell] = face;
+                colors[cell] = face switch { StatusIcon.UpkeepFree => Free, StatusIcon.UpkeepHalf => Half, _ => Full };
+                shown.Add(face);
             }
-            if (anyFree) legend.Add(new Key(Free, Loc.T("No upkeep here")));
-            foreach (var ep in costs) legend.Add(new Key(ep < full ? Color.Lerp(Free, Pays, 0.5f) : Pays, Loc.F("Upkeep {0} EP a turn", ep)));
+            if (shown.Contains(StatusIcon.UpkeepFree)) legend.Add(new Key(Free, Loc.T("No upkeep here"), StatusIcon.UpkeepFree));
+            if (shown.Contains(StatusIcon.UpkeepHalf)) legend.Add(new Key(Half, Loc.F("Half upkeep: {0} EP a turn", half), StatusIcon.UpkeepHalf));
+            if (shown.Contains(StatusIcon.UpkeepFull)) legend.Add(new Key(Full, Loc.F("Full upkeep: {0} EP a turn", full), StatusIcon.UpkeepFull));
             Note = Loc.F("{0}: where it can go", Loc.T(group.Definition.commonName ?? group.Definition.id));
         }
 
         // ---------- Food ----------
 
         private static readonly Color Fed     = new(0.30f, 0.85f, 0.35f);
-        private static readonly Color Starves = new(0.90f, 0.25f, 0.20f);
+        private static readonly Color Starves = new(0.55f, 0.55f, 0.55f);
 
         private static void Food(HexGrid grid)
         {
@@ -270,10 +277,11 @@ namespace NaturalHistory.World
                 if (cell != group.Cell && !group.CanEnter(cell)) continue;
                 bool starves = Diets.StarvingAt(group, cell);
                 colors[cell] = starves ? Starves : Fed;
+                icons[cell] = StatusIcons.Food(!starves);
                 if (starves) anyStarves = true; else anyFed = true;
             }
-            if (anyFed) legend.Add(new Key(Fed, Loc.T("Food here")));
-            if (anyStarves) legend.Add(new Key(Starves, Loc.F("No food: it starves (−{0}% HP a turn)", Mathf.RoundToInt(Diets.StarveLoss * 100f))));
+            if (anyFed) legend.Add(new Key(Fed, Loc.T("Food here"), StatusIcon.FoodYes));
+            if (anyStarves) legend.Add(new Key(Starves, Loc.F("No food: it starves (−{0}% HP a turn)", Mathf.RoundToInt(Diets.StarveLoss * 100f)), StatusIcon.FoodNo));
             Note = Loc.F("{0}: where it can go", Loc.T(group.Definition.commonName ?? group.Definition.id));
         }
     }

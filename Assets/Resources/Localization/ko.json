@@ -39971,6 +39971,14 @@
   {
    "k": "rainforest",
    "v": "열대우림"
+  },
+  {
+   "k": "Half upkeep: {0} EP a turn",
+   "v": "유지비 절반: 턴당 {0} EP"
+  },
+  {
+   "k": "Full upkeep: {0} EP a turn",
+   "v": "유지비 전액: 턴당 {0} EP"
   }
  ]
 }

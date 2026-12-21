@@ -572,7 +572,7 @@
 
 .layer-switch {
     flex-direction: row;
-    margin: 0 0 6px 0;
+    margin: 6px 0 0 0;
 }
 
 .layer-button {
@@ -606,7 +606,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     max-width: 330px;
-    margin: 6px 0 0 0;
+    margin: 0 0 2px 0;
 }
 
 .lens-button {
@@ -619,7 +619,7 @@
 
 .lens-legend {
     max-width: 330px;
-    margin: 6px 0 0 0;
+    margin: 0 0 6px 0;
     padding: 6px 8px;
     background-color: rgba(20, 26, 22, 0.9);
     border-color: rgb(110, 130, 100);
@@ -640,6 +640,14 @@
     flex-shrink: 0;
     border-color: rgba(0, 0, 0, 0.6);
     border-width: 1px;
+}
+
+/* a status icon (a leaf, a face) in place of the colour */
+.lens-swatch.lens-swatch-icon {
+    width: 20px;
+    height: 20px;
+    border-width: 0;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .lens-key-label {
