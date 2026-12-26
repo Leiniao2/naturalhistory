@@ -129,7 +129,7 @@
       ],
       "unlocksGenes": [],
       "description": "Waiting hidden and striking at passing prey.",
-      "lore": "Ambush hunters wait, often hidden or camouflaged, and strike when prey comes within reach, spending little energy between meals. The strategy is very old: Cambrian priapulid worms such as Ottoia lived in burrows and are thought to have seized passing animals with a spiny proboscis that could be turned inside out. Modern ambushers include anglerfish, stonefish, spearing mantis shrimps, trapdoor spiders, crocodiles and many snakes, which rely on camouflage, patience and an extremely fast strike.",
+      "lore": "Ambush hunters wait, often hidden or camouflaged, and strike when prey comes within reach, spending little energy between meals. The strategy is very old: Cambrian priapulid worms such as Ottoia lived in burrows and are thought to have seized passing animals with a spiny proboscis that could be turned inside out. Modern ambushers include anglerfish, stonefish, spearing mantis shrimps, trapdoor spiders, crocodiles and many snakes, which rely on camouflage, patience and an extremely fast strike. Velvet worms hunt the same way but immobilise prey at range, firing twin jets of sticky slime from papillae beside the head.",
       "task": {
         "kind": "eat",
         "count": 1,
@@ -425,7 +425,7 @@
       ],
       "unlocksGenes": [],
       "description": "Growing fungus gardens for food.",
-      "lore": "A few insects grow fungi as crops, feeding them plant material and eating the fungus that grows. Attine ants began farming fungi in South America roughly 55 to 60 million years ago, in the Paleogene, and leafcutter ants such as Atta now cut fresh leaves to feed vast gardens tended by millions of workers. Macrotermitine termites in Africa and Asia grow Termitomyces fungi inside their mounds, and ambrosia beetles farm fungi in tunnels bored into wood. These partnerships are forms of agriculture far older than human farming.",
+      "lore": "A few insects grow fungi as crops, feeding them plant material and eating the fungus that grows. Attine ants began farming fungi in South America roughly 55 to 60 million years ago, in the Paleogene, and leafcutter ants such as Atta now cut fresh leaves to feed vast gardens tended by millions of workers. Macrotermitine termites in Africa and Asia grow Termitomyces fungi inside their mounds, and ambrosia beetles farm fungi in tunnels bored into wood. These partnerships are forms of agriculture far older than human farming. Many fungus-farming ants also carry Streptomyces bacteria on their bodies that make antibiotics to keep weedy moulds out of the garden.",
       "task": {
         "kind": "build",
         "count": 2,
@@ -623,7 +623,7 @@
       ],
       "unlocksGenes": [],
       "description": "Dropping a limb or tail to escape.",
-      "lore": "Autotomy is the deliberate shedding of a body part to escape a predator, usually along a built-in breakage plane that limits damage and bleeding. Lizards drop their tails, which keep wriggling to hold the attacker's attention, while crabs, spiders and harvestmen shed legs and sea stars and brittle stars cast off arms, often regrowing them later. Fossil crinoids and brittle stars with regenerating arms are known from the Palaeozoic, and early Permian reptiles such as Captorhinus already had breakage planes in their tail vertebrae.",
+      "lore": "Autotomy is the deliberate shedding of a body part to escape a predator, usually along a built-in breakage plane that limits damage and bleeding. Lizards drop their tails, which keep wriggling to hold the attacker's attention, while crabs, spiders and harvestmen shed legs, sea cucumbers eject their own gut and respiratory trees through the anus to entangle a predator and then regrow them, a stalked crinoid can snap free of its stem to swim away, and sea stars and brittle stars cast off arms, often regrowing them later. Fossil crinoids and brittle stars with regenerating arms are known from the Palaeozoic, and early Permian reptiles such as Captorhinus already had breakage planes in their tail vertebrae.",
       "task": {
         "kind": "close_call",
         "count": 1,
@@ -673,7 +673,7 @@
       ],
       "unlocksGenes": [],
       "description": "A lightning-fast flick of the body away from danger.",
-      "lore": "The startle escape, known in fish as the C-start, is a reflexive lunge away from a sudden threat. It is triggered by a pair of giant nerve cells in the hindbrain, the Mauthner cells, which fire within a few thousandths of a second and bend the body into a C shape before it springs away. Mauthner cells occur in lampreys as well as in bony fishes and tadpoles, suggesting the circuit is very old among vertebrates. Crayfish have a comparable system, using giant nerve fibres to flip their tail and shoot backwards, and squid jet away using giant axons.",
+      "lore": "The startle escape, known in fish as the C-start, is a reflexive lunge away from a sudden threat. It is triggered by a pair of giant nerve cells in the hindbrain, the Mauthner cells, which fire within a few thousandths of a second and bend the body into a C shape before it springs away. Mauthner cells occur in lampreys as well as in bony fishes and tadpoles, suggesting the circuit is very old among vertebrates. Crayfish have a comparable system, using giant nerve fibres to flip their tail and shoot backwards, and squid jet away using giant axons. Scallops escape the same way without a tail at all, clapping their two shell valves together to jet water out and swim in short hops.",
       "task": {
         "kind": "item",
         "count": 1,
@@ -1492,7 +1492,7 @@
       ],
       "unlocksGenes": [],
       "description": "Soldiers, workers and nurses, each built for its job.",
-      "lore": "In many social insects workers are divided into castes whose bodies are shaped for different tasks. Termite soldiers carry huge jaws or, in nasute termites, a snout that squirts sticky glue, while leafcutter ant colonies have tiny gardeners, mid-sized leaf cutters and big-headed soldiers. Caste is usually set by food and rearing rather than by genes: honeybee larvae fed royal jelly become queens. Cretaceous amber from Myanmar preserves termite soldiers and workers about 100 million years old.",
+      "lore": "In many social insects workers are divided into castes whose bodies are shaped for different tasks. Termite soldiers carry huge jaws or, in nasute termites, a snout that squirts sticky glue, while leafcutter ant colonies have tiny gardeners, mid-sized leaf cutters and big-headed soldiers. Caste is usually set by food and rearing rather than by genes: honeybee larvae fed royal jelly become queens. Cretaceous amber from Myanmar preserves termite soldiers and workers about 100 million years old. A leafcutter colony's smallest workers, the minims, tend the fungus garden itself and even ride on carried leaf fragments to fend off parasitic flies.",
       "task": {
         "kind": "build",
         "count": 2,

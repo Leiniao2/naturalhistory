@@ -546,6 +546,40 @@ GROUPS = {
     "Poison dart frog": AMPHIBIA + '/Temnospondyli/Lissamphibia/Anura/Neobatrachia/Hyloidea/Dendrobatidae',
     "Beaded lizard": LEPIDO + '/Toxicofera/Anguimorpha/Helodermatidae',
     "Python": LEPIDO + '/Toxicofera/Serpentes/Pythonidae',
+    # video gap wave 1: Bilibili science-popularization gap audit (鬼谷藏龙/芳斯塔芙)
+    "Barnacle": PANCRUST + '/Multicrustacea/Hexanauplia/Thecostraca/Cirripedia',
+    "Copepod": PANCRUST + '/Multicrustacea/Hexanauplia/Copepoda',
+    "Early cat": FELI + '/Felidae',
+    "Catfish": TELEO + '/Otophysi/Siluriformes',
+    "Cyprinid": TELEO + '/Otophysi/Cypriniformes',
+    "Loach and sucker": TELEO + '/Otophysi/Cypriniformes',
+    "Early ray-finned": ACTINO + '/Cladistia',
+    "Lemur": PRIMATES + '/Strepsirrhini/Lemuriformes',
+    "Hyrax": AFRO + '/Hyracoidea',
+    "Aardvark": AFRO + '/Afroinsectiphilia/Tubulidentata',
+    "Golden mole": AFRO + '/Afroinsectiphilia/Afrosoricida/Chrysochloridae',
+    "Tenrec": AFRO + '/Afroinsectiphilia/Afrosoricida/Tenrecidae',
+    "Elephant shrew": AFRO + '/Afroinsectiphilia/Macroscelidea',
+    # video gap wave 2: Bilibili science-popularization gap audit (鬼谷藏龙/芳斯塔芙)
+    "Wolf spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Lycosidae',
+    "Funnel weaver spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Agelenidae',
+    "Net-casting spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Deinopidae',
+    "Spitting spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Scytodidae',
+    "Emu": AVES + '/Palaeognathae/Casuariiformes',
+    "Rhea": AVES + '/Palaeognathae/Rheiformes',
+    "Tinamou": AVES + '/Palaeognathae/Novaeratitae/Tinamiformes',
+    "Palaeognath": AVES + '/Palaeognathae',
+    "Placozoan": METAZOA + '/Placozoa',
+    "Octocoral": CNIDARIA + '/Anthozoa/Octocorallia',
+    "Tunicate": CHORD + '/Tunicata',
+    "Hemichordate": AMBUL + '/Hemichordata',
+    "Astrapothere": UNGUL + '/Meridiungulata/Astrapotheria',
+    "Seriema": NEOAVES + '/Telluraves/Australaves/Cariamiformes/Cariamidae',
+    "Anteater": XEN + '/Pilosa/Vermilingua',
+    "Amphisbaenian": LEPIDO + "/Amphisbaenia",
+    "Early artiodactyl": ARTIO,
+    "Early ruminant": ARTIO + '/Ruminantia',
+    "Tapir": PERISSO + '/Ceratomorpha/Tapiroidea/Tapiridae',
 }
 
 # Species of a group that sit elsewhere in the tree (the group lumps sub-clades together)
@@ -704,7 +738,8 @@ SPECIES = {
 FIRST = ["thecamonas_trahens", "telonema_subtile", "malawimonas_jakobiformis", "paramecium", "amoeba", "choanoflagellate", "eocyathispongia_qiania", "coronacollina_acula",
          "tribrachidium_heraldicum", "ikaria_wariootia",  # an early eumetazoan, then the earliest true bilaterian: the stem of protostomes and deuterostomes
          # and the older of two members of a period that the species list has the other way round
-         "panderichthys_rhombolepis", "psittacosaurus_mongoliensis", "ardipithecus_ramidus",
+         "panderichthys_rhombolepis", "psittacosaurus_mongoliensis", "sahelanthropus_tchadensis", "ardipithecus_ramidus",
+         "machairodus_aphanistus",
          # transitional species that open their period's radiation: the first placentals, then the
          # stems of the primates, the ungulates, the carnivorans and the whales; the acanthodian
          # before the other early sharks

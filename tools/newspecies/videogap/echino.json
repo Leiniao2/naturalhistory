@@ -1,0 +1,803 @@
+[
+ {
+  "id": "antedon_bifida",
+  "commonName": "Rosy Feather Star",
+  "scientificName": "Antedon bifida",
+  "kingdom": "Animalia",
+  "group": "Crinoid",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 15,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/AntedonBifida",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.7
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A stalkless sea lily of north-western European seas, about 15 cm across, with ten long feathery arms fringed with tiny pinnules that strain plankton from the water. It clings to rock and seaweed with a ring of clawed legs, called cirri, and can let go to crawl or swim by waving its arms in turn. Unlike its stalked relatives it can move to better feeding spots."
+ },
+ {
+  "id": "neocrinus_decorus",
+  "commonName": "Caribbean Sea Lily",
+  "scientificName": "Neocrinus decorus",
+  "kingdom": "Animalia",
+  "group": "Crinoid",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 100,
+  "startingPopulation": 1200,
+  "playable": true,
+  "model": "Models/Species/NeocrinusDecorus",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "attack": 1,
+  "defense": 3,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.95
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.6
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   }
+  ],
+  "description": "A living stalked crinoid of the deep Caribbean slopes, up to about a metre tall: a slender five-sided stalk ringed with small cirri carries a crown of five arms that fork into many feathery branches, held open like a bowl facing the current. Stalked crinoids were common in Paleozoic seas but now survive mainly in deep water."
+ },
+ {
+  "id": "metacrinus_rotundus",
+  "commonName": "Japanese Sea Lily",
+  "scientificName": "Metacrinus rotundus",
+  "kingdom": "Animalia",
+  "group": "Crinoid",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 60,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/MetacrinusRotundus",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "attack": 1,
+  "defense": 3,
+  "hp": 7,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.95
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.6
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.4
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   }
+  ],
+  "description": "A stalked sea lily of western Pacific slopes, up to about 60 cm tall, with a stout stalk covered in whorls of curved cirri that anchor it to rock. A crown of ten feathery arms, tilted into the current, strains drifting particles from the water. Its fossil relatives go back more than 60 million years."
+ },
+ {
+  "id": "miocidaris_keyserlingi",
+  "commonName": "Miocidaris",
+  "scientificName": "Miocidaris keyserlingi",
+  "kingdom": "Animalia",
+  "group": "Echinoderm",
+  "firstAge": "Permian",
+  "lastAge": "Jurassic",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 5,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/MiocidarisKeyserlingi",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Brace",
+  "attack": 3,
+  "defense": 4,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A small sea urchin of the late Permian, about 3 cm across, one of the few urchin lineages to survive the end-Permian mass extinction. Its round test of broad plates carried a few thick club-like primary spines, with small spines between them. The miocidarids are close to the ancestors of all later sea urchins."
+ },
+ {
+  "id": "hemicidaris_intermedia",
+  "commonName": "Hemicidaris",
+  "scientificName": "Hemicidaris intermedia",
+  "kingdom": "Animalia",
+  "group": "Echinoderm",
+  "firstAge": "Jurassic",
+  "lastAge": "Cretaceous",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 6,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/HemicidarisIntermedia",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Brace",
+  "attack": 4,
+  "defense": 5,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.75
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "A regular sea urchin of Jurassic and Cretaceous seas, with a round test about 5 cm across and heavy, cylindrical, finely ridged primary spines. It grazed algae and encrusting life on shallow sea floors and reefs. The thick spines protected it from fish and crustaceans."
+ },
+ {
+  "id": "diadema_antillarum",
+  "commonName": "Long-spined Sea Urchin",
+  "scientificName": "Diadema antillarum",
+  "kingdom": "Animalia",
+  "group": "Echinoderm",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 12,
+  "startingPopulation": 5000,
+  "playable": true,
+  "model": "Models/Species/DiademaAntillarum",
+  "mapStyle": "Swim",
+  "colonySize": 5,
+  "mapDefense": "Brace",
+  "attack": 4,
+  "defense": 3,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.2
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   }
+  ],
+  "description": "A black Caribbean reef urchin with a test about 10 cm across and needle-sharp, brittle spines up to 30 cm long that break off in the skin and cause painful wounds. It grazes algae off the reef at night and shelters in groups by day. In 1983-84 a disease killed over 90 percent of them and algae overran the reefs, showing how much corals depend on their grazing."
+ },
+ {
+  "id": "colobocentrotus_atratus",
+  "commonName": "Shingle Urchin",
+  "scientificName": "Colobocentrotus atratus",
+  "kingdom": "Animalia",
+  "group": "Echinoderm",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 8,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/ColobocentrotusAtratus",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 7,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.9
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.4
+   }
+  ],
+  "description": "A low, oval, helmet-shaped urchin of wave-battered Indo-Pacific rocky shores, about 8 cm long. Its top is paved with short flat-ended spines that fit together like tiles, so surf glides over it, and strong tube feet clamp it to the rock. It grazes algae off the stone."
+ },
+ {
+  "id": "dendraster_excentricus",
+  "commonName": "Eccentric Sand Dollar",
+  "scientificName": "Dendraster excentricus",
+  "kingdom": "Animalia",
+  "group": "Echinoderm",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 8,
+  "startingPopulation": 6000,
+  "playable": true,
+  "model": "Models/Species/DendrasterExcentricus",
+  "mapStyle": "Swim",
+  "colonySize": 5,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 3,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.6
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.5
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A flat, round sand dollar of the Pacific coast of North America, about 8 cm across, whose five-petal pattern of tube-foot pores sits off-centre. It lives half-buried on edge in current-swept sand, trapping plankton and food particles with tiny spines and tube feet and passing them along grooves to the mouth. Dense beds can cover the sea floor, and its fossils go back about 10 million years."
+ },
+ {
+  "id": "sollasina_cthulhu",
+  "commonName": "Sollasina",
+  "scientificName": "Sollasina cthulhu",
+  "kingdom": "Animalia",
+  "group": "Echinoderm",
+  "firstAge": "Silurian",
+  "lastAge": "Silurian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 3,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/SollasinaCthulhu",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Brace",
+  "attack": 2,
+  "defense": 4,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.2
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.4
+   }
+  ],
+  "description": "A tiny armoured echinoderm, 3 cm across, from the Silurian seas of England about 430 million years ago, related to sea urchins and sea cucumbers. Its ball of plates carried 45 long jointed tube feet in five columns, which it used like spider legs to walk and to pass food to its mouth. Its tentacled look earned it the name of Lovecraft's monster Cthulhu."
+ },
+ {
+  "id": "palaeocucumaria_hunsrueckiana",
+  "commonName": "Palaeocucumaria",
+  "scientificName": "Palaeocucumaria hunsrueckiana",
+  "kingdom": "Animalia",
+  "group": "Sea cucumber",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 5,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/Palaeocucumaria",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.4
+   }
+  ],
+  "description": "A small close relative of sea cucumbers from the Early Devonian, about 400 million years ago, preserved in Germany's Hunsrück Slate and only a few centimetres long. Its spindle-shaped body was armoured with small plates and carried five rows of tube feet, with a ring of long tentacle-like feet round the mouth for catching food. It shows how the soft body of modern sea cucumbers evolved from plated ancestors."
+ },
+ {
+  "id": "scotoplanes_globosa",
+  "commonName": "Sea Pig",
+  "scientificName": "Scotoplanes globosa",
+  "kingdom": "Animalia",
+  "group": "Sea cucumber",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 10,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/ScotoplanesGlobosa",
+  "mapStyle": "Swim",
+  "colonySize": 5,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 2,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "decomposition",
+    "expression": 0.9
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.8
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "A plump, translucent pink sea cucumber about 10 cm long that walks over the deep-sea mud on stiff, leg-like tube feet. Herds of them graze the sea floor, sweeping up mud with short mouth tentacles and digesting the organic scraps that have sunk into it. It has a few soft pointed projections on its back."
+ },
+ {
+  "id": "enypniastes_eximia",
+  "commonName": "Swimming Sea Cucumber",
+  "scientificName": "Enypniastes eximia",
+  "kingdom": "Animalia",
+  "group": "Sea cucumber",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 15,
+  "startingPopulation": 2000,
+  "playable": true,
+  "model": "Models/Species/EnypniastesEximia",
+  "mapStyle": "Drift",
+  "colonySize": 3,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 4,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   }
+  ],
+  "description": "A translucent pink-orange deep-sea sea cucumber about 15 cm long that can swim: the broad ruffled veil at the front of its body works like a sail or umbrella, and by flapping it the animal lifts off the bottom and drifts on the current. At rest it sifts mud for food with its mouth tentacles, and when disturbed it can glow."
+ },
+ {
+  "id": "cucumaria_frondosa",
+  "commonName": "Orange-footed Sea Cucumber",
+  "scientificName": "Cucumaria frondosa",
+  "kingdom": "Animalia",
+  "group": "Sea cucumber",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 30,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/CucumariaFrondosa",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 3,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.9
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   }
+  ],
+  "description": "A large, dark-brown sea cucumber of cold North Atlantic and Arctic waters, up to 50 cm long, with five rows of orange tube feet down its body and a crown of ten branching, feathery tentacles at the front. It wedges itself in a rocky crevice, spreads the crown into the current to catch plankton and pushes each tentacle into its mouth to wipe it clean. It is one of the most abundant sea cucumbers of the North Atlantic."
+ },
+ {
+  "id": "asterias_rubens",
+  "commonName": "Common Starfish",
+  "scientificName": "Asterias rubens",
+  "kingdom": "Animalia",
+  "group": "Sea star",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Mussel",
+   "Oyster",
+   "Heterodont clam",
+   "Scallop",
+   "Sea snail"
+  ],
+  "sizeCm": 25,
+  "startingPopulation": 4000,
+  "playable": true,
+  "model": "Models/Species/AsteriasRubens",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapAttack": "Engulf",
+  "attack": 4,
+  "defense": 3,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.9
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.6
+   }
+  ],
+  "description": "The classic starfish of north-eastern Atlantic shores, up to 30 cm across, orange-brown with five tapering arms and hundreds of tube feet under each. It crawls over mussel beds, wraps its arms round a mussel, pulls the shell open a crack and pushes its stomach into the gap to digest the soft body. If an arm is lost, it grows a new one."
+ },
+ {
+  "id": "pisaster_ochraceus",
+  "commonName": "Ochre Sea Star",
+  "scientificName": "Pisaster ochraceus",
+  "kingdom": "Animalia",
+  "group": "Sea star",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Mussel",
+   "Chiton",
+   "Sea snail",
+   "Abalone"
+  ],
+  "sizeCm": 30,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/PisasterOchraceus",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapAttack": "Engulf",
+  "attack": 6,
+  "defense": 4,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   }
+  ],
+  "description": "A stout purple or orange-yellow sea star of the North American Pacific coast, up to 35 cm across, with thick arms studded with white spines. Strong tube feet hold it to wave-washed rock and force open mussels. It is a famous keystone predator: when scientists removed it, mussels took over the shore and the variety of other species collapsed."
+ },
+ {
+  "id": "acanthaster_planci",
+  "commonName": "Crown-of-thorns Starfish",
+  "scientificName": "Acanthaster planci",
+  "kingdom": "Animalia",
+  "group": "Sea star",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Stony coral",
+   "Coral"
+  ],
+  "sizeCm": 35,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/AcanthasterPlanci",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapDefense": "Brace",
+  "mapAttack": "Engulf",
+  "attack": 5,
+  "defense": 6,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.7
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   }
+  ],
+  "description": "A big, spiny starfish of Indo-Pacific reefs, about 35 cm across, with 13 to 16 arms and venomous spines up to about 5 cm long that cause painful wounds. It humps over coral, pushes its stomach out over the polyps and digests them. Outbreaks of millions have stripped whole reefs bare, including parts of the Great Barrier Reef."
+ },
+ {
+  "id": "ophiocoma_wendtii",
+  "commonName": "Reef Brittle Star",
+  "scientificName": "Ophiocoma wendtii",
+  "kingdom": "Animalia",
+  "group": "Brittle star",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 12,
+  "startingPopulation": 4000,
+  "playable": true,
+  "model": "Models/Species/OphiocomaWendtii",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 2,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "regeneration",
+    "expression": 0.9
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.5
+   }
+  ],
+  "description": "A small Caribbean reef brittle star with a disc about 2 cm across and five whip-like, spiny arms banded dark brown and cream. It hides in reef crevices by day and comes out at night to wave its arms and trap food, rowing along in quick strokes, and it can shed an arm to escape and regrow it. Its whole skeleton is covered with tiny calcite lenses that work like an eye spread over the body."
+ },
+ {
+  "id": "gorgonocephalus_arcticus",
+  "commonName": "Northern Basket Star",
+  "scientificName": "Gorgonocephalus arcticus",
+  "kingdom": "Animalia",
+  "group": "Brittle star",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 30,
+  "startingPopulation": 2000,
+  "playable": true,
+  "model": "Models/Species/GorgonocephalusArcticus",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapDefense": "Hide",
+  "attack": 2,
+  "defense": 2,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.9
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.7
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.5
+   }
+  ],
+  "description": "A basket star of cold North Atlantic and Arctic waters, up to 30 cm across, whose five arms branch again and again into thousands of fine curled tips. At night it climbs onto a sponge or coral, spreads its arms into a basket facing the current and traps zooplankton. By day it curls up into a ball."
+ }
+]

@@ -1,0 +1,18 @@
+{
+  "Emu": {
+    "tags": "BIRD",
+    "path": "AVES + '/Palaeognathae/Casuariiformes'"
+  },
+  "Rhea": {
+    "tags": "BIRD",
+    "path": "AVES + '/Palaeognathae/Rheiformes'"
+  },
+  "Tinamou": {
+    "tags": "BIRD",
+    "path": "AVES + '/Palaeognathae/Novaeratitae/Tinamiformes'"
+  },
+  "Palaeognath": {
+    "tags": "BIRD",
+    "path": "AVES + '/Palaeognathae'"
+  }
+}

@@ -1,0 +1,617 @@
+[
+ {
+  "id": "trichoplax_adhaerens",
+  "commonName": "Trichoplax",
+  "scientificName": "Trichoplax adhaerens",
+  "kingdom": "Animalia",
+  "group": "Placozoan",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 0.2,
+  "startingPopulation": 6000,
+  "playable": true,
+  "model": "Models/Species/Trichoplax",
+  "mapStyle": "Swim",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.9
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.8
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A flat, irregularly shaped marine animal barely 1-3 millimetres across, made of only a few thousand cells in two thin layers with no front, back, mouth, gut or any organ at all. It glides over rocks and algae on a coat of beating cilia, flexing like an amoeba, and digests the biofilm beneath its lower surface by secreting enzymes onto it before soaking up the products. It has no neurons or muscles, yet its cells coordinate body-wide contractions through direct signalling, showing how the first animals might have fed and moved before nerves evolved. Pieces torn from its body simply regrow into whole new individuals."
+ },
+ {
+  "id": "otavia_antiqua",
+  "commonName": "Otavia",
+  "scientificName": "Otavia antiqua",
+  "kingdom": "Animalia",
+  "group": "Sponge",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 0.3,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/Otavia",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapDefense": "Brace",
+  "attack": 1,
+  "defense": 2,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.6
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.4
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.3
+   }
+  ],
+  "description": "A sponge-like fossil only a few millimetres across from rocks in Namibia dated to about 760 million years ago, making it one of the oldest widely proposed candidates for a true animal. Its soft, irregular body held internal canals and chambers like a simple sponge, and it probably pumped seawater through itself to filter out bacteria. Its age falls before the Ediacaran and even before the hard glaciations of the Cryogenian, long before most other early animal fossils appear. If it truly was an animal, it pushes the origin of animal life back by more than a hundred million years."
+ },
+ {
+  "id": "aurelia_aurita",
+  "commonName": "Moon Jelly",
+  "scientificName": "Aurelia aurita",
+  "kingdom": "Animalia",
+  "group": "Jellyfish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 35,
+  "startingPopulation": 9000,
+  "playable": true,
+  "model": "Models/Species/MoonJelly",
+  "mapStyle": "Swim",
+  "mapAttack": "Sting",
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "toxin_production",
+    "expression": 0.2
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "A saucer-shaped jellyfish found in coastal waters worldwide, with a translucent, finely fringed bell 25-40 cm across and four horseshoe-shaped gonads visible through the top. Short, fine tentacles round the margin and a sticky mucus coat on the bell catch plankton, which cilia sweep down to the mouth arms; its sting is too weak to trouble a person. Moon jellies form huge blooms of thousands drifting together, pulsing the bell to stay near the surface, and the species alternates between a free-swimming medusa and a tiny budding polyp stage."
+ },
+ {
+  "id": "pelagia_noctiluca",
+  "commonName": "Mauve Stinger",
+  "scientificName": "Pelagia noctiluca",
+  "kingdom": "Animalia",
+  "group": "Jellyfish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 10,
+  "startingPopulation": 6000,
+  "playable": true,
+  "model": "Models/Species/MauveStinger",
+  "mapStyle": "Swim",
+  "mapAttack": "Sting",
+  "mapDefense": "Scatter",
+  "attack": 5,
+  "defense": 1,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "toxin_production",
+    "expression": 0.85
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.25
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "A small, mauve to brownish jellyfish of open seas worldwide, with a warty bell only 3-12 cm across but long trailing tentacles and four frilled oral arms that can reach a metre. Unlike most jellies it never settles into a polyp stage, developing straight from a swimming larva, and it flashes bright blue-green bioluminescence when disturbed at night. Its sting is far stronger than its size suggests, causing burning welts and, in places such as the Mediterranean, mass stings when its blooms wash close to beaches."
+ },
+ {
+  "id": "turritopsis_dohrnii",
+  "commonName": "Immortal Jellyfish",
+  "scientificName": "Turritopsis dohrnii",
+  "kingdom": "Animalia",
+  "group": "Jellyfish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 0.45,
+  "startingPopulation": 10000,
+  "playable": true,
+  "model": "Models/Species/ImmortalJellyfish",
+  "mapStyle": "Swim",
+  "mapAttack": "Sting",
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 1,
+  "hp": 2,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "regeneration",
+    "expression": 1.0
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.2
+   }
+  ],
+  "description": "A tiny jellyfish, its bell only about 4.5 mm across, found in warm seas worldwide and famous for reversing its own ageing. When starved, injured or stressed, instead of dying it can crumple its bell and transform its cells back into a creeping polyp, effectively restarting its life cycle from scratch. This transformation, called transdifferentiation, lets one cell type turn directly into another, and in principle it could repeat indefinitely. It still hunts plankton and fish eggs with stinging tentacles and remains just as easy to kill outright as any other small jellyfish."
+ },
+ {
+  "id": "hydra_vulgaris",
+  "commonName": "Hydra",
+  "scientificName": "Hydra vulgaris",
+  "kingdom": "Animalia",
+  "group": "Jellyfish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 1.5,
+  "startingPopulation": 8000,
+  "playable": true,
+  "model": "Models/Species/Hydra",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapAttack": "Sting",
+  "mapDefense": "Tighten",
+  "attack": 2,
+  "defense": 1,
+  "hp": 2,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "regeneration",
+    "expression": 1.0
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.9
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A simple freshwater polyp 1-3 cm long, a tube-shaped body fixed to a pond plant or stone by a sticky foot, with a ring of 6-8 thin tentacles round the mouth at the free end. The tentacles carry stinging cells that paralyse water fleas and other small prey, which the body then swallows whole. A well-fed hydra buds off miniature copies of itself from its side, and its body holds a permanent supply of stem cells that can rebuild a whole new animal from a small fragment of tissue. It has neither a brain nor a true nervous centre, just a net of nerve cells spread through its skin."
+ },
+ {
+  "id": "velella_velella",
+  "commonName": "By-the-wind Sailor",
+  "scientificName": "Velella velella",
+  "kingdom": "Animalia",
+  "group": "Siphonophore",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 8,
+  "startingPopulation": 12000,
+  "playable": true,
+  "model": "Models/Species/ByTheWindSailor",
+  "mapStyle": "Float",
+  "mapAttack": "Sting",
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "toxin_production",
+    "expression": 0.3
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.3
+   }
+  ],
+  "description": "A colonial hydrozoan that drifts on the open ocean surface worldwide, built around an oval gas-filled float up to 8 cm long with a stiff, translucent sail standing diagonally across the top. Short tentacles hanging from the underside catch small zooplankton and fish eggs for the colony's many feeding and reproductive members. The sail is set at an angle either to the left or the right of the body's long axis, so storms drive left- and right-sailed colonies to different shores, producing mass strandings along whole coastlines. Its sting is mild to people but deadly to the plankton it lives on."
+ },
+ {
+  "id": "praya_dubia",
+  "commonName": "Giant Siphonophore",
+  "scientificName": "Praya dubia",
+  "kingdom": "Animalia",
+  "group": "Siphonophore",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 3000,
+  "startingPopulation": 150,
+  "playable": true,
+  "model": "Models/Species/GiantSiphonophore",
+  "mapStyle": "Drift",
+  "mapAttack": "Lash",
+  "attack": 6,
+  "defense": 2,
+  "hp": 10,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "toxin_production",
+    "expression": 0.6
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.4
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   }
+  ],
+  "description": "A colonial hydrozoan of the deep ocean whose chain of linked zooids can stretch 40-50 m, among the longest animals in the sea, though as thin as a cord. Two paired swimming bells at the front pulse to pull the whole colony through the water column at depths of 700-1,000 m, trailing a long stem lined with feeding zooids and stinging tentacles that sweep up small crustaceans and fish. Touching it triggers a glowing blue-green ripple of bioluminescence along its length. Despite its length it has very little bulk, and a predator biting through the thread-like stem simply severs the colony rather than killing it outright."
+ },
+ {
+  "id": "euplectella_aspergillum",
+  "commonName": "Venus' Flower Basket",
+  "scientificName": "Euplectella aspergillum",
+  "kingdom": "Animalia",
+  "group": "Sponge",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 25,
+  "startingPopulation": 1200,
+  "playable": true,
+  "model": "Models/Species/VenusFlowerBasket",
+  "mapStyle": "Fixed",
+  "colonySize": 2,
+  "mapDefense": "Brace",
+  "attack": 1,
+  "defense": 7,
+  "hp": 9,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.9
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.3
+   }
+  ],
+  "description": "A deep-sea glass sponge of the western Pacific, its body a cylindrical lattice of fused silica spicules up to about 30 cm tall, as rigid and finely woven as blown glass. Anchored to the muddy bottom below 500 m by a tuft of long spicules, it draws water through its walls to filter out bacteria and plankton. A young male and female shrimp commonly swim in through the lattice, grow too large to leave, and live out their lives filtering food and breeding safely inside - a pairing that in Japan made the dried skeleton a traditional wedding gift symbolising lifelong partnership. Its glass skeleton survives long after the living tissue is gone."
+ },
+ {
+  "id": "chondrocladia_lyra",
+  "commonName": "Harp Sponge",
+  "scientificName": "Chondrocladia lyra",
+  "kingdom": "Animalia",
+  "group": "Demosponge",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 60,
+  "startingPopulation": 400,
+  "playable": true,
+  "model": "Models/Species/HarpSponge",
+  "mapStyle": "Fixed",
+  "colonySize": 1,
+  "mapAttack": "Engulf",
+  "attack": 4,
+  "defense": 2,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.3
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.6
+   }
+  ],
+  "description": "A carnivorous deep-sea sponge off California, its body a harp- or lyre-shaped fan of up to six vertical branches linked by horizontal stolons, spanning up to 60 cm. Unlike almost every other sponge it does not filter plankton: fine hooked spines covering the branches snag passing small crustaceans like Velcro, and the sponge slowly wraps them in a thin digestive membrane and absorbs the tissue over days. Each branch tip also carries a cluster of ball-like swellings used to release or capture sperm and eggs, letting it reproduce even on the sparse, foodless mud flats below 3,300 m where it lives."
+ },
+ {
+  "id": "clathrina_clathrus",
+  "commonName": "Yellow Lattice Sponge",
+  "scientificName": "Clathrina clathrus",
+  "kingdom": "Animalia",
+  "group": "Sponge",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 10,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/YellowLatticeSponge",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.5
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.3
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.3
+   }
+  ],
+  "description": "A small calcareous sponge of Mediterranean and north-east Atlantic coasts, forming a soft yellow (sometimes white) cushion up to about 10 cm across from a loose, tangled mass of thin, anastomosing tubes only a few millimetres wide. It usually grows out of direct light, under rocky overhangs or in caves, drawing water in through its walls and filtering out bacteria. Among the simplest sponges alive, its whole body is just a network of two-layered tubes with no distinct skeleton of separate spicule tracts, an early, loosely organised version of the sponge body plan."
+ },
+ {
+  "id": "heliopora_coerulea",
+  "commonName": "Blue Coral",
+  "scientificName": "Heliopora coerulea",
+  "kingdom": "Animalia",
+  "group": "Octocoral",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 100,
+  "startingPopulation": 700,
+  "playable": true,
+  "model": "Models/Species/BlueCoral",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapDefense": "Brace",
+  "attack": 1,
+  "defense": 6,
+  "hp": 10,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.7
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.7
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.4
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.4
+   }
+  ],
+  "description": "A reef-building coral of the Indo-Pacific, growing as solid columns, plates or branching lobes up to a metre across, made of blue aragonite coloured by iron salts in the skeleton. Although it looks and lives much like a stony coral, growing alongside them on shallow reef flats and hosting the same photosynthetic algae, it is actually an octocoral: each of its polyps carries eight feathery tentacles, not the six or multiples of six of true stony corals. It is the only living octocoral to build a solid, massive skeleton, having evolved reef-building independently of the stony corals it resembles."
+ },
+ {
+  "id": "gorgonia_ventalina",
+  "commonName": "Purple Sea Fan",
+  "scientificName": "Gorgonia ventalina",
+  "kingdom": "Animalia",
+  "group": "Octocoral",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 150,
+  "startingPopulation": 1000,
+  "playable": true,
+  "model": "Models/Species/PurpleSeaFan",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "attack": 1,
+  "defense": 3,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.7
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.4
+   }
+  ],
+  "description": "A soft coral of Caribbean and western Atlantic reefs, growing as a single flat, branching fan up to 1.5-1.8 m across, usually purple but sometimes yellow or brown. Its skeleton is flexible, built of calcite granules bound in a springy protein called gorgonin rather than solid stone, so the whole fan bends with the surge instead of breaking, and it always grows at right angles to the prevailing current to catch the most food. Hundreds of tiny polyps along the branches spread their tentacles to filter plankton from the water flowing past."
+ },
+ {
+  "id": "michelinia_vesiculosa",
+  "commonName": "Michelinia",
+  "scientificName": "Michelinia vesiculosa",
+  "kingdom": "Animalia",
+  "group": "Tabulate coral",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 20,
+  "startingPopulation": 500,
+  "playable": true,
+  "model": "Models/Species/Michelinia",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "attack": 1,
+  "defense": 7,
+  "hp": 10,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.3
+   }
+  ],
+  "description": "A colonial tabulate coral known from the very end of the Permian, about 252 million years ago, among the last of its kind before the group died out completely in the end-Permian mass extinction. Its skeleton was built of tightly packed, bubble-walled tubes cemented side by side into a solid mound, each tube crossed by shelf-like floors as the polyp grew upward and sealed off the space below it. Tabulate corals like it had reef-built shallow seas for over 250 million years, but none survived the environmental collapse that ended the Permian."
+ }
+]

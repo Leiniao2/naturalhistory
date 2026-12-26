@@ -62,7 +62,7 @@
       "prerequisites": [],
       "unlocksGenes": [],
       "description": "A diffuse web of neurons, like a jellyfish's.",
-      "lore": "In a nerve net the neurons are linked in a loose mesh spread through the body wall, with no brain or central cord, so a signal started at one point spreads outwards in every direction. Cnidarians such as jellyfish, sea anemones and hydras work this way, and comb jellies have a similar net that may have evolved separately. It is thought to be among the oldest kinds of nervous system, probably present in the first animals of the Ediacaran, and it is enough for slow, whole-body responses such as a polyp pulling in its tentacles."
+      "lore": "In a nerve net the neurons are linked in a loose mesh spread through the body wall, with no brain or central cord, so a signal started at one point spreads outwards in every direction. Cnidarians such as jellyfish, sea anemones and hydras work this way, and comb jellies have a similar net that may have evolved separately. It is thought to be among the oldest kinds of nervous system, probably present in the first animals of the Ediacaran, and it is enough for slow, whole-body responses such as a polyp pulling in its tentacles. Sponges and the flat, few-celled Trichoplax have no neurons at all but still coordinate body-wide contractions with calcium waves and immune-like cells thought to be related to the ones neurons evolved from."
     },
     {
       "id": "nerve_cords",
@@ -104,7 +104,7 @@
       ],
       "unlocksGenes": [],
       "description": "Nerve tissue gathers at the front, next to the senses.",
-      "lore": "Cephalisation is the evolution of a head: eyes, smell and touch receptors and the nerve cells that read them crowd together at the end of the body that meets the world first. It goes hand in hand with bilateral symmetry and moving forward, and even a flatworm has paired eyespots over a small brain-like cluster of neurons. Brains are preserved in some Cambrian fossils, such as the arthropod Fuxianhuia from the Chengjiang beds of China, and the trend reaches its height in insects, octopuses and vertebrates.",
+      "lore": "Cephalisation is the evolution of a head: eyes, smell and touch receptors and the nerve cells that read them crowd together at the end of the body that meets the world first. It goes hand in hand with bilateral symmetry and moving forward, and even a flatworm has paired eyespots over a small brain-like cluster of neurons. Brains are preserved in some Cambrian fossils, such as the arthropod Fuxianhuia from the Chengjiang beds of China, and the trend reaches its height in insects, octopuses and vertebrates. Acoel worms show an earlier step: instead of a true brain they have a thickened nerve ring near the front end, with no paired ganglia yet.",
       "task": {
         "kind": "eat",
         "count": 1,
@@ -132,7 +132,7 @@
       ],
       "unlocksGenes": [],
       "description": "Clusters of neurons in each segment that process signals locally.",
-      "lore": "A ganglion is a knot of nerve cell bodies, and in segmented animals the nerve cord swells into a pair of them in each segment, so that much of the work of walking, swimming or breathing is handled close to the muscles involved. This is why a headless cockroach can still stand and kick, and why a leech's chain of segmental ganglia keeps its body rippling. Molluscs also use large ganglia, and those of the sea hare Aplysia were used to work out the cellular basis of memory.",
+      "lore": "A ganglion is a knot of nerve cell bodies, and in segmented animals the nerve cord swells into a pair of them in each segment, so that much of the work of walking, swimming or breathing is handled close to the muscles involved. This is why a headless cockroach can still stand and kick, and why a leech's chain of segmental ganglia keeps its body rippling. Molluscs also use large ganglia, and those of the sea hare Aplysia were used to work out the cellular basis of memory. Crabs have taken the fusion further than most arthropods, concentrating their ganglia into two dense masses, one above and one below the gullet, that function much like a small brain.",
       "task": {
         "kind": "attack",
         "count": 2,
@@ -1089,7 +1089,7 @@
       ],
       "unlocksGenes": [],
       "description": "Feathery surfaces for taking oxygen from water.",
-      "lore": "Gills are thin, folded or feathery outgrowths that offer a large surface to the water, with blood flowing just beneath it. Water holds far less oxygen than air, so the best gills pump blood against the direction of the water flow, letting fish extract a large share of the oxygen passing by. Gills evolved independently in many groups: molluscs carry comb-like ctenidia in the mantle cavity, crustaceans tuck them under the carapace, polychaete worms bear them along the body, and the axolotl keeps the feathery external gills of a larval salamander all its life.",
+      "lore": "Gills are thin, folded or feathery outgrowths that offer a large surface to the water, with blood flowing just beneath it. Water holds far less oxygen than air, so the best gills pump blood against the direction of the water flow, letting fish extract a large share of the oxygen passing by. Gills evolved independently in many groups: molluscs carry comb-like ctenidia in the mantle cavity, crustaceans tuck them under the carapace, polychaete worms bear them along the body, and the axolotl keeps the feathery external gills of a larval salamander all its life, and Cambrian lobopodians such as Microdictyon carried pairs of gill-bearing lobes along their walking legs, among the earliest gills of all.",
       "task": {
         "kind": "escape",
         "count": 1,
@@ -1310,7 +1310,7 @@
         "cold_tolerance"
       ],
       "description": "Air sacs off the gut let fish gulp air in stagnant water.",
-      "lore": "Lungs began as an outpocketing of the gut in early bony fish, letting them gulp air when warm, stagnant water ran short of oxygen. Living lungfish still rely on them: the African species can survive the drying of their pools for months, sealed in a cocoon of mucus within the mud, and bichirs, gars and bowfins also breathe air. The coelacanth keeps only a small fat-filled remnant. Lungs were well established by the Devonian, when lobe-finned fish such as Tiktaalik began to explore the shallows and the first tetrapods followed them onto land.",
+      "lore": "Lungs began as an outpocketing of the gut in early bony fish, letting them gulp air when warm, stagnant water ran short of oxygen. Living lungfish still rely on them: the African species can survive the drying of their pools for months, sealed in a cocoon of mucus within the mud, and bichirs, gars and bowfins also breathe air. The coelacanth keeps only a small fat-filled remnant. Lungs were well established by the Devonian, when lobe-finned fish such as Tiktaalik began to explore the shallows and the first tetrapods followed them onto land. In most fish with lungs they sit ventrally, below the gut, like the swim bladder they are related to; in tetrapods they moved to a dorsal position, behind the heart, better suited to breathing air on land.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -1335,7 +1335,7 @@
       ],
       "unlocksGenes": [],
       "description": "The lung becomes a gas float for buoyancy (ray-finned fish).",
-      "lore": "In most ray-finned fish the ancestral lung became a gas-filled float, the swim bladder, letting a fish hover at a chosen depth without effort. In carp and salmon it stays connected to the gut by a duct and is filled by gulping air, while in perch-like fish it is sealed and inflated by a gas gland fed by a countercurrent network of capillaries. Croakers and toadfish drum on it to make sound, and in carp and catfish small bones link it to the inner ear to improve hearing. Sharks lack one and rely on an oily liver instead.",
+      "lore": "In most ray-finned fish the ancestral lung became a gas-filled float, the swim bladder, letting a fish hover at a chosen depth without effort. In carp and salmon it stays connected to the gut by a duct and is filled by gulping air, while in perch-like fish it is sealed and inflated by a gas gland fed by a countercurrent network of capillaries. Croakers and toadfish drum on it to make sound, and in carp and catfish small bones link it to the inner ear to improve hearing. Sharks lack one and rely on an oily liver instead. The open, duct-connected kind (physostomous) is the ancestral form; the closed kind (physoclistous), refilled by gas secreted from the blood, evolved later and lets a fish adjust buoyancy without surfacing to gulp air.",
       "task": {
         "kind": "range",
         "count": 2,
@@ -1632,7 +1632,7 @@
         "filter_feeding"
       ],
       "description": "Mucus nets or gill rakers strain food from water.",
-      "lore": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton.",
+      "lore": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton. Larvaceans take the mucus sheet further, secreting a whole gelatinous \"house\" around themselves that filters food from the current and is abandoned, clogged, every few hours.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -1977,7 +1977,7 @@
       ],
       "unlocksGenes": [],
       "description": "A bony roof to the mouth: breathe while chewing.",
-      "lore": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water.",
+      "lore": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water. Birds, descended from a secondary-palate-bearing archosaur lineage, reopened the gap between the nasal passage and the mouth, trading the advantage away for a lighter skull.",
       "task": {
         "kind": "item",
         "count": 1,
@@ -2531,7 +2531,7 @@
       ],
       "unlocksGenes": [],
       "description": "Water-saving solid waste (reptiles, birds, insects).",
-      "lore": "Uric acid is a nitrogen waste that barely dissolves in water, so it can be excreted as a white paste or dry pellets with very little loss of water. Birds, lizards, snakes, insects and land snails all rely on it; the white part of a bird dropping is mostly uric acid, and great deposits of seabird guano were once mined as fertiliser. It is especially useful inside a shelled egg, where waste cannot be flushed away and is stored safely as crystals. It probably became important among early reptiles in the Carboniferous and Permian, as their lives moved onto ever drier land.",
+      "lore": "Uric acid is a nitrogen waste that barely dissolves in water, so it can be excreted as a white paste or dry pellets with very little loss of water. Birds, lizards, snakes, insects and land snails all rely on it; the white part of a bird dropping is mostly uric acid, and great deposits of seabird guano were once mined as fertiliser. It is especially useful inside a shelled egg, where waste cannot be flushed away and is stored safely as crystals. It probably became important among early reptiles in the Carboniferous and Permian, as their lives moved onto ever drier land. Synapsids took a different path, excreting more soluble urea and bearing live young earlier in development instead of sealing waste inside a shelled egg.",
       "task": {
         "kind": "reproduce",
         "count": 3,
@@ -2634,7 +2634,7 @@
         "heat_tolerance"
       ],
       "description": "Kidneys so efficient the animal never needs to drink (kangaroo rats).",
-      "lore": "Kangaroo rats of the North American deserts can live their whole lives without drinking. Their kidneys, with exceptionally long loops of Henle, make urine several times more concentrated than human urine, and they obtain nearly all their water from breaking down the dry seeds they eat, while cool nasal passages recapture moisture from each breath and they shelter in humid burrows by day. The physiologist Knut Schmidt-Nielsen showed how they manage in the 1950s. Gerbils, jerboas and Australian hopping mice have similar kidneys, which probably evolved as deserts spread during the Neogene.",
+      "lore": "Kangaroo rats of the North American deserts can live their whole lives without drinking. Their kidneys, with exceptionally long loops of Henle, make urine several times more concentrated than human urine, and they obtain nearly all their water from breaking down the dry seeds they eat, while cool nasal passages recapture moisture from each breath and they shelter in humid burrows by day. The physiologist Knut Schmidt-Nielsen showed how they manage in the 1950s. Gerbils, jerboas and Australian hopping mice have similar kidneys, which probably evolved as deserts spread during the Neogene. Camels manage the same trick at a much larger size, tolerating dehydration that would kill most mammals and then rehydrating in minutes by drinking tens of litres at once.",
       "task": {
         "kind": "range",
         "count": 3,
@@ -3105,7 +3105,7 @@
       ],
       "unlocksGenes": [],
       "description": "Fat that burns to make heat.",
-      "lore": "Brown fat owes its colour to dense mitochondria that carry a special protein, UCP1, which lets protons leak back across the inner membrane so that food energy is released as heat instead of being stored. This non-shivering heat warms newborn mammals, including human babies, and rewarms hibernators such as ground squirrels and bats when they wake. Heat-making UCP1 appears to be a feature of placental mammals, probably arising near their Cretaceous origin; pigs lost it and keep warm by other means.",
+      "lore": "Brown fat owes its colour to dense mitochondria that carry a special protein, UCP1, which lets protons leak back across the inner membrane so that food energy is released as heat instead of being stored. This non-shivering heat warms newborn mammals, including human babies, and rewarms hibernators such as ground squirrels and bats when they wake. Heat-making UCP1 appears to be a feature of placental mammals, probably arising near their Cretaceous origin; pigs lost it and keep warm by other means. Bergmann's rule describes a cruder, whole-body version of the same problem: populations of a species tend to run larger and rounder in cold climates, since a bigger body has less surface area per unit of volume to lose heat from.",
       "task": {
         "kind": "heal",
         "count": 3,
@@ -3929,7 +3929,7 @@
       ],
       "unlocksGenes": [],
       "description": "A broad tail turns side-to-side bending into thrust.",
-      "lore": "A tail fin enlarges the surface at the end of the body so that each sideways sweep pushes more water backwards. Ordovician jawless fish such as Arandaspis and Sacabambaspis already had one, though they were clumsy swimmers. Sharks and sturgeons have an uneven, heterocercal tail with the spine running into the upper lobe, which also gives lift; most bony fish have an evenly forked homocercal tail, and fast swimmers such as tuna a stiff crescent. Ichthyosaurs evolved a fish-like tail anew, while whales beat horizontal flukes up and down.",
+      "lore": "A tail fin enlarges the surface at the end of the body so that each sideways sweep pushes more water backwards. Ordovician jawless fish such as Arandaspis and Sacabambaspis already had one, though they were clumsy swimmers. Sharks and sturgeons have an uneven, heterocercal tail with the spine running into the upper lobe, which also gives lift; most bony fish have an evenly forked homocercal tail, and fast swimmers such as tuna a stiff crescent. Ichthyosaurs evolved a fish-like tail anew, while whales beat horizontal flukes up and down. Pufferfish and their kin reversed the trend, fusing tail vertebrae into a stiff, reduced fin and swimming instead by rippling the dorsal and anal fins, trading speed for manoeuvrability.",
       "task": {
         "kind": "attack",
         "count": 2,
@@ -4999,7 +4999,7 @@
       ],
       "unlocksGenes": [],
       "description": "Dry, waterproof scales (reptiles).",
-      "lore": "Reptile scales are folds of the epidermis hardened with keratin proteins, including a family found only in reptiles and birds, so they form a dry, tough, waterproof coat that frees the animal from damp places. Unlike fish scales they contain no bone and are not shed singly: snakes slough the whole outer layer in one piece, lizards in flakes. They appeared with the first reptiles of the Carboniferous such as Hylonomus, and survive today on the legs and feet of birds.",
+      "lore": "Reptile scales are folds of the epidermis hardened with keratin proteins, including a family found only in reptiles and birds, so they form a dry, tough, waterproof coat that frees the animal from damp places. Unlike fish scales they contain no bone and are not shed singly: snakes slough the whole outer layer in one piece, lizards in flakes. They appeared with the first reptiles of the Carboniferous such as Hylonomus, and survive today on the legs and feet of birds. Geckos turned the same scales into millions of branching setae that grip surfaces by van der Waals force alone, snakes' belly scales have a microscopic friction that grips better moving forward than back, and pangolins thickened theirs with extra keratin into overlapping plates, the only mammal to do so.",
       "task": {
         "kind": "cross",
         "count": 2,
@@ -5214,7 +5214,7 @@
       ],
       "unlocksGenes": [],
       "description": "A thick fat layer insulates in cold seas.",
-      "lore": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals.",
+      "lore": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals. Land mammals in dry country store fat the same way but concentrated in one place instead of spread under the skin: a camel's hump and a fat-tailed dwarf lemur's tail both work as fat reservoirs that leave the rest of the body slim for losing heat.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -5554,6 +5554,236 @@
       "at": [
         "River",
         "FreshWater"
+      ]
+    },
+    {
+      "id": "blowhole",
+      "displayName": "Blowhole",
+      "branch": "respiratory",
+      "tier": 5,
+      "row": 4,
+      "cost": 13,
+      "prerequisites": [
+        "lungs"
+      ],
+      "unlocksGenes": [],
+      "description": "A nostril moved to the top of the head, opened and closed at will, for breathing without surfacing.",
+      "lore": "In whales and sirenians the nostrils migrated back over millions of years to sit on top of the skull, so a breath takes only an instant at the surface before diving again. Toothed whales went further, turning the airway into a sound-making organ: a sperm whale's single external opening is a left nostril used only for breathing, while the right nasal passage, closed off inside the head, drives the clicks it hunts by through fatty tissues in its forehead.",
+      "task": {
+        "kind": "range",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "SaltWater"
+        ]
+      },
+      "effects": {
+        "disasterResist": 0.2
+      },
+      "at": [
+        "River"
+      ]
+    },
+    {
+      "id": "flippers",
+      "displayName": "Flippers",
+      "branch": "locomotor",
+      "tier": 8,
+      "row": 1,
+      "cost": 15,
+      "prerequisites": [
+        "digits"
+      ],
+      "unlocksGenes": [],
+      "description": "Limbs reshaped into broad, stiffened paddles for swimming rather than walking.",
+      "lore": "Flippers evolved independently at least half a dozen times as land mammals and reptiles returned to the sea: whale and sirenian forelimbs became paddles while the hindlimbs shrank away, seals and sea lions kept all four as flippers, and plesiosaurs and sea turtles turned their limbs into long, stiff hydrofoils beaten up and down or rowed like oars. A plesiosaur's four flippers let it fly through the water on its forelimbs alone, using the hindlimbs only to steer.",
+      "task": {
+        "kind": "cross",
+        "count": 4,
+        "at": "place",
+        "what": [
+          "SaltWater"
+        ]
+      },
+      "bonus": {
+        "moves": 1
+      },
+      "at": [
+        "SaltWater"
+      ]
+    },
+    {
+      "id": "baleen_plates",
+      "displayName": "Baleen Plates",
+      "branch": "digestive",
+      "tier": 3,
+      "row": 1,
+      "cost": 10,
+      "prerequisites": [
+        "filter_apparatus"
+      ],
+      "unlocksGenes": [],
+      "description": "Fringed plates of keratin hanging from the upper jaw that sieve plankton from a mouthful of water.",
+      "lore": "Baleen whales lost their teeth and grew hundreds of keratin plates instead, each frayed at the inner edge into a mat of bristles that traps small animals as the whale forces a mouthful of water back out past them. A right whale swims slowly with its mouth agape, skimming plankton continuously, while a humpback lunges open-mouthed into a shoal and its throat pleats balloon out to take in a volume of water bigger than its own body.",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "place",
+        "what": [
+          "SaltWater"
+        ]
+      },
+      "effects": {
+        "freeHunt": true
+      },
+      "at": [
+        "SaltWater"
+      ]
+    },
+    {
+      "id": "water_vascular_system",
+      "displayName": "Water Vascular System",
+      "branch": "locomotor",
+      "tier": 2,
+      "row": 3,
+      "cost": 5,
+      "prerequisites": [
+        "coelom"
+      ],
+      "unlocksGenes": [],
+      "description": "A network of fluid-filled canals that extends the body into hundreds of tiny, hydraulic tube feet.",
+      "lore": "Echinoderms move, grip and often feed with a water vascular system: a ring canal around the mouth sends branches down each arm to thousands of tube feet, each a small hydraulic piston worked by squeezing a muscular bulb. A sea star can wrap dozens of tube feet around a mussel's two shells and pull steadily until the mussel's muscle tires, while a sea urchin uses the same system to right itself if flipped over and to pass food along grooves towards its mouth.",
+      "task": {
+        "kind": "found",
+        "count": 1,
+        "at": "place",
+        "what": [
+          "Seabed"
+        ]
+      },
+      "bonus": {
+        "hp": 2
+      },
+      "at": [
+        "Seabed"
+      ]
+    },
+    {
+      "id": "bipedal_gait",
+      "displayName": "Bipedal Gait",
+      "branch": "locomotor",
+      "tier": 9,
+      "row": 1,
+      "cost": 18,
+      "prerequisites": [
+        "upright_stance"
+      ],
+      "unlocksGenes": [],
+      "description": "Walking habitually on two legs, freeing the forelimbs for other work.",
+      "lore": "Habitual bipedalism carries real costs for its balance in exchange for freeing the hands: an S-shaped spine centres the weight of the head over the hips, the pelvis widens and the foot grows an arch to spread the shock of each stride. Theropod dinosaurs and their bird descendants walked this way on strong hind legs with a long counterbalancing tail or, in birds, a short one, while early hominins traded a climbing ape's long arms for a stiffened lower back and straightened knees, at the price of a narrower birth canal and a lifetime risk of back and hip strain.",
+      "task": {
+        "kind": "found",
+        "count": 1,
+        "at": "place",
+        "what": [
+          "Savanna",
+          "Plain"
+        ]
+      },
+      "effects": {
+        "evolveDiscount": 0.05
+      },
+      "at": [
+        "Savanna",
+        "Plain"
+      ]
+    },
+    {
+      "id": "hooves",
+      "displayName": "Hooves",
+      "branch": "integument",
+      "tier": 3,
+      "row": 9,
+      "cost": 12,
+      "prerequisites": [
+        "fur_and_glands"
+      ],
+      "unlocksGenes": [],
+      "description": "Toes encased in a single thick nail of keratin for running fast on hard ground.",
+      "lore": "A hoof is an overgrown toenail wrapped around the toe's tip, giving a hard, wear-resistant surface for running on open ground at the cost of fine manipulation. Odd-toed ungulates such as horses carry their weight on a single enlarged third toe, while even-toed ungulates such as deer and camels bear it on two toes of equal size; both lineages lost or shrank their other digits as they moved from browsing in forests onto the open plains of the Cenozoic.",
+      "task": {
+        "kind": "range",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "Plain",
+          "Steppe"
+        ]
+      },
+      "bonus": {
+        "moves": 1
+      },
+      "at": [
+        "Plain",
+        "Steppe"
+      ]
+    },
+    {
+      "id": "tusks",
+      "displayName": "Tusks",
+      "branch": "digestive",
+      "tier": 5,
+      "row": 4,
+      "cost": 12,
+      "prerequisites": [
+        "teeth"
+      ],
+      "unlocksGenes": [],
+      "description": "Teeth that keep growing past the lips for digging, prising bark and fighting rivals.",
+      "lore": "Tusks are teeth, usually incisors or canines, that grow continuously and project past the closed mouth: an elephant's are enlarged upper incisors that keep growing throughout its life, a walrus's are canines used to haul its bulk onto ice and probe the seabed for molluscs, and a wild boar's curved lower canines are kept sharp by constant wear against the upper ones. In many species only, or mostly, one sex grows large tusks, and they double as a visible sign of strength in contests over mates.",
+      "task": {
+        "kind": "defend",
+        "count": 4,
+        "at": "place",
+        "what": [
+          "Plain",
+          "Wetland"
+        ]
+      },
+      "bonus": {
+        "attack": 1
+      },
+      "at": [
+        "Wetland"
+      ]
+    },
+    {
+      "id": "retractable_claws",
+      "displayName": "Retractable Claws",
+      "branch": "integument",
+      "tier": 3,
+      "row": 4,
+      "cost": 12,
+      "prerequisites": [
+        "fur_and_glands"
+      ],
+      "unlocksGenes": [],
+      "description": "Claws drawn back into protective sheaths between kills, so their points stay sharp.",
+      "lore": "A cat's claws are normally held retracted by elastic ligaments and only extended by tendon-pulling muscles when needed, which keeps the points from being worn down by everyday walking, unlike a dog's claws, which stay out and blunt with use. Most cats, including Smilodon and other sabretooths, could fully retract their claws this way; cheetahs are the exception among living cats, keeping theirs permanently extended for extra grip at speed.",
+      "task": {
+        "kind": "attack",
+        "count": 4,
+        "at": "place",
+        "what": [
+          "Plain",
+          "Steppe"
+        ]
+      },
+      "bonus": {
+        "attack": 1
+      },
+      "at": [
+        "Savanna"
       ]
     }
   ]

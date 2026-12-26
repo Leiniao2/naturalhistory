@@ -102,6 +102,7 @@ T = {
     "rumen": ("found", "plants", ["Grass", "Sedge"]),  # rumen: poor food lets it settle new grasslands
     "dental_batteries": ("reproduce", "plants", ["Conifer", "Flowering plant", "Horsetail"]),
     "cusped_molars": ("eat", "rough"), "secondary_palate": ("item", ["mammary_glands"], "famine"),  # molars: insects and seeds among the rocks; secondary_palate: the young suckle and breathe at once
+    "baleen_plates": ("famine", "place", ["SaltWater"]), "tusks": ("defend", "place", ["Plain", "Wetland"]),
     # endocrine
     "neurosecretory_cells": ("reproduce", "place", ["Seabed"]), "insulin_signalling": ("eat", "place", ["Seabed", "Plain"]), "diapause": ("item", ["insulin_signalling"], "famine"),  # insulin_signalling: a meal tells the body to grow; diapause: low insulin signalling sets off the dormant state
     "moulting_hormone": ("heal", "place", ["Seabed"]), "pituitary": ("reproduce", "place", ["SaltWater", "FreshWater"]), "pineal_clock": ("reproduce", "place", ["Lakebed", "FreshWater"]),
@@ -135,6 +136,7 @@ T = {
     "spines": ("defend", "bigger"), "bioluminescence": ("escape", "place", ["DeepSeabed"]),
     "placoid_scales": ("defend", "water"), "toxic_skin": ("defend", "fresh"), "osteoderms": ("close_call", "dry"),
     "protofeathers": ("range", "rough"), "fur_and_glands": ("famine", "rough"), "horns": ("rival", "place", ["Plain", "Hill"]),  # horns: rivals clash in open country and on slopes; protofeathers: fluff keeps it warm up on hills and mountains
+    "hooves": ("range", "place", ["Plain", "Steppe"]), "retractable_claws": ("attack", "place", ["Plain", "Steppe"]),
     "ink_cloud": ("escape", "place", ["Coast"]), "mimicry": ("escape", "plants", ["Flowering plant"]), "quills": ("defend", "rough"), "feathers": ("climb", "plants", ["Conifer", "Ginkgophyte"]),
     "sweat_glands": ("escape", "plains"), "blubber": ("famine", "place", ["IceSheet"]),  # sweat: cooling on a long run in open country; blubber: a store on the ice
     "structural_colour": ("item", ["courtship_dance"], "reproduce"),
@@ -148,6 +150,8 @@ T = {
     "paired_fins": ("escape", "place", ["SaltWater", "FreshWater"]), "weight_bearing_girdles": ("cross", "fresh"),  # lobe fins in shallow fresh water
     "hollow_bones": ("climb", "wounded"), "lobe_fins": ("eat", "fresh"), "digits": ("cross", "plants", ["Lycopsid", "Fern"]),
     "upright_stance": ("kill", "plains"), "feathered_wings": "climb",
+    "water_vascular_system": ("found", "place", ["Seabed"]), "flippers": ("cross", "place", ["SaltWater"]),
+    "bipedal_gait": ("found", "place", ["Savanna", "Plain"]),
     # respiratory
     "gills": ("escape", "water"), "tracheae": ("climb", "plants", ["Early land plant", "Moss"]), "pharyngeal_slits": ("famine", "water"),
     "book_gills": ("reproduce", "place", ["Coast", "SaltWater"]), "spiracles": ("cross", "plants", ["Early land plant", "Rhyniophyte"]), "gill_arches": ("eat", "plants", ["Haptophyte alga", "Prasinophyte"]), "book_lungs": ("cross", "dry"),
@@ -156,6 +160,7 @@ T = {
     "throat_pumping": ("cross", "place", ["Wetland"]), "swim_bladder": ("range", "fresh"), "larynx": ("reproduce", "rough"),
     "labyrinth_organ": ("eat", "place", ["Wetland", "CoalSwamp"]), "rib_breathing": ("rival", "land"),  # labyrinth_organ: hunting in stagnant, airless swamps
     "diaphragm": ("kill", "land"), "air_sacs": ("climb", "dry"), "turbinates": ("attack", "cold"), "syrinx": ("reproduce", "forest"),  # turbinates: breathing hard in a warm-blooded chase in the cold
+    "blowhole": ("range", "place", ["SaltWater"]),  # surfacing to breathe while ranging the open sea
     # reproductive
     "budding": ("groups", "place", ["SaltWater", "FreshWater"]), "planktonic_larvae": ("reproduce", "water"), "yolky_eggs": ("reproduce", "plants", ["Microbial mat"]),  # buds stay by the parent; yolk: the young's food store
     "hermaphroditism": "found", "parthenogenesis": ("reproduce", "away"), "regeneration_node": ("heal", "wounded"), "spermatophores": ("reproduce", "place", ["Lakebed", "Seabed"]),  # hermaphrodites: any one they meet is a mate, so a few can settle new ground

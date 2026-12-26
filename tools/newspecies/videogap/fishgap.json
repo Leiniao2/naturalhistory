@@ -1,0 +1,913 @@
+[
+ {
+  "id": "andinichthys_bolivianensis",
+  "commonName": "Andinichthys",
+  "scientificName": "Andinichthys bolivianensis",
+  "kingdom": "Animalia",
+  "group": "Catfish",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Crustacean",
+   "Insect",
+   "Annelid"
+  ],
+  "sizeCm": 25,
+  "startingPopulation": 300,
+  "playable": true,
+  "model": "Models/Species/AndinichthysBolivianensis",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "mapAttack": "Bite",
+  "mapDefense": "Hide",
+  "attack": 3,
+  "defense": 3,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.5
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.7
+   },
+   {
+    "gene": "lateral_line",
+    "expression": 0.6
+   }
+  ],
+  "description": "One of the oldest known catfishes, from the Late Cretaceous rivers of Bolivia about 70 million years ago and known only from fragmentary remains. It already had the catfish toolkit: a scaleless body, whiskers for feeling along the bottom and a stout spine in front of the dorsal fin. It probably hunted small invertebrates and fish like its living relatives."
+ },
+ {
+  "id": "hypostomus_plecostomus",
+  "commonName": "Suckermouth Catfish",
+  "scientificName": "Hypostomus plecostomus",
+  "kingdom": "Animalia",
+  "group": "Catfish",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 45,
+  "startingPopulation": 500,
+  "playable": true,
+  "model": "Models/Species/HypostomusPlecostomus",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "mapDefense": "Brace",
+  "attack": 2,
+  "defense": 7,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.85
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.4
+   }
+  ],
+  "description": "A South American armoured catfish up to about 50 centimetres long. Its back and flanks are covered in rows of bony plates, and a sail-like dorsal fin carries a stiff spine. The round mouth works as a sucker that clamps onto rocks and wood to scrape off algae, and it can gulp air to survive in oxygen-poor water."
+ },
+ {
+  "id": "vandellia_cirrhosa",
+  "commonName": "Candiru",
+  "scientificName": "Vandellia cirrhosa",
+  "kingdom": "Animalia",
+  "group": "Catfish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "Bony fish"
+  ],
+  "sizeCm": 15,
+  "startingPopulation": 600,
+  "playable": true,
+  "model": "Models/Species/VandelliaCirrhosa",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapAttack": "Bite",
+  "attack": 4,
+  "defense": 1,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "chemoreception",
+    "expression": 0.8
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.2
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.8
+   }
+  ],
+  "description": "A slender, nearly transparent Amazon catfish only about 15 centimetres long. It smells the water flowing from the gills of a larger fish, slips into the gill chamber, anchors itself with backward-pointing spines on its gill cover and drinks blood for a couple of minutes until it is swollen."
+ },
+ {
+  "id": "clarias_batrachus",
+  "commonName": "Walking Catfish",
+  "scientificName": "Clarias batrachus",
+  "kingdom": "Animalia",
+  "group": "Catfish",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Gastropod",
+   "Insect",
+   "Crustacean"
+  ],
+  "sizeCm": 45,
+  "startingPopulation": 400,
+  "playable": true,
+  "model": "Models/Species/ClariasBatrachus",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "mapUndulate": true,
+  "mapAttack": "Bite",
+  "mapDefense": "Hide",
+  "attack": 4,
+  "defense": 3,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.4
+   }
+  ],
+  "description": "An eel-like catfish about half a metre long from southern Asia, with four pairs of whiskers and long dorsal and anal fins. A special air-breathing organ above the gills lets it live in stagnant, oxygen-poor pools and wriggle across land on its stiff pectoral spines to reach new water. It eats fish, snails, insects, plants and scraps."
+ },
+ {
+  "id": "silurus_glanis",
+  "commonName": "Wels Catfish",
+  "scientificName": "Silurus glanis",
+  "kingdom": "Animalia",
+  "group": "Catfish",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Amphibian",
+   "Crustacean",
+   "Bird"
+  ],
+  "sizeCm": 200,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/SilurusGlanis",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "mapAttack": "Engulf",
+  "attack": 8,
+  "defense": 3,
+  "hp": 12,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.7
+   },
+   {
+    "gene": "lateral_line",
+    "expression": 0.8
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.2
+   }
+  ],
+  "description": "Europe's largest freshwater fish, up to about 2.5 metres long, with a huge mouth, two long whiskers and a small tail. It lies up in deep holes by day and hunts at night by smell and by feeling vibrations. Besides fish it takes frogs, crayfish and waterbirds, and in some French rivers wels have learned to beach themselves to grab pigeons on the bank."
+ },
+ {
+  "id": "malapterurus_electricus",
+  "commonName": "Electric Catfish",
+  "scientificName": "Malapterurus electricus",
+  "kingdom": "Animalia",
+  "group": "Catfish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Crustacean",
+   "Insect"
+  ],
+  "sizeCm": 100,
+  "startingPopulation": 120,
+  "playable": true,
+  "model": "Models/Species/MalapterurusElectricus",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "mapAttack": "Shock",
+  "mapDefense": "Hide",
+  "attack": 9,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "electroreception",
+    "expression": 0.85
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.3
+   }
+  ],
+  "description": "A stout, sausage-shaped African catfish up to about a metre long. A thick jelly-filled electric organ, built from modified body muscle, wraps right around its body and can discharge up to roughly 350 volts to stun fish and to ward off attackers. It lacks a true dorsal fin and hunts mostly at night in muddy rivers and lakes."
+ },
+ {
+  "id": "synodontis_nigriventris",
+  "commonName": "Upside-down Catfish",
+  "scientificName": "Synodontis nigriventris",
+  "kingdom": "Animalia",
+  "group": "Catfish",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Rainforest"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Crustacean"
+  ],
+  "sizeCm": 8,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/SynodontisNigriventris",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 3,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "A small catfish from the Congo basin, under 10 centimetres long, that habitually swims upside down. Its colours are reversed, with a dark belly and pale back, so it stays camouflaged while belly-up. It feeds at night on insects, small crustaceans and plant matter, and can pick prey off the water surface from below or from the underside of leaves. A spiny dorsal and pectoral fin make it awkward to swallow."
+ },
+ {
+  "id": "carassius_auratus",
+  "commonName": "Goldfish",
+  "scientificName": "Carassius auratus",
+  "kingdom": "Animalia",
+  "group": "Cyprinid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Herbivore",
+  "prey": [
+   "Insect",
+   "Crustacean",
+   "Annelid"
+  ],
+  "sizeCm": 25,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/CarassiusAuratus",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 2,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "hibernation",
+    "expression": 0.4
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   }
+  ],
+  "description": "A hardy East Asian relative of the carp, wild ones olive-bronze and the gold-orange forms bred from it in China over a thousand years ago. Its mouth has no teeth; instead, toothed bones in the throat grind food, and a chain of small bones links the swim bladder to the ear (the Weberian apparatus) so it hears well. It tolerates cold, and can survive long spells with almost no oxygen under winter ice."
+ },
+ {
+  "id": "cyprinus_carpio",
+  "commonName": "Common Carp",
+  "scientificName": "Cyprinus carpio",
+  "kingdom": "Animalia",
+  "group": "Cyprinid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Detritivore",
+  "prey": [
+   "Insect",
+   "Crustacean",
+   "Gastropod",
+   "Annelid"
+  ],
+  "sizeCm": 80,
+  "startingPopulation": 800,
+  "playable": true,
+  "model": "Models/Species/CyprinusCarpio",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapDefense": "Scatter",
+  "attack": 3,
+  "defense": 3,
+  "hp": 8,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.7
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   },
+   {
+    "gene": "clutch_size",
+    "expression": 0.8
+   }
+  ],
+  "description": "A heavy, thick-lipped fish from the rivers of Europe and Asia, up to about 80 centimetres long, with two pairs of whiskers on its toothless mouth. It sucks up mud and sorts out snails, insect larvae, seeds and plant bits, grinding them with strong teeth in its throat. It has no stomach and lays hundreds of thousands of sticky eggs on plants."
+ },
+ {
+  "id": "hypophthalmichthys_molitrix",
+  "commonName": "Silver Carp",
+  "scientificName": "Hypophthalmichthys molitrix",
+  "kingdom": "Animalia",
+  "group": "Cyprinid",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 90,
+  "startingPopulation": 900,
+  "playable": true,
+  "model": "Models/Species/HypophthalmichthysMolitrix",
+  "mapStyle": "Swim",
+  "colonySize": 5,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 2,
+  "hp": 7,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   }
+  ],
+  "description": "A silvery Chinese river fish up to about a metre long. Its gill rakers are fused into a sponge-like sieve that strains tiny algae and plankton from the water, and its eyes sit low on a large head. Startled by boat engines it leaps metres out of the water, and it swims upriver to spawn with drifting, floating eggs."
+ },
+ {
+  "id": "ctenopharyngodon_idella",
+  "commonName": "Grass Carp",
+  "scientificName": "Ctenopharyngodon idella",
+  "kingdom": "Animalia",
+  "group": "Cyprinid",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 100,
+  "startingPopulation": 500,
+  "playable": true,
+  "model": "Models/Species/CtenopharyngodonIdella",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 3,
+  "hp": 9,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.2
+   }
+  ],
+  "description": "A long, olive-backed carp from the big rivers of eastern Asia, up to about a metre long. It has no teeth in its jaws, but the comb-like teeth on its throat bones shred water plants, and an adult can eat several times its own weight of vegetation each day. Its eggs drift down the current in spring floods."
+ },
+ {
+  "id": "misgurnus_anguillicaudatus",
+  "commonName": "Pond Loach",
+  "scientificName": "Misgurnus anguillicaudatus",
+  "kingdom": "Animalia",
+  "group": "Loach and sucker",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Detritivore",
+  "prey": [
+   "Insect",
+   "Crustacean",
+   "Annelid"
+  ],
+  "sizeCm": 20,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/MisgurnusAnguillicaudatus",
+  "mapStyle": "Swim",
+  "tags": [
+   "Burrower"
+  ],
+  "colonySize": 3,
+  "mapUndulate": true,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 2,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.8
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.7
+   },
+   {
+    "gene": "omnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "hibernation",
+    "expression": 0.5
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.4
+   }
+  ],
+  "description": "A slim, eel-like East Asian loach about 20 centimetres long, with ten whiskers around its mouth. It burrows into the mud of rice fields and ponds and, when the water turns foul, rises to gulp air and absorbs oxygen through the lining of its gut, so it can survive drought in damp mud. It picks insect larvae, small crustaceans and detritus out of the bottom."
+ },
+ {
+  "id": "rhodeus_ocellatus",
+  "commonName": "Rosy Bitterling",
+  "scientificName": "Rhodeus ocellatus",
+  "kingdom": "Animalia",
+  "group": "Cyprinid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Herbivore",
+  "prey": [
+   "Insect",
+   "Crustacean"
+  ],
+  "sizeCm": 6,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/RhodeusOcellatus",
+  "mapStyle": "Swim",
+  "colonySize": 6,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.4
+   },
+   {
+    "gene": "clutch_size",
+    "expression": 0.1
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.3
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   }
+  ],
+  "description": "A tiny East Asian minnow about 5 to 8 centimetres long. In spring the male turns red-flushed with a bright turquoise stripe, and the female grows a long tube from her belly with which she lays a few eggs inside a living freshwater mussel's gills. The embryos develop sheltered there for a few weeks, while the mussel's own larvae hitch rides on fish fins in return."
+ },
+ {
+  "id": "catostomus_commersonii",
+  "commonName": "White Sucker",
+  "scientificName": "Catostomus commersonii",
+  "kingdom": "Animalia",
+  "group": "Loach and sucker",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Detritivore",
+  "prey": [
+   "Insect",
+   "Crustacean",
+   "Gastropod"
+  ],
+  "sizeCm": 40,
+  "startingPopulation": 900,
+  "playable": true,
+  "model": "Models/Species/CatostomusCommersonii",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A common North American fish with a downward-pointing mouth ringed by thick, bumpy lips that vacuums the bottom for insect larvae, small crustaceans, snails and algae. Related to carp, it grows up to about half a metre long. Each spring it runs up small streams in large groups to spawn over gravel."
+ },
+ {
+  "id": "latimeria_chalumnae",
+  "commonName": "West Indian Ocean Coelacanth",
+  "scientificName": "Latimeria chalumnae",
+  "kingdom": "Animalia",
+  "group": "Coelacanth",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Cephalopod"
+  ],
+  "sizeCm": 180,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/LatimeriaChalumnae",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "mapAttack": "Snap",
+  "mapDefense": "Hide",
+  "attack": 5,
+  "defense": 5,
+  "hp": 10,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "electroreception",
+    "expression": 0.8
+   },
+   {
+    "gene": "lateral_line",
+    "expression": 0.6
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.5
+   }
+  ],
+  "description": "A steel-blue 'living fossil' up to about two metres long that was thought extinct for 66 million years until fishermen caught one off South Africa in 1938. It drifts in caves at 70 to 250 metres depth, moves its fleshy lobed fins in alternating pairs like legs, and hunts fish and squid at night, with a hinged skull that opens the mouth very wide. Females keep their eggs inside and give birth to live pups after about a year."
+ },
+ {
+  "id": "protopterus_annectens",
+  "commonName": "West African Lungfish",
+  "scientificName": "Protopterus annectens",
+  "kingdom": "Animalia",
+  "group": "Lungfish",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Gastropod",
+   "Crustacean",
+   "Annelid"
+  ],
+  "sizeCm": 100,
+  "startingPopulation": 150,
+  "playable": true,
+  "model": "Models/Species/ProtopterusAnnectens",
+  "mapStyle": "Swim",
+  "tags": [
+   "Burrower"
+  ],
+  "colonySize": 1,
+  "mapUndulate": true,
+  "mapDefense": "Hide",
+  "attack": 4,
+  "defense": 4,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "hibernation",
+    "expression": 0.95
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.8
+   },
+   {
+    "gene": "omnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   }
+  ],
+  "description": "An eel-shaped African lungfish up to about a metre long with thin, whip-like paired fins. It has real lungs and gulps air at the surface. When its swamp dries up it digs down into the mud, seals itself into a mucus-lined cocoon with a breathing tube, and sleeps for months or even years until the rains return. It eats fish, snails, crabs and some plants."
+ },
+ {
+  "id": "polypterus_senegalus",
+  "commonName": "Senegal Bichir",
+  "scientificName": "Polypterus senegalus",
+  "kingdom": "Animalia",
+  "group": "Early ray-finned",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Crustacean",
+   "Bony fish",
+   "Amphibian"
+  ],
+  "sizeCm": 35,
+  "startingPopulation": 300,
+  "playable": true,
+  "model": "Models/Species/PolypterusSenegalus",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "mapUndulate": true,
+  "mapAttack": "Snap",
+  "mapDefense": "Brace",
+  "attack": 4,
+  "defense": 6,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.7
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "lateral_line",
+    "expression": 0.5
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "An African swamp fish about 35 centimetres long that keeps ancient features of the earliest ray-finned fishes: thick shiny rhombic scales, a pair of lungs, a spiracle on top of the head for gulping air, and fleshy pectoral fins. A row of small spiny finlets runs along its back. It ambushes insects, shrimps, small fish and frogs at night and can wriggle across wet ground on its fins."
+ },
+ {
+  "id": "petromyzon_marinus",
+  "commonName": "Sea Lamprey",
+  "scientificName": "Petromyzon marinus",
+  "kingdom": "Animalia",
+  "group": "Jawless vertebrate",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater",
+   "FreshWater"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "Bony fish"
+  ],
+  "sizeCm": 90,
+  "startingPopulation": 400,
+  "playable": true,
+  "model": "Models/Species/PetromyzonMarinus",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "mapUndulate": true,
+  "mapAttack": "Bite",
+  "attack": 4,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "chemoreception",
+    "expression": 0.8
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.3
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "An eel-shaped jawless fish up to about a metre long with no paired fins, seven gill pores on each side and a round sucker mouth lined with rings of horny teeth. It clamps onto a fish, rasps through the skin with its tongue and feeds on blood and flesh, helped by an anticoagulant in its saliva. After a year or two feeding at sea it swims up rivers to spawn in gravel nests and then dies."
+ }
+]

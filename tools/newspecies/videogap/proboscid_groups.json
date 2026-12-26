@@ -1,0 +1,22 @@
+{
+ "Hyrax": {
+  "tags": "PLAC+['Afrothere']",
+  "path": "AFRO + '/Hyracoidea'"
+ },
+ "Aardvark": {
+  "tags": "PLAC+['Afrothere']",
+  "path": "AFRO + '/Afroinsectiphilia/Tubulidentata'"
+ },
+ "Golden mole": {
+  "tags": "PLAC+['Afrothere']",
+  "path": "AFRO + '/Afroinsectiphilia/Afrosoricida/Chrysochloridae'"
+ },
+ "Tenrec": {
+  "tags": "PLAC+['Afrothere']",
+  "path": "AFRO + '/Afroinsectiphilia/Afrosoricida/Tenrecidae'"
+ },
+ "Elephant shrew": {
+  "tags": "PLAC+['Afrothere']",
+  "path": "AFRO + '/Afroinsectiphilia/Macroscelidea'"
+ }
+}

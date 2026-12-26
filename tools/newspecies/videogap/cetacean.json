@@ -1,0 +1,765 @@
+[
+ {
+  "id": "physeter_macrocephalus",
+  "commonName": "Sperm Whale",
+  "scientificName": "Physeter macrocephalus",
+  "kingdom": "Animalia",
+  "group": "Toothed whale",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Squid",
+   "Cephalopod",
+   "Bony fish"
+  ],
+  "tags": [
+   "Surfacer"
+  ],
+  "sizeCm": 1600,
+  "startingPopulation": 30,
+  "playable": true,
+  "model": "Models/Species/PhyseterMacrocephalus",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 1,
+  "attack": 7,
+  "defense": 5,
+  "hp": 14,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.55
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.9
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "The largest toothed predator alive, up to 16 m long, with a huge square head holding the spermaceti organ, an oil-filled structure that focuses its clicks, the loudest sounds made by any animal. It dives for an hour or more to depths of 1,000 m and sometimes about 2,000 m to hunt squid, including giant squid, using the teeth of its narrow lower jaw. A low hump takes the place of a dorsal fin."
+ },
+ {
+  "id": "remingtonocetus_harudiensis",
+  "commonName": "Remingtonocetus",
+  "scientificName": "Remingtonocetus harudiensis",
+  "kingdom": "Animalia",
+  "group": "Archaeocete whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Small animals"
+  ],
+  "sizeCm": 300,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/RemingtonocetusHarudiensis",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 2,
+  "attack": 4,
+  "defense": 2,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   },
+   {
+    "gene": "lateral_line",
+    "expression": 0.2
+   }
+  ],
+  "description": "A slender, long-snouted whale of the Middle Eocene coasts of India and Pakistan, perhaps 3 m long, that still had four limbs and a long tail. Its strong hips and legs suggest that it paddled with its feet rather than with a tail fluke, and it probably hunted fish in shallow coastal water."
+ },
+ {
+  "id": "protocetus_atavus",
+  "commonName": "Protocetus",
+  "scientificName": "Protocetus atavus",
+  "kingdom": "Animalia",
+  "group": "Archaeocete whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Cephalopod"
+  ],
+  "sizeCm": 250,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/ProtocetusAtavus",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 2,
+  "attack": 4,
+  "defense": 2,
+  "hp": 6,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "swimming_speed",
+    "expression": 0.7
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.3
+   }
+  ],
+  "description": "A streamlined fish-hunter of the Middle Eocene Tethys Sea, about 2.5 m long, with a long toothed snout and nostrils set part-way back along it. It had paddle-like front limbs and small hind legs but no real tail fluke, so it swam by undulating its body. It could still smell, and its ears were adapted to hear underwater."
+ },
+ {
+  "id": "maiacetus_inuus",
+  "commonName": "Maiacetus",
+  "scientificName": "Maiacetus inuus",
+  "kingdom": "Animalia",
+  "group": "Archaeocete whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Cephalopod"
+  ],
+  "sizeCm": 260,
+  "startingPopulation": 50,
+  "playable": true,
+  "model": "Models/Species/MaiacetusInuus",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 2,
+  "attack": 5,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.55
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.2
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   }
+  ],
+  "description": "An amphibious whale of the Middle Eocene of Pakistan, about 2.6 m long, whose strong hips and short webbed legs could still carry it on land. The type fossil is a pregnant female with a fetus lying head-first, a sign that it probably came ashore to give birth, while it hunted fish at sea with sharp teeth."
+ },
+ {
+  "id": "georgiacetus_vogtlensis",
+  "commonName": "Georgiacetus",
+  "scientificName": "Georgiacetus vogtlensis",
+  "kingdom": "Animalia",
+  "group": "Archaeocete whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Sea turtle",
+   "Cephalopod"
+  ],
+  "sizeCm": 400,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/GeorgiacetusVogtlensis",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 2,
+  "attack": 5,
+  "defense": 3,
+  "hp": 8,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.55
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.1
+   }
+  ],
+  "description": "A large whale of the Middle Eocene of the southeastern United States, perhaps 4 m long, with big hips and working hind legs but no tail fluke. It probably swam by bending its hips and trunk up and down, and its mix of grasping, shearing and crushing teeth let it take large fish and turtles."
+ },
+ {
+  "id": "simocetus_rayi",
+  "commonName": "Simocetus",
+  "scientificName": "Simocetus rayi",
+  "kingdom": "Animalia",
+  "group": "Toothed whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Crustacean",
+   "Cephalopod",
+   "Small animals"
+  ],
+  "sizeCm": 300,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/SimocetusRayi",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 2,
+  "attack": 3,
+  "defense": 2,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.3
+   }
+  ],
+  "description": "The oldest named toothed whale, from the Oligocene seas off Oregon about 32 million years ago. Its broad, flat snout and few, strangely shaped teeth suggest that it sucked small animals off the sea floor, while its skull already had features for echolocation."
+ },
+ {
+  "id": "eurhinodelphis_cocheuteuxi",
+  "commonName": "Swordfish Dolphin",
+  "scientificName": "Eurhinodelphis cocheuteuxi",
+  "kingdom": "Animalia",
+  "group": "Toothed whale",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Cephalopod"
+  ],
+  "sizeCm": 250,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/EurhinodelphisCocheuteuxi",
+  "mapStyle": "Swim",
+  "mapAttack": "Strike",
+  "colonySize": 3,
+  "attack": 6,
+  "defense": 2,
+  "hp": 6,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "swimming_speed",
+    "expression": 0.9
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   },
+   {
+    "gene": "lateral_line",
+    "expression": 0.2
+   }
+  ],
+  "description": "A Miocene dolphin 2 to 3 m long whose upper jaw was drawn out into a long, toothed sword like a swordfish's, far longer than the lower jaw. It probably slashed or stabbed at fish in schools, and its ears and lopsided skull show that it echolocated."
+ },
+ {
+  "id": "zygophyseter_varolai",
+  "commonName": "Zygophyseter",
+  "scientificName": "Zygophyseter varolai",
+  "kingdom": "Animalia",
+  "group": "Toothed whale",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Pinniped",
+   "Sirenian",
+   "Cephalopod"
+  ],
+  "tags": [
+   "Surfacer"
+  ],
+  "sizeCm": 700,
+  "startingPopulation": 30,
+  "playable": true,
+  "model": "Models/Species/ZygophyseterVarolai",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 1,
+  "attack": 7,
+  "defense": 3,
+  "hp": 9,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.95
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.7
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "A raptorial sperm whale of the Late Miocene Mediterranean, about 7 m long, with strong teeth in both jaws and a spermaceti organ in its head for sonar. It gripped prey with its front teeth and sheared with the back ones, with a bite that could crush bone, and probably hunted big fish, seals and small whales."
+ },
+ {
+  "id": "mystacodon_selenensis",
+  "commonName": "Mystacodon",
+  "scientificName": "Mystacodon selenensis",
+  "kingdom": "Animalia",
+  "group": "Baleen whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Ray"
+  ],
+  "sizeCm": 400,
+  "startingPopulation": 50,
+  "playable": true,
+  "model": "Models/Species/MystacodonSelenensis",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 2,
+  "attack": 4,
+  "defense": 3,
+  "hp": 9,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   }
+  ],
+  "description": "The oldest known baleen whale, from the Late Eocene of Peru about 36 million years ago, about 4 m long. It had a flat snout and still had teeth but no baleen, and it probably sucked up small fish and rays near the sea floor."
+ },
+ {
+  "id": "janjucetus_hunderi",
+  "commonName": "Janjucetus",
+  "scientificName": "Janjucetus hunderi",
+  "kingdom": "Animalia",
+  "group": "Baleen whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Cephalopod",
+   "Small animals"
+  ],
+  "sizeCm": 350,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/JanjucetusHunderi",
+  "mapStyle": "Swim",
+  "mapAttack": "Bite",
+  "colonySize": 1,
+  "attack": 6,
+  "defense": 3,
+  "hp": 7,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.7
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.8
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   }
+  ],
+  "description": "A shark-toothed relative of the baleen whales from the Late Oligocene of Australia, about 3.5 m long. Its broad triangular snout, huge eyes and big ridged teeth show that it gripped and tore large prey, perhaps like a leopard seal, and hunted by sight rather than by echolocation."
+ },
+ {
+  "id": "llanocetus_denticrenatus",
+  "commonName": "Llanocetus",
+  "scientificName": "Llanocetus denticrenatus",
+  "kingdom": "Animalia",
+  "group": "Baleen whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Cephalopod",
+   "Krill"
+  ],
+  "sizeCm": 800,
+  "startingPopulation": 20,
+  "playable": true,
+  "model": "Models/Species/LlanocetusDenticrenatus",
+  "mapStyle": "Swim",
+  "mapAttack": "Bite",
+  "colonySize": 1,
+  "attack": 6,
+  "defense": 5,
+  "hp": 12,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.2
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.8
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.9
+   }
+  ],
+  "description": "A giant of the Late Eocene of Antarctica, about 8 m long as a juvenile and perhaps up to 12 m as an adult. Although a relative of baleen whales it had no baleen: thick-enamelled teeth with wide gaps could slice flesh, and its jaws probably also worked for suction."
+ },
+ {
+  "id": "coronodon_havensteini",
+  "commonName": "Coronodon",
+  "scientificName": "Coronodon havensteini",
+  "kingdom": "Animalia",
+  "group": "Baleen whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 490,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/CoronodonHavensteini",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "attack": 3,
+  "defense": 3,
+  "hp": 9,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.6
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.4
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   }
+  ],
+  "description": "An early relative of baleen whales from the Oligocene of South Carolina, about 5 m long, with a wide snout and closely packed, many-pointed cheek teeth that may have worked as a sieve for small prey. It stands between toothed hunters and true filter feeders, though scientists debate how much it filtered."
+ },
+ {
+  "id": "aetiocetus_weltoni",
+  "commonName": "Aetiocetus",
+  "scientificName": "Aetiocetus weltoni",
+  "kingdom": "Animalia",
+  "group": "Baleen whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 300,
+  "startingPopulation": 50,
+  "playable": true,
+  "model": "Models/Species/AetiocetusWeltoni",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "attack": 3,
+  "defense": 2,
+  "hp": 7,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.6
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.4
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.7
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   }
+  ],
+  "description": "A dolphin-sized whale of the Oligocene North Pacific with teeth in both jaws and also baleen plates, shown by the tiny blood-vessel channels in its palate. It probably used teeth and baleen together to catch schooling fish or squid, a living link between toothed and filter-feeding whales."
+ },
+ {
+  "id": "mammalodon_colliveri",
+  "commonName": "Mammalodon",
+  "scientificName": "Mammalodon colliveri",
+  "kingdom": "Animalia",
+  "group": "Baleen whale",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals",
+   "Crustacean"
+  ],
+  "sizeCm": 300,
+  "startingPopulation": 50,
+  "playable": true,
+  "model": "Models/Species/MammalodonColliveri",
+  "mapStyle": "Swim",
+  "mapAttack": "Snap",
+  "colonySize": 2,
+  "attack": 3,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.2
+   }
+  ],
+  "description": "A small, short-snouted relative of the baleen whales from the Late Oligocene of Australia, about 3 m long, with a blunt rounded snout and worn teeth. It probably sucked small animals off the sea floor, and its stout tube-shaped throat bone suggests powerful suction."
+ },
+ {
+  "id": "cetotherium_rathkii",
+  "commonName": "Cetotherium",
+  "scientificName": "Cetotherium rathkii",
+  "kingdom": "Animalia",
+  "group": "Baleen whale",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "tags": [
+   "Surfacer"
+  ],
+  "sizeCm": 400,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/CetotheriumRathkii",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "attack": 2,
+  "defense": 3,
+  "hp": 8,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.9
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "A small baleen whale, 3 to 4 m long, of the Miocene seas of Eastern Europe, with a narrow snout and heavy, dense bones. It was probably a slow swimmer that sucked small prey from near the sea bottom through its baleen, unlike the lunge-feeding rorquals of today."
+ },
+ {
+  "id": "eubalaena_glacialis",
+  "commonName": "North Atlantic Right Whale",
+  "scientificName": "Eubalaena glacialis",
+  "kingdom": "Animalia",
+  "group": "Baleen whale",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "tags": [
+   "Surfacer"
+  ],
+  "sizeCm": 1500,
+  "startingPopulation": 20,
+  "playable": true,
+  "model": "Models/Species/EubalaenaGlacialis",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "attack": 3,
+  "defense": 6,
+  "hp": 14,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 1.0
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.8
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.9
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   }
+  ],
+  "description": "A bulky whale of 15 m and more with a huge arched head, rough patches of skin called callosities and no dorsal fin. Its baleen plates, over 2 m long, strain tiny copepods as it skims slowly along the surface with its mouth open. Its blubber made it the right whale to hunt, and it is now among the rarest of whales."
+ }
+]

@@ -1,0 +1,1203 @@
+[
+ {
+  "id": "diacodexis_pakistanensis",
+  "commonName": "Diacodexis",
+  "scientificName": "Diacodexis pakistanensis",
+  "kingdom": "Animalia",
+  "group": "Early artiodactyl",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Herbivore",
+  "prey": [
+   "Insect"
+  ],
+  "sizeCm": 50,
+  "startingPopulation": 700,
+  "playable": true,
+  "model": "Models/Species/DiacodexisPakistanensis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.54,
+  "colonySize": 4,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.5
+   },
+   {
+    "gene": "omnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.8
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "The oldest known even-toed ungulate, a rabbit-sized forest animal of the early Eocene of Pakistan, Europe and North America about 50 million years ago, roughly 50 cm long with a much longer tail. Its bunodont teeth suggest it browsed on soft leaves and fruit and snapped up insects, and its long legs let it run fast and leap, like a tiny deer. Every pig, camel, deer, cattle, hippo and whale alive today descends from an animal much like it."
+ },
+ {
+  "id": "protylopus_petersoni",
+  "commonName": "Protylopus",
+  "scientificName": "Protylopus petersoni",
+  "kingdom": "Animalia",
+  "group": "Camelid",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Rainforest",
+   "Plain"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 80,
+  "startingPopulation": 350,
+  "playable": true,
+  "model": "Models/Species/ProtylopusPetersoni",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.4,
+  "colonySize": 3,
+  "attack": 1,
+  "defense": 1,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.75
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.4
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.3
+   }
+  ],
+  "description": "The oldest and smallest known camel, a forest browser of the middle and late Eocene of North America about 45 million years ago, no bigger than a small dog and weighing around 26 kg. Unlike later camels its four-toed feet carried true hooves rather than pads, and its short front legs and longer hind legs let it rear up on its haunches like a gerenuk to reach leaves. It gives no hint yet of the long neck and desert life of its descendants."
+ },
+ {
+  "id": "poebrotherium_wilsoni",
+  "commonName": "Poebrotherium",
+  "scientificName": "Poebrotherium wilsoni",
+  "kingdom": "Animalia",
+  "group": "Camelid",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Plain",
+   "Savanna"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 90,
+  "startingPopulation": 300,
+  "playable": true,
+  "model": "Models/Species/PoebrotheriumWilsoni",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.42,
+  "colonySize": 3,
+  "attack": 1,
+  "defense": 2,
+  "hp": 5,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.65
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "The 'sheep camel', a slender, sheep-sized camelid of the Oligocene badlands of the western United States about 35 million years ago, standing only 90 cm tall. It already looked much more like a camel than Protylopus, with a longer neck and legs, but it filled the running, open-plain niche of a gazelle or small deer rather than a modern camel's. Herds likely relied on speed and watchfulness rather than size to escape nimravid and bear-dog predators."
+ },
+ {
+  "id": "oxydactylus_longipes",
+  "commonName": "Oxydactylus",
+  "scientificName": "Oxydactylus longipes",
+  "kingdom": "Animalia",
+  "group": "Camelid",
+  "firstAge": "Paleogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Plain",
+   "Savanna"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 200,
+  "startingPopulation": 150,
+  "playable": true,
+  "model": "Models/Species/OxydactylusLongipes",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.42,
+  "colonySize": 2,
+  "attack": 1,
+  "defense": 1,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.6
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.4
+   }
+  ],
+  "description": "A camel of the late Oligocene and early Miocene of North America, about 2 m at the shoulder, with very long, slim, hoofed legs and a long neck, probably held upright to browse treetop leaves much as Aepycamelus did later. Unlike modern camels its feet still carried hooves and splayed toes rather than tough pads. It was once split into many 'species' by collectors, but its great range of sizes is now put down to nothing more than individual variation and the difference between males and females."
+ },
+ {
+  "id": "hemiauchenia_macrocephala",
+  "commonName": "Hemiauchenia",
+  "scientificName": "Hemiauchenia macrocephala",
+  "kingdom": "Animalia",
+  "group": "Camelid",
+  "firstAge": "Neogene",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Plain",
+   "Savanna",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 210,
+  "startingPopulation": 120,
+  "playable": true,
+  "model": "Models/Species/HemiaucheniaMacrocephala",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.45,
+  "colonySize": 2,
+  "attack": 2,
+  "defense": 2,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.4
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "The 'large-headed llama', a long-legged, llama-like camelid that ranged from the plains of North America down into South America during the Pliocene and Pleistocene. It already walked on the broad, two-toed padded feet of modern camels and llamas, and its wide range of habitats, from grassland to wetland edge, let it spread further than almost any other camelid of its time. Its direct descendants, the llama, alpaca, guanaco and vicuña, still live wild and domesticated across the Andes."
+ },
+ {
+  "id": "camelops_hesternus",
+  "commonName": "Camelops",
+  "scientificName": "Camelops hesternus",
+  "kingdom": "Animalia",
+  "group": "Camelid",
+  "firstAge": "Neogene",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Desert",
+   "Plain",
+   "Steppe"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 220,
+  "startingPopulation": 80,
+  "playable": true,
+  "model": "Models/Species/CamelopsHesternus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.46,
+  "colonySize": 2,
+  "attack": 2,
+  "defense": 3,
+  "hp": 9,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.7
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "The last native camel of North America, about the size of a modern dromedary but taller at the shoulder (over 2 m) with longer legs and steeply sloping hindquarters, ranging from Alaska to Honduras through the Ice Age. It browsed and grazed mixed desert shrubs and grasses across the western deserts and plains and survived until about 11,000 years ago, going extinct alongside the mammoths and native horses as the Pleistocene ended, leaving camels and llamas only on other continents."
+ },
+ {
+  "id": "archaeomeryx_optatus",
+  "commonName": "Archaeomeryx",
+  "scientificName": "Archaeomeryx optatus",
+  "kingdom": "Animalia",
+  "group": "Early ruminant",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 40,
+  "startingPopulation": 600,
+  "playable": true,
+  "model": "Models/Species/ArchaeomeryxOptatus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.54,
+  "colonySize": 4,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.7
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "The earliest known ruminant, a mouse-deer-sized forest animal of the middle Eocene of Mongolia about 45 million years ago. It already had the beginnings of a four-chambered fermenting stomach, but unlike any ruminant alive today it kept a full set of functional upper incisors instead of a toothless pad. Hornless, long-legged and built for quick bounds through undergrowth, it was close to the common ancestor of every deer, cattle, giraffe and antelope living now."
+ },
+ {
+  "id": "eotragus_sansaniensis",
+  "commonName": "Eotragus",
+  "scientificName": "Eotragus sansaniensis",
+  "kingdom": "Animalia",
+  "group": "Bovid",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Rainforest",
+   "Hill"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 100,
+  "startingPopulation": 350,
+  "playable": true,
+  "model": "Models/Species/EotragusSansaniensis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.49,
+  "colonySize": 3,
+  "mapAttack": "Ram",
+  "attack": 2,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.75
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.5
+   }
+  ],
+  "description": "The oldest known bovid with true permanent horn cores, a goat-sized woodland browser that lived across Europe, Africa and Asia about 18 million years ago. Both males and females carried short, slightly curved, unbranched horns sheathed in keratin, never shed like a deer's antlers, the design every cow, sheep, goat and antelope still carries today. It is related to the living nilgai and four-horned antelope of India."
+ },
+ {
+  "id": "bos_primigenius",
+  "commonName": "Aurochs",
+  "scientificName": "Bos primigenius",
+  "kingdom": "Animalia",
+  "group": "Bovid",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Plain",
+   "Steppe",
+   "Hill"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 180,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/BosPrimigenius",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.5,
+  "colonySize": 2,
+  "mapAttack": "Ram",
+  "mapDefense": "Brace",
+  "attack": 5,
+  "defense": 4,
+  "hp": 10,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.6
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.3
+   }
+  ],
+  "description": "The huge wild ox of Ice Age and early historic Europe, Asia and North Africa, standing up to 1.8 m at the shoulder, far bigger than any domestic cow descended from it. Bulls were black with a pale stripe down the back and carried forward-curving horns over a metre across; cows were smaller and reddish-brown. Hunted and out-competed by livestock, the last wild aurochs died in a Polish forest in 1627, the ancestor of every breed of cattle on Earth."
+ },
+ {
+  "id": "ovis_canadensis",
+  "commonName": "Bighorn Sheep",
+  "scientificName": "Ovis canadensis",
+  "kingdom": "Animalia",
+  "group": "Bovid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Mountain",
+   "Steppe",
+   "Desert"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 170,
+  "startingPopulation": 150,
+  "playable": true,
+  "model": "Models/Species/OvisCanadensis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.49,
+  "colonySize": 3,
+  "mapAttack": "Ram",
+  "mapDefense": "Brace",
+  "attack": 4,
+  "defense": 6,
+  "hp": 8,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.6
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "A wild sheep of the mountains and badlands of western North America, famous for rams charging head-on at up to 65 km/h and smashing their massive curled horns together with a crack that carries for kilometres. A double layer of bone over the brain and a spongy sinus structure in the skull cushion the impact, letting rams fight for hours without serious injury. Sure-footed on near-vertical cliffs, it escapes predators by climbing where they cannot follow."
+ },
+ {
+  "id": "hydropotes_inermis",
+  "commonName": "Chinese Water Deer",
+  "scientificName": "Hydropotes inermis",
+  "kingdom": "Animalia",
+  "group": "Deer",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Wetland",
+   "Plain"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 90,
+  "startingPopulation": 300,
+  "playable": true,
+  "model": "Models/Species/HydropotesInermis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.54,
+  "colonySize": 2,
+  "mapAttack": "Bite",
+  "attack": 3,
+  "defense": 1,
+  "hp": 4,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.75
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.3
+   }
+  ],
+  "description": "A small, solitary deer of the reed beds and grassy floodplains of China and Korea, the only living deer with no antlers at all on either sex. Males instead grow long, curved tusk-like upper canines that show below the lip and are used for slashing at rivals in fights over territory and mates. A strong swimmer and jumper, it is sometimes called the 'vampire deer' for its fangs."
+ },
+ {
+  "id": "canthumeryx_sirtensis",
+  "commonName": "Canthumeryx",
+  "scientificName": "Canthumeryx sirtensis",
+  "kingdom": "Animalia",
+  "group": "Giraffid",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Savanna",
+   "Plain",
+   "Hill"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 150,
+  "startingPopulation": 150,
+  "playable": true,
+  "model": "Models/Species/CanthumeryxSirtensis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.51,
+  "colonySize": 2,
+  "attack": 2,
+  "defense": 2,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.6
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.4
+   }
+  ],
+  "description": "One of the earliest known giraffoids, a deer-sized browser of the early Miocene woodlands of Libya and Kenya about 18 million years ago, close to the ancestry of every later giraffid. Its neck and limbs were only modestly elongated compared to its descendants, and it likely had small skin-covered bumps on the skull rather than true ossicones. It shows the giraffe family starting out as unremarkable woodland browsers, long before the long neck."
+ },
+ {
+  "id": "discokeryx_xiezhi",
+  "commonName": "Discokeryx",
+  "scientificName": "Discokeryx xiezhi",
+  "kingdom": "Animalia",
+  "group": "Giraffid",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Steppe",
+   "Desert"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 110,
+  "startingPopulation": 90,
+  "playable": true,
+  "model": "Models/Species/DiscokeryxXiezhi",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.52,
+  "colonySize": 2,
+  "mapAttack": "Ram",
+  "mapDefense": "Brace",
+  "attack": 5,
+  "defense": 9,
+  "hp": 11,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.85
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "A sheep-sized giraffe relative of the Junggar Basin of China about 17 million years ago, named for the Chinese mythical 'xiezhi' that could tell right from wrong. A single flat, disc-shaped ossicone sat over a skull roof more than 2.5 cm thick, and its neck vertebrae formed the most elaborate head-neck joints known in any mammal. Males headbutted each other at full charge; computer models show its skull and neck absorbed the impact better than the skulls of modern musk oxen or bighorn sheep, making it the most extreme headbutter ever evolved."
+ },
+ {
+  "id": "prolibytherium_magnieri",
+  "commonName": "Prolibytherium",
+  "scientificName": "Prolibytherium magnieri",
+  "kingdom": "Animalia",
+  "group": "Giraffid",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Savanna",
+   "Plain"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 150,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/ProlibytheriumMagnieri",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.46,
+  "colonySize": 2,
+  "attack": 2,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.6
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.4
+   }
+  ],
+  "description": "An early giraffid of Middle Miocene North Africa and Pakistan with the most extreme ossicone shape of any known ruminant. Males carried a pair of huge, flat, leaf-shaped ossicones up to 35 cm across that flared out like a pair of wings, while females grew only slender, forked, horn-like ossicones, among the most dramatic sexual dimorphism known in a hoofed mammal. The broad ossicones were probably more for display and recognition between individuals than for serious combat."
+ },
+ {
+  "id": "bohlinia_attica",
+  "commonName": "Bohlinia",
+  "scientificName": "Bohlinia attica",
+  "kingdom": "Animalia",
+  "group": "Giraffid",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Savanna",
+   "Plain"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 380,
+  "startingPopulation": 70,
+  "playable": true,
+  "model": "Models/Species/BohliniaAttica",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.46,
+  "colonySize": 2,
+  "attack": 2,
+  "defense": 2,
+  "hp": 8,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.7
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "A tall, long-necked and long-legged giraffid of the Late Miocene savannas of Greece and Turkey, close enough to the living giraffe that its skull was long classified in the genus Giraffa. It browsed treetop leaves out of reach of other herbivores on the dry, open Pikermian grasslands it shared with Samotherium and ancestral hyenas. Its spread from Eurasia into Africa around the end of the Miocene most likely gave rise to the modern giraffe line."
+ },
+ {
+  "id": "okapia_johnstoni",
+  "commonName": "Okapi",
+  "scientificName": "Okapia johnstoni",
+  "kingdom": "Animalia",
+  "group": "Giraffid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 200,
+  "startingPopulation": 120,
+  "playable": true,
+  "model": "Models/Species/OkapiaJohnstoni",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.53,
+  "colonySize": 1,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 2,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.6
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   }
+  ],
+  "description": "The giraffe's only living close relative, a shy, solitary browser of the dense Ituri rainforest of the Democratic Republic of the Congo, not described by Western science until 1901. Unlike the giraffe its neck is short, suited to threading through forest undergrowth rather than reaching treetops, and its zebra-striped haunches break up its outline in dappled light. A long, dark, prehensile tongue, like a giraffe's, strips leaves and even cleans its own eyes and ears."
+ },
+ {
+  "id": "dinohippus_mexicanus",
+  "commonName": "Dinohippus",
+  "scientificName": "Dinohippus mexicanus",
+  "kingdom": "Animalia",
+  "group": "Equid",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Plain",
+   "Savanna",
+   "Steppe"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 150,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/DinohippusMexicanus",
+  "mapStyle": "Ground",
+  "mapGait": "Run",
+  "mapLegs": 2,
+  "mapHip": 0.45,
+  "colonySize": 3,
+  "mapDefense": "Rear",
+  "attack": 2,
+  "defense": 2,
+  "hp": 7,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.7
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "The horse genus closest to living Equus, grazing the grasslands of Mexico and the western United States in the Late Miocene and Early Pliocene about 5 million years ago. Most individuals had already lost the functional side toes of earlier horses down to single hooves, though a few kept vestigial three-toed feet, caught mid-transition at Nebraska's Ashfall fossil beds. It is now considered the direct ancestor of Equus rather than the once-favoured Pliohippus."
+ },
+ {
+  "id": "hippidion_principale",
+  "commonName": "Hippidion",
+  "scientificName": "Hippidion principale",
+  "kingdom": "Animalia",
+  "group": "Equid",
+  "firstAge": "Neogene",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Plain",
+   "Mountain",
+   "Steppe"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 140,
+  "startingPopulation": 90,
+  "playable": true,
+  "model": "Models/Species/HippidionPrincipale",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.42,
+  "colonySize": 2,
+  "mapDefense": "Rear",
+  "attack": 2,
+  "defense": 2,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.4
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "A short-legged, stocky horse of the Pampas grasslands of South America, which its ancestors reached from North America about 2.5 million years ago as part of the Great American Biotic Interchange. A deep notch between its nasal bones and skull hints at an unusually large, flexible upper lip or small proboscis, and its teeth show it browsed as much as it grazed. It died out with the rest of South America's native horses at the end of the Ice Age, about 11,000 years ago."
+ },
+ {
+  "id": "equus_przewalskii",
+  "commonName": "Przewalski's Horse",
+  "scientificName": "Equus ferus przewalskii",
+  "kingdom": "Animalia",
+  "group": "Equid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Steppe",
+   "Desert",
+   "Mountain"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 210,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/EquusPrzewalskii",
+  "mapStyle": "Ground",
+  "mapGait": "Run",
+  "mapLegs": 2,
+  "mapHip": 0.45,
+  "colonySize": 2,
+  "mapDefense": "Rear",
+  "attack": 2,
+  "defense": 2,
+  "hp": 7,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.65
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "The last truly wild horse, a stocky, dun-coloured grazer of the Mongolian steppe and Gobi Desert with an erect, brushy mane and no forelock. Hunted and squeezed out by livestock, it vanished from the wild by the 1960s, surviving only in zoos, before captive-bred herds were reintroduced to Mongolia and China from the 1990s onward. Genetically it is a wild branch distinct from the domestic horse, not its direct ancestor."
+ },
+ {
+  "id": "moropus_elatus",
+  "commonName": "Moropus",
+  "scientificName": "Moropus elatus",
+  "kingdom": "Animalia",
+  "group": "Chalicothere",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Plain",
+   "Hill",
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 240,
+  "startingPopulation": 50,
+  "playable": true,
+  "model": "Models/Species/MoropusElatus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.52,
+  "colonySize": 1,
+  "mapAttack": "Strike",
+  "attack": 3,
+  "defense": 3,
+  "hp": 10,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.3
+   }
+  ],
+  "description": "A large, horse-headed relative of horses and rhinos from the Miocene of North America, standing about 2.4 m at the shoulder with a gorilla-like sloping back. Instead of hooves it carried three huge, compressed claws on each front foot, walking on tiptoe with the claws curled under to keep them sharp, and used them to hook down branches to browse or to lash out in self-defence. Males and females differed enough in size that they were once mistaken for different species."
+ },
+ {
+  "id": "ancylotherium_pentelicum",
+  "commonName": "Ancylotherium",
+  "scientificName": "Ancylotherium pentelicum",
+  "kingdom": "Animalia",
+  "group": "Chalicothere",
+  "firstAge": "Neogene",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Savanna",
+   "Plain",
+   "Hill"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 250,
+  "startingPopulation": 45,
+  "playable": true,
+  "model": "Models/Species/AncylotheriumPentelicum",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.53,
+  "colonySize": 1,
+  "mapAttack": "Strike",
+  "attack": 3,
+  "defense": 3,
+  "hp": 10,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.3
+   }
+  ],
+  "description": "One of the last chalicotheres, a claw-footed browser of the Late Miocene to Early Pleistocene savannas of Greece, Africa and Asia. Its teeth were the highest-crowned of any chalicothere, better worn by tougher, more abrasive plants than its forest-dwelling relatives like Moropus, hinting at a life in more open country as grasslands spread. African populations of the genus outlived every other chalicothere, surviving almost to the start of the Ice Age proper."
+ },
+ {
+  "id": "metamynodon_planifrons",
+  "commonName": "Metamynodon",
+  "scientificName": "Metamynodon planifrons",
+  "kingdom": "Animalia",
+  "group": "Rhinocerotoid",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "FreshWater",
+   "Wetland",
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 400,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/MetamynodonPlanifrons",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.18,
+  "colonySize": 1,
+  "mapDefense": "Brace",
+  "attack": 3,
+  "defense": 5,
+  "hp": 12,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   }
+  ],
+  "description": "A hornless, hippo-like rhinoceros of the Late Eocene and Oligocene rivers of North America, about 4 m long and nearly 2 tonnes, distantly related to true rhinos but shaped by the same amphibious life as the hippo. Short legs, a long barrel body and eyes and nostrils set high on the skull let it rest submerged by day and come ashore at night to graze riverside plants. Its fossils turn up again and again in ancient river sandstones, alongside river turtles and fish."
+ },
+ {
+  "id": "ceratotherium_simum",
+  "commonName": "White Rhinoceros",
+  "scientificName": "Ceratotherium simum",
+  "kingdom": "Animalia",
+  "group": "Rhinocerotoid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Savanna",
+   "Plain"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 400,
+  "startingPopulation": 70,
+  "playable": true,
+  "model": "Models/Species/CeratotheriumSimum",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.17,
+  "colonySize": 1,
+  "mapAttack": "Charge",
+  "mapDefense": "Brace",
+  "attack": 4,
+  "defense": 7,
+  "hp": 13,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.3
+   }
+  ],
+  "description": "The largest living rhinoceros and the second-largest land mammal after the elephants, a grass-grazing giant of the African savanna with a wide, square lip for cropping grass close to the ground (its 'white' name is a corruption of the Dutch for 'wide', not its grey colour). It carries two horns of solid keratin, the front one sometimes over a metre long, and lives in small groups unlike most other rhinos. Poaching for its horn, falsely believed to have medicinal value, has driven the northern subspecies to the edge of extinction."
+ },
+ {
+  "id": "rhinoceros_unicornis",
+  "commonName": "Indian Rhinoceros",
+  "scientificName": "Rhinoceros unicornis",
+  "kingdom": "Animalia",
+  "group": "Rhinocerotoid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Wetland",
+   "Savanna",
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 370,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/RhinocerosUnicornis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.18,
+  "colonySize": 1,
+  "mapAttack": "Bite",
+  "mapDefense": "Brace",
+  "attack": 5,
+  "defense": 8,
+  "hp": 13,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   }
+  ],
+  "description": "A one-horned rhinoceros of the tall grasslands and river floodplains of northern India and Nepal, its hide thrown into deep folds that look like armour plates riveted together. Despite its prominent horn, it fights rivals mainly by slashing with the long, sharp lower incisor tusks in its jaw rather than by goring, inflicting serious wounds on other rhinos. A strong swimmer, it spends much of the day wallowing in rivers and pools to keep cool and shed parasites."
+ },
+ {
+  "id": "dicerorhinus_sumatrensis",
+  "commonName": "Sumatran Rhinoceros",
+  "scientificName": "Dicerorhinus sumatrensis",
+  "kingdom": "Animalia",
+  "group": "Rhinocerotoid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Mountain"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 280,
+  "startingPopulation": 20,
+  "playable": true,
+  "model": "Models/Species/DicerorhinusSumatrensis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.19,
+  "colonySize": 1,
+  "mapDefense": "Hide",
+  "attack": 3,
+  "defense": 5,
+  "hp": 9,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.3
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.2
+   }
+  ],
+  "description": "The smallest living rhinoceros and the only one covered in long reddish-brown hair, a solitary browser of dense, steep rainforest from Sumatra to (until recently) the Malay Peninsula and Borneo. It is the most primitive living rhino, closest among living species to the extinct woolly rhinoceros, and carries two small horns, the front one longer. Fewer than 50 are thought to survive in the wild, scattered too thinly across the forest to find mates, making it one of the most endangered large mammals on Earth."
+ },
+ {
+  "id": "tapirus_indicus",
+  "commonName": "Malayan Tapir",
+  "scientificName": "Tapirus indicus",
+  "kingdom": "Animalia",
+  "group": "Tapir",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 250,
+  "startingPopulation": 70,
+  "playable": true,
+  "model": "Models/Species/TapirusIndicus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.5,
+  "colonySize": 1,
+  "mapDefense": "Hide",
+  "attack": 2,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.6
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.3
+   }
+  ],
+  "description": "The largest living tapir and the only Asian one, a shy rainforest browser of Sumatra, Malaysia and Thailand, instantly recognisable by its sharply divided colouring: black front and hind quarters either side of a white 'saddle' over its back and sides. At rest among dappled moonlit leaves the bold pattern breaks up its outline rather than standing out. Like all tapirs it has a short, flexible, trunk-like snout for grasping leaves and a strong nose for a poor-sighted animal that trusts smell and hearing over eyes."
+ },
+ {
+  "id": "tapirus_polkensis",
+  "commonName": "Tapirus Polkensis",
+  "scientificName": "Tapirus polkensis",
+  "kingdom": "Animalia",
+  "group": "Tapir",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Rainforest",
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 150,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/TapirusPolkensis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.52,
+  "colonySize": 2,
+  "attack": 1,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A small dwarf tapir of the Late Miocene and Early Pliocene of North America, weighing around 125 kg, smaller than any tapir alive today. It is by far the most abundant large mammal at the Gray Fossil Site in Tennessee, with more individuals found there than at any other fossil site in the world, from newborns to the very old, giving an unusually complete picture of how a tapir's skull and teeth changed through life. A faint ridge on its molars, lost in later tapirs, marks it as a more primitive species."
+ }
+]

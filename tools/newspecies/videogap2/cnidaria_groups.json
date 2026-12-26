@@ -1,0 +1,10 @@
+{
+ "Placozoan": {
+  "tags": "[\"Animal\"]",
+  "path": "METAZOA + '/Placozoa'"
+ },
+ "Octocoral": {
+  "tags": "[\"Animal\",\"Cnidarian\"]",
+  "path": "CNIDARIA + '/Anthozoa/Octocorallia'"
+ }
+}

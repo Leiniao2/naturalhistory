@@ -1,0 +1,767 @@
+[
+ {
+  "id": "eritherium_azzouzorum",
+  "commonName": "Eritherium",
+  "scientificName": "Eritherium azzouzorum",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 30,
+  "startingPopulation": 600,
+  "playable": true,
+  "model": "Models/Species/EritheriumAzzouzorum",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.1,
+  "colonySize": 3,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   }
+  ],
+  "description": "The oldest known relative of elephants, a tiny animal of the late Paleocene of Morocco about 60 million years ago, weighing only 3 to 8 kg, about as much as a large hyrax. It had no trunk and no tusks, just slightly enlarged front teeth and low-crowned cheek teeth for chewing leaves. It shows how small the ancestors of the biggest land animals were."
+ },
+ {
+  "id": "phosphatherium_escuilliei",
+  "commonName": "Phosphatherium",
+  "scientificName": "Phosphatherium escuilliei",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Wetland",
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 60,
+  "startingPopulation": 400,
+  "playable": true,
+  "model": "Models/Species/PhosphatheriumEscuilliei",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.15,
+  "colonySize": 3,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 1,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A very small early elephant relative from the earliest Eocene of Morocco, only about 30 cm tall at the shoulder and about 17 kg. Its low cheek teeth had sharp transverse crests for shearing leaves, and it probably browsed on shrubs near water. It had no trunk and no real tusks."
+ },
+ {
+  "id": "daouitherium_rebouli",
+  "commonName": "Daouitherium",
+  "scientificName": "Daouitherium rebouli",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Wetland",
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 150,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/DaouitheriumRebouli",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.22,
+  "colonySize": 2,
+  "mapDefense": "Rear",
+  "attack": 3,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.5
+   }
+  ],
+  "description": "An early Eocene elephant relative from Morocco weighing roughly 100 to 200 kg, one of the first large mammals in Africa. Its molars carried two sharp transverse crests for chopping leaves, and it sits between the tiny Phosphatherium and the later tapir-sized forms. It probably had no true trunk."
+ },
+ {
+  "id": "numidotherium_koholense",
+  "commonName": "Numidotherium",
+  "scientificName": "Numidotherium koholense",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 200,
+  "startingPopulation": 150,
+  "playable": true,
+  "model": "Models/Species/NumidotheriumKoholense",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.3,
+  "colonySize": 2,
+  "mapAttack": "Charge",
+  "mapDefense": "Rear",
+  "attack": 4,
+  "defense": 3,
+  "hp": 8,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   }
+  ],
+  "description": "A tapir-like early relative of elephants from the middle Eocene of Algeria, about 90 to 100 cm tall at the shoulder and 250 to 300 kg. It had a short trunk or flexible snout and a pair of short, tusk-like incisors in each jaw. It browsed leaves in forest and swamp, and shows the first step toward the elephant's trunk."
+ },
+ {
+  "id": "barytherium_grave",
+  "commonName": "Barytherium",
+  "scientificName": "Barytherium grave",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Wetland",
+   "FreshWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 380,
+  "startingPopulation": 60,
+  "playable": true,
+  "model": "Models/Species/BarytheriumGrave",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.33,
+  "colonySize": 1,
+  "mapAttack": "Charge",
+  "mapDefense": "Rear",
+  "attack": 6,
+  "defense": 6,
+  "hp": 12,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "A heavy early elephant relative from the late Eocene and early Oligocene of North Africa, about 2 m tall at the shoulder and 2 tonnes. It had short pillar-like legs, a long head with no real trunk, and two pairs of tusk-like incisors in the upper and lower jaws. Its teeth chemistry suggests it spent much of its life in rivers and swamps."
+ },
+ {
+  "id": "mammut_americanum",
+  "commonName": "American Mastodon",
+  "scientificName": "Mammut americanum",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Plain",
+   "Hill",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 520,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/MammutAmericanum",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.34,
+  "colonySize": 1,
+  "mapAttack": "Charge",
+  "mapDefense": "Rear",
+  "attack": 8,
+  "defense": 6,
+  "hp": 13,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.95
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.7
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.6
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   }
+  ],
+  "description": "A stocky, long-bodied relative of elephants of the spruce forests and swamps of Ice Age North America, up to about 3 m at the shoulder and 6 to 9 tonnes. Its low, flat skull carried tusks up to 3 m long that curved forward and up, and its cone-cusped teeth crushed twigs, leaves and cones. A shaggy coat kept it warm."
+ },
+ {
+  "id": "stegodon_zdanskyi",
+  "commonName": "Stegodon",
+  "scientificName": "Stegodon zdanskyi",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Plain",
+   "Wetland",
+   "Savanna"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 750,
+  "startingPopulation": 30,
+  "playable": true,
+  "model": "Models/Species/StegodonZdanskyi",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.44,
+  "colonySize": 1,
+  "mapAttack": "Charge",
+  "mapDefense": "Rear",
+  "attack": 9,
+  "defense": 5,
+  "hp": 13,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.95
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.6
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   }
+  ],
+  "description": "One of the largest stegodonts, elephant relatives of the Late Miocene and Pliocene of China, about 3.9 m tall and roughly 12 tonnes. Its huge tusks were held almost parallel and so close together that the trunk probably rested on top of them. Its molars had low, parallel ridges for grinding plants."
+ },
+ {
+  "id": "palaeoloxodon_namadicus",
+  "commonName": "Narmada Elephant",
+  "scientificName": "Palaeoloxodon namadicus",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Plain",
+   "Savanna",
+   "Steppe"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 850,
+  "startingPopulation": 20,
+  "playable": true,
+  "model": "Models/Species/PalaeoloxodonNamadicus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.5,
+  "colonySize": 1,
+  "mapAttack": "Charge",
+  "mapDefense": "Rear",
+  "attack": 9,
+  "defense": 7,
+  "hp": 15,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.95
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.7
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   }
+  ],
+  "description": "A giant straight-tusked elephant of Pleistocene India, about 4.4 m tall at the shoulder and at least 13 tonnes, with some estimates reaching 22 tonnes, making it among the largest land mammals ever. It had a tall crest on its skull and straight tusks over 3.5 m long. It grazed mostly on open grassland."
+ },
+ {
+  "id": "elephas_maximus",
+  "commonName": "Asian Elephant",
+  "scientificName": "Elephas maximus",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Savanna",
+   "Hill"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 600,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/ElephasMaximus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.43,
+  "colonySize": 1,
+  "mapAttack": "Charge",
+  "mapDefense": "Rear",
+  "attack": 6,
+  "defense": 5,
+  "hp": 11,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.95
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.8
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   }
+  ],
+  "description": "The living Asian elephant, up to about 2.75 m tall and 4 tonnes or more, with two domes on its forehead, small ears and a single finger-like tip on its trunk. Only males grow big tusks. It eats up to 150 kg of plants a day in forests and grasslands from India to Southeast Asia."
+ },
+ {
+  "id": "loxodonta_cyclotis",
+  "commonName": "African Forest Elephant",
+  "scientificName": "Loxodonta cyclotis",
+  "kingdom": "Animalia",
+  "group": "Proboscidean",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 450,
+  "startingPopulation": 50,
+  "playable": true,
+  "model": "Models/Species/LoxodontaCyclotis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.4,
+  "colonySize": 1,
+  "mapAttack": "Charge",
+  "mapDefense": "Rear",
+  "attack": 5,
+  "defense": 4,
+  "hp": 10,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.7
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.7
+   }
+  ],
+  "description": "The smaller African forest elephant, about 2.2 m tall at the shoulder, with rounded ears and straight, thin tusks that point downward. It eats fruit, leaves and bark in the rainforests of the Congo Basin and West Africa and carries seeds for kilometres, so it is called the gardener of the forest."
+ },
+ {
+  "id": "procavia_capensis",
+  "commonName": "Rock Hyrax",
+  "scientificName": "Procavia capensis",
+  "kingdom": "Animalia",
+  "group": "Hyrax",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "Hill",
+   "Mountain",
+   "Savanna"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 50,
+  "startingPopulation": 2000,
+  "playable": true,
+  "model": "Models/Species/ProcaviaCapensis",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.1,
+  "colonySize": 3,
+  "mapDefense": "Hide",
+  "attack": 2,
+  "defense": 2,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.7
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.7
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.6
+   }
+  ],
+  "description": "A rabbit-sized, tailless animal of the rocky hills of Africa and the Middle East, about 50 cm long and 4 kg, and a surprising close relative of elephants. It has tusk-like upper incisors and moist rubbery foot pads for gripping rock. Colonies of 10 to 80 spend most of the day resting and dive into crevices when threatened."
+ },
+ {
+  "id": "titanohyrax_ultimus",
+  "commonName": "Titanohyrax",
+  "scientificName": "Titanohyrax ultimus",
+  "kingdom": "Animalia",
+  "group": "Hyrax",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Wetland",
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 250,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/TitanohyraxUltimus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.25,
+  "colonySize": 2,
+  "mapAttack": "Charge",
+  "mapDefense": "Brace",
+  "attack": 5,
+  "defense": 4,
+  "hp": 10,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   }
+  ],
+  "description": "The largest known hyrax, a pig-to-hippo-sized leaf eater of the Eocene and Oligocene of North Africa that weighed perhaps 600 to 1,300 kg. In the Paleogene hyraxes were among Africa's main plant eaters. Its cheek teeth combined ridges and crescents for chewing leaves."
+ },
+ {
+  "id": "orycteropus_afer",
+  "commonName": "Aardvark",
+  "scientificName": "Orycteropus afer",
+  "kingdom": "Animalia",
+  "group": "Aardvark",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "Savanna",
+   "Plain"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Ant",
+   "Termite",
+   "Social insect",
+   "Insect"
+  ],
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 130,
+  "startingPopulation": 300,
+  "playable": true,
+  "model": "Models/Species/OrycteropusAfer",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.27,
+  "colonySize": 1,
+  "mapDefense": "Hide",
+  "attack": 3,
+  "defense": 5,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.95
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   }
+  ],
+  "description": "A pig-sized, night-active African digger weighing 60 to 80 kg, with an arched back, a tubular snout, long ears and a sticky tongue up to 30 cm long. Its powerful claws tear open termite mounds and dig about a metre of tunnel in five minutes. It can eat as many as 50,000 ants and termites in one night."
+ },
+ {
+  "id": "chrysochloris_asiatica",
+  "commonName": "Cape Golden Mole",
+  "scientificName": "Chrysochloris asiatica",
+  "kingdom": "Animalia",
+  "group": "Golden mole",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Plain",
+   "Desert"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Annelid",
+   "Small animals"
+  ],
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 11,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/ChrysochlorisAsiatica",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.05,
+  "colonySize": 3,
+  "mapDefense": "Hide",
+  "attack": 2,
+  "defense": 1,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.95
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.7
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.05
+   }
+  ],
+  "description": "A palm-sized, blind burrower of the sandy coast of southern South Africa, only distantly related to true moles. A leathery nose shield and strong forefeet with a big digging claw let it swim through loose soil, and its dense silky fur sheds sand. It hunts soil invertebrates and small lizards."
+ },
+ {
+  "id": "tenrec_ecaudatus",
+  "commonName": "Tailless Tenrec",
+  "scientificName": "Tenrec ecaudatus",
+  "kingdom": "Animalia",
+  "group": "Tenrec",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Hill"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Annelid",
+   "Land snail"
+  ],
+  "sizeCm": 35,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/TenrecEcaudatus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.12,
+  "colonySize": 2,
+  "mapDefense": "Puff",
+  "attack": 2,
+  "defense": 4,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.95
+   },
+   {
+    "gene": "clutch_size",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   },
+   {
+    "gene": "omnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "hibernation",
+    "expression": 0.4
+   }
+  ],
+  "description": "The largest tenrec, a tailless Madagascan hedgehog look-alike 25 to 39 cm long and over 1 kg, with a long pointed snout and defensive spines. A female can have up to 32 young in one litter, a record for mammals. It eats mostly insects and worms, plus some fruit."
+ },
+ {
+  "id": "elephantulus_myurus",
+  "commonName": "Eastern Rock Elephant Shrew",
+  "scientificName": "Elephantulus myurus",
+  "kingdom": "Animalia",
+  "group": "Elephant shrew",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Hill",
+   "Savanna"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Ant",
+   "Termite",
+   "Insect"
+  ],
+  "sizeCm": 13,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/ElephantulusMyurus",
+  "mapStyle": "Ground",
+  "mapLegs": 2,
+  "mapHip": 0.15,
+  "colonySize": 2,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 4,
+  "genes": [
+   {
+    "gene": "land_speed",
+    "expression": 0.9
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.7
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A mouse-sized, long-legged relative of elephants with a long, flexible, trunk-like nose, large eyes and a tail as long as its body, weighing only 50 to 65 g. It sprints along trails between boulders in southern Africa and lives on ants, termites and other small invertebrates."
+ }
+]

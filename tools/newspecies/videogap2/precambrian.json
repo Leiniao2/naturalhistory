@@ -1,0 +1,445 @@
+[
+ {
+  "id": "cathaymyrus_diadexus",
+  "commonName": "Cathaymyrus",
+  "scientificName": "Cathaymyrus diadexus",
+  "kingdom": "Animalia",
+  "group": "Chordate",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 2.5,
+  "startingPopulation": 300,
+  "playable": true,
+  "model": "Models/Species/CathaymyrusDiadexus",
+  "mapStyle": "Swim",
+  "colonySize": 5,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.5
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.2
+   }
+  ],
+  "description": "A slender, segmented swimmer only a couple of centimetres long from the Chengjiang fauna of China, predating the famous Pikaia by roughly ten million years. Zigzag muscle blocks run down its flanks, and faint structures near its front have been read as early gill slits used to filter food from the water it pumped through its throat. Its head is so poorly preserved that whether it was specifically an ancestor of today's lancelets, or an early offshoot elsewhere on the chordate family tree, is still argued over; either way it is among the oldest fossils of our own phylum."
+ },
+ {
+  "id": "shankouclava_shankouense",
+  "commonName": "Shankouclava",
+  "scientificName": "Shankouclava shankouense",
+  "kingdom": "Animalia",
+  "group": "Tunicate",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 3,
+  "startingPopulation": 250,
+  "playable": true,
+  "model": "Models/Species/ShankouclavaShankouense",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapDefense": "Brace",
+  "attack": 1,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.75
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.2
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.3
+   }
+  ],
+  "description": "A vase-shaped animal a few centimetres tall, fixed to the sea floor and wrapped in a tough outer tunic, with an intake siphon drawing water down into a basket of gill slits and an outlet siphon beside it. It is the oldest fossil broadly accepted as a tunicate, a group whose free-swimming tadpole-like larvae share a notochord and tail muscles with vertebrates. A similar Chengjiang fossil, Cheungkongella, was once named as an even older tunicate, but more complete specimens later showed branching tentacles that point instead to a filter-feeding lophophorate unrelated to tunicates at all."
+ },
+ {
+  "id": "saccorhytus_coronarius",
+  "commonName": "Saccorhytus",
+  "scientificName": "Saccorhytus coronarius",
+  "kingdom": "Animalia",
+  "group": "Problematic animal",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 0.12,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/SaccorhytusCoronarius",
+  "mapStyle": "Float",
+  "colonySize": 5,
+  "mapDefense": "Hide",
+  "tags": [
+   "Burrower"
+  ],
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.3
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.3
+   }
+  ],
+  "description": "A spiny, bag-shaped animal barely a millimetre long that lived wedged between grains of sand on the Cambrian sea floor, with a single large mouth opening fringed by small cones. It was first described in 2017 as one of the oldest deuterostomes, our own superphylum, based on what looked like a row of tiny gill-like pores along its sides. Detailed X-ray imaging of many more specimens in 2022 showed that those pores were cracks and tears left by decay rather than real openings, and placed Saccorhytus instead among the ecdysozoans, the moulting-cuticle lineage that includes arthropods and priapulid worms. Whether it actively hunted still smaller organisms or simply absorbed nutrients from the sediment around it remains uncertain."
+ },
+ {
+  "id": "tamisiocaris_borealis",
+  "commonName": "Tamisiocaris",
+  "scientificName": "Tamisiocaris borealis",
+  "kingdom": "Animalia",
+  "group": "Radiodont",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 35,
+  "startingPopulation": 90,
+  "playable": true,
+  "model": "Models/Species/TamisiocarisBorealis",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "attack": 2,
+  "defense": 3,
+  "hp": 9,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.85
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.2
+   }
+  ],
+  "description": "A close relative of the hunting radiodonts, but turned entirely to filtering the water: each of its long frontal appendages carries rows of fine auxiliary spines spaced under a millimetre apart, forming a sweep-net fine enough to strain out zooplankton down to half a millimetre across. Known mainly from these appendages (each over 12 cm long, about the size of Anomalocaris canadensis's own limbs), the rest of its soft body was never preserved, so its total length and build here follow the general radiodont body plan. It shows that the baleen-whale strategy of filtering the open sea evolved among arthropod relatives tens of millions of years before the similar, much larger Aegirocassis of the Ordovician."
+ },
+ {
+  "id": "peytoia_nathorsti",
+  "commonName": "Peytoia",
+  "scientificName": "Peytoia nathorsti",
+  "kingdom": "Animalia",
+  "group": "Radiodont",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Scavenger",
+  "sizeCm": 20,
+  "startingPopulation": 120,
+  "playable": true,
+  "model": "Models/Species/PeytoiaNathorsti",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "mapAttack": "Engulf",
+  "attack": 5,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.4
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   }
+  ],
+  "description": "A radiodont long known only from its isolated mouthparts, which for decades were mistaken for a jellyfish and named separately from the rest of the body (described as Laggania cambria) before the two were shown to be the same animal. Its ring-shaped oral cone has four large plates, instead of the three in Anomalocaris, giving a wider but less sharply closing opening lined with inward-pointing spines. That mouth seems too soft-edged to crush armoured prey such as trilobites, so Peytoia most likely fed on smaller, soft-bodied animals or scavenged carcasses rather than actively hunting the way its more famous relative did."
+ },
+ {
+  "id": "jianshanopodia_decora",
+  "commonName": "Jianshanopodia",
+  "scientificName": "Jianshanopodia decora",
+  "kingdom": "Animalia",
+  "group": "Lobopodian",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 22,
+  "startingPopulation": 140,
+  "playable": true,
+  "model": "Models/Species/JianshanopodiaDecora",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapAttack": "Bite",
+  "mapDefense": "Hide",
+  "attack": 5,
+  "defense": 4,
+  "hp": 8,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.25
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.3
+   }
+  ],
+  "description": "One of the largest lobopodians of the Cambrian, a worm-like armoured animal with a body around 20 cm long, each of its more than ten pairs of legs ending in a dense cluster of branching, tree-like outgrowths. These were once read as feeding fronds, suggesting a filter feeder, but are now thought more likely to have worked as gills. Jianshanopodia is reconstructed as mainly crawling over the sea floor and sucking up soft prey with its short snout and strong mouthparts, with a fan-shaped tail giving it short bursts of swimming when needed. Despite claims in some popular accounts of a swimming giant well over a metre long, described specimens are only about a fifth of that length, and the animal appears to have been primarily a bottom-dweller."
+ },
+ {
+  "id": "timorebestia_koprii",
+  "commonName": "Timorebestia",
+  "scientificName": "Timorebestia koprii",
+  "kingdom": "Animalia",
+  "group": "Arrow worm",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "isoxys_auritus",
+   "Small animals"
+  ],
+  "sizeCm": 30,
+  "startingPopulation": 90,
+  "playable": true,
+  "model": "Models/Species/TimorebestiaKoprii",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapAttack": "Snap",
+  "mapDefense": "Scatter",
+  "attack": 8,
+  "defense": 2,
+  "hp": 9,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   }
+  ],
+  "description": "One of the largest and fiercest hunters of its early Cambrian seas, up to 30 cm long including a pair of long head antennae, with lateral fins, a tail fin and a jaw apparatus for seizing prey in open water. Fossils preserve the remains of the small swimming arthropod Isoxys in its gut, showing it actively chased and ate other free-swimming animals. Its nerve cord anatomy ties it firmly to the stem of today's arrow worms (chaetognaths), living plankton predators that rarely grow past 10 cm, showing early relatives of this group once ranked among the top predators in the water column."
+ },
+ {
+  "id": "amiskwia_sagittiformis",
+  "commonName": "Amiskwia",
+  "scientificName": "Amiskwia sagittiformis",
+  "kingdom": "Animalia",
+  "group": "Arrow worm",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals"
+  ],
+  "sizeCm": 3,
+  "startingPopulation": 400,
+  "playable": true,
+  "model": "Models/Species/AmiskwiaSagittiformis",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapAttack": "Snap",
+  "mapDefense": "Scatter",
+  "attack": 3,
+  "defense": 1,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.5
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.3
+   }
+  ],
+  "description": "A small, soft-bodied Burgess Shale swimmer with a pair of tentacle-like head appendages, a flattened tail fin and a pair of lateral fins, long puzzling palaeontologists: it has at various times been classed as a worm, a mollusc relative, and simply an unsolved problem. Recent finds of paired jaw elements in its head place it close to the microscopic jawed worms called gnathiferans, at or very near the root of today's arrow worms, making it a rare window onto how the arrow worm's jaw apparatus itself first evolved, well before its much larger and fiercer relative Timorebestia."
+ },
+ {
+  "id": "herpetogaster_collinsi",
+  "commonName": "Herpetogaster",
+  "scientificName": "Herpetogaster collinsi",
+  "kingdom": "Animalia",
+  "group": "Hemichordate",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 3,
+  "startingPopulation": 280,
+  "playable": true,
+  "model": "Models/Species/HerpetogasterCollinsi",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapDefense": "Coil",
+  "attack": 1,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.3
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.3
+   }
+  ],
+  "description": "A soft-bodied Burgess Shale animal whose tough, segmented body curled helically like a ram's horn, anchoring its coiled tail to the sea floor or to shell debris while a pair of branching, extensible tentacles reached out around its mouth to snare small food particles and bring them in, much as living sea cucumbers do with their own feeding tentacles. Its mix of features helped make sense of several previously puzzling Cambrian fossils, and places it near the root of the Ambulacraria, the branch of animals that went on to produce both the echinoderms (sea stars and their kin) and the hemichordates (acorn worms and their colonial relatives) - making it a close cousin of the common ancestor of both groups."
+ },
+ {
+  "id": "orthotheca_suavis",
+  "commonName": "Orthotheca",
+  "scientificName": "Orthotheca suavis",
+  "kingdom": "Animalia",
+  "group": "Hyolith",
+  "firstAge": "Ordovician",
+  "lastAge": "Silurian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 2.5,
+  "startingPopulation": 450,
+  "playable": true,
+  "model": "Models/Species/OrthothecaSuavis",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapDefense": "Brace",
+  "attack": 1,
+  "defense": 4,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   }
+  ],
+  "description": "A long-ranging hyolith whose genus spanned from the Cambrian into the Early Devonian, here represented by an Ordovician-Silurian species named for Bohemian fossils collected by Joachim Barrande. Its straight, slightly flattened conical shell is covered in fine ridges running its length and closed at the front by a domed lid (operculum). Unlike the earlier Haplophrentis, Orthotheca had no pair of propping spines (helens) on either side of its shell, so it most likely lay flat or part-buried on the sea floor, drawing in food with a small crown of tentacles like those preserved in other, exceptionally well-fossilised hyoliths. Its persistence through the Ordovician and Silurian shows that hyoliths remained part of the seafloor community long after the Cambrian animals most people associate them with."
+ },
+ {
+  "id": "retiolites_geinitzianus",
+  "commonName": "Retiolites",
+  "scientificName": "Retiolites geinitzianus",
+  "kingdom": "Animalia",
+  "group": "Graptolite",
+  "firstAge": "Silurian",
+  "lastAge": "Silurian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 6,
+  "startingPopulation": 350,
+  "playable": true,
+  "model": "Models/Species/RetiolitesGeinitzianus",
+  "mapStyle": "Drift",
+  "colonySize": 6,
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.75
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.15
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.1
+   }
+  ],
+  "description": "A planktonic graptolite colony that cut its own skeleton down to the bone: instead of a solid-walled tube, its periderm is reduced to a delicate, open latticework of rods, saving material while still supporting a row of small cups (thecae) along one edge, each holding a tiny filter-feeding zooid. This airy, net-like 'retiolitid' body plan was a widespread and long-lived alternative to solid-walled genera such as Monograptus. Retiolites geinitzianus is known from rocks of Telychian to Wenlock age, squarely within the Silurian, and was very widely distributed across the world's seas at the time."
+ }
+]

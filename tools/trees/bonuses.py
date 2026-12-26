@@ -38,14 +38,16 @@ AMOUNT = {"attack": 1, "defense": 1, "hp": 2, "moves": 1}
 FLAT = {
     # Functions
     "mandibles": "attack", "teeth": "attack", "horns": "attack",
+    "tusks": "attack", "retractable_claws": "attack",
     "exoskeleton": "defense", "chitin_cuticle": "defense", "dermal_armour": "defense",
     "keratin_scales": "defense", "osteoderms": "defense",
     "dorsal_nerve_cord": "hp", "closed_circulation": "hp", "red_blood_cells": "hp",
     "four_chambered_heart": "hp", "high_blood_pressure": "hp", "gill_arches": "hp",
     "rib_breathing": "hp", "coelom": "hp", "notochord": "hp", "vertebral_column": "hp",
     "endochondral_bone": "hp", "weight_bearing_girdles": "hp", "endothermy_node": "hp",
+    "water_vascular_system": "hp",
     "tail_fin": "moves", "terrestrial_legs": "moves", "insect_wings": "moves",
-    "feathered_wings": "moves", "raised_metabolism": "moves",
+    "feathered_wings": "moves", "raised_metabolism": "moves", "flippers": "moves", "hooves": "moves",
     # Behaviors
     "active_predation": "attack", "pursuit_hunting": "attack",
     "male_combat": "attack", "head_butting": "attack", "antler_tournaments": "attack",
@@ -112,6 +114,7 @@ EFFECTS = {
     "plastron_gill": {"disasterResist": 0.2},
     "syrinx": {"ambushImmune": True},
     "labyrinth_organ": {"disasterResist": 0.25},
+    "blowhole": {"disasterResist": 0.2},
     # digestive: getting by on poor food, eating on the move, healing on a kill
     "through_gut": {"starveResist": 0.15},
     "filter_apparatus": {"starveResist": 0.25},
@@ -130,6 +133,7 @@ EFFECTS = {
     "cusped_molars": {"starveResist": 0.15},
     "dental_batteries": {"starveResist": 0.25},
     "rumen": {"starveResist": 0.3},
+    "baleen_plates": {"starveResist": 0.25},
     # excretory: poisons and the water and salt balance (droughts, floods, sea changes)
     "osmoconformity": {"disasterResist": 0.15},
     "nephridia": {"poisonResist": 0.1},
@@ -201,6 +205,7 @@ EFFECTS = {
     "lobe_fins": {"evolveDiscount": 0.1},
     "digits": {"counterResist": 0.1},
     "upright_stance": {"fieldHeal": 0.05},
+    "bipedal_gait": {"evolveDiscount": 0.05},
     "hollow_bones": {"starveResist": 0.1},
     "tail_weapons": {"counterBoost": 0.25},
     "gliding": {"counterResist": 0.2},

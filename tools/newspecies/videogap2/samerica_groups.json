@@ -1,0 +1,14 @@
+{
+ "Astrapothere": {
+  "tags": "PLAC+['Ungulate']",
+  "path": "UNGUL + '/Meridiungulata/Astrapotheria'"
+ },
+ "Seriema": {
+  "tags": "BIRD",
+  "path": "NEOAVES + '/Telluraves/Australaves/Cariamiformes/Cariamidae'"
+ },
+ "Anteater": {
+  "tags": "PLAC+['Xenarthran']",
+  "path": "XEN + '/Pilosa/Vermilingua'"
+ }
+}

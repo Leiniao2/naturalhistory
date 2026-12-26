@@ -1,0 +1,351 @@
+[
+ {
+  "id": "didinium_nasutum",
+  "commonName": "Didinium",
+  "scientificName": "Didinium nasutum",
+  "kingdom": "Protista",
+  "group": "Ciliate",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "paramecium"
+  ],
+  "sizeCm": 0.013,
+  "sizeRange": [
+   0.008,
+   0.02
+  ],
+  "mapStyle": "Drift",
+  "mapPushed": true,
+  "model": "Models/Species/Didinium",
+  "playable": true,
+  "colonySize": 6,
+  "startingPopulation": 5000,
+  "attack": 6,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A barrel-shaped ciliate barely a tenth of a millimetre long, girdled by two rings of cilia and carrying a blunt proboscis tipped with harpoon-like toxicysts. It is the classic specialist predator of Paramecium, firing its toxicysts into prey many times its own size on contact, then swallowing it whole through a mouth that stretches to take it in. Away from Paramecium it starves, a textbook case of a predator bound tightly to a single kind of prey."
+ },
+ {
+  "id": "lacrymaria_olor",
+  "commonName": "Lacrymaria",
+  "scientificName": "Lacrymaria olor",
+  "kingdom": "Protista",
+  "group": "Ciliate",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater",
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "sizeCm": 0.01,
+  "sizeRange": [
+   0.007,
+   0.013
+  ],
+  "mapStyle": "Drift",
+  "mapPushed": true,
+  "model": "Models/Species/Lacrymaria",
+  "playable": true,
+  "colonySize": 6,
+  "startingPopulation": 6000,
+  "attack": 5,
+  "defense": 1,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.7
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A teardrop-shaped ciliate, the \"swan\" of the microscope world, that hunts by unfurling an extraordinarily long, flexible neck, a helical coil it can extend to thirty times the cell's own length in seconds. Lashing the neck's ciliated tip from side to side, it snatches other ciliates, flagellates and amoebae, sometimes biting chunks from prey too large to swallow whole, then reels the neck back in."
+ },
+ {
+  "id": "stentor_coeruleus",
+  "commonName": "Stentor",
+  "scientificName": "Stentor coeruleus",
+  "kingdom": "Protista",
+  "group": "Ciliate",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 0.1,
+  "sizeRange": [
+   0.05,
+   0.2
+  ],
+  "mapStyle": "Drift",
+  "mapPushed": true,
+  "model": "Models/Species/Stentor",
+  "playable": true,
+  "colonySize": 5,
+  "startingPopulation": 6000,
+  "attack": 1,
+  "defense": 3,
+  "hp": 9,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.7
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.95
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "One of the largest ciliates known, a blue-green trumpet up to two millimetres long that anchors by a narrow foot and sweeps bacteria and small protists into its mouth with a spiral band of fused cilia round its flared oral disc. Stentor is famous for its powers of regeneration: cut into several pieces, each one regrows a complete, normally proportioned cell within a day or two, making it a long-standing model for studying how a single cell rebuilds its whole body plan."
+ },
+ {
+  "id": "mesodinium_rubrum",
+  "commonName": "Mesodinium",
+  "scientificName": "Mesodinium rubrum",
+  "kingdom": "Protista",
+  "group": "Ciliate",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater",
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 0.003,
+  "sizeRange": [
+   0.002,
+   0.005
+  ],
+  "mapStyle": "Drift",
+  "mapPushed": true,
+  "model": "Models/Species/Mesodinium",
+  "playable": true,
+  "colonySize": 8,
+  "startingPopulation": 8000,
+  "attack": 1,
+  "defense": 2,
+  "hp": 4,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   }
+  ],
+  "description": "A small, top-shaped ciliate ringed by a crown of long, stiff cilia it uses to jump in sudden hops, and a shorter fringe round its flattened top. It is a kleptoplastic mixotroph: after eating a cryptophyte alga it keeps the victim's chloroplasts, and sometimes its nucleus, working for days, photosynthesising with stolen machinery it cannot replace. Blooms of Mesodinium colour the sea a deep crimson, among the most striking of all non-toxic red tides."
+ },
+ {
+  "id": "noctiluca_scintillans",
+  "commonName": "Sea Sparkle",
+  "scientificName": "Noctiluca scintillans",
+  "kingdom": "Protista",
+  "group": "Dinoflagellate",
+  "firstAge": "Triassic",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "sizeCm": 0.1,
+  "sizeRange": [
+   0.02,
+   0.2
+  ],
+  "mapStyle": "Drift",
+  "mapPushed": true,
+  "model": "Models/Species/Noctiluca",
+  "playable": true,
+  "colonySize": 7,
+  "startingPopulation": 8000,
+  "attack": 4,
+  "defense": 2,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.9
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.7
+   }
+  ],
+  "description": "A large, nearly spherical dinoflagellate up to two millimetres across, mostly a single huge fluid-filled vacuole with its cytoplasm, nucleus and food vacuoles pushed to one side. A stout tentacle sweeps diatoms, copepod eggs and fish eggs to its mouth, while a smaller flagellum beats in a shallow groove. Jolted by waves, boat wakes or a predator, granules scattered over its surface flash blue-green light, the glow behind \"sea sparkle,\" and dense blooms turn daylight water a milky pink-red; dinoflagellates as a group first leave clear fossils, tough-walled resting cysts, in the Triassic, and Noctiluca stands in here for that long lineage."
+ },
+ {
+  "id": "erythropsidinium_agile",
+  "commonName": "Erythropsidinium",
+  "scientificName": "Erythropsidinium agile",
+  "kingdom": "Protista",
+  "group": "Dinoflagellate",
+  "firstAge": "Triassic",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "sizeCm": 0.009,
+  "sizeRange": [
+   0.005,
+   0.012
+  ],
+  "mapStyle": "Drift",
+  "mapPushed": true,
+  "model": "Models/Species/Erythropsidinium",
+  "playable": true,
+  "colonySize": 5,
+  "startingPopulation": 4000,
+  "attack": 5,
+  "defense": 2,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   }
+  ],
+  "description": "A tiny marine dinoflagellate, little more than a tenth of a millimetre long, built around two of the strangest organelles known in any single cell: an ocelloid, a miniature eye with its own lens and a pigmented, retina-like cup, and a piston, a muscle-like rod that can shoot out several body-lengths in an instant to strike at prey or recoil from a threat. Quite how a cell with no nervous system \"sees\" with its ocelloid is still debated, but warnowiids like this one are thought to use it to aim the piston at passing prey."
+ },
+ {
+  "id": "syringammina_fragilissima",
+  "commonName": "Syringammina",
+  "scientificName": "Syringammina fragilissima",
+  "kingdom": "Protista",
+  "group": "Foraminifer",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 15,
+  "sizeRange": [
+   5,
+   20
+  ],
+  "mapStyle": "Fixed",
+  "model": "Models/Species/Syringammina",
+  "playable": true,
+  "colonySize": 3,
+  "startingPopulation": 2000,
+  "attack": 1,
+  "defense": 2,
+  "hp": 10,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "decomposition",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.2
+   }
+  ],
+  "description": "A giant single cell among the largest known, a xenophyophore that cements sand grains and fine sediment into a branching, sponge-like test up to 20 cm across on the floor of the deep sea. Many nuclei are scattered through the thin living tissue that lines its tangle of agglutinated tubes, and it feeds on the organic detritus that settles around and through it. Classed today within the foraminifera, it has left no confirmed fossil record of its own, a recently evolved lineage adapted to the slow, dark abundance of the abyssal plain."
+ }
+]

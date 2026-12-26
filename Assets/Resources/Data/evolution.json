@@ -13231,20 +13231,6 @@
    "description": "Birds of prey and their kin."
   },
   {
-   "from": "aegyptopithecus_zeuxis",
-   "to": "ardipithecus_ramidus",
-   "functions": [
-    "prefrontal_cortex",
-    "long_childhood"
-   ],
-   "behaviors": [
-    "tool_use"
-   ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Apes have no tail and big brains."
-  },
-  {
    "from": "nummulites_gizehensis",
    "to": "globigerina_bulloides",
    "functions": [],
@@ -14082,33 +14068,6 @@
    "description": "Even-toed ungulates walk on two toes."
   },
   {
-   "from": "dinocrocuta_gigantea",
-   "to": "smilodon_gracilis",
-   "functions": [
-    "differentiated_teeth",
-    "cusped_molars"
-   ],
-   "behaviors": [
-    "ambush_hunting"
-   ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Cats are the most specialised meat-eaters."
-  },
-  {
-   "from": "smilodon_gracilis",
-   "to": "machairodus_aphanistus",
-   "functions": [
-    "differentiated_teeth"
-   ],
-   "behaviors": [
-    "stalking"
-   ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Cats are the most specialised meat-eaters."
-  },
-  {
    "from": "eohippus_angustidens",
    "to": "hipparion_mediterraneum",
    "functions": [
@@ -14311,20 +14270,6 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Toothed whales hunt by echolocation."
-  },
-  {
-   "from": "australopithecus_afarensis",
-   "to": "sahelanthropus_tchadensis",
-   "functions": [
-    "prefrontal_cortex",
-    "turbinates"
-   ],
-   "behaviors": [
-    "duets"
-   ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Hominins walk upright on two legs."
   },
   {
    "from": "gastornis_giganteus",
@@ -16505,20 +16450,6 @@
    "description": "Ruminants chew the cud and ferment grass in a stomach of four chambers."
   },
   {
-   "from": "amphicyon_ingens",
-   "to": "giant_panda",
-   "functions": [
-    "hindgut_fermentation",
-    "differentiated_teeth"
-   ],
-   "behaviors": [
-    "plant_feeding"
-   ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Bears."
-  },
-  {
    "from": "smilodon_gracilis",
    "to": "lion",
    "functions": [
@@ -17600,6 +17531,104 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Snakes lost their legs."
+  },
+  {
+   "from": "aegyptopithecus_zeuxis",
+   "to": "sahelanthropus_tchadensis",
+   "functions": [
+    "prefrontal_cortex",
+    "long_childhood"
+   ],
+   "behaviors": [
+    "tool_use"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Apes have no tail and big brains."
+  },
+  {
+   "from": "sahelanthropus_tchadensis",
+   "to": "ardipithecus_ramidus",
+   "functions": [
+    "prefrontal_cortex",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "large_societies"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Hominins walk upright on two legs."
+  },
+  {
+   "from": "proailurus_lemanensis",
+   "to": "machairodus_aphanistus",
+   "functions": [
+    "prefrontal_cortex",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Cats are the most specialised meat-eaters."
+  },
+  {
+   "from": "machairodus_aphanistus",
+   "to": "smilodon_gracilis",
+   "functions": [
+    "prefrontal_cortex",
+    "neocortex"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Cats are the most specialised meat-eaters."
+  },
+  {
+   "from": "amphicyon_ingens",
+   "to": "ursavus_elmensis",
+   "functions": [
+    "prefrontal_cortex",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bears."
+  },
+  {
+   "from": "ursavus_elmensis",
+   "to": "ailurarctos_lufengensis",
+   "functions": [
+    "prefrontal_cortex",
+    "neocortex"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bears."
+  },
+  {
+   "from": "ailurarctos_lufengensis",
+   "to": "giant_panda",
+   "functions": [
+    "prefrontal_cortex",
+    "upright_stance"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bears."
   }
  ]
 }

@@ -18648,6 +18648,344 @@
    "tint": "#FFFFFF",
    "size": 0.85,
    "description": "Lonicera periclymenum is a twining woody climber of the honeysuckle family (Caprifoliaceae), native to woods, hedges and heaths of Europe, North Africa and western Asia. Its stems wind clockwise up shrubs and young trees, sometimes gripping saplings so tightly they grow spiralled. Its cream-and-yellow, often purple-flushed flowers are most fragrant in the evening, when long-tongued hawkmoths sip their nectar. Red berries follow in autumn, and its leaves feed the caterpillars of the white admiral butterfly."
+  },
+  {
+   "id": "coscinodiscus",
+   "commonName": "Coscinodiscus",
+   "scientificName": "Coscinodiscus",
+   "group": "Diatom",
+   "firstAge": "Cretaceous",
+   "lastAge": "",
+   "layer": "under",
+   "terrains": [
+    "Seabed",
+    "DeepSeabed"
+   ],
+   "forests": [],
+   "form": "Plankton",
+   "tint": "#C8A868",
+   "size": 1.0,
+   "tall": 0.95,
+   "wide": 1.05,
+   "lookBasis": "known",
+   "description": "Coscinodiscus is a genus of centric diatoms, single-celled algae enclosed in two overlapping glassy valves of silica punched through with fine radiating rows of pores, among the largest diatoms, some species visible to the naked eye. Fossils of its family go back to the Late Cretaceous, and Coscinodiscus itself, named in 1838, remains one of the most widespread diatoms in today's oceans, drifting in the plankton or settling on the seabed. Both fossil and living species are an important food for filter feeders and a major part of the ocean's silica and carbon cycles."
+  },
+  {
+   "id": "thalassiosira",
+   "commonName": "Thalassiosira",
+   "scientificName": "Thalassiosira",
+   "group": "Diatom",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "under",
+   "terrains": [
+    "DeepSeabed",
+    "Seabed"
+   ],
+   "forests": [],
+   "form": "Plankton",
+   "tint": "#D8C090",
+   "size": 0.85,
+   "tall": 0.9,
+   "wide": 0.9,
+   "lookBasis": "known",
+   "description": "Thalassiosira is a genus of centric diatoms whose round, drum-shaped cells link into long chains by fine threads spun from their rims, forming some of the most important phytoplankton of the modern ocean. Fossils of the genus appear in the Miocene, around 14 million years ago, after which it diversified into the some 180 marine and freshwater species alive today. Its chains drift suspended in the open sea, photosynthesising and drawing silica from the water to build each new cell's glassy wall."
+  },
+  {
+   "id": "navicula",
+   "commonName": "Navicula",
+   "scientificName": "Navicula",
+   "group": "Diatom",
+   "firstAge": "Quaternary",
+   "lastAge": "",
+   "layer": "under",
+   "terrains": [
+    "Lakebed",
+    "Wetland"
+   ],
+   "forests": [],
+   "form": "Plankton",
+   "tint": "#C0B880",
+   "size": 0.6,
+   "tall": 0.7,
+   "wide": 1.0,
+   "lookBasis": "known",
+   "description": "Navicula, Latin for \"little ship,\" is a vast genus of boat-shaped pennate diatoms, their two glassy valves drawn out to rounded points and split by a central slit, the raphe, through which the cell oozes mucilage to glide over mud and sand. With well over a thousand described species, it is one of the commonest diatoms of pond bottoms, wet soil and tide flats worldwide. Diatoms as a group leave abundant fossils once silica oozes become common later in the Cenozoic, and Navicula-like pennate diatoms are familiar in almost every freshwater habitat today."
+  },
+  {
+   "id": "aegiceras_corniculatum",
+   "commonName": "River mangrove",
+   "scientificName": "Aegiceras corniculatum",
+   "group": "Flowering plant",
+   "firstAge": "Paleogene",
+   "lastAge": "",
+   "layer": "canopy",
+   "terrains": [
+    "Wetland"
+   ],
+   "forests": [
+    "Jungle"
+   ],
+   "form": "Mangrove",
+   "tint": "#D8E8C0",
+   "blossom": "#F8F4E0",
+   "fruit": "#A89060",
+   "fruitForm": "Hanging",
+   "size": 0.7,
+   "tall": 0.8,
+   "wide": 0.95,
+   "lookBasis": "known",
+   "description": "Aegiceras corniculatum, the river mangrove, is a shrub or small tree of the seaward edge of tidal mud flats from India and China to Australia and the western Pacific, in the family Primulaceae rather than among the better-known mangrove families. Its clusters of small white, star-shaped flowers are followed by curved, horn-shaped fruits that germinate on the parent plant, each dropping as a short, slightly curled seedling ready to root in the mud below. It tolerates the most frequently flooded, saltiest ground of any mangrove at its site, forming the pioneer fringe seaward of Kandelia and Bruguiera; pollen of the family is known from the Paleocene and Eocene."
+  },
+  {
+   "id": "kandelia_obovata",
+   "commonName": "Spoon-leaf mangrove",
+   "scientificName": "Kandelia obovata",
+   "group": "Flowering plant",
+   "firstAge": "Paleogene",
+   "lastAge": "",
+   "layer": "canopy",
+   "terrains": [
+    "Wetland",
+    "Rainforest"
+   ],
+   "forests": [
+    "Jungle"
+   ],
+   "form": "Mangrove",
+   "tint": "#C8E0A8",
+   "blossom": "#F0ECC8",
+   "fruit": "#8A6A3A",
+   "fruitForm": "Hanging",
+   "size": 0.8,
+   "tall": 0.9,
+   "wide": 0.9,
+   "lookBasis": "known",
+   "description": "Kandelia obovata is a mangrove of the mid-shore zone in estuaries and sheltered coasts from China and Japan to Vietnam, its spoon-shaped leaves giving the species its name. Its slender, torpedo-shaped seedlings, among the longest of any mangrove's, germinate on the tree and hang down before dropping to spear into the mud below, while a mass of stilt-like prop roots anchors it against the tide. Pollen of Kandelia and its Rhizophoraceae relatives Rhizophora and Bruguiera appears through the Eocene, showing the mangrove family was already diversifying into today's shore zones by the middle of that epoch."
+  },
+  {
+   "id": "bruguiera_gymnorhiza",
+   "commonName": "Oriental mangrove",
+   "scientificName": "Bruguiera gymnorhiza",
+   "group": "Flowering plant",
+   "firstAge": "Paleogene",
+   "lastAge": "",
+   "layer": "canopy",
+   "terrains": [
+    "Wetland"
+   ],
+   "forests": [
+    "Jungle"
+   ],
+   "form": "Mangrove",
+   "tint": "#A8C890",
+   "blossom": "#D83838",
+   "fruit": "#7A5A34",
+   "fruitForm": "Hanging",
+   "size": 1.05,
+   "tall": 1.1,
+   "wide": 1.0,
+   "lookBasis": "known",
+   "description": "Bruguiera gymnorhiza, the oriental mangrove, grows in the landward zone of tropical shores from East Africa to the western Pacific, its species name meaning \"naked root\" for the thick, bent knee-roots and low buttresses that snake through the mud around its trunk. Its torpedo-shaped seedlings, among the largest of any flowering plant's, germinate while still attached and can grow to 40 cm before dropping to root in the mud. Fossil pollen places the Rhizophoraceae mangrove lineage, which also includes Rhizophora and Kandelia, back to the early Eocene."
+  },
+  {
+   "id": "sonneratia",
+   "commonName": "Mangrove apple",
+   "scientificName": "Sonneratia",
+   "group": "Flowering plant",
+   "firstAge": "Paleogene",
+   "lastAge": "",
+   "layer": "canopy",
+   "terrains": [
+    "Wetland"
+   ],
+   "forests": [
+    "Jungle"
+   ],
+   "form": "Mangrove",
+   "tint": "#B8D8A0",
+   "blossom": "#F8F0D0",
+   "fruit": "#9A8040",
+   "fruitForm": "Round",
+   "size": 1.0,
+   "tall": 1.0,
+   "wide": 1.0,
+   "lookBasis": "known",
+   "description": "Sonneratia, the mangrove apples, are trees of the seaward mud flats of the Indo-Pacific, sending up dense stands of pencil-like pneumatophores, breathing roots that push up through the airless mud around each tree. Its large white or pink flowers, with a mass of stamens and few petals, open at dusk and are pollinated by bats and hawkmoths, and its sour fruit is eaten by people, fish and the crab-eating macaque across its range. Pollen attributed to Sonneratia is known from Eocene rocks of Australia and North Africa, when the genus is thought already to have been diversifying in South-East Asia."
+  },
+  {
+   "id": "gastrodia_elata",
+   "commonName": "Tian ma",
+   "scientificName": "Gastrodia elata",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Rainforest",
+    "Hill"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Orchid",
+   "tint": "#8A6048",
+   "blossom": "#C8A878",
+   "size": 0.55,
+   "tall": 0.9,
+   "wide": 0.8,
+   "lookBasis": "known",
+   "description": "Gastrodia elata, tian ma, is a leafless orchid of the forest floor across East Asia that has given up photosynthesis entirely, living instead off fungi it tricks into feeding it. Its minute seeds germinate only after infection by a Mycena fungus, and the thick underground tuber that follows then parasitises the wood-rotting fungus Armillaria, drawing energy at second hand from the same dead wood the fungus is digesting. Once established, the plant sends up a leafless, brownish flowering stalk; it is also one of the most widely used herbs in traditional Chinese medicine."
+  },
+  {
+   "id": "dendrobium_nobile",
+   "commonName": "Noble dendrobium",
+   "scientificName": "Dendrobium nobile",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Rainforest"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Orchid",
+   "tint": "#D8F0C8",
+   "blossom": "#F0C8D8",
+   "size": 0.65,
+   "tall": 1.0,
+   "wide": 0.95,
+   "lookBasis": "known",
+   "description": "Dendrobium nobile is an epiphytic orchid of southern China, the Himalaya and Indochina, growing on mossy branches and rock faces by thin white roots. Its cylindrical, leafy pseudobulbs, up to 60 cm long, carry clusters of fragrant pink-and-white flowers along their length, usually after the leaves of older canes have dropped. One of the largest genera of orchids, with well over a thousand species from the Himalaya to the Pacific islands, Dendrobium includes this, the first species named in Chinese herbal medicine as shi hu."
+  },
+  {
+   "id": "vanda_coerulea",
+   "commonName": "Blue vanda",
+   "scientificName": "Vanda coerulea",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Hill",
+    "Mountain"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Orchid",
+   "tint": "#C8E0B8",
+   "blossom": "#A8C8E8",
+   "size": 0.7,
+   "tall": 1.1,
+   "wide": 1.0,
+   "lookBasis": "known",
+   "description": "Vanda coerulea, the blue vanda, is a large epiphytic orchid of open, dry-season oak forests from north-east India to southern China and Indochina, usually high on exposed branches between 800 and 1,700 m. Its waxy, blue to lilac flowers, up to 10 cm across and marked with a fine tessellated chequerboard pattern, were among the first truly blue orchids known to Western growers, and a mass of cord-like aerial roots hangs from the stem below strap-shaped leaves. Its rarity in the wild under collecting pressure made it one of the first orchids protected under international trade law."
+  },
+  {
+   "id": "gleditsia_triacanthos",
+   "commonName": "Honey locust",
+   "scientificName": "Gleditsia triacanthos",
+   "group": "Flowering plant",
+   "firstAge": "Paleogene",
+   "lastAge": "",
+   "layer": "canopy",
+   "terrains": [
+    "Plain",
+    "Hill",
+    "Wetland"
+   ],
+   "forests": [
+    "Broadleaf"
+   ],
+   "form": "Broadleaf",
+   "shape": "Spreading",
+   "tint": "#C8D8A0",
+   "blossom": "#E8E8C0",
+   "accent": "#8A7048",
+   "fruit": "#6A4428",
+   "fruitForm": "Pod",
+   "size": 1.0,
+   "tall": 1.0,
+   "wide": 1.1,
+   "lookBasis": "known",
+   "description": "Gleditsia triacanthos, the honey locust, is a legume tree of eastern North America, its trunk and branches armed with branched thorns up to 20 cm long and its pods, filled with a sweet pulp, growing up to 40 cm. Both the fearsome thorns and the pods, too large and tough for any living North American animal to eat and disperse whole, are thought to be a legacy of the Pleistocene megafauna, mastodons and giant ground sloths that once browsed and swallowed them; fossil legumes close to Gleditsia are known from the late Eocene. With its natural dispersers gone, livestock and feral animals now scatter its seeds instead."
+  },
+  {
+   "id": "artocarpus_heterophyllus",
+   "commonName": "Jackfruit",
+   "scientificName": "Artocarpus heterophyllus",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "canopy",
+   "terrains": [
+    "Rainforest"
+   ],
+   "forests": [
+    "Jungle"
+   ],
+   "form": "Broadleaf",
+   "shape": "Oval",
+   "tint": "#A8C890",
+   "fruit": "#C8A830",
+   "fruitForm": "Round",
+   "size": 1.05,
+   "tall": 1.05,
+   "wide": 1.0,
+   "lookBasis": "known",
+   "description": "Artocarpus heterophyllus, the jackfruit, is a fig relative of South and South-East Asian rainforests that bears the largest tree fruit of any plant, up to 50 kg, growing directly from the trunk and older branches, a habit called cauliflory. The genus radiated across Asia through the Eocene, with its greatest diversification in the Miocene, and its fruit, like the outsized pods and seeds of a few other tropical trees, is sometimes suggested to have evolved for now-vanished large seed-dispersing animals, though the evidence for jackfruit specifically is thinner than for some other cases. Today elephants, primates and people are among the few animals that can break into its tough, spiky rind."
+  },
+  {
+   "id": "yimaia_recurva",
+   "commonName": "Yimaia",
+   "scientificName": "Yimaia recurva",
+   "group": "Ginkgophyte",
+   "firstAge": "Jurassic",
+   "lastAge": "Jurassic",
+   "layer": "canopy",
+   "terrains": [
+    "FernPrairie",
+    "Wetland",
+    "Hill"
+   ],
+   "forests": [
+    "Broadleaf"
+   ],
+   "form": "Ginkgo",
+   "fruit": "#D8B848",
+   "fruitForm": "Seed",
+   "tint": "#E0EC98",
+   "size": 1.0,
+   "tall": 1.0,
+   "wide": 1.0,
+   "lookBasis": "inferred",
+   "description": "Yimaia recurva is an extinct ginkgo relative described from the Middle Jurassic Yima Formation of Henan, China, the same fossil beds that preserve Ginkgo yimaensis. Its seeds were borne not on a simple forked stalk as in the living Ginkgo biloba, but in pairs along short side branches of a long, gracefully recurved peduncle, with as many as eight or nine seeds developing on a single stalk. Found together with Baiera and Ginkgoites leaves, it shows how varied the seed-bearing structures of Jurassic ginkgophytes could be before the group narrowed to its single living species."
+  },
+  {
+   "id": "karkenia_henanensis",
+   "commonName": "Karkenia",
+   "scientificName": "Karkenia henanensis",
+   "group": "Ginkgophyte",
+   "firstAge": "Jurassic",
+   "lastAge": "Cretaceous",
+   "layer": "canopy",
+   "terrains": [
+    "FernPrairie",
+    "Hill",
+    "Wetland"
+   ],
+   "forests": [
+    "Broadleaf"
+   ],
+   "form": "Ginkgo",
+   "fruit": "#D0B040",
+   "fruitForm": "Round",
+   "tint": "#D0E8A8",
+   "size": 0.95,
+   "tall": 0.95,
+   "wide": 1.0,
+   "lookBasis": "inferred",
+   "description": "Karkenia henanensis is an extinct ginkgophyte of the monotypic family Karkeniaceae, known from the Jurassic and Early Cretaceous of China alongside leaves of Ginkgoites, Sphenobaiera and Eretmophyllum, which probably belonged to the same plant. Its seeds were borne in rows along the branches of a compact, cone-like seed-bearing structure quite unlike the paired, stalked seeds of the living Ginkgo biloba. Karkeniaceae is considered one of the earliest-diverging lineages of the ginkgo order, hinting at how much more varied Ginkgo's close relatives once were."
   }
  ]
 }

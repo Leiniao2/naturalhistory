@@ -1,0 +1,14 @@
+{
+ "Early artiodactyl": {
+  "tags": "PLAC+['Ungulate']",
+  "path": "ARTIO"
+ },
+ "Early ruminant": {
+  "tags": "PLAC+['Ungulate']",
+  "path": "ARTIO + '/Ruminantia'"
+ },
+ "Tapir": {
+  "tags": "PLAC+['Ungulate']",
+  "path": "PERISSO + '/Ceratomorpha/Tapiroidea/Tapiridae'"
+ }
+}

@@ -1,0 +1,774 @@
+[
+  {
+    "id": "ursavus_elmensis",
+    "commonName": "Ursavus",
+    "scientificName": "Ursavus elmensis",
+    "kingdom": "Animalia",
+    "group": "Bear",
+    "firstAge": "Neogene",
+    "lastAge": "Neogene",
+    "habitats": [
+      "Rainforest",
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Omnivore",
+    "mainDiet": "Carnivore",
+    "prey": [
+      "Rodent",
+      "Lagomorph",
+      "Lizard",
+      "Insect"
+    ],
+    "sizeCm": 90,
+    "startingPopulation": 120,
+    "playable": true,
+    "model": "Models/Species/UrsavusElmensis",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.41,
+    "colonySize": 1,
+    "attack": 3,
+    "defense": 2,
+    "hp": 6,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "omnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.35
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.4
+      }
+    ],
+    "description": "The 'dawn bear', one of the earliest true bears, living in Miocene Europe about 15 million years ago. It was small, between a large cat and a wolf in size, with a longer tail and a more flexible body than later bears. It ate a mix of meat, fruit and roots and probably climbed well."
+  },
+  {
+    "id": "ailurarctos_lufengensis",
+    "commonName": "Ailurarctos",
+    "scientificName": "Ailurarctos lufengensis",
+    "kingdom": "Animalia",
+    "group": "Bear",
+    "firstAge": "Neogene",
+    "lastAge": "Neogene",
+    "habitats": [
+      "Hill",
+      "Mountain"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 120,
+    "startingPopulation": 50,
+    "playable": true,
+    "model": "Models/Species/AilurarctosLufengensis",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.35,
+    "colonySize": 1,
+    "attack": 4,
+    "defense": 4,
+    "hp": 9,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.85
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.3
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.3
+      }
+    ],
+    "description": "A stocky bear from the Late Miocene of Yunnan, China, about 8 million years ago, on the line leading to the giant panda. Its wrist bone was already enlarged into a false thumb for gripping bamboo, and its worn teeth point to a diet of tough plants. It was a slow, heavy feeder rather than a hunter."
+  },
+  {
+    "id": "agriotherium_africanum",
+    "commonName": "Agriotherium",
+    "scientificName": "Agriotherium africanum",
+    "kingdom": "Animalia",
+    "group": "Bear",
+    "firstAge": "Neogene",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Savanna",
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Omnivore",
+    "mainDiet": "Carnivore",
+    "prey": [
+      "Equid",
+      "Bovid",
+      "Pig",
+      "Deer",
+      "Giraffid"
+    ],
+    "sizeCm": 200,
+    "startingPopulation": 25,
+    "playable": true,
+    "model": "Models/Species/AgriotheriumAfricanum",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.39,
+    "mapAttack": "Pounce",
+    "mapDefense": "Rear",
+    "colonySize": 1,
+    "attack": 9,
+    "defense": 6,
+    "hp": 13,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.4
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.3
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.1
+      }
+    ],
+    "description": "A huge, long-legged bear about 2 metres long that weighed several hundred kilograms, known from the Pliocene site of Langebaanweg in South Africa. It is the only bear known to have lived in sub-Saharan Africa. Powerful jaws let it kill prey, scavenge carcasses and crack bones, as well as eat fruit and invertebrates."
+  },
+  {
+    "id": "pseudaelurus_quadridentatus",
+    "commonName": "Pseudaelurus",
+    "scientificName": "Pseudaelurus quadridentatus",
+    "kingdom": "Animalia",
+    "group": "Early cat",
+    "firstAge": "Neogene",
+    "lastAge": "Neogene",
+    "habitats": [
+      "Plain",
+      "Rainforest",
+      "Hill"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Rodent",
+      "Lagomorph",
+      "Deer",
+      "Pig",
+      "Small animals"
+    ],
+    "sizeCm": 120,
+    "startingPopulation": 80,
+    "playable": true,
+    "model": "Models/Species/PseudaelurusQuadridentatus",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.35,
+    "mapGait": "Run",
+    "mapAttack": "Pounce",
+    "colonySize": 1,
+    "attack": 5,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.5
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.4
+      }
+    ],
+    "description": "A cougar-sized cat of the Miocene, about 30 kg, living in Eurasia and North America. It had a long, lithe body and tail and short, only slightly enlarged upper canines. Lineages of this genus gave rise to both the modern cats and the sabre-toothed cats."
+  },
+  {
+    "id": "megantereon_cultridens",
+    "commonName": "Megantereon",
+    "scientificName": "Megantereon cultridens",
+    "kingdom": "Animalia",
+    "group": "Sabre-toothed cat",
+    "firstAge": "Neogene",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Savanna",
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Equid",
+      "Deer",
+      "Bovid",
+      "Pig"
+    ],
+    "sizeCm": 160,
+    "startingPopulation": 40,
+    "playable": true,
+    "model": "Models/Species/MegantereonCultridens",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.33,
+    "mapGait": "Run",
+    "mapAttack": "Pounce",
+    "colonySize": 1,
+    "attack": 8,
+    "defense": 3,
+    "hp": 7,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.95
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.55
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.4
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.35
+      }
+    ],
+    "description": "A jaguar-sized sabre-toothed cat of the Pliocene and Pleistocene, about 100 kg, that lived in Eurasia and Africa. Its forelimbs were enormously strong, its back short and its upper canines long, thin blades with a bony chin guard for protection. It ambushed deer and horses at the forest edge and pinned them before delivering the bite."
+  },
+  {
+    "id": "homotherium_latidens",
+    "commonName": "Homotherium",
+    "scientificName": "Homotherium latidens",
+    "kingdom": "Animalia",
+    "group": "Sabre-toothed cat",
+    "firstAge": "Quaternary",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Steppe",
+      "Plain",
+      "Savanna"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Equid",
+      "Bovid",
+      "Deer",
+      "Camelid",
+      "Proboscidean"
+    ],
+    "sizeCm": 200,
+    "startingPopulation": 35,
+    "playable": true,
+    "model": "Models/Species/HomotheriumLatidens",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.34,
+    "mapGait": "Run",
+    "mapAttack": "Charge",
+    "colonySize": 1,
+    "attack": 8,
+    "defense": 4,
+    "hp": 9,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.95
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.55
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.4
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.3
+      }
+    ],
+    "description": "The scimitar-toothed cat, lion-sized at 200 kg or more, ranging across Eurasia, Africa and North America in the Pleistocene. Its upper canines were short, broad and serrated, its forelimbs long and its back sloped, so it could chase prey over open ground. Even young mammoths were taken, perhaps by cats hunting together."
+  },
+  {
+    "id": "dinofelis_barlowi",
+    "commonName": "Dinofelis",
+    "scientificName": "Dinofelis barlowi",
+    "kingdom": "Animalia",
+    "group": "Sabre-toothed cat",
+    "firstAge": "Neogene",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Savanna",
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Equid",
+      "Bovid",
+      "Pig",
+      "Primate"
+    ],
+    "sizeCm": 150,
+    "startingPopulation": 40,
+    "playable": true,
+    "model": "Models/Species/DinofelisBarlowi",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.34,
+    "mapGait": "Run",
+    "mapAttack": "Pounce",
+    "colonySize": 1,
+    "attack": 8,
+    "defense": 4,
+    "hp": 8,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.95
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.5
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.3
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.4
+      }
+    ],
+    "description": "A heavily built 'false sabre-tooth' of Pliocene and Early Pleistocene Africa, about the size of a jaguar. Its upper canines were long but thicker and less flattened than a true sabre-tooth's, and its forelimbs and neck were very powerful. It hunted grazing animals and may have competed with early humans."
+  },
+  {
+    "id": "megalictis_ferox",
+    "commonName": "Megalictis",
+    "scientificName": "Megalictis ferox",
+    "kingdom": "Animalia",
+    "group": "Mustelid",
+    "firstAge": "Neogene",
+    "lastAge": "Neogene",
+    "habitats": [
+      "Plain",
+      "Savanna",
+      "Hill"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Oreodont",
+      "Camelid",
+      "Equid",
+      "Lagomorph",
+      "Rodent"
+    ],
+    "sizeCm": 150,
+    "startingPopulation": 40,
+    "playable": true,
+    "model": "Models/Species/MegalictisFerox",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.38,
+    "mapAttack": "Pounce",
+    "colonySize": 1,
+    "attack": 8,
+    "defense": 4,
+    "hp": 9,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.3
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.3
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.3
+      }
+    ],
+    "description": "A giant weasel relative from the Early Miocene of North America, as heavy as a jaguar at 60-100 kg. It had a broad skull with blunt, bone-crushing teeth and short, strong limbs, and probably ambushed and wrestled its prey. It was one of the largest meat-eaters of its time."
+  },
+  {
+    "id": "ekorus_ekakeran",
+    "commonName": "Ekorus",
+    "scientificName": "Ekorus ekakeran",
+    "kingdom": "Animalia",
+    "group": "Mustelid",
+    "firstAge": "Neogene",
+    "lastAge": "Neogene",
+    "habitats": [
+      "Rainforest",
+      "Savanna",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Equid",
+      "Pig",
+      "Bovid"
+    ],
+    "sizeCm": 130,
+    "startingPopulation": 50,
+    "playable": true,
+    "model": "Models/Species/EkorusEkakeran",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.53,
+    "mapGait": "Run",
+    "mapAttack": "Charge",
+    "colonySize": 1,
+    "attack": 6,
+    "defense": 2,
+    "hp": 6,
+    "moves": 4,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.7
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.3
+      }
+    ],
+    "description": "A wolf-sized, 44 kg mustelid from the Late Miocene of Kenya, about 6 million years ago, with long legs like a leopard's rather than the short legs of a weasel. It was a fast hunter in woodland, taking three-toed horses and large pigs. Its build shows that the weasel family once filled a role now held by big cats."
+  },
+  {
+    "id": "gulo_gulo",
+    "commonName": "Wolverine",
+    "scientificName": "Gulo gulo",
+    "kingdom": "Animalia",
+    "group": "Mustelid",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Tundra",
+      "Mountain",
+      "Hill"
+    ],
+    "diet": "Omnivore",
+    "mainDiet": "Carnivore",
+    "prey": [
+      "Deer",
+      "Rodent",
+      "Lagomorph",
+      "Small animals"
+    ],
+    "sizeCm": 90,
+    "startingPopulation": 100,
+    "playable": true,
+    "model": "Models/Species/GuloGulo",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.35,
+    "mapAttack": "Pounce",
+    "mapDefense": "Brace",
+    "colonySize": 1,
+    "attack": 6,
+    "defense": 5,
+    "hp": 7,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.9
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.3
+      }
+    ],
+    "description": "The largest land member of the weasel family, a bear-like animal about 90 cm long with broad, snowshoe-like paws and a bushy tail. It lives in cold northern forests and tundra, scavenging frozen carcasses, cracking bones with its strong jaws and sometimes killing prey much bigger than itself. It is tough, bold and tireless."
+  },
+  {
+    "id": "meles_meles",
+    "commonName": "European Badger",
+    "scientificName": "Meles meles",
+    "kingdom": "Animalia",
+    "group": "Mustelid",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Hill",
+      "Wetland"
+    ],
+    "diet": "Omnivore",
+    "tags": [
+      "Burrower"
+    ],
+    "mainDiet": "Omnivore",
+    "prey": [
+      "Rodent",
+      "Insect",
+      "Small animals"
+    ],
+    "sizeCm": 80,
+    "startingPopulation": 150,
+    "playable": true,
+    "model": "Models/Species/MelesMeles",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.25,
+    "mapDefense": "Brace",
+    "colonySize": 3,
+    "attack": 4,
+    "defense": 5,
+    "hp": 7,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "burrowing",
+        "expression": 0.9
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.7
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.3
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.4
+      }
+    ],
+    "description": "A low, heavy, wedge-shaped mustelid about 80 cm long, with a white head striped in black and a grizzled grey back. It digs large networks of tunnels called setts, where family groups live, and forages at night for earthworms, insects, small animals and fruit. Its thick skin and strong jaws make it a hard animal to attack."
+  },
+  {
+    "id": "hesperocyon_gregarius",
+    "commonName": "Hesperocyon",
+    "scientificName": "Hesperocyon gregarius",
+    "kingdom": "Animalia",
+    "group": "Canid",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Omnivore",
+    "mainDiet": "Carnivore",
+    "prey": [
+      "Rodent",
+      "Lagomorph",
+      "Lizard",
+      "Insect"
+    ],
+    "sizeCm": 70,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/HesperocyonGregarius",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.3,
+    "colonySize": 2,
+    "attack": 2,
+    "defense": 1,
+    "hp": 4,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "omnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.5
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.4
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      }
+    ],
+    "description": "The earliest well-known member of the dog family, living in North America from the Eocene to the Early Oligocene. It was a small, long-bodied, short-legged animal about the size of a kit fox, looking more like a civet than a dog, with partly retractable claws that helped it climb. It ate rodents, rabbits, lizards and fruit."
+  },
+  {
+    "id": "proailurus_lemanensis",
+    "commonName": "Proailurus",
+    "scientificName": "Proailurus lemanensis",
+    "kingdom": "Animalia",
+    "group": "Early cat",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Rainforest",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Rodent",
+      "Lagomorph",
+      "Lizard",
+      "Insect",
+      "Small animals"
+    ],
+    "sizeCm": 80,
+    "startingPopulation": 150,
+    "playable": true,
+    "model": "Models/Species/ProailurusLemanensis",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.38,
+    "mapAttack": "Pounce",
+    "colonySize": 1,
+    "attack": 3,
+    "defense": 1,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.85
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.8
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.4
+      }
+    ],
+    "description": "The oldest known true cat, from the Late Oligocene of Europe and Asia, slightly larger than a house cat at about 9 kg. It had a long body and tail, short legs and partly retractable claws, like a civet, and spent much of its time in trees. It hunted small animals and gave rise to all later cats."
+  },
+  {
+    "id": "ictitherium_viverrinum",
+    "commonName": "Ictitherium",
+    "scientificName": "Ictitherium viverrinum",
+    "kingdom": "Animalia",
+    "group": "Hyena",
+    "firstAge": "Neogene",
+    "lastAge": "Neogene",
+    "habitats": [
+      "Savanna",
+      "Plain"
+    ],
+    "diet": "Omnivore",
+    "mainDiet": "Carnivore",
+    "prey": [
+      "Rodent",
+      "Lagomorph",
+      "Lizard",
+      "Small animals"
+    ],
+    "sizeCm": 120,
+    "startingPopulation": 80,
+    "playable": true,
+    "model": "Models/Species/IctitheriumViverrinum",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.52,
+    "mapGait": "Run",
+    "colonySize": 2,
+    "attack": 4,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "omnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.5
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.3
+      }
+    ],
+    "description": "A slender, civet-like early hyena from the Late Miocene of Eurasia, about 1.2 m long, with long legs and a pointed muzzle. It roamed savanna grassland much like a maned wolf does today, taking small mammals and birds and also eating plants. Its teeth could already crack bone, but it was far lighter than later hyenas."
+  }
+]

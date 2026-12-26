@@ -1,0 +1,508 @@
+[
+ {
+  "id": "praelepas_jaworskii",
+  "commonName": "Praelepas",
+  "scientificName": "Praelepas jaworskii",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 3,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/PraelepasJaworskii",
+  "mapStyle": "Fixed",
+  "mapDefense": "Tighten",
+  "colonySize": 3,
+  "attack": 1,
+  "defense": 4,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "One of the oldest known true barnacles, a small stalked animal from the Carboniferous coal-basin seas of the Donets and Kuznetsk regions. Its head plates were made of calcium phosphate rather than the calcite of later barnacles. It sat fixed on a short stalk, a forerunner of today's goose barnacles."
+ },
+ {
+  "id": "pollicipes_pollicipes",
+  "commonName": "Goose Barnacle",
+  "scientificName": "Pollicipes pollicipes",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 8,
+  "startingPopulation": 15000,
+  "playable": true,
+  "model": "Models/Species/PollicipesPollicipes",
+  "mapStyle": "Fixed",
+  "mapDefense": "Tighten",
+  "colonySize": 5,
+  "attack": 2,
+  "defense": 5,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.3
+   }
+  ],
+  "description": "A goose barnacle that grows in dense clumps on wave-battered rocky shores of the north-east Atlantic. A tough, scaly, dark stalk carries a claw-shaped head of grey plates ringed by many small ones, and it sweeps plankton from the surf with feathery legs. It is the prized percebes of Spain, harvested from the rocks for thousands of years."
+ },
+ {
+  "id": "lepas_anatifera",
+  "commonName": "Pelagic Gooseneck Barnacle",
+  "scientificName": "Lepas anatifera",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 15,
+  "startingPopulation": 30000,
+  "playable": true,
+  "model": "Models/Species/LepasAnatifera",
+  "mapStyle": "Float",
+  "colonySize": 5,
+  "attack": 1,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   }
+  ],
+  "description": "A goose barnacle that lives its whole life adrift, hanging by flexible stalks from floating wood, ship hulls and other flotsam in warm seas around the world. Its head, up to 5 cm long, has five smooth bluish-white plates edged in orange, and the stalk can grow far longer than that. Medieval Europeans believed these barnacles grew into geese."
+ },
+ {
+  "id": "semibalanus_balanoides",
+  "commonName": "Northern Acorn Barnacle",
+  "scientificName": "Semibalanus balanoides",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 1.5,
+  "startingPopulation": 50000,
+  "playable": true,
+  "model": "Models/Species/SemibalanusBalanoides",
+  "mapStyle": "Fixed",
+  "mapDefense": "Tighten",
+  "colonySize": 6,
+  "attack": 1,
+  "defense": 6,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.7
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   }
+  ],
+  "description": "A small grey-white acorn barnacle, up to 15 mm across, that carpets rocky shores of the cold North Atlantic and Arctic. Six wall plates form a steep cone with a diamond-shaped opening that is sealed shut by hinged plates at low tide. When the water returns it opens up and filters plankton with feathery legs."
+ },
+ {
+  "id": "chelonibia_testudinaria",
+  "commonName": "Turtle Barnacle",
+  "scientificName": "Chelonibia testudinaria",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 4,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/ChelonibiaTestudinaria",
+  "mapStyle": "Fixed",
+  "mapDefense": "Tighten",
+  "colonySize": 4,
+  "attack": 1,
+  "defense": 6,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.7
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A broad, low, volcano-shaped barnacle that cements itself to sea turtles, and also to crabs, manatees and other hosts, in warm seas worldwide. Its white, ribbed wall changes shape with whatever it grows on. It does not feed on its host: it just rides along and filters plankton from the water."
+ },
+ {
+  "id": "coronula_diadema",
+  "commonName": "Whale Barnacle",
+  "scientificName": "Coronula diadema",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 5,
+  "startingPopulation": 10000,
+  "playable": true,
+  "model": "Models/Species/CoronulaDiadema",
+  "mapStyle": "Fixed",
+  "mapDefense": "Tighten",
+  "colonySize": 3,
+  "attack": 2,
+  "defense": 7,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.9
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "The humpback whale's barnacle: a heavy, crown-shaped barnacle up to 5 cm tall and 6 cm across, with six thick ribbed wall plates and a wide hexagonal opening. Its larvae settle on the whale's skin, guided by chemical cues, and the barnacle grows into it. It rides along for life, filtering plankton as the whale swims."
+ },
+ {
+  "id": "anelasma_squalicola",
+  "commonName": "Shark Barnacle",
+  "scientificName": "Anelasma squalicola",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "Cartilaginous"
+  ],
+  "sizeCm": 2.5,
+  "startingPopulation": 4000,
+  "playable": true,
+  "model": "Models/Species/AnelasmaSqualicola",
+  "mapStyle": "Fixed",
+  "colonySize": 2,
+  "attack": 1,
+  "defense": 3,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.4
+   }
+  ],
+  "description": "A shell-less barnacle about 2.5 cm long that lives as a parasite on deep-sea sharks such as lanternsharks and dogfish. It sticks out of the skin as a tough purplish-black sac, with root-like threads buried in the flesh that drink nutrients from the shark. It is the only barnacle known to parasitise a vertebrate, and it evolved from ordinary filter-feeding goose barnacles."
+ },
+ {
+  "id": "sacculina_carcini",
+  "commonName": "Crab Hacker Barnacle",
+  "scientificName": "Sacculina carcini",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "True crab",
+   "Crab"
+  ],
+  "sizeCm": 2,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/SacculinaCarcini",
+  "mapStyle": "Drift",
+  "colonySize": 3,
+  "attack": 2,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "chemoreception",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "clutch_size",
+    "expression": 0.8
+   }
+  ],
+  "description": "A parasitic barnacle that has lost almost everything that makes a barnacle. A larva injects itself into a young crab and grows as a web of root-like threads through its body, finally producing a yellowish egg sac under the crab's abdomen. It sterilises the crab, stops it moulting, and makes even a male crab tend the sac as if it were its own eggs."
+ },
+ {
+  "id": "trypetesa_lampas",
+  "commonName": "Hermit Crab Boring Barnacle",
+  "scientificName": "Trypetesa lampas",
+  "kingdom": "Animalia",
+  "group": "Barnacle",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 0.5,
+  "startingPopulation": 8000,
+  "playable": true,
+  "model": "Models/Species/TrypetesaLampas",
+  "mapStyle": "Fixed",
+  "mapDefense": "Hide",
+  "colonySize": 3,
+  "attack": 1,
+  "defense": 4,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.7
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   }
+  ],
+  "description": "A tiny boring barnacle that lives in a slit-like burrow dissolved into the inside of whelk shells occupied by hermit crabs. The female, only a few millimetres long, has no hard plates and filters plankton with a few feathery legs poked out through the slit. Its home moves around the seabed with the crab."
+ },
+ {
+  "id": "calanus_finmarchicus",
+  "commonName": "Calanus",
+  "scientificName": "Calanus finmarchicus",
+  "kingdom": "Animalia",
+  "group": "Copepod",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 0.3,
+  "startingPopulation": 200000,
+  "playable": true,
+  "model": "Models/Species/CalanusFinmarchicus",
+  "mapStyle": "Swim",
+  "mapDefense": "Scatter",
+  "colonySize": 6,
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.9
+   },
+   {
+    "gene": "hibernation",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.8
+   }
+  ],
+  "description": "A copepod only 2-4 mm long, yet one of the most abundant animals of the North Atlantic. It grazes diatoms in the spring bloom and stores the energy as an orange-red oil sac, then sinks to 500-2,500 m to rest through the winter. Herring, cod, redfish and whales all depend on it."
+ },
+ {
+  "id": "lernaea_cyprinacea",
+  "commonName": "Anchor Worm",
+  "scientificName": "Lernaea cyprinacea",
+  "kingdom": "Animalia",
+  "group": "Copepod",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "Bony fish"
+  ],
+  "sizeCm": 1.5,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/LernaeaCyprinacea",
+  "mapStyle": "Drift",
+  "colonySize": 3,
+  "attack": 2,
+  "defense": 1,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   },
+   {
+    "gene": "clutch_size",
+    "expression": 0.6
+   }
+  ],
+  "description": "The anchor worm, a parasitic copepod: the female loses her swimming shape and becomes a pale, worm-like body 1-2 cm long, anchored head-first in a fish's skin by horn-like arms. She leaves a red sore and trails two egg sacs. Spread around the world with farmed fish, it is a major pest of aquaculture and thrives in warm water of 23-30 C."
+ },
+ {
+  "id": "pennella_balaenopterae",
+  "commonName": "Whale Louse Copepod",
+  "scientificName": "Pennella balaenopterae",
+  "kingdom": "Animalia",
+  "group": "Copepod",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "Baleen whale",
+   "Pinniped",
+   "Oceanic dolphin"
+  ],
+  "sizeCm": 30,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/PennellaBalaenopterae",
+  "mapStyle": "Drift",
+  "colonySize": 2,
+  "attack": 3,
+  "defense": 2,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "clutch_size",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "The largest copepod, up to 30 cm long, a parasite mainly of sei and minke whales and occasionally of dolphins and seals. The female buries her head in the blubber with a bulb-like anchor, sucks blood through long mouthparts, and trails feathery outgrowths and two long egg strings. The males stay free-swimming and die after mating."
+ }
+]

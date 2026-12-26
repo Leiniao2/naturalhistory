@@ -1,0 +1,838 @@
+[
+ {
+  "id": "puijila_darwini",
+  "commonName": "Puijila",
+  "scientificName": "Puijila darwini",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Small animals"
+  ],
+  "sizeCm": 100,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/PuijilaDarwini",
+  "mapStyle": "Ground",
+  "mapGait": "Walk",
+  "mapLegs": 4,
+  "colonySize": 2,
+  "attack": 3,
+  "defense": 2,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "lateral_line",
+    "expression": 0.2
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "A walking seal ancestor from the Early Miocene Arctic lake shores of Canada, about 1 m long. It looked like a long-tailed otter, with four webbed feet instead of flippers and a long tail for paddling, but its skull and teeth show it belonged on the seal line. It hunted fish in cold fresh water and still walked easily on land."
+ },
+ {
+  "id": "enaliarctos_mealsi",
+  "commonName": "Enaliarctos",
+  "scientificName": "Enaliarctos mealsi",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Paleogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Squid"
+  ],
+  "sizeCm": 140,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/EnaliarctosMealsi",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "attack": 4,
+  "defense": 2,
+  "hp": 5,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.5
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.6
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "One of the oldest known true pinnipeds, from the coasts of the North Pacific around 25 million years ago, roughly 1.4 m long. It still had a bear-like skull with shearing teeth, a short tail and all four limbs, but its limbs were turned into webbed, flipper-like paddles for swimming. It caught fish and shellfish near shore and probably hauled out on rocks to rest."
+ },
+ {
+  "id": "imagotaria_downsi",
+  "commonName": "Imagotaria",
+  "scientificName": "Imagotaria downsi",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Squid"
+  ],
+  "sizeCm": 180,
+  "startingPopulation": 80,
+  "playable": true,
+  "model": "Models/Species/ImagotariaDownsi",
+  "mapStyle": "Swim",
+  "wingBeat": 0.5,
+  "wingRoot": 0.35,
+  "colonySize": 2,
+  "attack": 5,
+  "defense": 2,
+  "hp": 6,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.75
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.6
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.5
+   }
+  ],
+  "description": "An early walrus from the Late Miocene coast of California, about 1.8 m long and shaped much like a sea lion. It had no long tusks yet, only enlarged canine teeth, and it hunted fish with a normal seal-like bite rather than digging for clams. Males were much bigger than females, so walruses already fought over mates and territory."
+ },
+ {
+  "id": "pontolis_magnus",
+  "commonName": "Giant Walrus",
+  "scientificName": "Pontolis magnus",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Squid",
+   "Small animals"
+  ],
+  "sizeCm": 400,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/PontolisMagnus",
+  "mapStyle": "Swim",
+  "mapAttack": "Bite",
+  "colonySize": 1,
+  "attack": 8,
+  "defense": 4,
+  "hp": 12,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.6
+   }
+  ],
+  "description": "A giant walrus of the Late Miocene and Pliocene Pacific coast of North America, more than 4 m long and weighing about 2 to 4 tonnes, rivalling today's elephant seals. Its skull was twice the size of a modern walrus skull, but its canines were short instead of long tusks. It was a powerful predator of fish and other marine animals."
+ },
+ {
+  "id": "odobenus_rosmarus",
+  "commonName": "Walrus",
+  "scientificName": "Odobenus rosmarus",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater",
+   "Tundra"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Heterodont clam",
+   "Mussel",
+   "Sea snail",
+   "Polychaete"
+  ],
+  "sizeCm": 320,
+  "startingPopulation": 80,
+  "playable": true,
+  "model": "Models/Species/OdobenusRosmarus",
+  "mapStyle": "Swim",
+  "mapAttack": "Strike",
+  "mapDefense": "Mob",
+  "colonySize": 3,
+  "attack": 6,
+  "defense": 6,
+  "hp": 13,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.95
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.7
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   }
+  ],
+  "description": "A huge Arctic pinniped, up to about 3.5 m long and over a tonne, with a thick wrinkled hide, a blubber layer and long ivory tusks up to a metre long. It uses its stiff whiskers to find clams and other shellfish on the sea floor, and the tusks help it haul out onto ice and fight rivals. Herds can crowd by the thousands on ice floes."
+ },
+ {
+  "id": "zalophus_californianus",
+  "commonName": "California Sea Lion",
+  "scientificName": "Zalophus californianus",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Squid"
+  ],
+  "sizeCm": 220,
+  "startingPopulation": 150,
+  "playable": true,
+  "model": "Models/Species/ZalophusCalifornianus",
+  "mapStyle": "Swim",
+  "wingBeat": 0.5,
+  "wingRoot": 0.35,
+  "colonySize": 3,
+  "attack": 4,
+  "defense": 2,
+  "hp": 6,
+  "moves": 4,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.9
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.7
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "A fast, playful sea lion of the Pacific coast of North America, males about 2.2 m long with a bony crest on the forehead. It swims by flapping its long front flippers like wings and can turn sharply to chase fish and squid, and unlike true seals it can walk on land on all four flippers. Colonies gather noisily on beaches and rocks."
+ },
+ {
+  "id": "arctocephalus_pusillus",
+  "commonName": "Cape Fur Seal",
+  "scientificName": "Arctocephalus pusillus",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Squid"
+  ],
+  "sizeCm": 230,
+  "startingPopulation": 150,
+  "playable": true,
+  "model": "Models/Species/ArctocephalusPusillus",
+  "mapStyle": "Swim",
+  "wingBeat": 0.5,
+  "wingRoot": 0.35,
+  "colonySize": 3,
+  "attack": 3,
+  "defense": 3,
+  "hp": 6,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.85
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.7
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   }
+  ],
+  "description": "A fur seal of the cold, rich coasts of southern Africa and Australia, males about 2.3 m long. Unlike sea lions it has a pointed snout, large ear flaps and a dense double coat of fur that traps air and keeps it warm. It forages in the open sea for fish, squid and crustaceans and breeds in huge, crowded colonies."
+ },
+ {
+  "id": "mirounga_leonina",
+  "commonName": "Southern Elephant Seal",
+  "scientificName": "Mirounga leonina",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater",
+   "Tundra"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Squid"
+  ],
+  "sizeCm": 500,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/MiroungaLeonina",
+  "mapStyle": "Swim",
+  "mapSwim": "Tail",
+  "mapAttack": "Charge",
+  "colonySize": 1,
+  "attack": 7,
+  "defense": 5,
+  "hp": 15,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.9
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.3
+   }
+  ],
+  "description": "The largest living carnivoran: males reach about 5 m and several tonnes, with an inflatable trunk-like nose that gives the animal its name. It dives for squid and fish to depths of well over a kilometre and can stay under for up to two hours. Males fight bloody battles on the beaches to win harems of females."
+ },
+ {
+  "id": "leptonychotes_weddellii",
+  "commonName": "Weddell Seal",
+  "scientificName": "Leptonychotes weddellii",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater",
+   "Tundra"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bony fish",
+   "Squid"
+  ],
+  "sizeCm": 300,
+  "startingPopulation": 80,
+  "playable": true,
+  "model": "Models/Species/LeptonychotesWeddellii",
+  "mapStyle": "Swim",
+  "mapSwim": "Tail",
+  "colonySize": 2,
+  "attack": 4,
+  "defense": 3,
+  "hp": 10,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.95
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "lateral_line",
+    "expression": 0.2
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.7
+   }
+  ],
+  "description": "The southernmost mammal, living on Antarctic fast ice up to about 3 m long. It dives deeper than 500 m for 20 minutes or more to catch fish and squid, and keeps breathing holes open in the ice by rasping them with its teeth. Its thick blubber and fat body let it stay active in near-freezing water all winter."
+ },
+ {
+  "id": "lobodon_carcinophaga",
+  "commonName": "Crabeater Seal",
+  "scientificName": "Lobodon carcinophaga",
+  "kingdom": "Animalia",
+  "group": "Pinniped",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater",
+   "Tundra"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 240,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/LobodonCarcinophaga",
+  "mapStyle": "Swim",
+  "mapSwim": "Tail",
+  "colonySize": 3,
+  "attack": 3,
+  "defense": 2,
+  "hp": 7,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.7
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.9
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.8
+   }
+  ],
+  "description": "The most numerous large seal in the world, living on Antarctic pack ice and about 2.4 m long, though it eats krill and not crabs. Its teeth have complex lobed cusps that interlock to form a sieve, so it strains krill from the water like a small baleen whale. It is quick and agile on the ice and can gallop over it faster than most seals."
+ },
+ {
+  "id": "dugong_dugon",
+  "commonName": "Dugong",
+  "scientificName": "Dugong dugon",
+  "kingdom": "Animalia",
+  "group": "Sirenian",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 300,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/DugongDugon",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "attack": 2,
+  "defense": 3,
+  "hp": 8,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.7
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   }
+  ],
+  "description": "A sea cow of warm shallow seas from East Africa to Australia, about 3 m long and 250 to 400 kg, and the only living sirenian that is entirely marine. Its snout turns sharply downward so it can plough up seagrass roots, leaving visible feeding trails, and males have short tusks. It has a whale-like crescent tail fluke instead of the paddle tail of manatees."
+ },
+ {
+  "id": "hydrodamalis_gigas",
+  "commonName": "Steller's Sea Cow",
+  "scientificName": "Hydrodamalis gigas",
+  "kingdom": "Animalia",
+  "group": "Sirenian",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "SaltWater",
+   "Tundra"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 800,
+  "startingPopulation": 40,
+  "playable": true,
+  "model": "Models/Species/HydrodamalisGigas",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "attack": 1,
+  "defense": 7,
+  "hp": 15,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.95
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "endothermy",
+    "expression": 0.7
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.15
+   }
+  ],
+  "description": "A giant sea cow of the cold North Pacific, 8 to 9 m long and weighing up to 10 tonnes, with no teeth and tiny stub-like flippers. It floated at the surface grazing kelp and could not dive, and its thick bark-like skin protected it from ice and rocks. Hunters killed the last ones around 1768, only 27 years after Europeans discovered it."
+ },
+ {
+  "id": "halitherium_schinzii",
+  "commonName": "Halitherium",
+  "scientificName": "Halitherium schinzii",
+  "kingdom": "Animalia",
+  "group": "Sirenian",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 300,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/HalitheriumSchinzii",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "attack": 3,
+  "defense": 3,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.35
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "An Oligocene sea cow of the shallow North Sea and Rhine coast, about 3 m long. It had a moderately down-turned snout with strong tusks that dug seagrass rhizomes out of the mud, a streamlined body with paddle flippers and a broad tail, and no working hind legs. It is the sea cow that early scientists first learned from, and thick dense ribs kept it low in the water."
+ },
+ {
+  "id": "protosiren_fraasi",
+  "commonName": "Protosiren",
+  "scientificName": "Protosiren fraasi",
+  "kingdom": "Animalia",
+  "group": "Sirenian",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 250,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/ProtosirenFraasi",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "attack": 2,
+  "defense": 3,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.7
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   }
+  ],
+  "description": "A middle Eocene sea cow from the warm shores of the Tethys Sea in Egypt, about 2.5 m long. It was a step beyond the walking sea cows: its snout was already bent downward and its legs were reduced to small, weak hind limbs, so it swam with its tail and paddle-like forelimbs. It grazed seagrass and plants in coastal waters."
+ },
+ {
+  "id": "sobrarbesiren_cardieli",
+  "commonName": "Sobrarbesiren",
+  "scientificName": "Sobrarbesiren cardieli",
+  "kingdom": "Animalia",
+  "group": "Sirenian",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 270,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/SobrarbesirenCardieli",
+  "mapStyle": "Ground",
+  "mapLegs": 4,
+  "colonySize": 2,
+  "mapDefense": "Brace",
+  "attack": 2,
+  "defense": 3,
+  "hp": 7,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.45
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   }
+  ],
+  "description": "A sea cow from the middle Eocene of the Spanish Pyrenees, about 47 million years ago and 2.7 m long, with a heavy body and a gently down-turned snout. Its hind legs were short but still present, so it could move around in shallow water like a hippo and also swim well. It lived on the Atlantic edge of Europe, the oldest sea cow found there."
+ },
+ {
+  "id": "prorastomus_sirenoides",
+  "commonName": "Prorastomus",
+  "scientificName": "Prorastomus sirenoides",
+  "kingdom": "Animalia",
+  "group": "Sirenian",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Wetland",
+   "FreshWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 150,
+  "startingPopulation": 120,
+  "playable": true,
+  "model": "Models/Species/ProrastomusSirenoides",
+  "mapStyle": "Ground",
+  "mapLegs": 4,
+  "colonySize": 2,
+  "attack": 2,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.35
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.7
+   }
+  ],
+  "description": "One of the oldest known sea cows, from the middle Eocene of Jamaica, about 1.5 m long. It looked like a long-snouted pig on four legs and spent most of its time on land or wading in swamps, feeding on water plants and soft vegetation. It had no tail fluke and shows what the ancestors of the manatees and dugongs looked like."
+ },
+ {
+  "id": "trichechus_inunguis",
+  "commonName": "Amazonian Manatee",
+  "scientificName": "Trichechus inunguis",
+  "kingdom": "Animalia",
+  "group": "Sirenian",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 280,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/TrichechusInunguis",
+  "mapStyle": "Swim",
+  "colonySize": 1,
+  "attack": 1,
+  "defense": 2,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.8
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   }
+  ],
+  "description": "The only sea cow that lives entirely in fresh water, found in the Amazon basin and its blackwater and whitewater rivers. It is smaller and darker than its coastal relatives, usually under 2.8 m, with no nails on its flippers and often a pale pink or white patch on its chest. Like other manatees its back teeth are replaced from behind throughout life as the front ones wear down from a diet of floating and submerged water plants."
+ }
+]

@@ -1,0 +1,509 @@
+[
+  {
+    "id": "microdocodon_gracilis",
+    "commonName": "Microdocodon",
+    "scientificName": "Microdocodon gracilis",
+    "kingdom": "Animalia",
+    "group": "Early mammaliaform",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "Rainforest",
+      "Wetland"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Early beetle",
+      "Beetle",
+      "Cockroach",
+      "Bristletail",
+      "Silverfish"
+    ],
+    "sizeCm": 15,
+    "startingPopulation": 4000,
+    "playable": true,
+    "model": "Models/Species/MicrodocodonGracilis",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.26,
+    "colonySize": 5,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.8
+      },
+      {
+        "gene": "endothermy",
+        "expression": 0.5
+      }
+    ],
+    "description": "One of the smallest mammaliaforms known from a complete skeleton, weighing only about 9 grams, from Middle Jurassic lake-forest deposits in Inner Mongolia about 165 million years old. Its fossil preserves a saddle-shaped hyoid bone in the throat almost identical to that of living mammals, the earliest evidence of a mammal-style swallow. It likely hunted tiny insects in the leaf litter, breeding fast to make up for its minute size."
+  },
+  {
+    "id": "arboroharamiya_jenkinsi",
+    "commonName": "Arboroharamiya",
+    "scientificName": "Arboroharamiya jenkinsi",
+    "kingdom": "Animalia",
+    "group": "Early mammaliaform",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect",
+      "Beetle"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 30,
+    "startingPopulation": 700,
+    "playable": true,
+    "model": "Models/Species/ArboroharamiyaJenkinsi",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.35,
+    "colonySize": 3,
+    "mapDefense": "Hide",
+    "attack": 1,
+    "defense": 2,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "climbing",
+        "expression": 0.8
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      }
+    ],
+    "description": "The largest known haramiyid, an early side branch of mammal relatives, from Middle-to-Late Jurassic forest deposits in Hebei, China, about 160 million years ago and weighing around 350 grams. Long curved fingers and a long tail, perhaps gripping, show it lived in the trees rather than on the ground like its relative Megaconus. Its complex cheek teeth, oddly like those of the much later rodent-like multituberculates, suggest it ate both seeds and insects."
+  },
+  {
+    "id": "haramiyavia_clemmenseni",
+    "commonName": "Haramiyavia",
+    "scientificName": "Haramiyavia clemmenseni",
+    "kingdom": "Animalia",
+    "group": "Early mammaliaform",
+    "firstAge": "Triassic",
+    "lastAge": "Triassic",
+    "habitats": [
+      "Plain",
+      "Wetland"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Early beetle",
+      "Cockroach",
+      "Bristletail",
+      "Silverfish"
+    ],
+    "sizeCm": 16,
+    "startingPopulation": 2000,
+    "playable": true,
+    "model": "Models/Species/HaramiyaviaClemmenseni",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.28,
+    "colonySize": 4,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.6
+      },
+      {
+        "gene": "endothermy",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.7
+      }
+    ],
+    "description": "One of the earliest known mammal relatives with complex, multi-cusped chewing teeth, from latest Triassic river-plain deposits in East Greenland about 205 million years old. Known mainly from its jaws, it already had two rows of cusps on each molar for grinding rather than simply shearing, a dental design later refined by the haramiyidans and the multituberculates. It was probably a small, ground-living insect hunter, among the oldest animals known to chew its food rather than bolt it down whole."
+  },
+  {
+    "id": "eomaia_scansoria",
+    "commonName": "Eomaia",
+    "scientificName": "Eomaia scansoria",
+    "kingdom": "Animalia",
+    "group": "Eutherian mammal",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect"
+    ],
+    "sizeCm": 10,
+    "startingPopulation": 2500,
+    "playable": true,
+    "model": "Models/Species/EomaiaScansoria",
+    "mapStyle": "Ground",
+    "mapDefense": "Scatter",
+    "mapLegs": 2,
+    "mapHip": 0.3,
+    "colonySize": 3,
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "climbing",
+        "expression": 0.8
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      }
+    ],
+    "description": "A shrew-sized mammal about 10 cm long and 20-25 grams, from Early Cretaceous forest deposits in Liaoning, China, about 125 million years ago. Its long, curved claws and flexible wrist and ankle bones mark it as a skilled climber, and it is the oldest and most complete fossil of a placental-line mammal, close to the root of the group that includes almost all living mammals. It hunted insects among the branches while feathered dinosaurs still ruled the forest floor below."
+  },
+  {
+    "id": "onychonycteris_finneyi",
+    "commonName": "Onychonycteris",
+    "scientificName": "Onychonycteris finneyi",
+    "kingdom": "Animalia",
+    "group": "Bat",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Rainforest",
+      "FreshWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Butterfly",
+      "Fly"
+    ],
+    "sizeCm": 14,
+    "startingPopulation": 1500,
+    "playable": true,
+    "model": "Models/Species/OnychonycterisFinneyi",
+    "mapStyle": "Swarm",
+    "colonySize": 6,
+    "wingBeat": 6,
+    "wingRoot": 0.13,
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.55
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.6
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      }
+    ],
+    "description": "The most primitive bat known, from early Eocene lake-forest deposits in Wyoming's Green River Formation about 52.5 million years ago, roughly the size of a large living insect-eating bat. Unlike every other known bat it kept a hooked claw on all five fingers of each wing, not just the thumb, for clambering about branches when not flying. Its inner ear was too small for echolocation, showing that bats took to the air before they learned to find their way and their prey by sound."
+  },
+  {
+    "id": "pteropus_vampyrus",
+    "commonName": "Large Flying Fox",
+    "scientificName": "Pteropus vampyrus",
+    "kingdom": "Animalia",
+    "group": "Bat",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 30,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/PteropusVampyrus",
+    "mapStyle": "Swarm",
+    "colonySize": 8,
+    "wingBeat": 4,
+    "wingRoot": 0.17,
+    "attack": 1,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.7
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.8
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.6
+      }
+    ],
+    "description": "The bat with the longest wingspan alive, up to 1.5 metres, a fox-faced fruit bat of Southeast Asian forests weighing up to 1.1 kg. Unlike other bats it cannot echolocate, instead finding ripening fruit and flowers by sight and smell with its large eyes and keen nose. It roosts by day in enormous, noisy colonies of thousands hanging from forest trees, and despite probably arising millions of years earlier its genus has almost no fossil record older than the last ice age."
+  },
+  {
+    "id": "rhinolophus_ferrumequinum",
+    "commonName": "Greater Horseshoe Bat",
+    "scientificName": "Rhinolophus ferrumequinum",
+    "kingdom": "Animalia",
+    "group": "Bat",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Hill",
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Moth",
+      "Beetle",
+      "Fly"
+    ],
+    "sizeCm": 10,
+    "startingPopulation": 5000,
+    "playable": true,
+    "model": "Models/Species/RhinolophusFerrumequinum",
+    "mapStyle": "Swarm",
+    "colonySize": 8,
+    "wingBeat": 7,
+    "wingRoot": 0.1,
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.8
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.9
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.2
+      }
+    ],
+    "description": "A cave-roosting insect hunter of Europe, North Africa and Asia, about 6-7 cm long with a wingspan of up to 40 cm. Its horseshoe-shaped nose leaf focuses an ultrasonic call beamed out through the nostrils rather than the mouth, letting it track moths and beetles at night with far more precision than bats that simply call from an open jaw. It roosts hanging free by its feet in large colonies, wrapping its wings fully around its body like a cloak."
+  },
+  {
+    "id": "eomanis_waldi",
+    "commonName": "Eomanis",
+    "scientificName": "Eomanis waldi",
+    "kingdom": "Animalia",
+    "group": "Pangolin",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Ant",
+      "Termite",
+      "Insect",
+      "Social insect"
+    ],
+    "mainDiet": "Carnivore",
+    "sizeCm": 50,
+    "startingPopulation": 600,
+    "playable": true,
+    "model": "Models/Species/EomanisWaldi",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.45,
+    "colonySize": 2,
+    "mapDefense": "Hide",
+    "attack": 2,
+    "defense": 5,
+    "hp": 5,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.5
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.6
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.3
+      }
+    ],
+    "description": "The oldest known true pangolin, from middle Eocene forest deposits at Messel, Germany, about 47 million years ago and about 50 cm long. Unlike its scaleless relatives it already carried overlapping keratin scales, though preserved stomach contents show it still ate some plant matter alongside insects, not yet the strict ant-and-termite specialist its living relatives became. One of the most completely preserved fossil mammals known, it even preserves traces of its last meal."
+  },
+  {
+    "id": "patriomanis_americana",
+    "commonName": "Patriomanis",
+    "scientificName": "Patriomanis americana",
+    "kingdom": "Animalia",
+    "group": "Pangolin",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Ant",
+      "Termite",
+      "Insect",
+      "Social insect"
+    ],
+    "sizeCm": 70,
+    "startingPopulation": 500,
+    "playable": true,
+    "model": "Models/Species/PatriomanisAmericana",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.42,
+    "colonySize": 2,
+    "mapDefense": "Hide",
+    "attack": 2,
+    "defense": 5,
+    "hp": 5,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "climbing",
+        "expression": 0.7
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.5
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.6
+      }
+    ],
+    "description": "The only pangolin ever found in the Americas, from latest Eocene deposits in Wyoming and Montana about 34 million years ago, roughly the size of a living pangolin. Long digits and a gripping tail suggest it lived in the trees, and its jaw could open wider than any pangolin alive today to help it raid ant and termite nests. Known from several nearly complete skeletons, it is one of the best-preserved fossil mammals of its age, but its whole lineage later died out in the New World."
+  },
+  {
+    "id": "manis_palaeojavanica",
+    "commonName": "Asian Giant Pangolin",
+    "scientificName": "Manis palaeojavanica",
+    "kingdom": "Animalia",
+    "group": "Pangolin",
+    "firstAge": "Quaternary",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Rainforest",
+      "Wetland"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Ant",
+      "Termite",
+      "Social insect"
+    ],
+    "tags": [
+      "Burrower"
+    ],
+    "sizeCm": 250,
+    "startingPopulation": 100,
+    "playable": true,
+    "model": "Models/Species/ManisPalaeojavanica",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.33,
+    "colonySize": 1,
+    "mapDefense": "Hide",
+    "attack": 2,
+    "defense": 10,
+    "hp": 9,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.95
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.5
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.7
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      }
+    ],
+    "description": "The largest pangolin that ever lived, up to 2.5 metres long and around 100 kg, roaming the forests of Southeast Asia into the last Ice Age. Like its living relatives it tore open ant and termite nests with huge claws and, when threatened, rolled into an armoured ball of overlapping scales too big and tough for most predators to open. It survived on Borneo until as recently as about 42,000-47,000 years ago, one of the last giant mammals of the Pleistocene tropics to disappear."
+  }
+]

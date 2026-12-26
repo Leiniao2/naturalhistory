@@ -1,0 +1,18 @@
+{
+ "Wolf spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod','Spider']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Lycosidae'"
+ },
+ "Funnel weaver spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod','Spider']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Agelenidae'"
+ },
+ "Net-casting spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod','Spider']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Deinopidae'"
+ },
+ "Spitting spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod','Spider']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Scytodidae'"
+ }
+}

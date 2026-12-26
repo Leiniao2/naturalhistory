@@ -1715,6 +1715,80 @@
     "shallowSea": true
    },
    "why": "The one shallowSea item (disasterResist dropped: diapause holds global)"
+  },
+  "blowhole": {
+   "at": [
+    "River"
+   ],
+   "effects": {
+    "disasterResist": 0.2
+   },
+   "why": "River dolphins and manatees breathe this way far from the sea's surf and swell"
+  },
+  "baleen_plates": {
+   "at": [
+    "SaltWater"
+   ],
+   "effects": {
+    "freeHunt": true
+   },
+   "why": "A baleen whale filters continuously as it swims, no separate strike needed"
+  },
+  "water_vascular_system": {
+   "at": [
+    "Seabed"
+   ],
+   "bonus": {
+    "hp": 2
+   },
+   "why": "Tube feet grip best working the seabed"
+  },
+  "bipedal_gait": {
+   "at": [
+    "Savanna",
+    "Plain"
+   ],
+   "effects": {
+    "evolveDiscount": 0.05
+   },
+   "why": "Freed hands and long strides pay off crossing open ground"
+  },
+  "flippers": {
+   "at": [
+    "SaltWater"
+   ],
+   "bonus": {
+    "moves": 1
+   },
+   "why": "A paddled limb is a new way of getting about only in open water"
+  },
+  "hooves": {
+   "at": [
+    "Plain",
+    "Steppe"
+   ],
+   "bonus": {
+    "moves": 1
+   },
+   "why": "A hard, single toe is built for running on open, firm ground"
+  },
+  "tusks": {
+   "at": [
+    "Wetland"
+   ],
+   "bonus": {
+    "attack": 1
+   },
+   "why": "Tusks dig and fight in soft, wet ground; elsewhere just a tooth"
+  },
+  "retractable_claws": {
+   "at": [
+    "Savanna"
+   ],
+   "bonus": {
+    "attack": 1
+   },
+   "why": "Kept sharp for the stalk and ambush of open grassland"
   }
  },
  "ethology": {

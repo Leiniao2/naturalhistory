@@ -1,0 +1,680 @@
+[
+  {
+    "id": "platypterygius_australis",
+    "commonName": "Platypterygius",
+    "scientificName": "Platypterygius australis",
+    "kingdom": "Animalia",
+    "group": "Ichthyosaur",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Cephalopod",
+      "Belemnite",
+      "Ammonoid",
+      "Sea turtle",
+      "Avialan"
+    ],
+    "sizeCm": 700,
+    "startingPopulation": 20,
+    "playable": true,
+    "model": "Models/Species/Platypterygius",
+    "mapStyle": "Swim",
+    "colonySize": 1,
+    "mapAttack": "Bite",
+    "attack": 7,
+    "defense": 4,
+    "hp": 9,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.75
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      }
+    ],
+    "description": "One of the very last ichthyosaurs, up to about 7 metres long, living in seas around the world from about 113 to 94 million years ago. It had a long, toothed snout and broad flippers built from many rows of small bones. Stomach contents show it ate fish, hatchling sea turtles and even small birds, and it vanished around the Cenomanian-Turonian oceanic anoxic event."
+  },
+  {
+    "id": "chaohusaurus_geishanensis",
+    "commonName": "Chaohusaurus",
+    "scientificName": "Chaohusaurus geishanensis",
+    "kingdom": "Animalia",
+    "group": "Ichthyosauriform",
+    "firstAge": "Triassic",
+    "lastAge": "Triassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Crustacean",
+      "Cephalopod",
+      "Early bivalve"
+    ],
+    "sizeCm": 80,
+    "startingPopulation": 600,
+    "playable": true,
+    "model": "Models/Species/Chaohusaurus",
+    "mapStyle": "Swim",
+    "colonySize": 5,
+    "mapUndulate": true,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 1,
+    "hp": 4,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.3
+      },
+      {
+        "gene": "lateral_line",
+        "expression": 0.4
+      }
+    ],
+    "description": "One of the oldest ichthyosaur relatives, only about 0.7 to 1 metre long, from the Early Triassic seas of China just after the end-Permian extinction. It still looked like a long lizard, with five fingers and toes, and swam by wriggling its whole body. Its rounded back teeth could crush shellfish, and a fossil mother holding embryos shows that it already gave birth to live young."
+  },
+  {
+    "id": "utatsusaurus_hataii",
+    "commonName": "Utatsusaurus",
+    "scientificName": "Utatsusaurus hataii",
+    "kingdom": "Animalia",
+    "group": "Ichthyosaur",
+    "firstAge": "Triassic",
+    "lastAge": "Triassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Cephalopod"
+    ],
+    "sizeCm": 280,
+    "startingPopulation": 150,
+    "playable": true,
+    "model": "Models/Species/Utatsusaurus",
+    "mapStyle": "Swim",
+    "colonySize": 2,
+    "mapUndulate": true,
+    "mapAttack": "Bite",
+    "attack": 3,
+    "defense": 2,
+    "hp": 6,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.55
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.65
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.45
+      }
+    ],
+    "description": "One of the earliest true ichthyosaurs, about 2.5 to 3 metres long, found in Japan and British Columbia in rocks about 250 million years old. It had a long, slim, eel-like body, small paddles and a long low tail fin, with no dorsal fin yet. It swam with S-shaped body waves and caught fish with small, robust teeth."
+  },
+  {
+    "id": "shastasaurus_pacificus",
+    "commonName": "Shastasaurus",
+    "scientificName": "Shastasaurus pacificus",
+    "kingdom": "Animalia",
+    "group": "Ichthyosaur",
+    "firstAge": "Triassic",
+    "lastAge": "Triassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Cephalopod",
+      "Bony fish"
+    ],
+    "sizeCm": 800,
+    "startingPopulation": 25,
+    "playable": true,
+    "model": "Models/Species/Shastasaurus",
+    "mapStyle": "Swim",
+    "colonySize": 1,
+    "mapAttack": "Snap",
+    "attack": 5,
+    "defense": 3,
+    "hp": 11,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.55
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      },
+      {
+        "gene": "lateral_line",
+        "expression": 0.4
+      }
+    ],
+    "description": "A large Late Triassic ichthyosaur of about 8 metres from California, very slim for its length, with a short, narrow, almost toothless snout and long, narrow flippers. It had no dorsal fin. It probably swallowed soft prey such as squid-like cephalopods and small fish whole, rather than biting them."
+  },
+  {
+    "id": "platecarpus_tympaniticus",
+    "commonName": "Platecarpus",
+    "scientificName": "Platecarpus tympaniticus",
+    "kingdom": "Animalia",
+    "group": "Mosasaur",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Squid",
+      "Ammonoid",
+      "Cephalopod"
+    ],
+    "sizeCm": 560,
+    "startingPopulation": 60,
+    "playable": true,
+    "model": "Models/Species/Platecarpus",
+    "mapStyle": "Swim",
+    "colonySize": 1,
+    "mapAttack": "Bite",
+    "attack": 6,
+    "defense": 3,
+    "hp": 7,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.8
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.75
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.55
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      }
+    ],
+    "description": "A sleek, fast mosasaur about 5.5 metres long from the Late Cretaceous seas of North America, about 84 to 81 million years ago. It had a short skull with small conical teeth, long flippers and a long tail with a big fluke. A famous specimen shows skin scales, windpipe rings and fish in its gut, and it hunted medium-sized fish and probably squid and ammonites."
+  },
+  {
+    "id": "clidastes_propython",
+    "commonName": "Clidastes",
+    "scientificName": "Clidastes propython",
+    "kingdom": "Animalia",
+    "group": "Mosasaur",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Squid",
+      "Cephalopod"
+    ],
+    "sizeCm": 300,
+    "startingPopulation": 100,
+    "playable": true,
+    "model": "Models/Species/Clidastes",
+    "mapStyle": "Swim",
+    "colonySize": 2,
+    "mapUndulate": true,
+    "mapAttack": "Bite",
+    "attack": 4,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.7
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      }
+    ],
+    "description": "A small, slender early mosasaur of 2 to 4 metres, with a few larger individuals up to 6 metres, from shallow seas of the Late Cretaceous, about 85 to 70 million years ago. It was one of the first mosasaurs fully adapted to the sea, but its tail fin was still small, so it swam with eel-like waves of its body. It hunted fish and squid-like animals in shallow water."
+  },
+  {
+    "id": "globidens_dakotensis",
+    "commonName": "Globidens",
+    "scientificName": "Globidens dakotensis",
+    "kingdom": "Animalia",
+    "group": "Mosasaur",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Inoceramid",
+      "Heteromorph ammonite",
+      "Ammonoid",
+      "Sea snail",
+      "Pteriomorph bivalve"
+    ],
+    "sizeCm": 550,
+    "startingPopulation": 40,
+    "playable": true,
+    "model": "Models/Species/Globidens",
+    "mapStyle": "Swim",
+    "colonySize": 1,
+    "mapAttack": "Bite",
+    "attack": 7,
+    "defense": 5,
+    "hp": 9,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.2
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.55
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      }
+    ],
+    "description": "A stocky mosasaur of about 5 to 6 metres whose teeth were blunt, rounded knobs rather than sharp cones, from the Late Cretaceous seas of every continent except the poles. Those grinding teeth crushed thick shells, and a South Dakota specimen had the broken shells of inoceramid clams in its stomach. It was a shellfish specialist with a deep, powerful skull."
+  },
+  {
+    "id": "plotosaurus_bennisoni",
+    "commonName": "Plotosaurus",
+    "scientificName": "Plotosaurus bennisoni",
+    "kingdom": "Animalia",
+    "group": "Mosasaur",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Squid",
+      "Cephalopod"
+    ],
+    "sizeCm": 700,
+    "startingPopulation": 25,
+    "playable": true,
+    "model": "Models/Species/Plotosaurus",
+    "mapStyle": "Swim",
+    "colonySize": 1,
+    "mapAttack": "Charge",
+    "attack": 8,
+    "defense": 3,
+    "hp": 8,
+    "moves": 4,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.95
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.65
+      },
+      {
+        "gene": "lateral_line",
+        "expression": 0.4
+      }
+    ],
+    "description": "The most fish-like mosasaur, up to about 7 metres long, from the open Pacific seas of California at the very end of the Cretaceous, about 70 to 66 million years ago. Its body was a smooth torpedo, its flippers narrow, its tail stiffened by fused vertebrae and ended in a large upright crescent fluke. It converged on ichthyosaurs and tuna, and cruised and sprinted after fish in open water."
+  },
+  {
+    "id": "tethysaurus_nopcsai",
+    "commonName": "Tethysaurus",
+    "scientificName": "Tethysaurus nopcsai",
+    "kingdom": "Animalia",
+    "group": "Mosasaur",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Cephalopod"
+    ],
+    "sizeCm": 280,
+    "startingPopulation": 150,
+    "playable": true,
+    "model": "Models/Species/Tethysaurus",
+    "mapStyle": "Swim",
+    "colonySize": 2,
+    "mapUndulate": true,
+    "mapAttack": "Bite",
+    "attack": 3,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.65
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.65
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      }
+    ],
+    "description": "A slim, long-snouted early mosasaur of under 3 metres from the Tethys seaway off Morocco, about 93 to 90 million years ago. It sits near the base of the mosasaur family tree, with a small tail fluke and relatively long limbs. It was an agile fish-eater of warm shallow seas."
+  },
+  {
+    "id": "dallasaurus_turneri",
+    "commonName": "Dallasaurus",
+    "scientificName": "Dallasaurus turneri",
+    "kingdom": "Animalia",
+    "group": "Mosasaur",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "SaltWater",
+      "Wetland"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Crustacean",
+      "Small animals"
+    ],
+    "sizeCm": 100,
+    "startingPopulation": 500,
+    "playable": true,
+    "model": "Models/Species/Dallasaurus",
+    "mapStyle": "Swim",
+    "colonySize": 3,
+    "mapUndulate": true,
+    "mapAttack": "Bite",
+    "mapDefense": "Hide",
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.4
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.3
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      }
+    ],
+    "description": "A tiny, one-metre mosasaur from the Turonian sea of Texas, about 92 million years ago, and one of the most primitive known. Its limbs were still leg-like rather than paddles, so it was probably semi-aquatic and could still crawl out onto shores. It was a small coastal hunter of fish and other little animals."
+  },
+  {
+    "id": "pistosaurus_longaevus",
+    "commonName": "Pistosaurus",
+    "scientificName": "Pistosaurus longaevus",
+    "kingdom": "Animalia",
+    "group": "Sauropterygian",
+    "firstAge": "Triassic",
+    "lastAge": "Triassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Cephalopod"
+    ],
+    "sizeCm": 300,
+    "startingPopulation": 60,
+    "playable": true,
+    "model": "Models/Species/Pistosaurus",
+    "mapStyle": "Swim",
+    "colonySize": 1,
+    "mapAttack": "Snap",
+    "wingBeat": 0.35,
+    "wingRoot": 0.3,
+    "attack": 4,
+    "defense": 3,
+    "hp": 7,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.6
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      },
+      {
+        "gene": "lateral_line",
+        "expression": 0.4
+      }
+    ],
+    "description": "A 3-metre marine reptile of the Middle Triassic seas of Germany and France, about 242 million years ago, and the best known link between nothosaurs and true plesiosaurs. It had a nothosaur-like body but a stiff trunk, paddle-shaped limbs used for underwater flight, and a plesiosaur-like skull with sharp teeth. It hunted fish."
+  },
+  {
+    "id": "thalassiodracon_hawkinsii",
+    "commonName": "Thalassiodracon",
+    "scientificName": "Thalassiodracon hawkinsii",
+    "kingdom": "Animalia",
+    "group": "Plesiosaur",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Early teleost",
+      "Bony fish",
+      "Belemnite",
+      "Cephalopod"
+    ],
+    "sizeCm": 150,
+    "startingPopulation": 150,
+    "playable": true,
+    "model": "Models/Species/Thalassiodracon",
+    "mapStyle": "Swim",
+    "colonySize": 2,
+    "mapAttack": "Snap",
+    "wingBeat": 0.4,
+    "wingRoot": 0.36,
+    "attack": 3,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "swimming_speed",
+        "expression": 0.7
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.65
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.8
+      }
+    ],
+    "description": "One of the earliest plesiosaurs, only about 1.5 metres long, from the Lower Lias of Somerset, England, about 200 million years ago, just at the start of the Jurassic. Its neck was shorter than in later long-necked plesiosaurs and its skull large, with big eyes for seeing in dim water. It chased fish and squid-like animals using four paddle flippers."
+  },
+  {
+    "id": "rhomaleosaurus_cramptoni",
+    "commonName": "Rhomaleosaurus",
+    "scientificName": "Rhomaleosaurus cramptoni",
+    "kingdom": "Animalia",
+    "group": "Plesiosaur",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Ichthyosaur",
+      "Plesiosaur",
+      "Ammonoid",
+      "Belemnite",
+      "Bony fish",
+      "Marine reptile"
+    ],
+    "sizeCm": 700,
+    "startingPopulation": 15,
+    "playable": true,
+    "model": "Models/Species/Rhomaleosaurus",
+    "mapStyle": "Swim",
+    "colonySize": 1,
+    "mapAttack": "Bite",
+    "wingBeat": 0.35,
+    "wingRoot": 0.4,
+    "attack": 9,
+    "defense": 5,
+    "hp": 11,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.75
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      }
+    ],
+    "description": "A 7-metre short-necked plesiosaur of the Early Jurassic seas of England, about 183 million years ago, with a huge head, a broad rounded snout and big conical teeth. Passages in its skull let water flow past scent organs, so it could smell prey while swimming like a shark. It preyed on ichthyosaurs, ammonites and other plesiosaurs."
+  },
+  {
+    "id": "sphenodon_punctatus",
+    "commonName": "Tuatara",
+    "scientificName": "Sphenodon punctatus",
+    "kingdom": "Animalia",
+    "group": "Rhynchocephalian",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest",
+      "Hill"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Beetle",
+      "Cricket",
+      "Land snail",
+      "Insect",
+      "Small animals"
+    ],
+    "sizeCm": 60,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/Sphenodon",
+    "mapStyle": "Ground",
+    "colonySize": 3,
+    "mapDefense": "Hide",
+    "attack": 3,
+    "defense": 3,
+    "hp": 7,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.8
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.6
+      },
+      {
+        "gene": "hibernation",
+        "expression": 0.4
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      }
+    ],
+    "description": "The tuatara, the only living member of an ancient reptile order that flourished in the age of dinosaurs, about 50 to 60 centimetres long and living only in New Zealand. It looks like a spiny lizard, with a crest down its back and a pale third eye on top of the head in youngsters. It is active at cool night temperatures, grows slowly, lives for a century or more, and eats beetles, crickets, snails and even seabird chicks, sharing burrows with petrels."
+  }
+]

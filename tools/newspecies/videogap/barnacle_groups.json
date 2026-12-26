@@ -1,0 +1,10 @@
+{
+ "Barnacle": {
+  "tags": "ART+['Crustacean']",
+  "path": "PANCRUST + '/Multicrustacea/Hexanauplia/Thecostraca/Cirripedia'"
+ },
+ "Copepod": {
+  "tags": "ART+['Crustacean']",
+  "path": "PANCRUST + '/Multicrustacea/Hexanauplia/Copepoda'"
+ }
+}

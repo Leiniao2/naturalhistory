@@ -1,0 +1,687 @@
+[
+  {
+    "id": "archicebus_achilles",
+    "commonName": "Archicebus",
+    "scientificName": "Archicebus achilles",
+    "kingdom": "Animalia",
+    "group": "Primate",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect"
+    ],
+    "sizeCm": 8,
+    "startingPopulation": 800,
+    "playable": true,
+    "model": "Models/Species/ArchicebusAchilles",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.5,
+    "colonySize": 3,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "climbing",
+        "expression": 0.8
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.5
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      }
+    ],
+    "description": "The oldest known primate skeleton: a mouse-sized, day-active animal of 20-30 g from the early Eocene of central China. It had a long tail, big forward-facing eyes and sharp-crested teeth for catching insects, and ran along branches on all fours. It sits near the split between tarsiers and monkeys."
+  },
+  {
+    "id": "eosimias_sinensis",
+    "commonName": "Eosimias",
+    "scientificName": "Eosimias sinensis",
+    "kingdom": "Animalia",
+    "group": "Primate",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 12,
+    "startingPopulation": 700,
+    "playable": true,
+    "model": "Models/Species/EosimiasSinensis",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.52,
+    "colonySize": 3,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "climbing",
+        "expression": 0.8
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "nectar_feeding",
+        "expression": 0.4
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      }
+    ],
+    "description": "A tiny early monkey-like primate of 70-140 g from the Eocene of China, about the size of a pygmy marmoset. It ate insects and nectar in the trees and had small upright front teeth like those of monkeys, a clue that the monkey and ape lineage may have begun in Asia."
+  },
+  {
+    "id": "carlito_syrichta",
+    "commonName": "Philippine Tarsier",
+    "scientificName": "Carlito syrichta",
+    "kingdom": "Animalia",
+    "group": "Primate",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect"
+    ],
+    "sizeCm": 13,
+    "startingPopulation": 600,
+    "playable": true,
+    "model": "Models/Species/CarlitoSyrichta",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.45,
+    "mapGait": "Hop",
+    "colonySize": 3,
+    "mapAttack": "Pounce",
+    "mapDefense": "Scatter",
+    "attack": 3,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "vision_acuity",
+        "expression": 1.0
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.8
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.4
+      }
+    ],
+    "description": "A hand-sized hunter of Philippine forests, about 130 g. Each of its huge eyes is as big as its brain and cannot turn, so it swivels its head almost all the way round, and its long ankle bones let it leap 3 m between trunks. At night it snatches insects with both hands."
+  },
+  {
+    "id": "macaca_fuscata",
+    "commonName": "Japanese Macaque",
+    "scientificName": "Macaca fuscata",
+    "kingdom": "Animalia",
+    "group": "Primate",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Hill",
+      "Mountain",
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 57,
+    "startingPopulation": 400,
+    "playable": true,
+    "model": "Models/Species/MacacaFuscata",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.49,
+    "colonySize": 3,
+    "mapDefense": "Mob",
+    "attack": 4,
+    "defense": 2,
+    "hp": 7,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.8
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.7
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.6
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.4
+      }
+    ],
+    "description": "A stocky monkey with thick grey-brown fur, a bare red face and a stub tail, living farther north than any other non-human primate, in the snowy forests of Japan. It lives in troops, eats fruit, seeds, leaves and insects, and in cold winters bathes in hot springs."
+  },
+  {
+    "id": "hylobates_lar",
+    "commonName": "Lar Gibbon",
+    "scientificName": "Hylobates lar",
+    "kingdom": "Animalia",
+    "group": "Primate",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 50,
+    "startingPopulation": 500,
+    "playable": true,
+    "model": "Models/Species/HylobatesLar",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.53,
+    "colonySize": 3,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 1,
+    "hp": 5,
+    "moves": 4,
+    "genes": [
+      {
+        "gene": "climbing",
+        "expression": 1.0
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.6
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.3
+      }
+    ],
+    "description": "A slender, tailless ape of Southeast Asian rainforest, about 5.5 kg, with arms far longer than its legs. It swings hand over hand beneath branches and leaps across gaps of several metres. Pairs defend territories and sing duets at dawn, living mainly on fruit and leaves."
+  },
+  {
+    "id": "cebuella_pygmaea",
+    "commonName": "Pygmy Marmoset",
+    "scientificName": "Cebuella pygmaea",
+    "kingdom": "Animalia",
+    "group": "Primate",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 14,
+    "startingPopulation": 700,
+    "playable": true,
+    "model": "Models/Species/CebuellaPygmaea",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.52,
+    "colonySize": 3,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.9
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.5
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.6
+      }
+    ],
+    "description": "The smallest true monkey, about 14 cm long and 100 g, living in the lower layers of Amazon forests. It gnaws holes in bark with its lower front teeth and feeds on the sap that oozes out, along with insects. It clings upright to trunks with claw-like nails and lives in small family groups."
+  },
+  {
+    "id": "microcebus_berthae",
+    "commonName": "Madame Berthe's Mouse Lemur",
+    "scientificName": "Microcebus berthae",
+    "kingdom": "Animalia",
+    "group": "Lemur",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 9,
+    "startingPopulation": 800,
+    "playable": true,
+    "model": "Models/Species/MicrocebusBerthae",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.49,
+    "colonySize": 3,
+    "mapDefense": "Hide",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "omnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.9
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.8
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.7
+      }
+    ],
+    "description": "The smallest living primate, about 9 cm long without its tail and 30 g. This nocturnal mouse lemur of the dry forests of western Madagascar sleeps in tangles of vines and hunts insects and small geckos, besides eating fruit, flowers and gum."
+  },
+  {
+    "id": "lemur_catta",
+    "commonName": "Ring-tailed Lemur",
+    "scientificName": "Lemur catta",
+    "kingdom": "Animalia",
+    "group": "Lemur",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Savanna",
+      "Hill"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 42,
+    "startingPopulation": 400,
+    "playable": true,
+    "model": "Models/Species/LemurCatta",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.3,
+    "mapGait": "Run",
+    "colonySize": 3,
+    "mapDefense": "Mob",
+    "attack": 3,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.7
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.7
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.5
+      }
+    ],
+    "description": "A lemur of the dry forests and rocky country of southern Madagascar, 2.2 kg, grey with a white face and a long tail of 13 black and white rings. Troops are led by females, which eat first. Males wave scent-soaked tails at rivals in 'stink fights', and the troop sunbathes in the morning."
+  },
+  {
+    "id": "daubentonia_madagascariensis",
+    "commonName": "Aye-aye",
+    "scientificName": "Daubentonia madagascariensis",
+    "kingdom": "Animalia",
+    "group": "Lemur",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 40,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/DaubentoniaMadagascariensis",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.46,
+    "colonySize": 3,
+    "mapAttack": "Strike",
+    "mapDefense": "Hide",
+    "attack": 4,
+    "defense": 1,
+    "hp": 4,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "climbing",
+        "expression": 0.9
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.5
+      }
+    ],
+    "description": "A nocturnal lemur of eastern Madagascar, about 2.5 kg, with a bushy tail, huge ears and front teeth that never stop growing. It taps tree trunks, listens for hollow tunnels, gnaws a hole and hooks out grubs with its extremely thin, long middle finger. Many locals fear it as an omen of death."
+  },
+  {
+    "id": "prolemur_simus",
+    "commonName": "Greater Bamboo Lemur",
+    "scientificName": "Prolemur simus",
+    "kingdom": "Animalia",
+    "group": "Lemur",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 42,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/ProlemurSimus",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.5,
+    "colonySize": 3,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 2,
+    "hp": 5,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.95
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.6
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.4
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.4
+      }
+    ],
+    "description": "A grey-brown lemur of eastern Madagascar's rainforest, 2.7 kg, with white ear tufts. It feeds almost only on giant bamboo, which it splits with strong jaws, and swallows far more cyanide than would kill a mammal of its size. Once widespread over the island, it now survives in a few small patches of forest."
+  },
+  {
+    "id": "archaeolemur_majori",
+    "commonName": "Archaeolemur",
+    "scientificName": "Archaeolemur majori",
+    "kingdom": "Animalia",
+    "group": "Lemur",
+    "firstAge": "Quaternary",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Savanna",
+      "Hill"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect",
+      "Small animals"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 80,
+    "startingPopulation": 250,
+    "playable": true,
+    "model": "Models/Species/ArchaeolemurMajori",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.46,
+    "colonySize": 3,
+    "mapDefense": "Mob",
+    "attack": 5,
+    "defense": 3,
+    "hp": 9,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "omnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.6
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      }
+    ],
+    "description": "A baboon-sized lemur of 18-26 kg that lived on Madagascar until about 1,000 years ago. It had a short face, big flat incisors in place of a tooth-comb and strong jaws for cracking hard food such as seeds. It walked on all fours on the ground and in trees, a lemur that looked and acted like a monkey."
+  },
+  {
+    "id": "palaeopropithecus_ingens",
+    "commonName": "Palaeopropithecus",
+    "scientificName": "Palaeopropithecus ingens",
+    "kingdom": "Animalia",
+    "group": "Lemur",
+    "firstAge": "Quaternary",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Rainforest",
+      "Savanna"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 110,
+    "startingPopulation": 200,
+    "playable": true,
+    "model": "Models/Species/PalaeopropithecusIngens",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.41,
+    "colonySize": 3,
+    "mapDefense": "Brace",
+    "attack": 3,
+    "defense": 2,
+    "hp": 10,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.85
+      },
+      {
+        "gene": "climbing",
+        "expression": 1.0
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.5
+      }
+    ],
+    "description": "A sloth lemur of 45-55 kg that hung beneath branches by its long arms and hooked hands and feet, much like a giant tree sloth. It ate leaves, fruit and seeds in the dry forests of Madagascar and died out within the last thousand years, after people arrived."
+  },
+  {
+    "id": "megaladapis_edwardsi",
+    "commonName": "Megaladapis",
+    "scientificName": "Megaladapis edwardsi",
+    "kingdom": "Animalia",
+    "group": "Lemur",
+    "firstAge": "Quaternary",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Rainforest",
+      "Savanna"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 140,
+    "startingPopulation": 150,
+    "playable": true,
+    "model": "Models/Species/MegaladapisEdwardsi",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.34,
+    "colonySize": 3,
+    "mapAttack": "Bite",
+    "mapDefense": "Brace",
+    "attack": 4,
+    "defense": 4,
+    "hp": 11,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.95
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.7
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.4
+      }
+    ],
+    "description": "The koala lemur, up to 1.4 m long and 50-85 kg, a heavy leaf-eater that clung to tree trunks. It had a huge elongated skull with a broad muzzle, side-facing eyes and powerful jaw muscles for cropping tough leaves. Hunting and forest burning drove it extinct some 600-700 years ago."
+  },
+  {
+    "id": "archaeoindris_fontoynontii",
+    "commonName": "Archaeoindris",
+    "scientificName": "Archaeoindris fontoynontii",
+    "kingdom": "Animalia",
+    "group": "Lemur",
+    "firstAge": "Quaternary",
+    "lastAge": "Quaternary",
+    "habitats": [
+      "Rainforest",
+      "Hill"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 150,
+    "startingPopulation": 120,
+    "playable": true,
+    "model": "Models/Species/ArchaeoindrisFontoynontii",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.35,
+    "colonySize": 3,
+    "mapDefense": "Brace",
+    "attack": 6,
+    "defense": 4,
+    "hp": 15,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.1
+      }
+    ],
+    "description": "The largest lemur that ever lived, as heavy as a gorilla at about 160 kg. A slow, tailless leaf-eater known only from central Madagascar, it climbed trees to feed but also came down to the ground. It had a massive skull and vanished soon after people reached the island."
+  }
+]

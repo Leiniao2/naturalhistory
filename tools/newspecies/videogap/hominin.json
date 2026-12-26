@@ -1,0 +1,695 @@
+[
+ {
+  "id": "orrorin_tugenensis",
+  "commonName": "Orrorin",
+  "scientificName": "Orrorin tugenensis",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Hill",
+   "Savanna"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Insect"
+  ],
+  "mainDiet": "Herbivore",
+  "sizeCm": 110,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/OrrorinTugenensis",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.47,
+  "colonySize": 3,
+  "attack": 3,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.7
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "One of the oldest known upright-walking apes, living in the dry forests of Kenya about 6 million years ago. It was about the size of a chimpanzee, with small teeth and a thigh bone that shows it walked on two legs, though it still climbed trees for fruit and leaves."
+ },
+ {
+  "id": "australopithecus_africanus",
+  "commonName": "Taung Child Species",
+  "scientificName": "Australopithecus africanus",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Neogene",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Savanna",
+   "Hill"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Insect"
+  ],
+  "mainDiet": "Herbivore",
+  "sizeCm": 130,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/AustralopithecusAfricanus",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.47,
+  "colonySize": 3,
+  "attack": 3,
+  "defense": 2,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.7
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.5
+   }
+  ],
+  "description": "A slender early hominin of South Africa, living from about 3.3 to 2.1 million years ago and first known from the skull of the Taung Child. It stood 1.2 to 1.4 m tall and walked upright, but kept long arms for climbing. It ate grasses, seeds, roots, nuts and some insects, and leopards and big eagles hunted it."
+ },
+ {
+  "id": "paranthropus_boisei",
+  "commonName": "Nutcracker Man",
+  "scientificName": "Paranthropus boisei",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Neogene",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Wetland",
+   "Savanna"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 135,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/ParanthropusBoisei",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.47,
+  "colonySize": 3,
+  "attack": 5,
+  "defense": 4,
+  "hp": 9,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.6
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "The most heavily built of the robust australopiths, living around lakes and rivers of East Africa from about 2.5 to 1.2 million years ago. Males had a tall bony crest on the skull for huge chewing muscles, wide cheekbones and the biggest cheek teeth of any hominin. It was nicknamed Nutcracker Man, but it actually lived mostly on tough grasses and sedges."
+ },
+ {
+  "id": "paranthropus_robustus",
+  "commonName": "Robust Australopith",
+  "scientificName": "Paranthropus robustus",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Savanna",
+   "Hill"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Termite"
+  ],
+  "mainDiet": "Herbivore",
+  "sizeCm": 120,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/ParanthropusRobustus",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.47,
+  "colonySize": 3,
+  "attack": 4,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.6
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "A stocky, strong-jawed hominin of South Africa that lived from about 2 to 1 million years ago, alongside early Homo. It had a low crest on the skull, flat broad cheek teeth and a body about 1.1 to 1.3 m tall. It dug tubers with bone tools and ate grasses, fruit and perhaps termites, while leopards and sabre-toothed cats hunted it."
+ },
+ {
+  "id": "homo_habilis",
+  "commonName": "Handy Man",
+  "scientificName": "Homo habilis",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Neogene",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Savanna",
+   "Plain"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Rodent",
+   "Bony fish",
+   "Insect",
+   "Bovid"
+  ],
+  "mainDiet": "Herbivore",
+  "sizeCm": 125,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/HomoHabilis",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.43,
+  "colonySize": 3,
+  "attack": 4,
+  "defense": 2,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.7
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.75
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.3
+   }
+  ],
+  "description": "The earliest known member of our own genus, living in East and South Africa from about 2.4 to 1.65 million years ago. Only about 1.2 m tall, with long arms and a brain half the size of ours, it made simple Oldowan stone tools. It used sharp flakes to cut meat from carcasses of animals killed by other predators and hammer stones to smash bones for marrow."
+ },
+ {
+  "id": "homo_erectus",
+  "commonName": "Upright Man",
+  "scientificName": "Homo erectus",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Savanna",
+   "Plain",
+   "Steppe",
+   "Hill",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Deer",
+   "Bovid",
+   "Equid",
+   "Pig",
+   "Proboscidean",
+   "Rhinocerotoid",
+   "Bony fish"
+  ],
+  "mainDiet": "Omnivore",
+  "sizeCm": 165,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/HomoErectus",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.49,
+  "colonySize": 3,
+  "attack": 6,
+  "defense": 3,
+  "hp": 8,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "land_speed",
+    "expression": 0.75
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.85
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.7
+   }
+  ],
+  "description": "The first human with modern body proportions: tall, long-legged and built for walking and running long distances in the heat. Living for nearly two million years, it was the first human to leave Africa and reach Asia and Europe. It made hand axes, hunted large animals in groups and may have used fire to cook food."
+ },
+ {
+  "id": "homo_heidelbergensis",
+  "commonName": "Heidelberg Man",
+  "scientificName": "Homo heidelbergensis",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Plain",
+   "Steppe",
+   "Hill",
+   "Savanna"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Deer",
+   "Equid",
+   "Bovid",
+   "Pig",
+   "Proboscidean",
+   "Rhinocerotoid"
+  ],
+  "mainDiet": "Carnivore",
+  "sizeCm": 175,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/HomoHeidelbergensis",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.47,
+  "colonySize": 3,
+  "attack": 7,
+  "defense": 4,
+  "hp": 9,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.85
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "A tall, big-boned human of Africa and Europe from about 700,000 to 300,000 years ago, with a huge brow ridge and a brain close to ours in size. It carried wooden spears and made fine hand axes, and hunted horses, deer, rhinos and even straight-tusked elephants in groups. It is thought to be close to the ancestor of both Neanderthals and modern humans."
+ },
+ {
+  "id": "homo_floresiensis",
+  "commonName": "Flores Hobbit",
+  "scientificName": "Homo floresiensis",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Rainforest",
+   "Hill"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Rodent",
+   "Lizard",
+   "Bony fish"
+  ],
+  "mainDiet": "Omnivore",
+  "sizeCm": 106,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/HomoFloresiensis",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.4,
+  "colonySize": 3,
+  "attack": 3,
+  "defense": 2,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.6
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.3
+   }
+  ],
+  "description": "A tiny human, only about 1.1 m tall, that lived on the Indonesian island of Flores until at least 50,000 years ago and is nicknamed the hobbit. Its brain was no bigger than a chimpanzee's, yet it made stone tools, used fire and hunted giant rats on an island of dwarf elephants and giant lizards."
+ },
+ {
+  "id": "homo_naledi",
+  "commonName": "Naledi",
+  "scientificName": "Homo naledi",
+  "kingdom": "Animalia",
+  "group": "Hominin",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Savanna",
+   "Hill"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Insect"
+  ],
+  "mainDiet": "Herbivore",
+  "sizeCm": 144,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/HomoNaledi",
+  "mapStyle": "Ground",
+  "mapLegs": 1,
+  "mapHip": 0.45,
+  "colonySize": 3,
+  "attack": 4,
+  "defense": 2,
+  "hp": 6,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.7
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.7
+   }
+  ],
+  "description": "A small, slim human of South Africa that lived from about 335,000 to 236,000 years ago. It had a human-like body and walked upright, but a brain only about a third the size of ours and long, curved fingers for climbing. It ate gritty plant foods such as nuts and tubers, and its bones were found deep in a cave system in the Cradle of Humankind."
+ },
+ {
+  "id": "pan_paniscus",
+  "commonName": "Bonobo",
+  "scientificName": "Pan paniscus",
+  "kingdom": "Animalia",
+  "group": "Great ape",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Omnivore",
+  "prey": [
+   "Insect",
+   "Rodent"
+  ],
+  "mainDiet": "Herbivore",
+  "sizeCm": 78,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/Bonobo",
+  "mapStyle": "Ground",
+  "colonySize": 3,
+  "attack": 4,
+  "defense": 2,
+  "hp": 6,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.85
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.8
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   }
+  ],
+  "description": "Our other closest living relative, found only in the forests south of the Congo River. Slimmer and longer-legged than a chimpanzee, with a black face and pink lips, it lives in peaceful groups led by females, and uses play, grooming and sex to settle disputes. It eats mostly fruit, with leaves, honey and some small animals."
+ },
+ {
+  "id": "gorilla_gorilla",
+  "commonName": "Western Gorilla",
+  "scientificName": "Gorilla gorilla",
+  "kingdom": "Animalia",
+  "group": "Great ape",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 120,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/Gorilla",
+  "mapStyle": "Ground",
+  "colonySize": 3,
+  "attack": 8,
+  "defense": 5,
+  "hp": 12,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.9
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.8
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.5
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.2
+   }
+  ],
+  "description": "The largest living primate, with adult males standing about 1.7 m tall and weighing up to 190 kg, ruling small family groups in the forests and swamps of west-central Africa. It walks on its knuckles, and a big male has a bony crest on the skull for its jaw muscles and a silver back. It eats leaves, stems and fruit, and will beat its chest and charge to scare off a rival."
+ },
+ {
+  "id": "oreopithecus_bambolii",
+  "commonName": "Oreopithecus",
+  "scientificName": "Oreopithecus bambolii",
+  "kingdom": "Animalia",
+  "group": "Great ape",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Wetland",
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 70,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/Oreopithecus",
+  "mapStyle": "Ground",
+  "colonySize": 3,
+  "attack": 3,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.8
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "A leaf-eating ape of about 30 to 35 kg that lived 9 to 7 million years ago in the swampy forests of what is now Italy, then a group of islands. It had long arms and shearing crests on its teeth for chewing leaves, and a foot that could grip with the big toe held far out to one side, so it could stand upright and clamber in trees."
+ },
+ {
+  "id": "dryopithecus_fontani",
+  "commonName": "Dryopithecus",
+  "scientificName": "Dryopithecus fontani",
+  "kingdom": "Animalia",
+  "group": "Great ape",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 80,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/Dryopithecus",
+  "mapStyle": "Ground",
+  "colonySize": 3,
+  "attack": 3,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.9
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "One of the first great apes of Europe, living in warm seasonal forests about 12 million years ago and found first in France. A male weighed about 44 kg. It climbed carefully through the trees with long arms, hanging by them to reach ripe fruit, and the cavities in its teeth show a diet rich in sugary fruit and honey."
+ },
+ {
+  "id": "gigantopithecus_blacki",
+  "commonName": "Gigantopithecus",
+  "scientificName": "Gigantopithecus blacki",
+  "kingdom": "Animalia",
+  "group": "Great ape",
+  "firstAge": "Quaternary",
+  "lastAge": "Quaternary",
+  "habitats": [
+   "Rainforest",
+   "Hill"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 200,
+  "startingPopulation": 100,
+  "playable": true,
+  "model": "Models/Species/GigantopithecusBlacki",
+  "mapStyle": "Ground",
+  "colonySize": 3,
+  "attack": 9,
+  "defense": 6,
+  "hp": 15,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.6
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.2
+   }
+  ],
+  "description": "The largest ape that ever lived, known only from huge teeth and jaws found in southern China, with estimated weights of 200 to 300 kg. It lived in warm evergreen forests from about 2 million to 300,000 years ago and chewed fruit, leaves and tubers with flat grinding teeth. It died out when the forests gave way to open grassland."
+ }
+]

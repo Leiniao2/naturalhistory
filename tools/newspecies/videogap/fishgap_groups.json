@@ -1,0 +1,18 @@
+{
+ "Catfish": {
+  "tags": "JAW+['Bony fish']",
+  "path": "TELEO + '/Otophysi/Siluriformes'"
+ },
+ "Cyprinid": {
+  "tags": "JAW+['Bony fish']",
+  "path": "TELEO + '/Otophysi/Cypriniformes'"
+ },
+ "Loach and sucker": {
+  "tags": "JAW+['Bony fish']",
+  "path": "TELEO + '/Otophysi/Cypriniformes'"
+ },
+ "Early ray-finned": {
+  "tags": "JAW+['Bony fish']",
+  "path": "ACTINO + '/Cladistia'"
+ }
+}
