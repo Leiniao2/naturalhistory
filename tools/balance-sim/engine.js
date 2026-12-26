@@ -460,25 +460,28 @@
       if (has(a, "electric_shock")) dealt *= 1.5;
       if (has(a, "pack_hunting") && this.friendNear(a, d.cell, d)) dealt *= 1.5;
       if (has(a, "charge") && acted) dealt *= 1.5;
-      dealt = this.loss(d, dealt * Math.max(0.25, this.guard(a, d)), false);
+      dealt = this.loss(d, dealt * this.guard(a, d), false); // no floor: protection has no cap
       f.dealt = dealt;
       let hurt = 0;
       if (has(d, "stinging_cells")) hurt += 0.25 * dealt;
       if (has(d, "spines")) hurt += 0.33 * dealt;
       if (has(d, "chemical_spray")) hurt += 0.1 * a.stats.hp;
       if (dealt >= d.hp) { f.kills = true; f.back = this.loss(a, hurt, false); return f; }
-      f.ambush = has(a, "ambush") && !acted && !has(d, "vigilance");
+      f.ambush = this.ambushes(a, d) && !acted && !has(d, "vigilance");
       const back = f.ambush || this.parasitizes(a, d) ? 0 : this.backDamage(d, a) * (has(d, "tail_weapon") ? 2 : 1);
       f.back = this.loss(a, back + hurt, false);
       return f;
     }
 
+    // Combat.Cloaked / SeesThrough: the camouflage ability on ground of its own habitats makes its
+    // attacks ambushes, unless the defender has echolocation or electroreception (items left out)
+    cloaked(g) { return has(g, "camouflage") && fitsHabitat(g.def, this.cells[g.cell], this.age); }
+    ambushes(a, d) { return has(a, "ambush") || (this.cloaked(a) && !has(d, "echolocation") && !has(d, "electroreception")); }
+
     guard(a, d, notes) {
-      const senses = has(a, "echolocation") || has(a, "electroreception");
       const crush = has(a, "crushing_bite");
       let g = 1;
       const n = s => notes && notes.push(s);
-      if (has(d, "camouflage") && !senses) { g *= 0.7; n("伪装难以看清"); }
       if (has(d, "burrow") && !has(a, "electroreception")) { g *= 0.5; n("钻进洞穴"); }
       if (has(d, "shell_retreat") && !crush) { g *= 0.5; n("缩进壳里"); }
       else if (has(d, "roll_up") && !crush) { g *= 0.6; n("蜷成一团"); }
@@ -523,7 +526,7 @@
       if (has(a, "electric_shock")) dealt *= 1.5;
       if (has(a, "pack_hunting") && this.friendNear(a, d.cell, d)) { dealt *= 1.5; notes.push("群猎"); }
       if (has(a, "charge") && a.acted) { dealt *= 1.5; notes.push("冲锋"); }
-      dealt = this.loss(d, dealt * Math.max(0.25, this.guard(a, d, notes)));
+      dealt = this.loss(d, dealt * this.guard(a, d, notes)); // no floor: protection has no cap
       this.setHp(d, d.hp - dealt);
       res.dealt = dealt;
       if (d.hp <= 0 && !d.limbShed && has(d, "autotomy")) { d.hp = 1; d.limbShed = true; notes.push(`${d.def.zh} 断肢逃生`); }
@@ -553,7 +556,7 @@
       else if (has(a, "sticky_web")) { this.hold(d); notes.push(`${d.def.zh} 被蛛网缠住`); }
       else if (has(a, "constriction")) { this.hold(d); notes.push(`${d.def.zh} 被缠绕`); }
 
-      let ambush = has(a, "ambush") && !a.acted;
+      let ambush = this.ambushes(a, d) && !a.acted;
       if (ambush && has(d, "vigilance")) { ambush = false; notes.push("伏击被识破"); }
       const back = ambush || this.parasitizes(a, d) ? 0 : this.backDamage(d, a) * (has(d, "tail_weapon") ? 2 : 1);
       if (ambush) notes.push("伏击：无反击");
