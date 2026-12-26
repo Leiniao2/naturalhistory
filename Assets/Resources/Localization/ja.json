@@ -43871,6 +43871,110 @@
   {
    "k": "Can tame a wild neighbour for EP",
    "v": "隣の野生の群れをEPで手なずける"
+  },
+  {
+   "k": "Victory",
+   "v": "勝利"
+  },
+  {
+   "k": "{0} has won: {1}. The game can be played on.",
+   "v": "{0}が勝利した：{1}。ゲームはこのまま続けられる。"
+  },
+  {
+   "k": "Evolve Homo sapiens from one of your own species. A Homo sapiens group captured, won over or chosen at the start doesn't count.",
+   "v": "自分の種のどれかからホモ・サピエンスを進化させる。捕獲したり、寝返らせたり、開始時に選んだりしたホモ・サピエンスの群れは数えない。"
+  },
+  {
+   "k": "Done: you have evolved Homo sapiens",
+   "v": "達成：ホモ・サピエンスを進化させた"
+  },
+  {
+   "k": "None of your species can evolve toward Homo sapiens yet",
+   "v": "自分の種にはまだホモ・サピエンスへ進化できるものがない"
+  },
+  {
+   "k": "Your closest species is {0} evolutions from Homo sapiens",
+   "v": "最も近い種はホモ・サピエンスまであと{0}回の進化"
+  },
+  {
+   "k": "The way there",
+   "v": "そこへの道筋"
+  },
+  {
+   "k": "{0} steps",
+   "v": "{0}段階"
+  },
+  {
+   "k": "{0} evolutions away",
+   "v": "あと{0}回の進化"
+  },
+  {
+   "k": "no way yet",
+   "v": "まだ道筋なし"
+  },
+  {
+   "k": "Take the cradle, the first habitat center, of every other player and hold them all at once. A player whose cradle is taken is conquered until they take it back.",
+   "v": "ほかの全プレイヤーの揺りかご（最初の生息地センター）を奪い、すべてを同時に保持する。揺りかごを奪われたプレイヤーは、取り返すまで征服された状態になる。"
+  },
+  {
+   "k": "{0} of {1} rival cradles held",
+   "v": "ライバルの揺りかごを{1}中{0}保持"
+  },
+  {
+   "k": "Your cradle",
+   "v": "自分の揺りかご"
+  },
+  {
+   "k": "Held by {0}",
+   "v": "{0}が保持"
+  },
+  {
+   "k": "Take it back, or you stay conquered.",
+   "v": "取り返さない限り、征服されたままになる。"
+  },
+  {
+   "k": "Held by you",
+   "v": "自分が保持"
+  },
+  {
+   "k": "Held by its realm",
+   "v": "元の持ち主が保持"
+  },
+  {
+   "k": "Cradle: {0}",
+   "v": "揺りかご：{0}"
+  },
+  {
+   "k": "Bring about {0} biological wonders. Each can be had by one player only: the first to meet its goal keeps it, whatever becomes of what made it, and gets its reward.",
+   "v": "生物の奇観を{0}つ実現する。各奇観を得られるのは1人だけ：最初に目標を満たしたプレイヤーが、それを生んだものがどうなろうと保持し、その報酬を得る。"
+  },
+  {
+   "k": "{0} of {1} wonders",
+   "v": "奇観{1}中{0}"
+  },
+  {
+   "k": "{0} wonders",
+   "v": "奇観{0}つ"
+  },
+  {
+   "k": "Brought about by {0}",
+   "v": "{0}が実現済み"
+  },
+  {
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
+   "v": "すべての層の全マスを探索する：地表と空、そして海面下の世界。自分の動物と領土に見えている場所が探索済みになる。新しい時代になると、視界の外はすべて再び雲に覆われる。"
+  },
+  {
+   "k": "{0}% of the world explored",
+   "v": "世界の{0}%を探索済み"
+  },
+  {
+   "k": "{0}%",
+   "v": "{0}%"
+  },
+  {
+   "k": "Rivals",
+   "v": "ライバル"
   }
  ]
 }

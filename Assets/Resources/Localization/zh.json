@@ -44035,6 +44035,110 @@
   {
    "k": "Can tame a wild neighbour for EP",
    "v": "可花 EP 驯服相邻的野生族群"
+  },
+  {
+   "k": "Victory",
+   "v": "胜利"
+  },
+  {
+   "k": "{0} has won: {1}. The game can be played on.",
+   "v": "{0} 已获胜：{1}。游戏可以继续进行。"
+  },
+  {
+   "k": "Evolve Homo sapiens from one of your own species. A Homo sapiens group captured, won over or chosen at the start doesn't count.",
+   "v": "由你自己的某个物种进化出智人。俘获、收服或开局选择的智人族群不算。"
+  },
+  {
+   "k": "Done: you have evolved Homo sapiens",
+   "v": "已达成：你已进化出智人"
+  },
+  {
+   "k": "None of your species can evolve toward Homo sapiens yet",
+   "v": "你的物种中还没有能朝智人方向进化的"
+  },
+  {
+   "k": "Your closest species is {0} evolutions from Homo sapiens",
+   "v": "你最接近的物种距智人还有 {0} 次进化"
+  },
+  {
+   "k": "The way there",
+   "v": "进化路线"
+  },
+  {
+   "k": "{0} steps",
+   "v": "{0} 步"
+  },
+  {
+   "k": "{0} evolutions away",
+   "v": "还差 {0} 次进化"
+  },
+  {
+   "k": "no way yet",
+   "v": "尚无路线"
+  },
+  {
+   "k": "Take the cradle, the first habitat center, of every other player and hold them all at once. A player whose cradle is taken is conquered until they take it back.",
+   "v": "占领其他每位玩家的摇篮（即其第一个栖息中心），并同时守住全部摇篮。摇篮被占的玩家在夺回之前都处于被征服状态。"
+  },
+  {
+   "k": "{0} of {1} rival cradles held",
+   "v": "已占领 {0}/{1} 个对手摇篮"
+  },
+  {
+   "k": "Your cradle",
+   "v": "你的摇篮"
+  },
+  {
+   "k": "Held by {0}",
+   "v": "被 {0} 占据"
+  },
+  {
+   "k": "Take it back, or you stay conquered.",
+   "v": "夺回它，否则你将一直处于被征服状态。"
+  },
+  {
+   "k": "Held by you",
+   "v": "被你占据"
+  },
+  {
+   "k": "Held by its realm",
+   "v": "仍在原主手中"
+  },
+  {
+   "k": "Cradle: {0}",
+   "v": "摇篮：{0}"
+  },
+  {
+   "k": "Bring about {0} biological wonders. Each can be had by one player only: the first to meet its goal keeps it, whatever becomes of what made it, and gets its reward.",
+   "v": "达成 {0} 个生物奇观。每个奇观只能归一位玩家：第一个达到目标的玩家永久拥有它（无论造就它的东西后来如何），并获得其奖励。"
+  },
+  {
+   "k": "{0} of {1} wonders",
+   "v": "{0}/{1} 个奇观"
+  },
+  {
+   "k": "{0} wonders",
+   "v": "{0} 个奇观"
+  },
+  {
+   "k": "Brought about by {0}",
+   "v": "已被 {0} 达成"
+  },
+  {
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
+   "v": "探索所有层的每一个地块：地表与天空，以及海平面以下的世界。你的动物和领地能看到的地方即算已探索；进入新时代时，所有视野之外的地方会重新被云雾覆盖。"
+  },
+  {
+   "k": "{0}% of the world explored",
+   "v": "已探索世界的 {0}%"
+  },
+  {
+   "k": "{0}%",
+   "v": "{0}%"
+  },
+  {
+   "k": "Rivals",
+   "v": "对手"
   }
  ]
 }

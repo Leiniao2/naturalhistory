@@ -40655,6 +40655,110 @@
   {
    "k": "Can tame a wild neighbour for EP",
    "v": "Può addomesticare un vicino selvatico per EP"
+  },
+  {
+   "k": "Victory",
+   "v": "Vittoria"
+  },
+  {
+   "k": "{0} has won: {1}. The game can be played on.",
+   "v": "{0} ha vinto: {1}. La partita può continuare."
+  },
+  {
+   "k": "Evolve Homo sapiens from one of your own species. A Homo sapiens group captured, won over or chosen at the start doesn't count.",
+   "v": "Fai evolvere l'Homo sapiens da una delle tue specie. Un gruppo di Homo sapiens catturato, passato dalla tua parte o scelto all'inizio non conta."
+  },
+  {
+   "k": "Done: you have evolved Homo sapiens",
+   "v": "Raggiunto: hai fatto evolvere l'Homo sapiens"
+  },
+  {
+   "k": "None of your species can evolve toward Homo sapiens yet",
+   "v": "Nessuna delle tue specie può ancora evolvere verso l'Homo sapiens"
+  },
+  {
+   "k": "Your closest species is {0} evolutions from Homo sapiens",
+   "v": "La tua specie più vicina è a {0} evoluzioni dall'Homo sapiens"
+  },
+  {
+   "k": "The way there",
+   "v": "La strada"
+  },
+  {
+   "k": "{0} steps",
+   "v": "{0} passi"
+  },
+  {
+   "k": "{0} evolutions away",
+   "v": "a {0} evoluzioni"
+  },
+  {
+   "k": "no way yet",
+   "v": "ancora nessuna strada"
+  },
+  {
+   "k": "Take the cradle, the first habitat center, of every other player and hold them all at once. A player whose cradle is taken is conquered until they take it back.",
+   "v": "Prendi la culla, il primo centro di habitat, di ogni altro giocatore e tienile tutte insieme. Un giocatore la cui culla è stata presa resta conquistato finché non la riprende."
+  },
+  {
+   "k": "{0} of {1} rival cradles held",
+   "v": "{0} culle rivali su {1} in tuo possesso"
+  },
+  {
+   "k": "Your cradle",
+   "v": "La tua culla"
+  },
+  {
+   "k": "Held by {0}",
+   "v": "In mano a {0}"
+  },
+  {
+   "k": "Take it back, or you stay conquered.",
+   "v": "Riprendila, o resterai conquistato."
+  },
+  {
+   "k": "Held by you",
+   "v": "In mano tua"
+  },
+  {
+   "k": "Held by its realm",
+   "v": "Ancora in mano al suo dominio"
+  },
+  {
+   "k": "Cradle: {0}",
+   "v": "Culla: {0}"
+  },
+  {
+   "k": "Bring about {0} biological wonders. Each can be had by one player only: the first to meet its goal keeps it, whatever becomes of what made it, and gets its reward.",
+   "v": "Realizza {0} meraviglie biologiche. Ognuna può averla un solo giocatore: il primo a raggiungerne l'obiettivo la tiene, qualunque cosa accada a ciò che l'ha creata, e ne riceve la ricompensa."
+  },
+  {
+   "k": "{0} of {1} wonders",
+   "v": "{0} meraviglie su {1}"
+  },
+  {
+   "k": "{0} wonders",
+   "v": "{0} meraviglie"
+  },
+  {
+   "k": "Brought about by {0}",
+   "v": "Realizzata da {0}"
+  },
+  {
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
+   "v": "Esplora ogni casella di ogni strato: la superficie e il cielo, e il mondo sotto il livello del mare. Ciò che vedono i tuoi animali e il tuo territorio è esplorato; un nuovo periodo rimette sotto le nubi tutto ciò che è fuori vista."
+  },
+  {
+   "k": "{0}% of the world explored",
+   "v": "{0}% del mondo esplorato"
+  },
+  {
+   "k": "{0}%",
+   "v": "{0}%"
+  },
+  {
+   "k": "Rivals",
+   "v": "Rivali"
   }
  ]
 }

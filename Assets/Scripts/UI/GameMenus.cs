@@ -38,6 +38,7 @@ namespace NaturalHistory.UI
         private LoadingScreen loading;
         private DiscoveryPanel discoveryPanel;
         private WonderPanel wonderPanel;
+        private VictoryPanel victoryPanel;
         private SettingsPanel settings;
         private bool settingsFromPause; // reopen the pause menu when Settings closes
         private MiniMap miniMap;
@@ -152,6 +153,8 @@ namespace NaturalHistory.UI
                 loading.RunPeriod(age, Loc.F("A new period begins: the {0}", Loc.T(GameDataLoader.GetAge(age.ToString())?.displayName ?? age.ToString())), steps);
             discoveryPanel = new DiscoveryPanel(root);
             wonderPanel = new WonderPanel(root);
+            victoryPanel = new VictoryPanel(root);
+            root.Q<Button>("victory-button").clicked += () => { bool open = victoryPanel.IsOpen; CloseSidePanels(); if (!open) victoryPanel.Open(); };
             TurnWait.Init(root, this);
             encyclopedia = new EncyclopediaPanel(root);
             miniMap      = new MiniMap(root);
@@ -337,6 +340,7 @@ namespace NaturalHistory.UI
         {
             discoveryPanel?.Dispose();
             wonderPanel?.Dispose();
+            victoryPanel?.Dispose();
             UnderView.Changed -= OnUnderViewChanged;
             Loc.Changed -= OnLanguageChanged;
             miniMap?.Dispose();
@@ -391,6 +395,7 @@ namespace NaturalHistory.UI
             zoologyPanel.Close();
             encyclopedia.Close();
             playersPanel.CloseFaction();
+            victoryPanel?.Close();
             agePanel.Open(newAge: true);
         }
 
@@ -401,6 +406,7 @@ namespace NaturalHistory.UI
             zoologyPanel.Close();
             encyclopedia.Close();
             playersPanel.CloseFaction();
+            victoryPanel?.Close();
             agePanel.Open();
         }
 
@@ -450,6 +456,7 @@ namespace NaturalHistory.UI
             else if (IsOpen(slotsOverlay))  CloseSlots();
             else if (playersPanel.SetupOpen) { playersPanel.CloseSetup(); BackToMenu(); }
             else if (playersPanel.FactionOpen) playersPanel.CloseFaction();
+            else if (victoryPanel.IsOpen) victoryPanel.Close();
             else if (encyclopedia.IsOpen) encyclopedia.Close();
             else if (zoologyPanel.IsOpen) zoologyPanel.Close();
             else if (treePanel.IsOpen) treePanel.Close();
@@ -471,7 +478,7 @@ namespace NaturalHistory.UI
         }
 
         private bool AnyModalOpen() => (intro != null && intro.IsOpen) || (loading != null && loading.IsOpen) || (unitPanel != null && unitPanel.CullOpen) || (discoveryPanel != null && discoveryPanel.IsOpen) || (wonderPanel != null && wonderPanel.IsOpen) || mainMenu.IsOpen || settings.IsOpen || IsOpen(pauseOverlay) || IsOpen(slotsOverlay) || treePanel.IsOpen || agePanel.IsOpen || zoologyPanel.IsOpen || encyclopedia.IsOpen
-                                       || playersPanel.FactionOpen || playersPanel.SetupOpen;
+                                       || playersPanel.FactionOpen || playersPanel.SetupOpen || (victoryPanel != null && victoryPanel.IsOpen);
 
         private bool PointerOverUI()
         {
@@ -500,6 +507,7 @@ namespace NaturalHistory.UI
             zoologyPanel.Close();
             encyclopedia.Close();
             playersPanel.CloseFaction();
+            victoryPanel?.Close();
         }
 
         private void ToggleZoology()
@@ -516,6 +524,7 @@ namespace NaturalHistory.UI
             encyclopedia.Close();
             agePanel.Close();
             playersPanel.CloseFaction();
+            victoryPanel?.Close();
             if (treePanel.IsOpen && treePanel.CurrentTree == tree) treePanel.Close();
             else treePanel.Open(tree);
         }

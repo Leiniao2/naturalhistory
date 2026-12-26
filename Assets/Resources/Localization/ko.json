@@ -43831,6 +43831,110 @@
   {
    "k": "Can tame a wild neighbour for EP",
    "v": "옆의 야생 무리를 EP로 길들임"
+  },
+  {
+   "k": "Victory",
+   "v": "승리"
+  },
+  {
+   "k": "{0} has won: {1}. The game can be played on.",
+   "v": "{0}이(가) 승리했다: {1}. 게임은 계속할 수 있다."
+  },
+  {
+   "k": "Evolve Homo sapiens from one of your own species. A Homo sapiens group captured, won over or chosen at the start doesn't count.",
+   "v": "자신의 종 하나에서 호모 사피엔스를 진화시킨다. 포획하거나 귀순시키거나 시작할 때 고른 호모 사피엔스 무리는 세지 않는다."
+  },
+  {
+   "k": "Done: you have evolved Homo sapiens",
+   "v": "달성: 호모 사피엔스를 진화시켰다"
+  },
+  {
+   "k": "None of your species can evolve toward Homo sapiens yet",
+   "v": "아직 호모 사피엔스 쪽으로 진화할 수 있는 종이 없다"
+  },
+  {
+   "k": "Your closest species is {0} evolutions from Homo sapiens",
+   "v": "가장 가까운 종은 호모 사피엔스까지 진화 {0}번 남았다"
+  },
+  {
+   "k": "The way there",
+   "v": "가는 길"
+  },
+  {
+   "k": "{0} steps",
+   "v": "{0}단계"
+  },
+  {
+   "k": "{0} evolutions away",
+   "v": "진화 {0}번 남음"
+  },
+  {
+   "k": "no way yet",
+   "v": "아직 길 없음"
+  },
+  {
+   "k": "Take the cradle, the first habitat center, of every other player and hold them all at once. A player whose cradle is taken is conquered until they take it back.",
+   "v": "다른 모든 플레이어의 요람(첫 서식 중심지)을 빼앗아 모두 동시에 차지한다. 요람을 빼앗긴 플레이어는 되찾을 때까지 정복된 상태가 된다."
+  },
+  {
+   "k": "{0} of {1} rival cradles held",
+   "v": "경쟁자 요람 {1}개 중 {0}개 차지"
+  },
+  {
+   "k": "Your cradle",
+   "v": "내 요람"
+  },
+  {
+   "k": "Held by {0}",
+   "v": "{0}이(가) 차지함"
+  },
+  {
+   "k": "Take it back, or you stay conquered.",
+   "v": "되찾지 않으면 정복된 상태로 남는다."
+  },
+  {
+   "k": "Held by you",
+   "v": "내가 차지함"
+  },
+  {
+   "k": "Held by its realm",
+   "v": "원래 주인이 차지함"
+  },
+  {
+   "k": "Cradle: {0}",
+   "v": "요람: {0}"
+  },
+  {
+   "k": "Bring about {0} biological wonders. Each can be had by one player only: the first to meet its goal keeps it, whatever becomes of what made it, and gets its reward.",
+   "v": "생물 경이 {0}개를 이룬다. 각 경이는 한 플레이어만 가질 수 있다. 가장 먼저 목표를 채운 플레이어가 그것을 만든 것이 어떻게 되든 계속 가지며 보상을 받는다."
+  },
+  {
+   "k": "{0} of {1} wonders",
+   "v": "경이 {1}개 중 {0}개"
+  },
+  {
+   "k": "{0} wonders",
+   "v": "경이 {0}개"
+  },
+  {
+   "k": "Brought about by {0}",
+   "v": "{0}이(가) 이룸"
+  },
+  {
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
+   "v": "모든 층의 모든 칸을 탐험한다: 지표와 하늘, 그리고 해수면 아래의 세계. 내 동물과 영토가 보는 곳이 탐험된다. 새 시대가 오면 시야 밖의 모든 곳이 다시 구름에 덮인다."
+  },
+  {
+   "k": "{0}% of the world explored",
+   "v": "세계의 {0}% 탐험"
+  },
+  {
+   "k": "{0}%",
+   "v": "{0}%"
+  },
+  {
+   "k": "Rivals",
+   "v": "경쟁자"
   }
  ]
 }

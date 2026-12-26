@@ -43831,6 +43831,110 @@
   {
    "k": "Can tame a wild neighbour for EP",
    "v": "Может приручить дикого соседа за EP"
+  },
+  {
+   "k": "Victory",
+   "v": "Победа"
+  },
+  {
+   "k": "{0} has won: {1}. The game can be played on.",
+   "v": "{0} побеждает: {1}. Игру можно продолжать."
+  },
+  {
+   "k": "Evolve Homo sapiens from one of your own species. A Homo sapiens group captured, won over or chosen at the start doesn't count.",
+   "v": "Выведите Homo sapiens из одного из своих видов. Захваченная, перешедшая на вашу сторону или выбранная в начале группа Homo sapiens не считается."
+  },
+  {
+   "k": "Done: you have evolved Homo sapiens",
+   "v": "Выполнено: вы вывели Homo sapiens"
+  },
+  {
+   "k": "None of your species can evolve toward Homo sapiens yet",
+   "v": "Ни один из ваших видов пока не может эволюционировать в сторону Homo sapiens"
+  },
+  {
+   "k": "Your closest species is {0} evolutions from Homo sapiens",
+   "v": "Ваш ближайший вид в {0} эволюциях от Homo sapiens"
+  },
+  {
+   "k": "The way there",
+   "v": "Путь"
+  },
+  {
+   "k": "{0} steps",
+   "v": "Шагов: {0}"
+  },
+  {
+   "k": "{0} evolutions away",
+   "v": "ещё эволюций: {0}"
+  },
+  {
+   "k": "no way yet",
+   "v": "пути пока нет"
+  },
+  {
+   "k": "Take the cradle, the first habitat center, of every other player and hold them all at once. A player whose cradle is taken is conquered until they take it back.",
+   "v": "Захватите колыбель — первый центр обитания — каждого другого игрока и удерживайте их все одновременно. Игрок, чья колыбель захвачена, считается покорённым, пока не вернёт её."
+  },
+  {
+   "k": "{0} of {1} rival cradles held",
+   "v": "Удержано колыбелей соперников: {0} из {1}"
+  },
+  {
+   "k": "Your cradle",
+   "v": "Ваша колыбель"
+  },
+  {
+   "k": "Held by {0}",
+   "v": "Удерживает: {0}"
+  },
+  {
+   "k": "Take it back, or you stay conquered.",
+   "v": "Верните её, иначе останетесь покорённым."
+  },
+  {
+   "k": "Held by you",
+   "v": "Удерживаете вы"
+  },
+  {
+   "k": "Held by its realm",
+   "v": "У прежнего владельца"
+  },
+  {
+   "k": "Cradle: {0}",
+   "v": "Колыбель: {0}"
+  },
+  {
+   "k": "Bring about {0} biological wonders. Each can be had by one player only: the first to meet its goal keeps it, whatever becomes of what made it, and gets its reward.",
+   "v": "Создайте {0} биологических чудес. Каждое может достаться только одному игроку: первый, кто выполнит условие, сохраняет его, что бы ни стало с его создателями, и получает награду."
+  },
+  {
+   "k": "{0} of {1} wonders",
+   "v": "Чудес: {0} из {1}"
+  },
+  {
+   "k": "{0} wonders",
+   "v": "чудес: {0}"
+  },
+  {
+   "k": "Brought about by {0}",
+   "v": "Создано: {0}"
+  },
+  {
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
+   "v": "Исследуйте все клетки всех слоёв: поверхность и небо, а также мир ниже уровня моря. Всё, что видят ваши животные и ваша территория, считается исследованным; с новым периодом всё вне поля зрения снова скрывается под облаками."
+  },
+  {
+   "k": "{0}% of the world explored",
+   "v": "Исследовано {0}% мира"
+  },
+  {
+   "k": "{0}%",
+   "v": "{0}%"
+  },
+  {
+   "k": "Rivals",
+   "v": "Соперники"
   }
  ]
 }

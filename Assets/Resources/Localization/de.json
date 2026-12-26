@@ -39755,6 +39755,110 @@
   {
    "k": "Can tame a wild neighbour for EP",
    "v": "Kann wilde Nachbarn für EP zähmen"
+  },
+  {
+   "k": "Victory",
+   "v": "Sieg"
+  },
+  {
+   "k": "{0} has won: {1}. The game can be played on.",
+   "v": "{0} hat gewonnen: {1}. Das Spiel kann weitergespielt werden."
+  },
+  {
+   "k": "Evolve Homo sapiens from one of your own species. A Homo sapiens group captured, won over or chosen at the start doesn't count.",
+   "v": "Entwickle Homo sapiens aus einer deiner eigenen Arten. Eine gefangene, übergelaufene oder zu Beginn gewählte Homo-sapiens-Gruppe zählt nicht."
+  },
+  {
+   "k": "Done: you have evolved Homo sapiens",
+   "v": "Erreicht: Du hast Homo sapiens entwickelt"
+  },
+  {
+   "k": "None of your species can evolve toward Homo sapiens yet",
+   "v": "Noch keine deiner Arten kann sich in Richtung Homo sapiens entwickeln"
+  },
+  {
+   "k": "Your closest species is {0} evolutions from Homo sapiens",
+   "v": "Deine nächste Art ist {0} Entwicklungen von Homo sapiens entfernt"
+  },
+  {
+   "k": "The way there",
+   "v": "Der Weg dorthin"
+  },
+  {
+   "k": "{0} steps",
+   "v": "{0} Schritte"
+  },
+  {
+   "k": "{0} evolutions away",
+   "v": "noch {0} Entwicklungen"
+  },
+  {
+   "k": "no way yet",
+   "v": "noch kein Weg"
+  },
+  {
+   "k": "Take the cradle, the first habitat center, of every other player and hold them all at once. A player whose cradle is taken is conquered until they take it back.",
+   "v": "Nimm die Wiege, das erste Lebensraumzentrum, jedes anderen Spielers ein und halte alle zugleich. Wessen Wiege genommen ist, gilt als besiegt, bis er sie zurückerobert."
+  },
+  {
+   "k": "{0} of {1} rival cradles held",
+   "v": "{0} von {1} gegnerischen Wiegen gehalten"
+  },
+  {
+   "k": "Your cradle",
+   "v": "Deine Wiege"
+  },
+  {
+   "k": "Held by {0}",
+   "v": "Gehalten von {0}"
+  },
+  {
+   "k": "Take it back, or you stay conquered.",
+   "v": "Erobere sie zurück, sonst bleibst du besiegt."
+  },
+  {
+   "k": "Held by you",
+   "v": "Von dir gehalten"
+  },
+  {
+   "k": "Held by its realm",
+   "v": "Noch in eigener Hand"
+  },
+  {
+   "k": "Cradle: {0}",
+   "v": "Wiege: {0}"
+  },
+  {
+   "k": "Bring about {0} biological wonders. Each can be had by one player only: the first to meet its goal keeps it, whatever becomes of what made it, and gets its reward.",
+   "v": "Bringe {0} biologische Wunder hervor. Jedes kann nur ein Spieler haben: Wer sein Ziel zuerst erreicht, behält es, was auch aus seinen Urhebern wird, und erhält seine Belohnung."
+  },
+  {
+   "k": "{0} of {1} wonders",
+   "v": "{0} von {1} Wundern"
+  },
+  {
+   "k": "{0} wonders",
+   "v": "{0} Wunder"
+  },
+  {
+   "k": "Brought about by {0}",
+   "v": "Von {0} hervorgebracht"
+  },
+  {
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
+   "v": "Erkunde jedes Feld in jeder Ebene: die Oberfläche und den Himmel sowie die Welt unter dem Meeresspiegel. Was deine Tiere und dein Gebiet sehen, gilt als erkundet; ein neues Zeitalter legt alles außer Sicht wieder unter die Wolken."
+  },
+  {
+   "k": "{0}% of the world explored",
+   "v": "{0} % der Welt erkundet"
+  },
+  {
+   "k": "{0}%",
+   "v": "{0} %"
+  },
+  {
+   "k": "Rivals",
+   "v": "Gegner"
   }
  ]
 }

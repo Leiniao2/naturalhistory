@@ -40539,6 +40539,110 @@
   {
    "k": "Can tame a wild neighbour for EP",
    "v": "Peut apprivoiser un voisin sauvage contre des EP"
+  },
+  {
+   "k": "Victory",
+   "v": "Victoire"
+  },
+  {
+   "k": "{0} has won: {1}. The game can be played on.",
+   "v": "{0} a gagné : {1}. La partie peut continuer."
+  },
+  {
+   "k": "Evolve Homo sapiens from one of your own species. A Homo sapiens group captured, won over or chosen at the start doesn't count.",
+   "v": "Fais évoluer Homo sapiens à partir d'une de tes propres espèces. Un groupe d'Homo sapiens capturé, rallié ou choisi au départ ne compte pas."
+  },
+  {
+   "k": "Done: you have evolved Homo sapiens",
+   "v": "Atteint : tu as fait évoluer Homo sapiens"
+  },
+  {
+   "k": "None of your species can evolve toward Homo sapiens yet",
+   "v": "Aucune de tes espèces ne peut encore évoluer vers Homo sapiens"
+  },
+  {
+   "k": "Your closest species is {0} evolutions from Homo sapiens",
+   "v": "Ton espèce la plus proche est à {0} évolutions d'Homo sapiens"
+  },
+  {
+   "k": "The way there",
+   "v": "Le chemin"
+  },
+  {
+   "k": "{0} steps",
+   "v": "{0} étapes"
+  },
+  {
+   "k": "{0} evolutions away",
+   "v": "à {0} évolutions"
+  },
+  {
+   "k": "no way yet",
+   "v": "pas encore de chemin"
+  },
+  {
+   "k": "Take the cradle, the first habitat center, of every other player and hold them all at once. A player whose cradle is taken is conquered until they take it back.",
+   "v": "Prends le berceau, le premier centre d'habitat, de chaque autre joueur et tiens-les tous à la fois. Un joueur dont le berceau est pris est conquis tant qu'il ne l'a pas repris."
+  },
+  {
+   "k": "{0} of {1} rival cradles held",
+   "v": "{0} berceaux rivaux tenus sur {1}"
+  },
+  {
+   "k": "Your cradle",
+   "v": "Ton berceau"
+  },
+  {
+   "k": "Held by {0}",
+   "v": "Tenu par {0}"
+  },
+  {
+   "k": "Take it back, or you stay conquered.",
+   "v": "Reprends-le, sinon tu restes conquis."
+  },
+  {
+   "k": "Held by you",
+   "v": "Tenu par toi"
+  },
+  {
+   "k": "Held by its realm",
+   "v": "Toujours aux mains de son camp"
+  },
+  {
+   "k": "Cradle: {0}",
+   "v": "Berceau : {0}"
+  },
+  {
+   "k": "Bring about {0} biological wonders. Each can be had by one player only: the first to meet its goal keeps it, whatever becomes of what made it, and gets its reward.",
+   "v": "Fais naître {0} merveilles biologiques. Chacune ne peut revenir qu'à un seul joueur : le premier à atteindre son objectif la garde, quoi qu'il advienne de ce qui l'a créée, et reçoit sa récompense."
+  },
+  {
+   "k": "{0} of {1} wonders",
+   "v": "{0} merveilles sur {1}"
+  },
+  {
+   "k": "{0} wonders",
+   "v": "{0} merveilles"
+  },
+  {
+   "k": "Brought about by {0}",
+   "v": "Obtenue par {0}"
+  },
+  {
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
+   "v": "Explore toutes les cases de toutes les couches : la surface et le ciel, et le monde sous le niveau de la mer. Ce que voient tes animaux et ton territoire est exploré ; une nouvelle période replonge sous les nuages tout ce qui est hors de vue."
+  },
+  {
+   "k": "{0}% of the world explored",
+   "v": "{0} % du monde exploré"
+  },
+  {
+   "k": "{0}%",
+   "v": "{0} %"
+  },
+  {
+   "k": "Rivals",
+   "v": "Rivaux"
   }
  ]
 }

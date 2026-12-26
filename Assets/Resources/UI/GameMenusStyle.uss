@@ -874,7 +874,7 @@
 
 .players-bar {
     position: absolute;
-    top: 12px;
+    top: 60px; /* under the Victory button */
     left: 12px;
     flex-direction: column;
     align-items: flex-start;
@@ -3631,4 +3631,60 @@
 
 .unit-actions .unit-button {
     margin-top: 6px;
+}
+
+/* ---------- Ways to win (VictoryPanel): its button at the top left, over the players' chips ---------- */
+
+.victory-button {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    margin-left: 0;
+    color: rgb(242, 226, 178);
+    border-color: rgb(190, 154, 88);
+}
+
+.victory-winner {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(240, 210, 110);
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
+.victory-how {
+    white-space: normal;
+    margin-bottom: 8px;
+}
+
+.victory-progress {
+    margin: 4px 0 10px 0;
+}
+
+.victory-progress-label {
+    font-size: 19px;
+    -unity-font-style: bold;
+    color: rgb(235, 232, 220);
+    margin-bottom: 6px;
+    white-space: normal;
+}
+
+.victory-meter {
+    height: 10px;
+    margin-top: 4px;
+    background-color: rgba(0, 0, 0, 0.45);
+    border-color: rgba(190, 154, 88, 0.55);
+    border-width: 1px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.victory-meter-fill {
+    height: 100%;
+    background-color: rgb(196, 160, 82);
+}
+
+.animal-row.victory-done {
+    border-color: rgb(240, 210, 110);
+    border-left-width: 3px;
 }
