@@ -229,9 +229,19 @@ namespace NaturalHistory.World
             var lines = EffectLines(node?.effects, brief);
             if (node?.at is not { Count: > 0 }) return lines;
             var where = PlaceList(node.at);
+            if (brief && lines.Count > 1) // the card: the ground named once, the effects in one phrase
+            {
+                for (int i = 1; i < lines.Count; i++) lines[i] = MidSentence(lines[i]);
+                return new List<string> { Loc.F("On {0}: {1}", where, string.Join(Loc.T(", "), lines)) };
+            }
             for (int i = 0; i < lines.Count; i++) lines[i] = Loc.F("On {0}: {1}", where, lines[i]);
             return lines;
         }
+
+        // An effect line after a comma: lower case first ("Half the damage" -> "half the damage"), not
+        // in German (nouns) nor where the word is an abbreviation ("EP", "HP")
+        private static string MidSentence(string s) =>
+            Loc.Current == "de" || s.Length < 2 || !char.IsUpper(s[0]) || char.IsUpper(s[1]) ? s : char.ToLowerInvariant(s[0]) + s.Substring(1);
 
         public static List<string> EffectLines(TraitEffects e, bool brief = false)
         {
@@ -253,7 +263,7 @@ namespace NaturalHistory.World
             if (e.killHeal > 0f)       lines.Add(Loc.F("Heals {0}% of its HP when it wipes out a foe", P(e.killHeal)));
             if (e.killEp > 0f)         lines.Add(Loc.F("{0}% more EP for wiping out a foe", P(e.killEp)));
             if (e.breedDiscount > 0f)  lines.Add(Loc.F("Reproducing costs {0}% less EP", P(e.breedDiscount)));
-            if (e.evolveDiscount > 0f) lines.Add(Loc.F("This species' item tasks are {0}% shorter and evolving it costs {0}% less EP", P(e.evolveDiscount)));
+            if (e.evolveDiscount > 0f) lines.Add(Loc.F(brief ? "Tasks {0}% shorter, evolving {0}% cheaper" : "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP", P(e.evolveDiscount)));
             if (e.breedCooldown > 0)   lines.Add(Loc.F(e.breedCooldown == 1 ? "Reproduces {0} turn sooner" : "Reproduces {0} turns sooner", e.breedCooldown));
             if (e.vision > 0)          lines.Add(Loc.F(e.vision == 1 ? "Sees {0} tile further" : "Sees {0} tiles further", e.vision));
             if (e.income > 0)          lines.Add(Loc.F("+{0} EP a turn while you have the species", Mathf.RoundToInt(e.income * EpCosts.Factor)));
@@ -267,7 +277,7 @@ namespace NaturalHistory.World
             if (e.freeMove?.Count > 0) lines.Add(Loc.F("Moving onto {0} takes no action", PlaceList(e.freeMove)));
             if (e.restoreAt?.Count > 0) lines.Add(Loc.F("Resting a turn on {0} heals it to full", PlaceList(e.restoreAt)));
             if (e.upkeepFreeAt?.Count > 0) lines.Add(Loc.F("No EP upkeep on {0}", PlaceList(e.upkeepFreeAt)));
-            if (e.tame)                lines.Add(Loc.T("Can tame a wild group next to it for EP: it joins you"));
+            if (e.tame)                lines.Add(Loc.T(brief ? "Can tame a wild neighbour for EP" : "Can tame a wild group next to it for EP: it joins you"));
             if (e.kinGuard)            lines.Add(Loc.F("+{0} defense for each of your groups of its species next to it", Combat.KinBonus));
             if (e.kinStrength)         lines.Add(Loc.F("+{0} attack for each of your groups of its species next to it", Combat.KinBonus));
             if (e.breedEveryTurn)      lines.Add(Loc.T("Reproduces with no wait, but each group once a turn"));

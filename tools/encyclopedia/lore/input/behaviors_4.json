@@ -46,7 +46,7 @@
  {
   "kind": "behavior",
   "id": "termite_mounds",
-  "name": "Termite Mounds",
+  "name": "Mound Cities",
   "branch": "Nest-building Behaviour",
   "from": "Paleogene",
   "needs": [
@@ -143,13 +143,13 @@
  {
   "kind": "behavior",
   "id": "antenna_grooming",
-  "name": "Antenna Grooming",
+  "name": "Sense Grooming",
   "branch": "Maintenance Behaviour",
   "from": "Devonian",
   "needs": [
    "Self-cleaning"
   ],
-  "description": "Cleaning antennae and legs with special combs."
+  "description": "Combing the sense organs and legs clean."
  },
  {
   "kind": "behavior",

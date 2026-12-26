@@ -71,23 +71,23 @@ CLIFFS = ["Mountain", "Mesa", "Canyon", "Karst", "Danxia", "WhiteCliffs"]
 T = {
     # ================================================================ Functions (morphology)
     # nervous
-    "nerve_cords": ("escape", "place", ["Seabed"]), "chemoreceptors": "kin", "cephalisation": ("eat", "place", ["Seabed"]), "ganglia": ("attack", "place", ["Reef"]),  # chemoreceptors: smelling its own kind
+    "nerve_cords": ("escape", "place", ["Seabed"]), "chemoreceptors": "kin", "cephalisation": ("eat", "place", ["Seabed"]), "ganglia": ("attack", "place", ["SaltWater", "FreshWater"]),  # chemoreceptors: smelling its own kind
     "compound_eyes": ("escape", "bigger"),                       # seeing the big one coming
     "dorsal_nerve_cord": ("attack", "place", ["Seabed"]), "giant_axons": ("escape", "wounded"),
     "three_part_brain": "kill", "camera_eyes": ("attack", "bigger"),
     "lateral_line_organ": ("eat", "place", ["FreshWater"]), "myelin": ("attack", "water"), "cerebellum": ("climb", "forest"),
-    "electroreceptors": ("eat", "place", ["Lakebed", "Seabed"]), "pallium": ("kill", "fresh"), "eardrums": ("escape", "land"),
+    "electroreceptors": ("eat", "place", ["Lakebed", "Seabed"]), "pallium": ("rival", "fresh"), "eardrums": ("escape", "land"),  # pallium: remembering rivals and places in the shallows
     "large_brain": ("range", "land"),  # big brains cope with new, changing surroundings
-    "neocortex": ("range", "away"), "echolocating_ears": ("attack", "place", ["Cave", "Karst"]),
+    "neocortex": ("found", "forest"), "echolocating_ears": ("attack", "place", ["Cave", "Karst"]),  # neocortex: a flexible mind settles varied woodland
     "prefrontal_cortex": ("item", ["coalitions", "social_hierarchy", "tool_use"], "rival"),
     "electric_organs": ("subdue", "water"),
     # circulatory
-    "pulsing_vessel": ("close_call", "place", ["Reef"]), "open_circulation": ("defend", "place", ["Seabed"]), "closed_circulation": ("attack", "away"),
+    "pulsing_vessel": ("close_call", "place", ["SaltWater", "FreshWater"]), "open_circulation": ("defend", "place", ["Seabed"]), "closed_circulation": ("attack", "away"),
     "haemocyanin": ("eat", "cold"),                              # copper blood works in cold, thin water
-    "haemoglobin": ("heal", "place", ["Wetland"]), "two_chambered_heart": ("rival", "water"), "three_hearts": ("kill", "place", ["Reef"]),
+    "haemoglobin": ("heal", "place", ["Wetland"]), "two_chambered_heart": ("rival", "water"), "three_hearts": ("kill", "place", ["SaltWater", "FreshWater"]),
     "capillaries": ("heal", "land"), "accessory_hearts": ("defend", "plants", ["Lycopsid", "Horsetail"]), "red_blood_cells": ("climb", "cold"),
-    "hepatic_portal": ("famine", "place", ["Reef"]), "three_chambered_heart": ("cross", "cold"), "blood_clotting": "close_call",  # hepatic portal: the liver stores the gut's food for lean times
-    "four_chambered_heart": ("kill", "cold"), "coronary_arteries": ("rival", "rough"),
+    "hepatic_portal": ("famine", "place", ["SaltWater", "FreshWater"]), "three_chambered_heart": ("cross", "cold"), "blood_clotting": "close_call",  # hepatic portal: the liver stores the gut's food for lean times
+    "four_chambered_heart": ("climb", "away"), "coronary_arteries": ("rival", "rough"),  # four_chambered_heart: sustained effort uphill far from home
     "countercurrent_exchange": ("eat", "place", ["IceSheet"]), "high_blood_pressure": ("climb", "place", ["Mountain"]),
     "diving_reflex": ("eat", "place", ["DeepSeabed"]), "myoglobin_stores": ("kill", "water"),
     # digestive
@@ -99,42 +99,42 @@ T = {
     "tooth_replacement": ("attack", "wounded"),
     "hindgut_fermentation": ("famine", "plants", ["Seed fern", "Fern", "Horsetail", "Cordaitale", "Gigantopterid"]),
     "differentiated_teeth": ("range", "plants", ["Seed fern", "Cordaitale"]), "beak": ("reproduce", "plants", ["Cycad", "Bennettitale", "Conifer", "Flowering plant"]),
-    "rumen": ("famine", "plants", ["Grass", "Sedge", "Lichen"]),  # gets by on poor food
+    "rumen": ("found", "plants", ["Grass", "Sedge"]),  # rumen: poor food lets it settle new grasslands
     "dental_batteries": ("reproduce", "plants", ["Conifer", "Flowering plant", "Horsetail"]),
-    "cusped_molars": ("eat", "rough"), "secondary_palate": ("famine", "plains"),  # molars: insects and seeds among the rocks; the palate: chewing tough plants while breathing
+    "cusped_molars": ("eat", "rough"), "secondary_palate": ("item", ["mammary_glands"], "famine"),  # molars: insects and seeds among the rocks; secondary_palate: the young suckle and breathe at once
     # endocrine
-    "neurosecretory_cells": ("reproduce", "place", ["Seabed"]), "insulin_signalling": ("famine", "place", ["Seabed"]), "diapause": ("famine", "hungry"),
-    "moulting_hormone": ("heal", "place", ["Seabed"]), "pituitary": ("reproduce", "place", ["Reef"]), "pineal_clock": ("reproduce", "place", ["Lakebed", "FreshWater"]),
-    "antifreeze_proteins": ("reproduce", "place", ["IceSheet"]), "stress_hormones": ("close_call", "bigger"),
+    "neurosecretory_cells": ("reproduce", "place", ["Seabed"]), "insulin_signalling": ("eat", "place", ["Seabed", "Plain"]), "diapause": ("item", ["insulin_signalling"], "famine"),  # insulin_signalling: a meal tells the body to grow; diapause: low insulin signalling sets off the dormant state
+    "moulting_hormone": ("heal", "place", ["Seabed"]), "pituitary": ("reproduce", "place", ["SaltWater", "FreshWater"]), "pineal_clock": ("reproduce", "place", ["Lakebed", "FreshWater"]),
+    "antifreeze_proteins": ("reproduce", "place", ["IceSheet"]), "stress_hormones": ("close_call", "forest"),  # stress_hormones: fight or flight
     "thyroid": ("groups", "water"), "sex_hormones": "reproduce", "juvenile_hormone": ("reproduce", "plants", ["Lycopsid", "Horsetail"]),
-    "prolactin": ("item", ["feeding_young"], "reproduce"), "aestivation": ("famine", "place", ["Desert"]),
+    "prolactin": ("item", ["feeding_young"], "reproduce"), "aestivation": ("famine", "place", ["Desert", "Wetland"]),  # aestivation: sitting out drought in desert or a drying swamp
     "metamorphosis_hormones": ("cross", "place", ["Wetland", "FreshWater"]), "raised_metabolism": ("escape", "cold"),
-    "oxytocin_bonding": ("item", ["pair_bonds"], "reproduce"), "endothermy_node": ("groups", "cold"),
+    "oxytocin_bonding": ("item", ["pair_bonds"], "reproduce"), "endothermy_node": ("found", "cold"),  # endothermy_node: warm blood lets it settle the cold
     "brown_fat": ("heal", "cold"), "torpor": ("famine", "forest"), "hibernation_node": ("famine", "cold"),
     # excretory
-    "osmoconformity": ("reproduce", "place", ["SaltWater"]), "nephridia": ("cure", "place", ["Seabed", "Lakebed"]), "flame_cells": ("reproduce", "place", ["Wetland"]),
+    "osmoconformity": ("reproduce", "place", ["SaltWater"]), "nephridia": ("found", "water"), "flame_cells": ("reproduce", "place", ["Wetland"]),  # nephridia: keeping its salts lets it settle new waters
     "antennal_glands": ("heal", "water"), "ammonia_excretion": ("cure", "water"), "pronephros": ("found", "fresh"),
-    "malpighian_tubules": ("famine", "plants", ["Early land plant", "Rhyniophyte"]), "detox_liver": ("famine", "plants", ["Fern", "Cycad"]),  # a hungry animal eats what is left, bitter and toxic food too
+    "malpighian_tubules": ("eat", "dry"), "detox_liver": ("famine", "plants", ["Fern", "Cycad"]),  # a hungry animal eats what is left, bitter and toxic food too; malpighian_tubules: water kept from food in dry country
     "gill_salt_cells": ("reproduce", "place", ["Coast"]), "glomerular_kidney": ("found", "place", ["River"]),
     "water_saving_rectum": ("famine", "plants", ["Seed fern", "Conifer"]), "rectal_gland": ("eat", "place", ["SaltWater"]), "urea_cycle": ("cross", "place", ["River"]),
     "urinary_bladder": ("found", "dry"), "metanephros": ("found", "land"),
     "salt_glands": ("eat", "place", ["Coast", "SaltLake"]), "uric_acid": ("reproduce", "dry"),
-    "loop_of_henle": ("famine", "dry"), "desert_kidneys": ("range", "dry"),  # spreading into dry country
+    "loop_of_henle": ("groups", "dry"), "desert_kidneys": ("range", "dry"),  # desert kidneys: spreading into dry country; loop_of_henle: spreading through dry country on little water
     # immune: wounds, poison and infection lived through
-    "antimicrobial_peptides": ("cure", "place", ["Seabed"]), "pattern_receptors": ("cure", "place", ["Reef"]), "encapsulation": ("cure", "wounded"),
-    "variable_receptors": ("cure", "place", ["Coast"]), "complement": ("close_call", "crowd"), "melanisation": ("defend", "wounded"), "inflammation": "heal",
+    "antimicrobial_peptides": ("heal", "place", ["Seabed", "Coast"]), "pattern_receptors": ("eat", "place", ["Coast", "Lakebed"]), "encapsulation": ("heal", "place", ["Seabed", "Lakebed"]),  # antimicrobial_peptides: wounds on the seabed or shore kept clean of microbes; pattern_receptors: telling food from germs in shore and lake mud; encapsulation: grit and parasites walled off in a wound on the bottom
+    "variable_receptors": ("range", "place", ["River"]), "complement": ("close_call", "crowd"), "melanisation": ("defend", "wounded"), "inflammation": "heal",  # variable_receptors: new germs met moving up rivers
     "fever": "cure", "adaptive_immunity": ("close_call", "water"), "thymus": ("famine", "wounded"), "antibodies": ("cure", "crowd"),  # thymus: shrinks when food runs short
-    "spleen": ("close_call", "home"), "mhc": ("cure", "fresh"),                  # mates chosen by their MHC
+    "spleen": ("close_call", "home"), "mhc": ("item", ["female_choice"], "reproduce"),  # mhc: mates chosen by their MHC
     "immune_memory": ("cure", "away"), "lymphatic_system": ("heal", "plants", ["Lycopsid", "Fern"]), "bone_marrow": ("close_call", "away"),
-    "maternal_antibodies": ("cure", "cold"), "lymph_nodes": ("cure", "land"), "germinal_centres": ("cure", "hungry"),
+    "maternal_antibodies": ("item", ["mammary_glands", "placenta"], "reproduce"), "lymph_nodes": ("cure", "land"), "germinal_centres": ("item", ["immune_memory", "maternal_antibodies"], "cure"),  # maternal_antibodies: passed on in milk or across the placenta; germinal_centres: the antibodies it remembers and passes on are sharpened there
     # integument
     "mucus_coat": ("defend", "place", ["Lakebed"]), "chitin_cuticle": ("defend", "land"), "chromatophores": ("escape", "plants", ["Green alga", "Red alga"]),
-    "dermal_armour": ("defend", "place", ["Reef"]), "keratin_scales": ("heal", "place", ["Desert"]), "warning_colours": ("defend", "plants", ["Flowering plant", "Fern"]),
+    "dermal_armour": ("defend", "place", ["SaltWater", "FreshWater"]), "keratin_scales": ("cross", "land"), "warning_colours": ("defend", "plants", ["Flowering plant", "Fern"]),  # keratin_scales: skin sealed against drying out on land
     "countershading": ("escape", "place", ["SaltWater"]), "chemical_spray": ("defend", "dry"),
     "waterproof_cuticle": ("reproduce", "plants", ["Moss", "Liverwort", "Early land plant", "Early vascular plant", "Rhyniophyte"]),
     "spines": ("defend", "bigger"), "bioluminescence": ("escape", "place", ["DeepSeabed"]),
     "placoid_scales": ("defend", "water"), "toxic_skin": ("defend", "fresh"), "osteoderms": ("close_call", "dry"),
-    "protofeathers": ("famine", "place", ["Mountain"]), "fur_and_glands": ("famine", "rough"), "horns": ("rival", "bigger"),
+    "protofeathers": ("range", "rough"), "fur_and_glands": ("famine", "rough"), "horns": ("rival", "place", ["Plain", "Hill"]),  # horns: rivals clash in open country and on slopes; protofeathers: fluff keeps it warm up on hills and mountains
     "ink_cloud": ("escape", "place", ["Coast"]), "mimicry": ("escape", "plants", ["Flowering plant"]), "quills": ("defend", "rough"), "feathers": ("climb", "plants", ["Conifer", "Ginkgophyte"]),
     "sweat_glands": ("escape", "plains"), "blubber": ("famine", "place", ["IceSheet"]),  # sweat: cooling on a long run in open country; blubber: a store on the ice
     "structural_colour": ("item", ["courtship_dance"], "reproduce"),
@@ -143,9 +143,9 @@ T = {
     "tail_weapons": ("use", ["tail_sweep", "tail_slap"], "defend"),
     "gliding": ("escape", "plants", ["Conifer", "Lycopsid", "Cordaitale", "Seed fern", "Gigantopterid"]),
     "exoskeleton": "defend", "notochord": ("escape", "home"), "jointed_limbs": ("attack", "place", ["Coast"]), "myomeres": ("escape", "away"),
-    "vertebral_column": ("rival", "place", ["Reef"]), "terrestrial_legs": "cross", "tail_fin": ("attack", "fresh"),
-    "endochondral_bone": ("close_call", "land"), "insect_wings": ("escape", "plants", TREES_LATE_PALAEOZOIC),
-    "paired_fins": ("escape", "place", ["Reef"]), "weight_bearing_girdles": ("cross", "fresh"),  # lobe fins in shallow fresh water
+    "vertebral_column": ("rival", "place", ["SaltWater", "FreshWater"]), "terrestrial_legs": "cross", "tail_fin": ("attack", "fresh"),
+    "endochondral_bone": ("close_call", "land"), "insect_wings": ("climb", "plants", ["Lycopsid", "Horsetail", "Tree fern"]),  # insect_wings: climbing the first tall plants, then gliding down
+    "paired_fins": ("escape", "place", ["SaltWater", "FreshWater"]), "weight_bearing_girdles": ("cross", "fresh"),  # lobe fins in shallow fresh water
     "hollow_bones": ("climb", "wounded"), "lobe_fins": ("eat", "fresh"), "digits": ("cross", "plants", ["Lycopsid", "Fern"]),
     "upright_stance": ("kill", "plains"), "feathered_wings": "climb",
     # respiratory
@@ -154,15 +154,15 @@ T = {
     "plastron_gill": ("escape", "fresh"), "gill_cover": ("escape", "place", ["River"]),
     "lungs": ("famine", "fresh"),                                # gulping air in stagnant fresh water
     "throat_pumping": ("cross", "place", ["Wetland"]), "swim_bladder": ("range", "fresh"), "larynx": ("reproduce", "rough"),
-    "labyrinth_organ": ("famine", "place", ["Wetland", "CoalSwamp"]), "rib_breathing": ("rival", "land"),
+    "labyrinth_organ": ("eat", "place", ["Wetland", "CoalSwamp"]), "rib_breathing": ("rival", "land"),  # labyrinth_organ: hunting in stagnant, airless swamps
     "diaphragm": ("kill", "land"), "air_sacs": ("climb", "dry"), "turbinates": ("attack", "cold"), "syrinx": ("reproduce", "forest"),  # turbinates: breathing hard in a warm-blooded chase in the cold
     # reproductive
-    "budding": ("groups", "place", ["Reef"]), "planktonic_larvae": ("reproduce", "water"), "yolky_eggs": ("reproduce", "plants", ["Microbial mat"]),  # buds stay by the parent; yolk: the young's food store
+    "budding": ("groups", "place", ["SaltWater", "FreshWater"]), "planktonic_larvae": ("reproduce", "water"), "yolky_eggs": ("reproduce", "plants", ["Microbial mat"]),  # buds stay by the parent; yolk: the young's food store
     "hermaphroditism": "found", "parthenogenesis": ("reproduce", "away"), "regeneration_node": ("heal", "wounded"), "spermatophores": ("reproduce", "place", ["Lakebed", "Seabed"]),  # hermaphrodites: any one they meet is a mate, so a few can settle new ground
-    "internal_fertilisation": ("reproduce", "place", ["River", "FreshWater"]), "egg_cases": ("reproduce", "place", ["Reef", "Seabed"]),  # males vie to mate; capsules guard the embryo
+    "internal_fertilisation": ("reproduce", "place", ["River", "FreshWater"]), "egg_cases": ("reproduce", "place", ["SaltWater", "FreshWater", "Seabed"]),  # males vie to mate; capsules guard the embryo
     "aquatic_larvae": ("reproduce", "fresh"), "complete_metamorphosis": ("range", "forest"), "colonial_living": ("groups", "place", ["Seabed"]),  # winged adults spread far from where the larvae fed
     "live_birth": ("reproduce", "cold"),                         # live bearers do best where eggs would chill
-    "claspers": ("reproduce", "place", ["Coast", "Reef"]), "amniotic_egg": ("reproduce", "land"), "hard_eggshell": ("reproduce", "place", ["Desert"]),
+    "claspers": ("reproduce", "place", ["Coast", "SaltWater", "FreshWater"]), "amniotic_egg": ("reproduce", "land"), "hard_eggshell": ("reproduce", "place", ["Desert", "Plain"]),  # hard_eggshell: eggs that don't dry out in open ground
     "temperature_sex": ("reproduce", "place", ["Coast", "River"]), "mammary_glands": ("reproduce", "plants", ["Conifer", "Cycad"]), "pouch": ("escape", "place", ["Plain", "Steppe"]), "placenta": ("reproduce", "plains"),  # the dug nest's warmth sets the sex; the young kept safe through attacks
     "long_childhood": ("item", ["feeding_young", "large_brain"], "reproduce"),  # young fed for years while a big brain grows
 
@@ -170,17 +170,17 @@ T = {
     # agonistic
     "retreat": "escape", "overgrowth_fights": ("rival", "place", ["Seabed"]), "threat_display": ("use", ["threat_display"], "defend"),
     "territoriality": ("rival", "home"), "siblicide": ("reproduce", "hungry"), "food_stealing": ("attack", "hungry"),
-    "submission": ("rival", "wounded"), "ritualised_fighting": "rival", "rival_assessment": ("rival", "hungry"),
+    "submission": ("rival", "wounded"), "ritualised_fighting": "rival", "rival_assessment": "action",  # rival_assessment: displays sized up before a fight
     "dear_enemy": ("rival", "away"), "border_patrols": ("attack", "home"), "winner_effect": ("kill", "home"),
     "male_combat": ("use", ["kick", "threat_display"], "rival"), "harems": ("rival", "plains"),
     "head_butting": ("item", ["horns"], "rival"), "antler_tournaments": ("item", ["horns", "head_butting"], "rival"),
-    "rutting_season": ("rival", "cold"), "infanticide": ("kill", "crowd"),  # males who take over a group together kill the ousted one's young
+    "rutting_season": ("rival", "cold"), "infanticide": ("attack", "forest"),  # infanticide: a male taking over a group attacks its young
     # antipredator
     "hiding": ("escape", "plants", ["Microbial mat"]), "burrowing_escape": "burrow", "rolling_up": ("item", ["exoskeleton", "dermal_armour"], "defend"),  # burrowing: down a hole or up a hill
     "autotomy": ("close_call", "rough"), "startle_escape": ("item", ["giant_axons"], "escape"),
-    "freezing": ("escape", "place", ["Lakebed"]), "selfish_herd": ("defend", "crowd"), "stotting": ("escape", "plants", ["Grass"]),
+    "freezing": ("escape", "place", ["Lakebed"]), "selfish_herd": ("defend", "crowd"), "stotting": ("escape", "place", ["Plain", "Savanna"]),  # stotting: showing a chaser it is too fit to catch
     "playing_dead": ("escape", "rough"), "group_vigilance": ("escape", "plants", ["Grass", "Sedge"]),
-    "eyespot_display": ("defend", "hungry"), "mobbing": ("use", ["alarm_call"], "attack"),
+    "eyespot_display": ("defend", "place", ["SaltWater", "Rainforest"]), "mobbing": ("use", ["alarm_call"], "attack"),  # eyespot_display: false eyes startle attackers
     "distraction_display": ("defend", "plants", ["Grass"]),
     # communication
     "pheromones": ("reproduce", "place", ["DeepSeabed"]), "substrate_vibration": ("reproduce", "place", ["Lakebed"]),
@@ -189,39 +189,39 @@ T = {
     "stridulation": ("item", ["chitin_cuticle", "exoskeleton"], "reproduce"),
     "light_signals": ("item", ["bioluminescence"], "reproduce"), "display_postures": ("rival", "forest"),
     "waggle_dance": ("found", "plants", ["Flowering plant"]),
-    "vocal_communication": ("item", ["larynx", "syrinx"], "defend"), "facial_expressions": ("heal", "place", ["Hill"]),
+    "vocal_communication": ("item", ["larynx", "syrinx"], "defend"), "facial_expressions": ("defend", "place", ["Plain", "Rainforest"]),  # facial_expressions: faces settle fights within the group
     "learned_song": ("item", ["syrinx", "larynx"], "reproduce"), "alarm_calls": ("defend", "place", ["Plain", "Savanna"]),
     "infrasound": ("use", ["threat_display", "stampede"], "reproduce"), "gestures": ("item", ["facial_expressions", "display_postures"], "attack"),
-    "duets": ("rival", "place", ["Hill"]), "referential_calls": ("escape", "place", ["Savanna", "Plain"]),
+    "duets": ("defend", "place", ["Rainforest", "Hill"]), "referential_calls": ("escape", "place", ["Savanna", "Plain"]),  # duets: a pair holds its territory together
     "whale_song": ("use", ["bubble_net", "lunge_feed", "tail_slap"], "reproduce"), "language": ("item", ["referential_calls", "gestures"], "groups"),
     # foraging
     "scavenging": ("eat", "wounded"), "active_predation": "eat", "patch_foraging": ("famine", "away"),
     "pursuit_hunting": ("eat", "plains"), "ambush_hunting": ("eat", "forest"),
-    "plant_feeding": ("famine", "plants", LAND_PLANTS), "food_caching": ("famine", "place", ["Steppe"]), "silk_traps": ("subdue", "forest"),
+    "plant_feeding": ("famine", "plants", LAND_PLANTS), "food_caching": ("famine", "place", ["Steppe", "Plain"]), "silk_traps": ("subdue", "forest"),  # food_caching: stores for the lean season in open country
     "omnivory_node": ("famine", "land"), "stalking": ("kill", "forest"),
     "nectar_feeding_node": ("reproduce", "plants", ["Flowering plant"]),
     "fruit_eating": ("famine", "plants", ["Flowering plant", "Palm"]),
     "fungus_farming": ("build", "plants", ["Fungus"]), "grass_grazing": ("reproduce", "plants", ["Grass", "Sedge"]),
-    "tool_use": ("eat", "hungry"), "persistence_hunting": ("kill", "dry"),
+    "tool_use": ("eat", "place", ["Coast", "Rainforest"]), "persistence_hunting": ("kill", "dry"),  # tool_use: cracking shellfish on the shore, nuts in the forest
     "pack_hunting": ("use", ["howl"], "kill"),
     # maintenance
     "moulting_behaviour": ("item", ["moulting_hormone"], "heal"), "basking": ("heal", "plains"),  # basking in the open sun
-    "antenna_grooming": ("cure", "plants", ["Early land plant", "Zosterophyll"]), "scratching": ("cure", "plants", ["Lycopsid", "Tree fern"]), "cleaning_stations": ("cure", "place", ["Reef", "Coast"]),
+    "antenna_grooming": ("eat", "land"), "scratching": ("heal", "plants", ["Lycopsid", "Tree fern"]), "cleaning_stations": ("eat", "place", ["SaltWater", "Coast"]),  # scratching: rubbing an itch or a sore against trunks; antenna_grooming: clean antennae smell out food; cleaning_stations: cleaners eat the parasites they pick off clients
     "nest_sanitation": ("cure", "home"), "shade_seeking": ("heal", "dry"), "wound_licking": ("heal", "home"),
-    "skin_rubbing": ("cure", "dry"), "preening": ("item", ["feathers"], "heal"), "huddling": ("heal", "place", ["IceSheet"]),
-    "latrines": ("defend", "place", ["Steppe"]), "self_medication": ("heal", "forest"),  # self-medication: bitter forest leaves and clay
+    "skin_rubbing": ("heal", "place", ["Coast", "Hill"]), "preening": ("item", ["feathers"], "heal"), "huddling": ("groups", "cold"),  # huddling: many together in the cold; skin_rubbing: rubbing sores and parasites off on pebbles and rocks
+    "latrines": ("defend", "place", ["Plain", "Steppe"]), "self_medication": ("heal", "forest"),  # self-medication: bitter forest leaves and clay; latrines: shared dung piles mark the range
     "panting": ("escape", "dry"), "anting": ("cure", "forest"), "mud_wallowing": ("use", ["wallow"], "heal"),  # anting: the formic acid against parasites and sores
-    "dust_bathing": ("cure", "plains"), "bathing": ("heal", "fresh"),  # dust baths are taken together
+    "dust_bathing": ("cure", "plains"), "bathing": ("cross", "place", ["River", "Wetland"]),  # dust baths are taken together; bathing: splashing into rivers and pools and out again
     # migration
     "light_following": "light", "home_range": ("found", "rough"), "facing_current": ("eat", "place", ["River"]),
-    "vertical_migration": ("range", "place", ["DeepSeabed"]), "land_excursions": ("cross", "hungry"), "seasonal_migration": ("range", "place", ["Steppe", "Savanna"]),
+    "vertical_migration": ("range", "place", ["DeepSeabed"]), "land_excursions": ("cross", "hungry"), "seasonal_migration": ("range", "place", ["Plain", "Wetland"]),  # seasonal_migration: herds cross the plains, waterbirds move between wetlands
     "sun_compass": ("item", ["compound_eyes", "camera_eyes"], "range"), "landmark_maps": ("eat", "away"),  # finding the way back from a far foraging trip
-    "mass_dispersal": ("groups", "away"), "natal_homing": ("reproduce", "place", ["River"]), "path_integration": ("found", "place", ["Desert"]),
+    "mass_dispersal": ("groups", "away"), "natal_homing": ("reproduce", "place", ["River"]), "path_integration": ("found", "place", ["Desert", "Plain"]),  # path_integration: finding the way home across open, featureless ground
     "star_navigation": ("range", "cold"), "rafting": ("cross", "place", ["Coast"]),
-    "nomadic_herds": ("use", ["stampede"], "found"), "altitudinal_migration": ("climb", "place", ["Mountain", "Hill"]), "ballooning": ("range", "plains"),
+    "nomadic_herds": ("found", "crowd"), "altitudinal_migration": ("climb", "place", ["Mountain", "Hill"]), "ballooning": ("range", "plains"),  # nomadic_herds: the herd settles new pasture together
     "magnetic_navigation": "range", "ocean_migration": ("range", "water"),
     # nest building: building its bioworks (a reef, a mound, a web, a nest...)
-    "tube_building": ("build", "water"), "burrow_systems": ("build", "plains"), "reef_building": ("build", "place", ["Reef", "Seabed"]), "rock_boring": ("build", "place", ["Coast"]),  # tubes and bored holes to pull back into
+    "tube_building": ("build", "water"), "burrow_systems": ("build", "plains"), "reef_building": ("build", "place", ["SaltWater", "FreshWater", "Seabed"]), "rock_boring": ("build", "place", ["Coast"]),  # tubes and bored holes to pull back into
     "burrow_nests": ("build", "rough"), "silk_shelters": ("build", "plants", ["Fern", "Conifer"]), "termite_mounds": ("build", "dry"),
     "dam_building": ("build", "place", ["River"]), "provisioned_cells": "subdue", "nesting": "build",  # prey stung still and sealed in for the larvae
     "mud_nests": ("build", "fresh"), "incubation": ("reproduce", "place", ["Coast", "Wetland"]),
@@ -233,25 +233,25 @@ T = {
     "mate_guarding": ("rival", "crowd"), "egg_guarding": ("defend", "place", ["River"]), "sperm_competition": ("rival", "place", ["Coast"]),
     "courtship": ("reproduce", "place", ["CoalSwamp"]), "mouthbrooding": ("reproduce", "place", ["FreshWater"]), "feeding_young": ("eat", "home"),
     "female_choice": ("item", ["courtship", "courtship_dance", "display_postures"], "reproduce"), "nuptial_gifts": ("eat", "crowd"), "courtship_dance": ("reproduce", "place", ["Steppe", "Savanna"]),
-    "pair_bonds": ("reproduce", "place", ["Mesa", "Canyon", "Danxia", "WhiteCliffs"]), "biparental_care": ("reproduce", "place", ["River", "Wetland"]),
+    "pair_bonds": ("reproduce", "place", ["Rainforest", "Hill"]), "biparental_care": ("reproduce", "place", ["River", "Wetland"]),  # pair_bonds: a pair keeps a forest or hillside territory year after year
     "brood_parasitism": ("reproduce", "place", ["Plain", "Savanna"]), "leks": ("groups", "plains"), "alloparenting": ("reproduce", "wounded"),
-    "teaching": ("famine", "crowd"),  # showing the young where food is when it runs short
+    "teaching": ("attack", "plains"),  # teaching: the young practise on live prey in the open
     # resting
-    "daily_rhythm": ("heal", "place", ["Coast"]), "shelter_resting": ("heal", "rough"), "sleep": ("heal", "place", ["Reef"]),
+    "daily_rhythm": ("heal", "place", ["Coast"]), "shelter_resting": ("heal", "rough"), "sleep": ("heal", "place", ["SaltWater", "FreshWater"]),
     "mucus_cocoon": ("famine", "place", ["Wetland"]), "nocturnal_refuge": ("escape", "forest"),
-    "roosting": ("heal", "place", ["Mesa", "Canyon", "Danxia", "WhiteCliffs"]), "crepuscular_activity": ("escape", "place", ["Desert"]),
-    "winter_dens": ("famine", "home"), "deep_sleep": ("heal", "place", ["Cave"]),  # winter dens: the lean season sat out in its own den
+    "roosting": ("climb", "home"), "crepuscular_activity": ("attack", "dry"),  # crepuscular_activity: out hunting or foraging in the cool of dawn and dusk in dry country; roosting: going up onto high ground in its range to roost
+    "winter_dens": ("famine", "home"), "deep_sleep": ("heal", "place", ["Cave", "Plain"]),  # winter dens: the lean season sat out in its own den; deep_sleep: sound sleep in a cave or a sheltered den
     "hanging_roost": ("defend", "forest"), "communal_roosts": ("groups", "place", ["Cave", "Karst"]),  # hanging roosts: out of reach in caves and trees
     "sleeping_nests": ("build", "plants", ["Flowering plant", "Palm"]), "dreaming_sleep": ("item", ["sleep", "deep_sleep"], "heal"),
     "half_brain_sleep": ("heal", "place", ["SaltWater"]), "rafting_rest": ("range", "place", ["Coast", "SaltWater"]), "sentinels": ("defend", "away"),
     "sleeping_on_the_wing": ("item", ["feathered_wings"], "range"),
     # social
-    "schooling": ("escape", "crowd"), "kin_recognition": ("defend", "place", ["Reef", "Coast"]), "family_groups": ("groups", "crowd"),
+    "schooling": ("escape", "crowd"), "kin_recognition": ("defend", "place", ["SaltWater", "FreshWater", "Coast"]), "family_groups": ("groups", "crowd"),
     "herding": ("defend", "plains"), "cooperative_breeding": ("reproduce", "place", ["Savanna"]), "eusociality": ("groups", "home"),
-    "creches": ("groups", "forest"), "mixed_species_flocks": ("escape", "place", ["Wetland"]), "social_hierarchy": ("rival", "place", ["Savanna"]),
+    "creches": ("groups", "forest"), "mixed_species_flocks": ("escape", "place", ["Wetland"]), "social_hierarchy": ("rival", "place", ["Plain", "Savanna"]),  # social_hierarchy: rank settled by contests in open country
     "castes": ("build", "home"), "coalitions": ("attack", "crowd"), "social_grooming": ("heal", "crowd"),
-    "superorganism": "groups", "fission_fusion": ("found", "away"), "reciprocal_altruism": ("heal", "hungry"),
-    "matriarchs": ("famine", "place", ["Oasis"]),  # the old ones know the way to water
+    "superorganism": "groups", "fission_fusion": ("found", "away"), "reciprocal_altruism": ("famine", "crowd"),  # reciprocal_altruism: food shared with a hungry neighbour
+    "matriarchs": ("found", "plains"),  # matriarchs: the old leader takes the herd to new grazing
     "traditions": ("item", ["teaching", "tool_use"], "reproduce"), "large_societies": ("groups", "land"),
 }
 

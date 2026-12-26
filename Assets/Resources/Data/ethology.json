@@ -405,7 +405,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Steppe"
+          "Steppe",
+          "Plain"
         ]
       },
       "effects": {
@@ -483,7 +484,11 @@
       "task": {
         "kind": "eat",
         "count": 3,
-        "at": "hungry"
+        "at": "place",
+        "what": [
+          "Coast",
+          "Rainforest"
+        ]
       },
       "effects": {
         "bigGame": true
@@ -727,7 +732,11 @@
       "task": {
         "kind": "defend",
         "count": 3,
-        "at": "hungry"
+        "at": "place",
+        "what": [
+          "SaltWater",
+          "Rainforest"
+        ]
       },
       "effects": {
         "guard": 0.15
@@ -840,9 +849,10 @@
       "task": {
         "kind": "escape",
         "count": 3,
-        "at": "plants",
+        "at": "place",
         "what": [
-          "Grass"
+          "Plain",
+          "Savanna"
         ]
       },
       "effects": {
@@ -1163,10 +1173,8 @@
         "count": 3,
         "at": "place",
         "what": [
-          "Mesa",
-          "Canyon",
-          "Danxia",
-          "WhiteCliffs"
+          "Rainforest",
+          "Hill"
         ]
       },
       "effects": {
@@ -1320,9 +1328,9 @@
       "description": "Showing the young how to do things on purpose.",
       "lore": "Biologists count behaviour as teaching only if it costs the teacher something and helps the pupil learn faster than it would alone. Meerkat helpers give pups dead or disabled scorpions with the sting removed, then live ones as the pups grow more skilled. Cheetah mothers release live prey for their cubs to chase, and Temnothorax ants lead nestmates to food by tandem running, slowing down until the follower catches up. Such clear cases are rare outside humans.",
       "task": {
-        "kind": "famine",
-        "count": 2,
-        "at": "crowd"
+        "kind": "attack",
+        "count": 5,
+        "at": "plains"
       },
       "effects": {
         "freeHunt": true
@@ -1516,6 +1524,7 @@
         "count": 3,
         "at": "place",
         "what": [
+          "Plain",
           "Savanna"
         ]
       },
@@ -1691,9 +1700,9 @@
       "description": "Helping those who help you.",
       "lore": "Reciprocal altruism, described by Robert Trivers in 1971, is helping another at a cost in the expectation that the favour will be returned. Its best-known case is the common vampire bat: a bat that fails to find blood for two or three nights can starve, and roost-mates regurgitate blood to feed it. Experiments show that bats which have shared before are more likely to receive. How common true reciprocity is among animals is still debated, because kinship or immediate gain often explain the help as well.",
       "task": {
-        "kind": "heal",
-        "count": 3,
-        "at": "hungry"
+        "kind": "famine",
+        "count": 2,
+        "at": "crowd"
       },
       "effects": {
         "starveResist": 0.3
@@ -1745,12 +1754,9 @@
       "description": "Old females lead the group with remembered knowledge.",
       "lore": "In elephant families the leader is usually the oldest female, the matriarch, whose long memory benefits the whole group. Studies in Kenya found that families led by older matriarchs better tell familiar from unfamiliar callers and react more strongly to the roars of male lions, the most dangerous predators. During a severe drought in Tanzania, families with old matriarchs moved to distant water and lost fewer calves. Old post-reproductive killer whale females similarly lead their pods to salmon in lean years.",
       "task": {
-        "kind": "famine",
-        "count": 2,
-        "at": "place",
-        "what": [
-          "Oasis"
-        ]
+        "kind": "found",
+        "count": 1,
+        "at": "plains"
       },
       "effects": {
         "disasterResist": 0.3
@@ -1986,9 +1992,8 @@
       "description": "Judging a rival's strength before deciding whether to fight.",
       "lore": "Many animals gauge a rival before risking a fight, using signals that are hard to fake. Red deer stags hold roaring contests and then walk side by side to size each other up, and only evenly matched pairs go on to lock antlers. Male common toads judge a rival's size by the pitch of its croak, since bigger toads croak deeper, and fiddler crabs compare their enlarged claws. Contests between closely matched opponents last longest and escalate furthest, as the sequential assessment model predicts.",
       "task": {
-        "kind": "rival",
-        "count": 2,
-        "at": "hungry"
+        "kind": "action",
+        "count": 4
       },
       "effects": {
         "counterResist": 0.2
@@ -2182,9 +2187,9 @@
       "description": "A male taking over a group kills his rival's young.",
       "lore": "When a new male takes over a group, killing the young sired by his predecessor brings the mothers back into breeding condition sooner, so that he can father his own offspring. Male lions that take over a pride often kill cubs under about nine months old, and Sarah Hrdy's studies of Hanuman langurs in India in the 1970s showed the same pattern in primates. Females fight back by defending their young, mating with several males to confuse paternity, or, in mice, ending a pregnancy when a strange male appears.",
       "task": {
-        "kind": "kill",
-        "count": 3,
-        "at": "crowd"
+        "kind": "attack",
+        "count": 4,
+        "at": "forest"
       },
       "effects": {
         "kinFury": true
@@ -2639,11 +2644,12 @@
       "description": "Faces that show mood.",
       "lore": "Mammals have a layer of mimetic muscles under the skin of the face that can wrinkle the nose, lift the lips, raise the brows and move the ears. Primates use them most: chimpanzees show a relaxed open-mouth play face, and their silent bared-teeth display is thought to share its origin with the human smile. Horses have been found to use around seventeen distinct facial movements, and Charles Darwin compared expressions across species in a book of 1872.",
       "task": {
-        "kind": "heal",
-        "count": 2,
+        "kind": "defend",
+        "count": 4,
         "at": "place",
         "what": [
-          "Hill"
+          "Plain",
+          "Rainforest"
         ]
       },
       "effects": {
@@ -2667,10 +2673,11 @@
       "description": "Pairs singing together in time.",
       "lore": "In a duet, two partners, usually a mated pair, coordinate their songs so tightly that they can sound like a single animal. Plain-tailed wrens of the Andes alternate syllables within a fraction of a second, African boubous answer each other so fast that listeners mistake them for one bird, and siamangs and other gibbons perform loud morning duets. Duets are commonest in tropical species that hold territories all year, where they probably serve to defend the territory and strengthen the pair bond.",
       "task": {
-        "kind": "rival",
-        "count": 4,
+        "kind": "defend",
+        "count": 5,
         "at": "place",
         "what": [
+          "Rainforest",
           "Hill"
         ]
       },
@@ -2987,8 +2994,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Steppe",
-          "Savanna"
+          "Plain",
+          "Wetland"
         ]
       },
       "bonus": {
@@ -3166,7 +3173,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Desert"
+          "Desert",
+          "Plain"
         ]
       },
       "effects": {
@@ -3268,12 +3276,9 @@
       "description": "Following the rains and the grass.",
       "lore": "Where rain falls unevenly, grazers must keep moving to find fresh grass. In the Serengeti and Masai Mara, around a million and a quarter wildebeest, with zebras and gazelles, follow a great loop each year, timed by the rains; most calves are born within a few weeks on the southern short-grass plains, so that predators cannot eat them all. Mongolian gazelles and saiga antelope wander similarly across Asian steppes. Such herds became possible as grasslands spread through the Neogene.",
       "task": {
-        "kind": "use",
-        "count": 5,
-        "what": [
-          "stampede"
-        ],
-        "or": "found"
+        "kind": "found",
+        "count": 1,
+        "at": "crowd"
       },
       "effects": {
         "freeMove": [
@@ -3714,7 +3719,7 @@
     },
     {
       "id": "termite_mounds",
-      "displayName": "Termite Mounds",
+      "displayName": "Mound Cities",
       "branch": "nest_building",
       "tier": 2,
       "row": 4,
@@ -3936,7 +3941,7 @@
     },
     {
       "id": "antenna_grooming",
-      "displayName": "Antenna Grooming",
+      "displayName": "Sense Grooming",
       "branch": "maintenance",
       "tier": 1,
       "row": 2,
@@ -3945,16 +3950,12 @@
         "self_cleaning"
       ],
       "unlocksGenes": [],
-      "description": "Cleaning antennae and legs with special combs.",
+      "description": "Combing the sense organs and legs clean.",
       "lore": "An insect's antennae are covered in fine sensory hairs for smell and touch, and they quickly get coated with dust, pollen and the insect's own waxy secretions. Ants, bees and wasps pull each antenna through a notched comb on the front leg, closed by a spur like a clip, while cockroaches and crickets draw theirs through their mouthparts. Experiments with cockroaches show that unwashed antennae become clogged and detect odours less well. Insects first appear in the Devonian.",
       "task": {
-        "kind": "cure",
+        "kind": "eat",
         "count": 1,
-        "at": "plants",
-        "what": [
-          "Early land plant",
-          "Zosterophyll"
-        ]
+        "at": "land"
       },
       "effects": {
         "poisonResist": 0.15
@@ -3978,7 +3979,7 @@
       "description": "Scratching itchy skin with a hind foot.",
       "lore": "Scratching with a hind foot removes irritants, loose skin and parasites from places the mouth cannot reach, such as the head and neck. It is widespread among four-limbed animals: dogs, cats, deer, birds and even turtles do it, and birds differ by family in whether they bring the foot over or under the wing. The rhythmic movement is produced largely by circuits in the spinal cord, so the scratch reflex works even without the brain, which made it a classic subject of nerve research in dogs and turtles.",
       "task": {
-        "kind": "cure",
+        "kind": "heal",
         "count": 1,
         "at": "plants",
         "what": [
@@ -4007,9 +4008,13 @@
       "description": "Rubbing against rocks and trees to scrape off parasites.",
       "lore": "Large animals that cannot reach every part of their body with mouth or feet rub themselves against trees, rocks and the ground to scrape off ticks, flies and shedding skin. Elephants, rhinos and bears use favourite rubbing trees, which bears also mark with their scent, and on the North American prairies boulders were polished smooth by generations of bison. Killer whales off British Columbia rub their bodies on smooth pebble beaches, perhaps to remove dead skin. Repeated rubbing can wear away bark and kill trees.",
       "task": {
-        "kind": "cure",
+        "kind": "heal",
         "count": 1,
-        "at": "dry"
+        "at": "place",
+        "what": [
+          "Coast",
+          "Hill"
+        ]
       },
       "effects": {
         "poisonResist": 0.15
@@ -4138,12 +4143,9 @@
       "description": "Pressing together to keep warm.",
       "lore": "By pressing together, animals reduce the share of each body exposed to the cold and can save a large part of the energy they would spend keeping warm. Male emperor penguins incubating eggs through the Antarctic winter form huddles of thousands that slowly shuffle, so that each bird takes turns at the windy edge. Mice, voles, bats and newborn rabbits huddle in nests and roosts, and some lizards and snakes cluster in winter dens. The habit is likely to be as ancient as warm-blooded animals themselves.",
       "task": {
-        "kind": "heal",
-        "count": 2,
-        "at": "place",
-        "what": [
-          "IceSheet"
-        ]
+        "kind": "groups",
+        "count": 4,
+        "at": "cold"
       },
       "effects": {
         "disasterResist": 0.2,
@@ -4166,12 +4168,11 @@
       "description": "Cleaners pick parasites off visiting 'clients'.",
       "lore": "On coral reefs, cleaner fish and shrimps set up fixed stations where larger fish, turtles and even manta rays queue and hold still, opening mouths and gills to be picked clean of parasites and dead skin. The bluestreak cleaner wrasse of the Indo-Pacific and the neon gobies of the Caribbean are the best known cleaners. Cleaners sometimes cheat by biting off healthy mucus, and clients respond by chasing them or leaving, which keeps the partnership honest. Reefs from which cleaners are removed lose fish.",
       "task": {
-        "kind": "cure",
-        "count": 1,
+        "kind": "eat",
+        "count": 2,
         "at": "place",
         "what": [
           "SaltWater",
-          "FreshWater",
           "Coast"
         ]
       },
@@ -4222,9 +4223,13 @@
       "description": "Splashing in water to clean the body coat.",
       "lore": "Most birds bathe in shallow water, crouching and fluttering to splash droplets through the plumage, then fly to a perch to shake and preen. Wetting the feathers seems to make them easier to straighten and helps keep them in condition; starlings deprived of baths fly less well and become more cautious. Many mammals also bathe: tigers lie in pools to keep cool, and the Japanese macaques of Jigokudani soak in hot springs in winter, a habit linked to lower stress hormones.",
       "task": {
-        "kind": "heal",
-        "count": 2,
-        "at": "fresh"
+        "kind": "cross",
+        "count": 4,
+        "at": "place",
+        "what": [
+          "River",
+          "Wetland"
+        ]
       },
       "effects": {
         "restoreAt": [
@@ -4304,6 +4309,7 @@
         "count": 3,
         "at": "place",
         "what": [
+          "Plain",
           "Steppe"
         ]
       },
@@ -4481,7 +4487,8 @@
         "count": 2,
         "at": "place",
         "what": [
-          "Cave"
+          "Cave",
+          "Plain"
         ]
       },
       "effects": {
@@ -4531,15 +4538,9 @@
       "description": "Resting high off the ground, out of reach of predators.",
       "lore": "Sleeping well above the ground puts an animal out of reach of most hunters that prowl at night. Many birds roost on branches, and the tendons of their toes help keep a grip while they sleep, though how much a passive locking mechanism contributes is debated. Bats hang in caves and tree hollows, baboons spend the night on cliffs and in tall trees, and red junglefowl, the wild ancestors of chickens, fly up into trees at dusk. Small pterosaurs and early birds of the Jurassic may already have rested in trees.",
       "task": {
-        "kind": "heal",
+        "kind": "climb",
         "count": 2,
-        "at": "place",
-        "what": [
-          "Mesa",
-          "Canyon",
-          "Danxia",
-          "WhiteCliffs"
-        ]
+        "at": "home"
       },
       "effects": {
         "heal": 0.1
@@ -4677,12 +4678,9 @@
       "description": "Active in twilight, between the day and night shifts of predators.",
       "lore": "Crepuscular animals are busiest at dawn and dusk, when light is dim but not gone. Deer, rabbits, many rodents, hawkmoths and mosquitoes fit this pattern, and in deserts twilight also avoids the heat of the day and the cold of the night. In dim light, daytime predators see less well, while many night hunters are not yet out. On coral reefs, though, dusk is a dangerous change of shift when day fish seek shelter and twilight hunters such as jacks strike.",
       "task": {
-        "kind": "escape",
+        "kind": "attack",
         "count": 3,
-        "at": "place",
-        "what": [
-          "Desert"
-        ]
+        "at": "dry"
       },
       "effects": {
         "guard": 0.15

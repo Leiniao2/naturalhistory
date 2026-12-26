@@ -2128,7 +2128,7 @@
    "id": "b_termite_mounds",
    "tree": "ethology",
    "item": "termite_mounds",
-   "prompt": "Termite Mounds: a silhouette illustration of the animal behaviour \"Termite Mounds\" (Nest-building Behaviour). Climate-controlled mound cities. The animals shown only as flat solid-colour silhouettes, caught in the act. The builders are TERMITES: soft pale bodies with a broad waist joining thorax and abdomen (no narrow ant waist) and short straight beaded antennae, never elbowed ant antennae. Show a tall chimneyed mound with a few termite workers at its base."
+   "prompt": "Mound Cities: a silhouette illustration of the animal behaviour \"Mound Cities\" (Nest-building Behaviour). Climate-controlled mound cities. The animals shown only as flat solid-colour silhouettes, caught in the act. The builders are TERMITES: soft pale bodies with a broad waist joining thorax and abdomen (no narrow ant waist) and short straight beaded antennae, never elbowed ant antennae. Show a tall chimneyed mound with a few termite workers at its base."
   },
   {
    "id": "b_wax_combs",
@@ -2182,7 +2182,7 @@
    "id": "b_antenna_grooming",
    "tree": "ethology",
    "item": "antenna_grooming",
-   "prompt": "Antenna Grooming: a silhouette illustration of the animal behaviour \"Antenna Grooming\" (Maintenance Behaviour). Cleaning antennae and legs with special combs. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Sense Grooming: a silhouette illustration of the animal behaviour \"Sense Grooming\" (Maintenance Behaviour). Combing the sense organs and legs clean. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_scratching",

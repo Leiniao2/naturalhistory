@@ -83,6 +83,27 @@ def place_share(sp, what):
     return best
 
 
+# TreeTasks.PlantKinds: a task naming two or more groups of a broad kind counts the whole kind
+PLANT_KINDS = [
+    ["Green alga", "Red alga", "Brown alga", "Alga", "Charophyte", "Calcimicrobe", "Cyanobacteria", "Cyanobacterium",
+     "Calcareous alga", "Dasyclad", "Haptophyte alga", "Prasinophyte", "Sulphur bacteria", "Receptaculitid",
+     "Conjugating green alga", "Microbial mat", "Microbialite", "Problematicum"],
+    ["Early land plant", "Early vascular plant", "Rhyniophyte", "Rhyniophytoid", "Zosterophyll", "Moss", "Liverwort", "Hornwort",
+     "Trimerophyte", "Gametophyte", "Horneophyte", "Polysporangiophyte", "Barinophyte", "Euphyllophyte", "Soil crust"],
+    ["Lycopsid", "Horsetail", "Fern", "Tree fern", "Fern-like plant", "Cladoxylopsid", "Iridopteridale", "Noeggerathiale", "Progymnosperm"],
+    ["Seed fern", "Cordaitale", "Gigantopterid", "Seed-plant precursor", "Seed plant", "Pentoxylale"],
+    ["Conifer", "Cycad", "Bennettitale", "Ginkgophyte", "Gnetophyte", "Gymnosperm", "Czekanowskiale", "Cycadophyte"],
+]
+
+
+def widen(what):
+    w = list(what or [])
+    for groups in PLANT_KINDS:
+        if sum(g in (what or []) for g in groups) >= 2:
+            w += [g for g in groups if g not in w]
+    return w
+
+
 def span(sp, item_age):
     a = AGES.index(sp["first"]) if sp["first"] in AGES else 0
     b = AGES.index(sp["last"]) if sp.get("last") in AGES else len(AGES) - 1
@@ -99,6 +120,7 @@ def main(src, out, json_out=None):
     plants = json.load(open(DATA / "plants.json", encoding="utf-8"))["plants"]
 
     def alive_plants(sp, what):
+        what = widen(what)
         a = AGES.index(sp["first"]) if sp["first"] in AGES else 0
         b = AGES.index(sp["last"]) if sp.get("last") in AGES else len(AGES) - 1
         for p in plants:

@@ -418,8 +418,8 @@
       "description": "A forebrain roof that combines the senses: the ancestor of the cortex.",
       "lore": "The pallium is the roof of the forebrain, where information from several senses is brought together and memories are laid down. All vertebrates have one, even lampreys, though in ray-finned fish it develops by folding outwards rather than inwards. In mammals it gives rise to the cerebral cortex and hippocampus; in birds it forms densely packed clusters of neurons that, despite lacking cortical layers, support the problem-solving of crows and parrots, a reminder that intelligence can be built in more than one way.",
       "task": {
-        "kind": "kill",
-        "count": 2,
+        "kind": "rival",
+        "count": 3,
         "at": "fresh"
       },
       "effects": {
@@ -484,9 +484,9 @@
       "description": "Six-layered cortex for flexible behaviour (mammals).",
       "lore": "The neocortex is a sheet of grey matter, six cell layers thick, covering the forebrain of mammals and found in no other animals; reptiles have a simpler three-layered cortex in its place. Its columns of neurons handle senses, movement and association in a flexible, learnable way. In small mammals such as mice it is smooth, but in primates, elephants and whales it folds into ridges and grooves to fit more area into the skull. It is thought to have arisen in the earliest mammals of the Triassic or Jurassic.",
       "task": {
-        "kind": "range",
-        "count": 3,
-        "at": "away"
+        "kind": "found",
+        "count": 1,
+        "at": "forest"
       },
       "effects": {
         "groundFinds": true
@@ -945,9 +945,9 @@
       "description": "Fully separate lung and body circuits (archosaurs, mammals).",
       "lore": "A four-chambered heart has a wall right down the middle, so the right side pumps oxygen-poor blood to the lungs at low pressure while the left side drives oxygen-rich blood round the body at high pressure, with no mixing. It evolved twice: once in the mammal line and once among archosaurs, the group of crocodiles and birds, and dinosaurs very probably had it too. Crocodiles keep a small connection between their two main arteries and can divert blood away from their lungs during long dives.",
       "task": {
-        "kind": "kill",
+        "kind": "climb",
         "count": 2,
-        "at": "cold"
+        "at": "away"
       },
       "effects": {
         "guard": 0.15
@@ -1567,8 +1567,8 @@
       "description": "A folded chamber above the gills for breathing air (gouramis).",
       "lore": "The labyrinth organ is a chamber above the gills packed with thin, folded plates of bone covered in tissue rich in blood vessels, through which a fish absorbs oxygen from air gulped at the surface. It is found in the anabantoid fishes of Asia and Africa, such as gouramis, Siamese fighting fish and the climbing perch. It lets them live in warm, stagnant ponds, swamps and rice paddies where the water holds little oxygen, and many species rely on it so much that they drown if kept from the surface.",
       "task": {
-        "kind": "famine",
-        "count": 2,
+        "kind": "eat",
+        "count": 4,
         "at": "place",
         "what": [
           "Wetland",
@@ -1979,9 +1979,12 @@
       "description": "A bony roof to the mouth: breathe while chewing.",
       "lore": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water.",
       "task": {
-        "kind": "famine",
-        "count": 2,
-        "at": "plains"
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "mammary_glands"
+        ],
+        "or": "famine"
       },
       "effects": {
         "starveResist": 0.2
@@ -2118,13 +2121,12 @@
       "description": "A many-chambered stomach for chewing the cud (ruminants).",
       "lore": "Ruminants such as cattle, sheep, deer, giraffes and antelopes have a stomach of four chambers. In the first two, the rumen and reticulum, vast numbers of bacteria, protists and fungi ferment plant fibre, and partly digested food is brought back up as cud to be chewed again; it then passes through the omasum to the abomasum, the true acid stomach, where many of the microbes are themselves digested. Ruminants arose in the Eocene, in the Paleogene, as small hornless animals such as Archaeomeryx, and a fermenting foregut evolved separately in camels, kangaroos and the hoatzin.",
       "task": {
-        "kind": "famine",
-        "count": 2,
+        "kind": "found",
+        "count": 1,
         "at": "plants",
         "what": [
           "Grass",
-          "Sedge",
-          "Lichen"
+          "Sedge"
         ]
       },
       "effects": {
@@ -2185,13 +2187,9 @@
       "description": "Paired tubules in each segment filter the body fluid (worms).",
       "lore": "Nephridia are paired excretory tubules repeated in each body segment of annelid worms. In an earthworm, each one begins as a ciliated funnel opening into the body cavity of the segment in front, draws in fluid, recovers useful salts along a coiled tube and releases dilute urine through a small pore in the side of the body. Similar organs serve as the kidneys of molluscs and many other invertebrates. They let animals with a fluid-filled body cavity control its make-up and remove nitrogen waste segment by segment.",
       "task": {
-        "kind": "cure",
+        "kind": "found",
         "count": 1,
-        "at": "place",
-        "what": [
-          "Seabed",
-          "Lakebed"
-        ]
+        "at": "water"
       },
       "effects": {
         "poisonResist": 0.15
@@ -2345,13 +2343,9 @@
       "description": "Tubules pull waste out of the body fluid into the gut (insects, spiders).",
       "lore": "Malpighian tubules are slender, blind-ended tubes that float in the body fluid of insects and open into the gut where the midgut meets the hindgut. Their walls pump potassium and other salts into the tube, water and wastes such as uric acid follow, and the mixture passes into the hindgut, where most of the water and salt is taken back. Insects, millipedes and centipedes have them, and spiders and scorpions evolved similar tubes independently. Named after Marcello Malpighi, who described them in the 17th century, they helped arthropods colonise dry land from the Silurian onwards.",
       "task": {
-        "kind": "famine",
+        "kind": "eat",
         "count": 1,
-        "at": "plants",
-        "what": [
-          "Early land plant",
-          "Rhyniophyte"
-        ]
+        "at": "dry"
       },
       "effects": {
         "poisonResist": 0.2
@@ -2615,8 +2609,8 @@
       "description": "Concentrated urine saves water (mammals, birds).",
       "lore": "The loop of Henle is a hairpin bend in the kidney tubules of mammals and of some nephrons in birds, named after the German anatomist Friedrich Henle. Salt is pumped out of its rising limb into the surrounding tissue, making it so salty that water is drawn out of the nearby collecting ducts, a countercurrent system that makes urine several times more concentrated than blood. The longer the loops, the stronger the effect: Australian hopping mice produce the most concentrated urine known. Mammals and birds evolved it independently, though when cannot be read from fossils.",
       "task": {
-        "kind": "famine",
-        "count": 2,
+        "kind": "groups",
+        "count": 5,
         "at": "dry"
       },
       "effects": {
@@ -2704,11 +2698,12 @@
       "description": "Hormones that control growth and the use of sugar.",
       "lore": "Insulin and its relatives, the insulin-like peptides and growth factors, tell cells when food is plentiful, so that they take up sugar, store energy and grow. In vertebrates insulin is made in the islets of the pancreas, while in insects such as fruit flies it comes from cells in the brain. The system is ancient and shared across animals: in the nematode worm Caenorhabditis elegans, mutations in its insulin receptor can roughly double lifespan. Some cone snails even release insulin into the water to make fish sluggish before engulfing them.",
       "task": {
-        "kind": "famine",
+        "kind": "eat",
         "count": 1,
         "at": "place",
         "what": [
-          "Seabed"
+          "Seabed",
+          "Plain"
         ]
       },
       "effects": {
@@ -2876,7 +2871,7 @@
       "task": {
         "kind": "close_call",
         "count": 1,
-        "at": "bigger"
+        "at": "forest"
       },
       "effects": {
         "holdImmune": true
@@ -2984,7 +2979,8 @@
         "count": 1,
         "at": "place",
         "what": [
-          "Desert"
+          "Desert",
+          "Wetland"
         ]
       },
       "effects": {
@@ -3060,8 +3056,8 @@
       "description": "Warm-blooded: body heat comes from metabolism.",
       "lore": "Endotherms keep their bodies warm with heat made inside, mainly by mitochondria in the liver, heart, brain and muscles, and hold their temperature steady with insulation such as fur or feathers. It costs a great deal, roughly five to ten times the food a lizard of the same size needs, but allows activity by night, in cold climates and over long distances. Mammals and birds evolved it independently, probably both starting in the Triassic among cynodonts and early archosaurs. Tuna, lamnid sharks and the opah warm parts of their bodies too.",
       "task": {
-        "kind": "groups",
-        "count": 4,
+        "kind": "found",
+        "count": 1,
         "at": "cold"
       },
       "effects": {
@@ -3578,7 +3574,8 @@
         "count": 3,
         "at": "place",
         "what": [
-          "Desert"
+          "Desert",
+          "Plain"
         ]
       },
       "effects": {
@@ -4127,15 +4124,13 @@
       "description": "Thin outgrowths of the thorax: the first animals to fly.",
       "lore": "Insect wings are thin double sheets of cuticle growing from the thorax, stiffened by veins that carry blood, nerves and air tubes. Insects were the first animals to fly, about a hundred million years before pterosaurs: the earliest winged fossils come from the Carboniferous, roughly 325 million years ago, and their origin, whether from flaps on the back, leg segments or both, is still debated. In the oxygen-rich late Carboniferous, griffinflies such as Meganeura reached wingspans of about 70 cm. Later, the ability to fold the wings flat let insects hide in crevices and leaf litter.",
       "task": {
-        "kind": "escape",
-        "count": 3,
+        "kind": "climb",
+        "count": 2,
         "at": "plants",
         "what": [
           "Lycopsid",
           "Horsetail",
-          "Tree fern",
-          "Cordaitale",
-          "Seed fern"
+          "Tree fern"
         ]
       },
       "effects": {
@@ -4247,11 +4242,12 @@
       "description": "Small proteins that punch holes in bacteria.",
       "lore": "Antimicrobial peptides are short chains of amino acids, often carrying a positive charge that draws them to the negatively charged membranes of bacteria, where they gather and open leaks that kill the cell. Cecropins were first found in the blood of the cecropia moth, magainins in the skin of the African clawed frog, and defensins guard the gut and skin of humans. Even hydras and sponges make them, and because they attack the membrane itself, bacteria find it hard to evolve resistance.",
       "task": {
-        "kind": "cure",
+        "kind": "heal",
         "count": 1,
         "at": "place",
         "what": [
-          "Seabed"
+          "Seabed",
+          "Coast"
         ]
       },
       "effects": {
@@ -4275,12 +4271,12 @@
       "description": "Receptors that recognise molecules common to many microbes.",
       "lore": "Pattern recognition receptors sit on and inside cells and bind molecular signatures that bacteria, fungi and viruses cannot easily change, such as the lipopolysaccharide of bacterial walls, flagellin or double-stranded viral RNA. The best known are the Toll receptors, discovered in fruit flies, and the related Toll-like receptors of vertebrates, work honoured by the Nobel Prize in 2011. Sea anemones and corals already have them and sea urchins carry more than 200 such genes, so they probably date back to the earliest animals.",
       "task": {
-        "kind": "cure",
+        "kind": "eat",
         "count": 1,
         "at": "place",
         "what": [
-          "SaltWater",
-          "FreshWater"
+          "Coast",
+          "Lakebed"
         ]
       },
       "effects": {
@@ -4304,9 +4300,13 @@
       "description": "Parasites too big to swallow are walled off inside a capsule of cells.",
       "lore": "When an intruder is far larger than any single blood cell, such as the egg of a parasitoid wasp inside a caterpillar or a worm larva in a snail, the host's blood cells flatten themselves around it in many layers until it is sealed off and starved of oxygen. In fruit fly larvae special cells called lamellocytes form the capsule, and in insects it is often blackened by melanin as it closes. Molluscs use the same tactic against the larvae of flukes, and the arms race between wasps and their hosts is one of the best studied in immunology.",
       "task": {
-        "kind": "cure",
+        "kind": "heal",
         "count": 1,
-        "at": "wounded"
+        "at": "place",
+        "what": [
+          "Seabed",
+          "Lakebed"
+        ]
       },
       "effects": {
         "poisonResist": 0.2
@@ -4403,11 +4403,11 @@
       "description": "An adaptive immune system of its own, built from different genes (lampreys, hagfish).",
       "lore": "Lampreys and hagfish, the living jawless vertebrates, have lymphocytes much like ours, but their receptors are not antibodies. Each cell builds a unique variable lymphocyte receptor by copying modules of leucine-rich repeats into its gene, a process discovered only in 2004. One type is even released into the blood like an antibody. Because jawed vertebrates use unrelated genes for the same task, adaptive immunity probably evolved twice, independently, more than 500 million years ago.",
       "task": {
-        "kind": "cure",
+        "kind": "range",
         "count": 1,
         "at": "place",
         "what": [
-          "Coast"
+          "River"
         ]
       },
       "effects": {
@@ -4503,9 +4503,12 @@
       "description": "Molecules that show fragments of invaders to T cells.",
       "lore": "MHC molecules are display racks on the cell surface. Class I molecules, found on nearly every cell, show fragments of the proteins being made inside, so killer T cells can spot a cell taken over by a virus; class II molecules on specialist immune cells show fragments of swallowed microbes to helper T cells. The genes are the most variable in the vertebrate genome, which is why transplanted organs are rejected, and mice and sticklebacks even choose mates by the smell of their MHC. They exist in all jawed vertebrates, though the Atlantic cod has lost class II entirely.",
       "task": {
-        "kind": "cure",
+        "kind": "item",
         "count": 1,
-        "at": "fresh"
+        "what": [
+          "female_choice"
+        ],
+        "or": "reproduce"
       },
       "effects": {
         "breedDiscount": 0.2
@@ -4656,9 +4659,13 @@
       "description": "Mothers pass their protection on through the egg or milk.",
       "lore": "A newborn animal has not yet met the germs of its world, so many mothers lend it their own antibodies to cover the first weeks of life. Birds pack them into the egg yolk, fishes into their eggs, and humans and other primates pass them across the placenta before birth. Cows, horses and pigs cannot do this through their placenta, so their young depend on the first milk, colostrum, whose antibodies the newborn gut absorbs intact for only a day or so.",
       "task": {
-        "kind": "cure",
+        "kind": "item",
         "count": 1,
-        "at": "cold"
+        "what": [
+          "mammary_glands",
+          "placenta"
+        ],
+        "or": "reproduce"
       },
       "effects": {
         "breedDiscount": 0.25
@@ -4706,9 +4713,13 @@
       "description": "Antibodies are fine-tuned to fit their target better and better (mammals).",
       "lore": "Germinal centres are short-lived hubs that form inside lymph nodes and the spleen during an infection. B cells there deliberately mutate the genes of their antibodies with the enzyme AID, then compete for scraps of the invader held by follicular dendritic cells and for help from T cells, and only those whose antibodies bind best survive. Round after round, this Darwinian selection in miniature, called affinity maturation, makes antibodies far more precise. Fishes and frogs also mutate their antibodies but lack organised centres, and their antibodies improve much less.",
       "task": {
-        "kind": "cure",
+        "kind": "item",
         "count": 1,
-        "at": "hungry"
+        "what": [
+          "immune_memory",
+          "maternal_antibodies"
+        ],
+        "or": "cure"
       },
       "effects": {
         "poisonResist": 0.2
@@ -4990,12 +5001,9 @@
       "description": "Dry, waterproof scales (reptiles).",
       "lore": "Reptile scales are folds of the epidermis hardened with keratin proteins, including a family found only in reptiles and birds, so they form a dry, tough, waterproof coat that frees the animal from damp places. Unlike fish scales they contain no bone and are not shed singly: snakes slough the whole outer layer in one piece, lizards in flakes. They appeared with the first reptiles of the Carboniferous such as Hylonomus, and survive today on the legs and feet of birds.",
       "task": {
-        "kind": "heal",
-        "count": 1,
-        "at": "place",
-        "what": [
-          "Desert"
-        ]
+        "kind": "cross",
+        "count": 2,
+        "at": "land"
       },
       "effects": {
         "disasterResist": 0.15,
@@ -5045,12 +5053,9 @@
       "description": "Fuzzy filaments for insulation.",
       "lore": "Protofeathers are simple hollow filaments, sometimes branched into tufts, that covered many dinosaurs like hair. The first to be found, in 1996, were on Sinosauropteryx from the Cretaceous of China, and pigment granules preserved in them show a ginger and white banded tail. Similar fuzz occurs on the plant-eater Kulindadromeus from the Jurassic of Siberia and on the 9-metre tyrannosaur Yutyrannus, and pterosaurs had comparable pycnofibres, so such filaments may go back to a Triassic common ancestor, though this is still debated.",
       "task": {
-        "kind": "famine",
+        "kind": "range",
         "count": 1,
-        "at": "place",
-        "what": [
-          "Mountain"
-        ]
+        "at": "rough"
       },
       "effects": {
         "disasterResist": 0.2
@@ -5159,7 +5164,11 @@
       "task": {
         "kind": "rival",
         "count": 2,
-        "at": "bigger"
+        "at": "place",
+        "what": [
+          "Plain",
+          "Hill"
+        ]
       },
       "effects": {
         "attackBoost": 0.15
@@ -5507,9 +5516,12 @@
       "description": "Development pauses until conditions improve.",
       "lore": "Diapause is a programmed pause in development, triggered by hormones in response to cues such as shortening days, that lets an animal wait out winter, drought or a lack of food. Many insects overwinter as eggs or pupae in diapause, brine shrimp eggs survive years dry, and the embryos of African annual killifish lie dormant in the mud of dried-up pools. In mammals the early embryo itself can pause before implanting, a delay used by kangaroos, bears, seals and the roe deer, so that birth comes at a good season.",
       "task": {
-        "kind": "famine",
+        "kind": "item",
         "count": 1,
-        "at": "hungry"
+        "what": [
+          "insulin_signalling"
+        ],
+        "or": "famine"
       },
       "effects": {
         "disasterResist": 0.25,
