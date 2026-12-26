@@ -27,7 +27,8 @@ namespace NaturalHistory.Players
     //  1. evolves if a link is ready, preferring the latest, strongest target
     //  2. attacks a neighbour (or one a few tiles off, moving there first) it can eat or beat
     //  3. walks onto a rival's habitat center it can reach, which takes it over (more often the more aggressive)
-    //  4. settles down into a new habitat center, now and then, once it has animals to spare
+    //  4. settles down into a new habitat center once it has animals to spare: now and then, or surely where
+    //     the land is good enough while it keeps an EP reserve (AiStrategy.foundReserve)
     //  5. reproduces onto a free neighbouring tile, only when it needs to (NeedsYoung: a wonder, its last
     //     groups, a center to settle)
     //  6. otherwise moves: to food if it is going hungry, else, now and then, outward to spread, looking
@@ -390,10 +391,14 @@ namespace NaturalHistory.Players
             var territory = TerritoryManager.Instance;
             var player = copy.group?.Owner;
             if (territory == null || player == null) return false;
-            if (Evolution.CopiesOf(player).Count(c => c.group != null) < st.foundSpareBase + st.foundSparePerCenter * player.Centers.Count) return false;
-            if (rng.NextDouble() > st.foundBase + st.foundByExpansion * mood.expansion) return false;
+            if (Evolution.CopiesOf(player).Count(c => c.group != null) < st.foundSpareBase + st.foundSparePerCenter * player.Centers.Count + st.foundGateShift) return false;
+            int landforms = territory.Preview(copy.group.Cell, player).landforms.Count;
+            // surely where the range is good enough and it keeps its reserve (a center is free unless the group keeps, foundKeeps)
+            int cost = TerritoryManager.Keeps(copy.group) ? Evolution.FoundCost(copy.group) : 0;
+            bool sure = st.foundReserve >= 0f && Points(player.Index) - cost >= st.foundReserve && landforms >= st.foundMinLandforms;
+            if (!sure && rng.NextDouble() > st.foundBase + st.foundByExpansion * mood.expansion) return false;
             // rather where the land is varied: a center earns for each landform in its range
-            if (rng.NextDouble() > territory.Preview(copy.group.Cell, player).landforms.Count / Mathf.Max(0.1f, st.foundLandforms)) return false;
+            if (!sure && rng.NextDouble() > landforms / Mathf.Max(0.1f, st.foundLandforms)) return false;
             return territory.FoundBlocker(copy.group) == null && territory.Found(copy.group, out _);
         }
 
@@ -425,7 +430,13 @@ namespace NaturalHistory.Players
             if (!NeedsYoung(copy, mood, st)) return false;
             // ... and not when the young's upkeep would leave it earning nothing (Upkeep)
             var owner = PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == copy.player);
-            if (owner != null && Income(owner) - Upkeep.For(owner) - Upkeep.Of(GameDataLoader.GetSpecies(copy.species), owner) <= 0) return false;
+            //     (with upkeepHorizon: unless its EP in hand would pay the shortfall for that many turns)
+            if (owner != null)
+            {
+                float left = Income(owner) - Upkeep.For(owner) - Upkeep.Of(GameDataLoader.GetSpecies(copy.species), owner);
+                if (st.upkeepHorizon > 0f) left += Mathf.Max(0, Points(owner.Index) - Evolution.ReproduceCostFor(copy)) / st.upkeepHorizon;
+                if (left <= 0f) return false;
+            }
             var cells = Evolution.ReproduceCells(copy);
             if (cells.Count == 0) return false;
             return Evolution.Reproduce(copy, out _, cells[0]);

@@ -10,15 +10,17 @@
 //   - reproducing: onto a free neighbouring tile with food, every 3 turns,
 //     (attack+defense+HP)/era + moves over 3 EP (EvolutionManager.ReproduceCostOf); takes the turn
 //   - evolving along a link whose target lives by this period: 6 EP within a group, 12 to another
-//   - founding a habitat center: the group settles (it is gone), more than 3 tiles from any other
-//     center, for its birth price (FoundCost)
+//   - founding a habitat center: the group settles (it is gone, so it is free), more than 3 tiles from
+//     any other center, not on a mountain, not the player's last group
 //   - upkeep (Progression/Upkeep.cs): each group costs 1 + the species before it back to a root of
 //     the evolution tree, in flat EP (so over the period factor here) a turn, taken with the income;
 //     while EP is below 0 and the income doesn't cover it, the costliest groups die out
 //   - raiding: walking onto a rival's center takes it over
-//   - wild animals (one more side): strike back, hunt their prey, otherwise stay
-// Left out: tree items, bioworks, realm abilities, discoveries, fog, the sky layer, disasters,
-// period changes (a game is one period; the league plays every period).
+//   - wild animals (one more side, AiPlayers.PlayWild): near the players they strike back, hunt, now and
+//     then drive off a weak neighbour, breed (capped) and roam off the players' land; far off they rest
+// Left out: tree items, bioworks and wonders (so breeding for a wonder), special actions (AnimalActions),
+// realm abilities, discoveries, the sky layer, disasters, period changes; fog only as what each seat
+// has explored (for marching on cradles and exploring) (a game is one period; the league plays every period).
 //
 // The seat AI (playSeat) mirrors Players/AiPlayers.cs PlayTurn step by step. Keep the two in step:
 // a behaviour added to the game's AI must be added here under the same strategy field, and back.
@@ -50,14 +52,24 @@ const DEFAULT_STRATEGY = {
   foundSpareBase: 2, foundSparePerCenter: 2, foundBase: 0.1, foundByExpansion: 0.3, foundLandforms: 3,
   buildMinGroups: 3, buildBase: 0.08, buildByExpansion: 0.2,
   reproduceBase: 0.2, reproduceByExpansion: 0.7,
-  gainPredation: 1.5, gainKill: 1.2, riskBase: 0.5, maxRisk: 1, attackThreshold: 0.15,
-  keenWildBase: 0.4, keenWildByAggression: 0.6, keenHuman: 1.1, keenAi: 1, hungryAlwaysHunts: true,
+  gainPredation: 1.5, gainKill: 1.2, riskBase: 0.35, maxRisk: 1, attackThreshold: 0.06,
+  keenWildBase: 0.6, keenWildByAggression: 0.6, keenHuman: 1.3, keenAi: 1.2, hungryAlwaysHunts: true,
+  homeReach: 3, homeKeen: 2, homeGain: 0.2, // a foe near one of its centers: homeGain more value, homeKeen times as keen
   wanderScale: 0.5,
+  // aiming to win (AiStrategy.cs): wisdomPull (evolving toward Homo sapiens), cradleRaid/cradleMarch (rival
+  // cradles), explorePull (wandering toward the unexplored); wonderBuild is about bioworks, not modelled here
+  wisdomPull: 0, cradleRaid: 0, cradleMarch: 0, wonderBuild: 0, explorePull: 0,
   // behaviours added by the league (off by default: the old play)
-  spendReserve: -1,
+  spendReserve: -1,       // retired: the game's AI breeds only when it needs to (NeedsYoung); kept so old files load
   foundReserve: -1,       // >= 0: found without the dice where the range holds foundMinLandforms+ landforms, keeping this much EP
   foundMinLandforms: 2,
   evolveNeedsFood: false,
+  hungryToFood: false,
+  upkeepHorizon: 0,       // > 0: a young it can't yet feed from income may still come while its EP would pay the shortfall for this many turns
+  avoidDanger: false,     // wandering, it leaves out tiles next to a foe that could eat or kill it there
+  foundGateShift: 0,      // added to the groups TryFound waits for (not to NeedsYoung's count)
+  raidRichest: false,     // among the rival centers it can reach, the one with the most landforms (not the nearest)
+  settlePull: 0,          // a wandering group with animals to spare (TryFound's count) heads, with this chance, for where a center may go    // a hungry group moves only to tiles where it would eat (the game's AI goes to the nearest)
   restBelow: 0,           // a group under this share of its HP rests to heal: it only breeds, evolves or finishes off a foe
   keenWeakest: 0,         // extra keenness to fight the weakest rival player's groups (by animal power) // only evolve into a species that has food where the group stands   // >= 0: reproduce without the dice roll whenever EP stays at least this after paying
   // "guard" in order: a group on its own center stays to hold it; else it walks onto an unheld own center it can reach
@@ -82,6 +94,9 @@ for (const [f, t] of D.links) {
   if (!parents.has(t)) parents.set(t, []); parents.get(t).push(f);
   if (!children.has(f)) children.set(f, []); children.get(f).push(t);
 }
+// Homo sapiens and every species that can evolve, link by link, into it (AiPlayers.TowardWisdom)
+const WISDOM = "homo_sapiens", wisdomPath = new Set();
+for (const open = [WISDOM]; open.length;) { const id = open.pop(); if (wisdomPath.has(id)) continue; wisdomPath.add(id); for (const f of parents.get(id) || []) open.push(f); }
 const depthCache = new Map();
 function depthOf(id) { // species before it back to a root (Upkeep.Depth)
   if (!depthCache.has(id)) { let n = 0; for (let at = id; parents.has(at) && n < 1000; at = parents.get(at)[0]) n++; depthCache.set(id, n); }
@@ -134,7 +149,7 @@ function playGame(opts) {
     const strategy = withDefaults(s.strategy);
     return {
       i, faction: faction.id, label: s.label || strategy.name, strategy, mood: moodOf(faction.personality || {}, strategy),
-      ep: START_POINTS, centers: [], lastBred: new Map(), born: new Map(),
+      ep: START_POINTS, centers: [], cradle: -1, explored: new Set(), lastBred: new Map(), born: new Map(),
       stats: { evolve: 0, attackWild: 0, attackPlayer: 0, raid: 0, found: 0, reproduce: 0, move: 0, idle: 0,
                killWild: 0, killPlayer: 0, lostToWild: 0, lostToPlayer: 0, diedAttacking: 0, attrition: 0, epEarned: 0, epSpent: 0,
                centersLost: 0, centersTaken: 0, upkeep: 0, diedOut: 0 },
@@ -162,7 +177,7 @@ function playGame(opts) {
         const opts2 = per.roots.filter(d => placeOk(d, n));
         game.add(opts2[Math.floor(r() * opts2.length)], n, seat.i);
       }
-      seat.centers.push(c); centers.push({ cell: c, seat: seat.i });
+      seat.centers.push(c); centers.push({ cell: c, seat: seat.i }); seat.cradle = c;
       taken.push(c);
       break;
     }
@@ -228,6 +243,9 @@ function playGame(opts) {
     return best;
   }
 
+  // in one of its centers' ranges or within `reach` tiles of one (AiPlayers.NearHome)
+  const nearHome = (seat, cell, reach) => seat.centers.some(c => game.dist(c, cell) <= Math.max(CENTER_RANGE, reach));
+
   function chooseAttack(g, seat) {
     if (g.actions <= 0 || g.attacks <= 0) return null;
     const st = seat.strategy, mood = seat.mood;
@@ -249,8 +267,10 @@ function playGame(opts) {
         let keen = foe.side === WILD ? st.keenWildBase + st.keenWildByAggression * mood.aggression : mood.aggression * st.keenAi;
         if (foe.side !== WILD && st.keenWeakest > 0 && foe.side === weakestRival(seat)) keen *= 1 + st.keenWeakest;
         if (hurt(g, st) && !(f.kills && f.back <= 0)) continue;
-        if (st.hungryAlwaysHunts && predation && starving(g)) keen = 1;
-        const score = value * keen;
+        if (st.hungryAlwaysHunts && predation && starving(g)) keen = Math.max(keen, 1);
+        let v = value;
+        if (nearHome(seat, t.tile, st.homeReach)) { v += st.homeGain; keen *= st.homeKeen; } // at home: drives it off
+        const score = v * keen;
         if (score > st.attackThreshold && (!best || score > best.score)) best = { score, from, tile: t.tile, foe };
       }
       [g.cell, g.niche, g.hp] = save;
@@ -268,10 +288,13 @@ function playGame(opts) {
     const fed = d => { const t = game.add(d, g.cell, seat.i); const save = game.groups.indexOf(g); game.remove(g); const f = game.hasFood(t); game.remove(t); game.groups.splice(save, 0, g); return f; };
     const usable = st.evolveNeedsFood ? links.filter(fed) : links;
     if (!usable.length) return false;
-    const to = usable.sort((a, b) => strength(b, st) - strength(a, st))[0];
+    const pull = st.wisdomPull * (0.5 + seat.mood.evolution); // Supreme Wisdom: links on the way to Homo sapiens
+    const worth = d => strength(d, st) + (wisdomPath.has(d.id) ? pull : 0);
+    const to = usable.sort((a, b) => worth(b) - worth(a))[0];
     const cost = to.group === g.def.group ? SMALL_STEP : NEW_GROUP;
     if (seat.ep < cost) return false;
-    if (r() > st.evolveBase + st.evolveByMood * seat.mood.evolution) return false;
+    const wisdom = st.wisdomPull > 0 && to.id === WISDOM; // the win itself: always
+    if (!wisdom && r() > st.evolveBase + st.evolveByMood * seat.mood.evolution) return false;
     seat.ep -= cost; seat.stats.epSpent += cost; seat.stats.evolve++;
     const hpShare = g.hp / g.stats.hp, cell = g.cell;
     game.remove(g);
@@ -292,18 +315,24 @@ function playGame(opts) {
     return !!best && game.move(g, best.c, reach);
   }
 
+  // a rival's cradle: the start center of another seat, in someone else's hands than mine
+  const rivalCradle = (c, seat) => c.seat !== seat.i && seats.some(s => s.cradle === c.cell);
   function tryRaid(g, seat) {
     const st = seat.strategy;
-    if (r() > st.raidBase + st.raidByAggression * seat.mood.aggression) return false;
+    if (g.actions <= 0) return false;
     const reach = game.reach(g);
     let best = null;
     for (const c of centers) {
       if (c.seat === seat.i) continue;
       const rr = reach.get(c.cell);
       if (!rr || rr.passOnly || c.cell === g.cell) continue;
-      if (!best || rr.steps < best.steps) best = { c, steps: rr.steps };
+      const cradle = rivalCradle(c, seat), worth = st.raidRichest ? -landforms(c.cell) : 0;
+      if (!best || cradle > best.cradle || (cradle === best.cradle && (worth < best.worth || worth === best.worth && rr.steps < best.steps))) best = { c, steps: rr.steps, cradle, worth };
     }
-    if (!best || !game.move(g, best.c.cell, reach)) return false;
+    if (!best) return false;
+    const chance = st.raidBase + st.raidByAggression * seat.mood.aggression + (best.cradle ? st.cradleRaid * (0.5 + seat.mood.aggression) : 0);
+    if (r() > chance) return false;
+    if (!game.move(g, best.c.cell, reach)) return false;
     const old = seats[best.c.seat];
     old.centers = old.centers.filter(x => x !== best.c.cell); old.stats.centersLost++;
     best.c.seat = seat.i; seat.centers.push(best.c.cell); seat.stats.centersTaken++; seat.stats.raid++;
@@ -312,8 +341,9 @@ function playGame(opts) {
 
   function tryFound(g, seat) {
     const st = seat.strategy;
-    if (groupsOf(seat.i).length < st.foundSpareBase + st.foundSparePerCenter * seat.centers.length) return false;
-    const cost = birthCost(g);
+    if (groupsOf(seat.i).length < st.foundSpareBase + st.foundSparePerCenter * seat.centers.length + st.foundGateShift || groupsOf(seat.i).length <= 1) return false;
+    if (game.cells[g.cell].kind === "Mountain") return false; // no center on a mountain (TerritoryManager.FoundBlocker)
+    const cost = 0; // free: the group is gone into it (EP only for a group that keeps, foundKeeps: items aren't modelled)
     const sure = st.foundReserve >= 0 && seat.ep - cost >= st.foundReserve && landforms(g.cell) >= st.foundMinLandforms;
     if (!sure && r() > st.foundBase + st.foundByExpansion * seat.mood.expansion) return false;
     if (!sure && r() > landforms(g.cell) / Math.max(0.1, st.foundLandforms)) return false;
@@ -325,15 +355,24 @@ function playGame(opts) {
     return true;
   }
 
+  // AiPlayers.NeedsYoung: the species down to its last group and the player to very few, or a center
+  // to settle and no animals to spare, now and then (wonders, the third reason, aren't modelled)
+  function needsYoung(g, seat) {
+    const st = seat.strategy, mine = groupsOf(seat.i);
+    if (mine.filter(o => o.def.id === g.def.id).length <= 1 && mine.length <= 3) return true;
+    const spare = st.foundSpareBase + st.foundSparePerCenter * seat.centers.length;
+    return mine.length < spare && r() < st.reproduceBase + st.reproduceByExpansion * seat.mood.expansion;
+  }
+
   function tryReproduce(g, seat) {
     const st = seat.strategy;
     const last = seat.lastBred.get(g.uid) ?? -99;
     if (game.turn - last < REPRODUCE_COOLDOWN || (seat.born.get(g.uid) ?? -99) === game.turn) return false;
     const cost = birthCost(g);
     if (seat.ep < cost) return false;
-    if (income(seat) - upkeep(seat) - upkeepOf(g.def) <= 0) return false; // the young's upkeep would leave it earning nothing
-    const sure = st.spendReserve >= 0 && seat.ep - cost >= st.spendReserve;
-    if (!sure && r() > st.reproduceBase + st.reproduceByExpansion * seat.mood.expansion) return false;
+    if (!needsYoung(g, seat)) return false; // only when it needs to (it used to breed whenever it had EP, filling the map)
+    // the young's upkeep would leave it earning nothing (with upkeepHorizon > 0: counting its EP as spread over that many turns)
+    if (income(seat) - upkeep(seat) - upkeepOf(g.def) + (st.upkeepHorizon > 0 ? Math.max(0, seat.ep - cost) / st.upkeepHorizon : 0) <= 0) return false;
     const cells = game.nb[g.cell].filter(n => N.canPlace(g.def, game.cells[n], age) && game.openTo(n, g) && game.nicheFree(g.def, n)
       && !game.groupsAt(n).some(o => o.side !== seat.i));
     if (!cells.length) return false;
@@ -346,32 +385,100 @@ function playGame(opts) {
     return true;
   }
 
-  // AiPlayers.TryMove: hungry, to the nearest tile with food; else now and then outward
-  function tryMove(g, seat, wander) {
+  // what a seat has seen: two rings round its groups and centers (FogOfWar.DefaultVision), kept as they move
+  const sight = new Map();
+  const ringOf = c => { if (!sight.has(c)) { const out = []; for (let i = 0; i < w * h; i++) if (game.dist(i, c) <= 2) out.push(i); sight.set(c, out); } return sight.get(c); };
+  const see = (seat, c) => { for (const i of ringOf(c)) seat.explored.add(i); };
+
+  // AiPlayers.TryMarch: one step toward the nearest rival cradle it has seen (the only far goal it plans for)
+  function tryMarch(g, seat) {
+    const st = seat.strategy;
+    if (st.cradleMarch <= 0 || N.styleOf(g.def) === "Fixed" || g.actions <= 0 || g.attacks <= 0) return false;
+    if (r() > st.cradleMarch * seat.mood.aggression) return false;
+    let target = -1, bd = Infinity;
+    for (const c of centers) if (rivalCradle(c, seat) && seat.explored.has(c.cell)) { const d = game.dist(c.cell, g.cell); if (d < bd) { bd = d; target = c.cell; } }
+    if (target < 0) return false;
+    const reach = game.reach(g);
+    let to = -1, td = Infinity;
+    for (const [i, rr] of reach) {
+      if (i === g.cell || rr.passOnly || rr.hurt > 0 || N.stressOf(g.def, game.cells[i]) > 0 || !N.canPlace(g.def, game.cells[i], age)) continue;
+      const d = game.dist(target, i);
+      if (d < td) { td = d; to = i; }
+    }
+    if (to < 0 || td >= bd) return false;
+    return game.move(g, to, reach);
+  }
+
+  // AiPlayers.TryMove: hungry, to the nearest tile; else now and then outward, comparing only a
+  // handful of the tiles it can reach (SampledOptions), toward the unexplored (explore) or its own fewest
+  const SAMPLED = 6;
+  function dangerAt(g, i) {
+    const save = [g.cell, g.niche]; g.cell = i; g.niche = N.nicheOf(g.def, game.cells[i], age);
+    let bad = false;
+    for (const n of game.nb[i]) {
+      for (const o of game.groupsAt(n)) {
+        if (o.side === g.side) continue;
+        const f = game.predict(o, g, false);
+        if (f.canFight && (f.eats || f.kills)) { bad = true; break; }
+      }
+      if (bad) break;
+    }
+    [g.cell, g.niche] = save;
+    return bad;
+  }
+  function tryMove(g, seat, wander, explore = 0) {
     if (g.actions <= 0 || N.styleOf(g.def) === "Fixed") return false;
     const hungry = starving(g);
     if (!hungry && r() > wander * 0.5) return false;
     const reach = game.reach(g);
-    let options = [...reach.entries()].filter(([i, rr]) => i !== g.cell && !rr.passOnly);
+    let options = [...reach.entries()].filter(([i, rr]) => i !== g.cell && !rr.passOnly && N.canPlace(g.def, game.cells[i], age));
     const suited = options.filter(([i, rr]) => N.stressOf(g.def, game.cells[i]) <= 0 && rr.hurt <= 0);
     if (suited.length) options = suited;
     if (!options.length) return false;
     let to;
     if (hungry) {
-      const fed = options.filter(([i]) => { const s = [g.cell, g.niche]; g.cell = i; g.niche = N.nicheOf(g.def, game.cells[i], age); const f = game.hasFood(g); [g.cell, g.niche] = s; return f; });
-      const list = fed.length ? fed : options;
+      const st = seat && seat.strategy;
+      let list = options;
+      if (st && st.hungryToFood) { // only tiles where it would eat
+        const fed = options.filter(([i]) => { const s = [g.cell, g.niche]; g.cell = i; g.niche = N.nicheOf(g.def, game.cells[i], age); const f = game.hasFood(g); [g.cell, g.niche] = s; return f; });
+        if (fed.length) list = fed;
+      }
       to = list.sort((a, b) => a[1].steps - b[1].steps)[0][0];
     } else {
-      const crowd = i => game.nb[i].reduce((t, n) => t + game.groupsAt(n).filter(o => o !== g && o.side === seat.i).length, 0);
-      const least = Math.min(...options.map(([i]) => crowd(i)));
-      const spread = options.filter(([i]) => crowd(i) === least);
-      to = spread[Math.floor(r() * spread.length)][0];
+      let sample = options;
+      if (options.length > SAMPLED) { sample = options.slice(); for (let k = sample.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [sample[k], sample[j]] = [sample[j], sample[k]]; } sample = sample.slice(0, SAMPLED); }
+      const st = seat && seat.strategy;
+      if (st && st.avoidDanger) { // not next to a foe that would eat or kill it there
+        const safe = sample.filter(([i]) => !dangerAt(g, i));
+        if (safe.length) sample = safe;
+      }
+      if (st && st.settlePull > 0 && groupsOf(seat.i).length >= st.foundSpareBase + st.foundSparePerCenter * seat.centers.length && r() < st.settlePull) {
+        // looking for a place to settle: a tile where a center may go, with the most landforms round it,
+        // else the one farthest from every center
+        const gap = i => Math.min(...centers.map(c => game.dist(c.cell, i)));
+        const worth = i => gap(i) > MIN_CENTER_GAP && game.cells[i].kind !== "Mountain" ? 100 + landforms(i) : gap(i);
+        const top = Math.max(...sample.map(([i]) => worth(i)));
+        const best = sample.filter(([i]) => worth(i) === top);
+        to = best[Math.floor(r() * best.length)][0];
+      } else if (seat && explore > 0 && r() < explore) {
+        const unknown = i => game.nb[i].filter(n => !seat.explored.has(n)).length + (seat.explored.has(i) ? 0 : 1);
+        const most = Math.max(...sample.map(([i]) => unknown(i)));
+        const fresh = most > 0 ? sample.filter(([i]) => unknown(i) === most) : sample;
+        to = fresh[Math.floor(r() * fresh.length)][0];
+      } else {
+        const crowd = i => game.nb[i].reduce((t, n) => t + game.groupsAt(n).filter(o => o !== g && o.side === g.side).length, 0);
+        const least = Math.min(...sample.map(([i]) => crowd(i)));
+        const spread = sample.filter(([i]) => crowd(i) === least);
+        to = spread[Math.floor(r() * spread.length)][0];
+      }
     }
     return game.move(g, to, reach);
   }
 
   function playSeat(seat) {
     const st = seat.strategy;
+    for (const c of seat.centers) see(seat, c);
+    for (const g of groupsOf(seat.i)) see(seat, g.cell);
     for (const g of groupsOf(seat.i)) {
       if (!game.groups.includes(g) || seat.born.get(g.uid) === game.turn) continue;
       let done = false;
@@ -394,29 +501,82 @@ function playGame(opts) {
           case "guard": done = tryGuard(g, seat); if (done) seat.stats.guard = (seat.stats.guard || 0) + 1; break;
           case "found": done = tryFound(g, seat); break;
           case "reproduce": done = tryReproduce(g, seat); break;
-          case "move": done = tryMove(g, seat, seat.mood.expansion * st.wanderScale * 2); if (done) seat.stats.move++; break;
+          case "move": done = tryMarch(g, seat) || tryMove(g, seat, seat.mood.expansion * st.wanderScale * 2, st.explorePull * seat.mood.expansion); if (done) seat.stats.move++; break;
           // "build": bioworks aren't modelled
         }
         if (done) break;
       }
       if (!done) seat.stats.idle++;
+      if (game.groups.includes(g)) see(seat, g.cell);
     }
   }
 
-  // AiPlayers.PlayWild, cut down: strike back, hunt prey next to it
+  // AiPlayers.PlayWild: far from every player (WildActiveReach) a wild group only rests, breeds or steps
+  // aside; near them it strikes back, hunts its prey, now and then drives off a weak neighbour of a
+  // player's, goes for food when hungry, breeds (capped) or now and then roams; never onto a player's land
+  const WILD_PER_SPECIES = 6, WILD_TOTAL = 220, WILD_BREED = 0.2, WILD_HUNT = 0.6, WILD_BULLY = 0.25, WILD_WANDER = 0.3, WILD_REACH = 8;
   const lastHit = new Map();
+  const barred = i => centers.some(c => game.dist(c.cell, i) <= CENTER_RANGE) || game.groupsAt(i).some(o => o.side !== WILD);
+  const isHunter = g => ["Prey", "ForageOrPrey"].includes(N.foodSource(g.def));
+  function wildBreed(g, count) {
+    if (count.total >= WILD_TOTAL || (count.of.get(g.def.id) || 0) >= WILD_PER_SPECIES || g.hp < 0.6 * g.stats.hp || r() >= WILD_BREED) return false;
+    const cells = game.nb[g.cell].filter(n => N.canPlace(g.def, game.cells[n], age) && !barred(n) && game.openTo(n, g) && game.nicheFree(g.def, n));
+    if (!cells.length) return false;
+    const young = game.add(g.def, cells[Math.floor(r() * cells.length)], WILD);
+    if (!game.hasFood(young)) { game.remove(young); return false; }
+    young.actions = 0; young.acted = true; g.stationed = false;
+    count.total++; count.of.set(g.def.id, (count.of.get(g.def.id) || 0) + 1);
+    return true;
+  }
+  function stepAside(g) {
+    if (g.actions <= 0 || N.styleOf(g.def) === "Fixed") return;
+    const reach = game.reach(g);
+    const steps = game.nb[g.cell].filter(n => { const rr = reach.get(n); return rr && !rr.passOnly && rr.steps === 1 && N.canPlace(g.def, game.cells[n], age) && N.stressOf(g.def, game.cells[n]) <= 0 && !barred(n); });
+    if (steps.length) game.move(g, steps[Math.floor(r() * steps.length)], reach);
+  }
+  function wildMove(g, wander) { // TryMove, never onto a player's land
+    if (g.actions <= 0 || N.styleOf(g.def) === "Fixed") return false;
+    if (!starving(g) && r() > wander * 0.5) return false;
+    const reach = game.reach(g);
+    const keep = new Map([...reach].filter(([i, rr]) => i === g.cell || !barred(i)));
+    let options = [...keep.entries()].filter(([i, rr]) => i !== g.cell && !rr.passOnly && N.canPlace(g.def, game.cells[i], age));
+    const suited = options.filter(([i, rr]) => N.stressOf(g.def, game.cells[i]) <= 0 && rr.hurt <= 0);
+    if (suited.length) options = suited;
+    if (!options.length) return false;
+    let to;
+    if (starving(g)) to = options.sort((a, b) => a[1].steps - b[1].steps)[0][0];
+    else {
+      const sample = options.length > 6 ? options.sort(() => r() - 0.5).slice(0, 6) : options;
+      const crowd = i => game.nb[i].reduce((t, n) => t + game.groupsAt(n).filter(o => o !== g && o.side === WILD && o.def.id === g.def.id).length, 0);
+      const least = Math.min(...sample.map(([i]) => crowd(i)));
+      const spread = sample.filter(([i]) => crowd(i) === least);
+      to = spread[Math.floor(r() * spread.length)][0];
+    }
+    return game.move(g, to, reach);
+  }
   function playWild() {
-    for (const g of groupsOf(WILD)) {
-      if (!game.groups.includes(g) || g.attacks <= 0) continue;
-      for (const n of game.nb[g.cell]) {
-        const foe = game.defender(g, n);
-        if (!foe || foe.side === WILD) continue;
-        const f = game.predict(g, foe, false);
-        if (!f.canFight || f.flees) continue;
-        const revenge = lastHit.get(g.uid) === foe.side && !(f.back >= g.hp && !f.kills);
-        const hunt = f.eats && r() < 0.6;
-        if (revenge || hunt) { strike(g, n); break; }
+    const wild = groupsOf(WILD);
+    const count = { total: wild.length, of: new Map() };
+    for (const g of wild) count.of.set(g.def.id, (count.of.get(g.def.id) || 0) + 1);
+    const players = game.groups.filter(o => o.side !== WILD);
+    for (const g of wild) {
+      if (!game.groups.includes(g) || g.acted) continue;
+      if (!players.some(o => game.dist(o.cell, g.cell) <= WILD_REACH)) {
+        if (!wildBreed(g, count) && (r() < WILD_WANDER * 0.5 || starving(g))) stepAside(g);
+        continue;
       }
+      let target = -1;
+      if (g.attacks > 0) {
+        const foes = game.nb[g.cell].map(n => ({ n, foe: game.defender(g, n) })).filter(x => x.foe && x.foe.side !== WILD);
+        const fight = x => { const f = game.predict(g, x.foe, false); return f.canFight && !f.flees ? f : null; };
+        for (const x of foes) { const f = fight(x); if (f && lastHit.get(g.uid) === x.foe.side && !(f.back >= g.hp && !f.kills)) { target = x.n; break; } }
+        if (target < 0 && isHunter(g) && r() < WILD_HUNT) for (const x of foes) { const f = fight(x); if (f && f.eats) { target = x.n; break; } }
+        if (target < 0 && r() < WILD_BULLY) for (const x of foes) { const f = fight(x); if (f && (f.kills || (f.dealt >= 2 * f.back && f.back < 0.5 * g.hp))) { target = x.n; break; } }
+      }
+      if (target >= 0 && strike(g, target)) continue;
+      if (starving(g) && wildMove(g, 0)) continue;
+      if (wildBreed(g, count)) continue;
+      wildMove(g, WILD_WANDER);
     }
   }
 

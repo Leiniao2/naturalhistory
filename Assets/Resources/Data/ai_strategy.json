@@ -1,5 +1,5 @@
 {
-  "name": "v1",
+  "name": "v5",
   "order": [
     "evolve",
     "attack",
@@ -40,7 +40,7 @@
   "homeKeen": 2,
   "homeGain": 0.2,
   "hungryAlwaysHunts": true,
-  "wanderScale": 0.5,
+  "wanderScale": 1.5,
   "aggressionShift": 0,
   "expansionShift": 0,
   "evolutionShift": 0,
@@ -50,5 +50,9 @@
   "cradleRaid": 0.4,
   "cradleMarch": 0.35,
   "wonderBuild": 0.3,
-  "explorePull": 0.6
+  "explorePull": 0.6,
+  "foundReserve": 10,
+  "foundMinLandforms": 1,
+  "upkeepHorizon": 10,
+  "foundGateShift": -2
 }

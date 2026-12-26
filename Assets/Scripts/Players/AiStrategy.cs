@@ -33,6 +33,13 @@ namespace NaturalHistory.Players
         // with chance foundBase + foundByExpansion × expansion, then × landforms in range / foundLandforms
         public int   foundSpareBase = 2, foundSparePerCenter = 2;
         public float foundBase = 0.1f, foundByExpansion = 0.3f, foundLandforms = 3f;
+        // ... but surely, without the dice, where its range holds foundMinLandforms landforms or more,
+        // while it keeps at least foundReserve EP after paying (−1: by the dice only)
+        public float foundReserve = -1f;
+        public int   foundMinLandforms = 2;
+        // TryFound waits for this many groups more than the count above (negative: fewer); NeedsYoung's
+        // count of animals to spare stays as it is
+        public int   foundGateShift;
 
         // Building a biowork: from buildMinGroups groups, chance buildBase + buildByExpansion × expansion
         public int   buildMinGroups = 3;
@@ -42,6 +49,9 @@ namespace NaturalHistory.Players
         public float reproduceBase = 0.2f, reproduceByExpansion = 0.7f;
         // ... but surely, without the dice, while it keeps at least spendReserve EP after paying (−1: never)
         public float spendReserve = -1f;
+        // A young whose upkeep the income can't cover yet may still come while the EP in hand would pay
+        // the shortfall for upkeepHorizon turns (0: only when the income covers it)
+        public float upkeepHorizon;
 
         // Attacking (AiPlayers.AttackScore): value = gain − risk × (riskBase + caution), risk = the
         // counterattack / its HP; it attacks when value × keen > attackThreshold and risk < maxRisk
