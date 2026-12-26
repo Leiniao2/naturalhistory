@@ -138,7 +138,7 @@ namespace NaturalHistory.World
                 case "acetabularia": case "neomeris": case "cymopolia": case "mizzia": case "diplopora":
                 case "teutloporella": case "physoporella": case "gyroporella": case "macroporella": case "aloisalthella_sulcata":
                 case "actinoporella": case "salpingoporella": case "palaeodasycladus": case "anthracoporella": case "epimastopora":
-                case "koninckopora": case "rhabdoporella": case "cyclocrinites": case "mastopora": case "coelosphaeridium":
+                case "koninckopora": case "rhabdoporella": case "cyclocrinites": case "coelosphaeridium":
                     UWDasyclad(b, rng, root, s, c, UWDasyKinds[plant.id]); return true;
                 // ---- batch 9: calcimicrobes and microbial encrusters ----
                 case "epiphyton": case "renalcis": case "tarthinia": case "angulocellularia": case "botomaella":
@@ -3480,7 +3480,6 @@ namespace NaturalHistory.World
             ["koninckopora"] = new UWDasy { shape = UWDasyShape.Cylinder, h = 1.0f, r = 0.045f, n = 5, whorls = 14, perWhorl = 9, pore = 0.26f, lime = 0.85f, lean = 0.3f },
             ["rhabdoporella"] = new UWDasy { shape = UWDasyShape.Cylinder, pores = UWDasyPores.Scattered, h = 0.7f, r = 0.05f, n = 6, whorls = 11, perWhorl = 10, pore = 0.32f, lime = 0.8f },
             ["cyclocrinites"] = new UWDasy { shape = UWDasyShape.BallOnStalk, pores = UWDasyPores.Facets, h = 0.8f, r = 0.24f, n = 3, whorls = 10, perWhorl = 22, lime = 0.75f, tip = 0f, spread = 0.6f },
-            ["mastopora"] = new UWDasy { shape = UWDasyShape.Ball, pores = UWDasyPores.Facets, h = 1.3f, r = 0.32f, n = 3, whorls = 12, perWhorl = 18, lime = 0.75f, tip = 0f, spread = 0.65f },
             ["coelosphaeridium"] = new UWDasy { shape = UWDasyShape.Ball, pores = UWDasyPores.Scattered, h = 1f, r = 0.22f, n = 3, whorls = 11, perWhorl = 20, pore = 0.3f, lime = 0.75f, tip = 0f, spread = 0.6f },
         };
 

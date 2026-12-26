@@ -58,7 +58,6 @@ namespace NaturalHistory.World
             "cooksonia", // (w13)
             "haloxylon", // (w13)
             "carex_myosuroides", // (w13)
-            "duisbergia", // (w13)
             "haskinsia", // (w13)
             "ruffordia", // (w13)
             "supaia", // (w13)
@@ -322,7 +321,6 @@ namespace NaturalHistory.World
                 case "aneurophyton": AddAneurophyte(b, rng, root, size * 0.045f * m, plant, false); return true; // (w14)
                 case "ruffordia": AddRuffordia(b, rng, root, size * 0.09f * m * 1.2f, plant); return true; // (w13)
                 case "haskinsia": AddHaskinsia(b, rng, root, size * 0.07f * m, plant); return true; // (w13)
-                case "duisbergia": AddDuisbergia(b, rng, root, size * 0.07f * m, plant); return true; // (w13)
                 case "chaloneria": AddChaloneria(b, rng, root, size * 0.07f * m, plant); return true; // (w14)
                 case "carex_myosuroides": AddKobresia(b, rng, root, size * m * 0.16f, plant); return true; // (w13)
                 case "macroneuropteris": AddMedullosan(b, rng, root, size * 0.045f * m, plant, false, false, true); return true; // (w14)
@@ -9185,58 +9183,6 @@ namespace NaturalHistory.World
                 }
             }
         }
-
-        // ---- Duisbergia (duisbergia) (w13) ----
-
-        // Duisbergia mirabilis (Kräusel & Weyland 1929, Middle Devonian, Rhineland;
-        // tools/dossiers/plants/duisbergia.md): the classic reconstruction - an unbranched column
-        // ~2 m tall on a swollen, club-shaped base (to ~24 cm wide) with short roots, the lower half a
-        // bare, longitudinally ribbed trunk, the upper half densely clad in short (~5 cm), stiff,
-        // fan-shaped appendages set in vertical rows and angled upward, shortening toward the
-        // pointed top. (Giesen & Berry 2013 showed these "leaves" are the abscised branch bases of
-        // a Calamophyton-type cladoxylopsid trunk.) `s` = Clubmoss scale.
-        static void AddDuisbergia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
-        {
-            var up = Vector3.up;
-            var trunk = new Color(0.56f, 0.6f, 0.34f);
-            var leaf = Vary(rng, L(new Color(0.42f, 0.64f, 0.28f)), 0.06f);
-            float H = s * Range(rng, 0.9f, 1.1f);
-            float rb = H * 0.085f, rm = H * 0.055f, rt = H * 0.035f;
-            var lean = Around(Turn(rng)) * Range(rng, 0f, 0.05f);
-            Vector3 P(float t) => root + (up + lean * t) * (H * t);
-            float R(float t) => t < 0.15f ? Mathf.Lerp(rb, rm * 1.15f, Mathf.Sqrt(t / 0.15f)) : Mathf.Lerp(rm * 1.15f, rt, (t - 0.15f) / 0.85f);
-            float[] ts = { 0f, 0.05f, 0.1f, 0.15f, 0.3f, 0.48f, 0.7f, 0.9f };
-            for (int i = 0; i + 1 < ts.Length; i++) // the club-based column (alternate tones hint at its longitudinal ribbing)
-                Rod(b, P(ts[i]), P(ts[i + 1]), R(ts[i]), R(ts[i + 1]), Tone(trunk, 0.88f + 0.03f * i), trunk, false);
-            Rod(b, P(0.9f), P(1f), R(0.9f), rt * 0.2f, leaf, leaf, false);
-            float sp = Turn(rng);
-            for (int k = 0; k < 5; k++) // short roots at the base
-            {
-                var o = Around(sp + k * 1.2566f + 0.3f);
-                Rod(b, root + o * rb * 0.7f + up * H * 0.01f, root + o * rb * 1.8f - up * H * 0.02f, H * 0.012f, H * 0.004f, Tone(trunk, 0.7f), trunk, false);
-            }
-            // the "leaves": vertical rows of short upward fans on the upper half, shortening to the top
-            const int rows = 9, tiers = 12;
-            for (int j = 0; j < tiers; j++)
-            {
-                float t = Mathf.Lerp(0.46f, 0.97f, j / (tiers - 1f));
-                float ll0 = H * Mathf.Lerp(0.11f, 0.04f, (t - 0.46f) / 0.51f);
-                for (int k = 0; k < rows; k++)
-                {
-                    var o = Around(sp + (k + 0.5f * (j & 1)) * Mathf.PI * 2f / rows);
-                    var at = P(t) + o * R(t) * 0.9f;
-                    float ll = ll0 * Range(rng, 0.75f, 1.2f);
-                    var d = (o * Range(rng, 0.45f, 0.8f) + up + Around(Turn(rng)) * 0.15f).normalized;
-                    var lat = Vector3.Cross(up, o).normalized;
-                    var tip = at + d * ll;
-                    var c = Tone(leaf, Range(rng, 0.9f, 1.08f));
-                    Sheet(b, at - lat * ll * 0.06f, tip - lat * ll * 0.28f, tip, c); // a fan, notched at the tip
-                    Sheet(b, at + lat * ll * 0.06f, tip, tip + lat * ll * 0.28f, Tone(c, 0.94f));
-                    Sheet(b, at - lat * ll * 0.06f, at + lat * ll * 0.06f, tip - d * ll * 0.25f, Tone(c, 0.97f));
-                }
-            }
-        }
-
 
         // ---- Chaloneria (chaloneria) (w14) ----
 

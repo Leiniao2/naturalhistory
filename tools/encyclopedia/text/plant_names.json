@@ -3689,23 +3689,6 @@
   }
  },
  {
-  "id": "mastopora",
-  "commonName": "Mastopora",
-  "scientificName": "Mastopora",
-  "group": "Green alga",
-  "names": {
-   "zh": "乳孔藻",
-   "ja": "マストポラ",
-   "ko": "마스토포라",
-   "de": "Mastopora",
-   "fr": "Mastopora",
-   "es": "Mastopora",
-   "it": "Mastopora",
-   "pt": "Mastopora",
-   "ru": "Мастопора"
-  }
- },
- {
   "id": "vermiporella",
   "commonName": "Vermiporella",
   "scientificName": "Vermiporella",
@@ -12203,23 +12186,6 @@
    "it": "Colpodexylon",
    "pt": "Colpodexylon",
    "ru": "Кольподексилон"
-  }
- },
- {
-  "id": "duisbergia",
-  "commonName": "Duisbergia",
-  "scientificName": "Duisbergia mirabilis",
-  "group": "Cladoxylopsid",
-  "names": {
-   "zh": "杜伊斯堡木",
-   "ja": "デュイスベルギア",
-   "ko": "두이스베르기아",
-   "de": "Duisbergia",
-   "fr": "Duisbergia",
-   "es": "Duisbergia",
-   "it": "Duisbergia",
-   "pt": "Duisbergia",
-   "ru": "Дуйсбергия"
   }
  },
  {

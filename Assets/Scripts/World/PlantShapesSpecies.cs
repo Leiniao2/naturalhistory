@@ -2343,100 +2343,100 @@ namespace NaturalHistory.World
             public bool bottle;              // a vast swollen bottle trunk (baobab)
             public bool bloom;               // in flower before the leaves: the masses are the blossom colour (redbud, magnolia)
             public int trunkFruit;           // fruit (and flowers) borne on the trunk and main limbs (cacao pods, cannonballs)
-            public bool cards;               // pilot: a branched crown of leaf-cluster cards instead of merged masses (AddCardCrown)
+            public bool cards = true;        // a branched crown of leaf-cluster cards (AddCardCrownTree); false: merged masses (AddBroadleafTree)
             public Color bark = new(0.36f, 0.27f, 0.19f);
             public Color leafC = new(0.30f, 0.50f, 0.20f);
         }
 
         static LeafSpec LeafSpecFor(string id) => id switch
         {
-            "albizia" => new LeafSpec { H = 0.5f, slender = 14f, fork = 0.3f, crownBase = 0.4f, width = 1.5f, shape = 3, squash = 0.45f, core = 0.8f, clumps = 18, blob = 0.3f, bark = new Color(0.45f, 0.43f, 0.40f), leafC = new Color(0.36f, 0.52f, 0.22f) },
-            "acacia" => new LeafSpec { H = 0.55f, slender = 16f, fork = 0.3f, crownBase = 0.66f, width = 1.75f, shape = 3, squash = 0.3f, core = 0.7f, blob = 0.2f, clumps = 20, limbs = 6, bark = new Color(0.34f, 0.28f, 0.22f), leafC = new Color(0.36f, 0.48f, 0.22f) },
-            "baobab" => new LeafSpec { clumps = 16, H = 0.62f, slender = 2.6f, fork = 0.5f, crownBase = 0.5f, width = 1.3f, shape = 3, squash = 0.55f, core = 0f, blob = 0.17f, limbs = 8, bottle = true, bark = new Color(0.52f, 0.47f, 0.42f), leafC = new Color(0.34f, 0.50f, 0.22f) },
-            "rhizophora" => new LeafSpec { H = 0.55f, slender = 10f, fork = 0.5f, crownBase = 0.58f, width = 1.0f, stilts = 11, clumps = 12, blob = 0.34f, squash = 0.6f, bark = new Color(0.40f, 0.33f, 0.26f), leafC = new Color(0.20f, 0.40f, 0.16f) },
-            "avicennia" => new LeafSpec { H = 0.5f, slender = 12f, fork = 0.22f, crownBase = 0.2f, width = 1.15f, stems = 3, clumps = 18, blob = 0.34f, pencils = 18, bark = new Color(0.50f, 0.48f, 0.42f), leafC = new Color(0.42f, 0.54f, 0.36f) },
+            "albizia" => new LeafSpec { H = 0.5f, slender = 14f, fork = 0.3f, crownBase = 0.55f, width = 1.5f, shape = 3, squash = 0.45f, core = 0.8f, clumps = 18, blob = 0.3f, bark = new Color(0.45f, 0.43f, 0.40f), leafC = new Color(0.38f, 0.51f, 0.23f) },
+            "acacia" => new LeafSpec { cards = false, H = 0.55f, slender = 16f, fork = 0.3f, crownBase = 0.66f, width = 1.75f, shape = 3, squash = 0.3f, core = 0.7f, blob = 0.2f, clumps = 20, limbs = 6, bark = new Color(0.34f, 0.28f, 0.22f), leafC = new Color(0.36f, 0.48f, 0.22f) },
+            "baobab" => new LeafSpec { cards = false, clumps = 16, H = 0.62f, slender = 2.6f, fork = 0.5f, crownBase = 0.5f, width = 1.3f, shape = 3, squash = 0.55f, core = 0f, blob = 0.17f, limbs = 8, bottle = true, bark = new Color(0.52f, 0.47f, 0.42f), leafC = new Color(0.34f, 0.50f, 0.22f) },
+            "rhizophora" => new LeafSpec { cards = false, H = 0.55f, slender = 10f, fork = 0.5f, crownBase = 0.58f, width = 1.0f, stilts = 11, clumps = 12, blob = 0.34f, squash = 0.6f, bark = new Color(0.40f, 0.33f, 0.26f), leafC = new Color(0.20f, 0.40f, 0.16f) },
+            "avicennia" => new LeafSpec { cards = false, H = 0.5f, slender = 12f, fork = 0.22f, crownBase = 0.2f, width = 1.15f, stems = 3, clumps = 18, blob = 0.34f, pencils = 18, bark = new Color(0.50f, 0.48f, 0.42f), leafC = new Color(0.42f, 0.54f, 0.36f) },
             // redbud in bloom: a low, broad, open vase of dark twigs smothered in small magenta flowers
-            "cercis" => new LeafSpec { H = 0.42f, stems = 2, fork = 0.22f, crownBase = 0.25f, width = 1.25f, shape = 2, bloom = true, clumps = 22, blob = 0.2f, squash = 0.7f, core = 0f, perClump = 0, bark = new Color(0.28f, 0.22f, 0.19f) },
+            "cercis" => new LeafSpec { H = 0.42f, stems = 2, fork = 0.22f, crownBase = 0.25f, width = 1.14f, shape = 2, bloom = true, clumps = 22, blob = 0.2f, squash = 0.7f, core = 0f, perClump = 0, bark = new Color(0.28f, 0.22f, 0.19f) },
             // magnolia in bloom: a broad, open, often multi-stemmed tree, bare grey branches carrying big
             // white-and-pink goblets: loose clusters, the limbs showing between them
-            "magnolia" => new LeafSpec { H = 0.55f, stems = 2, fork = 0.25f, crownBase = 0.25f, width = 0.85f, bloom = true, clumps = 24, blob = 0.15f, squash = 0.9f, core = 0f, perClump = 0, bark = new Color(0.50f, 0.48f, 0.45f) },
-            "quercus" => new LeafSpec { cards = true, shape = 3, slender = 11f, fork = 0.34f, crownBase = 0.32f, width = 1.3f, limbs = 7, clumps = 17, blob = 0.33f, squash = 0.75f, bark = new Color(0.34f, 0.29f, 0.23f), leafC = new Color(0.26f, 0.46f, 0.18f) },
-            "acer" => new LeafSpec { slender = 16f, fork = 0.3f, crownBase = 0.2f, width = 1.0f, limbs = 6, clumps = 16, blob = 0.36f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "magnolia" => new LeafSpec { H = 0.55f, stems = 2, fork = 0.25f, crownBase = 0.25f, width = 0.74f, bloom = true, clumps = 24, blob = 0.15f, squash = 0.9f, core = 0f, perClump = 0, bark = new Color(0.50f, 0.48f, 0.45f) },
+            "quercus" => new LeafSpec { cards = true, shape = 3, slender = 11f, fork = 0.34f, crownBase = 0.32f, width = 1.3f, limbs = 7, clumps = 17, blob = 0.33f, squash = 0.75f, bark = new Color(0.34f, 0.29f, 0.23f), leafC = new Color(0.36f, 0.55f, 0.22f) },
+            "acer" => new LeafSpec { slender = 16f, fork = 0.3f, crownBase = 0.2f, width = 1.0f, limbs = 6, clumps = 16, blob = 0.36f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.44f, 0.68f, 0.28f) },
             "acer_saccharum" => new LeafSpec { cards = true, slender = 20f, fork = 0.25f, crownBase = 0.13f, width = 0.85f, clumps = 18, blob = 0.32f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "acer_rubrum" => new LeafSpec { slender = 18f, fork = 0.3f, crownBase = 0.2f, width = 0.72f, clumps = 16, blob = 0.36f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "acer_palmatum" => new LeafSpec { H = 0.45f, fork = 0.15f, crownBase = 0.05f, width = 1.5f, stems = 3, clumps = 24, blob = 0.26f, squash = 0.7f, droop = 0.2f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "acer_rubrum" => new LeafSpec { slender = 18f, fork = 0.3f, crownBase = 0.2f, width = 0.77f, clumps = 16, blob = 0.36f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "acer_palmatum" => new LeafSpec { H = 0.45f, fork = 0.15f, crownBase = 0.05f, width = 1.64f, stems = 3, clumps = 24, blob = 0.26f, squash = 0.7f, droop = 0.2f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
             "prunus_serrulata" => new LeafSpec { H = 0.45f, slender = 14f, fork = 0.25f, crownBase = 0.25f, width = 1.4f, shape = 2, clumps = 16, blob = 0.33f, bark = new Color(0.6f, 0.3f, 0.2f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "prunus_persica" => new LeafSpec { H = 0.4f, fork = 0.2f, crownBase = 0.2f, width = 1.1f, shape = 2, clumps = 16, blob = 0.32f, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "malus" => new LeafSpec { H = 0.42f, slender = 12f, fork = 0.25f, crownBase = 0.2f, width = 1.15f, clumps = 18, blob = 0.32f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "prunus_persica" => new LeafSpec { H = 0.4f, fork = 0.2f, crownBase = 0.2f, width = 1.24f, shape = 2, clumps = 16, blob = 0.32f, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "malus" => new LeafSpec { H = 0.42f, slender = 12f, fork = 0.25f, crownBase = 0.2f, width = 1.28f, clumps = 18, blob = 0.32f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
             "paulownia" => new LeafSpec { slender = 18f, fork = 0.3f, crownBase = 0.25f, width = 1.15f, clumps = 18, blob = 0.32f, squash = 0.75f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.38f, 0.56f, 0.22f) },
-            "koelreuteria" => new LeafSpec { H = 0.5f, slender = 15f, fork = 0.28f, crownBase = 0.25f, width = 1.05f, clumps = 15, blob = 0.35f, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "koelreuteria" => new LeafSpec { H = 0.5f, slender = 15f, fork = 0.28f, crownBase = 0.25f, width = 1.05f, clumps = 15, blob = 0.35f, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.30f, 0.48f, 0.20f) },
             "diospyros_kaki" => new LeafSpec { H = 0.5f, slender = 14f, fork = 0.28f, crownBase = 0.2f, width = 0.95f, clumps = 15, blob = 0.35f, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "populus_deltoides" => new LeafSpec { H = 0.8f, slender = 16f, fork = 0.3f, crownBase = 0.3f, width = 1.1f, shape = 2, clumps = 20, blob = 0.3f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.38f, 0.56f, 0.22f) },
-            "dryophyllum" => new LeafSpec { slender = 16f, fork = 0.32f, crownBase = 0.25f, width = 0.85f, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.26f, 0.46f, 0.18f) },
-            "juglans" => new LeafSpec { slender = 14f, fork = 0.3f, crownBase = 0.3f, width = 1.1f, limbs = 6, clumps = 15, blob = 0.33f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.32f, 0.50f, 0.20f) },
-            "zelkova" => new LeafSpec { slender = 12f, fork = 0.22f, crownBase = 0.3f, width = 1.45f, shape = 2, clumps = 22, blob = 0.28f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "fagus" => new LeafSpec { cards = true, slender = 18f, fork = 0.24f, crownBase = 0.1f, width = 1.05f, clumps = 19, blob = 0.36f, droop = 0.1f, bark = new Color(0.55f, 0.53f, 0.5f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "fagus_purpurea" => new LeafSpec { slender = 18f, fork = 0.22f, crownBase = 0.02f, width = 1.0f, clumps = 22, blob = 0.36f, droop = 0.1f, bark = new Color(0.55f, 0.53f, 0.5f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "cinnamomum" => new LeafSpec { slender = 12f, fork = 0.25f, crownBase = 0.18f, width = 1.3f, limbs = 7, clumps = 15, blob = 0.35f, squash = 0.75f, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.34f, 0.54f, 0.20f) },
-            "tilia" => new LeafSpec { cards = true, slender = 18f, fork = 0.3f, crownBase = 0.2f, width = 0.66f, clumps = 17, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "castanopsis" => new LeafSpec { slender = 12f, fork = 0.25f, crownBase = 0.2f, width = 1.2f, limbs = 7, clumps = 17, blob = 0.36f, squash = 0.75f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.26f, 0.44f, 0.16f) },
-            "mangifera" => new LeafSpec { slender = 16f, fork = 0.25f, crownBase = 0.15f, width = 1.0f, clumps = 20, blob = 0.32f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "tamarindus" => new LeafSpec { slender = 14f, fork = 0.3f, crownBase = 0.25f, width = 0.82f, clumps = 20, blob = 0.3f, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "laurus" => new LeafSpec { H = 0.55f, slender = 16f, fork = 0.18f, crownBase = 0.1f, width = 0.66f, stems = 2, clumps = 18, blob = 0.34f, squash = 0.85f, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.20f, 0.38f, 0.15f) },
-            "lagerstroemia" => new LeafSpec { H = 0.45f, fork = 0.3f, crownBase = 0.3f, width = 0.85f, shape = 2, stems = 3, clumps = 18, blob = 0.3f, bark = new Color(0.62f, 0.52f, 0.42f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "populus_deltoides" => new LeafSpec { H = 0.8f, slender = 16f, fork = 0.3f, crownBase = 0.3f, width = 1.1f, shape = 2, clumps = 20, blob = 0.3f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.41f, 0.55f, 0.26f) },
+            "dryophyllum" => new LeafSpec { slender = 16f, fork = 0.32f, crownBase = 0.25f, width = 0.9f, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.44f, 0.63f, 0.34f) },
+            "juglans" => new LeafSpec { slender = 14f, fork = 0.3f, crownBase = 0.3f, width = 1.1f, limbs = 6, clumps = 15, blob = 0.33f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.44f, 0.60f, 0.27f) },
+            "zelkova" => new LeafSpec { slender = 12f, fork = 0.22f, crownBase = 0.3f, width = 1.45f, shape = 2, clumps = 22, blob = 0.28f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.37f, 0.53f, 0.30f) },
+            "fagus" => new LeafSpec { cards = true, slender = 18f, fork = 0.24f, crownBase = 0.1f, width = 1.05f, clumps = 19, blob = 0.36f, droop = 0.1f, bark = new Color(0.55f, 0.53f, 0.5f), leafC = new Color(0.43f, 0.62f, 0.29f) },
+            "fagus_purpurea" => new LeafSpec { slender = 18f, fork = 0.22f, crownBase = 0.02f, width = 1.09f, clumps = 22, blob = 0.36f, droop = 0.1f, bark = new Color(0.55f, 0.53f, 0.5f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "cinnamomum" => new LeafSpec { slender = 12f, fork = 0.25f, crownBase = 0.18f, width = 1.3f, limbs = 7, clumps = 15, blob = 0.35f, squash = 0.75f, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.54f, 0.71f, 0.33f) },
+            "tilia" => new LeafSpec { cards = true, slender = 18f, fork = 0.3f, crownBase = 0.2f, width = 0.66f, clumps = 17, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.35f, 0.55f, 0.24f) },
+            "castanopsis" => new LeafSpec { slender = 12f, fork = 0.25f, crownBase = 0.2f, width = 1.2f, limbs = 7, clumps = 17, blob = 0.36f, squash = 0.75f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.48f, 0.67f, 0.35f) },
+            "mangifera" => new LeafSpec { slender = 16f, fork = 0.25f, crownBase = 0.15f, width = 1.0f, clumps = 20, blob = 0.32f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.37f, 0.54f, 0.26f) },
+            "tamarindus" => new LeafSpec { slender = 14f, fork = 0.3f, crownBase = 0.25f, width = 0.89f, clumps = 20, blob = 0.3f, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.35f, 0.48f, 0.25f) },
+            "laurus" => new LeafSpec { H = 0.55f, slender = 16f, fork = 0.18f, crownBase = 0.1f, width = 0.72f, stems = 2, clumps = 18, blob = 0.34f, squash = 0.85f, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.35f, 0.55f, 0.30f) },
+            "lagerstroemia" => new LeafSpec { H = 0.45f, fork = 0.3f, crownBase = 0.3f, width = 0.92f, shape = 2, stems = 3, clumps = 18, blob = 0.3f, bark = new Color(0.62f, 0.52f, 0.42f), leafC = new Color(0.28f, 0.48f, 0.18f) },
             "cotinus" => new LeafSpec { H = 0.35f, fork = 0.08f, crownBase = 0.03f, width = 1.08f, stems = 4, clumps = 18, blob = 0.32f, perClump = 4, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.38f, 0.5f, 0.4f) },
-            "laburnum" => new LeafSpec { H = 0.45f, fork = 0.3f, crownBase = 0.28f, width = 0.8f, clumps = 18, blob = 0.28f, droop = 0.4f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.38f, 0.56f, 0.22f) },
-            "crataegus" => new LeafSpec { H = 0.4f, slender = 10f, fork = 0.18f, crownBase = 0.15f, width = 1.0f, stems = 2, clumps = 16, blob = 0.32f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "syringa" => new LeafSpec { H = 0.38f, fork = 0.12f, crownBase = 0.12f, width = 0.8f, stems = 4, clumps = 18, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "mauldinia" => new LeafSpec { H = 0.5f, fork = 0.2f, crownBase = 0.15f, width = 0.7f, stems = 2, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "elaeocarpus" => new LeafSpec { H = 0.7f, slender = 22f, fork = 0.4f, crownBase = 0.42f, width = 0.7f, shape = 4, buttress = 0.4f, bark = new Color(0.56f, 0.54f, 0.49f), /* (mi-g4) photo: tall pale buttressed bole, crown from ~0.45H */ leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "theobroma" => new LeafSpec { trunkFruit = 14, H = 0.45f, slender = 14f, fork = 0.25f, crownBase = 0.25f, width = 0.9f, clumps = 18, blob = 0.3f, bark = new Color(0.62f, 0.52f, 0.42f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "arbutus" => new LeafSpec { H = 0.45f, slender = 10f, fork = 0.2f, crownBase = 0.15f, width = 1.0f, stems = 2, clumps = 16, blob = 0.34f, bark = new Color(0.6f, 0.3f, 0.2f), leafC = new Color(0.18f, 0.36f, 0.14f) },
+            "laburnum" => new LeafSpec { H = 0.45f, fork = 0.3f, crownBase = 0.28f, width = 0.88f, clumps = 18, blob = 0.28f, droop = 0.4f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.38f, 0.56f, 0.22f) },
+            "crataegus" => new LeafSpec { H = 0.4f, slender = 10f, fork = 0.18f, crownBase = 0.15f, width = 1.07f, stems = 2, clumps = 16, blob = 0.32f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "syringa" => new LeafSpec { H = 0.38f, fork = 0.12f, crownBase = 0.12f, width = 0.89f, stems = 4, clumps = 18, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "mauldinia" => new LeafSpec { H = 0.5f, fork = 0.2f, crownBase = 0.15f, width = 0.75f, stems = 2, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.36f, 0.54f, 0.26f) },
+            "elaeocarpus" => new LeafSpec { H = 0.7f, slender = 22f, fork = 0.4f, crownBase = 0.42f, width = 0.75f, shape = 4, buttress = 0.4f, bark = new Color(0.56f, 0.54f, 0.49f), /* (mi-g4) photo: tall pale buttressed bole, crown from ~0.45H */ leafC = new Color(0.33f, 0.55f, 0.31f) },
+            "theobroma" => new LeafSpec { trunkFruit = 14, H = 0.45f, slender = 14f, fork = 0.25f, crownBase = 0.25f, width = 1f, clumps = 18, blob = 0.3f, bark = new Color(0.62f, 0.52f, 0.42f), leafC = new Color(0.36f, 0.54f, 0.27f) },
+            "arbutus" => new LeafSpec { H = 0.45f, slender = 10f, fork = 0.2f, crownBase = 0.15f, width = 1.05f, stems = 2, clumps = 16, blob = 0.34f, bark = new Color(0.6f, 0.3f, 0.2f), leafC = new Color(0.36f, 0.55f, 0.24f) },
             "handroanthus" => new LeafSpec { H = 0.75f, slender = 18f, fork = 0.3f, crownBase = 0.25f, width = 1.05f, shape = 0, clumps = 16, blob = 0.35f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
             "handroanthus_chrysotrichus" => new LeafSpec { H = 0.5f, slender = 14f, fork = 0.33f, crownBase = 0.33f, width = 1.15f, shape = 5, core = 0.4f, clumps = 18, blob = 0.26f, limbs = 6, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "spathodea" => new LeafSpec { H = 0.65f, slender = 18f, fork = 0.33f, crownBase = 0.3f, width = 0.75f, clumps = 16, blob = 0.36f, buttress = 0.3f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "hymenaea" => new LeafSpec { H = 0.8f, slender = 20f, fork = 0.4f, crownBase = 0.4f, width = 1.15f, clumps = 20, blob = 0.3f, buttress = 0.5f, bark = new Color(0.62f, 0.6f, 0.55f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "archaeanthus" => new LeafSpec { H = 0.55f, fork = 0.3f, crownBase = 0.25f, width = 0.6f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "aesculus" => new LeafSpec { slender = 14f, fork = 0.28f, crownBase = 0.18f, width = 0.8f, clumps = 16, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.24f, 0.44f, 0.16f) },
-            "nothofagus" => new LeafSpec { slender = 20f, fork = 0.25f, crownBase = 0.14f, width = 0.8f, clumps = 22, squash = 0.5f, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.20f, 0.38f, 0.15f) },
-            "cornus_florida" => new LeafSpec { H = 0.35f, fork = 0.2f, crownBase = 0.12f, width = 1.15f, shape = 3, squash = 0.45f, clumps = 18, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "nordenskioldia" => new LeafSpec { H = 0.6f, fork = 0.3f, crownBase = 0.25f, width = 0.7f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "platanus" => new LeafSpec { slender = 11f, fork = 0.3f, crownBase = 0.28f, width = 1.0f, limbs = 6, clumps = 15, blob = 0.35f, bark = new Color(0.7f, 0.66f, 0.55f), leafC = new Color(0.40f, 0.58f, 0.24f) },
-            "credneria" => new LeafSpec { H = 0.55f, slender = 16f, fork = 0.3f, crownBase = 0.3f, width = 0.85f, bark = new Color(0.7f, 0.66f, 0.55f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "macginitiea" => new LeafSpec { H = 0.6f, slender = 18f, fork = 0.32f, crownBase = 0.3f, width = 0.75f, bark = new Color(0.7f, 0.66f, 0.55f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "eucalyptus" => new LeafSpec { H = 0.85f, slender = 22f, fork = 0.4f, crownBase = 0.33f, width = 0.65f, shape = 5, clumps = 17, blob = 0.25f, core = 0.3f, limbs = 6, lean = 0.03f, bark = new Color(0.8f, 0.76f, 0.68f), leafC = new Color(0.44f, 0.56f, 0.44f) },
-            "erythrina" => new LeafSpec { H = 0.45f, slender = 12f, fork = 0.22f, crownBase = 0.22f, width = 1.1f, shape = 5, core = 0.4f, clumps = 17, blob = 0.28f, lean = 0.04f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "cassia_fistula" => new LeafSpec { H = 0.55f, fork = 0.32f, crownBase = 0.3f, width = 0.95f, clumps = 20, blob = 0.26f, droop = 0.4f, core = 0.6f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "couroupita" => new LeafSpec { trunkFruit = 13, H = 0.75f, slender = 22f, fork = 0.5f, crownBase = 0.45f, width = 0.55f, shape = 4, clumps = 18, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "sassafras" => new LeafSpec { H = 0.6f, slender = 26f, fork = 0.4f, crownBase = 0.38f, width = 0.6f, clumps = 16, blob = 0.3f, squash = 0.7f, leader = true, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.33f, 0.54f, 0.20f) },
-            "alnus" => new LeafSpec { H = 0.65f, slender = 22f, fork = 0.25f, crownBase = 0.22f, width = 0.55f, shape = 0, leader = true, clumps = 15, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.24f, 0.43f, 0.16f) },
+            "spathodea" => new LeafSpec { H = 0.65f, slender = 18f, fork = 0.33f, crownBase = 0.3f, width = 0.79f, clumps = 16, blob = 0.36f, buttress = 0.3f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.23f, 0.39f, 0.16f) },
+            "hymenaea" => new LeafSpec { H = 0.8f, slender = 20f, fork = 0.4f, crownBase = 0.4f, width = 1.15f, clumps = 20, blob = 0.3f, buttress = 0.5f, bark = new Color(0.62f, 0.6f, 0.55f), leafC = new Color(0.37f, 0.54f, 0.27f) },
+            "archaeanthus" => new LeafSpec { H = 0.55f, fork = 0.3f, crownBase = 0.25f, width = 0.66f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.26f, 0.41f, 0.20f) },
+            "aesculus" => new LeafSpec { slender = 14f, fork = 0.28f, crownBase = 0.18f, width = 0.87f, clumps = 16, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.41f, 0.61f, 0.29f) },
+            "nothofagus" => new LeafSpec { slender = 20f, fork = 0.25f, crownBase = 0.14f, width = 0.8f, clumps = 22, squash = 0.5f, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.37f, 0.56f, 0.28f) },
+            "cornus_florida" => new LeafSpec { H = 0.35f, fork = 0.2f, crownBase = 0.36f, width = 1.23f, shape = 3, squash = 0.45f, clumps = 18, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "nordenskioldia" => new LeafSpec { H = 0.6f, fork = 0.3f, crownBase = 0.25f, width = 0.74f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.50f, 0.73f, 0.24f) },
+            "platanus" => new LeafSpec { slender = 11f, fork = 0.3f, crownBase = 0.28f, width = 1.0f, limbs = 6, clumps = 15, blob = 0.35f, bark = new Color(0.7f, 0.66f, 0.55f), leafC = new Color(0.43f, 0.55f, 0.33f) },
+            "credneria" => new LeafSpec { H = 0.55f, slender = 16f, fork = 0.3f, crownBase = 0.3f, width = 0.91f, bark = new Color(0.7f, 0.66f, 0.55f), leafC = new Color(0.40f, 0.59f, 0.30f) },
+            "macginitiea" => new LeafSpec { H = 0.6f, slender = 18f, fork = 0.32f, crownBase = 0.3f, width = 0.79f, bark = new Color(0.7f, 0.66f, 0.55f), leafC = new Color(0.43f, 0.63f, 0.30f) },
+            "eucalyptus" => new LeafSpec { H = 0.85f, slender = 22f, fork = 0.4f, crownBase = 0.33f, width = 0.65f, shape = 5, clumps = 17, blob = 0.25f, core = 0.3f, limbs = 6, lean = 0.03f, bark = new Color(0.8f, 0.76f, 0.68f), leafC = new Color(0.55f, 0.63f, 0.48f) },
+            "erythrina" => new LeafSpec { H = 0.45f, slender = 12f, fork = 0.22f, crownBase = 0.32f, width = 1.1f, shape = 5, core = 0.4f, clumps = 17, blob = 0.28f, lean = 0.04f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.31f, 0.46f, 0.20f) },
+            "cassia_fistula" => new LeafSpec { H = 0.55f, fork = 0.32f, crownBase = 0.3f, width = 1.06f, clumps = 20, blob = 0.26f, droop = 0.4f, core = 0.6f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "couroupita" => new LeafSpec { trunkFruit = 13, H = 0.75f, slender = 22f, fork = 0.5f, crownBase = 0.45f, width = 0.61f, shape = 4, clumps = 18, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.41f, 0.58f, 0.31f) },
+            "sassafras" => new LeafSpec { H = 0.6f, slender = 26f, fork = 0.4f, crownBase = 0.38f, width = 0.64f, clumps = 16, blob = 0.3f, squash = 0.7f, leader = true, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.41f, 0.58f, 0.27f) },
+            "alnus" => new LeafSpec { H = 0.65f, slender = 22f, fork = 0.25f, crownBase = 0.22f, width = 0.62f, shape = 0, leader = true, clumps = 15, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.39f, 0.58f, 0.27f) },
             "liquidambar" => new LeafSpec { H = 0.7f, slender = 24f, fork = 0.2f, crownBase = 0.12f, width = 0.62f, clumps = 22, blob = 0.3f, squash = 0.9f, leader = true, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "magnolia_soulangeana" => new LeafSpec { H = 0.45f, fork = 0.18f, crownBase = 0.12f, width = 1.15f, stems = 3, clumps = 18, blob = 0.32f, squash = 0.75f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "pyrus_calleryana" => new LeafSpec { H = 0.55f, slender = 18f, fork = 0.22f, crownBase = 0.18f, width = 0.65f, shape = 0, leader = true, clumps = 16, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "ulmus" => new LeafSpec { slender = 18f, fork = 0.3f, crownBase = 0.38f, width = 1.25f, shape = 2, clumps = 22, blob = 0.3f, droop = 0.15f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "cercidiphyllum" => new LeafSpec { fork = 0.2f, crownBase = 0.15f, width = 0.95f, stems = 2, clumps = 20, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "nyssa" => new LeafSpec { H = 0.65f, slender = 24f, fork = 0.2f, crownBase = 0.2f, width = 0.58f, shape = 1, leader = true, clumps = 15, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.18f, 0.36f, 0.14f) },
-            "fraxinus" => new LeafSpec { H = 0.75f, slender = 22f, fork = 0.35f, crownBase = 0.3f, width = 0.8f, clumps = 20, blob = 0.3f, core = 0.8f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "brachychiton" => new LeafSpec { H = 0.65f, slender = 16f, fork = 0.25f, crownBase = 0.2f, width = 0.72f, /* (mi-g4) photos: pyramidal but fuller crown, W/H ~0.7-0.8 in the open */ shape = 1, leader = true, clumps = 16, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "liriodendron" => new LeafSpec { H = 0.8f, slender = 20f, fork = 0.25f, crownBase = 0.28f, width = 0.55f, shape = 1, leader = true, clumps = 16, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.32f, 0.52f, 0.20f) },
-            "sapindopsis" => new LeafSpec { H = 0.45f, fork = 0.25f, crownBase = 0.2f, width = 0.7f, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "carya" => new LeafSpec { H = 0.75f, slender = 22f, fork = 0.4f, crownBase = 0.3f, width = 0.7f, clumps = 20, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "durio" => new LeafSpec { H = 0.8f, slender = 20f, fork = 0.35f, crownBase = 0.33f, width = 0.8f, clumps = 16, blob = 0.34f, buttress = 0.4f, bark = new Color(0.62f, 0.52f, 0.42f), leafC = new Color(0.22f, 0.40f, 0.16f) },
-            "betula" => new LeafSpec { H = 0.7f, slender = 30f, fork = 0.3f, crownBase = 0.2f, width = 0.42f, clumps = 26, blob = 0.25f, core = 0.35f, droop = 0.3f, leader = true, bark = new Color(0.86f, 0.85f, 0.8f), leafC = new Color(0.38f, 0.56f, 0.22f) },
-            "populus_tremuloides" => new LeafSpec { H = 0.7f, slender = 30f, fork = 0.4f, crownBase = 0.45f, width = 0.38f, shape = 4, clumps = 22, blob = 0.26f, core = 0.3f, leader = true, bark = new Color(0.76f, 0.76f, 0.66f), leafC = new Color(0.38f, 0.56f, 0.22f) },
-            "salix_alba" => new LeafSpec { slender = 12f, fork = 0.28f, crownBase = 0.25f, width = 0.9f, clumps = 16, blob = 0.32f, droop = 0.3f, lean = 0.04f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.58f, 0.64f, 0.50f) },
+            "magnolia_soulangeana" => new LeafSpec { H = 0.45f, fork = 0.18f, crownBase = 0.12f, width = 1.26f, stems = 3, clumps = 18, blob = 0.32f, squash = 0.75f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "pyrus_calleryana" => new LeafSpec { H = 0.55f, slender = 18f, fork = 0.22f, crownBase = 0.18f, width = 0.71f, shape = 0, leader = true, clumps = 16, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.18f, 0.36f, 0.14f) },
+            "ulmus" => new LeafSpec { slender = 18f, fork = 0.3f, crownBase = 0.31f, width = 1.33f, shape = 2, clumps = 22, blob = 0.3f, droop = 0.15f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.32f, 0.55f, 0.29f) },
+            "cercidiphyllum" => new LeafSpec { fork = 0.2f, crownBase = 0.15f, width = 1.04f, stems = 2, clumps = 20, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "nyssa" => new LeafSpec { H = 0.65f, slender = 24f, fork = 0.2f, crownBase = 0.2f, width = 0.67f, shape = 1, leader = true, clumps = 15, bark = new Color(0.28f, 0.22f, 0.17f), leafC = new Color(0.18f, 0.36f, 0.14f) },
+            "fraxinus" => new LeafSpec { H = 0.75f, slender = 22f, fork = 0.35f, crownBase = 0.3f, width = 0.8f, clumps = 20, blob = 0.3f, core = 0.8f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.45f, 0.70f, 0.36f) },
+            "brachychiton" => new LeafSpec { H = 0.65f, slender = 16f, fork = 0.25f, crownBase = 0.2f, width = 0.78f, /* (mi-g4) photos: pyramidal but fuller crown, W/H ~0.7-0.8 in the open */ shape = 1, leader = true, clumps = 16, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "liriodendron" => new LeafSpec { H = 0.8f, slender = 20f, fork = 0.25f, crownBase = 0.28f, width = 0.6f, shape = 1, leader = true, clumps = 16, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.34f, 0.52f, 0.24f) },
+            "sapindopsis" => new LeafSpec { H = 0.45f, fork = 0.25f, crownBase = 0.2f, width = 0.79f, bark = new Color(0.36f, 0.27f, 0.19f), leafC = new Color(0.42f, 0.61f, 0.29f) },
+            "carya" => new LeafSpec { H = 0.75f, slender = 22f, fork = 0.4f, crownBase = 0.3f, width = 0.7f, clumps = 20, blob = 0.3f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.42f, 0.63f, 0.31f) },
+            "durio" => new LeafSpec { H = 0.8f, slender = 20f, fork = 0.35f, crownBase = 0.33f, width = 0.8f, clumps = 16, blob = 0.34f, buttress = 0.4f, bark = new Color(0.62f, 0.52f, 0.42f), leafC = new Color(0.41f, 0.59f, 0.30f) },
+            "betula" => new LeafSpec { H = 0.7f, slender = 30f, fork = 0.3f, crownBase = 0.2f, width = 0.48f, clumps = 26, blob = 0.25f, core = 0.35f, droop = 0.3f, leader = true, bark = new Color(0.86f, 0.85f, 0.8f), leafC = new Color(0.41f, 0.54f, 0.26f) },
+            "populus_tremuloides" => new LeafSpec { H = 0.7f, slender = 30f, fork = 0.4f, crownBase = 0.45f, width = 0.41f, shape = 4, clumps = 22, blob = 0.26f, core = 0.3f, leader = true, bark = new Color(0.76f, 0.76f, 0.66f), leafC = new Color(0.38f, 0.56f, 0.22f) },
+            "salix_alba" => new LeafSpec { slender = 12f, fork = 0.28f, crownBase = 0.25f, width = 0.98f, clumps = 16, blob = 0.32f, droop = 0.3f, lean = 0.04f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.59f, 0.64f, 0.47f) },
             "jacaranda" => new LeafSpec { fork = 0.3f, crownBase = 0.35f, width = 1.2f, shape = 5, core = 0.3f, clumps = 18, blob = 0.24f, limbs = 6, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "bauhinia" => new LeafSpec { H = 0.45f, slender = 14f, fork = 0.22f, crownBase = 0.22f, width = 1.2f, shape = 0, squash = 0.7f, clumps = 17, blob = 0.3f, droop = 0.1f, lean = 0.04f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "bauhinia" => new LeafSpec { H = 0.45f, slender = 14f, fork = 0.22f, crownBase = 0.22f, width = 1.27f, shape = 0, squash = 0.7f, clumps = 17, blob = 0.3f, droop = 0.1f, lean = 0.04f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.34f, 0.51f, 0.23f) },
             "parrotia" => new LeafSpec { H = 0.4f, fork = 0.12f, crownBase = 0.05f, width = 1.6f, stems = 4, clumps = 22, blob = 0.28f, squash = 0.65f, bark = new Color(0.62f, 0.52f, 0.42f), leafC = new Color(0.28f, 0.48f, 0.18f) },
             "butea" => new LeafSpec { H = 0.5f, slender = 10f, fork = 0.3f, crownBase = 0.3f, width = 1.1f, shape = 5, core = 0.5f, clumps = 15, blob = 0.28f, lean = 0.1f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "wisteria" => new LeafSpec { H = 0.35f, fork = 0.3f, crownBase = 0.3f, width = 1.2f, shape = 3, stems = 2, clumps = 16, blob = 0.3f, droop = 0.45f, perClump = 5, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "castanea" => new LeafSpec { slender = 12f, fork = 0.25f, crownBase = 0.18f, width = 0.97f, limbs = 6, clumps = 16, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.26f, 0.46f, 0.17f) },
-            "pterocarya" => new LeafSpec { slender = 12f, fork = 0.25f, crownBase = 0.22f, width = 1.3f, stems = 2, limbs = 7, clumps = 16, blob = 0.33f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "sclerocarya" => new LeafSpec { slender = 10f, fork = 0.35f, crownBase = 0.4f, width = 1.4f, shape = 3, squash = 0.6f, core = 0.6f, clumps = 17, blob = 0.3f, limbs = 7, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
-            "brachystegia" => new LeafSpec { fork = 0.3f, crownBase = 0.32f, width = 1.3f, shape = 3, clumps = 22, blob = 0.28f, squash = 0.6f, core = 0.8f, lean = 0.04f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.32f, 0.50f, 0.20f) },
-            "kigelia" => new LeafSpec { slender = 10f, fork = 0.3f, crownBase = 0.3f, width = 1.45f, squash = 0.65f, limbs = 7, clumps = 18, blob = 0.32f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.22f, 0.42f, 0.16f) },
-            "olea" => new LeafSpec { H = 0.4f, slender = 6f, fork = 0.22f, crownBase = 0.2f, width = 1.35f, clumps = 20, blob = 0.3f, lean = 0.05f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.42f, 0.50f, 0.36f) },
-            "metrosideros" => new LeafSpec { H = 0.45f, fork = 0.18f, crownBase = 0.15f, width = 1.5f, stems = 4, clumps = 22, blob = 0.32f, squash = 0.85f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.18f, 0.36f, 0.14f) },
+            "wisteria" => new LeafSpec { H = 0.35f, fork = 0.3f, crownBase = 0.47f, width = 1.2f, shape = 3, stems = 2, clumps = 16, blob = 0.3f, droop = 0.45f, perClump = 5, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.28f, 0.48f, 0.18f) },
+            "castanea" => new LeafSpec { slender = 12f, fork = 0.25f, crownBase = 0.18f, width = 1.03f, limbs = 6, clumps = 16, blob = 0.36f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.39f, 0.58f, 0.29f) },
+            "pterocarya" => new LeafSpec { slender = 12f, fork = 0.25f, crownBase = 0.22f, width = 1.3f, stems = 2, limbs = 7, clumps = 16, blob = 0.33f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.41f, 0.57f, 0.29f) },
+            "sclerocarya" => new LeafSpec { slender = 10f, fork = 0.35f, crownBase = 0.49f, width = 1.33f, shape = 3, squash = 0.6f, core = 0.6f, clumps = 17, blob = 0.3f, limbs = 7, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.37f, 0.53f, 0.28f) },
+            "brachystegia" => new LeafSpec { fork = 0.3f, crownBase = 0.47f, width = 1.37f, shape = 3, clumps = 22, blob = 0.28f, squash = 0.6f, core = 0.8f, lean = 0.04f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.37f, 0.53f, 0.27f) },
+            "kigelia" => new LeafSpec { slender = 10f, fork = 0.3f, crownBase = 0.23f, width = 1.33f, squash = 0.65f, limbs = 7, clumps = 18, blob = 0.32f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.40f, 0.64f, 0.29f) },
+            "olea" => new LeafSpec { H = 0.4f, slender = 6f, fork = 0.22f, crownBase = 0.2f, width = 1.49f, clumps = 20, blob = 0.3f, lean = 0.05f, bark = new Color(0.45f, 0.43f, 0.4f), leafC = new Color(0.60f, 0.67f, 0.51f) },
+            "metrosideros" => new LeafSpec { H = 0.45f, fork = 0.18f, crownBase = 0.15f, width = 1.6f, stems = 4, clumps = 22, blob = 0.32f, squash = 0.85f, bark = new Color(0.34f, 0.31f, 0.28f), leafC = new Color(0.18f, 0.36f, 0.14f) },
             _ => null,
         };
 
@@ -2454,19 +2454,13 @@ namespace NaturalHistory.World
             }
         }
 
-        static void AddBroadleafTree(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, LeafSpec q)
+        // The foot and stems shared by the broadleaf builders: a baobab's barrel, mangrove stilts and
+        // breathing roots, the stem(s) up to the fork (or to the top, for a leader), and fruit borne on
+        // the trunk; returns the fork points
+        static System.Collections.Generic.List<Vector3> BroadleafFoot(Builder b, System.Random rng, Vector3 root, float H, float rb, float R, Vector3 cc,
+                                                                       LeafSpec q, PlantDefinition plant, Color bark)
         {
             var up = Vector3.up;
-            float H = s * q.H * Range(rng, 0.9f, 1.1f);
-            float tallK = TallOf(plant), wideK = WideOf(plant);
-            float rb = H * tallK / q.slender / wideK * 0.5f;
-            var bark = Shade(rng, q.bark, 0.06f);
-            var leaf = L(Color.Lerp(q.leafC, q.leafC * 1.25f, Range(rng, 0f, 0.3f)));
-            if (q.bloom && TryColor(plant.blossom, out var bloomC)) leaf = Color.Lerp(bloomC, bloomC * 1.1f, Range(rng, 0f, 0.4f));
-            float R = q.width * H * tallK / wideK * 0.5f;           // crown half-width, drawn
-            float c0 = q.crownBase * H, c1 = H;                       // crown bottom and top
-            var leanDir = new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)).normalized;
-            var cc = root + leanDir * q.lean * H;                     // the crown's axis foot
             if (q.bottle)
             {
                 // baobab: a vast barrel trunk swelling below the middle, a short squat crown of stubby limbs
@@ -2519,6 +2513,23 @@ namespace NaturalHistory.World
                         Bead(b, at + o * rb * 0.3f + up * rb * 0.6f, Vector3.one * rb * 0.3f, tb * Range(rng, 0.9f, 1.1f), o);
                 }
             }
+            return forks;
+        }
+
+        static void AddBroadleafTree(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, LeafSpec q)
+        {
+            var up = Vector3.up;
+            float H = s * q.H * Range(rng, 0.9f, 1.1f);
+            float tallK = TallOf(plant), wideK = WideOf(plant);
+            float rb = H * tallK / q.slender / wideK * 0.5f;
+            var bark = Shade(rng, q.bark, 0.06f);
+            var leaf = L(Color.Lerp(q.leafC, q.leafC * 1.25f, Range(rng, 0f, 0.3f)));
+            if (q.bloom && TryColor(plant.blossom, out var bloomC)) leaf = Color.Lerp(bloomC, bloomC * 1.1f, Range(rng, 0f, 0.4f));
+            float R = q.width * H * tallK / wideK * 0.5f;           // crown half-width, drawn
+            float c0 = q.crownBase * H, c1 = H;                       // crown bottom and top
+            var leanDir = new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)).normalized;
+            var cc = root + leanDir * q.lean * H;                     // the crown's axis foot
+            var forks = BroadleafFoot(b, rng, root, H, rb, R, cc, q, plant, bark);
             // the limbs: each aims at a point on the envelope, branching toward clump sites near it
             float a0 = Range(rng, 0f, Mathf.PI * 2f);
             var ends = new System.Collections.Generic.List<Vector3>();
@@ -3049,7 +3060,7 @@ namespace NaturalHistory.World
             }
         }
     
-        // ---- Broadleaf crowns of leaf-cluster cards (pilot) ----
+        // ---- Broadleaf crowns of leaf-cluster cards (every LeafSpec tree but acacia, baobab and the mangroves) ----
         // Instead of merged foliage masses: a visible branch framework (scaffold limbs from the fork,
         // each forking twice toward the crown's edge) carrying many leaf-cluster cards - lobed,
         // two-sided rosettes of leaves - at the twig ends and along the outer twigs, each at its own
@@ -3068,42 +3079,50 @@ namespace NaturalHistory.World
             float rb = H * tallK / q.slender / wideK * 0.5f;
             var bark = Shade(rng, q.bark, 0.06f);
             var leaf = L(Color.Lerp(q.leafC, q.leafC * 1.2f, Range(rng, 0f, 0.3f)));
+            if (q.bloom && TryColor(plant.blossom, out var bloomC)) leaf = Color.Lerp(bloomC, bloomC * 1.1f, Range(rng, 0f, 0.4f));
             float R = q.width * H * tallK / wideK * 0.5f;
             float c0 = q.crownBase * H, c1 = H;
-            var cc = root;
-            float fh = q.fork * H * Range(rng, 0.92f, 1.08f);
-            // the bole, flared at the foot, running a little into the crown
-            LoftTrunk(b, rng, root - up * 0.01f * H, fh * 1.08f, new[] { 0f, 0.04f, 0.15f, 0.6f, 1f },
-                      new[] { rb * 1.25f, rb * 1.05f, rb, rb * 0.9f, rb * 0.75f }, 9, 6, 0.04f, 5, 0.3f + q.buttress, 0.08f, Vector3.zero, bark);
-            var fork = root + up * fh;
+            var leanDir = new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)).normalized;
+            var cc = root + leanDir * q.lean * H;                     // the crown's axis foot
+            // the bole(s), flared at the foot, running a little into the crown (or to the top: leader)
+            var forks = BroadleafFoot(b, rng, root, H, rb, R, cc, q, plant, bark);
             // the framework: scaffold limbs to the envelope, each forking twice; the twig ends collected
             var tips = new System.Collections.Generic.List<(Vector3 p, Vector3 d)>();
             float a0 = Range(rng, 0f, Mathf.PI * 2f);
-            int limbs = Mathf.Max(4, q.limbs);
+            int limbs = Mathf.Max(4, q.limbs) + (q.leader ? 2 : 0);
             for (int i = 0; i < limbs; i++)
             {
                 float a = a0 + i * 2.39996f;
                 var o = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                var from = forks[i % forks.Count] + up * Range(rng, -0.04f, 0.06f) * H;
                 float u = Mathf.Lerp(0.3f, 0.8f, (i + 0.5f) / limbs) + Range(rng, -0.08f, 0.08f);
+                if (q.leader) // tiers of limbs off the running trunk, rising a little to the envelope
+                {
+                    float t = Mathf.Lerp(q.fork, 0.85f, (i + 0.5f) / limbs);
+                    from = root + (cc - root) * t + up * t * H;
+                    u = Mathf.Clamp01((t * H - c0) / (c1 - c0) + 0.08f);
+                }
                 var target = cc + up * Mathf.Lerp(c0, c1, u) + o * Envelope(q.shape, u) * R * Range(rng, 0.55f, 0.7f);
-                var from = fork + up * Range(rng, -0.04f, 0.06f) * H;
                 var mid = Vector3.Lerp(from, target, 0.55f) + up * (target - from).magnitude * 0.1f;
-                float lr = rb * 0.55f;
+                float lr = rb * (q.leader ? 0.32f : 0.55f) * Mathf.Sqrt(q.stems > 1 ? 0.7f : 1f);
                 AddLimb(b, from, mid, lr, lr * 0.72f, bark);
                 AddLimb(b, mid, target, lr * 0.72f, lr * 0.45f, bark);
                 CardFork(b, rng, target, (target - mid).normalized, (target - from).magnitude * 0.45f, lr * 0.45f, 2, bark, tips, cc, up, c0, c1, R, q.shape);
             }
             // the cards: a cluster at every twig end, and more filling the envelope's outer shell
-            float card = R * 0.2f;
+            // (smaller cards for fine-leaved crowns; hanging lower on weeping ones)
+            float card = Mathf.Max(R, Mathf.Sqrt(R * (c1 - c0) * 0.5f)) * 0.2f * Mathf.Clamp(q.blob / 0.34f, 0.7f, 1.1f); // (narrow crowns: by their height too)
             float yLo = root.y + c0, yHi = root.y + c1;
             void Card(Vector3 at, Vector3 outward, float size)
             {
+                at -= up * q.droop * size * 1.2f;
                 float hgt = Mathf.InverseLerp(yLo, yHi, at.y);
                 var flat = new Vector3(at.x - cc.x, 0f, at.z - cc.z);
                 float uu = Mathf.Clamp01((at.y - yLo) / Mathf.Max(1e-4f, yHi - yLo));
                 float er = Mathf.Max(1e-4f, Envelope(q.shape, uu) * R);
                 float outer = Mathf.Clamp01(flat.magnitude / er);                    // 0 inside .. 1 at the edge
-                float light = Mathf.Lerp(0.6f, 1.4f, 0.55f * outer + 0.45f * hgt);  // depth: inside and below dark
+                float light = q.bloom ? Mathf.Lerp(0.85f, 1.08f, 0.55f * outer + 0.45f * hgt)  // pale blossom stays pale
+                                      : Mathf.Lerp(0.6f, 1.4f, 0.55f * outer + 0.45f * hgt); // depth: inside and below dark
                 var n = (outward * 0.7f + up * Range(rng, 0.2f, 1f) + new Vector3(Range(rng, -0.6f, 0.6f), 0f, Range(rng, -0.6f, 0.6f))).normalized;
                 LeafCard(b, rng, at, n, size, leaf * light * Range(rng, 0.9f, 1.1f), q.droop);
             }
@@ -3113,18 +3132,28 @@ namespace NaturalHistory.World
                 Card(p + d * card * 0.3f, outward, card * Range(rng, 0.8f, 1.25f));
                 Card(p - d * card * 0.4f + Vector3.Cross(d, up).normalized * card * 0.5f, outward, card * Range(rng, 0.6f, 1f));
             }
-            int fill = Mathf.RoundToInt(q.clumps * 32f);
+            // as many cards whatever the crown's size (they scale with it): the same leafiness, and a
+            // tile of three or four trees stays near the oak's triangle count
+            int fill = Mathf.Max(200, Mathf.RoundToInt(Mathf.Clamp(q.clumps, 15, 17) * 32f) + 48 - 2 * tips.Count);
+            float inner = Mathf.Lerp(0.6f, 0.3f, Mathf.Clamp01(q.core));       // see-through crowns: cards on the shell only
             for (int i = 0; i < fill; i++)
             {
                 float u = Mathf.Pow(Range(rng, 0f, 1f), 0.8f);
                 float a = Range(rng, 0f, Mathf.PI * 2f);
                 var o = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
-                float er = Envelope(q.shape, u) * R * Mathf.Sqrt(Range(rng, 0.3f, 1f));
+                float er = Envelope(q.shape, u) * R * Mathf.Sqrt(Range(rng, inner, 1f));
                 var at = cc + up * Mathf.Lerp(c0, c1, u) + o * er;
+                if (q.shape == 5 && i % 2 == 0) // open, clumped crowns (eucalypts, coral trees): tufts round the twig ends, sky between
+                {
+                    var tp = tips[rng.Next(tips.Count)].p;
+                    at = tp + new Vector3(Range(rng, -1f, 1f), Range(rng, -0.4f, 0.6f), Range(rng, -1f, 1f)) * R * 0.2f;
+                    o = new Vector3(at.x - cc.x, 0f, at.z - cc.z).normalized;
+                    u = Mathf.InverseLerp(yLo, yHi, at.y);
+                }
                 // a twig from the nearest twig end, so no card floats
                 var near = tips[0].p;
                 foreach (var t in tips) if ((t.p - at).sqrMagnitude < (near - at).sqrMagnitude) near = t.p;
-                if (i % 4 == 0 && (near - at).sqrMagnitude > card * card) Stick(b, near, at, rb * 0.05f, bark);
+                if (i % 6 == 0 && (near - at).sqrMagnitude > 2.25f * card * card) Stick(b, near, at, rb * 0.05f, bark); // (few: many read as cobweb)
                 Card(at, (o + up * (u - 0.3f)).normalized, card * Range(rng, 0.7f, 1.3f));
             }
         }

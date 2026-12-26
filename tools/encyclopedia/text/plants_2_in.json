@@ -1389,19 +1389,6 @@
   "description": "Slimy green mats carpeting lake beds."
  },
  {
-  "id": "mastopora",
-  "commonName": "Mastopora",
-  "scientificName": "Mastopora",
-  "group": "Green alga",
-  "firstAge": "Ordovician",
-  "lastAge": "Silurian",
-  "layer": "under",
-  "terrains": [
-   "Seabed"
-  ],
-  "description": "A dasyclad alga shaped like a knobbly ball."
- },
- {
   "id": "vermiporella",
   "commonName": "Vermiporella",
   "scientificName": "Vermiporella",

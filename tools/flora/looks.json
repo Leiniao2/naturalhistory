@@ -1743,14 +1743,6 @@
   "basis": "inferred",
   "why": "inferred from Fagaceae (Castanea/Quercus): broad rounded crown"
  },
- "duisbergia": {
-  "tall": 1.0,
-  "wide": 1.2,
-  "pose": "",
-  "accent": "",
-  "basis": "known",
-  "why": "Stout, thick trunk densely leafy; broad and squat"
- },
  "durio": {
   "tall": 1.1,
   "wide": 1.0,
@@ -3350,14 +3342,6 @@
   "accent": "",
   "basis": "known",
   "why": "Dense tangled filament tufts"
- },
- "mastopora": {
-  "tall": 1.1,
-  "wide": 1.0,
-  "pose": "",
-  "accent": "",
-  "basis": "known",
-  "why": "Subspherical to ovoid knobbly calcified thallus"
  },
  "matonia": {
   "tall": 1.0,

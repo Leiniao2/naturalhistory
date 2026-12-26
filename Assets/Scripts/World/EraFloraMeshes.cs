@@ -364,7 +364,7 @@ namespace NaturalHistory.World
             maxBlobDetail = 0;
             void Plant(PlantDefinition plant, int min, int max, float gap, float scale)
             {
-                var spots = HexScatter(rng, Denser(rng.Next(min, max + 1)), apothem * 0.96f, gap * size * LandGap * Mathf.Sqrt(HerbScale) * Mathf.Lerp(1f, AgeSize, 0.5f) / Mathf.Max(AgeDensity, 1f), taken);
+                var spots = HexScatter(rng, Denser(rng.Next(min, max + 1)), apothem * 0.96f, (plant.form == "Shrub" ? Mathf.Max(gap, 0.5f * plant.size * scale) : gap) * size * LandGap * Mathf.Sqrt(HerbScale) * Mathf.Lerp(1f, AgeSize, 0.5f) / Mathf.Max(AgeDensity, 1f), taken);
                 taken.AddRange(spots);
                 foreach (var p in spots)
                 {

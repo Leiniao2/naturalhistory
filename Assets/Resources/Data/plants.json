@@ -5934,26 +5934,6 @@
    "description": "Freshwater microbial mats are slimy carpets of cyanobacteria and other microbes that coat the beds of lakes, ponds and springs. They are layered by light: green photosynthesisers on top, often purple sulphur bacteria below and bacteria that need no oxygen at the bottom, all bound in sticky slime that traps silt. Such mats lived in fresh water long before plants, as fossil lake beds about a billion years old in Scotland show, and they persist today wherever grazers are scarce, as under the ice of Antarctic lakes."
   },
   {
-   "id": "mastopora",
-   "commonName": "Mastopora",
-   "scientificName": "Mastopora",
-   "group": "Dasyclad",
-   "firstAge": "Ordovician",
-   "lastAge": "Silurian",
-   "layer": "under",
-   "terrains": [
-    "Seabed"
-   ],
-   "forests": [],
-   "form": "Bubble",
-   "tall": 1.1,
-   "wide": 1.0,
-   "lookBasis": "known",
-   "tint": "#7A9A60",
-   "size": 0.9,
-   "description": "Mastopora is a fossil dasyclad, a green alga of the order Dasycladales, from the Ordovician and Silurian seas of North America and the Baltic region. Its body was a hollow ball or club a few centimetres across, built around a central stalk from which whorls of short branches radiated; their tips pressed together into a honeycomb of six-sided cells on the surface, and the whole was coated in lime. It is often confused with the similar-looking receptaculitids, and its knobbly balls are common in some Ordovician limestones."
-  },
-  {
    "id": "vermiporella",
    "commonName": "Vermiporella",
    "scientificName": "Vermiporella",
@@ -18051,28 +18031,6 @@
    "tint": "#88B060",
    "size": 1.1,
    "description": "Colpodexylon is an extinct herbaceous clubmoss (lycopsid) known from compression fossils in Middle and Late Devonian rocks, first described from New York State and later reported from other continents. Its stems, up to a few centimetres thick, were densely covered with spirally arranged leaves, each splitting near its tip into three slender prongs, as the name trifurcatum says. Spore sacs sat on the upper surface of fertile leaves among the sterile ones. It belongs to the early clubmosses that preceded the giant scale trees of the coal swamps."
-  },
-  {
-   "id": "duisbergia",
-   "commonName": "Duisbergia",
-   "scientificName": "Duisbergia mirabilis",
-   "group": "Cladoxylopsid",
-   "firstAge": "Devonian",
-   "lastAge": "Devonian",
-   "layer": "ground",
-   "terrains": [
-    "Wetland",
-    "Mossland"
-   ],
-   "forests": [],
-   "form": "Clubmoss",
-   "shape": "Column",
-   "tall": 1.0,
-   "wide": 1.2,
-   "lookBasis": "known",
-   "tint": "#88A858",
-   "size": 1.5,
-   "description": "Duisbergia mirabilis is a puzzling extinct plant from Middle Devonian rocks of the Rhineland in Germany, known from compression fossils. It was an unbranched, stout trunk up to about two metres tall, swollen at the base and densely set on its upper part with short, strap-like leaves, looking somewhat like a leafy column. It was long placed with the lycopsids, but in 2013 its \u2018leaves\u2019 were shown to be the stubs of shed branches and its trunks to carry the branches of Calamophyton, a cladoxylopsid related to the forerunners of ferns and horsetails. Its name, \u2018mirabilis\u2019, means \u2018wonderful\u2019, for its strange build."
   },
   {
    "id": "barinophyton",

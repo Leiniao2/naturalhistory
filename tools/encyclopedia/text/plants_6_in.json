@@ -1381,20 +1381,6 @@
   "description": "Clubmoss with three-forked leaves, from the Middle Devonian of New York."
  },
  {
-  "id": "duisbergia",
-  "commonName": "Duisbergia",
-  "scientificName": "Duisbergia mirabilis",
-  "group": "Lycopsid",
-  "firstAge": "Devonian",
-  "lastAge": "Devonian",
-  "layer": "ground",
-  "terrains": [
-   "Wetland",
-   "Mossland"
-  ],
-  "description": "Odd unbranched Middle Devonian plant: a stout trunk densely set with leaves."
- },
- {
   "id": "barinophyton",
   "commonName": "Barinophyton",
   "scientificName": "Barinophyton citrulliforme",
