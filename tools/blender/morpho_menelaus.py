@@ -30,7 +30,9 @@ import nh_co_land_quad as q  # noqa: E402
 import monarch_butterfly as mo  # noqa: E402
 from mathutils import Vector, Matrix  # noqa: E402
 
-NAME = "MorphoMenelaus"
+FEMALE = "--female" in sys.argv   # femaleModel: the blue cut back by broad black borders with white and orange spots
+NAME = "MorphoMenelausFemale" if FEMALE else "MorphoMenelaus"
+ORANGE = q.srgb(0.92, 0.52, 0.12)
 C = q.srgb
 BLUE_DEEP = C(0.08, 0.40, 0.92)      # metallic blue at the wing edges
 BLUE = C(0.18, 0.60, 1.00)           # the bright sheen mid-wing
@@ -109,13 +111,19 @@ def forewing():
         parts.append((bm, CREAM))
     # upper side: black border (costa, apex, outer margin), metallic blue field, white apex dots
     parts.append(layer(FOREWING, 0, BORDER))
-    blue = mo.inset(FOREWING, (0.03, 0.06), 0.90)
+    k = 0.66 if FEMALE else 1.0
+    blue = mo.inset(FOREWING, (0.03, 0.06), 0.90 * k)
     parts.append(layer(blue, 1, BLUE_DEEP))
-    parts.append(layer(mo.inset(FOREWING, (0.03, 0.06), 0.72), 2, BLUE))
-    parts.append(layer(mo.inset(FOREWING, (0.03, 0.06), 0.45), 3, BLUE_BRIGHT))
+    parts.append(layer(mo.inset(FOREWING, (0.03, 0.06), 0.72 * k), 2, BLUE))
+    parts.append(layer(mo.inset(FOREWING, (0.03, 0.06), 0.45 * k), 3, BLUE_BRIGHT))
     for c, r in (((0.565, -0.290), 0.009), ((0.595, -0.245), 0.008), ((0.600, -0.195), 0.007),
                  ((0.540, -0.300), 0.007)):
         parts.append(disc(c, r, 4, WHITE))
+    if FEMALE:  # a row of white spots across the broad black border, orange dots along the margin
+        for c in ((0.45, -0.24), (0.50, -0.19), (0.52, -0.12), (0.50, -0.05), (0.45, 0.02)):
+            parts.append(disc(c, 0.014, 4, WHITE))
+        for c in ((0.58, -0.14), (0.56, -0.07), (0.52, 0.0), (0.46, 0.06)):
+            parts.append(disc(c, 0.009, 4, ORANGE))
     return parts
 
 
@@ -130,9 +138,13 @@ def hindwing():
     nh.transform(bm, Matrix.Translation((0, 0, -(3 * 0.0012 + T * 0.5))))
     parts.append((bm, CREAM))
     parts.append(layer(HINDWING, 0, BORDER))
-    parts.append(layer(mo.inset(HINDWING, (0.03, 0.02), 0.93), 1, BLUE_DEEP))
-    parts.append(layer(mo.inset(HINDWING, (0.03, 0.02), 0.76), 2, BLUE))
-    parts.append(layer(mo.inset(HINDWING, (0.03, 0.02), 0.45), 3, BLUE_BRIGHT))
+    k = 0.68 if FEMALE else 1.0
+    parts.append(layer(mo.inset(HINDWING, (0.03, 0.02), 0.93 * k), 1, BLUE_DEEP))
+    parts.append(layer(mo.inset(HINDWING, (0.03, 0.02), 0.76 * k), 2, BLUE))
+    parts.append(layer(mo.inset(HINDWING, (0.03, 0.02), 0.45 * k), 3, BLUE_BRIGHT))
+    if FEMALE:
+        for c in ((0.38, 0.10), (0.40, 0.20), (0.37, 0.29), (0.30, 0.36), (0.21, 0.39)):
+            parts.append(disc(c, 0.012, 4, ORANGE))
     return parts
 
 
@@ -178,5 +190,22 @@ def build():
     return mb.to_object(NAME, roughness=0.35)
 
 
-if __name__ == "__main__":
+# The caterpillar (species.json forms "caterpillar"): red-brown with bright yellow-green patches
+# on the back, covered in irritant bristles (Wikipedia), final instar ~7-8 cm against the adult's
+# ~13 cm span (the model's span is ~1.22 units, so ~0.70 units long); a forked tail; reddish
+# hairy head.
+RED_BROWN, LIME = (0.45, 0.16, 0.08), (0.62, 0.86, 0.18)
+LARVA = dict(length=0.70, segs=12, rings_per_seg=4, half_w=0.048, height=0.9, groove=0.92,
+             width=((0.0, 0.70), (0.12, 0.92), (0.5, 1.0), (0.85, 0.85), (1.0, 0.45)),
+             col=RED_BROWN, band=(0.30, 0.10, 0.05), belly=(0.35, 0.22, 0.14),
+             spots=((0.0, LIME, 0.75),), spot_seg_list=(3, 4, 7, 8),
+             head_r=0.034, head_col=(0.50, 0.20, 0.10), antennae=0.006, legs=0.025, leg_col=(0.25, 0.10, 0.05),
+             prolegs=(5, 6, 7, 8, 11), setae=5, seta_len=0.05, seta_col=(0.70, 0.40, 0.22), gloss=0.3,
+             filaments=((11, 0.05, RED_BROWN),))
+
+
+if __name__ == "__main__" and "--larva" in sys.argv:
+    import nh_b3_insects_living_kit as lk
+    nh.run(lambda: lk.larva(LARVA, "MorphoMenelausCaterpillar"), "MorphoMenelausCaterpillar", **lk.GROUND_VIEWS)
+elif __name__ == "__main__":
     nh.run(build, NAME, background=(0.30, 0.42, 0.30), views=((35, 30), (0, 75), (-90, 10), (180, -35)))

@@ -36,8 +36,8 @@ ORANGE = (0.95, 0.42, 0.10)
 CREAM = (0.96, 0.92, 0.78)
 PINK = (0.95, 0.55, 0.62)
 BLUE = (0.10, 0.42, 0.82)
-EYE = (0.78, 0.66, 0.74)
-EYE_BAND = (0.30, 0.22, 0.30)
+EYE = (0.50, 0.70, 0.60)          # greenish compound eye (photos)
+EYE_BAND = (0.12, 0.16, 0.15)
 
 HEAD_Y, CARA_Y1, THOR_Y1, ABD_Y1 = -0.44, -0.16, -0.02, 0.36
 SEGS = 5
@@ -129,17 +129,17 @@ def raptorial(mb, sx):
 
 def eye(mb, sx):
     stalk0 = Vector((sx * 0.018, HEAD_Y - 0.01, 0.04))
-    stalk1 = Vector((sx * 0.04, HEAD_Y - 0.05, 0.10))
-    mb.add(kit.limb([stalk0, stalk0.lerp(stalk1, 0.5), stalk1], [0.014, 0.012, 0.016], sides=10), BLUE)
-    c = stalk1 + Vector((sx * 0.005, -0.005, 0.03))
+    stalk1 = Vector((sx * 0.036, HEAD_Y - 0.045, 0.082))
+    mb.add(kit.limb([stalk0, stalk0.lerp(stalk1, 0.5), stalk1], [0.012, 0.010, 0.013], sides=10), BLUE)
+    c = stalk1 + Vector((sx * 0.004, -0.004, 0.022))
 
     def col(co, n, c=c):
         dz = co.z - c.z
-        if abs(dz) < 0.007:
+        if abs(dz) < 0.0045:
             return EYE_BAND       # the mid-band of the eye
-        return nh.lerp(EYE, (0.60, 0.48, 0.62), 0.4 * nh.smoothstep(0.0, -0.03, dz))
-    mb.add(nh.ellipsoid(tuple(c), (0.032, 0.03, 0.04), subdivisions=3), col)
-    mb.add(nh.ellipsoid(tuple(c + Vector((sx * 0.01, -0.024, 0.0))), (0.008, 0.006, 0.005), subdivisions=1), (0.05, 0.03, 0.05))
+        return nh.lerp(EYE, (0.36, 0.52, 0.50), 0.4 * nh.smoothstep(0.0, -0.02, dz))
+    mb.add(nh.ellipsoid(tuple(c), (0.02, 0.022, 0.028), subdivisions=3), col)
+    mb.add(nh.ellipsoid(tuple(c + Vector((sx * 0.007, -0.017, 0.0))), (0.005, 0.004, 0.004), subdivisions=1), (0.05, 0.03, 0.05))
 
 
 def antennae(mb, sx):

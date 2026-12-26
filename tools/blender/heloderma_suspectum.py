@@ -68,11 +68,11 @@ def body_parts():
     parts.append(nh.tube(pts, rr, sides=22, scale_xy=(1.0, 0.80)))
     parts.append(nh.uv_ellipsoid((0, -0.12, 0.10), (0.15, 0.36, 0.08), 20, 12))       # sagging belly
     # broad, blunt head: wide flat skull, heavy jaw muscles, rounded snout
-    parts.append(nh.uv_ellipsoid((0, -0.62, 0.125), (0.085, 0.13, 0.062), 22, 12,
+    parts.append(nh.uv_ellipsoid((0, -0.62, 0.125), (0.10, 0.13, 0.064), 22, 12,
                                  deform=lambda v: 1.0 - 0.15 * max(0.0, v.z) ** 2))
-    parts.append(nh.uv_ellipsoid((0, -0.715, 0.112), (0.062, 0.06, 0.045), 16, 10))
+    parts.append(nh.uv_ellipsoid((0, -0.715, 0.112), (0.074, 0.062, 0.047), 16, 10))
     for sx in (1, -1):
-        parts.append(nh.uv_ellipsoid((sx * 0.05, -0.56, 0.115), (0.052, 0.08, 0.055), 14, 10))   # jowls
+        parts.append(nh.uv_ellipsoid((sx * 0.058, -0.56, 0.113), (0.064, 0.085, 0.058), 14, 10))   # jowls
     parts.append(nh.uv_ellipsoid((0, -0.58, 0.08), (0.08, 0.11, 0.04), 14, 8))                  # throat
     # short, sprawled, stout legs
     for sx in (1, -1):
@@ -110,7 +110,7 @@ def is_leg(co):
     return d > body_radius(s) * 1.18 and S_HEAD < s < S_TAIL + 0.12 and co.z < 0.16
 
 
-def net(co, k=12.0):
+def net(co, k=21.0):
     """Reticulation: ~0 on the black network lines, larger inside the orange rosettes."""
     a = abs(noise.noise(co * k))
     b = abs(noise.noise(co * k * 1.3 + Vector((7.1, 3.3, 1.7))))
@@ -174,7 +174,7 @@ def details(surf):
 
 
 def build():
-    return q.build(NAME, body_parts(), paint, details, voxel=0.021, smooth=3, max_tris=None,
+    return q.build(NAME, body_parts(), paint, details, voxel=0.0165, smooth=3, max_tris=None,
                    contrast=0.25, passes=1, roughness=0.55)
 
 

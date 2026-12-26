@@ -126,16 +126,21 @@ def build():
     # pectoral fins (rounded paddles behind the head bar) and pelvic fins
     for sx in (1, -1):
         x = fish.surface_x(top, bot, width, -0.15, -0.02)
-        base = [(sx * x, -0.15 + 0.01 * u, 0.0 - 0.07 * u) for u in (i / 5 for i in range(6))]
-        edge = [(sx * (x + 0.05), -0.15 + 0.10 + 0.03 * math.sin(math.pi * u), 0.02 - 0.11 * u) for u in (i / 5 for i in range(6))]
-        fish.fin(mb, base, edge, fin_color(lambda co: ORANGE, 0.8), rows=4, th0=0.008, th1=0.003)
+        # a rounded fan: the middle rays longest, the outline a smooth arc (not a slab)
+        us = [i / 10 for i in range(11)]
+        base = [(sx * x, -0.15 + 0.01 * u, 0.0 - 0.07 * u) for u in us]
+        edge = [(sx * (x + 0.02 + 0.03 * math.sin(math.pi * u)), -0.14 + 0.095 * math.sin(math.pi * (0.12 + 0.76 * u)) ** 0.6,
+                 0.012 - 0.09 * u) for u in us]
+        fish.fin(mb, base, edge, fin_color(lambda co: ORANGE, 0.8), rows=5, th0=0.008, th1=0.002)
         bx = fish.surface_x(top, bot, width, -0.10, bot(-0.10) + 0.03) * 0.7
-        base = [(sx * bx, -0.11 + 0.05 * u, bot(-0.11 + 0.05 * u) + 0.02) for u in (i / 3 for i in range(4))]
-        edge = [(sx * (bx + 0.03), -0.05 + 0.05 * u, bot(-0.08) - 0.07 + 0.02 * u) for u in (i / 3 for i in range(4))]
-        fish.fin(mb, base, edge, fin_color(lambda co: ORANGE, 0.75), rows=3, th0=0.008, th1=0.003)
+        us = [i / 7 for i in range(8)]
+        base = [(sx * bx, -0.11 + 0.05 * u, bot(-0.11 + 0.05 * u) + 0.02) for u in us]
+        edge = [(sx * (bx + 0.03), -0.075 + 0.06 * u, bot(-0.08) - 0.02 - 0.05 * math.sin(math.pi * (0.25 + 0.6 * u)) ** 0.7)
+                for u in us]
+        fish.fin(mb, base, edge, fin_color(lambda co: ORANGE, 0.75), rows=4, th0=0.008, th1=0.002)
 
     ex = fish.surface_x(top, bot, width, *EYE)
-    fish.eyes(mb, EYE[0], EYE[1], ex, 0.036, (0.85, 0.42, 0.06))
+    fish.eyes(mb, EYE[0], EYE[1], ex, 0.030, (0.85, 0.42, 0.06))
     # lips
     mb.add(nh.ellipsoid((0.0, SNOUT + 0.008, -0.025), (0.03, 0.018, 0.012), subdivisions=2), (0.85, 0.32, 0.05))
 

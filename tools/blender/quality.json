@@ -2698,6 +2698,114 @@
     },
     "Dicranurus": {
       "detail": "shell"
+    },
+    "MoreliaViridis": {
+      "detail": "scales"
+    },
+    "MoreliaViridisJuvenile": {
+      "detail": "scales"
+    },
+    "GoldenPheasant": {
+      "detail": "skin"
+    },
+    "GoldenPheasantFemale": {
+      "detail": "skin"
+    },
+    "Mandrill": {
+      "detail": "fur"
+    },
+    "MandrillFemale": {
+      "detail": "fur"
+    },
+    "MicrurusFulvius": {
+      "detail": "scales"
+    },
+    "HelodermaSuspectum": {
+      "detail": "scales"
+    },
+    "HexabranchusSanguineus": {
+      "detail": "skin"
+    },
+    "ResplendentQuetzal": {
+      "detail": "skin"
+    },
+    "ResplendentQuetzalFemale": {
+      "detail": "skin"
+    },
+    "ResplendentQuetzalFlight": {
+      "detail": "skin"
+    },
+    "ResplendentQuetzalFlightFemale": {
+      "detail": "skin"
+    },
+    "PteroisVolitans": {
+      "detail": "scales"
+    },
+    "RaggianaBirdOfParadise": {
+      "detail": "skin"
+    },
+    "RaggianaBirdOfParadiseFemale": {
+      "detail": "skin"
+    },
+    "RaggianaBirdOfParadiseFlight": {
+      "detail": "skin"
+    },
+    "RaggianaBirdOfParadiseFlightFemale": {
+      "detail": "skin"
+    },
+    "EuropeanBeeEater": {
+      "detail": "skin"
+    },
+    "EuropeanBeeEaterFlight": {
+      "detail": "skin"
+    },
+    "RainbowLorikeet": {
+      "detail": "skin"
+    },
+    "RainbowLorikeetFlight": {
+      "detail": "skin"
+    },
+    "SalamandraSalamandra": {
+      "detail": "skin"
+    },
+    "SalamandraSalamandraLarva": {
+      "detail": "skin"
+    },
+    "OdontodactylusScyllarus": {
+      "detail": "shell"
+    },
+    "AmphiprionOcellaris": {
+      "detail": "scales"
+    },
+    "SynchiropusSplendidus": {
+      "detail": "skin"
+    },
+    "HapalochlaenaLunulata": {
+      "detail": "skin"
+    },
+    "MetasepiaPfefferi": {
+      "detail": "skin"
+    },
+    "MorphoMenelaus": {
+      "detail": "none"
+    },
+    "MorphoMenelausFemale": {
+      "detail": "none"
+    },
+    "MorphoMenelausCaterpillar": {
+      "detail": "none"
+    },
+    "PhyllobatesTerribilis": {
+      "detail": "skin"
+    },
+    "PhyllobatesTerribilisTadpole": {
+      "detail": "skin"
+    },
+    "MaratusVolans": {
+      "detail": "skin"
+    },
+    "MaratusVolansFemale": {
+      "detail": "skin"
     }
   }
 }

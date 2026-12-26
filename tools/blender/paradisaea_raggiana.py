@@ -30,7 +30,8 @@ import nh_birds_raptors_kit as kit  # noqa: E402
 import nh_co_birds_kit as co  # noqa: E402
 import nh_model as nh  # noqa: E402
 
-NAME = "RaggianaBirdOfParadise"
+FEMALE = "--female" in sys.argv   # femaleModel / femaleFlightModel: drab maroon-brown, no plumes or wires
+NAME = "RaggianaBirdOfParadiseFemale" if FEMALE else "RaggianaBirdOfParadise"
 YELLOW = (0.98, 0.80, 0.18)
 GREEN = (0.04, 0.42, 0.20)        # emerald throat, dark iridescent
 GREEN_HI = (0.10, 0.62, 0.30)
@@ -43,6 +44,11 @@ PLUME_TIP = (0.95, 0.66, 0.48)
 BILL = (0.66, 0.73, 0.80)
 FEET = (0.42, 0.45, 0.52)
 WIRE = (0.20, 0.12, 0.08)
+if FEMALE:  # "comparatively drab maroonish-brown", darker brown face; same grey-blue bill, yellow iris
+    YELLOW = (0.36, 0.20, 0.10)
+    GREEN = (0.16, 0.09, 0.06)
+    GREEN_HI = (0.22, 0.12, 0.08)
+    SHIELD = (0.30, 0.15, 0.08)
 
 
 def head_color(hc, r):
@@ -60,7 +66,7 @@ def head_color(hc, r):
 # ---------------------------------------------------------------- perched display (resting model)
 
 C = Vector((0.0, 0.0, 0.13))
-TILT = math.radians(40)           # leaning forward in display
+TILT = math.radians(20 if FEMALE else 40)   # the male leans forward in display
 PH = Vector((0.0, -0.08, 0.23))
 HR = 0.04
 
@@ -145,8 +151,9 @@ def build():
                                  0.045, thick=0.28, bulge=0.012)
         pos = co.along(pts)
         mb.add(bm, lambda c_, n, pos=pos: nh.lerp(BROWN, (0.22, 0.11, 0.06), nh.smoothstep(0.6, 1.0, pos(c_))))
-    plumes(mb, display=True)
-    tail_wires(mb, C + Vector((0, 0.07, -0.04)), display=True)
+    if not FEMALE:
+        plumes(mb, display=True)
+        tail_wires(mb, C + Vector((0, 0.07, -0.04)), display=True)
     # short tail under the plumes
     tb, _ = co.hanging_tail(C + Vector((0, 0.06, -0.035)), (0, 1, -0.35), 0.09, 0.022, 0.024, thick=0.008)
     mb.add(tb, BROWN)
@@ -197,8 +204,9 @@ def flight_details(mb):
     for sx in (-1, 1):
         kit.bird_eye(mb, H + Vector((sx * 0.03, -0.02, 0.008)), (sx * 0.9, -0.3, 0.15), 0.0072, GREEN,
                      iris=(0.95, 0.85, 0.20))
-    plumes(mb, display=False)
-    tail_wires(mb, Vector((0, 0.15, 0.0)), display=False)
+    if not FEMALE:
+        plumes(mb, display=False)
+        tail_wires(mb, Vector((0, 0.15, 0.0)), display=False)
     kit.feet(mb, (0, 0.04, -0.04), FEET, r=0.006, length=0.032, spread=0.014)
 
 
@@ -212,13 +220,16 @@ WING = dict(   # broad, rounded wings
 )
 
 
+FLIGHT_NAME = "RaggianaBirdOfParadiseFlightFemale" if FEMALE else "RaggianaBirdOfParadiseFlight"
+
+
 def build_flight():
-    return kit.flier(NAME + "Flight", flight_parts, flight_wing, 0.3, WING, flight_details, voxel=0.0045,
+    return kit.flier(FLIGHT_NAME, flight_parts, flight_wing, 0.3, WING, flight_details, voxel=0.0045,
                      max_tris=5000, root_x=0.04)
 
 
 if __name__ == "__main__":
     if "--flight" in sys.argv:
-        nh.run(build_flight, NAME + "Flight", views=((35, 30), (0, 75), (-90, 5)))
+        nh.run(build_flight, FLIGHT_NAME, views=((35, 30), (0, 75), (-90, 5)))
     else:
         nh.run(build, NAME, ground=(0.30, 0.42, 0.22), views=((35, 20), (-90, 6), (-20, 55)))

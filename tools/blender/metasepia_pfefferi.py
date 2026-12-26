@@ -72,8 +72,8 @@ def arm(k, n_arms=8):
     """Arm k: short, broad, flattened, from the arm crown forward in a bunch."""
     a = (k + 0.5) / n_arms * math.tau            # around the y axis, 0 = +x
     ca, sa = math.cos(a), math.sin(a)
-    root = Vector((ca * 0.055, ARM_ROOT_Y, 0.04 + sa * 0.04))
-    out = Vector((ca * 0.35, -1.0, sa * 0.30)).normalized()
+    root = Vector((ca * 0.045, ARM_ROOT_Y, 0.045 + sa * 0.035))
+    out = Vector((ca * 0.16, -1.0, sa * 0.14)).normalized()   # held together in a bunch
     length = 0.13 + 0.03 * max(0.0, sa)           # short arms in a bunch; the dorsal ones a little longer
     pts, radii = [], []
     for i in range(9):
@@ -84,7 +84,7 @@ def arm(k, n_arms=8):
         else:          # dorsal arms curl up and back at the tip
             p += Vector((ca * 0.02 * t, 0.03 * t * t, 0.07 * t * t))
         pts.append(tuple(p))
-        radii.append(0.034 * (1 - 0.6 * t))
+        radii.append(0.026 * (1 - 0.6 * t))
     radii[-1] = 0.008
     flat = (1.7, 0.75) if sa > -0.3 else (1.2, 0.9)
 

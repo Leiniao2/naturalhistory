@@ -31,10 +31,11 @@ RED_DARK = (0.30, 0.05, 0.03)    # the black scale tips peppering the red rings
 
 SPEC = sn.Spec(
     name="MicrurusFulvius",
-    length=2.2, girth=0.046, neck=0.9, neck_at=0.06, tail=0.11, tail_tip=0.25,
-    head_len=0.085, head_w=0.042, head_h=0.03, snout=0.78, flat=0.88,
-    eye_r=0.0095, eye_at=0.33, eye_col=(0.02, 0.02, 0.02), tongue_col=(0.10, 0.06, 0.07),
-    voxel=0.0105, sides=18,
+    # photos: slender, mid-body diameter ~2.5% of the length; small blunt head barely wider than the neck
+    length=2.2, girth=0.028, neck=0.88, neck_at=0.06, tail=0.11, tail_tip=0.25,
+    head_len=0.068, head_w=0.026, head_h=0.019, snout=0.8, flat=0.9,
+    eye_r=0.0052, eye_at=0.33, eye_col=(0.02, 0.02, 0.02), tongue_col=(0.10, 0.06, 0.07),
+    voxel=0.0078, sides=16,
 )
 
 H = SPEC.head_len / SPEC.length        # head end (fraction of the length)
@@ -64,7 +65,7 @@ def paint(co, n, u):
         return YELLOW
     if f < W_BLACK + W_YEL + W_RED:
         # red, peppered with black scale tips (mostly on the back)
-        if noise.noise(co * 70.0) > 0.38 and n.z > -0.2:
+        if noise.noise(co * 150.0) > 0.42 and n.z > -0.2:
             return RED_DARK
         return RED
     return YELLOW

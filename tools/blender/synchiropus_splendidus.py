@@ -157,14 +157,19 @@ def build():
     for sx in (1, -1):
         # fan-shaped pectoral fins, blue with yellow rays
         x = fish.surface_x(top, bot, width, -0.16, -0.01)
-        base = [(sx * x, -0.16 + 0.01 * u, 0.03 - 0.08 * u) for u in (i / 6 for i in range(7))]
-        edge = [(sx * (x + 0.07), -0.16 + 0.10 + 0.04 * math.sin(math.pi * u), 0.07 - 0.15 * u) for u in (i / 6 for i in range(7))]
+        # a rounded fan: middle rays longest, smooth arc outline
+        us = [i / 10 for i in range(11)]
+        base = [(sx * x, -0.16 + 0.01 * u, 0.03 - 0.08 * u) for u in us]
+        edge = [(sx * (x + 0.03 + 0.04 * math.sin(math.pi * u)), -0.15 + 0.12 * math.sin(math.pi * (0.1 + 0.8 * u)) ** 0.6,
+                 0.07 - 0.15 * u) for u in us]
         fish.fin(mb, base, edge, lambda u, v, co: LINE if v > 0.75 else (YELLOW if (u * 6) % 1.0 < 0.22 else TEAL),
-                 rows=4, th0=0.008, th1=0.003)
+                 rows=5, th0=0.008, th1=0.002)
         # big pelvic fins, splayed down and out, for hopping
         bx = fish.surface_x(top, bot, width, -0.2, bot(-0.2) + 0.03) * 0.8
-        base = [(sx * bx, -0.22 + 0.08 * u, bot(-0.22 + 0.08 * u) + 0.02) for u in (i / 4 for i in range(5))]
-        edge = [(sx * (bx + 0.08), -0.16 + 0.09 * u, bot(-0.18) - 0.09 + 0.03 * u) for u in (i / 4 for i in range(5))]
+        us = [i / 8 for i in range(9)]
+        base = [(sx * bx, -0.22 + 0.08 * u, bot(-0.22 + 0.08 * u) + 0.02) for u in us]
+        edge = [(sx * (bx + 0.08), -0.20 + 0.10 * u, bot(-0.18) - 0.02 - 0.08 * math.sin(math.pi * (0.2 + 0.65 * u)) ** 0.7)
+                for u in us]
         fish.fin(mb, base, edge, lambda u, v, co: NAVY if v > 0.8 else FIN_BLUE, rows=4, th0=0.010, th1=0.003)
 
     # big bulging eyes set high: orange-red ring

@@ -110,6 +110,37 @@ def build():
                    contrast=0.3, passes=1, roughness=0.3)
 
 
-if __name__ == "__main__":
+# ---------------------------------------------------------------- the tadpole (species.json form)
+#
+# The male carries the hatchlings on his back to water; the tadpoles are dark grey-brown, a robust
+# oval body with eyes on top-sides and a muscular tail with low fins, ~3 cm before metamorphosis
+# (dendrobatid tadpoles; AmphibiaWeb). At the adult's scale (5 cm snout-vent ~ 0.35 units, so
+# 1 cm ~ 0.07) the tadpole is ~0.21 units long.
+
+TAD = (0.20, 0.17, 0.13)
+TAD_BELLY = (0.36, 0.32, 0.26)
+TAD_FIN = (0.30, 0.27, 0.22)
+
+
+def build_tadpole():
+    k = 0.78
+    mb = nh.MeshBuilder()
+    mb.add(nh.ellipsoid((0, -0.06 * k, 0.026 * k), (0.032 * k, 0.044 * k, 0.026 * k), subdivisions=3),
+           lambda co, n: nh.lerp(TAD, TAD_BELLY, nh.smoothstep(-0.3, -0.8, n.z)))
+    spine = [(0, -0.03 * k, 0.026 * k), (0, 0.02 * k, 0.027 * k), (0, 0.08 * k, 0.027 * k), (0, 0.13 * k, 0.026 * k),
+             (0, 0.155 * k, 0.025 * k)]
+    mb.add(nh.tube(spine, [0.017 * k, 0.012 * k, 0.007 * k, 0.003 * k, 0.0], sides=10, scale_xy=(0.6, 1.0)), TAD)
+    mb.add(nh.tube(spine, [0.016 * k, 0.019 * k, 0.016 * k, 0.009 * k, 0.0], sides=10, scale_xy=(0.08, 1.0)), TAD_FIN)
+    for sx in (1, -1):
+        mb.add(nh.ellipsoid((sx * 0.022 * k, -0.08 * k, 0.036 * k), (0.006 * k,) * 3, subdivisions=2), (0.02, 0.02, 0.02))
+    obj = mb.to_object(NAME + "Tadpole", roughness=0.3)
+    nh.ground_to_zero(obj)
+    return obj
+
+
+if __name__ == "__main__" and "--tadpole" in sys.argv:
+    nh.run(build_tadpole, NAME + "Tadpole", background=(0.55, 0.60, 0.55), ground=(0.28, 0.22, 0.15),
+           views=((35, 25), (-90, 8), (0, 80)))
+elif __name__ == "__main__":
     nh.run(build, NAME, background=(0.55, 0.60, 0.55), ground=(0.28, 0.22, 0.15),
            views=((35, 25), (-90, 8), (0, 80)))

@@ -75,36 +75,36 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.95->1.05, crown base 0.30->0.2H, slender 20->16, clumps 16; tile 33569->26336 (single 5234->3792)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.05->1.05; crown base 0.09->0.10H; leaf colour [0.28, 0.48, 0.18]->[0.44, 0.68, 0.28] (brightened to Commons photos); tile 30.5k->31.0k, single 4.0k->9.3k; unverified in-game. Earlier: W/H 0.95->1.05, crown base 0.30->0.2H, slender 20->16, clumps 16; tile 33569->26336 (single 5234->3792)",
   "dossier": "tools/dossiers/plants/acer.md"
  },
  "acer_palmatum": {
   "kind": "plant",
   "model": "Broadleaf/Layered",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "photo garden Japanese maple: low wide mound W/H~1.5, foliage to near ground, multi-stem; thin umbrella (crown 0.15H up) -> ellipsoid mound crownBase 0.05, width 1.5, 24 masses, droop 0.2; tile 15.2k->14.1k",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.63->1.62; width 1.5->1.64; tile 18.0k->29.1k, single 2.3k->8.7k; unverified in-game. Earlier: photo garden Japanese maple: low wide mound W/H~1.5, foliage to near ground, multi-stem; thin umbrella (crown 0.15H up) -> ellipsoid mound crownBase 0.05, width 1.5, 24 masses, droop 0.2; tile 15.2k->14.1k",
   "dossier": "tools/dossiers/plants/acer_palmatum.md"
  },
  "acer_rubrum": {
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "crown base 0.35->0.30H, W/H 0.70->0.89, clumps 12->16; tile 125184->15243 (single 16222->2624)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.80->0.80; width 0.72->0.77; tile 17.5k->27.1k, single 2.3k->8.1k; unverified in-game. Earlier: crown base 0.35->0.30H, W/H 0.70->0.89, clumps 12->16; tile 125184->15243 (single 16222->2624)",
   "dossier": "tools/dossiers/plants/acer_rubrum.md"
  },
  "acer_saccharum": {
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "open-grown sugar maple photo: dense oval crown W/H~0.85 from ~0.12H; crown from 0.3H -> fork 0.25, crownBase 0.1, width 0.8, 20 masses; tile 15.7k->20.3k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) - pilot, now with the shared foot/stems; W/H 0.84->0.86; tile 30.6k->28.4k, single 9.2k->8.5k; unverified in-game. Earlier: open-grown sugar maple photo: dense oval crown W/H~0.85 from ~0.12H; crown from 0.3H -> fork 0.25, crownBase 0.1, width 0.8, 20 masses; tile 15.7k->20.3k",
   "dossier": "tools/dossiers/plants/acer_saccharum.md"
  },
  "acetabularia": {
@@ -308,10 +308,10 @@
  "aesculus": {
   "kind": "plant",
   "model": "Broadleaf/Flowering",
-  "verdict": "needs-work",
-  "rounds": 6,
-  "date": "2026-12-18",
-  "note": "still no leafy whole-tree photo after 3 fetches; no change",
+  "verdict": "improved",
+  "rounds": 9,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.91->0.91; crown base 0.09->0.12H; width 0.8->0.87; leaf colour [0.24, 0.44, 0.16]->[0.41, 0.61, 0.29] (brightened to Commons photos); tile 27.4k->31.1k, single 3.5k->9.3k; unverified in-game. Earlier: still no leafy whole-tree photo after 3 fetches; no change",
   "dossier": "tools/dossiers/plants/aesculus.md"
  },
  "aethiocarenus_burmanicus": {
@@ -417,9 +417,9 @@
   "kind": "plant",
   "model": "Broadleaf/Silk",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.24->1.57, flat layered umbrella, clumps 12->18; tile 138036->18166 (single 17254->3474)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.50->1.48; crown base 0.46->0.44H; crownBase 0.4->0.55; leaf colour [0.36, 0.52, 0.22]->[0.38, 0.51, 0.23] (brightened to Commons photos); tile 25.6k->33.2k, single 3.1k->9.9k; unverified in-game. Earlier: W/H 1.24->1.57, flat layered umbrella, clumps 12->18; tile 138036->18166 (single 17254->3474)",
   "dossier": "tools/dossiers/plants/albizia.md"
  },
  "albumares_brunsae": {
@@ -498,9 +498,9 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-14",
-  "note": "W/H 0.53->0.69, crown base 0.10->0.13-0.22H, cone->oval; tile 108192->12933 (single 14766->2220)",
+  "rounds": 9,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.65->0.65; crown base 0.18->0.15H; width 0.55->0.62; leaf colour [0.24, 0.43, 0.16]->[0.39, 0.58, 0.27] (brightened to Commons photos); tile 15.5k->25.3k, single 2.0k->7.6k; unverified in-game. Earlier: W/H 0.53->0.69, crown base 0.10->0.13-0.22H, cone->oval; tile 108192->12933 (single 14766->2220)",
   "dossier": "tools/dossiers/plants/alnus.md"
  },
  "aloe": {
@@ -655,6 +655,15 @@
   "date": "2026-12-14",
   "note": "face rework: lofted head with stop, high crown, tapering wedge muzzle (cheek half-width 0.30 L -> nose 0.11), brow/cheek/jowl offsets, eyes forward on the stop (t 0.42->0.48, r 0.026) in dark almond surround, rounded cupped ears, big top-front rhinarium, gradient dark muzzle + lip line; body unchanged; LOD0 20692->20064. Unverified in-game (editor showed old mesh).",
   "dossier": "tools/dossiers/animals/amphicyon_ingens.md"
+ },
+ "amphiprion_ocellaris": {
+  "kind": "animal",
+  "model": "AmphiprionOcellaris",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "box pectoral/pelvic fins rebuilt as rounded fans, eye slightly smaller; colours/bars kept; unverified in-game",
+  "dossier": "tools/dossiers/animals/amphiprion_ocellaris.md"
  },
  "amphiroa": {
   "kind": "plant",
@@ -1118,10 +1127,10 @@
  "arbutus": {
   "kind": "plant",
   "model": "Broadleaf/Bushy",
-  "verdict": "needs-work",
-  "rounds": 5,
-  "date": "2026-12-18",
-  "note": "no whole-tree photo (branches/bark only; bark colour matches); no change",
+  "verdict": "improved",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.05->1.05; crown base 0.12->0.09H; width 1.0->1.05; leaf colour [0.18, 0.36, 0.14]->[0.36, 0.55, 0.24] (brightened to Commons photos); tile 22.8k->31.0k, single 3.0k->9.3k; unverified in-game. Earlier: no whole-tree photo (branches/bark only; bark colour matches); no change",
   "dossier": "tools/dossiers/plants/arbutus.md"
  },
  "arcella_vulgaris": {
@@ -1146,9 +1155,9 @@
   "kind": "plant",
   "model": "Broadleaf/Flowering",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.69->0.69; crown base 0.22->0.19H; width 0.6->0.66; leaf colour [0.18, 0.36, 0.14]->[0.26, 0.41, 0.2] (brightened to Commons photos); tile 18.2k->28.5k, single 2.3k->8.6k; unverified in-game. Earlier: New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
   "dossier": "tools/dossiers/plants/archaeanthus.md"
  },
  "archaefructus": {
@@ -1938,9 +1947,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "User decision: whole-crown colour removed (plants.py LOOKS crown -> blossom); green crown with 24-32 scattered flower clusters (showy blossom in LightFruitAndBlossom); tile <=30k",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.28->1.28; crown base 0.11->0.12H; width 1.2->1.27; leaf colour [0.28, 0.48, 0.18]->[0.34, 0.51, 0.23] (brightened to Commons photos); tile 25.1k->32.4k, single 3.1k->9.7k; unverified in-game. Earlier: User decision: whole-crown colour removed (plants.py LOOKS crown -> blossom); green crown with 24-32 scattered flower clusters (showy blossom in LightFruitAndBlossom); tile <=30k",
   "dossier": "tools/dossiers/plants/bauhinia.md"
  },
  "beelzebufo_ampinga": {
@@ -2019,9 +2028,9 @@
   "kind": "plant",
   "model": "Broadleaf/Slender",
   "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-14",
-  "note": "photo B. pendula oval airy weeping crown from ~0.2H; narrow cone of few blobs (crown 0.36H) -> leader, 26 small drooping masses, crown 0.22-1.0H; tile 3.2k->10.0k",
+  "rounds": 9,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.75->0.76; crown base 0.15->0.18H; width 0.42->0.48; leaf colour [0.38, 0.56, 0.22]->[0.41, 0.54, 0.26] (brightened to Commons photos); tile 13.5k->28.3k, single 1.8k->8.5k; unverified in-game. Earlier: photo B. pendula oval airy weeping crown from ~0.2H; narrow cone of few blobs (crown 0.36H) -> leader, 26 small drooping masses, crown 0.22-1.0H; tile 3.2k->10.0k",
   "dossier": "tools/dossiers/plants/betula.md"
  },
  "betula_nana": {
@@ -2298,9 +2307,9 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-18",
-  "note": "B. acerifolius whole-tree photos: red flowering crown confirmed, width 0.6->0.72, slender 18->16; stand 28562->29395",
+  "rounds": 9,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.65->0.64; width 0.72->0.78; tile 32.0k->31.2k, single 4.3k->9.4k; unverified in-game. Earlier: B. acerifolius whole-tree photos: red flowering crown confirmed, width 0.6->0.72, slender 18->16; stand 28562->29395",
   "dossier": "tools/dossiers/plants/brachychiton.md"
  },
  "brachydectes_newberryi": {
@@ -2325,9 +2334,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photos miombo: spreading flat-topped irregular crowns W/H~1.3-1.5, crooked limbs, crown from ~0.3H; small sparse top tuft -> fork 0.3, crownBase 0.32, width 1.3, 22 flatter masses, slight lean, lighter green: W/H 1.32",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.36->1.36; crown base 0.40->0.38H; width 1.3->1.37; crownBase 0.32->0.47; leaf colour [0.32, 0.5, 0.2]->[0.37, 0.53, 0.27] (brightened to Commons photos); tile 21.1k->27.8k, single 2.7k->8.3k; unverified in-game. Earlier: photos miombo: spreading flat-topped irregular crowns W/H~1.3-1.5, crooked limbs, crown from ~0.3H; small sparse top tuft -> fork 0.3, crownBase 0.32, width 1.3, 22 flatter masses, slight lean, lighter green: W/H 1.32",
   "dossier": "tools/dossiers/plants/brachystegia.md"
  },
  "bradgatia_linfordensis": {
@@ -2451,9 +2460,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.89->1.13, lean 0.06->0.1, slender 22->10; tile 24458->17749 (single 4189->3130)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.06->1.11; tile 22.5k->28.7k, single 2.8k->8.5k; unverified in-game. Earlier: W/H 0.89->1.13, lean 0.06->0.1, slender 22->10; tile 24458->17749 (single 4189->3130)",
   "dossier": "tools/dossiers/plants/butea.md"
  },
  "buthotrephis": {
@@ -2500,6 +2509,15 @@
   "date": "2026-12-17",
   "note": "no reference image; own shape: short slender forking axes with small ellipsoid sporangia (was generic stubs)",
   "dossier": "tools/dossiers/plants/caia.md"
+ },
+ "caihong_juji": {
+  "kind": "animal",
+  "model": "Caihong",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "rebuilt from flat slab wings to Anchiornis-style vaned four-wing glider: real primaries, hind-leg feather fans, tail frond along whole tail, horn-like lacrimal crests, long low snout, iridescent head/neck/chest/tail base; 9.3k->13.9k tris. Group Avialan disputed (anchiornithid placement)",
+  "dossier": "tools/dossiers/animals/caihong_juji.md"
  },
  "calamites": {
   "kind": "plant",
@@ -2883,9 +2901,9 @@
   "kind": "plant",
   "model": "Broadleaf/Tall",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photo park hickories: oval crowns W/H~0.75 from ~0.3H on straight trunks; narrow crown W/H 0.55 from 0.4H -> crownBase 0.3, width 0.7, 20 masses: W/H 0.81; tile 114.2k->20.9k (single 16.3k->3.1k)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.75->0.72; crown base 0.22->0.23H; leaf colour [0.28, 0.48, 0.18]->[0.42, 0.63, 0.31] (brightened to Commons photos); tile 24.6k->28.4k, single 3.2k->8.5k; unverified in-game. Earlier: photo park hickories: oval crowns W/H~0.75 from ~0.3H on straight trunks; narrow crown W/H 0.55 from 0.4H -> crownBase 0.3, width 0.7, 20 masses: W/H 0.81; tile 114.2k->20.9k (single 16.3k->3.1k)",
   "dossier": "tools/dossiers/plants/carya.md"
  },
  "caryocaris_wrightii": {
@@ -2919,27 +2937,27 @@
   "kind": "plant",
   "model": "Broadleaf/Open",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photo golden shower: open rounded crown W/H~1 from ~0.3H, hanging yellow chains; sparse clumped (shape 5) -> ellipsoid, width 0.95, 20 masses, droop 0.4; tile 20.9k->19.0k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.12->1.11; width 0.95->1.06; tile 25.9k->33.2k, single 3.3k->9.9k; unverified in-game. Earlier: photo golden shower: open rounded crown W/H~1 from ~0.3H, hanging yellow chains; sparse clumped (shape 5) -> ellipsoid, width 0.95, 20 masses, droop 0.4; tile 20.9k->19.0k",
   "dossier": "tools/dossiers/plants/cassia_fistula.md"
  },
  "castanea": {
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "crown base 0.30->0.18H, slender 15->12, clumps 12->16; tile 29421->27020 (single 4829->3792)",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.06->1.06; crown base 0.10->0.09H; width 0.97->1.03; leaf colour [0.26, 0.46, 0.17]->[0.39, 0.58, 0.29] (brightened to Commons photos); tile 30.6k->31.1k, single 4.0k->9.3k; unverified in-game. Earlier: crown base 0.30->0.18H, slender 15->12, clumps 12->16; tile 29421->27020 (single 4829->3792)",
   "dossier": "tools/dossiers/plants/castanea.md"
  },
  "castanopsis": {
   "kind": "plant",
   "model": "Broadleaf/Dome",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.01->1.23, bole slender 18->12, clumps 12->17; tile 34382->27317 (single 4401->3818)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.22->1.22; crown base 0.07->0.11H; leaf colour [0.26, 0.44, 0.16]->[0.48, 0.67, 0.35] (brightened to Commons photos); tile 31.7k->32.6k, single 4.2k->9.6k; unverified in-game. Earlier: W/H 1.01->1.23, bole slender 18->12, clumps 12->17; tile 34382->27317 (single 4401->3818)",
   "dossier": "tools/dossiers/plants/castanopsis.md"
  },
  "castorocauda_lutrasimilis": {
@@ -3144,18 +3162,18 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "katsura: often 2+ stems, broad dome W/H~1 from ~0.15H (no tree photo fetched); narrow cone W/H 0.63 crown 0.34H -> ellipsoid, width 0.95, crownBase 0.15, 20 masses: W/H 0.96",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.04->1.04; crown base 0.22->0.21H; width 0.95->1.04; tile 30.4k->32.9k, single 3.7k->9.9k; unverified in-game. Earlier: katsura: often 2+ stems, broad dome W/H~1 from ~0.15H (no tree photo fetched); narrow cone W/H 0.63 crown 0.34H -> ellipsoid, width 0.95, crownBase 0.15, 20 masses: W/H 0.96",
   "dossier": "tools/dossiers/plants/cercidiphyllum.md"
  },
  "cercis": {
   "kind": "plant",
   "model": "Broadleaf/Redbud",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "Rebuilt in bloom: low broad vase of dark twigs under 22 magenta flower masses (blossom colour); tile 121k->7k",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.06->1.05; crown base 0.25->0.21H; width 1.25->1.14; tile 7.6k->27.4k, single 1.0k->8.2k; unverified in-game. Earlier: Rebuilt in bloom: low broad vase of dark twigs under 22 magenta flower masses (blossom colour); tile 121k->7k",
   "dossier": "tools/dossiers/plants/cercis.md"
  },
  "chaenothecopsis": {
@@ -3401,6 +3419,15 @@
   "note": "teal-green -> deep metallic blue/violet (as the species, not C. auratus); square-shouldered elytra, wider lower pronotum, head bent down, legs -12%; 3028 tris. Only one C. chinensis photo (others are C. auratus); no larva form: soil grub, no photo",
   "dossier": "tools/dossiers/animals/chrysochus_chinensis.md"
  },
+ "chrysolophus_pictus": {
+  "kind": "animal",
+  "model": "GoldenPheasant",
+  "verdict": "improved",
+  "rounds": 6,
+  "date": "2026-12-21",
+  "note": "crest rebuilt as cap lying back over nape (was floating disc), cape barred finer and open in front, blue tertials reduced, tail broader + vaulted; new hen femaleModel GoldenPheasantFemale; 11.7k->12.1k tris. Eyes still knobby; unverified in-game",
+  "dossier": "tools/dossiers/animals/chrysolophus_pictus.md"
+ },
  "chrysomallon_squamiferum": {
   "kind": "animal",
   "model": "ChrysomallonSquamiferum",
@@ -3423,9 +3450,9 @@
   "kind": "plant",
   "model": "Broadleaf/Dome",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.13->1.35, crown base 0.27->0.18H, bright camphor green, slender 16->12; tile 45334->29163 (single 6161->4038)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.31->1.33; crown base 0.11->0.10H; leaf colour [0.34, 0.54, 0.2]->[0.54, 0.71, 0.33] (brightened to Commons photos); tile 31.8k->30.4k, single 4.1k->9.2k; unverified in-game. Earlier: W/H 1.13->1.35, crown base 0.27->0.18H, bright camphor green, slender 16->12; tile 45334->29163 (single 6161->4038)",
   "dossier": "tools/dossiers/plants/cinnamomum.md"
  },
  "cirsium": {
@@ -3891,9 +3918,9 @@
   "kind": "plant",
   "model": "Broadleaf/Layered",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photos: small tree with horizontal layered branches, W/H~1.2, crown from low; kept layered umbrella, crownBase 0.15->0.12, width 1.15, 18 masses; tile 43.9k->19.5k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.26->1.24; crown base 0.39->0.39H; width 1.15->1.23; crownBase 0.12->0.36; tile 26.5k->34.6k, single 3.5k->10.3k; unverified in-game. Earlier: photos: small tree with horizontal layered branches, W/H~1.2, crown from low; kept layered umbrella, crownBase 0.15->0.12, width 1.15, 18 masses; tile 43.9k->19.5k",
   "dossier": "tools/dossiers/plants/cornus_florida.md"
  },
  "coronacollina_acula": {
@@ -3981,9 +4008,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "denser shrub, clumps 12->18, stems 3->4; tile 19415->16429 (single 3785->3597)",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.16->1.12; crown base 0.01->-0.01H; tile 22.4k->33.3k, single 2.9k->9.9k; unverified in-game. Earlier: denser shrub, clumps 12->18, stems 3->4; tile 19415->16429 (single 3785->3597)",
   "dossier": "tools/dossiers/plants/cotinus.md"
  },
  "cotylorhynchus_romeri": {
@@ -3999,9 +4026,9 @@
   "kind": "plant",
   "model": "Broadleaf/Open",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "Builder fix: cannonball fruit and pink flowers borne on the trunk (trunkFruit 13), tall narrow crown",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.64->0.65; crown base 0.11->0.12H; width 0.55->0.61; leaf colour [0.28, 0.48, 0.18]->[0.41, 0.58, 0.31] (brightened to Commons photos); tile 32.3k->33.7k, single 4.4k->10.2k; unverified in-game. Earlier: Builder fix: cannonball fruit and pink flowers borne on the trunk (trunkFruit 13), tall narrow crown",
   "dossier": "tools/dossiers/plants/couroupita.md"
  },
  "crassigyrinus_scoticus": {
@@ -4026,9 +4053,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.99->1.06, stouter stems, clumps 12->16; tile 44086->20557 (single 7465->4022)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.07->1.06; width 1.0->1.07; tile 27.0k->33.5k, single 3.5k->10.0k; unverified in-game. Earlier: W/H 0.99->1.06, stouter stems, clumps 12->16; tile 44086->20557 (single 7465->4022)",
   "dossier": "tools/dossiers/plants/crataegus.md"
  },
  "craterellus": {
@@ -4044,9 +4071,9 @@
   "kind": "plant",
   "model": "Broadleaf/Mottled",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.94->0.93; crown base 0.22->0.21H; width 0.85->0.91; leaf colour [0.28, 0.48, 0.18]->[0.4, 0.59, 0.3] (brightened to Commons photos); tile 16.9k->25.5k, single 2.2k->7.7k; unverified in-game. Earlier: New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
   "dossier": "tools/dossiers/plants/credneria.md"
  },
  "crenaticaulis": {
@@ -4926,9 +4953,9 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.91->1.12 (all-vertex), crown base 0.29->0.14H; tile 9702->13035 (single 1474->2566)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.96->0.97; tile 15.0k->25.7k, single 1.7k->7.7k; unverified in-game. Earlier: W/H 0.91->1.12 (all-vertex), crown base 0.29->0.14H; tile 9702->13035 (single 1474->2566)",
   "dossier": "tools/dossiers/plants/diospyros_kaki.md"
  },
  "diplocaulus_magnicornis": {
@@ -5133,9 +5160,9 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.93->0.93; crown base 0.18->0.17H; width 0.85->0.9; leaf colour [0.26, 0.46, 0.18]->[0.44, 0.63, 0.34] (brightened to Commons photos); tile 17.3k->25.6k, single 2.3k->7.7k; unverified in-game. Earlier: New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
   "dossier": "tools/dossiers/plants/dryophyllum.md"
  },
  "dryosaurus_altus": {
@@ -5146,15 +5173,6 @@
   "date": "2026-12-13",
   "note": "Was theropod-like: tail 1.7->2.1 (~55%), trunk deeper/longer, thighs heavier, neck 40->20deg (head ~1.2x hip), teeth removed, jaw closed, smaller eyes. h/l .50->.39, hip/len .37->.30. No top view found. Unverified in-game (Editor still on old import).",
   "dossier": "tools/dossiers/animals/dryosaurus_altus.md"
- },
- "duisbergia": {
-  "kind": "plant",
-  "model": "Clubmoss/Column",
-  "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "own AddDuisbergia: Kraeusel-Weyland leafy column (club base, bare lower trunk, rows of short fans) instead of yucca-like clubmoss; group Lycopsid->Cladoxylopsid + description (Giesen & Berry 2013); tris/plant 0.84k->0.74k, tile 23.7k->21.1k; unverified in-game",
-  "dossier": "tools/dossiers/plants/duisbergia.md"
  },
  "dunbaria_fasciipennis": {
   "kind": "animal",
@@ -5178,9 +5196,9 @@
   "kind": "plant",
   "model": "Broadleaf/Tall",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.68->0.93, crown base 0.43->0.36H; tile 139052->26193 (single 17902->3938)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.85->0.82; crown base 0.22->0.25H; leaf colour [0.22, 0.4, 0.16]->[0.41, 0.59, 0.3] (brightened to Commons photos); tile 30.1k->31.1k, single 3.9k->9.2k; unverified in-game. Earlier: W/H 0.68->0.93, crown base 0.43->0.36H; tile 139052->26193 (single 17902->3938)",
   "dossier": "tools/dossiers/plants/durio.md"
  },
  "durvillaea": {
@@ -5403,9 +5421,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-18",
-  "note": "whole-tree photo found: crown base 0.3->0.42H, width 0.55->0.7, paler bark; stand 26489->26471",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.77->0.77; crown base 0.27->0.30H; width 0.7->0.75; leaf colour [0.18, 0.36, 0.14]->[0.33, 0.55, 0.31] (brightened to Commons photos); tile 28.6k->30.1k, single 3.7k->9.2k; unverified in-game. Earlier: whole-tree photo found: crown base 0.3->0.42H, width 0.55->0.7, paler bark; stand 26489->26471",
   "dossier": "tools/dossiers/plants/elaeocarpus.md"
  },
  "elasmosaurus_platyurus": {
@@ -5970,9 +5988,9 @@
   "kind": "plant",
   "model": "Broadleaf/Open",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "User decision: whole-crown colour removed (plants.py LOOKS crown -> blossom); green crown with 24-32 scattered flower clusters (showy blossom in LightFruitAndBlossom); tile <=30k",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.18->1.12; crown base 0.26->0.25H; crownBase 0.22->0.32; leaf colour [0.28, 0.48, 0.18]->[0.31, 0.46, 0.2] (brightened to Commons photos); tile 20.9k->31.2k, single 2.6k->9.4k; unverified in-game. Earlier: User decision: whole-crown colour removed (plants.py LOOKS crown -> blossom); green crown with 24-32 scattered flower clusters (showy blossom in LightFruitAndBlossom); tile <=30k",
   "dossier": "tools/dossiers/plants/erythrina.md"
  },
  "erythrosuchus_africanus": {
@@ -6051,9 +6069,9 @@
   "kind": "plant",
   "model": "Broadleaf/Open",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.55->0.69, crown base 0.50->0.29H, clumps 12->17; tile 31935->24703 (single 5054->3414)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.65->0.70; crown base 0.25->0.27H; leaf colour [0.44, 0.56, 0.44]->[0.55, 0.63, 0.48] (brightened to Commons photos); tile 29.0k->31.4k, single 3.7k->9.4k; unverified in-game. Earlier: W/H 0.55->0.69, crown base 0.50->0.29H, clumps 12->17; tile 31935->24703 (single 5054->3414)",
   "dossier": "tools/dossiers/plants/eucalyptus.md"
  },
  "euchambersia_mirabilis": {
@@ -6267,18 +6285,18 @@
   "kind": "plant",
   "model": "Broadleaf/Dome",
   "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-14",
-  "note": "open-grown beech photo: dense dome W/H~1.0, foliage to ~0.1H; lollipop crown base 0.22H -> fork 0.22, crownBase 0.02, 22 masses: W/H 1.13, crown 0.06-1.0H; tile 15.7k->22.3k (single 3.1k)",
+  "rounds": 9,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) - pilot, now with the shared foot/stems; W/H 1.03->1.08; crown base 0.03->-0.01H; leaf colour [0.28, 0.48, 0.18]->[0.43, 0.62, 0.29] (brightened to Commons photos); tile 32.1k->28.3k, single 9.6k->8.5k; unverified in-game. Earlier: open-grown beech photo: dense dome W/H~1.0, foliage to ~0.1H; lollipop crown base 0.22H -> fork 0.22, crownBase 0.02, 22 masses: W/H 1.13, crown 0.06-1.0H; tile 15.7k->22.3k (single 3.1k)",
   "dossier": "tools/dossiers/plants/fagus.md"
  },
  "fagus_purpurea": {
   "kind": "plant",
   "model": "Broadleaf/Dome",
   "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-14",
-  "note": "copper beech photos: dense dome W/H~1.0, foliage to ~0.1H; as fagus: crownBase 0.15->0.02, 22 masses, W/H ~1.1; leafC set green so PaintCrown applies the plum crown colour (purple leafC rendered near-black); tile 15.7k->22.3k",
+  "rounds": 9,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.14->1.14; crown base -0.06->-0.06H; width 1.0->1.09; tile 26.5k->28.4k, single 3.4k->8.5k; unverified in-game. Earlier: copper beech photos: dense dome W/H~1.0, foliage to ~0.1H; as fagus: crownBase 0.15->0.02, 22 masses, W/H ~1.1; leafC set green so PaintCrown applies the plum crown colour (purple leafC rendered near-black); tile 15.7k->",
   "dossier": "tools/dossiers/plants/fagus_purpurea.md"
  },
  "falcatus_falcatus": {
@@ -6438,9 +6456,9 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "ash: open oval-dome W/H~0.8 from ~0.3H (refs weak: buds, weeping ash); narrow core W/H~0.6 -> width 0.8, crownBase 0.3, 20 masses: W/H 0.81; tile 120.2k->20.3k (single 16.1k->2.8k)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.85->0.81; crown base 0.18->0.22H; leaf colour [0.28, 0.48, 0.18]->[0.45, 0.7, 0.36] (brightened to Commons photos); tile 24.1k->28.4k, single 3.1k->8.5k; unverified in-game. Earlier: ash: open oval-dome W/H~0.8 from ~0.3H (refs weak: buds, weeping ash); narrow core W/H~0.6 -> width 0.8, crownBase 0.3, 20 masses: W/H 0.81; tile 120.2k->20.3k (single 16.1k->2.8k)",
   "dossier": "tools/dossiers/plants/fraxinus.md"
  },
  "frenelopsis": {
@@ -7356,18 +7374,18 @@
   "kind": "plant",
   "model": "Broadleaf/Emergent",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "crown base 0.5->0.25H, W/H 0.8->~1.1, umbrella->dome; tile 25976->23868 (single 3312->3418)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.10->1.07; crown base 0.14->0.16H; tile 30.6k->31.2k, single 4.0k->9.3k; unverified in-game. Earlier: crown base 0.5->0.25H, W/H 0.8->~1.1, umbrella->dome; tile 25976->23868 (single 3312->3418)",
   "dossier": "tools/dossiers/plants/handroanthus.md"
  },
  "handroanthus_chrysotrichus": {
   "kind": "plant",
   "model": "Broadleaf/Emergent",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.91->1.22, open clumped crown with branches showing; tile 24720->16862 (single 3312->3075)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.19->1.22; tile 23.4k->31.4k, single 2.8k->9.4k; unverified in-game. Earlier: W/H 0.91->1.22, open clumped crown with branches showing; tile 24720->16862 (single 3312->3075)",
   "dossier": "tools/dossiers/plants/handroanthus_chrysotrichus.md"
  },
  "haootia_quadriformis": {
@@ -7378,6 +7396,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt per the 2024 staurozoan reconstruction: flat lid on a long thin stalk -> funnel calyx drawn out into a four-pointed star (corners 1.95x) on a short annulated conical stalk; arms fork twice (16 tips with tentacle balls); 8 lateral branches with pale knobs. Tris 5592->4918. Unverified in-game (stale).",
   "dossier": "tools/dossiers/animals/haootia_quadriformis.md"
+ },
+ "hapalochlaena_lunulata": {
+  "kind": "animal",
+  "model": "HapalochlaenaLunulata",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "model kept: tan body, black-edged blue rings, 8 arms, raised eyes; unverified in-game",
+  "dossier": "tools/dossiers/animals/hapalochlaena_lunulata.md"
  },
  "haplophrentis_carinatus": {
   "kind": "animal",
@@ -7559,6 +7586,15 @@
   "note": "no reference photo; matches descriptions; no extra forms; unchanged, not re-exported; unverified in-game",
   "dossier": "tools/dossiers/animals/helix_pomatia.md"
  },
+ "heloderma_suspectum": {
+  "kind": "animal",
+  "model": "HelodermaSuspectum",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "finer reticulated bead net (was coarse square blotches), broader blunt head and jowls, scales normal map; 12.6k->20.1k tris; unverified in-game",
+  "dossier": "tools/dossiers/animals/heloderma_suspectum.md"
+ },
  "henodus_chelyops": {
   "kind": "animal",
   "model": "Henodus",
@@ -7621,6 +7657,15 @@
   "date": "2026-12-13",
   "note": "legs ~40% too long (hip/len 0.41 -> 0.30), neck lowered 40->22 deg, short deep beaked skull with tusks only (no theropod tooth row), thicker thighs, longer arms/hands. Unity showed old mesh (unverified)",
   "dossier": "tools/dossiers/animals/heterodontosaurus_tucki.md"
+ },
+ "hexabranchus_sanguineus": {
+  "kind": "animal",
+  "model": "HexabranchusSanguineus",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "model kept (spread swimming skirt, white rim, rhinophores, six gills); sizeCm 40->20 (Wikipedia: commonly to 25 cm, 40 only Red Sea reports); photos not re-fetched (Commons rate limit)",
+  "dossier": "tools/dossiers/animals/hexabranchus_sanguineus.md"
  },
  "hibbertopterus_scouleri": {
   "kind": "animal",
@@ -7941,9 +7986,9 @@
   "kind": "plant",
   "model": "Broadleaf/Emergent",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photo courbaril: broad spreading dome W/H~1.3 on big limbs, crown from ~0.35H; W/H~1.0 -> width 1.15, fork 0.4, crownBase 0.4, 22 masses: W/H 1.23; tile 25.3k->28.6k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.17->1.16; crown base 0.27->0.31H; leaf colour [0.18, 0.36, 0.14]->[0.37, 0.54, 0.27] (brightened to Commons photos); tile 32.0k->31.8k, single 4.1k->9.4k; unverified in-game. Earlier: photo courbaril: broad spreading dome W/H~1.3 on big limbs, crown from ~0.35H; W/H~1.0 -> width 1.15, fork 0.4, crownBase 0.4, 22 masses: W/H 1.23; tile 25.3k->28.6k",
   "dossier": "tools/dossiers/plants/hymenaea.md"
  },
  "hymenopus_coronatus": {
@@ -8319,9 +8364,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.0->1.21, open clumped crown with visible limbs; tile 24511->20831 (single 4189->3075)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.17->1.23; crown base 0.25->0.27H; tile 29.6k->31.6k, single 3.8k->9.5k; unverified in-game. Earlier: W/H 1.0->1.21, open clumped crown with visible limbs; tile 24511->20831 (single 4189->3075)",
   "dossier": "tools/dossiers/plants/jacaranda.md"
  },
  "jaekelopterus_rhenaniae": {
@@ -8400,9 +8445,9 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.05->1.12, slender 18->14, lighter leaf; tile 10500->17821 (single 1474->2457)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.13->1.13; crown base 0.18->0.20H; leaf colour [0.32, 0.5, 0.2]->[0.44, 0.6, 0.27] (brightened to Commons photos); tile 20.8k->25.9k, single 2.7k->7.8k; unverified in-game. Earlier: W/H 1.05->1.12, slender 18->14, lighter leaf; tile 10500->17821 (single 1474->2457)",
   "dossier": "tools/dossiers/plants/juglans.md"
  },
  "junggaria": {
@@ -8580,9 +8625,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.12->1.50, slender 16->10, clumps 12->18; tile 26979->26225 (single 4489->4019)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.34->1.35; crown base 0.14->0.15H; width 1.45->1.33; crownBase 0.3->0.23; leaf colour [0.22, 0.42, 0.16]->[0.4, 0.64, 0.29] (brightened to Commons photos); tile 30.3k->31.8k, single 4.0k->9.5k; unverified in-game. Earlier: W/H 1.12->1.50, slender 16->10, clumps 12->18; tile 26979->26225 (single 4489->4019)",
   "dossier": "tools/dossiers/plants/kigelia.md"
  },
  "kimberella_quadrata": {
@@ -8643,9 +8688,9 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "User decision: whole-crown colour removed (plants.py LOOKS crown -> blossom); green crown with 24-32 scattered flower clusters (showy blossom in LightFruitAndBlossom); tile <=30k",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.12->1.07; crown base 0.18->0.17H; leaf colour [0.28, 0.48, 0.18]->[0.3, 0.48, 0.2] (brightened to Commons photos); tile 26.2k->30.5k, single 3.5k->9.1k; unverified in-game. Earlier: User decision: whole-crown colour removed (plants.py LOOKS crown -> blossom); green crown with 24-32 scattered flower clusters (showy blossom in LightFruitAndBlossom); tile <=30k",
   "dossier": "tools/dossiers/plants/koelreuteria.md"
  },
  "konglingiphyton": {
@@ -8724,9 +8769,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "small tree, crown from ~0.3H W/H~0.8 with hanging chains (refs only raceme close-ups); width 0.65->0.8, 18 drooping masses; tile 22.6k->17.4k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.93->0.93; width 0.8->0.88; tile 23.6k->33.2k, single 3.0k->9.9k; unverified in-game. Earlier: small tree, crown from ~0.3H W/H~0.8 with hanging chains (refs only raceme close-ups); width 0.65->0.8, 18 drooping masses; tile 22.6k->17.4k",
   "dossier": "tools/dossiers/plants/laburnum.md"
  },
  "laccaria_amethystina": {
@@ -8769,9 +8814,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photos crape myrtle: multi-stem vase, crown from ~0.35H, W/H~0.7-0.8; narrow vase of few masses -> width 0.85, 18 masses; tile 20.4k->15.7k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.65->0.65; crown base 0.22->0.23H; width 0.85->0.92; tile 23.4k->33.0k, single 3.0k->9.8k; unverified in-game. Earlier: photos crape myrtle: multi-stem vase, crown from ~0.35H, W/H~0.7-0.8; narrow vase of few masses -> width 0.85, 18 masses; tile 20.4k->15.7k",
   "dossier": "tools/dossiers/plants/lagerstroemia.md"
  },
  "laminaria": {
@@ -8841,9 +8886,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photo dense oval crown W/H~0.65 from ~0.12H; column of loose masses -> 2 stems, 18 masses, crownBase 0.1, W/H 0.72; tile 43.1k->28.0k (single 7.5k->4.1k)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.72->0.72; crown base 0.01->0.04H; width 0.66->0.72; leaf colour [0.2, 0.38, 0.15]->[0.35, 0.55, 0.3] (brightened to Commons photos); tile 30.4k->33.5k, single 3.9k->9.9k; unverified in-game. Earlier: photo dense oval crown W/H~0.65 from ~0.12H; column of loose masses -> 2 stems, 18 masses, crownBase 0.1, W/H 0.72; tile 43.1k->28.0k (single 7.5k->4.1k)",
   "dossier": "tools/dossiers/plants/laurus.md"
  },
  "lavandula": {
@@ -9246,18 +9291,18 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "photo tall oval-pyramidal crown W/H~0.55-0.6 from ~0.12H; narrow cone of a few large masses -> ellipsoid, crownBase 0.12, width 0.62, 22 masses with leader; tile 117.2k->20.8k (single 15.3k->3.2k)",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.66->0.64; tile 22.9k->29.0k, single 3.0k->8.7k; unverified in-game. Earlier: photo tall oval-pyramidal crown W/H~0.55-0.6 from ~0.12H; narrow cone of a few large masses -> ellipsoid, crownBase 0.12, width 0.62, 22 masses with leader; tile 117.2k->20.8k (single 15.3k->3.2k)",
   "dossier": "tools/dossiers/plants/liquidambar.md"
  },
  "liriodendron": {
   "kind": "plant",
   "model": "Broadleaf/Tall",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.53->0.58, clumps 12->16; tile 141708->24218 (single 17662->3423)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.51->0.51; crown base 0.14->0.19H; width 0.55->0.6; leaf colour [0.32, 0.52, 0.2]->[0.34, 0.52, 0.24] (brightened to Commons photos); tile 27.8k->29.5k, single 3.7k->8.9k; unverified in-game. Earlier: W/H 0.53->0.58, clumps 12->16; tile 141708->24218 (single 17662->3423)",
   "dossier": "tools/dossiers/plants/liriodendron.md"
  },
  "lisowicia_bojani": {
@@ -9588,9 +9633,9 @@
   "kind": "plant",
   "model": "Broadleaf/Mottled",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.81->0.81; crown base 0.21->0.21H; width 0.75->0.79; leaf colour [0.28, 0.48, 0.18]->[0.43, 0.63, 0.3] (brightened to Commons photos); tile 18.0k->25.7k, single 2.3k->7.7k; unverified in-game. Earlier: New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
   "dossier": "tools/dossiers/plants/macginitiea.md"
  },
  "machairodus_aphanistus": {
@@ -9705,18 +9750,18 @@
   "kind": "plant",
   "model": "Broadleaf/Blossoming",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "Rebuilt in bloom: open multi-stem crown of 24 cream goblet clusters, grey limbs showing; tile 46k->16.6k",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.74->0.75; crown base 0.20->0.21H; width 0.85->0.74; tile 17.9k->27.3k, single 2.4k->8.2k; unverified in-game. Earlier: Rebuilt in bloom: open multi-stem crown of 24 cream goblet clusters, grey limbs showing; tile 46k->16.6k",
   "dossier": "tools/dossiers/plants/magnolia.md"
  },
  "magnolia_soulangeana": {
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "saucer magnolia: low multi-stem spreading crown W/H~1.2 from ~0.12H; old was a sparse 3-tuft Y; now 3 stems, 18 bloom masses, crownBase 0.12; tile 132.1k->17.3k (single 17.2k->3.5k). No whole-tree photo (only flower/bud close-ups)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.26->1.25; crown base 0.12->0.07H; width 1.15->1.26; tile 24.1k->33.1k, single 3.0k->9.9k; unverified in-game. Earlier: saucer magnolia: low multi-stem spreading crown W/H~1.2 from ~0.12H; old was a sparse 3-tuft Y; now 3 stems, 18 bloom masses, crownBase 0.12; tile 132.1k->17.3k (single 17.2k->3.5k). No whole-tree photo (only flower/bud ",
   "dossier": "tools/dossiers/plants/magnolia_soulangeana.md"
  },
  "maiasaura_peeblesorum": {
@@ -9759,9 +9804,9 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-14",
-  "note": "crab apple: low rounded dome W/H~1.1-1.2 on short stout trunk (refs are branch close-ups); width 1.15, 18 masses, crownBase 0.2; tile 28.2k->19.4k",
+  "rounds": 6,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.30->1.29; width 1.15->1.28; tile 25.8k->33.8k, single 3.2k->10.2k; unverified in-game. Earlier: crab apple: low rounded dome W/H~1.1-1.2 on short stout trunk (refs are branch close-ups); width 1.15, 18 masses, crownBase 0.2; tile 28.2k->19.4k",
   "dossier": "tools/dossiers/plants/malus.md"
  },
  "mamenchisaurus_hochuanensis": {
@@ -9791,13 +9836,22 @@
   "note": "Canoe body -> shorter deeper body, bigger higher head, thicker neck, broader sails, wider crescent (3742->4854 tris). Female (r4): ball head + raised blade eye-stripe + stick bill -> lofted head fused with the neck, flush painted eye-ring and stripe, flush eyes, flat lofted duck bill with nail; female 3.8k->7.3k, female flight 7.4k. Drake head still an ellipsoid with a raised crescent. Unverified in-game",
   "dossier": "tools/dossiers/animals/mandarin_duck.md"
  },
+ "mandrillus_sphinx": {
+  "kind": "animal",
+  "model": "Mandrill",
+  "verdict": "improved",
+  "rounds": 4,
+  "date": "2026-12-21",
+  "note": "face rebuilt: broad ribbed pale-blue ridges with blue grooves, red stripe + broad nose pad, forward eyes under dark brow (were side beads), shorter fuller body, head pitched down; new femaleModel MandrillFemale. Face still only ~1/2 (orbits shallow). Unverified in-game",
+  "dossier": "tools/dossiers/animals/mandrillus_sphinx.md"
+ },
  "mangifera": {
   "kind": "plant",
   "model": "Broadleaf/Dome",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "mango: dense dark dome W/H~1.1 from ~0.15H (refs only fruit/flowers, form from knowledge); crownBase 0.2->0.15, width 1.0, 20 masses: W/H 1.17; tile 25.6k->26.3k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.06->1.02; crown base 0.09->0.08H; leaf colour [0.18, 0.36, 0.14]->[0.37, 0.54, 0.26] (brightened to Commons photos); tile 31.8k->31.8k, single 4.1k->9.4k; unverified in-game. Earlier: mango: dense dark dome W/H~1.1 from ~0.15H (refs only fruit/flowers, form from knowledge); crownBase 0.2->0.15, width 1.0, 20 masses: W/H 1.17; tile 25.6k->26.3k",
   "dossier": "tools/dossiers/plants/mangifera.md"
  },
  "manipulator_modificaputis": {
@@ -9826,6 +9880,15 @@
   "date": "2026-12-14",
   "note": "own AddMarattiopsis: fleshy stock, stout stipes with pulvini, 3-5 arching bipinnate fronds of tongue pinnules (was generic tuft); lastAge Jur->Cre (M. vodrazkae, Campanian); tris/plant ~1185->1091, tile 7574->29123; unverified in-game",
   "dossier": "tools/dossiers/plants/marattiopsis.md"
+ },
+ "maratus_volans": {
+  "kind": "animal",
+  "model": "MaratusVolans",
+  "verdict": "improved",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "legs shortened/thickened to jumping-spider proportions; new drab brown femaleModel MaratusVolansFemale; fan pattern kept (stylised rainbow arcs); unverified in-game",
+  "dossier": "tools/dossiers/animals/maratus_volans.md"
  },
  "marchantia_polymorpha": {
   "kind": "plant",
@@ -9935,15 +9998,6 @@
   "note": "Round spade head (L/W 0.95) rebuilt as flat triangular capitosaur skull 0.24 L (L/W 1.2, narrow rounded snout, neck pinch), orbits moved close together at 0.7 skull length, tusks moved in through the snout, body depth 0.06->0.10 L, tail 0.35 L flattened. Colour inferred; no whole-body dorsal view.",
   "dossier": "tools/dossiers/animals/mastodonsaurus_giganteus.md"
  },
- "mastopora": {
-  "kind": "plant",
-  "model": "Bubble/",
-  "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "UWDasyclad: large egg-shaped balls half sunk, fine hexagonal facet mosaic; spec 5834->34020, tile 52380->7900",
-  "dossier": "tools/dossiers/plants/mastopora.md"
- },
  "mastotermes_electrodominicus": {
   "kind": "animal",
   "model": "MastotermesElectrodominicus",
@@ -9975,9 +10029,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.77->0.77; crown base 0.12->0.09H; width 0.7->0.75; leaf colour [0.18, 0.36, 0.14]->[0.36, 0.54, 0.26] (brightened to Commons photos); tile 23.1k->30.8k, single 2.9k->9.1k; unverified in-game. Earlier: New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
   "dossier": "tools/dossiers/plants/mauldinia.md"
  },
  "mauritia": {
@@ -10241,6 +10295,15 @@
   "note": "anteater snout -> short broad head (head_len 0.30->0.21), cape blue-white -> grey-silver, slight loin arch; left: tube-like body, small claws; no form needed",
   "dossier": "tools/dossiers/animals/mellivora_capensis.md"
  },
+ "merops_apiaster": {
+  "kind": "animal",
+  "model": "EuropeanBeeEater",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "model kept: chestnut crown, yellow throat + black gorget/mask, turquoise underparts, long black bill, streamers; sexes alike; unverified in-game",
+  "dossier": "tools/dossiers/animals/merops_apiaster.md"
+ },
  "merychippus_insignis": {
   "kind": "animal",
   "model": "MerychippusInsignis",
@@ -10340,6 +10403,15 @@
   "note": "Ball head -> lofted wedge head with fine needle bill; neon glossy green -> muted bronze-green, dark gorget w/ sparse glitter, coppery tail, broad brown wings; NEW female model (cinnamon green-spotted throat/breast, ref 07) + femaleModel in species.json. 2944->6516 tris (female 6516). Unverified in-game",
   "dossier": "tools/dossiers/animals/metallura_tyrianthina.md"
  },
+ "metasepia_pfefferi": {
+  "kind": "animal",
+  "model": "MetasepiaPfefferi",
+  "verdict": "improved",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "arms held in a forward bunch and thinner (were splayed petals); banded mantle, yellow fin margin, papillae kept (still spiky rather than blunt flaps); unverified in-game",
+  "dossier": "tools/dossiers/animals/metasepia_pfefferi.md"
+ },
  "metasequoia": {
   "kind": "plant",
   "model": "Conifer/Larch",
@@ -10380,9 +10452,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "photo pohutukawa: broad dome W/H~1.6 on several short trunks, crown from ~0.2H; thin umbrella (shape 3) -> rounded dome, 4 stems, width 1.5, squash 0.85, 22 masses; tile 24.5k->22.9k",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.63->1.61; crown base 0.05->0.08H; width 1.5->1.6; tile 31.2k->33.3k, single 3.7k->9.9k; unverified in-game. Earlier: photo pohutukawa: broad dome W/H~1.6 on several short trunks, crown from ~0.2H; thin umbrella (shape 3) -> rounded dome, 4 stems, width 1.5, squash 0.85, 22 masses; tile 24.5k->22.9k",
   "dossier": "tools/dossiers/plants/metrosideros.md"
  },
  "metzgeriothallus": {
@@ -10447,6 +10519,15 @@
   "date": "2026-12-17",
   "note": "per-id: Victoria-like rimmed pads, white flowers (was green-petalled generic lily); habit inferred from Victoria",
   "dossier": "tools/dossiers/plants/microvictoria.md"
+ },
+ "micrurus_fulvius": {
+  "kind": "animal",
+  "model": "MicrurusFulvius",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "slimmed to photo d/l 0.025 (was 0.042), small blunt head and eyes, fine black flecks on red; sizeCm 80->65 (Wikipedia 51-76 cm typical); unverified in-game",
+  "dossier": "tools/dossiers/animals/micrurus_fulvius.md"
  },
  "miguashaia_bureaui": {
   "kind": "animal",
@@ -10691,6 +10772,15 @@
   "note": "per-id UFMorchella: ovoid-conical cap with ridge network over darker pits on a swollen cream stem",
   "dossier": "tools/dossiers/plants/morchella.md"
  },
+ "morelia_viridis": {
+  "kind": "animal",
+  "model": "MoreliaViridis",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-21",
+  "note": "body slimmed to photo d/l 0.033 (was 0.065), head 7.7%->4.8% of length and wider than neck, eyes/pits shrunk; new yellow juvenile form MoreliaViridisJuvenile (share 0.25); 15.7k->21.5k tris; unverified in-game",
+  "dossier": "tools/dossiers/animals/morelia_viridis.md"
+ },
  "moresnetia": {
   "kind": "plant",
   "model": "Shrub/Twiggy",
@@ -10708,6 +10798,15 @@
   "date": "2026-12-13",
   "note": "face rework: separate finer head (voxel 0.006): tapered sloping rostrum overhanging a set-back lower jaw, lip line, flush nose pad with side nostrils (was a ball), sunk dark eyes r0.0034, small low ears 0.0095 (were 0.012 upright discs), 8 whiskers/side; 7232->10110 tris; in-Unity unverified (Editor hadn't reimported)",
   "dossier": "tools/dossiers/animals/morganucodon_watsoni.md"
+ },
+ "morpho_menelaus": {
+  "kind": "animal",
+  "model": "MorphoMenelaus",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "male kept; sizeCm 7->13 (spread-wing model -> wingspan; Wikipedia ~12 cm, description 13-15); new femaleModel MorphoMenelausFemale (broad black borders, white/orange spots) and caterpillar form MorphoMenelausCaterpillar (share 0.3); unverified in-game",
+  "dossier": "tools/dossiers/animals/morpho_menelaus.md"
  },
  "mosasaurus_hoffmannii": {
   "kind": "animal",
@@ -11172,9 +11271,9 @@
   "kind": "plant",
   "model": "Broadleaf/Layered",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.77->0.77; crown base 0.17->0.18H; width 0.7->0.74; leaf colour [0.28, 0.48, 0.18]->[0.5, 0.73, 0.24] (brightened to Commons photos); tile 15.7k->25.6k, single 2.0k->7.7k; unverified in-game. Earlier: New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
   "dossier": "tools/dossiers/plants/nordenskioldia.md"
  },
  "nostoc_commune": {
@@ -11199,9 +11298,9 @@
   "kind": "plant",
   "model": "Broadleaf/Layered",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photo N. solandri dense broad crown W/H~0.8 from ~0.15H; sparse layered puffs W/H 0.71 base 0.27H -> 22 masses, W/H 0.88, base 0.19H; tile 17.1k->19.0k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.86->0.82; crown base 0.07->0.08H; leaf colour [0.2, 0.38, 0.15]->[0.37, 0.56, 0.28] (brightened to Commons photos); tile 23.8k->28.4k, single 3.0k->8.5k; unverified in-game. Earlier: photo N. solandri dense broad crown W/H~0.8 from ~0.15H; sparse layered puffs W/H 0.71 base 0.27H -> 22 masses, W/H 0.88, base 0.19H; tile 17.1k->19.0k",
   "dossier": "tools/dossiers/plants/nothofagus.md"
  },
  "nothosaurus_mirabilis": {
@@ -11262,9 +11361,9 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.59->0.62, crown base 0.16->0.10H, clumps 12->15; tile 139060->15108 (single 17662->2628)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.57->0.56; crown base 0.25->0.25H; width 0.58->0.67; tile 18.2k->26.2k, single 2.4k->7.9k; unverified in-game. Earlier: W/H 0.59->0.62, crown base 0.16->0.10H, clumps 12->15; tile 139060->15108 (single 17662->2628)",
   "dossier": "tools/dossiers/plants/nyssa.md"
  },
  "obamus_coronatus": {
@@ -11312,6 +11411,15 @@
   "note": "Turtle body plan: oval gently domed rib disc (power 2.6->2.0, depth h/l .068->.124), clawed 5-digit hands/feet replace paddles, shorter tail (~30%), broad turtle head raised on thick neck. 11408->11758 tris. No side life view found. Unverified in-game.",
   "dossier": "tools/dossiers/animals/odontochelys_semitestacea.md"
  },
+ "odontodactylus_scyllarus": {
+  "kind": "animal",
+  "model": "OdontodactylusScyllarus",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "eyes shrunk and lowered, greenish with dark mid-band (were big lilac balls). firstAge should be Paleogene (O. italicus, Lutetian; PBDB) but left Quaternary: needs evolution links.py rerun (stale, 482-link diff) - user decision",
+  "dossier": "tools/dossiers/animals/odontodactylus_scyllarus.md"
+ },
  "odontogriphus_omalus": {
   "kind": "animal",
   "model": "Odontogriphus",
@@ -11343,9 +11451,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photos old olives: gnarled thick short trunk, broad irregular grey-green dome W/H~1.3-1.5 from ~0.2H; W/H 1.1 sparse -> slender 6, width 1.35, 20 masses, greyer leaf: W/H 1.37, crown 0.12H up",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.50->1.48; crown base 0.08->0.12H; width 1.35->1.49; leaf colour [0.42, 0.5, 0.36]->[0.6, 0.67, 0.51] (brightened to Commons photos); tile 24.8k->33.0k, single 3.2k->9.9k; unverified in-game. Earlier: photos old olives: gnarled thick short trunk, broad irregular grey-green dome W/H~1.3-1.5 from ~0.2H; W/H 1.1 sparse -> slender 6, width 1.35, 20 masses, greyer leaf: W/H 1.37, crown 0.12H up",
   "dossier": "tools/dossiers/plants/olea.md"
  },
  "olenoides_serratus": {
@@ -12194,6 +12302,15 @@
   "note": "face rework 2: nasal overhang + carved nasal notch with set-back nostrils (nh_pal_quad nostril_back), heavy hooked prehensile upper lip over a set-back lower lip, deep cheeks; LOD0 23.1k -> 19.8k; face 1 -> 2",
   "dossier": "tools/dossiers/animals/paraceratherium_transouralicum.md"
  },
+ "paradisaea_raggiana": {
+  "kind": "animal",
+  "model": "RaggianaBirdOfParadise",
+  "verdict": "improved",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "male kept; added drab maroon-brown female (femaleModel + femaleFlightModel, no plumes/wires). Body still a plain egg with plate wings",
+  "dossier": "tools/dossiers/animals/paradisaea_raggiana.md"
+ },
  "paradoxides_davidis": {
   "kind": "animal",
   "model": "Paradoxides",
@@ -12279,9 +12396,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photo Persian ironwood: low wide multi-stem mound W/H~1.8 from the ground; thin flat umbrella -> 4 stems, crownBase 0.05, width 1.6, 22 masses; tile 24.4k->18.8k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.69->1.61; crown base 0.08->0.08H; tile 26.4k->33.4k, single 3.4k->9.9k; unverified in-game. Earlier: photo Persian ironwood: low wide multi-stem mound W/H~1.8 from the ground; thin flat umbrella -> 4 stems, crownBase 0.05, width 1.6, 22 masses; tile 24.4k->18.8k",
   "dossier": "tools/dossiers/plants/parrotia.md"
  },
  "parvancorina_minchami": {
@@ -12324,9 +12441,9 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photo flowering princess tree: broad dome W/H~1.3, crown from ~0.25H; W/H 0.9 dome -> width 1.15, crownBase 0.25, 18 masses; tile 24.2k->24.3k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.21->1.17; crown base 0.13->0.16H; tile 32.1k->32.4k, single 4.2k->9.7k; unverified in-game. Earlier: photo flowering princess tree: broad dome W/H~1.3, crown from ~0.25H; W/H 0.9 dome -> width 1.15, crownBase 0.25, 18 masses; tile 24.2k->24.3k",
   "dossier": "tools/dossiers/plants/paulownia.md"
  },
  "paurodendron": {
@@ -12590,6 +12707,15 @@
   "note": "Flat polygon fins -> rounded tapered dorsal/anal (anal larger, far back), slightly forked caudal with rounded lobes, leaf-shaped long pectorals; pointier snout. Unity unverified.",
   "dossier": "tools/dossiers/animals/phareodus_encaustus.md"
  },
+ "pharomachrus_mocinno": {
+  "kind": "animal",
+  "model": "ResplendentQuetzal",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "male models kept; added female femaleModel ResplendentQuetzalFemale + femaleFlightModel ResplendentQuetzalFlightFemale (grey breast, red only low, no streamers, dark bill). Needs model_visibility body share (streamers) from Unity",
+  "dossier": "tools/dossiers/animals/pharomachrus_mocinno.md"
+ },
  "pharyngolepis_oblongus": {
   "kind": "animal",
   "model": "PharyngolepisOblongus",
@@ -12769,6 +12895,15 @@
   "date": "2026-12-17",
   "note": "no reference image; own shape: 2-3 stout shoots crowned by spiral rosettes of long strap leaves with small cones (was jagged fan tufts); tile 22253->4858",
   "dossier": "tools/dossiers/plants/phylladoderma.md"
+ },
+ "phyllobates_terribilis": {
+  "kind": "animal",
+  "model": "PhyllobatesTerribilis",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "adult kept; new tadpole form PhyllobatesTerribilisTadpole (share 0.3, mapHip 0.01, dark grey-brown, true size ~3 cm); unverified in-game",
+  "dossier": "tools/dossiers/animals/phyllobates_terribilis.md"
  },
  "phyllospadix": {
   "kind": "plant",
@@ -12954,9 +13089,9 @@
   "kind": "plant",
   "model": "Broadleaf/Mottled",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "W/H 1.05->1.05, crown base 0.32->0.17-0.28H, bole H:D 16->11, more limbs/clumps; tile 9385->17821 (single 1579->2457)",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.06->1.04; crown base 0.17->0.19H; leaf colour [0.4, 0.58, 0.24]->[0.43, 0.55, 0.33] (brightened to Commons photos); tile 20.7k->25.9k, single 2.7k->7.8k; unverified in-game. Earlier: W/H 1.05->1.05, crown base 0.32->0.17-0.28H, bole H:D 16->11, more limbs/clumps; tile 9385->17821 (single 1579->2457)",
   "dossier": "tools/dossiers/plants/platanus.md"
  },
  "plateosaurus_trossingensis": {
@@ -13224,18 +13359,18 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "User decision: all-white crown removed; green crown with cottony seed catkins (fruit #EEEBE0 Catkin)",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.02->0.98; crown base 0.17->0.20H; leaf colour [0.38, 0.56, 0.22]->[0.41, 0.55, 0.26] (brightened to Commons photos); tile 22.7k->27.6k, single 2.9k->8.3k; unverified in-game. Earlier: User decision: all-white crown removed; green crown with cottony seed catkins (fruit #EEEBE0 Catkin)",
   "dossier": "tools/dossiers/plants/populus_deltoides.md"
  },
  "populus_tremuloides": {
   "kind": "plant",
   "model": "Broadleaf/Slender",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "aspen: slender white trunk, narrow crown in upper half W/H~0.35-0.4; sparse column with one big core lump -> 22 small masses, core 0.3; tile 3.2k->9.4k. Refs weak (looking-up grove shot, burnt stand)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.44->0.44; width 0.38->0.41; tile 12.4k->28.3k, single 1.6k->8.5k; unverified in-game. Earlier: aspen: slender white trunk, narrow crown in upper half W/H~0.35-0.4; sparse column with one big core lump -> 22 small masses, core 0.3; tile 3.2k->9.4k. Refs weak (looking-up grove shot, burnt stand)",
   "dossier": "tools/dossiers/plants/populus_tremuloides.md"
  },
  "porophoraspis_crenulata": {
@@ -13647,18 +13782,18 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-14",
-  "note": "peach: open-centre vase W/H~1.1; kept vase, 16 masses blob 0.32; tile 27.6k->18.3k. Refs are blossom close-ups only",
+  "rounds": 6,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.15->1.13; crown base 0.12->0.12H; width 1.1->1.24; tile 24.7k->32.6k, single 3.1k->9.8k; unverified in-game. Earlier: peach: open-centre vase W/H~1.1; kept vase, 16 masses blob 0.32; tile 27.6k->18.3k. Refs are blossom close-ups only",
   "dossier": "tools/dossiers/plants/prunus_persica.md"
  },
  "prunus_serrulata": {
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "all-vertex W/H ~1.2->1.46, crown base 0.25H, clumps 12->16; tile 24461->19232 (single 3314->3418)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.32->1.27; tile 25.6k->31.3k, single 3.5k->9.3k; unverified in-game. Earlier: all-vertex W/H ~1.2->1.46, crown base 0.25H, clumps 12->16; tile 24461->19232 (single 3314->3418)",
   "dossier": "tools/dossiers/plants/prunus_serrulata.md"
  },
  "psarolepis_romeri": {
@@ -13836,9 +13971,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.18->1.39, stouter stems, limbs 5->7; tile 7048->17661 (single 1237->2561)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.34->1.31; crown base 0.13->0.14H; leaf colour [0.28, 0.48, 0.18]->[0.41, 0.57, 0.29] (brightened to Commons photos); tile 20.7k->27.0k, single 2.7k->8.1k; unverified in-game. Earlier: W/H 1.18->1.39, stouter stems, limbs 5->7; tile 7048->17661 (single 1237->2561)",
   "dossier": "tools/dossiers/plants/pterocarya.md"
  },
  "pterodactylus_antiquus": {
@@ -13858,6 +13993,15 @@
   "date": "2026-12-13",
   "note": "wing planform redone (forward wrist, swept pointed tip, concave trailing edge to ankles) instead of straight wedge; skull 0.14->0.11 of span, stronger upcurve; pale bristle comb (fringe sheet + bristles); paler bill. Wing normals left to the shared fix. Unverified in-game.",
   "dossier": "tools/dossiers/animals/pterodaustro_guinazui.md"
+ },
+ "pterois_volitans": {
+  "kind": "animal",
+  "model": "PteroisVolitans",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "model kept: banded body, separate dorsal spines, fanned free-rayed pectorals, eye tentacles; 23.1k tris; unverified in-game",
+  "dossier": "tools/dossiers/animals/pterois_volitans.md"
  },
  "pteronarcys_californica": {
   "kind": "animal",
@@ -13953,9 +14097,9 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 0.51->0.69, cone->oval, clumps 12->16; tile 132120->17659 (single 17182->3255)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.62->0.63; width 0.65->0.71; tile 24.0k->31.7k, single 2.9k->9.4k; unverified in-game. Earlier: W/H 0.51->0.69, cone->oval, clumps 12->16; tile 132120->17659 (single 17182->3255)",
   "dossier": "tools/dossiers/plants/pyrus_calleryana.md"
  },
  "qilinyu_rostrata": {
@@ -13989,9 +14133,9 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.14->1.39, crown base 0.16->0.09-0.2H, bole H:D 14->12; tile 16150->19407 (single 2354->2738)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) - pilot, now with the shared foot/stems; W/H 1.28->1.31; crown base 0.24->0.24H; leaf colour [0.26, 0.46, 0.18]->[0.36, 0.55, 0.22] (brightened to Commons photos); tile 30.1k->28.8k, single 9.1k->8.6k; unverified in-game. Earlier: W/H 1.14->1.39, crown base 0.16->0.09-0.2H, bole H:D 14->12; tile 16150->19407 (single 2354->2738)",
   "dossier": "tools/dossiers/plants/quercus.md"
  },
  "quetzalcoatlus": {
@@ -14579,13 +14723,22 @@
   "note": "face rework: balloon muzzle + sausage brow bar replaced by Toumai face from TM 266 casts, SahelanthropusCL restoration and chimp photos: brow ledge with orbital pillars, deep wide-set eyes, flat nose pad + nostrils, long upper lip, separate lips + mouth line, cheekbones, receding chin, large cupped ears, throat fill (no tunnel under jaw); face 2 front/side; 11040->11792 tris (body max_tris 3800->3400). Unverified in-game (editor still shows old mesh, no reimport).",
   "dossier": "tools/dossiers/animals/sahelanthropus_tchadensis.md"
  },
+ "salamandra_salamandra": {
+  "kind": "animal",
+  "model": "SalamandraSalamandra",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "adult kept; added gilled aquatic larva form SalamandraSalamandraLarva (share 0.25, 0.3x length): olive mottled, yellow limb spots, 3 pairs bushy gills, tail fin; unverified in-game",
+  "dossier": "tools/dossiers/animals/salamandra_salamandra.md"
+ },
  "salix_alba": {
   "kind": "plant",
   "model": "Broadleaf/Slender",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "W/H 0.95->1.13, silvery leaf, droop 0.3; tile 3267->13251 (single 819->2364)",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.03->1.03; crown base 0.11->0.14H; width 0.9->0.98; leaf colour [0.58, 0.64, 0.5]->[0.59, 0.64, 0.47] (brightened to Commons photos); tile 16.2k->26.3k, single 2.1k->7.9k; unverified in-game. Earlier: W/H 0.95->1.13, silvery leaf, droop 0.3; tile 3267->13251 (single 819->2364)",
   "dossier": "tools/dossiers/plants/salix_alba.md"
  },
  "salix_arctica": {
@@ -14709,9 +14862,9 @@
   "kind": "plant",
   "model": "Broadleaf/Tall",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-14",
-  "note": "New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
+  "rounds": 5,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.84->0.83; crown base 0.19->0.14H; width 0.7->0.79; leaf colour [0.28, 0.48, 0.18]->[0.42, 0.61, 0.29] (brightened to Commons photos); tile 10.6k->25.7k, single 1.3k->7.7k; unverified in-game. Earlier: New per-species builder (AddBroadleafTree/AddPalmTree/AddGinkgoTree): crown envelope, branching, foliage masses + leaf cards, bark/leaf colours set from the dossier habit; not matched photo-by-photo on every view",
   "dossier": "tools/dossiers/plants/sapindopsis.md"
  },
  "sarcoprion_edax": {
@@ -14772,9 +14925,9 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "photo oblong open crown W/H~0.6 base ~0.4H; lumpy generic blob -> leader + 16 smaller masses, W/H 0.68, crown 0.36-1.0H; brighter leaf; tile 20.4k (single 3.9k)",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.67->0.67; crown base 0.33->0.33H; width 0.6->0.64; leaf colour [0.33, 0.54, 0.2]->[0.41, 0.58, 0.27] (brightened to Commons photos); tile 23.8k->32.3k, single 3.1k->9.7k; unverified in-game. Earlier: photo oblong open crown W/H~0.6 base ~0.4H; lumpy generic blob -> leader + 16 smaller masses, W/H 0.68, crown 0.36-1.0H; brighter leaf; tile 20.4k (single 3.9k)",
   "dossier": "tools/dossiers/plants/sassafras.md"
  },
  "satanas_gigas": {
@@ -14979,9 +15132,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.11->1.30, bole slender 22->10; tile 11648->18922 (single 2029->2822)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.32->1.32; crown base 0.40->0.39H; width 1.4->1.33; crownBase 0.4->0.49; leaf colour [0.28, 0.48, 0.18]->[0.37, 0.53, 0.28] (brightened to Commons photos); tile 22.2k->28.8k, single 2.9k->8.6k; unverified in-game. Earlier: W/H 1.11->1.30, bole slender 22->10; tile 11648->18922 (single 2029->2822)",
   "dossier": "tools/dossiers/plants/sclerocarya.md"
  },
  "scutosaurus_karpinskii": {
@@ -15438,9 +15591,9 @@
   "kind": "plant",
   "model": "Broadleaf/Emergent",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "User decision: whole-crown colour removed (plants.py LOOKS crown -> blossom); green crown with 24-32 scattered flower clusters (showy blossom in LightFruitAndBlossom); tile <=30k",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.82->0.81; crown base 0.20->0.21H; width 0.75->0.79; leaf colour [0.18, 0.36, 0.14]->[0.23, 0.39, 0.16] (brightened to Commons photos); tile 30.6k->31.3k, single 4.0k->9.3k; unverified in-game. Earlier: User decision: whole-crown colour removed (plants.py LOOKS crown -> blossom); green crown with 24-32 scattered flower clusters (showy blossom in LightFruitAndBlossom); tile <=30k",
   "dossier": "tools/dossiers/plants/spathodea.md"
  },
  "sphaerocodium": {
@@ -15947,6 +16100,15 @@
   "note": "After Whalen & Landman 2022 reconstruction: mantle slimmed to a cylindrical torpedo (radius 0.12->0.09, length:width 4.6->~7) with a blunt rounded end; flat-slab fins replaced by nh_foil aerofoil fins meeting at the midline as one rounded posterior lobe (~1.6x mantle width); arms shortened (0.30/0.62 -> 0.20/0.48, long pair ~27% of length); pale pinkish colours with yellow-green eyes. 5712->6160 tris, 0 degenerate tangents; verified in Unity. Vampyropod placement disputed (Sutton et al. 2023).",
   "dossier": "tools/dossiers/animals/syllipsimopodi_bideni.md"
  },
+ "synchiropus_splendidus": {
+  "kind": "animal",
+  "model": "SynchiropusSplendidus",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "box pectoral/pelvic fins rebuilt as rounded fans; colours kept; snout pole colour pinch remains; unverified in-game",
+  "dossier": "tools/dossiers/animals/synchiropus_splendidus.md"
+ },
  "synchysidendron": {
   "kind": "plant",
   "model": "Lycopsid/",
@@ -15978,9 +16140,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "photos: lilac multi-stem shrub-tree, dense oval W/H~0.8 from ~0.1H; column (shape 4) -> ellipsoid, width 0.8, 18 masses; tile 21.8k->17.0k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.90->0.90; crown base 0.12->0.06H; width 0.8->0.89; tile 23.2k->33.3k, single 3.1k->9.9k; unverified in-game. Earlier: photos: lilac multi-stem shrub-tree, dense oval W/H~0.8 from ~0.1H; column (shape 4) -> ellipsoid, width 0.8, 18 masses; tile 21.8k->17.0k",
   "dossier": "tools/dossiers/plants/syringa.md"
  },
  "sysciophlebia_praepilata": {
@@ -16059,9 +16221,9 @@
   "kind": "plant",
   "model": "Broadleaf/Dome",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "tamarind: dense broad dome W/H~1.2-1.5 from ~0.25H (fetched refs were only pods/seedling, form from knowledge); flat sparse plate W/H 1.76 -> width 0.82 (wide 1.2 scales it), 20 masses: W/H 1.51; tile 24.7k->19.1k",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.37->1.36; crown base 0.24->0.24H; width 0.82->0.89; leaf colour [0.28, 0.48, 0.18]->[0.35, 0.48, 0.25] (brightened to Commons photos); tile 23.2k->31.8k, single 3.0k->9.5k; unverified in-game. Earlier: tamarind: dense broad dome W/H~1.2-1.5 from ~0.25H (fetched refs were only pods/seedling, form from knowledge); flat sparse plate W/H 1.76 -> width 0.82 (wide 1.2 scales it), 20 masses: W/H 1.51; tile 24.7k->19.1k",
   "dossier": "tools/dossiers/plants/tamarindus.md"
  },
  "tamarix": {
@@ -16410,9 +16572,9 @@
   "kind": "plant",
   "model": "Broadleaf/Bushy",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "Builder fix: cauliflorous pods on the trunk (trunkFruit 14) under a low crown; pods partly hidden by the crown",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.02->1.02; crown base 0.19->0.20H; width 0.9->1.0; leaf colour [0.18, 0.36, 0.14]->[0.36, 0.54, 0.27] (brightened to Commons photos); tile 23.0k->32.8k, single 3.0k->9.9k; unverified in-game. Earlier: Builder fix: cauliflorous pods on the trunk (trunkFruit 14) under a low crown; pods partly hidden by the crown",
   "dossier": "tools/dossiers/plants/theobroma.md"
  },
  "theraphosa_blondi": {
@@ -16527,9 +16689,9 @@
   "kind": "plant",
   "model": "Broadleaf/Dome",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "crown base 0.27->0.23H, W/H 0.73->0.84 (all-vertex), clumps 12->16; tile 34382->26000 (single 4401->3944)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) - pilot, now with the shared foot/stems; W/H 0.66->0.68; crown base 0.14->0.13H; leaf colour [0.28, 0.48, 0.18]->[0.35, 0.55, 0.24] (brightened to Commons photos); tile 33.1k->32.4k, single 9.8k->9.6k; unverified in-game. Earlier: crown base 0.27->0.23H, W/H 0.73->0.84 (all-vertex), clumps 12->16; tile 34382->26000 (single 4401->3944)",
   "dossier": "tools/dossiers/plants/tilia.md"
  },
  "tingia": {
@@ -16765,6 +16927,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt: lemon capsule L:W 2.1->1.67 with pointed poles, level-cut open cup with real rim; larva now a flat planispiral (2.1 turns) instead of a corkscrew helix, matching pressed-muscle photos. Small rim flap at the pole tips left. Unverified in-game (editor not yet reimported).",
   "dossier": "tools/dossiers/animals/trichinella_spiralis.md"
+ },
+ "trichoglossus_moluccanus": {
+  "kind": "animal",
+  "model": "RainbowLorikeet",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-21",
+  "note": "model kept: blue head, orange breast, dark blue belly, green back, pointed tail, orange-red bill; sexes alike; unverified in-game",
+  "dossier": "tools/dossiers/animals/trichoglossus_moluccanus.md"
  },
  "trichomonas_gallinae": {
   "kind": "animal",
@@ -17166,9 +17337,9 @@
   "kind": "plant",
   "model": "Broadleaf/Oval",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "elm: vase W/H~1.0-1.2 from ~0.35H (ref: avenue of elm trunks only); narrow vase W/H 0.79 crown 0.39H -> width 1.25, crownBase 0.38, 22 masses, slight droop; measured W/H ~1.0",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 0.95->0.95; crown base 0.17->0.17H; width 1.25->1.33; crownBase 0.38->0.31; leaf colour [0.18, 0.36, 0.14]->[0.32, 0.55, 0.29] (brightened to Commons photos); tile 26.4k->28.3k, single 3.4k->8.5k; unverified in-game. Earlier: elm: vase W/H~1.0-1.2 from ~0.35H (ref: avenue of elm trunks only); narrow vase W/H 0.79 crown 0.39H -> width 1.25, crownBase 0.38, 22 masses, slight droop; measured W/H ~1.0",
   "dossier": "tools/dossiers/plants/ulmus.md"
  },
  "ulodendron": {
@@ -17841,9 +18012,9 @@
   "kind": "plant",
   "model": "Broadleaf/Spreading",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-14",
-  "note": "W/H 1.18->1.29, droop 0.3->0.45; tile 24676->16471 (single 4489->3666)",
+  "rounds": 7,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.25->1.22; crown base 0.36->0.35H; crownBase 0.3->0.47; tile 21.8k->32.3k, single 2.8k->9.6k; unverified in-game. Earlier: W/H 1.18->1.29, droop 0.3->0.45; tile 24676->16471 (single 4489->3666)",
   "dossier": "tools/dossiers/plants/wisteria.md"
  },
  "wisteria_vine": {
@@ -18120,9 +18291,9 @@
   "kind": "plant",
   "model": "Broadleaf/Round",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-14",
-  "note": "photos old Korean zelkovas: massive short trunk, low fork, very broad vase W/H~1.3-1.4; narrow vase W/H~0.7 -> slender 12, fork 0.22, width 1.45, 22 masses: W/H 1.04; tile 4.1k->19.1k",
+  "rounds": 8,
+  "date": "2026-12-21",
+  "note": "card crown (leaf-cluster cards on a branch framework) rollout; W/H 1.02->1.00; crown base 0.12->0.18H; leaf colour [0.28, 0.48, 0.18]->[0.37, 0.53, 0.3] (brightened to Commons photos); tile 22.9k->27.0k, single 3.0k->8.1k; unverified in-game. Earlier: photos old Korean zelkovas: massive short trunk, low fork, very broad vase W/H~1.3-1.4; narrow vase W/H~0.7 -> slender 12, fork 0.22, width 1.45, 22 masses: W/H 1.04; tile 4.1k->19.1k",
   "dossier": "tools/dossiers/plants/zelkova.md"
  },
  "zhongjianichthys_rostratus": {

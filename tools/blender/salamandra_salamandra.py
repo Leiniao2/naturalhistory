@@ -186,6 +186,81 @@ def build():
                    contrast=0.25, passes=1, roughness=0.18)
 
 
-if __name__ == "__main__":
+# ---------------------------------------------------------------- the larva (species.json form)
+#
+# Fire salamanders give birth to aquatic larvae in cool streams: born ~2.5-3 cm long, they grow to
+# ~5-7 cm before metamorphosis (Wikipedia; AmphibiaWeb). Brownish-olive, finely mottled darker,
+# pale below, with a small yellowish spot at the base of each leg, three pairs of bushy red
+# external gills, a broad flat head and a tail fin rising from the middle of the back.
+# Modelled at 0.3 of the adult's length (6 cm against 20 cm), beside the adult.
+
+LARVA = "--larva" in sys.argv
+OLIVE = C(0.36, 0.30, 0.18)
+OLIVE_DARK = C(0.16, 0.13, 0.08)
+PALE = C(0.62, 0.58, 0.46)
+LIMB_SPOT = C(0.92, 0.80, 0.36)
+GILL = C(0.78, 0.30, 0.28)
+LARVA_LEGS = []
+
+
+def larva_parts():
+    parts = []
+    ys = [-0.17, -0.12, -0.04, 0.04, 0.10, 0.17, 0.24, 0.30]
+    rs = [0.030, 0.034, 0.036, 0.032, 0.024, 0.016, 0.009, 0.0]
+    parts.append(nh.tube([(0, y, 0.035) for y in ys], rs, sides=18, scale_xy=(1.0, 0.9)))
+    parts.append(nh.uv_ellipsoid((0, -0.19, 0.034), (0.042, 0.055, 0.024), 20, 12))           # broad flat head
+    parts.append(nh.uv_ellipsoid((0, 0.16, 0.042), (0.006, 0.16, 0.046), 12, 16))            # tail fin
+    for sx in (1, -1):
+        for front, y0 in ((True, -0.10), (False, 0.06)):
+            sh = Vector((sx * 0.025, y0, 0.03))
+            el = Vector((sx * 0.055, y0 - 0.005, 0.022))
+            ft = Vector((sx * 0.065, y0 + (-0.02 if front else 0.01), 0.004))
+            LARVA_LEGS.append((sx, front, ft))
+            parts.append(nh.tube([sh, el, ft], [0.010, 0.007, 0.006], sides=8))
+    return parts
+
+
+def larva_paint(co, n):
+    if n.z < -0.4:
+        return PALE
+    for sx, front, ft in LARVA_LEGS:
+        root = Vector((sx * 0.028, -0.10 if front else 0.06, 0.04))
+        if (co - root).length < 0.012:
+            return LIMB_SPOT
+    m = noise.noise(co * 60.0) + 0.5 * noise.noise(co * 140.0)
+    return nh.lerp(OLIVE, OLIVE_DARK, nh.smoothstep(0.0, 0.6, m))
+
+
+def larva_details(surf):
+    out = []
+    for sx in (1, -1):
+        out.append((nh.ellipsoid((sx * 0.03, -0.215, 0.047), (0.007, 0.007, 0.006), 2), EYE))
+        # three bushy external gills behind the head, swept back and out
+        for k in range(3):
+            root = Vector((sx * 0.036, -0.155 + 0.010 * k, 0.045 - 0.008 * k))
+            d = Vector((sx * 0.75, 0.55, 0.35 - 0.25 * k)).normalized()
+            tip = root + d * (0.046 - 0.005 * k)
+            out.append((nh.tube([root, root.lerp(tip, 0.5), tip], [0.004, 0.0035, 0.001], sides=6), GILL))
+            for j in range(4):
+                b = root.lerp(tip, 0.25 + 0.2 * j)
+                side = d.cross(Vector((0, 0, 1))).normalized()
+                for sgn in (1, -1):
+                    out.append((nh.tube([b, b + (side * sgn * 0.6 + d * 0.4).normalized() * 0.008], [0.0016, 0.0], sides=4), GILL))
+    for sx, front, ft in LARVA_LEGS:
+        fwd = Vector((sx * 0.3, -1 if front else -0.6, 0)).normalized()
+        out += q.toes(ft, fwd, (0.008, 0.011, 0.012, 0.009) if front else (0.008, 0.011, 0.013, 0.011, 0.008),
+                      1.5, 0.0028, OLIVE_DARK)
+    return out
+
+
+def build_larva():
+    return q.build(NAME + "Larva", larva_parts(), larva_paint, larva_details, voxel=0.005, smooth=4, max_tris=None,
+                   contrast=0.2, passes=1, roughness=0.3)
+
+
+if __name__ == "__main__" and LARVA:
+    nh.run(build_larva, NAME + "Larva", ground=(0.40, 0.33, 0.24), background=(0.55, 0.58, 0.55),
+           views=((35, 30), (-90, 8), (0, 80)))
+elif __name__ == "__main__":
     nh.run(build, NAME, ground=(0.40, 0.33, 0.24), background=(0.55, 0.58, 0.55),
            views=((35, 30), (-90, 8), (0, 80)))

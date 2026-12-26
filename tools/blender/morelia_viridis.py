@@ -34,19 +34,63 @@ FLANK = C(0.45, 0.80, 0.18)       # yellower flanks
 BELLY = C(0.82, 0.88, 0.48)
 LIP = C(0.86, 0.90, 0.55)
 WHITE = C(0.95, 0.97, 0.94)
-PIT = C(0.10, 0.16, 0.06)
+PIT = C(0.12, 0.26, 0.08)
 
+JUVENILE = "--juvenile" in sys.argv     # the yellow hatchling phase (a species.json form)
+K = 0.30 if JUVENILE else 1.0          # hatchlings ~35-45 cm against ~170 cm adults (yellow until ~55 cm)
+
+# Adult proportions from photos: mid-body diameter ~3.2% of the total length (about 5.5 cm on a
+# 170 cm snake), head ~4.5% of the length and a little wider than the body, on a thin neck.
 SPEC = sn.Spec(
-    name="MoreliaViridis",
-    length=2.2, girth=0.072, neck=0.42, neck_at=0.07, tail=0.15, tail_tip=0.10,
-    head_len=0.17, head_w=0.072, head_h=0.042, snout=0.55, flat=1.05,
-    eye_r=0.0145, eye_at=0.30, eye_col=(0.004, 0.004, 0.004), iris_col=C(0.62, 0.68, 0.58), slit=True,
-    tongue_col=C(0.18, 0.12, 0.16), voxel=0.0125, sides=18,
+    name="MoreliaViridisJuvenile" if JUVENILE else "MoreliaViridis",
+    length=2.2 * K, girth=0.036 * K * (1.08 if JUVENILE else 1.0), neck=0.52, neck_at=0.07, tail=0.15, tail_tip=0.10,
+    head_len=0.105 * K * (1.2 if JUVENILE else 1.0), head_w=0.040 * K * (1.2 if JUVENILE else 1.0),
+    head_h=0.024 * K * (1.2 if JUVENILE else 1.0), snout=0.55, flat=1.08,
+    eye_r=0.0068 * K * (1.25 if JUVENILE else 1.0), eye_at=0.30, eye_col=(0.004, 0.004, 0.004),
+    iris_col=C(0.62, 0.68, 0.58) if not JUVENILE else C(0.80, 0.72, 0.35), slit=True,
+    tongue_col=C(0.18, 0.12, 0.16), voxel=0.0075 * K, sides=20,
 )
 H = SPEC.head_len / SPEC.length
 
 
+YELLOW = C(0.96, 0.84, 0.10)
+YELLOW_LO = C(0.98, 0.92, 0.45)
+EDGE = C(0.32, 0.16, 0.18)
+
+
+def paint_juvenile(co, n, u):
+    """Hatchling: lemon yellow, paler below, a broken dorsal line of white spots ringed in dark
+    maroon, scattered maroon-edged flecks on the flanks, and a dark stripe through the eye."""
+    up = n.z
+    r = sn.radius(SPEC, u)
+    c = nh.lerp(YELLOW, YELLOW_LO, nh.smoothstep(-0.2, -0.7, up))
+    if u < H * 1.05:
+        if abs(up) < 0.25 and H * 0.2 < u < H * 0.9 and co.z > 0:
+            return EDGE
+        return c
+    if up > 0.6 and u < 0.94:
+        k = u * 26.0 + 0.4 * noise.noise(co * 40.0)
+        f = k % 1.0
+        cell = math.floor(k)
+        if noise.noise(Vector((cell * 0.41, 2.3, 0.9)) * 3.0) > 0.05:
+            d = math.hypot(co.x / (r * 0.55), (f - 0.5) * 2.2)
+            if d < 0.55:
+                return WHITE
+            if d < 0.85:
+                return EDGE
+    if 0.0 < up < 0.7 and u < 0.92:
+        d, pts = noise.voronoi(co / K * 30.0, distance_metric="DISTANCE", exponent=2.5)
+        if noise.cell(pts[0]) > 0.88:
+            if d[0] < 0.16:
+                return WHITE
+            if d[0] < 0.30:
+                return EDGE
+    return c
+
+
 def paint(co, n, u):
+    if JUVENILE:
+        return paint_juvenile(co, n, u)
     up = n.z
     r = sn.radius(SPEC, u)
     c = nh.lerp(GREEN, GREEN_DARK, 0.5 + 0.5 * noise.noise(co * 9.0))
@@ -81,8 +125,8 @@ def extras(surf, hz):
             y = y0 + SPEC.head_len * (0.12 + 0.12 * k)
             for dz, sc in ((-0.18, 1.0), (-0.62, 0.8)):
                 hit, nrm = surf.ray((sx * 0.3, y, hz + SPEC.head_h * dz), (-sx, 0, 0))
-                if hit is not None and abs(hit.x) > SPEC.head_w * 0.3:
-                    out.append((nh.ellipsoid(hit, (0.0035 * sc, 0.0055 * sc, 0.0045 * sc), 1), PIT))
+                if not JUVENILE and hit is not None and abs(hit.x) > SPEC.head_w * 0.3:
+                    out.append((nh.ellipsoid(hit, (0.0013 * sc * K, 0.0024 * sc * K, 0.0019 * sc * K), 1), PIT))
     return out
 
 

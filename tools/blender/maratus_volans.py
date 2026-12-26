@@ -51,9 +51,10 @@ PARAMS = dict(
     base=0.09,
     ceph=(0.11, 0.13, 0.085), ceph_box=0.32, ceph_front_h=0.3,
     abd=(0.05, 0.06, 0.05), abd_lift=0.0, abd_tilt=0.0,
-    leg_r=0.02, leg_taper=0.5,
+    leg_r=0.022, leg_taper=0.5,
     # legs I, II and IV on the ground; III is raised in the display (added below)
-    legs=((-0.8, -0.34, 0.32, 0.17), (-0.3, -0.10, 0.38, 0.17), (0.7, 0.32, 0.34, 0.18)),
+    # short, stout jumping-spider legs (photos: legs I about the cephalothorax length and a half)
+    legs=((-0.8, -0.34, 0.25, 0.15), (-0.3, -0.10, 0.29, 0.15), (0.7, 0.32, 0.27, 0.16)),
     palp_len=0.10, palp_r=0.017,
     cheli=(0.028, 0.03, 0.03),
     ceph_col=DARK, ceph_dark=BLACK,
@@ -168,7 +169,34 @@ def raised_leg(mb, hip, sx):
     mb.add(nh.uv_ellipsoid(tip + Vector((sx * 0.005, 0, 0.012)), (0.014, 0.014, 0.022), 8, 6), WHITE)
 
 
+FEMALE = "--female" in sys.argv   # femaleModel: drab mottled brown-grey, no fan, all legs on the ground
+FEM_BROWN = C(0.42, 0.33, 0.24)
+FEM_DARK = C(0.22, 0.17, 0.12)
+FEM_PALE = C(0.66, 0.58, 0.46)
+
+
+def build_female():
+    q.standard_view()
+    p = dict(sp.DEFAULTS)
+    p.update(PARAMS)
+    p.update(dict(abd=(0.085, 0.12, 0.075), legs=PARAMS["legs"][:2] + ((0.2, 0.10, 0.27, 0.15),) + PARAMS["legs"][2:],
+                  ceph_col=FEM_BROWN, ceph_dark=FEM_DARK, abd_col=FEM_BROWN, leg_col=FEM_PALE, leg_ring=FEM_DARK))
+    mb, ceph_c, abd_c = sp.build_spider(p)
+    # mottle the abdomen and cephalothorax (the builder's flat browns)
+    bm = mb.bm
+    for f in bm.faces:
+        for loop in f.loops:
+            c = loop[mb.col]
+            if (Vector(c[:3]) - Vector(FEM_BROWN)).length < 0.05:
+                k = noise.noise(loop.vert.co * 60.0)
+                loop[mb.col] = (*nh.lerp(FEM_BROWN, FEM_DARK if k < 0 else FEM_PALE, min(0.7, abs(k) * 1.2)), c[3])
+    cx, cy, cz = p["ceph"]
+    return sp.finish(mb, NAME + "Female", p["base"] + cz * 0.5, True, roughness=0.5)
+
+
 def build():
+    if FEMALE:
+        return build_female()
     q.standard_view()
     p = dict(sp.DEFAULTS)
     p.update(PARAMS)
@@ -184,5 +212,5 @@ def build():
 
 
 if __name__ == "__main__":
-    nh.run(build, NAME, ground=(0.45, 0.40, 0.30), background=(0.55, 0.58, 0.55),
+    nh.run(build, NAME + "Female" if FEMALE else NAME, ground=(0.45, 0.40, 0.30), background=(0.55, 0.58, 0.55),
            views=((35, 30), (0, 75), (-90, 10), (0, 12)))
