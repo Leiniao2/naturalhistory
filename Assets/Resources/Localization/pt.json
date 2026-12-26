@@ -10385,8 +10385,8 @@
    "v": "Antarctilamna"
   },
   {
-   "k": "Antenna Grooming",
-   "v": "Limpeza das antenas"
+   "k": "Sense Grooming",
+   "v": "Limpeza dos sentidos"
   },
   {
    "k": "Antennal Glands",
@@ -11442,7 +11442,7 @@
   },
   {
    "k": "Burgess Shale",
-   "v": "Burgess Shale"
+   "v": "Folhelho Burgess"
   },
   {
    "k": "Burgess Shale and Chengjiang biotas preserve soft-bodied animals",
@@ -12438,7 +12438,7 @@
   },
   {
    "k": "Countercurrent Heat Exchange",
-   "v": "Troca de calor em contracorrente"
+   "v": "Troca em contracorrente"
   },
   {
    "k": "Countershading",
@@ -15326,7 +15326,7 @@
   },
   {
    "k": "Hindgut Fermentation",
-   "v": "Fermentação no intestino grosso"
+   "v": "Fermentação pós-gástrica"
   },
   {
    "k": "Hinged jaws made from gill arches, so prey can be grabbed.",
@@ -17159,10 +17159,6 @@
   {
    "k": "Mastodonsaurus",
    "v": "Mastodonsaurus"
-  },
-  {
-   "k": "Mastopora",
-   "v": "Mastopora"
   },
   {
    "k": "Mate Guarding",
@@ -22038,7 +22034,7 @@
   },
   {
    "k": "Temperature Sex Determination",
-   "v": "Determinação sexual pela temperatura"
+   "v": "Sexo pela temperatura"
   },
   {
    "k": "Temperature: {0:0.0} °C",
@@ -22069,8 +22065,8 @@
    "v": "Cupim"
   },
   {
-   "k": "Termite Mounds",
-   "v": "Cupinzeiros"
+   "k": "Mound Cities",
+   "v": "Cidades-montículo"
   },
   {
    "k": "Termites of northern Australia's tropical savannas that build earth mounds up to 8 metres tall, among the largest structures made by any animal besides humans. Soldiers defend the colony by squirting sticky glue from a pointed snout. Termites themselves date back to the Cretaceous.",
@@ -28653,10 +28649,6 @@
    "v": "Colpodexylon"
   },
   {
-   "k": "Duisbergia",
-   "v": "Duisbergia"
-  },
-  {
    "k": "Barinophyton",
    "v": "Barinophyton"
   },
@@ -33705,10 +33697,6 @@
    "v": "Os tapetes microbianos de água doce são mantos viscosos de cianobactérias e outros micróbios que cobrem o fundo de lagos, lagoas e nascentes. Organizam-se em camadas conforme a luz: no topo os fotossintetizantes verdes, abaixo muitas vezes bactérias púrpuras do enxofre e no fundo bactérias que dispensam oxigênio, tudo unido por uma mucilagem pegajosa que retém o lodo. Esses tapetes viviam em água doce muito antes das plantas, como mostram fundos de lago fósseis de cerca de um bilhão de anos na Escócia, e persistem onde faltam pastadores, como sob o gelo dos lagos da Antártida."
   },
   {
-   "k": "Mastopora is a fossil dasyclad, a green alga of the order Dasycladales, from the Ordovician and Silurian seas of North America and the Baltic region. Its body was a hollow ball or club a few centimetres across, built around a central stalk from which whorls of short branches radiated; their tips pressed together into a honeycomb of six-sided cells on the surface, and the whole was coated in lime. It is often confused with the similar-looking receptaculitids, and its knobbly balls are common in some Ordovician limestones.",
-   "v": "Mastopora é uma dasicladácea fóssil, uma alga verde da ordem Dasycladales, dos mares do Ordoviciano e do Siluriano da América do Norte e da região do Báltico. Seu corpo era uma bola ou clava oca de alguns centímetros, construída em torno de um eixo central de onde irradiavam verticilos de ramos curtos; as pontas se comprimiam na superfície formando um favo de células hexagonais, e o conjunto era calcificado, por isso se fossilizou. É muitas vezes confundida com os receptaculitídeos, de aspecto parecido, e suas bolas nodosas são comuns em alguns calcários ordovicianos."
-  },
-  {
    "k": "Vermiporella is a fossil calcified green alga from the Ordovician to the Devonian, especially common in the limestones of the Baltic region. It grew as thin, branching tubes well under a millimetre thick, tangled into small clumps on the shallow seabed; the lime crust was pierced by fine pores where the alga’s threads reached the surface, which gives the name, roughly ‘wormlike pores’. Known only from these limy tubes in thin sections of rock, it is usually placed among the dasyclad-like green algae, though its exact relationships are debated.",
    "v": "Vermiporella é uma alga verde calcificada fóssil, do Ordoviciano ao Devoniano, especialmente comum nos calcários da região do Báltico. Crescia como tubos finos e ramificados, bem mais finos que um milímetro, emaranhados em pequenos tufos no fundo raso; sua crosta calcária era perfurada por poros finos onde os filamentos da alga chegavam à superfície, daí o nome, mais ou menos ‘poros vermiformes’. É conhecida apenas por esses tubos calcários vistos em lâminas delgadas de rocha, e costuma ser colocada entre as algas verdes próximas das dasicladáceas, embora seu parentesco exato seja debatido."
   },
@@ -35705,10 +35693,6 @@
    "v": "Colpodexylon é um licopódio herbáceo extinto (licópsida), conhecido por fósseis de compressão de rochas do Devoniano médio e superior, descrito primeiro no estado de Nova York e depois registrado em outros continentes. Seus caules, de até alguns centímetros de espessura, eram densamente cobertos de folhas em espiral, cada uma dividida perto da ponta em três pontas finas, como diz o nome trifurcatum. Os esporângios ficavam na face superior de folhas férteis misturadas às estéreis. Pertence aos primeiros licopódios, anteriores às grandes árvores de escamas dos pântanos do carvão."
   },
   {
-   "k": "Duisbergia mirabilis is a puzzling extinct plant from Middle Devonian rocks of the Rhineland in Germany, known from compression fossils. It was an unbranched, stout trunk up to about two metres tall, swollen at the base and densely set on its upper part with short, strap-like leaves, looking somewhat like a leafy column. It was long placed with the lycopsids, but in 2013 its ‘leaves’ were shown to be the stubs of shed branches and its trunks to carry the branches of Calamophyton, a cladoxylopsid related to the forerunners of ferns and horsetails. Its name, ‘mirabilis’, means ‘wonderful’, for its strange build.",
-   "v": "Duisbergia mirabilis é uma enigmática planta extinta de rochas do Devoniano médio da Renânia, na Alemanha, conhecida por fósseis de compressão. Era um tronco robusto e sem ramos de até cerca de dois metros, dilatado na base e densamente coberto na parte superior por folhas curtas em fita, como uma coluna folhosa. Por muito tempo foi colocada entre as licópsidas, mas em 2013 mostrou-se que suas ‘folhas’ eram tocos de ramos caídos e que seus troncos levavam os ramos de Calamophyton, uma cladoxilópsida aparentada aos precursores das samambaias e cavalinhas. Seu nome, ‘mirabilis’, ‘maravilhosa’, refere-se à sua estranha construção."
-  },
-  {
    "k": "Barinophyton is a genus of strange extinct plants of the Late Devonian and Early Carboniferous, known from compression fossils. Its leafless, forking stems ended in long, narrow fertile spikes, in which flattened spore sacs, each on a small bract, were arranged in two crowded rows along one side. Barinophyton citrulliforme appears to have produced both large and small spores in the same sporangium, an unusual step towards separate sexes. Barinophytes are thought to be offshoots of the zosterophyll lineage.",
    "v": "Barinophyton é um gênero de plantas extintas estranhas do Devoniano superior ao Carbonífero inferior, conhecido por fósseis de compressão da América do Norte e de outros lugares. Seus caules bifurcados e sem folhas terminavam em espigas férteis longas e estreitas, nas quais esporângios achatados, cada um sobre uma pequena bráctea, se alinhavam em duas fileiras apertadas de um lado, como os dentes de um pente. Barinophyton citrulliforme parece ter produzido esporos grandes e pequenos no mesmo esporângio, um passo incomum rumo à separação dos sexos. As barinófitas são tidas como um ramo lateral da linhagem das zosterófilas."
   },
@@ -37509,8 +37493,8 @@
    "v": "Largar a cutícula ou a pele velha, às vezes numa peça só, e esconder-se enquanto a nova endurece."
   },
   {
-   "k": "Cleaning antennae and legs with special combs.",
-   "v": "Limpar antenas e patas com pentes especiais."
+   "k": "Combing the sense organs and legs clean.",
+   "v": "Pentear os órgãos dos sentidos e as patas para limpá-los."
   },
   {
    "k": "Pressing together to keep warm.",
@@ -39149,14 +39133,6 @@
    "v": "As recompensas das suas maravilhas biológicas contam em dobro."
   },
   {
-   "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
-   "v": "Podes trazer de volta qualquer espécie que apareceu há três ou mais períodos, mas trazer de volta uma espécie custa-te o dobro dos EP."
-  },
-  {
-   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
-   "v": "Durante 5 turnos após o início de um novo período, reproduzir e evoluir não gastam ação, para todas as espécies."
-  },
-  {
    "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
    "v": "Não se pode fundar um centro de habitat numa montanha (só a habilidade Himalaia o permite)"
   },
@@ -39171,6 +39147,14 @@
   {
    "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
    "v": "Os teus animais chegam à camada do céu (o céu aberto e os cumes) um período mais cedo, desde o Pérmico, e podes evoluir ou trazer de volta os primeiros pterossauros do Triásico (e as espécies que levam a eles) um período mais cedo."
+  },
+  {
+   "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
+   "v": "Podes trazer de volta qualquer espécie que apareceu há três ou mais períodos, mas trazer de volta uma espécie custa-te o dobro dos EP."
+  },
+  {
+   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
+   "v": "Durante 5 turnos após o início de um novo período, reproduzir e evoluir não gastam ação, para todas as espécies."
   },
   {
    "k": "EP {0}: next turn {1}",
@@ -39357,6 +39341,10 @@
    "v": "o {0} aguentou-se no seu banco de conchas"
   },
   {
+   "k": "{0} attacked the {1} ({2} damage), but it bolted down an escape tunnel",
+   "v": "{0} atacou o {1} ({2} de dano), mas fugiu por um túnel de fuga"
+  },
+  {
    "k": "{0} reproduced at a nesting ground: no EP spent",
    "v": "{0} reproduziu-se numa colónia de nidificação: sem gastar EP"
   },
@@ -39477,14 +39465,6 @@
    "v": "Quando começa um novo período, o berço de cada rival que você encontrou, e os dois anéis de casas ao redor, continuam conhecidos."
   },
   {
-   "k": "Messinian Salinity Crisis",
-   "v": "Crise de Salinidade do Messiniano"
-  },
-  {
-   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
-   "v": "Destruir a bioconstrução de outro jogador, ou arrasar uma bioconstrução ou centro de habitat tomado de outro jogador, dá uma recompensa aleatória extra, como encontrar um novo reino."
-  },
-  {
    "k": "On {0}: {1}",
    "v": "Em {0}: {1}"
   },
@@ -39509,12 +39489,612 @@
    "v": "floresta tropical"
   },
   {
+   "k": "Messinian Salinity Crisis",
+   "v": "Crise de Salinidade do Messiniano"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "Destruir a bioconstrução de outro jogador, ou arrasar uma bioconstrução ou centro de habitat tomado de outro jogador, dá uma recompensa aleatória extra, como encontrar um novo reino."
+  },
+  {
    "k": "Half upkeep: {0} EP a turn",
    "v": "Meia manutenção: {0} EP por turno"
   },
   {
    "k": "Full upkeep: {0} EP a turn",
    "v": "Manutenção completa: {0} EP por turno"
+  },
+  {
+   "k": "Ediacaran",
+   "v": "Ediacarano"
+  },
+  {
+   "k": "The world thaws from the last 'snowball Earth' glaciation and the first large, complex organisms appear: the Ediacaran biota, soft-bodied fronds, discs and quilted mats living on microbial carpets on the seafloor. The land is bare rock.",
+   "v": "O mundo degela após a última glaciação da \"Terra bola de neve\" e surgem os primeiros organismos grandes e complexos: a biota de Ediacara, frondes, discos e esteiras acolchoadas de corpo mole que vivem sobre tapetes microbianos no fundo do mar. A terra é rocha nua."
+  },
+  {
+   "k": "None on land; microbial mats and algae in the sea",
+   "v": "Nenhuma em terra; esteiras microbianas e algas no mar"
+  },
+  {
+   "k": "Cool after the snowball glaciations, with the brief Gaskiers ice age",
+   "v": "Frio após as glaciações da bola de neve, com a breve era glacial Gaskiers"
+  },
+  {
+   "k": "Rising as the ice melted",
+   "v": "Subindo com o derretimento do gelo"
+  },
+  {
+   "k": "Low but rising (est. 5–15%)",
+   "v": "Baixo, mas em alta (est. 5–15%)"
+  },
+  {
+   "k": "Rodinia's fragments assembling into Gondwana; Pannotia near the south pole",
+   "v": "Fragmentos de Rodínia se juntando para formar Gondwana; Panótia perto do polo sul"
+  },
+  {
+   "k": "End of the Marinoan snowball Earth: hot, CO2-rich aftermath",
+   "v": "Fim da Terra bola de neve marinoana: rescaldo quente e rico em CO2"
+  },
+  {
+   "k": "Early Ediacaran",
+   "v": "Ediacarano inicial"
+  },
+  {
+   "k": "Before the Gaskiers glaciation",
+   "v": "Antes da glaciação Gaskiers"
+  },
+  {
+   "k": "Gaskiers glaciation",
+   "v": "Glaciação Gaskiers"
+  },
+  {
+   "k": "Avalon explosion: the first large organisms",
+   "v": "Explosão de Avalon: os primeiros organismos grandes"
+  },
+  {
+   "k": "White Sea assemblage; Shuram excursion",
+   "v": "Assembleia do Mar Branco; excursão de Shuram"
+  },
+  {
+   "k": "Late Ediacaran: Cloudina reefs",
+   "v": "Ediacarano tardio: recifes de Cloudina"
+  },
+  {
+   "k": "Lobose amoebae crawl on broad, tube-shaped pseudopods.",
+   "v": "As amebas lobosas rastejam com pseudópodes largos e tubulares."
+  },
+  {
+   "k": "Archamoebae live in places poor in oxygen and have lost their mitochondria.",
+   "v": "As arquiamebas vivem em lugares pobres em oxigênio e perderam suas mitocôndrias."
+  },
+  {
+   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
+   "v": "Em terra com média abaixo de 5 °C: 15% menos dano sofrido, 30% menos PV perdido pela fome."
+  },
+  {
+   "k": "Silk Road Corridor",
+   "v": "Corredor da Rota da Seda"
+  },
+  {
+   "k": "Bone Wars",
+   "v": "Guerra dos Ossos"
+  },
+  {
+   "k": "Humid Recovery",
+   "v": "Recuperação úmida"
+  },
+  {
+   "k": "Every group heals 5% HP each turn, even after acting.",
+   "v": "Todo grupo recupera 5% de PV a cada turno, mesmo depois de agir."
+  },
+  {
+   "k": "Himalaya",
+   "v": "Himalaia"
+  },
+  {
+   "k": "Amazon Rivers",
+   "v": "Rios da Amazônia"
+  },
+  {
+   "k": "Wallace Line",
+   "v": "Linha de Wallace"
+  },
+  {
+   "k": "Other players' groups that enter your territory can't move again that turn.",
+   "v": "Grupos de outros jogadores que entram no seu território não podem se mover de novo naquele turno."
+  },
+  {
+   "k": "A reproduced copy can be placed up to 2 tiles away, across one water tile.",
+   "v": "Uma cópia reproduzida pode ser colocada a até 2 casas de distância, atravessando uma casa de água."
+  },
+  {
+   "k": "Island Radiation",
+   "v": "Radiação insular"
+  },
+  {
+   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
+   "v": "Em ilhas pequenas (12 casas ou menos), evoluir custa 15% menos EP."
+  },
+  {
+   "k": "Southern Ocean Upwelling",
+   "v": "Ressurgência do Oceano Austral"
+  },
+  {
+   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
+   "v": "Em água com média abaixo de 12 °C: 40% menos PV perdido pela fome, descansar recupera 10% a mais do PV máximo."
+  },
+  {
+   "k": "Ice Fortress",
+   "v": "Fortaleza de gelo"
+  },
+  {
+   "k": "Polar Night",
+   "v": "Noite polar"
+  },
+  {
+   "k": "Great Carbonate Bank",
+   "v": "Grande Banco Carbonático"
+  },
+  {
+   "k": "Drifter",
+   "v": "À deriva"
+  },
+  {
+   "k": "Baltic Amber",
+   "v": "Âmbar do Báltico"
+  },
+  {
+   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "No fundo do mar profundo: 15% menos dano sofrido, descansar recupera 10% a mais do PV máximo."
+  },
+  {
+   "k": "Opportunist",
+   "v": "Oportunista"
+  },
+  {
+   "k": "Extinction Survivors",
+   "v": "Sobreviventes da extinção"
+  },
+  {
+   "k": "Every group heals 50% HP when a new period begins.",
+   "v": "Todo grupo recupera 50% de PV quando começa um novo período."
+  },
+  {
+   "k": "Terrane Assembly",
+   "v": "Acreção de terrenos"
+  },
+  {
+   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
+   "v": "+1 EP por turno para cada outro jogador cujo território faz fronteira com o seu (até +2) (os EP crescem com o período, como toda recompensa)."
+  },
+  {
+   "k": "Continental Jigsaw",
+   "v": "Quebra-cabeça continental"
+  },
+  {
+   "k": "10% less damage taken next to a friendly group.",
+   "v": "10% menos dano sofrido ao lado de um grupo aliado."
+  },
+  {
+   "k": "Vast Heartland",
+   "v": "Vasto interior"
+  },
+  {
+   "k": "Your habitat center's core grows from 7 to 19 tiles.",
+   "v": "O núcleo do seu centro de habitat cresce de 7 para 19 casas."
+  },
+  {
+   "k": "Old Red Sandstone",
+   "v": "Arenito Vermelho Antigo"
+  },
+  {
+   "k": "In fresh water and on lake beds: +10% attack.",
+   "v": "Em água doce e no fundo de lagos: +10% de ataque."
+  },
+  {
+   "k": "Recovery Pioneers",
+   "v": "Pioneiros da recuperação"
+  },
+  {
+   "k": "Temperate Woodland",
+   "v": "Bosque temperado"
+  },
+  {
+   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "Em terra com média de 5–20 °C: 10% menos dano sofrido, descansar recupera 10% a mais do PV máximo."
+  },
+  {
+   "k": "Warm Seaway",
+   "v": "Via marítima quente"
+  },
+  {
+   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "Em mar com média de 22 °C ou mais: 10% menos dano sofrido, descansar recupera 10% a mais do PV máximo."
+  },
+  {
+   "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
+   "v": "Em fontes hidrotermais, montes submarinos, campos geotérmicos e vulcões: 50% menos PV perdido pela fome, descansar recupera 15% a mais do PV máximo."
+  },
+  {
+   "k": "Fragment of Gondwana",
+   "v": "Fragmento de Gondwana"
+  },
+  {
+   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
+   "v": "Sem nenhum grupo de outro jogador a até 5 casas: 10% menos dano sofrido, um turno a menos entre nascimentos."
+  },
+  {
+   "k": "Relict Ark",
+   "v": "Arca relicta"
+  },
+  {
+   "k": "Locomotion",
+   "v": "Locomoção"
+  },
+  {
+   "k": "Efficiency and speed of aquatic movement. High expression enables deep-sea and open-ocean colonization.",
+   "v": "Eficiência e velocidade do movimento aquático. Expressão alta permite colonizar o mar profundo e o oceano aberto."
+  },
+  {
+   "k": "Speed and endurance on terrestrial terrain. Critical for escaping predators and covering large home ranges.",
+   "v": "Velocidade e resistência em terreno terrestre. Essencial para escapar de predadores e percorrer grandes áreas de vida."
+  },
+  {
+   "k": "Ability to achieve and sustain powered flight. Opens access to aerial and cliff terrain.",
+   "v": "Capacidade de alcançar e manter o voo ativo. Dá acesso a terrenos aéreos e de penhasco."
+  },
+  {
+   "k": "Ability to excavate and inhabit underground tunnels. Provides shelter and access to subsurface food.",
+   "v": "Capacidade de escavar e habitar túneis subterrâneos. Oferece abrigo e acesso a alimento subterrâneo."
+  },
+  {
+   "k": "Arboreal movement and grip strength. Enables exploitation of forest canopy niches.",
+   "v": "Movimento arborícola e força de preensão. Permite explorar os nichos do dossel da floresta."
+  },
+  {
+   "k": "Diet",
+   "v": "Dieta"
+  },
+  {
+   "k": "Preference and adaptation for consuming animal tissue. High expression increases predation efficiency but requires prey population.",
+   "v": "Preferência e adaptação para consumir tecido animal. Expressão alta aumenta a eficiência predatória, mas exige população de presas."
+  },
+  {
+   "k": "Adaptation for digesting plant material. Expands enormously with terrestrial plant colonization.",
+   "v": "Adaptação para digerir material vegetal. Expande-se enormemente com a colonização da terra pelas plantas."
+  },
+  {
+   "k": "Dietary flexibility to consume both plant and animal matter. Provides resilience when one food source declines.",
+   "v": "Flexibilidade alimentar para consumir tanto matéria vegetal quanto animal. Dá resiliência quando uma fonte de alimento diminui."
+  },
+  {
+   "k": "Ability to extract plankton and microorganisms from water. Very efficient in nutrient-rich marine zones.",
+   "v": "Capacidade de filtrar plâncton e microrganismos da água. Muito eficiente em zonas marinhas ricas em nutrientes."
+  },
+  {
+   "k": "Detritivore ability — consuming dead organic matter. Primarily relevant for Fungi kingdom species.",
+   "v": "Capacidade detritívora: consumir matéria orgânica morta. Relevante principalmente para espécies do reino Fungi."
+  },
+  {
+   "k": "Specialization in consuming floral nectar. Enables mutualistic pollination relationships with plant species.",
+   "v": "Especialização em consumir néctar floral. Permite relações mutualísticas de polinização com espécies de plantas."
+  },
+  {
+   "k": "Reproduction",
+   "v": "Reprodução"
+  },
+  {
+   "k": "Speed of population recovery. High expression enables rapid recovery after population crashes.",
+   "v": "Velocidade de recuperação da população. Expressão alta permite recuperação rápida após colapsos populacionais."
+  },
+  {
+   "k": "Number of offspring produced per reproductive cycle. High clutch = high population ceiling but more resource demand.",
+   "v": "Número de descendentes por ciclo reprodutivo. Ninhada grande = teto populacional alto, mas maior demanda de recursos."
+  },
+  {
+   "k": "Investment in offspring survival after birth. High expression trades quantity for quality — fewer but more viable young.",
+   "v": "Investimento na sobrevivência dos filhotes após o nascimento. Expressão alta troca quantidade por qualidade: filhotes em menor número, mas mais viáveis."
+  },
+  {
+   "k": "Ability to reproduce without a mate. Powerful colonizer trait — allows single individual to found a new population.",
+   "v": "Capacidade de se reproduzir sem parceiro. Traço poderoso de colonizador: permite que um único indivíduo funde uma nova população."
+  },
+  {
+   "k": "Physical protection via exoskeleton, shell, or dermal armor. Reduces predation loss but increases metabolic cost.",
+   "v": "Proteção física por exoesqueleto, concha ou armadura dérmica. Reduz as perdas por predação, mas aumenta o custo metabólico."
+  },
+  {
+   "k": "Chemical defense via venom, poison, or noxious secretions. Deters predators and can be used offensively.",
+   "v": "Defesa química por peçonha, veneno ou secreções nocivas. Afasta predadores e pode ser usada ofensivamente."
+  },
+  {
+   "k": "Visual concealment in the environment. Reduces both predation risk and prey detection — dual-edged trait.",
+   "v": "Camuflagem visual no ambiente. Reduz tanto o risco de predação quanto a detecção pelas presas: um traço de dois gumes."
+  },
+  {
+   "k": "Coordinated pack, herd, or colony behavior for mutual protection. Scales with population size — stronger when populous.",
+   "v": "Comportamento coordenado de matilha, manada ou colônia para proteção mútua. Cresce com o tamanho da população: mais forte quando numerosa."
+  },
+  {
+   "k": "Ability to regrow lost tissue or limbs. Reduces mortality from injury.",
+   "v": "Capacidade de regenerar tecidos ou membros perdidos. Reduz a mortalidade por ferimentos."
+  },
+  {
+   "k": "Perception",
+   "v": "Percepção"
+  },
+  {
+   "k": "Sharpness and range of visual detection. Critical for both predators and prey in open terrain.",
+   "v": "Nitidez e alcance da detecção visual. Essencial tanto para predadores quanto para presas em terreno aberto."
+  },
+  {
+   "k": "Sound-based navigation and prey detection. Effective in dark, dense, or aquatic environments.",
+   "v": "Navegação e detecção de presas pelo som. Eficaz em ambientes escuros, densos ou aquáticos."
+  },
+  {
+   "k": "Detection of electric fields generated by muscle contractions. Dominant sense in murky aquatic environments.",
+   "v": "Detecção de campos elétricos gerados por contrações musculares. Sentido dominante em águas turvas."
+  },
+  {
+   "k": "Sensitivity to chemical signals — smell and taste. Used for prey detection, mate finding, and territory marking.",
+   "v": "Sensibilidade a sinais químicos: olfato e paladar. Usada para detectar presas, encontrar parceiros e marcar território."
+  },
+  {
+   "k": "Pressure wave detection system in aquatic species. Enables schooling behavior and detecting approaching threats.",
+   "v": "Sistema de detecção de ondas de pressão em espécies aquáticas. Permite nadar em cardume e detectar ameaças que se aproximam."
+  },
+  {
+   "k": "Thermoregulation",
+   "v": "Termorregulação"
+  },
+  {
+   "k": "Ability to survive and function in cold environments. Required to colonize Tundra and IceSheet terrain.",
+   "v": "Capacidade de sobreviver e atuar em ambientes frios. Necessária para colonizar tundra e manto de gelo."
+  },
+  {
+   "k": "Resistance to high temperatures and arid conditions. Required to colonize Desert terrain.",
+   "v": "Resistência a altas temperaturas e condições áridas. Necessária para colonizar terreno desértico."
+  },
+  {
+   "k": "Internal heat regulation — warm-bloodedness. Enables activity in cold climates but requires far higher food intake.",
+   "v": "Regulação interna do calor: sangue quente. Permite atividade em climas frios, mas exige muito mais alimento."
+  },
+  {
+   "k": "Ability to enter dormancy during food-scarce cold periods. Dramatically reduces winter mortality.",
+   "v": "Capacidade de entrar em dormência em períodos frios de escassez de alimento. Reduz drasticamente a mortalidade no inverno."
+  },
+  {
+   "k": "Polysporangiophyte",
+   "v": "Polisporangiófita"
+  },
+  {
+   "k": "Progymnosperm",
+   "v": "Progimnosperma"
+  },
+  {
+   "k": "Cladoxylopsid",
+   "v": "Cladoxilópsida"
+  },
+  {
+   "k": "Cycadophyte",
+   "v": "Cicadófita"
+  },
+  {
+   "k": "Czekanowskiale",
+   "v": "Czekanowskial"
+  },
+  {
+   "k": "Cactus",
+   "v": "Cacto"
+  },
+  {
+   "k": "Gnetophyte",
+   "v": "Gnetófita"
+  },
+  {
+   "k": "Receptaculitid",
+   "v": "Receptaculitídeo"
+  },
+  {
+   "k": "Seagrass",
+   "v": "Erva marinha"
+  },
+  {
+   "k": "Charophyte",
+   "v": "Carófita"
+  },
+  {
+   "k": "Slime mould",
+   "v": "Fungo mucilaginoso"
+  },
+  {
+   "k": "Cyanobacterium",
+   "v": "Cianobactéria"
+  },
+  {
+   "k": "Sulphur bacteria",
+   "v": "Bactéria sulfurosa"
+  },
+  {
+   "k": "Horneophyte",
+   "v": "Horneófita"
+  },
+  {
+   "k": "Fern-like plant",
+   "v": "Planta semelhante a samambaia"
+  },
+  {
+   "k": "Iridopteridale",
+   "v": "Iridopteridal"
+  },
+  {
+   "k": "Seed-plant precursor",
+   "v": "Precursora das plantas com sementes"
+  },
+  {
+   "k": "Noeggerathiale",
+   "v": "Noeggerathial"
+  },
+  {
+   "k": "Rhyniophytoid",
+   "v": "Riniofitoide"
+  },
+  {
+   "k": "Gametophyte",
+   "v": "Gametófito"
+  },
+  {
+   "k": "Gymnosperm",
+   "v": "Gimnosperma"
+  },
+  {
+   "k": "Seed plant",
+   "v": "Planta com sementes"
+  },
+  {
+   "k": "Pentoxylale",
+   "v": "Pentoxilal"
+  },
+  {
+   "k": "Euphyllophyte",
+   "v": "Eufilófita"
+  },
+  {
+   "k": "Barinophyte",
+   "v": "Barinófita"
+  },
+  {
+   "k": "Trilobozoan",
+   "v": "Trilobozoário"
+  },
+  {
+   "k": "Early cephalopod",
+   "v": "Cefalópode primitivo"
+  },
+  {
+   "k": "Lagerpetid",
+   "v": "Lagerpetídeo"
+  },
+  {
+   "k": "Flea",
+   "v": "Pulga"
+  },
+  {
+   "k": "Giant clam",
+   "v": "Marisco-gigante"
+  },
+  {
+   "k": "Carpet shark",
+   "v": "Tubarão-tapete"
+  },
+  {
+   "k": "Discoidal organism",
+   "v": "Organismo discoidal"
+  },
+  {
+   "k": "Archaeocyath",
+   "v": "Arqueociatídeo"
+  },
+  {
+   "k": "Coralomorph",
+   "v": "Coralomorfo"
+  },
+  {
+   "k": "Stem anthozoan",
+   "v": "Antozoário basal"
+  },
+  {
+   "k": "Tabulate coral",
+   "v": "Coral tabulado"
+  },
+  {
+   "k": "Pachycormid",
+   "v": "Paquicormídeo"
+  },
+  {
+   "k": "Stem chelicerate",
+   "v": "Quelicerado basal"
+  },
+  {
+   "k": "Early snake",
+   "v": "Serpente primitiva"
+  },
+  {
+   "k": "Early crown bird",
+   "v": "Ave moderna primitiva"
+  },
+  {
+   "k": "Early placental",
+   "v": "Placentário primitivo"
+  },
+  {
+   "k": "Miacid",
+   "v": "Miacídeo"
+  },
+  {
+   "k": "Needs: {0}",
+   "v": "Requer: {0}"
+  },
+  {
+   "k": "Every species that can have it starts with it",
+   "v": "Toda espécie que pode tê-lo começa com ele"
+  },
+  {
+   "k": "Land",
+   "v": "Terra"
+  },
+  {
+   "k": "Built by: {0}",
+   "v": "Construído por: {0}"
+  },
+  {
+   "k": "Stands on: {0}",
+   "v": "Fica sobre: {0}"
+  },
+  {
+   "k": "Its builders' hunters can wreck it",
+   "v": "Os predadores dos seus construtores podem destruí-lo"
+  },
+  {
+   "k": "Fliers and animals in the sky lose {0}%",
+   "v": "Voadores e animais no céu perdem {0}%"
+  },
+  {
+   "k": "Animals in the water lose {0}%",
+   "v": "Animais na água perdem {0}%"
+  },
+  {
+   "k": "Animals underground and in the soil lose {0}%",
+   "v": "Animais no subsolo e no solo perdem {0}%"
+  },
+  {
+   "k": "Each of a player's groups that lives through it earns {0} EP (at most {1} for one disaster)",
+   "v": "Cada grupo de um jogador que sobrevive a ela ganha {0} EP (no máximo {1} por catástrofe)"
+  },
+  {
+   "k": "Landform",
+   "v": "Relevo"
+  },
+  {
+   "k": "Under the surface",
+   "v": "Sob a superfície"
+  },
+  {
+   "k": "Realm ability",
+   "v": "Habilidade do reino"
+  },
+  {
+   "k": "{0}: +{1} EP",
+   "v": "{0}: +{1} EP"
+  },
+  {
+   "k": "Tasks {0}% shorter, evolving {0}% cheaper",
+   "v": "Tarefas {0}% mais curtas, evolução {0}% mais barata"
+  },
+  {
+   "k": "Can tame a wild neighbour for EP",
+   "v": "Pode domesticar um vizinho selvagem por EP"
   }
  ]
 }

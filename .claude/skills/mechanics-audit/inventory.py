@@ -29,11 +29,14 @@ DOMAINS = {
     "Population & births 种群与野生繁殖": ["World/ColonyGroup.cs", "World/WildBirths.cs",
                     "World/ColonyGroup.Microbes.cs", "World/ColonyGroup.Niche.cs"],
     "Evolution & species 进化与物种": ["Evolution/EvolutionManager.cs", "Evolution/EvolutionData.cs",
-                    "Evolution/Taxonomy.cs", "Biology/SpeciesManager.cs", "Biology/Species.cs"],
+                    "Evolution/Taxonomy.cs", "Biology/SpeciesManager.cs", "Biology/Species.cs",
+                    "Evolution/TreeGroups.cs"],
     "EP & progression 进化点与进度": ["Progression/EpCosts.cs", "Progression/ProgressionManager.cs",
                     "Progression/ProgressionTree.cs", "Progression/Discoveries.cs",
-                    "Progression/DiscoveryGrounds.cs", "Progression/TreeTasks.cs"],
+                    "Progression/DiscoveryGrounds.cs", "Progression/TreeTasks.cs",
+                    "Progression/Upkeep.cs", "Progression/Victory.cs"],
     "Territory 领地": ["Territory/TerritoryManager.cs", "Territory/HabitatCenter.cs"],
+    "Wonders 奇观奖励": ["World/WonderRewards.cs"],
     "Climate & events 气候与事件": ["Climate/ClimateSystem.cs", "Climate/EarthHistory.cs",
                     "World/HexGrid.Climate.cs", "World/Phenomena/NaturalEvents.cs",
                     "World/Phenomena/EventEffects.cs", "World/Phenomena/DisasterEffects.cs"],
@@ -42,7 +45,7 @@ DOMAINS = {
                     "Players/StarterChoices.cs"],
     "Map size & presence 地图尺寸与显示数量": ["World/SpeciesColonies.cs", "World/ColonyGroup.Lod.cs"],
     "Vision 视野": ["World/FogOfWar.cs"],
-    "World generation 世界生成": ["World/WorldGenerator.cs", "World/HexGrid.cs"],
+    "World generation 世界生成": ["World/WorldGenerator.cs", "World/HexGrid.cs", "World/HexCell.cs"],
 }
 
 # Files that only draw (meshes, plant shapes, effects, cameras, UI layout): not rules.
@@ -52,7 +55,8 @@ VISUAL = re.compile(r"(Meshes|Shapes|Flora|Fx|Fur|Looks|Nests|Reefs|Banks|Dens|C
                     r"Culling|Detail|Limb|Flagella|Fungi|Grove|Specimens|Catalog|Planner|Flowers|"
                     r"HexGrid\.(Barren|Desert|HighMountains|IceMargin|Plateau|Rivers|Seabed|Under)|"
                     r"Under(Layer|Flora)|PlayerMarker|Emblems|Borders|HexCoordinates|UserSettings|Music|"
-                    r"FrameRate|Loc\.cs|IntroVideo|PortraitS)")
+                    r"FrameRate|Loc\.cs|LocAudit|IntroVideo|PortraitS|BioworkLandParts|BioworkSeaParts|MapLens|"
+                    r"MeshCluster|PlayerBall|StatusIcons|HabitatNames)")
 # Methods that animate or lay out rather than decide: listed last, marked "show".
 SHOW = re.compile(r"Pose|Timing|Jaw|Update$|^Create|^Build|^Place$|^Fill$|Draw|Mesh|Color|Label|"
                   r"Badge|Ring|Anim|Wiggle|Sway|Bob|Ink$|Fx|Visual|Show")

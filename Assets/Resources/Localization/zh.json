@@ -5194,7 +5194,7 @@
   },
   {
    "k": "Ovalentaria",
-   "v": "Ovalentaria"
+   "v": "卵鳚类"
   },
   {
    "k": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
@@ -6358,7 +6358,7 @@
   },
   {
    "k": "Syngnathiformes",
-   "v": "海龙目"
+   "v": "海龙鱼目"
   },
   {
    "k": "Synthetoceras",
@@ -10453,8 +10453,8 @@
    "v": "南极鼠鲨"
   },
   {
-   "k": "Antenna Grooming",
-   "v": "梳理触角"
+   "k": "Sense Grooming",
+   "v": "梳理感官"
   },
   {
    "k": "Antennal Glands",
@@ -17385,10 +17385,6 @@
    "v": "大椎龙"
   },
   {
-   "k": "Mastopora",
-   "v": "乳孔藻"
-  },
-  {
    "k": "Mate Guarding",
    "v": "守护配偶"
   },
@@ -22229,8 +22225,8 @@
    "v": "白蚁"
   },
   {
-   "k": "Termite Mounds",
-   "v": "白蚁丘"
+   "k": "Mound Cities",
+   "v": "土丘之城"
   },
   {
    "k": "Termites of northern Australia's tropical savannas that build earth mounds up to 8 metres tall, among the largest structures made by any animal besides humans. Soldiers defend the colony by squirting sticky glue from a pointed snout. Termites themselves date back to the Cretaceous.",
@@ -29381,10 +29377,6 @@
    "v": "褶木石松"
   },
   {
-   "k": "Duisbergia",
-   "v": "杜伊斯堡木"
-  },
-  {
    "k": "Barinophyton",
    "v": "巴林蕨"
   },
@@ -31594,7 +31586,7 @@
   },
   {
    "k": "Titanoptera",
-   "v": "巨翅目"
+   "v": "泰坦翅目"
   },
   {
    "k": "Torpediniformes",
@@ -32114,7 +32106,7 @@
   },
   {
    "k": "Anteosauridae",
-   "v": "前棱蜥科"
+   "v": "安蒂欧斯龙科"
   },
   {
    "k": "Anthaspidellidae",
@@ -32462,7 +32454,7 @@
   },
   {
    "k": "Cardiolidae",
-   "v": "心蛤科"
+   "v": "小心蛤科"
   },
   {
    "k": "Carettochelyidae",
@@ -32986,7 +32978,7 @@
   },
   {
    "k": "Edestidae",
-   "v": "旋齿鲨科"
+   "v": "剪齿鲨科"
   },
   {
    "k": "Elapidae",
@@ -34146,7 +34138,7 @@
   },
   {
    "k": "Olenidae",
-   "v": "小油栉虫科"
+   "v": "油栉虫科"
   },
   {
    "k": "Oligostraca",
@@ -38369,10 +38361,6 @@
    "v": "淡水微生物席是由蓝细菌和其他微生物组成的黏滑“地毯”，覆盖在湖泊、池塘和泉水的底部。它们按光照分层：最上面是绿色的光合生物，下面常有紫色硫细菌，最底层则是不需要氧气的细菌，全都被能黏住泥沙的黏液包裹在一起。这类微生物席早在植物出现之前就生活在淡水中，苏格兰约十亿年前的湖底化石即为证明；今天，在缺少啃食者的地方，它们依然存在，例如南极湖泊的冰层之下。"
   },
   {
-   "k": "Mastopora is a fossil dasyclad, a green alga of the order Dasycladales, from the Ordovician and Silurian seas of North America and the Baltic region. Its body was a hollow ball or club a few centimetres across, built around a central stalk from which whorls of short branches radiated; their tips pressed together into a honeycomb of six-sided cells on the surface, and the whole was coated in lime. It is often confused with the similar-looking receptaculitids, and its knobbly balls are common in some Ordovician limestones.",
-   "v": "乳孔藻是一种化石绒枝藻，属于绿藻中的绒枝藻目，生活在奥陶纪和志留纪北美与波罗的海地区的海洋中。它的身体是一个直径几厘米的中空球体或棒状体，围绕一根中央主轴生长，主轴上辐射出一轮轮短枝；短枝末端彼此挤压，在表面形成六边形小格组成的蜂窝图案，整个藻体外裹石灰质，因此得以成为化石。它常与外形相似的托盘类相混淆，在一些奥陶纪石灰岩中，它那疙疙瘩瘩的球体十分常见。"
-  },
-  {
    "k": "Vermiporella is a fossil calcified green alga from the Ordovician to the Devonian, especially common in the limestones of the Baltic region. It grew as thin, branching tubes well under a millimetre thick, tangled into small clumps on the shallow seabed; the lime crust was pierced by fine pores where the alga’s threads reached the surface, which gives the name, roughly ‘wormlike pores’. Known only from these limy tubes in thin sections of rock, it is usually placed among the dasyclad-like green algae, though its exact relationships are debated.",
    "v": "虫孔藻是一种钙化绿藻化石，生存于奥陶纪至泥盆纪，在波罗的海地区的石灰岩中尤为常见。它长成远不足一毫米粗的细小分枝管，在浅海海底缠结成小簇；石灰质外壳上布满细孔，那是藻体的细丝伸到表面的地方，其名称大意就是“虫形的孔”。人们只能从岩石薄片中看到的这些石灰质细管认识它，它通常被归入类似绒枝藻的绿藻，但确切的亲缘关系仍有争议。"
   },
@@ -40369,10 +40357,6 @@
    "v": "褶木石松（Colpodexylon）是一种已灭绝的草本石松类，以中、晚泥盆世岩石中的压型化石为人所知，最早描述于美国纽约州，后来在其他大陆也有报道。它的茎粗可达几厘米，密覆螺旋排列的叶片，每片叶在近顶端处分裂成三根细长的尖叉，正如种名trifurcatum（三叉）所示。孢子囊着生在混生于营养叶之间的能育叶上表面。它属于早期石松类，出现在煤沼中巨大鳞木之前。"
   },
   {
-   "k": "Duisbergia mirabilis is a puzzling extinct plant from Middle Devonian rocks of the Rhineland in Germany, known from compression fossils. It was an unbranched, stout trunk up to about two metres tall, swollen at the base and densely set on its upper part with short, strap-like leaves, looking somewhat like a leafy column. It was long placed with the lycopsids, but in 2013 its ‘leaves’ were shown to be the stubs of shed branches and its trunks to carry the branches of Calamophyton, a cladoxylopsid related to the forerunners of ferns and horsetails. Its name, ‘mirabilis’, means ‘wonderful’, for its strange build.",
-   "v": "杜伊斯堡木（Duisbergia mirabilis）是一种令人费解的已灭绝植物，来自德国莱茵兰中泥盆世的岩石，以压型化石为人所知。它是一根不分枝的粗壮树干，高可达约2米，基部膨大，上部密生短的带状叶片，看上去有点像一根长满叶子的柱子。它长期被归入石松类，但2013年的研究表明，它的“叶”其实是脱落枝条留下的残桩，其树干上长着芦木蕨（Calamophyton）的枝条；芦木蕨是一种枝蕨类，与蕨类和木贼类的祖先相近。种名mirabilis意为“奇妙的”，指的是它奇特的构造。"
-  },
-  {
    "k": "Barinophyton is a genus of strange extinct plants of the Late Devonian and Early Carboniferous, known from compression fossils. Its leafless, forking stems ended in long, narrow fertile spikes, in which flattened spore sacs, each on a small bract, were arranged in two crowded rows along one side. Barinophyton citrulliforme appears to have produced both large and small spores in the same sporangium, an unusual step towards separate sexes. Barinophytes are thought to be offshoots of the zosterophyll lineage.",
    "v": "巴林蕨属（Barinophyton）是一类奇特的已灭绝植物，生存于晚泥盆世至早石炭世，以北美及其他地区的压型化石为人所知。它无叶、分叉的茎末端是又长又窄的能育穗，扁平的孢子囊各自着生在一枚小苞片上，沿穗的一侧排成两列密集的行，就像梳齿。瓜形巴林蕨（Barinophyton citrulliforme）似乎在同一个孢子囊里同时产生大孢子和小孢子，这是迈向性别分化的不寻常一步。巴林蕨类被认为是工蕨类谱系的旁支。"
   },
@@ -41622,7 +41606,7 @@
   },
   {
    "k": "Corynexochida",
-   "v": "褶颊虫目"
+   "v": "盾壳虫目"
   },
   {
    "k": "Prioniodontida",
@@ -42097,8 +42081,8 @@
    "v": "蜕去旧的表皮或皮肤，有时整张蜕下，并在新的一层变硬前躲藏起来。"
   },
   {
-   "k": "Cleaning antennae and legs with special combs.",
-   "v": "用专门的梳状结构清洁触角和足。"
+   "k": "Combing the sense organs and legs clean.",
+   "v": "把感觉器官和足梳理干净。"
   },
   {
    "k": "Pressing together to keep warm.",
@@ -43885,6 +43869,10 @@
    "v": "{0}守住了贝壳床"
   },
   {
+   "k": "{0} attacked the {1} ({2} damage), but it bolted down an escape tunnel",
+   "v": "{0}攻击了{1}（{2} 伤害），但它钻进逃生通道跑了"
+  },
+  {
    "k": "{0} reproduced at a nesting ground: no EP spent",
    "v": "{0}在筑巢地繁殖：未花费 EP"
   },
@@ -44001,14 +43989,6 @@
    "v": "进入新时代时，你遇到过的每个对手的摇篮及其周围两圈地块仍然保持已探索。"
   },
   {
-   "k": "Messinian Salinity Crisis",
-   "v": "墨西拿盐度危机"
-  },
-  {
-   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
-   "v": "摧毁其他玩家的生物建筑，或夷平你从其他玩家手中夺来的生物建筑或栖息地中心，额外获得一份随机奖励，和遇到新势力时一样。"
-  },
-  {
    "k": "On {0}: {1}",
    "v": "在{0}：{1}"
   },
@@ -44033,12 +44013,28 @@
    "v": "雨林"
   },
   {
+   "k": "Messinian Salinity Crisis",
+   "v": "墨西拿盐度危机"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "摧毁其他玩家的生物建筑，或夷平你从其他玩家手中夺来的生物建筑或栖息地中心，额外获得一份随机奖励，和遇到新势力时一样。"
+  },
+  {
    "k": "Half upkeep: {0} EP a turn",
    "v": "半价维护费：每回合 {0} EP"
   },
   {
    "k": "Full upkeep: {0} EP a turn",
    "v": "全价维护费：每回合 {0} EP"
+  },
+  {
+   "k": "Tasks {0}% shorter, evolving {0}% cheaper",
+   "v": "任务缩短 {0}%，进化便宜 {0}%"
+  },
+  {
+   "k": "Can tame a wild neighbour for EP",
+   "v": "可花 EP 驯服相邻的野生族群"
   }
  ]
 }

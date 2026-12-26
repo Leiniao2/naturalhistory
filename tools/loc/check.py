@@ -29,8 +29,9 @@ FIELDS = {'commonName', 'name', 'displayName', 'description', 'group', 'era', 'f
 ID = re.compile(r'^[a-z0-9_]+$|^[A-Z][A-Za-z0-9]*$')  # ids and enum-like single words are checked only if translated elsewhere
 LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z'\-]*(?:[\s,]+[A-Za-z][A-Za-z'\-]*){2,}")
 ENGLISH = re.compile(r"\b(the|of|and|is|are|with|from|in|to|its|was|for|on|by|an)\b", re.I)
-# data files the game loads but never shows (realms.json: the realms players pick are factions.json)
-HIDDEN = {'realms.json'}
+# data files the game loads but never shows through Loc (realms.json: the realms players pick are
+# factions.json; intro_subtitles.json holds its own text per language, UI/IntroVideo.cs)
+HIDDEN = {'realms.json', 'intro_subtitles.json'}
 
 
 def load_table(lang):

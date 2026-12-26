@@ -5194,7 +5194,7 @@
   },
   {
    "k": "Ovalentaria",
-   "v": "Ovalentaria"
+   "v": "オヴァレンタリア類"
   },
   {
    "k": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
@@ -10377,8 +10377,8 @@
    "v": "アンタークティラムナ"
   },
   {
-   "k": "Antenna Grooming",
-   "v": "触角の手入れ"
+   "k": "Sense Grooming",
+   "v": "感覚器の手入れ"
   },
   {
    "k": "Antennal Glands",
@@ -17153,10 +17153,6 @@
    "v": "マストドンサウルス"
   },
   {
-   "k": "Mastopora",
-   "v": "マストポラ"
-  },
-  {
    "k": "Mate Guarding",
    "v": "配偶者防衛"
   },
@@ -22061,8 +22057,8 @@
    "v": "シロアリ"
   },
   {
-   "k": "Termite Mounds",
-   "v": "シロアリ塚"
+   "k": "Mound Cities",
+   "v": "塚の都市"
   },
   {
    "k": "Termites of northern Australia's tropical savannas that build earth mounds up to 8 metres tall, among the largest structures made by any animal besides humans. Soldiers defend the colony by squirting sticky glue from a pointed snout. Termites themselves date back to the Cretaceous.",
@@ -28965,10 +28961,6 @@
    "v": "コルポデキシロン"
   },
   {
-   "k": "Duisbergia",
-   "v": "デュイスベルギア"
-  },
-  {
    "k": "Barinophyton",
    "v": "バリノフィトン"
   },
@@ -34538,7 +34530,7 @@
   },
   {
    "k": "Ferae",
-   "v": "Ferae"
+   "v": "猛獣類"
   },
   {
    "k": "{0}: starts with {1}",
@@ -36371,10 +36363,6 @@
   {
    "k": "Freshwater microbial mats are slimy carpets of cyanobacteria and other microbes that coat the beds of lakes, ponds and springs. They are layered by light: green photosynthesisers on top, often purple sulphur bacteria below and bacteria that need no oxygen at the bottom, all bound in sticky slime that traps silt. Such mats lived in fresh water long before plants, as fossil lake beds about a billion years old in Scotland show, and they persist today wherever grazers are scarce, as under the ice of Antarctic lakes.",
    "v": "淡水の微生物マットは、シアノバクテリアなどの微生物がつくるぬるぬるした敷物で、湖や池、泉の底を覆っている。光に応じて層をなし、上には緑色の光合成生物、その下にはしばしば紅色硫黄細菌、最下層には酸素を必要としない細菌がいて、すべてが泥をとらえる粘液でまとめられている。こうしたマットは植物よりはるか以前から淡水に生きており、スコットランドにある約10億年前の湖底の化石がそれを示す。今でも、南極の湖の氷の下など、それを食べる動物が少ない場所に残っている。"
-  },
-  {
-   "k": "Mastopora is a fossil dasyclad, a green alga of the order Dasycladales, from the Ordovician and Silurian seas of North America and the Baltic region. Its body was a hollow ball or club a few centimetres across, built around a central stalk from which whorls of short branches radiated; their tips pressed together into a honeycomb of six-sided cells on the surface, and the whole was coated in lime. It is often confused with the similar-looking receptaculitids, and its knobbly balls are common in some Ordovician limestones.",
-   "v": "マストポラは、緑藻のカサノリ目（Dasycladales）に属する化石の藻類で、オルドビス紀とシルル紀の北アメリカやバルト海地域の海に生きた。体は直径数センチの中空の球か棍棒形で、中心の軸から短い枝が輪生状に放射し、その先端が押し合って表面に六角形の小区画が蜂の巣のように並んでいた。全体が石灰に覆われていたため化石に残った。よく似たレセプタクリテス類としばしば混同され、そのでこぼこした球はオルドビス紀の石灰岩によく見られる。"
   },
   {
    "k": "Vermiporella is a fossil calcified green alga from the Ordovician to the Devonian, especially common in the limestones of the Baltic region. It grew as thin, branching tubes well under a millimetre thick, tangled into small clumps on the shallow seabed; the lime crust was pierced by fine pores where the alga’s threads reached the surface, which gives the name, roughly ‘wormlike pores’. Known only from these limy tubes in thin sections of rock, it is usually placed among the dasyclad-like green algae, though its exact relationships are debated.",
@@ -38373,10 +38361,6 @@
    "v": "コルポデキシロン（Colpodexylon）は絶滅した草本性のヒカゲノカズラ類で、中期・後期デボン紀の岩石中の圧縮化石で知られ、最初にニューヨーク州で記載され、のちにほかの大陸からも報告された。太さ数センチまでの茎は螺旋状に並ぶ葉に密に覆われ、種小名trifurcatum（三叉の）が示すとおり、各葉は先端近くで3本の細い尖りに分かれていた。胞子嚢は、栄養葉にまじる胞子葉の上面についていた。石炭紀の湿地の巨大な鱗木に先立つ初期のヒカゲノカズラ類の一つである。"
   },
   {
-   "k": "Duisbergia mirabilis is a puzzling extinct plant from Middle Devonian rocks of the Rhineland in Germany, known from compression fossils. It was an unbranched, stout trunk up to about two metres tall, swollen at the base and densely set on its upper part with short, strap-like leaves, looking somewhat like a leafy column. It was long placed with the lycopsids, but in 2013 its ‘leaves’ were shown to be the stubs of shed branches and its trunks to carry the branches of Calamophyton, a cladoxylopsid related to the forerunners of ferns and horsetails. Its name, ‘mirabilis’, means ‘wonderful’, for its strange build.",
-   "v": "デュイスベルギア（Duisbergia mirabilis）はドイツ・ラインラントの中期デボン紀の岩石から圧縮化石で知られる、謎めいた絶滅植物である。枝分かれしない太い幹は高さ約2メートルに達し、基部が膨らみ、上部に短い帯状の葉が密に生えて、葉に覆われた柱のような姿だった。長くヒカゲノカズラ類に置かれてきたが、2013年にその「葉」は落ちた枝の付け根であり、幹がシダ類やトクサ類の祖先に近いクラドキシロン類カラモフィトン（Calamophyton）の枝をつけていたことが示された。種小名mirabilisは「驚くべき」を意味し、その奇妙なつくりにちなむ。"
-  },
-  {
    "k": "Barinophyton is a genus of strange extinct plants of the Late Devonian and Early Carboniferous, known from compression fossils. Its leafless, forking stems ended in long, narrow fertile spikes, in which flattened spore sacs, each on a small bract, were arranged in two crowded rows along one side. Barinophyton citrulliforme appears to have produced both large and small spores in the same sporangium, an unusual step towards separate sexes. Barinophytes are thought to be offshoots of the zosterophyll lineage.",
    "v": "バリノフィトン属（Barinophyton）は後期デボン紀から前期石炭紀にかけての奇妙な絶滅植物で、北アメリカなどの圧縮化石から知られる。葉のない二股に分かれる茎の先は細長い胞子穂になり、それぞれ小さな苞にのった平たい胞子嚢が、櫛の歯のように片側に沿って2列にぎっしり並んでいた。バリノフィトン・キトルリフォルメ（Barinophyton citrulliforme）は、同じ胞子嚢の中で大小両方の胞子をつくっていたらしく、雌雄の分化へ向かう珍しい一歩だった。バリノフィトン類はゾステロフィルム類の系統から分かれた傍系と考えられている。"
   },
@@ -39745,8 +39729,8 @@
    "v": "古いクチクラや皮膚を、ときには丸ごと一枚で脱ぎ捨て、新しいものが固まるまで身を隠す。"
   },
   {
-   "k": "Cleaning antennae and legs with special combs.",
-   "v": "専用の櫛で触角や脚を掃除する。"
+   "k": "Combing the sense organs and legs clean.",
+   "v": "感覚器や脚を櫛で梳いて掃除する。"
   },
   {
    "k": "Pressing together to keep warm.",
@@ -41361,14 +41345,6 @@
    "v": "生物の驚異の報酬が2倍になる。"
   },
   {
-   "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
-   "v": "三時代以上前に現れた種ならどれでも再出現させられるが、再出現の EP は倍になる。"
-  },
-  {
-   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
-   "v": "新しい時代が始まってから 5 ターンの間、すべての種の繁殖と進化に行動を消費しない。"
-  },
-  {
    "k": "No habitat center on a mountain (only the Himalaya ability allows it)",
    "v": "山には生息地の中心を築けない（ヒマラヤの能力のみ可能）"
   },
@@ -41383,6 +41359,14 @@
   {
    "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
    "v": "自分の動物は一時代早くペルム紀から空の層（開けた空と山頂）に入れ、三畳紀最初の翼竜（とそこへ至る種）を一時代早く進化・再出現させられる。"
+  },
+  {
+   "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
+   "v": "三時代以上前に現れた種ならどれでも再出現させられるが、再出現の EP は倍になる。"
+  },
+  {
+   "k": "For 5 turns after a new period begins, reproducing and evolving take no action, for every species.",
+   "v": "新しい時代が始まってから 5 ターンの間、すべての種の繁殖と進化に行動を消費しない。"
   },
   {
    "k": "EP {0}: next turn {1}",
@@ -41569,6 +41553,10 @@
    "v": "{0}は殻の床で持ちこたえた"
   },
   {
+   "k": "{0} attacked the {1} ({2} damage), but it bolted down an escape tunnel",
+   "v": "{0}が{1}を攻撃した（{2} ダメージ）が、逃げ道に逃げ込まれた"
+  },
+  {
    "k": "{0} reproduced at a nesting ground: no EP spent",
    "v": "{0}が営巣地で繁殖：EP は使わず"
   },
@@ -41689,14 +41677,6 @@
    "v": "新しい時代が始まっても、出会ったことのある全てのライバルの揺りかごと、その周囲 2 リングのタイルは既知のまま残る。"
   },
   {
-   "k": "Messinian Salinity Crisis",
-   "v": "メッシニアン塩分危機"
-  },
-  {
-   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
-   "v": "他プレイヤーの生物建築を破壊するか、他プレイヤーから奪った生物建築や生息地の中心を取り壊すと、新しい勢力に出会ったときと同じくランダムな報酬をもう一つ得る。"
-  },
-  {
    "k": "On {0}: {1}",
    "v": "{0}では：{1}"
   },
@@ -41721,12 +41701,2176 @@
    "v": "熱帯雨林"
   },
   {
+   "k": "Messinian Salinity Crisis",
+   "v": "メッシニアン塩分危機"
+  },
+  {
+   "k": "Wrecking another player's biowork, or razing a biowork or habitat center you took from another player, brings an extra random reward, as meeting a new realm does.",
+   "v": "他プレイヤーの生物建築を破壊するか、他プレイヤーから奪った生物建築や生息地の中心を取り壊すと、新しい勢力に出会ったときと同じくランダムな報酬をもう一つ得る。"
+  },
+  {
    "k": "Half upkeep: {0} EP a turn",
    "v": "維持費半額：毎ターン {0} EP"
   },
   {
    "k": "Full upkeep: {0} EP a turn",
    "v": "維持費全額：毎ターン {0} EP"
+  },
+  {
+   "k": "Apusomonadida",
+   "v": "アプソモナス目"
+  },
+  {
+   "k": "Apusomonadidae",
+   "v": "アプソモナス科"
+  },
+  {
+   "k": "Telonemia",
+   "v": "テロネマ門"
+  },
+  {
+   "k": "Telonemea",
+   "v": "テロネマ綱"
+  },
+  {
+   "k": "Telonemida",
+   "v": "テロネマ目"
+  },
+  {
+   "k": "Telonemidae",
+   "v": "テロネマ科"
+  },
+  {
+   "k": "Malawimonadea",
+   "v": "マラウイモナス綱"
+  },
+  {
+   "k": "Malawimonadida",
+   "v": "マラウイモナス目"
+  },
+  {
+   "k": "Malawimonadidae",
+   "v": "マラウイモナス科"
+  },
+  {
+   "k": "Proarticulata",
+   "v": "前関節動物門"
+  },
+  {
+   "k": "Dipleurozoa",
+   "v": "ディプレウロゾア綱"
+  },
+  {
+   "k": "Cephalozoa",
+   "v": "ケファロゾア綱"
+  },
+  {
+   "k": "Yorgiidae",
+   "v": "ヨルギア科"
+  },
+  {
+   "k": "Petalonamae",
+   "v": "ペタロナマ門"
+  },
+  {
+   "k": "Rangeomorpha",
+   "v": "ランゲオモルファ綱"
+  },
+  {
+   "k": "Trilobozoa",
+   "v": "トリロボゾア門"
+  },
+  {
+   "k": "Scleronychophora",
+   "v": "硬有爪目"
+  },
+  {
+   "k": "Myllokunmingiida",
+   "v": "ミロクンミンギア目"
+  },
+  {
+   "k": "Myllokunmingiidae",
+   "v": "ミロクンミンギア科"
+  },
+  {
+   "k": "Gyrista",
+   "v": "ギリスタ門"
+  },
+  {
+   "k": "Actinophryidae",
+   "v": "アクチノフリス科"
+  },
+  {
+   "k": "Peniculida",
+   "v": "ペニクルス目"
+  },
+  {
+   "k": "Tubulinea",
+   "v": "ツブリネア綱"
+  },
+  {
+   "k": "Euamoebida",
+   "v": "真アメーバ目"
+  },
+  {
+   "k": "Craspedida",
+   "v": "クラスペディダ目"
+  },
+  {
+   "k": "Salpingoecidae",
+   "v": "サルピンゴエカ科"
+  },
+  {
+   "k": "Conoidasida",
+   "v": "コノイダシダ綱"
+  },
+  {
+   "k": "Archigregarinorida",
+   "v": "古グレガリナ目"
+  },
+  {
+   "k": "Selenidiidae",
+   "v": "セレニディウム科"
+  },
+  {
+   "k": "Percolozoa",
+   "v": "ペルコロゾア門"
+  },
+  {
+   "k": "Schizopyrenida",
+   "v": "シゾピレニダ目"
+  },
+  {
+   "k": "Naegleriidae",
+   "v": "ネグレリア科"
+  },
+  {
+   "k": "Tubothalamea",
+   "v": "ツボタラメア綱"
+  },
+  {
+   "k": "Spirillinida",
+   "v": "スピリリナ目"
+  },
+  {
+   "k": "Ammodiscidae",
+   "v": "アンモディスクス科"
+  },
+  {
+   "k": "Polycystinea",
+   "v": "ポリキスチナ綱"
+  },
+  {
+   "k": "Archaeospicularia",
+   "v": "古骨針目"
+  },
+  {
+   "k": "Echidninidae",
+   "v": "エキドニナ科"
+  },
+  {
+   "k": "Globothalamea",
+   "v": "グロボタラメア綱"
+  },
+  {
+   "k": "Archamoebea",
+   "v": "アーケアメーバ綱"
+  },
+  {
+   "k": "Mastigamoebida",
+   "v": "マスチガメーバ目"
+  },
+  {
+   "k": "Fornicata",
+   "v": "フォルニカータ門"
+  },
+  {
+   "k": "Trepomonadea",
+   "v": "トレポモナス綱"
+  },
+  {
+   "k": "Hexamitidae",
+   "v": "ヘキサミタ科"
+  },
+  {
+   "k": "Aconoidasida",
+   "v": "無コノイド綱"
+  },
+  {
+   "k": "Antliophora",
+   "v": "アントリオフォラ上目"
+  },
+  {
+   "k": "Mongolarachnidae",
+   "v": "モンゴララクネ科"
+  },
+  {
+   "k": "Amphiesmenoptera",
+   "v": "毛鱗翅上目"
+  },
+  {
+   "k": "Crassiclitellata",
+   "v": "厚環帯目"
+  },
+  {
+   "k": "Silicea",
+   "v": "珪質海綿亜門"
+  },
+  {
+   "k": "Heteroscleromorpha",
+   "v": "異骨海綿亜綱"
+  },
+  {
+   "k": "Tedaniidae",
+   "v": "テダニア科"
+  },
+  {
+   "k": "Odonatoptera",
+   "v": "トンボ上目"
+  },
+  {
+   "k": "Megateuthididae",
+   "v": "メガテウティス科"
+  },
+  {
+   "k": "Salientia",
+   "v": "跳躍上目"
+  },
+  {
+   "k": "Archimylacridae",
+   "v": "アルキミラクリス科"
+  },
+  {
+   "k": "Centromachidae",
+   "v": "ケントロマクス科"
+  },
+  {
+   "k": "Plectronocerida",
+   "v": "プレクトロノセラス目"
+  },
+  {
+   "k": "Plectronoceratidae",
+   "v": "プレクトロノセラス科"
+  },
+  {
+   "k": "Anisograptidae",
+   "v": "アニソグラプトゥス科"
+  },
+  {
+   "k": "Pterograptidae",
+   "v": "プテログラプトゥス科"
+  },
+  {
+   "k": "Trichonymphida",
+   "v": "トリコニンファ目"
+  },
+  {
+   "k": "Trichonymphidae",
+   "v": "トリコニンファ科"
+  },
+  {
+   "k": "Haemopidae",
+   "v": "ウマビル科"
+  },
+  {
+   "k": "Ozobranchidae",
+   "v": "エラビル科"
+  },
+  {
+   "k": "Lepetellida",
+   "v": "ミミガイ目"
+  },
+  {
+   "k": "Autobranchia",
+   "v": "自鰓亜綱"
+  },
+  {
+   "k": "Fordillida",
+   "v": "フォルディラ目"
+  },
+  {
+   "k": "Fordillidae",
+   "v": "フォルディラ科"
+  },
+  {
+   "k": "Obolidae",
+   "v": "オボルス科"
+  },
+  {
+   "k": "Rhynchonelliformea",
+   "v": "リンコネラ亜門"
+  },
+  {
+   "k": "Rhynchonellata",
+   "v": "リンコネラ綱"
+  },
+  {
+   "k": "Mucrospiriferidae",
+   "v": "ムクロスピリファー科"
+  },
+  {
+   "k": "Schwagerinidae",
+   "v": "シュワゲリナ科"
+  },
+  {
+   "k": "Eogyrinidae",
+   "v": "エオギリヌス科"
+  },
+  {
+   "k": "Phyloblattidae",
+   "v": "フィロブラッタ科"
+  },
+  {
+   "k": "Spiloblattinidae",
+   "v": "スピロブラッティナ科"
+  },
+  {
+   "k": "Tshekardocoleidae",
+   "v": "チェカルドコレウス科"
+  },
+  {
+   "k": "Erniettomorpha",
+   "v": "エルニエッタ綱"
+  },
+  {
+   "k": "Metaldetidae",
+   "v": "メタルデテス科"
+  },
+  {
+   "k": "Anthaspidellidae",
+   "v": "アンタスピデラ科"
+  },
+  {
+   "k": "Cothoniidae",
+   "v": "コトニオン科"
+  },
+  {
+   "k": "Verongimorpha",
+   "v": "ヴェロンギア亜綱"
+  },
+  {
+   "k": "Verongida",
+   "v": "ヴェロンギア目"
+  },
+  {
+   "k": "Vauxiidae",
+   "v": "ヴォクシア科"
+  },
+  {
+   "k": "Protomonaxonida",
+   "v": "プロトモナクソン目"
+  },
+  {
+   "k": "Leptomitidae",
+   "v": "レプトミトゥス科"
+  },
+  {
+   "k": "Choiidae",
+   "v": "チョイア科"
+  },
+  {
+   "k": "Reticulosida",
+   "v": "レティクロサ目"
+  },
+  {
+   "k": "Protospongiidae",
+   "v": "プロトスポンギア科"
+  },
+  {
+   "k": "Tabulaconida",
+   "v": "タブラコヌス目"
+  },
+  {
+   "k": "Hazeliidae",
+   "v": "ハゼリア科"
+  },
+  {
+   "k": "Takakkawiidae",
+   "v": "タカッカウィア科"
+  },
+  {
+   "k": "Protopharetridae",
+   "v": "プロトファレトラ科"
+  },
+  {
+   "k": "Ajacicyathida",
+   "v": "アヤキキアトゥス目"
+  },
+  {
+   "k": "Coscinocyathidae",
+   "v": "コスキノキアトゥス科"
+  },
+  {
+   "k": "Ethmophyllidae",
+   "v": "エトモフィルム科"
+  },
+  {
+   "k": "Dinomischidae",
+   "v": "ディノミスクス科"
+  },
+  {
+   "k": "Cambroctoconidae",
+   "v": "カンブロクトコヌス科"
+  },
+  {
+   "k": "Stauriida",
+   "v": "スタウリア目"
+  },
+  {
+   "k": "Streptelasmatidae",
+   "v": "ストレプテラスマ科"
+  },
+  {
+   "k": "Trinucleidae",
+   "v": "トリヌクレウス科"
+  },
+  {
+   "k": "Yongdongaspididae",
+   "v": "ヨンドンガスピス科"
+  },
+  {
+   "k": "Andreolepididae",
+   "v": "アンドレオレピス科"
+  },
+  {
+   "k": "Palaeospondyliformes",
+   "v": "パレオスポンディルス目"
+  },
+  {
+   "k": "Palaeospondylidae",
+   "v": "パレオスポンディルス科"
+  },
+  {
+   "k": "Arboreomorpha",
+   "v": "アルボレア綱"
+  },
+  {
+   "k": "Marrellomorpha",
+   "v": "マルレラ綱"
+  },
+  {
+   "k": "Habeliida",
+   "v": "ハベリア目"
+  },
+  {
+   "k": "Sanctacarididae",
+   "v": "サンクタカリス科"
+  },
+  {
+   "k": "Archaeopriapulida",
+   "v": "古鰓曳目"
+  },
+  {
+   "k": "Sidneyidae",
+   "v": "シドネイア科"
+  },
+  {
+   "k": "Hymenocarina",
+   "v": "ヒメノカリナ目"
+  },
+  {
+   "k": "Waptiidae",
+   "v": "ワプティア科"
+  },
+  {
+   "k": "Megacheira",
+   "v": "メガケイラ綱"
+  },
+  {
+   "k": "Leanchoiliida",
+   "v": "レアンコイリア目"
+  },
+  {
+   "k": "Vetulicolida",
+   "v": "古虫綱"
+  },
+  {
+   "k": "Vetulicolata",
+   "v": "古虫目"
+  },
+  {
+   "k": "Corynexochida",
+   "v": "コリネクソクス目"
+  },
+  {
+   "k": "Dorypygidae",
+   "v": "ドリピゲ科"
+  },
+  {
+   "k": "Burgessochaetidae",
+   "v": "バージェソカエタ科"
+  },
+  {
+   "k": "Megalograptidae",
+   "v": "メガログラプトゥス科"
+  },
+  {
+   "k": "Raphiophoridae",
+   "v": "ラフィオフォルス科"
+  },
+  {
+   "k": "Odontopleurida",
+   "v": "オドントプレウラ目"
+  },
+  {
+   "k": "Odontopleuridae",
+   "v": "オドントプレウラ科"
+  },
+  {
+   "k": "Cheiruridae",
+   "v": "ケイルルス科"
+  },
+  {
+   "k": "Pteraspidomorphi",
+   "v": "プテラスピス綱"
+  },
+  {
+   "k": "Prioniodontida",
+   "v": "プリオニオドゥス目"
+  },
+  {
+   "k": "Balognathidae",
+   "v": "バログナトゥス科"
+  },
+  {
+   "k": "Tarphycerida",
+   "v": "タルフィケラス目"
+  },
+  {
+   "k": "Lituitidae",
+   "v": "リツイテス科"
+  },
+  {
+   "k": "Blastozoa",
+   "v": "海蕾亜門"
+  },
+  {
+   "k": "Rhombifera",
+   "v": "菱孔綱"
+  },
+  {
+   "k": "Fistuliporita",
+   "v": "フィスツリポリタ目"
+  },
+  {
+   "k": "Echinosphaeritidae",
+   "v": "エキノスファエリテス科"
+  },
+  {
+   "k": "Disparida",
+   "v": "ディスパリダ目"
+  },
+  {
+   "k": "Iocrinidae",
+   "v": "イオクリヌス科"
+  },
+  {
+   "k": "Hudsonasteridae",
+   "v": "ハドソナスター科"
+  },
+  {
+   "k": "Holopeidae",
+   "v": "ホロペア科"
+  },
+  {
+   "k": "Platystrophiidae",
+   "v": "プラティストロフィア科"
+  },
+  {
+   "k": "Trepostomata",
+   "v": "変口目"
+  },
+  {
+   "k": "Monticuliporidae",
+   "v": "モンティクリポラ科"
+  },
+  {
+   "k": "Tetragraptidae",
+   "v": "テトラグラプトゥス科"
+  },
+  {
+   "k": "Slimonidae",
+   "v": "スリモニア科"
+  },
+  {
+   "k": "Mixopteridae",
+   "v": "ミクソプテルス科"
+  },
+  {
+   "k": "Proscorpiidae",
+   "v": "プロスコルピウス科"
+  },
+  {
+   "k": "Trigonotarbida",
+   "v": "ワレイタムシ目"
+  },
+  {
+   "k": "Palaeotarbidae",
+   "v": "パレオタルブス科"
+  },
+  {
+   "k": "Kampecarida",
+   "v": "カンペカリス目"
+  },
+  {
+   "k": "Kampecarididae",
+   "v": "カンペカリス科"
+  },
+  {
+   "k": "Jamoytiiformes",
+   "v": "ジャモイティウス目"
+  },
+  {
+   "k": "Jamoytiidae",
+   "v": "ジャモイティウス科"
+  },
+  {
+   "k": "Loganelliidae",
+   "v": "ロガネリア科"
+  },
+  {
+   "k": "Encrinuridae",
+   "v": "エンクリヌルス科"
+  },
+  {
+   "k": "Pentameridae",
+   "v": "ペンタメルス科"
+  },
+  {
+   "k": "Cladida",
+   "v": "クラディダ目"
+  },
+  {
+   "k": "Crotalocrinitidae",
+   "v": "クロタロクリニテス科"
+  },
+  {
+   "k": "Tristichopteridae",
+   "v": "トリスティコプテルス科"
+  },
+  {
+   "k": "Porolepiformes",
+   "v": "ポロレピス目"
+  },
+  {
+   "k": "Cheirolepididae",
+   "v": "ケイロレピス科"
+  },
+  {
+   "k": "Dipteriformes",
+   "v": "ディプテルス目"
+  },
+  {
+   "k": "Climatiidae",
+   "v": "クリマティウス科"
+  },
+  {
+   "k": "Ptyctodontida",
+   "v": "プティクトドゥス目"
+  },
+  {
+   "k": "Ptyctodontidae",
+   "v": "プティクトドゥス科"
+  },
+  {
+   "k": "Rhenanida",
+   "v": "レナニダ目"
+  },
+  {
+   "k": "Asterosteidae",
+   "v": "アステロステウス科"
+  },
+  {
+   "k": "Acastidae",
+   "v": "アカステ科"
+  },
+  {
+   "k": "Agoniatitidae",
+   "v": "アゴニアタイト科"
+  },
+  {
+   "k": "Palaeocharinidae",
+   "v": "パレオカリヌス科"
+  },
+  {
+   "k": "Uraraneida",
+   "v": "ウララネイダ目"
+  },
+  {
+   "k": "Devonobiomorpha",
+   "v": "デボノビウス目"
+  },
+  {
+   "k": "Devonobiidae",
+   "v": "デボノビウス科"
+  },
+  {
+   "k": "Whatcheeriidae",
+   "v": "ワッチェエリア科"
+  },
+  {
+   "k": "Proterogyrinidae",
+   "v": "プロテロギリヌス科"
+  },
+  {
+   "k": "Symmoriiformes",
+   "v": "シンモリウム目"
+  },
+  {
+   "k": "Falcatidae",
+   "v": "ファルカトゥス科"
+  },
+  {
+   "k": "Echinochimaeridae",
+   "v": "エキノキマエラ科"
+  },
+  {
+   "k": "Rhizodontida",
+   "v": "リゾドゥス目"
+  },
+  {
+   "k": "Mycteroptidae",
+   "v": "ミクテロプス科"
+  },
+  {
+   "k": "Euproopidae",
+   "v": "エウプロオプス科"
+  },
+  {
+   "k": "Palaeodictyopteroidea",
+   "v": "ムカシアミバネムシ上目"
+  },
+  {
+   "k": "Homoiopteridae",
+   "v": "ホモイオプテラ科"
+  },
+  {
+   "k": "Dictyoneuridae",
+   "v": "ディクティオネウラ科"
+  },
+  {
+   "k": "Pylaecephalidae",
+   "v": "ピラエケファルス科"
+  },
+  {
+   "k": "Cyclolobidae",
+   "v": "キクロロブス科"
+  },
+  {
+   "k": "Stahleckeriidae",
+   "v": "スタレッケリア科"
+  },
+  {
+   "k": "Henodontidae",
+   "v": "ヘノドゥス科"
+  },
+  {
+   "k": "Volaticotheriidae",
+   "v": "ヴォラティコテリウム科"
+  },
+  {
+   "k": "Hildoceratidae",
+   "v": "ヒルドセラス科"
+  },
+  {
+   "k": "Pentacrinitidae",
+   "v": "ペンタクリニテス科"
+  },
+  {
+   "k": "Aegeridae",
+   "v": "アエゲル科"
+  },
+  {
+   "k": "Melittosphecidae",
+   "v": "メリットスフェクス科"
+  },
+  {
+   "k": "Barylambdidae",
+   "v": "バリラムダ科"
+  },
+  {
+   "k": "Vegaviidae",
+   "v": "ヴェガヴィス科"
+  },
+  {
+   "k": "Palaeochiropterygidae",
+   "v": "パレオキロプテリクス科"
+  },
+  {
+   "k": "Leptolepidiformes",
+   "v": "レプトレピス目"
+  },
+  {
+   "k": "Leptictida",
+   "v": "レプティクティス目"
+  },
+  {
+   "k": "Pseudorhyncocyonidae",
+   "v": "プセウドリンコキオン科"
+  },
+  {
+   "k": "Nothrotheriidae",
+   "v": "ノトロテリウム科"
+  },
+  {
+   "k": "Percrocutidae",
+   "v": "ペルクロクタ科"
+  },
+  {
+   "k": "Mylagaulidae",
+   "v": "ミラガウルス科"
+  },
+  {
+   "k": "Chlamyphoridae",
+   "v": "ヒメアルマジロ科"
+  },
+  {
+   "k": "Luolishaniida",
+   "v": "ルオリシャニア目"
+  },
+  {
+   "k": "Luolishaniidae",
+   "v": "ルオリシャニア科"
+  },
+  {
+   "k": "Sachitida",
+   "v": "サキティダ目"
+  },
+  {
+   "k": "Chancelloriida",
+   "v": "チャンセロリア目"
+  },
+  {
+   "k": "Chancelloriidae",
+   "v": "チャンセロリア科"
+  },
+  {
+   "k": "Isoxyida",
+   "v": "イソキシス目"
+  },
+  {
+   "k": "Selkirkiidae",
+   "v": "セルキルキア科"
+  },
+  {
+   "k": "Loxommatidae",
+   "v": "ロクソンマ科"
+  },
+  {
+   "k": "Hibbertopteridae",
+   "v": "ヒベルトプテルス科"
+  },
+  {
+   "k": "Strophomenata",
+   "v": "ストロフォメナ綱"
+  },
+  {
+   "k": "Monticuliferidae",
+   "v": "モンティクリフェラ科"
+  },
+  {
+   "k": "Eophrynidae",
+   "v": "エオフリヌス科"
+  },
+  {
+   "k": "Protorothyrididae",
+   "v": "プロトロティリス科"
+  },
+  {
+   "k": "Iniopterygiformes",
+   "v": "イニオプテリクス目"
+  },
+  {
+   "k": "Iniopterygidae",
+   "v": "イニオプテリクス科"
+  },
+  {
+   "k": "Megasecoptera",
+   "v": "メガセコプテラ目"
+  },
+  {
+   "k": "Mischopteridae",
+   "v": "ミスコプテラ科"
+  },
+  {
+   "k": "Phlegethontiidae",
+   "v": "フレゲトンティア科"
+  },
+  {
+   "k": "Lysorophia",
+   "v": "リソロフス目"
+  },
+  {
+   "k": "Molgophidae",
+   "v": "モルゴフィス科"
+  },
+  {
+   "k": "Camerata",
+   "v": "カメラタ亜綱"
+  },
+  {
+   "k": "Monobathrida",
+   "v": "モノバトリダ目"
+  },
+  {
+   "k": "Platycrinitidae",
+   "v": "プラティクリニテス科"
+  },
+  {
+   "k": "Mahajangasuchidae",
+   "v": "マハジャンガスクス科"
+  },
+  {
+   "k": "Titanichthyidae",
+   "v": "ティタニクティス科"
+  },
+  {
+   "k": "Camuropiscidae",
+   "v": "カムロピスキス科"
+  },
+  {
+   "k": "Antarctilamnidae",
+   "v": "アンタークティラムナ科"
+  },
+  {
+   "k": "Onychodontiformes",
+   "v": "オニコドゥス目"
+  },
+  {
+   "k": "Onychodontidae",
+   "v": "オニコドゥス科"
+  },
+  {
+   "k": "Rhynchodipteridae",
+   "v": "リンコディプテルス科"
+  },
+  {
+   "k": "Gephuroceratidae",
+   "v": "ゲフロセラス科"
+  },
+  {
+   "k": "Lichidae",
+   "v": "リカス科"
+  },
+  {
+   "k": "Stylonuridae",
+   "v": "スティロヌルス科"
+  },
+  {
+   "k": "Waeringoscorpionidae",
+   "v": "ヴァーリンゴスコルピオ科"
+  },
+  {
+   "k": "Oegophiurida",
+   "v": "オエゴフィウラ目"
+  },
+  {
+   "k": "Furcasteridae",
+   "v": "フルカスター科"
+  },
+  {
+   "k": "Corumbellidae",
+   "v": "コルンベラ科"
+  },
+  {
+   "k": "Erniettidae",
+   "v": "エルニエッタ科"
+  },
+  {
+   "k": "Testudinata",
+   "v": "カメ類"
+  },
+  {
+   "k": "Pseudopulicidae",
+   "v": "プセウドプレクス科"
+  },
+  {
+   "k": "Peltephilidae",
+   "v": "ペルテフィルス科"
+  },
+  {
+   "k": "Proterotheriidae",
+   "v": "プロテロテリウム科"
+  },
+  {
+   "k": "Desmatophocidae",
+   "v": "デスマトフォカ科"
+  },
+  {
+   "k": "Proterocameroceratidae",
+   "v": "プロテロカメロセラス科"
+  },
+  {
+   "k": "Gonioceratidae",
+   "v": "ゴニオセラス科"
+  },
+  {
+   "k": "Panderodontida",
+   "v": "パンデロドゥス目"
+  },
+  {
+   "k": "Panderodontidae",
+   "v": "パンデロドゥス科"
+  },
+  {
+   "k": "Eriptychiida",
+   "v": "エリプティキウス目"
+  },
+  {
+   "k": "Eriptychiidae",
+   "v": "エリプティキウス科"
+  },
+  {
+   "k": "Euomphalida",
+   "v": "エウオンファルス目"
+  },
+  {
+   "k": "Macluritidae",
+   "v": "マクルリテス科"
+  },
+  {
+   "k": "Glyptocystitida",
+   "v": "グリプトキスティス目"
+  },
+  {
+   "k": "Pleurocystitidae",
+   "v": "プレウロキスティテス科"
+  },
+  {
+   "k": "Machaeridia",
+   "v": "マカエリディア目"
+  },
+  {
+   "k": "Plumulitidae",
+   "v": "プルムリテス科"
+  },
+  {
+   "k": "Oxyaenodonta",
+   "v": "オキシエナ目"
+  },
+  {
+   "k": "Planocraniidae",
+   "v": "プラノクラニア科"
+  },
+  {
+   "k": "Palaeophiidae",
+   "v": "パレオフィス科"
+  },
+  {
+   "k": "Palaeanodonta",
+   "v": "パレアノドン目"
+  },
+  {
+   "k": "Epoicotheriidae",
+   "v": "エポイコテリウム科"
+  },
+  {
+   "k": "Akidnognathidae",
+   "v": "アキドノグナトゥス科"
+  },
+  {
+   "k": "Geikiidae",
+   "v": "ゲイキア科"
+  },
+  {
+   "k": "Spilapteridae",
+   "v": "スピラプテラ科"
+  },
+  {
+   "k": "Tangasauridae",
+   "v": "タンガサウルス科"
+  },
+  {
+   "k": "Cistecephalidae",
+   "v": "キステケファルス科"
+  },
+  {
+   "k": "Chirodropidae",
+   "v": "ネッタイアンドンクラゲ科"
+  },
+  {
+   "k": "Carcinosomatidae",
+   "v": "カルキノソマ科"
+  },
+  {
+   "k": "Synziphosurina",
+   "v": "シンジフォスリナ目"
+  },
+  {
+   "k": "Bunodidae",
+   "v": "ブノデス科"
+  },
+  {
+   "k": "Tremataspididae",
+   "v": "トレマタスピス科"
+  },
+  {
+   "k": "Pharyngolepididae",
+   "v": "ファリンゴレピス科"
+  },
+  {
+   "k": "Dawsonoceratidae",
+   "v": "ドーソノセラス科"
+  },
+  {
+   "k": "Archaeostraca",
+   "v": "アルカエオストラカ目"
+  },
+  {
+   "k": "Ceratiocarididae",
+   "v": "ケラティオカリス科"
+  },
+  {
+   "k": "Goniophyllidae",
+   "v": "ゴニオフィルム科"
+  },
+  {
+   "k": "Scyphocrinitidae",
+   "v": "スキフォクリニテス科"
+  },
+  {
+   "k": "Monograptidae",
+   "v": "モノグラプトゥス科"
+  },
+  {
+   "k": "Euomphalidae",
+   "v": "エウオンファルス科"
+  },
+  {
+   "k": "Raeticodactylidae",
+   "v": "ラエティコダクティルス科"
+  },
+  {
+   "k": "Drepanosauromorpha",
+   "v": "ドレパノサウルス目"
+  },
+  {
+   "k": "Hupehsuchia",
+   "v": "ホペイスクス目"
+  },
+  {
+   "k": "Plagiosauridae",
+   "v": "プラギオサウルス科"
+  },
+  {
+   "k": "Ecteniniidae",
+   "v": "エクテニニア科"
+  },
+  {
+   "k": "Ptychopariida",
+   "v": "プティコパリア目"
+  },
+  {
+   "k": "Alokistocaridae",
+   "v": "アロキストカレ科"
+  },
+  {
+   "k": "Nectaspida",
+   "v": "ネクタスピス目"
+  },
+  {
+   "k": "Helicoplacoidea",
+   "v": "ヘリコプラクス綱"
+  },
+  {
+   "k": "Helicoplacida",
+   "v": "ヘリコプラクス目"
+  },
+  {
+   "k": "Helicoplacidae",
+   "v": "ヘリコプラクス科"
+  },
+  {
+   "k": "Gogiida",
+   "v": "ゴギア目"
+  },
+  {
+   "k": "Gogiidae",
+   "v": "ゴギア科"
+  },
+  {
+   "k": "Banffozoa",
+   "v": "バンフィア綱"
+  },
+  {
+   "k": "Banffiidae",
+   "v": "バンフィア科"
+  },
+  {
+   "k": "Spiraculata",
+   "v": "スピラクラタ目"
+  },
+  {
+   "k": "Fenestrida",
+   "v": "フェネステラ目"
+  },
+  {
+   "k": "Fenestellidae",
+   "v": "フェネステラ科"
+  },
+  {
+   "k": "Lithostrotionidae",
+   "v": "リソストロティオン科"
+  },
+  {
+   "k": "Archaeocidaridae",
+   "v": "アルカエオキダリス科"
+  },
+  {
+   "k": "Proetidae",
+   "v": "プロエトゥス科"
+  },
+  {
+   "k": "Bojophlebiidae",
+   "v": "ボヨフレビア科"
+  },
+  {
+   "k": "Euphoberiida",
+   "v": "エウフォベリア目"
+  },
+  {
+   "k": "Euphoberiidae",
+   "v": "エウフォベリア科"
+  },
+  {
+   "k": "Acanthotelsonidae",
+   "v": "アカントテルソン科"
+  },
+  {
+   "k": "Rhabdodermatidae",
+   "v": "ラブドデルマ科"
+  },
+  {
+   "k": "Petalodontiformes",
+   "v": "ペタロドゥス目"
+  },
+  {
+   "k": "Belantseidae",
+   "v": "ベラントセア科"
+  },
+  {
+   "k": "Elonichthyidae",
+   "v": "エロニクティス科"
+  },
+  {
+   "k": "Ctenodontiformes",
+   "v": "クテノドゥス目"
+  },
+  {
+   "k": "Sagenodontidae",
+   "v": "サゲノドゥス科"
+  },
+  {
+   "k": "Colosteidae",
+   "v": "コロステウス科"
+  },
+  {
+   "k": "Dendrerpetidae",
+   "v": "デンドレルペトン科"
+  },
+  {
+   "k": "Keraterpetontidae",
+   "v": "ケラテルペトン科"
+  },
+  {
+   "k": "Cochleosauridae",
+   "v": "コクレオサウルス科"
+  },
+  {
+   "k": "Belemnitellidae",
+   "v": "ベレムニテラ科"
+  },
+  {
+   "k": "Hippuritida",
+   "v": "ヒップリテス目"
+  },
+  {
+   "k": "Hippuritidae",
+   "v": "ヒップリテス科"
+  },
+  {
+   "k": "Uintacrinida",
+   "v": "ウインタクリヌス目"
+  },
+  {
+   "k": "Uintacrinidae",
+   "v": "ウインタクリヌス科"
+  },
+  {
+   "k": "Micrasteridae",
+   "v": "ミクラスター科"
+  },
+  {
+   "k": "Callichimaeridae",
+   "v": "カリキメラ科"
+  },
+  {
+   "k": "Onchopristidae",
+   "v": "オンコプリスティス科"
+  },
+  {
+   "k": "Stagodontidae",
+   "v": "スタゴドン科"
+  },
+  {
+   "k": "Zalambdalestidae",
+   "v": "ザランブダレステス科"
+  },
+  {
+   "k": "Djadochtatheriidae",
+   "v": "ジャドフタテリウム科"
+  },
+  {
+   "k": "Miguashaiidae",
+   "v": "ミグアシャイア科"
+  },
+  {
+   "k": "Mimiidae",
+   "v": "ミミピスキス科"
+  },
+  {
+   "k": "Cheiracanthidae",
+   "v": "ケイラカントゥス科"
+  },
+  {
+   "k": "Groenlandaspididae",
+   "v": "グロエンランダスピス科"
+  },
+  {
+   "k": "Turiniidae",
+   "v": "ツリニア科"
+  },
+  {
+   "k": "Euphaneropidae",
+   "v": "エウファネロプス科"
+  },
+  {
+   "k": "Ozarkodinida",
+   "v": "オザルコディナ目"
+  },
+  {
+   "k": "Palmatolepidae",
+   "v": "パルマトレピス科"
+  },
+  {
+   "k": "Palaeopalaemonidae",
+   "v": "パレオパレモン科"
+  },
+  {
+   "k": "Weinberginidae",
+   "v": "ヴァインベルギナ科"
+  },
+  {
+   "k": "Palaeopantopoda",
+   "v": "パレオパントポダ目"
+  },
+  {
+   "k": "Palaeoisopodidae",
+   "v": "パレオイソプス科"
+  },
+  {
+   "k": "Mimetasteridae",
+   "v": "ミメタステル科"
+  },
+  {
+   "k": "Eoarthropleuridae",
+   "v": "エオアースロプレウラ科"
+  },
+  {
+   "k": "Pachygnathidae",
+   "v": "パキグナトゥス科"
+  },
+  {
+   "k": "Platyceratidae",
+   "v": "プラティケラス科"
+  },
+  {
+   "k": "Cupressocrinitidae",
+   "v": "クプレッソクリニテス科"
+  },
+  {
+   "k": "Zaphrentidae",
+   "v": "ザフレンティス科"
+  },
+  {
+   "k": "Actinostromatida",
+   "v": "アクチノストロマ目"
+  },
+  {
+   "k": "Actinostromatidae",
+   "v": "アクチノストロマ科"
+  },
+  {
+   "k": "Mimosphinctidae",
+   "v": "ミモスフィンクテス科"
+  },
+  {
+   "k": "Albumaresidae",
+   "v": "アルブマレス科"
+  },
+  {
+   "k": "Vendiamorpha",
+   "v": "ヴェンディア綱"
+  },
+  {
+   "k": "Vendiidae",
+   "v": "ヴェンディア科"
+  },
+  {
+   "k": "Sabelliditidae",
+   "v": "サベリディテス科"
+  },
+  {
+   "k": "Karauridae",
+   "v": "カラウルス科"
+  },
+  {
+   "k": "Dapediiformes",
+   "v": "ダペディウム目"
+  },
+  {
+   "k": "Spathobatidae",
+   "v": "スパトバティス科"
+  },
+  {
+   "k": "Ophiodermatidae",
+   "v": "オフィオデルマ科"
+  },
+  {
+   "k": "Eryonidae",
+   "v": "エリオン科"
+  },
+  {
+   "k": "Montlivaltiidae",
+   "v": "モントリヴァルティア科"
+  },
+  {
+   "k": "Archaeolepidae",
+   "v": "アルカエオレピス科"
+  },
+  {
+   "k": "Hoplitomerycidae",
+   "v": "ホプリトメリクス科"
+  },
+  {
+   "k": "Olenidae",
+   "v": "オレヌス科"
+  },
+  {
+   "k": "Telephinidae",
+   "v": "テレフィナ科"
+  },
+  {
+   "k": "Chasmataspidida",
+   "v": "カスマタスピス目"
+  },
+  {
+   "k": "Chasmataspididae",
+   "v": "カスマタスピス科"
+  },
+  {
+   "k": "Caryocarididae",
+   "v": "カリオカリス科"
+  },
+  {
+   "k": "Brachiospongiidae",
+   "v": "ブラキオスポンギア科"
+  },
+  {
+   "k": "Constellariidae",
+   "v": "コンステラリア科"
+  },
+  {
+   "k": "Rafinesquinidae",
+   "v": "ラフィネスキナ科"
+  },
+  {
+   "k": "Myalinida",
+   "v": "ミアリナ目"
+  },
+  {
+   "k": "Ambonychiidae",
+   "v": "アンボニキア科"
+  },
+  {
+   "k": "Babinkidae",
+   "v": "バビンカ科"
+  },
+  {
+   "k": "Paleoloricata",
+   "v": "パレオロリカタ目"
+  },
+  {
+   "k": "Glyptocrinidae",
+   "v": "グリプトクリヌス科"
+  },
+  {
+   "k": "Isorophida",
+   "v": "イソロフス目"
+  },
+  {
+   "k": "Isorophidae",
+   "v": "イソロフス科"
+  },
+  {
+   "k": "Bothriocidaroida",
+   "v": "ボスリオキダリス目"
+  },
+  {
+   "k": "Bothriocidaridae",
+   "v": "ボスリオキダリス科"
+  },
+  {
+   "k": "Stylophora",
+   "v": "スティロフォラ綱"
+  },
+  {
+   "k": "Mitrata",
+   "v": "ミトラタ目"
+  },
+  {
+   "k": "Mitrocystitidae",
+   "v": "ミトロキスティテス科"
+  },
+  {
+   "k": "Protasteridae",
+   "v": "プロタステル科"
+  },
+  {
+   "k": "Onychopterellidae",
+   "v": "オニコプテレラ科"
+  },
+  {
+   "k": "Columnariidae",
+   "v": "コルムナリア科"
+  },
+  {
+   "k": "Palaeoscolecida",
+   "v": "パレオスコレックス綱"
+  },
+  {
+   "k": "Palaeoscolecidae",
+   "v": "パレオスコレックス科"
+  },
+  {
+   "k": "Leperditicopida",
+   "v": "レペルディティア目"
+  },
+  {
+   "k": "Leperditiidae",
+   "v": "レペルディティア科"
+  },
+  {
+   "k": "Eurotamanduidae",
+   "v": "ユーロタマンドゥア科"
+  },
+  {
+   "k": "Ischyromyidae",
+   "v": "イスキロミス科"
+  },
+  {
+   "k": "Palaeolagidae",
+   "v": "パレオラグス科"
+  },
+  {
+   "k": "Taeniolabididae",
+   "v": "タエニオラビス科"
+  },
+  {
+   "k": "Prorastomidae",
+   "v": "プロラストムス科"
+  },
+  {
+   "k": "Lithornithiformes",
+   "v": "リソルニス目"
+  },
+  {
+   "k": "Lithornithidae",
+   "v": "リソルニス科"
+  },
+  {
+   "k": "Primobucconidae",
+   "v": "プリモブッコ科"
+  },
+  {
+   "k": "Eopelobatidae",
+   "v": "エオペロバテス科"
+  },
+  {
+   "k": "Zanthopsidae",
+   "v": "ザントプシス科"
+  },
+  {
+   "k": "Campanilidae",
+   "v": "カンパニレ科"
+  },
+  {
+   "k": "Aturiidae",
+   "v": "アトゥリア科"
+  },
+  {
+   "k": "Gnathorhizidae",
+   "v": "グナトリザ科"
+  },
+  {
+   "k": "Janassidae",
+   "v": "ヤナッサ科"
+  },
+  {
+   "k": "Alatoconchidae",
+   "v": "アラトコンカ科"
+  },
+  {
+   "k": "Lyttoniidae",
+   "v": "リットニア科"
+  },
+  {
+   "k": "Waagenophyllidae",
+   "v": "ワーゲノフィルム科"
+  },
+  {
+   "k": "Schizoblastidae",
+   "v": "スキゾブラストゥス科"
+  },
+  {
+   "k": "Protereismatidae",
+   "v": "プロテレイスマ科"
+  },
+  {
+   "k": "Lycosuchidae",
+   "v": "リコスクス科"
+  },
+  {
+   "k": "Enteroctopodidae",
+   "v": "ミズダコ科"
+  },
+  {
+   "k": "Phlebolepidiformes",
+   "v": "フレボレピス目"
+  },
+  {
+   "k": "Phlebolepididae",
+   "v": "フレボレピス科"
+  },
+  {
+   "k": "Lasaniidae",
+   "v": "ラサニウス科"
+  },
+  {
+   "k": "Ateleaspididae",
+   "v": "アテレアスピス科"
+  },
+  {
+   "k": "Eugaleaspidiformes",
+   "v": "エウガレアスピス目"
+  },
+  {
+   "k": "Eugaleaspididae",
+   "v": "エウガレアスピス科"
+  },
+  {
+   "k": "Brontoscorpionidae",
+   "v": "ブロントスコルピオ科"
+  },
+  {
+   "k": "Homalonotidae",
+   "v": "ホマロノトゥス科"
+  },
+  {
+   "k": "Cylindroleberididae",
+   "v": "キリンドロレベリス科"
+  },
+  {
+   "k": "Oncocerida",
+   "v": "オンコセラス目"
+  },
+  {
+   "k": "Phragmoceratidae",
+   "v": "フラグモセラス科"
+  },
+  {
+   "k": "Euomphalopteridae",
+   "v": "エウオンファロプテルス科"
+  },
+  {
+   "k": "Praecardiida",
+   "v": "プラエカルディウム目"
+  },
+  {
+   "k": "Cardiolidae",
+   "v": "カルディオラ科"
+  },
+  {
+   "k": "Eospiriferidae",
+   "v": "エオスピリファー科"
+  },
+  {
+   "k": "Eucalyptocrinitidae",
+   "v": "エウカリプトクリニテス科"
+  },
+  {
+   "k": "Hemicosmitida",
+   "v": "ヘミコスミテス目"
+  },
+  {
+   "k": "Caryocrinitidae",
+   "v": "カリオクリニテス科"
+  },
+  {
+   "k": "Halloporidae",
+   "v": "ハロポラ科"
+  },
+  {
+   "k": "Heteractinida",
+   "v": "ヘテラクティナ目"
+  },
+  {
+   "k": "Astraeospongiidae",
+   "v": "アストラエオスポンギウム科"
+  },
+  {
+   "k": "Encrinida",
+   "v": "エンクリヌス目"
+  },
+  {
+   "k": "Encrinidae",
+   "v": "エンクリヌス科"
+  },
+  {
+   "k": "Reimaniphylliidae",
+   "v": "レイマニフィリア科"
+  },
+  {
+   "k": "Titanoptera",
+   "v": "ティタノプテラ目"
+  },
+  {
+   "k": "Gigatitanidae",
+   "v": "ギガティタン科"
+  },
+  {
+   "k": "Austrolimulidae",
+   "v": "アウストロリムルス科"
+  },
+  {
+   "k": "Aulacocerida",
+   "v": "アウラコケラス目"
+  },
+  {
+   "k": "Aulacoceratidae",
+   "v": "アウラコケラス科"
+  },
+  {
+   "k": "Triamyxidae",
+   "v": "トリアミクサ科"
+  },
+  {
+   "k": "Saurichthyiformes",
+   "v": "サウリクチス目"
+  },
+  {
+   "k": "Peltopleuriformes",
+   "v": "ペルトプレウルス目"
+  },
+  {
+   "k": "Thoracopteridae",
+   "v": "トラコプテルス科"
+  },
+  {
+   "k": "Whiteiidae",
+   "v": "ホワイティア科"
+  },
+  {
+   "k": "Askeptosauridae",
+   "v": "アスケプトサウルス科"
+  },
+  {
+   "k": "Traversodontidae",
+   "v": "トラヴェルソドン科"
+  },
+  {
+   "k": "Clevosauridae",
+   "v": "クレヴォサウルス科"
+  },
+  {
+   "k": "Ctenosauriscidae",
+   "v": "クテノサウリスクス科"
+  },
+  {
+   "k": "Pterosauromorpha",
+   "v": "翼竜形類"
+  },
+  {
+   "k": "Artiopoda",
+   "v": "アルティオポダ類"
+  },
+  {
+   "k": "Neosuchia",
+   "v": "新鰐類"
+  },
+  {
+   "k": "Holothuroidea",
+   "v": "ナマコ綱"
+  },
+  {
+   "k": "Holothuriida",
+   "v": "クロナマコ目"
+  },
+  {
+   "k": "Holothuriidae",
+   "v": "クロナマコ科"
+  },
+  {
+   "k": "Hystricidae",
+   "v": "ヤマアラシ科"
+  },
+  {
+   "k": "Megalodontida",
+   "v": "メガロドン目"
+  },
+  {
+   "k": "Megalodontidae",
+   "v": "メガロドン科"
+  },
+  {
+   "k": "Myalinidae",
+   "v": "ミアリナ科"
+  },
+  {
+   "k": "Pterinopectinidae",
+   "v": "プテリノペクテン科"
+  },
+  {
+   "k": "Limida",
+   "v": "ミノガイ目"
+  },
+  {
+   "k": "Limidae",
+   "v": "ミノガイ科"
+  },
+  {
+   "k": "Pinnidae",
+   "v": "ハボウキガイ科"
+  },
+  {
+   "k": "Margaritidae",
+   "v": "アコヤガイ科"
+  },
+  {
+   "k": "Adapedonta",
+   "v": "マテガイ目"
+  },
+  {
+   "k": "Pharidae",
+   "v": "マテガイ科"
+  },
+  {
+   "k": "Vesicomyidae",
+   "v": "オトヒメハマグリ科"
+  },
+  {
+   "k": "The world thaws from the last 'snowball Earth' glaciation and the first large, complex organisms appear: the Ediacaran biota, soft-bodied fronds, discs and quilted mats living on microbial carpets on the seafloor. The land is bare rock.",
+   "v": "最後の「スノーボールアース」氷河期から世界が解け、最初の大型で複雑な生物が現れる。エディアカラ生物群、つまり海底の微生物マットの上で暮らす、軟体の葉状体・円盤・キルト状のマットである。陸地はむき出しの岩だ。"
+  },
+  {
+   "k": "None on land; microbial mats and algae in the sea",
+   "v": "陸上には何もない。海には微生物マットと藻類"
+  },
+  {
+   "k": "Cool after the snowball glaciations, with the brief Gaskiers ice age",
+   "v": "スノーボール氷河期の後で冷涼。短いガスキエス氷期がある"
+  },
+  {
+   "k": "Rising as the ice melted",
+   "v": "氷が解けるにつれて上昇"
+  },
+  {
+   "k": "Low but rising (est. 5–15%)",
+   "v": "低いが上昇中（推定 5–15%）"
+  },
+  {
+   "k": "Rodinia's fragments assembling into Gondwana; Pannotia near the south pole",
+   "v": "ロディニアの断片がゴンドワナへと集まりつつある。パノティアは南極付近"
+  },
+  {
+   "k": "End of the Marinoan snowball Earth: hot, CO2-rich aftermath",
+   "v": "マリノアン・スノーボールアースの終わり：高温で CO2 に富む余波"
+  },
+  {
+   "k": "Early Ediacaran",
+   "v": "エディアカラ紀前期"
+  },
+  {
+   "k": "Before the Gaskiers glaciation",
+   "v": "ガスキエス氷期の前"
+  },
+  {
+   "k": "Gaskiers glaciation",
+   "v": "ガスキエス氷期"
+  },
+  {
+   "k": "Avalon explosion: the first large organisms",
+   "v": "アバロン爆発：最初の大型生物"
+  },
+  {
+   "k": "White Sea assemblage; Shuram excursion",
+   "v": "白海生物群集、シュラム・エクスカーション"
+  },
+  {
+   "k": "Late Ediacaran: Cloudina reefs",
+   "v": "エディアカラ紀後期：クラウディナ礁"
+  },
+  {
+   "k": "Lobose amoebae crawl on broad, tube-shaped pseudopods.",
+   "v": "葉状仮足アメーバは太い管状の仮足で這い進む。"
+  },
+  {
+   "k": "Archamoebae live in places poor in oxygen and have lost their mitochondria.",
+   "v": "アーケアメーバは酸素の乏しい場所に住み、ミトコンドリアを失っている。"
+  },
+  {
+   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
+   "v": "平均気温 5 °C 未満の陸地で：受けるダメージ −15%、飢えによる HP 損失 −30%。"
+  },
+  {
+   "k": "Every group heals 5% HP each turn, even after acting.",
+   "v": "すべての群れが毎ターン HP を 5% 回復する。行動した後でも有効。"
+  },
+  {
+   "k": "Other players' groups that enter your territory can't move again that turn.",
+   "v": "自分の領地に入った他プレイヤーの群れは、そのターンはもう移動できない。"
+  },
+  {
+   "k": "A reproduced copy can be placed up to 2 tiles away, across one water tile.",
+   "v": "繁殖で生まれた群れを 2 マス先まで、水のマス 1 つを越えて置ける。"
+  },
+  {
+   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
+   "v": "小さな島（12 マス以下）では、進化に必要な EP が 15% 減る。"
+  },
+  {
+   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
+   "v": "平均水温 12 °C 未満の水域で：飢えによる HP 損失 −40%、休息時に最大 HP の 10% を追加で回復。"
+  },
+  {
+   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "深海底で：受けるダメージ −15%、休息時に最大 HP の 10% を追加で回復。"
+  },
+  {
+   "k": "Every group heals 50% HP when a new period begins.",
+   "v": "新しい時代が始まると、すべての群れが HP を 50% 回復する。"
+  },
+  {
+   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
+   "v": "自分の領地と接している他プレイヤー 1 人につき毎ターン +1 EP（最大 +2）（EP は他の報酬と同じく時代とともに増える）。"
+  },
+  {
+   "k": "10% less damage taken next to a friendly group.",
+   "v": "味方の群れが隣にいると、受けるダメージ −10%。"
+  },
+  {
+   "k": "Your habitat center's core grows from 7 to 19 tiles.",
+   "v": "生息地センターの中核が 7 マスから 19 マスに広がる。"
+  },
+  {
+   "k": "In fresh water and on lake beds: +10% attack.",
+   "v": "淡水と湖底で：攻撃 +10%。"
+  },
+  {
+   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "平均気温 5–20 °C の陸地で：受けるダメージ −10%、休息時に最大 HP の 10% を追加で回復。"
+  },
+  {
+   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "平均水温 22 °C 以上の海で：受けるダメージ −10%、休息時に最大 HP の 10% を追加で回復。"
+  },
+  {
+   "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
+   "v": "熱水噴出孔・海山・地熱地帯・火山で：飢えによる HP 損失 −50%、休息時に最大 HP の 15% を追加で回復。"
+  },
+  {
+   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
+   "v": "5 マス以内に他プレイヤーの群れがいないとき：受けるダメージ −10%、繁殖の間隔が 1 ターン短くなる。"
+  },
+  {
+   "k": "Efficiency and speed of aquatic movement. High expression enables deep-sea and open-ocean colonization.",
+   "v": "水中を移動する効率と速さ。発現が高いと深海や外洋に進出できる。"
+  },
+  {
+   "k": "Speed and endurance on terrestrial terrain. Critical for escaping predators and covering large home ranges.",
+   "v": "陸上での速さと持久力。捕食者から逃れ、広い行動圏を巡るのに欠かせない。"
+  },
+  {
+   "k": "Ability to achieve and sustain powered flight. Opens access to aerial and cliff terrain.",
+   "v": "羽ばたき飛行を行い、それを続ける能力。空中と崖の地形に入れるようになる。"
+  },
+  {
+   "k": "Ability to excavate and inhabit underground tunnels. Provides shelter and access to subsurface food.",
+   "v": "地下にトンネルを掘って住む能力。隠れ場所になり、地中の食べ物も得られる。"
+  },
+  {
+   "k": "Arboreal movement and grip strength. Enables exploitation of forest canopy niches.",
+   "v": "樹上での移動と握力。森林の林冠のニッチを利用できる。"
+  },
+  {
+   "k": "Preference and adaptation for consuming animal tissue. High expression increases predation efficiency but requires prey population.",
+   "v": "動物の組織を食べることへの好みと適応。発現が高いと捕食の効率が上がるが、獲物の個体群が必要。"
+  },
+  {
+   "k": "Adaptation for digesting plant material. Expands enormously with terrestrial plant colonization.",
+   "v": "植物を消化するための適応。植物の陸上進出とともに大きく広がる。"
+  },
+  {
+   "k": "Dietary flexibility to consume both plant and animal matter. Provides resilience when one food source declines.",
+   "v": "植物も動物も食べる柔軟な食性。一方の食物が減っても持ちこたえられる。"
+  },
+  {
+   "k": "Ability to extract plankton and microorganisms from water. Very efficient in nutrient-rich marine zones.",
+   "v": "水からプランクトンや微生物をこし取る能力。栄養豊富な海域で非常に効率が良い。"
+  },
+  {
+   "k": "Detritivore ability — consuming dead organic matter. Primarily relevant for Fungi kingdom species.",
+   "v": "デトリタス食の能力：死んだ有機物を食べる。主に菌界の種に関係する。"
+  },
+  {
+   "k": "Specialization in consuming floral nectar. Enables mutualistic pollination relationships with plant species.",
+   "v": "花の蜜を食べることへの特化。植物との相利的な送粉関係を結べる。"
+  },
+  {
+   "k": "Speed of population recovery. High expression enables rapid recovery after population crashes.",
+   "v": "個体群の回復の速さ。発現が高いと個体群の激減後に素早く回復できる。"
+  },
+  {
+   "k": "Number of offspring produced per reproductive cycle. High clutch = high population ceiling but more resource demand.",
+   "v": "1 回の繁殖で生まれる子の数。多産なら個体群の上限は高いが、必要な資源も多い。"
+  },
+  {
+   "k": "Investment in offspring survival after birth. High expression trades quantity for quality — fewer but more viable young.",
+   "v": "生まれた後の子の生存への投資。発現が高いと量より質：子は少ないが生き残りやすい。"
+  },
+  {
+   "k": "Ability to reproduce without a mate. Powerful colonizer trait — allows single individual to found a new population.",
+   "v": "相手なしで繁殖する能力。強力な入植向きの形質：1 個体だけで新しい個体群を築ける。"
+  },
+  {
+   "k": "Physical protection via exoskeleton, shell, or dermal armor. Reduces predation loss but increases metabolic cost.",
+   "v": "外骨格・殻・皮骨の鎧による物理的な防御。捕食による損失は減るが、代謝コストが増える。"
+  },
+  {
+   "k": "Chemical defense via venom, poison, or noxious secretions. Deters predators and can be used offensively.",
+   "v": "毒液・毒・有害な分泌物による化学的防御。捕食者を退け、攻撃にも使える。"
+  },
+  {
+   "k": "Visual concealment in the environment. Reduces both predation risk and prey detection — dual-edged trait.",
+   "v": "周囲の環境に紛れて見えにくくなる。捕食される危険も、獲物を見つける力も下がる、諸刃の剣の形質。"
+  },
+  {
+   "k": "Coordinated pack, herd, or colony behavior for mutual protection. Scales with population size — stronger when populous.",
+   "v": "互いを守るための群れ・集団・コロニーでの協調行動。個体群の大きさに比例し、数が多いほど強い。"
+  },
+  {
+   "k": "Ability to regrow lost tissue or limbs. Reduces mortality from injury.",
+   "v": "失った組織や肢を再生する能力。けがによる死亡を減らす。"
+  },
+  {
+   "k": "Sharpness and range of visual detection. Critical for both predators and prey in open terrain.",
+   "v": "視覚の鋭さと探知範囲。開けた地形では捕食者にも獲物にも欠かせない。"
+  },
+  {
+   "k": "Sound-based navigation and prey detection. Effective in dark, dense, or aquatic environments.",
+   "v": "音による移動と獲物の探知。暗い場所、込み入った場所、水中で効果的。"
+  },
+  {
+   "k": "Detection of electric fields generated by muscle contractions. Dominant sense in murky aquatic environments.",
+   "v": "筋肉の収縮で生じる電場の探知。濁った水中では主要な感覚になる。"
+  },
+  {
+   "k": "Sensitivity to chemical signals — smell and taste. Used for prey detection, mate finding, and territory marking.",
+   "v": "化学信号（嗅覚と味覚）への感度。獲物探し、相手探し、縄張りのマーキングに使う。"
+  },
+  {
+   "k": "Pressure wave detection system in aquatic species. Enables schooling behavior and detecting approaching threats.",
+   "v": "水生動物が水圧の波を感じ取る器官系。群泳や、迫る脅威の察知ができる。"
+  },
+  {
+   "k": "Ability to survive and function in cold environments. Required to colonize Tundra and IceSheet terrain.",
+   "v": "寒冷な環境で生き延び、活動する能力。ツンドラと氷床の地形に進出するのに必要。"
+  },
+  {
+   "k": "Resistance to high temperatures and arid conditions. Required to colonize Desert terrain.",
+   "v": "高温と乾燥への耐性。砂漠の地形に進出するのに必要。"
+  },
+  {
+   "k": "Internal heat regulation — warm-bloodedness. Enables activity in cold climates but requires far higher food intake.",
+   "v": "体内での体温調節、つまり恒温性。寒冷な気候でも活動できるが、はるかに多くの食物が必要。"
+  },
+  {
+   "k": "Ability to enter dormancy during food-scarce cold periods. Dramatically reduces winter mortality.",
+   "v": "食物の乏しい寒い時期に休眠に入る能力。冬の死亡率を大きく下げる。"
+  },
+  {
+   "k": "Needs: {0}",
+   "v": "前提：{0}"
+  },
+  {
+   "k": "Every species that can have it starts with it",
+   "v": "持つことのできる種はすべて最初から持っている"
+  },
+  {
+   "k": "Land",
+   "v": "陸"
+  },
+  {
+   "k": "Built by: {0}",
+   "v": "建造者：{0}"
+  },
+  {
+   "k": "Stands on: {0}",
+   "v": "建てられる場所：{0}"
+  },
+  {
+   "k": "Its builders' hunters can wreck it",
+   "v": "建造者の天敵が壊せる"
+  },
+  {
+   "k": "Fliers and animals in the sky lose {0}%",
+   "v": "飛行動物と空中の動物は {0}% を失う"
+  },
+  {
+   "k": "Animals in the water lose {0}%",
+   "v": "水中の動物は {0}% を失う"
+  },
+  {
+   "k": "Animals underground and in the soil lose {0}%",
+   "v": "地下と土中の動物は {0}% を失う"
+  },
+  {
+   "k": "Each of a player's groups that lives through it earns {0} EP (at most {1} for one disaster)",
+   "v": "これを生き延びたプレイヤーの群れ 1 つにつき {0} EP を得る（1 回の災害で最大 {1}）"
+  },
+  {
+   "k": "Landform",
+   "v": "地形の特徴"
+  },
+  {
+   "k": "Under the surface",
+   "v": "地表の下"
+  },
+  {
+   "k": "Realm ability",
+   "v": "生物区の能力"
+  },
+  {
+   "k": "{0}: +{1} EP",
+   "v": "{0}：+{1} EP"
+  },
+  {
+   "k": "Tasks {0}% shorter, evolving {0}% cheaper",
+   "v": "課題{0}%短縮、進化{0}%割安"
+  },
+  {
+   "k": "Can tame a wild neighbour for EP",
+   "v": "隣の野生の群れをEPで手なずける"
   }
  ]
 }
