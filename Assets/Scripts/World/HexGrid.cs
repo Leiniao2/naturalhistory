@@ -414,10 +414,11 @@ namespace NaturalHistory.World
                 switch (cell.Feature)
                 {
                     case TerrainFeature.Volcano:
-                        mesh = Track(MapFeatureMeshes.CreateVolcano(rng, cellSize, R(1.1f, 1.75f), p => LocalGround(cell, p),
-                                     MapFeatureMeshes.PickVolcanoForm(rng, ColdPeak(cell, r), false))); unique = true; others++;
                         saddle = CreateMountainFor(cell, r, rng, age, saddle: true); // joined to the mountains or volcanoes beside it
                         if (saddle != null) Track(saddle);
+                        // as tall as the peaks round it (MassifHeight) or taller; in a range only the tall forms
+                        mesh = Track(MapFeatureMeshes.CreateVolcano(rng, cellSize, R(1.3f, 1.65f), p => LocalGround(cell, p),
+                                     MapFeatureMeshes.PickVolcanoForm(rng, ColdPeak(cell, r), false, inRange: saddle != null))); unique = true; others++;
                         break;
                     case TerrainFeature.ConiferForest:   mesh = Forest(cell, "Conifer",   conifers);  forests++; break;
                     case TerrainFeature.BroadleafForest: mesh = Forest(cell, "Broadleaf", broadleaf); forests++; break;

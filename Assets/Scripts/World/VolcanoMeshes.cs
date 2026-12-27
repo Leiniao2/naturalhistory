@@ -24,6 +24,7 @@ namespace NaturalHistory.World
         static readonly Color Dacite     = new(0.50f, 0.45f, 0.43f);
         static readonly Color CraterLake = new(0.16f, 0.50f, 0.60f);
         static readonly Color OldSlope   = new(0.40f, 0.42f, 0.30f); // an old, weathered rim, part grown over
+        static readonly Color ConeRock   = new(0.33f, 0.30f, 0.28f); // weathered lava: darker than the ranges' rock, not black
 
         // Where each volcano mesh's active vent is (in the mesh's space), for its smoke and eruptions
         static readonly Dictionary<Mesh, Vector3> vents = new();
@@ -45,8 +46,9 @@ namespace NaturalHistory.World
             vents[mesh] = vent;
         }
 
-        // A random form; snowy cones where it is cold, none under the sea
-        public static VolcanoForm PickVolcanoForm(System.Random rng, bool cold, bool underwater)
+        // A random form; snowy cones where it is cold, none under the sea. inRange: the volcano's tile
+        // is joined to mountains, so only the tall forms (a low field of cones would be lost among the peaks)
+        public static VolcanoForm PickVolcanoForm(System.Random rng, bool cold, bool underwater, bool inRange = false)
         {
             var forms = new List<(VolcanoForm form, float weight)>
             {
@@ -55,6 +57,7 @@ namespace NaturalHistory.World
                 (VolcanoForm.LavaDome, 0.7f), (VolcanoForm.Fissure, 0.7f),
             };
             if (!underwater) forms.Add((VolcanoForm.Snowcapped, cold ? 3f : 0.7f));
+            if (inRange) forms.RemoveAll(f => f.form is VolcanoForm.Shield or VolcanoForm.CinderField or VolcanoForm.LavaDome or VolcanoForm.Fissure);
             float total = 0f;
             foreach (var f in forms) total += f.weight;
             float pick = Range(rng, 0f, total);
@@ -78,10 +81,11 @@ namespace NaturalHistory.World
             public float streamReach = 0.4f;    // how far down the slope lava streams run (0..1)
             public float snowline = 2f;         // height (0..1) above which steep-enough faces are snow
             public bool parasite;
-            public Color ash = Ash, rock = Basalt;
+            public Color ash = Ash, rock = ConeRock;
             public int blocks = 12;
             public float breach, breachAt;      // how much of the rim one side has lost (0..1), and which way (degrees)
             public Color? cover;                // if set, what grows on every gentle face (karst towers' jungle)
+            public int gullies;                 // erosion gullies (barrancos) running down from the summit, as the ranges' valleys
         }
 
         // Builds a cone; returns its vent (the middle of its crater floor, or its summit).
@@ -146,6 +150,27 @@ namespace NaturalHistory.World
                 }
             }
 
+            // gullies cut down the slopes, deepest midway, fading out at the rim and the foot
+            if (c.gullies > 0)
+                for (int k = 1; k < rings; k++)
+                {
+                    float t = k / (float)rings;
+                    float depth = Mathf.Sin(t * Mathf.PI) * (0.6f + 0.4f * t);
+                    for (int i = 0; i < sides; i++)
+                    {
+                        float a = i / (float)sides * Mathf.PI * 2f;
+                        float wobble = 2.2f * (Mathf.PerlinNoise(seed + Mathf.Cos(a) * 1.5f + t * 1.5f, seed * 0.4f + Mathf.Sin(a) * 1.5f) - 0.5f);
+                        float v = Mathf.Abs(Mathf.Sin(a * c.gullies * 0.5f + wobble)); // 0 in a gully's bed, 1 on the spur between
+                        float cut = (1f - v) * (1f - v) - 0.35f;
+                        var p = g[k, i];
+                        var radial = new Vector3(p.x - c.at.x, 0f, p.z - c.at.z);
+                        if (radial.sqrMagnitude < 1e-8f) continue;
+                        p -= radial.normalized * cut * depth * 0.07f * c.radius;
+                        p.y -= cut * depth * 0.03f * h;
+                        g[k, i] = p;
+                    }
+                }
+
             // smooth-shaded slopes (as the mountain ranges, CreateMassif): each grid point gets the
             // normal of the surface around it and a colour from smooth noise, never a random shade
             // per triangle, so the cone reads as one landform rather than a mosaic of facets. Ash and
@@ -166,7 +191,7 @@ namespace NaturalHistory.World
                 Accumulate(g[k, i], g[k + 1, j], g[k + 1, i], k, i, k + 1, j, k + 1, i);
             }
             static float Step(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
-            Color ColorAt(Vector3 p, float up)
+            Color ColorAt(Vector3 p, float up, out float bare)
             {
                 float t  = Mathf.Clamp01((p.y - c.at.y) / Mathf.Max(h, 1e-4f));
                 float patch = Mathf.PerlinNoise(seed + p.x / size * 6f, seed - p.z / size * 6f);
@@ -174,10 +199,19 @@ namespace NaturalHistory.World
                 var ground = Color.Lerp(c.ash, c.rock, Step(0.2f, 0.7f, t + (patch - 0.5f) * 0.3f));
                 var col = Color.Lerp(ground, c.rock * 0.85f, Step(0.75f, 0.35f, up));
                 col = Color.Lerp(col, c.ash * 1.15f, 0.5f * Step(0.62f, 0.75f, patch) * Step(0.5f, 0.7f, up));
+                // layers of lava and ash laid down eruption after eruption, wavering round the cone
+                float layer = Mathf.Abs(Mathf.Repeat((p.y - c.at.y) / Mathf.Max(0.08f * size, 1e-4f) + patch * 1.2f, 2f) - 1f);
+                col *= Mathf.Lerp(0.86f, 1.06f, Step(0.25f, 0.75f, layer));
                 float snow = Step(c.snowline - 0.04f, c.snowline + 0.04f, t + (patch - 0.5f) * 0.25f)
                            * Step(0.12f, 0.3f, up);
                 col = Color.Lerp(col, Color.Lerp(Snow, Snow * 0.88f, patch), snow);
-                if (c.cover is Color cov) col = Color.Lerp(col, Color.Lerp(cov, cov * 0.8f, patch), Step(0.55f, 0.7f, up));
+                bare = 1f - snow;
+                if (c.cover is Color cov)
+                {
+                    float covered = Step(0.55f, 0.7f, up);
+                    col = Color.Lerp(col, Color.Lerp(cov, cov * 0.8f, patch), covered);
+                    bare *= 1f - covered;
+                }
                 col *= (0.94f + 0.12f * fine) * Mathf.Lerp(0.82f, 1.04f, up);
                 col.a = 1f;
                 return col;
@@ -198,7 +232,8 @@ namespace NaturalHistory.World
                     if (m.sqrMagnitude > 1e-12f) wide += m.normalized;
                 }
                 float up = wide.sqrMagnitude > 1e-12f ? wide.normalized.y : n.y;
-                idx[k, i] = b.AddVertex(g[k, i], n, ColorAt(g[k, i], up));
+                idx[k, i] = b.AddVertex(g[k, i], n, ColorAt(g[k, i], up, out float bare));
+                b.SetBand(idx[k, i], bare, 3f); // palette 3: rock grain per pixel, as on the mountains (CreateMassif)
             }
             for (int k = 0; k < rings; k++)
             for (int i = 0; i < sides; i++)
@@ -318,8 +353,8 @@ namespace NaturalHistory.World
                 case VolcanoForm.Snowcapped:
                     vent = AddVolcanoCone(b, rng, size, new Cone
                     {
-                        radius = 0.62f * size, height = h * 1.15f, top = 0.09f * size, profile = 2.1f, ridge = 0.14f,
-                        crater = Crater.Dry, craterDepth = 0.05f, snowline = 0.55f, blocks = 8,
+                        radius = 0.8f * size, height = h * 1.15f, top = 0.09f * size, profile = 2.1f, ridge = 0.14f,
+                        sides = 96, rings = 24, gullies = rng.Next(18, 26), crater = Crater.Dry, craterDepth = 0.05f, snowline = 0.55f, blocks = 8,
                     }, groundAt);
                     break;
 
@@ -419,7 +454,7 @@ namespace NaturalHistory.World
                     // walls sloping in to a rocky floor with a lake in the middle, well inside the rim
                     var floorVent = AddVolcanoCone(b, rng, size, new Cone
                     {
-                        radius = 0.78f * size, height = h * 0.5f, top = 0.36f * size, sides = 48, profile = 1.25f, ridge = 0.28f,
+                        radius = 0.78f * size, height = h * 0.5f, top = 0.36f * size, sides = 80, rings = 16, gullies = rng.Next(16, 24), profile = 1.25f, ridge = 0.28f,
                         jitter = 0.07f, crater = lake, craterDepth = 0.4f, craterInset = 0.78f, lakeInset = 0.62f, blocks = 10,
                         ash = Color.Lerp(Ash, OldSlope, underwater ? 0f : 0.35f),
                     }, groundAt);
@@ -439,13 +474,13 @@ namespace NaturalHistory.World
                     // two cones side by side whose flanks merge into a saddle: the taller one active
                     vent = AddVolcanoCone(b, rng, size, new Cone
                     {
-                        at = Along(-0.2f, Range(rng, -0.06f, 0.06f)), radius = 0.44f * size, height = h, top = 0.11f * size,
+                        at = Along(-0.2f, Range(rng, -0.06f, 0.06f)), radius = 0.56f * size, height = h, top = 0.11f * size, sides = 72, rings = 20, gullies = rng.Next(12, 18),
                         crater = Crater.Lava, streams = 1, blocks = 8,
                     }, groundAt);
                     bool snowy = !underwater && rng.NextDouble() < 0.5;
                     AddVolcanoCone(b, rng, size, new Cone
                     {
-                        at = Along(0.25f, Range(rng, -0.06f, 0.06f)), radius = 0.38f * size, height = h * Range(rng, 0.65f, 0.8f),
+                        at = Along(0.25f, Range(rng, -0.06f, 0.06f)), radius = 0.48f * size, height = h * Range(rng, 0.65f, 0.8f), sides = 64, rings = 18, gullies = rng.Next(10, 16),
                         top = 0.08f * size, profile = 1.9f, ridge = 0.16f, crater = Crater.Dry, craterDepth = 0.06f,
                         snowline = snowy ? 0.6f : 2f, blocks = 6,
                     }, groundAt);
@@ -458,7 +493,7 @@ namespace NaturalHistory.World
                     float breachAt = Range(rng, 0f, 360f);
                     AddVolcanoCone(b, rng, size, new Cone
                     {
-                        radius = 0.74f * size, height = h * 0.55f, top = 0.44f * size, sides = 48, profile = 1.3f, ridge = 0.2f,
+                        radius = 0.78f * size, height = h * 0.55f, top = 0.44f * size, sides = 80, rings = 16, gullies = rng.Next(16, 24), profile = 1.3f, ridge = 0.2f,
                         crater = Crater.Dry, craterDepth = 0.3f, craterInset = 0.92f, breach = 0.8f, breachAt = breachAt,
                         ash = Color.Lerp(Ash, OldSlope, underwater ? 0f : 0.5f), blocks = 8,
                     }, groundAt);
@@ -467,7 +502,7 @@ namespace NaturalHistory.World
                     lean.y = 0f;
                     vent = AddVolcanoCone(b, rng, size, new Cone
                     {
-                        at = lean, radius = 0.36f * size, height = h * 0.95f, top = 0.08f * size, crater = Crater.Lava,
+                        at = lean, radius = 0.5f * size, height = h * 0.9f, top = 0.08f * size, sides = 64, rings = 18, gullies = rng.Next(10, 16), crater = Crater.Lava,
                         streams = 1, streamReach = 0.5f, blocks = 6,
                     }, groundAt);
                     break;
@@ -563,7 +598,7 @@ namespace NaturalHistory.World
                 default: // Strato
                     vent = AddVolcanoCone(b, rng, size, new Cone
                     {
-                        radius = 0.58f * size, height = h, top = 0.15f * size, sides = 48, rings = 18,
+                        radius = 0.78f * size, height = h, top = 0.13f * size, sides = 96, rings = 24, gullies = rng.Next(16, 24),
                         streams = rng.Next(1, 3), streamReach = 0.4f, parasite = true, blocks = 20,
                     }, groundAt);
                     break;
