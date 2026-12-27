@@ -42455,6 +42455,42 @@
   {
    "k": "The way there: {0} steps",
    "v": "Der Weg dorthin: {0} Schritte"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)",
+   "v": "Unterhalt: −{0} ({1} Gruppen, je Gruppe ⅓ EP für jedes Funktionen- und Verhalten-Element ihrer Art)"
+  },
+  {
+   "k": "{0} ×{1}, {2} items: −{3}",
+   "v": "{0} ×{1}, {2} Elemente: −{3}"
+  },
+  {
+   "k": "Switched off",
+   "v": "Abgeschaltet"
+  },
+  {
+   "k": "Switch on",
+   "v": "Einschalten"
+  },
+  {
+   "k": "Switch off",
+   "v": "Abschalten"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.",
+   "v": "Klicke auf ein Element, um Details zu sehen. Eine Art erwirbt ein Element von selbst, sobald sie seine Aufgabe erfüllt hat (so weit ziehen, so viele Angriffe überstehen, so viele Junge aufziehen …) und die Elemente davor besitzt. Die Reiter oben wechseln zwischen den Zweigen. Jede Tiergruppe hat ihre eigenen Bäume; rote Elemente verlangen eine andere Lebensweise. Jedes Element einer Art kostet jede ihrer Gruppen ⅓ EP pro Runde: Schalte ein Element ab, um das zu sparen."
+  },
+  {
+   "k": "Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.",
+   "v": "Unterhalt: ⅓ EP pro Runde für jede deiner {0} Gruppen dieser Art ({1} EP pro Runde). Schalte es ab, um das zu sparen."
+  },
+  {
+   "k": "Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.",
+   "v": "Einmal erworben, kostet es ⅓ EP pro Runde für jede deiner {0} Gruppen dieser Art. Schalte es ab, und seine Aufgabe erwirbt es nie."
+  },
+  {
+   "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
+   "v": "Abgeschaltet: Es bringt nichts und kostet keinen Unterhalt, und seine Aufgabe erwirbt es nie, bis du es wieder einschaltest"
   }
  ]
 }

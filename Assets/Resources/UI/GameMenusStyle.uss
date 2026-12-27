@@ -3414,6 +3414,16 @@
 .theme-behaviors .trait-node .node-cost { color: rgb(215, 175, 255); }
 .theme-functions .trait-node.unlocked .node-cost, .theme-behaviors .trait-node.unlocked .node-cost { color: rgb(140, 225, 140); }
 .theme-functions .trait-node.unavailable .node-cost, .theme-behaviors .trait-node.unavailable .node-cost { color: rgb(240, 120, 105); }
+/* switched off by the player (EvolutionManager.SetOff): black, until they switch it back on */
+.theme-functions .trait-node.switched-off, .theme-behaviors .trait-node.switched-off {
+    background-color: rgb(8, 8, 10);
+    border-width: 3px;
+    border-color: rgb(52, 52, 56);
+    opacity: 1;
+}
+.theme-functions .trait-node.switched-off .trait-node-image, .theme-behaviors .trait-node.switched-off .trait-node-image { -unity-background-image-tint-color: rgb(70, 70, 70); }
+.theme-functions .trait-node.switched-off .node-name, .theme-behaviors .trait-node.switched-off .node-name { color: rgb(130, 130, 135); }
+.theme-functions .trait-node.switched-off .node-cost, .theme-behaviors .trait-node.switched-off .node-cost { color: rgb(160, 160, 165); }
 .theme-functions .trait-node:hover, .theme-behaviors .trait-node:hover { border-color: rgb(255, 255, 255); }
 .theme-functions .trait-node.selected, .theme-behaviors .trait-node.selected {
     border-width: 4px;

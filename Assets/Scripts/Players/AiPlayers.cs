@@ -433,7 +433,7 @@ namespace NaturalHistory.Players
             //     (with upkeepHorizon: unless its EP in hand would pay the shortfall for that many turns)
             if (owner != null)
             {
-                float left = Income(owner) - Upkeep.For(owner) - Upkeep.Of(GameDataLoader.GetSpecies(copy.species), owner);
+                float left = Income(owner) - Upkeep.For(owner) - Upkeep.Exact(GameDataLoader.GetSpecies(copy.species), owner);
                 if (st.upkeepHorizon > 0f) left += Mathf.Max(0, Points(owner.Index) - Evolution.ReproduceCostFor(copy)) / st.upkeepHorizon;
                 if (left <= 0f) return false;
             }

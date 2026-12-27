@@ -46735,6 +46735,42 @@
   {
    "k": "The way there: {0} steps",
    "v": "进化之路：还差 {0} 步"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)",
+   "v": "维护费：−{0}（{1} 个族群；每个族群按其物种的形态与行为 item 数，每个 item ⅓ EP）"
+  },
+  {
+   "k": "{0} ×{1}, {2} items: −{3}",
+   "v": "{0} ×{1}，{2} 个 item：−{3}"
+  },
+  {
+   "k": "Switched off",
+   "v": "已停用"
+  },
+  {
+   "k": "Switch on",
+   "v": "启用"
+  },
+  {
+   "k": "Switch off",
+   "v": "停用"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.",
+   "v": "点击一个 item 查看详情。物种完成某个 item 的任务（移动一定距离、挺过若干次攻击、繁殖若干后代……）并拥有它之前的 item 后，会自动获得它。上方的标签切换分支。每个动物类群都有自己的树；红色 item 需要另一种生活方式。物种拥有的每个 item 都让它的每个族群每回合多花 ⅓ EP 维护费：停用一个 item 即可省下。"
+  },
+  {
+   "k": "Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.",
+   "v": "维护费：你的 {0} 个该物种族群每个每回合 ⅓ EP（每回合共 {1} EP）。停用它即可省下。"
+  },
+  {
+   "k": "Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.",
+   "v": "获得后，你的 {0} 个该物种族群每个每回合多花 ⅓ EP。停用后，它的任务永远不会让物种获得它。"
+  },
+  {
+   "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
+   "v": "已停用：不提供任何效果，也不花维护费；在你重新启用之前，它的任务永远不会让物种获得它"
   }
  ]
 }

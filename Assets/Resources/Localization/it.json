@@ -43355,6 +43355,42 @@
   {
    "k": "The way there: {0} steps",
    "v": "La strada: {0} passi"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)",
+   "v": "Mantenimento: −{0} ({1} gruppi, ⅓ EP a gruppo per ogni elemento di Funzioni e Comportamenti della sua specie)"
+  },
+  {
+   "k": "{0} ×{1}, {2} items: −{3}",
+   "v": "{0} ×{1}, {2} elementi: −{3}"
+  },
+  {
+   "k": "Switched off",
+   "v": "Disattivato"
+  },
+  {
+   "k": "Switch on",
+   "v": "Attiva"
+  },
+  {
+   "k": "Switch off",
+   "v": "Disattiva"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.",
+   "v": "Fai clic su un elemento per vederne i dettagli. Una specie acquisisce un elemento da sola appena ha svolto il suo compito (spostarsi di tanto, sopravvivere a tanti attacchi, allevare tanti piccoli…) e possiede gli elementi che lo precedono. Le schede in alto cambiano ramo. Ogni gruppo di animali ha i suoi alberi; gli elementi rossi richiedono un altro modo di vivere. Ogni elemento di una specie costa a ciascuno dei suoi gruppi ⅓ EP a turno: disattiva un elemento per risparmiarlo."
+  },
+  {
+   "k": "Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.",
+   "v": "Mantenimento: ⅓ EP a turno per ciascuno dei tuoi {0} gruppi di questa specie ({1} EP a turno). Disattivalo per risparmiarli."
+  },
+  {
+   "k": "Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.",
+   "v": "Una volta acquisito costa ⅓ EP a turno per ciascuno dei tuoi {0} gruppi di questa specie. Disattivalo e il suo compito non lo acquisirà mai."
+  },
+  {
+   "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
+   "v": "Disattivato: non dà nulla e non costa mantenimento, e il suo compito non lo acquisirà mai finché non lo riattivi"
   }
  ]
 }

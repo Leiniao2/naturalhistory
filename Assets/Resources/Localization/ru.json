@@ -46531,6 +46531,42 @@
   {
    "k": "The way there: {0} steps",
    "v": "Путь туда: {0} шагов"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)",
+   "v": "Содержание: −{0} ({1} групп, по ⅓ EP с группы за каждый элемент Функций и Поведения её вида)"
+  },
+  {
+   "k": "{0} ×{1}, {2} items: −{3}",
+   "v": "{0} ×{1}, {2} эл.: −{3}"
+  },
+  {
+   "k": "Switched off",
+   "v": "Отключено"
+  },
+  {
+   "k": "Switch on",
+   "v": "Включить"
+  },
+  {
+   "k": "Switch off",
+   "v": "Отключить"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.",
+   "v": "Нажмите на элемент, чтобы увидеть подробности. Вид сам получает элемент, как только выполнит его задачу (пройти столько-то, пережить столько-то нападений, вырастить столько-то детёнышей…) и получит предшествующие элементы. Вкладки вверху переключают ветви. У каждой группы животных свои деревья; красные элементы требуют другого образа жизни. Каждый элемент вида стоит каждой его группе ⅓ EP за ход: отключите элемент, чтобы сэкономить."
+  },
+  {
+   "k": "Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.",
+   "v": "Содержание: ⅓ EP за ход за каждую из ваших {0} групп этого вида ({1} EP за ход). Отключите его, чтобы сэкономить."
+  },
+  {
+   "k": "Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.",
+   "v": "После получения он стоит ⅓ EP за ход за каждую из ваших {0} групп этого вида. Отключите его, и задача никогда его не даст."
+  },
+  {
+   "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
+   "v": "Отключено: ничего не даёт и не требует содержания, а задача никогда его не даст, пока вы снова его не включите"
   }
  ]
 }

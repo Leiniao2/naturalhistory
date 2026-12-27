@@ -214,8 +214,18 @@ namespace NaturalHistory.Progression
         public bool CanAcquire(ProgressionTree tree, TreeNodeDefinition node) =>
             EvolutionData.CanAcquire(Species, node, tree == Morphology);
 
+        // Whether the item is in the bound species' trees at all: its major group can have it
+        // (EvolutionData.InClade); the trees show only these
+        public bool InTree(ProgressionTree tree, TreeNodeDefinition node) =>
+            EvolutionData.InClade(Species, node, tree == Morphology);
+
+        // Whether the player has switched the item off for the bound species (EvolutionManager.SetOff)
+        public bool IsOff(ProgressionTree tree, TreeNodeDefinition node) =>
+            Species != null && node != null && EvolutionManager.Instance != null && EvolutionManager.Instance.IsOff(Species.id, node.id, tree == Morphology);
+
         public NodeState GetState(ProgressionTree tree, TreeNodeDefinition node)
         {
+            if (IsOff(tree, node)) return NodeState.Off;
             if (tree.IsUnlocked(node.id)) return NodeState.Unlocked;
             if (!CanAcquire(tree, node)) return NodeState.Unavailable;
             return PrerequisitesMet(tree, node) ? NodeState.Available : NodeState.Locked;
@@ -225,6 +235,7 @@ namespace NaturalHistory.Progression
         public string UnlockBlocker(ProgressionTree tree, TreeNodeDefinition node)
         {
             if (Species == null)           return Loc.T("None of your species is selected");
+            if (IsOff(tree, node))         return Loc.T("Switched off");
             if (tree.IsUnlocked(node.id))  return Loc.T("Already acquired");
             if (!CanAcquire(tree, node))
             {

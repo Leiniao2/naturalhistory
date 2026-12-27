@@ -246,19 +246,19 @@ namespace NaturalHistory.World
             var group = Selected;
             if (group == null) { Note = Loc.T("Select one of your animals"); return; }
             var shown = new HashSet<StatusIcon>();
-            int full = Upkeep.Of(group.Definition, group.Owner), half = 0;
+            float full = Upkeep.Exact(group.Definition, group.Owner), half = 0f;
             foreach (var cell in Explored(grid))
             {
                 if (cell != group.Cell && !group.CanEnter(cell)) continue;
                 var face = StatusIcons.Upkeep(group, cell);
-                if (face == StatusIcon.UpkeepHalf) half = Upkeep.At(group, cell);
+                if (face == StatusIcon.UpkeepHalf) half = Upkeep.ExactAt(group, cell);
                 icons[cell] = face;
                 colors[cell] = face switch { StatusIcon.UpkeepFree => Free, StatusIcon.UpkeepHalf => Half, _ => Full };
                 shown.Add(face);
             }
             if (shown.Contains(StatusIcon.UpkeepFree)) legend.Add(new Key(Free, Loc.T("No upkeep here"), StatusIcon.UpkeepFree));
-            if (shown.Contains(StatusIcon.UpkeepHalf)) legend.Add(new Key(Half, Loc.F("Half upkeep: {0} EP a turn", half), StatusIcon.UpkeepHalf));
-            if (shown.Contains(StatusIcon.UpkeepFull)) legend.Add(new Key(Full, Loc.F("Full upkeep: {0} EP a turn", full), StatusIcon.UpkeepFull));
+            if (shown.Contains(StatusIcon.UpkeepHalf)) legend.Add(new Key(Half, Loc.F("Half upkeep: {0} EP a turn", Upkeep.Text(half)), StatusIcon.UpkeepHalf));
+            if (shown.Contains(StatusIcon.UpkeepFull)) legend.Add(new Key(Full, Loc.F("Full upkeep: {0} EP a turn", Upkeep.Text(full)), StatusIcon.UpkeepFull));
             Note = Loc.F("{0}: where it can go", Loc.T(group.Definition.commonName ?? group.Definition.id));
         }
 

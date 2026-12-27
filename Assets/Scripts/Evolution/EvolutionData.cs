@@ -234,6 +234,18 @@ namespace NaturalHistory.Evolution
                 && Unmet(species, node.id, isFunction) == null;
         }
 
+        // Whether the item is in the species' trees at all: its clade can have it (trait_rules.json
+        // functions / behaviors), or it has it from the start or its links need it. How it lives
+        // doesn't matter here (an item it would need to live otherwise for is still in its trees,
+        // greyed out). The trees show only these, so each major group has its own (Malpighian
+        // tubules only an arthropod's, mammary glands only a mammal's: TreePanel)
+        public static bool InClade(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
+        {
+            if (species == null || node == null) return true;
+            Load();
+            return CanHave(species, node.id, isFunction) || Exempt(species).Contains((node.id, isFunction));
+        }
+
         // Whether the species can have the item at all, as CanAcquire by id: its clade, how it lives
         // and its own review (species_audit) allow it, or it has it from the start or its links need
         // it. What an evolved species keeps of its origin's items (EvolutionManager): the rest is left

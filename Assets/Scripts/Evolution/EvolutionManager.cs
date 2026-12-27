@@ -16,6 +16,28 @@ namespace NaturalHistory.Evolution
     {
         public readonly HashSet<string> functions = new();
         public readonly HashSet<string> behaviors = new();
+        // Items the player has switched off (EvolutionManager.SetOff, the trees' details strip): out
+        // of the sets above, so they give nothing and cost no upkeep (Progression.Upkeep), and their
+        // tasks never acquire them (TreeTasks) until switched back on. `shelved`: those of them the
+        // species had, which come back at once when switched on
+        public readonly HashSet<string> offFunctions = new();
+        public readonly HashSet<string> offBehaviors = new();
+        public readonly HashSet<string> shelvedFunctions = new();
+        public readonly HashSet<string> shelvedBehaviors = new();
+
+        public HashSet<string> Items(bool isFunction)   => isFunction ? functions : behaviors;
+        public HashSet<string> Off(bool isFunction)     => isFunction ? offFunctions : offBehaviors;
+        public HashSet<string> Shelved(bool isFunction) => isFunction ? shelvedFunctions : shelvedBehaviors;
+        public int Count => functions.Count + behaviors.Count; // what the upkeep counts
+
+        // Items switched off that came into the sets anyway (given at birth, inherited, granted by
+        // evolving): taken out again and shelved
+        public void KeepOff()
+        {
+            foreach (bool isFunction in new[] { true, false })
+                foreach (var id in Off(isFunction))
+                    if (Items(isFunction).Remove(id)) Shelved(isFunction).Add(id);
+        }
     }
 
     // One of a player's animal groups on the map (a "copy" of its species).
@@ -250,6 +272,7 @@ namespace NaturalHistory.Evolution
             }
             foreach (var id in functions) Have(progression.Morphology, def, id, true, t.functions);
             foreach (var id in behaviors) Have(progression.Ethology, def, id, false, t.behaviors);
+            t.KeepOff(); // (a loaded game's species: what the player switched off stays off)
             return t;
         }
 
@@ -282,6 +305,34 @@ namespace NaturalHistory.Evolution
             ProgressionManager.Instance?.BindSpecies(def, t.functions, t.behaviors);
             Changed?.Invoke();
         }
+
+        // Switches one of the species' items off or back on (the trees' details strip). Off, it leaves
+        // the species' items, so it gives nothing and costs no upkeep (Progression.Upkeep), and its
+        // task never acquires it; it is drawn black. On, it comes back at once if the species had it,
+        // otherwise its task may acquire it again. Items are the species', so this is for every
+        // player's groups of it.
+        public void SetOff(string speciesId, string id, bool isFunction, bool off)
+        {
+            var t = TraitsOf(speciesId);
+            if (t == null || string.IsNullOrEmpty(id)) return;
+            if (off)
+            {
+                if (!t.Off(isFunction).Add(id)) return;
+                if (t.Items(isFunction).Remove(id)) t.Shelved(isFunction).Add(id);
+            }
+            else
+            {
+                if (!t.Off(isFunction).Remove(id)) return;
+                if (t.Shelved(isFunction).Remove(id)) t.Items(isFunction).Add(id);
+                TreeTasks.Recheck(Human != null ? Human.Index : -1, speciesId); // a task already done acquires it
+            }
+            Debug.Log($"[Evolution] {speciesId}: {id} switched {(off ? "off" : "on")}");
+            ProgressionManager.Instance?.ItemsAcquired(); // the trees, bonuses and upkeep refresh
+            Changed?.Invoke();
+        }
+
+        public bool IsOff(string speciesId, string id, bool isFunction) =>
+            !string.IsNullOrEmpty(speciesId) && traits.TryGetValue(speciesId, out var t) && t.Off(isFunction).Contains(id);
 
         // ---------- Copies ----------
 
@@ -828,13 +879,25 @@ namespace NaturalHistory.Evolution
             // a reptile keeps no flame cells from its worm ancestors, a whale no sweat glands), plus
             // what evolving grants; the rest is left behind, and the message names it
             var from = TraitsFor(copy, link.from);
+            bool fresh = !traits.ContainsKey(link.to);
             var to   = TraitsFor(copy, link.to);
             var leftF = from.functions.Where(id => !EvolutionData.Keeps(target, id, true) && !to.functions.Contains(id)).ToList();
             var leftB = from.behaviors.Where(id => !EvolutionData.Keeps(target, id, false) && !to.behaviors.Contains(id)).ToList();
+            // what the player switched off in the origin stays off in the new species (SetOff), unless
+            // the species was already theirs and has it on
+            foreach (bool isFunction in new[] { true, false })
+            {
+                var had = to.Items(isFunction);
+                foreach (var id in from.Off(isFunction))
+                    if (EvolutionData.Keeps(target, id, isFunction) && (fresh || !had.Contains(id))) to.Off(isFunction).Add(id);
+                foreach (var id in from.Shelved(isFunction))
+                    if (to.Off(isFunction).Contains(id)) to.Shelved(isFunction).Add(id);
+            }
             to.functions.UnionWith(from.functions.Where(id => EvolutionData.Keeps(target, id, true)));
             to.behaviors.UnionWith(from.behaviors.Where(id => EvolutionData.Keeps(target, id, false)));
             to.functions.UnionWith(link.grantFunctions);
             to.behaviors.UnionWith(link.grantBehaviors);
+            to.KeepOff();
 
             Spend(copy, EvolveCostFor(copy, link));
             RealmAbilities.Evolved(owner, link.from); // rhynie_chert: its further evolutions this turn free
@@ -892,6 +955,8 @@ namespace NaturalHistory.Evolution
             data.speciesTraits = traits.Select(kv => new SpeciesTraitsSave
             {
                 species = kv.Key, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
+                offFunctions = kv.Value.offFunctions.ToList(), offBehaviors = kv.Value.offBehaviors.ToList(),
+                shelvedFunctions = kv.Value.shelvedFunctions.ToList(), shelvedBehaviors = kv.Value.shelvedBehaviors.ToList(),
             }).ToList();
             data.copies = copies.Select(c =>
             {
@@ -953,6 +1018,10 @@ namespace NaturalHistory.Evolution
                 var t = new SpeciesTraits();
                 t.functions.UnionWith(s.functions ?? new List<string>());
                 t.behaviors.UnionWith(s.behaviors ?? new List<string>());
+                t.offFunctions.UnionWith(s.offFunctions ?? new List<string>());
+                t.offBehaviors.UnionWith(s.offBehaviors ?? new List<string>());
+                t.shelvedFunctions.UnionWith(s.shelvedFunctions ?? new List<string>());
+                t.shelvedBehaviors.UnionWith(s.shelvedBehaviors ?? new List<string>());
                 MigrateItems(t);
                 // items saved before the body plans were narrowed (a reptile's flame cells) go
                 var def = GameDataLoader.GetSpecies(s.species);
@@ -961,6 +1030,7 @@ namespace NaturalHistory.Evolution
                     t.functions.RemoveWhere(id => !EvolutionData.Keeps(def, id, true));
                     t.behaviors.RemoveWhere(id => !EvolutionData.Keeps(def, id, false));
                 }
+                t.KeepOff();
                 // older saves kept each AI player's items apart: now they all go to the species
                 if (traits.TryGetValue(s.species, out var have)) { have.functions.UnionWith(t.functions); have.behaviors.UnionWith(t.behaviors); }
                 else traits[s.species] = t;
@@ -1006,6 +1076,10 @@ namespace NaturalHistory.Evolution
         public string species;
         public List<string> functions = new();
         public List<string> behaviors = new();
+        public List<string> offFunctions = new();     // switched off by the player (SpeciesTraits); empty in older saves
+        public List<string> offBehaviors = new();
+        public List<string> shelvedFunctions = new(); // ... of those, the ones the species had
+        public List<string> shelvedBehaviors = new();
     }
 
     [Serializable]

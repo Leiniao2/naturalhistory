@@ -37,9 +37,9 @@ namespace NaturalHistory.World
         // there), or all of it
         public static StatusIcon Upkeep(ColonyGroup g, HexCell cell)
         {
-            int ep = Progression.Upkeep.At(g, cell);
-            if (ep <= 0) return StatusIcon.UpkeepFree;
-            return ep < Progression.Upkeep.Of(g.Definition, g.Owner) ? StatusIcon.UpkeepHalf : StatusIcon.UpkeepFull;
+            float ep = Progression.Upkeep.ExactAt(g, cell);
+            if (ep <= 0f) return StatusIcon.UpkeepFree;
+            return ep < Progression.Upkeep.Exact(g.Definition, g.Owner) - 0.001f ? StatusIcon.UpkeepHalf : StatusIcon.UpkeepFull;
         }
 
         // Drawn over everything (the move badge), or on the tiles, behind what stands on them (a filter)

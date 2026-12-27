@@ -22,6 +22,12 @@ namespace NaturalHistory.UI
     // A search box in the header finds items by name (shown or English; failing that, by their
     // description) across the tree's branches: what it found ringed in gold, the rest faded, the
     // first branch with a match opened, each tab counting what it found; Enter selects the first.
+    // Each major group of animals has its own trees: only the items the species' group can have are
+    // drawn (EvolutionData.InClade: Malpighian tubules for arthropods, mammary glands for mammals),
+    // the columns and rows left empty closed up, and branches with none of them have no tab.
+    // The details strip's button switches the selected item off or back on (EvolutionManager.SetOff):
+    // off, it is drawn black, gives nothing, costs no upkeep (Progression.Upkeep: every item a species
+    // has costs each of its groups a third of an EP a turn) and its task never acquires it.
     public class TreePanel
     {
         private const float ColumnWidth = 400f;
@@ -47,6 +53,7 @@ namespace NaturalHistory.UI
         private string branch;
         private readonly Button evolveButton;
         private readonly Dictionary<string, VisualElement> nodeViews = new();
+        private readonly Dictionary<string, Vector2> positions = new(); // the branch's items, closed up (Build)
         private VisualElement lines;
         private readonly Label tip; // follows the pointer over an Acquire button (as in the Evolution Tree)
         private readonly TextField search;
@@ -81,8 +88,7 @@ namespace NaturalHistory.UI
             overlay.Add(tip);
 
             root.Q<Button>("tree-close-button").clicked += Close;
-            evolveButton.clicked += OnEvolveClicked;
-            evolveButton.style.display = DisplayStyle.None; // items come by their tasks (TreeTasks), not bought
+            evolveButton.clicked += OnEvolveClicked; // items come by their tasks (TreeTasks), not bought: it switches them off and on
 
             scroll = root.Q<ScrollView>("tree-scroll");
             search = root.Q<TextField>("tree-search");
@@ -110,9 +116,9 @@ namespace NaturalHistory.UI
         // The items whose names have the query in them; if none, those whose descriptions do
         private HashSet<string> Find(string q)
         {
-            var names = tree.Nodes.Where(n => Has(Loc.T(n.displayName), q) || Has(n.displayName, q)).Select(n => n.id).ToHashSet();
+            var names = ShownNodes.Where(n => Has(Loc.T(n.displayName), q) || Has(n.displayName, q)).Select(n => n.id).ToHashSet();
             if (names.Count > 0) return names;
-            return tree.Nodes.Where(n => Has(Loc.T(n.description), q) || Has(n.description, q)).Select(n => n.id).ToHashSet();
+            return ShownNodes.Where(n => Has(Loc.T(n.description), q) || Has(n.description, q)).Select(n => n.id).ToHashSet();
         }
 
         // In the tree's order: by branch tab, then column, then row
@@ -166,6 +172,7 @@ namespace NaturalHistory.UI
                 BuildTabs();
                 builtFor = Progression?.Species;
                 branch = branchByTree.TryGetValue(tree, out var last) ? last : tree.Branches.FirstOrDefault()?.id;
+                if (!BranchNodes.Any()) branch = tree.Branches.FirstOrDefault(b => ShownNodes.Any(n => n.branch == b.id))?.id ?? branch; // none of its group's there
                 Build();
             }
             // each tree its own colours, so the two read as different things: Functions blue,
@@ -195,11 +202,17 @@ namespace NaturalHistory.UI
                 // another species: its own items are available, the rest greyed out
                 builtFor = species;
                 if (selected != null && !Progression.CanAcquire(tree, selected)) selected = null;
+                if (!BranchNodes.Any() && tree.Branches.FirstOrDefault(b => ShownNodes.Any(n => n.branch == b.id)) is { } first)
+                {
+                    branch = first.id; // its group has nothing in this branch
+                    branchByTree[tree] = branch;
+                }
+                if (found != null) found = Find(Query);
                 Build();
             }
-            int acquirable = tree.Nodes.Count(n => Progression.CanAcquire(tree, n));
+            int acquirable = ShownNodes.Count(n => Progression.CanAcquire(tree, n));
             progressLabel.text = found is { Count: 0 } ? Loc.F("Nothing matches \"{0}\"", Query)
-                               : Loc.F("{0} / {1} acquired", tree.Nodes.Count(n => tree.IsUnlocked(n.id)), acquirable);
+                               : Loc.F("{0} / {1} acquired", ShownNodes.Count(n => tree.IsUnlocked(n.id)), acquirable);
             RefreshTabs();
 
             foreach (var node in tree.Nodes)
@@ -210,6 +223,7 @@ namespace NaturalHistory.UI
                 view.EnableInClassList("available", state == NodeState.Available);
                 view.EnableInClassList("locked",    state == NodeState.Locked);
                 view.EnableInClassList("unavailable", state == NodeState.Unavailable);
+                view.EnableInClassList("switched-off", state == NodeState.Off);
                 view.EnableInClassList("selected",  node == selected);
                 view.EnableInClassList("search-match", found != null && found.Contains(node.id));
                 view.EnableInClassList("search-dim",   found != null && !found.Contains(node.id));
@@ -217,9 +231,10 @@ namespace NaturalHistory.UI
                 {
                     NodeState.Unlocked    => "✓  " + Loc.T("Acquired"),
                     NodeState.Unavailable => NotForText(node),
+                    NodeState.Off         => OffText,
                     _                     => HowToGet(node),
                 };
-                view.Q<Label>(className: "trait-node-bonus").text = state == NodeState.Unavailable ? "" : BonusText(node, brief: true); // not its item: nothing to tell
+                view.Q<Label>(className: "trait-node-bonus").text = state is NodeState.Unavailable or NodeState.Off ? "" : BonusText(node, brief: true); // not its item, or off: nothing to tell
             }
             lines.MarkDirtyRepaint();
             RefreshDetails();
@@ -266,11 +281,14 @@ namespace NaturalHistory.UI
                 tab.EnableInClassList("search-hit", found != null && hits > 0);
                 tab.EnableInClassList("search-dim", found != null && hits == 0);
                 tab.EnableInClassList("selected", b.id == branch);
+                tab.style.display = ShownNodes.Any(n => n.branch == b.id) ? DisplayStyle.Flex : DisplayStyle.None; // none of its group's
                 tab.EnableInClassList("has-available", members.Any(n => Progression.UnlockBlocker(tree, n) == null));
             }
         }
 
-        private IEnumerable<TreeNodeDefinition> BranchNodes => tree.Nodes.Where(n => n.branch == branch);
+        // The items of the species' major group (all of them while no species is bound)
+        private IEnumerable<TreeNodeDefinition> ShownNodes => tree.Nodes.Where(n => Progression.InTree(tree, n));
+        private IEnumerable<TreeNodeDefinition> BranchNodes => ShownNodes.Where(n => n.branch == branch);
 
         // ---------- Nodes ----------
 
@@ -279,11 +297,16 @@ namespace NaturalHistory.UI
             canvas.Clear();
             nodeViews.Clear();
 
+            // the branch's columns and rows as laid out for every species, those this species' group
+            // has nothing in closed up
             var nodes   = BranchNodes.ToList();
-            int maxTier = nodes.Count > 0 ? nodes.Max(n => n.tier) : 0;
-            int maxRow  = nodes.Count > 0 ? nodes.Max(n => n.row)  : 0;
-            canvas.style.width  = Padding * 2 + maxTier * ColumnWidth + NodeWidth;
-            canvas.style.height = Padding * 2 + maxRow  * RowHeight   + NodeHeight;
+            var columns = nodes.Select(n => n.tier).Distinct().OrderBy(t => t).ToList();
+            var rows    = nodes.Select(n => n.row).Distinct().OrderBy(r => r).ToList();
+            positions.Clear();
+            foreach (var n in nodes)
+                positions[n.id] = new Vector2(Padding + columns.IndexOf(n.tier) * ColumnWidth, Padding + rows.IndexOf(n.row) * RowHeight);
+            canvas.style.width  = Padding * 2 + Mathf.Max(0, columns.Count - 1) * ColumnWidth + NodeWidth;
+            canvas.style.height = Padding * 2 + Mathf.Max(0, rows.Count - 1)    * RowHeight   + NodeHeight;
 
             lines = new VisualElement { pickingMode = PickingMode.Ignore };
             lines.AddToClassList("tree-lines");
@@ -318,8 +341,7 @@ namespace NaturalHistory.UI
             }
         }
 
-        private static Vector2 NodePosition(TreeNodeDefinition node)
-            => new(Padding + node.tier * ColumnWidth, Padding + node.row * RowHeight);
+        private Vector2 NodePosition(TreeNodeDefinition node) => positions.TryGetValue(node.id, out var at) ? at : Vector2.zero;
 
         private void DrawLines(MeshGenerationContext ctx)
         {
@@ -331,7 +353,7 @@ namespace NaturalHistory.UI
             // grey first, green last, so where lines share a trunk the progress shows on top
             var links = BranchNodes
                 .SelectMany(n => n.prerequisites.Select(id => (pre: tree.Get(id), node: n)))
-                .Where(l => l.pre != null && l.pre.branch == l.node.branch)
+                .Where(l => l.pre != null && l.pre.branch == l.node.branch && positions.ContainsKey(l.pre.id))
                 .OrderBy(l => !tree.IsUnlocked(l.pre.id) ? 0 : tree.IsUnlocked(l.node.id) ? 2 : 1);
             foreach (var (pre, node) in links)
             {
@@ -404,6 +426,7 @@ namespace NaturalHistory.UI
         {
             var lines = new List<string> { Loc.T(node.displayName), Loc.T(node.description) };
             if (!Progression.CanAcquire(tree, node)) { lines.Add(""); lines.Add(NotForText(node)); return string.Join("\n", lines); } // no task or effect for it
+            if (Progression.IsOff(tree, node)) { lines.Add(""); lines.Add(OffText); return string.Join("\n", lines); }
             var bonus = BonusText(node, "\n   ");
             if (bonus != "") lines.Add(Loc.F("Your groups of it: {0}", "\n   " + bonus));
             lines.Add("");
@@ -439,9 +462,9 @@ namespace NaturalHistory.UI
             if (selected == null)
             {
                 detailsName.text        = Loc.T("Select an item");
-                detailsDescription.text = Loc.T("Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Greyed-out items aren't in this species' trees.");
+                detailsDescription.text = Loc.T("Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.");
                 detailsMeta.text        = "";
-                evolveButton.SetEnabled(false);
+                evolveButton.style.display = DisplayStyle.None;
                 return;
             }
 
@@ -456,7 +479,16 @@ namespace NaturalHistory.UI
             if (!Progression.CanAcquire(tree, selected)) // not its item: no task or effect for it
             {
                 detailsMeta.text = meta + "\n" + NotForText(selected);
-                evolveButton.SetEnabled(false);
+                evolveButton.style.display = DisplayStyle.None;
+                return;
+            }
+            bool off = Progression.IsOff(tree, selected);
+            evolveButton.style.display = DisplayStyle.Flex;
+            evolveButton.text = Loc.T(off ? "Switch on" : "Switch off");
+            evolveButton.SetEnabled(Progression.Species != null);
+            if (off)
+            {
+                detailsMeta.text = meta + "\n" + OffText;
                 return;
             }
             var task = TreeTasks.Goal(selected, Progression.Species, ProgressionManager.HumanIndex);
@@ -471,14 +503,31 @@ namespace NaturalHistory.UI
                 .Select(ab => Loc.T(ab.name)).ToList();
             if (abilities.Count > 0) meta += "  ·  " + Loc.F("Unlocks ability: {0}", string.Join(", ", abilities));
             if (blocker != null && blocker != Loc.F("Task: {0}", task)) meta += $"\n{blocker}"; // (the task is already there)
+            // what it costs: ⅓ EP a turn for each of the player's groups of the species (Progression.Upkeep)
+            int groups = HumanGroups(Progression.Species);
+            meta += "\n" + (tree.IsUnlocked(selected.id)
+                ? Loc.F("Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.", groups, Upkeep.Text(groups * Upkeep.PerItem))
+                : Loc.F("Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.", groups));
             detailsMeta.text = meta;
-
-            evolveButton.SetEnabled(blocker == null);
         }
 
+        // The player's groups of `def` on the map
+        private static int HumanGroups(SpeciesDefinition def)
+        {
+            var human = Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null;
+            var colonies = World.SpeciesColonies.Instance;
+            if (def == null || human == null || colonies == null) return 0;
+            return colonies.Groups.Count(g => g != null && g.Owner == human && g.Definition != null && g.Definition.id == def.id);
+        }
+
+        private static string OffText => "⏻  " + Loc.T("Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on");
+
+        // Switches the selected item off or back on (EvolutionManager.SetOff)
         private void OnEvolveClicked()
         {
-            if (selected != null) Progression.TryUnlock(tree, selected);
+            var species = Progression.Species;
+            if (selected == null || species == null || !Progression.CanAcquire(tree, selected)) return;
+            EvolutionManager.Instance?.SetOff(species.id, selected.id, tree == Progression.Morphology, !Progression.IsOff(tree, selected));
             Refresh();
         }
     }

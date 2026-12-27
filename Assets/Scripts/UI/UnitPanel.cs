@@ -595,15 +595,15 @@ namespace NaturalHistory.UI
             if (groups.Count > 0)
             {
                 lines.Add("");
-                lines.Add(Loc.F("Upkeep: −{0} ({1} groups, 1 EP + 1 for each species before it in its line)", pm.Upkeep, groups.Count));
+                lines.Add(Loc.F("Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)", pm.Upkeep, groups.Count));
                 var bySpecies = groups.GroupBy(g => g.Definition)
-                                      .Select(s => (def: s.Key, count: s.Count(), ep: s.Sum(Upkeep.Of)))
+                                      .Select(s => (def: s.Key, count: s.Count(), items: Upkeep.Items(s.Key), ep: s.Sum(g => Upkeep.Exact(g))))
                                       .OrderByDescending(s => s.ep).ToList();
                 const int Shown = 6;
                 foreach (var s in bySpecies.Take(Shown))
-                    lines.Add("   " + Loc.F("{0} ×{1}: −{2}", Loc.T(s.def.commonName), s.count, s.ep));
+                    lines.Add("   " + Loc.F("{0} ×{1}, {2} items: −{3}", Loc.T(s.def.commonName), s.count, s.items, Upkeep.Text(s.ep)));
                 if (bySpecies.Count > Shown)
-                    lines.Add("   " + Loc.F("{0} other species: −{1}", bySpecies.Count - Shown, bySpecies.Skip(Shown).Sum(s => s.ep)));
+                    lines.Add("   " + Loc.F("{0} other species: −{1}", bySpecies.Count - Shown, Upkeep.Text(bySpecies.Skip(Shown).Sum(s => s.ep))));
             }
             return string.Join("\n", lines);
         }

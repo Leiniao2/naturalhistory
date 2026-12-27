@@ -12,9 +12,11 @@ using UnityEngine;
 namespace NaturalHistory.Progression
 {
     // Every group a player owns costs EP each turn, taken with the turn's income (ProgressionManager
-    // for the human, AiPlayers for the others): 1 EP, plus 1 for each species before it in its line
-    // back to the first single-celled animals (EvolutionData's links: one of the three starting
-    // protists costs 1, a species two evolutions from one 3). Flat EP, not grown with the periods.
+    // for the human, AiPlayers for the others): PerItem (a third of an EP) for each Functions and
+    // Behaviors item its species has (EvolutionManager.TraitsOf), so the more a species has evolved
+    // the dearer each group of it. Items the player has switched off (EvolutionManager.SetOff) aren't
+    // the species' and cost nothing. Each group's share is kept in fractions and the player's total
+    // rounded once (For), so every item counts. Flat EP, not grown with the periods.
     // Some Functions and Behaviors items make it nothing on some ground (TraitEffects.upkeepFreeAt),
     // canadian_shield on and next to its habitat centers (ice_fortress in polar seas,
     // red_beds_of_perm on dry land, amazon_rivers on rivers: RealmAbilities.UpkeepFree), and polar_night halves it.
@@ -22,49 +24,48 @@ namespace NaturalHistory.Progression
     // groups die out, the costliest first (the weakest of those first), until the EP grows again.
     public static class Upkeep
     {
-        private static Dictionary<string, int> depth;
+        public const float PerItem = 1f / 3f;
+
+        // The items `def` has (switched-off ones aside)
+        public static int Items(SpeciesDefinition def)
+        {
+            var evolution = EvolutionManager.Instance;
+            return def == null || evolution == null ? 0 : evolution.TraitsOf(def.id)?.Count ?? 0;
+        }
 
         // EP a turn for a group of `def`
-        public static int Of(SpeciesDefinition def) => def == null ? 0 : 1 + Depth(def.id);
-        // ... owned by `owner`: halved (rounded up) with polar_night (RealmAbilities.HalfUpkeep)
-        public static int Of(SpeciesDefinition def, Player owner)
+        public static float Exact(SpeciesDefinition def) => Items(def) * PerItem;
+        // ... owned by `owner`: halved with polar_night (RealmAbilities.HalfUpkeep)
+        public static float Exact(SpeciesDefinition def, Player owner)
         {
-            int ep = Of(def);
-            return RealmAbilities.Has(owner, RealmAbilities.HalfUpkeep) ? (ep + 1) / 2 : ep;
+            float ep = Exact(def);
+            return RealmAbilities.Has(owner, RealmAbilities.HalfUpkeep) ? ep / 2f : ep;
         }
-        // halved (rounded up) in the sky or underground with pterosaur_colony or burrow_town (World/WonderRewards)
-        public static int Of(ColonyGroup g) => At(g, g?.Cell);
+        // halved in the sky or underground with pterosaur_colony or burrow_town (World/WonderRewards)
+        public static float Exact(ColonyGroup g) => ExactAt(g, g?.Cell);
         // ... were it on `cell` (a tile it might move to: MovePathView's badge)
-        public static int At(ColonyGroup g, HexCell cell)
+        public static float ExactAt(ColonyGroup g, HexCell cell)
         {
-            if (g == null || cell == null) return 0;
-            if (RealmAbilities.UpkeepFree(g, cell)) return 0; // canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers: where they stand
-            if (g.Owner != null && TraitBonuses.OnPlace(cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0; // its items: none on this ground
-            if (Bioworks.UpkeepFree(g, cell)) return 0; // a foram bank of its owner's on or next to its tile
-            int ep = Of(g.Definition, g.Owner);
-            return WonderRewards.HalfUpkeep(g) ? (ep + 1) / 2 : ep;
+            if (g == null || cell == null) return 0f;
+            if (RealmAbilities.UpkeepFree(g, cell)) return 0f; // canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers: where they stand
+            if (g.Owner != null && TraitBonuses.OnPlace(cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0f; // its items: none on this ground
+            if (Bioworks.UpkeepFree(g, cell)) return 0f; // a foram bank of its owner's on or next to its tile
+            float ep = Exact(g.Definition, g.Owner);
+            return WonderRewards.HalfUpkeep(g) ? ep / 2f : ep;
         }
+
+        // The same in whole EP, as shown on a tile or a badge (at least 1 where there is any)
+        public static int Of(SpeciesDefinition def) => Whole(Exact(def));
+        public static int Of(SpeciesDefinition def, Player owner) => Whole(Exact(def, owner));
+        public static int Of(ColonyGroup g) => Whole(Exact(g));
+        public static int At(ColonyGroup g, HexCell cell) => Whole(ExactAt(g, cell));
+        private static int Whole(float ep) => ep <= 0f ? 0 : Mathf.Max(1, Mathf.RoundToInt(ep));
 
         // EP a turn for all of `player`'s groups
-        public static int For(Player player) => player == null ? 0 : Owned(player).Sum(Of);
+        public static int For(Player player) => player == null ? 0 : Mathf.RoundToInt(Owned(player).Sum(g => Exact(g)));
 
-        // Species before `id` in its line, back to a root of the evolution tree
-        public static int Depth(string id)
-        {
-            if (depth == null)
-            {
-                depth = new Dictionary<string, int>();
-                var parent = new Dictionary<string, string>();
-                foreach (var l in EvolutionData.Links) parent[l.to] = l.from;
-                foreach (var start in parent.Keys.Concat(parent.Values).Distinct())
-                {
-                    int n = 0;
-                    for (var at = start; parent.TryGetValue(at, out var up) && n < 1000; at = up) n++;
-                    depth[start] = n;
-                }
-            }
-            return id != null && depth.TryGetValue(id, out int d) ? d : 0;
-        }
+        // "2.3": a share in tenths of an EP
+        public static string Text(float ep) => ep.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
 
         private static IEnumerable<ColonyGroup> Owned(Player player)
         {
@@ -84,7 +85,7 @@ namespace NaturalHistory.Progression
             {
                 int upkeep = For(player);
                 if (upkeep == 0 || income() - upkeep > 0) break;
-                var g = Owned(player).OrderByDescending(Of).ThenBy(x => x.Hp).First();
+                var g = Owned(player).OrderByDescending(x => Exact(x)).ThenBy(x => x.Hp).First();
                 lost.Add(Loc.T(g.Definition.commonName));
                 Combat.ReportFor(g, Loc.F("{0} died out: your EP is below 0 and the upkeep of your animals is more than you earn.", Loc.T(g.Definition.commonName)));
                 EvolutionManager.Instance?.RemoveCopy(g);

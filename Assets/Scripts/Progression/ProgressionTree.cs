@@ -5,8 +5,9 @@ using UnityEngine;
 
 namespace NaturalHistory.Progression
 {
-    // Unavailable: the shown species can never acquire it (see Evolution.EvolutionData)
-    public enum NodeState { Unlocked, Available, Locked, Unavailable }
+    // Unavailable: the shown species can never acquire it (see Evolution.EvolutionData); Off: the
+    // player has switched it off (Evolution.EvolutionManager.SetOff)
+    public enum NodeState { Unlocked, Available, Locked, Unavailable, Off }
 
     // One unlock tree (Functions = morphology, Behaviors = ethology), loaded from Resources/Data/{file}.json.
     // Every species has its own set of acquired items; the tree shows whichever set is bound to it

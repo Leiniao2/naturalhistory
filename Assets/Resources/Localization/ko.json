@@ -46531,6 +46531,42 @@
   {
    "k": "The way there: {0} steps",
    "v": "그곳까지의 길: {0}단계"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)",
+   "v": "유지비: −{0} (무리 {1}개, 무리마다 그 종의 기능·행동 항목 하나당 ⅓ EP)"
+  },
+  {
+   "k": "{0} ×{1}, {2} items: −{3}",
+   "v": "{0} ×{1}, 항목 {2}개: −{3}"
+  },
+  {
+   "k": "Switched off",
+   "v": "꺼짐"
+  },
+  {
+   "k": "Switch on",
+   "v": "켜기"
+  },
+  {
+   "k": "Switch off",
+   "v": "끄기"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.",
+   "v": "항목을 클릭하면 자세한 내용을 볼 수 있습니다. 종은 항목의 과제(일정 거리 이동, 몇 번의 공격에서 살아남기, 새끼 몇 마리 기르기…)를 마치고 그 앞의 항목을 가지고 있으면 스스로 그 항목을 얻습니다. 위의 탭으로 분야를 바꿉니다. 동물 무리마다 자기만의 트리가 있으며, 빨간 항목은 다른 생활 방식이 필요합니다. 종이 가진 항목 하나마다 그 종의 무리 하나당 턴마다 ⅓ EP의 유지비가 듭니다. 항목을 끄면 아낄 수 있습니다."
+  },
+  {
+   "k": "Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.",
+   "v": "유지비: 이 종의 당신 무리 {0}개마다 턴당 ⅓ EP (턴당 {1} EP). 끄면 그만큼 아낍니다."
+  },
+  {
+   "k": "Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.",
+   "v": "얻으면 이 종의 당신 무리 {0}개마다 턴당 ⅓ EP가 듭니다. 끄면 과제로 얻는 일이 없습니다."
+  },
+  {
+   "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
+   "v": "꺼짐: 아무 효과도 없고 유지비도 들지 않으며, 다시 켤 때까지 과제로 얻는 일이 없습니다"
   }
  ]
 }

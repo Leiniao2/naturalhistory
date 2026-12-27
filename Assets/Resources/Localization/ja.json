@@ -46571,6 +46571,42 @@
   {
    "k": "The way there: {0} steps",
    "v": "そこへの道：あと {0} 段階"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)",
+   "v": "維持費：−{0}（{1} 群、各群はその種の機能・行動アイテム1つにつき ⅓ EP）"
+  },
+  {
+   "k": "{0} ×{1}, {2} items: −{3}",
+   "v": "{0} ×{1}、アイテム {2} 個：−{3}"
+  },
+  {
+   "k": "Switched off",
+   "v": "オフ"
+  },
+  {
+   "k": "Switch on",
+   "v": "オンにする"
+  },
+  {
+   "k": "Switch off",
+   "v": "オフにする"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.",
+   "v": "アイテムをクリックすると詳細が表示されます。種はアイテムの課題（一定距離の移動、何度かの攻撃を生き延びる、何匹かの子を育てる…）を果たし、その前のアイテムを持っていれば、自動でそれを獲得します。上のタブで分野を切り替えます。動物のグループごとに独自のツリーがあり、赤いアイテムは別の暮らし方が必要です。種が持つアイテム1つごとに、その種の各群の維持費が毎ターン ⅓ EP かかります。アイテムをオフにすれば節約できます。"
+  },
+  {
+   "k": "Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.",
+   "v": "維持費：あなたのこの種の {0} 群それぞれに毎ターン ⅓ EP（毎ターン計 {1} EP）。オフにすればその分を節約できます。"
+  },
+  {
+   "k": "Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.",
+   "v": "獲得すると、あなたのこの種の {0} 群それぞれに毎ターン ⅓ EP かかります。オフにすると、課題で獲得されることはありません。"
+  },
+  {
+   "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
+   "v": "オフ：効果はなく維持費もかからず、あなたがオンに戻すまで課題で獲得されることはありません"
   }
  ]
 }

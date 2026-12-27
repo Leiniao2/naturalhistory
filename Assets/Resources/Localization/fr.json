@@ -43239,6 +43239,42 @@
   {
    "k": "The way there: {0} steps",
    "v": "Le chemin : {0} étapes"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)",
+   "v": "Entretien : −{0} ({1} groupes, ⅓ EP par groupe pour chaque élément de Fonctions et de Comportements de son espèce)"
+  },
+  {
+   "k": "{0} ×{1}, {2} items: −{3}",
+   "v": "{0} ×{1}, {2} éléments : −{3}"
+  },
+  {
+   "k": "Switched off",
+   "v": "Désactivé"
+  },
+  {
+   "k": "Switch on",
+   "v": "Activer"
+  },
+  {
+   "k": "Switch off",
+   "v": "Désactiver"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.",
+   "v": "Cliquez sur un élément pour voir les détails. Une espèce acquiert un élément d'elle-même dès qu'elle a accompli sa tâche (se déplacer sur une certaine distance, survivre à un certain nombre d'attaques, élever un certain nombre de petits…) et qu'elle possède les éléments qui le précèdent. Les onglets ci-dessus changent de branche. Chaque groupe d'animaux a ses propres arbres ; les éléments rouges demandent un autre mode de vie. Chaque élément d'une espèce coûte à chacun de ses groupes ⅓ EP par tour : désactivez un élément pour l'économiser."
+  },
+  {
+   "k": "Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.",
+   "v": "Entretien : ⅓ EP par tour pour chacun de vos {0} groupes de cette espèce ({1} EP par tour). Désactivez-le pour l'économiser."
+  },
+  {
+   "k": "Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.",
+   "v": "Une fois acquis, il coûte ⅓ EP par tour pour chacun de vos {0} groupes de cette espèce. Désactivez-le et sa tâche ne l'acquerra jamais."
+  },
+  {
+   "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
+   "v": "Désactivé : il n'apporte rien et ne coûte aucun entretien, et sa tâche ne l'acquerra jamais tant que vous ne l'aurez pas réactivé"
   }
  ]
 }

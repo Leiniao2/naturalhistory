@@ -656,6 +656,12 @@ namespace NaturalHistory.Progression
 
         // ---------- Acquiring ----------
 
+        // Looks again at what the species can acquire (an item switched back on whose task is done)
+        public static void Recheck(int player, string species)
+        {
+            if (Instance != null && species != null) Instance.dirty.Add((player, species));
+        }
+
         private void Flush()
         {
             var keys = dirty.ToList();
@@ -678,8 +684,8 @@ namespace NaturalHistory.Progression
             for (int pass = 0; more && pass < 20; pass++)
             {
                 more = false;
-                more |= AcquireIn(progression.Morphology, true, traits.functions, def, player, got);
-                more |= AcquireIn(progression.Ethology, false, traits.behaviors, def, player, got);
+                more |= AcquireIn(progression.Morphology, true, traits.functions, traits.offFunctions, def, player, got);
+                more |= AcquireIn(progression.Ethology, false, traits.behaviors, traits.offBehaviors, def, player, got);
             }
             if (got.Count == 0) return;
             progression.ItemsAcquired();
@@ -687,12 +693,13 @@ namespace NaturalHistory.Progression
                 foreach (var (node, isFunction) in got) Acquired?.Invoke(def, node, isFunction);
         }
 
-        private static bool AcquireIn(ProgressionTree tree, bool isFunction, HashSet<string> owned, SpeciesDefinition def, int player, List<(TreeNodeDefinition, bool)> got)
+        // (off: those the player has switched off, never acquired until switched back on: EvolutionManager.SetOff)
+        private static bool AcquireIn(ProgressionTree tree, bool isFunction, HashSet<string> owned, HashSet<string> off, SpeciesDefinition def, int player, List<(TreeNodeDefinition, bool)> got)
         {
             bool any = false;
             foreach (var node in tree.Nodes)
             {
-                if (!Known(node.task?.kind) || owned.Contains(node.id)) continue; // the free roots have none
+                if (!Known(node.task?.kind) || owned.Contains(node.id) || off.Contains(node.id)) continue; // the free roots have none
                 if (!EvolutionData.CanAcquire(def, node, isFunction)) continue;
                 if (node.prerequisites.Any(id => !owned.Contains(id) && EvolutionData.Blocks(def, tree.Get(id), isFunction))) continue;
                 if (!Done(node, def, player)) continue;

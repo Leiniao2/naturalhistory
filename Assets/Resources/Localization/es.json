@@ -43147,6 +43147,42 @@
   {
    "k": "The way there: {0} steps",
    "v": "El camino hasta allí: {0} pasos"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)",
+   "v": "Mantenimiento: −{0} ({1} grupos, ⅓ EP por grupo por cada elemento de Funciones y Conductas de su especie)"
+  },
+  {
+   "k": "{0} ×{1}, {2} items: −{3}",
+   "v": "{0} ×{1}, {2} elementos: −{3}"
+  },
+  {
+   "k": "Switched off",
+   "v": "Desactivado"
+  },
+  {
+   "k": "Switch on",
+   "v": "Activar"
+  },
+  {
+   "k": "Switch off",
+   "v": "Desactivar"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Each group of animals has its own trees; red items need another way of life. Every item a species has costs each of its groups ⅓ EP a turn: switch an item off to save it.",
+   "v": "Haz clic en un elemento para ver los detalles. Una especie adquiere un elemento por sí misma en cuanto ha cumplido su tarea (desplazarse cierta distancia, sobrevivir a cierto número de ataques, criar cierto número de crías…) y tiene los elementos anteriores. Las pestañas de arriba cambian de rama. Cada grupo de animales tiene sus propios árboles; los elementos rojos requieren otro modo de vida. Cada elemento de una especie cuesta a cada uno de sus grupos ⅓ EP por turno: desactiva un elemento para ahorrarlo."
+  },
+  {
+   "k": "Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.",
+   "v": "Mantenimiento: ⅓ EP por turno por cada uno de tus {0} grupos de esta especie ({1} EP por turno). Desactívalo para ahorrarlo."
+  },
+  {
+   "k": "Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.",
+   "v": "Una vez adquirido, cuesta ⅓ EP por turno por cada uno de tus {0} grupos de esta especie. Desactívalo y su tarea nunca lo adquirirá."
+  },
+  {
+   "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
+   "v": "Desactivado: no aporta nada ni cuesta mantenimiento, y su tarea nunca lo adquirirá hasta que vuelvas a activarlo"
   }
  ]
 }

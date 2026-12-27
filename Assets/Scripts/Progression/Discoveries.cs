@@ -403,7 +403,8 @@ namespace NaturalHistory.Progression
                     var def = nearest.Definition;
                     var traits = evolution.TraitsOf(def.id);
                     var options = Available(progression.Morphology, def, traits.functions, true)
-                        .Select(n => (n, true)).Concat(Available(progression.Ethology, def, traits.behaviors, false).Select(n => (n, false))).ToList();
+                        .Select(n => (n, true)).Concat(Available(progression.Ethology, def, traits.behaviors, false).Select(n => (n, false)))
+                        .Where(o => !traits.Off(o.Item2).Contains(o.n.id)).ToList(); // not one the player has switched off
                     if (options.Count == 0) return null;
                     var (node, isFunction) = options[rng.Next(options.Count)];
                     (isFunction ? traits.functions : traits.behaviors).Add(node.id);
