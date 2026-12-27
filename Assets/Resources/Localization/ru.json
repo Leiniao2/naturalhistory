@@ -46567,6 +46567,10 @@
   {
    "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
    "v": "Отключено: ничего не даёт и не требует содержания, а задача никогда его не даст, пока вы снова его не включите"
+  },
+  {
+   "k": "Your species: {0} / {1} (the most you can hold at once)",
+   "v": "Ваши виды: {0} / {1} (не больше одновременно)"
   }
  ]
 }

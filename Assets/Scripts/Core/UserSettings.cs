@@ -146,6 +146,7 @@ namespace NaturalHistory.Core
             }
             if (!shadowsKept) { shadowsKept = true; ultraShadowDistance = urp.shadowDistance; ultraCascades = urp.shadowCascadeCount; ultraShadowMap = urp.mainLightShadowmapResolution; }
             urp.msaaSampleCount = Msaa;
+            Shader.SetGlobalFloat("_NHMsaa", urp.msaaSampleCount); // wing membranes blend by coverage with MSAA (MapFeature.shader)
             urp.renderScale     = Mathf.Clamp(RenderScale, 0.1f, 2f);
             int level = QualitySettings.GetQualityLevel();
             bool lower = level < ShadowDistances.Length;

@@ -11,8 +11,10 @@
 // lower jaw open about its hinge (ApplyJaw; ColonyGroup.Jaw drives it). Horn and ivory (vertex
 // colour alpha 0.08..0.2) take no coat and have their own sheen (MapFeatureFur HornKind). Insect
 // wing membranes (vertex colour alpha 0.40..0.445, nh_model.WING_ALPHA) are see-through: the
-// shader is opaque, so a fixed screen-door pattern leaves out part of their pixels in every pass
-// (ClipMembrane), and the solid veins over them show against what lies behind.
+// shader is opaque, so with MSAA on (_NHMsaa, Core/UserSettings) the colour pass covers only part
+// of each pixel's samples (alpha to coverage) and the membrane blends smoothly into what lies
+// behind; without MSAA part of its pixels are left out by a noise dither (ClipMembrane), not a
+// ruled 4x4 one, which read as a window screen. The solid veins over them stay solid.
 Shader "NaturalHistory/MapFeature"
 {
     Properties
@@ -134,14 +136,24 @@ Shader "NaturalHistory/MapFeature"
         TEXTURE2D(_DetailNormal);
         SAMPLER(sampler_DetailNormal);
 
-        // Insect wing membranes: drop the pixels of a 4x4 ordered dither above `keep` (a share)
-        static const float NHBayer[16] = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
+        // Insect wing membranes: keep a share `keep` of their pixels, dropped by interleaved gradient
+        // noise (an ordered 4x4 Bayer dither showed as a regular grid: a window screen on the wings)
+        float _NHMsaa; // the MSAA samples (Core/UserSettings); 0 or 1: none
         bool IsMembrane(half alpha) { return alpha > 0.40 && alpha < 0.445; }
         void ClipMembrane(half alpha, float2 pixel, float keep)
         {
             if (!IsMembrane(alpha)) return;
-            uint2 q = uint2(pixel) & 3;
-            clip(keep - (NHBayer[q.y * 4 + q.x] + 0.5) / 16.0);
+            float n = frac(52.9829189 * frac(dot(floor(pixel), float2(0.06711056, 0.00583715))));
+            clip(keep - n - 0.0001);
+        }
+        // The colour pass's coverage (alpha to coverage, AlphaToMask in ForwardLit): with MSAA a
+        // membrane covers `keep` of each pixel and blends smoothly; without, it is dithered as above
+        half MembraneCover(half alpha, float2 pixel, float keep)
+        {
+            if (!IsMembrane(alpha)) return 1;
+            if (_NHMsaa > 1.5) return max(keep, 0.55); // (a camera without MSAA reads coverage as a 0.5 cut: then the membrane shows solid, not gone)
+            ClipMembrane(alpha, pixel, keep);
+            return 1;
         }
 
         #include "MapFeatureFlap.cginc"
@@ -226,6 +238,7 @@ Shader "NaturalHistory/MapFeature"
         {
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
+            AlphaToMask On // wing membranes (MembraneCover); everything else returns 1: fully covered
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -295,7 +308,7 @@ Shader "NaturalHistory/MapFeature"
             half4 frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
-                ClipMembrane(i.color.a, i.positionCS.xy, 0.45);
+                half cover = MembraneCover(i.color.a, i.positionCS.xy, 0.45);
                 if (BurntAway(i.furPos, i.color.a)) clip(-1);
                 float3 n = normalize(i.normalWS);
                 if (_DetailStrength > 0)
@@ -331,7 +344,7 @@ Shader "NaturalHistory/MapFeature"
                 half3 direct = (FurLight(albedo, n, main.direction, view, coat) + HornLight(n, main.direction, view, horn))
                              * main.color * (shadow * ao.x);
                 half3 other  = albedo * (NHAdditionalLambert(i.positionWS, n) * ao.x + SampleSH(n) * ao.y);
-                return half4(MixFog(direct + other + burnGlow, i.fogFactor), 1);
+                return half4(MixFog(direct + other + burnGlow, i.fogFactor), cover);
             }
             ENDHLSL
         }
@@ -448,7 +461,7 @@ Shader "NaturalHistory/MapFeature"
             half4 frag(DepthVaryings i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
-                ClipMembrane(i.alpha, i.positionCS.xy, 0.45); // as the colour pass
+                if (IsMembrane(i.alpha)) clip(-1); // a see-through membrane leaves no depth (no speckled occlusion over and behind it)
                 if (BurntAway(i.posOS, i.alpha)) clip(-1);
                 return 0;
             }

@@ -67,6 +67,7 @@ namespace NaturalHistory.UI
         private readonly ScrollView scroll;
         private bool full; // the All species tab: the group tiles, then the trees opened from them
         private readonly Label subtitle, tip;
+        private readonly Label speciesCap; // over the species tabs: your species and the most you may hold
         private readonly SpeciesTabs speciesTabs;
         private readonly Button backButton;
         private readonly Dictionary<string, Node> nodes = new();
@@ -100,6 +101,8 @@ namespace NaturalHistory.UI
             SetUpZoom();
             FlowGroupsOnResize();
             speciesTabs = new SpeciesTabs(root.Q("zoology-species-tabs"), "All species");
+            speciesCap = new Label { pickingMode = PickingMode.Ignore }.WithClass("species-cap");
+            root.Q("zoology-species-scroll").Insert(0, speciesCap);
             speciesTabs.Picked += id =>
             {
                 if (id == SpeciesTabs.Leading) { ShowFull(); return; }
@@ -395,6 +398,11 @@ namespace NaturalHistory.UI
             if (group != null) all += "  ›  " + TreeGroups.Name(group);
             subtitle.text = full ? $"{all}  ·  {status}" : status;
             speciesTabs.Refresh(full ? SpeciesTabs.Leading : focus);
+            // over your species' tabs: how many species you may hold at once (EvolutionManager.SpeciesCap:
+            // one more each period, more with realm abilities and wonders); evolving into a new one needs room
+            var human = Players.PlayerManager.Instance?.Human;
+            speciesCap.text = human == null ? "" : Loc.F("Your species: {0} / {1} (the most you can hold at once)", owned.Count, EvolutionManager.SpeciesCap(human.Index));
+            speciesCap.EnableInClassList("species-cap-full", human != null && owned.Count >= EvolutionManager.SpeciesCap(human.Index));
 
             foreach (var node in nodes.Values)
             {

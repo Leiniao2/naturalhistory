@@ -46607,6 +46607,10 @@
   {
    "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
    "v": "オフ：効果はなく維持費もかからず、あなたがオンに戻すまで課題で獲得されることはありません"
+  },
+  {
+   "k": "Your species: {0} / {1} (the most you can hold at once)",
+   "v": "あなたの種：{0} / {1}（同時に持てる種の上限）"
   }
  ]
 }

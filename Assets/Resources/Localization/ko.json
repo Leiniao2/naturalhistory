@@ -46567,6 +46567,10 @@
   {
    "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
    "v": "꺼짐: 아무 효과도 없고 유지비도 들지 않으며, 다시 켤 때까지 과제로 얻는 일이 없습니다"
+  },
+  {
+   "k": "Your species: {0} / {1} (the most you can hold at once)",
+   "v": "당신의 종: {0} / {1} (동시에 가질 수 있는 종 상한)"
   }
  ]
 }

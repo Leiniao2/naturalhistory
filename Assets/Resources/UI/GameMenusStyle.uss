@@ -1166,6 +1166,14 @@
     margin-bottom: 8px;
 }
 
+/* over the Evolution Tree's species tabs: your species and the most you may hold (ZoologyPanel) */
+.species-cap {
+    font-size: 15px;
+    margin: 0 0 4px 2px;
+    color: rgb(222, 192, 124);
+}
+.species-cap.species-cap-full { color: rgb(240, 120, 105); }
+
 .species-tabs {
     flex-direction: row;
     flex-wrap: wrap; /* ten a row, more on the rows below: three rows hold a player's 30 species (EvolutionManager.MaxSpecies) */

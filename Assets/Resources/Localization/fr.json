@@ -43275,6 +43275,10 @@
   {
    "k": "Switched off: it gives nothing and costs no upkeep, and its task never acquires it until you switch it back on",
    "v": "Désactivé : il n'apporte rien et ne coûte aucun entretien, et sa tâche ne l'acquerra jamais tant que vous ne l'aurez pas réactivé"
+  },
+  {
+   "k": "Your species: {0} / {1} (the most you can hold at once)",
+   "v": "Vos espèces : {0} / {1} (le maximum à la fois)"
   }
  ]
 }
