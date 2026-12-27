@@ -32,7 +32,7 @@ namespace NaturalHistory.UI
             // the button, above the players' chips (its own element: PlayersPanel.RefreshBar empties their bar)
             button = new Button { name = "victory-button" }.WithClass("hud-button").WithClass("victory-button");
             var bar = root.Q("players-bar");
-            if (bar != null) root.Insert(root.IndexOf(bar), button); else root.Add(button);
+            if (bar?.parent != null) bar.parent.Insert(bar.parent.IndexOf(bar), button); else root.Add(button); // (the bar is in the menus' own root, not the document's)
 
             overlay = new VisualElement { name = "victory-overlay" }.WithClass("overlay").WithClass("hidden");
             var panel = new VisualElement().WithClass("panel").WithClass("faction-panel").WithClass("victory-panel");

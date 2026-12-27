@@ -224,7 +224,8 @@ namespace NaturalHistory.World
         // territory still shows)
         public static bool Reveals(ColonyGroup g) =>
             g == null || (g.Owner != null && g.Owner.IsHuman) || (InSight(g) && (!Combat.Cloaked(g) || Combat.HumanSensesNear(g.Cell, layer: g.Layer)
-                || Bioworks.Echoes(PlayerManager.Instance?.Human, g.Cell))); // (or near a bat roost of the human's)
+                || Bioworks.Echoes(PlayerManager.Instance?.Human, g.Cell) // (or near a bat roost of the human's)
+                || Combat.HumanTouches(g))); // (or touching one of the human's animals)
 
         private bool Get(bool[][,] maps, HexCell cell, MapLayer layer)
         {

@@ -94,7 +94,8 @@ namespace NaturalHistory.World
         // Protective colouring (TraitEffects.cloak, an item's signature effect): other players don't see
         // the group (FogOfWar.Reveals), AI players and wild animals don't go for it, and its attacks
         // are ambushes. Echolocation and electroreception see through it, for whoever has them; the
-        // human goes for it when one of their groups with either is near enough to show it.
+        // human goes for it when one of their groups with either is near enough to show it. Up close
+        // it shows anyway: an animal on its tile or next to it, in the same sight, sees it (Touching).
         // Colouring of one kind of ground (forestCloak, snowCloak) hides it only there, the
         // camouflage ability (Abilities) on any ground of its own habitats.
         public static bool Cloaked(ColonyGroup g)
@@ -110,7 +111,24 @@ namespace NaturalHistory.World
         public static bool SeesThrough(ColonyGroup g) =>
             g != null && (Abilities.Has(g, Abilities.Echolocation) || Abilities.Has(g, Abilities.Electroreception));
         private static bool Unseen(ColonyGroup attacker, ColonyGroup g) =>
-            Cloaked(g) && !SeesThrough(attacker) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
+            Cloaked(g) && !SeesThrough(attacker) && !Touching(attacker, g) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
+
+        // On the same tile or next to it, in the same sight (FogOfWar.SameSight): close enough to see through any colouring
+        public static bool Touching(ColonyGroup a, ColonyGroup b) =>
+            a?.Cell != null && b?.Cell != null && Near(a.Cell, b.Cell, 1) && FogOfWar.SameSight(a.Layer, b.Layer);
+
+        private static bool Near(HexCell a, HexCell b, int reach) =>
+            (TerritoryManager.Instance != null ? TerritoryManager.Instance.Distance(a, b) : a.Coordinates.DistanceTo(b.Coordinates)) <= reach;
+
+        // Whether a group of the human's touches `g` (Touching)
+        public static bool HumanTouches(ColonyGroup g)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null || g?.Cell == null) return false;
+            foreach (var h in colonies.Groups)
+                if (h?.Owner != null && h.Owner.IsHuman && Touching(h, g)) return true;
+            return false;
+        }
 
         // Whether a group of the human's with echolocation or electroreception is within `reach` of `cell`
         // (and, given a layer, sees into it: FogOfWar.SameSight)
