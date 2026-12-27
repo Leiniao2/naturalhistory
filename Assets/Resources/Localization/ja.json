@@ -46611,6 +46611,10 @@
   {
    "k": "Your species: {0} / {1} (the most you can hold at once)",
    "v": "あなたの種：{0} / {1}（同時に持てる種の上限）"
+  },
+  {
+   "k": "Dinoflagellates spin through the water with two flagella, one wrapped round the cell in a groove.",
+   "v": "渦鞭毛藻は2本の鞭毛で水中を回転しながら進む。そのうち1本は細胞を取り巻く溝に収まっている。"
   }
  ]
 }

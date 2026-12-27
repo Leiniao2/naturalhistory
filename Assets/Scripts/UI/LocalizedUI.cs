@@ -48,9 +48,12 @@ namespace NaturalHistory.UI
 
         // Installed fonts covering the CJK scripts, the one for the current language first so shared
         // characters (kanji / hanzi) are drawn in that language's style. Mac, Windows, Linux names.
+        // Chinese animal names use rare characters of CJK extension A (䴙䴘 grebes, 䲗 dragonets, 䗛
+        // leaf insects, 䴕 woodpeckers...): PingFang isn't always found and Hiragino Sans (Japanese)
+        // lacks them, so the Mac's Hiragino Sans GB, Heiti and Songti, which have them, come next.
         private static readonly Dictionary<string, string[]> cjkFonts = new()
         {
-            ["zh"] = new[] { "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Heiti SC" },
+            ["zh"] = new[] { "PingFang SC", "Hiragino Sans GB", "Hiragino Sans GB W3", "Microsoft YaHei", "Noto Sans CJK SC", "Heiti SC", "Songti SC", "SimSun-ExtB" },
             ["ja"] = new[] { "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP" },
             ["ko"] = new[] { "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR" },
         };
@@ -89,12 +92,19 @@ namespace NaturalHistory.UI
             return order;
         }
 
+        // Some families have no "Regular" (Heiti SC: Light and Medium; Hiragino Sans GB: W3 and W6)
+        private static readonly string[] styles = { "Regular", "W3", "Light", "Medium" };
+
         private static FontAsset OsFontAsset(string family)
         {
             if (fontAssets.TryGetValue(family, out var cached)) return cached;
             FontAsset asset = null;
-            try { asset = FontAsset.CreateFontAsset(family, "Regular"); }
-            catch (System.Exception) { }
+            foreach (var style in styles)
+            {
+                try { asset = FontAsset.CreateFontAsset(family, style); }
+                catch (System.Exception) { }
+                if (asset != null) break;
+            }
             if (asset != null) asset.name = family;
             fontAssets[family] = asset; // null too, so a missing font is only looked up once
             return asset;

@@ -46571,6 +46571,10 @@
   {
    "k": "Your species: {0} / {1} (the most you can hold at once)",
    "v": "당신의 종: {0} / {1} (동시에 가질 수 있는 종 상한)"
+  },
+  {
+   "k": "Dinoflagellates spin through the water with two flagella, one wrapped round the cell in a groove.",
+   "v": "와편모조류는 두 개의 편모로 물속을 회전하며 나아가는데, 그중 하나는 세포를 감싸는 홈에 들어 있다."
   }
  ]
 }

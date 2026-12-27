@@ -764,13 +764,15 @@ namespace NaturalHistory.World
             int seed = grid.WorldSeed ^ (work.Col * 7919 + work.Row * 104729) ^ work.Definition.id.GetHashCode();
             bool sea = cell.IsWater;
             var look = BioworkLook.For(work.Definition, work.Builder);
-            bool floorOnly = sea && FloorOnly.Contains(work.Definition.id); // nothing of it on the water's surface
+            // at sea it is only in the layer it was built in (ShownLayer): one built on the seabed has
+            // nothing of it on the water's surface, one built at the surface nothing on the seabed
+            bool floorOnly = sea && (ShownLayer(work) == MapLayer.Under || FloorOnly.Contains(work.Definition.id));
             var surfaceMesh = floorOnly ? null : MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed), grid.CellSize, age, sea,
                                                              sea ? null : p => grid.GroundAt(cell, p), look);
             var surface = Part(root.transform, "Surface", cell.SurfaceHeight, surfaceMesh);
             GameObject under = null;
             Mesh underMesh = null;
-            if (sea && (cell.Terrain.kind == TerrainKind.SaltWater || floorOnly))
+            if (floorOnly)
             {
                 underMesh = MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed + 1), grid.CellSize, age, sea, null, look);
                 under = Part(root.transform, "Under", grid.UnderSurface(cell), underMesh);
@@ -876,10 +878,22 @@ namespace NaturalHistory.World
 
         private void ShowLayers() { foreach (var w in works) ShowLayer(w); }
 
-        // Like the tile's props: the surface part in the surface and sky views, the under part below
+        // The layer a work is drawn in: its own (Biowork.Layer, its builder's there); at sea with no
+        // builder known (an older save), the seabed, where nearly all of them are built
+        private static MapLayer ShownLayer(Biowork work) =>
+            work.Builder == null && work.Cell != null && work.Cell.IsWater ? MapLayer.Under : work.Layer;
+
+        // A work at sea shows only in the view of the layer it was built in: one on the seabed never
+        // on the sea's surface (nor in the sky view), one at the surface never on the seabed. On land,
+        // like the tile's props: the surface part in the surface and sky views, an under part below
         private static void ShowLayer(Biowork work)
         {
             if (work.View == null) return;
+            if (work.Cell != null && work.Cell.IsWater)
+            {
+                work.View.SetActive(UnderView.Layer == ShownLayer(work));
+                return;
+            }
             var surface = work.View.transform.Find("Surface");
             var under = work.View.transform.Find("Under");
             if (under == null) { if (surface != null) surface.gameObject.SetActive(true); return; }

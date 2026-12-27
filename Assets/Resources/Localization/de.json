@@ -42495,6 +42495,10 @@
   {
    "k": "Your species: {0} / {1} (the most you can hold at once)",
    "v": "Deine Arten: {0} / {1} (höchstens so viele zugleich)"
+  },
+  {
+   "k": "Dinoflagellates spin through the water with two flagella, one wrapped round the cell in a groove.",
+   "v": "Dinoflagellaten drehen sich mit zwei Geißeln durchs Wasser; eine davon liegt in einer Furche rings um die Zelle."
   }
  ]
 }

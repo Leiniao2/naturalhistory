@@ -46775,6 +46775,10 @@
   {
    "k": "Your species: {0} / {1} (the most you can hold at once)",
    "v": "你的物种：{0} / {1}（同时可拥有的物种上限）"
+  },
+  {
+   "k": "Dinoflagellates spin through the water with two flagella, one wrapped round the cell in a groove.",
+   "v": "甲藻靠两条鞭毛在水中旋转前进，其中一条环绕细胞，嵌在一道沟里。"
   }
  ]
 }

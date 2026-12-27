@@ -270,6 +270,12 @@ Shader "NaturalHistory/HexTerrain"
                 if (top)
                 {
                     albedo *= 1.0 - _EdgeDarken * smoothstep(0.72, 1.0, r) * (1.0 - blendEdge);
+                    // Steep land slopes (a mountain tile's ground falling to a lower neighbour round the
+                    // massif's foot, the ledges and caps of a sea cliff) turn to bare rock as they steepen:
+                    // the ground texture, projected from above, streaked down them as stretched polygons.
+                    // The rock is projected from the side, as on the walls; gentle slopes keep the ground.
+                    half steepRock = _Land * (1.0 - smoothstep(0.55, 0.8, n.y));
+                    if (steepRock > 0.001) albedo = lerp(albedo, CliffRock(i.positionWS, p, float3(n.x, 0, n.z)), steepRock);
                 }
                 else
                 {

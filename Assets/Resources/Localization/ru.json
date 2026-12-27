@@ -46571,6 +46571,10 @@
   {
    "k": "Your species: {0} / {1} (the most you can hold at once)",
    "v": "Ваши виды: {0} / {1} (не больше одновременно)"
+  },
+  {
+   "k": "Dinoflagellates spin through the water with two flagella, one wrapped round the cell in a groove.",
+   "v": "Динофлагелляты вращаются в воде с помощью двух жгутиков, один из которых лежит в бороздке, опоясывающей клетку."
   }
  ]
 }
