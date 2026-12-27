@@ -48,10 +48,10 @@ namespace NaturalHistory.World
         // square root keeps the small from shrinking away and the big from all hitting MaxSpan.
         // The same for every animal, with one minimum size (MinSpan) and one rule for body shape
         // (the slender are enlarged for their silhouette).
-        private const float SizeSpanPerMetre     = 0.75f;
+        private const float SizeSpanPerMetre     = 0.8f;
         // Nothing is drawn wider than MaxSpan, swimmers and giants included (a hard cap: the biggest
         // of each age all come out this wide), so they don't spill far over onto the next tiles
-        private const float MaxSpan              = 2.0f; // in cells
+        private const float MaxSpan              = 2.5f; // in cells
         private const float TileSpan             = 1f;   // a tile's width, in cells
         private const float LargeFlierCm         = 90f;  // fliers this long or longer stand alone on their tile
         // Whatever the real size or framing, nothing is drawn smaller than this, the same for every

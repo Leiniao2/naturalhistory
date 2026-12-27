@@ -331,9 +331,11 @@ namespace NaturalHistory.World
             return mid;
         }
 
-        // A volcano of the given form (or a random one) filling the tile. heightScale scales its
-        // height; groundAt gives the tile surface height at a point, so the base follows it. Its
-        // active vent is registered for the smoke and eruptions (TryGetVent).
+        // A volcano of the given form (or a random one) filling the tile: its cones laid out on one
+        // smooth surface over the hex (VolcanoField), as finely built as the mountain ranges, with
+        // what stands on it added on top. heightScale scales its height; groundAt gives the tile
+        // surface height at a point, so the foot follows it. Its active vent is registered for the
+        // smoke and eruptions (TryGetVent).
         public static Mesh CreateVolcano(System.Random rng, float size, float heightScale, System.Func<Vector2, float> groundAt = null,
                                          VolcanoForm? form = null, bool underwater = false)
         {
@@ -342,279 +344,267 @@ namespace NaturalHistory.World
             var b = new Builder();
             float h = size * Range(rng, 0.8f, 1.0f) * heightScale;
             float turn = Range(rng, 0f, 360f);
-            Vector3 Along(float x, float z) => Quaternion.Euler(0f, turn, 0f) * new Vector3(x, 0f, z) * size;
-            float GroundY(Vector3 p) => groundAt != null ? groundAt(new Vector2(p.x, p.z)) : 0f;
+            Vector2 Along(float x, float z) { var v = Quaternion.Euler(0f, turn, 0f) * new Vector3(x, 0f, z) * size; return new Vector2(v.x, v.z); }
+            static Vector2 Dir(float a) => new(Mathf.Sin(a), Mathf.Cos(a));
+            var field = new VolcanoField(rng, size, groundAt);
             var lake = underwater ? Crater.Dry : Crater.Water;
-            Vector3 vent;
+            Peak main;
+            var after = new List<System.Action>(); // what stands on the surface, once it is there
             bool boulders = true;
 
             switch (f)
             {
                 case VolcanoForm.Snowcapped:
-                    vent = AddVolcanoCone(b, rng, size, new Cone
+                    main = field.Add(new Peak
                     {
-                        radius = 0.8f * size, height = h * 1.15f, top = 0.09f * size, profile = 2.1f, ridge = 0.14f,
-                        sides = 96, rings = 24, gullies = rng.Next(18, 26), crater = Crater.Dry, craterDepth = 0.05f, snowline = 0.55f, blocks = 8,
-                    }, groundAt);
+                        radius = 0.8f * size, height = h * 1.15f, top = 0.09f * size, profile = 2.1f, ridge = 0.14f, rough = 0.8f,
+                        crater = Crater.Dry, craterDepth = 0.05f, snowline = 0.55f, gullies = rng.Next(18, 26),
+                    });
                     break;
 
                 case VolcanoForm.Shield:
                 {
-                    // A stepped lava shield rather than a flat pancake: a broad, rugged apron of old
-                    // flows ending in a wide shoulder, a steeper summit shield on it with a glowing pit
-                    // crater, spatter cones along a rift on the lower flank, and tongues of fresh black lava
+                    // a broad apron of old flows ending in a shoulder, a steeper summit shield with a
+                    // glowing pit crater, spatter cones along a rift, a tongue of fresh black lava
                     float shoulder = h * 0.3f;
-                    AddVolcanoCone(b, rng, size, new Cone
+                    var apron = field.Add(new Peak
                     {
-                        radius = 0.82f * size, height = shoulder, top = 0.42f * size, sides = 44, rings = 10, profile = 0.9f,
-                        ridge = 0.16f, jitter = 0.06f, rough = 1f, crater = Crater.None, blocks = 8,
-                    }, groundAt);
-                    vent = AddVolcanoCone(b, rng, size, new Cone
+                        radius = 0.82f * size, height = shoulder, top = 0.42f * size, profile = 0.9f, ridge = 0.16f,
+                        crater = Crater.None, crown = 0.03f, gullies = rng.Next(14, 20), rough = 0.8f,
+                    });
+                    main = field.Add(new Peak
                     {
-                        at = Vector3.up * (shoulder - 0.012f * size), radius = 0.46f * size, height = h * 0.34f, top = 0.15f * size,
-                        sides = 36, rings = 10, profile = 1.3f, ridge = 0.16f, jitter = 0.05f, rough = 1f,
-                        crater = Crater.Lava, craterDepth = 0.35f, craterInset = 0.7f,
-                        streams = rng.Next(2, 4), streamReach = 0.85f, blocks = 6,
-                    }, null);
-                    // a rift of little spatter cones on the apron
+                        baseY = shoulder - 0.012f * size, radius = 0.46f * size, height = h * 0.34f, top = 0.15f * size, profile = 1.3f,
+                        ridge = 0.16f, crater = Crater.Lava, craterDepth = 0.35f, craterInset = 0.7f, streams = rng.Next(2, 4), streamReach = 0.85f,
+                    });
                     float riftAt = Range(rng, 0f, Mathf.PI * 2f);
                     for (int i = rng.Next(2, 4); i > 0; i--)
                     {
-                        float a = riftAt + (i - 1.5f) * 0.32f;
-                        var p = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * Range(rng, 0.5f, 0.62f) * size;
-                        p.y = Mathf.Lerp(shoulder, 0f, Mathf.InverseLerp(0.42f, 0.82f, p.magnitude / size)) + GroundY(p) * 0.5f;
-                        AddVolcanoCone(b, rng, size, new Cone
+                        var p = Dir(riftAt + (i - 1.5f) * 0.32f) * Range(rng, 0.5f, 0.62f) * size;
+                        field.Add(new Peak
                         {
-                            at = p, radius = Range(rng, 0.07f, 0.11f) * size, height = h * Range(rng, 0.08f, 0.14f), top = 0.03f * size,
-                            sides = 12, rings = 4, profile = 1.1f, ridge = 0.1f, rough = 0.5f, crater = Crater.Lava,
-                            craterDepth = 0.25f, blocks = 1,
-                        }, null);
+                            at = p, baseY = field.PeakHeight(apron, p) - 0.005f * size, radius = Range(rng, 0.07f, 0.11f) * size,
+                            height = h * Range(rng, 0.08f, 0.14f), top = 0.03f * size, profile = 1.1f, ridge = 0.1f, rough = 0.5f,
+                            crater = Crater.Lava, craterDepth = 0.25f,
+                        });
                     }
-                    // fresh black lava spilling over the apron, one tongue still glowing at its snout
                     float away = riftAt + Mathf.PI * Range(rng, 0.6f, 1.4f);
-                    for (int i = 0; i < 8; i++)
-                    {
-                        float d = 0.44f + i * 0.05f;
-                        float a = away + Mathf.Sin(i * 1.7f) * 0.18f;
-                        var p = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * d * size;
-                        p.y = Mathf.Lerp(shoulder, 0f, Mathf.InverseLerp(0.42f, 0.82f, d)) + 0.004f * size;
-                        AddBlob(b, rng, p, size * Range(rng, 0.05f, 0.08f), 0.2f, 0, i >= 6 ? LavaCool : Shade(rng, Basalt, 0.08f), angular: true);
-                    }
+                    field.AddFlow(Dir(away) * 0.42f * size, Dir(away + Range(rng, -0.2f, 0.2f)), 0.42f * size, 0.07f * size, false);
                     boulders = false;
                     break;
                 }
 
                 case VolcanoForm.CinderField:
                 {
-                    // A scoria cone (Parícutin, Sunset Crater): a broad, truncated cone of loose cinder
-                    // at its angle of repose, a wide shallow bowl of scree at the top, dark grey cinder
-                    // low down turning rusty red toward the rim, where the vent's hot gas oxidised it
+                    // a scoria cone: a broad, truncated cone of loose cinder with a wide shallow bowl, dark
+                    // grey low down, rusty red toward the rim; little cones beside it; a black lava field
                     var at = Along(Range(rng, -0.08f, 0.08f), Range(rng, -0.08f, 0.08f));
-                    vent = AddVolcanoCone(b, rng, size, new Cone
+                    main = field.Add(new Peak
                     {
-                        at = at, radius = 0.44f * size, height = Mathf.Min(h * 0.26f, 0.3f * size), top = 0.15f * size, sides = 36, rings = 10,
-                        profile = 1.3f, ridge = 0.05f, jitter = 0.025f, rough = 0.3f, crater = Crater.Dry,
-                        craterDepth = 0.16f, craterInset = 0.62f, ash = Cinder, rock = Scoria, blocks = 8,
-                    }, groundAt);
-                    // scree and spatter bombs fallen back into the bowl
-                    for (int i = rng.Next(5, 8); i > 0; i--)
-                    {
-                        float a = Range(rng, 0f, Mathf.PI * 2f);
-                        var p = vent + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * Range(rng, 0.01f, 0.08f) * size;
-                        AddRock(b, rng, p, size * Range(rng, 0.012f, 0.026f), Shade(rng, rng.NextDouble() < 0.5 ? Scoria * 0.8f : Cinder, 0.08f));
-                    }
-                    // little cones beside it, as low and broad
+                        at = at, radius = 0.44f * size, height = Mathf.Min(h * 0.26f, 0.3f * size), top = 0.15f * size, profile = 1.3f,
+                        ridge = 0.05f, rough = 0.3f, crater = Crater.Dry, craterDepth = 0.16f, craterInset = 0.62f, ash = Cinder, rock = Scoria,
+                    });
                     for (int i = rng.Next(1, 3); i > 0; i--)
                     {
                         var p = Along(Mathf.Sin(i * 2.3f + turn) * 0.62f, Mathf.Cos(i * 2.3f + turn) * 0.62f);
-                        p.y = GroundY(p);
                         float r = Range(rng, 0.1f, 0.14f) * size;
-                        AddVolcanoCone(b, rng, size, new Cone
+                        field.Add(new Peak
                         {
-                            at = p, radius = r, height = r * Range(rng, 0.45f, 0.6f), top = 0.4f * r,
-                            sides = 16, rings = 4, profile = 1.2f, ridge = 0.06f, rough = 0.25f, crater = Crater.Dry,
-                            craterDepth = 0.2f, craterInset = 0.55f, ash = Cinder, rock = Scoria * 0.9f, blocks = 2,
-                        }, groundAt);
+                            at = p, radius = r, height = r * Range(rng, 0.45f, 0.6f), top = 0.4f * r, profile = 1.2f, ridge = 0.06f, rough = 0.25f,
+                            crater = Crater.Dry, craterDepth = 0.2f, craterInset = 0.55f, ash = Cinder, rock = Scoria * 0.9f,
+                        });
                     }
-                    // a black lava field spreading from the main cone, still glowing at its snout
                     float away = Range(rng, 0f, Mathf.PI * 2f);
-                    for (int i = 0; i < 8; i++)
+                    field.AddFlow(at + Dir(away) * 0.36f * size, Dir(away), 0.45f * size, 0.1f * size, false);
+                    var cone = main;
+                    after.Add(() =>
                     {
-                        float d = 0.4f + i * 0.055f; // from the cone's foot
-                        var p = at + new Vector3(Mathf.Sin(away + Mathf.Sin(i * 1.3f) * 0.25f), 0f, Mathf.Cos(away + Mathf.Sin(i * 1.3f) * 0.25f)) * d * size;
-                        p.y = GroundY(p);
-                        AddBlob(b, rng, p, size * Range(rng, 0.07f, 0.1f), 0.18f, 0, i >= 7 ? LavaCool : Shade(rng, Basalt, 0.08f), angular: true);
-                    }
+                        // scree and spatter bombs fallen back into the bowl
+                        for (int i = rng.Next(5, 8); i > 0; i--)
+                        {
+                            var p = cone.at + Dir(Range(rng, 0f, Mathf.PI * 2f)) * Range(rng, 0.01f, 0.08f) * size;
+                            AddRock(b, rng, new Vector3(p.x, field.HeightAt(p), p.y), size * Range(rng, 0.012f, 0.026f),
+                                    Shade(rng, rng.NextDouble() < 0.5 ? Scoria * 0.8f : Cinder, 0.08f));
+                        }
+                    });
                     break;
                 }
 
                 case VolcanoForm.Caldera:
                 {
-                    // the rim: a broad, jagged cone with its top cut off; its "crater" is the caldera, its
-                    // walls sloping in to a rocky floor with a lake in the middle, well inside the rim
-                    var floorVent = AddVolcanoCone(b, rng, size, new Cone
+                    // a broad, jagged rim round a collapsed summit, its walls down to a rocky floor with a
+                    // lake well inside the rim, and a young cone rising out of the lake
+                    var rim = field.Add(new Peak
                     {
-                        radius = 0.78f * size, height = h * 0.5f, top = 0.36f * size, sides = 80, rings = 16, gullies = rng.Next(16, 24), profile = 1.25f, ridge = 0.28f,
-                        jitter = 0.07f, crater = lake, craterDepth = 0.4f, craterInset = 0.78f, lakeInset = 0.62f, blocks = 10,
+                        radius = 0.8f * size, height = h * 0.5f, top = 0.36f * size, profile = 1.25f, ridge = 0.28f, gullies = rng.Next(16, 24),
+                        crater = lake, craterDepth = 0.4f, craterInset = 0.78f, lakeInset = 0.62f,
                         ash = Color.Lerp(Ash, OldSlope, underwater ? 0f : 0.35f),
-                    }, groundAt);
-                    // a young cone rising out of the lake
-                    vent = AddVolcanoCone(b, rng, size, new Cone
+                    });
+                    main = field.Add(new Peak
                     {
-                        at = floorVent + Along(Range(rng, -0.04f, 0.04f), Range(rng, -0.04f, 0.04f)) - Vector3.up * 0.01f,
-                        radius = 0.085f * size, height = h * 0.15f, top = 0.03f * size, sides = 16, rings = 5, profile = 1.2f,
-                        ridge = 0.1f, rough = 0.5f, crater = Crater.Dry, craterDepth = 0.15f, blocks = 2,
-                    }, null);
+                        at = Along(Range(rng, -0.04f, 0.04f), Range(rng, -0.04f, 0.04f)), baseY = rim.FloorY - 0.01f * size,
+                        radius = 0.085f * size, height = h * 0.15f, top = 0.03f * size, profile = 1.2f, ridge = 0.1f, rough = 0.5f,
+                        crater = Crater.Dry, craterDepth = 0.15f,
+                    });
                     boulders = false;
                     break;
                 }
 
                 case VolcanoForm.Twin:
                 {
-                    // two cones side by side whose flanks merge into a saddle: the taller one active
-                    vent = AddVolcanoCone(b, rng, size, new Cone
+                    // two cones whose flanks merge in a saddle: the taller one active
+                    main = field.Add(new Peak
                     {
-                        at = Along(-0.2f, Range(rng, -0.06f, 0.06f)), radius = 0.56f * size, height = h, top = 0.11f * size, sides = 72, rings = 20, gullies = rng.Next(12, 18),
-                        crater = Crater.Lava, streams = 1, blocks = 8,
-                    }, groundAt);
+                        at = Along(-0.18f, Range(rng, -0.06f, 0.06f)), radius = 0.64f * size, height = h * 0.85f, top = 0.11f * size,
+                        gullies = rng.Next(12, 18), crater = Crater.Lava, streams = 1,
+                    });
                     bool snowy = !underwater && rng.NextDouble() < 0.5;
-                    AddVolcanoCone(b, rng, size, new Cone
+                    field.Add(new Peak
                     {
-                        at = Along(0.25f, Range(rng, -0.06f, 0.06f)), radius = 0.48f * size, height = h * Range(rng, 0.65f, 0.8f), sides = 64, rings = 18, gullies = rng.Next(10, 16),
-                        top = 0.08f * size, profile = 1.9f, ridge = 0.16f, crater = Crater.Dry, craterDepth = 0.06f,
-                        snowline = snowy ? 0.6f : 2f, blocks = 6,
-                    }, groundAt);
+                        at = Along(0.26f, Range(rng, -0.06f, 0.06f)), radius = 0.56f * size, height = h * Range(rng, 0.55f, 0.68f),
+                        top = 0.08f * size, profile = 1.9f, ridge = 0.16f, gullies = rng.Next(10, 16), crater = Crater.Dry, craterDepth = 0.06f,
+                        snowline = snowy ? 0.6f : 2f,
+                    });
                     break;
                 }
 
                 case VolcanoForm.Somma:
                 {
-                    // the old volcano's rim, half blown away, older and part grown over
+                    // the old volcano's rim, half blown away and part grown over, a young cone inside
                     float breachAt = Range(rng, 0f, 360f);
-                    AddVolcanoCone(b, rng, size, new Cone
+                    field.Add(new Peak
                     {
-                        radius = 0.78f * size, height = h * 0.55f, top = 0.44f * size, sides = 80, rings = 16, gullies = rng.Next(16, 24), profile = 1.3f, ridge = 0.2f,
+                        radius = 0.8f * size, height = h * 0.55f, top = 0.44f * size, profile = 1.3f, ridge = 0.2f, gullies = rng.Next(16, 24),
                         crater = Crater.Dry, craterDepth = 0.3f, craterInset = 0.92f, breach = 0.8f, breachAt = breachAt,
-                        ash = Color.Lerp(Ash, OldSlope, underwater ? 0f : 0.5f), blocks = 8,
-                    }, groundAt);
-                    // the young cone inside, a little toward the breach
-                    var lean = Quaternion.Euler(0f, breachAt, 0f) * Vector3.forward * 0.08f * size;
-                    lean.y = 0f;
-                    vent = AddVolcanoCone(b, rng, size, new Cone
+                        ash = Color.Lerp(Ash, OldSlope, underwater ? 0f : 0.5f),
+                    });
+                    var lean = Dir(breachAt * Mathf.Deg2Rad) * 0.08f * size;
+                    main = field.Add(new Peak
                     {
-                        at = lean, radius = 0.5f * size, height = h * 0.9f, top = 0.08f * size, sides = 64, rings = 18, gullies = rng.Next(10, 16), crater = Crater.Lava,
-                        streams = 1, streamReach = 0.5f, blocks = 6,
-                    }, groundAt);
+                        at = lean, radius = 0.5f * size, height = h * 0.9f, top = 0.08f * size, gullies = rng.Next(10, 16),
+                        crater = Crater.Lava, streams = 1, streamReach = 0.5f,
+                    });
                     break;
                 }
 
                 case VolcanoForm.LavaDome:
                 {
-                    // bulging domes of stiff lava crowded together, the biggest in the middle
-                    vent = Vector3.zero;
+                    // bulging domes of stiff lava crowded together, the biggest in the middle, spines of
+                    // lava pushed up out of them
+                    main = null;
                     int domes = rng.Next(3, 6);
                     for (int i = 0; i < domes; i++)
                     {
-                        var at = i == 0 ? Vector3.zero : Along(Mathf.Sin(i * 2.4f) * Range(rng, 0.25f, 0.4f), Mathf.Cos(i * 2.4f) * Range(rng, 0.25f, 0.4f));
-                        at.y = i == 0 ? 0f : GroundY(at);
-                        float r = (i == 0 ? 0.34f : Range(rng, 0.15f, 0.24f)) * size;
-                        var top = AddVolcanoCone(b, rng, size, new Cone
+                        var at = i == 0 ? Vector2.zero : Along(Mathf.Sin(i * 2.4f) * Range(rng, 0.25f, 0.4f), Mathf.Cos(i * 2.4f) * Range(rng, 0.25f, 0.4f));
+                        float r = (i == 0 ? 0.36f : Range(rng, 0.16f, 0.25f)) * size;
+                        var dome = field.Add(new Peak
                         {
                             at = at, radius = r, height = h * (i == 0 ? 0.5f : Range(rng, 0.18f, 0.32f)), top = 0.3f * r,
-                            sides = 24, rings = 8, profile = 0.45f, ridge = 0.14f, jitter = 0.08f, rough = 1.3f,
-                            crater = Crater.None, ash = Dacite, rock = Dacite * 0.78f, blocks = 4,
-                        }, groundAt);
-                        if (i == 0) vent = top;
-                        // spines of lava pushed up out of the dome
-                        for (int k = i == 0 ? rng.Next(2, 4) : rng.Next(0, 2); k > 0; k--)
-                            AddCone(b, rng, top + new Vector3(Range(rng, -0.4f, 0.4f) * r, -0.04f * r, Range(rng, -0.4f, 0.4f) * r),
-                                    0.12f * r, Range(rng, 0.3f, 0.6f) * r, Shade(rng, Dacite * 0.65f, 0.06f));
+                            profile = 0.45f, ridge = 0.14f, rough = 1.3f, crown = 0.5f, crater = Crater.None, ash = Dacite, rock = Dacite * 0.78f,
+                        });
+                        main ??= dome;
+                        int spines = i == 0 ? rng.Next(2, 4) : rng.Next(0, 2);
+                        after.Add(() =>
+                        {
+                            for (int k = spines; k > 0; k--)
+                            {
+                                var p = dome.at + new Vector2(Range(rng, -0.4f, 0.4f), Range(rng, -0.4f, 0.4f)) * dome.top;
+                                AddCone(b, rng, new Vector3(p.x, field.HeightAt(p) - 0.04f * r, p.y), 0.12f * r, Range(rng, 0.3f, 0.6f) * r,
+                                        Shade(rng, Dacite * 0.65f, 0.06f));
+                            }
+                        });
                     }
                     break;
                 }
 
                 case VolcanoForm.Fissure:
                 {
-                    // a row of spatter cones along a rift that glows between them
+                    // a row of spatter cones along a rift that glows between them, fresh lava spread out on both sides
                     int cones = rng.Next(4, 7);
-                    vent = Vector3.zero;
-                    var rift = new List<Vector3>();
+                    main = null;
+                    var rift = new List<Vector2>();
                     for (int i = 0; i < cones; i++)
                     {
                         float x = Mathf.Lerp(-0.55f, 0.55f, i / (float)(cones - 1));
                         var at = Along(x, Mathf.Sin(x * 3f + turn) * 0.06f);
-                        at.y = GroundY(at);
-                        var top = AddVolcanoCone(b, rng, size, new Cone
+                        var cone = field.Add(new Peak
                         {
-                            at = at, radius = Range(rng, 0.08f, 0.13f) * size, height = h * Range(rng, 0.1f, 0.2f), top = 0.035f * size,
-                            sides = 14, rings = 4, profile = 1.1f, ridge = 0.1f, rough = 0.4f, crater = Crater.Lava,
-                            craterDepth = 0.2f, blocks = 2,
-                        }, groundAt);
-                        if (i == cones / 2) vent = top;
+                            at = at, radius = Range(rng, 0.09f, 0.14f) * size, height = h * Range(rng, 0.1f, 0.2f), top = 0.035f * size,
+                            profile = 1.1f, ridge = 0.1f, rough = 0.4f, crater = Crater.Lava, craterDepth = 0.2f,
+                        });
+                        if (i == cones / 2) main = cone;
                         rift.Add(at);
                     }
-                    var side = Quaternion.Euler(0f, turn, 0f) * Vector3.forward;
-                    // The rift between the cones: a crooked crack of uneven width, mostly dark crust
-                    // with lava glowing only in a few gaps, and dark spatter heaped along its lips.
-                    for (int i = 0; i + 1 < rift.Count; i++)
+                    var side = Dir(turn * Mathf.Deg2Rad);
+                    var length = Along(1f, 0f).normalized;
+                    for (int i = rng.Next(3, 5); i > 0; i--)
                     {
-                        const int steps = 6;
-                        var prev = rift[i];
-                        float prevW = 0.006f * size;
-                        for (int k = 1; k <= steps; k++)
+                        var from = rift[rng.Next(rift.Count)] + side * Range(rng, -0.02f, 0.02f) * size;
+                        var dir = side * (rng.NextDouble() < 0.5 ? -1f : 1f) + length * Range(rng, -0.5f, 0.5f);
+                        field.AddFlow(from, dir, Range(rng, 0.16f, 0.32f) * size, Range(rng, 0.05f, 0.08f) * size, false);
+                    }
+                    after.Add(() =>
+                    {
+                        // the rift between the cones: a crooked crack of uneven width, mostly dark crust
+                        // with lava glowing in a few gaps, spatter heaped along its lips
+                        var side3 = new Vector3(side.x, 0f, side.y);
+                        Vector3 On(Vector2 p) => new(p.x, field.HeightAt(p), p.y);
+                        for (int i = 0; i + 1 < rift.Count; i++)
                         {
-                            float t = k / (float)steps;
-                            var next = Vector3.Lerp(rift[i], rift[i + 1], t);
-                            if (k < steps) next += side * Range(rng, -0.025f, 0.025f) * size;     // zigzag
-                            next.y = GroundY(next);
-                            float w = k < steps ? Range(rng, 0.004f, 0.016f) * size : 0.006f * size; // narrow and uneven
-                            var lift = Vector3.up * 0.004f * size;
-                            bool glowing = rng.NextDouble() < 0.35;
-                            var color = glowing ? Lava * Range(rng, 0.8f, 1.05f) : Color.Lerp(LavaCool, Basalt, Range(rng, 0.5f, 0.9f));
-                            b.AddQuad(prev - side * prevW + lift, prev + side * prevW + lift, next + side * w + lift, next - side * w + lift,
-                                      color, (prev + next) * 0.5f - Vector3.up);
-                            // spatter ramparts along both lips
-                            if (rng.NextDouble() < 0.7)
+                            const int steps = 6;
+                            var prev = rift[i];
+                            float prevW = 0.006f * size;
+                            for (int k = 1; k <= steps; k++)
                             {
-                                var lip = (prev + next) * 0.5f + side * (w + 0.012f * size) * (rng.NextDouble() < 0.5 ? -1f : 1f);
-                                lip.y = GroundY(lip);
-                                AddBlob(b, rng, lip, size * Range(rng, 0.012f, 0.022f), 0.5f, 0, Shade(rng, Scoria * 0.7f, 0.1f), angular: true);
+                                float t = k / (float)steps;
+                                var next = Vector2.Lerp(rift[i], rift[i + 1], t);
+                                if (k < steps) next += side * Range(rng, -0.025f, 0.025f) * size;
+                                float w = k < steps ? Range(rng, 0.004f, 0.016f) * size : 0.006f * size;
+                                var lift = Vector3.up * 0.005f * size;
+                                bool glowing = rng.NextDouble() < 0.35;
+                                var color = glowing ? Lava * Range(rng, 0.8f, 1.05f) : Color.Lerp(LavaCool, Basalt, Range(rng, 0.5f, 0.9f));
+                                Vector3 a = On(prev), c = On(next);
+                                b.AddQuad(a - side3 * prevW + lift, a + side3 * prevW + lift, c + side3 * w + lift, c - side3 * w + lift,
+                                          color, (a + c) * 0.5f - Vector3.up);
+                                if (rng.NextDouble() < 0.4)
+                                {
+                                    var lip = (prev + next) * 0.5f + side * (w + 0.012f * size) * (rng.NextDouble() < 0.5 ? -1f : 1f);
+                                    AddBlob(b, rng, On(lip), size * Range(rng, 0.01f, 0.018f), 0.5f, 0, Shade(rng, Scoria * 0.7f, 0.1f), angular: true);
+                                }
+                                prev = next;
+                                prevW = w;
                             }
-                            prev = next;
-                            prevW = w;
                         }
-                    }
-                    // fresh black lava spread out on both sides of the rift
-                    for (int i = 0; i < 14; i++)
-                    {
-                        var p = rift[rng.Next(rift.Count)] + side * Range(rng, 0.06f, 0.3f) * (rng.NextDouble() < 0.5 ? -1f : 1f)
-                              + Quaternion.Euler(0f, turn, 0f) * Vector3.right * Range(rng, -0.08f, 0.08f) * size;
-                        p.y = GroundY(p);
-                        AddBlob(b, rng, p, size * Range(rng, 0.06f, 0.1f), 0.15f, 0, rng.NextDouble() < 0.2 ? LavaCool : Shade(rng, Basalt, 0.08f), angular: true);
-                    }
+                    });
                     break;
                 }
 
-                default: // Strato
-                    vent = AddVolcanoCone(b, rng, size, new Cone
+                default: // Strato: a steep concave cone, lava lake, lava down the gullies, a side cone
+                {
+                    main = field.Add(new Peak
                     {
-                        radius = 0.78f * size, height = h, top = 0.13f * size, sides = 96, rings = 24, gullies = rng.Next(16, 24),
-                        streams = rng.Next(1, 3), streamReach = 0.4f, parasite = true, blocks = 20,
-                    }, groundAt);
+                        radius = 0.78f * size, height = h, top = 0.12f * size, profile = 1.7f, ridge = 0.2f, gullies = rng.Next(16, 24),
+                        crater = Crater.Lava, craterDepth = 0.12f, craterInset = 0.6f, streams = rng.Next(1, 3), streamReach = 0.45f,
+                    });
+                    var pc = main.at + Dir(Range(rng, 0f, Mathf.PI * 2f)) * main.radius * 0.6f;
+                    field.Add(new Peak
+                    {
+                        at = pc, baseY = field.PeakHeight(main, pc) - 0.01f * size, radius = 0.13f * size, height = 0.12f * size, top = 0.035f * size,
+                        profile = 1.2f, ridge = 0.1f, rough = 0.4f, crater = Crater.Dry, craterDepth = 0.35f,
+                    });
                     break;
+                }
             }
 
+            field.Build(b);
+            foreach (var add in after) add();
             if (boulders)
                 foreach (var p in Scatter(rng, rng.Next(3, 6), 0.7f * size, 0.08f * size, new List<Vector2>()))
                     if (p.magnitude > 0.55f * size)
-                    {
-                        var at = new Vector3(p.x, 0f, p.y);
-                        at.y = GroundY(at);
-                        AddRock(b, rng, at, size * Range(rng, 0.03f, 0.05f), Basalt);
-                    }
+                        AddRock(b, rng, new Vector3(p.x, field.HeightAt(p), p.y), size * Range(rng, 0.025f, 0.04f), ConeRock);
 
             var mesh = b.ToMesh("Volcano");
-            RegisterVent(mesh, vent);
+            RegisterVent(mesh, field.Vent(main));
             return mesh;
         }
     }
