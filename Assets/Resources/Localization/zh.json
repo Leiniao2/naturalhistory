@@ -46241,8 +46241,8 @@
    "v": "在{0}不消耗 EP 维护费"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Only high fliers take to the open sky: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
-   "v": "天空层从三叠纪第一批翼龙出现时开放：在此之前，任何动物都到不了开阔的天空和山顶。只有高飞者才能进入开阔的天空：鸟、翼龙、蝙蝠，以及借高空风迁飞的昆虫，比如黑脉金斑蝶。其他昆虫只在贴近地面和植物的低处飞行，留在地表层。"
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "天空层从三叠纪第一批翼龙出现时开放：在此之前，任何动物都到不了开阔的天空和山顶。鸟、翼龙、蝙蝠、滑翔动物，以及借高空风迁飞的昆虫（比如黑脉金斑蝶）可以在天空中自由飞行。其他会飞的昆虫也能升上天空，但只能随风飘荡：在天上不能移动，回合结束时还在天上的会失去一半 HP。"
   },
   {
    "k": "your side",
@@ -46269,8 +46269,8 @@
    "v": "你的动物可以提前一个时代登陆，从奥陶纪开始；志留纪最早的陆生动物（以及通往它们的物种）你也可以提前一个时代进化或再现。"
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
-   "v": "你的动物可以提前一个时代进入天空层（开阔天空和山顶），从二叠纪开始；三叠纪最早的翼龙（以及通往它们的物种）你也可以提前一个时代进化或再现。"
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "你的动物提前一个时期进入天空层（开阔天空和山顶），从二叠纪开始，那正是第一批滑翔爬行动物飞上天空的时候。"
   },
   {
    "k": "EP {0}: next turn {1}",
@@ -46723,6 +46723,18 @@
   {
    "k": "Rivals",
    "v": "对手"
+  },
+  {
+   "k": "Your {0} was blown about the sky and lost half its HP",
+   "v": "你的{0}在天上被风吹得东倒西歪，失去了一半 HP"
+  },
+  {
+   "k": "Your {0} was blown away in the sky",
+   "v": "你的{0}被风卷走，死在了天上"
+  },
+  {
+   "k": "The way there: {0} steps",
+   "v": "进化之路：还差 {0} 步"
   }
  ]
 }

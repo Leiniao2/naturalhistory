@@ -42033,8 +42033,8 @@
    "v": "Sin mantenimiento de EP en {0}"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Only high fliers take to the open sky: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
-   "v": "La capa del cielo se abre en el Triásico, con los primeros pterosaurios: antes, ningún animal llega al cielo abierto ni a las cumbres. Solo los voladores de altura suben al cielo abierto: aves, pterosaurios, murciélagos e insectos que migran con los vientos altos, como la mariposa monarca. Los demás insectos vuelan bajo, cerca del suelo y las plantas, y se quedan en la superficie."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "La capa del cielo se abre en el Triásico, con los primeros pterosaurios: antes, ningún animal llega al cielo abierto ni a las cumbres. Aves, pterosaurios, murciélagos, planeadores e insectos que migran con los vientos altos, como la mariposa monarca, vuelan allí libremente. Los demás insectos voladores también pueden subir, pero solo van a la deriva: no pueden moverse allí arriba, y el que siga en el cielo al acabar el turno pierde la mitad de sus PV."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -42081,8 +42081,8 @@
    "v": "Tus animales pueden salir a tierra un periodo antes, desde el Ordovícico, y puedes evolucionar o recuperar los primeros animales terrestres del Silúrico (y las especies que llevan a ellos) un periodo antes."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
-   "v": "Tus animales llegan a la capa del cielo (el cielo abierto y las cumbres) un periodo antes, desde el Pérmico, y puedes evolucionar o recuperar los primeros pterosaurios del Triásico (y las especies que llevan a ellos) un periodo antes."
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "Tus animales llegan a la capa del cielo (el cielo abierto y las cumbres) un periodo antes, desde el Pérmico, cuando los primeros reptiles planeadores alzaron el vuelo."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
@@ -43135,6 +43135,18 @@
   {
    "k": "Rivals",
    "v": "Rivales"
+  },
+  {
+   "k": "Your {0} was blown about the sky and lost half its HP",
+   "v": "Tu {0} fue zarandeado por el viento en el cielo y perdió la mitad de sus PV"
+  },
+  {
+   "k": "Your {0} was blown away in the sky",
+   "v": "Tu {0} fue arrastrado por el viento en el cielo"
+  },
+  {
+   "k": "The way there: {0} steps",
+   "v": "El camino hasta allí: {0} pasos"
   }
  ]
 }

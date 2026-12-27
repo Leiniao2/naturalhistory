@@ -13084,6 +13084,1154 @@
   {
    "id": "morpho_menelaus",
    "taxon": "Nymphalidae"
+  },
+  {
+   "id": "praelepas_jaworskii",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "pollicipes_pollicipes",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "lepas_anatifera",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "semibalanus_balanoides",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "chelonibia_testudinaria",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "coronula_diadema",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "anelasma_squalicola",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "sacculina_carcini",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "trypetesa_lampas",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "calanus_finmarchicus",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "lernaea_cyprinacea",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "pennella_balaenopterae",
+   "taxon": "Multicrustacea"
+  },
+  {
+   "id": "ursavus_elmensis",
+   "taxon": "Ursidae"
+  },
+  {
+   "id": "ailurarctos_lufengensis",
+   "taxon": "Ursidae"
+  },
+  {
+   "id": "agriotherium_africanum",
+   "taxon": "Ursidae"
+  },
+  {
+   "id": "pseudaelurus_quadridentatus",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "megantereon_cultridens",
+   "taxon": "Felidae"
+  },
+  {
+   "id": "homotherium_latidens",
+   "taxon": "Felidae"
+  },
+  {
+   "id": "dinofelis_barlowi",
+   "taxon": "Felidae"
+  },
+  {
+   "id": "megalictis_ferox",
+   "taxon": "Mustelidae"
+  },
+  {
+   "id": "ekorus_ekakeran",
+   "taxon": "Mustelidae"
+  },
+  {
+   "id": "gulo_gulo",
+   "taxon": "Mustelidae"
+  },
+  {
+   "id": "meles_meles",
+   "taxon": "Mustelidae"
+  },
+  {
+   "id": "hesperocyon_gregarius",
+   "taxon": "Canidae"
+  },
+  {
+   "id": "proailurus_lemanensis",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "ictitherium_viverrinum",
+   "taxon": "Hyaenidae"
+  },
+  {
+   "id": "physeter_macrocephalus",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "remingtonocetus_harudiensis",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "protocetus_atavus",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "maiacetus_inuus",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "georgiacetus_vogtlensis",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "simocetus_rayi",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "eurhinodelphis_cocheuteuxi",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "zygophyseter_varolai",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "mystacodon_selenensis",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "janjucetus_hunderi",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "llanocetus_denticrenatus",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "coronodon_havensteini",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "aetiocetus_weltoni",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "mammalodon_colliveri",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "cetotherium_rathkii",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "eubalaena_glacialis",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "antedon_bifida",
+   "taxon": "Crinoidea"
+  },
+  {
+   "id": "neocrinus_decorus",
+   "taxon": "Crinoidea"
+  },
+  {
+   "id": "metacrinus_rotundus",
+   "taxon": "Crinoidea"
+  },
+  {
+   "id": "miocidaris_keyserlingi",
+   "taxon": "Echinodermata"
+  },
+  {
+   "id": "hemicidaris_intermedia",
+   "taxon": "Echinodermata"
+  },
+  {
+   "id": "diadema_antillarum",
+   "taxon": "Echinodermata"
+  },
+  {
+   "id": "colobocentrotus_atratus",
+   "taxon": "Echinodermata"
+  },
+  {
+   "id": "dendraster_excentricus",
+   "taxon": "Echinodermata"
+  },
+  {
+   "id": "sollasina_cthulhu",
+   "taxon": "Echinodermata"
+  },
+  {
+   "id": "palaeocucumaria_hunsrueckiana",
+   "taxon": "Holothuriidae"
+  },
+  {
+   "id": "scotoplanes_globosa",
+   "taxon": "Holothuriidae"
+  },
+  {
+   "id": "enypniastes_eximia",
+   "taxon": "Holothuriidae"
+  },
+  {
+   "id": "cucumaria_frondosa",
+   "taxon": "Holothuriidae"
+  },
+  {
+   "id": "asterias_rubens",
+   "taxon": "Asteroidea"
+  },
+  {
+   "id": "pisaster_ochraceus",
+   "taxon": "Asteroidea"
+  },
+  {
+   "id": "acanthaster_planci",
+   "taxon": "Asteroidea"
+  },
+  {
+   "id": "ophiocoma_wendtii",
+   "taxon": "Ophiuroidea"
+  },
+  {
+   "id": "gorgonocephalus_arcticus",
+   "taxon": "Ophiuroidea"
+  },
+  {
+   "id": "andinichthys_bolivianensis",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "hypostomus_plecostomus",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "vandellia_cirrhosa",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "clarias_batrachus",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "silurus_glanis",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "malapterurus_electricus",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "synodontis_nigriventris",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "carassius_auratus",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "cyprinus_carpio",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "hypophthalmichthys_molitrix",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "ctenopharyngodon_idella",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "misgurnus_anguillicaudatus",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "rhodeus_ocellatus",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "catostomus_commersonii",
+   "taxon": "Ostariophysi"
+  },
+  {
+   "id": "latimeria_chalumnae",
+   "taxon": "Coelacanthiformes"
+  },
+  {
+   "id": "protopterus_annectens",
+   "taxon": "Dipnoi"
+  },
+  {
+   "id": "polypterus_senegalus",
+   "taxon": "Actinopterygii"
+  },
+  {
+   "id": "petromyzon_marinus",
+   "taxon": "Chordata"
+  },
+  {
+   "id": "orrorin_tugenensis",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "australopithecus_africanus",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "paranthropus_boisei",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "paranthropus_robustus",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "homo_habilis",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "homo_erectus",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "homo_heidelbergensis",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "homo_floresiensis",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "homo_naledi",
+   "taxon": "Hominidae"
+  },
+  {
+   "id": "pan_paniscus",
+   "taxon": "Primates"
+  },
+  {
+   "id": "gorilla_gorilla",
+   "taxon": "Primates"
+  },
+  {
+   "id": "oreopithecus_bambolii",
+   "taxon": "Primates"
+  },
+  {
+   "id": "dryopithecus_fontani",
+   "taxon": "Primates"
+  },
+  {
+   "id": "gigantopithecus_blacki",
+   "taxon": "Primates"
+  },
+  {
+   "id": "platypterygius_australis",
+   "taxon": "Ichthyosauria"
+  },
+  {
+   "id": "chaohusaurus_geishanensis",
+   "taxon": "Ichthyosauriformes"
+  },
+  {
+   "id": "utatsusaurus_hataii",
+   "taxon": "Ichthyosauria"
+  },
+  {
+   "id": "shastasaurus_pacificus",
+   "taxon": "Ichthyosauria"
+  },
+  {
+   "id": "platecarpus_tympaniticus",
+   "taxon": "Mosasauridae"
+  },
+  {
+   "id": "clidastes_propython",
+   "taxon": "Mosasauridae"
+  },
+  {
+   "id": "globidens_dakotensis",
+   "taxon": "Mosasauridae"
+  },
+  {
+   "id": "plotosaurus_bennisoni",
+   "taxon": "Mosasauridae"
+  },
+  {
+   "id": "tethysaurus_nopcsai",
+   "taxon": "Mosasauridae"
+  },
+  {
+   "id": "dallasaurus_turneri",
+   "taxon": "Mosasauridae"
+  },
+  {
+   "id": "pistosaurus_longaevus",
+   "taxon": "Sauropterygia"
+  },
+  {
+   "id": "thalassiodracon_hawkinsii",
+   "taxon": "Plesiosauria"
+  },
+  {
+   "id": "rhomaleosaurus_cramptoni",
+   "taxon": "Plesiosauria"
+  },
+  {
+   "id": "sphenodon_punctatus",
+   "taxon": "Rhynchocephalia"
+  },
+  {
+   "id": "puijila_darwini",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "enaliarctos_mealsi",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "imagotaria_downsi",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "pontolis_magnus",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "odobenus_rosmarus",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "zalophus_californianus",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "arctocephalus_pusillus",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "mirounga_leonina",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "leptonychotes_weddellii",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "lobodon_carcinophaga",
+   "taxon": "Carnivora"
+  },
+  {
+   "id": "dugong_dugon",
+   "taxon": "Sirenia"
+  },
+  {
+   "id": "hydrodamalis_gigas",
+   "taxon": "Sirenia"
+  },
+  {
+   "id": "halitherium_schinzii",
+   "taxon": "Sirenia"
+  },
+  {
+   "id": "protosiren_fraasi",
+   "taxon": "Sirenia"
+  },
+  {
+   "id": "sobrarbesiren_cardieli",
+   "taxon": "Sirenia"
+  },
+  {
+   "id": "prorastomus_sirenoides",
+   "taxon": "Sirenia"
+  },
+  {
+   "id": "trichechus_inunguis",
+   "taxon": "Sirenia"
+  },
+  {
+   "id": "archicebus_achilles",
+   "taxon": "Primates"
+  },
+  {
+   "id": "eosimias_sinensis",
+   "taxon": "Primates"
+  },
+  {
+   "id": "carlito_syrichta",
+   "taxon": "Primates"
+  },
+  {
+   "id": "macaca_fuscata",
+   "taxon": "Primates"
+  },
+  {
+   "id": "hylobates_lar",
+   "taxon": "Primates"
+  },
+  {
+   "id": "cebuella_pygmaea",
+   "taxon": "Primates"
+  },
+  {
+   "id": "microcebus_berthae",
+   "taxon": "Primates"
+  },
+  {
+   "id": "lemur_catta",
+   "taxon": "Primates"
+  },
+  {
+   "id": "daubentonia_madagascariensis",
+   "taxon": "Primates"
+  },
+  {
+   "id": "prolemur_simus",
+   "taxon": "Primates"
+  },
+  {
+   "id": "archaeolemur_majori",
+   "taxon": "Primates"
+  },
+  {
+   "id": "palaeopropithecus_ingens",
+   "taxon": "Primates"
+  },
+  {
+   "id": "megaladapis_edwardsi",
+   "taxon": "Primates"
+  },
+  {
+   "id": "archaeoindris_fontoynontii",
+   "taxon": "Primates"
+  },
+  {
+   "id": "eritherium_azzouzorum",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "phosphatherium_escuilliei",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "daouitherium_rebouli",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "numidotherium_koholense",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "barytherium_grave",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "mammut_americanum",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "stegodon_zdanskyi",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "palaeoloxodon_namadicus",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "elephas_maximus",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "loxodonta_cyclotis",
+   "taxon": "Proboscidea"
+  },
+  {
+   "id": "procavia_capensis",
+   "taxon": "Afrotheria"
+  },
+  {
+   "id": "titanohyrax_ultimus",
+   "taxon": "Afrotheria"
+  },
+  {
+   "id": "orycteropus_afer",
+   "taxon": "Afrotheria"
+  },
+  {
+   "id": "chrysochloris_asiatica",
+   "taxon": "Afrotheria"
+  },
+  {
+   "id": "tenrec_ecaudatus",
+   "taxon": "Afrotheria"
+  },
+  {
+   "id": "elephantulus_myurus",
+   "taxon": "Afrotheria"
+  },
+  {
+   "id": "grauvogelia_arzvilleriana",
+   "taxon": "Diptera"
+  },
+  {
+   "id": "cochliomyia_hominivorax",
+   "taxon": "Diptera"
+  },
+  {
+   "id": "periplaneta_americana",
+   "taxon": "Blattodea"
+  },
+  {
+   "id": "cryptocercus_punctulatus",
+   "taxon": "Blattodea"
+  },
+  {
+   "id": "meiatermes_bertrani",
+   "taxon": "Blattodea"
+  },
+  {
+   "id": "cyphomyrmex_rimosus",
+   "taxon": "Formicidae"
+  },
+  {
+   "id": "juracimbrophlebia_ginkgofolia",
+   "taxon": "Mecoptera"
+  },
+  {
+   "id": "varroa_destructor",
+   "taxon": "Arachnida"
+  },
+  {
+   "id": "hogna_carolinensis",
+   "taxon": "Araneomorphae"
+  },
+  {
+   "id": "atypus_affinis",
+   "taxon": "Avicularioidea"
+  },
+  {
+   "id": "agelena_labyrinthica",
+   "taxon": "Araneomorphae"
+  },
+  {
+   "id": "deinopis_subrufa",
+   "taxon": "Araneomorphae"
+  },
+  {
+   "id": "mastophora_hutchinsoni",
+   "taxon": "Araneae"
+  },
+  {
+   "id": "scytodes_thoracica",
+   "taxon": "Araneomorphae"
+  },
+  {
+   "id": "waimanu_manneringi",
+   "taxon": "Spheniscidae"
+  },
+  {
+   "id": "crossvallia_unienwillia",
+   "taxon": "Spheniscidae"
+  },
+  {
+   "id": "palaeeudyptes_klekowskii",
+   "taxon": "Spheniscidae"
+  },
+  {
+   "id": "kairuku_waitaki",
+   "taxon": "Spheniscidae"
+  },
+  {
+   "id": "dromaius_novaehollandiae",
+   "taxon": "Casuariiformes"
+  },
+  {
+   "id": "rhea_americana",
+   "taxon": "Palaeognathae"
+  },
+  {
+   "id": "eudromia_elegans",
+   "taxon": "Palaeognathae"
+  },
+  {
+   "id": "palaeotis_weigelti",
+   "taxon": "Palaeognathae"
+  },
+  {
+   "id": "pachystruthio_dmanisensis",
+   "taxon": "Struthionidae"
+  },
+  {
+   "id": "garganornis_ballmanni",
+   "taxon": "Anseriformes"
+  },
+  {
+   "id": "stephanoaetus_mahery",
+   "taxon": "Accipitridae"
+  },
+  {
+   "id": "nautilus_pompilius",
+   "taxon": "Cephalopoda"
+  },
+  {
+   "id": "allonautilus_scrobiculatus",
+   "taxon": "Cephalopoda"
+  },
+  {
+   "id": "cenoceras_urii",
+   "taxon": "Cephalopoda"
+  },
+  {
+   "id": "eutrephoceras_dekayi",
+   "taxon": "Cephalopoda"
+  },
+  {
+   "id": "phylloceras_heterophyllum",
+   "taxon": "Ammonoidea"
+  },
+  {
+   "id": "lytoceras_fimbriatum",
+   "taxon": "Ammonoidea"
+  },
+  {
+   "id": "passaloteuthis_bisulcata",
+   "taxon": "Belemnoidea"
+  },
+  {
+   "id": "hibolithes_hastatus",
+   "taxon": "Belemnoidea"
+  },
+  {
+   "id": "naefia_neogaiea",
+   "taxon": "Belemnoidea"
+  },
+  {
+   "id": "spirula_spirula",
+   "taxon": "Architeuthidae"
+  },
+  {
+   "id": "vampyroteuthis_infernalis",
+   "taxon": "Vampyropoda"
+  },
+  {
+   "id": "opisthoteuthis_californiana",
+   "taxon": "Octopoda"
+  },
+  {
+   "id": "tremoctopus_violaceus",
+   "taxon": "Octopoda"
+  },
+  {
+   "id": "argonauta_argo",
+   "taxon": "Octopoda"
+  },
+  {
+   "id": "thaumoctopus_mimicus",
+   "taxon": "Octopoda"
+  },
+  {
+   "id": "haboroteuthis_poseidon",
+   "taxon": "Architeuthidae"
+  },
+  {
+   "id": "trichoplax_adhaerens",
+   "taxon": "Metazoa"
+  },
+  {
+   "id": "otavia_antiqua",
+   "taxon": "Porifera"
+  },
+  {
+   "id": "aurelia_aurita",
+   "taxon": "Medusozoa"
+  },
+  {
+   "id": "pelagia_noctiluca",
+   "taxon": "Medusozoa"
+  },
+  {
+   "id": "turritopsis_dohrnii",
+   "taxon": "Medusozoa"
+  },
+  {
+   "id": "hydra_vulgaris",
+   "taxon": "Medusozoa"
+  },
+  {
+   "id": "velella_velella",
+   "taxon": "Physaliidae"
+  },
+  {
+   "id": "praya_dubia",
+   "taxon": "Physaliidae"
+  },
+  {
+   "id": "euplectella_aspergillum",
+   "taxon": "Porifera"
+  },
+  {
+   "id": "chondrocladia_lyra",
+   "taxon": "Demospongiae"
+  },
+  {
+   "id": "clathrina_clathrus",
+   "taxon": "Porifera"
+  },
+  {
+   "id": "heliopora_coerulea",
+   "taxon": "Anthozoa"
+  },
+  {
+   "id": "gorgonia_ventalina",
+   "taxon": "Anthozoa"
+  },
+  {
+   "id": "michelinia_vesiculosa",
+   "taxon": "Tabulata"
+  },
+  {
+   "id": "microdocodon_gracilis",
+   "taxon": "Cynodontia"
+  },
+  {
+   "id": "arboroharamiya_jenkinsi",
+   "taxon": "Cynodontia"
+  },
+  {
+   "id": "haramiyavia_clemmenseni",
+   "taxon": "Cynodontia"
+  },
+  {
+   "id": "eomaia_scansoria",
+   "taxon": "Theria"
+  },
+  {
+   "id": "onychonycteris_finneyi",
+   "taxon": "Chiroptera"
+  },
+  {
+   "id": "pteropus_vampyrus",
+   "taxon": "Chiroptera"
+  },
+  {
+   "id": "rhinolophus_ferrumequinum",
+   "taxon": "Chiroptera"
+  },
+  {
+   "id": "eomanis_waldi",
+   "taxon": "Pholidota"
+  },
+  {
+   "id": "patriomanis_americana",
+   "taxon": "Pholidota"
+  },
+  {
+   "id": "manis_palaeojavanica",
+   "taxon": "Pholidota"
+  },
+  {
+   "id": "cathaymyrus_diadexus",
+   "taxon": "Chordata"
+  },
+  {
+   "id": "shankouclava_shankouense",
+   "taxon": "Chordata"
+  },
+  {
+   "id": "saccorhytus_coronarius",
+   "taxon": "Metazoa"
+  },
+  {
+   "id": "tamisiocaris_borealis",
+   "taxon": "Radiodonta"
+  },
+  {
+   "id": "peytoia_nathorsti",
+   "taxon": "Radiodonta"
+  },
+  {
+   "id": "jianshanopodia_decora",
+   "taxon": "Panarthropoda"
+  },
+  {
+   "id": "timorebestia_koprii",
+   "taxon": "Sagittoidea"
+  },
+  {
+   "id": "amiskwia_sagittiformis",
+   "taxon": "Sagittoidea"
+  },
+  {
+   "id": "herpetogaster_collinsi",
+   "taxon": "Hemichordata"
+  },
+  {
+   "id": "orthotheca_suavis",
+   "taxon": "Hyolithidae"
+  },
+  {
+   "id": "retiolites_geinitzianus",
+   "taxon": "Graptoloidea"
+  },
+  {
+   "id": "didinium_nasutum",
+   "taxon": "Parameciidae"
+  },
+  {
+   "id": "lacrymaria_olor",
+   "taxon": "Parameciidae"
+  },
+  {
+   "id": "stentor_coeruleus",
+   "taxon": "Parameciidae"
+  },
+  {
+   "id": "mesodinium_rubrum",
+   "taxon": "Parameciidae"
+  },
+  {
+   "id": "noctiluca_scintillans",
+   "taxon": "Alveolata"
+  },
+  {
+   "id": "erythropsidinium_agile",
+   "taxon": "Alveolata"
+  },
+  {
+   "id": "syringammina_fragilissima",
+   "taxon": "Foraminifera"
+  },
+  {
+   "id": "paleopsilopterus_itaboraiensis",
+   "taxon": "Phorusrhacidae"
+  },
+  {
+   "id": "titanis_walleri",
+   "taxon": "Phorusrhacidae"
+  },
+  {
+   "id": "cariama_cristata",
+   "taxon": "Cariamiformes"
+  },
+  {
+   "id": "astrapotherium_magnum",
+   "taxon": "Placentalia"
+  },
+  {
+   "id": "borhyaena_tuberata",
+   "taxon": "Thylacosmilidae"
+  },
+  {
+   "id": "proborhyaena_gigantea",
+   "taxon": "Thylacosmilidae"
+  },
+  {
+   "id": "didelphis_marsupialis",
+   "taxon": "Australidelphia"
+  },
+  {
+   "id": "dromiciops_gliroides",
+   "taxon": "Australidelphia"
+  },
+  {
+   "id": "mylodon_darwinii",
+   "taxon": "Pilosa"
+  },
+  {
+   "id": "glossotherium_robustum",
+   "taxon": "Pilosa"
+  },
+  {
+   "id": "scelidotherium_leptocephalum",
+   "taxon": "Pilosa"
+  },
+  {
+   "id": "hapalops_elongatus",
+   "taxon": "Pilosa"
+  },
+  {
+   "id": "tolypeutes_matacus",
+   "taxon": "Peltephilidae"
+  },
+  {
+   "id": "dasypus_novemcinctus",
+   "taxon": "Peltephilidae"
+  },
+  {
+   "id": "myrmecophaga_tridactyla",
+   "taxon": "Pilosa"
+  },
+  {
+   "id": "haasiophis_terrasanctus",
+   "taxon": "Squamata"
+  },
+  {
+   "id": "bellairsia_gracilis",
+   "taxon": "Squamata"
+  },
+  {
+   "id": "gekko_gecko",
+   "taxon": "Squamata"
+  },
+  {
+   "id": "draco_volans",
+   "taxon": "Squamata"
+  },
+  {
+   "id": "varanus_priscus",
+   "taxon": "Squamata"
+  },
+  {
+   "id": "ouroborus_cataphractus",
+   "taxon": "Squamata"
+  },
+  {
+   "id": "chamaeleo_caroliquarti",
+   "taxon": "Chamaeleonidae"
+  },
+  {
+   "id": "brookesia_micra",
+   "taxon": "Chamaeleonidae"
+  },
+  {
+   "id": "amphisbaena_alba",
+   "taxon": "Squamata"
+  },
+  {
+   "id": "diacodexis_pakistanensis",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "protylopus_petersoni",
+   "taxon": "Camelidae"
+  },
+  {
+   "id": "poebrotherium_wilsoni",
+   "taxon": "Camelidae"
+  },
+  {
+   "id": "oxydactylus_longipes",
+   "taxon": "Camelidae"
+  },
+  {
+   "id": "hemiauchenia_macrocephala",
+   "taxon": "Camelidae"
+  },
+  {
+   "id": "camelops_hesternus",
+   "taxon": "Camelidae"
+  },
+  {
+   "id": "archaeomeryx_optatus",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "eotragus_sansaniensis",
+   "taxon": "Bovidae"
+  },
+  {
+   "id": "bos_primigenius",
+   "taxon": "Bovidae"
+  },
+  {
+   "id": "ovis_canadensis",
+   "taxon": "Bovidae"
+  },
+  {
+   "id": "hydropotes_inermis",
+   "taxon": "Artiodactyla"
+  },
+  {
+   "id": "canthumeryx_sirtensis",
+   "taxon": "Giraffidae"
+  },
+  {
+   "id": "discokeryx_xiezhi",
+   "taxon": "Giraffidae"
+  },
+  {
+   "id": "prolibytherium_magnieri",
+   "taxon": "Giraffidae"
+  },
+  {
+   "id": "bohlinia_attica",
+   "taxon": "Giraffidae"
+  },
+  {
+   "id": "okapia_johnstoni",
+   "taxon": "Giraffidae"
+  },
+  {
+   "id": "dinohippus_mexicanus",
+   "taxon": "Equidae"
+  },
+  {
+   "id": "hippidion_principale",
+   "taxon": "Equidae"
+  },
+  {
+   "id": "equus_przewalskii",
+   "taxon": "Equidae"
+  },
+  {
+   "id": "moropus_elatus",
+   "taxon": "Chalicotheriidae"
+  },
+  {
+   "id": "ancylotherium_pentelicum",
+   "taxon": "Chalicotheriidae"
+  },
+  {
+   "id": "metamynodon_planifrons",
+   "taxon": "Perissodactyla"
+  },
+  {
+   "id": "ceratotherium_simum",
+   "taxon": "Perissodactyla"
+  },
+  {
+   "id": "rhinoceros_unicornis",
+   "taxon": "Perissodactyla"
+  },
+  {
+   "id": "dicerorhinus_sumatrensis",
+   "taxon": "Perissodactyla"
+  },
+  {
+   "id": "tapirus_indicus",
+   "taxon": "Perissodactyla"
+  },
+  {
+   "id": "tapirus_polkensis",
+   "taxon": "Perissodactyla"
   }
  ]
 }

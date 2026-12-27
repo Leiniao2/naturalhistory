@@ -3688,3 +3688,75 @@
     border-color: rgb(240, 210, 110);
     border-left-width: 3px;
 }
+
+/* ---------- Victory panel cards (VictoryPanel): wonders, the way to Homo sapiens, the rivals' cradles ---------- */
+
+.victory-cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 4px 0 10px 0;
+}
+
+.victory-card {
+    width: 168px;
+    margin: 0 10px 10px 0;
+    padding: 6px;
+    border-width: 2px;
+    border-radius: 8px;
+    border-color: rgb(110, 98, 72);
+    background-color: rgb(34, 40, 34);
+}
+
+.victory-card-pic {
+    width: 152px;
+    height: 112px;
+    border-radius: 5px;
+    -unity-background-scale-mode: scale-and-crop;
+    background-color: rgb(20, 24, 20);
+}
+
+.victory-card-name {
+    margin-top: 5px;
+    font-size: 15px;
+    white-space: normal;
+    color: rgb(240, 232, 210);
+    -unity-font-style: bold;
+}
+
+.victory-card-sub {
+    font-size: 13px;
+    white-space: normal;
+    color: rgb(200, 190, 160);
+}
+
+.victory-card .victory-meter { margin-top: 4px; }
+
+/* yours: in colour with a gold edge; not yet: grey and faded */
+.victory-got {
+    border-color: rgb(226, 190, 100);
+    background-color: rgb(52, 74, 46);
+}
+
+.victory-missing .victory-card-pic {
+    -unity-background-image-tint-color: rgb(110, 110, 110);
+}
+
+.victory-missing { opacity: 0.72; }
+.victory-taken { opacity: 0.45; }
+.victory-card.selected { border-color: rgb(255, 225, 120); border-width: 3px; }
+.victory-card.victory-key .victory-card-name { color: rgb(255, 225, 140); }
+
+.victory-arrow {
+    font-size: 22px;
+    margin: 0 8px 10px -2px;
+    color: rgb(226, 196, 128);
+}
+
+.victory-section {
+    font-size: 16px;
+    margin-top: 6px;
+    color: rgb(226, 196, 128);
+}
+
+.victory-detail { margin-bottom: 8px; }

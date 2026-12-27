@@ -103,7 +103,7 @@ namespace NaturalHistory.UI
             var (col, row) = cell.Coordinates.ToOffsetCoordinates();
             if (!FogOfWar.IsExplored(cell)) // under the fog of war: nothing known yet
             {
-                tileTitle.text = $"{Loc.T("Unexplored")}  ·  ({col}, {row})";
+                tileTitle.text = $"{Loc.T("Unexplored")}";
                 tileZone.text  = "";
                 tileStats.text = Loc.T("Send an animal within sight of it to explore it.");
                 return;
@@ -121,7 +121,7 @@ namespace NaturalHistory.UI
             var landform = EraFlora.LandformName(cell.Feature);
             var terrainName = cell.Terrain != null ? Loc.T(EraFlora.DisplayName(cell.Terrain.kind)) : "?";
             if (cell.IsHighMountain) terrainName = Loc.T("High mountain"); // above the clouds (HexGrid.HighMountains)
-            tileTitle.text = $"{(landform != null ? $"{landform} ({terrainName})" : terrainName)}  ·  ({col}, {row})";
+            tileTitle.text = $"{(landform != null ? $"{landform} ({terrainName})" : terrainName)}";
             tileZone.text  = ""; // no climate zone: no rule uses it, and "Tropical rainforest" read as a second terrain beside "Rainforest"
             // Named species on the tile; otherwise a description (bare rock, reefs, oases…)
             var flora = cell.Plants.Count > 0 ? string.Join(", ", System.Linq.Enumerable.Select(cell.Plants, p => Loc.T(p.Label)))
@@ -148,7 +148,7 @@ namespace NaturalHistory.UI
         {
             var title = Loc.T(UnderView.FloorName(cell));
             if (UnderView.Name(cell.UnderFeature) is string feature) title += $", {Loc.T(feature)}";
-            tileTitle.text = $"{title}  ·  ({col}, {row})";
+            tileTitle.text = $"{title}";
             tileZone.text  = "";
             var underPlants = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Where(cell.UnderPlants, p => !UnderView.IsFloor(p)));
             var flora = underPlants.Count > 0 ? Loc.F("Plants: {0}", string.Join(", ", System.Linq.Enumerable.Select(underPlants, p => Loc.T(p.Label)))) : "";
@@ -160,7 +160,7 @@ namespace NaturalHistory.UI
         {
             var terrainName = cell.Terrain != null ? Loc.T(EraFlora.DisplayName(cell.Terrain.kind)) : "?";
             if (cell.IsHighMountain) terrainName = Loc.T("High mountain"); // above the clouds (HexGrid.HighMountains)
-            tileTitle.text = $"{Loc.F("Sky over {0}", terrainName)}  ·  ({col}, {row})";
+            tileTitle.text = $"{Loc.F("Sky over {0}", terrainName)}";
             tileZone.text  = "";
             tileStats.text = occupants.TrimStart('\n');
         }

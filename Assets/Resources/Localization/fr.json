@@ -42125,8 +42125,8 @@
    "v": "Pas d'entretien en EP sur {0}"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Only high fliers take to the open sky: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
-   "v": "La couche du ciel s'ouvre au Trias, avec les premiers ptérosaures : avant, aucun animal n'atteint le ciel ouvert ni les sommets. Seuls les grands voiliers gagnent le ciel ouvert : oiseaux, ptérosaures, chauves-souris et insectes qui migrent avec les vents d'altitude, comme le monarque. Les autres insectes volent bas, près du sol et des plantes, et restent en surface."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "La couche du ciel s'ouvre au Trias, avec les premiers ptérosaures : avant, aucun animal n'atteint le ciel ouvert ni les sommets. Oiseaux, ptérosaures, chauves-souris, planeurs et insectes qui migrent avec les vents d'altitude, comme le monarque, y volent librement. Les autres insectes volants peuvent aussi s'y élever, mais ne font que dériver : ils ne peuvent pas s'y déplacer, et celui qui est encore dans le ciel à la fin du tour perd la moitié de ses PV."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -42173,8 +42173,8 @@
    "v": "Tes animaux peuvent aller à terre une période plus tôt, dès l'Ordovicien, et tu peux faire évoluer ou revenir les premiers animaux terrestres du Silurien (et les espèces qui y mènent) une période en avance."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
-   "v": "Tes animaux atteignent la couche du ciel (le ciel ouvert et les sommets) une période plus tôt, dès le Permien, et tu peux faire évoluer ou revenir les premiers ptérosaures du Trias (et les espèces qui y mènent) une période en avance."
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "Tes animaux atteignent la couche du ciel (le ciel ouvert et les sommets) une période plus tôt, dès le Permien, quand les premiers reptiles planeurs prirent l'air."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
@@ -43227,6 +43227,18 @@
   {
    "k": "Rivals",
    "v": "Rivaux"
+  },
+  {
+   "k": "Your {0} was blown about the sky and lost half its HP",
+   "v": "Ton {0} a été ballotté par le vent dans le ciel et a perdu la moitié de ses PV"
+  },
+  {
+   "k": "Your {0} was blown away in the sky",
+   "v": "Ton {0} a été emporté par le vent dans le ciel"
+  },
+  {
+   "k": "The way there: {0} steps",
+   "v": "Le chemin : {0} étapes"
   }
  ]
 }

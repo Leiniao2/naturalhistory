@@ -42149,8 +42149,8 @@
    "v": "{0}에서는 EP 유지비가 들지 않는다"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Only high fliers take to the open sky: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
-   "v": "하늘 층은 트라이아스기 첫 익룡과 함께 열린다. 그 전에는 어떤 동물도 탁 트인 하늘이나 산꼭대기에 오를 수 없다. 탁 트인 하늘로는 높이 나는 동물만 오른다: 새, 익룡, 박쥐, 그리고 모나크나비처럼 높은 바람을 타고 이동하는 곤충. 다른 곤충은 땅과 식물 가까이 낮게 날며 지표에 머문다."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "하늘 층은 트라이아스기 첫 익룡과 함께 열린다. 그 전에는 어떤 동물도 탁 트인 하늘이나 산꼭대기에 오를 수 없다. 새, 익룡, 박쥐, 활공 동물, 그리고 모나크나비처럼 높은 바람을 타고 이동하는 곤충은 하늘을 자유롭게 난다. 다른 나는 곤충도 하늘로 오를 수 있지만 떠다닐 뿐이어서 움직일 수 없고, 턴이 끝날 때 아직 하늘에 있으면 HP의 절반을 잃는다."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -42193,8 +42193,8 @@
    "v": "내 동물은 한 시대 일찍 오르도비스기부터 육지에 오를 수 있고, 실루리아기 최초의 육상 동물(과 그에 이르는 종)을 한 시대 일찍 진화시키거나 되살릴 수 있다."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
-   "v": "내 동물은 한 시대 일찍 페름기부터 하늘 층(탁 트인 하늘과 산꼭대기)에 오를 수 있고, 트라이아스기 최초의 익룡(과 그에 이르는 종)을 한 시대 일찍 진화시키거나 되살릴 수 있다."
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "내 동물은 한 시대 일찍 페름기부터 하늘 층(탁 트인 하늘과 산꼭대기)에 오른다. 최초의 활공 파충류가 하늘로 나간 때다."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
@@ -46519,6 +46519,18 @@
   {
    "k": "Rivals",
    "v": "경쟁자"
+  },
+  {
+   "k": "Your {0} was blown about the sky and lost half its HP",
+   "v": "{0}이(가) 하늘에서 바람에 휩쓸려 HP의 절반을 잃었다"
+  },
+  {
+   "k": "Your {0} was blown away in the sky",
+   "v": "{0}이(가) 하늘에서 바람에 날려 갔다"
+  },
+  {
+   "k": "The way there: {0} steps",
+   "v": "그곳까지의 길: {0}단계"
   }
  ]
 }

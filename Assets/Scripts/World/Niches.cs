@@ -153,7 +153,7 @@ namespace NaturalHistory.World
             if (def == null || cell == null || (layer != MapLayer.Under && !UnderView.LandOpenFor(owner))) return null;
             return layer switch
             {
-                MapLayer.Sky when IsHighFlyer(def) && UnderView.SkyOpenFor(owner) && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface, owner) != null)
+                MapLayer.Sky when (IsFlyer(def) || IsGlider(def)) && UnderView.SkyOpenFor(owner) && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface, owner) != null)
                     => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when cell.IsWater && at == MapLayer.Under && IsSurfacer(def) => Niche.SeaSurface,
                 MapLayer.Under when !cell.IsWater && at == MapLayer.Surface && IsBurrower(def) => Niche.Underground,
@@ -176,7 +176,7 @@ namespace NaturalHistory.World
             return layer switch
             {
                 MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && (!UnderView.Blocks(cell.Under) || Bioworks.DugUnder(cell)) => Niche.Underground, // (an ant nest or warren digs through)
-                MapLayer.Sky when e.skyAccess && onSurface && !IsInsect(def) && UnderView.SkyOpenFor(g.Owner)
+                MapLayer.Sky when e.skyAccess && onSurface && UnderView.SkyOpenFor(g.Owner)
                     => cell.IsMountain ? Niche.Summit : Niche.Air,
                 MapLayer.Surface when e.shallowSea && ShallowSea(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,
                 _ => null,
@@ -197,9 +197,9 @@ namespace NaturalHistory.World
         public static bool IsFlyer(SpeciesDefinition def) =>
             HasTag(def, "Flyer") || StyleOf(def) is ColonyStyle.Soar or ColonyStyle.Swarm || Gene(def, "flight_capability") >= 0.4f;
 
-        // ... that fly high and far, so can rise into the sky layer: birds, pterosaurs and bats, and
-        // the insects that migrate on the high winds (HighMigrants). Other insects fly low, in the
-        // still air near the ground and plants, so they stay on the surface (flying there)
+        // ... that fly high and far: birds, pterosaurs and bats, and the insects that migrate on the
+        // high winds (HighMigrants). Other insects fly low, in the still air near the ground and
+        // plants: they can be carried up into the sky, but are only blown about there (WindBorne)
         public static bool IsHighFlyer(SpeciesDefinition def)
         {
             if (def == null || !IsFlyer(def)) return false;
@@ -211,6 +211,14 @@ namespace NaturalHistory.World
         private static readonly HashSet<string> HighMigrants = new() { "monarch_butterfly" };
 
         private static bool IsInsect(SpeciesDefinition def) => System.Linq.Enumerable.Contains(EvolutionData.TagsOf(def), "Insect") && !HighMigrants.Contains(def.id ?? "");
+
+        // Gliders (species.json mapGlide: weigeltisaurids, Icarosaurus, Volaticotherium, flying lizards): rise into the sky too
+        public static bool IsGlider(SpeciesDefinition def) => def != null && def.mapGlide;
+
+        // Up in the sky but only blown about there: insects (but the high-wind migrants) can rise into
+        // it, yet not move about in it, and end a turn there at half their HP (Combat.BeginTurn)
+        public static bool WindBorne(SpeciesDefinition def) => def != null && IsInsect(def);
+        public const float WindBorneLoss = 0.5f;
 
         // Air-breathers of the water that come up to the surface (tag "Surfacer", or water tetrapods):
         // whales, turtles, crocodiles, otters, the platypus; flying fish by tag

@@ -43897,8 +43897,8 @@
    "v": "{0}では EP 維持費がかからない"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Only high fliers take to the open sky: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
-   "v": "空の層は最初の翼竜が現れる三畳紀に開く。それまではどの動物も開けた空にも山頂にも行けない。開けた空に上がれるのは高く飛ぶものだけ：鳥、翼竜、コウモリ、そしてオオカバマダラのように上空の風に乗って渡る昆虫。ほかの昆虫は地面や植物の近くを低く飛び、地表にとどまる。"
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "空の層は最初の翼竜が現れる三畳紀に開く。それまではどの動物も開けた空にも山頂にも行けない。鳥、翼竜、コウモリ、滑空する動物、そしてオオカバマダラのように上空の風に乗って渡る昆虫は空を自由に飛べる。ほかの飛ぶ昆虫も空に上がれるが、ただ漂うだけで動き回れず、ターン終了時にまだ空にいると HP が半分になる。"
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -43941,8 +43941,8 @@
    "v": "自分の動物は一時代早くオルドビス紀から上陸でき、シルル紀最初の陸上動物（とそこへ至る種）を一時代早く進化・再出現させられる。"
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
-   "v": "自分の動物は一時代早くペルム紀から空の層（開けた空と山頂）に入れ、三畳紀最初の翼竜（とそこへ至る種）を一時代早く進化・再出現させられる。"
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "自分の動物は一時代早くペルム紀から空の層（開けた空と山頂）に入れる。最初の滑空する爬虫類が空へ出た時代だ。"
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
@@ -46559,6 +46559,18 @@
   {
    "k": "Rivals",
    "v": "ライバル"
+  },
+  {
+   "k": "Your {0} was blown about the sky and lost half its HP",
+   "v": "{0}は空で風に翻弄され、HP が半分になった"
+  },
+  {
+   "k": "Your {0} was blown away in the sky",
+   "v": "{0}は空で風に吹き飛ばされた"
+  },
+  {
+   "k": "The way there: {0} steps",
+   "v": "そこへの道：あと {0} 段階"
   }
  ]
 }

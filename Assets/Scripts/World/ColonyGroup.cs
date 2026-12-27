@@ -222,7 +222,7 @@ namespace NaturalHistory.World
         // A burrower that has gone underground (Layer) can't get through solid bedrock either.
         // Up in the sky a flier passes over any ground: water, land and summits alike
         public bool CanEnter(HexCell cell) =>
-            Layer == MapLayer.Sky ? cell?.Terrain != null
+            Layer == MapLayer.Sky ? cell?.Terrain != null && (cell == Cell || !Niches.WindBorne(Definition)) // an insect up there is only blown about
             : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under) && !Bioworks.DugUnder(cell));
 
         // coldAdapted or mountainClimb (items' signature effects): a land animal goes up mountains too;

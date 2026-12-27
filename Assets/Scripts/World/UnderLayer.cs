@@ -41,8 +41,8 @@ namespace NaturalHistory.World
         public static bool SurfaceOpen => Age >= GeologicalAge.Silurian;
 
         // The sky layer opens in the Triassic, with the first pterosaurs: before it nothing reaches
-        // the open sky (the Air niche) or the mountain tops (the Summit). Insects never take to the
-        // open sky, nor do other low fliers (Niches.IsHighFlyer)
+        // the open sky (the Air niche) or the mountain tops (the Summit). Insects can be carried up
+        // but are only blown about there (Niches.WindBorne)
         public static bool SkyOpen => Age >= GeologicalAge.Triassic;
 
         // ... for `player`'s animals: a period sooner with borrowdale_tracks (land) or kupferschiefer

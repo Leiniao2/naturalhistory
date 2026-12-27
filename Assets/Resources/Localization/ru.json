@@ -42841,8 +42841,8 @@
    "v": "Нет содержания в EP на {0}"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Only high fliers take to the open sky: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
-   "v": "Небесный слой открывается в триасе, с первыми птерозаврами: до этого ни одно животное не может попасть в открытое небо или на горные вершины. В открытое небо поднимаются только высоко летающие: птицы, птерозавры, летучие мыши и насекомые, мигрирующие с высотными ветрами, как бабочка-монарх. Остальные насекомые летают низко, у земли и растений, и остаются на поверхности."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "Небесный слой открывается в триасе, с первыми птерозаврами: до этого ни одно животное не может попасть в открытое небо или на вершины. Птицы, птерозавры, летучие мыши, планирующие животные и насекомые, мигрирующие с высотными ветрами, как бабочка-монарх, летают там свободно. Другие летающие насекомые тоже могут подняться, но лишь дрейфуют: двигаться наверху они не могут, а оставшееся в небе в конце хода теряет половину ОЗ."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -42885,8 +42885,8 @@
    "v": "Ваши животные могут выходить на сушу на период раньше, с ордовика, и вы можете вывести или вернуть первых наземных животных силура (и виды на пути к ним) на период раньше."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
-   "v": "Ваши животные попадают в небесный слой (открытое небо и горные вершины) на период раньше, с перми, и вы можете вывести или вернуть первых птерозавров триаса (и виды на пути к ним) на период раньше."
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "Ваши животные попадают в небесный слой (открытое небо и горные вершины) на период раньше, с перми, когда в воздух поднялись первые планирующие рептилии."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
@@ -46519,6 +46519,18 @@
   {
    "k": "Rivals",
    "v": "Соперники"
+  },
+  {
+   "k": "Your {0} was blown about the sky and lost half its HP",
+   "v": "Ваш {0} носило ветром по небу, он потерял половину ОЗ"
+  },
+  {
+   "k": "Your {0} was blown away in the sky",
+   "v": "Ваш {0} унесло ветром в небе"
+  },
+  {
+   "k": "The way there: {0} steps",
+   "v": "Путь туда: {0} шагов"
   }
  ]
 }

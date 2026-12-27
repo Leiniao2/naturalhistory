@@ -41341,8 +41341,8 @@
    "v": "Kein EP-Unterhalt auf {0}"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Only high fliers take to the open sky: birds, pterosaurs, bats and insects that migrate on the high winds, such as the monarch butterfly. Other insects fly low, near the ground and the plants, and stay on the surface.",
-   "v": "Die Himmelsebene öffnet sich in der Trias mit den ersten Flugsauriern: Davor erreicht kein Tier den offenen Himmel oder die Berggipfel. Nur hohe Flieger steigen in den offenen Himmel: Vögel, Flugsaurier, Fledermäuse und Insekten, die mit den Höhenwinden wandern, wie der Monarchfalter. Andere Insekten fliegen tief, nahe am Boden und an den Pflanzen, und bleiben an der Oberfläche."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "Die Himmelsebene öffnet sich in der Trias mit den ersten Flugsauriern: Davor erreicht kein Tier den offenen Himmel oder die Berggipfel. Vögel, Flugsaurier, Fledermäuse, Gleiter und Insekten, die mit den Höhenwinden wandern, wie der Monarchfalter, fliegen dort frei. Andere fliegende Insekten können auch aufsteigen, treiben aber nur: Sie können sich dort oben nicht bewegen, und wer am Zugende noch am Himmel ist, verliert die Hälfte seiner TP."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -41389,8 +41389,8 @@
    "v": "Deine Tiere können eine Periode früher, ab dem Ordovizium, an Land gehen, und du kannst die ersten Landtiere des Silurs (und die Arten auf dem Weg zu ihnen) eine Periode früher entwickeln oder zurückholen."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, and you can evolve or bring back the Triassic's first pterosaurs (and the species on the way to them) a period early.",
-   "v": "Deine Tiere erreichen die Himmelsebene (den offenen Himmel und die Berggipfel) eine Periode früher, ab dem Perm, und du kannst die ersten Flugsaurier der Trias (und die Arten auf dem Weg zu ihnen) eine Periode früher entwickeln oder zurückholen."
+   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "Deine Tiere erreichen die Himmelsebene (den offenen Himmel und die Berggipfel) eine Periode früher, ab dem Perm, als die ersten Gleitreptilien in die Luft gingen."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
@@ -42443,6 +42443,18 @@
   {
    "k": "Rivals",
    "v": "Gegner"
+  },
+  {
+   "k": "Your {0} was blown about the sky and lost half its HP",
+   "v": "Dein {0} wurde am Himmel umhergeweht und verlor die Hälfte seiner TP"
+  },
+  {
+   "k": "Your {0} was blown away in the sky",
+   "v": "Dein {0} wurde am Himmel davongeweht"
+  },
+  {
+   "k": "The way there: {0} steps",
+   "v": "Der Weg dorthin: {0} Schritte"
   }
  ]
 }

@@ -1018,9 +1018,19 @@ namespace NaturalHistory.World
                 return m;
             }
             // toward the rim and in the holes it dips just under the ground, so its edge there is the
-            // smooth line where it meets the tile rather than a row of cells
+            // smooth line where it meets the tile rather than a row of cells. The rim is a ragged
+            // round line well inside the hex (Rim), not the hex itself: following the hex's sides, the
+            // floor's edge drew a hexagon on the map; the hex's corners are left to the tile's ground,
+            // which blends into the neighbours'
+            float Rim(Vector2 p)
+            {
+                float r = p.magnitude / a, ang = Mathf.Atan2(p.y, p.x);
+                float wob = 0.09f * (Mathf.PerlinNoise(seed + 40f + Mathf.Cos(ang) * 1.6f, seed + 40f + Mathf.Sin(ang) * 1.6f) - 0.5f)
+                          + 0.04f * (Noise(p, 6f, 23f) - 0.5f);
+                return 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.5f + wob, 0.84f + wob, r));
+            }
             float Height(Vector2 p, float bare) => Mathf.Lerp(-0.005f * size, 0.006f * size + 0.006f * size * bare - 0.004f * size * Grike(p) * bare,
-                                                              Mathf.Clamp01(RimFade(p, size) * 1.6f - 0.3f) * Hole(p));
+                                                              Mathf.Clamp01(Rim(p) * 1.6f - 0.3f) * Hole(p));
             var e1 = new Vector2(0f, 1f) * size * 0.985f / n;
             var e2 = new Vector2(0.8660254f, 0.5f) * size * 0.985f / n;
             int span = 2 * n + 1;
@@ -1042,7 +1052,7 @@ namespace NaturalHistory.World
                 var c = Color.Lerp(green, soil, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.42f, 0.28f, hollow)) * 0.8f);
                 c = Color.Lerp(c, snowTops ? Color.Lerp(rock, KarstSnow, 0.6f) : rock, bare);
                 c = Color.Lerp(c, KarstStain * 0.9f, grike * 0.7f);
-                if (groundTint is Color t) c = Color.Lerp(c, t, 1f - RimFade(p, size)); // into the tile's own ground at the rim, no seam of colour
+                if (groundTint is Color t) c = Color.Lerp(c, t, 1f - Rim(p)); // into the tile's own ground at the rim, no seam of colour
                 c.a = 1f;
                 col[i + n, j + n] = c;
             }

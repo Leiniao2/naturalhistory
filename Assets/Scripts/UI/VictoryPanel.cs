@@ -13,7 +13,9 @@ namespace NaturalHistory.UI
 {
     // The ways to win (Progression/Victory), from the Victory button at the top left of the map:
     // a tab for each of the four, saying how it is won and how far you have come, and where the
-    // rivals stand. Refreshed while open as the turns go by.
+    // rivals stand. Refreshed while open as the turns go by. Pictures where there are some: the
+    // wonders as cards with their paintings, the way to Homo sapiens as a chain of species cards, the
+    // rivals' cradles with their emblems; in colour what is yours already, grey what isn't yet.
     public class VictoryPanel
     {
         private static readonly VictoryKind[] Kinds = { VictoryKind.Wisdom, VictoryKind.Dominion, VictoryKind.Wonders, VictoryKind.Panorama };
@@ -137,7 +139,23 @@ namespace NaturalHistory.UI
                 Loc.F("Your closest species is {0} evolutions from Homo sapiens", steps),
                 done ? 1f : path == null ? 0f : 1f / (1f + steps));
             if (path != null)
-                Row(Loc.T("The way there"), Loc.F("{0} steps", steps), string.Join(" → ", path.Select(SpeciesName)));
+            {
+                // the way there, species by species: yours (now or once) in colour, those still to come grey
+                body.Add(new Label(Loc.F("The way there: {0} steps", steps)).WithClass("victory-section"));
+                var chain = new VisualElement().WithClass("victory-cards");
+                var evolution = EvolutionManager.Instance;
+                for (int i = 0; i < path.Count; i++)
+                {
+                    var def = GameDataLoader.GetSpecies(path[i]);
+                    bool had = evolution != null && (evolution.CopiesOf(human).Any(c => c.species == path[i]) || evolution.EverOwned(path[i]));
+                    var card = Card(def != null ? SpeciesPortraits.Painting(def) : null, SpeciesName(path[i]),
+                                    def != null ? Loc.T(def.firstAge) : "", had, null);
+                    card.EnableInClassList("victory-key", EvolutionData.IsKeySpecies(path[i]));
+                    chain.Add(card);
+                    if (i < path.Count - 1) chain.Add(new Label("→").WithClass("victory-arrow"));
+                }
+                body.Add(chain);
+            }
             Rivals(p => Victory.HasWisdom(p) ? Loc.T("done") : PathToWisdom(p) is { } way ? Loc.F("{0} evolutions away", way.Count - 1) : Loc.T("no way yet"));
         }
 
@@ -151,13 +169,18 @@ namespace NaturalHistory.UI
             var mine = Victory.CradleHolder(human);
             if (mine != null && mine != human)
                 Row(Loc.T("Your cradle"), Loc.F("Held by {0}", ShownName(mine)), Loc.T("Take it back, or you stay conquered."));
+            // each rival's cradle, with its realm's emblem: in colour once you hold it
+            var cradles = new VisualElement().WithClass("victory-cards");
             foreach (var rival in rivals)
             {
                 var holder = Victory.CradleHolder(rival);
                 var center = TerritoryManager.Instance?.Centers.FirstOrDefault(c => rival.StartCell != null && c.Site.Equals(rival.StartSite));
                 string status = holder == human ? Loc.T("Held by you") : holder == null || holder == rival ? Loc.T("Held by its realm") : Loc.F("Held by {0}", ShownName(holder));
-                Row(ShownName(rival), status, center != null ? Loc.F("Cradle: {0}", Loc.T(center.Name)) : "", holder == human);
+                var card = Card(Emblems.Load(rival.Faction?.id), ShownName(rival), status, holder == human, null);
+                if (center != null) card.Q<Label>(className: "victory-card-sub").text = status + "\n" + Loc.F("Cradle: {0}", Loc.T(center.Name));
+                cradles.Add(card);
             }
+            body.Add(cradles);
         }
 
         // Living Wonders: WondersToWin of the biological wonders, each one player's alone
@@ -175,16 +198,37 @@ namespace NaturalHistory.UI
                 int group = holder == human ? 0 : holder == null ? 1 : 2;
                 return (w, holder, need, got, group);
             }).OrderBy(x => x.group).ThenByDescending(x => (float)x.got / x.need).ToList();
-            foreach (var (w, holder, need, got, group) in rows)
+            // as cards with their paintings, in colour once yours; a click shows its goal and reward above them
+            var detail = new VisualElement().WithClass("animal-row").WithClass("active").WithClass("victory-detail");
+            var detailName = new Label().WithClass("animal-name");
+            var detailText = new Label().WithClass("animal-description");
+            detail.Add(detailName);
+            detail.Add(detailText);
+            body.Add(detail);
+            var grid = new VisualElement().WithClass("victory-cards");
+            VisualElement picked = null;
+            void Pick(VisualElement card, WonderDefinition w, string status)
             {
-                string status = group == 0 ? Loc.T("Yours") : group == 2 ? Loc.F("Brought about by {0}", ShownName(holder)) : $"{got}/{need}";
+                picked?.RemoveFromClassList("selected");
+                picked = card;
+                card.AddToClassList("selected");
+                detailName.text = Loc.T(w.name) + "  ·  " + status;
                 var text = Victory.Goal(w, human);
                 var gives = World.WonderRewards.Text(w, human);
                 if (!string.IsNullOrEmpty(gives)) text += "\n" + Loc.F("Effect: {0}", gives);
-                var row = Row(Loc.T(w.name), status, text, group == 0);
-                if (group == 1) row.Add(Meter((float)got / need));
-                if (group == 2) row.AddToClassList("inactive");
+                detailText.text = text;
             }
+            foreach (var (w, holder, need, got, group) in rows)
+            {
+                string status = group == 0 ? Loc.T("Yours") : group == 2 ? Loc.F("Brought about by {0}", ShownName(holder)) : $"{got}/{need}";
+                var card = Card(Resources.Load<Texture2D>("UI/Wonders/" + w.id), Loc.T(w.name), status, group == 0, group == 1 ? (float)got / need : null);
+                if (group == 2) card.AddToClassList("victory-taken");
+                var wd = w; var st = status;
+                card.RegisterCallback<ClickEvent>(_ => Pick(card, wd, st));
+                grid.Add(card);
+                if (picked == null) Pick(card, w, status);
+            }
+            body.Add(grid);
         }
 
         // Whole Earth: every tile explored in every layer
@@ -226,6 +270,20 @@ namespace NaturalHistory.UI
             if (!string.IsNullOrEmpty(text)) row.Add(new Label(text).WithClass("animal-description"));
             body.Add(row);
             return row;
+        }
+
+        // A card: a picture, a name, a line under it, and a meter (progress, if any). got: in colour,
+        // else greyed out
+        private static VisualElement Card(Texture2D picture, string name, string sub, bool got, float? progress)
+        {
+            var card = new VisualElement().WithClass("victory-card").WithClass(got ? "victory-got" : "victory-missing");
+            var pic = new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("victory-card-pic");
+            if (picture != null) pic.style.backgroundImage = new StyleBackground(picture);
+            card.Add(pic);
+            card.Add(new Label(name) { pickingMode = PickingMode.Ignore }.WithClass("victory-card-name"));
+            card.Add(new Label(sub) { pickingMode = PickingMode.Ignore }.WithClass("victory-card-sub"));
+            if (progress is float f) card.Add(Meter(f));
+            return card;
         }
 
         // A line for each rival: where they stand

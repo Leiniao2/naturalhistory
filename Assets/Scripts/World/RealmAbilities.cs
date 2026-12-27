@@ -622,20 +622,18 @@ namespace NaturalHistory.World
         //  serengeti (FedAfar): Diets.StarvingAt (FedWithin)
         //  polar_night (HalfUpkeep): Progression.Upkeep.Of, every group's upkeep halved
         //  borrowdale_tracks, kupferschiefer (EarlyLand, EarlySky): the land / the sky a period sooner
-        //    (UnderView.LandOpenFor / SkyOpenFor), and the first land animals / pterosaurs a period
-        //    ahead (PeriodsAhead)
+        //    (UnderView.LandOpenFor / SkyOpenFor); borrowdale_tracks the first land animals a period
+        //    ahead too (PeriodsAhead)
         //  baltic_amber (AmberPast): EvolutionManager.CanReappear (AmberOld) and ReappearCost, doubled
 
         // Periods past the current one the player may evolve `def` in (or bring it back): any species
         // with chengjiang; with borrowdale_tracks the Silurian's first land animals and the species
-        // of that period on the way to them, with kupferschiefer the Triassic's first high fliers
-        // (pterosaurs) and those on the way to them
+        // of that period on the way to them
         public static int PeriodsAhead(Player player, SpeciesDefinition def = null)
         {
             if (Has(player, AheadOfTime)) return 1;
             if (def == null || !System.Enum.TryParse(def.firstAge, true, out GeologicalAge first)) return 0;
             if (first == GeologicalAge.Silurian && Has(player, EarlyLand) && Leads(def, false)) return 1;
-            if (first == GeologicalAge.Triassic && Has(player, EarlySky) && Leads(def, true)) return 1;
             return 0;
         }
 
