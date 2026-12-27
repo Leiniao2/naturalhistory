@@ -106,6 +106,7 @@ namespace NaturalHistory.UI
             }
             root.pickingMode = PickingMode.Ignore;
             gameObject.AddComponent<PinyinInput>().Init(root); // Chinese in the text boxes (the system's input methods give the Mac player no keys)
+            gameObject.AddComponent<TextFit>().Init(root); // no text spills out of its box: it wraps and the box grows
             LocalizedUI.Register(root); // before the panels fill in their own text
 
             epLabel      = root.Q<Label>("ep-label");
