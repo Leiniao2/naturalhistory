@@ -1,0 +1,8 @@
+{
+  "Seahorse": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Syngnatharia/Syngnathiformes/Syngnathidae'"},
+  "Stonefish": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Eupercaria/Perciformes/Scorpaenoidei/Synanceiidae'"},
+  "Pufferfish": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Eupercaria/Tetraodontiformes/Tetraodontidae'"},
+  "Moray eel": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Elopomorpha/Anguilliformes/Muraenidae'"},
+  "Parrotfish": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Eupercaria/Labriformes/Labridae/Scarinae'"},
+  "Barracuda": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Carangaria/Sphyraenidae'"}
+}

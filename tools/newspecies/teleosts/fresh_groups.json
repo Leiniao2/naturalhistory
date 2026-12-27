@@ -1,0 +1,26 @@
+{
+  "Freshwater eel": {
+    "tags": "JAW+['Bony fish']",
+    "path": "TELEO + '/Elopomorpha/Anguilliformes/Anguillidae'"
+  },
+  "Pike": {
+    "tags": "JAW+['Bony fish']",
+    "path": "TELEO + '/Protacanthopterygii/Esociformes/Esocidae'"
+  },
+  "Bonytongue": {
+    "tags": "JAW+['Bony fish']",
+    "path": "TELEO + '/Osteoglossomorpha/Osteoglossiformes'"
+  },
+  "Cichlid": {
+    "tags": "JAW+['Bony fish']",
+    "path": "TELEO + '/Acanthomorpha/Percomorpha/Ovalentaria/Cichliformes/Cichlidae'"
+  },
+  "Gourami": {
+    "tags": "JAW+['Bony fish']",
+    "path": "TELEO + '/Acanthomorpha/Percomorpha/Anabantiformes/Osphronemidae'"
+  },
+  "Goby": {
+    "tags": "JAW+['Bony fish']",
+    "path": "TELEO + '/Acanthomorpha/Percomorpha/Gobiiformes'"
+  }
+}

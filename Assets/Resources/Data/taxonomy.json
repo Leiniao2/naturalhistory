@@ -8094,6 +8094,166 @@
    "name": "Pythonidae",
    "parent": "Squamata",
    "rank": "family"
+  },
+  {
+   "name": "Elopomorpha",
+   "parent": "Teleostei",
+   "rank": "superorder"
+  },
+  {
+   "name": "Anguilliformes",
+   "parent": "Elopomorpha",
+   "rank": "order"
+  },
+  {
+   "name": "Anguillidae",
+   "parent": "Anguilliformes",
+   "rank": "family"
+  },
+  {
+   "name": "Esociformes",
+   "parent": "Protacanthopterygii",
+   "rank": "order"
+  },
+  {
+   "name": "Esocidae",
+   "parent": "Esociformes",
+   "rank": "family"
+  },
+  {
+   "name": "Arapaimidae",
+   "parent": "Osteoglossiformes",
+   "rank": "family"
+  },
+  {
+   "name": "Cichliformes",
+   "parent": "Ovalentaria",
+   "rank": "order"
+  },
+  {
+   "name": "Cichlidae",
+   "parent": "Cichliformes",
+   "rank": "family"
+  },
+  {
+   "name": "Anabantiformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Osphronemidae",
+   "parent": "Anabantiformes",
+   "rank": "family"
+  },
+  {
+   "name": "Gobiiformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Oxudercidae",
+   "parent": "Gobiiformes",
+   "rank": "family"
+  },
+  {
+   "name": "Scombriformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Scombridae",
+   "parent": "Scombriformes",
+   "rank": "family"
+  },
+  {
+   "name": "Istiophoriformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Xiphiidae",
+   "parent": "Istiophoriformes",
+   "rank": "family"
+  },
+  {
+   "name": "Gadiformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Gadidae",
+   "parent": "Gadiformes",
+   "rank": "family"
+  },
+  {
+   "name": "Pleuronectiformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Pleuronectidae",
+   "parent": "Pleuronectiformes",
+   "rank": "family"
+  },
+  {
+   "name": "Lampriformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Regalecidae",
+   "parent": "Lampriformes",
+   "rank": "family"
+  },
+  {
+   "name": "Lophiiformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Melanocetidae",
+   "parent": "Lophiiformes",
+   "rank": "family"
+  },
+  {
+   "name": "Syngnathidae",
+   "parent": "Syngnathiformes",
+   "rank": "family"
+  },
+  {
+   "name": "Synanceiidae",
+   "parent": "Perciformes",
+   "rank": "family"
+  },
+  {
+   "name": "Tetraodontidae",
+   "parent": "Tetraodontiformes",
+   "rank": "family"
+  },
+  {
+   "name": "Muraenidae",
+   "parent": "Anguilliformes",
+   "rank": "family"
+  },
+  {
+   "name": "Labriformes",
+   "parent": "Teleostei",
+   "rank": "order"
+  },
+  {
+   "name": "Labridae",
+   "parent": "Labriformes",
+   "rank": "family"
+  },
+  {
+   "name": "Scarinae",
+   "parent": "Labridae",
+   "rank": "clade"
+  },
+  {
+   "name": "Sphyraenidae",
+   "parent": "Carangiformes",
+   "rank": "family"
   }
  ],
  "species": [
@@ -14232,6 +14392,78 @@
   {
    "id": "tapirus_polkensis",
    "taxon": "Perissodactyla"
+  },
+  {
+   "id": "anguilla_anguilla",
+   "taxon": "Anguillidae"
+  },
+  {
+   "id": "esox_lucius",
+   "taxon": "Esocidae"
+  },
+  {
+   "id": "arapaima_gigas",
+   "taxon": "Arapaimidae"
+  },
+  {
+   "id": "pterophyllum_scalare",
+   "taxon": "Cichlidae"
+  },
+  {
+   "id": "betta_splendens",
+   "taxon": "Osphronemidae"
+  },
+  {
+   "id": "periophthalmus_barbarus",
+   "taxon": "Oxudercidae"
+  },
+  {
+   "id": "thunnus_thynnus",
+   "taxon": "Scombridae"
+  },
+  {
+   "id": "xiphias_gladius",
+   "taxon": "Xiphiidae"
+  },
+  {
+   "id": "gadus_morhua",
+   "taxon": "Gadidae"
+  },
+  {
+   "id": "pleuronectes_platessa",
+   "taxon": "Pleuronectidae"
+  },
+  {
+   "id": "regalecus_glesne",
+   "taxon": "Regalecidae"
+  },
+  {
+   "id": "melanocetus_johnsonii",
+   "taxon": "Melanocetidae"
+  },
+  {
+   "id": "hippocampus_kuda",
+   "taxon": "Syngnathidae"
+  },
+  {
+   "id": "synanceia_verrucosa",
+   "taxon": "Synanceiidae"
+  },
+  {
+   "id": "arothron_hispidus",
+   "taxon": "Tetraodontidae"
+  },
+  {
+   "id": "gymnothorax_javanicus",
+   "taxon": "Muraenidae"
+  },
+  {
+   "id": "bolbometopon_muricatum",
+   "taxon": "Scarinae"
+  },
+  {
+   "id": "sphyraena_barracuda",
+   "taxon": "Sphyraenidae"
   }
  ]
 }

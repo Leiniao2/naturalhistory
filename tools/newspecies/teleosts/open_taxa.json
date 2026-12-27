@@ -1,0 +1,24 @@
+{
+  "taxa": [
+    {"name": "Scombriformes", "parent": "Teleostei", "rank": "order"},
+    {"name": "Scombridae", "parent": "Scombriformes", "rank": "family"},
+    {"name": "Istiophoriformes", "parent": "Teleostei", "rank": "order"},
+    {"name": "Xiphiidae", "parent": "Istiophoriformes", "rank": "family"},
+    {"name": "Gadiformes", "parent": "Teleostei", "rank": "order"},
+    {"name": "Gadidae", "parent": "Gadiformes", "rank": "family"},
+    {"name": "Pleuronectiformes", "parent": "Teleostei", "rank": "order"},
+    {"name": "Pleuronectidae", "parent": "Pleuronectiformes", "rank": "family"},
+    {"name": "Lampriformes", "parent": "Teleostei", "rank": "order"},
+    {"name": "Regalecidae", "parent": "Lampriformes", "rank": "family"},
+    {"name": "Lophiiformes", "parent": "Teleostei", "rank": "order"},
+    {"name": "Melanocetidae", "parent": "Lophiiformes", "rank": "family"}
+  ],
+  "species": [
+    {"id": "thunnus_thynnus", "taxon": "Scombridae"},
+    {"id": "xiphias_gladius", "taxon": "Xiphiidae"},
+    {"id": "gadus_morhua", "taxon": "Gadidae"},
+    {"id": "pleuronectes_platessa", "taxon": "Pleuronectidae"},
+    {"id": "regalecus_glesne", "taxon": "Regalecidae"},
+    {"id": "melanocetus_johnsonii", "taxon": "Melanocetidae"}
+  ]
+}

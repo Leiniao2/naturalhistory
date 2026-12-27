@@ -580,6 +580,25 @@ GROUPS = {
     "Early artiodactyl": ARTIO,
     "Early ruminant": ARTIO + '/Ruminantia',
     "Tapir": PERISSO + '/Ceratomorpha/Tapiroidea/Tapiridae',
+    # added with the 18 modern teleosts
+    "Freshwater eel": TELEO + '/Elopomorpha/Anguilliformes/Anguillidae',
+    "Pike": TELEO + '/Protacanthopterygii/Esociformes/Esocidae',
+    "Bonytongue": TELEO + '/Osteoglossomorpha/Osteoglossiformes',
+    "Cichlid": TELEO + '/Acanthomorpha/Percomorpha/Ovalentaria/Cichliformes/Cichlidae',
+    "Gourami": TELEO + '/Acanthomorpha/Percomorpha/Anabantiformes/Osphronemidae',
+    "Goby": TELEO + '/Acanthomorpha/Percomorpha/Gobiiformes',
+    "Tuna and mackerel": TELEO + '/Acanthomorpha/Percomorpha/Pelagiaria/Scombriformes/Scombridae',
+    "Billfish": TELEO + '/Acanthomorpha/Percomorpha/Carangaria/Istiophoriformes',
+    "Cod": TELEO + '/Acanthomorpha/Paracanthopterygii/Gadiformes/Gadidae',
+    "Flatfish": TELEO + '/Acanthomorpha/Percomorpha/Carangaria/Pleuronectiformes',
+    "Oarfish": TELEO + '/Acanthomorpha/Lampriformes/Regalecidae',
+    "Anglerfish": TELEO + '/Acanthomorpha/Percomorpha/Eupercaria/Lophiiformes',
+    "Seahorse": TELEO + '/Acanthomorpha/Percomorpha/Syngnatharia/Syngnathiformes/Syngnathidae',
+    "Stonefish": TELEO + '/Acanthomorpha/Percomorpha/Eupercaria/Perciformes/Scorpaenoidei/Synanceiidae',
+    "Pufferfish": TELEO + '/Acanthomorpha/Percomorpha/Eupercaria/Tetraodontiformes/Tetraodontidae',
+    "Moray eel": TELEO + '/Elopomorpha/Anguilliformes/Muraenidae',
+    "Parrotfish": TELEO + '/Acanthomorpha/Percomorpha/Eupercaria/Labriformes/Labridae/Scarinae',
+    "Barracuda": TELEO + '/Acanthomorpha/Percomorpha/Carangaria/Sphyraenidae',
 }
 
 # Species of a group that sit elsewhere in the tree (the group lumps sub-clades together)

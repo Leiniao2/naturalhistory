@@ -113,6 +113,10 @@
    "v": "Un grande plecottero dei fiumi freddi e veloci del Nord America occidentale, dal corpo scuro lungo fino a 5 cm con un collare rosso-arancio e ali fumose ripiegate piatte sul dorso. Le ninfe passano tre o quattro anni sotto i sassi a sminuzzare foglie cadute e hanno bisogno di acqua pulita e ricca di ossigeno. All'inizio dell'estate escono sulle rive a milioni, e gli adulti goffi in volo che ne nascono sono un banchetto per trote e uccelli. I plecotteri vivono nei torrenti dal Permiano."
   },
   {
+   "k": "A big, fast hunter of the open oceans worldwide, usually up to about 3 m long and up to 4.5 m and 650 kg, about a third of it a long, flat, sword-like bill. Adults have no scales, no teeth and no pelvic fins; the body is dark bronze to purplish brown above and paler below, with a tall, rigid, sickle-shaped dorsal fin. It slashes through schools of fish and squid with sideways sweeps of its bill and then eats the wounded. A heater organ made from an eye muscle warms its eyes and brain, keeping its sight sharp when it dives into cold, dark water by day.",
+   "v": "Un grande e veloce cacciatore degli oceani aperti di tutto il mondo, lungo di solito fino a circa 3 m e fino a 4,5 m per 650 kg, per circa un terzo costituiti dal lungo rostro piatto a forma di spada. Gli adulti non hanno squame, denti né pinne ventrali; il corpo è bronzo scuro o bruno violaceo sopra e più chiaro sotto, con un'alta pinna dorsale rigida a forma di falce. Si getta tra i banchi di pesci e calamari menando fendenti laterali con la spada e poi mangia le prede ferite. Un organo riscaldante derivato da un muscolo dell'occhio scalda occhi e cervello e gli mantiene la vista acuta quando di giorno si immerge nelle acque fredde e buie."
+  },
+  {
    "k": "A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm. By shivering its flight muscles it warms its body far above the air temperature, so it can forage on cold mornings and early in spring when other bees stay at home. Colonies of a few hundred nest in old mouse holes; it shakes pollen out of flowers by buzzing, and is used around the world to pollinate greenhouse tomatoes. Bumblebees first appear at the end of the Eocene.",
    "v": "Un grosso bombo rotondo e peloso, nero con due bande giallo scuro e la punta dell'addome bianco-camoscio; le operaie sono lunghe 1,5-2 cm e le regine fino a 2,7 cm. Facendo vibrare i muscoli del volo scalda il corpo ben al di sopra della temperatura dell'aria, così può bottinare nelle mattine fredde e all'inizio della primavera, quando le altre api restano a casa. Colonie di qualche centinaio di individui nidificano in vecchie tane di topi; fa cadere il polline dai fiori vibrando ed è usato in tutto il mondo per impollinare i pomodori in serra. I bombi compaiono alla fine dell'Eocene."
   },
@@ -269,6 +273,10 @@
    "v": "Un chitone lungo pochi centimetri, con una fila di otto piastre conchigliari sovrapposte sul dorso come tutti i chitoni, ma da cui sporgevano file di lunghe spine cave. È il più antico chitone noto da un esemplare completo. Strisciava sul fondale sul suo piede muscoloso, raschiando le alghe dalle superfici con la radula, mentre le spine tenevano lontani i predatori."
   },
   {
+   "k": "A cichlid of slow, weedy and flooded waters of the Amazon basin, with a body about 7.5 cm long but often 15 cm tall counting its fins: a thin silver disc with the dorsal and anal fins drawn out into tall triangles and the pelvic fins into long threads. Four black vertical bars hide it among the upright stems of reeds and drowned roots, where it picks off small crustaceans, insect larvae and tiny fish. Pairs stay together, lay their eggs in neat rows on a broad leaf or log, fan them with their fins, and guard the eggs and the swarm of young together.",
+   "v": "Un ciclide delle acque lente, ricche di piante e allagate del bacino amazzonico, con un corpo lungo circa 7,5 cm ma spesso alto 15 cm contando le pinne: un sottile disco argentato con le pinne dorsale e anale allungate in alti triangoli e le pinne ventrali in lunghi filamenti. Quattro bande nere verticali lo nascondono tra i fusti diritti delle canne e le radici sommerse, dove becca piccoli crostacei, larve di insetti e minuscoli pesci. Le coppie restano unite, depongono le uova in file ordinate su una foglia larga o un tronco, le ventilano con le pinne e sorvegliano insieme le uova e lo sciame di piccoli."
+  },
+  {
    "k": "A close relative of the hunting radiodonts, but turned entirely to filtering the water: each of its long frontal appendages carries rows of fine auxiliary spines spaced under a millimetre apart, forming a sweep-net fine enough to strain out zooplankton down to half a millimetre across. Known mainly from these appendages (each over 12 cm long, about the size of Anomalocaris canadensis's own limbs), the rest of its soft body was never preserved, so its total length and build here follow the general radiodont body plan. It shows that the baleen-whale strategy of filtering the open sea evolved among arthropod relatives tens of millions of years before the similar, much larger Aegirocassis of the Ordovician.",
    "v": "Uno stretto parente dei radiodonti predatori, ma convertito interamente alla filtrazione dell'acqua: ciascuna delle sue lunghe appendici frontali porta file di sottili spine ausiliarie distanziate meno di un millimetro, formando una rete a strascico abbastanza fine da trattenere zooplancton di appena mezzo millimetro. Conosciuto principalmente da queste appendici (lunghe oltre 12 cm ciascuna, paragonabili a quelle di Anomalocaris canadensis), il resto del corpo molle non si è mai conservato, perciò la lunghezza totale e la struttura qui seguono il piano corporeo generale dei radiodonti. Dimostra che la strategia delle balene coi fanoni, filtrare il mare aperto, si sviluppò tra i parenti degli artropodi decine di milioni di anni prima del simile ma molto più grande Aegirocassis dell'Ordoviciano."
   },
@@ -359,6 +367,10 @@
   {
    "k": "A deep-bodied, almost disc-shaped fish about 35 cm long from the Early Jurassic seas of Europe, about 195 million years ago. Its body was armoured with thick, shiny, diamond-shaped scales, and its small mouth held peg-like and button-shaped teeth for crushing shellfish, sea urchins and other hard-shelled prey. It probably manoeuvred slowly around reefs and sea floors like a modern butterflyfish.",
    "v": "Un pesce dal corpo alto, quasi a forma di disco, lungo circa 35 cm, dei mari del Giurassico inferiore d'Europa, circa 195 milioni di anni fa. Il corpo era corazzato da scaglie spesse, lucide e romboidali, e la piccola bocca portava denti a piolo e a bottone per frantumare molluschi, ricci di mare e altre prede dal guscio duro. Probabilmente si muoveva lentamente attorno a scogliere e fondali come un odierno pesce farfalla."
+  },
+  {
+   "k": "A deep-sea anglerfish of the dark middle waters of all oceans, the female no more than about 18 cm long, with a round, soft, velvety black body and a huge mouth full of long, needle-sharp teeth. A spine on her head ends in a glowing lure, lit by bacteria, that she twitches to draw prey close before gulping it down; her stretchy stomach can hold a fish longer than herself. The male is a dwarf of about 3 cm with large nostrils for smelling out a female, and he clings to her only briefly to mate.",
+   "v": "Una rana pescatrice degli abissi che vive nelle acque intermedie buie di tutti gli oceani; la femmina non supera circa 18 cm e ha un corpo tondo, molle, di un nero vellutato e un'enorme bocca piena di lunghi denti sottili come aghi. Una spina sul capo termina con un'esca luminosa, accesa da batteri, che lei fa guizzare per attirare le prede prima di inghiottirle in un boccone; il suo stomaco elastico può contenere un pesce più lungo di lei. Il maschio è un nano di circa 3 cm con grandi narici per fiutare una femmina, alla quale si aggrappa solo brevemente per accoppiarsi."
   },
   {
    "k": "A deep-sea glass sponge of the western Pacific, its body a cylindrical lattice of fused silica spicules up to about 30 cm tall, as rigid and finely woven as blown glass. Anchored to the muddy bottom below 500 m by a tuft of long spicules, it draws water through its walls to filter out bacteria and plankton. A young male and female shrimp commonly swim in through the lattice, grow too large to leave, and live out their lives filtering food and breeding safely inside - a pairing that in Japan made the dried skeleton a traditional wedding gift symbolising lifelong partnership. Its glass skeleton survives long after the living tissue is gone.",
@@ -463,6 +475,10 @@
   {
    "k": "A flat-headed, crocodile-like fish about 1.5 metres long from the estuaries of Late Devonian Quebec, about 380 million years ago. Its eyes sat on top of its head and it had lost the fins on its back, so it could lurk in the shallows like a crocodile. Its pectoral fin held rows of small finger bones: the oldest known digits, still wrapped in a fish's fin.",
    "v": "Un pesce dalla testa piatta, simile a un coccodrillo, lungo circa 1,5 metri, che viveva negli estuari del Québec nel Devoniano superiore, circa 380 milioni di anni fa. Aveva gli occhi sulla sommità del capo e aveva perso le pinne dorsali, così poteva appostarsi nelle acque basse come un coccodrillo. Nella pinna pettorale aveva file di piccole ossa delle dita: le più antiche dita conosciute, ancora racchiuse in una pinna di pesce."
+  },
+  {
+   "k": "A flatfish of the sandy and muddy floors of European seas, usually 25 to 50 cm long and up to about 1 m. It hatches as an ordinary upright larva, but within weeks its left eye moves over the top of its head and it settles on its blind left side, with both eyes on the brown upper side. That side carries bright orange spots and can change shade to match the sand, in which the plaice half buries itself by day. At night it feeds on worms, small clams and brittle stars.",
+   "v": "Un pesce piatto dei fondali sabbiosi e fangosi dei mari europei, lungo di solito da 25 a 50 cm e fino a circa 1 m. Nasce come una normale larva che nuota diritta, ma in poche settimane l'occhio sinistro migra sopra la testa e il pesce si adagia sul fianco sinistro cieco, con entrambi gli occhi sul lato superiore bruno. Quel lato porta vivaci macchie arancioni e può cambiare tonalità per confondersi con la sabbia, nella quale la passera si seppellisce a metà durante il giorno. Di notte si nutre di vermi, piccoli bivalvi e ofiure."
   },
   {
    "k": "A flattened bristle worm 15-30 cm long of warm Atlantic and Mediterranean reefs and rocky shores, with tufts of white bristles along its sides and bushy red gills on its back. The bristles are hollow, brittle and venomous: they break off in the skin of anything that touches them and cause a burning pain, so few predators bother it. It crawls over reefs feeding on corals, sea anemones and fire corals, and can regrow lost body parts.",
@@ -637,6 +653,10 @@
    "v": "Un ragno teridide nero lucido degli Stati Uniti sudorientali: la femmina è lunga circa 1,3 cm e ha una clessidra rossa sotto l'addome tondo, mentre il maschio, molto più piccolo, morde di rado. Sta appesa a testa in giù in un groviglio di seta robustissima vicino al suolo, sotto tronchi e pietre o nelle cataste di legna, e cattura coleotteri, blatte, grilli e altri insetti che camminano. Il suo veleno è una neurotossina molto potente per un animale così piccolo, che causa dolorosi crampi muscolari ma raramente uccide una persona."
   },
   {
+   "k": "A goby of the mangrove mudflats and estuaries of West Africa, from Senegal to Angola, usually about 16 cm long, olive-brown with small blue spots. It spends much of its life out of water, crutching over the mud on its arm-like pectoral fins or skipping with a flick of its tail, breathing through its skin and the lining of its mouth and carrying a supply of water in its puffed gill chambers. Its bulging eyes sit on top of its head and are pulled down into wet cups to moisten them. Males dig burrows in the mud and leap into the air with their blue-banded dorsal fins raised to court females, who lay their eggs in an air pocket inside the burrow.",
+   "v": "Un ghiozzo delle piane fangose a mangrovie e degli estuari dell'Africa occidentale, dal Senegal all'Angola, lungo di solito circa 16 cm, bruno oliva con piccole macchie blu. Passa gran parte della vita fuori dall'acqua, avanzando sul fango appoggiandosi come a stampelle sulle pinne pettorali simili a braccia o saltando con un colpo di coda, respirando attraverso la pelle e la mucosa della bocca e portando una scorta d'acqua nelle camere branchiali gonfie. I suoi occhi sporgenti stanno in cima alla testa e vengono abbassati in cavità umide per inumidirli. I maschi scavano tane nel fango e balzano in aria con le pinne dorsali a bande blu sollevate per corteggiare le femmine, che depongono le uova in una sacca d'aria dentro la tana."
+  },
+  {
    "k": "A goose barnacle that grows in dense clumps on wave-battered rocky shores of the north-east Atlantic. A tough, scaly, dark stalk carries a claw-shaped head of grey plates ringed by many small ones, and it sweeps plankton from the surf with feathery legs. It is the prized percebes of Spain, harvested from the rocks for thousands of years.",
    "v": "Un anatifa che cresce in fitti gruppi sulle coste rocciose battute dalle onde dell'Atlantico nord-orientale. Un peduncolo coriaceo, squamoso e scuro porta una testa grigia a forma di artiglio circondata da molte piccole placche, e con le zampe piumose filtra il plancton dai flutti. È il pregiato percebe spagnolo, raccolto sugli scogli da millenni."
   },
@@ -715,6 +735,10 @@
   {
    "k": "A heavy, thick-lipped fish from the rivers of Europe and Asia, up to about 80 centimetres long, with two pairs of whiskers on its toothless mouth. It sucks up mud and sorts out snails, insect larvae, seeds and plant bits, grinding them with strong teeth in its throat. It has no stomach and lays hundreds of thousands of sticky eggs on plants.",
    "v": "Un pesce massiccio dalle labbra spesse dei fiumi d'Europa e d'Asia, lungo fino a circa 80 centimetri, con due paia di barbigli sulla bocca priva di denti. Aspira il fango e ne seleziona lumache, larve di insetti, semi e frammenti di piante, che tritura con forti denti nella gola. Non ha stomaco e depone centinaia di migliaia di uova appiccicose sulle piante."
+  },
+  {
+   "k": "A heavy-bodied fish of the cold North Atlantic, usually 50 cm to 1 m long and up to 2 m, speckled olive-brown or greenish above with a pale belly, a white lateral line, three dorsal fins, two anal fins and a single barbel under the chin. It gathers in huge schools over the continental shelves and hunts herring, capelin, sand eels, crabs and shrimps near the bottom. A big female sheds several million eggs in one season. Cod fed Europe for centuries, and overfishing caused the collapse of the Grand Banks stocks off Newfoundland in 1992.",
+   "v": "Un pesce robusto del freddo Atlantico settentrionale, lungo di solito da 50 cm a 1 m e fino a 2 m, screziato di bruno oliva o verdastro sul dorso con il ventre chiaro, una linea laterale bianca, tre pinne dorsali, due anali e un unico barbiglio sotto il mento. Si riunisce in enormi banchi sopra le piattaforme continentali e caccia vicino al fondo aringhe, capelin, cicerelli, granchi e gamberi. Una grossa femmina depone diversi milioni di uova in una stagione. Il merluzzo ha nutrito l'Europa per secoli, e la pesca eccessiva ha causato nel 1992 il crollo degli stock dei Grandi Banchi di Terranova."
   },
   {
    "k": "A herd is a group of animals that moves and feeds together, gaining extra eyes for spotting danger and the safety of numbers, since each animal tries to keep others between itself and a predator. Wildebeest, bison and caribou form herds of thousands. Among dinosaurs, a nesting ground of the early sauropodomorph Mussaurus in Patagonia, from the Early Jurassic, shows animals grouped by age, the oldest clear sign of herding; parallel trackways and bonebeds of ceratopsians such as Centrosaurus suggest later herds.",
@@ -997,6 +1021,14 @@
    "v": "Un tubo lungo, sottile e flessibile, lungo pochi centimetri e largo meno di un millimetro, fatto di materiale organico resistente e finemente anellato, presente dalla fine dell'Ediacarano all'inizio del Cambriano. La struttura della parete suggerisce che fosse costruito da un verme affine agli attuali vermi barbuti, il che lo renderebbe uno dei più antichi anellidi conosciuti. Il tubo proteggeva il verme molle all'interno."
   },
   {
+   "k": "A long, torpedo-shaped predator of lakes, slow rivers and brackish bays across the cold north of Europe, Asia and North America, usually 40-100 cm long and up to about 1.5 m, olive-green with rows of pale bean-shaped spots that hide it among water plants. It has a long, flat duck-bill snout full of backward-pointing teeth, and its dorsal and anal fins sit far back by the tail, so the whole rear of the body pushes off at once. It waits motionless in the weeds, then lunges in a fraction of a second at fish, frogs, ducklings and water voles; big females even eat smaller pike.",
+   "v": "Un predatore allungato a forma di siluro dei laghi, dei fiumi lenti e delle baie salmastre del freddo nord di Europa, Asia e Nord America, lungo di solito 40-100 cm e fino a circa 1,5 m, verde oliva con file di macchie chiare a forma di fagiolo che lo nascondono tra le piante acquatiche. Ha un muso lungo e piatto a becco d'anatra pieno di denti rivolti all'indietro, e le pinne dorsale e anale sono poste molto indietro vicino alla coda, così che tutta la parte posteriore del corpo spinge insieme. Aspetta immobile tra le erbe, poi scatta in una frazione di secondo su pesci, rane, anatroccoli e arvicole acquatiche; le grandi femmine mangiano perfino lucci più piccoli."
+  },
+  {
+   "k": "A long, torpedo-shaped predator of warm seas around the world, up to about 1.7 m long, steel grey above with dark bars, silver below, with black blotches near the tail. It hangs motionless near reefs and then lunges at more than 40 km/h, slicing fish apart with long, fang-like teeth set in a jutting lower jaw. Young barracudas live in mangroves and seagrass, while big adults hunt alone in open water. Its flesh can carry ciguatera poison picked up from the reef fish it eats.",
+   "v": "Un lungo predatore a forma di siluro dei mari caldi di tutto il mondo, lungo fino a circa 1,7 m, grigio acciaio con barre scure sul dorso, argenteo sotto, con macchie nere vicino alla coda. Resta immobile vicino alle barriere e poi scatta a oltre 40 km/h, tagliando i pesci con i lunghi denti a zanna della mascella inferiore sporgente. I giovani vivono tra mangrovie e praterie marine, mentre i grandi adulti cacciano da soli in mare aperto. La sua carne può contenere la ciguatossina accumulata dai pesci di barriera di cui si nutre."
+  },
+  {
    "k": "A long-bodied early tetrapod about 1.5 metres long from Early Carboniferous rocks of West Virginia, about 330 million years old. It had a flat, broad head marked with the grooves of a lateral-line system for sensing movement in the water, small legs and an eel-like body with about 40 vertebrae in front of the hips. It lived almost entirely in water, swimming with side-to-side waves of its body and snapping up fish.",
    "v": "Un tetrapode primitivo dal corpo allungato, lungo circa 1,5 metri, proveniente da rocce del Carbonifero inferiore della Virginia Occidentale risalenti a circa 330 milioni di anni fa. Aveva una testa piatta e larga segnata dai solchi di un sistema della linea laterale per percepire i movimenti nell'acqua, zampe piccole e un corpo anguilliforme con circa 40 vertebre davanti al bacino. Viveva quasi interamente in acqua, nuotando con ondulazioni laterali del corpo e abboccando pesci."
   },
@@ -1213,6 +1245,10 @@
    "v": "Un primitivo parente delle stelle marine largo diversi centimetri, vicino all'antenato comune di stelle marine e ofiure. Le sue cinque ampie braccia a forma di petalo erano irrigidite da file di placche a bastoncino che partivano dal centro di ogni braccio come le nervature di una foglia. Giaceva sul fondale nutrendosi di detriti e pellicole organiche."
   },
   {
+   "k": "A pufferfish of Indo-Pacific reefs and lagoons up to about 50 cm long, grey-brown with white spots, a white belly and rings round its eyes and dark pectoral-fin base. When threatened it gulps water and swells into a prickly ball too big for most predators to swallow. Its skin and organs hold tetrodotoxin, a nerve poison made by bacteria that is far deadlier than cyanide. It crushes snails, crabs, sea stars, sponges and coral with a beak of four fused teeth.",
+   "v": "Un pesce palla delle barriere e delle lagune dell'Indo-Pacifico, lungo fino a circa 50 cm, grigio-bruno con macchie bianche, ventre bianco e anelli attorno agli occhi e alla base scura delle pinne pettorali. Se minacciato inghiotte acqua e si gonfia in una palla spinosa troppo grande per la maggior parte dei predatori. La pelle e gli organi contengono tetrodotossina, un veleno nervoso prodotto da batteri, molto più letale del cianuro. Frantuma chiocciole, granchi, stelle marine, spugne e coralli con un becco di quattro denti saldati."
+  },
+  {
    "k": "A pygmy grasshopper less than a centimetre long in Early Miocene Dominican amber, about 18 million years old, named after David Attenborough. Its back is covered by the long, keeled shield typical of pygmy grasshoppers, but unlike its living relatives it still had small forewings and remnants of hind wings, a glimpse of a lineage in the middle of losing its wings. Pygmy grasshoppers graze on algae, mosses and plant debris on damp ground and leap away with their strong hind legs.",
    "v": "Una cavalletta pigmea lunga meno di un centimetro nell'ambra dominicana del Miocene inferiore, di circa 18 milioni di anni fa, dedicata a David Attenborough. Il dorso è coperto dal lungo scudo carenato tipico dei tetrigidi, ma a differenza dei parenti attuali aveva ancora piccole ali anteriori e resti di ali posteriori, uno sguardo su una stirpe nel pieno della perdita delle ali. Le cavallette pigmee brucano alghe, muschi e detriti vegetali sul terreno umido e fuggono con un salto grazie alle forti zampe posteriori."
   },
@@ -1363,6 +1399,10 @@
   {
    "k": "A sea-going relative of the living tuatara, about 60 cm long, from the Late Jurassic lagoons of southern Germany, about 150 million years ago. Its body became long and eel-like, with a narrow head, nostrils set far back, tiny limbs and an extremely long tail making up most of its length. It swam by waving its body from side to side and snapped up small fish.",
    "v": "Un parente marino dell'odierno tuatara, lungo circa 60 cm, delle lagune del Giurassico superiore della Germania meridionale, circa 150 milioni di anni fa. Il suo corpo era diventato lungo e simile a un'anguilla, con testa stretta, narici molto arretrate, arti minuscoli e una coda lunghissima che costituiva gran parte della lunghezza. Nuotava ondulando da un lato all'altro e catturava piccoli pesci."
+  },
+  {
+   "k": "A seahorse of Indo-Pacific estuaries, seagrass beds and reefs, about 17 cm tall, usually golden yellow, sandy or black with fine dark speckles. It swims upright, fanning a small dorsal fin, and anchors itself with its curled, grasping tail; its horse-like head is set at a right angle to a body armoured in bony rings. It snaps up tiny crustaceans with a sudden flick of its long tube snout. The female lays her eggs in a pouch on the male's belly, and he carries and nourishes them for two to three weeks before giving birth to hundreds of tiny young.",
+   "v": "Un cavalluccio marino degli estuari, delle praterie di fanerogame e delle barriere dell'Indo-Pacifico, alto circa 17 cm, di solito giallo dorato, color sabbia o nero con fini macchioline scure. Nuota in posizione eretta agitando una piccola pinna dorsale e si ancora con la coda arrotolata e prensile; la testa equina forma quasi un angolo retto con il corpo corazzato di anelli ossei. Con uno scatto improvviso del lungo muso a tubo aspira minuscoli crostacei. La femmina depone le uova in una tasca sul ventre del maschio, che le porta e le nutre per due o tre settimane prima di partorire centinaia di piccoli."
   },
   {
    "k": "A segmented body is built from a chain of repeated units, each with its own set of muscles, nerves and often limbs or organs. Repetition makes it easy to evolve: in arthropods, groups of segments fused into specialised regions such as the head, thorax and abdomen of insects, and individual limbs became antennae, jaws, legs or gills. Annelid worms, arthropods and vertebrates, with their repeated vertebrae and muscle blocks, are all segmented, though whether this has a single origin is debated. Trilobites from the Cambrian show it clearly.",
@@ -1661,6 +1701,10 @@
    "v": "Una piccola lucertola planatrice lunga circa 15 centimetri, vissuta nelle foreste del Cretaceo inferiore della Cina. Otto costole lunghissime su ogni lato reggevano un'ala di pelle, che apriva per planare tra gli alberi come i draghi volanti dell'Asia di oggi. Catturava insetti tra i rami."
   },
   {
+   "k": "A small gourami, about 6 cm long, of warm, shallow and still waters in Thailand and nearby lands: marshes, rice paddies and ditches. A labyrinth organ above the gills lets it gulp air at the surface, so it lives in water too stale and oxygen-poor for most fish. Males are fiercely territorial, flaring their gill covers and fins at rivals and fighting with bites; wild males are reddish with iridescent blue-green scales, and centuries of breeding for fights and show in Thailand produced the huge flowing fins and vivid colours of aquarium strains. The male blows a floating nest of bubbles, catches the sinking eggs in his mouth, spits them into the nest and guards eggs and young alone.",
+   "v": "Un piccolo gourami di circa 6 cm, delle acque calde, basse e stagnanti della Thailandia e dei paesi vicini: paludi, risaie e fossi. Un organo labirinto sopra le branchie gli permette di ingoiare aria in superficie, così vive in acque troppo stagnanti e povere di ossigeno per la maggior parte dei pesci. I maschi sono ferocemente territoriali, spalancano opercoli e pinne davanti ai rivali e combattono a morsi; i maschi selvatici sono rossastri con squame iridescenti blu-verdi, e secoli di selezione per i combattimenti e le esposizioni in Thailandia hanno prodotto le enormi pinne fluttuanti e i colori vivaci delle varietà d'acquario. Il maschio soffia un nido di bolle galleggiante, raccoglie in bocca le uova che affondano, le sputa nel nido e sorveglia da solo uova e piccoli."
+  },
+  {
    "k": "A small grey-white acorn barnacle, up to 15 mm across, that carpets rocky shores of the cold North Atlantic and Arctic. Six wall plates form a steep cone with a diamond-shaped opening that is sealed shut by hinged plates at low tide. When the water returns it opens up and filters plankton with feathery legs.",
    "v": "Un piccolo balano grigio-biancastro, fino a 15 mm di diametro, che ricopre le coste rocciose del freddo Atlantico settentrionale e dell'Artico. Sei placche formano un cono ripido con apertura a losanga, chiusa con piastre articolate con la bassa marea. Al ritorno dell'acqua si apre e filtra il plancton con zampe piumose."
   },
@@ -1915,6 +1959,10 @@
   {
    "k": "A smooth, tightly coiled, almost ornament-free ammonite that first appeared at the very start of the Jurassic and lasted, little changed, almost to the end of the Cretaceous: one of the longest-lived of all ammonite lines. Its flattened shell and intricately frilled, sinuous suture lines mark it as a specialist of deep, open water far from shore, unlike the ribbed, shallow-water ammonites common elsewhere. It hunted small crustaceans and plankton with a crown of arms while gas-filled chambers kept it hovering at depth.",
    "v": "Ammonite liscia, strettamente avvolta e quasi priva di ornamentazione, comparsa proprio all'inizio del Giurassico e sopravvissuta, pressoché immutata, fin quasi alla fine del Cretaceo: una delle linee di ammoniti più longeve. Il suo guscio appiattito e le linee di sutura sinuose e finemente increspate la segnano come specialista delle acque profonde e aperte, lontano dalla costa, a differenza delle ammoniti costiere costolate comuni altrove. Cacciava piccoli crostacei e plancton con una corona di braccia, mentre camere piene di gas la mantenevano sospesa in profondità."
+  },
+  {
+   "k": "A snake-like fish of European rivers, lakes and coasts, usually 60-80 cm long and up to about 1.3 m, olive-brown above and yellowish below, with a single fin fringe running round its pointed tail. It hunts crayfish, insect larvae, worms, snails and small fish at night, mostly by smell, and on wet nights it can wriggle across damp grass from one pond or stream to another. After 5 to 20 years or more in fresh water it turns silver and swims about 5,000 km to the Sargasso Sea to spawn once and die; its leaf-shaped larvae drift back on the Gulf Stream and reach the coasts as transparent glass eels. Overfishing, dams and disease have made it critically endangered.",
+   "v": "Un pesce dal corpo serpentiforme di fiumi, laghi e coste d'Europa, lungo di solito 60-80 cm e fino a circa 1,3 m, bruno oliva sopra e giallastro sotto, con un'unica frangia di pinna che gira attorno alla coda appuntita. Di notte caccia soprattutto con l'olfatto gamberi di fiume, larve di insetti, vermi, chiocciole e piccoli pesci, e nelle notti umide può strisciare sull'erba bagnata da uno stagno o da un ruscello all'altro. Dopo 5-20 anni o più in acqua dolce diventa argentato e nuota per circa 5.000 km fino al Mar dei Sargassi, dove si riproduce una sola volta e muore; le sue larve a forma di foglia tornano trasportate dalla Corrente del Golfo e raggiungono le coste come trasparenti ceche. Pesca eccessiva, dighe e malattie l'hanno reso in pericolo critico di estinzione."
   },
   {
    "k": "A snakefly from the Middle Jurassic forests of northern China, about 165 million years ago, named for its long neck: the first segment of its thorax was stretched into a slender stalk carrying a flat head. It had four clear, net-veined wings, and like living snakeflies it probably hunted aphids and other small soft insects on bark, striking forward with its head like a snake. It belongs to a family of its own that bridges the two main branches of the snakefly family tree.",
@@ -2765,6 +2813,10 @@
    "v": "Una foca insolita della costa del Perù nel Miocene superiore, parente snella delle foche monache. Aveva un collo notevolmente lungo e un muso lungo e stretto, e probabilmente afferrava i pesci con rapidi scatti laterali della testa. Aveva ancora arti robusti e forse trascorreva molto tempo sulle coste rocciose."
   },
   {
+   "k": "Anabantiformes",
+   "v": "Anabantiformi"
+  },
+  {
    "k": "Anchor Worm",
    "v": "Verme àncora"
   },
@@ -2787,6 +2839,18 @@
   {
    "k": "Anfesta",
    "v": "Anfesta"
+  },
+  {
+   "k": "Anglerfish",
+   "v": "Rane pescatrici"
+  },
+  {
+   "k": "Anguillidae",
+   "v": "Anguillidi"
+  },
+  {
+   "k": "Anguilliformes",
+   "v": "Anguilliformi"
   },
   {
    "k": "Animals can be carried across the sea on mats of floating vegetation and uprooted trees torn loose by floods and storms. New World monkeys and caviomorph rodents, the group of guinea pigs and capybaras, are thought to have reached South America from Africa this way in the Paleogene, when the Atlantic was narrower, and lemurs probably rafted to Madagascar. In 1995 a hurricane carried a group of green iguanas on a raft of logs to the Caribbean island of Anguilla.",
@@ -2875,6 +2939,14 @@
   {
    "k": "Araneomorphae",
    "v": "Araneomorfi"
+  },
+  {
+   "k": "Arapaima",
+   "v": "Arapaima"
+  },
+  {
+   "k": "Arapaimidae",
+   "v": "Arapaimidi"
   },
   {
    "k": "Arboroharamiya",
@@ -3021,6 +3093,18 @@
    "v": "Ateleaspis"
   },
   {
+   "k": "Atlantic Bluefin Tuna",
+   "v": "Tonno rosso"
+  },
+  {
+   "k": "Atlantic Cod",
+   "v": "Merluzzo bianco"
+  },
+  {
+   "k": "Atlantic Mudskipper",
+   "v": "Perioftalmo atlantico"
+  },
+  {
    "k": "Atlantic Salmon",
    "v": "Salmone atlantico"
   },
@@ -3103,6 +3187,10 @@
   {
    "k": "Barnacle",
    "v": "Cirripede"
+  },
+  {
+   "k": "Barracuda",
+   "v": "Barracuda"
   },
   {
    "k": "Barytherium",
@@ -3199,6 +3287,10 @@
   {
    "k": "Bilaterian animals have a head end and a tail end, a back and a belly, and a left side that mirrors the right. Moving head first favoured gathering sense organs and nerves at the front, the start of a brain, and a through-gut from mouth to anus. Branching trails and burrows in late Ediacaran rocks show such animals were already crawling about, and the rice-grain-sized Ikaria from South Australia may be one of their makers; Kimberella was probably bilaterian too. Sea stars are radial as adults, but their larvae are bilateral.",
    "v": "Gli animali bilateri hanno un’estremità della testa e una della coda, un dorso e un ventre, e un lato sinistro che rispecchia il destro. Muoversi a testa avanti ha favorito la concentrazione di organi di senso e nervi nella parte anteriore, l’inizio di un cervello, e un intestino passante dalla bocca all’ano. Piste ramificate e tane in rocce del tardo Ediacarano mostrano che tali animali già strisciavano, e Ikaria, grande come un chicco di riso e trovato nell’Australia Meridionale, potrebbe essere uno degli autori; anche Kimberella era probabilmente un bilaterio. Le stelle marine da adulte hanno simmetria raggiata, ma le loro larve sono bilaterali."
+  },
+  {
+   "k": "Billfish",
+   "v": "Pesci spada e marlin"
   },
   {
    "k": "Biologists count behaviour as teaching only if it costs the teacher something and helps the pupil learn faster than it would alone. Meerkat helpers give pups dead or disabled scorpions with the sting removed, then live ones as the pups grow more skilled. Cheetah mothers release live prey for their cubs to chase, and Temnothorax ants lead nestmates to food by tandem running, slowing down until the follower catches up. Such clear cases are rare outside humans.",
@@ -3299,6 +3391,10 @@
   {
    "k": "Bonobo",
    "v": "Bonobo"
+  },
+  {
+   "k": "Bonytongue",
+   "v": "Osteoglosside"
   },
   {
    "k": "Book gills are flattened plates on the underside of the abdomen, each made of a stack of thin leaves like the pages of a book, with blood flowing between them. In horseshoe crabs they sit on flap-like abdominal limbs that beat rhythmically, both ventilating the gills and helping the animal swim, as juveniles do upside down. Horseshoe crabs go back at least to the late Ordovician, when Lunataspis lived in what is now Canada, and sea scorpions probably breathed with similar gill tracts, though how theirs worked is debated.",
@@ -3709,6 +3805,18 @@
    "v": "Cicadidi"
   },
   {
+   "k": "Cichlid",
+   "v": "Ciclide"
+  },
+  {
+   "k": "Cichlidae",
+   "v": "Ciclidi"
+  },
+  {
+   "k": "Cichliformes",
+   "v": "Cichliformi"
+  },
+  {
    "k": "Claspers are rod-like extensions of the pelvic fins in male sharks, rays and chimaeras, stiffened by cartilage and grooved to channel sperm. During mating the male rotates one forward and inserts it into the female's cloaca, often gripping her with his teeth to hold on; male chimaeras even carry an extra clasper on the forehead. Placoderms had claspers too, as separate bony structures behind the pelvic fins: in the Devonian Microbrachius they are among the earliest evidence of copulation in vertebrates.",
    "v": "Gli pterigopodi sono prolungamenti a forma di bastoncino delle pinne pelviche di squali, razze e chimere maschi, irrigiditi dalla cartilagine e solcati da una scanalatura che convoglia lo sperma. Durante l’accoppiamento il maschio ne ruota uno in avanti e lo inserisce nella cloaca della femmina, spesso tenendola con i denti; le chimere maschi hanno perfino un ulteriore organo di presa sulla fronte. Anche i placodermi li avevano, come strutture ossee separate dietro le pinne pelviche: in Microbrachius, del Devoniano, sono tra le prove più antiche di copula nei vertebrati."
   },
@@ -3739,6 +3847,10 @@
   {
    "k": "Cockroach",
    "v": "Blatta"
+  },
+  {
+   "k": "Cod",
+   "v": "Merluzzi"
   },
   {
    "k": "Coelacanth",
@@ -4257,6 +4369,10 @@
    "v": "Elonichthys"
   },
   {
+   "k": "Elopomorpha",
+   "v": "Elopomorfi"
+  },
+  {
    "k": "Elpistostege",
    "v": "Elpistostege"
   },
@@ -4377,6 +4493,14 @@
    "v": "Esconites"
   },
   {
+   "k": "Esocidae",
+   "v": "Esocidi"
+  },
+  {
+   "k": "Esociformes",
+   "v": "Esociformi"
+  },
+  {
    "k": "Eucalyptocrinites",
    "v": "Eucalyptocrinites"
   },
@@ -4457,8 +4581,16 @@
    "v": "Gruccione"
   },
   {
+   "k": "European Eel",
+   "v": "Anguilla europea"
+  },
+  {
    "k": "European Mole Cricket",
    "v": "Grillotalpa"
+  },
+  {
+   "k": "European Plaice",
+   "v": "Passera di mare"
   },
   {
    "k": "European Purseweb Spider",
@@ -4545,6 +4677,10 @@
    "v": "Polpo frittella"
   },
   {
+   "k": "Flatfish",
+   "v": "Pesci piatti"
+  },
+  {
    "k": "Flippers",
    "v": "Pinne"
   },
@@ -4597,8 +4733,16 @@
    "v": "L’immobilità consiste nel restare completamente fermi quando si percepisce un pericolo, così che i predatori che si affidano al movimento perdano di vista la preda. È una delle risposte difensive più diffuse, presente in insetti, pesci, rane, uccelli e mammiferi; i cerbiatti e i giovani leprotti possono restare immobili nell’erba per ore. In molti vertebrati durante l’immobilità il cuore rallenta, una risposta nota come bradicardia da paura, mentre il corpo resta pronto alla fuga. Unita al mimetismo, l’immobilità può rendere un animale quasi invisibile."
   },
   {
+   "k": "Freshwater Angelfish",
+   "v": "Pesce angelo d'acqua dolce"
+  },
+  {
    "k": "Freshwater Pearl Mussel",
    "v": "Mitilo perlifero di fiume"
+  },
+  {
+   "k": "Freshwater eel",
+   "v": "Anguilla"
   },
   {
    "k": "Freshwater mussel",
@@ -4643,6 +4787,14 @@
   {
    "k": "Fuxianhuia",
    "v": "Fuxianhuia"
+  },
+  {
+   "k": "Gadidae",
+   "v": "Gadidi"
+  },
+  {
+   "k": "Gadiformes",
+   "v": "Gadiformi"
   },
   {
    "k": "Galapagos Giant Tortoise",
@@ -4707,6 +4859,14 @@
   {
    "k": "Giant Gippsland Earthworm",
    "v": "Lombrico gigante del Gippsland"
+  },
+  {
+   "k": "Giant Moray",
+   "v": "Murena gigante"
+  },
+  {
+   "k": "Giant Oarfish",
+   "v": "Re di aringhe"
   },
   {
    "k": "Giant Pacific Octopus",
@@ -4821,6 +4981,14 @@
    "v": "Gnathorhiza"
   },
   {
+   "k": "Gobiiformes",
+   "v": "Gobiiformi"
+  },
+  {
+   "k": "Goby",
+   "v": "Ghiozzo"
+  },
+  {
    "k": "Gogia",
    "v": "Gogia"
   },
@@ -4873,6 +5041,10 @@
    "v": "Gordioidi"
   },
   {
+   "k": "Gourami",
+   "v": "Gourami"
+  },
+  {
    "k": "Grass Carp",
    "v": "Carpa erbivora"
   },
@@ -4891,6 +5063,10 @@
   {
    "k": "Great Auk",
    "v": "Alca impenne"
+  },
+  {
+   "k": "Great Barracuda",
+   "v": "Barracuda maggiore"
   },
   {
    "k": "Great Diving Beetle",
@@ -4935,6 +5111,10 @@
   {
    "k": "Greater Rhea",
    "v": "Nandù comune"
+  },
+  {
+   "k": "Green Humphead Parrotfish",
+   "v": "Pesce pappagallo bisonte"
   },
   {
    "k": "Green River Gar",
@@ -5207,6 +5387,10 @@
   {
    "k": "Human language combines a limited set of sounds or signs into words, and words into sentences by rules of grammar, so it can express an unlimited number of new ideas, including things far away, in the past or imaginary. It depends on fine control of breathing and the tongue, on brain regions such as Broca's area, and on genes such as FOXP2. When it arose is debated: it was probably present in Homo sapiens by the later Quaternary, and Neanderthals may have had some form of it.",
    "v": "Il linguaggio umano combina un insieme limitato di suoni o segni in parole, e le parole in frasi secondo regole grammaticali, così da poter esprimere un numero illimitato di idee nuove, comprese cose lontane, passate o immaginarie. Si basa su un controllo fine del respiro e della lingua, su regioni cerebrali come l'area di Broca e su geni come FOXP2. Quando sia nato è dibattuto: era probabilmente presente in Homo sapiens nella parte più recente del Quaternario, e forse anche i Neanderthal ne avevano una qualche forma."
+  },
+  {
+   "k": "Humpback Anglerfish",
+   "v": "Diavolo nero"
   },
   {
    "k": "Hurdia",
@@ -5501,6 +5685,10 @@
    "v": "Isorophus"
   },
   {
+   "k": "Istiophoriformes",
+   "v": "Istioforiformi"
+  },
+  {
    "k": "Jackfruit",
    "v": "Giaca"
   },
@@ -5641,6 +5829,14 @@
    "v": "Kylinxia"
   },
   {
+   "k": "Labridae",
+   "v": "Labridi"
+  },
+  {
+   "k": "Labriformes",
+   "v": "Labriformi"
+  },
+  {
    "k": "Labyrinth Spider",
    "v": "Ragno labirinto"
   },
@@ -5655,6 +5851,10 @@
   {
    "k": "Lampreys and hagfish, the living jawless vertebrates, have lymphocytes much like ours, but their receptors are not antibodies. Each cell builds a unique variable lymphocyte receptor by copying modules of leucine-rich repeats into its gene, a process discovered only in 2004. One type is even released into the blood like an antibody. Because jawed vertebrates use unrelated genes for the same task, adaptive immunity probably evolved twice, independently, more than 500 million years ago.",
    "v": "Lamprede e missine, i vertebrati senza mascelle viventi, hanno linfociti molto simili ai nostri, ma i loro recettori non sono anticorpi. Ogni cellula costruisce un recettore linfocitario variabile unico copiando nel proprio gene moduli di ripetizioni ricche di leucina, un processo scoperto solo nel 2004. Un tipo viene persino rilasciato nel sangue come un anticorpo. Poiché i vertebrati con mascelle usano geni non imparentati per lo stesso compito, l'immunità adattativa si è probabilmente evoluta due volte, in modo indipendente, oltre 500 milioni di anni fa."
+  },
+  {
+   "k": "Lampriformes",
+   "v": "Lampriformi"
   },
   {
    "k": "Land slug",
@@ -5807,6 +6007,10 @@
   {
    "k": "Longipteryx",
    "v": "Longipteryx"
+  },
+  {
+   "k": "Lophiiformes",
+   "v": "Lofiformi"
   },
   {
    "k": "Loricifera",
@@ -6133,6 +6337,10 @@
    "v": "Meiatermes"
   },
   {
+   "k": "Melanocetidae",
+   "v": "Melanocetidi"
+  },
+  {
    "k": "Meropidae",
    "v": "Meropidae"
   },
@@ -6265,6 +6473,10 @@
    "v": "Medusa luna"
   },
   {
+   "k": "Moray eel",
+   "v": "Murena"
+  },
+  {
    "k": "Moropus",
    "v": "Moropus"
   },
@@ -6307,6 +6519,10 @@
   {
    "k": "Multituberculate",
    "v": "Multitubercolato"
+  },
+  {
+   "k": "Muraenidae",
+   "v": "Murenidi"
   },
   {
    "k": "Murchisonia",
@@ -6521,6 +6737,10 @@
    "v": "Calabrone gigante asiatico"
   },
   {
+   "k": "Northern Pike",
+   "v": "Luccio"
+  },
+  {
    "k": "Nosy Hara Leaf Chameleon",
    "v": "Camaleonte foglia di Nosy Hara"
   },
@@ -6543,6 +6763,10 @@
   {
    "k": "Nutcracker Man",
    "v": "Paranthropus boisei"
+  },
+  {
+   "k": "Oarfish",
+   "v": "Regalecidi"
   },
   {
    "k": "Ocean Quahog",
@@ -6723,6 +6947,10 @@
   {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
    "v": "Uno dei lombrichi più grandi del mondo, presente solo in una piccola area del Victoria sud-orientale, in Australia, di solito lungo circa un metro e fino a tre. Vive in profondità nell'argilla umida grigio-azzurra vicino ai corsi d'acqua, in tane permanenti, e sale raramente in superficie; quando si muove nella tana può produrre gorgoglii udibili da sopra. Si riproduce lentamente, deponendo una sola grande capsula di uova alla volta, ed è protetto come specie minacciata."
+  },
+  {
+   "k": "One of the largest freshwater fish, from the rivers and floodplain lakes of the Amazon basin, commonly 2-2.5 m long and up to about 3 m and 200 kg, olive-grey in front with the scales of its rear half edged in red. Its swim bladder works as a lung, and it must rise to gulp air every 5 to 15 minutes, which lets it live in warm, oxygen-poor backwaters. Its huge scales, with a hard mineral outer layer over tough flexible fibres, are so strong that piranha teeth cannot cut through them. It sucks in fish whole, and the male guards the nest and then shepherds the swarming young around his dark head for months.",
+   "v": "Uno dei più grandi pesci d'acqua dolce, dei fiumi e dei laghi di pianura alluvionale del bacino amazzonico, lungo comunemente 2-2,5 m e fino a circa 3 m per 200 kg, grigio oliva davanti e con le squame della metà posteriore orlate di rosso. La sua vescica natatoria funziona da polmone e deve salire a ingoiare aria ogni 5-15 minuti, il che gli permette di vivere in acque stagnanti calde e povere di ossigeno. Le sue enormi squame, con uno strato esterno duro e mineralizzato sopra fibre tenaci e flessibili, sono così robuste che i denti dei piranha non riescono a tagliarle. Aspira i pesci interi, e il maschio sorveglia il nido e poi guida per mesi lo sciame di piccoli attorno alla sua testa scura."
   },
   {
    "k": "One of the largest invertebrates, up to about 12-13 m long including its two long feeding tentacles, which end in clubs lined with toothed suckers. It has the biggest eyes of any animal, up to 27 cm across, for seeing in the dark at 300-1,000 m depth. It was first filmed alive only in 2004; sperm whales hunt it and often carry sucker scars from the fight.",
@@ -6965,6 +7193,10 @@
    "v": "Gli osmoconformi mantengono i liquidi corporei a una concentrazione salina complessiva simile a quella dell'acqua di mare circostante, così che l'acqua non entra né esce e spendono poca energia per l'equilibrio idrico. La maggior parte degli invertebrati marini vive così, dalle meduse e stelle marine ai polpi e alle grancevole, e così anche le missine, gli unici vertebrati il cui sangue è salato come il mare. Il prezzo è che non tollerano l'acqua dolce o salmastra: gli echinodermi, osmoconformi rigorosi, non hanno mai colonizzato fiumi o laghi."
   },
   {
+   "k": "Osphronemidae",
+   "v": "Osfronemidi"
+  },
+  {
    "k": "Osteoderms are plates of bone that grow in the deeper layer of the skin beneath the scales. Crocodiles carry rows of them along the back, where they stiffen the body, help absorb heat from the sun and may even store calcium for eggshells. They evolved many times: in Triassic aetosaurs, in the heavily armoured ankylosaurs of the Jurassic and Cretaceous, in Gila monsters and some frogs, and among mammals in armadillos and the car-sized glyptodonts of the Quaternary.",
    "v": "Gli osteodermi sono placche ossee che crescono nello strato profondo della pelle, sotto le squame. I coccodrilli ne hanno file lungo il dorso, dove irrigidiscono il corpo, aiutano ad assorbire il calore del sole e forse immagazzinano perfino calcio per i gusci delle uova. Si sono evoluti molte volte: negli aetosauri del Triassico, negli anchilosauri pesantemente corazzati del Giurassico e del Cretaceo, nel mostro di Gila e in alcune rane e, tra i mammiferi, negli armadilli e nei gliptodonti grandi come un'automobile del Quaternario."
   },
@@ -7003,6 +7235,10 @@
   {
    "k": "Owl",
    "v": "Gufo"
+  },
+  {
+   "k": "Oxudercidae",
+   "v": "Oxudercidi"
   },
   {
    "k": "Oxydactylus",
@@ -7163,6 +7399,10 @@
   {
    "k": "Parasitoid wasp",
    "v": "Vespa parassitoide"
+  },
+  {
+   "k": "Parrotfish",
+   "v": "Pesce pappagallo"
   },
   {
    "k": "Passaloteuthis",
@@ -7333,6 +7573,10 @@
    "v": "Maiali, facoceri, rinoceronti, bufali d'acqua ed elefanti si rotolano nel fango, che li rinfresca più a lungo dell'acqua pura perché lo strato umido evapora lentamente. I maiali non hanno quasi ghiandole sudoripare funzionanti e d'estate dipendono molto dagli insogli. Una volta secca, la crosta fa da filtro solare e da barriera contro mosche pungenti e zecche, che si staccano con essa quando l'animale si strofina contro un albero. Gli insogli usati anno dopo anno diventano pozze sfruttate anche da rane, insetti e uccelli."
   },
   {
+   "k": "Pike",
+   "v": "Luccio"
+  },
+  {
    "k": "Pilidiophora",
    "v": "Pilidiofori"
   },
@@ -7391,6 +7635,14 @@
   {
    "k": "Plecoptera",
    "v": "Plecotteri"
+  },
+  {
+   "k": "Pleuronectidae",
+   "v": "Pleuronettidi"
+  },
+  {
+   "k": "Pleuronectiformes",
+   "v": "Pleuronettiformi"
   },
   {
    "k": "Pleurosaurus",
@@ -7613,6 +7865,10 @@
    "v": "Pteropodi"
   },
   {
+   "k": "Pufferfish",
+   "v": "Pesce palla"
+  },
+  {
    "k": "Puijila",
    "v": "Puijila"
   },
@@ -7717,8 +7973,16 @@
    "v": "Ofiura dei Caraibi"
   },
   {
+   "k": "Reef Stonefish",
+   "v": "Pesce pietra"
+  },
+  {
    "k": "Reefs are built when generations of animals lay their skeletons on those of their ancestors. Cloudina formed small reef-like mounds in the late Ediacaran, and cup-shaped archaeocyathid sponges built the first true animal reefs in the early Cambrian before vanishing. Stromatoporoids and tabulate and rugose corals followed in the Ordovician to Devonian, rudist clams in the Cretaceous, and since the Triassic the stony corals with their symbiotic algae, builders of today's Great Barrier Reef.",
    "v": "Le scogliere si formano quando generazioni di animali depongono i propri scheletri su quelli degli antenati. Cloudina formava piccoli cumuli simili a scogliere alla fine dell'Ediacarano, e gli archeociati, spugne a forma di coppa, costruirono le prime vere scogliere animali all'inizio del Cambriano prima di scomparire. Seguirono, dall'Ordoviciano al Devoniano, stromatoporoidi e coralli tabulati e rugosi, nel Cretaceo le rudiste e, dal Triassico, i coralli duri con le loro alghe simbionti, costruttori dell'odierna Grande barriera corallina."
+  },
+  {
+   "k": "Regalecidae",
+   "v": "Regalecidi"
   },
   {
    "k": "Remingtonocetus",
@@ -7973,6 +8237,10 @@
    "v": "Scarabaeides"
   },
   {
+   "k": "Scarinae",
+   "v": "Scarini"
+  },
+  {
    "k": "Scavengers eat carcasses and other remains instead of killing their own food, returning nutrients to the ecosystem. On Cambrian sea floors, trilobites and other arthropods probably scavenged as well as hunted, as many marine arthropods still do. Today crabs, hagfish, amphipods, burying beetles, vultures and hyenas are specialist or part-time scavengers, and whale carcasses on the deep sea floor feed whole communities of them for decades. Most predators also scavenge when they can, because a carcass is food without the risks of a hunt.",
    "v": "Gli spazzini si nutrono di carcasse e altri resti invece di uccidere il proprio cibo, restituendo nutrienti all’ecosistema. Sui fondali del Cambriano, trilobiti e altri artropodi probabilmente si cibavano di carogne oltre a cacciare, come fanno ancora molti artropodi marini. Oggi granchi, missine, anfipodi, necrofori, avvoltoi e iene sono spazzini specializzati od occasionali, e le carcasse di balena sui fondali abissali nutrono intere comunità per decenni. Anche la maggior parte dei predatori mangia carogne quando può, perché una carcassa è cibo senza i rischi della caccia."
   },
@@ -7987,6 +8255,14 @@
   {
    "k": "Schistosomatidae",
    "v": "Schistosomatidi"
+  },
+  {
+   "k": "Scombridae",
+   "v": "Scombridi"
+  },
+  {
+   "k": "Scombriformes",
+   "v": "Scombriformi"
   },
   {
    "k": "Scorpaenidae",
@@ -8023,6 +8299,10 @@
   {
    "k": "Sea slug",
    "v": "Lumaca marina nuda"
+  },
+  {
+   "k": "Seahorse",
+   "v": "Cavalluccio marino"
   },
   {
    "k": "Seasonal migration is a regular round trip between places that are good at different times of year, triggered by changing day length and hormones; caged songbirds grow restless when the time comes. Monarch butterflies fly from Canada and the United States to winter in fir forests in the mountains of Mexico, a journey completed over several generations, and a bar-tailed godwit has flown nonstop from Alaska to Tasmania. Bonebeds of horned dinosaurs have been read as migrating herds, though this is debated.",
@@ -8095,6 +8375,10 @@
   {
    "k": "Shuyu",
    "v": "Shuyu"
+  },
+  {
+   "k": "Siamese Fighting Fish",
+   "v": "Pesce combattente"
   },
   {
    "k": "Siberia is the ancient craton beneath central Siberia, between the Yenisei and Lena rivers. In the Cambrian it was an island continent in the tropics, and its shallow seas hosted some of the first animal reefs, built by archaeocyathan sponges and microbes, now exposed in the Lena Pillars. Late in the Paleozoic it collided with the Kazakh blocks and Baltica, raising the Urals and joining Pangaea as the heart of Angaraland. At the end of the Permian the Siberian Traps poured out millions of cubic kilometres of basalt, and the gases they released are thought to have driven the end-Permian mass extinction, the greatest in Earth's history. In the lands along its southern edge the small feathered plant-eater Kulindadromeus lived in the Jurassic and Psittacosaurus in the Cretaceous, and in the Quaternary Siberia was the heart of the mammoth steppe, roamed by woolly rhinoceroses.",
@@ -8289,6 +8573,10 @@
    "v": "Sphenacodon"
   },
   {
+   "k": "Sphyraenidae",
+   "v": "Sfirenidi"
+  },
+  {
    "k": "Spiders make silk in glands in the abdomen and draw it out through spinnerets as a liquid protein that hardens as it is pulled; dragline silk is, weight for weight, stronger than steel and tougher than Kevlar. An orb web takes about an hour to build: a frame and radial spokes of dry silk, then a spiral of sticky capture thread laid from the outside in, and many orb-weavers eat their old web and spin a new one every day. Silk is older than webs: Attercopus fimbriunguis, from the Devonian of New York, had silk-producing spigots but no true spinnerets and probably used silk to line burrows or wrap eggs. Orb webs are known from Cretaceous amber and probably arose in the Jurassic, and wherever spiders live their webs shape the insect life around them.",
    "v": "I ragni producono la seta in ghiandole dell'addome e la estraggono dalle filiere come proteina liquida che si indurisce mentre viene tirata; a parità di peso, il filo di sicurezza è più resistente dell'acciaio e più tenace del Kevlar. Una tela orbicolare si costruisce in circa un'ora: una cornice e raggi di seta asciutta, poi una spirale di filo di cattura appiccicoso stesa dall'esterno verso l'interno, e molti ragni orbitelari mangiano la vecchia tela e ne tessono una nuova ogni giorno. La seta è più antica delle tele: Attercopus fimbriunguis, del Devoniano dello stato di New York, aveva fusuli che producevano seta ma non vere filiere, e probabilmente usava la seta per rivestire tane o avvolgere le uova. Le tele orbicolari sono note nell'ambra del Cretaceo e probabilmente nacquero nel Giurassico, e ovunque vivano ragni le loro tele plasmano la vita degli insetti attorno."
   },
@@ -8319,6 +8607,10 @@
   {
    "k": "Spoon-leaf mangrove",
    "v": "Kandelia obovata"
+  },
+  {
+   "k": "Spotted Seahorse",
+   "v": "Cavalluccio marino giallo"
   },
   {
    "k": "Squid",
@@ -8375,6 +8667,10 @@
   {
    "k": "Stomatopoda",
    "v": "Stomatopodi"
+  },
+  {
+   "k": "Stonefish",
+   "v": "Pesce pietra"
   },
   {
    "k": "Stonefly",
@@ -8441,12 +8737,20 @@
    "v": "Oloturia nuotatrice"
   },
   {
+   "k": "Swordfish",
+   "v": "Pesce spada"
+  },
+  {
    "k": "Swordfish Dolphin",
    "v": "Eurhinodelphis"
   },
   {
    "k": "Syllipsimopodi",
    "v": "Syllipsimopodi"
+  },
+  {
+   "k": "Synanceiidae",
+   "v": "Sinanceidi"
   },
   {
    "k": "Synapsid",
@@ -8459,6 +8763,10 @@
   {
    "k": "Synchronised spawning brings a whole population into breeding at once, timed by cues such as water temperature, day length and the phase of the moon. On the Great Barrier Reef many coral species release bundles of eggs and sperm on a few nights after the late-spring full moon, while palolo worms in the South Pacific swarm at the surface on particular nights set by the lunar calendar. Grunion fish lay their eggs on Californian beaches just after the highest tides. Flooding the water with gametes at once helps fertilisation and overwhelms egg-eaters.",
    "v": "La deposizione sincronizzata porta un’intera popolazione a riprodursi contemporaneamente, regolata da segnali come la temperatura dell’acqua, la durata del giorno e la fase lunare. Sulla Grande Barriera Corallina molte specie di coralli rilasciano pacchetti di uova e spermatozoi in poche notti dopo la luna piena di tarda primavera, mentre i vermi palolo del Pacifico meridionale sciamano in superficie in notti precise fissate dal calendario lunare. I grunion depongono le uova sulle spiagge della California subito dopo le maree più alte. Riempire l’acqua di gameti tutti insieme favorisce la fecondazione e sopraffà i mangiatori di uova."
+  },
+  {
+   "k": "Syngnathidae",
+   "v": "Singnatidi"
   },
   {
    "k": "Syngnathiformes",
@@ -8531,6 +8839,10 @@
   {
    "k": "Tethysaurus",
    "v": "Tethysaurus"
+  },
+  {
+   "k": "Tetraodontidae",
+   "v": "Tetraodontidi"
   },
   {
    "k": "Tetrigidae",
@@ -8745,6 +9057,10 @@
    "v": "Il grande bisonte selvatico della steppa a mammut dell'era glaciale, dall'Europa all'Alaska attraverso la Siberia, lungo fino a 3 m e alto 2 m al garrese. Aveva una gobba alta, una criniera scura e arruffata e lunghe corna ricurve, ed è il bisonte dipinto sulle pareti di Lascaux e Altamira. Le mandrie pascolavano le fredde praterie e nutrivano lupi, leoni e cacciatori umani."
   },
   {
+   "k": "The heaviest moray, an eel of Indo-Pacific reefs up to about 3 m long and 30 kg, brown with dense dark spots that merge into leopard blotches toward the tail and a black patch round its gill opening. It lurks in crevices by day with its mouth working open and shut to pump water over its gills, and hunts fish, octopuses and crabs at night mainly by smell. A second set of jaws in its throat shoots forward to grab prey and drag it down into the gullet. It sometimes hunts alongside groupers, flushing fish out of holes they cannot reach.",
+   "v": "La murena più pesante, un'anguilla delle barriere dell'Indo-Pacifico lunga fino a circa 3 m e pesante 30 kg, bruna con fitte macchie scure che verso la coda si fondono in chiazze leopardate, e una macchia nera attorno all'apertura branchiale. Di giorno sta in agguato nelle fessure aprendo e chiudendo la bocca per pompare acqua sulle branchie; di notte caccia pesci, polpi e granchi soprattutto con l'olfatto. Una seconda serie di mascelle nella gola scatta in avanti per afferrare la preda e trascinarla nell'esofago. A volte caccia insieme alle cernie, stanando pesci da buchi che queste non raggiungono."
+  },
+  {
    "k": "The heaviest spider alive, a brown, hairy tarantula of the rainforests of northern South America, with a body up to about 12 cm long, legs spanning up to 30 cm and a weight of up to 175 g. It lives in deep burrows in the damp forest floor and hunts at night for earthworms, insects and other small animals, now and then a frog, lizard or mouse, but rarely a bird despite its name. When threatened it hisses by rubbing its legs, rears up to show its 2 cm fangs, and kicks clouds of barbed, itching hairs off its abdomen.",
    "v": "Il ragno più pesante oggi vivente, una tarantola bruna e pelosa delle foreste pluviali del Sud America settentrionale, con un corpo lungo fino a circa 12 cm, zampe che si aprono fino a 30 cm e un peso fino a 175 g. Vive in profonde tane nel suolo umido della foresta e di notte caccia lombrichi, insetti e altri piccoli animali, a volte una rana, una lucertola o un topo, ma nonostante il nome inglese di «mangiatrice di uccelli» raramente un uccello. Se minacciata sibila sfregando le zampe, si solleva mostrando zanne di 2 cm e scalcia via dall'addome nuvole di peli urticanti uncinati."
   },
@@ -8889,6 +9205,10 @@
    "v": "Il più grande pangolino mai esistito, lungo fino a 2,5 metri e di circa 100 kg, che vagava per le foreste del Sud-est asiatico fino all'ultima era glaciale. Come i suoi parenti viventi, squarciava i nidi di formiche e termiti con enormi artigli e, quando minacciato, si arrotolava in una palla corazzata di squame embricate troppo grande e dura perché la maggior parte dei predatori potesse aprirla. Sopravvisse nel Borneo fino a soli circa 42.000-47.000 anni fa, uno degli ultimi grandi mammiferi dei tropici del Pleistocene a scomparire."
   },
   {
+   "k": "The largest parrotfish, up to about 1.3 m long and 45 kg, dull green with a pale face and a great bulbous hump on its forehead. Schools of them roam Indo-Pacific reefs, biting off chunks of living coral and algae-covered rock with a beak of fused teeth and grinding them in their throats; one fish turns several tonnes of reef into sand each year. Males fight by ramming each other head-on with their humps. They sleep together in caves and are slow to breed, so they have become rare where they are fished.",
+   "v": "Il più grande pesce pappagallo, lungo fino a circa 1,3 m e pesante 45 kg, verde spento con il muso chiaro e una grande gobba bulbosa sulla fronte. Branchi di questi pesci percorrono le barriere dell'Indo-Pacifico staccando con un becco di denti saldati pezzi di corallo vivo e di roccia coperta di alghe, che macinano in gola; un solo pesce trasforma ogni anno diverse tonnellate di barriera in sabbia. I maschi combattono cozzando frontalmente con le gobbe. Dormono insieme nelle grotte e si riproducono lentamente, perciò sono diventati rari dove vengono pescati."
+  },
+  {
    "k": "The largest penguin known, the \"colossus penguin\" of the late Eocene of Antarctica: up to 2 m long and some 115 kg, almost twice the height of its smaller relatives. Known from an unusually complete skeleton, the most complete fossil penguin found in Antarctica, it had a long, powerful, dagger-like bill and strong flippers for deep pursuit-diving after fish and squid. Its sheer bulk made it a slow, deliberate swimmer rather than a sprinter, but gave it a weight advantage over every other penguin of its time.",
    "v": "Il più grande pinguino conosciuto, il \"pinguino colosso\" del tardo Eocene dell'Antartide: lungo fino a 2 m e di circa 115 kg, quasi il doppio dell'altezza dei suoi parenti più piccoli. Noto da uno scheletro insolitamente completo, il fossile di pinguino più completo mai trovato in Antartide, aveva un becco lungo, possente e a forma di pugnale e pinne robuste per immersioni profonde all'inseguimento di pesci e calamari. La sua mole imponente lo rendeva un nuotatore lento e misurato più che uno scattista, ma gli dava un vantaggio di peso su ogni altro pinguino della sua epoca."
   },
@@ -8927,6 +9247,10 @@
   {
    "k": "The largest tree-living animal, a red-haired great ape whose arms span over 2 m; adult males weigh about 80 kg and grow broad cheek pads. Orangutans eat mainly fruit, use sticks and leaves as tools and build a new nest in the trees every night. A mother raises one young for about eight years, the longest childhood of any animal besides humans.",
    "v": "Il più grande animale arboricolo, una scimmia antropomorfa dal pelo rosso con braccia che superano i 2 m di apertura; i maschi adulti pesano circa 80 kg e sviluppano ampi cuscinetti sulle guance. Gli oranghi mangiano soprattutto frutta, usano bastoncini e foglie come strumenti e costruiscono ogni notte un nuovo nido tra gli alberi. Una madre alleva un solo piccolo per circa otto anni, l'infanzia più lunga di qualsiasi animale dopo l'uomo."
+  },
+  {
+   "k": "The largest tuna, a torpedo-shaped hunter of the Atlantic and the Mediterranean, usually about 2 m long and up to 3.3 m and 680 kg. It is dark metallic blue above and silver below, with a row of small yellow finlets in front of its tall crescent tail. A web of blood vessels keeps its swimming muscles, eyes and brain warmer than the sea around it, so it can hunt in cold water and cross the whole ocean, bursting to about 70 km/h after herring, mackerel and squid. Each year it returns to warm spawning grounds in the Gulf of Mexico or the Mediterranean.",
+   "v": "Il più grande dei tonni, un cacciatore a forma di siluro dell'Atlantico e del Mediterraneo, lungo di solito circa 2 m e fino a 3,3 m per 680 kg. È blu metallico scuro sul dorso e argenteo sotto, con una fila di piccole pinnule gialle davanti all'alta coda a mezzaluna. Una rete di vasi sanguigni mantiene i muscoli del nuoto, gli occhi e il cervello più caldi del mare circostante, così può cacciare in acque fredde e attraversare l'intero oceano, scattando a circa 70 km/h dietro aringhe, sgombri e calamari. Ogni anno torna a deporre le uova nelle acque calde del Golfo del Messico o del Mediterraneo."
   },
   {
    "k": "The largest waterfowl known, a flightless goose weighing 15-22 kg that grew to giant size on the predator-free Miocene islands of Gargano and Scontrone in what is now southern Italy. Its wings were too weak and stiff-wristed to fly with, but a small bony knob on the wrist of some fossil wing bones, like the spur living swans and geese fight with, shows it likely battered rivals with its wings rather than its bill to settle territorial and mating disputes. Grazed on island plants with no mammal predators to fear until its islands rejoined the mainland.",
@@ -8969,6 +9293,10 @@
    "v": "L'attuale elefante asiatico, alto fino a circa 2,75 m al garrese e di 4 tonnellate o più, con due bozze sulla fronte, orecchie piccole e un solo dito alla punta della proboscide. Solo i maschi hanno grandi zanne. Mangia fino a 150 kg di piante al giorno nelle foreste e nelle praterie dall'India al Sud-est asiatico."
   },
   {
+   "k": "The longest bony fish, a ribbon-shaped fish of the deep water of all warm and temperate oceans, usually 3 to 8 m long and reported up to 11 m. Its silvery body, marked with dark streaks and spots, carries a red dorsal fin along its whole length that rises over the head in a crest of long red rays, and its pelvic fins are two long red rays with paddle-like tips. It hangs head-up in the water, rippling its dorsal fin, and strains krill and other small animals from the water with its toothless mouth. Seldom seen alive, oarfish washed ashore may lie behind many sea-serpent stories.",
+   "v": "Il pesce osseo più lungo, un pesce a forma di nastro delle acque profonde di tutti gli oceani caldi e temperati, lungo di solito da 3 a 8 m e, secondo alcune segnalazioni, fino a 11 m. Il corpo argenteo, segnato da strisce e macchie scure, porta per tutta la lunghezza una pinna dorsale rossa che sopra la testa si alza in una cresta di lunghi raggi rossi; le pinne ventrali sono due lunghi raggi rossi terminati a paletta. Sta sospeso a testa in su nell'acqua facendo ondeggiare la dorsale e filtra krill e altri piccoli animali con la bocca senza denti. Raramente visto vivo, il re di aringhe spiaggiato potrebbe essere all'origine di molte storie di serpenti marini."
+  },
+  {
    "k": "The longest member of the weasel family, up to 1.8 m including its flattened, paddle-like tail, living in noisy family groups along the rivers, lakes and swamps of the Amazon and neighbouring basins of South America. A group is usually a breeding pair with their offspring of several years, which help to raise each new litter, and they communicate with a rich repertoire of calls. Each otter's creamy throat patch is unique, and they hunt fish such as characins and catfish by day, each eating several kilos a day. Families together will chase off caimans. Hunted close to extinction for its velvety fur in the 20th century, it is now endangered but has recovered in some protected areas.",
    "v": "Il membro più lungo della famiglia dei mustelidi (la lontra gigante), fino a 1,8 m compresa la coda appiattita a forma di pagaia, che vive in rumorosi gruppi familiari lungo fiumi, laghi e paludi dell'Amazzonia e dei bacini vicini del Sud America. Un gruppo è di solito formato da una coppia riproduttiva e dalla prole di diversi anni, che aiuta ad allevare ogni nuova cucciolata; comunicano con un ricco repertorio di richiami. La macchia color crema sulla gola è diversa in ogni lontra. Cacciano di giorno pesci come caracidi e pesci gatto, e ognuna ne mangia diversi chili al giorno. In famiglia scacciano i caimani. Cacciata quasi fino all'estinzione nel Novecento per la sua pelliccia vellutata, oggi è in pericolo, ma in alcune aree protette si è ripresa."
   },
@@ -9007,6 +9335,10 @@
   {
    "k": "The most scorpion-like sea scorpion, about 10-15 cm long, from mid-Silurian rocks of Scotland. It had a small head, a very broad, bulging body and a short, narrow tail held curled up over its back, ending in a curved, sting-like spike. Unlike its larger relatives, its legs seem to have lacked spines; it hunted small animals on the sea floor.",
    "v": "Lo scorpione marino più simile a uno scorpione, lungo circa 10-15 cm, del Siluriano medio della Scozia. Aveva una testa piccola, un corpo molto largo e rigonfio e una coda corta e stretta ripiegata sopra il dorso, che terminava con una punta ricurva simile a un pungiglione. A differenza dei suoi parenti più grandi, le sue zampe sembrano prive di spine; cacciava piccoli animali sul fondale."
+  },
+  {
+   "k": "The most venomous fish known, a squat, warty scorpionfish of shallow Indo-Pacific reefs up to about 40 cm long, mottled grey and brown with rusty, orange and yellow patches so that it looks like a weed-covered rock. It lies still on the bottom for hours and swallows passing fish and shrimps whole with its huge upturned mouth in a fraction of a second. The 13 spines along its back carry a venom that causes agonising pain and can kill a person who steps on it. It can survive out of water for hours at low tide.",
+   "v": "Il pesce più velenoso conosciuto, uno scorfano tozzo e verrucoso delle barriere poco profonde dell'Indo-Pacifico, lungo fino a circa 40 cm, chiazzato di grigio e bruno con macchie ruggine, arancio e gialle, tanto da sembrare un sasso coperto di alghe. Resta immobile sul fondo per ore e inghiotte interi pesci e gamberi di passaggio con l'enorme bocca rivolta verso l'alto in una frazione di secondo. Le 13 spine del dorso portano un veleno che provoca un dolore atroce e può uccidere chi le calpesta. Con la bassa marea sopravvive ore fuori dall'acqua."
   },
   {
    "k": "The most widespread large mammal of the Americas, ranging from southern Canada to Peru. Its size varies greatly across that range, from big northern bucks of over 100 kg to the tiny Key deer of the Florida Keys. It browses on leaves, twigs, acorns, fruit and many other plants and thrives where forest meets open fields. When alarmed it bounds away with its tail raised, flashing the white underside as a warning to the herd. Bucks regrow their antlers every year and shed them after the autumn rut, and the fawns are spotted for camouflage in the undergrowth. Where wolves and cougars have gone, it can become so numerous that it changes forests by eating their young trees.",
@@ -9469,6 +9801,10 @@
    "v": "Verme tubicolo"
   },
   {
+   "k": "Tuna and mackerel",
+   "v": "Tonni e sgombri"
+  },
+  {
    "k": "Tunicate",
    "v": "Tunicato"
   },
@@ -9745,6 +10081,10 @@
    "v": "Catostomo bianco"
   },
   {
+   "k": "White-spotted Puffer",
+   "v": "Pesce palla a macchie bianche"
+  },
+  {
    "k": "Whiteia",
    "v": "Whiteia"
   },
@@ -9787,6 +10127,10 @@
   {
    "k": "Xianglong",
    "v": "Xianglong"
+  },
+  {
+   "k": "Xiphiidae",
+   "v": "Xifiidi"
   },
   {
    "k": "Xiushanosteus",

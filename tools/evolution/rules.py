@@ -370,6 +370,25 @@ groups = {
  "Early artiodactyl":PLAC+['Ungulate'],
  "Early ruminant":PLAC+['Ungulate'],
  "Tapir":PLAC+['Ungulate'],
+ # added with the 18 modern teleosts
+ "Freshwater eel":JAW+['Bony fish'],
+ "Pike":JAW+['Bony fish'],
+ "Bonytongue":JAW+['Bony fish'],
+ "Cichlid":JAW+['Bony fish'],
+ "Gourami":JAW+['Bony fish'],
+ "Goby":JAW+['Bony fish'],
+ "Tuna and mackerel":JAW+['Bony fish'],
+ "Billfish":JAW+['Bony fish'],
+ "Cod":JAW+['Bony fish'],
+ "Flatfish":JAW+['Bony fish'],
+ "Oarfish":JAW+['Bony fish'],
+ "Anglerfish":JAW+['Bony fish'],
+ "Seahorse":JAW+['Bony fish'],
+ "Stonefish":JAW+['Bony fish'],
+ "Pufferfish":JAW+['Bony fish'],
+ "Moray eel":JAW+['Bony fish'],
+ "Parrotfish":JAW+['Bony fish'],
+ "Barracuda":JAW+['Bony fish'],
 }
 # Tree items need any one of these tags, and none of the "!" ones (unlisted items need "Animal").
 # Each list names the clades that really have the item: a species can't take up a trait of

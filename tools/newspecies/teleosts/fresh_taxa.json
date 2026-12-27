@@ -1,0 +1,90 @@
+{
+  "taxa": [
+    {
+      "name": "Elopomorpha",
+      "parent": "Teleostei",
+      "rank": "superorder"
+    },
+    {
+      "name": "Anguilliformes",
+      "parent": "Elopomorpha",
+      "rank": "order"
+    },
+    {
+      "name": "Anguillidae",
+      "parent": "Anguilliformes",
+      "rank": "family"
+    },
+    {
+      "name": "Esociformes",
+      "parent": "Protacanthopterygii",
+      "rank": "order"
+    },
+    {
+      "name": "Esocidae",
+      "parent": "Esociformes",
+      "rank": "family"
+    },
+    {
+      "name": "Arapaimidae",
+      "parent": "Osteoglossiformes",
+      "rank": "family"
+    },
+    {
+      "name": "Cichliformes",
+      "parent": "Ovalentaria",
+      "rank": "order"
+    },
+    {
+      "name": "Cichlidae",
+      "parent": "Cichliformes",
+      "rank": "family"
+    },
+    {
+      "name": "Anabantiformes",
+      "parent": "Teleostei",
+      "rank": "order"
+    },
+    {
+      "name": "Osphronemidae",
+      "parent": "Anabantiformes",
+      "rank": "family"
+    },
+    {
+      "name": "Gobiiformes",
+      "parent": "Teleostei",
+      "rank": "order"
+    },
+    {
+      "name": "Oxudercidae",
+      "parent": "Gobiiformes",
+      "rank": "family"
+    }
+  ],
+  "species": [
+    {
+      "id": "anguilla_anguilla",
+      "taxon": "Anguillidae"
+    },
+    {
+      "id": "esox_lucius",
+      "taxon": "Esocidae"
+    },
+    {
+      "id": "arapaima_gigas",
+      "taxon": "Arapaimidae"
+    },
+    {
+      "id": "pterophyllum_scalare",
+      "taxon": "Cichlidae"
+    },
+    {
+      "id": "betta_splendens",
+      "taxon": "Osphronemidae"
+    },
+    {
+      "id": "periophthalmus_barbarus",
+      "taxon": "Oxudercidae"
+    }
+  ]
+}

@@ -6159,7 +6159,7 @@
   {
    "id": "hexabranchus_sanguineus",
    "name": "Spanish Dancer",
-   "prompt": "Spanish Dancer (Hexabranchus sanguineus), a sea slug, about 40 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: One of the largest sea slugs, a nudibranch of Indo-Pacific reefs up to about 40 cm long, blood red with a pale edge to its broad, frilled mantle."
+   "prompt": "Spanish Dancer (Hexabranchus sanguineus), a sea slug, about 20 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: One of the largest sea slugs, a nudibranch of Indo-Pacific reefs up to about 40 cm long, blood red with a pale edge to its broad, frilled mantle."
   },
   {
    "id": "metasepia_pfefferi",
@@ -6214,7 +6214,7 @@
   {
    "id": "micrurus_fulvius",
    "name": "Eastern Coral Snake",
-   "prompt": "Eastern Coral Snake (Micrurus fulvius), an elapid snake, about 80 cm long, in open green plains under a crisp blue sky, Neogene. Appearance: A slender, shy cobra relative of the south-eastern United States, usually 50-80 cm long, ringed in black, yellow and red, with the red rings touching the yellow ones. Its small fangs deliver a venom that attacks the nerves and can stop a person's breathing."
+   "prompt": "Eastern Coral Snake (Micrurus fulvius), an elapid snake, about 65 cm long, in open green plains under a crisp blue sky, Neogene. Appearance: A slender, shy cobra relative of the south-eastern United States, usually 50-80 cm long, ringed in black, yellow and red, with the red rings touching the yellow ones. Its small fangs deliver a venom that attacks the nerves and can stop a person's breathing."
   },
   {
    "id": "morelia_viridis",
@@ -6234,7 +6234,1532 @@
   {
    "id": "morpho_menelaus",
    "name": "Blue Morpho",
-   "prompt": "Blue Morpho (Morpho menelaus), a butterfly, in flight, about 7 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: One of the largest butterflies of the rainforests of Central and South America, 13-15 cm across, whose upper wings flash a metallic blue made not by pigment but by tiny ridges on the scales that reflect blue light."
+   "prompt": "Blue Morpho (Morpho menelaus), a butterfly, in flight, about 13 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: One of the largest butterflies of the rainforests of Central and South America, 13-15 cm across, whose upper wings flash a metallic blue made not by pigment but by tiny ridges on the scales that reflect blue light."
+  },
+  {
+   "id": "praelepas_jaworskii",
+   "name": "Praelepas",
+   "prompt": "Praelepas (Praelepas jaworskii), a barnacle, growing in place, about 3 cm long, in a bright sunlit sea with vivid turquoise and teal water, Carboniferous. Appearance: One of the oldest known true barnacles, a small stalked animal from the Carboniferous coal-basin seas of the Donets and Kuznetsk regions. Its head plates were made of calcium phosphate rather than the calcite of later barnacles."
+  },
+  {
+   "id": "pollicipes_pollicipes",
+   "name": "Goose Barnacle",
+   "prompt": "Goose Barnacle (Pollicipes pollicipes), a barnacle, growing in place, about 8 cm long, in a bright sunlit sea with emerald-green water, Cretaceous. Appearance: A goose barnacle that grows in dense clumps on wave-battered rocky shores of the north-east Atlantic. A tough, scaly, dark stalk carries a claw-shaped head of grey plates ringed by many small ones, and it sweeps plankton from the surf with feathery legs."
+  },
+  {
+   "id": "lepas_anatifera",
+   "name": "Pelagic Gooseneck Barnacle",
+   "prompt": "Pelagic Gooseneck Barnacle (Lepas anatifera), a barnacle, floating at the surface, about 15 cm long, in a bright sunlit sea with dark indigo-blue water, Paleogene. Appearance: A goose barnacle that lives its whole life adrift, hanging by flexible stalks from floating wood, ship hulls and other flotsam in warm seas around the world."
+  },
+  {
+   "id": "semibalanus_balanoides",
+   "name": "Northern Acorn Barnacle",
+   "prompt": "Northern Acorn Barnacle (Semibalanus balanoides), a barnacle, growing in place, about 1.5 cm long, in a bright sunlit sea with vivid turquoise and teal water, Neogene. Appearance: A small grey-white acorn barnacle, up to 15 mm across, that carpets rocky shores of the cold North Atlantic and Arctic. Six wall plates form a steep cone with a diamond-shaped opening that is sealed shut by hinged plates at low tide."
+  },
+  {
+   "id": "chelonibia_testudinaria",
+   "name": "Turtle Barnacle",
+   "prompt": "Turtle Barnacle (Chelonibia testudinaria), a barnacle, growing in place, about 4 cm long, in a bright sunlit sea with dark indigo-blue water, Neogene. Appearance: A broad, low, volcano-shaped barnacle that cements itself to sea turtles, and also to crabs, manatees and other hosts, in warm seas worldwide. Its white, ribbed wall changes shape with whatever it grows on."
+  },
+  {
+   "id": "coronula_diadema",
+   "name": "Whale Barnacle",
+   "prompt": "Whale Barnacle (Coronula diadema), a barnacle, growing in place, about 5 cm long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: The humpback whale's barnacle: a heavy, crown-shaped barnacle up to 5 cm tall and 6 cm across, with six thick ribbed wall plates and a wide hexagonal opening. Its larvae settle on the whale's skin, guided by chemical cues, and the barnacle grows into it."
+  },
+  {
+   "id": "anelasma_squalicola",
+   "name": "Shark Barnacle",
+   "prompt": "Shark Barnacle (Anelasma squalicola), a barnacle, growing in place, about 2.5 cm long, in a bright sunlit sea with violet dusk-lit water, Pleistocene-to-present. Appearance: A shell-less barnacle about 2.5 cm long that lives as a parasite on deep-sea sharks such as lanternsharks and dogfish. It sticks out of the skin as a tough purplish-black sac, with root-like threads buried in the flesh that drink nutrients from the shark."
+  },
+  {
+   "id": "sacculina_carcini",
+   "name": "Crab Hacker Barnacle",
+   "prompt": "Crab Hacker Barnacle (Sacculina carcini), a barnacle, drifting in the water, about 2 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A parasitic barnacle that has lost almost everything that makes a barnacle. A larva injects itself into a young crab and grows as a web of root-like threads through its body, finally producing a yellowish egg sac under the crab's abdomen."
+  },
+  {
+   "id": "trypetesa_lampas",
+   "name": "Hermit Crab Boring Barnacle",
+   "prompt": "Hermit Crab Boring Barnacle (Trypetesa lampas), a barnacle, growing in place, about 5 mm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A tiny boring barnacle that lives in a slit-like burrow dissolved into the inside of whelk shells occupied by hermit crabs. The female, only a few millimetres long, has no hard plates and filters plankton with a few feathery legs poked out through the slit."
+  },
+  {
+   "id": "calanus_finmarchicus",
+   "name": "Calanus",
+   "prompt": "Calanus (Calanus finmarchicus), a copepod, about 3 mm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A copepod only 2-4 mm long, yet one of the most abundant animals of the North Atlantic. It grazes diatoms in the spring bloom and stores the energy as an orange-red oil sac, then sinks to 500-2,500 m to rest through the winter."
+  },
+  {
+   "id": "lernaea_cyprinacea",
+   "name": "Anchor Worm",
+   "prompt": "Anchor Worm (Lernaea cyprinacea), a copepod, drifting in the water, about 1.5 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present, the water vivid turquoise and teal. Appearance: The anchor worm, a parasitic copepod: the female loses her swimming shape and becomes a pale, worm-like body 1-2 cm long, anchored head-first in a fish's skin by horn-like arms. She leaves a red sore and trails two egg sacs."
+  },
+  {
+   "id": "pennella_balaenopterae",
+   "name": "Whale Louse Copepod",
+   "prompt": "Whale Louse Copepod (Pennella balaenopterae), a copepod, drifting in the water, about 30 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: The largest copepod, up to 30 cm long, a parasite mainly of sei and minke whales and occasionally of dolphins and seals."
+  },
+  {
+   "id": "ursavus_elmensis",
+   "name": "Ursavus",
+   "prompt": "Ursavus (Ursavus elmensis), a bear, about 90 cm long, in a lush emerald-green forest, Neogene. Appearance: The 'dawn bear', one of the earliest true bears, living in Miocene Europe about 15 million years ago. It was small, between a large cat and a wolf in size, with a longer tail and a more flexible body than later bears."
+  },
+  {
+   "id": "ailurarctos_lufengensis",
+   "name": "Ailurarctos",
+   "prompt": "Ailurarctos (Ailurarctos lufengensis), a bear, about 1.2 m long, in green rolling hills under a blue sky, Neogene. Appearance: A stocky bear from the Late Miocene of Yunnan, China, about 8 million years ago, on the line leading to the giant panda. Its wrist bone was already enlarged into a false thumb for gripping bamboo, and its worn teeth point to a diet of tough plants."
+  },
+  {
+   "id": "agriotherium_africanum",
+   "name": "Agriotherium",
+   "prompt": "Agriotherium (Agriotherium africanum), a bear, about 2 m long, in a sunny savanna under a blue sky, Neogene. Appearance: A huge, long-legged bear about 2 metres long that weighed several hundred kilograms, known from the Pliocene site of Langebaanweg in South Africa. It is the only bear known to have lived in sub-Saharan Africa."
+  },
+  {
+   "id": "pseudaelurus_quadridentatus",
+   "name": "Pseudaelurus",
+   "prompt": "Pseudaelurus (Pseudaelurus quadridentatus), an early cat, about 1.2 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A cougar-sized cat of the Miocene, about 30 kg, living in Eurasia and North America. It had a long, lithe body and tail and short, only slightly enlarged upper canines. Lineages of this genus gave rise to both the modern cats and the sabre-toothed cats."
+  },
+  {
+   "id": "megantereon_cultridens",
+   "name": "Megantereon",
+   "prompt": "Megantereon (Megantereon cultridens), a sabre-toothed cat, about 1.6 m long, in a sunny savanna under a blue sky, Neogene. Appearance: A jaguar-sized sabre-toothed cat of the Pliocene and Pleistocene, about 100 kg, that lived in Eurasia and Africa. Its forelimbs were enormously strong, its back short and its upper canines long, thin blades with a bony chin guard for protection."
+  },
+  {
+   "id": "homotherium_latidens",
+   "name": "Homotherium",
+   "prompt": "Homotherium (Homotherium latidens), a sabre-toothed cat, about 2 m long, in a wide grassy steppe under a blue sky, Pleistocene-to-present. Appearance: The scimitar-toothed cat, lion-sized at 200 kg or more, ranging across Eurasia, Africa and North America in the Pleistocene. Its upper canines were short, broad and serrated, its forelimbs long and its back sloped, so it could chase prey over open ground."
+  },
+  {
+   "id": "dinofelis_barlowi",
+   "name": "Dinofelis",
+   "prompt": "Dinofelis (Dinofelis barlowi), a sabre-toothed cat, about 1.5 m long, in a sunny savanna under a blue sky, Neogene. Appearance: A heavily built 'false sabre-tooth' of Pliocene and Early Pleistocene Africa, about the size of a jaguar. Its upper canines were long but thicker and less flattened than a true sabre-tooth's, and its forelimbs and neck were very powerful."
+  },
+  {
+   "id": "megalictis_ferox",
+   "name": "Megalictis",
+   "prompt": "Megalictis (Megalictis ferox), a mustelid, about 1.5 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A giant weasel relative from the Early Miocene of North America, as heavy as a jaguar at 60-100 kg. It had a broad skull with blunt, bone-crushing teeth and short, strong limbs, and probably ambushed and wrestled its prey."
+  },
+  {
+   "id": "ekorus_ekakeran",
+   "name": "Ekorus",
+   "prompt": "Ekorus (Ekorus ekakeran), a mustelid, about 1.3 m long, in a lush emerald-green forest, Neogene. Appearance: A wolf-sized, 44 kg mustelid from the Late Miocene of Kenya, about 6 million years ago, with long legs like a leopard's rather than the short legs of a weasel. It was a fast hunter in woodland, taking three-toed horses and large pigs."
+  },
+  {
+   "id": "gulo_gulo",
+   "name": "Wolverine",
+   "prompt": "Wolverine (Gulo gulo), a mustelid, about 90 cm long, in a bright snowy tundra under a blue sky, Pleistocene-to-present. Appearance: The largest land member of the weasel family, a bear-like animal about 90 cm long with broad, snowshoe-like paws and a bushy tail."
+  },
+  {
+   "id": "meles_meles",
+   "name": "European Badger",
+   "prompt": "European Badger (Meles meles), a mustelid, about 80 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A low, heavy, wedge-shaped mustelid about 80 cm long, with a white head striped in black and a grizzled grey back. It digs large networks of tunnels called setts, where family groups live, and forages at night for earthworms, insects, small animals and fruit."
+  },
+  {
+   "id": "hesperocyon_gregarius",
+   "name": "Hesperocyon",
+   "prompt": "Hesperocyon (Hesperocyon gregarius), a canid, about 70 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: The earliest well-known member of the dog family, living in North America from the Eocene to the Early Oligocene."
+  },
+  {
+   "id": "proailurus_lemanensis",
+   "name": "Proailurus",
+   "prompt": "Proailurus (Proailurus lemanensis), an early cat, about 80 cm long, in a lush emerald-green forest, Paleogene. Appearance: The oldest known true cat, from the Late Oligocene of Europe and Asia, slightly larger than a house cat at about 9 kg. It had a long body and tail, short legs and partly retractable claws, like a civet, and spent much of its time in trees."
+  },
+  {
+   "id": "ictitherium_viverrinum",
+   "name": "Ictitherium",
+   "prompt": "Ictitherium (Ictitherium viverrinum), a hyena, about 1.2 m long, in a sunny savanna under a blue sky, Neogene. Appearance: A slender, civet-like early hyena from the Late Miocene of Eurasia, about 1.2 m long, with long legs and a pointed muzzle. It roamed savanna grassland much like a maned wolf does today, taking small mammals and birds and also eating plants."
+  },
+  {
+   "id": "physeter_macrocephalus",
+   "name": "Sperm Whale",
+   "prompt": "Sperm Whale (Physeter macrocephalus), a toothed whale, about 16 m long, in a bright sunlit sea with violet dusk-lit water, Neogene. Appearance: The largest toothed predator alive, up to 16 m long, with a huge square head holding the spermaceti organ, an oil-filled structure that focuses its clicks, the loudest sounds made by any animal."
+  },
+  {
+   "id": "remingtonocetus_harudiensis",
+   "name": "Remingtonocetus",
+   "prompt": "Remingtonocetus (Remingtonocetus harudiensis), an archaeocete whale, about 3 m long, in a bright sunlit sea with dark indigo-blue water, Paleogene. Appearance: A slender, long-snouted whale of the Middle Eocene coasts of India and Pakistan, perhaps 3 m long, that still had four limbs and a long tail."
+  },
+  {
+   "id": "protocetus_atavus",
+   "name": "Protocetus",
+   "prompt": "Protocetus (Protocetus atavus), an archaeocete whale, about 2.5 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: A streamlined fish-hunter of the Middle Eocene Tethys Sea, about 2.5 m long, with a long toothed snout and nostrils set part-way back along it. It had paddle-like front limbs and small hind legs but no real tail fluke, so it swam by undulating its body."
+  },
+  {
+   "id": "maiacetus_inuus",
+   "name": "Maiacetus",
+   "prompt": "Maiacetus (Maiacetus inuus), an archaeocete whale, about 2.6 m long, in a bright sunlit sea with violet dusk-lit water, Paleogene. Appearance: An amphibious whale of the Middle Eocene of Pakistan, about 2.6 m long, whose strong hips and short webbed legs could still carry it on land."
+  },
+  {
+   "id": "georgiacetus_vogtlensis",
+   "name": "Georgiacetus",
+   "prompt": "Georgiacetus (Georgiacetus vogtlensis), an archaeocete whale, about 4 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: A large whale of the Middle Eocene of the southeastern United States, perhaps 4 m long, with big hips and working hind legs but no tail fluke."
+  },
+  {
+   "id": "simocetus_rayi",
+   "name": "Simocetus",
+   "prompt": "Simocetus (Simocetus rayi), a toothed whale, about 3 m long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: The oldest named toothed whale, from the Oligocene seas off Oregon about 32 million years ago. Its broad, flat snout and few, strangely shaped teeth suggest that it sucked small animals off the sea floor, while its skull already had features for echolocation."
+  },
+  {
+   "id": "eurhinodelphis_cocheuteuxi",
+   "name": "Swordfish Dolphin",
+   "prompt": "Swordfish Dolphin (Eurhinodelphis cocheuteuxi), a toothed whale, about 2.5 m long, in a bright sunlit sea with emerald-green water, Neogene. Appearance: A Miocene dolphin 2 to 3 m long whose upper jaw was drawn out into a long, toothed sword like a swordfish's, far longer than the lower jaw. It probably slashed or stabbed at fish in schools, and its ears and lopsided skull show that it echolocated."
+  },
+  {
+   "id": "zygophyseter_varolai",
+   "name": "Zygophyseter",
+   "prompt": "Zygophyseter (Zygophyseter varolai), a toothed whale, about 7 m long, in a bright sunlit sea with violet dusk-lit water, Neogene. Appearance: A raptorial sperm whale of the Late Miocene Mediterranean, about 7 m long, with strong teeth in both jaws and a spermaceti organ in its head for sonar."
+  },
+  {
+   "id": "mystacodon_selenensis",
+   "name": "Mystacodon",
+   "prompt": "Mystacodon (Mystacodon selenensis), a baleen whale, about 4 m long, in a bright sunlit sea with emerald-green water, Paleogene. Appearance: The oldest known baleen whale, from the Late Eocene of Peru about 36 million years ago, about 4 m long. It had a flat snout and still had teeth but no baleen, and it probably sucked up small fish and rays near the sea floor."
+  },
+  {
+   "id": "janjucetus_hunderi",
+   "name": "Janjucetus",
+   "prompt": "Janjucetus (Janjucetus hunderi), a baleen whale, about 3.5 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: A shark-toothed relative of the baleen whales from the Late Oligocene of Australia, about 3.5 m long."
+  },
+  {
+   "id": "llanocetus_denticrenatus",
+   "name": "Llanocetus",
+   "prompt": "Llanocetus (Llanocetus denticrenatus), a baleen whale, about 8 m long, in a bright sunlit sea with dark indigo-blue water, Paleogene. Appearance: A giant of the Late Eocene of Antarctica, about 8 m long as a juvenile and perhaps up to 12 m as an adult."
+  },
+  {
+   "id": "coronodon_havensteini",
+   "name": "Coronodon",
+   "prompt": "Coronodon (Coronodon havensteini), a baleen whale, about 4.9 m long, in a bright sunlit sea with violet dusk-lit water, Paleogene. Appearance: An early relative of baleen whales from the Oligocene of South Carolina, about 5 m long, with a wide snout and closely packed, many-pointed cheek teeth that may have worked as a sieve for small prey."
+  },
+  {
+   "id": "aetiocetus_weltoni",
+   "name": "Aetiocetus",
+   "prompt": "Aetiocetus (Aetiocetus weltoni), a baleen whale, about 3 m long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: A dolphin-sized whale of the Oligocene North Pacific with teeth in both jaws and also baleen plates, shown by the tiny blood-vessel channels in its palate."
+  },
+  {
+   "id": "mammalodon_colliveri",
+   "name": "Mammalodon",
+   "prompt": "Mammalodon (Mammalodon colliveri), a baleen whale, about 3 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: A small, short-snouted relative of the baleen whales from the Late Oligocene of Australia, about 3 m long, with a blunt rounded snout and worn teeth."
+  },
+  {
+   "id": "cetotherium_rathkii",
+   "name": "Cetotherium",
+   "prompt": "Cetotherium (Cetotherium rathkii), a baleen whale, about 4 m long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: A small baleen whale, 3 to 4 m long, of the Miocene seas of Eastern Europe, with a narrow snout and heavy, dense bones."
+  },
+  {
+   "id": "eubalaena_glacialis",
+   "name": "North Atlantic Right Whale",
+   "prompt": "North Atlantic Right Whale (Eubalaena glacialis), a baleen whale, about 15 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A bulky whale of 15 m and more with a huge arched head, rough patches of skin called callosities and no dorsal fin. Its baleen plates, over 2 m long, strain tiny copepods as it skims slowly along the surface with its mouth open."
+  },
+  {
+   "id": "antedon_bifida",
+   "name": "Rosy Feather Star",
+   "prompt": "Rosy Feather Star (Antedon bifida), a crinoid, about 15 cm long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: A stalkless sea lily of north-western European seas, about 15 cm across, with ten long feathery arms fringed with tiny pinnules that strain plankton from the water."
+  },
+  {
+   "id": "neocrinus_decorus",
+   "name": "Caribbean Sea Lily",
+   "prompt": "Caribbean Sea Lily (Neocrinus decorus), a crinoid, growing in place, about 1 m long, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A living stalked crinoid of the deep Caribbean slopes, up to about a metre tall: a slender five-sided stalk ringed with small cirri carries a crown of five arms that fork into many feathery branches, held open like a bowl facing the current."
+  },
+  {
+   "id": "metacrinus_rotundus",
+   "name": "Japanese Sea Lily",
+   "prompt": "Japanese Sea Lily (Metacrinus rotundus), a crinoid, growing in place, about 60 cm long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: A stalked sea lily of western Pacific slopes, up to about 60 cm tall, with a stout stalk covered in whorls of curved cirri that anchor it to rock. A crown of ten feathery arms, tilted into the current, strains drifting particles from the water."
+  },
+  {
+   "id": "miocidaris_keyserlingi",
+   "name": "Miocidaris",
+   "prompt": "Miocidaris (Miocidaris keyserlingi), an echinoderm, about 5 cm long, in a bright sunlit sea with vivid turquoise and teal water, Permian. Appearance: A small sea urchin of the late Permian, about 3 cm across, one of the few urchin lineages to survive the end-Permian mass extinction. Its round test of broad plates carried a few thick club-like primary spines, with small spines between them."
+  },
+  {
+   "id": "hemicidaris_intermedia",
+   "name": "Hemicidaris",
+   "prompt": "Hemicidaris (Hemicidaris intermedia), an echinoderm, about 6 cm long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: A regular sea urchin of Jurassic and Cretaceous seas, with a round test about 5 cm across and heavy, cylindrical, finely ridged primary spines. It grazed algae and encrusting life on shallow sea floors and reefs."
+  },
+  {
+   "id": "diadema_antillarum",
+   "name": "Long-spined Sea Urchin",
+   "prompt": "Long-spined Sea Urchin (Diadema antillarum), an echinoderm, about 12 cm long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: A black Caribbean reef urchin with a test about 10 cm across and needle-sharp, brittle spines up to 30 cm long that break off in the skin and cause painful wounds. It grazes algae off the reef at night and shelters in groups by day."
+  },
+  {
+   "id": "colobocentrotus_atratus",
+   "name": "Shingle Urchin",
+   "prompt": "Shingle Urchin (Colobocentrotus atratus), an echinoderm, about 8 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A low, oval, helmet-shaped urchin of wave-battered Indo-Pacific rocky shores, about 8 cm long. Its top is paved with short flat-ended spines that fit together like tiles, so surf glides over it, and strong tube feet clamp it to the rock."
+  },
+  {
+   "id": "dendraster_excentricus",
+   "name": "Eccentric Sand Dollar",
+   "prompt": "Eccentric Sand Dollar (Dendraster excentricus), an echinoderm, about 8 cm long, in a bright sunlit sea with violet dusk-lit water, Neogene. Appearance: A flat, round sand dollar of the Pacific coast of North America, about 8 cm across, whose five-petal pattern of tube-foot pores sits off-centre."
+  },
+  {
+   "id": "sollasina_cthulhu",
+   "name": "Sollasina",
+   "prompt": "Sollasina (Sollasina cthulhu), an echinoderm, about 3 cm long, in a bright sunlit sea with dark indigo-blue water, Silurian. Appearance: A tiny armoured echinoderm, 3 cm across, from the Silurian seas of England about 430 million years ago, related to sea urchins and sea cucumbers."
+  },
+  {
+   "id": "palaeocucumaria_hunsrueckiana",
+   "name": "Palaeocucumaria",
+   "prompt": "Palaeocucumaria (Palaeocucumaria hunsrueckiana), a sea cucumber, about 5 cm long, in a bright sunlit sea with violet dusk-lit water, Devonian. Appearance: A small close relative of sea cucumbers from the Early Devonian, about 400 million years ago, preserved in Germany's Hunsrück Slate and only a few centimetres long."
+  },
+  {
+   "id": "scotoplanes_globosa",
+   "name": "Sea Pig",
+   "prompt": "Sea Pig (Scotoplanes globosa), a sea cucumber, about 10 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A plump, translucent pink sea cucumber about 10 cm long that walks over the deep-sea mud on stiff, leg-like tube feet. Herds of them graze the sea floor, sweeping up mud with short mouth tentacles and digesting the organic scraps that have sunk into it."
+  },
+  {
+   "id": "enypniastes_eximia",
+   "name": "Swimming Sea Cucumber",
+   "prompt": "Swimming Sea Cucumber (Enypniastes eximia), a sea cucumber, drifting in the water, about 15 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A translucent pink-orange deep-sea sea cucumber about 15 cm long that can swim: the broad ruffled veil at the front of its body works like a sail or umbrella, and by flapping it the animal lifts off the bottom and drifts on the current."
+  },
+  {
+   "id": "cucumaria_frondosa",
+   "name": "Orange-footed Sea Cucumber",
+   "prompt": "Orange-footed Sea Cucumber (Cucumaria frondosa), a sea cucumber, about 30 cm long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A large, dark-brown sea cucumber of cold North Atlantic and Arctic waters, up to 50 cm long, with five rows of orange tube feet down its body and a crown of ten branching, feathery tentacles at the front."
+  },
+  {
+   "id": "asterias_rubens",
+   "name": "Common Starfish",
+   "prompt": "Common Starfish (Asterias rubens), a sea star, about 25 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: The classic starfish of north-eastern Atlantic shores, up to 30 cm across, orange-brown with five tapering arms and hundreds of tube feet under each."
+  },
+  {
+   "id": "pisaster_ochraceus",
+   "name": "Ochre Sea Star",
+   "prompt": "Ochre Sea Star (Pisaster ochraceus), a sea star, about 30 cm long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A stout purple or orange-yellow sea star of the North American Pacific coast, up to 35 cm across, with thick arms studded with white spines. Strong tube feet hold it to wave-washed rock and force open mussels."
+  },
+  {
+   "id": "acanthaster_planci",
+   "name": "Crown-of-thorns Starfish",
+   "prompt": "Crown-of-thorns Starfish (Acanthaster planci), a sea star, about 35 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A big, spiny starfish of Indo-Pacific reefs, about 35 cm across, with 13 to 16 arms and venomous spines up to about 5 cm long that cause painful wounds. It humps over coral, pushes its stomach out over the polyps and digests them."
+  },
+  {
+   "id": "ophiocoma_wendtii",
+   "name": "Reef Brittle Star",
+   "prompt": "Reef Brittle Star (Ophiocoma wendtii), a brittle star, about 12 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A small Caribbean reef brittle star with a disc about 2 cm across and five whip-like, spiny arms banded dark brown and cream."
+  },
+  {
+   "id": "gorgonocephalus_arcticus",
+   "name": "Northern Basket Star",
+   "prompt": "Northern Basket Star (Gorgonocephalus arcticus), a brittle star, about 30 cm long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A basket star of cold North Atlantic and Arctic waters, up to 30 cm across, whose five arms branch again and again into thousands of fine curled tips."
+  },
+  {
+   "id": "andinichthys_bolivianensis",
+   "name": "Andinichthys",
+   "prompt": "Andinichthys (Andinichthys bolivianensis), a catfish, about 25 cm long, in a clear river or lake with teal water and green plants, Cretaceous, the water deep cobalt-blue. Appearance: One of the oldest known catfishes, from the Late Cretaceous rivers of Bolivia about 70 million years ago and known only from fragmentary remains."
+  },
+  {
+   "id": "hypostomus_plecostomus",
+   "name": "Suckermouth Catfish",
+   "prompt": "Suckermouth Catfish (Hypostomus plecostomus), a catfish, about 45 cm long, in a clear river or lake with teal water and green plants, Neogene, the water dark indigo-blue. Appearance: A South American armoured catfish up to about 50 centimetres long. Its back and flanks are covered in rows of bony plates, and a sail-like dorsal fin carries a stiff spine."
+  },
+  {
+   "id": "vandellia_cirrhosa",
+   "name": "Candiru",
+   "prompt": "Candiru (Vandellia cirrhosa), a catfish, about 15 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present, the water deep cobalt-blue. Appearance: A slender, nearly transparent Amazon catfish only about 15 centimetres long."
+  },
+  {
+   "id": "clarias_batrachus",
+   "name": "Walking Catfish",
+   "prompt": "Walking Catfish (Clarias batrachus), a catfish, about 45 cm long, in a clear river or lake with teal water and green plants, Neogene. Appearance: An eel-like catfish about half a metre long from southern Asia, with four pairs of whiskers and long dorsal and anal fins."
+  },
+  {
+   "id": "silurus_glanis",
+   "name": "Wels Catfish",
+   "prompt": "Wels Catfish (Silurus glanis), a catfish, about 2 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: Europe's largest freshwater fish, up to about 2.5 metres long, with a huge mouth, two long whiskers and a small tail. It lies up in deep holes by day and hunts at night by smell and by feeling vibrations."
+  },
+  {
+   "id": "malapterurus_electricus",
+   "name": "Electric Catfish",
+   "prompt": "Electric Catfish (Malapterurus electricus), a catfish, about 1 m long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A stout, sausage-shaped African catfish up to about a metre long. A thick jelly-filled electric organ, built from modified body muscle, wraps right around its body and can discharge up to roughly 350 volts to stun fish and to ward off attackers."
+  },
+  {
+   "id": "synodontis_nigriventris",
+   "name": "Upside-down Catfish",
+   "prompt": "Upside-down Catfish (Synodontis nigriventris), a catfish, about 8 cm long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A small catfish from the Congo basin, under 10 centimetres long, that habitually swims upside down. Its colours are reversed, with a dark belly and pale back, so it stays camouflaged while belly-up."
+  },
+  {
+   "id": "carassius_auratus",
+   "name": "Goldfish",
+   "prompt": "Goldfish (Carassius auratus), a cyprinid, about 25 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A hardy East Asian relative of the carp, wild ones olive-bronze and the gold-orange forms bred from it in China over a thousand years ago. Its mouth has no teeth;"
+  },
+  {
+   "id": "cyprinus_carpio",
+   "name": "Common Carp",
+   "prompt": "Common Carp (Cyprinus carpio), a cyprinid, about 80 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A heavy, thick-lipped fish from the rivers of Europe and Asia, up to about 80 centimetres long, with two pairs of whiskers on its toothless mouth."
+  },
+  {
+   "id": "hypophthalmichthys_molitrix",
+   "name": "Silver Carp",
+   "prompt": "Silver Carp (Hypophthalmichthys molitrix), a cyprinid, about 90 cm long, in a clear river or lake with teal water and green plants, Neogene, the water dark indigo-blue. Appearance: A silvery Chinese river fish up to about a metre long. Its gill rakers are fused into a sponge-like sieve that strains tiny algae and plankton from the water, and its eyes sit low on a large head."
+  },
+  {
+   "id": "ctenopharyngodon_idella",
+   "name": "Grass Carp",
+   "prompt": "Grass Carp (Ctenopharyngodon idella), a cyprinid, about 1 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A long, olive-backed carp from the big rivers of eastern Asia, up to about a metre long. It has no teeth in its jaws, but the comb-like teeth on its throat bones shred water plants, and an adult can eat several times its own weight of vegetation each day."
+  },
+  {
+   "id": "misgurnus_anguillicaudatus",
+   "name": "Pond Loach",
+   "prompt": "Pond Loach (Misgurnus anguillicaudatus), a loach and sucker, about 20 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A slim, eel-like East Asian loach about 20 centimetres long, with ten whiskers around its mouth."
+  },
+  {
+   "id": "rhodeus_ocellatus",
+   "name": "Rosy Bitterling",
+   "prompt": "Rosy Bitterling (Rhodeus ocellatus), a cyprinid, about 6 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: A tiny East Asian minnow about 5 to 8 centimetres long. In spring the male turns red-flushed with a bright turquoise stripe, and the female grows a long tube from her belly with which she lays a few eggs inside a living freshwater mussel's gills."
+  },
+  {
+   "id": "catostomus_commersonii",
+   "name": "White Sucker",
+   "prompt": "White Sucker (Catostomus commersonii), a loach and sucker, about 40 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present, the water deep cobalt-blue. Appearance: A common North American fish with a downward-pointing mouth ringed by thick, bumpy lips that vacuums the bottom for insect larvae, small crustaceans, snails and algae. Related to carp, it grows up to about half a metre long."
+  },
+  {
+   "id": "latimeria_chalumnae",
+   "name": "West Indian Ocean Coelacanth",
+   "prompt": "West Indian Ocean Coelacanth (Latimeria chalumnae), a coelacanth, about 1.8 m long, in a bright sunlit sea with violet dusk-lit water, Pleistocene-to-present. Appearance: A steel-blue 'living fossil' up to about two metres long that was thought extinct for 66 million years until fishermen caught one off South Africa in 1938."
+  },
+  {
+   "id": "protopterus_annectens",
+   "name": "West African Lungfish",
+   "prompt": "West African Lungfish (Protopterus annectens), a lungfish, about 1 m long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: An eel-shaped African lungfish up to about a metre long with thin, whip-like paired fins. It has real lungs and gulps air at the surface."
+  },
+  {
+   "id": "polypterus_senegalus",
+   "name": "Senegal Bichir",
+   "prompt": "Senegal Bichir (Polypterus senegalus), an early ray-finned, about 35 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present. Appearance: An African swamp fish about 35 centimetres long that keeps ancient features of the earliest ray-finned fishes: thick shiny rhombic scales, a pair of lungs, a spiracle on top of the head for gulping air, and fleshy pectoral fins."
+  },
+  {
+   "id": "petromyzon_marinus",
+   "name": "Sea Lamprey",
+   "prompt": "Sea Lamprey (Petromyzon marinus), a jawless vertebrate, about 90 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: An eel-shaped jawless fish up to about a metre long with no paired fins, seven gill pores on each side and a round sucker mouth lined with rings of horny teeth."
+  },
+  {
+   "id": "orrorin_tugenensis",
+   "name": "Orrorin",
+   "prompt": "Orrorin (Orrorin tugenensis), a hominin, about 1.1 m long, in green rolling hills under a blue sky, Neogene. Appearance: One of the oldest known upright-walking apes, living in the dry forests of Kenya about 6 million years ago."
+  },
+  {
+   "id": "australopithecus_africanus",
+   "name": "Taung Child Species",
+   "prompt": "Taung Child Species (Australopithecus africanus), a hominin, about 1.3 m long, in a sunny savanna under a blue sky, Neogene. Appearance: A slender early hominin of South Africa, living from about 3.3 to 2.1 million years ago and first known from the skull of the Taung Child. It stood 1.2 to 1.4 m tall and walked upright, but kept long arms for climbing."
+  },
+  {
+   "id": "paranthropus_boisei",
+   "name": "Nutcracker Man",
+   "prompt": "Nutcracker Man (Paranthropus boisei), a hominin, about 1.35 m long, in a lush green swamp with clear shallow water, Neogene. Appearance: The most heavily built of the robust australopiths, living around lakes and rivers of East Africa from about 2.5 to 1.2 million years ago."
+  },
+  {
+   "id": "paranthropus_robustus",
+   "name": "Robust Australopith",
+   "prompt": "Robust Australopith (Paranthropus robustus), a hominin, about 1.2 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: A stocky, strong-jawed hominin of South Africa that lived from about 2 to 1 million years ago, alongside early Homo. It had a low crest on the skull, flat broad cheek teeth and a body about 1.1 to 1.3 m tall."
+  },
+  {
+   "id": "homo_habilis",
+   "name": "Handy Man",
+   "prompt": "Handy Man (Homo habilis), a hominin, about 1.25 m long, in a sunny savanna under a blue sky, Neogene. Appearance: The earliest known member of our own genus, living in East and South Africa from about 2.4 to 1.65 million years ago. Only about 1.2 m tall, with long arms and a brain half the size of ours, it made simple Oldowan stone tools."
+  },
+  {
+   "id": "homo_erectus",
+   "name": "Upright Man",
+   "prompt": "Upright Man (Homo erectus), a hominin, about 1.65 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The first human with modern body proportions: tall, long-legged and built for walking and running long distances in the heat. Living for nearly two million years, it was the first human to leave Africa and reach Asia and Europe."
+  },
+  {
+   "id": "homo_heidelbergensis",
+   "name": "Heidelberg Man",
+   "prompt": "Heidelberg Man (Homo heidelbergensis), a hominin, about 1.75 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A tall, big-boned human of Africa and Europe from about 700,000 to 300,000 years ago, with a huge brow ridge and a brain close to ours in size."
+  },
+  {
+   "id": "homo_floresiensis",
+   "name": "Flores Hobbit",
+   "prompt": "Flores Hobbit (Homo floresiensis), a hominin, about 1.06 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A tiny human, only about 1.1 m tall, that lived on the Indonesian island of Flores until at least 50,000 years ago and is nicknamed the hobbit."
+  },
+  {
+   "id": "homo_naledi",
+   "name": "Naledi",
+   "prompt": "Naledi (Homo naledi), a hominin, about 1.44 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: A small, slim human of South Africa that lived from about 335,000 to 236,000 years ago. It had a human-like body and walked upright, but a brain only about a third the size of ours and long, curved fingers for climbing."
+  },
+  {
+   "id": "pan_paniscus",
+   "name": "Bonobo",
+   "prompt": "Bonobo (Pan paniscus), a great ape, about 78 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: Our other closest living relative, found only in the forests south of the Congo River. Slimmer and longer-legged than a chimpanzee, with a black face and pink lips, it lives in peaceful groups led by females, and uses play, grooming and sex to settle disputes."
+  },
+  {
+   "id": "gorilla_gorilla",
+   "name": "Western Gorilla",
+   "prompt": "Western Gorilla (Gorilla gorilla), a great ape, about 1.2 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest living primate, with adult males standing about 1.7 m tall and weighing up to 190 kg, ruling small family groups in the forests and swamps of west-central Africa."
+  },
+  {
+   "id": "oreopithecus_bambolii",
+   "name": "Oreopithecus",
+   "prompt": "Oreopithecus (Oreopithecus bambolii), a great ape, about 70 cm long, in a lush green swamp with clear shallow water, Neogene. Appearance: A leaf-eating ape of about 30 to 35 kg that lived 9 to 7 million years ago in the swampy forests of what is now Italy, then a group of islands."
+  },
+  {
+   "id": "dryopithecus_fontani",
+   "name": "Dryopithecus",
+   "prompt": "Dryopithecus (Dryopithecus fontani), a great ape, about 80 cm long, in a lush emerald-green forest, Neogene. Appearance: One of the first great apes of Europe, living in warm seasonal forests about 12 million years ago and found first in France. A male weighed about 44 kg."
+  },
+  {
+   "id": "gigantopithecus_blacki",
+   "name": "Gigantopithecus",
+   "prompt": "Gigantopithecus (Gigantopithecus blacki), a great ape, about 2 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest ape that ever lived, known only from huge teeth and jaws found in southern China, with estimated weights of 200 to 300 kg."
+  },
+  {
+   "id": "platypterygius_australis",
+   "name": "Platypterygius",
+   "prompt": "Platypterygius (Platypterygius australis), an ichthyosaur, about 7 m long, in a bright sunlit sea with dark indigo-blue water, Cretaceous. Appearance: One of the very last ichthyosaurs, up to about 7 metres long, living in seas around the world from about 113 to 94 million years ago. It had a long, toothed snout and broad flippers built from many rows of small bones."
+  },
+  {
+   "id": "chaohusaurus_geishanensis",
+   "name": "Chaohusaurus",
+   "prompt": "Chaohusaurus (Chaohusaurus geishanensis), an ichthyosauriform, about 80 cm long, in a bright sunlit sea with dark indigo-blue water, Triassic. Appearance: One of the oldest ichthyosaur relatives, only about 0.7 to 1 metre long, from the Early Triassic seas of China just after the end-Permian extinction. It still looked like a long lizard, with five fingers and toes, and swam by wriggling its whole body."
+  },
+  {
+   "id": "utatsusaurus_hataii",
+   "name": "Utatsusaurus",
+   "prompt": "Utatsusaurus (Utatsusaurus hataii), an ichthyosaur, about 2.8 m long, in a bright sunlit sea with emerald-green water, Triassic. Appearance: One of the earliest true ichthyosaurs, about 2.5 to 3 metres long, found in Japan and British Columbia in rocks about 250 million years old. It had a long, slim, eel-like body, small paddles and a long low tail fin, with no dorsal fin yet."
+  },
+  {
+   "id": "shastasaurus_pacificus",
+   "name": "Shastasaurus",
+   "prompt": "Shastasaurus (Shastasaurus pacificus), an ichthyosaur, about 8 m long, in a bright sunlit sea with deep cobalt-blue water, Triassic. Appearance: A large Late Triassic ichthyosaur of about 8 metres from California, very slim for its length, with a short, narrow, almost toothless snout and long, narrow flippers. It had no dorsal fin."
+  },
+  {
+   "id": "platecarpus_tympaniticus",
+   "name": "Platecarpus",
+   "prompt": "Platecarpus (Platecarpus tympaniticus), a mosasaur, about 5.6 m long, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A sleek, fast mosasaur about 5.5 metres long from the Late Cretaceous seas of North America, about 84 to 81 million years ago. It had a short skull with small conical teeth, long flippers and a long tail with a big fluke."
+  },
+  {
+   "id": "clidastes_propython",
+   "name": "Clidastes",
+   "prompt": "Clidastes (Clidastes propython), a mosasaur, about 3 m long, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A small, slender early mosasaur of 2 to 4 metres, with a few larger individuals up to 6 metres, from shallow seas of the Late Cretaceous, about 85 to 70 million years ago."
+  },
+  {
+   "id": "globidens_dakotensis",
+   "name": "Globidens",
+   "prompt": "Globidens (Globidens dakotensis), a mosasaur, about 5.5 m long, in a bright sunlit sea with vivid turquoise and teal water, Cretaceous. Appearance: A stocky mosasaur of about 5 to 6 metres whose teeth were blunt, rounded knobs rather than sharp cones, from the Late Cretaceous seas of every continent except the poles."
+  },
+  {
+   "id": "plotosaurus_bennisoni",
+   "name": "Plotosaurus",
+   "prompt": "Plotosaurus (Plotosaurus bennisoni), a mosasaur, about 7 m long, in a bright sunlit sea with vivid turquoise and teal water, Cretaceous. Appearance: The most fish-like mosasaur, up to about 7 metres long, from the open Pacific seas of California at the very end of the Cretaceous, about 70 to 66 million years ago."
+  },
+  {
+   "id": "tethysaurus_nopcsai",
+   "name": "Tethysaurus",
+   "prompt": "Tethysaurus (Tethysaurus nopcsai), a mosasaur, about 2.8 m long, in a bright sunlit sea with emerald-green water, Cretaceous. Appearance: A slim, long-snouted early mosasaur of under 3 metres from the Tethys seaway off Morocco, about 93 to 90 million years ago. It sits near the base of the mosasaur family tree, with a small tail fluke and relatively long limbs."
+  },
+  {
+   "id": "dallasaurus_turneri",
+   "name": "Dallasaurus",
+   "prompt": "Dallasaurus (Dallasaurus turneri), a mosasaur, about 1 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Cretaceous. Appearance: A tiny, one-metre mosasaur from the Turonian sea of Texas, about 92 million years ago, and one of the most primitive known. Its limbs were still leg-like rather than paddles, so it was probably semi-aquatic and could still crawl out onto shores."
+  },
+  {
+   "id": "pistosaurus_longaevus",
+   "name": "Pistosaurus",
+   "prompt": "Pistosaurus (Pistosaurus longaevus), a sauropterygian, about 3 m long, in a bright sunlit sea with violet dusk-lit water, Triassic. Appearance: A 3-metre marine reptile of the Middle Triassic seas of Germany and France, about 242 million years ago, and the best known link between nothosaurs and true plesiosaurs."
+  },
+  {
+   "id": "thalassiodracon_hawkinsii",
+   "name": "Thalassiodracon",
+   "prompt": "Thalassiodracon (Thalassiodracon hawkinsii), a plesiosaur, about 1.5 m long, in a bright sunlit sea with emerald-green water, Jurassic. Appearance: One of the earliest plesiosaurs, only about 1.5 metres long, from the Lower Lias of Somerset, England, about 200 million years ago, just at the start of the Jurassic."
+  },
+  {
+   "id": "rhomaleosaurus_cramptoni",
+   "name": "Rhomaleosaurus",
+   "prompt": "Rhomaleosaurus (Rhomaleosaurus cramptoni), a plesiosaur, about 7 m long, in a bright sunlit sea with emerald-green water, Jurassic. Appearance: A 7-metre short-necked plesiosaur of the Early Jurassic seas of England, about 183 million years ago, with a huge head, a broad rounded snout and big conical teeth."
+  },
+  {
+   "id": "sphenodon_punctatus",
+   "name": "Tuatara",
+   "prompt": "Tuatara (Sphenodon punctatus), a rhynchocephalian, about 60 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The tuatara, the only living member of an ancient reptile order that flourished in the age of dinosaurs, about 50 to 60 centimetres long and living only in New Zealand."
+  },
+  {
+   "id": "puijila_darwini",
+   "name": "Puijila",
+   "prompt": "Puijila (Puijila darwini), a pinniped, about 1 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A walking seal ancestor from the Early Miocene Arctic lake shores of Canada, about 1 m long. It looked like a long-tailed otter, with four webbed feet instead of flippers and a long tail for paddling, but its skull and teeth show it belonged on the seal line."
+  },
+  {
+   "id": "enaliarctos_mealsi",
+   "name": "Enaliarctos",
+   "prompt": "Enaliarctos (Enaliarctos mealsi), a pinniped, about 1.4 m long, in a bright sunlit sea with violet dusk-lit water, Paleogene. Appearance: One of the oldest known true pinnipeds, from the coasts of the North Pacific around 25 million years ago, roughly 1.4 m long."
+  },
+  {
+   "id": "imagotaria_downsi",
+   "name": "Imagotaria",
+   "prompt": "Imagotaria (Imagotaria downsi), a pinniped, about 1.8 m long, in a bright sunlit sea with violet dusk-lit water, Neogene. Appearance: An early walrus from the Late Miocene coast of California, about 1.8 m long and shaped much like a sea lion. It had no long tusks yet, only enlarged canine teeth, and it hunted fish with a normal seal-like bite rather than digging for clams."
+  },
+  {
+   "id": "pontolis_magnus",
+   "name": "Giant Walrus",
+   "prompt": "Giant Walrus (Pontolis magnus), a pinniped, about 4 m long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: A giant walrus of the Late Miocene and Pliocene Pacific coast of North America, more than 4 m long and weighing about 2 to 4 tonnes, rivalling today's elephant seals."
+  },
+  {
+   "id": "odobenus_rosmarus",
+   "name": "Walrus",
+   "prompt": "Walrus (Odobenus rosmarus), a pinniped, about 3.2 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Pleistocene-to-present. Appearance: A huge Arctic pinniped, up to about 3.5 m long and over a tonne, with a thick wrinkled hide, a blubber layer and long ivory tusks up to a metre long."
+  },
+  {
+   "id": "zalophus_californianus",
+   "name": "California Sea Lion",
+   "prompt": "California Sea Lion (Zalophus californianus), a pinniped, about 2.2 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A fast, playful sea lion of the Pacific coast of North America, males about 2.2 m long with a bony crest on the forehead."
+  },
+  {
+   "id": "arctocephalus_pusillus",
+   "name": "Cape Fur Seal",
+   "prompt": "Cape Fur Seal (Arctocephalus pusillus), a pinniped, about 2.3 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A fur seal of the cold, rich coasts of southern Africa and Australia, males about 2.3 m long. Unlike sea lions it has a pointed snout, large ear flaps and a dense double coat of fur that traps air and keeps it warm."
+  },
+  {
+   "id": "mirounga_leonina",
+   "name": "Southern Elephant Seal",
+   "prompt": "Southern Elephant Seal (Mirounga leonina), a pinniped, about 5 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Pleistocene-to-present. Appearance: The largest living carnivoran: males reach about 5 m and several tonnes, with an inflatable trunk-like nose that gives the animal its name. It dives for squid and fish to depths of well over a kilometre and can stay under for up to two hours."
+  },
+  {
+   "id": "leptonychotes_weddellii",
+   "name": "Weddell Seal",
+   "prompt": "Weddell Seal (Leptonychotes weddellii), a pinniped, about 3 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Pleistocene-to-present. Appearance: The southernmost mammal, living on Antarctic fast ice up to about 3 m long. It dives deeper than 500 m for 20 minutes or more to catch fish and squid, and keeps breathing holes open in the ice by rasping them with its teeth."
+  },
+  {
+   "id": "lobodon_carcinophaga",
+   "name": "Crabeater Seal",
+   "prompt": "Crabeater Seal (Lobodon carcinophaga), a pinniped, about 2.4 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Pleistocene-to-present. Appearance: The most numerous large seal in the world, living on Antarctic pack ice and about 2.4 m long, though it eats krill and not crabs. Its teeth have complex lobed cusps that interlock to form a sieve, so it strains krill from the water like a small baleen whale."
+  },
+  {
+   "id": "dugong_dugon",
+   "name": "Dugong",
+   "prompt": "Dugong (Dugong dugon), a sirenian, about 3 m long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A sea cow of warm shallow seas from East Africa to Australia, about 3 m long and 250 to 400 kg, and the only living sirenian that is entirely marine."
+  },
+  {
+   "id": "hydrodamalis_gigas",
+   "name": "Steller's Sea Cow",
+   "prompt": "Steller's Sea Cow (Hydrodamalis gigas), a sirenian, about 8 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Pleistocene-to-present. Appearance: A giant sea cow of the cold North Pacific, 8 to 9 m long and weighing up to 10 tonnes, with no teeth and tiny stub-like flippers. It floated at the surface grazing kelp and could not dive, and its thick bark-like skin protected it from ice and rocks."
+  },
+  {
+   "id": "halitherium_schinzii",
+   "name": "Halitherium",
+   "prompt": "Halitherium (Halitherium schinzii), a sirenian, about 3 m long, in a bright sunlit sea with dark indigo-blue water, Paleogene. Appearance: An Oligocene sea cow of the shallow North Sea and Rhine coast, about 3 m long. It had a moderately down-turned snout with strong tusks that dug seagrass rhizomes out of the mud, a streamlined body with paddle flippers and a broad tail, and no working hind legs."
+  },
+  {
+   "id": "protosiren_fraasi",
+   "name": "Protosiren",
+   "prompt": "Protosiren (Protosiren fraasi), a sirenian, about 2.5 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Paleogene. Appearance: A middle Eocene sea cow from the warm shores of the Tethys Sea in Egypt, about 2.5 m long."
+  },
+  {
+   "id": "sobrarbesiren_cardieli",
+   "name": "Sobrarbesiren",
+   "prompt": "Sobrarbesiren (Sobrarbesiren cardieli), a sirenian, about 2.7 m long, in a bright sunlit sea with vivid turquoise and cobalt blue water, Paleogene. Appearance: A sea cow from the middle Eocene of the Spanish Pyrenees, about 47 million years ago and 2.7 m long, with a heavy body and a gently down-turned snout."
+  },
+  {
+   "id": "prorastomus_sirenoides",
+   "name": "Prorastomus",
+   "prompt": "Prorastomus (Prorastomus sirenoides), a sirenian, about 1.5 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: One of the oldest known sea cows, from the middle Eocene of Jamaica, about 1.5 m long. It looked like a long-snouted pig on four legs and spent most of its time on land or wading in swamps, feeding on water plants and soft vegetation."
+  },
+  {
+   "id": "trichechus_inunguis",
+   "name": "Amazonian Manatee",
+   "prompt": "Amazonian Manatee (Trichechus inunguis), a sirenian, about 2.8 m long, in a clear river or lake with teal water and green plants, Pleistocene-to-present, the water vivid turquoise and teal. Appearance: The only sea cow that lives entirely in fresh water, found in the Amazon basin and its blackwater and whitewater rivers."
+  },
+  {
+   "id": "archicebus_achilles",
+   "name": "Archicebus",
+   "prompt": "Archicebus (Archicebus achilles), a primate, about 8 cm long, in a lush emerald-green forest, Paleogene. Appearance: The oldest known primate skeleton: a mouse-sized, day-active animal of 20-30 g from the early Eocene of central China. It had a long tail, big forward-facing eyes and sharp-crested teeth for catching insects, and ran along branches on all fours."
+  },
+  {
+   "id": "eosimias_sinensis",
+   "name": "Eosimias",
+   "prompt": "Eosimias (Eosimias sinensis), a primate, about 12 cm long, in a lush emerald-green forest, Paleogene. Appearance: A tiny early monkey-like primate of 70-140 g from the Eocene of China, about the size of a pygmy marmoset."
+  },
+  {
+   "id": "carlito_syrichta",
+   "name": "Philippine Tarsier",
+   "prompt": "Philippine Tarsier (Carlito syrichta), a primate, about 13 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A hand-sized hunter of Philippine forests, about 130 g. Each of its huge eyes is as big as its brain and cannot turn, so it swivels its head almost all the way round, and its long ankle bones let it leap 3 m between trunks."
+  },
+  {
+   "id": "macaca_fuscata",
+   "name": "Japanese Macaque",
+   "prompt": "Japanese Macaque (Macaca fuscata), a primate, about 57 cm long, in green rolling hills under a blue sky, Pleistocene-to-present. Appearance: A stocky monkey with thick grey-brown fur, a bare red face and a stub tail, living farther north than any other non-human primate, in the snowy forests of Japan."
+  },
+  {
+   "id": "hylobates_lar",
+   "name": "Lar Gibbon",
+   "prompt": "Lar Gibbon (Hylobates lar), a primate, about 50 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A slender, tailless ape of Southeast Asian rainforest, about 5.5 kg, with arms far longer than its legs. It swings hand over hand beneath branches and leaps across gaps of several metres."
+  },
+  {
+   "id": "cebuella_pygmaea",
+   "name": "Pygmy Marmoset",
+   "prompt": "Pygmy Marmoset (Cebuella pygmaea), a primate, about 14 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The smallest true monkey, about 14 cm long and 100 g, living in the lower layers of Amazon forests. It gnaws holes in bark with its lower front teeth and feeds on the sap that oozes out, along with insects."
+  },
+  {
+   "id": "microcebus_berthae",
+   "name": "Madame Berthe's Mouse Lemur",
+   "prompt": "Madame Berthe's Mouse Lemur (Microcebus berthae), a lemur, about 9 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The smallest living primate, about 9 cm long without its tail and 30 g. This nocturnal mouse lemur of the dry forests of western Madagascar sleeps in tangles of vines and hunts insects and small geckos, besides eating fruit, flowers and gum."
+  },
+  {
+   "id": "lemur_catta",
+   "name": "Ring-tailed Lemur",
+   "prompt": "Ring-tailed Lemur (Lemur catta), a lemur, about 42 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: A lemur of the dry forests and rocky country of southern Madagascar, 2.2 kg, grey with a white face and a long tail of 13 black and white rings. Troops are led by females, which eat first."
+  },
+  {
+   "id": "daubentonia_madagascariensis",
+   "name": "Aye-aye",
+   "prompt": "Aye-aye (Daubentonia madagascariensis), a lemur, about 40 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A nocturnal lemur of eastern Madagascar, about 2.5 kg, with a bushy tail, huge ears and front teeth that never stop growing. It taps tree trunks, listens for hollow tunnels, gnaws a hole and hooks out grubs with its extremely thin, long middle finger."
+  },
+  {
+   "id": "prolemur_simus",
+   "name": "Greater Bamboo Lemur",
+   "prompt": "Greater Bamboo Lemur (Prolemur simus), a lemur, about 42 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A grey-brown lemur of eastern Madagascar's rainforest, 2.7 kg, with white ear tufts. It feeds almost only on giant bamboo, which it splits with strong jaws, and swallows far more cyanide than would kill a mammal of its size."
+  },
+  {
+   "id": "archaeolemur_majori",
+   "name": "Archaeolemur",
+   "prompt": "Archaeolemur (Archaeolemur majori), a lemur, about 80 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: A baboon-sized lemur of 18-26 kg that lived on Madagascar until about 1,000 years ago. It had a short face, big flat incisors in place of a tooth-comb and strong jaws for cracking hard food such as seeds."
+  },
+  {
+   "id": "palaeopropithecus_ingens",
+   "name": "Palaeopropithecus",
+   "prompt": "Palaeopropithecus (Palaeopropithecus ingens), a lemur, about 1.1 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A sloth lemur of 45-55 kg that hung beneath branches by its long arms and hooked hands and feet, much like a giant tree sloth. It ate leaves, fruit and seeds in the dry forests of Madagascar and died out within the last thousand years, after people arrived."
+  },
+  {
+   "id": "megaladapis_edwardsi",
+   "name": "Megaladapis",
+   "prompt": "Megaladapis (Megaladapis edwardsi), a lemur, about 1.4 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The koala lemur, up to 1.4 m long and 50-85 kg, a heavy leaf-eater that clung to tree trunks. It had a huge elongated skull with a broad muzzle, side-facing eyes and powerful jaw muscles for cropping tough leaves."
+  },
+  {
+   "id": "archaeoindris_fontoynontii",
+   "name": "Archaeoindris",
+   "prompt": "Archaeoindris (Archaeoindris fontoynontii), a lemur, about 1.5 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest lemur that ever lived, as heavy as a gorilla at about 160 kg. A slow, tailless leaf-eater known only from central Madagascar, it climbed trees to feed but also came down to the ground."
+  },
+  {
+   "id": "eritherium_azzouzorum",
+   "name": "Eritherium",
+   "prompt": "Eritherium (Eritherium azzouzorum), a proboscidean, about 30 cm long, in a lush emerald-green forest, Paleogene. Appearance: The oldest known relative of elephants, a tiny animal of the late Paleocene of Morocco about 60 million years ago, weighing only 3 to 8 kg, about as much as a large hyrax."
+  },
+  {
+   "id": "phosphatherium_escuilliei",
+   "name": "Phosphatherium",
+   "prompt": "Phosphatherium (Phosphatherium escuilliei), a proboscidean, about 60 cm long, in a lush green swamp with clear shallow water, Paleogene. Appearance: A very small early elephant relative from the earliest Eocene of Morocco, only about 30 cm tall at the shoulder and about 17 kg. Its low cheek teeth had sharp transverse crests for shearing leaves, and it probably browsed on shrubs near water."
+  },
+  {
+   "id": "daouitherium_rebouli",
+   "name": "Daouitherium",
+   "prompt": "Daouitherium (Daouitherium rebouli), a proboscidean, about 1.5 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: An early Eocene elephant relative from Morocco weighing roughly 100 to 200 kg, one of the first large mammals in Africa."
+  },
+  {
+   "id": "numidotherium_koholense",
+   "name": "Numidotherium",
+   "prompt": "Numidotherium (Numidotherium koholense), a proboscidean, about 2 m long, in a lush emerald-green forest, Paleogene. Appearance: A tapir-like early relative of elephants from the middle Eocene of Algeria, about 90 to 100 cm tall at the shoulder and 250 to 300 kg. It had a short trunk or flexible snout and a pair of short, tusk-like incisors in each jaw."
+  },
+  {
+   "id": "barytherium_grave",
+   "name": "Barytherium",
+   "prompt": "Barytherium (Barytherium grave), a proboscidean, about 3.8 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: A heavy early elephant relative from the late Eocene and early Oligocene of North Africa, about 2 m tall at the shoulder and 2 tonnes."
+  },
+  {
+   "id": "mammut_americanum",
+   "name": "American Mastodon",
+   "prompt": "American Mastodon (Mammut americanum), a proboscidean, about 5.2 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A stocky, long-bodied relative of elephants of the spruce forests and swamps of Ice Age North America, up to about 3 m at the shoulder and 6 to 9 tonnes."
+  },
+  {
+   "id": "stegodon_zdanskyi",
+   "name": "Stegodon",
+   "prompt": "Stegodon (Stegodon zdanskyi), a proboscidean, about 7.5 m long, in open green plains under a crisp blue sky, Neogene. Appearance: One of the largest stegodonts, elephant relatives of the Late Miocene and Pliocene of China, about 3.9 m tall and roughly 12 tonnes. Its huge tusks were held almost parallel and so close together that the trunk probably rested on top of them."
+  },
+  {
+   "id": "palaeoloxodon_namadicus",
+   "name": "Narmada Elephant",
+   "prompt": "Narmada Elephant (Palaeoloxodon namadicus), a proboscidean, about 8.5 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A giant straight-tusked elephant of Pleistocene India, about 4.4 m tall at the shoulder and at least 13 tonnes, with some estimates reaching 22 tonnes, making it among the largest land mammals ever."
+  },
+  {
+   "id": "elephas_maximus",
+   "name": "Asian Elephant",
+   "prompt": "Asian Elephant (Elephas maximus), a proboscidean, about 6 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The living Asian elephant, up to about 2.75 m tall and 4 tonnes or more, with two domes on its forehead, small ears and a single finger-like tip on its trunk. Only males grow big tusks."
+  },
+  {
+   "id": "loxodonta_cyclotis",
+   "name": "African Forest Elephant",
+   "prompt": "African Forest Elephant (Loxodonta cyclotis), a proboscidean, about 4.5 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The smaller African forest elephant, about 2.2 m tall at the shoulder, with rounded ears and straight, thin tusks that point downward."
+  },
+  {
+   "id": "procavia_capensis",
+   "name": "Rock Hyrax",
+   "prompt": "Rock Hyrax (Procavia capensis), a hyrax, about 50 cm long, in green rolling hills under a blue sky, Neogene. Appearance: A rabbit-sized, tailless animal of the rocky hills of Africa and the Middle East, about 50 cm long and 4 kg, and a surprising close relative of elephants. It has tusk-like upper incisors and moist rubbery foot pads for gripping rock."
+  },
+  {
+   "id": "titanohyrax_ultimus",
+   "name": "Titanohyrax",
+   "prompt": "Titanohyrax (Titanohyrax ultimus), a hyrax, about 2.5 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: The largest known hyrax, a pig-to-hippo-sized leaf eater of the Eocene and Oligocene of North Africa that weighed perhaps 600 to 1,300 kg. In the Paleogene hyraxes were among Africa's main plant eaters."
+  },
+  {
+   "id": "orycteropus_afer",
+   "name": "Aardvark",
+   "prompt": "Aardvark (Orycteropus afer), an aardvark, about 1.3 m long, in a sunny savanna under a blue sky, Neogene. Appearance: A pig-sized, night-active African digger weighing 60 to 80 kg, with an arched back, a tubular snout, long ears and a sticky tongue up to 30 cm long. Its powerful claws tear open termite mounds and dig about a metre of tunnel in five minutes."
+  },
+  {
+   "id": "chrysochloris_asiatica",
+   "name": "Cape Golden Mole",
+   "prompt": "Cape Golden Mole (Chrysochloris asiatica), a golden mole, about 11 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A palm-sized, blind burrower of the sandy coast of southern South Africa, only distantly related to true moles. A leathery nose shield and strong forefeet with a big digging claw let it swim through loose soil, and its dense silky fur sheds sand."
+  },
+  {
+   "id": "tenrec_ecaudatus",
+   "name": "Tailless Tenrec",
+   "prompt": "Tailless Tenrec (Tenrec ecaudatus), a tenrec, about 35 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest tenrec, a tailless Madagascan hedgehog look-alike 25 to 39 cm long and over 1 kg, with a long pointed snout and defensive spines. A female can have up to 32 young in one litter, a record for mammals."
+  },
+  {
+   "id": "elephantulus_myurus",
+   "name": "Eastern Rock Elephant Shrew",
+   "prompt": "Eastern Rock Elephant Shrew (Elephantulus myurus), an elephant shrew, about 13 cm long, in green rolling hills under a blue sky, Pleistocene-to-present. Appearance: A mouse-sized, long-legged relative of elephants with a long, flexible, trunk-like nose, large eyes and a tail as long as its body, weighing only 50 to 65 g."
+  },
+  {
+   "id": "grauvogelia_arzvilleriana",
+   "name": "Grauvogelia",
+   "prompt": "Grauvogelia (Grauvogelia arzvilleriana), a fly, in flight, about 4 mm long, in a clear river or lake with teal water and green plants, Triassic. Appearance: As one of the earliest true flies, it most likely already had the single pair of flight wings and the small, knobbed hindwings (halteres) that define the group, though only its forewings survive as fossils, among thousands found in 247-million-year-old river and floodplain rock in the Vosges of France."
+  },
+  {
+   "id": "cochliomyia_hominivorax",
+   "name": "New World Screwworm Fly",
+   "prompt": "New World Screwworm Fly (Cochliomyia hominivorax), a fly, in flight, about 1 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A stout, metallic blue-green to bronze blowfly about 1 cm long, with a pale orange face and large red-orange eyes. The female is drawn to the smell of even a small wound on any warm-blooded animal and lays up to a few hundred eggs at its edge."
+  },
+  {
+   "id": "periplaneta_americana",
+   "name": "American Cockroach",
+   "prompt": "American Cockroach (Periplaneta americana), a cockroach, about 4 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest common cockroach, 3-5 cm long, reddish-brown with a pale yellow margin around its shield-like pronotum and long thread-like antennae."
+  },
+  {
+   "id": "cryptocercus_punctulatus",
+   "name": "Brown-hooded Wood Roach",
+   "prompt": "Brown-hooded Wood Roach (Cryptocercus punctulatus), a cockroach, about 2.8 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A wingless, dark brown wood-eating cockroach of Appalachian forests, 2-3.8 cm long, that tunnels through rotting logs in family groups."
+  },
+  {
+   "id": "meiatermes_bertrani",
+   "name": "Meiatermes",
+   "prompt": "Meiatermes (Meiatermes bertrani), a termite, about 7 mm long, in a lush emerald-green forest, Cretaceous. Appearance: One of the oldest termites known, from 125-million-year-old amber and rock in northern Spain."
+  },
+  {
+   "id": "cyphomyrmex_rimosus",
+   "name": "Fungus-garden Ant",
+   "prompt": "Fungus-garden Ant (Cyphomyrmex rimosus), an ant, about 2 mm long, in a lush emerald-green forest, Paleogene. Appearance: One of the smallest fungus-growing ants, barely 2 mm long, smooth and shiny amber-brown with no spines on its rounded body."
+  },
+  {
+   "id": "juracimbrophlebia_ginkgofolia",
+   "name": "Ginkgo-mimic Hangingfly",
+   "prompt": "Ginkgo-mimic Hangingfly (Juracimbrophlebia ginkgofolia), a scorpionfly, in flight, about 2 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: A slender, long-beaked hangingfly from 165-million-year-old rock in Inner Mongolia, China, whose broad, multi-lobed, yellow-green wings matched the shape, size and even the vein pattern of a fossil ginkgo leaf found alongside it, Yimaia capituliformis - one of the oldest known cases of an insect mimicking a plant."
+  },
+  {
+   "id": "varroa_destructor",
+   "name": "Varroa Mite",
+   "prompt": "Varroa Mite (Varroa destructor), a mite, about 1 mm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A tiny, flattened, reddish-brown mite, broader than it is long, that wedges itself between the overlapping plates of a honey bee's abdomen out of reach of grooming."
+  },
+  {
+   "id": "hogna_carolinensis",
+   "name": "Carolina Wolf Spider",
+   "prompt": "Carolina Wolf Spider (Hogna carolinensis), a wolf spider, about 3 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: The largest wolf spider in North America, with a mottled brown body up to 3.5 cm long and two huge, forward-facing eyes that reflect light like headlights at night, above a front row of four small ones and two more behind."
+  },
+  {
+   "id": "atypus_affinis",
+   "name": "European Purseweb Spider",
+   "prompt": "European Purseweb Spider (Atypus affinis), a mygalomorph spider, about 1.3 cm long, in green rolling hills under a blue sky, Paleogene. Appearance: A mygalomorph spider related to tarantulas, dark glossy brown-black, that spends its whole life inside a silk-lined tube partly buried in the ground and continuing above it as a closed sleeve camouflaged with soil, up to about 1.5 cm long."
+  },
+  {
+   "id": "agelena_labyrinthica",
+   "name": "Labyrinth Spider",
+   "prompt": "Labyrinth Spider (Agelena labyrinthica), a funnel weaver spider, about 1.4 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: A yellow-brown funnel-web spider of grassy meadows across Europe and Asia, up to 1.8 cm long, with two dark stripes on its cephalothorax and a herringbone pattern on its pointed abdomen."
+  },
+  {
+   "id": "deinopis_subrufa",
+   "name": "Rufous Net-casting Spider",
+   "prompt": "Rufous Net-casting Spider (Asianopis subrufa), a net-casting spider, about 2.2 cm long, in a lush emerald-green forest, Paleogene. Appearance: A slender, stick-like spider of Australian bushland, mottled grey-brown to look like a dead twig by day, when it hangs motionless and stretched out thin."
+  },
+  {
+   "id": "mastophora_hutchinsoni",
+   "name": "Bolas Spider",
+   "prompt": "Bolas Spider (Mastophora hutchinsoni), an orb-weaver spider, about 1.2 cm long, in a lush emerald-green forest, Paleogene. Appearance: A squat, lumpy orb-weaver of eastern North America that abandoned web-building: cream, brown and white mottled, it looks exactly like a bird dropping as it sits motionless on a twig by day, with short legs held close to its round body instead of the long, splayed stance of a typical spider."
+  },
+  {
+   "id": "scytodes_thoracica",
+   "name": "Spitting Spider",
+   "prompt": "Spitting Spider (Scytodes thoracica), a spitting spider, about 5 mm long, in a lush emerald-green forest, Paleogene. Appearance: A small, pale yellow spider easily told apart from others by its unusually tall, domed cephalothorax, almost filled by paired glands that make both its venom and its glue in one organ, and by its six eyes instead of the usual eight."
+  },
+  {
+   "id": "waimanu_manneringi",
+   "name": "Mannering's Penguin",
+   "prompt": "Mannering's Penguin (Waimanu manneringi), a penguin, about 1 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: The oldest known penguin, from New Zealand only a few million years after the extinction that ended the Age of Dinosaurs, about the size of a living emperor penguin but more lightly built."
+  },
+  {
+   "id": "crossvallia_unienwillia",
+   "name": "Crossvallia",
+   "prompt": "Crossvallia (Crossvallia unienwillia), a penguin, about 1.4 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: A mid-sized penguin from the Paleocene of Seymour Island, Antarctica, about 1.4 m tall, one of the oldest penguins known from the far south."
+  },
+  {
+   "id": "palaeeudyptes_klekowskii",
+   "name": "Colossus Penguin",
+   "prompt": "Colossus Penguin (Palaeeudyptes klekowskii), a penguin, about 2 m long, in a bright sunlit sea with emerald-green water, Paleogene. Appearance: The largest penguin known, the \"colossus penguin\" of the late Eocene of Antarctica: up to 2 m long and some 115 kg, almost twice the height of its smaller relatives."
+  },
+  {
+   "id": "kairuku_waitaki",
+   "name": "Waitaki Penguin",
+   "prompt": "Waitaki Penguin (Kairuku waitaki), a penguin, about 1.3 m long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: A tall but unusually slender and elegantly proportioned giant penguin from the late Oligocene of New Zealand, about 1.3 m tall standing (up to 1.5 m stretched out swimming) and some 60 kg."
+  },
+  {
+   "id": "dromaius_novaehollandiae",
+   "name": "Emu",
+   "prompt": "Emu (Dromaius novaehollandiae), an emu, about 1.5 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The second-tallest living bird, about 1.5-1.9 m tall, found across inland Australia with loose, shaggy, hair-like grey-brown plumage, bare bluish skin on the throat, tiny wings hidden in the feathers, and long legs built for sustained running at up to 50 km/h."
+  },
+  {
+   "id": "rhea_americana",
+   "name": "Greater Rhea",
+   "prompt": "Greater Rhea (Rhea americana), a rhea, about 1.4 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: The largest bird of the Americas, about 1.3-1.5 m tall, with loose, shaggy grey-brown plumage darkening to blackish over the neck and back, and larger, more visible wings than an emu's or ostrich's, spread out to help it change direction sharply at speed."
+  },
+  {
+   "id": "eudromia_elegans",
+   "name": "Elegant Crested-Tinamou",
+   "prompt": "Elegant Crested-Tinamou (Eudromia elegans), a tinamou, about 40 cm long, in a wide grassy steppe under a blue sky, Pleistocene-to-present. Appearance: A small, plump, partridge-like bird of the arid steppe and scrub of Patagonia and central Argentina, about 40 cm long, finely barred grey-brown for camouflage, with a thin curved crest of feathers on its crown."
+  },
+  {
+   "id": "palaeotis_weigelti",
+   "name": "Palaeotis",
+   "prompt": "Palaeotis (Palaeotis weigelti), a palaeognath, about 90 cm long, in a lush emerald-green forest, Paleogene. Appearance: A flightless ground bird a little under 1 m tall, from the subtropical forests of Eocene Germany, among the earliest and most basal members of the lineage that today includes ostriches, rheas, emus, cassowaries, kiwi and tinamous."
+  },
+  {
+   "id": "pachystruthio_dmanisensis",
+   "name": "Dmanisi Giant Ostrich",
+   "prompt": "Dmanisi Giant Ostrich (Pachystruthio dmanisensis), an ostrich, about 3.5 m long, in a wide grassy steppe under a blue sky, Pleistocene-to-present. Appearance: A giant close relative of the ostrich, the largest bird known from the Northern Hemisphere: standing an estimated 3.5 m tall and weighing up to 450 kg, about three times the mass of a living ostrich."
+  },
+  {
+   "id": "garganornis_ballmanni",
+   "name": "Gargano Goose",
+   "prompt": "Gargano Goose (Garganornis ballmanni), a waterfowl, about 1.1 m long, in a lush green swamp with clear shallow water, Neogene. Appearance: The largest waterfowl known, a flightless goose weighing 15-22 kg that grew to giant size on the predator-free Miocene islands of Gargano and Scontrone in what is now southern Italy."
+  },
+  {
+   "id": "stephanoaetus_mahery",
+   "name": "Malagasy Crowned Eagle",
+   "prompt": "Malagasy Crowned Eagle (Stephanoaetus mahery), an eagle, in flight, wings spread, about 90 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A huge forest eagle of Madagascar, close kin to the living African crowned eagle, which died out only around 500 years ago. It had powerful yellow legs and massive talons built for snatching lemurs from the branches;"
+  },
+  {
+   "id": "nautilus_pompilius",
+   "name": "Chambered Nautilus",
+   "prompt": "Chambered Nautilus (Nautilus pompilius), a nautiloid cephalopod, about 22 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A coiled, pearly-shelled cephalopod of Indo-Pacific reef slopes, the last living genus of a lineage once far more diverse, with roughly ninety small, sucker-less tentacles and a horn-like lensless eye that forms only a dim pinhole image."
+  },
+  {
+   "id": "allonautilus_scrobiculatus",
+   "name": "Allonautilus",
+   "prompt": "Allonautilus (Allonautilus scrobiculatus), a nautiloid cephalopod, about 20 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A rare nautilus known from only a handful of sightings near a single island in Papua New Guinea, its coiled shell coated in a thick, hairy, slimy periostracum unlike any other living cephalopod's."
+  },
+  {
+   "id": "cenoceras_urii",
+   "name": "Cenoceras",
+   "prompt": "Cenoceras (Cenoceras urii), a nautiloid cephalopod, about 12 cm long, in a bright sunlit sea with deep cobalt-blue water, Triassic. Appearance: A smooth, evolute, coiled nautiloid that lived through one of Earth's worst mass extinctions: the only member of its family known to have carried on from the very end of the Triassic into the Jurassic, while almost every other nautiloid line died out."
+  },
+  {
+   "id": "eutrephoceras_dekayi",
+   "name": "Eutrephoceras",
+   "prompt": "Eutrephoceras (Eutrephoceras dekayi), a nautiloid cephalopod, about 15 cm long, in a bright sunlit sea with violet dusk-lit water, Cretaceous. Appearance: A smooth, globular, tightly coiled nautiloid of the Late Cretaceous seas that kept going after the asteroid impact that ended the Age of Dinosaurs, while every ammonite around it died out completely."
+  },
+  {
+   "id": "phylloceras_heterophyllum",
+   "name": "Phylloceras",
+   "prompt": "Phylloceras (Phylloceras heterophyllum), an ammonoid, about 15 cm long, in a bright sunlit sea with emerald-green water, Jurassic. Appearance: A smooth, tightly coiled, almost ornament-free ammonite that first appeared at the very start of the Jurassic and lasted, little changed, almost to the end of the Cretaceous: one of the longest-lived of all ammonite lines."
+  },
+  {
+   "id": "lytoceras_fimbriatum",
+   "name": "Lytoceras",
+   "prompt": "Lytoceras (Lytoceras fimbriatum), an ammonoid, about 18 cm long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: A loosely coiled ammonite whose whorls barely touch, giving its shell the look of a coiled snake rather than a tight spiral, covered in fine, crinkled growth lines."
+  },
+  {
+   "id": "passaloteuthis_bisulcata",
+   "name": "Passaloteuthis",
+   "prompt": "Passaloteuthis (Passaloteuthis bisulcata), a belemnite, about 35 cm long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: An Early Jurassic belemnite known in exceptional detail from German oil shale that preserved its hooked arms, ink sac and traces of muscle alongside its bullet-shaped internal guard."
+  },
+  {
+   "id": "hibolithes_hastatus",
+   "name": "Hibolithes",
+   "prompt": "Hibolithes (Hibolithes hastatus), a belemnite, about 40 cm long, in a bright sunlit sea with vivid turquoise and teal water, Jurassic. Appearance: A belemnite that ranged from the Middle Jurassic into the Early Cretaceous, one of the longer-lived belemnite genera, with a long, slender internal guard marked by a deep groove down its underside."
+  },
+  {
+   "id": "naefia_neogaiea",
+   "name": "Naefia",
+   "prompt": "Naefia (Naefia neogaiea), a belemnite, about 28 cm long, in a bright sunlit sea with vivid turquoise and teal water, Cretaceous. Appearance: A Late Cretaceous coleoid from the cold seas off what is now Chile, part of a small, puzzling order that lost the external rostrum, or guard, which armoured its belemnite relatives, keeping only a thin internal shell."
+  },
+  {
+   "id": "spirula_spirula",
+   "name": "Ram's Horn Squid",
+   "prompt": "Ram's Horn Squid (Spirula spirula), a squid, about 5 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A tiny deep-sea relative of the cuttlefish, barely five centimetres long, that carries a small, loosely coiled, gas-filled shell inside the tip of its body instead of outside it, controlling its buoyancy chamber by chamber as its nautilus and ammonite relatives once did."
+  },
+  {
+   "id": "vampyroteuthis_infernalis",
+   "name": "Vampire Squid",
+   "prompt": "Vampire Squid (Vampyroteuthis infernalis), a vampyropod, about 30 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A small, dark red-black cephalopod of the deep ocean's oxygen-starved midwaters, its webbed arms joined almost to the tips by a cape it can turn inside out over its whole body, covered in fleshy spines, as a startle defence in place of the ink sac it lacks."
+  },
+  {
+   "id": "opisthoteuthis_californiana",
+   "name": "Flapjack Octopus",
+   "prompt": "Flapjack Octopus (Opisthoteuthis californiana), an octopus, about 45 cm long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A small, gelatinous, umbrella-shaped octopus of the cold North Pacific deep-sea floor, its eight short arms webbed together almost to the tips so the whole animal flattens like a pancake when it settles onto the mud."
+  },
+  {
+   "id": "tremoctopus_violaceus",
+   "name": "Common Blanket Octopus",
+   "prompt": "Common Blanket Octopus (Tremoctopus violaceus), an octopus, about 2 m long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: An open-ocean octopus with one of the most extreme size differences between the sexes of any animal: females can reach two metres across a huge, rippling, iridescent web stretched between their arms, while males are barely the size of a walnut."
+  },
+  {
+   "id": "argonauta_argo",
+   "name": "Greater Argonaut",
+   "prompt": "Greater Argonaut (Argonauta argo), an octopus, about 30 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: An open-ocean octopus whose female, unlike any other octopus, secretes a thin, white, ribbed, coiled case from two of her arms and lives inside it: not a true mollusc shell, but a floating egg case she carries and broods her eggs in."
+  },
+  {
+   "id": "thaumoctopus_mimicus",
+   "name": "Mimic Octopus",
+   "prompt": "Mimic Octopus (Thaumoctopus mimicus), an octopus, about 60 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A slender, long-armed octopus of Indo-Pacific sand and mud flats that forages boldly in daylight, an exposed habit it survives by impersonating other animals that predators avoid: flattening two banded arms to ripple like a venomous sea snake, spreading all eight to suggest a venomous lionfish, or burying itself to leave only darting arms showing like a flatfish."
+  },
+  {
+   "id": "haboroteuthis_poseidon",
+   "name": "Haboroteuthis",
+   "prompt": "Haboroteuthis (Haboroteuthis poseidon), a squid, about 4 m long, in a bright sunlit sea with emerald-green water, Cretaceous. Appearance: A giant soft-bodied cephalopod known only from a pair of fossil lower jaws found in Late Cretaceous rocks of Hokkaido, Japan, with a beak as large as those of today's giant squid and Humboldt squid."
+  },
+  {
+   "id": "trichoplax_adhaerens",
+   "name": "Trichoplax",
+   "prompt": "Trichoplax (Trichoplax adhaerens), a placozoan, about 2 mm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A flat, irregularly shaped marine animal barely 1-3 millimetres across, made of only a few thousand cells in two thin layers with no front, back, mouth, gut or any organ at all."
+  },
+  {
+   "id": "otavia_antiqua",
+   "name": "Otavia",
+   "prompt": "Otavia (Otavia antiqua), a sponge, growing in place, about 3 mm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Ediacaran. Appearance: A sponge-like fossil only a few millimetres across from rocks in Namibia dated to about 760 million years ago, making it one of the oldest widely proposed candidates for a true animal."
+  },
+  {
+   "id": "aurelia_aurita",
+   "name": "Moon Jelly",
+   "prompt": "Moon Jelly (Aurelia aurita), a jellyfish, about 35 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A saucer-shaped jellyfish found in coastal waters worldwide, with a translucent, finely fringed bell 25-40 cm across and four horseshoe-shaped gonads visible through the top."
+  },
+  {
+   "id": "pelagia_noctiluca",
+   "name": "Mauve Stinger",
+   "prompt": "Mauve Stinger (Pelagia noctiluca), a jellyfish, about 10 cm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A small, mauve to brownish jellyfish of open seas worldwide, with a warty bell only 3-12 cm across but long trailing tentacles and four frilled oral arms that can reach a metre."
+  },
+  {
+   "id": "turritopsis_dohrnii",
+   "name": "Immortal Jellyfish",
+   "prompt": "Immortal Jellyfish (Turritopsis dohrnii), a jellyfish, about 4 mm long, in a bright sunlit sea with dark indigo-blue water, Pleistocene-to-present. Appearance: A tiny jellyfish, its bell only about 4.5 mm across, found in warm seas worldwide and famous for reversing its own ageing."
+  },
+  {
+   "id": "hydra_vulgaris",
+   "name": "Hydra",
+   "prompt": "Hydra (Hydra vulgaris), a jellyfish, growing in place, about 1.5 cm long, in a clear river or lake with teal water and green plants, Pleistocene-to-present, the water violet dusk-lit. Appearance: A simple freshwater polyp 1-3 cm long, a tube-shaped body fixed to a pond plant or stone by a sticky foot, with a ring of 6-8 thin tentacles round the mouth at the free end."
+  },
+  {
+   "id": "velella_velella",
+   "name": "By-the-wind Sailor",
+   "prompt": "By-the-wind Sailor (Velella velella), a siphonophore, floating at the surface, about 8 cm long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A colonial hydrozoan that drifts on the open ocean surface worldwide, built around an oval gas-filled float up to 8 cm long with a stiff, translucent sail standing diagonally across the top."
+  },
+  {
+   "id": "praya_dubia",
+   "name": "Giant Siphonophore",
+   "prompt": "Giant Siphonophore (Praya dubia), a siphonophore, drifting in the water, about 30 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A colonial hydrozoan of the deep ocean whose chain of linked zooids can stretch 40-50 m, among the longest animals in the sea, though as thin as a cord."
+  },
+  {
+   "id": "euplectella_aspergillum",
+   "name": "Venus' Flower Basket",
+   "prompt": "Venus' Flower Basket (Euplectella aspergillum), a sponge, growing in place, about 25 cm long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A deep-sea glass sponge of the western Pacific, its body a cylindrical lattice of fused silica spicules up to about 30 cm tall, as rigid and finely woven as blown glass."
+  },
+  {
+   "id": "chondrocladia_lyra",
+   "name": "Harp Sponge",
+   "prompt": "Harp Sponge (Chondrocladia lyra), a demosponge, growing in place, about 60 cm long, in a bright sunlit sea with violet dusk-lit water, Pleistocene-to-present. Appearance: A carnivorous deep-sea sponge off California, its body a harp- or lyre-shaped fan of up to six vertical branches linked by horizontal stolons, spanning up to 60 cm."
+  },
+  {
+   "id": "clathrina_clathrus",
+   "name": "Yellow Lattice Sponge",
+   "prompt": "Yellow Lattice Sponge (Clathrina clathrus), a sponge, growing in place, about 10 cm long, in a bright sunlit sea with vivid turquoise and teal water, Pleistocene-to-present. Appearance: A small calcareous sponge of Mediterranean and north-east Atlantic coasts, forming a soft yellow (sometimes white) cushion up to about 10 cm across from a loose, tangled mass of thin, anastomosing tubes only a few millimetres wide."
+  },
+  {
+   "id": "heliopora_coerulea",
+   "name": "Blue Coral",
+   "prompt": "Blue Coral (Heliopora coerulea), an octocoral, growing in place, about 1 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A reef-building coral of the Indo-Pacific, growing as solid columns, plates or branching lobes up to a metre across, made of blue aragonite coloured by iron salts in the skeleton."
+  },
+  {
+   "id": "gorgonia_ventalina",
+   "name": "Purple Sea Fan",
+   "prompt": "Purple Sea Fan (Gorgonia ventalina), an octocoral, growing in place, about 1.5 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A soft coral of Caribbean and western Atlantic reefs, growing as a single flat, branching fan up to 1.5-1.8 m across, usually purple but sometimes yellow or brown."
+  },
+  {
+   "id": "michelinia_vesiculosa",
+   "name": "Michelinia",
+   "prompt": "Michelinia (Michelinia vesiculosa), a tabulate coral, growing in place, about 20 cm long, in a bright sunlit sea with vivid turquoise and teal water, Permian. Appearance: A colonial tabulate coral known from the very end of the Permian, about 252 million years ago, among the last of its kind before the group died out completely in the end-Permian mass extinction."
+  },
+  {
+   "id": "microdocodon_gracilis",
+   "name": "Microdocodon",
+   "prompt": "Microdocodon (Microdocodon gracilis), an early mammaliaform, about 15 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: One of the smallest mammaliaforms known from a complete skeleton, weighing only about 9 grams, from Middle Jurassic lake-forest deposits in Inner Mongolia about 165 million years old."
+  },
+  {
+   "id": "arboroharamiya_jenkinsi",
+   "name": "Arboroharamiya",
+   "prompt": "Arboroharamiya (Arboroharamiya jenkinsi), an early mammaliaform, about 30 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: The largest known haramiyid, an early side branch of mammal relatives, from Middle-to-Late Jurassic forest deposits in Hebei, China, about 160 million years ago and weighing around 350 grams."
+  },
+  {
+   "id": "haramiyavia_clemmenseni",
+   "name": "Haramiyavia",
+   "prompt": "Haramiyavia (Haramiyavia clemmenseni), an early mammaliaform, about 16 cm long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: One of the earliest known mammal relatives with complex, multi-cusped chewing teeth, from latest Triassic river-plain deposits in East Greenland about 205 million years old."
+  },
+  {
+   "id": "eomaia_scansoria",
+   "name": "Eomaia",
+   "prompt": "Eomaia (Eomaia scansoria), an eutherian mammal, about 10 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A shrew-sized mammal about 10 cm long and 20-25 grams, from Early Cretaceous forest deposits in Liaoning, China, about 125 million years ago."
+  },
+  {
+   "id": "onychonycteris_finneyi",
+   "name": "Onychonycteris",
+   "prompt": "Onychonycteris (Onychonycteris finneyi), a bat, in flight, about 14 cm long, in a lush emerald-green forest, Paleogene. Appearance: The most primitive bat known, from early Eocene lake-forest deposits in Wyoming's Green River Formation about 52.5 million years ago, roughly the size of a large living insect-eating bat."
+  },
+  {
+   "id": "pteropus_vampyrus",
+   "name": "Large Flying Fox",
+   "prompt": "Large Flying Fox (Pteropus vampyrus), a bat, in flight, about 30 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The bat with the longest wingspan alive, up to 1.5 metres, a fox-faced fruit bat of Southeast Asian forests weighing up to 1.1 kg."
+  },
+  {
+   "id": "rhinolophus_ferrumequinum",
+   "name": "Greater Horseshoe Bat",
+   "prompt": "Greater Horseshoe Bat (Rhinolophus ferrumequinum), a bat, in flight, about 10 cm long, in green rolling hills under a blue sky, Pleistocene-to-present. Appearance: A cave-roosting insect hunter of Europe, North Africa and Asia, about 6-7 cm long with a wingspan of up to 40 cm."
+  },
+  {
+   "id": "eomanis_waldi",
+   "name": "Eomanis",
+   "prompt": "Eomanis (Eomanis waldi), a pangolin, about 50 cm long, in a lush emerald-green forest, Paleogene. Appearance: The oldest known true pangolin, from middle Eocene forest deposits at Messel, Germany, about 47 million years ago and about 50 cm long."
+  },
+  {
+   "id": "patriomanis_americana",
+   "name": "Patriomanis",
+   "prompt": "Patriomanis (Patriomanis americana), a pangolin, about 70 cm long, in a lush emerald-green forest, Paleogene. Appearance: The only pangolin ever found in the Americas, from latest Eocene deposits in Wyoming and Montana about 34 million years ago, roughly the size of a living pangolin."
+  },
+  {
+   "id": "manis_palaeojavanica",
+   "name": "Asian Giant Pangolin",
+   "prompt": "Asian Giant Pangolin (Manis palaeojavanica), a pangolin, about 2.5 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest pangolin that ever lived, up to 2.5 metres long and around 100 kg, roaming the forests of Southeast Asia into the last Ice Age."
+  },
+  {
+   "id": "cathaymyrus_diadexus",
+   "name": "Cathaymyrus",
+   "prompt": "Cathaymyrus (Cathaymyrus diadexus), a chordate, about 2.5 cm long, in a bright shallow sea floor with deep cobalt-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A slender, segmented swimmer only a couple of centimetres long from the Chengjiang fauna of China, predating the famous Pikaia by roughly ten million years."
+  },
+  {
+   "id": "shankouclava_shankouense",
+   "name": "Shankouclava",
+   "prompt": "Shankouclava (Shankouclava shankouense), a tunicate, growing in place, about 3 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Cambrian. Appearance: A vase-shaped animal a few centimetres tall, fixed to the sea floor and wrapped in a tough outer tunic, with an intake siphon drawing water down into a basket of gill slits and an outlet siphon beside it."
+  },
+  {
+   "id": "saccorhytus_coronarius",
+   "name": "Saccorhytus",
+   "prompt": "Saccorhytus (Saccorhytus coronarius), a problematic animal, floating at the surface, about 1 mm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Cambrian. Appearance: A spiny, bag-shaped animal barely a millimetre long that lived wedged between grains of sand on the Cambrian sea floor, with a single large mouth opening fringed by small cones."
+  },
+  {
+   "id": "tamisiocaris_borealis",
+   "name": "Tamisiocaris",
+   "prompt": "Tamisiocaris (Tamisiocaris borealis), a radiodont, about 35 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Cambrian. Appearance: A close relative of the hunting radiodonts, but turned entirely to filtering the water: each of its long frontal appendages carries rows of fine auxiliary spines spaced under a millimetre apart, forming a sweep-net fine enough to strain out zooplankton down to half a millimetre across."
+  },
+  {
+   "id": "peytoia_nathorsti",
+   "name": "Peytoia",
+   "prompt": "Peytoia (Peytoia nathorsti), a radiodont, about 20 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Cambrian. Appearance: A radiodont long known only from its isolated mouthparts, which for decades were mistaken for a jellyfish and named separately from the rest of the body (described as Laggania cambria) before the two were shown to be the same animal."
+  },
+  {
+   "id": "jianshanopodia_decora",
+   "name": "Jianshanopodia",
+   "prompt": "Jianshanopodia (Jianshanopodia decora), a lobopodian, about 22 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the largest lobopodians of the Cambrian, a worm-like armoured animal with a body around 20 cm long, each of its more than ten pairs of legs ending in a dense cluster of branching, tree-like outgrowths."
+  },
+  {
+   "id": "timorebestia_koprii",
+   "name": "Timorebestia",
+   "prompt": "Timorebestia (Timorebestia koprii), an arrow worm, about 30 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Cambrian. Appearance: One of the largest and fiercest hunters of its early Cambrian seas, up to 30 cm long including a pair of long head antennae, with lateral fins, a tail fin and a jaw apparatus for seizing prey in open water."
+  },
+  {
+   "id": "amiskwia_sagittiformis",
+   "name": "Amiskwia",
+   "prompt": "Amiskwia (Amiskwia sagittiformis), an arrow worm, about 3 cm long, in a bright shallow sea floor with violet dusk-lit water (microbial mats, no fish or modern plants), Cambrian. Appearance: A small, soft-bodied Burgess Shale swimmer with a pair of tentacle-like head appendages, a flattened tail fin and a pair of lateral fins, long puzzling palaeontologists: it has at various times been classed as a worm, a mollusc relative, and simply an unsolved problem."
+  },
+  {
+   "id": "herpetogaster_collinsi",
+   "name": "Herpetogaster",
+   "prompt": "Herpetogaster (Herpetogaster collinsi), a hemichordate, growing in place, about 3 cm long, in a bright shallow sea floor with vivid turquoise and teal water (microbial mats, no fish or modern plants), Cambrian. Appearance: A soft-bodied Burgess Shale animal whose tough, segmented body curled helically like a ram's horn, anchoring its coiled tail to the sea floor or to shell debris while a pair of branching, extensible tentacles reached out around its mouth to snare small food particles and bring them in, much as living sea cucumbers do with their own feeding tentacles."
+  },
+  {
+   "id": "orthotheca_suavis",
+   "name": "Orthotheca",
+   "prompt": "Orthotheca (Orthotheca suavis), a hyolith, growing in place, about 2.5 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Ordovician. Appearance: A long-ranging hyolith whose genus spanned from the Cambrian into the Early Devonian, here represented by an Ordovician-Silurian species named for Bohemian fossils collected by Joachim Barrande."
+  },
+  {
+   "id": "retiolites_geinitzianus",
+   "name": "Retiolites",
+   "prompt": "Retiolites (Retiolites geinitzianus), a graptolite, drifting in the water, about 6 cm long, in a bright sunlit sea with violet dusk-lit water, Silurian. Appearance: A planktonic graptolite colony that cut its own skeleton down to the bone: instead of a solid-walled tube, its periderm is reduced to a delicate, open latticework of rods, saving material while still supporting a row of small cups (thecae) along one edge, each holding a tiny filter-feeding zooid."
+  },
+  {
+   "id": "didinium_nasutum",
+   "name": "Didinium",
+   "prompt": "Didinium (Didinium nasutum), a ciliate, drifting in the water, microscopic, about 130 micrometres, in a magnified view inside a drop of green tinted fresh water, with soft out-of-focus particles. Appearance: A barrel-shaped ciliate barely a tenth of a millimetre long, girdled by two rings of cilia and carrying a blunt proboscis tipped with harpoon-like toxicysts."
+  },
+  {
+   "id": "lacrymaria_olor",
+   "name": "Lacrymaria",
+   "prompt": "Lacrymaria (Lacrymaria olor), a ciliate, drifting in the water, microscopic, about 100 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A teardrop-shaped ciliate, the \"swan\" of the microscope world, that hunts by unfurling an extraordinarily long, flexible neck, a helical coil it can extend to thirty times the cell's own length in seconds."
+  },
+  {
+   "id": "stentor_coeruleus",
+   "name": "Stentor",
+   "prompt": "Stentor (Stentor coeruleus), a ciliate, drifting in the water, about 1 mm long, in a magnified view inside a drop of green tinted fresh water, with soft out-of-focus particles. Appearance: One of the largest ciliates known, a blue-green trumpet up to two millimetres long that anchors by a narrow foot and sweeps bacteria and small protists into its mouth with a spiral band of fused cilia round its flared oral disc."
+  },
+  {
+   "id": "mesodinium_rubrum",
+   "name": "Mesodinium",
+   "prompt": "Mesodinium (Mesodinium rubrum), a ciliate, drifting in the water, microscopic, about 30 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A small, top-shaped ciliate ringed by a crown of long, stiff cilia it uses to jump in sudden hops, and a shorter fringe round its flattened top."
+  },
+  {
+   "id": "noctiluca_scintillans",
+   "name": "Sea Sparkle",
+   "prompt": "Sea Sparkle (Noctiluca scintillans), a dinoflagellate, drifting in the water, about 1 mm long, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A large, nearly spherical dinoflagellate up to two millimetres across, mostly a single huge fluid-filled vacuole with its cytoplasm, nucleus and food vacuoles pushed to one side."
+  },
+  {
+   "id": "erythropsidinium_agile",
+   "name": "Erythropsidinium",
+   "prompt": "Erythropsidinium (Erythropsidinium agile), a dinoflagellate, drifting in the water, microscopic, about 90 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A tiny marine dinoflagellate, little more than a tenth of a millimetre long, built around two of the strangest organelles known in any single cell: an ocelloid, a miniature eye with its own lens and a pigmented, retina-like cup, and a piston, a muscle-like rod that can shoot out several body-lengths in an instant to strike at prey or recoil from a threat."
+  },
+  {
+   "id": "syringammina_fragilissima",
+   "name": "Syringammina",
+   "prompt": "Syringammina (Syringammina fragilissima), a foraminifer, growing in place, about 15 cm long, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A giant single cell among the largest known, a xenophyophore that cements sand grains and fine sediment into a branching, sponge-like test up to 20 cm across on the floor of the deep sea."
+  },
+  {
+   "id": "paleopsilopterus_itaboraiensis",
+   "name": "Paleopsilopterus",
+   "prompt": "Paleopsilopterus (Paleopsilopterus itaboraiensis), a terror bird, about 90 cm long, in a lush emerald-green forest, Paleogene. Appearance: The earliest known terror bird, a flightless hunter about a metre tall from the Paleocene of the Itaborai Basin in Brazil, living not long after the extinction of the dinosaurs."
+  },
+  {
+   "id": "titanis_walleri",
+   "name": "Titanis",
+   "prompt": "Titanis (Titanis walleri), a terror bird, about 2.3 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A terror bird nearly 2 m tall and about 150 kg, one of the few South American predators to cross the newly risen Isthmus of Panama northward into Florida and Texas during the Great American Interchange."
+  },
+  {
+   "id": "cariama_cristata",
+   "name": "Red-legged Seriema",
+   "prompt": "Red-legged Seriema (Cariama cristata), a seriema, about 90 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The red-legged seriema, a long-legged ground bird about 90 cm long that still stalks the grasslands of central South America, the closest living relative of the extinct terror birds."
+  },
+  {
+   "id": "astrapotherium_magnum",
+   "name": "Astrapotherium",
+   "prompt": "Astrapotherium (Astrapotherium magnum), an astrapothere, about 2.5 m long, in a lush green swamp with clear shallow water, Neogene. Appearance: A hippo-sized plant-eater about 2.5 m long from the rivers and marshes of Early Miocene Patagonia, a member of the astrapotheres, a hoofed-mammal order found only in South America."
+  },
+  {
+   "id": "borhyaena_tuberata",
+   "name": "Borhyaena",
+   "prompt": "Borhyaena (Borhyaena tuberata), a sparassodont, about 1.3 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A wolf-sized hunter of Early-to-Middle Miocene Patagonia, about 36 kg, one of the sparassodonts, a group of marsupial-related meat-eaters that filled South America's predator niches before true carnivorans arrived from the north."
+  },
+  {
+   "id": "proborhyaena_gigantea",
+   "name": "Proborhyaena",
+   "prompt": "Proborhyaena (Proborhyaena gigantea), a sparassodont, about 2 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: The largest sparassodont known, a bear-sized predator from the Late Oligocene of Bolivia and Uruguay with a skull up to 60 cm long; early estimates of its living weight ran as high as 600 kg, though most researchers now favour a still-formidable 100 to 200 kg."
+  },
+  {
+   "id": "didelphis_marsupialis",
+   "name": "Common Opossum",
+   "prompt": "Common Opossum (Didelphis marsupialis), a marsupial, about 70 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The common opossum, a cat-sized omnivore of Central and South American forests and farmland, up to about 70 cm long including its bare, gripping tail."
+  },
+  {
+   "id": "dromiciops_gliroides",
+   "name": "Monito del Monte",
+   "prompt": "Monito del Monte (Dromiciops gliroides), a marsupial, about 20 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The monito del monte, a mouse-sized marsupial of the cool, wet forests of Chile and Argentina and one of South America's few hibernating mammals."
+  },
+  {
+   "id": "mylodon_darwinii",
+   "name": "Mylodon",
+   "prompt": "Mylodon (Mylodon darwinii), a ground sloth, about 3.5 m long, in a wide grassy steppe under a blue sky, Pleistocene-to-present. Appearance: A ground sloth 3 to 4 m long and over a tonne from the cold grasslands and woods of southernmost Patagonia, named after Charles Darwin, who first found its remains."
+  },
+  {
+   "id": "glossotherium_robustum",
+   "name": "Glossotherium",
+   "prompt": "Glossotherium (Glossotherium robustum), a ground sloth, about 3.2 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A heavily built ground sloth up to 3 m long and about 1.5 tonnes from the grasslands of Pleistocene South America, with unusually powerful, clawed forelimbs."
+  },
+  {
+   "id": "scelidotherium_leptocephalum",
+   "name": "Scelidotherium",
+   "prompt": "Scelidotherium (Scelidotherium leptocephalum), a ground sloth, about 2.5 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A ground sloth about 2.5 m long and several hundred kilograms, lighter-built and quicker-moving than its bulkier relatives Mylodon and Glossotherium."
+  },
+  {
+   "id": "hapalops_elongatus",
+   "name": "Hapalops",
+   "prompt": "Hapalops (Hapalops elongatus), a ground sloth, about 1.3 m long, in a lush emerald-green forest, Neogene. Appearance: A small, early ground sloth about the size of a large dog, from Miocene Patagonia tens of millions of years before its relatives Megatherium and Mylodon reached giant size."
+  },
+  {
+   "id": "tolypeutes_matacus",
+   "name": "Southern Three-banded Armadillo",
+   "prompt": "Southern Three-banded Armadillo (Tolypeutes matacus), an armadillo, about 25 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The southern three-banded armadillo, a small, big-eyed armadillo of the dry chaco scrub of Bolivia, Paraguay and Argentina, only about 25 cm long."
+  },
+  {
+   "id": "dasypus_novemcinctus",
+   "name": "Nine-banded Armadillo",
+   "prompt": "Nine-banded Armadillo (Dasypus novemcinctus), an armadillo, about 75 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The nine-banded armadillo, a widespread insect-eating digger of the Americas, about 75 cm long including its tail."
+  },
+  {
+   "id": "myrmecophaga_tridactyla",
+   "name": "Giant Anteater",
+   "prompt": "Giant Anteater (Myrmecophaga tridactyla), an anteater, about 2.1 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The giant anteater, up to about 2 m long including its bushy tail, prowling the grasslands and forests of Central and South America nose to the ground."
+  },
+  {
+   "id": "haasiophis_terrasanctus",
+   "name": "Haasiophis",
+   "prompt": "Haasiophis (Haasiophis terrasanctus), an early snake, about 90 cm long, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A small marine snake about 90 cm long from 95-million-year-old limestone laid down in a shallow sea near present-day Jerusalem."
+  },
+  {
+   "id": "bellairsia_gracilis",
+   "name": "Bellairsia",
+   "prompt": "Bellairsia (Bellairsia gracilis), a lizard, about 6 cm long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: A tiny lizard-like reptile only about 6 cm long, from a 166-million-year-old lake deposit on the Isle of Skye in Scotland."
+  },
+  {
+   "id": "gekko_gecko",
+   "name": "Tokay Gecko",
+   "prompt": "Tokay Gecko (Gekko gecko), a lizard, about 30 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A large gecko up to 30 cm long, found in the forests and buildings of South and Southeast Asia and named for its loud, barking two-note call."
+  },
+  {
+   "id": "draco_volans",
+   "name": "Flying Lizard",
+   "prompt": "Flying Lizard (Draco volans), a lizard, about 22 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A small lizard up to 22 cm long from the rainforest canopies of South and Southeast Asia, carried on a membrane of skin stretched over five to seven greatly lengthened ribs."
+  },
+  {
+   "id": "varanus_priscus",
+   "name": "Megalania",
+   "prompt": "Megalania (Varanus priscus), a lizard, about 5.5 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The largest lizard known to have lived, a giant monitor of Pleistocene Australia that the most recent estimates put at around 5 to 5.5 metres long and several hundred kilograms, roughly twice the bulk of today's Komodo dragon (older claims of 7-metre giants are now thought to be too high)."
+  },
+  {
+   "id": "ouroborus_cataphractus",
+   "name": "Armadillo Girdled Lizard",
+   "prompt": "Armadillo Girdled Lizard (Ouroborus cataphractus), a lizard, about 18 cm long, in a bright desert with blue sky, Pleistocene-to-present. Appearance: A small, heavily armoured lizard of the dry scrublands of South Africa's Western Cape, rarely much over 15 cm long and sheathed from head to tail in thick, spiny scales."
+  },
+  {
+   "id": "chamaeleo_caroliquarti",
+   "name": "Dolnice Chameleon",
+   "prompt": "Dolnice Chameleon (Chamaeleo caroliquarti), a chameleon, about 20 cm long, in a lush emerald-green forest, Neogene. Appearance: One of the oldest fossil chameleons, known from a skull impression found in Lower Miocene rocks at Dolnice in the Czech Republic and a second site in Bavaria, Germany, about 20 million years old."
+  },
+  {
+   "id": "brookesia_micra",
+   "name": "Nosy Hara Leaf Chameleon",
+   "prompt": "Nosy Hara Leaf Chameleon (Brookesia micra), a chameleon, about 3 cm long, in green rolling hills under a blue sky, Pleistocene-to-present. Appearance: One of the smallest reptiles on Earth, an adult male barely 22 mm long from snout to tail tip, found only on the tiny limestone islet of Nosy Hara off the northern tip of Madagascar."
+  },
+  {
+   "id": "amphisbaena_alba",
+   "name": "Red Worm Lizard",
+   "prompt": "Red Worm Lizard (Amphisbaena alba), an amphisbaenian, about 80 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest known amphisbaenian, a limbless burrowing lizard of South America that reaches 80 cm long despite looking, with its blunt, rounded head and tail, more like an earthworm than a reptile."
+  },
+  {
+   "id": "diacodexis_pakistanensis",
+   "name": "Diacodexis",
+   "prompt": "Diacodexis (Diacodexis pakistanensis), an early artiodactyl, about 50 cm long, in a lush emerald-green forest, Paleogene. Appearance: The oldest known even-toed ungulate, a rabbit-sized forest animal of the early Eocene of Pakistan, Europe and North America about 50 million years ago, roughly 50 cm long with a much longer tail."
+  },
+  {
+   "id": "protylopus_petersoni",
+   "name": "Protylopus",
+   "prompt": "Protylopus (Protylopus petersoni), a camelid, about 80 cm long, in a lush emerald-green forest, Paleogene. Appearance: The oldest and smallest known camel, a forest browser of the middle and late Eocene of North America about 45 million years ago, no bigger than a small dog and weighing around 26 kg."
+  },
+  {
+   "id": "poebrotherium_wilsoni",
+   "name": "Poebrotherium",
+   "prompt": "Poebrotherium (Poebrotherium wilsoni), a camelid, about 90 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: The 'sheep camel', a slender, sheep-sized camelid of the Oligocene badlands of the western United States about 35 million years ago, standing only 90 cm tall."
+  },
+  {
+   "id": "oxydactylus_longipes",
+   "name": "Oxydactylus",
+   "prompt": "Oxydactylus (Oxydactylus longipes), a camelid, about 2 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: A camel of the late Oligocene and early Miocene of North America, about 2 m at the shoulder, with very long, slim, hoofed legs and a long neck, probably held upright to browse treetop leaves much as Aepycamelus did later."
+  },
+  {
+   "id": "hemiauchenia_macrocephala",
+   "name": "Hemiauchenia",
+   "prompt": "Hemiauchenia (Hemiauchenia macrocephala), a camelid, about 2.1 m long, in open green plains under a crisp blue sky, Neogene. Appearance: The 'large-headed llama', a long-legged, llama-like camelid that ranged from the plains of North America down into South America during the Pliocene and Pleistocene."
+  },
+  {
+   "id": "camelops_hesternus",
+   "name": "Camelops",
+   "prompt": "Camelops (Camelops hesternus), a camelid, about 2.2 m long, in a bright desert with blue sky, Neogene. Appearance: The last native camel of North America, about the size of a modern dromedary but taller at the shoulder (over 2 m) with longer legs and steeply sloping hindquarters, ranging from Alaska to Honduras through the Ice Age."
+  },
+  {
+   "id": "archaeomeryx_optatus",
+   "name": "Archaeomeryx",
+   "prompt": "Archaeomeryx (Archaeomeryx optatus), an early ruminant, about 40 cm long, in a lush emerald-green forest, Paleogene. Appearance: The earliest known ruminant, a mouse-deer-sized forest animal of the middle Eocene of Mongolia about 45 million years ago."
+  },
+  {
+   "id": "eotragus_sansaniensis",
+   "name": "Eotragus",
+   "prompt": "Eotragus (Eotragus sansaniensis), a bovid, about 1 m long, in a lush emerald-green forest, Neogene. Appearance: The oldest known bovid with true permanent horn cores, a goat-sized woodland browser that lived across Europe, Africa and Asia about 18 million years ago."
+  },
+  {
+   "id": "bos_primigenius",
+   "name": "Aurochs",
+   "prompt": "Aurochs (Bos primigenius), a bovid, about 1.8 m long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: The huge wild ox of Ice Age and early historic Europe, Asia and North Africa, standing up to 1.8 m at the shoulder, far bigger than any domestic cow descended from it."
+  },
+  {
+   "id": "ovis_canadensis",
+   "name": "Bighorn Sheep",
+   "prompt": "Bighorn Sheep (Ovis canadensis), a bovid, about 1.7 m long, in rocky mountains under a crisp blue sky, Pleistocene-to-present. Appearance: A wild sheep of the mountains and badlands of western North America, famous for rams charging head-on at up to 65 km/h and smashing their massive curled horns together with a crack that carries for kilometres."
+  },
+  {
+   "id": "hydropotes_inermis",
+   "name": "Chinese Water Deer",
+   "prompt": "Chinese Water Deer (Hydropotes inermis), a deer, about 90 cm long, in a lush green swamp with clear shallow water, Pleistocene-to-present. Appearance: A small, solitary deer of the reed beds and grassy floodplains of China and Korea, the only living deer with no antlers at all on either sex."
+  },
+  {
+   "id": "canthumeryx_sirtensis",
+   "name": "Canthumeryx",
+   "prompt": "Canthumeryx (Canthumeryx sirtensis), a giraffid, about 1.5 m long, in a sunny savanna under a blue sky, Neogene. Appearance: One of the earliest known giraffoids, a deer-sized browser of the early Miocene woodlands of Libya and Kenya about 18 million years ago, close to the ancestry of every later giraffid."
+  },
+  {
+   "id": "discokeryx_xiezhi",
+   "name": "Discokeryx",
+   "prompt": "Discokeryx (Discokeryx xiezhi), a giraffid, about 1.1 m long, in a wide grassy steppe under a blue sky, Neogene. Appearance: A sheep-sized giraffe relative of the Junggar Basin of China about 17 million years ago, named for the Chinese mythical 'xiezhi' that could tell right from wrong."
+  },
+  {
+   "id": "prolibytherium_magnieri",
+   "name": "Prolibytherium",
+   "prompt": "Prolibytherium (Prolibytherium magnieri), a giraffid, about 1.5 m long, in a sunny savanna under a blue sky, Neogene. Appearance: An early giraffid of Middle Miocene North Africa and Pakistan with the most extreme ossicone shape of any known ruminant."
+  },
+  {
+   "id": "bohlinia_attica",
+   "name": "Bohlinia",
+   "prompt": "Bohlinia (Bohlinia attica), a giraffid, about 3.8 m long, in a sunny savanna under a blue sky, Neogene. Appearance: A tall, long-necked and long-legged giraffid of the Late Miocene savannas of Greece and Turkey, close enough to the living giraffe that its skull was long classified in the genus Giraffa."
+  },
+  {
+   "id": "okapia_johnstoni",
+   "name": "Okapi",
+   "prompt": "Okapi (Okapia johnstoni), a giraffid, about 2 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The giraffe's only living close relative, a shy, solitary browser of the dense Ituri rainforest of the Democratic Republic of the Congo, not described by Western science until 1901."
+  },
+  {
+   "id": "dinohippus_mexicanus",
+   "name": "Dinohippus",
+   "prompt": "Dinohippus (Dinohippus mexicanus), an equid, about 1.5 m long, in open green plains under a crisp blue sky, Neogene. Appearance: The horse genus closest to living Equus, grazing the grasslands of Mexico and the western United States in the Late Miocene and Early Pliocene about 5 million years ago."
+  },
+  {
+   "id": "hippidion_principale",
+   "name": "Hippidion",
+   "prompt": "Hippidion (Hippidion principale), an equid, about 1.4 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A short-legged, stocky horse of the Pampas grasslands of South America, which its ancestors reached from North America about 2.5 million years ago as part of the Great American Biotic Interchange."
+  },
+  {
+   "id": "equus_przewalskii",
+   "name": "Przewalski's Horse",
+   "prompt": "Przewalski's Horse (Equus ferus przewalskii), an equid, about 2.1 m long, in a wide grassy steppe under a blue sky, Pleistocene-to-present. Appearance: The last truly wild horse, a stocky, dun-coloured grazer of the Mongolian steppe and Gobi Desert with an erect, brushy mane and no forelock."
+  },
+  {
+   "id": "moropus_elatus",
+   "name": "Moropus",
+   "prompt": "Moropus (Moropus elatus), a chalicothere, about 2.4 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A large, horse-headed relative of horses and rhinos from the Miocene of North America, standing about 2.4 m at the shoulder with a gorilla-like sloping back."
+  },
+  {
+   "id": "ancylotherium_pentelicum",
+   "name": "Ancylotherium",
+   "prompt": "Ancylotherium (Ancylotherium pentelicum), a chalicothere, about 2.5 m long, in a sunny savanna under a blue sky, Neogene. Appearance: One of the last chalicotheres, a claw-footed browser of the Late Miocene to Early Pleistocene savannas of Greece, Africa and Asia."
+  },
+  {
+   "id": "metamynodon_planifrons",
+   "name": "Metamynodon",
+   "prompt": "Metamynodon (Metamynodon planifrons), a rhinocerotoid, about 4 m long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: A hornless, hippo-like rhinoceros of the Late Eocene and Oligocene rivers of North America, about 4 m long and nearly 2 tonnes, distantly related to true rhinos but shaped by the same amphibious life as the hippo."
+  },
+  {
+   "id": "ceratotherium_simum",
+   "name": "White Rhinoceros",
+   "prompt": "White Rhinoceros (Ceratotherium simum), a rhinocerotoid, about 4 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The largest living rhinoceros and the second-largest land mammal after the elephants, a grass-grazing giant of the African savanna with a wide, square lip for cropping grass close to the ground (its 'white' name is a corruption of the Dutch for 'wide', not its grey colour)."
+  },
+  {
+   "id": "rhinoceros_unicornis",
+   "name": "Indian Rhinoceros",
+   "prompt": "Indian Rhinoceros (Rhinoceros unicornis), a rhinocerotoid, about 3.7 m long, in a lush green swamp with clear shallow water, Pleistocene-to-present. Appearance: A one-horned rhinoceros of the tall grasslands and river floodplains of northern India and Nepal, its hide thrown into deep folds that look like armour plates riveted together."
+  },
+  {
+   "id": "dicerorhinus_sumatrensis",
+   "name": "Sumatran Rhinoceros",
+   "prompt": "Sumatran Rhinoceros (Dicerorhinus sumatrensis), a rhinocerotoid, about 2.8 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The smallest living rhinoceros and the only one covered in long reddish-brown hair, a solitary browser of dense, steep rainforest from Sumatra to (until recently) the Malay Peninsula and Borneo."
+  },
+  {
+   "id": "tapirus_indicus",
+   "name": "Malayan Tapir",
+   "prompt": "Malayan Tapir (Tapirus indicus), a tapir, about 2.5 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest living tapir and the only Asian one, a shy rainforest browser of Sumatra, Malaysia and Thailand, instantly recognisable by its sharply divided colouring: black front and hind quarters either side of a white 'saddle' over its back and sides."
+  },
+  {
+   "id": "tapirus_polkensis",
+   "name": "Tapirus Polkensis",
+   "prompt": "Tapirus Polkensis (Tapirus polkensis), a tapir, about 1.5 m long, in a lush emerald-green forest, Neogene. Appearance: A small dwarf tapir of the Late Miocene and Early Pliocene of North America, weighing around 125 kg, smaller than any tapir alive today."
+  },
+  {
+   "id": "anguilla_anguilla",
+   "name": "European Eel",
+   "prompt": "European Eel (Anguilla anguilla), a freshwater eel, about 80 cm long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: A snake-like fish of European rivers, lakes and coasts, usually 60-80 cm long and up to about 1.3 m, olive-brown above and yellowish below, with a single fin fringe running round its pointed tail."
+  },
+  {
+   "id": "esox_lucius",
+   "name": "Northern Pike",
+   "prompt": "Northern Pike (Esox lucius), a pike, about 1 m long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: A long, torpedo-shaped predator of lakes, slow rivers and brackish bays across the cold north of Europe, Asia and North America, usually 40-100 cm long and up to about 1.5 m, olive-green with rows of pale bean-shaped spots that hide it among water plants."
+  },
+  {
+   "id": "arapaima_gigas",
+   "name": "Arapaima",
+   "prompt": "Arapaima (Arapaima gigas), a bonytongue, about 2.5 m long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: One of the largest freshwater fish, from the rivers and floodplain lakes of the Amazon basin, commonly 2-2.5 m long and up to about 3 m and 200 kg, olive-grey in front with the scales of its rear half edged in red."
+  },
+  {
+   "id": "pterophyllum_scalare",
+   "name": "Freshwater Angelfish",
+   "prompt": "Freshwater Angelfish (Pterophyllum scalare), a cichlid, about 12 cm long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: A cichlid of slow, weedy and flooded waters of the Amazon basin, with a body about 7.5 cm long but often 15 cm tall counting its fins: a thin silver disc with the dorsal and anal fins drawn out into tall triangles and the pelvic fins into long threads."
+  },
+  {
+   "id": "betta_splendens",
+   "name": "Siamese Fighting Fish",
+   "prompt": "Siamese Fighting Fish (Betta splendens), a gourami, about 6 cm long, in a clear river or lake with teal water and green plants, Paleogene. Appearance: A small gourami, about 6 cm long, of warm, shallow and still waters in Thailand and nearby lands: marshes, rice paddies and ditches. A labyrinth organ above the gills lets it gulp air at the surface, so it lives in water too stale and oxygen-poor for most fish."
+  },
+  {
+   "id": "periophthalmus_barbarus",
+   "name": "Atlantic Mudskipper",
+   "prompt": "Atlantic Mudskipper (Periophthalmus barbarus), a goby, about 16 cm long, in a lush green swamp with clear shallow water, Neogene. Appearance: A goby of the mangrove mudflats and estuaries of West Africa, from Senegal to Angola, usually about 16 cm long, olive-brown with small blue spots."
+  },
+  {
+   "id": "thunnus_thynnus",
+   "name": "Atlantic Bluefin Tuna",
+   "prompt": "Atlantic Bluefin Tuna (Thunnus thynnus), a tuna and mackerel, about 2 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: The largest tuna, a torpedo-shaped hunter of the Atlantic and the Mediterranean, usually about 2 m long and up to 3.3 m and 680 kg. It is dark metallic blue above and silver below, with a row of small yellow finlets in front of its tall crescent tail."
+  },
+  {
+   "id": "xiphias_gladius",
+   "name": "Swordfish",
+   "prompt": "Swordfish (Xiphias gladius), a billfish, about 3 m long, in a bright sunlit sea with vivid turquoise and teal water, Paleogene. Appearance: A big, fast hunter of the open oceans worldwide, usually up to about 3 m long and up to 4.5 m and 650 kg, about a third of it a long, flat, sword-like bill. Adults have no scales, no teeth and no pelvic fins;"
+  },
+  {
+   "id": "gadus_morhua",
+   "name": "Atlantic Cod",
+   "prompt": "Atlantic Cod (Gadus morhua), a cod, about 80 cm long, in a bright sunlit sea with emerald-green water, Paleogene. Appearance: A heavy-bodied fish of the cold North Atlantic, usually 50 cm to 1 m long and up to 2 m, speckled olive-brown or greenish above with a pale belly, a white lateral line, three dorsal fins, two anal fins and a single barbel under the chin."
+  },
+  {
+   "id": "pleuronectes_platessa",
+   "name": "European Plaice",
+   "prompt": "European Plaice (Pleuronectes platessa), a flatfish, about 40 cm long, in a bright sunlit sea with violet dusk-lit water, Paleogene. Appearance: A flatfish of the sandy and muddy floors of European seas, usually 25 to 50 cm long and up to about 1 m."
+  },
+  {
+   "id": "regalecus_glesne",
+   "name": "Giant Oarfish",
+   "prompt": "Giant Oarfish (Regalecus glesne), an oarfish, about 5 m long, in a bright sunlit sea with violet dusk-lit water, Neogene. Appearance: The longest bony fish, a ribbon-shaped fish of the deep water of all warm and temperate oceans, usually 3 to 8 m long and reported up to 11 m."
+  },
+  {
+   "id": "melanocetus_johnsonii",
+   "name": "Humpback Anglerfish",
+   "prompt": "Humpback Anglerfish (Melanocetus johnsonii), an anglerfish, about 18 cm long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: A deep-sea anglerfish of the dark middle waters of all oceans, the female no more than about 18 cm long, with a round, soft, velvety black body and a huge mouth full of long, needle-sharp teeth."
+  },
+  {
+   "id": "hippocampus_kuda",
+   "name": "Spotted Seahorse",
+   "prompt": "Spotted Seahorse (Hippocampus kuda), a seahorse, about 17 cm long, in a bright sunlit sea with dark indigo-blue water, Neogene. Appearance: A seahorse of Indo-Pacific estuaries, seagrass beds and reefs, about 17 cm tall, usually golden yellow, sandy or black with fine dark speckles. It swims upright, fanning a small dorsal fin, and anchors itself with its curled, grasping tail;"
+  },
+  {
+   "id": "synanceia_verrucosa",
+   "name": "Reef Stonefish",
+   "prompt": "Reef Stonefish (Synanceia verrucosa), a stonefish, about 40 cm long, in a bright sunlit sea with emerald-green water, Paleogene. Appearance: The most venomous fish known, a squat, warty scorpionfish of shallow Indo-Pacific reefs up to about 40 cm long, mottled grey and brown with rusty, orange and yellow patches so that it looks like a weed-covered rock."
+  },
+  {
+   "id": "arothron_hispidus",
+   "name": "White-spotted Puffer",
+   "prompt": "White-spotted Puffer (Arothron hispidus), a pufferfish, about 50 cm long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: A pufferfish of Indo-Pacific reefs and lagoons up to about 50 cm long, grey-brown with white spots, a white belly and rings round its eyes and dark pectoral-fin base."
+  },
+  {
+   "id": "gymnothorax_javanicus",
+   "name": "Giant Moray",
+   "prompt": "Giant Moray (Gymnothorax javanicus), a moray eel, about 3 m long, in a bright sunlit sea with deep cobalt-blue water, Paleogene. Appearance: The heaviest moray, an eel of Indo-Pacific reefs up to about 3 m long and 30 kg, brown with dense dark spots that merge into leopard blotches toward the tail and a black patch round its gill opening."
+  },
+  {
+   "id": "bolbometopon_muricatum",
+   "name": "Green Humphead Parrotfish",
+   "prompt": "Green Humphead Parrotfish (Bolbometopon muricatum), a parrotfish, about 1.3 m long, in a bright sunlit sea with deep cobalt-blue water, Neogene. Appearance: The largest parrotfish, up to about 1.3 m long and 45 kg, dull green with a pale face and a great bulbous hump on its forehead."
+  },
+  {
+   "id": "sphyraena_barracuda",
+   "name": "Great Barracuda",
+   "prompt": "Great Barracuda (Sphyraena barracuda), a barracuda, about 1.7 m long, in a bright sunlit sea with dark indigo-blue water, Paleogene. Appearance: A long, torpedo-shaped predator of warm seas around the world, up to about 1.7 m long, steel grey above with dark bars, silver below, with black blotches near the tail."
   }
  ]
 }

@@ -1,0 +1,8 @@
+{
+  "Tuna and mackerel": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Pelagiaria/Scombriformes/Scombridae'"},
+  "Billfish": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Carangaria/Istiophoriformes'"},
+  "Cod": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Paracanthopterygii/Gadiformes/Gadidae'"},
+  "Flatfish": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Carangaria/Pleuronectiformes'"},
+  "Oarfish": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Lampriformes/Regalecidae'"},
+  "Anglerfish": {"tags": "JAW+['Bony fish']", "path": "TELEO + '/Acanthomorpha/Percomorpha/Eupercaria/Lophiiformes'"}
+}

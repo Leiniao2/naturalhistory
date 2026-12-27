@@ -113,6 +113,10 @@
    "v": "北アメリカ西部の冷たく流れの速い川にすむ大型のカワゲラで、黒っぽい体は最大5cm、前胸にはオレンジ色がかった赤い襟があり、くすんだ灰色の翅を背中に平らにたたむ。幼虫は3〜4年間石の下で落ち葉をかみ砕いて暮らし、きれいで酸素の多い水を必要とする。初夏には何百万匹もが岸にはい上がり、羽化した不器用な成虫はマスや鳥のごちそうになる。カワゲラはペルム紀から川にすんでいる。"
   },
   {
+   "k": "A big, fast hunter of the open oceans worldwide, usually up to about 3 m long and up to 4.5 m and 650 kg, about a third of it a long, flat, sword-like bill. Adults have no scales, no teeth and no pelvic fins; the body is dark bronze to purplish brown above and paler below, with a tall, rigid, sickle-shaped dorsal fin. It slashes through schools of fish and squid with sideways sweeps of its bill and then eats the wounded. A heater organ made from an eye muscle warms its eyes and brain, keeping its sight sharp when it dives into cold, dark water by day.",
+   "v": "世界中の外洋にすむ大きく速い狩人で、体長はふつう約3 mまで、最大4.5 m、650 kgに達し、その約3分の1が長く平たい剣のような吻である。成魚にはうろこも歯も腹びれもなく、体の背側は濃い青銅色から紫がかった褐色、腹側は淡く、高く硬い鎌形の背びれをもつ。魚やイカの群れに飛び込んで吻を左右に振り回し、傷ついた獲物を食べる。目の筋肉から変化した発熱器官が目と脳を温め、昼間に冷たく暗い深みへ潜っても鋭い視力を保つ。"
+  },
+  {
    "k": "A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm. By shivering its flight muscles it warms its body far above the air temperature, so it can forage on cold mornings and early in spring when other bees stay at home. Colonies of a few hundred nest in old mouse holes; it shakes pollen out of flowers by buzzing, and is used around the world to pollinate greenhouse tomatoes. Bumblebees first appear at the end of the Eocene.",
    "v": "大きく丸い毛むくじゃらのマルハナバチで、黒い体に暗い黄色の帯が2本あり、尾の先は淡い黄白色。働きバチは体長1.5〜2cm、女王は最大2.7cmになる。飛翔筋を震わせて体温を気温よりずっと高く保てるので、ほかのハチが巣にこもっている寒い朝や早春にも花を訪れる。数百匹のコロニーが古いネズミの巣穴などに営巣し、羽音を立てる振動で花から花粉を振り落とすことができ、世界中で温室トマトの受粉に使われている。マルハナバチは始新世の終わりごろに現れた。"
   },
@@ -269,6 +273,10 @@
    "v": "体長数センチのヒザラガイで、ほかのヒザラガイと同じく背中に8枚の殻板が重なって並ぶが、そこから長く中空の棘が何列も突き出していた。完全な標本が知られている最古のヒザラガイである。筋肉質の足で海底をゆっくりはい、歯舌で表面の藻類をかき取って食べ、棘で捕食者を寄せつけなかった。"
   },
   {
+   "k": "A cichlid of slow, weedy and flooded waters of the Amazon basin, with a body about 7.5 cm long but often 15 cm tall counting its fins: a thin silver disc with the dorsal and anal fins drawn out into tall triangles and the pelvic fins into long threads. Four black vertical bars hide it among the upright stems of reeds and drowned roots, where it picks off small crustaceans, insect larvae and tiny fish. Pairs stay together, lay their eggs in neat rows on a broad leaf or log, fan them with their fins, and guard the eggs and the swarm of young together.",
+   "v": "アマゾン川流域の流れのゆるい、水草の茂った水域や浸水林にすむシクリッドで、胴体は約7.5cmだが、ひれを含めると高さはしばしば15cmになる。薄い銀色の円盤のような体で、背びれと臀びれは高い三角形に伸び、腹びれは長い糸状になっている。4本の黒い縦帯がまっすぐ立つアシの茎や水没した木の根の間で姿を隠し、そこで小さな甲殻類や水生昆虫の幼虫、小魚をついばむ。つがいは連れ添い、広い葉や流木に卵をきれいに並べて産み、ひれで水を送り、卵と群れる稚魚をいっしょに守る。"
+  },
+  {
    "k": "A close relative of the hunting radiodonts, but turned entirely to filtering the water: each of its long frontal appendages carries rows of fine auxiliary spines spaced under a millimetre apart, forming a sweep-net fine enough to strain out zooplankton down to half a millimetre across. Known mainly from these appendages (each over 12 cm long, about the size of Anomalocaris canadensis's own limbs), the rest of its soft body was never preserved, so its total length and build here follow the general radiodont body plan. It shows that the baleen-whale strategy of filtering the open sea evolved among arthropod relatives tens of millions of years before the similar, much larger Aegirocassis of the Ordovician.",
    "v": "捕食性のラディオドンタ類に近縁でありながら、完全に濾過摂食へと転じた動物。一対の長い前部付属肢には1ミリに満たない間隔で細かい補助棘が並び、直径0.5ミリほどの動物プランクトンまで漉し取れる精密な「地引網」を形成する。知られているのは主にこの付属肢（それぞれ12センチ以上、カナダ奇蝦の付属肢に匹敵する大きさ）のみで、軟体部は保存されなかったため、全長や体つきはラディオドンタ類一般の体制に基づいて推測されている。これは、外洋を濾過するヒゲクジラ式の戦略が、オルドビス紀のよく似た、はるかに大型のアイギロカシスが現れるより数千万年も前に、節足動物の近縁群の中で独自に進化していたことを示している。"
   },
@@ -359,6 +367,10 @@
   {
    "k": "A deep-bodied, almost disc-shaped fish about 35 cm long from the Early Jurassic seas of Europe, about 195 million years ago. Its body was armoured with thick, shiny, diamond-shaped scales, and its small mouth held peg-like and button-shaped teeth for crushing shellfish, sea urchins and other hard-shelled prey. It probably manoeuvred slowly around reefs and sea floors like a modern butterflyfish.",
    "v": "ヨーロッパの前期ジュラ紀、約1億9500万年前の海にすんだ、体高が高くほとんど円盤形の魚で、全長約35センチ。全身が厚く光沢のあるひし形のうろこで覆われ、小さな口には杭状やボタン状の歯があり、貝やウニなど硬い殻をもつ獲物をかみ砕いた。現在のチョウチョウウオのように、岩礁や海底のまわりをゆっくりと巧みに泳いでいたと考えられる。"
+  },
+  {
+   "k": "A deep-sea anglerfish of the dark middle waters of all oceans, the female no more than about 18 cm long, with a round, soft, velvety black body and a huge mouth full of long, needle-sharp teeth. A spine on her head ends in a glowing lure, lit by bacteria, that she twitches to draw prey close before gulping it down; her stretchy stomach can hold a fish longer than herself. The male is a dwarf of about 3 cm with large nostrils for smelling out a female, and he clings to her only briefly to mate.",
+   "v": "あらゆる海の暗い中層にすむ深海性のアンコウで、雌の体長は約18 cmまで。丸くやわらかいビロードのような黒い体に、細長い針のように鋭い歯がびっしり並んだ巨大な口をもつ。頭の棘の先には細菌の光でともる発光性の疑似餌があり、それを揺らして獲物をおびき寄せてから一気にのみ込む。よく伸びる胃には自分より長い魚も収まる。雄は約3 cmの小さな魚で、大きな鼻孔で雌のにおいを探し当て、交尾のときだけ短いあいだ雌にしがみつく。"
   },
   {
    "k": "A deep-sea glass sponge of the western Pacific, its body a cylindrical lattice of fused silica spicules up to about 30 cm tall, as rigid and finely woven as blown glass. Anchored to the muddy bottom below 500 m by a tuft of long spicules, it draws water through its walls to filter out bacteria and plankton. A young male and female shrimp commonly swim in through the lattice, grow too large to leave, and live out their lives filtering food and breeding safely inside - a pairing that in Japan made the dried skeleton a traditional wedding gift symbolising lifelong partnership. Its glass skeleton survives long after the living tissue is gone.",
@@ -463,6 +475,10 @@
   {
    "k": "A flat-headed, crocodile-like fish about 1.5 metres long from the estuaries of Late Devonian Quebec, about 380 million years ago. Its eyes sat on top of its head and it had lost the fins on its back, so it could lurk in the shallows like a crocodile. Its pectoral fin held rows of small finger bones: the oldest known digits, still wrapped in a fish's fin.",
    "v": "約3億8000万年前、デボン紀後期のケベックの河口にすんでいた、頭の平たいワニのような魚で、体長は約1.5メートル。目は頭の上にあり、背中のひれは失われていたので、ワニのように浅瀬に潜んで待ち伏せできた。胸びれには小さな指の骨が並んでいた。魚のひれに包まれたままの、知られている限り最古の指である。"
+  },
+  {
+   "k": "A flatfish of the sandy and muddy floors of European seas, usually 25 to 50 cm long and up to about 1 m. It hatches as an ordinary upright larva, but within weeks its left eye moves over the top of its head and it settles on its blind left side, with both eyes on the brown upper side. That side carries bright orange spots and can change shade to match the sand, in which the plaice half buries itself by day. At night it feeds on worms, small clams and brittle stars.",
+   "v": "ヨーロッパの海の砂底や泥底にすむカレイの仲間で、体長はふつう25～50 cm、最大約1 m。ふつうの直立して泳ぐ仔魚としてふ化するが、数週間のうちに左目が頭の上を越えて移動し、目のない左側を下にして海底に横たわるようになり、両目は褐色の上側に並ぶ。その面には鮮やかなオレンジ色の斑点があり、砂に合わせて濃淡を変えることができ、昼は砂に半分体をうずめている。夜にゴカイや小さな二枚貝、クモヒトデを食べる。"
   },
   {
    "k": "A flattened bristle worm 15-30 cm long of warm Atlantic and Mediterranean reefs and rocky shores, with tufts of white bristles along its sides and bushy red gills on its back. The bristles are hollow, brittle and venomous: they break off in the skin of anything that touches them and cause a burning pain, so few predators bother it. It crawls over reefs feeding on corals, sea anemones and fire corals, and can regrow lost body parts.",
@@ -637,6 +653,10 @@
    "v": "アメリカ南東部にすむ、つやのある黒いヒメグモの仲間。メスは体長約1.3 cmで丸い腹部の下に赤い砂時計模様があり、ずっと小さいオスはめったにかまない。メスは地面近くの倒木や石の下、薪の山などに張ったとても丈夫な糸の不規則な網に逆さにぶら下がり、甲虫やゴキブリ、コオロギなど地面をはう昆虫を捕らえる。毒は神経毒で、この小さな体にしては非常に強く、痛みを伴う筋肉のけいれんを起こすが、人が死ぬことはまれである。"
   },
   {
+   "k": "A goby of the mangrove mudflats and estuaries of West Africa, from Senegal to Angola, usually about 16 cm long, olive-brown with small blue spots. It spends much of its life out of water, crutching over the mud on its arm-like pectoral fins or skipping with a flick of its tail, breathing through its skin and the lining of its mouth and carrying a supply of water in its puffed gill chambers. Its bulging eyes sit on top of its head and are pulled down into wet cups to moisten them. Males dig burrows in the mud and leap into the air with their blue-banded dorsal fins raised to court females, who lay their eggs in an air pocket inside the burrow.",
+   "v": "西アフリカのセネガルからアンゴラにかけてのマングローブの干潟や河口にすむハゼの仲間で、体長はふつう約16cm、オリーブ褐色の体に小さな青い斑点がある。一生の多くを水の外で過ごし、腕のような胸びれで泥の上を松葉づえのように進んだり、尾をはねて跳んだりする。皮膚と口の内側で呼吸し、ふくらませたえらぶたの中に水をためて運ぶ。頭のてっぺんに突き出た目は、湿ったくぼみに引っ込めてうるおす。雄は泥に巣穴を掘り、青い帯のある背びれを立てて空中に跳び上がって雌に求愛し、雌は巣穴の中の空気だまりに卵を産む。"
+  },
+  {
    "k": "A goose barnacle that grows in dense clumps on wave-battered rocky shores of the north-east Atlantic. A tough, scaly, dark stalk carries a claw-shaped head of grey plates ringed by many small ones, and it sweeps plankton from the surf with feathery legs. It is the prized percebes of Spain, harvested from the rocks for thousands of years.",
    "v": "北東大西洋の波が打ちつける岩場に密集して育つエボシガイの仲間。丈夫でうろこ状の暗色の柄の先に、小さな殻板に囲まれた爪形の灰色の頭部があり、羽毛状のあしで波からプランクトンをこし取る。スペインで珍重される「ペルセベ」で、数千年にわたり岩場で採取されてきた。"
   },
@@ -715,6 +735,10 @@
   {
    "k": "A heavy, thick-lipped fish from the rivers of Europe and Asia, up to about 80 centimetres long, with two pairs of whiskers on its toothless mouth. It sucks up mud and sorts out snails, insect larvae, seeds and plant bits, grinding them with strong teeth in its throat. It has no stomach and lays hundreds of thousands of sticky eggs on plants.",
    "v": "ヨーロッパからアジアの川にすむ、がっしりとして唇の厚い魚。体長は最大約80cmで、歯のない口に2対のひげがある。泥ごと吸い込み、貝、昆虫の幼虫、種子、植物片を選り分け、のどの強い歯ですりつぶす。胃がなく、粘着性の卵を植物に数十万粒産みつける。"
+  },
+  {
+   "k": "A heavy-bodied fish of the cold North Atlantic, usually 50 cm to 1 m long and up to 2 m, speckled olive-brown or greenish above with a pale belly, a white lateral line, three dorsal fins, two anal fins and a single barbel under the chin. It gathers in huge schools over the continental shelves and hunts herring, capelin, sand eels, crabs and shrimps near the bottom. A big female sheds several million eggs in one season. Cod fed Europe for centuries, and overfishing caused the collapse of the Grand Banks stocks off Newfoundland in 1992.",
+   "v": "冷たい北大西洋にすむ、がっしりした体の魚で、体長はふつう50 cm～1 m、最大2 mになる。背はまだら模様のオリーブ褐色か緑色で腹は淡く、白い側線、3基の背びれ、2基の臀びれ、あごの下に1本のひげをもつ。大陸棚の上で巨大な群れをつくり、海底近くでニシンやカラフトシシャモ、イカナゴ、カニ、エビを捕らえる。大きな雌は1シーズンに数百万個の卵を産む。タラは何世紀にもわたってヨーロッパの人々を養ってきたが、乱獲のためにニューファンドランド沖グランドバンクスの資源は1992年に崩壊した。"
   },
   {
    "k": "A herd is a group of animals that moves and feeds together, gaining extra eyes for spotting danger and the safety of numbers, since each animal tries to keep others between itself and a predator. Wildebeest, bison and caribou form herds of thousands. Among dinosaurs, a nesting ground of the early sauropodomorph Mussaurus in Patagonia, from the Early Jurassic, shows animals grouped by age, the oldest clear sign of herding; parallel trackways and bonebeds of ceratopsians such as Centrosaurus suggest later herds.",
@@ -997,6 +1021,14 @@
    "v": "長さ数cm、幅1mm未満の細長くしなやかな管で、細かな環のある丈夫な有機物でできており、エディアカラ紀の最末期からカンブリア紀前期にかけて見つかる。管壁の構造から、現生のヒゲムシ類に近い虫が作ったと考えられ、それが正しければ知られている最古の環形動物の一つとなる。管は中の柔らかい虫を守っていた。"
   },
   {
+   "k": "A long, torpedo-shaped predator of lakes, slow rivers and brackish bays across the cold north of Europe, Asia and North America, usually 40-100 cm long and up to about 1.5 m, olive-green with rows of pale bean-shaped spots that hide it among water plants. It has a long, flat duck-bill snout full of backward-pointing teeth, and its dorsal and anal fins sit far back by the tail, so the whole rear of the body pushes off at once. It waits motionless in the weeds, then lunges in a fraction of a second at fish, frogs, ducklings and water voles; big females even eat smaller pike.",
+   "v": "ヨーロッパ、アジア、北アメリカの寒冷な北部の湖や流れのゆるい川、汽水の湾にすむ、細長い魚雷形の捕食者で、体長はふつう40〜100cm、最大約1.5m。オリーブグリーンの体に淡い豆形の斑点が列をなして並び、水草の間に紛れる。長く平たいカモのくちばしのような吻には後ろ向きの歯がびっしり並び、背びれと臀びれは尾の近くにあるため、体の後半全体で一気に水を蹴り出せる。水草の中でじっと待ち伏せ、一瞬で魚やカエル、カモのひな、ミズハタネズミに襲いかかる。大きな雌は小さなパイクさえ食べる。"
+  },
+  {
+   "k": "A long, torpedo-shaped predator of warm seas around the world, up to about 1.7 m long, steel grey above with dark bars, silver below, with black blotches near the tail. It hangs motionless near reefs and then lunges at more than 40 km/h, slicing fish apart with long, fang-like teeth set in a jutting lower jaw. Young barracudas live in mangroves and seagrass, while big adults hunt alone in open water. Its flesh can carry ciguatera poison picked up from the reef fish it eats.",
+   "v": "世界中の暖かい海にすむ細長い魚雷形の捕食者で、全長約1.7mに達する。背は鋼灰色で暗色の横帯があり、腹は銀色、尾の近くに黒い斑がある。サンゴ礁の近くでじっと漂い、時速40km以上で突進して、突き出た下顎の牙のように長い歯で魚を切り裂く。幼魚はマングローブや海草藻場で暮らし、大きな成魚は外洋で単独で狩りをする。食べた礁の魚からシガテラ毒をため込んでいることがある。"
+  },
+  {
    "k": "A long-bodied early tetrapod about 1.5 metres long from Early Carboniferous rocks of West Virginia, about 330 million years old. It had a flat, broad head marked with the grooves of a lateral-line system for sensing movement in the water, small legs and an eel-like body with about 40 vertebrae in front of the hips. It lived almost entirely in water, swimming with side-to-side waves of its body and snapping up fish.",
    "v": "体長約1.5メートルの胴の長い初期の四肢動物で、約3億3000万年前のウェストバージニア州の石炭紀前期の地層から見つかった。平たく幅広い頭には水中の動きを感じ取る側線系の溝が刻まれ、小さな脚と、腰より前に約40個の椎骨が並ぶウナギのような体をもっていた。ほぼ一生を水中で過ごし、体を左右にくねらせて泳ぎ、魚をぱくりと捕らえていた。"
   },
@@ -1213,6 +1245,10 @@
    "v": "差し渡し数センチの原始的なヒトデの仲間で、ヒトデとクモヒトデの共通祖先に近い。花びらのような5本の幅広い腕は、各腕の中央から葉脈のように外へのびる棒状の板の列で支えられていた。海底に横たわり、デトリタスや有機物の膜を食べていた。"
   },
   {
+   "k": "A pufferfish of Indo-Pacific reefs and lagoons up to about 50 cm long, grey-brown with white spots, a white belly and rings round its eyes and dark pectoral-fin base. When threatened it gulps water and swells into a prickly ball too big for most predators to swallow. Its skin and organs hold tetrodotoxin, a nerve poison made by bacteria that is far deadlier than cyanide. It crushes snails, crabs, sea stars, sponges and coral with a beak of four fused teeth.",
+   "v": "インド太平洋のサンゴ礁や礁湖にすむフグで、体長は約50cmに達する。灰褐色に白い斑点があり、腹は白く、目と黒い胸びれの付け根のまわりに輪の模様がある。脅かされると水を飲み込んでとげだらけの球にふくらみ、ほとんどの捕食者はのみ込めない。皮膚と内臓にはテトロドトキシンがあり、これは細菌がつくる神経毒で、青酸よりはるかに強い。4枚の歯が癒合したくちばしで貝、カニ、ヒトデ、海綿、サンゴをかみ砕く。"
+  },
+  {
    "k": "A pygmy grasshopper less than a centimetre long in Early Miocene Dominican amber, about 18 million years old, named after David Attenborough. Its back is covered by the long, keeled shield typical of pygmy grasshoppers, but unlike its living relatives it still had small forewings and remnants of hind wings, a glimpse of a lineage in the middle of losing its wings. Pygmy grasshoppers graze on algae, mosses and plant debris on damp ground and leap away with their strong hind legs.",
    "v": "体長1センチに満たないヒシバッタで、約1800万年前の前期中新世のドミニカ琥珀に保存され、デイヴィッド・アッテンボローにちなんで名付けられた。背中はヒシバッタ類特有の、隆起線のある長い盾で覆われているが、現生の仲間と違って小さな前翅と後翅の名残をまだ持っており、翅を失いつつある系統の途中の姿を垣間見せる。ヒシバッタ類は湿った地面で藻類やコケ、植物のくずを食べ、強い後ろ脚で跳んで逃げる。"
   },
@@ -1363,6 +1399,10 @@
   {
    "k": "A sea-going relative of the living tuatara, about 60 cm long, from the Late Jurassic lagoons of southern Germany, about 150 million years ago. Its body became long and eel-like, with a narrow head, nostrils set far back, tiny limbs and an extremely long tail making up most of its length. It swam by waving its body from side to side and snapped up small fish.",
    "v": "現生のムカシトカゲの海生の親戚で、全長約60センチ。ドイツ南部の後期ジュラ紀、約1億5000万年前の潟湖にすんでいた。体はウナギのように長くなり、頭は細く、鼻孔はずっと後ろにあり、手足は小さく、非常に長い尾が全長の大部分を占めた。体を左右にくねらせて泳ぎ、小魚を捕らえた。"
+  },
+  {
+   "k": "A seahorse of Indo-Pacific estuaries, seagrass beds and reefs, about 17 cm tall, usually golden yellow, sandy or black with fine dark speckles. It swims upright, fanning a small dorsal fin, and anchors itself with its curled, grasping tail; its horse-like head is set at a right angle to a body armoured in bony rings. It snaps up tiny crustaceans with a sudden flick of its long tube snout. The female lays her eggs in a pouch on the male's belly, and he carries and nourishes them for two to three weeks before giving birth to hundreds of tiny young.",
+   "v": "インド太平洋の河口、海草藻場、サンゴ礁にすむタツノオトシゴで、高さ約17cm。ふつう黄金色、砂色または黒色で、細かい暗色の斑点がある。小さな背びれを扇いで直立して泳ぎ、巻いてつかめる尾で体を固定する。馬のような頭は、骨の輪に覆われた胴にほぼ直角についている。長い管状の吻をすばやく振って小さな甲殻類を吸い込む。雌は雄の腹にある育児嚢に卵を産み、雄はそれを2〜3週間抱えて養ったのち、数百匹の小さな子を産み出す。"
   },
   {
    "k": "A segmented body is built from a chain of repeated units, each with its own set of muscles, nerves and often limbs or organs. Repetition makes it easy to evolve: in arthropods, groups of segments fused into specialised regions such as the head, thorax and abdomen of insects, and individual limbs became antennae, jaws, legs or gills. Annelid worms, arthropods and vertebrates, with their repeated vertebrae and muscle blocks, are all segmented, though whether this has a single origin is debated. Trilobites from the Cambrian show it clearly.",
@@ -1661,6 +1701,10 @@
    "v": "中国の白亜紀前期の森にいた体長約15センチの小さな滑空トカゲ。体の両側でそれぞれ8本のとても長い肋骨が皮膜の翼を張り、それを広げて、今日のアジアのトビトカゲのように木から木へ滑空した。枝の間で昆虫を捕らえた。"
   },
   {
+   "k": "A small gourami, about 6 cm long, of warm, shallow and still waters in Thailand and nearby lands: marshes, rice paddies and ditches. A labyrinth organ above the gills lets it gulp air at the surface, so it lives in water too stale and oxygen-poor for most fish. Males are fiercely territorial, flaring their gill covers and fins at rivals and fighting with bites; wild males are reddish with iridescent blue-green scales, and centuries of breeding for fights and show in Thailand produced the huge flowing fins and vivid colours of aquarium strains. The male blows a floating nest of bubbles, catches the sinking eggs in his mouth, spits them into the nest and guards eggs and young alone.",
+   "v": "タイとその周辺の温かく浅いよどんだ水域、つまり湿地や水田、用水路にすむ体長約6cmの小さなグーラミィの仲間。えらの上にあるラビリンス器官で水面の空気を吸えるので、多くの魚には汚れすぎて酸素の乏しい水でも生きられる。雄は縄張り意識がとても強く、ライバルにえらぶたとひれを広げて見せ、かみ合って戦う。野生の雄は赤みを帯びて青緑に輝くうろこをもち、タイで何世紀にもわたり闘魚や観賞用に改良された結果、飼育品種の大きくたなびくひれと鮮やかな色が生まれた。雄は水面に泡巣をつくり、沈む卵を口で受けて巣に吐き入れ、卵と稚魚をひとりで守る。"
+  },
+  {
    "k": "A small grey-white acorn barnacle, up to 15 mm across, that carpets rocky shores of the cold North Atlantic and Arctic. Six wall plates form a steep cone with a diamond-shaped opening that is sealed shut by hinged plates at low tide. When the water returns it opens up and filters plankton with feathery legs.",
    "v": "冷たい北大西洋と北極の岩礁を覆う、最大約15mmの小型で灰白色のフジツボ。6枚の壁板が急な円錐を作り、頂上のひし形の開口は干潮時に蝶番のある蓋板で閉じられる。潮が戻ると開き、羽毛状のあしでプランクトンをこし取る。"
   },
@@ -1915,6 +1959,10 @@
   {
    "k": "A smooth, tightly coiled, almost ornament-free ammonite that first appeared at the very start of the Jurassic and lasted, little changed, almost to the end of the Cretaceous: one of the longest-lived of all ammonite lines. Its flattened shell and intricately frilled, sinuous suture lines mark it as a specialist of deep, open water far from shore, unlike the ribbed, shallow-water ammonites common elsewhere. It hunted small crustaceans and plankton with a crown of arms while gas-filled chambers kept it hovering at depth.",
    "v": "滑らかできつく巻いた,装飾のほとんどないアンモナイトで,ジュラ紀の最初期に出現し,ほとんど変化しないまま白亜紀末近くまで存続した,全アンモナイト系統の中でも最も長命な部類に入る。その平たい殻と複雑に波打つ縫合線は,他の多くの場所で見られる肋のある浅海性アンモナイトとは異なり,岸から遠く離れた深い外洋に特化した生活を示している。腕の冠で小さな甲殻類やプランクトンを捕え,殻内のガスで満たされた隔室によって深海で漂うことができた。"
+  },
+  {
+   "k": "A snake-like fish of European rivers, lakes and coasts, usually 60-80 cm long and up to about 1.3 m, olive-brown above and yellowish below, with a single fin fringe running round its pointed tail. It hunts crayfish, insect larvae, worms, snails and small fish at night, mostly by smell, and on wet nights it can wriggle across damp grass from one pond or stream to another. After 5 to 20 years or more in fresh water it turns silver and swims about 5,000 km to the Sargasso Sea to spawn once and die; its leaf-shaped larvae drift back on the Gulf Stream and reach the coasts as transparent glass eels. Overfishing, dams and disease have made it critically endangered.",
+   "v": "ヨーロッパの川や湖、沿岸にすむヘビのような魚で、体長はふつう60〜80cm、最大で約1.3m。背はオリーブ褐色、腹は黄色っぽく、とがった尾のまわりを一続きのひれが縁取っている。夜にザリガニや水生昆虫の幼虫、ミミズ、巻貝、小魚を主ににおいを頼りに捕らえ、雨の夜には湿った草地をくねりながら渡って別の池や川へ移ることもある。淡水で5〜20年以上過ごすと銀色に変わり、約5,000km離れたサルガッソー海まで泳いで一度だけ産卵して死ぬ。木の葉のような形の幼生はメキシコ湾流に乗って戻り、透明なシラスウナギとなって海岸に着く。乱獲やダム、病気のため、絶滅寸前とされている。"
   },
   {
    "k": "A snakefly from the Middle Jurassic forests of northern China, about 165 million years ago, named for its long neck: the first segment of its thorax was stretched into a slender stalk carrying a flat head. It had four clear, net-veined wings, and like living snakeflies it probably hunted aphids and other small soft insects on bark, striking forward with its head like a snake. It belongs to a family of its own that bridges the two main branches of the snakefly family tree.",
@@ -2761,6 +2809,10 @@
    "v": "後期中新世のペルー沿岸にいた変わったアザラシで、モンクアザラシのほっそりした親戚。非常に長い首と細長い鼻先を持ち、頭を横にすばやく振って魚をくわえたらしい。手足はまだ丈夫で、岩の多い海岸で長い時間を過ごしたかもしれない。"
   },
   {
+   "k": "Anabantiformes",
+   "v": "キノボリウオ目"
+  },
+  {
    "k": "Anchor Worm",
    "v": "イカリムシ"
   },
@@ -2783,6 +2835,18 @@
   {
    "k": "Anfesta",
    "v": "アンフェスタ"
+  },
+  {
+   "k": "Anglerfish",
+   "v": "アンコウ"
+  },
+  {
+   "k": "Anguillidae",
+   "v": "ウナギ科"
+  },
+  {
+   "k": "Anguilliformes",
+   "v": "ウナギ目"
   },
   {
    "k": "Animals can be carried across the sea on mats of floating vegetation and uprooted trees torn loose by floods and storms. New World monkeys and caviomorph rodents, the group of guinea pigs and capybaras, are thought to have reached South America from Africa this way in the Paleogene, when the Atlantic was narrower, and lemurs probably rafted to Madagascar. In 1995 a hurricane carried a group of green iguanas on a raft of logs to the Caribbean island of Anguilla.",
@@ -2871,6 +2935,14 @@
   {
    "k": "Araneomorphae",
    "v": "クモ下目"
+  },
+  {
+   "k": "Arapaima",
+   "v": "ピラルクー"
+  },
+  {
+   "k": "Arapaimidae",
+   "v": "アラパイマ科"
   },
   {
    "k": "Arboroharamiya",
@@ -3017,6 +3089,18 @@
    "v": "アテレアスピス"
   },
   {
+   "k": "Atlantic Bluefin Tuna",
+   "v": "タイセイヨウクロマグロ"
+  },
+  {
+   "k": "Atlantic Cod",
+   "v": "タイセイヨウダラ"
+  },
+  {
+   "k": "Atlantic Mudskipper",
+   "v": "アトランティック・マッドスキッパー"
+  },
+  {
    "k": "Atlantic Salmon",
    "v": "タイセイヨウサケ"
   },
@@ -3099,6 +3183,10 @@
   {
    "k": "Barnacle",
    "v": "フジツボ"
+  },
+  {
+   "k": "Barracuda",
+   "v": "カマス"
   },
   {
    "k": "Barytherium",
@@ -3195,6 +3283,10 @@
   {
    "k": "Bilaterian animals have a head end and a tail end, a back and a belly, and a left side that mirrors the right. Moving head first favoured gathering sense organs and nerves at the front, the start of a brain, and a through-gut from mouth to anus. Branching trails and burrows in late Ediacaran rocks show such animals were already crawling about, and the rice-grain-sized Ikaria from South Australia may be one of their makers; Kimberella was probably bilaterian too. Sea stars are radial as adults, but their larvae are bilateral.",
    "v": "左右相称動物には頭側と尾側、背と腹があり、左側は右側と鏡像になっている。頭を先にして進むことで、感覚器官と神経が前端に集まるようになり、これが脳の始まりとなった。また、口から肛門まで通じる消化管も生まれた。エディアカラ紀後期の岩石に残る枝分かれした這い跡や巣穴は、こうした動物がすでに動き回っていたことを示しており、南オーストラリアから見つかった米粒ほどの大きさのイカリアはその作り手の一つかもしれない。キンベレラもおそらく左右相称動物だった。ヒトデは成体では放射相称だが、幼生は左右相称である。"
+  },
+  {
+   "k": "Billfish",
+   "v": "カジキ類"
   },
   {
    "k": "Biologists count behaviour as teaching only if it costs the teacher something and helps the pupil learn faster than it would alone. Meerkat helpers give pups dead or disabled scorpions with the sting removed, then live ones as the pups grow more skilled. Cheetah mothers release live prey for their cubs to chase, and Temnothorax ants lead nestmates to food by tandem running, slowing down until the follower catches up. Such clear cases are rare outside humans.",
@@ -3295,6 +3387,10 @@
   {
    "k": "Bonobo",
    "v": "ボノボ"
+  },
+  {
+   "k": "Bonytongue",
+   "v": "アロワナ類"
   },
   {
    "k": "Book gills are flattened plates on the underside of the abdomen, each made of a stack of thin leaves like the pages of a book, with blood flowing between them. In horseshoe crabs they sit on flap-like abdominal limbs that beat rhythmically, both ventilating the gills and helping the animal swim, as juveniles do upside down. Horseshoe crabs go back at least to the late Ordovician, when Lunataspis lived in what is now Canada, and sea scorpions probably breathed with similar gill tracts, though how theirs worked is debated.",
@@ -3705,6 +3801,18 @@
    "v": "セミ科"
   },
   {
+   "k": "Cichlid",
+   "v": "シクリッド"
+  },
+  {
+   "k": "Cichlidae",
+   "v": "シクリッド科"
+  },
+  {
+   "k": "Cichliformes",
+   "v": "シクリッド目"
+  },
+  {
    "k": "Claspers are rod-like extensions of the pelvic fins in male sharks, rays and chimaeras, stiffened by cartilage and grooved to channel sperm. During mating the male rotates one forward and inserts it into the female's cloaca, often gripping her with his teeth to hold on; male chimaeras even carry an extra clasper on the forehead. Placoderms had claspers too, as separate bony structures behind the pelvic fins: in the Devonian Microbrachius they are among the earliest evidence of copulation in vertebrates.",
    "v": "交尾器（クラスパー）は、雄のサメ、エイ、ギンザメの腹びれが棒状に伸びたもので、軟骨で補強され、精子を流す溝をもつ。交尾の際、雄はその一本を前方に回して雌の総排出腔に挿入し、しばしば雌に歯でかみついて体を保つ。雄のギンザメはさらに額にも余分な把握器をもつ。板皮類にも交尾器があり、腹びれの後ろにある独立した骨の構造だった。デボン紀のミクロブラキウスのものは、脊椎動物の交尾を示す最古の証拠の一つである。"
   },
@@ -3735,6 +3843,10 @@
   {
    "k": "Cockroach",
    "v": "ゴキブリ"
+  },
+  {
+   "k": "Cod",
+   "v": "タラ"
   },
   {
    "k": "Coelacanth",
@@ -4249,6 +4361,10 @@
    "v": "エロニクティス"
   },
   {
+   "k": "Elopomorpha",
+   "v": "カライワシ上目"
+  },
+  {
    "k": "Elpistostege",
    "v": "エルピストステゲ"
   },
@@ -4369,6 +4485,14 @@
    "v": "エスコニテス"
   },
   {
+   "k": "Esocidae",
+   "v": "カワカマス科"
+  },
+  {
+   "k": "Esociformes",
+   "v": "カワカマス目"
+  },
+  {
    "k": "Eucalyptocrinites",
    "v": "エウカリプトクリニテス"
   },
@@ -4449,8 +4573,16 @@
    "v": "ヨーロッパハチクイ"
   },
   {
+   "k": "European Eel",
+   "v": "ヨーロッパウナギ"
+  },
+  {
    "k": "European Mole Cricket",
    "v": "ヨーロッパケラ"
+  },
+  {
+   "k": "European Plaice",
+   "v": "ヨーロッパプレイス"
   },
   {
    "k": "European Purseweb Spider",
@@ -4537,6 +4669,10 @@
    "v": "メンダコモドキ(カリフォルニアヒラダコ)"
   },
   {
+   "k": "Flatfish",
+   "v": "カレイ・ヒラメ類"
+  },
+  {
    "k": "Flippers",
    "v": "ヒレ状の脚"
   },
@@ -4589,8 +4725,16 @@
    "v": "すくみとは、危険を感じたときに完全に静止することで、動きに頼る捕食者が獲物を見失うようにする。これは最も広く見られる防御反応の一つで、昆虫、魚、カエル、鳥、哺乳類に見られる。シカの子や子ウサギは草むらで何時間も動かずに伏せていることがある。多くの脊椎動物ではすくみの間に心拍が遅くなり、これは恐怖性徐脈と呼ばれるが、体はいつでも逃げられる態勢を保っている。擬態と組み合わせれば、じっとしていることで動物はほとんど見えなくなる。"
   },
   {
+   "k": "Freshwater Angelfish",
+   "v": "エンゼルフィッシュ"
+  },
+  {
    "k": "Freshwater Pearl Mussel",
    "v": "カワシンジュガイ"
+  },
+  {
+   "k": "Freshwater eel",
+   "v": "ウナギ"
   },
   {
    "k": "Freshwater mussel",
@@ -4635,6 +4779,14 @@
   {
    "k": "Fuxianhuia",
    "v": "フーシェンフイア"
+  },
+  {
+   "k": "Gadidae",
+   "v": "タラ科"
+  },
+  {
+   "k": "Gadiformes",
+   "v": "タラ目"
   },
   {
    "k": "Galapagos Giant Tortoise",
@@ -4699,6 +4851,14 @@
   {
    "k": "Giant Gippsland Earthworm",
    "v": "ギプスランドオオミミズ"
+  },
+  {
+   "k": "Giant Moray",
+   "v": "ドクウツボ"
+  },
+  {
+   "k": "Giant Oarfish",
+   "v": "リュウグウノツカイ"
   },
   {
    "k": "Giant Pacific Octopus",
@@ -4813,6 +4973,14 @@
    "v": "グナトリザ"
   },
   {
+   "k": "Gobiiformes",
+   "v": "ハゼ目"
+  },
+  {
+   "k": "Goby",
+   "v": "ハゼ"
+  },
+  {
    "k": "Gogia",
    "v": "ゴギア"
   },
@@ -4865,6 +5033,10 @@
    "v": "ハリガネムシ綱"
   },
   {
+   "k": "Gourami",
+   "v": "グーラミィ"
+  },
+  {
    "k": "Grass Carp",
    "v": "ソウギョ"
   },
@@ -4883,6 +5055,10 @@
   {
    "k": "Great Auk",
    "v": "オオウミガラス"
+  },
+  {
+   "k": "Great Barracuda",
+   "v": "オニカマス"
   },
   {
    "k": "Great Diving Beetle",
@@ -4927,6 +5103,10 @@
   {
    "k": "Greater Rhea",
    "v": "アメリカレア"
+  },
+  {
+   "k": "Green Humphead Parrotfish",
+   "v": "カンムリブダイ"
   },
   {
    "k": "Green River Gar",
@@ -5199,6 +5379,10 @@
   {
    "k": "Human language combines a limited set of sounds or signs into words, and words into sentences by rules of grammar, so it can express an unlimited number of new ideas, including things far away, in the past or imaginary. It depends on fine control of breathing and the tongue, on brain regions such as Broca's area, and on genes such as FOXP2. When it arose is debated: it was probably present in Homo sapiens by the later Quaternary, and Neanderthals may have had some form of it.",
    "v": "人間の言語は、限られた数の音や手話の記号を組み合わせて単語をつくり、さらに文法の規則で単語を文にまとめるため、遠くのこと、過去のこと、想像上のことを含め、無限に新しい考えを表現できる。言語は呼吸と舌の精密な制御、ブローカ野などの脳領域、FOXP2などの遺伝子に支えられている。いつ生まれたかは議論があるが、第四紀の後半までにはホモ・サピエンスにおそらく備わっており、ネアンデルタール人も何らかの形の言語をもっていたかもしれない。"
+  },
+  {
+   "k": "Humpback Anglerfish",
+   "v": "ペリカンアンコウ"
   },
   {
    "k": "Hurdia",
@@ -5493,6 +5677,10 @@
    "v": "イソロフス"
   },
   {
+   "k": "Istiophoriformes",
+   "v": "カジキ目"
+  },
+  {
    "k": "Jackfruit",
    "v": "ジャックフルーツ"
   },
@@ -5633,6 +5821,14 @@
    "v": "キリンシア"
   },
   {
+   "k": "Labridae",
+   "v": "ベラ科"
+  },
+  {
+   "k": "Labriformes",
+   "v": "ベラ目"
+  },
+  {
    "k": "Labyrinth Spider",
    "v": "ラビリンスグモ"
   },
@@ -5647,6 +5843,10 @@
   {
    "k": "Lampreys and hagfish, the living jawless vertebrates, have lymphocytes much like ours, but their receptors are not antibodies. Each cell builds a unique variable lymphocyte receptor by copying modules of leucine-rich repeats into its gene, a process discovered only in 2004. One type is even released into the blood like an antibody. Because jawed vertebrates use unrelated genes for the same task, adaptive immunity probably evolved twice, independently, more than 500 million years ago.",
    "v": "現生の無顎脊椎動物であるヤツメウナギとヌタウナギは、私たちによく似たリンパ球を持つが、その受容体は抗体ではない。各細胞はロイシンに富む反復配列のモジュールを遺伝子に写し込んで、独自の可変リンパ球受容体を作る。このしくみは2004年になってようやく発見された。その一種は抗体のように血液中に放出される。顎のある脊椎動物はまったく別の遺伝子で同じ仕事をしているので、適応免疫はおそらく5億年以上前に独立に二度進化した。"
+  },
+  {
+   "k": "Lampriformes",
+   "v": "アカマンボウ目"
   },
   {
    "k": "Land slug",
@@ -5799,6 +5999,10 @@
   {
    "k": "Longipteryx",
    "v": "ロンギプテリクス"
+  },
+  {
+   "k": "Lophiiformes",
+   "v": "アンコウ目"
   },
   {
    "k": "Loricifera",
@@ -6125,6 +6329,10 @@
    "v": "メイアテルメス"
   },
   {
+   "k": "Melanocetidae",
+   "v": "クロアンコウ科"
+  },
+  {
    "k": "Meropidae",
    "v": "ハチクイ科"
   },
@@ -6257,6 +6465,10 @@
    "v": "ミズクラゲ"
   },
   {
+   "k": "Moray eel",
+   "v": "ウツボ"
+  },
+  {
    "k": "Moropus",
    "v": "モロプス"
   },
@@ -6299,6 +6511,10 @@
   {
    "k": "Multituberculate",
    "v": "多丘歯類"
+  },
+  {
+   "k": "Muraenidae",
+   "v": "ウツボ科"
   },
   {
    "k": "Murchisonia",
@@ -6513,6 +6729,10 @@
    "v": "オオスズメバチ"
   },
   {
+   "k": "Northern Pike",
+   "v": "ノーザンパイク"
+  },
+  {
    "k": "Nosy Hara Leaf Chameleon",
    "v": "ノシアラヒメカメレオン"
   },
@@ -6535,6 +6755,10 @@
   {
    "k": "Nutcracker Man",
    "v": "パラントロプス・ボイセイ"
+  },
+  {
+   "k": "Oarfish",
+   "v": "リュウグウノツカイ"
   },
   {
    "k": "Ocean Quahog",
@@ -6715,6 +6939,10 @@
   {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
    "v": "世界最大級のミミズのひとつで、オーストラリアのビクトリア州南東部の狭い地域にだけ生息し、体長はふつう約1m、最大で3mに達する。小川近くの湿った青灰色の粘土層の深くにある恒久的な巣穴で暮らし、地表に出てくることはめったにない。巣穴の中を移動するとき、地上まで聞こえるゴボゴボという音を立てることがある。繁殖は遅く、一度に大きな卵包を1つだけ産む。絶滅危惧種として保護されている。"
+  },
+  {
+   "k": "One of the largest freshwater fish, from the rivers and floodplain lakes of the Amazon basin, commonly 2-2.5 m long and up to about 3 m and 200 kg, olive-grey in front with the scales of its rear half edged in red. Its swim bladder works as a lung, and it must rise to gulp air every 5 to 15 minutes, which lets it live in warm, oxygen-poor backwaters. Its huge scales, with a hard mineral outer layer over tough flexible fibres, are so strong that piranha teeth cannot cut through them. It sucks in fish whole, and the male guards the nest and then shepherds the swarming young around his dark head for months.",
+   "v": "アマゾン川流域の川や氾濫原の湖にすむ世界最大級の淡水魚で、体長はふつう2〜2.5m、最大約3m、体重200kgに達する。体の前半はオリーブがかった灰色で、後半のうろこは赤く縁取られている。うきぶくろが肺の役目をし、5〜15分ごとに水面に上がって空気を吸わなければならないため、温かく酸素の乏しいよどみでも暮らせる。巨大なうろこは硬い鉱物質の表層と丈夫でしなやかな繊維の層からなり、ピラニアの歯でも切り裂けない。魚を丸ごと吸い込んで飲み込み、雄は巣を守ったあと、群がる稚魚を黒っぽい頭のまわりに連れて何か月も世話をする。"
   },
   {
    "k": "One of the largest invertebrates, up to about 12-13 m long including its two long feeding tentacles, which end in clubs lined with toothed suckers. It has the biggest eyes of any animal, up to 27 cm across, for seeing in the dark at 300-1,000 m depth. It was first filmed alive only in 2004; sperm whales hunt it and often carry sucker scars from the fight.",
@@ -6957,6 +7185,10 @@
    "v": "浸透圧順応型の動物は、体液全体の塩分濃度を周りの海水とほぼ同じに保っているため、水が流れ込むことも出ていくこともなく、水分バランスにほとんどエネルギーを使わない。クラゲやヒトデからタコやクモガニまで、ほとんどの海産無脊椎動物がこうして暮らしており、血液が海と同じほど塩辛い唯一の脊椎動物であるヌタウナギもそうである。その代償として、淡水や汽水には耐えられない。厳格な浸透圧順応者である棘皮動物は、一度も川や湖に進出したことがない。"
   },
   {
+   "k": "Osphronemidae",
+   "v": "オスフロネムス科"
+  },
+  {
    "k": "Osteoderms are plates of bone that grow in the deeper layer of the skin beneath the scales. Crocodiles carry rows of them along the back, where they stiffen the body, help absorb heat from the sun and may even store calcium for eggshells. They evolved many times: in Triassic aetosaurs, in the heavily armoured ankylosaurs of the Jurassic and Cretaceous, in Gila monsters and some frogs, and among mammals in armadillos and the car-sized glyptodonts of the Quaternary.",
    "v": "皮骨はうろこの下、皮膚の深い層の中で育つ骨の板である。ワニは背中に皮骨の列を持ち、それが体を硬くし、日光の熱を吸収するのを助け、卵の殻のためのカルシウムを蓄えることさえあるかもしれない。皮骨は何度も進化した。三畳紀のアエトサウルス類、ジュラ紀と白亜紀の重装甲の曲竜類、アメリカドクトカゲや一部のカエル、そして哺乳類ではアルマジロや第四紀の自動車ほどもあるグリプトドンに見られる。"
   },
@@ -6995,6 +7227,10 @@
   {
    "k": "Owl",
    "v": "フクロウ"
+  },
+  {
+   "k": "Oxudercidae",
+   "v": "オクスデルクス科"
   },
   {
    "k": "Oxydactylus",
@@ -7155,6 +7391,10 @@
   {
    "k": "Parasitoid wasp",
    "v": "寄生バチ"
+  },
+  {
+   "k": "Parrotfish",
+   "v": "ブダイ"
   },
   {
    "k": "Passaloteuthis",
@@ -7325,6 +7565,10 @@
    "v": "ブタ、イボイノシシ、サイ、スイギュウ、ゾウは泥の中を転げ回る。湿った泥の層はゆっくり蒸発するので、ただの水よりも長く体を冷やせる。ブタには働く汗腺がほとんどなく、暑い季節には泥浴びに大きく頼っている。乾くと泥の殻は日焼け止めとなり、刺すハエやダニを防ぐ壁にもなり、動物が木に体をこすりつけると寄生虫ごとはがれ落ちる。毎年使われるヌタ場は水たまりへと育ち、カエルや昆虫や鳥も利用する。"
   },
   {
+   "k": "Pike",
+   "v": "カワカマス"
+  },
+  {
    "k": "Pilidiophora",
    "v": "ピリディウム綱"
   },
@@ -7383,6 +7627,14 @@
   {
    "k": "Plecoptera",
    "v": "カワゲラ目"
+  },
+  {
+   "k": "Pleuronectidae",
+   "v": "カレイ科"
+  },
+  {
+   "k": "Pleuronectiformes",
+   "v": "カレイ目"
   },
   {
    "k": "Pleurosaurus",
@@ -7605,6 +7857,10 @@
    "v": "翼足目"
   },
   {
+   "k": "Pufferfish",
+   "v": "フグ"
+  },
+  {
    "k": "Puijila",
    "v": "プイジラ"
   },
@@ -7709,8 +7965,16 @@
    "v": "カリブクモヒトデ"
   },
   {
+   "k": "Reef Stonefish",
+   "v": "オニダルマオコゼ"
+  },
+  {
    "k": "Reefs are built when generations of animals lay their skeletons on those of their ancestors. Cloudina formed small reef-like mounds in the late Ediacaran, and cup-shaped archaeocyathid sponges built the first true animal reefs in the early Cambrian before vanishing. Stromatoporoids and tabulate and rugose corals followed in the Ordovician to Devonian, rudist clams in the Cretaceous, and since the Triassic the stony corals with their symbiotic algae, builders of today's Great Barrier Reef.",
    "v": "礁は、何世代もの動物が祖先の骨格の上に自分の骨格を積み重ねることで築かれる。クラウディナはエディアカラ紀末に小さな礁状の高まりをつくり、杯の形をした古杯類の海綿はカンブリア紀前期に最初の本格的な動物の礁を築いたのち姿を消した。オルドビス紀からデボン紀にかけては層孔虫や床板サンゴ、四放サンゴが、白亜紀には厚歯二枚貝が続き、三畳紀以降は共生藻をもつイシサンゴが礁をつくっている。今日のグレートバリアリーフを築いたのも彼らである。"
+  },
+  {
+   "k": "Regalecidae",
+   "v": "リュウグウノツカイ科"
   },
   {
    "k": "Remingtonocetus",
@@ -7965,6 +8229,10 @@
    "v": "スカラバエイデス"
   },
   {
+   "k": "Scarinae",
+   "v": "ブダイ亜科"
+  },
+  {
    "k": "Scavengers eat carcasses and other remains instead of killing their own food, returning nutrients to the ecosystem. On Cambrian sea floors, trilobites and other arthropods probably scavenged as well as hunted, as many marine arthropods still do. Today crabs, hagfish, amphipods, burying beetles, vultures and hyenas are specialist or part-time scavengers, and whale carcasses on the deep sea floor feed whole communities of them for decades. Most predators also scavenge when they can, because a carcass is food without the risks of a hunt.",
    "v": "腐肉食者は自ら獲物を殺す代わりに死骸やその他の遺骸を食べ、栄養を生態系に戻す。カンブリア紀の海底では、三葉虫などの節足動物は、今日の多くの海生節足動物と同じく、狩りもすれば死骸もあさっていたと考えられる。現在ではカニ、ヌタウナギ、ヨコエビ、モンシデムシ、ハゲワシ、ハイエナなどが専門的あるいは兼業の腐肉食者であり、深海底に沈んだクジラの死骸は数十年にわたってその群集全体を養う。多くの捕食者も機会があれば死骸を食べる。死骸は狩りの危険を冒さずに得られる食物だからである。"
   },
@@ -7979,6 +8247,14 @@
   {
    "k": "Schistosomatidae",
    "v": "住血吸虫科"
+  },
+  {
+   "k": "Scombridae",
+   "v": "サバ科"
+  },
+  {
+   "k": "Scombriformes",
+   "v": "サバ目"
   },
   {
    "k": "Scorpaenidae",
@@ -8015,6 +8291,10 @@
   {
    "k": "Sea slug",
    "v": "ウミウシ"
+  },
+  {
+   "k": "Seahorse",
+   "v": "タツノオトシゴ"
   },
   {
    "k": "Seasonal migration is a regular round trip between places that are good at different times of year, triggered by changing day length and hormones; caged songbirds grow restless when the time comes. Monarch butterflies fly from Canada and the United States to winter in fir forests in the mountains of Mexico, a journey completed over several generations, and a bar-tailed godwit has flown nonstop from Alaska to Tasmania. Bonebeds of horned dinosaurs have been read as migrating herds, though this is debated.",
@@ -8087,6 +8367,10 @@
   {
    "k": "Shuyu",
    "v": "シュウユ"
+  },
+  {
+   "k": "Siamese Fighting Fish",
+   "v": "ベタ"
   },
   {
    "k": "Siberia is the ancient craton beneath central Siberia, between the Yenisei and Lena rivers. In the Cambrian it was an island continent in the tropics, and its shallow seas hosted some of the first animal reefs, built by archaeocyathan sponges and microbes, now exposed in the Lena Pillars. Late in the Paleozoic it collided with the Kazakh blocks and Baltica, raising the Urals and joining Pangaea as the heart of Angaraland. At the end of the Permian the Siberian Traps poured out millions of cubic kilometres of basalt, and the gases they released are thought to have driven the end-Permian mass extinction, the greatest in Earth's history. In the lands along its southern edge the small feathered plant-eater Kulindadromeus lived in the Jurassic and Psittacosaurus in the Cretaceous, and in the Quaternary Siberia was the heart of the mammoth steppe, roamed by woolly rhinoceroses.",
@@ -8281,6 +8565,10 @@
    "v": "スフェナコドン"
   },
   {
+   "k": "Sphyraenidae",
+   "v": "カマス科"
+  },
+  {
    "k": "Spiders make silk in glands in the abdomen and draw it out through spinnerets as a liquid protein that hardens as it is pulled; dragline silk is, weight for weight, stronger than steel and tougher than Kevlar. An orb web takes about an hour to build: a frame and radial spokes of dry silk, then a spiral of sticky capture thread laid from the outside in, and many orb-weavers eat their old web and spin a new one every day. Silk is older than webs: Attercopus fimbriunguis, from the Devonian of New York, had silk-producing spigots but no true spinnerets and probably used silk to line burrows or wrap eggs. Orb webs are known from Cretaceous amber and probably arose in the Jurassic, and wherever spiders live their webs shape the insect life around them.",
    "v": "クモは腹部の腺で糸をつくり、液状のタンパク質を出糸突起から引き出す。糸は引っ張られるうちに固まる。しおり糸は重さあたりで鋼鉄より強く、ケブラーより丈夫である。円網はおよそ1時間で張られる。まず乾いた糸で枠と放射状の縦糸をつくり、次に粘着性の横糸を外側から内側へ螺旋状に張っていく。多くのコガネグモ類は毎日古い網を食べて新しい網を張り直す。糸は網より古い。ニューヨークのデボン紀から見つかったアッテルコプス・フィンブリウングイスは糸を出す細管を持っていたが本物の出糸突起はなく、おそらく巣穴の内張りや卵を包むのに糸を使っていた。円網は白亜紀の琥珀から知られ、おそらくジュラ紀に生まれた。クモのいるところではどこでも、その網が周りの昆虫の世界を形づくっている。"
   },
@@ -8311,6 +8599,10 @@
   {
    "k": "Spoon-leaf mangrove",
    "v": "メヒルギ"
+  },
+  {
+   "k": "Spotted Seahorse",
+   "v": "クロウミウマ"
   },
   {
    "k": "Squid",
@@ -8367,6 +8659,10 @@
   {
    "k": "Stomatopoda",
    "v": "口脚目"
+  },
+  {
+   "k": "Stonefish",
+   "v": "オニオコゼ"
   },
   {
    "k": "Stonefly",
@@ -8433,12 +8729,20 @@
    "v": "遊泳ナマコ（エニプニアステス）"
   },
   {
+   "k": "Swordfish",
+   "v": "メカジキ"
+  },
+  {
    "k": "Swordfish Dolphin",
    "v": "エウリノデルフィス"
   },
   {
    "k": "Syllipsimopodi",
    "v": "シリプシモポディ"
+  },
+  {
+   "k": "Synanceiidae",
+   "v": "オニオコゼ科"
   },
   {
    "k": "Synapsid",
@@ -8451,6 +8755,10 @@
   {
    "k": "Synchronised spawning brings a whole population into breeding at once, timed by cues such as water temperature, day length and the phase of the moon. On the Great Barrier Reef many coral species release bundles of eggs and sperm on a few nights after the late-spring full moon, while palolo worms in the South Pacific swarm at the surface on particular nights set by the lunar calendar. Grunion fish lay their eggs on Californian beaches just after the highest tides. Flooding the water with gametes at once helps fertilisation and overwhelms egg-eaters.",
    "v": "同期産卵は、水温、日長、月の満ち欠けといった合図に合わせて、個体群全体を一斉に繁殖させる。グレートバリアリーフでは、多くのサンゴの種が晩春の満月の数夜後に卵と精子の束を放出し、南太平洋のパロロは月の暦で決まった特定の夜に海面へ群がり上がる。グルニオンという魚は、大潮の満潮直後にカリフォルニアの浜辺に卵を産む。配偶子を一度に水中にあふれさせることで受精が助けられ、卵を食べる動物は食べきれなくなる。"
+  },
+  {
+   "k": "Syngnathidae",
+   "v": "ヨウジウオ科"
   },
   {
    "k": "Syngnathiformes",
@@ -8523,6 +8831,10 @@
   {
    "k": "Tethysaurus",
    "v": "テティサウルス"
+  },
+  {
+   "k": "Tetraodontidae",
+   "v": "フグ科"
   },
   {
    "k": "Tetrigidae",
@@ -8737,6 +9049,10 @@
    "v": "氷河期のマンモスステップにすんだ大型の野生バイソンで、ヨーロッパからシベリアを経てアラスカまで分布し、体長3m、肩高2mに達した。高い肩のこぶ、もじゃもじゃの黒っぽいたてがみ、長く曲がった角をもち、ラスコーやアルタミラの洞窟壁画に描かれたバイソンである。群れで寒い草原の草を食べ、オオカミやライオン、人間の狩人の獲物となった。"
   },
   {
+   "k": "The heaviest moray, an eel of Indo-Pacific reefs up to about 3 m long and 30 kg, brown with dense dark spots that merge into leopard blotches toward the tail and a black patch round its gill opening. It lurks in crevices by day with its mouth working open and shut to pump water over its gills, and hunts fish, octopuses and crabs at night mainly by smell. A second set of jaws in its throat shoots forward to grab prey and drag it down into the gullet. It sometimes hunts alongside groupers, flushing fish out of holes they cannot reach.",
+   "v": "最も重いウツボで、インド太平洋のサンゴ礁にすみ、全長約3m、体重30kgに達する。褐色で暗色の斑点が密にあり、尾に向かってヒョウ柄のまだらにつながり、えら孔のまわりに黒い斑がある。昼は岩の割れ目に潜み、口を開け閉めしてえらに水を送る。夜はおもににおいを頼りに魚、タコ、カニを狩る。のどにある第2の顎が前に飛び出して獲物をつかみ、食道へ引き込む。ハタと一緒に狩りをして、ハタの届かない穴から魚を追い出すこともある。"
+  },
+  {
    "k": "The heaviest spider alive, a brown, hairy tarantula of the rainforests of northern South America, with a body up to about 12 cm long, legs spanning up to 30 cm and a weight of up to 175 g. It lives in deep burrows in the damp forest floor and hunts at night for earthworms, insects and other small animals, now and then a frog, lizard or mouse, but rarely a bird despite its name. When threatened it hisses by rubbing its legs, rears up to show its 2 cm fangs, and kicks clouds of barbed, itching hairs off its abdomen.",
    "v": "現生で最も重いクモで、南アメリカ北部の熱帯雨林にすむ毛深い茶色のタランチュラ。体長は約12 cm、脚を広げると最大30 cm、体重は最大175 gに達する。湿った林床に深い巣穴を掘ってすみ、夜にミミズや昆虫などの小動物を狩り、ときにはカエルやトカゲ、ネズミも食べるが、名前に反して鳥を食べることはまれである。脅かされると脚をこすり合わせてシューと音を立て、2 cmの牙を見せて立ち上がり、腹部から返しのついたかゆい毛を雲のように蹴り飛ばす。"
   },
@@ -8881,6 +9197,10 @@
    "v": "かつて生息したセンザンコウの中で最大の種で、体長は最大2.5メートル、体重は約100キログラムに達し、最終氷期にかけて東南アジアの森林を歩き回っていた。現生の近縁種と同様に、巨大な爪でアリとシロアリの巣を引き裂き、脅かされると重なり合う鱗からなる装甲の球に丸まり、ほとんどの捕食者には大きすぎて硬すぎて開けなかった。ボルネオ島では約4万2000年から4万7000年前というごく最近まで生き延びており、更新世の熱帯地方で最後に姿を消した大型哺乳類の一つである。"
   },
   {
+   "k": "The largest parrotfish, up to about 1.3 m long and 45 kg, dull green with a pale face and a great bulbous hump on its forehead. Schools of them roam Indo-Pacific reefs, biting off chunks of living coral and algae-covered rock with a beak of fused teeth and grinding them in their throats; one fish turns several tonnes of reef into sand each year. Males fight by ramming each other head-on with their humps. They sleep together in caves and are slow to breed, so they have become rare where they are fished.",
+   "v": "最大のブダイで、全長約1.3m、体重45kgに達する。くすんだ緑色で顔は淡く、額に大きな球状のこぶがある。群れでインド太平洋のサンゴ礁を巡り、癒合した歯のくちばしで生きたサンゴや藻に覆われた岩をかじり取り、のどで砕く。1匹が毎年数トンの礁を砂に変える。雄同士はこぶで正面から頭突きし合って戦う。洞窟で集まって眠り、繁殖が遅いため、漁獲される場所では少なくなっている。"
+  },
+  {
    "k": "The largest penguin known, the \"colossus penguin\" of the late Eocene of Antarctica: up to 2 m long and some 115 kg, almost twice the height of its smaller relatives. Known from an unusually complete skeleton, the most complete fossil penguin found in Antarctica, it had a long, powerful, dagger-like bill and strong flippers for deep pursuit-diving after fish and squid. Its sheer bulk made it a slow, deliberate swimmer rather than a sprinter, but gave it a weight advantage over every other penguin of its time.",
    "v": "知られている中で最大のペンギンで、南極の後期始新世に生息した「コロッサスペンギン」。体長は最大2メートル、体重は約115キログラムに達し、近縁の小型種のほぼ2倍の高さがあった。南極で発見された中で最も完全なペンギン化石として知られ、長く力強い短剣状のくちばしと、魚やイカを追って深く潜るための強靭な鰭状翼を持っていた。その圧倒的な体格のため泳ぎは俊敏というよりゆったりしていたが、同時代のどのペンギンよりも体重で勝っていた。"
   },
@@ -8919,6 +9239,10 @@
   {
    "k": "The largest tree-living animal, a red-haired great ape whose arms span over 2 m; adult males weigh about 80 kg and grow broad cheek pads. Orangutans eat mainly fruit, use sticks and leaves as tools and build a new nest in the trees every night. A mother raises one young for about eight years, the longest childhood of any animal besides humans.",
    "v": "樹上で暮らす最大の動物で、両腕を広げると2mを超える赤毛の類人猿。成熟したオスは体重約80kgで、顔の両側に幅広いほおだこが発達する。主に果実を食べ、枝や葉を道具に使い、毎晩木の上に新しい寝床を作る。母親は1頭の子を約8年かけて育て、これは人間以外で最も長い子ども時代である。"
+  },
+  {
+   "k": "The largest tuna, a torpedo-shaped hunter of the Atlantic and the Mediterranean, usually about 2 m long and up to 3.3 m and 680 kg. It is dark metallic blue above and silver below, with a row of small yellow finlets in front of its tall crescent tail. A web of blood vessels keeps its swimming muscles, eyes and brain warmer than the sea around it, so it can hunt in cold water and cross the whole ocean, bursting to about 70 km/h after herring, mackerel and squid. Each year it returns to warm spawning grounds in the Gulf of Mexico or the Mediterranean.",
+   "v": "最大のマグロで、大西洋と地中海にすむ魚雷形の狩人。体長はふつう約2 mで、最大3.3 m、680 kgに達する。背は濃い金属的な青、腹は銀色で、高い三日月形の尾びれの前に黄色い小離鰭が並ぶ。血管の網目が泳ぐための筋肉や目、脳をまわりの海水より温かく保つので、冷たい海でも狩りができ、大洋を横断することもでき、ニシンやサバ、イカを追って時速約70 kmで突進する。毎年メキシコ湾や地中海の暖かい産卵場へ戻ってくる。"
   },
   {
    "k": "The largest waterfowl known, a flightless goose weighing 15-22 kg that grew to giant size on the predator-free Miocene islands of Gargano and Scontrone in what is now southern Italy. Its wings were too weak and stiff-wristed to fly with, but a small bony knob on the wrist of some fossil wing bones, like the spur living swans and geese fight with, shows it likely battered rivals with its wings rather than its bill to settle territorial and mating disputes. Grazed on island plants with no mammal predators to fear until its islands rejoined the mainland.",
@@ -8961,6 +9285,10 @@
    "v": "現生のアジアゾウ。肩高は最大約2.75m、体重は4トン以上で、額に2つの丸い膨らみがあり、耳は小さく、鼻の先には指のような突起が1つだけある。大きな牙を持つのはオスだけ。インドから東南アジアの森や草地で、1日に最大150kgの植物を食べる。"
   },
   {
+   "k": "The longest bony fish, a ribbon-shaped fish of the deep water of all warm and temperate oceans, usually 3 to 8 m long and reported up to 11 m. Its silvery body, marked with dark streaks and spots, carries a red dorsal fin along its whole length that rises over the head in a crest of long red rays, and its pelvic fins are two long red rays with paddle-like tips. It hangs head-up in the water, rippling its dorsal fin, and strains krill and other small animals from the water with its toothless mouth. Seldom seen alive, oarfish washed ashore may lie behind many sea-serpent stories.",
+   "v": "最も長い硬骨魚で、世界の暖かい海や温帯の海の深みにすむリボン状の魚。体長はふつう3～8 mで、11 mに達したという報告もある。黒っぽいすじや斑点のある銀色の体には全身にわたって赤い背びれが走り、頭の上では長い赤い鰭条が冠のように立ち上がる。腹びれは先がオール状になった2本の長い赤い鰭条である。頭を上にして水中に浮かび、背びれを波打たせながら、歯のない口でオキアミなどの小さな動物を水からこし取って食べる。生きた姿はめったに見られず、打ち上げられたリュウグウノツカイが多くの大海蛇伝説のもとになったと考えられている。"
+  },
+  {
    "k": "The longest member of the weasel family, up to 1.8 m including its flattened, paddle-like tail, living in noisy family groups along the rivers, lakes and swamps of the Amazon and neighbouring basins of South America. A group is usually a breeding pair with their offspring of several years, which help to raise each new litter, and they communicate with a rich repertoire of calls. Each otter's creamy throat patch is unique, and they hunt fish such as characins and catfish by day, each eating several kilos a day. Families together will chase off caimans. Hunted close to extinction for its velvety fur in the 20th century, it is now endangered but has recovered in some protected areas.",
    "v": "イタチ科で最も体の長い動物(オオカワウソ)で、平たく櫂のような尾を含めて最大1.8メートルに達し、アマゾン川とその周辺の南米の流域の川、湖、沼で騒がしい家族群をつくって暮らす。群れはふつう繁殖するつがいと数年分の子どもたちからなり、年長の子は新しく生まれた子の世話を手伝う。多彩な鳴き声で互いに連絡をとり合う。のどのクリーム色の斑紋は1頭ごとに異なる。昼間にカラシン類やナマズなどの魚を狩り、1頭が1日に数キロを食べる。家族がそろうとカイマンを追い払うこともある。20世紀にはビロードのような毛皮のために絶滅寸前まで狩られ、現在は絶滅危惧種だが、一部の保護区では数が回復している。"
   },
@@ -8999,6 +9327,10 @@
   {
    "k": "The most scorpion-like sea scorpion, about 10-15 cm long, from mid-Silurian rocks of Scotland. It had a small head, a very broad, bulging body and a short, narrow tail held curled up over its back, ending in a curved, sting-like spike. Unlike its larger relatives, its legs seem to have lacked spines; it hunted small animals on the sea floor.",
    "v": "最もサソリに似たウミサソリで、全長約10-15cm、スコットランドの中期シルル紀から知られる。頭は小さく、体は非常に幅広く膨らんでおり、短く細い尾を背中の上に巻き上げ、その先端は湾曲した毒針のような棘になっていた。大型の近縁種と違い、脚には棘がなかったようで、海底で小動物を狩っていた。"
+  },
+  {
+   "k": "The most venomous fish known, a squat, warty scorpionfish of shallow Indo-Pacific reefs up to about 40 cm long, mottled grey and brown with rusty, orange and yellow patches so that it looks like a weed-covered rock. It lies still on the bottom for hours and swallows passing fish and shrimps whole with its huge upturned mouth in a fraction of a second. The 13 spines along its back carry a venom that causes agonising pain and can kill a person who steps on it. It can survive out of water for hours at low tide.",
+   "v": "知られている中で最も毒の強い魚で、インド太平洋の浅いサンゴ礁にすむ、ずんぐりしたいぼだらけのカサゴの仲間。体長は約40cmに達し、灰褐色のまだらに錆赤色、橙色、黄色の斑があり、海藻に覆われた岩のように見える。海底で何時間もじっとしていて、通りかかる魚やエビを上向きの巨大な口で一瞬のうちに丸のみにする。背中の13本のとげには毒があり、激痛を起こし、踏んだ人が死ぬこともある。干潮時には水の外でも数時間生きられる。"
   },
   {
    "k": "The most widespread large mammal of the Americas, ranging from southern Canada to Peru. Its size varies greatly across that range, from big northern bucks of over 100 kg to the tiny Key deer of the Florida Keys. It browses on leaves, twigs, acorns, fruit and many other plants and thrives where forest meets open fields. When alarmed it bounds away with its tail raised, flashing the white underside as a warning to the herd. Bucks regrow their antlers every year and shed them after the autumn rut, and the fawns are spotted for camouflage in the undergrowth. Where wolves and cougars have gone, it can become so numerous that it changes forests by eating their young trees.",
@@ -9461,6 +9793,10 @@
    "v": "チューブワーム"
   },
   {
+   "k": "Tuna and mackerel",
+   "v": "マグロ・サバ類"
+  },
+  {
    "k": "Tunicate",
    "v": "被嚢動物"
   },
@@ -9737,6 +10073,10 @@
    "v": "ホワイトサッカー"
   },
   {
+   "k": "White-spotted Puffer",
+   "v": "サザナミフグ"
+  },
+  {
    "k": "Whiteia",
    "v": "ホワイティア"
   },
@@ -9779,6 +10119,10 @@
   {
    "k": "Xianglong",
    "v": "シャンロン"
+  },
+  {
+   "k": "Xiphiidae",
+   "v": "メカジキ科"
   },
   {
    "k": "Xiushanosteus",

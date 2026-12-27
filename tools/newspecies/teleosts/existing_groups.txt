@@ -1,0 +1,458 @@
+Aardvark
+Abalone
+Acanthodian
+Acorn worm
+Aculeate wasp
+Aetosaur
+Aglaspidid
+Ammonoid
+Amoebozoan
+Amphisbaenian
+Andrewsarchid
+Ankylosaur
+Annelid
+Anomodont therapsid
+Ant
+Anteater
+Aphid
+Apusomonad
+Araeoscelid reptile
+Archaeocete whale
+Archaeocyath
+Archamoeba
+Archosauromorph
+Armadillo
+Arrow worm
+Arthropod
+Astrapothere
+Auk
+Avialan
+Bactritid
+Baleen whale
+Barnacle
+Bat
+Beaded lizard
+Bear
+Bear dog
+Bee
+Bee-eater
+Beetle
+Belemnite
+Biarmosuchian therapsid
+Big cat
+Bird-of-paradise
+Blastoid
+Boa
+Bony fish
+Bovid
+Bristletail
+Brittle star
+Brontothere
+Bryozoan
+Butterfly
+Caddisfly
+Camel spider
+Camelid
+Canid
+Carpet shark
+Caseid synapsid
+Cassowary
+Catfish
+Ceratopsian dinosaur
+Chalicothere
+Chameleon
+Chasmataspidid
+Chimaera
+Chiton
+Choanoflagellate
+Chordate
+Choristodere
+Cicada
+Ciliate
+Cladoselachian shark
+Cobweb spider
+Cockroach
+Coelacanth
+Condylarth
+Conodont
+Copepod
+Coral
+Coralomorph
+Crab
+Cricket
+Crinoid
+Crocodilian
+Crocodyliform
+Cuttlefish
+Cynodont therapsid
+Cyprinid
+Cystoid
+Damselfly
+Deer
+Demosponge
+Desmostylian
+Dicynodont therapsid
+Dinocephalian therapsid
+Dinocerate
+Dinoflagellate
+Diplomonad
+Discoidal organism
+Diving bell spider
+Dobsonfly
+Dragonfly
+Drepanosaur
+Dromornithid
+Eagle
+Early artiodactyl
+Early beetle
+Early bilaterian
+Early bivalve
+Early cat
+Early cephalopod
+Early cnidarian
+Early crocodylomorph
+Early crown bird
+Early dinosaur
+Early holometabolan
+Early insect
+Early mammaliaform
+Early metatherian
+Early ornithischian
+Early placental
+Early ray-finned
+Early reptile
+Early ruminant
+Early snake
+Early teleost
+Early tetrapod
+Earwig
+Echinoderm
+Edaphosaurid synapsid
+Elapid snake
+Eldonid
+Elephant bird
+Elephant shrew
+Embolomere
+Embrithopod
+Emu
+Entelodont
+Eocrinoid
+Equid
+Eugeneodont
+Eurypterid
+Eurypygiform bird
+Eutherian mammal
+Eutriconodont mammal
+Falcon
+File clam
+Flamingo
+Flea
+Fluke
+Fly
+Flying fish
+Foraminifer
+Freshwater mussel
+Freshwater snail
+Funnel weaver spider
+Galeaspid
+Gamebird
+Gar
+Gastornithid
+Giant clam
+Giraffid
+Glyptodont
+Gobiconodont mammal
+Golden mole
+Gorgonopsian therapsid
+Graptolite
+Grasshopper
+Great ape
+Gregarine
+Griffinfly
+Ground sloth
+Gymnure
+Haemosporidian
+Hard tick
+Harvestman
+Heliozoan
+Hemichordate
+Heterodont clam
+Heterolobosean
+Heteromorph ammonite
+Hippopotamid
+Hoatzin
+Holocephalan
+Hominin
+Horned frog
+Horsehair worm
+Horseshoe crab
+Hummingbird
+Hupehsuchian
+Hyaenodont
+Hybodont shark
+Hyena
+Hyolith
+Hyrax
+Ichthyosaur
+Ichthyosauriform
+Inoceramid
+Jawless vertebrate
+Jellyfish
+Jumping spider
+Kinetoplastid
+King crab
+Kingfisher
+Kiwi
+Knifefish
+Krill
+Kuehneosaurid
+Lacewing
+Lagerpetid
+Lagomorph
+Land slug
+Land snail
+Leech
+Lemur
+Lepospondyl
+Leptictid
+Lingulid brachiopod
+Lithornithid
+Litoptern
+Lizard
+Loach and sucker
+Lobe-finned fish
+Lobopodian
+Lobster
+Loriciferan
+Louse
+Lungfish
+Mackerel shark
+Macrostomid flatworm
+Madtsoiid snake
+Malawimonad
+Mantis
+Mantis shrimp
+Marsupial
+Mayfly
+Megasecopteran
+Mesonychid
+Mesosaur
+Mesothele spider
+Miacid
+Mite
+Moa
+Monogenean
+Monotreme
+Mosasaur
+Moth
+Multituberculate
+Mussel
+Mustelid
+Mygalomorph spider
+Myriapod
+Nautiloid cephalopod
+Nematode
+Net-casting spider
+New World vulture
+Nimravid
+Nothosaur
+Notoungulate
+Oceanic dolphin
+Octocoral
+Octopus
+Old World vulture
+Ophiacodontid synapsid
+Orb-weaver spider
+Oreodont
+Ornithopod dinosaur
+Orthide brachiopod
+Ostracod
+Ostrich
+Owl
+Oxyaenid
+Oyster
+Pachycephalosaur
+Pachycormid
+Palaeanodont
+Palaeodictyopteran
+Palaeognath
+Palaeospondylid
+Pangolin
+Pantodont
+Parabasalid
+Parasitoid wasp
+Pareiasaur
+Parrot
+Parvancorinomorph
+Pearl oyster
+Pelagornithid
+Pelican
+Pelican spider
+Pen shell
+Penguin
+Pentamerid brachiopod
+Percrocutid
+Petalonamid
+Phyllocarid
+Phytosaur
+Pig
+Pig-nosed turtle
+Pigeon
+Pinniped
+Pit viper
+Placoderm
+Placodont
+Placozoan
+Planarian
+Plesiadapiform
+Plesiosaur
+Poison dart frog
+Polychaete
+Polyclad flatworm
+Poposauroid pseudosuchian
+Praecardiid bivalve
+Prawn
+Priapulid worm
+Primate
+Proarticulate
+Problematic animal
+Proboscidean
+Procolophonid
+Productid brachiopod
+Pronghorn
+Proto-frog
+Protobranch bivalve
+Protoceratid
+Pteriomorph bivalve
+Pteropod
+Pterosaur
+Pyrothere
+Python
+Radiodont
+Radiolarian
+Rail
+Rangeomorph
+Raoellid
+Rauisuchian pseudosuchian
+Ray
+Razor clam
+Reef fish
+Reptiliomorph
+Rhea
+Rhinocerotoid
+Rhynchocephalian
+Rhynchosaur
+Ribbon worm
+Roachoid
+Rodent
+Roller
+Rotifer
+Rudist
+Rugose coral
+Sabre-toothed cat
+Salamander
+Sauropod dinosaur
+Sauropodomorph dinosaur
+Sauropterygian
+Sawfly
+Scallop
+Scorpion
+Scorpionfly
+Sea anemone
+Sea cucumber
+Sea eagle
+Sea slug
+Sea snail
+Sea spider
+Sea star
+Sea turtle
+Seabird
+Secretarybird
+Seriema
+Seymouriamorph
+Shipworm
+Shoebill
+Shorebird
+Shuvosaurid pseudosuchian
+Side-necked turtle
+Silverfish
+Siphonophore
+Sirenian
+Snakefly
+Social wasp
+Songbird
+Spadefoot toad
+Sparassodont
+Sphenacodont synapsid
+Spiny lobster
+Spiriferid brachiopod
+Spitting spider
+Sponge
+Springtail
+Squamate
+Squid
+Stegosaur
+Stem anthozoan
+Stem arthropod
+Stem chelicerate
+Stem ctenophore
+Stem dragonfly
+Stem mollusc
+Stem turtle
+Stick insect
+Stonefly
+Stony coral
+Strophomenid brachiopod
+Swift
+Symmoriiform shark
+Syncarid
+Synziphosurine
+Tabulate coral
+Tapeworm
+Tapir
+Tarantula
+Tardigrade
+Telonemid
+Temnospondyl
+Tenrec
+Teratorn
+Termite
+Terror bird
+Testate amoeba
+Thalattosaur
+Thalattosuchian
+Therocephalian therapsid
+Theropod dinosaur
+Thyreophoran dinosaur
+Tinamou
+Titanopteran
+Toothed whale
+Tortoise
+Toucan
+Tree frog
+Tree sloth
+Trigoniid bivalve
+Trigonotarbid
+Trilobite
+Trilobozoan
+Trogon
+True bug
+True crab
+True toad
+Tube worm
+Tubular animal
+Tunicate
+Uraraneid
+Vampyrellid
+Vampyropod
+Varanopid synapsid
+Velvet worm
+Vent clam
+Vetulicolian
+Vinegaroon
+Viper
+Waterfowl
+Weigeltisaurid
+Whip spider
+Wolf spider
+Xenacanth shark

@@ -286,4 +286,23 @@ REVIEWED = {
     "dinornis_robustus>eudromia_elegans": (["feathers", "gizzard"], ["incubation"], ["feathered_wings"], ["hiding"]),  # The elegant crested tinamou, unlike wingless moa, has flight wings; males incubate and birds hide in cover.
     "hieraaetus_moorei>stephanoaetus_mahery": (["feathered_wings", "beak"], ["active_predation"], [], []),  # The Malagasy crowned eagle was a powerful forest raptor taking lemurs.
     "phorusrhacos_longissimus>cariama_cristata": (["beak", "feathers"], ["active_predation"], [], ["duets"]),  # The red-legged seriema can fly, unlike terror birds, hunts small animals and calls in duets.
+    # --- the 18 modern teleosts (2026-12-27) ---
+    "leptolepis_coryphaenoides>arapaima_gigas": (["lungs", "dermal_armour"], ["ambush_hunting"], [], ["nest_defence"]),  # gulps air at the surface; huge bony scales; both parents guard the brood
+    "leptolepis_coryphaenoides>anguilla_anguilla": (["skin_breathing", "chemoreceptors"], ["land_excursions"], [], ["seasonal_migration"]),  # breathes through its skin to cross wet ground; migrates to the Sargasso Sea to spawn
+    "leptolepis_coryphaenoides>esox_lucius": (["lateral_line_organ", "teeth"], ["ambush_hunting"], [], ["hiding"]),  # lies still in the weeds and strikes at what moves nearby
+    "anguilla_anguilla>gymnothorax_javanicus": (["teeth", "chemoreceptors"], ["ambush_hunting"], [], ["cleaning_stations"]),  # hunts by smell from crevices; visits cleaner shrimp and wrasse
+    "leptolepis_coryphaenoides>betta_splendens": (["labyrinth_organ", "structural_colour"], ["male_combat"], [], ["bubble_nests"]),  # breathes air in stagnant pools; males fight and build bubble nests
+    "leptolepis_coryphaenoides>xiphias_gladius": (["countercurrent_exchange", "lateral_line_organ"], ["pursuit_hunting"], [], ["vertical_migration"]),  # warms its eyes and brain; rises at night from the deep
+    "leptolepis_coryphaenoides>gadus_morhua": (["antifreeze_proteins", "lateral_line_organ"], ["schooling"], [], ["spawning_aggregations"]),  # cold-water schools gathering in huge numbers to spawn
+    "xiphias_gladius>pleuronectes_platessa": (["chromatophores", "lateral_line_organ"], ["hiding"], [], ["burrowing_escape"]),  # changes colour to match the bottom and buries itself in sand
+    "xiphias_gladius>sphyraena_barracuda": (["teeth", "lateral_line_organ"], ["pursuit_hunting"], [], ["stalking"]),  # lunging predator with fang-like teeth
+    "leptolepis_coryphaenoides>pterophyllum_scalare": (["chromatophores", "lateral_line_organ"], ["pair_bonds"], [], ["egg_guarding"]),  # pairs stay together and guard their eggs and young
+    "leptolepis_coryphaenoides>thunnus_thynnus": (["countercurrent_exchange", "lateral_line_organ"], ["schooling"], [], ["seasonal_migration"]),  # warm-bodied schools crossing oceans
+    "leptolepis_coryphaenoides>arothron_hispidus": (["spines", "detox_liver"], ["threat_display"], [], ["hiding"]),  # inflates with spines raised; tetrodotoxin stored in its organs
+    "arothron_hispidus>synanceia_verrucosa": (["venom_glands", "mimicry"], ["ambush_hunting"], [], []),  # a rock-like ambusher with venomous dorsal spines
+    "leptolepis_coryphaenoides>periophthalmus_barbarus": (["skin_breathing", "paired_fins"], ["land_excursions"], [], ["burrow_nests"]),  # walks on mudflats on its fins and breathes through its skin; males dig burrows
+    "leptolepis_coryphaenoides>regalecus_glesne": (["filter_apparatus", "lateral_line_organ"], ["vertical_migration"], [], []),  # a ribbon-bodied filter feeder of the open ocean
+    "periophthalmus_barbarus>melanocetus_johnsonii": (["bioluminescence", "teeth"], ["ambush_hunting"], [], []),  # a glowing lure and a huge toothed mouth in the dark
+    "periophthalmus_barbarus>hippocampus_kuda": (["dermal_armour", "chromatophores"], ["pair_bonds"], [], ["egg_guarding"]),  # bony rings for armour; pairs bond and the male broods the eggs
+    "melanocetus_johnsonii>bolbometopon_muricatum": (["teeth", "tooth_replacement"], ["schooling"], [], ["patch_foraging"]),  # fused teeth form a beak, always replaced, for grazing coral in herds
 }

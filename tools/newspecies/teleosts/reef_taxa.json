@@ -1,0 +1,22 @@
+{
+  "taxa": [
+    {"name": "Syngnathidae", "parent": "Syngnathiformes", "rank": "family"},
+    {"name": "Synanceiidae", "parent": "Perciformes", "rank": "family"},
+    {"name": "Tetraodontidae", "parent": "Tetraodontiformes", "rank": "family"},
+    {"name": "Elopomorpha", "parent": "Teleostei", "rank": "superorder"},
+    {"name": "Anguilliformes", "parent": "Elopomorpha", "rank": "order"},
+    {"name": "Muraenidae", "parent": "Anguilliformes", "rank": "family"},
+    {"name": "Labriformes", "parent": "Teleostei", "rank": "order"},
+    {"name": "Labridae", "parent": "Labriformes", "rank": "family"},
+    {"name": "Scarinae", "parent": "Labridae", "rank": "clade"},
+    {"name": "Sphyraenidae", "parent": "Carangiformes", "rank": "family"}
+  ],
+  "species": [
+    {"id": "hippocampus_kuda", "taxon": "Syngnathidae"},
+    {"id": "synanceia_verrucosa", "taxon": "Synanceiidae"},
+    {"id": "arothron_hispidus", "taxon": "Tetraodontidae"},
+    {"id": "gymnothorax_javanicus", "taxon": "Muraenidae"},
+    {"id": "bolbometopon_muricatum", "taxon": "Scarinae"},
+    {"id": "sphyraena_barracuda", "taxon": "Sphyraenidae"}
+  ]
+}

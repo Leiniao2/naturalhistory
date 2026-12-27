@@ -21781,6 +21781,288 @@
     "duets"
    ],
    "description": "Parrots, songbirds and falcons and their kin."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "arapaima_gigas",
+   "functions": [
+    "lungs",
+    "dermal_armour"
+   ],
+   "behaviors": [
+    "ambush_hunting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "nest_defence"
+   ],
+   "description": "Teleosts, with their protrusible jaws, are almost all fish living today."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "anguilla_anguilla",
+   "functions": [
+    "skin_breathing",
+    "chemoreceptors"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "seasonal_migration"
+   ],
+   "description": "Teleosts, with their protrusible jaws, are almost all fish living today."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "esox_lucius",
+   "functions": [
+    "lateral_line_organ",
+    "teeth"
+   ],
+   "behaviors": [
+    "ambush_hunting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "hiding"
+   ],
+   "description": "Teleosts, with their protrusible jaws, are almost all fish living today."
+  },
+  {
+   "from": "anguilla_anguilla",
+   "to": "gymnothorax_javanicus",
+   "functions": [
+    "teeth",
+    "chemoreceptors"
+   ],
+   "behaviors": [
+    "ambush_hunting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "cleaning_stations"
+   ],
+   "description": "Teleosts, with their protrusible jaws, are almost all fish living today."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "betta_splendens",
+   "functions": [
+    "labyrinth_organ",
+    "structural_colour"
+   ],
+   "behaviors": [
+    "male_combat"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "bubble_nests"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "xiphias_gladius",
+   "functions": [
+    "countercurrent_exchange",
+    "lateral_line_organ"
+   ],
+   "behaviors": [
+    "pursuit_hunting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "vertical_migration"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "gadus_morhua",
+   "functions": [
+    "antifreeze_proteins",
+    "lateral_line_organ"
+   ],
+   "behaviors": [
+    "schooling"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "spawning_aggregations"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "xiphias_gladius",
+   "to": "pleuronectes_platessa",
+   "functions": [
+    "chromatophores",
+    "lateral_line_organ"
+   ],
+   "behaviors": [
+    "hiding"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "burrowing_escape"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "xiphias_gladius",
+   "to": "sphyraena_barracuda",
+   "functions": [
+    "teeth",
+    "lateral_line_organ"
+   ],
+   "behaviors": [
+    "pursuit_hunting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "stalking"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "pterophyllum_scalare",
+   "functions": [
+    "chromatophores",
+    "lateral_line_organ"
+   ],
+   "behaviors": [
+    "pair_bonds"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "egg_guarding"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "thunnus_thynnus",
+   "functions": [
+    "countercurrent_exchange",
+    "lateral_line_organ"
+   ],
+   "behaviors": [
+    "schooling"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "seasonal_migration"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "arothron_hispidus",
+   "functions": [
+    "spines",
+    "detox_liver"
+   ],
+   "behaviors": [
+    "threat_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "hiding"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "arothron_hispidus",
+   "to": "synanceia_verrucosa",
+   "functions": [
+    "venom_glands",
+    "mimicry"
+   ],
+   "behaviors": [
+    "ambush_hunting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "periophthalmus_barbarus",
+   "functions": [
+    "skin_breathing",
+    "paired_fins"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "burrow_nests"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "leptolepis_coryphaenoides",
+   "to": "regalecus_glesne",
+   "functions": [
+    "filter_apparatus",
+    "lateral_line_organ"
+   ],
+   "behaviors": [
+    "vertical_migration"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "periophthalmus_barbarus",
+   "to": "melanocetus_johnsonii",
+   "functions": [
+    "bioluminescence",
+    "teeth"
+   ],
+   "behaviors": [
+    "ambush_hunting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "periophthalmus_barbarus",
+   "to": "hippocampus_kuda",
+   "functions": [
+    "dermal_armour",
+    "chromatophores"
+   ],
+   "behaviors": [
+    "pair_bonds"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "egg_guarding"
+   ],
+   "description": "Spiny-finned fish."
+  },
+  {
+   "from": "melanocetus_johnsonii",
+   "to": "bolbometopon_muricatum",
+   "functions": [
+    "teeth",
+    "tooth_replacement"
+   ],
+   "behaviors": [
+    "schooling"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "patch_foraging"
+   ],
+   "description": "Spiny-finned fish."
   }
  ]
 }
