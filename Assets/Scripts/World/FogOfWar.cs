@@ -232,11 +232,14 @@ namespace NaturalHistory.World
 
         // The tiles a group sees: within its vision, and a ring further each way its last move went
         // with world_ocean (RealmAbilities.SeenAhead)
+        // Underground, the ground under the land and the beds under the water are walled apart
+        // (UnderView.Walled): a group in one sees nothing of the other
         public static IEnumerable<HexCell> SightOf(ColonyGroup g, HexGrid grid)
         {
             int v = Vision(g);
-            foreach (var c in grid.GetCellsInRange(g.Cell, v - 1)) yield return c;
-            foreach (var c in RealmAbilities.SeenAhead(g, v)) yield return c;
+            bool walled = g.Layer == MapLayer.Under && g.Cell != null;
+            foreach (var c in grid.GetCellsInRange(g.Cell, v - 1)) if (!walled || !UnderView.Walled(g.Cell, c)) yield return c;
+            foreach (var c in RealmAbilities.SeenAhead(g, v)) if (!walled || !UnderView.Walled(g.Cell, c)) yield return c;
         }
 
         public static int Vision(ColonyGroup g) => g == null ? DefaultVision : Vision(g.Definition, g.Cell, !g.CanMove) + Abilities.VisionBonus(g) + TraitBonuses.Effects(g).vision;

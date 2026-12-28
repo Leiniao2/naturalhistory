@@ -160,6 +160,12 @@ namespace NaturalHistory.World
         // Underground animals can't enter, settle in or pass through solid bedrock
         public static bool Blocks(UnderKind kind) => kind == UnderKind.Bedrock;
 
+        // Underground, the ground under the land and the beds under the water (sea and lakes) are
+        // walled apart: no way through between them, nor sight across (ColonyGroup.CanEnter,
+        // FogOfWar.SightOf; drawn by UnderShores). Not before the land opens, when all life is in the water.
+        public static bool Walled(HexCell from, HexCell to) =>
+            from != null && to != null && from.Terrain != null && to.Terrain != null && from.IsWater != to.IsWater && SurfaceOpen;
+
         // Whether the layer below a tile is a bed of water (seabed, deep seabed, lakebed) rather than rock or caves
         public static bool IsWaterBed(UnderKind kind) => kind is UnderKind.Seabed or UnderKind.DeepSeabed or UnderKind.Lakebed;
 

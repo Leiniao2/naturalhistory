@@ -225,11 +225,13 @@ namespace NaturalHistory.World
         // where they stay in the surface layer, on its slopes (the sky above it is only for fliers).
         // Fliers fly lower than the peaks and would pass through them, so a mountain on the way
         // stops them where they are.
-        // A burrower that has gone underground (Layer) can't get through solid bedrock either.
+        // A burrower that has gone underground (Layer) can't get through solid bedrock either, nor
+        // from the ground under the land to the beds under the water or back (UnderView.Walled).
         // Up in the sky a flier passes over any ground: water, land and mountains alike
         public bool CanEnter(HexCell cell) =>
             Layer == MapLayer.Sky ? cell?.Terrain != null && (cell == Cell || !Niches.WindBorne(Definition)) // an insect up there is only blown about
-            : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under) && !Bioworks.DugUnder(cell));
+            : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under) && !Bioworks.DugUnder(cell))
+              && !(Layer == MapLayer.Under && UnderView.Walled(Cell, cell)); // underground, land and water beds are walled apart (a diver from the surface keeps to the bed)
 
         // coldAdapted or mountainClimb (items' signature effects): a land animal goes onto mountains too
         // (on their slopes, in the surface layer);
@@ -584,8 +586,8 @@ namespace NaturalHistory.World
                 if (m.jumps) Jump(m, t, poseDt, ref pos, ref rot);
                 if (onGround) StandOnGround(m, grid, poseDt, ref pos, ref rot);
                 FlightPose(m, t, Style == ColonyStyle.Fixed ? 0f : w, hq, turnRate, ref pos, ref rot); // in the sky view fliers are on the wing
-                FlightModel(m, ref scale);
                 pos.y += SlopeLift(grid, pos) * (onGround ? Airborne : 1f); // on the wing over a mountain (on foot StandOnGround has it)
+                FlightModel(m, ref scale);
                 RestModel(m, w);
                 m.transform.localPosition = pos + Vector3.down * DepthOffset; // under view: down on the seabed
                 m.transform.localRotation = rot;
@@ -663,7 +665,6 @@ namespace NaturalHistory.World
         // its front or back doesn't dig into the hillside.
         private const float MaxGroundTilt = 25f; // degrees
 
-        private void StandOnGround(Member m, HexGrid grid, float dt, ref Vector3 pos, ref Quaternion rot)
         // How far a mountain's slopes rise above the tile's flat face under a member at `pos` (0 off
         // the mountains): fliers on the wing in the surface layer keep above them
         private float SlopeLift(HexGrid grid, Vector3 pos)
@@ -674,6 +675,7 @@ namespace NaturalHistory.World
             return grid.GroundHeight(rootCell, at, slopes: true) - grid.GroundHeight(rootCell, at);
         }
 
+        private void StandOnGround(Member m, HexGrid grid, float dt, ref Vector3 pos, ref Quaternion rot)
         {
             var root = transform.localPosition;         // in rootCell's space (the root is not rotated or scaled)
             var at   = new Vector3(root.x + pos.x, 0f, root.z + pos.z);
