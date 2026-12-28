@@ -290,7 +290,7 @@ namespace NaturalHistory.Evolution
         {
             "water"    => "Needs to live in water",
             "sea"      => "Needs to live in the sea",
-            "fresh"    => "Needs to live in fresh water or wetlands",
+            "fresh"    => "Needs to live in lakes or wetlands",
             "land"     => "Needs to live on land",
             "moves"    => "Needs to move about",
             "fixed"    => "Only for animals fixed in place",

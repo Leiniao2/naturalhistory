@@ -52,13 +52,13 @@ namespace NaturalHistory.World
                             EarlyLand = "borrowdale_tracks", EarlySky = "kupferschiefer", AmberPast = "baltic_amber",
                             IceFortress = "ice_fortress", RedBeds = "red_beds_of_perm", AmazonRivers = "amazon_rivers",
                             Radiation = "rhynie_chert", BurgessShale = "burgess_shale", RelictArk = "relict_ark",
-                            WegenersMap = "wegeners_map", KnownCradles = "iapetus_suture", Messinian = "messinian_crisis",
-                            Lazarus = "lazarus_taxa", Interchange = "great_interchange";
+                            WegenersMap = "wegeners_map", IapetusSuture = "iapetus_suture", Messinian = "messinian_crisis",
+                            Lazarus = "lazarus_taxa", Interchange = "great_interchange", MammothSteppe = "mammoth_steppe", IslandRadiation = "island_radiation", OldRedSandstone = "old_red_sandstone";
         private static readonly HashSet<string> OneOfAKind = new() { AheadOfTime, KeepBuilders, RandomTraits, Tame, OthersReappear, FreeActions,
             FedAround, FreePassage, SpeciesFinds, GroundFinds, CalvingSeason, NoDisasters, Exchange, DoubleWorks,
             EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar, HalfUpkeep,
             WinOver, CoreUpkeepFree, HitAndRun, RichWonders, EarlyLand, EarlySky, AmberPast, Radiation, RelictArk,
-            WegenersMap, KnownCradles, Messinian, Lazarus, Interchange };
+            Messinian, Lazarus, Interchange };
         public static bool Has(Player player, string id) => Share(player, id) > 0f;
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
@@ -114,8 +114,7 @@ namespace NaturalHistory.World
             {
                 // Palearctic
                 case "silk_road_corridor":   e.centerFreeMove = true; return true; // (MoveRange, TraitBonuses.FreeStep)
-                case "mammoth_steppe":       if (!land || Temperature(cell) >= 5f) return false;
-                                             e.guard += 0.15f * s; e.starveResist += 0.3f * s; return true;
+                // (mammoth_steppe: UpkeepFree, StartMoves)
                 // (Nearctic: great_interchange, Income)
                 // Oriental
                 case "humid_recovery":       e.fieldHeal += 0.05f * s; return true;
@@ -128,8 +127,7 @@ namespace NaturalHistory.World
                 case "ediacara_hills":       if (!Salt(cell) || g.Layer == MapLayer.Sky) return false; // the sea, at the surface or on the seabed
                                              e.freeBreed = true; e.freeEvolve = true; return true;
                 // Oceanian
-                case "island_radiation":     if (!land || LandMass(cell) > SmallIsland) return false;
-                                             e.evolveDiscount += 0.15f * s; return true;
+                // (island_radiation: IslandEvolving, EvolutionManager)
                 // Antarctic
                 case "southern_ocean_upwelling": if (land || Temperature(cell) >= 12f) return false;
                                              e.starveResist += 0.4f * s; e.heal += 0.1f * s; return true;
@@ -148,10 +146,11 @@ namespace NaturalHistory.World
                                              e.underAccess = true; return true;
                 // Gondwana
                 case "continental_jigsaw":   e.friendGuard += 0.1f * s; return true;
-                // (wegeners_map: KeepsHalfMap, FogOfWar)
+                case WegenersMap:            if (!Coastal(cell)) return false; // Wegener read the drift from coastlines that fit
+                                             e.vision += 1; return true;
                 // Euramerica
-                case "old_red_sandstone":    if (cell.Terrain.kind != TerrainKind.FreshWater && cell.Under != UnderKind.Lakebed) return false;
-                                             e.attackBoost += 0.1f * s; return true;
+                case OldRedSandstone:        if (!InLake(g, cell)) return false; // (and no upkeep there: UpkeepFree)
+                                             e.attackBoost += 0.2f * s; return true;
                 // (rhynie_chert: FreeRadiation)
                 // Pangaea
                 case "recovery_pioneers":    if (!Recovering) return false;
@@ -177,7 +176,8 @@ namespace NaturalHistory.World
                                              e.breedDiscount += 0.75f * s; return true;
                 case "taconic_arc":          if (!Salt(cell)) return false;
                                              e.killHeal += 0.2f * s; return true;
-                // (iapetus_suture: MetCradles, FogOfWar)
+                case IapetusSuture:          if (!Salt(cell) || g.Layer == MapLayer.Sky) return false; // the sea, at the surface or on the seabed; a turn begun there (ColonyGroup.BeginTurn)
+                                             e.startMoves += 1; return true;
                 // Rheic
                 case "reef_crevices":        if (Bioworks.Instance == null || Bioworks.Instance.At(cell) == null) return false; // any biowork, anyone's
                                              e.cloak = true; e.underAccess = true; return true; // hidden, and down into the ground on land as at a burrow warren (Niches.In)
@@ -226,22 +226,34 @@ namespace NaturalHistory.World
 
         // No EP upkeep for its groups on `cell` (where it stands, or a tile it might move to):
         // canadian_shield on its habitat centers and the tiles next to them, ice_fortress in polar
-        // seas (not in the sky over them), red_beds_of_perm on dry land, amazon_rivers on rivers (on the ground)
+        // seas (not in the sky over them), red_beds_of_perm on dry land, amazon_rivers on rivers and
+        // mammoth_steppe on tundra (on the ground), old_red_sandstone in lakes and on lakebeds
         public static bool UpkeepFree(ColonyGroup g, HexCell cell = null)
         {
             var c = cell ?? g?.Cell;
             if (g?.Owner == null || c == null || c.Terrain == null) return false;
             if (Relict(g.Owner, g.Definition)) return true; // relict_ark: a species of an earlier period, anywhere
             return (Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, c)) || (Has(g.Owner, IceFortress) && g.Layer != MapLayer.Sky && PolarSea(c))
-                || (Has(g.Owner, RedBeds) && !c.IsWater && Dry(c)) || (Has(g.Owner, AmazonRivers) && OnRiver(g, c));
+                || (Has(g.Owner, RedBeds) && !c.IsWater && Dry(c)) || (Has(g.Owner, AmazonRivers) && OnRiver(g, c))
+                || (Has(g.Owner, MammothSteppe) && OnTundra(g, c)) || (Has(g.Owner, OldRedSandstone) && InLake(g, c));
         }
 
-        // amazon_rivers: more actions on a turn its group begins on a river (ColonyGroup.BeginTurn)
-        public const int RiverMoves = 2;
-        public static int StartMoves(ColonyGroup g) =>
-            g?.Owner != null && g.Cell != null && Has(g.Owner, AmazonRivers) && OnRiver(g, g.Cell) ? RiverMoves : 0;
+        // amazon_rivers, mammoth_steppe: more actions on a turn its group begins on a river, on tundra (ColonyGroup.BeginTurn)
+        public const int RiverMoves = 2, TundraMoves = 2;
+        public static int StartMoves(ColonyGroup g)
+        {
+            if (g?.Owner == null || g.Cell == null) return 0;
+            if (Has(g.Owner, AmazonRivers) && OnRiver(g, g.Cell)) return RiverMoves;
+            if (Has(g.Owner, MammothSteppe) && OnTundra(g, g.Cell)) return TundraMoves;
+            return 0;
+        }
         // on the ground by a river, not over it in the sky or under it in the ground
         private static bool OnRiver(ColonyGroup g, HexCell c) => g.Layer == MapLayer.Surface && c.HasRiver;
+        // in fresh water or on a lakebed, not in the sky over it
+        private static bool InLake(ColonyGroup g, HexCell c) =>
+            g.Layer != MapLayer.Sky && c.Terrain != null && (c.Terrain.kind == TerrainKind.FreshWater || c.Under == UnderKind.Lakebed);
+        // on the ground of tundra, not in the sky over it or under it in the ground
+        private static bool OnTundra(ColonyGroup g, HexCell c) => g.Layer == MapLayer.Surface && c.Terrain != null && c.Terrain.kind == TerrainKind.Tundra;
 
         // rhynie_chert: once a player's species has evolved this turn, its further evolutions that
         // turn cost no EP (EvolutionManager.EvolveCostFor). Kept with the milestones, so a save keeps it.
@@ -269,31 +281,6 @@ namespace NaturalHistory.World
         public static bool Relict(int player, string species) =>
             Relict(PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == player), GameDataLoader.GetSpecies(species));
 
-        // wegeners_map: when a new period begins, each tile the player had explored stays known with
-        // this chance, rather than going back under the cloud (FogOfWar)
-        public const float KeptMap = 0.5f;
-        public static bool KeepsHalfMap(Player player) => Has(player, WegenersMap);
-
-        // iapetus_suture: when a new period begins, the cradle of each other player `player` has met
-        // stays known, with CradleRange rings round it (FogOfWar). Met: for the human, the "#met:"
-        // milestone (ProgressionManager); for a computer player, that it had explored the cradle
-        public const int CradleRange = 2;
-        public static IEnumerable<HexCell> MetCradles(Player player, System.Func<HexCell, bool> explored)
-        {
-            var grid = HexGrid.Instance;
-            var players = PlayerManager.Instance != null ? PlayerManager.Instance.Players : null;
-            if (player == null || grid == null || players == null || !Has(player, KnownCradles)) yield break;
-            foreach (var other in players)
-            {
-                var cradle = other.StartCell;
-                if (other.Index == player.Index || cradle == null) continue;
-                bool met = player.IsHuman ? ProgressionManager.Instance != null && ProgressionManager.Instance.Discovered.Contains("#met:" + other.Index)
-                                          : explored(cradle);
-                if (!met) continue;
-                foreach (var c in grid.GetCellsInRange(cradle, CradleRange)) yield return c;
-            }
-        }
-
         // messinian_crisis: wrecking another player's biowork, or razing a biowork or habitat center
         // taken from another player, on `cell`, brings a random gift as meeting a new rival does
         // (Discoveries.RivalGift; a computer player, who has no such gifts, its EP: Bioworks, TerritoryManager.Raze)
@@ -319,6 +306,8 @@ namespace NaturalHistory.World
 
         private static float Temperature(HexCell cell) => ClimateSystem.Instance != null ? ClimateSystem.Instance.Get(cell).TemperatureC : 14f;
         private static bool Salt(HexCell cell) => cell.Terrain != null && cell.Terrain.kind == TerrainKind.SaltWater;
+        // land next to water, or water next to land
+        private static bool Coastal(HexCell cell) => Neighbors(cell).Any(n => n.IsWater != cell.IsWater);
         private static bool ShallowSeabed(HexCell cell) => cell.IsWater && cell.Under == UnderKind.Seabed;
         // as HexGrid judges dry country
         private static bool Dry(HexCell cell) => cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
@@ -429,8 +418,8 @@ namespace NaturalHistory.World
 
         // ---------- EP ----------
 
-        // EP a turn: drifter (DriftIncome), terrane_assembly (1 for each other player whose territory
-        // borders it, up to 2; both grown with the periods like the prices), gondwana_assembly (AssemblyShare more of what
+        // EP a turn: drifter (DriftIncome), terrane_assembly (1 for each of its groups and each other
+        // player whose territory that group touches, no cap: Touching; both grown with the periods like the prices), gondwana_assembly (AssemblyShare more of what
         // each habitat center brings, TerritoryManager.Income) and great_interchange (1 for each other
         // player's group in its territory, grown with the periods)
         public static int Income(Player player)
@@ -442,11 +431,32 @@ namespace NaturalHistory.World
             if (terrane <= 0f && gondwana <= 0f && drift <= 0f && interchange <= 0f) return 0;
             int ep = 0;
             if (drift > 0f) ep += Mathf.RoundToInt(drift * DriftIncome * EpCosts.Factor);
-            if (terrane > 0f) ep += Mathf.RoundToInt(terrane * Mathf.Min(TerritoryOf(player).borders, 2) * EpCosts.Factor);
+            if (terrane > 0f) ep += Mathf.RoundToInt(terrane * Touching(player) * EpCosts.Factor);
             if (gondwana > 0f && TerritoryManager.Instance != null)
                 ep += Mathf.RoundToInt(gondwana * AssemblyShare * TerritoryManager.Instance.Income(player));
             if (interchange > 0f) ep += Mathf.RoundToInt(interchange * Visitors(player) * EpCosts.Factor);
             return ep;
+        }
+
+        // terrane_assembly: for each of the player's groups, the other players whose territory lies on
+        // its tile or a tile next to it (in the layer the group holds there), each player once a group
+        private static int Touching(Player player)
+        {
+            var colonies = SpeciesColonies.Instance;
+            var territory = TerritoryManager.Instance;
+            var grid = HexGrid.Instance;
+            if (colonies == null || territory == null || grid == null) return 0;
+            int n = 0;
+            var others = new HashSet<int>();
+            foreach (var g in colonies.Groups)
+            {
+                if (g?.Cell == null || g.Owner == null || g.Owner.Index != player.Index) continue;
+                others.Clear();
+                foreach (var c in grid.GetNeighbors(g.Cell).Append(g.Cell))
+                    if (c != null && territory.OwnerOf(g, c) is { } holder && holder.Index != player.Index) others.Add(holder.Index);
+                n += others.Count;
+            }
+            return n;
         }
 
         // great_interchange: other players' groups in the player's territory (in the layer each stands in)
@@ -743,6 +753,10 @@ namespace NaturalHistory.World
             GiveRandomItems(g.Owner, g.Definition.id, DisasterItems, DisasterItems, 0, Loc.T(NameOf(g.Owner, DisasterForms)));
             ProgressionManager.Instance?.FirstTime(FreeEvolvingKey(g.Owner.Index, CurrentTurn));
         }
+
+        // island_radiation: evolving `g` costs no EP while it stands on a small island (SmallIsland tiles of land at most)
+        public static bool IslandEvolving(ColonyGroup g) =>
+            g?.Owner != null && g.Cell != null && g.Cell.Terrain != null && !g.Cell.IsWater && Has(g.Owner, IslandRadiation) && LandMass(g.Cell) <= SmallIsland;
 
         // Whether evolving costs `player` no EP this turn (putorana_plateau)
         public static bool FreeEvolving(int player) =>

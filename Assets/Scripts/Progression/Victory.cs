@@ -57,7 +57,7 @@ namespace NaturalHistory.Progression
     //   - Total Dominion: the player holds the cradle of every other player (TerritoryManager.CradleOf);
     //   - Living Wonders: the player has brought about WondersToWin biological wonders;
     //   - Whole Earth: every tile explored in every layer (FogOfWar: the human's fog, and what each
-    //     computer player has explored); a new period puts all out of sight back under the cloud.
+    //     computer player has explored), kept from one period to the next.
     // The first to get there wins: the game says so once, and it can be played on.
     public class Victory : MonoBehaviour
     {

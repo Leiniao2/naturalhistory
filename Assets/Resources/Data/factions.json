@@ -56,7 +56,7 @@
         {
           "id": "mammoth_steppe",
           "name": "Permafrost Plains",
-          "description": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
+          "description": "On the ground of tundra tiles (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
           "early": false
         },
         {
@@ -471,7 +471,7 @@
         {
           "id": "island_radiation",
           "name": "Island Radiation",
-          "description": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
+          "description": "On small islands (12 tiles or fewer), evolving costs no EP.",
           "early": false
         }
       ]
@@ -873,7 +873,7 @@
         {
           "id": "terrane_assembly",
           "name": "Terrane Assembly",
-          "description": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
+          "description": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
           "early": false
         }
       ]
@@ -940,8 +940,8 @@
         {
           "id": "wegeners_map",
           "name": "Wegener's Map",
-          "description": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
-          "early": false
+          "description": "On the coast (land next to water, or water next to land): your animals see 1 tile further.",
+          "early": true
         }
       ]
     },
@@ -995,7 +995,7 @@
         {
           "id": "old_red_sandstone",
           "name": "Old Red Sandstone",
-          "description": "In fresh water and on lake beds: +10% attack.",
+          "description": "On lakes and lake beds: no EP upkeep, and +20% attack.",
           "early": true
         },
         {
@@ -1402,8 +1402,8 @@
         {
           "id": "iapetus_suture",
           "name": "Iapetus Suture",
-          "description": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
-          "early": false
+          "description": "In salt water (at the surface or on the seabed), a group that starts its turn there has 1 more action.",
+          "early": true
         }
       ]
     },

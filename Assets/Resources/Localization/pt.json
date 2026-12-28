@@ -17190,7 +17190,7 @@
   },
   {
    "k": "FreshWater",
-   "v": "Água doce"
+   "v": "Lago"
   },
   {
    "k": "Freshwater green algae",
@@ -33741,8 +33741,8 @@
    "v": "Precisa viver no mar"
   },
   {
-   "k": "Needs to live in fresh water or wetlands",
-   "v": "Precisa viver em água doce ou pântanos"
+   "k": "Needs to live in lakes or wetlands",
+   "v": "Precisa viver em lagos ou áreas úmidas"
   },
   {
    "k": "Needs to live on land",
@@ -39417,8 +39417,8 @@
    "v": "Recuperar-se de um ferimento grave {0} vezes"
   },
   {
-   "k": "in fresh water or wetlands",
-   "v": "em água doce ou áreas úmidas"
+   "k": "in lakes or wetlands",
+   "v": "em lagos ou áreas úmidas"
   },
   {
    "k": "in the cold",
@@ -41453,12 +41453,12 @@
    "v": "Há quatro formas de vencer. Sabedoria suprema: evoluir o Homo sapiens. Domínio total: ter o berço de cada rival. Maravilhas da vida: realizar dez maravilhas biológicas. Terra inteira: explorar todas as casas de todas as camadas. Vence quem chegar primeiro, e a partida pode continuar."
   },
   {
-   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
-   "v": "Terra inteira conta a superfície, o céu e a camada abaixo deles. Cada novo período cobre de nuvens todas as casas fora da sua vista, então o que já foi explorado precisa ser explorado de novo."
+   "k": "Whole Earth counts the surface and the sky and the layer under them. What you have explored stays explored from one period to the next.",
+   "v": "Terra inteira conta a superfície, o céu e a camada abaixo deles. O que você explorou continua explorado de um período para o outro."
   },
   {
-   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
-   "v": "Quando começa um novo período, todas as casas fora da sua vista voltam para baixo das nuvens: o mundo mudou nos milhões de anos que se passaram."
+   "k": "When a new period begins, what you have explored stays explored, though who lives there may have changed.",
+   "v": "Quando começa um novo período, o que você explorou continua explorado, embora quem vive lá possa ter mudado."
   },
   {
    "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
@@ -41489,8 +41489,8 @@
    "v": "Quatro formas de vencer: evoluir o Homo sapiens, ter o berço de cada rival, realizar dez maravilhas biológicas ou explorar todas as casas de todas as camadas."
   },
   {
-   "k": "Each new period puts every tile out of your sight back under cloud.",
-   "v": "Cada novo período cobre de nuvens todas as casas fora da sua vista."
+   "k": "What you have explored stays explored from one period to the next.",
+   "v": "O que você explorou continua explorado de um período para o outro."
   },
   {
    "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
@@ -41509,8 +41509,8 @@
    "v": "Os jogadores controlados pelo computador também buscam essas vitórias: evoluem rumo ao Homo sapiens, atacam os berços dos rivais, constroem visando às maravilhas e exploram o mundo. O Homo sapiens descende do neandertal, e só conta evoluí-lo: um grupo tomado, domesticado ou trazido de volta não conta."
   },
   {
-   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
-   "v": "A exploração de cada jogador controlado pelo computador é registrada da mesma forma, pelo que seus animais e território veem, e esquecida da mesma forma a cada novo período."
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see.",
+   "v": "A exploração de cada jogador do computador é registrada do mesmo jeito, a partir do que seus animais e seu território veem."
   },
   {
    "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
@@ -42385,12 +42385,12 @@
    "v": "Uma vez por período, trazer uma espécie de volta com «Reaparecer» não custa EP."
   },
   {
-   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
-   "v": "Quando começa um novo período, metade das casas exploradas, ao acaso, continua conhecida em vez de voltar para baixo das nuvens."
+   "k": "On the coast (land next to water, or water next to land): your animals see 1 tile further.",
+   "v": "No litoral (terra junto à água, ou água junto à terra): os teus animais veem 1 casa mais longe."
   },
   {
-   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
-   "v": "Quando começa um novo período, o berço de cada rival que você encontrou, e os dois anéis de casas ao redor, continuam conhecidos."
+   "k": "In salt water (at the surface or on the seabed), a group that starts its turn there has 1 more action.",
+   "v": "Em água salgada (na superfície ou no fundo do mar), um grupo que começa o turno ali tem 1 ação a mais."
   },
   {
    "k": "On {0}: {1}",
@@ -42497,8 +42497,8 @@
    "v": "As arquiamebas vivem em lugares pobres em oxigênio e perderam suas mitocôndrias."
   },
   {
-   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
-   "v": "Em terra com média abaixo de 5 °C: 15% menos dano sofrido, 30% menos PV perdido pela fome."
+   "k": "On the ground of tundra tiles (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "No solo de casas de tundra (não no ar nem no subsolo): sem manutenção de EP, e um grupo que começa o turno ali tem 2 ações a mais."
   },
   {
    "k": "Silk Road Corridor",
@@ -42541,8 +42541,8 @@
    "v": "Radiação insular"
   },
   {
-   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
-   "v": "Em ilhas pequenas (12 casas ou menos), evoluir custa 15% menos EP."
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP.",
+   "v": "Em ilhas pequenas (12 casas ou menos), evoluir não custa EP."
   },
   {
    "k": "Southern Ocean Upwelling",
@@ -42593,8 +42593,8 @@
    "v": "Acreção de terrenos"
   },
   {
-   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
-   "v": "+1 EP por turno para cada outro jogador cujo território faz fronteira com o seu (até +2) (os EP crescem com o período, como toda recompensa)."
+   "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
+   "v": "+1 EP por turno para cada um dos teus grupos e cada outro jogador cujo território ele toque (na sua casa ou ao lado), sem limite (os EP crescem com o período, como toda recompensa)."
   },
   {
    "k": "Continental Jigsaw",
@@ -42617,8 +42617,8 @@
    "v": "Arenito Vermelho Antigo"
   },
   {
-   "k": "In fresh water and on lake beds: +10% attack.",
-   "v": "Em água doce e no fundo de lagos: +10% de ataque."
+   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
+   "v": "Em lagos e nos seus leitos: sem manutenção de EP, e +20% de ataque."
   },
   {
    "k": "Recovery Pioneers",
@@ -43113,8 +43113,8 @@
    "v": "Realizada por {0}"
   },
   {
-   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
-   "v": "Explore todas as casas de todas as camadas: a superfície e o céu, e o mundo abaixo do nível do mar. O que seus animais e seu território veem fica explorado; um novo período volta a cobrir de nuvens tudo o que está fora de vista."
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored, and stays explored from one period to the next.",
+   "v": "Explore cada casa de cada camada: a superfície e o céu, e o mundo abaixo do nível do mar. O que seus animais e seu território veem fica explorado, e continua assim de um período para o outro."
   },
   {
    "k": "{0}% of the world explored",

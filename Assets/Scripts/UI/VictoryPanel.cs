@@ -234,7 +234,7 @@ namespace NaturalHistory.UI
         // Whole Earth: every tile explored in every layer
         private void Panorama(Player human)
         {
-            how.text = Loc.T("Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.");
+            how.text = Loc.T("Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored, and stays explored from one period to the next.");
             float share = Victory.ExploredShare(human);
             Bar(Loc.F("{0}% of the world explored", Mathf.FloorToInt(share * 100f)), share);
             Rivals(p => Loc.F("{0}%", Mathf.FloorToInt(Victory.ExploredShare(p) * 100f)));

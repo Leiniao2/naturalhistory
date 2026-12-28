@@ -17294,7 +17294,7 @@
   },
   {
    "k": "FreshWater",
-   "v": "淡水"
+   "v": "湖泊"
   },
   {
    "k": "Freshwater green algae",
@@ -30629,8 +30629,8 @@
    "v": "猛犸草原"
   },
   {
-   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
-   "v": "在均温低于 5 °C 的陆地：受到伤害 −15%，饥饿损失 −30%。"
+   "k": "On the ground of tundra tiles (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "在苔原格的地面上（空中和地下不算）：不消耗 EP 维护费，从那里开始回合的族群行动 +2。"
   },
   {
    "k": "Silk Road Corridor",
@@ -30717,8 +30717,8 @@
    "v": "岛屿辐射"
   },
   {
-   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
-   "v": "在不超过 12 格的小岛上，进化消耗的 EP −15%。"
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP.",
+   "v": "在不超过 12 格的小岛上，进化不消耗 EP。"
   },
   {
    "k": "Southern Ocean Upwelling",
@@ -30797,8 +30797,8 @@
    "v": "地块拼合"
   },
   {
-   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
-   "v": "每与一个其他玩家的领地接壤，每回合 +1 EP（最多 +2）（EP 随时代增长，与其他奖励相同）。"
+   "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
+   "v": "你的每群动物每与一个其他玩家的领地接壤（所在格或相邻格），每回合 +1 EP，不设上限（EP 随时代增长，与其他奖励相同）。"
   },
   {
    "k": "Continental Jigsaw",
@@ -30829,8 +30829,8 @@
    "v": "老红砂岩"
   },
   {
-   "k": "In fresh water and on lake beds: +10% attack.",
-   "v": "在淡水和湖床：攻击 +10%。"
+   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
+   "v": "在湖泊和湖床上：不消耗 EP 维护费，攻击 +20%。"
   },
   {
    "k": "Landfall Pioneers",
@@ -38333,8 +38333,8 @@
    "v": "需生活在海中"
   },
   {
-   "k": "Needs to live in fresh water or wetlands",
-   "v": "需生活在淡水或湿地"
+   "k": "Needs to live in lakes or wetlands",
+   "v": "需生活在湖泊或湿地"
   },
   {
    "k": "Needs to live on land",
@@ -43773,8 +43773,8 @@
    "v": "重伤时休养 {0} 次"
   },
   {
-   "k": "in fresh water or wetlands",
-   "v": "在淡水或湿地"
+   "k": "in lakes or wetlands",
+   "v": "在湖泊或湿地"
   },
   {
    "k": "in the cold",
@@ -46053,12 +46053,12 @@
    "v": "共有四种胜利方式。至高智慧：进化出智人。终极统治：占领所有对手的摇篮。唯美生命：触发十个生物奇观。全景地球：探索所有层的全部地块。最先达成者获胜，之后仍可继续游戏。"
   },
   {
-   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
-   "v": "全景地球统计地表、天空和其下的一层。每进入新的时代，所有在你视野外的地块都会重新被迷雾覆盖，已探索过的地方需要重新探索。"
+   "k": "Whole Earth counts the surface and the sky and the layer under them. What you have explored stays explored from one period to the next.",
+   "v": "全景地球统计地表、天空和其下的一层。已探索的地方在进入新时代后仍保持已探索。"
   },
   {
-   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
-   "v": "新时代开始时，所有在你视野外的地块都会重新被迷雾覆盖：其间的数百万年里，世界已经改变。"
+   "k": "When a new period begins, what you have explored stays explored, though who lives there may have changed.",
+   "v": "进入新时代时，已探索的地块仍保持已探索，只是那里住着的动物可能已经变了。"
   },
   {
    "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
@@ -46089,8 +46089,8 @@
    "v": "四种胜利方式：进化出智人、占领所有对手的摇篮、触发十个生物奇观，或探索所有层的全部地块。"
   },
   {
-   "k": "Each new period puts every tile out of your sight back under cloud.",
-   "v": "每进入新的时代，所有在你视野外的地块都会重新被迷雾覆盖。"
+   "k": "What you have explored stays explored from one period to the next.",
+   "v": "已探索的地块在进入新时代后仍保持已探索。"
   },
   {
    "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
@@ -46109,8 +46109,8 @@
    "v": "电脑玩家也会追求这些胜利：它们朝智人演化、袭击对手的摇篮、为奇观建造生物工事，并探索世界。智人由尼安德特人演化而来，而且只有亲自演化出智人才算数：接管、驯服或带回的族群都不算。"
   },
   {
-   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
-   "v": "每个电脑玩家的探索也以同样方式记录：依据其动物和领地所见，并同样在每个新时代被遗忘。"
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see.",
+   "v": "每个电脑玩家的探索也以同样方式记录，来自其动物和领地所见。"
   },
   {
    "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
@@ -46909,12 +46909,12 @@
    "v": "每个时代一次，用“再现”召回物种不花 EP。"
   },
   {
-   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
-   "v": "进入新时代时，你已探索的地块会随机保留一半，不会全部重新被云雾覆盖。"
+   "k": "On the coast (land next to water, or water next to land): your animals see 1 tile further.",
+   "v": "在海岸（临水的陆地，或临陆的水域）：你的动物视野 +1。"
   },
   {
-   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
-   "v": "进入新时代时，你遇到过的每个对手的摇篮及其周围两圈地块仍然保持已探索。"
+   "k": "In salt water (at the surface or on the seabed), a group that starts its turn there has 1 more action.",
+   "v": "在盐水中（水面或海床）：从那里开始回合的族群行动 +1。"
   },
   {
    "k": "On {0}: {1}",
@@ -47053,8 +47053,8 @@
    "v": "已被 {0} 达成"
   },
   {
-   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
-   "v": "探索所有层的每一个地块：地表与天空，以及海平面以下的世界。你的动物和领地能看到的地方即算已探索；进入新时代时，所有视野之外的地方会重新被云雾覆盖。"
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored, and stays explored from one period to the next.",
+   "v": "探索每一层的每个地块：地表、天空，以及海平面以下的世界。你的动物和领地所见即为已探索，并在进入新时代后保持已探索。"
   },
   {
    "k": "{0}% of the world explored",

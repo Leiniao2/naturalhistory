@@ -123,7 +123,7 @@ namespace NaturalHistory.UI
             "Eight coral reefs of yours side by side, each with a coral group of yours on it, make the Great Barrier Reef, one of the biological wonders.",
             "Five groups of fireflies that flash in sync, on tiles side by side, make the Great Smoky Mountains Fireflies; ten biological wonders win the game.",
             "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
-            "Each new period puts every tile out of your sight back under cloud.",
+            "What you have explored stays explored from one period to the next.",
             "A player can hold 12 species at once at the start, and one more for each period that passes.",
             "At your species limit, a group you would take over scatters instead of joining you.",
             "The computer players race you to every way of winning.",

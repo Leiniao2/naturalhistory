@@ -17182,7 +17182,7 @@
   },
   {
    "k": "FreshWater",
-   "v": "淡水"
+   "v": "湖"
   },
   {
    "k": "Freshwater green algae",
@@ -36417,8 +36417,8 @@
    "v": "海で暮らす必要がある"
   },
   {
-   "k": "Needs to live in fresh water or wetlands",
-   "v": "淡水か湿地で暮らす必要がある"
+   "k": "Needs to live in lakes or wetlands",
+   "v": "湖か湿地に住む必要がある"
   },
   {
    "k": "Needs to live on land",
@@ -41765,8 +41765,8 @@
    "v": "深手を休んで癒す（{0}回）"
   },
   {
-   "k": "in fresh water or wetlands",
-   "v": "淡水か湿地で"
+   "k": "in lakes or wetlands",
+   "v": "湖か湿地で"
   },
   {
    "k": "in the cold",
@@ -43685,12 +43685,12 @@
    "v": "勝ち方は4つ。至高の知恵：ホモ・サピエンスに進化する。完全なる支配：全ライバルの揺りかごを保持する。生命の奇観：生物の奇観を10個実現する。全景の地球：全層の全マスを探索する。最初に達成した者が勝ち、そのあとも遊び続けられます。"
   },
   {
-   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
-   "v": "全景の地球は地表と空、その下の層を数えます。新しい時代になるたびに視界外のマスはすべて雲の下に戻るので、探索済みの場所も探索し直しです。"
+   "k": "Whole Earth counts the surface and the sky and the layer under them. What you have explored stays explored from one period to the next.",
+   "v": "全景の地球は地表と空、その下の層を数えます。探索済みの場所は、新しい時代になっても探索済みのままです。"
   },
   {
-   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
-   "v": "新しい時代が始まると、視界外のマスはすべて雲の下に戻ります。その間の何百万年で世界は変わったのです。"
+   "k": "When a new period begins, what you have explored stays explored, though who lives there may have changed.",
+   "v": "新しい時代になっても探索済みのマスは探索済みのままですが、そこに住む動物は変わっているかもしれません。"
   },
   {
    "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
@@ -43721,8 +43721,8 @@
    "v": "勝ち方は4つ：ホモ・サピエンスに進化する、全ライバルの揺りかごを保持する、生物の奇観を10個実現する、全層の全マスを探索する。"
   },
   {
-   "k": "Each new period puts every tile out of your sight back under cloud.",
-   "v": "新しい時代になるたびに、視界外のマスはすべて雲の下に戻ります。"
+   "k": "What you have explored stays explored from one period to the next.",
+   "v": "探索済みのマスは、新しい時代になっても探索済みのままです。"
   },
   {
    "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
@@ -43741,8 +43741,8 @@
    "v": "コンピュータープレイヤーもこれらを目指す：現生人類へ向けて進化し、ライバルの揺りかごを襲い、驚異に向けて生物構造物を築き、世界を探検する。現生人類はネアンデルタール人から進化し、自ら進化させた場合だけが数えられる。乗っ取った群れ、飼いならした群れ、連れ戻した群れは数えない。"
   },
   {
-   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
-   "v": "各コンピュータープレイヤーの探検も同じように記録される。その動物と領土から見えたものによって記録され、新しい時代ごとに同じように忘れられる。"
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see.",
+   "v": "各コンピュータープレイヤーの探索も同じように、その動物と領土が見たものから記録されます。"
   },
   {
    "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
@@ -44597,12 +44597,12 @@
    "v": "各時代に一度、「再出現」で種を呼び戻すのに EP がかからない。"
   },
   {
-   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
-   "v": "新しい時代が始まると、探索済みのタイルのうちランダムな半分が雲に戻らず既知のまま残る。"
+   "k": "On the coast (land next to water, or water next to land): your animals see 1 tile further.",
+   "v": "海岸（水に接する陸地、または陸に接する水域）では、自分の動物は 1 マス遠くまで見える。"
   },
   {
-   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
-   "v": "新しい時代が始まっても、出会ったことのある全てのライバルの揺りかごと、その周囲 2 リングのタイルは既知のまま残る。"
+   "k": "In salt water (at the surface or on the seabed), a group that starts its turn there has 1 more action.",
+   "v": "塩水（水面または海底）では、そこでターンを始めた群れは行動 +1。"
   },
   {
    "k": "On {0}: {1}",
@@ -46557,8 +46557,8 @@
    "v": "アーケアメーバは酸素の乏しい場所に住み、ミトコンドリアを失っている。"
   },
   {
-   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
-   "v": "平均気温 5 °C 未満の陸地で：受けるダメージ −15%、飢えによる HP 損失 −30%。"
+   "k": "On the ground of tundra tiles (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "ツンドラのタイルの地上（空中と地下は除く）：EP 維持費なし、そこでターンを始めた群れは行動 +2。"
   },
   {
    "k": "Every group heals 5% HP each turn, even after acting.",
@@ -46573,8 +46573,8 @@
    "v": "繁殖で生まれた群れを 2 マス先まで、水のマス 1 つを越えて置ける。"
   },
   {
-   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
-   "v": "小さな島（12 マス以下）では、進化に必要な EP が 15% 減る。"
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP.",
+   "v": "小さな島（12 マス以下）では、進化に EP がかからない。"
   },
   {
    "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
@@ -46589,8 +46589,8 @@
    "v": "新しい時代が始まると、すべての群れが HP を 50% 回復する。"
   },
   {
-   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
-   "v": "自分の領地と接している他プレイヤー 1 人につき毎ターン +1 EP（最大 +2）（EP は他の報酬と同じく時代とともに増える）。"
+   "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
+   "v": "自分の群れ 1 つにつき、接している他プレイヤーの領土（いるマスか隣のマス）1 つごとに毎ターン +1 EP、上限なし（EP は他の報酬と同じく時代とともに増える）。"
   },
   {
    "k": "10% less damage taken next to a friendly group.",
@@ -46601,8 +46601,8 @@
    "v": "生息地センターの中核が 7 マスから 19 マスに広がる。"
   },
   {
-   "k": "In fresh water and on lake beds: +10% attack.",
-   "v": "淡水と湖底で：攻撃 +10%。"
+   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
+   "v": "湖と湖底では：EP 維持費なし、攻撃 +20%。"
   },
   {
    "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
@@ -46889,8 +46889,8 @@
    "v": "{0}が実現済み"
   },
   {
-   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
-   "v": "すべての層の全マスを探索する：地表と空、そして海面下の世界。自分の動物と領土に見えている場所が探索済みになる。新しい時代になると、視界の外はすべて再び雲に覆われる。"
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored, and stays explored from one period to the next.",
+   "v": "すべての層のすべてのマスを探索する：地表と空、そして海面下の世界。自分の動物と領土が見たものが探索済みとなり、新しい時代になってもそのまま残ります。"
   },
   {
    "k": "{0}% of the world explored",

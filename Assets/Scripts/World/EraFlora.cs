@@ -124,7 +124,7 @@ namespace NaturalHistory.World
         public static string DisplayName(TerrainKind kind) => Loc.T(kind switch
         {
             TerrainKind.SaltWater    => "Ocean",
-            TerrainKind.FreshWater   => "Shallow water",
+            TerrainKind.FreshWater   => "Lake",
             TerrainKind.IceSheet     => "Ice sheet",
             TerrainKind.MicrobialMat => "Microbial mat",
             TerrainKind.FernPrairie  => "Fern prairie",

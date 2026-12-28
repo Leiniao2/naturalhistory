@@ -17190,7 +17190,7 @@
   },
   {
    "k": "FreshWater",
-   "v": "Süßwasser"
+   "v": "See"
   },
   {
    "k": "Freshwater green algae",
@@ -33397,8 +33397,8 @@
    "v": "Muss im Meer leben"
   },
   {
-   "k": "Needs to live in fresh water or wetlands",
-   "v": "Muss im Süßwasser oder Feuchtgebiet leben"
+   "k": "Needs to live in lakes or wetlands",
+   "v": "Muss in Seen oder Feuchtgebieten leben"
   },
   {
    "k": "Needs to live on land",
@@ -39077,8 +39077,8 @@
    "v": "Eine schwere Wunde {0}-mal ausruhen"
   },
   {
-   "k": "in fresh water or wetlands",
-   "v": "im Süßwasser oder in Feuchtgebieten"
+   "k": "in lakes or wetlands",
+   "v": "in Seen oder Feuchtgebieten"
   },
   {
    "k": "in the cold",
@@ -41113,12 +41113,12 @@
    "v": "Es gibt vier Wege zum Sieg. Höchste Weisheit: Homo sapiens entwickeln. Totale Herrschaft: die Wiege jedes Gegners halten. Wunder des Lebens: zehn biologische Wunder schaffen. Ganze Erde: jedes Feld in jeder Ebene erkunden. Wer zuerst so weit ist, gewinnt, und das Spiel kann weitergehen."
   },
   {
-   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
-   "v": "Ganze Erde zählt die Oberfläche, den Himmel und die Ebene darunter. Jedes neue Erdzeitalter legt jedes Feld außer Sicht wieder unter Wolken, sodass schon Erkundetes erneut erkundet werden muss."
+   "k": "Whole Earth counts the surface and the sky and the layer under them. What you have explored stays explored from one period to the next.",
+   "v": "Ganze Erde zählt die Oberfläche, den Himmel und die Ebene darunter. Was du erkundet hast, bleibt von einem Erdzeitalter zum nächsten erkundet."
   },
   {
-   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
-   "v": "Beginnt ein neues Erdzeitalter, liegt jedes Feld außer Sicht wieder unter Wolken: In den Jahrmillionen dazwischen hat sich die Welt verändert."
+   "k": "When a new period begins, what you have explored stays explored, though who lives there may have changed.",
+   "v": "Beginnt ein neues Erdzeitalter, bleibt Erkundetes erkundet, auch wenn dort inzwischen andere Tiere leben mögen."
   },
   {
    "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
@@ -41149,8 +41149,8 @@
    "v": "Vier Wege zum Sieg: Homo sapiens entwickeln, die Wiege jedes Gegners halten, zehn biologische Wunder schaffen oder jedes Feld in jeder Ebene erkunden."
   },
   {
-   "k": "Each new period puts every tile out of your sight back under cloud.",
-   "v": "Jedes neue Erdzeitalter legt jedes Feld außer Sicht wieder unter Wolken."
+   "k": "What you have explored stays explored from one period to the next.",
+   "v": "Was du erkundet hast, bleibt von einem Erdzeitalter zum nächsten erkundet."
   },
   {
    "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
@@ -41169,8 +41169,8 @@
    "v": "Auch die Computerspieler streben danach: Sie entwickeln sich zum Homo sapiens hin, überfallen die Wiegen ihrer Rivalen, bauen auf Wunder hin und erkunden die Welt. Homo sapiens geht aus dem Neandertaler hervor, und nur wer ihn selbst entwickelt, gewinnt so: eine übernommene, gezähmte oder zurückgeholte Gruppe zählt nicht."
   },
   {
-   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
-   "v": "Was jeder Computerspieler erkundet, wird ebenso festgehalten, nach dem, was seine Tiere und sein Gebiet sehen, und mit jeder neuen Periode ebenso vergessen."
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see.",
+   "v": "Das Erkunden jedes Computerspielers wird genauso festgehalten, aus dem, was seine Tiere und sein Territorium sehen."
   },
   {
    "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
@@ -42045,12 +42045,12 @@
    "v": "Einmal pro Zeitalter kostet das Zurückholen einer Art mit „Wiederauftauchen“ keine EP."
   },
   {
-   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
-   "v": "Beginnt ein neues Zeitalter, bleibt zufällig die Hälfte der erkundeten Felder bekannt, statt wieder unter die Wolken zu fallen."
+   "k": "On the coast (land next to water, or water next to land): your animals see 1 tile further.",
+   "v": "An der Küste (Land am Wasser oder Wasser am Land): Deine Tiere sehen 1 Feld weiter."
   },
   {
-   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
-   "v": "Beginnt ein neues Zeitalter, bleiben die Wiege jedes Rivalen, dem du begegnet bist, und die zwei Feldringe darum bekannt."
+   "k": "In salt water (at the surface or on the seabed), a group that starts its turn there has 1 more action.",
+   "v": "In Salzwasser (an der Oberfläche oder am Meeresboden) hat eine Gruppe, die ihren Zug dort beginnt, 1 Aktion mehr."
   },
   {
    "k": "On {0}: {1}",
@@ -42157,8 +42157,8 @@
    "v": "Archamoeben leben an sauerstoffarmen Orten und haben ihre Mitochondrien verloren."
   },
   {
-   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
-   "v": "An Land mit Durchschnitt unter 5 °C: 15 % weniger erlittener Schaden, 30 % weniger HP-Verlust durch Hunger."
+   "k": "On the ground of tundra tiles (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "Am Boden von Tundra-Feldern (nicht in der Luft oder unter der Erde): keine EP-Unterhaltskosten, und eine Gruppe, die ihren Zug dort beginnt, hat 2 Aktionen mehr."
   },
   {
    "k": "Silk Road Corridor",
@@ -42201,8 +42201,8 @@
    "v": "Inselradiation"
   },
   {
-   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
-   "v": "Auf kleinen Inseln (12 Felder oder weniger) kostet Entwickeln 15 % weniger EP."
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP.",
+   "v": "Auf kleinen Inseln (höchstens 12 Felder) kostet Entwickeln keine EP."
   },
   {
    "k": "Southern Ocean Upwelling",
@@ -42253,8 +42253,8 @@
    "v": "Terran-Akkretion"
   },
   {
-   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
-   "v": "+1 EP pro Zug für jeden anderen Spieler, dessen Gebiet an deines grenzt (bis zu +2) (EP wachsen wie jede Belohnung mit dem Zeitalter)."
+   "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
+   "v": "+1 EP pro Zug für jede deiner Gruppen und jeden anderen Spieler, dessen Territorium sie berührt (auf ihrem Feld oder daneben), ohne Obergrenze (EP wachsen wie jede Belohnung mit dem Erdzeitalter)."
   },
   {
    "k": "Continental Jigsaw",
@@ -42277,8 +42277,8 @@
    "v": "Old-Red-Sandstein"
   },
   {
-   "k": "In fresh water and on lake beds: +10% attack.",
-   "v": "In Süßwasser und auf Seeböden: +10 % Angriff."
+   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
+   "v": "In Seen und am Seegrund: keine EP-Unterhaltskosten und +20 % Angriff."
   },
   {
    "k": "Recovery Pioneers",
@@ -42773,8 +42773,8 @@
    "v": "Von {0} hervorgebracht"
   },
   {
-   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
-   "v": "Erkunde jedes Feld in jeder Ebene: die Oberfläche und den Himmel sowie die Welt unter dem Meeresspiegel. Was deine Tiere und dein Gebiet sehen, gilt als erkundet; ein neues Zeitalter legt alles außer Sicht wieder unter die Wolken."
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored, and stays explored from one period to the next.",
+   "v": "Erkunde jedes Feld in jeder Ebene: die Oberfläche und den Himmel und die Welt unter dem Meeresspiegel. Was deine Tiere und dein Territorium sehen, ist erkundet und bleibt es von einem Erdzeitalter zum nächsten."
   },
   {
    "k": "{0}% of the world explored",

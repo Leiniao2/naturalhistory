@@ -19,9 +19,9 @@ namespace NaturalHistory.UI
                 "There are four ways to win. Supreme Wisdom: evolve Homo sapiens. Total Dominion: hold the cradle of every rival. Living Wonders: bring about ten biological wonders. Whole Earth: explore every tile in every layer. The first to get there wins, and the game can be played on.",
                 "Biological wonders are life's great spectacles, from the first reefs to the river of hooves: eight coral reefs of yours side by side, each with a coral group of yours, make the Great Barrier Reef; five groups of synchronous fireflies on tiles side by side light up the Great Smoky Mountains. A wonder brought about stays yours for the game. Click your name in the list of players to see the wonders closest to hand and how far you are.",
                 "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
-                "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
+                "Whole Earth counts the surface and the sky and the layer under them. What you have explored stays explored from one period to the next.",
                 "The computer players aim for these too: they evolve toward Homo sapiens, raid their rivals' cradles, build toward wonders and explore the world. Homo sapiens comes from the Neanderthal, and only evolving it counts: a group taken over, tamed or brought back doesn't.",
-                "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
+                "Each computer player's exploring is kept the same way, from what its animals and territory see.",
             }),
             ("Getting started", "Starting a game", new[]
             {
@@ -63,7 +63,7 @@ namespace NaturalHistory.UI
                 "Each of your groups sees its own tile and two rings around it; big animals and fliers see further, and keen eyes, echolocation and electroreception add a ring. All of your territory is always in sight.",
                 "The surface and the sky share one sight; the layer under them, the underground and the seabed, has its own. An animal on the ground sees what flies over it, but not what is burrowing beneath it.",
                 "Tiles you have seen but can't see now are dimmed, and their animals are hidden: what you remember of a tile is its ground, not who lives there now. Tiles you have never seen lie under cloud.",
-                "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
+                "When a new period begins, what you have explored stays explored, though who lives there may have changed.",
             }),
             ("The map", "Terrain and habitats", new[]
             {

@@ -17182,7 +17182,7 @@
   },
   {
    "k": "FreshWater",
-   "v": "민물"
+   "v": "호수"
   },
   {
    "k": "Freshwater green algae",
@@ -34669,8 +34669,8 @@
    "v": "바다에 살아야 함"
   },
   {
-   "k": "Needs to live in fresh water or wetlands",
-   "v": "민물이나 습지에 살아야 함"
+   "k": "Needs to live in lakes or wetlands",
+   "v": "호수나 습지에 살아야 함"
   },
   {
    "k": "Needs to live on land",
@@ -40017,8 +40017,8 @@
    "v": "중상을 쉬어서 회복하기 {0}회"
   },
   {
-   "k": "in fresh water or wetlands",
-   "v": "민물이나 습지에서"
+   "k": "in lakes or wetlands",
+   "v": "호수나 습지에서"
   },
   {
    "k": "in the cold",
@@ -41937,12 +41937,12 @@
    "v": "승리 방법은 네 가지입니다. 지고의 지혜: 호모 사피엔스로 진화. 완전한 지배: 모든 경쟁자의 요람 차지. 생명의 경이: 생물 경이 10개 이루기. 온 지구: 모든 층의 모든 칸 탐험. 가장 먼저 달성한 쪽이 이기며, 그 뒤에도 계속 플레이할 수 있습니다."
   },
   {
-   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
-   "v": "온 지구는 지표와 하늘, 그 아래 층을 셉니다. 새 시대가 올 때마다 시야 밖의 모든 칸이 다시 구름에 덮이므로, 탐험했던 곳도 다시 탐험해야 합니다."
+   "k": "Whole Earth counts the surface and the sky and the layer under them. What you have explored stays explored from one period to the next.",
+   "v": "온 지구는 지표와 하늘, 그 아래 층을 셉니다. 탐험한 곳은 새 시대가 와도 탐험한 상태로 남습니다."
   },
   {
-   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
-   "v": "새 시대가 시작되면 시야 밖의 모든 칸이 다시 구름에 덮입니다: 그 사이 수백만 년 동안 세상이 달라졌기 때문입니다."
+   "k": "When a new period begins, what you have explored stays explored, though who lives there may have changed.",
+   "v": "새 시대가 와도 탐험한 칸은 탐험한 상태로 남지만, 그곳에 사는 동물은 바뀌었을 수 있습니다."
   },
   {
    "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
@@ -41973,8 +41973,8 @@
    "v": "승리 방법 네 가지: 호모 사피엔스로 진화, 모든 경쟁자의 요람 차지, 생물 경이 10개 이루기, 모든 층의 모든 칸 탐험."
   },
   {
-   "k": "Each new period puts every tile out of your sight back under cloud.",
-   "v": "새 시대가 올 때마다 시야 밖의 모든 칸이 다시 구름에 덮입니다."
+   "k": "What you have explored stays explored from one period to the next.",
+   "v": "탐험한 칸은 새 시대가 와도 탐험한 상태로 남습니다."
   },
   {
    "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
@@ -41993,8 +41993,8 @@
    "v": "컴퓨터 플레이어도 이 승리들을 노린다. 현생 인류를 향해 진화하고, 경쟁자의 요람을 습격하고, 경이를 향해 생물 구조물을 짓고, 세계를 탐험한다. 현생 인류는 네안데르탈인에서 진화하며, 직접 진화시킨 경우만 인정된다. 차지하거나 길들이거나 되찾은 무리는 인정되지 않는다."
   },
   {
-   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
-   "v": "각 컴퓨터 플레이어의 탐험도 같은 방식으로 기록된다. 그 동물과 영토가 보는 것으로 기록되고, 새 시대마다 같은 방식으로 잊힌다."
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see.",
+   "v": "각 컴퓨터 플레이어의 탐험도 같은 방식으로, 그 동물과 영토가 본 것으로 기록됩니다."
   },
   {
    "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
@@ -42849,12 +42849,12 @@
    "v": "시대마다 한 번, \"재출현\"으로 종을 되살리는 데 EP가 들지 않음."
   },
   {
-   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
-   "v": "새 시대가 시작되면 탐험한 타일 중 무작위로 절반이 구름에 다시 덮이지 않고 알려진 채로 남음."
+   "k": "On the coast (land next to water, or water next to land): your animals see 1 tile further.",
+   "v": "해안(물에 닿은 육지, 또는 육지에 닿은 물)에서: 내 동물은 1칸 더 멀리 본다."
   },
   {
-   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
-   "v": "새 시대가 시작되어도 만난 적 있는 모든 상대의 요람과 그 주변 두 겹의 타일은 알려진 채로 남음."
+   "k": "In salt water (at the surface or on the seabed), a group that starts its turn there has 1 more action.",
+   "v": "바닷물(수면 또는 해저)에서: 그곳에서 턴을 시작한 무리는 행동 +1."
   },
   {
    "k": "On {0}: {1}",
@@ -46517,8 +46517,8 @@
    "v": "아르카메바는 산소가 부족한 곳에 살며 미토콘드리아를 잃었다."
   },
   {
-   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
-   "v": "평균 기온 5 °C 미만의 육지에서: 받는 피해 −15%, 굶주림으로 잃는 HP −30%."
+   "k": "On the ground of tundra tiles (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "툰드라 타일의 지상(공중과 지하 제외): EP 유지비 없음, 그곳에서 턴을 시작한 무리는 행동 +2."
   },
   {
    "k": "Every group heals 5% HP each turn, even after acting.",
@@ -46533,8 +46533,8 @@
    "v": "번식으로 생긴 복제 무리를 최대 2칸 떨어진 곳에, 물 칸 하나를 건너서도 놓을 수 있다."
   },
   {
-   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
-   "v": "작은 섬(12칸 이하)에서 진화에 드는 EP −15%."
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP.",
+   "v": "작은 섬(12칸 이하)에서는 진화에 EP가 들지 않는다."
   },
   {
    "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
@@ -46549,8 +46549,8 @@
    "v": "새 시대가 시작될 때 모든 무리가 HP를 50% 회복한다."
   },
   {
-   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
-   "v": "내 영토와 맞닿은 다른 플레이어 하나마다 매 턴 +1 EP(최대 +2)(EP는 다른 보상과 마찬가지로 시대에 따라 증가)."
+   "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
+   "v": "내 무리 하나가 다른 플레이어의 영토(있는 칸이나 옆 칸)에 하나 닿을 때마다 턴마다 +1 EP, 상한 없음(EP는 다른 보상처럼 시대에 따라 늘어난다)."
   },
   {
    "k": "10% less damage taken next to a friendly group.",
@@ -46561,8 +46561,8 @@
    "v": "서식지 중심의 핵심 구역이 7칸에서 19칸으로 늘어난다."
   },
   {
-   "k": "In fresh water and on lake beds: +10% attack.",
-   "v": "민물과 호수 바닥에서: 공격 +10%."
+   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
+   "v": "호수와 호수 바닥에서: EP 유지비 없음, 공격 +20%."
   },
   {
    "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
@@ -46849,8 +46849,8 @@
    "v": "{0}이(가) 이룸"
   },
   {
-   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
-   "v": "모든 층의 모든 칸을 탐험한다: 지표와 하늘, 그리고 해수면 아래의 세계. 내 동물과 영토가 보는 곳이 탐험된다. 새 시대가 오면 시야 밖의 모든 곳이 다시 구름에 덮인다."
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored, and stays explored from one period to the next.",
+   "v": "모든 층의 모든 칸을 탐험하세요: 지표와 하늘, 그리고 해수면 아래의 세계. 내 동물과 영토가 본 곳은 탐험한 것이 되며, 새 시대가 와도 그대로 남습니다."
   },
   {
    "k": "{0}% of the world explored",

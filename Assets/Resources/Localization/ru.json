@@ -17182,7 +17182,7 @@
   },
   {
    "k": "FreshWater",
-   "v": "Пресная вода"
+   "v": "Озеро"
   },
   {
    "k": "Freshwater green algae",
@@ -35037,8 +35037,8 @@
    "v": "Должен жить в море"
   },
   {
-   "k": "Needs to live in fresh water or wetlands",
-   "v": "Должен жить в пресной воде или на болотах"
+   "k": "Needs to live in lakes or wetlands",
+   "v": "Должен жить в озёрах или на болотах"
   },
   {
    "k": "Needs to live on land",
@@ -40709,8 +40709,8 @@
    "v": "Отлежаться после тяжёлой раны {0} раз(а)"
   },
   {
-   "k": "in fresh water or wetlands",
-   "v": "в пресной воде или на болотах"
+   "k": "in lakes or wetlands",
+   "v": "в озёрах или на болотах"
   },
   {
    "k": "in the cold",
@@ -42629,12 +42629,12 @@
    "v": "Победить можно четырьмя путями. Высшая мудрость: вывести Homo sapiens. Полное господство: удерживать колыбель каждого соперника. Чудеса жизни: создать десять биологических чудес. Вся Земля: исследовать все клетки всех слоёв. Побеждает первый, кто этого добьётся, а игру можно продолжать."
   },
   {
-   "k": "Whole Earth counts the surface and the sky and the layer under them. Each new period puts every tile out of your sight back under cloud, so what you explored before has to be explored again.",
-   "v": "«Вся Земля» учитывает поверхность, небо и слой под ними. Каждый новый период снова скрывает под облаками все клетки вне вашего обзора, так что исследованное приходится исследовать заново."
+   "k": "Whole Earth counts the surface and the sky and the layer under them. What you have explored stays explored from one period to the next.",
+   "v": "«Вся Земля» учитывает поверхность, небо и слой под ними. Исследованное остаётся исследованным от одного периода к другому."
   },
   {
-   "k": "When a new period begins, every tile out of your sight goes back under cloud: the world has changed in the millions of years between.",
-   "v": "Когда начинается новый период, все клетки вне вашего обзора снова уходят под облака: за прошедшие миллионы лет мир изменился."
+   "k": "When a new period begins, what you have explored stays explored, though who lives there may have changed.",
+   "v": "Когда начинается новый период, исследованное остаётся исследованным, хотя живущие там могли смениться."
   },
   {
    "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
@@ -42665,8 +42665,8 @@
    "v": "Четыре пути к победе: вывести Homo sapiens, удерживать колыбель каждого соперника, создать десять биологических чудес или исследовать все клетки всех слоёв."
   },
   {
-   "k": "Each new period puts every tile out of your sight back under cloud.",
-   "v": "Каждый новый период снова скрывает под облаками все клетки вне вашего обзора."
+   "k": "What you have explored stays explored from one period to the next.",
+   "v": "Исследованное остаётся исследованным от одного периода к другому."
   },
   {
    "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
@@ -42685,8 +42685,8 @@
    "v": "Компьютерные игроки тоже стремятся к этим победам: эволюционируют к человеку разумному, нападают на колыбели соперников, строят ради чудес и исследуют мир. Человек разумный происходит от неандертальца, и засчитывается только его эволюция: захваченная, приручённая или возвращённая группа не в счёт."
   },
   {
-   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see, and is forgotten in the same way at each new period.",
-   "v": "Исследования каждого компьютерного игрока учитываются так же — по тому, что видят его животные и территория, — и так же забываются в каждом новом периоде."
+   "k": "Each computer player's exploring is kept the same way, from what its animals and territory see.",
+   "v": "Исследования каждого компьютерного игрока учитываются так же — по тому, что видят его животные и территория."
   },
   {
    "k": "The limit holds however a new species would come to you: at 30, a group your animal would take over by holding its tile scatters instead, and no group can be tamed or join you.",
@@ -43541,12 +43541,12 @@
    "v": "Раз в период возвращение вида через «Повторное появление» не стоит EP."
   },
   {
-   "k": "When a new period begins, half of the tiles you had explored, at random, stay known instead of going back under the cloud.",
-   "v": "С началом нового периода случайная половина разведанных клеток остаётся известной, а не скрывается снова под облаками."
+   "k": "On the coast (land next to water, or water next to land): your animals see 1 tile further.",
+   "v": "На побережье (суша у воды или вода у суши): ваши животные видят на 1 клетку дальше."
   },
   {
-   "k": "When a new period begins, the cradle of every rival you have met, and the two rings of tiles around it, stay known.",
-   "v": "С началом нового периода колыбель каждого встреченного соперника и два кольца клеток вокруг неё остаются известными."
+   "k": "In salt water (at the surface or on the seabed), a group that starts its turn there has 1 more action.",
+   "v": "В солёной воде (у поверхности или на морском дне) группа, начавшая там ход, получает +1 действие."
   },
   {
    "k": "On {0}: {1}",
@@ -43649,8 +43649,8 @@
    "v": "Архамёбы живут там, где мало кислорода, и утратили митохондрии."
   },
   {
-   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
-   "v": "На суше со средней температурой ниже 5 °C: получаемый урон −15%, потеря HP от голода −30%."
+   "k": "On the ground of tundra tiles (not in the sky or underground): no EP upkeep, and a group that starts its turn there has 2 more actions.",
+   "v": "На земле клеток тундры (не в воздухе и не под землёй): нет содержания в EP, а группа, начавшая там ход, получает +2 действия."
   },
   {
    "k": "Every group heals 5% HP each turn, even after acting.",
@@ -43665,8 +43665,8 @@
    "v": "Потомство можно разместить в пределах 2 клеток, через одну водную клетку."
   },
   {
-   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
-   "v": "На небольших островах (12 клеток или меньше) эволюция стоит на 15% меньше EP."
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP.",
+   "v": "На маленьких островах (не больше 12 клеток) эволюция не стоит EP."
   },
   {
    "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
@@ -43681,8 +43681,8 @@
    "v": "В начале каждого нового периода все группы восстанавливают 50% HP."
   },
   {
-   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
-   "v": "+1 EP за ход за каждого другого игрока, чья территория граничит с вашей (до +2) (EP растут с периодом, как любая награда)."
+   "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
+   "v": "+1 EP за ход за каждую вашу группу и каждого другого игрока, чьей территории она касается (на своей клетке или рядом), без ограничения (EP растут с периодом, как любая награда)."
   },
   {
    "k": "10% less damage taken next to a friendly group.",
@@ -43693,8 +43693,8 @@
    "v": "Ядро вашего центра обитания растёт с 7 до 19 клеток."
   },
   {
-   "k": "In fresh water and on lake beds: +10% attack.",
-   "v": "В пресной воде и на дне озёр: +10% к атаке."
+   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
+   "v": "В озёрах и на озёрном дне: нет содержания в EP и +20% к атаке."
   },
   {
    "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
@@ -46849,8 +46849,8 @@
    "v": "Создано: {0}"
   },
   {
-   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored; a new period puts everything out of sight back under the cloud.",
-   "v": "Исследуйте все клетки всех слоёв: поверхность и небо, а также мир ниже уровня моря. Всё, что видят ваши животные и ваша территория, считается исследованным; с новым периодом всё вне поля зрения снова скрывается под облаками."
+   "k": "Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored, and stays explored from one period to the next.",
+   "v": "Исследуйте каждую клетку каждого слоя: поверхность и небо, а также мир ниже уровня моря. То, что видят ваши животные и ваша территория, становится исследованным и остаётся таким от одного периода к другому."
   },
   {
    "k": "{0}% of the world explored",

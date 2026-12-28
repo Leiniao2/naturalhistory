@@ -153,7 +153,7 @@ namespace NaturalHistory.Progression
         private static readonly Dictionary<string, Context> Contexts = new()
         {
             ["water"]   = new("in water",                                   (d, _) => InWater(d),       (g, c, _, _) => c.IsWater),
-            ["fresh"]   = new("in fresh water or wetlands",                 (d, _) => Lives(d, "FreshWater", "Wetland"),
+            ["fresh"]   = new("in lakes or wetlands",                        (d, _) => Lives(d, "FreshWater", "Wetland"),
                               (g, c, _, _) => KindOf(c) is TerrainKind.FreshWater or TerrainKind.Wetland || c.HasRiver || c.Floodplain),
             ["land"]    = new("on land",                                    (d, _) => OnLand(d),        (g, c, _, _) => !c.IsWater),
             ["cold"]    = new("in the cold", (d, _) => InWater(d) || Lives(d, "Tundra", "IceSheet", "Mountain"),
