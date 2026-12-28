@@ -55,6 +55,7 @@ namespace NaturalHistory.Save
         public List<string> discoveries;        // grounds, plants and animals the human player has discovered (Progression/Discoveries); null in older saves              // each AI player's EP, by player index (Players/AiPlayers); null in older saves
         public string explored;                 // tiles the human player has explored on the surface and in the sky, a bit per tile (FogOfWar); null in older saves
         public string exploredUnder;            // ... and in the layer under sea level (FogOfWar); null in older saves, which explored both at once
+        public string exploredSky;              // ... and in the sky; null in older saves, whose sky saw with the surface
         public List<string> exploredByRivals;   // what each computer player has explored, "player:surface:under" (FogOfWar); null in older saves
         public List<BioworkSave> bioworks;      // reefs, mounds, nests… built (World/Bioworks); null in older saves
         public List<BurntSave> burnt;           // land a wildfire has burnt, and the turns until it grows back (World/BurntLand); null in older saves
@@ -306,6 +307,7 @@ namespace NaturalHistory.Save
             WildBirths.Instance?.Capture(data);
             data.explored = FogOfWar.Instance?.CaptureExplored();
             data.exploredUnder = FogOfWar.Instance?.CaptureExploredUnder();
+            data.exploredSky = FogOfWar.Instance?.CaptureExploredSky();
             data.exploredByRivals = FogOfWar.Instance?.CaptureRivals();
             data.bioworks = Bioworks.Instance?.Capture();
             data.burnt = BurntLand.Instance?.Capture();
@@ -360,7 +362,7 @@ namespace NaturalHistory.Save
             BurntLand.Instance?.Restore(data.burnt);   // and the burnt land
             StormTraces.Instance?.Restore(data.stormTraces); // and the snow or dust storms left on the plants
             MeteorCraters.Instance?.Restore(data.craters); // and the meteor craters
-            FogOfWar.Instance?.RestoreExplored(data.explored, data.exploredUnder);
+            FogOfWar.Instance?.RestoreExplored(data.explored, data.exploredUnder, data.exploredSky);
             FogOfWar.Instance?.RestoreRivals(data.exploredByRivals);
             TreeTasks.Instance?.Restore(data.treeTasks, data.turn); // the turn's own counts were in the save
             Victory.Instance?.Restore(data.wonders, data.winner);

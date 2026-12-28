@@ -17,11 +17,11 @@ namespace NaturalHistory.World
     // having changed in the millions of years between (some realm abilities keep some: Keep). Off in Safari Mode,
     // and before the game has begun (no animals or territory of yours yet): everything is in sight.
     //
-    // Each sight is kept apart: the surface and the sky share one (fliers look down on the ground,
-    // and the ground sees what flies over it), the layer under sea level has its own (Sight). A
-    // group sees only in its own layer's sight, and territory only in the layer it is held in, so
-    // your animals on land show you nothing of the burrows or the seabed below, nor those below
-    // anything above. Until the Silurian the sea's surface and seabed are one (Niches.HoldLayer),
+    // Each layer has its own sight (Sight): the surface, the layer under sea level and the sky. A
+    // group sees only in its own layer's sight (fliers look down on the ground too), and territory
+    // only in the layer it is held in, so your animals on land show you nothing of the burrows or the
+    // seabed below, nor of the sky above (black until your fliers go up), nor those below anything
+    // above. Until the Silurian the sea's surface and seabed are one (Niches.HoldLayer),
     // so on water what either sees is seen in both.
     //
     // Drawn by FogOfWarEffect (a screen pass over the camera, Shaders/FogOfWar) from a texture of
@@ -38,8 +38,8 @@ namespace NaturalHistory.World
 
         private const float RefreshEvery = 0.2f; // seconds
 
-        // By sight (Sight): [0] the surface and the sky, [1] the layer under sea level
-        private const int Sights = 2;
+        // By sight (Sight): [0] the surface, [1] the layer under sea level, [2] the sky
+        private const int Sights = 3;
         private bool[][,] explored, visible;
         private int width, height, mapSeed, shownSight = -1;
         private Texture2D texture;
@@ -122,8 +122,8 @@ namespace NaturalHistory.World
         public static bool IsVisible(HexCell cell, MapLayer layer) => !Active || Instance.Get(Instance.visible, cell, layer);
         public static bool IsExplored(HexCell cell, MapLayer layer) => !Active || Instance.Get(Instance.explored, cell, layer);
 
-        // The share of all tiles explored, over both sights (the surface and sky, and the layer under
-        // sea level): Victory's Whole Earth. 0 with the fog off (nothing is being explored).
+        // The share of all tiles explored, over the surface's and the under layer's sights (not the
+        // sky's): Victory's Whole Earth. 0 with the fog off (nothing is being explored).
         public static float ExploredShare() => ExploredShare(PlayerManager.Instance?.Human);
 
         // ... for any player: the human's from the fog, a computer player's from what it has explored
@@ -134,7 +134,7 @@ namespace NaturalHistory.World
             bool[][,] maps = player.IsHuman ? (f.active ? f.explored : null) : f.rivals.TryGetValue(player.Index, out var m) ? m : null;
             if (maps == null) return 0f;
             int seen = 0, all = 0;
-            for (int s = 0; s < Sights; s++)
+            for (int s = 0; s < 2; s++)
                 for (int r = 0; r < f.height; r++)
                 for (int q = 0; q < f.width; q++) { all++; if (maps[s][q, r]) seen++; }
             return all > 0 ? (float)seen / all : 0f;
@@ -205,15 +205,18 @@ namespace NaturalHistory.World
             foreach (var c in SightOf(g, grid))
             {
                 Mark(maps[sight], c);
-                if (oneSea && c.IsWater) Mark(maps[1 - sight], c);
+                if (sight == SkySight) Mark(maps[0], c); // fliers look down on the ground
+                else if (oneSea && c.IsWater) Mark(maps[1 - sight], c);
             }
         }
 
-        // Which sight a layer sees in: the surface and the sky share one, the layer under sea level has its own
-        private static int Sight(MapLayer layer) => layer == MapLayer.Under ? 1 : 0;
+        // Which sight a layer sees in: each its own
+        private const int SkySight = 2;
+        private static int Sight(MapLayer layer) => layer switch { MapLayer.Under => 1, MapLayer.Sky => SkySight, _ => 0 };
 
-        // Whether two layers see each other (the surface and the sky do; the layer under sea level only itself)
-        public static bool SameSight(MapLayer a, MapLayer b) => Sight(a) == Sight(b);
+        // Whether two layers see each other close up (Combat: through any colouring): the surface and the
+        // sky do; the layer under sea level only itself
+        public static bool SameSight(MapLayer a, MapLayer b) => (a == MapLayer.Under) == (b == MapLayer.Under);
 
         // Whether a group is in the human player's sight, in its own layer (whatever its colouring)
         public static bool InSight(ColonyGroup g) => g != null && IsVisible(g.Cell, g.Layer);
@@ -315,7 +318,8 @@ namespace NaturalHistory.World
                     if (g == null || g.Cell == null || g.Owner != human) continue;
                     anySource = true;
                     var map = next[Sight(g.Layer)]; // each group sees in its own layer's sight only
-                    foreach (var c in SightOf(g, grid)) Mark(map, c);
+                    bool flier = g.Layer == MapLayer.Sky; // ... fliers on the ground below too
+                    foreach (var c in SightOf(g, grid)) { Mark(map, c); if (flier) Mark(next[0], c); }
                 }
             if (human != null) foreach (var c in Bioworks.Scouted(human)) { Mark(next[Sight(MapLayer.Surface)], c); anySource = true; } // beehives' scouts
             if (human != null && territory != null)
@@ -349,7 +353,7 @@ namespace NaturalHistory.World
                 bool merged = oneSea && cell != null && cell.IsWater && (next[0][q, r] || next[1][q, r]);
                 for (int s = 0; s < Sights; s++)
                 {
-                    bool v = (next[s][q, r] || merged) && !hidden;
+                    bool v = (next[s][q, r] || (merged && s != SkySight)) && !hidden;
                     if (v != visible[s][q, r]) { visible[s][q, r] = v; changed = true; }
                     if (v && !explored[s][q, r]) { explored[s][q, r] = true; changed = true; }
                 }
@@ -424,14 +428,14 @@ namespace NaturalHistory.World
 
         // ---------- Save / load: explored tiles as a bit string (base64), a string per sight ----------
 
-        // The surface's and the sky's explored tiles ...
+        // The surface's explored tiles ...
         public string CaptureExplored() => Capture(0);
 
-        // The computer players' explored tiles: "player:surface:under" each
+        // The computer players' explored tiles: "player:surface:under:sky" each
         public System.Collections.Generic.List<string> CaptureRivals()
         {
             var list = new System.Collections.Generic.List<string>();
-            foreach (var (player, maps) in rivals) list.Add($"{player}:{Encode(maps[0])}:{Encode(maps[1])}");
+            foreach (var (player, maps) in rivals) list.Add($"{player}:{Encode(maps[0])}:{Encode(maps[1])}:{Encode(maps[2])}");
             return list;
         }
 
@@ -443,14 +447,18 @@ namespace NaturalHistory.World
             foreach (var s in saved)
             {
                 var parts = s.Split(':');
-                if (parts.Length != 3 || !int.TryParse(parts[0], out int p)) continue;
+                if (parts.Length is not (3 or 4) || !int.TryParse(parts[0], out int p)) continue;
                 var maps = RivalMaps(p);
                 Decode(maps[0], parts[1]);
                 Decode(maps[1], parts[2]);
+                Decode(maps[2], parts.Length == 4 ? parts[3] : parts[1]); // older saves: the sky saw with the surface
             }
         }
-        // ... and those of the layer under sea level
+        // ... those of the layer under sea level ...
         public string CaptureExploredUnder() => Capture(1);
+
+        // ... and the sky's
+        public string CaptureExploredSky() => Capture(SkySight);
 
         private string Capture(int sight) => explored == null ? null : Encode(explored[sight]);
 
@@ -464,8 +472,9 @@ namespace NaturalHistory.World
         }
 
         // Called after the map has been regenerated from the save. Saves from before the layers had
-        // their own sight have only `data`, explored by all layers at once: it is kept for both.
-        public void RestoreExplored(string data, string underData = null)
+        // their own sight have only `data`, explored by all layers at once: it is kept for each; saves
+        // from before the sky had its own, its tiles as the surface's.
+        public void RestoreExplored(string data, string underData = null, string skyData = null)
         {
             var grid = HexGrid.Instance;
             if (grid == null || !grid.IsGenerated) return;
@@ -473,6 +482,7 @@ namespace NaturalHistory.World
             if (string.IsNullOrEmpty(data)) return; // older save: explored afresh from the animals' sight
             Restore(0, data);
             Restore(1, string.IsNullOrEmpty(underData) ? data : underData);
+            Restore(SkySight, string.IsNullOrEmpty(skyData) ? data : skyData);
             refreshAt = 0f;
         }
 
