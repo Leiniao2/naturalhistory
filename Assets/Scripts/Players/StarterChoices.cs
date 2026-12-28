@@ -12,48 +12,92 @@ namespace NaturalHistory.Players
     // Game screen. In the Ediacaran they are the three founding protists (TerritoryManager.Starters).
     // From the Cambrian on, the options are the playable animals alive in the starting period that
     // can feed themselves off their habitat (SelfSufficient: grazers, filter feeders, detritivores,
-    // omnivores; not hunters, scavengers or parasites, which need other animals near them), as near
-    // the base of the evolution tree as the period allows (Depth: how many of their ancestors alive
-    // in the period could be played instead). Similar animals (the same group, such as the
-    // Cretaceous sauropods) are offered once, as the one from the player's realm
-    // (species_regions.json) if there is one, otherwise the one nearest the base. Up to MaxOptions
-    // are offered, the nearest the base first; among those, the ones new in the period, then those
-    // that branch on into others, then the most of the tree ahead. A period with fewer groups than
-    // that is filled up with more of the same groups, again the nearest the base first.
+    // omnivores; not hunters, scavengers or parasites, which need other animals near them), chosen
+    // clade by clade so as many branches of the tree of life as possible can be started from: the
+    // animals are sorted into their clade (Clade: mammals, birds, dinosaurs, insects, bivalves...),
+    // each clade offers its animal nearest its root alive in the period (the one with the most of
+    // the tree ahead of it, then the fewest ancestors; it need not be new in the period), the clades
+    // with the most ahead first; once every clade has one, they offer their next ones in the same
+    // way. Similar animals (the same group) are offered once, the one from the player's realm
+    // (species_regions.json) first among equals. A period offers OptionsIn(age): 5 in the
+    // Cambrian, 7 in the Ordovician and 2 more in each period after.
     public static class StarterChoices
     {
         public const int Count = 3;
-        public const int MaxOptions = 10;
+        // How many animals a game starting in `age` offers (Cambrian 5, Ordovician 7, +2 a period)
+        public static int OptionsIn(GeologicalAge age) => 5 + 2 * Math.Max(0, (int)age - (int)GeologicalAge.Cambrian);
 
         // Lives off plants or what is everywhere (FoodWeb.SourceOf: plant eaters, omnivores that can,
         // filter feeders, detritus eaters), not off other animals
         public static bool SelfSufficient(SpeciesDefinition d) =>
             d != null && FoodWeb.SourceOf(d) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey or FoodWeb.FoodSource.Anywhere;
 
-        // The options for a game starting in `age` for a player of `faction`: those that feed
-        // themselves first, then the most branching
+        // The options for a game starting in `age` for a player of `faction`: clade by clade, each
+        // clade's animal nearest its root first
         public static List<SpeciesDefinition> Options(GeologicalAge age, string faction)
         {
             if (age <= GeologicalAge.Ediacaran)
                 return Territory.TerritoryManager.Starters.Select(GameDataLoader.GetSpecies).Where(d => d != null).ToList();
-            var candidates = Candidates(age);
-            var options = Ranked(candidates
-                    .GroupBy(d => d.group)
-                    .Select(g => g.OrderByDescending(d => FromRealm(d, faction)).ThenBy(d => Depth(d, age)).First()), age)
-                .Take(MaxOptions)
+            int wanted = OptionsIn(age);
+            var clades = Candidates(age)
+                .GroupBy(Clade)
+                .Select(c => c.OrderByDescending(d => DescendantsOf(d.id).Count)
+                              .ThenBy(RootDistance)
+                              .ThenByDescending(d => FromRealm(d, faction))
+                              .ThenBy(d => d.commonName).ToList())
+                .OrderByDescending(c => DescendantsOf(c[0].id).Count)
+                .ThenBy(c => RootDistance(c[0]))
+                .ThenBy(c => c[0].commonName)
                 .ToList();
-            if (options.Count < MaxOptions)
-                options.AddRange(Ranked(candidates.Except(options), age).Take(MaxOptions - options.Count));
+            var options = new List<SpeciesDefinition>();
+            var groups = new HashSet<string>();
+            var next = new int[clades.Count];
+            for (bool more = true; more && options.Count < wanted; )
+            {
+                more = false;
+                for (int i = 0; i < clades.Count && options.Count < wanted; i++)
+                {
+                    var c = clades[i];
+                    while (next[i] < c.Count && !groups.Add(c[next[i]].group ?? c[next[i]].id)) next[i]++; // a group once
+                    if (next[i] >= c.Count) continue;
+                    options.Add(c[next[i]++]);
+                    more = true;
+                }
+            }
             return options;
         }
 
-        // Nearest the base of the tree first; then new in the period, branching on, most of the tree ahead
-        private static IEnumerable<SpeciesDefinition> Ranked(IEnumerable<SpeciesDefinition> species, GeologicalAge age) =>
-            species.OrderBy(d => Depth(d, age))
-                   .ThenByDescending(d => FirstAge(d) == age)
-                   .ThenByDescending(d => EvolutionData.From(d.id).Any())
-                   .ThenByDescending(Weight)
-                   .ThenBy(d => d.commonName);
+        // The clade an animal is offered under: its most specific familiar group (mammals, birds,
+        // dinosaurs, pterosaurs, turtles, amphibians... for the backboned animals, which the
+        // taxonomy groups by descent, Taxonomy.cs), else its class, else its phylum, else its group
+        private static readonly HashSet<string> NamedClades = new()
+        {
+            "Mammalia", "Synapsida", "Aves", "Dinosauria", "Pterosauria", "Crocodylomorpha", "Archosauria", "Testudines",
+            "Lepidosauria", "Ichthyosauria", "Sauropterygia", "Sauropsida", "Lissamphibia", "Tetrapoda",
+        };
+        private static readonly Dictionary<string, string> clade = new();
+        public static string Clade(SpeciesDefinition d)
+        {
+            if (clade.TryGetValue(d.id, out var c)) return c;
+            var lineage = Taxonomy.LineageOf(d);
+            for (int i = lineage.Count - 1; i >= 0 && c == null; i--)
+                if (NamedClades.Contains(lineage[i]) || Taxonomy.RankOf(lineage[i]) == "class") c = lineage[i];
+            for (int i = lineage.Count - 1; i >= 0 && c == null; i--)
+                if (Taxonomy.RankOf(lineage[i]) is "subphylum" or "phylum") c = lineage[i];
+            return clade[d.id] = c ?? d.group ?? d.id;
+        }
+
+        // How many ancestors up the evolution tree an animal is from its root (fewest steps)
+        private static readonly Dictionary<string, int> rootDistance = new();
+        private static int RootDistance(SpeciesDefinition d) => RootDistance(d.id, new HashSet<string>());
+        private static int RootDistance(string id, HashSet<string> seen)
+        {
+            if (rootDistance.TryGetValue(id, out int known)) return known;
+            if (!seen.Add(id)) return 0; // (guards against loops in the data)
+            var parents = EvolutionData.To(id).Select(l => l.from).Where(p => p != id).ToList();
+            int depth = parents.Count == 0 ? 0 : 1 + parents.Min(p => RootDistance(p, seen));
+            return rootDistance[id] = depth;
+        }
 
         // What the screen suggests: the first three options
         public static List<string> Defaults(GeologicalAge age, string faction)
@@ -128,18 +172,6 @@ namespace NaturalHistory.Players
 
         private static bool AliveIn(SpeciesDefinition d, GeologicalAge age) =>
             !(FirstAge(d) is { } first && age < first) && !(Enum.TryParse(d.lastAge, true, out GeologicalAge last) && age > last);
-
-        // How far up the tree a species is in `age`: its ancestors alive in the period that could
-        // be played (0 = the base of its branch there)
-        private static int Depth(SpeciesDefinition d, GeologicalAge age)
-        {
-            static SpeciesDefinition Parent(string id) => EvolutionData.To(id).Select(l => GameDataLoader.GetSpecies(l.from)).FirstOrDefault(p => p != null);
-            int depth = 0;
-            var seen = new HashSet<string> { d.id };
-            for (var p = Parent(d.id); p != null && AliveIn(p, age) && seen.Add(p.id); p = Parent(p.id)) // (guards against loops in the data)
-                if (Playable(p)) depth++;
-            return depth;
-        }
 
         // Every species that descends from one in the evolution tree (EvolutionData links)
         private static Dictionary<string, HashSet<string>> descendants;
