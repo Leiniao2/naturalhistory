@@ -56,7 +56,7 @@ namespace NaturalHistory.World
         private const float LargeFlierCm         = 90f;  // fliers this long or longer stand alone on their tile
         // Whatever the real size or framing, nothing is drawn smaller than this, the same for every
         // animal, flying or not, insect, vertebrate or microbe, in every age
-        private const float MinSpan              = 0.25f;
+        private const float MinSpan              = 0.10f;
         // ...and however thin its body (a brittle star's five thin arms, a sea lily's fronds, a
         // stick insect), its silhouette is drawn at least about this big: a model is enlarged, up to
         // MaxVisibleBoost times and MaxVisibleSpan, until a square as big as its largest silhouette (from above or the
@@ -569,10 +569,10 @@ namespace NaturalHistory.World
             Select(g.CanAttack && !g.IsBusy ? g : null);
         }
 
-        // Mountain tiles are only for species that list "Mountain" among their habitats, and only
-        // from the Triassic, when the sky layer (the summits are in it) opens (UnderView.SkyOpen)
-        public static bool LivesOnMountains(SpeciesDefinition def, Players.Player owner = null) =>
-            def != null && def.habitats != null && UnderView.SkyOpenFor(owner) && def.habitats.Contains(nameof(TerrainKind.Mountain));
+        // Mountain tiles are only for species that list "Mountain" among their habitats (they live
+        // on the slopes, in the surface layer)
+        public static bool LivesOnMountains(SpeciesDefinition def) =>
+            def != null && def.habitats != null && def.habitats.Contains(nameof(TerrainKind.Mountain));
 
         // Raised after the groups for the displayed period have been (re)placed; all earlier groups,
         // including player-owned ones, are gone by then.
@@ -817,7 +817,7 @@ namespace NaturalHistory.World
 
         // Same habitat test as wild placement: the tile's terrain or its present-day biome is listed.
         public static bool FitsHabitat(SpeciesDefinition def, HexCell cell, Players.Player owner = null) =>
-            cell != null && cell.Terrain != null && def.habitats != null && (!cell.IsMountain || LivesOnMountains(def, owner)) &&
+            cell != null && cell.Terrain != null && def.habitats != null && (!cell.IsMountain || LivesOnMountains(def)) &&
             (cell.Terrain.IsWater || UnderView.LandOpenFor(owner)) && // before the Silurian nothing lives on land (borrowdale_tracks: a period sooner)
             UnderView.FitsBelow(def, cell) && // no way into solid bedrock; seabed animals on a seabed
             (def.habitats.Contains(cell.Terrain.kind.ToString()) || def.habitats.Contains(cell.Biome.ToString()));

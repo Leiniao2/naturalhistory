@@ -4,8 +4,8 @@ using UnityEngine;
 namespace NaturalHistory.World
 {
     // The sky layer (UnderView.Sky): a deck of drifting clouds over the whole map, just above the
-    // tallest land and its forests. The land shows dimly through it; the fliers and the summit
-    // animals are lifted above it (HexGrid.Under.ShowGroupsForView), so they are what stands out.
+    // tallest land and its forests. The land shows dimly through it; the fliers are lifted above it
+    // (HexGrid.Under.ShowGroupsForView), so they are what stands out.
     //
     // The clouds follow the climate (ClimateSystem): a weather map, one texel row per half tile
     // row, tells the shader (SkyVeil) how cloudy each region is and where thunderstorms (warm,

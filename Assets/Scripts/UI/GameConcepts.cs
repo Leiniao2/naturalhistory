@@ -50,13 +50,13 @@ namespace NaturalHistory.UI
                 "Every tile has three layers: the sky, the surface, and below it the underground (under land) or the seabed and open water (under the sea). An animal lives in one layer at a time, and the map shows one layer at a time: switch with the buttons at the top, or press U for under and K for the sky.",
                 "Each layer has its own territory, its own groups and its own fights. Holding the ground does not hold the sky above it or the burrows below; a group in the sky can't attack one underground.",
                 "Fliers, burrowers and air-breathers of the water can change layer: Rise and Sink move them up or down, for an action, and only into a layer of the tile no foe holds. A flier up in the sky passes over any ground without harm, and a burrower underground is out of reach of the hunters above.",
-                "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+                "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
             }),
             ("The map", "Niches", new[]
             {
                 "A tile can hold several groups at once, each in its own niche, and a niche holds one group. Groups of different sides never share a niche; to take one from a foe your size, you have to fight for it.",
-                "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Water tiles have the sea surface for floating animals.",
-                "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, mountain summits have a niche of their own, and other tiles have the open air for fliers.",
+                "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Mountain tiles have the same niches, for the animals of their slopes. Water tiles have the sea surface for floating animals.",
+                "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, every tile has the open air for fliers.",
             }),
             ("The map", "Vision and fog", new[]
             {

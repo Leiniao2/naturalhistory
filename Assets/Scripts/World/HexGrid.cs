@@ -156,6 +156,7 @@ namespace NaturalHistory.World
             featureMeshes.Clear();
             featureObjects.Clear(); // children of the cells destroyed above
             plantProps.Clear();
+            slopeTops.Clear();
             groves.Clear();
             worked.Clear();
             burnt.Clear();
@@ -323,6 +324,7 @@ namespace NaturalHistory.World
             plantProps.ExceptWith(featureObjects);
             featureObjects.Clear();
             foreach (var mesh in featureMeshes) DestroyMesh(mesh);
+            slopeTops.Clear();
             featureMeshes.Clear();
         }
 
@@ -1467,8 +1469,9 @@ namespace NaturalHistory.World
         // Local Y, in `cell`'s space, of the ground under a point given in `cell`'s space (x, z from its
         // centre). The point may lie over a neighbouring tile; it is measured on whichever tile it is
         // over, and neighbours share their rim heights, so the result is continuous across borders.
-        // Water and other flat tiles return their top face.
-        public float GroundHeight(HexCell cell, Vector3 local)
+        // Water and other flat tiles return their top face. slopes: on a mountain tile, its slopes
+        // (where its animals stand, MountainTop) rather than the flat face under the massif.
+        public float GroundHeight(HexCell cell, Vector3 local, bool slopes = false)
         {
             var here = cell;
             var p = new Vector2(local.x, local.z);
@@ -1494,7 +1497,9 @@ namespace NaturalHistory.World
                 y   += bestStep.y;
                 here = best;
             }
-            return y + here.SurfaceHeight + LocalGround(here, p);
+            float ground = here.SurfaceHeight + LocalGround(here, p);
+            if (slopes && here.IsMountain && MountainTop(here, p) is var top && !float.IsNaN(top)) ground = Mathf.Max(ground, top);
+            return y + ground;
         }
 
         private void CreateCell(int col, int row)

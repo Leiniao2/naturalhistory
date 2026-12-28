@@ -14,11 +14,12 @@ namespace NaturalHistory.World
     // Rise / Sink), so the surface's fliers and the sky's, the land's burrowers and the
     // underground's, the water's air-breathers and the sea surface's are separate groups.
     //  Surface: land tiles have Microbe, Herbivore, Carnivore and Scavenger, plus Pollinator from the
-    //           Cretaceous on, where flowering plants grow; water tiles have the Sea surface
+    //           Cretaceous on, where flowering plants grow; water tiles have the Sea surface (mountain
+    //           tiles are land like any other: their animals live on the slopes, in the surface layer)
     //  Under:   land tiles have Underground; water tiles have Plankton, Filter feeder, Predator and
     //           Benthic, plus Grazer from the Jurassic on, where large seaweeds grow
-    //  Sky:     mountain tiles have the Summit; other tiles the Air, for high fliers that have taken
-    //           off (birds, pterosaurs, bats and a few migrant insects, from the Triassic on)
+    //  Sky:     the Air over every tile, for high fliers that have taken off (birds, pterosaurs,
+    //           bats and a few migrant insects, from the Triassic on)
     public enum Niche
     {
         Microbe,      // land animals < 1 cm
@@ -33,7 +34,6 @@ namespace NaturalHistory.World
         Predator,
         Benthic,      // living on the sea floor or lakebed
         Grazer,       // seaweed eaters, on tiles with large seaweeds (Jurassic on)
-        Summit,       // mountain tops
         Air,          // on the wing over a tile (fliers that have risen into the sky)
     }
 
@@ -62,7 +62,6 @@ namespace NaturalHistory.World
         {
             if (def == null) return Niche.Herbivore;
             bool water = cell != null ? cell.IsWater : LivesOnlyInWater(def);
-            if (cell != null && cell.IsMountain) return Niche.Summit;
             var style = StyleOf(def);
             if (water)
             {
@@ -97,7 +96,7 @@ namespace NaturalHistory.World
         public static MapLayer LayerOf(Niche niche) => niche switch
         {
             Niche.Underground or Niche.Plankton or Niche.FilterFeeder or Niche.Predator or Niche.Benthic or Niche.Grazer => MapLayer.Under,
-            Niche.Summit or Niche.Air => MapLayer.Sky,
+            Niche.Air => MapLayer.Sky,
             _ => MapLayer.Surface,
         };
 
@@ -118,7 +117,7 @@ namespace NaturalHistory.World
             {
                 case MapLayer.Surface when cell.IsWater:
                     yield return Niche.SeaSurface; break;
-                case MapLayer.Surface when !cell.IsMountain:
+                case MapLayer.Surface:
                     yield return Niche.Microbe; yield return Niche.Herbivore; yield return Niche.Carnivore; yield return Niche.Scavenger;
                     if (PollinatorsOn(cell)) yield return Niche.Pollinator;
                     break;
@@ -130,8 +129,6 @@ namespace NaturalHistory.World
                 case MapLayer.Under:
                     yield return Niche.Underground; break;
                 case MapLayer.Sky when !UnderView.SkyViewOpen: break; // before the Triassic (for the view: the human's)
-                case MapLayer.Sky when cell.IsMountain:
-                    yield return Niche.Summit; break;
                 case MapLayer.Sky:
                     yield return Niche.Air; break;
             }
@@ -143,7 +140,7 @@ namespace NaturalHistory.World
         // niche's layer, or one it reaches by its tags: fliers rise from the surface (or the sea
         // surface) into the sky, air-breathers of the water come up to the sea surface, and
         // burrowers go down into the ground under land. Nothing reaches the surface or the sky
-        // before the Silurian, nor the sky (the open air and the summits) before the Triassic.
+        // before the Silurian, nor the sky before the Triassic.
         // (`owner`: whose animal, for the realms that open the land and sky a period sooner)
         public static Niche? In(SpeciesDefinition def, HexCell cell, MapLayer layer, Players.Player owner = null)
         {
@@ -154,7 +151,7 @@ namespace NaturalHistory.World
             return layer switch
             {
                 MapLayer.Sky when (IsFlyer(def) || IsGlider(def)) && UnderView.SkyOpenFor(owner) && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface, owner) != null)
-                    => cell.IsMountain ? Niche.Summit : Niche.Air,
+                    => Niche.Air,
                 MapLayer.Surface when cell.IsWater && at == MapLayer.Under && IsSurfacer(def) => Niche.SeaSurface,
                 MapLayer.Under when !cell.IsWater && at == MapLayer.Surface && IsBurrower(def) => Niche.Underground,
                 _ => null,
@@ -177,7 +174,7 @@ namespace NaturalHistory.World
             {
                 MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && (!UnderView.Blocks(cell.Under) || Bioworks.DugUnder(cell)) => Niche.Underground, // (an ant nest or warren digs through)
                 MapLayer.Sky when e.skyAccess && onSurface && UnderView.SkyOpenFor(g.Owner)
-                    => cell.IsMountain ? Niche.Summit : Niche.Air,
+                    => Niche.Air,
                 MapLayer.Surface when e.shallowSea && ShallowSea(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,
                 _ => null,
             };
@@ -324,7 +321,6 @@ namespace NaturalHistory.World
             Niche.Predator     => "Predators",
             Niche.Benthic      => "Bottom dwellers",
             Niche.Grazer       => "Grazers",
-            Niche.Summit       => "Summit",
             Niche.Air          => "Air",
             _                  => niche.ToString(),
         });

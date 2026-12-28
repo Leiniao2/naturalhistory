@@ -60,7 +60,7 @@ namespace NaturalHistory.UI
             "In the sea, plankton, filter feeders, predators and seabed animals each have their own niche on a tile.",
             "From the Cretaceous, where flowering plants grow, land tiles gain a niche for pollinators.",
             "From the Jurassic, where large seaweeds grow, sea tiles gain a niche for grazers.",
-            "Mountain summits have a niche of their own in the sky layer.",
+            "Animals that live on mountains stay on the slopes, in the surface layer: only fliers rise into the sky.",
             "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
             "A group attacks at most once a turn, and attacking uses up the rest of its actions.",
             "Click a tile beyond this turn's reach to give a longer order: the group goes as far as it can now and carries on along the way at the start of each turn.",

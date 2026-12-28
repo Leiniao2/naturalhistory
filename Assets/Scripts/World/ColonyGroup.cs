@@ -221,22 +221,24 @@ namespace NaturalHistory.World
         public void AddMember(Member m) => members.Add(m);
 
         // Ground animals walk on land, swimmers, floaters and microbes stay in water, fliers go
-        // anywhere but mountains: only mountain species (habitat "Mountain") go onto a mountain tile.
+        // anywhere but mountains: only mountain species (habitat "Mountain") go onto a mountain tile,
+        // where they stay in the surface layer, on its slopes (the sky above it is only for fliers).
         // Fliers fly lower than the peaks and would pass through them, so a mountain on the way
         // stops them where they are.
         // A burrower that has gone underground (Layer) can't get through solid bedrock either.
-        // Up in the sky a flier passes over any ground: water, land and summits alike
+        // Up in the sky a flier passes over any ground: water, land and mountains alike
         public bool CanEnter(HexCell cell) =>
             Layer == MapLayer.Sky ? cell?.Terrain != null && (cell == Cell || !Niches.WindBorne(Definition)) // an insect up there is only blown about
             : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under) && !Bioworks.DugUnder(cell));
 
-        // coldAdapted or mountainClimb (items' signature effects): a land animal goes up mountains too;
+        // coldAdapted or mountainClimb (items' signature effects): a land animal goes onto mountains too
+        // (on their slopes, in the surface layer);
         // shallowSea: it wades and swims out into the shallow sea (at the surface)
         private bool ClimbsMountain(HexCell cell)
         {
             if (cell == null || Style != ColonyStyle.Ground || !UnderView.LandOpenFor(Owner)) return false;
             var e = TraitBonuses.Effects(this);
-            if (cell.IsMountain) return UnderView.SkyOpenFor(Owner) && (e.coldAdapted || e.mountainClimb); // the summits are in the sky layer, open from the Triassic
+            if (cell.IsMountain) return Layer == MapLayer.Surface && (e.coldAdapted || e.mountainClimb);
             return e.shallowSea && Layer == MapLayer.Surface && Niches.ShallowSea(cell);
         }
 
@@ -250,7 +252,7 @@ namespace NaturalHistory.World
             // the walls of the underground maze: no way through for soil animals, nor for microbes in the land's soil
             if ((Niches.InSoil(def) || (style == ColonyStyle.Drift && !cell.Terrain.IsWater)) && UnderView.Blocks(cell.Under)) return false;
             if (def != null && !UnderView.FitsBelow(def, cell)) return false; // seabed animals keep to the seabed
-            if (cell.IsMountain && !SpeciesColonies.LivesOnMountains(def, owner)) return false; // only mountain species go up to the summit
+            if (cell.IsMountain && !SpeciesColonies.LivesOnMountains(def)) return false; // only mountain species go onto a mountain
             return style switch
             {
                 ColonyStyle.Ground => !cell.Terrain.IsWater,
@@ -583,6 +585,7 @@ namespace NaturalHistory.World
                 if (onGround) StandOnGround(m, grid, poseDt, ref pos, ref rot);
                 FlightPose(m, t, Style == ColonyStyle.Fixed ? 0f : w, hq, turnRate, ref pos, ref rot); // in the sky view fliers are on the wing
                 FlightModel(m, ref scale);
+                pos.y += SlopeLift(grid, pos) * (onGround ? Airborne : 1f); // on the wing over a mountain (on foot StandOnGround has it)
                 RestModel(m, w);
                 m.transform.localPosition = pos + Vector3.down * DepthOffset; // under view: down on the seabed
                 m.transform.localRotation = rot;
@@ -655,18 +658,30 @@ namespace NaturalHistory.World
         }
 
         // Poses give a ground animal's height above the ground (0 = feet down); this puts it on the
-        // actual surface under its own position, which slopes between tiles of different height, and
-        // tilts the body to the slope so its front or back doesn't dig into the hillside.
+        // actual surface under its own position, which slopes between tiles of different height and
+        // up a mountain's flanks (HexGrid.GroundHeight, slopes), and tilts the body to the slope so
+        // its front or back doesn't dig into the hillside.
         private const float MaxGroundTilt = 25f; // degrees
 
         private void StandOnGround(Member m, HexGrid grid, float dt, ref Vector3 pos, ref Quaternion rot)
+        // How far a mountain's slopes rise above the tile's flat face under a member at `pos` (0 off
+        // the mountains): fliers on the wing in the surface layer keep above them
+        private float SlopeLift(HexGrid grid, Vector3 pos)
+        {
+            if (grid == null || rootCell == null || Layer != MapLayer.Surface || !(rootCell.IsMountain || Cell != null && Cell.IsMountain)) return 0f;
+            var root = transform.localPosition;
+            var at   = new Vector3(root.x + pos.x, 0f, root.z + pos.z);
+            return grid.GroundHeight(rootCell, at, slopes: true) - grid.GroundHeight(rootCell, at);
+        }
+
         {
             var root = transform.localPosition;         // in rootCell's space (the root is not rotated or scaled)
             var at   = new Vector3(root.x + pos.x, 0f, root.z + pos.z);
-            pos.y += grid.GroundHeight(rootCell, at) - root.y;
+            bool slopes = Layer == MapLayer.Surface; // (a mountain's slopes are in the surface layer)
+            pos.y += grid.GroundHeight(rootCell, at, slopes) - root.y;
             // on the seabed (under view): its relief round the tile's depth (DepthOffset)
             float floor0 = OnSeabed ? grid.UnderSurface(rootCell) : 0f;
-            float Ground(Vector3 p) => OnSeabed ? grid.UnderFloorAt(rootCell, new Vector2(p.x, p.z)) : grid.GroundHeight(rootCell, p);
+            float Ground(Vector3 p) => OnSeabed ? grid.UnderFloorAt(rootCell, new Vector2(p.x, p.z)) : grid.GroundHeight(rootCell, p, slopes);
             if (OnSeabed) pos.y += Ground(at) - floor0;
 
             // slope from samples about half a body length around the animal

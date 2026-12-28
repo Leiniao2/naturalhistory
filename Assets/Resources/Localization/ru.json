@@ -27169,10 +27169,6 @@
    "v": "Альгофаги"
   },
   {
-   "k": "Summit",
-   "v": "Вершина"
-  },
-  {
    "k": "Sky",
    "v": "Небо"
   },
@@ -35453,8 +35449,8 @@
    "v": "С юрского периода там, где растут крупные водоросли, у морских клеток появляется ниша для альгофагов."
   },
   {
-   "k": "Mountain summits have a niche of their own in the sky layer.",
-   "v": "У горных вершин есть собственная ниша в слое неба."
+   "k": "Animals that live on mountains stay on the slopes, in the surface layer: only fliers rise into the sky.",
+   "v": "Животные, живущие в горах, остаются на склонах, в слое поверхности: в небо поднимаются только летуны."
   },
   {
    "k": "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
@@ -40625,8 +40621,8 @@
    "v": "Перемещение на свои центры обитания и соседние с ними клетки не тратит действий."
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
-   "v": "Ваши наземные животные могут подниматься в горы (вершины небесного слоя, открытого с триаса), горы для них никогда не бывают неподходящей местностью, и они могут основывать там центры обитания, чего не может ни одно другое царство."
+   "k": "Your land animals can go onto mountain tiles (they live on the slopes, in the surface layer), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "Ваши наземные животные могут заходить на горные клетки (они живут на склонах, в слое поверхности), горы для них никогда не бывают неподходящей местностью, и они могут основывать там центры обитания, чего не может ни одно другое царство."
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -41913,12 +41909,12 @@
    "v": "На клетке может одновременно находиться несколько групп, каждая в своей нише, и в нише помещается одна группа. Группы разных сторон никогда не делят одну нишу; чтобы отнять её у врага вашего размера, придётся за неё сразиться."
   },
   {
-   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Water tiles have the sea surface for floating animals.",
-   "v": "На суше у поверхности есть ниши для растительноядных, плотоядных, падальщиков и микробов, а с мелового периода — ещё одна для опылителей там, где растут цветковые растения. У водных клеток есть поверхность моря для плавающих на ней животных."
+   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Mountain tiles have the same niches, for the animals of their slopes. Water tiles have the sea surface for floating animals.",
+   "v": "На суше у поверхности есть ниши для растительноядных, плотоядных, падальщиков и микробов, а с мелового периода — ещё одна для опылителей там, где растут цветковые растения. У горных клеток те же ниши — для животных их склонов. У водных клеток есть поверхность моря для плавающих на ней животных."
   },
   {
-   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, mountain summits have a niche of their own, and other tiles have the open air for fliers.",
-   "v": "Под водой есть ниши для планктона, фильтраторов, хищников и обитателей морского дна, а с юрского периода — ещё одна для альгофагов там, где растут крупные водоросли. Под сушей находится подземный слой. В небе у горных вершин есть собственная ниша, а у остальных клеток — открытый воздух для летунов."
+   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, every tile has the open air for fliers.",
+   "v": "Под водой есть ниши для планктона, фильтраторов, хищников и обитателей морского дна, а с юрского периода — ещё одна для альгофагов там, где растут крупные водоросли. Под сушей находится подземный слой. В небе у каждой клетки есть открытый воздух для летунов."
   },
   {
    "k": "Vision and fog",
@@ -43185,8 +43181,8 @@
    "v": "Нет содержания в EP на {0}"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
-   "v": "Небесный слой открывается в триасе, с первыми птерозаврами: до этого ни одно животное не может попасть в открытое небо или на вершины. Птицы, птерозавры, летучие мыши, планирующие животные и насекомые, мигрирующие с высотными ветрами, как бабочка-монарх, летают там свободно. Другие летающие насекомые тоже могут подняться, но лишь дрейфуют: двигаться наверху они не могут, а оставшееся в небе в конце хода теряет половину ОЗ."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "Небесный слой открывается в триасе, с первыми птерозаврами: до этого ни одно животное не может попасть в открытое небо. Птицы, птерозавры, летучие мыши, планирующие животные и насекомые, мигрирующие с высотными ветрами, как бабочка-монарх, летают там свободно. Другие летающие насекомые тоже могут подняться, но лишь дрейфуют: двигаться наверху они не могут, а оставшееся в небе в конце хода теряет половину ОЗ."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -43229,8 +43225,8 @@
    "v": "Ваши животные могут выходить на сушу на период раньше, с ордовика, и вы можете вывести или вернуть первых наземных животных силура (и виды на пути к ним) на период раньше."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
-   "v": "Ваши животные попадают в небесный слой (открытое небо и горные вершины) на период раньше, с перми, когда в воздух поднялись первые планирующие рептилии."
+   "k": "Your animals reach the sky layer a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "Ваши животные попадают в небесный слой на период раньше, с перми, когда в воздух поднялись первые планирующие рептилии."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",

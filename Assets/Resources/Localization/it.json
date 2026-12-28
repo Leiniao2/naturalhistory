@@ -27177,10 +27177,6 @@
    "v": "Brucatori"
   },
   {
-   "k": "Summit",
-   "v": "Vetta"
-  },
-  {
    "k": "Sky",
    "v": "Cielo"
   },
@@ -34721,8 +34717,8 @@
    "v": "Dal Giurassico, dove crescono grandi alghe, le caselle di mare ottengono una nicchia per i brucatori."
   },
   {
-   "k": "Mountain summits have a niche of their own in the sky layer.",
-   "v": "Le vette delle montagne hanno una nicchia propria nello strato del cielo."
+   "k": "Animals that live on mountains stay on the slopes, in the surface layer: only fliers rise into the sky.",
+   "v": "Gli animali che vivono in montagna restano sui pendii, nello strato di superficie: solo i volatori salgono in cielo."
   },
   {
    "k": "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
@@ -39893,8 +39889,8 @@
    "v": "Muoversi sui tuoi centri di habitat e sulle caselle vicine non costa azioni."
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
-   "v": "I tuoi animali terrestri possono salire sulle montagne (le vette dello strato del cielo, aperto dal Triassico), le montagne non sono mai terreno inadatto per loro e possono fondarvi centri di habitat, cosa che nessun altro regno può fare."
+   "k": "Your land animals can go onto mountain tiles (they live on the slopes, in the surface layer), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "I tuoi animali terrestri possono entrare nelle caselle di montagna (vivono sui pendii, nello strato di superficie), le montagne non sono mai terreno inadatto per loro e possono fondarvi centri di habitat, cosa che nessun altro regno può fare."
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -41301,12 +41297,12 @@
    "v": "Una casella può ospitare più gruppi insieme, ciascuno nella propria nicchia, e una nicchia ospita un solo gruppo. Gruppi di schieramenti diversi non condividono mai una nicchia; per toglierla a un nemico della tua taglia devi combattere."
   },
   {
-   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Water tiles have the sea surface for floating animals.",
-   "v": "Sulla terraferma la superficie ha nicchie per erbivori, carnivori, spazzini e microbi e, dal Cretaceo, una per gli impollinatori dove crescono le piante da fiore. Le caselle d'acqua hanno la superficie del mare per gli animali che galleggiano."
+   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Mountain tiles have the same niches, for the animals of their slopes. Water tiles have the sea surface for floating animals.",
+   "v": "Sulla terraferma la superficie ha nicchie per erbivori, carnivori, spazzini e microbi e, dal Cretaceo, una per gli impollinatori dove crescono le piante da fiore. Le caselle di montagna hanno le stesse nicchie, per gli animali dei loro pendii. Le caselle d'acqua hanno la superficie del mare per gli animali che galleggiano."
   },
   {
-   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, mountain summits have a niche of their own, and other tiles have the open air for fliers.",
-   "v": "Sotto il mare ci sono nicchie per plancton, filtratori, predatori e animali del fondale e, dal Giurassico, una per i brucatori dove crescono grandi alghe. Sotto la terra c'è il sottosuolo. In cielo le vette delle montagne hanno una nicchia propria, e le altre caselle hanno l'aria aperta per i volatori."
+   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, every tile has the open air for fliers.",
+   "v": "Sotto il mare ci sono nicchie per plancton, filtratori, predatori e animali del fondale e, dal Giurassico, una per i brucatori dove crescono grandi alghe. Sotto la terra c'è il sottosuolo. In cielo ogni casella ha l'aria aperta per i volatori."
   },
   {
    "k": "Vision and fog",
@@ -42585,8 +42581,8 @@
    "v": "Nessun mantenimento in EP su {0}"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
-   "v": "Lo strato del cielo si apre nel Triassico, con i primi pterosauri: prima nessun animale raggiunge il cielo aperto o le vette. Uccelli, pterosauri, pipistrelli, planatori e insetti che migrano con i venti d'alta quota, come la farfalla monarca, vi volano liberamente. Gli altri insetti volanti possono salirvi, ma solo alla deriva: lassù non possono muoversi, e chi è ancora in cielo a fine turno perde metà dei PV."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "Lo strato del cielo si apre nel Triassico, con i primi pterosauri: prima nessun animale raggiunge il cielo aperto. Uccelli, pterosauri, pipistrelli, planatori e insetti che migrano con i venti d'alta quota, come la farfalla monarca, vi volano liberamente. Gli altri insetti volanti possono salirvi, ma solo alla deriva: lassù non possono muoversi, e chi è ancora in cielo a fine turno perde metà dei PV."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -42633,8 +42629,8 @@
    "v": "I tuoi animali possono salire sulla terraferma un periodo prima, dall'Ordoviciano, e puoi far evolvere o tornare i primi animali terrestri del Siluriano (e le specie che vi conducono) un periodo prima."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
-   "v": "I tuoi animali raggiungono lo strato del cielo (il cielo aperto e le vette) un periodo prima, dal Permiano, quando i primi rettili planatori presero il volo."
+   "k": "Your animals reach the sky layer a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "I tuoi animali raggiungono lo strato del cielo un periodo prima, dal Permiano, quando i primi rettili planatori presero il volo."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",

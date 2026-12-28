@@ -154,7 +154,7 @@ namespace NaturalHistory.Data
         public bool rainBreedFree;    // a birth in the rain costs no EP (EvolutionManager)
         public bool riverBreedFree;   // a birth on a river (waterfalls included) costs no EP (EvolutionManager)
         public bool desertAdapted;    // deserts aren't unsuited ground for it (TerrainStress)
-        public bool coldAdapted;      // tundra, ice and mountains aren't unsuited ground for it, and it can go up mountains (TerrainStress, ColonyGroup.CanEnter)
+        public bool coldAdapted;      // tundra, ice and mountains aren't unsuited ground for it, and it can go onto mountains (TerrainStress, ColonyGroup.CanEnter)
         public bool bigGame;          // can attack animals up to BigGameRatio times smaller, not MaxSizeRatio (Combat.CanFight)
         public List<string> disasterHalf = new(); // half the HP lost to these disasters (Phenomenon names; DisasterEffects)
         public bool underAccess;      // a land animal can go down into the ground under land tiles (Niches.In)
@@ -162,7 +162,7 @@ namespace NaturalHistory.Data
         public bool skyAccess;        // can rise into the sky, flier or not: glides, balloons on silk (Niches.In)
         public bool forestCloak;      // protective colouring in forests and jungle (Combat.Cloaked)
         public bool snowCloak;        // protective colouring on ice and tundra (Combat.Cloaked)
-        public bool mountainClimb;    // a land animal can go up mountains, no hardship there (ColonyGroup.ClimbsMountain, TerrainStress; himalaya)
+        public bool mountainClimb;    // a land animal can go onto mountains (their slopes, in the surface layer), no hardship there (ColonyGroup.ClimbsMountain, TerrainStress; himalaya)
         public bool counterHalf;      // half the damage back when it attacks (Combat)
         public bool counterQuarter;   // a quarter of the damage back when it attacks (Combat; armoured_fishes)
     }

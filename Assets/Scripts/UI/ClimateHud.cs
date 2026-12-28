@@ -155,7 +155,7 @@ namespace NaturalHistory.UI
             tileStats.text = (flora + occupants).TrimStart('\n');
         }
 
-        // In the sky view: the sky over the tile, its summit niche on a mountain and the fliers
+        // In the sky view: the sky over the tile and the fliers
         private void ShowSkyTile(HexCell cell, int col, int row, string occupants)
         {
             var terrainName = cell.Terrain != null ? Loc.T(EraFlora.DisplayName(cell.Terrain.kind)) : "?";

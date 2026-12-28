@@ -27561,10 +27561,6 @@
    "v": "啃食动物"
   },
   {
-   "k": "Summit",
-   "v": "山顶"
-  },
-  {
    "k": "Sky",
    "v": "天空"
   },
@@ -38749,8 +38745,8 @@
    "v": "从侏罗纪起，有大型海藻生长的海洋格会多出一个啃食动物生态位。"
   },
   {
-   "k": "Mountain summits have a niche of their own in the sky layer.",
-   "v": "山顶在天空层有自己专属的生态位。"
+   "k": "Animals that live on mountains stay on the slopes, in the surface layer: only fliers rise into the sky.",
+   "v": "生活在山上的动物待在山坡上，属于地表层：只有会飞的动物才能升上天空。"
   },
   {
    "k": "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
@@ -43677,8 +43673,8 @@
    "v": "在己方栖息中心及相邻格移动不消耗行动。"
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
-   "v": "己方陆生动物可以登上山脉（即天空层的山顶，三叠纪起开放），山地对它们不算不适宜的地块，并且可以在山上建立栖息地中心，其他势力都不能。"
+   "k": "Your land animals can go onto mountain tiles (they live on the slopes, in the surface layer), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "己方陆生动物可以进入山脉格（在山坡上活动，仍属地表层），山地对它们不算不适宜的地块，并且可以在山上建立栖息地中心，其他势力都不能。"
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -45321,12 +45317,12 @@
    "v": "一个格子可以同时容纳多个族群，各占一个生态位，而一个生态位只能容纳一个族群。不同阵营的族群绝不共享生态位；想从体型相当的敌人手中夺取一个生态位，就必须为之一战。"
   },
   {
-   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Water tiles have the sea surface for floating animals.",
-   "v": "陆地的地表有植食动物、肉食动物、腐食动物和微生物的生态位；从白垩纪起，开花植物生长之处还有传粉动物的生态位。水域格子的海面供漂浮动物栖身。"
+   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Mountain tiles have the same niches, for the animals of their slopes. Water tiles have the sea surface for floating animals.",
+   "v": "陆地的地表有植食动物、肉食动物、腐食动物和微生物的生态位；从白垩纪起，开花植物生长之处还有传粉动物的生态位。山脉格也有同样的生态位，供山坡上的动物使用。水域格子的海面供漂浮动物栖身。"
   },
   {
-   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, mountain summits have a niche of their own, and other tiles have the open air for fliers.",
-   "v": "海面下有浮游生物、滤食动物、掠食动物和底栖动物的生态位；从侏罗纪起，大型海藻生长之处还有啃食动物的生态位。陆地之下是地下。天空中，山顶有专属的生态位，其他格子则是供飞行动物活动的空中。"
+   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, every tile has the open air for fliers.",
+   "v": "海面下有浮游生物、滤食动物、掠食动物和底栖动物的生态位；从侏罗纪起，大型海藻生长之处还有啃食动物的生态位。陆地之下是地下。天空中，每个格子都是供飞行动物活动的空中。"
   },
   {
    "k": "Vision and fog",
@@ -46585,8 +46581,8 @@
    "v": "在{0}不消耗 EP 维护费"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
-   "v": "天空层从三叠纪第一批翼龙出现时开放：在此之前，任何动物都到不了开阔的天空和山顶。鸟、翼龙、蝙蝠、滑翔动物，以及借高空风迁飞的昆虫（比如黑脉金斑蝶）可以在天空中自由飞行。其他会飞的昆虫也能升上天空，但只能随风飘荡：在天上不能移动，回合结束时还在天上的会失去一半 HP。"
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "天空层从三叠纪第一批翼龙出现时开放：在此之前，任何动物都到不了开阔的天空。鸟、翼龙、蝙蝠、滑翔动物，以及借高空风迁飞的昆虫（比如黑脉金斑蝶）可以在天空中自由飞行。其他会飞的昆虫也能升上天空，但只能随风飘荡：在天上不能移动，回合结束时还在天上的会失去一半 HP。"
   },
   {
    "k": "your side",
@@ -46613,8 +46609,8 @@
    "v": "你的动物可以提前一个时代登陆，从奥陶纪开始；志留纪最早的陆生动物（以及通往它们的物种）你也可以提前一个时代进化或再现。"
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
-   "v": "你的动物提前一个时期进入天空层（开阔天空和山顶），从二叠纪开始，那正是第一批滑翔爬行动物飞上天空的时候。"
+   "k": "Your animals reach the sky layer a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "你的动物提前一个时期进入天空层，从二叠纪开始，那正是第一批滑翔爬行动物飞上天空的时候。"
   },
   {
    "k": "EP {0}: next turn {1}",

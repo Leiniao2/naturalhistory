@@ -119,7 +119,7 @@ namespace NaturalHistory.World
                 // Oriental
                 case "humid_recovery":       e.fieldHeal += 0.05f * s; return true;
                 // (lazarus_taxa: FreeReappear)
-                case "himalaya":             if (!land) return false; // land animals up mountains, no hardship there (ColonyGroup.ClimbsMountain, TerrainStress)
+                case "himalaya":             if (!land) return false; // land animals onto mountains (their slopes, in the surface layer), no hardship there (ColonyGroup.ClimbsMountain, TerrainStress)
                                              e.mountainClimb = true; return true;
                 // Afrotropic (homeGuard: Combat checks the territory; friendGuard: a friend next to it)
                 // Neotropic (amazon_rivers: UpkeepFree, StartMoves)

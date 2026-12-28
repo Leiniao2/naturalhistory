@@ -27177,10 +27177,6 @@
    "v": "Brouteurs"
   },
   {
-   "k": "Summit",
-   "v": "Sommet"
-  },
-  {
    "k": "Sky",
    "v": "Ciel"
   },
@@ -34605,8 +34601,8 @@
    "v": "À partir du Jurassique, là où poussent de grandes algues, les cases de mer gagnent une niche pour les brouteurs."
   },
   {
-   "k": "Mountain summits have a niche of their own in the sky layer.",
-   "v": "Les sommets des montagnes ont leur propre niche dans la couche du ciel."
+   "k": "Animals that live on mountains stay on the slopes, in the surface layer: only fliers rise into the sky.",
+   "v": "Les animaux qui vivent en montagne restent sur les pentes, dans la couche de surface : seuls les volants s'élèvent dans le ciel."
   },
   {
    "k": "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
@@ -39777,8 +39773,8 @@
    "v": "Se déplacer sur tes centres d'habitat et les cases voisines ne coûte aucune action."
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
-   "v": "Tes animaux terrestres peuvent gravir les montagnes (les sommets de la couche du ciel, ouverte dès le Trias), les montagnes ne sont jamais un terrain inadapté pour eux, et ils peuvent y fonder des centres d'habitat, ce qu'aucun autre royaume ne peut."
+   "k": "Your land animals can go onto mountain tiles (they live on the slopes, in the surface layer), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "Tes animaux terrestres peuvent aller sur les cases de montagne (ils vivent sur les pentes, dans la couche de surface), les montagnes ne sont jamais un terrain inadapté pour eux, et ils peuvent y fonder des centres d'habitat, ce qu'aucun autre royaume ne peut."
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -41185,12 +41181,12 @@
    "v": "Une case peut accueillir plusieurs groupes à la fois, chacun dans sa propre niche, et une niche n'accueille qu'un groupe. Des groupes de camps différents ne partagent jamais une niche ; pour en prendre une à un ennemi de ta taille, il faut te battre."
   },
   {
-   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Water tiles have the sea surface for floating animals.",
-   "v": "Sur la terre ferme, la surface offre des niches aux herbivores, aux carnivores, aux charognards et aux microbes, et à partir du Crétacé une niche pour les pollinisateurs là où poussent des plantes à fleurs. Les cases d'eau ont la surface de la mer pour les animaux flottants."
+   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Mountain tiles have the same niches, for the animals of their slopes. Water tiles have the sea surface for floating animals.",
+   "v": "Sur la terre ferme, la surface offre des niches aux herbivores, aux carnivores, aux charognards et aux microbes, et à partir du Crétacé une niche pour les pollinisateurs là où poussent des plantes à fleurs. Les cases de montagne ont les mêmes niches, pour les animaux de leurs pentes. Les cases d'eau ont la surface de la mer pour les animaux flottants."
   },
   {
-   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, mountain summits have a niche of their own, and other tiles have the open air for fliers.",
-   "v": "Sous la mer, il y a des niches pour le plancton, les filtreurs, les prédateurs et les animaux du fond, et à partir du Jurassique une niche pour les brouteurs là où poussent de grandes algues. Sous la terre se trouve le sous-sol. Dans le ciel, les sommets des montagnes ont leur propre niche, et les autres cases offrent l'air libre aux volants."
+   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, every tile has the open air for fliers.",
+   "v": "Sous la mer, il y a des niches pour le plancton, les filtreurs, les prédateurs et les animaux du fond, et à partir du Jurassique une niche pour les brouteurs là où poussent de grandes algues. Sous la terre se trouve le sous-sol. Dans le ciel, chaque case offre l'air libre aux volants."
   },
   {
    "k": "Vision and fog",
@@ -42469,8 +42465,8 @@
    "v": "Pas d'entretien en EP sur {0}"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
-   "v": "La couche du ciel s'ouvre au Trias, avec les premiers ptérosaures : avant, aucun animal n'atteint le ciel ouvert ni les sommets. Oiseaux, ptérosaures, chauves-souris, planeurs et insectes qui migrent avec les vents d'altitude, comme le monarque, y volent librement. Les autres insectes volants peuvent aussi s'y élever, mais ne font que dériver : ils ne peuvent pas s'y déplacer, et celui qui est encore dans le ciel à la fin du tour perd la moitié de ses PV."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "La couche du ciel s'ouvre au Trias, avec les premiers ptérosaures : avant, aucun animal n'atteint le ciel ouvert. Oiseaux, ptérosaures, chauves-souris, planeurs et insectes qui migrent avec les vents d'altitude, comme le monarque, y volent librement. Les autres insectes volants peuvent aussi s'y élever, mais ne font que dériver : ils ne peuvent pas s'y déplacer, et celui qui est encore dans le ciel à la fin du tour perd la moitié de ses PV."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -42517,8 +42513,8 @@
    "v": "Tes animaux peuvent aller à terre une période plus tôt, dès l'Ordovicien, et tu peux faire évoluer ou revenir les premiers animaux terrestres du Silurien (et les espèces qui y mènent) une période en avance."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
-   "v": "Tes animaux atteignent la couche du ciel (le ciel ouvert et les sommets) une période plus tôt, dès le Permien, quand les premiers reptiles planeurs prirent l'air."
+   "k": "Your animals reach the sky layer a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "Tes animaux atteignent la couche du ciel une période plus tôt, dès le Permien, quand les premiers reptiles planeurs prirent l'air."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",

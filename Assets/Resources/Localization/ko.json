@@ -27169,10 +27169,6 @@
    "v": "조류 섭식 동물"
   },
   {
-   "k": "Summit",
-   "v": "산꼭대기"
-  },
-  {
    "k": "Sky",
    "v": "하늘"
   },
@@ -35085,8 +35081,8 @@
    "v": "쥐라기부터는 큰 해조류가 자라는 바다 칸에 조류 섭식 동물의 생태적 지위가 생긴다."
   },
   {
-   "k": "Mountain summits have a niche of their own in the sky layer.",
-   "v": "산꼭대기에는 하늘 층에 그 나름의 생태적 지위가 있다."
+   "k": "Animals that live on mountains stay on the slopes, in the surface layer: only fliers rise into the sky.",
+   "v": "산에 사는 동물은 산비탈, 곧 지표 층에 머문다. 하늘로 오를 수 있는 것은 나는 동물뿐이다."
   },
   {
    "k": "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
@@ -39933,8 +39929,8 @@
    "v": "내 서식 중심지와 그 옆 칸으로 이동할 때 행동을 쓰지 않습니다."
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
-   "v": "내 육상 동물은 산(하늘 층의 산꼭대기, 트라이아스기부터 열림)에 오를 수 있고, 산은 그들에게 부적합한 지형이 아니며, 다른 세력은 할 수 없는 서식지 중심을 산에 세울 수 있습니다."
+   "k": "Your land animals can go onto mountain tiles (they live on the slopes, in the surface layer), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "내 육상 동물은 산 칸에 들어갈 수 있고(산비탈에서 지내며 지표 층에 머문다), 산은 그들에게 부적합한 지형이 아니며, 다른 세력은 할 수 없는 서식지 중심을 산에 세울 수 있습니다."
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -41221,12 +41217,12 @@
    "v": "한 칸에는 여러 무리가 동시에 있을 수 있으며, 무리마다 자기 생태적 지위를 차지하고 한 생태적 지위에는 한 무리만 들어간다. 서로 다른 세력의 무리는 생태적 지위를 나눠 쓰지 않는다. 비슷한 크기의 적에게서 생태적 지위를 빼앗으려면 싸워야 한다."
   },
   {
-   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Water tiles have the sea surface for floating animals.",
-   "v": "육지의 지표에는 초식동물, 육식동물, 청소동물, 미생물의 생태적 지위가 있고, 백악기부터는 꽃식물이 자라는 곳에 꽃가루 매개 동물의 생태적 지위도 생긴다. 물 칸에는 떠다니는 동물을 위한 해수면이 있다."
+   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Mountain tiles have the same niches, for the animals of their slopes. Water tiles have the sea surface for floating animals.",
+   "v": "육지의 지표에는 초식동물, 육식동물, 청소동물, 미생물의 생태적 지위가 있고, 백악기부터는 꽃식물이 자라는 곳에 꽃가루 매개 동물의 생태적 지위도 생긴다. 산 칸에도 같은 생태적 지위가 있어 산비탈의 동물이 차지한다. 물 칸에는 떠다니는 동물을 위한 해수면이 있다."
   },
   {
-   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, mountain summits have a niche of their own, and other tiles have the open air for fliers.",
-   "v": "바다 아래에는 플랑크톤, 여과섭식 동물, 포식동물, 저서동물의 생태적 지위가 있고, 쥐라기부터는 큰 해조류가 자라는 곳에 조류 섭식 동물의 생태적 지위도 생긴다. 육지 아래는 지하다. 하늘에서는 산꼭대기에 전용 생태적 지위가 있고, 다른 칸에는 나는 동물을 위한 공중이 있다."
+   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, every tile has the open air for fliers.",
+   "v": "바다 아래에는 플랑크톤, 여과섭식 동물, 포식동물, 저서동물의 생태적 지위가 있고, 쥐라기부터는 큰 해조류가 자라는 곳에 조류 섭식 동물의 생태적 지위도 생긴다. 육지 아래는 지하다. 하늘에서는 모든 칸에 나는 동물을 위한 공중이 있다."
   },
   {
    "k": "Vision and fog",
@@ -42493,8 +42489,8 @@
    "v": "{0}에서는 EP 유지비가 들지 않는다"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
-   "v": "하늘 층은 트라이아스기 첫 익룡과 함께 열린다. 그 전에는 어떤 동물도 탁 트인 하늘이나 산꼭대기에 오를 수 없다. 새, 익룡, 박쥐, 활공 동물, 그리고 모나크나비처럼 높은 바람을 타고 이동하는 곤충은 하늘을 자유롭게 난다. 다른 나는 곤충도 하늘로 오를 수 있지만 떠다닐 뿐이어서 움직일 수 없고, 턴이 끝날 때 아직 하늘에 있으면 HP의 절반을 잃는다."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "하늘 층은 트라이아스기 첫 익룡과 함께 열린다. 그 전에는 어떤 동물도 탁 트인 하늘에 오를 수 없다. 새, 익룡, 박쥐, 활공 동물, 그리고 모나크나비처럼 높은 바람을 타고 이동하는 곤충은 하늘을 자유롭게 난다. 다른 나는 곤충도 하늘로 오를 수 있지만 떠다닐 뿐이어서 움직일 수 없고, 턴이 끝날 때 아직 하늘에 있으면 HP의 절반을 잃는다."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -42537,8 +42533,8 @@
    "v": "내 동물은 한 시대 일찍 오르도비스기부터 육지에 오를 수 있고, 실루리아기 최초의 육상 동물(과 그에 이르는 종)을 한 시대 일찍 진화시키거나 되살릴 수 있다."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
-   "v": "내 동물은 한 시대 일찍 페름기부터 하늘 층(탁 트인 하늘과 산꼭대기)에 오른다. 최초의 활공 파충류가 하늘로 나간 때다."
+   "k": "Your animals reach the sky layer a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "내 동물은 한 시대 일찍 페름기부터 하늘 층에 오른다. 최초의 활공 파충류가 하늘로 나간 때다."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",

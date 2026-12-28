@@ -27177,10 +27177,6 @@
    "v": "Weidegänger"
   },
   {
-   "k": "Summit",
-   "v": "Gipfel"
-  },
-  {
    "k": "Sky",
    "v": "Himmel"
   },
@@ -33813,8 +33809,8 @@
    "v": "Ab dem Jura erhalten Meeresfelder, auf denen große Algen wachsen, eine Nische für Weidegänger."
   },
   {
-   "k": "Mountain summits have a niche of their own in the sky layer.",
-   "v": "Berggipfel haben eine eigene Nische in der Himmelsebene."
+   "k": "Animals that live on mountains stay on the slopes, in the surface layer: only fliers rise into the sky.",
+   "v": "Tiere, die in den Bergen leben, bleiben an den Hängen, in der Oberflächenebene: Nur Flieger steigen in den Himmel auf."
   },
   {
    "k": "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
@@ -38993,8 +38989,8 @@
    "v": "Bewegung auf deine Lebensraumzentren und die Felder daneben kostet keine Aktion."
   },
   {
-   "k": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
-   "v": "Deine Landtiere können auf Berge steigen (die Gipfel der Himmelsebene, offen ab der Trias), Berge gelten für sie nie als ungeeigneter Boden, und sie können dort Lebensraumzentren gründen, was kein anderes Reich kann."
+   "k": "Your land animals can go onto mountain tiles (they live on the slopes, in the surface layer), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+   "v": "Deine Landtiere können auf Bergfelder ziehen (sie leben an den Hängen, in der Oberflächenebene), Berge gelten für sie nie als ungeeigneter Boden, und sie können dort Lebensraumzentren gründen, was kein anderes Reich kann."
   },
   {
    "k": "Three times the EP for first contact with each rival realm.",
@@ -40401,12 +40397,12 @@
    "v": "Ein Feld kann mehrere Gruppen zugleich beherbergen, jede in ihrer eigenen Nische, und eine Nische fasst eine Gruppe. Gruppen verschiedener Seiten teilen sich nie eine Nische; um sie einem gleich großen Feind abzunehmen, musst du um sie kämpfen."
   },
   {
-   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Water tiles have the sea surface for floating animals.",
-   "v": "An Land hat die Oberfläche Nischen für Pflanzenfresser, Fleischfresser, Aasfresser und Mikroben, und ab der Kreide eine für Bestäuber, wo Blütenpflanzen wachsen. Wasserfelder haben die Meeresoberfläche für treibende Tiere."
+   "k": "On land the surface has niches for herbivores, carnivores, scavengers and microbes, and from the Cretaceous one for pollinators where flowering plants grow. Mountain tiles have the same niches, for the animals of their slopes. Water tiles have the sea surface for floating animals.",
+   "v": "An Land hat die Oberfläche Nischen für Pflanzenfresser, Fleischfresser, Aasfresser und Mikroben, und ab der Kreide eine für Bestäuber, wo Blütenpflanzen wachsen. Bergfelder haben dieselben Nischen, für die Tiere ihrer Hänge. Wasserfelder haben die Meeresoberfläche für treibende Tiere."
   },
   {
-   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, mountain summits have a niche of their own, and other tiles have the open air for fliers.",
-   "v": "Unter dem Meer gibt es Nischen für Plankton, Filtrierer, Räuber und Bodenbewohner, und ab dem Jura eine für Weidegänger, wo große Algen wachsen. Unter Land liegt der Untergrund. Am Himmel haben Berggipfel eine eigene Nische, und andere Felder bieten Fliegern den freien Luftraum."
+   "k": "Under the sea there are niches for plankton, filter feeders, predators and seabed animals, and from the Jurassic one for grazers where large seaweeds grow. Under land is the underground. In the sky, every tile has the open air for fliers.",
+   "v": "Unter dem Meer gibt es Nischen für Plankton, Filtrierer, Räuber und Bodenbewohner, und ab dem Jura eine für Weidegänger, wo große Algen wachsen. Unter Land liegt der Untergrund. Am Himmel bietet jedes Feld Fliegern den freien Luftraum."
   },
   {
    "k": "Vision and fog",
@@ -41685,8 +41681,8 @@
    "v": "Kein EP-Unterhalt auf {0}"
   },
   {
-   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky or the mountain tops. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
-   "v": "Die Himmelsebene öffnet sich in der Trias mit den ersten Flugsauriern: Davor erreicht kein Tier den offenen Himmel oder die Berggipfel. Vögel, Flugsaurier, Fledermäuse, Gleiter und Insekten, die mit den Höhenwinden wandern, wie der Monarchfalter, fliegen dort frei. Andere fliegende Insekten können auch aufsteigen, treiben aber nur: Sie können sich dort oben nicht bewegen, und wer am Zugende noch am Himmel ist, verliert die Hälfte seiner TP."
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there, and one still in the sky when the turn ends loses half its HP.",
+   "v": "Die Himmelsebene öffnet sich in der Trias mit den ersten Flugsauriern: Davor erreicht kein Tier den offenen Himmel. Vögel, Flugsaurier, Fledermäuse, Gleiter und Insekten, die mit den Höhenwinden wandern, wie der Monarchfalter, fliegen dort frei. Andere fliegende Insekten können auch aufsteigen, treiben aber nur: Sie können sich dort oben nicht bewegen, und wer am Zugende noch am Himmel ist, verliert die Hälfte seiner TP."
   },
   {
    "k": "Wiping out another player's group has a 10% chance of winning it over instead: it joins you with a quarter of its HP.",
@@ -41733,8 +41729,8 @@
    "v": "Deine Tiere können eine Periode früher, ab dem Ordovizium, an Land gehen, und du kannst die ersten Landtiere des Silurs (und die Arten auf dem Weg zu ihnen) eine Periode früher entwickeln oder zurückholen."
   },
   {
-   "k": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
-   "v": "Deine Tiere erreichen die Himmelsebene (den offenen Himmel und die Berggipfel) eine Periode früher, ab dem Perm, als die ersten Gleitreptilien in die Luft gingen."
+   "k": "Your animals reach the sky layer a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+   "v": "Deine Tiere erreichen die Himmelsebene eine Periode früher, ab dem Perm, als die ersten Gleitreptilien in die Luft gingen."
   },
   {
    "k": "You can bring back any species that first appeared three periods or more ago, but bringing a species back costs you twice the EP.",
