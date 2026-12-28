@@ -140,6 +140,20 @@ namespace NaturalHistory.UI
                 var me = PlayerManager.Instance?.Players.FirstOrDefault(p => p.IsHuman);
                 if (me?.StartCell != null) return me.StartCell;
             }
+            if (t == "forest" || t == "jungle") // the land tile deepest in a forest (or jungle) of the map
+            {
+                bool Of(HexCell c) => c != null && (t == "jungle" ? c.Feature == TerrainFeature.Jungle : c.IsForest);
+                HexCell best = null; int most = -1;
+                for (int q = 0; q < grid.Width; q++)
+                for (int r = 0; r < grid.Height; r++)
+                {
+                    var c = grid.GetCell(q, r);
+                    if (!Of(c)) continue;
+                    int n = grid.GetNeighbors(c).Count(Of);
+                    if (n > most) { most = n; best = c; }
+                }
+                if (best != null) return best;
+            }
             var cr = t.Split(',');
             if (cr.Length == 2) return grid.GetCell(int.Parse(cr[0]), int.Parse(cr[1]));
             return grid.GetCell(grid.Width / 2, grid.Height / 2);

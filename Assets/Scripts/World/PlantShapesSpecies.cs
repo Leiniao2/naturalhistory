@@ -3067,9 +3067,15 @@ namespace NaturalHistory.World
         // tilt and size, so the crown has a broken outline, gaps showing sky and branches, and depth:
         // cards on the sunny outside light, those inside and underneath dark. Uses the same LeafSpec
         // envelope (width, crownBase, fork, shape) as AddBroadleafTree.
-        // Card-crown trees grow few to a tile and big (PlantShapesFine.cs BigTree), so each has the
-        // triangles for a full canopy of small leaf clusters
+        // Card-crown trees grow seven to nine to a tile, close enough for their crowns to meet
+        // (EraFloraMeshes.cs CreatePlantStand: CardStandSize, CardStandGap)
         static bool CardCrown(PlantDefinition p) => p != null && LeafSpecFor(p.id) is { cards: true };
+
+        // The cards are drawn this much bigger, and this share of them filling the crown: fewer,
+        // larger leaf clusters, so a crown reads as one leafy mass from the map, not a scatter of
+        // small pieces (about as much leaf in all: 1.5² × 0.5)
+        const float CardScale = 1.5f;
+        const float CardFill  = 0.5f;
 
         static void AddCardCrownTree(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, LeafSpec q)
         {
@@ -3111,7 +3117,7 @@ namespace NaturalHistory.World
             }
             // the cards: a cluster at every twig end, and more filling the envelope's outer shell
             // (smaller cards for fine-leaved crowns; hanging lower on weeping ones)
-            float card = Mathf.Max(R, Mathf.Sqrt(R * (c1 - c0) * 0.5f)) * 0.2f * Mathf.Clamp(q.blob / 0.34f, 0.7f, 1.1f); // (narrow crowns: by their height too)
+            float card = Mathf.Max(R, Mathf.Sqrt(R * (c1 - c0) * 0.5f)) * 0.2f * CardScale * Mathf.Clamp(q.blob / 0.34f, 0.7f, 1.1f); // (narrow crowns: by their height too)
             float yLo = root.y + c0, yHi = root.y + c1;
             void Card(Vector3 at, Vector3 outward, float size)
             {
@@ -3133,8 +3139,8 @@ namespace NaturalHistory.World
                 Card(p - d * card * 0.4f + Vector3.Cross(d, up).normalized * card * 0.5f, outward, card * Range(rng, 0.6f, 1f));
             }
             // as many cards whatever the crown's size (they scale with it): the same leafiness, and a
-            // tile of three or four trees stays near the oak's triangle count
-            int fill = Mathf.Max(200, Mathf.RoundToInt(Mathf.Clamp(q.clumps, 15, 17) * 32f) + 48 - 2 * tips.Count);
+            // tile of seven to nine trees stays near the oak's triangle count (CardFill)
+            int fill = Mathf.RoundToInt(CardFill * Mathf.Max(200, Mathf.RoundToInt(Mathf.Clamp(q.clumps, 15, 17) * 32f) + 48 - 2 * tips.Count));
             float inner = Mathf.Lerp(0.6f, 0.3f, Mathf.Clamp01(q.core));       // see-through crowns: cards on the shell only
             for (int i = 0; i < fill; i++)
             {

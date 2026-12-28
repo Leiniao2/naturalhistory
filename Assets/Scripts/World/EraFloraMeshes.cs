@@ -320,8 +320,12 @@ namespace NaturalHistory.World
             // is a big old tree of the dominant species
             // (banyans and flame trees: only three or four, grown big, each with its own spreading
             // crown, aerial roots or bloom: BigTree, PlantShapesFine.cs)
-            bool big = BigTree(canopy);
-            var trees = HexScatter(rng, big ? rng.Next(3, 5) : dense ? rng.Next(9, 13) : rng.Next(7, 10), apothem * 0.95f, (big ? 0.5f : dense ? 0.17f : 0.22f) * size, new List<Vector2>(),
+            // (the modern card-crown broadleaves, oaks, maples, beeches…: as many as other forests and
+            // a little smaller, close enough for their crowns to meet in one canopy; three or four
+            // of them stood apart over open ground, CardStand)
+            bool cards = CardCrown(canopy);
+            bool big = BigTree(canopy) && !cards;
+            var trees = HexScatter(rng, big ? rng.Next(3, 5) : dense ? rng.Next(9, 13) : rng.Next(7, 10), apothem * 0.95f, (big ? 0.5f : dense ? 0.17f : cards ? CardStandGap : 0.22f) * size, new List<Vector2>(),
                                    0.2f * size * canopy.size, 0.35f * size * canopy.size); // (round a biowork: its crown clear of it, and of the view to it)
             int feature = 0;
             for (int i = 1; i < trees.Count; i++) if (trees[i].sqrMagnitude < trees[feature].sqrMagnitude) feature = i;
@@ -329,8 +333,8 @@ namespace NaturalHistory.World
             {
                 var p = trees[i];
                 var plant = i != feature && canopy2 != null && rng.NextDouble() < 0.3 ? canopy2 : canopy;
-                float s = size * plant.size * (dense ? Range(rng, 0.75f, 1f) : Range(rng, 0.85f, 1.15f)) * (i == feature ? (big ? 1.15f : 1.35f) : 1f)
-                        * (big && BigTree(plant) ? 1.2f : 1f);
+                float s = size * plant.size * (dense ? Range(rng, 0.75f, 1f) : Range(rng, 0.85f, 1.15f)) * (i == feature ? (big || cards ? 1.15f : 1.35f) : 1f)
+                        * (big && BigTree(plant) ? 1.2f : cards && CardCrown(plant) ? CardStandSize : 1f);
                 int from = b.VertexCount;
                 AddCanopyPlant(b, rng, new Vector3(p.x, 0f, p.y), s, plant);
                 if (climber != null && (i == feature || rng.NextDouble() < ClimberShare))
@@ -348,6 +352,11 @@ namespace NaturalHistory.World
             smallBlobRadius = 0f;
             return b.ToMesh($"Stand_{canopy.id}_{canopy2?.id}_{under?.id}_{climber?.id}");
         }
+
+        // A forest of card-crown broadleaves (CreatePlantStand): its trees this much of their size
+        // and at least this far apart (× the cell size), so seven to nine crowns close up
+        const float CardStandSize = 0.8f;
+        const float CardStandGap  = 0.24f;
 
         // Share of a stand's trees (besides the big middle one) that a climber grows on
         const float ClimberShare = 0.4f;
@@ -543,12 +552,15 @@ namespace NaturalHistory.World
         // Herbs, flowers, succulents and the rest of the ground layer are drawn this much bigger, so
         // they (and their flowers and fruit) read from the map camera
         const float HerbScale = 2f;
+        // ...but flowering herbs (form Flower) only this much: at 2 their stems stood as tall as a
+        // rabbit and their flower heads were as wide as the smallest animals
+        const float FlowerScale = 1f;
         // the most a ground plant's fruit scale may be, in multiples of the plant's height
         const float GroundFruitScale = 2.5f;
 
         static void AddGroundPlant(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, float scale)
         {
-            float m = plant.size * scale * AgeSize * HerbScale * (plant.form == "Shrub" ? 2f : 1f) * Range(rng, 0.8f, 1.15f);
+            float m = plant.size * scale * AgeSize * (plant.form == "Flower" ? FlowerScale : HerbScale) * (plant.form == "Shrub" ? 2f : 1f) * Range(rng, 0.8f, 1.15f);
             int from = b.VertexCount;
             leafTint = plant.form == "Flower" ? Color.white : plant.Tint; // flowers: the tint is the petal colour
             SetSpores(plant);
