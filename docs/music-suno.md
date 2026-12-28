@@ -68,3 +68,4 @@ Tracked below as generated (Suno song URL → chosen take → file in Assets/Aud
   Playback: Assets/Scripts/Core/MusicManager.cs (self-created at start-up). Per period: Explore → gap → Flourish → gap → …;
   a fight involving the player (Combat.Reported) crossfades to Tension, at most once per 5 min; a new period crossfades to its Explore.
   Periods without music yet (Cretaceous+) keep playing the Jurassic set. When the last 12 arrive, add their names to MusicManager.Tracks.
+- 2026-12-27 downloaded (WAV, take 1, after the quota refresh): Cretaceous, Paleogene, Neogene, Quaternary — the last 12, into audio-src/suno/; encoded to OGG Vorbis q8 (oggenc) in Assets/Resources/Music/ and added to MusicManager.Tracks. All 13 periods now have their own three tracks.

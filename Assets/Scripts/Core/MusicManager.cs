@@ -47,10 +47,10 @@ namespace NaturalHistory.Core
             new[] { "07_Permian_RedPangaea", "07_Permian_SynapsidDynasty", "07_Permian_TheGreatDying" },
             new[] { "08_Triassic_Recovery", "08_Triassic_RiseOfTheArchosaurs", "08_Triassic_RauisuchianStalk" },
             new[] { "09_Jurassic_FernPlains", "09_Jurassic_SauropodHerds", "09_Jurassic_Allosaurus" },
-            null, // Cretaceous   (not downloaded yet)
-            null, // Paleogene
-            null, // Neogene
-            null, // Quaternary
+            new[] { "10_Cretaceous_FloweringWorld", "10_Cretaceous_TyrantKings", "10_Cretaceous_TheImpact" },
+            new[] { "11_Paleogene_AfterTheFire", "11_Paleogene_GreenhouseJungle", "11_Paleogene_TerrorBirds" },
+            new[] { "12_Neogene_OpenGrasslands", "12_Neogene_GreatMigrations", "12_Neogene_Sabretooth" },
+            new[] { "13_Quaternary_IceAgeSteppe", "13_Quaternary_MammothSteppe", "13_Quaternary_LastGlacial" },
         };
 
         public static MusicManager Instance { get; private set; }
