@@ -6,8 +6,8 @@ namespace NaturalHistory.World
     // Karst tiles, in ten forms picked by the country they stand in:
     //   tower forest (fenglin, Guilin): tall lone towers out of a flat green valley, pools at their feet,
     //     now and then a natural arch
-    //   peak cluster (fengcong): steep cones rising from one shared forested pedestal, with sinkhole
-    //     pools in the hollows between them
+    //   peak cluster (fengcong): steep cones close together, with sinkhole pools in the hollows
+    //     between them
     //   stone forest (Shilin, Tsingy): crowds of thin grey blades and pinnacles
     //   haystack hills (Chocolate Hills, mogotes): rounded grassy domes, brown where it is drier
     //   tiankeng / cenote: a forested limestone plateau broken by a great collapse pit, jungle or
@@ -20,7 +20,8 @@ namespace NaturalHistory.World
     //   cave doline: a collapse pit with a cave mouth opening at the foot of its wall
     //   great stone forest (Shilin): dense groves of tall fluted blades split by narrow corridors
     //     along the rock's joints, a pool among them
-    // Towers are fluted, undercut at the foot and stepped into ledges; their bare rock is streaked
+    // The rock stands straight on the tile's own ground: no valley floor or pedestal of its own
+    // under it (they drew seams, hexagons and patches over the map). Towers are fluted, undercut at the foot and stepped into ledges; their bare rock is streaked
     // black and ochre where water runs down it, and its ledges and top carry the plants of the
     // tile's climate (SetKarstClimate).
     public static partial class MapFeatureMeshes
@@ -692,8 +693,6 @@ namespace NaturalHistory.World
                     var q = p + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * r * Range(rng, 1.05f, 1.3f);
                     AddPlant(b, rng, new Vector3(q.x, ground(q) + 0.012f * size, q.y), size * Range(rng, 0.02f, 0.032f), 0.8f, 1);
                 }
-            // the floor runs on in to the towers' feet (their faces wobble in to ~0.65 r), so no gap shows between
-            AddKarstFloor(b, rng, size, ground, towers.ConvertAll(t => (t.p, t.r * 0.6f)), 0f, 26);
         }
 
         // A low wooded mound of scree round a clump of towers: it follows the ground and swells gently out
@@ -738,7 +737,7 @@ namespace NaturalHistory.World
             return true;
         }
 
-        // ---- Peak cluster: steep cones on one forested pedestal, pools in the hollows between
+        // ---- Peak cluster: steep cones close together, pools in the hollows between
 
         static void AddPeakCluster(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
         {
@@ -746,22 +745,10 @@ namespace NaturalHistory.World
             var peaks = HexScatter(rng, rng.Next(7, 11), a * 0.68f, 0.15f * size, new List<Vector2>());
             var radii = peaks.ConvertAll(_ => size * Range(rng, 0.08f, 0.12f));
             var hollows = HexScatter(rng, rng.Next(1, 4), a * 0.5f, 0.1f * size, peaks);
-            float Hp = size * Range(rng, 0.05f, 0.08f);
-            float Pedestal(Vector2 p)
-            {
-                float m = 0f;
-                for (int i = 0; i < peaks.Count; i++)
-                    m = Mathf.Max(m, Mathf.Clamp01(1f - ((p - peaks[i]).magnitude - radii[i]) / (0.16f * size)));
-                float h = Hp * Mathf.SmoothStep(0f, 1f, m) * (0.85f + 0.3f * Mathf.PerlinNoise(seed + p.x / size * 5f, seed + p.y / size * 5f));
-                foreach (var q in hollows) h -= Hp * 1.4f * Mathf.Exp(-Sq((p - q).magnitude / (0.07f * size))); // sinkholes
-                return Mathf.Max(0f, h) * RimFade(p, size);
-            }
-            AddHeightField(b, size, 30, Pedestal, ground, (m, h, nrm) =>
-                nrm.y > 0.72f ? Canopy(m, size) : Color.Lerp(Limestone, KarstStain, Mathf.PerlinNoise(m.x * 9f, m.z * 9f) * 0.5f) * Range(rng, 0.95f, 1.05f));
             for (int i = 0; i < peaks.Count; i++)
             {
                 var p = peaks[i];
-                float foot = FootY(p2 => ground(p2) + Pedestal(p2), p, radii[i] * 0.8f);
+                float foot = FootY(ground, p, radii[i] * 0.8f);
                 AddSpire(b, rng, size, p, foot, new Spire
                 {
                     radius = radii[i], height = size * Range(rng, 0.26f, 0.42f), taper = Range(rng, 0.25f, 0.4f), dome = Range(rng, 0.35f, 0.5f),
@@ -770,10 +757,7 @@ namespace NaturalHistory.World
                 });
             }
             foreach (var q in hollows)
-                AddPond(b, rng, new Vector3(q.x, ground(q) + Pedestal(q) + 0.014f * size, q.y), size * Range(rng, 0.035f, 0.055f), Shade(rng, GorgeRiver, 0.05f));
-            var holes = new List<(Vector2 p, float r)>();
-            for (int i = 0; i < peaks.Count; i++) holes.Add((peaks[i], radii[i] * 0.9f));
-            AddKarstFloor(b, rng, size, ground, holes, 0f, 16);
+                AddPond(b, rng, new Vector3(q.x, ground(q) + 0.014f * size, q.y), size * Range(rng, 0.035f, 0.055f), Shade(rng, GorgeRiver, 0.05f));
         }
 
         // ---- Stone forest: crowds of thin grey blades and pinnacles
@@ -807,7 +791,6 @@ namespace NaturalHistory.World
             // shrubs and grass tussocks between, on bare pavement
             foreach (var p in HexScatter(rng, 14, a * 0.85f, 0.04f * size, taken))
                 AddBlob(b, rng, new Vector3(p.x, ground(p) + 0.014f * size, p.y), size * Range(rng, 0.012f, 0.025f), 0.6f, 1, Shade(rng, rng.NextDouble() < 0.5 ? HillGrass : KarstJungle[1], 0.1f));
-            AddKarstFloor(b, rng, size, ground, taken.ConvertAll(t => (t, 0.012f * size)), 0.6f, 16);
         }
 
         // ---- Haystack hills: rounded grassy domes, brown where it is drier
@@ -830,7 +813,6 @@ namespace NaturalHistory.World
                 if (!nearHill && rng.NextDouble() < 0.5) continue;
                 AddPlant(b, rng, new Vector3(p.x, ground(p) + 0.025f * size, p.y), size * Range(rng, 0.018f, 0.03f), 0.85f, 1);
             }
-            AddKarstFloor(b, rng, size, ground, spots.ConvertAll(q => (q, 0.06f * size)), 0.12f, 10);
         }
 
         // ---- Tiankeng / cenote: a forested plateau broken by a great collapse pit. cave: a cave
@@ -993,102 +975,6 @@ namespace NaturalHistory.World
 
         // Grey limestone of the great cliffs and blades: darker than the towers' pale rock
         static readonly Color CliffGrey = new(0.5f, 0.5f, 0.49f);
-        static readonly Color KarstSoil = new(0.42f, 0.36f, 0.25f);
-
-        // The valley floor between the towers: forest floor and soil in the hollows, patches of bare
-        // grey limestone pavement with soft ragged edges cut by dark grikes, colour varying smoothly
-        // (shared vertices, so no blocky cells). It settles into the ground toward the rim, where the
-        // neighbours' ground runs on. holes: towers' feet, rivers and cave mouths, where it leaves
-        // off (inside a cave it would show as a lit floor). pavement: how much of it is bare rock.
-        static void AddKarstFloor(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground, List<(Vector2 p, float r)> holes,
-                                  float pavement = 0.35f, int shrubs = 30)
-        {
-            const int n = 26;
-            float a = size * 0.8660254f, seed = Range(rng, 0f, 100f);
-            pavement = Mathf.Lerp(Mathf.Min(1f, pavement + 0.45f), pavement, plantShare); // dry or cold: more bare rock
-            float paved = Mathf.Clamp01(pavement / 0.1f); // none at all where the country is green (the tower forest and the peak cluster)
-            float Noise(Vector2 p, float f, float o) => Mathf.PerlinNoise(seed + o + p.x / size * f, seed - o + p.y / size * f);
-            // 0..1: how bare the rock is here (soft-edged patches), and how deep a hollow
-            float Bare(Vector2 p) => paved * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.7f - pavement * 0.3f, 0.8f - pavement * 0.3f, Noise(p, 4.5f, 0f) + 0.18f * (Noise(p, 13f, 7f) - 0.5f)));
-            float Grike(Vector2 p) => Mathf.Clamp01(1f - Mathf.Abs(Noise(p, 11f, 31f) - 0.5f) / 0.035f) * Mathf.Clamp01(1f - Mathf.Abs(Noise(p, 3f, 53f) - 0.5f) / 0.25f);
-            float Hole(Vector2 p)
-            {
-                float m = 1f;
-                foreach (var (hp, hr) in holes) m = Mathf.Min(m, Mathf.InverseLerp(hr, hr + 0.015f * size, (hp - p).magnitude));
-                return m;
-            }
-            // toward the rim and in the holes it dips just under the ground, so its edge there is the
-            // smooth line where it meets the tile rather than a row of cells. The rim is a ragged
-            // round line well inside the hex (Rim), not the hex itself: following the hex's sides, the
-            // floor's edge drew a hexagon on the map; the hex's corners are left to the tile's ground,
-            // which blends into the neighbours'
-            float Rim(Vector2 p)
-            {
-                float r = p.magnitude / a, ang = Mathf.Atan2(p.y, p.x);
-                float wob = 0.09f * (Mathf.PerlinNoise(seed + 40f + Mathf.Cos(ang) * 1.6f, seed + 40f + Mathf.Sin(ang) * 1.6f) - 0.5f)
-                          + 0.04f * (Noise(p, 6f, 23f) - 0.5f);
-                return 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.5f + wob, 0.84f + wob, r));
-            }
-            float Height(Vector2 p, float bare) => Mathf.Lerp(-0.005f * size, 0.006f * size + 0.006f * size * bare - 0.004f * size * Grike(p) * bare,
-                                                              Mathf.Clamp01(Rim(p) * 1.6f - 0.3f) * Hole(p));
-            var e1 = new Vector2(0f, 1f) * size * 0.985f / n;
-            var e2 = new Vector2(0.8660254f, 0.5f) * size * 0.985f / n;
-            int span = 2 * n + 1;
-            var pos = new Vector3[span, span]; var col = new Color[span, span]; var hgt = new float[span, span];
-            bool In(int i, int j) => Mathf.Abs(i) <= n && Mathf.Abs(j) <= n && Mathf.Abs(i + j) <= n;
-            for (int i = -n; i <= n; i++)
-            for (int j = -n; j <= n; j++)
-            {
-                if (!In(i, j)) continue;
-                var p = e1 * i + e2 * j;
-                float bare = Bare(p), grike = Grike(p) * bare, hollow = Noise(p, 7f, 17f);
-                float h = Height(p, bare);
-                hgt[i + n, j + n] = h;
-                pos[i + n, j + n] = new Vector3(p.x, ground(p) + h, p.y);
-                // forest floor and moss, brown soil in the hollows, grey pavement, darker grikes
-                var green = Color.Lerp(KarstJungle[2], KarstJungle[3], Noise(p, 9f, 3f));
-                var soil = Color.Lerp(KarstSoil, KarstJungle[2], 0.35f);
-                var rock = Color.Lerp(Color.Lerp(CliffGrey * 0.92f, LimestonePale, 0.05f + 0.25f * Noise(p, 16f, 11f)), KarstOchre, 0.08f);
-                var c = Color.Lerp(green, soil, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.42f, 0.28f, hollow)) * 0.8f);
-                c = Color.Lerp(c, snowTops ? Color.Lerp(rock, KarstSnow, 0.6f) : rock, bare);
-                c = Color.Lerp(c, KarstStain * 0.9f, grike * 0.7f);
-                if (groundTint is Color t) c = Color.Lerp(c, t, 1f - Rim(p)); // into the tile's own ground at the rim, no seam of colour
-                c.a = 1f;
-                col[i + n, j + n] = c;
-            }
-            Vector3 Normal(int i, int j)
-            {
-                int i0 = Mathf.Max(i - 1, -n), i1 = Mathf.Min(i + 1, n), j0 = Mathf.Max(j - 1, -n), j1 = Mathf.Min(j + 1, n);
-                Vector3 P(int x, int y) => In(x, y) ? pos[x + n, y + n] : pos[i + n, j + n];
-                var nr = Vector3.Cross(P(i, j1) - P(i, j0), P(i1, j) - P(i0, j)).normalized;
-                return nr.y < 0f ? -nr : nr;
-            }
-            var idx = new int[span, span];
-            for (int i = -n; i <= n; i++)
-            for (int j = -n; j <= n; j++)
-                if (In(i, j)) idx[i + n, j + n] = b.AddVertex(pos[i + n, j + n], Normal(i, j), col[i + n, j + n]);
-            float under = -0.004f * size;
-            void Tri(int ai, int aj, int bi, int bj, int ci, int cj)
-            {
-                if (hgt[ai + n, aj + n] < under && hgt[bi + n, bj + n] < under && hgt[ci + n, cj + n] < under) return; // under the tile's own ground
-                var m = (pos[ai + n, aj + n] + pos[bi + n, bj + n] + pos[ci + n, cj + n]) / 3f;
-                b.AddSharedTri(idx[ai + n, aj + n], idx[bi + n, bj + n], idx[ci + n, cj + n], m - Vector3.up);
-            }
-            for (int i = -n; i < n; i++)
-            for (int j = -n; j < n; j++)
-            {
-                if (In(i, j) && In(i + 1, j) && In(i, j + 1)) Tri(i, j, i + 1, j, i, j + 1);
-                if (In(i + 1, j) && In(i + 1, j + 1) && In(i, j + 1)) Tri(i + 1, j, i + 1, j + 1, i, j + 1);
-            }
-            // forest and shrubs on the soil, blocks of rock on the pavement
-            foreach (var q in HexScatter(rng, shrubs, a * 0.84f, 0.065f * size, new List<Vector2>()))
-            {
-                if (Hole(q) < 1f || holes.Exists(t => (t.p - q).magnitude < t.r + 0.035f * size)) continue;
-                float bare = Bare(q), y = ground(q) + Height(q, bare);
-                if (bare > 0.6f) AddBlob(b, rng, new Vector3(q.x, y, q.y), size * Range(rng, 0.012f, 0.024f), 0.7f, 0, Shade(rng, Color.Lerp(CliffGrey, LimestonePale, 0.3f), 0.06f), true);
-                else AddPlant(b, rng, new Vector3(q.x, y + 0.016f * size, q.y), size * Range(rng, 0.024f, 0.038f), 0.85f, 1);
-            }
-        }
 
         // ---- Cave hill: a long cliffed range of two or three massifs grown together across the back
         //      of the tile, peaks on its top, one great cave mouth at the foot of its middle with a lit
@@ -1180,13 +1066,6 @@ namespace NaturalHistory.World
                     rock = Color.Lerp(CliffGrey, Limestone, 0.5f), stains = 1.3f, pale = 0.7f, jungle = 0.6f,
                 });
             }
-            var holes = massifs.ConvertAll(m => (m.p, m.r * 0.9f));
-            holes.Add((sill, great.halfWidth * 1.1f));
-            holes.Add((pool, 0.08f * size));
-            foreach (var q in river) holes.Add((q, 0.04f * size));
-            holes.Add((end, 0.075f * size));
-            foreach (var t in taken) holes.Add((t, 0.03f * size));
-            AddKarstFloor(b, rng, size, ground, holes);
         }
 
         // ---- Pierced hill (Moon Hill, Chuanyan): a tall thin fin with a great window right through it,
@@ -1252,7 +1131,6 @@ namespace NaturalHistory.World
                     rock = Color.Lerp(CliffGrey, Limestone, 0.5f), stains = 1.3f, pale = 0.7f, jungle = 0.6f,
                 });
             }
-            AddKarstFloor(b, rng, size, ground, towers.ConvertAll(t => (t.p, t.r * 0.6f))); // in to the feet, as AddTowerForest
         }
 
         // ---- Great stone forest (Shilin): ragged groves of tall limestone pillars over the whole
@@ -1315,10 +1193,8 @@ namespace NaturalHistory.World
                             pillars.Add((q, r2, g));
                     }
             }
-            var holes = new List<(Vector2 p, float r)>();
             foreach (var (p, r, g) in pillars)
             {
-                holes.Add((p, r * 0.9f));
                 // most stand tall, a few low stumps among them
                 float hgt = tall * (0.65f + 0.35f * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(g * 2f)))
                           * (0.7f + 0.5f * Mathf.PerlinNoise(seed + p.x / size * 7f, seed - p.y / size * 7f)) * (rng.NextDouble() < 0.15 ? Range(rng, 0.4f, 0.6f) : Range(rng, 0.85f, 1.15f));
@@ -1372,7 +1248,6 @@ namespace NaturalHistory.World
             if (pool is Vector2 pc)
             {
                 AddPond(b, rng, new Vector3(pc.x, ground(pc) + 0.012f * size, pc.y), poolR, Shade(rng, Color.Lerp(GorgeRiver, CenoteBlue, 0.4f), 0.05f));
-                holes.Add((pc, poolR * 1.05f));
                 // a pillar standing in the water, its top split in two
                 var bp = pc + u * poolR * 0.35f;
                 float ph = tall * Range(rng, 0.55f, 0.7f), pr = size * 0.04f;
@@ -1391,7 +1266,6 @@ namespace NaturalHistory.World
                     });
             }
             // grey pavement, soil pockets and forest in the lanes and round the groves
-            AddKarstFloor(b, rng, size, ground, holes);
         }
 
         // ---- Drowned towers: sheer towers out of a shallow sea, undercut by the waves at the waterline
