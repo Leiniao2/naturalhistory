@@ -43693,8 +43693,8 @@
    "v": "新しい時代になっても探索済みのマスは探索済みのままですが、そこに住む動物は変わっているかもしれません。"
   },
   {
-   "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "最初は同時に 12 種まで持て、新しい時代ごとに 1 種増える。上限に達すると、群れはすでに持っている種か、その種の最後の群れであるときにしか進化できない。"
+   "k": "You can hold 12 species at once in the Ediacaran, and one more for each period after it (24 in the Quaternary), whichever period the game began in. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "エディアカラ紀には同時に 12 種まで持て、その後の時代ごとに 1 種増える（第四紀で 24 種）。どの時代から始めても同じ。上限に達すると、群れはすでに持っている種か、その種の最後の群れであるときにしか進化できない。"
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -43725,8 +43725,8 @@
    "v": "探索済みのマスは、新しい時代になっても探索済みのままです。"
   },
   {
-   "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
-   "v": "プレイヤーは最初に同時に 12 種まで持て、時代が進むごとに 1 種増える。"
+   "k": "A player can hold 12 species at once in the Ediacaran, and one more for each period after it: 24 in the Quaternary.",
+   "v": "プレイヤーはエディアカラ紀に同時に 12 種まで持て、その後の時代ごとに 1 種増え、第四紀で 24 種になる。"
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",

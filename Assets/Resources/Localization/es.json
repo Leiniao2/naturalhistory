@@ -41813,8 +41813,8 @@
    "v": "Cuando empieza un nuevo periodo, lo explorado sigue explorado, aunque quienes viven allí pueden haber cambiado."
   },
   {
-   "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "Al principio puedes tener 12 especies a la vez, y una más con cada nuevo periodo. En el límite, un grupo solo puede evolucionar a una especie que ya tienes, o cuando es el último de la suya."
+   "k": "You can hold 12 species at once in the Ediacaran, and one more for each period after it (24 in the Quaternary), whichever period the game began in. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "En el Ediacárico puedes tener 12 especies a la vez, y una más por cada periodo posterior (24 en el Cuaternario), sea cual sea el periodo en que empezó la partida. En el límite, un grupo solo puede evolucionar a una especie que ya tienes, o cuando es el último de la suya."
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -41845,8 +41845,8 @@
    "v": "Lo que has explorado sigue explorado de un periodo al siguiente."
   },
   {
-   "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
-   "v": "Al principio un jugador puede tener 12 especies a la vez, y una más por cada periodo que pasa."
+   "k": "A player can hold 12 species at once in the Ediacaran, and one more for each period after it: 24 in the Quaternary.",
+   "v": "En el Ediacárico un jugador puede tener 12 especies a la vez, y una más por cada periodo posterior: 24 en el Cuaternario."
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",

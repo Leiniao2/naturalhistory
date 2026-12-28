@@ -46061,8 +46061,8 @@
    "v": "进入新时代时，已探索的地块仍保持已探索，只是那里住着的动物可能已经变了。"
   },
   {
-   "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "开局时你最多同时拥有 12 个物种，之后每进入一个新时代上限 +1。达到上限时，一群动物只能进化成你已有的物种，或者在它是本物种最后一群时进化。"
+   "k": "You can hold 12 species at once in the Ediacaran, and one more for each period after it (24 in the Quaternary), whichever period the game began in. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "埃迪卡拉纪时你最多同时拥有 12 个物种，之后每晚一个时代上限 +1（第四纪为 24 个），与从哪个时代开局无关。达到上限时，一群动物只能进化成你已有的物种，或者在它是本物种最后一群时进化。"
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -46093,8 +46093,8 @@
    "v": "已探索的地块在进入新时代后仍保持已探索。"
   },
   {
-   "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
-   "v": "开局时每位玩家最多同时拥有 12 个物种，之后每进入一个新时代上限 +1。"
+   "k": "A player can hold 12 species at once in the Ediacaran, and one more for each period after it: 24 in the Quaternary.",
+   "v": "埃迪卡拉纪时每位玩家最多同时拥有 12 个物种，之后每晚一个时代上限 +1，到第四纪为 24 个。"
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",

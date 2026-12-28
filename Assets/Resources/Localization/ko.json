@@ -41945,8 +41945,8 @@
    "v": "새 시대가 와도 탐험한 칸은 탐험한 상태로 남지만, 그곳에 사는 동물은 바뀌었을 수 있습니다."
   },
   {
-   "k": "You can hold 12 species at once at first, and one more for each new period. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
-   "v": "처음에는 동시에 12종까지 가질 수 있고, 새 시대마다 1종씩 늘어난다. 한도에 이르면 무리는 이미 가진 종으로만, 또는 그 종의 마지막 무리일 때만 진화할 수 있다."
+   "k": "You can hold 12 species at once in the Ediacaran, and one more for each period after it (24 in the Quaternary), whichever period the game began in. At the limit, a group can only evolve into a species you already have, or when it is the last of its own.",
+   "v": "에디아카라기에는 동시에 12종까지 가질 수 있고, 그 뒤 시대마다 1종씩 늘어난다(제4기에는 24종). 어느 시대에서 시작하든 같다. 한도에 이르면 무리는 이미 가진 종으로만, 또는 그 종의 마지막 무리일 때만 진화할 수 있다."
   },
   {
    "k": "A rival's animal that reaches one of your centers in the center's own layer takes it over, and may raze it that turn instead, unless it is a cradle. Guard them.",
@@ -41977,8 +41977,8 @@
    "v": "탐험한 칸은 새 시대가 와도 탐험한 상태로 남습니다."
   },
   {
-   "k": "A player can hold 12 species at once at the start, and one more for each period that passes.",
-   "v": "플레이어는 처음에 동시에 12종까지 가질 수 있고, 시대가 지날 때마다 1종씩 늘어난다."
+   "k": "A player can hold 12 species at once in the Ediacaran, and one more for each period after it: 24 in the Quaternary.",
+   "v": "플레이어는 에디아카라기에 동시에 12종까지 가질 수 있고, 그 뒤 시대마다 1종씩 늘어 제4기에는 24종이 된다."
   },
   {
    "k": "Click one of your habitat centers to see the EP it brings and where they come from.",

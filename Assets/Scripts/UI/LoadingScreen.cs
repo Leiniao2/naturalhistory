@@ -124,7 +124,7 @@ namespace NaturalHistory.UI
             "Five groups of fireflies that flash in sync, on tiles side by side, make the Great Smoky Mountains Fireflies; ten biological wonders win the game.",
             "Each biological wonder also gives its own reward for the rest of the game; the list of players shows what each one gives.",
             "What you have explored stays explored from one period to the next.",
-            "A player can hold 12 species at once at the start, and one more for each period that passes.",
+            "A player can hold 12 species at once in the Ediacaran, and one more for each period after it: 24 in the Quaternary.",
             "At your species limit, a group you would take over scatters instead of joining you.",
             "The computer players race you to every way of winning.",
             "Click one of your habitat centers to see the EP it brings and where they come from.",
