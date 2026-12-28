@@ -60,7 +60,7 @@ SPEC = bb.Spec(
     wing=0.16, tail=0.28,
     feather=(0.38, 0.34, 0.28), dark=(0.23, 0.20, 0.16), pale=(0.72, 0.67, 0.56),
     head_col=(0.32, 0.29, 0.24), beak_col=(0.56, 0.50, 0.39), leg_col=(0.48, 0.41, 0.30),
-    stride=0.24, shag=0.012, voxel=0.015, max_tris=15000,
+    stride=0.0, shag=0.012, voxel=0.015, max_tris=15000,
 )
 
 if __name__ == "__main__":

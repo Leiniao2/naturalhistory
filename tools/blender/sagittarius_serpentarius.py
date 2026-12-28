@@ -45,7 +45,7 @@ SPEC = bb.Spec(
     head_r=0.062, beak_len=0.075, beak_h=0.055, hook=1.0,
     wing=0.40, tail=0.30,
     feather=GREY, dark=GREY_DARK, pale=PALE, head_col=None, beak_col=BILL, leg_col=LEGS,
-    stride=0.30, voxel=0.012, max_tris=11000, eye_col=(0.45, 0.25, 0.10),
+    stride=0.0, voxel=0.012, max_tris=11000, eye_col=(0.45, 0.25, 0.10),
     # eagle-like head lofted from the bill base to the nape: flat crown, the forehead running
     # into the culmen, no ball head; a short keeled hooked bill
     head_stations=(

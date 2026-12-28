@@ -39,7 +39,7 @@ SPEC = bb.Spec(
     head_r=0.065, beak_len=0.085, beak_h=0.05, hook=0.6,
     wing=0.22, tail=0.26,
     feather=FEATHER, dark=DARK, pale=PALE, head_col=None, beak_col=BEAK, leg_col=LEGS,
-    stride=0.26, shag=0.012, voxel=0.0075, max_tris=8000, eye_col=(0.85, 0.65, 0.15),
+    stride=0.0, shag=0.012, voxel=0.0075, max_tris=8000, eye_col=(0.85, 0.65, 0.15),
 )
 
 

@@ -37,7 +37,7 @@ SPEC = q.Spec(
     head_r=0.07, beak_len=0.13, beak_h=0.05, hook=0.15, wing=0.0, tail=0.10,
     feather=(0.05, 0.05, 0.06), dark=(0.02, 0.02, 0.03), pale=(0.10, 0.10, 0.11),
     head_col=BLUE,
-    beak_col=(0.18, 0.16, 0.14), leg_col=(0.36, 0.38, 0.33), eye_col=(0.45, 0.25, 0.08), stride=0.22,
+    beak_col=(0.18, 0.16, 0.14), leg_col=(0.36, 0.38, 0.33), eye_col=(0.45, 0.25, 0.08), stride=0.0,
     shag=0.02, hair=0.8, hair_len=0.20, max_tris=12000, voxel=0.013,
     # small head lofted from the bill base to the nape into the neck (no ball head); the casque
     # rises from the forehead; laterally compressed, slightly decurved bill

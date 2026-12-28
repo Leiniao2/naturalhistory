@@ -40,7 +40,7 @@ SPEC = q.Spec(
     head_r=0.075, beak_len=0.12, beak_h=0.032, hook=0.0, wing=0.50, tail=0.36,
     feather=(0.06, 0.055, 0.055), dark=(0.035, 0.035, 0.035), pale=(0.95, 0.93, 0.88),
     head_col=(0.80, 0.60, 0.56),
-    beak_col=(0.80, 0.64, 0.54), leg_col=(0.84, 0.60, 0.55), eye_col=(0.40, 0.25, 0.11), stride=0.42, shag=0.03,
+    beak_col=(0.80, 0.64, 0.54), leg_col=(0.84, 0.60, 0.55), eye_col=(0.40, 0.25, 0.11), stride=0.0, shag=0.03,
     # the bill short, broad and flat, rounded at the tip like a spoon, pale horn with a darker
     # nail, its gape running back to under the eye
     beak_wide=2.1,

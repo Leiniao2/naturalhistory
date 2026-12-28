@@ -30,7 +30,7 @@ SPEC = q.Spec(
     head_r=0.040, beak_len=0.075, beak_h=0.030, hook=0.0, wing=0.0, tail=0.0,
     feather=(0.30, 0.26, 0.19), dark=(0.16, 0.14, 0.10), pale=(0.55, 0.50, 0.40),
     head_col=(0.14, 0.15, 0.18), beak_col=(0.26, 0.22, 0.18), leg_col=(0.45, 0.40, 0.30),
-    stride=0.26, shag=0.016, hair=1.0, hair_len=0.14, voxel=0.013, max_tris=11000,
+    stride=0.0, shag=0.016, hair=1.0, hair_len=0.14, voxel=0.013, max_tris=11000,
 )
 
 if __name__ == "__main__":

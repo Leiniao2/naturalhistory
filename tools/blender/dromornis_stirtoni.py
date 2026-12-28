@@ -39,7 +39,7 @@ SPEC = q.Spec(
     neck=((0, -0.34, 0.30), (0, -0.40, 0.62), (0, -0.52, 0.84)), neck_r=(0.20, 0.15, 0.115),
     head_r=0.15, beak_len=0.42, beak_h=0.34, hook=0.0, wing=0.14, tail=0.22,
     feather=(0.42, 0.32, 0.22), dark=(0.24, 0.17, 0.11), pale=(0.66, 0.57, 0.44),
-    head_col=(0.55, 0.53, 0.50), beak_col=(0.50, 0.44, 0.33), leg_col=(0.40, 0.36, 0.30), stride=0.30,
+    head_col=(0.55, 0.53, 0.50), beak_col=(0.50, 0.44, 0.33), leg_col=(0.40, 0.36, 0.30), stride=0.0,
     shag=0.014, max_tris=14000, voxel=0.016,
 )
 BEAK_W = 0.40      # bill half-width / half-depth: a narrow, laterally compressed bill

@@ -8,7 +8,7 @@ wings than an emu's or ostrich's (spread while running to help it turn sharply a
 and long legs with three forward toes. An omnivore that mostly grazes on broad-leaved
 plants and seeds but also takes insects and small vertebrates; males alone incubate the
 eggs, often from several females, in one shared nest.
-Built with nh_neo_bigbird.py (shaggy "hair" plumage), mid-stride (left leg forward).
+Built with nh_neo_bigbird.py (shaggy "hair" plumage), standing (stride 0: the map's walk swings the legs).
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -30,7 +30,7 @@ SPEC = q.Spec(
     head_r=0.037, beak_len=0.082, beak_h=0.032, hook=0.0, wing=0.155, tail=0.0,
     feather=(0.42, 0.38, 0.32), dark=(0.12, 0.11, 0.11), pale=(0.68, 0.64, 0.56),
     head_col=(0.42, 0.38, 0.32), beak_col=(0.80, 0.66, 0.42), leg_col=(0.55, 0.48, 0.36),
-    stride=0.26, shag=0.014, hair=0.5, hair_len=0.10, voxel=0.013, max_tris=11000,
+    stride=0.0, shag=0.014, hair=0.5, hair_len=0.10, voxel=0.013, max_tris=11000,
 )
 
 if __name__ == "__main__":
