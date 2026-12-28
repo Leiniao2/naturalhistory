@@ -35,7 +35,7 @@ namespace NaturalHistory.World
                 int level = LodLevel(frac, m.lodLevel, m.lodMeshes.Length - 1);
                 if (level == m.lodLevel) continue;
                 m.lodLevel = level;
-                m.filter.sharedMesh = m.lodMeshes[level];
+                m.filter.sharedMesh = m.sitting ? m.sitMeshes[Mathf.Min(level, m.sitMeshes.Length - 1)] : m.lodMeshes[level];
             }
         }
 

@@ -256,8 +256,13 @@ namespace NaturalHistory.World
         private static bool EarlyPeriod =>
             AgeManager.Instance != null && AgeManager.Instance.CurrentAge <= GeologicalAge.Cambrian;
 
+        // The great apes and the human line (Hominidae: species.json groups "Great ape" and "Hominin")
+        // are never wild: they come only from a player's evolving
+        public static bool NeverWild(SpeciesDefinition def) => def?.group is "Hominin" or "Great ape";
+
         public bool CanBeBornAt(SpeciesDefinition def, HexCell cell)
         {
+            if (NeverWild(def)) return false;
             if (!ColonyGroup.CanPlace(def, cell)) return false; // its habitat, where it can move
             if (SpeciesColonies.WildBarred(cell, Niches.HoldLayer(def, cell))) return false; // never in a player's territory (in the layer it would live in)
             var niche = Niches.Of(def, cell);
@@ -401,7 +406,7 @@ namespace NaturalHistory.World
             foreach (var (species, col, row) in pending)
             {
                 var def = GameDataLoader.GetSpecies(species);
-                if (def == null || string.IsNullOrEmpty(def.model) || !colonies.IsAliveNow(def) || FromLongAgo(def, grid.DisplayedAge)) continue;
+                if (def == null || string.IsNullOrEmpty(def.model) || !colonies.IsAliveNow(def) || FromLongAgo(def, grid.DisplayedAge) || NeverWild(def)) continue; // (an older save's wild hominids are gone)
                 var cell = grid.GetCell(col, row);
                 if (cell == null || !ColonyGroup.CanPlace(def, cell) || colonies.GroupAt(cell, Niches.Of(def, cell)) != null || colonies.HeldByOther(cell, null, def))
                 {

@@ -84,8 +84,10 @@ namespace NaturalHistory.World
             var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
             if (progression != null && traits != null)
             {
-                foreach (var id in traits.functions) AddUnplaced(sum, progression.Morphology.Get(id));
-                foreach (var id in traits.behaviors) AddUnplaced(sum, progression.Ethology.Get(id));
+                // only what the species can have itself (EvolutionData.Keeps): an item kept from an
+                // ancestor by an older save, or one its way of life rules out, does nothing
+                foreach (var id in traits.functions) if (EvolutionData.Keeps(def, id, true)) AddUnplaced(sum, progression.Morphology.Get(id));
+                foreach (var id in traits.behaviors) if (EvolutionData.Keeps(def, id, false)) AddUnplaced(sum, progression.Ethology.Get(id));
             }
             Cap(sum);
             effectCache[key] = (Version, sum);

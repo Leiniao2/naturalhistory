@@ -260,6 +260,8 @@ namespace NaturalHistory.Data
         public string flightModel;    // optional: the same animal in flight, wings spread, for a flier that rests on the ground or water (shown when it takes off in the sky view)
         public string femaleModel;    // optional: the female, where the sexes look very different (a peahen beside the peacock of "model"); every second member of a group is drawn with it
         public string femaleFlightModel; // optional: the female's flightModel
+        public string restModel;      // optional: the animal at rest on its tile (a Neanderthal sitting knapping a stone), shown while the group is settled (ColonyGroup.Rest)
+        public string femaleRestModel; // optional: the female's restModel
         public float femaleMapHip;    // the female's mapHip, where her model's height differs from the male's in shape (no train, no antlers); 0 = mapHip
         public SpeciesForm[] forms;   // optional: castes and life stages that look very different (SpeciesForm), each drawn for its share of a group
         public float mapRear;         // snakes: the share of the body reared straight up while resting (cobras; MapFeatureFlap.cginc); 0 = head barely raised

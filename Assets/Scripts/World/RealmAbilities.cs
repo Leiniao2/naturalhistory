@@ -141,8 +141,9 @@ namespace NaturalHistory.World
                 case "siberian_traps":       if (!Hot(cell) && !Neighbors(cell).Any(Hot)) return false;
                                              e.attackBoost += 0.2f * s; e.guard += 0.2f * s; return true;
                 // Cathaysia
-                // stone_forest: land animals go down into the ground under land, and it is no hardship for them there (TerrainStress)
-                case StoneForest:            if (!land) return false;
+                // stone_forest: land animals (not fliers) go down into the caves under karst, and it is no
+                // hardship for them there (Niches.In, TerrainStress); nowhere else
+                case StoneForest:            if (!land || cell.Under != UnderKind.Cave || Niches.IsFlyer(g.Definition)) return false;
                                              e.underAccess = true; return true;
                 // Gondwana
                 case "continental_jigsaw":   e.friendGuard += 0.1f * s; return true;
@@ -180,7 +181,7 @@ namespace NaturalHistory.World
                                              e.startMoves += 1; return true;
                 // Rheic
                 case "reef_crevices":        if (Bioworks.Instance == null || Bioworks.Instance.At(cell) == null) return false; // any biowork, anyone's
-                                             e.cloak = true; e.underAccess = true; return true; // hidden, and down into the ground on land as at a burrow warren (Niches.In)
+                                             e.cloak = true; return true; // hidden (protective colouring)
                 case CounterQuarter:         e.counterQuarter = true; return true; // (Combat.CounterTaken)
                 // Ural
                 case "uralian_seaway":       if (!Salt(cell)) return false;

@@ -849,7 +849,8 @@ LIFE_F.update({
 })
 LIFE_E.update({
  "pursuit_hunting":["hunter","active"],"stalking":["hunter","active"],"pack_hunting":["hunter","active"],
- "burrowing_escape":["burrows|light","moves"],"burrow_systems":["burrows|light","land"],"burrow_nests":["burrows|light","land"],
+ "burrowing_escape":["burrows|light","moves","burrows|walks|swims"],"burrow_systems":["burrows|light","land","burrows|walks"],  # fliers don't dig (a raven kept its worm ancestors' burrows)
+ "burrow_nests":["burrows|light","land"],
  "playing_dead":["light","moves"],"stotting":["walks"],"herding":["walks","plants"],"nomadic_herds":["walks","plants"],
  "courtship_dance":["active"],"schooling":["water","active"],"vertical_migration":["water","moves"],
  "land_excursions":["water","active"],"ocean_migration":["sea","active"],"light_signals":["moves"],

@@ -14390,6 +14390,8 @@
       "playable": true,
       "model": "Models/Species/HomoNeanderthalensis",
       "femaleModel": "Models/Species/HomoNeanderthalensisFemale",
+      "restModel": "Models/Species/HomoNeanderthalensisRest",
+      "femaleRestModel": "Models/Species/HomoNeanderthalensisFemaleRest",
       "mapStyle": "Ground",
       "mapLegs": 1,
       "mapHip": 0.46,

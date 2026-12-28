@@ -461,8 +461,21 @@ namespace NaturalHistory.UI
             var razable = group.Owner != null && group.Owner.IsHuman ? TerritoryManager.Instance?.RazeTarget(group) : null;
             razeButton.style.display = razable != null ? DisplayStyle.Flex : DisplayStyle.None;
             razeButton.text = razable != null ? Loc.F("Raze {0}", Loc.T(razable)) : "";
-            ShowShift(riseButton, group.LayerAbove, "Rise", ref riseBlocker);
-            ShowShift(sinkButton, group.LayerBelow, "Sink", ref sinkBlocker);
+            ShowShift(riseButton, group.LayerAbove, ShiftLabel(group, group.LayerAbove), ref riseBlocker);
+            ShowShift(sinkButton, group.LayerBelow, ShiftLabel(group, group.LayerBelow), ref sinkBlocker);
+        }
+
+        // What going from the group's layer to `to` is called: into the sky and down from it, up to
+        // the sea's surface and down to the seabed, into the ground and back out
+        private static string ShiftLabel(ColonyGroup g, MapLayer? to)
+        {
+            if (to == null) return "";
+            var from = g.Layer;
+            bool water = g.Cell != null && g.Cell.IsWater;
+            if (to == MapLayer.Sky) return "Fly up";
+            if (from == MapLayer.Sky) return "Come down";
+            if (to == MapLayer.Under) return water ? "Dive" : "Go underground";
+            return water ? "Rise to the surface" : "Back to the surface";
         }
 
         // Rise / Sink only for a group that can go to that layer from its tile; greyed out while

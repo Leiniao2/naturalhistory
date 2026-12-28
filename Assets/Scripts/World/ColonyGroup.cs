@@ -93,6 +93,10 @@ namespace NaturalHistory.World
             public float airFlapAmplitude; // fliers on the ground or water: the beat in the sky view (ColonyGroup.Flight)
             public MeshFilter filter;
             public Mesh restMesh, flightMesh; // flightMesh: wings spread, swapped in on take-off (null = none)
+            public Mesh[] sitMeshes;    // the resting model (species.json restModel) and its LODs, shown while settled (ColonyGroup.Rest); null = none
+            public Mesh walkMesh;       // the model it walks in (LOD0)
+            public string restPath, walkPath; // their Resources paths, for their normal maps (null: the species' model)
+            public bool sitting;
             public Mesh[] lodMeshes;    // { LOD0, LOD1, LOD2 } swapped by screen size (ColonyGroup.Lod); null = no LODs
             public int lodLevel;
             public bool showingFlight;
@@ -579,6 +583,7 @@ namespace NaturalHistory.World
                 if (onGround) StandOnGround(m, grid, poseDt, ref pos, ref rot);
                 FlightPose(m, t, Style == ColonyStyle.Fixed ? 0f : w, hq, turnRate, ref pos, ref rot); // in the sky view fliers are on the wing
                 FlightModel(m, ref scale);
+                RestModel(m, w);
                 m.transform.localPosition = pos + Vector3.down * DepthOffset; // under view: down on the seabed
                 m.transform.localRotation = rot;
                 ApplyScale(m, scale);
@@ -1057,9 +1062,9 @@ namespace NaturalHistory.World
         // Rests a few seconds, turns towards a nearby spot and walks, hops or slithers there.
         private void Wander(Member m, float t, float dt, out Vector3 pos, out Quaternion rot)
         {
-            if (m.coils)
+            if (m.coils || m.sitMeshes != null)
             {
-                // a resting snake lies still in its coil
+                // a resting snake lies still in its coil; one with a resting model sits where it is
                 pos = m.position;
                 rot = Quaternion.Euler(0f, m.heading, 0f);
                 return;

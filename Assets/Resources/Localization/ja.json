@@ -37593,8 +37593,8 @@
    "v": "礁の隙間"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "生物建築のあるタイル（誰のものでも）で：あなたの動物は保護色で隠れ、陸上では巣穴群と同じくいつでも地下に潜って逃げられる。"
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "生物建築のあるタイル（誰のものでも）で：あなたの動物は保護色で隠れる。"
   },
   {
    "k": "Armoured Fishes",
@@ -41749,8 +41749,8 @@
    "v": "石林"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "あなたの陸の動物は陸の下の地中に入れ、そこは不向きな土地になりません。"
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "あなたの陸生動物（飛ばないもの）はカルストの下の洞窟から地下に入れ、そこは不向きな土地にならない。ほかの場所では入れない。"
   },
   {
    "k": "Chloranthus",
@@ -47119,6 +47119,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "自分のマスか隣のマスの{0}を食べるか、狩る：{1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "飛び立つ"
+  },
+  {
+   "k": "Come down",
+   "v": "降りる"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "浮上"
+  },
+  {
+   "k": "Dive",
+   "v": "潜る"
+  },
+  {
+   "k": "Go underground",
+   "v": "地下へ"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "地上へ戻る"
   }
  ]
 }

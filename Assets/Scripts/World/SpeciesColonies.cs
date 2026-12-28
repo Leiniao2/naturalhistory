@@ -1442,6 +1442,15 @@ namespace NaturalHistory.World
                 member.lodMeshes = SpeciesDetail.Lods(def, body, altModel);
                 if (member.limbRate > 0f) member.lodMeshes = LimbMeshes.For(member.lodMeshes, FusedLegs(def));
                 else if (LimbMeshes.Walks(body)) member.lodMeshes = LimbMeshes.ForWalker(member.lodMeshes);
+                // the resting model, if the species has one (a Neanderthal sitting knapping a stone)
+                var restPath = form != null ? null : female && !string.IsNullOrEmpty(def.femaleRestModel) ? def.femaleRestModel : def.restModel;
+                if (!string.IsNullOrEmpty(restPath) && LoadMesh(restPath) is { } sit)
+                {
+                    member.sitMeshes = SpeciesDetail.Lods(def, sit, restPath) ?? new[] { sit };
+                    member.walkMesh  = body;
+                    member.restPath  = restPath;
+                    member.walkPath  = altModel;
+                }
                 group.AddMember(member);
             }
             return footprint / boost; // (a thin body enlarged for its silhouette doesn't crowd its neighbours)

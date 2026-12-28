@@ -39505,8 +39505,8 @@
    "v": "礁隙藏身"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "在任何有生物建筑的格上（无论是谁的）：你的动物隐身（保护色），在陆地上还能像在洞穴群一样随时钻进地下层逃走。"
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "在任何有生物建筑的格上（无论是谁的）：你的动物隐身（保护色）。"
   },
   {
    "k": "Armoured Fishes",
@@ -43745,8 +43745,8 @@
    "v": "石林"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "你的陆生动物可以进入陆地下方的地下层，且在那里不算不适宜的地块。"
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "你的陆生动物（不会飞的）可以从喀斯特下的洞穴进入地下层，且在那里不算不适宜的地块；其他地方不行。"
   },
   {
    "k": "Chloranthus",
@@ -47283,6 +47283,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "吃本格或相邻格的{0}，或捕食：{1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "升空"
+  },
+  {
+   "k": "Come down",
+   "v": "下落"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "上浮"
+  },
+  {
+   "k": "Dive",
+   "v": "下潜"
+  },
+  {
+   "k": "Go underground",
+   "v": "进入地下"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "回到地表"
   }
  ]
 }

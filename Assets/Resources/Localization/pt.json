@@ -34925,8 +34925,8 @@
    "v": "Fendas do recife"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "Em qualquer casa com uma bioconstrução (de quem for): seus animais ficam ocultos pela coloração protetora e, em terra, podem descer ao subsolo a qualquer momento, como numa toca coletiva."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "Em qualquer casa com uma bioconstrução (de quem for): seus animais ficam ocultos pela coloração protetora."
   },
   {
    "k": "Armoured Fishes",
@@ -39401,8 +39401,8 @@
    "v": "Floresta de Pedra"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "Seus animais terrestres podem descer ao subsolo sob as casas de terra, e lá não é terreno inadequado para eles."
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "Seus animais terrestres (não os voadores) podem descer às cavernas sob o carste, e lá não é terreno impróprio para eles; em nenhum outro lugar."
   },
   {
    "k": "Chloranthus",
@@ -43343,6 +43343,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Come {0} na sua casa ou ao lado, ou caça: {1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "Levantar voo"
+  },
+  {
+   "k": "Come down",
+   "v": "Pousar"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "Subir à tona"
+  },
+  {
+   "k": "Dive",
+   "v": "Mergulhar"
+  },
+  {
+   "k": "Go underground",
+   "v": "Para o subsolo"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "Voltar à superfície"
   }
  ]
 }

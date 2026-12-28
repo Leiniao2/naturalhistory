@@ -36217,8 +36217,8 @@
    "v": "Расщелины рифа"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "На любой клетке с биопостройкой (чьей угодно): ваши животные скрыты покровительственной окраской, а на суше могут в любой момент уйти под землю, как в колонии нор."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "На любой клетке с биопостройкой (чьей угодно): ваши животные скрыты покровительственной окраской."
   },
   {
    "k": "Armoured Fishes",
@@ -40693,8 +40693,8 @@
    "v": "Каменный лес"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "Ваши наземные животные могут уходить под землю под сушей, и там им не приходится тяжело."
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "Ваши наземные животные (не летающие) могут спускаться в пещеры под карстом, и там это для них не тяжёлые условия; больше нигде."
   },
   {
    "k": "Chloranthus",
@@ -47079,6 +47079,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Ест {0} на своей клетке или рядом, или охотится: {1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "Взлететь"
+  },
+  {
+   "k": "Come down",
+   "v": "Приземлиться"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "Всплыть"
+  },
+  {
+   "k": "Dive",
+   "v": "Нырнуть"
+  },
+  {
+   "k": "Go underground",
+   "v": "Под землю"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "Выйти на поверхность"
   }
  ]
 }

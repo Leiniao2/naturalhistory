@@ -35485,8 +35485,8 @@
    "v": "Anfratti della scogliera"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "Su ogni casella con una bio-opera (di chiunque): i tuoi animali sono nascosti dalla colorazione protettiva e, sulla terraferma, possono scendere sottoterra in qualsiasi momento, come in una tana colonia."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "Su ogni casella con una bio-opera (di chiunque): i tuoi animali sono nascosti dalla colorazione protettiva."
   },
   {
    "k": "Armoured Fishes",
@@ -39961,8 +39961,8 @@
    "v": "Foresta di pietra"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "I tuoi animali terrestri possono scendere nel sottosuolo sotto le caselle di terra, e lì non è un terreno inadatto per loro."
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "I tuoi animali terrestri (non i volatori) possono scendere nelle grotte sotto il carso, e lì non è terreno inadatto per loro; altrove no."
   },
   {
    "k": "Chloranthus",
@@ -43903,6 +43903,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Mangia {0} sulla sua casella o accanto, oppure caccia: {1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "Spiccare il volo"
+  },
+  {
+   "k": "Come down",
+   "v": "Posarsi"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "Risalire"
+  },
+  {
+   "k": "Dive",
+   "v": "Immergersi"
+  },
+  {
+   "k": "Go underground",
+   "v": "Sottoterra"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "Tornare in superficie"
   }
  ]
 }

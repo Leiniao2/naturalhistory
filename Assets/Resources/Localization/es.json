@@ -35277,8 +35277,8 @@
    "v": "Grietas del arrecife"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "En cualquier casilla con una bioconstrucción (de quien sea): tus animales quedan ocultos por su coloración protectora y, en tierra, pueden meterse bajo tierra en cualquier momento, como en una madriguera."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "En cualquier casilla con una bioconstrucción (de quien sea): tus animales quedan ocultos por su coloración protectora."
   },
   {
    "k": "Armoured Fishes",
@@ -39753,8 +39753,8 @@
    "v": "Bosque de Piedra"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "Tus animales terrestres pueden bajar al subsuelo bajo las casillas de tierra, y allí no es terreno inadecuado para ellos."
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "Tus animales terrestres (no los voladores) pueden bajar a las cuevas bajo el karst, y allí no es terreno hostil para ellos; en ningún otro sitio."
   },
   {
    "k": "Chloranthus",
@@ -43695,6 +43695,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Come {0} en su casilla o al lado, o caza: {1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "Alzar el vuelo"
+  },
+  {
+   "k": "Come down",
+   "v": "Bajar"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "Subir a la superficie"
+  },
+  {
+   "k": "Dive",
+   "v": "Sumergirse"
+  },
+  {
+   "k": "Go underground",
+   "v": "Bajo tierra"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "Volver a la superficie"
   }
  ]
 }

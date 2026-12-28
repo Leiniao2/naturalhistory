@@ -34585,8 +34585,8 @@
    "v": "Riffspalten"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "Auf jedem Feld mit einem Biobauwerk (egal wessen): Deine Tiere sind durch Tarnfärbung verborgen und können an Land jederzeit in den Boden abtauchen, wie an einem Bausystem."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "Auf jedem Feld mit einem Biobauwerk (egal wessen): Deine Tiere sind durch Tarnfärbung verborgen."
   },
   {
    "k": "Armoured Fishes",
@@ -39061,8 +39061,8 @@
    "v": "Steinwald"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "Deine Landtiere können unter Landfeldern in den Boden gehen, und dort ist es für sie kein ungeeignetes Gelände."
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "Deine Landtiere (keine Flieger) können in die Höhlen unter dem Karst hinab, und dort ist es keine Härte für sie; anderswo nicht."
   },
   {
    "k": "Chloranthus",
@@ -43003,6 +43003,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Frisst {0} auf seinem Feld oder daneben, oder jagt: {1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "Aufsteigen"
+  },
+  {
+   "k": "Come down",
+   "v": "Landen"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "Auftauchen"
+  },
+  {
+   "k": "Dive",
+   "v": "Abtauchen"
+  },
+  {
+   "k": "Go underground",
+   "v": "In den Boden"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "Zurück an die Oberfläche"
   }
  ]
 }

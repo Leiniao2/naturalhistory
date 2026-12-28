@@ -35369,8 +35369,8 @@
    "v": "Crevasses du récif"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "Sur toute case portant une bio-construction (à qui que ce soit) : vos animaux sont cachés par leurs couleurs protectrices et, sur terre, peuvent à tout moment s’enfoncer sous terre, comme dans une garenne."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "Sur toute case portant une bio-construction (à qui que ce soit) : vos animaux sont cachés par leurs couleurs protectrices."
   },
   {
    "k": "Armoured Fishes",
@@ -39845,8 +39845,8 @@
    "v": "Forêt de pierre"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "Vos animaux terrestres peuvent descendre dans le sous-sol sous les cases de terre, et ce n'est pas un terrain inadapté pour eux."
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "Vos animaux terrestres (pas ceux qui volent) peuvent descendre dans les grottes sous le karst, et ce n’y est pas un terrain hostile ; nulle part ailleurs."
   },
   {
    "k": "Chloranthus",
@@ -43787,6 +43787,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Mange des {0} sur sa case ou à côté, ou chasse : {1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "S’envoler"
+  },
+  {
+   "k": "Come down",
+   "v": "Se poser"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "Remonter"
+  },
+  {
+   "k": "Dive",
+   "v": "Plonger"
+  },
+  {
+   "k": "Go underground",
+   "v": "Sous terre"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "Revenir en surface"
   }
  ]
 }

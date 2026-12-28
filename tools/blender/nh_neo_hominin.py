@@ -78,6 +78,9 @@ class Spec:
     glutes: float = 1.0          # buttock depth factor
     pecs: float = 1.0            # pectoral plates (male)
     fine_tris: int = 5000        # triangle budget of the hands and feet
+    # "walk" (mid-stride, legs swung by the map shader at mapHip) or "sit_knap" (human_body only:
+    # a resting pose, seated on the ground knapping a stone core with a hammerstone; not leg-animated)
+    pose: str = "walk"
 
 
 def build(s):
@@ -218,7 +221,9 @@ def _body_rest(b, s, S, shoulder, pelvis, chest, up, HAIR, SKIN):
                       [S * s.hip * 1.12, S * s.hip * 1.18], sides=14, scale_xy=(1.0, 0.75)), (0, 0, 1))
 
 
-def _finish(b, s, S, zh, hc, hr, fine=None):
+def _finish(b, s, S, zh, hc, hr, fine=None, head_rot=None, props=()):
+    """head_rot: the head's rotation (a 3x3) when it is posed (sit_knap), so the hairline and eyes
+    follow it. props: (bmesh, rgb) pairs added crisp and flat-shaded after the fuse (the stones)."""
     # finer than the Spec asks: the Neogene megafauna are seen big and close on the map, and at the
     # old resolution their bodies came out lumpy, with stick legs (DETAIL / TRIS scale every Spec)
     fused = b.fuse(voxel=s.voxel * DETAIL, smooth=SMOOTH, smooth_factor=0.6, max_tris=int(s.max_tris * TRIS))
@@ -237,6 +242,8 @@ def _finish(b, s, S, zh, hc, hr, fine=None):
             p, n = l.vert.co, l.vert.normal
             hair_w = t[0] * s.fur
             q = p - hc
+            if head_rot is not None:
+                q = head_rot.transposed() @ q   # into the posed head's own frame
             if s.human_face:
                 qy, qz = q.y / hr, q.z / hr
                 # hairline: high on the forehead, over the ears at the sides, low at the nape
@@ -262,11 +269,14 @@ def _finish(b, s, S, zh, hc, hr, fine=None):
     mb = nh.MeshBuilder()
     if s.human_face:
         from mathutils.bvhtree import BVHTree
-        human_eyes(mb, BVHTree.FromBMesh(fused), s, hc, hr)   # before mb.add, which consumes the bmesh
+        human_eyes(mb, BVHTree.FromBMesh(fused), s, hc, hr, head_rot)   # before mb.add, which consumes the bmesh
     mb.add(fused)
     for fb in fine or ():   # each hand and foot, fused on its own at a finer voxel so fingers and toes stay apart
         ff = fb.fuse(voxel=S * 0.0014, smooth=3, smooth_factor=0.5, max_tris=s.fine_tris // len(fine))
         mb.add(ff, color=lambda co, n: nh.lerp(s.skin, nh.lerp(s.skin, (0, 0, 0), 0.3), 0.3 * max(0.0, noise.noise(co * 25))))
+    for pb, pc in props:
+        mb.add(pb, color=lambda co, n, pc=pc: nh.lerp(pc, nh.lerp(pc, (0, 0, 0), 0.35), 0.5 * max(0.0, noise.noise(co * 60))),
+               smooth=False)
     for sx in (() if s.human_face else (-1, 1)):
         e = hc + Vector((sx * hr * 0.30, -hr * (1.04 - s.eye_sink), -hr * 0.6 * s.eye_sink))
         out = Vector((sx * 0.35, -1, 0)).normalized()
@@ -279,27 +289,34 @@ def _finish(b, s, S, zh, hc, hr, fine=None):
     obj = mb.to_object(s.name)
     nh.ground_to_zero(obj)
     top = max(v.co.z for v in obj.data.vertices)
-    print(f"{s.name}: hip at {zh:.3f}, height {top:.3f}, mapHip ~ {zh / top:.2f}")
+    if s.pose != "walk":   # a still pose: no hips for the map's leg swing
+        print(f"{s.name}: pose {s.pose} (not leg-animated), height {top:.3f}")
+    else:
+        print(f"{s.name}: hip at {zh:.3f}, height {top:.3f}, mapHip ~ {zh / top:.2f}")
     return obj
 
 
-def human_eyes(mb, tree, s, hc, hr):
+def human_eyes(mb, tree, s, hc, hr, R=None):
     """Eyes set in the face under the brow: a white almond, a dark iris and pupil and a skin lid,
-    placed where a ray from in front meets the fused surface (so they never bulge out)."""
+    placed where a ray from in front meets the fused surface (so they never bulge out).
+    R: the head's rotation when it is posed (offsets are in the head's frame)."""
+    def o(v):
+        return v if R is None else R @ v
     for sx in (-1, 1):
-        aim = hc + Vector((sx * hr * 0.31, -hr * 0.6, -hr * 0.22))
-        hit, nrm, _i, _d = tree.ray_cast(aim + Vector((0, -hr * 2.0, 0)), Vector((0, 1, 0)))
+        aim = hc + o(Vector((sx * hr * 0.31, -hr * 0.6, -hr * 0.22)))
+        hit, nrm, _i, _d = tree.ray_cast(aim + o(Vector((0, -hr * 2.0, 0))), o(Vector((0, 1, 0))))
         if hit is None:
             continue
         r = hr * s.eye
-        e = hit + Vector((0, r * 0.55 + hr * s.eye_sink, 0))   # eyeball centre just behind the skin
-        fwd = Vector((sx * 0.12, -1, 0)).normalized()
-        mb.add(nh.ellipsoid(tuple(e + Vector((0, -r * 0.05, 0))), (r * 1.25, r * 0.75, r * 0.62), subdivisions=3),
+        e = hit + o(Vector((0, r * 0.55 + hr * s.eye_sink, 0)))   # eyeball centre just behind the skin
+        fwd = o(Vector((sx * 0.12, -1, 0)).normalized())
+        rot = None if R is None else R   # the almonds and lids tilt with the head
+        mb.add(nh.ellipsoid(tuple(e + o(Vector((0, -r * 0.05, 0)))), (r * 1.25, r * 0.75, r * 0.62), subdivisions=3, rotation=rot),
                s.sclera or (0.9, 0.88, 0.84))
-        mb.add(nh.ellipsoid(tuple(e + fwd * r * 0.62), (r * 0.52, r * 0.2, r * 0.52), subdivisions=2), s.iris)
-        mb.add(nh.ellipsoid(tuple(e + fwd * r * 0.70), (r * 0.24, r * 0.16, r * 0.24), subdivisions=2), (0.01, 0.01, 0.01))
-        mb.add(nh.ellipsoid(tuple(e + fwd * r * 0.22 + Vector((0, 0, r * (0.80 if s.human_body else 0.66)))), (r * 1.35, r * 0.85, r * 0.22),
-                            subdivisions=2), tuple(c * 0.8 for c in s.skin))   # upper lid
+        mb.add(nh.ellipsoid(tuple(e + fwd * r * 0.62), (r * 0.52, r * 0.2, r * 0.52), subdivisions=2, rotation=rot), s.iris)
+        mb.add(nh.ellipsoid(tuple(e + fwd * r * 0.70), (r * 0.24, r * 0.16, r * 0.24), subdivisions=2, rotation=rot), (0.01, 0.01, 0.01))
+        mb.add(nh.ellipsoid(tuple(e + fwd * r * 0.22 + o(Vector((0, 0, r * (0.80 if s.human_body else 0.66))))), (r * 1.35, r * 0.85, r * 0.22),
+                            subdivisions=2, rotation=rot), tuple(c * 0.8 for c in s.skin))   # upper lid
 
 
 # ---------------------------------------------------------------- opt-in anatomical human body
@@ -464,6 +481,14 @@ def build_human(s):
         z = Z(u)
         return Vector((0, S * cy - math.sin(lean) * (z - zh), z))
 
+    rest = s.pose == "sit_knap"
+    M = Mh = None
+    if rest:   # the trunk tips forward about the hip joints and drops to sit; the head bows further
+        M, Mh = _sit_frames(s, S, zh, C(1.0, 0.012))
+
+    def add_trunk(src, tag):   # trunk parts are modelled standing, then posed
+        b.add(src if M is None else nh.transform(src, M), tag)
+
     gl = s.glutes
     pec = 0.0 if female else s.pecs   # the pectoral shelf: its lower border a crease across the chest
     rows = [(-0.12, 0.074 * wh, 0.050, 0.050, 0.006), (0.0, 0.099 * wh, 0.056, 0.068 * gl, 0.010),
@@ -473,29 +498,37 @@ def build_human(s):
             (0.66, 0.093 * ws, 0.061 * wc, 0.060 * wc, 0.002), (0.72, 0.097 * ws, (0.061 + 0.009 * pec) * wc, 0.062 * wc, 0.002),
             (0.84, 0.100 * ws, (0.062 + 0.006 * pec) * wc, 0.064 * wc, 0.006),
             (0.95, 0.072 * ws, 0.050 * wc, 0.056 * wc, 0.010), (1.07, 0.044 * s.bulk, 0.040 * s.bulk, 0.040 * s.bulk, 0.012)]
-    b.add(_loft([(C(u, cy), S * a, S * df, S * db) for u, a, df, db, cy in rows]), SKIN)
+    add_trunk(_loft([(C(u, cy), S * a, S * df, S * db) for u, a, df, db, cy in rows]), SKIN)
     # neck and the trapezius slope to the shoulders
     nb = C(1.0, 0.012)
-    b.add(nh.tube([tuple(nb), tuple(hc + Vector((0, hr * 0.25, -hr * 0.70)))], [S * 0.036 * s.bulk, S * 0.033 * s.bulk], sides=16), SKIN)
+    if rest:
+        b.add(nh.tube([tuple(M @ nb), tuple(Mh @ (hc + Vector((0, hr * 0.25, -hr * 0.70))))], [S * 0.036 * s.bulk, S * 0.033 * s.bulk],
+                      sides=16), SKIN)
+    else:
+        b.add(nh.tube([tuple(nb), tuple(hc + Vector((0, hr * 0.25, -hr * 0.70)))], [S * 0.036 * s.bulk, S * 0.033 * s.bulk], sides=16), SKIN)
     for sx in (-1, 1):
-        b.add(nh.tube([tuple(nb + Vector((sx * S * 0.02, S * 0.008, S * 0.035))), tuple(C(0.93, 0.012) + Vector((sx * S * 0.092 * ws, 0, 0)))],
-                      [S * 0.026 * s.bulk, S * 0.018 * s.bulk], sides=12), SKIN)
+        add_trunk(nh.tube([tuple(nb + Vector((sx * S * 0.02, S * 0.008, S * 0.035))), tuple(C(0.93, 0.012) + Vector((sx * S * 0.092 * ws, 0, 0)))],
+                          [S * 0.026 * s.bulk, S * 0.018 * s.bulk], sides=12), SKIN)
         # deltoid, and pectoral plate (male) or breast (female)
-        b.add(nh.ellipsoid(tuple(C(0.86, 0.004) + Vector((sx * S * 0.108 * ws, 0, 0))),
+        add_trunk(nh.ellipsoid(tuple(C(0.86, 0.004) + Vector((sx * S * 0.108 * ws, 0, 0))),
                            (S * 0.028 * s.bulk ** 0.5, S * 0.036 * s.bulk ** 0.5, S * 0.042 * s.bulk ** 0.5)), SKIN)
         if female:
             br = s.breasts
             # breast: a soft teardrop low on the chest, angled a little outward
-            b.add(_frame_ellipsoid(C(0.63, 0.0) + Vector((sx * S * 0.050, -S * 0.052 * wc, 0)),
+            add_trunk(_frame_ellipsoid(C(0.63, 0.0) + Vector((sx * S * 0.050, -S * 0.052 * wc, 0)),
                                    (S * 0.036 * br, S * 0.022 * br, S * 0.034 * br),
                                    Vector((1, 0.25 * sx, 0)).normalized(), Vector((-0.25 * sx, 1, 0)).normalized(), Vector((0, 0, 1))), SKIN)
         # buttock
-        b.add(nh.ellipsoid(tuple(C(0.06, 0.050 * gl) + Vector((sx * S * 0.046 * wh, 0, 0))),
+        add_trunk(nh.ellipsoid(tuple(C(0.06, 0.050 * gl) + Vector((sx * S * 0.046 * wh, 0, 0))),
                            (S * 0.052 * wh, S * 0.040 * gl, S * 0.062)), SKIN)
     # arms (right arm forward, swinging against the legs), elbows a little bent
     arm_len = S * s.arm - S * 0.108
     lu, lf = arm_len / (1 + s.forearm), arm_len * s.forearm / (1 + s.forearm)
-    for sx, sw in ((-1, -1), (1, 1)):
+    props = []
+    if rest:
+        legs = _sit_legs(b, part, s, S, zh, M, wh, SKIN)
+        props = _sit_arms(b, part, s, S, M, [C(0.90, 0.004) + Vector((sx * S * 0.106 * ws, 0, 0)) for sx in (-1, 1)], lu, lf, legs, SKIN)
+    for sx, sw in (() if rest else ((-1, -1), (1, 1))):
         J = C(0.90, 0.004) + Vector((sx * S * 0.106 * ws, 0, 0))
         du = _rot(Vector((sx * 0.10, 0, -1)).normalized(), 'X', 12 * sw)
         E = J + du * lu
@@ -510,7 +543,7 @@ def build_human(s):
         _hand(b, part(), s, S, W, df_, sx, SKIN)
     # legs (left leg forward): two-bone legs from the hip joints to the ankles, knees forward
     st = s.stride * S * 0.6
-    for sx, sw in ((-1, 1), (1, -1)):
+    for sx, sw in (() if rest else ((-1, 1), (1, -1))):
         H = Vector((sx * S * 0.052 * wh, S * 0.005, zh))
         A = Vector((sx * S * 0.047, -st * sw, S * 0.045))
         L = max((zh - S * 0.045) * 1.005, (A - H).length * 1.012)
@@ -527,9 +560,16 @@ def build_human(s):
         b.add(nh.ellipsoid(tuple(K.lerp(A, 0.30) + Vector((0, S * 0.014, 0))), (S * 0.030 * bk, S * 0.027 * bk, S * 0.062)), SKIN)  # calf
         _foot(b, part(), s, S, A, sx, SKIN)
     # head, then hair
+    if rest:   # modelled upright, then bowed over the work
+        _add = b.add
+        b.add = lambda src, color=None, **kw: _add(nh.transform(src, Mh), color, **kw)
     human_head(b, s, hc, hr, (1, 0, 0), SKIN)
     _hair(b, s, hc, hr, LOCK)
-    if s.wrap:   # hide loincloth: a thong belt with a flap hanging in front and one over the buttocks
+    if rest:
+        b.add = _add
+    if s.wrap and rest:
+        _sit_wrap(b, add_trunk, s, S, C, Z, M, wh, gl, WRAP)
+    elif s.wrap:   # hide loincloth: a thong belt with a flap hanging in front and one over the buttocks
         u = 0.24
         c = C(u, 0.003)
         a, df, db = S * 0.094 * wh + S * 0.006, S * 0.059 * s.belly + S * 0.006, S * 0.062 * gl + S * 0.006
@@ -543,7 +583,155 @@ def build_human(s):
         for y0, y1, w in ((-S * 0.063 * s.belly, -S * 0.066, 0.050), (S * 0.090 * gl, S * 0.098 * gl, 0.058)):
             b.add(nh.tube([(0, y0, zt), (0, y0, zm), (0, y1, zb)], [S * w, S * (w + 0.002), S * w], sides=12,
                           scale_xy=(0.28, 1.0)), WRAP)
+    if rest:
+        return _finish(b, s, S, zh, Mh @ hc, hr, fine=parts, head_rot=Mh.to_3x3(), props=props)
     return _finish(b, s, S, zh, hc, hr, fine=parts)
+
+
+# ---------------------------------------------------------------- sit_knap: seated, knapping a stone
+
+SIT_LEAN = 18.0      # trunk tipped forward over the work, degrees
+SIT_BOW = 14.0       # the head bowed further, looking at the stone
+CORE = (0.47, 0.42, 0.35)      # flint core: grey-brown
+HAMMER = (0.43, 0.41, 0.37)    # river-cobble hammerstone: greyer
+
+
+def _sit_frames(s, S, zh, nb):
+    """M: the standing trunk tipped forward SIT_LEAN about the hip joints and dropped so the hip
+    joints sit a thigh's thickness above the ground. Mh: M, with the head bowed about the neck."""
+    hs = S * 0.060
+    M = (Matrix.Translation(Vector((0, 0, hs))) @ Matrix.Rotation(math.radians(SIT_LEAN), 4, 'X')
+         @ Matrix.Translation(Vector((0, 0, -zh))))
+    Mh = M @ Matrix.Translation(nb) @ Matrix.Rotation(math.radians(SIT_BOW), 4, 'X') @ Matrix.Translation(-nb)
+    return M, Mh
+
+
+def _sit_legs(b, part, s, S, zh, M, wh, SKIN):
+    """Sitting cross-legged: thighs out to the sides, knees low, the shins crossed in front (the right
+    ankle ahead of the left) and each foot lying on its outer edge under the other leg, toes out.
+    Returns {sx: (H, K, A)}."""
+    out = {}
+    R = M.to_3x3()
+    L = (zh - S * 0.045) * 1.005           # the walker's leg length
+    lt, ls = L / (1 + s.shin), L * s.shin / (1 + s.shin)
+    bk = s.bulk
+    for sx in (-1, 1):
+        H = M @ Vector((sx * S * 0.052 * wh, S * 0.005, zh))
+        A = Vector((-sx * S * (0.030 if sx > 0 else 0.040), -S * (0.165 if sx > 0 else 0.225), S * 0.040))
+        # the foot, modelled flat under an ankle at the origin, rolled onto its outer edge and turned
+        # toes-out, then set down with its lowest point on the ground
+        A0 = Vector((0, 0, S * 0.045))
+        tb, tf = nh.MeshBuilder(), nh.MeshBuilder()
+        _add = tf.add
+        tf.add = lambda src, color=(0, 1, 0), **kw: _add(src, color, **kw)
+        _foot(tb, tf, s, S, A0, sx, SKIN, toe_out=0)
+        T = (Matrix.Rotation(math.radians(-sx * 55), 4, 'Z') @ Matrix.Rotation(math.radians(sx * 90), 4, 'Y')
+             @ Matrix.Translation(-A0))
+        nh.transform(tb.bm, T)
+        nh.transform(tf.bm, T)
+        zmin = min(v.co.z for bm_ in (tb.bm, tf.bm) for v in bm_.verts)
+        lift = Matrix.Translation(Vector((A.x, A.y, -zmin)))
+        nh.transform(tb.bm, lift)
+        nh.transform(tf.bm, lift)
+        A = Vector((A.x, A.y, -zmin))   # the shin ends at the rolled foot's ankle
+        K = _ik(H, A, lt, ls, Vector((sx, -0.25, 0.10)))
+        out[sx] = (H, K, A)
+        td, sd = (K - H).normalized(), (A - K).normalized()
+        kc = -((H - K).normalized() + (A - K).normalized()).normalized()   # front of the bent knee
+        tu = (Vector((0, 0, 1)) - td * td.z).normalized()                   # top of the thigh
+        post = -(kc - sd * kc.dot(sd)).normalized()                         # back of the shin
+        top = H + R @ Vector((-sx * S * 0.004, 0, S * 0.05))
+        b.add(nh.tube([tuple(top), tuple(H + (K - H) * 0.04), tuple(H.lerp(K, 0.25)), tuple(H.lerp(K, 0.5)), tuple(H.lerp(K, 0.8)), tuple(K),
+                       tuple(K.lerp(A, 0.2)), tuple(K.lerp(A, 0.38)), tuple(K.lerp(A, 0.72)), tuple(A)],
+                      [S * 0.040 * bk, S * 0.057 * bk, S * 0.054 * bk, S * 0.047 * bk, S * 0.037 * bk, S * 0.032 * bk,
+                       S * 0.031 * bk, S * 0.029 * bk, S * 0.022 * bk, S * 0.019 * bk], sides=18), SKIN)
+        b.add(nh.ellipsoid(tuple(H.lerp(K, 0.78) + tu * S * 0.012 - td.cross(tu).normalized() * sx * S * 0.006),
+                           (S * 0.024 * bk, S * 0.024 * bk, S * 0.024 * bk)), SKIN)                  # vastus medialis
+        b.add(nh.ellipsoid(tuple(K + kc * S * 0.022), (S * 0.017, S * 0.015, S * 0.017)), SKIN)     # kneecap
+        lat = sd.cross(post).normalized()
+        b.add(_frame_ellipsoid(K.lerp(A, 0.30) + post * S * 0.014, (S * 0.030 * bk, S * 0.027 * bk, S * 0.062), lat, post, sd), SKIN)  # calf
+        b.add(tb.bm)
+        part().add(tf.bm)
+    return out
+
+
+def _palm_frame(d, sx):
+    """(thumb side f, palm normal n_in) of a hand pointing along d, as _hand builds it."""
+    n_in = Vector((-sx, 0, 0))
+    f = n_in.cross(d).normalized() * sx
+    if f.y > 0:
+        f = -f
+    n_in = d.cross(f).normalized()
+    if n_in.x * sx > 0:
+        n_in = -n_in
+    return f, n_in
+
+
+def _stone(c, radii, axes, seed, rough):
+    """A knobbly, faceted pebble (flat-shaded): an icosphere pushed in and out by noise."""
+    return nh.ellipsoid(tuple(c), radii, subdivisions=2, rotation=Matrix(axes).transposed(),
+                        deform=lambda n: 1.0 + rough * noise.noise(n * 2.2 + Vector((seed, seed * 0.7, -seed))))
+
+
+def _sit_arms(b, part, s, S, M, J_local, lu, lf, legs, SKIN):
+    """Left hand (+X) steadies the core on the left knee; the right (-X) is raised with the
+    hammerstone over it, mid-strike. Returns the two stones as props."""
+    bk = s.bulk
+    k = S * (1.0 + 0.15 * (s.bulk - 1.0))
+    _H, Kl, _A = legs[1]
+    _H, Kr, _A = legs[-1]
+    core_c = Vector((S * 0.045, -S * 0.200, S * 0.120))          # held in the lap, over the left shin
+    core_r = (S * 0.030, S * 0.024, S * 0.021)
+    ham_r = (S * 0.027, S * 0.023, S * 0.021)
+    plan = {
+        1: (Vector((-0.40, -0.85, -0.25)).normalized(), core_c, core_r, Vector((1.0, 0.3, -0.4))),
+        -1: (Vector((0.35, -0.55, -0.75)).normalized(), core_c + Vector((-S * 0.025, -S * 0.055, S * 0.140)), ham_r,
+             Vector((-1.0, 0.3, -0.3))),
+    }
+    props = []
+    for sx, J0 in zip((-1, 1), J_local):
+        J = M @ J0
+        d, sc, sr, bend = plan[sx]
+        f, n_in = _palm_frame(d, sx)
+        if sx > 0:   # the core sits in the palm, the fingers round it
+            grip = d * S * 0.040 + n_in * (k * 0.012 + sr[0] * 0.90)
+        else:        # the hammerstone is held out at the fingertips, so it shows under the fist
+            grip = d * S * 0.082 + n_in * (k * 0.010 + sr[0] * 0.55)
+        W = sc - grip
+        reach = (W - J).length
+        E = _ik(J, W, lu, lf, bend)
+        if reach > (lu + lf) * 0.999:
+            print(f"  sit_knap: {'left' if sx > 0 else 'right'} hand short of its stone by {reach - (lu + lf):.3f}")
+            W = E + (W - E).normalized() * lf
+        b.add(nh.tube([tuple(J), tuple(J.lerp(E, 0.3)), tuple(J.lerp(E, 0.55)), tuple(J.lerp(E, 0.85)), tuple(E),
+                       tuple(E.lerp(W, 0.22)), tuple(E.lerp(W, 0.5)), tuple(E.lerp(W, 0.82)), tuple(W)],
+                      [S * 0.037 * bk, S * 0.034 * bk, S * 0.035 * bk, S * 0.029 * bk, S * 0.026 * bk,
+                       S * 0.028 * bk, S * 0.025 * bk, S * 0.019 * bk, S * 0.0165 * bk], sides=16), SKIN)
+        _hand(b, part(), s, S, W, d, sx, SKIN)
+        c = W + grip
+        props.append((_stone(c, sr, (f, n_in, d), 3.1 if sx > 0 else 7.7, 0.22 if sx > 0 else 0.10), CORE if sx > 0 else HAMMER))
+        print(f"  sit_knap: {'left' if sx > 0 else 'right'} shoulder {tuple(round(x, 3) for x in J)}, elbow "
+              f"{tuple(round(x, 3) for x in E)}, wrist {tuple(round(x, 3) for x in W)}, reach {reach:.3f}/{lu + lf:.3f}")
+    return props
+
+
+def _sit_wrap(b, add_trunk, s, S, C, Z, M, wh, gl, WRAP):
+    """The hide loincloth of the walker: the front flap lying forward over the crossed legs, the
+    back one only down to the seat (it is sat on)."""
+    u = 0.24
+    c = C(u, 0.003)
+    a, df, db = S * 0.094 * wh + S * 0.006, S * 0.059 * s.belly + S * 0.006, S * 0.062 * gl + S * 0.006
+    ring = [c + Vector((a * math.cos(t), (db if math.sin(t) > 0 else df) * math.sin(t), 0))
+            for t in (k / 24 * math.tau for k in range(25))]
+    add_trunk(nh.tube([tuple(p) for p in ring], [S * 0.008] * len(ring), sides=8), WRAP)
+    zt, zm = Z(u - 0.03), Z(0.0)
+    y0 = -S * 0.063 * s.belly
+    p0, p1 = M @ Vector((0, y0, zt)), M @ Vector((0, y0, zm))
+    p2 = p1 + Vector((0, -S * 0.085, 0))
+    p2.z = max(S * 0.012, p1.z - S * 0.05)
+    b.add(nh.tube([tuple(p0), tuple(p1), tuple(p2)], [S * 0.050, S * 0.052, S * 0.050], sides=12, scale_xy=(0.28, 1.0)), WRAP)
+    y0 = S * 0.090 * gl
+    add_trunk(nh.tube([(0, y0, zt), (0, y0 + S * 0.004, Z(0.08))], [S * 0.058, S * 0.060], sides=12, scale_xy=(0.28, 1.0)), WRAP)
 
 
 def main(spec, ground=(0.45, 0.42, 0.30)):

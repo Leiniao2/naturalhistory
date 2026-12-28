@@ -196,7 +196,7 @@
         {
           "id": "himalaya",
           "name": "Himalaya",
-          "description": "Your land animals can go up mountains (the summits of the sky layer, open from the Triassic), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
+          "description": "Your land animals can go onto mountain tiles (they live on the slopes, in the surface layer), mountains are never unsuited ground for them, and they can found habitat centers there, which no other realm can.",
           "early": false
         }
       ]
@@ -867,7 +867,7 @@
         {
           "id": "stone_forest",
           "name": "Stone Forest",
-          "description": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
+          "description": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
           "early": false
         },
         {
@@ -1068,7 +1068,7 @@
         {
           "id": "kupferschiefer",
           "name": "Kupferschiefer",
-          "description": "Your animals reach the sky layer (the open sky and the mountain tops) a period sooner, from the Permian, when the first gliding reptiles took to the air.",
+          "description": "Your animals reach the sky layer a period sooner, from the Permian, when the first gliding reptiles took to the air.",
           "early": false
         },
         {
@@ -1450,7 +1450,7 @@
         {
           "id": "reef_crevices",
           "name": "Reef Crevices",
-          "description": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
+          "description": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
           "early": true
         },
         {

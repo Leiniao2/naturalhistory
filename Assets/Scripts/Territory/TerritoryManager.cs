@@ -364,7 +364,7 @@ namespace NaturalHistory.Territory
             var spots = new List<HexCell> { cell };
             spots.AddRange(grid.GetNeighbors(cell).Where(n => n != null));
             var prey = GameDataLoader.Species
-                .Where(d => d != null && d.id != hunter.id && colonies.IsAliveNow(d) && SpeciesColonies.CanTravel(d) &&
+                .Where(d => d != null && d.id != hunter.id && colonies.IsAliveNow(d) && SpeciesColonies.CanTravel(d) && !WildBirths.NeverWild(d) &&
                             (FoodWeb.IsPrey(hunter, d) || hunter.diet == "Scavenger" && d.kingdom == "Animalia"))
                 .OrderBy(FoodWeb.Stage).ThenBy(_ => rng.Next())
                 .ToList();

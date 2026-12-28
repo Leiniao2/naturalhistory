@@ -1233,6 +1233,14 @@
       "detail": "skin",
       "mapSize": 1024
     },
+    "HomoNeanderthalensisFemaleRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoNeanderthalensisRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
     "HomoSapiens": {
       "detail": "skin",
       "mapSize": 1024

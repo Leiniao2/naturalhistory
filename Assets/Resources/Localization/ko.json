@@ -35845,8 +35845,8 @@
    "v": "산호초 틈"
   },
   {
-   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring, and on land they can go down into the ground at any time, as at a burrow warren.",
-   "v": "생물 건축물이 있는 모든 타일(누구의 것이든)에서: 당신의 동물은 보호색으로 숨고, 육지에서는 굴 군락처럼 언제든 지하로 들어가 피할 수 있음."
+   "k": "On any tile with a biowork (anyone's): your animals are hidden by protective colouring.",
+   "v": "생물 건축물이 있는 모든 타일(누구의 것이든)에서: 당신의 동물은 보호색으로 숨음."
   },
   {
    "k": "Armoured Fishes",
@@ -40001,8 +40001,8 @@
    "v": "석림"
   },
   {
-   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
-   "v": "당신의 육상 동물은 육지 아래 땅속으로 들어갈 수 있으며, 그곳은 부적합한 땅이 아닙니다."
+   "k": "Your land animals (not fliers) can go down into the caves under karst, and it is no hardship for them there; nowhere else.",
+   "v": "당신의 육상 동물(날지 않는)은 카르스트 아래 동굴로 지하층에 들어갈 수 있고 그곳은 부적합한 지형이 아님. 다른 곳은 불가."
   },
   {
    "k": "Chloranthus",
@@ -47079,6 +47079,30 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "자기 칸이나 이웃 칸의 {0}을(를) 먹거나 사냥한다: {1}"
+  },
+  {
+   "k": "Fly up",
+   "v": "날아오르기"
+  },
+  {
+   "k": "Come down",
+   "v": "내려앉기"
+  },
+  {
+   "k": "Rise to the surface",
+   "v": "떠오르기"
+  },
+  {
+   "k": "Dive",
+   "v": "잠수"
+  },
+  {
+   "k": "Go underground",
+   "v": "지하로"
+  },
+  {
+   "k": "Back to the surface",
+   "v": "지상으로"
   }
  ]
 }

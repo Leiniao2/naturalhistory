@@ -9,9 +9,13 @@ reddish-brown head hair, light skin and a hide wrap round the waist.
 Built with nh_neo_hominin.py. Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/homo_neanderthalensis.py -- [--render out.png]
+  blender --background --python tools/blender/homo_neanderthalensis.py -- [--female] [--rest] [--render out.png]
 
 Output: Assets/Resources/Models/Species/HomoNeanderthalensis.fbx
+  --female  the woman (HomoNeanderthalensisFemale.fbx)
+  --rest    the resting pose: the same person seated on the ground knapping a flint core with a
+            hammerstone (HomoNeanderthalensisRest.fbx / HomoNeanderthalensisFemaleRest.fbx; not
+            leg-animated). Build with --lods --bake --map-size 1024 like the walker.
 """
 
 import sys
@@ -21,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_hominin as q  # noqa: E402
 
 FEMALE = "--female" in sys.argv   # the woman (HomoNeanderthalensisFemale.fbx, species.json femaleModel)
+REST = "--rest" in sys.argv       # seated, knapping a stone (…Rest.fbx)
 
 SPEC = q.Spec(
     name="HomoNeanderthalensisFemale" if FEMALE else "HomoNeanderthalensis",
@@ -43,6 +48,10 @@ if FEMALE:   # smaller and lighter-built, no beard, breasts, long hair
     SPEC.beard = 0.0
     SPEC.breasts = 1.0
     SPEC.long_hair = 0.9
+
+if REST:
+    SPEC.name += "Rest"
+    SPEC.pose = "sit_knap"
 
 if __name__ == "__main__":
     q.main(SPEC)

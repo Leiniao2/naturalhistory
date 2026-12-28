@@ -10655,7 +10655,8 @@
    "item": "burrowing_escape",
    "tags": [
     "burrows|light",
-    "moves"
+    "moves",
+    "burrows|walks|swims"
    ]
   },
   {
@@ -11218,7 +11219,8 @@
    "item": "burrow_systems",
    "tags": [
     "burrows|light",
-    "land"
+    "land",
+    "burrows|walks"
    ]
   },
   {
