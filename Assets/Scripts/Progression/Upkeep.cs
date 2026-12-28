@@ -17,6 +17,8 @@ namespace NaturalHistory.Progression
     // the dearer each group of it. Items the player has switched off (EvolutionManager.SetOff) aren't
     // the species' and cost nothing. Each group's share is kept in fractions and the player's total
     // rounded once (For), so every item counts. Flat EP, not grown with the periods.
+    // None at all for a group in its own habitats: on a tile whose terrain or present-day biome its
+    // species lists (InHabitat; as SpeciesColonies.FitsHabitat), fliers by the ground below them.
     // Some Functions and Behaviors items make it nothing on some ground (TraitEffects.upkeepFreeAt),
     // canadian_shield on and next to its habitat centers (ice_fortress in polar seas,
     // red_beds_of_perm on dry land, amazon_rivers on rivers: RealmAbilities.UpkeepFree), and polar_night halves it.
@@ -47,12 +49,18 @@ namespace NaturalHistory.Progression
         public static float ExactAt(ColonyGroup g, HexCell cell)
         {
             if (g == null || cell == null) return 0f;
+            if (InHabitat(g.Definition, cell)) return 0f; // at home: its own habitats
             if (RealmAbilities.UpkeepFree(g, cell)) return 0f; // canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers: where they stand
             if (g.Owner != null && TraitBonuses.OnPlace(cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0f; // its items: none on this ground
             if (Bioworks.UpkeepFree(g, cell)) return 0f; // a foram bank of its owner's on or next to its tile
             float ep = Exact(g.Definition, g.Owner);
             return WonderRewards.HalfUpkeep(g) ? ep / 2f : ep;
         }
+
+        // Whether `cell` is one of `def`'s habitats (its terrain or its present-day biome listed)
+        public static bool InHabitat(SpeciesDefinition def, HexCell cell) =>
+            def?.habitats != null && cell?.Terrain != null &&
+            (def.habitats.Contains(cell.Terrain.kind.ToString()) || def.habitats.Contains(cell.Biome.ToString()));
 
         // The same in whole EP, as shown on a tile or a badge (at least 1 where there is any)
         public static int Of(SpeciesDefinition def) => Whole(Exact(def));

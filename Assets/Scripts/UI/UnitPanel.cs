@@ -595,7 +595,7 @@ namespace NaturalHistory.UI
             if (groups.Count > 0)
             {
                 lines.Add("");
-                lines.Add(Loc.F("Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species)", pm.Upkeep, groups.Count));
+                lines.Add(Loc.F("Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats)", pm.Upkeep, groups.Count));
                 var bySpecies = groups.GroupBy(g => g.Definition)
                                       .Select(s => (def: s.Key, count: s.Count(), items: Upkeep.Items(s.Key), ep: s.Sum(g => Upkeep.Exact(g))))
                                       .OrderByDescending(s => s.ep).ToList();

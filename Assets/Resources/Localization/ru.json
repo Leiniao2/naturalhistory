@@ -46919,6 +46919,10 @@
   {
    "k": "Dinoflagellates spin through the water with two flagella, one wrapped round the cell in a groove.",
    "v": "Динофлагелляты вращаются в воде с помощью двух жгутиков, один из которых лежит в бороздке, опоясывающей клетку."
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats)",
+   "v": "Содержание: −{0} ({1} групп, по ⅓ EP с группы за каждый элемент Функций и Поведения её вида; ничего в своих местах обитания)"
   }
  ]
 }

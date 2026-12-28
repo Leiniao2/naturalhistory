@@ -42843,6 +42843,10 @@
   {
    "k": "Dinoflagellates spin through the water with two flagella, one wrapped round the cell in a groove.",
    "v": "Dinoflagellaten drehen sich mit zwei Geißeln durchs Wasser; eine davon liegt in einer Furche rings um die Zelle."
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats)",
+   "v": "Unterhalt: −{0} ({1} Gruppen, je Gruppe ⅓ EP für jedes Funktionen- und Verhalten-Element ihrer Art; keine in den eigenen Lebensräumen)"
   }
  ]
 }

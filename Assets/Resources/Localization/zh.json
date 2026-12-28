@@ -47123,6 +47123,10 @@
   {
    "k": "Dinoflagellates spin through the water with two flagella, one wrapped round the cell in a groove.",
    "v": "甲藻靠两条鞭毛在水中旋转前进，其中一条环绕细胞，嵌在一道沟里。"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats)",
+   "v": "维护费：−{0}（{1} 个族群；每个族群按其物种的形态与行为 item 数，每个 item ⅓ EP；在其适宜环境内不需要）"
   }
  ]
 }
