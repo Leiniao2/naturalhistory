@@ -123,8 +123,8 @@ namespace NaturalHistory.World
             public float undulateIdleBeat;  // in water: tail beats per second while hanging in place
             public float undulatePhase;
             public bool  coils;             // snakes: rest coiled up, uncoil into the wave to travel
-
             public float tailWag;           // sprawling walkers: the tail's swing at the tip (radians), one sweep each way a stride; 0 = none
+
             // Legs and antennae of seabed arthropods and lobopodians (LimbMeshes, the shader's
             // ApplyLash): the cycle's phase, kept here so it can quicken on the move without a jump
             public float limbRate;          // cycles per second when settled; 0 = none
@@ -748,13 +748,15 @@ namespace NaturalHistory.World
             {
                 // A snake's wave stays put on the ground: it advances one wavelength per wavelength
                 // travelled, so every part of the body passes through the same curves, and a resting
-                // snake keeps a gentle S. An eel's or fish's wave slips back through the water faster
+                // snake keeps a gentle S (coiled up, see coils). An eel's or fish's wave slips back through the water faster
                 // than it swims and keeps going while it hangs in place (undulateIdleBeat).
                 float wavelength = Mathf.Max(m.bodyLength / m.undulateWaves, 1e-4f);
                 float effort = Mathf.Clamp01(m.gaitSpeed / Mathf.Max(m.bodyLength * 0.5f, 1e-4f));
                 float cycles = m.undulateInWater ? v * 1.4f / wavelength + m.undulateIdleBeat : v / wavelength;
                 m.undulatePhase += cycles * dt * Mathf.PI * 2f;
-                float amp = m.undulateAmplitude * (m.undulateInWater ? 0.6f + 0.4f * effort : 0.4f + 0.6f * effort);
+                // (a worm crawling on land, which doesn't coil, lies nearly straight at rest)
+                float rest = m.undulateInWater ? 0.6f : m.coils ? 0.4f : 0.15f;
+                float amp = m.undulateAmplitude * (rest + (1f - rest) * effort);
                 if (m.still) amp *= Mathf.Abs(Twitch(Time.time, m.phase)); // a worm inside a host only wriggles now and then
                 m.block.SetFloat(UndulateId, amp);
                 m.block.SetFloat(UndulatePhaseId, m.undulatePhase);
@@ -768,7 +770,6 @@ namespace NaturalHistory.World
                     m.block.SetVector(CoilId, coil);
                 }
             }
-            m.renderer.SetPropertyBlock(m.block);
             else if (m.tailWag > 0f)
             {
                 // a lizard's tail swings with its steps, opposite the trunk's sway (the body wave
@@ -776,6 +777,7 @@ namespace NaturalHistory.World
                 m.block.SetFloat(UndulateId, m.tailWag * (0.25f + 0.75f * m.strideFactor));
                 m.block.SetFloat(UndulatePhaseId, m.stridePhase + Mathf.PI * 2f * m.undulateWaves);
             }
+            m.renderer.SetPropertyBlock(m.block);
         }
 
         // Where the group centre is at trip time tt (relative to the tile it set out from), turning

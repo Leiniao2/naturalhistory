@@ -1381,7 +1381,8 @@ namespace NaturalHistory.World
                     member.undulateInWater   = eel;
                     member.undulateIdleBeat  = thrash ? 1.1f : 0.4f;
                     member.bodyLength        = b.size.z * (span / meshSpan);
-                    member.coils             = !eel;
+                    // snakes coil up to rest; an earthworm or another worm on land lies out at length
+                    member.coils             = !eel && Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate");
                     member.coilShape         = SnakeCoil;
                     if (def.mapRear > 0f) member.coilShape.w = -def.mapRear; // a cobra rears out of its coil (the shader's negative head rise)
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, eel ? 0.75f : 0.2f));
@@ -1413,10 +1414,6 @@ namespace NaturalHistory.World
                     member.bodyLength        = b.size.z * (span / meshSpan);
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 0.4f));
                 }
-                if (LimbMeshes.Crawls(body))
-                {
-                    // legs and antennae (ColonyGroup.Limbs): quicker for small animals, each out of step
-                    member.limbRate  = LimbMeshes.Beats / Mathf.Sqrt(Mathf.Clamp(span, 0.15f, 2f));
                 else if (style == ColonyStyle.Ground && member.sprawls)
                 {
                     // sprawling walkers (lizards, salamanders, early synapsids, Weigeltisaurus) swing
@@ -1429,6 +1426,10 @@ namespace NaturalHistory.World
                     member.bodyLength    = b.size.z * (span / meshSpan);
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 2.5f));
                 }
+                if (LimbMeshes.Crawls(body))
+                {
+                    // legs and antennae (ColonyGroup.Limbs): quicker for small animals, each out of step
+                    member.limbRate  = LimbMeshes.Beats / Mathf.Sqrt(Mathf.Clamp(span, 0.15f, 2f));
                     member.limbPhase = R(0f, Mathf.PI * 2f);
                     block.SetFloat(LashId, member.limbPhase + 1e-3f);
                 }
