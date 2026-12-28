@@ -25,9 +25,10 @@ namespace NaturalHistory.Players
         public const int Count = 3;
         public const int MaxOptions = 10;
 
-        // Lives off its habitat alone (FoodWeb.SourceOf: foragers, and omnivores that can)
+        // Lives off plants or what is everywhere (FoodWeb.SourceOf: plant eaters, omnivores that can,
+        // filter feeders, detritus eaters), not off other animals
         public static bool SelfSufficient(SpeciesDefinition d) =>
-            d != null && FoodWeb.SourceOf(d) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey;
+            d != null && FoodWeb.SourceOf(d) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey or FoodWeb.FoodSource.Anywhere;
 
         // The options for a game starting in `age` for a player of `faction`: those that feed
         // themselves first, then the most branching

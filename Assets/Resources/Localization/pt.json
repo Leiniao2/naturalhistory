@@ -43291,6 +43291,58 @@
   {
    "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
    "v": "Essencial para esta espécie (plano corporal, sentidos, movimento, reprodução ou ciclo de vida): não pode ser desativado. Manutenção: ⅓ EP por turno por cada um dos seus {0} grupos desta espécie ({1} EP por turno)."
+  },
+  {
+   "k": "microbial mats",
+   "v": "tapetes microbianos"
+  },
+  {
+   "k": "seagrass",
+   "v": "ervas marinhas"
+  },
+  {
+   "k": "mosses",
+   "v": "musgos"
+  },
+  {
+   "k": "ferns and fern allies",
+   "v": "samambaias e afins"
+  },
+  {
+   "k": "conifers and ginkgos",
+   "v": "coníferas e ginkgos"
+  },
+  {
+   "k": "cycads",
+   "v": "cicadáceas"
+  },
+  {
+   "k": "flowering plants",
+   "v": "plantas com flores"
+  },
+  {
+   "k": "grasses",
+   "v": "gramíneas"
+  },
+  {
+   "k": "fungi",
+   "v": "fungos"
+  },
+  {
+   "k": "lichens",
+   "v": "líquens"
+  },
+  {
+   "k": "plants",
+   "v": "plantas"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it",
+   "v": "Come {0} na sua casa ou ao lado"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it, or hunts: {1}",
+   "v": "Come {0} na sua casa ou ao lado, ou caça: {1}"
   }
  ]
 }

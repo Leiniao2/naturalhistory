@@ -47027,6 +47027,58 @@
   {
    "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
    "v": "Необходимо этому виду (строение тела, органы чувств, движение, размножение или жизненный цикл): отключить нельзя. Содержание: ⅓ EP за ход за каждую из ваших {0} групп этого вида ({1} EP за ход)."
+  },
+  {
+   "k": "microbial mats",
+   "v": "микробные маты"
+  },
+  {
+   "k": "seagrass",
+   "v": "морские травы"
+  },
+  {
+   "k": "mosses",
+   "v": "мхи"
+  },
+  {
+   "k": "ferns and fern allies",
+   "v": "папоротники и родственные им растения"
+  },
+  {
+   "k": "conifers and ginkgos",
+   "v": "хвойные и гинкговые"
+  },
+  {
+   "k": "cycads",
+   "v": "саговники"
+  },
+  {
+   "k": "flowering plants",
+   "v": "цветковые растения"
+  },
+  {
+   "k": "grasses",
+   "v": "злаки"
+  },
+  {
+   "k": "fungi",
+   "v": "грибы"
+  },
+  {
+   "k": "lichens",
+   "v": "лишайники"
+  },
+  {
+   "k": "plants",
+   "v": "растения"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it",
+   "v": "Ест {0} на своей клетке или рядом"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it, or hunts: {1}",
+   "v": "Ест {0} на своей клетке или рядом, или охотится: {1}"
   }
  ]
 }

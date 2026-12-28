@@ -47027,6 +47027,58 @@
   {
    "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
    "v": "이 종에 없어서는 안 될 형질(몸의 구조, 감각, 운동, 번식, 생활사)이라 끌 수 없습니다. 유지비: 이 종의 당신 무리 {0}개마다 턴당 ⅓ EP (턴당 {1} EP)."
+  },
+  {
+   "k": "microbial mats",
+   "v": "미생물 매트"
+  },
+  {
+   "k": "seagrass",
+   "v": "해초"
+  },
+  {
+   "k": "mosses",
+   "v": "이끼"
+  },
+  {
+   "k": "ferns and fern allies",
+   "v": "양치류와 그 근연 식물"
+  },
+  {
+   "k": "conifers and ginkgos",
+   "v": "침엽수와 은행나무류"
+  },
+  {
+   "k": "cycads",
+   "v": "소철류"
+  },
+  {
+   "k": "flowering plants",
+   "v": "꽃식물"
+  },
+  {
+   "k": "grasses",
+   "v": "풀"
+  },
+  {
+   "k": "fungi",
+   "v": "균류"
+  },
+  {
+   "k": "lichens",
+   "v": "지의류"
+  },
+  {
+   "k": "plants",
+   "v": "식물"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it",
+   "v": "자기 칸이나 이웃 칸의 {0}을(를) 먹는다"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it, or hunts: {1}",
+   "v": "자기 칸이나 이웃 칸의 {0}을(를) 먹거나 사냥한다: {1}"
   }
  ]
 }

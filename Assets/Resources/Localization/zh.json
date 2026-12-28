@@ -47231,6 +47231,58 @@
   {
    "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
    "v": "这是该物种必不可少的性状（身体构造、感觉、运动、繁殖或生活史），无法停用。维护费：你的 {0} 个该物种族群每个每回合 ⅓ EP（每回合共 {1} EP）。"
+  },
+  {
+   "k": "microbial mats",
+   "v": "微生物席"
+  },
+  {
+   "k": "seagrass",
+   "v": "海草"
+  },
+  {
+   "k": "mosses",
+   "v": "苔藓"
+  },
+  {
+   "k": "ferns and fern allies",
+   "v": "蕨类及拟蕨类"
+  },
+  {
+   "k": "conifers and ginkgos",
+   "v": "针叶树与银杏类"
+  },
+  {
+   "k": "cycads",
+   "v": "苏铁类"
+  },
+  {
+   "k": "flowering plants",
+   "v": "开花植物"
+  },
+  {
+   "k": "grasses",
+   "v": "禾草"
+  },
+  {
+   "k": "fungi",
+   "v": "真菌"
+  },
+  {
+   "k": "lichens",
+   "v": "地衣"
+  },
+  {
+   "k": "plants",
+   "v": "植物"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it",
+   "v": "吃本格或相邻格的{0}"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it, or hunts: {1}",
+   "v": "吃本格或相邻格的{0}，或捕食：{1}"
   }
  ]
 }

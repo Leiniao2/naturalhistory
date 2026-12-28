@@ -7,13 +7,15 @@ namespace NaturalHistory.World
 {
     // Where a species can live: a group has to find its food on its own tile or one of the six
     // around it (species.json "diet", "prey" and "hosts").
-    //  - plant, fungus, plankton and detritus eaters need a tile whose type fits (their habitats),
-    //    since that is where their food grows: a zebra can't go into the desert or tundra
+    //  - plant eaters need a plant they eat (PlantFood: plant_food.json) growing on the tile or
+    //    next to it: a zebra finds no grass in the desert or on the ice
+    //  - filter feeders, detritus eaters and photosynthesizers always find food: plankton, dead
+    //    matter and sunlight are everywhere they can live
     //  - hunters need a group of their prey on the tile or next to it: only what their "prey" list
     //    names (species ids, species groups or clade tags such as Insect or Cephalopod), and only
     //    as big as the hunter can take (MaxPreySize); a hunter with no list eats nothing, and
     //    nothing is found "all over its habitat"
-    //  - omnivores manage with either (plants of their habitat, or their listed prey)
+    //  - omnivores manage with either (plants they eat, or their listed prey)
     //  - scavengers need some other animals on the tile or next to it
     //  - a biowork feeds the diets it lists on its tile and next to it, anyone's animals (Bioworks)
     //  - parasites (blood feeders included) need a group of their host on the tile or next to it
@@ -21,7 +23,7 @@ namespace NaturalHistory.World
     //    a share of its HP instead)
     public static class FoodWeb
     {
-        public enum FoodSource { Forage, Prey, ForageOrPrey, Carrion, Host }
+        public enum FoodSource { Forage, Prey, ForageOrPrey, Carrion, Host, Anywhere }
 
         public static FoodSource SourceOf(SpeciesDefinition def)
         {
@@ -31,7 +33,8 @@ namespace NaturalHistory.World
                 case "Omnivore":  return FoodSource.ForageOrPrey;
                 case "Scavenger": return FoodSource.Carrion;
                 case "Parasite":  return FoodSource.Host;
-                default:          return FoodSource.Forage; // herbivores, filter feeders, detritivores, plants
+                case "Herbivore": return FoodSource.Forage;
+                default:          return FoodSource.Anywhere; // filter feeders, detritivores, photosynthesizers
             }
         }
 
@@ -40,6 +43,7 @@ namespace NaturalHistory.World
         public static int Stage(SpeciesDefinition def) => SourceOf(def) switch
         {
             FoodSource.Forage       => 0,
+            FoodSource.Anywhere     => 0,
             FoodSource.ForageOrPrey => 1,
             FoodSource.Prey         => 2,
             FoodSource.Carrion      => 3,
@@ -54,8 +58,8 @@ namespace NaturalHistory.World
             if (Bioworks.Feeds(def, cell)) return true; // a reef, pond or nest that feeds its diet, on the tile or next to it
             return SourceOf(def) switch
             {
-                FoodSource.Forage       => SpeciesColonies.FitsHabitat(def, cell),
-                FoodSource.ForageOrPrey => SpeciesColonies.FitsHabitat(def, cell) || AnyNear(cell, colonies, self, other => IsPrey(def, other)),
+                FoodSource.Forage       => PlantFood.Near(def, cell),
+                FoodSource.ForageOrPrey => PlantFood.Near(def, cell) || AnyNear(cell, colonies, self, other => IsPrey(def, other)),
                 FoodSource.Prey         => AnyNear(cell, colonies, self, other => IsPrey(def, other)),
                 FoodSource.Carrion      => AnyNear(cell, colonies, self, IsAnimal),
                 FoodSource.Host         => AnyNear(cell, colonies, self, other => IsHost(def, other)),
@@ -65,7 +69,7 @@ namespace NaturalHistory.World
 
         // Whether a forager (or an omnivore) finds its plants on `cell` itself (RealmAbilities.FedWithin)
         public static bool ForagesOn(SpeciesDefinition def, HexCell cell) =>
-            def != null && cell != null && SourceOf(def) is FoodSource.Forage or FoodSource.ForageOrPrey && SpeciesColonies.FitsHabitat(def, cell);
+            def != null && cell != null && SourceOf(def) is FoodSource.Forage or FoodSource.ForageOrPrey && PlantFood.On(def, cell);
 
         // Whether the hunter can take `other`: it is on the hunter's prey list (species ids, species
         // groups or clade tags, EvolutionData.TagsOf), whatever the two animals' diets, and no

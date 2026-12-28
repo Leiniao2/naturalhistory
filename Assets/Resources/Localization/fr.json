@@ -43735,6 +43735,58 @@
   {
    "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
    "v": "Essentiel à cette espèce (plan d'organisation, sens, déplacement, reproduction ou cycle de vie) : il ne peut pas être désactivé. Entretien : ⅓ EP par tour pour chacun de vos {0} groupes de cette espèce ({1} EP par tour)."
+  },
+  {
+   "k": "microbial mats",
+   "v": "tapis microbiens"
+  },
+  {
+   "k": "seagrass",
+   "v": "herbiers marins"
+  },
+  {
+   "k": "mosses",
+   "v": "mousses"
+  },
+  {
+   "k": "ferns and fern allies",
+   "v": "fougères et plantes alliées"
+  },
+  {
+   "k": "conifers and ginkgos",
+   "v": "conifères et ginkgos"
+  },
+  {
+   "k": "cycads",
+   "v": "cycas"
+  },
+  {
+   "k": "flowering plants",
+   "v": "plantes à fleurs"
+  },
+  {
+   "k": "grasses",
+   "v": "graminées"
+  },
+  {
+   "k": "fungi",
+   "v": "champignons"
+  },
+  {
+   "k": "lichens",
+   "v": "lichens"
+  },
+  {
+   "k": "plants",
+   "v": "plantes"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it",
+   "v": "Mange des {0} sur sa case ou à côté"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it, or hunts: {1}",
+   "v": "Mange des {0} sur sa case ou à côté, ou chasse : {1}"
   }
  ]
 }

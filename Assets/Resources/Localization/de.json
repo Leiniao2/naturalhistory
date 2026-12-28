@@ -42951,6 +42951,58 @@
   {
    "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
    "v": "Für diese Art unverzichtbar (Bauplan, Sinne, Fortbewegung, Fortpflanzung oder Lebenszyklus): Es lässt sich nicht abschalten. Unterhalt: ⅓ EP pro Runde für jede deiner {0} Gruppen dieser Art ({1} EP pro Runde)."
+  },
+  {
+   "k": "microbial mats",
+   "v": "Mikrobenmatten"
+  },
+  {
+   "k": "seagrass",
+   "v": "Seegras"
+  },
+  {
+   "k": "mosses",
+   "v": "Moose"
+  },
+  {
+   "k": "ferns and fern allies",
+   "v": "Farne und Farnverwandte"
+  },
+  {
+   "k": "conifers and ginkgos",
+   "v": "Nadelbäume und Ginkgos"
+  },
+  {
+   "k": "cycads",
+   "v": "Palmfarne"
+  },
+  {
+   "k": "flowering plants",
+   "v": "Blütenpflanzen"
+  },
+  {
+   "k": "grasses",
+   "v": "Gräser"
+  },
+  {
+   "k": "fungi",
+   "v": "Pilze"
+  },
+  {
+   "k": "lichens",
+   "v": "Flechten"
+  },
+  {
+   "k": "plants",
+   "v": "Pflanzen"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it",
+   "v": "Frisst {0} auf seinem Feld oder daneben"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it, or hunts: {1}",
+   "v": "Frisst {0} auf seinem Feld oder daneben, oder jagt: {1}"
   }
  ]
 }

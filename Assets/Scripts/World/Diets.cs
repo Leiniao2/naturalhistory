@@ -51,13 +51,13 @@ namespace NaturalHistory.World
             var habitats = Habitats(def);
             switch (def.diet)
             {
-                case "Herbivore":      return Loc.F("Eats the plants of its own tile ({0})", habitats);
+                case "Herbivore":      return Loc.F("Eats {0} on its tile or next to it", PlantFood.Describe(def));
                 case "Filter feeder":  return Loc.F("Filters plankton and particles from the water of its tile ({0})", habitats);
                 case "Detritivore":    return Loc.F("Eats dead matter and microbes on its tile ({0})", habitats);
                 case "Photosynthetic": return Loc.T("Lives on sunlight");
                 case "Scavenger":      return Loc.T("Eats carcasses and leftovers of any animal on its tile or next to it");
                 case "Parasite":       return Loc.F("Lives on or in its host, which must be on its tile or next to it: {0}", Names(def.hosts, max));
-                case "Omnivore":       return Loc.F("Eats the plants of its own tile ({0}) or hunts: {1}", habitats, Prey(def, max));
+                case "Omnivore":       return Loc.F("Eats {0} on its tile or next to it, or hunts: {1}", PlantFood.Describe(def), Prey(def, max));
                 case "Carnivore":      return Loc.F("Hunts: {0}", Prey(def, max));
                 default:               return Loc.T(def.diet ?? "");
             }

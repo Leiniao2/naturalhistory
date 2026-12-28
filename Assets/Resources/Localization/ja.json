@@ -47067,6 +47067,58 @@
   {
    "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
    "v": "この種に欠かせない形質（体のつくり、感覚、運動、繁殖、生活史）なので、オフにできません。維持費：あなたのこの種の {0} 群それぞれに毎ターン ⅓ EP（毎ターン計 {1} EP）。"
+  },
+  {
+   "k": "microbial mats",
+   "v": "微生物マット"
+  },
+  {
+   "k": "seagrass",
+   "v": "海草"
+  },
+  {
+   "k": "mosses",
+   "v": "コケ"
+  },
+  {
+   "k": "ferns and fern allies",
+   "v": "シダ類とその仲間"
+  },
+  {
+   "k": "conifers and ginkgos",
+   "v": "針葉樹とイチョウ類"
+  },
+  {
+   "k": "cycads",
+   "v": "ソテツ類"
+  },
+  {
+   "k": "flowering plants",
+   "v": "被子植物"
+  },
+  {
+   "k": "grasses",
+   "v": "イネ科の草"
+  },
+  {
+   "k": "fungi",
+   "v": "菌類"
+  },
+  {
+   "k": "lichens",
+   "v": "地衣類"
+  },
+  {
+   "k": "plants",
+   "v": "植物"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it",
+   "v": "自分のマスか隣のマスの{0}を食べる"
+  },
+  {
+   "k": "Eats {0} on its tile or next to it, or hunts: {1}",
+   "v": "自分のマスか隣のマスの{0}を食べるか、狩る：{1}"
   }
  ]
 }
