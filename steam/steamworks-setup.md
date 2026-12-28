@@ -5,7 +5,7 @@
 > Steam 的规则是凭记忆写的（截至 2026-12），以 Steamworks 后台和文档为准。DLC 先不管。
 
 账号：Steam 用户名 leiniao2016，PartnerID 491995，以个人身份（Hang Yin）注册。
-2026-11-12 已完成：签署 SDA、支付 100 美元 Steam Direct 费用、填写银行和 W-9。当时身份验证还在审核中。
+2026-11-12 已完成：签署 SDA、支付 100 美元 Steam Direct 费用、填写银行和 W-9。**身份验证已于 2026-12-28 前通过**，第 1 步完成，直接从第 2 步开始。发售日期、倒排时间和素材清单见 `release-plan.md`。
 
 ## 1. 确认身份验证
 
@@ -98,6 +98,20 @@
    tools/mac/notarize.sh
    ```
    这个脚本会签名所有插件和 App 本身，提交给 Apple 公证，等待结果后把公证票据附到 App 上，最后自检一遍。签名用的权限在 `tools/mac/entitlements.plist`：Mono 的 JIT 和 Steam、Burst 插件需要。
+
+## 5½. 成就（Stats & Achievements）
+
+共 89 个，清单见 `steam/achievements/README.md`。游戏里的规则在 `Assets/Scripts/Steam/Achievements.cs`：只有玩家本人能拿；先记在本机的 `achievements.json`，Steam 可用时再同步上去，所以离线拿到的成就以后也会补到 Steam。
+
+1. 重新生成（物种、势力、奇观等数据改了以后）：`python3 tools/steam/achievements.py`
+2. 在 Steamworks 的 App Admin → Stats & Achievements → Achievements 里逐个新建：
+   - **API Name** 必须和 `README.md` 里的完全一致（例如 `PERIOD_CAMBRIAN`），游戏靠它解锁
+   - 名称和描述填英文，其他 9 种语言在每个成就的语言下拉里填，内容都在 `achievements.json`（按 Steam 的语言名：schinese、japanese、koreana、german、french、spanish、italian、brazilian、russian）
+   - 图标：`icons/<API Name>.jpg`（已解锁）和 `icons/<API Name>_locked.jpg`（未解锁），256×256
+   - 都不设为隐藏成就
+3. 填完后点 **Publish** 发布改动，否则游戏里读不到
+
+89 个手填很费时间。你登录 Steamworks 后，可以让我用浏览器按 `achievements.json` 逐个填，每一步你都看得到。
 
 ## 6. 其他后台设置（有版本以后再做）
 

@@ -18,9 +18,12 @@ three forward toes and a hallux, and its body is too small for an ostrich. Faces
 the ground.
 
 Usage:
-  blender --background --python tools/blender/struthio_camelus.py -- [--render out.png]
+  blender --background --python tools/blender/struthio_camelus.py -- [--female] [--render out.png]
 
 Output: Assets/Resources/Models/Species/StruthioCamelus.fbx
+--female: the hen (StruthioCamelusFemale.fbx, species.json femaleModel): the same build, ~0.88 x
+the cock's height (1.75-2.0 m vs 2.1-2.7 m), plain grey-brown plumage, dingy greyish-white wing
+plumes and tail, grey (not pink) bare neck and legs.
 """
 
 import math
@@ -49,6 +52,15 @@ SPEC = q.Spec(
     eye_r=0.30, eye_lid=False, eye_ring=(0.50, 0.42, 0.42), lashes=11,
     voxel=0.016, max_tris=12000,
 )
+
+FEMALE = "--female" in sys.argv
+if FEMALE:   # the hen: grey-brown body, dingy plumes, grey-brown skin; scaled down after the build
+    SPEC.name = "StruthioCamelusFemale"
+    SPEC.feather, SPEC.dark = (0.30, 0.25, 0.20), (0.20, 0.165, 0.13)
+    SPEC.pale = (0.66, 0.61, 0.54)
+    SPEC.head_col = (0.58, 0.53, 0.50)
+    SPEC.beak_col, SPEC.leg_col = (0.62, 0.55, 0.48), (0.56, 0.52, 0.50)
+FEMALE_SCALE = 0.88
 
 FEA, LEG, BEAK, HEAD, WHITE = (1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1)
 TOE3 = 0.19    # the big inner toe (digit III), ~16-19 cm
@@ -179,7 +191,12 @@ def build(s=SPEC):
                         tuple(tip + d * r * 1.6 + Vector((0, 0, -r * 0.45)))], [r * 0.45, r * 0.32, 0.0],
                        sides=8, scale_xy=(1.2, 0.8)), q.CLAW)
     obj = mb.to_object(s.name)
-    nh.mark_jaw(obj, gape_hinge, gape_tip, beak_w, depth=s.beak_h * 0.6, reach=1.25)
+    k = FEMALE_SCALE if FEMALE else 1.0
+    if FEMALE:   # the hen is the same bird ~12% smaller: scale about the ground origin
+        for v in obj.data.vertices:
+            v.co *= k
+        C, bh = C * k, bh * k
+    nh.mark_jaw(obj, gape_hinge * k, gape_tip * k, beak_w * k, depth=s.beak_h * 0.6 * k, reach=1.25)
     nh.ground_to_zero(obj)
     top = max(v.co.z for v in obj.data.vertices)
     belly = C.z - bh * 0.95

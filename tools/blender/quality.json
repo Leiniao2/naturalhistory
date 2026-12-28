@@ -140,6 +140,10 @@
       "mapSize": 1024,
       "hero": true
     },
+    "AfricanElephantFemale": {
+      "detail": "wrinkle",
+      "mapSize": 1024
+    },
     "Agoniatites": {
       "detail": "shell"
     },
@@ -1019,6 +1023,9 @@
     "Falcatus": {
       "detail": "skin"
     },
+    "FalcatusFemale": {
+      "detail": "skin"
+    },
     "Favosites": {
       "detail": "shell"
     },
@@ -1832,6 +1839,10 @@
       "mapSize": 1024,
       "hero": true
     },
+    "OrcinusOrcaFemale": {
+      "detail": "none",
+      "mapSize": 1024
+    },
     "OrnateButterflyfish": {
       "detail": "scales"
     },
@@ -2093,6 +2104,9 @@
       "detail": "skin",
       "mapSize": 1024,
       "hero": true
+    },
+    "PteranodonFemale": {
+      "detail": "skin"
     },
     "Pteraspis": {
       "detail": "shell"
@@ -2678,6 +2692,10 @@
       "detail": "fur",
       "mapSize": 1024,
       "hero": true
+    },
+    "WoollyMammothFemale": {
+      "detail": "fur",
+      "mapSize": 1024
     },
     "Xenacanthus": {
       "detail": "skin"

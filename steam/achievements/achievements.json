@@ -1,0 +1,4185 @@
+[
+ {
+  "id": "PERIOD_EDIACARAN",
+  "icon": "icons/PERIOD_EDIACARAN.jpg",
+  "icon_locked": "icons/PERIOD_EDIACARAN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Ediacaran",
+    "desc": "Still have animals alive when the Ediacaran ends."
+   },
+   "schinese": {
+    "name": "幸存者：埃迪卡拉纪",
+    "desc": "埃迪卡拉纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：エディアカラ紀",
+    "desc": "エディアカラ紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 에디아카라기",
+    "desc": "에디아카라기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Ediacarium",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Ediacarium endet."
+   },
+   "french": {
+    "name": "Survivant : Édiacarien",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Édiacarien."
+   },
+   "spanish": {
+    "name": "Superviviente: Ediacárico",
+    "desc": "Conserva animales vivos al terminar el periodo Ediacárico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Ediacarano",
+    "desc": "Avere ancora animali vivi alla fine del periodo Ediacarano."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Ediacarano",
+    "desc": "Tenha animais vivos ao final do período Ediacarano."
+   },
+   "russian": {
+    "name": "Выживший: Эдиакарий",
+    "desc": "Сохраните живых животных к концу периода «Эдиакарий»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_CAMBRIAN",
+  "icon": "icons/PERIOD_CAMBRIAN.jpg",
+  "icon_locked": "icons/PERIOD_CAMBRIAN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Cambrian",
+    "desc": "Still have animals alive when the Cambrian ends."
+   },
+   "schinese": {
+    "name": "幸存者：寒武纪",
+    "desc": "寒武纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：カンブリア紀",
+    "desc": "カンブリア紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 캄브리아기",
+    "desc": "캄브리아기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Kambrium",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Kambrium endet."
+   },
+   "french": {
+    "name": "Survivant : Cambrien",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Cambrien."
+   },
+   "spanish": {
+    "name": "Superviviente: Cámbrico",
+    "desc": "Conserva animales vivos al terminar el periodo Cámbrico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Cambriano",
+    "desc": "Avere ancora animali vivi alla fine del periodo Cambriano."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Cambriano",
+    "desc": "Tenha animais vivos ao final do período Cambriano."
+   },
+   "russian": {
+    "name": "Выживший: Кембрий",
+    "desc": "Сохраните живых животных к концу периода «Кембрий»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_ORDOVICIAN",
+  "icon": "icons/PERIOD_ORDOVICIAN.jpg",
+  "icon_locked": "icons/PERIOD_ORDOVICIAN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Ordovician",
+    "desc": "Still have animals alive when the Ordovician ends."
+   },
+   "schinese": {
+    "name": "幸存者：奥陶纪",
+    "desc": "奥陶纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：オルドビス紀",
+    "desc": "オルドビス紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 오르도비스기",
+    "desc": "오르도비스기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Ordovizium",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Ordovizium endet."
+   },
+   "french": {
+    "name": "Survivant : Ordovicien",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Ordovicien."
+   },
+   "spanish": {
+    "name": "Superviviente: Ordovícico",
+    "desc": "Conserva animales vivos al terminar el periodo Ordovícico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Ordoviciano",
+    "desc": "Avere ancora animali vivi alla fine del periodo Ordoviciano."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Ordoviciano",
+    "desc": "Tenha animais vivos ao final do período Ordoviciano."
+   },
+   "russian": {
+    "name": "Выживший: Ордовик",
+    "desc": "Сохраните живых животных к концу периода «Ордовик»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_SILURIAN",
+  "icon": "icons/PERIOD_SILURIAN.jpg",
+  "icon_locked": "icons/PERIOD_SILURIAN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Silurian",
+    "desc": "Still have animals alive when the Silurian ends."
+   },
+   "schinese": {
+    "name": "幸存者：志留纪",
+    "desc": "志留纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：シルル紀",
+    "desc": "シルル紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 실루리아기",
+    "desc": "실루리아기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Silur",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Silur endet."
+   },
+   "french": {
+    "name": "Survivant : Silurien",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Silurien."
+   },
+   "spanish": {
+    "name": "Superviviente: Silúrico",
+    "desc": "Conserva animales vivos al terminar el periodo Silúrico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Siluriano",
+    "desc": "Avere ancora animali vivi alla fine del periodo Siluriano."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Siluriano",
+    "desc": "Tenha animais vivos ao final do período Siluriano."
+   },
+   "russian": {
+    "name": "Выживший: Силур",
+    "desc": "Сохраните живых животных к концу периода «Силур»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_DEVONIAN",
+  "icon": "icons/PERIOD_DEVONIAN.jpg",
+  "icon_locked": "icons/PERIOD_DEVONIAN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Devonian",
+    "desc": "Still have animals alive when the Devonian ends."
+   },
+   "schinese": {
+    "name": "幸存者：泥盆纪",
+    "desc": "泥盆纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：デボン紀",
+    "desc": "デボン紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 데본기",
+    "desc": "데본기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Devon",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Devon endet."
+   },
+   "french": {
+    "name": "Survivant : Dévonien",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Dévonien."
+   },
+   "spanish": {
+    "name": "Superviviente: Devónico",
+    "desc": "Conserva animales vivos al terminar el periodo Devónico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Devoniano",
+    "desc": "Avere ancora animali vivi alla fine del periodo Devoniano."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Devoniano",
+    "desc": "Tenha animais vivos ao final do período Devoniano."
+   },
+   "russian": {
+    "name": "Выживший: Девон",
+    "desc": "Сохраните живых животных к концу периода «Девон»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_CARBONIFEROUS",
+  "icon": "icons/PERIOD_CARBONIFEROUS.jpg",
+  "icon_locked": "icons/PERIOD_CARBONIFEROUS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Carboniferous",
+    "desc": "Still have animals alive when the Carboniferous ends."
+   },
+   "schinese": {
+    "name": "幸存者：石炭纪",
+    "desc": "石炭纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：石炭紀",
+    "desc": "石炭紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 석탄기",
+    "desc": "석탄기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Karbon",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Karbon endet."
+   },
+   "french": {
+    "name": "Survivant : Carbonifère",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Carbonifère."
+   },
+   "spanish": {
+    "name": "Superviviente: Carbonífero",
+    "desc": "Conserva animales vivos al terminar el periodo Carbonífero."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Carbonifero",
+    "desc": "Avere ancora animali vivi alla fine del periodo Carbonifero."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Carbonífero",
+    "desc": "Tenha animais vivos ao final do período Carbonífero."
+   },
+   "russian": {
+    "name": "Выживший: Карбон",
+    "desc": "Сохраните живых животных к концу периода «Карбон»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_PERMIAN",
+  "icon": "icons/PERIOD_PERMIAN.jpg",
+  "icon_locked": "icons/PERIOD_PERMIAN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Permian",
+    "desc": "Still have animals alive when the Permian ends."
+   },
+   "schinese": {
+    "name": "幸存者：二叠纪",
+    "desc": "二叠纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：ペルム紀",
+    "desc": "ペルム紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 페름기",
+    "desc": "페름기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Perm",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Perm endet."
+   },
+   "french": {
+    "name": "Survivant : Permien",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Permien."
+   },
+   "spanish": {
+    "name": "Superviviente: Pérmico",
+    "desc": "Conserva animales vivos al terminar el periodo Pérmico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Permiano",
+    "desc": "Avere ancora animali vivi alla fine del periodo Permiano."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Permiano",
+    "desc": "Tenha animais vivos ao final do período Permiano."
+   },
+   "russian": {
+    "name": "Выживший: Пермь",
+    "desc": "Сохраните живых животных к концу периода «Пермь»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_TRIASSIC",
+  "icon": "icons/PERIOD_TRIASSIC.jpg",
+  "icon_locked": "icons/PERIOD_TRIASSIC_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Triassic",
+    "desc": "Still have animals alive when the Triassic ends."
+   },
+   "schinese": {
+    "name": "幸存者：三叠纪",
+    "desc": "三叠纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：三畳紀",
+    "desc": "三畳紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 트라이아스기",
+    "desc": "트라이아스기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Trias",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Trias endet."
+   },
+   "french": {
+    "name": "Survivant : Trias",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Trias."
+   },
+   "spanish": {
+    "name": "Superviviente: Triásico",
+    "desc": "Conserva animales vivos al terminar el periodo Triásico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Triassico",
+    "desc": "Avere ancora animali vivi alla fine del periodo Triassico."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Triássico",
+    "desc": "Tenha animais vivos ao final do período Triássico."
+   },
+   "russian": {
+    "name": "Выживший: Триас",
+    "desc": "Сохраните живых животных к концу периода «Триас»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_JURASSIC",
+  "icon": "icons/PERIOD_JURASSIC.jpg",
+  "icon_locked": "icons/PERIOD_JURASSIC_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Jurassic",
+    "desc": "Still have animals alive when the Jurassic ends."
+   },
+   "schinese": {
+    "name": "幸存者：侏罗纪",
+    "desc": "侏罗纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：ジュラ紀",
+    "desc": "ジュラ紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 쥐라기",
+    "desc": "쥐라기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Jura",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Jura endet."
+   },
+   "french": {
+    "name": "Survivant : Jurassique",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Jurassique."
+   },
+   "spanish": {
+    "name": "Superviviente: Jurásico",
+    "desc": "Conserva animales vivos al terminar el periodo Jurásico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Giurassico",
+    "desc": "Avere ancora animali vivi alla fine del periodo Giurassico."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Jurássico",
+    "desc": "Tenha animais vivos ao final do período Jurássico."
+   },
+   "russian": {
+    "name": "Выживший: Юра",
+    "desc": "Сохраните живых животных к концу периода «Юра»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_CRETACEOUS",
+  "icon": "icons/PERIOD_CRETACEOUS.jpg",
+  "icon_locked": "icons/PERIOD_CRETACEOUS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Cretaceous",
+    "desc": "Still have animals alive when the Cretaceous ends."
+   },
+   "schinese": {
+    "name": "幸存者：白垩纪",
+    "desc": "白垩纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：白亜紀",
+    "desc": "白亜紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 백악기",
+    "desc": "백악기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Kreide",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Kreide endet."
+   },
+   "french": {
+    "name": "Survivant : Crétacé",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Crétacé."
+   },
+   "spanish": {
+    "name": "Superviviente: Cretácico",
+    "desc": "Conserva animales vivos al terminar el periodo Cretácico."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Cretaceo",
+    "desc": "Avere ancora animali vivi alla fine del periodo Cretaceo."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Cretáceo",
+    "desc": "Tenha animais vivos ao final do período Cretáceo."
+   },
+   "russian": {
+    "name": "Выживший: Мел",
+    "desc": "Сохраните живых животных к концу периода «Мел»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_PALEOGENE",
+  "icon": "icons/PERIOD_PALEOGENE.jpg",
+  "icon_locked": "icons/PERIOD_PALEOGENE_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Paleogene",
+    "desc": "Still have animals alive when the Paleogene ends."
+   },
+   "schinese": {
+    "name": "幸存者：古近纪",
+    "desc": "古近纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：古第三紀",
+    "desc": "古第三紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 팔레오기",
+    "desc": "팔레오기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Paläogen",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Paläogen endet."
+   },
+   "french": {
+    "name": "Survivant : Paléogène",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Paléogène."
+   },
+   "spanish": {
+    "name": "Superviviente: Paleógeno",
+    "desc": "Conserva animales vivos al terminar el periodo Paleógeno."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Paleogene",
+    "desc": "Avere ancora animali vivi alla fine del periodo Paleogene."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Paleogeno",
+    "desc": "Tenha animais vivos ao final do período Paleogeno."
+   },
+   "russian": {
+    "name": "Выживший: Палеоген",
+    "desc": "Сохраните живых животных к концу периода «Палеоген»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_NEOGENE",
+  "icon": "icons/PERIOD_NEOGENE.jpg",
+  "icon_locked": "icons/PERIOD_NEOGENE_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Neogene",
+    "desc": "Still have animals alive when the Neogene ends."
+   },
+   "schinese": {
+    "name": "幸存者：新近纪",
+    "desc": "新近纪结束时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：新第三紀",
+    "desc": "新第三紀の終わりに、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 네오기",
+    "desc": "네오기가 끝날 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Neogen",
+    "desc": "Habe noch lebende Tiere, wenn die Periode Neogen endet."
+   },
+   "french": {
+    "name": "Survivant : Néogène",
+    "desc": "Avoir encore des animaux en vie à la fin de la période : Néogène."
+   },
+   "spanish": {
+    "name": "Superviviente: Neógeno",
+    "desc": "Conserva animales vivos al terminar el periodo Neógeno."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Neogene",
+    "desc": "Avere ancora animali vivi alla fine del periodo Neogene."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Neogeno",
+    "desc": "Tenha animais vivos ao final do período Neogeno."
+   },
+   "russian": {
+    "name": "Выживший: Неоген",
+    "desc": "Сохраните живых животных к концу периода «Неоген»."
+   }
+  }
+ },
+ {
+  "id": "PERIOD_QUATERNARY",
+  "icon": "icons/PERIOD_QUATERNARY.jpg",
+  "icon_locked": "icons/PERIOD_QUATERNARY_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Survivor: Quaternary",
+    "desc": "Reach the present day with animals still alive."
+   },
+   "schinese": {
+    "name": "幸存者：第四纪",
+    "desc": "到达现代时，你仍有动物存活。"
+   },
+   "japanese": {
+    "name": "生存者：第四紀",
+    "desc": "現代に到達したとき、まだ動物が生き残っている。"
+   },
+   "koreana": {
+    "name": "생존자: 제4기",
+    "desc": "현대에 도달했을 때 동물이 살아남아 있다."
+   },
+   "german": {
+    "name": "Überlebt: Quartär",
+    "desc": "Erreiche die Gegenwart mit noch lebenden Tieren."
+   },
+   "french": {
+    "name": "Survivant : Quaternaire",
+    "desc": "Atteindre l'époque actuelle avec des animaux encore en vie."
+   },
+   "spanish": {
+    "name": "Superviviente: Cuaternario",
+    "desc": "Llega al presente con animales aún vivos."
+   },
+   "italian": {
+    "name": "Sopravvissuto: Quaternario",
+    "desc": "Raggiungere il presente con animali ancora vivi."
+   },
+   "brazilian": {
+    "name": "Sobrevivente: Quaternário",
+    "desc": "Chegue aos dias de hoje com animais ainda vivos."
+   },
+   "russian": {
+    "name": "Выживший: Четвертичный период",
+    "desc": "Доживите до наших дней, сохранив живых животных."
+   }
+  }
+ },
+ {
+  "id": "REALM_PALEARCTIC",
+  "icon": "icons/REALM_PALEARCTIC.jpg",
+  "icon_locked": "icons/REALM_PALEARCTIC_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Palearctic Realm",
+    "desc": "Win a game as the Palearctic Realm."
+   },
+   "schinese": {
+    "name": "胜利：古北系",
+    "desc": "以古北系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：旧北区",
+    "desc": "旧北区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 구북구",
+    "desc": "다음 세력으로 게임에서 승리한다: 구북구."
+   },
+   "german": {
+    "name": "Sieg: Paläarktis-Reich",
+    "desc": "Gewinne ein Spiel als Paläarktis-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine paléarctique",
+    "desc": "Gagner une partie avec : Domaine paléarctique."
+   },
+   "spanish": {
+    "name": "Victoria: Reino paleártico",
+    "desc": "Gana una partida con Reino paleártico."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio paleartico",
+    "desc": "Vinci una partita con Dominio paleartico."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino paleártico",
+    "desc": "Vença uma partida com Reino paleártico."
+   },
+   "russian": {
+    "name": "Победа: Палеарктическое царство",
+    "desc": "Победите, играя за: Палеарктическое царство."
+   }
+  }
+ },
+ {
+  "id": "REALM_NEARCTIC",
+  "icon": "icons/REALM_NEARCTIC.jpg",
+  "icon_locked": "icons/REALM_NEARCTIC_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Nearctic Realm",
+    "desc": "Win a game as the Nearctic Realm."
+   },
+   "schinese": {
+    "name": "胜利：新北系",
+    "desc": "以新北系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：新北区",
+    "desc": "新北区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 신북구",
+    "desc": "다음 세력으로 게임에서 승리한다: 신북구."
+   },
+   "german": {
+    "name": "Sieg: Nearktis-Reich",
+    "desc": "Gewinne ein Spiel als Nearktis-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine néarctique",
+    "desc": "Gagner une partie avec : Domaine néarctique."
+   },
+   "spanish": {
+    "name": "Victoria: Reino neártico",
+    "desc": "Gana una partida con Reino neártico."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio neartico",
+    "desc": "Vinci una partita con Dominio neartico."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino neártico",
+    "desc": "Vença uma partida com Reino neártico."
+   },
+   "russian": {
+    "name": "Победа: Неарктическое царство",
+    "desc": "Победите, играя за: Неарктическое царство."
+   }
+  }
+ },
+ {
+  "id": "REALM_ORIENTAL",
+  "icon": "icons/REALM_ORIENTAL.jpg",
+  "icon_locked": "icons/REALM_ORIENTAL_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Indomalayan Realm",
+    "desc": "Win a game as the Indomalayan Realm."
+   },
+   "schinese": {
+    "name": "胜利：印度马来系",
+    "desc": "以印度马来系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：インドマラヤ区",
+    "desc": "インドマラヤ区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 인도말라야구",
+    "desc": "다음 세력으로 게임에서 승리한다: 인도말라야구."
+   },
+   "german": {
+    "name": "Sieg: Indomalaiis-Reich",
+    "desc": "Gewinne ein Spiel als Indomalaiis-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine indomalais",
+    "desc": "Gagner une partie avec : Domaine indomalais."
+   },
+   "spanish": {
+    "name": "Victoria: Reino indomalayo",
+    "desc": "Gana una partida con Reino indomalayo."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio indomalese",
+    "desc": "Vinci una partita con Dominio indomalese."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino indomalaio",
+    "desc": "Vença uma partida com Reino indomalaio."
+   },
+   "russian": {
+    "name": "Победа: Индомалайское царство",
+    "desc": "Победите, играя за: Индомалайское царство."
+   }
+  }
+ },
+ {
+  "id": "REALM_AFROTROPIC",
+  "icon": "icons/REALM_AFROTROPIC.jpg",
+  "icon_locked": "icons/REALM_AFROTROPIC_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Afrotropic Realm",
+    "desc": "Win a game as the Afrotropic Realm."
+   },
+   "schinese": {
+    "name": "胜利：非洲热带系",
+    "desc": "以非洲热带系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：アフリカ熱帯区",
+    "desc": "アフリカ熱帯区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 아프리카열대구",
+    "desc": "다음 세력으로 게임에서 승리한다: 아프리카열대구."
+   },
+   "german": {
+    "name": "Sieg: Afrotropis-Reich",
+    "desc": "Gewinne ein Spiel als Afrotropis-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine afrotropical",
+    "desc": "Gagner une partie avec : Domaine afrotropical."
+   },
+   "spanish": {
+    "name": "Victoria: Reino afrotropical",
+    "desc": "Gana una partida con Reino afrotropical."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio afrotropicale",
+    "desc": "Vinci una partita con Dominio afrotropicale."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino afrotropical",
+    "desc": "Vença uma partida com Reino afrotropical."
+   },
+   "russian": {
+    "name": "Победа: Афротропическое царство",
+    "desc": "Победите, играя за: Афротропическое царство."
+   }
+  }
+ },
+ {
+  "id": "REALM_NEOTROPIC",
+  "icon": "icons/REALM_NEOTROPIC.jpg",
+  "icon_locked": "icons/REALM_NEOTROPIC_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Neotropic Realm",
+    "desc": "Win a game as the Neotropic Realm."
+   },
+   "schinese": {
+    "name": "胜利：新热带系",
+    "desc": "以新热带系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：新熱帯区",
+    "desc": "新熱帯区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 신열대구",
+    "desc": "다음 세력으로 게임에서 승리한다: 신열대구."
+   },
+   "german": {
+    "name": "Sieg: Neotropis-Reich",
+    "desc": "Gewinne ein Spiel als Neotropis-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine néotropical",
+    "desc": "Gagner une partie avec : Domaine néotropical."
+   },
+   "spanish": {
+    "name": "Victoria: Reino neotropical",
+    "desc": "Gana una partida con Reino neotropical."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio neotropicale",
+    "desc": "Vinci una partita con Dominio neotropicale."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino neotropical",
+    "desc": "Vença uma partida com Reino neotropical."
+   },
+   "russian": {
+    "name": "Победа: Неотропическое царство",
+    "desc": "Победите, играя за: Неотропическое царство."
+   }
+  }
+ },
+ {
+  "id": "REALM_AUSTRALASIA",
+  "icon": "icons/REALM_AUSTRALASIA.jpg",
+  "icon_locked": "icons/REALM_AUSTRALASIA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Australasia Realm",
+    "desc": "Win a game as the Australasia Realm."
+   },
+   "schinese": {
+    "name": "胜利：澳新系",
+    "desc": "以澳新系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：オーストラリア区",
+    "desc": "オーストラリア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 오스트랄라시아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 오스트랄라시아구."
+   },
+   "german": {
+    "name": "Sieg: Australis-Reich",
+    "desc": "Gewinne ein Spiel als Australis-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine australasien",
+    "desc": "Gagner une partie avec : Domaine australasien."
+   },
+   "spanish": {
+    "name": "Victoria: Reino australasiano",
+    "desc": "Gana una partida con Reino australasiano."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio australasiano",
+    "desc": "Vinci una partita con Dominio australasiano."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino australasiano",
+    "desc": "Vença uma partida com Reino australasiano."
+   },
+   "russian": {
+    "name": "Победа: Австралазийское царство",
+    "desc": "Победите, играя за: Австралазийское царство."
+   }
+  }
+ },
+ {
+  "id": "REALM_OCEANIAN",
+  "icon": "icons/REALM_OCEANIAN.jpg",
+  "icon_locked": "icons/REALM_OCEANIAN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Oceanian Realm",
+    "desc": "Win a game as the Oceanian Realm."
+   },
+   "schinese": {
+    "name": "胜利：大洋洲系",
+    "desc": "以大洋洲系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：オセアニア区",
+    "desc": "オセアニア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 오세아니아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 오세아니아구."
+   },
+   "german": {
+    "name": "Sieg: Ozeanien-Reich",
+    "desc": "Gewinne ein Spiel als Ozeanien-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine océanien",
+    "desc": "Gagner une partie avec : Domaine océanien."
+   },
+   "spanish": {
+    "name": "Victoria: Reino oceánico",
+    "desc": "Gana una partida con Reino oceánico."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio oceaniano",
+    "desc": "Vinci una partita con Dominio oceaniano."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino oceânico",
+    "desc": "Vença uma partida com Reino oceânico."
+   },
+   "russian": {
+    "name": "Победа: Океаническое царство",
+    "desc": "Победите, играя за: Океаническое царство."
+   }
+  }
+ },
+ {
+  "id": "REALM_ANTARCTIC",
+  "icon": "icons/REALM_ANTARCTIC.jpg",
+  "icon_locked": "icons/REALM_ANTARCTIC_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Antarctic Realm",
+    "desc": "Win a game as the Antarctic Realm."
+   },
+   "schinese": {
+    "name": "胜利：南极系",
+    "desc": "以南极系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：南極区",
+    "desc": "南極区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 남극구",
+    "desc": "다음 세력으로 게임에서 승리한다: 남극구."
+   },
+   "german": {
+    "name": "Sieg: Antarktis-Reich",
+    "desc": "Gewinne ein Spiel als Antarktis-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine antarctique",
+    "desc": "Gagner une partie avec : Domaine antarctique."
+   },
+   "spanish": {
+    "name": "Victoria: Reino antártico",
+    "desc": "Gana una partida con Reino antártico."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio antartico",
+    "desc": "Vinci una partita con Dominio antartico."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino antártico",
+    "desc": "Vença uma partida com Reino antártico."
+   },
+   "russian": {
+    "name": "Победа: Антарктическое царство",
+    "desc": "Победите, играя за: Антарктическое царство."
+   }
+  }
+ },
+ {
+  "id": "REALM_LAURENTIA",
+  "icon": "icons/REALM_LAURENTIA.jpg",
+  "icon_locked": "icons/REALM_LAURENTIA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Laurentia Realm",
+    "desc": "Win a game as the Laurentia Realm."
+   },
+   "schinese": {
+    "name": "胜利：劳伦系",
+    "desc": "以劳伦系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：ローレンシア区",
+    "desc": "ローレンシア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 로렌시아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 로렌시아구."
+   },
+   "german": {
+    "name": "Sieg: Laurentia-Reich",
+    "desc": "Gewinne ein Spiel als Laurentia-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Laurentia",
+    "desc": "Gagner une partie avec : Domaine de Laurentia."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Laurentia",
+    "desc": "Gana una partida con Reino de Laurentia."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Laurentia",
+    "desc": "Vinci una partita con Dominio di Laurentia."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Laurência",
+    "desc": "Vença uma partida com Reino de Laurência."
+   },
+   "russian": {
+    "name": "Победа: Царство Лаврентия",
+    "desc": "Победите, играя за: Царство Лаврентия."
+   }
+  }
+ },
+ {
+  "id": "REALM_BALTICA",
+  "icon": "icons/REALM_BALTICA.jpg",
+  "icon_locked": "icons/REALM_BALTICA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Baltica Realm",
+    "desc": "Win a game as the Baltica Realm."
+   },
+   "schinese": {
+    "name": "胜利：波罗的系",
+    "desc": "以波罗的系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：バルティカ区",
+    "desc": "バルティカ区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 발티카구",
+    "desc": "다음 세력으로 게임에서 승리한다: 발티카구."
+   },
+   "german": {
+    "name": "Sieg: Baltica-Reich",
+    "desc": "Gewinne ein Spiel als Baltica-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Baltica",
+    "desc": "Gagner une partie avec : Domaine de Baltica."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Báltica",
+    "desc": "Gana una partida con Reino de Báltica."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Baltica",
+    "desc": "Vinci una partita con Dominio di Baltica."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Báltica",
+    "desc": "Vença uma partida com Reino de Báltica."
+   },
+   "russian": {
+    "name": "Победа: Царство Балтика",
+    "desc": "Победите, играя за: Царство Балтика."
+   }
+  }
+ },
+ {
+  "id": "REALM_AVALONIA",
+  "icon": "icons/REALM_AVALONIA.jpg",
+  "icon_locked": "icons/REALM_AVALONIA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Avalonia Realm",
+    "desc": "Win a game as the Avalonia Realm."
+   },
+   "schinese": {
+    "name": "胜利：阿瓦隆尼亚系",
+    "desc": "以阿瓦隆尼亚系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：アバロニア区",
+    "desc": "アバロニア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 아발로니아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 아발로니아구."
+   },
+   "german": {
+    "name": "Sieg: Avalonia-Reich",
+    "desc": "Gewinne ein Spiel als Avalonia-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine d'Avalonia",
+    "desc": "Gagner une partie avec : Domaine d'Avalonia."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Avalonia",
+    "desc": "Gana una partida con Reino de Avalonia."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Avalonia",
+    "desc": "Vinci una partita con Dominio di Avalonia."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Avalônia",
+    "desc": "Vença uma partida com Reino de Avalônia."
+   },
+   "russian": {
+    "name": "Победа: Царство Авалония",
+    "desc": "Победите, играя за: Царство Авалония."
+   }
+  }
+ },
+ {
+  "id": "REALM_SIBERIA",
+  "icon": "icons/REALM_SIBERIA.jpg",
+  "icon_locked": "icons/REALM_SIBERIA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Siberia Realm",
+    "desc": "Win a game as the Siberia Realm."
+   },
+   "schinese": {
+    "name": "胜利：西伯利亚系",
+    "desc": "以西伯利亚系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：シベリア区",
+    "desc": "シベリア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 시베리아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 시베리아구."
+   },
+   "german": {
+    "name": "Sieg: Sibiria-Reich",
+    "desc": "Gewinne ein Spiel als Sibiria-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Sibérie",
+    "desc": "Gagner une partie avec : Domaine de Sibérie."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Siberia",
+    "desc": "Gana una partida con Reino de Siberia."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Siberia",
+    "desc": "Vinci una partita con Dominio di Siberia."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Sibéria",
+    "desc": "Vença uma partida com Reino de Sibéria."
+   },
+   "russian": {
+    "name": "Победа: Царство Сибирь",
+    "desc": "Победите, играя за: Царство Сибирь."
+   }
+  }
+ },
+ {
+  "id": "REALM_CATHAYSIA",
+  "icon": "icons/REALM_CATHAYSIA.jpg",
+  "icon_locked": "icons/REALM_CATHAYSIA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Cathaysia Realm",
+    "desc": "Win a game as the Cathaysia Realm."
+   },
+   "schinese": {
+    "name": "胜利：华夏系",
+    "desc": "以华夏系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：カタイシア区",
+    "desc": "カタイシア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 카타이시아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 카타이시아구."
+   },
+   "german": {
+    "name": "Sieg: Cathaysia-Reich",
+    "desc": "Gewinne ein Spiel als Cathaysia-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Cathaysia",
+    "desc": "Gagner une partie avec : Domaine de Cathaysia."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Cathaysia",
+    "desc": "Gana una partida con Reino de Cathaysia."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Cathaysia",
+    "desc": "Vinci una partita con Dominio di Cathaysia."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Catásia",
+    "desc": "Vença uma partida com Reino de Catásia."
+   },
+   "russian": {
+    "name": "Победа: Царство Катазия",
+    "desc": "Победите, играя за: Царство Катазия."
+   }
+  }
+ },
+ {
+  "id": "REALM_GONDWANA",
+  "icon": "icons/REALM_GONDWANA.jpg",
+  "icon_locked": "icons/REALM_GONDWANA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Gondwana Realm",
+    "desc": "Win a game as the Gondwana Realm."
+   },
+   "schinese": {
+    "name": "胜利：冈瓦纳系",
+    "desc": "以冈瓦纳系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：ゴンドワナ区",
+    "desc": "ゴンドワナ区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 곤드와나구",
+    "desc": "다음 세력으로 게임에서 승리한다: 곤드와나구."
+   },
+   "german": {
+    "name": "Sieg: Gondwana-Reich",
+    "desc": "Gewinne ein Spiel als Gondwana-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Gondwana",
+    "desc": "Gagner une partie avec : Domaine de Gondwana."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Gondwana",
+    "desc": "Gana una partida con Reino de Gondwana."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Gondwana",
+    "desc": "Vinci una partita con Dominio di Gondwana."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Gondwana",
+    "desc": "Vença uma partida com Reino de Gondwana."
+   },
+   "russian": {
+    "name": "Победа: Царство Гондвана",
+    "desc": "Победите, играя за: Царство Гондвана."
+   }
+  }
+ },
+ {
+  "id": "REALM_EURAMERICA",
+  "icon": "icons/REALM_EURAMERICA.jpg",
+  "icon_locked": "icons/REALM_EURAMERICA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Euramerica Realm",
+    "desc": "Win a game as the Euramerica Realm."
+   },
+   "schinese": {
+    "name": "胜利：欧美系",
+    "desc": "以欧美系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：ユーラメリカ区",
+    "desc": "ユーラメリカ区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 유라메리카구",
+    "desc": "다음 세력으로 게임에서 승리한다: 유라메리카구."
+   },
+   "german": {
+    "name": "Sieg: Euramerika-Reich",
+    "desc": "Gewinne ein Spiel als Euramerika-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine d'Euramérique",
+    "desc": "Gagner une partie avec : Domaine d'Euramérique."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Euramérica",
+    "desc": "Gana una partida con Reino de Euramérica."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Euramerica",
+    "desc": "Vinci una partita con Dominio di Euramerica."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Euramérica",
+    "desc": "Vença uma partida com Reino de Euramérica."
+   },
+   "russian": {
+    "name": "Победа: Царство Еврамерика",
+    "desc": "Победите, играя за: Царство Еврамерика."
+   }
+  }
+ },
+ {
+  "id": "REALM_PANGAEA",
+  "icon": "icons/REALM_PANGAEA.jpg",
+  "icon_locked": "icons/REALM_PANGAEA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Pangaea Realm",
+    "desc": "Win a game as the Pangaea Realm."
+   },
+   "schinese": {
+    "name": "胜利：盘古系",
+    "desc": "以盘古系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：パンゲア区",
+    "desc": "パンゲア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 판게아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 판게아구."
+   },
+   "german": {
+    "name": "Sieg: Pangaea-Reich",
+    "desc": "Gewinne ein Spiel als Pangaea-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Pangée",
+    "desc": "Gagner une partie avec : Domaine de Pangée."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Pangea",
+    "desc": "Gana una partida con Reino de Pangea."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Pangea",
+    "desc": "Vinci una partita con Dominio di Pangea."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Pangeia",
+    "desc": "Vença uma partida com Reino de Pangeia."
+   },
+   "russian": {
+    "name": "Победа: Царство Пангея",
+    "desc": "Победите, играя за: Царство Пангея."
+   }
+  }
+ },
+ {
+  "id": "REALM_LAURASIA",
+  "icon": "icons/REALM_LAURASIA.jpg",
+  "icon_locked": "icons/REALM_LAURASIA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Laurasia Realm",
+    "desc": "Win a game as the Laurasia Realm."
+   },
+   "schinese": {
+    "name": "胜利：劳亚系",
+    "desc": "以劳亚系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：ローラシア区",
+    "desc": "ローラシア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 로라시아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 로라시아구."
+   },
+   "german": {
+    "name": "Sieg: Laurasia-Reich",
+    "desc": "Gewinne ein Spiel als Laurasia-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Laurasie",
+    "desc": "Gagner une partie avec : Domaine de Laurasie."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Laurasia",
+    "desc": "Gana una partida con Reino de Laurasia."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Laurasia",
+    "desc": "Vinci una partita con Dominio di Laurasia."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Laurásia",
+    "desc": "Vença uma partida com Reino de Laurásia."
+   },
+   "russian": {
+    "name": "Победа: Царство Лавразия",
+    "desc": "Победите, играя за: Царство Лавразия."
+   }
+  }
+ },
+ {
+  "id": "REALM_TETHYS",
+  "icon": "icons/REALM_TETHYS.jpg",
+  "icon_locked": "icons/REALM_TETHYS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Tethys Realm",
+    "desc": "Win a game as the Tethys Realm."
+   },
+   "schinese": {
+    "name": "胜利：特提斯系",
+    "desc": "以特提斯系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：テチス区",
+    "desc": "テチス区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 테티스구",
+    "desc": "다음 세력으로 게임에서 승리한다: 테티스구."
+   },
+   "german": {
+    "name": "Sieg: Tethys-Reich",
+    "desc": "Gewinne ein Spiel als Tethys-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Téthys",
+    "desc": "Gagner une partie avec : Domaine de Téthys."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Tetis",
+    "desc": "Gana una partida con Reino de Tetis."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Tetide",
+    "desc": "Vinci una partita con Dominio di Tetide."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Tétis",
+    "desc": "Vença uma partida com Reino de Tétis."
+   },
+   "russian": {
+    "name": "Победа: Царство Тетис",
+    "desc": "Победите, играя за: Царство Тетис."
+   }
+  }
+ },
+ {
+  "id": "REALM_PANTHALASSA",
+  "icon": "icons/REALM_PANTHALASSA.jpg",
+  "icon_locked": "icons/REALM_PANTHALASSA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Panthalassa Realm",
+    "desc": "Win a game as the Panthalassa Realm."
+   },
+   "schinese": {
+    "name": "胜利：泛大洋系",
+    "desc": "以泛大洋系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：パンサラサ区",
+    "desc": "パンサラサ区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 판탈라사구",
+    "desc": "다음 세력으로 게임에서 승리한다: 판탈라사구."
+   },
+   "german": {
+    "name": "Sieg: Panthalassa-Reich",
+    "desc": "Gewinne ein Spiel als Panthalassa-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Panthalassa",
+    "desc": "Gagner une partie avec : Domaine de Panthalassa."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Panthalassa",
+    "desc": "Gana una partida con Reino de Panthalassa."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Panthalassa",
+    "desc": "Vinci una partita con Dominio di Panthalassa."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Pantalassa",
+    "desc": "Vença uma partida com Reino de Pantalassa."
+   },
+   "russian": {
+    "name": "Победа: Царство Панталасса",
+    "desc": "Победите, играя за: Царство Панталасса."
+   }
+  }
+ },
+ {
+  "id": "REALM_ZEALANDIA",
+  "icon": "icons/REALM_ZEALANDIA.jpg",
+  "icon_locked": "icons/REALM_ZEALANDIA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Zealandia Realm",
+    "desc": "Win a game as the Zealandia Realm."
+   },
+   "schinese": {
+    "name": "胜利：西兰系",
+    "desc": "以西兰系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：ジーランディア区",
+    "desc": "ジーランディア区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 질랜디아구",
+    "desc": "다음 세력으로 게임에서 승리한다: 질랜디아구."
+   },
+   "german": {
+    "name": "Sieg: Zealandia-Reich",
+    "desc": "Gewinne ein Spiel als Zealandia-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Zealandia",
+    "desc": "Gagner une partie avec : Domaine de Zealandia."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Zelandia",
+    "desc": "Gana una partida con Reino de Zelandia."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Zealandia",
+    "desc": "Vinci una partita con Dominio di Zealandia."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Zelândia",
+    "desc": "Vença uma partida com Reino de Zelândia."
+   },
+   "russian": {
+    "name": "Победа: Царство Зеландия",
+    "desc": "Победите, играя за: Царство Зеландия."
+   }
+  }
+ },
+ {
+  "id": "REALM_IAPETUS",
+  "icon": "icons/REALM_IAPETUS.jpg",
+  "icon_locked": "icons/REALM_IAPETUS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Iapetus Realm",
+    "desc": "Win a game as the Iapetus Realm."
+   },
+   "schinese": {
+    "name": "胜利：巨神海系",
+    "desc": "以巨神海系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：イアペトゥス区",
+    "desc": "イアペトゥス区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 이아페투스구",
+    "desc": "다음 세력으로 게임에서 승리한다: 이아페투스구."
+   },
+   "german": {
+    "name": "Sieg: Iapetus-Reich",
+    "desc": "Gewinne ein Spiel als Iapetus-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de Japet",
+    "desc": "Gagner une partie avec : Domaine de Japet."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de Jápeto",
+    "desc": "Gana una partida con Reino de Jápeto."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio di Giapeto",
+    "desc": "Vinci una partita con Dominio di Giapeto."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino de Jápeto",
+    "desc": "Vença uma partida com Reino de Jápeto."
+   },
+   "russian": {
+    "name": "Победа: Царство Япетус",
+    "desc": "Победите, играя за: Царство Япетус."
+   }
+  }
+ },
+ {
+  "id": "REALM_RHEIC",
+  "icon": "icons/REALM_RHEIC.jpg",
+  "icon_locked": "icons/REALM_RHEIC_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Rheic Realm",
+    "desc": "Win a game as the Rheic Realm."
+   },
+   "schinese": {
+    "name": "胜利：瑞亚克系",
+    "desc": "以瑞亚克系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：レイック区",
+    "desc": "レイック区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 레이크구",
+    "desc": "다음 세력으로 게임에서 승리한다: 레이크구."
+   },
+   "german": {
+    "name": "Sieg: Rheisches Reich",
+    "desc": "Gewinne ein Spiel als Rheisches Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine rhéique",
+    "desc": "Gagner une partie avec : Domaine rhéique."
+   },
+   "spanish": {
+    "name": "Victoria: Reino Reico",
+    "desc": "Gana una partida con Reino Reico."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio Reico",
+    "desc": "Vinci una partita con Dominio Reico."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino Reico",
+    "desc": "Vença uma partida com Reino Reico."
+   },
+   "russian": {
+    "name": "Победа: Царство Реикум",
+    "desc": "Победите, играя за: Царство Реикум."
+   }
+  }
+ },
+ {
+  "id": "REALM_URAL",
+  "icon": "icons/REALM_URAL.jpg",
+  "icon_locked": "icons/REALM_URAL_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Ural Realm",
+    "desc": "Win a game as the Ural Realm."
+   },
+   "schinese": {
+    "name": "胜利：乌拉尔系",
+    "desc": "以乌拉尔系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：ウラル区",
+    "desc": "ウラル区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 우랄구",
+    "desc": "다음 세력으로 게임에서 승리한다: 우랄구."
+   },
+   "german": {
+    "name": "Sieg: Ural-Reich",
+    "desc": "Gewinne ein Spiel als Ural-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de l'Oural",
+    "desc": "Gagner une partie avec : Domaine de l'Oural."
+   },
+   "spanish": {
+    "name": "Victoria: Reino de los Urales",
+    "desc": "Gana una partida con Reino de los Urales."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio degli Urali",
+    "desc": "Vinci una partita con Dominio degli Urali."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino dos Urais",
+    "desc": "Vença uma partida com Reino dos Urais."
+   },
+   "russian": {
+    "name": "Победа: Царство Урала",
+    "desc": "Победите, играя за: Царство Урала."
+   }
+  }
+ },
+ {
+  "id": "REALM_MOZAMBIQUE",
+  "icon": "icons/REALM_MOZAMBIQUE.jpg",
+  "icon_locked": "icons/REALM_MOZAMBIQUE_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Mozambique Ocean Realm",
+    "desc": "Win a game as the Mozambique Ocean Realm."
+   },
+   "schinese": {
+    "name": "胜利：莫桑比克洋系",
+    "desc": "以莫桑比克洋系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：モザンビーク海区",
+    "desc": "モザンビーク海区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 모잠비크해구",
+    "desc": "다음 세력으로 게임에서 승리한다: 모잠비크해구."
+   },
+   "german": {
+    "name": "Sieg: Mosambik-Ozean-Reich",
+    "desc": "Gewinne ein Spiel als Mosambik-Ozean-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine de l'océan Mozambique",
+    "desc": "Gagner une partie avec : Domaine de l'océan Mozambique."
+   },
+   "spanish": {
+    "name": "Victoria: Reino del océano Mozambique",
+    "desc": "Gana una partida con Reino del océano Mozambique."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio dell'oceano del Mozambico",
+    "desc": "Vinci una partita con Dominio dell'oceano del Mozambico."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino do oceano Moçambique",
+    "desc": "Vença uma partida com Reino do oceano Moçambique."
+   },
+   "russian": {
+    "name": "Победа: Царство океана Мозамбик",
+    "desc": "Победите, играя за: Царство океана Мозамбик."
+   }
+  }
+ },
+ {
+  "id": "REALM_MONGOLOKHOTSK",
+  "icon": "icons/REALM_MONGOLOKHOTSK.jpg",
+  "icon_locked": "icons/REALM_MONGOLOKHOTSK_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory: Mongol-Okhotsk Realm",
+    "desc": "Win a game as the Mongol-Okhotsk Realm."
+   },
+   "schinese": {
+    "name": "胜利：蒙古-鄂霍茨克洋系",
+    "desc": "以蒙古-鄂霍茨克洋系赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "勝利：モンゴル・オホーツク海区",
+    "desc": "モンゴル・オホーツク海区でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "승리: 몽골-오호츠크해구",
+    "desc": "다음 세력으로 게임에서 승리한다: 몽골-오호츠크해구."
+   },
+   "german": {
+    "name": "Sieg: Mongol-Ochotsk-Reich",
+    "desc": "Gewinne ein Spiel als Mongol-Ochotsk-Reich."
+   },
+   "french": {
+    "name": "Victoire : Domaine Mongol-Okhotsk",
+    "desc": "Gagner une partie avec : Domaine Mongol-Okhotsk."
+   },
+   "spanish": {
+    "name": "Victoria: Reino Mongol-Ojotsk",
+    "desc": "Gana una partida con Reino Mongol-Ojotsk."
+   },
+   "italian": {
+    "name": "Vittoria: Dominio Mongol-Ochotsk",
+    "desc": "Vinci una partita con Dominio Mongol-Ochotsk."
+   },
+   "brazilian": {
+    "name": "Vitória: Reino Mongol-Okhotsk",
+    "desc": "Vença uma partida com Reino Mongol-Okhotsk."
+   },
+   "russian": {
+    "name": "Победа: Царство Монголо-Охотского океана",
+    "desc": "Победите, играя за: Царство Монголо-Охотского океана."
+   }
+  }
+ },
+ {
+  "id": "WIN_WISDOM",
+  "icon": "icons/WIN_WISDOM.jpg",
+  "icon_locked": "icons/WIN_WISDOM_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Supreme Wisdom",
+    "desc": "Win a game by Supreme Wisdom."
+   },
+   "schinese": {
+    "name": "至高智慧",
+    "desc": "以至高智慧赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "至高の知恵",
+    "desc": "至高の知恵でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "지고의 지혜",
+    "desc": "지고의 지혜 승리 조건으로 게임에서 이긴다."
+   },
+   "german": {
+    "name": "Höchste Weisheit",
+    "desc": "Gewinne ein Spiel durch Höchste Weisheit."
+   },
+   "french": {
+    "name": "Sagesse suprême",
+    "desc": "Gagner une partie par Sagesse suprême."
+   },
+   "spanish": {
+    "name": "Sabiduría suprema",
+    "desc": "Gana una partida por Sabiduría suprema."
+   },
+   "italian": {
+    "name": "Saggezza suprema",
+    "desc": "Vinci una partita per Saggezza suprema."
+   },
+   "brazilian": {
+    "name": "Sabedoria suprema",
+    "desc": "Vença uma partida por Sabedoria suprema."
+   },
+   "russian": {
+    "name": "Высшая мудрость",
+    "desc": "Победите по условию «Высшая мудрость»."
+   }
+  }
+ },
+ {
+  "id": "WIN_DOMINION",
+  "icon": "icons/WIN_DOMINION.jpg",
+  "icon_locked": "icons/WIN_DOMINION_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Total Dominion",
+    "desc": "Win a game by Total Dominion."
+   },
+   "schinese": {
+    "name": "终极统治",
+    "desc": "以终极统治赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "完全なる支配",
+    "desc": "完全なる支配でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "완전한 지배",
+    "desc": "완전한 지배 승리 조건으로 게임에서 이긴다."
+   },
+   "german": {
+    "name": "Totale Herrschaft",
+    "desc": "Gewinne ein Spiel durch Totale Herrschaft."
+   },
+   "french": {
+    "name": "Domination totale",
+    "desc": "Gagner une partie par Domination totale."
+   },
+   "spanish": {
+    "name": "Dominio total",
+    "desc": "Gana una partida por Dominio total."
+   },
+   "italian": {
+    "name": "Dominio totale",
+    "desc": "Vinci una partita per Dominio totale."
+   },
+   "brazilian": {
+    "name": "Domínio total",
+    "desc": "Vença uma partida por Domínio total."
+   },
+   "russian": {
+    "name": "Полное господство",
+    "desc": "Победите по условию «Полное господство»."
+   }
+  }
+ },
+ {
+  "id": "WIN_WONDERS",
+  "icon": "icons/WIN_WONDERS.jpg",
+  "icon_locked": "icons/WIN_WONDERS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Living Wonders",
+    "desc": "Win a game by Living Wonders."
+   },
+   "schinese": {
+    "name": "唯美生命",
+    "desc": "以唯美生命赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "生命の奇観",
+    "desc": "生命の奇観でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "생명의 경이",
+    "desc": "생명의 경이 승리 조건으로 게임에서 이긴다."
+   },
+   "german": {
+    "name": "Wunder des Lebens",
+    "desc": "Gewinne ein Spiel durch Wunder des Lebens."
+   },
+   "french": {
+    "name": "Merveilles du vivant",
+    "desc": "Gagner une partie par Merveilles du vivant."
+   },
+   "spanish": {
+    "name": "Maravillas de la vida",
+    "desc": "Gana una partida por Maravillas de la vida."
+   },
+   "italian": {
+    "name": "Meraviglie della vita",
+    "desc": "Vinci una partita per Meraviglie della vita."
+   },
+   "brazilian": {
+    "name": "Maravilhas da vida",
+    "desc": "Vença uma partida por Maravilhas da vida."
+   },
+   "russian": {
+    "name": "Чудеса жизни",
+    "desc": "Победите по условию «Чудеса жизни»."
+   }
+  }
+ },
+ {
+  "id": "WIN_PANORAMA",
+  "icon": "icons/WIN_PANORAMA.jpg",
+  "icon_locked": "icons/WIN_PANORAMA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Whole Earth",
+    "desc": "Win a game by Whole Earth."
+   },
+   "schinese": {
+    "name": "全景地球",
+    "desc": "以全景地球赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "全景の地球",
+    "desc": "全景の地球でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "온 지구",
+    "desc": "온 지구 승리 조건으로 게임에서 이긴다."
+   },
+   "german": {
+    "name": "Ganze Erde",
+    "desc": "Gewinne ein Spiel durch Ganze Erde."
+   },
+   "french": {
+    "name": "Terre entière",
+    "desc": "Gagner une partie par Terre entière."
+   },
+   "spanish": {
+    "name": "Tierra entera",
+    "desc": "Gana una partida por Tierra entera."
+   },
+   "italian": {
+    "name": "Terra intera",
+    "desc": "Vinci una partita per Terra intera."
+   },
+   "brazilian": {
+    "name": "Terra inteira",
+    "desc": "Vença uma partida por Terra inteira."
+   },
+   "russian": {
+    "name": "Вся Земля",
+    "desc": "Победите по условию «Вся Земля»."
+   }
+  }
+ },
+ {
+  "id": "MAP_TINY",
+  "icon": "icons/MAP_TINY.jpg",
+  "icon_locked": "icons/MAP_TINY_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on a Tiny Map",
+    "desc": "Win a game on a Tiny map."
+   },
+   "schinese": {
+    "name": "极小地图胜利",
+    "desc": "在极小地图上赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "マップ極小で勝利",
+    "desc": "マップサイズ極小でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "아주 작음 지도 승리",
+    "desc": "지도 크기 아주 작음에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Karte: Winzig",
+    "desc": "Gewinne ein Spiel mit Kartengröße Winzig."
+   },
+   "french": {
+    "name": "Victoire, carte : Minuscule",
+    "desc": "Gagner une partie avec la taille de carte Minuscule."
+   },
+   "spanish": {
+    "name": "Victoria en mapa Diminuto",
+    "desc": "Gana una partida con el tamaño de mapa Diminuto."
+   },
+   "italian": {
+    "name": "Vittoria su mappa: Minuscolo",
+    "desc": "Vinci una partita con dimensione mappa Minuscolo."
+   },
+   "brazilian": {
+    "name": "Vitória em mapa Minúsculo",
+    "desc": "Vença uma partida com tamanho de mapa Minúsculo."
+   },
+   "russian": {
+    "name": "Победа на карте: Крошечный",
+    "desc": "Победите на карте размера «Крошечный»."
+   }
+  }
+ },
+ {
+  "id": "MAP_SMALL",
+  "icon": "icons/MAP_SMALL.jpg",
+  "icon_locked": "icons/MAP_SMALL_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on a Small Map",
+    "desc": "Win a game on a Small map."
+   },
+   "schinese": {
+    "name": "小地图胜利",
+    "desc": "在小地图上赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "マップ小で勝利",
+    "desc": "マップサイズ小でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "작음 지도 승리",
+    "desc": "지도 크기 작음에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Karte: Klein",
+    "desc": "Gewinne ein Spiel mit Kartengröße Klein."
+   },
+   "french": {
+    "name": "Victoire, carte : Petit",
+    "desc": "Gagner une partie avec la taille de carte Petit."
+   },
+   "spanish": {
+    "name": "Victoria en mapa Pequeño",
+    "desc": "Gana una partida con el tamaño de mapa Pequeño."
+   },
+   "italian": {
+    "name": "Vittoria su mappa: Piccolo",
+    "desc": "Vinci una partita con dimensione mappa Piccolo."
+   },
+   "brazilian": {
+    "name": "Vitória em mapa Pequeno",
+    "desc": "Vença uma partida com tamanho de mapa Pequeno."
+   },
+   "russian": {
+    "name": "Победа на карте: Маленький",
+    "desc": "Победите на карте размера «Маленький»."
+   }
+  }
+ },
+ {
+  "id": "MAP_MEDIUM",
+  "icon": "icons/MAP_MEDIUM.jpg",
+  "icon_locked": "icons/MAP_MEDIUM_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on a Medium Map",
+    "desc": "Win a game on a Medium map."
+   },
+   "schinese": {
+    "name": "中地图胜利",
+    "desc": "在中地图上赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "マップ中で勝利",
+    "desc": "マップサイズ中でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "보통 지도 승리",
+    "desc": "지도 크기 보통에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Karte: Mittel",
+    "desc": "Gewinne ein Spiel mit Kartengröße Mittel."
+   },
+   "french": {
+    "name": "Victoire, carte : Moyen",
+    "desc": "Gagner une partie avec la taille de carte Moyen."
+   },
+   "spanish": {
+    "name": "Victoria en mapa Mediano",
+    "desc": "Gana una partida con el tamaño de mapa Mediano."
+   },
+   "italian": {
+    "name": "Vittoria su mappa: Medio",
+    "desc": "Vinci una partita con dimensione mappa Medio."
+   },
+   "brazilian": {
+    "name": "Vitória em mapa Médio",
+    "desc": "Vença uma partida com tamanho de mapa Médio."
+   },
+   "russian": {
+    "name": "Победа на карте: Средний",
+    "desc": "Победите на карте размера «Средний»."
+   }
+  }
+ },
+ {
+  "id": "MAP_LARGE",
+  "icon": "icons/MAP_LARGE.jpg",
+  "icon_locked": "icons/MAP_LARGE_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on a Large Map",
+    "desc": "Win a game on a Large map."
+   },
+   "schinese": {
+    "name": "大地图胜利",
+    "desc": "在大地图上赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "マップ大で勝利",
+    "desc": "マップサイズ大でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "큼 지도 승리",
+    "desc": "지도 크기 큼에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Karte: Groß",
+    "desc": "Gewinne ein Spiel mit Kartengröße Groß."
+   },
+   "french": {
+    "name": "Victoire, carte : Grand",
+    "desc": "Gagner une partie avec la taille de carte Grand."
+   },
+   "spanish": {
+    "name": "Victoria en mapa Grande",
+    "desc": "Gana una partida con el tamaño de mapa Grande."
+   },
+   "italian": {
+    "name": "Vittoria su mappa: Grande",
+    "desc": "Vinci una partita con dimensione mappa Grande."
+   },
+   "brazilian": {
+    "name": "Vitória em mapa Grande",
+    "desc": "Vença uma partida com tamanho de mapa Grande."
+   },
+   "russian": {
+    "name": "Победа на карте: Большой",
+    "desc": "Победите на карте размера «Большой»."
+   }
+  }
+ },
+ {
+  "id": "MAP_HUGE",
+  "icon": "icons/MAP_HUGE.jpg",
+  "icon_locked": "icons/MAP_HUGE_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on a Huge Map",
+    "desc": "Win a game on a Huge map."
+   },
+   "schinese": {
+    "name": "极大地图胜利",
+    "desc": "在极大地图上赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "マップ極大で勝利",
+    "desc": "マップサイズ極大でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "아주 큼 지도 승리",
+    "desc": "지도 크기 아주 큼에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Karte: Riesig",
+    "desc": "Gewinne ein Spiel mit Kartengröße Riesig."
+   },
+   "french": {
+    "name": "Victoire, carte : Immense",
+    "desc": "Gagner une partie avec la taille de carte Immense."
+   },
+   "spanish": {
+    "name": "Victoria en mapa Enorme",
+    "desc": "Gana una partida con el tamaño de mapa Enorme."
+   },
+   "italian": {
+    "name": "Vittoria su mappa: Enorme",
+    "desc": "Vinci una partita con dimensione mappa Enorme."
+   },
+   "brazilian": {
+    "name": "Vitória em mapa Enorme",
+    "desc": "Vença uma partida com tamanho de mapa Enorme."
+   },
+   "russian": {
+    "name": "Победа на карте: Огромный",
+    "desc": "Победите на карте размера «Огромный»."
+   }
+  }
+ },
+ {
+  "id": "DIFF_EASY",
+  "icon": "icons/DIFF_EASY.jpg",
+  "icon_locked": "icons/DIFF_EASY_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on Easy",
+    "desc": "Win a game on Easy difficulty or harder."
+   },
+   "schinese": {
+    "name": "简单难度胜利",
+    "desc": "在简单或更高难度下赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "難易度やさしいで勝利",
+    "desc": "難易度やさしい以上でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "쉬움 난이도 승리",
+    "desc": "쉬움 이상의 난이도에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Leicht",
+    "desc": "Gewinne ein Spiel auf Schwierigkeit Leicht oder höher."
+   },
+   "french": {
+    "name": "Victoire en Facile",
+    "desc": "Gagner une partie en difficulté Facile ou supérieure."
+   },
+   "spanish": {
+    "name": "Victoria en Fácil",
+    "desc": "Gana una partida en dificultad Fácil o superior."
+   },
+   "italian": {
+    "name": "Vittoria a Facile",
+    "desc": "Vinci una partita a difficoltà Facile o superiore."
+   },
+   "brazilian": {
+    "name": "Vitória no Fácil",
+    "desc": "Vença uma partida na dificuldade Fácil ou maior."
+   },
+   "russian": {
+    "name": "Победа: Лёгкая",
+    "desc": "Победите на сложности «Лёгкая» или выше."
+   }
+  }
+ },
+ {
+  "id": "DIFF_NORMAL",
+  "icon": "icons/DIFF_NORMAL.jpg",
+  "icon_locked": "icons/DIFF_NORMAL_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on Normal",
+    "desc": "Win a game on Normal difficulty or harder."
+   },
+   "schinese": {
+    "name": "普通难度胜利",
+    "desc": "在普通或更高难度下赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "難易度ふつうで勝利",
+    "desc": "難易度ふつう以上でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "보통 난이도 승리",
+    "desc": "보통 이상의 난이도에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Normal",
+    "desc": "Gewinne ein Spiel auf Schwierigkeit Normal oder höher."
+   },
+   "french": {
+    "name": "Victoire en Normale",
+    "desc": "Gagner une partie en difficulté Normale ou supérieure."
+   },
+   "spanish": {
+    "name": "Victoria en Normal",
+    "desc": "Gana una partida en dificultad Normal o superior."
+   },
+   "italian": {
+    "name": "Vittoria a Normale",
+    "desc": "Vinci una partita a difficoltà Normale o superiore."
+   },
+   "brazilian": {
+    "name": "Vitória no Normal",
+    "desc": "Vença uma partida na dificuldade Normal ou maior."
+   },
+   "russian": {
+    "name": "Победа: Обычная",
+    "desc": "Победите на сложности «Обычная» или выше."
+   }
+  }
+ },
+ {
+  "id": "DIFF_HARD",
+  "icon": "icons/DIFF_HARD.jpg",
+  "icon_locked": "icons/DIFF_HARD_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on Hard",
+    "desc": "Win a game on Hard difficulty or harder."
+   },
+   "schinese": {
+    "name": "困难难度胜利",
+    "desc": "在困难或更高难度下赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "難易度むずかしいで勝利",
+    "desc": "難易度むずかしい以上でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "어려움 난이도 승리",
+    "desc": "어려움 이상의 난이도에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Schwer",
+    "desc": "Gewinne ein Spiel auf Schwierigkeit Schwer oder höher."
+   },
+   "french": {
+    "name": "Victoire en Difficile",
+    "desc": "Gagner une partie en difficulté Difficile ou supérieure."
+   },
+   "spanish": {
+    "name": "Victoria en Difícil",
+    "desc": "Gana una partida en dificultad Difícil o superior."
+   },
+   "italian": {
+    "name": "Vittoria a Difficile",
+    "desc": "Vinci una partita a difficoltà Difficile o superiore."
+   },
+   "brazilian": {
+    "name": "Vitória no Difícil",
+    "desc": "Vença uma partida na dificuldade Difícil ou maior."
+   },
+   "russian": {
+    "name": "Победа: Трудная",
+    "desc": "Победите на сложности «Трудная» или выше."
+   }
+  }
+ },
+ {
+  "id": "DIFF_BRUTAL",
+  "icon": "icons/DIFF_BRUTAL.jpg",
+  "icon_locked": "icons/DIFF_BRUTAL_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Victory on Brutal",
+    "desc": "Win a game on Brutal difficulty or harder."
+   },
+   "schinese": {
+    "name": "残酷难度胜利",
+    "desc": "在残酷或更高难度下赢得一局游戏。"
+   },
+   "japanese": {
+    "name": "難易度過酷で勝利",
+    "desc": "難易度過酷以上でゲームに勝利する。"
+   },
+   "koreana": {
+    "name": "혹독함 난이도 승리",
+    "desc": "혹독함 이상의 난이도에서 게임에서 승리한다."
+   },
+   "german": {
+    "name": "Sieg auf Gnadenlos",
+    "desc": "Gewinne ein Spiel auf Schwierigkeit Gnadenlos oder höher."
+   },
+   "french": {
+    "name": "Victoire en Impitoyable",
+    "desc": "Gagner une partie en difficulté Impitoyable ou supérieure."
+   },
+   "spanish": {
+    "name": "Victoria en Brutal",
+    "desc": "Gana una partida en dificultad Brutal o superior."
+   },
+   "italian": {
+    "name": "Vittoria a Spietata",
+    "desc": "Vinci una partita a difficoltà Spietata o superiore."
+   },
+   "brazilian": {
+    "name": "Vitória no Brutal",
+    "desc": "Vença uma partida na dificuldade Brutal ou maior."
+   },
+   "russian": {
+    "name": "Победа: Беспощадная",
+    "desc": "Победите на сложности «Беспощадная» или выше."
+   }
+  }
+ },
+ {
+  "id": "WONDER_FIRST",
+  "icon": "icons/WONDER_FIRST.jpg",
+  "icon_locked": "icons/WONDER_FIRST_locked.jpg",
+  "text": {
+   "english": {
+    "name": "First Wonder",
+    "desc": "Bring about a biological wonder."
+   },
+   "schinese": {
+    "name": "第一个奇观",
+    "desc": "达成一个生物奇观。"
+   },
+   "japanese": {
+    "name": "最初の奇観",
+    "desc": "生物の奇観を一つ実現する。"
+   },
+   "koreana": {
+    "name": "첫 번째 경이",
+    "desc": "생물 경이 하나를 이룬다."
+   },
+   "german": {
+    "name": "Erstes Wunder",
+    "desc": "Erschaffe ein biologisches Wunder."
+   },
+   "french": {
+    "name": "Première merveille",
+    "desc": "Faire advenir une merveille biologique."
+   },
+   "spanish": {
+    "name": "Primera maravilla",
+    "desc": "Haz realidad una maravilla biológica."
+   },
+   "italian": {
+    "name": "Prima meraviglia",
+    "desc": "Realizza una meraviglia biologica."
+   },
+   "brazilian": {
+    "name": "Primeira maravilha",
+    "desc": "Realize uma maravilha biológica."
+   },
+   "russian": {
+    "name": "Первое чудо",
+    "desc": "Создайте биологическое чудо."
+   }
+  }
+ },
+ {
+  "id": "WONDER_GREAT_BARRIER_REEF",
+  "icon": "icons/WONDER_GREAT_BARRIER_REEF.jpg",
+  "icon_locked": "icons/WONDER_GREAT_BARRIER_REEF_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Great Barrier Reef",
+    "desc": "Bring about the biological wonder Great Barrier Reef."
+   },
+   "schinese": {
+    "name": "大堡礁",
+    "desc": "达成生物奇观：大堡礁。"
+   },
+   "japanese": {
+    "name": "グレートバリアリーフ",
+    "desc": "生物の奇観を実現する：グレートバリアリーフ。"
+   },
+   "koreana": {
+    "name": "그레이트배리어리프",
+    "desc": "생물 경이를 이룬다: 그레이트배리어리프."
+   },
+   "german": {
+    "name": "Great Barrier Reef",
+    "desc": "Erschaffe das biologische Wunder Great Barrier Reef."
+   },
+   "french": {
+    "name": "Grande Barrière de corail",
+    "desc": "Faire advenir la merveille biologique : Grande Barrière de corail."
+   },
+   "spanish": {
+    "name": "Gran Barrera de Coral",
+    "desc": "Haz realidad la maravilla biológica Gran Barrera de Coral."
+   },
+   "italian": {
+    "name": "Grande barriera corallina",
+    "desc": "Realizza la meraviglia biologica Grande barriera corallina."
+   },
+   "brazilian": {
+    "name": "Grande Barreira de Coral",
+    "desc": "Realize a maravilha biológica Grande Barreira de Coral."
+   },
+   "russian": {
+    "name": "Большой Барьерный риф",
+    "desc": "Создайте биологическое чудо «Большой Барьерный риф»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_SPONGE_REEF_BELT",
+  "icon": "icons/WONDER_SPONGE_REEF_BELT.jpg",
+  "icon_locked": "icons/WONDER_SPONGE_REEF_BELT_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Sponge Reef Belt",
+    "desc": "Bring about the biological wonder Sponge Reef Belt."
+   },
+   "schinese": {
+    "name": "海绵礁带",
+    "desc": "达成生物奇观：海绵礁带。"
+   },
+   "japanese": {
+    "name": "海綿礁の帯",
+    "desc": "生物の奇観を実現する：海綿礁の帯。"
+   },
+   "koreana": {
+    "name": "해면 암초 띠",
+    "desc": "생물 경이를 이룬다: 해면 암초 띠."
+   },
+   "german": {
+    "name": "Schwammriff-Gürtel",
+    "desc": "Erschaffe das biologische Wunder Schwammriff-Gürtel."
+   },
+   "french": {
+    "name": "Ceinture de récifs d'éponges",
+    "desc": "Faire advenir la merveille biologique : Ceinture de récifs d'éponges."
+   },
+   "spanish": {
+    "name": "Cinturón de arrecifes de esponjas",
+    "desc": "Haz realidad la maravilla biológica Cinturón de arrecifes de esponjas."
+   },
+   "italian": {
+    "name": "Cintura di scogliere di spugne",
+    "desc": "Realizza la meraviglia biologica Cintura di scogliere di spugne."
+   },
+   "brazilian": {
+    "name": "Cinturão de recifes de esponjas",
+    "desc": "Realize a maravilha biológica Cinturão de recifes de esponjas."
+   },
+   "russian": {
+    "name": "Пояс губковых рифов",
+    "desc": "Создайте биологическое чудо «Пояс губковых рифов»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_TUBE_REEF_FIELD",
+  "icon": "icons/WONDER_TUBE_REEF_FIELD.jpg",
+  "icon_locked": "icons/WONDER_TUBE_REEF_FIELD_locked.jpg",
+  "text": {
+   "english": {
+    "name": "First Reefs",
+    "desc": "Bring about the biological wonder First Reefs."
+   },
+   "schinese": {
+    "name": "最早的礁",
+    "desc": "达成生物奇观：最早的礁。"
+   },
+   "japanese": {
+    "name": "最初の礁",
+    "desc": "生物の奇観を実現する：最初の礁。"
+   },
+   "koreana": {
+    "name": "최초의 암초",
+    "desc": "생물 경이를 이룬다: 최초의 암초."
+   },
+   "german": {
+    "name": "Erste Riffe",
+    "desc": "Erschaffe das biologische Wunder Erste Riffe."
+   },
+   "french": {
+    "name": "Premiers récifs",
+    "desc": "Faire advenir la merveille biologique : Premiers récifs."
+   },
+   "spanish": {
+    "name": "Primeros arrecifes",
+    "desc": "Haz realidad la maravilla biológica Primeros arrecifes."
+   },
+   "italian": {
+    "name": "Prime scogliere",
+    "desc": "Realizza la meraviglia biologica Prime scogliere."
+   },
+   "brazilian": {
+    "name": "Primeiros recifes",
+    "desc": "Realize a maravilha biológica Primeiros recifes."
+   },
+   "russian": {
+    "name": "Первые рифы",
+    "desc": "Создайте биологическое чудо «Первые рифы»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_SEA_LILY_MEADOWS",
+  "icon": "icons/WONDER_SEA_LILY_MEADOWS.jpg",
+  "icon_locked": "icons/WONDER_SEA_LILY_MEADOWS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Sea-lily Meadows",
+    "desc": "Bring about the biological wonder Sea-lily Meadows."
+   },
+   "schinese": {
+    "name": "海百合草甸",
+    "desc": "达成生物奇观：海百合草甸。"
+   },
+   "japanese": {
+    "name": "ウミユリの草原",
+    "desc": "生物の奇観を実現する：ウミユリの草原。"
+   },
+   "koreana": {
+    "name": "바다나리 초원",
+    "desc": "생물 경이를 이룬다: 바다나리 초원."
+   },
+   "german": {
+    "name": "Seelilienwiesen",
+    "desc": "Erschaffe das biologische Wunder Seelilienwiesen."
+   },
+   "french": {
+    "name": "Prairies de lys de mer",
+    "desc": "Faire advenir la merveille biologique : Prairies de lys de mer."
+   },
+   "spanish": {
+    "name": "Praderas de lirios de mar",
+    "desc": "Haz realidad la maravilla biológica Praderas de lirios de mar."
+   },
+   "italian": {
+    "name": "Praterie di gigli di mare",
+    "desc": "Realizza la meraviglia biologica Praterie di gigli di mare."
+   },
+   "brazilian": {
+    "name": "Prados de lírios-do-mar",
+    "desc": "Realize a maravilha biológica Prados de lírios-do-mar."
+   },
+   "russian": {
+    "name": "Луга морских лилий",
+    "desc": "Создайте биологическое чудо «Луга морских лилий»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_NUMMULITE_LIMESTONE",
+  "icon": "icons/WONDER_NUMMULITE_LIMESTONE.jpg",
+  "icon_locked": "icons/WONDER_NUMMULITE_LIMESTONE_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Nummulite Limestone",
+    "desc": "Bring about the biological wonder Nummulite Limestone."
+   },
+   "schinese": {
+    "name": "货币虫石灰岩",
+    "desc": "达成生物奇观：货币虫石灰岩。"
+   },
+   "japanese": {
+    "name": "貨幣石石灰岩",
+    "desc": "生物の奇観を実現する：貨幣石石灰岩。"
+   },
+   "koreana": {
+    "name": "화폐석 석회암",
+    "desc": "생물 경이를 이룬다: 화폐석 석회암."
+   },
+   "german": {
+    "name": "Nummulitenkalk",
+    "desc": "Erschaffe das biologische Wunder Nummulitenkalk."
+   },
+   "french": {
+    "name": "Calcaire à nummulites",
+    "desc": "Faire advenir la merveille biologique : Calcaire à nummulites."
+   },
+   "spanish": {
+    "name": "Caliza numulítica",
+    "desc": "Haz realidad la maravilla biológica Caliza numulítica."
+   },
+   "italian": {
+    "name": "Calcare nummulitico",
+    "desc": "Realizza la meraviglia biologica Calcare nummulitico."
+   },
+   "brazilian": {
+    "name": "Calcário numulítico",
+    "desc": "Realize a maravilha biológica Calcário numulítico."
+   },
+   "russian": {
+    "name": "Нуммулитовый известняк",
+    "desc": "Создайте биологическое чудо «Нуммулитовый известняк»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_SHELL_BEDS",
+  "icon": "icons/WONDER_SHELL_BEDS.jpg",
+  "icon_locked": "icons/WONDER_SHELL_BEDS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Shell Beds",
+    "desc": "Bring about the biological wonder Shell Beds."
+   },
+   "schinese": {
+    "name": "贝壳床",
+    "desc": "达成生物奇观：贝壳床。"
+   },
+   "japanese": {
+    "name": "貝殻層",
+    "desc": "生物の奇観を実現する：貝殻層。"
+   },
+   "koreana": {
+    "name": "패각층",
+    "desc": "생물 경이를 이룬다: 패각층."
+   },
+   "german": {
+    "name": "Muschelbänke",
+    "desc": "Erschaffe das biologische Wunder Muschelbänke."
+   },
+   "french": {
+    "name": "Lits de coquilles",
+    "desc": "Faire advenir la merveille biologique : Lits de coquilles."
+   },
+   "spanish": {
+    "name": "Lechos de conchas",
+    "desc": "Haz realidad la maravilla biológica Lechos de conchas."
+   },
+   "italian": {
+    "name": "Letti di conchiglie",
+    "desc": "Realizza la meraviglia biologica Letti di conchiglie."
+   },
+   "brazilian": {
+    "name": "Leitos de conchas",
+    "desc": "Realize a maravilha biológica Leitos de conchas."
+   },
+   "russian": {
+    "name": "Ракушечные банки",
+    "desc": "Создайте биологическое чудо «Ракушечные банки»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_BURROW_TOWN",
+  "icon": "icons/WONDER_BURROW_TOWN.jpg",
+  "icon_locked": "icons/WONDER_BURROW_TOWN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Burrow Town",
+    "desc": "Bring about the biological wonder Burrow Town."
+   },
+   "schinese": {
+    "name": "洞穴之城",
+    "desc": "达成生物奇观：洞穴之城。"
+   },
+   "japanese": {
+    "name": "巣穴の町",
+    "desc": "生物の奇観を実現する：巣穴の町。"
+   },
+   "koreana": {
+    "name": "굴 마을",
+    "desc": "생물 경이를 이룬다: 굴 마을."
+   },
+   "german": {
+    "name": "Bautenstadt",
+    "desc": "Erschaffe das biologische Wunder Bautenstadt."
+   },
+   "french": {
+    "name": "Ville de terriers",
+    "desc": "Faire advenir la merveille biologique : Ville de terriers."
+   },
+   "spanish": {
+    "name": "Ciudad de madrigueras",
+    "desc": "Haz realidad la maravilla biológica Ciudad de madrigueras."
+   },
+   "italian": {
+    "name": "Città di tane",
+    "desc": "Realizza la meraviglia biologica Città di tane."
+   },
+   "brazilian": {
+    "name": "Cidade de tocas",
+    "desc": "Realize a maravilha biológica Cidade de tocas."
+   },
+   "russian": {
+    "name": "Город нор",
+    "desc": "Создайте биологическое чудо «Город нор»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_GREAT_BAT_CAVE",
+  "icon": "icons/WONDER_GREAT_BAT_CAVE.jpg",
+  "icon_locked": "icons/WONDER_GREAT_BAT_CAVE_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Great Bat Cave",
+    "desc": "Bring about the biological wonder Great Bat Cave."
+   },
+   "schinese": {
+    "name": "蝙蝠大洞",
+    "desc": "达成生物奇观：蝙蝠大洞。"
+   },
+   "japanese": {
+    "name": "大コウモリ洞窟",
+    "desc": "生物の奇観を実現する：大コウモリ洞窟。"
+   },
+   "koreana": {
+    "name": "거대한 박쥐 동굴",
+    "desc": "생물 경이를 이룬다: 거대한 박쥐 동굴."
+   },
+   "german": {
+    "name": "Große Fledermaushöhle",
+    "desc": "Erschaffe das biologische Wunder Große Fledermaushöhle."
+   },
+   "french": {
+    "name": "Grande grotte aux chauves-souris",
+    "desc": "Faire advenir la merveille biologique : Grande grotte aux chauves-souris."
+   },
+   "spanish": {
+    "name": "Gran cueva de murciélagos",
+    "desc": "Haz realidad la maravilla biológica Gran cueva de murciélagos."
+   },
+   "italian": {
+    "name": "Grande grotta dei pipistrelli",
+    "desc": "Realizza la meraviglia biologica Grande grotta dei pipistrelli."
+   },
+   "brazilian": {
+    "name": "Grande caverna de morcegos",
+    "desc": "Realize a maravilha biológica Grande caverna de morcegos."
+   },
+   "russian": {
+    "name": "Великая пещера летучих мышей",
+    "desc": "Создайте биологическое чудо «Великая пещера летучих мышей»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_BEAVER_WETLAND",
+  "icon": "icons/WONDER_BEAVER_WETLAND.jpg",
+  "icon_locked": "icons/WONDER_BEAVER_WETLAND_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Beaver Wetland",
+    "desc": "Bring about the biological wonder Beaver Wetland."
+   },
+   "schinese": {
+    "name": "河狸湿地",
+    "desc": "达成生物奇观：河狸湿地。"
+   },
+   "japanese": {
+    "name": "ビーバーの湿地",
+    "desc": "生物の奇観を実現する：ビーバーの湿地。"
+   },
+   "koreana": {
+    "name": "비버 습지",
+    "desc": "생물 경이를 이룬다: 비버 습지."
+   },
+   "german": {
+    "name": "Biberland",
+    "desc": "Erschaffe das biologische Wunder Biberland."
+   },
+   "french": {
+    "name": "Marais des castors",
+    "desc": "Faire advenir la merveille biologique : Marais des castors."
+   },
+   "spanish": {
+    "name": "Humedal de castores",
+    "desc": "Haz realidad la maravilla biológica Humedal de castores."
+   },
+   "italian": {
+    "name": "Palude dei castori",
+    "desc": "Realizza la meraviglia biologica Palude dei castori."
+   },
+   "brazilian": {
+    "name": "Pântano dos castores",
+    "desc": "Realize a maravilha biológica Pântano dos castores."
+   },
+   "russian": {
+    "name": "Бобровое болото",
+    "desc": "Создайте биологическое чудо «Бобровое болото»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_TERMITE_CATHEDRALS",
+  "icon": "icons/WONDER_TERMITE_CATHEDRALS.jpg",
+  "icon_locked": "icons/WONDER_TERMITE_CATHEDRALS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Termite Cathedrals",
+    "desc": "Bring about the biological wonder Termite Cathedrals."
+   },
+   "schinese": {
+    "name": "白蚁大教堂",
+    "desc": "达成生物奇观：白蚁大教堂。"
+   },
+   "japanese": {
+    "name": "シロアリの大聖堂",
+    "desc": "生物の奇観を実現する：シロアリの大聖堂。"
+   },
+   "koreana": {
+    "name": "흰개미 대성당",
+    "desc": "생물 경이를 이룬다: 흰개미 대성당."
+   },
+   "german": {
+    "name": "Termitenkathedralen",
+    "desc": "Erschaffe das biologische Wunder Termitenkathedralen."
+   },
+   "french": {
+    "name": "Cathédrales de termites",
+    "desc": "Faire advenir la merveille biologique : Cathédrales de termites."
+   },
+   "spanish": {
+    "name": "Catedrales de termitas",
+    "desc": "Haz realidad la maravilla biológica Catedrales de termitas."
+   },
+   "italian": {
+    "name": "Cattedrali di termiti",
+    "desc": "Realizza la meraviglia biologica Cattedrali di termiti."
+   },
+   "brazilian": {
+    "name": "Catedrais de cupins",
+    "desc": "Realize a maravilha biológica Catedrais de cupins."
+   },
+   "russian": {
+    "name": "Соборы термитов",
+    "desc": "Создайте биологическое чудо «Соборы термитов»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_ANT_SUPERCOLONY",
+  "icon": "icons/WONDER_ANT_SUPERCOLONY.jpg",
+  "icon_locked": "icons/WONDER_ANT_SUPERCOLONY_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Ant Supercolony",
+    "desc": "Bring about the biological wonder Ant Supercolony."
+   },
+   "schinese": {
+    "name": "蚂蚁超级群落",
+    "desc": "达成生物奇观：蚂蚁超级群落。"
+   },
+   "japanese": {
+    "name": "アリのスーパーコロニー",
+    "desc": "生物の奇観を実現する：アリのスーパーコロニー。"
+   },
+   "koreana": {
+    "name": "개미 초군체",
+    "desc": "생물 경이를 이룬다: 개미 초군체."
+   },
+   "german": {
+    "name": "Ameisen-Superkolonie",
+    "desc": "Erschaffe das biologische Wunder Ameisen-Superkolonie."
+   },
+   "french": {
+    "name": "Supercolonie de fourmis",
+    "desc": "Faire advenir la merveille biologique : Supercolonie de fourmis."
+   },
+   "spanish": {
+    "name": "Supercolonia de hormigas",
+    "desc": "Haz realidad la maravilla biológica Supercolonia de hormigas."
+   },
+   "italian": {
+    "name": "Supercolonia di formiche",
+    "desc": "Realizza la meraviglia biologica Supercolonia di formiche."
+   },
+   "brazilian": {
+    "name": "Supercolônia de formigas",
+    "desc": "Realize a maravilha biológica Supercolônia de formigas."
+   },
+   "russian": {
+    "name": "Суперколония муравьёв",
+    "desc": "Создайте биологическое чудо «Суперколония муравьёв»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_GLOWWORM_CAVES",
+  "icon": "icons/WONDER_GLOWWORM_CAVES.jpg",
+  "icon_locked": "icons/WONDER_GLOWWORM_CAVES_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Starry Grottoes",
+    "desc": "Bring about the biological wonder Starry Grottoes."
+   },
+   "schinese": {
+    "name": "洞中星河",
+    "desc": "达成生物奇观：洞中星河。"
+   },
+   "japanese": {
+    "name": "洞窟の星河",
+    "desc": "生物の奇観を実現する：洞窟の星河。"
+   },
+   "koreana": {
+    "name": "동굴의 은하수",
+    "desc": "생물 경이를 이룬다: 동굴의 은하수."
+   },
+   "german": {
+    "name": "Grotten der Sterne",
+    "desc": "Erschaffe das biologische Wunder Grotten der Sterne."
+   },
+   "french": {
+    "name": "Grottes étoilées",
+    "desc": "Faire advenir la merveille biologique : Grottes étoilées."
+   },
+   "spanish": {
+    "name": "Grutas estrelladas",
+    "desc": "Haz realidad la maravilla biológica Grutas estrelladas."
+   },
+   "italian": {
+    "name": "Grotte stellate",
+    "desc": "Realizza la meraviglia biologica Grotte stellate."
+   },
+   "brazilian": {
+    "name": "Grutas estreladas",
+    "desc": "Realize a maravilha biológica Grutas estreladas."
+   },
+   "russian": {
+    "name": "Звёздные гроты",
+    "desc": "Создайте биологическое чудо «Звёздные гроты»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_SILK_SHROUD",
+  "icon": "icons/WONDER_SILK_SHROUD.jpg",
+  "icon_locked": "icons/WONDER_SILK_SHROUD_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Silk Shroud",
+    "desc": "Bring about the biological wonder Silk Shroud."
+   },
+   "schinese": {
+    "name": "丝之帷幕",
+    "desc": "达成生物奇观：丝之帷幕。"
+   },
+   "japanese": {
+    "name": "絹のとばり",
+    "desc": "生物の奇観を実現する：絹のとばり。"
+   },
+   "koreana": {
+    "name": "비단 장막",
+    "desc": "생물 경이를 이룬다: 비단 장막."
+   },
+   "german": {
+    "name": "Seidenschleier",
+    "desc": "Erschaffe das biologische Wunder Seidenschleier."
+   },
+   "french": {
+    "name": "Linceul de soie",
+    "desc": "Faire advenir la merveille biologique : Linceul de soie."
+   },
+   "spanish": {
+    "name": "Manto de seda",
+    "desc": "Haz realidad la maravilla biológica Manto de seda."
+   },
+   "italian": {
+    "name": "Velo di seta",
+    "desc": "Realizza la meraviglia biologica Velo di seta."
+   },
+   "brazilian": {
+    "name": "Manto de seda",
+    "desc": "Realize a maravilha biológica Manto de seda."
+   },
+   "russian": {
+    "name": "Шёлковый покров",
+    "desc": "Создайте биологическое чудо «Шёлковый покров»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_GREAT_NESTING_GROUNDS",
+  "icon": "icons/WONDER_GREAT_NESTING_GROUNDS.jpg",
+  "icon_locked": "icons/WONDER_GREAT_NESTING_GROUNDS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Great Nesting Grounds",
+    "desc": "Bring about the biological wonder Great Nesting Grounds."
+   },
+   "schinese": {
+    "name": "大型筑巢地",
+    "desc": "达成生物奇观：大型筑巢地。"
+   },
+   "japanese": {
+    "name": "大営巣地",
+    "desc": "生物の奇観を実現する：大営巣地。"
+   },
+   "koreana": {
+    "name": "거대한 둥지터",
+    "desc": "생물 경이를 이룬다: 거대한 둥지터."
+   },
+   "german": {
+    "name": "Große Brutkolonien",
+    "desc": "Erschaffe das biologische Wunder Große Brutkolonien."
+   },
+   "french": {
+    "name": "Grandes aires de nidification",
+    "desc": "Faire advenir la merveille biologique : Grandes aires de nidification."
+   },
+   "spanish": {
+    "name": "Grandes zonas de anidación",
+    "desc": "Haz realidad la maravilla biológica Grandes zonas de anidación."
+   },
+   "italian": {
+    "name": "Grandi aree di nidificazione",
+    "desc": "Realizza la meraviglia biologica Grandi aree di nidificazione."
+   },
+   "brazilian": {
+    "name": "Grandes áreas de nidificação",
+    "desc": "Realize a maravilha biológica Grandes áreas de nidificação."
+   },
+   "russian": {
+    "name": "Великие гнездовья",
+    "desc": "Создайте биологическое чудо «Великие гнездовья»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_SMOKY_MOUNTAIN_FIREFLIES",
+  "icon": "icons/WONDER_SMOKY_MOUNTAIN_FIREFLIES.jpg",
+  "icon_locked": "icons/WONDER_SMOKY_MOUNTAIN_FIREFLIES_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Great Smoky Mountains Fireflies",
+    "desc": "Bring about the biological wonder Great Smoky Mountains Fireflies."
+   },
+   "schinese": {
+    "name": "大雾山萤群",
+    "desc": "达成生物奇观：大雾山萤群。"
+   },
+   "japanese": {
+    "name": "グレート・スモーキー山脈のホタル",
+    "desc": "生物の奇観を実現する：グレート・スモーキー山脈のホタル。"
+   },
+   "koreana": {
+    "name": "그레이트스모키산맥 반딧불이",
+    "desc": "생물 경이를 이룬다: 그레이트스모키산맥 반딧불이."
+   },
+   "german": {
+    "name": "Glühwürmchen der Great Smoky Mountains",
+    "desc": "Erschaffe das biologische Wunder Glühwürmchen der Great Smoky Mountains."
+   },
+   "french": {
+    "name": "Lucioles des Great Smoky Mountains",
+    "desc": "Faire advenir la merveille biologique : Lucioles des Great Smoky Mountains."
+   },
+   "spanish": {
+    "name": "Luciérnagas de las Great Smoky Mountains",
+    "desc": "Haz realidad la maravilla biológica Luciérnagas de las Great Smoky Mountains."
+   },
+   "italian": {
+    "name": "Lucciole delle Great Smoky Mountains",
+    "desc": "Realizza la meraviglia biologica Lucciole delle Great Smoky Mountains."
+   },
+   "brazilian": {
+    "name": "Vaga-lumes das Great Smoky Mountains",
+    "desc": "Realize a maravilha biológica Vaga-lumes das Great Smoky Mountains."
+   },
+   "russian": {
+    "name": "Светлячки Грейт-Смоки-Маунтинс",
+    "desc": "Создайте биологическое чудо «Светлячки Грейт-Смоки-Маунтинс»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_MONARCH_OVERWINTERING",
+  "icon": "icons/WONDER_MONARCH_OVERWINTERING.jpg",
+  "icon_locked": "icons/WONDER_MONARCH_OVERWINTERING_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Monarch Overwintering Forest",
+    "desc": "Bring about the biological wonder Monarch Overwintering Forest."
+   },
+   "schinese": {
+    "name": "帝王斑蝶越冬林",
+    "desc": "达成生物奇观：帝王斑蝶越冬林。"
+   },
+   "japanese": {
+    "name": "オオカバマダラの越冬林",
+    "desc": "生物の奇観を実現する：オオカバマダラの越冬林。"
+   },
+   "koreana": {
+    "name": "제왕나비 월동 숲",
+    "desc": "생물 경이를 이룬다: 제왕나비 월동 숲."
+   },
+   "german": {
+    "name": "Überwinterungswald der Monarchfalter",
+    "desc": "Erschaffe das biologische Wunder Überwinterungswald der Monarchfalter."
+   },
+   "french": {
+    "name": "Forêt d'hivernage des monarques",
+    "desc": "Faire advenir la merveille biologique : Forêt d'hivernage des monarques."
+   },
+   "spanish": {
+    "name": "Bosque de invernada de la monarca",
+    "desc": "Haz realidad la maravilla biológica Bosque de invernada de la monarca."
+   },
+   "italian": {
+    "name": "Foresta di svernamento delle monarca",
+    "desc": "Realizza la meraviglia biologica Foresta di svernamento delle monarca."
+   },
+   "brazilian": {
+    "name": "Floresta de inverno das monarcas",
+    "desc": "Realize a maravilha biológica Floresta de inverno das monarcas."
+   },
+   "russian": {
+    "name": "Лес зимовки монархов",
+    "desc": "Создайте биологическое чудо «Лес зимовки монархов»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_PENGUIN_COLONY",
+  "icon": "icons/WONDER_PENGUIN_COLONY.jpg",
+  "icon_locked": "icons/WONDER_PENGUIN_COLONY_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Penguin Empire",
+    "desc": "Bring about the biological wonder Penguin Empire."
+   },
+   "schinese": {
+    "name": "企鹅帝国",
+    "desc": "达成生物奇观：企鹅帝国。"
+   },
+   "japanese": {
+    "name": "ペンギン帝国",
+    "desc": "生物の奇観を実現する：ペンギン帝国。"
+   },
+   "koreana": {
+    "name": "펭귄 제국",
+    "desc": "생물 경이를 이룬다: 펭귄 제국."
+   },
+   "german": {
+    "name": "Pinguinreich",
+    "desc": "Erschaffe das biologische Wunder Pinguinreich."
+   },
+   "french": {
+    "name": "Empire des manchots",
+    "desc": "Faire advenir la merveille biologique : Empire des manchots."
+   },
+   "spanish": {
+    "name": "Imperio pingüino",
+    "desc": "Haz realidad la maravilla biológica Imperio pingüino."
+   },
+   "italian": {
+    "name": "Impero dei pinguini",
+    "desc": "Realizza la meraviglia biologica Impero dei pinguini."
+   },
+   "brazilian": {
+    "name": "Império dos pinguins",
+    "desc": "Realize a maravilha biológica Império dos pinguins."
+   },
+   "russian": {
+    "name": "Пингвинья империя",
+    "desc": "Создайте биологическое чудо «Пингвинья империя»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_KRILL_SUPERSWARM",
+  "icon": "icons/WONDER_KRILL_SUPERSWARM.jpg",
+  "icon_locked": "icons/WONDER_KRILL_SUPERSWARM_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Krill Superswarm",
+    "desc": "Bring about the biological wonder Krill Superswarm."
+   },
+   "schinese": {
+    "name": "磷虾超级群",
+    "desc": "达成生物奇观：磷虾超级群。"
+   },
+   "japanese": {
+    "name": "オキアミの超群",
+    "desc": "生物の奇観を実現する：オキアミの超群。"
+   },
+   "koreana": {
+    "name": "크릴 초군집",
+    "desc": "생물 경이를 이룬다: 크릴 초군집."
+   },
+   "german": {
+    "name": "Krill-Superschwarm",
+    "desc": "Erschaffe das biologische Wunder Krill-Superschwarm."
+   },
+   "french": {
+    "name": "Superessaim de krill",
+    "desc": "Faire advenir la merveille biologique : Superessaim de krill."
+   },
+   "spanish": {
+    "name": "Superenjambre de kril",
+    "desc": "Haz realidad la maravilla biológica Superenjambre de kril."
+   },
+   "italian": {
+    "name": "Supersciame di krill",
+    "desc": "Realizza la meraviglia biologica Supersciame di krill."
+   },
+   "brazilian": {
+    "name": "Superenxame de krill",
+    "desc": "Realize a maravilha biológica Superenxame de krill."
+   },
+   "russian": {
+    "name": "Суперрой криля",
+    "desc": "Создайте биологическое чудо «Суперрой криля»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_MASS_SPAWNING",
+  "icon": "icons/WONDER_MASS_SPAWNING.jpg",
+  "icon_locked": "icons/WONDER_MASS_SPAWNING_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Mass Spawning",
+    "desc": "Bring about the biological wonder Mass Spawning."
+   },
+   "schinese": {
+    "name": "集体产卵",
+    "desc": "达成生物奇观：集体产卵。"
+   },
+   "japanese": {
+    "name": "一斉産卵",
+    "desc": "生物の奇観を実現する：一斉産卵。"
+   },
+   "koreana": {
+    "name": "집단 산란",
+    "desc": "생물 경이를 이룬다: 집단 산란."
+   },
+   "german": {
+    "name": "Massenlaichen",
+    "desc": "Erschaffe das biologische Wunder Massenlaichen."
+   },
+   "french": {
+    "name": "Frai de masse",
+    "desc": "Faire advenir la merveille biologique : Frai de masse."
+   },
+   "spanish": {
+    "name": "Desove masivo",
+    "desc": "Haz realidad la maravilla biológica Desove masivo."
+   },
+   "italian": {
+    "name": "Deposizione di massa",
+    "desc": "Realizza la meraviglia biologica Deposizione di massa."
+   },
+   "brazilian": {
+    "name": "Desova em massa",
+    "desc": "Realize a maravilha biológica Desova em massa."
+   },
+   "russian": {
+    "name": "Массовый нерест",
+    "desc": "Создайте биологическое чудо «Массовый нерест»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_SAUROPOD_LAND",
+  "icon": "icons/WONDER_SAUROPOD_LAND.jpg",
+  "icon_locked": "icons/WONDER_SAUROPOD_LAND_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Land of Giants",
+    "desc": "Bring about the biological wonder Land of Giants."
+   },
+   "schinese": {
+    "name": "巨人之地",
+    "desc": "达成生物奇观：巨人之地。"
+   },
+   "japanese": {
+    "name": "巨人の大地",
+    "desc": "生物の奇観を実現する：巨人の大地。"
+   },
+   "koreana": {
+    "name": "거인의 땅",
+    "desc": "생물 경이를 이룬다: 거인의 땅."
+   },
+   "german": {
+    "name": "Land der Riesen",
+    "desc": "Erschaffe das biologische Wunder Land der Riesen."
+   },
+   "french": {
+    "name": "Pays des géants",
+    "desc": "Faire advenir la merveille biologique : Pays des géants."
+   },
+   "spanish": {
+    "name": "Tierra de gigantes",
+    "desc": "Haz realidad la maravilla biológica Tierra de gigantes."
+   },
+   "italian": {
+    "name": "Terra dei giganti",
+    "desc": "Realizza la meraviglia biologica Terra dei giganti."
+   },
+   "brazilian": {
+    "name": "Terra dos gigantes",
+    "desc": "Realize a maravilha biológica Terra dos gigantes."
+   },
+   "russian": {
+    "name": "Земля гигантов",
+    "desc": "Создайте биологическое чудо «Земля гигантов»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_PTEROSAUR_COLONY",
+  "icon": "icons/WONDER_PTEROSAUR_COLONY.jpg",
+  "icon_locked": "icons/WONDER_PTEROSAUR_COLONY_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Pterosaur City",
+    "desc": "Bring about the biological wonder Pterosaur City."
+   },
+   "schinese": {
+    "name": "翼龙之城",
+    "desc": "达成生物奇观：翼龙之城。"
+   },
+   "japanese": {
+    "name": "翼竜の都",
+    "desc": "生物の奇観を実現する：翼竜の都。"
+   },
+   "koreana": {
+    "name": "익룡의 도시",
+    "desc": "생물 경이를 이룬다: 익룡의 도시."
+   },
+   "german": {
+    "name": "Flugsaurierstadt",
+    "desc": "Erschaffe das biologische Wunder Flugsaurierstadt."
+   },
+   "french": {
+    "name": "Cité des ptérosaures",
+    "desc": "Faire advenir la merveille biologique : Cité des ptérosaures."
+   },
+   "spanish": {
+    "name": "Ciudad de pterosaurios",
+    "desc": "Haz realidad la maravilla biológica Ciudad de pterosaurios."
+   },
+   "italian": {
+    "name": "Città degli pterosauri",
+    "desc": "Realizza la meraviglia biologica Città degli pterosauri."
+   },
+   "brazilian": {
+    "name": "Cidade dos pterossauros",
+    "desc": "Realize a maravilha biológica Cidade dos pterossauros."
+   },
+   "russian": {
+    "name": "Город птерозавров",
+    "desc": "Создайте биологическое чудо «Город птерозавров»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_SEA_SCORPION_LAGOON",
+  "icon": "icons/WONDER_SEA_SCORPION_LAGOON.jpg",
+  "icon_locked": "icons/WONDER_SEA_SCORPION_LAGOON_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Sea Scorpion Lagoon",
+    "desc": "Bring about the biological wonder Sea Scorpion Lagoon."
+   },
+   "schinese": {
+    "name": "海蝎潟湖",
+    "desc": "达成生物奇观：海蝎潟湖。"
+   },
+   "japanese": {
+    "name": "ウミサソリの潟湖",
+    "desc": "生物の奇観を実現する：ウミサソリの潟湖。"
+   },
+   "koreana": {
+    "name": "바다전갈 석호",
+    "desc": "생물 경이를 이룬다: 바다전갈 석호."
+   },
+   "german": {
+    "name": "Seeskorpion-Lagune",
+    "desc": "Erschaffe das biologische Wunder Seeskorpion-Lagune."
+   },
+   "french": {
+    "name": "Lagune des scorpions de mer",
+    "desc": "Faire advenir la merveille biologique : Lagune des scorpions de mer."
+   },
+   "spanish": {
+    "name": "Laguna de escorpiones marinos",
+    "desc": "Haz realidad la maravilla biológica Laguna de escorpiones marinos."
+   },
+   "italian": {
+    "name": "Laguna degli scorpioni marini",
+    "desc": "Realizza la meraviglia biologica Laguna degli scorpioni marini."
+   },
+   "brazilian": {
+    "name": "Laguna dos escorpiões-marinhos",
+    "desc": "Realize a maravilha biológica Laguna dos escorpiões-marinhos."
+   },
+   "russian": {
+    "name": "Лагуна ракоскорпионов",
+    "desc": "Создайте биологическое чудо «Лагуна ракоскорпионов»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_EVERGLADES",
+  "icon": "icons/WONDER_EVERGLADES.jpg",
+  "icon_locked": "icons/WONDER_EVERGLADES_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Everglades",
+    "desc": "Bring about the biological wonder Everglades."
+   },
+   "schinese": {
+    "name": "大沼泽地",
+    "desc": "达成生物奇观：大沼泽地。"
+   },
+   "japanese": {
+    "name": "エバーグレーズ",
+    "desc": "生物の奇観を実現する：エバーグレーズ。"
+   },
+   "koreana": {
+    "name": "에버글레이즈",
+    "desc": "생물 경이를 이룬다: 에버글레이즈."
+   },
+   "german": {
+    "name": "Everglades",
+    "desc": "Erschaffe das biologische Wunder Everglades."
+   },
+   "french": {
+    "name": "Everglades",
+    "desc": "Faire advenir la merveille biologique : Everglades."
+   },
+   "spanish": {
+    "name": "Everglades",
+    "desc": "Haz realidad la maravilla biológica Everglades."
+   },
+   "italian": {
+    "name": "Everglades",
+    "desc": "Realizza la meraviglia biologica Everglades."
+   },
+   "brazilian": {
+    "name": "Everglades",
+    "desc": "Realize a maravilha biológica Everglades."
+   },
+   "russian": {
+    "name": "Эверглейдс",
+    "desc": "Создайте биологическое чудо «Эверглейдс»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_GREAT_MIGRATION",
+  "icon": "icons/WONDER_GREAT_MIGRATION.jpg",
+  "icon_locked": "icons/WONDER_GREAT_MIGRATION_locked.jpg",
+  "text": {
+   "english": {
+    "name": "River of Hooves",
+    "desc": "Bring about the biological wonder River of Hooves."
+   },
+   "schinese": {
+    "name": "万蹄之河",
+    "desc": "达成生物奇观：万蹄之河。"
+   },
+   "japanese": {
+    "name": "蹄の大河",
+    "desc": "生物の奇観を実現する：蹄の大河。"
+   },
+   "koreana": {
+    "name": "발굽의 강",
+    "desc": "생물 경이를 이룬다: 발굽의 강."
+   },
+   "german": {
+    "name": "Strom der Hufe",
+    "desc": "Erschaffe das biologische Wunder Strom der Hufe."
+   },
+   "french": {
+    "name": "Fleuve de sabots",
+    "desc": "Faire advenir la merveille biologique : Fleuve de sabots."
+   },
+   "spanish": {
+    "name": "Río de pezuñas",
+    "desc": "Haz realidad la maravilla biológica Río de pezuñas."
+   },
+   "italian": {
+    "name": "Fiume di zoccoli",
+    "desc": "Realizza la meraviglia biologica Fiume di zoccoli."
+   },
+   "brazilian": {
+    "name": "Rio de cascos",
+    "desc": "Realize a maravilha biológica Rio de cascos."
+   },
+   "russian": {
+    "name": "Река копыт",
+    "desc": "Создайте биологическое чудо «Река копыт»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_TRILOBITE_PROCESSIONS",
+  "icon": "icons/WONDER_TRILOBITE_PROCESSIONS.jpg",
+  "icon_locked": "icons/WONDER_TRILOBITE_PROCESSIONS_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Pilgrims of the Ordovician Sea",
+    "desc": "Bring about the biological wonder Pilgrims of the Ordovician Sea."
+   },
+   "schinese": {
+    "name": "奥陶海的朝圣者",
+    "desc": "达成生物奇观：奥陶海的朝圣者。"
+   },
+   "japanese": {
+    "name": "オルドビスの海の巡礼者",
+    "desc": "生物の奇観を実現する：オルドビスの海の巡礼者。"
+   },
+   "koreana": {
+    "name": "오르도비스 바다의 순례자",
+    "desc": "생물 경이를 이룬다: 오르도비스 바다의 순례자."
+   },
+   "german": {
+    "name": "Pilger des Ordovizischen Meeres",
+    "desc": "Erschaffe das biologische Wunder Pilger des Ordovizischen Meeres."
+   },
+   "french": {
+    "name": "Pèlerins de la mer ordovicienne",
+    "desc": "Faire advenir la merveille biologique : Pèlerins de la mer ordovicienne."
+   },
+   "spanish": {
+    "name": "Peregrinos del mar ordovícico",
+    "desc": "Haz realidad la maravilla biológica Peregrinos del mar ordovícico."
+   },
+   "italian": {
+    "name": "Pellegrini del mare ordoviciano",
+    "desc": "Realizza la meraviglia biologica Pellegrini del mare ordoviciano."
+   },
+   "brazilian": {
+    "name": "Peregrinos do mar ordovícico",
+    "desc": "Realize a maravilha biológica Peregrinos do mar ordovícico."
+   },
+   "russian": {
+    "name": "Паломники ордовикского моря",
+    "desc": "Создайте биологическое чудо «Паломники ордовикского моря»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_CICADA_EMERGENCE",
+  "icon": "icons/WONDER_CICADA_EMERGENCE.jpg",
+  "icon_locked": "icons/WONDER_CICADA_EMERGENCE_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Seventeen Summers",
+    "desc": "Bring about the biological wonder Seventeen Summers."
+   },
+   "schinese": {
+    "name": "十七度夏",
+    "desc": "达成生物奇观：十七度夏。"
+   },
+   "japanese": {
+    "name": "十七度目の夏",
+    "desc": "生物の奇観を実現する：十七度目の夏。"
+   },
+   "koreana": {
+    "name": "열일곱 번의 여름",
+    "desc": "생물 경이를 이룬다: 열일곱 번의 여름."
+   },
+   "german": {
+    "name": "Siebzehn Sommer",
+    "desc": "Erschaffe das biologische Wunder Siebzehn Sommer."
+   },
+   "french": {
+    "name": "Dix-sept étés",
+    "desc": "Faire advenir la merveille biologique : Dix-sept étés."
+   },
+   "spanish": {
+    "name": "Diecisiete veranos",
+    "desc": "Haz realidad la maravilla biológica Diecisiete veranos."
+   },
+   "italian": {
+    "name": "Diciassette estati",
+    "desc": "Realizza la meraviglia biologica Diciassette estati."
+   },
+   "brazilian": {
+    "name": "Dezassete verões",
+    "desc": "Realize a maravilha biológica Dezassete verões."
+   },
+   "russian": {
+    "name": "Семнадцать лет",
+    "desc": "Создайте биологическое чудо «Семнадцать лет»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_TISZA_BLOOMING",
+  "icon": "icons/WONDER_TISZA_BLOOMING.jpg",
+  "icon_locked": "icons/WONDER_TISZA_BLOOMING_locked.jpg",
+  "text": {
+   "english": {
+    "name": "When the River Blooms",
+    "desc": "Bring about the biological wonder When the River Blooms."
+   },
+   "schinese": {
+    "name": "河上花开",
+    "desc": "达成生物奇观：河上花开。"
+   },
+   "japanese": {
+    "name": "川に花咲くとき",
+    "desc": "生物の奇観を実現する：川に花咲くとき。"
+   },
+   "koreana": {
+    "name": "강에 꽃이 필 때",
+    "desc": "생물 경이를 이룬다: 강에 꽃이 필 때."
+   },
+   "german": {
+    "name": "Wenn der Fluss blüht",
+    "desc": "Erschaffe das biologische Wunder Wenn der Fluss blüht."
+   },
+   "french": {
+    "name": "Quand la rivière fleurit",
+    "desc": "Faire advenir la merveille biologique : Quand la rivière fleurit."
+   },
+   "spanish": {
+    "name": "Cuando el río florece",
+    "desc": "Haz realidad la maravilla biológica Cuando el río florece."
+   },
+   "italian": {
+    "name": "Quando il fiume fiorisce",
+    "desc": "Realizza la meraviglia biologica Quando il fiume fiorisce."
+   },
+   "brazilian": {
+    "name": "Quando o rio floresce",
+    "desc": "Realize a maravilha biológica Quando o rio floresce."
+   },
+   "russian": {
+    "name": "Когда река цветёт",
+    "desc": "Создайте биологическое чудо «Когда река цветёт»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_SALMON_RUN",
+  "icon": "icons/WONDER_SALMON_RUN.jpg",
+  "icon_locked": "icons/WONDER_SALMON_RUN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Rivers of Return",
+    "desc": "Bring about the biological wonder Rivers of Return."
+   },
+   "schinese": {
+    "name": "归乡之河",
+    "desc": "达成生物奇观：归乡之河。"
+   },
+   "japanese": {
+    "name": "帰郷の川",
+    "desc": "生物の奇観を実現する：帰郷の川。"
+   },
+   "koreana": {
+    "name": "귀향의 강",
+    "desc": "생물 경이를 이룬다: 귀향의 강."
+   },
+   "german": {
+    "name": "Flüsse der Heimkehr",
+    "desc": "Erschaffe das biologische Wunder Flüsse der Heimkehr."
+   },
+   "french": {
+    "name": "Rivières du retour",
+    "desc": "Faire advenir la merveille biologique : Rivières du retour."
+   },
+   "spanish": {
+    "name": "Ríos del regreso",
+    "desc": "Haz realidad la maravilla biológica Ríos del regreso."
+   },
+   "italian": {
+    "name": "Fiumi del ritorno",
+    "desc": "Realizza la meraviglia biologica Fiumi del ritorno."
+   },
+   "brazilian": {
+    "name": "Rios do regresso",
+    "desc": "Realize a maravilha biológica Rios do regresso."
+   },
+   "russian": {
+    "name": "Реки возвращения",
+    "desc": "Создайте биологическое чудо «Реки возвращения»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_ARRIBADA",
+  "icon": "icons/WONDER_ARRIBADA.jpg",
+  "icon_locked": "icons/WONDER_ARRIBADA_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Night of Arrivals",
+    "desc": "Bring about the biological wonder Night of Arrivals."
+   },
+   "schinese": {
+    "name": "月夜归滩",
+    "desc": "达成生物奇观：月夜归滩。"
+   },
+   "japanese": {
+    "name": "月夜の上陸",
+    "desc": "生物の奇観を実現する：月夜の上陸。"
+   },
+   "koreana": {
+    "name": "도착의 밤",
+    "desc": "생물 경이를 이룬다: 도착의 밤."
+   },
+   "german": {
+    "name": "Nacht der Ankunft",
+    "desc": "Erschaffe das biologische Wunder Nacht der Ankunft."
+   },
+   "french": {
+    "name": "Nuit des arrivées",
+    "desc": "Faire advenir la merveille biologique : Nuit des arrivées."
+   },
+   "spanish": {
+    "name": "Noche de llegadas",
+    "desc": "Haz realidad la maravilla biológica Noche de llegadas."
+   },
+   "italian": {
+    "name": "Notte degli arrivi",
+    "desc": "Realizza la meraviglia biologica Notte degli arrivi."
+   },
+   "brazilian": {
+    "name": "Noite das chegadas",
+    "desc": "Realize a maravilha biológica Noite das chegadas."
+   },
+   "russian": {
+    "name": "Ночь прибытия",
+    "desc": "Создайте биологическое чудо «Ночь прибытия»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_ARMY_ANT_RAID",
+  "icon": "icons/WONDER_ARMY_ANT_RAID.jpg",
+  "icon_locked": "icons/WONDER_ARMY_ANT_RAID_locked.jpg",
+  "text": {
+   "english": {
+    "name": "The Living Tide",
+    "desc": "Bring about the biological wonder The Living Tide."
+   },
+   "schinese": {
+    "name": "林下蚁潮",
+    "desc": "达成生物奇观：林下蚁潮。"
+   },
+   "japanese": {
+    "name": "生ける潮",
+    "desc": "生物の奇観を実現する：生ける潮。"
+   },
+   "koreana": {
+    "name": "살아 있는 물결",
+    "desc": "생물 경이를 이룬다: 살아 있는 물결."
+   },
+   "german": {
+    "name": "Die lebende Flut",
+    "desc": "Erschaffe das biologische Wunder Die lebende Flut."
+   },
+   "french": {
+    "name": "La marée vivante",
+    "desc": "Faire advenir la merveille biologique : La marée vivante."
+   },
+   "spanish": {
+    "name": "La marea viva",
+    "desc": "Haz realidad la maravilla biológica La marea viva."
+   },
+   "italian": {
+    "name": "La marea vivente",
+    "desc": "Realizza la meraviglia biologica La marea vivente."
+   },
+   "brazilian": {
+    "name": "A maré viva",
+    "desc": "Realize a maravilha biológica A maré viva."
+   },
+   "russian": {
+    "name": "Живой прилив",
+    "desc": "Создайте биологическое чудо «Живой прилив»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_EGG_MOUNTAIN",
+  "icon": "icons/WONDER_EGG_MOUNTAIN.jpg",
+  "icon_locked": "icons/WONDER_EGG_MOUNTAIN_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Hill of Good Mothers",
+    "desc": "Bring about the biological wonder Hill of Good Mothers."
+   },
+   "schinese": {
+    "name": "慈母之丘",
+    "desc": "达成生物奇观：慈母之丘。"
+   },
+   "japanese": {
+    "name": "良き母の丘",
+    "desc": "生物の奇観を実現する：良き母の丘。"
+   },
+   "koreana": {
+    "name": "좋은 어미의 언덕",
+    "desc": "생물 경이를 이룬다: 좋은 어미의 언덕."
+   },
+   "german": {
+    "name": "Hügel der guten Mütter",
+    "desc": "Erschaffe das biologische Wunder Hügel der guten Mütter."
+   },
+   "french": {
+    "name": "Colline des bonnes mères",
+    "desc": "Faire advenir la merveille biologique : Colline des bonnes mères."
+   },
+   "spanish": {
+    "name": "Colina de las buenas madres",
+    "desc": "Haz realidad la maravilla biológica Colina de las buenas madres."
+   },
+   "italian": {
+    "name": "Collina delle buone madri",
+    "desc": "Realizza la meraviglia biologica Collina delle buone madri."
+   },
+   "brazilian": {
+    "name": "Colina das boas mães",
+    "desc": "Realize a maravilha biológica Colina das boas mães."
+   },
+   "russian": {
+    "name": "Холм добрых матерей",
+    "desc": "Создайте биологическое чудо «Холм добрых матерей»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_ICHTHYOSAUR_GATHERING",
+  "icon": "icons/WONDER_ICHTHYOSAUR_GATHERING.jpg",
+  "icon_locked": "icons/WONDER_ICHTHYOSAUR_GATHERING_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Bay of Leviathans",
+    "desc": "Bring about the biological wonder Bay of Leviathans."
+   },
+   "schinese": {
+    "name": "巨鳍海湾",
+    "desc": "达成生物奇观：巨鳍海湾。"
+   },
+   "japanese": {
+    "name": "巨鰭の入り江",
+    "desc": "生物の奇観を実現する：巨鰭の入り江。"
+   },
+   "koreana": {
+    "name": "거대 지느러미의 만",
+    "desc": "생물 경이를 이룬다: 거대 지느러미의 만."
+   },
+   "german": {
+    "name": "Bucht der Leviathane",
+    "desc": "Erschaffe das biologische Wunder Bucht der Leviathane."
+   },
+   "french": {
+    "name": "Baie des léviathans",
+    "desc": "Faire advenir la merveille biologique : Baie des léviathans."
+   },
+   "spanish": {
+    "name": "Bahía de leviatanes",
+    "desc": "Haz realidad la maravilla biológica Bahía de leviatanes."
+   },
+   "italian": {
+    "name": "Baia dei leviatani",
+    "desc": "Realizza la meraviglia biologica Baia dei leviatani."
+   },
+   "brazilian": {
+    "name": "Baía dos leviatãs",
+    "desc": "Realize a maravilha biológica Baía dos leviatãs."
+   },
+   "russian": {
+    "name": "Залив левиафанов",
+    "desc": "Создайте биологическое чудо «Залив левиафанов»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_HORSESHOE_CRAB_SPAWNING",
+  "icon": "icons/WONDER_HORSESHOE_CRAB_SPAWNING.jpg",
+  "icon_locked": "icons/WONDER_HORSESHOE_CRAB_SPAWNING_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Moon-tide Spawning",
+    "desc": "Bring about the biological wonder Moon-tide Spawning."
+   },
+   "schinese": {
+    "name": "月潮之约",
+    "desc": "达成生物奇观：月潮之约。"
+   },
+   "japanese": {
+    "name": "月の潮の契り",
+    "desc": "生物の奇観を実現する：月の潮の契り。"
+   },
+   "koreana": {
+    "name": "달물결의 약속",
+    "desc": "생물 경이를 이룬다: 달물결의 약속."
+   },
+   "german": {
+    "name": "Laichen der Mondflut",
+    "desc": "Erschaffe das biologische Wunder Laichen der Mondflut."
+   },
+   "french": {
+    "name": "Frai de la marée de lune",
+    "desc": "Faire advenir la merveille biologique : Frai de la marée de lune."
+   },
+   "spanish": {
+    "name": "Desove de la marea lunar",
+    "desc": "Haz realidad la maravilla biológica Desove de la marea lunar."
+   },
+   "italian": {
+    "name": "Deposizione della marea lunare",
+    "desc": "Realizza la meraviglia biologica Deposizione della marea lunare."
+   },
+   "brazilian": {
+    "name": "Desova da maré lunar",
+    "desc": "Realize a maravilha biológica Desova da maré lunar."
+   },
+   "russian": {
+    "name": "Нерест лунного прилива",
+    "desc": "Создайте биологическое чудо «Нерест лунного прилива»."
+   }
+  }
+ },
+ {
+  "id": "WONDER_ALL",
+  "icon": "icons/WONDER_ALL.jpg",
+  "icon_locked": "icons/WONDER_ALL_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Every Wonder of Life",
+    "desc": "Bring about all 33 biological wonders, over any number of games."
+   },
+   "schinese": {
+    "name": "生命的全部奇观",
+    "desc": "达成全部 33 个生物奇观（可分多局完成）。"
+   },
+   "japanese": {
+    "name": "生命のすべての奇観",
+    "desc": "33の生物の奇観をすべて実現する（複数のゲームにわたってよい）。"
+   },
+   "koreana": {
+    "name": "생명의 모든 경이",
+    "desc": "생물 경이 33개를 모두 이룬다(여러 게임에 걸쳐도 된다)."
+   },
+   "german": {
+    "name": "Alle Wunder des Lebens",
+    "desc": "Erschaffe alle 33 biologischen Wunder, verteilt auf beliebig viele Spiele."
+   },
+   "french": {
+    "name": "Toutes les merveilles de la vie",
+    "desc": "Faire advenir les 33 merveilles biologiques, sur autant de parties que nécessaire."
+   },
+   "spanish": {
+    "name": "Todas las maravillas de la vida",
+    "desc": "Haz realidad las 33 maravillas biológicas, en tantas partidas como quieras."
+   },
+   "italian": {
+    "name": "Tutte le meraviglie della vita",
+    "desc": "Realizza tutte le 33 meraviglie biologiche, in quante partite vuoi."
+   },
+   "brazilian": {
+    "name": "Todas as maravilhas da vida",
+    "desc": "Realize todas as 33 maravilhas biológicas, em quantas partidas quiser."
+   },
+   "russian": {
+    "name": "Все чудеса жизни",
+    "desc": "Создайте все 33 биологических чудес — в любом числе партий."
+   }
+  }
+ },
+ {
+  "id": "BIOWORK_FIRST",
+  "icon": "icons/BIOWORK_FIRST.jpg",
+  "icon_locked": "icons/BIOWORK_FIRST_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Builders",
+    "desc": "Build a biowork."
+   },
+   "schinese": {
+    "name": "建造者",
+    "desc": "建造一座生物建筑。"
+   },
+   "japanese": {
+    "name": "建設者",
+    "desc": "生物建造物を一つ建てる。"
+   },
+   "koreana": {
+    "name": "건축가",
+    "desc": "생물 건축물 하나를 짓는다."
+   },
+   "german": {
+    "name": "Baumeister",
+    "desc": "Errichte einen Biobau."
+   },
+   "french": {
+    "name": "Bâtisseurs",
+    "desc": "Construire une bioconstruction."
+   },
+   "spanish": {
+    "name": "Constructores",
+    "desc": "Construye una bioconstrucción."
+   },
+   "italian": {
+    "name": "Costruttori",
+    "desc": "Costruisci una biocostruzione."
+   },
+   "brazilian": {
+    "name": "Construtores",
+    "desc": "Construa uma bioconstrução."
+   },
+   "russian": {
+    "name": "Строители",
+    "desc": "Возведите биопостройку."
+   }
+  }
+ },
+ {
+  "id": "BIOWORK_ALL",
+  "icon": "icons/BIOWORK_ALL.jpg",
+  "icon_locked": "icons/BIOWORK_ALL_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Architects of Life",
+    "desc": "Build every kind of biowork (19), over any number of games."
+   },
+   "schinese": {
+    "name": "生命的建筑师",
+    "desc": "建造全部 19 种生物建筑（可分多局完成）。"
+   },
+   "japanese": {
+    "name": "生命の建築家",
+    "desc": "19種類の生物建造物をすべて建てる（複数のゲームにわたってよい）。"
+   },
+   "koreana": {
+    "name": "생명의 건축가",
+    "desc": "생물 건축물 19종을 모두 짓는다(여러 게임에 걸쳐도 된다)."
+   },
+   "german": {
+    "name": "Architekten des Lebens",
+    "desc": "Errichte jede Art von Biobau (19), verteilt auf beliebig viele Spiele."
+   },
+   "french": {
+    "name": "Architectes du vivant",
+    "desc": "Construire chaque type de bioconstruction (19), sur autant de parties que nécessaire."
+   },
+   "spanish": {
+    "name": "Arquitectos de la vida",
+    "desc": "Construye cada tipo de bioconstrucción (19), en tantas partidas como quieras."
+   },
+   "italian": {
+    "name": "Architetti della vita",
+    "desc": "Costruisci ogni tipo di biocostruzione (19), in quante partite vuoi."
+   },
+   "brazilian": {
+    "name": "Arquitetos da vida",
+    "desc": "Construa todos os tipos de bioconstrução (19), em quantas partidas quiser."
+   },
+   "russian": {
+    "name": "Зодчие жизни",
+    "desc": "Возведите биопостройки всех 19 видов — в любом числе партий."
+   }
+  }
+ },
+ {
+  "id": "CONQUER_FIRST",
+  "icon": "icons/CONQUER_FIRST.jpg",
+  "icon_locked": "icons/CONQUER_FIRST_locked.jpg",
+  "text": {
+   "english": {
+    "name": "Cradle Taken",
+    "desc": "Take the cradle of a rival realm."
+   },
+   "schinese": {
+    "name": "夺取摇篮",
+    "desc": "夺取一个对手势力的摇篮。"
+   },
+   "japanese": {
+    "name": "揺りかごを奪う",
+    "desc": "ライバル勢力の揺りかごを奪う。"
+   },
+   "koreana": {
+    "name": "요람 점령",
+    "desc": "경쟁 세력의 요람을 빼앗는다."
+   },
+   "german": {
+    "name": "Wiege erobert",
+    "desc": "Erobere die Wiege eines rivalisierenden Reichs."
+   },
+   "french": {
+    "name": "Berceau conquis",
+    "desc": "Prendre le berceau d'un royaume rival."
+   },
+   "spanish": {
+    "name": "Cuna tomada",
+    "desc": "Toma la cuna de un reino rival."
+   },
+   "italian": {
+    "name": "Culla conquistata",
+    "desc": "Conquista la culla di un regno rivale."
+   },
+   "brazilian": {
+    "name": "Berço tomado",
+    "desc": "Tome o berço de um reino rival."
+   },
+   "russian": {
+    "name": "Колыбель захвачена",
+    "desc": "Захватите колыбель соперничающего царства."
+   }
+  }
+ }
+]
