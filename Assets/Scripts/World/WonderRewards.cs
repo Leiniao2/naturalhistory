@@ -146,7 +146,7 @@ namespace NaturalHistory.World
                 "actions"        => Loc.F("+{0} actions a turn for all your animals", n),
                 "jaws"           => Loc.F("other players' groups that start a turn in your territory lose {0}% of their max HP", pc),
                 "attackBoost"    => Loc.F("+{0}% attack", pc),
-                "evolveDiscount" => Loc.F("evolving costs {0}% less EP and item tasks are {0}% shorter", pc),
+                "evolveDiscount" => Loc.F("evolving costs {0}% less EP", pc),
                 "halfUpkeep"     => Loc.T("half the upkeep"),
                 _                => null,
             };

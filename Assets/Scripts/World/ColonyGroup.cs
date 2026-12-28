@@ -124,6 +124,7 @@ namespace NaturalHistory.World
             public float undulatePhase;
             public bool  coils;             // snakes: rest coiled up, uncoil into the wave to travel
 
+            public float tailWag;           // sprawling walkers: the tail's swing at the tip (radians), one sweep each way a stride; 0 = none
             // Legs and antennae of seabed arthropods and lobopodians (LimbMeshes, the shader's
             // ApplyLash): the cycle's phase, kept here so it can quicken on the move without a jump
             public float limbRate;          // cycles per second when settled; 0 = none
@@ -768,6 +769,13 @@ namespace NaturalHistory.World
                 }
             }
             m.renderer.SetPropertyBlock(m.block);
+            else if (m.tailWag > 0f)
+            {
+                // a lizard's tail swings with its steps, opposite the trunk's sway (the body wave
+                // in time with the stride), as far as it is striding; standing, it keeps a slight bend
+                m.block.SetFloat(UndulateId, m.tailWag * (0.25f + 0.75f * m.strideFactor));
+                m.block.SetFloat(UndulatePhaseId, m.stridePhase + Mathf.PI * 2f * m.undulateWaves);
+            }
         }
 
         // Where the group centre is at trip time tt (relative to the tile it set out from), turning

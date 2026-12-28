@@ -254,6 +254,18 @@ namespace NaturalHistory.Evolution
             var progression = ProgressionManager.Instance;
             if (def == null || progression == null) return t; // trees not loaded yet: try again later
             innateGiven.Add(t);
+            var (functions, behaviors) = InnateItems(def, progression);
+            foreach (var id in functions) Have(progression.Morphology, def, id, true, t.functions);
+            foreach (var id in behaviors) Have(progression.Ethology, def, id, false, t.behaviors);
+            ClearEssentialOff(t, speciesId);
+            t.KeepOff(); // (a loaded game's species: what the player switched off stays off)
+            return t;
+        }
+
+        // The items the species is born with, before their prerequisites: its clade's and genes'
+        // (EvolutionData.Innate), the ones its abilities need and the foraging of its diet
+        private static (List<string> functions, List<string> behaviors) InnateItems(SpeciesDefinition def, ProgressionManager progression)
+        {
             var (functions, behaviors) = EvolutionData.Innate(def);
             foreach (var ability in Abilities.Of(def))
             {
@@ -270,10 +282,48 @@ namespace NaturalHistory.Evolution
                 case "Detritivore":   behaviors.Add("scavenging"); break;
                 case "Filter feeder": functions.Add("filter_apparatus"); break;
             }
-            foreach (var id in functions) Have(progression.Morphology, def, id, true, t.functions);
-            foreach (var id in behaviors) Have(progression.Ethology, def, id, false, t.behaviors);
-            t.KeepOff(); // (a loaded game's species: what the player switched off stays off)
-            return t;
+            return (functions, behaviors);
+        }
+
+        // ---------- Essential items ----------
+
+        // The items that make the species what it is, which the player can't switch off (SetOff): its
+        // body plan (the free root items it can have), what real members of its clade are known for and
+        // its genes give it, what its abilities need and the foraging of its diet (InnateItems). Shown
+        // in its trees like any other, the switch disabled. What it acquires later by tasks can go.
+        private static readonly Dictionary<string, (HashSet<string> f, HashSet<string> b)> essential = new();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetEssential() => essential.Clear();
+
+        public static bool IsEssential(string speciesId, string id, bool isFunction)
+        {
+            if (string.IsNullOrEmpty(speciesId) || string.IsNullOrEmpty(id)) return false;
+            if (!essential.TryGetValue(speciesId, out var e))
+            {
+                var def = GameDataLoader.GetSpecies(speciesId);
+                var progression = ProgressionManager.Instance;
+                if (def == null || progression == null) return false; // trees not loaded yet: ask again later
+                e = (new HashSet<string>(), new HashSet<string>());
+                foreach (var n in progression.Morphology.StartingNodes) if (EvolutionData.CanAcquire(def, n, true)) e.f.Add(n.id);
+                foreach (var n in progression.Ethology.StartingNodes)   if (EvolutionData.CanAcquire(def, n, false)) e.b.Add(n.id);
+                var (functions, behaviors) = InnateItems(def, progression);
+                foreach (var f in functions) if (Have(progression.Morphology, def, f, true, null)) e.f.Add(f);
+                foreach (var b in behaviors) if (Have(progression.Ethology, def, b, false, null)) e.b.Add(b);
+                essential[speciesId] = e;
+            }
+            return (isFunction ? e.f : e.b).Contains(id);
+        }
+
+        // Essential items switched off before they were (older saves) or inherited switched off: back on
+        private static void ClearEssentialOff(SpeciesTraits t, string speciesId)
+        {
+            foreach (bool isFunction in new[] { true, false })
+                foreach (var id in t.Off(isFunction).Where(id => IsEssential(speciesId, id, isFunction)).ToList())
+                {
+                    t.Off(isFunction).Remove(id);
+                    if (t.Shelved(isFunction).Remove(id)) t.Items(isFunction).Add(id);
+                }
         }
 
         // Whether the species can have item `id` with its prerequisites (items belong to no period:
@@ -315,6 +365,7 @@ namespace NaturalHistory.Evolution
         {
             var t = TraitsOf(speciesId);
             if (t == null || string.IsNullOrEmpty(id)) return;
+            if (off && IsEssential(speciesId, id, isFunction)) return; // what makes the species what it is stays
             if (off)
             {
                 if (!t.Off(isFunction).Add(id)) return;
@@ -897,6 +948,7 @@ namespace NaturalHistory.Evolution
             to.behaviors.UnionWith(from.behaviors.Where(id => EvolutionData.Keeps(target, id, false)));
             to.functions.UnionWith(link.grantFunctions);
             to.behaviors.UnionWith(link.grantBehaviors);
+            ClearEssentialOff(to, link.to); // the new species' own essentials stay on
             to.KeepOff();
 
             Spend(copy, EvolveCostFor(copy, link));
@@ -1030,6 +1082,7 @@ namespace NaturalHistory.Evolution
                     t.functions.RemoveWhere(id => !EvolutionData.Keeps(def, id, true));
                     t.behaviors.RemoveWhere(id => !EvolutionData.Keeps(def, id, false));
                 }
+                ClearEssentialOff(t, s.species);
                 t.KeepOff();
                 // older saves kept each AI player's items apart: now they all go to the species
                 if (traits.TryGetValue(s.species, out var have)) { have.functions.UnionWith(t.functions); have.behaviors.UnionWith(t.behaviors); }

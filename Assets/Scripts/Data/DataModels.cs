@@ -118,7 +118,7 @@ namespace NaturalHistory.Data
         public float killHeal;        // HP (of its max) back when it wipes out a foe
         public float killEp;          // more EP for wiping out a foe
         public float breedDiscount;   // less EP to reproduce
-        public float evolveDiscount;  // shorter item tasks and less EP for evolving it
+        public float evolveDiscount;  // less EP for evolving it
         public int breedCooldown;     // turns fewer between births
         public int vision;            // tiles further it sees
         public int income;            // EP a turn while the player has the species

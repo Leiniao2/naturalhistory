@@ -46963,6 +46963,110 @@
   {
    "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats)",
    "v": "維持費：−{0}（{1} 群、各群はその種の機能・行動アイテム1つにつき ⅓ EP。自らの生息環境内では不要）"
+  },
+  {
+   "k": "Attack once",
+   "v": "1回攻撃する"
+  },
+  {
+   "k": "Wipe out a group",
+   "v": "群れを1つ全滅させる"
+  },
+  {
+   "k": "Eat prey once",
+   "v": "獲物を1回食べる"
+  },
+  {
+   "k": "Poison, stun or hold a foe once",
+   "v": "敵を1回毒で弱らせる・気絶させる・押さえ込む"
+  },
+  {
+   "k": "Come through a fight, attacking or attacked",
+   "v": "戦いを1回切り抜ける（攻撃でも被攻撃でも）"
+  },
+  {
+   "k": "Get away from a foe once (move off from beside it, or slip an attack)",
+   "v": "敵から1回逃れる（隣から離れるか、攻撃をかわす）"
+  },
+  {
+   "k": "Fight an animal its own size once",
+   "v": "同じくらいの大きさの動物と1回戦う"
+  },
+  {
+   "k": "Come out of a fight badly hurt, attacking or attacked",
+   "v": "戦いで重傷を負って1回生き延びる（攻撃でも被攻撃でも）"
+  },
+  {
+   "k": "Throw off poison or infection once",
+   "v": "毒や感染を1回克服する"
+  },
+  {
+   "k": "Find food again after going hungry",
+   "v": "飢えたあとで再び食べ物を見つける"
+  },
+  {
+   "k": "Rest off a bad wound once",
+   "v": "重傷を1回休んで治す"
+  },
+  {
+   "k": "Reproduce once",
+   "v": "1回繁殖する"
+  },
+  {
+   "k": "Have a group of it",
+   "v": "その種の群れを1つ持つ"
+  },
+  {
+   "k": "Build a biowork",
+   "v": "生物の建造物を1つ造る"
+  },
+  {
+   "k": "Settle a habitat center",
+   "v": "生息地の中心を1つ築く"
+  },
+  {
+   "k": "Use one of its special actions once",
+   "v": "特殊行動を1回使う"
+  },
+  {
+   "k": "Cross between water and land once",
+   "v": "水と陸の間を1回行き来する"
+  },
+  {
+   "k": "Climb onto a hill or mountain once",
+   "v": "丘陵か山に1回登る"
+  },
+  {
+   "k": "Reach a kind of ground it has never been on",
+   "v": "行ったことのない地形に1つたどり着く"
+  },
+  {
+   "k": "Use {1} once",
+   "v": "{1}を1回使う"
+  },
+  {
+   "k": "evolving costs {0}% less EP",
+   "v": "進化に必要なEPが{0}%減る"
+  },
+  {
+   "k": "Evolving {0}% cheaper",
+   "v": "進化が{0}%安い"
+  },
+  {
+   "k": "Evolving this species costs {0}% less EP",
+   "v": "この種の進化に必要なEPが{0}%減る"
+  },
+  {
+   "k": "Acquired · essential",
+   "v": "獲得済み・必須"
+  },
+  {
+   "k": "Essential",
+   "v": "必須"
+  },
+  {
+   "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
+   "v": "この種に欠かせない形質（体のつくり、感覚、運動、繁殖、生活史）なので、オフにできません。維持費：あなたのこの種の {0} 群それぞれに毎ターン ⅓ EP（毎ターン計 {1} EP）。"
   }
  ]
 }

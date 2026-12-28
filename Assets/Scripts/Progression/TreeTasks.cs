@@ -60,7 +60,8 @@ namespace NaturalHistory.Progression
     // can't have (prey for a grazer, land for a sea creature) gives way to another (Kind.fallback);
     // a place or plants it never meets are dropped, for more of the moment anywhere.
     // A new species, evolved or not, starts counting from nothing; the items it inherits stay.
-    // The species' items that make evolving cheaper (TraitEffects.evolveDiscount) shorten tasks too.
+    // Every task is done once: the moment happening one time (where it says) acquires the item, however
+    // many times the data asks for (TreeTask.count is left for the tools).
     public class TreeTasks : MonoBehaviour
     {
         public static TreeTasks Instance { get; private set; }
@@ -110,6 +111,31 @@ namespace NaturalHistory.Progression
             // with what (TreeTask.what: {1} below), each giving way to its TreeTask.or
             ["item"]       = new("Acquire {1}",                                      "{1}"),
             ["use"]        = new("Use {1} {0} times",                                "Uses of {1}"),
+        };
+
+        // The goals as they read for a task done once (every task is, Resolve)
+        private static readonly Dictionary<string, string> Once = new()
+        {
+            ["attack"]     = "Attack once",
+            ["kill"]       = "Wipe out a group",
+            ["eat"]        = "Eat prey once",
+            ["subdue"]     = "Poison, stun or hold a foe once",
+            ["defend"]     = "Come through a fight, attacking or attacked",
+            ["escape"]     = "Get away from a foe once (move off from beside it, or slip an attack)",
+            ["rival"]      = "Fight an animal its own size once",
+            ["close_call"] = "Come out of a fight badly hurt, attacking or attacked",
+            ["cure"]       = "Throw off poison or infection once",
+            ["famine"]     = "Find food again after going hungry",
+            ["heal"]       = "Rest off a bad wound once",
+            ["reproduce"]  = "Reproduce once",
+            ["groups"]     = "Have a group of it",
+            ["build"]      = "Build a biowork",
+            ["found"]      = "Settle a habitat center",
+            ["action"]     = "Use one of its special actions once",
+            ["cross"]      = "Cross between water and land once",
+            ["climb"]      = "Climb onto a hill or mountain once",
+            ["range"]      = "Reach a kind of ground it has never been on",
+            ["use"]        = "Use {1} once",
         };
 
         // Where or how a moment has to happen: what the goal adds ({1}: the plants or places), whether
@@ -576,7 +602,7 @@ namespace NaturalHistory.Progression
             if (kind is "item" or "use")
             {
                 if (def == null || PossibleWith(kind, def, task.what))
-                    return (kind, null, kind == "item" ? 1 : Discounted(count, def, player));
+                    return (kind, null, 1);
                 kind = Known(task.or) && task.or is not ("item" or "use") ? task.or : "defend";
             }
             for (int i = 0; i < 6 && def != null; i++)
@@ -586,18 +612,9 @@ namespace NaturalHistory.Progression
                 kind = k.fallback;
                 at = null;
             }
-            if (at != null && def != null && !Contexts[at].possible(def, task))
-            {
-                at = null;
-                count = Mathf.CeilToInt(count / 0.6f); // anywhere: more of it (tasks.py AT_FACTOR)
-            }
-            return (kind, at, kind == "light" ? 2 : Discounted(count, def, player)); // both lights, however cheap
-        }
-
-        private static int Discounted(int count, SpeciesDefinition def, int player)
-        {
-            float discount = def != null ? TraitBonuses.Effects(def, player).evolveDiscount : 0f;
-            return Mathf.Max(1, Mathf.CeilToInt(count * (1f - discount)));
+            if (at != null && def != null && !Contexts[at].possible(def, task)) at = null; // anywhere
+            // once, whatever the count; light alone counts its two kinds (dim and bright), each once
+            return (kind, at, kind == "light" ? 2 : 1);
         }
 
         // How far `def` has come with `node`'s task, as Resolve gives it
@@ -639,7 +656,7 @@ namespace NaturalHistory.Progression
         {
             var (kind, at, need) = Resolve(node, def, player);
             if (kind == null) return "";
-            var goal = Loc.F(Kinds[kind].goal, need, Names(kind, What(node.task)));
+            var goal = Loc.F(need == 1 && Once.TryGetValue(kind, out var once) ? once : Kinds[kind].goal, need, Names(kind, What(node.task)));
             if (at != null) goal = Loc.F("{0}, {1}", goal, Where(node, at));
             return goal + $" ({Mathf.Min(need, Progress(node, def, player, kind, at))}/{need})";
         }

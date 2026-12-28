@@ -43631,6 +43631,110 @@
   {
    "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats)",
    "v": "Entretien : −{0} ({1} groupes, ⅓ EP par groupe pour chaque élément de Fonctions et de Comportements de son espèce ; rien dans ses propres habitats)"
+  },
+  {
+   "k": "Attack once",
+   "v": "Attaquer une fois"
+  },
+  {
+   "k": "Wipe out a group",
+   "v": "Anéantir un groupe"
+  },
+  {
+   "k": "Eat prey once",
+   "v": "Manger une proie une fois"
+  },
+  {
+   "k": "Poison, stun or hold a foe once",
+   "v": "Empoisonner, étourdir ou immobiliser un ennemi une fois"
+  },
+  {
+   "k": "Come through a fight, attacking or attacked",
+   "v": "Sortir d'un combat, en attaquant ou attaqué"
+  },
+  {
+   "k": "Get away from a foe once (move off from beside it, or slip an attack)",
+   "v": "Échapper une fois à un ennemi (s'éloigner de lui ou esquiver une attaque)"
+  },
+  {
+   "k": "Fight an animal its own size once",
+   "v": "Combattre une fois un animal de sa taille"
+  },
+  {
+   "k": "Come out of a fight badly hurt, attacking or attacked",
+   "v": "Sortir d'un combat gravement blessé, en attaquant ou attaqué"
+  },
+  {
+   "k": "Throw off poison or infection once",
+   "v": "Se remettre une fois d'un poison ou d'une infection"
+  },
+  {
+   "k": "Find food again after going hungry",
+   "v": "Retrouver de la nourriture après une famine"
+  },
+  {
+   "k": "Rest off a bad wound once",
+   "v": "Guérir une fois d'une grave blessure en se reposant"
+  },
+  {
+   "k": "Reproduce once",
+   "v": "Se reproduire une fois"
+  },
+  {
+   "k": "Have a group of it",
+   "v": "En avoir un groupe"
+  },
+  {
+   "k": "Build a biowork",
+   "v": "Construire un ouvrage biologique"
+  },
+  {
+   "k": "Settle a habitat center",
+   "v": "Fonder un centre d'habitat"
+  },
+  {
+   "k": "Use one of its special actions once",
+   "v": "Utiliser une fois une de ses actions spéciales"
+  },
+  {
+   "k": "Cross between water and land once",
+   "v": "Passer une fois de l'eau à la terre ou inversement"
+  },
+  {
+   "k": "Climb onto a hill or mountain once",
+   "v": "Grimper une fois sur une colline ou une montagne"
+  },
+  {
+   "k": "Reach a kind of ground it has never been on",
+   "v": "Atteindre un type de terrain jamais visité"
+  },
+  {
+   "k": "Use {1} once",
+   "v": "Utiliser {1} une fois"
+  },
+  {
+   "k": "evolving costs {0}% less EP",
+   "v": "évoluer coûte {0} % d'EP en moins"
+  },
+  {
+   "k": "Evolving {0}% cheaper",
+   "v": "Évolution {0} % moins chère"
+  },
+  {
+   "k": "Evolving this species costs {0}% less EP",
+   "v": "Faire évoluer cette espèce coûte {0} % d'EP en moins"
+  },
+  {
+   "k": "Acquired · essential",
+   "v": "Acquis · essentiel"
+  },
+  {
+   "k": "Essential",
+   "v": "Essentiel"
+  },
+  {
+   "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
+   "v": "Essentiel à cette espèce (plan d'organisation, sens, déplacement, reproduction ou cycle de vie) : il ne peut pas être désactivé. Entretien : ⅓ EP par tour pour chacun de vos {0} groupes de cette espèce ({1} EP par tour)."
   }
  ]
 }

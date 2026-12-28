@@ -223,6 +223,11 @@ namespace NaturalHistory.Progression
         public bool IsOff(ProgressionTree tree, TreeNodeDefinition node) =>
             Species != null && node != null && EvolutionManager.Instance != null && EvolutionManager.Instance.IsOff(Species.id, node.id, tree == Morphology);
 
+        // Whether the item is one the bound species can't do without (EvolutionManager.IsEssential):
+        // its body plan, senses, movement, reproduction, life history... it can't be switched off
+        public bool IsEssential(ProgressionTree tree, TreeNodeDefinition node) =>
+            Species != null && node != null && EvolutionManager.IsEssential(Species.id, node.id, tree == Morphology);
+
         public NodeState GetState(ProgressionTree tree, TreeNodeDefinition node)
         {
             if (IsOff(tree, node)) return NodeState.Off;

@@ -27,7 +27,9 @@ namespace NaturalHistory.UI
     // the columns and rows left empty closed up, and branches with none of them have no tab.
     // The details strip's button switches the selected item off or back on (EvolutionManager.SetOff):
     // off, it is drawn black, gives nothing, costs no upkeep (Progression.Upkeep: every item a species
-    // has costs each of its groups a third of an EP a turn) and its task never acquires it.
+    // has costs each of its groups a third of an EP a turn) and its task never acquires it. The
+    // species' essential items (body plan, senses, movement, reproduction, life history:
+    // EvolutionManager.IsEssential) show as any other but can't be switched off.
     public class TreePanel
     {
         private const float ColumnWidth = 400f;
@@ -229,7 +231,7 @@ namespace NaturalHistory.UI
                 view.EnableInClassList("search-dim",   found != null && !found.Contains(node.id));
                 view.Q<Label>(className: "node-cost").text = state switch
                 {
-                    NodeState.Unlocked    => "✓  " + Loc.T("Acquired"),
+                    NodeState.Unlocked    => "✓  " + Loc.T(Progression.IsEssential(tree, node) ? "Acquired · essential" : "Acquired"),
                     NodeState.Unavailable => NotForText(node),
                     NodeState.Off         => OffText,
                     _                     => HowToGet(node),
@@ -483,9 +485,10 @@ namespace NaturalHistory.UI
                 return;
             }
             bool off = Progression.IsOff(tree, selected);
+            bool essential = !off && Progression.IsEssential(tree, selected); // can't be switched off (EvolutionManager.IsEssential)
             evolveButton.style.display = DisplayStyle.Flex;
-            evolveButton.text = Loc.T(off ? "Switch on" : "Switch off");
-            evolveButton.SetEnabled(Progression.Species != null);
+            evolveButton.text = Loc.T(off ? "Switch on" : essential ? "Essential" : "Switch off");
+            evolveButton.SetEnabled(Progression.Species != null && !essential);
             if (off)
             {
                 detailsMeta.text = meta + "\n" + OffText;
@@ -505,7 +508,9 @@ namespace NaturalHistory.UI
             if (blocker != null && blocker != Loc.F("Task: {0}", task)) meta += $"\n{blocker}"; // (the task is already there)
             // what it costs: ⅓ EP a turn for each of the player's groups of the species (Progression.Upkeep)
             int groups = HumanGroups(Progression.Species);
-            meta += "\n" + (tree.IsUnlocked(selected.id)
+            meta += "\n" + (essential
+                ? Loc.F("Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).", groups, Upkeep.Text(groups * Upkeep.PerItem))
+                : tree.IsUnlocked(selected.id)
                 ? Loc.F("Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn). Switch it off to save that.", groups, Upkeep.Text(groups * Upkeep.PerItem))
                 : Loc.F("Once acquired it costs ⅓ EP a turn for each of your {0} groups of it. Switch it off and its task never acquires it.", groups));
             detailsMeta.text = meta;
@@ -527,6 +532,7 @@ namespace NaturalHistory.UI
         {
             var species = Progression.Species;
             if (selected == null || species == null || !Progression.CanAcquire(tree, selected)) return;
+            if (!Progression.IsOff(tree, selected) && Progression.IsEssential(tree, selected)) return; // stays on
             EvolutionManager.Instance?.SetOff(species.id, selected.id, tree == Progression.Morphology, !Progression.IsOff(tree, selected));
             Refresh();
         }

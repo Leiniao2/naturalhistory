@@ -174,6 +174,7 @@ namespace NaturalHistory.World
         private const float SnakeWave = 0.85f;
         private const float EelWave   = 0.55f;
         private const float ThrashWave = 0.75f; // nematodes (Drift with mapUndulate)
+        private const float TailWag   = 0.55f; // sprawling walkers' tail swing at the tip (heading, radians)
         // A resting snake's coil (fractions of its length): inner radius, ring spacing, head held up
         public static readonly Vector4 SnakeCoil = new(1f, 0.06f, 0.055f, 0.07f);
 
@@ -1416,6 +1417,18 @@ namespace NaturalHistory.World
                 {
                     // legs and antennae (ColonyGroup.Limbs): quicker for small animals, each out of step
                     member.limbRate  = LimbMeshes.Beats / Mathf.Sqrt(Mathf.Clamp(span, 0.15f, 2f));
+                else if (style == ColonyStyle.Ground && member.sprawls)
+                {
+                    // sprawling walkers (lizards, salamanders, early synapsids, Weigeltisaurus) swing
+                    // the tail from side to side with their steps: the body wave, half a wavelength
+                    // long and growing steeply toward the tail tip so the trunk and legs stay put,
+                    // its phase the stride's (ColonyGroup.Locomote, tailWag)
+                    var b = body.bounds;
+                    member.tailWag       = TailWag;
+                    member.undulateWaves = 0.5f;
+                    member.bodyLength    = b.size.z * (span / meshSpan);
+                    block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 2.5f));
+                }
                     member.limbPhase = R(0f, Mathf.PI * 2f);
                     block.SetFloat(LashId, member.limbPhase + 1e-3f);
                 }

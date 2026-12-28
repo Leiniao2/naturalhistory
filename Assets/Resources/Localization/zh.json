@@ -47127,6 +47127,110 @@
   {
    "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats)",
    "v": "维护费：−{0}（{1} 个族群；每个族群按其物种的形态与行为 item 数，每个 item ⅓ EP；在其适宜环境内不需要）"
+  },
+  {
+   "k": "Attack once",
+   "v": "发起 1 次攻击"
+  },
+  {
+   "k": "Wipe out a group",
+   "v": "消灭 1 个族群"
+  },
+  {
+   "k": "Eat prey once",
+   "v": "吃掉 1 次猎物"
+  },
+  {
+   "k": "Poison, stun or hold a foe once",
+   "v": "毒倒、击晕或制住敌人 1 次"
+  },
+  {
+   "k": "Come through a fight, attacking or attacked",
+   "v": "经历 1 场战斗（进攻或被攻击）"
+  },
+  {
+   "k": "Get away from a foe once (move off from beside it, or slip an attack)",
+   "v": "摆脱敌人 1 次（从敌人身旁离开，或躲开攻击）"
+  },
+  {
+   "k": "Fight an animal its own size once",
+   "v": "与体型相当的动物战斗 1 次"
+  },
+  {
+   "k": "Come out of a fight badly hurt, attacking or attacked",
+   "v": "在 1 场战斗中身受重伤后存活（进攻或被攻击）"
+  },
+  {
+   "k": "Throw off poison or infection once",
+   "v": "摆脱中毒或感染 1 次"
+  },
+  {
+   "k": "Find food again after going hungry",
+   "v": "挨饿后重新找到食物"
+  },
+  {
+   "k": "Rest off a bad wound once",
+   "v": "养好 1 次重伤"
+  },
+  {
+   "k": "Reproduce once",
+   "v": "繁殖 1 次"
+  },
+  {
+   "k": "Have a group of it",
+   "v": "拥有 1 个该物种族群"
+  },
+  {
+   "k": "Build a biowork",
+   "v": "建造 1 个生物工程"
+  },
+  {
+   "k": "Settle a habitat center",
+   "v": "建立 1 个栖息地中心"
+  },
+  {
+   "k": "Use one of its special actions once",
+   "v": "使用 1 次特殊行动"
+  },
+  {
+   "k": "Cross between water and land once",
+   "v": "在水陆之间穿越 1 次"
+  },
+  {
+   "k": "Climb onto a hill or mountain once",
+   "v": "登上丘陵或山地 1 次"
+  },
+  {
+   "k": "Reach a kind of ground it has never been on",
+   "v": "到达 1 种从未去过的地形或地貌"
+  },
+  {
+   "k": "Use {1} once",
+   "v": "使用{1} 1 次"
+  },
+  {
+   "k": "evolving costs {0}% less EP",
+   "v": "进化花费的 EP 减少 {0}%"
+  },
+  {
+   "k": "Evolving {0}% cheaper",
+   "v": "进化便宜 {0}%"
+  },
+  {
+   "k": "Evolving this species costs {0}% less EP",
+   "v": "该物种进化消耗的 EP 减少 {0}%"
+  },
+  {
+   "k": "Acquired · essential",
+   "v": "已获得 · 必需"
+  },
+  {
+   "k": "Essential",
+   "v": "必需"
+  },
+  {
+   "k": "Essential to this species (its body plan, senses, movement, reproduction or life history): it can't be switched off. Upkeep: ⅓ EP a turn for each of your {0} groups of it ({1} EP a turn).",
+   "v": "这是该物种必不可少的性状（身体构造、感觉、运动、繁殖或生活史），无法停用。维护费：你的 {0} 个该物种族群每个每回合 ⅓ EP（每回合共 {1} EP）。"
   }
  ]
 }
