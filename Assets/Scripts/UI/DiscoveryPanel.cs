@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using NaturalHistory.Core;
@@ -85,10 +86,26 @@ namespace NaturalHistory.UI
             });
         }
 
+        // Drops the cards still waiting and closes: a game is loaded or begun, they were the last one's
+        public void Clear()
+        {
+            queue.Clear();
+            Next();
+        }
+
+        // While this holds (a loading screen up, the map still being built), cards wait (Release)
+        public Func<bool> Hold;
+
         private void Enqueue(Card c)
         {
             queue.Enqueue(c);
-            if (!IsOpen) Next();
+            Release();
+        }
+
+        // Shows the first waiting card once nothing holds them back (called every frame)
+        public void Release()
+        {
+            if (queue.Count > 0 && !IsOpen && !(Hold?.Invoke() ?? false)) Next();
         }
 
         // The next card, or close when there are no more

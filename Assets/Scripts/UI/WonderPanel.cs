@@ -94,7 +94,23 @@ namespace NaturalHistory.UI
         {
             if (player == null || !player.IsHuman || TurnManager.Restoring) return;
             queue.Enqueue(w);
-            if (!IsOpen) Next();
+            Release();
+        }
+
+        // While this holds (a loading screen up, the map still being built), wonders wait (Release)
+        public System.Func<bool> Hold;
+
+        // Shows the first waiting wonder once nothing holds them back (called every frame)
+        public void Release()
+        {
+            if (queue.Count > 0 && !IsOpen && !(Hold?.Invoke() ?? false)) Next();
+        }
+
+        // Drops the wonders still waiting and closes: a game is loaded or begun, they were the last one's
+        public void Clear()
+        {
+            queue.Clear();
+            Next();
         }
 
         // The next wonder, or close when there are no more

@@ -154,6 +154,9 @@ namespace NaturalHistory.UI
                 loading.RunPeriod(age, Loc.F("A new period begins: the {0}", Loc.T(GameDataLoader.GetAge(age.ToString())?.displayName ?? age.ToString())), steps);
             discoveryPanel = new DiscoveryPanel(root);
             wonderPanel = new WonderPanel(root);
+            // after a load or a new world, no card before the map is up and built
+            discoveryPanel.Hold = wonderPanel.Hold = () => loading.IsOpen || (intro != null && intro.IsOpen) || mainMenu.IsOpen
+                                                         || HexGrid.Instance == null || !HexGrid.Instance.IsGenerated;
             victoryPanel = new VictoryPanel(root);
             root.Q<Button>("victory-button").clicked += () => { bool open = victoryPanel.IsOpen; CloseSidePanels(); if (!open) victoryPanel.Open(); };
             TurnWait.Init(root, this);
@@ -183,7 +186,7 @@ namespace NaturalHistory.UI
             NaturalHistory.Progression.Victory.WonderReached += OnWonder;
             NaturalHistory.Progression.Victory.Won += OnWon;
             // the title screen goes first, so the new period's panel can show over the new game
-            playersPanel.Loading = work => { heldToasts.Clear(); loading.Run("Creating the world…", work); }; // (the last game's held messages aren't this one's)
+            playersPanel.Loading = work => { ClearHeld(); loading.Run("Creating the world…", work); }; // (the last game's held messages and cards aren't this one's)
             playersPanel.NewGameStarting += () => { mainMenu.InGame = true; mainMenu.Hide(); };
             playersPanel.NewGameStarted += () => { RequestAutosave(); SetPauseOpen(false); ShowToast(Loc.T("New game started")); };
             playersPanel.SetupClosed    += BackToMenu;
@@ -423,6 +426,8 @@ namespace NaturalHistory.UI
             MusicManager.Title = (loading.IsOpen && !loading.Covering) || !mainMenu.InGame;
             if (intro != null && intro.IsOpen) { intro.Update(); mainMenu.Update(); UpdateMapInput(); return; }
             if (loading.IsOpen) { loading.HandleKeys(); if (loading.Covering) climateNotice.Update(); return; } // browsing species / Continue while it is up
+            wonderPanel.Release();    // cards held back while the map was loading
+            discoveryPanel.Release();
             if (wonderPanel.IsOpen) { wonderPanel.Update(); UpdateMapInput(); return; } // a wonder's screen has the keys
             if (Input.GetKeyDown(KeyCode.Escape) && !PinyinInput.TookEscape) HandleEscape(); // (not when it dropped a pinyin spelling)
             if (Input.GetKeyDown(KeyCode.BackQuote) && !Typing()) adminPanel.Toggle();
@@ -646,8 +651,16 @@ namespace NaturalHistory.UI
 
         private void LoadFrom(string file)
         {
-            heldToasts.Clear(); // the game being left's held messages aren't the loaded one's
+            ClearHeld(); // the game being left's held messages and cards aren't the loaded one's
             loading.Run("Loading the game…", () => LoadNow(file));
+        }
+
+        // Forgets the messages, discovery and item cards and wonders still waiting to be shown
+        private void ClearHeld()
+        {
+            heldToasts.Clear();
+            discoveryPanel?.Clear();
+            wonderPanel?.Clear();
         }
 
         private System.Collections.IEnumerator LoadNow(string file)
@@ -657,6 +670,7 @@ namespace NaturalHistory.UI
             bool ok = false;
             var steps = SaveSystem.LoadSteps(file, r => ok = r);
             while (steps.MoveNext()) yield return steps.Current;
+            if (ok) ClearHeld(); // and whatever the left game queued while the save was put back
             if (!ok && fromTitle) mainMenu.Show();
             ShowToast(!ok ? Loc.T("Load failed (see Console)") : Loc.F("Loaded \"{0}\"", file));
             if (ok) { mainMenu.InGame = true; SetPauseOpen(false); }
