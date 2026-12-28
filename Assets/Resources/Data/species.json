@@ -36431,7 +36431,7 @@
         { "gene": "climbing", "expression": 0.5 },
         { "gene": "land_speed", "expression": 0.4 }
       ],
-      "description": "A cougar-sized cat of the Miocene, about 30 kg, living in Eurasia and North America. It had a long, lithe body and tail and short, only slightly enlarged upper canines. Lineages of this genus gave rise to both the modern cats and the sabre-toothed cats."
+      "description": "A cougar-sized cat of the Miocene of Europe, about 30 kg. It had a long, lithe body and tail and long, flattened upper canines, the most sabre-like of its genus. Lineages of this genus gave rise to both the modern cats and the sabre-toothed cats."
     },
     {
       "id": "megantereon_cultridens",
@@ -36731,7 +36731,7 @@
         { "gene": "vision_acuity", "expression": 0.6 },
         { "gene": "camouflage", "expression": 0.4 }
       ],
-      "description": "The oldest known true cat, from the Late Oligocene of Europe and Asia, slightly larger than a house cat at about 9 kg. It had a long body and tail, short legs and partly retractable claws, like a civet, and spent much of its time in trees. It hunted small animals and gave rise to all later cats."
+      "description": "The oldest known true cat, from the Late Oligocene and Early Miocene of Europe and Asia, slightly larger than a house cat at about 9 kg. It had a long body and tail, short legs and partly retractable claws, like a civet, and spent much of its time in trees. It hunted small animals and gave rise to all later cats."
     },
     {
       "id": "ictitherium_viverrinum",
@@ -44081,7 +44081,7 @@
         { "gene": "vision_acuity", "expression": 0.5 },
         { "gene": "reproduction_rate", "expression": 0.6 }
       ],
-      "description": "The oldest known even-toed ungulate, a rabbit-sized forest animal of the early Eocene of Pakistan, Europe and North America about 50 million years ago, roughly 50 cm long with a much longer tail. Its bunodont teeth suggest it browsed on soft leaves and fruit and snapped up insects, and its long legs let it run fast and leap, like a tiny deer. Every pig, camel, deer, cattle, hippo and whale alive today descends from an animal much like it."
+      "description": "One of the oldest known even-toed ungulates, a rabbit-sized forest animal of the early Eocene of Pakistan about 50 million years ago, roughly 50 cm long with a much longer tail. Its relatives in the genus Diacodexis lived in Europe and North America; this species is now often placed in a genus of its own, Gujaratia. Its bunodont teeth suggest it browsed on soft leaves and fruit and snapped up insects, and its long legs let it run fast and leap, like a tiny deer. Every pig, camel, deer, cattle, hippo and whale alive today descends from an animal much like it."
     },
     {
       "id": "protylopus_petersoni",
@@ -44262,7 +44262,7 @@
         { "gene": "vision_acuity", "expression": 0.5 },
         { "gene": "reproduction_rate", "expression": 0.6 }
       ],
-      "description": "The earliest known ruminant, a mouse-deer-sized forest animal of the middle Eocene of Mongolia about 45 million years ago. It already had the beginnings of a four-chambered fermenting stomach, but unlike any ruminant alive today it kept a full set of functional upper incisors instead of a toothless pad. Hornless, long-legged and built for quick bounds through undergrowth, it was close to the common ancestor of every deer, cattle, giraffe and antelope living now."
+      "description": "The earliest known ruminant, a mouse-deer-sized forest animal of the middle Eocene of Inner Mongolia, China, about 45 million years ago. It already had the beginnings of a four-chambered fermenting stomach, but unlike any ruminant alive today it kept a full set of functional upper incisors instead of a toothless pad. Hornless, long-legged and built for quick bounds through undergrowth, it was close to the common ancestor of every deer, cattle, giraffe and antelope living now."
     },
     {
       "id": "eotragus_sansaniensis",
@@ -44660,7 +44660,7 @@
         { "gene": "land_speed", "expression": 0.3 },
         { "gene": "climbing", "expression": 0.3 }
       ],
-      "description": "A large, horse-headed relative of horses and rhinos from the Miocene of North America, standing about 2.4 m at the shoulder with a gorilla-like sloping back. Instead of hooves it carried three huge, compressed claws on each front foot, walking on tiptoe with the claws curled under to keep them sharp, and used them to hook down branches to browse or to lash out in self-defence. Males and females differed enough in size that they were once mistaken for different species."
+      "description": "A large, horse-headed relative of horses and rhinos from the Miocene of North America, standing about 2.4 m at the shoulder with a gorilla-like sloping back. Instead of hooves it carried three huge, compressed claws on each front foot, held off the ground as it walked to keep them sharp (exactly how it walked is still debated), and used them to hook down branches to browse or to lash out in self-defence. Males and females differed enough in size that they were once mistaken for different species."
     },
     {
       "id": "ancylotherium_pentelicum",
