@@ -27,6 +27,9 @@ namespace NaturalHistory.Evolution
         // Abilities (World/Abilities) the species has taken in from what it engulfed (AnimalActions'
         // engulf), as early cells kept the bacteria that became their mitochondria (Abilities.Gained)
         public readonly HashSet<string> absorbed = new();
+        // Special actions (World/AnimalActions) the species has learnt from another kind by mimicking
+        // its sounds or taking on its colours (World/Imitation)
+        public readonly HashSet<string> learnt = new();
 
         public HashSet<string> Items(bool isFunction)   => isFunction ? functions : behaviors;
         public HashSet<string> Off(bool isFunction)     => isFunction ? offFunctions : offBehaviors;
@@ -208,6 +211,10 @@ namespace NaturalHistory.Evolution
         // wild (WildPlayer) has a set of its own, the items its species are born with: it doesn't
         // acquire items itself.
         public const int WildPlayer = -2;
+        // The wild as one player for what it learns (World/Imitation): one set for all its species,
+        // TraitsOf(WildPlayer, WildShared), saved with the players' (the wild's per-species sets
+        // are only what each is born with, and aren't)
+        public const string WildShared = "wild";
 
         // `player`: the player's index; -1 the human's, WildPlayer the wild's
         public SpeciesTraits TraitsOf(int player, string speciesId)
@@ -1032,12 +1039,12 @@ namespace NaturalHistory.Evolution
         {
             data.focusSpecies = FocusSpecies;
             data.everOwned = everOwned.ToList();
-            data.speciesTraits = traits.Where(kv => kv.Key.player != WildPlayer).Select(kv => new SpeciesTraitsSave
+            data.speciesTraits = traits.Where(kv => kv.Key.player != WildPlayer || kv.Key.species == WildShared).Select(kv => new SpeciesTraitsSave
             {
                 player = kv.Key.player, species = kv.Key.species, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
                 offFunctions = kv.Value.offFunctions.ToList(), offBehaviors = kv.Value.offBehaviors.ToList(),
                 shelvedFunctions = kv.Value.shelvedFunctions.ToList(), shelvedBehaviors = kv.Value.shelvedBehaviors.ToList(),
-                absorbed = kv.Value.absorbed.ToList(),
+                absorbed = kv.Value.absorbed.ToList(), learnt = kv.Value.learnt.ToList(),
             }).ToList();
             data.copies = copies.Select(c =>
             {
@@ -1105,6 +1112,7 @@ namespace NaturalHistory.Evolution
                 t.shelvedFunctions.UnionWith(s.shelvedFunctions ?? new List<string>());
                 t.shelvedBehaviors.UnionWith(s.shelvedBehaviors ?? new List<string>());
                 t.absorbed.UnionWith(s.absorbed ?? new List<string>());
+                t.learnt.UnionWith(s.learnt ?? new List<string>());
                 MigrateItems(t);
                 // items saved before the body plans were narrowed (a reptile's flame cells) go
                 var def = GameDataLoader.GetSpecies(s.species);
@@ -1115,7 +1123,7 @@ namespace NaturalHistory.Evolution
                 }
                 ClearEssentialOff(t, s.species);
                 t.KeepOff();
-                if (s.player >= 0) traits[(s.player, s.species)] = t;
+                if (s.player >= 0 || (s.player == WildPlayer && s.species == WildShared)) traits[(s.player, s.species)] = t;
                 else shared.Add((s.species, t)); // saved while a species' items were everyone's: below
             }
             foreach (var c in data.copies ?? new List<CopySave>())
@@ -1177,6 +1185,7 @@ namespace NaturalHistory.Evolution
         public List<string> shelvedFunctions = new(); // ... of those, the ones the species had
         public List<string> shelvedBehaviors = new();
         public List<string> absorbed = new();         // abilities taken in by engulfing (SpeciesTraits); empty in older saves
+        public List<string> learnt = new();           // special actions learnt from another kind (SpeciesTraits); empty in older saves
     }
 
     [Serializable]

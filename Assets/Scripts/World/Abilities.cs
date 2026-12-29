@@ -121,24 +121,25 @@ namespace NaturalHistory.World
         {
             if (g?.Definition == null) return Array.Empty<AbilityDefinition>();
             var own = Of(g.Definition);
-            if (g.Owner == null) return own;
-            var gained = Gained(g.Definition, g.Owner.Index);
+            var gained = Gained(g.Definition, g.Owner != null ? g.Owner.Index : EvolutionManager.WildPlayer); // (the wild's: only what it learnt, Imitation)
             return gained.Count == 0 ? own : own.Concat(gained).ToList();
         }
 
         // The abilities `player`'s items of `def` give it that its species hasn't by nature: each
         // one whose unlocking Function or Behavior they have acquired, and each it has taken in by
-        // engulfing (SpeciesTraits.absorbed: Absorb) (player: -1 the human's)
+        // engulfing (SpeciesTraits.absorbed: Absorb) or learning (World/Imitation) (player: -1 the
+        // human's; the wild, EvolutionManager.WildPlayer, has only what it learnt: its items are its own)
         private static readonly Dictionary<(int player, string species), (int version, List<AbilityDefinition> list)> gained = new();
         public static List<AbilityDefinition> Gained(SpeciesDefinition def, int player = -1)
         {
             if (def == null) return new();
             var key = (player, def.id);
             if (gained.TryGetValue(key, out var known) && known.version == TraitBonuses.Version) return known.list;
-            var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
+            var traits = EvolutionManager.Instance == null ? null
+                       : EvolutionManager.Instance.TraitsOf(player, player == EvolutionManager.WildPlayer ? EvolutionManager.WildShared : def.id);
             var own = Of(def);
             var list = traits == null ? new List<AbilityDefinition>()
-                : All.Where(a => !own.Contains(a) && (traits.absorbed.Contains(a.id) || (a.NeedsUnlock
+                : All.Where(a => !own.Contains(a) && (traits.absorbed.Contains(a.id) || (a.NeedsUnlock && player != EvolutionManager.WildPlayer
                                  && (a.unlockFunctions.Any(traits.functions.Contains) || a.unlockBehaviors.Any(traits.behaviors.Contains))))).ToList();
             gained[key] = (TraitBonuses.Version, list);
             return list;
@@ -164,7 +165,7 @@ namespace NaturalHistory.World
             if (g == null || g.Definition == null) return false;
             foreach (var a in Of(g.Definition))
                 if (a.id == id) return g.Owner == null || Unlocked(g.Definition, a, g.Owner.Index);
-            return g.Owner != null && Gained(g.Definition, g.Owner.Index).Any(a => a.id == id);
+            return Gained(g.Definition, g.Owner != null ? g.Owner.Index : EvolutionManager.WildPlayer).Any(a => a.id == id);
         }
 
         // Unlocked for the players' groups of the species: it needs nothing, its species has acquired

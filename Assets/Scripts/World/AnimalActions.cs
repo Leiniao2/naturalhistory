@@ -110,7 +110,8 @@ namespace NaturalHistory.World
                 if (a.species.Contains(def.id) || a.groups.Contains(def.group ?? "")
                     || (!string.IsNullOrEmpty(a.ability) && Abilities.Has(g, a.ability))
                     || (!string.IsNullOrEmpty(a.realm) && RealmAbilities.Has(g.Owner, a.realm))
-                    || (a.id == Tame && g.Owner != null && TraitBonuses.Effects(g).tame)) // an item's signature effect
+                    || (a.id == Tame && g.Owner != null && TraitBonuses.Effects(g).tame) // an item's signature effect
+                    || Imitation.Learnt(g, a.id))                                        // learnt from another kind
                     list.Add(a);
             return list;
         }
@@ -448,12 +449,19 @@ namespace NaturalHistory.World
                 // ---------- learning from another kind (Imitation) ----------
                 case Imitation.Mimic:
                 case Imitation.ColourChange:
+                case Imitation.CopyBlows:
                 {
-                    string learnt = Imitation.Learn(g, foe, a.id, new System.Random(Turn * 7919 ^ foe.GetHashCode()));
+                    string learnt = Imitation.Learn(g, foe, a.id);
                     hit.Add(foe);
-                    message = a.id == Imitation.Mimic
-                        ? Loc.F("The {0} copied the {1}'s {2}: your species keeps it for good", A, Name(foe), learnt)
-                        : Loc.F("The {0} took on the {1}'s {2}: your species keeps it for good", A, Name(foe), learnt);
+                    message = g.Owner == null // a wild one: the wild keeps it (Imitation)
+                        ? Loc.F(a.id == Imitation.Mimic ? "The wild {0} copied the {1}'s sounds ({2}): every wild animal knows them now"
+                              : a.id == Imitation.CopyBlows ? "The wild {0} copied the {1}'s blows ({2}): every wild animal knows them now"
+                                                        : "The wild {0} took on the {1}'s colours ({2}): every wild animal knows them now", A, Name(foe), learnt)
+                        : a.id == Imitation.CopyBlows
+                        ? Loc.F("The {0} watched the {1} strike and copied all the blows it lacked ({2}): your species keeps them for good", A, Name(foe), learnt)
+                        : a.id == Imitation.Mimic
+                        ? Loc.F("The {0} copied all the {1}'s sounds it lacked ({2}): your species keeps them for good", A, Name(foe), learnt)
+                        : Loc.F("The {0} took on all the {1}'s colours it lacked ({2}): your species keeps them for good", A, Name(foe), learnt);
                     break;
                 }
                 case ToxicystVolley:
@@ -633,7 +641,7 @@ namespace NaturalHistory.World
                 bool worth = a.id switch
                 {
                     LungeFeed or BubbleNet or BeachCharge or Engulf => true,
-                    Imitation.Mimic or Imitation.ColourChange => g.Owner != null, // only a player's species keeps what it learns
+                    Imitation.Mimic or Imitation.ColourChange or Imitation.CopyBlows => true,
                     Tame => true,                       // Blocker has checked the EP
                     SynchronousFlash => true,
                     Stoop or Leap => rng.NextDouble() < 0.5,

@@ -486,7 +486,7 @@
     {
       "id": "vocal_mimicry",
       "name": "Mimic",
-      "description": "Listens to an animal of another kind next to it, friend or foe, and copies one of its sounds: your species keeps one of its calls, songs or sound abilities it hasn't got (an alarm call, a duet, stunning clicks...) for good. Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+      "description": "Listens to an animal of another kind next to it, friend or foe, and copies its sounds: your species keeps for good every sound action and sound ability of it that it hasn't got (an alarm call, a howl, a roar, stunning clicks...). Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
       "groups": [
         "Parrot"
       ],
@@ -501,7 +501,7 @@
     {
       "id": "colour_change",
       "name": "Change colour",
-      "description": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps one of its colour traits it hasn't got (warning colours, mimicry, camouflage, eyespots...) for good. Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+      "description": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps for good every colour trait of it that it hasn't got (warning colours, mimicry, structural colour, camouflage, eyespots, a hypnotic display...). Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
       "groups": [
         "Chameleon",
         "Octopus",
@@ -512,6 +512,20 @@
       "species": [],
       "target": "foe",
       "fx": "camo",
+      "type": ""
+    },
+    {
+      "id": "blow_mimicry",
+      "name": "Imitate attack",
+      "description": "Watches how an animal of another kind next to it, friend or foe, strikes, and tries it with hands and feet: your species keeps for good every blow of it that it hasn't got (a kick, a stone smash, a charging stampede, a club strike, a powerful kick). Apes and macaques learn to fight this way.",
+      "groups": [
+        "Great ape"
+      ],
+      "species": [
+        "macaca_fuscata"
+      ],
+      "target": "foe",
+      "fx": "alarm",
       "type": ""
     }
   ]
