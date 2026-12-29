@@ -137,9 +137,13 @@
         "at": "forest"
       },
       "effects": {
-        "killHeal": 0.15,
+        "killHeal": 0.25,
         "counterHalf": true
-      }
+      },
+      "at": [
+        "BroadleafForest",
+        "Jungle"
+      ]
     },
     {
       "id": "patch_foraging",
@@ -185,7 +189,7 @@
         "at": "plains"
       },
       "effects": {
-        "attackBoost": 0.4
+        "attackBoost": 0.5
       },
       "at": [
         "SaltWater"
@@ -222,7 +226,7 @@
         ]
       },
       "effects": {
-        "starveResist": 0.6
+        "starveResist": 1.0
       },
       "at": [
         "Wetland",
@@ -557,9 +561,13 @@
         ]
       },
       "effects": {
-        "guard": 0.1,
+        "guard": 0.25,
         "forestCloak": true
-      }
+      },
+      "at": [
+        "Wetland",
+        "CoalSwamp"
+      ]
     },
     {
       "id": "burrowing_escape",
@@ -741,7 +749,7 @@
         ]
       },
       "effects": {
-        "guard": 0.35
+        "guard": 0.25
       },
       "at": [
         "BroadleafForest",
@@ -1228,7 +1236,7 @@
         ]
       },
       "effects": {
-        "homeGuard": 0.35
+        "homeGuard": 0.25
       },
       "at": [
         "Plain",
@@ -1813,7 +1821,7 @@
         "at": "land"
       },
       "effects": {
-        "friendGuard": 0.45
+        "friendGuard": 0.5
       },
       "at": [
         "Plain",
@@ -1906,7 +1914,7 @@
         "or": "defend"
       },
       "effects": {
-        "guard": 0.4
+        "guard": 0.5
       },
       "at": [
         "Reef",
@@ -1932,7 +1940,7 @@
         "at": "wounded"
       },
       "effects": {
-        "guard": 0.4
+        "guard": 0.5
       },
       "at": [
         "River"
@@ -2060,7 +2068,7 @@
         "or": "rival"
       },
       "effects": {
-        "attackBoost": 0.45
+        "attackBoost": 0.5
       },
       "at": [
         "Coast"
@@ -2085,7 +2093,7 @@
         "at": "away"
       },
       "effects": {
-        "homeGuard": 0.35
+        "homeGuard": 0.25
       }
     },
     {
@@ -2110,8 +2118,7 @@
         "or": "rival"
       },
       "effects": {
-        "mountainClimb": true,
-        "attackBoost": 0.1
+        "mountainClimb": true
       }
     },
     {
@@ -2155,7 +2162,7 @@
         "at": "hungry"
       },
       "effects": {
-        "killEp": 0.6
+        "killEp": 0.5
       },
       "at": [
         "Coast"
@@ -2465,7 +2472,7 @@
         "at": "forest"
       },
       "effects": {
-        "guard": 0.4
+        "guard": 0.5
       },
       "at": [
         "Canyon",
@@ -2519,7 +2526,7 @@
         "or": "defend"
       },
       "effects": {
-        "friendGuard": 0.35
+        "friendGuard": 0.25
       },
       "at": [
         "BroadleafForest",
@@ -2575,7 +2582,7 @@
         "or": "reproduce"
       },
       "effects": {
-        "friendGuard": 0.4
+        "friendGuard": 0.5
       },
       "at": [
         "River",
@@ -2664,7 +2671,7 @@
         ]
       },
       "effects": {
-        "friendGuard": 0.4
+        "friendGuard": 0.5
       },
       "at": [
         "Savanna"
@@ -2812,7 +2819,7 @@
         "or": "attack"
       },
       "effects": {
-        "friendGuard": 0.35
+        "friendGuard": 0.25
       },
       "at": [
         "Jungle",
@@ -2843,7 +2850,7 @@
         "or": "groups"
       },
       "effects": {
-        "evolveDiscount": 0.2,
+        "evolveDiscount": 0.25,
         "tame": true
       }
     },
@@ -3417,7 +3424,7 @@
         "at": "water"
       },
       "effects": {
-        "homeGuard": 0.4
+        "homeGuard": 0.5
       },
       "at": [
         "Seabed",
@@ -3476,7 +3483,7 @@
         ]
       },
       "effects": {
-        "homeGuard": 0.4
+        "homeGuard": 0.5
       },
       "at": [
         "Reef"
@@ -3777,7 +3784,7 @@
         "at": "forest"
       },
       "effects": {
-        "homeGuard": 0.4
+        "homeGuard": 0.5
       },
       "at": [
         "BroadleafForest",
@@ -3918,7 +3925,7 @@
         ]
       },
       "effects": {
-        "homeGuard": 0.4
+        "homeGuard": 0.5
       },
       "at": [
         "River",
@@ -3959,8 +3966,10 @@
         "or": "heal"
       },
       "effects": {
-        "heal": 0.05,
-        "snowCloak": true
+        "snowCloak": true,
+        "restoreAt": [
+          "Tundra"
+        ]
       }
     },
     {
@@ -4146,7 +4155,7 @@
         "at": "home"
       },
       "effects": {
-        "killHeal": 0.4
+        "killHeal": 0.5
       },
       "at": [
         "Savanna",
@@ -4222,11 +4231,15 @@
         "at": "cold"
       },
       "effects": {
-        "disasterResist": 0.2,
+        "disasterResist": 0.5,
         "disasterHalf": [
           "Blizzard"
         ]
-      }
+      },
+      "at": [
+        "IceSheet",
+        "Steppe"
+      ]
     },
     {
       "id": "cleaning_stations",
@@ -4272,11 +4285,15 @@
         "at": "plains"
       },
       "effects": {
-        "poisonResist": 0.1,
+        "poisonResist": 0.25,
         "disasterHalf": [
           "Sandstorm"
         ]
-      }
+      },
+      "at": [
+        "Desert",
+        "Oasis"
+      ]
     },
     {
       "id": "bathing",
@@ -4351,7 +4368,7 @@
         "at": "forest"
       },
       "effects": {
-        "poisonResist": 0.6
+        "poisonResist": 1.0
       },
       "at": [
         "BroadleafForest",
@@ -4381,7 +4398,7 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.4
+        "poisonResist": 0.5
       },
       "at": [
         "Savanna"
@@ -4406,7 +4423,7 @@
         "at": "forest"
       },
       "effects": {
-        "poisonResist": 0.6
+        "poisonResist": 1.0
       },
       "at": [
         "Jungle",

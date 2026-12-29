@@ -471,7 +471,7 @@
         "at": "land"
       },
       "effects": {
-        "evolveDiscount": 0.1
+        "evolveDiscount": 0.25
       }
     },
     {
@@ -823,8 +823,12 @@
         "count": 2
       },
       "effects": {
-        "fieldHeal": 0.05
-      }
+        "fieldHeal": 0.25
+      },
+      "at": [
+        "River",
+        "Savanna"
+      ]
     },
     {
       "id": "hepatic_portal",
@@ -1211,7 +1215,7 @@
         ]
       },
       "effects": {
-        "attackBoost": 0.3
+        "attackBoost": 0.25
       },
       "at": [
         "CoalSwamp",
@@ -1397,7 +1401,7 @@
         "at": "rough"
       },
       "effects": {
-        "poisonResist": 0.6
+        "poisonResist": 1.0
       },
       "at": [
         "Volcano"
@@ -1684,7 +1688,7 @@
         ]
       },
       "effects": {
-        "starveResist": 0.6
+        "starveResist": 1.0
       },
       "at": [
         "Reef"
@@ -1713,7 +1717,7 @@
         ]
       },
       "effects": {
-        "attackBoost": 0.4
+        "attackBoost": 0.5
       },
       "at": [
         "Seabed",
@@ -1804,7 +1808,7 @@
         "at": "bigger"
       },
       "effects": {
-        "killHeal": 0.4
+        "killHeal": 0.5
       },
       "at": [
         "Tundra",
@@ -1852,7 +1856,7 @@
         "at": "water"
       },
       "effects": {
-        "killHeal": 0.4
+        "killHeal": 0.5
       },
       "at": [
         "SaltWater"
@@ -1877,7 +1881,7 @@
         "at": "wounded"
       },
       "effects": {
-        "attackBoost": 0.4
+        "attackBoost": 0.5
       },
       "at": [
         "Wetland"
@@ -1908,7 +1912,7 @@
         ]
       },
       "effects": {
-        "starveResist": 0.6
+        "starveResist": 1.0
       },
       "at": [
         "Savanna",
@@ -1938,7 +1942,7 @@
         ]
       },
       "effects": {
-        "killHeal": 0.4
+        "killHeal": 0.5
       },
       "at": [
         "Savanna"
@@ -2022,7 +2026,7 @@
         ]
       },
       "effects": {
-        "starveResist": 0.7
+        "starveResist": 1.0
       },
       "at": [
         "ConiferForest",
@@ -2407,7 +2411,7 @@
         "count": 1
       },
       "effects": {
-        "poisonResist": 0.6
+        "poisonResist": 1.0
       },
       "at": [
         "BroadleafForest",
@@ -3146,7 +3150,7 @@
         "or": "reproduce"
       },
       "effects": {
-        "friendGuard": 0.35
+        "friendGuard": 0.25
       },
       "at": [
         "Plain",
@@ -3602,7 +3606,7 @@
         ]
       },
       "effects": {
-        "breedDiscount": 0.6
+        "breedDiscount": 0.5
       },
       "at": [
         "Desert",
@@ -3751,7 +3755,7 @@
         "count": 1
       },
       "effects": {
-        "guard": 0.4
+        "guard": 0.5
       },
       "at": [
         "Coast"
@@ -3807,7 +3811,7 @@
         ]
       },
       "effects": {
-        "guard": 0.4
+        "guard": 0.5
       },
       "at": [
         "Seabed"
@@ -3888,7 +3892,7 @@
         "at": "home"
       },
       "effects": {
-        "guard": 0.35
+        "guard": 0.25
       },
       "at": [
         "SaltWater"
@@ -3995,7 +3999,7 @@
         ]
       },
       "effects": {
-        "guard": 0.35
+        "guard": 0.25
       },
       "at": [
         "Reef"
@@ -4276,7 +4280,7 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.4
+        "poisonResist": 0.5
       },
       "at": [
         "Reef",
@@ -4437,7 +4441,7 @@
         ]
       },
       "effects": {
-        "poisonResist": 0.7
+        "poisonResist": 1.0
       },
       "at": [
         "DeepSeabed"
@@ -4462,7 +4466,7 @@
         "at": "water"
       },
       "effects": {
-        "poisonResist": 0.7
+        "poisonResist": 1.0
       },
       "at": [
         "Oasis",
@@ -4622,7 +4626,7 @@
         "at": "away"
       },
       "effects": {
-        "poisonResist": 0.6
+        "poisonResist": 1.0
       },
       "at": [
         "Cave"
@@ -4700,7 +4704,7 @@
         "or": "reproduce"
       },
       "effects": {
-        "poisonResist": 0.7
+        "poisonResist": 1.0
       },
       "at": [
         "Karst"
@@ -4901,7 +4905,7 @@
         ]
       },
       "effects": {
-        "guard": 0.4
+        "guard": 0.5
       },
       "at": [
         "River",
@@ -4927,7 +4931,7 @@
         "at": "water"
       },
       "effects": {
-        "counterResist": 0.4
+        "counterResist": 0.5
       },
       "at": [
         "SaltWater"
@@ -5042,7 +5046,7 @@
         "at": "land"
       },
       "effects": {
-        "guard": 0.35
+        "guard": 0.25
       },
       "at": [
         "Volcano",
@@ -5500,7 +5504,7 @@
         "or": "defend"
       },
       "effects": {
-        "counterBoost": 0.6
+        "counterBoost": 0.5
       },
       "at": [
         "Plain",
@@ -5609,11 +5613,15 @@
         "at": "dry"
       },
       "effects": {
-        "disasterResist": 0.25,
+        "disasterResist": 0.5,
         "disasterHalf": [
           "Eruption"
         ]
-      }
+      },
+      "at": [
+        "Desert",
+        "Tundra"
+      ]
     },
     {
       "id": "electric_organs",
@@ -5956,7 +5964,7 @@
         ]
       },
       "effects": {
-        "guard": 0.4
+        "guard": 0.5
       },
       "at": [
         "Savanna",
@@ -5987,7 +5995,7 @@
         ]
       },
       "effects": {
-        "counterBoost": 0.6
+        "counterBoost": 0.5
       },
       "at": [
         "Coast",
@@ -6079,7 +6087,7 @@
         ]
       },
       "effects": {
-        "attackBoost": 0.55
+        "attackBoost": 0.5
       },
       "at": [
         "Steppe",

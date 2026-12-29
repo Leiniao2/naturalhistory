@@ -107,7 +107,7 @@
     "Jungle"
    ],
    "effects": {
-    "attackBoost": 0.3
+    "attackBoost": 0.25
    },
    "why": "Air tubes fed by oxygen-rich Carboniferous swamp air powered giant, hard-hitting insects."
   },
@@ -158,9 +158,13 @@
   },
   "blood_clotting": {
    "effects": {
-    "fieldHeal": 0.05
+    "fieldHeal": 0.25
    },
-   "why": "Iconic global field heal: wounds seal anywhere"
+   "why": "Clotting seals wounds fast where rivers and open plains mean bites and hooves",
+   "at": [
+    "River",
+    "Savanna"
+   ]
   },
   "three_hearts": {
    "at": [
@@ -256,7 +260,7 @@
     "ConiferForest"
    ],
    "effects": {
-    "poisonResist": 0.6
+    "poisonResist": 1.0
    },
    "why": "A liver that breaks down toxins shrugs off the poisons of forest fungi and rot."
   },
@@ -275,7 +279,7 @@
     "Volcano"
    ],
    "effects": {
-    "poisonResist": 0.6
+    "poisonResist": 1.0
    },
    "why": "A guarded airway shrugs off volcanic fumes and ash."
   },
@@ -368,7 +372,7 @@
     "Geothermal"
    ],
    "effects": {
-    "poisonResist": 0.4
+    "poisonResist": 0.5
    },
    "why": "Peptides fend off the microbe-rich water of reefs and hot springs."
   },
@@ -404,7 +408,7 @@
     "DeepSeabed"
    ],
    "effects": {
-    "poisonResist": 0.7
+    "poisonResist": 1.0
    },
    "why": "Hagfish-style immunity copes with rotting carcasses on the deep floor."
   },
@@ -414,7 +418,7 @@
     "Savanna"
    ],
    "effects": {
-    "poisonResist": 0.7
+    "poisonResist": 1.0
    },
    "why": "Crowded waterholes spread disease and acquired immunity blunts infection there."
   },
@@ -432,7 +436,7 @@
     "Cave"
    ],
    "effects": {
-    "poisonResist": 0.6
+    "poisonResist": 1.0
    },
    "why": "Cave roosts swarm with viruses, and a remembered infection is beaten almost at once."
   },
@@ -559,7 +563,7 @@
     "Reef"
    ],
    "effects": {
-    "starveResist": 0.6
+    "starveResist": 1.0
    },
    "why": "Snails and chitons rasp algae from reef rock, barely hungry there."
   },
@@ -579,7 +583,7 @@
     "Plain"
    ],
    "effects": {
-    "starveResist": 0.6
+    "starveResist": 1.0
    },
    "why": "Gut microbes digest tough grass, so hunger barely hurts on the grassland."
   },
@@ -597,7 +601,7 @@
     "Tundra"
    ],
    "effects": {
-    "starveResist": 0.7
+    "starveResist": 1.0
    },
    "why": "Grinding stones let it live on tough, poor forage like conifer needles and tundra scrub."
   },
@@ -657,12 +661,16 @@
   },
   "diapause": {
    "effects": {
-    "disasterResist": 0.25,
+    "disasterResist": 0.5,
     "disasterHalf": [
      "Eruption"
     ]
    },
-   "why": "Global: waits out any disaster (grounded list, unplaced)"
+   "why": "Dormancy carries it through drought and deep cold",
+   "at": [
+    "Desert",
+    "Tundra"
+   ]
   },
   "haemocyanin": {
    "effects": {
@@ -798,7 +806,7 @@
     "Desert"
    ],
    "effects": {
-    "guard": 0.35
+    "guard": 0.25
    },
    "why": "Dry scales shrug off hot rock, ash and sand-scour, taking far less damage there."
   },
@@ -858,7 +866,7 @@
     "Coast"
    ],
    "effects": {
-    "guard": 0.4
+    "guard": 0.5
    },
    "why": "Wriggling down into shore sand shields it from blows."
   },
@@ -875,7 +883,7 @@
     "Reef"
    ],
    "effects": {
-    "guard": 0.35
+    "guard": 0.25
    },
    "why": "Steering and braking let reef fish dodge among the coral, taking much less damage there."
   },
@@ -884,7 +892,7 @@
     "SaltWater"
    ],
    "effects": {
-    "counterResist": 0.4
+    "counterResist": 0.5
    },
    "why": "Tooth-like scales are an abrasive hide: far less damage taken back when attacking in open sea."
   },
@@ -893,7 +901,7 @@
     "Wetland"
    ],
    "effects": {
-    "attackBoost": 0.4
+    "attackBoost": 0.5
    },
    "why": "Crocodiles and sharks never run short of teeth, so they bite much harder in marsh fights."
   },
@@ -921,7 +929,7 @@
     "ConiferForest"
    ],
    "effects": {
-    "counterBoost": 0.6
+    "counterBoost": 0.5
    },
    "why": "Stegosaur and ankylosaur tail swings punish attackers hard on open ground and in conifer woods."
   },
@@ -969,7 +977,7 @@
     "Steppe"
    ],
    "effects": {
-    "killHeal": 0.4
+    "killHeal": 0.5
    },
    "why": "A strong acid stomach turns scarce kills and old carrion into health on cold, poor ground."
   },
@@ -978,7 +986,7 @@
     "SaltWater"
    ],
    "effects": {
-    "killHeal": 0.4
+    "killHeal": 0.5
    },
    "why": "A sea shark digests big prey fast, regaining health after a kill in open water."
   },
@@ -987,7 +995,7 @@
     "Savanna"
    ],
    "effects": {
-    "killHeal": 0.4
+    "killHeal": 0.5
    },
    "why": "Canines and carnassials let savanna predators eat their kills and recover a large share of HP."
   },
@@ -1111,7 +1119,7 @@
     "Savanna"
    ],
    "effects": {
-    "breedDiscount": 0.6
+    "breedDiscount": 0.5
    },
    "why": "A calcified shell lets eggs lie safely in hot dry nests, making births there far cheaper."
   },
@@ -1140,7 +1148,7 @@
     "Karst"
    ],
    "effects": {
-    "poisonResist": 0.7
+    "poisonResist": 1.0
    },
    "why": "Antibodies from mother to young fend off the infections of crowded karst caves."
   },
@@ -1216,7 +1224,7 @@
     "Seabed"
    ],
    "effects": {
-    "guard": 0.4
+    "guard": 0.5
    },
    "why": "A hydrostatic body squeezes into sediment, taking much less damage on the bed."
   },
@@ -1225,7 +1233,7 @@
     "SaltWater"
    ],
    "effects": {
-    "guard": 0.35
+    "guard": 0.25
    },
    "why": "The stiff flexible rod lets early chordates twist away from blows in open water."
   },
@@ -1284,7 +1292,7 @@
     "FreshWater"
    ],
    "effects": {
-    "guard": 0.4
+    "guard": 0.5
    },
    "why": "Bony plates shield jawless fish in the rivers and lakes where they lived."
   },
@@ -1374,7 +1382,7 @@
     "Coast"
    ],
    "effects": {
-    "attackBoost": 0.4
+    "attackBoost": 0.5
    },
    "why": "Biting arthropod jaws hit hard on the seabed and shore where they scavenge and tear."
   },
@@ -1463,9 +1471,9 @@
   },
   "large_brain": {
    "effects": {
-    "evolveDiscount": 0.1
+    "evolveDiscount": 0.25
    },
-   "why": "The one evolveDiscount item"
+   "why": "Iconic: a big brain makes evolving cheaper everywhere"
   },
   "three_part_brain": {
    "effects": {
@@ -1622,7 +1630,7 @@
     "Steppe"
    ],
    "effects": {
-    "friendGuard": 0.35
+    "friendGuard": 0.25
    },
    "why": "Bonded herds defend each other on open ground: much less damage with a friendly group next to it."
   },
@@ -1881,7 +1889,7 @@
     "Plain"
    ],
    "effects": {
-    "guard": 0.4
+    "guard": 0.5
    },
    "why": "Skin centimetres thick shrugs off teeth and horns on open ground."
   },
@@ -1891,7 +1899,7 @@
     "Reef"
    ],
    "effects": {
-    "counterBoost": 0.6
+    "counterBoost": 0.5
    },
    "why": "Stonefish and rays sting whatever grabs them in the shallows, hurting attackers much harder."
   },
@@ -1923,7 +1931,7 @@
     "Reef"
    ],
    "effects": {
-    "attackBoost": 0.55
+    "attackBoost": 0.5
    },
    "why": "Bone-crushing jaws hit far harder on the steppe where hyenas hunt and on the reef where shells are cracked."
   }
@@ -1948,10 +1956,14 @@
   },
   "ambush_hunting": {
    "effects": {
-    "killHeal": 0.15,
+    "killHeal": 0.25,
     "counterHalf": true
    },
-   "why": "iconic lie-in-wait hunter, kept global"
+   "why": "A kill from cover in dense forest is a meal eaten in safety",
+   "at": [
+    "BroadleafForest",
+    "Jungle"
+   ]
   },
   "patch_foraging": {
    "at": [
@@ -1967,7 +1979,7 @@
     "SaltWater"
    ],
    "effects": {
-    "attackBoost": 0.4
+    "attackBoost": 0.5
    },
    "why": "Chasing prey down in open water hits much harder there."
   },
@@ -1978,7 +1990,7 @@
     "Jungle"
    ],
    "effects": {
-    "starveResist": 0.6
+    "starveResist": 1.0
    },
    "why": "Lush swamp and jungle plants keep a grazer fed even when other food is short."
   },
@@ -2073,10 +2085,14 @@
   },
   "hiding": {
    "effects": {
-    "guard": 0.1,
+    "guard": 0.25,
     "forestCloak": true
    },
-   "why": "the global guard and forestCloak"
+   "why": "Hiding in reeds and swamp thickets turns blows aside",
+   "at": [
+    "Wetland",
+    "CoalSwamp"
+   ]
   },
   "burrowing_escape": {
    "effects": {
@@ -2135,7 +2151,7 @@
     "Jungle"
    ],
    "effects": {
-    "guard": 0.35
+    "guard": 0.25
    },
    "why": "Flashed eyespots startle attackers in the forest understorey, cutting damage."
   },
@@ -2293,7 +2309,7 @@
     "Savanna"
    ],
    "effects": {
-    "homeGuard": 0.35
+    "homeGuard": 0.25
    },
    "why": "Both parents guard a ground nest on open country, taking much less damage in their own territory."
   },
@@ -2494,7 +2510,7 @@
     "Steppe"
    ],
    "effects": {
-    "friendGuard": 0.45
+    "friendGuard": 0.5
    },
    "why": "Cooperation among many on open ground shields every group with a friend beside it."
   },
@@ -2522,7 +2538,7 @@
     "Coast"
    ],
    "effects": {
-    "guard": 0.4
+    "guard": 0.5
    },
    "why": "Flared fins and gapes bluff attackers on reefs and shores."
   },
@@ -2531,7 +2547,7 @@
     "River"
    ],
    "effects": {
-    "guard": 0.4
+    "guard": 0.5
    },
    "why": "Submitting fish and crayfish settle stream rank without being badly hurt."
   },
@@ -2577,20 +2593,19 @@
     "Coast"
    ],
    "effects": {
-    "attackBoost": 0.45
+    "attackBoost": 0.5
    },
    "why": "Seals and crabs fight hardest on crowded beaches."
   },
   "dear_enemy": {
    "effects": {
-    "homeGuard": 0.35
+    "homeGuard": 0.25
    },
-   "why": "Known neighbours spare each other, so it takes far less damage in its own territory."
+   "why": "Known neighbours rarely press an attack at home"
   },
   "head_butting": {
    "effects": {
-    "mountainClimb": true,
-    "attackBoost": 0.1
+    "mountainClimb": true
    },
    "why": "rams; attack flat stat freed, kept mountainClimb"
   },
@@ -2605,7 +2620,7 @@
     "Coast"
    ],
    "effects": {
-    "killEp": 0.6
+    "killEp": 0.5
    },
    "why": "Robbing a kill's owner pays extra EP when the thief wipes out a foe on the shore."
   },
@@ -2709,7 +2724,7 @@
     "WhiteCliffs"
    ],
    "effects": {
-    "guard": 0.4
+    "guard": 0.5
    },
    "why": "Showing off from cliff tops ends disputes early: much less damage taken there."
   },
@@ -2725,7 +2740,7 @@
     "ConiferForest"
    ],
    "effects": {
-    "friendGuard": 0.35
+    "friendGuard": 0.25
    },
    "why": "Calls carry through trees, so groups take much less damage with friends next to them."
   },
@@ -2746,7 +2761,7 @@
     "FreshWater"
    ],
    "effects": {
-    "friendGuard": 0.4
+    "friendGuard": 0.5
    },
    "why": "Electric fish coordinate in murky water, taking much less damage with a friendly group beside them."
   },
@@ -2775,7 +2790,7 @@
     "Savanna"
    ],
    "effects": {
-    "friendGuard": 0.4
+    "friendGuard": 0.5
    },
    "why": "Readable faces keep a group close and calm, guarding strongly with a friend beside it."
   },
@@ -2823,16 +2838,16 @@
     "Rainforest"
    ],
    "effects": {
-    "friendGuard": 0.35
+    "friendGuard": 0.25
    },
    "why": "Silent gestures keep apes together in dense forest, so allies beside them cut damage."
   },
   "language": {
    "effects": {
-    "evolveDiscount": 0.2,
+    "evolveDiscount": 0.25,
     "tame": true
    },
-   "why": "the one evolveDiscount; domestication replaces income"
+   "why": "Iconic: teaching and language make evolving cheaper everywhere"
   },
   "light_following": {
    "effects": {
@@ -3000,7 +3015,7 @@
     "DeepSeabed"
    ],
    "effects": {
-    "homeGuard": 0.4
+    "homeGuard": 0.5
    },
    "why": "Worms in their own sea-floor tubes take far less damage."
   },
@@ -3019,7 +3034,7 @@
     "Reef"
    ],
    "effects": {
-    "homeGuard": 0.4
+    "homeGuard": 0.5
    },
    "why": "Reef builders defend their own reef fiercely."
   },
@@ -3130,7 +3145,7 @@
     "Jungle"
    ],
    "effects": {
-    "homeGuard": 0.4
+    "homeGuard": 0.5
    },
    "why": "Wasp combs hang in trees and are fiercely defended at home."
   },
@@ -3178,16 +3193,18 @@
     "Wetland"
    ],
    "effects": {
-    "homeGuard": 0.4
+    "homeGuard": 0.5
    },
    "why": "Beavers behind dams and lodges take much less damage in their own territory."
   },
   "moulting_behaviour": {
    "effects": {
-    "heal": 0.05,
-    "snowCloak": true
+    "snowCloak": true,
+    "restoreAt": [
+     "Tundra"
+    ]
    },
-   "why": "snowCloak can't be placed, so this keeps the global heal"
+   "why": "A fresh coat on the tundra: resting there restores it fully"
   },
   "basking": {
    "at": [
@@ -3252,7 +3269,7 @@
     "Plain"
    ],
    "effects": {
-    "killHeal": 0.4
+    "killHeal": 0.5
    },
    "why": "Predators lick hunting wounds clean, regaining health after a kill."
   },
@@ -3273,12 +3290,16 @@
   },
   "huddling": {
    "effects": {
-    "disasterResist": 0.2,
+    "disasterResist": 0.5,
     "disasterHalf": [
      "Blizzard"
     ]
    },
-   "why": "grounded disaster; global disasterResist"
+   "why": "Huddled bodies ride out storms and cold on open ground",
+   "at": [
+    "IceSheet",
+    "Steppe"
+   ]
   },
   "cleaning_stations": {
    "effects": {
@@ -3291,12 +3312,16 @@
   },
   "dust_bathing": {
    "effects": {
-    "poisonResist": 0.1,
+    "poisonResist": 0.25,
     "disasterHalf": [
      "Sandstorm"
     ]
    },
-   "why": "grounded disaster; global poisonResist"
+   "why": "Dust smothers parasites and irritants in dry country",
+   "at": [
+    "Desert",
+    "Oasis"
+   ]
   },
   "bathing": {
    "effects": {
@@ -3322,7 +3347,7 @@
     "ConiferForest"
    ],
    "effects": {
-    "poisonResist": 0.6
+    "poisonResist": 1.0
    },
    "why": "Formic acid from ants kills parasites on forest birds."
   },
@@ -3331,7 +3356,7 @@
     "Savanna"
    ],
    "effects": {
-    "poisonResist": 0.4
+    "poisonResist": 0.5
    },
    "why": "Fixed dung sites keep infection out of the savanna's feeding grounds."
   },
@@ -3341,7 +3366,7 @@
     "Rainforest"
    ],
    "effects": {
-    "poisonResist": 0.6
+    "poisonResist": 1.0
    },
    "why": "Eating bitter plants and clay neutralises forest toxins and parasites."
   },
