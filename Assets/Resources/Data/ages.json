@@ -7,7 +7,7 @@
       "era": "Neoproterozoic",
       "startMillionYearsAgo": 635.0,
       "endMillionYearsAgo": 538.8,
-      "turns": 20,
+      "turns": 15,
       "description": "The world thaws from the last 'snowball Earth' glaciation and the first large, complex organisms appear: the Ediacaran biota, soft-bodied fronds, discs and quilted mats living on microbial carpets on the seafloor. The land is bare rock.",
       "keyEvents": [
         "End of the Marinoan 'snowball Earth' glaciation (~635 Ma); cap carbonates cover the seafloor",
@@ -318,7 +318,7 @@
       "era": "Cenozoic",
       "startMillionYearsAgo": 2.58,
       "endMillionYearsAgo": 0,
-      "turns": 15,
+      "turns": 20,
       "description": "The ice ages. Ice sheets repeatedly advance and retreat, giant mammals roam, and humans spread across the globe.",
       "keyEvents": [
         "Glacial–interglacial cycles: every ~41,000 years, then ~100,000 years after ~1 Ma",
