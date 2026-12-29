@@ -166,16 +166,16 @@ LEGS = {  # name: (x, y, stride) -- walking: left-front and right-hind forward
 def torso(b):
     def barrel(n):
         return 1.0 + 0.06 * max(0.0, -n.z)              # sagging belly
-    b.add(oriented((0, 0.10, 0.86), (0.42, 0.76, 0.38), pitch=1, segments=28, rings=20, deform=barrel))
+    b.add(oriented((0, 0.06, 0.86), (0.43, 0.76, 0.38), pitch=3, segments=32, rings=22, deform=barrel))   # widest mid-body
     b.add(oriented((0, -0.34, 0.92), (0.38, 0.34, 0.39)))           # deep chest
     b.add(oriented((0, -0.30, 1.16), (0.17, 0.26, 0.10)))           # withers
     b.add(oriented((0, 0.14, 1.12), (0.18, 0.40, 0.08)))            # level back
-    b.add(oriented((0, 0.56, 0.90), (0.35, 0.30, 0.33)))            # rump
+    b.add(oriented((0, 0.54, 0.88), (0.30, 0.30, 0.32)))            # rump, rounding off behind (egg-shaped from above)
     b.add(oriented((0, 0.56, 1.10), (0.15, 0.17, 0.09)))            # hip bones
     b.add(oriented((0, 0.10, 0.58), (0.35, 0.56, 0.16)))            # belly
     for s in (-1, 1):
         b.add(oriented((s * 0.23, -0.40, 0.88), (0.16, 0.24, 0.30), pitch=-10))  # shoulder
-        b.add(oriented((s * 0.225, 0.58, 0.87), (0.16, 0.26, 0.30), pitch=10))    # haunch
+        b.add(oriented((s * 0.215, 0.56, 0.85), (0.15, 0.25, 0.29), pitch=10))    # haunch
 
 
 def lz(z, top):

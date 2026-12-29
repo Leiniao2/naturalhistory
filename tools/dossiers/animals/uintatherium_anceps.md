@@ -47,3 +47,18 @@ Browser in wet forest / lakeshore of the Uinta and Bridger basins.
 ## Model log
 - 2026-12-13 face rework: small eyes set in carved orbits with lids under a heavy brow, side nostrils, upper-lip roll and mouth line, cupped round ears; ossicones and sabres unchanged; face 1/0 -> 1/1, the face itself is still a plain tube between the knobs
 - 2026-12-14 face pass 2: broad flat head (snout_flat 1.2), knob rims with a dished roof between them, nasal shelf overhanging a carved nostril notch, broad upper lip, cheeks; face 1 -> 2
+- 2026-12-28 re-audit (b24). Refs now (Wikipedia article images): Uintatherium_DB (modern life
+  restoration, side three-quarter: deep barrel, low blunt knobs, canine tip showing under the
+  lip), Uintatherium_size_diagram (side silhouette: back nearly level, head carried low, belly
+  ~0.38 of height), Museum_of_Natural_History_Uintatherium (Paris mount, front three-quarter:
+  wide ribcage, straight pillar legs), Uintatherium_1886 (Marsh-era restoration with tall
+  knobs; NOT followed for knob length), Uintatherium-skull / skull diagram / Dinoceras mirabile
+  MNHN / Uintatheriin skull comparison (knob positions, canine and flange), Dinocerata
+  monograph plates. r0 scores: silhouette 0 (lumpy balls-and-tubes, narrow from above),
+  anatomy 1 (knobs as tall thin spikes), face 1.
+  Rebuilt on embolotherium_andrewsi.build_bronto (ceratotherium_simum.build_rhino) with parts:
+  three knob pairs as short blunt cones with swollen tips (parietal 0.12 long r 0.068, leaning
+  out and back; maxillary 0.085 r 0.05; nasal 0.04 r 0.03), rims along the skull roof linking
+  them, flattened ivory sabre canines (0.19 long) and a small mandibular flange; long low skull
+  0.56 pitched 24 deg; belly 0.508 / height 1.255. Tris 20344 -> 17368.
+- Data: mapHip 0.38 -> 0.40 (measured 0.405). Unverified in-game.

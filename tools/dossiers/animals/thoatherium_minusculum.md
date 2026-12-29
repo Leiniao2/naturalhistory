@@ -54,3 +54,12 @@
 - References: side = Knight 1905 heads (both animals) + AMNH T. crepidatum skull cast (lateral); front = common duiker (Sylvicapra grimmia) head-on and three-quarter faces, iNaturalist research-grade photos (living hornless-face look-alike; no head-on Thoatherium restoration found).
 - Measured on the skull/Knight: head length ~0.32 of withers height; short snout, orbit high and ~0.36-0.40 L from the poll; mandible very deep below the orbit (~0.5 L), a clear throat notch behind the jaw; nearly straight top line; blunt, slightly deep muzzle with soft lips. Knight's ears: medium, pointed, upright on the poll. Duiker front: face widest across the eyes, tapering to a small dark nose pad.
 - Model: head lofted from 9 measured cross-sections (HEAD_PROFILE in the species script, after hipparion_mediterraneum.py), widest at eye level (0.225 L half-width) and deepest at the jaw (0.32 L half-depth + jaw-angle and masseter lobes); eye at t 0.36 just under the top line; small nostril wings and comma nostrils; chin and upper lip; dark nose pad, pale chin/lips, mouth line, pale eye ring, darker brow/nasal bridge (colours inferred); cupped pointed ears 0.072 tall (replacing stick ears). Head pitch 48 deg kept; neck tip radius 0.062 -> 0.038 and the neck-base wedge shortened so the throat narrows under the jaw.
+
+## Re-audit 2026-12-28 (batch 18)
+- Refs (Wikipedia media lists): Thoatheriumknight.jpg (Knight 1905, SIDE/running), Princeton Patagonia reports plate
+  (skeleton SIDE), Thoatherium_crepidatum_skull_cast (skull SIDE), Barinasuchus size chart (silhouette); no top view.
+- Found: lower legs pin-thin (cannon radius ~0.45 of upper; skeleton metapodials ~0.55-0.6 of the radius/tibia width
+  incl. soft tissue); ears tall (0.072 m on a 0.5 m-high animal vs medium ears in Knight); eyes oversized beads.
+- Changes: leg_r (0.031, 0.031) -> (0.033, 0.034), leg_taper 0.45 -> 0.56; ears 0.072 x 0.021 -> 0.06 x 0.02; eye_r 0.017 ->
+  0.0145. Detail kept "skin" (fur bake too shaggy for a sleek small runner). Tris 11.8k (same).
+- Left: the builder's hind leg has no visible hock angle and its eye carries a thick lid cap (nh_neo_quad, shared).

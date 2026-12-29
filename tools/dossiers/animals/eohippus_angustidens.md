@@ -42,3 +42,15 @@
 
 ## Model log
 - 2026-12-14 face rework: horse face: jowls, muzzle/upper-lip mass + chin, slit nostrils at the tip (new builder nostril_style 'slit'), set eyes under a brow, cupped pointed ears 0.34; score 1 -> 2
+
+## Re-audit 2026-12-28 (model-iterate, 4 rounds)
+- References (Wikipedia media lists of Eohippus / Hyracotherium): Knight restoration (side/quarter), USNM and FMNH
+  mounts (lateral), "Escala comparativa de Hyracotherium" life restoration with cat silhouette (lateral),
+  BMNH skull plates; Przewalski's horse face photos (Commons, side + three-quarter) as the face analogue.
+- Before: thin long neck, trunk long and slim, face bent down 34 deg at the snout (convex "hammer" profile),
+  forward-facing bead eyes and round front nostril pits.
+- After: trunk 0.72 -> 0.66 long, wider (0.12 -> 0.135) and deeper; neck shorter and thicker (r 0.075 -> 0.095);
+  straight-profiled face (snout tilt 34 -> 14, whole head pitched 38 deg down); broader forehead (head_w 0.44),
+  lateral eyes at the widest point, bigger jowls, slit nostrils, re-placed upper-lip/chin; tail tuft.
+- Map: mapHip 0.45 -> 0.42; added mapLegFront 0.26 / mapLegRear 0.77 (measured on the new FBX).
+- No top view found (inferred from small artiodactyls/horses). Coat unknown (dappled brown kept).

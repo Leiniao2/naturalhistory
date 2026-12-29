@@ -62,3 +62,14 @@
   Verdict improved, 2 rounds.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): eyes raised under a supraorbital shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line.
+
+## 2026-12-28 re-audit (batch 23), 2 rounds
+- Refs (Commons via en/de Wikipedia media lists): Basilosaurus_SIZE_01.png (side silhouettes, B. cetoides and B. isis), Basilosaurus
+  cetoides.png (life restoration, three-quarter from below), B. cetoides skeleton mount (Datei_Basilosaurus_cetoides_skeleton.JPG,
+  side/three-quarter), B. isis mount (Nantes, front three-quarter), B. isis / cetoides skulls compared and B. isis muscle figure
+  (skull lateral, dorsal); Knight's 1901 painting. No top view of a body: inferred from the mounts.
+- Old: a comb of 8 equal fangs per side hanging outside the lip, 16 cm teeth (tooth_len 0.024 of 2.6 = 0.9 % of length), an eye of
+  r 0.011 (~14 cm across at 17 m), hammered "skin" bake on an archaeocete. Body profile already matched (depth 0.084 of length).
+- New: species-local heterodont_teeth() (also used by dorudon_atrox.py etc.): 3 slender spaced procumbent front teeth then 5
+  broad-based triangular cheek teeth growing toward the back, upper and lower interlocking (skulls), size 0.016; eye r 0.011 -> 0.0075;
+  quality.json detail skin -> none (smooth whale skin). 18587 -> 19007 tris. Left: flippers painted belly-pale by nh_pal_whale.

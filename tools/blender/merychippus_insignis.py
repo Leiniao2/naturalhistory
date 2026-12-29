@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+import hipparion_mediterraneum as hip  # noqa: E402  (lofted horse legs and build)
 import bmesh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
@@ -44,8 +45,8 @@ NOSE = (0.30, 0.27, 0.25)       # dark grey lips and nostril rims
 # a broad flat forehead with the orbits at its widest point (~0.42 L across), a narrow straight
 # nasal bridge, then a deeper, soft muzzle with flared nostrils and a rounded chin.
 # (t, half-width, half-depth, offset toward the forehead)
-HEAD_PROFILE = [(0.00, 0.17, 0.18, 0.00), (0.12, 0.20, 0.22, -0.03), (0.25, 0.21, 0.27, -0.09),
-                (0.36, 0.18, 0.24, -0.09), (0.48, 0.12, 0.16, -0.01), (0.62, 0.10, 0.13, 0.01),
+HEAD_PROFILE = [(0.00, 0.17, 0.18, 0.00), (0.12, 0.22, 0.24, -0.04), (0.25, 0.235, 0.295, -0.11),
+                (0.36, 0.20, 0.26, -0.10), (0.48, 0.12, 0.16, -0.01), (0.62, 0.10, 0.13, 0.01),
                 (0.76, 0.105, 0.135, 0.0), (0.86, 0.125, 0.145, -0.01), (0.95, 0.11, 0.12, 0.0),
                 (1.00, 0.07, 0.07, 0.0)]
 EYE_T, EYE_OFF = 0.27, 0.075
@@ -90,10 +91,10 @@ def horse_head(b, L, c):
     b.add(nh.ellipsoid(head_pt(L, 0.22, 0.06), (0.195 * HL, 0.20 * HL, 0.11 * HL), subdivisions=3, rotation=rot), c)
     for sx in (-1, 1):
         # masseter: the big flat cheek muscle over the round jowl
-        b.add(nh.ellipsoid(head_pt(L, 0.30, -0.13, sx * 0.12), (0.07 * HL, 0.15 * HL, 0.15 * HL), subdivisions=3,
+        b.add(nh.ellipsoid(head_pt(L, 0.29, -0.14, sx * 0.165), (0.075 * HL, 0.16 * HL, 0.16 * HL), subdivisions=3,
                            rotation=rot), c)
         # flared nostril wings on the front of the muzzle
-        b.add(nh.ellipsoid(head_pt(L, 0.90, 0.07, sx * 0.08), (0.045 * HL, 0.07 * HL, 0.06 * HL), subdivisions=3,
+        b.add(nh.ellipsoid(head_pt(L, 0.90, 0.07, sx * 0.09), (0.05 * HL, 0.07 * HL, 0.065 * HL), subdivisions=3,
                            rotation=rot), c)
     # chin and soft upper lip
     b.add(nh.ellipsoid(head_pt(L, 0.85, -0.11), (0.07 * HL, 0.08 * HL, 0.05 * HL), subdivisions=3, rotation=rot), c)
@@ -221,10 +222,10 @@ def extra(b, L):
     horse_head(b, L, c)
     # upright mane: a continuous flat crest from the poll to the withers
     pts = mane_line(L)
-    rad = [0.035] + [0.058] * (len(pts) - 2) + [0.05]
+    rad = [0.02, 0.045] + [0.06] * (len(pts) - 4) + [0.045, 0.022]
     b.add(nh.tube([tuple(p) for p in pts], rad, sides=10, scale_xy=(0.42, 1.0)), MANE)
     # no forelock (wild equid): the upright mane runs on between the ears as a short brush
-    b.add(nh.ellipsoid(head_pt(L, 0.02, 0.17), (0.014, 0.035, 0.022), rotation=head_rot(L)), MANE)
+    b.add(nh.ellipsoid(head_pt(L, 0.04, 0.15), (0.03, 0.045, 0.032), rotation=head_rot(L)), MANE)
     # flank: the thigh and stifle fold blend into the belly (no sausage thigh hanging off the rump)
     for sx in (-1, 1):
         b.add(nh.ellipsoid((sx * gy * 0.62, L.yh - 0.10, s.leg_h + gz * 0.55), (gy * 0.42, 0.20, gz * 0.75),
@@ -237,25 +238,15 @@ def extra(b, L):
 
 
 def side_toes(mb, L, surf):
-    """The two small lateral toes behind each fetlock, held off the ground."""
-    s = L.s
-    gy = s.girth[0]
-    lt = s.leg_taper
-    feet = [(-gy * 0.62, L.ys - s.stride, s.leg_r[0] * lt), (gy * 0.62, L.ys + s.stride * 0.8, s.leg_r[0] * lt),
-            (-gy * 0.62, L.yh + s.stride * 0.7 * 0.7, s.leg_r[1] * lt * 0.9),
-            (gy * 0.62, L.yh - s.stride * 0.7, s.leg_r[1] * lt * 0.9)]
-    for x, y, r in feet:
-        for sx in (-1, 1):
-            p = Vector((x + sx * r * 0.62, y + r * 0.55, r * 0.75))
-            mb.add(nh.tube([tuple(p + Vector((0, -r * 0.1, r * 0.55))), tuple(p)], [r * 0.32, r * 0.22], sides=6),
-                   q.HOOF, alpha=nh.HORN_ALPHA)
+    """The two small lateral toes behind each fetlock (the horse legs of hipparion_mediterraneum)."""
+    hip.side_toes(mb, L, surf)
 
 
 SPEC = q.Spec(
     name="MerychippusInsignis",
-    leg_f=0.68, leg_h=0.69, length=0.84, girth=(0.235, 0.23), belly=1.10,
+    leg_f=0.66, leg_h=0.67, length=0.84, girth=(0.235, 0.25), belly=1.10,
     leg_r=(0.056, 0.056), leg_taper=0.52, foot="hoof", foot_r=1.2, stride=0.15,
-    neck_len=0.54, neck_angle=41, neck_r=(0.18, 0.11),
+    neck_len=0.54, neck_angle=41, neck_r=(0.21, 0.135),
     # the builder's own head is shrunk inside the lofted horse head (horse_head); its eye ray lands
     # on the loft at EYE_T / EYE_OFF
     head_len=BUILDER_HL, head_r=(0.04, 0.05), snout_r=(0.03, 0.035), head_pitch=58, cranium=0.95, jaw=0.0,
@@ -264,8 +255,8 @@ SPEC = q.Spec(
     tail_len=0.0,
     coat=(0.62, 0.48, 0.32), dark=(0.36, 0.27, 0.18), pale=(0.86, 0.80, 0.68),
     mane_col=MANE, shag=0.0, countershade=0.55, pattern=PATTERN,
-    voxel=0.016, max_tris=4200, extra=extra, extra_details=face_details,
+    voxel=0.016, max_tris=4600, extra=extra, extra_details=face_details,
 )
 
 if __name__ == "__main__":
-    q.main(SPEC)
+    nh.run(lambda: hip.build(SPEC), SPEC.name, ground=(0.45, 0.42, 0.30), views=((35, 20), (-90, 5), (0, 10)))

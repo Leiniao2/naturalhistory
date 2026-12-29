@@ -41,3 +41,11 @@ None.
 
 ## Model log
 - 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes under a brow, masseter jowls, tapered face (snout_r 0.34/0.16) ending in a soft rounded muzzle with slit nostrils and a fused upper lip, short lip line, larger cupped pointed ears (0.34). Face 1 -> 2. Tris 12.2k -> 14.9k.
+- 2026-12-28 model-iterate (batch 28), 5 rounds. Refs (Wikipedia media): modern restoration (side, dark bg),
+  Harder (three-quarter), Knight (running side), Horsfall 1912 pair, Abel 1919 skeleton (side), AMNH mount,
+  skull (side). The head was a long narrow duck-bill tube with large slit nostrils; the skull is deep
+  (depth ~0.5 of length) with a blunt deep muzzle. Changes: head_h 0.37 -> 0.42, head_w 0.32 -> 0.34,
+  snout 0.85 -> 0.74 with deeper root/tip (0.34/0.16 -> 0.4/0.22), deeper jaw (0.22 -> 0.25), soft muzzle pad
+  moved back, nostrils 0.4 -> 0.28, eye 0.065 -> 0.075, ears shorter and rounded (0.34 point -> 0.28 round,
+  as in the modern restoration), muzzle colour closer to the coat. Tested and rejected a short "round"
+  muzzle (hippo-like notch). Tris 14902 -> ~15k.

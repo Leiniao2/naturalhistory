@@ -213,11 +213,14 @@ HOLLOW_AT = (0.19, -0.76, 1.38)    # temporal hollow above and behind the eye
 
 
 def head(b):
-    b.add(oriented((0, -0.75, 1.33), (0.225, 0.25, 0.28), pitch=-12, segments=28, rings=20))   # cranium
+    b.add(oriented((0, -0.75, 1.33), (0.255, 0.25, 0.28), pitch=-12, segments=28, rings=20))   # cranium
     b.add(oriented((0, -0.72, 1.52), (0.19, 0.19, 0.20), pitch=-28, segments=24, rings=16))    # rising crown
     b.add(oriented((0, -0.70, 1.635), (0.135, 0.12, 0.10), pitch=-30, segments=18, rings=12))   # the peak
-    b.add(oriented((0, -0.87, 1.36), (0.185, 0.10, 0.24), pitch=-28, segments=24, rings=16))   # sloping forehead
+    b.add(oriented((0, -0.87, 1.36), (0.205, 0.10, 0.24), pitch=-28, segments=24, rings=16))   # sloping forehead
     for s in (-1, 1):
+        # broad temples and cheeks: from the front the head is about twice the trunk root's width
+        # at eye level (Asian elephant face photos, Antón's restoration), not a narrow dome
+        b.add(oriented((s * 0.16, -0.80, 1.27), (0.11, 0.14, 0.17), pitch=-15, segments=20, rings=14))
         b.add(oriented((s * 0.125, -0.86, 1.13), (0.09, 0.10, 0.13), pitch=-15))           # face side into the trunk root
         b.add(smooth_tube([(s * 0.11, -0.84, 1.13), (s * 0.13, -0.90, 1.01), (s * 0.145, -0.935, 0.94)],
                           [0.088, 0.084, 0.080], steps=2, sides=16))                     # tusk sheath, round the tusk
@@ -232,7 +235,7 @@ def head(b):
     b.add(smooth_tube([(0, -1.205, 0.125), (0, -1.25, 0.15), (0, -1.285, 0.155)], [0.034, 0.026, 0.014], steps=2, sides=10))
     b.add(oriented((0, -1.215, 0.072), (0.072, 0.06, 0.026), pitch=-15, segments=16, rings=8))
     for s in (-1, 1):  # small, round, furry ears (cold adaptation), laid back against the head
-        b.add(oriented((s * 0.228, -0.65, 1.33), (0.038, 0.08, 0.095), yaw=-s * 25, roll=s * 10))
+        b.add(oriented((s * 0.255, -0.65, 1.33), (0.04, 0.085, 0.10), yaw=-s * 25, roll=s * 10))
 
 
 def snap(tree, s, at, inward=0.5):
@@ -324,7 +327,7 @@ def hair_length(p):
     legs = 0.35 + 0.65 * nh.smoothstep(0.15, 0.50, p.z)  # shorter on the lower legs
     hump = nh.smoothstep(1.35, 1.6, p.z) * 0.5           # shaggy hump and dome
     lips = nh.smoothstep(-0.80, -0.88, p.y) * nh.smoothstep(1.15, 1.04, p.z)  # tusk sheaths, lips: short
-    return (0.010 + 0.035 * low * legs + 0.02 * hump) * (0.35 + 0.65 * head) * (1.0 - 0.8 * lips)
+    return (0.010 + 0.035 * low * legs + 0.025 * hump) * (0.55 + 0.45 * head) * (1.0 - 0.8 * lips)  # shaggier dome and topknot
 
 
 def lock_pattern(p, n):
@@ -351,6 +354,11 @@ def displace(bm):
         amt = hair_length(p)
         if amt <= 0.0:
             moves[v] = Vector((0, 0, 0))
+            continue
+        td, ts = trunk_param(p)
+        if td < 0.16 and p.y < -0.95 and p.z > 0.14:  # the ringed trunk: transverse folds, ~3.5 cm apart
+            ring = nh.smoothstep(0.55, 0.95, 0.5 + 0.5 * math.sin(ts * 150.0 + noise.noise(p * 7.0) * 1.2))
+            moves[v] = -n * 0.010 * ring * nh.smoothstep(0.03, 0.12, ts)
             continue
         pat, f = lock_pattern(p, n)
         d = n * amt * (0.3 + 0.7 * pat) + FLOW * amt * 0.25 * pat

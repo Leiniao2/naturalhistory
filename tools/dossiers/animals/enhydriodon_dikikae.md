@@ -85,3 +85,10 @@ Lutra, Lontra, Pteronura photos, side/front/oblique-dorsal).
   -20-30%, muzzle raised and shortened into a wedge, nose pad and dark area ~45% smaller, cheeks raised, under-jaw
   filler, ears as crisp side parts (ear_size 0.055), eyes t 0.52->0.58, u 0.50->0.30, r 0.020->0.025, pale lower face.
   Front and side now score 2 against the photos. LOD0 18.2k -> 18.5k tris. Body unchanged.
+
+## Re-audit (2026-12-28, batch 19)
+- New refs (scratch b19/refs): iNaturalist research grade Aonyx capensis (inat_72837774 camera-trap side walking: low head carried in line with the back, arched back, short legs set into the body, thick tapering tail; inat_64535546 head-on face: whole lower face pale, broad dark nose pad, small eyes; inat_1484594 three-quarter), Pteronura brasiliensis (inat_9627105, inat_142248001 faces); Commons Enhydriodon_sivalensis_restoration (side/three-quarter swimming), Enhydriodon sivalensis cranium sketch, Enhydritherium mount.
+- r0 scores: proportions 2, silhouette 1 (legs hang off a level tube as separate pillars with ball thighs; head held up on a 30 deg neck, a step at the shoulder), anatomy 2, face 1 (nose a blurry painted smudge, pale only on a thin lip band), posture 1 (head carriage), colour 2.
+- Fixes: neck 30 -> 16 deg, 0.36 -> 0.32 long (head carried low, in line with the back as in the Aonyx walking photo); slight loin arch (hump 0.16 at +0.15 L); "muscle sheath" ellipsoids at shoulder and hip so the upper arm and thigh sit inside the body skin (no pillar legs); lower-leg taper 0.72 -> 0.62; tail thicker along its length (taper exponent 1.15 -> 0.85) and drooping more (0.16 -> 0.26); a crisp broad dark nose pad set into the muzzle; the whole lower face (lips, cheeks below the eye line, chin) pale.
+- r4: all items 2 (face 2 against the Aonyx face photos; Enhydriodon soft tissue inferred). LOD0 18540 -> 18860 tris (big animal budget). Height 0.877 < length 2.55. Unverified in-game.
+- Data: sizeCm 200 kept (no published length; estimate 2.2-2.6 m incl. tail, open question as before).

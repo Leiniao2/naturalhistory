@@ -54,3 +54,11 @@
   bigger flattened tusks moved out in front of the trunk (0.34/0.28 -> 0.42/0.32), skin noise
   0.7 -> 0.25. Verdict good; Unity showed an ambiguous image, so unverified in-game.
 - 2026-12-14 face pass: eyes set in orbits with lids under a brow (were beads), domed forehead, trunk tip turned forward-down with a disc and two nostrils, mouth line and lips, chin between the tusks, cupped round ears; face 0/1 -> 2
+- 2026-12-28 model-iterate (batch 28), 4 rounds. Refs (Wikipedia media): Nobu Tamura restoration (side),
+  P. macfaddeni skull reconstruction (Shockey & Daza 2005, side), MEF Trelew skull cast (three-quarter),
+  P. sorondoi mandible (side), Loomis 1914 head sketch (side). The head was a long narrow anteater-like cone with
+  long blade tusks; now deep and massive like the skulls: head_w 0.36 -> 0.44, head_h 0.42 -> 0.5, snout
+  0.6 -> 0.45 with thicker root (0.3/0.2 -> 0.34/0.26), deeper jaw; trunk shortened by half and thickened,
+  curling down; upper tusks 0.42 -> 0.34 and lower 0.32 -> 0.26, set under the trunk base and at the chin
+  (tips visible from front and side as in the restoration); eyes 0.045 -> 0.055; ears larger. Tris 18891 -> 18978.
+  Remaining: trunk-tip nostrils face down and are hard to see; colour inferred.

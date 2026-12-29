@@ -58,3 +58,13 @@
 - Landmarks (all three restorations agree): short, deep head (ear-to-nose : depth at the eye ~1.15-1.3, DB24); blunt, tall, squared muzzle ending in a broad dark nose pad with large nostrils facing forward-out; fleshy upper lip over a small lower lip, short mouth line (corner ~3/4 along the head); deep rounded cheeks over the massive jaw; smallish eye about mid-head under a brow ridge; upright, oval, cupped ears behind the eyes; pale face/muzzle, darker forehead.
 - Old model: long tapering horse tube (ear-to-nose : depth ~1.75) pitched 40 deg down, no nostrils, lips or mouth line, bead eyes high on the head, horn-like spike ears. Face score 0.
 - New: custom lofted head (head_len 0.48 -> 0.40 m, depth +40%, neck_len 0.40 -> 0.44 to keep the total length), ratio ~1.3; head pitch 40 -> 30 deg; masseter cheeks, zygomatic + brow ridges, nose pad, alar folds, overhanging upper lip, set-back lower lip; nostril pits and mouth crease sculpted into the fused skin; pale muzzle, dark nose pad/nostrils/mouth line; cupped oval ears (0.34 head lengths) with dark insides. The decimation now spares the face (~3k of the 17.7k fused tris). Face score 2 front and side (lips the weakest item). LOD0 18960 -> 19600 tris.
+
+## Body rework 2026-12-28 (model-iterate)
+Measured on Bogdanov DB24 (side, 40 cm bar): belly 0.36 of height mid-trunk (model was 0.26: a sagging bear
+barrel), head centre ~0.27 of height in front of the chest (model 0.09: head sat on the chest with no neck
+visible), forearm tapering strongly from elbow to a slim wrist. Changes: trunk sections raised and the belly
+ellipsoid lifted (belly 0.457 -> 0.59 m, mapHip 0.27 -> 0.34); hip raised 6 cm; neck lengthened 0.44 -> 0.68 m
+and lowered 42 -> 20 deg so the head is held forward at withers height on a visible thick neck; lower forearm
+radius 0.082 -> 0.068 m; dark mane lumps removed (read as holes). Head/face (2026-12-14 rework) kept.
+LOD0 19600 tris (hero). Left: face from the front still a little long/horse-like vs the museum models; small dark
+patches at the ear bases.

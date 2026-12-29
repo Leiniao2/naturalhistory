@@ -32,3 +32,13 @@ r0: leggy (belly clearance 0.50 of height), tail hooked down into the ground. r2
 
 ## Model log
 - 2026-12-14 face rework: large dark set eyes (eye 0.12, sink 0.3), pink nose pad + side nostrils, mouth line, cupped round ears (ear_cup 0.6); score 1 -> 2
+
+## Re-audit 2026-12-28 (model-iterate, 3 rounds)
+- References: holotype slabs (Wikipedia media list: Sinodelphys_szalayi_7, part+counterpart), no life restoration
+  on Wikipedia/Commons found; living analogues from iNaturalist research-grade: Marmosa mouse opossums
+  (side face, climbing three-quarter), Didelphis virginiana (front face).
+- Changes: eye 0.12 -> 0.145, dark eye mask (mouse-opossum pattern), ears 0.27 -> 0.36 with pink inner,
+  thinner tail held clear of the ground (tail_angle 16, curl -42), LOD0 13.3k -> 9.8k tris (max_tris 6800).
+- Map: mapHip 0.28 -> 0.21 (belly/height of the model; low, sprawling small opossum).
+- Still differs: Marmosa eyes are larger still and the head rounder; feet are simple paws (no opposable hallux);
+  coat colour unknown (grey kept). Face scored 1-2.

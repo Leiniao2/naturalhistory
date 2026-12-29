@@ -65,3 +65,13 @@
   orbit and turned up-out (t 0.34 -> 0.25, dir up 0.6 -> 0.85); eye r 0.017 -> 0.019; horn bases thinner
   (0.018/0.017 -> 0.015/0.014); ears 0.15 leaf ears. Face scores 2 front and side. LOD0 11092 -> 14196 tris.
   Verified in Unity (head shot shows the new mesh).
+
+## Horn rework 2026-12-28 (model-iterate)
+Refs (Commons thumbnails): "Hoplitomeryx matthei 1" (skull, lateral oblique), "Hoplitomeryx Gargano fauna"
+(M. Anton life head, three-quarter front), "Hoplitomeryx matthei - skull" (cast IGF 2954 V, front-oblique);
+musk deer iNaturalist photos as the living face analog.
+The five horns stood as near-parallel rods (orbital pair only ~17 deg off the midline), so from the front they
+read as a bundle of sticks. Now the orbital pair spreads ~30 deg out each side and curves back, the lateral pair
+points ~50 deg out and up, the nasal horn stands upright between them (as on the Anton head and the cast); base
+radii 0.014 -> 0.016 m. LOD0 14196 -> ~12.4k (max_tris 4400 -> 3800). Body and face unchanged (face 2026-12-14).
+Left: body still a simple smooth barrel; horn surface colour inferred (skin/keratin unknown).

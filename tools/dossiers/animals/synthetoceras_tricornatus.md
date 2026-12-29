@@ -65,3 +65,17 @@ root, nostril wings, lip lobes, chin, gape line and lip cleft; long pointed ears
 horns; eyes r 1.7 cm. Colour (inferred, Anton/paleoalberca/pronghorn): dark brown band from forehead down the nose to a
 black nose pad, pale masseter patch, cheeks and throat, white lips and chin, pale eye ring. Body, horns and proportions
 unchanged. Tris 14.06k -> 14.26k.
+
+## Round 2026-12-28 (batch re-audit, 3 rounds)
+Refs: Commons "Synthetoceras BW.jpg" (Bogdanov, front 3/4), "Synthetoceras AMNH.jpg" (male skull, 3/4),
+"Synthetoceras tricornatus.png" (paleoalberca head, side), "Synthetoceras tricornatus FLMNH.jpg" (female skull
+UF 16154, side); Anton skeletal (side) from the earlier rounds.
+- Legs were the builder's lumpy posts: replaced (in this script, monkeypatched at run time) by lean legs with
+  arm/thigh masses inside the body line, tapering forearm/gaskin, flat knee and pointed hock at ~0.4 leg height,
+  slender cannons (r 0.023 vs forearm 0.050), fetlock, pastern and two-toed hoof.
+- Rostral fork: arms 0.19 -> 0.21 long and spread ~45 deg each side (was a narrow V of near-parallel tips);
+  stem leans a little more forward (dir y -0.12 -> -0.22).
+- Postorbital horns 0.24 -> 0.34 long, r 0.027 -> 0.031, more inward curl: tall crescents as on the AMNH skull.
+- Female added (was missing although the female skull is known): --female builds SynthetocerasTricornatusFemale
+  with no rostral horn and short postorbital knobs; species.json femaleModel set.
+Left: barrel still slightly box-like from the side; ears small (builder-free custom head; Paleoalberca's are larger).

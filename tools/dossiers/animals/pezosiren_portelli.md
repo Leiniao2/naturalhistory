@@ -55,3 +55,16 @@
 
 ## Model log
 - 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): tiny set eyes with lids, nostrils high on the snout front, fleshy lip-pad lobes, short pale bristles (nh_face_post), lip line. Face 1 -> 2. Tris 14.3k -> 16.4k.
+- 2026-12-28 re-audit (10 rounds). References added: Wikipedia media (Pezosiren_clean.png side
+  skeleton, Dans l'ombre des dinosaures mount three-quarter, Eocene sirenians size chart);
+  iNaturalist research-grade Trichechus manatus photos (obs in $S refs_manatee: head-on face,
+  side swimming) as the face analogue. Skull in the side skeleton ~0.19 of total length; old
+  model head ~0.12 and box-like, joined to the neck by a step, with a flat platypus-like disc
+  at the snout tip and nostrils reading as bead eyes.
+  Changes: head_len 0.38 -> 0.48; one fleshy sirenian head (cranium, skull-to-neck fill,
+  nasal bridge with no stop, jowls, a wider bilobed upper-lip pad, chin); snout_r root
+  0.38 -> 0.36 (a wider root left a collar rim), tip 0.36 -> 0.29; nostrils as slits high on the
+  muzzle; eyes 0.035 -> 0.05, moved from the skull top to the side of the head; shoulders
+  0.80 -> 0.76 (back highest over the hips as in the mounts); tail a round tapering cone
+  (tail_bush 0.25 -> 0, was a flat paddle). Tris 16.4k -> 13.7k.
+  Data: mapLegFront 0.25 -> 0.28, mapLegRear 0.66 -> 0.68 (feet measured on new FBX).

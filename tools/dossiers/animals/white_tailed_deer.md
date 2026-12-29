@@ -25,3 +25,16 @@
   - Added `--fawn` to white_tailed_deer.py, exporting WhiteTailedDeerFawn. It is built on the doe: no antlers, slim neck. The body is shortened ×0.86 above the legs, and the head and ears are scaled ×1.32. The coat is (0.70,0.47,0.31), with white spots in four back rows and five staggered flank rows. The whole is scaled 0.5 against the buck. 18,764 tris.
   - Added as a species.json `forms` entry: share 0.25, label "fawn", mapHip inherited.
   - The spots are vertex colours, so they are blotchy rather than crisp up close; at map size they read as a spotted coat.
+
+## Rework 2026-12-28 (model-iterate)
+References: Commons "White-tailed deer.jpg" (buck, side), "White-tailed Deer, female, Costa Rica" (doe, three-quarter),
+"... goudotii male head Chingaza" (head profile), "White-tailed Deer Doe" (face front), "... nelsoni male with cattle
+egret" (walking side); iNaturalist research-grade photos (face close-ups, top-ish views).
+Measured on the buck side photo: chest-to-rump : withers ~1.05, chest floor ~0.5 of withers. Old model 0.85 and
+0.57 (short, shallow barrel on long legs). Changes: barrel and ribcage deepened (belly 0.585 -> 0.535 m) and the
+trunk stretched 0.12 m in the middle with legs, neck, head and rump moved out rigidly (lengthen_trunk), so the
+legs stay straight (also applies to the doe and fawn forms); the protruding white-disc + black-bead "cartoon"
+eyes replaced by sunk glossy dark eyes with a pale ring and lid (nh_neo_quad.set_eye), smaller preorbital gland,
+smaller brow bumps and chin, smaller nose pad. LOD0 19904 -> 13224 (buck), 12084 (doe); fawn kept at ~19k for its
+spots. mapHip 0.5 unchanged. Left: head still somewhat simplified (tube muzzle), pale lid rim reads a little
+strong; fawn spots are soft streaks.

@@ -43,11 +43,16 @@ TOOTH = (0.93, 0.89, 0.78)
 EYE_SKIN = (0.16, 0.17, 0.19)
 
 # 1.0 + 0.98 = about 2 units long. Head (snout tip to the gape's corner) about 0.38 = 19 % of length.
-dd.HALF_W = [(-1.0, 0.030), (-0.995, 0.070), (-0.985, 0.092), (-0.965, 0.108), (-0.93, 0.118), (-0.86, 0.126),
+# 2026-12-28: rounder, bullet-nosed snout in top view (LivyatanJF), was a flat front wall
+# (0.070/0.092/0.108 at y -0.995/-0.985/-0.965)
+dd.HALF_W = [(-1.0, 0.020), (-0.99, 0.054), (-0.975, 0.077), (-0.95, 0.095), (-0.91, 0.110), (-0.86, 0.124),
              (-0.76, 0.135), (-0.64, 0.146), (-0.48, 0.158), (-0.28, 0.162), (-0.05, 0.150), (0.18, 0.122),
              (0.38, 0.090), (0.55, 0.060), (0.68, 0.040), (0.76, 0.029), (0.80, 0.025)]
-dd.HALF_H_TOP = [(-1.0, 0.020), (-0.995, 0.060), (-0.985, 0.084), (-0.965, 0.100), (-0.93, 0.112), (-0.86, 0.122),
-                 (-0.76, 0.132), (-0.62, 0.148), (-0.45, 0.166), (-0.25, 0.172), (-0.02, 0.163), (0.18, 0.138),
+# 2026-12-28: the head's top line slopes down to a blunt, rounded snout (LivyatanJF, Livyatan_melvillei.jpg
+# restorations: dome highest over the eyes, not a level Physeter box); was 0.084/0.100/0.112/0.122/0.132 at
+# y -0.985..-0.76
+dd.HALF_H_TOP = [(-1.0, 0.012), (-0.99, 0.034), (-0.975, 0.050), (-0.95, 0.063), (-0.92, 0.075), (-0.86, 0.095),
+                 (-0.76, 0.120), (-0.62, 0.148), (-0.45, 0.166), (-0.25, 0.172), (-0.02, 0.163), (0.18, 0.138),
                  (0.38, 0.108), (0.55, 0.084), (0.68, 0.060), (0.76, 0.042), (0.80, 0.032)]
 # the head's underside is the palate (shallow); behind the gape's corner the throat and belly deepen
 # (face rework: the palate / mouth line now runs level to slightly rising toward the gape's corner, as in
@@ -291,7 +296,7 @@ def teeth(mb):
             x = sx * jaw_w(y) * 0.74
             root = jaw_rot(Vector((x, y, palate_z(y) - 0.010)))
             dirn = jaw_rot(Vector((x + sx * 0.2, y - 0.2, palate_z(y) + 1.0))) - jaw_rot(Vector((x, y, palate_z(y))))
-            lo.append((root, dirn, 0.040 * size, 0.0098 * size, Vector((-sx * 0.3, 0.6, 0.0))))
+            lo.append((root, dirn, 0.047 * size, 0.0108 * size, Vector((-sx * 0.3, 0.6, 0.0))))
     lower = []
     for a in lo:
         v0 = len(mb.bm.verts)

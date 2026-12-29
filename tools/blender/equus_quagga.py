@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_neo_quad as q  # noqa: E402  (set_eye / Surface helpers only)
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
 WHITE = (0.93, 0.91, 0.86)
@@ -216,9 +217,11 @@ def zebra_paint(co, n, black=None):
     # pale lower belly between the stripe ends
     if n.z < -0.7 and 0.66 < p.z < 0.7 and abs(p.x) > 0.05:
         c = nh.lerp(c, WHITE, 0.3)
-    # dark muzzle shading into the stripes
-    if p.y < -0.74:
-        c = nh.lerp(c, MUZZLE, nh.smoothstep(-0.745, -0.775, p.y))
+    # dark muzzle shading into the stripes: the nose and lips, the last ~22% of the head
+    # (2026-12-28; was only the last 4 cm along y, so the steep head showed a striped muzzle)
+    th = (p - HEAD_START).dot(HEAD_AXIS) / HEAD_L
+    if th > 0.70 and p.z > 0.85:
+        c = nh.lerp(c, MUZZLE, nh.smoothstep(0.72, 0.84, th))
     # hoof bands
     if p.z < 0.07:
         c = nh.lerp(BLACK, c, nh.smoothstep(0.045, 0.07, p.z))
@@ -531,6 +534,7 @@ def build():
     fused = decimate(fused, MAX_TRIS)
     refine_head(fused, fine)
     fused = cut_stripes(fused)
+    surf = q.Surface(fused)   # before mb.add(), which frees the bmesh
     mb = nh.MeshBuilder()
     mb.add(fused)
 
@@ -539,8 +543,9 @@ def build():
         # eye: set into the side of the head under the orbital rim, looking out and a little forward
         w_eye = head_section(EYE_T)[0] * HEAD_L
         ec = head_point(EYE_T, 0.10) + Vector((sx * (w_eye - 0.006), 0, 0))
-        mb.add(oriented(ec, (0.012, 0.021, 0.016), pitch=HEAD_PITCH, yaw=sx * 12, segments=12, rings=8), EYE)
-        mb.add(nh.ellipsoid(ec + Vector((sx * 0.010, -0.008, 0.005)), (0.0025, 0.003, 0.0025), subdivisions=1), EYE_SHINE)
+        # (2026-12-28) a glossy eye sunk into the skin with a dark lid rim, not a bead on the surface
+        ep, en = surf.hit(head_point(EYE_T, 0.10), (sx, -0.25, 0.1))
+        q.set_eye(mb, ep, en, 0.0145, (0.35, 0.33, 0.32), tuple(HEAD_AXIS), iris=(0.08, 0.05, 0.035))
         # nostrils: comma-shaped slits on the front of the muzzle
         nc = head_point(0.93, 0.08) + Vector((sx * 0.075 * HEAD_L, 0, 0))
         mb.add(oriented(nc, (0.007, 0.010, 0.017), pitch=HEAD_PITCH - 20, roll=sx * 20,
@@ -552,7 +557,7 @@ def build():
             band = nh.smoothstep(0.012, 0.0, abs(co.z - 1.34))
             c = nh.lerp(WHITE, BLACK, max(tip, band * (1.0 - inner)))
             return nh.lerp(c, nh.lerp(WHITE, (0.75, 0.70, 0.66), 0.5), inner * (1.0 - tip))
-        mb.add(cup_ear((sx * 0.05, -0.53, 1.29), 0.14, 0.045, 0.026, tilt_x=12, splay=sx * 22), ear_color)
+        mb.add(cup_ear((sx * 0.048, -0.535, 1.265), 0.155, 0.045, 0.026, tilt_x=12, splay=sx * 22), ear_color)  # base sunk 2.5 cm into the poll (it floated)
 
         for lx, ly in ((FRONT_X, -0.345), (HIND_X, 0.36)):
             hx = sx * lx * 0.96

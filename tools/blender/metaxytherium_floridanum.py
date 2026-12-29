@@ -272,8 +272,23 @@ def details(mb, tree):
         nh.eye(mb, at - nrm * 0.003, nrm, 0.010, FLANK, iris=(0.10, 0.07, 0.05), forward=(0, -1, 0))
 
 
+# Tail stock (2026-12-28): dugong photos and the Velez-Juarbe silhouettes show a deep, laterally
+# compressed peduncle (taller than wide, with soft dorsal and ventral keels) running into the fluke;
+# the tables above give a round stalk. Applied only in this species' own build(), so the
+# nh_vg_sirenian species that reuse these tables keep their shapes.
+TAIL_DEPTH = [(0.30, 1.0), (0.40, 1.08), (0.55, 1.24), (0.66, 1.40), (0.72, 1.40)]
+
+
+def _deepen_tail():
+    global HALF_H_TOP, HALF_H_BOT
+    f = lambda q: dd._interp(TAIL_DEPTH, q) if q > 0.30 else 1.0
+    HALF_H_TOP = [(q, v * f(q)) for q, v in HALF_H_TOP]
+    HALF_H_BOT = [(q, v * f(q)) for q, v in HALF_H_BOT]
+
+
 def build():
     import nh_cre_core as cc
+    _deepen_tail()
     from mathutils.bvhtree import BVHTree
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)

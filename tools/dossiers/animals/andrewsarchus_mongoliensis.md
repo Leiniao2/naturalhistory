@@ -47,3 +47,14 @@ Omnivore: carrion, bones, shellfish, tough plants (dentition).
 ## Model log
 - 2026-12-13 face rework: eyes set in carved orbits with lids under a brow, cheeks, nose pad with nostrils, long mouth line, cupped round ears; face 0/0 -> 1/1, nose pad too big/piggy against the portrait restoration
 - 2026-12-14 face pass 2: nose pad 0.8 -> 0.6 with small side nostrils (was a big pig disc), tapering muzzle (tip radius .24 -> .2, narrower), straight bridge, deep lower jaw, cheek pads, ears .14 -> .2; face 1 -> 2
+- 2026-12-28 re-audit (batch 23), 5 rounds. Refs: Wikipedia/Commons (en/de/fr media lists): AMNH holotype skull lateral (2 photos)
+  and Osborn 1924 dorsal skull plate (zygomatic width ~0.67 of length), 'Portrait of Andrewsarchus' (head side), Andrewsarchus DB
+  (Bogdanov) full-body restoration; entelodont body templates Daeodon_shoshonensis_.png (side-quarter 3D), Daeodon_shoshonensis_2.png
+  (front-quarter 3D), Daeodon skeletal CM 1594 (side), Knight entelodont, Dinohyus mount. No top view of a body: inferred from the skull
+  dorsal view and the Daeodon mounts.
+  Changes: legs were straight pillars -> longer and slimmer (shoulder 1.10 -> 1.16, hip 0.95 -> 0.99, depth 0.29 -> 0.27,
+  fore_r 0.095 -> 0.078, hind_r 0.105 -> 0.092, shin 0.62 -> 0.45) with muscle high on forearm/shank, wrist and hock knobs,
+  fetlocks and two splayed hoofed toes (species-local legs_detail); belly clearance/height 0.40 -> 0.45 (Daeodon skeletal ~0.48),
+  so species.json mapHip 0.40 -> 0.45. Head 13 % shorter (head_len 0.48 -> 0.42: head ~95 cm on the 83 cm skull, was ~110 cm),
+  neck carried lower (neck_angle 4 -> -8), zygomatic flare wider and longer. 18823 -> 18541 tris.
+  Left: the shared "skin" bake still looks pebbly (fur bake tried: streaky; hide: pebbly), body barrel still fairly tubular.

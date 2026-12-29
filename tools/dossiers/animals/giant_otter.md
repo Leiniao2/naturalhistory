@@ -18,3 +18,15 @@
 ## Model rounds (2026-12-17)
 - **r1** (16,808 tris): body plan, head and throat patch match the photos; rendered with the "fur" normal detail the coat showed vertical ribbing.
 - **r2**: rendered with the model's own quality.json detail (skin), as exported: the coat reads sleek like the photos. No geometry change needed. Passes (proportion 2, silhouette 2, anatomy 2, face 2, colour 2). Unverified in-game.
+
+## Re-audit 2026-12-28 (model-iterate, 2 rounds)
+- Refs: 16 iNaturalist research-grade *Pteronura brasiliensis* photos (obs 330767961 side on a sandbank; 28811670
+  head-on face with throat pattern; 1581482 resting on a log, side; 333467336 face 3/4; others eating in water).
+- Old: the cream patch wrapped the whole upper lip and muzzle front like a pale mask, a clean uniform bib; small
+  bead eyes on top of the skull; narrow nose pad; domed narrow head.
+- New: muzzle and upper lip stay dark, cream starts at the chin; the throat patch is ragged with dark blotches (each
+  animal's pattern unique, photos); eyes larger (r 0.011->0.0135) and moved down/out onto the upper side of the head;
+  bigger nose pad (0.024x0.015 -> 0.029x0.018); skull and muzzle broader and flatter (skull half-width
+  0.103->0.112, muzzle 0.060->0.067).
+- Helpers imported by puijila_darwini.py (oriented, Surface) unchanged.
+- LOD0 16808 -> 16776 tris. Unverified in-game.

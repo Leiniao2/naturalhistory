@@ -26,7 +26,7 @@ from mathutils import Vector  # noqa: E402
 
 SPEC = w.Spec(
     name="RodhocetusKasranii",
-    length=2.0, flat=0.95, head_end=0.18, teeth=7, tooth_len=0.02,
+    length=2.0, flat=0.95, head_end=0.18, teeth=0, tooth_len=0.02,   # teeth: bc.heterodont_teeth
     profile=((0.0, 0.014), (0.07, 0.04), (0.16, 0.08), (0.24, 0.1), (0.4, 0.15), (0.6, 0.13), (0.8, 0.085),
              (0.92, 0.055), (1.0, 0.025)),   # long muscular tail, no fluke (Gingerich et al. 2001)
     flipper=(0.3, 0.0, 0.045), hind=(0.6, 0.0, 0.0),      # limbs built in limbs() below
@@ -75,7 +75,7 @@ def limbs(b, s):
 # gape; a deep lower jaw at the back; Rodhocetus, still amphibious, keeps small external ears.
 FACE = dict(
     drop=[((0.067, -0.6965, 0.048), 0.03)],
-    eye=dict(at=(0.055, -0.70, 0.085), out=(1, -0.1, 0.55), r=0.013, sink=0.45, lid=0.2, brow=0.55, bulge=0.1,
+    eye=dict(at=(0.055, -0.70, 0.085), out=(1, -0.1, 0.55), r=0.011, sink=0.45, lid=0.2, brow=0.55, bulge=0.1,
              iris=(0.12, 0.09, 0.06), skin=(0.30, 0.28, 0.25)),
     sculpt=[((0.0, -0.76, 0.11), (0.045, 0.1, 0.035), 0.006, (0, 0, 1)),       # forehead
             ((0.03, -0.88, 0.03), (0.018, 0.08, 0.03), -0.004, (1, 0, 0)),     # narrow rostrum
@@ -88,5 +88,41 @@ FACE = dict(
 )
 fp.hook(FACE)
 
+
+def limb_colour(obj, s=SPEC, col=(0.29, 0.27, 0.23)):
+    """nh_pal_whale paints by height on the trunk, so the hanging limbs came out belly-pale; in the
+    restorations they are dark like the flanks. Repaint every vertex well outside the trunk's
+    profile (the limbs and paddles) with a darker flank colour."""
+    import bmesh
+    me = obj.data
+    vs = me.vertices
+    top = max(v.co.z for v in vs)
+    dz = top - max(w.axis(s, i / 200).z + w.radius(s, i / 200) for i in range(201))   # pivot shift
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    lay = fp._col_layer(bm)
+    for v in bm.verts:
+        t = max(0.0, min(1.0, (v.co.y + s.length / 2) / s.length))
+        c = w.axis(s, t)
+        r = max(w.radius(s, t), 1e-3)
+        d = ((v.co.x / s.flat) ** 2 + (v.co.z - dz - c.z) ** 2) ** 0.5
+        k = nh.smoothstep(1.08, 1.3, d / r)
+        if k <= 0:
+            continue
+        for l in v.link_loops:
+            c0 = l[lay]
+            l[lay] = (*nh.lerp(c0[:3], col, k), c0[3])
+    bm.to_mesh(me)
+    bm.free()
+    return obj
+
+
 if __name__ == "__main__":
+    import basilosaurus_cetoides as bc
+    _orig = nh.run
+    _nh_run = lambda build, name, **kw: _orig(lambda: limb_colour(build()), name, **kw)  # noqa: E731
+    nh.run = _nh_run
+    # heterodont teeth (Gingerich et al. 2001 skull; protocetid skulls): spaced conical front teeth,
+    # triangular cheek teeth, upper and lower interlocking
+    bc.teeth_hook(FACE["lip"]["path"], n_front=3, n_cheek=4, size=0.017)
     w.main(SPEC, extra=limbs)

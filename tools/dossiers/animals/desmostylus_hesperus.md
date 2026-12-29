@@ -58,3 +58,14 @@
 - References: N. Tamura 2021 restoration (side/three-quarter flesh head), Desmostylus skulls (lateral; NMNS Tokyo mounts front-quarter), Desmostylus skeletal diagram (Commons); no head-on life restoration found, so the front face uses the hippo (the usual flesh analogue in restorations; no close living relative) for flesh only.
 - Landmarks: long, deep head (~1/4 body length) with closed jaws ~0.55 as deep as long; low flat-topped cranium; very wide, deep zygomatic arches behind/below the eyes; small eyes set high under a brow ridge at ~1/3 of head length; rostrum narrowest at ~2/3 and flaring into a broad, blunt, fleshy muzzle; nostrils on top near the tip; heavy upper-lip pads over a deep, spoon-shaped mandible; long mouth line; short procumbent tusks in both jaws; small rounded ears.
 - Face rework (2026-12-14): head rebuilt in the species script as one egg-section loft (cranium, rostrum, muzzle, mandible) + zygomas, brows, cheeks, throat, lip pads, ears, a lip-edge ridge and a crisp mouth crease; nostril slits on top; upper tusks shortened 0.12 -> 0.085. Replaces the tube snout with a big round knob, the separate plank jaw and the bead eyes without brows. LOD0 13123 -> 13635 tris.
+
+## Rework 2026-12-28 (model-iterate)
+Refs (Commons thumbnails): "Desmostylus 3 NT" (N. Tamura 2021 life restoration, three-quarter side),
+"Desmostylus ROM" (upright mount, front three-quarter), "Desmostylus Skull" (D. japonicus holotype skull),
+"Desmostylus BW" (older sprawling restoration, not followed), "Desmostylus hesperus" (teeth plate). Living analog
+for skin/face: hippopotamus (iNaturalist photos).
+Changes: legs lengthened (leg_f/leg_h 0.27/0.29 -> 0.37/0.39 m) so the animal stands as on the ROM mount and
+Tamura's restoration (more upright limbs, Matsui 2017) instead of a belly-dragging hippo (belly 0.20 -> 0.30 m,
+mapHip 0.22 -> 0.28); head pitched down 12 -> 26 deg with a slightly longer, raised neck, and the muzzle
+deepened (rows t 0.68-1.02 +8-25 mm on top) so it is a deep, blunt, drooping snout rather than a flat duck-bill;
+brow raised, eye r 16 -> 19 mm. LOD0 13635 tris unchanged. Colour inferred (dark grey vs Tamura's pale grey).

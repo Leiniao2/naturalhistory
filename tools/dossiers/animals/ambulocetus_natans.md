@@ -48,3 +48,12 @@ Carnivore; brackish/fresh/salt water (isotopes: drank both).
 ## Model log
 - 2026-12-14 face rework: tooth row (9 per side) replaces the two tusks, set eyes 0.095 high under a strong brow, long gape, slit nostrils; head narrowed (head_w 0.32 -> 0.27, snout_r 0.23/0.14 -> 0.22/0.12); front view still reads broad; score 0 -> 1-2
 - 2026-12-14 face rework 2: narrowed skull and snout for the front view (head_w 0.27->0.23, snout_r 0.21/0.11, snout_flat 0.7, carnivore wedge muzzle), eyes raised (z 0.28, eye_fwd 0.2). Face 1.5 -> 2. Tris 15.3k.
+- 2026-12-28 re-audit (batch 23), 4 rounds. Refs (Commons via en/de Wikipedia media lists): AmbulocetusNatansPisa.JPG (mounted
+  skeleton, side - thorax depth ~0.13 of total length, skull ~0.27), Ambulocetidae_-_Ambulocetus.JPG (mount, front three-quarter),
+  WhaleEvolutionPisa (skull, lateral: snout deep at the base, big conical teeth ~1/4 of snout depth), Ambulocetus_new_NT_small.jpg
+  (N. Tamura restoration, three-quarter), Ambulocetus_size.png (silhouette, side). No top view: inferred from the mount.
+  Old: trunk a thin sausage (depth ~0.07 of length, half the skeleton's), stub legs, tiny teeth.
+  Changes: depth 0.15 -> 0.21, belly 1.05 -> 1.08, shoulder/hip 0.40/0.44 -> 0.60/0.63 (legs show, belly clearance/height
+  0.29 -> 0.32 so mapHip 0.29 -> 0.32), fore_r/hind_r 0.052/0.064 -> 0.060/0.074, tail 0.90 -> 0.82 long, head larger
+  (head_len 0.34 -> 0.36, head_h 0.27 -> 0.31, snout root/tip radius 0.21/0.11 -> 0.30/0.12), teeth 0.05 -> 0.12 head units.
+  15311 -> 15283 tris. Left: snout still a fairly even tube; front feet are plain pads (nh_pal_quad "web").

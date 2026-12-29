@@ -71,3 +71,16 @@ Bone-cracking premolars; coprolites known (Orce). Savanna/steppe of Africa, Euro
   looking forward-out; big round-topped cupped ears (0.15 m) set wide on the crown, pale inside with dark rims; black
   rhinarium with nostrils set 1 cm into the muzzle; dark lip line round the front to the gape; dark face from t 0.50; pale
   underside kept off the head (throat only). Body unchanged. LOD0 12630 -> 18784 tris.
+
+## Re-audit 2026-12-28 (batch 18)
+- Refs (Wikipedia media lists of Pachycrocuta and Spotted hyena; iNaturalist research-grade Crocuta photos):
+  Pachycrocuta_NT.jpg (N. Tamura restoration, SIDE), Musee_Crozatier_Pachycrocuta.jpg (skull SIDE),
+  Walking_Spotted_Hyena_Luangwa (SIDE), Spotted_hyena_Crocuta_crocuta.jpg (3-4 side), Spotted_Hyaena female close up
+  (FACE 3-4 front), SpotHyaenaSkelLyd1.png (skeleton side), iNat Crocuta set (front, top-ish).
+- Found: muzzle still too long and narrow from the front (muzzle/cheek width ~0.45 vs ~0.55 in Crocuta face photos);
+  eyes big black almond blobs; ears oversized (0.15 m on a 1 m animal vs ~0.12 scaled from Crocuta); rhinarium ball stuck
+  out; baked "skin" detail read as warts.
+- Changes: MZ 0.85 -> 0.76 (shorter muzzle), muzzle rows widened up to +20% toward the nose, eye_r 0.025 -> 0.021 with a
+  smaller dark almond, ears 0.15 x 0.064 -> 0.125 x 0.058, rhinarium set 7 mm deeper; detail skin -> fur. Tris 18.8k (same).
+- Verdict improved: face now reads as hyena from the front; the crown is still narrower than Crocuta's and the body is
+  unchanged (proportions were already checked against Anton's skeletal).

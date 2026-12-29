@@ -44,3 +44,15 @@
 
 ## Model log
 - 2026-12-13 face rework: nh_pal_quad primate face (flat facial plate, short projecting muzzle, chin), eyes set in carved forward orbits with lid caps and rim under a supraorbital bar, small close forward nostrils, lip roll + mouth line, bare pinkish face, cupped C-shaped ears low on the head; face 0/0 -> 2/2; tris 8.6k -> 12.7k
+
+## Model iterate 2026-12-28 (b27 re-audit)
+- Refs (Wikipedia media list): Tamura "Aegyptopithecus NT" (side life restoration), UMMNH skull cast
+  (three-quarter: long projecting muzzle, big forward orbits), AMNH skulls (lateral); iNaturalist
+  Alouatta palliata research-grade photo (howler face, living size analogue).
+- r0 scored face 1: goggle eyes (0.105) on a short flat muzzle; thin rope tail; stilt legs (belly
+  clearance 0.52 vs Tamura ~0.4).
+- r1-r2: muzzle more prognathic (snout 0.44 -> 0.55), eyes 0.105 -> 0.09 sunk deeper under the brow bar
+  with heavier lids, darker face skin; furred tail (r 0.032 -> 0.042, bush 0.45); legs shorter
+  (shoulder/hip 0.60 -> 0.56/0.57), trunk 0.50 -> 0.52 long. mapHip 0.52 -> 0.47 (measured belly/height).
+  Tris 12.7k -> 12.5k. Unverified in-game.
+- Still differs: bare face colour covers the whole head front (builder paints a round face disc).

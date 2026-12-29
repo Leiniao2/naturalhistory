@@ -59,3 +59,8 @@
   legs, smooth shoulder/haunch-to-leg fill (no knee groove), smaller ears, tufted tail, voxel
   0.016 -> 0.012. Tris 15.4k -> 20.4k. Verdict improved, 2 rounds.
 - 2026-12-14 face pass: Paraceratherium face ported (set eyes with lids, nasal overhang + notch + set-back nostrils, hooked upper lip, lower lip, cheeks, cupped ears); max_tris 20000 -> 16000; face 0/1 -> 2
+- 2026-12-28 model-iterate (batch 28), 2 rounds (shares the Paraceratherium fixes). Refs: Wikipedia media
+  (mandible drawing, side; NNHM tooth) - no skeleton or life restoration of Urtinotherium exists, so the body
+  stays inferred from Paraceratherium (Bogdanov restoration, skulls). Changes as in Paraceratherium:
+  head_len 0.34 -> 0.40, columnar feet (foot_r 0.092 -> 0.076), slit nostrils instead of bead nostrils.
+  Tris 19954 -> ~20.4k.

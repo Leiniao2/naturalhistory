@@ -60,3 +60,17 @@
 
 ## Model log
 - 2026-12-14 face rework: set eyes + brow, canine flews and upper lip, pig nose disc with slit nostrils, upper canine re-rooted so it no longer pokes through the snout top and its tip shows (0.3), muzzle hump flattened (sculpt), cupped pointed ears 0.28; score 1 -> 2
+
+## Re-audit 2026-12-28 (model-iterate, 7 rounds)
+- References re-fetched (Wikipedia media list): Horsfall restoration (side), 1894 Am. J. Sci. skeleton plate
+  (lateral), A. mortoni skull (lateral), skull fragments plate, Royal Tyrrell TMP 2019.003.0004 mount (lateral, running).
+  Measured on the 1894 skeleton: snout-rump / withers height ~2.0; shoulder-to-hip ~1.0 x withers height;
+  skull ~0.47 x withers height (~0.24 of body length); ribcage floor ~0.5 of withers height (long cursorial legs).
+- Before: trunk too deep (belly clearance 0.37 vs ~0.5), trunk too short (0.8 vs ~1.0 x shoulder), head ~0.65 x height
+  (blunt hippo-like bulb snout), flanges small, fore legs plain posts.
+- After: trunk 0.95 long / depth 0.23 (clearance 0.46), head_len 0.44 -> 0.38 as a straight-topped wedge
+  ("carnivore" muzzle, laterally narrow, deep canine region), bigger hanging jugal flanges under the eyes,
+  low chin knobs, deep lower jaw and masseter, larger upper canine; elbow / forearm muscle and carpal knobs.
+- Map fields: mapLegFront 0.44 -> 0.37 (measured on the new FBX), mapLegRear 0.85, mapHip 0.45 unchanged.
+- No top view found; width inferred from mounts and wild boar. Coat colour unknown (kept dark brown).
+- Still differs: smooth (no bristle geometry), body still somewhat tube-like from above.

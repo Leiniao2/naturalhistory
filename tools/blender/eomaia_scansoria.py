@@ -76,9 +76,9 @@ def fur_displace(co, n):
 def body_parts():
     h = HEAD
     parts = [
-        nh.uv_ellipsoid((0, -0.085, 0.074), (0.044, 0.074, 0.046), 22, 14),       # chest
-        nh.uv_ellipsoid((0, 0.025, 0.083), (0.052, 0.092, 0.052), 24, 16),        # slender, arched body
-        nh.uv_ellipsoid((0, 0.11, 0.074), (0.048, 0.056, 0.046), 20, 12),         # hips
+        nh.uv_ellipsoid((0, -0.085, 0.074), (0.049, 0.074, 0.051), 22, 14),       # chest
+        nh.uv_ellipsoid((0, 0.025, 0.083), (0.060, 0.094, 0.060), 24, 16),        # arched body, plump in dense fur (fossil halo)
+        nh.uv_ellipsoid((0, 0.11, 0.074), (0.054, 0.058, 0.052), 20, 12),         # hips
         nh.tube([(0, -0.11, 0.078), (0, -0.155, 0.088), h + Vector((0, 0.028, 0))], [0.037, 0.032, 0.030], sides=16),
         nh.uv_ellipsoid(h, (0.035, 0.043, 0.030), 20, 12),                        # small, broad-backed skull
         nh.tube([h + Vector((0, -0.020, -0.004)), h + Vector((0, -0.048, -0.011)), h + Vector((0, -0.072, -0.017)),
@@ -204,7 +204,7 @@ FACE = dict(
     paint=[((0.0, -0.292, 0.078), (0.0075, 0.0055, 0.0065), (0.60, 0.36, 0.34)),
            ((0.0, -0.260, 0.073), (0.017, 0.032, 0.0055), BELLY, 0.6)],
     whiskers=[dict(at=(0.011, -0.270, 0.080), n=5, length=0.046, r=0.0006, col=WHISKER, fan=0.8, droop=0.15)],
-    ears=[dict(base=(0.022, -0.188, 0.118), up=(0.45, 0.35, 1), open=(1, -0.6, 0.15), length=0.024, width=0.0155,
+    ears=[dict(base=(0.022, -0.188, 0.118), up=(0.45, 0.35, 1), open=(1, -0.6, 0.15), length=0.020, width=0.0140,
                cup=0.55, shape="round", coat=EAR, inner=EAR_INNER)],
 )
 fp.hook(FACE)

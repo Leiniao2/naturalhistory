@@ -42,12 +42,12 @@ def pacarana_spots(co, n, c, s):
     phi = math.atan2(co.z - zc, abs(co.x) + 1e-4)   # 0 = mid-flank, pi/2 = spine
     gz = s.girth[1]
     k = 0.0
-    for row, a0 in enumerate((1.30, 0.88, 0.45)):
-        step = 0.12 + 0.012 * row
+    for row, a0 in enumerate((1.30, 0.92, 0.55, 0.18)):
+        step = 0.10 + 0.01 * row
         off = 0.5 * step * (row % 2) + (0.02 if co.x > 0 else 0.0)
         cell = round((co.y - off) / step)
         jit = 0.25 * step * math.sin(cell * 12.9898 + row * 4.1)
-        dy = (co.y - off - cell * step - jit) / (0.07 + 0.04 * (cell % 2))   # some dashes longer
+        dy = (co.y - off - cell * step - jit) / (0.036 + 0.018 * (cell % 2))   # round spots, a few short dashes
         dv = (phi - a0) * gz * 1.4 / 0.032
         k = max(k, 1.0 - nh.smoothstep(0.35, 1.0, math.sqrt(dy * dy + dv * dv)))
     fade = nh.smoothstep(L.ys - 0.08, L.ys + 0.12, co.y) * (1 - nh.smoothstep(L.yh + 0.10, L.yh + 0.25, co.y))
@@ -154,9 +154,9 @@ def rodent_extra(b, L):
     m = (L.neck0 + L.head0) * 0.5
     b.add(nh.ellipsoid((0, m.y, m.z - 0.03), (gy * 0.80, s.neck_len * 0.9, gz * 0.68)), c)
     # withers: fill the dip between the shoulders and the neck so the back line runs smoothly down into the head
-    b.add(nh.ellipsoid((0, L.ys - gy * 0.15, L.zf + gz * 0.40), (gy * 0.85, s.length * 0.28, gz * 0.70)), c)
+    b.add(nh.ellipsoid((0, L.ys - gy * 0.05, L.zf + gz * 0.22), (gy * 0.88, s.length * 0.30, gz * 0.72)), c)
     # loins and rump: one long arch peaking just in front of the hips, sloping down to the tail
-    b.add(nh.ellipsoid((0, L.yh - s.length * 0.22, L.zh + gz * 0.40), (gy * 0.92, s.length * 0.48, gz * 0.85)), c)
+    b.add(nh.ellipsoid((0, L.yh - s.length * 0.30, L.zh + gz * 0.34), (gy * 0.94, s.length * 0.62, gz * 0.86)), c)
     b.add(nh.ellipsoid((0, L.yh + gy * 0.25, L.zh + gz * 0.05), (gy * 0.88, gy * 0.75, gz * 0.95)), c)  # rounded haunch
     b.add(nh.ellipsoid((0, 0.05, L.axis_z(0.05) - gz * 0.10), (gy * 1.08, s.length * 0.42, gz * 0.95)), c)  # barrel
 
@@ -208,18 +208,18 @@ def nostrils(mb, L, surf):
 
 SPEC = q.Spec(
     name="JosephoartigasiaMonesi",
-    leg_f=0.29, leg_h=0.37, length=0.90, girth=(0.30, 0.33), belly=1.05,
+    leg_f=0.29, leg_h=0.37, length=0.90, girth=(0.34, 0.34), belly=1.05,
     hump=0.0, hump_y=0.22,
     leg_r=(0.068, 0.082), leg_taper=0.72, foot="plantigrade", foot_r=1.1, stride=0.09,
-    neck_len=0.17, neck_angle=-20, neck_r=(0.19, 0.18),
-    head_len=0.52, head_r=(0.175, 0.18), snout_r=(0.135, 0.14), head_pitch=8, jaw=1.25, cranium=1.0,
+    neck_len=0.20, neck_angle=-36, neck_r=(0.19, 0.18),
+    head_len=0.52, head_r=(0.175, 0.18), snout_r=(0.135, 0.14), head_pitch=14, jaw=1.25, cranium=1.0,
     eye_t=EYE_T, eye_u=0.44, eye_r=0.019,
     ears="round", ear_size=0.065,
     tail_len=0.42, tail_r=0.062, tail_droop=0.45,
     tusks=[dict(t=0.945, s=sx * 0.030, u=-0.105, dir=(0, -0.22, -1), len=0.036, r=0.016, tip=0.013, bend=(0, 0.15, 0),
                 flat=0.55, color=(0.82, 0.42, 0.12), tip_color=(0.90, 0.58, 0.24)) for sx in (-1, 1)],
     coat=(0.36, 0.27, 0.19), dark=(0.20, 0.15, 0.11), pale=(0.58, 0.49, 0.38), skin=(0.17, 0.13, 0.10),
-    countershade=0.5, pattern=coat_and_face, shag=0.008, voxel=0.02, max_tris=7200,
+    countershade=0.5, pattern=coat_and_face, shag=0.0015, voxel=0.02, max_tris=7200,
     extra=rodent_extra, extra_details=nostrils,
 )
 

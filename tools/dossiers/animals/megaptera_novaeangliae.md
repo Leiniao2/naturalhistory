@@ -98,3 +98,12 @@ fused surface by ray cast, paler mottled-slate lower jaw under a dark lip line, 
 white/grooves start below the jaws; lighter custom eye. Body, flippers, flukes unchanged.
 LOD0 18398 -> 19916 tris (body decimate 12000 -> 11200 to fit). Unverified in-game (editor had not
 reimported the FBX).
+
+## Re-audit (2026-12-28, b13)
+- References: Commons refs_hump (b13 scratchpad): 01/02 Moorea underwater side (adult and calf), 03 breach
+  (front-3q), 04-08 Eyjafjordur dives (back, flukes from behind).
+- Differences found: flippers held almost horizontal (droop 16 deg), so from the side they read as thin white sticks,
+  where the photos show the long, broad, scalloped blades hanging down and back at ~40-50 deg; tubercles read as
+  rivets (bead radius 8.5 mm, half sunk); body near jet black (0.07) where photos show dark grey with paler mottles.
+- Changes: flipper droop 16 -> 42 deg, sweep 0.50 -> 0.45; tubercles 28% smaller and sunk deeper (rivet look gone);
+  BLACK 0.07 -> 0.12, SLATE 0.16 -> 0.24. 19.9k tris (unchanged). Unverified in-game.

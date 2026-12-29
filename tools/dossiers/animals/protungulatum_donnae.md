@@ -19,3 +19,16 @@
 
 ## Model log
 - 2026-12-14 face rework: large dark set eyes 0.11, nose pad + side nostrils, soft mouth line, cupped round ears; score 1 -> 2
+- 2026-12-28 re-audit (b24). Refs: Wikipedia article images - Protungulatum.png (modern life
+  restoration, side: stocky arch-backed body, short legs, long tapering pointed snout, small
+  round ears, a thick tail ~body length curving up, grey-brown with a pale cheek/throat),
+  Protungulatum_donnae (USNM PAL 442607 jaw), Willow Creek jaw; iNaturalist Tupaia
+  research-grade obs (living small-mammal face analogue: pointed snout, round ears). The animal is
+  known almost only from teeth and jaws; body and face follow the restoration (inferred).
+  r0 scores: silhouette 1 (low rat body, tail longer than the body), anatomy 1, face 1.
+  Rebuilt by subclassing phenacodus_primaevus.Phenacodus (nh_loft_ungulate lofted body):
+  trunk widened x1.15 and arched (+0.04 at mid-back), legs shortened (lower warp 0.11: belly
+  0.168 / height 0.569 = 0.30), long tapering pointed head (0.22, pitch 24), small round ears,
+  paws with five claws instead of hooves, thick tail (r 0.062 -> 0.008) curving up; pale
+  cheeks and throat. Tris 13115 -> 12632. detail skin -> fur.
+- Data: mapHip 0.34 -> 0.30 (measured). Unverified in-game.

@@ -41,7 +41,7 @@ SPEC = st.Spec(
     sabre=0.25, sabre_depth=0.022, sabre_flat=0.36,
     tail=((0, 0.0, 0.0), (0, 0.17, -0.08), (0, 0.33, -0.20), (0, 0.46, -0.33), (0, 0.55, -0.42)),
     tail_r=(0.075, 0.06, 0.047, 0.035, 0.022),
-    coat=(0.47, 0.40, 0.33), coat_dark=(0.30, 0.25, 0.20), pale=(0.76, 0.70, 0.62),
+    coat=(0.45, 0.36, 0.28), coat_dark=(0.29, 0.22, 0.17), pale=(0.76, 0.70, 0.62),
     spot=(0.21, 0.17, 0.13), spots=0.0, tail_tip=0.3,
     max_tris=18300,            # leaves room for the ear, eye and sabre details under ~20k
 )
@@ -91,10 +91,10 @@ def head(b, L):
     b.add(nh.ellipsoid(h(0, 0.00, 0.040), (0.058, 0.10, 0.062)), c)                        # high forehead / canine roots
     # tall, narrow rostrum: dorsal line gently convex, falling to the nose
     b.add(nh.tube([h(0, 0.0, 0.020), h(0, -0.08, 0.012), h(0, -0.15, -0.008), h(0, -0.198, -0.030)],
-                  [0.090, 0.084, 0.070, 0.052], sides=18, scale_xy=(0.62, 1.0)), c)
+                  [0.090, 0.084, 0.070, 0.052], sides=18, scale_xy=(0.76, 1.0)), c)
     for sx in (-1, 1):
         b.add(nh.ellipsoid(h(sx * 0.034, -0.085, 0.012), (0.030, 0.085, 0.052)), c)       # canine-root swelling
-        b.add(nh.ellipsoid(h(sx * 0.066, 0.000, -0.045), (0.046, 0.095, 0.056)), c)       # wide cheek (zygoma)
+        b.add(nh.ellipsoid(h(sx * 0.074, 0.000, -0.045), (0.052, 0.095, 0.058)), c)       # wide cheek (zygoma)
         b.add(nh.ellipsoid(h(sx * 0.062, -0.040, 0.022), (0.030, 0.036, 0.030)), c)       # protruding orbit
         b.add(nh.ellipsoid(h(sx * 0.050, -0.010, -0.072), (0.040, 0.065, 0.042)), c)      # masseter behind the gape
         b.add(nh.ellipsoid(h(sx * 0.044, -0.085, -0.028), (0.034, 0.075, 0.045)), c)      # fills under the orbit
@@ -102,7 +102,7 @@ def head(b, L):
         b.add(nh.tube([h(sx * 0.050, -0.03, -0.072), h(sx * 0.044, -0.11, -0.072), h(sx * 0.034, -0.175, -0.062)],
                       [0.030, 0.034, 0.030], sides=12), c)
     b.add(nh.ellipsoid(h(0, -0.085, -0.055), (0.056, 0.125, 0.050)), c)                   # maxilla: fills lips to rostrum
-    b.add(nh.ellipsoid(h(0, -0.202, -0.032), (0.044, 0.034, 0.038)), c)                   # nose pad
+    b.add(nh.ellipsoid(h(0, -0.196, -0.032), (0.048, 0.028, 0.035)), c)                   # nose pad (broad, not a ball)
     b.add(nh.ellipsoid(h(0, -0.180, -0.070), (0.034, 0.030, 0.026)), c)                   # upper lip under the nose
     # slender lower jaw
     b.add(nh.tube([h(0, 0.06, -0.080), h(0, -0.05, -0.100), h(0, -0.14, -0.108)], [0.052, 0.040, 0.036],
@@ -192,13 +192,13 @@ def details(mb, L, surf, eyes, normals):
     for i, sx in enumerate((-1, 1)):
         e = eyes[i]
         look = (normals[i] * 0.75 + Vector((sx * 0.1, -0.45, 0.08))).normalized()
-        mb.add(nh.ellipsoid(tuple(e - look * 0.0150 * k), (0.019 * k, 0.019 * k, 0.0145 * k), subdivisions=2),
+        mb.add(nh.ellipsoid(tuple(e - look * 0.019 * k), (0.0225 * k, 0.0225 * k, 0.017 * k), subdivisions=2),
                IRIS)
-        mb.add(nh.ellipsoid(tuple(e - look * 0.0035 * k), (0.0075 * k, 0.0075 * k, 0.0075 * k), subdivisions=2),
+        mb.add(nh.ellipsoid(tuple(e - look * 0.006 * k), (0.009 * k, 0.009 * k, 0.009 * k), subdivisions=2),
                st.PUPIL)
         # rounded, cupped ears high at the back corners of the skull, opening forward and out
-        mb.add(cup_ear(h(sx * 0.066, 0.078, 0.074), (sx * 0.55, -1.0, 0.12),
-                       (0.037 * k, 0.015 * k, 0.044 * k)),
+        mb.add(cup_ear(h(sx * 0.068, 0.078, 0.066), (sx * 0.55, -1.0, 0.12),
+                       (0.029 * k, 0.012 * k, 0.033 * k)),   # small and rounded (3D restoration)
                lambda co, n, sx=sx: EAR_IN if n.y < -0.35 and n.x * sx < 0.75 else nh.lerp(s.coat, s.coat_dark, 0.35))
         for j in range(3):
             a = math.radians(-12 + j * 12)

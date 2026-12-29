@@ -68,3 +68,15 @@
 
 ## 11. Data problems
 - None clear-cut. Description ("largest dog", ~170 kg, bone-crushing borophagine, horses/camels) is consistent.
+
+## Body rework 2026-12-28 (model-iterate)
+Refs re-fetched (Commons thumbnails): Epicyon_haydeni_3 (side restoration), Epicyon_haydeni_skeleton (white
+background, side), Epicyon_saevus_FLMNH (skull lateral), Crocuta_crocuta_-_front (front analog).
+The head (SKULL/JAW lofts, ears, nose, canines) was already good and is kept. The body was nh_neo_quad's generic
+sausage trunk with columnar legs and a separate tube neck (silhouette 1, anatomy 1). Now on the canid kit from
+canis_lupus.py (install(P)), scaled to a 0.91 m withers: deep keeled chest (floor 0.45 of the withers, as on the
+restoration; was ~0.5 and slab-sided), waist tuck-up, withers a little above the croup, trunk 25% wider than a
+wolf's; thick digitigrade limbs (radii x1.35 wolf) with shoulder/triceps, olecranon, carpus, short metapodials
+(carpus 0.13 m, hock 0.20 m), toed paws with claws, broad ham and gaskin; thick neck carrying the head at about
+shoulder level; medium bushy tail held out and down. Brow tufts disabled (not in the restoration).
+LOD0 13854 -> ~12.3k tris. mapHip 0.44 unchanged. Unverified in-game.

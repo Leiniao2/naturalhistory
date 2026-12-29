@@ -43,9 +43,10 @@ SPEC = meg.MegatheriumSpec(
     name="MegatheriumAmericanum",
     voxel=0.0085, max_tris=20000,
     bulk=1.0, hip_w=1.06, fore_len=1.0, hind_thick=1.05,
-    head_k=0.95, snout_len=1.0, tail_k=1.05, hair_len=0.8, claw_k=1.0,
-    coat=(0.33, 0.23, 0.14), coat_tip=(0.50, 0.38, 0.24), underfur=(0.17, 0.11, 0.07),
-    face=(0.24, 0.18, 0.12),
+    head_k=0.95, snout_len=1.0, tail_k=1.05, hair_len=0.75, claw_k=1.0,
+    # warmer, lighter brown with pale tips (sphenaphinae / Knight / Heureka restorations; inferred)
+    coat=(0.40, 0.28, 0.17), coat_tip=(0.60, 0.47, 0.31), underfur=(0.21, 0.14, 0.09),
+    face=(0.27, 0.20, 0.14), claw=(0.40, 0.35, 0.29), claw_tip=(0.14, 0.12, 0.10),
 )
 
 HEAD = Vector((0, -0.86, 0.76))
@@ -56,10 +57,11 @@ def head_c(s):
 
 
 def strand(co):
-    """Finer, denser hair locks than the shared recipe (long downward, thin across)."""
-    u = noise.noise(Vector((co.x * 120.0, co.y * 120.0, co.z * 9.0)))
-    f = noise.noise(Vector((co.x * 260.0, co.y * 260.0, co.z * 22.0)))
-    return max(0.0, min(1.0, 0.5 + 0.55 * u + 0.3 * f))
+    """Fine hanging hair locks: narrow across, long downward; a broad low-frequency term
+    only shades them, so the coat reads as combed hair, not as lumps."""
+    u = noise.noise(Vector((co.x * 180.0, co.y * 180.0, co.z * 5.0)))
+    f = noise.noise(Vector((co.x * 420.0, co.y * 420.0, co.z * 14.0)))
+    return max(0.0, min(1.0, 0.5 + 0.45 * u + 0.3 * f))
 
 
 _hair_amount = meg.hair_amount
@@ -83,21 +85,31 @@ meg.strand = strand
 meg.hair_amount = hair_amount
 
 
+# trunk cross-sections (y, half-width, half-depth, centre z), chest to rump: a narrow deep chest,
+# the barrel, and the enormous pelvis (ilia ~1.9x the rear rib cage, MNHN rear view) as the
+# widest and highest part, rounding off into the tail root
+TRUNK = [(-0.52, 0.15, 0.17, 0.69), (-0.42, 0.19, 0.22, 0.67), (-0.28, 0.225, 0.26, 0.65),
+         (-0.12, 0.265, 0.28, 0.645), (0.04, 0.30, 0.29, 0.66), (0.18, 0.345, 0.295, 0.685),
+         (0.31, 0.355, 0.285, 0.70), (0.43, 0.31, 0.25, 0.685), (0.53, 0.23, 0.20, 0.655)]
+
+
 def torso(b, s):
+    """The trunk as a dense run of overlapping ellipsoids interpolated through TRUNK, so the
+    fused surface is one smooth loft (separate chest/barrel/pelvis balls read as segments
+    from above)."""
     k, w = s.bulk, s.hip_w
-    b.add(oriented((0, -0.42, 0.66), (0.19 * k, 0.24, 0.22 * k), pitch=-10), TAG_COAT)   # narrow chest
-    b.add(oriented((0, -0.10, 0.65), (0.25 * k, 0.38, 0.27 * k), segments=28, rings=20), TAG_COAT)  # barrel
-    # pelvis: the flaring ilia make it far wider than the chest (egg-shaped, not lobed)
-    b.add(oriented((0, 0.26, 0.69), (0.37 * k * w, 0.30, 0.29 * k), segments=28, rings=20), TAG_COAT)
-    b.add(oriented((0, 0.44, 0.67), (0.31 * k * w, 0.21, 0.25 * k)), TAG_COAT)             # rump
-    b.add(oriented((0, -0.02, 0.46), (0.21 * k, 0.38, 0.10)), TAG_COAT)                     # belly
-    for sx in (-1, 1):
-        b.add(oriented((sx * 0.21 * k, -0.02, 0.54), (0.06, 0.32, 0.12)), TAG_COAT)          # flank
-        b.add(oriented((sx * 0.15 * k, -0.44, 0.69), (0.10, 0.14, 0.13)), TAG_COAT)          # shoulders
+    rows = meg.catmull([(y, hw, hd, z) for y, hw, hd, z in TRUNK], 4)
+    for y, hw, hd, z in rows:
+        hipk = w if y > 0.05 else 1.0 + (w - 1.0) * max(0.0, (y + 0.15) / 0.2)
+        b.add(oriented((0, y, z), (hw * k * hipk, 0.07, hd * k), segments=28, rings=16), TAG_COAT)
+    b.add(oriented((0, -0.02, 0.43), (0.20 * k, 0.34, 0.09)), TAG_COAT)                     # belly fringe
     # thick neck rising forward so the head is carried at shoulder level
     h = head_c(s)
-    b.add(smooth_tube([(0, -0.48, 0.70), (0, -0.62, 0.74), (0, h.y + 0.05, h.z + 0.01)],
-                      [0.16 * k, 0.12, 0.085 * s.head_k], sides=18), TAG_COAT)
+    b.add(smooth_tube([(0, -0.48, 0.70), (0, -0.62, 0.74), (0, h.y + 0.06, h.z + 0.005)],
+                      [0.16 * k, 0.125, 0.098 * s.head_k], sides=18), TAG_COAT)
+    # nape and throat fill the step behind the skull, so the head grows out of the neck
+    b.add(oriented((0, h.y + 0.10, h.z + 0.005), (0.085, 0.07, 0.092), segments=24, rings=16), TAG_COAT)
+    b.add(oriented((0, h.y + 0.07, h.z - 0.055), (0.065, 0.08, 0.06)), TAG_COAT)
 
 
 def head(b, s):
@@ -119,7 +131,7 @@ def head(b, s):
     b.add(oriented(p(0, 0.075, 0.035), r(0.05, 0.05, 0.05)), TAG_COAT)                                   # occiput
     # snout: tapers in width more than in depth; top line runs straight down to the nose
     b.add(smooth_tube([p(0, -0.03, 0.025), p(0, -0.11, 0.008), p(0, -0.175, -0.012)],
-                      [0.050 * hk, 0.038 * hk, 0.025 * hk], sides=20, scale_xy=(0.64, 1.0)), TAG_COAT)
+                      [0.050 * hk, 0.039 * hk, 0.027 * hk], sides=20, scale_xy=(0.74, 1.0)), TAG_COAT)
     b.add(oriented(p(0, -0.075, 0.000), r(0.044, 0.07, 0.042)), TAG_COAT)                   # snout base into the cheeks
     b.add(oriented(p(0, -0.190, 0.000), r(0.016, 0.020, 0.014), pitch=18), TAG_SKIN)                 # bare nose pad
     b.add(oriented(p(0, -0.184, -0.031), r(0.020, 0.026, 0.018), pitch=-10), TAG_SKIN)      # prehensile upper lip
@@ -130,7 +142,7 @@ def head(b, s):
     b.add(oriented(p(0, 0.03, -0.045), r(0.050, 0.045, 0.050)), TAG_COAT)                   # jaw angle to throat
     for sx in (-1, 1):
         b.add(oriented(p(sx * 0.040, -0.030, -0.012), r(0.020, 0.075, 0.034), pitch=-8), TAG_COAT)    # zygomatic arch + masseter
-        b.add(oriented(p(sx * 0.056, 0.085, 0.045), r(0.010, 0.024, 0.024), roll=sx * 35, yaw=sx * 20),
+        b.add(oriented(p(sx * 0.062, 0.088, 0.050), r(0.012, 0.027, 0.030), roll=sx * 35, yaw=sx * 20),
               TAG_COAT)                                                                      # small rounded ears
 
 
@@ -244,6 +256,31 @@ def face_paint(bm, s):
             l[col] = (c.x, c.y, c.z, l[col][3])
 
 
+def paint(bm, s):
+    """Coat colour: an even warm brown with pale hair tips on the back and flanks, darker belly
+    shading, lower legs and face; only fine, vertically streaked variation (the shared paint's
+    coarse mottling read as blotches)."""
+    col = bm.loops.layers.color["Col"]
+    w = meg.skin_weight(bm)
+    h = head_c(s)
+    vc = {}
+    for v in bm.verts:
+        co, n = v.co, v.normal
+        st = noise.noise(Vector((co.x * 240.0, co.y * 240.0, co.z * 8.0)))
+        c = nh.lerp(s.coat, s.coat_tip, max(0.0, 0.35 * st + 0.25) * (0.5 + 0.5 * max(0.0, n.z)))
+        c = nh.lerp(c, s.underfur, max(0.0, -0.35 * st))
+        c = nh.lerp(c, s.underfur, 0.45 * nh.smoothstep(-0.1, -0.8, n.z))          # shaded belly
+        c = nh.lerp(c, s.underfur, 0.5 * (1.0 - nh.smoothstep(0.06, 0.30, co.z)))  # dark lower legs
+        c = nh.lerp(c, s.face, 0.6 * (1.0 - nh.smoothstep(0.12, 0.22, (co - h).length)))
+        c = nh.lerp(c, s.coat_tip, 0.08 * noise.noise(co * 3.0))
+        c = nh.lerp(c, s.skin, nh.smoothstep(0.35, 0.65, w[v]))
+        vc[v] = c
+    for f in bm.faces:
+        for l in f.loops:
+            c = vc[l.vert]
+            l[col] = (c[0], c[1], c[2], 1.0)
+
+
 def decimate_face(bm, max_tris):
     """Decimates the body more than the face (the head keeps its finer remesh)."""
     import bpy
@@ -281,18 +318,48 @@ def bmesh_from(ev):
     return out
 
 
+def fore_limb(b, out, s, sx):
+    """Long arm tapering to a narrow hand that rests on its outer (fifth-digit) edge; the three
+    big claws of digits II-IV hang from the front of the hand and hook back under it, clear of
+    the ground (manus of the MNHN/NHM mounts; Knight's restoration)."""
+    L = s.fore_len
+    st = STRIDE["lf" if sx < 0 else "rf"]
+    x = sx * 0.19 * s.bulk
+    sh = Vector((x, -0.42, 0.66))
+    el = Vector((x * 1.18, -0.37, 0.62 - 0.27 * L))
+    wr = Vector((x * 1.22, -0.46 + st, 0.13))
+    b.add(smooth_tube([tuple(sh), tuple((sh + el) * 0.5 + Vector((sx * 0.01, 0.01, 0))), tuple(el)],
+                      [0.115, 0.10, 0.085], sides=16), TAG_COAT)                            # upper arm
+    # rounded shoulder cap: the arm tube's end would otherwise stand out as a flat-topped post
+    b.add(oriented((x * 0.92, -0.43, 0.68), (0.11, 0.13, 0.12)), TAG_COAT)
+    b.add(oriented((x * 1.04, -0.40, 0.52), (0.09, 0.11, 0.16), roll=sx * 10), TAG_COAT)   # deltoid/triceps
+    mid = (el + wr) * 0.5 + Vector((0, -0.012, 0))
+    b.add(smooth_tube([tuple(el), tuple(mid), tuple(wr)], [0.085, 0.072, 0.052], sides=16), TAG_COAT)  # forearm
+    b.add(oriented(tuple(el.lerp(wr, 0.3) + Vector((0, -0.01, 0))), (0.065, 0.07, 0.10)), TAG_COAT)  # forearm flexors
+    # the hand: long and narrow, rolled onto its outer edge
+    hc = Vector((wr.x + sx * 0.010, wr.y - 0.065, 0.058))
+    b.add(smooth_tube([tuple(wr), tuple(hc), tuple(hc + Vector((-sx * 0.006, -0.065, -0.006)))],
+                      [0.052, 0.050, 0.040], sides=16, scale_xy=(0.75, 1.0)), TAG_COAT)
+    b.add(oriented((hc.x + sx * 0.026, hc.y - 0.01, 0.024), (0.026, 0.10, 0.024), roll=sx * -10), TAG_SKIN)  # outer-edge pad
+    ck = s.claw_k
+    for i, (dx, ln, r) in enumerate(((-0.020, 0.15, 0.020), (0.0, 0.19, 0.024), (0.020, 0.16, 0.021))):
+        base = Vector((hc.x - sx * (0.012 + dx * 0.6), hc.y - 0.10 + abs(dx) * 0.6, 0.068 - 0.004 * i))
+        # out and down from the knuckles, then hooked back under the palm
+        out.append((claw(base, (-sx * 0.25, -0.75, -0.6), ln * ck, r * ck, 150, (-1.0, 0.0, 0.0)), s))
+
+
 def hind_limb(b, out, s, sx):
     """Short, massive column growing out of the flank; long foot on its outer edge."""
     t = s.hind_thick
     st = STRIDE["lh" if sx < 0 else "rh"]
     x = sx * 0.29 * s.bulk * s.hip_w
-    hip = Vector((x * 0.80, 0.26, 0.66))
+    hip = Vector((x * 0.72, 0.26, 0.68))  # inside the pelvis contour (thighs were side slabs from the front)
     knee = Vector((x * 0.95, 0.22 + st * 0.3, 0.36))
     ank = Vector((x * 0.98, 0.30 + st, 0.11))
     # one continuous, broad thigh-to-shank column (flattened side to side like the real femur)
     b.add(smooth_tube([tuple(hip), tuple(knee), tuple(ank)], [0.17 * t, 0.135 * t, 0.095 * t],
-                      steps=6, sides=18, scale_xy=(0.85, 1.0)), TAG_COAT)
-    b.add(oriented((x * 0.86, 0.27, 0.52), (0.13 * t, 0.20, 0.20 * t), pitch=-8), TAG_COAT)  # thigh mass
+                      steps=6, sides=18, scale_xy=(0.92, 1.0)), TAG_COAT)
+    b.add(oriented((x * 0.80, 0.27, 0.54), (0.13 * t, 0.20, 0.21 * t), pitch=-8), TAG_COAT)  # thigh mass
     # long foot on its outer edge, with the heel (calcaneus) projecting behind the ankle
     fc = Vector((x * 1.0 + sx * 0.01, 0.22 + st, 0.05))
     b.add(oriented(tuple(fc), (0.07 * t, 0.17, 0.055), roll=sx * -14), TAG_COAT)
@@ -312,7 +379,7 @@ def build():
     torso(b, s)
     head(b, s)
     for sx in (-1, 1):
-        meg.fore_limb(b, claws, s, sx)
+        fore_limb(b, claws, s, sx)
         hind_limb(b, claws, s, sx)
     meg.tail(b, s)
     fused = b.fuse(voxel=s.voxel, smooth=6, smooth_factor=0.5)
@@ -320,7 +387,7 @@ def build():
     meg.shaggy(fused, w, s)
     sculpt_face(fused, s)
     fused = decimate_face(fused, s.max_tris + 2200)  # the estimate undershoots by ~4k
-    meg.paint(fused, s)
+    paint(fused, s)
     face_paint(fused, s)
     tree = BVHTree.FromBMesh(fused)
     extra, eyes = head_details(tree, s)

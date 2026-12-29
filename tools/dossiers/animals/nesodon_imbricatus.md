@@ -71,3 +71,10 @@
   ovals; painted mouth line; cheek arches, forehead plate and brow; upright oval ears (ears="none" + own geometry);
   eye_r 0.030, eye_t 0.38, eye_u 0.45. Face 2 from the side (Uchytel), 2 from the front against the Toxodon skull
   (inferred: no front restoration of Nesodon exists). LOD0 11.6k -> 17.4k tris (max_tris 4000 -> 6000).
+
+## Re-audit (2026-12-28, batch 19)
+- Refs (scratch b19/refs/wp_toxo, Wikipedia media lists): Nesodon.jpg (Knight 1905 restoration, side), Nesodon_imbricatus_skeleton_reconstruction (Scott 1912, side), Nesodon_imbricatus.JPG (skull, side-oblique), Toxodon skull_3 (front, for the face), Toxodon MLP1 mount (front-quarter).
+- r0 scores: proportions 2, silhouette 1 (head carried at mid-height; Knight shows the muzzle near the ground, head top below the withers), anatomy 1 (legs thin pillars r 0.085), face 1 (nostrils big dark ovals 0.016x0.027 -> a pig snout from the front), posture 1.
+- Fixes: neck -22 -> -36 deg (0.25 -> 0.27 long); hips a little lower than the withers (leg_h 0.37 -> 0.34, back slopes to the rump as in Scott/Knight); legs r (0.085,0.09) -> (0.102,0.108), taper 0.72 -> 0.80, feet 1.1x; nostrils 0.011x0.019.
+- r1: all items 2. LOD0 17398 -> 17400 tris. Unverified in-game.
+- Data fix: mapHip 0.34 -> 0.33 (new belly fraction).

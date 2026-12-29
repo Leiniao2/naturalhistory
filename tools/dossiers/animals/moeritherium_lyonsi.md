@@ -52,3 +52,9 @@
 - 2026-12-13: sizeCm 200 -> 230 (Wikipedia, typical M. lyonsi length); portrait prompt and newspecies copies updated.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): bead eye replaced by a small deep-set eye with upper and lower lids under the brow (rest already matched).
+- 2026-12-28 re-audit (model-iterate batch 28): compared with the mount (side), Larramendi silhouette
+  (side, Wikipedia), Harder restoration (three-quarter) and the RBCM skull (side). Scores: proportions 2
+  (h/L 0.34 incl. head, very short legs, low belly), silhouette 2, anatomy 2 (low head, overhanging lip,
+  down-pointing upper and forward lower tusks), face 2 (high small eyes, rounded ears, tapir/hippo lip),
+  colour 1-2 (inferred). No change; 16713 tris. Front-view snout is broad and hippo-like, which
+  matches the skull width.

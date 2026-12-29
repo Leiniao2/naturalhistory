@@ -168,9 +168,9 @@ def build():
     b.add(loft(BODY, sides=32), COAT)
     # chin and lower jaw under the muzzle, puffy cheeks below and behind the eyes
     b.add(nh.ellipsoid((0, -0.60, 0.185), (0.06, 0.08, 0.042)), COAT)
-    b.add(nh.ellipsoid((0, -0.475, 0.335), (0.105, 0.10, 0.065)), COAT)   # rounded crown above and behind the eyes
+    b.add(nh.ellipsoid((0, -0.47, 0.335), (0.125, 0.12, 0.08)), COAT)   # rounded crown above and behind the eyes (beaver: a domed, broad head)
     for sx in (-1, 1):
-        b.add(nh.ellipsoid((sx * 0.10, -0.49, 0.255), (0.06, 0.10, 0.075)), COAT)
+        b.add(nh.ellipsoid((sx * 0.105, -0.50, 0.255), (0.075, 0.11, 0.08)), COAT)   # puffy cheeks: broad face from the front
         b.add(nh.ellipsoid((sx * 0.040, -0.690, 0.232), (0.040, 0.038, 0.036)), COAT)   # whisker pads
     # walking: left front and right hind forward
     front_leg(b, -0.17, -0.04)
@@ -216,14 +216,24 @@ def build():
                tuple(c * 0.8 for c in DARK))
     # incisors: the two great upper ones curve down from under the nose, the lower pair behind them
     for sx in (-1, 1):
-        root = Vector((sx * 0.0145, -0.708, 0.212))
-        tip = q.tube_tip(root, (0, -0.3, -1), 0.058, (0, 0.5, 0))
-        mb.add(q.bent_tube(root, (0, -0.3, -1), 0.058, 0.010, (0, 0.5, 0), tip_r=0.008, flat=1.5),
+        root = Vector((sx * 0.0155, -0.705, 0.222))
+        # (skulls, FLMNH C. leiseyorum jaw: the exposed incisors are long, broad, ridged chisels, ~1/4 skull
+        # length showing, curving down and back; Castor's are short)
+        tip = q.tube_tip(root, (0, -0.45, -1), 0.085, (0, 0.75, 0))
+        mb.add(q.bent_tube(root, (0, -0.45, -1), 0.085, 0.0115, (0, 0.75, 0), tip_r=0.009, flat=1.5),
                nh.horn_gradient(root, tip, INCISOR, INCISOR_TIP), alpha=nh.IVORY_ALPHA)
         root = Vector((sx * 0.012, -0.672, 0.140))
-        tip = q.tube_tip(root, (0, -0.55, 0.8), 0.045, (0, 0.4, 0))
-        mb.add(q.bent_tube(root, (0, -0.55, 0.8), 0.045, 0.009, (0, 0.4, 0), tip_r=0.007, flat=1.4),
+        tip = q.tube_tip(root, (0, -0.65, 0.75), 0.06, (0, 0.5, 0))
+        mb.add(q.bent_tube(root, (0, -0.65, 0.75), 0.06, 0.010, (0, 0.5, 0), tip_r=0.008, flat=1.4),
                nh.horn_gradient(root, tip, INCISOR, INCISOR_TIP), alpha=nh.IVORY_ALPHA)
+    # whiskers: long, stiff, dark, fanning back and out from the puffy whisker pads (beaver photos)
+    for sx in (-1, 1):
+        for k in range(7):
+            u = k / 6.0
+            p, n = surf.hit((sx * 0.02, -0.69 + 0.02 * u, 0.245 - 0.03 * u), (sx, -0.3, 0.1 - 0.4 * u))
+            d = (n * 0.35 + Vector((sx * 0.85, 0.35 + 0.15 * u, 0.15 - 0.35 * u))).normalized()
+            mb.add(nh.tube([tuple(p - n * 0.003), tuple(p + d * 0.06), tuple(p + d * 0.115 + Vector((0, 0.01, -0.012)))],
+                           [0.0022, 0.0014, 0.0], sides=4), (0.07, 0.06, 0.05))
     for tip, d, r in CLAWS:
         mb.add(nh.tube([tuple(tip - d * r * 0.2), tuple(tip + d * r * 0.7)], [r * 0.3, 0.0], sides=6), q.CLAW,
                alpha=nh.HORN_ALPHA)

@@ -52,3 +52,19 @@
   nh_pal_bat.Spec.index_claw). Tris 9968->10428.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes, muzzle blended into the brow, lip glands, dark nose + nostrils, lip line, tall cupped ears with tragus (builder cone ears shrunk away, bead eyes removed).
+- 2026-12-28 re-audit (b24). New refs: Commons Icaronycteris_index_NHMLAC (dorsal fossil: tail
+  ~0.37 of total length, tail/head-body ~0.6, long hind legs); iNaturalist Myotis lucifugus
+  research-grade obs (side face, three-quarter face with ears and tragus, ventral spread wings,
+  flight from below) as the living look-alike for the face and wing outline.
+  r0 scores: proportions 1 (span/head-body ok, tail 0.5 too long), silhouette 1 (flat slab
+  wings with no finger structure, body and wings unjoined), anatomy 1, face 0-1 (a long
+  rat-like snout, head a separate blob with a seam).
+  Rebuilt on pteropus_vampyrus.build_bat (lofted body, arm/finger bones in a cambered membrane,
+  thumb claw, index claw finger_claws=1), Myotis-type face: muzzle 0.05 -> 0.028 with lip glands,
+  small eyes (r 0.0046) back near the ear base, tall rounded ears 0.046 with a pointed tragus
+  (myotis_extra helper), small brown nose pad; free tail 0.23 (tail/head-body 0.63), legs x1.15;
+  wing half-span 0.86 (span/head-body 4.7: 37 cm / ~8 cm). quality detail skin -> fur.
+  Tris 13408 -> 12276. Unverified in-game.
+- Data note (not fixed, outside this script): the game sizes the bat by its longest side (the
+  wingspan) x body share 0.79 (model_visibility.json) = sizeCm 14, so the drawn span is ~18 cm,
+  not the real 37 cm; bats need a body share ~0.38 or sizeCm read as span.

@@ -1,11 +1,18 @@
 """
-Procedural Eotragus sansaniensis (early Miocene of Europe, Africa and Asia),
-the oldest known bovid with true permanent horn cores, for map colonies.
+Procedural Eotragus sansaniensis (Early-Middle Miocene, ~20-12 Ma, Europe and
+Asia), one of the oldest bovids with true permanent horn cores, for map
+colonies. A small, slender woodland browser on the plan of its living
+relatives in the Boselaphini, the four-horned antelope (Tetracerus) and the
+duikers' build: rump a little higher than the shoulders, slim legs, a short
+neck, a narrow, tapering head with big eyes and large leaf ears, and short,
+almost straight, slightly back-curved (scimitar) horns rising above the eyes
+and sloping back in the plane of the face. Coat inferred from Tetracerus:
+yellow-brown above, white belly and inner legs, dark fronts to the lower legs,
+a darker face blaze.
+See tools/dossiers/animals/eotragus_sansaniensis.md.
 
-A goat-sized woodland browser on nh_neo_quad.py's generic quadruped, with a
-pair of short, slightly curved, permanent keratin-sheathed horns on both
-sexes (the basic horn design every bovid still carries). Faces -Y, pivot on
-the ground.
+Built with nh_neo_quad.py plus the bovid head kit in bos_primigenius.py
+(install). Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/eotragus_sansaniensis.py -- [--render out.png]
@@ -17,22 +24,82 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+import bos_primigenius as bov  # noqa: E402  (bovid head kit)
+
+COAT = (0.58, 0.42, 0.25)
+DARK = (0.30, 0.20, 0.12)
+WHITE = (0.88, 0.85, 0.78)
+
+# Small-antelope head (four-horned antelope / duiker photos): cranium rounded, orbits large and
+# high, face tapering to a narrow muzzle, bare black rhinarium; head ~0.20 of trunk+neck.
+HEAD = [
+    (-0.06, 0.12, -0.17, 0.16),
+    (0.04, 0.19, -0.25, 0.215),
+    (0.18, 0.21, -0.29, 0.235),
+    (0.32, 0.19, -0.27, 0.225),
+    (0.46, 0.15, -0.22, 0.17),
+    (0.62, 0.12, -0.18, 0.13),
+    (0.78, 0.10, -0.155, 0.11),
+    (0.90, 0.09, -0.13, 0.105),
+    (0.97, 0.07, -0.10, 0.095),
+    (1.01, 0.03, -0.05, 0.065),
+]
+
+HORN = dict(root=(0.24, 0.10, 0.17), r0=0.065, r1=0.012, taper=0.8, sides=10,
+            pts=[(0.02, -0.06, 0.18), (0.035, -0.14, 0.34), (0.045, -0.24, 0.46), (0.05, -0.34, 0.53)],
+            ridges=0.06, ridge_step=0.05,
+            color=(0.24, 0.20, 0.16), tip_color=(0.08, 0.07, 0.06), dark_from=0.4)
+
+
+def coat_pattern(co, n, c, s):
+    """White belly and inner thighs, dark fronts of the lower legs, a dark blaze down the face."""
+    L = q.Layout(s)
+    if L.ys - 0.05 < co.y < L.yh + 0.05 and n.z < -0.35 and co.z > s.leg_f * 0.85:
+        c = nh.lerp(c, WHITE, nh.smoothstep(-0.35, -0.7, n.z))
+    if co.z < s.leg_f * 0.6 and n.y < -0.2:
+        c = nh.lerp(c, DARK, 0.75 * nh.smoothstep(-0.2, -0.6, n.y))
+    t, u, x, r = bov.head_tu(co, s)
+    if 0.3 < t < 0.95 and r < 0.4 and x < 0.06 and u > 0.05:
+        c = nh.lerp(c, DARK, 0.6 * nh.smoothstep(0.06, 0.02, x))
+    if 0.0 < t < 1.1 and r < 0.4 and u < -0.12:   # pale chin and throat
+        c = nh.lerp(c, WHITE, 0.7 * nh.smoothstep(-0.12, -0.18, u))
+    return c
+
+
+def body_shape(b, L):
+    """A deep chest and a round, high rump, so the flank between them tucks up (the builder's trunk
+    alone is an even sausage)."""
+    s = L.s
+    gy, gz = s.girth
+    b.add(nh.ellipsoid((0, L.ys - gy * 0.05, L.zf - gz * 0.12), (gy * 0.98, gy * 1.15, gz * 1.05), subdivisions=3), COAT)
+    b.add(nh.ellipsoid((0, L.yh + gy * 0.05, L.zh + gz * 0.06), (gy * 0.97, gy * 1.10, gz * 1.0), subdivisions=3), COAT)
+
+
+FACE = dict(
+    HEAD=HEAD, eye_t=0.36, orbit=0.035, orbit_z=0.45, cheek=0.015, nares=0.010, flat=2.6, jaw_narrow=0.4,
+    muzzle=None, nose_col=(0.06, 0.05, 0.05),
+    ear=dict(at=(0.08, 0.18, 0.12), dir=(0.80, 0.35, 0.55), open=(0.25, -1.0, 0.2), len=0.50, wid=0.15, cup=0.06,
+             inner=(0.86, 0.80, 0.70)),
+    horns=[HORN],
+    nostril=0.040, nostril_s=0.05, nostril_u=0.01, mouth_u=-0.08, mouth_step=0.035,
+    pattern=coat_pattern, body_extra=body_shape,
+)
 
 SPEC = q.Spec(
     name="EotragusSansaniensis",
-    leg_f=0.38, leg_h=0.42, length=0.48, girth=(0.11, 0.125),
-    leg_r=(0.026, 0.029), leg_taper=0.58, foot="hoof", stride=0.10,
-    neck_len=0.22, neck_angle=32, neck_r=(0.062, 0.046),
-    head_len=0.20, head_r=(0.044, 0.05), snout_r=(0.026, 0.030), head_pitch=32, jaw=1.0,
-    eye_t=0.36, eye_u=0.28, eye_r=0.0115, ears="point", ear_size=0.06,
-    tail_len=0.13, tail_r=0.011, tail_tuft=0.012, tail_droop=0.7,
-    horns=[dict(t=0.10, s=sx * 0.085, u=0.55, len=0.095, r=0.013, dir=(sx * 0.35, 0.30, 0.89),
-                bend=(sx * -0.1, 0.35, -0.25), tip=0.004,
-                color=(0.26, 0.22, 0.17), tip_color=(0.14, 0.12, 0.10)) for sx in (-1, 1)],
-    coat=(0.58, 0.44, 0.28), dark=(0.38, 0.27, 0.16), pale=(0.82, 0.75, 0.60),
-    hoof_col=(0.18, 0.15, 0.12), countershade=0.55, voxel=0.0075, max_tris=3200,
+    leg_f=0.37, leg_h=0.42, length=0.50, girth=(0.112, 0.128), belly=1.0,
+    leg_r=(0.030, 0.034), leg_taper=0.50, foot="hoof", foot_r=0.95, stride=0.10,
+    neck_len=0.20, neck_angle=36, neck_r=(0.070, 0.050),
+    head_len=0.20, head_r=(0.018, 0.018), snout_r=(0.012, 0.012), head_pitch=36, jaw=0.0,
+    eye_t=0.36, eye_u=0.13 * 0.20 / 0.018, eye_r=0.0125, ears="none",
+    tail_len=0.12, tail_r=0.012, tail_tuft=0.012, tail_droop=0.7,
+    coat=COAT, dark=DARK, pale=WHITE, hoof_col=(0.12, 0.10, 0.08), countershade=0.35,
+    pattern=bov.face_paint, extra=bov.head, extra_details=bov.face_details,
+    voxel=0.0075, max_tris=2850,
 )
 
 if __name__ == "__main__":
+    bov.install(FACE)
     q.main(SPEC)

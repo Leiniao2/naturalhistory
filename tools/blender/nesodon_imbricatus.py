@@ -103,7 +103,7 @@ def _nostrils(mb, L, surf):
         side = up.cross(n).normalized()
         tilt = Matrix.Rotation(math.radians(sx * -25), 3, n)
         rot = (tilt @ Matrix((side, up, n)).transposed())
-        mb.add(nh.ellipsoid(tuple(p - n * 0.0038), (0.016, 0.027, 0.006), subdivisions=3, rotation=rot),
+        mb.add(nh.ellipsoid(tuple(p - n * 0.0038), (0.011, 0.019, 0.005), subdivisions=3, rotation=rot),
                (0.05, 0.04, 0.035))
 
 
@@ -130,9 +130,9 @@ SPEC = q.Spec(
     name="NesodonImbricatus",
     # Scott 1912 skeleton / Knight 1905: back highest at the withers, sloping to the rump;
     # belly clearance ~0.31 of height; short thick neck carrying a huge, deep head low
-    leg_f=0.40, leg_h=0.37, length=0.90, girth=(0.29, 0.31), belly=1.08,
-    leg_r=(0.085, 0.09), leg_taper=0.72, foot="pillar", stride=0.10,
-    neck_len=0.25, neck_angle=-22, neck_r=(0.18, 0.18),
+    leg_f=0.40, leg_h=0.34, length=0.90, girth=(0.29, 0.31), belly=1.08,
+    leg_r=(0.102, 0.108), leg_taper=0.80, foot="pillar", foot_r=1.1, stride=0.10,
+    neck_len=0.27, neck_angle=-36, neck_r=(0.18, 0.18),
     head_len=0.40, head_r=(0.16, 0.18), snout_r=(0.115, 0.10), head_pitch=32, jaw=1.5,
     # small eyes, high on the side a little behind mid-head, under a low brow
     eye_t=0.38, eye_u=0.45, eye_r=0.030,

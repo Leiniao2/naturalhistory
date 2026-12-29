@@ -70,3 +70,16 @@
   big round-topped cupped ears (0.15 m, half-width 0.064) set wide on the crown, pale inside with dark rims; a smaller,
   deeper black rhinarium with nostrils; dark lip line round the front (arch + philtrum) back to the gape below the eye.
   The forehead dome stays more arched than Crocuta's straight profile, following the Dinocrocuta skull. LOD0 12632 -> 18782 tris.
+
+## Re-audit 2026-12-28 (b20, 4 rounds)
+- New refs: iNaturalist research-grade Crocuta crocuta (obs 19079815 head-on face; obs 82251062 side head; obs 21020873
+  walking side). Commons Dinocrocuta skull/restoration search timed out under rate limiting; earlier skull notes above used.
+- Face corrections (Crocuta face as the living analogue; skull keeps the deep, short muzzle): crown dome lowered
+  (top 0.385 -> 0.315 head units) so the forehead runs in a straighter line to the nose as in hyena profiles; cheeks
+  widened (half-width 0.355 -> 0.395 at t 0.34); eyes moved down to the stop and turned more forward (eye ray
+  x 1.0 -> 0.75, forward 0.55 -> 0.80), bigger (r 0.026 -> 0.030) and less sunk; smaller dark eye surround (no goggles);
+  rhinarium broader and flatter, set back flush with the muzzle front (was a protruding ball); whole muzzle darker
+  (face mask from t 0.50, amount 0.80) as in Crocuta; ears larger (0.15 -> 0.19 m, half-width 0.064 -> 0.088) with darker
+  grey-brown insides. Body unchanged (proportions already matched: nose-rump : shoulder ~1.6). 18782 -> 18784 tris.
+- Left: the face is still a loose match (muzzle front rounder than a hyena's); Dinocrocuta soft tissue is inferred.
+  Unverified in-game.

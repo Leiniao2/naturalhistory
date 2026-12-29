@@ -36,13 +36,13 @@ import nh_model as nh  # noqa: E402
 
 NAME = "AustralopithecusAfarensis"
 S = 1.2                       # stature (m); only proportions matter in game
-HAIR = (0.13, 0.085, 0.055)   # dark brown
+HAIR = (0.17, 0.11, 0.068)    # dark reddish brown (NHM Vienna / Neanderthal Museum restorations: tawny, not black)
 HAIR_TIP = (0.26, 0.17, 0.10)
 SKIN = (0.50, 0.37, 0.29)     # bare face / hands / feet, lighter than the hair
 LIP = (0.30, 0.19, 0.16)
-VOXEL = 0.0055
+VOXEL = 0.0075  # coarser remesh decimated less: round trunk sections (0.0055 decimated to flat facets)
 HIP = 0.455                   # hip-joint height / stature (short legs)
-MAX_TRIS = 7000                # body; the head has its own HEAD_TRIS
+MAX_TRIS = 9000                # body; the head has its own HEAD_TRIS
 
 
 def V(x, y, z):
@@ -310,8 +310,9 @@ def build():
     # ---------------- arms: long, fingertips just above the knee; right arm swings forward
     for sx, sw in ((-1, -1), (1, 1)):
         sh = V(sx * 0.092, sh_y, 0.736)
-        el = sh + V(sx * 0.040, -0.040 * sw - 0.010, -0.205)
-        wr = el + V(sx * 0.006, -0.075 * sw - 0.030, -0.170)
+        # the arms hang clear of the broad hips (they fused into the flanks like a cape)
+        el = sh + V(sx * 0.082, -0.040 * sw - 0.010, -0.196)
+        wr = el + V(sx * 0.016, -0.075 * sw - 0.030, -0.168)
         fwd = Vector((0, -1, 0))
         b.add(nh.tube([tuple(sh), tuple(sh.lerp(el, 0.45)), tuple(el), tuple(el.lerp(wr, 0.35)), tuple(wr)],
                       [S * 0.042, S * 0.037, S * 0.029, S * 0.030, S * 0.020], sides=12), TH)

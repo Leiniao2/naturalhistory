@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_hominin as q  # noqa: E402
+import homo_sapiens as hs  # noqa: E402  (its modelled metaball head; shaped by this Spec)
 
 FEMALE = "--female" in sys.argv   # the woman (HomoNeanderthalensisFemale.fbx, species.json femaleModel)
 REST = "--rest" in sys.argv       # seated, knapping a stone (…Rest.fbx)
@@ -36,7 +37,7 @@ SPEC = q.Spec(
     # modelled face: long low vault with a bun, heavy double-arched brow, big nose on a forward
     # midface, no chin, full beard; muscled body
     human_face=True, chin=0.0, midface=1.0, vault=0.65, bun=1.0, beard=1.0, long_hair=0.5, muscles=True,
-    human_body=True, max_tris=6500, voxel=0.010, fine_tris=4000,
+    human_body=True, max_tris=5000, voxel=0.010, fine_tris=3400,
 )
 
 if FEMALE:   # smaller and lighter-built, no beard, breasts, long hair
@@ -54,4 +55,5 @@ if REST:
     SPEC.pose = "sit_knap"
 
 if __name__ == "__main__":
+    hs.use_modelled_head(SPEC)
     q.main(SPEC)

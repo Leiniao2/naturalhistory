@@ -18,7 +18,8 @@ namespace NaturalHistory.Progression
     // the species' and cost nothing. Each group's share is kept in fractions and the player's total
     // rounded once (For), so every item counts. Flat EP, not grown with the periods.
     // None at all for a group in its own habitats: on a tile whose terrain or present-day biome its
-    // species lists (InHabitat; as SpeciesColonies.FitsHabitat), fliers by the ground below them.
+    // species lists (InHabitat; as SpeciesColonies.FitsHabitat), fliers by the ground below them,
+    // and none on a habitat center's tile (anyone's: it feeds and spares every animal there too).
     // Some Functions and Behaviors items make it nothing on some ground (TraitEffects.upkeepFreeAt),
     // canadian_shield on and next to its habitat centers (ice_fortress in polar seas,
     // red_beds_of_perm on dry land, amazon_rivers on rivers: RealmAbilities.UpkeepFree), and polar_night halves it.
@@ -50,6 +51,7 @@ namespace NaturalHistory.Progression
         {
             if (g == null || cell == null) return 0f;
             if (InHabitat(g.Definition, cell)) return 0f; // at home: its own habitats
+            if (TerritoryManager.Instance?.CenterAt(cell) != null) return 0f; // on a habitat center's tile, which keeps it as it feeds it (Diets)
             if (RealmAbilities.UpkeepFree(g, cell)) return 0f; // canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers: where they stand
             if (g.Owner != null && TraitBonuses.OnPlace(cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0f; // its items: none on this ground
             if (Bioworks.UpkeepFree(g, cell)) return 0f; // a foram bank of its owner's on or next to its tile

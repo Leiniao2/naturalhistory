@@ -61,3 +61,18 @@
 - From the exported FBX: mapLegFront 0.19 -> 0.21, mapHip 0.39 -> 0.38.
 - 2026-12-13 face rework: bear-like face: eyes set in carved orbits with lids under a brow, nose leather with side nostrils, lip line, cupped round ears turned forward; face 1/0 -> 1.5/1
 - 2026-12-14 face pass 2: broad blunt muzzle (tip radius .14 -> .18), forehead stop, zygomatic cheeks, upper-lip flews, smaller nose leather, larger forward-turned round ears; face 1.5/1 -> 2
+
+## Model iterate 2026-12-28 (b27 re-audit)
+- Refs (Wikipedia media list): Nobu Tamura "Sarkastodon mongoliensis NT" life restoration (side, best),
+  AMNH 26641 skull drawing (lateral + front), Patriofelis NT (related oxyaenid, side). No top view:
+  inferred from wolverine / bear.
+- r0 scored proportions 1, face 1: too tall and short (height/length 0.36 vs Tamura ~0.29), thin tail,
+  domed hippo-like forehead, big disc ears, canines hanging below the chin.
+- r1-r4: trunk lower and longer (shoulder 0.86 -> 0.78, hip 0.82 -> 0.76, length 1.0 -> 1.1, depth 0.27),
+  thick tapering tail (len 0.85 -> 1.0, bush 0.3, carried low); forehead block flattened (flat brow line
+  into the neck as Tamura), cranium lower (head_h 0.40 -> 0.34), narrower muzzle (snout_r 0.25/0.14),
+  smaller ears (0.25 -> 0.17), eyes 0.05 -> 0.065, lower canines removed and uppers tucked in the lip;
+  warmer brown coat with dark legs and dark face mask. Height/length 0.36 -> 0.28, belly clearance
+  0.37 -> 0.30. mapHip 0.38 -> 0.30 (measured).
+- Still differs: front face reads a bit hippo/bear-blob; no stripe/band pattern (colour unknown).
+  Tris 17.6k -> 17.2k. Unverified in-game.

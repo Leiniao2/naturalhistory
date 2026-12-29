@@ -71,3 +71,14 @@ separate nostril balls, no mouth, eyes halfway along the muzzle and forward-faci
 Rework (species script only): new head loft rows (stop + crown), lip pads, cheeks, recessed jaw, paired tubular nose
 on a nose pad, mouth line and bare darker muzzle in the paint, eyes moved back/up, rounded ear tips, ears rotated
 ~45 deg outward and splayed, long pale tragus, tousled crown/cheek fur displacement. Whiskers not modelled (too fine).
+
+## Face re-audit (2026-12-28)
+- **New Mystacina face refs** (iNaturalist research grade): obs 05 (3/4 head), obs 07 (head-on in hand), obs 08 (side profile, mouth open) and 04 (spread wings, ventral), in scratch inat_mysta.
+- **r0 problems**:
+  - The paired nostril tubes were two dark balls 0.016 wide each, with black openings on a dark pad, so they read as a pair of goggle eyes on the nose tip.
+  - The real eyes faced straight sideways and were invisible head-on (the photos show them from the front).
+- **Fixes**:
+  - the nostril tubes were removed; the nose is now one small upturned pad (0.021 wide, a low-contrast brown) with two small nostrils opening forward-up;
+  - the lip pads were narrowed (x 0.022 → 0.017) and the cheeks too (0.036 → 0.033), so the muzzle tapers as in the front photo;
+  - the eyes are now r 0.0066 at (±0.0385, -0.218, 0.037), set side-forward on the head surface (probed at x 0.0385) with a dark lid rim, and show in the front view.
+- Tris 14,448 → 13,770. Unverified in-game. The body is still inferred from Mystacina (Vulcanops is known only from teeth and bone fragments).

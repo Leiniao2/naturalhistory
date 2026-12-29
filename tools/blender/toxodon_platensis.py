@@ -128,9 +128,9 @@ SPEC = q.Spec(
     # height (withers) / length (snout-rump) ~0.52; belly clearance ~0.30 of height; head ~0.22 of
     # length, about as deep as long, carried low; hind legs longer than front, back about level
     leg_f=0.40, leg_h=0.50, length=1.00, girth=(0.34, 0.33), belly=1.22,
-    leg_r=(0.095, 0.10), leg_taper=0.72, foot="pillar", stride=0.10,
-    neck_len=0.28, neck_angle=-12, neck_r=(0.20, 0.19),
-    head_len=0.56, head_r=(0.20, 0.23), snout_r=(0.17, 0.15), head_pitch=36, jaw=1.9,
+    leg_r=(0.118, 0.125), leg_taper=0.80, foot="pillar", foot_r=1.15, stride=0.10,
+    neck_len=0.30, neck_angle=-40, neck_r=(0.20, 0.19),
+    head_len=0.56, head_r=(0.20, 0.23), snout_r=(0.17, 0.15), head_pitch=42, jaw=1.9,
     # small eyes, high and far back under a low brow (orbit over the back of the tooth row)
     eye_t=0.40, eye_u=0.45, eye_r=0.032,
     ears="none",  # leaf ears built in _extra

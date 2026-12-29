@@ -133,11 +133,53 @@ def _loft(L, rows, sides=22, pinch=0.30):
     return bm
 
 
+def _body_loft(rows, sides=26):
+    """Closed tube along y through elliptical rings (y, centre z, half width, half depth)."""
+    bm = bmesh.new()
+    loops = []
+    for y, z, w, d in rows:
+        loops.append([bm.verts.new((math.cos(k / sides * math.tau) * w, y, z + math.sin(k / sides * math.tau) * d))
+                      for k in range(sides)])
+    for a, c in zip(loops, loops[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], c[j], c[k]])
+    bm.faces.new(list(reversed(loops[0])))
+    bm.faces.new(loops[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _trunk(b, L):
+    """One rounded, slightly arched trunk (oval in section, deepest at the belly, the rump rounded) over
+    the builder's torso parts, which read as a slab with a pinched waist from above."""
+    s = L.s
+    gy, gz = s.girth
+    prof = [(-0.25, 0.80, 0.85, 0.02), (0.0, 1.02, 1.02, 0.0), (0.3, 1.14, 1.10, -0.05), (0.6, 1.16, 1.10, -0.04),
+            (0.9, 1.12, 1.04, 0.02), (1.15, 0.90, 0.88, 0.04)]
+    pts = [Vector(r) for r in prof]
+    rows = []
+    for i in range(len(pts) - 1):
+        p0, p1, p2, p3 = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(len(pts) - 1, i + 2)]
+        for k in range(4):
+            t = k / 4
+            r = 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3)
+            y = L.ys + (L.yh - L.ys) * r[0]
+            rows.append((y, L.axis_z(y) + gz * r[3], gy * r[1], gz * r[2]))
+    y1 = L.yh + (L.yh - L.ys) * 0.15
+    rows.append((y1, L.axis_z(y1) + gz * 0.04, gy * 0.9, gz * 0.88))
+    (ya, za, wa, da), (yb, zb, wb, db) = rows[0], rows[-1]
+    rows = [(ya - wa * 0.45, za, wa * 0.4, da * 0.4), (ya - wa * 0.25, za, wa * 0.8, da * 0.8)] + rows + \
+           [(yb + wb * 0.3, zb, wb * 0.8, db * 0.8), (yb + wb * 0.55, zb, wb * 0.4, db * 0.4)]
+    b.add(_body_loft(rows), s.coat)
+
+
 def _head(b, L):
     """The whole head as one lofted shell over the builder's cranium/snout, plus the overhanging upper lip,
     a rounded nose pad and small, low-set, rounded naked ears at the back of the cheeks."""
     s = L.s
     HL = s.head_len
+    _trunk(b, L)
     b.add(_loft(L, HEAD_ROWS, pinch=0.18), s.coat)
     # lower jaw: its own narrower shell, so a crease (the mouth line) runs under the overhanging upper lip
     b.add(_loft(L, JAW_ROWS, sides=18, pinch=0.15), s.coat)
@@ -178,20 +220,51 @@ def _eyes(mb, L, surf):
                             subdivisions=1), (0.92, 0.92, 0.90))
 
 
+def _shag_mask(co, s):
+    """Shag only on the furred body: none on the snout and nose, the naked tail or the feet."""
+    L = q.Layout(s)
+    d = Vector(co) - L.hb
+    t = d.dot(L.F) / s.head_len
+    snout = nh.smoothstep(0.30, 0.55, t)
+    tail = nh.smoothstep(L.yh + s.girth[0] * 0.6, L.yh + s.girth[0] * 1.2, co[1])
+    feet = 1.0 - nh.smoothstep(0.02, 0.06, co[2])
+    return max(0.0, (1.0 - snout) * (1.0 - tail) * (1.0 - feet))
+
+
+def _whiskers(mb, L):
+    """Long, fine pale whiskers fanning back from the sides of the snout (a gymnure's mark)."""
+    HL = L.s.head_len
+    for sx in (-1, 1):
+        for i, (t, u, ang, ln) in enumerate(((0.86, -0.01, 0.25, 0.55), (0.82, -0.03, 0.05, 0.62),
+                                             (0.80, 0.01, 0.45, 0.50), (0.77, -0.05, -0.15, 0.48),
+                                             (0.74, 0.00, 0.30, 0.42))):
+            root = Vector(L.h(t, sx * 0.06, u))
+            d = (Vector((sx * 0.9, 0, 0)) + L.F * -0.55 + L.U * ang).normalized()
+            pts = [root, root + d * HL * ln * 0.5 + L.U * HL * 0.01, root + d * HL * ln - L.U * HL * 0.04 * ln]
+            mb.add(nh.tube([tuple(p) for p in pts], [0.0016, 0.0011, 0.0004], sides=4), (0.80, 0.78, 0.72))
+
+
+def _details(mb, L, surf):
+    _eyes(mb, L, surf)
+    _whiskers(mb, L)
+
+
 PATTERN = q.combine(q.pink_tail((0.70, 0.55, 0.50)), _face)
 
 SPEC = q.Spec(
     name="DeinogalerixKoenigswaldi",
     leg_f=0.165, leg_h=0.22, length=0.40, girth=(0.12, 0.14), belly=1.0,
-    leg_r=(0.034, 0.038), leg_taper=0.62, foot="plantigrade", stride=0.07,
+    leg_r=(0.040, 0.046), leg_taper=0.66, foot="plantigrade", stride=0.07,
     neck_len=0.07, neck_angle=4, neck_r=(0.105, 0.095),
     head_len=0.40, head_r=(0.085, 0.095), snout_r=(0.016, 0.017), head_pitch=10,
     cranium=1.0, jaw=0.0, eye_t=0.44, eye_u=0.45, eye_r=0.012,
-    ears="none", ear_size=0.042,
+    ears="none", ear_size=0.052,
     tail_len=0.62, tail_r=0.034, tail_droop=0.35,
     coat=(0.34, 0.27, 0.20), dark=(0.20, 0.15, 0.11), pale=(0.62, 0.54, 0.43),
     pattern=PATTERN,
-    shag=0.0045, extra=_head, extra_details=_eyes, voxel=0.008, max_tris=5600,
+    # coarse, shaggy moonrat coat (iNat Echinosorex photos), smooth on the snout, feet and naked tail
+    shag=0.011, shag_mask=_shag_mask,
+    extra=_head, extra_details=_details, voxel=0.007, max_tris=6200,
 )
 
 if __name__ == "__main__":

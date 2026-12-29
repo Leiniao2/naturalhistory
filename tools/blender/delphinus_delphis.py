@@ -400,11 +400,11 @@ def d_body_color(p, n):
 
     side = Vector((y, r * 0.15))
     # dark stripe from the mouth corner back to the flipper
-    col = nh.lerp(col, STRIPE, (1.0 - nh.smoothstep(0.007, 0.015, seg_dist(side, (D_MOUTH_Y + 0.01, -0.20 * 0.15), (-0.56, -0.66 * 0.15)))) * 0.85)
+    col = nh.lerp(col, STRIPE, (1.0 - nh.smoothstep(0.008, 0.022, seg_dist(side, (D_MOUTH_Y + 0.01, -0.20 * 0.15), (-0.56, -0.66 * 0.15)))) * 0.80)
     # dark eye patch, joined to the beak base by a thin line
     ez = 0.06 * 0.15
     col = nh.lerp(col, STRIPE, nh.smoothstep(0.034, 0.020, seg_dist(side, (D_EYE_Y - 0.006, ez), (D_EYE_Y + 0.016, ez))))
-    col = nh.lerp(col, STRIPE, (1.0 - nh.smoothstep(0.006, 0.012, seg_dist(side, (-0.862, 0.16 * 0.15), (D_EYE_Y, ez)))) * 0.85)
+    col = nh.lerp(col, STRIPE, (1.0 - nh.smoothstep(0.007, 0.017, seg_dist(side, (-0.862, 0.16 * 0.15), (D_EYE_Y, ez)))) * 0.85)
     # beak: dark above, darker tip and lip line, paler below
     if y < Y_MELON + 0.03:
         beak = D_CAPE if r > 0.0 else nh.lerp(D_HEAD_GREY, BELLY, nh.smoothstep(-0.3, -0.8, r) * 0.5)

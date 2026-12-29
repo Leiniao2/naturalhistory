@@ -70,3 +70,11 @@
 - Build: the head uses a finer fuse in the species script (voxel 3.2 mm, light smoothing on the head, the body smoothed as
   before) and the decimation keeps ~6.5k of the 12.5k skin triangles in the head; nostrils and the mouth line are dark inlays
   cast onto the skin. LOD0 13.9k tris (was 11.0k).
+
+## Re-audit 2026-12-28 (refinement)
+- Refs: this dossier's side/front restorations and skull casts (Commons rate-limited this session; Wikipedia article
+  images re-fetched: the skull/cranium photos only). Compared with the baked (fur) render.
+- Found: the face still reads (scored 2 in the 2026-12-14 rework); the fur normal map carries the coat; the buttocks
+  were two balls standing out behind the pelvis like a bustle in side view.
+- Changed: buttock ellipsoids moved 1.5 cm forward and flattened (depth .045 -> .036 S). Nothing else; tris unchanged.
+- Left: tube-like limbs with straight edges, square shoulder masses (would need a lofted limb rebuild).

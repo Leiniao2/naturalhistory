@@ -40,7 +40,7 @@ PALE = (0.86, 0.75, 0.56)       # belly, inner legs, muzzle, chin
 MANE_LIGHT = (0.70, 0.49, 0.22) # golden ruff around the face
 MANE_DARK = (0.34, 0.19, 0.08)  # long dark locks behind and on the chest
 TUFT = (0.18, 0.09, 0.04)
-NOSE = (0.36, 0.17, 0.13)
+NOSE = (0.24, 0.12, 0.10)
 EYE = (0.62, 0.42, 0.12)
 PUPIL = (0.03, 0.02, 0.01)
 LIP = (0.15, 0.08, 0.05)
@@ -154,13 +154,15 @@ def head(b):
     b.add(nh.tube([(-0.10, -1.01, 1.035), (0, -1.045, 1.055), (0.10, -1.01, 1.035)], [0.032, 0.038, 0.032],
                   sides=10), TAG_COAT)                                                  # brow ridge
     for s in (-1, 1):
-        b.add(nh.ellipsoid((s * 0.105, -0.98, 0.935), (0.07, 0.09, 0.065)), TAG_COAT)  # cheekbones
-        b.add(nh.ellipsoid((s * 0.048, -1.115, 0.885), (0.058, 0.055, 0.052)), TAG_COAT)  # whisker pads
+        b.add(nh.ellipsoid((s * 0.090, -0.99, 0.925), (0.078, 0.088, 0.062)), TAG_COAT)  # cheekbones, blending into the broad bridge
+        b.add(nh.ellipsoid((s * 0.040, -1.098, 0.855), (0.046, 0.048, 0.040)), TAG_COAT)  # whisker pads (r0's 0.058 balls read as a cartoon)
         b.add(nh.ellipsoid((s * 0.12, -0.86, 1.12), (0.055, 0.03, 0.055)), TAG_COAT)   # ears
-    b.add(nh.tube([(0, -0.99, 1.045), (0, -1.08, 1.0), (0, -1.135, 0.955)], [0.06, 0.058, 0.05], sides=12,
-                  scale_xy=(1.25, 0.8)), TAG_COAT)                                      # broad nose bridge
-    b.add(nh.tube([(0, -0.92, 0.87), (0, -1.07, 0.84)], [0.075, 0.05], sides=12), TAG_COAT)  # lower jaw
-    b.add(nh.ellipsoid((0, -1.085, 0.82), (0.05, 0.045, 0.035)), TAG_COAT)             # chin
+    # (face photos: a long bridge, nose well below eye level - eye-to-nose ~1.3x the eye spacing;
+    #  r0's nose sat level with the eyes, so the pads and chin hung under it like a puppet's mouth)
+    b.add(nh.tube([(0, -0.99, 1.045), (0, -1.08, 0.985), (0, -1.13, 0.915)], [0.045, 0.056, 0.05], sides=12,
+                  scale_xy=(1.45, 0.8)), TAG_COAT)                                      # broad nose bridge
+    b.add(nh.tube([(0, -0.92, 0.85), (0, -1.05, 0.81)], [0.075, 0.048], sides=12), TAG_COAT)  # lower jaw
+    b.add(nh.ellipsoid((0, -1.065, 0.795), (0.046, 0.040, 0.032)), TAG_COAT)           # chin, behind the pads
 
 
 def mane_volume(b):
@@ -279,8 +281,8 @@ def paint(bm):
         c = nh.lerp(c, PALE, min(1.0, under * 0.9 + inner * 0.6))
         # muzzle, whisker pads and chin are pale; dark lip line under the whisker pads
         if p.y < -1.04:
-            c = nh.lerp(c, PALE, 0.65 * nh.smoothstep(0.98, 0.9, p.z))
-            if 0.84 < p.z < 0.865 and p.y < -1.07:
+            c = nh.lerp(c, PALE, 0.45 * nh.smoothstep(0.91, 0.84, p.z))   # tawny bridge, pale lips and chin only
+            if 0.808 < p.z < 0.822 and p.y < -1.05 and abs(p.x) > 0.012:
                 c = nh.lerp(c, LIP, 0.8)
         # pale fur under the eyes
         if -1.06 < p.y < -1.0 and 0.94 < p.z < 0.975 and 0.04 < abs(p.x) < 0.11:
@@ -309,17 +311,17 @@ def paint(bm):
 def details(mb):
     for s in (-1, 1):
         # amber eyes set under the brow, with round pupils
-        mb.add(nh.ellipsoid((s * 0.073, -1.042, 0.992), (0.036, 0.014, 0.024), subdivisions=2), LIP)  # dark rim
-        mb.add(nh.ellipsoid((s * 0.073, -1.050, 0.992), (0.029, 0.013, 0.02), subdivisions=2), EYE)
-        mb.add(nh.ellipsoid((s * 0.073, -1.061, 0.992), (0.012, 0.005, 0.013), subdivisions=1), PUPIL)
+        mb.add(nh.ellipsoid((s * 0.080, -1.042, 1.000), (0.031, 0.013, 0.019), subdivisions=2), LIP)  # dark rim
+        mb.add(nh.ellipsoid((s * 0.080, -1.050, 1.000), (0.025, 0.012, 0.016), subdivisions=2), EYE)    # almond
+        mb.add(nh.ellipsoid((s * 0.080, -1.060, 1.000), (0.010, 0.005, 0.011), subdivisions=1), PUPIL)
         # whiskers fanning out from the pads
         for k in range(3):
             a = math.radians(-12 + k * 12)
-            start = Vector((s * 0.07, -1.13, 0.885 + k * 0.012))
+            start = Vector((s * 0.07, -1.12, 0.850 + k * 0.012))
             end = start + Vector((s * math.cos(a) * 0.16, 0.03, math.sin(a) * 0.05))
             mb.add(nh.tube([tuple(start), tuple(end)], [0.0025, 0.0], sides=3), WHISKER)
     # nose leather: broad, flattened, on the end of the bridge
-    mb.add(nh.ellipsoid((0, -1.156, 0.952), (0.05, 0.016, 0.026), subdivisions=2,
+    mb.add(nh.ellipsoid((0, -1.150, 0.905), (0.043, 0.016, 0.024), subdivisions=2,
                         deform=lambda n: 1.0 - 0.35 * max(0.0, -n.z)), NOSE)
 
 

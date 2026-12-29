@@ -52,3 +52,13 @@
 
 ## Model log
 - 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes with lids, nose pad + nostrils, tiny mouth at the tip, snout tilt 8 -> 12 deg, cupped rounded ears 0.14 -> 0.24. Face 1 -> 2. Tris 11.4k -> 13.3k.
+
+## Model iterate 2026-12-28 (b27 re-audit)
+- Refs (Wikipedia media list): "Eurotamandua NT small" (Tamura, side life restoration), "Eurotamandua
+  joresi" Messel slab (dorsal-ish skeleton). Tamandua used for the face (closest look-alike).
+- r0 scored silhouette 1: stiff thick cone tail (r 0.085), pillar legs making the shoulders and haunches
+  read as two square blocks, head carried level, snout with a bulb tip.
+- r1-r3: tail r 0.085 -> 0.06, length 0.72 -> 0.78, curl -12 -> -28 (tapering, prehensile-looking);
+  trunk slimmer (width 0.15 -> 0.13) with a fuller mid-trunk egg; pillar legs thick 0.9 -> 0.75;
+  neck 10 -> 20 deg (head raised as Tamura); wedge snout (no bulb), 1.15 -> 0.92 long, root r 0.27;
+  fur noise 0.6. Tris 13.25k -> 13.3k. Unverified in-game.

@@ -25,21 +25,21 @@ from mathutils import Vector  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="PalaeolagusHaydeni",
-    length=0.3, shoulder=0.205, hip=0.265, width=0.095, depth=0.105, belly=1.1, arch=0.06,
-    fore_r=0.02, hind_r=0.046, shin=0.5, foot="paw", foot_r=0.022, toes=4, hock=0.9, stride=0.03,
-    neck_len=0.035, neck_angle=35, neck_r=0.065,
-    head_len=0.15, head_w=0.4, head_h=0.42, snout=0.36, snout_r=(0.34, 0.26), snout_tilt=30, jaw=0.6, jaw_r=0.2,
-    ear=0.72, ear_angle=14, eye=0.14, eye_pos=(0.34, -0.12, 0.16), nose_col=(0.42, 0.28, 0.26),
-    tail_len=0.04, tail_r=0.035, tail_angle=35, tail_tuft=0.04,
+    length=0.24, shoulder=0.225, hip=0.28, width=0.095, depth=0.112, belly=1.0, arch=0.07,
+    fore_r=0.024, hind_r=0.046, shin=0.5, foot="paw", foot_r=0.022, toes=4, hock=0.9, stride=0.03,
+    neck_len=0.085, neck_angle=58, neck_r=0.062,
+    head_len=0.145, head_w=0.4, head_h=0.45, snout=0.25, snout_r=(0.34, 0.24), snout_flat=1.25, snout_tilt=34, jaw=0.6, jaw_r=0.2,
+    ear=0.0, ear_angle=10, eye=0.14, eye_pos=(0.34, -0.12, 0.16), nose_col=(0.42, 0.28, 0.26),
+    tail_len=0.03, tail_r=0.032, tail_angle=65, tail_tuft=0.036,
     coat=(0.50, 0.42, 0.32), back=(0.38, 0.32, 0.25), pale=(0.88, 0.84, 0.76), pale_amt=0.85,
     voxel=0.004, max_tris=9000, ground=(0.45, 0.45, 0.32),
     # face rework 2026-12-14 (nh_pal_quad opt-in face params): rabbit face (cottontail / European rabbit
     # as the living look-alike): big dark eyes set high on the side of the head, a small pinkish nose
     # with forward slit nostrils over a split upper lip, puffy whisker pads, tall cupped ears
     eye_style="set", eye_fwd=0.05, eye_sink=0.4, lid=0.15, iris=(0.1, 0.06, 0.04), brow=0.3,
-    nose_pad=0.45, nostrils=0.18, nostril_style="front", nostril_z=0.3, nostril_spread=0.7,
+    nose_pad=0.4, nostrils=0.11, nostril_style="front", nostril_z=0.3, nostril_spread=0.7,
     lip=0.006, lip_corner=0.1, face_res=1,
-    ear_cup=0.5, ear_w=0.26, ear_turn=20,
+    
 )
 
 L = q.Layout(SPEC)
@@ -59,11 +59,24 @@ def extra(b, L):
     s = L.s
     mid = (L.sh + L.hp) * 0.5
     # rounded, arched back: one smooth egg over the trunk hides the kink of the 3-point back tube
-    b.add(nh.ellipsoid((0, mid.y + 0.02, mid.z + s.depth * 0.4 + s.arch * 0.6), (s.width * 1.02, s.length * 0.68, s.depth * 0.8), subdivisions=4), s.coat)
+    b.add(nh.ellipsoid((0, mid.y + 0.02, mid.z + s.depth * 0.4 + s.arch * 0.6), (s.width * 1.02, s.length * 0.6, s.depth * 0.74), subdivisions=4), s.coat)
     for x in (-1, 1):
         px = x * s.width * 1.05
         b.add(nh.ellipsoid((px, L.hp.y - 0.02, 0.018), (0.024, 0.075, 0.018)), s.coat)
     h, k = L.h, s.head_len
+    # tall rabbit ears fused into the head (the loose cupped-ear shells bake black): thin
+    # leaf-shaped blades, broad side facing out and a little forward, leaning back and out
+    import math
+    from mathutils import Matrix
+    E = 0.64 * k
+    for sx in (-1, 1):
+        ear = nh.ellipsoid((0, 0, 0), (0.06 * E, 0.25 * E, 0.5 * E), subdivisions=4)
+        nh.transform(ear, Matrix.Translation((0, 0, 0.46 * E)))
+        nh.transform(ear, Matrix.Rotation(math.radians(sx * 28), 4, "Z"))
+        nh.transform(ear, Matrix.Rotation(math.radians(sx * 14), 4, "Y"))
+        nh.transform(ear, Matrix.Rotation(math.radians(-22), 4, "X"))
+        nh.transform(ear, Matrix.Translation(h(sx * 0.15, 0.12, 0.32)))
+        b.add(ear, s.coat)
     for sx in (-1, 1):   # puffy whisker pads either side of the split upper lip
         b.add(nh.ellipsoid(h(sx * 0.1, -0.5, -0.3), (0.12 * k, 0.12 * k, 0.11 * k)), s.coat)
 

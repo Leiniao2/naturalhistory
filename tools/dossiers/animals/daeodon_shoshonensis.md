@@ -47,3 +47,16 @@ Omnivore/scavenger; open woodland to grassland of North America.
 - Added a deep, laterally flattened snout (taller than wide) and a broader hump base in head_extra. Side view snout now deep; head-on it still reads somewhat tubular because the head is pitched 32 deg down; top view still shows a crease along the withers (nh_neo_quad hump is a narrow ridge). Leg positions unchanged (front 0.39, rear 0.85 from FBX).
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set small eyes under a heavy brow, nose disc + nostrils, lip line, cupped pointed ears (builder ears 'none', bead eyes/lids removed; nh_neo_quad untouched).
+
+## Re-audit 2026-12-28 (model-iterate, 5 rounds) - rebuilt on nh_pal_quad
+- References (Wikipedia media list, fetched 2026-12-28): CM 1594 skeletal with human scale (lateral), "Dinohyus"
+  Carnegie mount (lateral + skull close-up), 3D life restoration (Daeodon_shoshonensis_.png, three-quarter),
+  Knight entelodont (side); wild boar (iNaturalist research-grade, side/front) and warthog as the face analogue.
+  Measured on CM 1594: snout-rump ~1.8 x withers height, skull ~0.46 x withers height, ribcage floor ~0.44 x height.
+- Before (nh_neo_quad): lumpy separate-ball withers and rump, an anteater-like tapering tube head, bulging knob legs.
+- After: rebuilt with nh_pal_quad and the entelodont head / leg helpers of archaeotherium_mortoni.py
+  (imported): deep, laterally narrow wedge snout (snout_r 0.40/0.24 head units, flat 0.58), jugal flanges and chin
+  knobs, canines; a withers ridge tube sloping to lower loins (shoulder 1.12 vs hip 0.90); clearance 0.33 -> 0.43;
+  jointed slim legs. nh_face_post FACE dropped (the pal_quad face options carry eyes, nose disc, lips, ears).
+- Map: mapHip 0.52 -> 0.43, mapLegFront 0.39, mapLegRear 0.85 -> 0.86 (measured on the new FBX).
+- Still differs: smooth skin (no bristles in geometry), flanges subtle (as in Daeodon), no top view found.

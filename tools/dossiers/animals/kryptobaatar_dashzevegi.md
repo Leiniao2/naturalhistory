@@ -57,3 +57,15 @@
 - r6 (rebuilt on nh_pal_quad): rodent-like body raised on semi-sprawled legs, broad blunt
   head, lidless dark eyes set in, cupped round ears, small nose, paired incisors, long thin
   tail, neck fill. 9923 -> 11156 tris.
+
+## Re-audit 2026-12-28 (model-iterate, 3 rounds)
+- Refs fetched: Commons Catopsbaatar.jpg (life restoration, side), Kryptobaatar_dashzevegi.png (skull outline,
+  lateral), Kryptobaatar_dashzevegi.jpg (skeleton cast, 3/4), Kryptobaatar_skull.jpg (skull views). Living face
+  analogue: murid rodents (no direct photo needed beyond the restoration).
+- Old: hamster-like balloon head (head_w 0.50) with a short blunt muzzle, eyes bulging on the skull top, a large
+  brown nose blob, long yellow fang-like incisors.
+- New: head narrower and lower (head_w 0.50->0.42, head_h 0.40->0.36) with a longer tapering snout (0.36->0.52, tip
+  radius 0.21->0.125), eyes moved down onto the side of the head (Catopsbaatar restoration), smaller nose, incisors
+  shortened 0.11->0.08 and slimmer, round pinnae lowered onto the skull after the head change.
+- Left: eyes still a little goggle-like; limbs are builder tubes (sprawling elbows not modelled).
+- LOD0 11156 -> 11156 tris. Unverified in-game.

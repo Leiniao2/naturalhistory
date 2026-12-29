@@ -13,3 +13,17 @@
 11. **Data**: none wrong.
 
 Model review 2026-12-17 (w_vert2), 2 rounds: scale plates had an inside-out frame (left-handed rotation, det -1) so they rendered black-teal with gold blotches -> right-handed frame, plates now outward brown; skin pink (0.55,0.45,0.40) -> dark grey-brown (0.22,0.17,0.14); scale brown deepened to (0.30,0.17,0.08) linear; back arched (peak z 0.36 -> 0.40) and head lowered (snout z 0.225 -> 0.16). 24924 tris unchanged. Left: tail a bit narrow, fore-claws small. Unverified in-game.
+
+## Re-audit 2026-12-28 (b20, 8 rounds)
+- New refs: iNaturalist research-grade photos (obs 230062376 forest side-quarter, live, khaki-olive scales; obs 171212686
+  night side, head and claws; obs 77296542 camera-trap side for length:height) + Commons NHM London mount (face three-quarter,
+  bare grey face with small hooded eye, crown scaled down to the eye, blunt rounded nose pad) and the Line1 mount (side).
+  No front face photo of a live animal found; head-on face inferred from the NHM mount three-quarter.
+- Measured: height/length (snout-tail tip, standing) ~0.37 on obs 77296542; back highest over the loins/hind legs; tail far
+  half on the ground; belly clearance ~0.2-0.25 of height.
+- Model: back arch raised and moved over the hind legs (height/length 0.327 -> 0.368, belly 0.22 -> 0.24); thicker tail
+  that rests on the ground; new low-poly pointed shield scales (48 tris, rounded front, blunt point behind, raised mid-line,
+  slightly bent to the body) in place of icosphere discs; scaled outer limbs (were bare tubes); small dense crown scales
+  stopping above the eye; blunt rounded snout with a nose pad (was a sharp cone); eye moved low on the bare face; scale
+  colour olive grey-brown (0.32,0.24,0.12) with paler worn rear edges, face skin grey-brown. LOD0 24924 -> 21324 tris.
+- Left: no live head-on face photo; claws approximate. Unverified in-game.

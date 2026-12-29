@@ -29,12 +29,12 @@ CLAW_TIP = (0.55, 0.50, 0.42)   # worn paler toward the point
 
 SPEC = q.Spec(
     name="EurotamanduaJoresi",
-    length=0.6, shoulder=0.43, hip=0.46, width=0.15, depth=0.14, arch=0.03,
+    length=0.62, shoulder=0.43, hip=0.47, width=0.13, depth=0.14, arch=0.03,
     fore_r=0.058, hind_r=0.062, shin=0.7, foot="paw", foot_r=0.04, toes=3, hock=0.2, stride=0.06,
-    neck_len=0.14, neck_angle=10, neck_r=0.07,
-    head_len=0.2, head_w=0.32, head_h=0.32, snout=1.15, snout_r=(0.22, 0.1), snout_tilt=12, jaw=0.0,
+    neck_len=0.15, neck_angle=20, neck_r=0.065,
+    head_len=0.2, head_w=0.32, head_h=0.32, snout=0.92, snout_r=(0.27, 0.11), snout_tilt=12, muzzle="carnivore", jaw=0.0,
     ear=0.24, ear_shape="round", ear_angle=30, eye=0.05, eye_pos=(0.28, -0.22, 0.1), nose_col=(0.1, 0.08, 0.07),
-    tail_len=0.72, tail_r=0.085, tail_angle=-28, tail_curl=-12,
+    tail_len=0.78, tail_r=0.06, tail_angle=-22, tail_curl=-28, fur=0.6,
     coat=(0.70, 0.60, 0.42), back=(0.22, 0.18, 0.15), pale=(0.80, 0.72, 0.56), pale_amt=0.5, dark_legs=0.2,
     voxel=0.009, max_tris=11000, ground=(0.32, 0.40, 0.24),
     # face rework 2026-12-14 (nh_pal_quad opt-in face params): tamandua face (the closest living
@@ -63,9 +63,9 @@ def extra(b, L):
     """A full, rounded trunk and stout digging forelimbs (Messel skeleton; Wikipedia restoration)."""
     s = L.s
     mid = L.sh.lerp(L.hp, 0.5)
-    b.add(nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.1), (s.width * 0.95, s.length * 0.44, s.depth * 0.6)), s.coat)
+    b.add(nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.05), (s.width * 1.05, s.length * 0.52, s.depth * 0.85)), s.coat)
     P.neck_fill(b, L)
-    P.pillar_legs(b, L, thick=0.9)
+    P.pillar_legs(b, L, thick=0.75)
 
 
 if __name__ == "__main__":

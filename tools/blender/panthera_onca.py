@@ -46,7 +46,9 @@ LIP = (0.08, 0.05, 0.04)
 WHISKER = (0.95, 0.93, 0.88)
 CLAW = (0.80, 0.76, 0.68)
 
-VOXEL = 0.029
+VOXEL = 0.037        # body; the markings are surface discs (spot_decals), not vertex colour
+HEAD_VOXEL = 0.016   # the head is its own finer shell so the face can be modelled
+MARKS = [True]       # False while painting the body under the decals
 
 CLAW_TIPS = []
 EYES = []         # eye centres on the face, found once the body is fused
@@ -107,12 +109,15 @@ def head(b):
     b.add(nh.tube([(-0.095, -0.895, 0.845), (0, -0.925, 0.865), (0.095, -0.895, 0.845)], [0.034, 0.04, 0.034],
                   sides=10), COAT)                                                      # brow
     for s in (-1, 1):
-        b.add(nh.ellipsoid((s * 0.12, -0.86, 0.745), (0.085, 0.10, 0.075)), COAT)      # heavy cheeks
-        b.add(nh.ellipsoid((s * 0.04, -1.03, 0.705), (0.046, 0.05, 0.045)), COAT)      # whisker pads
+        # cheek ruffs behind and below the eyes, blending into the skull (r0's separate balls
+        # bulged like a hamster's pouches)
+        b.add(nh.ellipsoid((s * 0.100, -0.83, 0.76), (0.066, 0.095, 0.066)), COAT)
+        b.add(nh.ellipsoid((s * 0.026, -0.995, 0.724), (0.030, 0.037, 0.026)), COAT)   # whisker pads, tucked under the nose
     b.add(nh.tube([(0, -0.87, 0.865), (0, -0.97, 0.815), (0, -1.06, 0.765)], [0.064, 0.056, 0.046], sides=12,
                   scale_xy=(1.05, 0.85)), COAT)                                           # short broad muzzle, steep nose bridge
-    b.add(nh.tube([(0, -0.81, 0.68), (0, -1.0, 0.66)], [0.072, 0.046], sides=12), COAT)  # jaw
-    b.add(nh.ellipsoid((0, -1.0, 0.628), (0.05, 0.045, 0.036)), COAT)                  # chin
+    b.add(nh.tube([(0, -0.80, 0.69), (0, -0.985, 0.672)], [0.066, 0.040], sides=12), COAT)  # jaw
+    b.add(nh.ellipsoid((0, -0.965, 0.66), (0.034, 0.032, 0.024)), COAT)                # small, recessed chin
+    b.add(nh.tube([(0, -0.60, 0.70), (0, -0.70, 0.75)], [0.15, 0.15], sides=14), COAT)  # neck stub (buried in the body's neck)
 
 
 def ears(b):
@@ -213,7 +218,7 @@ def paint(co, n):
         # spots near the root turning into dark rings, black tip
         ring = 0.5 + 0.5 * math.sin(tail_t * 32.0 + 0.6 * noise.noise(p * 12.0))
         rings = nh.smoothstep(0.55, 0.75, tail_t) * nh.smoothstep(0.7, 0.85, ring)
-        spots = solid_spots(p, 22.0, 0.32, 4.0) * (1.0 - nh.smoothstep(0.5, 0.7, tail_t))
+        spots = solid_spots(p, 22.0, 0.32, 4.0) * (1.0 - nh.smoothstep(0.5, 0.7, tail_t)) * MARKS[0]
         dark = max(rings, spots, nh.smoothstep(0.88, 0.93, tail_t))
         c = nh.lerp(c, SPOT, dark)
     elif is_head > 0.5:
@@ -221,7 +226,7 @@ def paint(co, n):
         muzzle = nh.smoothstep(-0.995, -1.03, p.y) * nh.smoothstep(0.715, 0.695, p.z) * nh.smoothstep(0.015, 0.04, abs(p.x))
         chin = nh.smoothstep(0.685, 0.655, p.z) * nh.smoothstep(-0.9, -0.95, p.y)
         c = nh.lerp(c, WHITE, max(muzzle, chin) * 0.9)
-        spot = solid_spots(p, 30.0, 0.32, 1.0) * (1.0 - max(muzzle, chin))
+        spot = solid_spots(p, 30.0, 0.32, 1.0) * (1.0 - max(muzzle, chin)) * MARKS[0]
         c = nh.lerp(c, SPOT, spot)
         # dark eye-liner with pale fur just below each eye
         for e in EYES:
@@ -229,15 +234,15 @@ def paint(co, n):
             r = Vector((q.x, q.y, q.z * 1.35)).length
             if r < 0.05:
                 c = nh.lerp(c, nh.lerp(WHITE, COAT, 0.4), nh.smoothstep(-0.01, -0.03, q.z) * (1 - nh.smoothstep(0.035, 0.05, r)))
-                c = nh.lerp(c, SPOT, 1.0 - nh.smoothstep(0.034, 0.042, r))
+                c = nh.lerp(c, SPOT, 1.0 - nh.smoothstep(0.026, 0.032, r))
         # black lip line under the whisker pads
-        if p.y < -0.92 and 0.655 < p.z < 0.68 and abs(p.x) < 0.10:
-            c = nh.lerp(c, LIP, 0.85)
+        if p.y < -0.92 and 0.662 < p.z < 0.674 and 0.022 < abs(p.x) < 0.09:
+            c = nh.lerp(c, LIP, 0.85)   # mouth line along the sides (r0's full-width band read as a grin)
         # ear backs black with a pale central spot
         if p.z > 0.91 and abs(p.x) > 0.07 and n.y > 0.1:
             e = Vector((abs(p.x) - 0.122, p.y + 0.72, p.z - 0.96)).length
             c = SPOT if e > 0.02 else nh.lerp(WHITE, COAT, 0.3)
-    else:
+    elif MARKS[0]:
         if leg > 0.5 or white > 0.5:
             # solid spots on the legs; big black blotches on the white belly
             freq = 19.0 if white < 0.5 else 10.0
@@ -308,8 +313,8 @@ def details(mb, surf):
         # yellow-amber eyes set into the face under the brow, with round pupils
         e = EYES[0 if s < 0 else 1]
         look = (EYE_NORMALS[0 if s < 0 else 1] * 0.4 + Vector((s * 0.15, -1, 0.05))).normalized()
-        mb.add(nh.ellipsoid(tuple(e - look * 0.014), (0.029, 0.029, 0.021), subdivisions=3), EYE)
-        mb.add(nh.ellipsoid(tuple(e + look * 0.0075), (0.011, 0.011, 0.0125), subdivisions=2), PUPIL)
+        mb.add(nh.ellipsoid(tuple(e - look * 0.011), (0.023, 0.022, 0.015), subdivisions=3), EYE)   # almond, not goggles
+        mb.add(nh.ellipsoid(tuple(e + look * 0.0075), (0.0085, 0.0085, 0.0095), subdivisions=2), PUPIL)
         # whiskers fanning out from the pads
         for k in range(4):
             a = math.radians(-16 + k * 10)
@@ -317,13 +322,137 @@ def details(mb, surf):
             end = start + Vector((s * math.cos(a) * 0.17, 0.06, math.sin(a) * 0.05))
             mb.add(nh.tube([tuple(start - n * 0.004), tuple(end)], [0.0025, 0.0], sides=3), WHISKER)
     # nose leather: broad and flat on the end of the muzzle
-    p, n = surf.hit((0, -0.85, 0.785), (0, -1, -0.1))
-    mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.004, 0))), (0.034, 0.012, 0.019), subdivisions=2,
+    p, n = surf.hit((0, -1.30, 0.772), (0, 1, 0))
+    mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.004, 0))), (0.030, 0.012, 0.018), subdivisions=2,
                         deform=lambda v: 1.0 - 0.35 * max(0.0, -v.z)), NOSE)
     # claws peeking out of the toe fur
     for tip, d in CLAW_TIPS:
         base = tip - d * 0.01
         mb.add(nh.tube([base, tip + d * 0.012 + Vector((0, 0, -0.016))], [0.007, 0.0], sides=6), CLAW)
+
+
+def _disc(bm_list, surf, p, n, t1, rx, ry, lift, segs=6):
+    """A small flat ellipse laid on the surface (rim snapped to it), lift above it."""
+    t1 = (t1 - n * t1.dot(n)).normalized()
+    t2 = n.cross(t1).normalized()
+    dbm = bmesh.new()
+    centre = dbm.verts.new(p + n * (lift + 0.0006))
+    ring = []
+    for i in range(segs):
+        a = i / segs * math.tau
+        q = p + t1 * math.cos(a) * rx + t2 * math.sin(a) * ry
+        loc, nn, _i, _d = surf.tree.find_nearest(q)
+        ring.append(dbm.verts.new((loc if loc is not None else q) + (nn if loc is not None else n) * lift))
+    for i in range(segs):
+        dbm.faces.new([centre, ring[i], ring[(i + 1) % segs]])
+    bmesh.ops.recalc_face_normals(dbm, faces=dbm.faces)
+    if dbm.faces[0].normal.dot(n) < 0:
+        bmesh.ops.reverse_faces(dbm, faces=dbm.faces)
+    bm_list.append(dbm)
+
+
+def spot_decals(bm, surf, seed=3):
+    """The coat markings as discs on the body (vertex colours on the voxel grid smeared them):
+    rosettes (a darker-orange centre, a ring of 4-6 black blotches with gaps, 1-3 central dots)
+    on the trunk; solid spots on the legs, neck and tail base; big blotches on the white belly.
+    Returns {colour: [bmesh, ...]}."""
+    import random
+    rnd = random.Random(seed)
+    out = {SPOT: [], COAT_DEEP: []}
+    verts = list(bm.verts)
+    rnd.shuffle(verts)
+    grid = {}
+    cell = 0.045
+    MARKS[0] = False
+    for v in verts:
+        p, n = v.co.copy(), v.normal.copy()
+        if p.z < 0.10 or on_head(p) or p.y < -0.62:
+            continue
+        td, tt = tail_param(p)
+        tail = td < 0.075 and p.y > 0.6
+        if tail and tt > 0.5:
+            continue
+        c = paint(p, n)
+        white = sum(c) / 3.0 > 0.78
+        leg = p.z < 0.32 and not tail
+        neck = p.y < -0.42 and p.z > 0.55
+        if white:
+            kind, sp = "blotch", 0.10
+        elif leg or tail or neck:
+            kind, sp = "spot", 0.042
+        else:
+            kind, sp = "rosette", 0.072
+        sp *= 0.9 + 0.2 * rnd.random()
+        k = (int(p.x // cell), int(p.y // cell), int(p.z // cell))
+        near = [q for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2) for dz in (-2, -1, 0, 1, 2)
+                for q in grid.get((k[0] + dx, k[1] + dy, k[2] + dz), ())]
+        if any((q[0] - p).length < max(sp, q[1]) for q in near):
+            continue
+        grid.setdefault(k, []).append((p, sp))
+        t1 = Vector((0, 1, 0)) if abs(n.y) < 0.9 else Vector((1, 0, 0))
+        if kind == "spot":
+            r = 0.010 + 0.007 * rnd.random()
+            _disc(out[SPOT], surf, p, n, t1, r * (1 + 0.25 * rnd.random()), r, 0.0018, segs=5)
+        elif kind == "blotch":
+            r = 0.022 + 0.012 * rnd.random()
+            _disc(out[SPOT], surf, p, n, t1.lerp(n.cross(t1), rnd.random()), r * 1.3, r, 0.0018, segs=8)
+        else:
+            R = 0.027 + 0.009 * rnd.random()
+            _disc(out[COAT_DEEP], surf, p, n, t1, R * 0.95, R * 0.85, 0.0010, segs=8)
+            tt1 = (t1 - n * t1.dot(n)).normalized()
+            tt2 = n.cross(tt1).normalized()
+            m = 5 + int(rnd.random() * 2)
+            gap = int(rnd.random() * m)
+            a0 = rnd.random() * math.tau
+            for i in range(m):
+                if i == gap and rnd.random() < 0.7:
+                    continue                                    # broken ring
+                a = a0 + i / m * math.tau + (rnd.random() - 0.5) * 0.3
+                q = p + (tt1 * math.cos(a) * 0.95 + tt2 * math.sin(a) * 0.85) * R
+                loc, nn, _i, _d = surf.tree.find_nearest(q)
+                if loc is None:
+                    continue
+                tang = (-tt1 * math.sin(a) + tt2 * math.cos(a))
+                _disc(out[SPOT], surf, loc, nn, tang, R * (0.34 + 0.12 * rnd.random()), R * 0.21, 0.0020, segs=5)
+            for i in range(1 + int(rnd.random() * 1.6)):
+                a = rnd.random() * math.tau
+                q = p + (tt1 * math.cos(a) + tt2 * math.sin(a)) * R * 0.3 * rnd.random()
+                loc, nn, _i, _d = surf.tree.find_nearest(q)
+                if loc is not None:
+                    _disc(out[SPOT], surf, loc, nn, tt1, R * 0.14, R * 0.12, 0.0020, segs=5)
+    MARKS[0] = True
+    print(f"Jaguar: {len(out[SPOT])} black and {len(out[COAT_DEEP])} rosette-centre decals")
+    return out
+
+
+def head_spot_decals(bm, surf, out, seed=8):
+    """Small solid spots over the crown, brow, cheeks and neck of the head shell, clear of the
+    eyes, the white muzzle and chin, the nose bridge tip and the ears (photos: dense small spots,
+    larger down the neck)."""
+    import random
+    rnd = random.Random(seed)
+    verts = list(bm.verts)
+    rnd.shuffle(verts)
+    placed = []
+    MARKS[0] = False
+    for v in verts:
+        p, n = v.co.copy(), v.normal.copy()
+        if (p.z > 0.905 and abs(p.x) > 0.075) or p.y < -1.0 or n.z < -0.5:   # skip the ears
+            continue
+        if any((p - e).length < 0.045 for e in EYES):
+            continue
+        if sum(paint(p, n)) / 3.0 > 0.72:
+            continue
+        neck = p.y > -0.72
+        sp = (0.042 if neck else 0.028) * (0.9 + 0.2 * rnd.random())
+        if any((q - p).length < sp for q in placed):
+            continue
+        placed.append(p)
+        r = (0.012 if neck else 0.0075) * (1.0 + 0.5 * rnd.random())
+        t1 = Vector((0, 1, 0)) if abs(n.y) < 0.9 else Vector((1, 0, 0))
+        _disc(out[SPOT], surf, p, n, t1, r * (1 + 0.3 * rnd.random()), r, 0.0012, segs=6)
+    MARKS[0] = True
+    print(f"Jaguar: {len(placed)} head spots")
 
 
 def build():
@@ -335,21 +464,36 @@ def build():
     front_leg(b, 0.15, 0.10)
     hind_leg(b, -0.16, 0.08)
     hind_leg(b, 0.16, -0.10)
-    head(b)
-    ears(b)
     tail(b)
     fused = b.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5)
-    fused.normal_update()
-    for v in fused.verts:
-        v.co += v.normal * fur_displace(v.co, v.normal)
-    fused.normal_update()
+    bh = nh.MeshBuilder()
+    head(bh)
+    ears(bh)
+    fhead = bh.fuse(voxel=HEAD_VOXEL, smooth=4, smooth_factor=0.5)
+    for m in (fused, fhead):
+        m.normal_update()
+        for v in m.verts:
+            v.co += v.normal * fur_displace(v.co, v.normal)
+        m.normal_update()
 
     surf = Surface(fused)
-    find_eyes(surf)
-    refine(fused)
+    hsurf = Surface(fhead)
+    find_eyes(hsurf)
+    decals = spot_decals(fused, surf)
+    head_spot_decals(fhead, hsurf, decals)
     mb = nh.MeshBuilder()
-    mb.add(fused, color=paint)
-    details(mb, surf)
+
+    def body_paint(co, n):
+        MARKS[0] = False
+        c = paint(co, n)
+        MARKS[0] = True
+        return c
+    mb.add(fused, color=body_paint)
+    mb.add(fhead, color=body_paint)   # head spots are decals too
+    for col, parts in decals.items():
+        for d in parts:
+            mb.add(d, col)
+    details(mb, hsurf)
     obj = mb.to_object("Jaguar")
     nh.ground_to_zero(obj)
     return obj

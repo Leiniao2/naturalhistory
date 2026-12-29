@@ -71,3 +71,21 @@
 
 ## 11. Data problems
 - mapHip 0.49 -> 0.58 (fixed). Everything else consistent.
+
+## Re-audit (2026-12-28)
+- **Refs**: iNaturalist research-grade A. jubatus photos (scratch inat_cheetah):
+  - obs 36979517: lying, side and front, dense spotting;
+  - obs 333606292: side-face close-up;
+  - obs 97428886: running, high side;
+  - obs 18029584: three-quarter.
+- **r0 problem**: the spots were vertex-colour smudges on the 2 cm body voxel grid, so they rendered as blurry squares and crosses, about 0.06 apart. This was the crudest part of the model. The photos show ~2000 small solid round spots, evenly spread.
+- **Tries**:
+  - r1-r2: cutting the mesh along the spot outlines gave jagged polygon shards at this density (rejected).
+- **Fix (r3-r5)**: spots are thin 8-segment discs laid on the surface. Their rims are snapped to the body with a BVH, so they hug the legs.
+  - Jittered Poisson spread at 0.037 spacing, radius 0.0095-0.0155, with fewer and smaller spots on the white underside.
+  - Skipped on the paws and the ringed tail tip.
+  - Also laid down the neck stub of the head shell.
+  - 497 discs in all.
+  - The body voxel goes 0.0205 → 0.0235 to pay for them.
+  - The head keeps its painted fine spots and tear lines; the face already scored 2.
+- Tris 19,936 → 20,456. Unverified in-game.

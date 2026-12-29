@@ -73,9 +73,9 @@ def head_section(y, a):
     corner = nh.smoothstep(Y_CORNER + 0.03, Y_CORNER - 0.01, y)  # the lip ends at the mouth corner
     below = r - g
     if below < 0.0:   # lower jaw: bowed out just under the lip, rounding into the deep throat
-        k = 1.0 + 0.055 * corner * nh.smoothstep(0.0, -0.08, below) * nh.smoothstep(-0.75, -0.25, below)
+        k = 1.0 + 0.04 * corner * nh.smoothstep(0.0, -0.14, below) * nh.smoothstep(-0.80, -0.30, below)
     else:             # upper jaw: tucked in a little above the gape
-        k = 1.0 - 0.03 * corner * (1.0 - nh.smoothstep(0.0, 0.35, below))
+        k = 1.0 - 0.02 * corner * nh.smoothstep(0.0, 0.10, below) * (1.0 - nh.smoothstep(0.10, 0.40, below))
     k = 1.0 + (k - 1.0) * f
     return Vector((p.x * k, p.y, p.z))
 
@@ -128,7 +128,7 @@ def body_color(p, n):
     if y < -0.10 and r < min(-0.30, gape(y) - 0.18):
         xx = p.x / max(dd.w(y), 1e-3)
         g = 0.5 + 0.5 * math.cos(xx * 34.0)
-        col = nh.lerp(col, GROOVE, 0.55 * nh.smoothstep(0.75, 0.95, g) * nh.smoothstep(-0.10, -0.25, y))
+        col = nh.lerp(col, GROOVE, 0.65 * nh.smoothstep(0.72, 0.95, g) * nh.smoothstep(-0.10, -0.25, y))
     # dark lip line
     if y < Y_CORNER + 0.004:
         col = nh.lerp(col, (0.10, 0.12, 0.16), (1.0 - nh.smoothstep(0.02, 0.06, abs(r - gape(y)))) * nh.smoothstep(-0.985, -0.95, y))
@@ -150,7 +150,7 @@ def sculpt(bm):
             xx = p.x / max(dd.w(y), 1e-3)
             g = 0.5 + 0.5 * math.cos(xx * 34.0)
             fade = nh.smoothstep(-0.98, -0.9, p.y) * nh.smoothstep(-0.12, -0.25, p.y) * nh.smoothstep(-0.28, -0.45, r)
-            d -= 0.0032 * nh.smoothstep(0.72, 0.95, g) * fade
+            d -= 0.0045 * nh.smoothstep(0.70, 0.95, g) * fade
         if -0.985 < p.y < -0.70 and r > 0.6:
             ridge = 1.0 - nh.smoothstep(0.004, 0.012, abs(p.x))
             d += 0.0035 * ridge * nh.smoothstep(-0.985, -0.95, p.y)
@@ -158,7 +158,7 @@ def sculpt(bm):
             d += 0.012 * (1.0 - nh.smoothstep(0.0, 0.034, abs(p.x))) * (1.0 - nh.smoothstep(0.0, 0.032, abs(p.y + 0.735)))
         if p.y < Y_CORNER + 0.004 and dd.outside(p) < 0.01:   # the gape: a sunk lip line to the mouth corner
             gd = abs(r - gape(p.y)) * max(dd.hb(y), 1e-3)
-            d -= 0.0045 * (1.0 - nh.smoothstep(0.0015, 0.006, gd)) * nh.smoothstep(-0.985, -0.95, p.y) \
+            d -= 0.0035 * (1.0 - nh.smoothstep(0.003, 0.011, gd)) * nh.smoothstep(-0.985, -0.95, p.y) \
                 * nh.smoothstep(Y_CORNER + 0.004, Y_CORNER - 0.006, p.y)
         if -0.68 < p.y < -0.58 and p.z > dd.zc(y) - dd.hb(y) * 0.4:   # the swelling round the eye, a soft brow above
             ez = dd.zc(EYE_Y) + EYE_R * dd.ht(EYE_Y)
@@ -185,7 +185,7 @@ def details(mb, tree):
         hit = tree.ray_cast(at + out * 0.05, -out, 0.3)
         if hit[0] is not None:
             at = hit[0]
-        nh.eye(mb, at, out, 0.0075, DARK, iris=(0.12, 0.08, 0.05), forward=(0, -1, 0))
+        nh.eye(mb, at - out * 0.002, out, 0.0062, DARK, iris=(0.12, 0.08, 0.05), forward=(0, -1, 0))
 dd.dorsal, dd.flipper, dd.flukes, dd.body_color = dorsal, flipper, flukes, body_color
 
 
@@ -194,14 +194,14 @@ def build():
     from mathutils.bvhtree import BVHTree
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)   # repainted after fusing
-    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 170, 56, head_section), grey)
+    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 170, 80, head_section), grey)
     parts.add(dd.dorsal(), grey)
     parts.add(dd.flukes(), grey)
     for sg in (-1, 1):
         parts.add(dd.flipper(sg), grey)
-    fused = parts.fuse(voxel=0.007, smooth=6, smooth_factor=0.5)
+    fused = parts.fuse(voxel=0.006, smooth=6, smooth_factor=0.5)
     sculpt(fused)
-    fused = cc.decimate(fused, 16000)
+    fused = cc.decimate(fused, 18000)
     tree = BVHTree.FromBMesh(fused)
     mb = nh.MeshBuilder()
     mb.add(fused.copy(), body_color)

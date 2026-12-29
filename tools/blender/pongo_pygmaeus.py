@@ -33,8 +33,8 @@ from nh_neo_hominin import _frame_ellipsoid, _ik  # noqa: E402
 
 FEMALE = "--female" in sys.argv
 NAME = "PongoPygmaeusFemale" if FEMALE else "PongoPygmaeus"
-COAT = (0.38, 0.12, 0.03)       # deep rust-red hair (linear)
-COAT_DARK = (0.20, 0.06, 0.015)
+COAT = (0.48, 0.17, 0.05)       # rust-orange hair (linear; photos read brighter than the old 0.38,0.12,0.03)
+COAT_DARK = (0.26, 0.08, 0.02)
 FACE = (0.17, 0.15, 0.14)     # dark grey-black bare skin
 HAIR, SKIN, SAC = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
@@ -65,13 +65,40 @@ def axis_loft(p0, p1, rows, sides=28):
 
 
 def lock(b, top, down, ln, r, out=Vector((0, 0, 0))):
-    """A hanging lock of long hair (length, thickness and sway varied, so the fringe isn't a comb)."""
+    """A hank of long hair hanging from `top`: a flattened, tapering lobe (thin through the curtain,
+    broad along it), length and sway varied. Neighbouring hanks overlap into one shaggy curtain with a
+    ragged lower edge - the old round tubes read as a comb of spikes."""
     h = noise.noise(top * 37.0)
     ln *= 0.75 + 0.6 * abs(h)
     r *= 0.85 + 0.4 * abs(noise.noise(top * 53.0))
     out = out + Vector((h * 0.4, noise.noise(top * 29.0) * 0.4, 0))
-    mid = top + down * ln * 0.5 + out * ln * 0.15
-    b.add(nh.tube([tuple(top), tuple(mid), tuple(top + down * ln + out * ln * 0.25)], [r, r * 0.85, r * 0.55], sides=8), HAIR)
+    d = (down + out * 0.2).normalized()
+    o = out - d * out.dot(d)
+    o = o.normalized() if o.length > 1e-4 else (X if abs(d.x) < 0.9 else Y)
+    w = d.cross(o).normalized()
+    o = w.cross(d).normalized()
+    c = top + d * ln * 0.45
+    # broad upper part, then a narrower ragged tip
+    b.add(_frame_ellipsoid(c, (r * 1.6, r * 0.32, ln * 0.5), w, o, d, subdivisions=3), HAIR)
+    b.add(_frame_ellipsoid(c + d * ln * 0.35 + w * r * 0.5 * h, (r * 0.8, r * 0.28, ln * 0.3), w, o, d,
+                           subdivisions=2), HAIR)
+
+
+def shag(bm):
+    """Coarse long hair: streaky displacement along the hanging direction on the hair (not on the face)."""
+    bm.normal_update()
+    col = bm.loops.layers.color.get("Col")
+    hairy = {}
+    for f in bm.faces:
+        for l in f.loops:
+            hairy[l.vert] = l[col][0] > 0.5
+    for v in bm.verts:
+        if not hairy.get(v) or v.co.z < 0.04:
+            continue
+        co = v.co
+        streak = noise.noise(Vector((co.x * 70.0, co.y * 70.0, co.z * 9.0)))
+        v.co += v.normal * (0.004 + 0.005 * streak)
+    bm.normal_update()
 
 
 def head(b, hc, flanged):
@@ -93,7 +120,7 @@ def head(b, hc, flanged):
     if flanged:
         for sx in (-1, 1):   # cheek pads: tall flat ovals standing out either side, facing forward
             yaw = Matrix.Rotation(math.radians(-sx * 4), 3, 'Z')
-            b.add(_frame_ellipsoid(P(sx * 0.098, -0.052, -0.020), (0.078, 0.030, 0.105), yaw @ X, yaw @ Y, Z), SKIN)
+            b.add(_frame_ellipsoid(P(sx * 0.094, -0.052, -0.020), (0.070, 0.022, 0.098), yaw @ X, yaw @ Y, Z), SKIN)
         # throat sac: a broad bag draped from the chin over the chest, not a ball
         b.add(_frame_ellipsoid(P(0, -0.035, -0.175), (0.125, 0.075, 0.095), X, Vector((0, 1, 0.5)).normalized(),
                                Vector((0, -0.5, 1)).normalized()), SAC)
@@ -128,7 +155,7 @@ def build():
         W = G + Vector((0, 0.01, 0.075))
         E = _ik(J, W, lu, lf, Vector((sx * 0.6, 0.8, 0)).normalized())
         b.add(nh.tube([tuple(J), tuple(J.lerp(E, 0.5)), tuple(E), tuple(E.lerp(W, 0.5)), tuple(W)],
-                      [0.068 * m, 0.060 * m, 0.052 * m, 0.050 * m, 0.040], sides=14), HAIR)
+                      [0.085 * m, 0.078 * m, 0.068 * m, 0.062 * m, 0.046], sides=14), HAIR)   # with its hair sleeve
         # fist: long fingers curled under, walked on the backs of the knuckles
         b.add(_frame_ellipsoid(G + Vector((0, -0.01, 0.02)), (0.050, 0.065, 0.052), X, Y, Z), SKIN)
         for i in range(4):
@@ -137,11 +164,11 @@ def build():
         b.add(nh.tube([tuple(G + Vector((-sx * 0.035, -0.02, 0.03))), tuple(G + Vector((-sx * 0.045, -0.05, 0.0)))],
                       [0.014, 0.010], sides=8), SKIN)                                              # short thumb
         # long hair hanging from the arm like a curtain
-        for f in (0.10, 0.22, 0.34, 0.46, 0.58, 0.70, 0.82):
+        for f in (0.08, 0.17, 0.26, 0.35, 0.44, 0.53, 0.62, 0.71, 0.80, 0.88):
             top = J.lerp(E, f / 0.5) if f < 0.5 else E.lerp(W, (f - 0.5) / 0.5)
-            for side in (Vector((sx * 0.8, 0.6, 0)), Vector((sx * 0.1, 1.0, 0))):   # outer and back of the arm
+            for side in (Vector((sx * 0.8, 0.6, 0)), Vector((sx * 0.1, 1.0, 0)), Vector((sx * 0.5, 0.85, -0.2))):   # outer, back
                 out = side.normalized()
-                lock(b, top + out * 0.045, Vector((0, 0.25, -1)).normalized(), 0.24 - 0.12 * f, 0.036, out)
+                lock(b, top + out * 0.03, Vector((0, 0.25, -1)).normalized(), 0.23 - 0.10 * f, 0.03, out)
     # legs: short and bowed, knees out, feet hooked on their curled edges
     lt, ls = 0.27, 0.25
     for sx in (-1, 1):
@@ -168,6 +195,7 @@ def build():
         if 2 <= i <= 6:
             lock(b, c - back * 0.16, -Z, 0.10, 0.045)
     fused = b.fuse(voxel=0.0075, smooth=10, smooth_factor=0.5, max_tris=17000)
+    shag(fused)
     col = fused.loops.layers.color.get("Col")
     for f in fused.faces:
         for l in f.loops:
@@ -175,8 +203,8 @@ def build():
             p = l.vert.co
             hair = nh.lerp(COAT, COAT_DARK, 0.6 * max(0.0, noise.noise(p * 14)) + 0.25 * nh.smoothstep(0.5, 0.1, p.z))
             c = nh.lerp(FACE, hair, min(1.0, t[0]))
-            if t[2] > 0.5:   # throat sac: dark skin under sparse hair
-                c = nh.lerp(FACE, COAT_DARK, 0.45)
+            if t[2] > 0.5:   # throat sac: under the rust beard (photos), darker toward the skin
+                c = nh.lerp(COAT, COAT_DARK, 0.45)
             c = nh.lerp(c, nh.lerp(c, (0, 0, 0), 0.3), 0.3 * max(0.0, noise.noise(p * 40)))
             l[col] = (c[0], c[1], c[2], 1.0)
     mb = nh.MeshBuilder()

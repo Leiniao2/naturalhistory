@@ -73,3 +73,14 @@ Measured on the Nix lateral restoration (refs_web/nix.png) and checked against e
 - Old face scored 0-1: bulbous bear-like muzzle with a pink ball nose, no readable shield plates, bead eyes hidden in a soft head, horns flattened the wrong way (thin fore-aft, wide from the front).
 - Rework (face only, body unchanged): head is now its own loft (40x30 superelliptic sections, own voxel fuse 0.0055, 4.2k tris) joined into the neck under the nuchal band; shield as a thin overhanging cap with ~35 real domed osteoderm tiles (Voronoi cells, dark seams between); horns now laterally compressed (thin from the front, broad-based from the side), 0.082 tall, at 0.18 of head length; dark nose pad, nostrils, mouth seam, eyes on the widest part under the shield edge with pale rings, cupped ears. LOD0 10.2k -> 17.8k tris.
 - Not modelled: the smaller anterior horn pair some restorations show (dashed/uncertain in the skull figures); facial bristles.
+
+## Re-audit (2026-12-28, b13)
+- References this round: Wikimedia lateral skull figure (refs_pelt/01, with the main horn pair ~0.18 of the skull
+  behind the snout tip and the dashed anterior pair), *Euphractus sexcinctus* front-3q photo (Wikipedia). The Nix and
+  Commons restorations could not be re-fetched (Commons rate limit); measurements above from the 2026-12-13 rounds.
+- Scores before: proportions 2, silhouette 2, anatomy 1 (horns set wide at the head sides like cow horns; skull shows
+  them side by side over the narrow nasals), face 1 (big bulging bead eyes 11.5 mm with pale rings; a dark
+  ball nose; the head too shallow: depth/length ~0.35 vs the skull's deep mandible ~0.5).
+- Changes: horn roots x 0.022 -> 0.015 (close-set over the nasals), straighter; nose pad 26x16x20 -> 21x12x16 mm and
+  brown instead of black; eyes 11.5 -> 8 mm, set in (eye ring 17.5 -> 13.5 mm); head underside lowered 16-18 mm
+  (deeper jaw). 17.8k -> 17.9k tris. Still not modelled: anterior small horn pair (uncertain). Unverified in-game.

@@ -117,8 +117,11 @@ def head_parts():
                                rotation=Matrix.Rotation(math.radians(sx * -15), 4, "Y")), TAG_SKIN))
     # flat nasal strip down the dished midface
     p.append((nh.ellipsoid(h(0, -0.078, -0.008), hr(0.016, 0.014, 0.034), subdivisions=3), TAG_SKIN))
+    # nasal bridge running smoothly down into the muzzle (no saddle between face and snout)
+    p.append((nh.ellipsoid(h(0, -0.098, -0.024), hr(0.020, 0.026, 0.020), subdivisions=3,
+                           rotation=Matrix.Rotation(math.radians(30), 4, "X")), TAG_SKIN))
     # broad, low nose pad at the top of the muzzle
-    p.append((nh.ellipsoid(h(0, -0.118, -0.036), hr(0.020, 0.016, 0.012), subdivisions=3), TAG_SKIN))
+    p.append((nh.ellipsoid(h(0, -0.114, -0.025), hr(0.019, 0.016, 0.012), subdivisions=3), TAG_SKIN))
     # muzzle: broad prognathic upper-lip mass, narrower than the cheeks, flat-ish front
     p.append((nh.ellipsoid(h(0, -0.098, -0.062), hr(0.040, 0.058, 0.038), subdivisions=4,
                            rotation=Matrix.Rotation(math.radians(-10), 4, "X")), TAG_SKIN))
@@ -162,7 +165,7 @@ def carve(bm):
                 d = max(d, 0.010 * (1.0 - r2) ** 1.5)
         # nostrils: two small slanted pits on top of the muzzle
         for sx in (-1, 1):
-            r2 = ((q.x - sx * 0.008) / 0.0055) ** 2 + ((q.z + 0.039) / 0.0045) ** 2
+            r2 = ((q.x - sx * 0.008) / 0.0055) ** 2 + ((q.z + 0.027) / 0.0045) ** 2
             if r2 < 1.0 and q.y < -0.09:
                 d = max(d, 0.004 * (1.0 - r2))
         # lip crease: a wide, nearly straight mouth line low on the muzzle
@@ -180,38 +183,58 @@ def carve(bm):
 
 
 def arm(sx):
-    """Arm nearly straight under the shoulder; palmigrade hand flat, fingers forward."""
+    """Arm under the shoulder with a real elbow (a little behind the shoulder-wrist line), a full
+    deltoid and biceps, a forearm that tapers to a slim wrist, and a palmigrade hand: palm flat,
+    four long curved fingers forward and a short thumb turned in (Pilbeam et al. 1990 phalanges)."""
     x = sx * 0.135
-    pts = [(x * 0.95, -0.32, SH_Z), (x * 1.08, -0.35, 0.38), (x * 1.1, -0.36, 0.22), (x * 1.08, -0.38, 0.06)]
-    p = [(nh.tube(pts, [0.06, 0.05, 0.045, 0.035], sides=12), TAG_FUR),
-         (nh.ellipsoid((x * 1.0, -0.33, 0.49), (0.058, 0.062, 0.11), subdivisions=2), TAG_FUR),   # upper arm
-         (nh.ellipsoid((x * 1.1, -0.36, 0.26), (0.047, 0.05, 0.10), subdivisions=2), TAG_FUR)]   # forearm
-    hx, hy = x * 1.08, -0.40
-    # palm flat on the ground
-    p.append((nh.ellipsoid((hx, hy, 0.025), (0.042, 0.055, 0.022), subdivisions=3), TAG_SKIN))
+    sh = (x * 0.95, -0.31, SH_Z - 0.02)
+    el = (x * 1.10, -0.29, 0.34)
+    wr = (x * 1.10, -0.385, 0.075)
+    # one continuous tube from inside the chest to the wrist (no caps showing at the shoulder or elbow)
+    p = [(nh.tube([(x * 0.5, -0.31, SH_Z + 0.03), sh, (x * 1.05, -0.30, 0.47), el, (x * 1.11, -0.33, 0.24),
+                   (x * 1.11, -0.365, 0.14), wr], [0.05, 0.070, 0.060, 0.047, 0.050, 0.040, 0.030], sides=16), TAG_FUR),
+         (nh.ellipsoid((x * 1.0, -0.31, 0.52), (0.064, 0.072, 0.10), subdivisions=3), TAG_FUR),   # deltoid/biceps
+         (nh.ellipsoid((x * 1.1, -0.325, 0.25), (0.047, 0.050, 0.085), subdivisions=3), TAG_FUR)]  # forearm belly
+    hx, hy = x * 1.10, -0.405
+    # palm flat on the ground, heel of the hand under the wrist
+    p.append((nh.ellipsoid((hx, hy, 0.024), (0.040, 0.052, 0.021), subdivisions=3), TAG_SKIN))
+    p.append((nh.tube([wr, (hx, hy + 0.01, 0.035)], [0.030, 0.034], sides=10), TAG_SKIN))
     for i in range(4):
         t = (i - 1.5) / 1.5
-        p.append((nh.tube([(hx + t * 0.026, hy - 0.04, 0.02), (hx + t * 0.03, hy - 0.085, 0.012)],
-                          [0.011, 0.009], sides=6), TAG_SKIN))
-    p.append((nh.tube([(hx - sx * 0.035, hy - 0.01, 0.02), (hx - sx * 0.06, hy - 0.045, 0.012)],
-                      [0.012, 0.009], sides=6), TAG_SKIN))
+        L = 1.0 - 0.18 * abs(t) - (0.1 if t * sx > 0.5 else 0.0)
+        p.append((nh.tube([(hx + t * 0.025, hy - 0.035, 0.024), (hx + t * 0.028, hy - 0.035 - 0.040 * L, 0.022),
+                           (hx + t * 0.030, hy - 0.035 - 0.070 * L, 0.010)],
+                          [0.0105, 0.0095, 0.0075], sides=8), TAG_SKIN))
+    p.append((nh.tube([(hx - sx * 0.032, hy - 0.005, 0.022), (hx - sx * 0.052, hy - 0.030, 0.016),
+                       (hx - sx * 0.058, hy - 0.050, 0.010)], [0.012, 0.010, 0.008], sides=8), TAG_SKIN))
     return p
 
 
 def leg(sx):
-    """Bent hind leg: thigh forward-down, shin back, flat grasping foot."""
+    """Bent hind leg: a heavy thigh forward-down to the knee, the shin back to a raised heel,
+    and a long flat grasping foot with a splayed, opposable big toe."""
     x = sx * 0.11
-    pts = [(x, 0.24, HIP_Z - 0.02), (x * 1.25, 0.13, 0.33), (x * 1.3, 0.22, 0.14), (x * 1.3, 0.21, 0.05)]
-    p = [(nh.ellipsoid((x * 1.05, 0.19, 0.46), (0.072, 0.10, 0.13), subdivisions=3), TAG_FUR),
-         (nh.tube(pts, [0.07, 0.055, 0.045, 0.038], sides=12), TAG_FUR)]
+    hip = (x, 0.23, HIP_Z - 0.03)
+    kn = (x * 1.25, 0.12, 0.32)
+    an = (x * 1.30, 0.21, 0.075)
+    p = [(nh.ellipsoid((x * 1.08, 0.19, 0.45), (0.074, 0.11, 0.135), subdivisions=3,
+                       rotation=Matrix.Rotation(math.radians(-25), 4, "X")), TAG_FUR),     # thigh
+         (nh.ellipsoid((x * 1.1, 0.25, 0.44), (0.062, 0.07, 0.11), subdivisions=3), TAG_FUR),  # hamstrings
+         (nh.tube([(x * 0.5, 0.23, HIP_Z), hip, (x * 1.15, 0.17, 0.44), kn, (x * 1.28, 0.165, 0.20), an],
+                  [0.05, 0.075, 0.068, 0.050, 0.046, 0.032], sides=16), TAG_FUR),
+         (nh.ellipsoid((x * 1.28, 0.175, 0.22), (0.045, 0.05, 0.075), subdivisions=2,
+                       rotation=Matrix.Rotation(math.radians(20), 4, "X")), TAG_FUR)]      # calf
     fx, fy = x * 1.32, 0.15
-    p.append((nh.ellipsoid((fx, fy, 0.025), (0.042, 0.095, 0.026), subdivisions=3), TAG_SKIN))
+    p.append((nh.tube([an, (fx, fy + 0.06, 0.03)], [0.032, 0.034], sides=10), TAG_SKIN))   # heel
+    p.append((nh.ellipsoid((fx, fy, 0.024), (0.040, 0.085, 0.022), subdivisions=3), TAG_SKIN))
     for i in range(4):
         t = i / 3.0
-        p.append((nh.ellipsoid((fx + sx * (0.005 + t * 0.026), fy - 0.095 + t * 0.012, 0.015),
-                               (0.011, 0.024, 0.013), subdivisions=2), TAG_SKIN))
-    p.append((nh.tube([(fx - sx * 0.03, fy - 0.03, 0.02), (fx - sx * 0.065, fy - 0.075, 0.014)], [0.015, 0.011],
-                      sides=6), TAG_SKIN))
+        p.append((nh.tube([(fx + sx * (0.004 + t * 0.026), fy - 0.07, 0.022),
+                           (fx + sx * (0.006 + t * 0.030), fy - 0.10 + t * 0.012, 0.018),
+                           (fx + sx * (0.008 + t * 0.032), fy - 0.125 + t * 0.022, 0.008)],
+                          [0.011, 0.010, 0.008], sides=8), TAG_SKIN))
+    p.append((nh.tube([(fx - sx * 0.026, fy - 0.025, 0.02), (fx - sx * 0.055, fy - 0.06, 0.016),
+                       (fx - sx * 0.07, fy - 0.085, 0.010)], [0.015, 0.012, 0.009], sides=8), TAG_SKIN))
     return p
 
 
@@ -279,26 +302,31 @@ def details(tree):
         # dark eyeball sitting deep in the orbit; brown iris and black pupil facing forward
         c = h(sx * EYE_L[0], EYE_L[1] + 0.004, EYE_L[2])
         # almond eye: wider than tall, dark-brown sclera, amber iris, black pupil
-        out.append((nh.ellipsoid(c, hr(0.0105, 0.008, 0.0068), subdivisions=3), EYE_WHITE))
-        out.append((nh.ellipsoid(c + Vector((0, -0.0068 * HEAD_S, 0)), hr(0.0050, 0.0022, 0.0050), subdivisions=2), EYE))
+        out.append((nh.ellipsoid(c, hr(0.0118, 0.008, 0.0078), subdivisions=3), EYE_WHITE))
+        out.append((nh.ellipsoid(c + Vector((0, -0.0068 * HEAD_S, 0)), hr(0.0058, 0.0022, 0.0058), subdivisions=2), EYE))
         out.append((nh.ellipsoid(c + Vector((0, -0.0083 * HEAD_S, 0)), hr(0.0026, 0.0012, 0.0026), subdivisions=2), PUPIL))
         # heavy upper lid fold over the eye
         lid = [h(sx * (EYE_L[0] - 0.0105), EYE_L[1] + 0.001, EYE_L[2] + 0.001),
                h(sx * EYE_L[0], EYE_L[1] - 0.004, EYE_L[2] + 0.0065),
                h(sx * (EYE_L[0] + 0.0105), EYE_L[1] + 0.001, EYE_L[2] + 0.001)]
         out.append((nh.tube(lid, [0.0015, 0.0022, 0.0015], sides=6), SKIN_DARK))
-        hit, n = snap(h(sx * 0.008, -0.15, -0.039))
+        hit, n = snap(h(sx * 0.008, -0.15, -0.027))
         nos = nh.ellipsoid((0, 0, 0), (0.0055, 0.003, 0.0034), subdivisions=2)
         nh.transform(nos, Matrix.Rotation(math.radians(sx * 30), 4, "Y"))
         nh.transform(nos, Matrix.Translation(hit - n * 0.0005))
         out.append((nos, NOSTRIL))
-    line = []
-    for t in (-1, -0.66, -0.33, 0, 0.33, 0.66, 1):
-        hit, n = snap(h(t * 0.037, -0.16, -0.078 - 0.005 * t * t))
+    # mouth line: a long, nearly straight crease that runs from the front of the muzzle back
+    # along its sides to corners under the cheekbones (long prognathic jaws, GSP 15000)
+    line, radii = [], []
+    path = [(-0.042, -0.098, -0.072), (-0.038, -0.125, -0.076), (-0.026, -0.150, -0.078), (0.0, -0.162, -0.079)]
+    path = path + [(-px, py, pz) for px, py, pz in reversed(path[:-1])]
+    for i, (px, py, pz) in enumerate(path):
+        hit, n = snap(h(px, py, pz))
         line.append(hit - n * 0.001)
-    out.append((nh.tube(line, [0.0018, 0.0026, 0.003, 0.003, 0.003, 0.0026, 0.0018], sides=6), MOUTH))
+        radii.append(0.0018 if i in (0, len(path) - 1) else 0.0028)
+    out.append((nh.tube(line, radii, sides=6), MOUTH))
     for sx in (-1, 1):
-        hit, n = snap((sx * 0.11 * 1.32 - sx * 0.068, 0.072, 0.02))
+        hit, n = snap((sx * (0.11 * 1.32 - 0.07), 0.065, 0.02))
         out.append((nh.ellipsoid(hit + n * 0.002, (0.008, 0.008, 0.004), subdivisions=1), NAIL))
     return out
 

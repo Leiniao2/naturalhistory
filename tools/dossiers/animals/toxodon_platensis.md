@@ -66,3 +66,9 @@
   from the front (face 1). New: long low cheek arches + masseter bulk (wide head from the front), flat forehead plate, low brow ridges,
   small eyes (r 0.032, eye_t 0.40, eye_u 0.45), squared superellipsoid muzzle with nostril swellings and painted nostrils, overhanging
   upper lip over a receding chin, painted mouth line, small leaf ears angled out/back; max_tris 4500 -> 6000 (LOD0 12.9k -> 16.8k).
+
+## Re-audit (2026-12-28, batch 19)
+- Refs re-fetched (scratch b19/refs/wp_toxo, Wikipedia media lists): Toxodon_platensis.jpg (Horsfall 1913, side), Em_Toxodon_platensis_1 (mount, side), ToxodonMLP1 (mount, front-quarter), Toxodon_platensis_skull_3 (skull, front/dorsal), Valencia cranium (side), Toxodon_skeleton_in_BA (rear-quarter).
+- r0 scores: proportions 2, silhouette 1 (head carried at withers height like a hippo; the mount and Horsfall carry it low, the head top ~0.7 of withers height and the muzzle near knee level), anatomy 1 (legs thin pillars, radius 0.095 for a 1-t animal; the mount's limbs and feet are much stouter), face 2, posture 1.
+- Fixes: neck angle -12 -> -40 deg (0.28 -> 0.30 long), head pitch 36 -> 42; legs radius (0.095, 0.10) -> (0.118, 0.125), lower-leg taper 0.72 -> 0.80, feet 1.15x.
+- r2: all items 2. LOD0 16760 tris (unchanged). Unverified in-game.

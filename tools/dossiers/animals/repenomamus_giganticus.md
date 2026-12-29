@@ -55,3 +55,17 @@
   unverified in-game (Editor shows old mesh).
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes + brow, dark nose pad mound + nostrils, cheeks and whisker pads, lip line, pale chin, cupped ears, whiskers (bead eyes, ball nose, disc ears removed).
+
+## Re-audit 2026-12-28 (model-iterate, 3 rounds)
+- References (Wikipedia media list): R. robustus skeletal drawing (Iofrida 2023, lateral with scale), Han et al. 2023
+  Psittacosaurus-Repenomamus life restoration and fossil pair, R. giganticus skull (lateral), PMC mounts/slabs
+  (dorsal), N. Tamura restoration (Repenomamus_BW, three-quarter); Tasmanian devil (iNaturalist) as the face
+  look-alike.
+- Before: tail a short stub (~0.3 of trunk; skeletal ~0.75 of head+trunk), capybara-like round blunt head with a
+  ball nose, blotchy fur displacement.
+- After: tail_len 0.56 -> 0.95 (thick-based, tapering), head rows re-tapered to a wedge (devil/opossum-like),
+  smaller nose mound, fuzz 0.005 -> 0.003; LOD0 14.0k -> 11.4k tris.
+- Map: mapHip 0.6 -> 0.22 (belly clearance / height 0.20 on the model; 0.6 had no source), added
+  mapLegFront 0.22 / mapLegRear 0.49 (measured). sizeCm 100 = total length incl. tail (Hu et al. 2005 ~1 m) and the
+  model's longest side now includes the long tail, consistent.
+- Still differs: front view still round (wombat-like); coat colour unknown.

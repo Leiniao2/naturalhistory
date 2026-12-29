@@ -36,7 +36,7 @@ SEAM = (0.24, 0.19, 0.14)
 SKIN = (0.40, 0.31, 0.24)
 HAIR = (0.40, 0.32, 0.23)
 FOOT = (0.27, 0.21, 0.16)
-NOSE = (0.17, 0.13, 0.12)
+NOSE = (0.30, 0.22, 0.19)
 HORN = (0.70, 0.63, 0.48)
 HORN_TIP = (0.22, 0.18, 0.14)
 CLAW = (0.20, 0.16, 0.12)
@@ -199,7 +199,7 @@ SN = Vector((0, -0.79, 0.165))    # snout tip
 # way back, upright rounded ears behind the shield, a dark rounded nose pad.
 HY0, HL = -0.805, 0.31
 HEAD_TOP = [(0.0, 0.208), (0.06, 0.226), (0.3, 0.255), (0.55, 0.290), (0.8, 0.318), (1.0, 0.330)]
-HEAD_BOT = [(0.0, 0.162), (0.08, 0.150), (0.35, 0.140), (0.6, 0.144), (0.8, 0.165), (1.0, 0.200)]
+HEAD_BOT = [(0.0, 0.158), (0.08, 0.140), (0.35, 0.124), (0.6, 0.126), (0.8, 0.150), (1.0, 0.192)]   # deep mandible (skull figs)
 HEAD_WT = [(0.0, 0.026), (0.15, 0.040), (0.35, 0.064), (0.5, 0.074), (0.7, 0.080), (0.85, 0.082), (1.0, 0.080)]
 HEAD_WB = [(0.0, 0.020), (0.2, 0.028), (0.5, 0.046), (0.75, 0.056), (1.0, 0.065)]
 
@@ -279,7 +279,7 @@ def build_head():
         # broad cheeks (wide zygomatic arches) under and behind the eye, mostly sunk in
         hb.add(nh.ellipsoid((sx * 0.040, HY0 + HL * 0.62, 0.215), (0.020, 0.060, 0.022), subdivisions=3), SKIN)
     # blunt rounded nose pad, slightly swollen, tipped down
-    hb.add(nh.ellipsoid((0, HY0 + 0.008, 0.185), (0.026, 0.016, 0.020), subdivisions=3), NOSE)
+    hb.add(nh.ellipsoid((0, HY0 + 0.010, 0.184), (0.021, 0.012, 0.016), subdivisions=3), NOSE)
     head = hb.fuse(voxel=0.0055, smooth=3, smooth_factor=0.5, max_tris=4200)
     head.normal_update()
     col = head.loops.layers.color.get("Col")
@@ -424,10 +424,10 @@ def add_face(mb, head):
         if p is not None:
             nrm = (nrm + Vector((0, -0.45, 0))).normalized()
             # a slightly bulging eye, so it shows from the front past the shield edge
-            nh.eye(mb, p + nrm * 0.008, nrm, 0.0115, SKIN, iris=(0.16, 0.10, 0.06), forward=(0, -1, 0), lid=False,
+            nh.eye(mb, p + nrm * 0.003, nrm, 0.0080, SKIN, iris=(0.16, 0.10, 0.06), forward=(0, -1, 0), lid=False,
                    socket=(0.10, 0.07, 0.06))
             # a paler bare-skin ring round the eye, as on living euphractines
-            mb.add(nh.ellipsoid(tuple(p - nrm * 0.004), (0.0175, 0.0175, 0.015), subdivisions=2), (0.50, 0.42, 0.35))
+            mb.add(nh.ellipsoid(tuple(p - nrm * 0.004), (0.0135, 0.0135, 0.011), subdivisions=2), (0.50, 0.42, 0.35))
         # ears: upright, rounded, cupped leaves behind the shield, turned out and forward
         p, nrm = surface(HY0 + HL * 0.86, 0.300, sx)
         if p is not None:
@@ -438,9 +438,9 @@ def add_face(mb, head):
                                 subdivisions=2, rotation=rot), (0.16, 0.11, 0.09))
         # the paired nasal horns: tall, laterally flattened, pointed osteoderms side by side at the
         # front of the shield, over the nasals, leaning a little back and out
-        root = Vector((sx * 0.022, HY0 + HL * 0.18, _interp(HEAD_TOP, 0.18) + 0.004))
-        mid = root + Vector((sx * 0.003, 0.006, 0.040))
-        tip = root + Vector((sx * 0.008, 0.020, 0.082))
+        root = Vector((sx * 0.015, HY0 + HL * 0.18, _interp(HEAD_TOP, 0.18) + 0.004))
+        mid = root + Vector((sx * 0.002, 0.003, 0.040))
+        tip = root + Vector((sx * 0.005, 0.012, 0.080))
         mb.add(nh.tube([tuple(root + Vector((0, 0, -0.015))), tuple(root), tuple(mid), tuple(tip)],
                        [0.026, 0.025, 0.014, 0.0], sides=12, scale_xy=(1.0, 0.5)),
                nh.horn_gradient(root, tip, HORN, HORN_TIP), alpha=nh.HORN_ALPHA)

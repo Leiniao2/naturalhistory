@@ -6853,8 +6853,8 @@
    "v": "Uno de los primeros amonoideos, de unos 10 centímetros de diámetro, de los mares del Devónico inferior de Alemania y Marruecos, hace unos 405 millones de años. Su concha estaba enrollada de forma laxa, con las vueltas sin tocarse y un hueco en el centro, un paso intermedio entre los nautiloideos de concha recta y los amonites muy enrollados. Flotaba cerca del fondo atrapando pequeñas presas con sus tentáculos."
   },
   {
-   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 70 cm long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
-   "v": "Uno de los primeros y mayores roedores, de los bosques de Alemania en el Eoceno medio, de unos 70 cm de largo, más de la mitad de ellos una cola larga y tupida. Se parecía mucho a una ardilla grande y trepaba a los árboles. Fósiles con el contenido del estómago muestran que comía hojas."
+   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 1 m long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
+   "v": "Uno de los primeros y mayores roedores, de los bosques de Alemania en el Eoceno medio, de alrededor de 1 m de largo, más de la mitad de ellos una cola larga y tupida. Se parecía mucho a una ardilla grande y trepaba a los árboles. Fósiles con el contenido del estómago muestran que comía hojas."
   },
   {
    "k": "One of the earliest archosauriforms, the branch that later gave rise to crocodiles, dinosaurs and birds, from the Early Triassic of South Africa, about 250 million years ago. About 1.5 metres long, it looked like a crocodile with sprawling legs and a long tail, and the tip of its upper jaw hooked down over the lower jaw. It was one of the top predators in the world that recovered after the end-Permian extinction.",
@@ -43663,6 +43663,10 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Come {0} en su casilla o al lado, o caza: {1}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats or on a habitat center)",
+   "v": "Mantenimiento: −{0} ({1} grupos, ⅓ EP por grupo por cada elemento de Funciones y Conductas de su especie; nada en sus propios hábitats ni sobre un centro de hábitat)"
   },
   {
    "k": "Fly up",

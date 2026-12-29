@@ -48,3 +48,16 @@
   length exists, so kept and listed for the user.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes with dark eye patches, pink nose pad + nostrils, cheeks, lip line, dark cupped ears, whiskers (bead eyes, ball nose, disc ears removed).
+- 2026-12-28 re-audit (b24). Refs (Wikipedia article images): Didelphodon_Clean (mounted
+  skeleton, side: robust head ~0.25-0.3 of head-body, semi-erect limbs, moderate tail),
+  Didelphodon_NT_small (N. Tamura restoration, side three-quarter: otter-like, closed mouth,
+  small ears, long thin tail), Didelphodon_skull_restoration (Wilson et al. 2016: top, front,
+  side views - very broad cheek arches, short broad snout), Didelphodon_coyi jaw, molar;
+  iNaturalist Didelphis virginiana research-grade obs (living-relative face: pointed pink nose,
+  dark eye ring, thin dark round ears). r0 scores: face 1 (the lower jaw hung open as a separate
+  slab, a round hamster-like head), surface 1 (lumpy fuzz). Fixes: no separate jaw (jaw_open
+  6 -> closed, jaw part off), snout 0.20 -> 0.215 tapering to an opossum-like muzzle, cheeks
+  widened, smaller darker nose pad, canines moved to the muzzle front, fuzz 0.005 -> 0.003,
+  tail radius 0.42 -> 0.34; detail skin -> fur. Tris 15660 -> 14124.
+  Still loose: the head is ~0.2 of head-body (skeleton ~0.25-0.3); built on nh_cre_dino (a
+  reptile builder) - a proper mammal rebuild would help. Unverified in-game.

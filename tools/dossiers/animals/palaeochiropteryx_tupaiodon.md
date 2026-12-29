@@ -48,3 +48,14 @@
   (opt-in in nh_pal_bat). Span/length 2.55. Tris 10452->10500.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes, muzzle blended into the brow, lip glands, dark nose + nostrils, lip line, tall cupped ears with tragus (builder cone ears shrunk away, bead eyes removed).
+- 2026-12-28 re-audit (b24). Refs: Wikipedia article images (Palaeochiropteryx_in_Vienna and
+  Palaeochiropteryx_tupaiodon Messel slabs = dorsal/ventral fossils; Palaeochiropteryx_NT
+  restoration by N. Tamura = three-quarter flight view; scale_comparison silhouette = top view
+  with short broad wings and the tail inside a V-edged uropatagium); iNaturalist Myotis
+  lucifugus obs for the face (side, three-quarter, ventral). r0 scored silhouette 1 (flat
+  slab wings), face 1 (long rat snout, seam at the neck). Rebuilt on pteropus_vampyrus.build_bat
+  with icaronycteris_index.myotis_extra (tragus): short muzzle 0.026 with lip glands, small eyes
+  by the ear base, rounded ears 0.044 + tragus, wing half-span 0.80 with a deep chord (span /
+  head-body ~4.4), index claw, tail in the uropatagium, reddish-brown fur; detail skin -> fur.
+  Tris 13187 -> 12480. Same in-game span caveat as Icaronycteris (longest side = span x body
+  share 0.82 = sizeCm 9, so the span draws ~11 cm, not 25-30 cm). Unverified in-game.

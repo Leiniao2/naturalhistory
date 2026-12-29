@@ -87,3 +87,17 @@ the head side, above and behind the tusk root); fleshy tusk sheaths round the up
 muscles and a mouth line; medium, rounded ears (scale 1.35 -> 1.12, root moved forward 5.5 cm) that flare out
 from the head (yaw 14 -> 24 deg) and swing out over the shoulder, with a rolled upper rim, so they show from the
 front as in Asian elephants. Free trunk and shovel jaw unchanged. Inferred: soft-tissue ear size/shape and eye.
+
+## Round 2026-12-28 (batch re-audit)
+Measured against Commons "Platybelodon.png" (restoration with silhouette), "Platybelodon NT small.jpg",
+"WPHubeiPlatybeladon.jpg" (Hubei mount, side), "Modell eines Platybelodon.jpg" (park model, 3/4) and Asian
+elephant iNaturalist photos (obs 101782885 front face, 144499104 / 1669244 side).
+- The head was too small for the body: skull (occiput to tusk sockets) / shoulder 0.35 vs ~0.4-0.5
+  (male skull HMV0940 110.7 cm on a ~2.2 m shoulder; restoration ~0.38). Body trunk length / shoulder 0.9
+  vs ~0.96-1.1. Fix: body, legs and tail drawn as before then scaled about the neck by
+  BODY_K = (0.90, 0.97, 0.90): skull / shoulder now ~0.40, trunk length / shoulder ~0.98, head crown level
+  with the withers, shovel tip ~0.23 of shoulder height above ground (restoration ~0.23).
+- Flank and back fillers so the barrel has no waist/saddle from above.
+- New model length/shoulder 2.66/1.45 m -> sizeCm 380 -> 400 (shoulder ~2.18 m, male 2.2 m).
+- Front face: forehead and ears are narrower/smaller than an Asian elephant's; Platybelodon ear size is
+  inferred, so left as is.

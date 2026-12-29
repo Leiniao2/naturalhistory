@@ -60,3 +60,10 @@
   lighter folds, voxel 0.016 -> 0.012. Tris 14.4k -> 20.4k. Verdict improved, 6 rounds.
 - 2026-12-13 face rework: small eyes set in carved orbits with lid caps under a brow, side nostrils on the snout tip, fused prehensile upper-lip roll and mouth line, cupped pointed ears; still reads generic (face 0/1 -> 1/1): long rhinocerotoid face lacks the deep nasal notch and the overhanging lip mass of restorations
 - 2026-12-14 face pass 2: nasal overhang + notch carved round the set-back nostril (new nostril_back), heavy hooked upper lip over a set-back lower lip, deep cheeks, incisors moved under the lip; max_tris 20000 -> 16000 (LOD0 23.1k -> ~19.8k); face 1 -> 2
+- 2026-12-28 model-iterate (batch 28), 4 rounds. Refs (Wikipedia media): Bogdanov restoration (side),
+  P. transouralicum skull cast (front), skull illustration (side), AMNH skull (three-quarter), herd paintings
+  (Wikipedia, side/three-quarter), Knight (three-quarter), AMNH foot. Changes: head_len 0.33 -> 0.40 (the skull
+  is long and low; head now ~0.45 of the trunk as in Bogdanov's restoration); feet were boot-like pads wider
+  than the shins (foot_r 0.095 -> 0.078, smaller toe lobes), now columnar like the restorations; nostrils were
+  round black beads in the nasal notch that read as a second eye -> slits (side -> slit, 0.3 -> 0.24).
+  Tris 19826 -> ~20.4k (hero). Longest side is still body length (h/L 0.66).

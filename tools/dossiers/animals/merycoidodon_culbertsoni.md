@@ -57,3 +57,18 @@
 
 ## Model log
 - 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes (0.075) under a brow, shorter face (snout 0.6 -> 0.5), jowls, pig-like nose disc with nostrils, lip line, cupped pointed ears. Face 1 -> 2. Tris 12.5k -> 15.3k.
+
+## Model iterate 2026-12-28 (b27 re-audit)
+- Refs (Wikipedia media list): Nobu Tamura "Merycoidodon_BW" life restoration (side, best), Commons
+  "Oreodonts" drawing (three-quarter), Merycoidodon AMNH mount (three-quarter), skulls (lateral).
+  No top or front photo: inferred from peccary / small deer.
+- r0 scored face 1, posture 1: hippo/pig face (domed cranium head_h 0.46, tubular snout with a big round
+  pig disc, bead eyes), head held high (neck 35 deg), tail short and drooping.
+- r1-r6: neck 35 -> 22 deg, head_tilt -6 (head carried low, as Tamura); cranium lower and narrower
+  (head_h 0.46 -> 0.34, head_w 0.40 -> 0.31), deep narrow muzzle (snout_r 0.33/0.17, snout_flat 0.75),
+  stronger zygomatic cheek 0.15; set eyes 0.075 -> 0.095, brown iris, lids, brow 0.8; small dark nose
+  with side nostrils (pig disc gone); pale muzzle; canines 0.12 -> 0.07 (only tips show); tail
+  0.40 -> 0.55 hanging with a curl; fur noise halved. Height/length 0.54 -> 0.47, belly clearance
+  0.39 -> 0.42 (Tamura 0.38-0.4). mapHip 0.39 -> 0.42 (measured).
+- Still differs: front face is a smooth pear (no strong zygomatic flare), a little generic.
+  Tris 15.3k -> 15.5k. Unverified in-game.

@@ -44,3 +44,18 @@ None.
 
 ## Model log
 - 2026-12-14 face rework: set eyes + brow, cheeks, jowls, upper-lip flews, nose pad + slit nostrils, flat muzzle sides, cupped pointed ears 0.26; score 1 -> 2
+- 2026-12-28 re-audit (b24). Refs now (Wikipedia article images): Phenacodus_AMNH mount
+  (side; arched back highest over the loins, hips above the withers, short stout limbs),
+  Phenacodus_primaevus_skeleton (skull close-up: long low skull, deep mandible with a strong
+  angle, mid-skull orbit), PSM_V27 Cope skeleton figure, Knight_Phenacodus (side/three-quarter,
+  barred coat), Phenacodus_NT (N. Tamura, side: tapir-like head, deep body, thick tail).
+  r0 scores: proportions 1 (legs/length 0.098, sagging body), silhouette 1 (wedge tail),
+  anatomy 1, face 1. Rebuilt on nh_loft_ungulate (lofted trunk/neck/head/limbs): trunk
+  0.75 m shoulder-to-rump with the back rising to the loins (withers ~0.52, loins ~0.58 m),
+  belly 0.24 m (0.41 of height), head 0.195 m pitched 28 deg with a jaw angle (deep mandible
+  at t 0.3-0.45), blunt deep muzzle, small rounded ears, set eyes; legs thicker (x1.2-1.3),
+  three small hooves per foot (digits II-IV); tapering tail base r 0.065, ~0.55 m; faint dark
+  bars on the back (inferred). detail skin -> fur. Tris 15027 -> 13480.
+  Face scores 1-2: tapir/horse-like generalized ungulate face after the Tamura restoration;
+  the real soft tissue is unknown. Data: mapHip 0.32 -> 0.41 (belly 0.239 / height 0.578).
+  Unverified in-game.

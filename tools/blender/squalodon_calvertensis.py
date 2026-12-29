@@ -55,7 +55,7 @@ dd.CENTER_Z = [(-1.0, -0.040), (-0.70, -0.036), (-0.50, -0.015), (-0.30, 0.0), (
 dd.Y_MELON = -2.0
 
 HINGE_Y = -0.575              # corner of the mouth, just in front of and below the eye
-GAPE = math.radians(4.0)
+GAPE = math.radians(2.0)   # nearly closed at rest: the teeth interlock (the game opens it)
 JAW_TIP_Y = -0.992
 UPPER_TEETH, LOWER_TEETH = 11, 10   # per side, shown (3.1.4.7 in the upper jaw in life)
 
@@ -186,11 +186,12 @@ def body_color(p, n):
     wob = 0.08 * noise.noise(Vector((y * 3.0, 0.0, 1.3)))
     col = nh.lerp(FLANK, BACK, nh.smoothstep(0.05 + wob, 0.45 + wob, r))
     col = nh.lerp(col, BELLY, nh.smoothstep(-0.30 + wob, -0.65 + wob, r) * nh.smoothstep(0.62, 0.40, y))
-    col = nh.lerp(col, nh.lerp(col, (0.0, 0.0, 0.0), 0.25), nh.smoothstep(0.25, 0.6, noise.noise(p * 16.0)) * 0.6)
+    col = nh.lerp(col, nh.lerp(col, (0.0, 0.0, 0.0), 0.25), nh.smoothstep(0.25, 0.6, noise.noise(p * 16.0)) * 0.3)
     # the lower jaw: grey sides, pale underside
     if y < HINGE_Y + 0.04 and p.z < palate_z(min(max(y, JAW_TIP_Y), HINGE_Y)) + 0.001:
         col = nh.lerp(nh.lerp(FLANK, BACK, 0.3), nh.lerp(FLANK, BELLY, 0.6), nh.smoothstep(-0.5, -0.9, n.z))
-    return nh.lerp(col, MOUTH, in_mouth(p))
+    # no pink on the forward-facing jaw tips (head-on they read as a pink knob)
+    return nh.lerp(col, MOUTH, in_mouth(p) * (1.0 - nh.smoothstep(0.35, 0.7, -n.y)))
 
 
 def sculpt(bm):
@@ -282,8 +283,10 @@ def details(mb, tree):
         hit = tree.ray_cast(at, -out, 0.4)
         if hit[0] is not None:
             at, out = hit[0], hit[1]
-        at = at - out * 0.0035   # set into the head under a soft lid, not a bead on the skin
-        nh.eye(mb, at, out, 0.0075, FLANK, iris=(0.12, 0.08, 0.05), forward=(0, -1, 0))
+        at = at - out * 0.004    # set into the head under a soft lid, not a bead on the skin
+        # a dolphin's eye is ~2.5 cm across on a 2.5-3 m body: radius ~0.5 % of the length
+        nh.eye(mb, at, out, 0.0095, FLANK, iris=(0.12, 0.08, 0.05), forward=(0, -1, 0),
+               socket=nh.lerp(BACK, (0.0, 0.0, 0.0), 0.35))
 
 
 def build():

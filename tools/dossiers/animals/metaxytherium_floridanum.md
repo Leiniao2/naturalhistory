@@ -71,3 +71,9 @@
   bend (Q_HEAD -0.71 -> -0.78, 78 -> 84 deg), two-lobed upper-lip pad + tucked chin filling the throat, mouth slit,
   nostrils moved up the muzzle, eyes moved forward (q -0.80) and sunk in sockets under a brow fold. Face 2/2.
   LOD0 14198 -> 14398 tris.
+
+## Model review 2026-12-28 (b22), 3 rounds
+Refs: en.wikipedia Metaxytherium media list (Commons): Metaxytherium_albifontanum (life restoration, side - best), M. medium mount (side-below), NMNH and M. subapenninum mounts (skeletons, oblique), Neogene dugong ecosystems (pone.0031294 g002, several dugongid restorations side/three-quarter); dugong (closest look-alike) iNaturalist research photos obs 70755223 (ventral/front-quarter, vertical), 37969999 (side, surface) and others.
+Findings: the "hide" normal map made the whole body read as pebbly/scaly reptile skin (restorations and dugong photos: smooth skin); tail stock a round stalk (dugong: deeper than wide, keeled into the fluke).
+Changes: quality.json detail hide -> none (smooth); tail stock depth x1.08-1.40 from q 0.40 to the fluke (TAIL_DEPTH, applied only inside this species' build() so nh_vg_sirenian's dugong/Halitherium/Hydrodamalis/Protosiren keep their shapes). 14398 tris unchanged.
+Left: the fluke root is thin where it meets the deeper stock (fluke() is shared with nh_vg_sirenian, not changed). Unverified in-game.

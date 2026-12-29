@@ -46,3 +46,18 @@ None. mapHip/leg fields updated.
 ## Model log
 - 2026-12-13 face rework: dog-like face: eyes set in carved orbits with lids under a brow, nose leather with side nostrils, long lip line, cupped pointed ears turned forward; face 1/0 -> 1.5/1.5
 - 2026-12-14 face pass 2: deeper, narrower muzzle staying deep to a blunt end, flews set behind the nose, mild carved stop, cheeks, larger more forward eyes, canines visible below the lip; face 1.5 -> 2
+
+## Re-audit 2026-12-28 (model-iterate, 6 rounds)
+- Refs fetched: Commons Hyaenodon_cruciansDB24.jpg (Bogdanov, side), Hyaenodon_NT_small.jpg (N. Tamura, side),
+  Hyaenodon_horridus_by_R._B._Horsfall_(coloured).jpg (3/4, head down), Hyaenodon.jpg (old mount, side),
+  Hyaenodon_cruentus_skeleton.jpg (slab, side), ROM H. horridus slab (side). Still no true front/top view.
+- Old: head a ball cranium on a long uniform tube snout with a ball nose (front view hippo-like), neck long and raised
+  32 deg, head 0.42 head units long; thin tail; pointed ears.
+- New: head_len 0.42->0.37, snout 0.78->0.70 with taper (tip radius 0.155->0.13, width/height 0.8->0.62), a long low
+  cranium wedge with sagittal crest so the skull tapers into the muzzle (skull ~0.27 of head+body, Mellett 1977), flews
+  narrowed, canines moved back under the lip, eye 0.062->0.072; neck shorter and lower (0.30/32deg -> 0.28/22deg),
+  thicker legs (fore_r 0.06->0.068, hind_r 0.07->0.08), bigger 5-toed paws, thicker tail base; rounded ears (Tamura,
+  Bogdanov), tawnier coat.
+- Left: limbs and paws are still simple builder columns (nh_pal_quad), no separate toes.
+- Ears: the builder cupped-ear shells baked black (normal-map bake); replaced by rounded ears fused into the head.
+- LOD0 15635 -> 14673 tris. Unverified in-game.

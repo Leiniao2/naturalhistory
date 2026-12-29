@@ -80,3 +80,12 @@ square lip; throat raised (neck belly z 0.35 -> 0.42) so the jaw line shows; the
 comma nostril slits with a rim, the lip line with overhanging upper lip, jaw crease, nose wrinkles), then decimated
 in two parts (body 9.6k, head 4.7k tris). Almond eye with lids (r 0.019, t 0.53, a little above the axis), cupped
 funnel ears 0.15 long, horn moved to the nose tip (t 0.92). Face now 2 front and side. LOD0 19.4k -> 20.0k tris.
+
+## Round 2026-12-28 (batch re-audit, 1 round)
+Refs (via the Wikipedia media list): Horsfall 1912 restoration (side), LA NHM mount (side), "Teleoceras fossiger
+skeleton" (3/4), T. major skulls (Ash Hollow, side), Marseille plate (skull, dorsal/ventral); white rhino iNat obs
+391969949 (3/4 face), black rhino obs (front faces) for soft tissue.
+Body (barrel slung low on short pillars, level back), head size and carriage match Horsfall and the mounts; face
+reads as a rhino from front and side. Only change: the muzzle stations narrowed (half-width at t 0.95 0.155 -> 0.140,
+tip 0.125 -> 0.112) so the square lip doesn't flare wider than the face. Lower incisor tusks of the skulls are not
+shown (hidden in the lip in living rhinos; inferred).

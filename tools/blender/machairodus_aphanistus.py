@@ -56,7 +56,6 @@ class Layout(_BaseLayout):
         return _BaseLayout.head_origin.fget(self) + st.Vector((0, -NECK_FWD, 0))
 
 
-st.Layout = Layout
 
 _base_spots = st.spots
 
@@ -68,7 +67,95 @@ def _rosette_stripes(p, freq, size):
     return _base_spots(q, 12.0, 0.36)
 
 
-st.spots = _rosette_stripes
+
+
+
+# ---------------------------------------------------------------- body (species-local rework, 2026-12-28)
+# The builder's limbs are stacks of separate muscle blobs (a ball at the elbow, a block of a forearm, a
+# round clown-shoe paw) and its trunk has a withers hump. Real big cats (lion and tiger side photos;
+# Anton's Machairodus; Salesa et al. skeletal) read as one continuous surface: a deep keeled chest, a
+# tucked-up flank, a long nearly straight back, the shoulder blade flush with the withers, an upper arm
+# slanting back to an elbow tucked under the chest, a thick straight forearm tapering to a slim wrist,
+# a short sloping pastern and a compact round paw no wider than the forearm; behind, a long thigh, the
+# knee forward, a lean gaskin, a sharp hock and a long sloping metatarsus. These replace st.torso /
+# front_leg / hind_leg / paw for this species (and for scripts that call install_cat_body).
+
+BODY_SMOOTH = 2.4     # extra smoothing of the body remesh (x the builder's equivalent)
+
+
+def cat_torso(b, L):
+    s, T, g = L.s, L.trunk, L.s.girth
+    c = s.coat
+    nh = st.nh
+    b.add(nh.ellipsoid(T(0, -0.24, 0.53), (0.215 * g, 0.34 * s.length, 0.27 * g), subdivisions=4), c)   # deep chest
+    b.add(nh.ellipsoid(T(0, -0.36, 0.44), (0.15 * g, 0.16, 0.17 * g)), c)                                 # keel / brisket
+    b.add(nh.ellipsoid(T(0, 0.10, 0.58), (0.185 * g, 0.36 * s.length, 0.175 * g), subdivisions=4), c)   # loin, tucked up
+    b.add(nh.ellipsoid(T(0, 0.0, 0.63), (0.17 * g, 0.56 * s.length, 0.13 * g), subdivisions=4), c)     # long straight back
+    b.add(nh.ellipsoid(T(0, 0.40, 0.575), (0.185 * g, 0.20, 0.175 * g), subdivisions=4), c)              # croup
+    b.add(nh.ellipsoid(T(0, -0.40, 0.62), (0.165 * g, 0.17, 0.12 * g)), c)                               # withers, flush
+    n = s.neck
+    base = Vector(T(0, -0.38, 0.60))
+    top = Vector(L.h(0, 0.05, -0.01))
+    mid = (base + top) * 0.5 + Vector((0, 0, 0.02))
+    b.add(nh.tube([tuple(base), tuple(mid), tuple(top)], [0.195 * n, 0.165 * n, 0.135 * n * s.head ** 0.5],
+                  sides=18), c)
+    b.add(nh.ellipsoid(tuple((base + top) * 0.5 + Vector((0, 0, -0.07))), (0.12 * n, 0.16, 0.11 * n)), c)  # throat
+
+
+def cat_paw(b, L, center, r):
+    nh = st.nh
+    c = L.s.coat
+    b.add(nh.ellipsoid((center.x, center.y + r * 0.15, 0.045), (r * 0.92, r * 1.05, 0.05)), c)
+    for a in (-0.70, -0.24, 0.24, 0.70):
+        tx = center.x + math.sin(a) * r * 0.78
+        ty = center.y - math.cos(a) * r * 0.78 - 0.015
+        b.add(nh.ellipsoid((tx, ty, 0.03), (r * 0.27, r * 0.33, 0.032)), c)
+        d = Vector((math.sin(a) * 0.4, -1.0, 0.0)).normalized()
+        L.s._claws.append((Vector((tx, ty, 0.026)) + d * r * 0.28, d))
+
+
+def cat_front_leg(b, L, x, stride):
+    nh = st.nh
+    f, F, c = L.s.fore, L.front, L.s.coat
+    b.add(nh.ellipsoid(F(x * 0.85, -0.39, 0.60), (0.07 * f, 0.15, 0.16)), c)                    # scapula, flush
+    shoulder, elbow = Vector(F(x * 1.0, -0.50, 0.50)), Vector(F(x * 0.98, -0.37, 0.33))
+    b.add(nh.ellipsoid(tuple(shoulder + Vector((0, 0.02, 0.0))), (0.085 * f, 0.105 * f, 0.105 * f)), c)  # point of shoulder
+    b.add(nh.tube([tuple(shoulder + Vector((0, 0.02, 0.0))), tuple(shoulder.lerp(elbow, 0.5)), tuple(elbow)],
+                  [0.07 * f, 0.092 * f, 0.062 * f], sides=16), c)                 # upper arm (ends inside the elbow)
+    b.add(nh.ellipsoid(tuple(elbow + Vector((0, 0.012, 0.004))), (0.088 * f, 0.09 * f, 0.09 * f)), c)  # rounded elbow
+    wrist = Vector(F(x, -0.43 + stride, 0.095))
+    fore_mid = Vector(F(x, -0.395 + stride * 0.45, 0.22))
+    # forearm: starts thin inside the elbow (no flat cap poking out behind it), swells below it
+    b.add(nh.tube([tuple(elbow), tuple(elbow.lerp(fore_mid, 0.4)), tuple(fore_mid), tuple(wrist)],
+                  [0.05 * f, 0.078 * f, 0.068 * f, 0.042 * f], sides=16), c)              # forearm
+    b.add(nh.ellipsoid(F(x * 1.02, -0.405 + stride * 0.25, 0.27), (0.062 * f, 0.068 * f, 0.085 * f)), c)  # flexors
+    pastern = Vector((wrist.x, wrist.y - 0.035, 0.05))
+    b.add(nh.ellipsoid(tuple(wrist), (0.05 * f, 0.05 * f, 0.05 * f)), c)
+    b.add(nh.tube([tuple(wrist), tuple(pastern)], [0.042 * f, 0.05 * f], sides=12), c)
+    cat_paw(b, L, Vector((wrist.x, wrist.y - 0.06, 0)), 0.082 * L.s.paw * (0.5 + 0.5 * f))
+
+
+def cat_hind_leg(b, L, x, stride):
+    nh = st.nh
+    f, H, c = L.s.hind, L.hindp, L.s.coat
+    b.add(nh.ellipsoid(H(x * 0.85, 0.40, 0.52), (0.12 * f, 0.21 * f, 0.19 * f)), c)            # haunch
+    hip, knee = Vector(H(x * 0.95, 0.40, 0.50)), Vector(H(x * 1.02, 0.27, 0.31))
+    b.add(nh.tube([tuple(hip), tuple(hip.lerp(knee, 0.5)), tuple(knee)], [0.12 * f, 0.11 * f, 0.06 * f],
+                  sides=16), c)                                                   # thigh
+    b.add(nh.ellipsoid(tuple(knee), (0.075 * f, 0.075 * f, 0.075 * f)), c)                     # stifle
+    hock = Vector(H(x * 1.02, 0.50 + stride * 0.5, 0.19))
+    ankle = Vector(H(x, 0.44 + stride, 0.07))
+    b.add(nh.tube([tuple(knee), tuple(knee.lerp(hock, 0.45) + Vector((0, 0.01, 0.01))), tuple(hock)],
+                  [0.058 * f, 0.062 * f, 0.036 * f], sides=16), c)  # gaskin (both ends inside the joints)
+    b.add(nh.ellipsoid(tuple(hock + Vector((0, 0.01, 0))), (0.044 * f, 0.05 * f, 0.048 * f)), c)  # hock point
+    b.add(nh.ellipsoid(H(x * 1.02, 0.37 + stride * 0.2, 0.27), (0.055 * f, 0.075 * f, 0.07 * f)), c)  # calf
+    b.add(nh.tube([tuple(hock), tuple(ankle)], [0.036 * f, 0.043 * f], sides=12), c)  # metatarsus
+    cat_paw(b, L, Vector((ankle.x, ankle.y - 0.045, 0)), 0.076 * L.s.paw * (0.5 + 0.5 * f))
+
+
+def install_cat_body(module):
+    """Use the reworked cat torso and limbs in nh_sabretooth `module` (the caller's own copy)."""
+    module.torso, module.front_leg, module.hind_leg, module.paw = cat_torso, cat_front_leg, cat_hind_leg, cat_paw
 
 
 # ---------------------------------------------------------------- face (head-only rework)
@@ -85,6 +172,7 @@ FACE_C = (0.0, -0.09, -0.03)   # head-local centre of the protected (fine) regio
 FACE_R = (0.27, 0.36)          # full weight inside, none outside (head units)
 SABRE_RAISE = -0.025           # sabre root raised into the lip: the tips just clear the chin (Anton: sheathed)
 NOSE_LEATHER = (0.42, 0.29, 0.26)   # pinkish-brown (Anton)
+EYE_AMBER = (0.50, 0.34, 0.10)      # amber-brown iris (lion), not lemon yellow
 
 
 def _head(b, L):
@@ -96,15 +184,15 @@ def _head(b, L):
     b.add(nh.ellipsoid(h(0, 0.10, 0.02), (0.10, 0.10, 0.105)), c)                          # occiput into the neck
     b.add(nh.ellipsoid(h(0, -0.04, 0.078), (0.09, 0.085, 0.068)), c)                       # tall forehead
     # straight forehead-to-nose bridge sloping down ~27 deg to the nose leather (one slope, no dome)
-    b.add(nh.tube([h(0, -0.06, 0.07), h(0, -0.17, 0.025), h(0, -0.27 - m, -0.02)], [0.08, 0.058, 0.042],
-                  sides=16, scale_xy=(1.2, 0.85)), c)
+    b.add(nh.tube([h(0, -0.06, 0.07), h(0, -0.17, 0.025), h(0, -0.27 - m, -0.02)], [0.08, 0.06, 0.046],
+                  sides=16, scale_xy=(1.38, 0.85)), c)
     for sx in (-1, 1):
         b.add(nh.ellipsoid(h(sx * 0.066, -0.10, 0.058), (0.046, 0.034, 0.02),
                            rotation=Matrix.Rotation(sx * 0.28, 3, "Y")), c)                  # brow over the eye
-        b.add(nh.ellipsoid(h(sx * 0.09, -0.04, -0.045), (0.056, 0.09, 0.046)), c)             # zygomatic cheek
-        b.add(nh.ellipsoid(h(sx * 0.04, -0.24 - m * 0.6, -0.088), (0.044, 0.05, 0.052)), c)  # whisker pad
+        b.add(nh.ellipsoid(h(sx * 0.098, -0.04, -0.045), (0.062, 0.09, 0.048)), c)            # zygomatic cheek
+        b.add(nh.ellipsoid(h(sx * 0.047, -0.24 - m * 0.6, -0.088), (0.05, 0.05, 0.054)), c)  # whisker pad
         b.add(nh.ellipsoid(h(sx * 0.058, -0.17 - m * 0.4, -0.112), (0.036, 0.075, 0.046)), c)  # upper lip flange
-    b.add(nh.ellipsoid(h(0, -0.17 - m * 0.4, -0.05), (0.072, 0.11, 0.068)), c)              # tall muzzle body
+    b.add(nh.ellipsoid(h(0, -0.17 - m * 0.4, -0.05), (0.084, 0.11, 0.068)), c)              # tall muzzle body
     b.add(nh.tube([h(0, -0.02, -0.10), h(0, -0.20 - m, -0.148)], [0.062, 0.036], sides=14), c)  # lower jaw
     b.add(nh.ellipsoid(h(0, -0.20 - m, -0.165), (0.036, 0.03, 0.034)), c)                    # small chin flange
     b.add(nh.ellipsoid(h(0, -0.215 - m, -0.135), (0.042, 0.03, 0.03)), c)                    # closed lower lip under the pads
@@ -114,7 +202,6 @@ def _head(b, L):
                            deform=lambda v: 1.0 - 0.12 * max(0.0, v.z)), c)                  # rounded upright ear
 
 
-st.head = _head
 
 
 def _eye_spot(L, sx):
@@ -131,7 +218,6 @@ def _find_eyes(L, surf):
     return eyes, normals
 
 
-st.find_eyes = _find_eyes
 
 
 def _details(mb, L, surf, eyes, normals):
@@ -143,9 +229,9 @@ def _details(mb, L, surf, eyes, normals):
     for i, sx in enumerate((-1, 1)):
         e = eyes[i]
         look = (normals[i] * 0.5 + Vector((sx * 0.25, -1, 0.05))).normalized()
-        ec = e - look * 0.02 * k                      # eyeball sunk under the lids: almond, not a bead
-        mb.add(nh.ellipsoid(tuple(ec), (0.03 * k, 0.03 * k, 0.017 * k), subdivisions=3), st.EYE)
-        mb.add(nh.ellipsoid(tuple(ec + look * 0.027 * k), (0.008 * k, 0.003 * k, 0.010 * k), subdivisions=2,
+        ec = e - look * 0.017 * k                      # eyeball sunk under the lids: almond, not a bead
+        mb.add(nh.ellipsoid(tuple(ec), (0.029 * k, 0.029 * k, 0.016 * k), subdivisions=3), EYE_AMBER)
+        mb.add(nh.ellipsoid(tuple(ec + look * 0.0255 * k), (0.0075 * k, 0.003 * k, 0.0095 * k), subdivisions=2,
                             rotation=look.to_track_quat("-Y", "Z").to_matrix()), st.PUPIL)
         for j in range(4):
             a = math.radians(-16 + j * 10)
@@ -155,7 +241,7 @@ def _details(mb, L, surf, eyes, normals):
         st.sabre(mb, L, sx, s.sabre, s.sabre_depth, s.sabre_flat, inset=SABRE_RAISE)
     o = Vector(h(0, -0.55, 0.0))
     p, n = surf.hit(o, Vector(h(0, -0.27 - m, -0.04)) - o)
-    mb.add(nh.ellipsoid(tuple(p + n * -0.007), (0.04 * k, 0.018 * k, 0.025 * k), subdivisions=3,
+    mb.add(nh.ellipsoid(tuple(p + n * -0.007), (0.047 * k, 0.018 * k, 0.027 * k), subdivisions=3,
                         deform=lambda v: 1.0 - 0.5 * max(0.0, -v.z) * (abs(v.x) + 0.3)), NOSE_LEATHER)
     claw = nh.contrast(st.CLAW, s.coat)
     for tip, d in s._claws:
@@ -164,7 +250,6 @@ def _details(mb, L, surf, eyes, normals):
                alpha=nh.HORN_ALPHA)
 
 
-st.details = _details
 
 
 class _Painter(st.Painter):
@@ -210,7 +295,6 @@ class _Painter(st.Painter):
         return c
 
 
-st.Painter = _Painter
 
 
 def _face_weight(L):
@@ -242,7 +326,7 @@ def _fuse_fine(builder, weight, voxel, coarse, smooth, smooth_factor, max_tris):
         vg.add([v.index], w, "REPLACE")
         body.add([v.index], 1.0 - w, "REPLACE")
     sm = obj.modifiers.new("smooth_body", "SMOOTH")
-    sm.factor, sm.iterations, sm.vertex_group = smooth_factor, int(smooth * (coarse / voxel) ** 2 * 0.45), "body"
+    sm.factor, sm.iterations, sm.vertex_group = smooth_factor, int(smooth * (coarse / voxel) ** 2 * 0.45 * BODY_SMOOTH), "body"
     sm2 = obj.modifiers.new("smooth_all", "SMOOTH")
     sm2.factor, sm2.iterations = smooth_factor, smooth
     for name in ("smooth_body", "smooth_all"):
@@ -304,7 +388,21 @@ def _build(s):
     return obj
 
 
-st.build = _build
+
+
+def install():
+    """Apply this species' overrides to nh_sabretooth (only when this script is run, so other
+    scripts can import its helpers - e.g. install_cat_body - without taking its head and paint)."""
+    st.Layout = Layout
+    st.spots = _rosette_stripes
+    st.head = _head
+    st.find_eyes = _find_eyes
+    st.details = _details
+    st.Painter = _Painter
+    st.build = _build
+    install_cat_body(st)
+
 
 if __name__ == "__main__":
+    install()
     st.main(SPEC, ground=(0.52, 0.48, 0.32))

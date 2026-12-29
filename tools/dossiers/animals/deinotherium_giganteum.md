@@ -69,3 +69,15 @@ ridge with lid rings (snapped onto the fused skin), mouth line cut back from the
 down-turned narrow chin carrying the tusks (bases 0.11 apart, tips 0.31 apart so both show beside the trunk from the
 front), ears a little larger (x1.5) and held off the neck so they read from the front. Face keeps extra triangles
 (decimation spares the face). Trunk length remains inferred.
+
+## Re-audit 2026-12-28 (b20, 3 rounds)
+- Refs: Wikipedia media list (Deinotherium_bozasi_JG.png side restoration; Deinotherium12 three-quarter restoration;
+  Deinotherium_skeletals_alternate.png skeletal; D. giganteum skull; Mainz life-size model; Azov and Tokyo mounts;
+  1863 engraving and Harder painting for history only).
+- The body read as a slab: back line level to a high, vertical rump, a deep barrel and thick pillar legs. Changes:
+  barrel shallower and higher (half-height 0.52 -> 0.45, centre 1.32 -> 1.38, belly part raised 0.96 -> 1.06),
+  back ridge shortened and pitched so the line falls from the withers to a lower, rounded croup (rump 0.485 wide /
+  z 1.34 -> 0.42 / 1.30, haunches lowered), legs ~13 % slimmer (upper radius 0.23 -> 0.20, lower 0.15 -> 0.128) as in
+  the JG restoration and skeletal (long, relatively slender legs). Silhouette now taller-legged and rounder behind.
+- Head, tusks, trunk unchanged (already matched the skull and restorations; face inferred). 19634 tris unchanged.
+- Left: still bulkier than the JG restoration; eye reads as a dark slit at close range. Unverified in-game.

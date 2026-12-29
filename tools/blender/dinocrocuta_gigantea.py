@@ -38,18 +38,18 @@ import nh_neo_quad as q  # noqa: E402
 # straight-topped muzzle with a blunt, near-vertical front; very broad cheeks (zygomatic breadth
 # ~0.65 L) over massive jaw muscles; muzzle ~0.5 of cheek width from the front.
 HEAD = [
-    (-0.08, 0.16, -0.15, 0.16),
-    (0.05, 0.31, -0.27, 0.27),
-    (0.20, 0.385, -0.335, 0.34),
-    (0.34, 0.375, -0.34, 0.355),
-    (0.47, 0.32, -0.32, 0.285),
-    (0.59, 0.265, -0.30, 0.22),
-    (0.72, 0.226, -0.278, 0.187),
-    (0.86, 0.202, -0.252, 0.166),
-    (0.95, 0.188, -0.234, 0.153),
-    (1.00, 0.172, -0.216, 0.142),
-    (1.035, 0.154, -0.190, 0.128),
-    (1.055, 0.106, -0.125, 0.094),
+    (-0.08, 0.15, -0.15, 0.17),
+    (0.05, 0.29, -0.27, 0.29),
+    (0.20, 0.315, -0.335, 0.37),
+    (0.34, 0.305, -0.34, 0.395),
+    (0.47, 0.275, -0.32, 0.33),
+    (0.59, 0.25, -0.30, 0.245),
+    (0.71, 0.218, -0.278, 0.205),
+    (0.83, 0.196, -0.255, 0.185),
+    (0.91, 0.184, -0.238, 0.172),
+    (0.96, 0.170, -0.220, 0.160),
+    (0.99, 0.152, -0.194, 0.145),
+    (1.005, 0.106, -0.130, 0.105),
 ]
 
 
@@ -233,7 +233,7 @@ def ear(mb, L, surf, sx, coat):
     face = Vector((sx * 0.45, -1.0, 0.05)).normalized()        # the opening looks forward-out
     face = (face - up * face.dot(up)).normalized()
     side = up.cross(face).normalized()
-    H, W = 0.15, 0.064                                         # ear height, half-width at the widest
+    H, W = 0.19, 0.088                                        # ear height, half-width at the widest
     rows, cols = 8, 9
     bm = bmesh.new()
     front, back = [], []
@@ -264,7 +264,7 @@ def ear(mb, L, surf, sx, coat):
         bm.faces.new([front[rows][j], front[rows][j + 1], back[rows][j + 1], back[rows][j]])
         bm.faces.new([front[0][j], back[0][j], back[0][j + 1], front[0][j + 1]])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    inner = (0.78, 0.68, 0.55)
+    inner = (0.50, 0.42, 0.33)
     rim = DARK
 
     def col(co, nrm):
@@ -292,15 +292,15 @@ def eyes(mb, L, surf):
     s = L.s
     r = s.eye_r
     for sx in (-1, 1):
-        o = Vector(L.h(s.eye_t, 0, 0.17))
-        d = (Vector((sx * 1.0, 0, 0)) + L.F * 0.55 + L.U * 0.25).normalized()
+        o = Vector(L.h(s.eye_t, 0, 0.13))
+        d = (Vector((sx * 0.75, 0, 0)) + L.F * 0.80 + L.U * 0.30).normalized()
         pe, ne = surf.hit(o, d)
         long_ax = (L.F * 1.0 + L.U * 0.05)
         long_ax = (long_ax - ne * long_ax.dot(ne)).normalized()
         rot = Matrix((long_ax, ne.cross(long_ax).normalized(), ne)).transposed()
-        mb.add(nh.ellipsoid(tuple(pe - ne * r * 0.15 + long_ax * r * 0.2), (r * 1.65, r * 0.95, r * 0.30),
+        mb.add(nh.ellipsoid(tuple(pe - ne * r * 0.15 + long_ax * r * 0.2), (r * 1.40, r * 0.85, r * 0.26),
                             subdivisions=2, rotation=rot), (0.07, 0.05, 0.04))
-        centre = pe - ne * r * 0.78
+        centre = pe - ne * r * 0.62
         mb.add(nh.ellipsoid(tuple(centre), (r * 1.05,) * 3, subdivisions=3), (0.20, 0.12, 0.06))
         look = (ne * 0.9 + L.F * 0.3).normalized()
         mb.add(nh.ellipsoid(tuple(centre + look * r * 0.60), (r * 0.48,) * 3, subdivisions=2), (0.01, 0.01, 0.01))
@@ -317,10 +317,10 @@ def nose_and_canines(mb, L, surf):
     # a big, blunt black rhinarium at the top of the muzzle front, overhanging the lip, comma nostrils
     p, _n = surf.hit(L.h(0.8, 0, 0.09), L.F)
     nose = (0.06, 0.05, 0.05)
-    c = p - L.F * 0.004
-    mb.add(nh.ellipsoid(tuple(c), (0.034, 0.027, 0.026), subdivisions=3, rotation=_rot(L.F, L.U)), nose)
+    c = p - L.F * 0.012
+    mb.add(nh.ellipsoid(tuple(c), (0.038, 0.024, 0.020), subdivisions=3, rotation=_rot(L.F, L.U)), nose)
     for sx in (-1, 1):
-        nos = c + L.F * 0.020 + Vector((sx * 0.012, 0, 0)) - L.U * 0.002
+        nos = c + L.F * 0.016 + Vector((sx * 0.015, 0, 0)) - L.U * 0.002
         mb.add(nh.ellipsoid(tuple(nos), (0.007, 0.005, 0.009), subdivisions=2,
                             rotation=_rot(L.F + Vector((sx * 0.4, 0, 0)), L.U)), (0.01, 0.008, 0.008))
     for sx in (-1, 1):   # upper canines, the lower half showing below the lip
@@ -340,12 +340,12 @@ SPEC = q.Spec(
     leg_r=(0.076, 0.062), leg_taper=0.62, foot="paw", foot_r=1.1, stride=0.12,
     neck_len=0.30, neck_angle=12, neck_r=(0.21, 0.155),
     head_len=0.38, head_r=(0.09, 0.10), snout_r=(0.04, 0.045), head_pitch=16, cranium=1.0, jaw=0.7,
-    eye_t=0.49, eye_u=0.8, eye_r=0.026,
+    eye_t=0.51, eye_u=0.8, eye_r=0.030,
     ears="none",
     tail_len=0.0, mane=0.05,
     coat=(0.64, 0.50, 0.34), dark=(0.42, 0.32, 0.22), pale=(0.80, 0.71, 0.56), mane_col=DARK,
     pattern=q.combine(flank_stripes(DARK), leg_bars(DARK), crest(DARK),
-                      q.face((0.20, 0.15, 0.11), t0=0.60, amount=0.62), mouth()),
+                      q.face((0.17, 0.13, 0.10), t0=0.50, amount=0.80), mouth()),
     extra=extra, extra_details=nose_and_canines,
     shag=0.005, voxel=0.016, max_tris=6200,
 )

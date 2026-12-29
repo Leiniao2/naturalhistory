@@ -54,3 +54,14 @@
 - References: Heureka life model (front close-up and three-quarter profile, CC0), M. americanum skulls (MNHN side view CC BY-SA 4.0; Commons "Megatherium skull", "Megatherium cuvieri - skull", Em - Megatherium americanum - 8), sphenaphinae restoration (side). No tarijense-specific face; congeneric face with the tarijense diagnosis (shorter premaxillae, shallower mandible).
 - Face reworked 2026-12-14 (old: blob head, bead eyes on the skull top, pin-head nostrils, no mouth line, no cheek): long low skull with rounded forehead; small eyes mid-way along the head at upper third, with iris/pupil/catchlight; one deep zygomatic cheek per side under the eye (arch + descending process); tapering muzzle to a broad rounded grey nose pad with comma nostrils on its upper front; prehensile upper lip overhanging the lower, flews, painted gape line; lower jaw with a modest ventral bulge; small rounded ears low behind the eyes, mostly in the fur.
 - Built in the species script: fused at a finer voxel (0.0065) and decimated with the face protected (head_decimate) so the head gets ~1/3 of the triangles; LOD0 19,920 tris.
+
+## Re-audit 2026-12-28 (body refinement, "still too crude")
+- Refs: same congeneric set (Commons sphenaphinae side, Knight drawing, DB and NT restorations, NHM mount); still
+  no tarijense-specific life image.
+- Found: segmented ball trunk (lumpy from side and top), blotchy coat paint, white tusk-like hand claws pointing
+  forward, flat-topped arm and thigh posts sticking out past the body in front view, protruding bead eyes, a round
+  pig-like nose disc.
+- Changed (species script only): trunk lofted from 9 cross-sections (dense ellipsoids, pelvis ~1.9x chest),
+  nape fill, rounded shoulder caps, hips moved inside the pelvis contour, hand claws hook back under the palm in dark
+  horn, eyes sunk 3.5 mm and r .0115->.0105, smaller nose pad and slit nostrils, own even coat paint with fine
+  streaks, finer hanging-lock strands, normal map skin -> fur. LOD0 19920 -> 19920 tris.

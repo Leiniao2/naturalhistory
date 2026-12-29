@@ -54,17 +54,23 @@ def head(b, L):
     b.add(nh.tube([h(-0.08, -0.10, 0.05), h(0, -0.11, 0.062), h(0.08, -0.10, 0.05)], [0.02, 0.022, 0.02],
                   sides=10), c)                                                        # low brow
     # forehead into a long, straight nasal bridge
-    b.add(nh.tube([h(0, -0.02, 0.09), h(0, -0.14, 0.06), h(0, -0.265 - m, 0.01)], [0.075, 0.062, 0.046],
-                  sides=14, scale_xy=(1.45, 0.8)), c)
-    b.add(nh.ellipsoid(h(0, -0.17 - m, -0.045), (0.118, 0.10, 0.075), subdivisions=4), c)  # broad muzzle block
+    b.add(nh.tube([h(0, -0.02, 0.09), h(0, -0.14, 0.06), h(0, -0.265 - m, 0.01)], [0.075, 0.060, 0.044],
+                  sides=20, scale_xy=(1.25, 0.95)), c)   # rounded bridge (was a 1.45 x 0.8 box)
+    b.add(nh.ellipsoid(h(0, -0.18 - m, -0.04), (0.108, 0.115, 0.078), subdivisions=4), c)  # broad, rounded muzzle
     for sx in (-1, 1):
         b.add(nh.ellipsoid(h(sx * 0.12, -0.03, -0.05), (0.075, 0.10, 0.06)), c)       # zygomatic cheeks
-        b.add(nh.ellipsoid(h(sx * 0.048, -0.20 - m, -0.09), (0.05, 0.05, 0.062)), c)   # pendant upper lips
+        # upper lip: one long flap from the nose back to the mouth corner, hanging over the sabre
+        # root (lion / Anton head), not a ball
+        rot = Matrix.Rotation(math.radians(-sx * 8), 4, "Z")
+        b.add(nh.ellipsoid(h(sx * 0.058, -0.165 - m, -0.082), (0.046, 0.115, 0.056), subdivisions=4, rotation=rot), c)
+        b.add(nh.ellipsoid(h(sx * 0.040, -0.235 - m, -0.050), (0.040, 0.045, 0.048), subdivisions=3), c)  # whisker pad
     b.add(nh.tube([h(0, -0.03, -0.11), h(0, -0.19 - m, -0.14)], [0.085, 0.055], sides=12), c)   # mandible
     b.add(nh.tube([h(0, -0.06, -0.13), h(0, -0.17 - m, -0.17)], [0.075, 0.06], sides=12), c)    # deep jaw
-    b.add(nh.ellipsoid(h(0, -0.185 - m, -0.19), (0.07, 0.05, 0.065)), c)                # broad chin flange
+    b.add(nh.ellipsoid(h(0, -0.19 - m, -0.185), (0.06, 0.045, 0.06)), c)                # broad chin flange
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(h(sx * 0.048, -0.165 - m, -0.205), (0.04, 0.07, 0.08)), c)   # flange lobes (flat plates)
+        # flange lobes: flat, deep bony plates (skin-covered) -> a squared deep chin from the side,
+        # not a round bag
+        b.add(nh.ellipsoid(h(sx * 0.045, -0.175 - m, -0.205), (0.026, 0.078, 0.085), subdivisions=4), c)
         b.add(nh.ellipsoid(h(sx * 0.075, -0.12 - m, -0.12), (0.05, 0.08, 0.055)), c)   # jowl over the jaw
         # big rounded ears, low on the side of the skull, opening forward-outward
         rot = Matrix.Rotation(math.radians(sx * 40), 4, "Z") @ Matrix.Rotation(

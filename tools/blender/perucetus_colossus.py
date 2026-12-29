@@ -43,15 +43,57 @@ SPEC = w.Spec(
 # gape; a deep lower jaw at the back; no external ears. (Skull unknown: modelled on its basilosaurid relatives.)
 FACE = dict(
     drop=[((0.079, -0.962, 0.0116), 0.025)],
-    eye=dict(at=(0.08, -0.962, 0.034), out=(1, -0.1, 0.45), r=0.012, sink=0.45, lid=0.2, brow=0.55, bulge=0.1,
+    eye=dict(at=(0.08, -0.962, 0.034), out=(1, -0.1, 0.45), r=0.0075, sink=0.45, lid=0.2, brow=0.55, bulge=0.1,
              iris=(0.10, 0.08, 0.06), skin=(0.40, 0.37, 0.34)),
     sculpt=[((0.0, -0.97, 0.075), (0.05, 0.09, 0.04), 0.006, (0, 0, 1)),        # forehead
             ((0.035, -1.06, 0.0), (0.02, 0.06, 0.03), -0.004, (1, 0, 0))],     # narrower rostrum
     nostrils=dict(at=(0.01, -1.04, 0.05), out=(0.3, -0.2, 1), r=0.006, depth=0.9, world=True, shape=(0.45, 1.7, 0.5)),
-    lip=dict(path=[(-1.13, -0.003), (-1.08, -0.015), (-1.02, -0.025), (-0.96, -0.035), (-0.92, -0.042)],
-             width=0.003, depth=0.003, x_min=0.012, col=(0.14, 0.13, 0.12)),
+    lip_off=dict(path=[(-1.13, -0.003), (-1.08, -0.015), (-1.02, -0.025), (-0.96, -0.035), (-0.92, -0.042)],
+             width=0.0022, depth=0.0012, x_min=0.012, col=(0.24, 0.22, 0.21)),
 )
 fp.hook(FACE)
 
+
+def mouth_line(obj, path, r=0.0022, col=(0.16, 0.15, 0.14)):
+    """A thin, smooth dark mouth line laid on the skin along `path` [(y, z), ...] on both sides
+    (the carved fp lip groove came out ragged on this blunt head)."""
+    import bmesh
+    import nh_model as nh
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    me = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    lay = fp._col_layer(bm)
+    tree = BVHTree.FromBMesh(bm)
+    for sx in (-1, 1):
+        pts = []
+        for y, z in path:
+            loc, n, _i, _d = tree.ray_cast(Vector((sx * 1.0, y, z)), Vector((-sx, 0, 0)))
+            if loc is not None:
+                pts.append(tuple(loc + n * r * 0.3))
+        if len(pts) < 2:
+            continue
+        t = nh.tube(pts, [r * 0.6] + [r] * (len(pts) - 2) + [r * 0.8], sides=6)
+        vm = {v: bm.verts.new(v.co) for v in t.verts}
+        for f in t.faces:
+            try:
+                nf = bm.faces.new([vm[v] for v in f.verts])
+            except ValueError:
+                continue
+            nf.smooth = True
+            for l in nf.loops:
+                l[lay] = (*col, 1.0)
+        t.free()
+    bm.to_mesh(me)
+    bm.free()
+    return obj
+
+
+MOUTH = [(-1.10, -0.012), (-1.06, -0.019), (-1.02, -0.026), (-0.96, -0.035), (-0.925, -0.041)]
+
 if __name__ == "__main__":
+    import nh_model as _nh
+    _orig = _nh.run
+    _nh.run = lambda build, name, **kw: _orig(lambda: mouth_line(build(), MOUTH), name, **kw)
     w.main(SPEC)

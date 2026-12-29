@@ -145,7 +145,7 @@ def body_color(co, n):
                   * nh.smoothstep(-0.31, -0.28, co.y) * nh.smoothstep(-0.15, -0.19, co.y)
                   * nh.smoothstep(0.35, 0.7, abs(n.x)))
         return nh.lerp(c, MUZZLE, 0.85 * stripe)
-    front = nh.smoothstep(-0.15, -0.55, n.y) * nh.smoothstep(0.16, 0.30, co.z)
+    front = nh.smoothstep(-0.35, -0.75, n.y) * nh.smoothstep(0.16, 0.30, co.z) * nh.smoothstep(0.08, 0.04, abs(co.x) - 0.02)
     return nh.lerp(c, CREAM, front)
 
 
@@ -163,44 +163,44 @@ def build():
         ((0, 0.10, 0.13), 0.10, 0.10),
         ((0, 0.08, 0.20), 0.170, 0.18),
         ((0, 0.05, 0.32), 0.205, 0.225),
-        ((0, 0.02, 0.46), 0.195, 0.215),
-        ((0, -0.01, 0.60), 0.170, 0.185),
-        ((0, -0.035, 0.73), 0.140, 0.150),   # broad boomer chest/shoulders
-        ((0, -0.055, 0.84), 0.100, 0.110),
-        ((0, -0.07, 0.93), 0.084, 0.094),    # thick, short-looking neck
-        ((0, -0.085, 1.01), 0.074, 0.084),
-        ((0, -0.105, 1.08), 0.074, 0.080),
+        ((0, 0.02, 0.47), 0.195, 0.215),
+        ((0, -0.01, 0.62), 0.175, 0.19),
+        ((0, -0.035, 0.76), 0.150, 0.160),   # broad boomer chest/shoulders (b18: higher shoulders)
+        ((0, -0.06, 0.88), 0.118, 0.128),
+        ((0, -0.08, 0.97), 0.098, 0.104),    # thick, short neck (b18: was a thin 0.084 tube)
+        ((0, -0.095, 1.035), 0.086, 0.092),
+        ((0, -0.105, 1.08), 0.078, 0.082),
         ((0, -0.135, 1.125), 0.080, 0.082),
         ((0, -0.18, 1.135), 0.070, 0.072),
         ((0, -0.235, 1.115), 0.060, 0.066),   # deep, deer-like muzzle rather than a tube
-        ((0, -0.29, 1.095), 0.050, 0.056),
-        ((0, -0.335, 1.08), 0.040, 0.045),
+        ((0, -0.29, 1.095), 0.054, 0.058),
+        ((0, -0.335, 1.08), 0.046, 0.048),   # b18: blunter, broader muzzle front (face photos)
     ]
     body.add(loft(sections), body_color)
 
     # Head sculpt: brow ridges, cheekbones, jaw, nose pad
     for sx in (-1, 1):
         body.add(oriented((sx * 0.045, -0.165, 1.185), (0.03, 0.045, 0.018), pitch=-8), fur)
-        body.add(oriented((sx * 0.058, -0.19, 1.115), (0.026, 0.055, 0.03), pitch=-10, yaw=sx * 8), fur)
+        body.add(oriented((sx * 0.064, -0.185, 1.118), (0.03, 0.058, 0.034), pitch=-10, yaw=sx * 8), fur)   # b18: broader cheeks
     body.add(oriented((0, -0.235, 1.078), (0.038, 0.075, 0.026), pitch=-12), CREAM)          # lower jaw / chin
-    body.add(oriented((0, -0.345, 1.095), (0.03, 0.018, 0.022)), NOSE)                         # nose pad
+    body.add(oriented((0, -0.345, 1.095), (0.037, 0.02, 0.028)), NOSE)                         # nose pad
 
     # Chest: pectorals and a deep breastbone
     for sx in (-1, 1):
-        body.add(oriented((sx * 0.065, -0.10, 0.70), (0.075 * ARM, 0.06 * ARM, 0.085), pitch=-10), CREAM)
+        body.add(oriented((sx * 0.065, -0.10, 0.72), (0.075 * ARM, 0.06 * ARM, 0.085), pitch=-10), body_color)   # b18: chest coloured by the body mask (males are rufous on the pectorals)
 
     # Muscular forearms: shoulder, bulging upper arm, forearm, wrist, paw and fingers
     for sx in (-1, 1):
-        body.add(oriented((sx * 0.10, -0.07, 0.80), (0.06 * ARM, 0.06 * ARM, 0.07 * ARM)), fur)  # deltoid
-        arm = nh.tube([(sx * 0.08, -0.08, 0.82), (sx * 0.12, -0.13, 0.76), (sx * 0.13, -0.17, 0.69),
-                       (sx * 0.11, -0.23, 0.655), (sx * 0.09, -0.27, 0.64)],
+        body.add(oriented((sx * 0.10, -0.07, 0.830), (0.06 * ARM, 0.06 * ARM, 0.07 * ARM)), fur)  # deltoid
+        arm = nh.tube([(sx * 0.08, -0.08, 0.850), (sx * 0.12, -0.13, 0.790), (sx * 0.13, -0.17, 0.720),
+                       (sx * 0.11, -0.23, 0.685), (sx * 0.09, -0.27, 0.670)],
                       [0.055, 0.05, 0.04, 0.032, 0.024], sides=14)
         body.add(arm, fur)
-        body.add(oriented((sx * 0.125, -0.13, 0.75), (0.04 * ARM, 0.05 * ARM, 0.055 * ARM), pitch=40), fur)  # biceps
-        body.add(oriented((sx * 0.12, -0.21, 0.67), (0.034, 0.05, 0.03), pitch=-25), fur)    # forearm
-        body.add(oriented((sx * 0.085, -0.285, 0.633), (0.026, 0.028, 0.022)), DARK)        # paw
+        body.add(oriented((sx * 0.125, -0.13, 0.780), (0.04 * ARM, 0.05 * ARM, 0.055 * ARM), pitch=40), fur)  # biceps
+        body.add(oriented((sx * 0.12, -0.21, 0.700), (0.034, 0.05, 0.03), pitch=-25), fur)    # forearm
+        body.add(oriented((sx * 0.085, -0.285, 0.663), (0.026, 0.028, 0.022)), DARK)        # paw
         for f in (-1, 0, 1):
-            base = Vector((sx * 0.085 + f * 0.013, -0.298, 0.628))
+            base = Vector((sx * 0.085 + f * 0.013, -0.298, 0.658))
             tip = base + Vector((f * 0.004, -0.012, -0.03))
             body.add(nh.tube([base, (base + tip) / 2, tip], [0.009, 0.008, 0.006], sides=6), DARK)
 
@@ -228,8 +228,9 @@ def build():
                              [r, r * 0.9, r * 0.7], sides=8, scale_xy=(1.0, 0.7)), DARK)
 
     # Tail: thick muscular base, tapering, resting on the ground in a gentle curve
-    tail = nh.tube([(0, 0.12, 0.30), (0, 0.27, 0.17), (0.01, 0.42, 0.08), (0.035, 0.60, 0.04),
-                    (0.07, 0.78, 0.032), (0.09, 0.93, 0.04), (0.095, 1.02, 0.055), (0.095, 1.05, 0.06)],
+    # (b18: lengthened to ~0.85 of head-body, as in side photos)
+    tail = nh.tube([(0, 0.12, 0.30), (0, 0.27, 0.17), (0.01, 0.44, 0.08), (0.035, 0.64, 0.04),
+                    (0.07, 0.84, 0.032), (0.09, 1.01, 0.04), (0.095, 1.11, 0.055), (0.095, 1.14, 0.06)],
                    [0.125, 0.10, 0.075, 0.056, 0.043, 0.03, 0.016, 0.006], sides=16)
     body.add(tail, limb_fur)
 
@@ -242,7 +243,7 @@ def build():
     # ---- crisp details
     for sx in (-1, 1):
         # eyes with a highlight, set high under the brow
-        mb.add(nh.ellipsoid((sx * 0.064, -0.172, 1.163), (0.015, 0.02, 0.017), subdivisions=2), EYE)
+        mb.add(nh.ellipsoid((sx * 0.066, -0.175, 1.160), (0.016, 0.022, 0.018), subdivisions=2), EYE)
         mb.add(nh.ellipsoid((sx * 0.072, -0.182, 1.170), (0.004, 0.004, 0.004), subdivisions=1), EYE_SHINE)
         # nostrils
         mb.add(oriented((sx * 0.012, -0.355, 1.088), (0.007, 0.004, 0.005), segments=8, rings=6), (0.02, 0.01, 0.01))
@@ -258,7 +259,7 @@ def build():
 
         # claws: on fingers and on the two big toes
         for f in (-1, 0, 1):
-            tip = Vector((sx * 0.085 + f * 0.013 + f * 0.004, -0.31, 0.598))
+            tip = Vector((sx * 0.085 + f * 0.013 + f * 0.004, -0.31, 0.628))
             mb.add(nh.tube([tip, tip + Vector((0, -0.006, -0.012)), tip + Vector((0, -0.01, -0.022))],
                            [0.005, 0.004, 0.0], sides=5), CLAW)
         x = sx * 0.135

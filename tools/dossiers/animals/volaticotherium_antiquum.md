@@ -23,3 +23,15 @@
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes with lids/brow, cupped round ears (fused blobs removed), nose pad + nostrils, lip line, pale chin, whiskers (walk model; nh_face_post).
 - 2026-12-14 gliding model (Volaticotherium.fbx): the same face as the walking model (FACE_WALK mapped into the glide's frame by to_glide(); bead eyes dropped, fused ear blobs removed, cupped ears seated on the skull). Tris ~8.2k -> 10.6k.
+
+## Re-audit 2026-12-28 (model-iterate, 3 rounds)
+- References: Wikipedia media list - life reconstruction (perched, side), size chart (dorsal gliding silhouette +
+  lateral walking silhouette with hand scale), holotype IVPP V14739 slab (PMC); iNaturalist Petaurus breviceps as a
+  living gliding-mammal face analogue.
+- Before: a lizard-like whip tail tapering from the hips to a point, a rectangular patagium in the glide model, paws
+  splayed far out to the sides.
+- After: a furred, flattened stabiliser tail of nearly even width (half-width 0.016 -> 0.032 mid-tail, rounded
+  tip) as in the size-chart silhouettes; patagium outline with rounded wrist/ankle corners and a shallow concave
+  trailing edge; walking paws brought in under the body (x 0.085/0.095 -> 0.072/0.08).
+- Map: mapHip 0.33 -> 0.36 (builder's WALK_HIP fraction on the new model). quality.json: both models detail fur.
+- Still differs: the walking pose remains low and long (weasel-like); fur colour unknown.

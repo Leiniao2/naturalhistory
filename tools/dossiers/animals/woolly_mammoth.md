@@ -51,3 +51,14 @@ None clear-cut. sizeCm 550 left as is.
 Face photos: front and side of the Royal BC Museum restoration (Commons "Mammoth (3250238096)", "Woolly Mammoth-RBC"), the frozen calf Yuka (Commons "Мамонтёнок Юка", side: head, trunk, finger-and-mitten tip) and Yuka's skull, Asian elephant front face (Commons "Elephas maximus - Hamburg, Tierpark Hagenbeck - 3") as the closest living relative. Lyuba (Commons "Lyuba mummy 3", front) arrived late and agrees with the new head: a narrow, tall head with a trunk root nearly as wide as the face. No cave-art file came back from Commons.
 Landmarks: a tall head rising to one high, rounded peak (the head's highest point, about level with the shoulder hump), a deep dip behind it to the neck; the forehead slopes straight down from the peak into a wide trunk root without a step (trunk ~half the head width where the tusks leave); small, deep-set eyes on the side of the head, about 45% down from crown to tusk sheath, just behind the face plane; small round furry ears (~0.25 of head height) right behind and a little above the eye; tusks leave fleshy sheaths beside the trunk root under the lip; short pointed lower lip; trunk tip with a long upper finger and a broad, flat lower mitten.
 Old model: a plain trunk tube capped onto the face (a ledge under the eyes), a bead eye on the surface, ball tusk sheaths narrower than the tusks (ragged ivory edge poking out), a blob ear, and a narrow pointed dome from the front. New model (mammuthus_primigenius.py head/carve_face/eyes): cranium + crown + peak + sloping forehead flowing into a wide flat-fronted trunk root, tusk sheaths wrapping the tusks, carved eye sockets with hooded lids and dark skin around the eye, temporal hollows, a mouth line, short hair on the lips and sheaths, finger and mitten at the trunk tip; the face is spared from decimation. Overall height unchanged (1.748). Front and side face score 2.
+
+## Round 2026-12-28 (batch re-audit)
+Refs: Mauricio Antón paintings (Commons "Woolly mammoth (Mammuthus primigenius) - Mauricio Antón.jpg",
+"Representación del hábitat del mammuthus primigenius"), "202003 Woolly mammoth.png" (3/4 restoration),
+Siegsdorf and Pyskowice mounts, skull photos; Asian elephant iNaturalist obs 101782885 (front face).
+- Front face: head was a narrow dome only ~1.4x the trunk-root width at eye level (elephant/restorations ~2x):
+  cranium half-width 0.225 -> 0.255, forehead 0.185 -> 0.205, new temple/cheek bulges at eye level; ears moved
+  out with it (x 0.228 -> 0.255, slightly larger).
+- Trunk was a smooth tube: transverse ring folds (~3.5 cm apart) displaced into the trunk.
+- Head coat shaggier (dome/topknot; head factor 0.35 -> 0.55 of body coat), refs show a hairy crown.
+- Body proportions, tusks, hump and skirt checked against the restorations: unchanged. sizeCm 550 kept.

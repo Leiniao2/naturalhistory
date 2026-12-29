@@ -116,14 +116,14 @@ SPEC = q.Spec(
     leg_f=0.04, leg_h=0.06, length=0.40, girth=(0.17, 0.16), belly=1.12, hump=0.12, hump_y=0.22,
     leg_r=(0.055, 0.06), leg_taper=0.8, foot="paw", foot_r=1.3, stride=0.05,
     neck_len=0.05, neck_angle=0, neck_r=(0.12, 0.105),
-    head_len=0.20, head_r=(0.125, 0.10), snout_r=(0.045, 0.040), head_pitch=8, cranium=1.0, jaw=0.5,
+    head_len=0.205, head_r=(0.13, 0.105), snout_r=(0.062, 0.055), head_pitch=12, cranium=1.0, jaw=0.5,
     eye_t=0.50, eye_u=0.36, eye_r=0.012,
     ears="none",
     tail_len=0.09, tail_r=0.03, tail_droop=0.55,
-    horns=[dict(t=0.55, s=sx * 0.045, u=0.40, len=0.11, r=0.028, dir=(sx * 0.32, 0.12, 1), bend=(sx * 0.05, 0.12, 0),
+    horns=[dict(t=0.55, s=sx * 0.045, u=0.40, len=0.11, r=0.035, dir=(sx * 0.32, 0.12, 1), bend=(sx * 0.05, 0.12, 0),
                 tip=0.006, flat=0.6, color=(0.50, 0.42, 0.33)) for sx in (-1, 1)],
     coat=(0.58, 0.45, 0.31), dark=(0.40, 0.30, 0.20), pale=(0.78, 0.70, 0.56),
-    shag=0.003, voxel=0.010, max_tris=3800,
+    shag=0.0012, voxel=0.010, max_tris=3000,
     extra=face, extra_details=details,
 )
 

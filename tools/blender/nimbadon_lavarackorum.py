@@ -428,7 +428,7 @@ SPEC = q.Spec(
     name="NimbadonLavarackorum",
     # long, powerful forelimbs and shortened hindlimbs (FI 59 vs HI 50, IMI 119): the back is
     # highest at the shoulders and slopes down to a low rump
-    leg_f=0.34, leg_h=0.26, length=0.60, girth=(0.22, 0.21), belly=1.05,
+    leg_f=0.36, leg_h=0.23, length=0.60, girth=(0.22, 0.21), belly=1.05,   # b18: steeper shoulder-to-rump slope (skeleton)
     leg_r=(0.085, 0.072), leg_taper=0.72, foot="plantigrade", foot_r=1.1, stride=0.08,
     neck_len=0.08, neck_angle=28, neck_r=(0.19, 0.15),
     # skull ~21 cm long, ~10.5 cm across the zygomatic arches, narrow bulbous rostrum

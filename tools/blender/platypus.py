@@ -1,9 +1,15 @@
 """
-Procedural low-poly platypus (Ornithorhynchus anatinus) for map colonies.
+Procedural platypus (Ornithorhynchus anatinus) for map colonies, ~45 cm long.
 
-A low, streamlined, otter-like body in dark-brown fur with a tan belly, a broad
-flat grey-black duck bill, small eyes, a flat beaver-like paddle tail and short
-sprawling legs with webbed feet. Faces -Y, pivot on the ground.
+Rebuilt 2026-12-28 on the fused-body method of obdurodon_dicksoni.py (dossier:
+tools/dossiers/animals/platypus.md): one smooth, low, flattened body with no visible
+neck, widest at mid-trunk; a broad flat furred paddle tail ~0.25 of the length; short
+sprawling limbs ending in webbed feet (front webs fanning past the claws, hind feet
+turned back and out); a soft, flat, grey-black duck bill ~0.13 of the length, about as
+wide as the face, its sides near-parallel and widening a little to a rounded tip (no
+waist, unlike Obdurodon), with the shield fold round its base and the small eye in a
+furred groove right behind it. Dark-brown fur, golden-tan underside. Faces -Y, pivot
+on the ground, length ~1.
 
 Usage:
   blender --background --python tools/blender/platypus.py -- [--render out.png]
@@ -17,127 +23,194 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
-from mathutils import Vector, Matrix, noise  # noqa: E402
+import nh_cre_core as cc  # noqa: E402
+from mathutils import Vector, Matrix  # noqa: E402
 
-FUR = (0.26, 0.15, 0.08)        # dark brown back
-FUR_LIGHT = (0.40, 0.25, 0.13)  # flanks
-BELLY = (0.68, 0.50, 0.30)      # tan underside
-BILL = (0.16, 0.16, 0.18)       # grey-black, leathery
-BILL_TOP = (0.26, 0.26, 0.28)
-FEET = (0.22, 0.20, 0.20)
-EYE = (0.02, 0.02, 0.02)
-TAIL = (0.22, 0.13, 0.07)
+BACK = (0.20, 0.12, 0.06)       # warm dark-brown back
+FLANK = (0.33, 0.21, 0.10)      # golden-brown flanks
+BELLY = (0.66, 0.53, 0.37)      # cream-tan underside
+THROAT = (0.76, 0.66, 0.50)     # pale cream throat and chest
+TAIL = (0.22, 0.14, 0.07)
+BILL = (0.21, 0.20, 0.20)       # grey-black, leathery
+BILL_UNDER = (0.40, 0.35, 0.33)
+FOOT = (0.18, 0.15, 0.14)
+CLAW = (0.30, 0.26, 0.20)
+DARK = (0.03, 0.03, 0.03)
 
-BODY_Z = 0.115  # body centre height: belly almost on the ground
+# (y, z, half width, half height) along the midline: head -> trunk -> tail
+ROWS = [
+    (-0.372, 0.093, 0.0, 0.0),
+    (-0.366, 0.093, 0.050, 0.030),
+    (-0.352, 0.094, 0.068, 0.040),
+    (-0.325, 0.095, 0.078, 0.047),
+    (-0.290, 0.094, 0.086, 0.055),
+    (-0.255, 0.090, 0.094, 0.064),
+    (-0.195, 0.091, 0.118, 0.080),
+    (-0.100, 0.094, 0.134, 0.092),
+    (0.000, 0.095, 0.138, 0.094),
+    (0.090, 0.088, 0.128, 0.084),
+    (0.160, 0.070, 0.106, 0.062),
+    (0.210, 0.056, 0.094, 0.044),
+    (0.280, 0.047, 0.100, 0.034),
+    (0.360, 0.041, 0.098, 0.026),
+    (0.430, 0.037, 0.088, 0.019),
+    (0.470, 0.035, 0.068, 0.015),
+    (0.490, 0.034, 0.038, 0.011),
+    (0.497, 0.034, 0.0, 0.0),
+]
+
+FRONT_LIMB = [(0.08, -0.17, 0.060), (0.150, -0.180, 0.046), (0.172, -0.200, 0.016)]
+HIND_LIMB = [(0.08, 0.110, 0.056), (0.148, 0.135, 0.042), (0.165, 0.160, 0.014)]
 
 
-def fur(belly_line):
-    """Back dark, flanks lighter, belly tan below belly_line (local z)."""
-    def color(co, n):
-        top = nh.smoothstep(-0.2, 0.7, n.z)
-        c = nh.lerp(FUR_LIGHT, FUR, top)
-        c = nh.lerp(c, FUR_LIGHT, 0.35 * max(0.0, noise.noise(co * 9.0)))  # patchy, sleek fur sheen
-        return nh.lerp(BELLY, c, nh.smoothstep(belly_line - 0.03, belly_line + 0.03, co.z))
-    return color
+def paint(co, n):
+    c = cc.countershade(n, BELLY, FLANK, BACK, lo=-0.7, mid=-0.2, hi=0.6)
+    if co.y > 0.20:  # tail: darker, coarser fur
+        c = nh.lerp(c, TAIL, nh.smoothstep(0.20, 0.30, co.y) * nh.smoothstep(-0.4, 0.3, n.z))
+    # the groove that holds the eye and ear: a dark streak on the side of the head
+    if -0.35 < co.y < -0.26 and abs(co.x) > 0.045 and 0.092 < co.z < 0.132:
+        g = 1.0 - abs(co.z - (EYE[1] + 0.06 * (co.y - EYE[0]))) / 0.010
+        c = nh.lerp(c, DARK, 0.7 * max(0.0, g))
+    # pale cream throat and chest under the head
+    if n.z < 0.2 and co.y < -0.15:
+        c = nh.lerp(c, THROAT, 0.85 * nh.smoothstep(0.2, -0.3, n.z) * nh.smoothstep(-0.12, -0.22, co.y))
+    return cc.mottle(c, co, 0.10, 18.0)
 
 
-def body():
-    # Streamlined: wider at the hips, tapering a little toward the neck, flat underneath
-    def deform(n):
-        k = 1.0 + 0.08 * max(0.0, n.y)       # fuller rear
-        if n.z < 0:
-            k *= 1.0 - 0.25 * (-n.z) ** 2    # flatter belly
-        return k
-    return nh.uv_ellipsoid((0, 0.02, BODY_Z), (0.19, 0.40, 0.105), segments=32, rings=18, deform=deform)
-
-
-def head():
-    # long and low so it flows out of the shoulders instead of sitting on them like a ball
-    def deform(n):  # tapers toward the bill so the head flows from the shoulders into the bill
-        return 1.0 - 0.18 * max(0.0, -n.y) ** 2
-    return nh.uv_ellipsoid((0, -0.38, BODY_Z - 0.005), (0.12, 0.19, 0.075), segments=24, rings=14, deform=deform)
+def body_parts():
+    parts = [cc.axis(ROWS, sides=28, power=2.0, steps=4)]
+    for sx in (1, -1):
+        parts.append(cc.limb([(sx * x, y, z) for x, y, z in FRONT_LIMB], [0.032, 0.022, 0.015], sides=12))
+        parts.append(cc.limb([(sx * x, y, z) for x, y, z in HIND_LIMB], [0.034, 0.023, 0.015], sides=12))
+    return parts
 
 
 def bill():
-    """Broad, flat, duck-like bill that widens toward a rounded tip."""
-    bm = nh.uv_ellipsoid((0, 0, 0), (0.10, 0.12, 0.026), segments=28, rings=10)
-    for v in bm.verts:
-        t = nh.smoothstep(0.09, -0.12, v.co.y)  # 0 at base, 1 at tip
-        v.co.x *= 0.80 + 0.35 * t
-        v.co.z *= 1.0 - 0.25 * t
-        v.co.z += 0.012 * t                       # tip turns up slightly
-    nh.transform(bm, Matrix.Rotation(math.radians(6), 4, "X"))  # nose dips a touch
-    nh.transform(bm, Matrix.Translation(Vector((0, -0.60, BODY_Z - 0.012))))
+    """Broad flat duck bill, near-parallel sides widening a little to a rounded tip. Face rework (photos: iNat head close-ups,
+    AM restoration): the bill shield is a thin soft flange that stands up and out round the bill
+    base (eye right behind it), not a fat knob; the upper bill is a flat plate, level with the
+    forehead line and turned down a little at the tip; a narrower lower bill sits under it so
+    the overhanging upper margin gives the mouth line from the side."""
+    secs = [
+        ((0, -0.340, 0.095), 0.060, 0.022),   # inside the face
+        ((0, -0.352, 0.0945), 0.075, 0.025),  # shield fold: a rim a little wider than the face front
+        ((0, -0.359, 0.094), 0.072, 0.021),
+        ((0, -0.366, 0.093), 0.062, 0.0170),  # fold back down onto the bill
+        ((0, -0.376, 0.092), 0.060, 0.0160),
+        ((0, -0.400, 0.090), 0.060, 0.0148),  # platypus: near-parallel sides, no waist
+        ((0, -0.428, 0.087), 0.063, 0.0136),
+        ((0, -0.454, 0.084), 0.066, 0.0124),
+        ((0, -0.474, 0.081), 0.064, 0.0112),
+        ((0, -0.488, 0.079), 0.054, 0.0098),
+        ((0, -0.497, 0.0775), 0.034, 0.0080),
+        ((0, -0.5005, 0.077), 0.0, 0.0),
+    ]
+    # the shield is a round soft fold (ellipse sections, no superellipse corners that read as
+    # ears from the front); the bill plate behind it keeps its squarer spoon section
+    shield = cc.loft(cc.densify(secs[:5], 3), sides=32, power=2.0)
+    up = cc.loft(cc.densify(secs[3:], 3), sides=32, power=2.3)
+    lower = [
+        ((0, -0.358, 0.0800), 0.052, 0.0090),
+        ((0, -0.392, 0.0760), 0.050, 0.0066),
+        ((0, -0.430, 0.0730), 0.054, 0.0060),
+        ((0, -0.462, 0.0700), 0.054, 0.0056),
+        ((0, -0.480, 0.0685), 0.040, 0.0052),
+        ((0, -0.488, 0.0680), 0.0, 0.0),
+    ]
+    lo = cc.loft(cc.densify(lower, 3), sides=24, power=2.2)
 
     def color(co, n):
-        return nh.lerp(BILL, BILL_TOP, nh.smoothstep(0.0, 0.8, n.z))
-    return bm, color
+        c = nh.lerp(BILL_UNDER, BILL, nh.smoothstep(-0.5, 0.3, n.z))
+        return cc.mottle(c, co, 0.12, 30.0)
+
+    def color_lo(co, n):
+        return cc.mottle(nh.lerp(BILL_UNDER, BILL, 0.35), co, 0.10, 30.0)
+    return (shield, color), (up, color), (lo, color_lo)
 
 
-def tail():
-    """Flat, broad paddle, slightly narrower at the root."""
-    bm = nh.uv_ellipsoid((0, 0, 0), (0.15, 0.21, 0.03), segments=24, rings=10)
+EYE = (-0.330, 0.104)
+EYE_X = 0.071  # (y, z) of the eye: just behind the shield, level with its upper half
+
+
+def head_disp(base):
+    """Fur fuzz plus the eye-and-ear groove: a shallow furrow along the side of the head from
+    the shield past the eye toward the ear opening."""
+    ey, ez = EYE
+
+    def fn(co, n):
+        d = base(co, n)
+        if -0.352 < co.y < -0.27 and abs(co.x) > 0.03 and abs(n.x) > 0.4:
+            zg = ez + 0.06 * (co.y - ey)
+            w = max(0.0, 1.0 - ((co.z - zg) / 0.0065) ** 2)
+            along = nh.smoothstep(-0.352, -0.342, co.y) * nh.smoothstep(-0.27, -0.30, co.y)
+            d -= 0.0032 * w * along
+        return d
+    return fn
+
+
+def eyes(mb):
+    """Small sunk almond eyes in the groove: a dark rim round a dark-brown globe (r ~0.6% L)."""
+    ey, ez = EYE
+    r = 0.0058
+    for sx in (1, -1):
+        c = Vector((sx * EYE_X, ey, ez))
+        mb.add(nh.ellipsoid(c + Vector((-sx * 0.001, 0, 0)), (r * 0.85, r * 1.35, r * 0.95), subdivisions=2), DARK)
+        mb.add(nh.ellipsoid(c + Vector((sx * 0.0012, 0, 0)), (r * 0.7, r * 1.0, r * 0.7), subdivisions=2), (0.22, 0.13, 0.06))
+        mb.add(nh.ellipsoid(c + Vector((sx * 0.0040, -0.0008, 0)), (r * 0.22, r * 0.4, r * 0.45), subdivisions=1), (0.01, 0.01, 0.01))
+
+
+def web_foot(at, heading, reach, spread, back=0.02, thick=0.005, scallop=0.10):
+    """Rounded webbed foot: a flattened fan, reach in the heading direction over +-spread (rad)."""
+    bm = nh.uv_ellipsoid((0, 0, 0), (1, 1, 1), segments=32, rings=8)
     for v in bm.verts:
-        t = nh.smoothstep(0.22, -0.22, v.co.y)  # 1 at the root, 0 at the tip
-        v.co.x *= 1.0 - 0.1 * t
-        v.co.z *= 1.0 + 0.6 * t
-    nh.transform(bm, Matrix.Rotation(math.radians(-8), 4, "X"))  # tip dips toward the ground
-    nh.transform(bm, Matrix.Translation(Vector((0, 0.52, BODY_Z - 0.03))))
-    return bm, (lambda co, n: nh.lerp(nh.lerp(TAIL, BELLY, 0.3), TAIL, nh.smoothstep(-0.5, 0.5, n.z)))
+        x, y, z = v.co
+        r = math.hypot(x, y)
+        phi = math.atan2(x, -y)  # 0 = forward (-Y)
+        if abs(phi) < spread:
+            u = phi / spread
+            R = reach * (1.0 - 0.25 * u * u) * (1.0 + scallop * math.cos(u * 2.0 * math.pi * 2.0))
+        else:
+            k = min(1.0, (abs(phi) - spread) / 0.6)
+            R = nh.lerp((reach * 0.75, 0, 0), (back, 0, 0), k)[0]
+        v.co = Vector((x / max(r, 1e-6) * r * R, y / max(r, 1e-6) * r * R, z * thick)) if r > 1e-6 else Vector((0, 0, z * thick))
+    nh.transform(bm, Matrix.Rotation(heading, 4, "Z"))
+    nh.transform(bm, Matrix.Translation(Vector(at)))
+    return bm
 
 
-def leg(side, front):
-    """Short sprawling leg: upper limb out sideways from the body, down to a webbed foot."""
-    sx = 1 if side > 0 else -1
-    y = -0.22 if front else 0.24
-    # reptile-like sprawl: the elbow sticks out sideways at body height, the foot plants beside it
-    hip = Vector((sx * 0.12, y, BODY_Z - 0.02))
-    knee = Vector((sx * 0.20, y - 0.01, BODY_Z - 0.02))
-    ankle = Vector((sx * 0.23, y - 0.03, 0.02))
-    limb = nh.tube([hip, knee, ankle], [0.05, 0.04, 0.028], sides=10)
-
-    # webbed foot: flat fan of toes; front feet broader (they paddle)
-    spread = 0.13 if front else 0.09
-    reach = 0.11 if front else 0.09
-    fx = sx * 0.25
-    fy = y - 0.05
-    outline = []
-    toes = 5
-    for i in range(toes):
-        a = math.radians(-55 + 110 * i / (toes - 1))
-        tip = Vector((fx + math.sin(a) * spread * 0.9 * sx, fy - math.cos(a) * reach, 0.012))
-        outline.append(tip)
-        if i < toes - 1:
-            a2 = math.radians(-55 + 110 * (i + 0.5) / (toes - 1))
-            web = 0.78 if front else 0.6  # webbing reaches the toe tips on the front feet
-            outline.append(Vector((fx + math.sin(a2) * spread * 0.9 * web * sx, fy - math.cos(a2) * reach * web, 0.012)))
-    outline.append(Vector((fx + 0.03 * sx, fy + 0.04, 0.012)))
-    outline.append(Vector((fx - 0.03 * sx, fy + 0.04, 0.012)))
-    if sx < 0:
-        outline.reverse()
-    foot = nh.flat_panel([tuple(p) for p in outline], thickness=0.018)
-    return limb, foot
-
-
-def eye(side):
-    return nh.ellipsoid((side * 0.072, -0.47, BODY_Z + 0.035), (0.014, 0.016, 0.012), subdivisions=2)
+def digits(mb, at, heading, length, spread, claw, n=5):
+    at = Vector(at)
+    for i in range(n):
+        a = heading + spread * (2 * i / (n - 1) - 1)
+        d = Matrix.Rotation(a, 3, "Z") @ Vector((0, -1, 0))
+        p1 = at + d * length * 0.55 + Vector((0, 0, 0.002))
+        p2 = at + d * length
+        mb.add(nh.tube([at + Vector((0, 0, 0.004)), p1, p2], [0.008, 0.006, 0.0045], sides=6), FOOT)
+        mb.add(cc.curved_cone(p2, p2 + d * claw * 0.6, p2 + d * claw + Vector((0, 0, -0.004)), 0.004, sides=6), CLAW)
 
 
 def build():
+    body = cc.fuse(body_parts(), voxel=0.005, smooth=6, max_tris=8000, disp=head_disp(cc.fuzz_disp(0.0012, 70.0)))
     mb = nh.MeshBuilder()
-    mb.add(body(), fur(BODY_Z - 0.05))
-    mb.add(head(), fur(BODY_Z - 0.04))
-    # neck: no waist between head and shoulders, the outline narrows smoothly into the head
-    mb.add(nh.uv_ellipsoid((0, -0.27, BODY_Z - 0.003), (0.155, 0.16, 0.088), segments=24, rings=12), fur(BODY_Z - 0.045))
-    mb.add(*bill())
-    mb.add(*tail())
-    for side in (1, -1):
-        for front in (True, False):
-            limb, foot = leg(side, front)
-            mb.add(limb, nh.lerp(FUR, FUR_LIGHT, 0.35))
-            mb.add(foot, FEET, smooth=False)
-        mb.add(eye(side), EYE)
-    obj = mb.to_object("Platypus", roughness=0.7)
+    mb.add(body, paint)
+    for part in bill():
+        mb.add(*part)
+    for sx in (1, -1):
+        mb.add(nh.ellipsoid((sx * 0.0070, -0.474, 0.0915), (0.0032, 0.0045, 0.0018), subdivisions=1), DARK)  # nostril
+        # front foot: broad fan, web reaching past the claws, turned a little outward
+        fa = FRONT_LIMB[-1]
+        fh = -sx * 0.35
+        fpos = (sx * fa[0], fa[1] - 0.005, 0.006)
+        mb.add(web_foot(fpos, fh, 0.068, 1.0, back=0.02), FOOT)
+        digits(mb, fpos, fh, 0.052, 0.75, 0.020)
+        # hind foot: narrower web, claws free, turned back and out
+        ha = HIND_LIMB[-1]
+        hh = -sx * 1.9
+        hpos = (sx * ha[0], ha[1], 0.006)
+        mb.add(web_foot(hpos, hh, 0.050, 0.85, back=0.018, scallop=0.14), FOOT)
+        digits(mb, hpos, hh, 0.046, 0.6, 0.016)
+    eyes(mb)
+    obj = mb.to_object("Platypus", roughness=0.6)
     nh.ground_to_zero(obj)
     return obj
 

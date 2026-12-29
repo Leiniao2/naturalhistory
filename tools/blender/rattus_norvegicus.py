@@ -28,21 +28,24 @@ import bpy  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-FUR = (0.27, 0.19, 0.12)         # grizzled grey-brown back
+FUR = (0.31, 0.235, 0.155)       # grizzled grey-brown back (photos: a little lighter and greyer)
 FUR_DARK = (0.10, 0.075, 0.05)    # dark guard-hair tips
 FUR_FLANK = (0.38, 0.30, 0.22)   # greyer flanks
 BELLY = (0.56, 0.52, 0.46)       # pale grey-buff belly
 SKIN = (0.86, 0.62, 0.58)        # pink feet, nose
 TAIL = (0.66, 0.54, 0.50)        # pink-grey scaly tail
 TAIL_TOP = (0.44, 0.38, 0.35)
-EAR = (0.34, 0.27, 0.23)
-EAR_INNER = (0.50, 0.38, 0.35)
+EAR = (0.42, 0.33, 0.29)
+EAR_INNER = (0.62, 0.46, 0.43)
 EYE = (0.02, 0.02, 0.02)
 NOSE = (0.80, 0.52, 0.50)
 WHISKER = (0.20, 0.18, 0.16)
 CLAW = (0.88, 0.84, 0.78)
 
 TOES = []        # (base, direction, length) of every finger and toe
+# The body was drawn ~15% too low for a walking rat (iNat obs 109501963, side: nose-rump / height ~2.4
+# with the belly ~0.2 of the height off the ground; drawn 2.9): every fused part is stretched up by ZK.
+ZK = 1.15
 
 
 # ---------------------------------------------------------------- surface paint / fur
@@ -80,7 +83,7 @@ def body_parts():
     ]
     for sx in (1, -1):
         parts.append(nh.uv_ellipsoid((sx * 0.024, -0.325, 0.099), (0.019, 0.02, 0.017), 12, 8))   # whisker pads
-        parts.append(nh.uv_ellipsoid((sx * 0.032, -0.245, 0.103), (0.03, 0.04, 0.03), 12, 8))   # cheeks
+        parts.append(nh.uv_ellipsoid((sx * 0.028, -0.25, 0.103), (0.025, 0.038, 0.028), 12, 8))   # cheeks (narrower: a pointed face from the front)
         # front legs: short, elbows tucked in
         parts.append(nh.tube([(sx * 0.045, -0.10, 0.09), (sx * 0.052, -0.11, 0.05), (sx * 0.05, -0.135, 0.02),
                               (sx * 0.048, -0.15, 0.008)], [0.03, 0.019, 0.012, 0.009], sides=12))
@@ -141,7 +144,9 @@ class Surface:
         self.tree = BVHTree.FromBMesh(bm)
 
     def snap(self, p):
-        hit, normal, _i, _d = self.tree.find_nearest(Vector(p))
+        p = Vector(p)
+        p.z *= ZK          # the details are placed in the drawing's (unstretched) heights
+        hit, normal, _i, _d = self.tree.find_nearest(p)
         return hit, normal
 
 
@@ -161,10 +166,10 @@ def details(surf):
     for sx in (1, -1):
         # black bead eyes, bulging a little on the sides of the head
         p, n = surf.snap((sx * 0.04, -0.28, 0.137))
-        out.append((nh.uv_ellipsoid(p - n * 0.003, (0.0085, 0.0085, 0.008), 10, 8), EYE))
+        out.append((nh.uv_ellipsoid(p - n * 0.0035, (0.0105, 0.0105, 0.0095), 12, 8), EYE))   # big, bulging (photos)
         # small rounded ears, furry, cupped forward and out
         p, n = surf.snap((sx * 0.035, -0.225, 0.162))
-        ear = nh.uv_ellipsoid((0, 0, 0), (0.016, 0.017, 0.005), 12, 6,
+        ear = nh.uv_ellipsoid((0, 0, 0), (0.0185, 0.0195, 0.005), 14, 8,
                               deform=lambda v: 1.0 + 0.0 * v.z)
         for v in ear.verts:                      # cup it: rim bends forward
             v.co.z += 0.006 * (v.co.x / 0.019) ** 2
@@ -189,8 +194,11 @@ def build():
     TOES.clear()
     body = nh.MeshBuilder()
     for p in body_parts():
+        nh.transform(p, Matrix.Diagonal((1.0, 1.0, ZK, 1.0)))
         body.add(p, FUR)
-    fused = body.fuse(voxel=0.0145, smooth=5, smooth_factor=0.5, max_tris=None)
+    # (at the old 0.0145 voxel the 1-2 cm legs were thinner than a voxel and vanished: the paws and
+    # toes floated under a legless body)
+    fused = body.fuse(voxel=0.0065, smooth=8, smooth_factor=0.5, max_tris=7000)
     fused.normal_update()
     for v in fused.verts:
         v.co += v.normal * fur_displace(v.co, v.normal)
@@ -204,7 +212,7 @@ def build():
     mb.add(tail_bm, tail_col)
     for bm, col in extra:
         mb.add(bm, col)
-    obj = mb.to_object("BrownRat", roughness=0.6)
+    obj = mb.to_object("BrownRat", roughness=0.8)
     nh.ground_to_zero(obj)
     return obj
 

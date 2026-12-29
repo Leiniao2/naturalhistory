@@ -19,3 +19,14 @@ References (Commons): w_vert2 refs/04 "Mr N", Neanderthal Museum Mettmann (front
 Changes: the new `human_body` path with forearm 0.71, shin 0.88, wider shoulders (0.16), hips (0.125) and a deeper barrel chest (chest 0.12 -> trunk depth x1.2), bulk 1.3 -> 1.15 (it made box shoulders in the new body), head 0.078 -> 0.067 (head height was 0.16 S). Reddish locks, full beard; female: breasts, long hair, no beard.
 Data: mapHip 0.49 -> 0.46 (the hip joint is at 0.46 of the height in the model, short legs).
 Tris 22013 (female 22018). Scores: proportions 2, silhouette 2 (stocky, short limbs read against sapiens), anatomy 2, face 1-2 (brow, big nose, midface, no chin read; eyes crude), posture 2, surface 1, colour 2. Unverified in-game.
+
+## Re-audit 2026-12-28 (face rework)
+- Refs: Neanderthal Museum "Homo sapiens neanderthalensis - Jäger" reconstruction (three-quarter face, long hair,
+  full beard), Brno "Neanderthal Mother" diorama (side profile, long hair), AMNH Neanderthal skeleton (front body);
+  Wikipedia "Neanderthal" article images.
+- Changed: uses homo_sapiens.py's modelled metaball head with this Spec (brow .8 -> heavy double-arched torus over each
+  orbit, midface 1 -> nose and cheeks 1.2 cm forward, nose 1.35 -> broad projecting nose, vault .65 -> long low skull
+  with a sloping forehead, chin 0 -> receding, beard 1), fitted hair cap with the long locks; eyes set in sockets under
+  the brow. All four models re-exported (walker, female, and both seated knapping Rest poses; the posed head follows
+  head_rot). Body budget 6500 -> 5000, hands/feet 4000 -> 3400: LOD0 22013 -> 22400 (F 22394, Rest 22553, FRest 22560).
+- Left: shared-builder body crudeness (boxy torso, shoulder posts) as for H. sapiens.

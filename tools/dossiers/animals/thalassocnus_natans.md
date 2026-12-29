@@ -58,3 +58,17 @@ Measured on restoration 07 (T. carolomartini, Commons, standing) and NHM dorsal 
 Face references: the Boersma/NHM painting (head-on face of the lying animal, three-quarter front of the standing one), the Commons restorations 07 (side) and 06 (three-quarter side), and the skull photos 02/04 (lateral). No head-on photo of a skull or mount was found.
 Landmarks: a long, low head shaped like a tapir's, with a nearly straight top line. The snout tip turns down and is slightly broadened and rounded (the cropping pad), with the nostrils on its front. The lower jaw is long and deep and ends a little behind the upper tip, and a clear gape line runs back to below the front of the eye. A deep jugal cheek sits below and behind the eye. The eye is small, about 0.08 head lengths above the axis and 0.28 head lengths along it, or about 0.6 of the head length back from the tip. The ear is a small round pinna behind and above the eye. All of these are inferred from restorations and the skull.
 Model (face rework 2026-12-14): the head is now lofted in the species script from egg-shaped rings, with a separate lower jaw and a dark recessed gape strip. The builder's skull is shrunk inside it. The rework also adds a deep cheek flange, a small eye (r 0.014) under a low orbital rim, small rounded ears and sunk nostrils. Before, the snout ended in a swollen bulb, the eye was a bead with a floating lid, the ears were spikes and there was no mouth line. The body is unchanged.
+
+## Re-audit 2026-12-28 (body refinement, "still too crude")
+- Refs re-fetched from Commons: restoration 07 (side), 06 (three-quarter), MNHN mount 01 (side), skulls 02/04/05,
+  Bahia Inglesa humerus plate 08.
+- Found: trunk of separate pelvis / rib-cage / waist ellipsoids read as three segments from above and boxy
+  slab sides; thin legs; tiny claws; ears as spikes on the skull top; gape a wide dark slot.
+- Changed (species script only): trunk replaced by one closed elliptical loft (body_loft) through 7 Catmull-
+  resampled sections, rounded ends: half width up to 1.22 gy, depth 1.17 gz, slight belly sag, rising to the
+  hips (an ellipsoid run gave rib-like scallops, rejected); legs leg_r .078/.085 -> .098/.105, taper .70 -> .76,
+  leg_f/leg_h .46/.60 -> .53/.65 (more belly clearance as in restoration 07); fore claws 7.5-10 cm -> 11-14 cm,
+  curled more; ears smaller and lower (ear_size .04 -> .028); gape strip half the thickness; voxel .017 -> .014.
+- Model now: height/length 0.448 (restoration ~0.43), width/length 0.26 (NHM dorsal ~0.27). LOD0 19776 -> 21596 tris.
+- Left: neck still short and partly buried in the shoulder (head grows straight out of the chest), elbow/knee knobs
+  from the shared builder, uniform colour (inferred anyway).

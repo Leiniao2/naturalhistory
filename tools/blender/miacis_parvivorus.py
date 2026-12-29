@@ -24,13 +24,13 @@ import nh_face_post as fp  # noqa: E402
 
 SPEC = q.Spec(
     name="MiacisParvivorus",
-    length=0.62, shoulder=0.34, hip=0.36, width=0.095, depth=0.1,
+    length=0.62, shoulder=0.34, hip=0.36, width=0.095, depth=0.108, arch=0.03, belly=1.05,
     fore_r=0.032, hind_r=0.042, shin=0.6, foot="paw", foot_r=0.032, toes=5, hock=0.3, stride=0.07,
     neck_len=0.15, neck_angle=25, neck_r=0.06,
     head_len=0.2, head_w=0.4, head_h=0.36, snout=0.46, snout_r=(0.28, 0.13), snout_tilt=8, muzzle="carnivore",
     jaw=0.9, jaw_r=0.15,
-    ear=0.34, ear_shape="point", ear_angle=22, eye=0.1, eye_pos=(0.3, -0.3, 0.14), nose_col=(0.1, 0.08, 0.07),
-    tail_len=0.72, tail_r=0.056, tail_bush=0.6, tail_angle=-2, tail_curl=12,
+    ear=0.0, ear_shape="point", ear_angle=22, eye=0.11, eye_pos=(0.3, -0.3, 0.14), nose_col=(0.1, 0.08, 0.07),
+    tail_len=0.72, tail_r=0.05, tail_bush=0.2, tail_angle=-6, tail_curl=-10,
     coat=(0.50, 0.42, 0.33), back=(0.34, 0.28, 0.22), pale=(0.82, 0.76, 0.66), pale_amt=0.85,
     stripes=0, dark_legs=0.3,
     voxel=0.008, max_tris=11000, ground=(0.32, 0.40, 0.24),
@@ -39,7 +39,6 @@ SPEC = q.Spec(
     # nostrils, long lip line, big rounded cupped ears turned forward
     eye_style="set", eye_fwd=0.45, eye_sink=0.35, lid=0.12, iris=(0.14, 0.09, 0.04), brow=0.35,
     nose_pad=0.8, nostrils=0.22, nostril_style="side", lip=0.008, lip_corner=-0.2, face_res=1, cheek=0.07,
-    ear_cup=0.6, ear_w=0.42, ear_turn=40,
 )
 
 L = q.Layout(SPEC)
@@ -55,5 +54,26 @@ FACE = dict(
 )
 fp.hook(FACE)
 
+
+
+def ears(b, L):
+    """Broad-based pointed genet-like ears set high, fused into the head (the builder's loose
+    cupped-ear shells bake black)."""
+    import math
+    from mathutils import Matrix
+    nh = q.nh
+    for sx in (-1, 1):
+        ear = nh.ellipsoid((0, 0, 0), (0.05 * k, 0.17 * k, 0.2 * k), subdivisions=3)
+        for v in ear.verts:   # taper to a rounded point
+            t = max(0.0, v.co.z / (0.2 * k))
+            v.co.y *= 1.0 - 0.6 * t
+        nh.transform(ear, Matrix.Translation((0, 0, 0.17 * k)))
+        nh.transform(ear, Matrix.Rotation(math.radians(sx * 40), 4, "Z"))
+        nh.transform(ear, Matrix.Rotation(math.radians(sx * 22), 4, "Y"))
+        nh.transform(ear, Matrix.Rotation(math.radians(-10), 4, "X"))
+        nh.transform(ear, Matrix.Translation(L.h(sx * 0.22, 0.12, 0.24)))
+        b.add(ear, L.s.coat)
+
+
 if __name__ == "__main__":
-    q.main(SPEC)
+    q.main(SPEC, extra=ears)

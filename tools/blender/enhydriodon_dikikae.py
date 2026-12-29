@@ -44,8 +44,12 @@ def otter_extra(b, L):
         y = root.y + s.tail_len * 1.02 * t
         z = root.z - s.tail_len * (0.10 * t + 0.32 * t * t) * s.tail_droop * 2.2
         pts.append((0, y, z))
-        rad.append(max(0.008, gz * 0.80 * (1 - t) ** 1.15))
+        rad.append(max(0.008, gz * 0.80 * (1 - t) ** 0.85))
     b.add(nh.tube(pts, rad, sides=16, scale_xy=(1.12, 0.82)), c)
+    # muscle sheaths: the upper arm and thigh sit inside the body skin (otters, bears), so the
+    # trunk runs down into the legs instead of the legs hanging off it as separate pillars
+    for y, z, sy in ((L.ys + gy * 0.10, L.zf - gz * 0.55, 0.17), (L.yh - gy * 0.15, L.zh - gz * 0.50, 0.19)):
+        b.add(nh.ellipsoid((0, y, z), (gy * 0.98, s.length * sy, gz * 0.80), subdivisions=3), c)
 
 
 def otter_neck_head(b, L):
@@ -108,6 +112,13 @@ def otter_ears(mb, L, surf):
         mb.add(nh.ellipsoid(tuple(cen), (e * 0.22, e * 0.34, e * 0.38), subdivisions=2), s.coat)
         mb.add(nh.ellipsoid(tuple(cen + n * e * 0.10 + Vector((0, -e * 0.10, 0))), (e * 0.13, e * 0.10, e * 0.22),
                             subdivisions=2), nh.lerp(s.coat, s.dark, 0.3))
+    # crisp, broad, dark nose pad (rhinarium) on the front of the muzzle (Aonyx face photos), set
+    # into the skin rather than painted as a smudge
+    sr = s.snout_r
+    o = Vector(L.h(0.80, 0, s.head_r[1] / HL * 0.04))
+    p, n = surf.hit(o, tuple(L.F))
+    mb.add(nh.ellipsoid(tuple(p - n * sr[1] * 0.05), (sr[0] * 0.40, sr[1] * 0.16, sr[1] * 0.30), subdivisions=3,
+                        deform=lambda v: 1.0 - 0.22 * max(0.0, -v.z)), (0.05, 0.04, 0.035))
 
 
 q.neck_head = otter_neck_head
@@ -123,8 +134,9 @@ def otter_colour(co, n, c, s):
     d = co - L.hb
     t, u = d.dot(L.F) / HL, d.dot(L.U) / HL
     uz = s.head_r[1] / HL
-    if t > 0.25:
-        c = nh.lerp(c, (0.70, 0.62, 0.50), 0.85 * nh.smoothstep(-uz * 0.08, -uz * 0.26, u))
+    if t > 0.12:
+        # the whole lower face (upper lips, cheeks below the eye line, chin) is pale in Aonyx
+        c = nh.lerp(c, (0.70, 0.62, 0.50), 0.85 * nh.smoothstep(uz * 0.02, -uz * 0.16, u) * nh.smoothstep(0.12, 0.30, t))
     # dark leathery nose pad at the muzzle tip
     tip = Vector(L.h(1.0, 0, s.head_r[1] / HL * 0.02))
     d = (co - tip).length
@@ -142,13 +154,13 @@ SPEC = q.Spec(
     # higher than the shoulders (the arched otter back), legs short but longer than a river
     # otter's (it walked on land a lot)
     leg_f=0.36, leg_h=0.39, length=1.00, girth=(0.24, 0.225), belly=1.12,
-    leg_r=(0.078, 0.085), leg_taper=0.72, foot="plantigrade", foot_r=1.15, stride=0.12,
-    neck_len=0.36, neck_angle=30, neck_r=(0.165, 0.14),
+    leg_r=(0.078, 0.085), leg_taper=0.62, hump=0.16, hump_y=0.15, foot="plantigrade", foot_r=1.15, stride=0.12,
+    neck_len=0.32, neck_angle=16, neck_r=(0.165, 0.14),
     # short, broad, flat-topped head with a blunt, wide muzzle (skull 25 cm, non-prognathic snout)
     head_len=0.30, head_r=(0.16, 0.122), snout_r=(0.108, 0.078), head_pitch=10, jaw=1.0, cranium=1.0,
     eye_t=0.58, eye_u=0.30, eye_r=0.025,
     ears="round", ear_size=0.055,
-    tail_len=0.78, tail_r=0.03, tail_droop=0.16,
+    tail_len=0.78, tail_r=0.03, tail_droop=0.26,
     coat=(0.30, 0.21, 0.14), dark=(0.15, 0.10, 0.07), pale=(0.55, 0.45, 0.34), countershade=0.45,
     pattern=otter_colour, shag=0.0015, voxel=0.017, max_tris=6500,
     extra=otter_extra, extra_details=otter_ears,

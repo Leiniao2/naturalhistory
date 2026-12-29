@@ -25,14 +25,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
-FUR = (0.45, 0.42, 0.29)        # olive-grey
+FUR = (0.43, 0.39, 0.27)        # olive-grey-brown
 FUR_DARK = (0.30, 0.28, 0.19)
 FUR_LIGHT = (0.66, 0.62, 0.46)  # grizzled tips
 SKIN = (0.29, 0.27, 0.27)       # dark grey-charcoal bare skin: muzzle, face, hands, feet
 SKIN_LIGHT = (0.42, 0.39, 0.37)
 NOSE = (0.17, 0.16, 0.16)
 MOUTH = (0.06, 0.05, 0.05)
-EYE = (0.55, 0.36, 0.12)
+EYE = (0.42, 0.26, 0.09)
 PUPIL = (0.03, 0.02, 0.02)
 PAD = (0.62, 0.48, 0.48)        # rump callosities
 
@@ -120,7 +120,7 @@ def oriented(center, radii, pitch=0.0, segments=20, rings=12, deform=None):
     return bm
 
 
-HY, HZ = -0.56, 0.64          # cranium centre
+HY, HZ = -0.56, 0.67          # cranium centre
 MUZZLE_PITCH = -36            # the long muzzle slopes down from the brow
 MUZZLE_LEN = 0.20 if FEMALE else 0.27  # brow to nose tip, ~0.55 of the head length (dog-like); shorter in females
 
@@ -145,37 +145,39 @@ def head_parts():
         fuse.append((oriented((s * 0.08, HY + 0.0, HZ - 0.03), (0.045, 0.07, 0.055),
                               deform=lumpy(0.10, 4.0)), fur(lighten=0.2)))
     # bare dark face plate around the eyes, between brow and muzzle root
-    fuse.append((oriented((0, HY - 0.085, HZ + 0.0), (0.07, 0.05, 0.055)), face_skin))
+    fuse.append((oriented((0, HY - 0.085, HZ + 0.0), (0.082, 0.05, 0.058)), face_skin))
     # heavy brow ridge (furred on top)
-    fuse.append((nh.tube([(-0.072, HY - 0.095, HZ + 0.05), (0, HY - 0.125, HZ + 0.058), (0.072, HY - 0.095, HZ + 0.05)],
-                         [0.018, 0.022, 0.018], sides=10), face_skin))
+    # an arch over each eye, dipping a little at the glabella
+    fuse.append((nh.tube([(-0.074, HY - 0.092, HZ + 0.040), (-0.040, HY - 0.118, HZ + 0.056), (0, HY - 0.124, HZ + 0.050),
+                          (0.040, HY - 0.118, HZ + 0.056), (0.074, HY - 0.092, HZ + 0.040)],
+                         [0.012, 0.016, 0.014, 0.016, 0.012], sides=10), face_skin))
     base, tip = muzzle_axis()
     mid = (base + tip) / 2
 
     def taper(n):  # deep and narrow; narrower and shallower toward the nose
-        k = 1.0 - 0.28 * max(0.0, -n.y)
+        k = 1.0 - 0.16 * max(0.0, -n.y)
         if abs(n.x) > 0.5:
             k *= 0.94          # flat sides
         return k
-    fuse.append((oriented(mid + Vector((0, 0.01, -0.025)), (0.056, MUZZLE_LEN * 0.56, 0.062), pitch=MUZZLE_PITCH, segments=24, rings=14,
+    fuse.append((oriented(mid + Vector((0, 0.01, -0.025)), (0.068, MUZZLE_LEN * 0.56, 0.068), pitch=MUZZLE_PITCH, segments=24, rings=14,
                           deform=taper), face_skin))
     for s in (-1, 1):  # maxillary ridges along the upper sides of the muzzle
         a, b = base.lerp(tip, 0.15), base.lerp(tip, 0.75)
-        fuse.append((nh.tube([a + Vector((s * 0.046, 0, 0.022)), b + Vector((s * 0.032, 0, 0.018))], [0.014, 0.008],
+        fuse.append((nh.tube([a + Vector((s * 0.056, 0, 0.024)), b + Vector((s * 0.044, 0, 0.020))], [0.015, 0.009],
                              sides=8), face_skin))
     # lower jaw, set back under the muzzle
     jaw_a, jaw_b = base + Vector((0, 0.02, -0.07)), base.lerp(tip, 0.85) + Vector((0, 0, -0.05))
     fuse.append((nh.tube([jaw_a, jaw_b], [0.045, 0.026], sides=10), face_skin))
     # blunt nose at the tip, slightly upturned, with two nostrils facing forward
-    detail.append((oriented(tip + Vector((0, 0.02, -0.012)), (0.03, 0.016, 0.024), pitch=MUZZLE_PITCH), NOSE))
+    detail.append((oriented(tip + Vector((0, 0.02, -0.012)), (0.038, 0.017, 0.026), pitch=MUZZLE_PITCH), NOSE))
     for s in (-1, 1):
-        detail.append((nh.ellipsoid(tip + Vector((s * 0.013, 0.006, -0.016)), (0.008, 0.005, 0.007), subdivisions=1), MOUTH))
+        detail.append((nh.ellipsoid(tip + Vector((s * 0.017, 0.006, -0.016)), (0.008, 0.005, 0.007), subdivisions=1), MOUTH))
         line = [base.lerp(tip, t) + Vector((s * 0.04 * (1.1 - t), 0, -0.05 + 0.012 * t)) for t in (0.15, 0.5, 0.88)]
         detail.append((nh.tube(line, [0.004, 0.004, 0.003], sides=4), MOUTH))
         # close-set amber eyes, forward-facing, sunk under the brow
-        e = Vector((s * 0.033, HY - 0.124, HZ + 0.022))
-        detail.append((nh.ellipsoid(e, (0.019, 0.01, 0.015), subdivisions=2), EYE))
-        detail.append((nh.ellipsoid(e + Vector((0, -0.008, 0)), (0.008, 0.004, 0.008), subdivisions=1), PUPIL))
+        e = Vector((s * 0.034, HY - 0.117, HZ + 0.026))
+        detail.append((nh.ellipsoid(e, (0.014, 0.009, 0.011), subdivisions=2), EYE))
+        detail.append((nh.ellipsoid(e + Vector((0, -0.0075, 0)), (0.007, 0.003, 0.007), subdivisions=1), PUPIL))
         # small ears mostly hidden in the fur
         fuse.append((oriented((s * 0.105, HY + 0.05, HZ + 0.05), (0.018, 0.028, 0.03)), SKIN_LIGHT))
     return fuse, detail
@@ -199,11 +201,11 @@ def build():
     # walking: left-front and right-hind forward
     for p in arm(-0.11, -0.28, -0.10) + arm(0.11, -0.28, 0.06) + leg(-0.11, 0.30, 0.06) + leg(0.11, 0.30, -0.08):
         fb.add(*p)
-    fb.add(nh.tube([(0, -0.30, 0.63), (0, -0.50, 0.64)], [0.10, 0.085], sides=12), fur())  # neck
+    fb.add(nh.tube([(0, -0.30, 0.63), (0, -0.50, HZ)], [0.10, 0.085], sides=12), fur())  # neck
     fuse, detail = head_parts()
     # females have no mane: a plain shoulder and nape blend instead, so the neck has no step
     shoulders = [(nh.ellipsoid((0, -0.30, 0.62), (0.15, 0.27, 0.12), subdivisions=3), fur()),
-                 (nh.ellipsoid((0, -0.46, 0.64), (0.09, 0.12, 0.10), subdivisions=2), fur())]
+                 (nh.ellipsoid((0, -0.46, HZ), (0.09, 0.12, 0.10), subdivisions=2), fur())]
     for p in (shoulders if FEMALE else mane(rng)) + fuse + tail_parts():
         fb.add(*p)
     fused = fb.fuse(voxel=0.0075, smooth=4, smooth_factor=0.5, max_tris=14000)

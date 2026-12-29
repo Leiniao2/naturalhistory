@@ -58,3 +58,9 @@ Hypercarnivore on large ungulates and ground sloths; open grassland/savanna. Mat
 
 ## 11. Data problems
 - mapHip 0.34 -> 0.37 (fixed). sizeCm, ages, group, description consistent with sources.
+
+## Model review 2026-12-28 (b22), 4 rounds
+Refs: en.wikipedia Smilodon media list (Commons): Smilodon_californicus_mount (side skeleton), S. populator Tellus mount (three-quarter skeleton), NPS S. fatalis illustration (front-quarter life), Knight painting (side), Smilodon_reconstructed (Anton-style head series A-D, side), Sabertoothcat.JPG (skull front-quarter); living-relative body/face: iNaturalist lion photos.
+Findings: the shared nh_sabretooth limbs were blob stacks (a flat-capped upper-arm cone sticking out at the near shoulder/elbow, clown-shoe paws, block forearms), lumpy trunk with an extra barrel tube; the builder face paint drew a wide dark band at the mouth that read as an open mouth / moustache.
+Changes (species script only, builder untouched): uses the cat body from machairodus_aphanistus.py (install_cat_body: continuous upper arm/forearm with shoulder, elbow, wrist, stifle and hock joints rounded, compact paws, flush withers, tucked loin) and its finer-head remesh with body smoothing x1.6; plain cat torso instead of builder torso + barrel tube; Machairodus face painter (thin lip seam, dark eye rims, pale pads/chin).
+Data: mapHip 0.37 -> 0.42 (builder-measured belly/height of the new body). LOD0 20368 -> ~20360 tris. Left: pale chin flange reads a little like a lower lip from the front; small crease between cranium and neck. Unverified in-game.

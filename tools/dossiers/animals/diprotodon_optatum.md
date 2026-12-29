@@ -62,3 +62,13 @@ head (11 profile keys: deep flat-browed skull, deepest jaw at t 0.22, broad squa
 fusing (nose pad with raised rim, comma nostrils, philtrum groove, lip line + overhanging upper lip + chin, eye sockets
 and brow, cheek-arch ridge, jaw-edge crease), eyes r 0.019 sunk with lids, cupped rounded ears; head decimated on its
 own budget (head 5.6k / body 13.6k tris). Face scores 2 front and side.
+
+## Re-audit 2026-12-28 (batch 18)
+- Refs (Wikipedia media lists, iNaturalist Vombatus ursinus): Diprotodon_optatum_2.jpg (Bogdanov, SIDE),
+  Diprotodon_(Diprotodon_optatum).png (female + joey, 3-4 front), NHM London skull (SIDE), Diprotodon_australis_skeleton
+  (Paris mount, 3-4), Lake Callabonna mount, Diprotodon_sculpture.jpg; wombat iNat photos (FACE front/3-4, top-ish).
+- Found: eyes read as pinholes/slits (the lids closed over a 0.019 eye), head slightly small against Bogdanov
+  (head ~0.27 of length; model 0.29 incl. nose but lower and narrower); proportions otherwise within the dossier.
+- Changes: head_len 0.54 -> 0.59, head_r (0.19, 0.23) -> (0.205, 0.25); eye r 0.019 -> 0.023 with the lids opened
+  (0.62 -> 0.8 / -0.72 eye radii). Detail kept "skin": the fur bake turned the big barrel into a bark/crack texture.
+  Tris 20.6k (same).

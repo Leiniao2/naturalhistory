@@ -18,8 +18,13 @@ Fisheries plate; SR3/NOAA drone photos): dorsal fin 0.22 L tall, flippers
 ~0.2 L, fluke span ~0.29 L. Skin is smooth and glossy (quality detail "none").
 Pivot at the body centre, faces -Y, dorsal fin up (+Z).
 
+--female: the cow (OrcinusOrcaFemale.fbx, species.json femaleModel), drawn at the bull's scale
+beside him: ~0.85 of his length (females 5-7 m vs males 6-8 m), a smaller falcate dorsal fin
+(~0.9 m, ~0.13 L, concave trailing edge, tip swept back) and much smaller, narrower flippers
+(~0.12 L instead of ~0.2 L); same colour pattern.
+
 Usage:
-  blender --background --python tools/blender/orcinus_orca.py -- [--render out.png]
+  blender --background --python tools/blender/orcinus_orca.py -- [--female] [--render out.png]
 
 Output: Assets/Resources/Models/Species/OrcinusOrca.fbx
 """
@@ -117,7 +122,12 @@ def fin_root(le, te, tm, frame, part=0.3):
                     lambda s: tm(s * part) * (1.25 - 0.4 * s), frame, ns=6)
 
 
+FEMALE = "--female" in sys.argv
+FEMALE_SCALE = 0.85   # cows ~5-7 m against bulls ~6-8 m
+NAME = "OrcinusOrcaFemale" if FEMALE else "OrcinusOrca"
 DORSAL_H = 0.44       # fin height above the back, 0.22 of body length (1.8 m on an 8 m male)
+if FEMALE:
+    DORSAL_H = 0.27   # ~0.9 m on a 6.5 m cow: ~0.13 of body length
 
 
 def dorsal():
@@ -129,6 +139,10 @@ def dorsal():
     le = _path([(0.0, -0.33), (0.3, -0.265), (0.6, -0.205), (0.85, -0.145), (1.0, -0.105)], span)
     te = _path([(0.0, 0.04), (0.3, -0.005), (0.6, -0.045), (0.85, -0.078), (1.0, -0.105)], span)
     tm = lambda s: 0.075 - 0.045 * s  # noqa: E731
+    if FEMALE:   # falcate: convex leading edge sweeping back, concave trailing edge, tip behind the base middle
+        le = _path([(0.0, -0.31), (0.3, -0.245), (0.6, -0.175), (0.85, -0.105), (1.0, -0.055)], span)
+        te = _path([(0.0, 0.03), (0.3, -0.035), (0.6, -0.065), (0.85, -0.068), (1.0, -0.055)], span)
+        tm = lambda s: 0.07 - 0.045 * s  # noqa: E731
     return le, te, tm, lambda u, v: (Vector((0.0, u, v)), Vector((1.0, 0.0, 0.0)))
 
 
@@ -143,6 +157,11 @@ def flipper(sign):
     le = _path([(0.0, -0.69), (0.3, -0.735), (0.6, -0.735), (0.85, -0.69), (1.0, -0.61)], span)
     te = _path([(0.0, -0.49), (0.3, -0.465), (0.6, -0.475), (0.85, -0.52), (1.0, -0.61)], span)
     tm = lambda s: 0.085 - 0.05 * s  # noqa: E731
+    if FEMALE:   # a cow's flippers: ~0.12 L, narrower ovals
+        span = [(0.0, -0.02), (1.0, 0.23)]
+        le = _path([(0.0, -0.67), (0.3, -0.70), (0.6, -0.695), (0.85, -0.66), (1.0, -0.60)], span)
+        te = _path([(0.0, -0.51), (0.3, -0.50), (0.6, -0.515), (0.85, -0.55), (1.0, -0.60)], span)
+        tm = lambda s: 0.06 - 0.035 * s  # noqa: E731
     return le, te, tm, frame
 
 
@@ -288,8 +307,12 @@ def build():
         mb.add(nh.ellipsoid((sg * (abs(p.x) - 0.003), y, p.z), (0.006, 0.011, 0.008), subdivisions=2), (0.02, 0.02, 0.025))
     y = -0.62   # blowhole
     mb.add(nh.ellipsoid((0, y, dd.zc(y) + dd.ht(y) - 0.002), (0.020, 0.007, 0.006), subdivisions=1), (0.05, 0.05, 0.06))
-    return mb.to_object("OrcinusOrca", roughness=0.3)
+    obj = mb.to_object(NAME, roughness=0.3)
+    if FEMALE:
+        from mathutils import Matrix
+        obj.data.transform(Matrix.Scale(FEMALE_SCALE, 4))   # about the body-centre pivot
+    return obj
 
 
 if __name__ == "__main__":
-    nh.run(build, "OrcinusOrca", background=(0.05, 0.18, 0.24), views=((35, 25), (-90, 4), (30, 62)))
+    nh.run(build, NAME, background=(0.05, 0.18, 0.24), views=((35, 25), (-90, 4), (30, 62)))

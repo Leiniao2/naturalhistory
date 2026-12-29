@@ -26,11 +26,11 @@ SPEC = q.Spec(
     # ~1 m at the shoulder, ~2.25 m long, 340-700 kg (Wikipedia; Uhen & Gingerich 1995): a broad,
     # deep barrel on short, stout columnar legs with five-toed spreading feet, a big head with a short,
     # broad muzzle and long tusk-like upper canines, a short tail
-    length=0.92, shoulder=0.9, hip=0.95, arch=0.03, width=0.31, depth=0.28, belly=1.12,
+    length=0.95, shoulder=0.9, hip=0.93, arch=0.06, width=0.31, depth=0.28, belly=1.12,
     fore_r=0.095, hind_r=0.11, shin=0.8, foot="pad", foot_r=0.085, hock=0.0, stride=0.07,
     neck_len=0.16, neck_angle=8, neck_r=0.19,
-    head_len=0.42, head_w=0.42, head_h=0.36, snout=0.3, snout_r=(0.32, 0.25), snout_flat=1.3, snout_tilt=14,
-    jaw=0.9, jaw_r=0.26, ear=0.15, ear_shape="round", eye=0.1, eye_pos=(0.33, -0.16, 0.21),
+    head_len=0.42, head_w=0.42, head_h=0.36, snout=0.55, snout_r=(0.32, 0.21), snout_flat=1.15, snout_tilt=14, head_tilt=-8,
+    jaw=0.9, jaw_r=0.26, ear=0.15, ear_shape="round", eye=0.075, eye_pos=(0.33, -0.14, 0.2),
     tail_len=0.26, tail_r=0.045, tail_angle=-55,
     horns=[Horn(base=(0.2, -0.74, -0.2), direction=(0.25, -0.2, -1), length=0.17, radius=0.05, bend=0.5,
                 bend_dir=(0.3, -0.6, 0.4), color=(0.88, 0.84, 0.72))],
@@ -39,7 +39,7 @@ SPEC = q.Spec(
     # face rework 2026-12-14 (nh_pal_quad opt-in face fields + face() below): hippo-like pantodont face
     # (Knight restoration, FMNH skull; hippo as the face analogue)
     eye_style="set", eye_sink=0.35, lid=0.15, iris=(0.28, 0.17, 0.08), brow=0.5, cheek=0.13,
-    nose_pad=0, nostrils=0.36, nostril_style="slit", nostril_spread=1.4, nostril_z=0.55,
+    nose_pad=0, nostrils=0.26, nostril_style="slit", nostril_spread=1.3, nostril_z=0.4,
     lip=0.015, lip_r=0.06, lip_corner=-0.05, face_res=1, ear_cup=0.5, ear_turn=25,
 )
 

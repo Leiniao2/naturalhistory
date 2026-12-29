@@ -112,9 +112,9 @@ def leg_front(b, x, stride, nails):
     elbow = Vector((x * 1.08, SHOULDER_Y + 0.035 + stride * 0.2, 0.195))
     wrist = Vector((x, SHOULDER_Y - 0.02 + stride, 0.040))
     b.add(nh.ellipsoid(tuple(sh + Vector((0, 0.005, -0.015))), (0.030, 0.036, 0.046)), COAT)   # shoulder / deltoid
-    b.add(nh.tube([tuple(sh), tuple(elbow)], [0.030, 0.022], sides=12), COAT)
-    b.add(nh.ellipsoid(tuple(elbow + (wrist - elbow) * 0.28), (0.022, 0.023, 0.055)), COAT)     # forearm muscle
-    b.add(nh.tube([tuple(elbow), tuple(wrist)], [0.021, 0.014], sides=12), COAT)
+    b.add(nh.tube([tuple(sh), tuple(elbow)], [0.034, 0.026], sides=12), COAT)
+    b.add(nh.ellipsoid(tuple(elbow + (wrist - elbow) * 0.28), (0.026, 0.027, 0.058)), COAT)     # forearm muscle
+    b.add(nh.tube([tuple(elbow), tuple(wrist)], [0.025, 0.017], sides=12), COAT)
     # digitigrade hand: palm lifted, fingers flat forward
     knuckle = Vector((x, wrist.y - 0.030, 0.010))
     b.add(nh.tube([tuple(wrist), tuple(knuckle)], [0.012, 0.012], sides=10, scale_xy=(1.3, 0.8)), HAND)
@@ -126,10 +126,10 @@ def leg_hind(b, x, stride, nails):
     knee = Vector((x * 1.12, HIP_Y - 0.075 + stride * 0.3, 0.200))
     heel = Vector((x, HIP_Y + 0.040 + stride, 0.052))
     b.add(nh.ellipsoid(tuple(hip + Vector((0, 0.01, -0.02))), (0.038, 0.048, 0.055)), COAT)     # haunch
-    b.add(nh.ellipsoid(tuple(hip + (knee - hip) * 0.45), (0.035, 0.038, 0.078)), COAT)          # thigh
-    b.add(nh.tube([tuple(hip), tuple(knee)], [0.034, 0.022], sides=12), COAT)
-    b.add(nh.ellipsoid(tuple(knee + (heel - knee) * 0.3 + Vector((0, 0.006, 0))), (0.020, 0.023, 0.055)), COAT)  # calf
-    b.add(nh.tube([tuple(knee), tuple(heel)], [0.021, 0.013], sides=12), COAT)
+    b.add(nh.ellipsoid(tuple(hip + (knee - hip) * 0.45), (0.040, 0.043, 0.080)), COAT)          # thigh
+    b.add(nh.tube([tuple(hip), tuple(knee)], [0.039, 0.026], sides=12), COAT)
+    b.add(nh.ellipsoid(tuple(knee + (heel - knee) * 0.3 + Vector((0, 0.006, 0))), (0.024, 0.027, 0.058)), COAT)  # calf
+    b.add(nh.tube([tuple(knee), tuple(heel)], [0.025, 0.016], sides=12), COAT)
     # long foot, heel raised: sole slopes down to the ball, toes flat
     ball = Vector((x, heel.y - 0.075, 0.010))
     b.add(nh.tube([tuple(heel), tuple(ball)], [0.014, 0.012], sides=10, scale_xy=(1.2, 0.85)), HAND)
@@ -168,17 +168,17 @@ def head(b):
                    h(0.013, -0.045, 0.011), h(0.027, -0.036, 0.006)],
                   [0.004, 0.0062, 0.0058, 0.0062, 0.004], sides=10, scale_xy=(1.0, 0.75)), FACE)
     # short, rounded muzzle: the snout from below the eyes to the nose and upper lip
-    b.add(nh.ellipsoid(h(0, -0.044, -0.026), (0.0150, 0.0155, 0.0145), subdivisions=3), FACE)
-    b.add(nh.ellipsoid(h(0, -0.059, -0.022), (0.0075, 0.005, 0.0050), subdivisions=3), FACE)        # nose pad
-    b.add(nh.ellipsoid(h(0, -0.057, -0.030), (0.0145, 0.008, 0.0058), subdivisions=3), FACE)        # upper lip
-    b.add(nh.ellipsoid(h(0, -0.052, -0.038), (0.0130, 0.0085, 0.0062), subdivisions=3), FACE)        # lower lip
+    b.add(nh.ellipsoid(h(0, -0.041, -0.026), (0.0150, 0.0145, 0.0140), subdivisions=3), FACE)
+    b.add(nh.ellipsoid(h(0, -0.0545, -0.022), (0.0075, 0.005, 0.0050), subdivisions=3), FACE)        # nose pad
+    b.add(nh.ellipsoid(h(0, -0.0525, -0.030), (0.0145, 0.008, 0.0058), subdivisions=3), FACE)        # upper lip
+    b.add(nh.ellipsoid(h(0, -0.048, -0.038), (0.0130, 0.0085, 0.0062), subdivisions=3), FACE)        # lower lip
     b.add(nh.ellipsoid(h(0, -0.039, -0.045), (0.013, 0.012, 0.0085), subdivisions=3), FACE)         # receding chin
     # jaws and furred throat back into the neck (pale beard under the chin)
     b.add(nh.ellipsoid(h(0, -0.016, -0.036), (0.032, 0.034, 0.022), subdivisions=3), COAT)
     for sx in (-1, 1):
         # cheekbones under the eyes, then the pale cheek fringe sweeping back and out
         b.add(nh.ellipsoid(h(sx * 0.020, -0.035, -0.016), (0.012, 0.012, 0.013), subdivisions=3), FACE)
-        b.add(nh.ellipsoid(h(sx * 0.032, -0.006, -0.021), (0.0125, 0.030, 0.019), subdivisions=3), PALE)
+        b.add(nh.ellipsoid(h(sx * 0.032, -0.006, -0.021), (0.011, 0.028, 0.017), subdivisions=3), PALE)
         # small dark ears, upright on the side of the head, a little above eye level
         ear = nh.ellipsoid((0, 0, 0), (0.0050, 0.0105, 0.0155), subdivisions=3)
         nh.transform(ear, Matrix.Rotation(math.radians(sx * 32), 4, "Z"))
@@ -269,7 +269,7 @@ def tail(b):
            (0, 0.465, 0.350), (0, 0.510, 0.290), (0, 0.545, 0.225), (0, 0.575, 0.160), (0, 0.600, 0.100),
            (0, 0.620, 0.058)]
     n = len(pts) - 1
-    radii = [0.019 - 0.008 * (i / n) for i in range(n + 1)]
+    radii = [0.022 - 0.009 * (i / n) for i in range(n + 1)]
     b.add(nh.tube(pts, radii, sides=12), COAT)
     b.add(nh.ellipsoid(pts[-1], (0.011,) * 3, subdivisions=2), COAT)
 
@@ -332,14 +332,14 @@ def face_details(mb, tree):
             p.y = c.y - EYE_R * 0.60
         mb.add(nh.tube([tuple(p) for p in lid], [0.0012, 0.0022, 0.0012], sides=8), FACE)
         # nostrils: small dark slits on the front of the nose pad, angled down and out
-        hit, n, _i, _d = tree.find_nearest(Vector(h(sx * 0.0042, -0.066, -0.0235)))
+        hit, n, _i, _d = tree.find_nearest(Vector(h(sx * 0.0042, -0.0615, -0.0235)))
         nos = nh.ellipsoid((0, 0, 0), (0.0020, 0.0010, 0.0013), subdivisions=2)
         nh.transform(nos, Matrix.Rotation(math.radians(sx * 35), 4, "Y"))
         nh.transform(nos, Matrix.Translation(hit - n * 0.0003))
         mb.add(nos, (0.02, 0.02, 0.02))
     line = []
     for t in (-1, -0.6, -0.25, 0, 0.25, 0.6, 1):
-        hit, n, _i, _d = tree.find_nearest(Vector(h(t * 0.0145, -0.065, -0.0340 - 0.0055 * t * t)))
+        hit, n, _i, _d = tree.find_nearest(Vector(h(t * 0.0145, -0.0605, -0.0340 - 0.0055 * t * t)))
         line.append(tuple(hit - n * 0.0004))
     mb.add(nh.tube(line, [0.0006, 0.0009, 0.0011, 0.0011, 0.0011, 0.0009, 0.0006], sides=6), (0.03, 0.025, 0.025))
 

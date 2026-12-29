@@ -72,3 +72,19 @@
   turned forward; darker muzzle.
 - Old head: bulbous tube snout with a ball nose, bead eyes near the top line, stub/disc ears, no mouth line (face 0-1).
   New: face 2 from front and side. LOD0 16.5k -> 19.7k tris.
+
+## Re-audit 2026-12-28 (batch 18)
+- Refs (Wikipedia media lists, Commons files; earlier session downloads were gone): Simbakubwa_kutokaafrika.jpg (Anton size
+  silhouette, SIDE), Simbakubwa_skull_reconstruction.png (skull SIDE), Megistotherium.jpg (Bogdanov, SIDE/3-4),
+  Megistotherium_skull_recon.png, Hyaenodon_Heinrich_Harder.jpeg (3-4), Hyainailouros_sulzeri.jpg (mandible),
+  Pterodon_Life_Reconstruction.png (front-3/4 of a smaller hyainailourid: wedge face, low small ears).
+  Still no top view; front face inferred from Pterodon restoration + hyena.
+- Found: baked "skin" detail read as warts over the whole coat; muzzle a narrow tube vs the deep rostrum in the skull
+  (rostrum depth at the canine ~0.5 of skull height); legs slightly long (belly 0.48 of back height vs 0.42); thin rat tail
+  vs thick-based tail in both restorations; body narrow from the front.
+- Changes: detail skin -> fur; shoulder/hip 0.84/0.78 -> 0.80/0.75, depth 0.215 -> 0.225, width 0.18 -> 0.21; limb radii
+  +10%; head_h 0.40 -> 0.46, snout_r (0.31,0.2) -> (0.35,0.2), snout_flat 0.8 -> 0.68 (narrower deep wedge from the front),
+  jaw_r 0.2 -> 0.24 + masseter mass over the deep jaw angle, cheek 0.12 -> 0.16; ears 0.22 -> 0.17, set low on the
+  cranium sides (ear_pos); tail_r 0.07 -> 0.09 with tail_bush 0.25.
+- mapHip 0.39 -> 0.35 (model belly/height). LOD0 19.7k -> 19.6k tris.
+- Verdict improved: no front/top reference of a hyainailourine exists; face matches the restorations only loosely.

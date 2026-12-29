@@ -69,3 +69,17 @@
   low nose pad with slanted nostrils; wide straight mouth crease (0.074); receding chin, deep mandible; hair on
   the sides/back of the head and throat, bare skin on the face only; small ears hidden in the hair.
 - Fuse voxel 0.0105 -> 0.0065 for facial detail; LOD0 11326 -> 12804 tris.
+
+## Re-audit 2026-12-28 (model-iterate, 3 rounds)
+- New refs this round: Commons "Sivapithecus indicus 2.jpg" (museum skeletal panel, side), "Reconstruction of
+  Sivapithecus indicus ... (32412275486).jpg" (bust, front), "Sivapithecus sivalensis.JPG" (ICP skull recon, 3/4),
+  "Sivapithecus indicus 3 (cropped).jpg" (GSP 15000 face); 16 iNaturalist research-grade *Pongo pygmaeus* photos
+  (unflanged female faces front and 3/4, e.g. obs 146281324, 168068782).
+- Fixes: arms rebuilt as one continuous tube with an elbow set slightly back, full deltoid, forearm taper to a slim
+  wrist (old: post-like arm with a flat tube cap showing at the shoulder); legs one continuous hip-knee-ankle tube with
+  calf, hamstrings and a raised heel (old: a notch at the knee); long curved palmigrade fingers and toes with an opposable
+  thumb/hallux; face: nasal bridge fills the saddle above the muzzle, nose raised to ~0.4 of eye-to-mouth (bust and
+  Pongo photos; was ~0.7), mouth crease now runs back along the muzzle sides to corners under the cheekbones (long
+  prognathic jaws of GSP 15000), eyes 12% larger.
+- Measured: height/length 0.72, width/length 0.36, belly clearance/height 0.56; longest side = body length.
+- LOD0 12804 -> 12803 tris. Unverified in-game.

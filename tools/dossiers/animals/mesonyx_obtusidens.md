@@ -42,3 +42,17 @@ None.
 
 ## Model log
 - 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes (0.085) under a brow, stop, cheek flare, flews, muzzle tapering in depth (sculpt) to a nose pad with side nostrils, long lip line, cupped pointed ears 0.24 -> 0.34. Face 1 -> 2. Tris 12.8k -> 17.1k.
+
+## Re-audit 2026-12-28 (model-iterate, 3 rounds)
+- Refs fetched: Commons Mesonyx.jpg (Knight 1896, 3/4 side), "Mesonyx model reconstruction at the Natural History
+  Museum, London.jpg" and "Natural History Museum, London Mesonyx.jpg" (life-size model, 3/4 and side, 2nd source),
+  Mesonyx_reconstruction.jpg (drawing, side), Mesonyx_obtusidens.jpg (restoration, side), Mesonyx_obtusidens_Cope.jpg
+  (limb bones). Still no skeleton mount photo, no true front/top view.
+- Old: ball cranium on a tapering tube snout, pointed nose, cupped ears baked black, neck long and raised (30 deg),
+  thin legs/tail, a tall fin-like sagittal crest.
+- New: long low cranium wedge so the big head tapers into a deep blunt muzzle (tip radius 0.13->0.19, width/height
+  0.9->0.68, snout 0.8->0.74), crest reduced, neck shorter/lower/thicker (0.27/30deg/0.10 -> 0.25/22deg/0.12),
+  thicker legs (fore 0.058->0.066, hind 0.07->0.078) and paws (0.035->0.045), thicker tail (0.05->0.065), warmer
+  tawny coat (NHM model), pointed ears fused into the head (bake clean).
+- Left: legs/paws are builder columns; hoof-like nails are small.
+- LOD0 17105 -> 16759 tris. Unverified in-game.

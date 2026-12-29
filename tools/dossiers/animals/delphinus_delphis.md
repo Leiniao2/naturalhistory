@@ -81,3 +81,9 @@ https://australian.museum/learn/animals/mammals/common-dolphin/ (170-230 cm male
   17.1k tris. New: own tables/fins, width 0.17 TL, fin 0.10 TL, flukes 0.25 TL, flippers moved back to 0.25 TL,
   finer remesh (voxel 0.011) with head-sparing decimation to 12.2k tris, mouth groove, sunk almond eye in a dark
   patch with eye-to-beak line, buff tan, charcoal cape, smooth skin (detail none).
+
+## Re-audit (2026-12-28, batch 19)
+- New refs (scratch b19/refs): iNaturalist research grade inat_dolph/ (inat_95726738 side leap, inat_82314296 head three-quarter, inat_406714851 and inat_414721298 others, stranded inat_251171973), Commons via Wikipedia media list: Common_dolphin_noaa (side pair), Black_Sea_common_dolphin_2026 (underwater side-below), Common_Dolphin_of_genus_Delphinus (side), Sagres adult+juvenile.
+- Scores at r0: proportions 2 (beak ~0.075 TL, fin 0.10 TL, flukes 0.25 TL match the side photos), silhouette 2 (elliptical sections, falcate fin, swept flukes), anatomy 2, face 2 (sunk eye in a dark patch, eye-to-beak line, mouth line, dark beak), colour 2 (hourglass: buff thoracic patch, pale grey tail flank, dark V cape), refinement 1-2: the thin chin-to-flipper stripe and eye-beak line alias into a dotted pattern on the decimated head.
+- Change: the two thin face lines widened (stripe 0.007-0.015 -> 0.008-0.022, eye-beak line 0.006-0.012 -> 0.007-0.017) so they stay continuous lines in vertex colour; tried D_MAX_TRIS 15000 (no visible gain, reverted to 12000). Shared helpers (used by 10 other scripts) untouched.
+- Verdict good. LOD0 12178 tris (unchanged). Unverified in-game.

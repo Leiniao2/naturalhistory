@@ -27,9 +27,9 @@ SPEC = q.Spec(
     # body proportions inferred from Paraceratherium (only jaws, teeth and few limb bones known):
     # trunk ~1.25x shoulder height, belly clearance ~0.45 of it, back sloping to the hips
     length=1.1, shoulder=1.38, hip=1.15, width=0.3, depth=0.36, hump=0.07, belly=0.95,
-    fore_r=0.105, hind_r=0.125, shin=0.62, foot="pad", foot_r=0.092, hock=0.06, stride=0.06,
+    fore_r=0.105, hind_r=0.125, shin=0.62, foot="pad", foot_r=0.076, hock=0.06, stride=0.06,
     neck_len=0.8, neck_angle=34, neck_r=0.16,
-    head_len=0.34, head_w=0.29, head_h=0.31, snout=0.85, snout_r=(0.25, 0.19), snout_tilt=20, jaw=0.75, jaw_r=0.17,
+    head_len=0.4, head_w=0.29, head_h=0.31, snout=0.85, snout_r=(0.25, 0.19), snout_tilt=20, jaw=0.75, jaw_r=0.17,
     ear=0.28, ear_angle=18, eye=0.06, eye_pos=(0.28, -0.22, 0.08),
     tail_len=0.52, tail_r=0.045, tail_angle=-78, tail_tuft=0.03,
     # the full set of front teeth: tusk-like upper incisors under the overhanging lip
@@ -38,9 +38,9 @@ SPEC = q.Spec(
     coat=(0.55, 0.45, 0.36), back=(0.43, 0.35, 0.28), pale=(0.68, 0.60, 0.50), pale_amt=0.6, skin=0.6, fur=0.3,
     dark_legs=0.25, voxel=0.012, max_tris=16000, ground=(0.54, 0.50, 0.34),
     # face rework 2026-12-14 (nh_pal_quad opt-in face params): rhino face, small eyes set in under a brow, side nostrils, prehensile upper lip, cupped pointed ears
-    eye_style="set", eye_sink=0.5, lid=0.25, iris=(0.12, 0.08, 0.05), nostril_style="side",
+    eye_style="set", eye_sink=0.5, lid=0.25, iris=(0.12, 0.08, 0.05), nostril_style="slit",
     nostril_spread=1.7, nostril_z=0.55, nostril_back=0.2, lip=0.015, lip_corner=0.1,
-    lip_path=[(-0.33, -0.23), (-0.6, -0.33), (-0.85, -0.45), (-1.0, -0.53), (-1.12, -0.6), (-1.21, -0.62)], face_res=1, brow=0.6, nostrils=0.3,
+    lip_path=[(-0.33, -0.23), (-0.6, -0.33), (-0.85, -0.45), (-1.0, -0.53), (-1.12, -0.6), (-1.21, -0.62)], face_res=1, brow=0.6, nostrils=0.24,
     lip_r=0.07, ear_cup=0.5, ear_shape="point", ear_turn=30,
 )
 
@@ -109,8 +109,8 @@ def extra(b, L):
     for x, y in feet:
         x *= 1.02
         for a in (-0.8, 0.0, 0.8):
-            ctr = (x + q.math.sin(a) * fr * 0.85, y - q.math.cos(a) * fr * 0.85, fr * 0.32)
-            b.add(q.nh.ellipsoid(ctr, (fr * 0.5, fr * 0.5, fr * 0.36)), c)
+            ctr = (x + q.math.sin(a) * fr * 0.8, y - q.math.cos(a) * fr * 0.85, fr * 0.26)
+            b.add(q.nh.ellipsoid(ctr, (fr * 0.4, fr * 0.42, fr * 0.28)), c)
 
 def surface(bm, L):
     """Heavy hide folds: neck-shoulder, girth (behind the elbow), flank (before the thigh),

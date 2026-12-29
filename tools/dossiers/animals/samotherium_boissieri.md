@@ -73,3 +73,14 @@ a third of the way down, masseter cheeks, a broad rounded grazer muzzle (half-wi
 nostrils, a gape line and a split upper lip; large cupped okapi ears (0.5 head length) out to the sides; ossicones
 rising from bony pedicles straight over the orbits (base spacing 0.20 head length). Face colour okapi-like (inferred):
 pale cream cheeks and jaw, brown forehead and nasal bridge, dark nose pad. Face scores 2 front and side.
+
+## Re-audit 2026-12-28
+- Refs: Commons "Samotherium boissieri.JPG" (NHM skull cast, side); iNaturalist captive okapi (closest living relative):
+  obs side walking and front/three-quarter standing (refs_okapi2 04, 07 in the session scratchpad), face crop from 04.
+- Before: legs single tubes (no knee/hock/fetlock shape, stick cannons), round croup ball with the thigh hanging off it,
+  shoulder ball, thin neck (0.17/0.09), shallow trunk; orange coat.
+- Fixes: own lofted giraffid legs (hip.limb elliptic sections): elbow at chest floor, knee 0.50 zt, hock 0.54 zt behind
+  the hoof with point of hock, stifle at the flank fold, long slim cannons, fetlock knob, short pastern, cloven hooves;
+  deep thigh/buttock mass; trunk girth (0.22,0.27) -> (0.23,0.30), leg_f 0.90 -> 0.88; neck 0.17/0.09 -> 0.20/0.105;
+  coat darkened toward okapi chocolate (0.55,0.33,0.20) -> (0.48,0.28,0.17) (colour inferred).
+- mapHip 0.40 -> 0.39. Longest side = length (2.06 vs height 2.03, close: the head is held high).

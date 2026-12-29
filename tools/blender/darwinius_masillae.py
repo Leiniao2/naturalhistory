@@ -26,18 +26,18 @@ SPEC = q.Spec(
     # adapiform ("Ida", Messel, 47 Ma): 58 cm total with a tail ~1.4x head-body; lemur-like
     # long hind legs, short muzzle, big forward-facing eyes, grasping hands with nails
     length=0.42, shoulder=0.45, hip=0.51, width=0.1, depth=0.11,
-    fore_r=0.036, hind_r=0.054, shin=0.62, foot="hand", foot_r=0.034, toes=5, hock=0.15, stride=0.06,
+    fore_r=0.034, hind_r=0.047, shin=0.62, foot="hand", foot_r=0.034, toes=5, hock=0.15, stride=0.06,
     neck_len=0.1, neck_angle=32, neck_r=0.062,
-    head_len=0.17, head_w=0.52, head_h=0.46, snout=0.52, snout_r=(0.24, 0.11), snout_tilt=14, jaw=0.8, jaw_r=0.18,
-    ear=0.2, ear_shape="round", ear_angle=35, eye=0.14, eye_pos=(0.2, -0.5, 0.06), nose_col=(0.08, 0.06, 0.06),
-    tail_len=1.0, tail_r=0.036, tail_bush=0.5, tail_angle=12, tail_curl=-45,
+    head_len=0.17, head_w=0.48, head_h=0.42, snout=0.52, snout_r=(0.24, 0.12), snout_flat=0.95, snout_tilt=14, jaw=0.8, jaw_r=0.18,
+    ear=0.17, ear_shape="round", ear_angle=30, eye=0.12, eye_pos=(0.2, -0.5, 0.1), nose_col=(0.08, 0.06, 0.06),
+    tail_len=1.0, tail_r=0.05, tail_bush=0.6, tail_angle=28, tail_curl=-50,
     coat=(0.47, 0.41, 0.35), back=(0.36, 0.31, 0.26), pale=(0.82, 0.78, 0.70), pale_amt=0.9,
-    muzzle_col=(0.15, 0.12, 0.10),
+    muzzle_col=(0.10, 0.08, 0.07), face_col=(0.17, 0.14, 0.12),
     voxel=0.0085, max_tris=10000, ground=(0.32, 0.40, 0.24),
     # face rework 2026-12-13 (nh_pal_quad opt-in face params): lemur-like face, big forward eyes set in rimmed orbits, rhinarium
-    face="primate", eye_style="set", eye_fwd=0.7, eye_sink=0.5, lid=0.15, iris=(0.5, 0.3, 0.06),
-    orbit_rim=0.22, brow=0.35, brow_bar=True, nose_pad=0.8, nostrils=0.2, nostril_style="side",
-    lip=0.006, lip_corner=0.1, face_res=1, ear_cup=0.6, ear_turn=30,
+    face="primate", eye_style="set", eye_fwd=0.7, eye_sink=0.7, lid=0.2, iris=(0.5, 0.3, 0.06),
+    orbit_rim=0.22, brow=0.2, brow_bar=True, nose_pad=0.8, nostrils=0.2, nostril_style="side",
+    lip=0.006, lip_corner=0.1, face_res=1, ear_cup=0.5, ear_turn=35, ear_w=0.45, ear_pos=(0.38, 0.14, 0.26),
 )
 
 

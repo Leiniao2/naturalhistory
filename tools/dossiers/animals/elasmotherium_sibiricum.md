@@ -62,3 +62,13 @@ rim at the upper muzzle corners, lip line with overhanging upper lip, jaw crease
 shag faded out over the face, then decimated in two parts (body 11k, head ~5k). Almond eyes with lids (r 0.022,
 t 0.50 -> 0.47, under the front edge of the horn base), tall pointed cupped ears 0.15 -> 0.24 long standing up and out,
 softer pale muzzle colour, lighter toe nails. Face now 2 front and side. LOD0 21356 -> 19048 tris.
+
+## Round 2026-12-28 (batch re-audit, 2 rounds)
+Refs (via the Wikipedia media list): "Elasmotherium skeletal with dome.png" (side skeletal with outline, best side),
+"Elasmotherium side on.jpg" (mount, side), "Elasmotherium skeleton (Azov Museum)", "Elasmotherium 1878.jpg" (head
+restoration, side), mandible/teeth; white rhino iNaturalist obs (side, face) for soft tissue.
+- Barrel too shallow and legs too long/thin: belly clearance / height (incl. horn) 0.30 -> 0.23 (skeletal outline
+  ~0.24 of the withers); belly line lowered ~0.13 along the trunk, half-widths +5%; legs stouter
+  (leg_r 0.165/0.11/0.13 -> 0.19/0.125/0.145). mapHip 0.30 -> 0.24 (data fix).
+- Skin rim round the horn root tightened (radius 0.19 -> 0.165, lower), it read as a loose collar.
+Horn shape/angle kept (inferred; the 1878 head shows a near-vertical horn, the dossier follows forward-up recons).

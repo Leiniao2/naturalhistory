@@ -22,46 +22,64 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_quad as q  # noqa: E402
 import nh_model as nh  # noqa: E402
+import hipparion_mediterraneum as hip  # noqa: E402  (limb(): elliptical lofts)
 import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 
-# Giraffid legs (species-local replacement for the builder's generic ungulate legs): the muscle
-# stays high on the body - the elbow and stifle sit at the belly line - and below them the
-# forearm / gaskin taper into very long, slim cannons, the knee and hock about half-way down
-# (okapi and giraffe skeletons; Samotherium metapodials are long, Rios et al. 2017).
+# Giraffid legs (species-local replacement for the builder's generic ungulate legs), lofted with
+# elliptical sections (limb() from hipparion_mediterraneum.py): the muscle stays high on the body - the
+# elbow and stifle sit at the belly line - and below them the forearm / gaskin taper into a flat knee /
+# hock about half-way down, then very long slim cannons, a fetlock knob, short pasterns and cloven hooves
+# (okapi and giraffe photos and skeletons; Samotherium metapodials are long, Rios et al. 2017).
+# Heights as fractions of the chest floor zt: knee 0.50, hock 0.54, fetlock 0.13.
+def cloven_lower(b, s, top, foot_x, foot_y, r, lc):
+    fet = Vector((foot_x, foot_y + r * 0.35, r * 2.3))
+    b.add(hip.limb([top, top.lerp(fet, 0.5), fet + Vector((0, 0, r * 0.4))], [r * 0.55, r * 0.46, r * 0.48],
+                   [r * 0.62, r * 0.52, r * 0.58], sides=12), lc)
+    b.add(nh.ellipsoid(tuple(fet + Vector((0, r * 0.1, 0))), (r * 0.58, r * 0.66, r * 0.62), subdivisions=3), lc)
+    cor = Vector((foot_x, foot_y - r * 0.25, r * 0.85))
+    b.add(hip.limb([fet, cor], [r * 0.5, r * 0.5], [r * 0.55, r * 0.5], sides=12), lc)
+    for half in (-1, 1):   # two hooves, a cleft between them
+        hx = foot_x + half * r * 0.27
+        b.add(hip.limb([Vector((hx, foot_y - r * 0.15, r * 0.9)), Vector((hx, foot_y - r * 0.5, r * 0.4)),
+                        Vector((hx, foot_y - r * 0.95, 0.0))], [r * 0.30, r * 0.33, r * 0.30],
+                       [r * 0.45, r * 0.55, r * 0.5], sides=10), q.colour_of(s, q.HOOFC))
+
+
 def leg_front(b, L, x, stride):
     s = L.s
     r, zt, ys, gz = s.leg_r[0], s.leg_f, L.ys, s.girth[1]
-    col = q.colour_of(s, q.COAT)
-    top = Vector((x * 0.7, ys - r * 0.2, zt + gz * 0.55))
-    elbow = Vector((x * 0.98, ys + r * 0.7, zt * 0.97))
-    knee = Vector((x, ys + stride * 0.5, zt * 0.50))
-    foot = Vector((x, ys + stride, 0.0))
-    # one continuous limb: the shoulder and upper arm rise out of the chest, the forearm swells just
-    # below the elbow and tapers to a slim knee (no separate joint balls)
-    b.add(nh.tube([tuple(top), tuple(top.lerp(elbow, 0.55)), tuple(elbow), tuple(elbow.lerp(knee, 0.3)),
-                   tuple(elbow.lerp(knee, 0.7)), tuple(knee)],
-                  [r * 1.55, r * 1.45, r * 1.15, r * 0.95, r * 0.72, r * 0.6], sides=14), col)
-    q.feet(b, L, knee, foot, r * 0.55, front=True)
+    col, lc = q.colour_of(s, q.COAT), q.colour_of(s, q.LEG)
+    sh = Vector((x * 0.75, ys - 0.08, zt + gz * 0.75))       # point of the shoulder
+    el = Vector((x * 1.02, ys + 0.05, zt * 0.98))            # elbow at the chest floor
+    kn = Vector((x, ys + stride * 0.55, zt * 0.50))          # knee
+    b.add(hip.limb([sh + Vector((0, 0.02, gz * 0.3)), sh, sh.lerp(el, 0.55), el],
+                   [r * 1.0, r * 1.25, r * 1.25, r * 1.05], [r * 1.5, r * 1.7, r * 1.55, r * 1.15]), col)
+    b.add(hip.limb([el + Vector((0, -r * 0.2, r * 0.3)), el.lerp(kn, 0.35), el.lerp(kn, 0.75), kn],
+                   [r * 0.95, r * 0.78, r * 0.6, r * 0.5], [r * 1.25, r * 0.95, r * 0.66, r * 0.52]), col)
+    b.add(nh.ellipsoid(tuple(kn), (r * 0.55, r * 0.55, r * 0.8), subdivisions=3), lc)
+    cloven_lower(b, s, kn, x, ys + stride, r * 0.75, lc)
 
 
 def leg_hind(b, L, x, stride):
     s = L.s
     r, zt, yh, gz = s.leg_r[1], s.leg_h, L.yh, s.girth[1]
-    col = q.colour_of(s, q.COAT)
-    top = Vector((x * 0.6, yh + r * 0.2, zt + gz * 0.6))
-    stifle = Vector((x * 1.0, yh - r * 0.9, zt * 0.98))
-    hock = Vector((x, yh + r * 1.2 + stride * 0.5, zt * 0.52))
-    foot = Vector((x, yh + stride * 0.7, 0.0))
-    # thigh and buttock flowing down to the flank fold, then a slim gaskin slanting back to the hock
-    b.add(nh.tube([tuple(top), tuple(top.lerp(stifle, 0.55) + Vector((0, r * 0.5, 0))), tuple(stifle + Vector((0, r * 0.6, 0))),
-                   tuple(stifle.lerp(hock, 0.35) + Vector((0, r * 0.3, 0))), tuple(stifle.lerp(hock, 0.75)), tuple(hock)],
-                  [r * 1.45, r * 1.5, r * 1.2, r * 0.9, r * 0.7, r * 0.6], sides=14), col)
-    # rounded haunch over the top of the thigh, so no tube end shows above it
-    b.add(nh.ellipsoid(tuple(top.lerp(stifle, 0.3) + Vector((x * 0.15, r * 0.4, 0))), (r * 1.3, r * 1.9, r * 2.6)), col)
-    b.add(nh.ellipsoid(tuple(hock + Vector((0, r * 0.3, 0))), (r * 0.5, r * 0.7, r * 0.7)), col)   # point of hock
-    q.feet(b, L, hock, foot, r * 0.55, front=False)
+    col, lc = q.colour_of(s, q.COAT), q.colour_of(s, q.LEG)
+    foot_y = yh + stride * 0.7
+    hk = Vector((x, foot_y + r * 1.0, zt * 0.54))            # hock, behind the hoof
+    st = Vector((x * 1.08, hk.y - zt * 0.26, zt * 1.06))      # stifle at the flank fold
+    hp_ = Vector((x * 0.6, yh + r * 0.3, L.zh + gz * 0.1))
+    # thigh and buttock: one deep mass from the croup to the stifle, its back edge (the hamstrings)
+    # curving down into the gaskin
+    b.add(hip.limb([hp_ + Vector((0, 0.02, gz * 0.35)), hp_, hp_.lerp(st, 0.55) + Vector((0, r * 0.35, 0)),
+                    st + Vector((0, r * 0.45, 0))],
+                   [r * 1.35, r * 1.55, r * 1.25, r * 0.9], [r * 1.8, r * 2.0, r * 1.6, r * 1.05]), col)
+    b.add(hip.limb([st + Vector((0, r * 0.3, r * 0.2)), st.lerp(hk, 0.45) + Vector((0, r * 0.1, 0)), hk + Vector((0, 0, r * 0.2))],
+                   [r * 0.85, r * 0.65, r * 0.48], [r * 1.3, r * 0.95, r * 0.6]), col)
+    b.add(nh.ellipsoid(tuple(hk), (r * 0.5, r * 0.66, r * 0.75), subdivisions=3), lc)
+    b.add(nh.ellipsoid(tuple(hk + Vector((0, r * 0.45, r * 0.35))), (r * 0.25, r * 0.3, r * 0.42), subdivisions=2), lc)
+    cloven_lower(b, s, hk, x, foot_y, r * 0.68, lc)
 
 
 # ---------------------------------------------------------------- head and face
@@ -213,9 +231,9 @@ q.neck_head = giraffid_neck_head
 
 SPEC = q.Spec(
     name="SamotheriumBoissieri",
-    leg_f=0.90, leg_h=0.74, length=0.95, girth=(0.22, 0.27), hump=0.22, hump_y=-0.40,
+    leg_f=0.88, leg_h=0.72, length=0.95, girth=(0.23, 0.30), hump=0.22, hump_y=-0.40,
     leg_r=(0.074, 0.080), leg_taper=0.5, foot="hoof", stride=0.13,
-    neck_len=0.62, neck_angle=52, neck_r=(0.17, 0.09),
+    neck_len=0.62, neck_angle=52, neck_r=(0.20, 0.105),
     head_len=0.44, head_r=(0.09, 0.10), snout_r=(0.06, 0.065), head_pitch=30,
     eye_t=EYE_T, eye_u=EYE_U / (0.10 / 0.44), eye_r=0.024, ears="none",
     tail_len=0.42, tail_r=0.025, tail_tuft=0.04, tail_droop=0.95,
@@ -223,7 +241,7 @@ SPEC = q.Spec(
     horns=[dict(material="bone", t=OSS_T, s=sx * OSS_S, u=0.15, surface=False, len=0.30, r=0.031, dir=(sx * 0.30, 0.6, 0.8),
                 bend=(0, 0.15, -0.05), tip=0.014, knob=0.016,
                 color=(0.50, 0.31, 0.19), tip_color=(0.22, 0.15, 0.10)) for sx in (-1, 1)],
-    coat=(0.55, 0.33, 0.20), dark=(0.33, 0.19, 0.11), pale=(0.85, 0.78, 0.66),
+    coat=(0.48, 0.28, 0.17), dark=(0.29, 0.16, 0.10), pale=(0.85, 0.78, 0.66),
     pattern=q.combine(q.lower_legs((0.86, 0.80, 0.70), z1=0.5, amount=0.85),
                       q.leg_bands((0.35, 0.22, 0.14), freq=26, amount=0.6, z1=0.5), face_colour),
     shag=0.0, voxel=0.017, max_tris=6500, extra_details=face_details,

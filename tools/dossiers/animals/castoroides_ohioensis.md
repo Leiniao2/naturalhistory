@@ -62,3 +62,14 @@ Isotopes: ate submerged aquatic plants, not wood; no evidence of dams or lodges 
 ## 11. Data problems
 - mapHip 0.22 -> 0.18 (new model's belly clearance / height).
 - sizeCm 200, ages, group, description: consistent with sources; unchanged.
+
+## Round 2026-12-28 (batch re-audit, 3 rounds)
+Refs viewed: Commons (via the Wikipedia media list) "Giant Pleistocene Beaver, Castoroides ohioensis.jpg" (mount,
+side), "Giant-beaver-fieldmuseum.jpg", "Skeleton of Castoroides ohioensis.jpg", Indiana State Museum cast,
+"Castoroides dilophidus.png" (life restoration, side), "Castoroides Knight.jpg", FLMNH C. leiseyorum jaw, skull vs
+Castor; Castor canadensis iNaturalist obs 37070724 (front face), 8181876 (side face), 44379753 (walking, side).
+- Incisors were short Castor-like pegs (0.058): the skulls and the FLMNH jaw show long, broad, curved chisels:
+  upper 0.058 -> 0.085 (r 0.010 -> 0.0115, more curl), lower 0.045 -> 0.060.
+- Whiskers added (7 per side, long, dark), as in every beaver photo.
+- Broader domed crown and puffier cheeks: the front face was narrow under a flat crown.
+Left: a slight step between crown and muzzle in profile; legs shorter than the posed mounts (kept beaver-like).

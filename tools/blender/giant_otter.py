@@ -43,9 +43,13 @@ def throat_mask(co, n):
     """0..1 crisp, ragged creamy patch under the chin and down the throat."""
     if co.y > -0.22 or co.z < 0.22 or co.z > 0.46:
         return 0.0
+    if co.y < -0.56 and co.z > 0.405:      # the upper lip and muzzle stay dark; cream starts at the chin
+        return 0.0
     f = -n.z * 0.8 - n.y * 0.55 - abs(n.x) * 0.45
-    f += 0.35 * noise.noise(co * 9.0 + Vector((3, 1, 7))) + 0.12 * noise.noise(co * 26.0)
+    f += 0.45 * noise.noise(co * 9.0 + Vector((3, 1, 7))) + 0.15 * noise.noise(co * 26.0)
     f -= 0.6 * nh.smoothstep(-0.30, -0.22, co.y)          # fade out toward the chest
+    # dark blotches inside the cream (each giant otter's throat pattern is unique and spotted)
+    f -= 0.9 * nh.smoothstep(0.18, 0.32, noise.noise(co * 16.0 + Vector((11, 5, 2))))
     return nh.smoothstep(0.14, 0.2, f)
 
 
@@ -96,9 +100,9 @@ def neck_head():
         nh.tube([(0, -0.18, 0.225), (0, -0.30, 0.255), (0, -0.38, 0.31), (0, -0.43, 0.37), (0, -0.47, 0.42)],
                 [0.112, 0.108, 0.098, 0.09, 0.085], sides=22),
         # broad, flat skull
-        nh.uv_ellipsoid((0, -0.50, 0.448), (0.103, 0.105, 0.066), segments=24, rings=14),
+        nh.uv_ellipsoid((0, -0.50, 0.446), (0.112, 0.105, 0.062), segments=24, rings=14),
         # muzzle, whisker pads and chin
-        nh.uv_ellipsoid((0, -0.585, 0.437), (0.06, 0.065, 0.044), segments=20, rings=12),
+        nh.uv_ellipsoid((0, -0.585, 0.436), (0.067, 0.065, 0.042), segments=20, rings=12),
         nh.uv_ellipsoid((0, -0.565, 0.398), (0.045, 0.05, 0.03), segments=16, rings=10),
     ]
     for sx in (1, -1):
@@ -179,15 +183,16 @@ def details(surf):
     out = []
     # nose pad: broad dark pad with two nostril slits
     base, nrm = surf.snap((0, -0.655, 0.452))
-    out.append((oriented(nh.uv_ellipsoid((0, 0, 0), (0.024, 0.015, 0.008), segments=14, rings=8), nrm, base - nrm * 0.002), NOSE))
+    out.append((oriented(nh.uv_ellipsoid((0, 0, 0), (0.029, 0.018, 0.011), segments=14, rings=8), nrm, base - nrm * 0.002), NOSE))
     for sx in (1, -1):
         p, n = surf.snap((sx * 0.011, -0.665, 0.448))
         out.append((oriented(nh.uv_ellipsoid((0, 0, 0), (0.006, 0.0035, 0.004), segments=8, rings=5),
                              n, p + n * 0.007, spin=math.radians(sx * 30)), (0.0, 0.0, 0.0)))
     for sx in (1, -1):
         # eyes
-        p, n = surf.snap((sx * 0.055, -0.575, 0.478))
-        out.append((nh.ellipsoid(p - n * 0.004, (0.011, 0.011, 0.011), subdivisions=2), EYE))
+        # eyes: round, a little prominent, on the upper side of the head looking forward-out (photos)
+        p, n = surf.snap((sx * 0.062, -0.585, 0.468))
+        out.append((nh.ellipsoid(p - n * 0.005, (0.0135, 0.0135, 0.0135), subdivisions=2), EYE))
         # small round ears, set low and back
         p, n = surf.snap((sx * 0.095, -0.455, 0.49))
         ear = nh.uv_ellipsoid((0, 0, 0), (0.02, 0.008, 0.017), segments=12, rings=8)

@@ -94,3 +94,9 @@ skulls: holotype and O. leptodon MNHN SAO 202 photos)
   (one mass instead of a separate stub), geometric fold displacement on the jowls, paler whisker
   pad with vibrissa pits and a mouth crease, rimmed eyes (r 0.012 L) moved down to the
   cranium/muzzle junction, face mottling reduced. Face scores 2 front and side.
+
+## Model review 2026-12-28 (b22), 2 rounds
+Refs (en.wikipedia media list, Commons): Odobenocetops_range_of_motion (side silhouettes: swimming/foraging/flexed - body plan), Odobenocetops_BW (Tamura restoration, two animals, side/three-quarter), Odobenocetops.jpg (Parrish drawing, front-quarter), O. peruvianus female skull (MNHN, front-quarter), tusks (Cerro Ballena), walrus/narwhal/beluga photos for soft tissue.
+Findings: the "skin" normal map plus mottling read as bark-like lumpy hide (toothed-whale skin is smooth); a pinched neck crease made the head read as a helmet set on the body (silhouettes: thick neck, smooth transition); chest a little shallow vs the silhouettes.
+Changes: quality.json detail skin -> none (smooth); neck station widened (0.096/0.090/0.090 -> 0.101/0.096/0.094); chest/belly stations 0.24-0.48 deepened ~7-10 % below. 17276 tris unchanged. Tusk kept at ~0.16 L (O. peruvianus male; the long-tusked silhouettes are O. leptodon).
+Unverified in-game.

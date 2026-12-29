@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_sabretooth as st  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
@@ -45,7 +46,7 @@ SPOT = (0.05, 0.04, 0.03)
 NOSE = (0.12, 0.09, 0.08)
 EYE = (0.72, 0.52, 0.18)
 
-VOXEL = 0.0205
+VOXEL = 0.0235   # a little coarser than r0 to pay for the spot discs
 HEAD_VOXEL = 0.0088
 MAX_TRIS = 19000
 
@@ -274,7 +275,7 @@ class Painter:
         if td < 0.065 and p.y > TAIL_ROOT.y - 0.01:
             # spots on the base two thirds, then 5 black rings and a white tip
             if tt < 0.62:
-                c = nh.lerp(c, SPOT, spots(p, 16.0, 0.30))
+                c = nh.lerp(c, SPOT, _FACE_SPOT[0] if _FACE_SPOT[0] is not None else spots(p, 16.0, 0.30))
             elif tt < 0.93:
                 ring = 0.5 + 0.5 * math.cos((tt - 0.62) / 0.31 * 5 * math.tau)
                 c = nh.lerp(c, SPOT, nh.smoothstep(0.35, 0.6, ring))
@@ -310,7 +311,7 @@ class Painter:
             return c
         if p.z > 0.06:
             # solid round black spots everywhere else, fewer and fainter on the white belly
-            sp = spots(p, 16.0, 0.44)
+            sp = _FACE_SPOT[0] if _FACE_SPOT[0] is not None else spots(p, 18.5, 0.40)
             c = nh.lerp(c, SPOT, sp * (1.0 - 0.75 * white))
         return c
 
@@ -367,6 +368,70 @@ def details(mb, surf, eyes, normals):
                (0.22, 0.20, 0.18), alpha=nh.HORN_ALPHA)
 
 
+_FACE_SPOT = [None]   # set per face by paint_faces: 1 inside a spot, 0 outside, None = per-vertex spots
+
+
+def _no_spots(paint, co, n):
+    _FACE_SPOT[0] = 0.0
+    c = paint(co, n)
+    _FACE_SPOT[0] = None
+    return c
+
+
+def spot_decals(bm, paint, surf, spacing=0.037, seed=11, ymin=None):
+    """Solid round black spots (living cheetah: ~2000 spots 2-4 cm across, evenly spread) as
+    thin discs laid on the body: a jittered Poisson spread over the body vertices, skipping the
+    white belly and inner legs, the paws and the ringed end of the tail. Each disc's rim is
+    snapped to the surface so it hugs the legs and flanks."""
+    import random
+    rnd = random.Random(seed)
+    verts = list(bm.verts)
+    rnd.shuffle(verts)
+    grid, out = {}, []
+    cell = spacing
+    for v in verts:
+        p, n = v.co.copy(), v.normal.copy()
+        if p.z < 0.07 or (ymin is not None and p.y < ymin):
+            continue
+        td, tt = paint.tail_param(p)
+        if td < 0.065 and p.y > TAIL_ROOT.y - 0.01 and tt >= 0.60:
+            continue
+        c = _no_spots(paint, p, n)
+        whiteness = sum(c) / 3.0
+        if whiteness > 0.55 and rnd.random() < 0.8:      # few, small spots on the white underside
+            continue
+        k = (int(p.x // cell), int(p.y // cell), int(p.z // cell))
+        near = [q for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
+                for q in grid.get((k[0] + dx, k[1] + dy, k[2] + dz), ())]
+        sp = spacing * (0.85 + 0.3 * rnd.random())
+        if any((q - p).length < sp for q in near):
+            continue
+        grid.setdefault(k, []).append(p)
+        r = 0.0095 + 0.006 * rnd.random()
+        if whiteness > 0.55:
+            r *= 0.7
+        t1 = n.orthogonal().normalized()
+        t2 = n.cross(t1).normalized()
+        dbm = bmesh.new()
+        centre = dbm.verts.new(p + n * 0.0016)
+        ring = []
+        m = 8
+        for i in range(m):
+            a = i / m * math.tau
+            rr = r * (1.0 + 0.10 * math.sin(3 * a + seed) * rnd.random())
+            q = p + (t1 * math.cos(a) + t2 * math.sin(a)) * rr
+            loc, nn, _i, _d = surf.tree.find_nearest(q)
+            ring.append(dbm.verts.new(loc + nn * 0.0009 if loc is not None else q))
+        for i in range(m):
+            dbm.faces.new([centre, ring[i], ring[(i + 1) % m]])
+        bmesh.ops.recalc_face_normals(dbm, faces=dbm.faces)
+        if dbm.faces[0].normal.dot(n) < 0:
+            bmesh.ops.reverse_faces(dbm, faces=dbm.faces)
+        out.append(dbm)
+    print(f"{NAME}: {len(out)} spot decals")
+    return out
+
+
 def build():
     CLAWS.clear()
     b = nh.MeshBuilder()
@@ -395,8 +460,15 @@ def build():
     eyes, normals = find_eyes(hsurf)
     belly, _n = surf.hit((0, 0.0, 0.0), (0, 0, 1))
     paint = Painter(tail_pts, eyes, tear_lines(hsurf, eyes))
+    # crisp round spots: small surface-hugging discs (vertex colours on the voxel grid drew the
+    # spots as blurry squares, and a contour cut at this density gave jagged shards)
+    decals = spot_decals(fused, paint, surf)
+    # and down the neck stub of the finer head shell (the head itself keeps its painted small spots)
+    decals += spot_decals(fhead, paint, hsurf, spacing=0.034, seed=5, ymin=HEAD_C.y + 0.09)
     mb = nh.MeshBuilder()
-    mb.add(fused, color=paint)
+    mb.add(fused, color=lambda co, n: _no_spots(paint, co, n))
+    for d in decals:
+        mb.add(d, SPOT)
     mb.add(fhead, color=paint)
     details(mb, hsurf, eyes, normals)
     obj = mb.to_object(NAME)

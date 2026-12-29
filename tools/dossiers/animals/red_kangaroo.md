@@ -23,3 +23,17 @@
 - **r3**: ears tilted back (the shear had tipped them forward); neck thickened; nose pad smaller and only at the tip.
 - **r4** (16,944 tris): coat less orange (0.66,0.30,0.15 → 0.62,0.36,0.22). Remaining: tail still a little short (~0.65 of head-body), thighs still a little ball-like from the front. Unverified in-game.
 - **Female form (2026-12-17, "every form" rule)**: the doe differs strongly: about 0.95 m head-body vs 1.4 m for big males and about a third of the weight. She is often blue-grey (the "blue flier"), with slim forearms and no muscular chest. References: Commons CSIRO 1878 (female cleaning her pouch), the male-and-female pair photo (refs/01) and a grey doe side view (refs/04). Added `--female` to kangaroo.py: KangarooFemale, scaled 0.74 against the male, coat (0.56,0.56,0.58), and chest and forearm bulk ×0.75. 16,942 tris. Exported, and `femaleModel` was added in species.json. Joeys in the pouch are not modelled (not a separate member).
+
+## Re-audit 2026-12-28 (batch 18)
+- Refs: iNaturalist research-grade Osphranter rufus (16 photos: inat_331789237 SIDE with tail, inat_244527103 male FRONT
+  face, inat_53251710 3-4, inat_39739125 hopping side), Wikipedia media list (Rotes Riesenkaenguru Zoo Dresden FACE 3-4,
+  Female Red Kangaroo side, MWNH skull). No top view (inferred).
+- Found: long thin neck tube (radius 0.084 over 0.24 m) under a small head - read giraffe-like; muzzle front narrow
+  (tip half-width 0.040), nose pad small; tail ~0.65 of head-body vs ~0.85-0.9 in side photos; cream front band too wide
+  (pectoral shells painted cream); narrow face from the front.
+- Changes: shoulders raised (0.73 -> 0.76, 0.84 -> 0.88) and the neck thickened (0.084 -> 0.098/0.086) so it is short and
+  deep; muzzle front 0.040/0.045 -> 0.046/0.048, nose pad 0.030x0.022 -> 0.037x0.028; cheeks broader (x 0.058 -> 0.064);
+  eye slightly larger; arms +3 cm with the shoulders; tail lengthened (tip y 1.05 -> 1.14); cream limited to the mid-chest
+  and belly. Female (KangarooFemale, same script) rebuilt too. Tris 16.9k (same).
+- Left: the pose is a low resting sit (hips near the ground); the alert stand in most photos has the hips higher and the
+  shanks showing. Would need the legs and torso re-posed. Verdict improved.

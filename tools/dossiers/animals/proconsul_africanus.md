@@ -68,3 +68,14 @@
   bridge, muzzle, lips, mandible + ramus, cheek fill, cupped ears with rolled rim; orbits carved after the fuse
   (eyes sit in sockets, visible in profile); mouth slit and nostrils on the surface. Fine remesh (voxel 0.0042)
   with the body decimated harder than the head (custom fuse in the script); body unchanged. Tris 11286 -> 13718.
+
+## Re-audit 2026-12-28 (model-iterate, 3 rounds)
+- References (Wikipedia media list): life restoration (side, on a branch), Zurich skeleton reconstitution (lateral),
+  AMNH skull (three-quarter front), Manchester Museum Proconsul skull (front); chimpanzee faces (iNaturalist
+  research-grade, front + three-quarter) as the face analogue.
+- Scores: proportions 2 (pronograde, legs a little longer than arms, level back, no tail), face 2 (flat ape face,
+  forward orbits under a light brow, projecting muzzle, nostrils, lips), anatomy 1 -> 2: hands and feet had been
+  smoothed into flat slabs - head_weight() now also protects everything below z 0.035 from the body smoothing and
+  decimation, so the fingers, the set-apart thumb and big toe read; buttocks rounded (no flat tube cap).
+- LOD0 13.7k -> 16.4k tris (MAX_TRIS 12800 -> 15500 so the trunk is not decimated harder for the finer hands).
+- Still differs: trunk slightly faceted from the weighted decimation; coat colour inferred.

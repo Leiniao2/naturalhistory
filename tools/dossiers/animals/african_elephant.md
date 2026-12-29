@@ -49,3 +49,17 @@ Herbivore (grazer/browser), savanna, woodland, semi-desert. Ear flapping for coo
 Face photos: front bull close-up (Commons "Elephant portrait, Etosha National Park, Namibia"), side profile (Commons "Elephant Profile"), eye close-up (Commons "Elephant in Sauvti (close up) - Botswana"), front/three-quarter bulls (Commons "African Bush Elephant (cropped)", "African Bull elephant walking towards camera in August 2013").
 Landmarks: forehead nearly vertical with two low bosses, running without a step into a wide, flat-fronted trunk root (trunk at the tusk lips ~40% of head width at the eyes); eyes small (~4 cm), on the head side ~45-50% down from crown to lip, at the level where the trunk root narrows, just behind the face plane, under a heavy wrinkled upper lid with a dark tear streak; temporal hollow above and behind the eye; ear root directly behind it, the ear top at crown level and the lobe to the belly line; tusks leave fleshy sheaths beside the trunk root, under the lip; short pointed lower lip.
 Old model: trunk began as a cylinder cap stuck on the face (a ledge at eye level), bead eyes on the surface, a domed ball cranium, a big cheek ball, no temporal hollow. New model (loxodonta_africana.py head/carve_face/eyes): all of the above in the geometry; eyes snapped onto the fused skin and sunk into carved sockets; the face is spared from decimation. Front and side face now score 2.
+
+## Re-audit 2026-12-28 (b20, 2 rounds)
+- Refs: iNaturalist research-grade bush-elephant bulls (side grazing, trunk hanging to the ground; walking
+  three-quarter; walking front-quarter bull with long tusks); note the iNat Loxodonta africana set also contains forest
+  elephants, not used.
+- Main error: the trunk was held out like a pole at knee height ahead of the face (a pose chosen earlier only to
+  stretch the longest side to 650 cm). In every bull photo the trunk hangs almost straight down to the ground. Trunk
+  now leaves the face steeply, falls in front of the forelegs and curls a little forward just above the ground (tip
+  y -1.86 -> -1.40, z 0.49 -> 0.16; same length and ring detail). Ear outside darkened to the body grey-brown (was a
+  pale pinkish panel). 19878 tris unchanged.
+- Size consequence (not changed in data): longest side 2.95 -> 2.51 (tusk tip to tail), H/L 0.533 -> 0.625, so at
+  sizeCm 650 the shoulder draws ~3.7 m (big bull; typical 3.0-3.4, record 3.96; description says "up to 4 m").
+  If a typical bull is wanted, sizeCm ~570 would match; left for the user since sizeCm also feeds combat stats.
+- Face unchanged (already scored 2 vs bull face photos). Unverified in-game.

@@ -87,3 +87,17 @@
 - New: head lofted from 40 cross-sections (HEAD_PROFILE in the script) with forehead plate, masseters, nostril
   wings, chin and lip; cupped pointed ears; nostril slits; muzzle/nose/mouth-line paint; head pitch 62 -> 54 deg
   (photos ~40-55 deg). The builder's own head is shrunk inside the loft. Face front 2, side 2. LOD0 12.2k -> 13.0k.
+
+## Re-audit 2026-12-28 (legs and body)
+- Refs re-fetched: iNaturalist research-grade Przewalski's horse (obs 120929851 side pair, 319316024 three-quarter,
+  196654643 side head, 193938581 front face); Commons Hipparion NNHM mount, MNHN Paris mount (side), Hipparion sp. slab.
+- Scores before: proportions 1 (trunk shallow: chest depth ~0.33 of withers vs ~0.43 on the mounts/photos), silhouette 1
+  (builder legs = ellipsoid muscle blobs on sticks, lumpy forearm and gaskin), anatomy 2, face 1 (narrow jowl, square
+  mane slab at the poll).
+- Fixes: own lofted horse legs in the script (elliptic sections): elbow at chest floor, knee 0.57 zt, hock 0.68 zt
+  behind the hoof with point of hock, stifle at the flank fold, fetlock 0.20 zt with knob, sloping pastern, flared hoof,
+  side toes hung behind each fetlock; deep thigh/buttock mass; trunk girth (0.21,0.26)->(0.24,0.29) with leg_f 0.70->0.66
+  (withers height unchanged); neck radius 0.20/0.12 -> 0.23/0.145, fuller mane tapering at both ends; jowl half-width
+  0.21->0.235 and depth 0.27->0.295, masseters moved out; wider nostril wings, bigger nostrils, darker nose only at tip.
+- mapHip 0.42 -> 0.39 (belly 0.643 / height 1.656). Longest side = body length (2.18 vs height 1.66).
+- Left: eyes still read slightly bead-like under a lid ridge; faint crease where the thigh meets the flank.

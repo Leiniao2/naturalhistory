@@ -63,3 +63,15 @@ Sources: Paris MNHN mount side ("Glyptodon-1.jpg"), Commons "Glyptodon clavipes 
 - Old model: an egg-shaped head of 4 ellipsoids with a thin cap; from the front two bead eyes on the face front (read as a cartoon face); no shield edge, no cheek flare, no mouth or nose.
 - New (species script, own fuse at voxel 0.008, 3.6k tris): lofted head 0.36 long, depth 0.34 at the jaw; roof half-width 0.066->0.112, jaw/cheek half-width 0.066->0.155; flat thick shield (half-width up to 0.128, osteoderm relief, overhangs as a brow); eyes r 0.018 high under the shield edge at 0.31 of the head length; nose pad with two oblique slit nostrils; dark lip seam low round the snout to a corner under the eye; deep rounded jaw angle; small cupped ears behind the shield. Head set 0.05 further back under the front notch. Body fuse 13000 -> 9700 tris to stay at ~20k LOD0.
 - Score: face 2 front and side against the skull outline/photo and the restorations.
+
+## Re-audit 2026-12-28 (armour)
+- Refs re-fetched (Commons): "Glyptodon-1.jpg" (Paris mount, side), "Représentation Glyptodon clavipes.jpg"
+  (three-quarter), "Glyptodon clavipes 01.jpg" (carapace + skeleton side), "Em - Glyptodon clavipes 4" (jaw).
+- Before: the carapace armour was per-vertex voronoi noise on a decimated fused body, which read as blotchy
+  camouflage mottling, not osteoderms (surface 0, refinement 1).
+- Fix: carapace geometry factored into shell_point(n); the visible armour is now rosette_shell(): the dual of a
+  subdivision-4 icosphere mapped onto the shell, ~1800 hexagonal osteoderms (~4 cm, ~45 along the dome) each a
+  fan with a raised pale centre and sunk dark seams (the rosettes on every mount); the fused body under it is
+  shrunk 1.5 % and painted seam-dark, its emboss kept only on the tail. Fused body budget 9700 -> 4200.
+  Shape, head and limbs unchanged. Real osteoderms are a little smaller (~60 along the mount); kept at ~45 for the budget.
+- LOD0 20036 -> 17236 tris.

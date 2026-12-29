@@ -24,6 +24,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_sabretooth as st  # noqa: E402
+import machairodus_aphanistus as mach  # noqa: E402  (cat body helpers; importing applies none of its overrides)
+
+# Continuous cat limbs and trunk (rounded elbow / stifle / hock, compact paws, no withers hump) and the finer
+# head remesh with a smoother body, shared with machairodus_aphanistus.py (2026-12-28 rework).
+mach.install_cat_body(st)
+st.build = mach._build
 
 SPEC = st.Spec(
     name="SmilodonPopulator",
@@ -128,6 +134,13 @@ def _face_closeups():
     target = st.Layout(SPEC).h(0, -0.10, -0.08)
     for tag, az, el in (("front", 0, 4), ("side", -90, 2)):
         st.closeup(out.with_name(out.stem + f"_face_{tag}.png"), target, 1.05 * SPEC.head, az, el)
+
+
+# the cat_torso from machairodus_aphanistus already gives one continuous trunk; the extra barrel tube above
+# left flat-capped ridges once the body is smoothed, so the plain cat torso is used
+st.torso = mach.cat_torso
+mach.BODY_SMOOTH = 1.6   # a heavier, more muscular cat than Machairodus: smooth less
+st.Painter = mach._Painter   # face paint: thin lip seam (not a dark band reading as an open mouth), eye rings, pale pads/chin
 
 
 if __name__ == "__main__":

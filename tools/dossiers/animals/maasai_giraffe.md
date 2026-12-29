@@ -72,3 +72,21 @@
   lines, a median boss, thick fused V ossicones with bristly black tufts, cupped leaf ears, slit nostrils and a mouth
   line snapped to the surface, face colour pattern as above; the head is fused finer (voxel 0.0045) and decimated
   separately (~4.6k tris). Upper neck made 20% narrower sideways (the neck is deeper than wide) where it meets the head.
+
+## Re-audit 2026-12-28
+- Refs: iNaturalist research-grade Giraffa tippelskirchi: obs 346591596 (side, walking), 154740030 (three-quarter),
+  258700288 (head, side/three-quarter, bull with bald ossicone knobs), 231970488 (heads, three-quarter), 9063880
+  (side, browsing). No clean head-on face photo in the batch; front face judged on 231970488 and earlier dossier refs.
+- Before: coat blotchy/camouflage (too few, fragmented patches, thick broken lines); ossicones 0.40 L long and thick
+  with black bristle balls; eyes 0.14 L black ovals bulging past the head; muzzle a thin tapering tube (depth ~0.26 L);
+  big dark nose disc with black nostril balls.
+- Fixes: patch scale 10.5 -> 13.5 (~9-10 patches along the trunk as in the photos), finer warp 0.16 -> 0.09, line
+  width 0.09 -> 0.11 so the cream network stays connected at the triangle size, less per-patch tone variation, warmer
+  cream (0.89,0.75,0.53); ossicones 0.40 -> 0.25 L, base r 0.17 -> 0.13 L, worn dark-brown knob, no bristles;
+  orbit/lid pulled in (0.17 -> 0.15 L), eye 0.144 -> 0.112 L long; muzzle rows 0.45-0.995 deepened ~25%
+  (depth at 0.85: 0.264 -> 0.328 L), deep chin and straight lower jaw; nostrils slits; dark nose patch smaller;
+  ears 0.46 -> 0.37 L, swept further back, coat-coloured backs; mouth line lowered.
+- Size: the model's longest side is its HEIGHT (1.88 vs length 1.36), so the game's MeshSpan makes sizeCm 420 the
+  standing height (body length ~3.0 m). A bull stands 4.6-5.7 m; sizeCm left for the user (open question).
+- Left: per-face painted coat shows triangle jaggies close up; forehead plain orange-tan vs spotted pale face in
+  some bulls.

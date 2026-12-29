@@ -45,3 +45,16 @@ Browser of tough leaves in coastal swamp forests (Fayum).
 
 ## Model log
 - 2026-12-14 face pass: eyes set in orbits with lids under a brow (were beads), side nostrils, bulbous upper lip + lower lip, deep cheeks, mouth line, cupped ears raised out of the shoulder mass; muzzle shorter/deeper (snout .8 -> .72, tilt 14 -> 22); face 0/1 -> 2
+- 2026-12-28 re-audit (b24). Refs (Wikipedia article images): Arsinoitherium_by_Anton
+  (M. Anton life restoration, side: tall pillar legs, short deep trunk, head carried low, horns
+  rising forward-up ~30-40 deg), Arsinoitherium_zitteli (mounted skeleton, three-quarter),
+  Abel 1919 skeletal (side), Abel 1912 skull photo (three-quarter: two huge conical horns side
+  by side, fused at the root, slightly divergent; small frontal knobs behind), Andrews 1906 skull
+  plate (front-oblique), Arsinoitherium_giganteum (teeth plate). r0 scores: silhouette 0 (lumpy
+  balls-and-tubes body), anatomy 1 (horns thin and too upright), face 1.
+  Rebuilt on embolotherium_andrewsi.build_bronto (ceratotherium_simum.build_rhino) with parts:
+  two lofted horn cones (root r 0.13 -> tip 0.012, 0.60 long ~ skull length, 36 deg above the
+  horizontal with a slight upward sweep, nearly parallel, fused root), blunt frontal knobs; short
+  deep trunk on tall legs (belly 0.693 / height 1.465 = 0.47), big deep skull 0.60 pitched 36 deg.
+  Tris 19127 -> 17371.
+- Data: mapHip 0.36 -> 0.47 (measured). Unverified in-game.

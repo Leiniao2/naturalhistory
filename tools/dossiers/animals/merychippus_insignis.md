@@ -76,3 +76,14 @@
   nostril wings, dark flat comma nostrils set wide, chin and upper lip, mouth line; pale mealy muzzle with
   dark grey nose; cupped pointed upright ears; short mane brush between the ears (no forelock).
   Head pitch 60 -> 58 deg. Front and side face now read as a wild equid (face 2).
+
+## Re-audit 2026-12-28 (legs, body, face)
+- Refs: Commons "Merychippus skeletal reconstruction.png" (side), "Merychippus 01.JPG" (skull, mount, feet);
+  iNaturalist Przewalski's horse face side (obs 196654643) and front (obs 193938581) as living proxy.
+- Before: builder blob legs (lumpy forearm/gaskin), thin neck, narrow jowl, square mane end; proportions 1,
+  silhouette 1, face 1.
+- Fixes: uses the lofted horse legs and build of hipparion_mediterraneum.py (knee/hock/fetlock landmarks, point of
+  hock, sloping pastern, flared hoof, side toes behind each fetlock); chest depth girth z 0.23->0.25 with leg_f
+  0.68->0.66 (skeleton: deep rib cage); neck 0.18/0.11 -> 0.21/0.135; jowl 0.21->0.235 wide, 0.27->0.295 deep,
+  masseters out; wider nostril wings; mane tapered at both ends, rounder poll tuft.
+- mapHip 0.44 -> 0.42 (belly 0.645 / height 1.525). Longest side = body length (2.05 vs 1.53).

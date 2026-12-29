@@ -156,22 +156,22 @@ def bison_head(b, L):
         b.add(nh.ellipsoid(L.h(t, sd, u), (rx, ra, ru), subdivisions=sub, rotation=R), col)
 
     # bonnet: the main cap of wool over poll and forehead, between and around the horn roots
-    ell(0.12, 0, 0.16, 0.185, 0.125, 0.150)
+    ell(0.12, 0, 0.16, 0.225, 0.14, 0.170)   # (face photos: the woolly head is nearly as wide as the horn bases)
     # forelock: hangs down the forehead to between the eyes, standing proud of the face
-    ell(0.35, 0, 0.30, 0.085, 0.11, 0.075)
+    ell(0.36, 0, 0.30, 0.12, 0.13, 0.09)
     # crown wool behind the horns, so the bonnet runs into the neck mane without a step
     ell(0.02, 0, 0.02, 0.17, 0.14, 0.17)
     # woolly jowls behind and below the eyes, widening the upper face
     for sx in (-1, 1):
-        ell(0.40, sx * 0.20, -0.32, 0.05, 0.12, 0.09)
-        ell(0.26, sx * 0.28, -0.24, 0.05, 0.09, 0.09)
+        ell(0.42, sx * 0.20, -0.30, 0.075, 0.13, 0.11)
+        ell(0.26, sx * 0.29, -0.22, 0.08, 0.10, 0.11)
         # orbits: the eyes sit on low bulges at the widest point of the face, under the bonnet's edge
         ell(0.46, sx * 0.24, 0.09, 0.035, 0.05, 0.045)
     # face below the eyes: a broad, flat-fronted bridge narrowing to the muzzle
-    ell(0.60, 0, 0.10, 0.090, 0.20, 0.075)
-    ell(0.80, 0, 0.05, 0.068, 0.12, 0.075)
+    ell(0.60, 0, 0.10, 0.15, 0.20, 0.085)    # broad face (head-on photo: face at the eyes ~0.52 of bonnet height)
+    ell(0.80, 0, 0.05, 0.12, 0.12, 0.080)
     # bare muzzle: a deep, rounded nose pad with the upper lip under it, the chin behind
-    ell(0.95, 0, 0.02, 0.078, 0.07, 0.080, MUZZLE)
+    ell(0.95, 0, 0.02, 0.115, 0.07, 0.085, MUZZLE)   # broad bare muzzle
     ell(0.98, 0, -0.10, 0.052, 0.045, 0.040, MUZZLE)
     ell(0.90, 0, -0.20, 0.045, 0.07, 0.045)
     # ears: small leaves sticking out sideways and down from the wool under the horns
@@ -182,15 +182,16 @@ def bison_head(b, L):
         b.add(nh.tube([tuple(base), tuple(base.lerp(tip, 0.5)), tuple(tip)], [e * 0.34, e * 0.30, e * 0.08],
                       sides=8, scale_xy=(0.45, 1.0)), DARK)
     # lower jaw: a straight, deep jaw line under the face, so the profile has no notch behind the chin
-    ell(0.62, 0, -0.26, 0.075, 0.20, 0.07)
+    ell(0.62, 0, -0.26, 0.11, 0.20, 0.08)
     # beard: hangs from under the jaw and chin, longest just behind the chin, running back into the
     # throat hair
     chin = Vector(L.h(0.80, 0, -0.30))
     back = -L.F
     for i in range(6):
         k = i / 5
-        p = chin + back * (0.30 * k) + Vector((0, 0, -0.10 - 0.04 * math.sin(k * math.pi)))
-        b.add(nh.ellipsoid(tuple(p), (0.045 - 0.008 * k, 0.07, 0.12 - 0.02 * k), subdivisions=3), DARK)
+        # (head-on photo: a long, broad goatee-like beard, ~0.4 of the face width, hanging well below the chin)
+        p = chin + back * (0.30 * k) + Vector((0, 0, -0.14 - 0.05 * math.sin(k * math.pi)))
+        b.add(nh.ellipsoid(tuple(p), (0.075 - 0.012 * k, 0.075, 0.16 - 0.03 * k), subdivisions=3), DARK)
 
 def coat(co, n, c, s):
     """Colour by region: the dark head, beard and leg hair, the tawny cape ending in a clear
@@ -233,7 +234,7 @@ def nose(mb, L, surf, size=0.022, col=(0.02, 0.015, 0.015)):
     """The two nostrils: dark, slanting commas on the front corners of the broad nose pad."""
     R = head_frame(L)
     for sx in (-1, 1):
-        p, n = surf.hit(L.h(0.80, sx * 0.055, 0.02), L.F + L.U * 0.25 + Vector((sx * 0.25, 0, 0)))
+        p, n = surf.hit(L.h(0.80, sx * 0.075, 0.02), L.F + L.U * 0.25 + Vector((sx * 0.25, 0, 0)))
         rot = R @ Matrix.Rotation(sx * 0.45, 3, 'Z')
         mb.add(nh.ellipsoid(tuple(p - n * size * 0.35), (size * 0.55, size * 0.6, size * 1.15), subdivisions=2,
                             rotation=rot), col)
@@ -244,12 +245,13 @@ def nose(mb, L, surf, size=0.022, col=(0.02, 0.015, 0.015)):
 
 SPEC = q.Spec(
     name="BisonPriscus",
-    leg_f=0.54, leg_h=0.53, length=1.20, girth=(0.26, 0.29), belly=1.04,
+    # longer legs (Steppe Bison mount, plains bison side photos: belly ~0.33 of withers height; r0 0.21)
+    leg_f=0.76, leg_h=0.74, length=1.20, girth=(0.26, 0.28), belly=1.0,
     hump=0.0,
     leg_r=(0.082, 0.062), leg_taper=0.70, foot="hoof", foot_r=1.1, stride=0.12,
     neck_len=0.22, neck_angle=-22, neck_r=(0.25, 0.23),
-    head_len=0.40, head_r=(0.16, 0.17), snout_r=(0.07, 0.085), head_pitch=60, cranium=1.0,
-    eye_t=0.46, eye_u=0.22, eye_r=0.028,
+    head_len=0.40, head_r=(0.16, 0.17), snout_r=(0.105, 0.09), head_pitch=60, cranium=1.0,
+    eye_t=0.46, eye_u=0.22, eye_r=0.032,
     ears="none", ear_size=0.045, mane=0.0, beard=0.0,
     tail_len=0.42, tail_r=0.028, tail_tuft=0.05, tail_droop=0.95,
     horns=[dict(t=0.17, s=sx * 0.36, u=0.02, len=0.56, r=0.066, tip=0.008, dir=(sx * 1, -0.15, -0.40),

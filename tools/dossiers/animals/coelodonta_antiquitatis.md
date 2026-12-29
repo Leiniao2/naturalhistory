@@ -61,3 +61,12 @@ and sculpted before a weighted decimate (head ~5k tris): almond eye (r 0.021) in
 with a lid bag, comma nostrils on the muzzle corners, the lip line, nose wrinkles, the jaw crease, skin bosses round
 both horn roots, shaggy locks on the jowls/cheeks (face, eyes and muzzle kept crisp), pointed cupped ears.
 Body unchanged. LOD0 19832 -> 18918 tris. Unverified in-game (editor had not reimported).
+
+## Round 2026-12-28 (batch re-audit, 2 rounds)
+Refs viewed this round: Commons "Coelodonta antiquitatis by Benjamin Langlois.jpg" (side), "Coelodonta antiquitatis
+Crane.jpg" (skull with both horn sheaths, side), Dzierżno and Paris skeleton mounts, Antón "Ice age fauna of northern
+Spain" (3/4), NHM London model; Sumatran rhino iNaturalist obs 89274880 (side, closest living relative).
+- Frontal horn too small (0.22 vs nasal 0.76; Crane skull ~0.5, Langlois ~0.3 of the nasal horn): len 0.22 -> 0.31,
+  base 0.065 -> 0.08, a little straighter.
+- Coat displacement shag 0.03 -> 0.02: the long locks dripped like melted wax; silhouette still shaggy with fringe.
+Proportions (height/length 0.458), nasal horn, hump and low head carriage re-checked against Langlois and mounts: OK.

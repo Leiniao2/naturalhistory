@@ -35,7 +35,8 @@ import nh_neo_quad as q  # noqa: E402
 # face widest over the furred cheeks, small forward-set eyes at the corners of a flat forehead, a clear
 # stop, a short boxy-but-rounded muzzle ~0.5 of the cheek width and a big black nose pad.
 HEAD = [
-    (-0.12, 0.40, -0.40, 0.46),
+    (-0.30, 0.10, -0.16, 0.16),   # the occiput tapers into the neck (a flat back cap read as a box on the withers)
+    (-0.10, 0.30, -0.36, 0.38),   # small rounded occiput (a big flat cap stuck up behind the low-carried head)
     (0.04, 0.52, -0.53, 0.58),
     (0.22, 0.54, -0.57, 0.64),
     (0.40, 0.52, -0.56, 0.64),
@@ -98,7 +99,7 @@ def head(b, L):
             a = k / sides * math.tau
             cx, z = math.cos(a), math.sin(a)
             if z > 0:   # broad, flat forehead and muzzle bridge (superellipse)
-                e = 2.0 / (3.2 - 0.5 * nh.smoothstep(0.55, 0.75, t))
+                e = 2.0 / (2.55 - 0.3 * nh.smoothstep(0.55, 0.75, t))   # domed, not a flat box (front photos)
                 cx = math.copysign(abs(cx) ** e, cx)
                 z = abs(z) ** e
             ww = w * (1.0 - narrow * max(0.0, -z))
@@ -115,6 +116,12 @@ def head(b, L):
     bm.faces.new(rings[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     b.add(bm, q.colour_of(s, q.COAT))
+    # a smooth egg over the short, fat neck tube: with the head carried low the tube's flat rim stood
+    # up above the withers as a box
+    n0, n1 = L.neck0, L.head0
+    mid = n0.lerp(n1, 0.2)
+    b.add(nh.ellipsoid(tuple(mid), (s.neck_r[0] * 0.9, (n1 - n0).length * 0.5 + s.neck_r[0] * 0.45,
+                                    s.neck_r[0] * 0.98), subdivisions=3), q.colour_of(s, q.COAT))
 
 
 def _head_tu(co, s):
@@ -254,12 +261,15 @@ q.details, q.set_eye = _details, _set_eye
 
 SPEC = q.Spec(
     name="ArctodusSimus",
-    leg_f=0.44, leg_h=0.36, length=0.82, girth=(0.27, 0.28), belly=1.08,
-    hump=0.30, hump_y=-0.30,
-    leg_r=(0.105, 0.115), leg_taper=0.78, foot="plantigrade", foot_r=1.0, stride=0.14,
-    neck_len=0.17, neck_angle=18, neck_r=(0.26, 0.21),
-    head_len=0.30, head_r=(0.07, 0.07), snout_r=(0.03, 0.03), head_pitch=20, jaw=0.0, cranium=1.0,
-    eye_t=0.50, eye_u=0.60, eye_r=0.026,
+    # long-legged (De la Rosa restoration + FMNH P 24880 skeletal: chest bottom ~0.47 and flank ~0.45 of
+    # the shoulder / hip height); r0 had stubby, thick legs under a sagging belly
+    leg_f=0.64, leg_h=0.56, length=0.82, girth=(0.31, 0.27), belly=1.0,   # broad bear trunk (top/front)
+    hump=0.12, hump_y=-0.36,
+    leg_r=(0.092, 0.100), leg_taper=0.78, foot="plantigrade", foot_r=1.0, stride=0.14,
+    neck_len=0.17, neck_angle=6,   # head carried low, below the hump (restoration)
+    neck_r=(0.20, 0.19),
+    head_len=0.30, head_r=(0.07, 0.07), snout_r=(0.03, 0.03), head_pitch=24, jaw=0.0, cranium=1.0,
+    eye_t=0.53, eye_u=0.48, eye_r=0.030,
     ears="none",
     tail_len=0.06, tail_r=0.04, tail_droop=0.9,
     coat=(0.20, 0.145, 0.10), dark=(0.11, 0.08, 0.055), pale=(0.42, 0.33, 0.23), countershade=0.45,

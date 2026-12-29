@@ -56,3 +56,11 @@
 - Refs: front = common wombat, Maria Island (Wikimedia, CC BY-SA 3.0) and "A beautiful Face, Australia Zoo" (CC BY-SA 2.0); side = Schouten's restoration (Black et al. 2012 Fig. 2) and a juvenile common wombat, Maria Island (CC BY-SA 4.0); skulls as in section 10.
 - Landmarks: deep head with broad zygomatic cheeks (half-width ~0.47 head lengths), rostrum narrowing in front of the orbit and swelling into a bulbous snout; big bare black wombat-type nose pad with comma nostrils over a furred upper lip; small dark-amber eye at mid-side (t ~0.52), under a low brow; mouth line low on the muzzle; rounded, cupped ears with pale insides at the top back corners; blackish-brown face mask darkest over the muzzle (Schouten).
 - Model: head rebuilt as one lofted skull-and-muzzle shape (the diprotodon_optatum.py approach), head_len 0.25 -> 0.27, face sculpted after fusing (pad, nostrils, philtrum, lips, sockets, brow, cheek arch, jaw edge), head faces split once for detail and decimated on their own budget (body 7.8k, head 4.6k). LOD0 10.7k -> 15.4k tris. Face scores 2 front and side.
+
+## Re-audit 2026-12-28 (batch 18)
+- Refs (Wikipedia media lists): Composite Nimbadon skeleton AL90 (Black et al. 2012, SIDE), Schouten restoration mother +
+  juvenile (3-4, climbing), Koala_climbing_tree.jpg and iNat common wombat photos (FACE analogues). No top view.
+- Found: back nearly level in the side render although the limb indices (FI 59 vs HI 50) give a back clearly highest at
+  the shoulders.
+- Changes: leg_f 0.34 -> 0.36, leg_h 0.26 -> 0.23 (shoulder-to-rump slope like the skeleton). mapHip 0.33 = model
+  (0.33). Tris 15.4k (same). Face unchanged (bulbous dark-nosed wombat/koala face, scored 1-2: reads a little bear-like).

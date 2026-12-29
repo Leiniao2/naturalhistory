@@ -13,3 +13,6 @@
 11. **Data**: none wrong.
 
 Model review 2026-12-17 (w_vert2), 3 rounds: long low otter-like body -> hunched pear (barrel raised to z 0.19, r 0.14; rump raised; chest fuller), head moved 0.03 back on a thicker short neck, skull 8 % larger; chocolate-red coat -> grizzled grey-brown. 9443 -> 9267 tris. Unverified in-game.
+
+Model review 2026-12-28 (b22), 4 rounds. Refs: en.wikipedia media list (Commons): Nutria in a partially frozen river, Ljubljana (side, best), Nutria-orange.JPG (head-on face), Myocastor_coypus_2016_G2 (side-quarter, head raised), Coypu.jpg / Zagreb zoo (three-quarter), RagondinCrane (skull side); iNaturalist research photos (16, various). Findings: back not hunched enough (photo H/head-body ~0.5), head ~15 % small, whole lower face a stark white box with a black bean nose, eyes bare black beads; real muzzle tip grizzled grey-white all round a greyish-pink rhinarium, incisors broad red-orange.
+Changes: barrel raised (z 0.19 -> 0.212, half-height 0.14 -> 0.158), chest and rump raised (H/L 0.273 -> 0.306 with tail); skull +10 %, muzzle and cheeks fuller; muzzle mask moved to the muzzle tip round the nose, grey (0.60) and soft-edged; nose pad greyish-pink; eyes nh.eye (iris + catchlight) set a little higher; upper incisors 25 % broader, lowers shorter, red-orange. 9267 -> 10579 tris. Unverified in-game.

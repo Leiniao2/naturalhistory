@@ -56,3 +56,13 @@
   head, deeper trunk set 40 % back, no speculative teeth. Verdict good, unverified in-game.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): eyes raised under a brow shelf with lids, forehead/rostrum sculpt, dorsal slit nostrils, lip line (inferred basilosaurid face).
+
+## 2026-12-28 re-audit (batch 23), 5 rounds
+- Refs (Commons via en/de Wikipedia media lists): Perucetus colossus holotype skeletal drawing (I. Iofrida 2023, side; depth
+  ~0.22 of length, deepest ~40 %), two life reconstructions (side; three-quarter from above), Basilosaurus_SIZE (relatives). Skull
+  unknown: face modelled on basilosaurids. No front/top view: inferred.
+- Old: hammered "skin" bake on a whale, an eye of r 0.012 (~20 cm across at 18 m), a ragged carved lip groove (stitched-looking
+  from the front).
+- New: quality.json detail skin -> none, eye r 0.012 -> 0.0075, the carved fp lip groove replaced by a smooth thin dark mouth
+  line laid on the skin (species-local mouth_line). Body profile unchanged (matches the skeletal). 17686 -> 17432 tris.
+  Left: a pale, irregular throat/chin patch from the builder's countershading reads a little blotchy head-on.

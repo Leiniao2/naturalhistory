@@ -63,3 +63,15 @@ Measured on the Khartoum Zoo true side photo (grazing, head down) and cross-chec
 - Photos (Wikimedia Commons): FRONT "Hippo (Hippopotamus amphibius) head in water" (head-on) and "Hippo Close up 2404529275" (front, resting); SIDE "Hippopotamus amphibius qtl1" (profile, head lowered) and "Hippopotamus amphibius im Kölner Zoo 2014" (side close-up of eye/ear).
 - Landmarks: eyes on raised turrets at the top outer corners of the skull, eye spacing about equal to muzzle width; small upright rounded ears behind and slightly inside the eyes; a dip ("stop") between the eye turrets and the nostril mounds; wide-set nostril mounds on top of the muzzle front with slit nostrils; muzzle as wide as the head at the eyes, with big rounded upper-lip lobes at its lower corners; a long gape line from the muzzle front curving back and up toward below the eye; deep chin and broad jowls; pink rims round the eyes, ears and lips.
 - 2026-12-14 face rework (7 rounds, head only; body unchanged): old face scored 1 (no visible nostrils, ear nubs, bead eyes on a ledge, no gape line). New: muzzle block 0.22 half-width with lip lobes at sd 0.30, narrower bridge and broad brow block, eye turrets (0.062 m) at the top corners with eyes moved forward onto them (eye_t 0.36->0.42, eye_u 0.6->0.8, eye_r 0.042->0.034), raised nostril mounds with dark slit nostrils, rounded upright ears 0.056x0.068 m, broad chin, gape line and pink eye/ear rims in the vertex colours. LOD0 20452 -> 20092 tris (max_tris 7300 -> 7100). Face now 2 front and side.
+
+## Re-audit 2026-12-28 (refinement, "still too crude")
+- New refs: iNaturalist research-grade photos (obs in $S/refs_hippo; front faces in water, three-quarter fighting
+  males, aerial dorsal of a mother and calf, a calf face-on in water hyacinth). No new clean standing side photo
+  (Commons search rate-limited); the dossier's Khartoum Zoo side photo still governs proportions.
+- Found: plastic-smooth skin with no creases, mauve uniform colour, barrel parallel-sided from above, muzzle a
+  little narrower than in the face-on photos, eyes large and heavy-lidded ("sad"), ears small knobs.
+- Changed (species script only): barrel half width 1.10 -> 1.17 gy (bulges mid-body from above); muzzle half width
+  .22 -> .25 head-lengths, lip pads .30 -> .33 out and larger; eye r .034 -> .029 and higher on the turret
+  (eye_u .80 -> .84); ears ~25% larger and higher; grey-brown back over pink flanks/belly (countershade .5 -> .7);
+  voxel .022 -> .019; normal-map detail skin -> wrinkle (creased hide, leg and neck folds). LOD0 20092 -> 21392 tris.
+- mapHip 0.16 kept (builder reports belly ~0.23 of height; the field is the animation pivot, see section 11).

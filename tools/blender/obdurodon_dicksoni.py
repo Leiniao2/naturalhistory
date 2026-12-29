@@ -28,10 +28,10 @@ import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
 from mathutils import Vector, Matrix  # noqa: E402
 
-BACK = (0.27, 0.17, 0.08)       # warm dark-brown back
-FLANK = (0.42, 0.28, 0.13)      # golden-brown flanks
-BELLY = (0.80, 0.70, 0.50)      # cream-tan underside
-THROAT = (0.90, 0.84, 0.68)     # pale cream throat and chest
+BACK = (0.23, 0.14, 0.07)       # warm dark-brown back
+FLANK = (0.36, 0.23, 0.11)      # golden-brown flanks
+BELLY = (0.64, 0.52, 0.36)      # cream-tan underside
+THROAT = (0.76, 0.66, 0.50)     # pale cream throat and chest
 TAIL = (0.22, 0.14, 0.07)
 BILL = (0.21, 0.20, 0.20)       # grey-black, leathery
 BILL_UNDER = (0.40, 0.35, 0.33)
@@ -41,22 +41,24 @@ DARK = (0.03, 0.03, 0.03)
 
 # (y, z, half width, half height) along the midline: head -> trunk -> tail
 ROWS = [
-    (-0.385, 0.083, 0.0, 0.0),
-    (-0.372, 0.084, 0.040, 0.028),
-    (-0.345, 0.088, 0.062, 0.040),
-    (-0.305, 0.089, 0.078, 0.046),
-    (-0.255, 0.088, 0.094, 0.060),
-    (-0.195, 0.085, 0.118, 0.072),
-    (-0.100, 0.082, 0.134, 0.080),
-    (0.000, 0.080, 0.138, 0.080),
-    (0.090, 0.076, 0.128, 0.072),
-    (0.160, 0.064, 0.104, 0.056),
-    (0.210, 0.052, 0.090, 0.036),
-    (0.280, 0.045, 0.095, 0.026),
-    (0.360, 0.040, 0.092, 0.019),
-    (0.430, 0.036, 0.073, 0.014),
-    (0.470, 0.034, 0.045, 0.011),
-    (0.492, 0.033, 0.0, 0.0),
+    (-0.372, 0.093, 0.0, 0.0),
+    (-0.366, 0.093, 0.050, 0.030),
+    (-0.352, 0.094, 0.068, 0.040),
+    (-0.325, 0.095, 0.078, 0.047),
+    (-0.290, 0.094, 0.086, 0.055),
+    (-0.255, 0.090, 0.094, 0.064),
+    (-0.195, 0.091, 0.118, 0.080),
+    (-0.100, 0.094, 0.134, 0.092),
+    (0.000, 0.095, 0.138, 0.094),
+    (0.090, 0.088, 0.128, 0.084),
+    (0.160, 0.070, 0.106, 0.062),
+    (0.210, 0.056, 0.094, 0.044),
+    (0.280, 0.047, 0.100, 0.034),
+    (0.360, 0.041, 0.098, 0.026),
+    (0.430, 0.037, 0.088, 0.019),
+    (0.470, 0.035, 0.068, 0.015),
+    (0.490, 0.034, 0.038, 0.011),
+    (0.497, 0.034, 0.0, 0.0),
 ]
 
 FRONT_LIMB = [(0.08, -0.17, 0.060), (0.150, -0.180, 0.046), (0.172, -0.200, 0.016)]
@@ -68,7 +70,7 @@ def paint(co, n):
     if co.y > 0.20:  # tail: darker, coarser fur
         c = nh.lerp(c, TAIL, nh.smoothstep(0.20, 0.30, co.y) * nh.smoothstep(-0.4, 0.3, n.z))
     # the groove that holds the eye and ear: a dark streak on the side of the head
-    if -0.35 < co.y < -0.26 and abs(co.x) > 0.035 and 0.085 < co.z < 0.125:
+    if -0.35 < co.y < -0.26 and abs(co.x) > 0.045 and 0.092 < co.z < 0.132:
         g = 1.0 - abs(co.z - (EYE[1] + 0.06 * (co.y - EYE[0]))) / 0.010
         c = nh.lerp(c, DARK, 0.7 * max(0.0, g))
     # pale cream throat and chest under the head
@@ -92,27 +94,30 @@ def bill():
     forehead line and turned down a little at the tip; a narrower lower bill sits under it so
     the overhanging upper margin gives the mouth line from the side."""
     secs = [
-        ((0, -0.336, 0.089), 0.048, 0.020),   # inside the face
-        ((0, -0.346, 0.089), 0.066, 0.027),   # shield roll: a little wider than the face, below its top
-        ((0, -0.354, 0.088), 0.064, 0.023),
-        ((0, -0.362, 0.086), 0.054, 0.0155),  # fold back down onto the bill
-        ((0, -0.372, 0.085), 0.051, 0.0135),
-        ((0, -0.398, 0.083), 0.050, 0.0125),  # narrowest (Obdurodon rostrum waist)
-        ((0, -0.430, 0.081), 0.059, 0.0115),
-        ((0, -0.462, 0.078), 0.070, 0.0105),
-        ((0, -0.488, 0.075), 0.073, 0.0095),
-        ((0, -0.504, 0.072), 0.064, 0.0085),
-        ((0, -0.514, 0.0705), 0.040, 0.0070),
-        ((0, -0.5185, 0.070), 0.0, 0.0),
+        ((0, -0.340, 0.095), 0.060, 0.022),   # inside the face
+        ((0, -0.352, 0.0945), 0.075, 0.025),  # shield fold: a rim a little wider than the face front
+        ((0, -0.359, 0.094), 0.072, 0.021),
+        ((0, -0.366, 0.093), 0.062, 0.0170),  # fold back down onto the bill
+        ((0, -0.376, 0.092), 0.057, 0.0155),
+        ((0, -0.400, 0.090), 0.054, 0.0140),  # narrowest (Obdurodon rostrum waist)
+        ((0, -0.430, 0.087), 0.062, 0.0130),
+        ((0, -0.462, 0.083), 0.072, 0.0120),
+        ((0, -0.488, 0.079), 0.075, 0.0108),
+        ((0, -0.504, 0.076), 0.066, 0.0095),
+        ((0, -0.514, 0.0745), 0.042, 0.0078),
+        ((0, -0.5185, 0.074), 0.0, 0.0),
     ]
-    up = cc.loft(cc.densify(secs, 3), sides=32, power=2.3)
+    # the shield is a round soft fold (ellipse sections, no superellipse corners that read as
+    # ears from the front); the bill plate behind it keeps its squarer spoon section
+    shield = cc.loft(cc.densify(secs[:5], 3), sides=32, power=2.0)
+    up = cc.loft(cc.densify(secs[3:], 3), sides=32, power=2.3)
     lower = [
-        ((0, -0.356, 0.0745), 0.046, 0.0080),
-        ((0, -0.390, 0.0725), 0.043, 0.0062),
-        ((0, -0.430, 0.0700), 0.050, 0.0058),
-        ((0, -0.468, 0.0670), 0.058, 0.0054),
-        ((0, -0.492, 0.0650), 0.050, 0.0050),
-        ((0, -0.504, 0.0645), 0.0, 0.0),
+        ((0, -0.358, 0.0800), 0.052, 0.0090),
+        ((0, -0.392, 0.0760), 0.047, 0.0066),
+        ((0, -0.430, 0.0730), 0.053, 0.0060),
+        ((0, -0.468, 0.0695), 0.060, 0.0056),
+        ((0, -0.492, 0.0670), 0.052, 0.0052),
+        ((0, -0.504, 0.0665), 0.0, 0.0),
     ]
     lo = cc.loft(cc.densify(lower, 3), sides=24, power=2.2)
 
@@ -122,10 +127,11 @@ def bill():
 
     def color_lo(co, n):
         return cc.mottle(nh.lerp(BILL_UNDER, BILL, 0.35), co, 0.10, 30.0)
-    return (up, color), (lo, color_lo)
+    return (shield, color), (up, color), (lo, color_lo)
 
 
-EYE = (-0.333, 0.096)  # (y, z) of the eye: just behind the shield, level with its upper half
+EYE = (-0.330, 0.104)
+EYE_X = 0.071  # (y, z) of the eye: just behind the shield, level with its upper half
 
 
 def head_disp(base):
@@ -149,7 +155,7 @@ def eyes(mb):
     ey, ez = EYE
     r = 0.0058
     for sx in (1, -1):
-        c = Vector((sx * 0.0585, ey, ez))
+        c = Vector((sx * EYE_X, ey, ez))
         mb.add(nh.ellipsoid(c + Vector((-sx * 0.001, 0, 0)), (r * 0.85, r * 1.35, r * 0.95), subdivisions=2), DARK)
         mb.add(nh.ellipsoid(c + Vector((sx * 0.0012, 0, 0)), (r * 0.7, r * 1.0, r * 0.7), subdivisions=2), (0.22, 0.13, 0.06))
         mb.add(nh.ellipsoid(c + Vector((sx * 0.0040, -0.0008, 0)), (r * 0.22, r * 0.4, r * 0.45), subdivisions=1), (0.01, 0.01, 0.01))
@@ -192,7 +198,7 @@ def build():
     for part in bill():
         mb.add(*part)
     for sx in (1, -1):
-        mb.add(nh.ellipsoid((sx * 0.0075, -0.487, 0.0845), (0.0032, 0.0045, 0.0018), subdivisions=1), DARK)  # nostril
+        mb.add(nh.ellipsoid((sx * 0.0078, -0.487, 0.0895), (0.0032, 0.0045, 0.0018), subdivisions=1), DARK)  # nostril
         # front foot: broad fan, web reaching past the claws, turned a little outward
         fa = FRONT_LIMB[-1]
         fh = -sx * 0.35

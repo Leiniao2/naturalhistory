@@ -75,3 +75,11 @@
   eye (r 0.023 = ~9% head length) sunk in its socket looking forward-out, rolled otariid ear pinnae pointing back,
   nose pad with ray-cast nostril slits, curved mouth line, 3x5 long whiskers per side. Fused at voxel 0.0052
   (was 0.0075) with the decimation sparing the head (vertex group). Body unchanged. 10660 -> 19072 tris.
+
+## Re-audit 2026-12-28 (b20, 1 round)
+- Refs: Wikipedia media list (LACM A. gracilis mount three-quarter from above; Allodesmus skull lateral; NSM mount
+  side) + iNaturalist Mirounga angustirostris for skin/face tone. Proportions (SL : depth 4.3, head 0.16 SL, long
+  otariid fore-flippers, trailing fan hind flippers) still match the mounts.
+- Only change: rostrum narrowed to match the long, narrow skull (muzzle half-width 0.043-0.049 -> 0.038-0.044,
+  slightly lower bridge), so the head-on face is less round-ball. 19072 tris unchanged. Face soft tissue inferred from
+  sea lions (proboscis doubtful, not modelled). Unverified in-game.

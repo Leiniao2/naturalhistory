@@ -55,3 +55,14 @@
   0.58->0.85 head units, tip r 0.12->0.08; tail len 0.8->0.6, r 0.045->0.038, bush 0.9->0.6 +
   tip tuft. Tris 10280 both.
 - 2026-12-13 face rework: treeshrew-like face (analog Tupaia): large dark eyes set in carved orbits with lids, low brow, nose leather with side nostrils, fine mouth line, cupped round ears; face 1/0 -> 2/2; tris 8.5k -> 12.9k
+
+## Model iterate 2026-12-28 (b27 re-audit)
+- Refs (Wikipedia media list): Tamura "Purgatorius BW" (side/three-quarter life restoration), PNAS 2025
+  "Purgatorius" climbing restoration (side face, head-on-ish), Willow Creek jaw. Tree shrew as the
+  living face analogue.
+- r0 scored proportions 1: long low weasel trunk with the belly near the ground and a long thin rope
+  tail held up then trailing level; goggle eyes (0.10).
+- r1-r2: compact trunk (length 0.42 -> 0.38, depth 0.095 -> 0.105, arch 0.05), legs a little longer
+  (shoulder 0.245 -> 0.265, hip 0.285 -> 0.305), tail shorter and rising (0.6 -> 0.5, angle 30,
+  curl +20) as Tamura; eyes 0.10 -> 0.085, less sunk. Tris 12.9k -> 12.7k. Unverified in-game.
+- Still differs: no pale throat/chest bib (nh_pal_quad paints only the belly pale).

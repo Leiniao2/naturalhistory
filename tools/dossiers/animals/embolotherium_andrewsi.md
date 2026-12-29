@@ -51,3 +51,20 @@ resonating nasal chamber / display and shoving.
 
 ## Model log
 - 2026-12-14 face pass: eyes set in orbits with lids (were beads), carved nostril notch under the shield, upper/lower lip, cheekbones, cupped ears raised out of the neck; smoother forehead slope into the shield; face 0/1 -> 2
+- 2026-12-28 re-audit (b24). Refs (Wikipedia article images, all lateral/front views):
+  Embolotherium_NT restoration (N. Tamura, side three-quarter), Titanotherium_robustum side
+  skeletal (Megacerops, body proportions: withers hump, sloping back, belly ~0.38 of height),
+  Embolotherium_andrewsi_skull_2 (front view of the ram: stem widening to a U-topped paddle
+  about skull-wide, hollow front with median groove), skull_(cropped) and Orlov museum skull
+  (lateral: ram rising from the front of the snout, leaning ~20 deg forward), Osborn figure
+  A-D (Nasamplus_vs_Embolotherium), AMNH 26000 plate, Two_Embolotherium (Osborn-era drawing).
+  r0 scores: proportions 1, silhouette 0 (lumpy balls-and-tubes trunk, narrow from above),
+  anatomy 0 (tiny drooping head; the ram a round column), face 1.
+  Rebuilt on ceratotherium_simum.build_rhino (one lofted barrel body, pillar legs with
+  forearm/gaskin swellings, three nails, skin folds; lofted head with sculpted eye sockets,
+  nostrils and lip line) through a new build_bronto(R, F, ram, parts) helper in this script
+  (also used by megacerops_coloradensis.py); the ram is its own loft (ram_loft): half-width
+  0.07 -> 0.165 (U-topped paddle), half-depth 0.15 -> 0.045, height 0.66 x skull, root at
+  t 0.80 on the snout, lean 18 deg, median groove. Withers hump 1.55 over hips 1.23, belly
+  0.53 (~0.34 of height), head 0.66 long (~0.23 of length) pitched 24 deg. Tris 20712 -> 17362.
+  measure: length 2.67, height 1.56 (longest side = length, as sizeCm). Unverified in-game.

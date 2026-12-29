@@ -1,7 +1,12 @@
 """
 Procedural Sobrarbesiren cardieli (middle Eocene, ~47 Ma, Spain): a 2.7 m sea cow that still had all four limbs, hind legs shorter than the forelimbs, and a gently down-turned snout.
 
-Built with nh_pal_quad.py (variant of pezosiren_portelli.py). Faces -Y, pivot on the ground.
+Rebuilt (model-iterate, 2026-12-28) with prorastomus_sirenoides.build_walker instead of nh_pal_quad
+(box snout with a flat disc, lumpy trunk): after Díaz-Berenguer et al. 2018 (skeletal reconstruction
+and skull figures on Wikipedia) and N. Tamura's 2021 life restoration - a heavy, deep barrel low to
+the ground, short stout forelimbs and even shorter hind limbs (hip lower than the shoulder), a long
+tail that flattens toward its end, a broad head with a gently down-turned snout, a two-lobed bristly
+lip pad, small side eyes and nostrils high on the snout. Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/sobrarbesiren_cardieli.py -- [--render out.png]
@@ -13,65 +18,35 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nh_pal_quad as q  # noqa: E402
-import nh_pal_pillar as P  # noqa: E402
-import nh_face_post as fp  # noqa: E402
+import nh_model as nh  # noqa: E402
+import prorastomus_sirenoides as pr  # noqa: E402
 
-SPEC = q.Spec(
+SPEC = dict(pr.SPEC,
     name="SobrarbesirenCardieli",
-    # ~2.1 m long (Domning 2001): a long, deep, heavy-ribbed barrel on short stout legs (hippo- or
-    # pig-like), the belly low; a sirenian head with a down-turned, fleshy, bristly snout; a long,
-    # thick, tapering tail without a fluke
-    length=1.0, shoulder=0.62, hip=0.62, width=0.27, depth=0.26, belly=1.0,
-    fore_r=0.07, hind_r=0.07, shin=0.6, foot="pad", foot_r=0.07, hock=0.0, stride=0.08,
-    neck_len=0.12, neck_angle=0, neck_r=0.18,
-    head_len=0.38, head_w=0.40, head_h=0.38, snout=0.6, snout_r=(0.38, 0.36), snout_tilt=32,
-    head_tilt=8, jaw=0.5, jaw_r=0.2,
-    ear=0.0, eye=0.035, eye_pos=(0.30, -0.22, 0.18), nose_col=(0.30, 0.28, 0.26),
-    tail_len=0.85, tail_r=0.10, tail_angle=-32, tail_bush=0.25,
-    coat=(0.42, 0.40, 0.37), back=(0.32, 0.31, 0.29), pale=(0.58, 0.55, 0.50), pale_amt=0.6,
-    skin=0.8, fur=0.2, voxel=0.014, max_tris=14000, ground=(0.55, 0.52, 0.40),
-    # face rework 2026-12-14 (nh_pal_quad opt-in face params): sirenian face (Pezosiren skull; manatee
-    # / dugong as the living face analogue): tiny deep-set eyes, small nostrils high on top of the
-    # downturned snout, a fleshy upper-lip pad (oral disc) with bristles, no external ears
-    eye_style="set", eye_sink=0.5, lid=0.3, iris=(0.07, 0.05, 0.04), brow=0.3,
-    nostrils=0.14, nostril_style="front", nostril_z=0.85, nostril_spread=0.8, lip=0.012, lip_r=0.06,
-    lip_corner=0.35, face_res=1,
+    body=[
+        (-0.62, 0.35, 0.095, 0.09, 0.095),
+        (-0.52, 0.345, 0.15, 0.15, 0.16),
+        (-0.38, 0.34, 0.20, 0.19, 0.205),     # shoulder; chest floor 0.135
+        (-0.16, 0.335, 0.23, 0.20, 0.215),    # heavy, deep barrel (Tamura 2021)
+        (0.06, 0.33, 0.225, 0.19, 0.205),
+        (0.26, 0.315, 0.18, 0.15, 0.16),      # hip, lower than the shoulder
+        (0.42, 0.295, 0.13, 0.105, 0.10),
+        (0.62, 0.265, 0.10, 0.068, 0.065),
+        (0.82, 0.23, 0.088, 0.04, 0.038),     # tail flattening toward its end (Tamura 2021)
+        (0.96, 0.205, 0.072, 0.022, 0.022),
+        (1.02, 0.195, 0.03, 0.01, 0.01),
+    ],
+    shoulder=(0.15, -0.38, 0.25), hip=(0.14, 0.25, 0.22),
+    fore=(0.065, 0.052, 0.045), hind=(0.07, 0.05, 0.04),
+    foot_r=0.06, stride=0.06, splay=0.035,
+    cranium=(-0.70, 0.37), cranium_r=(0.10, 0.11, 0.095),
+    snout=[(-0.70, 0.385), (-0.80, 0.375), (-0.88, 0.35), (-0.935, 0.315), (-0.955, 0.28)],
+    snout_r=[0.088, 0.082, 0.072, 0.062, 0.055],
+    lip=(0.048, 0.05, 0.044), lip_dx=0.036,
+    eye=(-0.75, 0.385), eye_r=0.012,
+    coat=(0.45, 0.44, 0.41), back=(0.33, 0.33, 0.31), pale=(0.66, 0.64, 0.60), lip_col=(0.55, 0.53, 0.49),
+    max_tris=7800,
 )
-
-L = q.Layout(SPEC)
-k = SPEC.head_len
-# stiff bristles (vibrissae) over the lip pad, short and dense (nh_face_post)
-FACE = dict(
-    whiskers=[dict(at=L.h(0.2, -0.8, -0.6), n=7, length=0.16 * k, r=0.003, col=(0.86, 0.83, 0.76), out=1.4,
-                   fan=1.2, droop=0.3, row=0.06 * k),
-              dict(at=L.h(0.09, -0.86, -0.68), n=6, length=0.14 * k, r=0.003, col=(0.86, 0.83, 0.76), out=0.6,
-                   fan=1.0, droop=0.4, row=0.05 * k)],
-    paint=[(L.h(0.0, -0.74, -0.62), (0.26 * k, 0.16 * k, 0.16 * k), (0.50, 0.47, 0.43), 0.7)],     # paler lip pad
-)
-fp.hook(FACE)
-
-
-def extra(b, L):
-    """A full barrel (no waist between shoulder and haunch), columnar legs, short toes."""
-    s = L.s
-    mid = L.sh.lerp(L.hp, 0.5)
-    b.add(q.nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.3), (s.width * 1.0, s.length * 0.45, s.depth * 0.78)), s.coat)
-    # the thick tail root runs on from the haunches (no collar)
-    b.add(q.nh.ellipsoid(tuple(L.hp + q.Vector((0, s.length * 0.22, -s.depth * 0.35))), (s.width * 0.62, s.length * 0.25, s.depth * 0.6)), s.coat)
-    P.brisket(b, L, drop=0.15)
-    P.neck_fill(b, L)
-    P.pillar_legs(b, L, thick=0.95)
-    P.toes(b, L, 4, 4, spread=0.8)
-    lip_pad(b, L)
-
-
-def lip_pad(b, L):
-    """Sirenian oral disc: two fleshy, bristly upper-lip lobes bulging over the downturned snout tip."""
-    h, k = L.h, L.s.head_len
-    for sx in (-1, 1):
-        b.add(q.nh.ellipsoid(h(sx * 0.13, -0.68, -0.62), (0.15 * k, 0.15 * k, 0.13 * k)), L.s.coat)
-
 
 if __name__ == "__main__":
-    q.main(SPEC, extra=extra)
+    nh.run(lambda: pr.build_walker(SPEC), SPEC["name"], ground=(0.55, 0.52, 0.40))

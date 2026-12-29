@@ -6853,8 +6853,8 @@
    "v": "Um dos primeiros amonoides, com cerca de 10 centímetros de diâmetro, dos mares do Devoniano inferior da Alemanha e do Marrocos, há cerca de 405 milhões de anos. Sua concha era enrolada apenas frouxamente, com as voltas sem se tocar e um buraco no meio, um passo entre os nautiloides de concha reta e as amonites bem enroladas. Flutuava perto do fundo capturando pequenas presas com os tentáculos."
   },
   {
-   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 70 cm long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
-   "v": "Um dos primeiros e maiores roedores, das florestas da Alemanha no Eoceno médio, com cerca de 70 cm de comprimento, mais da metade disso uma cauda longa e peluda. Parecia muito um esquilo grande e subia nas árvores. Fósseis com o conteúdo do estômago mostram que comia folhas."
+   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 1 m long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
+   "v": "Um dos primeiros e maiores roedores, das florestas da Alemanha no Eoceno médio, com cerca de 1 m de comprimento, mais da metade disso uma cauda longa e peluda. Parecia muito um esquilo grande e subia nas árvores. Fósseis com o conteúdo do estômago mostram que comia folhas."
   },
   {
    "k": "One of the earliest archosauriforms, the branch that later gave rise to crocodiles, dinosaurs and birds, from the Early Triassic of South Africa, about 250 million years ago. About 1.5 metres long, it looked like a crocodile with sprawling legs and a long tail, and the tip of its upper jaw hooked down over the lower jaw. It was one of the top predators in the world that recovered after the end-Permian extinction.",
@@ -43311,6 +43311,10 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Come {0} na sua casa ou ao lado, ou caça: {1}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats or on a habitat center)",
+   "v": "Manutenção: −{0} ({1} grupos, ⅓ EP por grupo por cada item de Funções e Comportamentos da sua espécie; nada nos seus próprios habitats nem sobre um centro de habitat)"
   },
   {
    "k": "Fly up",

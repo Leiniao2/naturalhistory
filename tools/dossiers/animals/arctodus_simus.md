@@ -77,3 +77,24 @@ the blunt muzzle front, thin dark mouth line from under the nose to below the ey
 (r 0.020 -> 0.026) set at the corners of the forehead beside the stop (the builder's sideways eye ray is
 redirected forward-out in the species script), round cupped ears high on the back corners; tan muzzle paint.
 head_len 0.28 -> 0.30. Body, size and proportions unchanged. LOD0 19600 -> 20840 tris.
+
+## Re-audit (2026-12-28)
+- **Refs this round**:
+  - side: Commons "Arctodus on a white background Sergiodlarosa.png" (restoration) and "Arctodus simus skeletal.png" (FMNH P 24880), fetched directly;
+  - face: iNaturalist Tremarctos ornatus research-grade photos (obs 05 head-on, obs 12 side three-quarter, in scratch inat_trem).
+- **r0 problems**:
+  - The legs were stubby and thick under a sagging belly: belly clearance about 0.24 of shoulder height in the side render. On the restoration and skeletal the chest bottom is at ~0.47-0.54 of shoulder height.
+  - The head was carried level.
+  - The forehead was a flat-topped box from the front.
+- **Fixes (species script only)**:
+  - leg_f 0.44 → 0.64, leg_h 0.36 → 0.56;
+  - leg_r (0.105, 0.115) → (0.092, 0.100);
+  - girth (0.27, 0.28) → (0.31, 0.27), so the trunk is broader and less deep; belly 1.08 → 1.0;
+  - hump 0.30 → 0.12;
+  - neck_angle 18 → 6 and head_pitch 20 → 24, so the head is carried low, below the withers as on the restoration;
+  - forehead superellipse exponent from 2/3.2 to 2/2.55, so the forehead is domed;
+  - eye_r 0.026 → 0.030, moved lower and forward (eye_t 0.53, eye_u 0.48);
+  - the occiput row now tapers into the neck;
+  - neck_r (0.26, 0.21) → (0.20, 0.19): the short fat neck tube's flat rim had stood up as a box on the withers once the head was lowered.
+- **Measured**: belly clearance / height 0.02 → 0.37 (measure.py); height / length 0.68 → 0.74; width / length 0.38.
+- Tris 20,840 (unchanged). Unverified in-game. The face is from Tremarctos, since no Arctodus face exists: it scores about 1.5, with the eyes still small.

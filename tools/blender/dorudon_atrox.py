@@ -21,10 +21,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_whale as w  # noqa: E402
 import nh_face_post as fp  # noqa: E402
+import basilosaurus_cetoides as bc  # noqa: E402  (heterodont_teeth)
 
 SPEC = w.Spec(
     name="DorudonAtrox",
-    length=2.0, flat=0.88, head_end=0.17, teeth=9, tooth_len=0.022,
+    length=2.0, flat=0.88, head_end=0.17, teeth=0, tooth_len=0.022,   # teeth: bc.heterodont_teeth below
     # skull 0.85 m of 5 m (0.17; Uhen 2004) with a long narrow rostrum; trunk deepest over the
     # thorax ~0.35 back, depth ~0.175 of length (1-2.2 t at 5 m; mounted skeletons), long tail
     # tapering to a narrow stock and a fluke (Uhen 2004: caudally propelled swimmer)
@@ -42,7 +43,7 @@ SPEC = w.Spec(
 # gape; a deep lower jaw at the back; no external ears.
 FACE = dict(
     drop=[((0.059, -0.745, 0.0106), 0.025)],
-    eye=dict(at=(0.062, -0.745, 0.03), out=(1, -0.1, 0.45), r=0.013, sink=0.45, lid=0.2, brow=0.55, bulge=0.1,
+    eye=dict(at=(0.062, -0.745, 0.03), out=(1, -0.1, 0.45), r=0.010, sink=0.45, lid=0.2, brow=0.55, bulge=0.1,
              iris=(0.10, 0.08, 0.06), skin=(0.30, 0.33, 0.38)),
     sculpt=[((0.0, -0.75, 0.075), (0.05, 0.11, 0.04), 0.007, (0, 0, 1)),        # forehead rising behind the nares
             ((0.03, -0.92, 0.008), (0.02, 0.09, 0.03), -0.004, (1, 0, 0)),     # narrow rostrum
@@ -54,4 +55,7 @@ FACE = dict(
 fp.hook(FACE)
 
 if __name__ == "__main__":
+    # heterodont teeth (Abel 1919 skull, Senckenberg mount): 3 spaced conical front teeth, then
+    # broad triangular serrated cheek teeth, upper and lower interlocking
+    bc.teeth_hook(FACE["lip"]["path"], n_front=3, n_cheek=5, size=0.015)
     w.main(SPEC)

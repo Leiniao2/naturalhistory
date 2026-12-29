@@ -24,17 +24,17 @@ SPEC = q.Spec(
     name="BarylambdaFaberi",
     length=0.95, shoulder=0.78, hip=0.88, width=0.24, depth=0.26, belly=1.1, arch=0.03,   # long bear-like legs, belly ~0.35 of height (FMNH mount, restoration)
     fore_r=0.085, hind_r=0.115, shin=0.78, foot="pad", foot_r=0.07, hock=0.0, stride=0.07,
-    neck_len=0.2, neck_angle=20, neck_r=0.13,
-    head_len=0.27, head_w=0.4, head_h=0.38, snout=0.6, snout_r=(0.3, 0.24), snout_tilt=18, jaw=0.85, jaw_r=0.22,
+    neck_len=0.2, neck_angle=6, neck_r=0.13,
+    head_len=0.25, head_w=0.4, head_h=0.38, snout=0.55, snout_r=(0.3, 0.2), snout_tilt=18, head_tilt=-8, jaw=0.85, jaw_r=0.22,
     ear=0.2, ear_shape="round", ear_angle=45, eye=0.08, eye_pos=(0.32, -0.25, 0.14), nose_col=(0.18, 0.15, 0.12),
-    tail_len=0.78, tail_r=0.11, tail_angle=-28, tail_curl=-8,
+    tail_len=0.85, tail_r=0.135, tail_angle=-40, tail_curl=-14,
     coat=(0.42, 0.38, 0.28), back=(0.32, 0.29, 0.21), pale=(0.62, 0.57, 0.46), pale_amt=0.7, fur=0.8,
     voxel=0.014, max_tris=13000, ground=(0.40, 0.44, 0.28),
     # face rework 2026-12-14 (nh_pal_quad opt-in face fields + face() below): pantodont face (FMNH skull and
     # mount, restorations; tapir / pig-like muzzle as the analogue): small set eyes under a brow, a deep
     # blunt muzzle with a moist nose and upper-lip mass, deep jaw, small rounded ears
     eye_style="set", eye_sink=0.45, lid=0.2, iris=(0.15, 0.1, 0.06), brow=0.6, cheek=0.12,
-    nose_pad=0.7, nostrils=0.32, nostril_style="slit", nostril_spread=1.2, nostril_z=0.15,
+    nose_pad=0.4, nostrils=0.22, nostril_style="slit", nostril_spread=1.2, nostril_z=0.15,
     lip=0.008, lip_r=0.04, lip_corner=0.1, lip_col=(0.3, 0.27, 0.2), face_res=1, ear_cup=0.5, ear_turn=30, ear_pos=(0.33, 0.18, 0.2),
 )
 

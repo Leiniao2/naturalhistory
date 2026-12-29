@@ -21,14 +21,44 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_face_post as fp  # noqa: E402
 import nh_sabretooth as st  # noqa: E402
+import nh_model as nh  # noqa: E402
+from mathutils import Matrix  # noqa: E402
+
+
+def head(b, L):
+    """Hoplophoneus head (2026-12-28, after the H. mentalis head restoration and the skulls): a
+    longer, lower cat skull than the shared one - a smooth forehead sloping straight into the
+    nasal bridge (no brow step), a moderately long muzzle ending in a squarish nose, slim
+    zygomatic cheeks, a deep chin flange that sheathes the sabre tips, and upright ears with a
+    broad base set high on the back of the crown."""
+    s, h, m = L.s, L.h, L.s.muzzle
+    c = s.coat
+    E = nh.ellipsoid
+    b.add(E(h(0, 0.015, 0.0), (0.14, 0.16, 0.125), subdivisions=4), c)                 # cranium
+    b.add(E(h(0, 0.06, 0.05), (0.075, 0.11, 0.09)), c)                                  # temporalis
+    b.add(nh.tube([h(0, -0.05, 0.075), h(0, -0.15 - m * 0.5, 0.05), h(0, -0.225 - m, -0.01)],
+                  [0.08, 0.062, 0.05], sides=14, scale_xy=(1.15, 0.8)), c)              # forehead -> nasal bridge
+    b.add(nh.tube([h(0, -0.07, -0.03), h(0, -0.2 - m, -0.055)], [0.085, 0.056], sides=14,
+                  scale_xy=(1.15, 0.9)), c)                                              # maxilla / upper jaw
+    for sx in (-1, 1):
+        b.add(E(h(sx * 0.112, -0.05, -0.03), (0.062, 0.09, 0.052)), c)              # zygomatic arch
+        b.add(E(h(sx * 0.046, -0.205 - m, -0.072), (0.046, 0.048, 0.042)), c)             # upper lip / pads
+    b.add(nh.tube([h(0, -0.02, -0.11), h(0, -0.2 - m, -0.14)], [0.072, 0.045], sides=12), c)   # mandible
+    b.add(E(h(0, -0.205 - m, -0.162), (0.036, 0.03, 0.04)), c)                       # chin flange
+    for sx in (-1, 1):
+        b.add(E(h(sx * 0.105, 0.04, 0.1), (0.04, 0.03, 0.035)), c)                  # ear bases
+
+
+st.head = head
 
 SPEC = st.Spec(
     name="HoplophoneusPrimaevus",
     withers=0.70, croup=0.68, length=1.18, girth=0.82,
     fore=0.95, hind=0.88, paw=0.85, neck=0.85, head=1.0,
-    sabre=0.17, sabre_depth=0.022, sabre_flat=0.36,
+    muzzle=0.03, sabre=0.17, sabre_depth=0.022, sabre_flat=0.36,
     tail=((0, 0.0, 0.0), (0, 0.16, -0.07), (0, 0.32, -0.2), (0, 0.44, -0.38), (0, 0.5, -0.52)),
     tail_r=(0.045, 0.04, 0.036, 0.032, 0.028),
+    max_tris=16000,
     coat=(0.62, 0.47, 0.30), coat_dark=(0.44, 0.32, 0.19), pale=(0.86, 0.79, 0.64),
     spot=(0.32, 0.23, 0.14), spots=0.35, tail_tip=0.5,
 )
@@ -41,17 +71,17 @@ SPEC = st.Spec(
 # triangular nose leather with side nostrils at the end of the muzzle, and rounded cupped ears
 # set low on the skull. The bead eyes and the old nose blob are dropped.
 FACE = dict(
-    drop=[((0.079, -0.969, 0.741), 0.045), ((0.0, -1.106, 0.719), 0.04)],
-    sculpt=[((0.05, -1.065, 0.62), (0.065, 0.065, 0.075), -0.04),                 # slimmer whisker pads
-            ((0.112, -0.827, 0.816), (0.05, 0.04, 0.045), -0.03),               # old round ear blobs
-            ((0.115, -0.92, 0.66), (0.085, 0.095, 0.07), -0.045),                # bulbous cheek balls -> zygomatic line
-            ((0.0, -1.1, 0.705), (0.03, 0.016, 0.022), 0.006)],                 # nose leather mound
-    eye=dict(at=(0.075, -0.975, 0.745), out=(0.6, -1, 0.15), r=0.027, sink=0.45, lid=0.12, upper=0.45, brow=0.5, bulge=0.2,
-             iris=(0.62, 0.46, 0.16), pupil=0.32, skin=(0.62, 0.47, 0.30)),
-    nostrils=dict(at=(0.013, -1.108, 0.698), out=(0.6, -1, -0.1), r=0.0075, depth=0.8),
-    paint=[((0.0, -1.105, 0.705), (0.032, 0.022, 0.024), (0.24, 0.14, 0.13)),
-           ((0.045, -1.06, 0.66), (0.05, 0.05, 0.03), (0.62, 0.47, 0.30), 0.6)],   # tan upper pads
-    ears=[dict(base=(0.1, -0.84, 0.80), up=(0.5, 0.2, 1), open=(1, -0.6, 0.1), length=0.07, width=0.028,
+    drop=[((0.077, -0.942, 0.739), 0.04), ((0.0, -1.086, 0.697), 0.03)],
+    sculpt=[((0.042, -1.085, 0.63), (0.05, 0.055, 0.05), -0.012),                 # pads a touch slimmer
+            ((0.0, -1.1, 0.703), (0.03, 0.025, 0.022), 0.008),                  # nose leather mound
+            ((0.0, -0.98, 0.79), (0.05, 0.08, 0.03), -0.008)],                   # flat nasal bridge between the eyes
+    eye=dict(at=(0.074, -0.958, 0.745), out=(0.5, -1, 0.12), r=0.026, sink=0.35, lid=0.14, upper=0.45, brow=0.35, bulge=0.15,
+             iris=(0.62, 0.46, 0.16), pupil=0.3, skin=(0.62, 0.47, 0.30)),
+    nostrils=dict(at=(0.012, -1.112, 0.693), out=(0.6, -1, -0.1), r=0.007, depth=0.8),
+    paint=[((0.0, -1.108, 0.70), (0.03, 0.025, 0.02), (0.24, 0.14, 0.13)),
+           ((0.04, -1.085, 0.64), (0.045, 0.05, 0.03), (0.62, 0.47, 0.30), 0.6),   # tan upper pads
+           ((0.0, -1.06, 0.56), (0.04, 0.04, 0.04), (0.70, 0.58, 0.42), 0.55)],   # chin flange: coat, not white
+    ears=[dict(base=(0.098, -0.805, 0.825), up=(0.35, 0.15, 1), open=(0.9, -0.7, 0.05), length=0.078, width=0.032,
                cup=0.55, shape="round", coat=(0.44, 0.32, 0.19), inner=(0.85, 0.75, 0.60))],
 )
 fp.hook(FACE)

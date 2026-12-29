@@ -23,19 +23,19 @@ from nh_pal_quad import Horn  # noqa: E402,F401
 
 SPEC = q.Spec(
     name="PlesiadapisTricuspidens",
-    length=0.48, shoulder=0.34, hip=0.4, width=0.1, depth=0.11, arch=0.02,
+    length=0.48, shoulder=0.34, hip=0.41, width=0.1, depth=0.11, arch=0.07,
     fore_r=0.034, hind_r=0.05, shin=0.6, foot="paw", foot_r=0.032, toes=5, hock=0.3, stride=0.06,
     neck_len=0.1, neck_angle=30, neck_r=0.07,
     head_len=0.2, head_w=0.4, head_h=0.4, snout=0.7, snout_r=(0.26, 0.14), snout_tilt=15, jaw=0.8, jaw_r=0.16,
-    ear=0.2, ear_shape="round", eye=0.09, eye_pos=(0.34, -0.25, 0.12), nose_col=(0.2, 0.13, 0.12),
-    tail_len=0.7, tail_r=0.05, tail_bush=0.85, tail_angle=40, tail_curl=-60,
-    horns=[Horn(base=(0.03, -1.0, -0.12), direction=(0, -0.6, -1), length=0.1, radius=0.025,
+    ear=0.2, ear_shape="round", eye=0.075, eye_pos=(0.34, -0.25, 0.13), nose_col=(0.2, 0.13, 0.12),
+    tail_len=0.7, tail_r=0.075, tail_bush=0.7, tail_angle=-5, tail_curl=85,
+    horns=[Horn(base=(0.03, -0.95, -0.3), direction=(0, -0.7, -0.7), length=0.07, radius=0.02,
                 color=(0.85, 0.72, 0.45))],
-    coat=(0.47, 0.42, 0.36), back=(0.35, 0.31, 0.27), pale=(0.85, 0.82, 0.75), pale_amt=0.9,
+    coat=(0.50, 0.41, 0.32), back=(0.38, 0.30, 0.23), pale=(0.85, 0.82, 0.75), pale_amt=0.9,
     voxel=0.0085, max_tris=10000, ground=(0.32, 0.40, 0.24),
     # face rework 2026-12-13 (nh_pal_quad opt-in face params): squirrel-like face, side eyes set in with lids, nose leather
     eye_style="set", eye_fwd=0.15, eye_sink=0.45, lid=0.2, brow=0.4, iris=(0.07, 0.05, 0.04),
-    nose_pad=0.75, nostrils=0.2, nostril_style="side", lip=0.006, lip_corner=0.0, face_res=1,
+    nose_pad=0.5, nostrils=0.2, nostril_style="side", lip=0.006, lip_corner=0.0, face_res=1,
     ear_cup=0.6, ear_turn=30,
 )
 

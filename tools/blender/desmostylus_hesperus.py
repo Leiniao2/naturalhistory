@@ -142,17 +142,17 @@ def _neck_head(b, L):
         (0.24, 0.015, 0.155, 0.14, 0.205),
         (0.38, 0.0, 0.13, 0.12, 0.19),
         (0.54, -0.012, 0.108, 0.10, 0.172),
-        (0.68, -0.022, 0.10, 0.092, 0.162),
-        (0.80, -0.026, 0.112, 0.098, 0.157),
-        (0.90, -0.03, 0.118, 0.095, 0.14),
-        (0.98, -0.036, 0.10, 0.078, 0.115),
-        (1.03, -0.04, 0.055, 0.04, 0.06),
+        (0.68, -0.022, 0.10, 0.10, 0.165),
+        (0.80, -0.026, 0.112, 0.118, 0.165),
+        (0.90, -0.03, 0.118, 0.12, 0.155),
+        (0.97, -0.036, 0.105, 0.105, 0.13),
+        (1.02, -0.04, 0.065, 0.06, 0.075),
     ], sides=24), c)
     # zygomatic arches: the skull is widest here, behind and below the eyes
     for sx in (-1, 1):
         b.add(nh.ellipsoid(P(0.25, sx * 0.128, -0.05), (0.05, HL * 0.19, 0.08)), c)
         # brow ridge over the small eye
-        b.add(nh.ellipsoid(P(0.33, sx * 0.095, 0.095), (0.045, HL * 0.09, 0.028)), c)
+        b.add(nh.ellipsoid(P(0.33, sx * 0.095, 0.10), (0.045, HL * 0.09, 0.03)), c)
         # heavy upper-lip pads hanging over the jaw at the muzzle
         b.add(nh.ellipsoid(P(0.86, sx * 0.068, -0.07), (0.06, HL * 0.15, 0.052)), sk)
         # cheek / masseter over the back of the jaw
@@ -237,11 +237,11 @@ q.leg_hind = _leg_hind
 
 SPEC = q.Spec(
     name="DesmostylusHesperus",
-    leg_f=0.27, leg_h=0.29, length=1.18, girth=(0.30, 0.31), belly=1.3,
+    leg_f=0.37, leg_h=0.39, length=1.18, girth=(0.30, 0.31), belly=1.3,
     leg_r=(0.095, 0.10), leg_taper=0.8, foot="plantigrade", foot_r=1.7, stride=0.12,
-    neck_len=0.12, neck_angle=8, neck_r=(0.24, 0.19),
-    head_len=0.60, head_r=(0.165, 0.165), snout_r=(0.13, 0.10), head_pitch=12, jaw=1.0,
-    eye_t=0.33, eye_u=0.45, eye_r=0.016,
+    neck_len=0.16, neck_angle=18, neck_r=(0.24, 0.19),
+    head_len=0.60, head_r=(0.165, 0.165), snout_r=(0.13, 0.10), head_pitch=26, jaw=1.0,
+    eye_t=0.33, eye_u=0.45, eye_r=0.019,
     ears="none", ear_size=0.045,
     lips=0.0,
     tail_len=0.16, tail_r=0.045, tail_droop=0.75,

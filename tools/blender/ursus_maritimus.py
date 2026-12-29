@@ -36,15 +36,15 @@ import nh_neo_quad as q  # noqa: E402
 # to a muzzle ~0.45 of that width.
 HEAD = [
     (-0.14, 0.30, -0.32, 0.34),
-    (0.04, 0.36, -0.37, 0.41),
-    (0.20, 0.375, -0.37, 0.45),
-    (0.36, 0.35, -0.34, 0.43),
-    (0.50, 0.29, -0.29, 0.33),
-    (0.60, 0.235, -0.255, 0.245),
-    (0.72, 0.19, -0.225, 0.205),
-    (0.86, 0.165, -0.205, 0.19),
-    (0.97, 0.15, -0.185, 0.175),
-    (1.04, 0.13, -0.145, 0.155),
+    (0.04, 0.36, -0.37, 0.44),
+    (0.20, 0.375, -0.37, 0.50),    # wide cheeks (head-on face photo: muzzle ~0.45 of face width)
+    (0.36, 0.35, -0.34, 0.47),
+    (0.50, 0.29, -0.29, 0.355),
+    (0.60, 0.235, -0.255, 0.26),
+    (0.72, 0.19, -0.225, 0.215),
+    (0.86, 0.165, -0.205, 0.215),   # broad, blunt muzzle (head-on photo)
+    (0.97, 0.15, -0.185, 0.198),
+    (1.04, 0.13, -0.145, 0.170),
     (1.075, 0.085, -0.07, 0.10),
     (1.09, 0.02, -0.0, 0.03),
 ]
@@ -129,7 +129,8 @@ def _face_paint(co, n, c, s):
         return c
     k = nh.smoothstep(0.64, 0.92, t)
     lip = nh.smoothstep(-0.04, -0.14, u)
-    return nh.lerp(c, (0.12, 0.115, 0.11), min(0.85, 0.55 * k + 0.45 * lip * nh.smoothstep(0.62, 0.78, t)))
+    # (face photos: the muzzle stays cream; only the lips and the rim round the nose are dark)
+    return nh.lerp(c, (0.12, 0.115, 0.11), min(0.85, 0.18 * k * k + 0.5 * lip * nh.smoothstep(0.62, 0.78, t)))
 
 
 def _rot(out, up=(0, 0, 1)):
@@ -233,7 +234,8 @@ def _set_eye(mb, at, out, r, skin, forward, **kw):
     o = Vector(L.h(s.eye_t, 0, s.head_r[1] / s.head_len * s.eye_u))
     p, n = surf.hit(o, Vector((sx * 0.85, 0, 0)) + L.F * 0.45)
     kw["iris"] = (0.07, 0.045, 0.03)
-    _orig_set_eye(mb, p - n * r * 0.18, n, r, skin, forward, **kw)
+    # ring and lid in a grey, not the near-black skin: a black lid rim read as a cartoon eyebrow
+    _orig_set_eye(mb, p - n * r * 0.18, n, r, (0.62, 0.59, 0.52), forward, **kw)
 
 
 q.details, q.set_eye = _details, _set_eye
@@ -273,10 +275,10 @@ SPEC = q.Spec(
     leg_r=(0.085, 0.09), leg_taper=0.75, foot="plantigrade", foot_r=1.25, stride=0.12,
     neck_len=0.34, neck_angle=14, neck_r=(0.20, 0.13),
     head_len=0.30, head_r=(0.06, 0.06), snout_r=(0.03, 0.03), head_pitch=12, jaw=0.0, cranium=1.0,
-    eye_t=0.53, eye_u=0.55, eye_r=0.0165, skin=(0.10, 0.09, 0.085),
+    eye_t=0.53, eye_u=0.55, eye_r=0.023, skin=(0.10, 0.09, 0.085),
     ears="none",
     tail_len=0.07, tail_r=0.04, tail_droop=0.8,
-    coat=(0.93, 0.89, 0.78), dark=(0.86, 0.80, 0.64), pale=(0.97, 0.95, 0.89), countershade=0.4,
+    coat=(0.93, 0.88, 0.74), dark=(0.86, 0.80, 0.64), pale=(0.97, 0.95, 0.89), countershade=0.4,
     pattern=_face_paint, extra=lambda b, L: (body(b, L), head(b, L)), extra_details=face_details,
     shag=0.012, voxel=0.018, max_tris=6500,
 )

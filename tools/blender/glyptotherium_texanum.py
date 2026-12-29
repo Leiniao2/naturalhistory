@@ -33,6 +33,7 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
 import nh_model as nh  # noqa: E402
+import glyptodon_clavipes as glyptodon  # noqa: E402  (rosette_shell)
 
 NAME = "GlyptotheriumTexanum"
 SHELL = (0.63, 0.52, 0.37)
@@ -60,29 +61,34 @@ def rim_z(ny):
     return RIM_Z + 0.17 * _ss(-0.62, -0.98, ny) + 0.10 * _ss(0.70, 0.98, ny) - 0.02 * math.exp(-((ny - 0.2) / 0.4) ** 2)
 
 
-def carapace(sub=5):
+def shell_point(n):
+    """The carapace surface point for a unit direction n."""
+    ny = n.y
+    # outline from above: a rounded oblong, a little broader behind the middle
+    x = RX * n.x * (1.0 + 0.04 * ny - 0.05 * ny * ny)
+    y = RY * math.copysign(abs(ny) ** 0.85, ny)   # blunt, rounded ends from above
+    if n.z >= 0:
+        # dome: highest a little in front of the middle; the rear slope long and slightly
+        # concave over the hips (convex pre-iliac, concave post-iliac)
+        h = (TOP - ZC) * (1.0 + 0.04 * (-ny))
+        z = ZC + h * (n.z ** 0.92)
+        # peak a little forward: the front falls steeply, the rear in a long flatter slope
+        z += 0.05 * math.sin(math.pi * n.z) * (-ny) * (1 - abs(ny))
+        z -= 0.05 * max(0.0, ny) * n.z * (1 - n.z) * 4
+    else:
+        fl = rim_z(ny)
+        t = min(1.0, -n.z * 2.4)
+        z = ZC - (ZC - fl) * t
+        x *= 1.0 - 0.05 * t * t   # the sides tuck in slightly to the rim
+    return Vector((x, y, z))
+
+
+def carapace(sub=5, scale=1.0):
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
     for v in bm.verts:
-        n = v.co.normalized()
-        ny = n.y
-        # outline from above: a rounded oblong, a little broader behind the middle
-        x = RX * n.x * (1.0 + 0.04 * ny - 0.05 * ny * ny)
-        y = RY * math.copysign(abs(ny) ** 0.85, ny)   # blunt, rounded ends from above
-        if n.z >= 0:
-            # dome: highest a little in front of the middle; the rear slope long and slightly
-            # concave over the hips (convex pre-iliac, concave post-iliac)
-            h = (TOP - ZC) * (1.0 + 0.04 * (-ny))
-            z = ZC + h * (n.z ** 0.92)
-            # peak a little forward: the front falls steeply, the rear in a long flatter slope
-            z += 0.05 * math.sin(math.pi * n.z) * (-ny) * (1 - abs(ny))
-            z -= 0.05 * max(0.0, ny) * n.z * (1 - n.z) * 4
-        else:
-            fl = rim_z(ny)
-            t = min(1.0, -n.z * 2.4)
-            z = ZC - (ZC - fl) * t
-            x *= 1.0 - 0.05 * t * t   # the sides tuck in slightly to the rim
-        v.co = Vector((x, y, z))
+        p = shell_point(v.co.normalized())
+        v.co = Vector((p.x * scale, p.y * scale, p.z * scale + (1 - scale) * ZC))
     return bm
 
 
@@ -274,7 +280,7 @@ def add_face(mb, head_bm_copy):
 
 def build():
     b = nh.MeshBuilder()
-    b.add(carapace(), SHELL)
+    b.add(carapace(scale=0.985), SHELL)   # the solid body; the rosette shell (below) covers it
     # belly and flanks of skin under the shell
     b.add(nh.ellipsoid((0, 0.0, RIM_Z + 0.02), (RX * 0.78, RY * 0.80, 0.11), subdivisions=4), BELLY)
 
@@ -296,7 +302,7 @@ def build():
     b.add(nh.tube([tuple(p) for p in tp], tr, sides=16), SHELL)
     b.add(nh.tube([tuple(tp[-1]), tuple(tp[-1] + (tp[-1] - tp[-2]).normalized() * 0.06)], [0.06, 0.035], sides=12), SHELL)
 
-    fused = b.fuse(voxel=0.014, smooth=3, smooth_factor=0.5, max_tris=10000)
+    fused = b.fuse(voxel=0.014, smooth=3, smooth_factor=0.5, max_tris=4400)
     fused.normal_update()
     col = fused.loops.layers.color.get("Col")
 
@@ -314,7 +320,8 @@ def build():
             on_tail = v.co.y > RY * 0.9
             dist, _p = noise.voronoi(v.co * (15.0 if not on_tail else 20.0), distance_metric="DISTANCE")
             d = dist[1] - dist[0]
-            v.co += v.normal * 0.008 * nh.smoothstep(0.0, 0.25, d)
+            if on_tail:   # the carapace itself is covered by the rosette shell: no emboss poking through
+                v.co += v.normal * 0.008 * nh.smoothstep(0.0, 0.25, d)
             armour[v] = (d, on_tail)
         elif cdist(c, CAP) < min(cdist(c, SKIN), cdist(c, BELLY)):
             dist, _p = noise.voronoi(v.co * 22.0, distance_metric="DISTANCE")
@@ -330,6 +337,8 @@ def build():
             if v in armour:
                 d, on_tail = armour[v]
                 c = nh.lerp(SEAM, nh.lerp(SHELL, SHELL_PALE, nh.smoothstep(0.25, 0.6, d)), nh.smoothstep(0.02, 0.08, d))
+                if not on_tail:
+                    c = SEAM   # under the rosette shell: dark, like its seams, wherever it shows
                 ny = v.co.y / RY
                 if not on_tail and v.co.z < rim_z(max(-1, min(1, ny))) + 0.12:
                     c = nh.lerp(c, RIM, 0.5)
@@ -337,6 +346,10 @@ def build():
 
     mb = nh.MeshBuilder()
     mb.add(fused)
+    # the carapace armour as real hexagonal osteoderms (rosette_shell of glyptodon_clavipes.py): raised
+    # pale centres and dark seams, the rosettes seen on the mounts
+    mb.add(glyptodon.rosette_shell(shell_point, sub=4, keep=lambda n: n.z > -0.40, pale=SHELL_PALE, base=SHELL,
+                                   seam_col=SEAM, centre=Vector((0, 0, ZC * 0.6))))
 
     # conical marginal osteoderms along the rim (the scalloped lower edge seen in every mount)
     n_rim = 64

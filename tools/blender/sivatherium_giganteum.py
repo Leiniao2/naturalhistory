@@ -245,10 +245,10 @@ SPEC = q.Spec(
     name="SivatheriumGiganteum",
     leg_f=0.73, leg_h=0.61, length=0.92, girth=(0.275, 0.29), belly=1.08,
     hump=0.28, hump_y=-0.40,
-    leg_r=(0.085, 0.085), leg_taper=0.56, foot="hoof", foot_r=1.15, stride=0.13,
+    leg_r=(0.105, 0.10), leg_taper=0.56, foot="hoof", foot_r=1.15, stride=0.13,
     neck_len=0.34, neck_angle=42, neck_r=(0.22, 0.15),
     head_len=0.44, head_r=(0.135, 0.14), snout_r=(0.075, 0.085), head_pitch=40, cranium=1.05,
-    eye_t=EYE_T, eye_u=EYE_U / (0.14 / 0.44), eye_r=0.025, ears="none",
+    eye_t=EYE_T, eye_u=EYE_U / (0.14 / 0.44), eye_r=0.031, ears="none",
     tail_len=0.36, tail_r=0.028, tail_tuft=0.04, tail_droop=0.92,
     # the small cones over the eyes; the great palmate pair behind them is extra_details
     horns=[dict(t=0.33, s=sx * 0.12, u=0.22, len=0.08, r=0.026, dir=(sx * 0.45, -0.15, 1), tip=0.009, knob=0.012,
@@ -260,7 +260,12 @@ SPEC = q.Spec(
 )
 
 _L = q.Layout(SPEC)
-# species-specific head (this process only; the shared builder is unchanged)
+# species-specific head and legs (this process only; the shared builder is unchanged): the lofted
+# giraffid legs of samotherium_boissieri.py (knee, hock with its point, long cannons, fetlock, cloven
+# hooves) replace the builder's ellipsoid muscle blobs, which read as lumpy sticks
+import samotherium_boissieri as samo  # noqa: E402
+q.leg_front = samo.leg_front
+q.leg_hind = samo.leg_hind
 q.neck_head = sivatherium_neck_head
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@ import nh_neo_quad as q  # noqa: E402
 # Muzzle shortening (brevirostris): head-axis positions ahead of the stop (t 0.47) are pulled back
 # by MZ, from the Musee Crozatier and Zhoukoudian skulls (snout clearly shorter than Crocuta's and
 # Dinocrocuta's, the face very deep under a towering sagittal crest).
-MZ = 0.85
+MZ = 0.76   # b18 re-audit: 0.85 -> 0.76 (side head photos: muzzle ahead of the eye ~0.45 of head length)
 
 
 def _m(t):
@@ -62,7 +62,8 @@ HEAD = [
     (1.035, 0.160, -0.205, 0.132),
     (1.055, 0.106, -0.125, 0.094),
 ]
-HEAD = [(_m(t), top, bot, w) for t, top, bot, w in HEAD]
+# b18 re-audit: the muzzle widened toward the hyena front face (muzzle ~0.55 of cheek width, broad blunt nose)
+HEAD = [(_m(t), top, bot, w * (1.0 + 0.2 * nh.smoothstep(0.45, 0.7, t))) for t, top, bot, w in HEAD]
 
 
 def _g(x, c, w):
@@ -245,7 +246,7 @@ def ear(mb, L, surf, sx, coat):
     face = Vector((sx * 0.45, -1.0, 0.05)).normalized()        # the opening looks forward-out
     face = (face - up * face.dot(up)).normalized()
     side = up.cross(face).normalized()
-    H, W = 0.15, 0.064                                         # ear height, half-width at the widest
+    H, W = 0.125, 0.058                                        # ear height, half-width at the widest
     rows, cols = 8, 9
     bm = bmesh.new()
     front, back = [], []
@@ -310,7 +311,7 @@ def eyes(mb, L, surf):
         long_ax = (L.F * 1.0 + L.U * 0.05)
         long_ax = (long_ax - ne * long_ax.dot(ne)).normalized()
         rot = Matrix((long_ax, ne.cross(long_ax).normalized(), ne)).transposed()
-        mb.add(nh.ellipsoid(tuple(pe - ne * r * 0.15 + long_ax * r * 0.2), (r * 1.65, r * 0.95, r * 0.30),
+        mb.add(nh.ellipsoid(tuple(pe - ne * r * 0.15 + long_ax * r * 0.2), (r * 1.35, r * 0.8, r * 0.30),
                             subdivisions=2, rotation=rot), (0.07, 0.05, 0.04))
         centre = pe - ne * r * 0.78
         mb.add(nh.ellipsoid(tuple(centre), (r * 1.05,) * 3, subdivisions=3), (0.20, 0.12, 0.06))
@@ -329,7 +330,7 @@ def nose_and_canines(mb, L, surf):
     # a big, blunt black rhinarium at the top of the muzzle front, overhanging the lip, comma nostrils
     p, _n = surf.hit(L.h(0.8, 0, 0.09), L.F)
     nose = (0.06, 0.05, 0.05)
-    c = p - L.F * 0.010   # set deeper into the short muzzle
+    c = p - L.F * 0.017   # set deeper into the short muzzle (b18: 0.010 -> 0.017, flush rhinarium)
     mb.add(nh.ellipsoid(tuple(c), (0.034, 0.027, 0.026), subdivisions=3, rotation=_rot(L.F, L.U)), nose)
     for sx in (-1, 1):
         nos = c + L.F * 0.020 + Vector((sx * 0.012, 0, 0)) - L.U * 0.002
@@ -377,7 +378,7 @@ SPEC = q.Spec(
     leg_r=(0.082, 0.068), leg_taper=0.62, foot="paw", foot_r=1.15, stride=0.12,
     neck_len=0.30, neck_angle=14, neck_r=(0.22, 0.16),
     head_len=0.36, head_r=(0.09, 0.10), snout_r=(0.04, 0.045), head_pitch=18, cranium=1.0, jaw=0.7,
-    eye_t=0.48, eye_u=0.8, eye_r=0.025,
+    eye_t=0.47, eye_u=0.8, eye_r=0.021,
     ears="none",
     tail_len=0.0, mane=0.05,
     coat=(0.70, 0.53, 0.32), dark=(0.45, 0.34, 0.22), pale=(0.84, 0.78, 0.66), mane_col=DARK,

@@ -162,16 +162,16 @@ def torso(b):
         return 1.0 + 0.05 * max(0.0, -n.z)          # slight belly sag
     # a very deep, broad barrel (deeper than the legs below it are long), about as long as the
     # animal is tall; the back falls gently from the withers to the rump
-    b.add(oriented((0, 0.02, 1.32), (0.50, 0.74, 0.52), pitch=-2, segments=32, rings=24, deform=barrel))
-    b.add(oriented((0, -0.40, 1.34), (0.47, 0.40, 0.50)))             # deep chest
+    b.add(oriented((0, -0.02, 1.38), (0.48, 0.72, 0.45), pitch=7, segments=32, rings=24, deform=barrel))
+    b.add(oriented((0, -0.40, 1.38), (0.45, 0.40, 0.46)))             # deep chest
     # one long, smooth back from the withers (the high point) to a slightly lower croup, so the
     # top view is one egg-shaped body with no lobes or waist
-    b.add(oriented((0, 0.0, 1.60), (0.34, 0.86, 0.22), pitch=3, segments=28, rings=18))
-    b.add(oriented((0, 0.40, 1.34), (0.485, 0.46, 0.45)))             # rump, blending into the barrel
-    b.add(oriented((0, 0.0, 0.96), (0.40, 0.52, 0.18)))               # belly, low and full
+    b.add(oriented((0, -0.14, 1.585), (0.33, 0.74, 0.22), pitch=11, segments=28, rings=18))
+    b.add(oriented((0, 0.42, 1.30), (0.42, 0.44, 0.40)))              # rump: narrower and lower, rounding off behind
+    b.add(oriented((0, 0.0, 1.06), (0.38, 0.50, 0.16)))               # belly, full but well clear of the ground
     for s in (-1, 1):
         b.add(oriented((s * 0.28, -0.48, 1.26), (0.16, 0.28, 0.38), pitch=-8))   # shoulder blade
-        b.add(oriented((s * 0.26, 0.50, 1.24), (0.17, 0.32, 0.40), pitch=10))    # haunch
+        b.add(oriented((s * 0.25, 0.50, 1.18), (0.17, 0.30, 0.38), pitch=10))    # haunch
     # the nape: one smooth slope from the withers down onto the low-slung head (no step or collar)
     b.add(oriented((0, -0.70, 1.54), (0.27, 0.26, 0.18), pitch=14))
 
@@ -184,16 +184,16 @@ def leg(b, name):
         # a massive pillar: thick upper arm, the elbow at the belly line, forearm, wrist, foot
         pts = [(x * 0.95, y + 0.02, LEG_TOP), (x, y + stride * 0.15 + 0.02, 0.86), (x, y + stride * 0.45, 0.58),
                (x, y + stride * 0.8, 0.30), (x, fy, 0.08), (x, fy, 0.0)]
-        radii = [0.23, 0.19, 0.165, 0.15, 0.155, 0.165]
-        b.add(oriented((x * 1.03, y - 0.01, 1.08), (0.21, 0.26, 0.32), pitch=-8))            # upper arm muscle
+        radii = [0.20, 0.16, 0.14, 0.128, 0.134, 0.145]
+        b.add(oriented((x * 1.03, y - 0.01, 1.10), (0.18, 0.23, 0.30), pitch=-8))            # upper arm muscle
         b.add(oriented((x, y + stride * 0.15 + 0.09, 0.84), (0.13, 0.12, 0.10)))            # elbow point
-        b.add(oriented((x, y + stride * 0.4, 0.62), (0.165, 0.16, 0.18)))                   # forearm muscle
+        b.add(oriented((x, y + stride * 0.4, 0.62), (0.14, 0.135, 0.16)))                   # forearm muscle
     else:
         # hind leg: heavy thigh, the knee forward at the belly line, lower leg, hock
         pts = [(x * 0.95, y, LEG_TOP), (x, y + stride * 0.2 - 0.02, 0.88), (x, y + stride * 0.5 - 0.05, 0.58),
                (x, y + stride * 0.8 + 0.01, 0.30), (x, fy, 0.08), (x, fy, 0.0)]
-        radii = [0.24, 0.19, 0.165, 0.148, 0.152, 0.16]
-        b.add(oriented((x * 1.02, y + 0.02, 1.05), (0.22, 0.30, 0.40), pitch=12))           # thigh
+        radii = [0.21, 0.16, 0.14, 0.126, 0.132, 0.142]
+        b.add(oriented((x * 1.02, y + 0.02, 1.08), (0.19, 0.27, 0.36), pitch=12))           # thigh
         b.add(oriented((x, y + stride * 0.5 - 0.09, 0.62), (0.15, 0.12, 0.10)))            # knee
     b.add(smooth_tube(pts, radii, steps=3, sides=20))
     # round, slightly spreading foot pad

@@ -13,3 +13,14 @@
 11. **Data**: none wrong.
 
 Model review 2026-12-17 (w_vert2), 2 rounds: coat rendered pale beige-grey -> grizzled brown (FUR 0.42/0.34/0.25 -> 0.27/0.19/0.12, belly darker grey), ears smaller (0.019 -> 0.016) and grey-brown instead of big pink discs. Geometry otherwise unchanged; 6324 tris. Unverified in-game.
+
+Round 2026-12-28 (batch re-audit, 4 rounds). Refs: iNaturalist research-grade photos (b21 scratch refs/rat_inat):
+obs 109501963 (walking on snow, side: best side profile), 140083510 (front face), 106878608 (side face on a branch),
+35935742 (front 3/4), 19196174. Measured on obs 109501963: nose-rump / height ~2.4, belly ~0.2 of height off the
+ground, ears ~1/3 head height, large bulging eyes.
+- Bug: at voxel 0.0145 the 1-2 cm legs were thinner than a voxel and vanished, so the hands/feet and toes floated
+  under a legless body: fused at voxel 0.0065 (decimated to ~7k), legs now visible.
+- Body stretched up 15% (ZK): nose-rump / height 2.9 -> 2.5, belly clearance ~0.2.
+- Eyes larger (r 0.0085 -> 0.0105), ears larger (0.016 -> 0.0185) and pinker, cheeks narrower (pointed face),
+  coat a little lighter/greyer, roughness 0.6 -> 0.8.
+- LOD0 6324 -> 9604 tris. sizeCm 40 = nose to tail tip: head-body ~21.5 cm, tail ~18.5 cm at that size (OK).

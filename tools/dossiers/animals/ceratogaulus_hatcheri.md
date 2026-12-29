@@ -56,3 +56,15 @@
 - Landmarks: wedge-shaped head tapering to a blunt rounded muzzle, top profile sloping gently to the nose; nose pad at the muzzle front; small eyes mid-way along the head, heavy-lidded under a low brow; small rounded ears low on the side of the head behind the eye; full cheeks and puffy whisker pads; long pale whiskers; orange upper incisors just visible under the lip; paired horns side by side in front of the eyes.
 - Old model: bulbous hippo-like muzzle, no ears, bead eyes high on the head, no mouth/incisors/whiskers (front 0, side 0).
 - New: snout_r 0.09x0.072 -> 0.045x0.040, head_len 0.19 -> 0.20, head_pitch 12 -> 8, jaw 0.75 -> 0.5, eye_t/u 0.42/0.45 -> 0.50/0.36, eye_r 0.010 -> 0.012; species-script face parts (whisker pads, brow ridges, cheeks, chin, nose bridge, small round ears), crisp rhinarium with nostrils, philtrum, two orange incisors, 8 whiskers. Front and side now match the references (face 2).
+
+## Round 2026-12-28 (batch re-audit, 5 rounds)
+Refs now viewed: Commons "Ceratogaulus hatcheri NMNH.jpg" (skeleton, side-3/4: big skull ~0.28 of length, horns on
+the nasals ahead of the eyes, arched back), "Nsthornedgopher-hlmwh-rbh13.jpg" (Horsfall 1913, side + front),
+"Ceratogaulus AMNH.jpg", "Burrowing Ceratogaulus.jpg" (fetched via the Wikipedia media list); Aplodontia rufa
+iNaturalist obs (front face 4667706-series file 02, side 07).
+- Face: the muzzle was a long, narrow, drooping mouse snout; Aplodontia/Horsfall faces are blunt and broad:
+  snout_r (0.045, 0.040) -> (0.062, 0.055), head_r (0.125, 0.10) -> (0.13, 0.105), head pitch 8 -> 12 deg,
+  head_len kept ~0.205 (skull large, NMNH).
+- Horns thicker at the base (r 0.028 -> 0.035), as the broad bony horn cores.
+- Body surface was lumpy (shag 0.003 + fur bake): shag 0.0012 and quality.json detail fur -> skin (smooth short coat).
+- Body tris budget 3800 -> 3000 (LOD0 13812 -> 11732, most of the rest is claws and whiskers).

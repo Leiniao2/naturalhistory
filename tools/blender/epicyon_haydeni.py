@@ -27,6 +27,8 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+import copy  # noqa: E402
+import canis_lupus as cl  # noqa: E402  (canid kit body; nothing changes until install())
 
 
 # Head in head-axis units (fractions of head_len): t along the axis (0 = occiput, 1 = nose),
@@ -282,11 +284,38 @@ def face_details(mb, L, surf):
                alpha=nh.IVORY_ALPHA)
 
 
+def _epicyon():
+    """The canid kit (canis_lupus.WOLF) reshaped to Epicyon (2026-12-28): scaled to a 0.91 m withers
+    (x1.12), a heavy, deep-chested, broad trunk (chest floor 0.45 of the withers as on the restoration,
+    wolf 0.51; 15% longer, 25% wider; withers a little above the croup), thick limbs (x1.35) with short
+    metapodials, a thick neck carrying the head at shoulder level, and this script's own lofted
+    hyena-like skull (SKULL / JAW, unchanged) with its zygomatic bulge."""
+    P = copy.deepcopy(cl.WOLF)
+    P["scale"] = 1.12
+    P["trunk"] = [(round(y * 1.15, 3), zt + (0.03 if y < -0.1 else 0.0) - (0.03 * (y - 0.1) / 0.5 if y > 0.1 else 0.0),
+                   zb - (0.08 if y < 0.0 else 0.05), hw * 1.25, kb * 0.8)
+                  for y, zt, zb, hw, kb in P["trunk"]]
+    f, h = P["front"], P["hind"]
+    f.update(x=0.10, shoulder=(-0.46, 0.56), elbow=(-0.35, 0.37), carpus=(-0.37, 0.12), fet=(-0.385, 0.045),
+             paw=(-0.42, 0.0), r=[v * 1.35 for v in f["r"]], paw_r=0.042)
+    h.update(x=0.095, hip=(0.40, 0.66), stifle=(0.27, 0.44), hock=(0.48, 0.18), fet=(0.455, 0.045), paw=(0.425, 0.0),
+             r=[v * 1.35 for v in h["r"]], paw_r=0.040, thigh=(0.10, 0.19, 0.22))
+    P["neck"] = dict(root=(-0.45, 0.64), head=(-0.66, 0.77), r0=(0.19, 0.165), r1=(0.15, 0.135), ruff=0.0)
+    P["head_pitch"] = 14
+    P["skull"], P["jaw"] = SKULL, JAW
+    P["cheek"] = (0.38, 0.29, 0.04, (0.10, 0.18, 0.12))      # zygomatic arch / masseter bulge
+    P["brow"] = (0.5, 0.0, 0.15)     # no fur tuft (buried inside the skull)
+    P["tail"] = dict(root=(0.54, 0.63), pts=[(0.60, 0.625), (0.67, 0.595), (0.74, 0.56), (0.80, 0.545), (0.85, 0.555)],
+                     r=[0.042, 0.050, 0.056, 0.056, 0.046, 0.022])
+    P["iris"] = (0.50, 0.33, 0.12)
+    return P
+
+
 SPEC = q.Spec(
     name="EpicyonHaydeni",
-    leg_f=0.44, leg_h=0.43, length=0.90, girth=(0.185, 0.24), belly=0.95,
+    leg_f=0.44, leg_h=0.43, length=0.86, girth=(0.185, 0.24), belly=0.95,
     leg_r=(0.064, 0.056), leg_taper=0.55, foot="paw", foot_r=1.1, stride=0.14,
-    neck_len=0.17, neck_angle=9, neck_r=(0.17, 0.13),
+    neck_len=0.25, neck_angle=30, neck_r=(0.19, 0.15),
     head_len=0.37, head_r=(0.08, 0.09), snout_r=(0.035, 0.04), head_pitch=14, cranium=1.0, jaw=0.0,
     eye_t=0.585, eye_u=0.82, eye_r=0.023,
     ears="none", tail_len=0.0,
@@ -294,9 +323,10 @@ SPEC = q.Spec(
     pattern=q.combine(grey_saddle((0.48, 0.45, 0.40)), cheeks((0.86, 0.81, 0.70)),
                       q.lower_legs((0.36, 0.31, 0.26), z1=0.75, amount=0.85), eye_liner(),
                       mouth()),
-    extra=extra, extra_details=face_details,
-    shag=0.006, voxel=0.016, max_tris=4200,
+    extra=None, extra_details=face_details,
+    shag=0.004, voxel=0.013, max_tris=3600,
 )
 
 if __name__ == "__main__":
+    cl.install(_epicyon())
     q.main(SPEC)

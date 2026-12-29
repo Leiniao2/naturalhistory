@@ -72,3 +72,13 @@
   eye radius 0.0085->0.0075, sunk 0.0035 into the skin, raised 0.005; front-teeth lateral splay 0.25->0.12; cheek teeth
   ~15 % shorter; no skin ripple on the head (y < -0.45). Face now 2 from side and front. LOD0 15528 tris (unchanged).
 - Note: the Blender preview of the baked "skin" normal map looks bumpy on the head; the geometry itself is smooth.
+
+## 2026-12-28 re-audit (batch 23)
+- References re-fetched via en/de/fr Wikipedia media lists: SqualodonJF.png (side), Squalodon_BW.jpg (3/4), S. bariensis skulls
+  (Commons, lateral), Inia geoffrensis head-on (Amazonas_Flussdelfin_Apure_Duisburg_02.jpg) and side face
+  (Inia_geoffrensis_179341177.jpg) as living face proxies, Inia skull (MUSE), Platanista photos.
+- Biggest gap: the baked "skin" normal map (soft folds) made the whole body look hammered/lumpy; living odontocete skin is
+  taut and smooth (as the Orca and humpback models already use). quality.json detail skin -> none.
+- Face: eye radius 0.0075 -> 0.0095 (dolphin eye ~2.5 cm on 2.5-3 m, ~0.5 % of length) with a darker socket, so it reads
+  as in the Inia side face; rest gape 4 -> 2 deg (teeth interlock, as in the restoration); no pink on the forward-facing jaw tips;
+  colour speckle halved. Body proportions unchanged (still match section 5). LOD0 15528 tris.

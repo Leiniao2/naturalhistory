@@ -36,15 +36,15 @@ def make():
         name="Repenomamus",
         paint=dn.make_paint(FUR, FUR_LIGHT, CHEST, mottle=0.25, head=(0.32, 0.25, 0.18), head_y=-0.5),
         hip_y=0.28, hip_z=0.25, body_len=0.60, torso_w=0.14, torso_h=0.15, belly=0.035, chest_dz=-0.01,
-        tail_len=0.56, tail_r=0.32, tail_droop=-0.10,
+        tail_len=0.95, tail_r=0.36, tail_droop=-0.16,
         neck_len=0.08, neck_rise=0.03, neck_r=0.09, neck_s=0.0,
-        head_rows=[(0.0, 0.0, 0.10, 0.09), (-0.08, -0.01, 0.10, 0.085), (-0.16, -0.025, 0.07, 0.06),
-                   (-0.23, -0.04, 0.04, 0.035), (-0.26, -0.045, 0.0, 0.0)],
+        head_rows=[(0.0, 0.0, 0.10, 0.09), (-0.07, -0.008, 0.102, 0.082), (-0.14, -0.022, 0.066, 0.058),
+                   (-0.20, -0.036, 0.044, 0.038), (-0.245, -0.044, 0.026, 0.024), (-0.26, -0.045, 0.0, 0.0)],
         head_len=0.26, head_h=0.09, head_w=0.10,
         leg_type="column", leg_r=0.065, leg_x=0.085, toes=5, toe_len=0.04, toe_r=0.012, claw=0.02, stride=0.05,
         fore="leg", fore_type="bent", arm_r=0.05, fore_toes=5, shoulder_dy=0.08,
         eye_r=0.013, eye_pos=(-0.13, 0.03, 0.78), eye_col=(0.05, 0.04, 0.03),
-        fuzz=0.005, scales=0.0, voxel=0.01, max_tris=11000,
+        fuzz=0.003, scales=0.0, voxel=0.01, max_tris=8500,
     )
     # barrel-shaped ribcage: widest mid-trunk, narrowing to the shoulders and hips (not a box)
     s.blobs.append(((0, s.hip_y - s.body_len * 0.55, s.hip_z - 0.03), (0.175, 0.26, 0.15), False))
@@ -64,7 +64,7 @@ FACE_PASS = dict(
     drop=[((0.0634, -0.57, 0.3025), 0.026)],
     eye=dict(at=(0.066, -0.57, 0.305), out=(1, -0.35, 0.4), r=0.013, sink=0.5, lid=0.22, brow=0.5, bulge=0.1,
              iris=(0.06, 0.04, 0.03), skin=(0.32, 0.25, 0.18)),
-    sculpt=[((0.0, -0.684, 0.262), (0.036, 0.022, 0.03), 0.005),                # nose pad mound
+    sculpt=[((0.0, -0.684, 0.262), (0.028, 0.018, 0.024), 0.003),                # nose pad mound
             ((0.095, -0.5, 0.27), (0.03, 0.055, 0.035), 0.005, (1, 0, 0)),     # cheeks
             ((0.045, -0.64, 0.25), (0.02, 0.04, 0.02), 0.003, (1, 0, 0))],     # whisker pads
     nostrils=dict(at=(0.012, -0.694, 0.265), out=(0.6, -1, 0.2), r=0.0055, depth=0.8),

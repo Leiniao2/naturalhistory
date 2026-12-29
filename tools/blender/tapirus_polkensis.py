@@ -1,10 +1,14 @@
 """
-Procedural Tapirus polkensis (late Miocene - early Pliocene of North
-America), a small dwarf tapir, for map colonies.
+Procedural Tapirus polkensis (late Miocene - early Pliocene of North America; the Gray Fossil Site,
+Tennessee), a small dwarf tapir of ~125 kg, for map colonies.
 
-Built the same way as tapirus_indicus.py (short trunk via Spec.trunk_len),
-smaller, and in a plain brown coat (unlike the living Malayan tapir, no
-fossil evidence for a saddle pattern). Faces -Y, pivot on the ground.
+Built on tapirus_indicus.py's tapir (Kit: lofted trunk, deep crested neck, deep head with the
+drooping proboscis, cupped oval ears, 4/3-toed feet), scaled to 0.75 (125 kg against the Malayan
+tapir's ~300 kg: (125/300)^(1/3) = 0.75 -> rump ~0.75 m, head and body ~1.5 m), with a lowland-tapir
+(T. terrestris) back line: withers nearly as high as the rump, a low crest of mane along the neck.
+Coat inferred from living American tapirs (no fossil evidence for colour): plain dark grey-brown,
+paler grey-buff cheeks, throat and chest, white ear rims. Tooth and skull details in
+tools/dossiers/animals/tapirus_polkensis.md. Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/tapirus_polkensis.py -- [--render out.png]
@@ -12,24 +16,98 @@ Usage:
 Output: Assets/Resources/Models/Species/TapirusPolkensis.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
+from mathutils import Vector, noise
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+import tapirus_indicus as ti  # noqa: E402
+
+COAT = (0.25, 0.20, 0.165)
+PALE = (0.55, 0.48, 0.40)
+SCALE = 0.75
+
+
+class PolKit(ti.Kit):
+    # lowland-tapir back: withers 0.95 of the rump, a mane crest on the neck
+    TRUNK = [
+        (0.818, 0.72, 0.60, 0.04),
+        (0.800, 0.80, 0.50, 0.12),
+        (0.765, 0.870, 0.455, 0.190),
+        (0.700, 0.935, 0.430, 0.240),
+        (0.600, 0.970, 0.418, 0.268),
+        (0.440, 0.980, 0.405, 0.288),
+        (0.240, 0.970, 0.395, 0.298),
+        (0.040, 0.950, 0.400, 0.288),
+        (-0.100, 0.935, 0.415, 0.260),
+        (-0.220, 0.925, 0.440, 0.225),
+        (-0.320, 0.900, 0.470, 0.185),
+        (-0.390, 0.850, 0.520, 0.150),
+    ]
+    NECK = [
+        (-0.120, 0.900, 0.500, 0.175),
+        (-0.250, 0.930, 0.460, 0.190),
+        (-0.340, 0.920, 0.420, 0.175),
+        (-0.430, 0.880, 0.390, 0.160),
+        (-0.500, 0.830, 0.380, 0.140),
+        (-0.560, 0.770, 0.400, 0.130),
+        (-0.600, 0.710, 0.420, 0.115),
+    ]
+
+
+K = PolKit(SCALE)
+ti.K = K
+ti.EAR_BASE = COAT
+
+
+def coat(co, n, c, s):
+    """Plain dark grey-brown; paler cheeks, throat and chest; darker legs; the hooves kept."""
+    k = K.k
+    y, z = co[1] / k, co[2] / k
+    base = COAT
+    if True:
+        p = math.radians(K.HEAD_PITCH)
+        F, U = Vector((0, -math.cos(p), -math.sin(p))), Vector((0, -math.sin(p), math.cos(p)))
+        d = Vector(co) - Vector(K.HEAD_BASE) * k
+        t = d.dot(F) / (K.HEAD_LEN * k)
+        u = d.dot(U) / (K.HEAD_LEN * k)
+        cheek = nh.smoothstep(-0.05, -0.20, u) * nh.smoothstep(0.85, 0.6, t) * nh.smoothstep(-0.2, 0.05, t)
+        base = nh.lerp(base, PALE, 0.75 * cheek)
+    throat = nh.smoothstep(0.12, 0.06, abs(co[0] / k)) * nh.smoothstep(-0.36, -0.48, y) * nh.smoothstep(0.62, 0.48, z) * nh.smoothstep(0.30, 0.42, z)
+    base = nh.lerp(base, PALE, 0.55 * throat)
+    base = nh.lerp(base, tuple(x * 0.7 for x in COAT), nh.smoothstep(0.35, 0.15, z))
+    base = nh.lerp(base, tuple(x * 0.75 for x in base), 0.35 * nh.smoothstep(0.4, 0.95, n[2]))
+    base = nh.lerp(base, tuple(x * 0.85 for x in base), 0.4 * max(0.0, noise.noise(Vector(co) * (9.0 / k))))
+    hoof = max(0.0, min(1.0, (nh.luminance(c) - 0.09) / (nh.luminance(ti.HOOF) - 0.09)))
+    if hoof > 0 and z < 0.06:
+        return nh.lerp(base, ti.HOOF, hoof)
+    return base
+
+
+def mane(b, L):
+    """A low, short-haired crest of mane along the top of the neck (as in T. terrestris)."""
+    pts = [K.v(0, -0.20, 0.915), K.v(0, -0.33, 0.925), K.v(0, -0.45, 0.88), K.v(0, -0.53, 0.815)]
+    b.add(nh.tube([tuple(p) for p in pts], [0.015 * K.k, 0.03 * K.k, 0.03 * K.k, 0.015 * K.k], sides=10,
+                  scale_xy=(0.8, 1.0)), COAT)
+
 
 SPEC = q.Spec(
     name="TapirusPolkensis",
-    leg_f=0.40, leg_h=0.43, length=0.66, girth=(0.155, 0.18), belly=1.05,
-    leg_r=(0.05, 0.054), leg_taper=0.6, foot="pillar", foot_r=0.9, stride=0.08,
-    neck_len=0.14, neck_angle=8, neck_r=(0.115, 0.088),
-    head_len=0.22, head_r=(0.058, 0.055), snout_r=(0.028, 0.031), head_pitch=42, jaw=1.1,
-    trunk_len=0.10, trunk_r=0.025, trunk_curl=0.25,
-    eye_t=0.32, eye_u=0.26, eye_r=0.0105, ears="round", ear_size=0.048,
-    tail_len=0.05, tail_r=0.013, tail_tuft=0.0, tail_droop=0.5,
-    coat=(0.38, 0.30, 0.21), dark=(0.23, 0.18, 0.12), pale=(0.58, 0.49, 0.37),
-    hoof_col=(0.15, 0.13, 0.11), countershade=0.4, voxel=0.011, max_tris=3800,
+    leg_f=0.44 * SCALE, leg_h=0.42 * SCALE, length=0.80 * SCALE, girth=(0.30 * SCALE, 0.28 * SCALE),
+    stride=0.10 * SCALE,
+    head_len=PolKit.HEAD_LEN * SCALE, head_r=(0.09 * SCALE, 0.11 * SCALE), snout_r=(0.03, 0.03),
+    head_pitch=PolKit.HEAD_PITCH,
+    eye_t=PolKit.EYE_T, eye_u=PolKit.EYE_U / (0.11 / PolKit.HEAD_LEN), eye_r=0.0095 * SCALE, ears="none",
+    tail_len=0.05, tail_r=0.015,
+    coat=COAT, dark=COAT, pale=PALE, hoof_col=ti.HOOF, countershade=0.0, pattern=coat,
+    voxel=0.012 * SCALE, max_tris=5000,
+    extra=mane, extra_details=ti.face_details,
 )
 
 if __name__ == "__main__":
+    ti.install(SPEC)
     q.main(SPEC)

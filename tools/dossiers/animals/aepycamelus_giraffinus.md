@@ -78,3 +78,27 @@ deep jaw angle; split upper lip (two lobes + cleft line), drooping rounded lower
 the top-front of the nose; leaf ears 0.19 m (0.4 head length), up and slightly out; smooth poll and throat latch into
 the neck. Colour: grey-brown face and muzzle, whitish lips, chin and brow patch (guanaco pattern, inferred). Front and
 side now score 2. LOD0 21000 -> 21196 tris. Ears are a little shorter than a guanaco's, following Horsfall.
+
+## Rework 2026-12-28 (model-iterate, "still too crude")
+References added: N. Tamura life restoration (Commons `Aepycamelus_NT_small.jpg`, side), R. B. Horsfall 1913
+*Alticamelus* restoration (Commons `Alticamelus.jpg`, three-quarter side, head raised), AMNH mount (oblique),
+guanaco head profile (Leona Amarga) and llama face close-up ("Don't You Dare Spit", Commons) for the face.
+No top view exists; top outline inferred from guanaco herd photos (narrow trunk, rounded rump).
+
+Measured on Tamura (fractions of head-top height) vs model before -> after:
+| ratio | Tamura | Harder | Horsfall | old | new |
+|---|---|---|---|---|---|
+| withers | 0.74 | 0.63 | - | 0.65 | 0.69 |
+| chest floor | 0.46 | 0.41 | (long-legged) | 0.41 | 0.43 |
+| trunk depth | 0.27 | 0.22 | depth/floor 0.41 | 0.23 | 0.27 |
+| trunk length | 0.58 | 0.59 | length/depth 1.9 | 0.65 | 0.59 |
+| neck depth at root / mid / under head | ~0.20 / 0.08 / 0.06 | | | 0.115 / 0.09 / 0.065 (tube) | 0.20 / 0.085 / 0.07 |
+
+Changes: trunk shortened 10% and deepened (length:depth 2.6 -> 2.2); the neck is now lofted along an S-curve
+with laterally compressed egg sections that flare into a broad base flowing into the brisket, plus a withers fill
+(was a uniform tube stuck on top of the chest); legs rebuilt with fore-aft-deep sections, a thick forearm and
+gaskin, point of elbow, knee and hock, slim cannons and a split two-toed pad. Head: new profile HEAD_A (the old
+HEAD is kept for Hemiauchenia/Oxydactylus/Poebrotherium) with a blunt deep muzzle (depth 0.31-0.33 HL to the
+lip pad, lips 0.62 of orbit width), eye moved to 0.39 HL and enlarged (r 2.4 -> 3.1 cm) with a dark rim,
+softer brow, longer ears (0.19 -> 0.21 m), finer nostril slits and gape. mapHip 0.44 -> 0.43.
+Face front and side now read as a guanaco-type camelid face. LOD0 21196 -> 20156 tris.

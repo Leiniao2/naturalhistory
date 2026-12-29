@@ -49,3 +49,17 @@
 
 ## Model log
 - 2026-12-14 face rework: big dark set eyes 0.14, nose pad + side nostrils, snout bridge, soft mouth line, tall cupped round ears; score 0 -> 2
+
+## Re-audit 2026-12-28 (model-iterate, 6 rounds)
+- Refs fetched: Commons Leptictidium_Artist's_Impression.png (side, best), Leptictidium.jpg and Leptictidium.png
+  (side restorations, 2nd/3rd artists), Leptictidium_nasutum2.jpg (leaping), Urzeitliches_Springtier_01.jpg (Messel
+  skeleton, lateral), Leptictidium_auderiense_skeleton.JPG, Freiburg slab; 8 iNaturalist research-grade *Rhynchocyon*
+  sengi photos (face analogue: big eye with pale ring, long tapering mobile snout).
+- Old: head as long as the trunk with a thick wedge snout and a lower jaw running 70% of the snout, trunk low and
+  nearly horizontal, cupped ears baked black.
+- New: head_len 0.17->0.13 with snout 1.5->1.8 head units and radii (0.2, 0.08)->(0.15, 0.055) (thin proboscis), jaw
+  0.7->0.42 of the snout, larger eye (0.14->0.17) with a pale eye ring and pale throat, body raised and tilted up at the
+  front (shoulder 0.64->0.78, hip 0.52->0.60) as in the restorations, rufous coat (Artist's Impression); ears fused into
+  the head so they bake cleanly.
+- Left: the body is still less steeply inclined than the restorations; forelimbs and feet are builder tubes.
+- LOD0 12987 -> 12205 tris. Unverified in-game.

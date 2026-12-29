@@ -33,7 +33,7 @@ WHITE = (0.94, 0.92, 0.88)
 FEMALE = "--female" in sys.argv
 NAME = "AntilocapraAmericanaFemale" if FEMALE else "AntilocapraAmericana"
 BLACK = (0.07, 0.05, 0.04)
-MASK = (0.30, 0.19, 0.11) if FEMALE else BLACK   # does have a brown face, bucks a black mask
+MASK = (0.30, 0.19, 0.11) if FEMALE else (0.12, 0.08, 0.05)   # does have a brown face, bucks a black-brown mask
 TAN = (0.74, 0.50, 0.27)
 
 
@@ -46,9 +46,10 @@ def markings(co, n, c, s):
     W = 0.0
     # white lower flanks / belly, between the elbow and the stifle; the boundary rises toward the
     # middle of the flank (higher behind the shoulder than the photo's straight line would be)
-    if L.ys + 0.02 < co.y < L.yh - 0.06 and co.z > s.leg_f * 0.97:
+    # (photos: the white reaches about half way up the flank, its top edge arching higher mid-body)
+    if L.ys - 0.01 < co.y < L.yh - 0.03 and co.z > s.leg_f * 0.85:
         mid = 1.0 - abs((co.y - (L.ys + L.yh) * 0.5) / ((L.yh - L.ys) * 0.5 + 0.02))
-        line = L.axis_z(co.y) - gz * 0.15 + gz * 0.25 * mid
+        line = L.axis_z(co.y) - gz * 0.08 + gz * 0.22 * mid
         W = max(W, nh.smoothstep(line + 0.02, line - 0.02, co.z))
     # inner thighs white down to the stifle
     if co.y > L.yh - 0.05 and co.z > s.leg_h * 0.55 and abs(co.x) < gy * 0.6 and n.y > -0.2:
@@ -57,7 +58,7 @@ def markings(co, n, c, s):
     rump = Vector((0, L.yh + gy * 0.9, L.zh + gz * 0.15))
     d = (Vector(co) - rump)
     if co.y > L.yh - 0.05 and n.y > -0.2:
-        disc = nh.smoothstep(0.23, 0.17, Vector((d.x * 0.85, 0.0, d.z * 0.9)).length)
+        disc = nh.smoothstep(0.29, 0.22, Vector((d.x * 0.85, 0.0, d.z * 0.9)).length)
         W = max(W, nh.smoothstep(-0.2, 0.25, n.y) * disc)
         # down the backs of the thighs
         if co.z > s.leg_h * 0.72 and n.y > 0.25:
@@ -67,7 +68,7 @@ def markings(co, n, c, s):
     t = dn.dot(L.neck_dir) / max(s.neck_len, 1e-3)
     on_neck = (dn - L.neck_dir * dn.dot(L.neck_dir)).length < s.neck_r[0] * 1.5 and 0.0 < t < 1.1
     if on_neck and n.y < 0.15 and n.z < 0.5:
-        for b0, w in ((0.30, 0.12), (0.78, 0.09)):
+        for b0, w in ((0.28, 0.15), (0.74, 0.12)):
             W = max(W, (1 - nh.smoothstep(w * 0.6, w, abs(t - b0))) * nh.smoothstep(0.15, -0.35, n.y + n.z * 0.3))
     # white lower chest between the forelegs
     if L.ys - gy * 1.2 < co.y < L.ys + 0.05 and s.leg_f * 0.97 < co.z < L.zf - gz * 0.1 and n.y < -0.3 \
@@ -81,7 +82,7 @@ def markings(co, n, c, s):
     side = abs(co.x)
     on_head = (d - L.F * d.dot(L.F)).length < s.head_r[1] * 1.8
     if on_head and -0.1 < tt < 1.15:
-        if 0.22 < tt < 0.93 and up > 0.0 and side < s.head_r[0] * (0.62 - tt * 0.25):   # dark mask down the face
+        if 0.22 < tt < 0.93 and up > 0.0 and side < s.head_r[0] * (0.50 - tt * 0.22):   # dark mask down the face
             c = nh.lerp(c, MASK, 0.85)
         elif 0.30 < tt < 0.95 and up < 0.02:                                          # white cheeks and lips
             c = nh.lerp(c, WHITE, 0.85)
@@ -110,64 +111,116 @@ def horns(mb, L, surf):
             col = nh.horn_gradient(root, q.tube_tip(root, dirn, ln, (0, 0, 0)), nh.contrast(HORN, L.s.coat), HORN_TIP, start=0.05)
             mb.add(q.bent_tube(root, dirn, ln + 0.02, 0.016, bend=(0, 0, 0), tip_r=0.004, flat=0.7), col, alpha=nh.HORN_ALPHA)
             continue
-        # erect lyre: straight up, only the top third hooks back and in
-        dirn, bend, ln = (sx * 0.30, -0.08, 1), (-sx * 0.55, 0.55, -0.1), 0.30
-        # start well inside the skull so the sheath's flat base cap is buried, not a dark block by the eye
-        root = p - nrm * 0.03 - Vector(dirn).normalized() * 0.03
-        col = nh.horn_gradient(root, q.tube_tip(root, dirn, ln, bend), nh.contrast(HORN, L.s.coat), HORN_TIP, start=0.05)
-        mb.add(q.bent_tube(root, dirn, ln + 0.03, 0.034, bend=bend, tip_r=0.005, flat=0.62), col, alpha=nh.HORN_ALPHA)
-        mb.add(q.bent_tube(root + Vector((sx * 0.040, -0.022, 0.13)), (sx * 0.05, -1, 0.75), 0.065, 0.02,  # prong on the horn's front
-                           bend=(0, 0, 0.5), tip_r=0.004, flat=0.55), col, alpha=nh.HORN_ALPHA)
+        # Buck sheaths (iNat front/side face photos): rising nearly straight up in front of the ears
+        # for two thirds of their length, diverging a little to about the ear spacing, then the top
+        # hooks back and in; a broad, flat prong points forward from the front about 40% up.
+        # Drawn as an explicit curve: (out, back, up) from the root, and the radius.
+        p, nrm = surf.near(Vector(L.h(0.25, sx * 0.15, 0.36)))   # on the skull roof above the eye
+        root = p - nrm * 0.012
+        prof = [(0.000, 0.003, -0.02, 0.034), (0.000, 0.000, 0.000, 0.034), (0.008, -0.005, 0.050, 0.032),
+                (0.018, -0.008, 0.100, 0.029), (0.028, -0.007, 0.150, 0.024), (0.035, 0.000, 0.195, 0.018),
+                (0.036, 0.015, 0.232, 0.013), (0.029, 0.038, 0.258, 0.009), (0.019, 0.062, 0.266, 0.005),
+                (0.012, 0.078, 0.262, 0.002)]
+        pts = [root + Vector((sx * o, b_, u)) for o, b_, u, _r in prof]
+        col = nh.horn_gradient(pts[1], pts[-1], nh.contrast(HORN, L.s.coat), HORN_TIP, start=0.05)
+        mb.add(nh.tube([tuple(v) for v in pts], [r for *_x, r in prof], sides=12, scale_xy=(1.0, 0.72)), col,
+               alpha=nh.HORN_ALPHA)
+        pr = [root + Vector((sx * 0.016, -0.008, 0.088)), root + Vector((sx * 0.018, -0.040, 0.098)),
+              root + Vector((sx * 0.019, -0.066, 0.116)), root + Vector((sx * 0.019, -0.076, 0.130))]
+        mb.add(nh.tube([tuple(v) for v in pr], [0.019, 0.014, 0.007, 0.002], sides=10, scale_xy=(0.55, 1.0)), col,
+               alpha=nh.HORN_ALPHA)
 
 
-def joints(b, foot, r):
-    """Fetlock knob above the sloping pastern (the builder's hoof leg: fetlock at foot + (0, -0.4r, 1.6r))."""
-    fet = foot + Vector((0, -r * 0.4, r * 1.6))
-    b.add(nh.ellipsoid(tuple(fet + Vector((0, r * 0.15, 0))), (r * 1.2, r * 1.35, r * 1.3)), TAN)
+def _hoof(b, s, fet, toe, r):
+    """Fetlock knob, a short sloping pastern and a small, pointed black hoof (no dewclaws)."""
+    b.add(nh.ellipsoid(tuple(fet), (r * 1.1, r * 1.25, r * 1.2)), q.colour_of(s, q.COAT))
+    pastern = fet.lerp(toe, 0.55) + Vector((0, 0, 0.004))
+    b.add(nh.tube([tuple(fet), tuple(pastern)], [r * 0.95, r * 0.85], sides=10), q.colour_of(s, q.COAT))
+    b.add(nh.tube([tuple(pastern), tuple(toe + Vector((0, 0, r * 0.35)))], [r * 0.9, r * 1.05], sides=10),
+          q.colour_of(s, q.HOOFC))
+
+
+def leg_front(b, L, x, stride):
+    """A runner's foreleg (refs: iNat side photos): the shoulder and upper arm as one lean mass
+    inside the body line, a muscular forearm tapering fast into a flat knee, then a long thin cannon
+    (about half the forearm's width), a small fetlock and a pointed hoof. Replaces the builder's
+    generic foreleg, whose stacked tubes and knobs read as a lumpy post."""
+    s = L.s
+    gz = s.girth[1]
+    zt, ys = s.leg_f, L.ys
+    col = q.colour_of(s, q.COAT)
+    elbow = Vector((x, ys + 0.035, zt * 0.93))
+    knee = Vector((x, ys + stride * 0.5, 0.30))
+    fet = Vector((x, ys + stride * 0.95 - 0.012, 0.085))
+    toe = Vector((x, ys + stride - 0.035, 0.0))
+    b.add(nh.ellipsoid((x * 0.92, ys + 0.0, zt + gz * 0.15), (0.048, 0.075, 0.15), subdivisions=3), col)  # arm
+    b.add(nh.tube([(x * 0.95, ys + 0.01, zt + gz * 0.3), tuple(elbow), tuple(knee)], [0.05, 0.040, 0.021], sides=14), col)
+    b.add(nh.ellipsoid(tuple(elbow.lerp(knee, 0.28) + Vector((0, -0.004, 0))), (0.033, 0.038, (knee - elbow).length * 0.36),
+                       subdivisions=3), col)                                                              # forearm
+    b.add(nh.ellipsoid(tuple(knee + Vector((0, -0.003, 0))), (0.021, 0.022, 0.028), subdivisions=2), col)  # knee
+    b.add(nh.tube([tuple(knee), tuple(fet)], [0.0185, 0.0165], sides=10), col)                             # cannon
+    _hoof(b, s, fet, toe, 0.0175)
+
+
+def leg_hind(b, L, x, stride):
+    """Hind leg: a big thigh and buttock in the rump, the stifle forward under the flank, a lean
+    gaskin angling back to a sharp hock, a long thin cannon, fetlock and hoof."""
+    s = L.s
+    gz = s.girth[1]
+    zt, yh = s.leg_h, L.yh
+    col = q.colour_of(s, q.COAT)
+    stifle = Vector((x * 1.04, yh - 0.05, zt * 0.86))
+    hock = Vector((x, yh + 0.075 + stride * 0.5, 0.34))
+    fet = Vector((x, yh + stride * 0.7 + 0.012, 0.085))
+    toe = Vector((x, yh + stride * 0.7 - 0.025, 0.0))
+    b.add(nh.ellipsoid((x * 0.9, yh + 0.015, zt + gz * 0.2), (0.07, 0.115, 0.19), subdivisions=3), col)    # thigh
+    b.add(nh.tube([(x * 0.9, yh, zt + gz * 0.35), tuple(stifle), tuple(hock)], [0.06, 0.046, 0.022], sides=14), col)
+    b.add(nh.ellipsoid(tuple(stifle.lerp(hock, 0.33) + Vector((0, 0.006, 0))), (0.034, 0.042, (hock - stifle).length * 0.36),
+                       subdivisions=3), col)                                                              # gaskin
+    b.add(nh.ellipsoid(tuple(hock + Vector((0, 0.012, 0.012))), (0.018, 0.026, 0.03), subdivisions=2), col)  # point of hock
+    b.add(nh.tube([tuple(hock), tuple(fet)], [0.0195, 0.0168], sides=10), col)                             # cannon
+    _hoof(b, s, fet, toe, 0.0175)
+
+
+_set_eye = q.set_eye
+
+
+def dark_eye(mb, at, out, r, skin, forward, iris=None):
+    """The pronghorn's big, bulging, near-black eye in a dark ring (photos)."""
+    _set_eye(mb, at, out, r, (0.30, 0.20, 0.12), forward, iris=(0.07, 0.045, 0.03))
+
+
+q.set_eye = dark_eye
+q.leg_front = leg_front   # only inside this run: the shared builder is untouched
+q.leg_hind = leg_hind
 
 
 def body_extra(b, L):
     """Shape the light runner's body: a smooth barrel (no bulges at chest and hip), a deep
-    brisket, lean upper legs tapering smoothly into thin cannons."""
+    brisket that curves up into a tucked-up flank before the hind legs."""
     s = L.s
     gy, gz = s.girth
-    b.add(nh.ellipsoid((0, (L.ys + L.yh) * 0.5, L.axis_z(0) + gz * 0.05), (gy * 1.0, s.length * 0.62, gz * 0.95),
+    b.add(nh.ellipsoid((0, (L.ys + L.yh) * 0.5 - 0.03, L.axis_z(0) + gz * 0.08), (gy * 1.0, s.length * 0.58, gz * 0.92),
                        subdivisions=3), TAN)
-    b.add(nh.ellipsoid((0, L.ys + gy * 0.2, L.zf - gz * 0.3), (gy * 0.85, gy * 1.2, gz * 0.8), subdivisions=3), TAN)
-    for x, st in ((-gy * 0.62, -s.stride), (gy * 0.62, s.stride * 0.8)):
-        r = s.leg_r[0]
-        zt = s.leg_f
-        elbow = Vector((x, L.ys + r * 0.6, zt * 0.88))
-        knee = Vector((x, L.ys + st * 0.55, zt * 0.36))
-        b.add(nh.tube([(x * 0.9, L.ys, zt + gz * 0.4), tuple(elbow), tuple(elbow.lerp(knee, 0.6)), tuple(knee)],
-                      [r * 1.6, r * 1.42, r * 1.12, r * 0.6], sides=12), TAN)
-        # the knee (carpus): a flat-fronted knob wider than the cannon below it
-        b.add(nh.ellipsoid(tuple(knee + Vector((0, -r * 0.08, 0))), (r * 0.7, r * 0.74, r * 0.95)), TAN)
-        foot = Vector((x, L.ys + st, 0.0))
-        joints(b, foot, r * s.leg_taper)
-    for x, st in ((-gy * 0.62, s.stride * 0.7), (gy * 0.62, -s.stride)):
-        r = s.leg_r[1]
-        zt = s.leg_h
-        stifle = Vector((x * 1.02, L.yh - r * 1.0, zt * 0.72))
-        hock = Vector((x, L.yh + r * 0.9 + st * 0.5, zt * 0.36))
-        b.add(nh.tube([(x * 0.85, L.yh, zt + gz * 0.3), tuple(stifle), tuple(stifle.lerp(hock, 0.55)), tuple(hock)],
-                      [r * 1.6, r * 1.35, r * 1.0, r * 0.58], sides=12), TAN)
-        # the hock: a bony point jutting back above the joint, so the leg bends visibly here
-        b.add(nh.ellipsoid(tuple(hock + Vector((0, r * 0.3, r * 0.3))), (r * 0.42, r * 0.5, r * 0.85)), TAN)
-        foot = Vector((x, L.yh + st * 0.7, 0.0))
-        joints(b, foot, r * s.leg_taper * 0.9)
+    b.add(nh.ellipsoid((0, L.ys + gy * 0.15, L.zf - gz * 0.25), (gy * 0.9, gy * 1.25, gz * 0.85), subdivisions=3), TAN)
+    # from above the barrel is widest over the ribs and belly, narrower at the shoulders
+    for sx in (-1, 1):
+        b.add(nh.ellipsoid((sx * gy * 0.35, 0.02, L.axis_z(0) - gz * 0.05), (gy * 0.8, s.length * 0.42, gz * 0.8),
+                           subdivisions=3), TAN)
+    # withers: a slight rise over the shoulder blades into the base of the neck
+    b.add(nh.ellipsoid((0, L.ys - 0.01, L.zf + gz * 0.62), (gy * 0.55, 0.11, gz * 0.4), subdivisions=3), TAN)
 
 
 SPEC = q.Spec(
     name=NAME,
-    leg_f=0.62, leg_h=0.65, length=0.66, girth=(0.155, 0.215),
+    leg_f=0.60, leg_h=0.63, length=0.58, girth=(0.165, 0.232),
     leg_r=(0.042, 0.05), leg_taper=0.5, foot="hoof", foot_r=0.75, stride=0.15,
-    neck_len=0.40, neck_angle=52, neck_r=(0.085, 0.058),
-    head_len=0.31, head_r=(0.07, 0.085), snout_r=(0.034, 0.045), head_pitch=60, eye_t=0.30, eye_u=0.62, eye_r=0.026,
-    ears="point", ear_size=0.13,
+    neck_len=0.40, neck_angle=42, neck_r=(0.095, 0.060),
+    head_len=0.31, head_r=(0.08, 0.088), snout_r=(0.040, 0.046), head_pitch=55, eye_t=0.30, eye_u=0.58, eye_r=0.031,
+    ears="point", ear_size=0.155,
     tail_len=0.08, tail_r=0.03, tail_droop=0.6,
     coat=TAN, dark=(0.60, 0.38, 0.20), pale=(0.86, 0.70, 0.50), hoof_col=(0.05, 0.05, 0.05), countershade=0.4,
-    pattern=markings, extra=body_extra, extra_details=horns, shag=0.003, voxel=0.014,
+    pattern=markings, extra=body_extra, extra_details=horns, shag=0.0, voxel=0.014, max_tris=6000,
 )
 
 if __name__ == "__main__":

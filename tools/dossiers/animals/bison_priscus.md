@@ -55,3 +55,24 @@
 - Landmarks measured on the head-on photo (bonnet top to muzzle = 1): horn bases at 0.35, eyes at 0.58, forelock reaches ~0.50 between the eyes; bonnet width ~0.7 of that height, face at eye level ~0.52, muzzle pad ~0.33 of the bonnet width. Profile: face ~55-60 deg from horizontal, forehead wool bulging ahead of the face line, deep jaw, beard hanging from chin back along the throat; ears mostly hidden in the wool under the horns.
 - Old model: a smooth tube face with a crease across the forehead, eyes right under the horns, muzzle as wide as the skull, beard a dangling stick, no forelock (face score 0-1).
 - New (species script only, bison_head/nose/head_t): woolly bonnet + forelock ellipsoids in the head frame, orbit bulges, tapered face to a bare grey-brown nose pad (MUZZLE colour, no shag), slanted comma nostrils and mouth crease, straight deep jaw line, beard wedge, small leaf ears; snout_r 0.12x0.095 -> 0.07x0.085, eye_t 0.34 -> 0.46, eye_r 0.028, head_pitch 68 -> 60, horn roots moved in (s 0.42 -> 0.36) so they rise out of the wool. Body unchanged. LOD0 19830 -> 19910 tris.
+
+## Re-audit (2026-12-28)
+- **Refs**:
+  - Commons "Steppe_Bison.jpg" (mounted skeleton, three-quarter side);
+  - iNaturalist research-grade Bison bison and wisent photos (scratch inat_bison):
+    - obs 57288212: bull head-on, with a long beard;
+    - obs 4104712: head side;
+    - obs 20464487: wisent three-quarter.
+- **r0 problems**:
+  - Legs short: belly clearance / height 0.21 (measure.py). The mount and photos show ~0.3.
+  - The face was a narrow tube under a small bonnet, so the head was much narrower than the woolly bonnet and muzzle in the head-on photo.
+  - The beard was a thin wedge, and the eyes were hidden.
+- **Fixes (species script only)**:
+  - leg_f 0.54 → 0.76, leg_h 0.53 → 0.74, belly 1.04 → 1.0;
+  - bonnet 0.185 → 0.225 wide, with a bigger forelock and jowls;
+  - face rows 0.09/0.068 → 0.15/0.12 wide, muzzle 0.078 → 0.115, snout_r (0.07, 0.085) → (0.105, 0.09), with the jaw broadened;
+  - the beard is longer and broader (0.075 wide, 0.16 deep);
+  - eye_r 0.028 → 0.032.
+- **Measured**: belly clearance 0.21 → 0.28 of height; height/length 0.68 → 0.78 (horns included).
+- **Left**: the face surface is still smooth. The wool texture comes only from the "fur" normal map, so the face scores ~1.
+- Tris 19,910 → 19,912. Unverified in-game.

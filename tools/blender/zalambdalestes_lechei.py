@@ -35,14 +35,14 @@ def make():
         paint=dn.make_paint(FUR, FUR_LIGHT, BELLY, mottle=0.15),
         hip_y=0.20, hip_z=0.31, body_len=0.40, torso_w=0.12, torso_h=0.115, belly=0.0, chest_dz=-0.13,
         tail_len=0.78, tail_r=0.24, tail_droop=-0.22,
-        neck_len=0.05, neck_rise=0.02, neck_r=0.07, neck_s=0.0,
+        neck_len=0.05, neck_rise=0.02, neck_r=0.058, neck_s=0.0,
         head_rows=[(0.0, 0.0, 0.065, 0.062), (-0.06, -0.008, 0.058, 0.052), (-0.12, -0.025, 0.032, 0.028),
                    (-0.19, -0.04, 0.018, 0.016), (-0.24, -0.05, 0.010, 0.010), (-0.26, -0.054, 0.0, 0.0)],
         head_len=0.26, head_h=0.062, head_w=0.065,
         leg_r=0.05, knee_fwd=0.12, ankle_back=0.11, toes=5, toe_len=0.085, toe_r=0.008, claw=0.008, stride=0.03,
         fore="leg", fore_type="bent", arm_r=0.022, fore_toes=5, shoulder_dy=0.04, fore_len_ratio=0.62,
         eye_r=0.013, eye_pos=(-0.05, 0.02, 0.8), eye_col=(0.04, 0.03, 0.03),
-        fuzz=0.004, scales=0.0, voxel=0.007, max_tris=10000,
+        fuzz=0.004, scales=0.0, voxel=0.007, max_tris=7500,
     )
     hb = s.head_base
 
@@ -66,7 +66,7 @@ FACE_PASS = dict(
              col=(0.25, 0.17, 0.13)),
     paint=[((0.0, -0.538, 0.157), (0.013, 0.012, 0.013), NOSE)],
     whiskers=[dict(at=(0.012, -0.47, 0.158), n=5, length=0.05, r=0.0006, col=(0.15, 0.12, 0.10), fan=0.8, droop=0.1)],
-    ears=[dict(base=(0.05, -0.252, 0.262), up=(0.55, 0.35, 1), open=(1, -0.4, 0.1), length=0.05, width=0.022,
+    ears=[dict(base=(0.05, -0.252, 0.262), up=(0.55, 0.35, 1), open=(1, -0.4, 0.1), length=0.064, width=0.03,
                cup=0.55, shape="round", coat=EAR, inner=(0.75, 0.55, 0.50))],
 )
 fp.hook(FACE_PASS)

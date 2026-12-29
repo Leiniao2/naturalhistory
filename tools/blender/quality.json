@@ -6,6 +6,56 @@
     "hero": false
   },
   "models": {
+    "OdobenusRosmarus": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "PontolisMagnus": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "MiroungaLeonina": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoErectus": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoFloresiensis": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoHabilis": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoHeidelbergensis": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoNaledi": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "OrrorinTugenensis": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ParanthropusBoisei": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ParanthropusRobustus": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "IctitheriumViverrinum": {
+      "detail": "fur"
+    },
+    "ProcaviaCapensis": {
+      "detail": "fur"
+    },
     "GiantRoundworm": {
       "detail": "none"
     },
@@ -261,7 +311,7 @@
       "detail": "skin"
     },
     "ArchaeotheriumMortoni": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Archaeothyris": {
       "detail": "skin"
@@ -348,7 +398,7 @@
       "detail": "skin"
     },
     "AustralopithecusAfarensis": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Austriadactylus": {
       "detail": "skin"
@@ -376,7 +426,7 @@
       "hero": true
     },
     "BasilosaurusCetoides": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -546,7 +596,7 @@
       "detail": "scales"
     },
     "CeratogaulusHatcheri": {
-      "detail": "fur"
+      "detail": "skin"
     },
     "Ceratosaurus": {
       "detail": "scales",
@@ -688,7 +738,7 @@
       "detail": "skin"
     },
     "DaeodonShoshonensis": {
-      "detail": "skin",
+      "detail": "fur",
       "mapSize": 1024,
       "hero": true
     },
@@ -701,7 +751,7 @@
       "detail": "scales"
     },
     "DarwiniusMasillae": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Darwinopterus": {
       "detail": "skin"
@@ -715,7 +765,7 @@
       "hero": true
     },
     "DeinogalerixKoenigswaldi": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Deinonychus": {
       "detail": "scales",
@@ -764,7 +814,7 @@
       "detail": "skin"
     },
     "Didelphodon": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Diictodon": {
       "detail": "skin"
@@ -825,7 +875,7 @@
       "hero": true
     },
     "DorudonAtrox": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -937,7 +987,7 @@
       "hero": true
     },
     "EohippusAngustidens": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Eoraptor": {
       "detail": "scales"
@@ -1079,7 +1129,7 @@
       "detail": "skin"
     },
     "GiantPanda": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Giganotosaurus": {
       "detail": "scales",
@@ -1226,7 +1276,7 @@
       "detail": "skin"
     },
     "HippopotamusAmphibius": {
-      "detail": "skin",
+      "detail": "wrinkle",
       "mapSize": 1024,
       "hero": true
     },
@@ -1300,7 +1350,7 @@
       "detail": "skin"
     },
     "IcaronycterisIndex": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Ichthyornis": {
       "detail": "skin"
@@ -1317,7 +1367,7 @@
       "hero": true
     },
     "IndohyusIndirae": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Iniopteryx": {
       "detail": "skin"
@@ -1657,12 +1707,12 @@
       "detail": "shell"
     },
     "MegatheriumAmericanum": {
-      "detail": "skin",
+      "detail": "fur",
       "mapSize": 1024,
       "hero": true
     },
     "MegatheriumTarijense": {
-      "detail": "skin",
+      "detail": "fur",
       "mapSize": 1024,
       "hero": true
     },
@@ -1676,7 +1726,7 @@
       "detail": "skin"
     },
     "MesohippusBairdi": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Mesolimulus": {
       "detail": "shell"
@@ -1691,7 +1741,7 @@
       "detail": "scales"
     },
     "MetaxytheriumFloridanum": {
-      "detail": "hide",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -1791,7 +1841,7 @@
       "detail": "scales"
     },
     "OdobenocetopsPeruvianus": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -1860,7 +1910,7 @@
       "hero": true
     },
     "PachycrocutaBrevirostris": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "PakicetusAttocki": {
       "detail": "skin"
@@ -1872,7 +1922,7 @@
       "detail": "shell"
     },
     "PalaeolagusHaydeni": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Palaeoniscum": {
       "detail": "scales"
@@ -1928,7 +1978,7 @@
       "detail": "shell"
     },
     "PerucetusColossus": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -1945,7 +1995,7 @@
       "detail": "shell"
     },
     "PhenacodusPrimaevus": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "PhiomiaSerridens": {
       "detail": "skin",
@@ -2075,7 +2125,7 @@
       "detail": "scales"
     },
     "ProtocerasCeler": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Protoceratops": {
       "detail": "scales"
@@ -2092,7 +2142,7 @@
       "detail": "scales"
     },
     "Protungulatum": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Psarolepis": {
       "detail": "scales"
@@ -2157,7 +2207,7 @@
       "detail": "shell"
     },
     "Repenomamus": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Retiophyllia": {
       "detail": "shell"
@@ -2187,7 +2237,7 @@
       "hero": true
     },
     "RodhocetusKasranii": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -2308,14 +2358,14 @@
       "detail": "scales"
     },
     "SimbakubwaKutokaafrika": {
-      "detail": "skin",
+      "detail": "fur",
       "mapSize": 1024
     },
     "Simosuchus": {
       "detail": "scales"
     },
     "Sinodelphys": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Sinosauropteryx": {
       "detail": "scales"
@@ -2385,7 +2435,7 @@
       "detail": "skin"
     },
     "SqualodonCalvertensis": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -2507,7 +2557,7 @@
       "detail": "skin"
     },
     "ThreeToedSloth": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Thrinaxodon": {
       "detail": "skin"
@@ -2595,7 +2645,7 @@
       "detail": "shell"
     },
     "TwoToedSloth": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Tylosaurus": {
       "detail": "scales",
@@ -2641,7 +2691,7 @@
       "hero": true
     },
     "VampireBat": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Varanops": {
       "detail": "skin"
@@ -2662,7 +2712,7 @@
       "detail": "skin"
     },
     "VulcanopsJennyworthyae": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "Waagenophyllum": {
       "detail": "shell"
@@ -2717,7 +2767,7 @@
       "hero": true
     },
     "Zalambdalestes": {
-      "detail": "skin"
+      "detail": "fur"
     },
     "PanenkaCanadensis": {
       "detail": "shell"
@@ -2832,6 +2882,373 @@
     },
     "MaratusVolansFemale": {
       "detail": "skin"
+    },
+    "RhinolophusFerrumequinum": {
+      "detail": "fur"
+    },
+    "CamelopsHesternus": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "DinohippusMexicanus": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ProtylopusPetersoni": {
+      "detail": "fur"
+    },
+    "EquusPrzewalskii": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "OrycteropusAfer": {
+      "detail": "skin"
+    },
+    "HippidionPrincipale": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "Gorilla": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "GorillaFemale": {
+      "detail": "fur"
+    },
+    "Bonobo": {
+      "detail": "fur"
+    },
+    "Dryopithecus": {
+      "detail": "fur"
+    },
+    "Oreopithecus": {
+      "detail": "fur"
+    },
+    "GigantopithecusBlacki": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "GlossotheriumRobustum": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "MylodonDarwinii": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ScelidotheriumLeptocephalum": {
+      "detail": "fur"
+    },
+    "HapalopsElongatus": {
+      "detail": "fur"
+    },
+    "AustralopithecusAfricanus": {
+      "detail": "fur"
+    },
+    "AgriotheriumAfricanum": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "HesperocyonGregarius": {
+      "detail": "fur"
+    },
+    "MaiacetusInuus": {
+      "detail": "skin"
+    },
+    "AilurarctosLufengensis": {
+      "detail": "fur"
+    },
+    "ProtocetusAtavus": {
+      "detail": "skin"
+    },
+    "GeorgiacetusVogtlensis": {
+      "detail": "skin"
+    },
+    "RemingtonocetusHarudiensis": {
+      "detail": "skin"
+    },
+    "UrsavusElmensis": {
+      "detail": "fur"
+    },
+    "MyrmecophagaTridactyla": {
+      "detail": "fur"
+    },
+    "OkapiaJohnstoni": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "TolypeutesMatacus": {
+      "detail": "hide"
+    },
+    "DasypusNovemcinctus": {
+      "detail": "hide"
+    },
+    "BohliniaAttica": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "BosPrimigenius": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "BosPrimigeniusFemale": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "ProlibytheriumMagnieriFemale": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "EotragusSansaniensis": {
+      "detail": "hide"
+    },
+    "CanthumeryxSirtensis": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "DiscokeryxXiezhi": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ProlibytheriumMagnieri": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "MoropusElatus": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "AncylotheriumPentelicum": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "EomaiaScansoria": {
+      "detail": "fur"
+    },
+    "ChrysochlorisAsiatica": {
+      "detail": "fur"
+    },
+    "OvisCanadensis": {
+      "detail": "hide"
+    },
+    "OvisCanadensisFemale": {
+      "detail": "hide"
+    },
+    "AstrapotheriumMagnum": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HemiaucheniaMacrocephala": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "HydropotesInermis": {
+      "detail": "fur"
+    },
+    "HydropotesInermisFemale": {
+      "detail": "fur"
+    },
+    "OxydactylusLongipes": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "PoebrotheriumWilsoni": {
+      "detail": "fur"
+    },
+    "EubalaenaGlacialis": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "DiacodexisPakistanensis": {
+      "detail": "fur"
+    },
+    "LlanocetusDenticrenatus": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "TitanohyraxUltimus": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ArchaeomeryxOptatus": {
+      "detail": "fur"
+    },
+    "ArchaeoindrisFontoynontii": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "DromiciopsGliroides": {
+      "detail": "fur"
+    },
+    "ProailurusLemanensis": {
+      "detail": "fur"
+    },
+    "PteropusVampyrus": {
+      "detail": "fur"
+    },
+    "OnychonycterisFinneyi": {
+      "detail": "fur"
+    },
+    "PseudaelurusQuadridentatus": {
+      "detail": "fur"
+    },
+    "ElephantulusMyurus": {
+      "detail": "fur"
+    },
+    "CebuellaPygmaea": {
+      "detail": "fur",
+      "mapSize": 512
+    },
+    "LemurCatta": {
+      "detail": "fur"
+    },
+    "DaubentoniaMadagascariensis": {
+      "detail": "fur"
+    },
+    "EkorusEkakeran": {
+      "detail": "fur"
+    },
+    "MicrocebusBerthae": {
+      "detail": "fur"
+    },
+    "ProlemurSimus": {
+      "detail": "fur"
+    },
+    "ArchaeolemurMajori": {
+      "detail": "fur"
+    },
+    "MegaladapisEdwardsi": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "EosimiasSinensis": {
+      "detail": "fur",
+      "mapSize": 512
+    },
+    "PalaeopropithecusIngens": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "GuloGulo": {
+      "detail": "fur"
+    },
+    "PalaeoloxodonNamadicus": {
+      "detail": "wrinkle",
+      "mapSize": 1024
+    },
+    "DidelphisMarsupialis": {
+      "detail": "fur"
+    },
+    "MegalictisFerox": {
+      "detail": "fur"
+    },
+    "HylobatesLar": {
+      "detail": "fur",
+      "mapSize": 512
+    },
+    "StegodonZdanskyi": {
+      "detail": "wrinkle",
+      "mapSize": 1024
+    },
+    "MelesMeles": {
+      "detail": "fur"
+    },
+    "MacacaFuscata": {
+      "detail": "fur",
+      "mapSize": 512
+    },
+    "EomanisWaldi": {
+      "detail": "skin"
+    },
+    "CeratotheriumSimum": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "ManisPalaeojavanica": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "PatriomanisAmericana": {
+      "detail": "skin"
+    },
+    "ElephasMaximus": {
+      "detail": "wrinkle",
+      "mapSize": 1024
+    },
+    "DicerorhinusSumatrensis": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "LoxodontaCyclotis": {
+      "detail": "wrinkle",
+      "mapSize": 1024
+    },
+    "ArctocephalusPusillus": {
+      "detail": "fur"
+    },
+    "ArctocephalusPusillusFemale": {
+      "detail": "fur"
+    },
+    "MetamynodonPlanifrons": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "TapirusIndicus": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "TapirusPolkensis": {
+      "detail": "skin"
+    },
+    "RhinocerosUnicornis": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "BarytheriumGrave": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "MammutAmericanum": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "DaouitheriumRebouli": {
+      "detail": "skin",
+      "mapSize": 512
+    },
+    "EnaliarctosMealsi": {
+      "detail": "fur"
+    },
+    "EritheriumAzzouzorum": {
+      "detail": "fur",
+      "mapSize": 512
+    },
+    "TenrecEcaudatus": {
+      "detail": "fur"
+    },
+    "TenrecEcaudatusJuvenile": {
+      "detail": "fur"
+    },
+    "PhyseterMacrocephalus": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "PhyseterMacrocephalusFemale": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "OrcinusOrcaFemale": {
+      "detail": "none",
+      "mapSize": 1024
+    },
+    "ThreeToedSlothFemale": {
+      "detail": "fur"
+    },
+    "VolaticotheriumWalk": {
+      "detail": "fur"
+    },
+    "Volaticotherium": {
+      "detail": "fur"
     }
   }
 }

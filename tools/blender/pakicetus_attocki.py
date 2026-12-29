@@ -26,21 +26,21 @@ SPEC = q.Spec(
     name="PakicetusAttocki",
     # Thewissen et al. 2001 skeleton / restorations: a deep, stocky trunk on fairly slender legs
     # (trunk depth ~ leg length), short thick neck, big long head carried low, thick tapering tail
-    length=0.74, shoulder=0.64, hip=0.68, width=0.16, depth=0.2, belly=1.06,
+    length=0.74, shoulder=0.70, hip=0.74, width=0.15, depth=0.18, belly=1.04,
     fore_r=0.05, hind_r=0.066, shin=0.55, foot="hoof", foot_r=0.03, hock=0.55, stride=0.07,
     neck_len=0.2, neck_angle=14, neck_r=0.1,
     head_len=0.33, head_w=0.32, head_h=0.34, snout=0.95, snout_r=(0.32, 0.13), snout_flat=0.85, snout_tilt=6,
     muzzle="carnivore", jaw=0.95, jaw_r=0.18,
     ear=0.11, ear_shape="round", ear_angle=45, eye=0.095, eye_pos=(0.2, -0.22, 0.24), eye_up=True, nose_col=(0.1, 0.08, 0.07),
-    tail_len=0.75, tail_r=0.07, tail_angle=-28, tail_curl=22,
+    tail_len=0.75, tail_r=0.055, tail_angle=-28, tail_curl=22,
     coat=(0.50, 0.38, 0.28), back=(0.36, 0.27, 0.20), pale=(0.85, 0.80, 0.70), pale_amt=0.9,
-    muzzle_col=(0.24, 0.19, 0.16),
+    muzzle_col=(0.40, 0.31, 0.23),   # only a little darker than the coat (the dark tip read as a pig disc)
     voxel=0.0105, max_tris=12000, ground=(0.50, 0.46, 0.30),
     # face rework 2026-12-14 (nh_pal_quad opt-in face fields + teeth() below): archaeocete face (Pakicetus
     # skull, Thewissen restorations / models): a long narrow toothed snout, eyes high and close on top of the
     # head (set, under a brow), small cupped ears, a small dark nose at the tip, long gape
     eye_style="set", eye_sink=0.35, lid=0.15, iris=(0.1, 0.07, 0.05), brow=0.6,
-    nose_pad=0.4, nostrils=0.3, nostril_style="slit", nostril_z=0.2, nostril_spread=0.9,
+    nose_pad=0.15, nostrils=0.2, nostril_style="slit", nostril_z=0.2, nostril_spread=0.9,
     lip=0.008, lip_corner=-0.2, lip_col=(0.35, 0.27, 0.2), face_res=1, ear_cup=0.5, ear_turn=5,
 )
 
@@ -70,7 +70,7 @@ def teeth(mb, L, surf, n=7, size=0.045, f0=0.25):
 
 
 def more(mb, L, surf):
-    teeth(mb, L, surf, 6, 0.04, 0.35)
+    teeth(mb, L, surf, 7, 0.065, 0.3)   # skull: big conical front teeth, triangular cheek teeth
 
 
 if __name__ == "__main__":

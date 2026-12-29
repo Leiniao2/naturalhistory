@@ -40,8 +40,8 @@ import delphinus_delphis as dd  # noqa: E402
 VOXEL = 0.008
 MAX_TRIS = 11200
 
-BLACK = (0.07, 0.075, 0.09)
-SLATE = (0.16, 0.17, 0.20)
+BLACK = (0.12, 0.13, 0.15)
+SLATE = (0.24, 0.25, 0.28)
 WHITE = (0.92, 0.92, 0.90)
 MOTTLE = (0.55, 0.56, 0.58)
 GROOVE = (0.30, 0.30, 0.33)
@@ -144,7 +144,7 @@ def flipper(sign):
     and drooping a little: a lofted aerofoil (thick rounded leading edge, thin trailing edge),
     not a voxel slab, so its edges stay clean. Its root is sunk into the flank."""
     import bmesh
-    droop, sweep = math.radians(16), 0.50
+    droop, sweep = math.radians(42), 0.45
 
     def frame(u, v):
         x = sign * (dd.w(u) * 0.62 + v * math.cos(droop))
@@ -315,9 +315,10 @@ def _knob(mb, tree, y, u, r, rad):
     """A tubercle: a low rounded knob, half sunk in the skin (not a bead stuck on)."""
     c, n = _on_skin(tree, y, u, r)
     q = Vector((0.0, 0.0, 1.0)).rotation_difference(n)
-    bm = nh.uv_ellipsoid((0, 0, 0), (rad, rad * 1.1, rad * 0.8), segments=8, rings=5)
+    rad *= 0.72
+    bm = nh.uv_ellipsoid((0, 0, 0), (rad, rad * 1.1, rad * 0.7), segments=8, rings=5)
     nh.transform(bm, q.to_matrix().to_4x4())
-    nh.transform(bm, Matrix.Translation(c - n * rad * 0.42))
+    nh.transform(bm, Matrix.Translation(c - n * rad * 0.50))
     mb.add(bm, KNOB)
 
 

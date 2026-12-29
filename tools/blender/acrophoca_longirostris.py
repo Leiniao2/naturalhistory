@@ -57,13 +57,13 @@ STATIONS = [
     (-0.470, 0.130, 0.066, 0.068, 0.072),
     (-0.420, 0.106, 0.073, 0.075, 0.080),
     (-0.365, 0.080, 0.090, 0.092, 0.098),
-    (-0.300, 0.054, 0.114, 0.114, 0.120),   # shoulders
-    (-0.220, 0.038, 0.134, 0.132, 0.138),
-    (-0.130, 0.030, 0.146, 0.142, 0.146),   # chest
-    (-0.030, 0.028, 0.150, 0.144, 0.146),   # deepest, mid-trunk
-    (0.080, 0.030, 0.140, 0.134, 0.134),
-    (0.190, 0.032, 0.120, 0.114, 0.116),
-    (0.290, 0.036, 0.092, 0.088, 0.086),
+    (-0.300, 0.054, 0.116, 0.118, 0.126),   # shoulders
+    (-0.220, 0.038, 0.138, 0.140, 0.150),
+    (-0.130, 0.030, 0.152, 0.152, 0.162),   # chest
+    (-0.030, 0.028, 0.156, 0.155, 0.163),   # deepest, mid-trunk (plumper, as in the life restoration)
+    (0.080, 0.030, 0.146, 0.144, 0.148),
+    (0.190, 0.032, 0.124, 0.120, 0.124),
+    (0.290, 0.036, 0.094, 0.090, 0.088),
     (0.370, 0.038, 0.068, 0.064, 0.060),    # pelvis
     (0.440, 0.040, 0.050, 0.044, 0.040),
     (0.490, 0.041, 0.034, 0.030, 0.027),    # tail base, hind flippers attach
@@ -201,7 +201,7 @@ def _smooth_rows(rows, per=3):
 
 # fore-flipper axis: from the elbow (inside the chest) down, back and a little out to the tip
 FORE_ROOT = Vector((0.085, -0.255, -0.075))
-FORE_TIP = Vector((0.170, -0.040, -0.180))
+FORE_TIP = Vector((0.175, -0.010, -0.200))
 
 
 def fore_flipper(sx):
@@ -314,8 +314,8 @@ def paint(co, n, c):
     col = nh.lerp(BELLY, FLANK, k)
     col = nh.lerp(col, BACK, nh.smoothstep(0.35, 0.9, n.z))
     # faint dark spots, most visible on the pale flanks and throat
-    sp = nh.smoothstep(0.42, 0.55, noise.noise(co * 22.0))
-    col = nh.lerp(col, (0.33, 0.32, 0.33), 0.55 * sp * (1.0 - nh.smoothstep(0.3, 0.8, n.z)))
+    sp = nh.smoothstep(0.30, 0.42, noise.noise(co * 22.0))
+    col = nh.lerp(col, (0.15, 0.145, 0.15), 0.75 * sp * (1.0 - 0.6 * nh.smoothstep(0.3, 0.9, n.z)))
     col = nh.lerp(col, BACK, 0.18 * max(0.0, noise.noise(co * 6.0)))
     if co.y < -0.54:
         col = face_paint(co, n, col)

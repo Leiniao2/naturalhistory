@@ -38,17 +38,17 @@ HEAD = [  # (t, u top, u bottom, half width, bias)
     (0.20, 0.285, -0.32, 0.245, -0.12),
     (0.30, 0.25, -0.28, 0.225, -0.10),
     (0.40, 0.21, -0.23, 0.18, -0.05),
-    (0.52, 0.175, -0.19, 0.15, 0.0),
-    (0.64, 0.155, -0.17, 0.134, 0.02),
-    (0.76, 0.145, -0.16, 0.128, 0.03),
-    (0.86, 0.14, -0.155, 0.13, 0.03),
-    (0.94, 0.138, -0.145, 0.134, 0.02),
-    (0.99, 0.134, -0.134, 0.134, 0.0),
-    (1.015, 0.126, -0.122, 0.126, 0.0),
-    (1.03, 0.112, -0.108, 0.112, 0.0),
+    (0.52, 0.172, -0.19, 0.15, 0.0),
+    (0.64, 0.150, -0.168, 0.132, 0.02),
+    (0.76, 0.134, -0.150, 0.120, 0.03),
+    (0.86, 0.122, -0.135, 0.114, 0.03),
+    (0.94, 0.114, -0.122, 0.110, 0.02),
+    (0.99, 0.108, -0.110, 0.108, 0.0),
+    (1.015, 0.100, -0.100, 0.100, 0.0),
+    (1.03, 0.088, -0.088, 0.088, 0.0),
 ]
 EYE_T, EYE_U = 0.33, 0.12          # small eye high on the side, under the brow and the supraorbital horn
-MOUTH = [(0.97, -0.105), (0.90, -0.125), (0.80, -0.135), (0.70, -0.14), (0.60, -0.15), (0.53, -0.15)]
+MOUTH = [(0.97, -0.090), (0.90, -0.105), (0.80, -0.120), (0.70, -0.14), (0.60, -0.15), (0.53, -0.15)]
 
 
 def head_pt(L, t, w=0.0, u=0.0):
@@ -108,25 +108,76 @@ def pig_neck_head(b, L):
     b.add(nh.ellipsoid(tuple(head_pt(L, 0.10, 0, -0.22) + L.neck_dir * 0.02), (0.16 * HL, 0.16 * HL, 0.14 * HL)), c)
     # chin / lower lip, ending behind the disc
     b.add(nh.ellipsoid(tuple(head_pt(L, 0.86, 0, -0.135)), (0.08 * HL, 0.09 * HL, 0.035 * HL)), c)
-    # ears: upright, pointed leaves ~0.24 HL, set high at the back of the skull, tilted out and back
-    e = 0.32 * HL
-    for sx in (-1, 1):
-        base = head_pt(L, 0.05, sx * 0.15, 0.24)
-        tip = base + Vector((sx * e * 0.45, e * 0.22, e * 0.85))
-        b.add(nh.tube([tuple(base), tuple(base.lerp(tip, 0.3)), tuple(base.lerp(tip, 0.7)), tuple(tip)],
-                      [e * 0.26, e * 0.32, e * 0.19, 0.006], sides=12, scale_xy=(0.72, 1.0)), c)
+
+
+def barrel(b, L):
+    """A rounded barrel over the builder's straight trunk: widest at mid-body, so the back and flanks
+    read as an egg from above and in front (A6 restoration) instead of a slab with square corners,
+    and a rounder, sloping rump."""
+    s = L.s
+    c = q.colour_of(s, q.COAT)
+    gy, gz = s.girth
+    ym = (L.ys + L.yh) * 0.5
+    zm = (L.zf + L.zh) * 0.5
+    b.add(nh.ellipsoid((0, ym + s.length * 0.08, zm + gz * 0.16), (gy * 1.16, s.length * 0.80, gz * 0.94), subdivisions=4), c)
+    # rump rounded down toward the tail and the thighs
+    b.add(nh.ellipsoid((0, L.yh + 0.02, L.zh + gz * 0.02), (gy * 1.06, s.length * 0.32, gz * 0.90), subdivisions=3), c)
+    # broad shoulders blending the barrel into the neck (no waist step from above)
+    b.add(nh.ellipsoid((0, L.ys - 0.04, L.zf + gz * 0.15), (gy * 1.06, s.length * 0.30, gz * 0.92), subdivisions=3), c)
+    # withers, slightly higher than the croup
+    b.add(nh.ellipsoid((0, L.ys - 0.02, L.zf + gz * 0.30), (gy * 0.85, s.length * 0.25, gz * 0.85), subdivisions=3), c)
+
+
+def leaf_ear(mb, base, up, face, H, W, coat, inner):
+    """A thin, pointed, leaf-shaped pig ear (crisp shell, slightly cupped), opening along `face`."""
+    face = (face - up * face.dot(up)).normalized()
+    side = up.cross(face).normalized()
+    rows, cols = 7, 6
+    bm = bmesh.new()
+    fr, bk = [], []
+    for i in range(rows + 1):
+        u = i / rows
+        w = W * math.sin(math.pi * min(1.0, 0.25 + u * 0.75)) ** 0.8 * (1.0 - u) ** 0.35
+        rf, rb = [], []
+        for j in range(cols + 1):
+            v = j / cols * 2 - 1
+            cup = 0.30 * W * (1 - v * v) * (1 - u * 0.7)
+            th = 0.006 + 0.012 * (1 - u)
+            p = base + up * (u * H) + side * (v * w)
+            rf.append(bm.verts.new(p - face * cup))
+            rb.append(bm.verts.new(p - face * (cup + th)))
+        fr.append(rf)
+        bk.append(rb)
+    for i in range(rows):
+        for j in range(cols):
+            bm.faces.new([fr[i][j], fr[i + 1][j], fr[i + 1][j + 1], fr[i][j + 1]])
+            bm.faces.new([bk[i][j], bk[i][j + 1], bk[i + 1][j + 1], bk[i + 1][j]])
+        for j in (0, cols):
+            q4 = [fr[i][j], bk[i][j], bk[i + 1][j], fr[i + 1][j]]
+            bm.faces.new(q4 if j == 0 else list(reversed(q4)))
+    for j in range(cols):
+        bm.faces.new([fr[rows][j], fr[rows][j + 1], bk[rows][j + 1], bk[rows][j]])
+        bm.faces.new([fr[0][j], bk[0][j], bk[0][j + 1], fr[0][j + 1]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mb.add(bm, lambda co, n: inner if Vector(n).dot(face) > 0.3 else coat)
 
 
 def face_details(mb, L, surf):
-    """Crisp face marks: nostrils in the nose disc and the long gape."""
+    """Crisp face marks: leaf ears, nostrils in the nose disc and the long gape."""
     dark = (0.07, 0.05, 0.05)
     HL = L.s.head_len
+    coat = q.colour_of(L.s, q.COAT)
+    for sx in (-1, 1):
+        # upright pointed leaves ~0.3 HL, set high at the back of the skull, tilted out, opening forward-out
+        base, _n = surf.near(head_pt(L, 0.06, sx * 0.14, 0.24))
+        leaf_ear(mb, base - Vector((0, 0, 0.01)), Vector((sx * 0.45, 0.25, 1.0)).normalized(),
+                 Vector((sx * 0.5, -1.0, 0.1)), 0.30 * HL, 0.085 * HL, coat, (0.36, 0.27, 0.24))
     # the rhinarium: a flat, slightly oval disc with a bevelled rim, facing forward
     disc = (0.33, 0.25, 0.24)
     mb.add(nh.tube([tuple(head_pt(L, t)) for t in (0.95, 1.02, 1.045, 1.055)],
-                   [r * HL for r in (0.126, 0.132, 0.130, 0.117)], sides=24, scale_xy=(1.04, 0.96)), disc)
+                   [r * HL for r in (0.104, 0.110, 0.108, 0.096)], sides=24, scale_xy=(1.04, 0.96)), disc)
     for sx in (-1, 1):
-        p = head_pt(L, 1.052, sx * 0.047, 0.0)
+        p = head_pt(L, 1.052, sx * 0.040, 0.0)
         mb.add(nh.ellipsoid(tuple(p), (0.018 * HL, 0.012 * HL, 0.032 * HL), subdivisions=2), dark)
         pts = []
         for t, u in MOUTH:
@@ -150,12 +201,12 @@ def face_colour(co, n, c, s):
 SPEC = q.Spec(
     name="KubanochoerusGigas",
     # adult male; shoulder ~1.0 m, head+body ~2.1 m, belly clearance ~0.47 of shoulder height
-    leg_f=0.46, leg_h=0.47, length=0.92, girth=(0.235, 0.27), belly=1.18,
+    leg_f=0.53, leg_h=0.54, length=0.92, girth=(0.235, 0.26), belly=1.0,
     hump=0.04, hump_y=-0.42,
     leg_r=(0.068, 0.071), leg_taper=0.50, foot="hoof", foot_r=1.1, stride=0.12,
-    neck_len=0.10, neck_angle=8, neck_r=(0.22, 0.20),
+    neck_len=0.12, neck_angle=-6, neck_r=(0.22, 0.20),
     # long wedge-shaped pig skull (~0.27 of head+body), carried low
-    head_len=0.56, head_r=(0.13, 0.19), snout_r=(0.068, 0.062), head_pitch=24, jaw=1.35, cranium=1.1,
+    head_len=0.56, head_r=(0.13, 0.19), snout_r=(0.068, 0.062), head_pitch=30, jaw=1.35, cranium=1.1,
     eye_t=EYE_T, eye_u=EYE_U / (0.19 / 0.56), eye_r=0.022,
     ears="none",
     tail_len=0.30, tail_r=0.020, tail_tuft=0.03, tail_droop=0.80,
@@ -174,7 +225,7 @@ SPEC = q.Spec(
                 bend=(-sx * 0.3, 0, 1.1)) for sx in (-1, 1)],
     coat=(0.40, 0.34, 0.28), dark=(0.24, 0.19, 0.15), pale=(0.56, 0.49, 0.41), mane_col=(0.17, 0.13, 0.10),
     skin=(0.46, 0.36, 0.33), leg_col=(0.30, 0.25, 0.21),
-    pattern=face_colour, extra_details=face_details,
+    pattern=face_colour, extra=barrel, extra_details=face_details,
     shag=0.008, voxel=0.017, max_tris=6800,
 )
 

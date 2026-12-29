@@ -63,3 +63,14 @@ Sources: Burian restoration "Doedicurus BW" (side), Abel 1908 reconstruction (si
 - Old model: an egg-shaped head of 5 ellipsoids; from the front the two nostril beads read as cartoon eyes; no shield edge, cheek flare, nose or mouth.
 - New (species script): the Glyptodon lofted head from glyptodon_clavipes.py, built in its local frame and scaled 1.15 into place (snout 0.36 in front of the carapace, fused alone at voxel 0.008, 3.6k tris): head length 0.41, depth 0.40; taller blunt front (front height x1.4 of Glyptodon's), deeper jaw (bottom 0.11-0.12 local), cheek half-width up to 0.17 local (0.195 m) vs roof 0.112 local; thick overhanging shield with osteoderm relief; eyes r 0.021 m high under the shield edge; nose pad with oblique nostrils; lip seam; small cupped ears. Body fuse 14000 -> 9800 tris; LOD0 18228 -> 19898 tris.
 - Score: face 2 front and side against the skull plates and the restorations.
+
+## Re-audit 2026-12-28 (armour)
+- Refs re-fetched (Commons): "Doedicurus BW.jpg" (restoration, side), "Doedicurus.png" (old mount engraving, side),
+  Abel 1912 reconstructions (two, side). Dome profile re-checked: highest a little in front of the middle (agrees with
+  section 5).
+- Before: carapace armour was blurred voronoi mottling on the decimated fused body.
+- Fix: rosette_shell() from glyptodon_clavipes.py on this carapace (shell_point factored out): ~1800 small low
+  polygonal plates with a slightly raised paler middle and dark seams - a fine smooth mosaic (no rosettes, unlike
+  Glyptodon); a first try with ~650 big plates read as turtle scutes and was dropped. Fused body 9800 -> 5200,
+  hidden under the shell. Tail, club, head unchanged.
+- LOD0 19898 -> 17998 tris.

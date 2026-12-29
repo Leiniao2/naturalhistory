@@ -61,8 +61,10 @@ def palm_antlers(mb, L, surf):
                              A * 0.008, tip_r=A * 0.003), base)
         # palm frame: 'along' outward (a little up and back), its face turned forward, up and out,
         # so the palm shows broad from the front, the side and above (as on the mounts)
-        along = Vector((sx, 0.24, 0.10)).normalized()
-        nrm = Vector((-sx * 0.30, -0.45, 0.84))
+        # 2026-12-28: tilted up ~20 deg, swept back ~20 deg, face turned forward-up ~35 deg (front view of the Dublin-type mount,
+        # Commons "Irish Elk front"; was nearly horizontal, which read as a moose)
+        along = Vector((sx, 0.36, 0.32)).normalized()
+        nrm = Vector((-sx * 0.30, -0.55, 0.78))
         nrm = (nrm - along * nrm.dot(along)).normalized()
         back = nrm.cross(along).normalized()
         if back.y < 0:
@@ -94,8 +96,8 @@ def palm_antlers(mb, L, surf):
         # (u, v, length, lift toward the face normal): long upcurved snags on the rear rim (Taylor 1904,
         # the Dublin and Paris mounts), shorter ones round the tip, two drop tines off the front edge
         tines = ((0.10, 0.20, 0.17, 0.9), (0.32, 0.45, 0.11, 0.5), (0.50, 0.56, 0.19, 0.6), (0.66, 0.62, 0.15, 0.5),
-                 (0.81, 0.58, 0.20, 0.5), (0.94, 0.45, 0.13, 0.4), (1.02, 0.25, 0.14, 0.3), (1.03, 0.04, 0.09, 0.1),
-                 (0.92, -0.06, 0.08, -0.6), (0.72, -0.12, 0.06, -0.7))
+                 (0.81, 0.58, 0.20, 0.5), (0.94, 0.45, 0.13, 0.4), (1.02, 0.25, 0.14, 0.3), (1.03, 0.04, 0.09, 0.1))
+        # (no drop tines on the front edge: the mounts show a smooth front rim)
         for u, v, ln, lift in tines:
             p0 = at(u * 0.95, v * 0.9)
             d = (at(u, v) - c0).normalized()

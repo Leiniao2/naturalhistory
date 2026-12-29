@@ -13,3 +13,17 @@
 11. **Data**: added femaleModel.
 
 Model review 2026-12-17 (w_vert2), 4 rounds: face was a featureless pale ball with a broad dark "sunglasses" band -> golden-buff face (linear 0.70/0.56/0.30) inside a dark brown hood, eye stripes narrowed to 0.55 width (new opt-in nh_tree_sloth fields mask_w, hood); coat darker grey-brown; male orange speculum with black stripe (new opt-in field speculum) and a female without it. 4892 tris each. Unverified in-game.
+
+## 2026-12-28 re-audit (batch 23), 3 rounds
+- New references: iNaturalist research-grade photos (all rights per observation; viewed only): obs376524008 (side, crossing a road,
+  belly flat on the asphalt), obs65248439 (three-quarter from above, crawling on laterite - the best top/quarter view),
+  obs180326536 (face close-up, 3/4: golden face, dark stripe back from each small eye, bulbous dark nose, pale throat, grey coat with
+  whitish blotches), obs124342565 (front, sitting on red soil), obs20355372 (front, male speculum on a wall); Commons
+  Bradypus_tridactylus_03_MWNH_832 (mount), Bradypus_tridactylus_skull.
+- Old model (nh_tree_sloth, 4892 tris): faceted potato body, a ball head with bead eyes on stalks, broad dark "goggle" band; face 0.
+- New: species-local fine builder (build_fine in bradypus_tridactylus.py, also used by choloepus_didactylus.py; nh_tree_sloth untouched):
+  voxel 0.009 -> 0.0055, sculpted head (cranium + flat facial disc + cheeks + blunt muzzle + bare nose pad with nostrils + upturned
+  mouth line), eyes set in dark sockets (eye r 0.115 head radii, 0.40 apart), eye stripe narrowed (mask_w 0.55 -> 0.38), face kept dense
+  by a weighted decimation, coat locks streaked along the hair flow (down the flanks, along the limbs), slimmer tapering arms,
+  greyer coat (0.36/0.33/0.28 -> 0.40/0.39/0.35) with pale mottling, algae tinge 0.55 -> 0.30. quality.json detail skin -> fur.
+  LOD0 4892 -> 10722 tris (male and female). Proportions unchanged (length 1.17, longest side = body length; arms splayed 1.05).

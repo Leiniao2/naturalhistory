@@ -131,7 +131,7 @@ def add_head_parts(body):
         put(nh.ellipsoid((sx * 0.085, -0.155, 0.075), (0.07, 0.05, 0.035), subdivisions=3))    # brow
         put(nh.ellipsoid((sx * 0.17, 0.04, 0.17), (0.095, 0.055, 0.09), subdivisions=3,           # ear
                          rotation=Euler((math.radians(-15), 0, math.radians(sx * -20))).to_matrix()))
-    put(nh.ellipsoid((0, -0.19, -0.075), (0.10, 0.13, 0.08), subdivisions=3))     # muzzle: a short snout that juts past the cheeks
+    put(nh.ellipsoid((0, -0.215, -0.078), (0.095, 0.15, 0.078), subdivisions=3))     # muzzle: a short snout that juts past the cheeks
     put(nh.ellipsoid((0, -0.13, -0.135), (0.075, 0.08, 0.045), subdivisions=3))   # chin
 
 
@@ -216,9 +216,9 @@ def ear_cup(local, n_local):
 
 def mouth_curve():
     # philtrum down from the nose, then a gentle smile out to each side (head-local)
-    return [[(0, -0.312, -0.065), (0, -0.310, -0.098)],
-            [(0, -0.310, -0.098), (-0.035, -0.300, -0.11), (-0.068, -0.273, -0.098)],
-            [(0, -0.310, -0.098), (0.035, -0.300, -0.11), (0.068, -0.273, -0.098)]]
+    # (face photos: the philtrum hides in the white fur and the mouth is a short, faint line)
+    return [[(0, -0.335, -0.112), (-0.032, -0.322, -0.118), (-0.058, -0.295, -0.108)],
+            [(0, -0.335, -0.112), (0.032, -0.322, -0.118), (0.058, -0.295, -0.108)]]
 
 
 def mouth_dist(local):
@@ -232,7 +232,7 @@ def mouth_dist(local):
 
 def sculpt_grooves(local):
     d = mouth_dist(local)
-    return -0.008 * max(0.0, 1.0 - d / 0.014)
+    return -0.005 * max(0.0, 1.0 - d / 0.012)
 
 
 # ---------------------------------------------------------------- markings
@@ -244,8 +244,10 @@ def saddle_centre(z):
 EYE_PATCHES = []
 for sx in (-1, 1):
     # big slanting teardrops, drooping out and down toward the cheeks
-    rot = HEAD_ROT @ Euler((math.radians(-15), math.radians(sx * -35), math.radians(sx * 32))).to_matrix()
-    EYE_PATCHES.append((hl(sx * 0.095, -0.17, 0.02), tuple(HEAD_SCALE * r for r in (0.092, 0.075, 0.072)), rot))
+    # (face photos: upright ovals, each ~0.22 of the face wide and ~0.3 tall, tilted top-in /
+    # bottom-out, with a broad white bridge between them; r0's were wide goggles)
+    rot = HEAD_ROT @ Euler((math.radians(-15), math.radians(sx * -34), math.radians(sx * 30))).to_matrix()
+    EYE_PATCHES.append((hl(sx * 0.10, -0.175, 0.008), tuple(HEAD_SCALE * r for r in (0.054, 0.072, 0.098)), rot))
 
 
 def black_field(p):
@@ -272,7 +274,7 @@ def black_field(p):
 
 
 def mouth_field(p):
-    return 0.0105 - mouth_dist(HEAD_INV @ p)
+    return 0.0060 - mouth_dist(HEAD_INV @ p)
 
 
 def cut_contour(bm, field):
@@ -358,21 +360,21 @@ class Surface:
 
 def add_face_details(mb, surf):
     # wet nose: wide, flat-topped, with a highlight and two nostrils
-    nose_c, nose_n = surf.on(hl(0, -0.30, -0.04), lift=0.012)
-    nose = nh.ellipsoid((0, 0, 0), (0.052, 0.034, 0.032), subdivisions=3,
+    nose_c, nose_n = surf.on(hl(0, -0.36, -0.062), lift=0.006)
+    nose = nh.ellipsoid((0, 0, 0), (0.046, 0.030, 0.027), subdivisions=3,
                         deform=lambda v: 1.0 - 0.3 * max(0.0, -v.z) * abs(v.x))
     mb.add(nh.transform(nh.transform(nose, HEAD_ROT.to_4x4()), Matrix.Translation(nose_c)),
            lambda co, n: NOSE_SHINE if (HEAD_ROT.transposed() @ n).z > 0.75 else NOSE)
     for sx in (-1, 1):
-        p = nose_c + HEAD_ROT @ Vector((sx * 0.02, -0.028, -0.006))
-        mb.add(nh.transform(nh.ellipsoid((0, 0, 0), (0.011, 0.006, 0.007), subdivisions=2),
+        p = nose_c + HEAD_ROT @ Vector((sx * 0.016, -0.022, -0.004))
+        mb.add(nh.transform(nh.ellipsoid((0, 0, 0), (0.009, 0.004, 0.005), subdivisions=2),
                             Matrix.Translation(p) @ HEAD_ROT.to_4x4()), NOSTRIL)
     # eyes: dark, slightly proud of the patch, with a glint up and out
     for sx in (-1, 1):
         c, n = surf.on(hl(sx * 0.088, -0.20, 0.045), lift=0.006)
-        mb.add(nh.ellipsoid(c, (0.018, 0.018, 0.018), subdivisions=2), EYE)
-        g = c + n * 0.016 + HEAD_ROT @ Vector((sx * -0.006, 0, 0.008))
-        mb.add(nh.ellipsoid(g, (0.004, 0.004, 0.004), subdivisions=1), GLINT)
+        mb.add(nh.ellipsoid(c, (0.012, 0.012, 0.012), subdivisions=2), EYE)   # small, lost in the patch
+        g = c + n * 0.011 + HEAD_ROT @ Vector((sx * -0.004, 0, 0.005))
+        mb.add(nh.ellipsoid(g, (0.0022, 0.0022, 0.0022), subdivisions=1), GLINT)
 
 
 def add_claws(mb, surf):

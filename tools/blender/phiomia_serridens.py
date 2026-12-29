@@ -210,7 +210,7 @@ def wrinkles(p, n):
     d, s = dist_to_polyline(p, PROBOSCIS)
     if d < 0.12 and p.y < -1.18:
         ring = 0.5 + 0.5 * math.sin(s * 40.0 + noise.noise(p * 9.0) * 1.2)
-        w = max(w, 0.45 * nh.smoothstep(-0.3, 0.4, n.z - n.y * 0.5) * nh.smoothstep(0.78, 0.98, ring) * nh.smoothstep(0.05, 0.25, s) * nh.smoothstep(1.0, 0.85, s))
+        w = max(w, 0.22 * nh.smoothstep(-0.3, 0.4, n.z - n.y * 0.5) * nh.smoothstep(0.80, 0.98, ring) * nh.smoothstep(0.05, 0.25, s) * nh.smoothstep(1.0, 0.85, s))
     # fine cracked network, much less pronounced than on an elephant
     w = max(w, 0.22 * cracks(p, 11.0, 0.05), 0.2 * cracks(p, 28.0, 0.06))
     # a few folds round the knees (wrists) and above the feet
@@ -241,7 +241,7 @@ def sculpt(bm):
     offs = []
     for v in bm.verts:
         p, n = v.co, v.normal
-        d = -0.006 * wrinkles(p, n) + 0.0015 * noise.noise(p * 7.0) - 0.012 * nostril(p)
+        d = -0.006 * wrinkles(p, n) + 0.0015 * noise.noise(p * 7.0)  # nostrils: nh_face_post (FACE) at the tip
         offs.append((v, n * d))
     for v, o in offs:
         v.co += o
@@ -305,8 +305,8 @@ def tusks(mb):
     tint = nh.contrast(IVORY_BASE, SKIN, 0.3)
     for s in (-1, 1):
         # short upper tusks: out of the sockets beside the proboscis, down and a little forward
-        pts = [(s * 0.078, -1.22, 0.73), (s * 0.09, -1.27, 0.665), (s * 0.096, -1.33, 0.605), (s * 0.097, -1.40, 0.565)]
-        rad = [0.032, 0.029, 0.021, 0.0]
+        pts = [(s * 0.078, -1.22, 0.73), (s * 0.088, -1.265, 0.675), (s * 0.093, -1.315, 0.632), (s * 0.094, -1.36, 0.615)]
+        rad = [0.030, 0.026, 0.017, 0.0]
         mb.add(smooth_tube(pts, rad, steps=4, sides=12),
                nh.horn_gradient(pts[0], pts[-1], tint, IVORY, start=0.1), alpha=nh.IVORY_ALPHA)
         # flat spoon-like lower incisors, side by side, out of the front of the jaw
@@ -402,9 +402,9 @@ def build():
 # eyes and the flat panel ears are dropped.
 FACE = dict(
     drop=[((0.172, -1.135, 0.963), 0.045), ((0.2074, -0.7917, 0.9767), 0.17)],
-    eye=dict(at=(0.17, -1.135, 0.965), out=(0.85, -0.35, 0.25), r=0.017, sink=0.6, lid=0.25, brow=0.8, bulge=0.05,
+    eye=dict(at=(0.17, -1.135, 0.965), out=(0.85, -0.35, 0.25), r=0.021, sink=0.35, lid=0.25, brow=0.8, bulge=0.05,
              iris=(0.15, 0.10, 0.06), skin=(0.42, 0.37, 0.31)),
-    nostrils=dict(at=(0.026, -1.705, 0.665), out=(0.2, -1, 0.0), r=0.016, depth=0.8, shape=(0.8, 0.5, 0.65)),
+    nostrils=dict(at=(0.026, -1.705, 0.665), out=(0.2, -1, 0.0), r=0.013, depth=0.8, shape=(0.6, 0.35, 0.9)),
     ears=[dict(base=(0.215, -0.87, 0.96), up=(0.7, 0.55, 0.45), open=(1, -0.7, 0.0), length=0.22, width=0.12,
                cup=0.3, thick=0.1, shape="round", coat=(0.42, 0.37, 0.31), inner=(0.50, 0.41, 0.37))],
 )

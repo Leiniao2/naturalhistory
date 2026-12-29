@@ -98,7 +98,7 @@ BODY_TRIS = 13600
 HEAD_TRIS = 5600
 NOSE_PAD = (0.16, 0.15, 0.155)
 LIP = (0.50, 0.42, 0.33)
-EYE = dict(t=0.48, u=0.16, r=0.019)
+EYE = dict(t=0.48, u=0.16, r=0.023)   # b18: 0.019 -> 0.023 (eye read as a pinhole at head-close-up)
 NOSTRIL = dict(t=0.985, x=0.105, u=0.055)
 MOUTH_U = -0.15
 
@@ -326,7 +326,7 @@ def set_eye(mb, p, n, L):
     mb.add(q.nh.ellipsoid(tuple(c + look * r_ * 0.5 + up * r_ * 0.3 + side * r_ * 0.1), (r_ * 0.12,) * 3,
                           subdivisions=1), (0.9, 0.9, 0.86))
     skin = tuple(k * 0.62 for k in L.s.coat)
-    for h in (0.62, -0.62):
+    for h in (0.8, -0.72):   # b18: lids opened (0.62) so the eye shows
         mb.add(q.nh.ellipsoid(tuple(p + up * r_ * h + n * r_ * 0.02), (r_ * 1.35, r_ * 0.34, r_ * 0.36),
                               subdivisions=2, rotation=rot), skin)
 
@@ -439,7 +439,7 @@ SPEC = q.Spec(
     leg_f=0.35, leg_h=0.32, length=0.95, girth=(0.33, 0.29), belly=1.15,
     leg_r=(0.10, 0.105), leg_taper=0.8, foot="plantigrade", foot_r=1.1, stride=0.10,
     neck_len=0.05, neck_angle=-8, neck_r=(0.26, 0.24),
-    head_len=0.54, head_r=(0.19, 0.23), snout_r=(0.16, 0.18), head_pitch=5, jaw=1.2, cranium=0.9, eye_t=0.40,
+    head_len=0.59, head_r=(0.205, 0.25), snout_r=(0.16, 0.18), head_pitch=5, jaw=1.2, cranium=0.9, eye_t=0.40,
     ears="none", ear_size=0.10,
     tail_len=0.0,
     coat=(0.44, 0.34, 0.24), dark=(0.28, 0.21, 0.15), pale=(0.66, 0.57, 0.46),

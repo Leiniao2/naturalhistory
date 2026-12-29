@@ -65,3 +65,14 @@
   with two nostrils; bony brow over each small high eye (eye_r 0.021 -> 0.022) under the supraorbital horn; frontal
   boss under the male horn; long dark gape back to t~0.53 HL; lip flanges round short, upturned upper canines
   (0.12 -> 0.10, curling up); upright leaf-shaped ears ~0.32 HL. Face scored 2 front and side. LOD0 19.6k -> 20.1k tris.
+
+## Re-audit 2026-12-28 (b20, 6 rounds)
+- Refs this round: Wikipedia media list (A6 life restoration side; Commons drawing; Beijing mount; NMNS skull) and
+  iNaturalist Hylochoerus meinertzhageni (obs 162323604, front-quarter face) as the living-relative face.
+- Body was a flat-sided slab from above with a separate rump lobe and short legs (belly 0.36 incl. horn but
+  legs/body ~30 % short vs the A6 restoration). Added a rounded barrel widest at mid-body plus broad shoulders and a
+  rounded rump (top view now an egg; width/length 0.28), lengthened legs (leg_f 0.46 -> 0.53, leg_h 0.47 -> 0.54),
+  shallower belly (belly 1.18 -> 1.0), head carried lower (neck_angle 8 -> -6, head_pitch 24 -> 30).
+- Face: snout tapers to a smaller rhinarium disc (snout half-width 0.13 -> 0.11 HL, disc radius 0.126 -> 0.104 HL)
+  as in the restoration and skull; horn-like cone ears replaced by thin, cupped, pointed leaf ears (0.30 HL).
+- Tris 20104 -> 20544. Left: face soft tissue inferred (Hylochoerus/Sus); horn proportions from the skull. Unverified in-game.

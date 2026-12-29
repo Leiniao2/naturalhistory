@@ -86,3 +86,14 @@
   (it read as a moose), new antlers in the species script (short beam, broad cupped palm tilted
   forward-up, long upcurved rear snags, drop tines, forked brow tine), cave-art coat pattern.
   LOD0 34960 -> 22600 tris (stag), 29760 -> 17798 (hind).
+
+## Antler rework 2026-12-28 (model-iterate)
+Refs (Commons thumbnails): "Megaloceros.jpg" (life restoration, three-quarter), "WLANL - Urville Djasim - Iers
+reuzenhert - Irish elk (2)" (mount, side-three-quarter), "Irish Elk front" (mount, head-on), "Megaloceros cougnac"
+(cave art: hump, collar, flank stripe - already in cave_coat). Red deer iNaturalist photos for the face.
+The palms lay almost flat (plane normal 0.84 up), radiating tines all round, so from the front and above the
+antlers read as a moose's. Now: palm axis raised ~20 deg and swept back ~20 deg, palm face turned forward-up
+(normal up 0.78, forward 0.55), so from the front the palms rise out and up in a broad U as on the mount; the two
+drop tines on the front rim removed (smooth front edge, tines on the rear/upper rim). Body and face unchanged.
+mapHip 0.35 -> 0.33 (model belly 0.79 / height 2.38 with the higher antlers). LOD0 ~19.9k (hero). Left: body a
+little gracile versus the restoration's massive shoulders.

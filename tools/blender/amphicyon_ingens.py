@@ -36,15 +36,15 @@ import nh_neo_quad as q  # noqa: E402
 HEAD = [
     (-0.08, 0.17, -0.15, 0.15),
     (0.05, 0.27, -0.25, 0.23),
-    (0.20, 0.315, -0.30, 0.285),
-    (0.34, 0.30, -0.295, 0.30),
-    (0.46, 0.25, -0.27, 0.235),
+    (0.20, 0.315, -0.30, 0.325),   # broad zygomatic arches (A. major skull), so the face is a wedge head-on
+    (0.34, 0.30, -0.295, 0.345),
+    (0.46, 0.25, -0.27, 0.265),
     (0.56, 0.192, -0.245, 0.185),
-    (0.68, 0.162, -0.212, 0.15),
-    (0.84, 0.142, -0.172, 0.124),
-    (0.93, 0.133, -0.142, 0.108),
-    (0.99, 0.125, -0.10, 0.090),
-    (1.035, 0.105, -0.03, 0.06),
+    (0.68, 0.18, -0.27, 0.18),
+    (0.84, 0.165, -0.25, 0.158),   # deep, broad muzzle and jaw (Uchytel restoration; huge canines)
+    (0.93, 0.155, -0.22, 0.142),
+    (0.99, 0.145, -0.17, 0.118),
+    (1.035, 0.118, -0.06, 0.072),
 ]
 
 
@@ -228,7 +228,7 @@ def nose_and_canines(mb, L, surf):
     p, n = surf.hit(L.h(0.8, 0, 0.065), L.F)
     nose = (0.11, 0.10, 0.10)
     c = p - L.F * 0.008
-    mb.add(nh.ellipsoid(tuple(c), (0.038, 0.030, 0.026), subdivisions=3, rotation=_rot(L.F, L.U)), nose)
+    mb.add(nh.ellipsoid(tuple(c), (0.032, 0.026, 0.022), subdivisions=3, rotation=_rot(L.F, L.U)), nose)
     for sx in (-1, 1):
         nos = c + L.F * 0.020 + Vector((sx * 0.013, 0, 0)) - L.U * 0.002
         mb.add(nh.ellipsoid(tuple(nos), (0.007, 0.005, 0.009), subdivisions=2,
@@ -243,8 +243,8 @@ def nose_and_canines(mb, L, surf):
         long_ax = (long_ax - ne * long_ax.dot(ne)).normalized()
         up = ne.cross(long_ax).normalized() * sx
         rot = Matrix((long_ax, ne.cross(long_ax).normalized(), ne)).transposed()
-        mb.add(nh.ellipsoid(tuple(pe - ne * r * 0.12 + long_ax * r * 0.15), (r * 1.8, r * 0.95, r * 0.3), subdivisions=2,
-                            rotation=rot), (0.07, 0.05, 0.04))
+        mb.add(nh.ellipsoid(tuple(pe - ne * r * 0.12 + long_ax * r * 0.15), (r * 1.45, r * 0.75, r * 0.3), subdivisions=2,
+                            rotation=rot), (0.15, 0.105, 0.075))   # subtle surround (a black one read as cartoon brows)
     # upper canines: rooted inside the lip, only the lower half shows below it
     for sx in (-1, 1):
         o = Vector(L.h(0.88, sx * 0.075, -0.03))
@@ -257,14 +257,15 @@ def nose_and_canines(mb, L, surf):
 
 SPEC = q.Spec(
     name="AmphicyonIngens",
-    leg_f=0.54, leg_h=0.54, length=0.86, girth=(0.20, 0.235), belly=0.95,
+    # bear-like bulk (Uchytel restoration, AMNH mount three-quarter): r0's trunk and legs were wolf-slim
+    leg_f=0.54, leg_h=0.54, length=0.86, girth=(0.26, 0.255), belly=1.0,
     hump=0.10, hump_y=-0.42,
-    leg_r=(0.088, 0.085), leg_taper=0.68, foot="plantigrade", foot_r=1.05, stride=0.14,
+    leg_r=(0.102, 0.097), leg_taper=0.68, foot="plantigrade", foot_r=1.05, stride=0.14,
     neck_len=0.26, neck_angle=30, neck_r=(0.22, 0.145),
     head_len=0.52, head_r=(0.09, 0.10), snout_r=(0.03, 0.032), head_pitch=12, cranium=1.0, jaw=0.8,
-    eye_t=0.48, eye_u=0.88, eye_r=0.026,
+    eye_t=0.48, eye_u=0.88, eye_r=0.022,
     ears="none",
-    tail_len=0.98, tail_r=0.075, tail_droop=0.42,
+    tail_len=0.98, tail_r=0.09, tail_droop=0.42,
     coat=(0.50, 0.38, 0.26), dark=(0.30, 0.21, 0.14), pale=(0.72, 0.62, 0.48),
     pattern=q.combine(muzzle((0.20, 0.15, 0.12)), mouth()),
     extra=head, extra_details=nose_and_canines,

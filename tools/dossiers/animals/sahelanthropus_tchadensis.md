@@ -70,3 +70,11 @@
 - mapHip 0.46 -> 0.47 (to match the rebuilt model's hip height / standing height 0.473). Fixed.
 - Description ("chimpanzee-sized ape, small brain, huge brow ridge, rather flat face, small canines, could walk upright")
   matches sources; no change. Locomotion remains disputed in the literature.
+
+## Re-audit 2026-12-28 (refinement)
+- Refs: this dossier's side/front restorations and skull casts (Commons rate-limited this session; Wikipedia article
+  images re-fetched: the skull/cranium photos only). Compared with the baked (fur) render.
+- Found: the face still reads (scored 2 in the 2026-12-14 rework); the fur normal map carries the coat; the buttocks
+  were two balls standing out behind the pelvis like a bustle in side view.
+- Changed: buttock ellipsoids moved 1.5 cm forward and flattened (depth .045 -> .036 S). Nothing else; tris unchanged.
+- Left: tube-like limbs with straight edges, square shoulder masses (would need a lofted limb rebuild).

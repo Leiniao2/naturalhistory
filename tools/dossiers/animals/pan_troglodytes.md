@@ -41,3 +41,16 @@
   - eyes 0.019 × 0.013 × 0.016, sunk less (0.002);
   - FUR_SHEEN 0.15 → 0.08 so the coat reads black.
 - Unverified in-game.
+
+## Re-audit 2026-12-28 (face)
+- New refs (iNaturalist, captive allowed, research/any grade): obs 106972358 (face three-quarter), 148628537 (face
+  head-on), 232791533 (knuckle-walking front), 112823136 (walking side/rear).
+- Before: face fused with the body at voxel 0.0115 - a flat round brown disc, eyes as raised bumps (lids) instead of
+  sunk under the brow, big black nostril blobs, a smiling mouth groove; face 0-1.
+- Fix: the face is built and fused on its own (build_head, voxel 0.0045, ~4.2k tris; body 11000 -> 8500 with only a
+  cranium inside the head): continuous brow shelf, cheekbones round the sockets, nose bridge, short flat nose high on
+  a protruding muzzle with a long upper lip, chin, cheek hair fringe, ears 0.050 tall; eyeballs set back in the
+  sockets with amber iris and dark sclera; small nostrils; straight mouth line; face paint dark grey-brown
+  (0.20,0.16,0.135) with paler muzzle and dark sockets. body_parts(head=) and paint(face=) are new opt-in params;
+  nh_ape_variants keeps the old behaviour.
+- Left: side profile still a little lumpy (cheek/ear masses); body coat blobby. 11406 -> 13818 tris.

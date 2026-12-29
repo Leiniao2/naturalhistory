@@ -55,3 +55,14 @@
 
 ## Model log
 - 2026-12-14 face rework: hippo-like face: lip pads, cheek fill (removed the muzzle step), nasal bridge, chin, crest; canines shortened 0.32 -> 0.17; slit nostrils; set eyes 0.1 high; cupped round ears 0.15; snout_r 0.36/0.29 -> 0.32/0.25; score 1 -> 2
+
+## Model iterate 2026-12-28 (b27 re-audit)
+- Refs (Wikipedia media list): Horsfall 1912 "Coryphodon testis" (side, best), Harder "Coryphodon"
+  (three-quarter), Knight "Coryphodon" (front/three-quarter pair), skulls (lateral, dorsal). Hippo used
+  for the face analogue.
+- r0 scored face 1: a short blunt hippo face with oversized eyes (0.10) and huge nostril slits on top;
+  dip in the back between shoulder and haunch masses.
+- r1-r2: muzzle longer (snout 0.30 -> 0.55, tip r 0.25 -> 0.21, snout_flat 1.3 -> 1.15) and head carried
+  lower (head_tilt -8), as Horsfall; eyes 0.10 -> 0.075; nostrils 0.36 -> 0.26, lower on the tip;
+  back filled (arch 0.03 -> 0.06, hip 0.95 -> 0.93, length 0.92 -> 0.95). Tris 19.6k -> 18.9k.
+  Unverified in-game.

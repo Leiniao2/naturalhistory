@@ -64,3 +64,13 @@ Measured on the Etosha 2014 side photo (Commons) and checked on Namutoni 2012 an
   clearance 0.44, poll/withers 1.10, longest side = length; head lofted from measured sections with jowls,
   masseters, orbital rims, nostril wings and chin; forehead arch stripe pattern; croup gridiron; stripe cuts
   bisected to the true isoline (crisp edges); mane striped per hair column. LOD0 25.0k -> 20.4k tris.
+
+## Face fixes 2026-12-28 (model-iterate)
+Refs (Commons thumbnails): "Equus quagga burchellii - Etosha, 2014" (side), "Plains Zebra Equus quagga" (front
+three-quarter, face); iNaturalist research-grade photos (various views, foals).
+Fixed: the dark muzzle covered only the last 4 cm along y, so the steeply carried head showed a striped nose ->
+now the last ~22% of the head (nose and lips) shades to the dark muzzle; the ears floated above the poll with a
+visible gap from the front -> bases sunk 2.5 cm and ears 1.5 cm longer; the eyes were beads stuck on the skin ->
+glossy eyes sunk into the head with a dark lid rim (nh_neo_quad.set_eye). LOD0 20444 -> ~21.2k (stripe cuts).
+Left: rump stripes stay vertical (plains zebras turn them diagonal/horizontal over the haunch, with shadow
+stripes); body facets show at close range; tris above the 10k guideline because of the per-face stripe cuts.

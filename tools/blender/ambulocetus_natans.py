@@ -28,14 +28,14 @@ SPEC = q.Spec(
     # ~3 m long (Wikipedia; Thewissen et al. 1994/1996 skeleton): crocodile-like low body held just
     # off the ground on short legs, hips higher than the shoulders, forearm 17 cm, femur 29 cm and
     # hind feet longer than the femur (webbed, added in extra()), a long thick tail without flukes
-    length=0.9, shoulder=0.4, hip=0.44, width=0.2, depth=0.15, belly=1.05,
-    fore_r=0.052, hind_r=0.064, shin=0.8, foot="web", foot_r=0.055, hock=0.15, stride=0.08,
+    length=0.9, shoulder=0.60, hip=0.63, width=0.21, depth=0.21, belly=1.08,
+    fore_r=0.06, hind_r=0.074, shin=0.8, foot="web", foot_r=0.055, hock=0.15, stride=0.08,
     neck_len=0.22, neck_angle=8, neck_r=0.11,
-    head_len=0.34, head_w=0.23, head_h=0.27, snout=1.3, snout_r=(0.21, 0.11), snout_flat=0.7, snout_tilt=0,
+    head_len=0.36, head_w=0.25, head_h=0.31, snout=1.25, snout_r=(0.30, 0.12), snout_flat=0.7, snout_tilt=0,
     muzzle="carnivore",   # face rework 2: long narrow wedge snout tapering in width and depth (skull from the front)
     jaw=0.95, jaw_r=0.16, ear=0.06, ear_shape="round", eye=0.095, eye_pos=(0.19, -0.22, 0.28), eye_up=True,
     nose_col=(0.12, 0.1, 0.09),
-    tail_len=0.9, tail_r=0.09, tail_angle=-6, tail_curl=-6,
+    tail_len=0.82, tail_r=0.085, tail_angle=-6, tail_curl=-6,
     coat=(0.33, 0.30, 0.25), back=(0.22, 0.21, 0.18), pale=(0.58, 0.53, 0.44), pale_amt=0.8, skin=0.3, fur=0.5,
     voxel=0.012, max_tris=12000, ground=(0.36, 0.42, 0.28),
     # face rework 2026-12-14 (nh_pal_quad opt-in face fields + teeth() below): archaeocete face (Ambulocetus
@@ -85,7 +85,7 @@ def teeth(mb, L, surf, n=7, size=0.045, f0=0.25):
 
 
 def more(mb, L, surf):
-    teeth(mb, L, surf, 9, 0.05, 0.2)
+    teeth(mb, L, surf, 10, 0.12, 0.15)   # big conical teeth (skull: crowns ~1/4 of the snout depth)
 
 
 if __name__ == "__main__":

@@ -99,7 +99,7 @@ def macrauchenia_neck_head(b, L):
     b.add(_loft(L, HEAD), c)
     for sx in (-1, 1):
         # orbit bulge with a bony supraorbital rim over it
-        b.add(nh.ellipsoid(tuple(head_pt(L, EYE_T, sx * 0.165, EYE_U)), (0.06 * HL, 0.09 * HL, 0.08 * HL)), c)
+        b.add(nh.ellipsoid(tuple(head_pt(L, EYE_T, sx * 0.15, EYE_U)), (0.06 * HL, 0.09 * HL, 0.08 * HL)), c)
         b.add(nh.ellipsoid(tuple(head_pt(L, EYE_T - 0.01, sx * 0.17, EYE_U + 0.075)),
                            (0.05 * HL, 0.10 * HL, 0.032 * HL)), c)
         # jaw angle: the rounded corner of the deep mandible
@@ -111,7 +111,7 @@ def macrauchenia_neck_head(b, L):
     b.add(nh.ellipsoid(tuple(head_pt(L, 0.06, 0, -0.20) + L.neck_dir * 0.02), (0.11 * HL, 0.16 * HL, 0.13 * HL)), c)
     # proboscis: a thick fleshy tube over the snout, rooted at the forehead
     b.add(nh.tube([tuple(head_pt(L, t, 0, u)) for t, u, _r in PROB], [r * HL for _t, _u, r in PROB], sides=16,
-                  scale_xy=(1.3, 0.85)), c)
+                  scale_xy=(1.1, 0.85)), c)
     # the nose disc at the end of the proboscis, a little swollen
     t, u, r = PROB[-1]
     b.add(nh.ellipsoid(tuple(head_pt(L, t - 0.01, 0, u - 0.01)), (r * HL * 1.25, r * HL * 0.9, r * HL * 0.75)), c)
@@ -140,7 +140,7 @@ def macrauchenia_face_details(mb, L, surf):
         mb.add(nh.ellipsoid(tuple(p - d * 0.004), (0.011, 0.011, 0.008), subdivisions=2), dark)
     # wrinkles: thin dark arcs over the top and sides of the proboscis
     for i in range(2, len(PROB) - 2):
-        for f in ((0.0, 0.5) if i < 4 else (0.0, 0.33, 0.66)):
+        for f in ((0.0,) if i < 4 else (0.0, 0.5)):   # b18: fewer, softer folds
             t0, u0, r0 = PROB[i]
             t1, u1, r1 = PROB[i + 1]
             tc, uc, rc = t0 + (t1 - t0) * f, u0 + (u1 - u0) * f, r0 + (r1 - r0) * f
@@ -153,7 +153,7 @@ def macrauchenia_face_details(mb, L, surf):
                 dirn = up * math.cos(a) + Vector((math.sin(a), 0, 0))
                 p, _n = surf.hit(ctr, dirn)
                 pts.append(tuple(p + (p - ctr).normalized() * 0.0015))
-            mb.add(nh.tube(pts, [0.0012, 0.0018, 0.002, 0.002, 0.002, 0.0018, 0.0012], sides=4), (0.15, 0.13, 0.12))
+            mb.add(nh.tube(pts, [0.0012, 0.0018, 0.002, 0.002, 0.002, 0.0018, 0.0012], sides=4), (0.19, 0.17, 0.155))
     for sx in (-1, 1):
         pts = []
         for t, u in MOUTH:
@@ -192,8 +192,8 @@ SPEC = q.Spec(
     name="MacraucheniaPatachonica",
     leg_f=0.95, leg_h=0.84, length=1.55, girth=(0.33, 0.42), belly=1.2,
     hump=0.18, hump_y=-0.30,
-    leg_r=(0.12, 0.105), leg_taper=0.55, foot="hoof", foot_r=1.15, stride=0.22,
-    neck_len=1.00, neck_angle=33, neck_r=(0.31, 0.13),
+    leg_r=(0.115, 0.095), leg_taper=0.52, foot="hoof", foot_r=1.15, stride=0.22,
+    neck_len=1.00, neck_angle=27, neck_r=(0.31, 0.13),
     head_len=0.50, head_r=(0.11, 0.14), snout_r=(0.075, 0.095), head_pitch=30, jaw=1.15,
     eye_t=EYE_T, eye_u=EYE_U / (0.14 / 0.50), eye_r=0.03, ears="none",
     tail_len=0.50, tail_r=0.05, tail_tuft=0.05, tail_droop=0.9,

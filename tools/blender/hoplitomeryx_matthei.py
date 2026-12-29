@@ -211,18 +211,20 @@ SPEC = q.Spec(
     # five horns (Leinders 1984; Antón and Simeonovski restorations): one tall unpaired horn on
     # the back of the nasals just in front of the eyes, a long pair above the orbits swept up and
     # back, and a short pair on the lateral orbital rims pointing outward
-    horns=[dict(material="bone", t=0.44, s=0, u=0.25, len=0.21, r=0.015, dir=(0, 0.25, 1), bend=(0, 0.35, 0),
+    # 2026-12-28: the pairs spread in a V (they were near-parallel rods): orbital pair ~30 deg out from
+    # the midline, lateral pair ~50 deg out, nasal horn upright (Anton head, skull casts)
+    horns=[dict(material="bone", t=0.44, s=0, u=0.25, len=0.19, r=0.016, dir=(0, 0.05, 1), bend=(0, 0.30, 0),
                 tip=0.004, color=(0.40, 0.36, 0.32))]
-          + [dict(material="bone", t=0.30, s=sx * 0.17, u=0.22, len=0.22, r=0.014, dir=(sx * 0.30, 0.55, 1),
-                  bend=(0, 0.3, 0), tip=0.004, color=(0.40, 0.36, 0.32)) for sx in (-1, 1)]
-          + [dict(material="bone", t=0.25, s=sx * 0.25, u=0.13, len=0.08, r=0.012, dir=(sx * 0.85, 0.30, 0.85),
+          + [dict(material="bone", t=0.30, s=sx * 0.17, u=0.22, len=0.22, r=0.016, dir=(sx * 0.60, 0.45, 1),
+                  bend=(sx * -0.15, 0.35, 0), tip=0.004, color=(0.40, 0.36, 0.32)) for sx in (-1, 1)]
+          + [dict(material="bone", t=0.25, s=sx * 0.25, u=0.13, len=0.09, r=0.013, dir=(sx * 1.0, 0.25, 0.75),
                   tip=0.003, color=(0.40, 0.36, 0.32)) for sx in (-1, 1)],
     # sabre-like upper canines, just showing below the lip as in the musk deer
     tusks=[dict(t=0.70, s=sx * 0.076, u=-0.08, dir=(sx * 0.12, 0.2, -1), len=0.032, r=0.0055, tip=0.0012,
                 bend=(0, 0.35, 0)) for sx in (-1, 1)],
     # coat colour inferred (grey-brown like duikers / musk deer; restorations vary)
     coat=(0.50, 0.39, 0.26), dark=(0.30, 0.23, 0.15), pale=(0.84, 0.78, 0.66), leg_col=(0.36, 0.28, 0.19),
-    shag=0.0015, voxel=0.011, max_tris=4400,
+    shag=0.0015, voxel=0.011, max_tris=3800,
 )
 
 if __name__ == "__main__":

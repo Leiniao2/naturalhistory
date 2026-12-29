@@ -81,3 +81,21 @@ the tip, sagging throat lump, large light-brown eyes with pale lids, no lip line
 New (tools/blender/ursus_maritimus.py): lofted head from a measured profile table (HEAD), brow/cheek/lip
 offsets, cupped crisp ears, black nose pad with nostrils, dark lip line, small dark eyes rayed forward-out,
 grey muzzle wash. Body unchanged. Face now 2 front and side. LOD0 19640 -> 19604 tris.
+
+## Face re-audit (2026-12-28)
+- **Refs**: iNaturalist research-grade photos (scratch inat_polar):
+  - obs 179552115: head-on face, best;
+  - obs 249097541: front, eyes closed;
+  - obs 184480822: walking, front three-quarter;
+  - obs 26057269: group, side and three-quarter.
+- **r0 problems**:
+  - The face was narrow, with the cheeks only ~0.45 head units wide.
+  - The muzzle was a narrow tube washed dark grey along its whole front; the photos show a cream muzzle with only the lips and the nose rim dark.
+  - The eyes were tiny (r 0.0165) under black lid rims that read as cartoon eyebrows.
+- **Fixes**:
+  - cheek half-widths 0.45/0.43/0.33 → 0.50/0.47/0.355;
+  - muzzle half-widths 0.19/0.175/0.155 → 0.215/0.198/0.170;
+  - the muzzle wash is cut to the lips and the nose rim;
+  - eyes r 0.0165 → 0.023, with the ring and lid in grey (0.62, 0.59, 0.52) instead of the near-black skin;
+  - the coat is warmer cream (0.93, 0.88, 0.74).
+- Body unchanged. Tris 19,604. Unverified in-game.

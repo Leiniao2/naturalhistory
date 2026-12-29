@@ -73,3 +73,15 @@
 - Rework (species script only): head lofted from measured rows (top/bottom/half-width at 10 stations), separate
   lower-jaw shell giving the mouth crease, smaller nose pad, low lateral ear discs, black eyes with catchlight, eye
   band and lip colour; voxel 0.010 -> 0.008. LOD0 11.2k -> 16.6k tris. Face scored 2 front and side vs. the moonrat.
+
+## Re-audit 2026-12-28 (body refinement, "still too crude")
+- Refs: Commons Naturalis mount (Peter Maas, side/three-quarter skeleton); iNaturalist research-grade Echinosorex
+  gymnura (moonrat) photos obs 46714477 (dorsal/three-quarter, face), 203565909 (three-quarter front, face),
+  173415790, 302048266 (head in burrow: long pale whiskers, pink rhinarium) - closest living relative for coat.
+- Found: trunk a slab with a pinched waist (top view) and stick legs hanging off its sides (front), smooth plastic
+  coat with no hair, ears tiny discs, no whiskers.
+- Changed (species script only): one closed oval trunk loft (_trunk, 6 sections, up to 1.16 gy wide / 1.10 gz deep,
+  rounded ends); legs leg_r .034/.038 -> .040/.046; ears .042 -> .052; shag .0045 -> .011 masked off the snout,
+  naked tail and feet; 10 long fine whiskers fanning back from the snout; voxel .008 -> .007; normal map skin -> fur
+  (coarse shaggy coat as in moonrats). LOD0 16560 -> 18316 tris; builder mapHip ~0.34 (data 0.33, kept).
+- Colour unchanged (brown body, pale face, dark eye band: inferred; moonrats are black with a white head).

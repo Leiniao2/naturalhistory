@@ -13,3 +13,30 @@
 11. **Data**: none wrong.
 
 Model review 2026-12-17 (w_vert2), 4 rounds: coat colour pale lemon -> golden-orange (linear 0.84/0.60/0.24 -> 0.76/0.49/0.15); face was a flat-fronted box with a white "hamster" mouth band: cranium domed, muzzle lengthened (nose tip y -1.05 -> -1.07, steeper nose bridge), white limited to whisker-pad sides and chin, ears raised clear of the skull and made larger (0.05 -> 0.055x0.058), eyes 12 % bigger. Left: rosettes still read as smeared blotches at the voxel resolution (VOXEL 0.029), face only moderately like the photos (score 1). 25.6k tris (unchanged budget). Unverified in-game.
+
+## Re-audit (2026-12-28)
+- **Refs**:
+  - Commons "Jaguar head shot.jpg" (three-quarter face, best);
+  - "Panthera onca at the Toronto Zoo 2.jpg" (side face);
+  - "Jaguar (Panthera onca palustris) male Three Brothers River 2.jpg" (side, walking);
+  - iNaturalist research-grade photos (scratch inat_jag; obs 07 walking side).
+- **r0 problems**:
+  - The face was a hamster: cheek balls bulged out at x ±0.12 (r 0.085), with whisker-pad balls in front of the nose.
+  - A full-width white mouth band with a black grin line.
+  - Goggle eyes (r 0.029) with heavy liner, and the nose stuck on the nose bridge.
+  - The rosettes and spots were smeared star-shaped vertex-colour blobs even after the refine pass, at 25.4k tris.
+- **Fixes (species script only)**:
+  - The head is now its own finer shell (voxel 0.016) with a buried neck stub.
+  - Cheek ruffs: x 0.100, r 0.066, blended into the skull.
+  - Whisker pads: r 0.030, tucked under the nose.
+  - Smaller, recessed chin.
+  - Mouth line on the sides only.
+  - Almond eyes (0.023 × 0.015) with a thinner liner.
+  - The nose leather is now at the muzzle tip.
+  - All markings are now surface discs instead of vertex colour:
+    - 147 rosettes, each a darker-orange centre with a broken ring of 4-6 black blotches and 1-2 central dots, at 0.072 spacing;
+    - solid spots on the legs, neck and tail base;
+    - big blotches on the white belly;
+    - small spots over the crown and cheeks.
+  - The body voxel goes 0.029 → 0.037 to pay for this; the refine pass was dropped.
+- Tris 25,406 → 21,867. Face ~1.5: the eyes still read a little round. Unverified in-game.

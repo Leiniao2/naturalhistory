@@ -38,11 +38,11 @@ import delphinus_delphis as dd  # noqa: E402  (PCHIP interpolation, loft, fin sl
 VOXEL = 0.0165
 MAX_TRIS = None   # an even voxel grid keeps the small scars and barnacles readable
 
-SLATE = (0.44, 0.46, 0.48)        # mottled slate grey
-SLATE_DARK = (0.30, 0.32, 0.35)
+SLATE = (0.37, 0.39, 0.41)        # mottled slate grey
+SLATE_DARK = (0.24, 0.26, 0.28)
 SLATE_PALE = (0.64, 0.66, 0.67)   # pale dappling
 SCAR = (0.86, 0.87, 0.86)         # white barnacle / lice scars
-BARNACLE = (0.82, 0.78, 0.66)     # cream barnacle clusters
+BARNACLE = (0.80, 0.78, 0.72)     # cream barnacle clusters
 LICE = (0.80, 0.52, 0.30)         # orange whale lice (cyamids) around the barnacles
 GROOVE = (0.17, 0.18, 0.21)
 MOUTH = (0.12, 0.12, 0.14)
@@ -254,9 +254,9 @@ def barnacle_amount(p):
         dens *= nh.smoothstep(0.012, 0.035, abs(p.z - mouth_z(p.y)))
     if dens <= 0.0:
         return 0.0
-    m = noise.fractal(p * 8.0 + Vector((2.0, 5.0, 9.0)), 0.6, 2.2, 3)
-    thr = 0.80 - 0.80 * dens
-    blob = nh.smoothstep(thr - 0.06, thr + 0.06, m)
+    m = noise.fractal(p * 14.0 + Vector((2.0, 5.0, 9.0)), 0.6, 2.2, 3)
+    thr = 0.92 - 0.75 * dens
+    blob = nh.smoothstep(thr - 0.12, thr + 0.10, m) * 0.85
     dist, rnd = _cells(p, 18.0, (0.0, 0.0, 0.0))
     single = 0.0
     if rnd < dens * 0.5:
@@ -294,7 +294,7 @@ def body_color(p, n):
     b = barnacle_amount(p)
     if b > 0.0:
         lice = noise.noise(p * 95.0 + Vector((4.0, 4.0, 4.0)))
-        crust = nh.lerp(BARNACLE, LICE, nh.smoothstep(0.30, 0.50, lice) * 0.85)
+        crust = nh.lerp(BARNACLE, LICE, nh.smoothstep(0.40, 0.60, lice) * 0.6)
         grain = noise.noise(p * 160.0) * 0.08
         crust = tuple(max(0.0, c - grain) for c in crust)
         col = nh.lerp(col, crust, b)

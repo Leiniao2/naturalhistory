@@ -3076,6 +3076,8 @@ namespace NaturalHistory.World
         // small pieces (about as much leaf in all: 1.5² × 0.5)
         const float CardScale = 1.5f;
         const float CardFill  = 0.5f;
+        // ...round a solid core of this many leaf masses (× the species' core; at least two)
+        const float CardCore  = 4f;
 
         static void AddCardCrownTree(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, LeafSpec q)
         {
@@ -3114,6 +3116,15 @@ namespace NaturalHistory.World
                 AddLimb(b, from, mid, lr, lr * 0.72f, bark);
                 AddLimb(b, mid, target, lr * 0.72f, lr * 0.45f, bark);
                 CardFork(b, rng, target, (target - mid).normalized, (target - from).magnitude * 0.45f, lr * 0.45f, 2, bark, tips, cc, up, c0, c1, R, q.shape);
+            }
+            // a solid core of leaf masses inside the cards (CardCore), shaded as the crown's inside,
+            // so the crown reads as one mass from the map, no sky through its middle (not the open,
+            // clumped crowns: eucalypts, coral trees)
+            for (int i = 0, n = q.shape == 5 ? 0 : Mathf.Max(2, Mathf.RoundToInt(CardCore * q.core)); i < n; i++)
+            {
+                float u = Range(rng, 0.3f, 0.7f), a = a0 + i * 2.39996f;
+                var at = cc + up * Mathf.Lerp(c0, c1, u) + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * Envelope(q.shape, u) * R * 0.3f;
+                AddBlob(b, rng, at, Mathf.Min(Envelope(q.shape, u) * R * 0.6f + R * 0.08f, (c1 - c0) * 0.38f), q.squash, 1, leaf * (q.bloom ? 0.85f : 0.65f));
             }
             // the cards: a cluster at every twig end, and more filling the envelope's outer shell
             // (smaller cards for fine-leaved crowns; hanging lower on weeping ones)

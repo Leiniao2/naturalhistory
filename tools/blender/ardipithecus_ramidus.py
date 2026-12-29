@@ -227,7 +227,7 @@ def build(s):
     b.add(nh.ellipsoid(tuple(at(0.62, 0.05)), (S * 0.085, S * 0.045, S * 0.13)), CHEST)
     # buttocks
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(tuple(at(-0.04, -0.045) + Vector((sx * S * 0.045, 0, 0))), (S * 0.05, S * 0.045, S * 0.06)), HAIR)
+        b.add(nh.ellipsoid(tuple(at(-0.04, -0.030) + Vector((sx * S * 0.045, 0, 0))), (S * 0.05, S * 0.036, S * 0.058)), HAIR)  # flatter: an ape's buttocks, not a bustle
     # shoulders: high and broad, the trapezius rising straight into the short neck
     for sx in (-1, 1):
         b.add(nh.ellipsoid(tuple(shoulder + Vector((sx * S * 0.085, 0, -S * 0.025))), (S * 0.06, S * 0.055, S * 0.05)), HAIR)

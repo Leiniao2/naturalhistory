@@ -73,3 +73,9 @@
   almond-flattened amber-brown eyes set into the head, filled maxilla/lip region, broader nose pad (dusky pink-brown,
   inferred), real cupped ears (unfused shells, pink inside), flatter and wider chin sheath, painted gape line, darker
   bridge and eye mask, paler lips (colours inferred). Face now 2 from front and side. LOD0 20418 -> 19880 tris.
+
+## Model review 2026-12-28 (b22), 4 rounds
+Refs (en.wikipedia media list, Commons): Thylacosmilus_3D_model (life restoration, three-quarter/side - best), Thylacosmilus_atrox_Skeletal_Reconstruction (side skeletal), Tylacosmilus_DB (head restoration, side), MEF and AMNH mounts (skeleton, oblique), holotype skulls (side).
+Findings: head read as a rat (narrow rostrum 0.62 of its depth, a round red ball of a nose, large rat ears ~1.3x the restoration's, small bead eyes standing out of the orbit); coat greyer than the restorations.
+Changes: rostrum widened (scale_xy 0.62 -> 0.76), zygomatic cheeks wider (x 0.066 -> 0.074); nose pad broader and flatter, pulled back (no ball); ears ~25 % smaller and set lower; iris 0.019 -> 0.0225 head units, set deeper into the orbit; coat browner (0.47,0.40,0.33 -> 0.45,0.36,0.28). 19880 tris unchanged; mapHip 0.33 matches the builder print.
+Left: the restorations disagree on face type (Blanco: cat-like; 3D model: rodent-like); this follows the 3D model / Tamura. Unverified in-game.

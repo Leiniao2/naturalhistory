@@ -1,13 +1,17 @@
 """
-Procedural Poebrotherium wilsoni (Oligocene of North America), the 'gazelle
-camel' of the White River badlands, for map colonies.
+Procedural Poebrotherium wilsoni (latest Eocene - early Oligocene, ~37-30 Ma,
+White River beds of the western United States), the 'sheep camel', for map
+colonies.
 
-Slender, sheep-sized camelid (~90 cm), longer necked and longer legged than
-Protylopus but still hoofed rather than padded (per-species trait: the broad
-camelid foot pad had not yet evolved). Camelid-shaped head reused from
-aepycamelus_giraffinus.py (fully parametric via Spec.head_len/neck_len, so it
-scales correctly); torso and legs stay nh_neo_quad's generic defaults with a
-fast, gazelle-like build. Faces -Y, pivot on the ground.
+A slender, sheep-sized early camelid (~90 cm tall): long, thin legs on two
+narrow hoofed toes (no pads yet; digits 1, 4 and 5 lost, metapodials long and
+unfused), a moderately long neck carried up at ~45 degrees, a small llama-like
+head, a level back, deep chest and tucked flank - built for running like a
+gazelle or small deer. Coat inferred: warm brown above, pale belly and inner
+legs, paler face and lips. See tools/dossiers/animals/poebrotherium_wilsoni.md.
+
+Built with nh_neo_quad.py plus the camelid kit in
+hemiauchenia_macrocephala.py (install). Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/poebrotherium_wilsoni.py -- [--render out.png]
@@ -20,25 +24,27 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_quad as q  # noqa: E402
-_default_torso, _default_leg_front, _default_leg_hind = q.torso, q.leg_front, q.leg_hind
-import aepycamelus_giraffinus as ac  # noqa: E402 (camel head/neck only)
-q.torso, q.leg_front, q.leg_hind = _default_torso, _default_leg_front, _default_leg_hind
-q.neck_head = ac.camel_neck_head
+import hemiauchenia_macrocephala as cam  # noqa: E402  (camelid kit)
+import aepycamelus_giraffinus as ac  # noqa: E402  (head profile constants)
 
-HEAD_LEN, HEAD_R1 = 0.27, 0.058
+HEAD_LEN = 0.21
+FACE = dict(feet="hoof", width=1.0, rump_rise=0.06, neck_bow=0.06, ear=0.38,
+            belly=(0.88, 0.82, 0.70), belly_line=0.18, throat=0.5,
+            legs=(0.80, 0.70, 0.55), legs_amount=0.35, face=(0.52, 0.42, 0.32))
 
 SPEC = q.Spec(
     name="PoebrotheriumWilsoni",
-    leg_f=0.45, leg_h=0.50, length=0.68, girth=(0.125, 0.145),
-    leg_r=(0.034, 0.038), leg_taper=0.55, foot="hoof", stride=0.14,
-    neck_len=0.38, neck_angle=42, neck_r=(0.08, 0.052),
-    head_len=HEAD_LEN, head_r=(0.05, HEAD_R1), snout_r=(0.030, 0.036), head_pitch=22, jaw=1.0,
-    eye_t=0.33, eye_u=0.07 * HEAD_LEN / HEAD_R1, eye_r=0.012, ears="none",
-    tail_len=0.20, tail_r=0.013, tail_tuft=0.0, tail_droop=0.8,
-    coat=(0.68, 0.52, 0.34), dark=(0.46, 0.33, 0.21), pale=(0.86, 0.79, 0.65),
-    hoof_col=(0.20, 0.16, 0.13), countershade=0.5, voxel=0.009, max_tris=3800,
-    extra=ac.camel_extra, extra_details=ac.camel_face_details,
+    leg_f=0.40, leg_h=0.42, length=0.44, girth=(0.085, 0.13),
+    leg_r=(0.030, 0.032), leg_taper=0.55, foot="hoof", stride=0.09,
+    neck_len=0.36, neck_angle=46, neck_r=(0.065, 0.045),
+    head_len=HEAD_LEN, head_r=(0.038, 0.045), snout_r=(0.024, 0.03), head_pitch=24, jaw=0.0,
+    eye_t=ac.EYE_T, eye_u=ac.EYE_U / (0.045 / HEAD_LEN), eye_r=0.0115, ears="none",
+    tail_len=0.17, tail_r=0.012, tail_tuft=0.0, tail_droop=0.8,
+    coat=(0.62, 0.45, 0.29), dark=(0.45, 0.31, 0.19), pale=(0.88, 0.82, 0.70),
+    hoof_col=(0.18, 0.14, 0.11), countershade=0.6,
+    pattern=cam.coat, extra_details=cam.face_details, voxel=0.0075, max_tris=3300,
 )
 
 if __name__ == "__main__":
+    cam.install(FACE)
     q.main(SPEC)

@@ -26,22 +26,21 @@ from mathutils import Vector  # noqa: E402,F401
 SPEC = q.Spec(
     name="MesonyxObtusidens",
     length=0.8, shoulder=0.74, hip=0.74, width=0.16, depth=0.185,
-    fore_r=0.058, hind_r=0.07, shin=0.6, foot="paw", foot_r=0.035, toes=4, hock=0.7, stride=0.1,
-    neck_len=0.27, neck_angle=30, neck_r=0.1,
-    head_len=0.38, head_w=0.34, head_h=0.37, snout=0.8, snout_r=(0.33, 0.13), snout_flat=0.9, snout_tilt=6,
+    fore_r=0.066, hind_r=0.078, shin=0.6, foot="paw", foot_r=0.045, toes=4, hock=0.7, stride=0.1,
+    neck_len=0.25, neck_angle=22, neck_r=0.12,
+    head_len=0.38, head_w=0.30, head_h=0.33, snout=0.74, snout_r=(0.31, 0.19), snout_flat=0.68, snout_tilt=6,
     muzzle="carnivore", jaw=0.92, jaw_r=0.19,
-    ear=0.34, ear_angle=15, eye=0.085, eye_pos=(0.3, -0.25, 0.14), nose_col=(0.1, 0.08, 0.07),
-    tail_len=0.65, tail_r=0.05, tail_angle=-30, tail_curl=10,
-    horns=[Horn(base=(0.08, -1.08, -0.16), direction=(0, -0.1, -1), length=0.1, radius=0.025, color=(0.9, 0.86, 0.75))],
-    coat=(0.48, 0.42, 0.34), back=(0.32, 0.28, 0.23), pale=(0.75, 0.70, 0.60), pale_amt=0.7,
+    ear=0.0, ear_angle=15, eye=0.085, eye_pos=(0.3, -0.25, 0.14), nose_col=(0.1, 0.08, 0.07),
+    tail_len=0.65, tail_r=0.065, tail_angle=-30, tail_curl=10,
+    horns=[Horn(base=(0.075, -1.0, -0.17), direction=(0, -0.1, -1), length=0.1, radius=0.025, color=(0.9, 0.86, 0.75))],
+    coat=(0.52, 0.42, 0.30), back=(0.34, 0.27, 0.19), pale=(0.75, 0.70, 0.60), pale_amt=0.7,
     stripes=7, stripe_col=(0.26, 0.22, 0.18), stripe_amt=0.35, dark_legs=0.4,
     voxel=0.011, max_tris=12000, ground=(0.45, 0.45, 0.32),
     # face rework 2026-12-14 (nh_pal_quad opt-in face params): wolf-like face (Mesonyx skull; wolf as
     # the face analogue): eyes set in under a brow, nose leather with side nostrils, long lip line,
     # cheek flare behind the eyes, cupped pointed ears turned forward
     eye_style="set", eye_fwd=0.3, eye_sink=0.45, lid=0.2, iris=(0.30, 0.20, 0.07), brow=0.55,
-    nose_pad=0.85, nostrils=0.22, nostril_style="side", lip=0.01, lip_corner=-0.25, face_res=1, cheek=0.09,
-    ear_cup=0.6, ear_w=0.36, ear_turn=35,
+    nose_pad=0.65, nostrils=0.22, nostril_style="side", lip=0.01, lip_corner=-0.25, face_res=1, cheek=0.09,
 )
 
 
@@ -67,6 +66,25 @@ def face(b, L):
     for sx in (-1, 1):
         b.add(nh.ellipsoid(h(sx * 0.24, -0.12, -0.06), (0.09 * k, 0.24 * k, 0.13 * k)), c)
         b.add(nh.ellipsoid(h(sx * 0.11, -0.62, -0.17), (0.07 * k, 0.24 * k, 0.1 * k)), c)
+    # long low cranium: temporal muscles fill a wedge from the sagittal crest to the cheekbones, so the
+    # big head tapers smoothly into the deep muzzle (NHM models, Knight 1896) instead of a ball on a tube
+    b.add(nh.ellipsoid(h(0, 0.0, 0.06), (0.24 * k, 0.42 * k, 0.26 * k)), c)
+    b.add(nh.ellipsoid(h(0, -0.3, 0.0), (0.2 * k, 0.32 * k, 0.22 * k)), c)
+    # pointed ears fused into the head (the builder's loose cupped-ear shells bake black)
+    import math
+    from mathutils import Matrix
+    for sx in (-1, 1):
+        ear = nh.ellipsoid((0, 0, 0), (0.045 * k, 0.13 * k, 0.2 * k), subdivisions=3)
+        for v in ear.verts:   # taper toward the tip: a pointed ear
+            t = max(0.0, v.co.z / (0.2 * k))
+            v.co.x *= 1.0 - 0.3 * t
+            v.co.y *= 1.0 - 0.65 * t
+        nh.transform(ear, Matrix.Translation((0, 0, 0.17 * k)))
+        nh.transform(ear, Matrix.Rotation(math.radians(sx * 35), 4, "Z"))
+        nh.transform(ear, Matrix.Rotation(math.radians(sx * 15), 4, "Y"))
+        nh.transform(ear, Matrix.Rotation(math.radians(-12), 4, "X"))
+        nh.transform(ear, Matrix.Translation(h(sx * 0.18, 0.18, 0.24)))
+        b.add(ear, c)
 
 
 def surface(bm, L):
@@ -83,7 +101,7 @@ def extra(b, L):
     P.neck_fill(b, L)
     k = L.s.head_len
     face(b, L)
-    b.add(nh.tube([L.h(0, 0.35, 0.3), L.h(0, -0.05, 0.36), L.h(0, -0.35, 0.28)], [0.05 * k, 0.07 * k, 0.03 * k],
+    b.add(nh.tube([L.h(0, 0.3, 0.27), L.h(0, -0.05, 0.34), L.h(0, -0.35, 0.28)], [0.03 * k, 0.045 * k, 0.02 * k],
                   sides=8, scale_xy=(0.5, 1.0)), L.s.coat)
 
 

@@ -7,8 +7,12 @@ the eyes and one long nose horn that forked into a Y at the tip. Sandy brown
 coat, pale belly.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
+--female: the hornless-snouted female (SynthetocerasTricornatusFemale.fbx, species.json femaleModel):
+only short paired horn knobs over the orbits, no rostral horn (UF 16154 female skull, FLMNH), a little
+smaller-headed.
+
 Usage:
-  blender --background --python tools/blender/synthetoceras_tricornatus.py -- [--render out.png]
+  blender --background --python tools/blender/synthetoceras_tricornatus.py -- [--female] [--render out.png]
 
 Output: Assets/Resources/Models/Species/SynthetocerasTricornatus.fbx
 """
@@ -24,7 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
 
-NOSE = dict(t=0.80, u=0.05, len=0.28, r=0.032, dir=(0, -0.12, 1), tip=0.022)
+FEMALE = "--female" in sys.argv
+NOSE = dict(t=0.80, u=0.05, len=0.27, r=0.033, dir=(0, -0.22, 1), tip=0.022)
 
 
 def fork(mb, L, surf):
@@ -38,10 +43,12 @@ def fork(mb, L, surf):
     mb.add(q.bent_tube(o, NOSE["dir"], NOSE["len"], NOSE["r"], tip_r=NOSE["tip"]),
            nh.horn_gradient(o, top, base, nh.lerp(base, tipc, 0.6)), alpha=nh.IVORY_ALPHA)
     mid = nh.lerp(base, tipc, 0.6)
+    # the fork: two arms diverging sideways ~30 deg each from the stem line (a wide "slingshot" V
+    # from the front, AMNH skull and the dorsal skull photo), each ~40% of the horn's height
     for sx in (-1, 1):
-        d = (sx * 0.5, -0.10, 1)
-        arm = q.bent_tube(top - q.Vector((0, 0, 0.02)), d, 0.19, NOSE["tip"] * 0.95, bend=(-sx * 0.2, 0, 0.1), tip_r=0.006)
-        mb.add(arm, nh.horn_gradient(top, q.tube_tip(top, d, 0.19), mid, tipc), alpha=nh.IVORY_ALPHA)
+        d = (sx * 0.95, -0.15, 1)
+        arm = q.bent_tube(top - q.Vector((0, 0, 0.02)), d, 0.21, NOSE["tip"] * 0.95, bend=(-sx * 0.25, 0.05, 0.15), tip_r=0.008)
+        mb.add(arm, nh.horn_gradient(top, q.tube_tip(top, d, 0.21), mid, tipc), alpha=nh.IVORY_ALPHA)
 
 
 HORN_COL = (0.34, 0.29, 0.23)
@@ -58,6 +65,55 @@ def barrel(b, L):
     # withers rising into the neck, and a level croup
     b.add(nh.ellipsoid((0, L.ys + gy * 0.25, L.zf + gz * 0.25), (gy * 0.8, s.length * 0.3, gz * 0.8), subdivisions=3), c)
     b.add(nh.ellipsoid((0, L.yh - gy * 0.2, L.zh + gz * 0.12), (gy * 0.92, s.length * 0.32, gz * 0.88), subdivisions=3), c)
+
+
+# ---------------------------------------------------------------- legs (this script only)
+# The builder's legs (stacked tubes, muscle balls and knobs on top of the barrel's own) read as lumpy
+# posts. Anton's skeletal: robust upper limbs, slender cannons (~half the forearm width), knee and hock
+# about 0.36 of the leg's height, paraxonic two-toed hooves.
+
+def _hoof(b, s, fet, toe, r):
+    col = q.colour_of(s, q.COAT)
+    b.add(nh.ellipsoid(tuple(fet), (r * 1.1, r * 1.25, r * 1.2)), col)                       # fetlock
+    pastern = fet.lerp(toe, 0.55) + Vector((0, 0, 0.004))
+    b.add(nh.tube([tuple(fet), tuple(pastern)], [r * 0.95, r * 0.85], sides=10), col)
+    b.add(nh.tube([tuple(pastern), tuple(toe + Vector((0, 0, r * 0.35)))], [r * 0.95, r * 1.1], sides=10),
+          q.colour_of(s, q.HOOFC))
+
+
+def leg_front(b, L, x, stride):
+    s = L.s
+    gz = s.girth[1]
+    zt, ys = s.leg_f, L.ys
+    col = q.colour_of(s, q.COAT)
+    elbow = Vector((x, ys + 0.045, zt * 0.95))
+    knee = Vector((x, ys + stride * 0.5, zt * 0.40))
+    fet = Vector((x, ys + stride * 0.95 - 0.014, 0.075))
+    toe = Vector((x, ys + stride - 0.04, 0.0))
+    b.add(nh.ellipsoid((x * 0.92, ys + 0.01, zt + gz * 0.05), (0.06, 0.09, 0.15), subdivisions=3), col)   # arm, inside the body line
+    b.add(nh.tube([(x * 0.95, ys + 0.01, zt + gz * 0.3), tuple(elbow), tuple(knee)], [0.062, 0.05, 0.027], sides=14), col)
+    b.add(nh.ellipsoid(tuple(elbow.lerp(knee, 0.28)), (0.042, 0.048, (knee - elbow).length * 0.36), subdivisions=3), col)
+    b.add(nh.ellipsoid(tuple(knee + Vector((0, -0.004, 0))), (0.027, 0.028, 0.034), subdivisions=2), col)   # knee
+    b.add(nh.tube([tuple(knee), tuple(fet)], [0.023, 0.021], sides=10), col)                            # cannon
+    _hoof(b, s, fet, toe, 0.022)
+
+
+def leg_hind(b, L, x, stride):
+    s = L.s
+    gz = s.girth[1]
+    zt, yh = s.leg_h, L.yh
+    col = q.colour_of(s, q.COAT)
+    stifle = Vector((x * 1.04, yh - 0.06, zt * 0.88))
+    hock = Vector((x, yh + 0.085 + stride * 0.5, zt * 0.42))
+    fet = Vector((x, yh + stride * 0.7 + 0.014, 0.075))
+    toe = Vector((x, yh + stride * 0.7 - 0.03, 0.0))
+    b.add(nh.ellipsoid((x * 0.9, yh + 0.03, zt + gz * 0.05), (0.08, 0.135, 0.18), subdivisions=3), col)    # thigh, inside the croup line
+    b.add(nh.tube([(x * 0.9, yh, zt + gz * 0.35), tuple(stifle), tuple(hock)], [0.072, 0.056, 0.028], sides=14), col)
+    b.add(nh.ellipsoid(tuple(stifle.lerp(hock, 0.33) + Vector((0, 0.008, 0))), (0.042, 0.052, (hock - stifle).length * 0.36),
+                       subdivisions=3), col)                                                                # gaskin
+    b.add(nh.ellipsoid(tuple(hock + Vector((0, 0.014, 0.014))), (0.022, 0.032, 0.036), subdivisions=2), col)  # point of hock
+    b.add(nh.tube([tuple(hock), tuple(fet)], [0.024, 0.021], sides=10), col)                             # cannon
+    _hoof(b, s, fet, toe, 0.022)
 
 
 # ---------------------------------------------------------------- face (custom head, this script only)
@@ -157,7 +213,8 @@ def deer_neck_head(b, L):
 
 def face_details(mb, L, surf):
     """Rostral horn, then crisp face marks: nostril commas, the gape, the lip cleft."""
-    fork(mb, L, surf)
+    if not FEMALE:
+        fork(mb, L, surf)
     X, F = Vector((1, 0, 0)), L.F
     dark = (0.08, 0.06, 0.05)
     axis = lambda t, u: head_pt(L, t, 0, u)  # noqa: E731
@@ -205,7 +262,7 @@ def face_colour(co, n, c, s):
 
 
 SPEC = q.Spec(
-    name="SynthetocerasTricornatus",
+    name="SynthetocerasTricornatusFemale" if FEMALE else "SynthetocerasTricornatus",
     # Anton's skeletal (AMNH "Extreme Mammals"): withers 87-90 cm, belly about half-way down,
     # trunk (chest to buttock) ~1.25x withers height, stout cannon bones, deep barrel
     leg_f=0.50, leg_h=0.53, length=0.86, girth=(0.19, 0.25), belly=1.12,
@@ -216,8 +273,12 @@ SPEC = q.Spec(
     ears="none",
     tail_len=0.24, tail_r=0.03, tail_droop=0.8,
     # postorbital horns: from behind the orbits, swept out sideways then curving up and in (crescents)
-    horns=[dict(material="bone", t=0.24, s=sx * 0.10, u=0.17, len=0.24, r=0.027, dir=(sx * 1.0, 0.2, 0.3),
-                bend=(-sx * 0.8, -0.15, 1.1), tip=0.011, knob=0.014, color=HORN_COL) for sx in (-1, 1)],
+    # (AMNH skull: tall crescents ~0.6 skull length, out from behind the orbits then up and in, tips facing;
+    # female: short knobs only)
+    horns=[dict(material="bone", t=0.24, s=sx * 0.10, u=0.17, len=0.09, r=0.024, dir=(sx * 0.8, 0.2, 0.8),
+                tip=0.016, knob=0.017, color=HORN_COL) for sx in (-1, 1)] if FEMALE else
+          [dict(material="bone", t=0.24, s=sx * 0.10, u=0.17, len=0.34, r=0.031, dir=(sx * 1.0, 0.25, 0.45),
+                bend=(-sx * 1.15, -0.1, 1.0), tip=0.011, knob=0.014, color=HORN_COL) for sx in (-1, 1)],
     coat=(0.60, 0.42, 0.26), dark=(0.36, 0.25, 0.16), pale=(0.86, 0.81, 0.71), countershade=0.7,
     pattern=q.combine(q.lower_legs((0.80, 0.73, 0.60), z1=0.5, amount=0.55), face_colour),   # pale stockings (Anton)
     extra=barrel, extra_details=face_details,
@@ -226,6 +287,8 @@ SPEC = q.Spec(
 
 _L = q.Layout(SPEC)
 q.neck_head = deer_neck_head   # this process only; the shared builder is unchanged
+q.leg_front = leg_front
+q.leg_hind = leg_hind
 
 if __name__ == "__main__":
     q.main(SPEC)

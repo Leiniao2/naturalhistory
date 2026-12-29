@@ -35,7 +35,9 @@ RHINO = r.Rhino(
     name="ElasmotheriumSibiricum",
     # (y, belly z, back z, half-width): a towering shoulder hump falling away to a lower rump,
     # long body, comparatively long legs for a rhino
-    body=[(1.1, 1.0, 1.08, 0.07), (1.02, 0.80, 1.22, 0.3), (0.85, 0.68, 1.29, 0.42), (0.5, 0.63, 1.33, 0.47), (0.1, 0.61, 1.43, 0.48), (-0.25, 0.64, 1.58, 0.46), (-0.5, 0.70, 1.76, 0.43), (-0.72, 0.75, 1.66, 0.38), (-0.9, 0.77, 1.42, 0.32), (-1.06, 0.80, 1.27, 0.28), (-1.18, 0.78, 1.16, 0.25)],
+    # (2026-12-28: the barrel was too shallow, belly clearance 0.36-0.44 of the withers; the Iofrida-style
+    # skeletal and the Azov / Stavropol mounts show a deep barrel hanging to ~0.25-0.3: belly lowered ~0.13)
+    body=[(1.1, 1.0, 1.08, 0.07), (1.02, 0.78, 1.22, 0.31), (0.85, 0.62, 1.29, 0.44), (0.5, 0.52, 1.33, 0.50), (0.1, 0.48, 1.43, 0.51), (-0.25, 0.50, 1.58, 0.49), (-0.5, 0.57, 1.76, 0.45), (-0.72, 0.65, 1.66, 0.39), (-0.9, 0.72, 1.42, 0.32), (-1.06, 0.78, 1.27, 0.28), (-1.18, 0.78, 1.16, 0.25)],
     head0=(0, -1.12, 1.02), head_pitch=34, head_len=0.92,
     # long head carried low, (t, half-width, top, bottom): the raised occiput, the great frontal
     # dome under the horn (t 0.2-0.5), the long nasal region sloping down in front of it, the deep
@@ -44,7 +46,7 @@ RHINO = r.Rhino(
           (0.50, 0.185, 0.27, 0.235), (0.62, 0.17, 0.20, 0.185), (0.74, 0.16, 0.165, 0.16), (0.86, 0.155, 0.145, 0.15),
           (0.95, 0.16, 0.14, 0.16), (1.0, 0.14, 0.10, 0.125)],
     lip="square", ears=(0.24, 0.085, 0.07), eye_t=0.50, eye_u=0.0, eye_r=0.022,
-    leg_y=(-0.56, 0.75), leg_x=0.29, leg_r=(0.165, 0.11, 0.13), stride=0.09,
+    leg_y=(-0.56, 0.75), leg_x=0.30, leg_r=(0.19, 0.125, 0.145), stride=0.09,   # stout graviportal limbs (mounts)
     horns=[dict(t=0.36, u=0.31, len=1.0, base=0.2, width=0.17, dir=(-0.5, 0.87), bend=(0.12, 0.0), taper=1.15,
                 color=(0.50, 0.44, 0.36), tip_color=(0.28, 0.24, 0.20))],
     folds=[dict(a=(-0.30, 0.62), b=(-0.42, 1.45), w=0.07, depth=0.03),     # behind the shoulder
@@ -80,7 +82,7 @@ EYE = dict(t=0.47, u=0.03, r=0.022)
 NOSTRIL = dict(t=0.93, u=0.04)
 MOUTH_U = -0.055
 DOME = dict(t=0.36, r=0.17, h=0.05)   # the skin swelling over the frontal boss round the horn root
-HORN_R = 0.19                          # rim radius round the horn root
+HORN_R = 0.165                         # rim radius round the horn root (hugging the horn: 0.19 read as a loose collar)
 
 # the head's half-width above and below the axis, (t, top, bottom): from the front a trapezoid,
 # the forehead broad over the dome, widest over the cheeks and jowls, the muzzle narrow and long
@@ -161,7 +163,7 @@ def sculpt_face(bm, R, H):
         ax = hd.dot(hdir)
         if -0.12 < ax < 0.20:
             rad = (hd - hdir * ax).length
-            disp += 0.028 * _m.exp(-((rad - HORN_R) / 0.045) ** 2) * _m.exp(-((ax - 0.0) / 0.08) ** 2)
+            disp += 0.020 * _m.exp(-((rad - HORN_R) / 0.06) ** 2) * _m.exp(-((ax - 0.0) / 0.09) ** 2)
         # eye: a socket under the brow ridge, a soft bag and two wrinkles under it
         for (ep, en) in eyes:
             d = co - ep

@@ -44,7 +44,7 @@ COAT_DARK = (0.33, 0.28, 0.22)   # back line, legs
 PALE = (0.82, 0.78, 0.70)        # cheeks, throat, belly
 SPECK = (0.90, 0.87, 0.80)       # pale speckling
 MASK = (0.16, 0.13, 0.11)        # dark face mask, feet
-NOSE = (0.30, 0.22, 0.21)         # dark pinkish-grey nose leather
+NOSE = (0.15, 0.115, 0.11)        # dark grey nose leather (b18: was pinkish 0.30, read as a rat's nose)
 NOSTRIL = (0.06, 0.045, 0.04)
 FACE_DARK = (0.07, 0.06, 0.05)  # the facial band through the eye
 EAR_INNER = (0.55, 0.42, 0.38)
@@ -261,7 +261,7 @@ class Painter:
             mouth_z = -0.031 + 0.10 * (q.y + 0.060)          # the lip line rises a little toward the gape
             lip_top = mouth_z + 0.008 + 0.30 * max(0.0, q.y + 0.055)   # pale climbs onto the cheek below the eye
             lip = nh.smoothstep(lip_top + 0.004, lip_top - 0.006, q.z) * nh.smoothstep(0.016, -0.004, q.y)
-            c = nh.lerp(c, PALE, 0.85 * lip)
+            c = nh.lerp(c, nh.lerp(PALE, COAT, 0.35), 0.6 * lip)   # b18: softer (was a stark white jaw band)
             band_z = 0.012 + 0.10 * (q.y + 0.036)            # eye level, sloping down to the nose
             band = (1 - nh.smoothstep(0.008, 0.018, abs(q.z - band_z))) * nh.smoothstep(0.02, -0.02, q.y) \
                 * nh.smoothstep(-0.088, -0.070, q.y) * nh.smoothstep(0.010, 0.024, abs(q.x))

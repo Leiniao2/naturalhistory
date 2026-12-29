@@ -13,3 +13,16 @@
 11. **Data**: none wrong.
 
 Model review 2026-12-17 (w_vert2), 3 rounds: tapir-like long tapering snout on a level back -> short deep head (head_len 0.30 -> 0.23, jaw 1.4, cranium 1.15), front higher than the hips (leg_f 0.40 -> 0.46, leg_h 0.40 -> 0.36), thicker forelimbs (leg_r 0.068 -> 0.088), thick tail (r 0.05 -> 0.07), darker tawny. Left: face still slightly rodent-like (score 1), thumb claw not modelled. Unverified in-game.
+
+## Re-audit 2026-12-28 (batch 18): face rework
+- Refs (Wikipedia media lists Thylacoleo / Thylacoleonidae): Thylacoleo_skeleton_diagram (Wroe-lab skeletal, SIDE, two
+  poses), Thylacoleo_skeleton_in_Naracoorte_Caves (3-4), Thylacoleo_skull.jpg (skull 3-4), Owen 1859 fig. 18 (skull),
+  Marsupial_lion_Thylacoleo_carnifex.png (life restoration 3-4 front, FACE). Closest living relatives' faces: wombat and
+  koala (iNaturalist). No top view.
+- Found: capybara/rodent head (builder snout bulb + jaw tube), bead eyes under a cartoon brow, neck thicker than the
+  head; LOD0 29.9k tris (default max_tris).
+- Changes: own lofted head (HEAD_LEN 0.29; zygomatic width ~0.9 of the head length, domed forehead, short blunt
+  muzzle ~0.4, deep jaw; brow/arch/masseter/lip/orbit offsets), forward-out eyes (r 0.017, set in), broad dark nose pad
+  with nostrils, mouth line, small round cupped ears set wide; pale muzzle and darker eye surround; neck_r (0.17, 0.15)
+  -> (0.15, 0.105), neck_angle 22 -> 18; max_tris 4600: LOD0 29.9k -> 14.4k tris. mapHip 0.45 kept (model 0.42).
+- Left: trunk still boxy and the limbs columnar against the slimmer skeletal; thumb claw not modelled. Verdict improved.

@@ -71,3 +71,14 @@ pale lips/chin (inferred). Body, neck and rear ossicones unchanged.
 ## 11. Data problems
 - mapHip 0.44 -> 0.38 (fixed; matches new model and skeletal).
 - sizeCm, ages, description: OK.
+
+## Re-audit 2026-12-28
+- Refs re-fetched: Commons "Sivatherium giganteum skeleton.jpg" (3D mount, three-quarter), "Sivatherium Warsaw.jpg"
+  (museum model, three-quarter), "Sivatherium (PSF).png" (rear three-quarter drawing); okapi captive photos (iNat) for
+  the face.
+- Before: builder legs = ellipsoid muscle blobs (lumpy forearms and gaskins, knobby joints), eyes small (r 0.025).
+- Fixes: the lofted giraffid legs of samotherium_boissieri.py (knee .50 / hock .54 of chest floor with point of hock,
+  fetlock, cloven hooves) with stout radii for this graviportal giraffid (leg_r 0.085 -> 0.105/0.10); eye r 0.025 ->
+  0.031 (okapi-sized). Body, head and ossicones unchanged (they matched the skeletal).
+- mapHip 0.38 -> 0.37 (builder belly 0.653 / height 1.763). Longest side = length (1.89 vs 1.76).
+- Left: the 3D mount shows a longer, more upright neck than the Iofrida skeletal followed here.

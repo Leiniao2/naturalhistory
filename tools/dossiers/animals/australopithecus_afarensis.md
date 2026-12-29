@@ -52,3 +52,15 @@
 - Landmarks followed: a small low braincase sloping back from a straight, rounded brow bar; deep, forward-facing eyes set about one eye-width apart under the brow; a flat, broad nasal bridge that runs into a flat, wide nose with flared alae and nostrils opening forward and down; a long, convex, prognathic upper lip, with the lips 1-2 cm ahead of the nose tip; a wide mouth with a thin upper lip and a fuller lower lip; no chin; cheekbones that flare wider than the braincase, with a temporal hollow behind the orbit; large oval ears tilted back, set at eye-to-nose level; bare brown face (lighter than the black-brown hair).
 - Old head (union of voxel-fused balls): goggle bead eyes, a dog-like bulbous muzzle with no nose, no visible mouth, puffy ball cheeks, small disc ears. Face score 0.
 - New head: a separate metaball surface (smoothly blended ellipsoids, with negative elements carving the eye sockets, the mouth slit, the nostrils and the ear bowls), 5200 tris, with its neck sinking into the body's neck. Head scale and height kept (stature 1.162 -> 1.151 m, mapHip 0.47). Body unchanged; the body budget went from 10500 to 7000 tris. Face score 2 (front and side). Residual: the cheeks are slightly fuller than in Moraes' face, and the eyes have no visible sclera.
+
+## Re-audit 2026-12-28 (body refinement)
+- Refs: Wikipedia article images - NHM Vienna life model (Modell 1 three-quarter, Modell 2 front), Lucy skeleton
+  reconstruction; the dossier's earlier refs for the face.
+- Found: the body fused at voxel .0055 and decimated to 7000 tris came out in large flat facets (a dark triangular
+  slab over the hips in the quarter view); the arms ran down the flanks and fused into the wide hips like a cape;
+  smooth plastic coat; near-black colour (restorations are tawny to dark reddish brown).
+- Changed (species script; africanus/nh_hominin_aus override VOXEL, MAX_TRIS, HAIR and build, so they are
+  unaffected): VOXEL .0055 -> .0075 and body MAX_TRIS 7000 -> 9000 (round sections, no facets); elbows 4 -> 8.2 cm
+  and wrists a further 1.6 cm out so the arms hang clear of the iliac flare; HAIR (0.13,.085,.055) -> (0.17,.11,.068);
+  normal map skin -> fur (shaggy hair). Head unchanged (face scored 2 in the 2026-12-14 rework).
+  LOD0 13360 -> 15360 tris.

@@ -49,3 +49,16 @@
   with --quality only.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set amber eyes with lids/brow, pads and cheek balls pushed in, nose leather mound + nostrils, cupped ears (bead eyes, ball nose removed; nh_sabretooth untouched).
+
+## Model iterate 2026-12-28 (b27 re-audit)
+- Refs: Commons "Hoplophoneus mentalis reconstructed" (skull + head restoration, side), "Hoplophoneus by
+  Knight" (three-quarter life), "Hoplophoneus primevus IMG_4443" (mount, side). Front: inferred from
+  cats (clouded leopard / cougar).
+- r0 face scored 1: the shared nh_sabretooth head had a stepped brow over a short box muzzle, oversized
+  bead-like eyes and low round ears.
+- r1-r3: species-local head (st.head override): forehead sloping straight into the nasal bridge, muzzle
+  +0.03 head units (sabres follow), wider zygomatic arches (x 0.098 -> 0.112), slimmer pads and chin
+  flange, nose leather at the muzzle tip, eye r 0.027 -> 0.026 with less sink, upright ears set high and
+  wider apart. Checked "fur" bake: too worm-like; kept "skin".
+- LOD0 22.3k -> 19.1k tris (max_tris 16000). Body unchanged (long low lynx build matches Knight + mount).
+  Unverified in-game.

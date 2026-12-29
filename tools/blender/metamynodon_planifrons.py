@@ -1,14 +1,20 @@
 """
-Procedural Metamynodon planifrons (late Eocene - Oligocene of North America),
-a hornless, hippo-like amphibious rhinoceros, for map colonies.
+Procedural Metamynodon planifrons (late Eocene - early Oligocene of North America) for map
+colonies.
 
-A low-slung, barrel-bodied rhino on nh_rhino.py's shared body/head loft (as
-teleoceras_major.py, adapted): short legs, a long barrel body, no horn, and
-eyes and nostrils set high on the skull for an amphibious, hippo-like life.
+A large, hornless amynodontid rhinocerotoid (~4 m long), long thought hippo-like and amphibious
+(it is common in river-channel sandstones). The mounted skeletons (AMNH; Osborn 1898 skeletal)
+show a heavy barrel body on moderately long, stout legs (belly ~0.35-0.4 of the shoulder height),
+a level back, and a big, short, deep skull with a flat forehead ("planifrons"), very wide cheek
+arches, the orbits fairly high and well forward, a short snout (a mobile upper lip or short
+proboscis has been suggested) and large canines hidden by the lips in modern restorations; small
+rounded ears, no horn, a short tail. Hairless grey skin (inferred, as in living rhinos).
+
+Built with build_rhino() from ceratotherium_simum.py (nh_rhino body + sculpted face).
 Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/metamynodon_planifrons.py -- [--render out.png]
+  blender --background --python tools/blender/metamynodon_planifrons.py -- [--render out.png] [--quality]
 
 Output: Assets/Resources/Models/Species/MetamynodonPlanifrons.fbx
 """
@@ -17,29 +23,52 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nh_model as _nh  # noqa: E402
 import nh_rhino as r  # noqa: E402
+from ceratotherium_simum import build_rhino  # noqa: E402
 
 RHINO = r.Rhino(
     name="MetamynodonPlanifrons",
-    # (y, belly z, back z, half-width): a deep, wide, hippo-like barrel slung low on short legs
-    body=[(0.85, 0.46, 0.62, 0.06), (0.80, 0.34, 0.77, 0.23), (0.70, 0.27, 0.88, 0.35),
-          (0.55, 0.23, 0.94, 0.42), (0.30, 0.20, 0.97, 0.47), (0.0, 0.18, 0.98, 0.49),
-          (-0.30, 0.20, 1.00, 0.46), (-0.50, 0.25, 1.02, 0.40), (-0.65, 0.31, 0.95, 0.33),
-          (-0.78, 0.37, 0.86, 0.27), (-0.86, 0.43, 0.80, 0.23)],
+    # (y, belly z, back z, half-width): a deep, wide barrel, the back level, the withers a touch high
+    body=[(y * 0.88, zb, zt, w) for y, zb, zt, w in (
+        (0.92, 0.66, 0.76, 0.06), (0.86, 0.48, 0.96, 0.27), (0.70, 0.39, 1.03, 0.37),
+        (0.40, 0.34, 1.02, 0.44), (0.05, 0.33, 1.03, 0.45), (-0.25, 0.355, 1.05, 0.43),
+        (-0.45, 0.40, 1.07, 0.38), (-0.62, 0.46, 1.04, 0.33), (-0.78, 0.51, 0.97, 0.29),
+        (-0.90, 0.53, 0.91, 0.26), (-0.98, 0.53, 0.87, 0.24))],
     low_full=0.42,
-    head0=(0, -0.80, 0.70), head_pitch=15, head_len=0.62,
-    # flattish head, eyes and nostrils set high (hippo-like): (t, half-width, top, bottom)
-    head=[(-0.05, 0.18, 0.17, 0.15), (0.04, 0.20, 0.23, 0.20), (0.16, 0.215, 0.21, 0.29),
-          (0.30, 0.225, 0.19, 0.28), (0.45, 0.195, 0.17, 0.23), (0.60, 0.16, 0.145, 0.17),
-          (0.74, 0.148, 0.135, 0.135), (0.86, 0.152, 0.14, 0.125), (0.95, 0.155, 0.10, 0.115),
-          (1.0, 0.125, 0.07, 0.08)],
-    lip="square", ears=(0.14, 0.05, 0.06), eye_t=0.50, eye_u=0.14, eye_r=0.017,
-    leg_y=(-0.46, 0.58), leg_x=0.30, leg_r=(0.155, 0.11, 0.12), wrist_z=0.22, stride=0.06,
-    horns=[],  # hornless
-    tail_len=0.22,
-    coat=(0.40, 0.37, 0.33), dark=(0.27, 0.25, 0.22), pale=(0.52, 0.49, 0.44), countershade=0.45,
-    voxel=0.009, max_tris=13000,
+    head0=(0, -0.85, 0.88), head_pitch=22, head_len=0.48,
+    # a big, short, deep head with a flat forehead and a blunt snout
+    head=[(-0.05, 0.17, 0.17, 0.15), (0.05, 0.19, 0.20, 0.19), (0.25, 0.195, 0.165, 0.225), (0.45, 0.165, 0.14, 0.185),
+          (0.65, 0.14, 0.13, 0.15), (0.82, 0.135, 0.125, 0.13), (0.95, 0.13, 0.095, 0.10), (1.0, 0.11, 0.06, 0.065)],
+    lip="square", ears=(0.085, 0.05, 0.04), eye_t=0.42, eye_u=0.05, eye_r=0.016,
+    leg_y=(-0.42, 0.53), leg_x=0.26, leg_r=(0.15, 0.10, 0.11), stride=0.07,
+    horns=[],
+    folds=[dict(a=(-0.27, 0.38), b=(-0.33, 1.02), w=0.05, depth=0.006, lip=0.4),
+           dict(a=(0.35, 0.38), b=(0.42, 0.95), w=0.05, depth=0.006, lip=0.4)],
+    tail_len=0.24,
+    coat=(0.45, 0.43, 0.41), dark=(0.30, 0.29, 0.27), pale=(0.60, 0.58, 0.55), countershade=0.5,
+    muzzle=(0.42, 0.39, 0.37), fold_dark=0.25,
+    voxel=0.009, max_tris=24000,
 )
 
+FACE = dict(
+    BODY_TRIS=8000, HEAD_TRIS=4200, K=1.0,
+    EYE=dict(t=0.42, u=0.06, r=0.018),      # orbits fairly high on the head
+    NOSTRIL=dict(t=0.94, u=0.03),
+    MOUTH_U=-0.04,
+    HORN_RIMS=(),
+    # very wide cheek arches behind the eyes
+    HEAD_W=[(-0.05, 0.14, 0.16), (0.05, 0.165, 0.19), (0.22, 0.18, 0.235), (0.40, 0.165, 0.21),
+            (0.55, 0.14, 0.17), (0.68, 0.125, 0.15), (0.80, 0.12, 0.14), (0.90, 0.122, 0.14),
+            (0.96, 0.12, 0.135), (1.0, 0.105, 0.12)],
+    square=4.0,
+    ear_shape=(0.8, 0.9),
+)
+
+
+def build():
+    return build_rhino(RHINO, FACE)
+
+
 if __name__ == "__main__":
-    r.main(RHINO)
+    _nh.run(build, RHINO.name, ground=(0.45, 0.42, 0.30), views=((35, 20), (-90, 5), (0, 10)))

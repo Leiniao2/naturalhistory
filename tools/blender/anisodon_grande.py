@@ -35,18 +35,18 @@ import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 
 # trunk sections along the sloping spine: (y, centre z, half-width, half-height); withers high, rump low
-TRUNK = [
-    (-0.66, 1.08, 0.20, 0.25),
-    (-0.50, 1.12, 0.28, 0.34),
-    (-0.30, 1.04, 0.32, 0.40),
-    (-0.05, 0.92, 0.34, 0.41),
-    (0.20, 0.79, 0.33, 0.37),
-    (0.42, 0.69, 0.29, 0.29),
-    (0.60, 0.63, 0.25, 0.23),
-    (0.72, 0.60, 0.15, 0.15),
+TRUNK = [  # 2026-12-28: belly raised ~0.15 m (DB24: belly 0.36 of height mid-trunk; was 0.26, a sagging bear barrel)
+    (-0.66, 1.12, 0.20, 0.25),
+    (-0.50, 1.14, 0.27, 0.36),
+    (-0.30, 1.08, 0.31, 0.38),
+    (-0.05, 0.98, 0.32, 0.36),
+    (0.20, 0.90, 0.30, 0.28),
+    (0.42, 0.80, 0.27, 0.24),
+    (0.60, 0.72, 0.23, 0.20),
+    (0.72, 0.66, 0.14, 0.13),
 ]
 SHOULDER = Vector((0.0, -0.42, 1.05))   # shoulder joint height / position (x set per side)
-HIP = Vector((0.0, 0.50, 0.68))
+HIP = Vector((0.0, 0.50, 0.74))
 
 
 class Layout(q.Layout):
@@ -85,8 +85,8 @@ def torso(b, L):
     # withers: high, rounded shoulder hump over the shoulder blades
     b.add(nh.ellipsoid((0, -0.42, 1.30), (0.20, 0.30, 0.20), subdivisions=3), c)
     # deep, rounded belly and the low, round rump
-    b.add(nh.ellipsoid((0, 0.12, 0.66), (0.30, 0.34, 0.22), subdivisions=3), c)
-    b.add(nh.ellipsoid((0, 0.55, 0.70), (0.27, 0.22, 0.20), subdivisions=3), c)
+    b.add(nh.ellipsoid((0, 0.10, 0.74), (0.29, 0.34, 0.16), subdivisions=3), c)
+    b.add(nh.ellipsoid((0, 0.55, 0.75), (0.26, 0.22, 0.20), subdivisions=3), c)
 
 
 def _claw(s, tip, d, r):
@@ -109,8 +109,8 @@ def leg_front(b, L, x, stride):
     b.add(nh.tube([tuple(sh), tuple(elbow)], [0.16, 0.13], sides=14), c)
     # elbow point (olecranon) and the forearm, thick and tapering to the wrist
     b.add(nh.ellipsoid(tuple(elbow + Vector((0, 0.06, 0.02))), (0.09, 0.09, 0.10)), c)
-    b.add(nh.tube([tuple(elbow), tuple(elbow.lerp(wrist, 0.45)), tuple(wrist)], [0.12, 0.097, 0.082], sides=14), lc)
-    b.add(nh.ellipsoid(tuple(elbow.lerp(wrist, 0.25) + Vector((0, -0.01, 0))), (0.115, 0.125, 0.22)), lc)
+    b.add(nh.tube([tuple(elbow), tuple(elbow.lerp(wrist, 0.45)), tuple(wrist)], [0.12, 0.088, 0.068], sides=14), lc)
+    b.add(nh.ellipsoid(tuple(elbow.lerp(wrist, 0.2) + Vector((0, -0.01, 0))), (0.11, 0.12, 0.19)), lc)
     # the hand: a broad pad on the backs of the curled fingers
     hand = wrist + Vector((0, -0.05, -0.08))
     b.add(nh.ellipsoid(tuple(hand), (0.095, 0.12, 0.085)), lc)
@@ -474,13 +474,13 @@ SPEC = q.Spec(
     name="AnisodonGrande",
     leg_f=0.62, leg_h=0.42, length=0.92, girth=(0.33, 0.42),
     leg_r=(0.11, 0.12), leg_taper=0.6, foot="knuckle", stride=0.13,
-    neck_len=0.44, neck_angle=42, neck_r=(0.21, 0.14),
+    neck_len=0.68, neck_angle=20, neck_r=(0.20, 0.145),
     head_len=0.40, head_r=(0.11, 0.15), snout_r=(0.068, 0.092), head_pitch=30, jaw=1.3,
     eye_t=0.46, eye_u=0.45, eye_r=0.02,
     ears="point", ear_size=0.12, lips=0.0,
     tail_len=0.08, tail_r=0.035, tail_droop=0.9,
     coat=(0.45, 0.36, 0.25), dark=(0.27, 0.21, 0.15), pale=(0.68, 0.61, 0.49), skin=(0.36, 0.29, 0.22),
-    mane=0.05, mane_col=(0.20, 0.15, 0.11), shag=0.005, voxel=0.024, max_tris=6800,
+    mane=0.0, mane_col=(0.32, 0.25, 0.17), shag=0.005, voxel=0.024, max_tris=6800,
     countershade=0.55,
 )
 

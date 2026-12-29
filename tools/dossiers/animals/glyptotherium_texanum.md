@@ -63,3 +63,13 @@ Sources: Texas mount (*G. floridanum*, side, Commons "Glyptotherium floridanum.j
 - Face references: front = G. arizonae mount head-on (Commons "Glyptotherium.jpg", skull under the front notch); side = juvenile G. texanum skull (Commons "Juvenile Glyptotherium texanum skull with bite marks (cropped)"); also the Glyptodon skull (MNHN, Commons "Glyptodon skull IMG 8111"), G. munizi skull outlines (Swiss J. Palaeontol. 2023, fig. 2) and the Tetrapod Zoology 2025 life restorations; living relative for soft parts: armadillos (blunt nose pad, small eyes, small ears).
 - Landmarks: a short, very deep, blunt head (depth ~ length); a flat cephalic shield of polygonal osteoderms over the whole roof from the nose to behind the eyes; small orbits high under the shield edge ~0.3 of the head length behind the snout tip; nasal opening high and forward on a blunt snout (nose pad with large nostrils inferred); cheeks flaring wide and low over the descending jugal processes; very deep lower jaw; small rounded ears behind the shield.
 - Old model (face 0/0): an egg-shaped blob with bead eyes on its front, no shield edge, nose, mouth or cheeks. New: the head is its own lofted solid (superelliptic sections, narrow roof, wide low jaw; HY0 -0.98, length 0.34, depth 0.25 at snout to 0.34 behind), fused separately (voxel 0.008, 3600 tris) and joined by a neck running back under the carapace; overhanging osteoderm shield 0.15-0.26 wide; small eyes under its edge; dark blunt nose pad with slit nostrils; lip line from the snout back to under the eye; deep rounded jaw angle; cupped ears. Head code adapted from glyptodon_clavipes.py. Body untouched (shell budget 13000 -> 10000 tris to keep LOD0 ~20k).
+
+## Re-audit 2026-12-28 (armour)
+- Refs re-fetched (Commons, rate-limited): "Glyptotherium texanum osteoderms.png" (rosette osteoderms: central disc
+  ringed by smaller peripheral figures), "Glyptotherium.jpg" (G. arizonae mount, head-on), "Glyptotherium AMNH.jpg"
+  (skull), "Glyptotherium texanum Holotype NMNH". Side view: the dossier's earlier side references (section 10);
+  no new side photo could be downloaded this session.
+- Before: carapace armour was blurred voronoi mottling on the decimated fused body.
+- Fix: shell_point(n) factored out; rosette_shell() from glyptodon_clavipes.py: ~1800 hexagonal osteoderms with raised
+  pale centres and dark seams over the hidden fused body (budget 10000 -> 4400, emboss kept on the tail only).
+- LOD0 20056 -> 17156 tris.

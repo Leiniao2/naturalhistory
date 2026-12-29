@@ -51,7 +51,7 @@ TAG_SKIN = (1.0, 0.0, 0.0)
 
 VOXEL = 0.0095        # body resolution (smoothing is matched to it)
 FACE_VOXEL = 0.0042   # remesh resolution; the head keeps it, the body is decimated harder
-MAX_TRIS = 12800
+MAX_TRIS = 15500
 FACE_KEEP = 0.17      # share of the fine remesh kept on the face
 
 HEAD_C = Vector((0.0, -0.51, 0.565))
@@ -75,10 +75,11 @@ def body_parts():
     # long, slim, flexible monkey-like trunk: narrow chest, long loins, rounded rump
     torso = [(0, -0.37, SH_Z + 0.01), (0, -0.28, SH_Z + 0.02), (0, -0.10, SH_Z + 0.01),
              (0, 0.06, HIP_Z + 0.0), (0, 0.20, HIP_Z + 0.02), (0, 0.29, HIP_Z - 0.01)]
-    parts.append((nh.tube(torso, [0.10, 0.13, 0.12, 0.112, 0.118, 0.08], sides=22,
+    parts.append((nh.tube(torso, [0.10, 0.13, 0.12, 0.105, 0.115, 0.06], sides=22,
                           scale_xy=(0.86, 1.15)), TAG_FUR))
     parts.append((nh.ellipsoid((0, -0.25, SH_Z - 0.02), (0.12, 0.14, 0.16), subdivisions=3), TAG_FUR))  # deep chest
     parts.append((nh.ellipsoid((0, 0.21, HIP_Z + 0.0), (0.095, 0.10, 0.12), subdivisions=3), TAG_FUR))  # rump
+    parts.append((nh.ellipsoid((0, 0.255, HIP_Z - 0.015), (0.088, 0.075, 0.1), subdivisions=3), TAG_FUR))  # rounded buttocks (no flat tube cap)
     parts.append((nh.ellipsoid((0, 0.02, HIP_Z - 0.04), (0.09, 0.17, 0.115), subdivisions=3), TAG_FUR))  # belly
     for sx in (-1, 1):
         parts.append((nh.ellipsoid((sx * 0.085, -0.29, SH_Z + 0.02), (0.065, 0.09, 0.09), subdivisions=3), TAG_FUR))
@@ -245,8 +246,10 @@ def eye_spot(sx):
 
 
 def head_weight(co):
-    """1 on the head and face, fading to 0 down the neck: where the fine mesh is kept."""
-    return 1.0 - nh.smoothstep(0.13, 0.19, (co - (HEAD_C + Vector((0, -0.04, 0)))).length)
+    """1 on the head and face, fading to 0 down the neck: where the fine mesh is kept. Also 1 on
+    the hands and feet (below z 0.035) so the fingers and toes are not smoothed into slabs."""
+    head = 1.0 - nh.smoothstep(0.13, 0.19, (co - (HEAD_C + Vector((0, -0.04, 0)))).length)
+    return max(head, 1.0 - nh.smoothstep(0.035, 0.06, co.z))
 
 
 def fuse_fine(builder, voxel, coarse, smooth=5, smooth_factor=0.5, max_tris=None):

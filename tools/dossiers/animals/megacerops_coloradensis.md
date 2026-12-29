@@ -50,3 +50,18 @@ Browser of soft leaves; plains/woodland of the Great Plains; probably herding.
 ## Model log
 - 2026-12-13 face rework: small eyes set in carved orbits with lids under a brow, side nostrils, upper-lip roll and mouth line, cupped pointed ears; Y-horn unchanged; face 1/0 -> 1/1, snout still a plain tube
 - 2026-12-14 face pass 2: raised occiput + carved dish rising to the horn root, nostril notch under the horn, flaring cheekbones, broad upper lip and set-back lower lip; face 1 -> 2
+- 2026-12-28 re-audit (b24). Refs (Wikipedia Megacerops article images): Brontotherium hatcheri
+  (Megacerops) mount side, front and back views (deep barrel wider than the shoulders, tall
+  thoracic spines, belly ~0.35-0.38 of height, a big skull ~0.25 of body length), Brontops
+  robustus life restoration + musculature + skeletal (Osborn), Titanothere heads plate (horn
+  pairs from the front: blunt, flattened, diverging prongs with knobbed tips), Knight's
+  Oligocene titanotheres, Thunderbeast mount (three-quarter). r0 scores: silhouette 0 (lumpy
+  balls-and-tubes body, a tube head), anatomy 1, face 1.
+  Rebuilt on embolotherium_andrewsi.build_bronto (ceratotherium_simum.build_rhino: lofted barrel
+  body, pillar legs, folds, lofted head with sculpted eyes, nostrils, lips) with its own
+  horn_loft: two oval-section prongs (half-width 0.072 -> 0.052, half-depth 0.058 -> 0.040),
+  0.42 x skull long, spread 0.32, lean forward, tips flaring out with blunt knobs, on a shared
+  nasal root at t 0.85. Head 0.72 long (~0.25 of length) with wide cheek arches; withers 1.55
+  over hips 1.22. Tris 20763 -> 17367.
+- Data fix: mapHip 0.41 -> 0.34 (belly 0.535 / height 1.556 on the rebuilt mesh).
+  Unverified in-game.

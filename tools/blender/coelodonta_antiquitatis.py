@@ -34,13 +34,14 @@ RHINO = r.Rhino(
     leg_y=(-0.43, 0.56), leg_x=0.21, leg_r=(0.13, 0.095, 0.10), stride=0.08,
     horns=[dict(t=0.86, u=0.115, len=0.76, base=0.12, width=0.045, dir=(-0.8, 0.6), bend=(0.75, 0.35),
                 color=(0.42, 0.35, 0.27), tip_color=(0.30, 0.26, 0.21)),
-           dict(t=0.52, u=0.115, len=0.22, base=0.065, width=0.04, dir=(-0.2, 1.0), bend=(0.6, 0.0),
+           # frontal horn: up to ~half the nasal horn on skulls (Crane skull, Langlois ~1/3): 0.22 -> 0.31
+           dict(t=0.52, u=0.115, len=0.31, base=0.08, width=0.048, dir=(-0.2, 1.0), bend=(0.45, 0.0),
                 color=(0.42, 0.35, 0.27), tip_color=(0.30, 0.26, 0.21))],
     folds=[dict(a=(-0.26, 0.43), b=(-0.35, 1.05), w=0.05, depth=0.02),     # behind the shoulder
            dict(a=(0.35, 0.42), b=(0.45, 0.90), w=0.05, depth=0.02),       # in front of the thigh
            dict(a=(-0.80, 0.52), b=(-0.76, 1.0), w=0.04, depth=0.018),     # neck
            dict(a=(-0.92, 0.52), b=(-0.90, 0.90), w=0.035, depth=0.015)],
-    tail_len=0.25, shag=0.03, fringe=0.11, hump_hair=0.05,
+    tail_len=0.25, shag=0.02, fringe=0.11, hump_hair=0.05,   # shag 0.03 dripped like melted wax
     coat=(0.42, 0.30, 0.19), dark=(0.26, 0.18, 0.11), pale=(0.55, 0.44, 0.32), countershade=0.5,
     muzzle=(0.30, 0.25, 0.21), horn_col=(0.26, 0.20, 0.15),
     max_tris=13000,

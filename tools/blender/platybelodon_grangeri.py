@@ -205,6 +205,28 @@ def trunk_path():
 TRUNK_FLAT = 0.86  # thickness / width of the (slightly oval) trunk
 TRUNK, TRUNK_R = trunk_path()
 
+# The body and legs were first drawn too big for the head (skull length / shoulder 0.35; the male
+# skull HMV0940 is 110.7 cm on a ~2.2 m shoulder, 0.5) and short (trunk length / shoulder 0.9, the
+# restorations and the Hubei mount ~1.05-1.1). They are drawn as before and then scaled about the
+# neck by BODY_K: narrower and lower, a little less long, so the head is ~1.25x larger in effect
+# and the trunk longer for its height.
+BODY_K = (0.90, 0.97, 0.90)
+BODY_PIVOT = Vector((0.0, -0.45, 1.25))
+BODY_XF = (Matrix.Translation(BODY_PIVOT) @ Matrix.Diagonal((*BODY_K, 1.0))
+           @ Matrix.Translation(-BODY_PIVOT))
+BODY_INV = BODY_XF.inverted()
+
+
+def bxf(p):
+    """A point given in the body's drawing coordinates, where it ends up."""
+    return BODY_XF @ Vector(p)
+
+
+def binv(p):
+    """A point on the finished mesh, back in the body's drawing coordinates."""
+    return BODY_INV @ Vector(p)
+
+
 FLOOR = -0.22  # the legs reach down to here (the body was first drawn on legs this much shorter)
 LEGS = {  # name: (x, y, stride) — walking: left-front and right-hind forward
     "lf": (-0.21, -0.30, -0.10), "rf": (0.21, -0.30, 0.06),
@@ -219,12 +241,14 @@ def torso(b):
     b.add(oriented((0, 0.17, 0.95), (0.35, 0.73, 0.36), pitch=-7, segments=28, rings=20, deform=barrel))
     b.add(oriented((0, -0.26, 1.03), (0.34, 0.32, 0.36)))           # deep chest, high shoulders
     b.add(oriented((0, -0.24, 1.30), (0.15, 0.22, 0.09)))           # withers peak
+    b.add(oriented((0, 0.05, 1.12), (0.30, 0.34, 0.18), pitch=-6))  # back behind the withers: no saddle crease
     b.add(oriented((0, 0.62, 0.90), (0.30, 0.28, 0.28)))            # rump, well below the shoulders
     b.add(oriented((0, 0.64, 1.11), (0.13, 0.15, 0.06)))            # hip bones
     b.add(oriented((0, 0.14, 0.62), (0.31, 0.55, 0.17)))            # belly, deep
     for s in (-1, 1):
         b.add(oriented((s * 0.21, -0.32, 1.00), (0.15, 0.23, 0.30), pitch=-10))  # shoulder
         b.add(oriented((s * 0.20, 0.62, 0.90), (0.15, 0.25, 0.27), pitch=10))    # haunch
+        b.add(oriented((s * 0.17, 0.17, 0.93), (0.18, 0.42, 0.30), pitch=-4))    # full flank: no waist from above
 
 
 def lz(z, top):
@@ -404,11 +428,12 @@ def wrinkles(p, n):
         ring = 0.5 + 0.5 * math.sin(s * 120.0 + noise.noise(p * 8.0) * 1.5)
         w = max(w, nh.smoothstep(0.72, 0.98, ring) * nh.smoothstep(0.06, 0.26, s))  # rings fade out into the root
     w = max(w, 0.55 * cracks(p, 9.0, 0.06), 0.4 * cracks(p, 24.0, 0.06))
-    if p.z < 0.42:  # horizontal folds round the knees and ankles (the knees sit near z=0.25)
+    q = binv(p)
+    if q.z < 0.42 and p.y > -0.75:  # horizontal folds round the knees and ankles (the knees sit near z=0.25)
         for x, y, stride in LEGS.values():
-            if math.hypot(p.x - x, p.y - (y + stride * 0.5)) < 0.21:
+            if math.hypot(q.x - x, q.y - (y + stride * 0.5)) < 0.21:
                 band = 0.5 + 0.5 * math.sin(p.z * 90.0 + noise.noise(p * 6.0) * 2.0)
-                w = max(w, 0.9 * nh.smoothstep(0.75, 0.97, band) * nh.smoothstep(0.08, 0.2, p.z - FLOOR))
+                w = max(w, 0.9 * nh.smoothstep(0.75, 0.97, band) * nh.smoothstep(0.08, 0.2, q.z - FLOOR))
     if -0.62 < p.y < -0.42 and p.z > 0.85:  # vertical folds on the neck behind the head
         w = max(w, 0.8 * nh.smoothstep(0.8, 0.97, 0.5 + 0.5 * math.sin(p.y * 150.0 + p.z * 8.0)))
     return w
@@ -434,7 +459,7 @@ def skin_color(p, n):
     c = nh.lerp(SKIN, SKIN_DUST, 0.45 * nh.smoothstep(0.5, 0.95, n.z) * nh.smoothstep(1.0, 1.3, p.z))
     c = nh.lerp(c, SKIN_DARK, 0.45 * nh.smoothstep(-0.3, -0.85, n.z))
     c = nh.lerp(c, SKIN_DARK, 0.8 * wrinkles(p, n))
-    c = nh.lerp(c, SKIN_DUST, 0.35 * nh.smoothstep(0.33, 0.05, p.z - FLOOR))  # mud on the lower legs
+    c = nh.lerp(c, SKIN_DUST, 0.35 * nh.smoothstep(0.33, 0.05, binv(p).z - FLOOR))  # mud on the lower legs
     if p.y < -0.9 and not on_trunk(p)[0]:
         # the shovel: a darker, wetter trough round the trunk, mud along the cutting edge
         i, h, _x = jaw_param(p)
@@ -573,12 +598,15 @@ class Parts(nh.MeshBuilder):
 
 
 def build():
-    b = Parts()
-    torso(b)
+    body = Parts()
+    torso(body)
     for name in LEGS:
-        leg(b, name)
+        leg(body, name)
+    tail(body)
+    nh.transform(body.bm, BODY_XF)
+    b = Parts()
+    b.add(body.bm)
     head(b)
-    tail(b)
     fused = b.fuse(voxel=VOXEL, smooth=14, smooth_factor=0.5)
     sculpt(fused)
     spots = carve_face(fused)
@@ -598,10 +626,11 @@ def build():
         for k in range(4 if front else 3):
             a = math.radians((-45 + k * 30) if front else (-35 + k * 35))
             cx, cy = x + math.sin(a) * r * 1.08, y + stride - 0.01 - math.cos(a) * r * 1.12
-            mb.add(oriented((cx, cy, FLOOR + 0.035), (0.036, 0.021, 0.027), yaw=math.degrees(a), segments=10, rings=6), NAIL)
+            mb.add(oriented(bxf((cx, cy, FLOOR + 0.035)), (0.036 * BODY_K[0], 0.021 * BODY_K[1], 0.027 * BODY_K[2]),
+                            yaw=math.degrees(a), segments=10, rings=6), NAIL)
     for k in range(7):  # tail tuft
         a = k / 7 * math.tau
-        base = Vector((0.02, 0.95, 0.62))
+        base = bxf((0.02, 0.95, 0.62))
         mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.022, math.sin(a) * 0.018, -0.10))],
                        [0.007, 0.0], sides=4), HAIR)
 

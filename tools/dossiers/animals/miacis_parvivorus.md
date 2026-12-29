@@ -18,3 +18,15 @@
 
 ## Model log
 - 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes with lids/brow (eye 0.1), black nose pad + side nostrils, long lip line, cheeks, larger cupped pointed ears (0.34), genet face pattern + whiskers (nh_face_post). Face 1 -> 2. Tris 11.3k -> 14.2k.
+
+## Re-audit 2026-12-28 (model-iterate, 2 rounds)
+- Refs fetched: Commons Miacis_cropped.png and Miacis.jpg (restoration on a branch, side), Miacis_restoration.jpg and
+  Miacis_restoration_2.jpg (genet-like restorations, side, 2nd artist), Miacis_parvivorus_Cope.jpg (skull, lateral);
+  8 iNaturalist research-grade *Genetta genetta* photos (face analogue).
+- Old: thick sausage tail of even radius with a round end (tail_bush 0.6), cupped ears baked black, trunk a straight
+  tube.
+- New: slender tapering tail (radius 0.056->0.05, bush 0.6->0.2, tip curving down), broad-based pointed ears fused into
+  the head (bake clean), eye 0.10->0.11, deeper chest and slight arch (depth 0.10->0.108, arch 0.03).
+- Size note: the mesh's longest side includes the tail (~0.9 of head+body), while sizeCm 30 is head-body length, so
+  in game the body draws at about half its real size; not changed (data fix would need sizeCm ~55 total length).
+- LOD0 14158 -> 13583 tris. Unverified in-game.

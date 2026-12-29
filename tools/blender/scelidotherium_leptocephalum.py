@@ -1,12 +1,13 @@
 """
-Procedural Scelidotherium leptocephalum (Pleistocene of South America) for map
-colonies: a ground sloth about 2.5 m long, lighter-built and quicker-moving
-than its bulkier relatives Mylodon and Glossotherium.
+Procedural Scelidotherium leptocephalum (Pleistocene of the pampas of Argentina, Uruguay and
+Bolivia) for map colonies: a scelidotheriine (mylodontoid) ground sloth about 2.5 m long and
+roughly 600-1000 kg, lighter built than Mylodon and Glossotherium, a digger of burrows.
 
-A lean quadruped, knuckle-walking on clawed forefeet, with a long, narrow,
-almost anteater-like snout (its signature trait: a very elongated skull and
-lower jaw), small ears and a tapering tail. Short, dark grey-brown coat.
-Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
+Built with the ground-sloth body in glossotherium_robustum.py (run_sloth). Its signature is the
+skull: long, low and narrow, almost tubular, the snout tapering forward (the "leptocephalus",
+slender head), the lower jaw long with a short spout. A slimmer trunk, a narrower pelvis, strong
+digging fore claws on the outer edge of the hand, a moderately long tail, a shaggy grey-brown
+coat with small dermal ossicles. Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/scelidotherium_leptocephalum.py -- [--render out.png]
@@ -18,22 +19,17 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nh_model as nh  # noqa: E402,F401
-import nh_neo_quad as q  # noqa: E402
+import glossotherium_robustum as G  # noqa: E402
 
-SPEC = q.Spec(
+SPEC = G.SlothSpec(
     name="ScelidotheriumLeptocephalum",
-    leg_f=0.28, leg_h=0.30, length=0.92, girth=(0.21, 0.21), belly=1.0,
-    leg_r=(0.075, 0.082), leg_taper=0.68, foot="knuckle", foot_r=1.1, stride=0.10,
-    neck_len=0.22, neck_angle=16, neck_r=(0.135, 0.11),
-    # the signature: a very long, narrow, almost anteater-like snout
-    head_len=0.52, head_r=(0.075, 0.070), snout_r=(0.034, 0.032), head_pitch=26, jaw=0.9, cranium=0.9,
-    eye_t=0.30, eye_u=0.5, eye_r=0.016,
-    ears="round", ear_size=0.028,
-    tail_len=0.40, tail_r=0.055, tail_droop=0.8,
-    coat=(0.33, 0.28, 0.22), dark=(0.21, 0.17, 0.13), pale=(0.52, 0.46, 0.36), skin=(0.28, 0.24, 0.20),
-    countershade=0.3, shag=0.008, voxel=0.015, max_tris=8000,
+    voxel=0.0090, max_tris=14000,
+    bulk=0.84, hip_w=1.0, chest=0.95, length=1.0, leg=0.95, fore_len=1.0, hind_thick=0.88, fore_thick=0.9,
+    head_k=1.10, snout_len=1.75, snout_w=0.70, snout_d=0.80, jaw_d=0.85, head_y=-0.80, head_z=0.56, head_pitch=14,
+    tail_k=0.85, tail_len=1.0, hair_len=1.0, claw_k=1.0, big_claws=1.15, ossicles=0.6,
+    coat=(0.30, 0.25, 0.19), coat_tip=(0.48, 0.41, 0.32), underfur=(0.15, 0.12, 0.09),
+    face=(0.22, 0.18, 0.14), skin=(0.24, 0.21, 0.19),
 )
 
 if __name__ == "__main__":
-    q.main(SPEC)
+    G.run_sloth(SPEC)

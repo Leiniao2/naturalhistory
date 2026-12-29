@@ -4,9 +4,14 @@ manatee with NO nails on the flippers and a pale belly patch; variant of america
 
 One seamless fused body (torso, head, lip pads, flippers and a paddle tail that
 thins to its edge) with fine skin creases and wrinkles displaced into the surface,
-mottled grey-brown skin with green algae film and a few pale healed scars on the
-back. Crisp details on top: a prehensile split upper lip covered in bristles,
-nostrils on top of the snout, tiny eyes, and four nails on each flipper.
+smooth near-black skin with a faint algae film and the pale pink-white chest patch.
+Crisp details on top: a prehensile split upper lip covered in bristles,
+nostrils on top of the snout, tiny eyes; no flipper nails (inunguis = "nail-less").
+
+model-iterate 2026-12-28 (iNaturalist and Wikipedia photos of T. inunguis side and front, West
+Indian manatee face photos): the pale healed-scar streaks removed (they read as white scratches from
+above; Amazonian manatees in the photos are smooth and glossy black), algae film halved, the
+forehead-snout saddle made shallow (side photos show one smooth taper), LOD0 decimated 19k -> ~13k.
 Faces -Y, pivot at the body centre (Swim style: shown at the water surface).
 
 Usage:
@@ -37,8 +42,7 @@ NAIL = (0.60, 0.57, 0.50)
 EYE = (0.02, 0.02, 0.02)
 
 # a few healed scars on the back: (start, end) in XY, painted and slightly sunk
-SCARS = [((-0.10, -0.05), (0.12, 0.10)), ((0.06, 0.18), (0.16, 0.30)),
-         ((-0.14, 0.26), (-0.04, 0.40)), ((0.02, -0.20), (0.10, -0.12))]
+SCARS = []   # none: the Amazonian photos show smooth unscarred skin
 
 
 def _seg_dist(p, a, b):
@@ -51,6 +55,8 @@ def _seg_dist(p, a, b):
 
 def scar_amount(co, n):
     if n.z < 0.45:
+        return 0.0
+    if not SCARS:
         return 0.0
     d = min(_seg_dist((co.x, co.y), a, b) for a, b in SCARS)
     return nh.smoothstep(0.011, 0.003, d)
@@ -77,7 +83,7 @@ def displace(co, n):
         d -= 0.016 * math.exp(-(co.x / 0.014) ** 2) * nh.smoothstep(-0.66, -0.72, co.y)
     # shallow saddle between forehead and the raised nostril pad (side profile photos)
     if -0.60 < co.y < -0.46 and n.z > 0.4:
-        d -= 0.010 * math.exp(-((co.y + 0.535) / 0.035) ** 2) * nh.smoothstep(0.4, 0.8, n.z)
+        d -= 0.004 * math.exp(-((co.y + 0.535) / 0.035) ** 2) * nh.smoothstep(0.4, 0.8, n.z)
     # deep radial folds on the muzzle front and lip pads (face photos)
     if co.y < -0.56:
         ang = math.atan2(co.x, co.z + 0.12)
@@ -97,7 +103,7 @@ def skin(co, n):
     c = nh.lerp(c, SKIN_DARK, 0.45 * crease(co))
     alg = noise.noise(co * 3.2 + Vector((7.0, 1.0, 3.0))) + 0.25 * noise.noise(co * 14.0)
     if n.z > 0.25 and alg > 0.12:
-        c = nh.lerp(c, ALGAE, min(1.0, (alg - 0.12) * 4.0) * nh.smoothstep(0.25, 0.65, n.z) * 0.8)
+        c = nh.lerp(c, ALGAE, min(1.0, (alg - 0.12) * 4.0) * nh.smoothstep(0.25, 0.65, n.z) * 0.4)
     s = scar_amount(co, n)
     if s > 0:
         c = nh.lerp(c, SCAR, s * 0.7)
@@ -273,7 +279,7 @@ def build():
     body.add(tail(), SKIN)
     for sx in (1, -1):
         body.add(flipper(sx), SKIN)
-    fused = body.fuse(voxel=0.0235, smooth=5, smooth_factor=0.5, max_tris=None)
+    fused = body.fuse(voxel=0.0235, smooth=5, smooth_factor=0.5, max_tris=12500)
 
     fused.normal_update()
     for v in fused.verts:

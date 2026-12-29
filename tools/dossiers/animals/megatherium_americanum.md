@@ -66,3 +66,17 @@
   lip, short lower lip, deep jaw + flange, cheek/masseter), carved eye sockets and mouth crease, small glossy eyes
   (r 0.012) high on the side, comma-slit nostrils, short fur on muzzle and round the eyes, bare grey lips, dark nose,
   dark eye mask; voxel 0.011 -> 0.0085 with the face spared from decimation. Face scored 2 front and side.
+
+## Re-audit 2026-12-28 (body refinement, "still too crude")
+- Refs re-fetched: Commons sphenaphinae side restoration, Knight drawing (quarter), DB restoration (front, rearing),
+  NT restoration (head profile), NHM London mount (side), foot and hip-bone photos.
+- Found: trunk built from separate chest/barrel/pelvis/flank/shoulder balls read as a segmented, lumpy body from
+  above and the side; coarse coat noise painted dark blotches; hands were heavy blob fists with white tusk-like claws
+  pointing forward; a ring crease where the skull met a thin neck; colour too dark and uniform.
+- Changed (species script only): trunk lofted from 9 cross-sections (y, half-width, half-depth) through ~33 dense
+  overlapping ellipsoids - chest 0.15-0.19 half-width, pelvis 0.355 x hip_w (= ~1.9x the chest, MNHN rear view);
+  own fore_limb: long narrow hand on its outer edge with three claws (II-IV) hooking back under the palm, dark horn;
+  neck end thicker + nape/throat fill; own paint (warm brown, pale tips, fine vertical streaks, no blotches);
+  finer hanging-lock strand pattern; snout W:D 0.64->0.74; larger small ears; normal-map detail skin -> fur.
+- Round 6: rounded shoulder caps (the arm tube ends stood out as flat posts from the front) and hips moved inside
+  the pelvis contour (thighs were side slabs). Tris 19776 -> 19772 (LOD0), hero 49k.

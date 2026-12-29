@@ -57,3 +57,10 @@
 
 ## Model log
 - 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes (0.085) with lids/brow, nose pad + side nostrils, short lip line with upper-lip roll, cupped pointed ears. Face 1 -> 2. Tris 12.5k -> 15.1k.
+- 2026-12-28 model-iterate (batch 28), 4 rounds. Refs (Wikipedia media): AMNH mount (side), male skull
+  (three-quarter), Knight 1898 pair (three-quarter, female + male), Knight Dinictis chase (side, running).
+  Fix: the maxillary plates were fat pale paddles at the snout tip (radius 0.2, 0.3 flat, fused); they are now
+  thin crisp blades (built in the script's plates(): 0.46 head units tall, thickness 0.022, flaring to a rounded
+  top) rising mid-snout in front of the eyes, splayed ~18 deg, coat-coloured with paler tips (skin-covered, as
+  Knight paints them). Brow knobs moved down onto the skull (were floating above it). Detail skin -> fur.
+  Tris 15050 -> 16258. Female (hornless) form not modelled: listed for later (femaleModel).

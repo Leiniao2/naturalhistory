@@ -60,30 +60,119 @@ def rim_z(ny):
     return RIM_Z + 0.21 * _ss(-0.62, -0.98, ny) + 0.12 * _ss(0.70, 0.98, ny) - 0.02 * math.exp(-((ny - 0.2) / 0.4) ** 2)
 
 
-def carapace(sub=5):
+def shell_point(n):
+    """The carapace surface point for a unit direction n (the dome above ZC, tucked in to the rim below)."""
+    ny = n.y
+    # outline from above: a rounded oblong, a little broader behind the middle
+    x = RX * n.x * (1.0 + 0.04 * ny - 0.05 * ny * ny)
+    y = RY * math.copysign(abs(ny) ** 0.85, ny)   # blunt, rounded ends from above
+    if n.z >= 0:
+        # dome: highest a little in front of the middle; the rear slope long and slightly
+        # concave over the hips (convex pre-iliac, concave post-iliac)
+        h = (TOP - ZC) * (1.0 + 0.04 * (-ny))
+        z = ZC + h * (n.z ** 0.92)
+        # peak a little forward: the front falls steeply, the rear in a long flatter slope
+        z += 0.05 * math.sin(math.pi * n.z) * (-ny) * (1 - abs(ny))
+        z -= 0.05 * max(0.0, ny) * n.z * (1 - n.z) * 4
+    else:
+        fl = rim_z(ny)
+        t = min(1.0, -n.z * 2.4)
+        z = ZC - (ZC - fl) * t
+        x *= 1.0 - 0.09 * t * t   # the sides tuck in to the rim
+    return Vector((x, y, z))
+
+
+def carapace(sub=5, scale=1.0):
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
     for v in bm.verts:
-        n = v.co.normalized()
-        ny = n.y
-        # outline from above: a rounded oblong, a little broader behind the middle
-        x = RX * n.x * (1.0 + 0.04 * ny - 0.05 * ny * ny)
-        y = RY * math.copysign(abs(ny) ** 0.85, ny)   # blunt, rounded ends from above
-        if n.z >= 0:
-            # dome: highest a little in front of the middle; the rear slope long and slightly
-            # concave over the hips (convex pre-iliac, concave post-iliac)
-            h = (TOP - ZC) * (1.0 + 0.04 * (-ny))
-            z = ZC + h * (n.z ** 0.92)
-            # peak a little forward: the front falls steeply, the rear in a long flatter slope
-            z += 0.05 * math.sin(math.pi * n.z) * (-ny) * (1 - abs(ny))
-            z -= 0.05 * max(0.0, ny) * n.z * (1 - n.z) * 4
-        else:
-            fl = rim_z(ny)
-            t = min(1.0, -n.z * 2.4)
-            z = ZC - (ZC - fl) * t
-            x *= 1.0 - 0.09 * t * t   # the sides tuck in to the rim
-        v.co = Vector((x, y, z))
+        p = shell_point(v.co.normalized())
+        v.co = Vector((p.x * scale, p.y * scale, p.z * scale + (1 - scale) * ZC))
     return bm
+
+
+def rosette_shell(point, sub=4, keep=None, boss=0.010, seam=0.004, pale=None, base=None, seam_col=None,
+                  ring=0.0, centre=None, ring_lift=None):
+    """The armour as real osteoderms: the dual of an icosphere (one hexagonal cell per icosphere vertex)
+    mapped onto the shell by point(n). Each cell is a fan round its centre: the centre raised into a
+    pale boss, the corners (shared with the neighbours) sunk into dark seams - the rosettes of
+    glyptodont armour (a central figure ringed by the seam), crisp at map size where per-vertex
+    noise on the fused body only blurred into mottling. keep(n) -> False drops a cell (under the rim,
+    the notches). ring > 0 adds a second, darker ring of vertices round each boss (the peripheral
+    figures), doubling the triangles. centre: a point inside the shell (faces are turned away from it).
+    Also used by glyptotherium_texanum.py and doedicurus_clavicaudatus.py."""
+    pale = pale or SHELL_PALE
+    base = base or SHELL
+    seam_col = seam_col or SEAM
+    ico = bmesh.new()
+    bmesh.ops.create_icosphere(ico, subdivisions=sub, radius=1.0)
+    ico.verts.ensure_lookup_table()
+    ico.faces.ensure_lookup_table()
+    fc = {}
+    for f in ico.faces:
+        c = sum((v.co for v in f.verts), Vector()) / 3
+        fc[f.index] = c.normalized()
+    out = bmesh.new()
+    col = out.loops.layers.color.new("Col")
+    corner = {}
+
+    def outward(n, d):
+        p = point(n)
+        q = point((n + Vector((0, 0, 0.002))).normalized())
+        r = point((n + Vector((0.002, 0.001, 0))).normalized())
+        nrm = (q - p).cross(r - p)
+        nrm = nrm.normalized() if nrm.length > 1e-9 else n
+        if nrm.dot(n) < 0:
+            nrm = -nrm
+        return p + nrm * d
+
+    def corner_vert(fi):
+        if fi not in corner:
+            corner[fi] = out.verts.new(outward(fc[fi], -seam))
+        return corner[fi]
+    for v in ico.verts:
+        n = v.co.normalized()
+        if keep is not None and not keep(n):
+            continue
+        # the faces round this vertex, in order
+        faces = list(v.link_faces)
+        ctr = n
+        ref = (fc[faces[0].index] - ctr).normalized()
+        ax = ctr.cross(ref)
+        faces.sort(key=lambda f: math.atan2((fc[f.index] - ctr).dot(ax), (fc[f.index] - ctr).dot(ref)))
+        k = noise.noise(n * 9.0 + Vector((3, 1, 2)))
+        cc = nh.lerp(pale, base, 0.35 + 0.35 * k)
+        cv = out.verts.new(outward(n, boss))
+        cs = [corner_vert(f.index) for f in faces]
+        if ring > 0:
+            lift = boss * 0.55 if ring_lift is None else ring_lift
+            rs = [out.verts.new(outward((n * (1 - ring) + fc[f.index] * ring).normalized(), lift)) for f in faces]
+        m = len(cs)
+        for i in range(m):
+            j = (i + 1) % m
+            if ring > 0:
+                tris = [((cv, rs[i], rs[j]), (cc, base, base)),
+                        ((rs[i], cs[i], cs[j]), (base, seam_col, seam_col)),
+                        ((rs[i], cs[j], rs[j]), (base, seam_col, base))]
+            else:
+                tris = [((cv, cs[i], cs[j]), (cc, seam_col, seam_col))]
+            for vs, cl in tris:
+                try:
+                    f = out.faces.new(vs)
+                except ValueError:
+                    continue
+                for l, c in zip(f.loops, cl):
+                    l[col] = (c[0], c[1], c[2], 1.0)
+    bmesh.ops.recalc_face_normals(out, faces=out.faces)
+    # recalc may point fans inward on a closed-looking patch: make every face face away from the centre
+    for f in out.faces:
+        c = f.calc_center_median()
+        if f.normal.dot(c - (centre if centre is not None else Vector((0, 0, ZC * 0.6)))) < 0:
+            f.normal_flip()
+    for f in out.faces:
+        f.smooth = True
+    ico.free()
+    return out
 
 
 # ---------------------------------------------------------------- head and face
@@ -272,7 +361,7 @@ def add_face(mb, head_bm_copy):
 
 def build():
     b = nh.MeshBuilder()
-    b.add(carapace(), SHELL)
+    b.add(carapace(scale=0.985), SHELL)   # the solid body; the rosette shell (below) covers it
     # belly and flanks of skin under the shell
     b.add(nh.ellipsoid((0, 0.0, RIM_Z + 0.02), (RX * 0.78, RY * 0.80, 0.11), subdivisions=4), BELLY)
 
@@ -294,7 +383,7 @@ def build():
     b.add(nh.tube([tuple(p) for p in tp], tr, sides=16), SHELL)
     b.add(nh.tube([tuple(tp[-1]), tuple(tp[-1] + (tp[-1] - tp[-2]).normalized() * 0.06)], [0.06, 0.035], sides=12), SHELL)
 
-    fused = b.fuse(voxel=0.014, smooth=3, smooth_factor=0.5, max_tris=9700)
+    fused = b.fuse(voxel=0.014, smooth=3, smooth_factor=0.5, max_tris=4200)
     fused.normal_update()
     col = fused.loops.layers.color.get("Col")
 
@@ -312,7 +401,8 @@ def build():
             on_tail = v.co.y > RY * 0.9
             dist, _p = noise.voronoi(v.co * (21.0 if not on_tail else 22.0), distance_metric="DISTANCE")
             d = dist[1] - dist[0]
-            v.co += v.normal * 0.008 * nh.smoothstep(0.0, 0.25, d)
+            if on_tail:   # the carapace itself is covered by the rosette shell: no emboss poking through
+                v.co += v.normal * 0.008 * nh.smoothstep(0.0, 0.25, d)
             armour[v] = (d, on_tail)
         elif cdist(c, CAP) < min(cdist(c, SKIN), cdist(c, BELLY)):
             dist, _p = noise.voronoi(v.co * 22.0, distance_metric="DISTANCE")
@@ -328,6 +418,8 @@ def build():
             if v in armour:
                 d, on_tail = armour[v]
                 c = nh.lerp(SEAM, nh.lerp(SHELL, SHELL_PALE, nh.smoothstep(0.25, 0.6, d)), nh.smoothstep(0.02, 0.08, d))
+                if not on_tail:
+                    c = SEAM   # under the rosette shell: dark, like its seams, wherever it shows
                 ny = v.co.y / RY
                 if not on_tail and v.co.z < rim_z(max(-1, min(1, ny))) + 0.12:
                     c = nh.lerp(c, RIM, 0.5)
@@ -335,6 +427,9 @@ def build():
 
     mb = nh.MeshBuilder()
     mb.add(fused)
+    # the carapace armour: ~1800 hexagonal osteoderms (~4 cm, ~45 along the dome), raised pale
+    # centres and dark seams (the rosettes seen on every mount)
+    mb.add(rosette_shell(shell_point, sub=4, keep=lambda n: n.z > -0.40))
 
     # conical marginal osteoderms along the rim (the scalloped lower edge seen in every mount)
     n_rim = 76

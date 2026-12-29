@@ -22,3 +22,13 @@
 
 ## Model log (2026-12-14)
 - r0 5.2k tris; r1 face pass 6.8k; r2 snout/skull reshaped 6.8k. Unity OK.
+
+## Re-audit 2026-12-28 (model-iterate, 1 round, no change)
+- References: N. Tamura restoration Juramaia_NT (side), holotype slab (NNHM), iNaturalist research-grade Tupaia
+  photos (side, three-quarter, face) as the living look-alike.
+- Scores: proportions 2 (low, semi-sprawling shrew body as in the NT restoration; tail ~ head-body length as in
+  treeshrews), silhouette 2, anatomy 2 (five clawed digits, long pointed snout, small cupped ears), face 2
+  (pointed snout with pink rhinarium, side eyes under a soft brow, whiskers - matches Tupaia faces), colour 1-2
+  (inferred). Left unchanged; 6.8k tris.
+- Note: the longest side includes the tail (~0.95 x model units: body ~0.48 + tail ~0.47), so with sizeCm 10 the
+  head-body draws ~5 cm; sizeCm is documented as total length (dossier sec. 3), consistent with that.

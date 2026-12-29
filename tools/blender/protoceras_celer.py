@@ -26,6 +26,7 @@ from mathutils import Vector  # noqa: E402,F401
 
 BONE = (0.56, 0.44, 0.31)       # skin-covered (ossicone-like) knobs: coat-coloured root, worn paler tips
 BONE_TIP = (0.78, 0.70, 0.58)
+SKINHORN = (0.52, 0.40, 0.27)  # skin-covered maxillary plates: coat-coloured (Knight 1898)
 
 SPEC = q.Spec(
     name="ProtocerasCeler",
@@ -39,10 +40,9 @@ SPEC = q.Spec(
         # snout-tip plates
         # (male skull, Wikipedia File:Protoceras_celer.jpg): tall, flat maxillary plates rising
         # from the snout in front of the eyes, splayed a little outward, broad blunt tops
-        Horn(base=(0.12, -0.75, -0.1), direction=(0.25, 0.0, 1), length=0.6, radius=0.2, flat=0.3, tip=0.8,
-             fuse=True, color=BONE, tip_color=BONE_TIP),
+        # (the maxillary plates themselves are built in plates() below: thin flat blades flaring at the top)
         # brow knobs
-        Horn(base=(0.24, -0.22, 0.3), direction=(0.6, 0.1, 1), length=0.13, radius=0.06, tip=0.8, fuse=True,
+        Horn(base=(0.22, -0.22, 0.2), direction=(0.6, 0.1, 1), length=0.16, radius=0.065, tip=0.8, fuse=True,
              color=BONE, tip_color=BONE_TIP),
         # rear-skull horns
         # upright parietal knobs at the back of the skull
@@ -68,5 +68,34 @@ def extra(b, L):
     P.pillar_legs(b, L, thick=0.8)
 
 
+def plates(mb, L, surf):
+    """The male's maxillary plates (Protoceras skull, AMNH / Wikipedia File:Protoceras_celer.jpg): two thin,
+    flat, skin-covered blades rising from the middle of the snout in front of the eyes, about as tall as
+    the snout is deep, splayed a little outward, widening to a broad rounded top. Built as crisp
+    blades (a fused voxel surface loses anything this thin)."""
+    import math as _m
+    from mathutils import Matrix as _M
+    k = L.s.head_len
+    H, W, T = 0.46 * k, 0.085 * k, 0.022 * k
+    for sx in (-1, 1):
+        bm = nh.uv_ellipsoid((0, 0, 0), (T, W, H / 2), segments=18, rings=14)
+        for v in bm.verts:
+            t = (v.co.z / (H / 2) + 1.0) / 2.0                  # 0 root .. 1 top
+            v.co.y *= 0.6 + 0.9 * _m.sin(min(t, 0.85) / 0.85 * _m.pi / 2)  # flaring blade, rounded top
+            v.co.x *= 1.0 - 0.45 * t                              # thinner toward the edge
+            v.co.z += H / 2
+        up = L.hv(sx * 0.32, 0.08, 1.0)
+        rot = up.to_track_quat("Z", "Y").to_matrix().to_4x4()
+        nh.transform(bm, rot)
+        base = Vector(L.h(sx * 0.10, -0.60, 0.02)) - up * 0.10 * k
+        nh.transform(bm, _M.Translation(base))
+        top = base + up * H
+
+        def col(co, n, base=base, top=top):
+            f = max(0.0, min(1.0, (Vector(co) - base).dot(top - base) / (top - base).length_squared))
+            return nh.lerp(SKINHORN, BONE_TIP, nh.smoothstep(0.55, 1.0, f) * 0.6)
+        mb.add(bm, col)
+
+
 if __name__ == "__main__":
-    q.main(SPEC, extra=extra)
+    q.main(SPEC, extra=extra, more=plates)

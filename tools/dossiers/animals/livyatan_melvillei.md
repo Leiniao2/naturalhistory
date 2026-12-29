@@ -76,3 +76,16 @@
   half-width at rim, was 0.80-0.97), deeper (0.050-0.108) with a flatter top; a pink mouth interior (tongue/floor
   and back of the gape, darker toward the throat); eye moved up and back (0.052 above the corner, y -0.605),
   r 0.0085 -> 0.0092, with a low eye mound and brow fold. Body, length and size unchanged; LOD0 17220 tris.
+
+## Re-audit 2026-12-28 (3 rounds)
+- Refs re-checked: LivyatanJF.png (side/three-quarter), Livyatan_melvillei.jpg (blue restoration, second
+  artist), Livyatan skull casts front (Livyatan_skull.jpg) and three-quarter (Livyatan_melvillei_skull.jpg),
+  Physeter photos (head, mother+calf side, fluke) from the earlier Physeter audit.
+- Old head kept a level Physeter-like box top and a flat front wall; both restorations show the dome highest
+  over the eyes with the top line sloping to a rounded, bullet-shaped snout.
+- Changes: HALF_H_TOP at y -0.985/-0.965/-0.93/-0.86/-0.76: 0.084/0.100/0.112/0.122/0.132 ->
+  ~0.055/0.065/0.075/0.095/0.120 (snout tip depth ~0.6 of the head at the eyes); HALF_W at the tip
+  0.070/0.092/0.108 (y -0.995/-0.985/-0.965) -> 0.054/0.077/0.095 at -0.99/-0.975/-0.95 (rounded nose
+  instead of a flat face); lower teeth 0.040 -> 0.047 long, 0.0098 -> 0.0108 radius (the skull's lower
+  teeth are as big as the upper ones). Body, length, flukes and data unchanged. LOD0 17220 tris (hero).
+- Data: none wrong (sizeCm 1500, Neogene).

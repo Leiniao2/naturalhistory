@@ -52,3 +52,11 @@
   0.010. Tris 12.3k -> 14.3k. Verdict improved, 2 rounds.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): eyes raised under a supraorbital shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line.
+
+## 2026-12-28 re-audit (batch 23), 2 rounds
+- Refs (Commons via en/de Wikipedia media lists): Dorudon_atrox_Senckenberg and Dorudon_atrox_skeleton mounts (side /
+  three-quarter), Basilosaurid_sizes.png (side silhouettes), Dorudon_serratus.png (life restoration, side), Abel 1919 annotated skull
+  (lateral), Dorudon head tooth close-ups (upper/lower incisors-canine, premolars, molars), endocast figure. No top view: inferred.
+- Old: an even comb of 9 equal fangs per side, eye r 0.013 (~6.5 cm across at 5 m), hammered "skin" bake.
+- New: basilosaurus_cetoides.heterodont_teeth (3 spaced conical front teeth, 5 broad triangular cheek teeth, upper/lower
+  interlocking, size 0.015), eye r 0.013 -> 0.010, quality detail skin -> none. 16236 -> 16814 tris. Body unchanged (matches mounts).

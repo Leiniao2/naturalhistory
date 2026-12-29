@@ -35,20 +35,21 @@ FUR_RED = (0.38, 0.30, 0.20)     # reddish-brown guard-hair tips
 FUR_DARK = (0.12, 0.08, 0.05)
 FLANK = (0.27, 0.22, 0.16)
 BELLY = (0.46, 0.40, 0.33)       # paler grey-brown belly
-MUZZLE = (0.88, 0.86, 0.80)      # white muzzle and chin
+MUZZLE = (0.60, 0.57, 0.52)      # greyish-white lips, whisker pads and chin
 SKIN = (0.22, 0.17, 0.15)        # dark feet
 WEB = (0.30, 0.23, 0.21)
 TAIL = (0.17, 0.14, 0.13)        # dark scaly tail
 TAIL_RING = (0.09, 0.075, 0.07)
 EAR = (0.18, 0.12, 0.08)
 EYE = (0.02, 0.02, 0.02)
-NOSE = (0.06, 0.05, 0.05)
-TOOTH = (0.95, 0.45, 0.08)       # iron-rich orange enamel
-TOOTH_TIP = (0.98, 0.66, 0.30)
+NOSE = (0.30, 0.23, 0.22)        # greyish-pink rhinarium
+TOOTH = (0.86, 0.30, 0.07)       # iron-rich orange enamel
+TOOTH_TIP = (0.95, 0.50, 0.20)
 WHISKER = (0.92, 0.90, 0.85)
 CLAW = (0.10, 0.08, 0.07)
 
-HEAD = Vector((0.0, -0.30, 0.175))   # short neck: the head sits close to the hunched body
+HEAD = Vector((0.0, -0.30, 0.18))   # short neck: the head sits close to the hunched body
+EYES = []
 TOES = []        # (base, direction, length, hind) of every finger and toe
 HIND_FEET = []   # (sx, heel, toe base y) for the webbing
 
@@ -60,11 +61,11 @@ def muzzle_mask(co, n):
     d = co - HEAD
     if d.y > -0.03:
         return 0.0
-    f = nh.smoothstep(-0.055, -0.095, d.y)          # front of the muzzle
-    f *= nh.smoothstep(0.005, -0.02, d.z + 0.15 * abs(d.x))   # lower half only (nose stays dark-furred)
+    f = nh.smoothstep(-0.075, -0.11, d.y)          # front of the muzzle
+    f *= nh.smoothstep(0.035, 0.012, d.z + 0.15 * abs(d.x))   # the whole muzzle tip, round the nose
     f += nh.smoothstep(-0.02, -0.05, d.z) * nh.smoothstep(-0.02, -0.07, d.y)   # chin underneath
     f += 0.15 * noise.noise(co * 60.0)
-    return nh.smoothstep(0.35, 0.6, f)
+    return 0.85 * nh.smoothstep(0.2, 0.85, f)   # grizzled, fading into the dark face
 
 
 def fur(co, n):
@@ -91,19 +92,19 @@ def fur_displace(co, n):
 def body_parts():
     h = HEAD
     parts = [
-        nh.uv_ellipsoid((0, -0.11, 0.155), (0.112, 0.14, 0.12), 24, 16),       # chest
-        nh.uv_ellipsoid((0, 0.07, 0.19), (0.13, 0.165, 0.14), 26, 18),        # deep hunched barrel
-        nh.uv_ellipsoid((0, 0.17, 0.165), (0.12, 0.11, 0.13), 24, 16),        # broad rump
+        nh.uv_ellipsoid((0, -0.11, 0.16), (0.118, 0.14, 0.128), 24, 16),       # chest
+        nh.uv_ellipsoid((0, 0.06, 0.212), (0.135, 0.17, 0.158), 26, 18),        # deep hunched barrel
+        nh.uv_ellipsoid((0, 0.165, 0.18), (0.128, 0.115, 0.142), 24, 16),        # broad rump
         nh.tube([(0, -0.16, 0.16), (0, -0.22, 0.17), h + Vector((0, 0.03, 0))], [0.10, 0.09, 0.078], sides=18),
-        nh.uv_ellipsoid(h, (0.078, 0.08, 0.068), 22, 14),                      # broad skull
+        nh.uv_ellipsoid(h, (0.086, 0.088, 0.075), 22, 14),                      # broad skull
         # blunt, boxy muzzle
         nh.tube([h + Vector((0, -0.03, -0.005)), h + Vector((0, -0.07, -0.012)), h + Vector((0, -0.1, -0.02))],
-                [0.055, 0.047, 0.036], sides=16, scale_xy=(1.15, 0.9)),
+                [0.06, 0.053, 0.043], sides=16, scale_xy=(1.12, 0.95)),
         nh.uv_ellipsoid(h + Vector((0, -0.05, -0.05)), (0.035, 0.045, 0.022), 12, 8),   # chin
     ]
     for sx in (1, -1):
         parts.append(nh.uv_ellipsoid(h + Vector((sx * 0.03, -0.085, -0.025)), (0.03, 0.03, 0.027), 12, 8))  # whisker pads
-        parts.append(nh.uv_ellipsoid(h + Vector((sx * 0.05, 0.0, -0.02)), (0.045, 0.055, 0.045), 14, 10))   # cheeks / jaw
+        parts.append(nh.uv_ellipsoid(h + Vector((sx * 0.052, -0.005, -0.022)), (0.05, 0.06, 0.05), 14, 10))   # cheeks / jaw
         # front legs: short, a little splayed
         parts.append(nh.tube([(sx * 0.065, -0.14, 0.12), (sx * 0.075, -0.15, 0.065), (sx * 0.072, -0.17, 0.025),
                               (sx * 0.07, -0.185, 0.01)], [0.048, 0.032, 0.021, 0.015], sides=12))
@@ -200,12 +201,12 @@ def details(surf):
     lip, ln = surf.snap(h + Vector((0, -0.12, -0.045)))
     for sx in (1, -1):
         # broad uppers side by side, chisel tips meeting the lowers just below the lip
-        out.append(incisor(lip + Vector((sx * 0.0078, 0.006, 0.008)), 0.03, 0.0084, 0.005))
-        out.append(incisor(lip + Vector((sx * 0.006, 0.014, -0.034)), -0.016, 0.0066, -0.003))
+        out.append(incisor(lip + Vector((sx * 0.0095, 0.006, 0.008)), 0.03, 0.0104, 0.005))
+        out.append(incisor(lip + Vector((sx * 0.006, 0.014, -0.030)), -0.011, 0.0062, -0.003))
     for sx in (1, -1):
         # small eyes set high on the head
-        p, n = surf.snap(h + Vector((sx * 0.05, -0.035, 0.035)))
-        out.append((nh.uv_ellipsoid(p - n * 0.003, (0.011, 0.011, 0.01), 10, 8), EYE))
+        p, n = surf.snap(h + Vector((sx * 0.055, -0.035, 0.04)))
+        EYES.append((p, n))
         # small round ears set far back, nearly hidden in the fur
         p, n = surf.snap(h + Vector((sx * 0.05, 0.045, 0.045)))
         ear = nh.uv_ellipsoid((0, 0, 0), (0.017, 0.016, 0.006), 12, 6)
@@ -257,7 +258,10 @@ def build():
     surf = Surface(fused)
 
     mb = nh.MeshBuilder()
+    EYES.clear()
     extra = details(surf)
+    for p, n in EYES:   # small dark eye under a furred lid, set high
+        nh.eye(mb, p, n, 0.0105, FUR, iris=(0.05, 0.035, 0.025), lid=False)
     mb.add(fused, color=fur)
     tail_bm, tail_col = tail()
     mb.add(tail_bm, tail_col)

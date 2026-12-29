@@ -48,11 +48,12 @@ def mem(co, n):
 
 SPEC = fl.Spec(
     name="Volaticotherium",
-    rows=[(0, 0.55, 0.0, 0, 0), (0, 0.45, 0.0, 0.016, 0.008), (0, 0.25, 0.0, 0.026, 0.015), (0, 0.1, 0.0, 0.038, 0.032),
+    rows=[(0, 0.55, 0.0, 0, 0), (0, 0.53, 0.0, 0.022, 0.011), (0, 0.45, 0.0, 0.032, 0.015), (0, 0.25, 0.0, 0.036, 0.019), (0, 0.1, 0.0, 0.042, 0.032),
           (0, 0.0, 0.0, 0.06, 0.05), (0, -0.1, 0.004, 0.058, 0.048), (0, -0.17, 0.012, 0.04, 0.032),
           (0, -0.22, 0.016, 0.036, 0.03), (0, -0.262, 0.012, 0.024, 0.02), (0, -0.292, 0.007, 0.011, 0.009), (0, -0.304, 0.005, 0, 0)],
     paint=kit.paint(back=FUR, flank=(0.50, 0.43, 0.34), belly=(0.80, 0.74, 0.64), extra=fur, mottle=0.0),
-    wing=[(0.04, -0.12), (0.2, -0.16), (0.3, -0.15), (0.3, -0.02), (0.28, 0.1), (0.24, 0.14), (0.1, 0.12), (0.04, 0.08)],
+    wing=[(0.04, -0.12), (0.17, -0.165), (0.27, -0.165), (0.3, -0.14), (0.275, -0.06), (0.262, 0.03), (0.272, 0.1), (0.245, 0.14),
+          (0.15, 0.13), (0.08, 0.105), (0.04, 0.08)],
     wing_color=mem, wing_thick=0.008, dihedral=0.04,
     arm=[(0.03, -0.1, 0.0), (0.18, -0.15, 0.0), (0.3, -0.16, 0.0)], arm_r=[0.016, 0.01, 0.007],
     legs=[(0.03, 0.06, -0.005), (0.16, 0.11, 0.0), (0.26, 0.15, 0.0)], leg_r=[0.018, 0.011, 0.007],
@@ -84,7 +85,7 @@ LIFT = 0.096        # trunk axis height above the ground in the walking pose
 WALK_HIP = 0.055    # below this height only the legs reach: the shader's hips
 # the long, flattened tail carried out behind, nearly level, as a stabiliser (not arched up
 # like a squirrel's): (y, z above the trunk); same length as the glide's straight tail
-TAIL_ARCH = {0.55: (0.545, -0.022), 0.45: (0.448, -0.026), 0.25: (0.25, -0.012), 0.1: (0.1, 0.0)}
+TAIL_ARCH = {0.55: (0.545, -0.022), 0.53: (0.526, -0.023), 0.45: (0.448, -0.026), 0.25: (0.25, -0.012), 0.1: (0.1, 0.0)}
 
 
 # the gathered patagium's fold along the right flank, elbow -> thigh, sagging between them
@@ -136,17 +137,17 @@ def build_walk():
     claws = []
     for sx in (1, -1):
         # forelimb folded under the shoulder: elbow back, forearm down and forward to the paw
-        arm = [(sx * 0.035, -0.10, LIFT - 0.005), (sx * 0.08, -0.05, 0.056), (sx * 0.085, -0.115, 0.014)]
+        arm = [(sx * 0.035, -0.10, LIFT - 0.005), (sx * 0.072, -0.05, 0.056), (sx * 0.072, -0.115, 0.014)]
         fused.append((kit.limb(arm, [0.016, 0.011, 0.007], sides=8), (0.5,) * 3))
-        t, c = kit.hand((sx * 0.085, -0.115, 0.012), sx, 5, 0.022, 0.0045, down=0.15, spread=0.4)
+        t, c = kit.hand((sx * 0.072, -0.115, 0.012), sx, 5, 0.022, 0.0045, down=0.15, spread=0.4)
         fused += [(b, (0.5,) * 3) for b in t]
         claws += c
         # hind limb: knee forward, hock back, foot flat on the ground pointing forward
-        leg = [(sx * 0.04, 0.08, LIFT - 0.005), (sx * 0.095, 0.045, 0.07), (sx * 0.095, 0.155, 0.02)]
+        leg = [(sx * 0.04, 0.08, LIFT - 0.005), (sx * 0.085, 0.045, 0.07), (sx * 0.08, 0.155, 0.02)]
         fused.append((kit.limb(leg, [0.018, 0.011, 0.007], sides=8), (0.5,) * 3))
-        foot = [(sx * 0.095, 0.155, 0.012), (sx * 0.095, 0.125, 0.008)]
+        foot = [(sx * 0.08, 0.155, 0.012), (sx * 0.08, 0.125, 0.008)]
         fused.append((kit.limb(foot, [0.008, 0.007], sides=8), (0.5,) * 3))
-        t, c = kit.hand((sx * 0.095, 0.125, 0.008), sx, 5, 0.022, 0.0045, down=0.12, spread=0.3)
+        t, c = kit.hand((sx * 0.08, 0.125, 0.008), sx, 5, 0.022, 0.0045, down=0.12, spread=0.3)
         fused += [(b, (0.5,) * 3) for b in t]
         claws += c
         # the slack patagium: a soft fold along the flank from behind the elbow to the thigh,

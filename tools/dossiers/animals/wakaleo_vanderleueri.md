@@ -62,3 +62,14 @@
 - Landmarks: straight, fairly deep muzzle (longer than Thylacoleo's) ending in a broad, blunt, bulbous nose with a dark pinkish-grey leather and lateral comma nostrils; moderately large, forward-lateral amber eyes (~0.12 of head length) sunk under a low brow with a dark lid rim; very wide zygomatic arches behind the eyes; long low lip pads giving a mouth line that rises toward the gape; deep lower jaw; rounded, cupped ears set on the back corners of the crown, leaning out and back, dark backs, paler pinkish insides.
 - Facial pattern (after Schouten): dark band from the nose through the eye toward the ear, pale lips, cheeks below the eye and chin.
 - Old model faults fixed: mouse-like disc ears on top of the crown, bead eyes, a ball nose, hamster-like cheek/whisker-pad lumps.
+
+## Re-audit 2026-12-28 (batch 18)
+- Refs: Life_reconstruction_of_the_marsupial_lion_Wakaleo_oldfieldi.jpg (Schouten, head 3-4 SIDE: dark grey nose,
+  grizzled coat, dark face), Thylacoleo skeleton diagram (body plan SIDE), Marsupial lion restoration (Thylacoleo,
+  3-4); brushtail possum faces (iNaturalist Trichosurus vulpecula) for the living-relative face. No top view.
+- Found: pinkish nose leather and a stark white lower-jaw band read as a rat's face from the front; body proportions
+  and the head geometry (face rework 2026-12-14) otherwise match.
+- Changes: nose leather (0.30, 0.22, 0.21) -> dark grey (0.15, 0.115, 0.11); pale lip/chin softened (PALE 0.85 -> a
+  coat-mixed pale at 0.6). Tried stronger speckling (0.55): read as a few white blotches, reverted. Tris 12.3k (same).
+- Verdict improved: front face still somewhat rodent-like (narrow muzzle, pink ear insides); Wakaleo face is itself
+  inferred.

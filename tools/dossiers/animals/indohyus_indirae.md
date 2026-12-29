@@ -41,3 +41,10 @@
 
 ## Model log
 - 2026-12-14 face rework: large dark set eyes 0.1, nose pad + side nostrils, soft mouth line, smaller cupped round ears 0.18; score 1 -> 2
+- 2026-12-28 model-iterate (batch 28), 4 rounds. Refs: Wikipedia media (Nobu Tamura restoration, side;
+  cranium, dorsal), iNaturalist research-grade Tragulus (face front, side, three-quarter), Hyemoschus skull
+  (side, earlier batch). Changes: tail thicker at the root (0.045 -> 0.06) and carried out low and level with
+  the tip lifting (angle -24 -> -12, curl -10 -> +22) as in the restoration, instead of a stiff rising cone;
+  eyes slightly smaller and set deeper (0.1 -> 0.095, sink 0.3 -> 0.4, lower lid), lighter brow; taller ears;
+  faint dapples; detail skin -> fur. Tris 13744 -> 13790. Remaining: face still reads a little rat-like from
+  the front (no pale throat/chin marks; colour inferred).

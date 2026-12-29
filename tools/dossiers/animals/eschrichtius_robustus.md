@@ -72,3 +72,15 @@
   as a continuous 9 mm groove on locally subdivided mesh (barnacles kept off the lips); eye moved to the
   end of the line, smaller (0.009 x 0.017), on a mound with dark lids. Face 1 -> 2 (front and side).
   Tris 17016 -> 21160 (LOD1 7406, LOD2 2538). Unity shot still showed the old mesh: unverified in-game.
+
+## Re-audit (2026-12-28, b13)
+- References: en.wikipedia Gray whale images (refs_gray_wp): 05 side (NOAA-style), 08 spyhop (front), 12 underwater
+  side-3q (MMC), 04 Scammon plate (side), 02 mother and calf, 11 skeleton.
+- Biggest difference: colour. The model was covered in large cream/yellow camouflage-like blotches (barnacle
+  noise at ~0.1 of the length per patch, BARNACLE (0.82,0.78,0.66)); photos show dark slate grey with dense small
+  white-grey mottles and barnacle clusters a few % of the length across, whitish with a little orange lice.
+- Changes: SLATE 0.44->0.37, SLATE_DARK 0.30->0.24 (darker base); barnacle noise frequency 8->14, fewer and softer
+  clusters (threshold 0.80-0.8d -> 0.92-0.75d, 0.85 max), crust paler/whiter (0.80,0.78,0.72), less orange lice.
+  Shape unchanged (21.2k tris, slightly over the 20k hero budget; not reduced to keep the face mouth groove).
+- Body may still be a little slender against the underwater photo (depth 0.152 L by the NOAA plate); left.
+  Unverified in-game.

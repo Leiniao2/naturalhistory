@@ -52,3 +52,14 @@
 
 ## Model log
 - 2026-12-14 face rework: horse face: jowls, flat face sides (sculpt), muzzle + blunt upper lip + chin, large slit nostrils, set eyes 0.085 with brow, short mouth line (corner 0.55), cupped pointed ears 0.38, no dog nose blob; score 1 -> 2
+
+## Re-audit 2026-12-28 (model-iterate, 3 rounds)
+- References (Wikipedia media list): Mesohippus skull + skeleton + feet composite (Mesohippus_01, lateral),
+  M. barbouri Harvard mount (lateral), Knight restoration (running, side); Przewalski's horse face photos as the
+  face analogue (side, three-quarter).
+- Before: head 0.41 x height with a long down-bent snout (tilt 25) and bulb tip, forward-facing eyes, round
+  nostril pits; belly clearance 0.40 (mount ~0.5); ball-like haunches seen from above.
+- After: straight horse profile (snout tilt 12, head pitched 36 deg), head_len 0.27 -> 0.25 and snout 0.95 -> 0.85,
+  broader forehead (head_w 0.42) with lateral eyes, jowls and re-placed muzzle/chin, slit nostrils;
+  longer legs / shallower trunk (clearance 0.45), slimmer haunches.
+- Map: mapHip 0.43 -> 0.48, mapLegFront 0.37 -> 0.35, mapLegRear 0.83 (measured on the new FBX).

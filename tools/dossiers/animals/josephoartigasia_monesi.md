@@ -101,3 +101,8 @@ in Blanco et al. 2015).
   about 0.43 of the cheek width. Small eyes high on the side at mid-head (t 0.50) under a low brow ridge; small cupped
   round ears high at the back, opening forward and out; comma-shaped nostrils high on the front with a small dark nose
   pad and a cleft to the mouth; only short orange incisor tips (about 2 cm) show under the upper lip.
+
+## Model review 2026-12-28 (b22), 4 rounds
+Refs re-checked (en.wikipedia media list): Tamura Josephoartigasia_BW (side), Lecuona heads (side), Dinomys_branickii.JPG (pacarana three-quarter), skull lateral. Differences found: the back read as three bumps (head - withers hump - saddle - rump) where Tamura has one line rising from a low head to the hips; head carried level with the back (Tamura: below it, neck sloping down); pale markings were long streaks (Tamura and pacarana: rows of round spots); top view narrow (W/L 0.30); coarse lumpy shag.
+Changes: withers ellipsoid lowered and the loin arch lengthened forward (one smooth rising back line); neck 0.17 -> 0.20 at -36 deg (was -20) and head pitch 8 -> 14 deg, so the head sits below the back line; girth 0.30/0.33 -> 0.34/0.34 (W/L 0.30 -> 0.33, egg-shaped from above like the pacarana); spots made round with a fourth lower-flank row; shag 0.008 -> 0.0015. 20992 tris unchanged. Tried detail "fur": reads as bark at this scale, kept "skin".
+Left: body is still somewhat long and tube-like next to Tamura; colour (dark pacarana brown vs Tamura's light brown) is inferred either way. Unverified in-game.

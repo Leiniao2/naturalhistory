@@ -55,3 +55,14 @@
 ## Face
 - Face refs: front = Walk with Beasts exhibition head (Commons "Walk With Beasts exhibition.jpg"); side = Bonpland museum model (Commons "Museo de Ciencias Naturales Amado Bonpland 4.jpg"); three-quarter = Behety park statue (Commons "Parque María Behety Macrauquenia.jpg"); cartoon "Macrauchenia patachonica Life Reconstruction.png"; skull shape from Iofrida 2023 skeletal. All restorations agree on: a long horse-like head deep over the jaw angle, eyes high on the side under a brow behind the tooth row, rounded upright ears, a short thick proboscis rooted on the forehead (nasal opening between the orbits) running along the snout and hanging just past the lips (dark skin, ringed), a lower lip/chin under it, pale chin and throat.
 - Face rework (2026-12-14): the builder's tube snout + thin trunk + spike ears + bead eye replaced by the species script's own head (HEAD loft: depth 0.52 HL over the jaw, 0.26 at the snout, cranium half width 0.19 HL), jaw-angle and masseter bulges, orbit bulge with brow rim, eye r 0.022->0.030 with a dark almond patch, proboscis (PROB, r 0.07-0.09 HL, to t 1.13 hanging to u -0.07) with a swollen nose disc, nostrils and wrinkle arcs, dark from mid-snout forward, lower lip/chin pad, gape line, rounded upright ears (0.28 HL, were spikes). Body unchanged; max_tris 7600->7000 to stay ~20k.
+
+## Re-audit 2026-12-28 (batch 18)
+- Refs re-fetched from the Wikipedia media lists: Macrauchenia_patachonica_Skeletal (Iofrida, SIDE), Macrauchenia.jpg
+  (C. R. Knight-style drawing, SIDE), Macrauchenia_skeleton_at_AMNH (3-4), Life_Reconstruction (3-4 front),
+  Macraucheniidae skulls; still no top view.
+- Found: head carried too high (head top 2.26 m vs ~2.0-2.1 m in the skeletal); stovepipe hind legs; proboscis too wide from
+  the front with many dark ring lines; orbit bulge stood out like a stalked eye.
+- Changes: neck_angle 33 -> 27 (head top 2.17 m, height/length 0.67 -> 0.64); leg_r (0.12, 0.105) -> (0.115, 0.095),
+  leg_taper 0.55 -> 0.52; proboscis width 1.3 -> 1.1; wrinkle rings halved and softened; orbit bulge set in (0.165 -> 0.15).
+  Detail kept "skin" (fur bake cracked on this model). Tris 20.1k -> 19.9k.
+- Verdict improved (trunk vs moose-lip remains debated; no top view).

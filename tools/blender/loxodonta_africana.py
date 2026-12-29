@@ -107,10 +107,10 @@ def smooth_tube(points, radii, steps=4, sides=14, **kw):
 
 # ---------------------------------------------------------------- anatomy
 
-# swung forward mid-stride (as in the total-length measurement: trunk tip to tail): it leaves the
-# face steeply, then reaches out ahead at knee height with the tip curled a little up
-TRUNK = [(0, -0.86, 1.38), (0, -0.955, 1.215), (0, -1.08, 1.00), (0, -1.18, 0.83), (0, -1.31, 0.67),
-         (0, -1.46, 0.55), (0, -1.62, 0.47), (0, -1.76, 0.45), (0, -1.86, 0.49)]
+# hanging (as in the side and walking photos): it leaves the face steeply, falls almost straight down
+# in front of the forelegs and curls a little forward just above the ground
+TRUNK = [(0, -0.86, 1.38), (0, -0.945, 1.215), (0, -1.02, 1.00), (0, -1.075, 0.80), (0, -1.12, 0.60),
+         (0, -1.165, 0.42), (0, -1.225, 0.27), (0, -1.31, 0.17), (0, -1.40, 0.16)]
 TRUNK_R = [0.10, 0.135, 0.13, 0.11, 0.095, 0.085, 0.077, 0.07, 0.062]
 
 LEGS = {  # name: (x, y, stride) - walking: left-front and right-hind forward
@@ -387,7 +387,7 @@ EAR_SHAPE = [  # (back, up) control points, clockwise from the root: broad top, 
     (0.42, -0.42), (0.30, -0.50), (0.20, -0.64), (0.10, -0.70), (0.03, -0.62), (0.02, -0.40), (-0.02, -0.15),
 ]
 EAR_SCALE = 1.0
-EAR_OUTER = (0.56, 0.50, 0.47)   # the outside of the ear: paler, pinkish grey, smoother
+EAR_OUTER = (0.47, 0.42, 0.37)   # the outside of the ear: body grey-brown, a touch smoother
 
 
 def ear_outline():

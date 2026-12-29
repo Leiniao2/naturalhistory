@@ -6853,8 +6853,8 @@
    "v": "L'un des tout premiers ammonoïdes, d'environ 10 centimètres de diamètre, des mers du Dévonien inférieur d'Allemagne et du Maroc, il y a environ 405 millions d'années. Sa coquille n'était que lâchement enroulée, les tours ne se touchant pas et laissant un trou au centre, une étape entre les nautiloïdes à coquille droite et les ammonites étroitement enroulées. Il flottait près du fond et attrapait de petites proies avec ses tentacules."
   },
   {
-   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 70 cm long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
-   "v": "L'un des premiers et des plus grands rongeurs, des forêts d'Allemagne à l'Éocène moyen, long d'environ 70 cm dont plus de la moitié pour sa longue queue touffue. Il ressemblait beaucoup à un grand écureuil et grimpait dans les arbres. Des fossiles conservant le contenu de l'estomac montrent qu'il mangeait des feuilles."
+   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 1 m long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
+   "v": "L'un des premiers et des plus grands rongeurs, des forêts d'Allemagne à l'Éocène moyen, long d'environ 1 m dont plus de la moitié pour sa longue queue touffue. Il ressemblait beaucoup à un grand écureuil et grimpait dans les arbres. Des fossiles conservant le contenu de l'estomac montrent qu'il mangeait des feuilles."
   },
   {
    "k": "One of the earliest archosauriforms, the branch that later gave rise to crocodiles, dinosaurs and birds, from the Early Triassic of South Africa, about 250 million years ago. About 1.5 metres long, it looked like a crocodile with sprawling legs and a long tail, and the tip of its upper jaw hooked down over the lower jaw. It was one of the top predators in the world that recovered after the end-Permian extinction.",
@@ -43755,6 +43755,10 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Mange des {0} sur sa case ou à côté, ou chasse : {1}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats or on a habitat center)",
+   "v": "Entretien : −{0} ({1} groupes, ⅓ EP par groupe pour chaque élément de Fonctions et de Comportements de son espèce ; rien dans ses propres habitats ni sur un centre d'habitat)"
   },
   {
    "k": "Fly up",

@@ -28,10 +28,10 @@ SPEC = q.Spec(
     # closest relatives (Daeodon / Archaeotherium mounts): shoulder ~1.6-1.8 m on a ~3.5 m body
     # (Osborn 1924 gave 1.89 m / 3.82 m from mesonychid proportions, now thought too big), a
     # withers hump, long legs on hoofed toes, a deep chest and a huge long head on a short neck
-    length=1.0, shoulder=1.1, hip=0.95, width=0.24, depth=0.29, hump=0.13,
-    fore_r=0.095, hind_r=0.105, shin=0.62, foot="hoof", foot_r=0.055, hock=0.45, stride=0.09,
-    neck_len=0.26, neck_angle=4, neck_r=0.17,
-    head_len=0.48, head_w=0.4, head_h=0.38, snout=1.05, snout_r=(0.3, 0.2), snout_flat=0.82, snout_tilt=8, head_tilt=-6, jaw=0.95, jaw_r=0.22,
+    length=1.0, shoulder=1.16, hip=0.99, width=0.24, depth=0.27, hump=0.13,
+    fore_r=0.078, hind_r=0.092, shin=0.45, foot="hoof", foot_r=0.055, hock=0.45, stride=0.09,
+    neck_len=0.26, neck_angle=-8, neck_r=0.17,
+    head_len=0.42, head_w=0.4, head_h=0.38, snout=1.05, snout_r=(0.3, 0.2), snout_flat=0.82, snout_tilt=8, head_tilt=-6, jaw=0.95, jaw_r=0.22,
     ear=0.2, ear_shape="round", eye=0.045, eye_pos=(0.3, -0.2, 0.12), nose_col=(0.1, 0.08, 0.07),
     tail_len=0.35, tail_r=0.05, tail_angle=-55,
     horns=[Horn(base=(0.14, -1.15, -0.25), direction=(0.05, -0.1, -1), length=0.16, radius=0.04,
@@ -52,7 +52,7 @@ def extra(b, L):
     """Wide zygomatic arches (skull 56 cm across them) behind the eyes and a smooth neck base."""
     k = L.s.head_len
     for sx in (-1, 1):
-        b.add(q.nh.ellipsoid(L.h(sx * 0.36, 0.02, -0.06), (0.16 * k, 0.3 * k, 0.17 * k)), L.s.coat)
+        b.add(q.nh.ellipsoid(L.h(sx * 0.38, 0.04, -0.08), (0.18 * k, 0.36 * k, 0.18 * k)), L.s.coat)
     # portrait restoration: a straight top line from the brow to the nose, the muzzle deep to its
     # end (tall upper lip), a cheek pad behind the long mouth line
     c, h = L.s.coat, L.h
@@ -63,6 +63,41 @@ def extra(b, L):
     for sx in (-1, 1):
         b.add(q.nh.ellipsoid(h(sx * 0.17, -0.3, -0.26), (0.07 * k, 0.15 * k, 0.09 * k)), c)
     P.neck_fill(b, L)
+    legs_detail(b, L)
+
+
+def legs_detail(b, L):
+    """Entelodont legs (Daeodon mounts and restorations): muscle high on the forearm and shank,
+    then slender cannons with a knobbly wrist / hock and fetlock over a two-toed (cloven) hoof,
+    instead of straight pillars. Positions follow nh_pal_quad.leg()."""
+    from mathutils import Vector
+    s, c = L.s, L.s.coat
+    w = s.width * 0.78
+    for x, front, st in ((-w, True, -s.stride), (w, True, s.stride), (-w * 1.05, False, s.stride),
+                         (w * 1.05, False, -s.stride)):
+        if front:
+            r = s.fore_r
+            up = Vector((x, L.sh.y + s.depth * 0.15, L.sh.z - s.depth * 0.85))           # elbow
+            foot = Vector((x * 1.02, L.sh.y - 0.02 + st, 0))
+            low = Vector((foot.x, foot.y + 0.005, s.foot_r * 1.6 + (up.z - s.foot_r) * 0.18))   # wrist
+        else:
+            r = s.hind_r
+            knee = Vector((x * 1.04, L.hp.y - s.depth * 0.35, L.hp.z - s.depth * 0.95))
+            foot = Vector((x * 1.02, L.hp.y + 0.03 + st, 0))
+            hz = s.foot_r * 1.6 + (knee.z - s.foot_r) * (0.15 + 0.35 * s.hock)
+            low = Vector((foot.x, foot.y + s.hock * (knee.z * 0.35) + 0.01, hz))      # hock
+            up = knee
+        # muscle belly on the upper third of the forearm / shank, tapering into the tendons
+        m0, m1 = up.lerp(low, 0.08), up.lerp(low, 0.55)
+        b.add(q.nh.tube([tuple(m0), tuple(m1)], [r * 1.02, r * 0.55], sides=12), c)
+        # wrist (carpal) or hock knob, and the fetlock just above the hoof
+        b.add(q.nh.ellipsoid(tuple(low), (r * 0.52, r * 0.55, r * 0.6)), c)
+        fet = foot + Vector((0, -s.foot_r * 0.2, s.foot_r * 2.1))
+        b.add(q.nh.ellipsoid(tuple(fet), (s.foot_r * 0.8, s.foot_r * 0.85, s.foot_r * 0.75)), c)
+        # two main toes with their own hooves, splayed a little
+        for sx in (-1, 1):
+            t = foot + Vector((sx * s.foot_r * 0.42, -s.foot_r * 0.55, s.foot_r * 0.55))
+            b.add(q.nh.ellipsoid(tuple(t), (s.foot_r * 0.42, s.foot_r * 0.75, s.foot_r * 0.55)), q.HOOF)
 
 
 if __name__ == "__main__":

@@ -74,3 +74,12 @@ background)" and Ryan Somma's photo, checked on the Commons life restoration "Ac
   Large dark eyes (r 0.0175, ~7% of skull length) in a dark periocular ring, looking out and forward; blunt nose
   pad with a V of comma nostrils on its top front; pale pads with 3x5 whiskers and black root pores; two
   eyebrow whiskers; ear hole only (no pinna). LOD0 10.8k -> 16.1k tris.
+
+## Re-audit 2026-12-28 (b20, 2 rounds)
+- Refs: Wikipedia media list (Acrophoca.jpg life restoration, side, spotted grey; Acrophoca_NMNH mount; slab
+  specimen) + iNaturalist Hydrurga leptonyx (obs photos: underwater three-quarter, beach side/face) for the face.
+- Model already matched the mount; trunk made ~8 % deeper at the chest/mid-trunk (half-heights 0.144/0.146 ->
+  0.155/0.163) toward the plumper restoration (depth/length 0.20 mount vs 0.24 restoration; now ~0.22), fore-flipper
+  tip set further back and down (longer free paddle), dark spots made visible (threshold 0.42 -> 0.30, colour darker)
+  as in the restoration and the leopard seal. 16100 tris unchanged. Face (long narrow rostrum, big eye, whisker pads,
+  no pinna) matches restoration/leopard-seal head. Unverified in-game.

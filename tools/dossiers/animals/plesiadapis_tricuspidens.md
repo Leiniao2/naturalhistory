@@ -39,3 +39,13 @@
 
 ## Model log
 - 2026-12-13 face rework: squirrel/rodent-like plesiadapiform face: dark eyes set in carved side orbits with lids under a low brow, nose leather with side nostrils, fine mouth line, cupped round ears; incisors kept; face 1/0 -> 2/2; tris 8.9k -> 12.9k
+
+## Model iterate 2026-12-28 (b27 re-audit)
+- Refs (Wikipedia media list): Tamura "Plesiadapis NT" (side life restoration, best), UMMNH mount (side
+  skeleton), Notharctus + Plesiadapis cookei climbing mounts (three-quarter), P. cookei cast.
+- r0 scored silhouette 1, face 1: thin rope tail (r 0.05) held up stiffly, a flat back, incisors
+  sticking up out of the top of the nose, big bead eyes and a big dark nose patch.
+- r1-r4: bushy plume tail (r 0.05 -> 0.075) carried out level then curling up at the end (angle
+  40 -> -5, curl -60 -> +85) as in Tamura; arched back (arch 0.02 -> 0.07, hip 0.41); incisors moved to
+  the mouth front, procumbent and shorter (0.10 -> 0.07); eyes 0.09 -> 0.075; nose pad 0.75 -> 0.5;
+  warmer brown coat. Tris 13.0k -> 12.8k. Unverified in-game.

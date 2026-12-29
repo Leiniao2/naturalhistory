@@ -36,6 +36,7 @@ EAR_IN = (0.42, 0.29, 0.24)
 MEM = (0.19, 0.145, 0.12)
 BONE = (0.24, 0.18, 0.15)
 NOSE = (0.16, 0.11, 0.10)
+NOSE_TUBE = (0.21, 0.15, 0.13)   # low contrast: dark balls read as goggle eyes
 EYE = (0.02, 0.02, 0.02)
 CLAW = (0.10, 0.08, 0.07)
 
@@ -127,9 +128,9 @@ def body_parts():
     parts.append(nh.ellipsoid((0, -0.226, -0.017), (0.022, 0.030, 0.011), subdivisions=3))
     # puffy upper-lip pads either side of the nose (the bristly "moustache" of Mystacina)
     for sx in (-1, 1):
-        parts.append(nh.ellipsoid((sx * 0.022, -0.249, -0.002), (0.016, 0.019, 0.016), subdivisions=3))
+        parts.append(nh.ellipsoid((sx * 0.017, -0.249, -0.002), (0.013, 0.019, 0.014), subdivisions=3))
         # full cheeks below and behind the eye
-        parts.append(nh.ellipsoid((sx * 0.036, -0.205, 0.004), (0.020, 0.026, 0.020), subdivisions=3))
+        parts.append(nh.ellipsoid((sx * 0.033, -0.205, 0.004), (0.018, 0.026, 0.019), subdivisions=3))
     # upper arms (furred) into the wing roots
     for sx in (-1, 1):
         parts.append(cc.limb([Vector((sx * 0.03, -0.04, 0.005)), Vector((sx * 0.10, -0.03, zf(0.10))),
@@ -233,13 +234,13 @@ def build():
                    CLAW, smooth=False)
         ear(mb, sx)
         # small beady eyes set in the fur just in front of the ear base, with a dark lid rim
-        cc.eye(mb, (0.0415, -0.201, 0.041), 0.0066, iris=EYE, pupil=EYE, ring=LIP) if sx > 0 else None
+        # (looks side-forward, so the eyes show in a head-on view as in the Mystacina face photos)
+        mb.add(nh.ellipsoid((sx * 0.0385, -0.218, 0.037), (0.0066, 0.0066, 0.0066), subdivisions=2), EYE)
+        mb.add(nh.ellipsoid((sx * 0.0365, -0.2175, 0.037), (0.0078, 0.0082, 0.0080), subdivisions=2), LIP)  # lid rim
         # nostril openings flush on the front of the nose pad, facing forward and a little outward
-        mb.add(nh.ellipsoid((sx * 0.0068, -0.2800, 0.0158), (0.0030, 0.0010, 0.0036), subdivisions=2), EYE)
-        # paired short nostril tubes, separated by a shallow cleft (Mystacina's tubular nose)
-        mb.add(nh.ellipsoid((sx * 0.0058, -0.2735, 0.0145), (0.0078, 0.0068, 0.0098), subdivisions=3), NOSE)
+        mb.add(nh.ellipsoid((sx * 0.0046, -0.2715, 0.0150), (0.0017, 0.0016, 0.0016), subdivisions=2), LIP)
     # fleshy, upturned nose pad projecting from the blunt muzzle
-    mb.add(nh.ellipsoid((0, -0.264, 0.010), (0.0130, 0.0110, 0.0115), subdivisions=3), NOSE)
+    mb.add(nh.ellipsoid((0, -0.264, 0.011), (0.0105, 0.0085, 0.0080), subdivisions=3), NOSE_TUBE)
     # tail membrane between the ankles, with the short tail poking up through it near the middle
     lead, trail = [], []
     for i in range(17):

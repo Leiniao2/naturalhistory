@@ -54,3 +54,13 @@
   No fluke (sources). Verdict good; unverified in-game.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): eyes moved up under a brow shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line, small cupped ears.
+
+## 2026-12-28 re-audit (batch 23), 2 rounds
+- Refs (Commons via en/de Wikipedia media lists, also protocetid relatives): Rodhocetus_FMNH.jpg (skull, lateral), Rodhocetus.jpg (N.
+  Tamura life restoration, three-quarter: dark limbs and paddles like the flanks), Rodhocetus_size.png (side silhouette with limbs),
+  Maiacetus inuus lateral skeleton (Gingerich 2009, closest complete protocetid), Aegicetus skeleton, Georgiacetus restoration.
+  No top view: inferred from the skeletons.
+- Old: limbs and paddles painted belly-white by the whale builder's height-based countershading, an even comb of 7 equal fangs per
+  side, eye r 0.013, hammered "skin" bake.
+- New: limbs repainted a darker flank colour (species-local limb_colour, outside the trunk profile), basilosaurus_cetoides.heterodont_teeth
+  (3 front + 4 cheek, interlocking, size 0.017), eye r 0.013 -> 0.011, quality detail skin -> none. 14638 -> 15206 tris.

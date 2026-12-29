@@ -20,3 +20,17 @@ New species script (helpers _loft/_ik/_frame_ellipsoid from nh_neo_hominin, no b
 Face: flat, broad dish; brow over forward-facing, close-set eyes (r 0.0135, set by ray cast so they sit in the face); low flat nose bridge and nose pad with nostrils; jutting jaws, long thick upper lip, pouting lower lip, chin. Flanged male: tall cheek pads (0.16 x 0.21 m) framing the face, a throat sac draped over the chest, beard. Female: no pads or sac, narrower face, cheeks, x0.82.
 Face colour lightened to dark grey (0.17, 0.15, 0.14). Tris 24560 -> 18318 (both).
 Scores: proportions 2, silhouette 2 (long arms, low head, short legs), anatomy 2, face 2 (male), 1-2 (female), posture 2, surface 1 (arms are smooth tubes under the locks), colour 1 (deeper rust than the photos' orange). Unverified in-game.
+
+## Re-audit 2026-12-28
+- Refs: the 2026-12-18 session's Commons set (b05 refs_pongo: flanged male face/side 01, female face 02, flanged male
+  sitting front 03, female + young climbing 04).
+- Before: arm and flank hair were round tubes of even thickness that read as a comb of slabs; arms bare tubes; coat a
+  deeper rust than the photos; cheek pads thick balloons; the throat sac painted as dark bare skin (photos: hidden
+  under the orange beard).
+- Fixes: lock() now builds flattened, tapering hanks (broad along the curtain, thin through it, a narrower ragged tip)
+  that overlap into a shaggy fringe; 10 x 3 hanks per arm (was 7 x 2); arm tubes thickened by ~25% as a hair sleeve;
+  streaky shag displacement on all hair after fusing; coat (0.38,0.12,0.03) -> (0.48,0.17,0.05); cheek pads thinner
+  (0.030 -> 0.022) and a little smaller; throat sac painted as rust beard. Female (PongoPygmaeusFemale) re-exported
+  with the same changes.
+- Left: face side still flat-disc flanges; the hair is still a geometric stylisation (needs a fur-card approach for
+  better), belly bare-dark. LOD0 18318 tris (unchanged).

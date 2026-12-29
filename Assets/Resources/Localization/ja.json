@@ -6845,8 +6845,8 @@
    "v": "最も初期のアンモノイドの一つで、直径約10センチ。約4億500万年前、デボン紀前期のドイツとモロッコの海にすんでいた。殻はゆるく巻いているだけで、巻きどうしが接せず中央に穴があいており、まっすぐな殻のオウムガイ類と固く巻いたアンモナイトの中間段階だった。海底近くを漂い、触手で小さな獲物を捕らえた。"
   },
   {
-   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 70 cm long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
-   "v": "最も初期で最大級の齧歯類の一つで、始新世中期のドイツの森にすみ、体長約70cm、その半分以上がふさふさした長い尾だった。大きなリスによく似ていて、木に登って暮らした。胃の内容物が残った化石から、葉を食べていたことがわかっている。"
+   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 1 m long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
+   "v": "最も初期で最大級の齧歯類の一つで、始新世中期のドイツの森にすみ、全長約1m、その半分以上がふさふさした長い尾だった。大きなリスによく似ていて、木に登って暮らした。胃の内容物が残った化石から、葉を食べていたことがわかっている。"
   },
   {
    "k": "One of the earliest archosauriforms, the branch that later gave rise to crocodiles, dinosaurs and birds, from the Early Triassic of South Africa, about 250 million years ago. About 1.5 metres long, it looked like a crocodile with sprawling legs and a long tail, and the tip of its upper jaw hooked down over the lower jaw. It was one of the top predators in the world that recovered after the end-Permian extinction.",
@@ -47087,6 +47087,10 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "自分のマスか隣のマスの{0}を食べるか、狩る：{1}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats or on a habitat center)",
+   "v": "維持費：−{0}（{1} 群、各群はその種の機能・行動アイテム1つにつき ⅓ EP。自らの生息環境内と生息地の中心の上では不要）"
   },
   {
    "k": "Fly up",

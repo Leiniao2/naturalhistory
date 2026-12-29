@@ -6853,8 +6853,8 @@
    "v": "Einer der frühesten Ammonoiden, etwa 10 Zentimeter groß, aus den Meeren des frühen Devons in Deutschland und Marokko, vor etwa 405 Millionen Jahren. Sein Gehäuse war nur locker eingerollt, die Windungen berührten sich nicht und ließen in der Mitte ein Loch, ein Schritt zwischen den geraden Nautiloiden und den eng gewundenen Ammoniten. Er schwebte nahe dem Meeresboden und fing kleine Beute mit seinen Tentakeln."
   },
   {
-   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 70 cm long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
-   "v": "Eines der frühesten und größten Nagetiere, aus den Wäldern Deutschlands im mittleren Eozän, etwa 70 cm lang, mehr als die Hälfte davon ein langer, buschiger Schwanz. Es sah aus wie ein großes Eichhörnchen und kletterte in den Bäumen. Fossilien mit Mageninhalt zeigen, dass es Blätter fraß."
+   "k": "One of the earliest and largest rodents, from the middle Eocene forests of Germany, about 1 m long, more than half of it a long, bushy tail. It looked much like a big squirrel and climbed in the trees. Fossils with their stomach contents show that it ate leaves.",
+   "v": "Eines der frühesten und größten Nagetiere, aus den Wäldern Deutschlands im mittleren Eozän, etwa 1 m lang, mehr als die Hälfte davon ein langer, buschiger Schwanz. Es sah aus wie ein großes Eichhörnchen und kletterte in den Bäumen. Fossilien mit Mageninhalt zeigen, dass es Blätter fraß."
   },
   {
    "k": "One of the earliest archosauriforms, the branch that later gave rise to crocodiles, dinosaurs and birds, from the Early Triassic of South Africa, about 250 million years ago. About 1.5 metres long, it looked like a crocodile with sprawling legs and a long tail, and the tip of its upper jaw hooked down over the lower jaw. It was one of the top predators in the world that recovered after the end-Permian extinction.",
@@ -42971,6 +42971,10 @@
   {
    "k": "Eats {0} on its tile or next to it, or hunts: {1}",
    "v": "Frisst {0} auf seinem Feld oder daneben, oder jagt: {1}"
+  },
+  {
+   "k": "Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats or on a habitat center)",
+   "v": "Unterhalt: −{0} ({1} Gruppen, je Gruppe ⅓ EP für jedes Funktionen- und Verhalten-Element ihrer Art; keine in den eigenen Lebensräumen oder auf einem Lebensraumzentrum)"
   },
   {
    "k": "Fly up",

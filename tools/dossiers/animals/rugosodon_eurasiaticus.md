@@ -48,3 +48,17 @@ r2: body_z 0.108: belly clearance 0.11 of height. Tris 7124 -> 7102. Good.
 - 2026-12-13 (user decision): sizeCm 17 kept (head-body length, Yuan et al. 2013). The tail is unknown, as in Morganucodon; a model-based total length is not a source.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes, nose pad + nostrils, whisker pads, cleft lip line, pale chin, cupped ears, whiskers (bead eyes, disc ears removed).
+
+## Re-audit 2026-12-28 (model-iterate, 4 rounds)
+- Refs fetched: Commons Rugosodon_euroasiaticus_Holotype_NNHM.jpg (holotype slab, side: arched back, limbs under the
+  body), "The-paulchoffatiid-Rugosodon-eurasiaticus-Yuan-et-al-2013-BMNH1142A" (paper figure, skeleton + drawing),
+  Catopsbaatar.jpg (multituberculate life restoration, side, used for the soft-tissue look). No Rugosodon life
+  restoration on Commons.
+- Old: a lizard-like build from the reptile builder (nh_car_tetrapod): straight flat tube trunk, legs splayed far out
+  to the side with knees above the body line.
+- New (species script only: Spine and legs overridden locally): semi-erect mammal legs (elbow back, knee forward, feet
+  under the body edge; Kielan-Jaworowska & Gambaryan 1994), arched back (+0.028), trunk shorter and deeper (len
+  0.42->0.38, height ratio 0.92->1.02), spine raised 0.108->0.13 so the belly clears the ground (clearance/height
+  0.11->0.22); face coordinates shifted with the head; belly tone toned down so the leg roots don't read as white
+  patches.
+- LOD0 9104 -> 9117 tris. Unverified in-game.

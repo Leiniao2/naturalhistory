@@ -68,3 +68,11 @@ Face rework (2026-12-13): the old head was a dark ball snout with bead eyes, no 
 Rebuilt as a flat face plate, brow bar, cheekbones, short rounded muzzle with nose pad, lips and chin, carved orbits,
 nostrils and mouth line, langur eyes with upper lids, tall cup ears; the head is fused finer (voxel 0.0024, head kept
 at ~5.7k tris by a head-weighted decimation in the species script). Body unchanged.
+
+## Model log 2026-12-28 (model-iterate batch 28, 3 rounds)
+- New refs: iNaturalist research-grade Semnopithecus entellus (face front, sitting side), Wikipedia media
+  (Zhaotong restoration three-quarter, Gaudry fig. 31 skeleton side, MNHN mount).
+- Face: muzzle pulled back ~0.004 (nose pad 0.018 -> 0.0135 ahead of the eyes) so the dark face is flat and
+  langur-like instead of a protruding baboon nose; cheek fringe puffs reduced ~10%. Face front/side ~2.
+- Limbs ~15% thicker (fur volume, after the Zhaotong restoration), tail base 0.019 -> 0.022.
+  Tris 10646 -> 10646. Remaining: limbs still read slim, small knee seam at the hind leg.

@@ -54,3 +54,10 @@
   unverified in-game.
 
 - 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set small deep eyes with heavy lids/brow, trunk-tip nostrils, cupped rounded elephant ears (flat panel ears and bead eyes removed).
+- 2026-12-28 model-iterate (batch 28), 5 rounds. Refs: Wikipedia media (Phiomia_NT_small life restoration
+  side, Phiomia_osborni 1932 drawing, MNHN skull side); Commons direct fetch rate-limited (Em_-_Phiomia model,
+  AMNH not re-fetched). Fixes: upper tusks shortened ~25% (tip z 0.565 -> 0.615, now end level with the lip
+  instead of hanging below the spoon tusks, as in the skull and restoration); proboscis ring creases halved;
+  eye enlarged 0.017 -> 0.021 and set shallower (sink 0.6 -> 0.35) so it is no longer a gash; nostrils
+  smaller vertical ovals instead of black beads. Tris 21893 -> 21915 (hero budget). Remaining: faint lumpy
+  joins between skull parts on the forehead; shoulder height still the disputed 1.3 m vs 1.7 m.

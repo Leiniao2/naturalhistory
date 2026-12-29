@@ -158,7 +158,7 @@ def face_details(mb, L, surf):
             tip = 0.75 * nh.smoothstep(tipz + 0.05, tipz + 0.07, co.z)
             col = nh.lerp(nh.lerp(s.coat, DARK, 0.3), DARK, tip)
             return nh.lerp(col, MUZZLE, inner * 0.4 * (1.0 - tip))
-        mb.add(cup_ear(tuple(base), 0.072, 0.021, 0.013, tilt_x=12, splay=sx * 18), ear_color)
+        mb.add(cup_ear(tuple(base), 0.06, 0.02, 0.012, tilt_x=12, splay=sx * 18), ear_color)
         # nostrils: small comma slits on the front of the muzzle
         p, nn = surf.near(head_pt(L, 0.985, 0.0, sx * 0.04))
         mb.add(nh.ellipsoid(tuple(p - nn * 0.0028), (0.0025, 0.0045, 0.0065), subdivisions=2, rotation=head_rot(L)),
@@ -207,12 +207,12 @@ PATTERN = q.combine(coat, q.lower_legs((0.36, 0.26, 0.17), z1=0.40, amount=0.6),
 SPEC = q.Spec(
     name="ThoatheriumMinusculum",
     leg_f=0.50, leg_h=0.53, length=0.60, girth=(0.110, 0.120), belly=1.0,
-    leg_r=(0.031, 0.031), leg_taper=0.45, foot="hoof", foot_r=1.05, stride=0.13,
+    leg_r=(0.033, 0.034), leg_taper=0.56, foot="hoof", foot_r=1.05, stride=0.13,
     neck_len=0.21, neck_angle=40, neck_r=(0.095, 0.038),
     # the builder's own head is shrunk inside the lofted head (lofted_head); its eye ray from inside
     # lands on the loft at EYE_T / EYE_OFF
     head_len=BUILDER_HL, head_r=(0.02, 0.025), snout_r=(0.012, 0.014), head_pitch=48, cranium=1.0, jaw=0.0,
-    eye_t=(EYE_T * HEAD_L - 0.016) / BUILDER_HL, eye_u=(EYE_OFF * HEAD_L - HEAD_DROP) / 0.025, eye_r=0.017,
+    eye_t=(EYE_T * HEAD_L - 0.016) / BUILDER_HL, eye_u=(EYE_OFF * HEAD_L - HEAD_DROP) / 0.025, eye_r=0.0145,
     ears="none",
     tail_len=0.17, tail_r=0.022, tail_droop=0.45,
     coat=(0.60, 0.43, 0.26), dark=(0.36, 0.25, 0.15), pale=(0.90, 0.84, 0.72),

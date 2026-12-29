@@ -66,3 +66,12 @@
   a sunk gape line that rises to the corner, eye moved up to the corner (rel_z -0.18 -> -0.04)
   with a soft swelling, splash guard raised 0.006 -> 0.012, blunter snout tip; throat
   pleats now start below the lip; face swellings no longer painted fin-dark. LOD0 17200 tris.
+- 2026-12-28 re-audit (b24): refs added: Commons Bluewhale877 (aerial three-quarter), NOAA side,
+  Lucas size plate, MV skull/skeleton; iNaturalist research-grade obs 87356579 (underwater side
+  of head and flipper), 19213839 (stranded, head-on throat), obs in the set with aerial top views
+  (body widest at the flippers, U-shaped rostrum confirmed), a lunge (pleated throat). Proportions,
+  fin positions (flipper ~0.23 from snout, dorsal ~0.72) and top view matched (score 2). Face was
+  1: a wavy, lumpy gape (a 3 % step in the loft section at the gape aliased by the voxel remesh)
+  and a bead eye. Fixed: lip ledge/upper-jaw tuck made continuous and wider (+4 % / -2 %), loft
+  80 sides, voxel 0.007 -> 0.006, gape groove broader and shallower, eye r 0.0075 -> 0.0062 and
+  sunk, throat pleats deeper (0.0032 -> 0.0045) and darker. LOD0 17200 -> 19200 tris.

@@ -23,3 +23,23 @@
 - **r4** (21,463 tris; lioness re-exported): shoulder and chest parts of the mane enlarged and moved so they join the ruff. Remaining: the face is still a little cartoonish (short, wide, pale muzzle, round nose) and a groove remains between ruff and shoulder mane: face scores 1. Unverified in-game.
 - **r5-r7** (after review; 21,464 tris, lioness re-exported): rendered with the exported "skin" detail. The torso is now one lofted barrel (no ribcage/loin/croup segments from above), coat noise removed and fuse smoothing 5→8; the mane is one continuous lofted collar from a rim round the face back over the shoulders, hanging low on the chest, with gentler clumping (0.45→0.15) and colour light at the face, darker behind and on the chest; muzzle less white. Remaining: forelegs a little slim, face still slightly cartoonish.
 - **Female check (2026-12-17, "every form" rule)**: LionFemale (`--female`, already femaleModel) rendered against lioness refs: Commons "Okonjima Lioness" (front, sitting), "Lioness at Queen Elizabeth NP" 046/048 (face, lying three-quarter). It is maneless and tawny, with a lighter build and a black tail tuft, so it reads as a lioness. Small flaws: the paws are a little big and the coat surface is slightly lumpy. Kept; re-exported with the lion. 21,464 tris.
+
+## Face re-audit (2026-12-28)
+- **Refs**: iNaturalist research-grade photos (scratch inat_lion):
+  - obs 11: male lying, head-on;
+  - obs 10: male side-three-quarter face close-up;
+  - obs 06: subadult head-on;
+  - plus a lioness and cubs.
+- **r0 problem**: a cartoon face.
+  - The nose sat level with the bottom of the eyes on a short bridge. The big whisker-pad balls (r 0.058), the chin and a dark open-mouth band hung below it like a puppet's mouth.
+  - The muzzle and bridge were washed pale.
+  - Round eyes.
+- **Photos**: a long, broad, straight bridge with the nose well below the eyes (eye-to-nose ~1.3× the eye spacing), compact pads with the lip line under them, a pale chin and lips only, almond amber eyes.
+- **Fixes (shared head, so the lioness gets them too)**:
+  - bridge end 0.955 → 0.915, nose z 0.952 → 0.905;
+  - pads r 0.058 → 0.046, lowered 0.03; jaw and chin lowered and set behind the pads;
+  - cheekbones blended inward;
+  - a thin lip line on the sides only, and the pale wash only on the lips and chin;
+  - almond eyes (0.025 × 0.016), slightly wider apart (x 0.073 → 0.080);
+  - the nose is darker and narrower.
+- Tris 21,464 (Lion and LionFemale re-exported). Face ~1.5: still a little soft and doll-like. Unverified in-game.

@@ -37,6 +37,7 @@ import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
+import nh_neo_quad as q  # noqa: E402  (set_eye / Surface helpers only)
 
 COAT = (0.60, 0.43, 0.28)       # tan / reddish-brown (summer), less orange
 COAT_DARK = (0.45, 0.32, 0.21)  # darker back line
@@ -177,8 +178,8 @@ def build():
         k *= 1.0 + 0.08 * max(0.0, n.y) * max(0.0, n.z + 0.5)    # round rump
         k *= 1.0 - 0.06 * (1.0 - abs(n.y)) * max(0.0, -n.z)      # tucked waist
         return k
-    body.add(oriented((0, 0.0, 0.81), (0.18, 0.41, 0.225), pitch=3, segments=28, rings=20, deform=body_deform), coat())
-    body.add(oriented((0, -0.12, 0.80), (0.19, 0.24, 0.235)), coat())                       # ribcage
+    body.add(oriented((0, 0.0, 0.80), (0.18, 0.41, 0.25), pitch=3, segments=28, rings=20, deform=body_deform), coat())
+    body.add(oriented((0, -0.12, 0.785), (0.19, 0.24, 0.26)), coat())                       # ribcage
     body.add(oriented((0, -0.25, 0.97), (0.07, 0.13, 0.06), pitch=-8), coat())             # withers
     body.add(oriented((0, 0.30, 0.93), (0.13, 0.15, 0.08)), coat())                        # rump
     for sx in (-1, 1):
@@ -209,7 +210,7 @@ def build():
         return nh.lerp(c, WHITE, nh.smoothstep(-0.3, -0.7, n.z))  # white chin/jaw
     body.add(oriented((0, -0.50, 1.245), (0.084, 0.095, 0.08), pitch=-22), head_color)  # broad across the eyes
     for sx in (-1, 1):
-        body.add(oriented((sx * 0.047, -0.515, 1.292), (0.03, 0.042, 0.02), pitch=-15), head_color)  # brow
+        body.add(oriented((sx * 0.045, -0.515, 1.288), (0.024, 0.04, 0.014), pitch=-15), head_color)  # brow
         body.add(oriented((sx * 0.048, -0.57, 1.215), (0.028, 0.06, 0.032), pitch=-28), head_color)  # cheek
 
     def muzzle_color(co, n):
@@ -221,7 +222,7 @@ def build():
                      (0, -0.712, 1.137)],
                     [0.074, 0.066, 0.053, 0.044, 0.038, 0.025], sides=18, scale_xy=(1.0, 1.1))
     body.add(snout, muzzle_color)
-    body.add(oriented((0, -0.64, 1.128), (0.03, 0.05, 0.02), pitch=-25), WHITE)               # chin
+    body.add(oriented((0, -0.645, 1.136), (0.026, 0.045, 0.016), pitch=-25), WHITE)            # chin
 
     # Tail: raised and flared; white underside ("flag"), brown on top; white rump patch
     def tail_color(co, n):
@@ -231,19 +232,20 @@ def build():
                      [0.045, 0.064, 0.06, 0.038, 0.012], sides=14, scale_xy=(1.0, 0.5)), tail_color)
     body.add(oriented((0, 0.39, 0.84), (0.075, 0.035, 0.08)), WHITE)
 
-    fused = body.fuse(voxel=0.0068, smooth=4, smooth_factor=0.5, max_tris=15500)
+    fused = body.fuse(voxel=0.0068, smooth=4, smooth_factor=0.5, max_tris=15500 if FAWN else 8500)  # the fawn keeps more triangles for its spots
     fur_displace(fused)
+    surf = q.Surface(fused)   # before mb.add(), which frees the bmesh
     mb = nh.MeshBuilder()
     mb.add(fused)
 
     # ---- crisp details
-    mb.add(oriented((0, -0.708, 1.148), (0.037, 0.018, 0.03), pitch=-20), NOSE)             # moist nose pad
+    mb.add(oriented((0, -0.706, 1.15), (0.029, 0.017, 0.025), pitch=-20), NOSE)             # moist nose pad
     for sx in (-1, 1):
         # eyes in white rings under the brow, preorbital gland in front, nostrils
-        mb.add(nh.ellipsoid((sx * 0.06, -0.535, 1.266), (0.011, 0.025, 0.02), subdivisions=3), WHITE)
-        mb.add(nh.ellipsoid((sx * 0.067, -0.538, 1.266), (0.01, 0.02, 0.017), subdivisions=2), EYE)
-        mb.add(nh.ellipsoid((sx * 0.074, -0.545, 1.272), (0.003, 0.003, 0.003), subdivisions=1), EYE_SHINE)
-        mb.add(oriented((sx * 0.055, -0.575, 1.252), (0.006, 0.022, 0.006), pitch=-25, segments=8, rings=6), GLAND)
+        ep, en = surf.hit((0, -0.535, 1.266), (sx, -0.15, 0.05))
+        q.set_eye(mb, ep, en, 0.0165, (1.0, 0.92, 0.78), (0, -1, -0.2), iris=(0.06, 0.04, 0.03))   # white eye-ring
+        gp, gn = surf.hit((0, -0.578, 1.25), (sx, -0.1, 0.0))
+        mb.add(oriented(tuple(gp - gn * 0.002), (0.004, 0.016, 0.004), pitch=-25, segments=8, rings=6), GLAND)
         mb.add(oriented((sx * 0.0135, -0.723, 1.151), (0.0055, 0.004, 0.008), roll=sx * 25, segments=8, rings=6), (0.01, 0.01, 0.01))
 
         # cupped ears out to the sides, pale inside with a dark rim
@@ -292,6 +294,7 @@ def build():
                    antler_color, alpha=nh.IVORY_ALPHA)
 
     obj = mb.to_object(NAME)
+    lengthen_trunk(obj)
     if FAWN:
         fawn_proportions(obj)
     nh.ground_to_zero(obj)
@@ -302,9 +305,17 @@ def build():
     return obj
 
 
+def lengthen_trunk(obj, k=0.06, half=0.18):
+    """2026-12-28: the barrel was ~15% short for its legs (chest-to-rump : withers 0.85, photos 1.0-1.1).
+    Stretch the middle of the body and move everything in front of / behind it (legs, neck, head, rump,
+    tail) out by k, so the legs stay straight."""
+    for v in obj.data.vertices:
+        v.co.y += k * max(-1.0, min(1.0, v.co.y / half))
+
+
 def fawn_proportions(obj):
     """A fawn's head and ears are big for its body, and its body short."""
-    head = Vector((0, -0.52, 1.24))
+    head = Vector((0, -0.58, 1.24))
     for v in obj.data.vertices:
         p = v.co.copy()
         if p.z > 0.6:  # shorten the body (not the legs' feet), pulling the head and rump in

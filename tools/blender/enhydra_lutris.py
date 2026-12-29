@@ -25,10 +25,10 @@ import nh_model as nh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-FUR = (0.24, 0.155, 0.09)        # very dark brown body
-FUR_TIP = (0.40, 0.28, 0.17)     # paler guard-hair tips
-HEAD = (0.76, 0.70, 0.59)        # grizzled grey-cream head and neck
-MUZZLE = (0.88, 0.85, 0.78)      # whitish muzzle
+FUR = (0.17, 0.11, 0.07)        # very dark brown body
+FUR_TIP = (0.32, 0.23, 0.15)     # paler guard-hair tips
+HEAD = (0.70, 0.60, 0.43)        # grizzled grey-cream head and neck
+MUZZLE = (0.76, 0.68, 0.52)      # whitish muzzle
 FLIP = (0.10, 0.075, 0.06)       # hind flippers / paws
 NOSE = (0.05, 0.04, 0.04)
 WHISKER = (0.92, 0.90, 0.84)
@@ -43,8 +43,9 @@ def body_parts(b):
     # stocky, barrel body lying level in the water, deepest at the belly
     pts = [(0, -0.36, 0.035), (0, -0.28, 0.02), (0, -0.14, 0.0), (0, 0.02, -0.005),
            (0, 0.16, 0.0), (0, 0.27, 0.005), (0, 0.34, 0.01)]
-    rad = [0.105, 0.13, 0.148, 0.152, 0.14, 0.11, 0.075]
-    b.add(nh.tube(pts, rad, sides=22, scale_xy=(1.0, 0.86)), M_BODY)
+    # heavy, deep body (side photos on rocks: trunk length ~3.5 x depth)
+    rad = [0.112, 0.142, 0.165, 0.170, 0.156, 0.120, 0.078]
+    b.add(nh.tube(pts, rad, sides=26, scale_xy=(1.0, 0.94)), M_BODY)
     # thick neck lifting the head a little
     b.add(nh.tube([(0, -0.30, 0.03), (0, -0.40, 0.06), (0, -0.48, 0.09)], [0.118, 0.108, 0.095], sides=18,
                   scale_xy=(1.0, 0.92)), M_HEAD)
@@ -59,10 +60,11 @@ def body_parts(b):
         b.add(nh.uv_ellipsoid((sx * 0.065, -0.51, 0.085), (0.050, 0.06, 0.05), segments=14, rings=10), M_HEAD)  # cheeks
 
         # small forepaws tucked under the chest
-        sh = Vector((sx * 0.085, -0.27, -0.05))
-        wr = Vector((sx * 0.075, -0.36, -0.10))
+        # held folded against the chest when swimming prone (not dangling as legs)
+        sh = Vector((sx * 0.090, -0.26, -0.05))
+        wr = Vector((sx * 0.060, -0.33, -0.095))
         b.add(nh.tube([tuple(sh), tuple(sh.lerp(wr, 0.5)), tuple(wr)], [0.045, 0.034, 0.026], sides=12), M_BODY)
-        b.add(nh.uv_ellipsoid(tuple(wr + Vector((0, -0.015, -0.005))), (0.03, 0.032, 0.018), segments=12, rings=8), M_FLIP)
+        b.add(nh.uv_ellipsoid(tuple(wr + Vector((-sx * 0.006, -0.012, 0.004))), (0.032, 0.030, 0.017), segments=12, rings=8), M_FLIP)
 
         # hind legs: short thighs to big, flat, webbed flippers trailing back and splayed out
         hip = Vector((sx * 0.085, 0.20, -0.04))
@@ -138,23 +140,26 @@ def build():
     mb.add(fused)
     # dark nose pad on the front of the muzzle
     p, nrm = snap((0, Y_NOSE, 0.105))   # big, rounded-triangular nose pad
-    mb.add(nh.ellipsoid(tuple(p - nrm * 0.003), (0.030, 0.016, 0.021), subdivisions=3,
+    mb.add(nh.ellipsoid(tuple(p - nrm * 0.005), (0.029, 0.012, 0.019), subdivisions=3,
                         deform=lambda n: 1.0 - 0.18 * max(0.0, -n.z)), NOSE)
     for sx in (-1, 1):
         # small round dark eyes on the front of the face, looking forward, no heavy lid
-        p, nrm = snap((sx * 0.050, -0.60, 0.135))
-        nh.eye(mb, p, (nrm + Vector((0, -0.8, 0))).normalized(), 0.014, HEAD, iris=(0.03, 0.022, 0.018), lid=False,
-               socket=(0.30, 0.26, 0.22))
+        p, nrm = snap((sx * 0.063, -0.585, 0.135))
+        nh.eye(mb, p, (nrm + Vector((0, -0.8, 0))).normalized(), 0.0125, HEAD, iris=(0.03, 0.022, 0.018), lid=False,
+               socket=(0.50, 0.42, 0.30))
         # tiny rounded ears, low on the sides of the head
         p, nrm = snap((sx * 0.08, -0.49, 0.15))
         mb.add(nh.ellipsoid(tuple(p + nrm * 0.004), (0.012, 0.01, 0.014), subdivisions=2), (0.45, 0.40, 0.34))
         # thick white whiskers fanning out from the pads
-        for k in range(7):
-            u = k / 6.0
-            p, nrm = snap((sx * 0.05, -0.63 + 0.02 * u, 0.09 - 0.03 * u))
-            d = (nrm * 0.4 + Vector((sx * 0.9, 0.25 + 0.2 * u, 0.05 - 0.2 * u))).normalized()
-            mb.add(nh.tube([tuple(p - nrm * 0.002), tuple(p + d * 0.05), tuple(p + d * 0.09 + Vector((0, 0.01, -0.012)))],
-                           [0.0022, 0.0014, 0.0], sides=3), WHISKER)
+        # dense, bunched whiskers on the puffy pads, swept sideways, back and down (photos: ~20 a side)
+        for k in range(16):
+            u = (k % 4) / 3.0
+            w = (k // 4) / 3.0
+            p, nrm = snap((sx * (0.035 + 0.025 * w), -0.635 + 0.022 * w, 0.098 - 0.034 * u))
+            d = (nrm * 0.45 + Vector((sx * 0.75, 0.35 + 0.15 * w, -0.10 - 0.30 * u))).normalized()
+            ln = 0.045 + 0.025 * ((k * 7) % 5) / 4.0
+            mb.add(nh.tube([tuple(p - nrm * 0.002), tuple(p + d * ln * 0.55), tuple(p + d * ln + Vector((0, 0.006, -0.010)))],
+                           [0.0017, 0.0011, 0.0], sides=3), WHISKER)
     obj = mb.to_object("EnhydraLutris", roughness=0.55)
     corners = [Vector(c) for c in obj.bound_box]
     c = sum(corners, Vector()) / 8

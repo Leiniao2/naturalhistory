@@ -50,3 +50,15 @@
 
 ## Model log
 - 2026-12-14 face rework (nh_pal_quad opt-in face fields + species shaping): set eyes, broad cheeks, puffy whisker pads + whiskers, smoother skull roof (sculpt), small dark nose pad + nostrils, chisel incisors side by side, cupped round ears 0.14 -> 0.2. Face 1 -> 2. Tris 11.5k -> 16.0k.
+
+## Re-audit 2026-12-28 (model-iterate, 2 rounds)
+- Refs fetched: Commons Taeniolabis_NT_small.jpg (N. Tamura, side), Taeniolabis.jpg (head sketch, 3/4),
+  Taeniolabis_taoensis.jpg (skull, lateral + dorsal). Face analogue: beaver/capybara/marmot (blunt rodent-like face).
+- Old: a huge balloon head (head_len 0.31, width 0.58) merged with a thick neck into one front hump, long projecting
+  incisors, short thick tail, low body.
+- New: head 0.31->0.26 with width 0.58->0.43 and a slightly longer muzzle (0.45->0.50), cheeks 0.14->0.10, eye
+  0.075->0.085, neck slimmer and a little longer/raised (r 0.15->0.125), incisors 0.17->0.12, body raised (shoulder
+  0.42->0.46, hip 0.45->0.48; belly clearance/height 0.19->0.25), tail longer and thinner (0.45/0.042 -> 0.55/0.036)
+  as in the Tamura restoration.
+- Left: small cupped ears are builder shells (bake slightly dark); legs builder pillars.
+- LOD0 15971 -> 15652 tris. Unverified in-game.

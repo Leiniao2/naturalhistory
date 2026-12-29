@@ -49,7 +49,7 @@ def hippo_extra(b, L):
     c = s.coat
     # barrel and low belly
     # one long egg-shaped barrel from chest to rump (a separate rump ball left a groove across the back)
-    b.add(nh.ellipsoid((0, 0.02, L.axis_z(0) + gz * 0.06), (gy * 1.10, s.length * 0.86, gz * 1.03), subdivisions=4), c)
+    b.add(nh.ellipsoid((0, 0.02, L.axis_z(0) + gz * 0.06), (gy * 1.17, s.length * 0.86, gz * 1.05), subdivisions=4), c)  # barrel bulges mid-body (top view)
     b.add(nh.ellipsoid((0, L.yh - 0.06, L.zh + gz * 0.04), (gy * 1.02, 0.44, gz * 0.98), subdivisions=3), c)   # rump, blended
     # a smooth lofted back from the withers to the loins, high-res and slightly egg-shaped, that
     # bridges the joins of the barrel, rump and neck so the back is one line from the side and above
@@ -61,23 +61,23 @@ def hippo_extra(b, L):
     rot = Matrix((Vector((1, 0, 0)), L.F, L.U)).transposed()   # local x across, y along the head, z up the head
     # FACE (photo-matched, front and side). Head-local: t along the head, sd across, u up (all x head_len).
     # muzzle: broad, rounded-square block, its top a little below the eye line (a dip, the "stop", in front of the eyes)
-    b.add(nh.ellipsoid(L.h(0.84, 0, -0.08), (0.22, 0.17, 0.14), subdivisions=4, rotation=rot, deform=boxy(3.0)), c)
+    b.add(nh.ellipsoid(L.h(0.84, 0, -0.08), (0.25, 0.17, 0.14), subdivisions=4, rotation=rot, deform=boxy(3.0)), c)
     # bridge between the eyes and the muzzle: narrower, so the face pinches in behind the muzzle seen from the front/top
     b.add(nh.ellipsoid(L.h(0.58, 0, 0.02), (0.16, 0.17, 0.13), subdivisions=3, rotation=rot, deform=boxy(2.4)), c)
     # broad brow block carrying the eyes: the head is as wide at the eyes as at the muzzle
     b.add(nh.ellipsoid(L.h(0.34, 0, 0.16), (0.20, 0.15, 0.12), subdivisions=3, rotation=rot, deform=boxy(2.4)), c)
     for sx in (-1, 1):
         # upper-lip pads: the big rounded lobes at the lower corners of the muzzle, hanging below the mouth line
-        b.add(nh.ellipsoid(L.h(0.86, sx * 0.30, -0.24), (0.12, 0.18, 0.13), subdivisions=3, rotation=rot,
+        b.add(nh.ellipsoid(L.h(0.86, sx * 0.33, -0.24), (0.13, 0.18, 0.14), subdivisions=3, rotation=rot,
                            deform=boxy(2.2)), c)
-        b.add(nh.ellipsoid(L.h(0.66, sx * 0.30, -0.27), (0.11, 0.16, 0.12), subdivisions=3, rotation=rot), c)
+        b.add(nh.ellipsoid(L.h(0.66, sx * 0.32, -0.27), (0.12, 0.16, 0.13), subdivisions=3, rotation=rot), c)
         # nostril mounds: raised domes on top of the muzzle front, wide-set
         b.add(nh.ellipsoid(L.h(1.0, sx * 0.17, 0.15), (0.048, 0.055, 0.035), subdivisions=3, rotation=rot), c)
         # eye turrets: domes at the top corners of the skull, standing above the forehead
         b.add(nh.ellipsoid(L.h(0.36, sx * 0.28, 0.32), (0.062, 0.075, 0.055), subdivisions=3, rotation=rot), c)
         # ears: small, upright, rounded leaves behind the eyes, a little narrower-set than the eyes
         er = Matrix.Rotation(sx * 0.35, 3, L.F) @ rot
-        b.add(nh.ellipsoid(L.h(0.08, sx * 0.24, 0.42), (0.056, 0.028, 0.068), subdivisions=3, rotation=er), c)
+        b.add(nh.ellipsoid(L.h(0.08, sx * 0.25, 0.44), (0.068, 0.030, 0.085), subdivisions=3, rotation=er), c)
         b.add(nh.ellipsoid(L.h(0.30, sx * s.head_r[0] / HL * 0.75, -0.26), (0.14, 0.20, 0.17)), c)   # jowl
     b.add(nh.ellipsoid(L.h(0.60, 0, -0.36), (0.22, 0.32, 0.14), rotation=rot, deform=boxy(2.5)), c)   # deep lower jaw
     b.add(nh.ellipsoid(L.h(0.86, 0, -0.34), (0.17, 0.14, 0.11), rotation=rot, deform=boxy(2.5)), c)   # broad chin
@@ -150,12 +150,13 @@ SPEC = q.Spec(
     leg_r=(0.105, 0.115), leg_taper=0.85, foot="pillar", foot_r=1.0, stride=0.07,
     neck_len=0.14, neck_angle=-15, neck_r=(0.24, 0.26),
     head_len=0.56, head_r=(0.23, 0.21), snout_r=(0.17, 0.13), head_pitch=40, cranium=1.0, jaw=1.3,
-    eye_t=0.42, eye_u=0.80, eye_r=0.034,
+    eye_t=0.42, eye_u=0.84, eye_r=0.029,
     ears="none",
     tail_len=0.16, tail_r=0.04, tail_droop=0.85, tail_tuft=0.025,
-    coat=(0.42, 0.36, 0.37), dark=(0.30, 0.26, 0.28), pale=(0.70, 0.55, 0.52), countershade=0.5,
+    # grey-brown back over pinkish flanks and belly (iNat photos: dry skin grey, wet/belly flushed pink)
+    coat=(0.42, 0.35, 0.34), dark=(0.27, 0.23, 0.24), pale=(0.74, 0.52, 0.47), countershade=0.7,
     pattern=pink, extra=hippo_extra, extra_details=hippo_details,
-    shag=0.0, voxel=0.022, max_tris=7100,
+    shag=0.0, voxel=0.019, max_tris=7600,
 )
 
 if __name__ == "__main__":
