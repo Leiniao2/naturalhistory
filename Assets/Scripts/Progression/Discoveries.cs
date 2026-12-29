@@ -352,7 +352,8 @@ namespace NaturalHistory.Progression
 
         // ---------- Rewards ----------
 
-        private enum Gift { Points, Item, Heal, Join, Feast, SecondWind, Fertile, Mimic, Tracks }
+        private const int SurveyReach = 5, SurveyRadius = 2; // how far from the find the patch lies, and its size
+        private enum Gift { Points, Item, Heal, Join, Feast, SecondWind, Fertile, Mimic, Survey }
 
         // linnaean_catalogue doubles what a new animal species brings, huttons_unconformity what new
         // ground does (a terrain, a landform): two gifts instead of one
@@ -379,8 +380,8 @@ namespace NaturalHistory.Progression
             var weights = d.kind switch
             {
                 // a group joining you is rare (one find in a dozen or so): the animal is more often
-                // learnt from or tracked
-                Kind.Animal => new[] { (Gift.Points, 3), (Gift.Mimic, 2), (Gift.Tracks, 2), (Gift.Item, 2), (Gift.Feast, 1), (Gift.SecondWind, 1), (Gift.Join, 1) },
+                // learnt from or surveyed round the find
+                Kind.Animal => new[] { (Gift.Points, 3), (Gift.Mimic, 2), (Gift.Survey, 2), (Gift.Item, 2), (Gift.Feast, 1), (Gift.SecondWind, 1), (Gift.Join, 1) },
 
                 Kind.Plant  => new[] { (Gift.Points, 2), (Gift.Feast, 3), (Gift.Heal, 2), (Gift.Item, 1) },
                 Kind.Rival  => new[] { (Gift.Points, 3), (Gift.Item, 2), (Gift.SecondWind, 1) },
@@ -469,17 +470,16 @@ namespace NaturalHistory.Progression
                     progression.AddPoints(0); // the trees and panels refresh
                     return Loc.F("Your {0} learns from the {1}: it gains {2}", Loc.T(def.commonName), Loc.T(model.commonName), Loc.T(node.displayName));
                 }
-                case Gift.Tracks:
+                case Gift.Survey:
                 {
-                    // the ground round every other group of the species, wherever it is, explored
-                    var model = d.species == null ? null : GameDataLoader.GetSpecies(d.species);
-                    if (model == null) return null;
-                    var others = colonies.Groups.Where(g => g != null && g.Cell != null && g.Definition == model && g.Cell != d.cell).ToList();
-                    int places = 0;
-                    foreach (var g in others)
-                        if (FogOfWar.Reveal(HexGrid.Instance.GetCellsInRange(g.Cell, 1), g.Layer)) places++;
-                    return places == 0 ? null : Loc.F(places == 1 ? "On the {0}'s tracks: {1} more place where it lives is on your map" : "On the {0}'s tracks: {1} more places where it lives are on your map",
-                                                       Loc.T(model.commonName), places);
+                    // the lie of the land round the find: an unexplored patch near it, in its layer, explored
+                    var grid = HexGrid.Instance;
+                    if (grid == null || d.cell == null) return null;
+                    var spots = grid.GetCellsInRange(d.cell, SurveyReach).Where(c => c != null && !FogOfWar.Explored(human, c, d.layer)).ToList();
+                    if (spots.Count == 0) return null;
+                    var centre = spots[rng.Next(spots.Count)];
+                    return FogOfWar.Reveal(grid.GetCellsInRange(centre, SurveyRadius), d.layer)
+                        ? Loc.T("A lookout over the land round it: a new patch of the map is yours") : null;
                 }
                 case Gift.Feast:
                 {

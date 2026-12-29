@@ -48899,6 +48899,10 @@
   {
    "k": "{0}: the most animals and territory when the Quaternary ends ({1} animals + {2} tiles = {3})",
    "v": "{0}：第四纪结束时动物数量与领土之和最高（{1} 只动物 + {2} 格领土 = {3}）"
+  },
+  {
+   "k": "A lookout over the land round it: a new patch of the map is yours",
+   "v": "俯瞰周边的土地：地图上多了一片新区域"
   }
  ]
 }
