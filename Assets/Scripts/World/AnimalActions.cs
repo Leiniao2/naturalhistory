@@ -582,6 +582,11 @@ namespace NaturalHistory.World
             bool threatened = foes.Any(f => Size(f) >= Size(g) || Combat.IsPredation(f, g));
             foreach (var a in Of(g))
             {
+                if (a.id == Stoop && g.Layer != MapLayer.Sky)
+                {
+                    if (rng.NextDouble() < 0.5 && StoopFromBelow(g, a, rng)) return true;
+                    continue;
+                }
                 if (a.id is DeathRoll or Ballooning or Stampede || Blocker(g, a) != null) continue;
                 bool worth = a.id switch
                 {
@@ -611,6 +616,30 @@ namespace NaturalHistory.World
                 if (Use(g, a, target, out _)) return true;
             }
             return false;
+        }
+
+        // A wild or AI flier on the ground with prey below in reach: it takes off into the sky, stoops on
+        // the prey and comes back down to its own layer (the AI doesn't otherwise change layers). Taking
+        // off costs an action, as for a player; coming back down is free.
+        private static bool StoopFromBelow(ColonyGroup g, ActionDefinition a, System.Random rng)
+        {
+            var colonies = SpeciesColonies.Instance;
+            var grid = HexGrid.Instance;
+            if (colonies == null || grid == null || g.LayerAbove != MapLayer.Sky || !g.CanStrike) return false;
+            if (g.Owner != null && g.ActionsLeft < 2) return false; // one to take off, one to stoop
+            // prey on the surface in reach from the sky over this tile
+            var tiles = grid.GetCellsInRange(g.Cell, Mathf.Max(1, a.range)).Append(g.Cell).Distinct();
+            if (!tiles.Any(t => !Ink.HidesFrom(t, g) && SurfaceFoe(g, t, false) is ColonyGroup o && o != g)) return false;
+            var home = g.Layer;
+            if (!colonies.Shift(g, MapLayer.Sky, free: g.Owner == null)) return false;
+            bool used = false;
+            if (Blocker(g, a) == null)
+            {
+                var targets = Targets(g, a);
+                if (targets.Count > 0) used = Use(g, a, targets[rng.Next(targets.Count)], out _);
+            }
+            if (g.Cell != null && g.Layer == MapLayer.Sky) colonies.Shift(g, home, free: true);
+            return used;
         }
 
         // ---------- Helpers ----------
