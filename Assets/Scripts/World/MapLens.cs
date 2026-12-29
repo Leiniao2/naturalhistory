@@ -334,40 +334,5 @@ namespace NaturalHistory.World
             Note = shown == 0 ? Loc.T("No item it can acquire next asks for a particular place")
                               : Loc.F("{0}: where it can get on with its next items", Loc.T(group.Definition.commonName ?? group.Definition.id));
         }
-
-        // ---------- Tasks ----------
-
-        // a colour for each item, as many items as there are colours
-        private static readonly Color[] TaskColors =
-        {
-            new(0.95f, 0.75f, 0.20f), new(0.35f, 0.75f, 0.95f), new(0.90f, 0.40f, 0.70f), new(0.45f, 0.85f, 0.45f),
-            new(0.95f, 0.50f, 0.25f), new(0.65f, 0.55f, 0.95f), new(0.30f, 0.85f, 0.80f), new(0.85f, 0.85f, 0.85f),
-        };
-
-        private static void Tasks(HexGrid grid)
-        {
-            var group = Selected;
-            if (group == null) { Note = Loc.T("Select one of your animals"); return; }
-            var spots = Progression.TreeTasks.Spots(group);
-            var cells = Explored(grid).Where(c => c == group.Cell || group.CanEnter(c)).ToList();
-            int shown = 0;
-            foreach (var (node, where) in spots)
-            {
-                if (shown >= TaskColors.Length) break;
-                var color = TaskColors[shown];
-                bool any = false;
-                foreach (var cell in cells)
-                {
-                    if (colors.ContainsKey(cell) || !where(cell)) continue;
-                    colors[cell] = color;
-                    any = true;
-                }
-                if (!any) continue;
-                legend.Add(new Key(color, Loc.T(node.displayName) + ": " + Progression.TreeTasks.Goal(node, group.Definition, group.Owner.Index)));
-                shown++;
-            }
-            Note = shown == 0 ? Loc.T("No item it can acquire next asks for a particular place")
-                              : Loc.F("{0}: where it can get on with its next items", Loc.T(group.Definition.commonName ?? group.Definition.id));
-        }
     }
 }
