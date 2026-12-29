@@ -16,7 +16,7 @@ namespace NaturalHistory.World
     //              share it would heal a turn written on each tile (TerritoryManager.FoundBlocker)
     //   Survive    what the selected animal would get on each tile it can go to, as the move badge shows it:
     //              a leaf for whether it finds food there (Diets.StarvingAt), a face for its upkeep (Upkeep.At).
-    //              Only while one of your animals is selected, and on by default then
+    //              Shows nothing until one of your animals is selected
     //   Tasks      where the selected animal can get on with the tasks of the items it can acquire next
     //              (Progression.TreeTasks.Spots), a colour for each item
     public enum Lens { None, Terrain, Landform, Center, Survive, Tasks }
@@ -38,9 +38,6 @@ namespace NaturalHistory.World
 
         // Whether the lens is about one animal: it shows nothing until one of yours is selected
         public static bool NeedsAnimal => Current is Lens.Survive or Lens.Tasks;
-
-        // Whether one of your animals is selected: the Survive filter is offered only then
-        public static bool HasAnimal => Selected != null;
 
         // One line of the legend under the minimap
         public readonly struct Key
@@ -74,21 +71,13 @@ namespace NaturalHistory.World
         private static HexCell shownCell;
         private static int shownTurn = -1;
         private static MapLayer shownLayer;
-        private static bool hooked, hadAnimal;
+        private static bool hooked;
 
         // Called every frame (GameMenus via MiniMap): works the colours out again when what they
         // depend on has changed
         public static void Update()
         {
             var group = Selected;
-            if ((group != null) != hadAnimal)
-            {
-                // an animal of yours is selected or not any more: Survive comes on with the first, goes with the last
-                hadAnimal = group != null;
-                if (hadAnimal && Current == Lens.None) { Set(Lens.Survive); return; }
-                if (!hadAnimal && Current == Lens.Survive) { Set(Lens.None); return; }
-                Refresh(); // the button
-            }
             if (Current == Lens.None) return;
             Hook();
             int turn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;

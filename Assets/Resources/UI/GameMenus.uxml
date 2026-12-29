@@ -58,7 +58,7 @@
                 <ui:Button name="lens-terrain" class="hud-button lens-button" text="Terrain@@map filter" />
                 <ui:Button name="lens-landform" class="hud-button lens-button" text="Landforms@@map filter" />
                 <ui:Button name="lens-center" class="hud-button lens-button" text="Centers@@map filter" />
-                <ui:Button name="lens-survive" class="hud-button lens-button" style="display: none;" text="Survive@@map filter" />
+                <ui:Button name="lens-survive" class="hud-button lens-button" text="Survive@@map filter" />
                 <ui:Button name="lens-tasks" class="hud-button lens-button" text="Tasks@@map filter" />
             </ui:VisualElement>
             <ui:VisualElement name="minimap" class="minimap" />

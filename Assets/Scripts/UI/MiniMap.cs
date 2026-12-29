@@ -87,8 +87,6 @@ namespace NaturalHistory.UI
         {
             dirty = true;
             foreach (var (lens, button) in lensButtons) button.EnableInClassList("selected", lens == MapLens.Current);
-            if (lensButtons.TryGetValue(Lens.Survive, out var survive))
-                survive.style.display = MapLens.HasAnimal ? DisplayStyle.Flex : DisplayStyle.None; // only with one of your animals selected
             if (legend == null) return;
             legend.Clear();
             legend.EnableInClassList("hidden", MapLens.Current == Lens.None);
