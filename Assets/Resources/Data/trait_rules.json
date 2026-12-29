@@ -7592,6 +7592,57 @@
    "tags": [
     "Fish"
    ]
+  },
+  {
+   "item": "cnidocytes",
+   "tags": [
+    "Cnidarian"
+   ]
+  },
+  {
+   "item": "shell",
+   "tags": [
+    "Mollusc",
+    "Brachiopod",
+    "Turtle"
+   ]
+  },
+  {
+   "item": "thick_hide",
+   "tags": [
+    "Mammal",
+    "Sauropod"
+   ]
+  },
+  {
+   "item": "venomous_spines",
+   "tags": [
+    "Fish",
+    "Echinoderm"
+   ]
+  },
+  {
+   "item": "talons",
+   "tags": [
+    "Bird",
+    "Theropod"
+   ]
+  },
+  {
+   "item": "acute_vision",
+   "tags": [
+    "Bird",
+    "Arthropod",
+    "Marine reptile",
+    "Mammal",
+    "Squamate"
+   ]
+  },
+  {
+   "item": "crushing_jaws",
+   "tags": [
+    "Jawed"
+   ]
   }
  ],
  "behaviors": [
@@ -8794,6 +8845,28 @@
     "Vertebrate",
     "Insect"
    ]
+  },
+  {
+   "item": "constriction",
+   "tags": [
+    "Squamate"
+   ]
+  },
+  {
+   "item": "blood_feeding",
+   "tags": [
+    "Insect",
+    "Chelicerate",
+    "Worm"
+   ]
+  },
+  {
+   "item": "puffing_up",
+   "tags": [
+    "Amphibian",
+    "Bony fish",
+    "Squamate"
+   ]
   }
  ],
  "innate": [
@@ -8922,7 +8995,8 @@
   {
    "key": "Bivalve",
    "functions": [
-    "filter_apparatus"
+    "filter_apparatus",
+    "shell"
    ],
    "behaviors": []
   },
@@ -8945,7 +9019,6 @@
   {
    "key": "Cnidarian",
    "functions": [
-    "venom_glands",
     "budding"
    ],
    "behaviors": []
@@ -8974,7 +9047,8 @@
    "key": "Brachiopod",
    "functions": [
     "filter_apparatus",
-    "planktonic_larvae"
+    "planktonic_larvae",
+    "shell"
    ],
    "behaviors": [
     "settling"
@@ -9167,7 +9241,8 @@
    "key": "Turtle",
    "functions": [
     "beak",
-    "osteoderms"
+    "osteoderms",
+    "shell"
    ],
    "behaviors": []
   },
@@ -9718,6 +9793,7 @@
   {
    "key": "Stony coral",
    "functions": [
+    "cnidocytes",
     "colonial_living"
    ],
    "behaviors": [
@@ -9728,6 +9804,7 @@
   {
    "key": "Tabulate coral",
    "functions": [
+    "cnidocytes",
     "colonial_living"
    ],
    "behaviors": [
@@ -9736,7 +9813,9 @@
   },
   {
    "key": "Rugose coral",
-   "functions": [],
+   "functions": [
+    "cnidocytes"
+   ],
    "behaviors": [
     "reef_building"
    ]
@@ -9751,6 +9830,7 @@
   {
    "key": "Siphonophore",
    "functions": [
+    "cnidocytes",
     "colonial_living"
    ],
    "behaviors": []
@@ -9912,6 +9992,125 @@
    "behaviors": [
     "ambush_hunting"
    ]
+  },
+  {
+   "key": "Jellyfish",
+   "functions": [
+    "cnidocytes"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Sea anemone",
+   "functions": [
+    "cnidocytes"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Coral",
+   "functions": [
+    "cnidocytes"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Octocoral",
+   "functions": [
+    "cnidocytes"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Early cnidarian",
+   "functions": [
+    "cnidocytes"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Stem anthozoan",
+   "functions": [
+    "cnidocytes"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Sea snail",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Land snail",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Freshwater snail",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Abalone",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Pteropod",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Nautiloid cephalopod",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Ammonoid",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Heteromorph ammonite",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Bactritid",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Early cephalopod",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Stem mollusc",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
   }
  ],
  "geneInnate": [
@@ -9919,6 +10118,7 @@
    "gene": "toxin_production",
    "min": 0.6,
    "functions": [
+    "cnidocytes",
     "venom_glands",
     "toxic_skin"
    ],
@@ -10639,6 +10839,36 @@
    "item": "book_lungs",
    "tags": [
     "land"
+   ]
+  },
+  {
+   "item": "thick_hide",
+   "tags": [
+    "big"
+   ]
+  },
+  {
+   "item": "venomous_spines",
+   "tags": [
+    "water"
+   ]
+  },
+  {
+   "item": "talons",
+   "tags": [
+    "hunter"
+   ]
+  },
+  {
+   "item": "acute_vision",
+   "tags": [
+    "moves"
+   ]
+  },
+  {
+   "item": "crushing_jaws",
+   "tags": [
+    "hunter"
    ]
   }
  ],
@@ -11610,6 +11840,12 @@
    "item": "autotomy",
    "tags": [
     "light"
+   ]
+  },
+  {
+   "item": "constriction",
+   "tags": [
+    "hunter"
    ]
   }
  ],
@@ -20169,7 +20405,7 @@
   {
    "species": "brain_coral",
    "functions": [
-    "venom_glands"
+    "cnidocytes"
    ],
    "behaviors": []
   },
@@ -20368,7 +20604,9 @@
    "functions": [
     "venom_glands"
    ],
-   "behaviors": []
+   "behaviors": [
+    "blood_feeding"
+   ]
   },
   {
    "species": "diadectes_sideropelicus",
@@ -21085,7 +21323,7 @@
   {
    "species": "staghorn_coral",
    "functions": [
-    "venom_glands"
+    "cnidocytes"
    ],
    "behaviors": []
   },
@@ -21115,7 +21353,7 @@
   {
    "species": "table_coral",
    "functions": [
-    "venom_glands"
+    "cnidocytes"
    ],
    "behaviors": []
   },
@@ -21966,6 +22204,13 @@
    ]
   },
   {
+   "species": "arothron_hispidus",
+   "functions": [
+    "toxic_skin"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "arsinoitherium_zitteli",
    "functions": [
     "horns",
@@ -22347,9 +22592,9 @@
    "species": "brain_coral",
    "functions": [
     "broadcast_spawning",
+    "cnidocytes",
     "nerve_net",
-    "planktonic_larvae",
-    "venom_glands"
+    "planktonic_larvae"
    ],
    "behaviors": [
     "overgrowth_fights"
@@ -24312,8 +24557,8 @@
   {
    "species": "favosites_gothlandicus",
    "functions": [
-    "nerve_net",
-    "venom_glands"
+    "cnidocytes",
+    "nerve_net"
    ],
    "behaviors": []
   },
@@ -24790,17 +25035,17 @@
   {
    "species": "halysites_catenularia",
    "functions": [
-    "nerve_net",
-    "venom_glands"
+    "cnidocytes",
+    "nerve_net"
    ],
    "behaviors": []
   },
   {
    "species": "halysites_priscus",
    "functions": [
+    "cnidocytes",
     "filter_apparatus",
-    "nerve_net",
-    "venom_glands"
+    "nerve_net"
    ],
    "behaviors": []
   },
@@ -25714,9 +25959,9 @@
    "species": "lithostrotion_vorticale",
    "functions": [
     "blind_gut",
+    "cnidocytes",
     "colonial_living",
-    "nerve_net",
-    "venom_glands"
+    "nerve_net"
    ],
    "behaviors": []
   },
@@ -26406,9 +26651,9 @@
   {
    "species": "moorowipora_chamberensis",
    "functions": [
+    "cnidocytes",
     "colonial_living",
-    "nerve_net",
-    "venom_glands"
+    "nerve_net"
    ],
    "behaviors": []
   },
@@ -28432,10 +28677,10 @@
    "species": "staghorn_coral",
    "functions": [
     "broadcast_spawning",
+    "cnidocytes",
     "nerve_net",
     "planktonic_larvae",
-    "regeneration_node",
-    "venom_glands"
+    "regeneration_node"
    ],
    "behaviors": [
     "overgrowth_fights"
@@ -28488,8 +28733,8 @@
   {
    "species": "streptelasma_corniculum",
    "functions": [
-    "nerve_net",
-    "venom_glands"
+    "cnidocytes",
+    "nerve_net"
    ],
    "behaviors": []
   },
@@ -28599,6 +28844,13 @@
    "behaviors": []
   },
   {
+   "species": "synchiropus_splendidus",
+   "functions": [
+    "toxic_skin"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "synthetoceras_tricornatus",
    "functions": [
     "horns"
@@ -28619,9 +28871,9 @@
    "species": "table_coral",
    "functions": [
     "broadcast_spawning",
+    "cnidocytes",
     "nerve_net",
-    "planktonic_larvae",
-    "venom_glands"
+    "planktonic_larvae"
    ],
    "behaviors": [
     "overgrowth_fights"
@@ -29567,6 +29819,13 @@
  ],
  "speciesInnateRemove": [
   {
+   "species": "acanthaster_planci",
+   "functions": [
+    "venom_glands"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "acanthodes_bronni",
    "functions": [
     "claspers"
@@ -29784,6 +30043,13 @@
     "egg_guarding",
     "nest_defence"
    ]
+  },
+  {
+   "species": "arothron_hispidus",
+   "functions": [
+    "venom_glands"
+   ],
+   "behaviors": []
   },
   {
    "species": "arsinoitherium_zitteli",
@@ -30583,6 +30849,13 @@
    "behaviors": []
   },
   {
+   "species": "ischyodus_egertoni",
+   "functions": [
+    "venom_glands"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "isotelus_gigas",
    "functions": [
     "book_gills"
@@ -31033,6 +31306,13 @@
    "behaviors": []
   },
   {
+   "species": "odontogriphus_omalus",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "olenoides_serratus",
    "functions": [
     "book_gills"
@@ -31377,6 +31657,13 @@
    "behaviors": []
   },
   {
+   "species": "pterois_volitans",
+   "functions": [
+    "venom_glands"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "purgatorius_unio",
    "functions": [
     "prefrontal_cortex"
@@ -31590,6 +31877,20 @@
     "biparental_care",
     "pair_bonds"
    ]
+  },
+  {
+   "species": "synanceia_verrucosa",
+   "functions": [
+    "venom_glands"
+   ],
+   "behaviors": []
+  },
+  {
+   "species": "synchiropus_splendidus",
+   "functions": [
+    "venom_glands"
+   ],
+   "behaviors": []
   },
   {
    "species": "taenia_saginata",
@@ -31815,6 +32116,13 @@
    ]
   },
   {
+   "species": "wiwaxia_corrugata",
+   "functions": [
+    "shell"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "woolly_mammoth",
    "functions": [
     "sweat_glands"
@@ -31875,6 +32183,7 @@
   {
    "group": "Abalone",
    "functions": [
+    "shell",
     "haemocyanin",
     "planktonic_larvae",
     "chemoreceptors",
@@ -32034,6 +32343,7 @@
   {
    "group": "Ammonoid",
    "functions": [
+    "shell",
     "beak",
     "planktonic_larvae",
     "spines",
@@ -32509,7 +32819,8 @@
     "pallium",
     "pattern_receptors",
     "raised_metabolism",
-    "urea_cycle"
+    "urea_cycle",
+    "thick_hide"
    ],
    "behaviors": [
     "plant_feeding",
@@ -32581,6 +32892,7 @@
   {
    "group": "Bactritid",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "chemoreceptors",
     "ammonia_excretion",
@@ -32786,7 +33098,8 @@
     "pallium",
     "pattern_receptors",
     "raised_metabolism",
-    "urea_cycle"
+    "urea_cycle",
+    "crushing_jaws"
    ],
    "behaviors": [
     "ambush_hunting",
@@ -33085,6 +33398,7 @@
     "pattern_receptors"
    ],
    "behaviors": [
+    "constriction",
     "ambush_hunting",
     "active_predation",
     "hiding",
@@ -33236,6 +33550,7 @@
   {
    "group": "Brontothere",
    "functions": [
+    "thick_hide",
     "horns",
     "hindgut_fermentation",
     "live_birth",
@@ -33508,7 +33823,7 @@
    "functions": [
     "chemoreceptors",
     "spines",
-    "venom_glands",
+    "venomous_spines",
     "electroreceptors",
     "dermal_armour",
     "labyrinth_organ",
@@ -33608,7 +33923,8 @@
     "neurosecretory_cells",
     "pallium",
     "pattern_receptors",
-    "structural_colour"
+    "structural_colour",
+    "acute_vision"
    ],
    "behaviors": [
     "colour_signals",
@@ -33646,7 +33962,7 @@
    "group": "Chimaera",
    "functions": [
     "spines",
-    "venom_glands",
+    "venomous_spines",
     "egg_cases",
     "antimicrobial_peptides",
     "chemoreceptors",
@@ -34024,6 +34340,7 @@
   {
    "group": "Coral",
    "functions": [
+    "cnidocytes",
     "colonial_living",
     "planktonic_larvae",
     "hermaphroditism",
@@ -34180,7 +34497,8 @@
     "pallium",
     "maternal_antibodies",
     "coronary_arteries",
-    "ammonia_excretion"
+    "ammonia_excretion",
+    "crushing_jaws"
    ],
    "behaviors": [
     "nest_defence",
@@ -34217,7 +34535,8 @@
     "chemoreceptors",
     "pallium",
     "maternal_antibodies",
-    "coronary_arteries"
+    "coronary_arteries",
+    "crushing_jaws"
    ],
    "behaviors": [
     "active_predation",
@@ -34372,7 +34691,8 @@
     "melanisation",
     "uric_acid",
     "pulsing_vessel",
-    "accessory_hearts"
+    "accessory_hearts",
+    "acute_vision"
    ],
    "behaviors": [
     "active_predation",
@@ -34540,7 +34860,8 @@
     "pallium",
     "coronary_arteries",
     "urea_cycle",
-    "large_brain"
+    "large_brain",
+    "thick_hide"
    ],
    "behaviors": [
     "plant_feeding",
@@ -34643,7 +34964,8 @@
     "uric_acid",
     "pulsing_vessel",
     "accessory_hearts",
-    "internal_fertilisation"
+    "internal_fertilisation",
+    "acute_vision"
    ],
    "behaviors": [
     "pursuit_hunting",
@@ -34710,6 +35032,7 @@
   {
    "group": "Eagle",
    "functions": [
+    "talons",
     "bipedal_gait",
     "neurosecretory_cells",
     "insulin_signalling",
@@ -34725,7 +35048,8 @@
     "turbinates",
     "fever",
     "large_brain",
-    "germinal_centres"
+    "germinal_centres",
+    "acute_vision"
    ],
    "behaviors": [
     "active_predation",
@@ -34805,6 +35129,7 @@
   {
    "group": "Early bivalve",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "neurosecretory_cells",
     "insulin_signalling",
@@ -34849,6 +35174,7 @@
   {
    "group": "Early cephalopod",
    "functions": [
+    "shell",
     "chemoreceptors",
     "neurosecretory_cells",
     "insulin_signalling",
@@ -34864,6 +35190,7 @@
   {
    "group": "Early cnidarian",
    "functions": [
+    "cnidocytes",
     "planktonic_larvae",
     "colonial_living",
     "osmoconformity",
@@ -35184,7 +35511,8 @@
     "ambush_hunting",
     "active_predation",
     "burrowing_escape",
-    "hiding"
+    "hiding",
+    "constriction"
    ]
   },
   {
@@ -35283,7 +35611,8 @@
     "insulin_signalling",
     "antimicrobial_peptides",
     "pattern_receptors",
-    "complement"
+    "complement",
+    "venomous_spines"
    ],
    "behaviors": [
     "plant_feeding",
@@ -35447,7 +35776,8 @@
     "pallium",
     "coronary_arteries",
     "urea_cycle",
-    "large_brain"
+    "large_brain",
+    "thick_hide"
    ],
    "behaviors": [
     "plant_feeding",
@@ -35501,7 +35831,8 @@
     "pallium",
     "coronary_arteries",
     "urea_cycle",
-    "large_brain"
+    "large_brain",
+    "crushing_jaws"
    ],
    "behaviors": [
     "omnivory_node",
@@ -35581,7 +35912,6 @@
    "group": "Eurypterid",
    "functions": [
     "spines",
-    "tail_weapons",
     "neurosecretory_cells",
     "insulin_signalling",
     "antimicrobial_peptides",
@@ -35674,6 +36004,7 @@
   {
    "group": "Falcon",
    "functions": [
+    "talons",
     "bipedal_gait",
     "neurosecretory_cells",
     "insulin_signalling",
@@ -35689,7 +36020,8 @@
     "turbinates",
     "fever",
     "large_brain",
-    "germinal_centres"
+    "germinal_centres",
+    "acute_vision"
    ],
    "behaviors": [
     "pursuit_hunting",
@@ -35707,6 +36039,7 @@
   {
    "group": "File clam",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "neurosecretory_cells",
     "insulin_signalling",
@@ -35808,6 +36141,7 @@
     "internal_fertilisation"
    ],
    "behaviors": [
+    "blood_feeding",
     "startle_escape",
     "light_following",
     "silk_shelters"
@@ -35868,7 +36202,8 @@
     "sleep",
     "light_following",
     "active_predation",
-    "plant_feeding"
+    "plant_feeding",
+    "blood_feeding"
    ]
   },
   {
@@ -35942,6 +36277,7 @@
   {
    "group": "Freshwater mussel",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "open_circulation",
     "ammonia_excretion",
@@ -35962,6 +36298,7 @@
   {
    "group": "Freshwater snail",
    "functions": [
+    "shell",
     "warning_colours",
     "aestivation",
     "haemocyanin",
@@ -36127,6 +36464,7 @@
   {
    "group": "Giant clam",
    "functions": [
+    "shell",
     "hermaphroditism",
     "planktonic_larvae",
     "open_circulation",
@@ -36431,7 +36769,8 @@
     "internal_fertilisation",
     "melanisation",
     "neurosecretory_cells",
-    "pattern_receptors"
+    "pattern_receptors",
+    "acute_vision"
    ],
    "behaviors": [
     "active_predation",
@@ -36503,6 +36842,7 @@
     "tracheae"
    ],
    "behaviors": [
+    "blood_feeding",
     "ambush_hunting",
     "pheromones",
     "egg_sites",
@@ -36557,6 +36897,7 @@
   {
    "group": "Heterodont clam",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "open_circulation",
     "ammonia_excretion",
@@ -36581,6 +36922,7 @@
   {
    "group": "Heteromorph ammonite",
    "functions": [
+    "shell",
     "beak",
     "planktonic_larvae",
     "ammonia_excretion",
@@ -36598,6 +36940,7 @@
   {
    "group": "Hippopotamid",
    "functions": [
+    "thick_hide",
     "diving_reflex",
     "tusks",
     "antimicrobial_peptides",
@@ -36654,7 +36997,7 @@
    "functions": [
     "egg_cases",
     "spines",
-    "venom_glands",
+    "venomous_spines",
     "antimicrobial_peptides",
     "chemoreceptors",
     "complement",
@@ -36715,6 +37058,7 @@
     "urea_cycle"
    ],
    "behaviors": [
+    "puffing_up",
     "ambush_hunting",
     "mucus_cocoon",
     "burrowing_escape",
@@ -36849,6 +37193,7 @@
   {
    "group": "Hyena",
    "functions": [
+    "crushing_jaws",
     "antimicrobial_peptides",
     "chemoreceptors",
     "complement",
@@ -36877,6 +37222,7 @@
   {
    "group": "Hyolith",
    "functions": [
+    "shell",
     "ammonia_excretion",
     "antimicrobial_peptides",
     "insulin_signalling",
@@ -36930,7 +37276,8 @@
     "insulin_signalling",
     "internal_fertilisation",
     "neurosecretory_cells",
-    "pattern_receptors"
+    "pattern_receptors",
+    "acute_vision"
    ],
    "behaviors": [
     "pursuit_hunting",
@@ -36956,6 +37303,7 @@
   {
    "group": "Inoceramid",
    "functions": [
+    "shell",
     "ammonia_excretion",
     "antimicrobial_peptides",
     "encapsulation",
@@ -36987,6 +37335,7 @@
   {
    "group": "Jellyfish",
    "functions": [
+    "cnidocytes",
     "planktonic_larvae",
     "regeneration_node",
     "bioluminescence",
@@ -37066,6 +37415,7 @@
   {
    "group": "Kingfisher",
    "functions": [
+    "acute_vision",
     "structural_colour",
     "antimicrobial_peptides",
     "chemoreceptors",
@@ -37291,6 +37641,7 @@
   {
    "group": "Land snail",
    "functions": [
+    "shell",
     "hermaphroditism",
     "aestivation",
     "lungs",
@@ -37325,6 +37676,7 @@
     "pattern_receptors"
    ],
    "behaviors": [
+    "blood_feeding",
     "ambush_hunting",
     "active_predation",
     "egg_guarding",
@@ -37397,6 +37749,7 @@
   {
    "group": "Lingulid brachiopod",
    "functions": [
+    "shell",
     "ammonia_excretion",
     "antimicrobial_peptides",
     "insulin_signalling",
@@ -37487,7 +37840,8 @@
     "plant_feeding",
     "threat_display",
     "scavenging",
-    "daily_rhythm"
+    "daily_rhythm",
+    "puffing_up"
    ]
   },
   {
@@ -37599,6 +37953,7 @@
     "uric_acid"
    ],
    "behaviors": [
+    "blood_feeding",
     "egg_sites",
     "hiding"
    ]
@@ -37644,7 +37999,8 @@
     "inflammation",
     "insulin_signalling",
     "neurosecretory_cells",
-    "pattern_receptors"
+    "pattern_receptors",
+    "crushing_jaws"
    ],
    "behaviors": [
     "active_predation",
@@ -37690,6 +38046,7 @@
     "coronary_arteries"
    ],
    "behaviors": [
+    "constriction",
     "ambush_hunting",
     "active_predation",
     "hiding",
@@ -37727,7 +38084,8 @@
     "accessory_hearts",
     "blood_clotting",
     "uric_acid",
-    "regeneration_node"
+    "regeneration_node",
+    "acute_vision"
    ],
    "behaviors": [
     "ambush_hunting",
@@ -37993,7 +38351,8 @@
     "egg_sites",
     "nocturnal_refuge",
     "hiding",
-    "ballooning"
+    "ballooning",
+    "blood_feeding"
    ]
   },
   {
@@ -38117,6 +38476,7 @@
   {
    "group": "Mosasaur",
    "functions": [
+    "crushing_jaws",
     "tail_fin",
     "tooth_replacement",
     "countershading",
@@ -38210,6 +38570,7 @@
   {
    "group": "Mussel",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "open_circulation",
     "chemoreceptors",
@@ -38250,7 +38611,8 @@
     "large_brain",
     "raised_metabolism",
     "urea_cycle",
-    "live_birth"
+    "live_birth",
+    "crushing_jaws"
    ],
    "behaviors": [
     "active_predation",
@@ -38325,6 +38687,7 @@
   {
    "group": "Nautiloid cephalopod",
    "functions": [
+    "shell",
     "beak",
     "chemoreceptors",
     "spermatophores",
@@ -38417,7 +38780,8 @@
     "yolky_eggs",
     "fever",
     "maternal_antibodies",
-    "germinal_centres"
+    "germinal_centres",
+    "acute_vision"
    ],
    "behaviors": [
     "scavenging",
@@ -38573,6 +38937,7 @@
   {
    "group": "Octocoral",
    "functions": [
+    "cnidocytes",
     "colonial_living",
     "planktonic_larvae",
     "bioluminescence",
@@ -38649,7 +39014,8 @@
     "yolky_eggs",
     "fever",
     "maternal_antibodies",
-    "germinal_centres"
+    "germinal_centres",
+    "acute_vision"
    ],
    "behaviors": [
     "scavenging",
@@ -38786,6 +39152,7 @@
   {
    "group": "Orthide brachiopod",
    "functions": [
+    "shell",
     "coelom",
     "osmoconformity",
     "ammonia_excretion"
@@ -38864,6 +39231,7 @@
   {
    "group": "Owl",
    "functions": [
+    "talons",
     "countercurrent_exchange",
     "mimicry",
     "chemoreceptors",
@@ -38884,7 +39252,8 @@
     "yolky_eggs",
     "fever",
     "maternal_antibodies",
-    "germinal_centres"
+    "germinal_centres",
+    "acute_vision"
    ],
    "behaviors": [
     "active_predation",
@@ -38928,6 +39297,7 @@
   {
    "group": "Oyster",
    "functions": [
+    "shell",
     "hermaphroditism",
     "planktonic_larvae",
     "open_circulation",
@@ -39282,6 +39652,7 @@
   {
    "group": "Pearl oyster",
    "functions": [
+    "shell",
     "encapsulation",
     "hermaphroditism",
     "planktonic_larvae",
@@ -39304,6 +39675,7 @@
   {
    "group": "Pelagornithid",
    "functions": [
+    "acute_vision",
     "salt_glands",
     "chemoreceptors",
     "pallium",
@@ -39397,6 +39769,7 @@
   {
    "group": "Pen shell",
    "functions": [
+    "shell",
     "hermaphroditism",
     "planktonic_larvae",
     "open_circulation",
@@ -39463,6 +39836,7 @@
   {
    "group": "Pentamerid brachiopod",
    "functions": [
+    "shell",
     "coelom",
     "osmoconformity",
     "ammonia_excretion"
@@ -39475,6 +39849,7 @@
   {
    "group": "Percrocutid",
    "functions": [
+    "crushing_jaws",
     "chemoreceptors",
     "pallium",
     "neurosecretory_cells",
@@ -39564,7 +39939,8 @@
     "internal_fertilisation",
     "raised_metabolism",
     "urea_cycle",
-    "live_birth"
+    "live_birth",
+    "thick_hide"
    ],
    "behaviors": [
     "omnivory_node",
@@ -39584,6 +39960,7 @@
   {
    "group": "Pig-nosed turtle",
    "functions": [
+    "shell",
     "diapause",
     "chemoreceptors",
     "internal_fertilisation",
@@ -39762,7 +40139,8 @@
     "antimicrobial_peptides",
     "pattern_receptors",
     "complement",
-    "inflammation"
+    "inflammation",
+    "crushing_jaws"
    ],
    "behaviors": [
     "active_predation",
@@ -39787,7 +40165,8 @@
     "complement",
     "inflammation",
     "coronary_arteries",
-    "internal_fertilisation"
+    "internal_fertilisation",
+    "crushing_jaws"
    ],
    "behaviors": [
     "active_predation",
@@ -40042,6 +40421,7 @@
   {
    "group": "Praecardiid bivalve",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "open_circulation",
     "osmoconformity",
@@ -40182,6 +40562,7 @@
   {
    "group": "Proboscidean",
    "functions": [
+    "thick_hide",
     "tusks",
     "large_brain",
     "hindgut_fermentation",
@@ -40248,6 +40629,7 @@
   {
    "group": "Productid brachiopod",
    "functions": [
+    "shell",
     "spines",
     "nephridia",
     "osmoconformity",
@@ -40280,7 +40662,8 @@
     "insulin_signalling",
     "neurosecretory_cells",
     "pallium",
-    "pattern_receptors"
+    "pattern_receptors",
+    "acute_vision"
    ],
    "behaviors": [
     "herding",
@@ -40328,6 +40711,7 @@
   {
    "group": "Protobranch bivalve",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "open_circulation",
     "osmoconformity",
@@ -40380,6 +40764,7 @@
   {
    "group": "Pteriomorph bivalve",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "open_circulation",
     "osmoconformity",
@@ -40405,6 +40790,7 @@
   {
    "group": "Pteropod",
    "functions": [
+    "shell",
     "filter_apparatus",
     "hermaphroditism",
     "planktonic_larvae",
@@ -40487,9 +40873,11 @@
     "maternal_antibodies",
     "neurosecretory_cells",
     "pallium",
-    "pattern_receptors"
+    "pattern_receptors",
+    "crushing_jaws"
    ],
    "behaviors": [
+    "puffing_up",
     "threat_display",
     "nesting",
     "omnivory_node",
@@ -40522,7 +40910,8 @@
     "neurosecretory_cells",
     "pallium",
     "pattern_receptors",
-    "urea_cycle"
+    "urea_cycle",
+    "thick_hide"
    ],
    "behaviors": [
     "plant_feeding",
@@ -40552,6 +40941,7 @@
     "pattern_receptors"
    ],
    "behaviors": [
+    "constriction",
     "ambush_hunting",
     "incubation",
     "egg_guarding",
@@ -40568,6 +40958,7 @@
   {
    "group": "Radiodont",
    "functions": [
+    "acute_vision",
     "filter_apparatus",
     "spines",
     "chemoreceptors",
@@ -40702,8 +41093,7 @@
    "group": "Ray",
    "functions": [
     "electric_organs",
-    "venom_glands",
-    "tail_weapons",
+    "venomous_spines",
     "filter_apparatus",
     "live_birth",
     "egg_cases",
@@ -40723,7 +41113,8 @@
     "neurosecretory_cells",
     "pallium",
     "pattern_receptors",
-    "yolky_eggs"
+    "yolky_eggs",
+    "crushing_jaws"
    ],
    "behaviors": [
     "ambush_hunting",
@@ -40743,6 +41134,7 @@
   {
    "group": "Razor clam",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "open_circulation",
     "osmoconformity",
@@ -40769,7 +41161,7 @@
     "chromatophores",
     "hermaphroditism",
     "planktonic_larvae",
-    "venom_glands",
+    "venomous_spines",
     "spines",
     "mimicry",
     "mucus_coat",
@@ -40876,6 +41268,7 @@
   {
    "group": "Rhinocerotoid",
    "functions": [
+    "thick_hide",
     "hooves",
     "live_birth",
     "internal_fertilisation",
@@ -41129,6 +41522,7 @@
   {
    "group": "Rudist",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "open_circulation",
     "osmoconformity",
@@ -41149,6 +41543,7 @@
   {
    "group": "Rugose coral",
    "functions": [
+    "cnidocytes",
     "colonial_living",
     "planktonic_larvae",
     "osmoconformity",
@@ -41248,6 +41643,7 @@
   {
    "group": "Sauropod dinosaur",
    "functions": [
+    "thick_hide",
     "high_blood_pressure",
     "gastroliths",
     "hindgut_fermentation",
@@ -41380,6 +41776,7 @@
   {
    "group": "Scallop",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "hermaphroditism",
     "open_circulation",
@@ -41404,7 +41801,6 @@
    "functions": [
     "live_birth",
     "spermatophores",
-    "tail_weapons",
     "book_gills",
     "spiracles",
     "malpighian_tubules",
@@ -41464,6 +41860,7 @@
   {
    "group": "Sea anemone",
    "functions": [
+    "cnidocytes",
     "regeneration_node",
     "planktonic_larvae",
     "muscle_bands",
@@ -41525,6 +41922,8 @@
   {
    "group": "Sea eagle",
    "functions": [
+    "acute_vision",
+    "talons",
     "raised_metabolism",
     "yolky_eggs",
     "internal_fertilisation",
@@ -41596,6 +41995,7 @@
   {
    "group": "Sea snail",
    "functions": [
+    "shell",
     "chemoreceptors",
     "planktonic_larvae",
     "egg_cases",
@@ -41665,7 +42065,8 @@
     "encapsulation",
     "insulin_signalling",
     "neurosecretory_cells",
-    "pattern_receptors"
+    "pattern_receptors",
+    "venomous_spines"
    ],
    "behaviors": [
     "active_predation",
@@ -41682,6 +42083,7 @@
   {
    "group": "Sea turtle",
    "functions": [
+    "shell",
     "dermal_armour",
     "diving_reflex",
     "myoglobin_stores",
@@ -41719,6 +42121,7 @@
   {
    "group": "Seabird",
    "functions": [
+    "acute_vision",
     "chemoreceptors",
     "countershading",
     "long_childhood",
@@ -41797,6 +42200,7 @@
   {
    "group": "Secretarybird",
    "functions": [
+    "talons",
     "bipedal_gait",
     "raised_metabolism",
     "yolky_eggs",
@@ -41816,7 +42220,8 @@
     "pallium",
     "pattern_receptors",
     "prolactin",
-    "turbinates"
+    "turbinates",
+    "acute_vision"
    ],
    "behaviors": [
     "active_predation",
@@ -41851,7 +42256,8 @@
     "pallium",
     "pattern_receptors",
     "prolactin",
-    "turbinates"
+    "turbinates",
+    "talons"
    ],
    "behaviors": [
     "active_predation",
@@ -41889,6 +42295,7 @@
   {
    "group": "Shipworm",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "osmoconformity",
     "open_circulation",
@@ -42016,6 +42423,7 @@
   {
    "group": "Side-necked turtle",
    "functions": [
+    "shell",
     "dermal_armour",
     "diving_reflex",
     "aestivation",
@@ -42078,6 +42486,7 @@
   {
    "group": "Siphonophore",
    "functions": [
+    "cnidocytes",
     "bioluminescence",
     "muscle_bands",
     "planktonic_larvae",
@@ -42257,6 +42666,7 @@
     "urea_cycle"
    ],
    "behaviors": [
+    "puffing_up",
     "burrow_systems",
     "synchronised_spawning",
     "burrowing_escape",
@@ -42371,6 +42781,7 @@
   {
    "group": "Spiriferid brachiopod",
    "functions": [
+    "shell",
     "osmoconformity",
     "ammonia_excretion",
     "nephridia",
@@ -42569,6 +42980,7 @@
   {
    "group": "Stem anthozoan",
    "functions": [
+    "cnidocytes",
     "regeneration_node",
     "planktonic_larvae",
     "osmoconformity",
@@ -42646,7 +43058,8 @@
     "pulsing_vessel",
     "encapsulation",
     "melanisation",
-    "internal_fertilisation"
+    "internal_fertilisation",
+    "acute_vision"
    ],
    "behaviors": [
     "pursuit_hunting",
@@ -42664,6 +43077,7 @@
   {
    "group": "Stem mollusc",
    "functions": [
+    "shell",
     "radula",
     "spines",
     "osmoconformity",
@@ -42678,6 +43092,7 @@
   {
    "group": "Stem turtle",
    "functions": [
+    "shell",
     "dermal_armour",
     "tail_weapons",
     "spines",
@@ -42746,7 +43161,7 @@
   {
    "group": "Stonefish",
    "functions": [
-    "venom_glands",
+    "venomous_spines",
     "spines",
     "chromatophores",
     "mucus_coat",
@@ -42803,6 +43218,7 @@
   {
    "group": "Stony coral",
    "functions": [
+    "cnidocytes",
     "filter_apparatus",
     "planktonic_larvae",
     "hermaphroditism",
@@ -42824,6 +43240,7 @@
   {
    "group": "Strophomenid brachiopod",
    "functions": [
+    "shell",
     "osmoconformity",
     "spines",
     "ammonia_excretion",
@@ -42938,6 +43355,7 @@
   {
    "group": "Tabulate coral",
    "functions": [
+    "cnidocytes",
     "filter_apparatus",
     "planktonic_larvae",
     "ammonia_excretion",
@@ -43111,6 +43529,7 @@
   {
    "group": "Teratorn",
    "functions": [
+    "acute_vision",
     "chemoreceptors",
     "pallium",
     "neurosecretory_cells",
@@ -43194,7 +43613,8 @@
     "large_brain",
     "turbinates",
     "high_blood_pressure",
-    "prolactin"
+    "prolactin",
+    "talons"
    ],
    "behaviors": [
     "pursuit_hunting",
@@ -43317,7 +43737,9 @@
     "internal_fertilisation",
     "fever",
     "maternal_antibodies",
-    "yolky_eggs"
+    "yolky_eggs",
+    "talons",
+    "crushing_jaws"
    ],
    "behaviors": [
     "active_predation",
@@ -43465,6 +43887,7 @@
   {
    "group": "Tortoise",
    "functions": [
+    "shell",
     "dermal_armour",
     "hard_eggshell",
     "hindgut_fermentation",
@@ -43560,7 +43983,8 @@
     "colour_signals",
     "shelter_resting",
     "territoriality",
-    "daily_rhythm"
+    "daily_rhythm",
+    "puffing_up"
    ]
   },
   {
@@ -43597,6 +44021,7 @@
   {
    "group": "Trigoniid bivalve",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "osmoconformity",
     "ammonia_excretion",
@@ -43734,7 +44159,8 @@
     "plant_feeding",
     "threat_display",
     "hiding",
-    "daily_rhythm"
+    "daily_rhythm",
+    "blood_feeding"
    ]
   },
   {
@@ -43787,6 +44213,7 @@
     "ammonia_excretion"
    ],
    "behaviors": [
+    "puffing_up",
     "ambush_hunting",
     "nocturnal_refuge",
     "threat_display",
@@ -43994,6 +44421,7 @@
   {
    "group": "Vent clam",
    "functions": [
+    "shell",
     "planktonic_larvae",
     "haemoglobin",
     "osmoconformity",

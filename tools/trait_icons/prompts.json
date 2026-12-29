@@ -1273,6 +1273,48 @@
    "prompt": "Electric Organs: an anatomical illustration of the body part, organ or body system \"Electric Organs\" (Nervous System). Muscle turned into living batteries that discharge to stun prey (electric eels, torpedo rays). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
   },
   {
+   "id": "f_cnidocytes",
+   "tree": "morphology",
+   "item": "cnidocytes",
+   "prompt": "Stinging Cells: an anatomical illustration of the body part, organ or body system \"Stinging Cells\" (Integumentary System). Cells that fire a venomous harpoon thread at a touch (jellyfish, sea anemones, corals). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_shell",
+   "tree": "morphology",
+   "item": "shell",
+   "prompt": "Shell: an anatomical illustration of the body part, organ or body system \"Shell\" (Integumentary System). A hard case the body can pull back into (snails, clams, turtles). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_thick_hide",
+   "tree": "morphology",
+   "item": "thick_hide",
+   "prompt": "Thick Hide: an anatomical illustration of the body part, organ or body system \"Thick Hide\" (Integumentary System). Skin several centimetres thick that shrugs off teeth and horns (rhinos, elephants, hippos). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_venomous_spines",
+   "tree": "morphology",
+   "item": "venomous_spines",
+   "prompt": "Venomous Spines: an anatomical illustration of the body part, organ or body system \"Venomous Spines\" (Integumentary System). Spines grooved with venom glands that sting whatever grabs them (stonefish, lionfish, stingrays). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_talons",
+   "tree": "morphology",
+   "item": "talons",
+   "prompt": "Talons: an anatomical illustration of the body part, organ or body system \"Talons\" (Integumentary System). Long, curved, needle-sharp claws for seizing and stabbing prey (eagles, owls, raptor dinosaurs). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_acute_vision",
+   "tree": "morphology",
+   "item": "acute_vision",
+   "prompt": "Acute Vision: an anatomical illustration of the body part, organ or body system \"Acute Vision\" (Nervous System). Large eyes densely packed with receptors, for spotting prey from far off (eagles, dragonflies). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_crushing_jaws",
+   "tree": "morphology",
+   "item": "crushing_jaws",
+   "prompt": "Crushing Jaws: an anatomical illustration of the body part, organ or body system \"Crushing Jaws\" (Digestive System). Massive jaw muscles and stout teeth or plates that crack bone and shell (hyenas, tyrannosaurs). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
    "id": "b_foraging",
    "tree": "ethology",
    "item": "foraging",
@@ -2375,6 +2417,24 @@
    "tree": "ethology",
    "item": "rafting_rest",
    "prompt": "Resting in Rafts: a silhouette illustration of the animal behaviour \"Resting in Rafts\" (Resting Behaviour). Floating together, holding on to each other or to kelp. The animals shown only as flat solid-colour silhouettes, caught in the act."
+  },
+  {
+   "id": "b_constriction",
+   "tree": "ethology",
+   "item": "constriction",
+   "prompt": "Constriction: a silhouette illustration of the animal behaviour \"Constriction\" (Foraging Behaviour). Coiling around prey and tightening each time it breathes out. The animals shown only as flat solid-colour silhouettes, caught in the act."
+  },
+  {
+   "id": "b_blood_feeding",
+   "tree": "ethology",
+   "item": "blood_feeding",
+   "prompt": "Blood Feeding: a silhouette illustration of the animal behaviour \"Blood Feeding\" (Foraging Behaviour). Piercing skin to drink blood, with saliva that stops it clotting. The animals shown only as flat solid-colour silhouettes, caught in the act."
+  },
+  {
+   "id": "b_puffing_up",
+   "tree": "ethology",
+   "item": "puffing_up",
+   "prompt": "Puffing Up: a silhouette illustration of the animal behaviour \"Puffing Up\" (Antipredator Behaviour). Swelling with air or water to look too big to swallow. The animals shown only as flat solid-colour silhouettes, caught in the act."
   }
  ]
 }

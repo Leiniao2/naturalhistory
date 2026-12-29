@@ -48339,6 +48339,114 @@
   {
    "k": "And every animal of a player's species with {0}",
    "v": "以及玩家所有拥有{0}的物种的动物"
+  },
+  {
+   "k": "Stinging Cells",
+   "v": "刺细胞"
+  },
+  {
+   "k": "Cells that fire a venomous harpoon thread at a touch (jellyfish, sea anemones, corals).",
+   "v": "一触即发射出带毒“鱼叉”细丝的细胞（水母、海葵、珊瑚）。"
+  },
+  {
+   "k": "Cnidocytes are found only in cnidarians. Each holds a capsule, the nematocyst, with a coiled hollow thread inside, and when a trigger hair is touched the capsule fires in under a microsecond, one of the fastest movements known in biology, turning the thread inside out to pierce skin and inject venom. A box jellyfish carries millions of them on its tentacles, and a Portuguese man o' war can kill fish much larger than the polyps that catch them. Aeolid sea slugs eat hydroids and store their unfired capsules in their own skin for defence. Since every cnidarian has them, stinging cells are probably as old as the group itself, well over 500 million years.",
+   "v": "刺细胞仅见于刺胞动物。每个刺细胞内含一个称为刺丝囊的囊状结构，囊中盘绕着一根中空的细丝；一旦触发毛被碰触，刺丝囊会在不到一微秒内发射，这是生物界已知最快的运动之一，细丝随之由内向外翻出，刺穿皮肤并注入毒液。箱水母的触手上布满数以百万计的刺细胞，而僧帽水母能杀死比捕获它们的水螅体大得多的鱼类。蓑海牛类海蛞蝓以水螅为食，并把其中未发射的刺丝囊储存在自己的皮肤里用于防御。由于所有刺胞动物都具有刺细胞，它们很可能与这一类群本身一样古老，远超过5亿年。"
+  },
+  {
+   "k": "Shell",
+   "v": "外壳"
+  },
+  {
+   "k": "A hard case the body can pull back into (snails, clams, turtles).",
+   "v": "身体可以缩回其中的坚硬外壳（蜗牛、蛤蜊、龟）。"
+  },
+  {
+   "k": "A shell is a rigid case the soft body can retreat into. Molluscs secrete theirs from the mantle as layers of calcium carbonate on a protein framework, adding to the rim as they grow, so a snail's or clam's shell records its whole life, and nautiluses and the extinct ammonites divided theirs into gas-filled chambers for buoyancy. A turtle's shell is built quite differently, from broadened ribs and backbone fused with bony plates in the skin, and the Triassic Odontochelys from China had a complete belly shell but only an incomplete one on its back. Small shelly fossils from the earliest Cambrian record the first spread of mineral shells, when many groups armoured themselves at about the same time.",
+   "v": "外壳是柔软身体可以缩回其中的坚硬外罩。软体动物由外套膜分泌外壳，在蛋白质框架上层层沉积碳酸钙，并随着生长不断在壳缘添加新层，因此蜗牛或蛤蜊的壳记录了它的一生；鹦鹉螺和已灭绝的菊石则把壳分隔成充满气体的腔室，以获得浮力。龟壳的构造则截然不同，由加宽的肋骨和脊椎与皮肤中的骨板融合而成；中国三叠纪的半甲齿龟拥有完整的腹甲，背甲却并不完整。寒武纪最早期的小壳化石记录了矿化外壳的首次扩散，当时许多类群几乎在同一时期披上了“盔甲”。"
+  },
+  {
+   "k": "Thick Hide",
+   "v": "厚皮"
+  },
+  {
+   "k": "Skin several centimetres thick that shrugs off teeth and horns (rhinos, elephants, hippos).",
+   "v": "厚达数厘米、能抵挡牙齿和角的皮肤（犀牛、大象、河马）。"
+  },
+  {
+   "k": "The largest land animals have some of the thickest skin of any animal: a hippopotamus's is up to about 5 cm thick on the back, a rhinoceros's reaches several centimetres on the flanks and shoulders, and an elephant's is about 2.5 cm over most of the body. Dense layers of interwoven collagen fibres make it very hard for teeth, claws and horns to pierce, so fights between rival rhinos or hippos usually leave gashes rather than deep wounds. Even so, the skin needs care: elephants, rhinos and hippos wallow in mud and throw dust over themselves to protect it from sun and biting insects. Skin impressions show that sauropods and hadrosaurs were covered in small, pebbly scales on a tough hide.",
+   "v": "体型最大的陆生动物拥有动物界中数一数二厚的皮肤：河马背部的皮肤厚达约5厘米，犀牛体侧和肩部的皮肤可达数厘米，而大象全身大部分部位的皮肤厚约2.5厘米。致密交织的胶原纤维层使牙齿、爪子和角都很难刺穿它，因此敌对的犀牛或河马打斗后通常只留下划伤，而非深深的伤口。即便如此，这样的皮肤仍需呵护：大象、犀牛和河马会在泥中打滚、往身上扬撒尘土，以保护皮肤免受日晒和叮咬昆虫的侵扰。皮肤印痕化石显示，蜥脚类和鸭嘴龙类的坚韧皮肤上覆盖着细小的卵石状鳞片。"
+  },
+  {
+   "k": "Venomous Spines",
+   "v": "毒棘"
+  },
+  {
+   "k": "Spines grooved with venom glands that sting whatever grabs them (stonefish, lionfish, stingrays).",
+   "v": "带有毒腺沟槽的棘刺，会刺伤任何抓住它的动物（毒鲉、蓑鲉、魟）。"
+  },
+  {
+   "k": "Many fish carry their venom in fin spines rather than in the mouth. Each dorsal spine of a stonefish has a pair of venom glands lying in grooves along its sides, and its sting, the most dangerous of any fish, is agonising and occasionally fatal to people who step on one. Lionfish, scorpionfish, weevers, many catfish and the tail spine of a stingray work the same way, and among invertebrates the crown-of-thorns starfish and some sea urchins also have venomous spines. Venom has evolved independently in fishes at least 18 times, nearly always in spines used for defence.",
+   "v": "许多鱼类的毒液并不在口中，而是在鳍棘里。毒鲉的每根背鳍棘两侧沟槽中各有一个毒腺，它的蜇刺是所有鱼类中最危险的，踩到它的人会剧痛难忍，偶尔甚至丧命。蓑鲉、鲉类、龙䲢、许多鲶鱼以及魟的尾棘都以同样的方式起作用；在无脊椎动物中，棘冠海星和一些海胆也长有毒棘。毒液在鱼类中至少独立演化了18次，而且几乎总是出现在用于防御的棘刺上。"
+  },
+  {
+   "k": "Long, curved, needle-sharp claws for seizing and stabbing prey (eagles, owls, raptor dinosaurs).",
+   "v": "长而弯曲、尖如针的利爪，用于抓握和刺穿猎物（雕、鸮、驰龙类恐龙）。"
+  },
+  {
+   "k": "Birds of prey kill mainly with their feet: curved talons on powerful toes clamp shut on prey and pierce it, and ridged tendons that lock against their sheaths let an eagle keep its grip with little muscular effort. Owls squeeze their prey to death, hawks and eagles hold it down while they feed, and the harpy eagle carries off monkeys and sloths. Dromaeosaurs such as Deinonychus and Velociraptor had an enlarged, sickle-shaped claw on the second toe, held clear of the ground when walking, which they probably used to pin down prey in the same way as hawks do.",
+   "v": "猛禽主要用脚杀死猎物：强健脚趾上弯曲的利爪合拢夹住猎物并将其刺穿，而肌腱上的棱纹能与腱鞘相互锁定，使雕几乎不费肌肉力气就能保持紧握。鸮类把猎物活活攥死，鹰和雕则在进食时将猎物按住，角雕甚至能抓走猴子和树懒。恐爪龙和伶盗龙等驰龙类的第二趾上长有一枚增大的镰刀状爪，行走时离地抬起，它们很可能像鹰一样用它按住猎物。"
+  },
+  {
+   "k": "Acute Vision",
+   "v": "敏锐视觉"
+  },
+  {
+   "k": "Large eyes densely packed with receptors, for spotting prey from far off (eagles, dragonflies).",
+   "v": "布满密集感光细胞的大眼睛，可从远处发现猎物（雕、蜻蜓）。"
+  },
+  {
+   "k": "How far an animal can see detail depends on the size of its eyes and how densely they pack light receptors. Eagles and falcons have far more cones per square millimetre than humans and two foveae in each eye, one looking forwards and one to the side, so they can pick out a rabbit from more than a kilometre away. Dragonflies have up to about 30,000 facets in each compound eye, with an upward-facing zone of larger facets for spotting prey against the sky. The ichthyosaur Temnodontosaurus had eyes about 25 cm across, the largest of any known vertebrate, and the Cambrian Anomalocaris already had compound eyes with more than 16,000 lenses.",
+   "v": "动物能看清多远处的细节，取决于眼睛的大小以及感光细胞的密集程度。雕和隼每平方毫米的视锥细胞远多于人类，而且每只眼睛有两个中央凹，一个朝前、一个朝侧面，因此能在一公里以外发现一只兔子。蜻蜓的每只复眼有多达约3万个小眼，并有一片朝上、小眼较大的区域，用来在天空背景下发现猎物。鱼龙切齿鱼龙的眼睛直径约25厘米，是已知脊椎动物中最大的；而寒武纪的奇虾就已拥有含1.6万多个晶状体的复眼。"
+  },
+  {
+   "k": "Crushing Jaws",
+   "v": "碾碎颌"
+  },
+  {
+   "k": "Massive jaw muscles and stout teeth or plates that crack bone and shell (hyenas, tyrannosaurs).",
+   "v": "强大的颌肌与粗壮的牙齿或骨板，能咬碎骨头和贝壳（鬣狗、暴龙类）。"
+  },
+  {
+   "k": "Eating hard food calls for a short, deep jaw, huge closing muscles and blunt, stout teeth that won't snap. Spotted hyenas crack the long bones of zebras to reach the marrow and digest the fragments, and Tyrannosaurus bit hard enough to splinter bone, as its fossil droppings, full of bone fragments, show. The Triassic Placodus picked shellfish off the sea floor and crushed them on flat, pavement-like teeth, and the armoured fish Dunkleosteus crushed and sheared prey between self-sharpening bony jaw plates instead of teeth. Sea otters, wolf eels and many wrasses and rays crush shells in the same way.",
+   "v": "以坚硬食物为食，需要短而高的颌部、巨大的闭颌肌，以及不易折断的钝而粗壮的牙齿。斑鬣狗能咬碎斑马的长骨以获取骨髓，并把碎骨一并消化；霸王龙的咬合力足以咬碎骨头，它那满是骨头碎片的粪便化石便是证据。三叠纪的楯齿龙从海底拾取贝类，用扁平如铺路石般的牙齿将其压碎；披甲的邓氏鱼则不用牙齿，而是用能自我磨利的骨质颌板压碎并切断猎物。海獭、狼鳗以及许多隆头鱼和鳐类也以同样的方式压碎贝壳。"
+  },
+  {
+   "k": "Coiling around prey and tightening each time it breathes out.",
+   "v": "缠绕猎物，并在它每次呼气时收紧。"
+  },
+  {
+   "k": "Constricting snakes strike, hold their prey with their teeth and throw coils of the body around it, tightening each time it breathes out. Experiments with boas show that the prey usually dies because its blood flow stops, which starves the brain and heart of oxygen within a minute or two, rather than from suffocation or broken bones. The snake feels the prey's heartbeat through its coils and only loosens its grip once the heart has stopped. Boas, pythons, rat snakes and kingsnakes all constrict, and the 13-metre Titanoboa of Palaeocene Colombia and Australia's madtsoiid snakes probably killed the same way.",
+   "v": "缠绕型蛇类先发起攻击，用牙齿咬住猎物，再用身体一圈圈卷住它，每当猎物呼气便收紧一次。对蚺类的实验表明，猎物通常死于血流停止——大脑和心脏在一两分钟内就会缺氧——而不是窒息或骨折。蛇通过身体感知猎物的心跳，直到心跳停止才会松开。蚺、蟒、鼠蛇和王蛇都以缠绕方式捕猎，古新世哥伦比亚长达13米的泰坦巨蟒以及澳大利亚的马德措蛇类很可能也以同样的方式杀死猎物。"
+  },
+  {
+   "k": "Blood Feeding",
+   "v": "吸血"
+  },
+  {
+   "k": "Piercing skin to drink blood, with saliva that stops it clotting.",
+   "v": "刺破皮肤吸食血液，唾液能阻止血液凝固。"
+  },
+  {
+   "k": "Blood is rich in protein and easy to digest, and drinking it has evolved many times: in mosquitoes, fleas, lice and kissing bugs, in ticks and mites, in leeches and in vampire bats. Blood feeders inject saliva full of anticoagulants, such as hirudin from leeches, often together with painkillers and chemicals that widen blood vessels, so the blood keeps flowing unnoticed. A common vampire bat finds a blood vessel with heat-sensing pits on its nose and can drink up to about half its own weight in one meal. Because they move from host to host, blood feeders spread diseases such as malaria, plague and Lyme disease.",
+   "v": "血液富含蛋白质且易于消化，吸血习性已多次独立演化：蚊子、跳蚤、虱子和锥蝽，蜱和螨，水蛭，还有吸血蝠。吸血动物会注入富含抗凝血物质的唾液，例如水蛭的水蛭素，通常还伴有止痛物质和扩张血管的化学物质，使血液源源不断地流出而不被察觉。普通吸血蝠用鼻部的热感应窝寻找血管，一餐可吸食多达约自身体重一半的血液。由于它们在宿主之间辗转，吸血动物会传播疟疾、鼠疫和莱姆病等疾病。"
+  },
+  {
+   "k": "Swelling with air or water to look too big to swallow.",
+   "v": "用空气或水把身体鼓起，显得大到无法吞下。"
+  },
+  {
+   "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
+   "v": "当蛇靠近时，普通蟾蜍会挺直四肢站起，并大口吞气直到身体鼓胀，使自己变得更大、更难被咬住、也更难被吞下；角蛙和锄足蟾也会这样做。河鲀把水泵入极富弹性的胃里，几秒钟内就能膨胀到平时的数倍大小，而刺鲀鼓起后则变成一个布满棘刺的球。叩壁蜥会让肺部充气，把自己卡在岩缝里，让掠食者无法把它拖出来。"
   }
  ]
 }

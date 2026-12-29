@@ -4821,6 +4821,94 @@
       "at": [
         "Coast"
       ]
+    },
+    {
+      "id": "constriction",
+      "displayName": "Constriction",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 1,
+      "cost": 10,
+      "prerequisites": [
+        "ambush_hunting"
+      ],
+      "unlocksGenes": [],
+      "description": "Coiling around prey and tightening each time it breathes out.",
+      "lore": "Constricting snakes strike, hold their prey with their teeth and throw coils of the body around it, tightening each time it breathes out. Experiments with boas show that the prey usually dies because its blood flow stops, which starves the brain and heart of oxygen within a minute or two, rather than from suffocation or broken bones. The snake feels the prey's heartbeat through its coils and only loosens its grip once the heart has stopped. Boas, pythons, rat snakes and kingsnakes all constrict, and the 13-metre Titanoboa of Palaeocene Colombia and Australia's madtsoiid snakes probably killed the same way.",
+      "task": {
+        "kind": "subdue",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "Jungle",
+          "Rainforest"
+        ]
+      },
+      "effects": {
+        "attackBoost": 0.15
+      },
+      "at": [
+        "Jungle",
+        "Rainforest"
+      ]
+    },
+    {
+      "id": "blood_feeding",
+      "displayName": "Blood Feeding",
+      "branch": "foraging",
+      "tier": 2,
+      "row": 4,
+      "cost": 8,
+      "prerequisites": [
+        "active_predation"
+      ],
+      "unlocksGenes": [],
+      "description": "Piercing skin to drink blood, with saliva that stops it clotting.",
+      "lore": "Blood is rich in protein and easy to digest, and drinking it has evolved many times: in mosquitoes, fleas, lice and kissing bugs, in ticks and mites, in leeches and in vampire bats. Blood feeders inject saliva full of anticoagulants, such as hirudin from leeches, often together with painkillers and chemicals that widen blood vessels, so the blood keeps flowing unnoticed. A common vampire bat finds a blood vessel with heat-sensing pits on its nose and can drink up to about half its own weight in one meal. Because they move from host to host, blood feeders spread diseases such as malaria, plague and Lyme disease.",
+      "task": {
+        "kind": "eat",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "Wetland",
+          "River"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.25
+      },
+      "at": [
+        "River"
+      ]
+    },
+    {
+      "id": "puffing_up",
+      "displayName": "Puffing Up",
+      "branch": "antipredator",
+      "tier": 2,
+      "row": 3,
+      "cost": 7,
+      "prerequisites": [
+        "rolling_up"
+      ],
+      "unlocksGenes": [],
+      "description": "Swelling with air or water to look too big to swallow.",
+      "lore": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
+      "task": {
+        "kind": "escape",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "Reef",
+          "Wetland"
+        ]
+      },
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Wetland"
+      ]
     }
   ]
 }

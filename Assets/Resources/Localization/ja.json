@@ -48175,6 +48175,114 @@
   {
    "k": "And every animal of a player's species with {0}",
    "v": "さらに、{0}をもつプレイヤーの種の動物すべて"
+  },
+  {
+   "k": "Stinging Cells",
+   "v": "刺胞"
+  },
+  {
+   "k": "Cells that fire a venomous harpoon thread at a touch (jellyfish, sea anemones, corals).",
+   "v": "触れると毒のある銛のような糸を発射する細胞（クラゲ、イソギンチャク、サンゴ）。"
+  },
+  {
+   "k": "Cnidocytes are found only in cnidarians. Each holds a capsule, the nematocyst, with a coiled hollow thread inside, and when a trigger hair is touched the capsule fires in under a microsecond, one of the fastest movements known in biology, turning the thread inside out to pierce skin and inject venom. A box jellyfish carries millions of them on its tentacles, and a Portuguese man o' war can kill fish much larger than the polyps that catch them. Aeolid sea slugs eat hydroids and store their unfired capsules in their own skin for defence. Since every cnidarian has them, stinging cells are probably as old as the group itself, well over 500 million years.",
+   "v": "刺胞は刺胞動物だけに見られる。それぞれの刺胞細胞は刺胞（刺糸胞）と呼ばれる袋を一つ持ち、その中には中空の糸がらせん状に巻き込まれている。刺針（トリガーとなる毛）に何かが触れると、刺胞は1マイクロ秒足らずで発射される。これは生物学で知られる最も速い運動の一つで、糸は裏返しになって飛び出し、皮膚を貫いて毒を注入する。ハコクラゲは触手に数百万もの刺胞を備え、カツオノエボシは獲物を捕らえるポリプよりはるかに大きな魚を殺すことができる。ミノウミウシの仲間はヒドロ虫を食べ、発射されなかった刺胞を自分の皮膚に蓄えて防御に使う。すべての刺胞動物が刺胞を持つことから、刺胞はおそらくこのグループそのものと同じくらい古く、優に5億年以上の歴史を持つ。"
+  },
+  {
+   "k": "Shell",
+   "v": "殻"
+  },
+  {
+   "k": "A hard case the body can pull back into (snails, clams, turtles).",
+   "v": "体を引っ込めることのできる硬いケース（カタツムリ、二枚貝、カメ）。"
+  },
+  {
+   "k": "A shell is a rigid case the soft body can retreat into. Molluscs secrete theirs from the mantle as layers of calcium carbonate on a protein framework, adding to the rim as they grow, so a snail's or clam's shell records its whole life, and nautiluses and the extinct ammonites divided theirs into gas-filled chambers for buoyancy. A turtle's shell is built quite differently, from broadened ribs and backbone fused with bony plates in the skin, and the Triassic Odontochelys from China had a complete belly shell but only an incomplete one on its back. Small shelly fossils from the earliest Cambrian record the first spread of mineral shells, when many groups armoured themselves at about the same time.",
+   "v": "殻は、柔らかい体を引っ込めることのできる硬いケースである。軟体動物は外套膜から殻を分泌し、タンパク質の枠組みの上に炭酸カルシウムの層を重ね、成長に合わせて縁に付け足していく。そのためカタツムリや二枚貝の殻にはその一生が記録されている。オウムガイや絶滅したアンモナイトは殻をガスで満たされた部屋に仕切り、浮力を得ていた。カメの甲羅はまったく異なる構造で、幅広くなった肋骨と背骨が皮膚の骨板と癒合してできている。中国の三畳紀のオドントケリスは完全な腹甲を持っていたが、背甲は不完全だった。カンブリア紀最初期の微小有殻化石は、多くのグループがほぼ同時期に鎧をまとった、鉱物質の殻の最初の広がりを記録している。"
+  },
+  {
+   "k": "Thick Hide",
+   "v": "厚い皮膚"
+  },
+  {
+   "k": "Skin several centimetres thick that shrugs off teeth and horns (rhinos, elephants, hippos).",
+   "v": "牙や角をはね返す、厚さ数センチの皮膚（サイ、ゾウ、カバ）。"
+  },
+  {
+   "k": "The largest land animals have some of the thickest skin of any animal: a hippopotamus's is up to about 5 cm thick on the back, a rhinoceros's reaches several centimetres on the flanks and shoulders, and an elephant's is about 2.5 cm over most of the body. Dense layers of interwoven collagen fibres make it very hard for teeth, claws and horns to pierce, so fights between rival rhinos or hippos usually leave gashes rather than deep wounds. Even so, the skin needs care: elephants, rhinos and hippos wallow in mud and throw dust over themselves to protect it from sun and biting insects. Skin impressions show that sauropods and hadrosaurs were covered in small, pebbly scales on a tough hide.",
+   "v": "最大級の陸上動物は、動物の中でも屈指の厚い皮膚を持つ。カバの皮膚は背中で最大約5センチ、サイの皮膚は脇腹や肩で数センチに達し、ゾウの皮膚は体の大部分で約2.5センチある。密に織り合わされたコラーゲン繊維の層が、歯や爪、角を非常に通しにくくしているため、ライバル同士のサイやカバの闘いでも、たいていは深い傷ではなく切り傷が残るだけである。それでも皮膚には手入れが必要で、ゾウやサイ、カバは泥浴びをしたり、体に砂ぼこりを浴びせたりして、日差しや吸血昆虫から皮膚を守る。皮膚の印象化石から、竜脚類やハドロサウルス類が丈夫な皮膚の上に小石のような小さな鱗をまとっていたことがわかっている。"
+  },
+  {
+   "k": "Venomous Spines",
+   "v": "毒のとげ"
+  },
+  {
+   "k": "Spines grooved with venom glands that sting whatever grabs them (stonefish, lionfish, stingrays).",
+   "v": "毒腺の溝が走るとげで、つかんだものを刺す（オニオコゼ、ミノカサゴ、アカエイ）。"
+  },
+  {
+   "k": "Many fish carry their venom in fin spines rather than in the mouth. Each dorsal spine of a stonefish has a pair of venom glands lying in grooves along its sides, and its sting, the most dangerous of any fish, is agonising and occasionally fatal to people who step on one. Lionfish, scorpionfish, weevers, many catfish and the tail spine of a stingray work the same way, and among invertebrates the crown-of-thorns starfish and some sea urchins also have venomous spines. Venom has evolved independently in fishes at least 18 times, nearly always in spines used for defence.",
+   "v": "多くの魚は毒を口ではなく、ひれのとげに持っている。オニダルマオコゼの背びれの各とげには、両側の溝に一対の毒腺があり、その刺傷はあらゆる魚の中で最も危険で、踏んでしまった人に激痛をもたらし、まれに命を奪うこともある。ミノカサゴ、フサカサゴ類、ハチミシマ類、多くのナマズ、そしてアカエイの尾のとげも同じ仕組みで、無脊椎動物ではオニヒトデや一部のウニも毒のとげを持つ。毒は魚類の中で少なくとも18回独立に進化しており、ほとんどの場合、防御に使われるとげに備わっている。"
+  },
+  {
+   "k": "Long, curved, needle-sharp claws for seizing and stabbing prey (eagles, owls, raptor dinosaurs).",
+   "v": "獲物をつかみ、突き刺すための、長く湾曲した針のように鋭い爪（ワシ、フクロウ、ラプトル類恐竜）。"
+  },
+  {
+   "k": "Birds of prey kill mainly with their feet: curved talons on powerful toes clamp shut on prey and pierce it, and ridged tendons that lock against their sheaths let an eagle keep its grip with little muscular effort. Owls squeeze their prey to death, hawks and eagles hold it down while they feed, and the harpy eagle carries off monkeys and sloths. Dromaeosaurs such as Deinonychus and Velociraptor had an enlarged, sickle-shaped claw on the second toe, held clear of the ground when walking, which they probably used to pin down prey in the same way as hawks do.",
+   "v": "猛禽は主に足で獲物を仕留める。力強い趾にある湾曲した鉤爪が獲物をつかんで突き刺し、腱の表面の隆起が腱鞘とかみ合ってロックされるため、ワシはほとんど筋力を使わずに握り続けることができる。フクロウは獲物を握りつぶして殺し、タカやワシは食べる間それを押さえつけ、オウギワシはサルやナマケモノさえ持ち去る。デイノニクスやヴェロキラプトルなどのドロマエオサウルス類は第2趾に大きな鎌状の爪を持ち、歩くときには地面から浮かせていた。おそらくタカと同じように、獲物を押さえつけるのに使ったのだろう。"
+  },
+  {
+   "k": "Acute Vision",
+   "v": "鋭い視覚"
+  },
+  {
+   "k": "Large eyes densely packed with receptors, for spotting prey from far off (eagles, dragonflies).",
+   "v": "受容細胞がぎっしり詰まった大きな眼で、遠くの獲物を見つける（ワシ、トンボ）。"
+  },
+  {
+   "k": "How far an animal can see detail depends on the size of its eyes and how densely they pack light receptors. Eagles and falcons have far more cones per square millimetre than humans and two foveae in each eye, one looking forwards and one to the side, so they can pick out a rabbit from more than a kilometre away. Dragonflies have up to about 30,000 facets in each compound eye, with an upward-facing zone of larger facets for spotting prey against the sky. The ichthyosaur Temnodontosaurus had eyes about 25 cm across, the largest of any known vertebrate, and the Cambrian Anomalocaris already had compound eyes with more than 16,000 lenses.",
+   "v": "動物がどれほど遠くの細部まで見えるかは、眼の大きさと光受容細胞の密度で決まる。ワシやハヤブサは1平方ミリあたりの錐体細胞が人間よりはるかに多く、片目に二つの中心窩（一つは前方、もう一つは側方を向く）を持つため、1キロ以上離れたウサギを見分けることができる。トンボは片方の複眼に最大約3万個の個眼を持ち、上向きの大きな個眼の領域で空を背景に獲物を見つける。魚竜テムノドントサウルスの眼は直径約25センチと、知られている脊椎動物の中で最大であり、カンブリア紀のアノマロカリスはすでに1万6千個以上のレンズからなる複眼を持っていた。"
+  },
+  {
+   "k": "Crushing Jaws",
+   "v": "噛み砕く顎"
+  },
+  {
+   "k": "Massive jaw muscles and stout teeth or plates that crack bone and shell (hyenas, tyrannosaurs).",
+   "v": "巨大な顎の筋肉と頑丈な歯や板で、骨や殻を砕く（ハイエナ、ティラノサウルス類）。"
+  },
+  {
+   "k": "Eating hard food calls for a short, deep jaw, huge closing muscles and blunt, stout teeth that won't snap. Spotted hyenas crack the long bones of zebras to reach the marrow and digest the fragments, and Tyrannosaurus bit hard enough to splinter bone, as its fossil droppings, full of bone fragments, show. The Triassic Placodus picked shellfish off the sea floor and crushed them on flat, pavement-like teeth, and the armoured fish Dunkleosteus crushed and sheared prey between self-sharpening bony jaw plates instead of teeth. Sea otters, wolf eels and many wrasses and rays crush shells in the same way.",
+   "v": "硬い食物を食べるには、短く高さのある顎、巨大な閉顎筋、そして折れにくい鈍く頑丈な歯が必要になる。ブチハイエナはシマウマの長骨を噛み砕いて骨髄を食べ、その破片まで消化する。ティラノサウルスは骨を粉砕するほど強く噛むことができたことが、骨片だらけの糞の化石からわかる。三畳紀のプラコドゥスは海底から貝類を拾い上げ、石畳のような平たい歯で砕いた。装甲魚のダンクルオステウスは歯の代わりに、自ら研がれていく骨質の顎板で獲物を砕き、切り裂いた。ラッコ、オオカミウオ、多くのベラやエイも同じように貝殻を砕く。"
+  },
+  {
+   "k": "Coiling around prey and tightening each time it breathes out.",
+   "v": "獲物に巻きつき、息を吐くたびに締めつける。"
+  },
+  {
+   "k": "Constricting snakes strike, hold their prey with their teeth and throw coils of the body around it, tightening each time it breathes out. Experiments with boas show that the prey usually dies because its blood flow stops, which starves the brain and heart of oxygen within a minute or two, rather than from suffocation or broken bones. The snake feels the prey's heartbeat through its coils and only loosens its grip once the heart has stopped. Boas, pythons, rat snakes and kingsnakes all constrict, and the 13-metre Titanoboa of Palaeocene Colombia and Australia's madtsoiid snakes probably killed the same way.",
+   "v": "締めつけるヘビは獲物に咬みつき、歯で押さえたまま体を巻きつけ、獲物が息を吐くたびに締めつけを強める。ボアを使った実験では、獲物の死因はたいてい窒息や骨折ではなく血流の停止で、脳と心臓が1〜2分のうちに酸欠に陥るためだと示されている。ヘビは巻きつけた体で獲物の心拍を感じ取り、心臓が止まって初めて締めつけを緩める。ボア、ニシキヘビ、ナメラ類、キングヘビはいずれも締めつけを行い、暁新世のコロンビアにいた全長13メートルのティタノボアや、オーストラリアのマドツォイア科のヘビもおそらく同じ方法で獲物を殺していた。"
+  },
+  {
+   "k": "Blood Feeding",
+   "v": "吸血"
+  },
+  {
+   "k": "Piercing skin to drink blood, with saliva that stops it clotting.",
+   "v": "皮膚に穴を開けて血を吸い、唾液で血液の凝固を防ぐ。"
+  },
+  {
+   "k": "Blood is rich in protein and easy to digest, and drinking it has evolved many times: in mosquitoes, fleas, lice and kissing bugs, in ticks and mites, in leeches and in vampire bats. Blood feeders inject saliva full of anticoagulants, such as hirudin from leeches, often together with painkillers and chemicals that widen blood vessels, so the blood keeps flowing unnoticed. A common vampire bat finds a blood vessel with heat-sensing pits on its nose and can drink up to about half its own weight in one meal. Because they move from host to host, blood feeders spread diseases such as malaria, plague and Lyme disease.",
+   "v": "血液はタンパク質が豊富で消化しやすく、血を吸う習性は何度も進化してきた。カ、ノミ、シラミ、サシガメ、マダニやダニ、ヒル、そしてチスイコウモリである。吸血動物は、ヒルのヒルジンのような抗凝固物質を豊富に含む唾液を、しばしば鎮痛物質や血管を広げる化学物質とともに注入し、気づかれないまま血を流れ続けさせる。ナミチスイコウモリは鼻にある熱感知ピットで血管を探し当て、一度の食事で自分の体重の約半分まで血を飲むことができる。宿主から宿主へと移動するため、吸血動物はマラリア、ペスト、ライム病などの病気を広める。"
+  },
+  {
+   "k": "Swelling with air or water to look too big to swallow.",
+   "v": "空気や水で体を膨らませ、飲み込めないほど大きく見せる。"
+  },
+  {
+   "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
+   "v": "ヘビが近づくと、ヨーロッパヒキガエルは脚を突っ張って体を持ち上げ、空気を飲み込んで体を膨らませる。こうして体を大きく、つかみにくく、飲み込みにくくするのである。ツノガエルやスキアシガエルも同じことをする。フグは非常によく伸びる胃に水を送り込み、数秒のうちに普段の数倍の大きさに膨らみ、ハリセンボンでは膨らんだ球がとげで覆われる。チャクワラは肺を膨らませて岩の割れ目に体をはめ込み、捕食者に引きずり出されないようにする。"
   }
  ]
 }

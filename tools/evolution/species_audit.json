@@ -1,4 +1,11 @@
 {
+ "acanthaster_planci": {
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
+   ]
+  }
+ },
  "acantherpestes_major": {
   "addInnate": {
    "functions": [
@@ -1526,6 +1533,18 @@
    ]
   }
  },
+ "arothron_hispidus": {
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
+   ]
+  },
+  "addInnate": {
+   "functions": [
+    "toxic_skin"
+   ]
+  }
+ },
  "arsinoitherium_zitteli": {
   "addInnate": {
    "functions": [
@@ -2374,14 +2393,14 @@
    ],
    "functions": [
     "broadcast_spawning",
+    "cnidocytes",
     "nerve_net",
-    "planktonic_larvae",
-    "venom_glands"
+    "planktonic_larvae"
    ]
   },
   "allow": {
    "functions": [
-    "venom_glands"
+    "cnidocytes"
    ]
   },
   "deny": {
@@ -3760,6 +3779,32 @@
    ]
   }
  },
+ "pterois_volitans": {
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
+   ]
+  }
+ },
+ "synanceia_verrucosa": {
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
+   ]
+  }
+ },
+ "synchiropus_splendidus": {
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
+   ]
+  },
+  "addInnate": {
+   "functions": [
+    "toxic_skin"
+   ]
+  }
+ },
  "weigeltisaurus_jaekeli": {
   "addInnate": {
    "functions": [
@@ -4932,6 +4977,9 @@
    ]
   },
   "allow": {
+   "behaviors": [
+    "blood_feeding"
+   ],
    "functions": [
     "venom_glands"
    ]
@@ -6815,8 +6863,8 @@
  "favosites_gothlandicus": {
   "addInnate": {
    "functions": [
-    "nerve_net",
-    "venom_glands"
+    "cnidocytes",
+    "nerve_net"
    ]
   },
   "deny": {
@@ -7908,8 +7956,8 @@
  "halysites_catenularia": {
   "addInnate": {
    "functions": [
-    "nerve_net",
-    "venom_glands"
+    "cnidocytes",
+    "nerve_net"
    ]
   },
   "deny": {
@@ -7925,9 +7973,9 @@
  "halysites_priscus": {
   "addInnate": {
    "functions": [
+    "cnidocytes",
     "filter_apparatus",
-    "nerve_net",
-    "venom_glands"
+    "nerve_net"
    ]
   },
   "deny": {
@@ -8868,6 +8916,11 @@
     "land_excursions",
     "rafting",
     "siblicide"
+   ]
+  },
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
    ]
   }
  },
@@ -9912,9 +9965,9 @@
   "addInnate": {
    "functions": [
     "blind_gut",
+    "cnidocytes",
     "colonial_living",
-    "nerve_net",
-    "venom_glands"
+    "nerve_net"
    ]
   }
  },
@@ -11485,9 +11538,9 @@
  "moorowipora_chamberensis": {
   "addInnate": {
    "functions": [
+    "cnidocytes",
     "colonial_living",
-    "nerve_net",
-    "venom_glands"
+    "nerve_net"
    ]
   },
   "deny": {
@@ -12105,6 +12158,11 @@
   "addInnate": {
    "functions": [
     "radula"
+   ]
+  },
+  "removeInnate": {
+   "functions": [
+    "shell"
    ]
   }
  },
@@ -16211,15 +16269,15 @@
    ],
    "functions": [
     "broadcast_spawning",
+    "cnidocytes",
     "nerve_net",
     "planktonic_larvae",
-    "regeneration_node",
-    "venom_glands"
+    "regeneration_node"
    ]
   },
   "allow": {
    "functions": [
-    "venom_glands"
+    "cnidocytes"
    ]
   },
   "deny": {
@@ -16314,8 +16372,8 @@
  "streptelasma_corniculum": {
   "addInnate": {
    "functions": [
-    "nerve_net",
-    "venom_glands"
+    "cnidocytes",
+    "nerve_net"
    ]
   },
   "allow": {
@@ -16597,14 +16655,14 @@
    ],
    "functions": [
     "broadcast_spawning",
+    "cnidocytes",
     "nerve_net",
-    "planktonic_larvae",
-    "venom_glands"
+    "planktonic_larvae"
    ]
   },
   "allow": {
    "functions": [
-    "venom_glands"
+    "cnidocytes"
    ]
   },
   "deny": {
@@ -18429,6 +18487,11 @@
    "functions": [
     "radula",
     "spines"
+   ]
+  },
+  "removeInnate": {
+   "functions": [
+    "shell"
    ]
   }
  },

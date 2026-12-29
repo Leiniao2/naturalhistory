@@ -44843,6 +44843,114 @@
   {
    "k": "And every animal of a player's species with {0}",
    "v": "Et tout animal d'une espèce d'un joueur ayant {0}"
+  },
+  {
+   "k": "Stinging Cells",
+   "v": "Cellules urticantes"
+  },
+  {
+   "k": "Cells that fire a venomous harpoon thread at a touch (jellyfish, sea anemones, corals).",
+   "v": "Des cellules qui projettent au moindre contact un filament-harpon venimeux (méduses, anémones de mer, coraux)."
+  },
+  {
+   "k": "Cnidocytes are found only in cnidarians. Each holds a capsule, the nematocyst, with a coiled hollow thread inside, and when a trigger hair is touched the capsule fires in under a microsecond, one of the fastest movements known in biology, turning the thread inside out to pierce skin and inject venom. A box jellyfish carries millions of them on its tentacles, and a Portuguese man o' war can kill fish much larger than the polyps that catch them. Aeolid sea slugs eat hydroids and store their unfired capsules in their own skin for defence. Since every cnidarian has them, stinging cells are probably as old as the group itself, well over 500 million years.",
+   "v": "Les cnidocytes n'existent que chez les cnidaires. Chacun renferme une capsule, le nématocyste, qui contient un filament creux enroulé ; quand son cil déclencheur, le cnidocil, est touché, la capsule se décharge en moins d'une microseconde, l'un des mouvements les plus rapides connus en biologie, et le filament se retourne comme un doigt de gant pour percer la peau et injecter le venin. Une cuboméduse en porte des millions sur ses tentacules, et une galère portugaise peut tuer des poissons bien plus grands que les polypes qui les capturent. Les nudibranches éolidiens mangent des hydraires et stockent dans leur propre peau leurs capsules non déchargées pour se défendre. Comme tous les cnidaires en possèdent, les cellules urticantes sont sans doute aussi anciennes que le groupe lui-même, bien plus de 500 millions d'années."
+  },
+  {
+   "k": "Shell",
+   "v": "Coquille"
+  },
+  {
+   "k": "A hard case the body can pull back into (snails, clams, turtles).",
+   "v": "Une enveloppe dure dans laquelle le corps peut se retirer (escargots, palourdes, tortues)."
+  },
+  {
+   "k": "A shell is a rigid case the soft body can retreat into. Molluscs secrete theirs from the mantle as layers of calcium carbonate on a protein framework, adding to the rim as they grow, so a snail's or clam's shell records its whole life, and nautiluses and the extinct ammonites divided theirs into gas-filled chambers for buoyancy. A turtle's shell is built quite differently, from broadened ribs and backbone fused with bony plates in the skin, and the Triassic Odontochelys from China had a complete belly shell but only an incomplete one on its back. Small shelly fossils from the earliest Cambrian record the first spread of mineral shells, when many groups armoured themselves at about the same time.",
+   "v": "Une coquille est une enveloppe rigide dans laquelle le corps mou peut se retirer. Les mollusques sécrètent la leur à partir du manteau, en couches de carbonate de calcium sur une trame de protéines, et l'agrandissent par le bord au fil de leur croissance : la coquille d'un escargot ou d'une palourde enregistre ainsi toute sa vie, et les nautiles et les ammonites disparues divisaient la leur en chambres remplies de gaz pour flotter. La carapace d'une tortue est construite tout autrement, à partir de côtes élargies et de la colonne vertébrale soudées à des plaques osseuses de la peau, et Odontochelys, du Trias de Chine, avait un plastron complet mais une carapace dorsale incomplète. Les petits fossiles coquilliers du tout début du Cambrien témoignent de la première expansion des coquilles minérales, quand de nombreux groupes se sont cuirassés à peu près en même temps."
+  },
+  {
+   "k": "Thick Hide",
+   "v": "Cuir épais"
+  },
+  {
+   "k": "Skin several centimetres thick that shrugs off teeth and horns (rhinos, elephants, hippos).",
+   "v": "Une peau épaisse de plusieurs centimètres, qui résiste aux dents et aux cornes (rhinocéros, éléphants, hippopotames)."
+  },
+  {
+   "k": "The largest land animals have some of the thickest skin of any animal: a hippopotamus's is up to about 5 cm thick on the back, a rhinoceros's reaches several centimetres on the flanks and shoulders, and an elephant's is about 2.5 cm over most of the body. Dense layers of interwoven collagen fibres make it very hard for teeth, claws and horns to pierce, so fights between rival rhinos or hippos usually leave gashes rather than deep wounds. Even so, the skin needs care: elephants, rhinos and hippos wallow in mud and throw dust over themselves to protect it from sun and biting insects. Skin impressions show that sauropods and hadrosaurs were covered in small, pebbly scales on a tough hide.",
+   "v": "Les plus grands animaux terrestres ont une peau parmi les plus épaisses du règne animal : celle de l'hippopotame atteint jusqu'à environ 5 cm sur le dos, celle du rhinocéros plusieurs centimètres sur les flancs et les épaules, et celle de l'éléphant environ 2,5 cm sur la plus grande partie du corps. Des couches denses de fibres de collagène entrelacées la rendent très difficile à percer pour les dents, les griffes et les cornes, si bien que les combats entre rhinocéros ou hippopotames rivaux laissent le plus souvent des entailles plutôt que des blessures profondes. Cette peau demande pourtant des soins : éléphants, rhinocéros et hippopotames se vautrent dans la boue et se couvrent de poussière pour la protéger du soleil et des insectes piqueurs. Des empreintes de peau montrent que les sauropodes et les hadrosaures avaient un cuir résistant couvert de petites écailles granuleuses."
+  },
+  {
+   "k": "Venomous Spines",
+   "v": "Épines venimeuses"
+  },
+  {
+   "k": "Spines grooved with venom glands that sting whatever grabs them (stonefish, lionfish, stingrays).",
+   "v": "Des épines creusées de sillons abritant des glandes à venin, qui piquent tout ce qui les saisit (poissons-pierres, rascasses volantes, pastenagues)."
+  },
+  {
+   "k": "Many fish carry their venom in fin spines rather than in the mouth. Each dorsal spine of a stonefish has a pair of venom glands lying in grooves along its sides, and its sting, the most dangerous of any fish, is agonising and occasionally fatal to people who step on one. Lionfish, scorpionfish, weevers, many catfish and the tail spine of a stingray work the same way, and among invertebrates the crown-of-thorns starfish and some sea urchins also have venomous spines. Venom has evolved independently in fishes at least 18 times, nearly always in spines used for defence.",
+   "v": "Beaucoup de poissons portent leur venin dans les épines de leurs nageoires plutôt que dans la bouche. Chaque épine dorsale d'un poisson-pierre possède une paire de glandes à venin logées dans des sillons sur ses côtés, et sa piqûre, la plus dangereuse de tous les poissons, est atrocement douloureuse et parfois mortelle pour les personnes qui marchent dessus. Les rascasses volantes, les rascasses, les vives, de nombreux poissons-chats et l'aiguillon caudal des pastenagues fonctionnent de la même façon, et chez les invertébrés, l'acanthaster (étoile de mer couronne d'épines) et certains oursins ont aussi des épines venimeuses. Le venin est apparu indépendamment au moins 18 fois chez les poissons, presque toujours dans des épines défensives."
+  },
+  {
+   "k": "Long, curved, needle-sharp claws for seizing and stabbing prey (eagles, owls, raptor dinosaurs).",
+   "v": "Des griffes longues, recourbées et acérées comme des aiguilles pour saisir et transpercer les proies (aigles, chouettes, dinosaures raptors)."
+  },
+  {
+   "k": "Birds of prey kill mainly with their feet: curved talons on powerful toes clamp shut on prey and pierce it, and ridged tendons that lock against their sheaths let an eagle keep its grip with little muscular effort. Owls squeeze their prey to death, hawks and eagles hold it down while they feed, and the harpy eagle carries off monkeys and sloths. Dromaeosaurs such as Deinonychus and Velociraptor had an enlarged, sickle-shaped claw on the second toe, held clear of the ground when walking, which they probably used to pin down prey in the same way as hawks do.",
+   "v": "Les rapaces tuent surtout avec leurs pattes : des serres recourbées, au bout de doigts puissants, se referment sur la proie et la transpercent, et des tendons striés qui se bloquent contre leur gaine permettent à un aigle de maintenir sa prise sans grand effort musculaire. Les chouettes et les hiboux tuent leurs proies en les serrant, les autours et les aigles les maintiennent au sol pendant qu'ils mangent, et la harpie féroce emporte singes et paresseux. Les dromaéosaures comme Deinonychus et Velociraptor avaient au deuxième orteil une griffe agrandie en forme de faucille, tenue relevée pendant la marche, dont ils se servaient probablement pour plaquer leurs proies au sol à la manière des autours."
+  },
+  {
+   "k": "Acute Vision",
+   "v": "Vue perçante"
+  },
+  {
+   "k": "Large eyes densely packed with receptors, for spotting prey from far off (eagles, dragonflies).",
+   "v": "De grands yeux densément garnis de photorécepteurs, pour repérer les proies de très loin (aigles, libellules)."
+  },
+  {
+   "k": "How far an animal can see detail depends on the size of its eyes and how densely they pack light receptors. Eagles and falcons have far more cones per square millimetre than humans and two foveae in each eye, one looking forwards and one to the side, so they can pick out a rabbit from more than a kilometre away. Dragonflies have up to about 30,000 facets in each compound eye, with an upward-facing zone of larger facets for spotting prey against the sky. The ichthyosaur Temnodontosaurus had eyes about 25 cm across, the largest of any known vertebrate, and the Cambrian Anomalocaris already had compound eyes with more than 16,000 lenses.",
+   "v": "La distance à laquelle un animal distingue les détails dépend de la taille de ses yeux et de la densité de leurs photorécepteurs. Les aigles et les faucons ont bien plus de cônes par millimètre carré que l'être humain et deux fovéas dans chaque œil, l'une tournée vers l'avant et l'autre sur le côté, ce qui leur permet de repérer un lapin à plus d'un kilomètre. Les libellules ont jusqu'à environ 30 000 facettes par œil composé, avec une zone de facettes plus grandes tournée vers le haut pour repérer les proies qui se découpent sur le ciel. L'ichthyosaure Temnodontosaurus avait des yeux d'environ 25 cm de diamètre, les plus grands de tous les vertébrés connus, et Anomalocaris, au Cambrien, possédait déjà des yeux composés de plus de 16 000 lentilles."
+  },
+  {
+   "k": "Crushing Jaws",
+   "v": "Mâchoires broyeuses"
+  },
+  {
+   "k": "Massive jaw muscles and stout teeth or plates that crack bone and shell (hyenas, tyrannosaurs).",
+   "v": "Des muscles masticateurs massifs et des dents ou des plaques robustes qui brisent os et coquilles (hyènes, tyrannosaures)."
+  },
+  {
+   "k": "Eating hard food calls for a short, deep jaw, huge closing muscles and blunt, stout teeth that won't snap. Spotted hyenas crack the long bones of zebras to reach the marrow and digest the fragments, and Tyrannosaurus bit hard enough to splinter bone, as its fossil droppings, full of bone fragments, show. The Triassic Placodus picked shellfish off the sea floor and crushed them on flat, pavement-like teeth, and the armoured fish Dunkleosteus crushed and sheared prey between self-sharpening bony jaw plates instead of teeth. Sea otters, wolf eels and many wrasses and rays crush shells in the same way.",
+   "v": "Se nourrir d'aliments durs exige une mâchoire courte et haute, d'énormes muscles de fermeture et des dents émoussées et robustes qui ne cassent pas. Les hyènes tachetées brisent les os longs des zèbres pour atteindre la moelle et digèrent les fragments, et Tyrannosaurus mordait assez fort pour faire éclater les os, comme le montrent ses excréments fossiles, pleins d'éclats d'os. Placodus, au Trias, ramassait des coquillages sur le fond marin et les broyait sur des dents plates en forme de pavés, et le poisson cuirassé Dunkleosteus broyait et cisaillait ses proies non pas avec des dents, mais entre des plaques osseuses de mâchoire qui s'affûtaient d'elles-mêmes. Les loutres de mer, les loups ocellés et de nombreux labres et raies broient les coquilles de la même manière."
+  },
+  {
+   "k": "Coiling around prey and tightening each time it breathes out.",
+   "v": "S'enrouler autour de la proie et serrer davantage à chaque expiration."
+  },
+  {
+   "k": "Constricting snakes strike, hold their prey with their teeth and throw coils of the body around it, tightening each time it breathes out. Experiments with boas show that the prey usually dies because its blood flow stops, which starves the brain and heart of oxygen within a minute or two, rather than from suffocation or broken bones. The snake feels the prey's heartbeat through its coils and only loosens its grip once the heart has stopped. Boas, pythons, rat snakes and kingsnakes all constrict, and the 13-metre Titanoboa of Palaeocene Colombia and Australia's madtsoiid snakes probably killed the same way.",
+   "v": "Les serpents constricteurs frappent, retiennent la proie avec leurs dents et l'enserrent de leurs anneaux, qu'ils resserrent à chacune de ses expirations. Des expériences sur des boas montrent que la proie meurt généralement parce que sa circulation sanguine s'arrête, ce qui prive le cerveau et le cœur d'oxygène en une minute ou deux, plutôt que par asphyxie ou fractures. Le serpent sent les battements du cœur de sa proie à travers ses anneaux et ne relâche son étreinte qu'une fois le cœur arrêté. Boas, pythons, serpents ratiers et serpents-rois sont tous constricteurs, et Titanoboa, long de 13 mètres, du Paléocène de Colombie, ainsi que les madtsoiidés d'Australie, tuaient probablement de la même façon."
+  },
+  {
+   "k": "Blood Feeding",
+   "v": "Hématophagie"
+  },
+  {
+   "k": "Piercing skin to drink blood, with saliva that stops it clotting.",
+   "v": "Percer la peau pour boire le sang, avec une salive qui l'empêche de coaguler."
+  },
+  {
+   "k": "Blood is rich in protein and easy to digest, and drinking it has evolved many times: in mosquitoes, fleas, lice and kissing bugs, in ticks and mites, in leeches and in vampire bats. Blood feeders inject saliva full of anticoagulants, such as hirudin from leeches, often together with painkillers and chemicals that widen blood vessels, so the blood keeps flowing unnoticed. A common vampire bat finds a blood vessel with heat-sensing pits on its nose and can drink up to about half its own weight in one meal. Because they move from host to host, blood feeders spread diseases such as malaria, plague and Lyme disease.",
+   "v": "Le sang est riche en protéines et facile à digérer, et l'hématophagie est apparue à de nombreuses reprises : chez les moustiques, les puces, les poux et les triatomes, chez les tiques et les acariens, chez les sangsues et chez les chauves-souris vampires. Les hématophages injectent une salive riche en anticoagulants, comme l'hirudine des sangsues, souvent accompagnés d'analgésiques et de substances vasodilatatrices, si bien que le sang continue de couler sans que l'hôte s'en aperçoive. Le vampire commun repère un vaisseau sanguin grâce à des fossettes thermosensibles sur son nez et peut boire jusqu'à environ la moitié de son propre poids en un seul repas. Comme ils passent d'un hôte à l'autre, les hématophages propagent des maladies comme le paludisme, la peste et la maladie de Lyme."
+  },
+  {
+   "k": "Swelling with air or water to look too big to swallow.",
+   "v": "Se gonfler d'air ou d'eau pour paraître trop gros à avaler."
+  },
+  {
+   "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
+   "v": "Quand un serpent approche, le crapaud commun se dresse sur ses pattes raidies et avale de l'air jusqu'à ce que son corps enfle, ce qui le rend plus grand, plus difficile à saisir et plus difficile à avaler ; les cératophrys et les pélobates font de même. Les poissons-globes pompent de l'eau dans un estomac très élastique et gonflent jusqu'à plusieurs fois leur taille normale en quelques secondes, et chez les poissons porcs-épics, la boule gonflée se hérisse d'épines. Les chuckwallas gonflent leurs poumons pour se coincer dans des fissures de rochers d'où les prédateurs ne peuvent pas les extraire."
   }
  ]
 }

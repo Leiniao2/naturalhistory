@@ -81,6 +81,7 @@ T = {
     "neocortex": ("found", "forest"), "echolocating_ears": ("attack", "place", ["Cave", "Karst"]),  # neocortex: a flexible mind settles varied woodland
     "prefrontal_cortex": ("item", ["coalitions", "social_hierarchy", "tool_use"], "rival"),
     "electric_organs": ("subdue", "water"),
+    "acute_vision": ("attack", "place", ["Plain", "Mountain"]),  # spotting prey from far off in open country and from crags
     # circulatory
     "pulsing_vessel": ("close_call", "place", ["SaltWater", "FreshWater"]), "open_circulation": ("defend", "place", ["Seabed"]), "closed_circulation": ("attack", "away"),
     "haemocyanin": ("eat", "cold"),                              # copper blood works in cold, thin water
@@ -96,6 +97,7 @@ T = {
     "gizzard": ("famine", "plants", LAND_PLANTS + ALGAE), "venom_glands": ("subdue", "bigger"), "jaws": "attack",
     "gastroliths": ("famine", "plants", ["Conifer", "Cycad", "Bennettitale", "Ginkgophyte"]),
     "acid_stomach": ("eat", "bigger"), "teeth": ("attack", "land"), "spiral_valve": ("eat", "water"),
+    "crushing_jaws": ("eat", "place", ["Reef"]),  # cracking shellfish on the reef
     "tooth_replacement": ("attack", "wounded"),
     "hindgut_fermentation": ("famine", "plants", ["Seed fern", "Fern", "Horsetail", "Cordaitale", "Gigantopterid"]),
     "differentiated_teeth": ("range", "plants", ["Seed fern", "Cordaitale"]), "beak": ("reproduce", "plants", ["Cycad", "Bennettitale", "Conifer", "Flowering plant"]),
@@ -140,6 +142,9 @@ T = {
     "ink_cloud": ("escape", "place", ["Coast"]), "mimicry": ("escape", "plants", ["Flowering plant"]), "batesian_mimicry": ("escape",), "mullerian_mimicry": ("defend",), "quills": ("defend", "rough"), "feathers": ("climb", "plants", ["Conifer", "Ginkgophyte"]),
     "sweat_glands": ("escape", "plains"), "blubber": ("famine", "place", ["IceSheet"]),  # sweat: cooling on a long run in open country; blubber: a store on the ice
     "structural_colour": ("item", ["courtship_dance"], "reproduce"),
+    "cnidocytes": ("defend", "place", ["Reef"]), "shell": ("close_call", "place", ["Coast", "Seabed"]),  # shell: shut in until the attacker gives up
+    "thick_hide": ("rival", "place", ["Savanna"]), "venomous_spines": ("defend", "place", ["Coast"]),  # venomous_spines: stepped on or seized in the shallows
+    "talons": ("kill", "place", ["Mountain"]),
     # locomotor
     "muscle_bands": "behavior", "segmentation": ("close_call", "place", ["Seabed"]), "coelom": ("escape", "place", ["Lakebed", "Seabed"]),  # muscle bands: to carry out a behavior
     "tail_weapons": ("use", ["tail_sweep", "tail_slap"], "defend"),
@@ -187,6 +192,7 @@ T = {
     "playing_dead": ("escape", "rough"), "group_vigilance": ("escape", "plants", ["Grass", "Sedge"]),
     "eyespot_display": ("defend", "place", ["SaltWater", "Rainforest"]), "mobbing": ("use", ["alarm_call"], "attack"),  # eyespot_display: false eyes startle attackers
     "distraction_display": ("defend", "plants", ["Grass"]),
+    "puffing_up": ("escape", "place", ["Reef", "Wetland"]),  # pufferfish on the reef, toads in the marsh
     # communication
     "pheromones": ("reproduce", "place", ["DeepSeabed"]), "substrate_vibration": ("reproduce", "place", ["Lakebed"]),
     "colour_signals": ("item", ["chromatophores", "structural_colour"], "reproduce"),
@@ -204,6 +210,7 @@ T = {
     "pursuit_hunting": ("eat", "plains"), "ambush_hunting": ("eat", "forest"),
     "plant_feeding": ("famine", "plants", LAND_PLANTS), "food_caching": ("famine", "place", ["Steppe", "Plain"]), "silk_traps": ("subdue", "forest"),  # food_caching: stores for the lean season in open country
     "omnivory_node": ("famine", "land"), "stalking": ("kill", "forest"),
+    "constriction": ("subdue", "place", ["Jungle", "Rainforest"]), "blood_feeding": ("eat", "place", ["Wetland", "River"]),  # blood_feeding: mosquitoes and leeches by the water
     "nectar_feeding_node": ("reproduce", "plants", ["Flowering plant"]),
     "fruit_eating": ("famine", "plants", ["Flowering plant", "Palm"]),
     "fungus_farming": ("build", "plants", ["Fungus"]), "grass_grazing": ("reproduce", "plants", ["Grass", "Sedge"]),

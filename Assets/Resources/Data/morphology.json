@@ -5832,6 +5832,218 @@
       "at": [
         "Savanna"
       ]
+    },
+    {
+      "id": "cnidocytes",
+      "displayName": "Stinging Cells",
+      "branch": "integument",
+      "tier": 1,
+      "row": 12,
+      "cost": 4,
+      "prerequisites": [
+        "epidermis"
+      ],
+      "unlocksGenes": [
+        "toxin_production"
+      ],
+      "description": "Cells that fire a venomous harpoon thread at a touch (jellyfish, sea anemones, corals).",
+      "lore": "Cnidocytes are found only in cnidarians. Each holds a capsule, the nematocyst, with a coiled hollow thread inside, and when a trigger hair is touched the capsule fires in under a microsecond, one of the fastest movements known in biology, turning the thread inside out to pierce skin and inject venom. A box jellyfish carries millions of them on its tentacles, and a Portuguese man o' war can kill fish much larger than the polyps that catch them. Aeolid sea slugs eat hydroids and store their unfired capsules in their own skin for defence. Since every cnidarian has them, stinging cells are probably as old as the group itself, well over 500 million years.",
+      "task": {
+        "kind": "defend",
+        "count": 1,
+        "at": "place",
+        "what": [
+          "Reef"
+        ]
+      },
+      "effects": {
+        "counterBoost": 0.2
+      },
+      "at": [
+        "Reef"
+      ]
+    },
+    {
+      "id": "shell",
+      "displayName": "Shell",
+      "branch": "integument",
+      "tier": 1,
+      "row": 13,
+      "cost": 6,
+      "prerequisites": [
+        "epidermis"
+      ],
+      "unlocksGenes": [
+        "armor_thickness"
+      ],
+      "description": "A hard case the body can pull back into (snails, clams, turtles).",
+      "lore": "A shell is a rigid case the soft body can retreat into. Molluscs secrete theirs from the mantle as layers of calcium carbonate on a protein framework, adding to the rim as they grow, so a snail's or clam's shell records its whole life, and nautiluses and the extinct ammonites divided theirs into gas-filled chambers for buoyancy. A turtle's shell is built quite differently, from broadened ribs and backbone fused with bony plates in the skin, and the Triassic Odontochelys from China had a complete belly shell but only an incomplete one on its back. Small shelly fossils from the earliest Cambrian record the first spread of mineral shells, when many groups armoured themselves at about the same time.",
+      "task": {
+        "kind": "close_call",
+        "count": 1,
+        "at": "place",
+        "what": [
+          "Coast",
+          "Seabed"
+        ]
+      },
+      "effects": {
+        "guard": 0.15
+      },
+      "at": [
+        "Lakebed"
+      ]
+    },
+    {
+      "id": "thick_hide",
+      "displayName": "Thick Hide",
+      "branch": "integument",
+      "tier": 2,
+      "row": 14,
+      "cost": 10,
+      "prerequisites": [
+        "keratin_scales"
+      ],
+      "unlocksGenes": [
+        "armor_thickness"
+      ],
+      "description": "Skin several centimetres thick that shrugs off teeth and horns (rhinos, elephants, hippos).",
+      "lore": "The largest land animals have some of the thickest skin of any animal: a hippopotamus's is up to about 5 cm thick on the back, a rhinoceros's reaches several centimetres on the flanks and shoulders, and an elephant's is about 2.5 cm over most of the body. Dense layers of interwoven collagen fibres make it very hard for teeth, claws and horns to pierce, so fights between rival rhinos or hippos usually leave gashes rather than deep wounds. Even so, the skin needs care: elephants, rhinos and hippos wallow in mud and throw dust over themselves to protect it from sun and biting insects. Skin impressions show that sauropods and hadrosaurs were covered in small, pebbly scales on a tough hide.",
+      "task": {
+        "kind": "rival",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "Savanna"
+        ]
+      },
+      "effects": {
+        "counterResist": 0.2
+      },
+      "at": [
+        "Savanna"
+      ]
+    },
+    {
+      "id": "venomous_spines",
+      "displayName": "Venomous Spines",
+      "branch": "integument",
+      "tier": 3,
+      "row": 1,
+      "cost": 9,
+      "prerequisites": [
+        "spines"
+      ],
+      "unlocksGenes": [
+        "toxin_production"
+      ],
+      "description": "Spines grooved with venom glands that sting whatever grabs them (stonefish, lionfish, stingrays).",
+      "lore": "Many fish carry their venom in fin spines rather than in the mouth. Each dorsal spine of a stonefish has a pair of venom glands lying in grooves along its sides, and its sting, the most dangerous of any fish, is agonising and occasionally fatal to people who step on one. Lionfish, scorpionfish, weevers, many catfish and the tail spine of a stingray work the same way, and among invertebrates the crown-of-thorns starfish and some sea urchins also have venomous spines. Venom has evolved independently in fishes at least 18 times, nearly always in spines used for defence.",
+      "task": {
+        "kind": "defend",
+        "count": 3,
+        "at": "place",
+        "what": [
+          "Coast"
+        ]
+      },
+      "effects": {
+        "counterBoost": 0.25
+      },
+      "at": [
+        "Coast"
+      ]
+    },
+    {
+      "id": "talons",
+      "displayName": "Talons",
+      "branch": "integument",
+      "tier": 3,
+      "row": 3,
+      "cost": 11,
+      "prerequisites": [
+        "keratin_scales"
+      ],
+      "unlocksGenes": [],
+      "description": "Long, curved, needle-sharp claws for seizing and stabbing prey (eagles, owls, raptor dinosaurs).",
+      "lore": "Birds of prey kill mainly with their feet: curved talons on powerful toes clamp shut on prey and pierce it, and ridged tendons that lock against their sheaths let an eagle keep its grip with little muscular effort. Owls squeeze their prey to death, hawks and eagles hold it down while they feed, and the harpy eagle carries off monkeys and sloths. Dromaeosaurs such as Deinonychus and Velociraptor had an enlarged, sickle-shaped claw on the second toe, held clear of the ground when walking, which they probably used to pin down prey in the same way as hawks do.",
+      "task": {
+        "kind": "kill",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "Mountain"
+        ]
+      },
+      "effects": {
+        "attackBoost": 0.15
+      },
+      "at": [
+        "Mountain"
+      ]
+    },
+    {
+      "id": "acute_vision",
+      "displayName": "Acute Vision",
+      "branch": "nervous",
+      "tier": 4,
+      "row": 4,
+      "cost": 9,
+      "prerequisites": [
+        "cephalisation"
+      ],
+      "unlocksGenes": [
+        "vision_acuity"
+      ],
+      "description": "Large eyes densely packed with receptors, for spotting prey from far off (eagles, dragonflies).",
+      "lore": "How far an animal can see detail depends on the size of its eyes and how densely they pack light receptors. Eagles and falcons have far more cones per square millimetre than humans and two foveae in each eye, one looking forwards and one to the side, so they can pick out a rabbit from more than a kilometre away. Dragonflies have up to about 30,000 facets in each compound eye, with an upward-facing zone of larger facets for spotting prey against the sky. The ichthyosaur Temnodontosaurus had eyes about 25 cm across, the largest of any known vertebrate, and the Cambrian Anomalocaris already had compound eyes with more than 16,000 lenses.",
+      "task": {
+        "kind": "attack",
+        "count": 3,
+        "at": "place",
+        "what": [
+          "Plain",
+          "Mountain"
+        ]
+      },
+      "effects": {
+        "ambushImmune": true
+      },
+      "at": [
+        "Plain",
+        "Steppe",
+        "Savanna"
+      ]
+    },
+    {
+      "id": "crushing_jaws",
+      "displayName": "Crushing Jaws",
+      "branch": "digestive",
+      "tier": 4,
+      "row": 2,
+      "cost": 10,
+      "prerequisites": [
+        "jaws"
+      ],
+      "unlocksGenes": [],
+      "description": "Massive jaw muscles and stout teeth or plates that crack bone and shell (hyenas, tyrannosaurs).",
+      "lore": "Eating hard food calls for a short, deep jaw, huge closing muscles and blunt, stout teeth that won't snap. Spotted hyenas crack the long bones of zebras to reach the marrow and digest the fragments, and Tyrannosaurus bit hard enough to splinter bone, as its fossil droppings, full of bone fragments, show. The Triassic Placodus picked shellfish off the sea floor and crushed them on flat, pavement-like teeth, and the armoured fish Dunkleosteus crushed and sheared prey between self-sharpening bony jaw plates instead of teeth. Sea otters, wolf eels and many wrasses and rays crush shells in the same way.",
+      "task": {
+        "kind": "eat",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "Reef"
+        ]
+      },
+      "effects": {
+        "killHeal": 0.15
+      },
+      "at": [
+        "Plain",
+        "Steppe",
+        "Reef"
+      ]
     }
   ]
 }

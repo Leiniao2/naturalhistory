@@ -858,6 +858,25 @@ LIFE_E.update({
  "autotomy":["light"],
  "castes":["small"],"superorganism":["small"],"waggle_dance":["small"],"wax_combs":["small"],"paper_nests":["small"],
 })
+# Items that unlock abilities (abilities.json: a species born with the ability has its item, and any
+# player's species that acquires the item gains the ability, Abilities.Gained), so each is open only to
+# the clades that really have it, not to whole phyla born with something broader
+F.update({
+ "cnidocytes":["Cnidarian"],
+ "shell":["Mollusc","Brachiopod","Turtle"],
+ "thick_hide":["Mammal","Sauropod"],
+ "venomous_spines":["Fish","Echinoderm"],
+ "talons":["Bird","Theropod"],
+ "acute_vision":["Bird","Arthropod","Marine reptile","Mammal","Squamate"],
+ "crushing_jaws":["Jawed"],
+})
+E.update({
+ "constriction":["Squamate"],
+ "blood_feeding":["Insect","Chelicerate","Worm"],  # and the vampire bat (species_audit.json)
+ "puffing_up":["Amphibian","Bony fish","Squamate"],
+})
+LIFE_F.update({"thick_hide":["big"],"venomous_spines":["water"],"talons":["hunter"],"acute_vision":["moves"],"crushing_jaws":["hunter"]})
+LIFE_E.update({"constriction":["hunter"]})
 CONDITIONS = {"water","sea","fresh","land","moves","fixed","swims","walks","flies","hunter","plants","filter","detritus","burrows","big","small","cold","dry","light","active"}
 
 # Items a species HAS from the start, by what it is (a tag above, or a species.json group): the
@@ -881,12 +900,12 @@ INNATE = {
  "Social insect":([], ["eusociality","castes","pheromones","nest_sanitation"]),
  "Mollusc":      (["gills","nephridia","mucus_coat"], []),
  "Gastropod":    (["radula"], ["withdrawal"]),
- "Bivalve":      (["filter_apparatus"], []),
+ "Bivalve":      (["filter_apparatus","shell"], []),
  "Cephalopod":   (["closed_circulation","three_hearts","camera_eyes","giant_axons","large_brain","haemocyanin","radula","chromatophores"], ["active_predation"]),
- "Cnidarian":    (["venom_glands","budding"], []),
+ "Cnidarian":    (["budding"], []),
  "Echinoderm":   (["regeneration_node","planktonic_larvae"], []),
  "Worm":         (["nephridia","closed_circulation","haemoglobin","segmentation"], ["burrow_systems"]),
- "Brachiopod":   (["filter_apparatus","planktonic_larvae"], ["settling"]),
+ "Brachiopod":   (["filter_apparatus","planktonic_larvae","shell"], ["settling"]),
  "Bryozoan":     (["filter_apparatus","colonial_living"], []),
  "Hemichordate": (["pharyngeal_slits"], []),
  "Lobopodian":   (["segmentation"], []),
@@ -908,7 +927,7 @@ INNATE = {
  "Amniote":      (["amniotic_egg","rib_breathing","metanephros","keratin_scales"], ["nesting"]),
  "Reptile":      (["uric_acid","temperature_sex"], ["basking","shade_seeking"]),
  "Squamate":     ([], ["moulting_behaviour"]),
- "Turtle":       (["beak","osteoderms"], []),
+ "Turtle":       (["beak","osteoderms","shell"], []),
  "Marine reptile":(["live_birth","salt_glands"], []),
  "Archosaur":    (["four_chambered_heart"], ["egg_guarding"]),
  "Dinosaur":     (["upright_stance","air_sacs","hollow_bones"], ["nest_defence"]),
@@ -972,11 +991,11 @@ INNATE = {
  "Squid":        (["ink_cloud"], ["schooling","vertical_migration"]),
  "Octopus":      (["ink_cloud"], ["hiding"]),
  "Belemnite":    (["ink_cloud"], []),
- "Stony coral":  (["colonial_living"], ["reef_building","synchronised_spawning"]),
- "Tabulate coral":(["colonial_living"], ["reef_building"]),
- "Rugose coral": ([], ["reef_building"]),
+ "Stony coral":  (["cnidocytes","colonial_living"], ["reef_building","synchronised_spawning"]),
+ "Tabulate coral":(["cnidocytes","colonial_living"], ["reef_building"]),
+ "Rugose coral": (["cnidocytes"], ["reef_building"]),
  "Archaeocyath": ([], ["reef_building"]),
- "Siphonophore": (["colonial_living"], []),
+ "Siphonophore": (["cnidocytes","colonial_living"], []),
  "Graptolite":   (["colonial_living"], []),
  "Ant":          ([], ["eusociality","castes","pheromones","nest_sanitation"]),
  "Termite":      ([], ["eusociality","castes","termite_mounds"]),
@@ -997,10 +1016,29 @@ INNATE = {
  "Mayfly":       (["insect_wings"], []),
  "Titanopteran": (["insect_wings"], []),
  "Scorpion":     (["venom_glands","book_lungs"], ["ambush_hunting"]),
+ # stinging cells: the true cnidarians (not the Ediacaran fronds and discs tagged with them)
+ "Jellyfish":    (["cnidocytes"], []),
+ "Sea anemone":  (["cnidocytes"], []),
+ "Coral":        (["cnidocytes"], []),
+ "Octocoral":    (["cnidocytes"], []),
+ "Early cnidarian": (["cnidocytes"], []),
+ "Stem anthozoan": (["cnidocytes"], []),
+ # shells: the shelled snails and cephalopods (slugs, sea slugs, octopuses and squid have lost theirs)
+ "Sea snail":    (["shell"], []),
+ "Land snail":   (["shell"], []),
+ "Freshwater snail": (["shell"], []),
+ "Abalone":      (["shell"], []),
+ "Pteropod":     (["shell"], []),
+ "Nautiloid cephalopod": (["shell"], []),
+ "Ammonoid":     (["shell"], []),
+ "Heteromorph ammonite": (["shell"], []),
+ "Bactritid":    (["shell"], []),
+ "Early cephalopod": (["shell"], []),
+ "Stem mollusc": (["shell"], []),
 }
 # gene (species.json "genes") at this expression or more → items; "one": only the first it can have
 GENE_INNATE = [
- ("toxin_production", 0.6, ["venom_glands","toxic_skin"], [], True),
+ ("toxin_production", 0.6, ["cnidocytes","venom_glands","toxic_skin"], [], True),
  ("echolocation",     0.6, ["echolocating_ears"], [], False),
  ("electroreception", 0.6, ["electroreceptors"], [], False),
  ("camouflage",       0.6, ["chromatophores"], ["hiding"], False),

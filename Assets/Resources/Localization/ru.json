@@ -48135,6 +48135,114 @@
   {
    "k": "And every animal of a player's species with {0}",
    "v": "И у каждого животного вида игрока с {0}"
+  },
+  {
+   "k": "Stinging Cells",
+   "v": "Стрекательные клетки"
+  },
+  {
+   "k": "Cells that fire a venomous harpoon thread at a touch (jellyfish, sea anemones, corals).",
+   "v": "Клетки, которые от прикосновения выстреливают ядовитую нить-гарпун (медузы, актинии, кораллы)."
+  },
+  {
+   "k": "Cnidocytes are found only in cnidarians. Each holds a capsule, the nematocyst, with a coiled hollow thread inside, and when a trigger hair is touched the capsule fires in under a microsecond, one of the fastest movements known in biology, turning the thread inside out to pierce skin and inject venom. A box jellyfish carries millions of them on its tentacles, and a Portuguese man o' war can kill fish much larger than the polyps that catch them. Aeolid sea slugs eat hydroids and store their unfired capsules in their own skin for defence. Since every cnidarian has them, stinging cells are probably as old as the group itself, well over 500 million years.",
+   "v": "Книдоциты есть только у стрекающих (книдарий). Каждый содержит капсулу — нематоцисту — со свёрнутой внутри полой нитью, и при прикосновении к чувствительному волоску-триггеру капсула срабатывает быстрее чем за микросекунду — это одно из самых быстрых движений, известных в биологии, — выворачивая нить наизнанку, чтобы пробить кожу и ввести яд. Кубомедуза несёт на щупальцах миллионы таких клеток, а португальский кораблик способен убить рыбу намного крупнее ловящих её полипов. Эолидовые голожаберные моллюски поедают гидроидов и запасают их невыстрелившие капсулы в собственной коже для защиты. Поскольку они есть у всех стрекающих, стрекательные клетки, вероятно, так же древни, как сама группа, — им намного больше 500 миллионов лет."
+  },
+  {
+   "k": "Shell",
+   "v": "Панцирь"
+  },
+  {
+   "k": "A hard case the body can pull back into (snails, clams, turtles).",
+   "v": "Твёрдый футляр, в который может втянуться тело (улитки, двустворчатые моллюски, черепахи)."
+  },
+  {
+   "k": "A shell is a rigid case the soft body can retreat into. Molluscs secrete theirs from the mantle as layers of calcium carbonate on a protein framework, adding to the rim as they grow, so a snail's or clam's shell records its whole life, and nautiluses and the extinct ammonites divided theirs into gas-filled chambers for buoyancy. A turtle's shell is built quite differently, from broadened ribs and backbone fused with bony plates in the skin, and the Triassic Odontochelys from China had a complete belly shell but only an incomplete one on its back. Small shelly fossils from the earliest Cambrian record the first spread of mineral shells, when many groups armoured themselves at about the same time.",
+   "v": "Панцирь, или раковина, — жёсткий футляр, в котором может укрыться мягкое тело. Моллюски выделяют свою раковину мантией слоями карбоната кальция на белковом каркасе, наращивая её по краю по мере роста, так что раковина улитки или двустворки хранит запись всей её жизни, а наутилусы и вымершие аммониты разделяли свою на заполненные газом камеры для плавучести. Панцирь черепахи устроен совсем иначе: он образован расширенными рёбрами и позвоночником, сросшимися с костными пластинами в коже, а у триасового одонтохелиса из Китая был полный брюшной щит, но лишь неполный спинной. Мелкая раковинная фауна самого начала кембрия отражает первое распространение минеральных раковин, когда многие группы обзавелись бронёй примерно в одно и то же время."
+  },
+  {
+   "k": "Thick Hide",
+   "v": "Толстая шкура"
+  },
+  {
+   "k": "Skin several centimetres thick that shrugs off teeth and horns (rhinos, elephants, hippos).",
+   "v": "Кожа толщиной в несколько сантиметров, которой не страшны зубы и рога (носороги, слоны, бегемоты)."
+  },
+  {
+   "k": "The largest land animals have some of the thickest skin of any animal: a hippopotamus's is up to about 5 cm thick on the back, a rhinoceros's reaches several centimetres on the flanks and shoulders, and an elephant's is about 2.5 cm over most of the body. Dense layers of interwoven collagen fibres make it very hard for teeth, claws and horns to pierce, so fights between rival rhinos or hippos usually leave gashes rather than deep wounds. Even so, the skin needs care: elephants, rhinos and hippos wallow in mud and throw dust over themselves to protect it from sun and biting insects. Skin impressions show that sauropods and hadrosaurs were covered in small, pebbly scales on a tough hide.",
+   "v": "У крупнейших наземных животных одна из самых толстых кож в животном мире: у бегемота она достигает около 5 см на спине, у носорога — нескольких сантиметров на боках и плечах, а у слона составляет около 2,5 см на большей части тела. Плотные слои переплетённых коллагеновых волокон делают её очень трудной для зубов, когтей и рогов, поэтому схватки соперничающих носорогов или бегемотов обычно оставляют порезы, а не глубокие раны. Тем не менее кожа требует ухода: слоны, носороги и бегемоты валяются в грязи и посыпают себя пылью, чтобы защитить её от солнца и кусачих насекомых. Отпечатки кожи показывают, что зауроподы и гадрозавры были покрыты мелкой, похожей на гальку чешуёй на прочной шкуре."
+  },
+  {
+   "k": "Venomous Spines",
+   "v": "Ядовитые шипы"
+  },
+  {
+   "k": "Spines grooved with venom glands that sting whatever grabs them (stonefish, lionfish, stingrays).",
+   "v": "Шипы с бороздками, где лежат ядовитые железы, жалят всякого, кто их схватит (бородавчатки, крылатки, хвостоколы)."
+  },
+  {
+   "k": "Many fish carry their venom in fin spines rather than in the mouth. Each dorsal spine of a stonefish has a pair of venom glands lying in grooves along its sides, and its sting, the most dangerous of any fish, is agonising and occasionally fatal to people who step on one. Lionfish, scorpionfish, weevers, many catfish and the tail spine of a stingray work the same way, and among invertebrates the crown-of-thorns starfish and some sea urchins also have venomous spines. Venom has evolved independently in fishes at least 18 times, nearly always in spines used for defence.",
+   "v": "Многие рыбы носят яд не во рту, а в шипах плавников. Каждый спинной шип бородавчатки несёт пару ядовитых желёз, лежащих в бороздках по его бокам, а её укол — самый опасный среди всех рыб — мучительно болезнен и иногда смертелен для людей, наступивших на неё. Так же устроены крылатки, скорпены, морские дракончики, многие сомы и хвостовой шип хвостоколов, а среди беспозвоночных ядовитые шипы есть и у морской звезды «терновый венец» и некоторых морских ежей. Ядовитость возникала у рыб независимо по меньшей мере 18 раз, почти всегда в шипах, служащих для защиты."
+  },
+  {
+   "k": "Long, curved, needle-sharp claws for seizing and stabbing prey (eagles, owls, raptor dinosaurs).",
+   "v": "Длинные изогнутые когти, острые как иглы, чтобы хватать и пронзать добычу (орлы, совы, динозавры-рапторы)."
+  },
+  {
+   "k": "Birds of prey kill mainly with their feet: curved talons on powerful toes clamp shut on prey and pierce it, and ridged tendons that lock against their sheaths let an eagle keep its grip with little muscular effort. Owls squeeze their prey to death, hawks and eagles hold it down while they feed, and the harpy eagle carries off monkeys and sloths. Dromaeosaurs such as Deinonychus and Velociraptor had an enlarged, sickle-shaped claw on the second toe, held clear of the ground when walking, which they probably used to pin down prey in the same way as hawks do.",
+   "v": "Хищные птицы убивают в основном ногами: изогнутые когти на сильных пальцах смыкаются на добыче и пронзают её, а ребристые сухожилия, сцепляющиеся со своими влагалищами, позволяют орлу удерживать хватку почти без мышечных усилий. Совы душат добычу, сжимая её, ястребы и орлы прижимают её, пока едят, а гарпия уносит обезьян и ленивцев. У дромеозаврид, таких как дейноних и велоцираптор, на втором пальце был увеличенный серповидный коготь, который при ходьбе держался над землёй; вероятно, им прижимали добычу так же, как это делают ястребы."
+  },
+  {
+   "k": "Acute Vision",
+   "v": "Острое зрение"
+  },
+  {
+   "k": "Large eyes densely packed with receptors, for spotting prey from far off (eagles, dragonflies).",
+   "v": "Крупные глаза с плотно расположенными рецепторами, чтобы замечать добычу издалека (орлы, стрекозы)."
+  },
+  {
+   "k": "How far an animal can see detail depends on the size of its eyes and how densely they pack light receptors. Eagles and falcons have far more cones per square millimetre than humans and two foveae in each eye, one looking forwards and one to the side, so they can pick out a rabbit from more than a kilometre away. Dragonflies have up to about 30,000 facets in each compound eye, with an upward-facing zone of larger facets for spotting prey against the sky. The ichthyosaur Temnodontosaurus had eyes about 25 cm across, the largest of any known vertebrate, and the Cambrian Anomalocaris already had compound eyes with more than 16,000 lenses.",
+   "v": "То, на каком расстоянии животное различает детали, зависит от размера его глаз и от того, насколько плотно в них расположены светочувствительные рецепторы. У орлов и соколов колбочек на квадратный миллиметр гораздо больше, чем у человека, и в каждом глазу по две центральные ямки — одна направлена вперёд, другая вбок, — поэтому они могут разглядеть кролика с расстояния более километра. У стрекоз в каждом фасеточном глазу примерно до 30 000 фасеток, причём в обращённой вверх зоне фасетки крупнее, чтобы замечать добычу на фоне неба. У ихтиозавра темнодонтозавра глаза были около 25 см в поперечнике — крупнейшие среди всех известных позвоночных, а у кембрийского аномалокариса уже были фасеточные глаза с более чем 16 000 линз."
+  },
+  {
+   "k": "Crushing Jaws",
+   "v": "Дробящие челюсти"
+  },
+  {
+   "k": "Massive jaw muscles and stout teeth or plates that crack bone and shell (hyenas, tyrannosaurs).",
+   "v": "Мощные челюстные мышцы и крепкие зубы или пластины, раскалывающие кости и раковины (гиены, тираннозавры)."
+  },
+  {
+   "k": "Eating hard food calls for a short, deep jaw, huge closing muscles and blunt, stout teeth that won't snap. Spotted hyenas crack the long bones of zebras to reach the marrow and digest the fragments, and Tyrannosaurus bit hard enough to splinter bone, as its fossil droppings, full of bone fragments, show. The Triassic Placodus picked shellfish off the sea floor and crushed them on flat, pavement-like teeth, and the armoured fish Dunkleosteus crushed and sheared prey between self-sharpening bony jaw plates instead of teeth. Sea otters, wolf eels and many wrasses and rays crush shells in the same way.",
+   "v": "Питание твёрдой пищей требует короткой высокой челюсти, огромных мышц-замыкателей и тупых крепких зубов, которые не сломаются. Пятнистые гиены раскалывают длинные кости зебр, чтобы добраться до костного мозга, и переваривают обломки, а тираннозавр кусал с такой силой, что дробил кости, о чём говорят его окаменевшие экскременты, полные костных осколков. Триасовый плакодус собирал моллюсков с морского дна и давил их плоскими зубами, напоминающими мостовую, а панцирная рыба дунклеостей дробила и разрезала добычу не зубами, а самозатачивающимися костными челюстными пластинами. Каланы, угревидные зубатки и многие губаны и скаты раскалывают раковины тем же способом."
+  },
+  {
+   "k": "Coiling around prey and tightening each time it breathes out.",
+   "v": "Обвиться вокруг добычи и сжимать её при каждом выдохе."
+  },
+  {
+   "k": "Constricting snakes strike, hold their prey with their teeth and throw coils of the body around it, tightening each time it breathes out. Experiments with boas show that the prey usually dies because its blood flow stops, which starves the brain and heart of oxygen within a minute or two, rather than from suffocation or broken bones. The snake feels the prey's heartbeat through its coils and only loosens its grip once the heart has stopped. Boas, pythons, rat snakes and kingsnakes all constrict, and the 13-metre Titanoboa of Palaeocene Colombia and Australia's madtsoiid snakes probably killed the same way.",
+   "v": "Душащие змеи наносят удар, удерживают добычу зубами и обвивают её кольцами тела, сжимая их при каждом её выдохе. Эксперименты с удавами показывают, что добыча обычно гибнет из-за остановки кровотока, которая за минуту-другую лишает мозг и сердце кислорода, а не от удушья или переломов. Змея чувствует сердцебиение жертвы через свои кольца и ослабляет хватку, только когда сердце остановится. Удавы, питоны, лазающие полозы и королевские змеи — все душат добычу, и 13-метровая титанобоа из палеоцена Колумбии, а также австралийские мадцоиевые змеи, вероятно, убивали так же."
+  },
+  {
+   "k": "Blood Feeding",
+   "v": "Кровопийство"
+  },
+  {
+   "k": "Piercing skin to drink blood, with saliva that stops it clotting.",
+   "v": "Прокалывать кожу, чтобы пить кровь, со слюной, которая не даёт ей свёртываться."
+  },
+  {
+   "k": "Blood is rich in protein and easy to digest, and drinking it has evolved many times: in mosquitoes, fleas, lice and kissing bugs, in ticks and mites, in leeches and in vampire bats. Blood feeders inject saliva full of anticoagulants, such as hirudin from leeches, often together with painkillers and chemicals that widen blood vessels, so the blood keeps flowing unnoticed. A common vampire bat finds a blood vessel with heat-sensing pits on its nose and can drink up to about half its own weight in one meal. Because they move from host to host, blood feeders spread diseases such as malaria, plague and Lyme disease.",
+   "v": "Кровь богата белком и легко переваривается, и питание ею возникало много раз: у комаров, блох, вшей и клопов-поцелуйчиков, у иксодовых и других клещей, у пиявок и у летучих мышей-вампиров. Кровососы впрыскивают слюну, полную антикоагулянтов, например гирудина пиявок, часто вместе с обезболивающими веществами и веществами, расширяющими сосуды, так что кровь продолжает течь незаметно для хозяина. Обыкновенный вампир находит кровеносный сосуд с помощью термочувствительных ямок на носу и может выпить за один раз примерно до половины собственного веса. Переходя от хозяина к хозяину, кровососы разносят такие болезни, как малярия, чума и болезнь Лайма."
+  },
+  {
+   "k": "Swelling with air or water to look too big to swallow.",
+   "v": "Раздуваться воздухом или водой, чтобы казаться слишком большим для заглатывания."
+  },
+  {
+   "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
+   "v": "Когда приближается змея, серая жаба приподнимается на выпрямленных ногах и заглатывает воздух, пока тело не раздуется, — так она становится крупнее, её труднее схватить и труднее проглотить; так же поступают рогатки и чесночницы. Иглобрюхи накачивают воду в очень растяжимый желудок и за считаные секунды раздуваются в несколько раз против обычного размера, а у рыб-ежей раздутый шар ощетинивается иглами. Чаквеллы раздувают лёгкие, чтобы заклиниться в расщелинах скал, откуда хищники не могут их вытащить."
   }
  ]
 }

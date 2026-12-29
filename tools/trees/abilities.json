@@ -1810,6 +1810,73 @@
     "swallowImmune": true
    },
    "why": "Shared warning colours: predators can't swallow it whole"
+  },
+  "cnidocytes": {
+   "at": [
+    "Reef"
+   ],
+   "effects": {
+    "counterBoost": 0.2
+   },
+   "why": "Corals and anemones sting whatever brushes against the reef"
+  },
+  "shell": {
+   "at": [
+    "Lakebed"
+   ],
+   "effects": {
+    "guard": 0.15
+   },
+   "why": "Snails, mussels and pond turtles shut themselves in on the lake floor"
+  },
+  "thick_hide": {
+   "at": [
+    "Savanna"
+   ],
+   "effects": {
+    "counterResist": 0.2
+   },
+   "why": "Rhinos and elephants shrug off the horns and teeth of the savanna"
+  },
+  "venomous_spines": {
+   "at": [
+    "Coast"
+   ],
+   "effects": {
+    "counterBoost": 0.25
+   },
+   "why": "Stonefish and stingrays in the shallows sting whatever treads on them"
+  },
+  "talons": {
+   "at": [
+    "Mountain"
+   ],
+   "effects": {
+    "attackBoost": 0.15
+   },
+   "why": "Eagles strike from mountain crags"
+  },
+  "acute_vision": {
+   "at": [
+    "Plain",
+    "Steppe",
+    "Savanna"
+   ],
+   "effects": {
+    "ambushImmune": true
+   },
+   "why": "Sees danger coming from far off across open country"
+  },
+  "crushing_jaws": {
+   "at": [
+    "Plain",
+    "Steppe",
+    "Reef"
+   ],
+   "effects": {
+    "killHeal": 0.15
+   },
+   "why": "Nothing of a kill is wasted: hyenas crack the bones of the plains, shell-crushers the reef's molluscs"
   }
  },
  "ethology": {
@@ -3336,6 +3403,34 @@
     "heal": 0.1
    },
    "why": "sea otters rest in coastal kelp"
+  },
+  "constriction": {
+   "at": [
+    "Jungle",
+    "Rainforest"
+   ],
+   "effects": {
+    "attackBoost": 0.15
+   },
+   "why": "Boas and pythons coil around prey in the rainforest"
+  },
+  "blood_feeding": {
+   "at": [
+    "River"
+   ],
+   "effects": {
+    "starveResist": 0.25
+   },
+   "why": "Leeches and mosquitoes wait long between blood meals by the water"
+  },
+  "puffing_up": {
+   "at": [
+    "Wetland"
+   ],
+   "effects": {
+    "guard": 0.15
+   },
+   "why": "Toads swell up when a snake finds them in the marsh"
   }
  }
 }

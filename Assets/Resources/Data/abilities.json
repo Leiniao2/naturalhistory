@@ -44,7 +44,9 @@
    ],
    "species": [],
    "unlockBehaviors": [],
-   "unlockFunctions": [],
+   "unlockFunctions": [
+    "cnidocytes"
+   ],
    "type": "poison",
    "onTouch": "poison"
   },
@@ -108,7 +110,9 @@
    "id": "trap",
    "name": "Trap",
    "description": "Waits in a web, behind a lure or at the bottom of a pit: its prey that moves onto its tile or next to it is eaten there, once a turn, unless it can't be swallowed whole.",
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "silk_traps"
+   ],
    "groups": [
     "Orb-weaver spider",
     "Cobweb spider",
@@ -194,6 +198,10 @@
    "id": "placoid_scales",
    "name": "Placoid scales",
    "description": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "unlockFunctions": [
+    "placoid_scales"
+   ],
+   "unlockBehaviors": [],
    "groups": [
     "Mackerel shark",
     "Carpet shark",
@@ -297,10 +305,13 @@
    "description": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and has half its actions next turn.",
    "groups": [
     "Boa",
-    "Madtsoiid snake"
+    "Madtsoiid snake",
+    "Python"
    ],
    "species": [],
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "constriction"
+   ],
    "unlockFunctions": [],
    "type": "entangle"
   },
@@ -410,7 +421,9 @@
     "namurotypus_sippeli"
    ],
    "unlockBehaviors": [],
-   "unlockFunctions": []
+   "unlockFunctions": [
+    "acute_vision"
+   ]
   },
   {
    "id": "camouflage",
@@ -452,9 +465,7 @@
    "id": "shell_retreat",
    "name": "Shell retreat",
    "description": "Pulls into its shell: it can't be swallowed whole, unless the attacker has a crushing bite.",
-   "unlockBehaviors": [
-    "withdrawal"
-   ],
+   "unlockBehaviors": [],
    "groups": [
     "Sea turtle",
     "Tortoise",
@@ -477,7 +488,9 @@
     "proganochelys_quenstedti",
     "kayentachelys_aprix"
    ],
-   "unlockFunctions": [],
+   "unlockFunctions": [
+    "shell"
+   ],
    "type": "calcium"
   },
   {
@@ -597,7 +610,9 @@
     "placodus_gigas"
    ],
    "unlockBehaviors": [],
-   "unlockFunctions": [],
+   "unlockFunctions": [
+    "crushing_jaws"
+   ],
    "type": "strike",
    "strikes": true
   },
@@ -645,8 +660,7 @@
    "name": "Swarm",
    "description": "Overwhelms with sheer numbers: its attacks are a mass attack, and it can attack animals of any size bigger than itself.",
    "unlockBehaviors": [
-    "eusociality",
-    "schooling"
+    "eusociality"
    ],
    "groups": [
     "Ant"
@@ -675,7 +689,9 @@
     "ornithonyssus_bacoti",
     "leptotrombidium_deliense"
    ],
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "blood_feeding"
+   ],
    "unlockFunctions": [],
    "type": "pierce",
    "strikes": true,
@@ -696,7 +712,9 @@
     "brown_rat",
     "plasmodium_falciparum"
    ],
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "blood_feeding"
+   ],
    "unlockFunctions": [],
    "type": "poison"
   },
@@ -707,8 +725,7 @@
    "unlockFunctions": [
     "hibernation_node",
     "torpor",
-    "aestivation",
-    "diapause"
+    "aestivation"
    ],
    "unlockBehaviors": [],
    "gene": "hibernation",
@@ -774,10 +791,13 @@
    "groups": [
     "True toad",
     "Horned frog",
-    "Spadefoot toad"
+    "Spadefoot toad",
+    "Pufferfish"
    ],
    "species": [],
-   "unlockBehaviors": []
+   "unlockBehaviors": [
+    "puffing_up"
+   ]
   },
   {
    "id": "thanatosis",
@@ -792,7 +812,9 @@
    "species": [
     "didelphis_marsupialis"
    ],
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "playing_dead"
+   ],
    "type": "mind"
   },
   {
@@ -835,7 +857,9 @@
    "id": "bioluminescence",
    "name": "Bioluminescence",
    "description": "Flashes with light when attacked: the startled attacker has half its actions next turn.",
-   "unlockFunctions": [],
+   "unlockFunctions": [
+    "bioluminescence"
+   ],
    "groups": [
     "Dinoflagellate",
     "Siphonophore",
@@ -849,7 +873,9 @@
     "enypniastes_eximia",
     "arachnocampa_luminosa"
    ],
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "light_signals"
+   ],
    "type": "light",
    "onTouch": "hold"
   },
@@ -887,6 +913,10 @@
    "id": "talons",
    "name": "Talons",
    "description": "Grips and stabs with sharp talons or sickle claws: its attacks pierce.",
+   "unlockFunctions": [
+    "talons"
+   ],
+   "unlockBehaviors": [],
    "type": "pierce",
    "groups": [
     "Eagle",
@@ -922,6 +952,10 @@
    "id": "tusks",
    "name": "Tusks",
    "description": "Gores with long tusks: its attacks pierce.",
+   "unlockFunctions": [
+    "tusks"
+   ],
+   "unlockBehaviors": [],
    "type": "pierce",
    "groups": [
     "Proboscidean",
@@ -1025,6 +1059,10 @@
    "id": "thick_hide",
    "name": "Thick hide",
    "description": "A hide several centimetres thick, with little feeling in it.",
+   "unlockFunctions": [
+    "thick_hide"
+   ],
+   "unlockBehaviors": [],
    "type": "numb",
    "groups": [
     "Rhinocerotoid",
@@ -1039,6 +1077,11 @@
    "id": "bony_armour",
    "name": "Bony armour",
    "description": "Bony plates and scutes set in its skin.",
+   "unlockFunctions": [
+    "osteoderms",
+    "dermal_armour"
+   ],
+   "unlockBehaviors": [],
    "type": "calcium",
    "groups": [
     "Ankylosaur",
@@ -1120,6 +1163,10 @@
    "id": "venomous_spines",
    "name": "Venomous spines",
    "description": "Its spines carry venom: whatever attacks it is poisoned.",
+   "unlockFunctions": [
+    "venomous_spines"
+   ],
+   "unlockBehaviors": [],
    "type": "poison",
    "groups": [],
    "species": [
@@ -1145,6 +1192,10 @@
    "id": "colony_defence",
    "name": "Colony defence",
    "description": "The whole colony turns out against an intruder: its attacks and counterattacks are a mass attack.",
+   "unlockFunctions": [],
+   "unlockBehaviors": [
+    "castes"
+   ],
    "type": "swarm",
    "groups": [
     "Bee",
@@ -1159,6 +1210,10 @@
    "id": "mobbing",
    "name": "Mobbing",
    "description": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, its attacks and counterattacks are a mass attack.",
+   "unlockFunctions": [],
+   "unlockBehaviors": [
+    "mobbing"
+   ],
    "type": "swarm",
    "groups": [],
    "species": [
@@ -1176,6 +1231,10 @@
    "id": "eyespots",
    "name": "Eyespots",
    "description": "Flashes eyespots or startling colours at its attackers: a startled attacker has half its actions next turn.",
+   "unlockFunctions": [],
+   "unlockBehaviors": [
+    "eyespot_display"
+   ],
    "type": "mind",
    "groups": [],
    "species": [
