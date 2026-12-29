@@ -53,6 +53,18 @@ namespace NaturalHistory.Evolution
         public List<SpeciesItems> speciesAllow;
         public List<SpeciesItems> speciesInnateAdd;
         public List<SpeciesItems> speciesInnateRemove;
+        // Of everything its clade could have, what a group really learns in play (tools/evolution/
+        // group_items.json): what its real members have or do, as many as that is, so a species meets
+        // a handful of cards, not a hundred
+        public List<GroupItems> groupItems;
+    }
+
+    [Serializable]
+    public class GroupItems
+    {
+        public string group;
+        public List<string> functions;
+        public List<string> behaviors;
     }
 
     [Serializable]
@@ -230,12 +242,27 @@ namespace NaturalHistory.Evolution
         {
             if (species == null || node == null) return true;
             Load();
-            return (CanHave(species, node.id, isFunction) || Exempt(species).Contains((node.id, isFunction)))
+            return (Learns(species, node, isFunction) || Exempt(species).Contains((node.id, isFunction)))
                 && Unmet(species, node.id, isFunction) == null;
         }
 
+        // Whether the species can learn the item: a group with a list (groupItems) learns what is on
+        // it, even beyond its clade's tags (sea turtles navigate by the Earth's field though few
+        // reptiles do), and nothing else but the free roots its clade starts from; its own review
+        // still closes or opens items to it (speciesDeny / speciesAllow). A group without a list
+        // learns all its clade can have.
+        private static bool Learns(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
+        {
+            if (species == null || groupLearns == null || !groupLearns.TryGetValue(species.group ?? "", out var l) || node.cost == 0)
+                return CanHave(species, node.id, isFunction);
+            if (Listed(speciesDeny, species, node.id, isFunction)) return false;
+            return (isFunction ? l.f : l.b).Contains(node.id) || Listed(speciesAllow, species, node.id, isFunction);
+        }
+
         // Whether the item is in the species' trees at all: its clade can have it (trait_rules.json
-        // functions / behaviors), or it has it from the start or its links need it. How it lives
+        // functions / behaviors), or it has it from the start or its links need it. Its group may
+        // still not learn it (CanAcquire: groupItems): magnetic navigation is in every reptile's
+        // tree, since sea turtles navigate so, but greyed out for a lizard. How it lives
         // doesn't matter here (an item it would need to live otherwise for is still in its trees,
         // greyed out). The trees show only these, so each major group has its own (Malpighian
         // tubules only an arthropod's, mammary glands only a mammal's: TreePanel)
@@ -243,7 +270,7 @@ namespace NaturalHistory.Evolution
         {
             if (species == null || node == null) return true;
             Load();
-            return CanHave(species, node.id, isFunction) || Exempt(species).Contains((node.id, isFunction));
+            return CanHave(species, node.id, isFunction) || OnList(species, node.id, isFunction) || Exempt(species).Contains((node.id, isFunction));
         }
 
         // Whether the species can have the item at all, as CanAcquire by id: its clade, how it lives
@@ -255,9 +282,14 @@ namespace NaturalHistory.Evolution
         {
             if (species == null) return true;
             Load();
-            return (CanHave(species, id, isFunction) || Exempt(species).Contains((id, isFunction)))
+            return (CanHave(species, id, isFunction) || OnList(species, id, isFunction) || Exempt(species).Contains((id, isFunction)))
                 && Unmet(species, id, isFunction) == null;
         }
+
+        // Whether the item is on the species' group's list (groupItems) and its own review doesn't close it
+        private static bool OnList(SpeciesDefinition species, string id, bool isFunction) =>
+            groupLearns != null && groupLearns.TryGetValue(species.group ?? "", out var l) && (isFunction ? l.f : l.b).Contains(id)
+            && !Listed(speciesDeny, species, id, isFunction);
 
         // What of the item's needs the species' way of life doesn't meet (null if none, or it has or
         // needs the item anyway): the conditions, e.g. ["water"]; a list of options reads "land|flies"
@@ -421,6 +453,7 @@ namespace NaturalHistory.Evolution
 
         // The per-species tables (SpeciesItems): species id -> (functions, behaviors)
         private static Dictionary<string, (HashSet<string> f, HashSet<string> b)> speciesDeny, speciesAllow, speciesInnateAdd, speciesInnateRemove;
+        private static Dictionary<string, (HashSet<string> f, HashSet<string> b)> groupLearns; // group -> what it learns (groupItems)
 
         private static bool Listed(Dictionary<string, (HashSet<string> f, HashSet<string> b)> table, SpeciesDefinition species, string id, bool isFunction) =>
             species != null && table != null && table.TryGetValue(species.id, out var items) && (isFunction ? items.f : items.b).Contains(id);
@@ -464,6 +497,11 @@ namespace NaturalHistory.Evolution
                 speciesInnateAdd    = BySpecies(rules.speciesInnateAdd);
                 speciesInnateRemove = BySpecies(rules.speciesInnateRemove);
                 geneInnate = rules.geneInnate ?? new List<GeneInnateRule>();
+                groupLearns = new Dictionary<string, (HashSet<string>, HashSet<string>)>();
+                foreach (var g in rules.groupItems ?? new List<GroupItems>())
+                    if (!string.IsNullOrEmpty(g.group))
+                        groupLearns[g.group] = (new HashSet<string>(g.functions ?? new List<string>()),
+                                                new HashSet<string>(g.behaviors ?? new List<string>()));
             }
 
             foreach (var evolution in ContentPacks.Layers<EvolutionFile>("Data/evolution"))
@@ -505,6 +543,7 @@ namespace NaturalHistory.Evolution
                 all.speciesAllow        = Join(all.speciesAllow, l.speciesAllow);
                 all.speciesInnateAdd    = Join(all.speciesInnateAdd, l.speciesInnateAdd);
                 all.speciesInnateRemove = Join(all.speciesInnateRemove, l.speciesInnateRemove);
+                all.groupItems          = Join(all.groupItems, l.groupItems);
             }
             return all;
         }
