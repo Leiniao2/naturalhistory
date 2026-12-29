@@ -253,7 +253,7 @@ namespace NaturalHistory.World
                 case "cenchrus": AddElephantGrass(b, rng, root, size * m * 0.21f, plant); return true;
                 case "tedelea": AddTedelea(b, rng, root, size * 0.09f * m * 1.1f, plant); return true;
                 case "rubus": AddBramble(b, rng, root, size * 0.045f * m, plant); return true;
-                case "cycadeoidea": AddCycadeoidea(b, rng, root, size * 0.8f * m * 1.4f, plant); return true;
+                case "cycadeoidea": AddCycadeoidea(b, rng, root, size * 0.8f * m * 0.7f, plant); return true;
                 case "ranunculus_acris": AddMeadowButtercup(b, rng, root, size * m, plant); return true;
                 case "zygopteris": AddZygopteris(b, rng, root, size * 0.09f * m * 1.2f, plant); return true;
                 case "ptilophyllum": AddPtilophyllum(b, rng, root, size * 0.8f * m, plant); return true;
@@ -395,7 +395,7 @@ namespace NaturalHistory.World
                 case "meliorchis": AddG4Orchid(b, rng, root, size * m, plant, 3); return true; // (mi-g4)
                 case "succinanthera": AddG4Orchid(b, rng, root, size * m, plant, 4); return true; // (mi-g4)
                 case "welwitschiophyllum": AddWelwitschia(b, rng, root, size * 0.18f * m * 1.3f, plant); return true; // (mi-g4: leaves only known; habit after Welwitschia)
-                case "monanthesia": AddCycadeoidea(b, rng, root, size * 0.8f * m * 1.4f, plant); return true; // (mi-g4: a cycadeoid trunk with cones among the leaf bases)
+                case "monanthesia": AddCycadeoidea(b, rng, root, size * 0.8f * m * 0.7f, plant); return true; // (mi-g4: a cycadeoid trunk with cones among the leaf bases)
                 case "azolla": AddG4Azolla(b, rng, root, size * m, plant.Tint, size); return true; // (mi-g4)
                 case "cladium": AddG4Sawgrass(b, rng, root, size * m, plant); return true; // (mi-g4)
                 case "zingiberopsis": AddG4Zingiberopsis(b, rng, root, size * m, plant); return true; // (mi-g4)

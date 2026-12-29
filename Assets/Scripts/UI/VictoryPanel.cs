@@ -6,6 +6,7 @@ using NaturalHistory.Evolution;
 using NaturalHistory.Players;
 using NaturalHistory.Progression;
 using NaturalHistory.Territory;
+using NaturalHistory.World;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -131,32 +132,23 @@ namespace NaturalHistory.UI
         private void Wisdom(Player human)
         {
             how.text = Loc.T("Evolve Homo sapiens from one of your own species. A Homo sapiens group captured, won over or chosen at the start doesn't count.");
+            int steps = Victory.WisdomStepsReached(human), all = Victory.WisdomSteps.Length;
             bool done = Victory.HasWisdom(human);
-            var path = done ? null : PathToWisdom(human);
-            int steps = path != null ? path.Count - 1 : 0;
-            Bar(done ? Loc.T("Done: you have evolved Homo sapiens") :
-                path == null ? Loc.T("None of your species can evolve toward Homo sapiens yet") :
-                Loc.F("Your closest species is {0} evolutions from Homo sapiens", steps),
-                done ? 1f : path == null ? 0f : 1f / (1f + steps));
-            if (path != null)
+            Bar(done ? Loc.T("Done: you have evolved Homo sapiens") : Loc.F("{0} of {1} steps from a protist to Homo sapiens", steps, all), (float)steps / all);
+            // the twelve steps, protist to human: those your animals have reached or descend from in colour, the rest grey
+            body.Add(new Label(Loc.T("The way there")).WithClass("victory-section"));
+            var chain = new VisualElement().WithClass("victory-cards");
+            for (int i = 0; i < all; i++)
             {
-                // the way there, species by species: yours (now or once) in colour, those still to come grey
-                body.Add(new Label(Loc.F("The way there: {0} steps", steps)).WithClass("victory-section"));
-                var chain = new VisualElement().WithClass("victory-cards");
-                var evolution = EvolutionManager.Instance;
-                for (int i = 0; i < path.Count; i++)
-                {
-                    var def = GameDataLoader.GetSpecies(path[i]);
-                    bool had = evolution != null && (evolution.CopiesOf(human).Any(c => c.species == path[i]) || evolution.EverOwned(path[i]));
-                    var card = Card(def != null ? SpeciesPortraits.Painting(def) : null, SpeciesName(path[i]),
-                                    def != null ? Loc.T(def.firstAge) : "", had, null);
-                    card.EnableInClassList("victory-key", EvolutionData.IsKeySpecies(path[i]));
-                    chain.Add(card);
-                    if (i < path.Count - 1) chain.Add(new Label("→").WithClass("victory-arrow"));
-                }
-                body.Add(chain);
+                var id = Victory.WisdomSteps[i];
+                var def = GameDataLoader.GetSpecies(id);
+                var card = Card(def != null ? SpeciesPortraits.Painting(def) : null, SpeciesName(id), def != null ? Loc.T(def.firstAge) : "", i < steps, null);
+                card.EnableInClassList("victory-key", EvolutionData.IsKeySpecies(id));
+                chain.Add(card);
+                if (i < all - 1) chain.Add(new Label("→").WithClass("victory-arrow"));
             }
-            Rivals(p => Victory.HasWisdom(p) ? Loc.T("done") : PathToWisdom(p) is { } way ? Loc.F("{0} evolutions away", way.Count - 1) : Loc.T("no way yet"));
+            body.Add(chain);
+            Rivals(p => Victory.HasWisdom(p) ? Loc.T("done") : Loc.F("{0}/{1} steps", Victory.WisdomStepsReached(p), all));
         }
 
         // Total Dominion: every rival's cradle in your hands
@@ -237,7 +229,24 @@ namespace NaturalHistory.UI
             how.text = Loc.T("Explore every tile in every layer: the surface and the sky, and the world under sea level. What your animals and your territory see is explored, and stays explored from one period to the next.");
             float share = Victory.ExploredShare(human);
             Bar(Loc.F("{0}% of the world explored", Mathf.FloorToInt(share * 100f)), share);
-            Rivals(p => Loc.F("{0}%", Mathf.FloorToInt(Victory.ExploredShare(p) * 100f)));
+            // a card for each layer: its share explored large, a meter under it; in colour once all of it is
+            body.Add(new Label(Loc.T("Layer by layer")).WithClass("victory-section"));
+            var layers = new VisualElement().WithClass("victory-cards");
+            foreach (var (layer, name) in new[] { (MapLayer.Surface, Loc.T("Surface")), (MapLayer.Under, Loc.T("Underground") + " / " + Loc.T("Seabed")), (MapLayer.Sky, Loc.T("Sky")) })
+            {
+                float f = FogOfWar.ExploredShare(human, layer);
+                var card = Card(null, name, Loc.F("{0} of its tiles seen", Mathf.FloorToInt(f * 100f) + "%"), f >= 0.999f, f);
+                var big = new Label(Mathf.FloorToInt(f * 100f) + "%") { pickingMode = PickingMode.Ignore };
+                big.style.fontSize = 40; big.style.unityFontStyleAndWeight = FontStyle.Bold;
+                big.style.unityTextAlign = TextAnchor.MiddleCenter; big.style.flexGrow = 1;
+                card.Q(className: "victory-card-pic")?.Add(big);
+                layers.Add(card);
+            }
+            body.Add(layers);
+            Rivals(p => Loc.F("{0}%", Mathf.FloorToInt(Victory.ExploredShare(p) * 100f)) + " · " +
+                        Mathf.FloorToInt(FogOfWar.ExploredShare(p, MapLayer.Surface) * 100f) + "% / " +
+                        Mathf.FloorToInt(FogOfWar.ExploredShare(p, MapLayer.Under) * 100f) + "% / " +
+                        Mathf.FloorToInt(FogOfWar.ExploredShare(p, MapLayer.Sky) * 100f) + "%");
         }
 
         // ---------- Pieces ----------
