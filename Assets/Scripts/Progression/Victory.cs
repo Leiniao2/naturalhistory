@@ -228,26 +228,39 @@ namespace NaturalHistory.Progression
                 return evolution == null || AgeManager.Instance == null ? 0
                     : evolution.CopiesOf(p).Where(c => c.group != null && Matches(w.who, c, p)).Select(c => GameDataLoader.GetSpecies(c.species)).Where(d => d != null)
                         .Select(d => (int)AgeManager.Instance.CurrentAge - FirstAge(d)).DefaultIfEmpty(0).Max();
-            if (w.patch > 0 || w.herd > 0 || w.kinds > 0)
+            if (w.herd > 0 || w.kinds > 0)
             {
                 if (evolution == null) return 0;
                 var who = evolution.CopiesOf(p).Where(c => c.group != null && Matches(w.who, c, p)).ToList();
-                if (w.herd > 0) return who.Count;
-                if (w.kinds > 0) return who.Select(c => c.species).Distinct().Count();
-                var cells = who.Select(c => c.group.Cell).Where(c => c != null).Distinct().ToList();
-                if (w.works.Count > 0) // and each tile one of these bioworks of the player's (a reef with its own coral group)
-                {
-                    var built = Bioworks.Instance?.Of(p).Where(b => w.works.Contains(b.Definition.id) && b.Cell != null).Select(b => b.Cell).ToHashSet();
-                    cells = built == null ? new List<HexCell>() : cells.Where(built.Contains).ToList();
-                }
-                return LargestPatch(cells);
+                return w.herd > 0 ? who.Count : who.Select(c => c.species).Distinct().Count();
             }
+            if (w.patch > 0 || w.cluster > 0) return LargestPatch(PatchCells(p, w)).Count;
             var bioworks = Bioworks.Instance;
             if (bioworks == null || w.works.Count == 0) return 0;
-            var mine = bioworks.Of(p).Where(b => w.works.Contains(b.Definition.id)).ToList();
-            if (w.cluster <= 0) return mine.Count;
-            return LargestPatch(mine.Where(b => b.Cell != null).Select(b => b.Cell).Distinct().ToList());
+            return bioworks.Of(p).Count(b => w.works.Contains(b.Definition.id));
         }
+
+        // The tiles a patch or cluster wonder counts for `p`: those of its groups that match (patch),
+        // each also with one of the wonder's bioworks of the player's if it asks for works; or those of
+        // its bioworks of the wonder (cluster)
+        private static List<HexCell> PatchCells(Player p, WonderDefinition w)
+        {
+            var evolution = EvolutionManager.Instance;
+            var built = Bioworks.Instance?.Of(p).Where(b => w.works.Contains(b.Definition.id) && b.Cell != null).Select(b => b.Cell).ToHashSet()
+                        ?? new HashSet<HexCell>();
+            if (w.cluster > 0) return built.ToList();
+            if (evolution == null) return new List<HexCell>();
+            var cells = evolution.CopiesOf(p).Where(c => c.group != null && Matches(w.who, c, p)).Select(c => c.group.Cell).Where(c => c != null).Distinct();
+            return (w.works.Count > 0 ? cells.Where(built.Contains) : cells).ToList(); // (a reef with its own coral group)
+        }
+
+        // `p`'s largest patch toward a patch or cluster wonder: the tiles side by side it counts (empty
+        // for other wonders); the computer players gather round it (Players/AiPlayers.TryGather)
+        public static HashSet<HexCell> PatchOf(Player p, WonderDefinition w) =>
+            p == null || w == null || w.patch <= 0 && w.cluster <= 0 ? new HashSet<HexCell>() : LargestPatch(PatchCells(p, w));
+
+        // Whether the group (copy `c`, `p`'s) is one a patch, herd or kinds wonder counts
+        public static bool Counts(WonderDefinition w, OwnedCopy c, Player p) => w != null && c?.group != null && p != null && Matches(w.who, c, p);
 
         // Whether one more group of copy `c`'s species would bring `p` closer to a wonder still to be had:
         // one asking for many groups of one species (its most numerous), a herd or a patch of such
@@ -301,28 +314,28 @@ namespace NaturalHistory.Progression
         private static int FirstAge(SpeciesDefinition d) =>
             Enum.TryParse(d.firstAge, true, out GeologicalAge a) ? (int)a : 0;
 
-        // The most of `cells` side by side in one connected patch
-        private static int LargestPatch(List<HexCell> cells)
+        // The largest connected patch of `cells`, side by side
+        private static HashSet<HexCell> LargestPatch(List<HexCell> cells)
         {
             var grid = HexGrid.Instance;
-            if (grid == null || cells.Count == 0) return 0;
+            var best = new HashSet<HexCell>();
+            if (grid == null || cells.Count == 0) return best;
             var at = cells.ToHashSet();
             var seen = new HashSet<HexCell>();
-            int best = 0;
             foreach (var start in at)
             {
                 if (!seen.Add(start)) continue;
-                int n = 0;
+                var patch = new HashSet<HexCell>();
                 var open = new Stack<HexCell>();
                 open.Push(start);
                 while (open.Count > 0)
                 {
                     var c = open.Pop();
-                    n++;
+                    patch.Add(c);
                     foreach (var nb in grid.GetNeighbors(c))
                         if (nb != null && at.Contains(nb) && seen.Add(nb)) open.Push(nb);
                 }
-                best = Mathf.Max(best, n);
+                if (patch.Count > best.Count) best = patch;
             }
             return best;
         }

@@ -1,5 +1,5 @@
 {
-  "name": "v5",
+  "name": "v6",
   "order": [
     "evolve",
     "attack",
@@ -54,5 +54,9 @@
   "foundReserve": 10,
   "foundMinLandforms": 1,
   "upkeepHorizon": 10,
-  "foundGateShift": -2
+  "foundGateShift": -2,
+  "scoutShare": 0.4,
+  "scoutMax": 4,
+  "settleReach": 12,
+  "wonderGather": 0.8
 }

@@ -29,10 +29,14 @@ namespace NaturalHistory.Players
     //  3. walks onto a rival's habitat center it can reach, which takes it over (more often the more aggressive)
     //  4. settles down into a new habitat center once it has animals to spare: now and then, or surely where
     //     the land is good enough while it keeps an EP reserve (AiStrategy.foundReserve)
-    //  5. reproduces onto a free neighbouring tile, only when it needs to (NeedsYoung: a wonder, its last
+    //  5. reproduces onto a free neighbouring tile, only when it needs to (NeedsYoung: a wonder, or an item a
+    //     wonder asks for that comes by breeding (BreedsForItem), its last
     //     groups, a center to settle)
-    //  6. otherwise moves: to food if it is going hungry, else, now and then, outward to spread, looking
-    //     only at a few tiles it can reach (the one far goal it plans for is a rival cradle it has seen)
+    //  6. otherwise moves: one a wonder of groups or works side by side counts to its player's patch
+    //     (TryGather: AiStrategy.wonderGather), a scout toward the nearest ground its player hasn't seen, a settler toward
+    //     the site it picked for a new habitat center (TryScout, TrySettle: AiStrategy.scoutShare,
+    //     settleReach); else toward a rival cradle it has seen, else to food if it is going hungry,
+    //     else, now and then, outward to spread, looking only at a few tiles it can reach
     // Wild groups (no owner) do the same without evolving or EP: they strike back at whoever attacked
     // them, hunters go for their prey, now and then one drives off a weaker neighbour of a player's,
     // hungry groups move to food, they reproduce now and then when healthy (capped so the map doesn't
@@ -55,6 +59,13 @@ namespace NaturalHistory.Players
         // map draw (it played everything in one frame, which froze the game on big maps)
         private const double FrameBudgetMs = 5.0;
         private const int SampledOptions = 6; // TryMove compares this many of the tiles it could go to
+        private const int GoalSearch = 2500;  // tiles a scout's or settler's search looks through at most
+        private const int ScoutsApart = 6;    // a player's scouts head for unknown ground at least this far apart
+        private const int GatherReach = 12;   // a group walks this far at most to join its player's patch toward a wonder
+
+        // Far goals, kept from turn to turn (not saved: a loaded game picks them afresh)
+        private readonly Dictionary<ColonyGroup, HexCell> scoutGoals = new(), settleGoals = new();
+        private readonly HashSet<int> settleLooked = new(); // players one of whose groups looked for a site this turn
 
         private readonly Dictionary<int, int> points = new();
         private readonly System.Diagnostics.Stopwatch frameTime = new();
@@ -235,6 +246,7 @@ namespace NaturalHistory.Players
             if (Evolution == null) yield break;
             var strategy = AiStrategy.For(player);
             var mood = strategy.Mood(Personality(player));
+            PickScouts(player, strategy);
             // (their species' items come by their tasks, as the human player's: Progression/TreeTasks)
             foreach (var copy in Evolution.CopiesOf(player).ToList())
             {
@@ -283,7 +295,8 @@ namespace NaturalHistory.Players
                         case "build":     done = TryBuild(copy, mood, strategy); break;
                         case "found":     done = TryFound(copy, mood, strategy); break;
                         case "reproduce": done = TryReproduce(copy, mood, strategy); break;
-                        case "move":      done = TryMarch(g, mood, strategy) || TryMove(g, mood.expansion * strategy.wanderScale * 2f, strategy.explorePull * mood.expansion); break;
+                        case "move":      done = TryGather(copy, strategy) || TryScout(g) || TrySettle(copy, strategy) || TryMarch(g, mood, strategy)
+                                                 || TryMove(g, mood.expansion * strategy.wanderScale * 2f, strategy.explorePull * mood.expansion); break;
                     }
                     if (done) break;
                 }
@@ -391,7 +404,12 @@ namespace NaturalHistory.Players
             var territory = TerritoryManager.Instance;
             var player = copy.group?.Owner;
             if (territory == null || player == null) return false;
-            if (Evolution.CopiesOf(player).Count(c => c.group != null) < st.foundSpareBase + st.foundSparePerCenter * player.Centers.Count + st.foundGateShift) return false;
+            if (settleGoals.TryGetValue(copy.group, out var site) && site == copy.group.Cell) // a settler at the site it walked to
+            {
+                settleGoals.Remove(copy.group);
+                if (territory.FoundBlocker(copy.group) == null && territory.Found(copy.group, out _)) return true;
+            }
+            if (!CanSpareSettler(player, st)) return false;
             int landforms = territory.Preview(copy.group.Cell, copy.group.HoldLayer, player).landforms.Count;
             // surely where the range is good enough and it keeps its reserve (a center is free unless the group keeps, foundKeeps)
             int cost = TerritoryManager.Keeps(copy.group) ? Evolution.FoundCost(copy.group) : 0;
@@ -402,6 +420,190 @@ namespace NaturalHistory.Players
             return territory.FoundBlocker(copy.group) == null && territory.Found(copy.group, out _);
         }
 
+        // Whether `player` has groups enough to spare one for a new habitat center
+        private bool CanSpareSettler(Player player, AiStrategy st) =>
+            Evolution.CopiesOf(player).Count(c => c.group != null) >= st.foundSpareBase + st.foundSparePerCenter * player.Centers.Count + st.foundGateShift;
+
+        // ---------- Far goals: scouting and settling ----------
+
+        // Its scouts this turn: those it had, while they still have somewhere to go, and more of its
+        // groups that can move up to AiStrategy.scoutShare of them, the farthest-sighted and quickest first
+        private void PickScouts(Player player, AiStrategy st)
+        {
+            settleLooked.Remove(player.Index);
+            foreach (var gone in scoutGoals.Keys.Concat(settleGoals.Keys).Where(g => g == null || !Colonies.Groups.Contains(g)).ToList())
+            {
+                scoutGoals.Remove(gone);
+                settleGoals.Remove(gone);
+            }
+            var gathered = st.wonderGather > 0f ? WonderPatches(player) : new HashSet<HexCell>(); // (those in a wonder's patch stay in it)
+            var movers = Evolution.CopiesOf(player).Select(c => c.group).Where(g => g != null && g.CanMove && Colonies.Groups.Contains(g) && !gathered.Contains(g.Cell)).ToList();
+            int want = st.scoutShare <= 0f || movers.Count < 2 ? 0 : Mathf.Clamp(Mathf.RoundToInt(movers.Count * st.scoutShare), 1, st.scoutMax);
+            var mine = scoutGoals.Keys.Where(g => g.Owner == player).ToList();
+            foreach (var extra in mine.Skip(want)) scoutGoals.Remove(extra);
+            foreach (var g in movers.Where(g => !scoutGoals.ContainsKey(g) && !settleGoals.ContainsKey(g))
+                                    .OrderByDescending(g => FogOfWar.Vision(g) * 2 + CombatStats.Of(g.Definition).moves)
+                                    .Take(Mathf.Max(0, want - Mathf.Min(want, mine.Count))))
+                scoutGoals[g] = null; // its goal is picked when it moves (TryScout)
+        }
+
+        // The patches toward wonders still to be had that `player` has begun (Victory.PatchOf)
+        private static HashSet<HexCell> WonderPatches(Player player)
+        {
+            var cells = new HashSet<HexCell>();
+            if (Victory.Instance == null) return cells;
+            foreach (var w in Victory.AllWonders)
+                if ((w.patch > 0 || w.cluster > 0) && Victory.Instance.Holder(w.id) == null)
+                    cells.UnionWith(Victory.PatchOf(player, w));
+            return cells;
+        }
+
+        // Living Wonders, for a wonder of groups or bioworks side by side (patch, cluster) still to be had
+        // that this group counts toward or can build for (AiStrategy.wonderGather): in the patch its
+        // player has begun, it stays (a builder of a cluster moves on); else, up to GatherReach tiles off, it walks to a free tile beside
+        // the patch where it can live (and build, in one of its player's ranges, if the wonder asks for
+        // works: TryBuild builds there)
+        private bool TryGather(OwnedCopy copy, AiStrategy st)
+        {
+            var g = copy.group;
+            var player = g?.Owner;
+            var victory = Victory.Instance;
+            var territory = TerritoryManager.Instance;
+            if (st.wonderGather <= 0f || victory == null || player == null || !g.CanMove || !g.HasActions()) return false;
+            if (scoutGoals.ContainsKey(g) || settleGoals.ContainsKey(g) || rng.NextDouble() > st.wonderGather) return false;
+            var work = Bioworks.For(g.Definition);
+            foreach (var w in Victory.AllWonders)
+            {
+                if ((w.patch <= 0 && w.cluster <= 0) || victory.Holder(w.id) != null || Victory.Reached(player, w)) continue;
+                bool builds = work != null && w.works.Contains(work.id);
+                if (w.cluster > 0 ? !builds : !Victory.Counts(w, copy, player) || (w.works.Count > 0 && !builds)) continue;
+                var patch = Victory.PatchOf(player, w);
+                if (patch.Count == 0) continue; // (none begun: TryBuild or breeding begins one)
+                if (patch.Contains(g.Cell) && w.patch > 0) return true; // counted in it: it stays (a builder in a cluster moves on to build beside it)
+                bool Beside(HexCell c) =>
+                    !patch.Contains(c) && HexGrid.Instance.GetNeighbors(c).Any(patch.Contains) && g.CanLiveAt(c)
+                    && (w.works.Count == 0 || Bioworks.Instance?.At(c) == null && territory != null && territory.RangeOf(c, player) != null);
+                if (Beside(g.Cell)) return w.works.Count == 0; // there: it stays (to build next turn, TryBuild)
+                var to = Reachable(g, GatherReach).Select(x => x.cell).FirstOrDefault(Beside);
+                if (to != null && StepToward(g, to)) return true;
+            }
+            return false;
+        }
+
+        // A scout's move: a step toward the nearest ground its player hasn't seen in its layer (its goal
+        // stays until it has been seen); with none in reach it is a scout no more
+        private bool TryScout(ColonyGroup g)
+        {
+            if (!scoutGoals.TryGetValue(g, out var goal) || !g.CanMove || !g.HasActions()) return false;
+            if (goal == null || FogOfWar.Explored(g.Owner, goal, g.Layer))
+            {
+                var others = scoutGoals.Where(x => x.Key != g && x.Key.Owner == g.Owner && x.Value != null).Select(x => x.Value).ToList();
+                var territory = TerritoryManager.Instance;
+                goal = Nearest(g, c => !FogOfWar.Explored(g.Owner, c, g.Layer)
+                                       && (territory == null || others.All(o => territory.Distance(o, c) >= ScoutsApart)));
+                if (goal == null) { scoutGoals.Remove(g); return false; }
+                scoutGoals[g] = goal;
+            }
+            if (StepToward(g, goal)) return true;
+            scoutGoals[g] = null; // (blocked this turn: another goal next time)
+            return false;
+        }
+
+        // A settler's move: once its player can spare a group for a new habitat center and has no
+        // settler on the way, the group picks the best site up to AiStrategy.settleReach tiles off, if it
+        // is better than where it stands (more landforms in range), and walks there; TryFound founds it
+        private bool TrySettle(OwnedCopy copy, AiStrategy st)
+        {
+            var g = copy.group;
+            var territory = TerritoryManager.Instance;
+            if (st.settleReach <= 0 || territory == null || g?.Owner == null || !g.CanMove || !g.HasActions()) return false;
+            if (!settleGoals.TryGetValue(g, out var site))
+            {
+                if (settleGoals.Keys.Any(o => o.Owner == g.Owner) || scoutGoals.ContainsKey(g) || !CanSpareSettler(g.Owner, st)) return false;
+                if (!settleLooked.Add(g.Owner.Index)) return false; // (one search a turn: it weighs every site in reach)
+                if (TerritoryManager.Keeps(g) && Points(g.Owner.Index) < Evolution.FoundCost(g)) return false;
+                int here = territory.FoundBlocker(g) == null ? territory.Preview(g.Cell, g.HoldLayer, g.Owner).landforms.Count : -1;
+                site = BestSite(g, st.settleReach, out int landforms);
+                if (site == null || landforms <= here) return false;
+                settleGoals[g] = site;
+            }
+            if (!CanSettle(g, site)) { settleGoals.Remove(g); return false; } // taken or crowded meanwhile
+            return site != g.Cell && StepToward(g, site);
+        }
+
+        // Whether a center of g's could go on `cell` (as TerritoryManager.FoundBlocker, but for there)
+        private static bool CanSettle(ColonyGroup g, HexCell cell)
+        {
+            var territory = TerritoryManager.Instance;
+            if (territory == null || cell == null || !g.CanLiveAt(cell) || TerrainStress.Of(g, cell) > 0f) return false;
+            if (cell.IsMountain && !RealmAbilities.Has(g.Owner, RealmAbilities.MountainCenters)) return false;
+            if (Bioworks.Instance?.At(cell) != null || territory.CenterAt(cell) != null) return false;
+            return territory.CenterWithin(cell, TerritoryManager.MinCenterGap, Niches.HoldLayer(g.Layer, cell)) == null;
+        }
+
+        // The site up to `reach` tiles off with the most landforms in range, the nearest of those
+        private HexCell BestSite(ColonyGroup g, int reach, out int landforms)
+        {
+            var territory = TerritoryManager.Instance;
+            HexCell best = null;
+            int bestForms = -1, bestSteps = int.MaxValue;
+            foreach (var (cell, steps) in Reachable(g, reach))
+            {
+                if (!CanSettle(g, cell)) continue;
+                int forms = territory.Preview(cell, Niches.HoldLayer(g.Layer, cell), g.Owner).landforms.Count;
+                if (forms > bestForms || forms == bestForms && steps < bestSteps) { best = cell; bestForms = forms; bestSteps = steps; }
+            }
+            landforms = bestForms;
+            return best;
+        }
+
+        // A step toward a far goal: the tile it can reach this turn whose way on to the goal is
+        // shortest (over ground it can enter), on ground it is made for where it can
+        private bool StepToward(ColonyGroup g, HexCell goal)
+        {
+            var toGoal = new Dictionary<HexCell, int>();
+            foreach (var (cell, steps) in Reachable(g, int.MaxValue, goal)) toGoal[cell] = steps;
+            if (!toGoal.TryGetValue(g.Cell, out int now)) return false; // cut off from it
+            var range = RangeOf(g);
+            var options = range.Destinations.Where(c => c != g.Cell && toGoal.ContainsKey(c) && toGoal[c] < now && g.CanLiveAt(c)).ToList();
+            var suited = options.Where(c => TerrainStress.Of(g, c) <= 0f && range.HurtTo(c) <= 0f).ToList();
+            if (suited.Count > 0) options = suited;
+            var to = options.OrderBy(c => toGoal[c]).FirstOrDefault();
+            if (to == null) return false;
+            var path = range.PathTo(to);
+            return path != null && path.Count > 0 && Colonies.Travel(g, path);
+        }
+
+        // The first tile, nearest first, over ground g can enter, that `wanted` takes
+        private HexCell Nearest(ColonyGroup g, Func<HexCell, bool> wanted) =>
+            Reachable(g, int.MaxValue).Select(x => x.cell).Skip(1).FirstOrDefault(wanted);
+
+        // The tiles g could walk to over ground it can enter (any tile at the edge: the unknown counts),
+        // nearest first, with the steps to each, up to `reach` steps and GoalSearch tiles; from `from`
+        // (its own tile by default) outward
+        private IEnumerable<(HexCell cell, int steps)> Reachable(ColonyGroup g, int reach, HexCell from = null)
+        {
+            var grid = HexGrid.Instance;
+            var start = from ?? g.Cell;
+            if (grid == null || start == null) yield break;
+            var steps = new Dictionary<HexCell, int> { [start] = 0 };
+            var open = new Queue<HexCell>();
+            open.Enqueue(start);
+            while (open.Count > 0 && steps.Count <= GoalSearch)
+            {
+                var c = open.Dequeue();
+                int s = steps[c];
+                yield return (c, s);
+                if (s >= reach) continue;
+                foreach (var n in grid.GetNeighbors(c))
+                    if (n != null && !steps.ContainsKey(n) && (n == g.Cell || g.CanEnter(n)))
+                    {
+                        steps[n] = s + 1;
+                        open.Enqueue(n);
+                    }
+            }
+        }
+
         // Builds the group's biowork (Bioworks) where it stands, if that is in the range of one of
         // the player's habitat centers, once the player has animals to spare (three groups or more),
         // now and then: next to its own of the same kind if they
@@ -410,10 +612,14 @@ namespace NaturalHistory.Players
         {
             var works = Bioworks.Instance;
             var g = copy.group;
-            if (works == null || g?.Owner == null || Bioworks.For(g.Definition) == null) return false;
+            if (works == null || g?.Owner == null || Bioworks.For(g.Definition) == null || settleGoals.ContainsKey(g)) return false; // (a settler keeps its site free)
             if (Evolution.CopiesOf(g.Owner).Count(c => c.group != null) < st.buildMinGroups) return false;
             var def = Bioworks.For(g.Definition);
-            var wonder = st.wonderBuild > 0f ? WonderFor(g.Owner, def) : null; // Living Wonders
+            var wonder = st.wonderBuild > 0f || st.wonderGather > 0f ? WonderFor(g.Owner, def) : null; // Living Wonders
+            // next to its patch toward a wonder of works side by side (where TryGather brought it): surely
+            if (st.wonderGather > 0f && wonder != null && Victory.PatchOf(g.Owner, wonder) is { Count: > 0 } patch && !patch.Contains(g.Cell)
+                && HexGrid.Instance.GetNeighbors(g.Cell).Any(patch.Contains))
+                return works.Blocker(g) == null && works.Build(g, out _);
             if (rng.NextDouble() > st.buildBase + st.buildByExpansion * mood.expansion + (wonder != null ? st.wonderBuild * (0.5f + mood.expansion) : 0f)) return false;
             int mates = HexGrid.Instance.GetNeighbors(g.Cell).Count(n => works.At(n) is Biowork w && w.Definition == def && w.Owner != null && w.Owner.Index == g.Owner.Index);
             float together = def.clusterIncome + def.clusterDefense * 10f;
@@ -451,10 +657,36 @@ namespace NaturalHistory.Players
             var player = copy.group?.Owner;
             if (player == null) return false;
             if (Victory.WantsMoreOf(player, copy)) return true;
+            if (st.wonderGather > 0f && BreedsForItem(copy)) return true;
             var mine = Evolution.CopiesOf(player).Where(c => c.group != null).ToList();
             if (mine.Count(c => c.species == copy.species) <= 1 && mine.Count <= 3) return true;
             int spare = st.foundSpareBase + st.foundSparePerCenter * player.Centers.Count;
             return mine.Count < spare && rng.NextDouble() < st.reproduceBase + st.reproduceByExpansion * mood.expansion;
+        }
+
+        // Living Wonders: whether its species can come by breeding (the item's task, TreeTasks
+        // "reproduce") to a Functions or Behaviors item it hasn't yet that a wonder still to be had asks
+        // its groups to have (WonderWho.traits: mass spawning's synchronised spawning); a young comes
+        // next to it, so the next birth is beside its own kind (the "crowd" the task may ask)
+        private bool BreedsForItem(OwnedCopy copy)
+        {
+            var player = copy.group?.Owner;
+            var def = copy.group?.Definition;
+            var progression = ProgressionManager.Instance;
+            var traits = player != null && def != null ? Evolution.TraitsOf(player.Index, def.id) : null;
+            if (traits == null || progression == null || Victory.Instance == null) return false;
+            foreach (var w in Victory.AllWonders)
+            {
+                if (w.who?.traits == null || w.who.traits.Count == 0 || Victory.Instance.Holder(w.id) != null) continue;
+                foreach (var id in w.who.traits)
+                {
+                    if (traits.functions.Contains(id) || traits.behaviors.Contains(id)) continue;
+                    var behavior = progression.Ethology?.Get(id);
+                    var node = behavior ?? progression.Morphology?.Get(id);
+                    if (node?.task?.kind == "reproduce" && EvolutionData.CanAcquire(def, node, behavior == null)) return true;
+                }
+            }
+            return false;
         }
 
         // ---------- Fighting ----------

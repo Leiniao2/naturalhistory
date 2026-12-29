@@ -79,6 +79,19 @@ namespace NaturalHistory.Players
         // (all 0: the play before victories)
         public float wisdomPull, cradleRaid, cradleMarch, wonderBuild, explorePull;
 
+        // Far goals, kept from turn to turn (AiPlayers.TryScout, TrySettle):
+        //   scouting: scoutShare of its groups that can move (at least one, at most scoutMax, once it has
+        //     two or more) head for the nearest ground it hasn't seen, each to its own (0: none), so the
+        //     AI comes to know the whole map and meets its rivals;
+        //   settling: one group at a time walks out to the best site for a new habitat center up to
+        //     settleReach tiles off (the most landforms, the nearest), and founds it there (0: none)
+        public float scoutShare;
+        public int   scoutMax = 3, settleReach;
+        //   gathering for Living Wonders: with chance wonderGather a group a wonder of groups or works side
+        //     by side counts (or builds for) walks to its player's patch toward it, and stays in it; a builder
+        //     beside the patch builds there surely (0: none)
+        public float wonderGather;
+
         // Personality on top of the faction's: each is added and clamped to 0..1
         public float aggressionShift, expansionShift, evolutionShift, cautionShift;
 

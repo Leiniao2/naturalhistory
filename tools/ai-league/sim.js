@@ -73,6 +73,11 @@ const DEFAULT_STRATEGY = {
   restBelow: 0,           // a group under this share of its HP rests to heal: it only breeds, evolves or finishes off a foe
   keenWeakest: 0,         // extra keenness to fight the weakest rival player's groups (by animal power) // only evolve into a species that has food where the group stands   // >= 0: reproduce without the dice roll whenever EP stays at least this after paying
   // "guard" in order: a group on its own center stays to hold it; else it walks onto an unheld own center it can reach
+  // far goals (AiPlayers.TryScout, TrySettle): scoutShare of the groups that can move (1..scoutMax, from 2
+  // groups) head for the nearest unexplored tile, each its own; one settler walks to the best site for a
+  // center up to settleReach tiles off and founds it there (0: none)
+  scoutShare: 0, scoutMax: 3, settleReach: 0,
+  wonderGather: 0, // (AiPlayers.TryGather: wonders and bioworks aren't modelled here)
   aggressionShift: 0, expansionShift: 0, evolutionShift: 0, cautionShift: 0,
 };
 const withDefaults = s => Object.assign({}, DEFAULT_STRATEGY, s || {});
@@ -150,6 +155,7 @@ function playGame(opts) {
     return {
       i, faction: faction.id, label: s.label || strategy.name, strategy, mood: moodOf(faction.personality || {}, strategy),
       ep: START_POINTS, centers: [], cradle: -1, explored: new Set(), lastBred: new Map(), born: new Map(),
+      scouts: new Map(), settler: null, // far goals: group uid -> goal tile (-1: to pick); { uid, cell }
       stats: { evolve: 0, attackWild: 0, attackPlayer: 0, raid: 0, found: 0, reproduce: 0, move: 0, idle: 0,
                killWild: 0, killPlayer: 0, lostToWild: 0, lostToPlayer: 0, diedAttacking: 0, attrition: 0, epEarned: 0, epSpent: 0,
                centersLost: 0, centersTaken: 0, upkeep: 0, diedOut: 0 },
@@ -339,8 +345,21 @@ function playGame(opts) {
     return true;
   }
 
+  const canSpare = seat => { const st = seat.strategy; return groupsOf(seat.i).length >= st.foundSpareBase + st.foundSparePerCenter * seat.centers.length + st.foundGateShift; };
+  const canSettle = (g, i) => N.canPlace(g.def, game.cells[i], age) && N.stressOf(g.def, game.cells[i]) <= 0 && game.cells[i].kind !== "Mountain"
+    && !centers.some(c => game.dist(c.cell, i) <= MIN_CENTER_GAP);
+  function foundHere(g, seat) {
+    seat.stats.found++;
+    game.remove(g);
+    centers.push({ cell: g.cell, seat: seat.i }); seat.centers.push(g.cell);
+    return true;
+  }
   function tryFound(g, seat) {
     const st = seat.strategy;
+    if (seat.settler && seat.settler.uid === g.uid && seat.settler.cell === g.cell) { // a settler at the site it walked to
+      seat.settler = null;
+      if (groupsOf(seat.i).length > 1 && canSettle(g, g.cell)) return foundHere(g, seat);
+    }
     if (groupsOf(seat.i).length < st.foundSpareBase + st.foundSparePerCenter * seat.centers.length + st.foundGateShift || groupsOf(seat.i).length <= 1) return false;
     if (game.cells[g.cell].kind === "Mountain") return false; // no center on a mountain (TerritoryManager.FoundBlocker)
     const cost = 0; // free: the group is gone into it (EP only for a group that keeps, foundKeeps: items aren't modelled)
@@ -475,8 +494,83 @@ function playGame(opts) {
     return game.move(g, to, reach);
   }
 
+  // ---------- far goals (AiPlayers: PickScouts, TryScout, TrySettle, StepToward, Reachable) ----------
+  const GOAL_SEARCH = 2500, SCOUTS_APART = 6;
+  // tiles g could walk to over ground it can enter, nearest first, with the steps to each, from `from`
+  function reachable(g, reach, from = g.cell) {
+    const steps = new Map([[from, 0]]), out = [], open = [from];
+    for (let k = 0; k < open.length && steps.size <= GOAL_SEARCH; k++) {
+      const c = open[k], s = steps.get(c);
+      out.push([c, s]);
+      if (s >= reach) continue;
+      for (const n of game.nb[c]) if (!steps.has(n) && (n === g.cell || N.canPlace(g.def, game.cells[n], age))) { steps.set(n, s + 1); open.push(n); }
+    }
+    return out;
+  }
+  function pickScouts(seat) {
+    const st = seat.strategy, mine = groupsOf(seat.i);
+    const alive = new Set(mine.map(g => g.uid));
+    for (const uid of [...seat.scouts.keys()]) if (!alive.has(uid)) seat.scouts.delete(uid);
+    if (seat.settler && !alive.has(seat.settler.uid)) seat.settler = null;
+    const movers = mine.filter(g => N.styleOf(g.def) !== "Fixed");
+    const want = st.scoutShare <= 0 || movers.length < 2 ? 0 : Math.max(1, Math.min(st.scoutMax, Math.round(movers.length * st.scoutShare)));
+    for (const uid of [...seat.scouts.keys()].slice(want)) seat.scouts.delete(uid);
+    const fresh = movers.filter(g => !seat.scouts.has(g.uid) && !(seat.settler && seat.settler.uid === g.uid))
+      .sort((a, b) => (b.def.moves || 0) - (a.def.moves || 0));
+    for (const g of fresh.slice(0, Math.max(0, want - seat.scouts.size))) seat.scouts.set(g.uid, -1);
+  }
+  function stepToward(g, goal) {
+    const toGoal = new Map(reachable(g, Infinity, goal));
+    if (!toGoal.has(g.cell)) return false;
+    const now = toGoal.get(g.cell), reach = game.reach(g);
+    let options = [...reach.entries()].filter(([i, rr]) => i !== g.cell && !rr.passOnly && toGoal.has(i) && toGoal.get(i) < now && N.canPlace(g.def, game.cells[i], age));
+    const suited = options.filter(([i, rr]) => N.stressOf(g.def, game.cells[i]) <= 0 && rr.hurt <= 0);
+    if (suited.length) options = suited;
+    if (!options.length) return false;
+    options.sort((a, b) => toGoal.get(a[0]) - toGoal.get(b[0]));
+    return game.move(g, options[0][0], reach);
+  }
+  function tryScout(g, seat) {
+    if (!seat.scouts.has(g.uid) || g.actions <= 0 || N.styleOf(g.def) === "Fixed") return false;
+    let goal = seat.scouts.get(g.uid);
+    if (goal < 0 || seat.explored.has(goal)) {
+      const others = [...seat.scouts.entries()].filter(([u, c]) => u !== g.uid && c >= 0).map(([, c]) => c);
+      const hit = reachable(g, Infinity).slice(1).find(([c]) => !seat.explored.has(c) && others.every(o => game.dist(o, c) >= SCOUTS_APART));
+      if (!hit) { seat.scouts.delete(g.uid); return false; }
+      goal = hit[0]; seat.scouts.set(g.uid, goal);
+    }
+    if (stepToward(g, goal)) return true;
+    seat.scouts.set(g.uid, -1);
+    return false;
+  }
+  function trySettle(g, seat) {
+    const st = seat.strategy;
+    if (st.settleReach <= 0 || g.actions <= 0 || N.styleOf(g.def) === "Fixed") return false;
+    if (!seat.settler || seat.settler.uid !== g.uid) {
+      if (seat.settler || seat.scouts.has(g.uid) || !canSpare(seat) || seat.settleLooked === game.turn) return false;
+      seat.settleLooked = game.turn; // one search a turn
+      const here = canSettle(g, g.cell) ? landforms(g.cell) : -1;
+      let best = -1, forms = -1, bs = Infinity;
+      for (const [c, s] of reachable(g, st.settleReach)) {
+        if (!canSettle(g, c)) continue;
+        const f = landforms(c);
+        if (f > forms || f === forms && s < bs) { best = c; forms = f; bs = s; }
+      }
+      if (best < 0 || forms <= here) return false;
+      seat.settler = { uid: g.uid, cell: best };
+    }
+    const site = seat.settler.cell;
+    if (!canSettle(g, site)) { seat.settler = null; return false; }
+    return site !== g.cell && stepToward(g, site);
+  }
+
   function playSeat(seat) {
     const st = seat.strategy;
+    pickScouts(seat);
+    if (seat.stats.met === undefined) { // the first turn a rival player's group is in its sight
+      const seen = new Set(); for (const g of groupsOf(seat.i)) for (const i of ringOf(g.cell)) seen.add(i);
+      if (game.groups.some(o => o.side !== seat.i && o.side !== WILD && seen.has(o.cell))) seat.stats.met = game.turn;
+    }
     for (const c of seat.centers) see(seat, c);
     for (const g of groupsOf(seat.i)) see(seat, g.cell);
     for (const g of groupsOf(seat.i)) {
@@ -501,7 +595,7 @@ function playGame(opts) {
           case "guard": done = tryGuard(g, seat); if (done) seat.stats.guard = (seat.stats.guard || 0) + 1; break;
           case "found": done = tryFound(g, seat); break;
           case "reproduce": done = tryReproduce(g, seat); break;
-          case "move": done = tryMarch(g, seat) || tryMove(g, seat, seat.mood.expansion * st.wanderScale * 2, st.explorePull * seat.mood.expansion); if (done) seat.stats.move++; break;
+          case "move": done = tryScout(g, seat) || trySettle(g, seat) || tryMarch(g, seat) || tryMove(g, seat, seat.mood.expansion * st.wanderScale * 2, st.explorePull * seat.mood.expansion); if (done) seat.stats.move++; break;
           // "build": bioworks aren't modelled
         }
         if (done) break;
@@ -628,7 +722,8 @@ function playGame(opts) {
     seed: opts.seed, age, ageName: D.ages[age], turns: t, winner, winnerLabel: seats[winner].label,
     seats: seats.map((s, i) => ({
       seat: i, label: s.label, strategy: s.strategy.name, faction: s.faction, score: +score[i].toFixed(4),
-      rank: 1 + score.filter(x => x > score[i]).length, end: end.per[i], stats: s.stats,
+      rank: 1 + score.filter(x => x > score[i]).length, end: end.per[i],
+      stats: Object.assign(s.stats, { explored: s.explored.size / (w * h), met: s.stats.met ?? turns + 1 }),
       rows: opts.log ? s.rows : undefined,
     })),
   };
