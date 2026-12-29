@@ -44859,6 +44859,18 @@
   {
    "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
    "v": "Cuando se acerca una serpiente, el sapo común se alza sobre las patas rígidas y traga aire hasta que su cuerpo se hincha, lo que lo hace más grande, más difícil de agarrar y más difícil de tragar; las ranas cornudas y los sapos de espuelas hacen lo mismo. Los peces globo bombean agua a un estómago muy elástico y se hinchan hasta varias veces su tamaño normal en cuestión de segundos, y en los peces erizo la bola inflada se eriza de espinas. Los chuckwallas inflan los pulmones para encajarse en grietas de las rocas de las que los depredadores no pueden sacarlos."
+  },
+  {
+   "k": "Your {0} learns from the {1}: it gains {2}",
+   "v": "Tu {0} aprende del {1}: obtiene {2}"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more place where it lives is on your map",
+   "v": "Tras el rastro del {0}: {1} lugar más donde vive aparece en tu mapa"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
+   "v": "Tras el rastro del {0}: {1} lugares más donde vive aparecen en tu mapa"
   }
  ]
 }

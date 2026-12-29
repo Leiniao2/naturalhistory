@@ -48283,6 +48283,18 @@
   {
    "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
    "v": "ヘビが近づくと、ヨーロッパヒキガエルは脚を突っ張って体を持ち上げ、空気を飲み込んで体を膨らませる。こうして体を大きく、つかみにくく、飲み込みにくくするのである。ツノガエルやスキアシガエルも同じことをする。フグは非常によく伸びる胃に水を送り込み、数秒のうちに普段の数倍の大きさに膨らみ、ハリセンボンでは膨らんだ球がとげで覆われる。チャクワラは肺を膨らませて岩の割れ目に体をはめ込み、捕食者に引きずり出されないようにする。"
+  },
+  {
+   "k": "Your {0} learns from the {1}: it gains {2}",
+   "v": "あなたの{0}が{1}から学んだ：{2}を獲得"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more place where it lives is on your map",
+   "v": "{0}の足跡をたどって：その生息地がさらに {1} か所、地図に載った"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
+   "v": "{0}の足跡をたどって：その生息地がさらに {1} か所、地図に載った"
   }
  ]
 }

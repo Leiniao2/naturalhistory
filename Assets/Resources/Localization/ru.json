@@ -48243,6 +48243,18 @@
   {
    "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
    "v": "Когда приближается змея, серая жаба приподнимается на выпрямленных ногах и заглатывает воздух, пока тело не раздуется, — так она становится крупнее, её труднее схватить и труднее проглотить; так же поступают рогатки и чесночницы. Иглобрюхи накачивают воду в очень растяжимый желудок и за считаные секунды раздуваются в несколько раз против обычного размера, а у рыб-ежей раздутый шар ощетинивается иглами. Чаквеллы раздувают лёгкие, чтобы заклиниться в расщелинах скал, откуда хищники не могут их вытащить."
+  },
+  {
+   "k": "Your {0} learns from the {1}: it gains {2}",
+   "v": "Ваш вид «{0}» учится у вида «{1}»: он получает {2}"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more place where it lives is on your map",
+   "v": "По следам вида «{0}»: ещё {1} место, где он живёт, на вашей карте"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
+   "v": "По следам вида «{0}»: ещё {1} мест(а), где он живёт, на вашей карте"
   }
  ]
 }

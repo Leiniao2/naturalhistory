@@ -331,6 +331,26 @@ namespace NaturalHistory.World
             if (changed) Changed?.Invoke();
         }
 
+        // Explores `cells` in the human player's sight of `layer`, as if seen (Discoveries: an animal's
+        // tracks). Whether any was new.
+        public static bool Reveal(IEnumerable<HexCell> cells, MapLayer layer)
+        {
+            var f = Instance;
+            if (f == null || f.explored == null || cells == null) return false;
+            var map = f.explored[Sight(layer)];
+            bool any = false;
+            foreach (var c in cells)
+            {
+                if (c == null) continue;
+                var (col, row) = c.Coordinates.ToOffsetCoordinates();
+                col = ((col % f.width) + f.width) % f.width;
+                if (row < 0 || row >= f.height || map[col, row]) continue;
+                map[col, row] = any = true;
+            }
+            if (any) { f.textureStale = true; f.refreshAt = 0f; Changed?.Invoke(); }
+            return any;
+        }
+
         // Whether `player` has explored `cell` in the sight of `layer` (the AI looks for the unknown, Players/AiPlayers)
         public static bool Explored(Player player, HexCell cell, MapLayer layer)
         {

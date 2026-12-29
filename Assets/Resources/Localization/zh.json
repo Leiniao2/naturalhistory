@@ -48447,6 +48447,18 @@
   {
    "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
    "v": "当蛇靠近时，普通蟾蜍会挺直四肢站起，并大口吞气直到身体鼓胀，使自己变得更大、更难被咬住、也更难被吞下；角蛙和锄足蟾也会这样做。河鲀把水泵入极富弹性的胃里，几秒钟内就能膨胀到平时的数倍大小，而刺鲀鼓起后则变成一个布满棘刺的球。叩壁蜥会让肺部充气，把自己卡在岩缝里，让掠食者无法把它拖出来。"
+  },
+  {
+   "k": "Your {0} learns from the {1}: it gains {2}",
+   "v": "你的{0}向{1}学习：获得了{2}"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more place where it lives is on your map",
+   "v": "循着{0}的踪迹：又有 {1} 处它的栖息地出现在你的地图上"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
+   "v": "循着{0}的踪迹：又有 {1} 处它的栖息地出现在你的地图上"
   }
  ]
 }

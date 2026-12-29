@@ -48243,6 +48243,18 @@
   {
    "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
    "v": "뱀이 다가오면 유럽두꺼비는 다리를 뻣뻣하게 세워 몸을 들어 올리고 공기를 들이켜 몸을 부풀린다. 그러면 몸이 더 커지고 붙잡기도 삼키기도 어려워진다. 뿔개구리와 쟁기발개구리도 같은 행동을 한다. 복어는 매우 잘 늘어나는 위에 물을 퍼 넣어 몇 초 만에 평소의 몇 배 크기로 부풀며, 가시복은 부푼 공 전체가 가시로 뒤덮인다. 처크왈라는 폐를 부풀려 바위틈에 몸을 끼워 넣어 포식자가 끌어낼 수 없게 한다."
+  },
+  {
+   "k": "Your {0} learns from the {1}: it gains {2}",
+   "v": "당신의 {0}이(가) {1}에게서 배웠다: {2} 획득"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more place where it lives is on your map",
+   "v": "{0}의 흔적을 따라: 그 서식지 {1}곳이 더 지도에 나타났다"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
+   "v": "{0}의 흔적을 따라: 그 서식지 {1}곳이 더 지도에 나타났다"
   }
  ]
 }

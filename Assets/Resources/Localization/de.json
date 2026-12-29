@@ -44167,6 +44167,18 @@
   {
    "k": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
    "v": "Nähert sich eine Schlange, stellt sich die Erdkröte auf steife Beine und schluckt Luft, bis ihr Körper anschwillt; so wird sie größer, schwerer zu packen und schwerer zu verschlucken, und Hornfrösche und Schaufelfußkröten machen es ebenso. Kugelfische pumpen Wasser in einen sehr dehnbaren Magen und schwellen binnen Sekunden auf ein Mehrfaches ihrer normalen Größe an, und bei Igelfischen starrt die aufgeblähte Kugel vor Stacheln. Chuckwallas blähen ihre Lungen auf, um sich in Felsspalten zu verkeilen, aus denen Räuber sie nicht herausziehen können."
+  },
+  {
+   "k": "Your {0} learns from the {1}: it gains {2}",
+   "v": "Dein {0} lernt vom {1}: es erhält {2}"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more place where it lives is on your map",
+   "v": "Auf der Spur des {0}: {1} weiterer Ort, an dem es lebt, ist auf deiner Karte"
+  },
+  {
+   "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
+   "v": "Auf der Spur des {0}: {1} weitere Orte, an denen es lebt, sind auf deiner Karte"
   }
  ]
 }

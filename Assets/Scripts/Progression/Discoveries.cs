@@ -21,7 +21,9 @@ namespace NaturalHistory.Progression
     //  - EP (more for animals; grows with the periods, EpCosts)
     //  - a Function or Behavior the nearest of your species can acquire now, for free
     //  - your groups nearby healed to full HP
-    //  - an animal: a group of that species joins you, next to your nearest group
+    //  - an animal: a group of that species joins you, next to your nearest group (rarely)
+    //  - learning from an animal: the nearest of your species gains an item the animal's species has
+    //  - an animal's tracks: the ground round every other group of its species is explored
     //  - food (a plant, or an animal your nearest group can eat): that group raises young for free
     //  - a second wind: every group of yours gets an extra action this turn
     //  - fertile ground: your groups nearby can reproduce again at once
@@ -350,7 +352,7 @@ namespace NaturalHistory.Progression
 
         // ---------- Rewards ----------
 
-        private enum Gift { Points, Item, Heal, Join, Feast, SecondWind, Fertile }
+        private enum Gift { Points, Item, Heal, Join, Feast, SecondWind, Fertile, Mimic, Tracks }
 
         // linnaean_catalogue doubles what a new animal species brings, huttons_unconformity what new
         // ground does (a terrain, a landform): two gifts instead of one
@@ -376,7 +378,10 @@ namespace NaturalHistory.Progression
         {
             var weights = d.kind switch
             {
-                Kind.Animal => new[] { (Gift.Points, 3), (Gift.Join, 2), (Gift.Item, 2), (Gift.Feast, 1), (Gift.SecondWind, 1) },
+                // a group joining you is rare (one find in a dozen or so): the animal is more often
+                // learnt from or tracked
+                Kind.Animal => new[] { (Gift.Points, 3), (Gift.Mimic, 2), (Gift.Tracks, 2), (Gift.Item, 2), (Gift.Feast, 1), (Gift.SecondWind, 1), (Gift.Join, 1) },
+
                 Kind.Plant  => new[] { (Gift.Points, 2), (Gift.Feast, 3), (Gift.Heal, 2), (Gift.Item, 1) },
                 Kind.Rival  => new[] { (Gift.Points, 3), (Gift.Item, 2), (Gift.SecondWind, 1) },
                 _           => new[] { (Gift.Points, 3), (Gift.Item, 2), (Gift.Heal, 2), (Gift.SecondWind, 1), (Gift.Fertile, 1) },
@@ -444,6 +449,37 @@ namespace NaturalHistory.Progression
                     if (!evolution.HasRoomFor(human.Index, def.id)) return null; // at MaxSpecies already
                     var group = SpawnNear(nearest, def, human);
                     return group == null ? null : Loc.F("A group of {0} joins you", Loc.T(def.commonName));
+                }
+                case Gift.Mimic:
+                {
+                    // an item the discovered species has (as the wild have it) that the nearest of
+                    // yours can acquire now: learnt by watching it
+                    var model = d.species == null ? null : GameDataLoader.GetSpecies(d.species);
+                    if (model == null || nearest == null || evolution == null || progression == null) return null;
+                    var def = nearest.Definition;
+                    if (def.id == model.id) return null;
+                    var traits = evolution.TraitsOf(def.id);
+                    var theirs = evolution.TraitsOf(EvolutionManager.WildPlayer, model.id);
+                    var options = Available(progression.Morphology, def, traits.functions, true).Where(n => theirs.functions.Contains(n.id)).Select(n => (n, true))
+                        .Concat(Available(progression.Ethology, def, traits.behaviors, false).Where(n => theirs.behaviors.Contains(n.id)).Select(n => (n, false)))
+                        .Where(o => !traits.Off(o.Item2).Contains(o.n.id)).ToList();
+                    if (options.Count == 0) return null;
+                    var (node, isFunction) = options[rng.Next(options.Count)];
+                    (isFunction ? traits.functions : traits.behaviors).Add(node.id);
+                    progression.AddPoints(0); // the trees and panels refresh
+                    return Loc.F("Your {0} learns from the {1}: it gains {2}", Loc.T(def.commonName), Loc.T(model.commonName), Loc.T(node.displayName));
+                }
+                case Gift.Tracks:
+                {
+                    // the ground round every other group of the species, wherever it is, explored
+                    var model = d.species == null ? null : GameDataLoader.GetSpecies(d.species);
+                    if (model == null) return null;
+                    var others = colonies.Groups.Where(g => g != null && g.Cell != null && g.Definition == model && g.Cell != d.cell).ToList();
+                    int places = 0;
+                    foreach (var g in others)
+                        if (FogOfWar.Reveal(HexGrid.Instance.GetCellsInRange(g.Cell, 1), g.Layer)) places++;
+                    return places == 0 ? null : Loc.F(places == 1 ? "On the {0}'s tracks: {1} more place where it lives is on your map" : "On the {0}'s tracks: {1} more places where it lives are on your map",
+                                                       Loc.T(model.commonName), places);
                 }
                 case Gift.Feast:
                 {
