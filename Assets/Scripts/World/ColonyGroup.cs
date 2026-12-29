@@ -104,6 +104,13 @@ namespace NaturalHistory.World
             public float flapPhase;     // accumulated, so the beat can speed up without a jump
             public float swimPhase;     // 0..2π through a swimming stroke (ColonyGroup.Swim)
 
+            // What a settled walker does (ColonyGroup.Idle): kind, when it began and ends, when the next
+            // begins, how far the head is down, and what that adds to the body's pose
+            public int   idleKind;
+            public float idleStart, idleEnd, nextIdle, idleBlend;
+            public float idlePitch, idleYaw, idleLift;
+            public float idleTail;      // walkers other than the sprawlers: the tail's swing at the tip when it swishes it at rest (radians); 0 = no tail wave
+
             // Legs (Ground walkers and hoppers): the shader swings everything below the hips. The
             // cycle advances with the distance actually covered, so feet don't slide.
             public float strideAmplitude; // radians at full stride; 0 = no legs
@@ -596,6 +603,7 @@ namespace NaturalHistory.World
                 if (onGround) StandOnGround(m, grid, poseDt, ref pos, ref rot);
                 FlightPose(m, t, Style == ColonyStyle.Fixed ? 0f : w, hq, turnRate, ref pos, ref rot); // in the sky view fliers are on the wing
                 SwimPose(m, hq, w, ref pos, ref rot);
+                IdleAction(m, ref pos, ref rot);
                 pos.y += SlopeLift(grid, pos) * (onGround ? Airborne : 1f); // on the wing over a mountain (on foot StandOnGround has it)
                 FlightModel(m, ref scale);
                 RestModel(m, w);
@@ -603,7 +611,7 @@ namespace NaturalHistory.World
                 m.transform.localRotation = rot;
                 ApplyScale(m, scale);
                 if (Airborne > 0.5f && m.strideAmplitude > 0f) { m.block.SetFloat(StrideId, 0f); m.renderer.SetPropertyBlock(m.block); m.hasLastPosition = false; } // legs still in flight
-                else if (m.strideAmplitude > 0f || m.undulateAmplitude > 0f) { Locomote(m, poseDt, w); SwimLimbs(m, poseDt); }
+                else if (m.strideAmplitude > 0f || m.undulateAmplitude > 0f) { Locomote(m, poseDt, w); SwimLimbs(m, poseDt); IdleLife(m, t, poseDt, w); }
                 if (m.hasJaw) Jaw(m, t, poseDt, w);
             }
         }
