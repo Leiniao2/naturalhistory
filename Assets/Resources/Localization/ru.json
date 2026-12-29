@@ -47123,6 +47123,270 @@
   {
    "k": "The {0} burst out of the water at the {1}",
    "v": "{0} выпрыгнул из воды и атаковал: {1}"
+  },
+  {
+   "k": "Light",
+   "v": "Свет"
+  },
+  {
+   "k": "Flashes and glowing lures that startle, blind or draw animals in.",
+   "v": "Вспышки и светящиеся приманки, которые пугают, ослепляют или подманивают животных."
+  },
+  {
+   "k": "Acid",
+   "v": "Кислота"
+  },
+  {
+   "k": "Burning and corrosive sprays: formic and acetic acid, quinones.",
+   "v": "Жгучие и разъедающие струи: муравьиная и уксусная кислоты, хиноны."
+  },
+  {
+   "k": "Electricity",
+   "v": "Электричество"
+  },
+  {
+   "k": "Electric discharges that stun.",
+   "v": "Оглушающие электрические разряды."
+  },
+  {
+   "k": "Sound",
+   "v": "Звук"
+  },
+  {
+   "k": "Shock waves, roars and calls.",
+   "v": "Ударные волны, рёв и крики."
+  },
+  {
+   "k": "Rushing water",
+   "v": "Вода"
+  },
+  {
+   "k": "Jets, slaps and surging waves of water.",
+   "v": "Струи, удары и накаты воды."
+  },
+  {
+   "k": "Shearing",
+   "v": "Рассечение"
+  },
+  {
+   "k": "Tearing bites, jaws and claws.",
+   "v": "Рвущие укусы, челюсти и когти."
+  },
+  {
+   "k": "Blunt force",
+   "v": "Удар"
+  },
+  {
+   "k": "Kicks, rams, charges, clubs and smashing blows.",
+   "v": "Пинки, тараны, натиск, удары дубиной и сокрушительные удары."
+  },
+  {
+   "k": "Piercing",
+   "v": "Прокол"
+  },
+  {
+   "k": "Talons, quills, stings and stabbing beaks.",
+   "v": "Когти, иглы, жала и колющие клювы."
+  },
+  {
+   "k": "Entangling",
+   "v": "Опутывание"
+  },
+  {
+   "k": "Webs, coils, glue and sticky threads that hold an animal.",
+   "v": "Паутина, кольца, клей и липкие нити, удерживающие животное."
+  },
+  {
+   "k": "Poison",
+   "v": "Яд"
+  },
+  {
+   "k": "Venom, toxins and germs.",
+   "v": "Яды, токсины и микробы."
+  },
+  {
+   "k": "Heat",
+   "v": "Жар"
+  },
+  {
+   "k": "Heat and boiling sprays.",
+   "v": "Жар и кипящие струи."
+  },
+  {
+   "k": "Mind",
+   "v": "Психика"
+  },
+  {
+   "k": "Threats and tricks that work on an animal's nerves.",
+   "v": "Угрозы и уловки, действующие животному на нервы."
+  },
+  {
+   "k": "Mass attack",
+   "v": "Масса"
+  },
+  {
+   "k": "Packs, swarms, raids and gulps that hit by sheer numbers.",
+   "v": "Стаи, рои, набеги и заглатывание, берущие числом."
+  },
+  {
+   "k": "Smoke and ink",
+   "v": "Дым и чернила"
+  },
+  {
+   "k": "Clouds of ink and smoke that hide an animal.",
+   "v": "Облака чернил и дыма, скрывающие животное."
+  },
+  {
+   "k": "Spiny",
+   "v": "Колючки"
+  },
+  {
+   "k": "Spines and quills.",
+   "v": "Шипы и иглы."
+  },
+  {
+   "k": "Hair",
+   "v": "Шерсть"
+  },
+  {
+   "k": "A coat of fur or bristles.",
+   "v": "Покров из меха или щетины."
+  },
+  {
+   "k": "Chitin armour",
+   "v": "Хитиновый панцирь"
+  },
+  {
+   "k": "A jointed outer skeleton of chitin.",
+   "v": "Членистый наружный скелет из хитина."
+  },
+  {
+   "k": "Calcium armour",
+   "v": "Известковый панцирь"
+  },
+  {
+   "k": "Shells, plates, bony armour and scales of lime or bone (calcium carbonate or phosphate).",
+   "v": "Раковины, пластины, костный панцирь и чешуя из извести или кости (карбоната или фосфата кальция)."
+  },
+  {
+   "k": "Keratin armour",
+   "v": "Роговой панцирь"
+  },
+  {
+   "k": "Scales, horn, beaks and armour plates of keratin.",
+   "v": "Чешуя, рог, клювы и щитки из кератина."
+  },
+  {
+   "k": "Toxic body",
+   "v": "Ядовитое тело"
+  },
+  {
+   "k": "Poisonous flesh, skin or blood, and resistance to poison.",
+   "v": "Ядовитые мясо, кожа или кровь и устойчивость к яду."
+  },
+  {
+   "k": "Silica armour",
+   "v": "Кремнёвый панцирь"
+  },
+  {
+   "k": "Glassy skeletons and spicules of silica.",
+   "v": "Стекловидные скелеты и спикулы из кремнезёма."
+  },
+  {
+   "k": "Insensitive",
+   "v": "Бесчувственность"
+  },
+  {
+   "k": "No nerves to speak of, or a thick hide and nerves that feel little pain.",
+   "v": "Почти нет нервов либо толстая шкура и нервы, слабо чувствующие боль."
+  },
+  {
+   "k": "Ultrasound",
+   "v": "Ультразвук"
+  },
+  {
+   "k": "Finds its way and its prey by echoes.",
+   "v": "Находит путь и добычу по эху."
+  },
+  {
+   "k": "Electric sense",
+   "v": "Электрочувство"
+  },
+  {
+   "k": "Senses the electric fields of other animals.",
+   "v": "Чувствует электрические поля других животных."
+  },
+  {
+   "k": "Fat layer",
+   "v": "Жировой слой"
+  },
+  {
+   "k": "A thick layer of fat under the skin.",
+   "v": "Толстый слой жира под кожей."
+  },
+  {
+   "k": "Attack type: {0}",
+   "v": "Тип атаки: {0}"
+  },
+  {
+   "k": "Defense type: {0}",
+   "v": "Тип защиты: {0}"
+  },
+  {
+   "k": "the {0} is immune to {1} ({2})",
+   "v": "{0}: иммунитет к «{1}» ({2})"
+  },
+  {
+   "k": "the {0} resists {1} ({2})",
+   "v": "{0}: сопротивление «{1}» ({2})"
+  },
+  {
+   "k": "the {0} is weak to {1} ({2})",
+   "v": "{0}: уязвимость к «{1}» ({2})"
+  },
+  {
+   "k": "Immune to: {0}",
+   "v": "Иммунитет к: {0}"
+  },
+  {
+   "k": "Resists (half damage, no stun or poison): {0}",
+   "v": "Сопротивление (половина урона, без оглушения и яда): {0}"
+  },
+  {
+   "k": "Weak to (half again the damage): {0}",
+   "v": "Уязвимость (в полтора раза больше урона): {0}"
+  },
+  {
+   "k": "No effect on: {0}",
+   "v": "Не действует на: {0}"
+  },
+  {
+   "k": "Resisted by: {0}",
+   "v": "Ослабляется: {0}"
+  },
+  {
+   "k": "Strong against: {0}",
+   "v": "Силён против: {0}"
+  },
+  {
+   "k": "Attack and defense types",
+   "v": "Типы атаки и защиты"
+  },
+  {
+   "k": "Every special action, and every ability that hits another animal, has an attack type, shown by a round icon: light, acid, electricity, sound, water, shearing, blunt force, piercing, entangling, poison, heat, mind, mass attack, smoke and ink. An animal's body gives it defense types, shown by shield icons on the unit panel: spiny, hair, chitin, calcium or keratin armour, a toxic body, silica armour, insensitive, ultrasound, electric sense, a fat layer.",
+   "v": "У каждого особого действия и каждой способности, поражающей другое животное, есть тип атаки, показанный круглым значком: свет, кислота, электричество, звук, вода, рассечение, удар, прокол, опутывание, яд, жар, психика, масса, дым и чернила. Тело животного даёт ему типы защиты, показанные значками щита на панели отряда: колючки, шерсть, хитиновый, известковый или роговой панцирь, ядовитое тело, кремнёвый панцирь, бесчувственность, ультразвук, электрочувство, жировой слой."
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others. Ordinary attacks have no type.",
+   "v": "Против защиты тип атаки может быть бесполезен (его нельзя даже направить на это животное), ослаблен (половина урона, а оглушение, захват или яд не срабатывают) или силён (в полтора раза больше урона). Кислота разъедает известковые раковины, стекло разбивается от удара, жар заваривает хитин, животное без нервов не замечает угроз и вспышек, а эхо и электрочувство находят добычу в чернилах. Наведите курсор на значок, чтобы увидеть, как его тип соотносится с другими. У обычных атак нет типа."
+  },
+  {
+   "k": "Special actions have attack types and animals have defense types: hover over their icons on the unit panel to see what works against what.",
+   "v": "У особых действий есть типы атаки, а у животных — типы защиты: наведите курсор на их значки на панели отряда, чтобы увидеть, что против чего действует."
+  },
+  {
+   "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
+   "v": "Кислота разъедает известковые раковины, удар разбивает стекловидный панцирь, жар заваривает хитин, а эхо и электрочувство находят добычу в чернилах."
   }
  ]
 }

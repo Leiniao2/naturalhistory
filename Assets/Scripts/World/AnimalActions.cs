@@ -20,6 +20,7 @@ namespace NaturalHistory.World
         public int range = 1;
         public bool attack;                          // it is the group's attack for the turn
         public string fx;                            // the effect AnimalActionFx plays
+        public string type;                          // its attack type (DamageTypes), "" for none
         public bool Targeted => target is "foe" or "attack" or "reach" or "line";
         public bool UsesAttack => attack || target == "attack";
     }
@@ -123,6 +124,7 @@ namespace NaturalHistory.World
         // Why it can't be used now, or null
         public static string Blocker(ColonyGroup g, ActionDefinition a)
         {
+            using var typed = new Typed(a);
             if (g == null || a == null || g.Cell == null) return Loc.T("Nothing selected");
             if (g.JustBorn) return Loc.T("New this turn: it can act from the next turn");
             if (g.IsBusy) return Loc.T("Busy");
@@ -158,6 +160,7 @@ namespace NaturalHistory.World
         // The tiles it can aim a targeted action at
         public static List<HexCell> Targets(ColonyGroup g, ActionDefinition a)
         {
+            using var typed = new Typed(a);
             var list = new List<HexCell>();
             var grid = HexGrid.Instance;
             if (g?.Cell == null || grid == null) return list;
@@ -172,11 +175,11 @@ namespace NaturalHistory.World
                         var tiles = grid.GetCellsInRange(g.Cell, Mathf.Max(1, a.range)).ToList();
                         if (!tiles.Contains(g.Cell)) tiles.Add(g.Cell);
                         foreach (var t in tiles)
-                            if (!Ink.Hides(t) && SurfaceFoe(g, t, a.id == Leap) != null) list.Add(t);
+                            if (!Ink.HidesFrom(t, g) && SurfaceFoe(g, t, a.id == Leap) != null) list.Add(t);
                         break;
                     }
                     foreach (var t in grid.GetCellsInRange(g.Cell, Mathf.Max(1, a.range)))
-                        if (t != g.Cell && !Ink.Hides(t) && ReachFoe(g, t) != null) list.Add(t);
+                        if (t != g.Cell && !Ink.HidesFrom(t, g) && ReachFoe(g, t) != null) list.Add(t);
                     break;
                 default:
                     foreach (var n in grid.GetNeighbors(g.Cell))
@@ -185,7 +188,7 @@ namespace NaturalHistory.World
                         if (a.id == Tame) { if (Combat.Defender(g, n) is { Owner: null }) list.Add(n); continue; } // a wild group
                         if (a.id == BeachCharge) { if (ShorePrey(g, n) != null) list.Add(n); continue; }
                         var foe = Combat.Defender(g, n);
-                        if (foe == null) continue;
+                        if (foe == null || Immune(foe)) continue; // its defenses make it immune to the action's type
                         if (a.target == "attack" && !Combat.CanFight(g, foe)) continue;
                         if (a.id == GlowLure && !Flies(foe)) continue;
                         list.Add(n);
@@ -198,6 +201,7 @@ namespace NaturalHistory.World
         // Uses the action (on `target` for a targeted one); the message says what happened
         public static bool Use(ColonyGroup g, ActionDefinition a, HexCell target, out string message)
         {
+            using var typed = new Typed(a);
             message = Blocker(g, a);
             if (message != null) return false;
             if (a.Targeted && (target == null || !Targets(g, a).Contains(target)))
@@ -225,7 +229,7 @@ namespace NaturalHistory.World
                     message = Loc.F("The {0} squirted ink and can jet off (one more move this turn)", A);
                     break;
                 case ElectricDischarge:
-                    foreach (var f in FoesAround(g, true)) { Hurt(f, f.MaxHp / 6f); f.Hold(); hit.Add(f); }
+                    foreach (var f in FoesAround(g, true)) { HurtT(f, f.MaxHp / 6f); HoldT(f); hit.Add(f); }
                     message = hit.Count == 0 ? Loc.F("The {0} discharged, but nothing was near", A)
                                              : Loc.F("The {0} discharged: {1} stunned", A, Names(hit));
                     break;
@@ -233,8 +237,8 @@ namespace NaturalHistory.World
                 case TailSlap:
                 case GlueSquirt:
                 case Cavitation:
-                    Hurt(foe, foe.MaxHp * a.id switch { TailSlap => 0.125f, Cavitation => 1f / 6f, GlueSquirt => 0f, _ => 0.1f });
-                    foe.Hold();
+                    HurtT(foe, foe.MaxHp * a.id switch { TailSlap => 0.125f, Cavitation => 1f / 6f, GlueSquirt => 0f, _ => 0.1f });
+                    HoldT(foe);
                     hit.Add(foe);
                     message = a.id switch
                     {
@@ -246,7 +250,7 @@ namespace NaturalHistory.World
                     break;
                 case WaterJet:
                 case BoilingSpray:
-                    Hurt(foe, Combat.Damage(g, foe)); // a shot from where it is: a normal blow, with no counterattack
+                    HurtT(foe, Combat.Damage(g, foe)); // a shot from where it is: a normal blow, with no counterattack
                     hit.Add(foe);
                     message = a.id == WaterJet ? Loc.F("The {0} shot the {1} with a jet of water", A, Name(foe))
                                                : Loc.F("The {0} blasted the {1} with boiling spray", A, Name(foe));
@@ -284,7 +288,7 @@ namespace NaturalHistory.World
                     {
                         foreach (var t in path)
                             foreach (var f in GroupsAround(g, t, true))
-                                if (!hit.Contains(f)) { Hurt(f, f.MaxHp / 8f); hit.Add(f); }
+                                if (!hit.Contains(f)) { HurtT(f, f.MaxHp / 8f); hit.Add(f); }
                         message = hit.Count == 0 ? Loc.F("The {0} stampeded {1} tiles", A, path.Count)
                                                  : Loc.F("The {0} stampeded {1} tiles and trampled {2}", A, path.Count, Names(hit));
                     }
@@ -292,7 +296,7 @@ namespace NaturalHistory.World
                     break;
                 }
                 case TailSweep:
-                    foreach (var f in FoesAround(g, false)) { Hurt(f, 0.6f * Combat.Damage(g, f)); hit.Add(f); }
+                    foreach (var f in FoesAround(g, false)) { HurtT(f, 0.6f * Combat.Damage(g, f)); hit.Add(f); }
                     message = hit.Count == 0 ? Loc.F("The {0} swung its tail at nothing", A)
                                              : Loc.F("The {0} swept its tail round: {1} hit", A, Names(hit));
                     break;
@@ -304,7 +308,7 @@ namespace NaturalHistory.World
                     break;
                 case Stoop:
                 case Leap:
-                    Hurt(foe, 1.5f * Combat.Damage(g, foe));
+                    HurtT(foe, 1.5f * Combat.Damage(g, foe));
                     hit.Add(foe);
                     message = a.id == Stoop ? Loc.F("The {0} stooped on the {1} from the sky", A, Name(foe))
                                             : Loc.F("The {0} burst out of the water at the {1}", A, Name(foe));
@@ -326,7 +330,7 @@ namespace NaturalHistory.World
                 }
                 case Kick:
                 {
-                    Hurt(foe, Combat.Damage(g, foe));
+                    HurtT(foe, Combat.Damage(g, foe));
                     hit.Add(foe);
                     var back = Beyond(g.Cell, target);
                     bool pushed = back != null && colonies != null && foe.CanMove && !foe.IsBusy && foe.CanEnter(back)
@@ -336,7 +340,7 @@ namespace NaturalHistory.World
                     break;
                 }
                 case GlowLure:
-                    foreach (var f in FoesAround(g, false).Where(Flies)) { f.Hold(); hit.Add(f); }
+                    foreach (var f in FoesAround(g, false).Where(Flies)) { HoldT(f); hit.Add(f); }
                     message = Loc.F("The {0} lit its lures: {1} caught in the threads", A, Names(hit));
                     break;
                 case Wallow:
@@ -345,12 +349,12 @@ namespace NaturalHistory.World
                     message = Loc.F("The {0} wallowed in the mud: healed and rid of poison", A);
                     break;
                 case HeatBall:
-                    foe.Poison();
+                    PoisonT(foe);
                     hit.Add(foe);
                     message = Loc.F("The {0} balled round the {1} and cooked it: it loses HP as the turn ends", A, Name(foe));
                     break;
                 case VenomSpit:
-                    foe.Poison();
+                    PoisonT(foe);
                     hit.Add(foe);
                     message = Loc.F("The {0} spat venom at the {1}: it is poisoned", A, Name(foe));
                     break;
@@ -361,18 +365,18 @@ namespace NaturalHistory.World
                     message = Loc.F("The {0} flashed in time with its kind: {1} can reproduce again", A, Names(hit));
                     break;
                 case InsulinCloud:
-                    foreach (var f in PreyAround(g)) { f.Hold(); sluggishUntil[f] = until; hit.Add(f); }
+                    foreach (var f in PreyAround(g)) { HoldT(f); if (Takes(f)) sluggishUntil[f] = until; hit.Add(f); }
                     message = Loc.F("The {0} let out insulin: {1} sluggish, with half its actions next turn and unable to fight back", A, Names(hit));
                     break;
                 case BeachCharge:
-                    Hurt(foe, Combat.Damage(g, foe));
+                    HurtT(foe, Combat.Damage(g, foe));
                     hit.Add(foe);
                     message = Loc.F("The {0} charged up the shore at the {1}", A, Name(foe));
                     break;
                 case ShellSmash:
                 {
                     bool shelled = foe.Stats.defense >= Armoured || Abilities.Has(foe, Abilities.ShellRetreat) || Abilities.Has(foe, Abilities.RollUp);
-                    Hurt(foe, Combat.Damage(g, foe) * (shelled ? 2f : 1f));
+                    HurtT(foe, Combat.Damage(g, foe) * (shelled ? 2f : 1f));
                     hit.Add(foe);
                     message = shelled ? Loc.F("The {0} smashed the {1}'s armour open", A, Name(foe))
                                       : Loc.F("The {0} smashed the {1}", A, Name(foe));
@@ -387,19 +391,19 @@ namespace NaturalHistory.World
                         var away = Beyond(g.Cell, f.Cell);
                         if (away != null && colonies != null && f.CanMove && !f.IsBusy && f.CanEnter(away)
                             && colonies.OpenTo(away, f) && colonies.NicheFreeFor(away, f) && colonies.Flee(f, away)) { fled++; continue; }
-                        Hurt(f, 0.5f * Combat.Damage(g, f));
+                        HurtT(f, 0.5f * Combat.Damage(g, f));
                     }
                     message = fled == hit.Count ? Loc.F("The {0} raided: {1} fled before it", A, Names(hit))
                                                 : Loc.F("The {0} raided: {1} fled or were overrun", A, Names(hit));
                     break;
                 }
                 case SelfDestruct:
-                    foreach (var f in FoesAround(g, false)) { Hurt(f, f.MaxHp / 8f); f.Hold(); hit.Add(f); }
+                    foreach (var f in FoesAround(g, false)) { HurtT(f, f.MaxHp / 8f); HoldT(f); hit.Add(f); }
                     gone = true;
                     message = Loc.F("The {0} burst open and glued down {1}: the group is gone", A, Names(hit));
                     break;
                 case CuvierianThreads:
-                    foreach (var f in FoesAround(g, false)) { f.Hold(); hit.Add(f); }
+                    foreach (var f in FoesAround(g, false)) { HoldT(f); hit.Add(f); }
                     Hurt(g, g.MaxHp / 4f);
                     message = Loc.F("The {0} shot out sticky threads: {1} tangled, with half its actions next turn", A, Names(hit));
                     break;
@@ -420,8 +424,8 @@ namespace NaturalHistory.World
                     break;
                 }
                 case QuillCharge:
-                    Hurt(foe, Combat.Damage(g, foe));
-                    foe.Poison();
+                    HurtT(foe, Combat.Damage(g, foe));
+                    PoisonT(foe);
                     hit.Add(foe);
                     message = Loc.F("The {0} ran backwards into the {1}: its quills are stuck in the wound", A, Name(foe));
                     break;
@@ -430,6 +434,11 @@ namespace NaturalHistory.World
                     return false;
             }
 
+            if (message != null && !string.IsNullOrEmpty(a.type)) // how the foes' defenses met it
+            {
+                var notes = hit.Where(h => h != g).Select(h => DamageTypes.Note(h, a.type)).Where(n => n != null).Distinct().ToList();
+                if (notes.Count > 0) message += " (" + string.Join("; ", notes) + ")";
+            }
             lastUsed[(g, a.id)] = Turn;
             bool freeUse = Free(g, a);
             if (freeUse) lastFree[g] = Turn;
@@ -459,11 +468,13 @@ namespace NaturalHistory.World
 
         // Damage the defender takes: less puffed up (Abilities.Inflation, whenever it is attacked),
         // when its flash startles the attacker (Abilities.Bioluminescence), or on guard after an alarm call
-        public static float Guard(ColonyGroup defender, List<string> notes = null)
+        // (the flash is light: an attacker immune to light, insensitive or hunting by echoes, isn't startled)
+        public static float Guard(ColonyGroup defender, List<string> notes = null, ColonyGroup attacker = null)
         {
             float f = 1f;
             if (Abilities.Has(defender, Abilities.Inflation)) { f *= Puffed; notes?.Add(Loc.F("the {0} puffed itself up", Name(defender))); }
-            if (Abilities.Has(defender, Abilities.Bioluminescence)) { f *= Cowed; notes?.Add(Loc.F("the {0} lit up and startled its attacker", Name(defender))); }
+            if (Abilities.Has(defender, Abilities.Bioluminescence) && (attacker == null || Combat.Takes(attacker, "light", notes)))
+            { f *= Cowed; notes?.Add(Loc.F("the {0} lit up and startled its attacker", Name(defender))); }
             if (Active(alertUntil, defender)) f *= Alert;
             return f;
         }
@@ -482,6 +493,7 @@ namespace NaturalHistory.World
         public static bool Ignored(ColonyGroup defender, ColonyGroup attacker, bool look = true)
         {
             if (!Abilities.Has(defender, Abilities.Thanatosis) || !Combat.IsPredation(attacker, defender)) return false;
+            if (!DamageTypes.TakesEffect(attacker, "mind")) return false; // an insensitive predator isn't fooled
             if (feignedTurn.TryGetValue(defender, out int t) && t == Turn) return false;
             if (!look) { feignedTurn[defender] = Turn; feignUntil[defender] = Turn; } // (and lies still for the rest of the turn)
             return true;
@@ -518,16 +530,26 @@ namespace NaturalHistory.World
         public static string Repel(ColonyGroup defender, ColonyGroup attacker)
         {
             string A = Name(attacker);
-            if (Abilities.Has(defender, Abilities.Slime)) { attacker.Hold(); return Loc.F("the {0} choked on slime: half its actions next turn", A); }
+            // slime entangles; squirted and bitter blood are poison (DamageTypes: its defenses may stop them)
+            if (Abilities.Has(defender, Abilities.Slime))
+                return DamageTypes.TakesEffect(attacker, "entangle") ? Hold(attacker, Loc.F("the {0} choked on slime: half its actions next turn", A)) : DamageTypes.Note(attacker, "entangle");
             if (Abilities.Has(defender, Abilities.BloodSquirt))
             {
+                if (!DamageTypes.TakesEffect(attacker, "poison")) return DamageTypes.Note(attacker, "poison");
                 attacker.Poison();
                 attacker.Hold();
                 return Loc.F("the {0} got blood in its eyes: poisoned, with half its actions next turn", A);
             }
             if (!Abilities.Has(defender, Abilities.ReflexBleeding)) return null;
+            if (!DamageTypes.TakesEffect(attacker, "poison")) return DamageTypes.Note(attacker, "poison");
             attacker.Poison();
             return Loc.F("the {0} got a mouthful of bitter blood and is poisoned", A);
+        }
+
+        private static string Hold(ColonyGroup g, string note)
+        {
+            g.Hold();
+            return note;
         }
 
         // The attacker's strike is a death roll: taken once, as the blow lands
@@ -621,9 +643,9 @@ namespace NaturalHistory.World
             if (around) tiles.AddRange(grid.GetNeighbors(t));
             foreach (var c in tiles)
             {
-                if (c == null || (Ink.Hides(c) && c != g.Cell)) continue;
+                if (c == null || (Ink.HidesFrom(c, g) && c != g.Cell)) continue;
                 foreach (var other in colonies.GroupsAt(c))
-                    if (other?.Definition != null && Foes(g, other) && SameLayer(g, other) && !Hidden(other) && !list.Contains(other))
+                    if (other?.Definition != null && Foes(g, other) && SameLayer(g, other) && !Hidden(other) && !Immune(other) && !list.Contains(other))
                         list.Add(other);
             }
             return list;
@@ -660,7 +682,7 @@ namespace NaturalHistory.World
             var colonies = SpeciesColonies.Instance;
             if (colonies == null || t == null) return null;
             return colonies.GroupsAt(t)
-                .Where(o => o?.Definition != null && Foes(g, o) && !Hidden(o) && Combat.CanFight(g, o))
+                .Where(o => o?.Definition != null && Foes(g, o) && !Hidden(o) && !Immune(o) && Combat.CanFight(g, o))
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
@@ -672,7 +694,7 @@ namespace NaturalHistory.World
             var colonies = SpeciesColonies.Instance;
             if (colonies == null || t == null || (water && !t.IsWater)) return null;
             return colonies.GroupsAt(t)
-                .Where(o => o?.Definition != null && Foes(g, o) && o.Layer == MapLayer.Surface && !Hidden(o) && Combat.CanFight(g, o))
+                .Where(o => o?.Definition != null && Foes(g, o) && o.Layer == MapLayer.Surface && !Hidden(o) && !Immune(o) && Combat.CanFight(g, o))
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
@@ -691,9 +713,9 @@ namespace NaturalHistory.World
         {
             var list = new List<ColonyGroup>();
             var colonies = SpeciesColonies.Instance;
-            if (colonies == null || t == null || Ink.Hides(t)) return list;
+            if (colonies == null || t == null || Ink.HidesFrom(t, g)) return list;
             foreach (var o in colonies.GroupsAt(t))
-                if (o?.Definition != null && Foes(g, o) && SameLayer(g, o) && Size(o) <= TinyPrey * Size(g)) list.Add(o);
+                if (o?.Definition != null && Foes(g, o) && SameLayer(g, o) && !Immune(o) && Size(o) <= TinyPrey * Size(g)) list.Add(o);
             return list;
         }
 
@@ -705,9 +727,9 @@ namespace NaturalHistory.World
         private static ColonyGroup ShorePrey(ColonyGroup g, HexCell t)
         {
             var colonies = SpeciesColonies.Instance;
-            if (colonies == null || t == null || g.Cell == null || !g.Cell.IsWater || t.IsWater || t.Terrain == null || Ink.Hides(t)) return null;
+            if (colonies == null || t == null || g.Cell == null || !g.Cell.IsWater || t.IsWater || t.Terrain == null || Ink.HidesFrom(t, g)) return null;
             return colonies.GroupsAt(t)
-                .Where(o => o?.Definition != null && Foes(g, o) && !Hidden(o) && Combat.IsPredation(g, o) && Combat.CanFight(g, o))
+                .Where(o => o?.Definition != null && Foes(g, o) && !Hidden(o) && !Immune(o) && Combat.IsPredation(g, o) && Combat.CanFight(g, o))
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
@@ -779,6 +801,31 @@ namespace NaturalHistory.World
                 if (edges[e] == to) return PhenomenaUtil.EdgeNeighbors(grid, to)[e];
             return null;
         }
+
+        // ---------- Attack types (DamageTypes) ----------
+
+        // The action being checked or used, for the foes' defenses against its type
+        private static ActionDefinition current;
+
+        private readonly struct Typed : IDisposable
+        {
+            private readonly ActionDefinition previous;
+            public Typed(ActionDefinition a) { previous = current; current = a; }
+            public void Dispose() => current = previous;
+        }
+
+        private static string CurrentType => current?.type;
+
+        // Its defenses make it immune to the current action's type: it can't be aimed at and isn't hit
+        private static bool Immune(ColonyGroup o) =>
+            !string.IsNullOrEmpty(CurrentType) && DamageTypes.Against(o, CurrentType) == DamageTypes.Stand.Immune;
+
+        // A stun, hold or poison of the current action's type takes hold on it (not if it resists)
+        private static bool Takes(ColonyGroup o) => DamageTypes.TakesEffect(o, CurrentType);
+
+        private static void HurtT(ColonyGroup o, float amount) => Hurt(o, amount * DamageTypes.Factor(o, CurrentType));
+        private static void HoldT(ColonyGroup o) { if (Takes(o)) o.Hold(); }
+        private static void PoisonT(ColonyGroup o) { if (Takes(o)) o.Poison(); }
 
         // `amount` HP off, but never the last point
         private static void Hurt(ColonyGroup g, float amount)

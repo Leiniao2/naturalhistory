@@ -72,7 +72,7 @@ namespace NaturalHistory.World
         public static ColonyGroup Defender(ColonyGroup attacker, HexCell cell)
         {
             var colonies = SpeciesColonies.Instance;
-            if (attacker == null || cell == null || colonies == null || Ink.Hides(cell)) return null;
+            if (attacker == null || cell == null || colonies == null || Ink.HidesFrom(cell, attacker)) return null;
             var host = colonies.GroupsAt(cell)
                 .Where(g => g != null && g.Definition != null && Foes(attacker, g) && Parasitizes(attacker, g) && !AnimalActions.Hidden(g) && !Unseen(attacker, g))
                 .OrderByDescending(Size)
@@ -298,7 +298,7 @@ namespace NaturalHistory.World
             if (Abilities.Has(defender, Abilities.ShellRetreat) && !crush) guard *= 0.5f;
             else if (Abilities.Has(defender, Abilities.RollUp) && !crush) guard *= 0.6f;
             if ((Abilities.Has(defender, Abilities.Herding) || Abilities.Has(defender, Abilities.Schooling)) && FriendNear(defender, defender.Cell, attacker)) guard *= 0.7f;
-            guard *= AnimalActions.Guard(defender);
+            guard *= AnimalActions.Guard(defender, null, attacker);
             var shield = TraitBonuses.Effects(defender);
             guard *= 1f - shield.guard;
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
@@ -307,9 +307,9 @@ namespace NaturalHistory.World
             f.dealt = defender.Loss(dealt * guard, false); // no floor: protection has no cap
 
             float hurt = 0f;
-            if (Abilities.Has(defender, Abilities.StingingCells)) hurt += 0.25f * f.dealt;
-            if (Abilities.Has(defender, Abilities.Spines)) hurt += 0.33f * f.dealt;
-            if (Abilities.Has(defender, Abilities.ChemicalSpray)) hurt += 0.1f * attacker.MaxHp;
+            if (Abilities.Has(defender, Abilities.StingingCells)) hurt += 0.25f * f.dealt * DamageTypes.Factor(attacker, "poison");
+            if (Abilities.Has(defender, Abilities.Spines)) hurt += 0.33f * f.dealt * DamageTypes.Factor(attacker, "pierce");
+            if (Abilities.Has(defender, Abilities.ChemicalSpray)) hurt += 0.1f * attacker.MaxHp * DamageTypes.Factor(attacker, "acid");
             if (f.dealt >= defender.Hp) { f.back = attacker.Loss(hurt, false); return f; } // no counterattack from the dead
             f.ambush = (Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
@@ -414,7 +414,7 @@ namespace NaturalHistory.World
                 guard *= 0.7f;
                 notes.Add(Loc.F("the {0} had safety in numbers", D));
             }
-            guard *= AnimalActions.Guard(defender, notes); // puffed up, or on guard after an alarm call
+            guard *= AnimalActions.Guard(defender, notes, attacker); // puffed up, or on guard after an alarm call
             if (crush && (Abilities.Has(defender, Abilities.ShellRetreat) || Abilities.Has(defender, Abilities.RollUp)))
                 notes.Add(Loc.F("the {0} bit straight through", A));
             // the defender's items (TraitBonuses.Effects): less damage anyway, at home, or among friends
@@ -452,13 +452,12 @@ namespace NaturalHistory.World
             if (!predation && Abilities.Has(defender, Abilities.Poisonous)) Poison(attacker, A, notes);
             else if (Bioworks.Spicules(defender)) Poison(attacker, A, notes); // a sponge reef's spicules
             if (AnimalActions.Repel(defender, attacker) is string repelled) notes.Add(repelled); // bitter blood, slime (AnimalActions)
-            if (Abilities.Has(defender, Abilities.StingingCells)) { hurt += 0.25f * dealt; notes.Add(Loc.F("the {0} was stung", A)); }
-            if (Abilities.Has(defender, Abilities.Spines)) { hurt += 0.33f * dealt; notes.Add(Loc.F("the {0} was pricked by the spines", A)); }
+            if (Abilities.Has(defender, Abilities.StingingCells)) { notes.Add(Loc.F("the {0} was stung", A)); hurt += 0.25f * dealt * Typed(attacker, "poison", notes); }
+            if (Abilities.Has(defender, Abilities.Spines)) { notes.Add(Loc.F("the {0} was pricked by the spines", A)); hurt += 0.33f * dealt * Typed(attacker, "pierce", notes); }
             if (Abilities.Has(defender, Abilities.ChemicalSpray))
             {
-                hurt += 0.1f * attacker.MaxHp;
-                attacker.Hold();
-                notes.Add(Loc.F("the {0} was sprayed: half its actions next turn", A));
+                hurt += 0.1f * attacker.MaxHp * DamageTypes.Factor(attacker, "acid");
+                if (Takes(attacker, "acid", notes)) { attacker.Hold(); notes.Add(Loc.F("the {0} was sprayed: half its actions next turn", A)); }
             }
 
             if (defender.Hp <= 0f && RealmAbilities.WinsOver(attacker, defender))
@@ -487,12 +486,12 @@ namespace NaturalHistory.World
             if (defender.Hp < 0.25f * defender.MaxHp) T(defender, "close_call", attacker); // a close call
             int heldBefore = defender.HeldTurns, poisonBefore = defender.PoisonTurns;
             if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes);
-            else if (Abilities.Has(attacker, Abilities.StingingCells)) { defender.Poison(); notes.Add(Loc.F("the {0} is poisoned", D)); }
-            if (Abilities.Has(attacker, Abilities.Disease)) { defender.Poison(); notes.Add(Loc.F("the {0} is infected", D)); }
-            if (Abilities.Has(attacker, Abilities.ElectricShock)) { defender.Hold(); notes.Add(Loc.F("the {0} is stunned: half its actions next turn", D)); }
-            else if (Abilities.Has(attacker, Abilities.StickyWeb)) { defender.Hold(); notes.Add(Loc.F("the {0} is caught in the web: half its actions next turn", D)); }
-            else if (Abilities.Has(attacker, Abilities.Constriction)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils: half its actions next turn", D)); }
-            else if (roll) { defender.Hold(); notes.Add(Loc.F("the {0} is held: half its actions next turn", D)); }
+            else if (Abilities.Has(attacker, Abilities.StingingCells)) Poison(defender, D, notes);
+            if (Abilities.Has(attacker, Abilities.Disease) && Takes(defender, "poison", notes)) { defender.Poison(); notes.Add(Loc.F("the {0} is infected", D)); }
+            if (Abilities.Has(attacker, Abilities.ElectricShock)) { if (Takes(defender, "electric", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is stunned: half its actions next turn", D)); } }
+            else if (Abilities.Has(attacker, Abilities.StickyWeb)) { if (Takes(defender, "entangle", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is caught in the web: half its actions next turn", D)); } }
+            else if (Abilities.Has(attacker, Abilities.Constriction)) { if (Takes(defender, "entangle", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils: half its actions next turn", D)); } }
+            else if (roll && Takes(defender, "shear", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is held: half its actions next turn", D)); }
 
             if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore) T(attacker, "subdue", defender);
 
@@ -542,8 +541,25 @@ namespace NaturalHistory.World
         // Venom or a poisonous bite: a fifth of the victim's HP when the turn ends
         private static void Poison(ColonyGroup g, string name, List<string> notes)
         {
+            if (!Takes(g, "poison", notes)) return;
             g.Poison();
             notes.Add(Loc.F("the {0} is poisoned", name));
+        }
+
+        // Whether a stun, hold or poison of attack type `type` (DamageTypes) takes hold on g; if its
+        // defenses stop it, the report says so
+        internal static bool Takes(ColonyGroup g, string type, List<string> notes)
+        {
+            if (DamageTypes.TakesEffect(g, type)) return true;
+            if (DamageTypes.Note(g, type) is string why) notes?.Add(why);
+            return false;
+        }
+
+        // The damage factor of attack type `type` on g, with a note in the report when its defenses change it
+        private static float Typed(ColonyGroup g, string type, List<string> notes)
+        {
+            if (notes != null && DamageTypes.Note(g, type) is string why) notes.Add(why);
+            return DamageTypes.Factor(g, type);
         }
 
         // Another group of g's side (of its species, for wild ones) on or next to `at`, other than `except`

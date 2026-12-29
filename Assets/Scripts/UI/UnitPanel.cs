@@ -38,6 +38,7 @@ namespace NaturalHistory.UI
         private bool breedTipShown;
         private readonly Button riseButton, sinkButton;
         private readonly ActionButtons actionButtons; // the animal's special actions (World/AnimalActions)
+        private readonly TypeChips typeChips;         // its defense types and abilities, with their type icons (World/DamageTypes)
         private string riseBlocker, sinkBlocker; // why rising / sinking is greyed out (SpeciesColonies.ShiftBlocker), or null
 
         public OwnedCopy Copy { get; private set; }
@@ -147,6 +148,7 @@ namespace NaturalHistory.UI
             skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton), riseButton);
             skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton), sinkButton);
             actionButtons = new ActionButtons(root, riseButton, () => Copy?.group, m => Message?.Invoke(m));
+            typeChips = new TypeChips(root, detailLabel);
 
             // Cull: the group is done away with, for the EP reproducing it would cost (after a yes)
             cullButton = new Button(AskCull) { name = "unit-cull" };
@@ -365,6 +367,7 @@ namespace NaturalHistory.UI
             }
             BreedTip();
             actionButtons.Update();
+            typeChips.Update();
         }
 
         // Why reproducing (or rising, sinking) is greyed out, under the pointer over the button.
@@ -423,10 +426,8 @@ namespace NaturalHistory.UI
             if (status.Length > 0) combat += "\n" + status;
             var acting = AnimalActions.Status(g);
             if (acting.Length > 0) combat += "\n" + acting;
-            var abilities = string.Join(", ", Abilities.Of(def).Select(a =>
-                Loc.T(a.name) + (Abilities.Unlocked(def, a) ? "" : " " + Loc.T("(locked)"))));
-            detailLabel.text = $"{def.scientificName}  ·  {copies}\n{combat}\n{breed}  ·  {evolve}"
-                             + (abilities.Length > 0 ? "\n" + Loc.F("Abilities: {0}", abilities) : "");
+            detailLabel.text = $"{def.scientificName}  ·  {copies}\n{combat}\n{breed}  ·  {evolve}";
+            typeChips.Show(g); // its defense types and abilities, as chips with their type icons
             if (Bioworks.Instance?.At(Copy.group.Cell) is Biowork here && here.Owner != null && here.Owner.Index == Copy.group.Owner.Index)
                 detailLabel.text += "\n" + Loc.F("On your {0}: {1}", Loc.T(here.Definition.name), Bioworks.Effects(here.Definition));
 

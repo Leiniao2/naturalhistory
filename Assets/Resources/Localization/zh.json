@@ -47327,6 +47327,270 @@
   {
    "k": "The {0} burst out of the water at the {1}",
    "v": "{0}冲出水面扑向{1}"
+  },
+  {
+   "k": "Light",
+   "v": "光"
+  },
+  {
+   "k": "Flashes and glowing lures that startle, blind or draw animals in.",
+   "v": "闪光和发光的诱饵，能惊吓、致盲或引诱动物。"
+  },
+  {
+   "k": "Acid",
+   "v": "酸"
+  },
+  {
+   "k": "Burning and corrosive sprays: formic and acetic acid, quinones.",
+   "v": "灼烧性、腐蚀性的喷剂：蚁酸、乙酸、醌类。"
+  },
+  {
+   "k": "Electricity",
+   "v": "电"
+  },
+  {
+   "k": "Electric discharges that stun.",
+   "v": "使目标昏迷的放电。"
+  },
+  {
+   "k": "Sound",
+   "v": "声"
+  },
+  {
+   "k": "Shock waves, roars and calls.",
+   "v": "冲击波、吼叫和鸣叫。"
+  },
+  {
+   "k": "Rushing water",
+   "v": "水"
+  },
+  {
+   "k": "Jets, slaps and surging waves of water.",
+   "v": "水柱、拍击和汹涌的水浪。"
+  },
+  {
+   "k": "Shearing",
+   "v": "剪切"
+  },
+  {
+   "k": "Tearing bites, jaws and claws.",
+   "v": "撕裂性的啃咬、颌骨和爪子。"
+  },
+  {
+   "k": "Blunt force",
+   "v": "击打"
+  },
+  {
+   "k": "Kicks, rams, charges, clubs and smashing blows.",
+   "v": "踢击、冲撞、冲锋、棒击和粉碎性的重击。"
+  },
+  {
+   "k": "Piercing",
+   "v": "穿刺"
+  },
+  {
+   "k": "Talons, quills, stings and stabbing beaks.",
+   "v": "利爪、棘刺、螯针和刺戳的喙。"
+  },
+  {
+   "k": "Entangling",
+   "v": "缠绕"
+  },
+  {
+   "k": "Webs, coils, glue and sticky threads that hold an animal.",
+   "v": "能困住动物的蛛网、盘绕、黏胶和黏丝。"
+  },
+  {
+   "k": "Poison",
+   "v": "毒"
+  },
+  {
+   "k": "Venom, toxins and germs.",
+   "v": "毒液、毒素和病菌。"
+  },
+  {
+   "k": "Heat",
+   "v": "热"
+  },
+  {
+   "k": "Heat and boiling sprays.",
+   "v": "高温和沸腾的喷剂。"
+  },
+  {
+   "k": "Mind",
+   "v": "精神"
+  },
+  {
+   "k": "Threats and tricks that work on an animal's nerves.",
+   "v": "作用于动物神经的威吓和诡计。"
+  },
+  {
+   "k": "Mass attack",
+   "v": "群攻"
+  },
+  {
+   "k": "Packs, swarms, raids and gulps that hit by sheer numbers.",
+   "v": "靠数量取胜的群体、蜂群、突袭和吞噬。"
+  },
+  {
+   "k": "Smoke and ink",
+   "v": "烟墨"
+  },
+  {
+   "k": "Clouds of ink and smoke that hide an animal.",
+   "v": "能遮蔽动物的墨云和烟雾。"
+  },
+  {
+   "k": "Spiny",
+   "v": "刺"
+  },
+  {
+   "k": "Spines and quills.",
+   "v": "棘和刺。"
+  },
+  {
+   "k": "Hair",
+   "v": "毛发"
+  },
+  {
+   "k": "A coat of fur or bristles.",
+   "v": "一身毛皮或刚毛。"
+  },
+  {
+   "k": "Chitin armour",
+   "v": "几丁质防护"
+  },
+  {
+   "k": "A jointed outer skeleton of chitin.",
+   "v": "几丁质构成的分节外骨骼。"
+  },
+  {
+   "k": "Calcium armour",
+   "v": "钙质防护"
+  },
+  {
+   "k": "Shells, plates, bony armour and scales of lime or bone (calcium carbonate or phosphate).",
+   "v": "石灰质或骨质（碳酸钙或磷酸钙）的外壳、骨板、骨甲和鳞片。"
+  },
+  {
+   "k": "Keratin armour",
+   "v": "角质防护"
+  },
+  {
+   "k": "Scales, horn, beaks and armour plates of keratin.",
+   "v": "角蛋白构成的鳞片、角、喙和甲板。"
+  },
+  {
+   "k": "Toxic body",
+   "v": "毒"
+  },
+  {
+   "k": "Poisonous flesh, skin or blood, and resistance to poison.",
+   "v": "有毒的肉、皮肤或血液，以及对毒的抗性。"
+  },
+  {
+   "k": "Silica armour",
+   "v": "硅质防护"
+  },
+  {
+   "k": "Glassy skeletons and spicules of silica.",
+   "v": "硅质的玻璃状骨骼和骨针。"
+  },
+  {
+   "k": "Insensitive",
+   "v": "钝感"
+  },
+  {
+   "k": "No nerves to speak of, or a thick hide and nerves that feel little pain.",
+   "v": "几乎没有神经，或皮厚、神经对疼痛不敏感。"
+  },
+  {
+   "k": "Ultrasound",
+   "v": "超声"
+  },
+  {
+   "k": "Finds its way and its prey by echoes.",
+   "v": "靠回声辨认方向、寻找猎物。"
+  },
+  {
+   "k": "Electric sense",
+   "v": "电感"
+  },
+  {
+   "k": "Senses the electric fields of other animals.",
+   "v": "能感知其他动物的电场。"
+  },
+  {
+   "k": "Fat layer",
+   "v": "脂肪层"
+  },
+  {
+   "k": "A thick layer of fat under the skin.",
+   "v": "皮下一层厚厚的脂肪。"
+  },
+  {
+   "k": "Attack type: {0}",
+   "v": "攻击类型：{0}"
+  },
+  {
+   "k": "Defense type: {0}",
+   "v": "防御类型：{0}"
+  },
+  {
+   "k": "the {0} is immune to {1} ({2})",
+   "v": "{0}对{1}免疫（{2}）"
+  },
+  {
+   "k": "the {0} resists {1} ({2})",
+   "v": "{0}抵抗{1}（{2}）"
+  },
+  {
+   "k": "the {0} is weak to {1} ({2})",
+   "v": "{0}弱于{1}（{2}）"
+  },
+  {
+   "k": "Immune to: {0}",
+   "v": "免疫：{0}"
+  },
+  {
+   "k": "Resists (half damage, no stun or poison): {0}",
+   "v": "抵抗（伤害减半，不会昏迷或中毒）：{0}"
+  },
+  {
+   "k": "Weak to (half again the damage): {0}",
+   "v": "弱点（伤害提高50%）：{0}"
+  },
+  {
+   "k": "No effect on: {0}",
+   "v": "无效于：{0}"
+  },
+  {
+   "k": "Resisted by: {0}",
+   "v": "被抵抗：{0}"
+  },
+  {
+   "k": "Strong against: {0}",
+   "v": "克制：{0}"
+  },
+  {
+   "k": "Attack and defense types",
+   "v": "攻击与防御类型"
+  },
+  {
+   "k": "Every special action, and every ability that hits another animal, has an attack type, shown by a round icon: light, acid, electricity, sound, water, shearing, blunt force, piercing, entangling, poison, heat, mind, mass attack, smoke and ink. An animal's body gives it defense types, shown by shield icons on the unit panel: spiny, hair, chitin, calcium or keratin armour, a toxic body, silica armour, insensitive, ultrasound, electric sense, a fat layer.",
+   "v": "每个特殊技能，以及每个会击中其他动物的能力，都有一种攻击类型，以圆形图标显示：光、酸、电、声、水、剪切、击打、穿刺、缠绕、毒、热、精神、群攻、烟墨。动物的身体赋予它防御类型，以盾牌图标显示在单位面板上：刺、毛发、几丁质防护、钙质防护、角质防护、毒、硅质防护、钝感、超声、电感、脂肪层。"
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others. Ordinary attacks have no type.",
+   "v": "面对某种防御，一种攻击类型可能无效（甚至无法对该动物使用）、被抵抗（伤害减半，且其昏迷、缠住或中毒效果不会生效）或克制（伤害提高50%）。酸能腐蚀石灰质外壳，玻璃质在重击下会碎裂，高温能煮熟几丁质，没有神经的动物不理会威吓和闪光，回声与电感能在墨云中找到猎物。鼠标移到图标上可以看到该类型与其他类型的克制关系。普通攻击没有类型。"
+  },
+  {
+   "k": "Special actions have attack types and animals have defense types: hover over their icons on the unit panel to see what works against what.",
+   "v": "特殊技能有攻击类型，动物有防御类型：鼠标移到单位面板上的图标上，就能看到谁克制谁。"
+  },
+  {
+   "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
+   "v": "酸能腐蚀石灰质外壳，重击能击碎玻璃质护甲，高温能煮熟几丁质，回声与电感能在墨云中找到猎物。"
   }
  ]
 }

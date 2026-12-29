@@ -68,7 +68,9 @@ namespace NaturalHistory.UI
                 var action = a;
                 var button = new Button(() => Click(action)) { name = "unit-action-" + a.id };
                 button.AddToClassList("unit-button");
+                button.AddToClassList("typed-action");
                 button.style.color = Gold;
+                if (!string.IsNullOrEmpty(a.type)) button.Add(TypeChips.Icon(a.type, 18f)); // its attack type (DamageTypes)
                 row?.Insert(row.IndexOf(before), button);
                 buttons.Add((button, a));
             }
@@ -107,6 +109,7 @@ namespace NaturalHistory.UI
                 {
                     if (button.resolvedStyle.display != DisplayStyle.Flex || !button.worldBound.Contains(at)) continue;
                     text = Loc.T(a.description);
+                    if (!string.IsNullOrEmpty(a.type)) text += "\n\n" + TypeChips.About(a.type);
                     var why = AnimalActions.Blocker(g, a);
                     if (why != null) text += "\n" + Loc.F("Not now: {0}", why);
                 }

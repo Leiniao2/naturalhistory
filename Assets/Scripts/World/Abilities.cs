@@ -20,6 +20,7 @@ namespace NaturalHistory.World
         public List<string> tags = new();            // and species with one of these species.json tags
         public string gene;                          // and species expressing this gene
         public float minGene;                        //   at least this much
+        public string type;                          // its attack or defense type (DamageTypes), "" for none
         public bool NeedsUnlock => unlockFunctions.Count > 0 || unlockBehaviors.Count > 0;
     }
 

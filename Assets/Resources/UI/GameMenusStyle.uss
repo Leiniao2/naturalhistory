@@ -3778,3 +3778,46 @@
 }
 
 .victory-detail { margin-bottom: 8px; }
+
+/* the selected animal's defense types and abilities, with their type icons (UI/TypeChips, World/DamageTypes) */
+.unit-types {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.unit-type-chip {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 9px 2px 3px;
+    margin: 0 4px 4px 0;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.unit-type-chip.defense {
+    background-color: rgba(140, 180, 255, 0.12);
+}
+
+.unit-type-chip.locked {
+    opacity: 0.55;
+}
+
+.unit-type-chip > Label {
+    font-size: 13px;
+    color: rgb(214, 218, 204);
+    margin: 0 0 0 4px;
+    padding: 0;
+}
+
+/* a special action's attack type, on its button */
+.typed-action {
+    padding-left: 24px;
+}
+
+.typed-action > .type-icon {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    margin-top: -9px;
+}

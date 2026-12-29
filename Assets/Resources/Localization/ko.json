@@ -47123,6 +47123,270 @@
   {
    "k": "The {0} burst out of the water at the {1}",
    "v": "{0}이(가) 물 밖으로 솟구쳐 {1}을(를) 덮쳤다"
+  },
+  {
+   "k": "Light",
+   "v": "빛"
+  },
+  {
+   "k": "Flashes and glowing lures that startle, blind or draw animals in.",
+   "v": "동물을 놀라게 하거나 눈멀게 하거나 끌어들이는 섬광과 빛나는 미끼."
+  },
+  {
+   "k": "Acid",
+   "v": "산"
+  },
+  {
+   "k": "Burning and corrosive sprays: formic and acetic acid, quinones.",
+   "v": "타는 듯한 부식성 분사: 개미산, 아세트산, 퀴논."
+  },
+  {
+   "k": "Electricity",
+   "v": "전기"
+  },
+  {
+   "k": "Electric discharges that stun.",
+   "v": "기절시키는 방전."
+  },
+  {
+   "k": "Sound",
+   "v": "소리"
+  },
+  {
+   "k": "Shock waves, roars and calls.",
+   "v": "충격파, 포효, 울음소리."
+  },
+  {
+   "k": "Rushing water",
+   "v": "물살"
+  },
+  {
+   "k": "Jets, slaps and surging waves of water.",
+   "v": "물줄기, 물 때리기, 밀려드는 파도."
+  },
+  {
+   "k": "Shearing",
+   "v": "베기"
+  },
+  {
+   "k": "Tearing bites, jaws and claws.",
+   "v": "찢는 물기, 턱, 발톱."
+  },
+  {
+   "k": "Blunt force",
+   "v": "타격"
+  },
+  {
+   "k": "Kicks, rams, charges, clubs and smashing blows.",
+   "v": "발차기, 들이받기, 돌진, 곤봉 같은 일격, 부수는 타격."
+  },
+  {
+   "k": "Piercing",
+   "v": "관통"
+  },
+  {
+   "k": "Talons, quills, stings and stabbing beaks.",
+   "v": "갈고리발톱, 가시털, 침, 찌르는 부리."
+  },
+  {
+   "k": "Entangling",
+   "v": "속박"
+  },
+  {
+   "k": "Webs, coils, glue and sticky threads that hold an animal.",
+   "v": "동물을 붙잡는 거미줄, 휘감기, 접착액, 끈끈한 실."
+  },
+  {
+   "k": "Poison",
+   "v": "독"
+  },
+  {
+   "k": "Venom, toxins and germs.",
+   "v": "독액, 독소, 병원균."
+  },
+  {
+   "k": "Heat",
+   "v": "열"
+  },
+  {
+   "k": "Heat and boiling sprays.",
+   "v": "열기와 끓는 분사."
+  },
+  {
+   "k": "Mind",
+   "v": "정신"
+  },
+  {
+   "k": "Threats and tricks that work on an animal's nerves.",
+   "v": "동물의 신경을 건드리는 위협과 속임수."
+  },
+  {
+   "k": "Mass attack",
+   "v": "떼 공격"
+  },
+  {
+   "k": "Packs, swarms, raids and gulps that hit by sheer numbers.",
+   "v": "수의 힘으로 덮치는 무리, 떼, 습격, 통째 삼키기."
+  },
+  {
+   "k": "Smoke and ink",
+   "v": "연막"
+  },
+  {
+   "k": "Clouds of ink and smoke that hide an animal.",
+   "v": "동물을 숨겨 주는 먹물과 연기 구름."
+  },
+  {
+   "k": "Spiny",
+   "v": "가시"
+  },
+  {
+   "k": "Spines and quills.",
+   "v": "가시와 가시털."
+  },
+  {
+   "k": "Hair",
+   "v": "털"
+  },
+  {
+   "k": "A coat of fur or bristles.",
+   "v": "털가죽이나 뻣뻣한 털."
+  },
+  {
+   "k": "Chitin armour",
+   "v": "키틴 갑옷"
+  },
+  {
+   "k": "A jointed outer skeleton of chitin.",
+   "v": "키틴질로 된 마디진 외골격."
+  },
+  {
+   "k": "Calcium armour",
+   "v": "석회 갑옷"
+  },
+  {
+   "k": "Shells, plates, bony armour and scales of lime or bone (calcium carbonate or phosphate).",
+   "v": "석회나 뼈(탄산칼슘 또는 인산칼슘)로 된 껍데기, 판, 뼈 갑옷, 비늘."
+  },
+  {
+   "k": "Keratin armour",
+   "v": "케라틴 갑옷"
+  },
+  {
+   "k": "Scales, horn, beaks and armour plates of keratin.",
+   "v": "케라틴으로 된 비늘, 뿔, 부리, 갑판."
+  },
+  {
+   "k": "Toxic body",
+   "v": "독성 체질"
+  },
+  {
+   "k": "Poisonous flesh, skin or blood, and resistance to poison.",
+   "v": "독이 있는 살, 피부, 피와 독에 대한 내성."
+  },
+  {
+   "k": "Silica armour",
+   "v": "규질 갑옷"
+  },
+  {
+   "k": "Glassy skeletons and spicules of silica.",
+   "v": "규산으로 된 유리 같은 골격과 골편."
+  },
+  {
+   "k": "Insensitive",
+   "v": "둔감"
+  },
+  {
+   "k": "No nerves to speak of, or a thick hide and nerves that feel little pain.",
+   "v": "신경이랄 것이 거의 없거나, 두꺼운 가죽과 고통을 잘 느끼지 못하는 신경."
+  },
+  {
+   "k": "Ultrasound",
+   "v": "초음파"
+  },
+  {
+   "k": "Finds its way and its prey by echoes.",
+   "v": "메아리로 길과 먹이를 찾는다."
+  },
+  {
+   "k": "Electric sense",
+   "v": "전기 감각"
+  },
+  {
+   "k": "Senses the electric fields of other animals.",
+   "v": "다른 동물의 전기장을 감지한다."
+  },
+  {
+   "k": "Fat layer",
+   "v": "지방층"
+  },
+  {
+   "k": "A thick layer of fat under the skin.",
+   "v": "피부 아래의 두꺼운 지방층."
+  },
+  {
+   "k": "Attack type: {0}",
+   "v": "공격 유형: {0}"
+  },
+  {
+   "k": "Defense type: {0}",
+   "v": "방어 유형: {0}"
+  },
+  {
+   "k": "the {0} is immune to {1} ({2})",
+   "v": "{0}은(는) {1}에 면역이다({2})"
+  },
+  {
+   "k": "the {0} resists {1} ({2})",
+   "v": "{0}은(는) {1}에 저항한다({2})"
+  },
+  {
+   "k": "the {0} is weak to {1} ({2})",
+   "v": "{0}은(는) {1}에 약하다({2})"
+  },
+  {
+   "k": "Immune to: {0}",
+   "v": "면역: {0}"
+  },
+  {
+   "k": "Resists (half damage, no stun or poison): {0}",
+   "v": "저항(피해 절반, 기절·중독 없음): {0}"
+  },
+  {
+   "k": "Weak to (half again the damage): {0}",
+   "v": "약점(피해 1.5배): {0}"
+  },
+  {
+   "k": "No effect on: {0}",
+   "v": "효과 없음: {0}"
+  },
+  {
+   "k": "Resisted by: {0}",
+   "v": "저항받음: {0}"
+  },
+  {
+   "k": "Strong against: {0}",
+   "v": "강함: {0}"
+  },
+  {
+   "k": "Attack and defense types",
+   "v": "공격 유형과 방어 유형"
+  },
+  {
+   "k": "Every special action, and every ability that hits another animal, has an attack type, shown by a round icon: light, acid, electricity, sound, water, shearing, blunt force, piercing, entangling, poison, heat, mind, mass attack, smoke and ink. An animal's body gives it defense types, shown by shield icons on the unit panel: spiny, hair, chitin, calcium or keratin armour, a toxic body, silica armour, insensitive, ultrasound, electric sense, a fat layer.",
+   "v": "모든 특수 행동과 다른 동물을 맞히는 모든 능력에는 공격 유형이 있으며, 둥근 아이콘으로 표시된다: 빛, 산, 전기, 소리, 물살, 베기, 타격, 관통, 속박, 독, 열, 정신, 떼 공격, 연막. 동물의 몸은 방어 유형을 주며, 유닛 패널에 방패 아이콘으로 표시된다: 가시, 털, 키틴 갑옷, 석회 갑옷, 케라틴 갑옷, 독성 체질, 규질 갑옷, 둔감, 초음파, 전기 감각, 지방층."
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others. Ordinary attacks have no type.",
+   "v": "어떤 방어에 대해 공격 유형은 무효(그 동물을 겨냥조차 할 수 없음), 저항(피해 절반, 기절·붙잡기·중독이 통하지 않음), 또는 강함(피해 1.5배)일 수 있다. 산은 석회 껍데기를 녹이고, 유리질은 타격에 부서지고, 열은 키틴을 익히고, 신경이 없는 동물은 위협과 섬광을 무시하며, 메아리와 전기 감각은 먹물 속에서도 먹이를 찾는다. 아이콘에 마우스를 올리면 그 유형이 다른 유형과 어떤 관계인지 볼 수 있다. 일반 공격에는 유형이 없다."
+  },
+  {
+   "k": "Special actions have attack types and animals have defense types: hover over their icons on the unit panel to see what works against what.",
+   "v": "특수 행동에는 공격 유형이, 동물에게는 방어 유형이 있다: 유닛 패널의 아이콘에 마우스를 올려 무엇이 무엇에 통하는지 확인하자."
+  },
+  {
+   "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
+   "v": "산은 석회 껍데기를 녹이고, 타격은 유리질 갑옷을 부수며, 열은 키틴을 익히고, 메아리와 전기 감각은 먹물 속에서도 먹이를 찾는다."
   }
  ]
 }

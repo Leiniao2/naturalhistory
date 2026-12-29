@@ -6,7 +6,8 @@
       "description": "Squirts a cloud of ink and jets off: one more move this turn, and its tile stays blacked out until the end of the next turn (nobody sees into it or attacks it).",
       "ability": "ink_cloud",
       "target": "self",
-      "fx": "ink"
+      "fx": "ink",
+      "type": "smoke"
     },
     {
       "id": "electric_discharge",
@@ -14,7 +15,8 @@
       "description": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (half its actions next turn). It never kills.",
       "ability": "electric_shock",
       "target": "area",
-      "fx": "electric"
+      "fx": "electric",
+      "type": "electric"
     },
     {
       "id": "noxious_spray",
@@ -22,7 +24,8 @@
       "description": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and half its actions next turn. It never kills.",
       "ability": "chemical_spray",
       "target": "foe",
-      "fx": "spray"
+      "fx": "spray",
+      "type": "acid"
     },
     {
       "id": "tail_slap",
@@ -35,7 +38,8 @@
         "Archaeocete whale"
       ],
       "target": "foe",
-      "fx": "splash"
+      "fx": "splash",
+      "type": "water"
     },
     {
       "id": "threat_display",
@@ -51,7 +55,8 @@
         "Hippopotamid"
       ],
       "target": "area",
-      "fx": "roar"
+      "fx": "roar",
+      "type": "mind"
     },
     {
       "id": "alarm_call",
@@ -59,7 +64,8 @@
       "description": "Calls the alarm: its side's animals within 2 tiles can't be ambushed and take 15% less damage until the end of the next turn.",
       "ability": "vigilance",
       "target": "area",
-      "fx": "alarm"
+      "fx": "alarm",
+      "type": "sound"
     },
     {
       "id": "death_roll",
@@ -70,7 +76,8 @@
         "Crocodyliform"
       ],
       "target": "attack",
-      "fx": "roll"
+      "fx": "roll",
+      "type": "shear"
     },
     {
       "id": "stampede",
@@ -86,7 +93,8 @@
       "target": "line",
       "range": 2,
       "fx": "stampede",
-      "species": []
+      "species": [],
+      "type": "strike"
     },
     {
       "id": "tail_sweep",
@@ -101,7 +109,8 @@
       "target": "area",
       "attack": true,
       "fx": "sweep",
-      "species": []
+      "species": [],
+      "type": "strike"
     },
     {
       "id": "howl",
@@ -113,7 +122,8 @@
       ],
       "target": "self",
       "fx": "howl",
-      "species": []
+      "species": [],
+      "type": "sound"
     },
     {
       "id": "stoop",
@@ -127,7 +137,8 @@
       "range": 2,
       "attack": true,
       "fx": "stoop",
-      "species": []
+      "species": [],
+      "type": "pierce"
     },
     {
       "id": "lunge_feed",
@@ -139,7 +150,8 @@
       "target": "foe",
       "attack": true,
       "fx": "lunge",
-      "species": []
+      "species": [],
+      "type": "swarm"
     },
     {
       "id": "leap",
@@ -169,7 +181,8 @@
       "range": 1,
       "fx": "leap",
       "species": [],
-      "attack": true
+      "attack": true,
+      "type": "shear"
     },
     {
       "id": "kick",
@@ -184,7 +197,8 @@
       ],
       "target": "foe",
       "attack": true,
-      "fx": "kick"
+      "fx": "kick",
+      "type": "strike"
     },
     {
       "id": "ballooning",
@@ -207,7 +221,8 @@
       ],
       "target": "area",
       "fx": "lure",
-      "groups": []
+      "groups": [],
+      "type": "light"
     },
     {
       "id": "wallow",
@@ -231,7 +246,8 @@
       ],
       "target": "foe",
       "fx": "heat",
-      "species": []
+      "species": [],
+      "type": "heat"
     },
     {
       "id": "glue_squirt",
@@ -242,7 +258,8 @@
       ],
       "target": "foe",
       "fx": "glue",
-      "species": []
+      "species": [],
+      "type": "entangle"
     },
     {
       "id": "venom_spit",
@@ -254,7 +271,8 @@
       "target": "reach",
       "range": 2,
       "fx": "venom",
-      "groups": []
+      "groups": [],
+      "type": "poison"
     },
     {
       "id": "cavitation_snap",
@@ -265,7 +283,8 @@
       ],
       "target": "foe",
       "fx": "snap",
-      "groups": []
+      "groups": [],
+      "type": "sound"
     },
     {
       "id": "water_jet",
@@ -278,7 +297,8 @@
       "range": 1,
       "fx": "jet",
       "groups": [],
-      "attack": true
+      "attack": true,
+      "type": "water"
     },
     {
       "id": "boiling_spray",
@@ -291,7 +311,8 @@
       "fx": "boil",
       "groups": [],
       "range": 1,
-      "attack": true
+      "attack": true,
+      "type": "heat"
     },
     {
       "id": "bubble_net",
@@ -303,7 +324,8 @@
       "target": "foe",
       "attack": true,
       "fx": "bubbles",
-      "groups": []
+      "groups": [],
+      "type": "swarm"
     },
     {
       "id": "synchronous_flash",
@@ -314,7 +336,8 @@
       ],
       "groups": [],
       "target": "self",
-      "fx": "flash"
+      "fx": "flash",
+      "type": "light"
     },
     {
       "id": "insulin_cloud",
@@ -325,7 +348,8 @@
       ],
       "groups": [],
       "target": "area",
-      "fx": "insulin"
+      "fx": "insulin",
+      "type": "poison"
     },
     {
       "id": "beach_charge",
@@ -337,7 +361,8 @@
       "groups": [],
       "target": "foe",
       "attack": true,
-      "fx": "surge"
+      "fx": "surge",
+      "type": "water"
     },
     {
       "id": "shell_smash",
@@ -351,7 +376,8 @@
       "target": "reach",
       "range": 1,
       "attack": true,
-      "fx": "smash"
+      "fx": "smash",
+      "type": "strike"
     },
     {
       "id": "army_raid",
@@ -363,7 +389,8 @@
       "groups": [],
       "target": "area",
       "attack": true,
-      "fx": "raid"
+      "fx": "raid",
+      "type": "swarm"
     },
     {
       "id": "self_destruct",
@@ -374,7 +401,8 @@
       ],
       "groups": [],
       "target": "area",
-      "fx": "goo"
+      "fx": "goo",
+      "type": "poison"
     },
     {
       "id": "cuvierian_threads",
@@ -385,7 +413,8 @@
         "Sea cucumber"
       ],
       "target": "area",
-      "fx": "threads"
+      "fx": "threads",
+      "type": "entangle"
     },
     {
       "id": "quill_charge",
@@ -397,7 +426,8 @@
       "groups": [],
       "target": "foe",
       "attack": true,
-      "fx": "quills"
+      "fx": "quills",
+      "type": "pierce"
     },
     {
       "id": "tame",

@@ -77,6 +77,8 @@ namespace NaturalHistory.UI
             "Venom poisons what it hits: when the turn ends the victim loses a fifth of its maximum HP, once. Poisoned again before then, it is still the one loss.",
             "A poisoned group doesn't heal until the poison has worked.",
             "A stunned or held group has only half its actions next turn.",
+            "Special actions have attack types and animals have defense types: hover over their icons on the unit panel to see what works against what.",
+            "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
             "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
             "A crushing bite gets through shells and rolled-up armour, and swallows even spiny prey.",
             "Pack hunters hit harder with a friend next to their target.",

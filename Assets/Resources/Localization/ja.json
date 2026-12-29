@@ -47163,6 +47163,270 @@
   {
    "k": "The {0} burst out of the water at the {1}",
    "v": "{0}が水中から飛び出して{1}を襲った"
+  },
+  {
+   "k": "Light",
+   "v": "光"
+  },
+  {
+   "k": "Flashes and glowing lures that startle, blind or draw animals in.",
+   "v": "動物を驚かせ、目をくらませ、引き寄せる閃光や光る疑似餌。"
+  },
+  {
+   "k": "Acid",
+   "v": "酸"
+  },
+  {
+   "k": "Burning and corrosive sprays: formic and acetic acid, quinones.",
+   "v": "焼けつく腐食性の噴射：ギ酸、酢酸、キノン。"
+  },
+  {
+   "k": "Electricity",
+   "v": "電気"
+  },
+  {
+   "k": "Electric discharges that stun.",
+   "v": "相手を気絶させる放電。"
+  },
+  {
+   "k": "Sound",
+   "v": "音"
+  },
+  {
+   "k": "Shock waves, roars and calls.",
+   "v": "衝撃波、咆哮、鳴き声。"
+  },
+  {
+   "k": "Rushing water",
+   "v": "水流"
+  },
+  {
+   "k": "Jets, slaps and surging waves of water.",
+   "v": "水の噴射、水面への打撃、押し寄せる波。"
+  },
+  {
+   "k": "Shearing",
+   "v": "切断"
+  },
+  {
+   "k": "Tearing bites, jaws and claws.",
+   "v": "引き裂くかみつき、あご、爪。"
+  },
+  {
+   "k": "Blunt force",
+   "v": "打撃"
+  },
+  {
+   "k": "Kicks, rams, charges, clubs and smashing blows.",
+   "v": "蹴り、体当たり、突進、こん棒のような一撃、粉砕する打撃。"
+  },
+  {
+   "k": "Piercing",
+   "v": "刺突"
+  },
+  {
+   "k": "Talons, quills, stings and stabbing beaks.",
+   "v": "かぎ爪、針状の毛、毒針、突き刺すくちばし。"
+  },
+  {
+   "k": "Entangling",
+   "v": "拘束"
+  },
+  {
+   "k": "Webs, coils, glue and sticky threads that hold an animal.",
+   "v": "動物を捕らえる巣、巻きつき、粘液、粘着糸。"
+  },
+  {
+   "k": "Poison",
+   "v": "毒"
+  },
+  {
+   "k": "Venom, toxins and germs.",
+   "v": "毒液、毒素、病原体。"
+  },
+  {
+   "k": "Heat",
+   "v": "熱"
+  },
+  {
+   "k": "Heat and boiling sprays.",
+   "v": "高熱と沸騰した噴射。"
+  },
+  {
+   "k": "Mind",
+   "v": "精神"
+  },
+  {
+   "k": "Threats and tricks that work on an animal's nerves.",
+   "v": "動物の神経に働きかける威嚇や策略。"
+  },
+  {
+   "k": "Mass attack",
+   "v": "群れ攻撃"
+  },
+  {
+   "k": "Packs, swarms, raids and gulps that hit by sheer numbers.",
+   "v": "数の力で襲う群れ、大群、襲撃、丸呑み。"
+  },
+  {
+   "k": "Smoke and ink",
+   "v": "煙幕"
+  },
+  {
+   "k": "Clouds of ink and smoke that hide an animal.",
+   "v": "動物の姿を隠す墨や煙の雲。"
+  },
+  {
+   "k": "Spiny",
+   "v": "とげ"
+  },
+  {
+   "k": "Spines and quills.",
+   "v": "とげと針状の毛。"
+  },
+  {
+   "k": "Hair",
+   "v": "毛"
+  },
+  {
+   "k": "A coat of fur or bristles.",
+   "v": "毛皮または剛毛の覆い。"
+  },
+  {
+   "k": "Chitin armour",
+   "v": "キチン装甲"
+  },
+  {
+   "k": "A jointed outer skeleton of chitin.",
+   "v": "キチン質の、節のある外骨格。"
+  },
+  {
+   "k": "Calcium armour",
+   "v": "石灰装甲"
+  },
+  {
+   "k": "Shells, plates, bony armour and scales of lime or bone (calcium carbonate or phosphate).",
+   "v": "石灰質や骨（炭酸カルシウムまたはリン酸カルシウム）の殻、板、骨の装甲、うろこ。"
+  },
+  {
+   "k": "Keratin armour",
+   "v": "ケラチン装甲"
+  },
+  {
+   "k": "Scales, horn, beaks and armour plates of keratin.",
+   "v": "ケラチン質のうろこ、角、くちばし、装甲板。"
+  },
+  {
+   "k": "Toxic body",
+   "v": "有毒体"
+  },
+  {
+   "k": "Poisonous flesh, skin or blood, and resistance to poison.",
+   "v": "毒のある肉、皮膚、血液と、毒への耐性。"
+  },
+  {
+   "k": "Silica armour",
+   "v": "ケイ酸装甲"
+  },
+  {
+   "k": "Glassy skeletons and spicules of silica.",
+   "v": "ケイ酸でできたガラス質の骨格と骨片。"
+  },
+  {
+   "k": "Insensitive",
+   "v": "鈍感"
+  },
+  {
+   "k": "No nerves to speak of, or a thick hide and nerves that feel little pain.",
+   "v": "神経がほとんどない、または皮膚が厚く痛みをほとんど感じない。"
+  },
+  {
+   "k": "Ultrasound",
+   "v": "超音波"
+  },
+  {
+   "k": "Finds its way and its prey by echoes.",
+   "v": "反響で道と獲物を見つける。"
+  },
+  {
+   "k": "Electric sense",
+   "v": "電気感覚"
+  },
+  {
+   "k": "Senses the electric fields of other animals.",
+   "v": "ほかの動物の電場を感じ取る。"
+  },
+  {
+   "k": "Fat layer",
+   "v": "脂肪層"
+  },
+  {
+   "k": "A thick layer of fat under the skin.",
+   "v": "皮下の厚い脂肪の層。"
+  },
+  {
+   "k": "Attack type: {0}",
+   "v": "攻撃タイプ：{0}"
+  },
+  {
+   "k": "Defense type: {0}",
+   "v": "防御タイプ：{0}"
+  },
+  {
+   "k": "the {0} is immune to {1} ({2})",
+   "v": "{0}は{1}を無効化（{2}）"
+  },
+  {
+   "k": "the {0} resists {1} ({2})",
+   "v": "{0}は{1}に耐性（{2}）"
+  },
+  {
+   "k": "the {0} is weak to {1} ({2})",
+   "v": "{0}は{1}に弱い（{2}）"
+  },
+  {
+   "k": "Immune to: {0}",
+   "v": "無効：{0}"
+  },
+  {
+   "k": "Resists (half damage, no stun or poison): {0}",
+   "v": "耐性（ダメージ半減、気絶・毒なし）：{0}"
+  },
+  {
+   "k": "Weak to (half again the damage): {0}",
+   "v": "弱点（ダメージ1.5倍）：{0}"
+  },
+  {
+   "k": "No effect on: {0}",
+   "v": "効果なし：{0}"
+  },
+  {
+   "k": "Resisted by: {0}",
+   "v": "耐えられる：{0}"
+  },
+  {
+   "k": "Strong against: {0}",
+   "v": "有利：{0}"
+  },
+  {
+   "k": "Attack and defense types",
+   "v": "攻撃タイプと防御タイプ"
+  },
+  {
+   "k": "Every special action, and every ability that hits another animal, has an attack type, shown by a round icon: light, acid, electricity, sound, water, shearing, blunt force, piercing, entangling, poison, heat, mind, mass attack, smoke and ink. An animal's body gives it defense types, shown by shield icons on the unit panel: spiny, hair, chitin, calcium or keratin armour, a toxic body, silica armour, insensitive, ultrasound, electric sense, a fat layer.",
+   "v": "特殊行動と、ほかの動物に当たる能力にはすべて攻撃タイプがあり、丸いアイコンで示される：光、酸、電気、音、水流、切断、打撃、刺突、拘束、毒、熱、精神、群れ攻撃、煙幕。動物の体は防御タイプをもたらし、ユニットパネルに盾のアイコンで示される：とげ、毛、キチン装甲、石灰装甲、ケラチン装甲、有毒体、ケイ酸装甲、鈍感、超音波、電気感覚、脂肪層。"
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others. Ordinary attacks have no type.",
+   "v": "ある防御に対して、攻撃タイプは無効（その動物を狙うことすらできない）、耐性（ダメージ半減、気絶・拘束・毒は効かない）、有利（ダメージ1.5倍）のいずれかになりうる。酸は石灰の殻を溶かし、ガラス質は打撃で砕け、熱はキチンを煮え立たせ、神経のない動物は威嚇や閃光を気にせず、反響と電気感覚は墨の中でも獲物を見つける。アイコンにカーソルを合わせると、そのタイプとほかのタイプとの相性がわかる。通常攻撃にはタイプがない。"
+  },
+  {
+   "k": "Special actions have attack types and animals have defense types: hover over their icons on the unit panel to see what works against what.",
+   "v": "特殊行動には攻撃タイプが、動物には防御タイプがある：ユニットパネルのアイコンにカーソルを合わせると、何に何が効くかがわかる。"
+  },
+  {
+   "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
+   "v": "酸は石灰の殻を溶かし、打撃はガラス質の装甲を砕き、熱はキチンを煮え立たせ、反響と電気感覚は墨の中でも獲物を見つける。"
   }
  ]
 }

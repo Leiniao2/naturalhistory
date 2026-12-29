@@ -43739,6 +43739,270 @@
   {
    "k": "The {0} burst out of the water at the {1}",
    "v": "{0} salió disparado del agua contra {1}"
+  },
+  {
+   "k": "Light",
+   "v": "Luz"
+  },
+  {
+   "k": "Flashes and glowing lures that startle, blind or draw animals in.",
+   "v": "Destellos y señuelos luminosos que asustan, ciegan o atraen a los animales."
+  },
+  {
+   "k": "Acid",
+   "v": "Ácido"
+  },
+  {
+   "k": "Burning and corrosive sprays: formic and acetic acid, quinones.",
+   "v": "Rociadas abrasadoras y corrosivas: ácido fórmico y acético, quinonas."
+  },
+  {
+   "k": "Electricity",
+   "v": "Electricidad"
+  },
+  {
+   "k": "Electric discharges that stun.",
+   "v": "Descargas eléctricas que aturden."
+  },
+  {
+   "k": "Sound",
+   "v": "Sonido"
+  },
+  {
+   "k": "Shock waves, roars and calls.",
+   "v": "Ondas de choque, rugidos y llamadas."
+  },
+  {
+   "k": "Rushing water",
+   "v": "Agua"
+  },
+  {
+   "k": "Jets, slaps and surging waves of water.",
+   "v": "Chorros, golpes y oleadas de agua."
+  },
+  {
+   "k": "Shearing",
+   "v": "Corte"
+  },
+  {
+   "k": "Tearing bites, jaws and claws.",
+   "v": "Mordiscos, mandíbulas y garras que desgarran."
+  },
+  {
+   "k": "Blunt force",
+   "v": "Contundente"
+  },
+  {
+   "k": "Kicks, rams, charges, clubs and smashing blows.",
+   "v": "Patadas, embestidas, cargas, mazazos y golpes demoledores."
+  },
+  {
+   "k": "Piercing",
+   "v": "Perforante"
+  },
+  {
+   "k": "Talons, quills, stings and stabbing beaks.",
+   "v": "Garras, púas, aguijones y picos que perforan."
+  },
+  {
+   "k": "Entangling",
+   "v": "Enredo"
+  },
+  {
+   "k": "Webs, coils, glue and sticky threads that hold an animal.",
+   "v": "Telarañas, anillos, pegamento e hilos pegajosos que sujetan a un animal."
+  },
+  {
+   "k": "Poison",
+   "v": "Veneno"
+  },
+  {
+   "k": "Venom, toxins and germs.",
+   "v": "Venenos, toxinas y gérmenes."
+  },
+  {
+   "k": "Heat",
+   "v": "Calor"
+  },
+  {
+   "k": "Heat and boiling sprays.",
+   "v": "Calor y rociadas hirvientes."
+  },
+  {
+   "k": "Mind",
+   "v": "Mente"
+  },
+  {
+   "k": "Threats and tricks that work on an animal's nerves.",
+   "v": "Amenazas y engaños que atacan los nervios de un animal."
+  },
+  {
+   "k": "Mass attack",
+   "v": "En masa"
+  },
+  {
+   "k": "Packs, swarms, raids and gulps that hit by sheer numbers.",
+   "v": "Manadas, enjambres, incursiones y bocados que golpean por pura cantidad."
+  },
+  {
+   "k": "Smoke and ink",
+   "v": "Humo y tinta"
+  },
+  {
+   "k": "Clouds of ink and smoke that hide an animal.",
+   "v": "Nubes de tinta y de humo que ocultan a un animal."
+  },
+  {
+   "k": "Spiny",
+   "v": "Espinoso"
+  },
+  {
+   "k": "Spines and quills.",
+   "v": "Espinas y púas."
+  },
+  {
+   "k": "Hair",
+   "v": "Pelaje"
+  },
+  {
+   "k": "A coat of fur or bristles.",
+   "v": "Un manto de pelo o de cerdas."
+  },
+  {
+   "k": "Chitin armour",
+   "v": "Armadura de quitina"
+  },
+  {
+   "k": "A jointed outer skeleton of chitin.",
+   "v": "Un esqueleto externo articulado de quitina."
+  },
+  {
+   "k": "Calcium armour",
+   "v": "Armadura calcárea"
+  },
+  {
+   "k": "Shells, plates, bony armour and scales of lime or bone (calcium carbonate or phosphate).",
+   "v": "Conchas, placas, corazas óseas y escamas de cal o de hueso (carbonato o fosfato de calcio)."
+  },
+  {
+   "k": "Keratin armour",
+   "v": "Armadura de queratina"
+  },
+  {
+   "k": "Scales, horn, beaks and armour plates of keratin.",
+   "v": "Escamas, cuerno, picos y placas de queratina."
+  },
+  {
+   "k": "Toxic body",
+   "v": "Cuerpo tóxico"
+  },
+  {
+   "k": "Poisonous flesh, skin or blood, and resistance to poison.",
+   "v": "Carne, piel o sangre venenosas, y resistencia al veneno."
+  },
+  {
+   "k": "Silica armour",
+   "v": "Armadura silícea"
+  },
+  {
+   "k": "Glassy skeletons and spicules of silica.",
+   "v": "Esqueletos vítreos y espículas de sílice."
+  },
+  {
+   "k": "Insensitive",
+   "v": "Insensible"
+  },
+  {
+   "k": "No nerves to speak of, or a thick hide and nerves that feel little pain.",
+   "v": "Casi sin nervios, o con una piel gruesa y nervios que sienten poco dolor."
+  },
+  {
+   "k": "Ultrasound",
+   "v": "Ultrasonido"
+  },
+  {
+   "k": "Finds its way and its prey by echoes.",
+   "v": "Encuentra su camino y sus presas por el eco."
+  },
+  {
+   "k": "Electric sense",
+   "v": "Sentido eléctrico"
+  },
+  {
+   "k": "Senses the electric fields of other animals.",
+   "v": "Percibe los campos eléctricos de otros animales."
+  },
+  {
+   "k": "Fat layer",
+   "v": "Capa de grasa"
+  },
+  {
+   "k": "A thick layer of fat under the skin.",
+   "v": "Una gruesa capa de grasa bajo la piel."
+  },
+  {
+   "k": "Attack type: {0}",
+   "v": "Tipo de ataque: {0}"
+  },
+  {
+   "k": "Defense type: {0}",
+   "v": "Tipo de defensa: {0}"
+  },
+  {
+   "k": "the {0} is immune to {1} ({2})",
+   "v": "el {0} es inmune a {1} ({2})"
+  },
+  {
+   "k": "the {0} resists {1} ({2})",
+   "v": "el {0} resiste {1} ({2})"
+  },
+  {
+   "k": "the {0} is weak to {1} ({2})",
+   "v": "el {0} es vulnerable a {1} ({2})"
+  },
+  {
+   "k": "Immune to: {0}",
+   "v": "Inmune a: {0}"
+  },
+  {
+   "k": "Resists (half damage, no stun or poison): {0}",
+   "v": "Resiste (mitad de daño, sin aturdimiento ni veneno): {0}"
+  },
+  {
+   "k": "Weak to (half again the damage): {0}",
+   "v": "Vulnerable a (un 50 % más de daño): {0}"
+  },
+  {
+   "k": "No effect on: {0}",
+   "v": "Sin efecto en: {0}"
+  },
+  {
+   "k": "Resisted by: {0}",
+   "v": "Resistido por: {0}"
+  },
+  {
+   "k": "Strong against: {0}",
+   "v": "Fuerte contra: {0}"
+  },
+  {
+   "k": "Attack and defense types",
+   "v": "Tipos de ataque y de defensa"
+  },
+  {
+   "k": "Every special action, and every ability that hits another animal, has an attack type, shown by a round icon: light, acid, electricity, sound, water, shearing, blunt force, piercing, entangling, poison, heat, mind, mass attack, smoke and ink. An animal's body gives it defense types, shown by shield icons on the unit panel: spiny, hair, chitin, calcium or keratin armour, a toxic body, silica armour, insensitive, ultrasound, electric sense, a fat layer.",
+   "v": "Cada acción especial, y cada habilidad que alcanza a otro animal, tiene un tipo de ataque, indicado por un icono redondo: luz, ácido, electricidad, sonido, agua, corte, contundente, perforante, enredo, veneno, calor, mente, en masa, humo y tinta. El cuerpo de un animal le da tipos de defensa, indicados por iconos de escudo en el panel de unidad: espinoso, pelaje, armadura de quitina, calcárea o de queratina, cuerpo tóxico, armadura silícea, insensible, ultrasonido, sentido eléctrico, capa de grasa."
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others. Ordinary attacks have no type.",
+   "v": "Frente a una defensa, un tipo de ataque puede ser inútil (ni siquiera puede dirigirse contra el animal), resistido (mitad de daño, y su aturdimiento, sujeción o veneno no surte efecto) o fuerte (un 50 % más de daño). El ácido corroe las conchas calcáreas, el vidrio se rompe con un golpe, el calor cuece la quitina, un animal sin nervios ignora amenazas y destellos, y el eco y el sentido eléctrico encuentran a su presa en la tinta. Pasa el cursor sobre un icono para ver cómo se sitúa su tipo frente a los demás. Los ataques normales no tienen tipo."
+  },
+  {
+   "k": "Special actions have attack types and animals have defense types: hover over their icons on the unit panel to see what works against what.",
+   "v": "Las acciones especiales tienen tipos de ataque y los animales, tipos de defensa: pasa el cursor sobre sus iconos en el panel de unidad para ver qué funciona contra qué."
+  },
+  {
+   "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
+   "v": "El ácido corroe las conchas calcáreas, un golpe rompe las armaduras vítreas, el calor cuece la quitina, y el eco y el sentido eléctrico encuentran presas en la tinta."
   }
  ]
 }

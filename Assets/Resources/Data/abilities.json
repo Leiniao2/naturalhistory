@@ -24,7 +24,8 @@
     "neivamyrmex_ectopus",
     "apis_mellifera"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "poison"
   },
   {
    "id": "stinging_cells",
@@ -43,7 +44,8 @@
    ],
    "species": [],
    "unlockBehaviors": [],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "poison"
   },
   {
    "id": "poisonous",
@@ -64,7 +66,8 @@
     "photinus_carolinus",
     "chelotriton_paradoxus"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "toxic"
   },
   {
    "id": "electric_shock",
@@ -79,7 +82,8 @@
    ],
    "unlockFunctions": [
     "electric_organs"
-   ]
+   ],
+   "type": "electric"
   },
   {
    "id": "sticky_web",
@@ -94,7 +98,8 @@
    "species": [
     "arachnocampa_luminosa"
    ],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "entangle"
   },
   {
    "id": "ink_cloud",
@@ -109,7 +114,8 @@
    "species": [],
    "unlockFunctions": [
     "ink_cloud"
-   ]
+   ],
+   "type": "smoke"
   },
   {
    "id": "chemical_spray",
@@ -124,7 +130,8 @@
    ],
    "unlockFunctions": [
     "chemical_spray"
-   ]
+   ],
+   "type": "acid"
   },
   {
    "id": "spines",
@@ -149,7 +156,8 @@
     "boedaspis_ensifer",
     "hystrix_cristata"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "spines"
   },
   {
    "id": "roll_up",
@@ -165,7 +173,8 @@
     "Tardigrade"
    ],
    "species": [],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "keratin"
   },
   {
    "id": "tail_weapon",
@@ -183,7 +192,8 @@
    ],
    "unlockFunctions": [
     "tail_weapons"
-   ]
+   ],
+   "type": "strike"
   },
   {
    "id": "pack_hunting",
@@ -203,7 +213,8 @@
     "delphinus_delphis",
     "neivamyrmex_ectopus"
    ],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "swarm"
   },
   {
    "id": "ambush",
@@ -241,7 +252,8 @@
    ],
    "species": [],
    "unlockBehaviors": [],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "entangle"
   },
   {
    "id": "regeneration",
@@ -295,7 +307,8 @@
     "Toothed whale",
     "Oceanic dolphin"
    ],
-   "species": []
+   "species": [],
+   "type": "sonar"
   },
   {
    "id": "electroreception",
@@ -319,7 +332,8 @@
     "platypus",
     "electrophorus_electricus"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "electrosense"
   },
   {
    "id": "keen_eyes",
@@ -402,7 +416,8 @@
     "proganochelys_quenstedti",
     "kayentachelys_aprix"
    ],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "calcium"
   },
   {
    "id": "herding",
@@ -495,7 +510,8 @@
    ],
    "species": [
     "sivatherium_giganteum"
-   ]
+   ],
+   "type": "strike"
   },
   {
    "id": "crushing_bite",
@@ -519,7 +535,8 @@
     "placodus_gigas"
    ],
    "unlockBehaviors": [],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "strike"
   },
   {
    "id": "trample",
@@ -538,7 +555,8 @@
     "lisowicia_bojani"
    ],
    "unlockBehaviors": [],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "strike"
   },
   {
    "id": "sprint",
@@ -574,7 +592,8 @@
     "megapiranha_paranensis",
     "cathedral_termite"
    ],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "swarm"
   },
   {
    "id": "blood_feeding",
@@ -592,7 +611,8 @@
     "leptotrombidium_deliense"
    ],
    "unlockBehaviors": [],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "pierce"
   },
   {
    "id": "disease",
@@ -610,7 +630,8 @@
     "plasmodium_falciparum"
    ],
    "unlockBehaviors": [],
-   "unlockFunctions": []
+   "unlockFunctions": [],
+   "type": "poison"
   },
   {
    "id": "dormancy",
@@ -655,7 +676,8 @@
     "delphinus_delphis",
     "woolly_mammoth"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "blubber"
   },
   {
    "id": "prolific",
@@ -700,7 +722,8 @@
     "Harvestman"
    ],
    "species": [],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "mind"
   },
   {
    "id": "reflex_bleeding",
@@ -711,7 +734,8 @@
    "species": [
     "seven_spot_ladybird"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "toxic"
   },
   {
    "id": "blood_squirt",
@@ -722,7 +746,8 @@
    "species": [
     "phrynosoma_cornutum"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "poison"
   },
   {
    "id": "slime",
@@ -733,7 +758,8 @@
    "species": [
     "myxine_glutinosa"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "entangle"
   },
   {
    "id": "bioluminescence",
@@ -749,7 +775,8 @@
    "species": [
     "photinus_carolinus"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [],
+   "type": "light"
   }
  ]
 }

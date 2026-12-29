@@ -7,7 +7,8 @@ namespace NaturalHistory.World
     // Ink cloud (Abilities.InkCloud): a group that is attacked squirts ink and slips away to a free
     // neighbouring tile instead of taking the blow (or being eaten), once a turn. The tile it left
     // is blacked out until the end of the next turn: nobody sees into it (FogOfWar) or attacks it
-    // (Combat.Defender). With nowhere to go (hemmed in, held, fixed in place, ink already used this
+    // (Combat.Defender), except animals with ultrasound or electric sense, which also catch the
+    // inking animal before it gets away (DamageTypes: immune to smoke and ink). With nowhere to go (hemmed in, held, fixed in place, ink already used this
     // turn) it is fought as usual.
     public static class Ink
     {
@@ -22,6 +23,12 @@ namespace NaturalHistory.World
         // Whether the tile is blacked out by ink now
         public static bool Hides(HexCell cell) =>
             cell != null && blackout.TryGetValue(cell, out int until) && Turn <= until;
+
+        // Whether ink hides the tile from `g`: not from an animal that finds its way by echoes or
+        // electric sense (immune to smoke and ink, DamageTypes)
+        public static bool HidesFrom(HexCell cell, ColonyGroup g) => Hides(cell) && !SeesThrough(g);
+
+        public static bool SeesThrough(ColonyGroup g) => g != null && DamageTypes.Against(g, "smoke") == DamageTypes.Stand.Immune;
 
         // Blacks a tile out until the end of turn `until` (the Ink jet action, AnimalActions)
         public static void Cloud(HexCell cell, int until)
@@ -54,6 +61,7 @@ namespace NaturalHistory.World
         {
             if (g == null || g.Cell == null || !Abilities.Has(g, Abilities.InkCloud) || !g.CanMove || g.IsBusy) return null;
             if (used.TryGetValue(g, out int t) && t == Turn) return null;
+            if (SeesThrough(attacker)) return null; // echoes and electric sense find it in the ink
             var colonies = SpeciesColonies.Instance;
             var grid = HexGrid.Instance;
             if (colonies == null || grid == null) return null;
