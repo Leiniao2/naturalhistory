@@ -93,11 +93,14 @@
    ```sh
    xcrun notarytool store-credentials NH_NOTARY --apple-id <你的 Apple ID> --team-id <Team ID> --password <App 专用密码>
    ```
-4. 以后每次打完 Mac 版、上传 Steam 之前运行：
-   ```sh
-   tools/mac/notarize.sh
-   ```
-   这个脚本会签名所有插件和 App 本身，提交给 Apple 公证，等待结果后把公证票据附到 App 上，最后自检一遍。签名用的权限在 `tools/mac/entitlements.plist`：Mono 的 JIT 和 Steam、Burst 插件需要。
+4. 以后每次要发到 Steam 的 Mac 版，打包和公证一步完成（只有上传 Steam 的版本需要，自己测试的包不用）：
+   - 关掉 Unity 时，在终端运行 `tools/mac/build_notarized.sh`（20–60 分钟）；
+   - 开着 Unity 时，点菜单 **NaturalHistory → Build → Mac, signed and notarized (for Steam)**，公证在后台跑，完成后控制台会报结果；
+   - 已经打好包、只想补做公证：`tools/mac/notarize.sh`。
+
+   公证脚本会签名所有插件和 App 本身，提交给 Apple 公证，等待结果后把公证票据附到 App 上，最后自检一遍；日志在 `Builds/Mac/notarize.log`。签名用的权限在 `tools/mac/entitlements.plist`：Mono 的 JIT 和 Steam、Burst 插件需要。
+
+   **已完成（2026-12-28）**：会员已续费（个人，Team ID `ZHCK9HQLZW`），证书 *Developer ID Application: Hang Yin (ZHCK9HQLZW)* 已装进本机登录钥匙串，有效期到 2028-01-27；备份在桌面 `DeveloperID_Application_HangYin.p12`。换电脑：双击 .p12 导入，再重新运行一次第 3 步的 `store-credentials`。
 
 ## 5½. 成就（Stats & Achievements）
 
