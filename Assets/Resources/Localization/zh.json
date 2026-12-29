@@ -48839,6 +48839,42 @@
   {
    "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
    "v": "{0}模仿了{1}的{2}：你的物种将永久保留它"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times",
+   "v": "在本格或相邻格取食它会吃的有刺植物，或攻击、吃掉有刺的动物，{0}次"
+  },
+  {
+   "k": "Spiny plants and animals taken",
+   "v": "吃下或攻击过的有刺目标"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+   "v": "在本格或相邻格取食它会吃的有刺植物，或攻击、吃掉有刺的动物"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times",
+   "v": "在本格或相邻格取食它会吃的富含硅质的植物，或攻击、吃掉硅质外骨架的动物，{0}次"
+  },
+  {
+   "k": "Silica-hard food taken",
+   "v": "吃下的硅质坚硬之物"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+   "v": "在本格或相邻格取食它会吃的富含硅质的植物，或攻击、吃掉硅质外骨架的动物"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times",
+   "v": "在本格或相邻格取食它会吃的钙质坚硬的植物，或攻击、吃掉钙质甲壳的动物，{0}次"
+  },
+  {
+   "k": "Lime-hard food taken",
+   "v": "吃下的钙质坚硬之物"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
+   "v": "在本格或相邻格取食它会吃的钙质坚硬的植物，或攻击、吃掉钙质甲壳的动物"
   }
  ]
 }

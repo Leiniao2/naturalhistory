@@ -48643,6 +48643,42 @@
   {
    "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
    "v": "{0} перенял окраску у {1}: {2} — твой вид сохраняет это навсегда"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times",
+   "v": "Питаться на своей клетке или рядом колючим растением, которое оно ест, или напасть на колючее животное либо съесть его, {0} раз"
+  },
+  {
+   "k": "Spiny plants and animals taken",
+   "v": "Колючие растения и животные добыты"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+   "v": "Питаться на своей клетке или рядом колючим растением, которое оно ест, или напасть на колючее животное либо съесть его"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times",
+   "v": "Питаться на своей клетке или рядом растением, богатым кремнезёмом, которое оно ест, или напасть на животное с кремнёвым панцирем либо съесть его, {0} раз"
+  },
+  {
+   "k": "Silica-hard food taken",
+   "v": "Кремнёвая твёрдая пища добыта"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+   "v": "Питаться на своей клетке или рядом растением, богатым кремнезёмом, которое оно ест, или напасть на животное с кремнёвым панцирем либо съесть его"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times",
+   "v": "Питаться на своей клетке или рядом известково-твёрдым растением, которое оно ест, или напасть на животное с известковым панцирем либо съесть его, {0} раз"
+  },
+  {
+   "k": "Lime-hard food taken",
+   "v": "Известковая твёрдая пища добыта"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
+   "v": "Питаться на своей клетке или рядом известково-твёрдым растением, которое оно ест, или напасть на животное с известковым панцирем либо съесть его"
   }
  ]
 }

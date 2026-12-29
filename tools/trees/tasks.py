@@ -59,6 +59,9 @@ KIND = {
     # groups side by side, a homecoming from 4 tiles out, a poisonous meal (a plant it eats or prey)
     "span": 0.0, "unharmed": 0.0, "peace": 0.0, "flock": 0.0, "homing": 0.0,
     "toxic": 0.0, "toxic_plant": 0.0, "toxic_prey": 0.0,
+    # defended food (once is enough), a plant it eats that is spiny, silica-rich or lime-hard (plant_defenses.json)
+    # or, always as the other way to do it, an animal with that defense attacked or eaten
+    "spiny": 0.0, "silica": 0.0, "calcium": 0.0,
 }
 SPAN = {"cold", "warm", "fresh", "salt", "shallow", "deep", "high", "low"}  # TreeTasks.SpanSides
 ONCE = {"burrow", "kin", "behavior"}
@@ -66,7 +69,7 @@ AT_FACTOR = 0.6  # a moment that has to happen somewhere, or some way, is rarer
 AT = {"water", "fresh", "land", "cold", "dry", "plains", "forest", "rough",
       "home", "away", "crowd", "hungry", "wounded", "bigger", "plants", "place"}
 FIGHTS = {"attack", "kill", "eat", "subdue", "defend", "escape", "rival", "close_call",
-          "unharmed", "peace", "toxic_prey"}  # the ones with a foe ("bigger"; for peace, the neighbour)
+          "unharmed", "peace", "toxic_prey", "spiny", "silica", "calcium"}  # the ones with a foe ("bigger"; for peace, the neighbour)
 
 LAND_PLANTS = ["Early land plant", "Early vascular plant", "Rhyniophyte", "Zosterophyll", "Moss", "Liverwort", "Lycopsid", "Trimerophyte"]
 ALGAE = ["Green alga", "Red alga", "Brown alga", "Alga", "Calcimicrobe", "Cyanobacteria"]  # TreeTasks.PlantKinds widens these to every algal and microbial group
@@ -336,6 +339,17 @@ T.update({
     "self_medication": ("toxic_plant", "forest"),  # Chimpanzees swallow bitter Vernonia pith and rough leaves against worms, eating plants other animals avoid.
     "anting": ("toxic_prey", "forest"),  # Birds that ant handle formic-acid ants, and blue jays wipe the acid off before eating them (Eisner and...
     "teaching": ("toxic_prey", "dry"),  # Meerkat helpers teach pups to handle scorpions by bringing them dead, then disabled, then intact ones...
+})
+
+# Defended food (TreeTasks' spiny, silica, calcium): feeding by a plant with that defense that the
+# species eats, or attacking or eating an animal with it, whichever comes. Each replaces a task
+# about plain feeding or armour with the real reason the item evolved.
+T.update({
+    "thick_hide": ("spiny", "place", ["Savanna"]),  # Rhinos, elephants and giraffes browse thorn trees and bite spiny animals; their thick skin and lips stand the thorns...
+    "dental_batteries": ("silica", "plants", ["Horsetail"]),  # Hadrosaurs ground tough, silica-rich horsetails and conifers with batteries of teeth that wore down and were replaced...
+    "grass_grazing": ("silica", "plants", ["Grass", "Sedge"]),  # Grass blades are packed with silica phytoliths that wear teeth, which grazers meet with tall, ever-wearing teeth...
+    "crushing_jaws": ("calcium", "place", ["Reef"]),  # Crushing jaws crack the lime shells and plates of reef animals and calcified algae...
+    "radula": ("calcium", "plants", ALGAE),  # A radula rasps films off rock and lime-crusted algae: snails and chitons scrape coralline crusts...
 })
 
 

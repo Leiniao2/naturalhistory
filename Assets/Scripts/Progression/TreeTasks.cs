@@ -122,6 +122,11 @@ namespace NaturalHistory.Progression
             ["toxic_plant"] = new("Feed by a poisonous plant it eats, on or next to its tile, {0} times", "Poisonous plants eaten",
                                  "famine", ToxicPlantsFor), // (none before the Carboniferous: PlantToxins)
             ["toxic_prey"] = new("Attack or eat poisonous or venomous prey {0} times", "Poisonous prey taken",   "toxic_plant", Hunts),
+            // defended food: a plant it eats on or next to its tile with that defense (PlantDefenses), or,
+            // always the other way to do it, an animal with that defense attacked or eaten (DamageTypes)
+            ["spiny"]      = new("Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times", "Spiny plants and animals taken", "attack"),
+            ["silica"]     = new("Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times", "Silica-hard food taken", "attack"),
+            ["calcium"]    = new("Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times", "Lime-hard food taken", "attack"),
             // with what (TreeTask.what: {1} below), each giving way to its TreeTask.or
             ["item"]       = new("Acquire {1}",                                      "{1}"),
             ["use"]        = new("Use {1} {0} times",                                "Uses of {1}"),
@@ -156,6 +161,9 @@ namespace NaturalHistory.Progression
             ["toxic"]      = "Eat something poisonous: a poisonous plant on or next to its tile, or poisonous or venomous prey",
             ["toxic_plant"] = "Feed by a poisonous plant it eats, on or next to its tile",
             ["toxic_prey"] = "Attack or eat poisonous or venomous prey",
+            ["spiny"]      = "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+            ["silica"]     = "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+            ["calcium"]    = "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
         };
 
         public const int FlockSize = 3;    // groups side by side for "flock"
@@ -453,6 +461,10 @@ namespace NaturalHistory.Progression
             if (kind == "attack") Instance.attackedOn[g] = Turn;
             // attacking or eating a poisonous or venomous animal: a poisonous meal
             if (kind is "attack" or "eat" && foe != null && Poisonous(foe)) { Count(g, "toxic_prey", foe, at); Count(g, "toxic", foe, at); }
+            // attacking or eating an animal with a defense a plant can have too: defended food
+            if (kind is "attack" or "eat" && foe != null)
+                foreach (var (moment, _, defense) in Defended)
+                    if (HasDefense(foe, defense)) Count(g, moment, foe, at);
             var cell = at ?? g.Cell;
             if (cell == null || Placed(kind) is not List<TreeTask> tasks) return;
             foreach (var t in tasks)
@@ -603,6 +615,8 @@ namespace NaturalHistory.Progression
                 Count(g, "toxic_plant");
                 Count(g, "toxic");
             }
+            foreach (var (moment, tag, _) in Defended)
+                if (DefendedPlantNear(g.Definition, g.Cell, tag)) Count(g, moment);
         }
 
         // Its poison or venom (Abilities): what makes it a poisonous meal
@@ -842,6 +856,7 @@ namespace NaturalHistory.Progression
                 "toxic_plant" => c => ToxicPlantNear(def, c),
                 "toxic_prey"  => c => Near(c).Any(n => Others(g, n).Any(Poisonous)),
                 "toxic"       => c => ToxicPlantNear(def, c) || Near(c).Any(n => Others(g, n).Any(Poisonous)),
+                "spiny" or "silica" or "calcium" => DefendedWhere(kind, def, g),
                 "unharmed"    => c => Near(c).Any(n => Others(g, n).Any(o => !SpeciesColonies.SameSide(o.Owner, g.Owner) && Hunts(o.Definition))),
                 "peace"       => c => Near(c).Any(n => Others(g, n).Any()),
                 "climb"       => Rough,
@@ -864,6 +879,25 @@ namespace NaturalHistory.Progression
             if (toxicPlantsFor.TryGetValue(d.id, out bool known)) return known;
             return toxicPlantsFor[d.id] = FoodWeb.SourceOf(d) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey or FoodWeb.FoodSource.Anywhere
                 && PlantCatalog.All.Any(p => PlantToxins.IsToxic(p) && PlantFood.Eats(d, p) && Overlaps(d, p));
+        }
+
+        // The defended-food moments: the moment, the plant tag (plant_defenses.json) and the defense
+        // type of an animal (damage_types.json) it is the other way to do
+        private static readonly (string moment, string tag, string defense)[] Defended =
+        {
+            ("spiny", "spines", "spines"), ("silica", "silica", "silica"), ("calcium", "calcium", "calcium"),
+        };
+
+        private static bool HasDefense(ColonyGroup g, string defense) => DamageTypes.DefensesOf(g).Any(d => d.id == defense);
+
+        private static bool DefendedPlantNear(SpeciesDefinition def, HexCell c, string tag) =>
+            FoodWeb.SourceOf(def) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey or FoodWeb.FoodSource.Anywhere
+            && Near(c).Any(n => n.Plants.Concat(n.UnderPlants).Any(p => PlantDefenses.Has(p, tag) && PlantFood.Eats(def, p)));
+
+        private static Func<HexCell, bool> DefendedWhere(string moment, SpeciesDefinition def, ColonyGroup g)
+        {
+            var (_, tag, defense) = Defended.First(d => d.moment == moment);
+            return c => DefendedPlantNear(def, c, tag) || Near(c).Any(n => Others(g, n).Any(o => HasDefense(o, defense)));
         }
 
         private static bool ToxicPlantNear(SpeciesDefinition def, HexCell c) =>

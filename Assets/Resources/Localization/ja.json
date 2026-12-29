@@ -48679,6 +48679,42 @@
   {
    "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
    "v": "{0}が{1}の{2}を身にまとった：あなたの種はそれを永久に保つ"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times",
+   "v": "同じ区画か隣の区画で食べられるとげのある植物を食べるか、とげのある動物を攻撃するか食べる、{0}回"
+  },
+  {
+   "k": "Spiny plants and animals taken",
+   "v": "食べたとげのある植物と動物"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+   "v": "同じ区画か隣の区画で食べられるとげのある植物を食べるか、とげのある動物を攻撃するか食べる"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times",
+   "v": "同じ区画か隣の区画で食べられるケイ酸に富む植物を食べるか、ケイ質の殻をもつ動物を攻撃するか食べる、{0}回"
+  },
+  {
+   "k": "Silica-hard food taken",
+   "v": "食べたケイ質の硬いもの"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+   "v": "同じ区画か隣の区画で食べられるケイ酸に富む植物を食べるか、ケイ質の殻をもつ動物を攻撃するか食べる"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times",
+   "v": "同じ区画か隣の区画で食べられる石灰質で硬い植物を食べるか、石灰質の殻をもつ動物を攻撃するか食べる、{0}回"
+  },
+  {
+   "k": "Lime-hard food taken",
+   "v": "食べた石灰質の硬いもの"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
+   "v": "同じ区画か隣の区画で食べられる石灰質で硬い植物を食べるか、石灰質の殻をもつ動物を攻撃するか食べる"
   }
  ]
 }

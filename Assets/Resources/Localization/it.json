@@ -45471,6 +45471,42 @@
   {
    "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
    "v": "Il {0} ha assunto il {2} del {1}: la tua specie lo conserva per sempre"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times",
+   "v": "Nutrirsi, sulla sua casella o accanto, di una pianta spinosa che mangia, oppure attaccare o mangiare un animale spinoso, {0} volte"
+  },
+  {
+   "k": "Spiny plants and animals taken",
+   "v": "Piante e animali spinosi presi"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+   "v": "Nutrirsi, sulla sua casella o accanto, di una pianta spinosa che mangia, oppure attaccare o mangiare un animale spinoso"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times",
+   "v": "Nutrirsi, sulla sua casella o accanto, di una pianta ricca di silice che mangia, oppure attaccare o mangiare un animale corazzato di silice, {0} volte"
+  },
+  {
+   "k": "Silica-hard food taken",
+   "v": "Cibo duro di silice preso"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+   "v": "Nutrirsi, sulla sua casella o accanto, di una pianta ricca di silice che mangia, oppure attaccare o mangiare un animale corazzato di silice"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times",
+   "v": "Nutrirsi, sulla sua casella o accanto, di una pianta dura di calcare che mangia, oppure attaccare o mangiare un animale corazzato di calcio, {0} volte"
+  },
+  {
+   "k": "Lime-hard food taken",
+   "v": "Cibo duro di calcare preso"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
+   "v": "Nutrirsi, sulla sua casella o accanto, di una pianta dura di calcare che mangia, oppure attaccare o mangiare un animale corazzato di calcio"
   }
  ]
 }

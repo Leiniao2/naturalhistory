@@ -48639,6 +48639,42 @@
   {
    "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
    "v": "{0}이(가) {1}의 {2}을(를) 따라 했다: 당신의 종이 이를 영구히 유지한다"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times",
+   "v": "같은 칸이나 이웃 칸에서 먹는 가시 있는 식물을(를) 먹거나 가시 있는 동물을(를) 공격하거나 먹는다, {0}번"
+  },
+  {
+   "k": "Spiny plants and animals taken",
+   "v": "먹은 가시 있는 식물과 동물"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+   "v": "같은 칸이나 이웃 칸에서 먹는 가시 있는 식물을(를) 먹거나 가시 있는 동물을(를) 공격하거나 먹는다"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times",
+   "v": "같은 칸이나 이웃 칸에서 먹는 규산이 풍부한 식물을(를) 먹거나 규질 껍데기의 동물을(를) 공격하거나 먹는다, {0}번"
+  },
+  {
+   "k": "Silica-hard food taken",
+   "v": "먹은 규질의 단단한 먹이"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+   "v": "같은 칸이나 이웃 칸에서 먹는 규산이 풍부한 식물을(를) 먹거나 규질 껍데기의 동물을(를) 공격하거나 먹는다"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times",
+   "v": "같은 칸이나 이웃 칸에서 먹는 석회질로 단단한 식물을(를) 먹거나 석회질 껍데기의 동물을(를) 공격하거나 먹는다, {0}번"
+  },
+  {
+   "k": "Lime-hard food taken",
+   "v": "먹은 석회질의 단단한 먹이"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
+   "v": "같은 칸이나 이웃 칸에서 먹는 석회질로 단단한 식물을(를) 먹거나 석회질 껍데기의 동물을(를) 공격하거나 먹는다"
   }
  ]
 }

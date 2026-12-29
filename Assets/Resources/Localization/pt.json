@@ -44911,6 +44911,42 @@
   {
    "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
    "v": "O {0} adotou o {2} do {1}: a tua espécie fica com ele para sempre"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times",
+   "v": "Alimentar-se, na sua casa ou ao lado, de uma planta espinhosa que come, ou atacar ou comer um animal espinhoso, {0} vezes"
+  },
+  {
+   "k": "Spiny plants and animals taken",
+   "v": "Plantas e animais espinhosos tomados"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+   "v": "Alimentar-se, na sua casa ou ao lado, de uma planta espinhosa que come, ou atacar ou comer um animal espinhoso"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times",
+   "v": "Alimentar-se, na sua casa ou ao lado, de uma planta rica em sílica que come, ou atacar ou comer um animal encouraçado de sílica, {0} vezes"
+  },
+  {
+   "k": "Silica-hard food taken",
+   "v": "Alimento duro de sílica tomado"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+   "v": "Alimentar-se, na sua casa ou ao lado, de uma planta rica em sílica que come, ou atacar ou comer um animal encouraçado de sílica"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times",
+   "v": "Alimentar-se, na sua casa ou ao lado, de uma planta dura de cal que come, ou atacar ou comer um animal encouraçado de cálcio, {0} vezes"
+  },
+  {
+   "k": "Lime-hard food taken",
+   "v": "Alimento duro de cal tomado"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
+   "v": "Alimentar-se, na sua casa ou ao lado, de uma planta dura de cal que come, ou atacar ou comer um animal encouraçado de cálcio"
   }
  ]
 }

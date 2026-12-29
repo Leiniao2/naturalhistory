@@ -448,8 +448,8 @@
       "description": "Grazing the new grasslands in herds.",
       "lore": "Grazers crop grass, a tough food full of abrasive silica and often coated with grit. Grasslands spread widely in the Neogene as climates cooled and dried, and horses, antelopes, camels and other hoofed mammals evolved high-crowned teeth that resist heavy wear, together with long legs for travelling in open country. Many grazers live in herds that migrate with the rains, like the wildebeest of the Serengeti, and their grazing, trampling and dung shape the grasslands themselves.",
       "task": {
-        "kind": "reproduce",
-        "count": 3,
+        "kind": "silica",
+        "count": 1,
         "at": "plants",
         "what": [
           "Grass",

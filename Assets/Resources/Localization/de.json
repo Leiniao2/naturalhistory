@@ -44571,6 +44571,42 @@
   {
    "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
    "v": "Der {0} nahm die {2} des {1} an: Deine Art behält sie dauerhaft"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times",
+   "v": "Auf oder neben seinem Feld von einer stacheligen Pflanze fressen, die es frisst, oder ein stacheliges Tier angreifen oder fressen, {0}-mal"
+  },
+  {
+   "k": "Spiny plants and animals taken",
+   "v": "Stachelige Pflanzen und Tiere gefressen"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+   "v": "Auf oder neben seinem Feld von einer stacheligen Pflanze fressen, die es frisst, oder ein stacheliges Tier angreifen oder fressen"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times",
+   "v": "Auf oder neben seinem Feld von einer kieselreichen Pflanze fressen, die es frisst, oder ein kieselgepanzertes Tier angreifen oder fressen, {0}-mal"
+  },
+  {
+   "k": "Silica-hard food taken",
+   "v": "Kieselhartes Futter gefressen"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+   "v": "Auf oder neben seinem Feld von einer kieselreichen Pflanze fressen, die es frisst, oder ein kieselgepanzertes Tier angreifen oder fressen"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times",
+   "v": "Auf oder neben seinem Feld von einer kalkharten Pflanze fressen, die es frisst, oder ein kalkgepanzertes Tier angreifen oder fressen, {0}-mal"
+  },
+  {
+   "k": "Lime-hard food taken",
+   "v": "Kalkhartes Futter gefressen"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
+   "v": "Auf oder neben seinem Feld von einer kalkharten Pflanze fressen, die es frisst, oder ein kalkgepanzertes Tier angreifen oder fressen"
   }
  ]
 }

@@ -45355,6 +45355,42 @@
   {
    "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
    "v": "Le {0} a pris le {2} du {1} : ton espèce le garde pour de bon"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal, {0} times",
+   "v": "Se nourrir, sur sa case ou à côté, de une plante épineuse qu'elle mange, ou attaquer ou manger un animal épineux, {0} fois"
+  },
+  {
+   "k": "Spiny plants and animals taken",
+   "v": "Plantes et animaux épineux pris"
+  },
+  {
+   "k": "Feed by a spiny plant it eats, on or next to its tile, or attack or eat a spiny animal",
+   "v": "Se nourrir, sur sa case ou à côté, de une plante épineuse qu'elle mange, ou attaquer ou manger un animal épineux"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal, {0} times",
+   "v": "Se nourrir, sur sa case ou à côté, de une plante riche en silice qu'elle mange, ou attaquer ou manger un animal cuirassé de silice, {0} fois"
+  },
+  {
+   "k": "Silica-hard food taken",
+   "v": "Nourriture dure de silice prise"
+  },
+  {
+   "k": "Feed by a silica-rich plant it eats, on or next to its tile, or attack or eat a silica-armoured animal",
+   "v": "Se nourrir, sur sa case ou à côté, de une plante riche en silice qu'elle mange, ou attaquer ou manger un animal cuirassé de silice"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal, {0} times",
+   "v": "Se nourrir, sur sa case ou à côté, de une plante dure de calcaire qu'elle mange, ou attaquer ou manger un animal cuirassé de calcium, {0} fois"
+  },
+  {
+   "k": "Lime-hard food taken",
+   "v": "Nourriture dure de calcaire prise"
+  },
+  {
+   "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
+   "v": "Se nourrir, sur sa case ou à côté, de une plante dure de calcaire qu'elle mange, ou attaquer ou manger un animal cuirassé de calcium"
   }
  ]
 }

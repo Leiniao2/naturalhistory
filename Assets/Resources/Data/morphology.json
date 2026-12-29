@@ -1670,7 +1670,7 @@
       "description": "A rasping tongue-ribbon (molluscs).",
       "lore": "The radula is a flexible ribbon covered in rows of tiny, backward-pointing teeth, run over a cartilage support like a conveyor belt to scrape algae, rasp flesh or drill through shells. Worn teeth at the front are constantly replaced from behind. Almost all molluscs have one except the bivalves; the iron-reinforced teeth of limpets are among the strongest biological materials known, and in cone snails a single tooth has become a venomous harpoon. Radula-like mouthparts already appear in Cambrian fossils such as Odontogriphus and Wiwaxia.",
       "task": {
-        "kind": "famine",
+        "kind": "calcium",
         "count": 1,
         "at": "plants",
         "what": [
@@ -2089,12 +2089,10 @@
       "description": "Hundreds of stacked teeth grind tough plants (hadrosaurs).",
       "lore": "A dental battery is a block of many small teeth packed tightly into columns, with replacement teeth stacked beneath each working tooth, so that the grinding surface never wears away. Duck-billed dinosaurs such as Edmontosaurus could have more than a thousand teeth in their jaws at once, worn into a single rough, file-like surface, and studies of their tooth tissues show they were more complex than those of horses or cows. Horned dinosaurs such as Triceratops had slicing batteries, and the sauropod Nigersaurus replaced each tooth about every two weeks. They were among the finest plant processors of the Cretaceous.",
       "task": {
-        "kind": "reproduce",
-        "count": 4,
+        "kind": "silica",
+        "count": 1,
         "at": "plants",
         "what": [
-          "Conifer",
-          "Flowering plant",
           "Horsetail"
         ]
       },
@@ -5903,8 +5901,8 @@
       "description": "Skin several centimetres thick that shrugs off teeth and horns (rhinos, elephants, hippos).",
       "lore": "The largest land animals have some of the thickest skin of any animal: a hippopotamus's is up to about 5 cm thick on the back, a rhinoceros's reaches several centimetres on the flanks and shoulders, and an elephant's is about 2.5 cm over most of the body. Dense layers of interwoven collagen fibres make it very hard for teeth, claws and horns to pierce, so fights between rival rhinos or hippos usually leave gashes rather than deep wounds. Even so, the skin needs care: elephants, rhinos and hippos wallow in mud and throw dust over themselves to protect it from sun and biting insects. Skin impressions show that sauropods and hadrosaurs were covered in small, pebbly scales on a tough hide.",
       "task": {
-        "kind": "rival",
-        "count": 2,
+        "kind": "spiny",
+        "count": 1,
         "at": "place",
         "what": [
           "Savanna"
@@ -6022,8 +6020,8 @@
       "description": "Massive jaw muscles and stout teeth or plates that crack bone and shell (hyenas, tyrannosaurs).",
       "lore": "Eating hard food calls for a short, deep jaw, huge closing muscles and blunt, stout teeth that won't snap. Spotted hyenas crack the long bones of zebras to reach the marrow and digest the fragments, and Tyrannosaurus bit hard enough to splinter bone, as its fossil droppings, full of bone fragments, show. The Triassic Placodus picked shellfish off the sea floor and crushed them on flat, pavement-like teeth, and the armoured fish Dunkleosteus crushed and sheared prey between self-sharpening bony jaw plates instead of teeth. Sea otters, wolf eels and many wrasses and rays crush shells in the same way.",
       "task": {
-        "kind": "eat",
-        "count": 2,
+        "kind": "calcium",
+        "count": 1,
         "at": "place",
         "what": [
           "Reef"
