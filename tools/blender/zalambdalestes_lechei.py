@@ -34,7 +34,7 @@ def make():
         name="Zalambdalestes",
         paint=dn.make_paint(FUR, FUR_LIGHT, BELLY, mottle=0.15),
         hip_y=0.20, hip_z=0.31, body_len=0.40, torso_w=0.12, torso_h=0.115, belly=0.0, chest_dz=-0.13,
-        tail_len=0.78, tail_r=0.24, tail_droop=-0.22,
+        tail_len=0.78, tail_r=0.24, tail_droop=-0.29,
         neck_len=0.05, neck_rise=0.02, neck_r=0.058, neck_s=0.0,
         head_rows=[(0.0, 0.0, 0.065, 0.062), (-0.06, -0.008, 0.058, 0.052), (-0.12, -0.025, 0.032, 0.028),
                    (-0.19, -0.04, 0.018, 0.016), (-0.24, -0.05, 0.010, 0.010), (-0.26, -0.054, 0.0, 0.0)],

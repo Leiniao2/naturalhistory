@@ -147,15 +147,23 @@ def leg(sx, front):
 
 
 def tail():
-    """Long tail: thick at the root, flattening sideways into a paddle, ending in a point."""
-    pts = [(0, 0.22, 0.205), (0, 0.34, 0.18), (0, 0.46, 0.15), (0, 0.58, 0.118), (0, 0.70, 0.088),
-           (0, 0.82, 0.065), (0, 0.92, 0.052), (0, 0.98, 0.046)]
+    """Long tail: thick at the root, flattening sideways into a paddle, ending in a point. Carried
+    low: it sags from the root, its outer half trails just above the ground and swings a little
+    to one side."""
+    pts = [(0, 0.22, 0.205), (0, 0.34, 0.172), (0.004, 0.46, 0.134), (0.013, 0.58, 0.099), (0.027, 0.70, 0.072),
+           (0.045, 0.815, 0.054), (0.062, 0.91, 0.045), (0.072, 0.965, 0.042)]
     rs = [0.085, 0.075, 0.066, 0.056, 0.044, 0.03, 0.016, 0.0]
     bm = nh.tube(pts, rs, sides=18)
+
+    def axis(y):                                       # tail centre line at y (x, z)
+        for p, q in zip(pts, pts[1:]):
+            if y <= q[1] or q is pts[-1]:
+                u = max(0.0, min(1.0, (y - p[1]) / (q[1] - p[1])))
+                return p[0] + (q[0] - p[0]) * u, p[2] + (q[2] - p[2]) * u
     for v in bm.verts:
         t = nh.smoothstep(0.32, 0.6, v.co.y)          # round root, flat paddle beyond
-        axis_z = 0.205 + (0.046 - 0.205) * (v.co.y - 0.22) / 0.76
-        v.co.x *= 1.0 + 0.6 * t
+        axis_x, axis_z = axis(v.co.y)
+        v.co.x = axis_x + (v.co.x - axis_x) * (1.0 + 0.6 * t)
         v.co.z = axis_z + (v.co.z - axis_z) * (1.0 - 0.5 * t)
     return [bm]
 

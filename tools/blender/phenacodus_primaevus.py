@@ -103,7 +103,9 @@ class Phenacodus(lu.Ungulate):
     shoulder_y, hip_y, pivot_z = -0.245, 0.205, (0.45, 0.48)
     swings = (8.0, -6.0, -6.0, 7.0)
     hoof = (0.016, 0.019, 0.022)       # the middle (third) toe's hoof
-    tail_pts = [(0, 0.27, 0.465), (0, 0.44, 0.455), (0, 0.60, 0.37), (0, 0.72, 0.26), (0, 0.81, 0.17), (0, 0.86, 0.12)]
+    # the long heavy tail hangs in a relaxed arc (steeper toward the tip) and swings a little aside
+    tail_pts = [(0, 0.27, 0.465), (0.01, 0.43, 0.44), (0.03, 0.56, 0.355), (0.055, 0.645, 0.245), (0.085, 0.70, 0.135),
+                (0.125, 0.785, 0.06)]
     tail_rad = [0.065, 0.048, 0.032, 0.022, 0.014, 0.006]
     tail_flat = 0.95
     mane = None

@@ -60,6 +60,7 @@ class SlothSpec(meg.MegatheriumSpec):
     snout_d: float = 1.0     # muzzle depth
     jaw_d: float = 1.0       # lower-jaw depth
     tail_len: float = 1.0
+    tail_sag: float = 0.0    # a long, thin tail sags under its weight, swings aside and rests its tip on the ground
     stride: float = 1.0
     ossicles: float = 0.0    # pale dermal bones in the hide
     big_claws: float = 1.0   # fore claws (digging)
@@ -196,9 +197,21 @@ def hind_limb(b, out, s, sx):
 def tail(b, s):
     k, L = s.tail_k, s.tail_len
     y0, z0 = Y(s, 0.52), Z(s, 0.64)
+    rr = [0.16 * k, 0.13 * k, 0.09 * k, 0.05 * k, 0.018]
     pts = [(0, y0, z0), (0, y0 + 0.17 * L, z0 - 0.08), (0, y0 + 0.33 * L, z0 - 0.17),
            (0, y0 + 0.46 * L, z0 - 0.24), (0, y0 + 0.55 * L, z0 - 0.28)]
-    b.add(smooth_tube(pts, [0.16 * k, 0.13 * k, 0.09 * k, 0.05 * k, 0.018], sides=16), TAG_COAT)
+    if s.tail_sag > 0:
+        # the extra drop is taken out of the run backward so the tail keeps its length; whatever
+        # reaches the ground lies along it
+        sag = s.tail_sag
+        out = [pts[0]]
+        for (x, y, z), u, r in zip(pts[1:], (0.25, 0.5, 0.75, 1.0), rr[1:]):
+            dz = sag * 0.30 * L * (u ** 1.4) * 0.8
+            zz = max(r * 0.9, z - dz)
+            dy = (y - y0) * (1.0 - 0.12 * sag * u)
+            out.append((sag * 0.07 * L * u * u, y0 + dy, zz))
+        pts = out
+    b.add(smooth_tube(pts, rr, sides=16), TAG_COAT)
 
 
 # ---------------------------------------------------------------- face, coat

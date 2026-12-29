@@ -53,8 +53,11 @@ SPEC = dict(
     head_o=(-0.58, 0.445), head=0.46,                     # cranium centre and head scale
     muzzle=0.06,                                          # extra muzzle length (head units)
     ear=1.25, crest=1.0,
-    tail=[(0, 0.40, 0.40), (0, 0.50, 0.36), (0.01, 0.62, 0.27), (0.03, 0.72, 0.17), (0.05, 0.80, 0.09)],
-    tail_r=[0.045, 0.038, 0.03, 0.022, 0.015],
+    # relaxed: leaves the rump near the line of the back and bends down progressively under its own
+    # weight, swinging a little aside (same length and taper as before)
+    tail=[(0, 0.400, 0.400), (0, 0.466, 0.368), (0.002, 0.529, 0.329), (0.005, 0.588, 0.285), (0.010, 0.641, 0.234),
+          (0.016, 0.688, 0.177), (0.025, 0.727, 0.116), (0.034, 0.758, 0.049)],
+    tail_r=[0.045, 0.041, 0.037, 0.033, 0.028, 0.024, 0.019, 0.015],
     coat=(0.42, 0.35, 0.26), dark=(0.26, 0.21, 0.15), pale=(0.66, 0.59, 0.48),
     nose=(0.12, 0.10, 0.09), eye_col=(0.14, 0.09, 0.05),
     max_tris=9000, face_voxel=0.0055, body_voxel=0.032,

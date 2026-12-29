@@ -30,7 +30,7 @@ SPEC = q.Spec(
     neck_len=0.1, neck_angle=32, neck_r=0.062,
     head_len=0.17, head_w=0.48, head_h=0.42, snout=0.52, snout_r=(0.24, 0.12), snout_flat=0.95, snout_tilt=14, jaw=0.8, jaw_r=0.18,
     ear=0.17, ear_shape="round", ear_angle=30, eye=0.12, eye_pos=(0.2, -0.5, 0.1), nose_col=(0.08, 0.06, 0.06),
-    tail_len=1.0, tail_r=0.05, tail_bush=0.6, tail_angle=28, tail_curl=-50,
+    tail_len=1.0, tail_r=0.05, tail_bush=0.6, tail_angle=12, tail_curl=-25,   # relaxed: rises off the rump then sags back down
     coat=(0.47, 0.41, 0.35), back=(0.36, 0.31, 0.26), pale=(0.82, 0.78, 0.70), pale_amt=0.9,
     muzzle_col=(0.10, 0.08, 0.07), face_col=(0.17, 0.14, 0.12),
     voxel=0.0085, max_tris=10000, ground=(0.32, 0.40, 0.24),

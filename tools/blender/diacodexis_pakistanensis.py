@@ -268,13 +268,17 @@ def neck_head(b, L):
 
 def tail(b, L):
     """A long thin tail, nearly as long as head and body, hanging back in a low curve with the
-    end lifted."""
+    end swung aside and lifted."""
     c = q.colour_of(L.s, q.COAT)
     root = Vector((0, 0.300, 0.455))
-    pts, d = [root], Vector((0, 1, -0.25)).normalized()
-    for dz in (-0.12, -0.05, 0.03, 0.08, 0.10, 0.08, 0.05, 0.02):
-        d = (d + Vector((0, 0, dz))).normalized()
-        pts.append(pts[-1] + d * 0.052)
+    # relaxed: falls away from the rump, sags through the middle and the end swings off to one
+    # side with a slight lift (not a rod held out)
+    pts, d = [root], Vector((0, 1, -0.45)).normalized()
+    for dz, dx in ((-0.22, 0.0), (-0.20, 0.03), (-0.12, 0.05), (-0.04, 0.07), (0.04, 0.08), (0.10, 0.08), (0.12, 0.07), (0.10, 0.05)):
+        d = (d + Vector((dx, 0, dz))).normalized()
+        p = pts[-1] + d * 0.052
+        p.z = max(p.z, 0.012)
+        pts.append(p)
     rr = [0.016, 0.013, 0.011, 0.010, 0.0095, 0.009, 0.008, 0.007, 0.004]
     b.add(nh.tube([tuple(p) for p in pts], rr, sides=10), c)
 

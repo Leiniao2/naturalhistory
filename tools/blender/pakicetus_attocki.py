@@ -32,7 +32,7 @@ SPEC = q.Spec(
     head_len=0.33, head_w=0.32, head_h=0.34, snout=0.95, snout_r=(0.32, 0.13), snout_flat=0.85, snout_tilt=6,
     muzzle="carnivore", jaw=0.95, jaw_r=0.18,
     ear=0.11, ear_shape="round", ear_angle=45, eye=0.095, eye_pos=(0.2, -0.22, 0.24), eye_up=True, nose_col=(0.1, 0.08, 0.07),
-    tail_len=0.75, tail_r=0.055, tail_angle=-28, tail_curl=22,
+    tail_len=0.75, tail_r=0.055, tail_angle=-28, tail_curl=-12,
     coat=(0.50, 0.38, 0.28), back=(0.36, 0.27, 0.20), pale=(0.85, 0.80, 0.70), pale_amt=0.9,
     muzzle_col=(0.40, 0.31, 0.23),   # only a little darker than the coat (the dark tip read as a pig disc)
     voxel=0.0105, max_tris=12000, ground=(0.50, 0.46, 0.30),

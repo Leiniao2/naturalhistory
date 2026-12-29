@@ -36,7 +36,7 @@ def make():
         name="Didelphodon",
         paint=dn.make_paint(FUR, FUR_LIGHT, CHEST, mottle=0.25, head=FACE, head_y=None),
         hip_y=0.28, hip_z=0.28, body_len=0.58, torso_w=0.135, torso_h=0.13, belly=0.0, chest_dz=-0.035,
-        tail_len=0.56, tail_r=0.34, tail_droop=-0.12, tail_flat=1.0,
+        tail_len=0.56, tail_r=0.34, tail_droop=-0.24, tail_flat=1.0,
         neck_len=0.06, neck_rise=0.03, neck_r=0.09, neck_s=0.0,
         head_rows=[(0.0, 0.0, 0.12, 0.09), (-0.06, -0.005, 0.12, 0.086), (-0.13, -0.022, 0.074, 0.064),
                    (-0.185, -0.036, 0.045, 0.044), (-0.215, -0.041, 0.0, 0.0)],

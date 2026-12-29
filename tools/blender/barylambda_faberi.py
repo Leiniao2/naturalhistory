@@ -27,7 +27,7 @@ SPEC = q.Spec(
     neck_len=0.2, neck_angle=6, neck_r=0.13,
     head_len=0.25, head_w=0.4, head_h=0.38, snout=0.55, snout_r=(0.3, 0.2), snout_tilt=18, head_tilt=-8, jaw=0.85, jaw_r=0.22,
     ear=0.2, ear_shape="round", ear_angle=45, eye=0.08, eye_pos=(0.32, -0.25, 0.14), nose_col=(0.18, 0.15, 0.12),
-    tail_len=0.85, tail_r=0.135, tail_angle=-40, tail_curl=-14,
+    tail_len=0.85, tail_r=0.135, tail_angle=-20, tail_curl=-40,
     coat=(0.42, 0.38, 0.28), back=(0.32, 0.29, 0.21), pale=(0.62, 0.57, 0.46), pale_amt=0.7, fur=0.8,
     voxel=0.014, max_tris=13000, ground=(0.40, 0.44, 0.28),
     # face rework 2026-12-14 (nh_pal_quad opt-in face fields + face() below): pantodont face (FMNH skull and

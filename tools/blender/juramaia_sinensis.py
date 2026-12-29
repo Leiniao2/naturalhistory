@@ -108,13 +108,14 @@ def body_parts():
 
 # ---------------------------------------------------------------- tail
 
-TAIL_PTS = [Vector(p) for p in ((0, 0.16, 0.08), (0.0, 0.22, 0.085), (0.01, 0.29, 0.095), (0.03, 0.36, 0.095),
-                                (0.06, 0.43, 0.085), (0.09, 0.50, 0.07), (0.105, 0.57, 0.055), (0.10, 0.63, 0.045))]
+# relaxed: sags off the rump under its own weight, the tip half resting on the ground and swinging to one side
+TAIL_PTS = [Vector(p) for p in ((0, 0.16, 0.08), (0.0, 0.22, 0.074), (0.007, 0.288, 0.054), (0.022, 0.355, 0.032),
+                                (0.046, 0.42, 0.016), (0.08, 0.482, 0.010), (0.122, 0.535, 0.009), (0.17, 0.578, 0.010))]
 TAIL_R = [0.022, 0.0125, 0.0105, 0.009, 0.0078, 0.0066, 0.0052, 0.003]
 
 
 def tail():
-    """Long slender tail, longer than the body, held up off the ground in a gentle balancing curve;
+    """Long slender tail, longer than the body, sagging from the rump to trail on the ground in a loose curve;
     short-furred, darker above."""
     pts, rs = [], []
     for (a, b), (ra, rb) in zip(zip(TAIL_PTS, TAIL_PTS[1:]), zip(TAIL_R, TAIL_R[1:])):

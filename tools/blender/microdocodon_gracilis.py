@@ -93,9 +93,11 @@ def body_parts():
     return parts
 
 
-TAIL_PTS = [Vector(p) for p in ((0, 0.115, 0.057), (0.002, 0.15, 0.052), (0.007, 0.185, 0.043), (0.013, 0.215, 0.033),
-                                (0.020, 0.24, 0.023), (0.025, 0.258, 0.015))]
-TAIL_R = [0.0135, 0.0105, 0.0082, 0.0062, 0.0042, 0.0022]
+# relaxed: sags from the rump in a soft curve, the end resting on the ground and curving aside
+# (the first point is buried in the rump so the open tube end does not show as a seam)
+TAIL_PTS = [Vector(p) for p in ((0, 0.092, 0.060), (0, 0.115, 0.057), (0.002, 0.15, 0.051), (0.008, 0.184, 0.037), (0.018, 0.213, 0.023),
+                                (0.031, 0.237, 0.014), (0.046, 0.254, 0.011))]
+TAIL_R = [0.0135, 0.0135, 0.0105, 0.0082, 0.0062, 0.0042, 0.0022]
 
 
 def tail():

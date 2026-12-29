@@ -28,7 +28,7 @@ SPEC = q.Spec(
     neck_len=0.1, neck_angle=30, neck_r=0.07,
     head_len=0.2, head_w=0.4, head_h=0.4, snout=0.7, snout_r=(0.26, 0.14), snout_tilt=15, jaw=0.8, jaw_r=0.16,
     ear=0.2, ear_shape="round", eye=0.075, eye_pos=(0.34, -0.25, 0.13), nose_col=(0.2, 0.13, 0.12),
-    tail_len=0.7, tail_r=0.075, tail_bush=0.7, tail_angle=-5, tail_curl=85,
+    tail_len=0.7, tail_r=0.075, tail_bush=0.7, tail_angle=-38, tail_curl=80,
     horns=[Horn(base=(0.03, -0.95, -0.3), direction=(0, -0.7, -0.7), length=0.07, radius=0.02,
                 color=(0.85, 0.72, 0.45))],
     coat=(0.50, 0.41, 0.32), back=(0.38, 0.30, 0.23), pale=(0.85, 0.82, 0.75), pale_amt=0.9,

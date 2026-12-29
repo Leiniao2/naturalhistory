@@ -113,6 +113,8 @@ class Spec:
     tail_curl: float = 0.0       # extra bend toward the tip (degrees)
     tail_tuft: float = 0.0       # tuft / brush radius at the tip
     tail_bush: float = 0.0       # bushy tail: radius stays thick to the tip (0-1)
+    tail_relax: float = 1.0      # how much a slender tail sags under its weight and swings a little
+                                 # to one side (tail()); 0 = held straight as tail_angle / tail_curl say
     horns: list = field(default_factory=list)
     coat: tuple = (0.5, 0.4, 0.3)
     back: tuple = None           # dorsal colour (None = darker coat)
@@ -485,12 +487,26 @@ def tail(b, L):
         return []
     root = L.hp + Vector((0, s.depth * 0.85, s.depth * 0.35))
     pts = [root]
-    n = 6
+    n = 10
     a = math.radians(s.tail_angle)
+    # A real tail is never a straight rod: a slender one sags under its own weight (more the longer
+    # and thinner it is), comes to rest along the ground if it reaches it, and swings a little to
+    # one side toward the tip. A tail held up on purpose (tail_angle above 15) keeps its line and
+    # only swings; a short thick one barely sags.
+    slender = s.tail_len / max(s.tail_r, 1e-4)
+    relax = max(0.0, s.tail_relax) * (1.0 - 0.4 * s.tail_bush)
+    droop = 0.0 if s.tail_angle > 15 else math.radians(min(45.0, max(0.0, (slender - 6.0) * 2.0))) * relax
+    swing = math.radians(min(25.0, 6.0 + slender * 0.6)) * relax if slender > 6 else 0.0
+    floor = s.tail_r * 0.9
     for i in range(1, n + 1):
         t = i / n
-        ang = a + math.radians(s.tail_curl) * t * t
-        pts.append(pts[-1] + Vector((0, math.cos(ang), math.sin(ang))) * s.tail_len / n)
+        ang = a + math.radians(s.tail_curl) * t * t - droop * t ** 1.3
+        yaw = swing * t * t
+        step = Vector((math.sin(yaw) * math.cos(ang), math.cos(yaw) * math.cos(ang), math.sin(ang))) * s.tail_len / n
+        p = pts[-1] + step
+        if p.z < floor:  # resting on the ground: it runs along it
+            p.z = floor
+        pts.append(p)
     rr = []
     for i in range(n + 1):
         t = i / n

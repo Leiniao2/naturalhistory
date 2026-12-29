@@ -42,6 +42,29 @@ row_at = base.row_at
 # a slimmer, slightly smaller-bodied animal than D. grandis
 base.TORSO = [(c, a * 0.90, b * 0.94) for c, a, b in base.TORSO]
 
+
+def _relax_tail(torso, y0, sag, power, sweep):
+    """Relaxed tail: bend the tail sections (y > y0) along a curve instead of a straight slope.
+    power > 1 -> free-hanging droop steepening toward the tip (sag lowers the tip further);
+    power < 1 -> falls off the rump then levels out along the ground; sweep: extra sideways swing."""
+    tail = [s for s in torso if s[0][1] > y0]
+    if not tail:
+        return torso
+    base_z = max((s for s in torso if s[0][1] <= y0), key=lambda s: s[0][1])[0][2]
+    y1, zt = tail[-1][0][1], tail[-1][0][2]
+    out = []
+    for c, a, b in torso:
+        if c[1] > y0:
+            u = (c[1] - y0) / (y1 - y0)
+            dz = (zt - sag - base_z) * u ** power - (zt - base_z) * u
+            c = (c[0] + sweep * u * u, c[1], c[2] + dz)
+        out.append((c, a, b))
+    return out
+
+
+# relaxed tail: falls off the hips, the distal half trailing along the ground, swung aside
+base.TORSO = _relax_tail(base.TORSO, 0.34, 0.0, 0.6, 0.10)
+
 # skull (y, top z, tooth-margin z, half width): ~0.42 long, low (upper skull depth ~0.4 of its
 # length at the back, only ~0.12 at mid-snout) and very narrow, the snout tapering evenly to a
 # slim tip; no notch or big fangs (Wikipedia / MCZ 1124; Secodontosaurus BW, obtus1DB heads)

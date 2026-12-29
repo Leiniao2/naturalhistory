@@ -35,7 +35,7 @@ SPEC = q.Spec(
     muzzle="carnivore",   # face rework 2: long narrow wedge snout tapering in width and depth (skull from the front)
     jaw=0.95, jaw_r=0.16, ear=0.06, ear_shape="round", eye=0.095, eye_pos=(0.19, -0.22, 0.28), eye_up=True,
     nose_col=(0.12, 0.1, 0.09),
-    tail_len=0.82, tail_r=0.085, tail_angle=-6, tail_curl=-6,
+    tail_len=0.82, tail_r=0.085, tail_angle=-16, tail_curl=-14,
     coat=(0.33, 0.30, 0.25), back=(0.22, 0.21, 0.18), pale=(0.58, 0.53, 0.44), pale_amt=0.8, skin=0.3, fur=0.5,
     voxel=0.012, max_tris=12000, ground=(0.36, 0.42, 0.28),
     # face rework 2026-12-14 (nh_pal_quad opt-in face fields + teeth() below): archaeocete face (Ambulocetus

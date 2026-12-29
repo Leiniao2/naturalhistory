@@ -138,9 +138,10 @@ def leg(sx, front):
 
 
 def tail():
-    """Long, round, thick-based tail tapering to a point, held low (unspecialised, no paddle)."""
-    pts = [(0, 0.20, 0.168), (0, 0.30, 0.150), (0, 0.40, 0.126), (0, 0.50, 0.100), (0, 0.60, 0.076),
-           (0, 0.68, 0.058), (0, 0.74, 0.046), (0, 0.775, 0.040)]
+    """Long, round, thick-based tail tapering to a point, held low (unspecialised, no paddle):
+    it sags from the root, its outer half trails just above the ground and swings a little aside."""
+    pts = [(0, 0.20, 0.168), (0, 0.30, 0.145), (0.003, 0.40, 0.112), (0.010, 0.50, 0.084), (0.022, 0.60, 0.062),
+           (0.036, 0.68, 0.050), (0.048, 0.735, 0.044), (0.054, 0.768, 0.041)]
     rs = [0.068, 0.058, 0.048, 0.038, 0.028, 0.019, 0.010, 0.0]
     return [nh.tube(pts, rs, sides=16)]
 

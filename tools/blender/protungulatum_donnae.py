@@ -70,8 +70,10 @@ class Protungulatum(Phenacodus):
     # mid-body, a deep, wide barrel)
     trunk_keys = [(y, (zc, w * 1.15, top + 0.04 * max(0.0, 1 - abs(y - 0.02) / 0.34), bot + 0.012, pi, bp, n))
                   for y, (zc, w, top, bot, pi, bp, n) in Phenacodus.trunk_keys]
-    # a thick, tapering tail about as long as the body, carried low and curving up at the tip
-    tail_pts = [(0, 0.27, 0.465), (0, 0.44, 0.42), (0, 0.62, 0.40), (0, 0.78, 0.45), (0, 0.88, 0.56), (0, 0.92, 0.68)]
+    # a thick, tapering tail about as long as the body, carried low: it sags in a relaxed arc toward
+    # the ground, the tip trailing just clear of it and swung a little to one side
+    tail_pts = [(0, 0.27, 0.465), (0.015, 0.44, 0.41), (0.04, 0.59, 0.32), (0.075, 0.70, 0.215), (0.11, 0.80, 0.14),
+                (0.155, 0.95, 0.115)]
     tail_rad = [0.062, 0.050, 0.038, 0.029, 0.020, 0.008]
     # shorter legs than Phenacodus: a low, stocky body (belly ~0.35 of the height)
     lower = (0.11, 0.32)

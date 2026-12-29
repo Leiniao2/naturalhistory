@@ -27,9 +27,10 @@ SPEC = pt.Spec(
         (0.00, 0.355, 0.11, 0.115),
         (0.16, 0.35, 0.086, 0.092),
         (0.26, 0.335, 0.058, 0.060),
-        (0.45, 0.27, 0.030, 0.031),
-        (0.65, 0.19, 0.016, 0.016),
-        (0.72, 0.17, 0.0, 0.0),
+        # the tail sags toward the ground in a relaxed arc and swings a little to one side
+        (0.45, 0.278, 0.030, 0.031, 0.010),
+        (0.64, 0.175, 0.016, 0.016, 0.035),
+        (0.705, 0.135, 0.0, 0.0, 0.055),
     ],
     # skull ~0.15-0.17 of length (15-21 cm): tall and fairly narrow, a big orbit high at the back
     # third, a deep snout with a rounded tip; upper canines just overlapping the lower jaw

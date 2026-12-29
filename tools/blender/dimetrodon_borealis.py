@@ -52,6 +52,20 @@ BACK, FLANK, BELLY, BAND, LEG = base.BACK, base.FLANK, base.BELLY, base.BAND, ba
 base.TORSO = [(c, a * (0.84 if c[1] < 0.5 else 0.90), b * 0.94) for c, a, b in base.TORSO]
 
 
+def _relaxed_tail(c):
+    """Tail rows: sag in a soft curve from the hips so the end rests along the ground, and
+    sweep further off to one side (a relaxed tail, not a straight rod)."""
+    x, y, z = c
+    if y < 0.5:
+        return c
+    u = (y - 0.34) / (1.40 - 0.34)
+    s = max(0.0, (y - 0.30) / 1.1)
+    return (0.24 * s * s, y, 0.04 + 0.26 * (1.0 - u) ** 1.7)
+
+
+base.TORSO = [(_relaxed_tail(c), a, b) for c, a, b in base.TORSO]
+
+
 def _deep_snout(rows):
     """Bathygnathus: a tall, deep snout and maxilla; the tooth line stays where it was."""
     out = []

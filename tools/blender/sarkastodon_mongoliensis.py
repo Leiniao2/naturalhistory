@@ -30,7 +30,7 @@ SPEC = q.Spec(
     head_len=0.4, head_w=0.44, head_h=0.34, snout=0.42, snout_r=(0.25, 0.14), snout_flat=0.95, snout_tilt=12, muzzle="carnivore", head_tilt=6,   # skull 35 x 38 cm: short, broad
     jaw=0.85, jaw_r=0.18, ear=0.17, ear_shape="round", eye=0.065, eye_pos=(0.32, -0.2, 0.14),
     nose_col=(0.08, 0.06, 0.05), muzzle_col=(0.26, 0.2, 0.15), mask=(0.2, 0.15, 0.11),
-    tail_len=1.0, tail_r=0.085, tail_angle=-14, tail_curl=14, tail_bush=0.3,   # long, thick oxyaenid tail
+    tail_len=1.0, tail_r=0.085, tail_angle=-24, tail_curl=-14, tail_bush=0.3,   # long, thick oxyaenid tail, hanging in a low curve
     horns=[Horn(base=(0.11, -0.6, -0.15), direction=(0.05, -0.15, -1), length=0.1, radius=0.03, color=FANG)],   # lower canines hidden
     coat=(0.42, 0.32, 0.22), back=(0.28, 0.21, 0.15), pale=(0.58, 0.48, 0.36), pale_amt=0.6, dark_legs=0.65,
     voxel=0.013, max_tris=14000, ground=(0.50, 0.46, 0.32),

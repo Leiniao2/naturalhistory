@@ -59,6 +59,29 @@ base.TORSO = [
     for c, a, b in base.TORSO if c[1] <= 0.44
 ] + _TAIL
 
+
+def _relax_tail(torso, y0, sag, power, sweep):
+    """Relaxed tail: bend the tail sections (y > y0) along a curve instead of a straight slope.
+    power > 1 -> free-hanging droop steepening toward the tip (sag lowers the tip further);
+    power < 1 -> falls off the rump then levels out along the ground; sweep: extra sideways swing."""
+    tail = [s for s in torso if s[0][1] > y0]
+    if not tail:
+        return torso
+    base_z = max((s for s in torso if s[0][1] <= y0), key=lambda s: s[0][1])[0][2]
+    y1, zt = tail[-1][0][1], tail[-1][0][2]
+    out = []
+    for c, a, b in torso:
+        if c[1] > y0:
+            u = (c[1] - y0) / (y1 - y0)
+            dz = (zt - sag - base_z) * u ** power - (zt - base_z) * u
+            c = (c[0] + sweep * u * u, c[1], c[2] + dz)
+        out.append((c, a, b))
+    return out
+
+
+# relaxed tail: droops a little more toward the tip under its own weight instead of a straight slope
+base.TORSO = _relax_tail(base.TORSO, 0.44, 0.03, 1.5, 0.0)
+
 # skull (y, top z, upper lip z, half width): short (~0.20 of total length), deep, very broad over
 # the flaring cheeks and the temporal region, a tall bulbous snout with a blunt front
 # (holotype RC 13 dorsal/lateral, Rubidgea.JPG mounted skull, Skulls_of_gorgonopsians.jpg)

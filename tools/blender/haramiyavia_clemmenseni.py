@@ -95,8 +95,9 @@ def body_parts():
     return parts
 
 
-TAIL_PTS = [Vector(p) for p in ((0, 0.185, 0.082), (0.004, 0.235, 0.076), (0.012, 0.285, 0.064), (0.022, 0.33, 0.050),
-                                (0.034, 0.365, 0.036), (0.043, 0.39, 0.026))]
+# the tail sags in a relaxed arc and its tip rests on the ground, swung a little to one side
+TAIL_PTS = [Vector(p) for p in ((0, 0.185, 0.082), (0.005, 0.235, 0.074), (0.015, 0.283, 0.056), (0.030, 0.322, 0.035),
+                                (0.048, 0.352, 0.017), (0.064, 0.372, 0.009))]
 TAIL_R = [0.023, 0.019, 0.015, 0.0115, 0.008, 0.004]
 
 

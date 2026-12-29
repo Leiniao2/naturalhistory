@@ -71,14 +71,19 @@ def bushy_tail(b, L):
     s = L.s
     root = L.hp + Vector((0, s.depth * 0.8, s.depth * 0.25))
     pts, n = [root], 16
-    for i in range(1, n + 1):
-        t = i / n
-        ang = math.radians(24 * (1 - t) ** 2 - 4 * math.sin(t * math.pi) + 22 * t ** 4)
-        pts.append(pts[-1] + Vector((0, math.cos(ang), math.sin(ang))) * TAIL_LEN / n)
     rr = []
     for i in range(n + 1):
         t = i / n
         rr.append(0.02 + 0.042 * math.sin(min(1.0, t * 1.5) * math.pi * 0.5) * (1.0 - 0.5 * max(0.0, t - 0.75) / 0.25))
+    # relaxed: a short lift at the root, then the heavy plume sags in a soft arc toward the
+    # ground, swinging off to one side, the end lying along the ground with a slight upturn
+    for i in range(1, n + 1):
+        t = i / n
+        ang = math.radians(22 * (1 - t) ** 2 - 34 * t ** 1.2 + 30 * max(0.0, t - 0.8) / 0.2 * t)
+        yaw = math.radians(28) * t * t
+        p = pts[-1] + Vector((math.sin(yaw) * math.cos(ang), math.cos(yaw) * math.cos(ang), math.sin(ang))) * TAIL_LEN / n
+        p.z = max(p.z, rr[i] * 0.8)
+        pts.append(p)
     cols = [tuple(TAIL_COL[c] + (TAIL_TIP[c] - TAIL_COL[c]) * max(0.0, i / n - 0.5) * 2 for c in range(3)) for i in range(n + 1)]
     for i, (a, b2, ra, rb) in enumerate(zip(pts, pts[1:], rr, rr[1:])):
         b.add(nh.tube([tuple(a), tuple(b2)], [ra, rb], sides=14, scale_xy=(1.4, 0.85)), cols[i])
@@ -88,14 +93,15 @@ def bushy_tail(b, L):
     for i in range(1, n):
         t = i / n
         p, d = pts[i], (pts[i + 1] - pts[i]).normalized()
-        yaw = math.atan2(d.z, d.y)
+        yaw = math.atan2(d.z, math.hypot(d.x, d.y))
+        head = -math.atan2(d.x, d.y)
         for k, (sx, sz) in enumerate(((1, 0.1), (-1, 0.1), (0.5, 0.7), (-0.5, 0.7))):
             if k >= 2 and i % 2:
                 continue
             j = math.sin(i * 2.3 + k * 1.7)
             c = p + Vector((sx * rr[i] * (0.95 + 0.1 * j), 0.012 * j, sz * rr[i] * 0.55))
             q = nh.ellipsoid(tuple(c), (rr[i] * 0.55, rr[i] * 1.5, rr[i] * 0.42), subdivisions=2,
-                             rotation=Euler((yaw, 0.0, -0.35 * sx)).to_matrix())
+                             rotation=Euler((yaw, 0.0, head - 0.35 * sx)).to_matrix())
             b.add(q, cols[i])
     # fill the crease where the neck tube meets the shoulders (a dark notch behind the head)
     s_ = L.s

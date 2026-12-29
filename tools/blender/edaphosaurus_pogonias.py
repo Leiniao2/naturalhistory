@@ -32,12 +32,13 @@ TORSO = [
     (0.10, 0.29, 0.20, 0.16),
     (0.25, 0.28, 0.13, 0.12),
     (0.40, 0.25, 0.08, 0.085),
-    (0.65, 0.19, 0.055, 0.058),
-    (0.92, 0.13, 0.034, 0.036),
-    (1.18, 0.08, 0.016, 0.017),
-    (1.34, 0.055, 0.005, 0.005),
-    (1.38, 0.050, 0.0, 0.0),
-]   # tail ~0.48 of total length (Field Museum E. pogonias mount)
+    (0.65, 0.175, 0.055, 0.058, 0.01),
+    (0.92, 0.095, 0.034, 0.036, 0.04),
+    (1.17, 0.045, 0.016, 0.017, 0.10),
+    (1.32, 0.030, 0.005, 0.005, 0.15),
+    (1.36, 0.028, 0.0, 0.0, 0.165),
+]   # tail ~0.48 of total length (Field Museum E. pogonias mount); it sags to rest on the ground
+    # over its last third and swings to one side (5th value: sideways offset)
 HEAD = [
     (-0.52, 0.335, 0.072, 0.072),
     (-0.59, 0.335, 0.068, 0.066),
@@ -46,7 +47,7 @@ HEAD = [
     (-0.74, 0.285, 0.0, 0.0),
 ]
 DROP = 0.0    # the Field Museum mount carries the belly clear of the ground
-TORSO = [(y, z - DROP, w, h) for y, z, w, h in TORSO]
+TORSO = [(r[0], r[1] - DROP) + tuple(r[2:]) for r in TORSO]
 HEAD = [(y, z - DROP, w, h) for y, z, w, h in HEAD]
 Y0, Y1, N = -0.56, 0.38, 24   # sail from just behind the head to over the hips (mount)
 SPINE, SAIL, SAIL_TOP = (0.22, 0.16, 0.10), (0.72, 0.60, 0.40), (0.88, 0.80, 0.62)

@@ -33,7 +33,7 @@ SPEC = q.Spec(
     neck_len=0.07, neck_angle=5, neck_r=0.12,
     head_len=0.29, head_w=0.38, head_h=0.3, snout=0.65, snout_r=(0.3, 0.12), snout_tilt=14, muzzle="carnivore",
     jaw=0.6, jaw_r=0.12, ear=0.0, eye=0.036, eye_pos=(0.32, -0.3, 0.12), nose_col=(0.55, 0.38, 0.33), muzzle_col=(0.62, 0.47, 0.42),
-    tail_len=0.2, tail_r=0.035, tail_angle=-12, fur=0.5,
+    tail_len=0.2, tail_r=0.035, tail_angle=-55, tail_curl=-10, fur=0.5,
     coat=(0.44, 0.37, 0.30), back=(0.34, 0.28, 0.22), pale=(0.60, 0.53, 0.44), pale_amt=0.5,
     voxel=0.01, max_tris=9000, ground=(0.62, 0.55, 0.40),
     # face rework 2026-12-14 (nh_pal_quad opt-in face params): golden-mole face (Chrysochloridae as the

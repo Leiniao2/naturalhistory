@@ -47,11 +47,11 @@ FLANK, LEG = base.FLANK, base.LEG
 # as in scylacosaurid restorations such as Alopecognathus)
 _TAIL = [
     ((base.tail_x(0.58), 0.58, 0.500), 0.066, 0.070),
-    ((base.tail_x(0.76), 0.76, 0.448), 0.046, 0.049),
-    ((base.tail_x(0.94), 0.94, 0.388), 0.030, 0.032),
-    ((base.tail_x(1.10), 1.10, 0.330), 0.016, 0.017),
-    ((base.tail_x(1.20), 1.20, 0.294), 0.006, 0.006),
-    ((base.tail_x(1.23), 1.23, 0.284), 0.0, 0.0),
+    ((base.tail_x(0.76), 0.76, 0.462), 0.046, 0.049),   # sags in an arc rather than a straight line
+    ((base.tail_x(0.94), 0.94, 0.392), 0.030, 0.032),
+    ((base.tail_x(1.09), 1.09, 0.300), 0.016, 0.017),
+    ((base.tail_x(1.18), 1.18, 0.240), 0.006, 0.006),
+    ((base.tail_x(1.21), 1.21, 0.222), 0.0, 0.0),
 ]
 base.TORSO = [(c, a * 0.86, b * 0.88) for c, a, b in base.TORSO if c[1] <= 0.44] + _TAIL
 

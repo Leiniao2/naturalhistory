@@ -28,7 +28,7 @@ SPEC = G.SlothSpec(
     voxel=0.0085, max_tris=11000,
     bulk=0.64, hip_w=0.88, chest=1.0, length=0.95, leg=1.12, fore_len=1.10, hind_thick=0.60, fore_thick=0.60,
     head_k=0.88, snout_len=0.85, snout_w=0.95, snout_d=1.10, jaw_d=1.15, head_y=-0.74, head_z=0.62, head_pitch=6,
-    tail_k=0.42, tail_len=1.9, hair_len=0.8, claw_k=1.15, big_claws=1.0, ossicles=0.0, stride=1.1,
+    tail_k=0.42, tail_len=1.9, tail_sag=1.0, hair_len=0.8, claw_k=1.15, big_claws=1.0, ossicles=0.0, stride=1.1,
     coat=(0.36, 0.22, 0.12), coat_tip=(0.55, 0.38, 0.22), underfur=(0.18, 0.11, 0.06),
     face=(0.26, 0.17, 0.10), skin=(0.24, 0.20, 0.18),
 )

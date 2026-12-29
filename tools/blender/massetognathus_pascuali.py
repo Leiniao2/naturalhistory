@@ -19,7 +19,13 @@ import nh_tri_tetrapod as tt  # noqa: E402
 
 def sway(y):
     s = max(0.0, (y - 0.15) / 0.6)
-    return 0.08 * s * s
+    return 0.12 * s * s
+
+
+def sag(y):
+    """Relaxed dog-like tail: hangs from the hips in a soft curve, the end near the ground."""
+    u = (y - 0.26) / 0.67
+    return 0.025 + 0.255 * (1.0 - u) ** 1.3
 
 
 # stocky traversodontid: short broad deep head (wide zygomatic arches), deep barrel chest,
@@ -37,10 +43,10 @@ AXIS = [
     (-0.02, 0.306, 0.142, 0.136),
     (0.13, 0.298, 0.110, 0.106),
     (0.26, 0.280, 0.070, 0.066),
-    (0.44, 0.245, 0.044, 0.042, sway(0.44)),
-    (0.64, 0.205, 0.028, 0.026, sway(0.64)),
-    (0.82, 0.172, 0.014, 0.013, sway(0.82)),
-    (0.93, 0.155, 0.004, 0.004, sway(0.93)),
+    (0.44, sag(0.44), 0.044, 0.042, sway(0.44)),
+    (0.64, sag(0.64), 0.028, 0.026, sway(0.64)),
+    (0.82, sag(0.82), 0.014, 0.013, sway(0.82)),
+    (0.93, sag(0.93), 0.004, 0.004, sway(0.93)),
 ]
 
 FORE = tt.Limb(pts=[(0.11, -0.44, 0.23), (0.165, -0.42, 0.135), (0.16, -0.46, 0.040), (0.16, -0.48, 0.012)],

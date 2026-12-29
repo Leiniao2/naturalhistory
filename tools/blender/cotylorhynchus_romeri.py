@@ -30,13 +30,14 @@ SPEC = pt.Spec(
         (0.34, 0.32, 0.19, 0.165),
         # long tail, about half the total length, thick at the base, its tip on the ground
         # (size-comparison silhouette, Nobu Tamura restoration)
+        # relaxed: falls off the hips and trails along the ground, swinging a little to one side
         (0.48, 0.28, 0.12, 0.11),
-        (0.65, 0.23, 0.085, 0.08),
-        (0.85, 0.17, 0.060, 0.056),
-        (1.05, 0.12, 0.042, 0.040),
-        (1.22, 0.085, 0.028, 0.027),
-        (1.36, 0.065, 0.014, 0.014),
-        (1.42, 0.06, 0.0, 0.0),
+        (0.65, 0.215, 0.085, 0.08, 0.006),
+        (0.85, 0.150, 0.060, 0.056, 0.025),
+        (1.05, 0.100, 0.042, 0.040, 0.058),
+        (1.22, 0.072, 0.028, 0.027, 0.095),
+        (1.36, 0.058, 0.014, 0.014, 0.132),
+        (1.42, 0.055, 0.0, 0.0, 0.150),
     ],
     head=[
         (-0.47, 0.37, 0.065, 0.062),

@@ -49,10 +49,10 @@ BODY = [
     (0.450, 0.378, 0.165, 0.124),
     (0.560, 0.330, 0.168, 0.108),
     (0.720, 0.270, 0.140, 0.092),
-    (0.900, 0.205, 0.098, 0.074),
-    (1.080, 0.140, 0.062, 0.054),
-    (1.220, 0.088, 0.040, 0.030),
-    (1.270, 0.062, 0.045, 0.005),
+    (0.900, 0.200, 0.093, 0.074),
+    (1.080, 0.125, 0.047, 0.054),
+    (1.220, 0.070, 0.022, 0.030),
+    (1.270, 0.050, 0.033, 0.005),
 ]
 EYE_Y, EYE_Z, EYE_R = -0.405, 0.190, 0.0085
 EAR_Y = -0.345
@@ -119,6 +119,12 @@ def section(y):
     return BODY[0][1:] if y < BODY[0][0] else BODY[-1][1:]
 
 
+def tail_swing(y):
+    """The tail is carried low and swings a little to one side toward the tip (not a straight rod)."""
+    u = max(0.0, (y - 0.56) / 0.71)
+    return 0.10 * u * u
+
+
 def body_loft(rows, sides=30):
     """One continuous loft from the nose to the tail tip: egg sections (y, z top, z bottom, half
     width), a little narrower over the spine and flat-bellied."""
@@ -132,7 +138,7 @@ def body_loft(rows, sides=30):
             sa, ca = math.sin(a), math.cos(a)
             w = hw * (1.0 - 0.12 * max(0.0, sa) ** 1.6)
             z = zc + hh * (sa if sa > 0 else -(abs(sa) ** 1.5))
-            ring.append(bm.verts.new((ca * w, y, z)))
+            ring.append(bm.verts.new((ca * w + tail_swing(y), y, z)))
         rings.append(ring)
     for a, d in zip(rings, rings[1:]):
         for k in range(sides):

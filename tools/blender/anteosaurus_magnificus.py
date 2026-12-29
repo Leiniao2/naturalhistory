@@ -62,6 +62,19 @@ def tail_x(y):
     return 0.035 * s * s
 
 
+def tail_sway(y):
+    """Relaxed tail: swings off to one side toward the tip (more than tail_x, which
+    titanophoneus_potens shares)."""
+    s = max(0.0, (y - 0.40) / 1.27)
+    return 0.13 * s * s
+
+
+def tail_z(y):
+    """Sags from the hips in a soft curve and the end rests along the ground, not a straight rod."""
+    u = (y - 0.45) / (1.67 - 0.45)
+    return 0.035 + 0.47 * (1.0 - u) ** 1.6
+
+
 # short neck -> high shoulders, deep chest -> heavy barrel -> lower hips -> short thick tail
 TORSO = [
     ((0.0, -0.70, 0.680), 0.135, 0.140),
@@ -71,16 +84,16 @@ TORSO = [
     ((0.0, -0.06, 0.555), 0.252, 0.238),
     ((0.0, 0.14, 0.550), 0.230, 0.212),
     ((0.0, 0.30, 0.545), 0.192, 0.180),
-    # long, tapering tail (~0.4 of total length) drooping to near the ground (Benoit 3D model,
+    # long, tapering tail (~0.4 of total length) sagging to rest on the ground (Benoit 3D model,
     # D'Angelo lateral reconstruction)
-    ((tail_x(0.45), 0.45, 0.505), 0.142, 0.134),
-    ((tail_x(0.62), 0.62, 0.440), 0.092, 0.090),
-    ((tail_x(0.82), 0.82, 0.360), 0.062, 0.060),
-    ((tail_x(1.02), 1.02, 0.280), 0.044, 0.043),
-    ((tail_x(1.22), 1.22, 0.210), 0.031, 0.030),
-    ((tail_x(1.42), 1.42, 0.155), 0.023, 0.022),
-    ((tail_x(1.60), 1.60, 0.120), 0.011, 0.011),
-    ((tail_x(1.67), 1.67, 0.110), 0.0, 0.0),
+    ((tail_sway(0.45), 0.45, 0.505), 0.142, 0.134),
+    ((tail_sway(0.62), 0.62, tail_z(0.62)), 0.092, 0.090),
+    ((tail_sway(0.82), 0.82, tail_z(0.82)), 0.062, 0.060),
+    ((tail_sway(1.02), 1.02, tail_z(1.02)), 0.044, 0.043),
+    ((tail_sway(1.22), 1.22, tail_z(1.22)), 0.031, 0.030),
+    ((tail_sway(1.42), 1.42, tail_z(1.42)), 0.023, 0.022),
+    ((tail_sway(1.60), 1.60, tail_z(1.60)), 0.011, 0.011),
+    ((tail_sway(1.67), 1.67, tail_z(1.67)), 0.0, 0.0),
 ]
 
 # The head is laid out at 1:1 below, then enlarged by HEAD_K about the back of the skull

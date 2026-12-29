@@ -36,7 +36,7 @@ def make():
         name="Repenomamus",
         paint=dn.make_paint(FUR, FUR_LIGHT, CHEST, mottle=0.25, head=(0.32, 0.25, 0.18), head_y=-0.5),
         hip_y=0.28, hip_z=0.25, body_len=0.60, torso_w=0.14, torso_h=0.15, belly=0.035, chest_dz=-0.01,
-        tail_len=0.95, tail_r=0.36, tail_droop=-0.16,
+        tail_len=0.95, tail_r=0.36, tail_droop=-0.24,   # relaxed: sags so the end rests on the ground
         neck_len=0.08, neck_rise=0.03, neck_r=0.09, neck_s=0.0,
         head_rows=[(0.0, 0.0, 0.10, 0.09), (-0.07, -0.008, 0.102, 0.082), (-0.14, -0.022, 0.066, 0.058),
                    (-0.20, -0.036, 0.044, 0.038), (-0.245, -0.044, 0.026, 0.024), (-0.26, -0.045, 0.0, 0.0)],

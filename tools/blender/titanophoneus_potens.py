@@ -39,6 +39,12 @@ base.BOSS = (0.58, 0.54, 0.46)
 
 P, R, oriented, tail_x = base.P, base.R, base.oriented, base.tail_x
 
+def tail_sway(y):
+    """Sideways swing of the relaxed tail (stronger than the Anteosaurus tail_x)."""
+    s = max(0.0, (y - 0.40) / 1.27)
+    return 0.20 * s * s
+
+
 # slimmer chest and barrel than Anteosaurus, shoulders still high; long drooping tail
 base.TORSO = [
     ((0.0, -0.70, 0.680), 0.120, 0.130),
@@ -48,14 +54,16 @@ base.TORSO = [
     ((0.0, -0.06, 0.580), 0.232, 0.215),
     ((0.0, 0.14, 0.575), 0.212, 0.192),
     ((0.0, 0.30, 0.568), 0.175, 0.162),
-    ((tail_x(0.45), 0.45, 0.525), 0.122, 0.118),
-    ((tail_x(0.62), 0.62, 0.455), 0.080, 0.080),
-    ((tail_x(0.82), 0.82, 0.370), 0.054, 0.054),
-    ((tail_x(1.02), 1.02, 0.285), 0.039, 0.039),
-    ((tail_x(1.22), 1.22, 0.212), 0.028, 0.028),
-    ((tail_x(1.42), 1.42, 0.155), 0.020, 0.020),
-    ((tail_x(1.60), 1.60, 0.118), 0.010, 0.010),
-    ((tail_x(1.67), 1.67, 0.108), 0.0, 0.0),
+    # the tail sags in a curve (steeper near the root, flattening out) and its last third rests on
+    # the ground, swinging a little to the side
+    ((tail_sway(0.45), 0.45, 0.520), 0.122, 0.118),
+    ((tail_sway(0.62), 0.62, 0.430), 0.080, 0.080),
+    ((tail_sway(0.82), 0.82, 0.315), 0.054, 0.054),
+    ((tail_sway(1.02), 1.01, 0.210), 0.039, 0.039),
+    ((tail_sway(1.22), 1.20, 0.125), 0.028, 0.028),
+    ((tail_sway(1.42), 1.39, 0.068), 0.020, 0.020),
+    ((tail_sway(1.60), 1.56, 0.040), 0.010, 0.010),
+    ((tail_sway(1.67), 1.63, 0.034), 0.0, 0.0),
 ]
 
 # pachyostotic skull roof: lower, flatter bosses than in Anteosaurus

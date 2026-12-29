@@ -33,7 +33,7 @@ SPEC = q.Spec(
     head_len=0.48, head_w=0.44, head_h=0.42, snout=0.6, snout_r=(0.36, 0.29), snout_flat=1.05, snout_tilt=45,
     head_tilt=8, jaw=0.5, jaw_r=0.2,
     ear=0.0, eye=0.05, eye_pos=(0.36, -0.20, 0.04), nose_col=(0.30, 0.28, 0.26),
-    tail_len=0.72, tail_r=0.13, tail_angle=-32, tail_bush=0.0,
+    tail_len=0.72, tail_r=0.13, tail_angle=-30, tail_curl=-16, tail_bush=0.0,
     coat=(0.42, 0.40, 0.37), back=(0.32, 0.31, 0.29), pale=(0.58, 0.55, 0.50), pale_amt=0.6,
     skin=0.8, fur=0.2, voxel=0.014, max_tris=11000, ground=(0.55, 0.52, 0.40),
     # face rework 2026-12-14 (nh_pal_quad opt-in face params): sirenian face (Pezosiren skull; manatee

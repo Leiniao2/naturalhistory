@@ -157,12 +157,12 @@ def extra(b, L):
         wrist = Vector((x, L.ys + st * 0.55, s.leg_f * 0.36))
         b.add(nh.tube([tuple(elbow + Vector((0, 0, r * 0.8))), tuple(elbow.lerp(wrist, 0.45)), tuple(wrist)],
                       [r * 1.3, r * 1.1, r * 0.78], sides=12, scale_xy=(0.9, 1.1)), c)
-    # short bushy tail held back and down, the brush darker (restoration)
+    # short bushy tail hanging down behind, the brush darker (restoration)
     root = Vector((0, L.yh + gy * 0.75, L.zh + gz * 0.45))
     pts, rr = [root], [0.045]
-    d = Vector((0, 1, 0.15)).normalized()
-    for i in range(5):
-        d = (d + Vector((0, 0, -0.32))).normalized()
+    d = Vector((0, 1, -0.15)).normalized()
+    for i in range(5):   # hangs down off the rump like a hyena's, brush swinging a little aside
+        d = (d + Vector((0.04 * i, 0, -0.55))).normalized()
         pts.append(pts[-1] + d * 0.075)
     rr += [0.05, 0.065, 0.075, 0.07, 0.035]
     b.add(nh.tube([tuple(p) for p in pts[:3]], rr[:3], sides=10), c)

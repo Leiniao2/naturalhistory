@@ -293,7 +293,7 @@ SPEC = q.Spec(
     head_len=0.25, head_r=(0.05, 0.05), snout_r=(0.025, 0.025), head_pitch=12, cranium=0.8, jaw=0.6,
     eye_t=0.47, eye_u=0.5, eye_r=0.013,
     ears="none",
-    tail_len=0.60, tail_r=0.06, tail_droop=0.12, tail_tuft=0.0,
+    tail_len=0.60, tail_r=0.06, tail_droop=0.45, tail_tuft=0.0,
     coat=(0.55, 0.45, 0.31), dark=(0.30, 0.23, 0.15), pale=(0.80, 0.72, 0.58), countershade=0.5,
     pattern=q.combine(q.lower_legs((0.30, 0.22, 0.14), z1=0.55, amount=0.75), civet_spots((0.24, 0.18, 0.11)), tail_bands((0.22, 0.17, 0.11)),
                       face_marks((0.22, 0.17, 0.11), (0.82, 0.76, 0.64)), mouth()),

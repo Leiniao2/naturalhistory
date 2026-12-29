@@ -82,6 +82,8 @@ class Spec:
     tail_r: float = 0.035
     tail_tuft: float = 0.0       # radius of a hair tuft / brush on the tail end
     tail_droop: float = 0.85     # 1 = hangs straight down, 0 = straight back
+    tail_relax: float = 1.0      # how much a slender tail held out sags further and swings a little
+                                 # to one side (tail()); 0 = exactly as tail_droop says
     trunk_len: float = 0.0       # proboscis length
     trunk_r: float = 0.07
     trunk_curl: float = 0.15
@@ -381,11 +383,23 @@ def tail(b, L):
     root = Vector((0, L.yh + s.girth[0] * 0.75, L.zh + s.girth[1] * 0.35))
     d = s.tail_droop
     pts = [root]
-    n = 4
+    n = 10
+    # tail_droop's curve, plus what a real tail does: one held out sags under its own weight (the
+    # more, the longer and thinner it is and the less it already hangs), it swings a little to one
+    # side toward the tip, and what reaches the ground rests along it
+    slender = s.tail_len / max(s.tail_r, 1e-4)
+    relax = max(0.0, s.tail_relax)
+    sag = math.radians(min(35.0, max(0.0, (slender - 6.0) * 1.5))) * (1.0 - min(1.0, d)) * relax
+    swing = math.radians(min(22.0, 5.0 + slender * 0.5)) * relax if slender > 6 else 0.0
+    floor = s.tail_r * 0.5
     for i in range(n):
         t = (i + 1) / n
-        ang = (0.25 + d * 1.2 * t) * (math.pi / 2) * min(1.0, d * 1.3 + 0.2)
-        pts.append(pts[-1] + Vector((0, math.cos(ang), -math.sin(ang))) * (s.tail_len / n))
+        ang = (0.25 + d * 1.2 * t) * (math.pi / 2) * min(1.0, d * 1.3 + 0.2) + sag * t ** 1.3
+        yaw = swing * t * t
+        p = pts[-1] + Vector((math.sin(yaw) * math.cos(ang), math.cos(yaw) * math.cos(ang), -math.sin(ang))) * (s.tail_len / n)
+        if p.z < floor:  # resting on the ground: it runs along it
+            p.z = floor
+        pts.append(p)
     b.add(nh.tube([tuple(p) for p in pts], [s.tail_r * (1 - 0.6 * i / n) for i in range(n + 1)], sides=10),
           colour_of(s, COAT))
     if s.tail_tuft > 0:

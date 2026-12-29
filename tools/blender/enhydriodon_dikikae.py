@@ -160,7 +160,7 @@ SPEC = q.Spec(
     head_len=0.30, head_r=(0.16, 0.122), snout_r=(0.108, 0.078), head_pitch=10, jaw=1.0, cranium=1.0,
     eye_t=0.58, eye_u=0.30, eye_r=0.025,
     ears="round", ear_size=0.055,
-    tail_len=0.78, tail_r=0.03, tail_droop=0.26,
+    tail_len=0.78, tail_r=0.03, tail_droop=0.26, tail_relax=0.0,
     coat=(0.30, 0.21, 0.14), dark=(0.15, 0.10, 0.07), pale=(0.55, 0.45, 0.34), countershade=0.45,
     pattern=otter_colour, shag=0.0015, voxel=0.017, max_tris=6500,
     extra=otter_extra, extra_details=otter_ears,
