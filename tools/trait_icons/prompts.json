@@ -1234,7 +1234,19 @@
    "id": "f_mimicry",
    "tree": "morphology",
    "item": "mimicry",
-   "prompt": "Mimicry: an anatomical illustration of the body part, organ or body system \"Mimicry\" (Integumentary System). Harmless species copying dangerous ones. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Masquerade Mimicry: an anatomical illustration of the body part, organ or body system \"Masquerade Mimicry\" (Integumentary System). Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_batesian_mimicry",
+   "tree": "morphology",
+   "item": "batesian_mimicry",
+   "prompt": "Batesian Mimicry: an anatomical illustration of the body part, organ or body system \"Batesian Mimicry\" (Integumentary System). A harmless species wearing a dangerous one's warning colours. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_mullerian_mimicry",
+   "tree": "morphology",
+   "item": "mullerian_mimicry",
+   "prompt": "Müllerian Mimicry: an anatomical illustration of the body part, organ or body system \"Müllerian Mimicry\" (Integumentary System). Poisonous species sharing one warning pattern, so predators learn it faster. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
   },
   {
    "id": "f_tail_weapons",
@@ -1271,6 +1283,54 @@
    "tree": "morphology",
    "item": "electric_organs",
    "prompt": "Electric Organs: an anatomical illustration of the body part, organ or body system \"Electric Organs\" (Nervous System). Muscle turned into living batteries that discharge to stun prey (electric eels, torpedo rays). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_blowhole",
+   "tree": "morphology",
+   "item": "blowhole",
+   "prompt": "Blowhole: an anatomical illustration of the body part, organ or body system \"Blowhole\" (Respiratory System). A nostril moved to the top of the head, opened and closed at will, for breathing without surfacing. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_flippers",
+   "tree": "morphology",
+   "item": "flippers",
+   "prompt": "Flippers: an anatomical illustration of the body part, organ or body system \"Flippers\" (Locomotor System). Limbs reshaped into broad, stiffened paddles for swimming rather than walking. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_baleen_plates",
+   "tree": "morphology",
+   "item": "baleen_plates",
+   "prompt": "Baleen Plates: an anatomical illustration of the body part, organ or body system \"Baleen Plates\" (Digestive System). Fringed plates of keratin hanging from the upper jaw that sieve plankton from a mouthful of water. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_water_vascular_system",
+   "tree": "morphology",
+   "item": "water_vascular_system",
+   "prompt": "Water Vascular System: an anatomical illustration of the body part, organ or body system \"Water Vascular System\" (Locomotor System). A network of fluid-filled canals that extends the body into hundreds of tiny, hydraulic tube feet. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_bipedal_gait",
+   "tree": "morphology",
+   "item": "bipedal_gait",
+   "prompt": "Bipedal Gait: an anatomical illustration of the body part, organ or body system \"Bipedal Gait\" (Locomotor System). Walking habitually on two legs, freeing the forelimbs for other work. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_hooves",
+   "tree": "morphology",
+   "item": "hooves",
+   "prompt": "Hooves: an anatomical illustration of the body part, organ or body system \"Hooves\" (Integumentary System). Toes encased in a single thick nail of keratin for running fast on hard ground. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_tusks",
+   "tree": "morphology",
+   "item": "tusks",
+   "prompt": "Tusks: an anatomical illustration of the body part, organ or body system \"Tusks\" (Digestive System). Teeth that keep growing past the lips for digging, prising bark and fighting rivals. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_retractable_claws",
+   "tree": "morphology",
+   "item": "retractable_claws",
+   "prompt": "Retractable Claws: an anatomical illustration of the body part, organ or body system \"Retractable Claws\" (Integumentary System). Claws drawn back into protective sheaths between kills, so their points stay sharp. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
   },
   {
    "id": "f_cnidocytes",
@@ -1313,6 +1373,42 @@
    "tree": "morphology",
    "item": "crushing_jaws",
    "prompt": "Crushing Jaws: an anatomical illustration of the body part, organ or body system \"Crushing Jaws\" (Digestive System). Massive jaw muscles and stout teeth or plates that crack bone and shell (hyenas, tyrannosaurs). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_wing_membrane",
+   "tree": "morphology",
+   "item": "wing_membrane",
+   "prompt": "Wing Membrane: an anatomical illustration of the body part, organ or body system \"Wing Membrane\" (Locomotor System). A skin membrane stretched along elongated fingers or limbs, as in bats and pterosaurs. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_alula",
+   "tree": "morphology",
+   "item": "alula",
+   "prompt": "Alula: an anatomical illustration of the body part, organ or body system \"Alula\" (Locomotor System). A small tuft of feathers on the first digit that acts as a leading-edge flap at low speed. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_pygostyle",
+   "tree": "morphology",
+   "item": "pygostyle",
+   "prompt": "Pygostyle: an anatomical illustration of the body part, organ or body system \"Pygostyle\" (Locomotor System). The tail vertebrae fused into a short, stiff stump that anchors the fan of tail feathers. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_chelicerae",
+   "tree": "morphology",
+   "item": "chelicerae",
+   "prompt": "Chelicerae: an anatomical illustration of the body part, organ or body system \"Chelicerae\" (Digestive System). A pair of pincer- or fang-like mouthparts in front of the mouth, used in place of jaws. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_carnassials",
+   "tree": "morphology",
+   "item": "carnassials",
+   "prompt": "Carnassials: an anatomical illustration of the body part, organ or body system \"Carnassials\" (Digestive System). A matched pair of upper and lower cheek teeth whose edges shear past each other like scissor blades. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+  },
+  {
+   "id": "f_toothcomb",
+   "tree": "morphology",
+   "item": "toothcomb",
+   "prompt": "Toothcomb: an anatomical illustration of the body part, organ or body system \"Toothcomb\" (Digestive System). The lower incisors and canines tilted forward into a fine comb, used for grooming fur. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
   },
   {
    "id": "b_foraging",
