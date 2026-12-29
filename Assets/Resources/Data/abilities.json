@@ -276,7 +276,7 @@
   {
    "id": "ambush",
    "name": "Ambush",
-   "description": "Lies in wait: an attack made before it moves in a turn gets no counterattack.",
+   "description": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
    "unlockBehaviors": [
     "ambush_hunting"
    ],

@@ -267,6 +267,15 @@ namespace NaturalHistory.World
         // reckoning as Strike, but with no chance in it, so autotomy, poisons and holds over the next
         // turns are left out. `moved`: the attacker gets there by moving first (a charge, no ambush).
         // Keep in step with Strike.
+        // An ambush (an ambusher or one in cover that hasn't moved or acted this turn, against a target that isn't
+        // on its guard) hits harder
+        public const float AmbushBonus = 1.25f;
+
+        // Whether `attacker`, which has `acted` or not this turn, ambushes `defender`
+        private static bool Ambushes(ColonyGroup attacker, ColonyGroup defender, bool acted) =>
+            (Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
+            && !Abilities.Has(defender, Abilities.Vigilance) && !TraitBonuses.Effects(defender).ambushImmune && !AnimalActions.Alerted(defender);
+
         public struct Forecast
         {
             public bool canFight, eats, ambush, flees;
@@ -291,6 +300,8 @@ namespace NaturalHistory.World
             if (Parasitizes(attacker, defender)) dealt = Mathf.Max(dealt, HostShare * defender.MaxHp);
             TypedAbilities.Strike(attacker, defender, defender.Cell, out float typed); // its type against the defender's defenses
             dealt *= typed;
+            f.ambush = Ambushes(attacker, defender, acted);
+            if (f.ambush) dealt *= AmbushBonus;
             float guard = 1f;
             var shield = TraitBonuses.Effects(defender);
             guard *= 1f - shield.guard;
@@ -300,10 +311,8 @@ namespace NaturalHistory.World
             f.dealt = defender.Loss(dealt * guard, false); // no floor: protection has no cap
 
             if (f.dealt >= defender.Hp) return f; // no counterattack from the dead
-            f.ambush = (Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
-                       && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
             TypedAbilities.Strike(defender, attacker, defender.Cell, out float typedBack);
-            float back = f.ambush || Parasitizes(attacker, defender) ? 0f : BackDamage(defender, attacker)
+            float back = Parasitizes(attacker, defender) ? 0f : BackDamage(defender, attacker)
                                          * (1f + shield.counterBoost) * CounterTaken(attacker) * typedBack * SpineFactor(defender);
             f.back = attacker.Loss(back, false);
             return f;
@@ -406,6 +415,10 @@ namespace NaturalHistory.World
             string type = TypedAbilities.Strike(attacker, defender, defender.Cell, out float typed, roll ? "shear" : null);
             dealt *= typed;
             if (type != null && DamageTypes.Note(defender, type) is string how) notes.Add(how);
+            bool ambush = Ambushes(attacker, defender, attacker.ActedThisTurn); // a gator hole: from the water's edge
+            if (ambush) { dealt *= AmbushBonus; notes.Add(Loc.T("an ambush: 25% more damage")); }
+            else if ((Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !attacker.ActedThisTurn)
+                notes.Add(Loc.F("the {0} saw the ambush coming", D));
 
             float guard = 1f;
             // the defender's items (TraitBonuses.Effects): less damage anyway, at home, or among friends
@@ -478,9 +491,7 @@ namespace NaturalHistory.World
 
             if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore || defender.NoHealTurns > noHealBefore) T(attacker, "subdue", defender);
 
-            bool ambush = (Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !attacker.ActedThisTurn; // a gator hole: from the water's edge
-            if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune || AnimalActions.Alerted(defender))) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
-            bool fightsBack = !(ambush || roll || Parasitizes(attacker, defender));
+            bool fightsBack = !(roll || Parasitizes(attacker, defender));
             float back = 0f;
             if (fightsBack)
             {
@@ -491,7 +502,6 @@ namespace NaturalHistory.World
                 if (back > 0f && Abilities.Has(defender, Abilities.Spines)) notes.Add(Loc.F("the {0}'s spines doubled its counterattack", D));
                 else if (back > 0f && Abilities.Has(defender, Abilities.PlacoidScales)) notes.Add(Loc.F("the {0}'s toothed skin doubled its counterattack", D));
             }
-            if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
             float lost = attacker.Loss(back);
             attacker.Hp -= lost;
             if (attacker.Hp <= 0f && RealmAbilities.WinsOver(defender, attacker))
