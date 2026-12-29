@@ -263,14 +263,14 @@ namespace NaturalHistory.World
         }
 
         // Whether there is a sheer drop between these two neighbouring surface tiles, climbing or
-        // no: the open sea meeting high land (PhenomenonFx.CliffElevation, no beach there), a river's
+        // no: the open sea meeting high land (PhenomenaUtil.CliffElevation, no beach there), a river's
         // waterfall (HexGrid.FallLevels, IsFallStep), or a bare step that much apart between two
         // land tiles with nothing in between.
         private static bool CliffBetween(HexCell a, HexCell b)
         {
             if (a?.Terrain == null || b?.Terrain == null || a.Elevation == b.Elevation) return false;
             var (lo, hi) = a.Elevation < b.Elevation ? (a, b) : (b, a);
-            if (lo.Terrain.IsWater && !hi.Terrain.IsWater && hi.Elevation >= PhenomenonFx.CliffElevation) return true;
+            if (lo.Terrain.IsWater && !hi.Terrain.IsWater && hi.Elevation >= PhenomenaUtil.CliffElevation) return true;
             if (HexGrid.Instance != null && HexGrid.Instance.IsFallStep(a, b)) return true;
             return !lo.Terrain.IsWater && !hi.Terrain.IsWater && hi.Elevation - lo.Elevation >= HexGrid.FallLevels;
         }
