@@ -42,6 +42,30 @@ namespace NaturalHistory.UI
             button.style.flexDirection = UnityEngine.UIElements.FlexDirection.Row;
             button.style.alignItems = UnityEngine.UIElements.Align.Center;
             button.Insert(0, image);
+            CentreWithLabel(button, image);
+        }
+
+        // A button's label is drawn centred over its whole content box, so an icon laid out in it
+        // would sit under the text: the icon is taken out of the layout and placed just before the
+        // label, the two centred together, and padding as wide as the icon and its gap on the left
+        // moves the label clear of it (again whenever the size or the language changes)
+        private const float IconSize = 26f, IconGap = 6f;
+        private static void CentreWithLabel(UnityEngine.UIElements.Button button, UnityEngine.UIElements.VisualElement icon)
+        {
+            icon.style.position = UnityEngine.UIElements.Position.Absolute;
+            icon.style.marginRight = 0;
+            button.style.paddingLeft = IconSize + IconGap;
+            void Place()
+            {
+                var r = button.contentRect;
+                if (float.IsNaN(r.width) || r.width <= 0f) return;
+                float textW = button.MeasureTextSize(button.text ?? "", 0, UnityEngine.UIElements.VisualElement.MeasureMode.Undefined,
+                                                     0, UnityEngine.UIElements.VisualElement.MeasureMode.Undefined).x;
+                icon.style.left = r.x + (r.width - textW) * 0.5f - IconGap - IconSize;
+                icon.style.top  = (button.layout.height - IconSize) * 0.5f;
+            }
+            button.RegisterCallback<UnityEngine.UIElements.GeometryChangedEvent>(_ => Place());
+            button.schedule.Execute(Place).Every(300); // the label changes with the language
         }
 
         // shape(p) < 0 inside; p in -1..1, y up

@@ -23,7 +23,7 @@
     height: 40px;
     min-width: 120px;
     margin-left: 8px;
-    font-size: 17px;
+    font-size: 15px;
     color: rgb(235, 232, 220);
     background-color: rgba(28, 36, 30, 0.88);
     border-color: rgb(110, 130, 100);
@@ -575,9 +575,22 @@
     margin: 6px 0 0 0;
 }
 
+/* the three share the map's width (MiniMap sets the row's), whatever the language */
 .layer-button {
-    min-width: 96px;
+    min-width: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
     margin: 0 6px 0 0;
+    padding: 0 4px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.layer-button:last-child {
+    margin-right: 0;
 }
 
 .layer-button.selected {
@@ -602,19 +615,29 @@
 }
 
 /* Map filters under the minimap (MapLens): a row of small buttons, the one in use gold, and its legend */
+/* one row as wide as the map (MiniMap sets it), whatever the language: the buttons share it by
+   the length of their labels, in a small type */
 .lens-switch {
     flex-direction: row;
-    flex-wrap: wrap;
-    max-width: 330px;
-    margin: 0 0 2px 0;
+    flex-wrap: nowrap;
+    margin: 0 0 4px 0;
 }
 
 .lens-button {
     min-width: 0;
-    height: 30px;
-    margin: 0 4px 4px 0;
-    padding: 0 7px;
-    font-size: 13px;
+    flex-grow: 1;
+    flex-shrink: 1;
+    height: 28px;
+    margin: 0 3px 0 0;
+    padding: 0 3px;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lens-button:last-child {
+    margin-right: 0;
 }
 
 .lens-legend {
@@ -3075,7 +3098,8 @@
     opacity: 0.75;
 }
 
-/* an icon in front of a button's label (UiIcons.Decorate: Functions, Behaviors) */
+/* an icon in front of a button's label (UiIcons.Decorate: Functions, Behaviors; placed just
+   before the centred label, UiIcons.CentreWithLabel) */
 .button-icon {
     width: 26px;
     height: 26px;

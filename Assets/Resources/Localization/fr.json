@@ -45319,6 +45319,18 @@
   {
    "k": "Animals with it ({0} species)",
    "v": "Animaux qui l'ont ({0} espèces)"
+  },
+  {
+   "k": "Terrain",
+   "v": "Terrain"
+  },
+  {
+   "k": "Upkeep@@map filter",
+   "v": "Coût"
+  },
+  {
+   "k": "Food@@map filter",
+   "v": "Vivres"
   }
  ]
 }

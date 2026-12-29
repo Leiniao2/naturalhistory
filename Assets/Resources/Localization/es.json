@@ -45227,6 +45227,18 @@
   {
    "k": "Animals with it ({0} species)",
    "v": "Animales que lo tienen ({0} especies)"
+  },
+  {
+   "k": "Terrain",
+   "v": "Terreno"
+  },
+  {
+   "k": "Landforms@@map filter",
+   "v": "Relieve"
+  },
+  {
+   "k": "Upkeep@@map filter",
+   "v": "Coste"
   }
  ]
 }

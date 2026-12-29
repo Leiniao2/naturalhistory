@@ -21,6 +21,7 @@ namespace NaturalHistory.UI
 
         private readonly VisualElement map;
         private readonly VisualElement view;     // the camera frame, drawn over the map
+        private readonly VisualElement[] besideRows; // the filters above it and the layer switch below: as wide as the map
         private Texture2D texture;
         private bool dirty = true;
         private bool dragging;
@@ -42,6 +43,7 @@ namespace NaturalHistory.UI
         {
             map = root.Q("minimap");
             if (map == null) return;
+            besideRows = new[] { root.Q("lens-switch"), root.Q("layer-switch") };
 
             view = new VisualElement { pickingMode = PickingMode.Ignore };
             view.AddToClassList("minimap-view");
@@ -169,6 +171,7 @@ namespace NaturalHistory.UI
                 float scale = Mathf.Min(MaxWidth / w, MaxHeight / h);
                 map.style.width  = w * scale;
                 map.style.height = h * scale;
+                foreach (var row in besideRows) if (row != null) row.style.width = w * scale; // their buttons share it, in any language
                 map.style.backgroundImage = new StyleBackground(texture);
                 viewValid = false; // the frame is in this texture's pixels
             }

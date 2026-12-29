@@ -7,8 +7,13 @@ namespace NaturalHistory.Core
     // Game text translation. The English text is the key: everything shown on screen goes through
     // Loc.T("End Turn") or Loc.F("Turn {0}", turn), and data names too (Loc.T(age.displayName)).
     // Translations live in Resources/Localization/<code>.json; text missing there stays English.
+    // "Upkeep@@map filter": the same English word in a place that needs its own wording in some
+    // languages (a short one for the map filters' buttons): that entry if the language has one,
+    // else the word's own translation; English shows the word.
     public static class Loc
     {
+        public const string Context = "@@";
+
         public static readonly (string code, string name)[] Languages =
         {
             ("en", "English"),
@@ -40,6 +45,8 @@ namespace NaturalHistory.Core
             if (string.IsNullOrEmpty(english)) return english;
             EnsureLoaded();
             if (table != null && table.TryGetValue(english, out var text) && !string.IsNullOrEmpty(text)) return text;
+            int context = english.IndexOf(Context, StringComparison.Ordinal);
+            if (context > 0) return T(english.Substring(0, context)); // no wording of its own here: the word's
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             LocAudit.Miss(english, current);
 #endif
