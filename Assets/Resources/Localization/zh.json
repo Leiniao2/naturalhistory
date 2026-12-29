@@ -47591,6 +47591,202 @@
   {
    "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
    "v": "酸能腐蚀石灰质外壳，重击能击碎玻璃质护甲，高温能煮熟几丁质，回声与电感能在墨云中找到猎物。"
+  },
+  {
+   "k": "Serrated teeth",
+   "v": "锯齿利牙"
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks deal a quarter more damage (shearing).",
+   "v": "锯齿状的牙齿能切开血肉：攻击造成的伤害提高25%（剪切）。"
+  },
+  {
+   "k": "Talons",
+   "v": "利爪"
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks deal a quarter more damage (piercing).",
+   "v": "用锋利的爪子或镰刀状爪抓握并刺戳：攻击造成的伤害提高25%（穿刺）。"
+  },
+  {
+   "k": "Spear bill",
+   "v": "矛喙"
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks deal a quarter more damage (piercing).",
+   "v": "用匕首般的喙或长剑般的吻刺戳：攻击造成的伤害提高25%（穿刺）。"
+  },
+  {
+   "k": "Gores with long tusks: its attacks deal a quarter more damage (piercing).",
+   "v": "用长长的獠牙挑刺：攻击造成的伤害提高25%（穿刺）。"
+  },
+  {
+   "k": "Acid saliva",
+   "v": "酸性唾液"
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks deal 30% more damage (acid), far more against lime shells.",
+   "v": "钻入前先用酸性唾液软化外壳和血肉：攻击造成的伤害提高30%（酸），对石灰质外壳效果更强。"
+  },
+  {
+   "k": "Stunning clicks",
+   "v": "震晕声脉冲"
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn (sound).",
+   "v": "用集中的声脉冲轰击猎物：被击中但未被击杀的族群会被击晕，下回合行动减半（声）。"
+  },
+  {
+   "k": "Grasping arms",
+   "v": "缠握腕足"
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn (entangling).",
+   "v": "用带吸盘或钩子的腕足和触手抓住猎物：被击中但未被击杀的族群会被缠住，下回合行动减半（缠绕）。"
+  },
+  {
+   "k": "Hypnotic display",
+   "v": "催眠变色"
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn (mind).",
+   "v": "让一道道色带在身上流动以迷惑猎物：被击中但未被击杀的族群下回合行动减半（精神）。"
+  },
+  {
+   "k": "Spring-loaded club",
+   "v": "弹射锤击"
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks deal half again as much damage (blunt force).",
+   "v": "用弹簧般蓄力的锤节猛击，快如子弹：攻击造成的伤害提高50%（击打）。"
+  },
+  {
+   "k": "Powerful kick",
+   "v": "强力踢击"
+  },
+  {
+   "k": "Kicks out hard at whatever attacks it: its counterattacks deal half again as much damage (blunt force).",
+   "v": "狠狠踢向攻击它的任何对手：反击造成的伤害提高50%（击打）。"
+  },
+  {
+   "k": "Thick hide",
+   "v": "厚皮"
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it: it takes 15% less damage.",
+   "v": "厚达数厘米、几乎没有感觉的皮：受到的伤害减少15%。"
+  },
+  {
+   "k": "Bony armour",
+   "v": "骨质甲片"
+  },
+  {
+   "k": "Bony plates and scutes set in its skin: it takes 20% less damage.",
+   "v": "嵌在皮肤里的骨板和鳞甲：受到的伤害减少20%。"
+  },
+  {
+   "k": "Iron mail",
+   "v": "铁鳞甲"
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron: it takes 30% less damage.",
+   "v": "足部覆盖着硫化铁鳞片，是唯一以铁为甲的动物：受到的伤害减少30%。"
+  },
+  {
+   "k": "Heavy exoskeleton",
+   "v": "厚重外骨骼"
+  },
+  {
+   "k": "A thick, hardened outer skeleton: it takes 15% less damage.",
+   "v": "厚实坚硬的外骨骼：受到的伤害减少15%。"
+  },
+  {
+   "k": "Thick coat",
+   "v": "厚毛皮"
+  },
+  {
+   "k": "A deep, shaggy coat against the cold: it takes 15% less damage.",
+   "v": "浓密蓬松、抵御严寒的毛皮：受到的伤害减少15%。"
+  },
+  {
+   "k": "Venom resistance",
+   "v": "抗毒"
+  },
+  {
+   "k": "Shrugs off venom and toxins, from cobra bites to rotten meat: poison has no effect on it.",
+   "v": "从眼镜蛇咬伤到腐肉，对毒液和毒素都满不在乎：毒对它无效。"
+  },
+  {
+   "k": "Venomous spines",
+   "v": "毒棘"
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it takes back a quarter of the damage it deals and is poisoned (poison).",
+   "v": "它的棘刺带毒：攻击它的一方会受到其所造成伤害的四分之一反伤，并且中毒（毒）。"
+  },
+  {
+   "k": "Urticating hairs",
+   "v": "螫毛"
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn (poison).",
+   "v": "把带倒钩、令人瘙痒的毛弹进攻击者眼中：攻击它的一方下回合行动减半（毒）。"
+  },
+  {
+   "k": "Colony defence",
+   "v": "群体防御"
+  },
+  {
+   "k": "The whole colony turns out against an intruder: whatever attacks it takes back 30% of the damage it deals (mass attack).",
+   "v": "整个群体一齐出动对抗入侵者：攻击它的一方会受到其所造成伤害的30%反伤（群攻）。"
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, whatever attacks it takes back a quarter of the damage it deals (mass attack).",
+   "v": "群起围攻攻击者：有另一个己方（野生则为同物种）族群与其相邻时，攻击它的一方会受到其所造成伤害的四分之一反伤（群攻）。"
+  },
+  {
+   "k": "Warning colours",
+   "v": "警戒色"
+  },
+  {
+   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
+   "v": "警告自己不好吃的鲜艳颜色：每回合第一个扑向它的掠食者会知难而退（精神：钝感的掠食者不受影响）。"
+  },
+  {
+   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
+   "v": "伪装成别的东西——有毒的动物、一朵花或一根树枝：每回合第一个扑向它的掠食者会被骗过（精神）。"
+  },
+  {
+   "k": "Eyespots",
+   "v": "眼斑"
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
+   "v": "向攻击者亮出眼斑或惊人的色彩：它们的攻击造成的伤害减少30%（精神）。"
+  },
+  {
+   "k": "Roar",
+   "v": "咆哮"
+  },
+  {
+   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
+   "v": "对攻击者咆哮怒吼：它们的攻击造成的伤害减少20%（声）。"
+  },
+  {
+   "k": "Silt cloud",
+   "v": "扬沙遁走"
+  },
+  {
+   "k": "Kicks up a cloud of sand or mud and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is clouded until the end of the next turn. Echolocation and electric sense find it all the same.",
+   "v": "搅起一团沙或泥并趁机溜走：被攻击时改为逃到一个空的相邻格（每回合一次），离开的格子直到下回合结束都被遮蔽。回声定位和电感仍能找到它。"
+  },
+  {
+   "k": "{0} went for the {1}, but its {2} put it off",
+   "v": "{0}扑向{1}，但被它的{2}劝退了"
+  },
+  {
+   "k": "the {0}: {1}",
+   "v": "{0}：{1}"
   }
  ]
 }

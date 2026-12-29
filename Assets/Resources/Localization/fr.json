@@ -44095,6 +44095,202 @@
   {
    "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
    "v": "L'acide ronge les coquilles calcaires, un coup brise les armures vitreuses, la chaleur cuit la chitine, et les échos et le sens électrique trouvent leur proie dans l'encre."
+  },
+  {
+   "k": "Serrated teeth",
+   "v": "Dents en scie"
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks deal a quarter more damage (shearing).",
+   "v": "Des dents en dents de scie qui tranchent la chair : ses attaques infligent un quart de dégâts en plus (tranchant)."
+  },
+  {
+   "k": "Talons",
+   "v": "Serres"
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks deal a quarter more damage (piercing).",
+   "v": "Saisit et transperce avec des serres acérées ou des griffes en faucille : ses attaques infligent un quart de dégâts en plus (perforant)."
+  },
+  {
+   "k": "Spear bill",
+   "v": "Bec-lance"
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks deal a quarter more damage (piercing).",
+   "v": "Transperce d'un bec en poignard ou d'un rostre en épée : ses attaques infligent un quart de dégâts en plus (perforant)."
+  },
+  {
+   "k": "Gores with long tusks: its attacks deal a quarter more damage (piercing).",
+   "v": "Embroche de ses longues défenses : ses attaques infligent un quart de dégâts en plus (perforant)."
+  },
+  {
+   "k": "Acid saliva",
+   "v": "Salive acide"
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks deal 30% more damage (acid), far more against lime shells.",
+   "v": "Ramollit coquilles et chair avec une salive acide avant de percer : ses attaques infligent 30 % de dégâts en plus (acide), bien plus contre les coquilles calcaires."
+  },
+  {
+   "k": "Stunning clicks",
+   "v": "Clics étourdissants"
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn (sound).",
+   "v": "Bombarde sa proie de salves sonores concentrées : un groupe touché mais pas tué est étourdi et n'a que la moitié de ses actions au tour suivant (son)."
+  },
+  {
+   "k": "Grasping arms",
+   "v": "Bras préhensiles"
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn (entangling).",
+   "v": "Saisit ses proies avec des bras et tentacules à ventouses ou à crochets : un groupe touché mais pas tué est immobilisé et n'a que la moitié de ses actions au tour suivant (entrave)."
+  },
+  {
+   "k": "Hypnotic display",
+   "v": "Parade hypnotique"
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn (mind).",
+   "v": "Fait onduler des bandes de couleur sur son corps pour hypnotiser sa proie : un groupe touché mais pas tué n'a que la moitié de ses actions au tour suivant (esprit)."
+  },
+  {
+   "k": "Spring-loaded club",
+   "v": "Massue à ressort"
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks deal half again as much damage (blunt force).",
+   "v": "Frappe avec une massue à ressort aussi rapide qu'une balle : ses attaques infligent moitié plus de dégâts (contondant)."
+  },
+  {
+   "k": "Powerful kick",
+   "v": "Ruade puissante"
+  },
+  {
+   "k": "Kicks out hard at whatever attacks it: its counterattacks deal half again as much damage (blunt force).",
+   "v": "Rue violemment contre quiconque l'attaque : ses contre-attaques infligent moitié plus de dégâts (contondant)."
+  },
+  {
+   "k": "Thick hide",
+   "v": "Cuir épais"
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it: it takes 15% less damage.",
+   "v": "Une peau épaisse de plusieurs centimètres, peu sensible : il subit 15 % de dégâts en moins."
+  },
+  {
+   "k": "Bony armour",
+   "v": "Armure osseuse"
+  },
+  {
+   "k": "Bony plates and scutes set in its skin: it takes 20% less damage.",
+   "v": "Des plaques et écussons osseux dans la peau : il subit 20 % de dégâts en moins."
+  },
+  {
+   "k": "Iron mail",
+   "v": "Cotte de fer"
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron: it takes 30% less damage.",
+   "v": "Son pied est couvert d'écailles de sulfure de fer, seul animal cuirassé de fer : il subit 30 % de dégâts en moins."
+  },
+  {
+   "k": "Heavy exoskeleton",
+   "v": "Exosquelette lourd"
+  },
+  {
+   "k": "A thick, hardened outer skeleton: it takes 15% less damage.",
+   "v": "Un squelette externe épais et durci : il subit 15 % de dégâts en moins."
+  },
+  {
+   "k": "Thick coat",
+   "v": "Pelage épais"
+  },
+  {
+   "k": "A deep, shaggy coat against the cold: it takes 15% less damage.",
+   "v": "Une fourrure profonde et hirsute contre le froid : il subit 15 % de dégâts en moins."
+  },
+  {
+   "k": "Venom resistance",
+   "v": "Résistance au venin"
+  },
+  {
+   "k": "Shrugs off venom and toxins, from cobra bites to rotten meat: poison has no effect on it.",
+   "v": "Ne craint ni venins ni toxines, de la morsure de cobra à la viande avariée : le poison est sans effet sur lui."
+  },
+  {
+   "k": "Venomous spines",
+   "v": "Épines venimeuses"
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it takes back a quarter of the damage it deals and is poisoned (poison).",
+   "v": "Ses épines portent du venin : quiconque l'attaque subit en retour un quart des dégâts qu'il inflige et est empoisonné (poison)."
+  },
+  {
+   "k": "Urticating hairs",
+   "v": "Poils urticants"
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn (poison).",
+   "v": "Projette des poils barbelés et irritants dans les yeux de son attaquant : quiconque l'attaque n'a que la moitié de ses actions au tour suivant (poison)."
+  },
+  {
+   "k": "Colony defence",
+   "v": "Défense de la colonie"
+  },
+  {
+   "k": "The whole colony turns out against an intruder: whatever attacks it takes back 30% of the damage it deals (mass attack).",
+   "v": "Toute la colonie se dresse contre un intrus : quiconque l'attaque subit en retour 30 % des dégâts qu'il inflige (nombre)."
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, whatever attacks it takes back a quarter of the damage it deals (mass attack).",
+   "v": "Fait front commun contre les attaquants : si un autre groupe de son camp (ou de son espèce, s'il est sauvage) est à côté, quiconque l'attaque subit en retour un quart des dégâts qu'il inflige (nombre)."
+  },
+  {
+   "k": "Warning colours",
+   "v": "Couleurs d'avertissement"
+  },
+  {
+   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
+   "v": "Des couleurs vives qui avertissent qu'il est dangereux à manger : le premier prédateur à s'en prendre à lui dans un tour y renonce (esprit : les prédateurs insensibles ne sont pas dissuadés)."
+  },
+  {
+   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
+   "v": "Se fait passer pour autre chose, un animal venimeux, une fleur ou une brindille : le premier prédateur à s'en prendre à lui dans un tour est dupé (esprit)."
+  },
+  {
+   "k": "Eyespots",
+   "v": "Ocelles"
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
+   "v": "Exhibe des ocelles ou des couleurs saisissantes face à ses attaquants : leurs coups infligent 30 % de dégâts en moins (esprit)."
+  },
+  {
+   "k": "Roar",
+   "v": "Rugissement"
+  },
+  {
+   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
+   "v": "Rugit et beugle face à ses attaquants : leurs coups infligent 20 % de dégâts en moins (son)."
+  },
+  {
+   "k": "Silt cloud",
+   "v": "Nuage de vase"
+  },
+  {
+   "k": "Kicks up a cloud of sand or mud and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is clouded until the end of the next turn. Echolocation and electric sense find it all the same.",
+   "v": "Soulève un nuage de sable ou de vase et s'éclipse : quand il est attaqué, il s'échappe à la place vers une case voisine libre (une fois par tour), et la case qu'il quitte reste troublée jusqu'à la fin du tour suivant. L'écholocation et le sens électrique le trouvent quand même."
+  },
+  {
+   "k": "{0} went for the {1}, but its {2} put it off",
+   "v": "{0} s'en est pris à {1}, mais a renoncé ({2})"
+  },
+  {
+   "k": "the {0}: {1}",
+   "v": "le {0} : {1}"
   }
  ]
 }

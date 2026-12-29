@@ -78,7 +78,8 @@
     "Knifefish"
    ],
    "species": [
-    "titanonarke_molini"
+    "titanonarke_molini",
+    "malapterurus_electricus"
    ],
    "unlockFunctions": [
     "electric_organs"
@@ -111,7 +112,9 @@
     "Squid",
     "Octopus"
    ],
-   "species": [],
+   "species": [
+    "aplysia_californica"
+   ],
    "unlockFunctions": [
     "ink_cloud"
    ],
@@ -154,7 +157,12 @@
     "dicranurus_monstrosus",
     "walliserops_trifurcatus",
     "boedaspis_ensifer",
-    "hystrix_cristata"
+    "hystrix_cristata",
+    "diadema_antillarum",
+    "acanthaster_planci",
+    "phrynosoma_cornutum",
+    "ouroborus_cataphractus",
+    "arothron_hispidus"
    ],
    "unlockBehaviors": [],
    "type": "spines"
@@ -307,7 +315,9 @@
     "Toothed whale",
     "Oceanic dolphin"
    ],
-   "species": [],
+   "species": [
+    "tenrec_ecaudatus"
+   ],
    "type": "sonar"
   },
   {
@@ -326,7 +336,10 @@
     "Xenacanth shark",
     "Ray",
     "Chimaera",
-    "Lungfish"
+    "Lungfish",
+    "Monotreme",
+    "Catfish",
+    "Coelacanth"
    ],
    "species": [
     "platypus",
@@ -410,7 +423,14 @@
     "Nautiloid cephalopod",
     "Ammonoid",
     "Abalone",
-    "Giant clam"
+    "Giant clam",
+    "Oyster",
+    "Scallop",
+    "Mussel",
+    "Freshwater mussel",
+    "Heterodont clam",
+    "Pteriomorph bivalve",
+    "Pearl oyster"
    ],
    "species": [
     "proganochelys_quenstedti",
@@ -674,7 +694,8 @@
    ],
    "species": [
     "delphinus_delphis",
-    "woolly_mammoth"
+    "woolly_mammoth",
+    "ursus_maritimus"
    ],
    "unlockBehaviors": [],
    "type": "blubber"
@@ -721,7 +742,9 @@
     "Early beetle",
     "Harvestman"
    ],
-   "species": [],
+   "species": [
+    "didelphis_marsupialis"
+   ],
    "unlockBehaviors": [],
    "type": "mind"
   },
@@ -770,13 +793,422 @@
     "Dinoflagellate",
     "Siphonophore",
     "Vampyropod",
-    "Jellyfish"
+    "Jellyfish",
+    "Squid",
+    "Krill"
    ],
    "species": [
-    "photinus_carolinus"
+    "photinus_carolinus",
+    "enypniastes_eximia",
+    "arachnocampa_luminosa"
    ],
    "unlockBehaviors": [],
    "type": "light"
+  },
+  {
+   "id": "serrated_teeth",
+   "name": "Serrated teeth",
+   "description": "Saw-edged teeth that slice through flesh: its attacks deal a quarter more damage (shearing).",
+   "type": "shear",
+   "groups": [
+    "Mackerel shark",
+    "Gorgonopsian therapsid",
+    "Sabre-toothed cat"
+   ],
+   "species": [
+    "tyrannosaurus_rex",
+    "allosaurus_fragilis",
+    "giganotosaurus_carolinii",
+    "carnotaurus_sastrei",
+    "ceratosaurus_nasicornis",
+    "tarbosaurus_bataar",
+    "torvosaurus_tanneri",
+    "majungasaurus_crenatissimus",
+    "megalosaurus_bucklandii",
+    "yutyrannus_huali",
+    "dilophosaurus_wetherilli",
+    "coelophysis_bauri",
+    "liliensternus_liliensterni",
+    "guanlong_wucaii",
+    "varanus_komodoensis",
+    "varanus_priscus"
+   ],
+   "hit": 0.25
+  },
+  {
+   "id": "talons",
+   "name": "Talons",
+   "description": "Grips and stabs with sharp talons or sickle claws: its attacks deal a quarter more damage (piercing).",
+   "type": "pierce",
+   "groups": [
+    "Eagle",
+    "Sea eagle",
+    "Owl",
+    "Falcon",
+    "Secretarybird"
+   ],
+   "species": [
+    "velociraptor_mongoliensis",
+    "deinonychus_antirrhopus",
+    "utahraptor_ostrommaysi",
+    "microraptor_gui"
+   ],
+   "hit": 0.25
+  },
+  {
+   "id": "spear_bill",
+   "name": "Spear bill",
+   "description": "Stabs with a dagger of a bill or sword: its attacks deal a quarter more damage (piercing).",
+   "type": "pierce",
+   "groups": [
+    "Pelagornithid"
+   ],
+   "species": [
+    "xiphias_gladius",
+    "common_kingfisher",
+    "balaeniceps_rex"
+   ],
+   "hit": 0.25
+  },
+  {
+   "id": "tusks",
+   "name": "Tusks",
+   "description": "Gores with long tusks: its attacks deal a quarter more damage (piercing).",
+   "type": "pierce",
+   "groups": [
+    "Proboscidean",
+    "Hippopotamid",
+    "Dicynodont therapsid"
+   ],
+   "species": [
+    "odobenus_rosmarus",
+    "odobenocetops_peruvianus",
+    "kubanochoerus_gigas"
+   ],
+   "hit": 0.25
+  },
+  {
+   "id": "acid_saliva",
+   "name": "Acid saliva",
+   "description": "Softens shells and flesh with acid saliva before it bores in: its attacks deal 30% more damage (acid), far more against lime shells.",
+   "type": "acid",
+   "groups": [],
+   "species": [
+    "bolinus_brandaris",
+    "ecphora_gardnerae",
+    "enteroctopus_dofleini"
+   ],
+   "hit": 0.3
+  },
+  {
+   "id": "stunning_clicks",
+   "name": "Stunning clicks",
+   "description": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn (sound).",
+   "type": "sound",
+   "groups": [],
+   "species": [
+    "physeter_macrocephalus",
+    "zygophyseter_varolai",
+    "livyatan_melvillei",
+    "alpheus_heterochaelis"
+   ],
+   "onHit": "hold"
+  },
+  {
+   "id": "grasping_arms",
+   "name": "Grasping arms",
+   "description": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn (entangling).",
+   "type": "entangle",
+   "groups": [
+    "Octopus",
+    "Squid",
+    "Cuttlefish",
+    "Belemnite"
+   ],
+   "species": [],
+   "onHit": "hold"
+  },
+  {
+   "id": "hypnotic_display",
+   "name": "Hypnotic display",
+   "description": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn (mind).",
+   "type": "mind",
+   "groups": [
+    "Cuttlefish"
+   ],
+   "species": [],
+   "onHit": "hold"
+  },
+  {
+   "id": "club_strike",
+   "name": "Spring-loaded club",
+   "description": "Smashes with a spring-loaded club as fast as a bullet: its attacks deal half again as much damage (blunt force).",
+   "type": "strike",
+   "groups": [
+    "Mantis shrimp"
+   ],
+   "species": [],
+   "hit": 0.5
+  },
+  {
+   "id": "powerful_kick",
+   "name": "Powerful kick",
+   "description": "Kicks out hard at whatever attacks it: its counterattacks deal half again as much damage (blunt force).",
+   "type": "strike",
+   "groups": [
+    "Ostrich",
+    "Cassowary",
+    "Emu",
+    "Rhea",
+    "Moa",
+    "Elephant bird",
+    "Dromornithid",
+    "Terror bird",
+    "Equid",
+    "Giraffid",
+    "Secretarybird"
+   ],
+   "species": [
+    "red_kangaroo"
+   ],
+   "counter": 0.5
+  },
+  {
+   "id": "thick_hide",
+   "name": "Thick hide",
+   "description": "A hide several centimetres thick, with little feeling in it: it takes 15% less damage.",
+   "type": "numb",
+   "groups": [
+    "Rhinocerotoid",
+    "Proboscidean",
+    "Hippopotamid",
+    "Brontothere",
+    "Sauropod dinosaur"
+   ],
+   "species": [],
+   "guard": 0.15
+  },
+  {
+   "id": "bony_armour",
+   "name": "Bony armour",
+   "description": "Bony plates and scutes set in its skin: it takes 20% less damage.",
+   "type": "calcium",
+   "groups": [
+    "Ankylosaur",
+    "Glyptodont",
+    "Armadillo",
+    "Crocodilian",
+    "Crocodyliform",
+    "Placoderm",
+    "Aetosaur",
+    "Pareiasaur",
+    "Stegosaur",
+    "Thyreophoran dinosaur",
+    "Placodont",
+    "Galeaspid",
+    "Gar"
+   ],
+   "species": [
+    "hypostomus_plecostomus",
+    "saltasaurus_loricatus"
+   ],
+   "guard": 0.2
+  },
+  {
+   "id": "iron_mail",
+   "name": "Iron mail",
+   "description": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron: it takes 30% less damage.",
+   "type": "calcium",
+   "groups": [],
+   "species": [
+    "chrysomallon_squamiferum"
+   ],
+   "guard": 0.3
+  },
+  {
+   "id": "heavy_exoskeleton",
+   "name": "Heavy exoskeleton",
+   "description": "A thick, hardened outer skeleton: it takes 15% less damage.",
+   "type": "chitin",
+   "groups": [
+    "Beetle",
+    "Crab",
+    "True crab",
+    "King crab",
+    "Spiny lobster",
+    "Lobster",
+    "Horseshoe crab"
+   ],
+   "species": [],
+   "guard": 0.15
+  },
+  {
+   "id": "thick_coat",
+   "name": "Thick coat",
+   "description": "A deep, shaggy coat against the cold: it takes 15% less damage.",
+   "type": "hair",
+   "groups": [],
+   "species": [
+    "woolly_mammoth",
+    "coelodonta_antiquitatis",
+    "ursus_maritimus",
+    "ovis_canadensis",
+    "bison_priscus",
+    "gulo_gulo",
+    "arctodus_simus"
+   ],
+   "guard": 0.15
+  },
+  {
+   "id": "venom_resistance",
+   "name": "Venom resistance",
+   "description": "Shrugs off venom and toxins, from cobra bites to rotten meat: poison has no effect on it.",
+   "type": "toxic",
+   "groups": [
+    "Old World vulture",
+    "New World vulture"
+   ],
+   "species": [
+    "mellivora_capensis",
+    "didelphis_marsupialis"
+   ]
+  },
+  {
+   "id": "venomous_spines",
+   "name": "Venomous spines",
+   "description": "Its spines carry venom: whatever attacks it takes back a quarter of the damage it deals and is poisoned (poison).",
+   "type": "poison",
+   "groups": [],
+   "species": [
+    "pterois_volitans",
+    "synanceia_verrucosa",
+    "acanthaster_planci"
+   ],
+   "back": 0.25,
+   "onTouch": "poison"
+  },
+  {
+   "id": "urticating_hairs",
+   "name": "Urticating hairs",
+   "description": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn (poison).",
+   "type": "poison",
+   "groups": [
+    "Tarantula",
+    "Mygalomorph spider"
+   ],
+   "species": [],
+   "onTouch": "hold"
+  },
+  {
+   "id": "colony_defence",
+   "name": "Colony defence",
+   "description": "The whole colony turns out against an intruder: whatever attacks it takes back 30% of the damage it deals (mass attack).",
+   "type": "swarm",
+   "groups": [
+    "Bee",
+    "Social wasp",
+    "Termite",
+    "Ant"
+   ],
+   "species": [],
+   "back": 0.3
+  },
+  {
+   "id": "mobbing",
+   "name": "Mobbing",
+   "description": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, whatever attacks it takes back a quarter of the damage it deals (mass attack).",
+   "type": "swarm",
+   "groups": [],
+   "species": [
+    "corvus_corax",
+    "olive_baboon",
+    "mandrillus_sphinx",
+    "macaca_fuscata",
+    "equus_quagga",
+    "bison_priscus"
+   ],
+   "back": 0.25,
+   "withFriend": true
+  },
+  {
+   "id": "warning_colours",
+   "name": "Warning colours",
+   "description": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
+   "type": "mind",
+   "groups": [
+    "Poison dart frog"
+   ],
+   "species": [
+    "micrurus_fulvius",
+    "seven_spot_ladybird",
+    "monarch_butterfly",
+    "salamandra_salamandra",
+    "hexabranchus_sanguineus",
+    "hapalochlaena_lunulata",
+    "metasepia_pfefferi",
+    "pterois_volitans",
+    "heloderma_suspectum",
+    "vespa_mandarinia",
+    "glaucus_atlanticus",
+    "synchiropus_splendidus"
+   ],
+   "deter": true
+  },
+  {
+   "id": "mimicry",
+   "name": "Mimicry",
+   "description": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
+   "type": "mind",
+   "groups": [
+    "Stick insect"
+   ],
+   "species": [
+    "thaumoctopus_mimicus",
+    "hymenopus_coronatus"
+   ],
+   "deter": true
+  },
+  {
+   "id": "eyespots",
+   "name": "Eyespots",
+   "description": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
+   "type": "mind",
+   "groups": [],
+   "species": [
+    "attacus_atlas",
+    "morpho_menelaus",
+    "prodryas_persephone",
+    "pavo_cristatus",
+    "red_eyed_tree_frog"
+   ],
+   "guard": 0.3
+  },
+  {
+   "id": "roar",
+   "name": "Roar",
+   "description": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
+   "type": "sound",
+   "groups": [
+    "Big cat"
+   ],
+   "species": [
+    "gorilla_gorilla",
+    "hippopotamus_amphibius",
+    "american_alligator"
+   ],
+   "guard": 0.2
+  },
+  {
+   "id": "silt_cloud",
+   "name": "Silt cloud",
+   "description": "Kicks up a cloud of sand or mud and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is clouded until the end of the next turn. Echolocation and electric sense find it all the same.",
+   "type": "smoke",
+   "groups": [
+    "Flatfish"
+   ],
+   "species": [
+    "spathobatis_bugesiacus"
+   ]
   }
  ]
 }

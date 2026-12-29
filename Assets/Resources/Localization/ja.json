@@ -47427,6 +47427,202 @@
   {
    "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
    "v": "酸は石灰の殻を溶かし、打撃はガラス質の装甲を砕き、熱はキチンを煮え立たせ、反響と電気感覚は墨の中でも獲物を見つける。"
+  },
+  {
+   "k": "Serrated teeth",
+   "v": "鋸歯"
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks deal a quarter more damage (shearing).",
+   "v": "肉を切り裂くのこぎり状の歯：攻撃のダメージが25%増加（切断）。"
+  },
+  {
+   "k": "Talons",
+   "v": "鉤爪"
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks deal a quarter more damage (piercing).",
+   "v": "鋭い鉤爪や鎌状の爪でつかみ、突き刺す：攻撃のダメージが25%増加（刺突）。"
+  },
+  {
+   "k": "Spear bill",
+   "v": "槍のくちばし"
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks deal a quarter more damage (piercing).",
+   "v": "短剣のようなくちばしや剣で突き刺す：攻撃のダメージが25%増加（刺突）。"
+  },
+  {
+   "k": "Gores with long tusks: its attacks deal a quarter more damage (piercing).",
+   "v": "長い牙で突き上げる：攻撃のダメージが25%増加（刺突）。"
+  },
+  {
+   "k": "Acid saliva",
+   "v": "酸性の唾液"
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks deal 30% more damage (acid), far more against lime shells.",
+   "v": "穴をあける前に酸性の唾液で殻や肉を柔らかくする：攻撃のダメージが30%増加（酸）、石灰の殻にはさらに大きい。"
+  },
+  {
+   "k": "Stunning clicks",
+   "v": "気絶クリック音"
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn (sound).",
+   "v": "集束させた音の衝撃を獲物に浴びせる：攻撃して倒せなかったグループは気絶し、次のターンの行動が半分になる（音）。"
+  },
+  {
+   "k": "Grasping arms",
+   "v": "捕らえる腕"
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn (entangling).",
+   "v": "吸盤やかぎのある腕と触手で獲物をつかむ：攻撃して倒せなかったグループは拘束され、次のターンの行動が半分になる（拘束）。"
+  },
+  {
+   "k": "Hypnotic display",
+   "v": "催眠の体色"
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn (mind).",
+   "v": "体に色の帯を波打たせて獲物を惑わす：攻撃して倒せなかったグループは次のターンの行動が半分になる（精神）。"
+  },
+  {
+   "k": "Spring-loaded club",
+   "v": "バネ式ハンマー"
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks deal half again as much damage (blunt force).",
+   "v": "弾丸ほどの速さのバネ仕掛けのハンマーで打ち砕く：攻撃のダメージが1.5倍（打撃）。"
+  },
+  {
+   "k": "Powerful kick",
+   "v": "強烈な蹴り"
+  },
+  {
+   "k": "Kicks out hard at whatever attacks it: its counterattacks deal half again as much damage (blunt force).",
+   "v": "攻撃してきた相手を力いっぱい蹴り返す：反撃のダメージが1.5倍（打撃）。"
+  },
+  {
+   "k": "Thick hide",
+   "v": "厚い皮膚"
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it: it takes 15% less damage.",
+   "v": "厚さ数センチで、ほとんど痛みを感じない皮膚：受けるダメージが15%減少。"
+  },
+  {
+   "k": "Bony armour",
+   "v": "骨の装甲"
+  },
+  {
+   "k": "Bony plates and scutes set in its skin: it takes 20% less damage.",
+   "v": "皮膚に埋め込まれた骨板と鱗板：受けるダメージが20%減少。"
+  },
+  {
+   "k": "Iron mail",
+   "v": "鉄の鎧"
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron: it takes 30% less damage.",
+   "v": "足が硫化鉄のうろこに覆われた、鉄で武装した唯一の動物：受けるダメージが30%減少。"
+  },
+  {
+   "k": "Heavy exoskeleton",
+   "v": "重厚な外骨格"
+  },
+  {
+   "k": "A thick, hardened outer skeleton: it takes 15% less damage.",
+   "v": "分厚く硬い外骨格：受けるダメージが15%減少。"
+  },
+  {
+   "k": "Thick coat",
+   "v": "厚い毛皮"
+  },
+  {
+   "k": "A deep, shaggy coat against the cold: it takes 15% less damage.",
+   "v": "寒さに備えた深く長い毛皮：受けるダメージが15%減少。"
+  },
+  {
+   "k": "Venom resistance",
+   "v": "毒耐性"
+  },
+  {
+   "k": "Shrugs off venom and toxins, from cobra bites to rotten meat: poison has no effect on it.",
+   "v": "コブラの咬傷から腐肉まで、毒液や毒素をものともしない：毒が効かない。"
+  },
+  {
+   "k": "Venomous spines",
+   "v": "毒のとげ"
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it takes back a quarter of the damage it deals and is poisoned (poison).",
+   "v": "とげに毒がある：攻撃した相手は与えたダメージの4分の1を受け返し、毒状態になる（毒）。"
+  },
+  {
+   "k": "Urticating hairs",
+   "v": "刺毛"
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn (poison).",
+   "v": "かえしのあるかゆい毛を攻撃者の目にはじき飛ばす：攻撃した相手は次のターンの行動が半分になる（毒）。"
+  },
+  {
+   "k": "Colony defence",
+   "v": "コロニー防衛"
+  },
+  {
+   "k": "The whole colony turns out against an intruder: whatever attacks it takes back 30% of the damage it deals (mass attack).",
+   "v": "コロニー全体で侵入者に立ち向かう：攻撃した相手は与えたダメージの30%を受け返す（群れ攻撃）。"
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, whatever attacks it takes back a quarter of the damage it deals (mass attack).",
+   "v": "攻撃者を集団で追い払う：味方（野生なら同種）の別のグループが隣にいると、攻撃した相手は与えたダメージの4分の1を受け返す（群れ攻撃）。"
+  },
+  {
+   "k": "Warning colours",
+   "v": "警告色"
+  },
+  {
+   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
+   "v": "食べると危険だと知らせる鮮やかな色：そのターンに最初に狙ってきた捕食者は思いとどまる（精神：鈍感な捕食者には効かない）。"
+  },
+  {
+   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
+   "v": "毒のある動物、花、小枝など別のものになりすます：そのターンに最初に狙ってきた捕食者はだまされる（精神）。"
+  },
+  {
+   "k": "Eyespots",
+   "v": "眼状紋"
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
+   "v": "攻撃者に眼状紋や驚かせる色を見せつける：相手の攻撃のダメージが30%減少（精神）。"
+  },
+  {
+   "k": "Roar",
+   "v": "咆哮"
+  },
+  {
+   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
+   "v": "攻撃者に向かって吠え、うなる：相手の攻撃のダメージが20%減少（音）。"
+  },
+  {
+   "k": "Silt cloud",
+   "v": "砂煙"
+  },
+  {
+   "k": "Kicks up a cloud of sand or mud and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is clouded until the end of the next turn. Echolocation and electric sense find it all the same.",
+   "v": "砂や泥を巻き上げてすり抜ける：攻撃されると代わりに空いている隣のマスへ逃れ（1ターンに1回）、元のマスは次のターン終了まで濁る。反響定位と電気感覚からは逃れられない。"
+  },
+  {
+   "k": "{0} went for the {1}, but its {2} put it off",
+   "v": "{0}は{1}を狙ったが、{2}にひるんだ"
+  },
+  {
+   "k": "the {0}: {1}",
+   "v": "{0}：{1}"
   }
  ]
 }

@@ -47387,6 +47387,202 @@
   {
    "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
    "v": "Кислота разъедает известковые раковины, удар разбивает стекловидный панцирь, жар заваривает хитин, а эхо и электрочувство находят добычу в чернилах."
+  },
+  {
+   "k": "Serrated teeth",
+   "v": "Зазубренные зубы"
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks deal a quarter more damage (shearing).",
+   "v": "Пилообразные зубы, рассекающие плоть: его атаки наносят на четверть больше урона (рассечение)."
+  },
+  {
+   "k": "Talons",
+   "v": "Когти"
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks deal a quarter more damage (piercing).",
+   "v": "Хватает и пронзает острыми или серповидными когтями: его атаки наносят на четверть больше урона (прокол)."
+  },
+  {
+   "k": "Spear bill",
+   "v": "Клюв-копьё"
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks deal a quarter more damage (piercing).",
+   "v": "Пронзает клювом-кинжалом или мечом: его атаки наносят на четверть больше урона (прокол)."
+  },
+  {
+   "k": "Gores with long tusks: its attacks deal a quarter more damage (piercing).",
+   "v": "Пронзает длинными бивнями: его атаки наносят на четверть больше урона (прокол)."
+  },
+  {
+   "k": "Acid saliva",
+   "v": "Кислотная слюна"
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks deal 30% more damage (acid), far more against lime shells.",
+   "v": "Размягчает раковины и плоть кислотной слюной, прежде чем вбуравиться: его атаки наносят на 30% больше урона (кислота), а по известковым раковинам — гораздо больше."
+  },
+  {
+   "k": "Stunning clicks",
+   "v": "Оглушающие щелчки"
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn (sound).",
+   "v": "Бьёт добычу направленными звуковыми импульсами: поражённая, но не убитая группа оглушается, и на следующем ходу у неё лишь половина действий (звук)."
+  },
+  {
+   "k": "Grasping arms",
+   "v": "Хватательные руки"
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn (entangling).",
+   "v": "Хватает добычу руками и щупальцами с присосками или крючьями: поражённая, но не убитая группа удерживается, и на следующем ходу у неё лишь половина действий (опутывание)."
+  },
+  {
+   "k": "Hypnotic display",
+   "v": "Гипнотическое мерцание"
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn (mind).",
+   "v": "Пускает по телу волны цветных полос, завораживая добычу: у поражённой, но не убитой группы на следующем ходу лишь половина действий (психика)."
+  },
+  {
+   "k": "Spring-loaded club",
+   "v": "Пружинная дубинка"
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks deal half again as much damage (blunt force).",
+   "v": "Бьёт пружинной дубинкой со скоростью пули: его атаки наносят в полтора раза больше урона (удар)."
+  },
+  {
+   "k": "Powerful kick",
+   "v": "Мощный удар ногой"
+  },
+  {
+   "k": "Kicks out hard at whatever attacks it: its counterattacks deal half again as much damage (blunt force).",
+   "v": "Сильно лягает любого нападающего: его контратаки наносят в полтора раза больше урона (удар)."
+  },
+  {
+   "k": "Thick hide",
+   "v": "Толстая шкура"
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it: it takes 15% less damage.",
+   "v": "Шкура толщиной в несколько сантиметров, почти без чувствительности: получает на 15% меньше урона."
+  },
+  {
+   "k": "Bony armour",
+   "v": "Костная броня"
+  },
+  {
+   "k": "Bony plates and scutes set in its skin: it takes 20% less damage.",
+   "v": "Костные пластины и щитки в коже: получает на 20% меньше урона."
+  },
+  {
+   "k": "Iron mail",
+   "v": "Железная кольчуга"
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron: it takes 30% less damage.",
+   "v": "Его нога покрыта чешуями из сульфида железа — единственное животное в железной броне: получает на 30% меньше урона."
+  },
+  {
+   "k": "Heavy exoskeleton",
+   "v": "Тяжёлый экзоскелет"
+  },
+  {
+   "k": "A thick, hardened outer skeleton: it takes 15% less damage.",
+   "v": "Толстый затвердевший наружный скелет: получает на 15% меньше урона."
+  },
+  {
+   "k": "Thick coat",
+   "v": "Густой мех"
+  },
+  {
+   "k": "A deep, shaggy coat against the cold: it takes 15% less damage.",
+   "v": "Глубокий косматый мех от холода: получает на 15% меньше урона."
+  },
+  {
+   "k": "Venom resistance",
+   "v": "Устойчивость к яду"
+  },
+  {
+   "k": "Shrugs off venom and toxins, from cobra bites to rotten meat: poison has no effect on it.",
+   "v": "Нипочём яды и токсины, от укуса кобры до гнилого мяса: яд на него не действует."
+  },
+  {
+   "k": "Venomous spines",
+   "v": "Ядовитые шипы"
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it takes back a quarter of the damage it deals and is poisoned (poison).",
+   "v": "Его шипы несут яд: нападающий получает обратно четверть нанесённого урона и отравляется (яд)."
+  },
+  {
+   "k": "Urticating hairs",
+   "v": "Жгучие волоски"
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn (poison).",
+   "v": "Швыряет зазубренные жгучие волоски в глаза нападающему: у того на следующем ходу лишь половина действий (яд)."
+  },
+  {
+   "k": "Colony defence",
+   "v": "Защита колонии"
+  },
+  {
+   "k": "The whole colony turns out against an intruder: whatever attacks it takes back 30% of the damage it deals (mass attack).",
+   "v": "Вся колония выходит против чужака: нападающий получает обратно 30% нанесённого урона (масса)."
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, whatever attacks it takes back a quarter of the damage it deals (mass attack).",
+   "v": "Сообща отгоняет нападающих: если рядом другая группа его стороны (или его вида, если он дикий), нападающий получает обратно четверть нанесённого урона (масса)."
+  },
+  {
+   "k": "Warning colours",
+   "v": "Предупреждающая окраска"
+  },
+  {
+   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
+   "v": "Яркие цвета, предупреждающие, что его опасно есть: первый хищник, напавший на него за ход, передумывает (психика: бесчувственных хищников это не отпугивает)."
+  },
+  {
+   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
+   "v": "Выдаёт себя за другое — ядовитое животное, цветок или веточку: первый хищник, напавший на него за ход, обманывается (психика)."
+  },
+  {
+   "k": "Eyespots",
+   "v": "Глазчатые пятна"
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
+   "v": "Показывает нападающим глазчатые пятна или пугающие цвета: их удары наносят на 30% меньше урона (психика)."
+  },
+  {
+   "k": "Roar",
+   "v": "Рёв"
+  },
+  {
+   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
+   "v": "Ревёт и рычит на нападающих: их удары наносят на 20% меньше урона (звук)."
+  },
+  {
+   "k": "Silt cloud",
+   "v": "Облако мути"
+  },
+  {
+   "k": "Kicks up a cloud of sand or mud and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is clouded until the end of the next turn. Echolocation and electric sense find it all the same.",
+   "v": "Поднимает облако песка или ила и ускользает: при нападении вместо этого уходит на свободную соседнюю клетку (раз за ход), а покинутая клетка остаётся замутнённой до конца следующего хода. Эхолокация и электрочувство всё равно его находят."
+  },
+  {
+   "k": "{0} went for the {1}, but its {2} put it off",
+   "v": "{0} нацелился: {1}, но отступил ({2})"
+  },
+  {
+   "k": "the {0}: {1}",
+   "v": "{0}: {1}"
   }
  ]
 }

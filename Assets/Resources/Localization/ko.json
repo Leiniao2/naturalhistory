@@ -47387,6 +47387,202 @@
   {
    "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
    "v": "산은 석회 껍데기를 녹이고, 타격은 유리질 갑옷을 부수며, 열은 키틴을 익히고, 메아리와 전기 감각은 먹물 속에서도 먹이를 찾는다."
+  },
+  {
+   "k": "Serrated teeth",
+   "v": "톱니 이빨"
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks deal a quarter more damage (shearing).",
+   "v": "살을 베어 내는 톱날 같은 이빨: 공격 피해가 25% 늘어난다(베기)."
+  },
+  {
+   "k": "Talons",
+   "v": "갈고리발톱"
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks deal a quarter more damage (piercing).",
+   "v": "날카로운 갈고리발톱이나 낫 모양 발톱으로 움켜쥐고 찌른다: 공격 피해가 25% 늘어난다(관통)."
+  },
+  {
+   "k": "Spear bill",
+   "v": "창 부리"
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks deal a quarter more damage (piercing).",
+   "v": "단검 같은 부리나 칼로 찌른다: 공격 피해가 25% 늘어난다(관통)."
+  },
+  {
+   "k": "Gores with long tusks: its attacks deal a quarter more damage (piercing).",
+   "v": "긴 엄니로 들이받는다: 공격 피해가 25% 늘어난다(관통)."
+  },
+  {
+   "k": "Acid saliva",
+   "v": "산성 침"
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks deal 30% more damage (acid), far more against lime shells.",
+   "v": "파고들기 전에 산성 침으로 껍데기와 살을 무르게 한다: 공격 피해가 30% 늘어나며(산), 석회 껍데기에는 훨씬 더 크다."
+  },
+  {
+   "k": "Stunning clicks",
+   "v": "기절 딸깍음"
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn (sound).",
+   "v": "집중된 소리 파동을 먹이에게 쏜다: 맞혔으나 쓰러뜨리지 못한 그룹은 기절해 다음 턴에 행동이 절반이 된다(소리)."
+  },
+  {
+   "k": "Grasping arms",
+   "v": "움켜쥐는 팔"
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn (entangling).",
+   "v": "빨판이나 갈고리가 달린 팔과 촉수로 먹이를 붙잡는다: 맞혔으나 쓰러뜨리지 못한 그룹은 붙잡혀 다음 턴에 행동이 절반이 된다(속박)."
+  },
+  {
+   "k": "Hypnotic display",
+   "v": "최면 색 변화"
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn (mind).",
+   "v": "몸에 색 띠를 물결치게 해 먹이를 홀린다: 맞혔으나 쓰러뜨리지 못한 그룹은 다음 턴에 행동이 절반이 된다(정신)."
+  },
+  {
+   "k": "Spring-loaded club",
+   "v": "용수철 곤봉"
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks deal half again as much damage (blunt force).",
+   "v": "총알만큼 빠른 용수철 곤봉으로 내리친다: 공격 피해 1.5배(타격)."
+  },
+  {
+   "k": "Powerful kick",
+   "v": "강력한 발차기"
+  },
+  {
+   "k": "Kicks out hard at whatever attacks it: its counterattacks deal half again as much damage (blunt force).",
+   "v": "공격해 오는 상대를 세게 걷어찬다: 반격 피해 1.5배(타격)."
+  },
+  {
+   "k": "Thick hide",
+   "v": "두꺼운 가죽"
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it: it takes 15% less damage.",
+   "v": "감각이 거의 없는 몇 센티미터 두께의 가죽: 받는 피해가 15% 줄어든다."
+  },
+  {
+   "k": "Bony armour",
+   "v": "뼈 갑옷"
+  },
+  {
+   "k": "Bony plates and scutes set in its skin: it takes 20% less damage.",
+   "v": "피부에 박힌 뼈판과 비늘판: 받는 피해가 20% 줄어든다."
+  },
+  {
+   "k": "Iron mail",
+   "v": "철갑"
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron: it takes 30% less damage.",
+   "v": "발이 황화철 비늘로 덮여 있는, 철로 무장한 유일한 동물: 받는 피해가 30% 줄어든다."
+  },
+  {
+   "k": "Heavy exoskeleton",
+   "v": "두꺼운 외골격"
+  },
+  {
+   "k": "A thick, hardened outer skeleton: it takes 15% less damage.",
+   "v": "두껍고 단단한 외골격: 받는 피해가 15% 줄어든다."
+  },
+  {
+   "k": "Thick coat",
+   "v": "두꺼운 털"
+  },
+  {
+   "k": "A deep, shaggy coat against the cold: it takes 15% less damage.",
+   "v": "추위를 막는 깊고 덥수룩한 털: 받는 피해가 15% 줄어든다."
+  },
+  {
+   "k": "Venom resistance",
+   "v": "독 저항"
+  },
+  {
+   "k": "Shrugs off venom and toxins, from cobra bites to rotten meat: poison has no effect on it.",
+   "v": "코브라에 물린 상처부터 썩은 고기까지, 독과 독소를 아랑곳하지 않는다: 독이 통하지 않는다."
+  },
+  {
+   "k": "Venomous spines",
+   "v": "독가시"
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it takes back a quarter of the damage it deals and is poisoned (poison).",
+   "v": "가시에 독이 있다: 공격한 상대는 입힌 피해의 4분의 1을 되돌려 받고 중독된다(독)."
+  },
+  {
+   "k": "Urticating hairs",
+   "v": "쐐기털"
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn (poison).",
+   "v": "가시 돋친 가려운 털을 공격자의 눈에 튕겨 넣는다: 공격한 상대는 다음 턴에 행동이 절반이 된다(독)."
+  },
+  {
+   "k": "Colony defence",
+   "v": "군체 방어"
+  },
+  {
+   "k": "The whole colony turns out against an intruder: whatever attacks it takes back 30% of the damage it deals (mass attack).",
+   "v": "군체 전체가 침입자에 맞서 나선다: 공격한 상대는 입힌 피해의 30%를 되돌려 받는다(떼 공격)."
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, whatever attacks it takes back a quarter of the damage it deals (mass attack).",
+   "v": "떼 지어 공격자를 몰아낸다: 아군(야생이면 같은 종)의 다른 그룹이 인접해 있으면, 공격한 상대는 입힌 피해의 4분의 1을 되돌려 받는다(떼 공격)."
+  },
+  {
+   "k": "Warning colours",
+   "v": "경고색"
+  },
+  {
+   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
+   "v": "먹으면 위험하다고 알리는 선명한 색: 그 턴에 처음 덤벼든 포식자는 마음을 고쳐먹는다(정신: 둔감한 포식자에게는 통하지 않음)."
+  },
+  {
+   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
+   "v": "독이 있는 동물, 꽃, 잔가지 같은 다른 것으로 행세한다: 그 턴에 처음 덤벼든 포식자는 속는다(정신)."
+  },
+  {
+   "k": "Eyespots",
+   "v": "눈알 무늬"
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
+   "v": "공격자에게 눈알 무늬나 깜짝 놀랄 색을 내보인다: 상대의 공격 피해가 30% 줄어든다(정신)."
+  },
+  {
+   "k": "Roar",
+   "v": "포효"
+  },
+  {
+   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
+   "v": "공격자에게 포효하고 울부짖는다: 상대의 공격 피해가 20% 줄어든다(소리)."
+  },
+  {
+   "k": "Silt cloud",
+   "v": "흙탕물 구름"
+  },
+  {
+   "k": "Kicks up a cloud of sand or mud and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is clouded until the end of the next turn. Echolocation and electric sense find it all the same.",
+   "v": "모래나 진흙 구름을 일으키고 빠져나간다: 공격받으면 대신 비어 있는 인접 칸으로 달아나고(한 턴에 한 번), 떠난 칸은 다음 턴이 끝날 때까지 흐려진다. 반향정위와 전기 감각은 그래도 찾아낸다."
+  },
+  {
+   "k": "{0} went for the {1}, but its {2} put it off",
+   "v": "{0}이(가) {1}을(를) 노렸지만 {2} 때문에 물러섰다"
+  },
+  {
+   "k": "the {0}: {1}",
+   "v": "{0}: {1}"
   }
  ]
 }

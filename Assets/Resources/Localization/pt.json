@@ -43651,6 +43651,202 @@
   {
    "k": "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
    "v": "O ácido corrói as conchas calcárias, um golpe estilhaça as armaduras vítreas, o calor coze a quitina, e os ecos e o sentido elétrico encontram presas na tinta."
+  },
+  {
+   "k": "Serrated teeth",
+   "v": "Dentes serrilhados"
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks deal a quarter more damage (shearing).",
+   "v": "Dentes como serras que cortam a carne: seus ataques causam um quarto a mais de dano (corte)."
+  },
+  {
+   "k": "Talons",
+   "v": "Garras"
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks deal a quarter more damage (piercing).",
+   "v": "Agarra e golpeia com garras afiadas ou em foice: seus ataques causam um quarto a mais de dano (perfuração)."
+  },
+  {
+   "k": "Spear bill",
+   "v": "Bico-lança"
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks deal a quarter more damage (piercing).",
+   "v": "Golpeia com um bico como um punhal ou uma espada: seus ataques causam um quarto a mais de dano (perfuração)."
+  },
+  {
+   "k": "Gores with long tusks: its attacks deal a quarter more damage (piercing).",
+   "v": "Espeta com presas longas: seus ataques causam um quarto a mais de dano (perfuração)."
+  },
+  {
+   "k": "Acid saliva",
+   "v": "Saliva ácida"
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks deal 30% more damage (acid), far more against lime shells.",
+   "v": "Amolece conchas e carne com saliva ácida antes de perfurar: seus ataques causam 30% a mais de dano (ácido), muito mais contra conchas calcárias."
+  },
+  {
+   "k": "Stunning clicks",
+   "v": "Estalidos atordoantes"
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn (sound).",
+   "v": "Atinge a presa com rajadas de som concentrado: um grupo que ele atinge e não mata fica atordoado e só tem metade das suas ações no próximo turno (som)."
+  },
+  {
+   "k": "Grasping arms",
+   "v": "Braços preênseis"
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn (entangling).",
+   "v": "Agarra presas com braços e tentáculos com ventosas ou ganchos: um grupo que ele atinge e não mata fica preso e só tem metade das suas ações no próximo turno (enredamento)."
+  },
+  {
+   "k": "Hypnotic display",
+   "v": "Exibição hipnótica"
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn (mind).",
+   "v": "Faz ondular faixas de cor pelo corpo para hipnotizar a presa: um grupo que ele atinge e não mata só tem metade das suas ações no próximo turno (mente)."
+  },
+  {
+   "k": "Spring-loaded club",
+   "v": "Clava de mola"
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks deal half again as much damage (blunt force).",
+   "v": "Esmaga com uma clava de mola rápida como uma bala: seus ataques causam 50% a mais de dano (impacto)."
+  },
+  {
+   "k": "Powerful kick",
+   "v": "Coice poderoso"
+  },
+  {
+   "k": "Kicks out hard at whatever attacks it: its counterattacks deal half again as much damage (blunt force).",
+   "v": "Dá coices fortes em quem o ataca: seus contra-ataques causam 50% a mais de dano (impacto)."
+  },
+  {
+   "k": "Thick hide",
+   "v": "Pele grossa"
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it: it takes 15% less damage.",
+   "v": "Uma pele de vários centímetros de espessura e pouco sensível: sofre 15% menos dano."
+  },
+  {
+   "k": "Bony armour",
+   "v": "Armadura óssea"
+  },
+  {
+   "k": "Bony plates and scutes set in its skin: it takes 20% less damage.",
+   "v": "Placas e escudos ósseos na pele: sofre 20% menos dano."
+  },
+  {
+   "k": "Iron mail",
+   "v": "Cota de ferro"
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron: it takes 30% less damage.",
+   "v": "Seu pé é coberto de escamas de sulfeto de ferro, o único animal blindado com ferro: sofre 30% menos dano."
+  },
+  {
+   "k": "Heavy exoskeleton",
+   "v": "Exoesqueleto pesado"
+  },
+  {
+   "k": "A thick, hardened outer skeleton: it takes 15% less damage.",
+   "v": "Um esqueleto externo grosso e endurecido: sofre 15% menos dano."
+  },
+  {
+   "k": "Thick coat",
+   "v": "Pelagem densa"
+  },
+  {
+   "k": "A deep, shaggy coat against the cold: it takes 15% less damage.",
+   "v": "Uma pelagem funda e desgrenhada contra o frio: sofre 15% menos dano."
+  },
+  {
+   "k": "Venom resistance",
+   "v": "Resistência a veneno"
+  },
+  {
+   "k": "Shrugs off venom and toxins, from cobra bites to rotten meat: poison has no effect on it.",
+   "v": "Não se abala com venenos e toxinas, da mordida de cobra à carne podre: o veneno não tem efeito nele."
+  },
+  {
+   "k": "Venomous spines",
+   "v": "Espinhos venenosos"
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it takes back a quarter of the damage it deals and is poisoned (poison).",
+   "v": "Seus espinhos têm veneno: quem o ataca recebe de volta um quarto do dano que causa e fica envenenado (veneno)."
+  },
+  {
+   "k": "Urticating hairs",
+   "v": "Pelos urticantes"
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn (poison).",
+   "v": "Lança pelos farpados e irritantes nos olhos do atacante: quem o ataca só tem metade das suas ações no próximo turno (veneno)."
+  },
+  {
+   "k": "Colony defence",
+   "v": "Defesa da colônia"
+  },
+  {
+   "k": "The whole colony turns out against an intruder: whatever attacks it takes back 30% of the damage it deals (mass attack).",
+   "v": "A colônia inteira sai contra um intruso: quem o ataca recebe de volta 30% do dano que causa (em massa)."
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, whatever attacks it takes back a quarter of the damage it deals (mass attack).",
+   "v": "Junta-se contra os atacantes: com outro grupo do seu lado (ou da sua espécie, se selvagem) ao lado, quem o ataca recebe de volta um quarto do dano que causa (em massa)."
+  },
+  {
+   "k": "Warning colours",
+   "v": "Cores de advertência"
+  },
+  {
+   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
+   "v": "Cores vivas que avisam que é perigoso comê-lo: o primeiro predador que vai atrás dele num turno pensa melhor (mente: predadores insensíveis não desistem)."
+  },
+  {
+   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
+   "v": "Passa por outra coisa, um animal venenoso, uma flor ou um graveto: o primeiro predador que vai atrás dele num turno é enganado (mente)."
+  },
+  {
+   "k": "Eyespots",
+   "v": "Ocelos"
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
+   "v": "Exibe ocelos ou cores assustadoras aos atacantes: os golpes deles causam 30% menos dano (mente)."
+  },
+  {
+   "k": "Roar",
+   "v": "Rugido"
+  },
+  {
+   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
+   "v": "Ruge e brame contra os atacantes: os golpes deles causam 20% menos dano (som)."
+  },
+  {
+   "k": "Silt cloud",
+   "v": "Nuvem de lodo"
+  },
+  {
+   "k": "Kicks up a cloud of sand or mud and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is clouded until the end of the next turn. Echolocation and electric sense find it all the same.",
+   "v": "Levanta uma nuvem de areia ou lama e escapa: quando atacado, foge em vez disso para uma casa vizinha livre (uma vez por turno), e a casa que deixou fica turva até o fim do próximo turno. A ecolocalização e o sentido elétrico o encontram mesmo assim."
+  },
+  {
+   "k": "{0} went for the {1}, but its {2} put it off",
+   "v": "{0} foi atrás de {1}, mas desistiu ({2})"
+  },
+  {
+   "k": "the {0}: {1}",
+   "v": "o {0}: {1}"
   }
  ]
 }

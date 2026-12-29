@@ -87,11 +87,12 @@ namespace NaturalHistory.World
             if (def == null) return new();
             if (bySpecies.TryGetValue(def.id, out var list)) return list;
             var tags = EvolutionData.TagsOf(def);
+            // (`except` leaves out a group's body, not an ability: a mammoth's thick coat is still hair)
             list = File.defenses.Where(d =>
-                !d.except.Contains(def.group ?? "") &&
-                (d.species.Contains(def.id) || d.groups.Contains(def.group ?? "") || d.tags.Any(tags.Contains)
-                 || (!string.IsNullOrEmpty(d.gene) && Gene(def, d.gene) >= d.minGene)
-                 || d.abilities.Any(a => Abilities.Of(def).Any(x => x.id == a)))).ToList();
+                (!d.except.Contains(def.group ?? "") &&
+                 (d.species.Contains(def.id) || d.groups.Contains(def.group ?? "") || d.tags.Any(tags.Contains)
+                  || (!string.IsNullOrEmpty(d.gene) && Gene(def, d.gene) >= d.minGene)))
+                || d.abilities.Any(a => Abilities.Of(def).Any(x => x.id == a))).ToList();
             bySpecies[def.id] = list;
             return list;
         }
@@ -104,8 +105,8 @@ namespace NaturalHistory.World
         }
 
         private static bool ByBody(SpeciesDefinition def, DamageTypeDefinition d) =>
-            d.species.Contains(def.id) || d.groups.Contains(def.group ?? "") || d.tags.Any(EvolutionData.TagsOf(def).Contains)
-            || (!string.IsNullOrEmpty(d.gene) && Gene(def, d.gene) >= d.minGene);
+            !d.except.Contains(def.group ?? "") && (d.species.Contains(def.id) || d.groups.Contains(def.group ?? "") || d.tags.Any(EvolutionData.TagsOf(def).Contains)
+            || (!string.IsNullOrEmpty(d.gene) && Gene(def, d.gene) >= d.minGene));
 
         private static float Gene(SpeciesDefinition def, string gene)
         {

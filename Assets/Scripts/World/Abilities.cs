@@ -21,6 +21,10 @@ namespace NaturalHistory.World
         public string gene;                          // and species expressing this gene
         public float minGene;                        //   at least this much
         public string type;                          // its attack or defense type (DamageTypes), "" for none
+        // what it does in a fight, for the abilities with no code of their own (TypedAbilities)
+        public float hit, guard, back, counter;
+        public string onHit, onTouch;
+        public bool deter, withFriend;
         public bool NeedsUnlock => unlockFunctions.Count > 0 || unlockBehaviors.Count > 0;
     }
 
@@ -62,6 +66,9 @@ namespace NaturalHistory.World
     //  slime                        whatever attacks it chokes and has half its actions next turn; can't be swallowed whole
     //  bioluminescence              its flash startles attackers: less damage taken
     // (the last six in AnimalActions' fight hooks, with the actions' other lasting effects)
+    //  silt cloud                   as an ink cloud (Ink)
+    // and the many described by their data alone (TypedAbilities): serrated teeth, talons, armour,
+    // warning colours, eyespots, venomous spines and the like
     // Some need a Function or Behavior first: a player's groups use them only once their species has
     // acquired it (unless the species can't acquire it at all); wild groups always have them.
     public static class Abilities
@@ -78,7 +85,8 @@ namespace NaturalHistory.World
                             BloodFeeding = "blood_feeding", Disease = "disease", Dormancy = "dormancy",
                             Blubber = "blubber", Prolific = "prolific",
                             Inflation = "inflation", Thanatosis = "thanatosis", ReflexBleeding = "reflex_bleeding",
-                            BloodSquirt = "blood_squirt", Slime = "slime", Bioluminescence = "bioluminescence";
+                            BloodSquirt = "blood_squirt", Slime = "slime", Bioluminescence = "bioluminescence",
+                            SiltCloud = "silt_cloud";
 
         private static List<AbilityDefinition> all;
         private static readonly Dictionary<string, List<AbilityDefinition>> bySpecies = new();

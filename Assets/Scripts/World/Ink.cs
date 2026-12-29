@@ -59,7 +59,7 @@ namespace NaturalHistory.World
         // one, else the least harmful, the farther from the attacker the better
         private static HexCell EscapeTile(ColonyGroup g, ColonyGroup attacker)
         {
-            if (g == null || g.Cell == null || !Abilities.Has(g, Abilities.InkCloud) || !g.CanMove || g.IsBusy) return null;
+            if (g == null || g.Cell == null || !(Abilities.Has(g, Abilities.InkCloud) || Abilities.Has(g, Abilities.SiltCloud)) || !g.CanMove || g.IsBusy) return null;
             if (used.TryGetValue(g, out int t) && t == Turn) return null;
             if (SeesThrough(attacker)) return null; // echoes and electric sense find it in the ink
             var colonies = SpeciesColonies.Instance;
