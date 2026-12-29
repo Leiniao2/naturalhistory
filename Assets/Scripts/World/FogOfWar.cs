@@ -106,8 +106,8 @@ namespace NaturalHistory.World
         public static bool IsVisible(HexCell cell, MapLayer layer) => !Active || Instance.Get(Instance.visible, cell, layer);
         public static bool IsExplored(HexCell cell, MapLayer layer) => !Active || Instance.Get(Instance.explored, cell, layer);
 
-        // The share of all tiles explored, over the surface's and the under layer's sights (not the
-        // sky's): Victory's Whole Earth. 0 with the fog off (nothing is being explored).
+        // The share of all tiles explored, over all three sights (the surface, the layer under sea
+        // level and the sky): Victory's Whole Earth. 0 with the fog off (nothing is being explored).
         public static float ExploredShare() => ExploredShare(PlayerManager.Instance?.Human);
 
         // ... for any player: the human's from the fog, a computer player's from what it has explored
@@ -132,7 +132,7 @@ namespace NaturalHistory.World
             bool[][,] maps = player.IsHuman ? (f.active ? f.explored : null) : f.rivals.TryGetValue(player.Index, out var m) ? m : null;
             if (maps == null) return 0f;
             int seen = 0, all = 0;
-            for (int s = 0; s < 2; s++)
+            for (int s = 0; s < Sights; s++)
                 for (int r = 0; r < f.height; r++)
                 for (int q = 0; q < f.width; q++) { all++; if (maps[s][q, r]) seen++; }
             return all > 0 ? (float)seen / all : 0f;
