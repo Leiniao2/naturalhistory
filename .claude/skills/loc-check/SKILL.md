@@ -85,7 +85,7 @@ question, then:
 python3 tools/loc/check.py --lang zh --audit
 ```
 
-(reads `~/Library/Application Support/DefaultCompany/Natural History/loc-audit-zh.txt`). For each line:
+(reads `~/Library/Application Support/Hang Yin/Natural History/loc-audit-zh.txt`). For each line:
 a missing entry → translate (step 2); text that never went through `Loc` → wrap it in `Loc.T`/`Loc.F`
 at the place shown, building the sentence from a whole translatable format string rather than
 concatenating English pieces; then compile (Unity batch mode) and re-check.

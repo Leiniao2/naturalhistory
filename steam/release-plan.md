@@ -9,7 +9,7 @@
 | 发售平台 | **只上 Steam**。Epic 暂不考虑（调研结果见第四节，以后要上可直接参考） |
 | 新品节 | **不参加** |
 | 发售时间 | **2027 年 1 月中旬**正式发售（不走抢先体验） |
-| 身份验证 | **已完成**（2026-12-28 前），可以建 App 和商店页了 |
+| 身份验证 | **2026-12-28 完成**，可以建 App 和商店页了 |
 | 定价 | 本体 $19.99（建议，见第三节）；小 DLC $4.99，大 DLC $14.99 |
 | 首发折扣 | **15%**（首发期 $16.99） |
 | 首发赠礼 | **送一些物种和一个 Realm 势力**（具体哪些待定，做法见第三节） |
@@ -72,8 +72,8 @@ Steam 规定商店页以"即将推出"状态公开满 **2 周**才能发售；�
 | ☐ | 建 App、填 App ID、基本设置、10 种语言 | `steamworks-setup.md` 第 2、3 节 |
 | ☐ | 内容问卷 + **AI 生成内容披露** | 模型、立绘、音乐（Suno）、配音和旁白都要如实写；清单在 `docs/ai-assets.md` |
 | ☐ | 价格（含各地区）和首发折扣 | 见第三节 |
-| ☐ | 公司名（Unity 里还是 `DefaultCompany`）、首发带不带 Mac 版 | `steamworks-setup.md` "待你决定" |
-| ☐ | Mac 公证 | 首发带 Mac 版才需要 |
+| ☑ | 公司名 **Hang Yin**、首发**带 Mac 版** | 2026-12-28 定；Unity 已改，旧存档自动搬 |
+| ☐ | Mac 公证 | 首发带 Mac，**必须做**：Apple Developer Program → Developer ID 证书 → `tools/mac/notarize.sh`（`steamworks-setup.md` 第 5 节） |
 
 ### 商店页素材（交商店页审核前必须有）
 
@@ -110,7 +110,7 @@ Steam 规定商店页以"即将推出"状态公开满 **2 周**才能发售；�
 | ☐ | 正式版构建，SteamPipe depot 上传 | `steamworks-setup.md` 第 6 节 |
 | ☐ | 接入 App ID（`SteamAPI.RestartAppIfNecessary`） | 拿到 App ID 后由我改 |
 | ◐ | 成就 | 89 个，游戏里已接好（`Steam/Achievements.cs`），名称、10 种语言和图标在 `steam/achievements/`；还要在 Steamworks 后台逐个建好并发布（`steamworks-setup.md` 第 5½ 节） |
-| ☐ | Steam 云存档（Auto-Cloud） | 先定公司名，存档路径跟着它 |
+| ☐ | Steam 云存档（Auto-Cloud） | 路径 `Hang Yin/Natural History/Saves` |
 
 ## 来源
 

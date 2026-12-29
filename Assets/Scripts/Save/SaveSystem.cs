@@ -90,6 +90,39 @@ namespace NaturalHistory.Save
         public static string Folder => Path.Combine(Application.persistentDataPath, "Saves");
         private static string PathFor(string file) => Path.Combine(Folder, file + ".json");
 
+        // The company name was Unity's default "DefaultCompany" until 2026-12-28, and the data folder
+        // is named after it (.../<company>/Natural History), so saves and earned achievements written
+        // before then are copied over once, never overwriting a file already in the new folder
+        private const string OldCompany = "DefaultCompany";
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void CopyFromOldCompanyFolder()
+        {
+            try
+            {
+                string data = Application.persistentDataPath;
+                string companyDir = Path.GetDirectoryName(data);
+                if (string.IsNullOrEmpty(companyDir) || Path.GetFileName(companyDir) == OldCompany) return;
+                string old = Path.Combine(Path.GetDirectoryName(companyDir) ?? "", OldCompany, Path.GetFileName(data));
+                if (!Directory.Exists(old)) return;
+                CopyMissing(Path.Combine(old, "Saves"), Folder, "*.json");
+                CopyMissing(old, data, "achievements.json");
+            }
+            catch (Exception e) { Debug.LogWarning($"Couldn't copy the old saves over: {e.Message}"); }
+        }
+
+        private static void CopyMissing(string from, string to, string pattern)
+        {
+            if (!Directory.Exists(from)) return;
+            foreach (var src in Directory.GetFiles(from, pattern))
+            {
+                string dst = Path.Combine(to, Path.GetFileName(src));
+                if (System.IO.File.Exists(dst)) continue;
+                Directory.CreateDirectory(to);
+                System.IO.File.Copy(src, dst);
+            }
+        }
+
         // Every save in the folder, newest first
         public static List<SaveEntry> List()
         {

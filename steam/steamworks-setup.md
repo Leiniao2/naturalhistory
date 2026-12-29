@@ -26,9 +26,9 @@
 
 | 项目 | 建议填写 | 说明 |
 |---|---|---|
-| 开发商 / 发行商 | Hang Yin，或者你想用的工作室名 | 商店页上会公开显示。见下面"待你决定"的第 1 条 |
+| 开发商 / 发行商 | **Hang Yin**（已定，Unity 的 companyName 也是它） | 商店页上会公开显示 |
 | 类型 | Game | |
-| 平台 | Windows 64 位、macOS | Mac 版需要先完成公证（第 5 步）。来不及的话先只发 Windows 版 |
+| 平台 | Windows 64 位、macOS（**首发带 Mac**，已定） | Mac 版需要先完成公证（第 5 步） |
 | 发售日期 | 先选"即将推出"（Coming Soon），日期写 2027 年 2 月 | 商店页至少要公开 2 周才能发售。日期之后可以改 |
 | 价格 | **19.99 美元**（建议） | 在"定价"里提交，Steam 会按地区给出建议价，直接用即可。见"待你决定"的第 2 条 |
 | 首发折扣 | 10%–15%，持续一周 | 发售前要提前设置好 |
@@ -116,12 +116,12 @@
 ## 6. 其他后台设置（有版本以后再做）
 
 - **SteamPipe**：建 Windows 和 Mac 两个 depot，用 steamcmd 上传。上传时不要带 `*_BurstDebugInformation_DoNotShip` 文件夹
-- **Steam 云存档**：用 Auto-Cloud，Mac 指向 `~/Library/Application Support/<公司名>/Natural History/Saves`，Windows 指向 `%USERPROFILE%/AppData/LocalLow/<公司名>/Natural History/Saves`
+- **Steam 云存档**：用 Auto-Cloud，Mac 指向 `~/Library/Application Support/Hang Yin/Natural History/Saves`，Windows 指向 `%USERPROFILE%/AppData/LocalLow/Hang Yin/Natural History/Saves`
 - **启动选项**：Windows 启动 `Natural History.exe`；Mac 启动 `Natural History.app`
 - **商店页和版本**：两样分别送审，各需要 3–5 个工作日。圣诞到元旦期间 Valve 的审核会变慢
 
 ## 待你决定
 
-1. **公司名**：Unity 里的 `companyName` 还是 Unity 的默认值 `DefaultCompany`。它会出现在存档路径和 Mac 的应用信息里，玩家看得到。要改成什么？改了以后旧存档的位置也会变，我需要加一段迁移代码，把旧存档搬过去。
+1. ~~公司名~~：**已定为 Hang Yin**（2026-12-28）。Mac 包名 `com.hangyin.naturalhistory`；`DefaultCompany` 目录下的旧存档和成就在启动时自动复制过去（`SaveSystem.CopyFromOldCompanyFolder`）。
 2. **价格**：建议 19.99 美元。类比的是同类的单人策略 / 模拟游戏，内容量（13 个纪、一千多个物种）撑得起这个价位。如果想先低价积累评价，14.99 美元也合理。
-3. **Mac 版**：首发就带 Mac 版，还是先只发 Windows 版？首发带 Mac 版就需要先完成第 5 步。
+3. ~~Mac 版~~：**首发带 Mac**（2026-12-28），所以第 5 步的公证必须在交构建审核前做完。
