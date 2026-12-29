@@ -2,163 +2,159 @@
  "morphology": {
   "regeneration_node": {
    "effects": {
-    "heal": 0.1
+    "restoreAt": [
+     "Reef",
+     "Seabed"
+    ]
    },
-   "why": "Iconic global resting heal: regrows lost parts anywhere"
+   "why": "Starfish, sponges and flatworms regrow lost parts while resting on the reef and seabed, so a rest there heals fully."
   },
   "gills": {
-   "at": [
-    "Reef"
-   ],
    "effects": {
-    "heal": 0.05
+    "restoreAt": [
+     "Reef"
+    ]
    },
-   "why": "Oxygen-rich, wave-washed reef water"
+   "why": "Oxygen-rich, wave-washed reef water lets a gill-breather rest back to full health."
   },
   "ammonia_excretion": {
-   "at": [
-    "SaltWater"
-   ],
    "effects": {
-    "heal": 0.05
+    "upkeepFreeAt": [
+     "Seabed",
+     "Reef"
+    ]
    },
-   "why": "Flushing ammonia is cheap only with endless sea water around"
+   "why": "Flushing ammonia is free with endless sea water, so groups on the sea floor or reef cost no upkeep."
   },
   "pulsing_vessel": {
-   "at": [
-    "Seabed"
-   ],
    "effects": {
-    "heal": 0.05
+    "freeMove": [
+     "Seabed"
+    ]
    },
-   "why": "Slow worm-like pumping suits resting in seabed mud"
+   "why": "Peristaltic pumping lets worms creep through seabed mud without tiring, so moving there costs no action."
   },
   "haemoglobin": {
-   "at": [
-    "Vents"
-   ],
    "effects": {
-    "heal": 0.05
+    "restoreAt": [
+     "Vents"
+    ]
    },
-   "why": "Vent tubeworms' red haemoglobin plumes"
+   "why": "Red haemoglobin keeps tubeworm-style bodies oxygenated, so a rest at a vent heals fully."
   },
   "moulting_hormone": {
-   "at": [
-    "Coast"
-   ],
    "effects": {
-    "heal": 0.05
+    "restoreAt": [
+     "Coast"
+    ]
    },
-   "why": "Crabs moult safely in rock pools"
+   "why": "A freshly moulted crab hides in rock pools and comes out whole, so resting on the coast heals fully."
   },
   "book_gills": {
-   "at": [
-    "Seabed"
-   ],
    "effects": {
-    "fieldHeal": 0.05
+    "upkeepFreeAt": [
+     "Seabed"
+    ]
    },
-   "why": "Horseshoe crabs active on sandy seabeds"
+   "why": "Horseshoe crabs live cheaply on sandy seabeds, so groups there cost no upkeep."
   },
   "two_chambered_heart": {
-   "at": [
-    "River"
-   ],
    "effects": {
-    "heal": 0.05
+    "freeMove": [
+     "FreshWater"
+    ]
    },
-   "why": "Fish heart recovers best in flowing, oxygenated rivers"
+   "why": "A fish heart drives sustained swimming, so moving onto lake tiles takes no action."
   },
   "three_chambered_heart": {
-   "at": [
-    "Wetland"
-   ],
    "effects": {
-    "heal": 0.05
+    "disasterHalf": [
+     "Flood"
+    ]
    },
-   "why": "Amphibian heart, made for marsh life between water and air"
+   "why": "Amphibians with a shunting heart ride out floods in their marshes by shifting between water and air breathing."
   },
   "capillaries": {
    "at": [
     "Mountain"
    ],
    "effects": {
-    "heal": 0.05
+    "startMoves": 1
    },
-   "why": "Dense capillary beds pay off in thin mountain air"
+   "why": "Dense capillary beds make thin mountain air no handicap: an extra action on a turn that starts on a mountain."
   },
   "bone_marrow": {
-   "at": [
-    "Cave"
-   ],
    "effects": {
-    "heal": 0.05
+    "upkeepFreeAt": [
+     "Cave",
+     "Karst"
+    ]
    },
-   "why": "Rebuilding blood while sheltering in a den"
+   "why": "Marrow fat stores let tetrapods sit out lean times in dens, so groups in caves cost no upkeep."
   },
   "accessory_hearts": {
    "at": [
     "Steppe"
    ],
    "effects": {
-    "heal": 0.05
+    "startMoves": 1
    },
-   "why": "Grassland insects (locusts) keep wings and legs supplied"
+   "why": "Extra hearts keep wings and legs supplied, so steppe insects start a turn with an extra action."
   },
   "tracheae": {
    "at": [
-    "CoalSwamp"
+    "CoalSwamp",
+    "Jungle"
    ],
    "effects": {
-    "heal": 0.05
+    "attackBoost": 0.3
    },
-   "why": "Oxygen-rich Carboniferous swamps fed giant insects"
+   "why": "Air tubes fed by oxygen-rich Carboniferous swamp air powered giant, hard-hitting insects."
   },
   "book_lungs": {
-   "at": [
-    "Desert"
-   ],
    "effects": {
-    "heal": 0.05
+    "disasterHalf": [
+     "Sandstorm"
+    ]
    },
-   "why": "Scorpions and spiders thrive in deserts"
+   "why": "Scorpions and spiders seal their book lungs and sit sandstorms out in desert burrows."
   },
   "inflammation": {
-   "at": [
-    "Rainforest"
-   ],
    "effects": {
-    "heal": 0.05
+    "restoreAt": [
+     "Rainforest",
+     "Jungle"
+    ]
    },
-   "why": "Fast wound response where infection is everywhere"
+   "why": "A fast wound response lets a rest heal fully where infection is everywhere."
   },
   "lymphatic_system": {
-   "at": [
-    "BroadleafForest"
-   ],
    "effects": {
-    "heal": 0.05
+    "restoreAt": [
+     "CoalSwamp",
+     "Wetland",
+     "Jungle"
+    ]
    },
-   "why": "Clears tick- and fly-borne infection in damp woodland"
+   "why": "Lymph clears infection and swelling, so a rest in swamp, marsh or jungle heals fully."
   },
   "antifreeze_proteins": {
-   "at": [
-    "IceSheet",
-    "Tundra"
-   ],
    "effects": {
-    "heal": 0.05
+    "disasterHalf": [
+     "Blizzard",
+     "GlacierCalving"
+    ]
    },
-   "why": "No ice crystals in the blood on ice and tundra (was coldAdapted, duplicate)"
+   "why": "Ice-proof blood halves the harm of blizzards and calving ice on frozen ground."
   },
   "loop_of_henle": {
-   "at": [
-    "SaltLake"
-   ],
    "effects": {
-    "heal": 0.05
+    "freeMove": [
+     "SaltLake",
+     "Desert"
+    ]
    },
-   "why": "Concentrated urine lets it drink brackish water (was desertAdapted, duplicate)"
+   "why": "Concentrated urine lets it cross salt flats and desert without stopping to find water."
   },
   "blood_clotting": {
    "effects": {
@@ -171,96 +167,98 @@
     "Reef"
    ],
    "effects": {
-    "fieldHeal": 0.05
+    "startMoves": 1
    },
-   "why": "Octopus and cuttlefish active on reefs"
+   "why": "Three hearts feed jet bursts: an extra action on a turn that starts on a reef."
   },
   "myoglobin_stores": {
-   "at": [
-    "SaltWater"
-   ],
    "effects": {
-    "fieldHeal": 0.05
+    "freeMove": [
+     "Seabed",
+     "DeepSeabed"
+    ]
    },
-   "why": "Oxygen in the muscles for long dives at sea"
+   "why": "Oxygen-rich muscle lets divers cruise the bottom without tiring, so moving there costs no action."
   },
   "gill_cover": {
-   "at": [
-    "FreshWater"
-   ],
    "effects": {
-    "fieldHeal": 0.05
+    "restoreAt": [
+     "FreshWater"
+    ]
    },
-   "why": "Pumps water over the gills even in still lake water"
+   "why": "A pumping gill cover lets fish breathe at rest in still lake water, so resting there heals fully."
   },
   "coronary_arteries": {
    "at": [
-    "Plain"
-   ],
-   "effects": {
-    "fieldHeal": 0.05
-   },
-   "why": "A heart that works hard through long chases in open country"
-  },
-  "diaphragm": {
-   "at": [
-    "Mountain"
-   ],
-   "effects": {
-    "fieldHeal": 0.05
-   },
-   "why": "Powerful breathing in thin air"
-  },
-  "thyroid": {
-   "at": [
-    "Coast"
-   ],
-   "effects": {
-    "fieldHeal": 0.05
-   },
-   "why": "Iodine, which thyroid hormone needs, is richest on coasts"
-  },
-  "upright_stance": {
-   "at": [
+    "Plain",
     "Savanna"
    ],
    "effects": {
-    "fieldHeal": 0.05
+    "startMoves": 1
    },
-   "why": "Efficient running across savanna"
+   "why": "A heart with its own blood supply sustains long chases over open ground."
+  },
+  "diaphragm": {
+   "at": [
+    "Steppe"
+   ],
+   "effects": {
+    "freeHunt": true
+   },
+   "why": "Powerful breathing sustains the chase, so a kill on the steppe does not end the turn."
+  },
+  "thyroid": {
+   "effects": {
+    "upkeepFreeAt": [
+     "Coast"
+    ]
+   },
+   "why": "Iodine-rich coastal food fuels the metabolism, so groups on the coast cost no upkeep."
+  },
+  "upright_stance": {
+   "effects": {
+    "freeMove": [
+     "Plain",
+     "Steppe"
+    ]
+   },
+   "why": "Legs under the body give efficient striding, so moving over open plains and steppe takes no action."
   },
   "spleen": {
-   "at": [
-    "IceSheet"
-   ],
    "effects": {
-    "fieldHeal": 0.05
+    "restoreAt": [
+     "IceSheet"
+    ]
    },
-   "why": "Seals release red cells from the spleen on dives under ice"
+   "why": "A spleen full of stored red cells lets seals recover completely after a rest on the ice."
   },
   "lymph_nodes": {
-   "at": [
-    "Wetland"
-   ],
    "effects": {
-    "fieldHeal": 0.05
+    "restoreAt": [
+     "Wetland",
+     "CoalSwamp"
+    ]
    },
-   "why": "Filters the many pathogens of marshes"
+   "why": "Filtering the many pathogens of the marsh lets it fully recover after a rest there."
   },
   "turbinates": {
-   "at": [
-    "Tundra"
-   ],
    "effects": {
-    "fieldHeal": 0.05
+    "disasterHalf": [
+     "Blizzard",
+     "Sandstorm"
+    ]
    },
-   "why": "Warms and moistens frigid tundra air (was coldAdapted, duplicate)"
+   "why": "Nose scrolls warm freezing air and trap dust, halving blizzard and sandstorm losses."
   },
   "detox_liver": {
+   "at": [
+    "BroadleafForest",
+    "ConiferForest"
+   ],
    "effects": {
-    "poisonResist": 0.35
+    "poisonResist": 0.6
    },
-   "why": "Strongest, global poison resistance"
+   "why": "A liver that breaks down toxins shrugs off the poisons of forest fungi and rot."
   },
   "hepatic_portal": {
    "at": [
@@ -268,18 +266,18 @@
     "ConiferForest"
    ],
    "effects": {
-    "poisonResist": 0.25
+    "fungusFood": true
    },
-   "why": "Liver screens toxic temperate leaves and needles"
+   "why": "The liver screens gut blood, so toxic forest fungi and leaves still count as food."
   },
   "larynx": {
    "at": [
     "Volcano"
    ],
    "effects": {
-    "poisonResist": 0.2
+    "poisonResist": 0.6
    },
-   "why": "Guards the airway from ash and fumes"
+   "why": "A guarded airway shrugs off volcanic fumes and ash."
   },
   "venom_glands": {
    "at": [
@@ -287,371 +285,375 @@
     "Rainforest"
    ],
    "effects": {
-    "poisonResist": 0.3,
     "counterHalf": true
    },
-   "why": "Venomous snakes, spiders and centipedes of tropical forests"
+   "why": "Venomous snakes, spiders and centipedes of tropical forests bite and let go, taking half the damage back."
   },
   "nephridia": {
    "at": [
-    "Seabed"
+    "Seabed",
+    "Vents"
    ],
    "effects": {
-    "poisonResist": 0.15
+    "poisonResist": 0.5
    },
-   "why": "Worms filtering body fluid in foul seabed mud"
+   "why": "Worm nephridia filter the body fluid clean of the foul toxins of seabed mud and vents."
   },
   "flame_cells": {
-   "at": [
-    "Lakebed"
-   ],
    "effects": {
-    "poisonResist": 0.15
+    "restoreAt": [
+     "Lakebed"
+    ]
    },
-   "why": "Planarian flatworms under stones in ponds and lakes"
+   "why": "Flatworms regenerate fully while resting under stones on the lake bed."
   },
   "antennal_glands": {
    "at": [
-    "River"
-   ],
-   "effects": {
-    "poisonResist": 0.15
-   },
-   "why": "Crayfish flush out fresh water and waste"
-  },
-  "pronephros": {
-   "at": [
-    "Wetland"
-   ],
-   "effects": {
-    "poisonResist": 0.15
-   },
-   "why": "Tadpole and larval-fish kidney in shallow marshes"
-  },
-  "glomerular_kidney": {
-   "at": [
+    "River",
     "FreshWater"
    ],
    "effects": {
-    "poisonResist": 0.2
+    "poisonResist": 0.5
    },
-   "why": "Freshwater fish kidneys filter waste and excess water"
+   "why": "Crayfish flush out fresh water and waste: strong poison resistance in rivers and lakes."
+  },
+  "pronephros": {
+   "at": [
+    "River",
+    "Wetland"
+   ],
+   "effects": {
+    "riverBreedFree": true
+   },
+   "why": "Larval kidneys let young cope with fresh water, so births on rivers and marsh channels cost no EP."
+  },
+  "glomerular_kidney": {
+   "effects": {
+    "upkeepFreeAt": [
+     "River",
+     "FreshWater"
+    ]
+   },
+   "why": "Filtering kidneys pump out the endless dilution of fresh water, so groups in rivers and lakes cost no upkeep."
   },
   "malpighian_tubules": {
-   "at": [
-    "Steppe"
-   ],
    "effects": {
-    "poisonResist": 0.2
+    "upkeepFreeAt": [
+     "Steppe"
+    ]
    },
-   "why": "Locusts and beetles clear toxic grassland plants"
+   "why": "Insects and spiders live off dry grassland on almost nothing by pulling waste and water out of the gut, so they cost no upkeep there."
   },
   "urea_cycle": {
-   "at": [
-    "SaltLake"
-   ],
    "effects": {
-    "poisonResist": 0.2
+    "freeMove": [
+     "SaltLake",
+     "Coast"
+    ]
    },
-   "why": "Urea keeps salt-tolerant frogs and sharks balanced in brine"
+   "why": "Urea balances the body's salt, so amphibians and sharks cross brine and shore without effort."
   },
   "metanephros": {
-   "at": [
-    "Savanna"
-   ],
    "effects": {
-    "poisonResist": 0.2
+    "upkeepFreeAt": [
+     "Savanna",
+     "Steppe"
+    ]
    },
-   "why": "Compact kidney clears waste from muddy savanna waterholes"
+   "why": "The water-saving kidney lets groups on dry grassland live without upkeep."
   },
   "antimicrobial_peptides": {
    "at": [
-    "Reef"
+    "Reef",
+    "Geothermal"
    ],
    "effects": {
-    "poisonResist": 0.15
+    "poisonResist": 0.4
    },
-   "why": "Corals and reef animals rely on antimicrobial peptides"
+   "why": "Peptides fend off the microbe-rich water of reefs and hot springs."
   },
   "pattern_receptors": {
    "at": [
     "Vents"
    ],
    "effects": {
-    "poisonResist": 0.15
+    "ambushImmune": true
    },
-   "why": "Microbe-dense hydrothermal vents"
+   "why": "Microbe-dense vent water hides nothing: invaders are spotted at once, so it can't be ambushed there."
   },
   "encapsulation": {
    "at": [
     "Coast"
    ],
    "effects": {
-    "poisonResist": 0.2
+    "poisonResist": 0.5
    },
-   "why": "Shore snails wall off trematode parasites"
+   "why": "Shore snails wall off parasites in capsules, shrugging off infection along the coast."
   },
   "melanisation": {
    "at": [
     "CoalSwamp"
    ],
    "effects": {
-    "poisonResist": 0.2
+    "cloak": true
    },
-   "why": "Insects of microbe-rich swamps"
+   "why": "Dark melanin makes insects vanish into the gloom of coal swamps."
   },
   "variable_receptors": {
    "at": [
     "DeepSeabed"
    ],
    "effects": {
-    "poisonResist": 0.2
+    "poisonResist": 0.7
    },
-   "why": "Hagfish feeding inside rotting carcasses on the deep floor"
+   "why": "Hagfish-style immunity copes with rotting carcasses on the deep floor."
   },
   "adaptive_immunity": {
    "at": [
-    "Oasis"
+    "Oasis",
+    "Savanna"
    ],
    "effects": {
-    "poisonResist": 0.25
+    "poisonResist": 0.7
    },
-   "why": "Crowded, shared waterholes spread infection"
+   "why": "Crowded waterholes spread disease and acquired immunity blunts infection there."
   },
   "antibodies": {
    "at": [
     "Plain"
    ],
    "effects": {
-    "poisonResist": 0.2
+    "poisonResist": 0.5
    },
-   "why": "Herds in open country pass diseases around"
+   "why": "Herds in open country pass disease around; antibodies blunt infection there."
   },
   "immune_memory": {
    "at": [
     "Cave"
    ],
    "effects": {
-    "poisonResist": 0.25
+    "poisonResist": 0.6
    },
-   "why": "Cave bats live with many viruses"
+   "why": "Cave roosts swarm with viruses, and a remembered infection is beaten almost at once."
   },
   "fever": {
-   "at": [
-    "Geothermal"
-   ],
    "effects": {
-    "poisonResist": 0.2
+    "restoreAt": [
+     "Geothermal",
+     "Volcano"
+    ]
    },
-   "why": "Behavioural fever: basking on hot ground"
+   "why": "Basking on hot ground raises body temperature and burns out infection, healing a resting group fully."
   },
   "germinal_centres": {
    "at": [
-    "Tundra"
+    "Tundra",
+    "Steppe"
    ],
    "effects": {
-    "poisonResist": 0.2
+    "poisonResist": 0.5
    },
-   "why": "Summer mosquito swarms and migrant-borne disease"
+   "why": "Fine-tuned antibodies shrug off mosquito-borne disease on tundra and steppe."
   },
   "toxic_skin": {
    "at": [
-    "Jungle",
-    "Rainforest"
+    "CoalSwamp"
    ],
    "effects": {
-    "counterBoost": 0.25
+    "swallowImmune": true
    },
-   "why": "Biting a rainforest poison frog hurts the biter (was poisonResist)"
+   "why": "Predators spit out poisonous amphibians, so they can't be swallowed whole in coal-measure swamp."
   },
   "complement": {
    "at": [
     "SaltWater"
    ],
    "effects": {
-    "poisonResist": 0.15
+    "poisonResist": 0.5
    },
-   "why": "Blood proteins against marine microbes (was heal, too many heals)"
+   "why": "Complement proteins burst marine microbes and toxins before they spread in salt water."
   },
   "uric_acid": {
-   "at": [
-    "Desert"
-   ],
    "effects": {
-    "poisonResist": 0.2
+    "upkeepFreeAt": [
+     "Desert"
+    ]
    },
-   "why": "Solid, non-toxic waste instead of ammonia where water is scarce (was desertAdapted, duplicate)"
+   "why": "Solid, almost dry waste lets it live in the desert without the water that costs others upkeep."
   },
   "rumen": {
    "effects": {
-    "starveResist": 0.3
+    "upkeepFreeAt": [
+     "Steppe",
+     "Tundra"
+    ]
    },
-   "why": "Strongest global starve resistance"
+   "why": "Cud-chewers live off poor grass and lichen, so groups there cost no upkeep."
   },
   "blubber": {
-   "at": [
-    "IceSheet",
-    "SaltWater"
-   ],
    "effects": {
-    "starveResist": 0.3,
-    "disasterResist": 0.2
+    "disasterHalf": [
+     "GlacierCalving"
+    ]
    },
-   "why": "Fat reserve and insulation in cold seas and on ice (GlacierCalving half dropped: it can't be placed)"
+   "why": "Thick insulating fat cushions the shock of ice collapses, halving glacier-calving losses."
   },
   "chemoreceptors": {
    "at": [
-    "DeepSeabed"
-   ],
-   "effects": {
-    "starveResist": 0.25
-   },
-   "why": "Smelling carrion in the dark deep sea"
-  },
-  "electroreceptors": {
-   "at": [
-    "River"
-   ],
-   "effects": {
-    "starveResist": 0.25
-   },
-   "why": "Finding hidden prey in murky rivers (platypus, electric fish)"
-  },
-  "open_circulation": {
-   "at": [
+    "DeepSeabed",
     "Seabed"
    ],
    "effects": {
-    "starveResist": 0.2
+    "freeHunt": true
    },
-   "why": "Low-energy life of seabed crawlers"
+   "why": "Smelling carrion and prey in the dark lets it eat on the move without ending its turn on the bottom."
+  },
+  "electroreceptors": {
+   "at": [
+    "River",
+    "Wetland"
+   ],
+   "effects": {
+    "freeHunt": true
+   },
+   "why": "Sensing hidden prey in murky water makes a kill quick, so eating does not end the turn."
+  },
+  "open_circulation": {
+   "effects": {
+    "upkeepFreeAt": [
+     "Seabed",
+     "DeepSeabed"
+    ]
+   },
+   "why": "The slow, low-energy life of seabed crawlers needs hardly any food to keep going."
   },
   "pharyngeal_slits": {
-   "at": [
-    "Vents"
-   ],
    "effects": {
-    "starveResist": 0.25
+    "upkeepFreeAt": [
+     "Reef",
+     "SaltWater"
+    ]
    },
-   "why": "Filtering bacteria-rich vent water"
+   "why": "Filtering plankton from the water through the slits feeds the group for free on reefs and open sea."
   },
   "swim_bladder": {
-   "at": [
-    "FreshWater"
-   ],
    "effects": {
-    "starveResist": 0.25
+    "upkeepFreeAt": [
+     "FreshWater",
+     "Lakebed"
+    ]
    },
-   "why": "Hovering cheaply in lakes"
+   "why": "Hovering on a gas float costs almost no energy in lakes, so groups there cost no upkeep."
   },
   "through_gut": {
-   "at": [
-    "Coast"
-   ],
    "effects": {
-    "starveResist": 0.2
+    "upkeepFreeAt": [
+     "Coast",
+     "Wetland"
+    ]
    },
-   "why": "Deposit feeders on rich tidal flats"
+   "why": "A one-way gut feeds continuously on rich tidal and marsh mud, so groups there cost no upkeep."
   },
   "radula": {
    "at": [
     "Reef"
    ],
    "effects": {
-    "starveResist": 0.2
+    "starveResist": 0.6
    },
-   "why": "Snails and chitons rasp algae off reef rock"
+   "why": "Snails and chitons rasp algae from reef rock, barely hungry there."
   },
   "gizzard": {
    "at": [
-    "Steppe"
-   ],
-   "effects": {
-    "starveResist": 0.25
-   },
-   "why": "Seed-eating birds grind grassland seeds"
-  },
-  "hindgut_fermentation": {
-   "at": [
-    "Savanna"
-   ],
-   "effects": {
-    "starveResist": 0.3
-   },
-   "why": "Zebras and termites on tough savanna grass"
-  },
-  "secondary_palate": {
-   "at": [
-    "Wetland"
-   ],
-   "effects": {
-    "starveResist": 0.2
-   },
-   "why": "Crocodiles breathe with jaws underwater while waiting in marshes"
-  },
-  "gastroliths": {
-   "at": [
-    "ConiferForest"
-   ],
-   "effects": {
-    "starveResist": 0.25
-   },
-   "why": "Sauropods grinding conifer needles"
-  },
-  "cusped_molars": {
-   "at": [
-    "BroadleafForest"
-   ],
-   "effects": {
-    "starveResist": 0.2
-   },
-   "why": "Early mammals chewing insects and fruit in woodland"
-  },
-  "dental_batteries": {
-   "at": [
-    "Plain"
-   ],
-   "effects": {
-    "starveResist": 0.3
-   },
-   "why": "Hadrosaur herds grinding tough plants on open plains"
-  },
-  "water_saving_rectum": {
-   "at": [
+    "Steppe",
     "Desert"
    ],
    "effects": {
-    "disasterResist": 0.25,
-    "starveResist": 0.15
+    "starveResist": 0.5
    },
-   "why": "Desert beetles recover every drop"
+   "why": "A gizzard grinds the hard seeds of grassland and desert into food when little else is there."
   },
-  "insulin_signalling": {
+  "hindgut_fermentation": {
    "at": [
-    "Cave"
+    "Savanna",
+    "Plain"
    ],
    "effects": {
-    "starveResist": 0.25
+    "starveResist": 0.6
    },
-   "why": "Cavefish insulin changes help them survive famine"
+   "why": "Gut microbes digest tough grass, so hunger barely hurts on the grassland."
   },
-  "complete_metamorphosis": {
-   "at": [
-    "Jungle"
-   ],
+  "secondary_palate": {
    "effects": {
-    "starveResist": 0.15
+    "freeMove": [
+     "Wetland"
+    ]
    },
-   "why": "Larvae and adults eat different food in teeming jungle (evolveDiscount removed)"
+   "why": "Breathing while the jaws are underwater lets it slip through marsh without stopping, so moving onto wetland takes no action."
   },
-  "countercurrent_exchange": {
+  "gastroliths": {
    "at": [
+    "ConiferForest",
     "Tundra"
    ],
    "effects": {
-    "starveResist": 0.2
+    "starveResist": 0.7
    },
-   "why": "Caribou and arctic foxes lose little heat through their legs, so need less food (was coldAdapted)"
+   "why": "Grinding stones let it live on tough, poor forage like conifer needles and tundra scrub."
+  },
+  "cusped_molars": {
+   "effects": {
+    "upkeepFreeAt": [
+     "BroadleafForest",
+     "ConiferForest",
+     "Jungle"
+    ]
+   },
+   "why": "Molars that slice insects and crush fruit make woodland living cost no upkeep."
+  },
+  "dental_batteries": {
+   "effects": {
+    "upkeepFreeAt": [
+     "Plain",
+     "FernPrairie"
+    ]
+   },
+   "why": "Hundreds of stacked teeth grind tough plants, so herds are fed for nothing on open plains."
+  },
+  "water_saving_rectum": {
+   "effects": {
+    "restoreAt": [
+     "Desert"
+    ]
+   },
+   "why": "Desert beetles keep every drop, so a rest in the desert restores them fully."
+  },
+  "insulin_signalling": {
+   "effects": {
+    "upkeepFreeAt": [
+     "Cave"
+    ]
+   },
+   "why": "Cavefish insulin changes make famine harmless: no upkeep in caves."
+  },
+  "complete_metamorphosis": {
+   "at": [
+    "Jungle",
+    "Rainforest"
+   ],
+   "effects": {
+    "kinBreedRefund": true
+   },
+   "why": "Swarming larvae and adults feed apart in lush jungle, so a birth beside kin costs no EP."
+  },
+  "countercurrent_exchange": {
+   "effects": {
+    "upkeepFreeAt": [
+     "Tundra",
+     "IceSheet"
+    ]
+   },
+   "why": "Little heat is lost through legs, so frozen ground costs no upkeep."
   },
   "diapause": {
    "effects": {
@@ -663,103 +665,102 @@
    "why": "Global: waits out any disaster (grounded list, unplaced)"
   },
   "haemocyanin": {
-   "at": [
-    "DeepSeabed"
-   ],
    "effects": {
-    "disasterResist": 0.2
+    "restoreAt": [
+     "DeepSeabed",
+     "Vents"
+    ]
    },
-   "why": "Copper blood works in cold, low-oxygen deep water"
+   "why": "Copper blood carries oxygen in cold, thin deep water, so resting there heals fully."
   },
   "diving_reflex": {
-   "at": [
-    "Coast"
-   ],
    "effects": {
-    "disasterResist": 0.25
+    "disasterHalf": [
+     "Tsunami"
+    ]
    },
-   "why": "Seals and otters dive from the shore to ride out storms and surges"
+   "why": "Seals dive under surges and waves, halving tsunami losses at sea and shore."
   },
   "osmoconformity": {
-   "at": [
-    "Seabed"
-   ],
    "effects": {
-    "disasterResist": 0.2
+    "upkeepFreeAt": [
+     "SaltWater"
+    ]
    },
-   "why": "Stable salty seabed water, no balance to fight for"
+   "why": "Body fluids match the sea, so it needs no energy to hold its salt balance: groups in salt water cost no upkeep."
   },
   "rectal_gland": {
-   "at": [
-    "Reef"
-   ],
    "effects": {
-    "disasterResist": 0.2
+    "freeMove": [
+     "River",
+     "SaltLake"
+    ]
    },
-   "why": "Reef sharks shed excess salt"
+   "why": "Shedding salt lets sharks move between sea, river and brine freely, so entering them takes no action."
   },
   "gill_salt_cells": {
-   "at": [
-    "SaltLake"
-   ],
    "effects": {
-    "disasterResist": 0.25
+    "freeMove": [
+     "SaltLake",
+     "FreshWater"
+    ]
    },
-   "why": "Tilapia survive the brine of salt lakes"
+   "why": "Salt-pumping gills let fish cross between fresh and brine water without effort."
   },
   "plastron_gill": {
-   "at": [
-    "FreshWater"
-   ],
    "effects": {
-    "disasterResist": 0.25
+    "freeMove": [
+     "FreshWater",
+     "Lakebed"
+    ]
    },
-   "why": "Water beetles breathe from an air film underwater"
+   "why": "A held air film lets a water beetle roam fresh water and lake bed without surfacing."
   },
   "labyrinth_organ": {
-   "at": [
-    "Wetland"
-   ],
    "effects": {
-    "disasterResist": 0.25
+    "upkeepFreeAt": [
+     "Wetland",
+     "FreshWater"
+    ]
    },
-   "why": "Gouramis gulp air in stagnant shallow marsh water"
+   "why": "Air-gulping fish thrive in stagnant shallows where others cannot live, costing no upkeep."
   },
   "lungs": {
-   "at": [
-    "CoalSwamp"
-   ],
    "effects": {
-    "disasterResist": 0.25
+    "freeMove": [
+     "CoalSwamp",
+     "Wetland"
+    ]
    },
-   "why": "Gulping air in oxygen-poor swamp water"
+   "why": "Gulping air lets it cross stagnant swamp and marsh water without effort."
   },
   "spiracles": {
-   "at": [
-    "Steppe"
-   ],
    "effects": {
-    "disasterResist": 0.25
+    "disasterHalf": [
+     "Sandstorm",
+     "Eruption"
+    ]
    },
-   "why": "Closable openings keep out dust storms"
+   "why": "Closable spiracles keep dust and ash out of the tracheae, halving sandstorm and eruption losses."
   },
   "urinary_bladder": {
    "at": [
+    "Desert",
     "Oasis"
    ],
    "effects": {
-    "disasterResist": 0.2
+    "desertAdapted": true
    },
-   "why": "Stored water carries it until the oasis refills"
+   "why": "Stored water lets tetrapods treat deserts and oases as home ground."
   },
   "pineal_clock": {
    "at": [
     "Tundra"
    ],
    "effects": {
-    "breedCooldown": 1
+    "breedCooldown": 2
    },
-   "why": "Day length times the short arctic breeding season (was disasterResist)"
+   "why": "Day length times the brief arctic breeding season, so births come two turns sooner on the tundra."
   },
   "endothermy_node": {
    "at": [
@@ -772,157 +773,157 @@
    "why": "Warm muscles keep working in polar cold (was disasterResist + hp)"
   },
   "brown_fat": {
-   "at": [
-    "Tundra"
-   ],
    "effects": {
-    "disasterResist": 0.25
+    "restoreAt": [
+     "Tundra",
+     "IceSheet"
+    ]
    },
-   "why": "Burns fat for heat in tundra winters"
+   "why": "Heat-making fat lets a rest on tundra or ice warm and heal it fully."
   },
   "waterproof_cuticle": {
-   "at": [
-    "Canyon",
-    "Mesa",
-    "Danxia",
-    "WhiteCliffs"
-   ],
    "effects": {
-    "disasterResist": 0.25
+    "upkeepFreeAt": [
+     "Canyon",
+     "Mesa",
+     "Danxia",
+     "WhiteCliffs"
+    ]
    },
-   "why": "Wax layer against the sun-baked rock of cliffs and badlands"
+   "why": "A wax layer lets arthropods hold dry cliffs and badlands cheaply, so groups there cost no upkeep."
   },
   "keratin_scales": {
    "at": [
-    "Volcano"
+    "Volcano",
+    "Desert"
    ],
    "effects": {
-    "disasterResist": 0.15,
-    "guard": 0.1
+    "guard": 0.35
    },
-   "why": "Dry scales shrug off hot ash and rock (defense converted to guard)"
+   "why": "Dry scales shrug off hot rock, ash and sand-scour, taking far less damage there."
   },
   "protofeathers": {
-   "at": [
-    "ConiferForest"
-   ],
    "effects": {
-    "disasterResist": 0.2
+    "disasterHalf": [
+     "Blizzard"
+    ]
    },
-   "why": "Fuzzy insulation in cold conifer forests (Yutyrannus)"
+   "why": "Fuzzy insulation halves the harm of blizzards in cold conifer forest and tundra."
   },
   "feathers": {
-   "at": [
-    "Mountain"
-   ],
    "effects": {
-    "disasterResist": 0.2
+    "forestCloak": true
    },
-   "why": "Warmth and flight on mountain winds"
+   "why": "Barred and mottled plumage hides its owner among forest foliage."
   },
   "sweat_glands": {
-   "at": [
-    "Savanna"
-   ],
    "effects": {
-    "disasterResist": 0.2
+    "disasterHalf": [
+     "Wildfire",
+     "Sandstorm"
+    ]
    },
-   "why": "Evaporative cooling on the hot savanna"
+   "why": "Evaporative cooling halves the harm of wildfire heat and desert storms."
   },
   "giant_axons": {
+   "at": [
+    "SaltWater",
+    "Reef"
+   ],
    "effects": {
-    "counterResist": 0.25
+    "ambushImmune": true
    },
-   "why": "Strongest global escape reflex"
+   "why": "Lightning-fast squid reflexes mean nothing ambushes it in open water or on reefs."
   },
   "nerve_cords": {
    "at": [
     "Seabed"
    ],
    "effects": {
-    "counterResist": 0.15
+    "holdImmune": true
    },
-   "why": "Fast pull-back into seabed burrows"
+   "why": "Fast withdrawal along nerve cords slips seabed animals out of any grip."
   },
   "ganglia": {
    "at": [
     "DeepSeabed"
    ],
    "effects": {
-    "counterResist": 0.15
+    "counterQuarter": true
    },
-   "why": "Local reflexes for deep-sea arthropods and worms"
+   "why": "Local reflexes in each segment pull the body back so it takes only a quarter of the counterblow in the deep."
   },
   "muscle_bands": {
    "at": [
     "Coast"
    ],
    "effects": {
-    "counterResist": 0.15
+    "guard": 0.4
    },
-   "why": "Wriggling down into shore sand"
+   "why": "Wriggling down into shore sand shields it from blows."
   },
   "myomeres": {
-   "at": [
-    "River"
-   ],
    "effects": {
-    "counterResist": 0.2
+    "freeMove": [
+     "River"
+    ]
    },
-   "why": "Strong swimming bursts against the current"
+   "why": "Fish-style S-bending lets it move along rivers without spending an action."
   },
   "paired_fins": {
    "at": [
     "Reef"
    ],
    "effects": {
-    "counterResist": 0.2
+    "guard": 0.35
    },
-   "why": "Steering and braking among reef coral"
+   "why": "Steering and braking let reef fish dodge among the coral, taking much less damage there."
   },
   "placoid_scales": {
    "at": [
     "SaltWater"
    ],
    "effects": {
-    "counterResist": 0.15
+    "counterResist": 0.4
    },
-   "why": "Sharks in open water"
+   "why": "Tooth-like scales are an abrasive hide: far less damage taken back when attacking in open sea."
   },
   "tooth_replacement": {
    "at": [
     "Wetland"
    ],
    "effects": {
-    "counterResist": 0.2
+    "attackBoost": 0.4
    },
-   "why": "Crocodiles lose and regrow teeth in marsh fights"
+   "why": "Crocodiles and sharks never run short of teeth, so they bite much harder in marsh fights."
   },
   "digits": {
-   "at": [
-    "BroadleafForest",
-    "ConiferForest",
-    "Jungle"
-   ],
    "effects": {
-    "counterResist": 0.15
+    "freeMove": [
+     "Jungle",
+     "Rainforest"
+    ]
    },
-   "why": "Grasping branches in forests"
+   "why": "Grasping fingers and toes let it climb through dense tropical growth without losing an action."
   },
   "cerebellum": {
-   "at": [
-    "Mountain"
-   ],
    "effects": {
-    "counterResist": 0.2
+    "disasterHalf": [
+     "Rockslide",
+     "Avalanche"
+    ]
    },
-   "why": "Balance on steep crags"
+   "why": "Balance and quick reflexes let it dodge falling rock and snow, halving the harm."
   },
   "tail_weapons": {
+   "at": [
+    "Plain",
+    "ConiferForest"
+   ],
    "effects": {
-    "counterBoost": 0.25
+    "counterBoost": 0.6
    },
-   "why": "Iconic global counterattack"
+   "why": "Stegosaur and ankylosaur tail swings punish attackers hard on open ground and in conifer woods."
   },
   "electric_organs": {
    "at": [
@@ -930,27 +931,27 @@
     "FreshWater"
    ],
    "effects": {
-    "counterBoost": 0.3
+    "counterHalf": true
    },
-   "why": "Electric eels and catfish in fresh water"
+   "why": "Stunned prey cannot fight back, so half the counter damage is avoided in fresh water."
   },
   "myelin": {
    "at": [
     "SaltWater"
    ],
    "effects": {
-    "counterBoost": 0.25
+    "counterBoost": 0.5
    },
-   "why": "Fast reflexes of jawed fish in open water"
+   "why": "Fast myelinated nerves give jawed fish lightning counterstrikes in open water."
   },
   "jointed_limbs": {
-   "at": [
-    "Seabed"
-   ],
    "effects": {
-    "counterBoost": 0.2
+    "freeMove": [
+     "Seabed",
+     "Reef"
+    ]
    },
-   "why": "Claws and legs of seabed arthropods"
+   "why": "Hinged legs walk the sea floor and reef with ease, so moving onto them takes no action."
   },
   "chemical_spray": {
    "at": [
@@ -958,339 +959,370 @@
     "ConiferForest"
    ],
    "effects": {
-    "counterBoost": 0.25
+    "holdImmune": true
    },
-   "why": "Bombardier beetles and skunks of temperate woods"
+   "why": "A caustic spray makes any predator in the forest let go: cannot be held or stunned."
   },
   "acid_stomach": {
+   "at": [
+    "Tundra",
+    "Steppe"
+   ],
    "effects": {
-    "killHeal": 0.15
+    "killHeal": 0.4
    },
-   "why": "Global kill heal (its poisonResist dropped: detox_liver holds the global one)"
+   "why": "A strong acid stomach turns scarce kills and old carrion into health on cold, poor ground."
   },
   "spiral_valve": {
    "at": [
     "SaltWater"
    ],
    "effects": {
-    "killHeal": 0.15
+    "killHeal": 0.4
    },
-   "why": "Sharks digesting big prey at sea"
+   "why": "A sea shark digests big prey fast, regaining health after a kill in open water."
   },
   "differentiated_teeth": {
    "at": [
     "Savanna"
    ],
    "effects": {
-    "killHeal": 0.15
+    "killHeal": 0.4
    },
-   "why": "Mammal predators on the savanna"
+   "why": "Canines and carnassials let savanna predators eat their kills and recover a large share of HP."
   },
   "amniotic_egg": {
+   "at": [
+    "Desert",
+    "Savanna"
+   ],
    "effects": {
-    "breedDiscount": 0.25
+    "kinBreedRefund": true
    },
-   "why": "Iconic global breeding discount (minor disasterResist dropped)"
+   "why": "Shelled eggs laid beside kin in dry desert and savanna ground cost no EP."
   },
   "pituitary": {
    "at": [
     "River"
    ],
    "effects": {
-    "breedDiscount": 0.3
+    "freeBreed": true
    },
-   "why": "Pituitary drives salmon spawning runs up rivers"
+   "why": "Hormone-triggered spawning on a river is over in a flash, so reproducing there takes no action."
   },
   "sex_hormones": {
    "at": [
     "Savanna"
    ],
    "effects": {
-    "breedDiscount": 0.3
+    "rainBreedFree": true
    },
-   "why": "Rut and display in savanna herds"
+   "why": "Rut and breeding follow the rains on the savanna, so a birth in rain there costs no EP."
   },
   "juvenile_hormone": {
    "at": [
-    "CoalSwamp"
+    "CoalSwamp",
+    "Wetland"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "breedEveryTurn": true
    },
-   "why": "Insects bred in huge numbers in Carboniferous coal swamps"
+   "why": "Insects spawned in huge numbers in swamps, with no wait between births."
   },
   "prolactin": {
    "at": [
     "FreshWater"
    ],
    "effects": {
-    "breedDiscount": 0.3
+    "kinBreedRefund": true
    },
-   "why": "Prolactin is the fish hormone for fresh water"
+   "why": "The brooding hormone makes births free beside another group of its kind in fresh water."
   },
   "planktonic_larvae": {
    "at": [
-    "SaltWater"
+    "Reef",
+    "Seabed"
    ],
    "effects": {
-    "breedDiscount": 0.3
+    "freeBreed": true
    },
-   "why": "Larvae drift in the open sea"
+   "why": "Spawning drifting larvae into the water takes no action."
   },
   "yolky_eggs": {
    "at": [
     "DeepSeabed"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "freeBreed": true
    },
-   "why": "Deep-sea young live on yolk, with no plankton to eat"
+   "why": "Well-provisioned eggs need no parental care, so reproducing on the deep seabed takes no action."
   },
   "spermatophores": {
    "at": [
-    "Wetland"
+    "Wetland",
+    "Rainforest"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "rainBreedFree": true
    },
-   "why": "Newts and salamanders in marsh pools"
+   "why": "Newts and salamanders breed on rainy nights in pools, so rain births there cost no EP."
   },
   "claspers": {
    "at": [
     "Reef"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "kinBreedRefund": true
    },
-   "why": "Sharks and rays mating on reefs"
+   "why": "Sharks and rays gather to mate on reefs, so a birth beside another group of its kind there costs no EP."
   },
   "egg_cases": {
    "at": [
-    "Seabed"
+    "Coast"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "freeBreed": true
    },
-   "why": "Mermaid's purses anchored on the seabed"
+   "why": "Tough purses are laid and left among shore rocks and tide pools, so reproducing on the coast takes no action."
   },
   "live_birth": {
    "at": [
-    "Tundra"
+    "Tundra",
+    "IceSheet",
+    "Mountain"
    ],
    "effects": {
-    "breedDiscount": 0.3
+    "freeBreed": true
    },
-   "why": "Live-bearing lizards and mammals thrive in the cold"
+   "why": "Young grow inside the mother, so cold ground never stops her moving while she gives birth."
   },
   "temperature_sex": {
    "at": [
     "Coast"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "kinBreedRefund": true
    },
-   "why": "Turtles nest on warm beaches"
+   "why": "Sun-warmed nest beaches: a birth beside another group of its kind on the coast costs no EP."
   },
   "hard_eggshell": {
    "at": [
-    "Desert"
+    "Desert",
+    "Savanna"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "breedDiscount": 0.6
    },
-   "why": "Dinosaur nests in the Gobi"
+   "why": "A calcified shell lets eggs lie safely in hot dry nests, making births there far cheaper."
   },
   "mammary_glands": {
    "at": [
-    "Plain"
+    "Plain",
+    "Steppe"
    ],
    "effects": {
-    "breedDiscount": 0.3
+    "kinBreedRefund": true
    },
-   "why": "Milk lets herd young keep up on open plains"
+   "why": "Milk lets herd young keep up, so a birth beside another group on open ground costs no EP."
   },
   "mhc": {
    "at": [
-    "Lakebed"
+    "Lakebed",
+    "FreshWater"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "kinGuard": true
    },
-   "why": "Sticklebacks pick mates by MHC scent on lake beds"
+   "why": "MHC scent lets lake fish recognise relatives and shoal tightly, each kin neighbour adding defence."
   },
   "maternal_antibodies": {
    "at": [
-    "Cave"
+    "Karst"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "poisonResist": 0.7
    },
-   "why": "Bat maternity colonies in caves"
+   "why": "Antibodies from mother to young fend off the infections of crowded karst caves."
   },
   "structural_colour": {
    "at": [
-    "Rainforest"
+    "Rainforest",
+    "Jungle"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "cloak": true
    },
-   "why": "Birds of paradise display in the rainforest"
+   "why": "Shifting iridescent flashes confuse watchers under the rainforest canopy."
   },
   "placenta": {
+   "at": [
+    "Plain",
+    "Steppe",
+    "Savanna"
+   ],
    "effects": {
-    "breedCooldown": 1
+    "breedCooldown": 2
    },
-   "why": "Global faster births"
+   "why": "Placental herd mammals carry young without laying, so births on open grassland come two turns sooner."
   },
   "internal_fertilisation": {
    "at": [
     "Desert"
    ],
    "effects": {
-    "breedCooldown": 1
+    "breedCooldown": 2
    },
-   "why": "Breeding without water to spawn in"
+   "why": "Breeding needs no water to spawn in, so births come two turns sooner in the desert."
   },
   "hermaphroditism": {
    "at": [
     "DeepSeabed"
    ],
    "effects": {
-    "breedCooldown": 1
+    "breedCooldown": 2
    },
-   "why": "Any partner will do where mates are rare"
+   "why": "Any partner will do where mates are rare, so deep-sea births come two turns sooner."
   },
   "neurosecretory_cells": {
    "at": [
     "Reef"
    ],
    "effects": {
-    "breedCooldown": 1
+    "breedCooldown": 2
    },
-   "why": "Hormonal cues time coral mass spawning (was heal)"
+   "why": "Hormone cues synchronise spawning on reefs, shortening waits between births."
   },
   "metamorphosis_hormones": {
    "at": [
     "Wetland"
    ],
    "effects": {
-    "breedCooldown": 1
+    "breedCooldown": 2
    },
-   "why": "Tadpoles race to become frogs in marsh pools (was evolveDiscount)"
+   "why": "Fast tadpole-to-frog turnaround: two turns fewer between births in wetlands."
   },
   "ink_cloud": {
+   "at": [
+    "Reef",
+    "SaltWater"
+   ],
    "effects": {
-    "guard": 0.1
+    "holdImmune": true
    },
-   "why": "Global: ink covers any escape"
+   "why": "A cephalopod squirts ink and slips from any grip in open water and on reefs."
   },
   "coelom": {
    "at": [
     "Seabed"
    ],
    "effects": {
-    "guard": 0.15
+    "guard": 0.4
    },
-   "why": "Hydrostatic body for burrowing in sediment (hp converted)"
+   "why": "A hydrostatic body squeezes into sediment, taking much less damage on the bed."
   },
   "notochord": {
    "at": [
     "SaltWater"
    ],
    "effects": {
-    "guard": 0.15
+    "guard": 0.35
    },
-   "why": "Flexible rod for early chordate swimmers (hp converted)"
+   "why": "The stiff flexible rod lets early chordates twist away from blows in open water."
   },
   "red_blood_cells": {
-   "at": [
-    "Mountain"
-   ],
    "effects": {
-    "guard": 0.15
+    "restoreAt": [
+     "Mountain",
+     "Hill"
+    ]
    },
-   "why": "More oxygen carried in thin air (hp converted)"
+   "why": "Oxygen-rich blood makes a rest in thin mountain air restore it fully."
   },
   "high_blood_pressure": {
    "at": [
-    "Savanna"
+    "Savanna",
+    "Plain",
+    "Steppe"
    ],
    "effects": {
-    "guard": 0.15
+    "vision": 2
    },
-   "why": "Giraffe-style tall browsers of the savanna (hp converted)"
+   "why": "A tall, high-pressure body sees further over open grassland."
   },
   "dorsal_nerve_cord": {
    "at": [
-    "Reef"
-   ],
-   "effects": {
-    "guard": 0.15
-   },
-   "why": "Early chordates in reef shelters (hp converted)"
-  },
-  "closed_circulation": {
-   "at": [
-    "Vents"
-   ],
-   "effects": {
-    "guard": 0.15
-   },
-   "why": "Annelid tubeworms at vents (hp converted)"
-  },
-  "gill_arches": {
-   "at": [
+    "River",
     "FreshWater"
    ],
    "effects": {
-    "guard": 0.15
+    "startMoves": 1
    },
-   "why": "Sturdy gill supports of lake fish (hp converted)"
+   "why": "A spinal cord drives quick undulating swimming, so a turn begun in rivers or lakes gets an extra action."
   },
-  "dermal_armour": {
+  "closed_circulation": {
+   "effects": {
+    "upkeepFreeAt": [
+     "Vents",
+     "DeepSeabed"
+    ]
+   },
+   "why": "Fast closed blood flow feeds tubeworm-like animals at vents for free."
+  },
+  "gill_arches": {
    "at": [
+    "FreshWater",
     "River"
    ],
    "effects": {
-    "guard": 0.15
+    "bigGame": true
    },
-   "why": "Armoured fish of rivers and estuaries (defense converted)"
+   "why": "Gill arches that became jaws let fish of lakes and rivers hunt prey far smaller than themselves."
+  },
+  "dermal_armour": {
+   "at": [
+    "River",
+    "FreshWater"
+   ],
+   "effects": {
+    "guard": 0.4
+   },
+   "why": "Bony plates shield jawless fish in the rivers and lakes where they lived."
   },
   "osteoderms": {
    "at": [
-    "Wetland"
+    "Wetland",
+    "River"
    ],
    "effects": {
-    "guard": 0.15
+    "swallowImmune": true
    },
-   "why": "Crocodile armour in marshes (defense converted)"
+   "why": "Bony plates make crocodile-style bodies impossible to swallow in marsh and river."
   },
   "chitin_cuticle": {
    "at": [
     "Coast"
    ],
    "effects": {
-    "guard": 0.15
+    "holdImmune": true
    },
-   "why": "Tough cuticle against waves and rocks (defense converted)"
+   "why": "A tough, slippery cuticle slides out of any grip among shore rocks."
   },
   "four_chambered_heart": {
    "at": [
     "Hill"
    ],
    "effects": {
-    "guard": 0.15
+    "startMoves": 1
    },
-   "why": "Sustained power on rough slopes (hp converted)"
+   "why": "A powerful heart sustains climbing: an extra action on a turn started on slopes."
   },
   "rib_breathing": {
-   "at": [
-    "Steppe"
-   ],
    "effects": {
-    "guard": 0.15
+    "freeMove": [
+     "Steppe"
+    ]
    },
-   "why": "Strong breathing for amniotes of dry open land (hp converted)"
+   "why": "A ribcage that pumps air keeps amniotes trotting over dry open steppe without tiring."
   },
   "endochondral_bone": {
    "at": [
@@ -1300,18 +1332,17 @@
     "WhiteCliffs"
    ],
    "effects": {
-    "guard": 0.15
+    "counterHalf": true
    },
-   "why": "Strong bones survive falls on cliffs (hp converted)"
+   "why": "A strong inner skeleton absorbs recoil when fighting on rocky cliff ground."
   },
   "weight_bearing_girdles": {
-   "at": [
-    "Plain"
-   ],
    "effects": {
-    "guard": 0.15
+    "freeMove": [
+     "Plain"
+    ]
    },
-   "why": "Holds the body up on open ground (hp converted)"
+   "why": "Girdles that carry the body make walking over open plains cost no action."
   },
   "vertebral_column": {
    "bonus": {
@@ -1339,21 +1370,23 @@
   },
   "mandibles": {
    "at": [
-    "Seabed"
+    "Seabed",
+    "Coast"
    ],
    "effects": {
-    "attackBoost": 0.15
+    "attackBoost": 0.4
    },
-   "why": "Arthropod jaws on the seabed (attack converted)"
+   "why": "Biting arthropod jaws hit hard on the seabed and shore where they scavenge and tear."
   },
   "horns": {
    "at": [
-    "Plain"
+    "Plain",
+    "Savanna"
    ],
    "effects": {
-    "attackBoost": 0.15
+    "attackBoost": 0.5
    },
-   "why": "Horned herds charging on open plains (attack converted)"
+   "why": "Horned herds charge hard on open ground."
   },
   "tail_fin": {
    "at": [
@@ -1395,13 +1428,13 @@
    "why": "Updrafts off cliffs (moves converted)"
   },
   "lobe_fins": {
-   "at": [
-    "Lakebed"
-   ],
    "effects": {
-    "startMoves": 1
+    "freeMove": [
+     "Lakebed",
+     "Wetland"
+    ]
    },
-   "why": "Walking along lake bottoms on fleshy fins (was evolveDiscount)"
+   "why": "Fleshy fins walk along lake bottoms and through shallows without effort."
   },
   "throat_pumping": {
    "at": [
@@ -1413,22 +1446,20 @@
    "why": "Frogs active in marshes (was rainMoves, duplicate)"
   },
   "air_sacs": {
-   "at": [
-    "Mountain"
-   ],
    "effects": {
-    "startMoves": 1
+    "upkeepFreeAt": [
+     "Mountain"
+    ]
    },
-   "why": "One-way lungs work in thin air, bar-headed geese (was skyMoves, duplicate)"
+   "why": "One-way lungs make thin mountain air no strain, so groups on mountains cost no upkeep."
   },
   "segmentation": {
-   "at": [
-    "Seabed"
-   ],
    "effects": {
-    "startMoves": 1
+    "restoreAt": [
+     "Seabed"
+    ]
    },
-   "why": "Many legs scuttling over the seabed (was evolveDiscount)"
+   "why": "Independent segments regrow, so a rest on the seabed heals a worm-like body fully."
   },
   "large_brain": {
    "effects": {
@@ -1585,10 +1616,15 @@
    "why": "Signature"
   },
   "oxytocin_bonding": {
+   "at": [
+    "Plain",
+    "Savanna",
+    "Steppe"
+   ],
    "effects": {
-    "friendGuard": 0.15
+    "friendGuard": 0.35
    },
-   "why": "Signature"
+   "why": "Bonded herds defend each other on open ground: much less damage with a friendly group next to it."
   },
   "budding": {
    "effects": {
@@ -1621,16 +1657,24 @@
    "why": "Signature"
   },
   "bioluminescence": {
+   "at": [
+    "DeepSeabed",
+    "Cave"
+   ],
    "effects": {
-    "killEp": 0.25
+    "cloak": true
    },
-   "why": "Signature"
+   "why": "Counter-illumination and light-lures hide it from watchers in the dark depths and caves."
   },
   "thymus": {
+   "at": [
+    "Jungle",
+    "Rainforest"
+   ],
    "effects": {
-    "homeGuard": 0.1
+    "poisonResist": 0.5
    },
-   "why": "T cells know self from foreign: less damage at home (was heal)"
+   "why": "A trained immune system shrugs off the infections of hot, wet forest."
   },
   "mucus_coat": {
    "effects": {
@@ -1667,12 +1711,12 @@
   },
   "hibernation_node": {
    "effects": {
-    "upkeepFreeAt": [
+    "restoreAt": [
      "Tundra",
-     "IceSheet"
+     "Cave"
     ]
    },
-   "why": "Grounded"
+   "why": "Grounded: a dormant winter sleep in a tundra burrow or a cave heals it to full."
   },
   "aquatic_larvae": {
    "effects": {
@@ -1711,22 +1755,22 @@
    "why": "The one coldAdapted item"
   },
   "salt_glands": {
-   "at": [
-    "SaltLake"
-   ],
    "effects": {
-    "starveResist": 0.2
+    "upkeepFreeAt": [
+     "SaltLake",
+     "Coast"
+    ]
    },
-   "why": "Flamingos, ducks and reptiles drink the brine and feed on salt lakes (its shallowSea moved to the Swimming behaviour)"
+   "why": "Drinking seawater is possible, so groups on salt lakes and coasts cost no upkeep."
   },
   "blowhole": {
-   "at": [
-    "River"
-   ],
    "effects": {
-    "disasterResist": 0.2
+    "disasterHalf": [
+     "Flood",
+     "Tsunami"
+    ]
    },
-   "why": "River dolphins and manatees breathe this way far from the sea's surf and swell"
+   "why": "A top-of-head nostril lets it breathe in rough, surging water, halving flood and tsunami losses."
   },
   "baleen_plates": {
    "at": [
@@ -1747,14 +1791,13 @@
    "why": "Tube feet grip best working the seabed"
   },
   "bipedal_gait": {
-   "at": [
-    "Savanna",
-    "Plain"
-   ],
    "effects": {
-    "evolveDiscount": 0.05
+    "freeMove": [
+     "Savanna",
+     "Plain"
+    ]
    },
-   "why": "Freed hands and long strides pay off crossing open ground"
+   "why": "Long upright strides cross open ground at no action cost."
   },
   "flippers": {
    "at": [
@@ -1806,58 +1849,62 @@
   },
   "mullerian_mimicry": {
    "at": [
-    "Reef",
-    "Wetland"
+    "Reef"
    ],
    "effects": {
     "swallowImmune": true
    },
-   "why": "Shared warning colours: predators can't swallow it whole"
+   "why": "Shared warning colours: predators can't swallow it whole on the reef."
   },
   "cnidocytes": {
    "at": [
     "Reef"
    ],
    "effects": {
-    "counterBoost": 0.2
+    "counterHalf": true
    },
-   "why": "Corals and anemones sting whatever brushes against the reef"
+   "why": "Anything that attacks a coral or anemone is stung, so it takes half the damage back on the reef."
   },
   "shell": {
    "at": [
-    "Lakebed"
+    "Lakebed",
+    "Seabed"
    ],
    "effects": {
-    "guard": 0.15
+    "swallowImmune": true
    },
-   "why": "Snails, mussels and pond turtles shut themselves in on the lake floor"
+   "why": "A hard shell the body pulls into cannot be swallowed whole on the bed."
   },
   "thick_hide": {
    "at": [
-    "Savanna"
+    "Savanna",
+    "Plain"
    ],
    "effects": {
-    "counterResist": 0.2
+    "guard": 0.4
    },
-   "why": "Rhinos and elephants shrug off the horns and teeth of the savanna"
+   "why": "Skin centimetres thick shrugs off teeth and horns on open ground."
   },
   "venomous_spines": {
    "at": [
-    "Coast"
+    "Coast",
+    "Reef"
    ],
    "effects": {
-    "counterBoost": 0.25
+    "counterBoost": 0.6
    },
-   "why": "Stonefish and stingrays in the shallows sting whatever treads on them"
+   "why": "Stonefish and rays sting whatever grabs them in the shallows, hurting attackers much harder."
   },
   "talons": {
    "at": [
-    "Mountain"
+    "Mountain",
+    "Canyon",
+    "Mesa"
    ],
    "effects": {
-    "attackBoost": 0.15
+    "attackBoost": 0.5
    },
-   "why": "Eagles strike from mountain crags"
+   "why": "Raptors strike hardest from crags and cliffs."
   },
   "acute_vision": {
    "at": [
@@ -1872,26 +1919,26 @@
   },
   "crushing_jaws": {
    "at": [
-    "Plain",
     "Steppe",
     "Reef"
    ],
    "effects": {
-    "killHeal": 0.15
+    "attackBoost": 0.55
    },
-   "why": "Nothing of a kill is wasted: hyenas crack the bones of the plains, shell-crushers the reef's molluscs"
+   "why": "Bone-crushing jaws hit far harder on the steppe where hyenas hunt and on the reef where shells are cracked."
   }
  },
  "ethology": {
   "scavenging": {
    "at": [
     "Seabed",
-    "DeepSeabed"
+    "DeepSeabed",
+    "Coast"
    ],
    "effects": {
-    "starveResist": 0.3
+    "freeHunt": true
    },
-   "why": "carrion rains onto the sea floor (marine snow, whale falls)"
+   "why": "Carrion needs no chase, so eating a carcass on the sea floor or strandline does not end the turn."
   },
   "active_predation": {
    "bonus": {
@@ -1920,19 +1967,20 @@
     "SaltWater"
    ],
    "effects": {
-    "attackBoost": 0.15
+    "attackBoost": 0.4
    },
-   "why": "chasing prey down in open water"
+   "why": "Chasing prey down in open water hits much harder there."
   },
   "plant_feeding": {
    "at": [
     "Wetland",
-    "CoalSwamp"
+    "CoalSwamp",
+    "Jungle"
    ],
    "effects": {
-    "starveResist": 0.25
+    "starveResist": 0.6
    },
-   "why": "the first land plants grew in swamps"
+   "why": "Lush swamp and jungle plants keep a grazer fed even when other food is short."
   },
   "silk_traps": {
    "effects": {
@@ -1973,20 +2021,23 @@
    "why": "sugar-fuelled hummingbirds and sunbirds dart between rainforest flowers (was starveResist)"
   },
   "fruit_eating": {
-   "at": [
-    "Jungle",
-    "BroadleafForest"
-   ],
    "effects": {
-    "starveResist": 0.25
+    "upkeepFreeAt": [
+     "Jungle",
+     "Rainforest",
+     "BroadleafForest"
+    ]
    },
-   "why": "fruiting trees in forest and jungle"
+   "why": "Fruiting trees feed it for nothing in forest and jungle."
   },
   "food_caching": {
    "effects": {
-    "starveResist": 0.35
+    "upkeepFreeAt": [
+     "ConiferForest",
+     "Steppe"
+    ]
    },
-   "why": "strongest starveResist, kept global"
+   "why": "Hoarded seeds and prey carry jays, squirrels and pikas through winter at no upkeep."
   },
   "fungus_farming": {
    "effects": {
@@ -1995,14 +2046,14 @@
    "why": "unique"
   },
   "grass_grazing": {
-   "at": [
-    "Steppe",
-    "Savanna"
-   ],
    "effects": {
-    "starveResist": 0.3
+    "upkeepFreeAt": [
+     "Steppe",
+     "Plain",
+     "Savanna"
+    ]
    },
-   "why": "grasslands"
+   "why": "Herds graze the grasslands: no upkeep there."
   },
   "tool_use": {
    "effects": {
@@ -2012,12 +2063,13 @@
   },
   "persistence_hunting": {
    "at": [
-    "Savanna"
+    "Savanna",
+    "Plain"
    ],
    "effects": {
-    "counterResist": 0.3
+    "bigGame": true
    },
-   "why": "running prey to exhaustion in open hot country"
+   "why": "Running prey to exhaustion lets hunters bring down much larger animals on open ground."
   },
   "hiding": {
    "effects": {
@@ -2083,9 +2135,9 @@
     "Jungle"
    ],
    "effects": {
-    "guard": 0.15
+    "guard": 0.35
    },
-   "why": "moth and butterfly eyespots flashed in the forest understorey"
+   "why": "Flashed eyespots startle attackers in the forest understorey, cutting damage."
   },
   "group_vigilance": {
    "at": [
@@ -2108,21 +2160,23 @@
   },
   "distraction_display": {
    "at": [
-    "Tundra"
+    "Tundra",
+    "Steppe"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "cloak": true
    },
-   "why": "plovers and sandpipers nest on open tundra and fake broken wings"
+   "why": "A faked broken wing draws predators away, so nests on tundra and steppe go unnoticed."
   },
   "stotting": {
    "at": [
-    "Savanna"
+    "Savanna",
+    "Plain"
    ],
    "effects": {
-    "guard": 0.2
+    "startMoves": 1
    },
-   "why": "springbok and gazelles pronk on the savanna"
+   "why": "Springing bounds start a turn at speed on open grassland."
   },
   "selfish_herd": {
    "effects": {
@@ -2144,12 +2198,13 @@
   },
   "mate_guarding": {
    "at": [
-    "Seabed"
+    "Seabed",
+    "Coast"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "kinFury": true
    },
-   "why": "crabs and amphipods guard mates on the sea floor"
+   "why": "Guarding a mate means fighting its own species at triple strength on the seabed and coast."
   },
   "egg_guarding": {
    "at": [
@@ -2171,21 +2226,22 @@
   },
   "courtship": {
    "at": [
-    "Coast"
+    "Coast",
+    "Reef"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "breedCooldown": 2
    },
-   "why": "fiddler crabs and horseshoe crabs court on shores"
+   "why": "Shore and reef courtship gatherings pair mates quickly, so births come two turns sooner there."
   },
   "nuptial_gifts": {
    "at": [
     "River"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "breedDiscount": 0.5
    },
-   "why": "dance flies swarm over streams with prey gifts"
+   "why": "Dance flies swarm over streams with prey gifts, so births there cost half."
   },
   "female_choice": {
    "effects": {
@@ -2198,51 +2254,58 @@
     "Rainforest"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "rainBreedFree": true
    },
-   "why": "birds of paradise and manakins dance in the rainforest"
+   "why": "Display grounds in the wet rainforest make mating free in the rain."
   },
   "feeding_young": {
    "at": [
+    "BroadleafForest",
     "ConiferForest"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "breedCooldown": 2
    },
-   "why": "the caterpillar flush of northern forests feeds nestlings"
+   "why": "Parents that feed their brood raise young faster in forests, shortening the wait between births."
   },
   "pair_bonds": {
    "at": [
-    "Tundra"
+    "Tundra",
+    "IceSheet"
    ],
    "effects": {
-    "breedCooldown": 1
+    "kinBreedRefund": true
    },
-   "why": "swans and geese pair for life and breed fast in the short Arctic summer"
+   "why": "Two partners raise young together: a birth beside another group of its kind on tundra or ice is free."
   },
   "leks": {
    "at": [
     "Steppe"
    ],
    "effects": {
-    "breedDiscount": 0.15
+    "freeBreed": true
    },
-   "why": "sage grouse and great bustards lek on open steppe (evolveDiscount dropped)"
+   "why": "Displaying males on open steppe leaves mating costing no action."
   },
   "biparental_care": {
+   "at": [
+    "Plain",
+    "Savanna"
+   ],
    "effects": {
-    "breedDiscount": 0.25
+    "homeGuard": 0.35
    },
-   "why": "strongest breedDiscount, kept global"
+   "why": "Both parents guard a ground nest on open country, taking much less damage in their own territory."
   },
   "mouthbrooding": {
    "at": [
-    "Lakebed"
+    "Lakebed",
+    "FreshWater"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "freeBreed": true
    },
-   "why": "cichlids of the great lakes"
+   "why": "Eggs and fry carried in the mouth need no separate nursing, so a birth takes no action in lakes."
   },
   "alloparenting": {
    "at": [
@@ -2279,18 +2342,24 @@
   },
   "kin_recognition": {
    "at": [
-    "Seabed"
+    "Seabed",
+    "Reef"
    ],
    "effects": {
-    "friendGuard": 0.15
+    "kinStrength": true
    },
-   "why": "smell of kin among bottom-living crustaceans and fish"
+   "why": "Recognised kin gang up and fight harder beside each other on the seabed and reef."
   },
   "family_groups": {
+   "at": [
+    "BroadleafForest",
+    "ConiferForest",
+    "Jungle"
+   ],
    "effects": {
-    "friendGuard": 0.15
+    "kinGuard": true
    },
-   "why": "strongest friendGuard, kept global"
+   "why": "Parents and young defend each other in forests: bonus defence beside kin."
   },
   "herding": {
    "at": [
@@ -2322,12 +2391,13 @@
   },
   "social_hierarchy": {
    "at": [
-    "FreshWater"
+    "FreshWater",
+    "Oasis"
    ],
    "effects": {
-    "heal": 0.1
+    "kinGuard": true
    },
-   "why": "cichlid and crayfish pecking orders settle fights in lakes"
+   "why": "Settled pecking orders in lakes and waterholes let kin stand together, each adding defence."
   },
   "cooperative_breeding": {
    "effects": {
@@ -2345,24 +2415,23 @@
    "why": "penguin, eider and sea-lion creches on the shore"
   },
   "social_grooming": {
-   "at": [
-    "BroadleafForest",
-    "ConiferForest"
-   ],
    "effects": {
-    "heal": 0.1
+    "restoreAt": [
+     "BroadleafForest",
+     "ConiferForest"
+    ]
    },
-   "why": "primates and birds groom in forests"
+   "why": "Mutual grooming in woodland removes parasites, so a rest there heals fully."
   },
   "superorganism": {
    "at": [
-    "Jungle",
-    "Rainforest"
+    "CoalSwamp",
+    "Oasis"
    ],
    "effects": {
-    "kinGuard": true
+    "kinStrength": true
    },
-   "why": "army-ant bivouacs and leafcutter colonies of tropical forests (tame moved)"
+   "why": "Driver-ant and termite colonies of lush wet ground hit harder with each of their own kind alongside."
   },
   "coalitions": {
    "at": [
@@ -2383,14 +2452,13 @@
    "why": "spider monkeys and chimps split into parties in the jungle"
   },
   "reciprocal_altruism": {
-   "at": [
-    "Cave",
-    "Karst"
-   ],
    "effects": {
-    "starveResist": 0.3
+    "upkeepFreeAt": [
+     "Cave",
+     "Karst"
+    ]
    },
-   "why": "vampire bats share blood meals in cave roosts"
+   "why": "Roost-mates share food, so cave colonies cost no upkeep."
   },
   "mixed_species_flocks": {
    "at": [
@@ -2402,13 +2470,13 @@
    "why": "mixed flocks of the Amazon canopy take in other species"
   },
   "matriarchs": {
-   "at": [
-    "Savanna"
-   ],
    "effects": {
-    "disasterResist": 0.3
+    "disasterHalf": [
+     "Wildfire",
+     "Flood"
+    ]
    },
-   "why": "elephant matriarchs remember water through drought"
+   "why": "Old females remember where to run when fire or flood comes."
   },
   "traditions": {
    "at": [
@@ -2421,16 +2489,23 @@
    "why": "chimp and orangutan cultures in tropical forest"
   },
   "large_societies": {
+   "at": [
+    "Plain",
+    "Steppe"
+   ],
    "effects": {
-    "counterBoost": 0.2
+    "friendGuard": 0.45
    },
-   "why": "many unrelated defenders strike back together (income removed)"
+   "why": "Cooperation among many on open ground shields every group with a friend beside it."
   },
   "retreat": {
    "effects": {
-    "counterResist": 0.2
+    "freeMove": [
+     "Cave",
+     "Karst"
+    ]
    },
-   "why": "iconic counterResist, kept global"
+   "why": "Backing off into a hole or cave costs no action."
   },
   "overgrowth_fights": {
    "at": [
@@ -2443,21 +2518,22 @@
   },
   "threat_display": {
    "at": [
-    "Reef"
+    "Reef",
+    "Coast"
    ],
    "effects": {
-    "guard": 0.15
+    "guard": 0.4
    },
-   "why": "reef fish and mantis shrimp flare and gape"
+   "why": "Flared fins and gapes bluff attackers on reefs and shores."
   },
   "submission": {
    "at": [
     "River"
    ],
    "effects": {
-    "guard": 0.15
+    "guard": 0.4
    },
-   "why": "crayfish and trout settle stream rank by submitting"
+   "why": "Submitting fish and crayfish settle stream rank without being badly hurt."
   },
   "territoriality": {
    "effects": {
@@ -2467,42 +2543,49 @@
   },
   "ritualised_fighting": {
    "at": [
-    "Seabed"
+    "Seabed",
+    "Reef",
+    "Coast"
    ],
    "effects": {
-    "counterResist": 0.25
+    "counterHalf": true
    },
-   "why": "lobster and crab pushing contests on the sea floor"
+   "why": "Rule-bound pushing contests leave attackers half the usual injury."
   },
   "rival_assessment": {
    "at": [
-    "Wetland"
+    "Wetland",
+    "River"
    ],
    "effects": {
-    "counterResist": 0.2
+    "counterHalf": true
    },
-   "why": "toads judge rivals by croak pitch in breeding ponds"
+   "why": "Picking fights it can win halves the damage taken back in wetlands and rivers."
   },
   "winner_effect": {
+   "at": [
+    "Savanna",
+    "Plain"
+   ],
    "effects": {
-    "killEp": 0.2
+    "killEp": 0.5
    },
-   "why": "winning brings more reward (was killHeal duplicate)"
+   "why": "Bolder winners on open ground earn much more EP for each foe wiped out."
   },
   "male_combat": {
    "at": [
     "Coast"
    ],
    "effects": {
-    "attackBoost": 0.15
+    "attackBoost": 0.45
    },
-   "why": "elephant seals and fiddler crabs fight on beaches"
+   "why": "Seals and crabs fight hardest on crowded beaches."
   },
   "dear_enemy": {
    "effects": {
-    "homeGuard": 0.15
+    "homeGuard": 0.35
    },
-   "why": "the global homeGuard"
+   "why": "Known neighbours spare each other, so it takes far less damage in its own territory."
   },
   "head_butting": {
    "effects": {
@@ -2522,18 +2605,18 @@
     "Coast"
    ],
    "effects": {
-    "starveResist": 0.3
+    "killEp": 0.6
    },
-   "why": "skuas and frigatebirds rob seabird colonies"
+   "why": "Robbing a kill's owner pays extra EP when the thief wipes out a foe on the shore."
   },
   "harems": {
    "at": [
     "Coast"
    ],
    "effects": {
-    "breedCooldown": 1
+    "breedEveryTurn": true
    },
-   "why": "elephant seals and sea lions hold beach harems"
+   "why": "One male holds a colony on the beach: births every turn on the coast."
   },
   "infanticide": {
    "at": [
@@ -2550,9 +2633,9 @@
     "ConiferForest"
    ],
    "effects": {
-    "attackBoost": 0.15
+    "kinFury": true
    },
-   "why": "deer and moose lock antlers in temperate woods"
+   "why": "Rival bulls lock antlers, so attacks on animals of its own species hit three times harder in woods."
   },
   "rutting_season": {
    "at": [
@@ -2574,12 +2657,13 @@
   },
   "pheromones": {
    "at": [
-    "Reef"
+    "Reef",
+    "Seabed"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "kinBreedRefund": true
    },
-   "why": "chemical spawning cues on the reef"
+   "why": "Chemical cues draw mates together, so a birth beside kin on reef or seabed costs no EP."
   },
   "substrate_vibration": {
    "effects": {
@@ -2604,18 +2688,18 @@
     "DeepSeabed"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "kinBreedRefund": true
    },
-   "why": "bioluminescent mating codes in the dark deep"
+   "why": "Flash codes find a mate in the dark, making births with a kin neighbour free in the deep."
   },
   "stridulation": {
    "at": [
     "Plain"
    ],
    "effects": {
-    "breedDiscount": 0.15
+    "breedCooldown": 2
    },
-   "why": "crickets and grasshoppers chirp across open meadows"
+   "why": "Chorus songs on open ground pair mates fast, so births come two turns sooner."
   },
   "display_postures": {
    "at": [
@@ -2625,9 +2709,9 @@
     "WhiteCliffs"
    ],
    "effects": {
-    "guard": 0.15
+    "guard": 0.4
    },
-   "why": "lizards display from rock outcrops and cliffs"
+   "why": "Showing off from cliff tops ends disputes early: much less damage taken there."
   },
   "scent_marking": {
    "effects": {
@@ -2641,9 +2725,9 @@
     "ConiferForest"
    ],
    "effects": {
-    "friendGuard": 0.15
+    "friendGuard": 0.35
    },
-   "why": "calls carry where you can't see through trees"
+   "why": "Calls carry through trees, so groups take much less damage with friends next to them."
   },
   "alarm_calls": {
    "at": [
@@ -2658,21 +2742,22 @@
   },
   "electric_signals": {
    "at": [
-    "River"
+    "River",
+    "FreshWater"
    ],
    "effects": {
-    "friendGuard": 0.15
+    "friendGuard": 0.4
    },
-   "why": "electric fish talk in murky rivers"
+   "why": "Electric fish coordinate in murky water, taking much less damage with a friendly group beside them."
   },
   "waggle_dance": {
    "at": [
     "Plain"
    ],
    "effects": {
-    "starveResist": 0.3
+    "income": 1
    },
-   "why": "bees dance the way to far wildflower meadows"
+   "why": "Bees recruiting to meadows bring in a steady flow of EP on open plains."
   },
   "learned_song": {
    "at": [
@@ -2690,18 +2775,19 @@
     "Savanna"
    ],
    "effects": {
-    "friendGuard": 0.15
+    "friendGuard": 0.4
    },
-   "why": "faces read across open ground by baboons"
+   "why": "Readable faces keep a group close and calm, guarding strongly with a friend beside it."
   },
   "duets": {
    "at": [
-    "Jungle"
+    "Jungle",
+    "Rainforest"
    ],
    "effects": {
-    "breedCooldown": 1
+    "kinBreedRefund": true
    },
-   "why": "gibbon and wren pairs keep their bond by duetting in the jungle (was breedDiscount)"
+   "why": "Duetting pairs bond tightly: a birth beside kin in the forest costs no EP."
   },
   "referential_calls": {
    "at": [
@@ -2727,9 +2813,9 @@
     "SaltWater"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "vision": 2
    },
-   "why": "humpback songs across the open ocean"
+   "why": "Long songs and listening carry for kilometres, letting it sense two tiles further in open sea."
   },
   "gestures": {
    "at": [
@@ -2737,9 +2823,9 @@
     "Rainforest"
    ],
    "effects": {
-    "friendGuard": 0.15
+    "friendGuard": 0.35
    },
-   "why": "apes gesture silently in dense tropical forest (was evolveDiscount)"
+   "why": "Silent gestures keep apes together in dense forest, so allies beside them cut damage."
   },
   "language": {
    "effects": {
@@ -2749,13 +2835,12 @@
    "why": "the one evolveDiscount; domestication replaces income"
   },
   "light_following": {
-   "at": [
-    "Reef"
-   ],
    "effects": {
-    "starveResist": 0.15
+    "freeMove": [
+     "Reef"
+    ]
    },
-   "why": "sunlit shallows where algae grow"
+   "why": "Drawn toward light, it moves freely over sunlit reef."
   },
   "home_range": {
    "effects": {
@@ -2765,12 +2850,13 @@
   },
   "vertical_migration": {
    "at": [
-    "SaltWater"
+    "SaltWater",
+    "DeepSeabed"
    ],
    "effects": {
-    "guard": 0.15
+    "cloak": true
    },
-   "why": "diel migration in the open sea"
+   "why": "Hiding in the dark depths by day keeps the group out of sight."
   },
   "facing_current": {
    "effects": {
@@ -2807,12 +2893,14 @@
   },
   "mass_dispersal": {
    "at": [
-    "Steppe"
+    "Steppe",
+    "Plain",
+    "Desert"
    ],
    "effects": {
-    "startMoves": 1
+    "foundKeeps": true
    },
-   "why": "locust swarms sweep the open grassland"
+   "why": "Swarms that settle together found a habitat center on open ground without losing the group."
   },
   "ballooning": {
    "effects": {
@@ -2908,12 +2996,13 @@
   },
   "tube_building": {
    "at": [
-    "Seabed"
+    "Seabed",
+    "DeepSeabed"
    ],
    "effects": {
-    "homeGuard": 0.2
+    "homeGuard": 0.4
    },
-   "why": "tube worms in sea-floor sediment"
+   "why": "Worms in their own sea-floor tubes take far less damage."
   },
   "burrow_systems": {
    "effects": {
@@ -2930,47 +3019,46 @@
     "Reef"
    ],
    "effects": {
-    "homeGuard": 0.3
+    "homeGuard": 0.4
    },
-   "why": "reef builders defend their reef"
+   "why": "Reef builders defend their own reef fiercely."
   },
   "rock_boring": {
-   "at": [
-    "Coast"
-   ],
    "effects": {
-    "homeGuard": 0.2
+    "restoreAt": [
+     "Coast",
+     "Reef"
+    ]
    },
-   "why": "piddocks bore into shore rock (underMoves duplicate replaced)"
+   "why": "Borers rest in their drilled shelters on rocky shores and reefs and heal fully."
   },
   "burrow_nests": {
-   "at": [
-    "Steppe"
-   ],
    "effects": {
-    "homeGuard": 0.2
+    "restoreAt": [
+     "Steppe",
+     "Desert"
+    ]
    },
-   "why": "marmots and ground squirrels nest under the steppe (underMoves/underAccess duplicates replaced)"
+   "why": "Resting in an underground nest heals fully on steppe and desert."
   },
   "silk_shelters": {
-   "at": [
-    "BroadleafForest",
-    "ConiferForest",
-    "Jungle"
-   ],
    "effects": {
-    "disasterResist": 0.2
+    "disasterHalf": [
+     "Tornado",
+     "Blizzard"
+    ]
    },
-   "why": "silk retreats in bark and leaves"
+   "why": "Silk retreats in bark and leaves ride out storms, halving tornado and blizzard losses."
   },
   "nesting": {
    "at": [
-    "Savanna"
+    "Savanna",
+    "Plain"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "freeBreed": true
    },
-   "why": "ostrich and dinosaur ground nests in open country"
+   "why": "Ground nests in open country let a clutch be laid without using an action."
   },
   "nest_defence": {
    "at": [
@@ -2986,18 +3074,20 @@
     "Desert"
    ],
    "effects": {
-    "breedDiscount": 0.3
+    "freeBreed": true
    },
-   "why": "solitary bees and wasps in sandy desert soils"
+   "why": "Cells stocked and sealed once need no tending, so reproducing takes no action in desert soils."
   },
   "incubation": {
    "at": [
-    "Plain"
+    "Plain",
+    "Steppe",
+    "Tundra"
    ],
    "effects": {
-    "breedCooldown": 1
+    "rainBreedFree": true
    },
-   "why": "ground-nesting birds and dinosaurs on open plains"
+   "why": "Brooding keeps eggs warm and dry, so a rainy birth costs no EP."
   },
   "colonial_nesting": {
    "at": [
@@ -3012,25 +3102,26 @@
    "why": "seabird and swallow colonies on cliffs"
   },
   "woven_nests": {
-   "at": [
-    "Wetland"
-   ],
    "effects": {
-    "breedDiscount": 0.2
+    "upkeepFreeAt": [
+     "Wetland",
+     "Jungle"
+    ]
    },
-   "why": "reed warblers and weavers weave in reedbeds"
+   "why": "Woven shelters make wet ground livable: no upkeep in wetlands and jungle."
   },
   "mud_nests": {
    "at": [
     "Canyon",
     "Mesa",
     "Danxia",
-    "WhiteCliffs"
+    "WhiteCliffs",
+    "River"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "foundKeeps": true
    },
-   "why": "cliff swallows plaster mud under ledges"
+   "why": "Plastering mud nests under ledges and on banks is a settlement: a habitat center is founded without losing the group."
   },
   "paper_nests": {
    "at": [
@@ -3039,9 +3130,9 @@
     "Jungle"
    ],
    "effects": {
-    "homeGuard": 0.2
+    "homeGuard": 0.4
    },
-   "why": "wasp combs hang in trees"
+   "why": "Wasp combs hang in trees and are fiercely defended at home."
   },
   "termite_mounds": {
    "at": [
@@ -3053,40 +3144,43 @@
    "why": "savanna termite cities"
   },
   "wax_combs": {
-   "at": [
-    "ConiferForest"
-   ],
    "effects": {
-    "starveResist": 0.3
+    "upkeepFreeAt": [
+     "ConiferForest",
+     "BroadleafForest"
+    ]
    },
-   "why": "honey stores carry bees through cold winters"
+   "why": "Honey stores carry the colony through the winters of northern forests at no upkeep."
   },
   "bubble_nests": {
    "at": [
-    "FreshWater"
+    "FreshWater",
+    "Wetland"
    ],
    "effects": {
-    "breedDiscount": 0.2
+    "kinBreedRefund": true
    },
-   "why": "bettas and gouramis in still ponds"
+   "why": "A shared bubble raft in still water lets a birth beside kin cost no EP."
   },
   "bowers": {
    "at": [
-    "BroadleafForest"
+    "BroadleafForest",
+    "Jungle"
    ],
    "effects": {
-    "breedDiscount": 0.25
+    "freeBreed": true
    },
-   "why": "bowerbirds in Australian woodland"
+   "why": "A decorated bower wins mates fast: reproducing takes no action in the forest."
   },
   "dam_building": {
    "at": [
-    "River"
+    "River",
+    "Wetland"
    ],
    "effects": {
-    "homeGuard": 0.2
+    "homeGuard": 0.4
    },
-   "why": "beaver dams on rivers (income removed)"
+   "why": "Beavers behind dams and lodges take much less damage in their own territory."
   },
   "moulting_behaviour": {
    "effects": {
@@ -3096,47 +3190,52 @@
    "why": "snowCloak can't be placed, so this keeps the global heal"
   },
   "basking": {
-   "effects": {
-    "fieldHeal": 0.03
-   },
-   "why": "unique"
-  },
-  "shade_seeking": {
    "at": [
-    "Desert"
+    "Desert",
+    "Mesa"
    ],
    "effects": {
-    "disasterResist": 0.2
+    "startMoves": 1
    },
-   "why": "desert heat"
+   "why": "A sun-warmed body starts the day active, with an extra action on hot dry ground."
+  },
+  "shade_seeking": {
+   "effects": {
+    "restoreAt": [
+     "Desert"
+    ]
+   },
+   "why": "Resting in shade or a burrow lets it fully recover from desert heat."
   },
   "antenna_grooming": {
    "at": [
     "Cave",
-    "Karst"
+    "Karst",
+    "Jungle",
+    "Rainforest"
    ],
    "effects": {
-    "poisonResist": 0.15
+    "vision": 2
    },
-   "why": "cave crickets keep long antennae clean in damp, mouldy caves"
+   "why": "Clean antennae and legs sense further in dark caves and dense forest."
   },
   "scratching": {
    "at": [
-    "Steppe"
+    "Steppe",
+    "Plain"
    ],
    "effects": {
-    "poisonResist": 0.15
+    "poisonResist": 0.5
    },
-   "why": "ticks wait on grass stems"
+   "why": "Scratching off ticks and parasites in grassland cuts disease strongly."
   },
   "skin_rubbing": {
-   "at": [
-    "Coast"
-   ],
    "effects": {
-    "poisonResist": 0.15
+    "restoreAt": [
+     "Coast"
+    ]
    },
-   "why": "orcas rub on pebble beaches"
+   "why": "Rubbing on pebble beaches scrapes off parasites, so resting on the coast heals fully."
   },
   "mud_wallowing": {
    "effects": {
@@ -3149,30 +3248,28 @@
   },
   "wound_licking": {
    "at": [
-    "Savanna"
-   ],
-   "effects": {
-    "heal": 0.15
-   },
-   "why": "lions lick hunting wounds"
-  },
-  "panting": {
-   "at": [
+    "Savanna",
     "Plain"
    ],
    "effects": {
-    "disasterResist": 0.2
+    "killHeal": 0.4
    },
-   "why": "cooling on hot open ground with no shade"
+   "why": "Predators lick hunting wounds clean, regaining health after a kill."
+  },
+  "panting": {
+   "effects": {
+    "disasterHalf": [
+     "Wildfire",
+     "Sandstorm"
+    ]
+   },
+   "why": "Cooling by panting halves the harm of fire and desert heat storms."
   },
   "preening": {
-   "at": [
-    "Wetland"
-   ],
    "effects": {
-    "heal": 0.1
+    "rainMoves": true
    },
-   "why": "waterbirds oil feathers in marshes"
+   "why": "An oiled, waterproof coat lets it act with extra speed in the rain."
   },
   "huddling": {
    "effects": {
@@ -3184,14 +3281,13 @@
    "why": "grounded disaster; global disasterResist"
   },
   "cleaning_stations": {
-   "at": [
-    "Reef"
-   ],
    "effects": {
-    "poisonResist": 0.2,
-    "heal": 0.05
+    "restoreAt": [
+     "Reef",
+     "Seabed"
+    ]
    },
-   "why": "cleaner wrasse stations on reefs"
+   "why": "Cleaners at stations heal visitors: a rest on a reef or seabed restores full HP."
   },
   "dust_bathing": {
    "effects": {
@@ -3213,14 +3309,12 @@
    "why": "grounded"
   },
   "nest_sanitation": {
-   "at": [
-    "BroadleafForest",
-    "ConiferForest"
-   ],
    "effects": {
-    "breedCooldown": 1
+    "restoreAt": [
+     "BroadleafForest"
+    ]
    },
-   "why": "clean tree-hole nests let the next brood start sooner (fungusFood duplicate replaced)"
+   "why": "Clean tree-hole nests are free of parasites, so a rest in broadleaf woodland heals fully."
   },
   "anting": {
    "at": [
@@ -3228,18 +3322,18 @@
     "ConiferForest"
    ],
    "effects": {
-    "poisonResist": 0.15
+    "poisonResist": 0.6
    },
-   "why": "forest birds rub in ants"
+   "why": "Formic acid from ants kills parasites on forest birds."
   },
   "latrines": {
    "at": [
     "Savanna"
    ],
    "effects": {
-    "poisonResist": 0.15
+    "poisonResist": 0.4
    },
-   "why": "rhino and hyena middens (centerFreeMove duplicate replaced)"
+   "why": "Fixed dung sites keep infection out of the savanna's feeding grounds."
   },
   "self_medication": {
    "at": [
@@ -3247,18 +3341,18 @@
     "Rainforest"
    ],
    "effects": {
-    "poisonResist": 0.35
+    "poisonResist": 0.6
    },
-   "why": "chimps' bitter pith, parrots' clay licks in tropical forest"
+   "why": "Eating bitter plants and clay neutralises forest toxins and parasites."
   },
   "daily_rhythm": {
-   "at": [
-    "SaltWater"
-   ],
    "effects": {
-    "heal": 0.1
+    "upkeepFreeAt": [
+     "Coast",
+     "SaltWater"
+    ]
    },
-   "why": "day-night cycle of the sunlit sea"
+   "why": "Timing activity to the tides saves energy, so groups on the coast and at sea cost no upkeep."
   },
   "shelter_resting": {
    "effects": {
@@ -3271,32 +3365,32 @@
    "why": "grounded"
   },
   "sleep": {
-   "at": [
-    "Seabed"
-   ],
    "effects": {
-    "heal": 0.1
+    "restoreAt": [
+     "Seabed",
+     "Lakebed"
+    ]
    },
-   "why": "fish rest on the bottom and in crevices"
+   "why": "Fish rest deeply in bottom crevices, so a rest there heals fully."
   },
   "mucus_cocoon": {
    "at": [
-    "Wetland"
+    "Wetland",
+    "Desert"
    ],
    "effects": {
-    "poisonResist": 0.2
+    "desertAdapted": true
    },
-   "why": "lungfish in drying swamps"
+   "why": "A mucus cocoon rides out drying swamps and droughts, so dry ground is no hardship."
   },
   "deep_sleep": {
-   "at": [
-    "Cave",
-    "Karst"
-   ],
    "effects": {
-    "heal": 0.15
+    "restoreAt": [
+     "Hill",
+     "ConiferForest"
+    ]
    },
-   "why": "safe dark dens for slow-wave sleep"
+   "why": "Slow-wave sleep in sheltered dens fully restores it."
   },
   "nocturnal_refuge": {
    "at": [
@@ -3308,16 +3402,15 @@
    "why": "active only in the desert night (guard/Tornado replaced)"
   },
   "roosting": {
-   "at": [
-    "Canyon",
-    "Mesa",
-    "Danxia",
-    "WhiteCliffs"
-   ],
    "effects": {
-    "heal": 0.1
+    "restoreAt": [
+     "Canyon",
+     "Mesa",
+     "Danxia",
+     "WhiteCliffs"
+    ]
    },
-   "why": "safe roosts on cliff ledges"
+   "why": "Resting high on ledges out of predators' reach restores it fully."
   },
   "dreaming_sleep": {
    "at": [
@@ -3340,12 +3433,13 @@
   },
   "communal_roosts": {
    "at": [
-    "Wetland"
+    "Wetland",
+    "Coast"
    ],
    "effects": {
-    "friendGuard": 0.15
+    "kinGuard": true
    },
-   "why": "starling and swallow roosts in reedbeds"
+   "why": "Many sleepers watch each other: bonus defence beside kin on wetlands and coasts."
   },
   "hanging_roost": {
    "effects": {
@@ -3361,9 +3455,9 @@
     "Plain"
    ],
    "effects": {
-    "guard": 0.15
+    "cloak": true
    },
-   "why": "rabbits and deer use the twilight shift on open plains"
+   "why": "Moving in the dim twilight between predators' shifts keeps it unseen on open plains."
   },
   "winter_dens": {
    "effects": {
@@ -3375,13 +3469,13 @@
    "why": "grounded; duplicate mountainClimb dropped"
   },
   "sleeping_nests": {
-   "at": [
-    "Rainforest"
-   ],
    "effects": {
-    "heal": 0.1
+    "restoreAt": [
+     "Jungle",
+     "Rainforest"
+    ]
    },
-   "why": "apes build tree beds in rainforest"
+   "why": "A fresh tree bed each night restores apes fully when they rest in the forest."
   },
   "sleeping_on_the_wing": {
    "effects": {
@@ -3399,41 +3493,43 @@
    "why": "meerkat sentinels in the Kalahari"
   },
   "rafting_rest": {
-   "at": [
-    "Coast"
-   ],
    "effects": {
-    "heal": 0.1
+    "restoreAt": [
+     "SaltWater"
+    ]
    },
-   "why": "sea otters rest in coastal kelp"
+   "why": "Floating in a kelp raft is a fully restful sleep at sea."
   },
   "constriction": {
    "at": [
     "Jungle",
-    "Rainforest"
+    "Rainforest",
+    "Wetland"
    ],
    "effects": {
-    "attackBoost": 0.15
+    "bigGame": true
    },
-   "why": "Boas and pythons coil around prey in the rainforest"
+   "why": "Coils let it overpower and swallow far larger prey in wet forest and swamp."
   },
   "blood_feeding": {
    "at": [
     "River"
    ],
    "effects": {
-    "starveResist": 0.25
+    "bigGame": true
    },
-   "why": "Leeches and mosquitoes wait long between blood meals by the water"
+   "why": "Blood feeders can attack far larger hosts along rivers."
   },
   "puffing_up": {
    "at": [
-    "Wetland"
+    "Wetland",
+    "Reef",
+    "Coast"
    ],
    "effects": {
-    "guard": 0.15
+    "swallowImmune": true
    },
-   "why": "Toads swell up when a snake finds them in the marsh"
+   "why": "Swelling up makes it too big to swallow in marsh, reef and shore shallows."
   },
   "swimming": {
    "effects": {
