@@ -44887,9 +44887,7 @@
   {
    "k": "Gained with {0}",
    "v": "Ottenuta con {0}"
-  }
- ]
-}  },
+  },
   {
    "k": "Abilities and actions",
    "v": "Abilità e azioni"
@@ -44961,3 +44959,6 @@
   {
    "k": "And every animal of a player's species with {0}",
    "v": "E ogni animale di una specie di un giocatore con {0}"
+  }
+ ]
+}

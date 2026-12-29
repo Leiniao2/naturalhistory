@@ -48063,9 +48063,7 @@
   {
    "k": "Gained with {0}",
    "v": "{0}(으)로 얻음"
-  }
- ]
-}  },
+  },
   {
    "k": "Abilities and actions",
    "v": "능력과 행동"
@@ -48137,3 +48135,6 @@
   {
    "k": "And every animal of a player's species with {0}",
    "v": "그리고 {0}을(를) 가진 플레이어 종의 동물 모두"
+  }
+ ]
+}

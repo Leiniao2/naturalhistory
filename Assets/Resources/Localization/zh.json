@@ -48267,9 +48267,7 @@
   {
    "k": "Gained with {0}",
    "v": "由{0}获得"
-  }
- ]
-}  },
+  },
   {
    "k": "Abilities and actions",
    "v": "能力与行动"
@@ -48341,3 +48339,6 @@
   {
    "k": "And every animal of a player's species with {0}",
    "v": "以及玩家所有拥有{0}的物种的动物"
+  }
+ ]
+}

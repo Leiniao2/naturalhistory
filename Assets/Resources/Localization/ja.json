@@ -48103,9 +48103,7 @@
   {
    "k": "Gained with {0}",
    "v": "{0}で得た"
-  }
- ]
-}  },
+  },
   {
    "k": "Abilities and actions",
    "v": "能力と行動"
@@ -48177,3 +48175,6 @@
   {
    "k": "And every animal of a player's species with {0}",
    "v": "さらに、{0}をもつプレイヤーの種の動物すべて"
+  }
+ ]
+}
