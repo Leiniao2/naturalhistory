@@ -210,6 +210,7 @@ namespace NaturalHistory.World
             // hungry: dormancy sleeps it off, blubber halves the loss
             // moments for its species' item tasks (Progression/TreeTasks): food found again after going
             // hungry, a bad wound rested off, poison or infection thrown off
+            if (AnimalActions.Encysted(this)) { fed = true; AnimalActions.Hatch(this); } // a cyst keeps it through hunger, and opens now
             if (!fed) Starved = true;
             else if (Starved) { Starved = false; Progression.TreeTasks.Count(this, "famine"); }
             if (rested && PoisonTurns == 0 && Hp < 0.5f * MaxHp) Progression.TreeTasks.Count(this, "heal");

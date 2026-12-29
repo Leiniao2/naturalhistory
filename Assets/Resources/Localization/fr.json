@@ -44963,6 +44963,126 @@
   {
    "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
    "v": "Sur les traces du {0} : {1} lieux de plus où il vit figurent sur ta carte"
+  },
+  {
+   "k": "Phagocytosis",
+   "v": "Phagocytose"
+  },
+  {
+   "k": "Engulfs smaller protists whole (its Engulf action), and its species keeps one of the swallowed one's abilities, as early cells took in the bacteria that became their mitochondria.",
+   "v": "Englobe en entier les protistes plus petits (action Englober), et son espèce garde une des capacités de celui qu'elle a avalé, comme les premières cellules ont gardé les bactéries devenues leurs mitochondries."
+  },
+  {
+   "k": "Toxicysts",
+   "v": "Toxicystes"
+  },
+  {
+   "k": "Fires poisoned darts from under its surface (its Toxicyst volley action).",
+   "v": "Décoche des dards empoisonnés logés sous sa surface (action Salve de toxicystes)."
+  },
+  {
+   "k": "Encystment",
+   "v": "Enkystement"
+  },
+  {
+   "k": "Can seal itself in a tough cyst (its Encyst action): nothing harms it and it doesn't go hungry until its next turn.",
+   "v": "Peut s'enfermer dans un kyste résistant (action S'enkyster) : rien ne lui fait de mal et il n'a pas faim jusqu'à son prochain tour."
+  },
+  {
+   "k": "Flagellum",
+   "v": "Flagelle"
+  },
+  {
+   "k": "Swims by lashing a whip-like flagellum (its Flagellar dash action: two more moves this turn).",
+   "v": "Nage en fouettant un flagelle (action Sprint flagellaire : deux déplacements de plus ce tour-ci)."
+  },
+  {
+   "k": "Contractile body",
+   "v": "Corps contractile"
+  },
+  {
+   "k": "Can snap its body short in a few milliseconds (its Contract action: the next attack misses).",
+   "v": "Peut raccourcir son corps en quelques millisecondes (action Se contracter : la prochaine attaque échoue)."
+  },
+  {
+   "k": "Breeds fast (by splitting in two, for a protist): it can reproduce sooner after each birth.",
+   "v": "Se reproduit vite (en se divisant en deux, pour un protiste) : il peut se reproduire plus tôt après chaque naissance."
+  },
+  {
+   "k": "Engulf",
+   "v": "Englober"
+  },
+  {
+   "k": "Wraps itself round a smaller protist next to it and takes it in whole: the protist is gone, it heals by half its HP, and your species keeps one of the swallowed one's abilities for good.",
+   "v": "S'enroule autour d'un protiste plus petit à côté et l'absorbe en entier : le protiste disparaît, il récupère la moitié de ses PV, et ton espèce garde pour toujours une des capacités de l'avalé."
+  },
+  {
+   "k": "Toxicyst volley",
+   "v": "Salve de toxicystes"
+  },
+  {
+   "k": "Fires a volley of toxicysts into an animal next to it: it is poisoned and has half its actions next turn.",
+   "v": "Décoche une salve de toxicystes dans un animal à côté : il est empoisonné et n'a que la moitié de ses actions au prochain tour."
+  },
+  {
+   "k": "Encyst",
+   "v": "S'enkyster"
+  },
+  {
+   "k": "Seals itself in a cyst for the rest of its turn: nothing harms it and it doesn't go hungry until its next turn begins.",
+   "v": "S'enferme dans un kyste pour le reste de son tour : rien ne lui fait de mal et il n'a pas faim avant le début de son prochain tour."
+  },
+  {
+   "k": "Flagellar dash",
+   "v": "Sprint flagellaire"
+  },
+  {
+   "k": "Lashes its flagellum hard: two more moves this turn.",
+   "v": "Fouette fort son flagelle : deux déplacements de plus ce tour-ci."
+  },
+  {
+   "k": "Contract",
+   "v": "Se contracter"
+  },
+  {
+   "k": "Snaps its body short in a few milliseconds: the next attack on it misses.",
+   "v": "Raccourcit son corps en quelques millisecondes : la prochaine attaque contre lui échoue."
+  },
+  {
+   "k": "No smaller protist next to it",
+   "v": "Aucun protiste plus petit à côté"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP)",
+   "v": "{0} a englobé {1} (+{2} PV)"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP) and took in its {3} for good",
+   "v": "{0} a englobé {1} (+{2} PV) et en a gardé pour toujours {3}"
+  },
+  {
+   "k": "The {0} fired its toxicysts into the {1}: poisoned, with half its actions next turn",
+   "v": "{0} a décoché ses toxicystes dans {1} : empoisonné, avec moitié moins d'actions au prochain tour"
+  },
+  {
+   "k": "The {0} sealed itself in a cyst: nothing harms it until its next turn",
+   "v": "{0} s'est enfermé dans un kyste : rien ne lui fait de mal jusqu'à son prochain tour"
+  },
+  {
+   "k": "The {0} lashed its flagellum: two more moves this turn",
+   "v": "{0} a fouetté son flagelle : deux déplacements de plus ce tour-ci"
+  },
+  {
+   "k": "The {0} snapped short: the next attack on it misses",
+   "v": "{0} s'est contracté : la prochaine attaque contre lui échouera"
+  },
+  {
+   "k": "Encysted: nothing harms it until its next turn",
+   "v": "Enkysté : rien ne lui fait de mal jusqu'à son prochain tour"
+  },
+  {
+   "k": "{0} attacked the {1}, but it is sealed in its cyst",
+   "v": "{0} a attaqué {1}, mais il est enfermé dans son kyste"
   }
  ]
 }

@@ -48255,6 +48255,126 @@
   {
    "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
    "v": "По следам вида «{0}»: ещё {1} мест(а), где он живёт, на вашей карте"
+  },
+  {
+   "k": "Phagocytosis",
+   "v": "Фагоцитоз"
+  },
+  {
+   "k": "Engulfs smaller protists whole (its Engulf action), and its species keeps one of the swallowed one's abilities, as early cells took in the bacteria that became their mitochondria.",
+   "v": "Целиком заглатывает протистов поменьше (действие «Заглатывание»), и его вид сохраняет одну из способностей проглоченного — как первые клетки сохранили бактерии, ставшие их митохондриями."
+  },
+  {
+   "k": "Toxicysts",
+   "v": "Токсицисты"
+  },
+  {
+   "k": "Fires poisoned darts from under its surface (its Toxicyst volley action).",
+   "v": "Выстреливает отравленные стрелки из-под поверхности тела (действие «Залп токсицист»)."
+  },
+  {
+   "k": "Encystment",
+   "v": "Инцистирование"
+  },
+  {
+   "k": "Can seal itself in a tough cyst (its Encyst action): nothing harms it and it doesn't go hungry until its next turn.",
+   "v": "Может запереться в прочной цисте (действие «Инцистироваться»): до следующего хода ничто ему не вредит и он не голодает."
+  },
+  {
+   "k": "Flagellum",
+   "v": "Жгутик"
+  },
+  {
+   "k": "Swims by lashing a whip-like flagellum (its Flagellar dash action: two more moves this turn).",
+   "v": "Плавает, хлеща похожим на кнут жгутиком (действие «Жгутиковый рывок»: на два перемещения больше в этот ход)."
+  },
+  {
+   "k": "Contractile body",
+   "v": "Сократимое тело"
+  },
+  {
+   "k": "Can snap its body short in a few milliseconds (its Contract action: the next attack misses).",
+   "v": "Может за миллисекунды резко укоротить тело (действие «Сжаться»: следующая атака промахнётся)."
+  },
+  {
+   "k": "Breeds fast (by splitting in two, for a protist): it can reproduce sooner after each birth.",
+   "v": "Быстро размножается (протисты — делясь надвое): после каждого рождения может размножиться раньше."
+  },
+  {
+   "k": "Engulf",
+   "v": "Заглатывание"
+  },
+  {
+   "k": "Wraps itself round a smaller protist next to it and takes it in whole: the protist is gone, it heals by half its HP, and your species keeps one of the swallowed one's abilities for good.",
+   "v": "Обволакивает протиста поменьше рядом и заглатывает целиком: тот исчезает, сам восстанавливает половину его ОЗ, а ваш вид навсегда сохраняет одну из способностей проглоченного."
+  },
+  {
+   "k": "Toxicyst volley",
+   "v": "Залп токсицист"
+  },
+  {
+   "k": "Fires a volley of toxicysts into an animal next to it: it is poisoned and has half its actions next turn.",
+   "v": "Выпускает залп токсицист в животное рядом: оно отравлено, и в следующий ход у него вдвое меньше действий."
+  },
+  {
+   "k": "Encyst",
+   "v": "Инцистироваться"
+  },
+  {
+   "k": "Seals itself in a cyst for the rest of its turn: nothing harms it and it doesn't go hungry until its next turn begins.",
+   "v": "Запирается в цисте до конца своего хода: пока не начнётся его следующий ход, ничто ему не вредит и он не голодает."
+  },
+  {
+   "k": "Flagellar dash",
+   "v": "Жгутиковый рывок"
+  },
+  {
+   "k": "Lashes its flagellum hard: two more moves this turn.",
+   "v": "Сильно хлещет жгутиком: на два перемещения больше в этот ход."
+  },
+  {
+   "k": "Contract",
+   "v": "Сжаться"
+  },
+  {
+   "k": "Snaps its body short in a few milliseconds: the next attack on it misses.",
+   "v": "За миллисекунды резко укорачивает тело: следующая атака на него промахнётся."
+  },
+  {
+   "k": "No smaller protist next to it",
+   "v": "Рядом нет протиста поменьше"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP)",
+   "v": "{0} заглотил: {1} (+{2} ОЗ)"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP) and took in its {3} for good",
+   "v": "{0} заглотил: {1} (+{2} ОЗ) — и навсегда перенял способность «{3}»"
+  },
+  {
+   "k": "The {0} fired its toxicysts into the {1}: poisoned, with half its actions next turn",
+   "v": "{0} выпустил токсицисты в цель: {1} отравлен, в следующий ход у него вдвое меньше действий"
+  },
+  {
+   "k": "The {0} sealed itself in a cyst: nothing harms it until its next turn",
+   "v": "{0} заперся в цисте: до следующего хода ничто ему не вредит"
+  },
+  {
+   "k": "The {0} lashed its flagellum: two more moves this turn",
+   "v": "{0} сильно хлестнул жгутиком: на два перемещения больше в этот ход"
+  },
+  {
+   "k": "The {0} snapped short: the next attack on it misses",
+   "v": "{0} резко сжался: следующая атака на него промахнётся"
+  },
+  {
+   "k": "Encysted: nothing harms it until its next turn",
+   "v": "В цисте: до следующего хода ничто не вредит"
+  },
+  {
+   "k": "{0} attacked the {1}, but it is sealed in its cyst",
+   "v": "{0} напал на {1}, но тот заперт в цисте"
   }
  ]
 }

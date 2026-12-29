@@ -75,7 +75,9 @@ namespace NaturalHistory.World
                             Blubber = "blubber", Prolific = "prolific",
                             Inflation = "inflation", Thanatosis = "thanatosis", ReflexBleeding = "reflex_bleeding",
                             BloodSquirt = "blood_squirt", Slime = "slime", Bioluminescence = "bioluminescence",
-                            SiltCloud = "silt_cloud", Trap = "trap", PlacoidScales = "placoid_scales";
+                            SiltCloud = "silt_cloud", Trap = "trap", PlacoidScales = "placoid_scales",
+                            Phagocytosis = "phagocytosis", Toxicysts = "toxicysts", Encystment = "encystment",
+                            Flagellum = "flagellum", Contractile = "contractile";
 
         private static List<AbilityDefinition> all;
         private static readonly Dictionary<string, List<AbilityDefinition>> bySpecies = new();
@@ -125,7 +127,8 @@ namespace NaturalHistory.World
         }
 
         // The abilities `player`'s items of `def` give it that its species hasn't by nature: each
-        // one whose unlocking Function or Behavior they have acquired (player: -1 the human's)
+        // one whose unlocking Function or Behavior they have acquired, and each it has taken in by
+        // engulfing (SpeciesTraits.absorbed: Absorb) (player: -1 the human's)
         private static readonly Dictionary<(int player, string species), (int version, List<AbilityDefinition> list)> gained = new();
         public static List<AbilityDefinition> Gained(SpeciesDefinition def, int player = -1)
         {
@@ -135,10 +138,24 @@ namespace NaturalHistory.World
             var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
             var own = Of(def);
             var list = traits == null ? new List<AbilityDefinition>()
-                : All.Where(a => a.NeedsUnlock && !own.Contains(a)
-                                 && (a.unlockFunctions.Any(traits.functions.Contains) || a.unlockBehaviors.Any(traits.behaviors.Contains))).ToList();
+                : All.Where(a => !own.Contains(a) && (traits.absorbed.Contains(a.id) || (a.NeedsUnlock
+                                 && (a.unlockFunctions.Any(traits.functions.Contains) || a.unlockBehaviors.Any(traits.behaviors.Contains))))).ToList();
             gained[key] = (TraitBonuses.Version, list);
             return list;
+        }
+
+        // `eater` (a player's group) has engulfed `prey`: its player's species takes in one of the
+        // prey's abilities it hasn't got, at random, for good (SpeciesTraits.absorbed); its name, or null
+        public static string Absorb(ColonyGroup eater, ColonyGroup prey, System.Random rng)
+        {
+            var evolution = EvolutionManager.Instance;
+            if (eater?.Owner == null || eater.Definition == null || prey?.Definition == null || evolution == null) return null;
+            var options = Of(prey).Where(a => Has(prey, a.id) && !Has(eater, a.id)).ToList();
+            if (options.Count == 0) return null;
+            var pick = options[rng.Next(options.Count)];
+            evolution.TraitsOf(eater.Owner.Index, eater.Definition.id).absorbed.Add(pick.id);
+            ProgressionManager.Instance?.ItemsAcquired(); // its groups' abilities change (TraitBonuses.Version)
+            return Loc.T(pick.name);
         }
 
         // Whether the group can use the ability now

@@ -48295,6 +48295,126 @@
   {
    "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
    "v": "{0}の足跡をたどって：その生息地がさらに {1} か所、地図に載った"
+  },
+  {
+   "k": "Phagocytosis",
+   "v": "食作用"
+  },
+  {
+   "k": "Engulfs smaller protists whole (its Engulf action), and its species keeps one of the swallowed one's abilities, as early cells took in the bacteria that became their mitochondria.",
+   "v": "自分より小さな原生生物を丸ごと取り込み（「取り込み」アクション）、その種は呑み込んだ相手の能力を1つずつ受け継ぐ。初期の細胞が、のちにミトコンドリアとなる細菌を取り込んだように。"
+  },
+  {
+   "k": "Toxicysts",
+   "v": "毒胞"
+  },
+  {
+   "k": "Fires poisoned darts from under its surface (its Toxicyst volley action).",
+   "v": "体表の下から毒の矢を放つ（「毒胞の一斉射」アクション）。"
+  },
+  {
+   "k": "Encystment",
+   "v": "シスト形成"
+  },
+  {
+   "k": "Can seal itself in a tough cyst (its Encyst action): nothing harms it and it doesn't go hungry until its next turn.",
+   "v": "丈夫なシストに閉じこもれる（「シスト化」アクション）：次のターンまで何も傷つけられず、飢えもしない。"
+  },
+  {
+   "k": "Flagellum",
+   "v": "鞭毛"
+  },
+  {
+   "k": "Swims by lashing a whip-like flagellum (its Flagellar dash action: two more moves this turn).",
+   "v": "鞭のような鞭毛を打って泳ぐ（「鞭毛ダッシュ」アクション：このターン2マス多く動ける）。"
+  },
+  {
+   "k": "Contractile body",
+   "v": "収縮する体"
+  },
+  {
+   "k": "Can snap its body short in a few milliseconds (its Contract action: the next attack misses).",
+   "v": "数ミリ秒で体を縮められる（「収縮」アクション：次の攻撃が外れる）。"
+  },
+  {
+   "k": "Breeds fast (by splitting in two, for a protist): it can reproduce sooner after each birth.",
+   "v": "繁殖が早い（原生生物なら二分裂で）：出産のたびに、より早く次の繁殖ができる。"
+  },
+  {
+   "k": "Engulf",
+   "v": "取り込み"
+  },
+  {
+   "k": "Wraps itself round a smaller protist next to it and takes it in whole: the protist is gone, it heals by half its HP, and your species keeps one of the swallowed one's abilities for good.",
+   "v": "隣にいる自分より小さな原生生物を包み込んで丸ごと取り込む：相手は消え、自分はそのHPの半分を回復し、あなたの種は相手の能力を1つ永久に得る。"
+  },
+  {
+   "k": "Toxicyst volley",
+   "v": "毒胞の一斉射"
+  },
+  {
+   "k": "Fires a volley of toxicysts into an animal next to it: it is poisoned and has half its actions next turn.",
+   "v": "隣の動物に毒胞を一斉に撃ち込む：毒に冒され、次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Encyst",
+   "v": "シスト化"
+  },
+  {
+   "k": "Seals itself in a cyst for the rest of its turn: nothing harms it and it doesn't go hungry until its next turn begins.",
+   "v": "このターンの残りをシストに閉じこもって過ごす：次のターンが始まるまで何も傷つけられず、飢えもしない。"
+  },
+  {
+   "k": "Flagellar dash",
+   "v": "鞭毛ダッシュ"
+  },
+  {
+   "k": "Lashes its flagellum hard: two more moves this turn.",
+   "v": "鞭毛を強く打つ：このターン2マス多く動ける。"
+  },
+  {
+   "k": "Contract",
+   "v": "収縮"
+  },
+  {
+   "k": "Snaps its body short in a few milliseconds: the next attack on it misses.",
+   "v": "数ミリ秒で体を縮める：次にこれを狙う攻撃が外れる。"
+  },
+  {
+   "k": "No smaller protist next to it",
+   "v": "隣に自分より小さな原生生物がいない"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP)",
+   "v": "{0}が{1}を取り込んだ（+{2} HP）"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP) and took in its {3} for good",
+   "v": "{0}が{1}を取り込み（+{2} HP）、その{3}を永久に得た"
+  },
+  {
+   "k": "The {0} fired its toxicysts into the {1}: poisoned, with half its actions next turn",
+   "v": "{0}が{1}に毒胞を撃ち込んだ：毒に冒され、次のターンの行動が半分になる"
+  },
+  {
+   "k": "The {0} sealed itself in a cyst: nothing harms it until its next turn",
+   "v": "{0}がシストに閉じこもった：次のターンまで何も傷つけられない"
+  },
+  {
+   "k": "The {0} lashed its flagellum: two more moves this turn",
+   "v": "{0}が鞭毛を強く打った：このターン2マス多く動ける"
+  },
+  {
+   "k": "The {0} snapped short: the next attack on it misses",
+   "v": "{0}が体を縮めた：次にこれを狙う攻撃は外れる"
+  },
+  {
+   "k": "Encysted: nothing harms it until its next turn",
+   "v": "シスト化：次のターンまで何も傷つけられない"
+  },
+  {
+   "k": "{0} attacked the {1}, but it is sealed in its cyst",
+   "v": "{0}が{1}を攻撃したが、{1}はシストに閉じこもっている"
   }
  ]
 }

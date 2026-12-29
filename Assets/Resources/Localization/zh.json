@@ -48459,6 +48459,126 @@
   {
    "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
    "v": "循着{0}的踪迹：又有 {1} 处它的栖息地出现在你的地图上"
+  },
+  {
+   "k": "Phagocytosis",
+   "v": "胞吞"
+  },
+  {
+   "k": "Engulfs smaller protists whole (its Engulf action), and its species keeps one of the swallowed one's abilities, as early cells took in the bacteria that became their mitochondria.",
+   "v": "把比自己小的原生动物整个吞入（“胞吞”技能），并让物种永久保留被吞者的一项特性，就像早期细胞吞入细菌、最终变成线粒体那样。"
+  },
+  {
+   "k": "Toxicysts",
+   "v": "刺丝泡"
+  },
+  {
+   "k": "Fires poisoned darts from under its surface (its Toxicyst volley action).",
+   "v": "从体表下射出带毒的刺丝（“刺丝泡齐射”技能）。"
+  },
+  {
+   "k": "Encystment",
+   "v": "包囊"
+  },
+  {
+   "k": "Can seal itself in a tough cyst (its Encyst action): nothing harms it and it doesn't go hungry until its next turn.",
+   "v": "能把自己封进坚韧的包囊（“包囊”技能）：到它的下一回合前不受任何伤害，也不会挨饿。"
+  },
+  {
+   "k": "Flagellum",
+   "v": "鞭毛"
+  },
+  {
+   "k": "Swims by lashing a whip-like flagellum (its Flagellar dash action: two more moves this turn).",
+   "v": "靠甩动鞭子般的鞭毛游动（“鞭毛冲刺”技能：本回合多走两步）。"
+  },
+  {
+   "k": "Contractile body",
+   "v": "收缩体"
+  },
+  {
+   "k": "Can snap its body short in a few milliseconds (its Contract action: the next attack misses).",
+   "v": "能在几毫秒内猛然缩短身体（“收缩”技能：下一次攻击落空）。"
+  },
+  {
+   "k": "Breeds fast (by splitting in two, for a protist): it can reproduce sooner after each birth.",
+   "v": "繁殖迅速（原生动物靠一分为二）：每次生育后能更快地再次繁殖。"
+  },
+  {
+   "k": "Engulf",
+   "v": "胞吞"
+  },
+  {
+   "k": "Wraps itself round a smaller protist next to it and takes it in whole: the protist is gone, it heals by half its HP, and your species keeps one of the swallowed one's abilities for good.",
+   "v": "包住相邻一群比自己小的原生动物，整个吞进体内：对方消失，自己回复其生命值的一半，你的物种还会永久获得被吞者的一项特性。"
+  },
+  {
+   "k": "Toxicyst volley",
+   "v": "刺丝泡齐射"
+  },
+  {
+   "k": "Fires a volley of toxicysts into an animal next to it: it is poisoned and has half its actions next turn.",
+   "v": "向相邻的一群动物齐射刺丝泡：使其中毒，下回合行动减半。"
+  },
+  {
+   "k": "Encyst",
+   "v": "包囊"
+  },
+  {
+   "k": "Seals itself in a cyst for the rest of its turn: nothing harms it and it doesn't go hungry until its next turn begins.",
+   "v": "在本回合余下时间里封进包囊：到下一回合开始前不受任何伤害，也不会挨饿。"
+  },
+  {
+   "k": "Flagellar dash",
+   "v": "鞭毛冲刺"
+  },
+  {
+   "k": "Lashes its flagellum hard: two more moves this turn.",
+   "v": "用力甩动鞭毛：本回合多走两步。"
+  },
+  {
+   "k": "Contract",
+   "v": "收缩"
+  },
+  {
+   "k": "Snaps its body short in a few milliseconds: the next attack on it misses.",
+   "v": "在几毫秒内猛然缩短身体：针对它的下一次攻击落空。"
+  },
+  {
+   "k": "No smaller protist next to it",
+   "v": "相邻没有比它小的原生动物"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP)",
+   "v": "{0}吞噬了{1}（+{2} 生命）"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP) and took in its {3} for good",
+   "v": "{0}吞噬了{1}（+{2} 生命），并永久获得了它的{3}"
+  },
+  {
+   "k": "The {0} fired its toxicysts into the {1}: poisoned, with half its actions next turn",
+   "v": "{0}向{1}射出刺丝泡：对方中毒，下回合行动减半"
+  },
+  {
+   "k": "The {0} sealed itself in a cyst: nothing harms it until its next turn",
+   "v": "{0}把自己封进了包囊：到下一回合前不受任何伤害"
+  },
+  {
+   "k": "The {0} lashed its flagellum: two more moves this turn",
+   "v": "{0}用力甩动鞭毛：本回合多走两步"
+  },
+  {
+   "k": "The {0} snapped short: the next attack on it misses",
+   "v": "{0}猛然缩短身体：针对它的下一次攻击会落空"
+  },
+  {
+   "k": "Encysted: nothing harms it until its next turn",
+   "v": "包囊中：到下一回合前不受任何伤害"
+  },
+  {
+   "k": "{0} attacked the {1}, but it is sealed in its cyst",
+   "v": "{0}攻击了{1}，但它封在包囊里"
   }
  ]
 }

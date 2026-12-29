@@ -24,6 +24,9 @@ namespace NaturalHistory.Evolution
         public readonly HashSet<string> offBehaviors = new();
         public readonly HashSet<string> shelvedFunctions = new();
         public readonly HashSet<string> shelvedBehaviors = new();
+        // Abilities (World/Abilities) the species has taken in from what it engulfed (AnimalActions'
+        // engulf), as early cells kept the bacteria that became their mitochondria (Abilities.Gained)
+        public readonly HashSet<string> absorbed = new();
 
         public HashSet<string> Items(bool isFunction)   => isFunction ? functions : behaviors;
         public HashSet<string> Off(bool isFunction)     => isFunction ? offFunctions : offBehaviors;
@@ -1034,6 +1037,7 @@ namespace NaturalHistory.Evolution
                 player = kv.Key.player, species = kv.Key.species, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
                 offFunctions = kv.Value.offFunctions.ToList(), offBehaviors = kv.Value.offBehaviors.ToList(),
                 shelvedFunctions = kv.Value.shelvedFunctions.ToList(), shelvedBehaviors = kv.Value.shelvedBehaviors.ToList(),
+                absorbed = kv.Value.absorbed.ToList(),
             }).ToList();
             data.copies = copies.Select(c =>
             {
@@ -1100,6 +1104,7 @@ namespace NaturalHistory.Evolution
                 t.offBehaviors.UnionWith(s.offBehaviors ?? new List<string>());
                 t.shelvedFunctions.UnionWith(s.shelvedFunctions ?? new List<string>());
                 t.shelvedBehaviors.UnionWith(s.shelvedBehaviors ?? new List<string>());
+                t.absorbed.UnionWith(s.absorbed ?? new List<string>());
                 MigrateItems(t);
                 // items saved before the body plans were narrowed (a reptile's flame cells) go
                 var def = GameDataLoader.GetSpecies(s.species);
@@ -1171,6 +1176,7 @@ namespace NaturalHistory.Evolution
         public List<string> offBehaviors = new();
         public List<string> shelvedFunctions = new(); // ... of those, the ones the species had
         public List<string> shelvedBehaviors = new();
+        public List<string> absorbed = new();         // abilities taken in by engulfing (SpeciesTraits); empty in older saves
     }
 
     [Serializable]

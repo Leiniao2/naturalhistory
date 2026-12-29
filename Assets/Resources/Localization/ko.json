@@ -48255,6 +48255,126 @@
   {
    "k": "On the {0}'s tracks: {1} more places where it lives are on your map",
    "v": "{0}의 흔적을 따라: 그 서식지 {1}곳이 더 지도에 나타났다"
+  },
+  {
+   "k": "Phagocytosis",
+   "v": "식세포 작용"
+  },
+  {
+   "k": "Engulfs smaller protists whole (its Engulf action), and its species keeps one of the swallowed one's abilities, as early cells took in the bacteria that became their mitochondria.",
+   "v": "자기보다 작은 원생생물을 통째로 삼키고('포식' 행동), 그 종은 삼킨 상대의 능력 하나를 영구히 간직한다. 초기 세포가 훗날 미토콘드리아가 된 세균을 받아들였듯이."
+  },
+  {
+   "k": "Toxicysts",
+   "v": "독침포"
+  },
+  {
+   "k": "Fires poisoned darts from under its surface (its Toxicyst volley action).",
+   "v": "몸 표면 아래에서 독 침을 쏜다('독침포 일제 사격' 행동)."
+  },
+  {
+   "k": "Encystment",
+   "v": "포낭 형성"
+  },
+  {
+   "k": "Can seal itself in a tough cyst (its Encyst action): nothing harms it and it doesn't go hungry until its next turn.",
+   "v": "질긴 포낭 속에 스스로를 봉할 수 있다('포낭화' 행동): 다음 턴까지 어떤 피해도 받지 않고 굶주리지도 않는다."
+  },
+  {
+   "k": "Flagellum",
+   "v": "편모"
+  },
+  {
+   "k": "Swims by lashing a whip-like flagellum (its Flagellar dash action: two more moves this turn).",
+   "v": "채찍 같은 편모를 휘저어 헤엄친다('편모 돌진' 행동: 이번 턴에 두 칸 더 이동)."
+  },
+  {
+   "k": "Contractile body",
+   "v": "수축하는 몸"
+  },
+  {
+   "k": "Can snap its body short in a few milliseconds (its Contract action: the next attack misses).",
+   "v": "몇 밀리초 만에 몸을 확 줄일 수 있다('수축' 행동: 다음 공격이 빗나감)."
+  },
+  {
+   "k": "Breeds fast (by splitting in two, for a protist): it can reproduce sooner after each birth.",
+   "v": "번식이 빠름(원생생물은 둘로 나뉘어): 출산할 때마다 더 빨리 다시 번식할 수 있다."
+  },
+  {
+   "k": "Engulf",
+   "v": "포식"
+  },
+  {
+   "k": "Wraps itself round a smaller protist next to it and takes it in whole: the protist is gone, it heals by half its HP, and your species keeps one of the swallowed one's abilities for good.",
+   "v": "옆에 있는 자기보다 작은 원생생물을 감싸 통째로 삼킨다: 상대는 사라지고, 자신은 그 HP의 절반을 회복하며, 내 종은 삼킨 상대의 능력 하나를 영구히 얻는다."
+  },
+  {
+   "k": "Toxicyst volley",
+   "v": "독침포 일제 사격"
+  },
+  {
+   "k": "Fires a volley of toxicysts into an animal next to it: it is poisoned and has half its actions next turn.",
+   "v": "옆의 동물에게 독침포를 일제히 쏜다: 중독되고 다음 턴 행동이 절반이 된다."
+  },
+  {
+   "k": "Encyst",
+   "v": "포낭화"
+  },
+  {
+   "k": "Seals itself in a cyst for the rest of its turn: nothing harms it and it doesn't go hungry until its next turn begins.",
+   "v": "이번 턴의 남은 동안 포낭 속에 틀어박힌다: 다음 턴이 시작될 때까지 어떤 피해도 받지 않고 굶주리지도 않는다."
+  },
+  {
+   "k": "Flagellar dash",
+   "v": "편모 돌진"
+  },
+  {
+   "k": "Lashes its flagellum hard: two more moves this turn.",
+   "v": "편모를 세게 휘두른다: 이번 턴에 두 칸 더 이동."
+  },
+  {
+   "k": "Contract",
+   "v": "수축"
+  },
+  {
+   "k": "Snaps its body short in a few milliseconds: the next attack on it misses.",
+   "v": "몇 밀리초 만에 몸을 확 줄인다: 다음 공격이 빗나간다."
+  },
+  {
+   "k": "No smaller protist next to it",
+   "v": "옆에 자기보다 작은 원생생물이 없다"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP)",
+   "v": "{0}이(가) {1}을(를) 삼켰다 (+{2} HP)"
+  },
+  {
+   "k": "The {0} engulfed the {1} (+{2} HP) and took in its {3} for good",
+   "v": "{0}이(가) {1}을(를) 삼키고 (+{2} HP) 그 {3}을(를) 영구히 얻었다"
+  },
+  {
+   "k": "The {0} fired its toxicysts into the {1}: poisoned, with half its actions next turn",
+   "v": "{0}이(가) {1}에게 독침포를 쏘았다: 중독되고 다음 턴 행동이 절반이 된다"
+  },
+  {
+   "k": "The {0} sealed itself in a cyst: nothing harms it until its next turn",
+   "v": "{0}이(가) 포낭 속에 틀어박혔다: 다음 턴까지 어떤 피해도 받지 않는다"
+  },
+  {
+   "k": "The {0} lashed its flagellum: two more moves this turn",
+   "v": "{0}이(가) 편모를 세게 휘둘렀다: 이번 턴에 두 칸 더 이동"
+  },
+  {
+   "k": "The {0} snapped short: the next attack on it misses",
+   "v": "{0}이(가) 몸을 확 줄였다: 다음 공격이 빗나간다"
+  },
+  {
+   "k": "Encysted: nothing harms it until its next turn",
+   "v": "포낭 상태: 다음 턴까지 어떤 피해도 받지 않음"
+  },
+  {
+   "k": "{0} attacked the {1}, but it is sealed in its cyst",
+   "v": "{0}이(가) {1}을(를) 공격했지만 {1}은(는) 포낭 속에 있다"
   }
  ]
 }

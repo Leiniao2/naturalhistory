@@ -767,7 +767,7 @@
   {
    "id": "prolific",
    "name": "Prolific breeder",
-   "description": "Breeds fast: it can reproduce sooner after each birth.",
+   "description": "Breeds fast (by splitting in two, for a protist): it can reproduce sooner after each birth.",
    "unlockFunctions": [
     "parthenogenesis"
    ],
@@ -775,7 +775,26 @@
    "minGene": 0.9,
    "groups": [
     "Mite",
-    "Flea"
+    "Flea",
+    "Amoebozoan",
+    "Apusomonad",
+    "Archamoeba",
+    "Choanoflagellate",
+    "Ciliate",
+    "Dinoflagellate",
+    "Diplomonad",
+    "Foraminifer",
+    "Gregarine",
+    "Haemosporidian",
+    "Heliozoan",
+    "Heterolobosean",
+    "Kinetoplastid",
+    "Malawimonad",
+    "Parabasalid",
+    "Radiolarian",
+    "Telonemid",
+    "Testate amoeba",
+    "Vampyrellid"
    ],
    "species": [
     "brown_rat",
@@ -1256,6 +1275,88 @@
    ],
    "species": [
     "spathobatis_bugesiacus"
+   ]
+  },
+  {
+   "id": "phagocytosis",
+   "name": "Phagocytosis",
+   "description": "Engulfs smaller protists whole (its Engulf action), and its species keeps one of the swallowed one's abilities, as early cells took in the bacteria that became their mitochondria.",
+   "unlockFunctions": [],
+   "unlockBehaviors": [],
+   "groups": [
+    "Amoebozoan",
+    "Archamoeba",
+    "Testate amoeba",
+    "Heliozoan",
+    "Vampyrellid",
+    "Telonemid",
+    "Foraminifer"
+   ],
+   "species": [
+    "didinium_nasutum",
+    "noctiluca_scintillans"
+   ]
+  },
+  {
+   "id": "toxicysts",
+   "name": "Toxicysts",
+   "description": "Fires poisoned darts from under its surface (its Toxicyst volley action).",
+   "unlockFunctions": [],
+   "unlockBehaviors": [],
+   "groups": [],
+   "species": [
+    "didinium_nasutum",
+    "lacrymaria_olor",
+    "actinophrys_sol"
+   ],
+   "type": "poison"
+  },
+  {
+   "id": "encystment",
+   "name": "Encystment",
+   "description": "Can seal itself in a tough cyst (its Encyst action): nothing harms it and it doesn't go hungry until its next turn.",
+   "unlockFunctions": [],
+   "unlockBehaviors": [],
+   "groups": [
+    "Heterolobosean",
+    "Archamoeba",
+    "Diplomonad",
+    "Testate amoeba"
+   ],
+   "species": [
+    "acanthamoeba_castellanii",
+    "didinium_nasutum"
+   ]
+  },
+  {
+   "id": "flagellum",
+   "name": "Flagellum",
+   "description": "Swims by lashing a whip-like flagellum (its Flagellar dash action: two more moves this turn).",
+   "unlockFunctions": [],
+   "unlockBehaviors": [],
+   "groups": [
+    "Apusomonad",
+    "Telonemid",
+    "Malawimonad",
+    "Choanoflagellate",
+    "Heterolobosean",
+    "Kinetoplastid",
+    "Diplomonad",
+    "Parabasalid",
+    "Dinoflagellate"
+   ],
+   "species": []
+  },
+  {
+   "id": "contractile",
+   "name": "Contractile body",
+   "description": "Can snap its body short in a few milliseconds (its Contract action: the next attack misses).",
+   "unlockFunctions": [],
+   "unlockBehaviors": [],
+   "groups": [],
+   "species": [
+    "stentor_coeruleus",
+    "lacrymaria_olor"
    ]
   }
  ]

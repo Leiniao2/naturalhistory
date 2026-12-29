@@ -58,6 +58,8 @@ namespace NaturalHistory.World
                             SynchronousFlash = "synchronous_flash", InsulinCloud = "insulin_cloud", BeachCharge = "beach_charge",
                             ShellSmash = "shell_smash", ArmyRaid = "army_raid", SelfDestruct = "self_destruct",
                             CuvierianThreads = "cuvierian_threads", QuillCharge = "quill_charge",
+                            Engulf = "engulf", ToxicystVolley = "toxicyst_volley", Encyst = "encyst",
+                            FlagellarDash = "flagellar_dash", Contract = "contract",
                             Tame = "tame";
 
         private const float TinyPrey = 0.05f;  // the lunge feed and bubble net eat animals this small next to it
@@ -70,6 +72,7 @@ namespace NaturalHistory.World
                                                              alertUntil = new(), dodgeUntil = new();
         private static readonly Dictionary<ColonyGroup, (int until, HexCell at)> hidden = new();
         private static readonly HashSet<ColonyGroup> rolling = new(); // its next attack is a death roll
+        private static readonly Dictionary<ColonyGroup, int> cystUntil = new(); // encysted: nothing harms it until its next turn begins
 
         // Something was used, for the panel and the map (the group, the action)
         public static event Action<ColonyGroup, ActionDefinition> Used;
@@ -77,7 +80,7 @@ namespace NaturalHistory.World
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset()
         {
-            lastUsed.Clear(); lastFree.Clear(); burrowedTurn.Clear(); puffedUntil.Clear(); feignUntil.Clear(); alertUntil.Clear();
+            lastUsed.Clear(); lastFree.Clear(); burrowedTurn.Clear(); cystUntil.Clear(); puffedUntil.Clear(); feignUntil.Clear(); alertUntil.Clear();
             dodgeUntil.Clear(); feignedTurn.Clear(); hidden.Clear(); rolling.Clear();
         }
 
@@ -129,12 +132,13 @@ namespace NaturalHistory.World
             if (free && lastFree.TryGetValue(g, out int ft) && ft == Turn) return Loc.T("Already used a special action this turn");
             if (g.Owner != null && g.ActionsLeft <= 0 && !free) return Loc.T("No actions left this turn");
             if (a.UsesAttack && !g.CanStrike) return Loc.T("It has already attacked this turn");
-            if (a.target == "line" && (!g.CanMove || g.Halted)) return Loc.T("It can't move now");
+            if ((a.target == "line" || a.id == FlagellarDash) && (!g.CanMove || g.Halted)) return Loc.T("It can't move now");
             if (a.id == Stoop && g.Layer != MapLayer.Sky) return Loc.T("Only from the sky: take off first");
             if (a.id == Leap && (g.Layer != MapLayer.Under || !g.Cell.IsWater)) return Loc.T("Only from under the water");
             if (a.id == Wallow && !Muddy(g.Cell) && !Bioworks.Bathes(g)) return Loc.T("Only in a wetland, by a river or on a lakeshore");
             if (a.Targeted && Targets(g, a).Count == 0)
-                return a.target == "line" ? Loc.T("No free way to go") : a.id == LungeFeed || a.id == BubbleNet ? Loc.T("No small prey next to it") : Loc.T("No foe in reach");
+                return a.target == "line" ? Loc.T("No free way to go") : a.id == LungeFeed || a.id == BubbleNet ? Loc.T("No small prey next to it")
+                     : a.id == Engulf ? Loc.T("No smaller protist next to it") : Loc.T("No foe in reach");
             if (a.id == Wallow && g.Hp >= g.MaxHp && g.PoisonTurns == 0) return Loc.T("It is unhurt");
             if (a.id == SynchronousFlash && Waiting(g).Count == 0) return Loc.T("None of its kind near it is waiting to reproduce");
             if (a.id is InsulinCloud or ArmyRaid && PreyAround(g).Count == 0) return Loc.T("No prey next to it");
@@ -181,6 +185,7 @@ namespace NaturalHistory.World
                     foreach (var n in grid.GetNeighbors(g.Cell))
                     {
                         if (a.id == LungeFeed || a.id == BubbleNet) { if (Tiny(g, n).Count > 0) list.Add(n); continue; }
+                        if (a.id == Engulf) { if (Engulfable(g, n) != null) list.Add(n); continue; }
                         if (a.id == Tame) { if (Combat.Defender(g, n) is { Owner: null }) list.Add(n); continue; } // a wild group
                         if (a.id == BeachCharge) { if (ShorePrey(g, n) != null) list.Add(n); continue; }
                         var foe = Combat.Defender(g, n);
@@ -210,7 +215,7 @@ namespace NaturalHistory.World
             var hit = new List<ColonyGroup>();
             var path = new List<HexCell>();   // a dash's tiles
             int until = Turn + 1;
-            ColonyGroup foe = a.id == BeachCharge ? ShorePrey(g, target)
+            ColonyGroup foe = a.id == BeachCharge ? ShorePrey(g, target) : a.id == Engulf ? Engulfable(g, target)
                             : a.id is Stoop or Leap ? SurfaceFoe(g, target, a.id == Leap)
                             : a.target is "foe" ? Combat.Defender(g, target) : a.target == "reach" ? ReachFoe(g, target) : null;
             bool spent = false;               // the dash pays for itself
@@ -425,6 +430,35 @@ namespace NaturalHistory.World
                     hit.Add(foe);
                     message = Loc.F("The {0} ran backwards into the {1}: its quills are stuck in the wound", A, Name(foe));
                     break;
+
+                // ---------- protists ----------
+                case Engulf:
+                {
+                    float eaten = Mathf.Max(0f, foe.Hp);
+                    string taken = Abilities.Absorb(g, foe, new System.Random(Turn * 7919 ^ foe.GetHashCode()));
+                    Combat.Remove(foe);
+                    g.Hp = Mathf.Min(g.MaxHp, g.Hp + g.Gain(0.5f * eaten));
+                    message = taken == null ? Loc.F("The {0} engulfed the {1} (+{2} HP)", A, Name(foe), Mathf.RoundToInt(0.5f * eaten))
+                                            : Loc.F("The {0} engulfed the {1} (+{2} HP) and took in its {3} for good", A, Name(foe), Mathf.RoundToInt(0.5f * eaten), taken);
+                    break; // (gone: nothing for the effect to point at)
+                }
+                case ToxicystVolley:
+                    PoisonT(foe);
+                    HoldT(foe);
+                    hit.Add(foe);
+                    message = Loc.F("The {0} fired its toxicysts into the {1}: poisoned, with half its actions next turn", A, Name(foe));
+                    break;
+                case Encyst:
+                    cystUntil[g] = until;
+                    message = Loc.F("The {0} sealed itself in a cyst: nothing harms it until its next turn", A);
+                    break;
+                case FlagellarDash:
+                    message = Loc.F("The {0} lashed its flagellum: two more moves this turn", A);
+                    break;
+                case Contract:
+                    dodgeUntil[g] = until;
+                    message = Loc.F("The {0} snapped short: the next attack on it misses", A);
+                    break;
                 default:
                     message = Loc.T("Nothing happens");
                     return false;
@@ -444,6 +478,8 @@ namespace NaturalHistory.World
             else if (a.UsesAttack) g.SpendActionAttack();
             else if (!spent && !freeUse) g.SpendActions(1);
             if (a.id == InkJet) g.GrantActions(freeUse ? 1 : 2); // one more move either way
+            if (a.id == FlagellarDash) g.GrantActions(freeUse ? 2 : 3); // two more moves either way
+            if (a.id == Encyst) g.SpendActions(g.ActionsLeft); // shut in: no more this turn
             if (a.target != "line") g.PlayAction(a, target);
             AnimalActionFx.Play(g, a, target, hit, path, origin);
             Used?.Invoke(g, a);
@@ -498,6 +534,11 @@ namespace NaturalHistory.World
 
         // It attacks: its colours give it away
         public static void Reveal(ColonyGroup g) { if (g != null) hidden.Remove(g); }
+
+        // Encysted (Encyst): no attack or action harms it, and it doesn't go hungry, until its next
+        // turn begins (ColonyGroup.BeginTurn: Hatch)
+        public static bool Encysted(ColonyGroup g) => Active(cystUntil, g);
+        public static void Hatch(ColonyGroup g) { if (g != null) cystUntil.Remove(g); }
 
         // Leapt clear: the next attack on it misses (once); look: the preview, which doesn't use it up
         public static bool Dodges(ColonyGroup g, bool look = false)
@@ -554,6 +595,7 @@ namespace NaturalHistory.World
             if (Active(alertUntil, g)) parts.Add(Loc.T("On guard: can't be ambushed"));
             if (Hidden(g)) parts.Add(Loc.T("Hidden: can't be attacked until it moves or attacks"));
             if (Active(dodgeUntil, g)) parts.Add(Loc.T("Ready to dodge: the next attack misses"));
+            if (Encysted(g)) parts.Add(Loc.T("Encysted: nothing harms it until its next turn"));
             return string.Join("\n", parts);
         }
 
@@ -573,10 +615,10 @@ namespace NaturalHistory.World
                     if (rng.NextDouble() < 0.5 && StoopFromBelow(g, a, rng)) return true;
                     continue;
                 }
-                if (a.id is DeathRoll or Ballooning or Stampede || Blocker(g, a) != null) continue;
+                if (a.id is DeathRoll or Ballooning or Stampede or FlagellarDash || Blocker(g, a) != null) continue;
                 bool worth = a.id switch
                 {
-                    LungeFeed or BubbleNet or BeachCharge => true,
+                    LungeFeed or BubbleNet or BeachCharge or Engulf => true,
                     Tame => true,                       // Blocker has checked the EP
                     SynchronousFlash => true,
                     Stoop or Leap => rng.NextDouble() < 0.5,
@@ -585,7 +627,8 @@ namespace NaturalHistory.World
                     _ when foes.Count == 0 => false,
                     SelfDestruct => threatened && g.Hp < 0.4f * g.MaxHp, // a last resort
                     CuvierianThreads => threatened && g.Hp > 0.5f * g.MaxHp,
-                    InkJet => threatened && hurt,
+                    InkJet or Encyst => threatened && hurt,
+                    Contract => threatened,
                     AlarmCall => threatened,
                     ElectricDischarge => FoesAround(g, true).Count > 0,
                     ThreatDisplay => foes.Any(f => Size(f) <= Size(g)) && rng.NextDouble() < 0.7,
@@ -639,6 +682,11 @@ namespace NaturalHistory.World
         }
 
         private static float Size(ColonyGroup g) => Mathf.Max(g?.Definition?.sizeCm ?? 1f, 0.0001f);
+
+        // engulf: the biggest foreign protist on tile t in its layer smaller than it (null if none)
+        private static ColonyGroup Engulfable(ColonyGroup g, HexCell t) =>
+            GroupsAround(g, t, false).Where(o => o.Definition.kingdom == "Protista" && Size(o) < Size(g) && !Unswallowable(o))
+                                     .OrderByDescending(Size).FirstOrDefault();
 
         private static bool Foes(ColonyGroup a, ColonyGroup b) =>
             a != b && (a.Owner == null || b.Owner == null || a.Owner != b.Owner);
@@ -831,9 +879,9 @@ namespace NaturalHistory.World
 
         private static string CurrentType => current?.type;
 
-        // Its defenses make it immune to the current action's type: it can't be aimed at and isn't hit
+        // Its defenses make it immune to the current action's type, or it is encysted: it can't be aimed at and isn't hit
         private static bool Immune(ColonyGroup o) =>
-            !string.IsNullOrEmpty(CurrentType) && DamageTypes.Against(o, CurrentType) == DamageTypes.Stand.Immune;
+            Encysted(o) || (!string.IsNullOrEmpty(CurrentType) && DamageTypes.Against(o, CurrentType) == DamageTypes.Stand.Immune);
 
         // A stun, hold or poison of the current action's type takes hold on it (not if it resists)
         private static bool Takes(ColonyGroup o) => DamageTypes.TakesEffect(o, CurrentType);

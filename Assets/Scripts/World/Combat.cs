@@ -281,7 +281,7 @@ namespace NaturalHistory.World
             bool overwhelm = !SizesMatch(attacker, defender) && Overwhelms(attacker, defender);
             f.canFight = CanFight(attacker, defender);
             if (!f.canFight) return f;
-            if (Ink.CanEscape(defender, attacker) || AnimalActions.Ignored(defender, attacker) || AnimalActions.Dodges(defender, true)
+            if (Ink.CanEscape(defender, attacker) || AnimalActions.Ignored(defender, attacker) || AnimalActions.Dodges(defender, true) || AnimalActions.Encysted(defender)
                 || AnimalActions.Burrows(defender, attacker)) { f.flees = true; return f; }
             if (Swallows(attacker, defender)) { f.eats = true; f.dealt = Mathf.Max(0f, defender.Hp); return f; }
 
@@ -352,6 +352,11 @@ namespace NaturalHistory.World
             {
                 T(defender, "escape", attacker);
                 Report(Loc.F("{0} attacked the {1}, which squirted ink and slipped away", A, D), cell, mine);
+                return;
+            }
+            if (AnimalActions.Encysted(defender))
+            {
+                Report(Loc.F("{0} attacked the {1}, but it is sealed in its cyst", A, D), cell, mine);
                 return;
             }
             if (AnimalActions.Dodges(defender))

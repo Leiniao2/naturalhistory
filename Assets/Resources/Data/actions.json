@@ -436,6 +436,52 @@
       "realm": "fertile_crescent",
       "target": "foe",
       "fx": "alarm"
+    },
+    {
+      "id": "engulf",
+      "name": "Engulf",
+      "description": "Wraps itself round a smaller protist next to it and takes it in whole: the protist is gone, it heals by half its HP, and your species keeps one of the swallowed one's abilities for good.",
+      "ability": "phagocytosis",
+      "target": "foe",
+      "attack": true,
+      "fx": "lunge",
+      "type": ""
+    },
+    {
+      "id": "toxicyst_volley",
+      "name": "Toxicyst volley",
+      "description": "Fires a volley of toxicysts into an animal next to it: it is poisoned and has half its actions next turn.",
+      "ability": "toxicysts",
+      "target": "foe",
+      "fx": "venom",
+      "type": "poison"
+    },
+    {
+      "id": "encyst",
+      "name": "Encyst",
+      "description": "Seals itself in a cyst for the rest of its turn: nothing harms it and it doesn't go hungry until its next turn begins.",
+      "ability": "encystment",
+      "target": "self",
+      "fx": "puff",
+      "type": ""
+    },
+    {
+      "id": "flagellar_dash",
+      "name": "Flagellar dash",
+      "description": "Lashes its flagellum hard: two more moves this turn.",
+      "ability": "flagellum",
+      "target": "self",
+      "fx": "jet",
+      "type": ""
+    },
+    {
+      "id": "contract",
+      "name": "Contract",
+      "description": "Snaps its body short in a few milliseconds: the next attack on it misses.",
+      "ability": "contractile",
+      "target": "self",
+      "fx": "puff",
+      "type": ""
     }
   ]
 }
