@@ -38,6 +38,9 @@ namespace NaturalHistory.World
     //    animals far too small to fight back, and the death roll, which is an ordinary attack
     //  - what lasts does so until the end of the next turn
     //  - a dash ("line") costs one action however far it goes
+    //  - stunned, held, glued or tangled: half its actions next turn (ColonyGroup.Hold)
+    //  - the stoop is made from the sky and the leap from under the water, each on an animal in
+    //    the surface layer (on the ground or the water's surface) of a tile in reach, its own included
     // Wild and AI groups use them too (TryAi). What was used this turn and the effects are not saved: a loaded game
     // starts afresh.
     public static class AnimalActions
@@ -126,9 +129,12 @@ namespace NaturalHistory.World
             if (UsedThisTurn(g, a)) return Loc.T("Already used this turn");
             bool free = Free(g, a);
             if (free && lastFree.TryGetValue(g, out int ft) && ft == Turn) return Loc.T("Already used a special action this turn");
-            if (g.HeldTurns > 0 || (g.Owner != null && g.ActionsLeft <= 0 && !free)) return Loc.T("No actions left this turn");
+            if (g.Owner != null && g.ActionsLeft <= 0 && !free) return Loc.T("No actions left this turn");
             if (a.UsesAttack && !g.CanStrike) return Loc.T("It has already attacked this turn");
             if (a.target == "line" && (!g.CanMove || g.Halted)) return Loc.T("It can't move now");
+            if (a.id == Stoop && g.Layer != MapLayer.Sky) return Loc.T("Only from the sky: take off first");
+            if (a.id == Leap && (g.Layer != MapLayer.Under || !g.Cell.IsWater)) return Loc.T("Only from under the water");
+            if (a.id == Wallow && !Muddy(g.Cell) && !Bioworks.Bathes(g)) return Loc.T("Only in a wetland, by a river or on a lakeshore");
             if (a.Targeted && Targets(g, a).Count == 0)
                 return a.target == "line" ? Loc.T("No free way to go") : a.id == LungeFeed || a.id == BubbleNet ? Loc.T("No small prey next to it") : Loc.T("No foe in reach");
             if (a.id == Wallow && g.Hp >= g.MaxHp && g.PoisonTurns == 0) return Loc.T("It is unhurt");
@@ -161,6 +167,14 @@ namespace NaturalHistory.World
                     foreach (var path in Dashes(g, a.range)) list.Add(path[path.Count - 1]);
                     break;
                 case "reach":
+                    if (a.id is Stoop or Leap) // straight down from the sky, or up out of the water, onto the surface
+                    {
+                        var tiles = grid.GetCellsInRange(g.Cell, Mathf.Max(1, a.range)).ToList();
+                        if (!tiles.Contains(g.Cell)) tiles.Add(g.Cell);
+                        foreach (var t in tiles)
+                            if (!Ink.Hides(t) && SurfaceFoe(g, t, a.id == Leap) != null) list.Add(t);
+                        break;
+                    }
                     foreach (var t in grid.GetCellsInRange(g.Cell, Mathf.Max(1, a.range)))
                         if (t != g.Cell && !Ink.Hides(t) && ReachFoe(g, t) != null) list.Add(t);
                     break;
@@ -197,6 +211,7 @@ namespace NaturalHistory.World
             var path = new List<HexCell>();   // a dash's tiles
             int until = Turn + 1;
             ColonyGroup foe = a.id == BeachCharge ? ShorePrey(g, target)
+                            : a.id is Stoop or Leap ? SurfaceFoe(g, target, a.id == Leap)
                             : a.target is "foe" ? Combat.Defender(g, target) : a.target == "reach" ? ReachFoe(g, target) : null;
             bool spent = false;               // the dash pays for itself
             bool gone = false;                // it gave itself up (a burst)
@@ -218,18 +233,23 @@ namespace NaturalHistory.World
                 case TailSlap:
                 case GlueSquirt:
                 case Cavitation:
-                case WaterJet:
-                    Hurt(foe, foe.MaxHp * a.id switch { TailSlap => 0.125f, Cavitation => 1f / 6f, WaterJet => 0.08f, GlueSquirt => 0f, _ => 0.1f });
+                    Hurt(foe, foe.MaxHp * a.id switch { TailSlap => 0.125f, Cavitation => 1f / 6f, GlueSquirt => 0f, _ => 0.1f });
                     foe.Hold();
                     hit.Add(foe);
                     message = a.id switch
                     {
                         TailSlap   => Loc.F("The {0} slapped the water: the {1} is stunned", A, Name(foe)),
-                        GlueSquirt => Loc.F("The {0} glued the {1} down: it loses its next turn", A, Name(foe)),
+                        GlueSquirt => Loc.F("The {0} glued the {1} down: half its actions next turn", A, Name(foe)),
                         Cavitation => Loc.F("The {0} snapped its claw: the shock wave stunned the {1}", A, Name(foe)),
-                        WaterJet   => Loc.F("The {0} shot the {1} down with a jet of water: it loses its next turn", A, Name(foe)),
-                        _          => Loc.F("The {0} sprayed the {1}, which loses its next turn", A, Name(foe)),
+                        _          => Loc.F("The {0} sprayed the {1}: half its actions next turn", A, Name(foe)),
                     };
+                    break;
+                case WaterJet:
+                case BoilingSpray:
+                    Hurt(foe, Combat.Damage(g, foe)); // a shot from where it is: a normal blow, with no counterattack
+                    hit.Add(foe);
+                    message = a.id == WaterJet ? Loc.F("The {0} shot the {1} with a jet of water", A, Name(foe))
+                                               : Loc.F("The {0} blasted the {1} with boiling spray", A, Name(foe));
                     break;
                 case ThreatDisplay:
                     foreach (var f in FoesAround(g, false))
@@ -253,7 +273,6 @@ namespace NaturalHistory.World
 
                 // ---------- second batch ----------
                 case Stampede:
-                case Leap:
                 case Ballooning:
                 {
                     path = Dashes(g, a.range).FirstOrDefault(p => p[p.Count - 1] == target);
@@ -268,11 +287,6 @@ namespace NaturalHistory.World
                                 if (!hit.Contains(f)) { Hurt(f, f.MaxHp / 8f); hit.Add(f); }
                         message = hit.Count == 0 ? Loc.F("The {0} stampeded {1} tiles", A, path.Count)
                                                  : Loc.F("The {0} stampeded {1} tiles and trampled {2}", A, path.Count, Names(hit));
-                    }
-                    else if (a.id == Leap)
-                    {
-                        dodgeUntil[g] = until;
-                        message = Loc.F("The {0} leapt {1} tiles: the next attack on it misses", A, path.Count);
                     }
                     else message = Loc.F("The {0} let out silk and drifted off on the wind, {1} tiles", A, path.Count);
                     break;
@@ -289,9 +303,11 @@ namespace NaturalHistory.World
                                              : Loc.F("The {0} howled: {1} one more move this turn", A, Names(hit));
                     break;
                 case Stoop:
+                case Leap:
                     Hurt(foe, 1.5f * Combat.Damage(g, foe));
                     hit.Add(foe);
-                    message = Loc.F("The {0} stooped on the {1} from the sky", A, Name(foe));
+                    message = a.id == Stoop ? Loc.F("The {0} stooped on the {1} from the sky", A, Name(foe))
+                                            : Loc.F("The {0} burst out of the water at the {1}", A, Name(foe));
                     break;
                 case LungeFeed:
                 case BubbleNet:
@@ -338,12 +354,6 @@ namespace NaturalHistory.World
                     hit.Add(foe);
                     message = Loc.F("The {0} spat venom at the {1}: it is poisoned", A, Name(foe));
                     break;
-                case BoilingSpray:
-                    Hurt(foe, foe.MaxHp / 6f);
-                    foe.Hold();
-                    hit.Add(foe);
-                    message = Loc.F("The {0} blasted the {1} with boiling spray", A, Name(foe));
-                    break;
 
                 // ---------- third batch ----------
                 case SynchronousFlash:
@@ -352,7 +362,7 @@ namespace NaturalHistory.World
                     break;
                 case InsulinCloud:
                     foreach (var f in PreyAround(g)) { f.Hold(); sluggishUntil[f] = until; hit.Add(f); }
-                    message = Loc.F("The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back", A, Names(hit));
+                    message = Loc.F("The {0} let out insulin: {1} sluggish, with half its actions next turn and unable to fight back", A, Names(hit));
                     break;
                 case BeachCharge:
                     Hurt(foe, Combat.Damage(g, foe));
@@ -391,7 +401,7 @@ namespace NaturalHistory.World
                 case CuvierianThreads:
                     foreach (var f in FoesAround(g, false)) { f.Hold(); hit.Add(f); }
                     Hurt(g, g.MaxHp / 4f);
-                    message = Loc.F("The {0} shot out sticky threads: {1} tangled, losing its next turn", A, Names(hit));
+                    message = Loc.F("The {0} shot out sticky threads: {1} tangled, with half its actions next turn", A, Names(hit));
                     break;
                 case Tame:
                 {
@@ -508,12 +518,12 @@ namespace NaturalHistory.World
         public static string Repel(ColonyGroup defender, ColonyGroup attacker)
         {
             string A = Name(attacker);
-            if (Abilities.Has(defender, Abilities.Slime)) { attacker.Hold(); return Loc.F("the {0} choked on slime and loses its next turn", A); }
+            if (Abilities.Has(defender, Abilities.Slime)) { attacker.Hold(); return Loc.F("the {0} choked on slime: half its actions next turn", A); }
             if (Abilities.Has(defender, Abilities.BloodSquirt))
             {
                 attacker.Poison();
                 attacker.Hold();
-                return Loc.F("the {0} got blood in its eyes: poisoned, it loses its next turn", A);
+                return Loc.F("the {0} got blood in its eyes: poisoned, with half its actions next turn", A);
             }
             if (!Abilities.Has(defender, Abilities.ReflexBleeding)) return null;
             attacker.Poison();
@@ -550,13 +560,13 @@ namespace NaturalHistory.World
             bool threatened = foes.Any(f => Size(f) >= Size(g) || Combat.IsPredation(f, g));
             foreach (var a in Of(g))
             {
-                if (a.id is DeathRoll or Ballooning or Stampede or Leap || Blocker(g, a) != null) continue;
+                if (a.id is DeathRoll or Ballooning or Stampede || Blocker(g, a) != null) continue;
                 bool worth = a.id switch
                 {
                     LungeFeed or BubbleNet or BeachCharge => true,
                     Tame => true,                       // Blocker has checked the EP
                     SynchronousFlash => true,
-                    Stoop => rng.NextDouble() < 0.5,
+                    Stoop or Leap => rng.NextDouble() < 0.5,
                     Wallow => hurt || g.PoisonTurns > 0,
                     Howl => foes.Count > 0,
                     _ when foes.Count == 0 => false,
@@ -653,6 +663,27 @@ namespace NaturalHistory.World
                 .Where(o => o?.Definition != null && Foes(g, o) && !Hidden(o) && Combat.CanFight(g, o))
                 .OrderByDescending(Size)
                 .FirstOrDefault();
+        }
+
+        // The foe a stoop or a leap hits on tile t: the biggest it can fight in the surface layer (on the
+        // ground or the water's surface; for a leap, a water tile's)
+        private static ColonyGroup SurfaceFoe(ColonyGroup g, HexCell t, bool water)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null || t == null || (water && !t.IsWater)) return null;
+            return colonies.GroupsAt(t)
+                .Where(o => o?.Definition != null && Foes(g, o) && o.Layer == MapLayer.Surface && !Hidden(o) && Combat.CanFight(g, o))
+                .OrderByDescending(Size)
+                .FirstOrDefault();
+        }
+
+        // Where there is mud to wallow in: a wetland, a river, or the shore of a lake
+        private static bool Muddy(HexCell c)
+        {
+            if (c == null || c.Terrain == null || c.IsWater) return false;
+            if (c.Terrain.kind == TerrainKind.Wetland || c.HasRiver) return true;
+            var grid = HexGrid.Instance;
+            return grid != null && grid.GetNeighbors(c).Any(n => n != null && n.Terrain != null && n.Terrain.kind == TerrainKind.FreshWater);
         }
 
         // Foreign groups on t in its layer far too small to fight back (the lunge feed's prey)

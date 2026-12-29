@@ -25,7 +25,7 @@ namespace NaturalHistory.World
     // and took none the turn before, it heals a tenth of its HP, or, with no food on its tile or next
     // to it, loses a quarter (Diets) and may starve. Abilities
     // (Abilities, Combat) add: poison, which takes HP each turn instead of healing; being held or
-    // stunned, which costs the next turn's actions; regeneration, which heals twice as fast.
+    // stunned, which halves the next turn's actions; regeneration, which heals twice as fast.
     // Only groups the player orders are held to their actions: their own, or any in Safari Mode;
     // wild groups moved by the game (WildBirths, migrations) aren't.
     public partial class ColonyGroup
@@ -118,7 +118,7 @@ namespace NaturalHistory.World
             PoisonTurns   = PoisonDuration;
         }
 
-        // Held (a web, coils) or stunned: no actions next turn
+        // Held (a web, coils), stunned, glued or tangled: half its actions next turn (rounded down)
         public void Hold()
         {
             if (!TraitBonuses.Effects(this).holdImmune) HeldTurns = Mathf.Max(HeldTurns, 1);
@@ -195,7 +195,7 @@ namespace NaturalHistory.World
                 ActionsLeft += TraitBonuses.SignatureMoves;
             ActionsLeft += effects.startMoves; // items that hold where it stands (TreeNodeDefinition.at)
             ActionsLeft += RealmAbilities.PeriodMoves(this) + RealmAbilities.StartMoves(this) + WonderRewards.Actions(Owner); // grande_coupure: the first turns of a new period; amazon_rivers: begun on a river; great_migration
-            if (HeldTurns > 0) { HeldTurns--; ActionsLeft = 0; AttacksLeft = 0; }
+            if (HeldTurns > 0) { HeldTurns--; ActionsLeft /= 2; }
             float heal = (rested ? (HealPerTurn + effects.heal) * (Abilities.Has(this, Abilities.Regeneration) ? 2f : 1f) : 0f) + effects.fieldHeal;
             if (rested) heal += CenterHeal;
             heal *= Bioworks.HealFactor(this); // faster on the tile of its owner's biowork

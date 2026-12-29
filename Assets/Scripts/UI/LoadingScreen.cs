@@ -76,7 +76,7 @@ namespace NaturalHistory.UI
             "An evolved species is always at least a tenth stronger than the one it evolved from, so evolving never weakens you.",
             "Venom poisons what it hits: when the turn ends the victim loses a fifth of its maximum HP, once. Poisoned again before then, it is still the one loss.",
             "A poisoned group doesn't heal until the poison has worked.",
-            "A stunned or held group loses its actions for the next turn.",
+            "A stunned or held group has only half its actions next turn.",
             "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
             "A crushing bite gets through shells and rolled-up armour, and swallows even spiny prey.",
             "Pack hunters hit harder with a friend next to their target.",

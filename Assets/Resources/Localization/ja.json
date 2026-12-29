@@ -10521,16 +10521,16 @@
    "v": "電気ショック"
   },
   {
-   "k": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target loses its actions next turn.",
-   "v": "放電で気絶させる：攻撃は対象の防御の半分を貫通し、対象は次のターン行動できない。"
+   "k": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target has half its actions next turn.",
+   "v": "放電で気絶させる：攻撃は対象の防御の半分を貫通し、対象は次のターンの行動が半分になる。"
   },
   {
    "k": "Sticky web",
    "v": "粘着の巣"
   },
   {
-   "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and loses its actions next turn.",
-   "v": "粘つく糸で獲物を捕らえる：攻撃して倒せなかったグループは捕らわれ、次のターン行動できない。"
+   "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and has half its actions next turn.",
+   "v": "粘つく糸で獲物を捕らえる：攻撃して倒せなかったグループは捕らわれ、次のターンの行動が半分になる。"
   },
   {
    "k": "Ink cloud",
@@ -10545,8 +10545,8 @@
    "v": "化学噴射"
   },
   {
-   "k": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and its actions next turn.",
-   "v": "攻撃者に有害な化学物質を噴射する：攻撃した相手はHPの10分の1を失い、次のターン行動できない。"
+   "k": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and half its actions next turn.",
+   "v": "攻撃者に有害な化学物質を噴射する：攻撃した相手はHPの10分の1を失い、次のターンの行動が半分になる。"
   },
   {
    "k": "Bristles with spines: it can't be swallowed whole, and whatever attacks it takes back a third of the damage it deals.",
@@ -10589,8 +10589,8 @@
    "v": "締めつけ"
   },
   {
-   "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and loses its actions next turn.",
-   "v": "獲物に巻きついて締め上げる：攻撃して倒せなかったグループは拘束され、次のターン行動できない。"
+   "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and has half its actions next turn.",
+   "v": "獲物に巻きついて締め上げる：攻撃して倒せなかったグループは拘束され、次のターンの行動が半分になる。"
   },
   {
    "k": "Regrows lost parts: it heals a fifth of its HP each turn instead of a tenth.",
@@ -10621,8 +10621,8 @@
    "v": "能力"
   },
   {
-   "k": "Held or stunned: no actions next turn",
-   "v": "拘束または気絶：次のターン行動不可"
+   "k": "Held or stunned: half its actions next turn",
+   "v": "拘束または気絶：次のターン行動半減"
   },
   {
    "k": "the {0} couldn't swallow it whole",
@@ -10649,8 +10649,8 @@
    "v": "{0}は棘に刺された"
   },
   {
-   "k": "the {0} was sprayed and loses its next turn",
-   "v": "{0}は噴射を浴び、次のターンを失う"
+   "k": "the {0} was sprayed: half its actions next turn",
+   "v": "{0}は噴射を浴びた：次のターン行動半減"
   },
   {
    "k": "the {0} died of its wounds",
@@ -10661,16 +10661,16 @@
    "v": "{0}は毒状態になった"
   },
   {
-   "k": "the {0} is stunned and loses its next turn",
-   "v": "{0}は気絶し、次のターンを失う"
+   "k": "the {0} is stunned: half its actions next turn",
+   "v": "{0}は気絶した：次のターン行動半減"
   },
   {
-   "k": "the {0} is caught in the web and loses its next turn",
-   "v": "{0}は巣に捕まり、次のターンを失う"
+   "k": "the {0} is caught in the web: half its actions next turn",
+   "v": "{0}は巣に捕まった：次のターン行動半減"
   },
   {
-   "k": "the {0} is held in its coils and loses its next turn",
-   "v": "{0}は巻きつかれ、次のターンを失う"
+   "k": "the {0} is held in its coils: half its actions next turn",
+   "v": "{0}は巻きつかれた：次のターン行動半減"
   },
   {
    "k": "an ambush: no counterattack",
@@ -30917,24 +30917,24 @@
    "v": "放電"
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
-   "v": "周りの水に強い電流を流す：同じマスと、同じ層の隣接マスにいる他勢力の動物すべてがHPの6分の1を失い、気絶する（次のターン行動不可）。とどめは刺さない。"
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (half its actions next turn). It never kills.",
+   "v": "周りの水に強い電流を流す：同じマスと、同じ層の隣接マスにいる他勢力の動物すべてがHPの6分の1を失い、気絶する（次のターン行動半減）。とどめは刺さない。"
   },
   {
    "k": "Noxious spray",
    "v": "刺激物噴射"
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
-   "v": "隣の動物に焼けつく化学物質を吹きかける：対象はHPの10分の1と次のターンを失う。とどめは刺さない。"
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and half its actions next turn. It never kills.",
+   "v": "隣の動物に焼けつく化学物質を吹きかける：対象はHPの10分の1を失い、次のターンの行動が半分になる。とどめは刺さない。"
   },
   {
    "k": "Tail slap",
    "v": "尾びれ打ち"
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
-   "v": "シャチがニシンを気絶させるように、尾で水面をたたく：隣の動物はHPの8分の1を失い、気絶する（次のターン行動不可）。とどめは刺さない。"
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (half its actions next turn). It never kills.",
+   "v": "シャチがニシンを気絶させるように、尾で水面をたたく：隣の動物はHPの8分の1を失い、気絶する（次のターン行動半減）。とどめは刺さない。"
   },
   {
    "k": "Threat display",
@@ -30981,8 +30981,8 @@
    "v": "デスロール"
   },
   {
-   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
-   "v": "隣の動物に攻撃し、かみついて回転する：ダメージが1.5倍、反撃なし。生き残った相手は拘束される（次のターン行動不可）。このターンの攻撃として扱う。"
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "隣の動物に攻撃し、かみついて回転する：ダメージが1.5倍、反撃なし。生き残った相手は拘束される（次のターン行動半減）。このターンの攻撃として扱う。"
   },
   {
    "k": "Change colour",
@@ -31029,8 +31029,8 @@
    "v": "急降下"
   },
   {
-   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "翼をたたんで空から急降下し、2マス以内の動物を襲う：通常の一撃の1.5倍のダメージ、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "空から翼をたたんで急降下し、真下か2マス以内の地上または水面にいる動物を襲う：通常の一撃の1.5倍のダメージ、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
   },
   {
    "k": "Lunge feed",
@@ -31073,12 +31073,12 @@
    "v": "光のルアー"
   },
   {
-   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
-   "v": "垂れ下がった糸を光らせる：隣にいる飛ぶ動物は引き寄せられて捕まる（次のターン行動不可）。"
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (half their actions next turn).",
+   "v": "垂れ下がった糸を光らせる：隣にいる飛ぶ動物は引き寄せられて捕まる（次のターン行動半減）。"
   },
   {
-   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
-   "v": "泥の中を転げ回る：すぐにHPの15%を回復し、毒が消える。"
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: heals 15% of its HP at once and is rid of poison.",
+   "v": "湿地・川辺・湖岸の泥の中を転げ回る：すぐにHPの15%を回復し、毒が消える。"
   },
   {
    "k": "Heat ball",
@@ -31093,8 +31093,8 @@
    "v": "粘液噴射"
   },
   {
-   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
-   "v": "兵隊が隣の動物にねばねばした粘液を吹きかける：対象は次のターンを失う。"
+   "k": "Soldiers squirt sticky glue at an animal next to it: it has half its actions next turn.",
+   "v": "兵隊が隣の動物にねばねばした粘液を吹きかける：対象は次のターンの行動が半分になる。"
   },
   {
    "k": "Spit venom",
@@ -31141,8 +31141,8 @@
    "v": "高温噴射"
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
-   "v": "尻から沸騰した化学物質を隣の動物に噴きつける：対象はHPの6分の1と次のターンを失う。とどめは刺さない。"
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "尻から沸騰した化学物質を隣の動物に噴きつける：その場から通常の一撃、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
   },
   {
    "k": "Bubble net",
@@ -31205,16 +31205,16 @@
    "v": "{0}が水面をたたいた：{1}は気絶した"
   },
   {
-   "k": "The {0} glued the {1} down: it loses its next turn",
-   "v": "{0}が{1}を粘液で固めた：次のターンを失う"
+   "k": "The {0} glued the {1} down: half its actions next turn",
+   "v": "{0}が{1}を粘液で固めた：次のターン行動半減"
   },
   {
    "k": "The {0} snapped its claw: the shock wave stunned the {1}",
    "v": "{0}がはさみを鳴らした：衝撃波で{1}が気絶した"
   },
   {
-   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
-   "v": "{0}が水を発射して{1}を撃ち落とした：次のターンを失う"
+   "k": "The {0} shot the {1} with a jet of water",
+   "v": "{0}が水を発射して{1}に命中させた"
   },
   {
    "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
@@ -31329,8 +31329,8 @@
    "v": "{0}は膨らんでいた"
   },
   {
-   "k": "the {0} choked on slime and loses its next turn",
-   "v": "{0}は粘液で息が詰まり、次のターンを失う"
+   "k": "the {0} choked on slime: half its actions next turn",
+   "v": "{0}は粘液で息が詰まった：次のターン行動半減"
   },
   {
    "k": "the {0} got a mouthful of bitter blood and is poisoned",
@@ -31413,8 +31413,8 @@
    "v": "{0}はひるんだ"
   },
   {
-   "k": "the {0} is held and loses its next turn",
-   "v": "{0}は拘束され、次のターンを失う"
+   "k": "the {0} is held: half its actions next turn",
+   "v": "{0}は拘束された：次のターン行動半減"
   },
   {
    "k": "Black-necked Spitting Cobra",
@@ -31477,8 +31477,8 @@
    "v": "{0}が放電したが、近くには何もいなかった"
   },
   {
-   "k": "The {0} sprayed the {1}, which loses its next turn",
-   "v": "{0}が{1}に噴射した：{1}は次のターンを失う"
+   "k": "The {0} sprayed the {1}: half its actions next turn",
+   "v": "{0}が{1}に噴射した：次のターン行動半減"
   },
   {
    "k": "The {0} put on a show, but nothing near was impressed",
@@ -31497,8 +31497,8 @@
    "v": "{0}が{1}の目に毒を吹きかけた：目が見えなくなり、次のターンを失い、与えるダメージが30%減る"
   },
   {
-   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
-   "v": "{0}は目に血を浴びた：毒を受け、次のターンを失う"
+   "k": "the {0} got blood in its eyes: poisoned, with half its actions next turn",
+   "v": "{0}は目に血を浴びた：毒を受け、次のターン行動半減"
   },
   {
    "k": "{0} attacked the {1}, which leapt clear",
@@ -33921,16 +33921,16 @@
    "v": "目からの噴血"
   },
   {
-   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
-   "v": "攻撃されると目から悪臭のする血を噴き出す：攻撃者は毒状態になり、次のターン行動できない。"
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and has half its actions next turn.",
+   "v": "攻撃されると目から悪臭のする血を噴き出す：攻撃者は毒状態になり、次のターンの行動が半分になる。"
   },
   {
    "k": "Slime",
    "v": "粘液"
   },
   {
-   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
-   "v": "攻撃者を粘液で包み込む：攻撃してきた相手は窒息して次のターン行動できず、丸呑みもされない。"
+   "k": "Floods its attacker with slime: whatever attacks it chokes and has half its actions next turn, and it can't be swallowed whole.",
+   "v": "攻撃者を粘液で包み込む：攻撃してきた相手は窒息して次のターンの行動が半分になり、丸呑みもされない。"
   },
   {
    "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
@@ -36893,8 +36893,8 @@
    "v": "毒状態の群れは、毒が効き終わるまで回復しない。"
   },
   {
-   "k": "A stunned or held group loses its actions for the next turn.",
-   "v": "気絶または拘束された群れは、次のターンの行動を失う。"
+   "k": "A stunned or held group has only half its actions next turn.",
+   "v": "気絶または拘束された群れは、次のターンの行動が半分になる。"
   },
   {
    "k": "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
@@ -37221,8 +37221,8 @@
    "v": "{0}が仲間と同期して発光した：再び繁殖可能 {1}"
   },
   {
-   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
-   "v": "{0}がインスリンを放った：鈍った {1}（次のターンを失い、反撃できない）"
+   "k": "The {0} let out insulin: {1} sluggish, with half its actions next turn and unable to fight back",
+   "v": "{0}がインスリンを放った：鈍った {1}（次のターン行動半減、反撃できない）"
   },
   {
    "k": "The {0} charged up the shore at the {1}",
@@ -37249,8 +37249,8 @@
    "v": "{0}が破裂して{1}を粘液で固めた：群れは消えた"
   },
   {
-   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
-   "v": "{0}が粘着糸を放った：絡め取られた {1}（次のターンを失う）"
+   "k": "The {0} shot out sticky threads: {1} tangled, with half its actions next turn",
+   "v": "{0}が粘着糸を放った：絡め取られた {1}（次のターン行動半減）"
   },
   {
    "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
@@ -37301,8 +37301,8 @@
    "v": "初夏の夜にこのホタルたちが相手を探して一斉に光るように、周りのホタルすべてと同時に光る：3マス以内にいる味方の同種の群れは、すぐにもう一度繁殖できる（コストは通常どおり支払う）。"
   },
   {
-   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
-   "v": "水中にインスリンの雲を放つ：隣にいる、獲物とする魚は低血糖で動きが鈍り、次のターンを失い、次のターン終了まで攻撃されても反撃できない。"
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, have half their actions next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "水中にインスリンの雲を放つ：隣にいる、獲物とする魚は低血糖で動きが鈍り、次のターンの行動が半分になり、次のターン終了まで攻撃されても反撃できない。"
   },
   {
    "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -37317,12 +37317,12 @@
    "v": "コロニーがあふれ出して襲撃する：隣にいる獲物の動物はそれぞれ1マス離れて逃げ、逃げ場がなければ通常の一撃の半分のダメージを受ける。反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
   },
   {
-   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
-   "v": "働きアリが自らの体を破裂させ、粘つく黄色い毒を攻撃者に浴びせる：隣にいる他勢力の動物すべてがHPの8分の1を失い、粘液で固められる（次のターン行動不可）。群れ自体は消える。"
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "働きアリが自らの体を破裂させ、粘つく黄色い毒を攻撃者に浴びせる：隣にいる他勢力の動物すべてがHPの8分の1を失い、粘液で固められる（次のターン行動半減）。群れ自体は消える。"
   },
   {
-   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
-   "v": "体の後端から粘つく白い糸を放つ：隣にいる他勢力の動物は絡め取られて次のターンを失い、自分はHPの4分の1を失う（糸は再生する）。"
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "体の後端から粘つく白い糸を放つ：隣にいる他勢力の動物は絡め取られて次のターンの行動が半分になり、自分はHPの4分の1を失う（糸は再生する）。"
   },
   {
    "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
@@ -43209,8 +43209,8 @@
    "v": "毒は当たった相手を毒状態にする。ターンが終わると、相手は最大HPの5分の1を1回だけ失う。それまでにもう一度毒を受けても失うのは1回分だけで、毒を受けた群れは毒が効き終わるまで回復しない。"
   },
   {
-   "k": "A stunned or held group loses its actions for the next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
-   "v": "気絶または拘束された群れは、次のターンの行動を失う。クモの巣は、そのマスに入ってきたほかの動物をそのターンの終わりまでその場に捕らえる。"
+   "k": "A stunned or held group has only half its actions next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "気絶または拘束された群れは、次のターンの行動が半分になる。クモの巣は、そのマスに入ってきたほかの動物をそのターンの終わりまでその場に捕らえる。"
   },
   {
    "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them. Swarms and blood feeders can attack animals of any bigger size.",
@@ -47139,6 +47139,30 @@
   {
    "k": "Back to the surface",
    "v": "地上へ戻る"
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "水中から飛び出し、真上か隣のマスの水面にいる動物を襲う：通常の一撃の1.5倍のダメージ、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "隣の動物（陸上・水中・空中を問わない）に水を発射する：その場から通常の一撃、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Only from the sky: take off first",
+   "v": "空からのみ：先に飛び立つこと"
+  },
+  {
+   "k": "Only from under the water",
+   "v": "水中からのみ"
+  },
+  {
+   "k": "Only in a wetland, by a river or on a lakeshore",
+   "v": "湿地・川辺・湖岸のみ"
+  },
+  {
+   "k": "The {0} burst out of the water at the {1}",
+   "v": "{0}が水中から飛び出して{1}を襲った"
   }
  ]
 }

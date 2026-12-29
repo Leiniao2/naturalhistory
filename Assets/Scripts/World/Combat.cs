@@ -458,7 +458,7 @@ namespace NaturalHistory.World
             {
                 hurt += 0.1f * attacker.MaxHp;
                 attacker.Hold();
-                notes.Add(Loc.F("the {0} was sprayed and loses its next turn", A));
+                notes.Add(Loc.F("the {0} was sprayed: half its actions next turn", A));
             }
 
             if (defender.Hp <= 0f && RealmAbilities.WinsOver(attacker, defender))
@@ -489,10 +489,10 @@ namespace NaturalHistory.World
             if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes);
             else if (Abilities.Has(attacker, Abilities.StingingCells)) { defender.Poison(); notes.Add(Loc.F("the {0} is poisoned", D)); }
             if (Abilities.Has(attacker, Abilities.Disease)) { defender.Poison(); notes.Add(Loc.F("the {0} is infected", D)); }
-            if (Abilities.Has(attacker, Abilities.ElectricShock)) { defender.Hold(); notes.Add(Loc.F("the {0} is stunned and loses its next turn", D)); }
-            else if (Abilities.Has(attacker, Abilities.StickyWeb)) { defender.Hold(); notes.Add(Loc.F("the {0} is caught in the web and loses its next turn", D)); }
-            else if (Abilities.Has(attacker, Abilities.Constriction)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils and loses its next turn", D)); }
-            else if (roll) { defender.Hold(); notes.Add(Loc.F("the {0} is held and loses its next turn", D)); }
+            if (Abilities.Has(attacker, Abilities.ElectricShock)) { defender.Hold(); notes.Add(Loc.F("the {0} is stunned: half its actions next turn", D)); }
+            else if (Abilities.Has(attacker, Abilities.StickyWeb)) { defender.Hold(); notes.Add(Loc.F("the {0} is caught in the web: half its actions next turn", D)); }
+            else if (Abilities.Has(attacker, Abilities.Constriction)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils: half its actions next turn", D)); }
+            else if (roll) { defender.Hold(); notes.Add(Loc.F("the {0} is held: half its actions next turn", D)); }
 
             if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore) T(attacker, "subdue", defender);
 

@@ -10521,16 +10521,16 @@
    "v": "电击"
   },
   {
-   "k": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target loses its actions next turn.",
-   "v": "以放电使目标昏迷：攻击无视目标一半防御，目标下回合无法行动。"
+   "k": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target has half its actions next turn.",
+   "v": "以放电使目标昏迷：攻击无视目标一半防御，目标下回合行动减半。"
   },
   {
    "k": "Sticky web",
    "v": "粘网"
   },
   {
-   "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and loses its actions next turn.",
-   "v": "用黏性蛛丝捕获猎物：被攻击但未被击杀的族群会被困住，下回合无法行动。"
+   "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and has half its actions next turn.",
+   "v": "用黏性蛛丝捕获猎物：被攻击但未被击杀的族群会被困住，下回合行动减半。"
   },
   {
    "k": "Ink cloud",
@@ -10545,8 +10545,8 @@
    "v": "化学喷雾"
   },
   {
-   "k": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and its actions next turn.",
-   "v": "向攻击者喷射刺激性化学物质：攻击它的一方损失十分之一生命值，且下回合无法行动。"
+   "k": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and half its actions next turn.",
+   "v": "向攻击者喷射刺激性化学物质：攻击它的一方损失十分之一生命值，且下回合行动减半。"
   },
   {
    "k": "Bristles with spines: it can't be swallowed whole, and whatever attacks it takes back a third of the damage it deals.",
@@ -10589,8 +10589,8 @@
    "v": "缠绕"
   },
   {
-   "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and loses its actions next turn.",
-   "v": "盘绕并勒紧猎物：被攻击但未被击杀的族群会被缠住，下回合无法行动。"
+   "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and has half its actions next turn.",
+   "v": "盘绕并勒紧猎物：被攻击但未被击杀的族群会被缠住，下回合行动减半。"
   },
   {
    "k": "Regrows lost parts: it heals a fifth of its HP each turn instead of a tenth.",
@@ -10621,8 +10621,8 @@
    "v": "能力"
   },
   {
-   "k": "Held or stunned: no actions next turn",
-   "v": "被缠住或昏迷：下回合无法行动"
+   "k": "Held or stunned: half its actions next turn",
+   "v": "被缠住或昏迷：下回合行动减半"
   },
   {
    "k": "the {0} couldn't swallow it whole",
@@ -10649,8 +10649,8 @@
    "v": "{0}被尖刺扎伤"
   },
   {
-   "k": "the {0} was sprayed and loses its next turn",
-   "v": "{0}被喷中，失去下回合行动"
+   "k": "the {0} was sprayed: half its actions next turn",
+   "v": "{0}被喷中：下回合行动减半"
   },
   {
    "k": "the {0} died of its wounds",
@@ -10661,16 +10661,16 @@
    "v": "{0}中毒了"
   },
   {
-   "k": "the {0} is stunned and loses its next turn",
-   "v": "{0}被击晕，失去下回合行动"
+   "k": "the {0} is stunned: half its actions next turn",
+   "v": "{0}被击晕：下回合行动减半"
   },
   {
-   "k": "the {0} is caught in the web and loses its next turn",
-   "v": "{0}被困在网中，失去下回合行动"
+   "k": "the {0} is caught in the web: half its actions next turn",
+   "v": "{0}被困在网中：下回合行动减半"
   },
   {
-   "k": "the {0} is held in its coils and loses its next turn",
-   "v": "{0}被缠住，失去下回合行动"
+   "k": "the {0} is held in its coils: half its actions next turn",
+   "v": "{0}被缠住：下回合行动减半"
   },
   {
    "k": "an ambush: no counterattack",
@@ -31333,24 +31333,24 @@
    "v": "放电"
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
-   "v": "向周围水中释放强电流：所在格及其所在层相邻格上的每个外来动物损失六分之一生命值并被击晕（下回合无法行动）。不会致死。"
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (half its actions next turn). It never kills.",
+   "v": "向周围水中释放强电流：所在格及其所在层相邻格上的每个外来动物损失六分之一生命值并被击晕（下回合行动减半）。不会致死。"
   },
   {
    "k": "Noxious spray",
    "v": "刺激喷雾"
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
-   "v": "向相邻的一只动物喷射灼人的化学物质：目标损失十分之一生命值，并失去下回合行动。不会致死。"
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and half its actions next turn. It never kills.",
+   "v": "向相邻的一只动物喷射灼人的化学物质：目标损失十分之一生命值，下回合行动减半。不会致死。"
   },
   {
    "k": "Tail slap",
    "v": "拍尾"
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
-   "v": "像虎鲸拍晕鲱鱼那样用尾巴拍击水面：相邻的动物损失八分之一生命值并被击晕（下回合无法行动）。不会致死。"
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (half its actions next turn). It never kills.",
+   "v": "像虎鲸拍晕鲱鱼那样用尾巴拍击水面：相邻的动物损失八分之一生命值并被击晕（下回合行动减半）。不会致死。"
   },
   {
    "k": "Threat display",
@@ -31397,8 +31397,8 @@
    "v": "死亡翻滚"
   },
   {
-   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
-   "v": "攻击相邻的一只动物，咬住后翻滚：伤害提高50%，不会遭到反击，幸存者会被缠住（下回合无法行动）。算作本回合的攻击。"
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "攻击相邻的一只动物，咬住后翻滚：伤害提高50%，不会遭到反击，幸存者会被缠住（下回合行动减半）。算作本回合的攻击。"
   },
   {
    "k": "Change colour",
@@ -31445,8 +31445,8 @@
    "v": "俯冲"
   },
   {
-   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "收拢双翼从空中扑向2格内的一只动物：造成普通攻击1.5倍的伤害，且不会遭到反击。算作本回合的攻击；不会致死。"
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "从空中收拢双翼，扑向正下方或2格内地面或水面上的一只动物：造成普通攻击1.5倍的伤害，且不会遭到反击。算作本回合的攻击；不会致死。"
   },
   {
    "k": "Lunge feed",
@@ -31489,12 +31489,12 @@
    "v": "荧光诱捕"
   },
   {
-   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
-   "v": "点亮垂下的丝线：相邻的飞行动物会被吸引并被困住（下回合无法行动）。"
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (half their actions next turn).",
+   "v": "点亮垂下的丝线：相邻的飞行动物会被吸引并被困住（下回合行动减半）。"
   },
   {
-   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
-   "v": "在泥中打滚：立即回复15%生命值并解除中毒。"
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: heals 15% of its HP at once and is rid of poison.",
+   "v": "在湿地、河边或湖岸的泥中打滚：立即回复15%生命值并解除中毒。"
   },
   {
    "k": "Heat ball",
@@ -31509,8 +31509,8 @@
    "v": "喷胶"
   },
   {
-   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
-   "v": "兵蚁向相邻的一只动物喷射黏胶：目标失去下回合行动。"
+   "k": "Soldiers squirt sticky glue at an animal next to it: it has half its actions next turn.",
+   "v": "兵蚁向相邻的一只动物喷射黏胶：目标下回合行动减半。"
   },
   {
    "k": "Spit venom",
@@ -31557,8 +31557,8 @@
    "v": "沸腾喷射"
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
-   "v": "从尾端向相邻的一只动物喷出沸腾的化学喷雾：目标损失六分之一生命值，并失去下回合行动。不会致死。"
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "从尾端向相邻的一只动物喷出沸腾的化学喷雾：在原地造成一次普通攻击，且不会遭到反击。算作本回合的攻击；不会致死。"
   },
   {
    "k": "Bubble net",
@@ -31621,16 +31621,16 @@
    "v": "{0}拍击水面：{1}被击晕"
   },
   {
-   "k": "The {0} glued the {1} down: it loses its next turn",
-   "v": "{0}用黏胶粘住了{1}：它失去下回合行动"
+   "k": "The {0} glued the {1} down: half its actions next turn",
+   "v": "{0}用黏胶粘住了{1}：它下回合行动减半"
   },
   {
    "k": "The {0} snapped its claw: the shock wave stunned the {1}",
    "v": "{0}合上大螯：冲击波击晕了{1}"
   },
   {
-   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
-   "v": "{0}用水柱击落了{1}：它失去下回合行动"
+   "k": "The {0} shot the {1} with a jet of water",
+   "v": "{0}用水柱击中了{1}"
   },
   {
    "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
@@ -31745,8 +31745,8 @@
    "v": "{0}鼓起了身体"
   },
   {
-   "k": "the {0} choked on slime and loses its next turn",
-   "v": "{0}被黏液呛住，失去下回合行动"
+   "k": "the {0} choked on slime: half its actions next turn",
+   "v": "{0}被黏液呛住：下回合行动减半"
   },
   {
    "k": "the {0} got a mouthful of bitter blood and is poisoned",
@@ -31829,8 +31829,8 @@
    "v": "{0}被震慑了"
   },
   {
-   "k": "the {0} is held and loses its next turn",
-   "v": "{0}被缠住，失去下回合行动"
+   "k": "the {0} is held: half its actions next turn",
+   "v": "{0}被缠住：下回合行动减半"
   },
   {
    "k": "Black-necked Spitting Cobra",
@@ -31893,8 +31893,8 @@
    "v": "{0}放电了，但附近什么也没有"
   },
   {
-   "k": "The {0} sprayed the {1}, which loses its next turn",
-   "v": "{0}向{1}喷射，它失去下回合行动"
+   "k": "The {0} sprayed the {1}: half its actions next turn",
+   "v": "{0}向{1}喷射：它下回合行动减半"
   },
   {
    "k": "The {0} put on a show, but nothing near was impressed",
@@ -31913,8 +31913,8 @@
    "v": "{0}向{1}的眼睛喷射毒液：它失明了，失去下回合行动，且造成的伤害减少30%"
   },
   {
-   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
-   "v": "{0}眼中进了血：中毒，失去下回合行动"
+   "k": "the {0} got blood in its eyes: poisoned, with half its actions next turn",
+   "v": "{0}眼中进了血：中毒，下回合行动减半"
   },
   {
    "k": "{0} attacked the {1}, which leapt clear",
@@ -34617,16 +34617,16 @@
    "v": "眼中喷血"
   },
   {
-   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
-   "v": "被攻击时从眼中喷出腥臭的血液：攻击者中毒，并失去下回合行动。"
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and has half its actions next turn.",
+   "v": "被攻击时从眼中喷出腥臭的血液：攻击者中毒，下回合行动减半。"
   },
   {
    "k": "Slime",
    "v": "黏液"
   },
   {
-   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
-   "v": "用黏液淹没攻击者：攻击它的动物会窒息并失去下回合行动，且它不会被整个吞下。"
+   "k": "Floods its attacker with slime: whatever attacks it chokes and has half its actions next turn, and it can't be swallowed whole.",
+   "v": "用黏液淹没攻击者：攻击它的动物会窒息，下回合行动减半，且它不会被整个吞下。"
   },
   {
    "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
@@ -38809,8 +38809,8 @@
    "v": "中毒的族群在毒性发作完之前不会恢复生命值。"
   },
   {
-   "k": "A stunned or held group loses its actions for the next turn.",
-   "v": "被击晕或被缠住的族群会失去下一回合的行动。"
+   "k": "A stunned or held group has only half its actions next turn.",
+   "v": "被击晕或被缠住的族群下一回合只有一半的行动。"
   },
   {
    "k": "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
@@ -39137,8 +39137,8 @@
    "v": "{0}与同类同步闪光：{1} 可以再次繁殖"
   },
   {
-   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
-   "v": "{0}释放了胰岛素：{1} 变得迟缓，失去下回合行动且无法反击"
+   "k": "The {0} let out insulin: {1} sluggish, with half its actions next turn and unable to fight back",
+   "v": "{0}释放了胰岛素：{1} 变得迟缓，下回合行动减半且无法反击"
   },
   {
    "k": "The {0} charged up the shore at the {1}",
@@ -39165,8 +39165,8 @@
    "v": "{0}爆裂开来，用黏液粘住了{1}：这群动物已消失"
   },
   {
-   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
-   "v": "{0}射出黏丝：{1} 被缠住，失去下回合行动"
+   "k": "The {0} shot out sticky threads: {1} tangled, with half its actions next turn",
+   "v": "{0}射出黏丝：{1} 被缠住，下回合行动减半"
   },
   {
    "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
@@ -39217,8 +39217,8 @@
    "v": "与周围每只萤火虫同步闪光，就像这种萤火虫在初夏夜晚一起闪光寻找配偶那样：3格内己方的同种族群可以立即再次繁殖（仍需照常支付代价）。"
   },
   {
-   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
-   "v": "向水中释放一团胰岛素：相邻的、它所捕食的鱼类因低血糖而变得迟缓，失去下回合行动，并且直到下回合结束前被攻击时都无法反击。"
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, have half their actions next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "向水中释放一团胰岛素：相邻的、它所捕食的鱼类因低血糖而变得迟缓，下回合行动减半，并且直到下回合结束前被攻击时都无法反击。"
   },
   {
    "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -39233,12 +39233,12 @@
    "v": "蚁群倾巢而出发动突袭：相邻的每只它所捕食的动物都会逃离它一格；若无处可逃，则受到普通攻击一半的伤害，不会遭到反击。算作本回合的攻击；不会致死。"
   },
   {
-   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
-   "v": "工蚁撑破自己的身体，向攻击者喷洒黏稠的黄色毒液：每个相邻的外来动物损失八分之一生命值并被粘住（下回合无法行动）。该族群自身随之消失。"
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "工蚁撑破自己的身体，向攻击者喷洒黏稠的黄色毒液：每个相邻的外来动物损失八分之一生命值并被粘住（下回合行动减半）。该族群自身随之消失。"
   },
   {
-   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
-   "v": "从身体后端射出黏稠的白色细丝：相邻的外来动物被缠住，失去下回合行动；它自身损失四分之一生命值（细丝之后会重新长出）。"
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "从身体后端射出黏稠的白色细丝：相邻的外来动物被缠住，下回合行动减半；它自身损失四分之一生命值（细丝之后会重新长出）。"
   },
   {
    "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
@@ -45561,8 +45561,8 @@
    "v": "毒液会让被击中者中毒：回合结束时，受害者损失最大生命值的五分之一，仅此一次。在此之前再次中毒，仍只损失这一次，中毒的族群在毒性发作完之前不会恢复。"
   },
   {
-   "k": "A stunned or held group loses its actions for the next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
-   "v": "被击晕或被缠住的族群会失去下一回合的行动。蛛网会把进入其格子的任何其他动物困在那里，直到本回合结束。"
+   "k": "A stunned or held group has only half its actions next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "被击晕或被缠住的族群下一回合只有一半的行动。蛛网会把进入其格子的任何其他动物困在那里，直到本回合结束。"
   },
   {
    "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them. Swarms and blood feeders can attack animals of any bigger size.",
@@ -47303,6 +47303,30 @@
   {
    "k": "Back to the surface",
    "v": "回到地表"
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "从水下冲出，扑向正上方或相邻格水面上的一只动物：造成普通攻击1.5倍的伤害，且不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "向相邻的一只动物（陆上、水中或空中均可）喷射水柱：在原地造成一次普通攻击，且不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Only from the sky: take off first",
+   "v": "仅限从空中发动：请先升空"
+  },
+  {
+   "k": "Only from under the water",
+   "v": "仅限从水下发动"
+  },
+  {
+   "k": "Only in a wetland, by a river or on a lakeshore",
+   "v": "仅限湿地、河边或湖岸"
+  },
+  {
+   "k": "The {0} burst out of the water at the {1}",
+   "v": "{0}冲出水面扑向{1}"
   }
  ]
 }

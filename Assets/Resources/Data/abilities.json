@@ -69,7 +69,7 @@
   {
    "id": "electric_shock",
    "name": "Electric shock",
-   "description": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target loses its actions next turn.",
+   "description": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target has half its actions next turn.",
    "unlockBehaviors": [],
    "groups": [
     "Knifefish"
@@ -84,7 +84,7 @@
   {
    "id": "sticky_web",
    "name": "Sticky web",
-   "description": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and loses its actions next turn.",
+   "description": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and has half its actions next turn.",
    "unlockBehaviors": [
     "silk_traps"
    ],
@@ -114,7 +114,7 @@
   {
    "id": "chemical_spray",
    "name": "Chemical spray",
-   "description": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and its actions next turn.",
+   "description": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and half its actions next turn.",
    "unlockBehaviors": [],
    "groups": [],
    "species": [
@@ -234,7 +234,7 @@
   {
    "id": "constriction",
    "name": "Constriction",
-   "description": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and loses its actions next turn.",
+   "description": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and has half its actions next turn.",
    "groups": [
     "Boa",
     "Madtsoiid snake"
@@ -716,7 +716,7 @@
   {
    "id": "blood_squirt",
    "name": "Blood Squirt",
-   "description": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
+   "description": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and has half its actions next turn.",
    "unlockFunctions": [],
    "groups": [],
    "species": [
@@ -727,7 +727,7 @@
   {
    "id": "slime",
    "name": "Slime",
-   "description": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
+   "description": "Floods its attacker with slime: whatever attacks it chokes and has half its actions next turn, and it can't be swallowed whole.",
    "unlockFunctions": [],
    "groups": [],
    "species": [

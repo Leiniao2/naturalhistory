@@ -10529,16 +10529,16 @@
    "v": "Scossa elettrica"
   },
   {
-   "k": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target loses its actions next turn.",
-   "v": "Stordisce con una scarica elettrica: i suoi attacchi ignorano metà della difesa del bersaglio, e il bersaglio perde le sue azioni al turno successivo."
+   "k": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target has half its actions next turn.",
+   "v": "Stordisce con una scarica elettrica: i suoi attacchi ignorano metà della difesa del bersaglio, e il bersaglio ha solo metà delle sue azioni al turno successivo."
   },
   {
    "k": "Sticky web",
    "v": "Ragnatela appiccicosa"
   },
   {
-   "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and loses its actions next turn.",
-   "v": "Cattura le prede in seta appiccicosa: un gruppo che attacca senza uccidere resta intrappolato e perde le sue azioni al turno successivo."
+   "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and has half its actions next turn.",
+   "v": "Cattura le prede in seta appiccicosa: un gruppo che attacca senza uccidere resta intrappolato e ha solo metà delle sue azioni al turno successivo."
   },
   {
    "k": "Ink cloud",
@@ -10553,8 +10553,8 @@
    "v": "Spruzzo chimico"
   },
   {
-   "k": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and its actions next turn.",
-   "v": "Spruzza una sostanza nociva sugli aggressori: chi lo attacca perde un decimo dei suoi PF e le sue azioni al turno successivo."
+   "k": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and half its actions next turn.",
+   "v": "Spruzza una sostanza nociva sugli aggressori: chi lo attacca perde un decimo dei suoi PF e metà delle sue azioni al turno successivo."
   },
   {
    "k": "Bristles with spines: it can't be swallowed whole, and whatever attacks it takes back a third of the damage it deals.",
@@ -10597,8 +10597,8 @@
    "v": "Costrizione"
   },
   {
-   "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and loses its actions next turn.",
-   "v": "Si avvolge attorno alla preda e stringe: un gruppo che attacca senza uccidere viene trattenuto e perde le sue azioni al turno successivo."
+   "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and has half its actions next turn.",
+   "v": "Si avvolge attorno alla preda e stringe: un gruppo che attacca senza uccidere viene trattenuto e ha solo metà delle sue azioni al turno successivo."
   },
   {
    "k": "Regrows lost parts: it heals a fifth of its HP each turn instead of a tenth.",
@@ -10629,8 +10629,8 @@
    "v": "Abilità"
   },
   {
-   "k": "Held or stunned: no actions next turn",
-   "v": "Trattenuto o stordito: nessuna azione al turno successivo"
+   "k": "Held or stunned: half its actions next turn",
+   "v": "Trattenuto o stordito: metà delle azioni al turno successivo"
   },
   {
    "k": "the {0} couldn't swallow it whole",
@@ -10657,8 +10657,8 @@
    "v": "il {0} si è punto con gli aculei"
   },
   {
-   "k": "the {0} was sprayed and loses its next turn",
-   "v": "il {0} è stato spruzzato e perde il turno successivo"
+   "k": "the {0} was sprayed: half its actions next turn",
+   "v": "il {0} è stato spruzzato: metà delle azioni al turno successivo"
   },
   {
    "k": "the {0} died of its wounds",
@@ -10669,16 +10669,16 @@
    "v": "il {0} è avvelenato"
   },
   {
-   "k": "the {0} is stunned and loses its next turn",
-   "v": "il {0} è stordito e perde il turno successivo"
+   "k": "the {0} is stunned: half its actions next turn",
+   "v": "il {0} è stordito: metà delle azioni al turno successivo"
   },
   {
-   "k": "the {0} is caught in the web and loses its next turn",
-   "v": "il {0} è rimasto intrappolato nella ragnatela e perde il turno successivo"
+   "k": "the {0} is caught in the web: half its actions next turn",
+   "v": "il {0} è rimasto intrappolato nella ragnatela: metà delle azioni al turno successivo"
   },
   {
-   "k": "the {0} is held in its coils and loses its next turn",
-   "v": "il {0} è trattenuto dalle spire e perde il turno successivo"
+   "k": "the {0} is held in its coils: half its actions next turn",
+   "v": "il {0} è trattenuto dalle spire: metà delle azioni al turno successivo"
   },
   {
    "k": "an ambush: no counterattack",
@@ -30605,24 +30605,24 @@
    "v": "Scarica elettrica"
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
-   "v": "Invia una forte scarica nell'acqua intorno a sé: ogni animale estraneo nella sua casella e in quelle vicine del suo strato perde un sesto dei PV ed è stordito (nessuna azione al turno successivo). Non uccide mai."
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (half its actions next turn). It never kills.",
+   "v": "Invia una forte scarica nell'acqua intorno a sé: ogni animale estraneo nella sua casella e in quelle vicine del suo strato perde un sesto dei PV ed è stordito (metà delle azioni al turno successivo). Non uccide mai."
   },
   {
    "k": "Noxious spray",
    "v": "Spruzzo irritante"
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
-   "v": "Spruzza una sostanza chimica urticante su un animale adiacente: perde un decimo dei PV e il turno successivo. Non uccide mai."
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and half its actions next turn. It never kills.",
+   "v": "Spruzza una sostanza chimica urticante su un animale adiacente: perde un decimo dei PV e metà delle sue azioni al turno successivo. Non uccide mai."
   },
   {
    "k": "Tail slap",
    "v": "Colpo di coda"
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
-   "v": "Sbatte la coda sull'acqua, come fanno le orche per stordire le aringhe: l'animale adiacente perde un ottavo dei PV ed è stordito (nessuna azione al turno successivo). Non uccide mai."
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (half its actions next turn). It never kills.",
+   "v": "Sbatte la coda sull'acqua, come fanno le orche per stordire le aringhe: l'animale adiacente perde un ottavo dei PV ed è stordito (metà delle azioni al turno successivo). Non uccide mai."
   },
   {
    "k": "Threat display",
@@ -30669,8 +30669,8 @@
    "v": "Rotolamento mortale"
   },
   {
-   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
-   "v": "Attacca un animale adiacente, lo afferra e ruota su sé stesso: danni aumentati della metà, nessun contrattacco, e un sopravvissuto viene trattenuto (nessuna azione al turno successivo). È il suo attacco del turno."
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "Attacca un animale adiacente, lo afferra e ruota su sé stesso: danni aumentati della metà, nessun contrattacco, e un sopravvissuto viene trattenuto (metà delle azioni al turno successivo). È il suo attacco del turno."
   },
   {
    "k": "Change colour",
@@ -30717,8 +30717,8 @@
    "v": "Picchiata"
   },
   {
-   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Chiude le ali e piomba dal cielo su un animale fino a 2 caselle di distanza: un colpo normale aumentato della metà, senza contrattacco. È il suo attacco del turno; non uccide mai."
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Dal cielo, chiude le ali e piomba su un animale a terra o sulla superficie dell'acqua proprio sotto di sé o fino a 2 caselle di distanza: un colpo normale aumentato della metà, senza contrattacco. È il suo attacco del turno; non uccide mai."
   },
   {
    "k": "Lunge feed",
@@ -30761,12 +30761,12 @@
    "v": "Esca luminosa"
   },
   {
-   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
-   "v": "Accende i suoi fili pendenti: gli animali volanti adiacenti vengono attirati e catturati (nessuna azione al turno successivo)."
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (half their actions next turn).",
+   "v": "Accende i suoi fili pendenti: gli animali volanti adiacenti vengono attirati e catturati (metà delle azioni al turno successivo)."
   },
   {
-   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
-   "v": "Si rotola nel fango: cura subito il 15% dei PV e si libera del veleno."
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: heals 15% of its HP at once and is rid of poison.",
+   "v": "Si rotola nel fango di una zona umida, di un fiume o della riva di un lago: cura subito il 15% dei PV e si libera del veleno."
   },
   {
    "k": "Heat ball",
@@ -30781,8 +30781,8 @@
    "v": "Spruzzo di colla"
   },
   {
-   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
-   "v": "I soldati spruzzano colla appiccicosa su un animale adiacente: perde il turno successivo."
+   "k": "Soldiers squirt sticky glue at an animal next to it: it has half its actions next turn.",
+   "v": "I soldati spruzzano colla appiccicosa su un animale adiacente: ha solo metà delle sue azioni al turno successivo."
   },
   {
    "k": "Spit venom",
@@ -30829,8 +30829,8 @@
    "v": "Spruzzo bollente"
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
-   "v": "Spara dall'addome un getto chimico bollente contro un animale adiacente: perde un sesto dei PV e il turno successivo. Non uccide mai."
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Spara dall'addome un getto chimico bollente contro un animale adiacente: un colpo normale dalla sua posizione, senza contrattacco. È il suo attacco del turno; non uccide mai."
   },
   {
    "k": "Bubble net",
@@ -30893,16 +30893,16 @@
    "v": "{0} ha sbattuto la coda sull'acqua: {1} è stordito"
   },
   {
-   "k": "The {0} glued the {1} down: it loses its next turn",
-   "v": "{0} ha incollato {1}: perde il turno successivo"
+   "k": "The {0} glued the {1} down: half its actions next turn",
+   "v": "{0} ha incollato {1}: metà delle azioni al turno successivo"
   },
   {
    "k": "The {0} snapped its claw: the shock wave stunned the {1}",
    "v": "{0} ha fatto scattare la chela: l'onda d'urto ha stordito {1}"
   },
   {
-   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
-   "v": "{0} ha abbattuto {1} con un getto d'acqua: perde il turno successivo"
+   "k": "The {0} shot the {1} with a jet of water",
+   "v": "{0} ha colpito {1} con un getto d'acqua"
   },
   {
    "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
@@ -31017,8 +31017,8 @@
    "v": "il {0} era gonfio"
   },
   {
-   "k": "the {0} choked on slime and loses its next turn",
-   "v": "il {0} è soffocato nel muco e perde il turno successivo"
+   "k": "the {0} choked on slime: half its actions next turn",
+   "v": "il {0} è soffocato nel muco: metà delle azioni al turno successivo"
   },
   {
    "k": "the {0} got a mouthful of bitter blood and is poisoned",
@@ -31101,8 +31101,8 @@
    "v": "il {0} è stato intimidito"
   },
   {
-   "k": "the {0} is held and loses its next turn",
-   "v": "il {0} è trattenuto e perde il turno successivo"
+   "k": "the {0} is held: half its actions next turn",
+   "v": "il {0} è trattenuto: metà delle azioni al turno successivo"
   },
   {
    "k": "Black-necked Spitting Cobra",
@@ -31165,8 +31165,8 @@
    "v": "{0} ha emesso una scarica, ma non c'era nulla vicino"
   },
   {
-   "k": "The {0} sprayed the {1}, which loses its next turn",
-   "v": "{0} ha spruzzato {1}, che perde il turno successivo"
+   "k": "The {0} sprayed the {1}: half its actions next turn",
+   "v": "{0} ha spruzzato {1}: metà delle azioni al turno successivo"
   },
   {
    "k": "The {0} put on a show, but nothing near was impressed",
@@ -31185,8 +31185,8 @@
    "v": "{0} ha accecato {1} con uno sputo di veleno: perde il turno successivo e infligge il 30% di danni in meno"
   },
   {
-   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
-   "v": "il {0} ha preso sangue negli occhi: avvelenato, perde il turno successivo"
+   "k": "the {0} got blood in its eyes: poisoned, with half its actions next turn",
+   "v": "il {0} ha preso sangue negli occhi: avvelenato, metà delle azioni al turno successivo"
   },
   {
    "k": "{0} attacked the {1}, which leapt clear",
@@ -32913,16 +32913,16 @@
    "v": "Spruzzo di sangue"
   },
   {
-   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
-   "v": "Quando viene attaccato spruzza sangue fetido dagli occhi: l'attaccante viene avvelenato e perde il turno successivo."
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and has half its actions next turn.",
+   "v": "Quando viene attaccato spruzza sangue fetido dagli occhi: l'attaccante viene avvelenato e ha solo metà delle sue azioni al turno successivo."
   },
   {
    "k": "Slime",
    "v": "Muco"
   },
   {
-   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
-   "v": "Sommerge l'attaccante di muco: chi lo attacca soffoca e perde il turno successivo, e non può essere inghiottito intero."
+   "k": "Floods its attacker with slime: whatever attacks it chokes and has half its actions next turn, and it can't be swallowed whole.",
+   "v": "Sommerge l'attaccante di muco: chi lo attacca soffoca e ha solo metà delle sue azioni al turno successivo, e non può essere inghiottito intero."
   },
   {
    "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
@@ -34781,8 +34781,8 @@
    "v": "Un gruppo avvelenato non guarisce finché il veleno non ha fatto effetto."
   },
   {
-   "k": "A stunned or held group loses its actions for the next turn.",
-   "v": "Un gruppo stordito o trattenuto perde le azioni del turno successivo."
+   "k": "A stunned or held group has only half its actions next turn.",
+   "v": "Un gruppo stordito o trattenuto ha solo metà delle azioni al turno successivo."
   },
   {
    "k": "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
@@ -35109,8 +35109,8 @@
    "v": "{0} ha lampeggiato all'unisono con i suoi simili (di nuovo pronti a riprodursi: {1})"
   },
   {
-   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
-   "v": "{0} ha rilasciato insulina (intorpiditi, perdono il turno successivo e non possono reagire: {1})"
+   "k": "The {0} let out insulin: {1} sluggish, with half its actions next turn and unable to fight back",
+   "v": "{0} ha rilasciato insulina (intorpiditi, metà delle azioni al turno successivo e non possono reagire: {1})"
   },
   {
    "k": "The {0} charged up the shore at the {1}",
@@ -35137,8 +35137,8 @@
    "v": "{0} è scoppiato e ha incollato {1}: il gruppo non c'è più"
   },
   {
-   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
-   "v": "{0} ha emesso fili appiccicosi (impigliati, perdono il turno successivo: {1})"
+   "k": "The {0} shot out sticky threads: {1} tangled, with half its actions next turn",
+   "v": "{0} ha emesso fili appiccicosi (impigliati, metà delle azioni al turno successivo: {1})"
   },
   {
    "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
@@ -35189,8 +35189,8 @@
    "v": "Lampeggia all'unisono con tutte le lucciole intorno, come fanno insieme queste lucciole nelle notti di inizio estate per trovare un compagno: i gruppi della sua specie del suo schieramento entro 3 caselle possono riprodursi di nuovo subito (pagandone il costo come al solito)."
   },
   {
-   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
-   "v": "Rilascia in acqua una nube di insulina: i pesci adiacenti che caccia, intorpiditi dall'ipoglicemia, perdono il turno successivo e non possono reagire agli attacchi fino alla fine del turno successivo."
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, have half their actions next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "Rilascia in acqua una nube di insulina: i pesci adiacenti che caccia, intorpiditi dall'ipoglicemia, hanno solo metà delle loro azioni al turno successivo e non possono reagire agli attacchi fino alla fine del turno successivo."
   },
   {
    "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -35205,12 +35205,12 @@
    "v": "La colonia dilaga in una razzia: ogni animale adiacente che caccia fugge di una casella lontano da essa o, se non ha dove andare, subisce metà di un colpo normale, senza contrattacco. È il suo attacco del turno; non uccide mai."
   },
   {
-   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
-   "v": "Le sue operaie fanno scoppiare il proprio corpo e spruzzano veleno giallo appiccicoso sugli aggressori: ogni animale estraneo adiacente perde un ottavo dei PV e resta incollato (nessuna azione al turno successivo). Il gruppo stesso scompare."
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "Le sue operaie fanno scoppiare il proprio corpo e spruzzano veleno giallo appiccicoso sugli aggressori: ogni animale estraneo adiacente perde un ottavo dei PV e resta incollato (metà delle azioni al turno successivo). Il gruppo stesso scompare."
   },
   {
-   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
-   "v": "Spara dalla parte posteriore fili bianchi appiccicosi: gli animali estranei adiacenti restano impigliati e perdono il turno successivo, e lui perde un quarto dei PV (li rigenera)."
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "Spara dalla parte posteriore fili bianchi appiccicosi: gli animali estranei adiacenti restano impigliati e hanno solo metà delle loro azioni al turno successivo, e lui perde un quarto dei PV (li rigenera)."
   },
   {
    "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
@@ -41541,8 +41541,8 @@
    "v": "Il veleno avvelena ciò che colpisce: a fine turno la vittima perde un quinto dei PV massimi, una volta sola. Avvelenata di nuovo prima di allora, la perdita resta una, e un gruppo avvelenato non guarisce finché il veleno non ha fatto effetto."
   },
   {
-   "k": "A stunned or held group loses its actions for the next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
-   "v": "Un gruppo stordito o trattenuto perde le azioni del turno successivo. Una ragnatela trattiene nella sua casella qualsiasi altro animale che vi entri, per il resto del turno."
+   "k": "A stunned or held group has only half its actions next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "Un gruppo stordito o trattenuto ha solo metà delle azioni al turno successivo. Una ragnatela trattiene nella sua casella qualsiasi altro animale che vi entri, per il resto del turno."
   },
   {
    "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them. Swarms and blood feeders can attack animals of any bigger size.",
@@ -43923,6 +43923,30 @@
   {
    "k": "Back to the surface",
    "v": "Tornare in superficie"
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Da sott'acqua, balza su un animale sulla superficie dell'acqua proprio sopra di sé o in una casella adiacente: un colpo normale aumentato della metà, senza contrattacco. È il suo attacco del turno; non uccide mai."
+  },
+  {
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Spara un getto d'acqua contro un animale adiacente, a terra, in acqua o in aria: un colpo normale dalla sua posizione, senza contrattacco. È il suo attacco del turno; non uccide mai."
+  },
+  {
+   "k": "Only from the sky: take off first",
+   "v": "Solo dal cielo: prima spicca il volo"
+  },
+  {
+   "k": "Only from under the water",
+   "v": "Solo da sott'acqua"
+  },
+  {
+   "k": "Only in a wetland, by a river or on a lakeshore",
+   "v": "Solo in una zona umida, lungo un fiume o sulla riva di un lago"
+  },
+  {
+   "k": "The {0} burst out of the water at the {1}",
+   "v": "{0} è balzato fuori dall'acqua contro {1}"
   }
  ]
 }

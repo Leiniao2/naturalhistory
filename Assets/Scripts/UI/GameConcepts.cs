@@ -159,7 +159,7 @@ namespace NaturalHistory.UI
             ("Combat", "Venom, stuns and parasites", new[]
             {
                 "Venom poisons what it hits: when the turn ends the victim loses a fifth of its maximum HP, once. Poisoned again before then, it is still the one loss, and a poisoned group doesn't heal until the poison has worked.",
-                "A stunned or held group loses its actions for the next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
+                "A stunned or held group has only half its actions next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
                 "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them. Swarms and blood feeders can attack animals of any bigger size.",
             }),
 

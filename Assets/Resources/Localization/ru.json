@@ -10521,16 +10521,16 @@
    "v": "Электрошок"
   },
   {
-   "k": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target loses its actions next turn.",
-   "v": "Оглушает электрическим разрядом: его атаки пробивают половину защиты цели, а цель теряет свои действия на следующем ходу."
+   "k": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target has half its actions next turn.",
+   "v": "Оглушает электрическим разрядом: его атаки пробивают половину защиты цели, а у цели на следующем ходу лишь половина действий."
   },
   {
    "k": "Sticky web",
    "v": "Липкая паутина"
   },
   {
-   "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and loses its actions next turn.",
-   "v": "Ловит добычу в липкий шёлк: атакованная, но не убитая группа запутывается и теряет свои действия на следующем ходу."
+   "k": "Catches prey in sticky silk: a group it attacks and doesn't kill is caught and has half its actions next turn.",
+   "v": "Ловит добычу в липкий шёлк: атакованная, но не убитая группа запутывается, и на следующем ходу у неё лишь половина действий."
   },
   {
    "k": "Ink cloud",
@@ -10545,8 +10545,8 @@
    "v": "Химический спрей"
   },
   {
-   "k": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and its actions next turn.",
-   "v": "Обрызгивает нападающих едким веществом: тот, кто его атакует, теряет одну десятую своих ОЗ и свои действия на следующем ходу."
+   "k": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and half its actions next turn.",
+   "v": "Обрызгивает нападающих едким веществом: тот, кто его атакует, теряет одну десятую своих ОЗ и половину действий на следующем ходу."
   },
   {
    "k": "Bristles with spines: it can't be swallowed whole, and whatever attacks it takes back a third of the damage it deals.",
@@ -10589,8 +10589,8 @@
    "v": "Удушение"
   },
   {
-   "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and loses its actions next turn.",
-   "v": "Обвивает добычу и сжимает: атакованная, но не убитая группа удерживается и теряет свои действия на следующем ходу."
+   "k": "Coils around its prey and squeezes: a group it attacks and doesn't kill is held and has half its actions next turn.",
+   "v": "Обвивает добычу и сжимает: атакованная, но не убитая группа удерживается, и на следующем ходу у неё лишь половина действий."
   },
   {
    "k": "Regrows lost parts: it heals a fifth of its HP each turn instead of a tenth.",
@@ -10621,8 +10621,8 @@
    "v": "Способности"
   },
   {
-   "k": "Held or stunned: no actions next turn",
-   "v": "Удержан или оглушён: нет действий на следующем ходу"
+   "k": "Held or stunned: half its actions next turn",
+   "v": "Удержан или оглушён: половина действий на следующем ходу"
   },
   {
    "k": "the {0} couldn't swallow it whole",
@@ -10649,8 +10649,8 @@
    "v": "{0} уколот шипами"
   },
   {
-   "k": "the {0} was sprayed and loses its next turn",
-   "v": "{0} обрызган и пропускает следующий ход"
+   "k": "the {0} was sprayed: half its actions next turn",
+   "v": "{0} обрызган: половина действий на следующем ходу"
   },
   {
    "k": "the {0} died of its wounds",
@@ -10661,16 +10661,16 @@
    "v": "{0} отравлен"
   },
   {
-   "k": "the {0} is stunned and loses its next turn",
-   "v": "{0} оглушён и пропускает следующий ход"
+   "k": "the {0} is stunned: half its actions next turn",
+   "v": "{0} оглушён: половина действий на следующем ходу"
   },
   {
-   "k": "the {0} is caught in the web and loses its next turn",
-   "v": "{0} запутался в паутине и пропускает следующий ход"
+   "k": "the {0} is caught in the web: half its actions next turn",
+   "v": "{0} запутался в паутине: половина действий на следующем ходу"
   },
   {
-   "k": "the {0} is held in its coils and loses its next turn",
-   "v": "{0} зажат в кольцах и пропускает следующий ход"
+   "k": "the {0} is held in its coils: half its actions next turn",
+   "v": "{0} зажат в кольцах: половина действий на следующем ходу"
   },
   {
    "k": "an ambush: no counterattack",
@@ -30597,24 +30597,24 @@
    "v": "Электрический разряд"
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
-   "v": "Пускает сильный разряд через окружающую воду: каждое чужое животное на его клетке и соседних клетках его слоя теряет шестую часть ОЗ и оглушается (нет действий на следующем ходу). Никогда не убивает."
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (half its actions next turn). It never kills.",
+   "v": "Пускает сильный разряд через окружающую воду: каждое чужое животное на его клетке и соседних клетках его слоя теряет шестую часть ОЗ и оглушается (половина действий на следующем ходу). Никогда не убивает."
   },
   {
    "k": "Noxious spray",
    "v": "Едкая струя"
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
-   "v": "Брызгает жгучим веществом на соседнее животное: оно теряет десятую часть ОЗ и пропускает следующий ход. Никогда не убивает."
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and half its actions next turn. It never kills.",
+   "v": "Брызгает жгучим веществом на соседнее животное: оно теряет десятую часть ОЗ и половину действий на следующем ходу. Никогда не убивает."
   },
   {
    "k": "Tail slap",
    "v": "Удар хвостом"
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
-   "v": "Бьёт хвостом по воде, как косатки, оглушающие сельдь: соседнее животное теряет восьмую часть ОЗ и оглушается (нет действий на следующем ходу). Никогда не убивает."
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (half its actions next turn). It never kills.",
+   "v": "Бьёт хвостом по воде, как косатки, оглушающие сельдь: соседнее животное теряет восьмую часть ОЗ и оглушается (половина действий на следующем ходу). Никогда не убивает."
   },
   {
    "k": "Threat display",
@@ -30661,8 +30661,8 @@
    "v": "Смертельное вращение"
   },
   {
-   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
-   "v": "Атакует соседнее животное, хватает и вращается: в полтора раза больше урона, без контратаки, а выживший удерживается (нет действий на следующем ходу). Это его атака за ход."
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "Атакует соседнее животное, хватает и вращается: в полтора раза больше урона, без контратаки, а выживший удерживается (половина действий на следующем ходу). Это его атака за ход."
   },
   {
    "k": "Change colour",
@@ -30709,8 +30709,8 @@
    "v": "Пикирование"
   },
   {
-   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Складывает крылья и падает с неба на животное в пределах 2 клеток: в полтора раза сильнее обычного удара, без контратаки. Это его атака за ход; никогда не убивает."
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "С неба складывает крылья и падает на животное на земле или на поверхности воды прямо под ним или в пределах 2 клеток: в полтора раза сильнее обычного удара, без контратаки. Это его атака за ход; никогда не убивает."
   },
   {
    "k": "Lunge feed",
@@ -30753,12 +30753,12 @@
    "v": "Светящаяся приманка"
   },
   {
-   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
-   "v": "Зажигает свисающие нити: соседние летающие животные слетаются на свет и запутываются (нет действий на следующем ходу)."
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (half their actions next turn).",
+   "v": "Зажигает свисающие нити: соседние летающие животные слетаются на свет и запутываются (половина действий на следующем ходу)."
   },
   {
-   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
-   "v": "Валяется в грязи: сразу восстанавливает 15% ОЗ и избавляется от яда."
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: heals 15% of its HP at once and is rid of poison.",
+   "v": "Валяется в грязи на болоте, у реки или на берегу озера: сразу восстанавливает 15% ОЗ и избавляется от яда."
   },
   {
    "k": "Heat ball",
@@ -30773,8 +30773,8 @@
    "v": "Струя клея"
   },
   {
-   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
-   "v": "Солдаты брызгают липким клеем на соседнее животное: оно пропускает следующий ход."
+   "k": "Soldiers squirt sticky glue at an animal next to it: it has half its actions next turn.",
+   "v": "Солдаты брызгают липким клеем на соседнее животное: на следующем ходу у него лишь половина действий."
   },
   {
    "k": "Spit venom",
@@ -30821,8 +30821,8 @@
    "v": "Кипящая струя"
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
-   "v": "Выстреливает из брюшка кипящей едкой струёй в соседнее животное: оно теряет шестую часть ОЗ и пропускает следующий ход. Никогда не убивает."
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Выстреливает из брюшка кипящей едкой струёй в соседнее животное: обычный удар со своего места, без контратаки. Это его атака за ход; никогда не убивает."
   },
   {
    "k": "Bubble net",
@@ -30885,16 +30885,16 @@
    "v": "{0} ударил по воде: {1} оглушён"
   },
   {
-   "k": "The {0} glued the {1} down: it loses its next turn",
-   "v": "{0} обрызгал клеем: {1} пропускает следующий ход"
+   "k": "The {0} glued the {1} down: half its actions next turn",
+   "v": "{0} обрызгал клеем: {1} — половина действий на следующем ходу"
   },
   {
    "k": "The {0} snapped its claw: the shock wave stunned the {1}",
    "v": "{0} щёлкнул клешнёй: {1} оглушён ударной волной"
   },
   {
-   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
-   "v": "{0} сбил струёй воды: {1} пропускает следующий ход"
+   "k": "The {0} shot the {1} with a jet of water",
+   "v": "{0} ударил струёй воды: {1}"
   },
   {
    "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
@@ -31009,8 +31009,8 @@
    "v": "{0} был раздут"
   },
   {
-   "k": "the {0} choked on slime and loses its next turn",
-   "v": "{0} захлебнулся слизью и пропускает следующий ход"
+   "k": "the {0} choked on slime: half its actions next turn",
+   "v": "{0} захлебнулся слизью: половина действий на следующем ходу"
   },
   {
    "k": "the {0} got a mouthful of bitter blood and is poisoned",
@@ -31093,8 +31093,8 @@
    "v": "{0} был запуган"
   },
   {
-   "k": "the {0} is held and loses its next turn",
-   "v": "{0} удержан и пропускает следующий ход"
+   "k": "the {0} is held: half its actions next turn",
+   "v": "{0} удержан: половина действий на следующем ходу"
   },
   {
    "k": "Black-necked Spitting Cobra",
@@ -31157,8 +31157,8 @@
    "v": "{0} дал разряд, но рядом никого не было"
   },
   {
-   "k": "The {0} sprayed the {1}, which loses its next turn",
-   "v": "{0} обрызгал: {1} пропускает следующий ход"
+   "k": "The {0} sprayed the {1}: half its actions next turn",
+   "v": "{0} обрызгал: {1} — половина действий на следующем ходу"
   },
   {
    "k": "The {0} put on a show, but nothing near was impressed",
@@ -31177,8 +31177,8 @@
    "v": "{0} плюнул ядом в глаза: {1} ослеплён, пропускает следующий ход и наносит на 30% меньше урона"
   },
   {
-   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
-   "v": "{0} получил кровь в глаза: отравлен и пропускает следующий ход"
+   "k": "the {0} got blood in its eyes: poisoned, with half its actions next turn",
+   "v": "{0} получил кровь в глаза: отравлен, половина действий на следующем ходу"
   },
   {
    "k": "{0} attacked the {1}, which leapt clear",
@@ -33505,16 +33505,16 @@
    "v": "Кровь из глаз"
   },
   {
-   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
-   "v": "При нападении брызжет зловонной кровью из глаз: нападающий отравлен и пропускает следующий ход."
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and has half its actions next turn.",
+   "v": "При нападении брызжет зловонной кровью из глаз: нападающий отравлен, и на следующем ходу у него лишь половина действий."
   },
   {
    "k": "Slime",
    "v": "Слизь"
   },
   {
-   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
-   "v": "Заливает нападающего слизью: тот задыхается и пропускает следующий ход, а его самого нельзя проглотить целиком."
+   "k": "Floods its attacker with slime: whatever attacks it chokes and has half its actions next turn, and it can't be swallowed whole.",
+   "v": "Заливает нападающего слизью: тот задыхается, и на следующем ходу у него лишь половина действий, а его самого нельзя проглотить целиком."
   },
   {
    "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
@@ -35513,8 +35513,8 @@
    "v": "Отравленная группа не лечится, пока яд не подействует."
   },
   {
-   "k": "A stunned or held group loses its actions for the next turn.",
-   "v": "Оглушённая или удерживаемая группа теряет действия на следующий ход."
+   "k": "A stunned or held group has only half its actions next turn.",
+   "v": "У оглушённой или удерживаемой группы на следующем ходу лишь половина действий."
   },
   {
    "k": "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
@@ -35841,8 +35841,8 @@
    "v": "{0} вспыхнул в такт с сородичами (снова могут размножаться: {1})"
   },
   {
-   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
-   "v": "{0} выпустил инсулин (вялые, пропускают следующий ход и не могут дать отпор: {1})"
+   "k": "The {0} let out insulin: {1} sluggish, with half its actions next turn and unable to fight back",
+   "v": "{0} выпустил инсулин (вялые, половина действий на следующем ходу и не могут дать отпор: {1})"
   },
   {
    "k": "The {0} charged up the shore at the {1}",
@@ -35869,8 +35869,8 @@
    "v": "{0} лопнул и обрызгал клеем (приклеены: {1}): группы больше нет"
   },
   {
-   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
-   "v": "{0} выпустил липкие нити (запутались и пропускают следующий ход: {1})"
+   "k": "The {0} shot out sticky threads: {1} tangled, with half its actions next turn",
+   "v": "{0} выпустил липкие нити (запутались, половина действий на следующем ходу: {1})"
   },
   {
    "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
@@ -35921,8 +35921,8 @@
    "v": "Вспыхивает в такт со всеми светлячками вокруг, как эти светлячки делают вместе ранними летними ночами, чтобы найти пару: группы его вида его стороны в пределах 3 клеток сразу могут снова размножиться (платя за это как обычно)."
   },
   {
-   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
-   "v": "Выпускает в воду облако инсулина: соседние рыбы, на которых он охотится, становятся вялыми от низкого сахара в крови, пропускают следующий ход и не могут дать отпор при нападении до конца следующего хода."
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, have half their actions next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "Выпускает в воду облако инсулина: соседние рыбы, на которых он охотится, становятся вялыми от низкого сахара в крови, на следующем ходу имеют лишь половину действий и не могут дать отпор при нападении до конца следующего хода."
   },
   {
    "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -35937,12 +35937,12 @@
    "v": "Колония выплёскивается в набег: каждое соседнее животное, на которое она охотится, отбегает от неё на клетку, а если бежать некуда — получает половину обычного удара, без контратаки. Это её атака за ход; никогда не убивает."
   },
   {
-   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
-   "v": "Рабочие муравьи разрывают собственное тело и обрызгивают нападающих липким жёлтым ядом: каждое соседнее чужое животное теряет восьмую часть ОЗ и приклеивается (нет действий на следующем ходу). Сама группа исчезает."
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "Рабочие муравьи разрывают собственное тело и обрызгивают нападающих липким жёлтым ядом: каждое соседнее чужое животное теряет восьмую часть ОЗ и приклеивается (половина действий на следующем ходу). Сама группа исчезает."
   },
   {
-   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
-   "v": "Выбрасывает из заднего конца тела липкие белые нити: соседние чужие животные запутываются и пропускают следующий ход, а сам он теряет четверть ОЗ (нити отрастают заново)."
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "Выбрасывает из заднего конца тела липкие белые нити: соседние чужие животные запутываются, и на следующем ходу у них лишь половина действий, а сам он теряет четверть ОЗ (нити отрастают заново)."
   },
   {
    "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
@@ -42153,8 +42153,8 @@
    "v": "Яд отравляет того, кого поражает: в конце хода жертва один раз теряет пятую часть максимальных ОЗ. Если её отравят снова до этого, потеря всё равно будет одна, а отравленная группа не лечится, пока яд не подействует."
   },
   {
-   "k": "A stunned or held group loses its actions for the next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
-   "v": "Оглушённая или удерживаемая группа теряет действия на следующий ход. Паутина удерживает любое другое животное, вошедшее на её клетку, до конца хода."
+   "k": "A stunned or held group has only half its actions next turn. A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "У оглушённой или удерживаемой группы на следующем ходу лишь половина действий. Паутина удерживает любое другое животное, вошедшее на её клетку, до конца хода."
   },
   {
    "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them. Swarms and blood feeders can attack animals of any bigger size.",
@@ -47099,6 +47099,30 @@
   {
    "k": "Back to the surface",
    "v": "Выйти на поверхность"
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Из-под воды выпрыгивает на животное на поверхности воды прямо над ним или на соседней клетке: в полтора раза сильнее обычного удара, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Пускает струю воды в соседнее животное — на суше, в воде или в воздухе: обычный удар со своего места, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Only from the sky: take off first",
+   "v": "Только с неба: сначала взлетите"
+  },
+  {
+   "k": "Only from under the water",
+   "v": "Только из-под воды"
+  },
+  {
+   "k": "Only in a wetland, by a river or on a lakeshore",
+   "v": "Только на болоте, у реки или на берегу озера"
+  },
+  {
+   "k": "The {0} burst out of the water at the {1}",
+   "v": "{0} выпрыгнул из воды и атаковал: {1}"
   }
  ]
 }

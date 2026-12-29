@@ -30,11 +30,11 @@ namespace NaturalHistory.World
     // have none, one or several. What each does in a fight is in Combat and ColonyGroup.Stats:
     //  venom, stinging cells        their hits poison (HP lost each turn); stinging cells sting attackers back
     //  poisonous                    whatever attacks it is poisoned, except its predators
-    //  electric shock               hits get through half the defense and stun (no actions next turn)
-    //  sticky web, constriction     hits hold the target (no actions next turn)
+    //  electric shock               hits get through half the defense and stun (half its actions next turn)
+    //  sticky web, constriction     hits hold the target (half its actions next turn)
     //  ink cloud, roll up           less damage taken; can't be swallowed whole
     //  spines                       attackers take damage back; can't be swallowed whole
-    //  chemical spray               attackers lose HP and their actions next turn
+    //  chemical spray               attackers lose HP and half their actions next turn
     //  tail weapon                  counterattacks twice as hard
     //  pack hunting                 more damage with a friend next to the target
     //  ambush                       no counterattack before it has moved that turn
@@ -57,8 +57,8 @@ namespace NaturalHistory.World
     //  inflation                    puffs up when attacked: less damage taken, can't be swallowed whole
     //  thanatosis                   plays dead: the first predator to go for it in a turn gives up
     //  reflex bleeding              whatever attacks it is poisoned (its predators too)
-    //  blood squirt                 whatever attacks it is poisoned and loses its next turn
-    //  slime                        whatever attacks it chokes and loses its next turn; can't be swallowed whole
+    //  blood squirt                 whatever attacks it is poisoned and has half its actions next turn
+    //  slime                        whatever attacks it chokes and has half its actions next turn; can't be swallowed whole
     //  bioluminescence              its flash startles attackers: less damage taken
     // (the last six in AnimalActions' fight hooks, with the actions' other lasting effects)
     // Some need a Function or Behavior first: a player's groups use them only once their species has
@@ -206,7 +206,7 @@ namespace NaturalHistory.World
             if (g.PoisonTurns > 0)
                 parts.Add(Loc.F(g.PoisonTurns == 1 ? "Poisoned: loses {0} HP next turn" : "Poisoned: loses {0} HP a turn for {1} turns",
                                 Mathf.CeilToInt(g.PoisonPerTurn), g.PoisonTurns));
-            if (g.HeldTurns > 0) parts.Add(Loc.T("Held or stunned: no actions next turn"));
+            if (g.HeldTurns > 0) parts.Add(Loc.T("Held or stunned: half its actions next turn"));
             return string.Join("\n", parts);
         }
     }
