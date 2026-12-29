@@ -108,7 +108,7 @@ namespace NaturalHistory.World
                     break;
                 case "electric":
                     if (hits.Count == 0) for (int i = 0; i < 4; i++) hits.Add(from + Quaternion.Euler(0f, 90f * i + R(0f, 60f), 0f) * Vector3.forward * s * R(0.5f, 0.8f));
-                    bolts = new Vector3[hits.Count * 2][];
+                    bolts = new Vector3[hits.Count * 3][]; // per foe: the bolt, its bright core, a fork off it
                     sparks = new Part[bolts.Length * BoltSegments];
                     for (int i = 0; i < sparks.Length; i++) sparks[i] = AddGlowPart(Bolt, "Bolt");
                     flash = AddGlow(1 + hits.Count, "Flash");
@@ -116,12 +116,12 @@ namespace NaturalHistory.World
                     break;
                 case "spray":
                 case "splash":
-                    puffs = AddSmoke(kind == "spray" ? 30 : 24, kind == "spray" ? "Spray" : "Splash");
+                    puffs = AddSmoke(kind == "spray" ? 44 : 32, kind == "spray" ? "Spray" : "Splash");
                     delay = new float[puffs.Length];
                     drift = new Vector3[puffs.Length];
                     for (int i = 0; i < puffs.Length; i++)
                     {
-                        delay[i] = kind == "spray" ? i / (float)puffs.Length * 0.35f : R(0f, 0.12f);
+                        delay[i] = kind == "spray" ? i / (float)puffs.Length * 0.4f : R(0f, 0.12f);
                         drift[i] = new Vector3(R(-1f, 1f), R(0f, 1f), R(-1f, 1f));
                     }
                     break;
@@ -170,7 +170,7 @@ namespace NaturalHistory.World
                 case "boil":
                 case "bubbles":
                 case "snap":
-                    puffs = AddSmoke(kind is "lunge" or "bubbles" ? 30 : 20, kind);
+                    puffs = AddSmoke(kind is "lunge" or "bubbles" ? 30 : kind is "glue" or "venom" or "jet" or "boil" ? 40 : 20, kind);
                     delay = new float[puffs.Length];
                     drift = new Vector3[puffs.Length];
                     for (int i = 0; i < puffs.Length; i++)
@@ -298,59 +298,94 @@ namespace NaturalHistory.World
             }
         }
 
-        private const int BoltSegments = 7;
+        private const int BoltSegments = 9;
+        private float strike = 1f;            // how hard the current re-strike hits (a few drop out almost dark)
 
         private void Electric(float u, float t)
         {
-            // new jags every few hundredths of a second, two bolts to each foe
+            // new jags every few hundredths of a second, as a real arc re-strikes; per foe a blue bolt,
+            // a white core on the same path and a shorter fork leaving it part way along
             if (t >= nextJag)
             {
-                nextJag = t + 0.06f;
-                for (int b = 0; b < bolts.Length; b++)
+                nextJag = t + R(0.035f, 0.07f);
+                strike = R(0f, 1f) < 0.2f ? R(0.1f, 0.25f) : R(0.7f, 1f);
+                for (int b = 0; b < bolts.Length; b += 3)
                 {
-                    var end = hits[b / 2];
-                    var pts = bolts[b] ??= new Vector3[BoltSegments + 1];
+                    var end = hits[b / 3];
+                    var main = bolts[b] ??= new Vector3[BoltSegments + 1];
                     var d = end - from;
                     var side = Vector3.Cross(Vector3.up, d).normalized;
                     for (int i = 0; i <= BoltSegments; i++)
                     {
                         float f = i / (float)BoltSegments;
-                        float jag = (i == 0 || i == BoltSegments) ? 0f : R(-1f, 1f) * 0.12f * d.magnitude;
-                        pts[i] = from + d * f + side * jag + Vector3.up * (R(0f, 0.05f) * s + Mathf.Sin(f * Mathf.PI) * 0.12f * s);
+                        float jag = (i == 0 || i == BoltSegments) ? 0f : R(-1f, 1f) * 0.14f * d.magnitude * Mathf.Sin(f * Mathf.PI) * 1.4f;
+                        main[i] = from + d * f + side * jag + Vector3.up * (R(0f, 0.04f) * s + Mathf.Sin(f * Mathf.PI) * 0.1f * s);
+                    }
+                    bolts[b + 1] = main;
+                    var fork = bolts[b + 2] ??= new Vector3[BoltSegments + 1];
+                    int at = Random.Range(2, 5);
+                    var dir = Quaternion.Euler(0f, R(25f, 50f) * (Random.value < 0.5f ? -1f : 1f), 0f) * d;
+                    var tip = main[at] + dir * R(0.25f, 0.45f);
+                    for (int i = 0; i <= BoltSegments; i++)
+                    {
+                        float f = i / (float)BoltSegments;
+                        float jag = (i == 0 || i == BoltSegments) ? 0f : R(-1f, 1f) * 0.1f * d.magnitude;
+                        fork[i] = Vector3.Lerp(main[at], tip, f) + Vector3.Cross(Vector3.up, dir).normalized * jag + Vector3.up * R(0f, 0.03f) * s;
                     }
                 }
             }
             float on = Envelope(u, 0.03f, 0.35f);
-            float flicker = on * (0.55f + 0.45f * Mathf.Sin(t * 70f) * Mathf.Sin(t * 41f));
-            var blue = new Color(0.55f, 0.8f, 1f);
+            float flicker = on * strike;
+            var blue = new Color(0.45f, 0.7f, 1f);
             for (int b = 0; b < bolts.Length; b++)
+            {
+                int role = b % 3; // 0 bolt, 1 core, 2 fork
                 for (int i = 0; i < BoltSegments; i++)
                 {
                     var p = sparks[b * BoltSegments + i];
-                    var a = bolts[b][i]; var c = bolts[b][i + 1];
+                    var pts = bolts[b];
+                    var a = pts[i]; var c = pts[i + 1];
                     var d = c - a;
-                    bool shown = flicker > 0.15f && (b % 2 == 0 || Mathf.Sin(t * 53f + b) > 0f);
+                    // the fork flickers on its own and thins out toward its tip
+                    bool shown = flicker > 0.12f && (role != 2 || (Mathf.Sin(t * 53f + b) > -0.2f && i < BoltSegments - 2));
                     if (!shown || d.sqrMagnitude < 1e-8f) { Hide(p); continue; }
-                    Show(p, (a + c) * 0.5f, new Vector3(0.012f * s, 0.012f * s, d.magnitude), blue * 1.6f, flicker, Quaternion.LookRotation(d));
+                    float taper = role == 2 ? 1f - i / (float)BoltSegments * 0.7f : 1f;
+                    float width = (role == 0 ? 0.02f : role == 1 ? 0.007f : 0.01f) * s * taper;
+                    var colour = role == 1 ? new Color(1f, 1f, 1f) * 2.2f : blue * 1.5f;
+                    Show(p, (a + c) * 0.5f, new Vector3(width, width, d.magnitude * 1.08f), colour, role == 0 ? flicker * 0.7f : flicker, Quaternion.LookRotation(d));
                 }
-            Show(flash[0], from + Vector3.up * 0.05f * s, (0.25f + 0.2f * flicker) * s, blue, flicker * 0.8f);
+            }
+            // a hot spot where it leaves the animal and where each bolt lands
+            Show(flash[0], from + Vector3.up * 0.05f * s, (0.2f + 0.25f * flicker) * s, blue, flicker * 0.8f);
             for (int i = 0; i < hits.Count && i + 1 < flash.Length; i++)
-                Show(flash[i + 1], hits[i], (0.12f + 0.1f * flicker) * s, blue, flicker * 0.7f);
-            SetLight(light, from + Vector3.up * 0.3f * s, 4f * flicker);
+                Show(flash[i + 1], hits[i], (0.1f + 0.16f * flicker) * s, new Color(0.8f, 0.92f, 1f), flicker * 0.9f);
+            SetLight(light, from + Vector3.up * 0.3f * s, 4.5f * flicker);
         }
 
-        // A jet of mist arcing onto the target, then hanging there
+        // A stream of droplets thrown along a low arc onto the target. Each leaves a moment after the
+        // last at a slightly different speed and angle, so it reads as a jet and not a row of dots; the
+        // stream fans out a little on the way, and at the target the drops burst into mist that drifts
+        // and thins. `size` is the drop's: big jets (spray) fan out more than thin ones (venom).
         private void Jet(float u, Color colour, float size)
         {
             var d = aim - from;
+            float fan = size > 0.05f ? 0.1f : 0.035f;
             for (int i = 0; i < puffs.Length; i++)
             {
-                float k = Mathf.InverseLerp(delay[i], delay[i] + 0.18f, u);
+                float flight = 0.2f + 0.04f * drift[i].x;                     // how long the drop is in the air (of the effect)
+                float k = Mathf.InverseLerp(delay[i], delay[i] + flight, u);
                 if (k <= 0f) { Hide(puffs[i]); continue; }
-                var at = from + d * 0.55f * Mathf.Min(k, 1f) + Vector3.up * Mathf.Sin(Mathf.Min(k, 1f) * Mathf.PI) * 0.12f * s;
-                float linger = Mathf.InverseLerp(delay[i] + 0.18f, 1f, u);
-                at += drift[i] * 0.12f * s * linger;
-                Show(puffs[i], at + Vector3.up * 0.04f * s, Mathf.Lerp(size * 0.5f, size * 2.2f, linger) * s, colour * PuffBoost, 0.8f * (1f - Ramp(u, 0.6f, 1f)));
+                float travel = Mathf.Min(k, 1f);
+                float reach = 0.8f + 0.1f * drift[i].y;                       // short or long of the target's centre
+                var side = Vector3.Cross(Vector3.up, d).normalized;
+                var at = from + d * reach * travel
+                       + side * drift[i].z * fan * travel * s
+                       + Vector3.up * (Mathf.Sin(travel * Mathf.PI) * 0.1f * s * (0.7f + 0.6f * drift[i].y) + 0.05f * s * (1f - travel));
+                float burst = Mathf.InverseLerp(delay[i] + flight, 1f, u);    // after landing
+                at += new Vector3(drift[i].x, 0f, drift[i].z) * 0.14f * s * burst + Vector3.up * 0.06f * s * Mathf.Sin(Mathf.Min(burst * 2f, 1f) * Mathf.PI) * drift[i].y;
+                float scale = Mathf.Lerp(size * 0.6f, size * 0.8f, travel) * (1f + 1.8f * burst);
+                float alpha = Mathf.Lerp(0.9f, 0.55f, burst) * (1f - Ramp(u, 0.65f, 1f));
+                Show(puffs[i], at, scale * s, colour * PuffBoost, alpha);
             }
         }
 
@@ -362,9 +397,10 @@ namespace NaturalHistory.World
             {
                 float k = Mathf.InverseLerp(delay[i], 1f, u);
                 if (k <= 0f) { Hide(puffs[i]); continue; }
-                var dir = new Vector3(drift[i].x, 0f, drift[i].z) * 0.25f * s;
-                float up = (4f * k * (1f - k)) * (0.15f + 0.2f * drift[i].y) * s;
-                Show(puffs[i], at0 + dir * k + Vector3.up * (up + 0.02f * s), (0.04f + 0.05f * k) * s, new Color(0.92f, 0.96f, 1f) * PuffBoost, 0.85f * (1f - Ramp(u, 0.55f, 1f)));
+                var dir = new Vector3(drift[i].x, 0f, drift[i].z) * 0.3f * s;
+                float up = (4f * k * (1f - k)) * (0.18f + 0.3f * drift[i].y) * s;      // a parabola: thrown up, then gravity
+                float fall = k > 0.85f ? Mathf.InverseLerp(0.85f, 1f, k) : 0f;       // the drop merges into the surface
+                Show(puffs[i], at0 + dir * k + Vector3.up * (up + 0.02f * s), (0.035f + 0.03f * k) * (1f - 0.5f * fall) * s, new Color(0.92f, 0.96f, 1f) * PuffBoost, 0.85f * (1f - Ramp(u, 0.55f, 1f)));
             }
         }
 

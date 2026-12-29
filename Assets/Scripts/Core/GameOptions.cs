@@ -8,7 +8,7 @@ namespace NaturalHistory.Core
     public struct GameSettings
     {
         public int landTier;    // index into GameOptions.LandShares
-        public int lengthTier;  // index into GameOptions.LengthFactors
+        public int lengthTier;  // index into GameOptions.LengthTables
         public string startAge; // GeologicalAge name
         // By name, so saves from before these existed (no value) read as the defaults
         public string mapSize;    // GameOptions.MapSizeNames
@@ -28,11 +28,20 @@ namespace NaturalHistory.Core
         public static readonly string[] LandNames   = SizeNames;
         public static readonly float[]  LandShares  = { 0.2f, 0.3f, 0.4f, 0.5f, 0.6f }; // share of the map that is land today
 
-        // Turns per period × this; Standard is the base table in ages.json (237 turns in all; Very fast
-        // 142, Fast 200, Long 358, Epic 474). The sixth factor, with no name, is the old Epic (×3),
-        // kept for saves made with it (FromSave)
-        public static readonly string[] LengthNames   = { "Very fast", "Fast", "Standard", "Long", "Epic" };
-        public static readonly float[]  LengthFactors = { 0.6f, 0.85f, 1f, 1.5f, 2f, 3f };
+        // Turns in each period (Ediacaran first), one table per game length, each one Standard (all multiples of 5) scaled exactly: the tier's total is a multiple of
+        // 60 (180=×3, 240=×4, 300=×5, 480=×8, 600=×10 of 60), so every period scales with no rounding. The periods the game
+        // is most fun in (Cambrian, Devonian, Permian to Cretaceous) get the most turns, the last three fewer;
+        // none is more than twice another. Standard is also the table in ages.json.
+        // The sixth, with no name, is the old Epic (×3 Standard), kept for saves made with it (FromSave)
+        public static readonly string[] LengthNames = { "Very fast", "Fast", "Standard", "Long", "Epic" };
+        public static readonly int[][] LengthTables =
+        {
+            new[] { 12, 15, 12, 9, 18, 12, 18, 18, 18, 18, 12, 9, 9 }, // 180
+            new[] { 16, 20, 16, 12, 24, 16, 24, 24, 24, 24, 16, 12, 12 }, // 240
+            new[] { 20, 25, 20, 15, 30, 20, 30, 30, 30, 30, 20, 15, 15 }, // 300
+            new[] { 32, 40, 32, 24, 48, 32, 48, 48, 48, 48, 32, 24, 24 }, // 480
+            new[] { 40, 50, 40, 30, 60, 40, 60, 60, 60, 60, 40, 30, 30 }, // 600
+        };
         public const int DefaultLength = 2;
 
         // Map size: columns × rows of hexes, and how many players it suits (a suggestion, not a limit)
@@ -73,7 +82,15 @@ namespace NaturalHistory.Core
         public static GameSettings Next    = GameSettings.Default;
 
         public static float LandShare    => LandShares[Mathf.Clamp(Current.landTier, 0, LandShares.Length - 1)];
-        public static float LengthFactor => LengthFactors[Mathf.Clamp(Current.lengthTier, 0, LengthFactors.Length - 1)];
+        // Each period's turns for a length tier (the unnamed tier past the table: ×3 Standard)
+        public static int[] TurnsPerAge(int tier)
+        {
+            tier = Mathf.Max(0, tier);
+            if (tier < LengthTables.Length) return LengthTables[tier];
+            var t = (int[])LengthTables[DefaultLength].Clone();
+            for (int i = 0; i < t.Length; i++) t[i] *= 3;
+            return t;
+        }
 
         public static GeologicalAge StartAge =>
             Enum.TryParse(Current.startAge, true, out GeologicalAge a) ? a : GeologicalAge.Ediacaran;

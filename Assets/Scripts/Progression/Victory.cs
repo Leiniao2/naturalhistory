@@ -50,14 +50,16 @@ namespace NaturalHistory.Progression
 
     [Serializable] public class WondersFile { public List<WonderDefinition> wonders; }
 
-    public enum VictoryKind { None, Wisdom, Dominion, Wonders, Panorama }
+    public enum VictoryKind { None, Wisdom, Dominion, Wonders, Panorama, TestOfTime }
 
     // How a game is won, checked at the start of every turn for every player:
     //   - Supreme Wisdom: the player has evolved Homo sapiens (IntelligenceSpecies);
     //   - Total Dominion: the player holds the cradle of every other player (TerritoryManager.CradleOf);
     //   - Living Wonders: the player has brought about WondersToWin biological wonders;
     //   - Whole Earth: every tile explored in every layer (FogOfWar: the human's fog, and what each
-    //     computer player has explored), kept from one period to the next.
+    //     computer player has explored), kept from one period to the next;
+    //   - Test of Time: when the Quaternary ends (the present day) with nobody having won, the player
+    //     with the most animals and territory together (Score).
     // The first to get there wins: the game says so once, and it can be played on.
     public class Victory : MonoBehaviour
     {
@@ -153,7 +155,23 @@ namespace NaturalHistory.Progression
                 Won?.Invoke(p, kind);
                 return;
             }
+            // the end of the Quaternary: the fullest world takes it (ties: the human)
+            if (AgeManager.Instance != null && turn > AgeManager.Instance.TotalTurns)
+            {
+                var best = players.OrderByDescending(Score).ThenByDescending(p => p.IsHuman).FirstOrDefault();
+                if (best == null) return;
+                Winner = best;
+                WonBy = VictoryKind.TestOfTime;
+                Won?.Invoke(best, VictoryKind.TestOfTime);
+            }
         }
+
+        // Animals alive and tiles held (every layer of a tile counts), added together: the Test of Time score
+        public static int Animals(Player p) =>
+            p == null || SpeciesColonies.Instance == null ? 0
+            : SpeciesColonies.Instance.Groups.Where(g => g != null && g.Owner != null && g.Owner.Index == p.Index).Sum(g => g.Members.Count);
+        public static int TilesHeld(Player p) => TerritoryManager.Instance != null ? TerritoryManager.Instance.AreaOf(p) : 0;
+        public static int Score(Player p) => Animals(p) + TilesHeld(p);
 
         public VictoryKind Achieved(Player p)
         {
@@ -389,6 +407,7 @@ namespace NaturalHistory.Progression
             VictoryKind.Dominion => Loc.T("Total Dominion"),
             VictoryKind.Wonders  => Loc.T("Living Wonders"),
             VictoryKind.Panorama => Loc.T("Whole Earth"),
+            VictoryKind.TestOfTime => Loc.T("Test of Time"),
             _ => "",
         };
 
@@ -407,6 +426,7 @@ namespace NaturalHistory.Progression
             lines.Add(Loc.F("{0}: hold every rival's cradle ({1} of {2})", Name(VictoryKind.Dominion), rivals.Count(o => CradleHolder(o) == p), rivals.Count));
             lines.Add(Loc.F("{0}: bring about {1} biological wonders ({2} so far)", Name(VictoryKind.Wonders), WondersToWin, WonderCount(p)));
             lines.Add(Loc.F("{0}: explore every tile in every layer ({1}% so far)", Name(VictoryKind.Panorama), Mathf.FloorToInt(ExploredShare(p) * 100f)));
+            lines.Add(Loc.F("{0}: the most animals and territory when the Quaternary ends ({1} animals + {2} tiles = {3})", Name(VictoryKind.TestOfTime), Animals(p), TilesHeld(p), Score(p)));
             // layer by layer
             int Pct(MapLayer layer) => Mathf.FloorToInt(FogOfWar.ExploredShare(p, layer) * 100f);
             lines.Add($"    {Loc.T("Surface")} {Pct(MapLayer.Surface)}% · {Loc.T("Underground")} / {Loc.T("Seabed")} {Pct(MapLayer.Under)}% · {Loc.T("Sky")} {Pct(MapLayer.Sky)}%");

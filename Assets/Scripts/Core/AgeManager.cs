@@ -44,7 +44,7 @@ namespace NaturalHistory.Core
         public int TurnInAge { get; private set; }   // 1-based
         public int TurnsInAge => TurnsOf((int)CurrentAge);
 
-        // Turns a period lasts in this game: ages.json's count × the game length (GameOptions)
+        // Turns a period lasts in this game: the game length's table (GameOptions.LengthTables)
         public int TurnsOf(int index) => index >= 0 && index < turnsOf.Count ? turnsOf[index] : 0;
         private readonly List<int> turnsOf = new();
 
@@ -145,10 +145,13 @@ namespace NaturalHistory.Core
                 var def = GameDataLoader.GetAge(age.ToString());
                 if (def == null) { Debug.LogError($"[AgeManager] ages.json has no entry for {age}"); continue; }
                 ages.Add(def);
+            }
+            var scaled = GameOptions.TurnsPerAge(GameOptions.Current.lengthTier);
+            for (int i = 0; i < ages.Count; i++)
+            {
                 firstTurnOfAge.Add(TotalTurns + 1);
-                int turns = Mathf.Max(1, Mathf.RoundToInt(def.turns * GameOptions.LengthFactor));
-                turnsOf.Add(turns);
-                TotalTurns += turns;
+                turnsOf.Add(scaled[i]);
+                TotalTurns += scaled[i];
             }
         }
     }

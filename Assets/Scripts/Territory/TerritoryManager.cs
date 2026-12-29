@@ -64,6 +64,9 @@ namespace NaturalHistory.Territory
         // ... the layer `group` lives in, on `cell` (its own tile if not given)
         public Player OwnerOf(ColonyGroup group, HexCell cell = null) =>
             group == null ? null : OwnerOf(cell ?? group.Cell, Niches.HoldLayer(group.Layer, cell ?? group.Cell));
+        // How many tiles `player` holds, each layer of a tile counted (the Test of Time victory)
+        public int AreaOf(Player player) =>
+            player == null ? 0 : owners.Sum(layer => layer.Values.Count(o => o != null && o.Index == player.Index));
         // Whether `player` holds any layer of `cell`
         public bool HoldsAny(HexCell cell, Player player) =>
             player != null && Layers.Any(l => OwnerOf(cell, l)?.Index == player.Index);

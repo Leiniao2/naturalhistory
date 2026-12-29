@@ -126,9 +126,11 @@ namespace NaturalHistory.UI
 
             int turns = 0, turnsFromStart = 0;
             bool counting = false;
+            var scaled = GameOptions.TurnsPerAge(next.lengthTier);
+            int index = 0;
             foreach (var a in GameDataLoader.Ages)
             {
-                int t = Mathf.Max(1, Mathf.RoundToInt(a.turns * GameOptions.LengthFactors[next.lengthTier]));
+                int t = scaled[index++];
                 counting |= a.id == next.startAge;
                 turns += t;
                 if (counting) turnsFromStart += t;

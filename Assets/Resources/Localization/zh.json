@@ -48887,6 +48887,18 @@
   {
    "k": "HP its resting animals heal a turn, by the plant species in its range",
    "v": "休息中的动物每回合恢复的生命，由范围内的植物种类决定"
+  },
+  {
+   "k": "Imitate attack",
+   "v": "模仿攻击"
+  },
+  {
+   "k": "Test of Time",
+   "v": "时间考验"
+  },
+  {
+   "k": "{0}: the most animals and territory when the Quaternary ends ({1} animals + {2} tiles = {3})",
+   "v": "{0}：第四纪结束时动物数量与领土之和最高（{1} 只动物 + {2} 格领土 = {3}）"
   }
  ]
 }
