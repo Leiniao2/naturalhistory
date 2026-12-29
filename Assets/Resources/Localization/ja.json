@@ -48419,6 +48419,238 @@
   {
    "k": "{0} attacked the {1}, but it is sealed in its cyst",
    "v": "{0}が{1}を攻撃したが、{1}はシストに閉じこもっている"
+  },
+  {
+   "k": "bromoform",
+   "v": "ブロモホルム"
+  },
+  {
+   "k": "cardenolides",
+   "v": "カルデノリド"
+  },
+  {
+   "k": "caulerpenyne",
+   "v": "カウレルペニン"
+  },
+  {
+   "k": "cyanogenic glycosides",
+   "v": "青酸配糖体"
+  },
+  {
+   "k": "cycasin",
+   "v": "サイカシン"
+  },
+  {
+   "k": "diterpenoid aldehydes",
+   "v": "ジテルペンアルデヒド"
+  },
+  {
+   "k": "erythrina alkaloids",
+   "v": "エリスリナアルカロイド"
+  },
+  {
+   "k": "ginkgotoxin",
+   "v": "ギンコトキシン"
+  },
+  {
+   "k": "grayanotoxins",
+   "v": "グラヤノトキシン"
+  },
+  {
+   "k": "halogenated monoterpenes",
+   "v": "ハロゲン化モノテルペン"
+  },
+  {
+   "k": "ibotenic acid",
+   "v": "イボテン酸"
+  },
+  {
+   "k": "illudins",
+   "v": "イルジン"
+  },
+  {
+   "k": "isoquinoline alkaloids",
+   "v": "イソキノリンアルカロイド"
+  },
+  {
+   "k": "lectins",
+   "v": "レクチン"
+  },
+  {
+   "k": "lycopodium alkaloids",
+   "v": "リコポジウムアルカロイド"
+  },
+  {
+   "k": "monoterpenes",
+   "v": "モノテルペン"
+  },
+  {
+   "k": "nordihydroguaiaretic acid",
+   "v": "ノルジヒドログアイアレチン酸"
+  },
+  {
+   "k": "organosulfur compounds",
+   "v": "有機硫黄化合物"
+  },
+  {
+   "k": "phorbol esters",
+   "v": "ホルボールエステル"
+  },
+  {
+   "k": "protoanemonin",
+   "v": "プロトアネモニン"
+  },
+  {
+   "k": "quinolizidine alkaloids",
+   "v": "キノリジジンアルカロイド"
+  },
+  {
+   "k": "saponins",
+   "v": "サポニン"
+  },
+  {
+   "k": "soluble oxalates",
+   "v": "可溶性シュウ酸塩"
+  },
+  {
+   "k": "thiaminase",
+   "v": "チアミナーゼ"
+  },
+  {
+   "k": "tuliposides",
+   "v": "チューリポシド"
+  },
+  {
+   "k": "usnic acid",
+   "v": "ウスニン酸"
+  },
+  {
+   "k": "Live both {1}",
+   "v": "{1}の両方で暮らす"
+  },
+  {
+   "k": "Both {1}",
+   "v": "両方：{1}"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked, {0} times",
+   "v": "捕食者のそばで攻撃されずに1ターン過ごす（{0}回）"
+  },
+  {
+   "k": "Hunters faced unharmed",
+   "v": "無傷でやり過ごした捕食者"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight, {0} times",
+   "v": "別の種類の動物のそばで争わずに1ターン過ごす（{0}回）"
+  },
+  {
+   "k": "Peaceful neighbours",
+   "v": "平和な隣人"
+  },
+  {
+   "k": "Have {0} groups side by side",
+   "v": "{0}つの群れを隣り合わせにする"
+  },
+  {
+   "k": "Groups side by side",
+   "v": "隣り合う群れ"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it, {0} times",
+   "v": "領地の外を4マス進んでから領地に戻る（{0}回）"
+  },
+  {
+   "k": "Homecomings",
+   "v": "帰巣"
+  },
+  {
+   "k": "Eat something poisonous {0} times: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "毒のあるものを{0}回食べる：自分のマスか隣のマスの有毒植物、または毒や毒液を持つ獲物"
+  },
+  {
+   "k": "Poisonous meals",
+   "v": "毒のある食事"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile, {0} times",
+   "v": "自分のマスか隣のマスで、食べる有毒植物のそばで採食する（{0}回）"
+  },
+  {
+   "k": "Poisonous plants eaten",
+   "v": "食べた有毒植物"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey {0} times",
+   "v": "毒や毒液を持つ獲物を攻撃するか食べる（{0}回）"
+  },
+  {
+   "k": "Poisonous prey taken",
+   "v": "仕留めた有毒の獲物"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked",
+   "v": "捕食者のそばで攻撃されずに1ターン過ごす"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight",
+   "v": "別の種類の動物のそばで争わずに1ターン過ごす"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it",
+   "v": "領地の外を4マス進んでから領地に戻る"
+  },
+  {
+   "k": "Eat something poisonous: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "毒のあるものを食べる：自分のマスか隣のマスの有毒植物、または毒や毒液を持つ獲物"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile",
+   "v": "自分のマスか隣のマスで、食べる有毒植物のそばで採食する"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey",
+   "v": "毒や毒液を持つ獲物を攻撃するか食べる"
+  },
+  {
+   "k": "in the tropics",
+   "v": "熱帯で"
+  },
+  {
+   "k": "in fresh water",
+   "v": "淡水で"
+  },
+  {
+   "k": "in the sea",
+   "v": "海で"
+  },
+  {
+   "k": "in shallow water",
+   "v": "浅瀬で"
+  },
+  {
+   "k": "over the deep seabed",
+   "v": "深海底の上で"
+  },
+  {
+   "k": "in the lowlands",
+   "v": "低地で"
+  },
+  {
+   "k": "Tasks",
+   "v": "課題"
+  },
+  {
+   "k": "No item it can acquire next asks for a particular place",
+   "v": "次に得られる項目に、特定の場所を求めるものはない"
+  },
+  {
+   "k": "{0}: where it can get on with its next items",
+   "v": "{0}：次の項目の課題を進められる場所"
+  },
+  {
+   "k": "Animals with it ({0} species)",
+   "v": "これを持つ動物（{0}種）"
   }
  ]
 }

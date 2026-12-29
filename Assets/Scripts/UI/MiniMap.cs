@@ -76,7 +76,7 @@ namespace NaturalHistory.UI
         private static readonly (string, Lens)[] LensButtons =
         {
             ("lens-terrain", Lens.Terrain), ("lens-landform", Lens.Landform), ("lens-center", Lens.Center),
-            ("lens-upkeep", Lens.Upkeep), ("lens-food", Lens.Food),
+            ("lens-upkeep", Lens.Upkeep), ("lens-food", Lens.Food), ("lens-tasks", Lens.Tasks),
         };
         private readonly Dictionary<Lens, Button> lensButtons = new();
         private readonly VisualElement legend;

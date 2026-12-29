@@ -45203,6 +45203,238 @@
   {
    "k": "{0} attacked the {1}, but it is sealed in its cyst",
    "v": "{0} ha attaccato {1}, ma è chiuso nella sua cisti"
+  },
+  {
+   "k": "bromoform",
+   "v": "bromoformio"
+  },
+  {
+   "k": "cardenolides",
+   "v": "cardenolidi"
+  },
+  {
+   "k": "caulerpenyne",
+   "v": "caulerpenina"
+  },
+  {
+   "k": "cyanogenic glycosides",
+   "v": "glicosidi cianogenetici"
+  },
+  {
+   "k": "cycasin",
+   "v": "cicasina"
+  },
+  {
+   "k": "diterpenoid aldehydes",
+   "v": "aldeidi diterpenici"
+  },
+  {
+   "k": "erythrina alkaloids",
+   "v": "alcaloidi dell'Erythrina"
+  },
+  {
+   "k": "ginkgotoxin",
+   "v": "ginkgotossina"
+  },
+  {
+   "k": "grayanotoxins",
+   "v": "graianotossine"
+  },
+  {
+   "k": "halogenated monoterpenes",
+   "v": "monoterpeni alogenati"
+  },
+  {
+   "k": "ibotenic acid",
+   "v": "acido ibotenico"
+  },
+  {
+   "k": "illudins",
+   "v": "illudine"
+  },
+  {
+   "k": "isoquinoline alkaloids",
+   "v": "alcaloidi isochinolinici"
+  },
+  {
+   "k": "lectins",
+   "v": "lectine"
+  },
+  {
+   "k": "lycopodium alkaloids",
+   "v": "alcaloidi del licopodio"
+  },
+  {
+   "k": "monoterpenes",
+   "v": "monoterpeni"
+  },
+  {
+   "k": "nordihydroguaiaretic acid",
+   "v": "acido nordiidroguaiaretico"
+  },
+  {
+   "k": "organosulfur compounds",
+   "v": "composti organosolforati"
+  },
+  {
+   "k": "phorbol esters",
+   "v": "esteri del forbolo"
+  },
+  {
+   "k": "protoanemonin",
+   "v": "protoanemonina"
+  },
+  {
+   "k": "quinolizidine alkaloids",
+   "v": "alcaloidi chinolizidinici"
+  },
+  {
+   "k": "saponins",
+   "v": "saponine"
+  },
+  {
+   "k": "soluble oxalates",
+   "v": "ossalati solubili"
+  },
+  {
+   "k": "thiaminase",
+   "v": "tiaminasi"
+  },
+  {
+   "k": "tuliposides",
+   "v": "tuliposidi"
+  },
+  {
+   "k": "usnic acid",
+   "v": "acido usnico"
+  },
+  {
+   "k": "Live both {1}",
+   "v": "Vivere sia {1}"
+  },
+  {
+   "k": "Both {1}",
+   "v": "Entrambi: {1}"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked, {0} times",
+   "v": "Passare un turno accanto a un predatore senza essere attaccato, {0} volte"
+  },
+  {
+   "k": "Hunters faced unharmed",
+   "v": "Predatori affrontati illeso"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight, {0} times",
+   "v": "Passare un turno accanto a un altro tipo di animale senza combattere, {0} volte"
+  },
+  {
+   "k": "Peaceful neighbours",
+   "v": "Vicini pacifici"
+  },
+  {
+   "k": "Have {0} groups side by side",
+   "v": "Avere {0} gruppi fianco a fianco"
+  },
+  {
+   "k": "Groups side by side",
+   "v": "Gruppi fianco a fianco"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it, {0} times",
+   "v": "Tornare nel tuo territorio dopo aver percorso 4 caselle fuori, {0} volte"
+  },
+  {
+   "k": "Homecomings",
+   "v": "Ritorni a casa"
+  },
+  {
+   "k": "Eat something poisonous {0} times: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "Mangiare {0} volte qualcosa di velenoso: una pianta tossica sulla sua casella o accanto, o una preda velenosa"
+  },
+  {
+   "k": "Poisonous meals",
+   "v": "Pasti velenosi"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile, {0} times",
+   "v": "Nutrirsi presso una pianta tossica che mangia, sulla sua casella o accanto, {0} volte"
+  },
+  {
+   "k": "Poisonous plants eaten",
+   "v": "Piante tossiche mangiate"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey {0} times",
+   "v": "Attaccare o mangiare prede velenose {0} volte"
+  },
+  {
+   "k": "Poisonous prey taken",
+   "v": "Prede velenose prese"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked",
+   "v": "Passare un turno accanto a un predatore senza essere attaccato"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight",
+   "v": "Passare un turno accanto a un altro tipo di animale senza combattere"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it",
+   "v": "Tornare nel tuo territorio dopo aver percorso 4 caselle fuori"
+  },
+  {
+   "k": "Eat something poisonous: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "Mangiare qualcosa di velenoso: una pianta tossica sulla sua casella o accanto, o una preda velenosa"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile",
+   "v": "Nutrirsi presso una pianta tossica che mangia, sulla sua casella o accanto"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey",
+   "v": "Attaccare o mangiare una preda velenosa"
+  },
+  {
+   "k": "in the tropics",
+   "v": "ai tropici"
+  },
+  {
+   "k": "in fresh water",
+   "v": "in acqua dolce"
+  },
+  {
+   "k": "in the sea",
+   "v": "in mare"
+  },
+  {
+   "k": "in shallow water",
+   "v": "in acque basse"
+  },
+  {
+   "k": "over the deep seabed",
+   "v": "sopra i fondali profondi"
+  },
+  {
+   "k": "in the lowlands",
+   "v": "in pianura"
+  },
+  {
+   "k": "Tasks",
+   "v": "Compiti"
+  },
+  {
+   "k": "No item it can acquire next asks for a particular place",
+   "v": "Nessun elemento che può acquisire dopo richiede un luogo preciso"
+  },
+  {
+   "k": "{0}: where it can get on with its next items",
+   "v": "{0}: dove può progredire verso i prossimi elementi"
+  },
+  {
+   "k": "Animals with it ({0} species)",
+   "v": "Animali che lo hanno ({0} specie)"
   }
  ]
 }

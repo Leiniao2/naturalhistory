@@ -60,6 +60,7 @@
                 <ui:Button name="lens-center" class="hud-button lens-button" text="Centers" />
                 <ui:Button name="lens-upkeep" class="hud-button lens-button" text="Upkeep" />
                 <ui:Button name="lens-food" class="hud-button lens-button" text="Food" />
+                <ui:Button name="lens-tasks" class="hud-button lens-button" text="Tasks" />
             </ui:VisualElement>
             <ui:VisualElement name="minimap" class="minimap" />
             <ui:VisualElement name="layer-switch" class="layer-switch">

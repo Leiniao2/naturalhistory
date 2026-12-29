@@ -371,7 +371,7 @@
       "description": "Eating fruit and spreading the seeds.",
       "lore": "Fruit eaters feed on the fleshy tissue that plants grow around their seeds, and in return they carry those seeds away from the parent plant, often dropping them in their dung. Fleshy fruits became common as flowering plants spread in the late Cretaceous and especially in the Paleogene, when birds, primates, bats and other mammals diversified alongside them. Today toucans, hornbills, fruit bats, orangutans and cassowaries are vital seed dispersers, and many tropical trees would struggle to regenerate without them.",
       "task": {
-        "kind": "famine",
+        "kind": "homing",
         "count": 1,
         "at": "plants",
         "what": [
@@ -401,13 +401,9 @@
       "description": "Hiding food for later.",
       "lore": "Food caching is the storing of food in hidden places to eat later, a buffer against lean seasons. Squirrels bury nuts one by one, while jays, nutcrackers and chickadees hide thousands of seeds and remember where most of them are; Clark's nutcrackers can find their caches many months later. Forgotten caches help oaks, pines and other trees to spread, so cachers are important seed dispersers. The habit has evolved independently in many lines of mammals and birds, and also in insects such as harvester ants.",
       "task": {
-        "kind": "famine",
+        "kind": "homing",
         "count": 1,
-        "at": "place",
-        "what": [
-          "Steppe",
-          "Plain"
-        ]
+        "at": "forest"
       },
       "effects": {
         "starveResist": 0.35
@@ -730,11 +726,11 @@
       "description": "Flashing fake eyes to startle attackers.",
       "lore": "Eyespots are circular patterns that resemble the eyes of a larger animal. When disturbed, peacock butterflies, many moths and some mantises suddenly flash hidden eyespots, and experiments show that birds often recoil from them; smaller eyespots near the wing edge can instead draw attacks away from the body. Some fish, such as the foureye butterflyfish, carry a false eye near the tail. Eyespots were already present on the wings of Jurassic kalligrammatid lacewings, which looked strikingly like butterflies long before butterflies existed.",
       "task": {
-        "kind": "defend",
-        "count": 3,
+        "kind": "unharmed",
+        "count": 1,
         "at": "place",
         "what": [
-          "SaltWater",
+          "Reef",
           "Rainforest"
         ]
       },
@@ -761,13 +757,9 @@
       "description": "Many eyes: some watch while others feed.",
       "lore": "In a group, each animal can spend less time watching for predators and more time feeding, because with many eyes someone is likely to spot danger early. This many-eyes effect is well studied in birds, deer, antelopes and meerkats, where some individuals stand guard and give alarm calls while others eat. As group size grows, each member usually scans less, while the group as a whole stays watchful. Bone beds and trackways of herding herbivores suggest that many dinosaurs and other Mesozoic animals also lived and fed together, probably gaining the same benefit.",
       "task": {
-        "kind": "escape",
-        "count": 2,
-        "at": "plants",
-        "what": [
-          "Grass",
-          "Sedge"
-        ]
+        "kind": "peace",
+        "count": 1,
+        "at": "plains"
       },
       "effects": {
         "ambushImmune": true
@@ -819,12 +811,9 @@
       "description": "Faking a broken wing to lure predators from the nest.",
       "lore": "In a distraction display a parent bird lures a predator away from its eggs or chicks by pretending to be easy prey. Plovers such as the killdeer flutter along the ground with one wing held out as if broken, staying just out of reach and leading the intruder away before flying off unharmed. Some sandpipers instead scurry low with fluffed feathers like a running rodent, and other birds flash their tails or pretend to brood somewhere else. The behaviour is common in ground-nesting birds, whose nests are especially exposed to foxes and other ground predators.",
       "task": {
-        "kind": "defend",
-        "count": 4,
-        "at": "plants",
-        "what": [
-          "Grass"
-        ]
+        "kind": "unharmed",
+        "count": 1,
+        "at": "home"
       },
       "effects": {
         "breedDiscount": 0.25
@@ -847,13 +836,9 @@
       "description": "Leaping high to show predators you are too fit to chase.",
       "lore": "Stotting, or pronking, is a stiff-legged bounce high into the air, often with all four legs held straight and the back arched. Thomson's gazelles and springbok stot when they spot a predator, and studies of gazelles hunted by African wild dogs found that the dogs tended to chase individuals that stotted less. This suggests the display is an honest signal that the animal is fit and has already seen the hunter, so a chase is unlikely to succeed. It may also warn other members of the herd.",
       "task": {
-        "kind": "escape",
-        "count": 3,
-        "at": "place",
-        "what": [
-          "Plain",
-          "Savanna"
-        ]
+        "kind": "unharmed",
+        "count": 1,
+        "at": "plains"
       },
       "effects": {
         "guard": 0.2
@@ -876,9 +861,8 @@
       "description": "Pushing into the middle of the group so others are on the outside.",
       "lore": "The selfish herd theory, put forward by W. D. Hamilton in 1971, explains why many animals bunch together under attack: each tries to put others between itself and the predator, lowering its own risk. Fish shoals, starling flocks and wildebeest herds tighten when a predator approaches, and individuals at the edge are taken more often than those in the middle. Grouping is very old: lines of the Ordovician trilobite Ampyx, preserved head to tail in Moroccan rocks, show that collective behaviour already existed about 480 million years ago.",
       "task": {
-        "kind": "defend",
-        "count": 2,
-        "at": "crowd"
+        "kind": "flock",
+        "count": 3
       },
       "effects": {
         "kinGuard": true
@@ -1144,9 +1128,9 @@
       "description": "Bringing food to the young.",
       "lore": "Bringing food to the young lets offspring grow quickly in safety instead of fending for themselves. Songbird parents may make hundreds of feeding trips a day, mammals feed their young on milk, and some insects, such as burying beetles and social bees and wasps, also provision their larvae. The behaviour evolved many times independently. Nests of the duck-billed dinosaur Maiasaura containing juveniles too big to be hatchlings suggest that some dinosaurs fed their young in the nest, though this remains debated.",
       "task": {
-        "kind": "eat",
-        "count": 2,
-        "at": "home"
+        "kind": "homing",
+        "count": 1,
+        "at": "crowd"
       },
       "effects": {
         "breedDiscount": 0.25
@@ -1328,9 +1312,9 @@
       "description": "Showing the young how to do things on purpose.",
       "lore": "Biologists count behaviour as teaching only if it costs the teacher something and helps the pupil learn faster than it would alone. Meerkat helpers give pups dead or disabled scorpions with the sting removed, then live ones as the pups grow more skilled. Cheetah mothers release live prey for their cubs to chase, and Temnothorax ants lead nestmates to food by tandem running, slowing down until the follower catches up. Such clear cases are rare outside humans.",
       "task": {
-        "kind": "attack",
-        "count": 5,
-        "at": "plains"
+        "kind": "toxic_prey",
+        "count": 1,
+        "at": "dry"
       },
       "effects": {
         "freeHunt": true
@@ -1367,9 +1351,9 @@
       "description": "Swimming in coordinated groups for safety.",
       "lore": "A school is a group of fish swimming in the same direction at matched speed and spacing, kept in order by sight and the lateral line, which senses neighbours' movements in the water. Herring, sardines and anchovies school for most of their lives. Thousands of identical bodies confuse a predator trying to single one out, and fish behind others may save energy in their wake. A Paleogene slab from Wyoming preserves a whole school of small Erismatopterus fish caught in formation.",
       "task": {
-        "kind": "escape",
-        "count": 1,
-        "at": "crowd"
+        "kind": "flock",
+        "count": 3,
+        "at": "water"
       },
       "effects": {
         "kinGuard": true
@@ -1392,14 +1376,9 @@
       "description": "Telling relatives from strangers by smell or sight.",
       "lore": "Kin recognition lets animals treat relatives differently from strangers, favouring them or avoiding mating with them. Some learn the smell or look of the individuals they grew up with; others compare a stranger with their own scent, as Belding's ground squirrels do, telling full sisters from half sisters. Tadpoles of many frogs school with siblings, and tiger salamander larvae are less likely to eat relatives. Colonial sea squirts fuse only with genetically similar neighbours.",
       "task": {
-        "kind": "defend",
-        "count": 2,
-        "at": "place",
-        "what": [
-          "SaltWater",
-          "FreshWater",
-          "Coast"
-        ]
+        "kind": "flock",
+        "count": 3,
+        "at": "home"
       },
       "effects": {
         "friendGuard": 0.15
@@ -1444,7 +1423,7 @@
       "description": "Moving and feeding in herds.",
       "lore": "A herd is a group of animals that moves and feeds together, gaining extra eyes for spotting danger and the safety of numbers, since each animal tries to keep others between itself and a predator. Wildebeest, bison and caribou form herds of thousands. Among dinosaurs, a nesting ground of the early sauropodomorph Mussaurus in Patagonia, from the Early Jurassic, shows animals grouped by age, the oldest clear sign of herding; parallel trackways and bonebeds of ceratopsians such as Centrosaurus suggest later herds.",
       "task": {
-        "kind": "defend",
+        "kind": "flock",
         "count": 3,
         "at": "plains"
       },
@@ -1599,9 +1578,9 @@
       "description": "Cleaning each other to build bonds.",
       "lore": "Social grooming, or allogrooming, means cleaning another animal's fur, feathers or skin. Besides removing parasites, it calms the groomed animal and builds bonds: in monkeys and apes it releases endorphins, and grooming is traded for support in fights, tolerance at food or access to mates. Some baboons spend a fifth of their day grooming. Impala take turns nibbling ticks from each other's necks, and many birds preen their partners. Robin Dunbar proposed that human language took over grooming's role as groups grew larger.",
       "task": {
-        "kind": "heal",
+        "kind": "flock",
         "count": 3,
-        "at": "crowd"
+        "at": "forest"
       },
       "effects": {
         "heal": 0.1
@@ -1726,12 +1705,9 @@
       "description": "Different species forage together for safety.",
       "lore": "Mixed-species flocks bring together animals of different species that travel and feed side by side. In Amazonian forests, antshrikes act as sentinels for flocks of a dozen or more species, though they sometimes give false alarm calls to snatch insects flushed by others. Tits, nuthatches and treecreepers roam winter woodlands together, Diana monkeys and red colobus share alarm calls in West Africa, and zebras and wildebeest graze side by side on the savanna.",
       "task": {
-        "kind": "escape",
-        "count": 3,
-        "at": "place",
-        "what": [
-          "Wetland"
-        ]
+        "kind": "peace",
+        "count": 1,
+        "at": "forest"
       },
       "effects": {
         "tame": true
@@ -2526,13 +2502,9 @@
       "description": "Warning the group that a predator is near.",
       "lore": "An alarm call warns others of danger, even though it may draw the predator's attention to the caller. Many small birds give a thin, high 'seet' against hawks that is hard to pinpoint, and black-capped chickadees add more 'dee' notes the more dangerous the predator. Belding's ground squirrels call more readily when relatives are nearby, a classic case of kin selection, and other species, from nuthatches to antelopes, eavesdrop on these warnings.",
       "task": {
-        "kind": "defend",
-        "count": 4,
-        "at": "place",
-        "what": [
-          "Plain",
-          "Savanna"
-        ]
+        "kind": "unharmed",
+        "count": 1,
+        "at": "crowd"
       },
       "effects": {
         "ambushImmune": true
@@ -2644,8 +2616,8 @@
       "description": "Faces that show mood.",
       "lore": "Mammals have a layer of mimetic muscles under the skin of the face that can wrinkle the nose, lift the lips, raise the brows and move the ears. Primates use them most: chimpanzees show a relaxed open-mouth play face, and their silent bared-teeth display is thought to share its origin with the human smile. Horses have been found to use around seventeen distinct facial movements, and Charles Darwin compared expressions across species in a book of 1872.",
       "task": {
-        "kind": "defend",
-        "count": 4,
+        "kind": "flock",
+        "count": 3,
         "at": "place",
         "what": [
           "Plain",
@@ -2702,8 +2674,8 @@
       "description": "Different alarm calls for different predators.",
       "lore": "Some alarm calls name the kind of danger, not just its presence. In classic playback experiments, Kenya's vervet monkeys ran into trees on hearing the leopard call, looked up and dived into bushes at the eagle call, and stood up to scan the ground at the snake call. Meerkats, chickens and prairie dogs also have predator-specific calls, and Japanese tits give a special call for snakes that makes others search the ground for a snake-like object.",
       "task": {
-        "kind": "escape",
-        "count": 4,
+        "kind": "unharmed",
+        "count": 1,
         "at": "place",
         "what": [
           "Savanna",
@@ -3092,9 +3064,8 @@
       "description": "Learning landmarks to find the way home.",
       "lore": "Many animals find their way by learning the landmarks around a goal. In a classic experiment, Niko Tinbergen ringed a digger wasp's burrow with pine cones and then moved them while she was away, and she returned to the centre of the cones rather than her nest. Clark's nutcrackers bury thousands of seeds and find many of them months later using landmarks, and food-storing birds have an enlarged hippocampus, the brain region where mammals' place cells map space.",
       "task": {
-        "kind": "eat",
-        "count": 2,
-        "at": "away"
+        "kind": "homing",
+        "count": 1
       },
       "effects": {
         "groundFinds": true
@@ -4168,13 +4139,9 @@
       "description": "Cleaners pick parasites off visiting 'clients'.",
       "lore": "On coral reefs, cleaner fish and shrimps set up fixed stations where larger fish, turtles and even manta rays queue and hold still, opening mouths and gills to be picked clean of parasites and dead skin. The bluestreak cleaner wrasse of the Indo-Pacific and the neon gobies of the Caribbean are the best known cleaners. Cleaners sometimes cheat by biting off healthy mucus, and clients respond by chasing them or leaving, which keeps the partnership honest. Reefs from which cleaners are removed lose fish.",
       "task": {
-        "kind": "eat",
-        "count": 2,
-        "at": "place",
-        "what": [
-          "SaltWater",
-          "Coast"
-        ]
+        "kind": "peace",
+        "count": 1,
+        "at": "bigger"
       },
       "effects": {
         "poisonResist": 0.2,
@@ -4279,7 +4246,7 @@
       "description": "Rubbing ants into the body coat for their formic acid.",
       "lore": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
       "task": {
-        "kind": "cure",
+        "kind": "toxic_prey",
         "count": 1,
         "at": "forest"
       },
@@ -4305,8 +4272,8 @@
       "description": "Using fixed dung sites away from food and young.",
       "lore": "Depositing dung at fixed spots keeps food, burrows and young away from parasite eggs and germs, and the dung piles also carry scent messages to neighbours. Badgers dig latrine pits along territory borders, white rhinos and vicuñas share large dung middens, and rock hyraxes use the same rock ledges for thousands of years, leaving layered middens that scientists use to study past climates. The habit is ancient: communal latrines left by plant-eating dicynodonts in Argentina date back to the Triassic.",
       "task": {
-        "kind": "defend",
-        "count": 3,
+        "kind": "homing",
+        "count": 1,
         "at": "place",
         "what": [
           "Plain",
@@ -4334,8 +4301,8 @@
       "description": "Eating bitter plants or clay to fight parasites and toxins.",
       "lore": "Some animals seem to treat their own illnesses. Sick chimpanzees in Tanzania chew the bitter pith of Vernonia, a plant with anti-parasite compounds, and swallow rough, hairy leaves whole, which sweep nodular worms out of the gut. Macaws and other parrots in the Amazon gather at riverbank clay licks; the clay may bind plant toxins in their diet, though it may also supply scarce sodium. In 2022 a wild Sumatran orangutan was seen treating a face wound with a chewed medicinal plant.",
       "task": {
-        "kind": "heal",
-        "count": 2,
+        "kind": "toxic_plant",
+        "count": 1,
         "at": "forest"
       },
       "effects": {
@@ -4372,12 +4339,9 @@
       "description": "An internal clock sets the times for activity and rest.",
       "lore": "Most animals carry an internal circadian clock that runs on a cycle of roughly 24 hours, even in constant darkness, and is reset each day by light and temperature. It is built from genes such as period and clock, which switch each other on and off in a loop; their discovery in fruit flies won the 2017 Nobel Prize in medicine. Similar clock genes work in flies, fish and mammals, and even cyanobacteria keep time. The clock lets animals prepare in advance for dawn, dusk and the tides.",
       "task": {
-        "kind": "heal",
+        "kind": "homing",
         "count": 1,
-        "at": "place",
-        "what": [
-          "Coast"
-        ]
+        "at": "water"
       },
       "effects": {
         "heal": 0.1
@@ -4400,9 +4364,13 @@
       "description": "Resting in crevices or burrows out of sight.",
       "lore": "Resting animals are easy prey, so many retreat to a crevice, burrow or den where they cannot be seen or reached. Octopuses squeeze into rock dens and may block the entrance with stones and shells, spiny lobsters crowd into crevices with their antennae pointing out, and many reef fish wedge themselves among corals at night. Shallow resting hollows left by trilobites, known as Rusophycus, are found in rocks from the Cambrian onward and show that the habit is very old.",
       "task": {
-        "kind": "heal",
+        "kind": "peace",
         "count": 1,
-        "at": "rough"
+        "at": "place",
+        "what": [
+          "Seabed",
+          "Coast"
+        ]
       },
       "effects": {
         "upkeepFreeAt": [
@@ -4513,9 +4481,9 @@
       "description": "Active only at night.",
       "lore": "The first mammals of the Triassic and Jurassic were small and mostly active at night, probably keeping out of the way of daytime reptiles and dinosaurs. This long nocturnal bottleneck is thought to explain why many mammals still rely on smell, hearing and whiskers more than sight, and why most see fewer colours than birds and reptiles. Studies of eye sockets hint that night activity began even earlier among their synapsid ancestors. Only after the dinosaurs died out did many mammals shift to daytime.",
       "task": {
-        "kind": "escape",
-        "count": 2,
-        "at": "forest"
+        "kind": "unharmed",
+        "count": 1,
+        "at": "land"
       },
       "effects": {
         "cloak": true
@@ -4596,8 +4564,8 @@
       "description": "One half of the brain sleeps while the other keeps watch.",
       "lore": "In unihemispheric sleep one half of the brain shows the slow waves of deep sleep while the other stays awake, and the eye linked to the waking half usually stays open. Dolphins and other toothed whales sleep this way so they can keep surfacing to breathe and watch for danger, and fur seals do it when resting at sea. Mallards sleeping at the end of a row keep the outward-facing eye open more often, turning one half of the brain into a lookout. Frigatebirds use it in flight.",
       "task": {
-        "kind": "heal",
-        "count": 2,
+        "kind": "unharmed",
+        "count": 1,
         "at": "place",
         "what": [
           "SaltWater"
@@ -4653,9 +4621,13 @@
       "description": "Resting upside down, ready to drop into flight.",
       "lore": "Bats rest upside down, hanging by the claws of their hind feet. A tendon-locking mechanism in the toes keeps them clenched without muscular effort, so a bat can sleep, and even stay hanging after death, without tiring. Since their wings cannot easily lift them from the ground, dropping from a perch is the quickest way into flight, and hanging lets them use ceilings of caves and tree hollows out of reach of predators. The earliest known bats, such as Onychonycteris, come from the Paleogene.",
       "task": {
-        "kind": "defend",
-        "count": 4,
-        "at": "forest"
+        "kind": "unharmed",
+        "count": 1,
+        "at": "place",
+        "what": [
+          "Cave",
+          "Karst"
+        ]
       },
       "effects": {
         "restoreAt": [
@@ -4678,8 +4650,8 @@
       "description": "Active in twilight, between the day and night shifts of predators.",
       "lore": "Crepuscular animals are busiest at dawn and dusk, when light is dim but not gone. Deer, rabbits, many rodents, hawkmoths and mosquitoes fit this pattern, and in deserts twilight also avoids the heat of the day and the cold of the night. In dim light, daytime predators see less well, while many night hunters are not yet out. On coral reefs, though, dusk is a dangerous change of shift when day fish seek shelter and twilight hunters such as jacks strike.",
       "task": {
-        "kind": "attack",
-        "count": 3,
+        "kind": "unharmed",
+        "count": 1,
         "at": "dry"
       },
       "effects": {
@@ -4703,9 +4675,9 @@
       "description": "Sheltering in a den through the cold months.",
       "lore": "Bears spend the cold months in dens dug into hillsides, under tree roots or in caves, living for up to half a year without eating, drinking or passing urine. Unlike small hibernators, their body temperature drops only a few degrees, and they recycle the nitrogen in urea to save muscle and lose little bone strength. Pregnant females give birth to tiny cubs in the den and nurse them until spring. Caves across Europe hold the bones of thousands of cave bears that died during their winter sleep in the Quaternary.",
       "task": {
-        "kind": "famine",
-        "count": 1,
-        "at": "home"
+        "kind": "flock",
+        "count": 3,
+        "at": "cold"
       },
       "effects": {
         "upkeepFreeAt": [
@@ -4782,9 +4754,9 @@
       "description": "One keeps watch while the rest sleep or feed.",
       "lore": "In some social animals one member stands guard on a high point while the others feed, rest or dig. A meerkat sentinel climbs a bush or termite mound and gives a soft, steady watchman's song while all is quiet, then distinct alarm calls for birds of prey and for ground predators. Sentinels are usually animals that have already eaten their fill, so guarding may serve their own safety as much as the group's. Dwarf mongooses, Arabian babblers and Florida scrub jays also post sentinels.",
       "task": {
-        "kind": "defend",
-        "count": 4,
-        "at": "away"
+        "kind": "unharmed",
+        "count": 1,
+        "at": "rough"
       },
       "effects": {
         "ambushImmune": true
@@ -4895,13 +4867,9 @@
       "description": "Swelling with air or water to look too big to swallow.",
       "lore": "When a snake comes near, a common toad rises on stiff legs and gulps air until its body swells, making it larger, harder to grip and harder to swallow, and horned frogs and spadefoots do the same. Pufferfish pump water into a very elastic stomach and swell to several times their normal size within seconds, and in porcupinefish the inflated ball bristles with spines. Chuckwallas inflate their lungs to wedge themselves into rock crevices where predators can't pull them out.",
       "task": {
-        "kind": "escape",
-        "count": 2,
-        "at": "place",
-        "what": [
-          "Reef",
-          "Wetland"
-        ]
+        "kind": "unharmed",
+        "count": 1,
+        "at": "bigger"
       },
       "effects": {
         "guard": 0.15

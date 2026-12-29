@@ -48583,6 +48583,238 @@
   {
    "k": "{0} attacked the {1}, but it is sealed in its cyst",
    "v": "{0}攻击了{1}，但它封在包囊里"
+  },
+  {
+   "k": "bromoform",
+   "v": "溴仿"
+  },
+  {
+   "k": "cardenolides",
+   "v": "强心苷"
+  },
+  {
+   "k": "caulerpenyne",
+   "v": "蕨藻烯炔"
+  },
+  {
+   "k": "cyanogenic glycosides",
+   "v": "氰苷"
+  },
+  {
+   "k": "cycasin",
+   "v": "苏铁苷"
+  },
+  {
+   "k": "diterpenoid aldehydes",
+   "v": "二萜醛"
+  },
+  {
+   "k": "erythrina alkaloids",
+   "v": "刺桐生物碱"
+  },
+  {
+   "k": "ginkgotoxin",
+   "v": "银杏毒素"
+  },
+  {
+   "k": "grayanotoxins",
+   "v": "木藜芦毒素"
+  },
+  {
+   "k": "halogenated monoterpenes",
+   "v": "卤代单萜"
+  },
+  {
+   "k": "ibotenic acid",
+   "v": "鹅膏蕈氨酸"
+  },
+  {
+   "k": "illudins",
+   "v": "隐陡头菌素"
+  },
+  {
+   "k": "isoquinoline alkaloids",
+   "v": "异喹啉生物碱"
+  },
+  {
+   "k": "lectins",
+   "v": "凝集素"
+  },
+  {
+   "k": "lycopodium alkaloids",
+   "v": "石松生物碱"
+  },
+  {
+   "k": "monoterpenes",
+   "v": "单萜"
+  },
+  {
+   "k": "nordihydroguaiaretic acid",
+   "v": "去甲二氢愈创木酸"
+  },
+  {
+   "k": "organosulfur compounds",
+   "v": "有机硫化合物"
+  },
+  {
+   "k": "phorbol esters",
+   "v": "佛波酯"
+  },
+  {
+   "k": "protoanemonin",
+   "v": "原白头翁素"
+  },
+  {
+   "k": "quinolizidine alkaloids",
+   "v": "喹诺里西啶生物碱"
+  },
+  {
+   "k": "saponins",
+   "v": "皂苷"
+  },
+  {
+   "k": "soluble oxalates",
+   "v": "可溶性草酸盐"
+  },
+  {
+   "k": "thiaminase",
+   "v": "硫胺素酶"
+  },
+  {
+   "k": "tuliposides",
+   "v": "郁金香苷"
+  },
+  {
+   "k": "usnic acid",
+   "v": "松萝酸"
+  },
+  {
+   "k": "Live both {1}",
+   "v": "同时生活在{1}"
+  },
+  {
+   "k": "Both {1}",
+   "v": "兼居：{1}"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked, {0} times",
+   "v": "在捕食者旁度过一回合而未受攻击，{0}次"
+  },
+  {
+   "k": "Hunters faced unharmed",
+   "v": "安然面对捕食者"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight, {0} times",
+   "v": "在另一种动物旁度过一回合而未交战，{0}次"
+  },
+  {
+   "k": "Peaceful neighbours",
+   "v": "和平共处"
+  },
+  {
+   "k": "Have {0} groups side by side",
+   "v": "让{0}个族群彼此相邻"
+  },
+  {
+   "k": "Groups side by side",
+   "v": "相邻的族群"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it, {0} times",
+   "v": "在领地外走过4格后返回领地，{0}次"
+  },
+  {
+   "k": "Homecomings",
+   "v": "归巢"
+  },
+  {
+   "k": "Eat something poisonous {0} times: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "进食有毒之物{0}次：本格或相邻格的有毒植物，或有毒、有毒液的猎物"
+  },
+  {
+   "k": "Poisonous meals",
+   "v": "有毒的食物"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile, {0} times",
+   "v": "在本格或相邻格取食它会吃的有毒植物，{0}次"
+  },
+  {
+   "k": "Poisonous plants eaten",
+   "v": "吃过的有毒植物"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey {0} times",
+   "v": "攻击或吃掉有毒、有毒液的猎物{0}次"
+  },
+  {
+   "k": "Poisonous prey taken",
+   "v": "捕获的有毒猎物"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked",
+   "v": "在捕食者旁度过一回合而未受攻击"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight",
+   "v": "在另一种动物旁度过一回合而未交战"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it",
+   "v": "在领地外走过4格后返回领地"
+  },
+  {
+   "k": "Eat something poisonous: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "进食有毒之物：本格或相邻格的有毒植物，或有毒、有毒液的猎物"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile",
+   "v": "在本格或相邻格取食它会吃的有毒植物"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey",
+   "v": "攻击或吃掉有毒、有毒液的猎物"
+  },
+  {
+   "k": "in the tropics",
+   "v": "在热带"
+  },
+  {
+   "k": "in fresh water",
+   "v": "在淡水中"
+  },
+  {
+   "k": "in the sea",
+   "v": "在海洋中"
+  },
+  {
+   "k": "in shallow water",
+   "v": "在浅水中"
+  },
+  {
+   "k": "over the deep seabed",
+   "v": "在深海海床之上"
+  },
+  {
+   "k": "in the lowlands",
+   "v": "在低地"
+  },
+  {
+   "k": "Tasks",
+   "v": "任务"
+  },
+  {
+   "k": "No item it can acquire next asks for a particular place",
+   "v": "它接下来能获得的项目都不要求特定地点"
+  },
+  {
+   "k": "{0}: where it can get on with its next items",
+   "v": "{0}：可推进接下来项目任务的地块"
+  },
+  {
+   "k": "Animals with it ({0} species)",
+   "v": "拥有它的动物（{0}种）"
   }
  ]
 }

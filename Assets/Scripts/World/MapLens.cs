@@ -15,7 +15,9 @@ namespace NaturalHistory.World
     //   Center     where a habitat center can be founded, brighter for more EP (TerritoryManager.FoundBlocker)
     //   Upkeep     the selected animal's upkeep on each tile (Upkeep.At), a face on each (StatusIcons)
     //   Food       where the selected animal finds food, and where it would starve (Diets.StarvingAt), a leaf on each
-    public enum Lens { None, Terrain, Landform, Center, Upkeep, Food }
+    //   Tasks      where the selected animal can get on with the tasks of the items it can acquire next
+    //              (Progression.TreeTasks.Spots), a colour for each item
+    public enum Lens { None, Terrain, Landform, Center, Upkeep, Food, Tasks }
 
     public static class MapLens
     {
@@ -33,7 +35,7 @@ namespace NaturalHistory.World
         }
 
         // Whether the lens is about one animal: it shows nothing until one of yours is selected
-        public static bool NeedsAnimal => Current is Lens.Upkeep or Lens.Food;
+        public static bool NeedsAnimal => Current is Lens.Upkeep or Lens.Food or Lens.Tasks;
 
         // One line of the legend under the minimap
         public readonly struct Key
@@ -109,6 +111,7 @@ namespace NaturalHistory.World
                     case Lens.Center:   Centers(grid); break;
                     case Lens.Upkeep:   Upkeeps(grid); break;
                     case Lens.Food:     Food(grid); break;
+                    case Lens.Tasks:    Tasks(grid); break;
                 }
             }
             Changed?.Invoke();
@@ -283,6 +286,41 @@ namespace NaturalHistory.World
             if (anyFed) legend.Add(new Key(Fed, Loc.T("Food here"), StatusIcon.FoodYes));
             if (anyStarves) legend.Add(new Key(Starves, Loc.F("No food: it starves (−{0}% HP a turn)", Mathf.RoundToInt(Diets.StarveLoss * 100f)), StatusIcon.FoodNo));
             Note = Loc.F("{0}: where it can go", Loc.T(group.Definition.commonName ?? group.Definition.id));
+        }
+
+        // ---------- Tasks ----------
+
+        // a colour for each item, as many items as there are colours
+        private static readonly Color[] TaskColors =
+        {
+            new(0.95f, 0.75f, 0.20f), new(0.35f, 0.75f, 0.95f), new(0.90f, 0.40f, 0.70f), new(0.45f, 0.85f, 0.45f),
+            new(0.95f, 0.50f, 0.25f), new(0.65f, 0.55f, 0.95f), new(0.30f, 0.85f, 0.80f), new(0.85f, 0.85f, 0.85f),
+        };
+
+        private static void Tasks(HexGrid grid)
+        {
+            var group = Selected;
+            if (group == null) { Note = Loc.T("Select one of your animals"); return; }
+            var spots = Progression.TreeTasks.Spots(group);
+            var cells = Explored(grid).Where(c => c == group.Cell || group.CanEnter(c)).ToList();
+            int shown = 0;
+            foreach (var (node, where) in spots)
+            {
+                if (shown >= TaskColors.Length) break;
+                var color = TaskColors[shown];
+                bool any = false;
+                foreach (var cell in cells)
+                {
+                    if (colors.ContainsKey(cell) || !where(cell)) continue;
+                    colors[cell] = color;
+                    any = true;
+                }
+                if (!any) continue;
+                legend.Add(new Key(color, Loc.T(node.displayName) + ": " + Progression.TreeTasks.Goal(node, group.Definition, group.Owner.Index)));
+                shown++;
+            }
+            Note = shown == 0 ? Loc.T("No item it can acquire next asks for a particular place")
+                              : Loc.F("{0}: where it can get on with its next items", Loc.T(group.Definition.commonName ?? group.Definition.id));
         }
     }
 }

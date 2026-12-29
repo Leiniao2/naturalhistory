@@ -70,7 +70,7 @@ namespace NaturalHistory.UI
                 button.AddToClassList("unit-button");
                 button.AddToClassList("typed-action");
                 button.style.color = Gold;
-                if (!string.IsNullOrEmpty(a.type)) button.Add(TypeChips.Icon(a.type, 18f)); // its attack type (DamageTypes)
+                button.Add(TypeChips.Icon(TypeChips.ActionIcon(a), 18f)); // its attack type (DamageTypes), or the badge of an action without one
                 row?.Insert(row.IndexOf(before), button);
                 buttons.Add((button, a));
             }

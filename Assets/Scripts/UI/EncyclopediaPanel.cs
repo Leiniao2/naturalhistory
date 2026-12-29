@@ -46,6 +46,7 @@ namespace NaturalHistory.UI
             public string category;             // the items' category (their tree branch), shown down the left instead of periods
             public SpeciesDefinition species;   // an animal's entry
             public Func<string> facts;          // the lines under the name
+            public Func<List<SpeciesDefinition>> animals; // the animals that have it, listed under it as links to their entries (abilities, actions)
             public string description;          // already translated
             public Texture2D icon;              // a picture, if it has one (items)
             public Texture2D rowIcon;           // a picture for its row only (the periods' icons, the realms' emblems)
@@ -257,7 +258,6 @@ namespace NaturalHistory.UI
             "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.";
         private const string AbilitiesUnlock =
             "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.";
-        private const int NamedAnimals = 6; // animals named for an ability or action, the rest counted
 
         private static List<Entry> AbilityEntries()
         {
@@ -273,15 +273,15 @@ namespace NaturalHistory.UI
             list.AddRange(Abilities.All.Select(a => new Entry
             {
                 name = Loc.T(a.name), english = a.name, sub = passive, category = passive,
-                rowIcon = DamageTypes.Icon(a.type), description = Loc.T(a.description),
-                facts = () => AbilityFacts(a),
+                rowIcon = DamageTypes.Icon(TypeChips.AbilityIcon(a)), description = Loc.T(a.description),
+                facts = () => AbilityFacts(a), animals = () => AnimalsWith(a),
             }).OrderBy(e => e.name, StringComparer.CurrentCultureIgnoreCase));
             var active = Loc.T("Special actions");
             list.AddRange(AnimalActions.All.Select(a => new Entry
             {
                 name = Loc.T(a.name), english = a.name, sub = active, category = active,
-                rowIcon = DamageTypes.Icon(a.type), description = Loc.T(a.description),
-                facts = () => ActionFacts(a),
+                rowIcon = DamageTypes.Icon(TypeChips.ActionIcon(a)), description = Loc.T(a.description),
+                facts = () => ActionFacts(a), animals = () => AnimalsWith(a),
             }).OrderBy(e => e.name, StringComparer.CurrentCultureIgnoreCase));
             return list;
         }
@@ -294,15 +294,6 @@ namespace NaturalHistory.UI
             string.IsNullOrEmpty(type) || DamageTypes.Get(type) == null ? null
             : Loc.F(DamageTypes.IsAttack(type) ? "Attack type: {0}" : "Defense type: {0}", DamageTypes.Name(type));
 
-        // The animals that have it, by name up to NamedAnimals, oldest first
-        private static string AnimalsLine(List<SpeciesDefinition> have)
-        {
-            if (have.Count == 0) return null;
-            var names = have.OrderBy(d => AgeIndex(d.firstAge)).Take(NamedAnimals).Select(d => Loc.T(d.commonName)).ToList();
-            if (have.Count > NamedAnimals) names.Add(Loc.F("and {0} more", have.Count - NamedAnimals));
-            return Loc.F("Animals with it ({0} species): {1}", have.Count, string.Join(", ", names));
-        }
-
         private static string AbilityFacts(AbilityDefinition a)
         {
             var lines = new List<string> { Loc.T("Passive ability: it works by itself") };
@@ -312,7 +303,6 @@ namespace NaturalHistory.UI
                          .Concat(a.unlockBehaviors.Select(id => (behaviors ??= ProgressionTree.Load("Behaviors", "Data/ethology")).Get(id)?.displayName))
                          .Where(n => n != null).Select(Loc.T).ToList();
             if (items.Count > 0) lines.Add(Loc.F("Needs: {0}", string.Join(", ", items)));
-            if (AnimalsLine(GameDataLoader.Species.Where(d => d != null && Abilities.Of(d).Contains(a)).ToList()) is string animals) lines.Add(animals);
             return string.Join("\n", lines);
         }
 
@@ -343,11 +333,18 @@ namespace NaturalHistory.UI
                             .SelectMany(t => t.Nodes).Where(n => n.effects != null && n.effects.tame).Select(n => Loc.T(n.displayName)).ToList();
                 if (items.Count > 0) lines.Add(Loc.F("And every animal of a player's species with {0}", string.Join(", ", items)));
             }
-            var have = GameDataLoader.Species.Where(d => d != null && (a.species.Contains(d.id) || a.groups.Contains(d.group ?? "")
-                                                         || (!string.IsNullOrEmpty(a.ability) && Abilities.Of(d).Any(x => x.id == a.ability)))).ToList();
-            if (AnimalsLine(have) is string animals) lines.Add(animals);
             return string.Join("\n", lines);
         }
+
+        // The animals with an ability (their own, or one that comes with an item they can acquire),
+        // and with an action (theirs, their group's, or their ability's), oldest first
+        private static List<SpeciesDefinition> AnimalsWith(AbilityDefinition a) =>
+            GameDataLoader.Species.Where(d => d != null && Abilities.Of(d).Contains(a)).OrderBy(d => AgeIndex(d.firstAge)).ToList();
+
+        private static List<SpeciesDefinition> AnimalsWith(ActionDefinition a) =>
+            GameDataLoader.Species.Where(d => d != null && (a.species.Contains(d.id) || a.groups.Contains(d.group ?? "")
+                                              || (!string.IsNullOrEmpty(a.ability) && Abilities.Of(d).Any(x => x.id == a.ability))))
+                                  .OrderBy(d => AgeIndex(d.firstAge)).ToList();
 
         // How the game works (GameConcepts), by category, then the loading screen's tips together
         private static List<Entry> Concepts()
@@ -865,7 +862,12 @@ namespace NaturalHistory.UI
             statsLabel.text = Linked(facts, e);
             statsLabel.style.display = string.IsNullOrEmpty(facts) ? DisplayStyle.None : DisplayStyle.Flex;
             descriptionLabel.text = Linked(e.description ?? "", e);
+            // which animals have it, each a link to its entry (pictures only for a short list: each is rendered)
+            if (e.animals?.Invoke() is { Count: > 0 } have)
+                AddRelatives(Loc.F("Animals with it ({0} species)", have.Count), have.Select(d => d.id), have.Count <= PicturedAnimals);
         }
+
+        private const int PicturedAnimals = 40; // a list of animals longer than this shows names only
 
         private void ShowSpecies(SpeciesDefinition def)
         {
@@ -904,7 +906,7 @@ namespace NaturalHistory.UI
             AddRelatives(Loc.T("Can evolve into"), EvolutionData.From(def.id).Select(l => l.to));
         }
 
-        private void AddRelatives(string heading, IEnumerable<string> ids)
+        private void AddRelatives(string heading, IEnumerable<string> ids, bool pictures = true)
         {
             var defs = ids.Distinct().Select(GameDataLoader.GetSpecies).Where(d => d != null).ToList();
             if (defs.Count == 0) return;
@@ -914,9 +916,12 @@ namespace NaturalHistory.UI
             {
                 var target = Of(Tab.Animals).FirstOrDefault(x => x.species == d);
                 if (target == null) continue;
-                var chip = new Button(() => Select(target)).WithClass("encyclopedia-chip");
-                chip.Add(new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("encyclopedia-chip-thumb"));
-                chip.Q(className: "encyclopedia-chip-thumb").style.backgroundImage = Picture(d);
+                var chip = new Button(() => Open(Tab.Animals, target)).WithClass("encyclopedia-chip");
+                if (pictures)
+                {
+                    chip.Add(new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("encyclopedia-chip-thumb"));
+                    chip.Q(className: "encyclopedia-chip-thumb").style.backgroundImage = Picture(d);
+                }
                 chip.Add(new Label(Loc.T(d.commonName)) { pickingMode = PickingMode.Ignore }.WithClass("encyclopedia-chip-name"));
                 row.Add(chip);
             }
@@ -997,6 +1002,12 @@ namespace NaturalHistory.UI
         {
             if (!int.TryParse(id, out int i) || linkTargets == null || i < 0 || i >= linkTargets.Count) return;
             var (_, t, entry) = linkTargets[i];
+            Open(t, entry);
+        }
+
+        // `entry` of tab `t`, switching to that tab first if another is shown
+        private void Open(Tab t, Entry entry)
+        {
             if (t != tab)
             {
                 if (current != null) picked[tab] = current;

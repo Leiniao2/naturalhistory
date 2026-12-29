@@ -108,6 +108,20 @@ namespace NaturalHistory.Progression
             ["light"]      = new("Live both in dim light (underground, on the seabed, in forest, on or by mountains) and in bright light (the sky, open land and water, undersea volcanoes and vents)",
                                  "Dim and bright light"),
             ["behavior"]   = new("Acquire a Behaviors item",                         "Behaviors acquired"),
+            // chosen moves rather than fights: groups in two opposite places at once or by turns
+            // (TreeTask.what: two of SpanSides), standing a turn beside a hunter and not attacked, a
+            // turn beside another kind of animal with no fight, groups side by side, coming home
+            // from a long way out, and eating something poisonous (a plant it eats, or prey)
+            ["span"]       = new("Live both {1}",                                    "Both {1}",               "range"),
+            ["unharmed"]   = new("Stand a turn beside a hunter without being attacked, {0} times", "Hunters faced unharmed"),
+            ["peace"]      = new("Spend a turn beside another kind of animal without a fight, {0} times", "Peaceful neighbours"),
+            ["flock"]      = new("Have {0} groups side by side",                     "Groups side by side"),
+            ["homing"]     = new("Come back to your territory after travelling 4 tiles outside it, {0} times", "Homecomings",       "range",     Moves),
+            ["toxic"]      = new("Eat something poisonous {0} times: a poisonous plant on or next to its tile, or poisonous or venomous prey", "Poisonous meals",
+                                 "famine", d => ToxicPlantsFor(d) || Hunts(d)),
+            ["toxic_plant"] = new("Feed by a poisonous plant it eats, on or next to its tile, {0} times", "Poisonous plants eaten",
+                                 "famine", ToxicPlantsFor), // (none before the Carboniferous: PlantToxins)
+            ["toxic_prey"] = new("Attack or eat poisonous or venomous prey {0} times", "Poisonous prey taken",   "toxic_plant", Hunts),
             // with what (TreeTask.what: {1} below), each giving way to its TreeTask.or
             ["item"]       = new("Acquire {1}",                                      "{1}"),
             ["use"]        = new("Use {1} {0} times",                                "Uses of {1}"),
@@ -136,6 +150,29 @@ namespace NaturalHistory.Progression
             ["climb"]      = "Climb onto a hill or mountain once",
             ["range"]      = "Reach a kind of ground it has never been on",
             ["use"]        = "Use {1} once",
+            ["unharmed"]   = "Stand a turn beside a hunter without being attacked",
+            ["peace"]      = "Spend a turn beside another kind of animal without a fight",
+            ["homing"]     = "Come back to your territory after travelling 4 tiles outside it",
+            ["toxic"]      = "Eat something poisonous: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+            ["toxic_plant"] = "Feed by a poisonous plant it eats, on or next to its tile",
+            ["toxic_prey"] = "Attack or eat poisonous or venomous prey",
+        };
+
+        public const int FlockSize = 3;    // groups side by side for "flock"
+        public const int HomingSteps = 4;  // tiles walked outside its territory before a homecoming counts
+
+        // The two places a "span" task asks its groups to have lived in (TreeTask.what: two of these):
+        // what the goal says, whether a species ever gets there, and whether a cell is one
+        private static readonly Dictionary<string, (string phrase, Func<SpeciesDefinition, bool> possible, Func<HexCell, bool> holds)> SpanSides = new()
+        {
+            ["cold"]    = ("in the cold",                (d) => Contexts["cold"].possible(d, null),  c => Contexts["cold"].holds(null, c, null, null)),
+            ["warm"]    = ("in the tropics",             (d) => true,                                c => c.HasInputs && c.Inputs.lat < 0.3f),
+            ["fresh"]   = ("in fresh water",             (d) => Lives(d, "FreshWater", "Wetland"),   c => KindOf(c) is TerrainKind.FreshWater or TerrainKind.Wetland || (c.IsWater && c.HasRiver)),
+            ["salt"]    = ("in the sea",                 (d) => Lives(d, "SaltWater"),               c => KindOf(c) == TerrainKind.SaltWater),
+            ["shallow"] = ("in shallow water",           (d) => InWater(d),                          c => c.IsWater && c.Under is UnderKind.Seabed or UnderKind.Lakebed),
+            ["deep"]    = ("over the deep seabed",       (d) => Lives(d, "SaltWater"),               c => c.IsWater && c.Under == UnderKind.DeepSeabed),
+            ["high"]    = ("on hills or mountains",      (d) => Lives(d, "Hill", "Mountain"),        c => Rough(c)),
+            ["low"]     = ("in the lowlands",            (d) => OnLand(d),                           c => !c.IsWater && !Rough(c)),
         };
 
         // Where or how a moment has to happen: what the goal adds ({1}: the plants or places), whether
@@ -195,6 +232,7 @@ namespace NaturalHistory.Progression
             "item"   => what.Any(id => ItemNode(id) is var (node, isFunction) && node != null && EvolutionData.CanAcquire(d, node, isFunction)),
             "use"    => AnimalActions.All.Any(a => what.Contains(a.id) && (a.species.Contains(d.id) || a.groups.Contains(d.group ?? "")
                                      || (!string.IsNullOrEmpty(a.ability) && Abilities.Of(d).Any(ab => ab.id == a.ability)))),
+            "span"   => what.Count == 2 && what.All(s => SpanSides.TryGetValue(s, out var side) && side.possible(d)),
             _        => true,
         };
 
@@ -261,6 +299,8 @@ namespace NaturalHistory.Progression
                 var kinds = PlantKinds.Where(k => k.groups.All(what.Contains)).ToList();
                 what = what.Where(g => !kinds.Any(k => k.groups.Contains(g))).Concat(kinds.Select(k => k.name)).ToList();
             }
+            if (kind == "span")
+                return string.Join(Loc.T(" and "), what.Select(w => Loc.T(SpanSides.TryGetValue(w, out var side) ? side.phrase : w)));
             var names = what.Select(w => kind switch
             {
                 "item"  => ItemNode(w).node is TreeNodeDefinition n ? Loc.T(n.displayName) : w,
@@ -338,6 +378,8 @@ namespace NaturalHistory.Progression
         private readonly HashSet<(int player, string species)> dirty = new();
         private readonly Dictionary<ColonyGroup, int> escapedFrom = new(); // the attack (its turn) a group last got away from
         private readonly Dictionary<ColonyGroup, int> slippedAway = new(); // the turn a group last slipped away from a foe beside it
+        private readonly Dictionary<ColonyGroup, int> attackedOn = new();  // the turn a group last attacked ("peace")
+        private readonly Dictionary<ColonyGroup, int> awaySteps = new();   // tiles a group has walked outside its territory since it was last home ("homing")
         private int countedTurn = -1, mapSeed;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -383,6 +425,8 @@ namespace NaturalHistory.Progression
             dirty.Clear();
             escapedFrom.Clear();
             slippedAway.Clear();
+            attackedOn.Clear();
+            awaySteps.Clear();
             countedTurn = -1;
         }
 
@@ -406,6 +450,9 @@ namespace NaturalHistory.Progression
             if (TurnManager.Restoring) return; // a save being put back (a group's turn begun again as it returns, ColonyGroup.RestoreCombat): its counts are the save's
             var key = (g.Owner.Index, g.Definition.id);
             Instance.Add(key, kind, 1);
+            if (kind == "attack") Instance.attackedOn[g] = Turn;
+            // attacking or eating a poisonous or venomous animal: a poisonous meal
+            if (kind is "attack" or "eat" && foe != null && Poisonous(foe)) { Count(g, "toxic_prey", foe, at); Count(g, "toxic", foe, at); }
             var cell = at ?? g.Cell;
             if (cell == null || Placed(kind) is not List<TreeTask> tasks) return;
             foreach (var t in tasks)
@@ -445,6 +492,14 @@ namespace NaturalHistory.Progression
                 if (prev != null && prev.IsWater != next.IsWater) Count(g, "cross", null, next);
                 if (prev != null && !Rough(prev) && Rough(next)) Count(g, "climb", null, next);
                 if (NewGround(seen, next)) Count(g, "range", null, next);
+                // out of its territory and back: a homecoming once it walked far enough outside
+                int away = Instance.awaySteps.TryGetValue(g, out int s) ? s : 0;
+                if (!Home(g, next)) Instance.awaySteps[g] = away + 1;
+                else
+                {
+                    if (away >= HomingSteps) Count(g, "homing", null, next);
+                    Instance.awaySteps.Remove(g);
+                }
                 prev = next;
             }
             Instance.Stand(key);
@@ -511,6 +566,7 @@ namespace NaturalHistory.Progression
                 if (g == null || g.Owner == null || g.Definition == null) continue;
                 var key = (g.Owner.Index, g.Definition.id);
                 groups[key] = (groups.TryGetValue(key, out int n) ? n : 0) + 1;
+                if (g.Cell != null) TurnMoments(g, turn);
                 if (tasks == null || g.Cell == null) continue;
                 foreach (var t in tasks)
                     if (Contexts[t.at].holds(g, g.Cell, null, t))
@@ -520,6 +576,39 @@ namespace NaturalHistory.Progression
             foreach (var ((key, kind), n) in placedGroups) Peak(key, kind, n);
             Flush();
         }
+
+        // How g spent the turn just ended (its owner's groups, at the start of each turn): beside a
+        // hunter that could take it and was not attacked ("unharmed"); beside another kind of
+        // animal with no fight either way ("peace": the neighbour is the foe the places are looked at
+        // against, so "bigger" means a bigger neighbour); by a poisonous plant it eats ("toxic")
+        private void TurnMoments(ColonyGroup g, int turn)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null || HexGrid.Instance == null) return;
+            bool attacked = g.LastAttackedTurn >= turn - 1;
+            bool attacking = attackedOn.TryGetValue(g, out int a) && a >= turn - 1;
+            ColonyGroup hunter = null, neighbour = null;
+            foreach (var c in Near(g.Cell))
+                foreach (var o in colonies.GroupsAt(c))
+                {
+                    if (o == null || o == g || o.Definition == null || o.Definition.id == g.Definition.id) continue;
+                    if (neighbour == null || Combat.SizeRatio(o, neighbour) > 1f) neighbour = o; // the biggest ("peace" beside a bigger animal)
+                    if (hunter == null && !SpeciesColonies.SameSide(o.Owner, g.Owner) && Hunts(o.Definition) && Combat.CanFight(o, g)
+                        && Combat.SizeRatio(o, g) >= 0.8f) hunter = o;
+                }
+            if (hunter != null && !attacked) Count(g, "unharmed", hunter);
+            if (neighbour != null && !attacked && !attacking) Count(g, "peace", neighbour);
+            if (ToxicPlantNear(g.Definition, g.Cell))
+            {
+                Count(g, "toxic_plant");
+                Count(g, "toxic");
+            }
+        }
+
+        // Its poison or venom (Abilities): what makes it a poisonous meal
+        private static bool Poisonous(ColonyGroup g) =>
+            Abilities.Has(g, Abilities.Poisonous) || Abilities.Has(g, Abilities.Venom)
+            || Abilities.Has(g, Abilities.ChemicalSpray) || Abilities.Has(g, Abilities.StingingCells);
 
         // Where a species' groups are and what it has, kept as the most at once (or once seen): whether
         // they have lived in dim light and in bright light ("light", Dim), its groups under
@@ -532,6 +621,8 @@ namespace NaturalHistory.Progression
             if (colonies == null) return;
             int burrowed = 0, kin = 0;
             bool dim = false, bright = false;
+            var spanned = new HashSet<string>();
+            var mine = new List<ColonyGroup>();
             bool kinDone = Have(key.player, key.species, "kin") > 0;
             foreach (var g in colonies.Groups)
             {
@@ -540,13 +631,43 @@ namespace NaturalHistory.Progression
                 if (Bottom(g) || Rough(g.Cell)) burrowed++;
                 if (!kinDone && KinNear(g)) kin++;
                 if (Dim(g)) dim = true; else bright = true;
+                foreach (var (side, s) in SpanSides) if (s.holds(g.Cell)) spanned.Add(side);
+                mine.Add(g);
             }
+            foreach (var side in spanned) Peak(key, "span@" + side, 1);
+            Peak(key, "flock", LargestFlock(mine));
+            if (Placed("flock") is List<TreeTask> flocks) // side by side somewhere or some way ("flock@water"): those groups only
+                foreach (var t in flocks) Peak(key, Key(t), LargestFlock(mine.Where(g => Contexts[t.at].holds(g, g.Cell, null, t)).ToList()));
             Peak(key, "burrow", burrowed);
             if (!kinDone) Peak(key, "kin", kin);
             if (dim) Peak(key, "light@dim", 1);
             if (bright) Peak(key, "light@bright", 1);
             Peak(key, "light", Have(key.player, key.species, "light@dim") + Have(key.player, key.species, "light@bright"));
             Peak(key, "behavior", Behaviors(key.player, key.species));
+        }
+
+        // The most of these groups side by side: on one tile or neighbouring ones, linked up
+        private static int LargestFlock(List<ColonyGroup> groups)
+        {
+            int best = 0;
+            var left = new HashSet<ColonyGroup>(groups);
+            while (left.Count > 0)
+            {
+                var first = left.First();
+                left.Remove(first);
+                var queue = new Queue<ColonyGroup>();
+                queue.Enqueue(first);
+                int size = 0;
+                while (queue.Count > 0)
+                {
+                    var g = queue.Dequeue();
+                    size++;
+                    var near = Near(g.Cell).ToList();
+                    foreach (var o in left.Where(o => near.Contains(o.Cell)).ToList()) { left.Remove(o); queue.Enqueue(o); }
+                }
+                best = Mathf.Max(best, size);
+            }
+            return best;
         }
 
         // On the seabed or lakebed or in the soil: not the open water of the under layer (plankton, swimmers)
@@ -599,12 +720,15 @@ namespace NaturalHistory.Progression
             var kind = task.kind;
             string at = Contexts.ContainsKey(task.at ?? "") ? task.at : null;
             int count = task.count;
-            if (kind is "item" or "use")
+            if (kind is "item" or "use" or "span")
             {
                 if (def == null || PossibleWith(kind, def, task.what))
-                    return (kind, null, 1);
-                kind = Known(task.or) && task.or is not ("item" or "use") ? task.or : "defend";
+                    return (kind, kind == "span" ? at : null, kind == "span" ? 2 : 1);
+                kind = Known(task.or) && task.or is not ("item" or "use" or "span") ? task.or : kind == "span" ? "range" : "defend";
             }
+            // something poisonous: plants for a plant eater, prey for a hunter, either for an omnivore
+            if (kind == "toxic" && def != null && FoodWeb.SourceOf(def) != FoodWeb.FoodSource.ForageOrPrey)
+                kind = Hunts(def) ? "toxic_prey" : "toxic_plant";
             for (int i = 0; i < 6 && def != null; i++)
             {
                 var k = Kinds[kind];
@@ -613,8 +737,9 @@ namespace NaturalHistory.Progression
                 at = null;
             }
             if (at != null && def != null && !Contexts[at].possible(def, task)) at = null; // anywhere
-            // once, whatever the count; light alone counts its two kinds (dim and bright), each once
-            return (kind, at, kind == "light" ? 2 : 1);
+            // once, whatever the count; light alone counts its two kinds (dim and bright), each once,
+            // and a flock its groups side by side
+            return (kind, at, kind == "light" ? 2 : kind == "flock" ? FlockSize : 1);
         }
 
         // How far `def` has come with `node`'s task, as Resolve gives it
@@ -628,10 +753,12 @@ namespace NaturalHistory.Progression
                     return traits != null && what.Any(id => traits.functions.Contains(id) || traits.behaviors.Contains(id)) ? 1 : 0;
                 case "use":
                     return what.Sum(id => Have(player, def?.id, "use:" + id));
+                case "span": // each of its two places once
+                    return what.Count(s => Have(player, def?.id, "span@" + s) > 0);
                 case "behavior": // as it is now, so items acquired together follow at once
                     return def == null ? 0 : Behaviors(player, def.id);
-                default:
-                    return Have(player, def?.id, Key(kind, at, what));
+                default: // (a poisonous meal counts under "toxic" too, so its place is kept there: Count)
+                    return Have(player, def?.id, Key(node.task.kind == "toxic" ? "toxic" : kind, at, what));
             }
         }
 
@@ -670,6 +797,78 @@ namespace NaturalHistory.Progression
             if (at != null) label += " · " + Where(node, at);
             return $"{label} {Mathf.Min(need, Progress(node, def, player, kind, at))}/{need}";
         }
+
+        // ---------- Where on the map (the Tasks lens, World/MapLens) ----------
+
+        // The items g's species can acquire next (not had, not switched off, their prerequisites
+        // had) whose task is not done yet and can be got on along on some tiles rather than others,
+        // each with those tiles: where it holds (the place or way its task asks, for one that asks
+        // where), the places of a "span" not yet lived in, a poisonous plant it eats, poisonous prey,
+        // a hunter, another kind of animal. Tasks that count anywhere aren't here.
+        public static List<(TreeNodeDefinition node, Func<HexCell, bool> where)> Spots(ColonyGroup g)
+        {
+            var list = new List<(TreeNodeDefinition, Func<HexCell, bool>)>();
+            var evolution = EvolutionManager.Instance;
+            var progression = ProgressionManager.Instance;
+            if (g?.Owner == null || g.Definition == null || evolution == null || progression == null) return list;
+            var def = g.Definition;
+            int player = g.Owner.Index;
+            var traits = evolution.TraitsOf(player, def.id);
+            if (traits == null) return list;
+            foreach (var (tree, isFunction, owned, off) in new[]
+                     {
+                         (progression.Morphology, true, traits.functions, traits.offFunctions),
+                         (progression.Ethology, false, traits.behaviors, traits.offBehaviors),
+                     })
+                foreach (var node in tree.Nodes)
+                {
+                    if (!Known(node.task?.kind) || owned.Contains(node.id) || off.Contains(node.id)) continue;
+                    if (!EvolutionData.CanAcquire(def, node, isFunction)) continue;
+                    if (node.prerequisites.Any(id => !owned.Contains(id) && EvolutionData.Blocks(def, tree.Get(id), isFunction))) continue;
+                    if (Done(node, def, player)) continue;
+                    var where = WhereFor(node, def, player, g);
+                    if (where != null) list.Add((node, where));
+                }
+            return list;
+        }
+
+        private static Func<HexCell, bool> WhereFor(TreeNodeDefinition node, SpeciesDefinition def, int player, ColonyGroup g)
+        {
+            var (kind, at, _) = Resolve(node, def, player);
+            if (kind == null) return null;
+            Func<HexCell, bool> how = kind switch
+            {
+                "span"        => c => node.task.what.Any(s => Have(player, def.id, "span@" + s) == 0 && SpanSides.TryGetValue(s, out var side) && side.holds(c)),
+                "toxic_plant" => c => ToxicPlantNear(def, c),
+                "toxic_prey"  => c => Near(c).Any(n => Others(g, n).Any(Poisonous)),
+                "toxic"       => c => ToxicPlantNear(def, c) || Near(c).Any(n => Others(g, n).Any(Poisonous)),
+                "unharmed"    => c => Near(c).Any(n => Others(g, n).Any(o => !SpeciesColonies.SameSide(o.Owner, g.Owner) && Hunts(o.Definition))),
+                "peace"       => c => Near(c).Any(n => Others(g, n).Any()),
+                "climb"       => Rough,
+                _             => null,
+            };
+            // the place or way its task asks, where that is a matter of the tile (not of how the group fares)
+            Func<HexCell, bool> place = at is null or "hungry" or "wounded" or "bigger" ? null : c => Contexts[at].holds(g, c, null, node.task);
+            if (how == null) return place;
+            return place == null ? how : c => how(c) && place(c);
+        }
+
+        private static IEnumerable<ColonyGroup> Others(ColonyGroup g, HexCell c) =>
+            SpeciesColonies.Instance == null ? Enumerable.Empty<ColonyGroup>()
+            : SpeciesColonies.Instance.GroupsAt(c).Where(o => o != null && o.Definition != null && o.Definition.id != g.Definition.id);
+
+        // Whether a poisonous plant it eats grows in its time at all
+        private static readonly Dictionary<string, bool> toxicPlantsFor = new();
+        private static bool ToxicPlantsFor(SpeciesDefinition d)
+        {
+            if (toxicPlantsFor.TryGetValue(d.id, out bool known)) return known;
+            return toxicPlantsFor[d.id] = FoodWeb.SourceOf(d) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey or FoodWeb.FoodSource.Anywhere
+                && PlantCatalog.All.Any(p => PlantToxins.IsToxic(p) && PlantFood.Eats(d, p) && Overlaps(d, p));
+        }
+
+        private static bool ToxicPlantNear(SpeciesDefinition def, HexCell c) =>
+            FoodWeb.SourceOf(def) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey or FoodWeb.FoodSource.Anywhere
+            && Near(c).Any(n => n.Plants.Concat(n.UnderPlants).Any(p => PlantToxins.IsToxic(p) && PlantFood.Eats(def, p)));
 
         // ---------- Acquiring ----------
 

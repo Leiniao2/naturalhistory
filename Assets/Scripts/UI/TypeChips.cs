@@ -9,7 +9,8 @@ namespace NaturalHistory.UI
 {
     // The selected animal's abilities and defense types on the unit panel, under its details: a row
     // of chips, each with its type's icon (DamageTypes: a round badge for an attack type, a shield
-    // for a defense type) and name. Hovering one says what it does and how its type stands against
+    // for a defense type) and name; an ability without a type has a badge by what it is about
+    // (AbilityIcon: moving, sensing, breeding or else), amber if it is an action, slate if always on. Hovering one says what it does and how its type stands against
     // the others. Polled like the action buttons, as runtime panels show no tooltips.
     public class TypeChips
     {
@@ -45,6 +46,34 @@ namespace NaturalHistory.UI
             return icon;
         }
 
+        // The abilities without a type that are about moving, sensing (seeing, being seen) or breeding:
+        // each kind has a badge outline of its own (tools/type_icons/make_ability_icons.py)
+        private static readonly Dictionary<string, string> AbilityKinds = new()
+        {
+            [Abilities.Sprint] = "move", ["flagellum"] = "move",
+            [Abilities.KeenEyes] = "sense", [Abilities.Vigilance] = "sense", [Abilities.Camouflage] = "sense",
+            [Abilities.Prolific] = "breed",
+        };
+
+        // An ability's icon: its type's, or else the badge of its kind, active (an action of its own,
+        // AnimalActions) or passive
+        public static string AbilityIcon(AbilityDefinition a)
+        {
+            if (a == null) return null;
+            if (!string.IsNullOrEmpty(a.type)) return a.type;
+            bool active = AnimalActions.All.Any(x => x.ability == a.id);
+            return "ability_" + (AbilityKinds.TryGetValue(a.id, out var kind) ? kind : "default") + (active ? "_active" : "_passive");
+        }
+
+        // An action's icon: its attack type's, or else the active badge of the ability it comes with
+        public static string ActionIcon(ActionDefinition a)
+        {
+            if (a == null) return null;
+            if (!string.IsNullOrEmpty(a.type)) return a.type;
+            var ability = string.IsNullOrEmpty(a.ability) ? null : Abilities.Get(a.ability);
+            return ability != null && string.IsNullOrEmpty(ability.type) ? AbilityIcon(ability) : "ability_default_active";
+        }
+
         // What a type is and how it stands against the others, for a tip
         public static string About(string type)
         {
@@ -74,7 +103,7 @@ namespace NaturalHistory.UI
                 bool locked = !Abilities.Has(g, a.id);
                 string text = Loc.T(a.name) + (locked ? " " + Loc.T("(locked)") : "");
                 string about = Loc.T(a.description) + (string.IsNullOrEmpty(a.type) ? "" : "\n\n" + About(a.type));
-                Add(a.type, text, about, false, locked);
+                Add(AbilityIcon(a), text, about, false, locked);
             }
         }
 

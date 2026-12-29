@@ -48379,6 +48379,238 @@
   {
    "k": "{0} attacked the {1}, but it is sealed in its cyst",
    "v": "{0}이(가) {1}을(를) 공격했지만 {1}은(는) 포낭 속에 있다"
+  },
+  {
+   "k": "bromoform",
+   "v": "브로모폼"
+  },
+  {
+   "k": "cardenolides",
+   "v": "카르데놀라이드"
+  },
+  {
+   "k": "caulerpenyne",
+   "v": "카울레르페닌"
+  },
+  {
+   "k": "cyanogenic glycosides",
+   "v": "시안배당체"
+  },
+  {
+   "k": "cycasin",
+   "v": "사이카신"
+  },
+  {
+   "k": "diterpenoid aldehydes",
+   "v": "디테르펜 알데히드"
+  },
+  {
+   "k": "erythrina alkaloids",
+   "v": "에리트리나 알칼로이드"
+  },
+  {
+   "k": "ginkgotoxin",
+   "v": "깅코톡신"
+  },
+  {
+   "k": "grayanotoxins",
+   "v": "그라야노톡신"
+  },
+  {
+   "k": "halogenated monoterpenes",
+   "v": "할로겐화 모노테르펜"
+  },
+  {
+   "k": "ibotenic acid",
+   "v": "이보텐산"
+  },
+  {
+   "k": "illudins",
+   "v": "일루딘"
+  },
+  {
+   "k": "isoquinoline alkaloids",
+   "v": "이소퀴놀린 알칼로이드"
+  },
+  {
+   "k": "lectins",
+   "v": "렉틴"
+  },
+  {
+   "k": "lycopodium alkaloids",
+   "v": "석송 알칼로이드"
+  },
+  {
+   "k": "monoterpenes",
+   "v": "모노테르펜"
+  },
+  {
+   "k": "nordihydroguaiaretic acid",
+   "v": "노르디히드로구아이아레트산"
+  },
+  {
+   "k": "organosulfur compounds",
+   "v": "유기황 화합물"
+  },
+  {
+   "k": "phorbol esters",
+   "v": "포르볼 에스테르"
+  },
+  {
+   "k": "protoanemonin",
+   "v": "프로토아네모닌"
+  },
+  {
+   "k": "quinolizidine alkaloids",
+   "v": "퀴놀리지딘 알칼로이드"
+  },
+  {
+   "k": "saponins",
+   "v": "사포닌"
+  },
+  {
+   "k": "soluble oxalates",
+   "v": "가용성 옥살산염"
+  },
+  {
+   "k": "thiaminase",
+   "v": "티아미나아제"
+  },
+  {
+   "k": "tuliposides",
+   "v": "튤리포사이드"
+  },
+  {
+   "k": "usnic acid",
+   "v": "우스닌산"
+  },
+  {
+   "k": "Live both {1}",
+   "v": "{1} 모두에서 살기"
+  },
+  {
+   "k": "Both {1}",
+   "v": "양쪽: {1}"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked, {0} times",
+   "v": "포식자 곁에서 공격받지 않고 한 턴 버티기 {0}회"
+  },
+  {
+   "k": "Hunters faced unharmed",
+   "v": "무사히 마주한 포식자"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight, {0} times",
+   "v": "다른 종류의 동물 곁에서 싸우지 않고 한 턴 보내기 {0}회"
+  },
+  {
+   "k": "Peaceful neighbours",
+   "v": "평화로운 이웃"
+  },
+  {
+   "k": "Have {0} groups side by side",
+   "v": "무리 {0}개를 나란히 두기"
+  },
+  {
+   "k": "Groups side by side",
+   "v": "나란히 선 무리"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it, {0} times",
+   "v": "영역 밖으로 4칸을 이동한 뒤 영역으로 돌아오기 {0}회"
+  },
+  {
+   "k": "Homecomings",
+   "v": "귀소"
+  },
+  {
+   "k": "Eat something poisonous {0} times: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "독이 있는 것을 {0}회 먹기: 자기 칸이나 옆 칸의 독성 식물, 또는 독이나 독액이 있는 먹이"
+  },
+  {
+   "k": "Poisonous meals",
+   "v": "독이 있는 먹이"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile, {0} times",
+   "v": "자기 칸이나 옆 칸에서 먹는 독성 식물 곁에서 먹이 먹기 {0}회"
+  },
+  {
+   "k": "Poisonous plants eaten",
+   "v": "먹은 독성 식물"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey {0} times",
+   "v": "독이나 독액이 있는 먹이를 공격하거나 먹기 {0}회"
+  },
+  {
+   "k": "Poisonous prey taken",
+   "v": "잡은 독성 먹이"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked",
+   "v": "포식자 곁에서 공격받지 않고 한 턴 버티기"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight",
+   "v": "다른 종류의 동물 곁에서 싸우지 않고 한 턴 보내기"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it",
+   "v": "영역 밖으로 4칸을 이동한 뒤 영역으로 돌아오기"
+  },
+  {
+   "k": "Eat something poisonous: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "독이 있는 것을 먹기: 자기 칸이나 옆 칸의 독성 식물, 또는 독이나 독액이 있는 먹이"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile",
+   "v": "자기 칸이나 옆 칸에서 먹는 독성 식물 곁에서 먹이 먹기"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey",
+   "v": "독이나 독액이 있는 먹이를 공격하거나 먹기"
+  },
+  {
+   "k": "in the tropics",
+   "v": "열대에서"
+  },
+  {
+   "k": "in fresh water",
+   "v": "민물에서"
+  },
+  {
+   "k": "in the sea",
+   "v": "바다에서"
+  },
+  {
+   "k": "in shallow water",
+   "v": "얕은 물에서"
+  },
+  {
+   "k": "over the deep seabed",
+   "v": "깊은 해저 위에서"
+  },
+  {
+   "k": "in the lowlands",
+   "v": "저지대에서"
+  },
+  {
+   "k": "Tasks",
+   "v": "과제"
+  },
+  {
+   "k": "No item it can acquire next asks for a particular place",
+   "v": "다음에 얻을 수 있는 항목 중 특정 장소가 필요한 것은 없다"
+  },
+  {
+   "k": "{0}: where it can get on with its next items",
+   "v": "{0}: 다음 항목의 과제를 진행할 수 있는 곳"
+  },
+  {
+   "k": "Animals with it ({0} species)",
+   "v": "이것을 가진 동물({0}종)"
   }
  ]
 }

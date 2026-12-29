@@ -54,12 +54,19 @@ KIND = {
     "burrow": 0.0, "kin": 0.0, "behavior": 0.0,
     # having lived in both dim light and bright light: the count is the two
     "light": 0.0,
+    # chosen moves (once is enough): groups in two opposite places ("span", what: two of SPAN),
+    # a turn beside a hunter unattacked, a turn beside another kind of animal with no fight,
+    # groups side by side, a homecoming from 4 tiles out, a poisonous meal (a plant it eats or prey)
+    "span": 0.0, "unharmed": 0.0, "peace": 0.0, "flock": 0.0, "homing": 0.0,
+    "toxic": 0.0, "toxic_plant": 0.0, "toxic_prey": 0.0,
 }
+SPAN = {"cold", "warm", "fresh", "salt", "shallow", "deep", "high", "low"}  # TreeTasks.SpanSides
 ONCE = {"burrow", "kin", "behavior"}
 AT_FACTOR = 0.6  # a moment that has to happen somewhere, or some way, is rarer
 AT = {"water", "fresh", "land", "cold", "dry", "plains", "forest", "rough",
       "home", "away", "crowd", "hungry", "wounded", "bigger", "plants", "place"}
-FIGHTS = {"attack", "kill", "eat", "subdue", "defend", "escape", "rival", "close_call"}  # the ones with a foe ("bigger")
+FIGHTS = {"attack", "kill", "eat", "subdue", "defend", "escape", "rival", "close_call",
+          "unharmed", "peace", "toxic_prey"}  # the ones with a foe ("bigger"; for peace, the neighbour)
 
 LAND_PLANTS = ["Early land plant", "Early vascular plant", "Rhyniophyte", "Zosterophyll", "Moss", "Liverwort", "Lycopsid", "Trimerophyte"]
 ALGAE = ["Green alga", "Red alga", "Brown alga", "Alga", "Calcimicrobe", "Cyanobacteria"]  # TreeTasks.PlantKinds widens these to every algal and microbial group
@@ -267,13 +274,79 @@ T = {
     "traditions": ("item", ["teaching", "tool_use"], "reproduce"), "large_societies": ("groups", "land"),
 }
 
+# Moments the player chooses rather than fights (TreeTasks' span, unharmed, peace, flock, homing,
+# toxic): for the items whose science is about living in two places, warning off or slipping past
+# a hunter unattacked, living alongside other kinds, living close together, finding the way home,
+# or coping with a poisonous diet. ("span", [two of SPAN]) for the two places.
+T.update({
+    # Functions
+    "salt_glands": ("span", ["fresh", "salt"]),  # Salt glands let seabirds, ducks and marine reptiles drink seawater; in ducks moved from fresh to salt...
+    "countercurrent_exchange": ("span", ["cold", "warm"]),  # Countercurrent heat exchangers in flippers and legs keep the core warm, which is how leatherback turtles,...
+    "haemocyanin": ("span", ["cold", "deep"]),  # Haemocyanin binds oxygen best in cold, oxygen-poor water, and Antarctic and deep-sea octopuses and...
+    "myoglobin_stores": ("span", ["shallow", "deep"]),  # Muscle myoglobin rises with the depth and length of dives: sperm whales and elephant seals carry about ten...
+    "brown_fat": ("span", ["cold", "high"]),  # Brown fat makes heat without shivering; it is enlarged in mammals of cold regions and of high altitude,...
+    "labyrinth_organ": ("span", ["warm", "fresh"]),  # Warm tropical fresh water holds little oxygen; the labyrinth organ lets gouramis and bettas gulp air in...
+    "plastron_gill": ("span", ["fresh", "low"]),  # A plastron lets water beetles and bugs stay under fresh water indefinitely, yet the same adults fly...
+    "warning_colours": "unharmed",  # Aposematism works only through predators that see the colours and leave the prey alone.
+    "mimicry": ("unharmed", "plants", ["Ginkgophyte", "Cycad"]),  # Masquerade fools predators into ignoring the prey; a Jurassic hangingfly already mimicked ginkgo-like...
+    "batesian_mimicry": ("unharmed", "plants", ["Flowering plant"]),  # Harmless hoverflies feeding on flowers in wasp colours are left alone by birds that have learned to avoid...
+    "mullerian_mimicry": ("unharmed", "forest"),  # Poisonous Heliconius butterflies sharing one pattern in tropical forest each lose fewer individuals to...
+    "countershading": ("unharmed", "water"),  # Dark-above, pale-below shading flattens the body's look in water so predators fail to notice it.
+    "bioluminescence": ("unharmed", "place", ["DeepSeabed"]),  # Counter-illumination by light organs erases the silhouette seen by hunters looking up from below in the...
+    "lateral_line_organ": ("flock", "fresh"),  # The lateral line keeps spacing in a school: fish with it blocked cannot hold position among neighbours...
+    "melanisation": ("flock", "land"),  # Density-dependent prophylaxis: crowded locusts and caterpillars turn darker and melanise invaders better...
+    "pallium": ("homing", "fresh"),  # The fish lateral pallium is the hippocampus homolog: goldfish lose their spatial memory when it is damaged...
+    "upright_stance": ("homing", "plains"),  # Legs held under the body make walking and breathing cheap enough for long daily journeys across open ground.
+    "sweat_glands": ("homing", "dry"),  # Sweating lets horses and humans keep travelling far in the heat of dry country and make it back.
+    "raised_metabolism": ("homing", "land"),  # A higher aerobic capacity let therapsids and their heirs cover larger daily ranges than cold-blooded reptiles.
+    "echolocating_ears": ("homing", "place", ["Cave", "Karst"]),  # Echolocation lets bats find their way back to roosts deep in dark caves after a night's foraging.
+    "detox_liver": "toxic",  # The liver's enzymes (cytochrome P450s) break down poisons from food, the core of tolerating toxic plants...
+    "hindgut_fermentation": ("toxic_plant", "plants", ["Cycad", "Horsetail"]),  # Gut microbes break down plant poisons as well as fibre: woodrats need theirs to eat toxic creosote (Kohl...
+    "toxic_skin": ("toxic_prey", "fresh"),  # Poison frogs and some salamanders take their skin toxins from the mites, ants and beetles they eat.
+    "hepatic_portal": ("toxic_prey", "water"),  # Blood from the gut passes the liver first, which clears absorbed poisons before they reach the body...
+    # Behaviors
+    "puffing_up": ("unharmed", "bigger"),  # Pufferfish and toads inflate beyond the gape of a larger predator, so the hunter does not try.
+    "sentinels": ("unharmed", "rough"),  # Meerkat, hyrax and marmot sentinels watch from rocks and high points, so the group is not taken by surprise.
+    "stotting": ("unharmed", "plains"),  # Stotting tells a chaser the gazelle is fit; cheetahs and wild dogs give up on stotting gazelles or pick...
+    "alarm_calls": ("unharmed", "crowd"),  # An alarm call warns nearby group members, and a hunter that has been spotted usually gives up its ambush.
+    "referential_calls": ("unharmed", "place", ["Savanna", "Plain"]),  # Vervet monkeys on the savanna give different calls for leopards, eagles and snakes, each prompting the...
+    "eyespot_display": ("unharmed", "place", ["Reef", "Rainforest"]),  # Flashed eyespots make predators break off: blue tits avoid peacock butterflies showing their eyespots...
+    "crepuscular_activity": ("unharmed", "dry"),  # Being active at dawn and dusk falls between the shifts of day and night hunters, which matters most in...
+    "distraction_display": ("unharmed", "home"),  # A plover's broken-wing act draws a predator away from the nest in its territory without being caught.
+    "half_brain_sleep": ("unharmed", "place", ["SaltWater"]),  # Dolphins and ducks sleep with one hemisphere and keep the opposite eye open toward danger (Rattenborg et...
+    "nocturnal_refuge": ("unharmed", "land"),  # Being active only at night kept early mammals out of the way of daytime hunters (the nocturnal bottleneck).
+    "hanging_roost": ("unharmed", "place", ["Cave", "Karst"]),  # Bats hanging from cave ceilings roost out of reach of most predators.
+    "cleaning_stations": ("peace", "bigger"),  # Cleaner wrasse and shrimps pick parasites off much bigger fish that hold still and do not eat them;...
+    "mixed_species_flocks": ("peace", "forest"),  # Mixed-species bird flocks in tropical forest forage side by side and share vigilance without fighting.
+    "group_vigilance": ("peace", "plains"),  # Zebras, wildebeest and gazelles graze together on the plains and profit from each other's watchfulness.
+    "shelter_resting": ("peace", "place", ["Seabed", "Coast"]),  # Shelters are often shared across species: gobies and pistol shrimps share one burrow, tuatara rest in...
+    "schooling": ("flock", "water"),  # Schooling is many fish swimming side by side, which confuses predators and dilutes risk.
+    "herding": ("flock", "plains"),  # Herds are many animals moving and feeding side by side on open ground.
+    "selfish_herd": "flock",  # Hamilton's selfish herd forms when individuals bunch together so others stand between them and the predator.
+    "social_grooming": ("flock", "forest"),  # Grooming needs close, stable groups living side by side, as in forest primates.
+    "facial_expressions": ("flock", "place", ["Plain", "Rainforest"]),  # Facial expression repertoires grow with group size in primates (Dobson 2009): big groups living together...
+    "kin_recognition": ("flock", "home"),  # Kin recognition matters where relatives settle side by side, so help goes to kin and inbreeding is avoided.
+    "winter_dens": ("flock", "cold"),  # Many species share winter dens: marmot families hibernate together and garter snakes gather by the...
+    "landmark_maps": "homing",  # Landmark learning is what brings wasps, ants and pigeons back to the nest after foraging far away.
+    "food_caching": ("homing", "forest"),  # Scatter-hoarding jays, nutcrackers and squirrels find their caches again by spatial memory, with an...
+    "fruit_eating": ("homing", "plants", ["Flowering plant", "Palm"]),  # Fruit ripens patchily, so frugivores such as spider monkeys and hornbills remember fruiting trees and...
+    "latrines": ("homing", "place", ["Plain", "Steppe"]),  # Shared latrines are scent posts that badgers, rhinos and antelopes revisit on their rounds of the home range.
+    "feeding_young": ("homing", "crowd"),  # Feeding young makes a parent a central-place forager: out to gather food, back to the brood.
+    "daily_rhythm": ("homing", "water"),  # Limpets and chitons time their foraging trips to the tides by an internal clock and return to the same...
+    "self_medication": ("toxic_plant", "forest"),  # Chimpanzees swallow bitter Vernonia pith and rough leaves against worms, eating plants other animals avoid.
+    "anting": ("toxic_prey", "forest"),  # Birds that ant handle formic-acid ants, and blue jays wipe the acid off before eating them (Eisner and...
+    "teaching": ("toxic_prey", "dry"),  # Meerkat helpers teach pups to handle scorpions by bringing them dead, then disabled, then intact ones...
+})
+
 
 def count(kind, cost, at):
     if kind == "groups":
         n = 3 + round(cost / 4)  # groups alive at once: 4 for the first items, up to 8
         return max(2, round(n * 0.7)) if at else n  # fewer of them somewhere
-    if kind == "light":
+    if kind in ("light", "span"):
         return 2
+    if kind == "flock":
+        return 3
     if kind in ONCE:
         return 1
     return max(1, round(cost * KIND[kind] * (AT_FACTOR if at else 1.0)))
@@ -283,6 +356,8 @@ def task(spec, cost):
     if isinstance(spec, str):
         return {"kind": spec, "count": count(spec, cost, None)}
     kind = spec[0]
+    if kind == "span":
+        return {"kind": kind, "count": 2, "what": spec[1]}
     if kind in ("item", "use"):
         _, what, fallback = spec
         n = 1 if kind == "item" else count("use", cost, None)
@@ -300,6 +375,8 @@ def check(item, spec):
     kind = spec[0]
     if kind not in KIND:
         return f"{item}: unknown moment {kind}"
+    if kind == "span":
+        return None if len(spec) == 2 and len(spec[1]) == 2 and set(spec[1]) <= SPAN and spec[1][0] != spec[1][1] else f"{item}: span needs two of {sorted(SPAN)}"
     if kind in ("item", "use"):
         return None if spec[2] in KIND and spec[2] not in ("item", "use") else f"{item}: bad or {spec[2]}"
     if len(spec) > 1:

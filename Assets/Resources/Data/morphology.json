@@ -308,12 +308,9 @@
       "description": "Senses water movement along the flanks.",
       "lore": "The lateral line is a row of tiny sense organs, the neuromasts, set in canals or pits along a fish's flanks and head, each with hair cells whose jelly-covered tips bend as water moves past. It lets fish feel the wake of prey and predators, keep station in a school, and detect obstacles in the dark: blind cavefish navigate largely by it. Grooves for it already cross the bony head shields of early jawless fish, it persists in aquatic amphibians, and its hair cells are close kin of those in our inner ear.",
       "task": {
-        "kind": "eat",
-        "count": 2,
-        "at": "place",
-        "what": [
-          "FreshWater"
-        ]
+        "kind": "flock",
+        "count": 3,
+        "at": "fresh"
       },
       "effects": {
         "ambushImmune": true
@@ -418,8 +415,8 @@
       "description": "A forebrain roof that combines the senses: the ancestor of the cortex.",
       "lore": "The pallium is the roof of the forebrain, where information from several senses is brought together and memories are laid down. All vertebrates have one, even lampreys, though in ray-finned fish it develops by folding outwards rather than inwards. In mammals it gives rise to the cerebral cortex and hippocampus; in birds it forms densely packed clusters of neurons that, despite lacking cortical layers, support the problem-solving of crows and parrots, a reminder that intelligence can be built in more than one way.",
       "task": {
-        "kind": "rival",
-        "count": 3,
+        "kind": "homing",
+        "count": 1,
         "at": "fresh"
       },
       "effects": {
@@ -508,8 +505,8 @@
       "description": "Hearing returning echoes of your own calls (bats, toothed whales).",
       "lore": "Echolocators send out calls and build a picture of their surroundings from the echoes, which demands ears tuned to very high frequencies and a brain able to time returns to fractions of a millisecond. Most bats call at roughly 20 to 200 kilohertz, while toothed whales focus clicks through the fatty melon on the forehead and hear them through fat in the lower jaw. Both arose in the Paleogene: bats such as Icaronycteris were echolocating about 50 million years ago, and the ability appeared in toothed whales by the Oligocene.",
       "task": {
-        "kind": "attack",
-        "count": 5,
+        "kind": "homing",
+        "count": 1,
         "at": "place",
         "what": [
           "Cave",
@@ -658,9 +655,12 @@
       "description": "Copper-based blue blood that carries oxygen.",
       "lore": "Haemocyanin carries oxygen using two copper atoms, and turns from colourless to blue when loaded, giving octopuses, squid, snails, crabs, spiders, scorpions and horseshoe crabs their blue blood. Unlike haemoglobin it floats free in the blood as huge molecular assemblies rather than inside cells. Molluscs and arthropods evolved their haemocyanins separately from different ancestral proteins. It holds less oxygen than haemoglobin, but some forms work well in cold, oxygen-poor water, and Antarctic octopuses tune theirs to the icy sea.",
       "task": {
-        "kind": "eat",
-        "count": 1,
-        "at": "cold"
+        "kind": "span",
+        "count": 2,
+        "what": [
+          "cold",
+          "deep"
+        ]
       },
       "effects": {
         "disasterResist": 0.2
@@ -836,13 +836,9 @@
       "description": "Blood from the gut passes through the liver before reaching the body.",
       "lore": "The hepatic portal vein collects blood from the stomach, intestines, spleen and pancreas and carries it to the liver before it returns to the heart. This lets the liver take its first share of absorbed sugars, storing them as glycogen, and deal with toxins and drugs before they reach the rest of the body, the reason many medicines taken by mouth are partly broken down before they act. Every vertebrate has one, from hagfish to humans, and lancelets have a comparable vessel to their gut pouch, suggesting a very ancient origin.",
       "task": {
-        "kind": "famine",
+        "kind": "toxic_prey",
         "count": 1,
-        "at": "place",
-        "what": [
-          "SaltWater",
-          "FreshWater"
-        ]
+        "at": "water"
       },
       "effects": {
         "poisonResist": 0.25
@@ -998,11 +994,11 @@
       "description": "Outgoing warm blood heats returning cold blood in flippers and legs.",
       "lore": "Where an artery and a vein run side by side in opposite directions, heat leaks from the warm outgoing blood into the cold returning blood, so warmth is recycled into the body instead of being lost at the extremities. Whale flippers and flukes, penguin feet, the legs of wading birds and Arctic foxes all use such networks, sometimes elaborated into a dense mesh called a rete mirabile. Tuna, mako sharks and leatherback turtles use the same principle in reverse to keep their swimming muscles warmer than the sea. It has evolved independently many times.",
       "task": {
-        "kind": "eat",
-        "count": 4,
-        "at": "place",
+        "kind": "span",
+        "count": 2,
         "what": [
-          "IceSheet"
+          "cold",
+          "warm"
         ]
       },
       "effects": {
@@ -1054,9 +1050,12 @@
       "description": "Muscles packed with oxygen-storing myoglobin.",
       "lore": "Myoglobin is haemoglobin's single-unit relative, holding oxygen inside muscle cells and releasing it as the muscle works. Deep-diving mammals pack their muscles with roughly ten times as much as land mammals, making whale and seal meat so dark it looks almost black. Their myoglobin carries an increased surface charge that keeps the molecules from clumping at such high concentrations, a trait that can be traced back through the evolution of whales and seals. Seals in fact store most of their oxygen in blood and muscle, and dive after breathing out.",
       "task": {
-        "kind": "kill",
-        "count": 3,
-        "at": "water"
+        "kind": "span",
+        "count": 2,
+        "what": [
+          "shallow",
+          "deep"
+        ]
       },
       "effects": {
         "fieldHeal": 0.05
@@ -1515,9 +1514,12 @@
       "description": "Breathing from a film of air held under water (water beetles).",
       "lore": "Some aquatic insects breathe from a thin layer of air held against the body by dense, water-repelling hairs. As the insect uses up oxygen, more diffuses into the air film from the surrounding water, so the film works like a gill. In a true plastron, as in riffle beetles and the water bug Aphelocheirus, the film is held so firmly that it never needs renewing. Diving beetles carry a larger bubble under their wing cases that must be refreshed at the surface, and the diving bell spider uses a similar trick.",
       "task": {
-        "kind": "escape",
-        "count": 3,
-        "at": "fresh"
+        "kind": "span",
+        "count": 2,
+        "what": [
+          "fresh",
+          "low"
+        ]
       },
       "effects": {
         "disasterResist": 0.25
@@ -1567,12 +1569,11 @@
       "description": "A folded chamber above the gills for breathing air (gouramis).",
       "lore": "The labyrinth organ is a chamber above the gills packed with thin, folded plates of bone covered in tissue rich in blood vessels, through which a fish absorbs oxygen from air gulped at the surface. It is found in the anabantoid fishes of Asia and Africa, such as gouramis, Siamese fighting fish and the climbing perch. It lets them live in warm, stagnant ponds, swamps and rice paddies where the water holds little oxygen, and many species rely on it so much that they drown if kept from the surface.",
       "task": {
-        "kind": "eat",
-        "count": 4,
-        "at": "place",
+        "kind": "span",
+        "count": 2,
         "what": [
-          "Wetland",
-          "CoalSwamp"
+          "warm",
+          "fresh"
         ]
       },
       "effects": {
@@ -1891,15 +1892,12 @@
       "description": "Microbes in an enlarged gut break down plant fibre.",
       "lore": "Animals cannot digest cellulose on their own, so many plant eaters house microbes in an enlarged caecum or colon beyond the stomach, where plant fibre is fermented into fatty acids that the host then absorbs. Horses, rhinoceroses, elephants, rabbits, koalas and green iguanas all digest this way; rabbits even eat their own soft droppings to give the food a second pass. The broad, barrel-shaped bodies of early plant-eating tetrapods such as Diadectes and Edaphosaurus suggest that this kind of digestion probably began in the late Carboniferous and Permian.",
       "task": {
-        "kind": "famine",
+        "kind": "toxic_plant",
         "count": 1,
         "at": "plants",
         "what": [
-          "Seed fern",
-          "Fern",
-          "Horsetail",
-          "Cordaitale",
-          "Gigantopterid"
+          "Cycad",
+          "Horsetail"
         ]
       },
       "effects": {
@@ -2396,13 +2394,8 @@
       "description": "A liver that breaks down poisons and worn-out blood for disposal.",
       "lore": "The vertebrate liver is a large gland that processes almost everything absorbed from the gut. Its enzymes, such as the cytochrome P450 family, make poisons, drugs and plant chemicals easier to excrete, and it turns the pigment of worn-out red blood cells into bilirubin, which leaves the body in bile and colours the droppings. In land vertebrates it also converts ammonia into urea. Koalas depend on it to cope with toxic eucalyptus leaves. All living vertebrates, even lampreys and hagfish, have a liver, so it is at least as old as the first jawless fishes.",
       "task": {
-        "kind": "famine",
-        "count": 1,
-        "at": "plants",
-        "what": [
-          "Fern",
-          "Cycad"
-        ]
+        "kind": "toxic",
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.35
@@ -2583,12 +2576,11 @@
       "description": "Glands that get rid of excess salt (marine reptiles, seabirds).",
       "lore": "Salt glands secrete a very concentrated salt solution, far saltier than any urine these animals can make, which lets them drink seawater or eat salty prey. Seabirds such as albatrosses and petrels have them above the eyes, and the brine drips from their nostrils; sea turtles shed salty tears, marine iguanas sneeze out salt, sea snakes have them under the tongue and saltwater crocodiles on the tongue. They evolved independently many times. In the Jurassic, the marine crocodile relatives called metriorhynchids already had large salt glands in the snout, known from fossil skulls.",
       "task": {
-        "kind": "eat",
-        "count": 3,
-        "at": "place",
+        "kind": "span",
+        "count": 2,
         "what": [
-          "Coast",
-          "SaltLake"
+          "fresh",
+          "salt"
         ]
       },
       "effects": {
@@ -3004,9 +2996,9 @@
       "description": "Faster cells for sustained activity (therapsids).",
       "lore": "A faster metabolism means cells packed with more mitochondria and membranes that leak ions, so that the body burns fuel steadily even at rest; thyroid hormone is one of its main regulators. It pays for sustained activity: long walks, fast growth and the ability to keep going where a reptile would have to stop and recover. Bone tissue that grew fast and oxygen isotopes in fossil bones suggest that Permian therapsids, including dicynodonts and early cynodonts, had already raised their metabolic rates above those of other reptiles, though how far is still debated.",
       "task": {
-        "kind": "escape",
-        "count": 3,
-        "at": "cold"
+        "kind": "homing",
+        "count": 1,
+        "at": "land"
       },
       "bonus": {
         "moves": 1
@@ -3107,9 +3099,12 @@
       "description": "Fat that burns to make heat.",
       "lore": "Brown fat owes its colour to dense mitochondria that carry a special protein, UCP1, which lets protons leak back across the inner membrane so that food energy is released as heat instead of being stored. This non-shivering heat warms newborn mammals, including human babies, and rewarms hibernators such as ground squirrels and bats when they wake. Heat-making UCP1 appears to be a feature of placental mammals, probably arising near their Cretaceous origin; pigs lost it and keep warm by other means. Bergmann's rule describes a cruder, whole-body version of the same problem: populations of a species tend to run larger and rounder in cold climates, since a bigger body has less surface area per unit of volume to lose heat from.",
       "task": {
-        "kind": "heal",
-        "count": 3,
-        "at": "cold"
+        "kind": "span",
+        "count": 2,
+        "what": [
+          "cold",
+          "high"
+        ]
       },
       "effects": {
         "disasterResist": 0.25
@@ -4155,8 +4150,8 @@
       "description": "Legs held under the body for efficient running and breathing.",
       "lore": "Early tetrapods and most modern lizards sprawl, with upper limbs sticking out sideways and the body swinging from side to side as they walk, which squeezes first one lung and then the other and makes it hard to run and breathe at once. In the Triassic two groups independently tucked their legs beneath the body: archosaurs, including dinosaurs and predators such as Postosuchus, and the cynodont ancestors of mammals. With the body carried on pillar-like legs, strides lengthened and breathing could continue at speed. Crocodiles can still switch to a semi-upright high walk.",
       "task": {
-        "kind": "kill",
-        "count": 3,
+        "kind": "homing",
+        "count": 1,
         "at": "plains"
       },
       "effects": {
@@ -4354,9 +4349,9 @@
       "description": "Invaders are smothered in melanin (insects, crustaceans).",
       "lore": "In insects, crustaceans and many other invertebrates a wound or an invader triggers an enzyme cascade around phenoloxidase, which turns phenols into toxic quinones and then into black melanin. The pigment hardens over wounds, coats bacteria and smothers parasites that have been encapsulated, which is why the dark spots on an injured crayfish or a beetle's healed scratch look black. Resistant strains of mosquitoes can kill malaria parasites this way, entombing them in melanin in the gut wall.",
       "task": {
-        "kind": "defend",
-        "count": 2,
-        "at": "wounded"
+        "kind": "flock",
+        "count": 3,
+        "at": "land"
       },
       "effects": {
         "poisonResist": 0.2
@@ -4913,7 +4908,7 @@
       "description": "Making light with a chemical reaction.",
       "lore": "Bioluminescence is light made by a chemical reaction in which an enzyme, luciferase, oxidises a fuel molecule, luciferin, releasing energy as cold light. Fireflies flash to court, dinoflagellates make breaking waves glow, deep-sea anglerfish dangle lures lit by symbiotic bacteria, and the Hawaiian bobtail squid uses bacterial light on its belly to erase its own shadow. Most deep-sea animals can glow, the ability has evolved independently dozens of times, and one study suggests that soft corals may already have glowed in the Cambrian.",
       "task": {
-        "kind": "escape",
+        "kind": "unharmed",
         "count": 1,
         "at": "place",
         "what": [
@@ -4975,8 +4970,8 @@
       "description": "Skin glands that make poison (amphibians).",
       "lore": "Amphibian skin is studded with granular glands that can secrete powerful poisons. The golden poison frog of Colombia carries batrachotoxin taken from its insect diet, cane toads ooze bufotoxins from glands behind the head, fire salamanders make samandarin, and the rough-skinned newt holds enough tetrodotoxin to kill many predators, though local garter snakes have evolved resistance in a famous arms race. Amphibians appeared in the Carboniferous, but how early their ancestors became toxic is unknown.",
       "task": {
-        "kind": "defend",
-        "count": 2,
+        "kind": "toxic_prey",
+        "count": 1,
         "at": "fresh"
       },
       "effects": {
@@ -5191,9 +5186,9 @@
       "description": "Cooling by evaporation.",
       "lore": "Sweat glands secrete a watery fluid onto the skin, and as it evaporates it carries heat away. Humans have a few million eccrine glands across the body and can lose more than a litre of sweat an hour, which together with bare skin lets them run long distances in the heat. Horses also sweat heavily, their sweat foaming with a protein called latherin, whereas dogs sweat mainly through their paw pads and cool off by panting. The red skin secretion of hippos, sometimes called blood sweat, is not true sweat but a sunscreen.",
       "task": {
-        "kind": "escape",
-        "count": 3,
-        "at": "plains"
+        "kind": "homing",
+        "count": 1,
+        "at": "dry"
       },
       "effects": {
         "disasterResist": 0.2
@@ -5274,13 +5269,8 @@
       "description": "Bright colours that advertise poison.",
       "lore": "Instead of hiding, some poisonous or foul-tasting animals advertise themselves with bold, contrasting patterns of red, yellow, orange and black, a strategy called aposematism. A predator that tries one quickly learns to avoid all that look alike, and some birds avoid such colours by instinct. Alfred Russel Wallace first proposed this explanation to Darwin in 1867 for brightly coloured caterpillars. Familiar examples are wasps, ladybirds, monarch butterflies, poison dart frogs and coral snakes.",
       "task": {
-        "kind": "defend",
-        "count": 3,
-        "at": "plants",
-        "what": [
-          "Flowering plant",
-          "Fern"
-        ]
+        "kind": "unharmed",
+        "count": 1
       },
       "effects": {
         "swallowImmune": true
@@ -5303,12 +5293,9 @@
       "description": "Dark above and pale below, so the body looks flat.",
       "lore": "Light from above makes any rounded body bright on top and shadowed beneath, which shows its shape. Countershading reverses this: a darker back and paler belly cancel the shading, so the animal looks flat and blends in, while in water the dark back also matches the depths seen from above and the pale belly the bright surface seen from below. The painter Abbott Thayer described it in 1896. Sharks, penguins, mackerel and deer show it, fossil pigments reveal it in the dinosaur Psittacosaurus, and the upside-down catfish, which swims belly up, has it reversed.",
       "task": {
-        "kind": "escape",
-        "count": 2,
-        "at": "place",
-        "what": [
-          "SaltWater"
-        ]
+        "kind": "unharmed",
+        "count": 1,
+        "at": "water"
       },
       "effects": {
         "cloak": true
@@ -5382,11 +5369,12 @@
       "description": "Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping.",
       "lore": "In masquerade an animal passes for an object a predator ignores: stick insects for twigs, leaf insects and katydids for leaves, the bolas spider and many caterpillars for bird droppings, the stonefish for a rock. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
       "task": {
-        "kind": "escape",
-        "count": 3,
+        "kind": "unharmed",
+        "count": 1,
         "at": "plants",
         "what": [
-          "Flowering plant"
+          "Ginkgophyte",
+          "Cycad"
         ]
       },
       "effects": {
@@ -5407,8 +5395,12 @@
       "description": "A harmless species wearing a dangerous one's warning colours.",
       "lore": "Named after Henry Walter Bates, who noticed in the Amazon in the 1860s that tasty butterflies copied the colours of distasteful ones. Hoverflies copy wasps, scarlet kingsnakes copy coral snakes, ant-mimicking jumping spiders wave their front legs like antennae, and the mimic octopus of Indonesia impersonates lionfish and sea snakes. The bluff works only while the mimics are rarer than their models.",
       "task": {
-        "kind": "escape",
-        "count": 3
+        "kind": "unharmed",
+        "count": 1,
+        "at": "plants",
+        "what": [
+          "Flowering plant"
+        ]
       },
       "effects": {
         "swallowImmune": true
@@ -5433,8 +5425,9 @@
       "description": "Poisonous species sharing one warning pattern, so predators learn it faster.",
       "lore": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
       "task": {
-        "kind": "defend",
-        "count": 3
+        "kind": "unharmed",
+        "count": 1,
+        "at": "forest"
       },
       "effects": {
         "swallowImmune": true

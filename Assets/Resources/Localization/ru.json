@@ -48379,6 +48379,238 @@
   {
    "k": "{0} attacked the {1}, but it is sealed in its cyst",
    "v": "{0} напал на {1}, но тот заперт в цисте"
+  },
+  {
+   "k": "bromoform",
+   "v": "бромоформ"
+  },
+  {
+   "k": "cardenolides",
+   "v": "карденолиды"
+  },
+  {
+   "k": "caulerpenyne",
+   "v": "каулерпенин"
+  },
+  {
+   "k": "cyanogenic glycosides",
+   "v": "цианогенные гликозиды"
+  },
+  {
+   "k": "cycasin",
+   "v": "циказин"
+  },
+  {
+   "k": "diterpenoid aldehydes",
+   "v": "дитерпеновые альдегиды"
+  },
+  {
+   "k": "erythrina alkaloids",
+   "v": "алкалоиды эритрины"
+  },
+  {
+   "k": "ginkgotoxin",
+   "v": "гинкготоксин"
+  },
+  {
+   "k": "grayanotoxins",
+   "v": "грайанотоксины"
+  },
+  {
+   "k": "halogenated monoterpenes",
+   "v": "галогенированные монотерпены"
+  },
+  {
+   "k": "ibotenic acid",
+   "v": "иботеновая кислота"
+  },
+  {
+   "k": "illudins",
+   "v": "иллюдины"
+  },
+  {
+   "k": "isoquinoline alkaloids",
+   "v": "изохинолиновые алкалоиды"
+  },
+  {
+   "k": "lectins",
+   "v": "лектины"
+  },
+  {
+   "k": "lycopodium alkaloids",
+   "v": "алкалоиды плауна"
+  },
+  {
+   "k": "monoterpenes",
+   "v": "монотерпены"
+  },
+  {
+   "k": "nordihydroguaiaretic acid",
+   "v": "нордигидрогваяретовая кислота"
+  },
+  {
+   "k": "organosulfur compounds",
+   "v": "сероорганические соединения"
+  },
+  {
+   "k": "phorbol esters",
+   "v": "форболовые эфиры"
+  },
+  {
+   "k": "protoanemonin",
+   "v": "протоанемонин"
+  },
+  {
+   "k": "quinolizidine alkaloids",
+   "v": "хинолизидиновые алкалоиды"
+  },
+  {
+   "k": "saponins",
+   "v": "сапонины"
+  },
+  {
+   "k": "soluble oxalates",
+   "v": "растворимые оксалаты"
+  },
+  {
+   "k": "thiaminase",
+   "v": "тиаминаза"
+  },
+  {
+   "k": "tuliposides",
+   "v": "тюлипозиды"
+  },
+  {
+   "k": "usnic acid",
+   "v": "усниновая кислота"
+  },
+  {
+   "k": "Live both {1}",
+   "v": "Жить и {1}"
+  },
+  {
+   "k": "Both {1}",
+   "v": "Оба: {1}"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked, {0} times",
+   "v": "Провести ход рядом с хищником, не подвергшись нападению, {0} раз"
+  },
+  {
+   "k": "Hunters faced unharmed",
+   "v": "Хищники рядом без вреда"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight, {0} times",
+   "v": "Провести ход рядом с животным другого вида без драки, {0} раз"
+  },
+  {
+   "k": "Peaceful neighbours",
+   "v": "Мирные соседи"
+  },
+  {
+   "k": "Have {0} groups side by side",
+   "v": "Иметь {0} группы бок о бок"
+  },
+  {
+   "k": "Groups side by side",
+   "v": "Группы бок о бок"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it, {0} times",
+   "v": "Вернуться на свою территорию, пройдя 4 клетки за её пределами, {0} раз"
+  },
+  {
+   "k": "Homecomings",
+   "v": "Возвращения домой"
+  },
+  {
+   "k": "Eat something poisonous {0} times: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "Съесть что-то ядовитое {0} раз: ядовитое растение на своей или соседней клетке или ядовитую добычу"
+  },
+  {
+   "k": "Poisonous meals",
+   "v": "Ядовитая пища"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile, {0} times",
+   "v": "Кормиться ядовитым растением, которое он ест, на своей или соседней клетке, {0} раз"
+  },
+  {
+   "k": "Poisonous plants eaten",
+   "v": "Съеденные ядовитые растения"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey {0} times",
+   "v": "Атаковать или съесть ядовитую добычу {0} раз"
+  },
+  {
+   "k": "Poisonous prey taken",
+   "v": "Пойманная ядовитая добыча"
+  },
+  {
+   "k": "Stand a turn beside a hunter without being attacked",
+   "v": "Провести ход рядом с хищником, не подвергшись нападению"
+  },
+  {
+   "k": "Spend a turn beside another kind of animal without a fight",
+   "v": "Провести ход рядом с животным другого вида без драки"
+  },
+  {
+   "k": "Come back to your territory after travelling 4 tiles outside it",
+   "v": "Вернуться на свою территорию, пройдя 4 клетки за её пределами"
+  },
+  {
+   "k": "Eat something poisonous: a poisonous plant on or next to its tile, or poisonous or venomous prey",
+   "v": "Съесть что-то ядовитое: ядовитое растение на своей или соседней клетке или ядовитую добычу"
+  },
+  {
+   "k": "Feed by a poisonous plant it eats, on or next to its tile",
+   "v": "Кормиться ядовитым растением, которое он ест, на своей или соседней клетке"
+  },
+  {
+   "k": "Attack or eat poisonous or venomous prey",
+   "v": "Атаковать или съесть ядовитую добычу"
+  },
+  {
+   "k": "in the tropics",
+   "v": "в тропиках"
+  },
+  {
+   "k": "in fresh water",
+   "v": "в пресной воде"
+  },
+  {
+   "k": "in the sea",
+   "v": "в море"
+  },
+  {
+   "k": "in shallow water",
+   "v": "на мелководье"
+  },
+  {
+   "k": "over the deep seabed",
+   "v": "над глубоководным дном"
+  },
+  {
+   "k": "in the lowlands",
+   "v": "в низменностях"
+  },
+  {
+   "k": "Tasks",
+   "v": "Задачи"
+  },
+  {
+   "k": "No item it can acquire next asks for a particular place",
+   "v": "Ни один из следующих доступных ему пунктов не требует особого места"
+  },
+  {
+   "k": "{0}: where it can get on with its next items",
+   "v": "{0}: где можно продвинуться к следующим пунктам"
+  },
+  {
+   "k": "Animals with it ({0} species)",
+   "v": "Животные с ним ({0} видов)"
   }
  ]
 }
