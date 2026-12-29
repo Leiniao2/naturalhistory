@@ -175,8 +175,12 @@ namespace NaturalHistory.Progression
             var human = Human;
             if (grid == null || !grid.IsGenerated || colonies == null || human == null) return;
             var moverLayer = mover.Layer;
-            bool seesSurface = moverLayer != MapLayer.Under;
-            bool seesUnder   = moverLayer == MapLayer.Under;
+            // Before the surface can be shown (UnderView.SurfaceOpen, the Silurian) only the layer under
+            // sea level is drawn, so only what it shows can be found: the seabed and what lives in the
+            // water, not the land above it (a polar ice cap, a plain) that no view of yours shows yet
+            bool surfaceShown = UnderView.SurfaceOpen;
+            bool seesSurface = surfaceShown && moverLayer != MapLayer.Under;
+            bool seesUnder   = !surfaceShown || moverLayer == MapLayer.Under;
             bool fromWater   = mover.Cell != null && mover.Cell.IsWater;
 
             var found = new List<Discovery>();
@@ -222,8 +226,8 @@ namespace NaturalHistory.Progression
                 {
                     if (g?.Definition == null || g.Owner == human) continue;
                     if (!FogOfWar.Reveals(g)) continue; // hidden from you (camouflaged, cloaked): not drawn, so not found either
-                    var layer = Niches.LayerOf(g.Niche);
-                    if (layer == MapLayer.Under ? !seesUnder : !seesSurface) continue; // in a layer it can't see
+                    var layer = surfaceShown ? Niches.LayerOf(g.Niche) : MapLayer.Under;
+                    if (surfaceShown ? (layer == MapLayer.Under ? !seesUnder : !seesSurface) : !UnderView.InLayer(g, MapLayer.Under)) continue; // in a layer it can't see, or not drawn
                     var def = g.Definition;
                     string key = "species:" + def.id;
                     if (g.Owner != null) See(Kind.Rival, "rival:" + g.Owner.Index, cell, layer, () => RivalCard(g.Owner, def)); // the first animal of a rival met
