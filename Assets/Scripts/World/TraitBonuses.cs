@@ -40,7 +40,7 @@ namespace NaturalHistory.World
         // Caps on the summed effects. Harder blows (attackBoost) and less damage taken (guard,
         // homeGuard, friendGuard) have none: the shares of less damage multiply (Add), so they never
         // reach all of it; births can get as cheap as free
-        private const float MaxHeal = 0.3f, MaxFieldHeal = 0.15f, MaxResist = 0.8f, MaxCounterResist = 0.5f,
+        private const float MaxHeal = 0.3f, MaxFieldHeal = 0.15f, MaxResist = 1f, MaxCounterResist = 0.5f,
                             MaxCounterBoost = 1f, MaxKillHeal = 0.5f, MaxKillEp = 1f, MaxBreedDiscount = 1f,
                             MaxEvolveDiscount = 0.5f;
         private const int MaxBreedCooldown = 2, MaxVision = 2, MaxStartMoves = 2;
