@@ -115,7 +115,7 @@ namespace NaturalHistory.Progression
                 // surface and the sky, the seabed's and underground's from below, open water from both
                 bool top = FogOfWar.IsVisible(cell, MapLayer.Surface), below = FogOfWar.IsVisible(cell, MapLayer.Under);
                 if (!top && !below) continue;
-                if (top || cell.IsWater) known.Add("terrain:" + cell.Terrain.kind);
+                if (top || cell.IsWater) known.Add("terrain:" + Shown(cell));
                 if (top) known.Add("feature:" + cell.Feature);
                 if (below) known.Add("under:" + cell.UnderFeature);
                 if (below && grid.ShowsStromatoliteFloor(cell)) known.Add("floor:stromatolites");
@@ -159,6 +159,17 @@ namespace NaturalHistory.Progression
 
         // ---------- Looking ----------
 
+        private static bool OnScreen(HexCell cell)
+        {
+            var v = Camera.main.WorldToViewportPoint(cell.transform.position);
+            return v.z > 0f && v.x > 0.05f && v.x < 0.95f && v.y > 0.05f && v.y < 0.95f;
+        }
+
+        // The ground as it is drawn: a mountain under ice (an IceSheet tile at mountain height) shows
+        // as a snow-capped mountain, so it is found as a mountain, not as an ice sheet
+        private static TerrainKind Shown(HexCell cell) =>
+            cell.Terrain.kind == TerrainKind.IceSheet && cell.IsMountain ? TerrainKind.Mountain : cell.Terrain.kind;
+
         private static Player Human => PlayerManager.Instance != null ? PlayerManager.Instance.Human : null;
 
         // What `mover` sees in `cells` that is new to you. What it can see depends on where it lives:
@@ -198,7 +209,7 @@ namespace NaturalHistory.Progression
             {
                 if (cell?.Terrain == null) continue;
                 if (seesUnder && cell.IsWater != fromWater) continue; // the seabed and the underground don't see each other
-                var kind = cell.Terrain.kind;
+                var kind = Shown(cell);
                 bool surface = seesSurface || cell.IsWater; // open water is seen from below as well
                 var terrainLayer = seesSurface ? MapLayer.Surface : MapLayer.Under;
                 if (surface && Grounds.Terrains.ContainsKey(kind)) See(Kind.Terrain, "terrain:" + kind, cell, terrainLayer, () => Grounds.Card(kind));
@@ -262,6 +273,9 @@ namespace NaturalHistory.Progression
                 UnderView.Set(elsewhere.layer);
                 CameraController.Main?.GlideTo(elsewhere.cell.transform.position, 0.6f);
             }
+            // something found off the screen: the camera goes to it, so what is found is seen
+            else if (Camera.main != null && found.All(d => !OnScreen(d.cell)))
+                CameraController.Main?.GlideTo(found[0].cell.transform.position, 0.6f);
             foreach (var d in found)
             {
                 d.reward = Reward(d);
