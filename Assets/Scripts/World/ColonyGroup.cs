@@ -237,11 +237,43 @@ namespace NaturalHistory.World
         // A burrower that has gone underground (Layer) can't get through solid bedrock either, nor
         // from the ground under the land to the beds under the water or back (UnderView.Walled).
         // Up in the sky a flier passes over any ground: water, land and mountains alike
-        public bool CanEnter(HexCell cell) =>
+        public bool CanEnter(HexCell cell) => CanEnter(Cell, cell);
+
+        // `from`: the tile it would be coming from (the group's own tile for a single step; the
+        // search's current tile for a longer way, MoveRange). On the surface a cliff or a waterfall
+        // stops anything afoot, either way up: on from the sea, over a fall, or a bare drop between
+        // two land tiles (CrossesCliff) - the only ways past it are under it, over it in the sky, or
+        // with Climbing (either way) or, going down only, gliding (Niches.IsGlider).
+        public bool CanEnter(HexCell from, HexCell cell) =>
             Layer == MapLayer.Sky ? cell?.Terrain != null && (cell == Cell || !Niches.WindBorne(Definition)) // an insect up there is only blown about
             : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under) && !Bioworks.DugUnder(cell))
               && !(Layer == MapLayer.Under && UnderView.Walled(Cell, cell)) // underground, land and water beds are walled apart (a diver from the surface keeps to the bed)
-              && !(Layer == MapLayer.Under && Niches.Visitor(Definition) && cell.Terrain != null && cell.Terrain.IsWater && !Niches.Swimmable(cell)); // a diver keeps to the shallows
+              && !(Layer == MapLayer.Under && Niches.Visitor(Definition) && cell.Terrain != null && cell.Terrain.IsWater && !Niches.Swimmable(cell)) // a diver keeps to the shallows
+              && !(Layer == MapLayer.Surface && CrossesCliff(from, cell));
+
+        // Whether getting from `from` to `cell` crosses a cliff or a waterfall (CliffBetween) that
+        // stops it: not with Climbing (either way), nor, heading downhill, as a glider (mapGlide,
+        // ColonyGroup.Flight) - everything else is turned back, up or down, mountain-climbers,
+        // swimmers and the rest alike.
+        private bool CrossesCliff(HexCell from, HexCell cell)
+        {
+            if (!CliffBetween(from, cell)) return false;
+            if (Abilities.Has(this, Abilities.Climbing)) return false;
+            return !(cell.Elevation < from.Elevation && Style == ColonyStyle.Ground && Niches.IsGlider(Definition));
+        }
+
+        // Whether there is a sheer drop between these two neighbouring surface tiles, climbing or
+        // no: the open sea meeting high land (PhenomenonFx.CliffElevation, no beach there), a river's
+        // waterfall (HexGrid.FallLevels, IsFallStep), or a bare step that much apart between two
+        // land tiles with nothing in between.
+        private static bool CliffBetween(HexCell a, HexCell b)
+        {
+            if (a?.Terrain == null || b?.Terrain == null || a.Elevation == b.Elevation) return false;
+            var (lo, hi) = a.Elevation < b.Elevation ? (a, b) : (b, a);
+            if (lo.Terrain.IsWater && !hi.Terrain.IsWater && hi.Elevation >= PhenomenonFx.CliffElevation) return true;
+            if (HexGrid.Instance != null && HexGrid.Instance.IsFallStep(a, b)) return true;
+            return !lo.Terrain.IsWater && !hi.Terrain.IsWater && hi.Elevation - lo.Elevation >= HexGrid.FallLevels;
+        }
 
         // coldAdapted or mountainClimb (items' signature effects): a land animal goes onto mountains too
         // (on their slopes, in the surface layer);

@@ -1358,6 +1358,18 @@
     "stentor_coeruleus",
     "lacrymaria_olor"
    ]
+  },
+  {
+   "id": "climbing",
+   "name": "Climbing",
+   "description": "Climbs or descends a sheer cliff or a waterfall that stops every other animal, either way up; only a glider manages the same drop, and only going down.",
+   "unlockFunctions": [],
+   "unlockBehaviors": [],
+   "groups": [],
+   "species": [
+    "ovis_canadensis",
+    "procavia_capensis"
+   ]
   }
  ]
 }

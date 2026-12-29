@@ -596,7 +596,7 @@ namespace NaturalHistory.Players
                 yield return (c, s);
                 if (s >= reach) continue;
                 foreach (var n in grid.GetNeighbors(c))
-                    if (n != null && !steps.ContainsKey(n) && (n == g.Cell || g.CanEnter(n)))
+                    if (n != null && !steps.ContainsKey(n) && (n == g.Cell || g.CanEnter(c, n)))
                     {
                         steps[n] = s + 1;
                         open.Enqueue(n);

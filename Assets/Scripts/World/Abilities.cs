@@ -56,6 +56,8 @@ namespace NaturalHistory.World
     //  trap                         a web, a lure or a pit: its prey that moves onto its tile or next
     //                               to it is eaten there, once a turn (Combat.Trapped, ColonyGroup.MoveAlong)
     //  thanatosis                   plays dead: the first predator to go for it in a turn gives up
+    //  climbing                     the only way afoot up or down a sheer cliff or a waterfall
+    //                               (ColonyGroup.CrossesCliff); a glider manages the same drop down
     // Some need a Function or Behavior first: a player's groups use them only once their species has
     // acquired it (unless the species can't acquire it at all); wild groups always have them. And
     // the other way round: a player's species that acquires an ability's item has that ability too,
@@ -77,7 +79,7 @@ namespace NaturalHistory.World
                             BloodSquirt = "blood_squirt", Slime = "slime", Bioluminescence = "bioluminescence",
                             SiltCloud = "silt_cloud", Trap = "trap", PlacoidScales = "placoid_scales",
                             Phagocytosis = "phagocytosis", Toxicysts = "toxicysts", Encystment = "encystment",
-                            Flagellum = "flagellum", Contractile = "contractile";
+                            Flagellum = "flagellum", Contractile = "contractile", Climbing = "climbing";
 
         private static List<AbilityDefinition> all;
         private static readonly Dictionary<string, List<AbilityDefinition>> bySpecies = new();

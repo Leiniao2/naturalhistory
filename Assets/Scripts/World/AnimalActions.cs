@@ -867,7 +867,7 @@ namespace NaturalHistory.World
                 for (int step = 0; step < range; step++)
                 {
                     var next = PhenomenaUtil.EdgeNeighbors(grid, at)[e];
-                    if (next == null || !g.CanEnter(next) || !colonies.OpenTo(next, g) || Ink.Hides(next)) break;
+                    if (next == null || !g.CanEnter(at, next) || !colonies.OpenTo(next, g) || Ink.Hides(next)) break;
                     path.Add(next);
                     if (colonies.NicheFreeFor(next, g)) best = new List<HexCell>(path);
                     at = next;

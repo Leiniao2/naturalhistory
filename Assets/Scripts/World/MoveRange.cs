@@ -88,7 +88,7 @@ namespace NaturalHistory.World
                 if (s > reach || tiles[c] >= maxTiles) continue;
                 foreach (var n in grid.GetNeighbors(c))
                 {
-                    if (n == null || expanded.Contains(n) || !group.CanEnter(n)) continue;
+                    if (n == null || expanded.Contains(n) || !group.CanEnter(c, n)) continue;
                     int w = anyFree && TraitBonuses.FreeStep(group, n, effects) ? 0 : 1;
                     if (s + w > reach) continue;
                     // through c on the way (not its own tile), then the turn's end on n (Combat.BeginTurn)
@@ -128,7 +128,7 @@ namespace NaturalHistory.World
                 foreach (var n in grid.GetNeighbors(c))
                 {
                     if (n == null || range.AttackFrom.ContainsKey(n)) continue;
-                    if (!(group.CanEnter(n) || !group.CanMove)) continue; // fixed colonies strike in place
+                    if (!(group.CanEnter(c, n) || !group.CanMove)) continue; // fixed colonies strike in place
                     var target = SpeciesColonies.Attackable(group, n);
                     if (target != null && FogOfWar.InSight(target)) range.AttackFrom[n] = c; // no striking at what can't be seen (fog of war, in the target's layer)
                 }
@@ -167,7 +167,7 @@ namespace NaturalHistory.World
                 if (c == target) break;
                 foreach (var n in grid.GetNeighbors(c))
                 {
-                    if (n == null || expanded.Contains(n) || !group.CanEnter(n)) continue;
+                    if (n == null || expanded.Contains(n) || !group.CanEnter(c, n)) continue;
                     float h = hurt[c] + TerrainStress.Of(group, n);
                     if (parent.ContainsKey(n))
                     {
