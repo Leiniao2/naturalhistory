@@ -1,6 +1,6 @@
 #!/bin/sh
 # Moves downloaded portraits (~/Downloads/nhp_<id>.<ext>) into tools/portraits/raw/<id>.<ext>.
-RAW="$(dirname "$0")/raw"
+RAW="$(dirname "$0")/${NH_RAW:-raw}"   # NH_RAW=raw_plants for the plants' paintings
 mkdir -p "$RAW"
 for f in "$HOME"/Downloads/nhp_*; do
   [ -e "$f" ] || continue

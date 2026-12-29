@@ -12,9 +12,11 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = json.load(open(os.path.join(HERE, "prompts.json"), encoding="utf-8"))
+PLANTS = "plants" in sys.argv[1:]  # `batch.py next 8 plants`: the plants' paintings (make_plant_prompts.py) instead of the species'
+if PLANTS: sys.argv.remove("plants")
+DATA = json.load(open(os.path.join(HERE, "plant_prompts.json" if PLANTS else "prompts.json"), encoding="utf-8"))
 PROMPTS = DATA["prompts"]
-RAW = os.path.join(HERE, "raw")
+RAW = os.path.join(HERE, "raw_plants" if PLANTS else "raw")
 
 
 def missing():

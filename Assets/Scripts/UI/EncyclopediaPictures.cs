@@ -77,7 +77,7 @@ namespace NaturalHistory.UI
         // ---------- The entries' pictures ----------
 
         public static Picture Plant(PlantDefinition p) =>
-            new($"plant|{p.id}", PlantView, () => One(MapFeatureMeshes.CreateSpecimen(p, Rng(p.id))));
+            new($"plant|{p.id}", PlantView, () => One(MapFeatureMeshes.CreateSpecimen(p, Rng(p.id))), $"Portraits/Plants/{p.id}"); // its painting, if there is one
 
         // A forest tile of one canopy species over its period's commonest understory, as the map
         // builds it in the species' first period (the encyclopedia render tool's "stand:<id>")
