@@ -345,7 +345,7 @@ namespace NaturalHistory.World
                 foreach (var p in HexScatter(rng, Denser(rng.Next(10, 16)), apothem * 0.97f, 0.08f * size * LandGap, trees))
                 {
                     int from = b.VertexCount;
-                    AddGroundPlant(b, rng, new Vector3(p.x, 0f, p.y), size, under, 0.8f);
+                    LightPlant(b, rng, new Vector3(p.x, 0f, p.y), size, under, 0.8f);
                     b.SinkBase(from, 0.005f * size, 0.04f * size);
                 }
             AddLandFungi(b, rng, size, fungus, trees); // the odd tile (LandFungi.cs)
@@ -373,12 +373,18 @@ namespace NaturalHistory.World
             maxBlobDetail = 0;
             void Plant(PlantDefinition plant, int min, int max, float gap, float scale)
             {
-                var spots = HexScatter(rng, Denser(rng.Next(min, max + 1)), apothem * 0.96f, (plant.form == "Shrub" ? Mathf.Max(gap, 0.5f * plant.size * scale) : gap) * size * LandGap * Mathf.Sqrt(HerbScale) * Mathf.Lerp(1f, AgeSize, 0.5f) / Mathf.Max(AgeDensity, 1f), taken);
+                // a smaller species (its real-width size) grows that much more thickly, packed
+                // proportionally closer, so a tile of tiny moss looks as full as one of big ferns
+                float density = Mathf.Clamp(1f / plant.size, 0.6f, 2.2f);
+                int count = Mathf.Max(1, Mathf.RoundToInt(rng.Next(min, max + 1) * density));
+                float minGap = (plant.form == "Shrub" ? Mathf.Max(gap, 0.5f * plant.size * scale) : gap * plant.size)
+                             * size * LandGap * Mathf.Sqrt(HerbScale) * Mathf.Lerp(1f, AgeSize, 0.5f) / Mathf.Max(AgeDensity, 1f);
+                var spots = HexScatter(rng, Denser(count), apothem * 0.96f, minGap, taken);
                 taken.AddRange(spots);
                 foreach (var p in spots)
                 {
                     int from = b.VertexCount;
-                    AddGroundPlant(b, rng, new Vector3(p.x, 0f, p.y), size, plant, scale * Range(rng, 0.85f, 1.1f));
+                    LightPlant(b, rng, new Vector3(p.x, 0f, p.y), size, plant, scale * Range(rng, 0.85f, 1.1f));
                     b.SinkBase(from, 0.005f * size, 0.04f * size);
                 }
             }
@@ -566,7 +572,7 @@ namespace NaturalHistory.World
             SetSpores(plant);
             if (!AddGroundSpecies(b, rng, root, size, m, plant)) switch (plant.form) // species with their own shape first (PlantShapesGround.cs)
             {
-                case "GroundFern":     AddShapedGroundFern(b, rng, root, size * 0.09f * m, plant.shape); break;
+                case "GroundFern":    AddShapedGroundFern(b, rng, root, size * 0.09f * m, plant.shape); break;
                 case "Horsetail":      AddShapedHorsetail(b, rng, root, size * 0.09f * m, plant.shape, L(Horsetail)); break; // by shape (EarlyPlantShapes.cs)
                 case "Moss":           AddShapedMoss(b, rng, root, size * 0.04f * m, plant.shape); break;
                 case "Cooksonia":      AddShapedCooksonia(b, rng, root, size * 0.06f * m, plant.shape); break;
