@@ -5557,22 +5557,18 @@
       "id": "diapause",
       "displayName": "Diapause",
       "branch": "endocrine",
-      "tier": 1,
-      "row": 2,
-      "cost": 5,
+      "tier": 2,
+      "row": 4,
+      "cost": 6,
       "prerequisites": [
-        "hormone_signalling"
+        "insulin_signalling"
       ],
       "unlocksGenes": [],
       "description": "Development pauses until conditions improve.",
       "lore": "Diapause is a programmed pause in development, triggered by hormones in response to cues such as shortening days, that lets an animal wait out winter, drought or a lack of food. Many insects overwinter as eggs or pupae in diapause, brine shrimp eggs survive years dry, and the embryos of African annual killifish lie dormant in the mud of dried-up pools. In mammals the early embryo itself can pause before implanting, a delay used by kangaroos, bears, seals and the roe deer, so that birth comes at a good season.",
       "task": {
-        "kind": "item",
-        "count": 1,
-        "what": [
-          "insulin_signalling"
-        ],
-        "or": "famine"
+        "kind": "famine",
+        "count": 1
       },
       "effects": {
         "disasterResist": 0.25,

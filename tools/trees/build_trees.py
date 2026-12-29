@@ -154,7 +154,7 @@ MORPHOLOGY = [
         ("brown_fat", "Brown Fat", "Cr", "endothermy_node", "Fat that burns to make heat."),
         ("oxytocin_bonding", "Oxytocin Bonding", "Cr", "prolactin", "The hormone of pair bonds and mother–young attachment."),
         ("hibernation_node", "Hibernation", "Pg", "torpor", "Weeks-long deep torpor through the winter.", "hibernation"),
-        ("diapause", "Diapause", "Si", "hormone_signalling", "Development pauses until conditions improve."),
+        ("diapause", "Diapause", "Si", "insulin_signalling", "Development pauses until conditions improve."),
     ]),
     ("reproductive", "Reproductive System", "Eggs, larvae, wombs and growing up.", [
         ("broadcast_spawning", "Broadcast Spawning", "Ed", "", "Releasing eggs and sperm into the sea.", "reproduction_rate"),
