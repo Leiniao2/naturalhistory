@@ -20377,10 +20377,6 @@
    "v": "Leche para las crías."
   },
   {
-   "k": "Mimicry",
-   "v": "Mimetismo"
-  },
-  {
    "k": "Miocene Climatic Optimum",
    "v": "Óptimo Climático del Mioceno"
   },
@@ -44157,32 +44153,12 @@
    "v": "Se une contra los atacantes: si otro grupo de su bando (o de su especie, si es salvaje) está al lado, quien lo ataque recibe de vuelta una cuarta parte del daño que inflige (en masa)."
   },
   {
-   "k": "Warning colours",
-   "v": "Colores de advertencia"
-  },
-  {
-   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
-   "v": "Colores vivos que avisan de que es peligroso comérselo: el primer depredador que va a por él en un turno se lo piensa mejor (mente: a los depredadores insensibles no les disuade)."
-  },
-  {
-   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
-   "v": "Se hace pasar por otra cosa, un animal venenoso, una flor o una ramita: el primer depredador que va a por él en un turno cae en el engaño (mente)."
-  },
-  {
    "k": "Eyespots",
    "v": "Ocelos"
   },
   {
    "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
    "v": "Muestra de golpe ocelos o colores llamativos a sus atacantes: sus golpes infligen un 30 % menos de daño (mente)."
-  },
-  {
-   "k": "Roar",
-   "v": "Rugido"
-  },
-  {
-   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
-   "v": "Ruge y brama contra sus atacantes: sus golpes infligen un 20 % menos de daño (sonido)."
   },
   {
    "k": "Silt cloud",
@@ -44193,12 +44169,12 @@
    "v": "Levanta una nube de arena o barro y se escabulle: cuando lo atacan, huye en su lugar a una casilla contigua libre (una vez por turno), y la casilla que deja queda enturbiada hasta el final del siguiente turno. La ecolocalización y el sentido eléctrico lo encuentran de todos modos."
   },
   {
-   "k": "{0} went for the {1}, but its {2} put it off",
-   "v": "{0} fue a por {1}, pero desistió ({2})"
-  },
-  {
    "k": "the {0}: {1}",
    "v": "el {0}: {1}"
+  },
+  {
+   "k": "Mimicry",
+   "v": "Mimetismo"
   }
  ]
 }

@@ -20377,10 +20377,6 @@
    "v": "Milch für die Jungen."
   },
   {
-   "k": "Mimicry",
-   "v": "Mimikry"
-  },
-  {
    "k": "Miocene Climatic Optimum",
    "v": "Klimaoptimum des Miozäns"
   },
@@ -43465,32 +43461,12 @@
    "v": "Rottet sich gegen Angreifer zusammen: Grenzt eine andere Gruppe seiner Seite (bei Wildtieren seiner Art) an, erleidet, wer es angreift, ein Viertel des angerichteten Schadens selbst (Masse)."
   },
   {
-   "k": "Warning colours",
-   "v": "Warnfarben"
-  },
-  {
-   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
-   "v": "Leuchtende Farben, die warnen, dass es gefährlich zu fressen ist: Der erste Räuber, der es in einer Runde angreifen will, überlegt es sich anders (Geist: unempfindliche Räuber lassen sich nicht abschrecken)."
-  },
-  {
-   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
-   "v": "Gibt sich als etwas anderes aus, als giftiges Tier, Blüte oder Zweig: Der erste Räuber, der es in einer Runde angreifen will, fällt darauf herein (Geist)."
-  },
-  {
    "k": "Eyespots",
    "v": "Augenflecken"
   },
   {
    "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
    "v": "Zeigt Angreifern plötzlich Augenflecken oder grelle Farben: Ihre Hiebe richten 30 % weniger Schaden an (Geist)."
-  },
-  {
-   "k": "Roar",
-   "v": "Gebrüll"
-  },
-  {
-   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
-   "v": "Brüllt und röhrt seine Angreifer an: Ihre Hiebe richten 20 % weniger Schaden an (Schall)."
   },
   {
    "k": "Silt cloud",
@@ -43501,12 +43477,12 @@
    "v": "Wirbelt eine Wolke aus Sand oder Schlamm auf und schlüpft davon: Wird es angegriffen, flieht es stattdessen auf ein freies Nachbarfeld (einmal pro Runde), und das verlassene Feld bleibt bis zum Ende der nächsten Runde getrübt. Echoortung und Elektrosinn finden es trotzdem."
   },
   {
-   "k": "{0} went for the {1}, but its {2} put it off",
-   "v": "{0} ging auf {1} los, wurde aber abgeschreckt ({2})"
-  },
-  {
    "k": "the {0}: {1}",
    "v": "{0}: {1}"
+  },
+  {
+   "k": "Mimicry",
+   "v": "Mimikry"
   }
  ]
 }

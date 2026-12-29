@@ -1131,44 +1131,6 @@
    "withFriend": true
   },
   {
-   "id": "warning_colours",
-   "name": "Warning colours",
-   "description": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
-   "type": "mind",
-   "groups": [
-    "Poison dart frog"
-   ],
-   "species": [
-    "micrurus_fulvius",
-    "seven_spot_ladybird",
-    "monarch_butterfly",
-    "salamandra_salamandra",
-    "hexabranchus_sanguineus",
-    "hapalochlaena_lunulata",
-    "metasepia_pfefferi",
-    "pterois_volitans",
-    "heloderma_suspectum",
-    "vespa_mandarinia",
-    "glaucus_atlanticus",
-    "synchiropus_splendidus"
-   ],
-   "deter": true
-  },
-  {
-   "id": "mimicry",
-   "name": "Mimicry",
-   "description": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
-   "type": "mind",
-   "groups": [
-    "Stick insect"
-   ],
-   "species": [
-    "thaumoctopus_mimicus",
-    "hymenopus_coronatus"
-   ],
-   "deter": true
-  },
-  {
    "id": "eyespots",
    "name": "Eyespots",
    "description": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
@@ -1182,21 +1144,6 @@
     "red_eyed_tree_frog"
    ],
    "guard": 0.3
-  },
-  {
-   "id": "roar",
-   "name": "Roar",
-   "description": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
-   "type": "sound",
-   "groups": [
-    "Big cat"
-   ],
-   "species": [
-    "gorilla_gorilla",
-    "hippopotamus_amphibius",
-    "american_alligator"
-   ],
-   "guard": 0.2
   },
   {
    "id": "silt_cloud",

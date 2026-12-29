@@ -20369,10 +20369,6 @@
    "v": "子のための乳。"
   },
   {
-   "k": "Mimicry",
-   "v": "擬態"
-  },
-  {
    "k": "Miocene Climatic Optimum",
    "v": "中新世気候最適期"
   },
@@ -47581,32 +47577,12 @@
    "v": "攻撃者を集団で追い払う：味方（野生なら同種）の別のグループが隣にいると、攻撃した相手は与えたダメージの4分の1を受け返す（群れ攻撃）。"
   },
   {
-   "k": "Warning colours",
-   "v": "警告色"
-  },
-  {
-   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
-   "v": "食べると危険だと知らせる鮮やかな色：そのターンに最初に狙ってきた捕食者は思いとどまる（精神：鈍感な捕食者には効かない）。"
-  },
-  {
-   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
-   "v": "毒のある動物、花、小枝など別のものになりすます：そのターンに最初に狙ってきた捕食者はだまされる（精神）。"
-  },
-  {
    "k": "Eyespots",
    "v": "眼状紋"
   },
   {
    "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
    "v": "攻撃者に眼状紋や驚かせる色を見せつける：相手の攻撃のダメージが30%減少（精神）。"
-  },
-  {
-   "k": "Roar",
-   "v": "咆哮"
-  },
-  {
-   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
-   "v": "攻撃者に向かって吠え、うなる：相手の攻撃のダメージが20%減少（音）。"
   },
   {
    "k": "Silt cloud",
@@ -47617,12 +47593,12 @@
    "v": "砂や泥を巻き上げてすり抜ける：攻撃されると代わりに空いている隣のマスへ逃れ（1ターンに1回）、元のマスは次のターン終了まで濁る。反響定位と電気感覚からは逃れられない。"
   },
   {
-   "k": "{0} went for the {1}, but its {2} put it off",
-   "v": "{0}は{1}を狙ったが、{2}にひるんだ"
-  },
-  {
    "k": "the {0}: {1}",
    "v": "{0}：{1}"
+  },
+  {
+   "k": "Mimicry",
+   "v": "擬態"
   }
  ]
 }

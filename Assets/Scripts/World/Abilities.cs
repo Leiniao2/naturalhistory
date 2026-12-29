@@ -24,7 +24,7 @@ namespace NaturalHistory.World
         // what it does in a fight, for the abilities with no code of their own (TypedAbilities)
         public float hit, guard, back, counter;
         public string onHit, onTouch;
-        public bool deter, withFriend;
+        public bool withFriend;
         public bool NeedsUnlock => unlockFunctions.Count > 0 || unlockBehaviors.Count > 0;
     }
 
@@ -68,7 +68,7 @@ namespace NaturalHistory.World
     // (the last six in AnimalActions' fight hooks, with the actions' other lasting effects)
     //  silt cloud                   as an ink cloud (Ink)
     // and the many described by their data alone (TypedAbilities): serrated teeth, talons, armour,
-    // warning colours, eyespots, venomous spines and the like
+    // eyespots, venomous spines and the like
     // Some need a Function or Behavior first: a player's groups use them only once their species has
     // acquired it (unless the species can't acquire it at all); wild groups always have them.
     public static class Abilities

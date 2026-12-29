@@ -20377,10 +20377,6 @@
    "v": "Leite para os filhotes."
   },
   {
-   "k": "Mimicry",
-   "v": "Mimetismo"
-  },
-  {
    "k": "Miocene Climatic Optimum",
    "v": "Ótimo Climático do Mioceno"
   },
@@ -43805,32 +43801,12 @@
    "v": "Junta-se contra os atacantes: com outro grupo do seu lado (ou da sua espécie, se selvagem) ao lado, quem o ataca recebe de volta um quarto do dano que causa (em massa)."
   },
   {
-   "k": "Warning colours",
-   "v": "Cores de advertência"
-  },
-  {
-   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
-   "v": "Cores vivas que avisam que é perigoso comê-lo: o primeiro predador que vai atrás dele num turno pensa melhor (mente: predadores insensíveis não desistem)."
-  },
-  {
-   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
-   "v": "Passa por outra coisa, um animal venenoso, uma flor ou um graveto: o primeiro predador que vai atrás dele num turno é enganado (mente)."
-  },
-  {
    "k": "Eyespots",
    "v": "Ocelos"
   },
   {
    "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
    "v": "Exibe ocelos ou cores assustadoras aos atacantes: os golpes deles causam 30% menos dano (mente)."
-  },
-  {
-   "k": "Roar",
-   "v": "Rugido"
-  },
-  {
-   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
-   "v": "Ruge e brame contra os atacantes: os golpes deles causam 20% menos dano (som)."
   },
   {
    "k": "Silt cloud",
@@ -43841,12 +43817,12 @@
    "v": "Levanta uma nuvem de areia ou lama e escapa: quando atacado, foge em vez disso para uma casa vizinha livre (uma vez por turno), e a casa que deixou fica turva até o fim do próximo turno. A ecolocalização e o sentido elétrico o encontram mesmo assim."
   },
   {
-   "k": "{0} went for the {1}, but its {2} put it off",
-   "v": "{0} foi atrás de {1}, mas desistiu ({2})"
-  },
-  {
    "k": "the {0}: {1}",
    "v": "o {0}: {1}"
+  },
+  {
+   "k": "Mimicry",
+   "v": "Mimetismo"
   }
  ]
 }

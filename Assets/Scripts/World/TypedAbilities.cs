@@ -14,7 +14,6 @@ namespace NaturalHistory.World
     //  back      whatever attacks it takes back this share of the damage it deals, times the type's factor
     //  onTouch   "poison" or "hold": what attacking it does to the attacker, unless its defenses stop it
     //  counter   its counterattacks deal this much more, times the type's factor on the attacker
-    //  deter     the first predator to go for it in a turn gives up (AnimalActions.Ignored), unless open to it
     //  withFriend  only with another group of its side (of its species, if wild) next to it
     // (abilities with their own code in Combat and AnimalActions have none of these fields)
     public static class TypedAbilities
@@ -102,14 +101,6 @@ namespace NaturalHistory.World
                 if (notes != null && k > 0f) notes.Add(Named(name, a));
             }
             return f;
-        }
-
-        // The ability of g that puts off a predator going for it, or null (its once-a-turn is in AnimalActions)
-        public static AbilityDefinition Deterrent(ColonyGroup g, ColonyGroup attacker)
-        {
-            foreach (var a in Active(g))
-                if (a.deter && (!a.withFriend || Combat.FriendNear(g, g.Cell, attacker)) && DamageTypes.TakesEffect(attacker, a.type)) return a;
-            return null;
         }
 
         // Poisons or holds g, unless its defenses stop the type; whether it took hold

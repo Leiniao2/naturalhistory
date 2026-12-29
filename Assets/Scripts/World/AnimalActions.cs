@@ -487,28 +487,16 @@ namespace NaturalHistory.World
         // Sluggish from a cone snail's insulin: it can't fight back
         public static bool Sluggish(ColonyGroup g) => Active(sluggishUntil, g);
 
-        // Playing dead (Abilities.Thanatosis), warning colours, mimicry (TypedAbilities "deter"): the
-        // first predator to go for it in a turn loses interest; look: the preview, which doesn't use it up
+        // Playing dead (Abilities.Thanatosis): the first predator to go for it in a turn loses
+        // interest; look: the preview, which doesn't use it up
         private static readonly Dictionary<ColonyGroup, int> feignedTurn = new();
         public static bool Ignored(ColonyGroup defender, ColonyGroup attacker, bool look = true)
         {
-            var off = PutOff(defender, attacker);
-            if (off == null) return false;
+            if (!Abilities.Has(defender, Abilities.Thanatosis) || !Combat.IsPredation(attacker, defender)) return false;
+            if (!DamageTypes.TakesEffect(attacker, "mind")) return false; // an insensitive predator isn't fooled
             if (feignedTurn.TryGetValue(defender, out int t) && t == Turn) return false;
-            if (!look)
-            {
-                feignedTurn[defender] = Turn;
-                if (off.id == Abilities.Thanatosis) feignUntil[defender] = Turn; // (and lies still for the rest of the turn)
-            }
+            if (!look) { feignedTurn[defender] = Turn; feignUntil[defender] = Turn; } // (and lies still for the rest of the turn)
             return true;
-        }
-
-        // What would put a predator off it: playing dead or another deterrent, or null (an insensitive predator isn't fooled)
-        public static AbilityDefinition PutOff(ColonyGroup defender, ColonyGroup attacker)
-        {
-            if (defender == null || attacker == null || !Combat.IsPredation(attacker, defender)) return null;
-            if (Abilities.Has(defender, Abilities.Thanatosis) && DamageTypes.TakesEffect(attacker, "mind")) return Abilities.Get(Abilities.Thanatosis);
-            return TypedAbilities.Deterrent(defender, attacker);
         }
 
         // Hidden by its colours: it can't be attacked or picked out (Combat.Defender) until it moves or attacks

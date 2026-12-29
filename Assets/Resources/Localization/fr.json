@@ -20377,10 +20377,6 @@
    "v": "Du lait pour les petits."
   },
   {
-   "k": "Mimicry",
-   "v": "Mimétisme"
-  },
-  {
    "k": "Miocene Climatic Optimum",
    "v": "Optimum climatique du Miocène"
   },
@@ -44249,32 +44245,12 @@
    "v": "Fait front commun contre les attaquants : si un autre groupe de son camp (ou de son espèce, s'il est sauvage) est à côté, quiconque l'attaque subit en retour un quart des dégâts qu'il inflige (nombre)."
   },
   {
-   "k": "Warning colours",
-   "v": "Couleurs d'avertissement"
-  },
-  {
-   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
-   "v": "Des couleurs vives qui avertissent qu'il est dangereux à manger : le premier prédateur à s'en prendre à lui dans un tour y renonce (esprit : les prédateurs insensibles ne sont pas dissuadés)."
-  },
-  {
-   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
-   "v": "Se fait passer pour autre chose, un animal venimeux, une fleur ou une brindille : le premier prédateur à s'en prendre à lui dans un tour est dupé (esprit)."
-  },
-  {
    "k": "Eyespots",
    "v": "Ocelles"
   },
   {
    "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
    "v": "Exhibe des ocelles ou des couleurs saisissantes face à ses attaquants : leurs coups infligent 30 % de dégâts en moins (esprit)."
-  },
-  {
-   "k": "Roar",
-   "v": "Rugissement"
-  },
-  {
-   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
-   "v": "Rugit et beugle face à ses attaquants : leurs coups infligent 20 % de dégâts en moins (son)."
   },
   {
    "k": "Silt cloud",
@@ -44285,12 +44261,12 @@
    "v": "Soulève un nuage de sable ou de vase et s'éclipse : quand il est attaqué, il s'échappe à la place vers une case voisine libre (une fois par tour), et la case qu'il quitte reste troublée jusqu'à la fin du tour suivant. L'écholocation et le sens électrique le trouvent quand même."
   },
   {
-   "k": "{0} went for the {1}, but its {2} put it off",
-   "v": "{0} s'en est pris à {1}, mais a renoncé ({2})"
-  },
-  {
    "k": "the {0}: {1}",
    "v": "le {0} : {1}"
+  },
+  {
+   "k": "Mimicry",
+   "v": "Mimétisme"
   }
  ]
 }

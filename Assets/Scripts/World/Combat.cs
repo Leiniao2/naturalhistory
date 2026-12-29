@@ -373,13 +373,10 @@ namespace NaturalHistory.World
                 Report(Loc.F("{0} attacked the {1}, which leapt clear", A, D), cell, mine);
                 return;
             }
-            var putOff = AnimalActions.PutOff(defender, attacker);
             if (AnimalActions.Ignored(defender, attacker, look: false))
             {
                 T(defender, "escape", attacker);
-                Report(putOff == null || putOff.id == Abilities.Thanatosis
-                    ? Loc.F("{0} went for the {1}, which played dead: it lost interest", A, D)
-                    : Loc.F("{0} went for the {1}, but its {2} put it off", A, D, Loc.T(putOff.name)), cell, mine);
+                Report(Loc.F("{0} went for the {1}, which played dead: it lost interest", A, D), cell, mine);
                 return;
             }
             AnimalActions.Struck(defender);

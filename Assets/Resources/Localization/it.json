@@ -20377,10 +20377,6 @@
    "v": "Latte per i piccoli."
   },
   {
-   "k": "Mimicry",
-   "v": "Mimetismo"
-  },
-  {
    "k": "Miocene Climatic Optimum",
    "v": "Optimum climatico del Miocene"
   },
@@ -44365,32 +44361,12 @@
    "v": "Fa gruppo contro gli aggressori: se un altro gruppo del suo schieramento (o della sua specie, se selvatico) è adiacente, chi lo attacca subisce a sua volta un quarto dei danni che infligge (massa)."
   },
   {
-   "k": "Warning colours",
-   "v": "Colori di avvertimento"
-  },
-  {
-   "k": "Bright colours that warn it is dangerous to eat: the first predator to go for it in a turn thinks better of it (mind: insensitive predators aren't put off).",
-   "v": "Colori vivaci che avvertono che è pericoloso mangiarlo: il primo predatore che lo punta in un turno ci ripensa (mente: i predatori insensibili non si lasciano dissuadere)."
-  },
-  {
-   "k": "Passes for something else, a venomous animal, a flower or a twig: the first predator to go for it in a turn is fooled (mind).",
-   "v": "Si fa passare per qualcos'altro, un animale velenoso, un fiore o un rametto: il primo predatore che lo punta in un turno viene ingannato (mente)."
-  },
-  {
    "k": "Eyespots",
    "v": "Ocelli"
   },
   {
    "k": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
    "v": "Mostra agli aggressori ocelli o colori sorprendenti: i loro colpi infliggono il 30% di danni in meno (mente)."
-  },
-  {
-   "k": "Roar",
-   "v": "Ruggito"
-  },
-  {
-   "k": "Roars and bellows at its attackers: their blows deal 20% less damage (sound).",
-   "v": "Ruggisce e muggisce contro gli aggressori: i loro colpi infliggono il 20% di danni in meno (suono)."
   },
   {
    "k": "Silt cloud",
@@ -44401,12 +44377,12 @@
    "v": "Solleva una nube di sabbia o fango e sguscia via: quando viene attaccato fugge invece in una casella adiacente libera (una volta per turno), e la casella che lascia resta torbida fino alla fine del turno successivo. Ecolocalizzazione e senso elettrico lo trovano comunque."
   },
   {
-   "k": "{0} went for the {1}, but its {2} put it off",
-   "v": "{0} ha puntato {1}, ma ha desistito ({2})"
-  },
-  {
    "k": "the {0}: {1}",
    "v": "il {0}: {1}"
+  },
+  {
+   "k": "Mimicry",
+   "v": "Mimetismo"
   }
  ]
 }
