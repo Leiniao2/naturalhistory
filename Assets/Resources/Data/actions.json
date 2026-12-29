@@ -482,6 +482,37 @@
       "target": "self",
       "fx": "puff",
       "type": ""
+    },
+    {
+      "id": "vocal_mimicry",
+      "name": "Mimic",
+      "description": "Listens to an animal of another kind next to it, friend or foe, and copies one of its sounds: your species keeps one of its calls, songs or sound abilities it hasn't got (an alarm call, a duet, stunning clicks...) for good. Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+      "groups": [
+        "Parrot"
+      ],
+      "species": [
+        "superb_lyrebird",
+        "corvus_corax"
+      ],
+      "target": "foe",
+      "fx": "alarm",
+      "type": ""
+    },
+    {
+      "id": "colour_change",
+      "name": "Change colour",
+      "description": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps one of its colour traits it hasn't got (warning colours, mimicry, camouflage, eyespots...) for good. Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+      "groups": [
+        "Chameleon",
+        "Octopus",
+        "Cuttlefish",
+        "Squid",
+        "Flatfish"
+      ],
+      "species": [],
+      "target": "foe",
+      "fx": "camo",
+      "type": ""
     }
   ]
 }

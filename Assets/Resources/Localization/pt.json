@@ -44887,6 +44887,30 @@
   {
    "k": "Upkeep@@map filter",
    "v": "Custo"
+  },
+  {
+   "k": "Mimic",
+   "v": "Imitar"
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies one of its sounds: your species keeps one of its calls, songs or sound abilities it hasn't got (an alarm call, a duet, stunning clicks...) for good. Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "Escuta um animal de outro tipo ao seu lado, amigo ou inimigo, e imita um dos seus sons: a tua espécie fica para sempre com um dos seus chamamentos, cantos ou capacidades sonoras que não tenha (um grito de alarme, um dueto, estalidos atordoantes...). Os tordos-imitadores, as aves-lira, os papagaios e os corvos aprendem assim os sons à sua volta."
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps one of its colour traits it hasn't got (warning colours, mimicry, camouflage, eyespots...) for good. Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "Adota as cores e padrões de um animal de outro tipo ao seu lado, amigo ou inimigo: a tua espécie fica para sempre com um dos seus traços de cor que não tenha (cores de aviso, mimetismo, camuflagem, ocelos...). Os camaleões, os polvos, os chocos, as lulas e os peixes chatos mudam assim a pele."
+  },
+  {
+   "k": "No other kind of animal next to it has anything to learn",
+   "v": "Nenhum animal de outro tipo ao lado tem nada para aprender"
+  },
+  {
+   "k": "The {0} copied the {1}'s {2}: your species keeps it for good",
+   "v": "O {0} copiou o {2} do {1}: a tua espécie fica com ele para sempre"
+  },
+  {
+   "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
+   "v": "O {0} adotou o {2} do {1}: a tua espécie fica com ele para sempre"
   }
  ]
 }

@@ -48815,6 +48815,30 @@
   {
    "k": "Animals with it ({0} species)",
    "v": "拥有它的动物（{0}种）"
+  },
+  {
+   "k": "Mimic",
+   "v": "学舌"
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies one of its sounds: your species keeps one of its calls, songs or sound abilities it hasn't got (an alarm call, a duet, stunning clicks...) for good. Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "倾听身旁另一种动物（无论敌友）并模仿它的一种声音：你的物种会永久获得它有而自己没有的一种叫声、鸣唱或声音类能力（警报鸣叫、二重唱、致晕咔哒声……）。嘲鸫、琴鸟、鹦鹉和渡鸦就是这样学会周围的声音的。"
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps one of its colour traits it hasn't got (warning colours, mimicry, camouflage, eyespots...) for good. Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "模仿身旁另一种动物（无论敌友）的颜色和花纹：你的物种会永久获得它有而自己没有的一种体色特性（警戒色、拟态、伪装、眼斑……）。变色龙、章鱼、乌贼、鱿鱼和比目鱼就是这样改变体色的。"
+  },
+  {
+   "k": "No other kind of animal next to it has anything to learn",
+   "v": "身旁没有可供学习的其他种类动物"
+  },
+  {
+   "k": "The {0} copied the {1}'s {2}: your species keeps it for good",
+   "v": "{0}学会了{1}的{2}：你的物种将永久保留它"
+  },
+  {
+   "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
+   "v": "{0}模仿了{1}的{2}：你的物种将永久保留它"
   }
  ]
 }

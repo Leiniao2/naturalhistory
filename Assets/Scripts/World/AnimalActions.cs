@@ -138,7 +138,8 @@ namespace NaturalHistory.World
             if (a.id == Wallow && !Muddy(g.Cell) && !Bioworks.Bathes(g)) return Loc.T("Only in a wetland, by a river or on a lakeshore");
             if (a.Targeted && Targets(g, a).Count == 0)
                 return a.target == "line" ? Loc.T("No free way to go") : a.id == LungeFeed || a.id == BubbleNet ? Loc.T("No small prey next to it")
-                     : a.id == Engulf ? Loc.T("No smaller protist next to it") : Loc.T("No foe in reach");
+                     : a.id == Engulf ? Loc.T("No smaller protist next to it")
+                     : Imitation.Is(a.id) ? Loc.T("No other kind of animal next to it has anything to learn") : Loc.T("No foe in reach");
             if (a.id == Wallow && g.Hp >= g.MaxHp && g.PoisonTurns == 0) return Loc.T("It is unhurt");
             if (a.id == SynchronousFlash && Waiting(g).Count == 0) return Loc.T("None of its kind near it is waiting to reproduce");
             if (a.id is InsulinCloud or ArmyRaid && PreyAround(g).Count == 0) return Loc.T("No prey next to it");
@@ -186,6 +187,7 @@ namespace NaturalHistory.World
                     {
                         if (a.id == LungeFeed || a.id == BubbleNet) { if (Tiny(g, n).Count > 0) list.Add(n); continue; }
                         if (a.id == Engulf) { if (Engulfable(g, n) != null) list.Add(n); continue; }
+                        if (Imitation.Is(a.id)) { if (Imitation.Teacher(g, n, a.id) != null) list.Add(n); continue; } // any other kind, friend or foe
                         if (a.id == Tame) { if (Combat.Defender(g, n) is { Owner: null }) list.Add(n); continue; } // a wild group
                         if (a.id == BeachCharge) { if (ShorePrey(g, n) != null) list.Add(n); continue; }
                         var foe = Combat.Defender(g, n);
@@ -216,6 +218,7 @@ namespace NaturalHistory.World
             var path = new List<HexCell>();   // a dash's tiles
             int until = Turn + 1;
             ColonyGroup foe = a.id == BeachCharge ? ShorePrey(g, target) : a.id == Engulf ? Engulfable(g, target)
+                            : Imitation.Is(a.id) ? Imitation.Teacher(g, target, a.id)
                             : a.id is Stoop or Leap ? SurfaceFoe(g, target, a.id == Leap)
                             : a.target is "foe" ? Combat.Defender(g, target) : a.target == "reach" ? ReachFoe(g, target) : null;
             bool spent = false;               // the dash pays for itself
@@ -442,6 +445,17 @@ namespace NaturalHistory.World
                                             : Loc.F("The {0} engulfed the {1} (+{2} HP) and took in its {3} for good", A, Name(foe), Mathf.RoundToInt(0.5f * eaten), taken);
                     break; // (gone: nothing for the effect to point at)
                 }
+                // ---------- learning from another kind (Imitation) ----------
+                case Imitation.Mimic:
+                case Imitation.ColourChange:
+                {
+                    string learnt = Imitation.Learn(g, foe, a.id, new System.Random(Turn * 7919 ^ foe.GetHashCode()));
+                    hit.Add(foe);
+                    message = a.id == Imitation.Mimic
+                        ? Loc.F("The {0} copied the {1}'s {2}: your species keeps it for good", A, Name(foe), learnt)
+                        : Loc.F("The {0} took on the {1}'s {2}: your species keeps it for good", A, Name(foe), learnt);
+                    break;
+                }
                 case ToxicystVolley:
                     PoisonT(foe);
                     HoldT(foe);
@@ -619,6 +633,7 @@ namespace NaturalHistory.World
                 bool worth = a.id switch
                 {
                     LungeFeed or BubbleNet or BeachCharge or Engulf => true,
+                    Imitation.Mimic or Imitation.ColourChange => g.Owner != null, // only a player's species keeps what it learns
                     Tame => true,                       // Blocker has checked the EP
                     SynchronousFlash => true,
                     Stoop or Leap => rng.NextDouble() < 0.5,

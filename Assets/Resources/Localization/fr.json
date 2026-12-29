@@ -45331,6 +45331,30 @@
   {
    "k": "Food@@map filter",
    "v": "Vivres"
+  },
+  {
+   "k": "Mimic",
+   "v": "Imiter"
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies one of its sounds: your species keeps one of its calls, songs or sound abilities it hasn't got (an alarm call, a duet, stunning clicks...) for good. Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "Écoute un animal d'une autre espèce à côté de lui, ami ou ennemi, et imite l'un de ses sons : ton espèce garde pour de bon l'un de ses cris, chants ou capacités sonores qu'elle n'a pas (un cri d'alarme, un duo, des clics étourdissants...). Les moqueurs, les oiseaux-lyres, les perroquets et les grands corbeaux apprennent ainsi les sons qui les entourent."
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps one of its colour traits it hasn't got (warning colours, mimicry, camouflage, eyespots...) for good. Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "Prend les couleurs et les motifs d'un animal d'une autre espèce à côté de lui, ami ou ennemi : ton espèce garde pour de bon l'un de ses traits de couleur qu'elle n'a pas (couleurs d'avertissement, mimétisme, camouflage, ocelles...). Les caméléons, les pieuvres, les seiches, les calmars et les poissons plats changent ainsi de peau."
+  },
+  {
+   "k": "No other kind of animal next to it has anything to learn",
+   "v": "Aucun animal d'une autre espèce à côté n'a rien à apprendre"
+  },
+  {
+   "k": "The {0} copied the {1}'s {2}: your species keeps it for good",
+   "v": "Le {0} a imité le {2} du {1} : ton espèce le garde pour de bon"
+  },
+  {
+   "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
+   "v": "Le {0} a pris le {2} du {1} : ton espèce le garde pour de bon"
   }
  ]
 }

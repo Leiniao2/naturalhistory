@@ -48655,6 +48655,30 @@
   {
    "k": "Terrain",
    "v": "地形"
+  },
+  {
+   "k": "Mimic",
+   "v": "ものまね"
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies one of its sounds: your species keeps one of its calls, songs or sound abilities it hasn't got (an alarm call, a duet, stunning clicks...) for good. Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "隣にいる別の種類の動物（敵味方を問わず）の声を聞き、その音を一つまねる：あなたの種は、相手が持ち自分にはない鳴き声・さえずり・音の能力（警戒声、デュエット、気絶させるクリック音など）を一つ永久に得る。マネシツグミ、コトドリ、オウム、ワタリガラスはこうして周りの音を覚える。"
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps one of its colour traits it hasn't got (warning colours, mimicry, camouflage, eyespots...) for good. Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "隣にいる別の種類の動物（敵味方を問わず）の色と模様を身にまとう：あなたの種は、相手が持ち自分にはない体色の特性（警告色、擬態、カモフラージュ、眼状紋など）を一つ永久に得る。カメレオン、タコ、コウイカ、イカ、カレイはこうして皮膚の色を変える。"
+  },
+  {
+   "k": "No other kind of animal next to it has anything to learn",
+   "v": "隣に学べるものを持つ別の種類の動物がいない"
+  },
+  {
+   "k": "The {0} copied the {1}'s {2}: your species keeps it for good",
+   "v": "{0}が{1}の{2}をまねた：あなたの種はそれを永久に保つ"
+  },
+  {
+   "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
+   "v": "{0}が{1}の{2}を身にまとった：あなたの種はそれを永久に保つ"
   }
  ]
 }

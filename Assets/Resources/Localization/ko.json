@@ -48615,6 +48615,30 @@
   {
    "k": "Terrain",
    "v": "지형"
+  },
+  {
+   "k": "Mimic",
+   "v": "흉내"
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies one of its sounds: your species keeps one of its calls, songs or sound abilities it hasn't got (an alarm call, a duet, stunning clicks...) for good. Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "옆에 있는 다른 종류의 동물(적이든 아군이든)의 소리를 듣고 하나를 흉내 낸다: 당신의 종은 상대에게 있고 자신에게 없는 울음소리, 노래 또는 소리 능력(경고음, 이중창, 기절시키는 딸깍 소리 등) 하나를 영구히 얻는다. 흉내지빠귀, 금조, 앵무새, 큰까마귀가 이렇게 주변 소리를 배운다."
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps one of its colour traits it hasn't got (warning colours, mimicry, camouflage, eyespots...) for good. Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "옆에 있는 다른 종류의 동물(적이든 아군이든)의 색과 무늬를 따라 한다: 당신의 종은 상대에게 있고 자신에게 없는 체색 특성(경고색, 의태, 위장, 눈알무늬 등) 하나를 영구히 얻는다. 카멜레온, 문어, 갑오징어, 오징어, 가자미가 이렇게 피부색을 바꾼다."
+  },
+  {
+   "k": "No other kind of animal next to it has anything to learn",
+   "v": "옆에 배울 것이 있는 다른 종류의 동물이 없다"
+  },
+  {
+   "k": "The {0} copied the {1}'s {2}: your species keeps it for good",
+   "v": "{0}이(가) {1}의 {2}을(를) 흉내 냈다: 당신의 종이 이를 영구히 유지한다"
+  },
+  {
+   "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
+   "v": "{0}이(가) {1}의 {2}을(를) 따라 했다: 당신의 종이 이를 영구히 유지한다"
   }
  ]
 }

@@ -48619,6 +48619,30 @@
   {
    "k": "Upkeep@@map filter",
    "v": "Расход"
+  },
+  {
+   "k": "Mimic",
+   "v": "Подражать"
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies one of its sounds: your species keeps one of its calls, songs or sound abilities it hasn't got (an alarm call, a duet, stunning clicks...) for good. Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "Слушает животное другого вида рядом с собой, друга или врага, и подражает одному из его звуков: твой вид навсегда получает один из его криков, песен или звуковых умений, которых у него нет (сигнал тревоги, дуэт, оглушающие щелчки...). Пересмешники, лирохвосты, попугаи и вороны так перенимают окружающие звуки."
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps one of its colour traits it hasn't got (warning colours, mimicry, camouflage, eyespots...) for good. Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "Принимает окраску и узор животного другого вида рядом с собой, друга или врага: твой вид навсегда получает одну из его окрасок, которой у него нет (предостерегающую окраску, мимикрию, маскировку, глазчатые пятна...). Хамелеоны, осьминоги, каракатицы, кальмары и камбалы так меняют цвет кожи."
+  },
+  {
+   "k": "No other kind of animal next to it has anything to learn",
+   "v": "Рядом нет животного другого вида, у которого можно чему-то научиться"
+  },
+  {
+   "k": "The {0} copied the {1}'s {2}: your species keeps it for good",
+   "v": "{0} перенял у {1}: {2} — твой вид сохраняет это навсегда"
+  },
+  {
+   "k": "The {0} took on the {1}'s {2}: your species keeps it for good",
+   "v": "{0} перенял окраску у {1}: {2} — твой вид сохраняет это навсегда"
   }
  ]
 }
