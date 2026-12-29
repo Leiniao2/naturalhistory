@@ -23,7 +23,9 @@ namespace NaturalHistory.World
         private static bool hooked;
         private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> drawn = new();
         private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> iconDrawn = new();
+        private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> labelDrawn = new();
         private const float IconSize = 0.37f; // half the icon's width, of the cell size
+        private const float LabelHeight = 0.42f; // of a line of numbers (MapGlyphs), of the cell size
         private static readonly List<HexCell> stale = new();
         private static readonly List<Vector3> verts  = new();
         private static readonly List<Color>   cols   = new();
@@ -67,39 +69,39 @@ namespace NaturalHistory.World
                 }
                 Fill(cell, cellSize, color, d.mesh);
             }
-            foreach (var (cell, icon) in MapLens.Icons)
+            foreach (var (cell, shown) in MapLens.Icons)
             {
                 if (cell == null) continue;
-                if (!iconDrawn.TryGetValue(cell, out var d) || d.go == null)
-                {
-                    d.mesh = new Mesh { name = "MapLensIcon" };
-                    d.go = new GameObject("MapLensIcon");
-                    d.go.transform.SetParent(cell.transform, false);
-                    d.go.AddComponent<MeshFilter>().sharedMesh = d.mesh;
-                    var mr = d.go.AddComponent<MeshRenderer>();
-                    mr.sharedMaterial = StatusIcons.OnGround;
-                    mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    mr.receiveShadows = false;
-                    d.go.AddComponent<DestroyMeshWithObject>();
-                    iconDrawn[cell] = d;
-                }
-                float r = cellSize * IconSize;
+                var d = MeshOf(iconDrawn, cell, "MapLensIcon", StatusIcons.OnGround);
                 float apothem = cellSize * TileRadius * Inset * 0.8660254f;
-                var at = Point(cell, 0, 0f, Vector2.zero, 0f, apothem) + Vector3.up * 0.02f;
+                float r = cellSize * IconSize * (shown.Length > 1 ? 0.85f : 1f);
                 verts.Clear(); uvs.Clear(); cols.Clear(); tris.Clear();
-                StatusIcons.AddQuad(verts, uvs, cols, tris, at, Vector3.right * r, Vector3.forward * r, icon); // lying on the tile, north up
-                d.mesh.Clear();
-                d.mesh.SetVertices(verts); d.mesh.SetUVs(0, uvs); d.mesh.SetColors(cols); d.mesh.SetTriangles(tris, 0);
-                d.mesh.RecalculateBounds();
+                for (int i = 0; i < shown.Length; i++) // side by side, centred
+                {
+                    var at = Point(cell, 0, 0f, new Vector2((i - (shown.Length - 1) * 0.5f) * 2f * r, 0f), 0f, apothem) + Vector3.up * 0.02f;
+                    StatusIcons.AddQuad(verts, uvs, cols, tris, at, Vector3.right * r, Vector3.forward * r, shown[i]); // lying on the tile, north up
+                }
+                Apply(d.mesh);
             }
-            stale.Clear();
-            foreach (var (cell, d) in iconDrawn)
-                if (cell == null || d.go == null || !MapLens.Icons.ContainsKey(cell)) stale.Add(cell);
-            foreach (var cell in stale)
+            foreach (var (cell, label) in MapLens.Labels)
             {
-                if (iconDrawn[cell].go != null) Object.Destroy(iconDrawn[cell].go);
-                iconDrawn.Remove(cell);
+                if (cell == null) continue;
+                var d = MeshOf(labelDrawn, cell, "MapLensLabel", MapGlyphs.OnGround);
+                float apothem = cellSize * TileRadius * Inset * 0.8660254f;
+                float h = cellSize * LabelHeight;
+                verts.Clear(); uvs.Clear(); cols.Clear(); tris.Clear();
+                var ep = MapGlyphs.Line(label.ep, false, MapGlyphs.Dna);
+                if (label.healPercent > 0)
+                {
+                    var hp = MapGlyphs.Line(label.healPercent, true, MapGlyphs.Heart);
+                    AddLabelLine(cell, apothem, h, h * 0.55f, ep);
+                    AddLabelLine(cell, apothem, h, -h * 0.55f, hp);
+                }
+                else AddLabelLine(cell, apothem, h, 0f, ep);
+                Apply(d.mesh);
             }
+            Sweep(labelDrawn, MapLens.Labels.ContainsKey);
+            Sweep(iconDrawn, MapLens.Icons.ContainsKey);
             stale.Clear();
             foreach (var (cell, d) in drawn)
                 if (cell == null || d.go == null || !MapLens.Colors.ContainsKey(cell)) stale.Add(cell);
@@ -110,12 +112,59 @@ namespace NaturalHistory.World
             }
         }
 
+        // The tile's mesh in `set` (made, as a child of the cell, if it has none), drawn with `mat`
+        private static (GameObject go, Mesh mesh) MeshOf(Dictionary<HexCell, (GameObject go, Mesh mesh)> set, HexCell cell, string name, Material mat)
+        {
+            if (set.TryGetValue(cell, out var d) && d.go != null) return d;
+            d.mesh = new Mesh { name = name };
+            d.go = new GameObject(name);
+            d.go.transform.SetParent(cell.transform, false);
+            d.go.AddComponent<MeshFilter>().sharedMesh = d.mesh;
+            var mr = d.go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+            d.go.AddComponent<DestroyMeshWithObject>();
+            return set[cell] = d;
+        }
+
+        // The scratch lists, into `mesh`
+        private static void Apply(Mesh mesh)
+        {
+            mesh.Clear();
+            mesh.SetVertices(verts); mesh.SetUVs(0, uvs); mesh.SetColors(cols); mesh.SetTriangles(tris, 0);
+            mesh.RecalculateBounds();
+        }
+
+        // Removes the meshes of tiles that `keep` no longer has
+        private static void Sweep(Dictionary<HexCell, (GameObject go, Mesh mesh)> set, System.Func<HexCell, bool> keep)
+        {
+            stale.Clear();
+            foreach (var (cell, d) in set)
+                if (cell == null || d.go == null || !keep(cell)) stale.Add(cell);
+            foreach (var cell in stale)
+            {
+                if (set[cell].go != null) Object.Destroy(set[cell].go);
+                set.Remove(cell);
+            }
+            stale.Clear();
+        }
+
+        // One line of numbers `dz` north of the tile's middle, lying on the tile, north up
+        private static void AddLabelLine(HexCell cell, float apothem, float h, float dz, List<int> glyphs)
+        {
+            var at = Point(cell, 0, 0f, new Vector2(0f, dz), 0f, apothem) + Vector3.up * 0.02f;
+            MapGlyphs.AddLine(verts, uvs, cols, tris, at, Vector3.right * h, Vector3.forward * h, glyphs);
+        }
+
         public static void Clear()
         {
             foreach (var d in drawn.Values) if (d.go != null) Object.Destroy(d.go);
             drawn.Clear();
             foreach (var d in iconDrawn.Values) if (d.go != null) Object.Destroy(d.go);
             iconDrawn.Clear();
+            foreach (var d in labelDrawn.Values) if (d.go != null) Object.Destroy(d.go);
+            labelDrawn.Clear();
         }
 
         // A fan from the centre: the flat middle, then out over the sloping rim to the edge

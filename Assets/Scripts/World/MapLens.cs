@@ -12,12 +12,14 @@ namespace NaturalHistory.World
     // tiles of the layer in view by one question, on the map (MapLensOverlay) and the minimap alike.
     //   Terrain    the ground of each tile
     //   Landform   the landforms a habitat center's range counts for its EP (HabitatCenter.LandformsOf)
-    //   Center     where a habitat center can be founded, brighter for more EP (TerritoryManager.FoundBlocker)
-    //   Upkeep     the selected animal's upkeep on each tile (Upkeep.At), a face on each (StatusIcons)
-    //   Food       where the selected animal finds food, and where it would starve (Diets.StarvingAt), a leaf on each
+    //   Center     where a habitat center can be founded, brighter for more EP, with the EP and the HP
+    //              share it would heal a turn written on each tile (TerritoryManager.FoundBlocker)
+    //   Survive    what the selected animal would get on each tile it can go to, as the move badge shows it:
+    //              a leaf for whether it finds food there (Diets.StarvingAt), a face for its upkeep (Upkeep.At).
+    //              Only while one of your animals is selected, and on by default then
     //   Tasks      where the selected animal can get on with the tasks of the items it can acquire next
     //              (Progression.TreeTasks.Spots), a colour for each item
-    public enum Lens { None, Terrain, Landform, Center, Upkeep, Food, Tasks }
+    public enum Lens { None, Terrain, Landform, Center, Survive, Tasks }
 
     public static class MapLens
     {
@@ -35,7 +37,10 @@ namespace NaturalHistory.World
         }
 
         // Whether the lens is about one animal: it shows nothing until one of yours is selected
-        public static bool NeedsAnimal => Current is Lens.Upkeep or Lens.Food or Lens.Tasks;
+        public static bool NeedsAnimal => Current is Lens.Survive or Lens.Tasks;
+
+        // Whether one of your animals is selected: the Survive filter is offered only then
+        public static bool HasAnimal => Selected != null;
 
         // One line of the legend under the minimap
         public readonly struct Key
@@ -49,25 +54,43 @@ namespace NaturalHistory.World
         // Each tile's colour (none: left as it is), and the legend for them, worked out together
         public static IReadOnlyDictionary<HexCell, Color> Colors => colors;
         public static IReadOnlyList<Key> Legend => legend;
-        public static IReadOnlyDictionary<HexCell, StatusIcon> Icons => icons; // a status icon on the tile (Food, Upkeep)
+        public static IReadOnlyDictionary<HexCell, StatusIcon[]> Icons => icons; // the status icons on the tile (Survive: food, then upkeep)
+        public static IReadOnlyDictionary<HexCell, CenterLabel> Labels => labels; // what a habitat center founded there would give (Center)
         public static string Note { get; private set; } // a line under the legend (e.g. "Select one of your animals"), or null
         private static readonly Dictionary<HexCell, Color> colors = new();
         private static readonly List<Key> legend = new();
-        private static readonly Dictionary<HexCell, StatusIcon> icons = new();
+        private static readonly Dictionary<HexCell, StatusIcon[]> icons = new();
+        private static readonly Dictionary<HexCell, CenterLabel> labels = new();
+
+        // The numbers written on a tile that can take a habitat center: its EP a turn, and the share of
+        // their HP its resting animals heal a turn (whole percent; 0 where no plant grows in its range)
+        public readonly struct CenterLabel
+        {
+            public readonly int ep, healPercent;
+            public CenterLabel(int ep, int healPercent) { this.ep = ep; this.healPercent = healPercent; }
+        }
 
         private static ColonyGroup shownGroup;
         private static HexCell shownCell;
         private static int shownTurn = -1;
         private static MapLayer shownLayer;
-        private static bool hooked;
+        private static bool hooked, hadAnimal;
 
         // Called every frame (GameMenus via MiniMap): works the colours out again when what they
         // depend on has changed
         public static void Update()
         {
+            var group = Selected;
+            if ((group != null) != hadAnimal)
+            {
+                // an animal of yours is selected or not any more: Survive comes on with the first, goes with the last
+                hadAnimal = group != null;
+                if (hadAnimal && Current == Lens.None) { Set(Lens.Survive); return; }
+                if (!hadAnimal && Current == Lens.Survive) { Set(Lens.None); return; }
+                Refresh(); // the button
+            }
             if (Current == Lens.None) return;
             Hook();
-            var group = Selected;
             int turn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
             if (group == shownGroup && group?.Cell == shownCell && turn == shownTurn && UnderView.Layer == shownLayer) return;
             Refresh();
@@ -96,6 +119,7 @@ namespace NaturalHistory.World
             colors.Clear();
             legend.Clear();
             icons.Clear();
+            labels.Clear();
             Note = null;
             shownGroup = Selected;
             shownCell  = shownGroup?.Cell;
@@ -109,8 +133,7 @@ namespace NaturalHistory.World
                     case Lens.Terrain:  Terrain(grid); break;
                     case Lens.Landform: Landforms(grid); break;
                     case Lens.Center:   Centers(grid); break;
-                    case Lens.Upkeep:   Upkeeps(grid); break;
-                    case Lens.Food:     Food(grid); break;
+                    case Lens.Survive:  Survive(grid); break;
                     case Lens.Tasks:    Tasks(grid); break;
                 }
             }
@@ -226,25 +249,32 @@ namespace NaturalHistory.World
                 var core = new List<HexCell> { cell };
                 core.AddRange(grid.GetNeighbors(cell));
                 int ep = HabitatCenter.PointsFor(HabitatCenter.LandformsOf(core).Count);
+                labels[cell] = new CenterLabel(ep, Mathf.RoundToInt(HabitatCenter.HealFor(HabitatCenter.PlantsOf(core)) * 100f));
                 points[cell] = ep;
                 best = Mathf.Max(best, ep);
             }
             foreach (var (cell, ep) in points)
                 colors[cell] = Color.Lerp(CanFound * 0.45f, CanFound, (ep - 1f) / Mathf.Max(1, best - 1));
             legend.Add(new Key(CanFound, Loc.F("Can found a habitat center (brighter: more EP, up to {0} a turn)", best)));
+            legend.Add(new Key(Color.white, Loc.T("EP a turn, by the landforms in its range"), StatusIcon.Dna));
+            legend.Add(new Key(Color.white, Loc.T("HP its resting animals heal a turn, by the plant species in its range"), StatusIcon.Heart));
             if (anyClose) legend.Add(new Key(TooClose, Loc.F("Within {0} tiles of a habitat center", TerritoryManager.MinCenterGap)));
             if (anyBlocked) legend.Add(new Key(Blocked, Loc.T(mountains ? "Not on a biowork" : "Not on a mountain or a biowork")));
             if (group == null) Note = Loc.T("Select one of your animals to see only the tiles it can reach");
         }
 
-        // ---------- Upkeep ----------
+        // ---------- Survive ----------
 
         // the faces' colours (StatusIcons): none, half, the full upkeep
         private static readonly Color Free = new(1f, 0.84f, 0.22f);
         private static readonly Color Half = new(0.98f, 0.52f, 0.18f);
         private static readonly Color Full = new(0.2f, 0.2f, 0.2f);
+        private static readonly Color Fed     = new(0.30f, 0.85f, 0.35f);
+        private static readonly Color Starves = new(0.55f, 0.55f, 0.55f);
 
-        private static void Upkeeps(HexGrid grid)
+        // Each tile the animal can go to gets what the move badge would show for it (MovePathView): a
+        // leaf for the food and a face for the upkeep. The wash is the food's: green, or grey where it starves
+        private static void Survive(HexGrid grid)
         {
             var group = Selected;
             if (group == null) { Note = Loc.T("Select one of your animals"); return; }
@@ -253,39 +283,56 @@ namespace NaturalHistory.World
             foreach (var cell in Explored(grid))
             {
                 if (cell != group.Cell && !group.CanEnter(cell)) continue;
+                bool starves = Diets.StarvingAt(group, cell);
+                var leaf = StatusIcons.Food(!starves);
                 var face = StatusIcons.Upkeep(group, cell);
                 if (face == StatusIcon.UpkeepHalf) half = Upkeep.ExactAt(group, cell);
-                icons[cell] = face;
-                colors[cell] = face switch { StatusIcon.UpkeepFree => Free, StatusIcon.UpkeepHalf => Half, _ => Full };
+                icons[cell] = new[] { leaf, face };
+                colors[cell] = starves ? Starves : Fed;
+                shown.Add(leaf);
                 shown.Add(face);
             }
+            if (shown.Contains(StatusIcon.FoodYes)) legend.Add(new Key(Fed, Loc.T("Food here"), StatusIcon.FoodYes));
+            if (shown.Contains(StatusIcon.FoodNo)) legend.Add(new Key(Starves, Loc.F("No food: it starves (−{0}% HP a turn)", Mathf.RoundToInt(Diets.StarveLoss * 100f)), StatusIcon.FoodNo));
             if (shown.Contains(StatusIcon.UpkeepFree)) legend.Add(new Key(Free, Loc.T("No upkeep here"), StatusIcon.UpkeepFree));
             if (shown.Contains(StatusIcon.UpkeepHalf)) legend.Add(new Key(Half, Loc.F("Half upkeep: {0} EP a turn", Upkeep.Text(half)), StatusIcon.UpkeepHalf));
             if (shown.Contains(StatusIcon.UpkeepFull)) legend.Add(new Key(Full, Loc.F("Full upkeep: {0} EP a turn", Upkeep.Text(full)), StatusIcon.UpkeepFull));
             Note = Loc.F("{0}: where it can go", Loc.T(group.Definition.commonName ?? group.Definition.id));
         }
 
-        // ---------- Food ----------
+        // ---------- Tasks ----------
 
-        private static readonly Color Fed     = new(0.30f, 0.85f, 0.35f);
-        private static readonly Color Starves = new(0.55f, 0.55f, 0.55f);
+        // a colour for each item, as many items as there are colours
+        private static readonly Color[] TaskColors =
+        {
+            new(0.95f, 0.75f, 0.20f), new(0.35f, 0.75f, 0.95f), new(0.90f, 0.40f, 0.70f), new(0.45f, 0.85f, 0.45f),
+            new(0.95f, 0.50f, 0.25f), new(0.65f, 0.55f, 0.95f), new(0.30f, 0.85f, 0.80f), new(0.85f, 0.85f, 0.85f),
+        };
 
-        private static void Food(HexGrid grid)
+        private static void Tasks(HexGrid grid)
         {
             var group = Selected;
             if (group == null) { Note = Loc.T("Select one of your animals"); return; }
-            bool anyFed = false, anyStarves = false;
-            foreach (var cell in Explored(grid))
+            var spots = Progression.TreeTasks.Spots(group);
+            var cells = Explored(grid).Where(c => c == group.Cell || group.CanEnter(c)).ToList();
+            int shown = 0;
+            foreach (var (node, where) in spots)
             {
-                if (cell != group.Cell && !group.CanEnter(cell)) continue;
-                bool starves = Diets.StarvingAt(group, cell);
-                colors[cell] = starves ? Starves : Fed;
-                icons[cell] = StatusIcons.Food(!starves);
-                if (starves) anyStarves = true; else anyFed = true;
+                if (shown >= TaskColors.Length) break;
+                var color = TaskColors[shown];
+                bool any = false;
+                foreach (var cell in cells)
+                {
+                    if (colors.ContainsKey(cell) || !where(cell)) continue;
+                    colors[cell] = color;
+                    any = true;
+                }
+                if (!any) continue;
+                legend.Add(new Key(color, Loc.T(node.displayName) + ": " + Progression.TreeTasks.Goal(node, group.Definition, group.Owner.Index)));
+                shown++;
             }
-            if (anyFed) legend.Add(new Key(Fed, Loc.T("Food here"), StatusIcon.FoodYes));
-            if (anyStarves) legend.Add(new Key(Starves, Loc.F("No food: it starves (−{0}% HP a turn)", Mathf.RoundToInt(Diets.StarveLoss * 100f)), StatusIcon.FoodNo));
-            Note = Loc.F("{0}: where it can go", Loc.T(group.Definition.commonName ?? group.Definition.id));
+            Note = shown == 0 ? Loc.T("No item it can acquire next asks for a particular place")
+                              : Loc.F("{0}: where it can get on with its next items", Loc.T(group.Definition.commonName ?? group.Definition.id));
         }
 
         // ---------- Tasks ----------

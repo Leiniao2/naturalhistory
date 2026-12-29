@@ -48875,6 +48875,18 @@
   {
    "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
    "v": "在本格或相邻格取食它会吃的钙质坚硬的植物，或攻击、吃掉钙质甲壳的动物"
+  },
+  {
+   "k": "Survive",
+   "v": "生存"
+  },
+  {
+   "k": "EP a turn, by the landforms in its range",
+   "v": "每回合 EP，由范围内的地貌决定"
+  },
+  {
+   "k": "HP its resting animals heal a turn, by the plant species in its range",
+   "v": "休息中的动物每回合恢复的生命，由范围内的植物种类决定"
   }
  ]
 }

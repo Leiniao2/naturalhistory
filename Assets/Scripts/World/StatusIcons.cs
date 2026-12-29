@@ -9,7 +9,9 @@ namespace NaturalHistory.World
     // angry one for the full upkeep. The move badge shows them for the tile pointed at (MovePathView),
     // the Food and Upkeep filters for every tile (MapLens), and the filters' legends as pictures.
     // They come from one atlas, Resources/UI/Icons/status_atlas.png: the leaves on top, the faces below.
-    public enum StatusIcon { FoodYes, FoodNo, UpkeepFree, UpkeepHalf, UpkeepFull }
+    // Dna and Heart (EP, HP) are only in the filters' legends and on the Center filter's tiles (MapGlyphs): they are
+    // not in the status atlas
+    public enum StatusIcon { FoodYes, FoodNo, UpkeepFree, UpkeepHalf, UpkeepFull, Dna, Heart }
 
     public static class StatusIcons
     {
@@ -28,6 +30,8 @@ namespace NaturalHistory.World
                 StatusIcon.FoodNo     => "food_no",
                 StatusIcon.UpkeepFree => "upkeep_free",
                 StatusIcon.UpkeepHalf => "upkeep_half",
+                StatusIcon.Dna        => "dna",
+                StatusIcon.Heart      => "hp",
                 _                     => "upkeep_full",
             });
         }

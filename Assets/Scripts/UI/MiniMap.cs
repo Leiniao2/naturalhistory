@@ -78,7 +78,7 @@ namespace NaturalHistory.UI
         private static readonly (string, Lens)[] LensButtons =
         {
             ("lens-terrain", Lens.Terrain), ("lens-landform", Lens.Landform), ("lens-center", Lens.Center),
-            ("lens-upkeep", Lens.Upkeep), ("lens-food", Lens.Food), ("lens-tasks", Lens.Tasks),
+            ("lens-survive", Lens.Survive), ("lens-tasks", Lens.Tasks),
         };
         private readonly Dictionary<Lens, Button> lensButtons = new();
         private readonly VisualElement legend;
@@ -87,6 +87,8 @@ namespace NaturalHistory.UI
         {
             dirty = true;
             foreach (var (lens, button) in lensButtons) button.EnableInClassList("selected", lens == MapLens.Current);
+            if (lensButtons.TryGetValue(Lens.Survive, out var survive))
+                survive.style.display = MapLens.HasAnimal ? DisplayStyle.Flex : DisplayStyle.None; // only with one of your animals selected
             if (legend == null) return;
             legend.Clear();
             legend.EnableInClassList("hidden", MapLens.Current == Lens.None);

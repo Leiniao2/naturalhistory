@@ -20,8 +20,10 @@ namespace NaturalHistory.UI
     //                           the camera `height` above the target looking down at `pitch` degrees from
     //                           `yaw` (0 = north); ui 1 = the screen with the HUD (the window's size), 0 =
     //                           the map alone rendered at w×h (e.g. 3840×1240 for the library hero)
-    //   lens <Terrain|Landform|Center|Upkeep|Food|None>   a map filter (MapLens)
+    //   lens <Terrain|Landform|Center|Survive|Tasks|None>   a map filter (MapLens)
     //   select                  your first animal selected
+    //   layer <Under|Surface|Sky>   the map layer on show (UnderView)
+    //   safari                  Safari Mode: every wild animal placed, no fog of war
     //   wait <frames>
     // A target is "home" (your start tile), "c,r" (column, row) or "center". Each command's result
     // goes to <dir>/log.txt, then "done".
@@ -68,7 +70,7 @@ namespace NaturalHistory.UI
                     {
                         case "new":
                             NewGame(menus, a[1], a.Length > 2 ? int.Parse(a[2]) : PlayerManager.DefaultPlayerCount);
-                            step = Frames(Settle);
+                            step = Ready(menus);
                             result = $"new {a[1]}: turn {TurnManager.Instance?.CurrentTurn}";
                             break;
                         case "spawn":
@@ -92,6 +94,16 @@ namespace NaturalHistory.UI
                             step = Frames(10);
                             result = $"select {mine?.Definition.id}";
                             break;
+                        case "layer":
+                            UnderView.Set((MapLayer)System.Enum.Parse(typeof(MapLayer), a[1], true));
+                            step = Frames(Settle);
+                            result = line;
+                            break;
+                        case "safari":
+                            SpeciesColonies.Instance.SetSafariMode(true);
+                            step = Frames(Settle);
+                            result = line;
+                            break;
                         case "wait":
                             step = Frames(int.Parse(a[1]));
                             result = line;
@@ -110,6 +122,22 @@ namespace NaturalHistory.UI
         }
 
         private static IEnumerator Frames(int n) { for (int i = 0; i < n; i++) yield return null; }
+
+        // A game started in a later period passes into it behind the new period's loading screen
+        // (HexGrid.NewPeriodScreen), which waits for Continue: pressed here once it is ready
+        private static IEnumerator Ready(GameMenus menus)
+        {
+            var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            for (int i = 0; i < Settle; i++) yield return null;
+            if (!(typeof(GameMenus).GetField("loading", flags)?.GetValue(menus) is LoadingScreen loading)) yield break;
+            var waiting = typeof(LoadingScreen).GetField("waiting", flags);
+            for (int i = 0; i < 3600 && loading.IsOpen; i++)
+            {
+                if ((bool)waiting.GetValue(loading)) waiting.SetValue(loading, false);
+                yield return null;
+            }
+            for (int i = 0; i < Settle; i++) yield return null;
+        }
 
         private static PlayersPanel Panel(GameMenus menus) =>
             typeof(GameMenus).GetField("playersPanel", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(menus) as PlayersPanel;
@@ -209,7 +237,7 @@ namespace NaturalHistory.UI
             }
             int w = int.Parse(a[2]), h = int.Parse(a[3]);
             var cam = Camera.main;
-            var rt = new RenderTexture(w, h, 24) { antiAliasing = 8 };
+            var rt = new RenderTexture(w, h, 24) { antiAliasing = 4 }; // the pipeline's MSAA: other counts render magenta
             var old = cam.targetTexture;
             cam.targetTexture = rt;
             cam.Render();
