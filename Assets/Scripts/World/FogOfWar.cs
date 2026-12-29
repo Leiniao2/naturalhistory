@@ -111,6 +111,20 @@ namespace NaturalHistory.World
         public static float ExploredShare() => ExploredShare(PlayerManager.Instance?.Human);
 
         // ... for any player: the human's from the fog, a computer player's from what it has explored
+        // ... in one layer's sight only (the Players panel shows Whole Earth layer by layer)
+        public static float ExploredShare(Player player, MapLayer layer)
+        {
+            var f = Instance;
+            if (f == null || player == null) return 0f;
+            bool[][,] maps = player.IsHuman ? (f.active ? f.explored : null) : f.rivals.TryGetValue(player.Index, out var m) ? m : null;
+            if (maps == null) return 0f;
+            var map = maps[Sight(layer)];
+            int seen = 0, all = 0;
+            for (int r = 0; r < f.height; r++)
+            for (int q = 0; q < f.width; q++) { all++; if (map[q, r]) seen++; }
+            return all > 0 ? (float)seen / all : 0f;
+        }
+
         public static float ExploredShare(Player player)
         {
             var f = Instance;

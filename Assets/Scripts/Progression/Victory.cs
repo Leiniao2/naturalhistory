@@ -169,6 +169,29 @@ namespace NaturalHistory.Progression
         public static bool HasWisdom(Player p) =>
             p != null && EvolutionManager.Instance != null && EvolutionData.To(IntelligenceSpecies).Any(l => EvolutionManager.Instance.HasEvolved(l, p.Index));
 
+        // The way to Supreme Wisdom, protist to human: twelve animals along the line to Homo sapiens,
+        // each an ancestor of the next in the evolution tree
+        public static readonly string[] WisdomSteps =
+        {
+            "choanoflagellate", "pikaia", "haikouichthys", "entelognathus_primordialis", "tiktaalik_roseae", "ichthyostega",
+            "archaeothyris_florensis", "procynosuchus_delaharpeae", "morganucodon_watsoni", "purgatorius_unio",
+            "australopithecus_afarensis", IntelligenceSpecies,
+        };
+
+        // How many of the steps `p` has reached: the furthest step any of its animals is, or descends
+        // from, and every step before it with it (an animal past a step stands on all the earlier ones)
+        public static int WisdomStepsReached(Player p)
+        {
+            if (p == null) return 0;
+            if (HasWisdom(p)) return WisdomSteps.Length;
+            var evolution = EvolutionManager.Instance;
+            if (evolution == null) return 0;
+            var species = evolution.CopiesOf(p).Select(c => c.species).Where(s => s != null).ToHashSet();
+            for (int i = WisdomSteps.Length - 1; i >= 0; i--)
+                if (species.Contains(WisdomSteps[i]) || species.Overlaps(StarterChoices.DescendantsOf(WisdomSteps[i]))) return i + 1;
+            return 0;
+        }
+
         // Every other player's cradle in p's hands (and there is someone else)
         public static bool HasDominion(Player p)
         {
@@ -374,11 +397,19 @@ namespace NaturalHistory.Progression
         {
             var lines = new List<string>();
             if (p == null) return lines;
-            lines.Add(Loc.F("{0}: evolve Homo sapiens", Name(VictoryKind.Wisdom)) + (HasWisdom(p) ? " · " + Loc.T("done") : ""));
+            int steps = WisdomStepsReached(p);
+            lines.Add(Loc.F("{0}: evolve Homo sapiens", Name(VictoryKind.Wisdom)) + (HasWisdom(p) ? " · " + Loc.T("done") : $" ({steps}/{WisdomSteps.Length})"));
+            // the twelve steps, ✓ those reached, six to a line
+            var marks = WisdomSteps.Select((id, i) => (i < steps ? "✓ " : "○ ") + Loc.T(GameDataLoader.GetSpecies(id)?.commonName ?? id)).ToList();
+            lines.Add("    " + string.Join(" › ", marks.Take(6)));
+            lines.Add("    " + string.Join(" › ", marks.Skip(6)));
             var rivals = Rivals(p);
             lines.Add(Loc.F("{0}: hold every rival's cradle ({1} of {2})", Name(VictoryKind.Dominion), rivals.Count(o => CradleHolder(o) == p), rivals.Count));
             lines.Add(Loc.F("{0}: bring about {1} biological wonders ({2} so far)", Name(VictoryKind.Wonders), WondersToWin, WonderCount(p)));
             lines.Add(Loc.F("{0}: explore every tile in every layer ({1}% so far)", Name(VictoryKind.Panorama), Mathf.FloorToInt(ExploredShare(p) * 100f)));
+            // layer by layer
+            int Pct(MapLayer layer) => Mathf.FloorToInt(FogOfWar.ExploredShare(p, layer) * 100f);
+            lines.Add($"    {Loc.T("Surface")} {Pct(MapLayer.Surface)}% · {Loc.T("Underground")} / {Loc.T("Seabed")} {Pct(MapLayer.Under)}% · {Loc.T("Sky")} {Pct(MapLayer.Sky)}%");
             return lines;
         }
 
