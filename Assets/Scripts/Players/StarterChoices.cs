@@ -13,34 +13,36 @@ namespace NaturalHistory.Players
     // From the Cambrian on, the options are the playable animals alive in the starting period that
     // can feed themselves off their habitat (SelfSufficient: grazers, filter feeders, detritivores,
     // omnivores; not hunters, scavengers or parasites, which need other animals near them), chosen
-    // clade by clade so as many branches of the tree of life as possible can be started from: the
-    // animals are sorted into their clade (Clade: mammals, birds, dinosaurs, insects, bivalves...),
-    // each clade offers its animal nearest its root alive in the period (the one with the most of
-    // the tree ahead of it, then the fewest ancestors; it need not be new in the period), the clades
-    // with the most ahead first; once every clade has one, they offer their next ones in the same
-    // way. Similar animals (the same group) are offered once, the one from the player's realm
-    // (species_regions.json) first among equals. A period offers OptionsIn(age): 5 in the
-    // Cambrian, 7 in the Ordovician and 2 more in each period after.
+    // so the options span as many different kinds of animal as possible: the animals are sorted
+    // into their major group (Major: mammals and their kin, dinosaurs and birds, reptiles,
+    // amphibians, fish, insects, crustaceans, arachnids, molluscs, echinoderms, sponges...), each
+    // group offers its animal nearest its root alive in the period (the one with the most of the
+    // tree ahead of it, then the fewest ancestors; it need not be new in the period), the groups
+    // with the most ahead first; once every group has one, they offer their next ones, each from a
+    // class (Clade) its group hasn't offered yet where it can. Similar animals (the same group) are
+    // offered once, the one from the player's realm (species_regions.json) first among equals.
+    // A period offers OptionsIn(age): 4 in the Cambrian, 5 in the Ordovician and 1 more in each
+    // period after.
     public static class StarterChoices
     {
         public const int Count = 3;
-        // How many animals a game starting in `age` offers (Cambrian 5, Ordovician 7, +2 a period)
-        public static int OptionsIn(GeologicalAge age) => 5 + 2 * Math.Max(0, (int)age - (int)GeologicalAge.Cambrian);
+        // How many animals a game starting in `age` offers (Cambrian 4, Ordovician 5, +1 a period)
+        public static int OptionsIn(GeologicalAge age) => 4 + Math.Max(0, (int)age - (int)GeologicalAge.Cambrian);
 
         // Lives off plants or what is everywhere (FoodWeb.SourceOf: plant eaters, omnivores that can,
         // filter feeders, detritus eaters), not off other animals
         public static bool SelfSufficient(SpeciesDefinition d) =>
             d != null && FoodWeb.SourceOf(d) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey or FoodWeb.FoodSource.Anywhere;
 
-        // The options for a game starting in `age` for a player of `faction`: clade by clade, each
-        // clade's animal nearest its root first
+        // The options for a game starting in `age` for a player of `faction`: major group by major
+        // group, each group's animal nearest its root first
         public static List<SpeciesDefinition> Options(GeologicalAge age, string faction)
         {
             if (age <= GeologicalAge.Ediacaran)
                 return Territory.TerritoryManager.Starters.Select(GameDataLoader.GetSpecies).Where(d => d != null).ToList();
             int wanted = OptionsIn(age);
-            var clades = Candidates(age)
-                .GroupBy(Clade)
+            var majors = Candidates(age)
+                .GroupBy(Major)
                 .Select(c => c.OrderByDescending(d => DescendantsOf(d.id).Count)
                               .ThenBy(RootDistance)
                               .ThenByDescending(d => FromRealm(d, faction))
@@ -51,25 +53,45 @@ namespace NaturalHistory.Players
                 .ToList();
             var options = new List<SpeciesDefinition>();
             var groups = new HashSet<string>();
-            var next = new int[clades.Count];
+            var classes = majors.Select(_ => new HashSet<string>()).ToList(); // the classes each major group has offered
             for (bool more = true; more && options.Count < wanted; )
             {
                 more = false;
-                for (int i = 0; i < clades.Count && options.Count < wanted; i++)
+                for (int i = 0; i < majors.Count && options.Count < wanted; i++)
                 {
-                    var c = clades[i];
-                    while (next[i] < c.Count && !groups.Add(c[next[i]].group ?? c[next[i]].id)) next[i]++; // a group once
-                    if (next[i] >= c.Count) continue;
-                    options.Add(c[next[i]++]);
+                    var free = majors[i].Where(d => !options.Contains(d) && !groups.Contains(d.group ?? d.id)).ToList(); // a group once
+                    if (free.Count == 0) continue;
+                    var pick = free.FirstOrDefault(d => !classes[i].Contains(Clade(d))) ?? free[0]; // a class not yet offered
+                    classes[i].Add(Clade(pick));
+                    groups.Add(pick.group ?? pick.id);
+                    options.Add(pick);
                     more = true;
                 }
             }
             return options;
         }
 
-        // The clade an animal is offered under: its most specific familiar group (mammals, birds,
-        // dinosaurs, pterosaurs, turtles, amphibians... for the backboned animals, which the
-        // taxonomy groups by descent, Taxonomy.cs), else its class, else its phylum, else its group
+        // The major group an animal is offered under: the first of these its lineage is in (the
+        // vertebrates and arthropods split into their familiar groups), else its phylum, else its Clade
+        private static readonly string[] Majors =
+        {
+            "Synapsida", "Dinosauria", "Sauropsida", "Tetrapoda", "Vertebrata", "Chordata",
+            "Hexapoda", "Pancrustacea", "Myriapoda", "Chelicerata", "Trilobita", "Arthropoda",
+        };
+        private static readonly Dictionary<string, string> major = new();
+        public static string Major(SpeciesDefinition d)
+        {
+            if (major.TryGetValue(d.id, out var m)) return m;
+            var lineage = Taxonomy.LineageOf(d);
+            m = Majors.FirstOrDefault(lineage.Contains);
+            for (int i = lineage.Count - 1; i >= 0 && m == null; i--)
+                if (Taxonomy.RankOf(lineage[i]) == "phylum") m = lineage[i];
+            return major[d.id] = m ?? Clade(d);
+        }
+
+        // The class an animal counts as within its major group: its most specific familiar group
+        // (mammals, birds, dinosaurs, pterosaurs, turtles, amphibians... for the backboned animals,
+        // which the taxonomy groups by descent, Taxonomy.cs), else its class, else its phylum, else its group
         private static readonly HashSet<string> NamedClades = new()
         {
             "Mammalia", "Synapsida", "Aves", "Dinosauria", "Pterosauria", "Crocodylomorpha", "Archosauria", "Testudines",

@@ -1274,10 +1274,24 @@
     color: rgb(240, 236, 220);
 }
 
+/* a fixed width (the action buttons' five to a row, .unit-actions), whatever the text */
+.unit-info {
+    width: 716px;
+    min-width: 716px;
+    max-width: 716px;
+}
+
 .unit-detail {
     font-size: 14px;
     color: rgb(190, 198, 182);
     margin-bottom: 6px;
+    white-space: normal;
+}
+
+/* the details and type chips: scrolled past this height (UnitPanel) */
+.unit-scroll {
+    max-height: 150px;
+    flex-shrink: 0;
 }
 
 .unit-actions {

@@ -56,6 +56,12 @@ namespace NaturalHistory.UI
             portrait        = root.Q("unit-portrait");
             nameLabel       = root.Q<Label>("unit-name");
             detailLabel     = root.Q<Label>("unit-detail");
+            // the details (and the type chips under them) scroll in a box of their own (.unit-scroll),
+            // so the panel keeps its width and never grows taller than that
+            var detailScroll = new ScrollView(ScrollViewMode.Vertical) { name = "unit-scroll", horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            detailScroll.AddToClassList("unit-scroll");
+            detailLabel.parent.Insert(detailLabel.parent.IndexOf(detailLabel), detailScroll);
+            detailScroll.Add(detailLabel);
             reproduceButton = root.Q<Button>("unit-reproduce");
             evolveButton    = root.Q<Button>("unit-evolve");
             skipButton      = root.Q<Button>("unit-skip");
@@ -428,8 +434,6 @@ namespace NaturalHistory.UI
             if (acting.Length > 0) combat += "\n" + acting;
             detailLabel.text = $"{def.scientificName}  ·  {copies}\n{combat}\n{breed}  ·  {evolve}";
             typeChips.Show(g); // its defense types and abilities, as chips with their type icons
-            if (Bioworks.Instance?.At(Copy.group.Cell) is Biowork here && here.Owner != null && here.Owner.Index == Copy.group.Owner.Index)
-                detailLabel.text += "\n" + Loc.F("On your {0}: {1}", Loc.T(here.Definition.name), Bioworks.Effects(here.Definition));
 
             // while its young wait for a tile, the button cancels instead
             bool placing = choosingFor == Copy && SpeciesColonies.Instance != null && SpeciesColonies.Instance.IsChoosingTile;
@@ -609,7 +613,7 @@ namespace NaturalHistory.UI
             if (groups.Count > 0)
             {
                 lines.Add("");
-                lines.Add(Loc.F("Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats)", pm.Upkeep, groups.Count));
+                lines.Add(Loc.F("Upkeep: −{0} ({1} groups, ⅓ EP a group for each Functions and Behaviors item of its species; none in its own habitats or on a habitat center)", pm.Upkeep, groups.Count));
                 var bySpecies = groups.GroupBy(g => g.Definition)
                                       .Select(s => (def: s.Key, count: s.Count(), items: Upkeep.Items(s.Key), ep: s.Sum(g => Upkeep.Exact(g))))
                                       .OrderByDescending(s => s.ep).ToList();
