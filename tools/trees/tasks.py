@@ -116,7 +116,7 @@ T = {
     "cusped_molars": ("eat", "rough"), "secondary_palate": ("item", ["mammary_glands"], "famine"),  # molars: insects and seeds among the rocks; secondary_palate: the young suckle and breathe at once
     "baleen_plates": ("famine", "place", ["SaltWater"]), "tusks": ("defend", "place", ["Plain", "Wetland"]),
     # endocrine
-    "neurosecretory_cells": ("reproduce", "place", ["Seabed"]), "insulin_signalling": ("eat", "place", ["Seabed", "Plain"]), "diapause": "famine",  # insulin_signalling: a meal tells the body to grow; diapause: low insulin signalling sets off the dormant state
+    "neurosecretory_cells": ("reproduce", "place", ["Seabed"]), "insulin_signalling": ("eat", "place", ["Seabed", "Plain"]), "diapause": ("famine", "dry"),  # insulin_signalling: a meal tells the body to grow; diapause: low insulin signalling sets off the dormant state
     "moulting_hormone": ("heal", "place", ["Seabed"]), "pituitary": ("reproduce", "place", ["SaltWater", "FreshWater"]), "pineal_clock": ("reproduce", "place", ["Lakebed", "FreshWater"]),
     "antifreeze_proteins": ("reproduce", "place", ["IceSheet"]), "stress_hormones": ("close_call", "forest"),  # stress_hormones: fight or flight
     "thyroid": ("groups", "water"), "sex_hormones": "reproduce", "juvenile_hormone": ("reproduce", "plants", ["Lycopsid", "Horsetail"]),
