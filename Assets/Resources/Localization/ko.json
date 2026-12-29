@@ -47559,6 +47559,418 @@
   {
    "k": "Mimicry",
    "v": "의태"
+  },
+  {
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned.",
+   "v": "물거나 쏘면 독을 주입한다: 명중했으나 쓰러뜨리지 못한 그룹은 중독된다."
+  },
+  {
+   "k": "Covered in stinging cells: what it hits is poisoned, and so is whatever attacks it.",
+   "v": "자포로 뒤덮여 있다: 맞은 대상은 중독되고, 공격해 온 상대도 중독된다."
+  },
+  {
+   "k": "Its body is poisonous: whatever attacks it is poisoned. Its predators, used to it, eat it unharmed.",
+   "v": "몸에 독이 있다: 공격한 상대는 중독된다. 독에 익숙한 포식자는 해 없이 잡아먹는다."
+  },
+  {
+   "k": "Its attacks are electric shocks: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "공격이 전기 충격이다: 명중했으나 쓰러뜨리지 못한 그룹은 기절해 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "Sprays a burning chemical at attackers: whatever attacks it has half its actions next turn.",
+   "v": "공격자에게 타는 듯한 화학물질을 뿌린다: 공격한 상대는 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "Bristles with spines: it can't be swallowed whole.",
+   "v": "가시가 곤두서 있다: 통째로 삼킬 수 없다."
+  },
+  {
+   "k": "Rolls into an armoured ball: it can't be swallowed whole.",
+   "v": "장갑 같은 공 모양으로 말린다: 통째로 삼킬 수 없다."
+  },
+  {
+   "k": "Swings a clubbed or spiked tail: its attacks and counterattacks are blows of blunt force.",
+   "v": "곤봉이나 가시 달린 꼬리를 휘두른다: 공격과 반격이 타격 유형이다."
+  },
+  {
+   "k": "Hunts in packs: with another group of its side (of its species, if wild) on or next to the target's tile, its attacks are a mass attack.",
+   "v": "무리 지어 사냥한다: 아군(야생이면 같은 종)의 다른 그룹이 대상 타일 위나 옆에 있으면 공격이 떼 공격 유형이 된다."
+  },
+  {
+   "k": "Regrows lost parts: it heals twice as fast.",
+   "v": "잃은 부위가 재생한다: 회복 속도가 2배가 된다."
+  },
+  {
+   "k": "Leaves a tail, arm or leg behind: once, it survives a blow that would wipe it out.",
+   "v": "꼬리, 팔, 다리를 떼어 놓는다: 한 번, 쓰러질 만한 일격을 받아도 살아남는다."
+  },
+  {
+   "k": "Dives into its burrow when attacked: the attack misses (once a turn), unless the attacker senses it through the ground with electric sense.",
+   "v": "공격받으면 굴로 숨음: 공격이 빗나간다(한 턴에 한 번). 단, 공격자가 전기 감각으로 땅속에서 감지하면 제외."
+  },
+  {
+   "k": "Pulls into its shell: it can't be swallowed whole, unless the attacker has a crushing bite.",
+   "v": "껍질 속으로 움츠림: 통째로 삼켜지지 않는다. 단, 공격자에게 부수는 이빨이 있으면 제외."
+  },
+  {
+   "k": "Lives in herds: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "무리 생활: 아군(야생이면 같은 종)의 다른 그룹이 인접해 있으면 혼자 떨어져 통째로 삼켜지지 않는다."
+  },
+  {
+   "k": "Swims in schools: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "떼 지어 헤엄침: 아군(야생이면 같은 종)의 다른 그룹이 인접해 있으면 혼자 떨어져 통째로 삼켜지지 않는다."
+  },
+  {
+   "k": "Charges with horns, tusks or head: its attacks are blows of blunt force.",
+   "v": "뿔, 엄니, 머리로 돌진함: 공격이 타격 유형이다."
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and spiny, rolled-up or shelled prey can still be swallowed whole.",
+   "v": "뼈와 껍질을 물어 부숨: 공격이 타격 유형이며, 가시가 있거나 몸을 말거나 껍질이 있는 먹이도 통째로 삼킬 수 있다."
+  },
+  {
+   "k": "So heavy it crushes what is underfoot: its attacks are blows of blunt force and also hit one more foreign group on the target tile.",
+   "v": "너무 무거워 발밑의 것을 짓이김: 공격이 타격 유형이며, 대상 타일의 다른 외부 그룹 하나도 맞힌다."
+  },
+  {
+   "k": "Overwhelms with sheer numbers: its attacks are a mass attack, and it can attack animals of any size bigger than itself.",
+   "v": "압도적인 수로 몰아붙임: 공격이 떼 공격 유형이며, 자신보다 큰 모든 크기의 동물을 공격할 수 있다."
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, and it heals by what it drinks.",
+   "v": "피를 빨아 먹음: 무는 공격이 관통 유형이며, 자신보다 큰 모든 크기의 동물을 먹이로 삼을 수 있고, 빨아 먹은 만큼 회복한다."
+  },
+  {
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison.",
+   "v": "물린 곳에 세균을 옮김: 적중한 그룹은 감염되며, 이는 중독과 같이 작용한다."
+  },
+  {
+   "k": "Lives off a thick layer of fat: it loses HP more slowly when it has no food.",
+   "v": "두꺼운 지방층으로 버팀: 먹이가 없을 때 HP가 더 천천히 줄어든다."
+  },
+  {
+   "k": "Breeds fast: it can reproduce sooner after each birth.",
+   "v": "번식이 빠름: 출산할 때마다 더 빨리 다시 번식할 수 있다."
+  },
+  {
+   "k": "Swallows air and swells when attacked: it can't be swallowed whole.",
+   "v": "공격받으면 공기를 삼켜 몸을 부풀린다: 통째로 삼켜지지 않는다."
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker has half its actions next turn.",
+   "v": "공격받으면 번쩍 빛난다: 놀란 공격자는 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks shear.",
+   "v": "살을 베어 내는 톱날 같은 이빨: 공격이 베기 유형이다."
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks pierce.",
+   "v": "날카로운 갈고리발톱이나 낫 모양 발톱으로 움켜쥐고 찌른다: 공격이 관통 유형이다."
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks pierce.",
+   "v": "단검 같은 부리나 칼로 찌른다: 공격이 관통 유형이다."
+  },
+  {
+   "k": "Gores with long tusks: its attacks pierce.",
+   "v": "긴 엄니로 들이받는다: 공격이 관통 유형이다."
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks are acid.",
+   "v": "파고들기 전에 산성 침으로 껍데기와 살을 무르게 한다: 공격이 산 유형이다."
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "집중된 소리 파동을 먹이에게 쏜다: 맞혔으나 쓰러뜨리지 못한 그룹은 기절해 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn.",
+   "v": "빨판이나 갈고리가 달린 팔과 촉수로 먹이를 붙잡는다: 맞혔으나 쓰러뜨리지 못한 그룹은 붙잡혀 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn.",
+   "v": "몸에 색 띠를 물결치게 해 먹이를 홀린다: 맞혔으나 쓰러뜨리지 못한 그룹은 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks are blows of blunt force.",
+   "v": "총알만큼 빠른 용수철 곤봉으로 내리친다: 공격이 타격 유형이다."
+  },
+  {
+   "k": "Kicks out hard: its attacks and counterattacks are blows of blunt force.",
+   "v": "세게 걷어찬다: 공격과 반격이 타격 유형이다."
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it.",
+   "v": "감각이 거의 없는 몇 센티미터 두께의 가죽."
+  },
+  {
+   "k": "Bony plates and scutes set in its skin.",
+   "v": "피부에 박힌 뼈판과 비늘판."
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron.",
+   "v": "발이 황화철 비늘로 덮여 있는, 철로 무장한 유일한 동물."
+  },
+  {
+   "k": "A thick, hardened outer skeleton.",
+   "v": "두껍고 단단한 외골격."
+  },
+  {
+   "k": "A deep, shaggy coat against the cold.",
+   "v": "추위를 막는 깊고 덥수룩한 털."
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it is poisoned.",
+   "v": "가시에 독이 있다: 공격한 상대는 중독된다."
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn.",
+   "v": "가시 돋친 가려운 털을 공격자의 눈에 튕겨 넣는다: 공격한 상대는 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "The whole colony turns out against an intruder: its attacks and counterattacks are a mass attack.",
+   "v": "군체 전체가 침입자에 맞서 나선다: 공격과 반격이 떼 공격 유형이다."
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, its attacks and counterattacks are a mass attack.",
+   "v": "떼 지어 공격자를 몰아낸다: 아군(야생이면 같은 종)의 다른 그룹이 인접해 있으면 공격과 반격이 떼 공격 유형이 된다."
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: a startled attacker has half its actions next turn.",
+   "v": "공격자에게 눈알 무늬나 깜짝 놀랄 색을 내보인다: 놀란 공격자는 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "주변 물에 강한 전류를 흘린다: 같은 칸과 같은 층의 인접 칸에 있는 모든 외부 동물이 일반 공격을 받고 기절한다(다음 턴 행동 절반). 죽이지는 않는다."
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills.",
+   "v": "인접한 동물에게 타는 듯한 화학물질을 뿌린다: 일반 공격을 가하고, 대상은 다음 턴에 행동이 절반이 된다. 죽이지는 않는다."
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "범고래가 청어를 기절시키듯 꼬리로 수면을 내려친다: 인접한 동물은 일반 공격을 받고 기절한다(다음 턴 행동 절반). 죽이지는 않는다."
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
+   "v": "포효하거나 울부짖거나 가슴을 두드린다: 인접한 외부 동물 중 자신보다 크지 않은 동물은 위축되어 다음 턴에 행동이 절반이 된다."
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed until the end of the next turn.",
+   "v": "경보를 울린다: 2칸 이내의 아군 동물은 다음 턴이 끝날 때까지 매복당하지 않는다."
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: a shearing attack with no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "인접한 동물을 공격해 물고 몸을 회전시킨다: 반격 없는 베기 공격. 살아남은 상대는 붙잡힌다(다음 턴 행동 절반). 이번 턴의 공격으로 간주된다."
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) take a normal blow.",
+   "v": "한 번의 행동으로 직선을 따라 최대 2칸 내달린다: 지나간 칸과 그 인접 칸(같은 층)에 있는 외부 동물은 일반 공격을 받는다."
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "곤봉이나 가시가 달린 꼬리를 한 바퀴 휘두른다: 인접한 모든 외부 동물에게 일반 공격을 가하며, 반격받지 않는다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "하늘에서 날개를 접고 바로 아래나 2칸 이내의 땅이나 수면에 있는 동물에게 내리꽂힌다: 일반 공격, 반격 없음. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there far smaller than itself is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "입을 벌린 채 인접한 무리 속으로 돌진한다: 그곳에 있는 자신보다 훨씬 작은 모든 외부 동물을 삼키고, 먹은 만큼 회복한다. 이번 턴의 공격으로 간주된다."
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "물속에서 솟구쳐 바로 위나 인접한 칸의 수면에 있는 동물을 덮친다: 일반 공격, 반격 없음. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
+   "v": "습지, 강가나 호숫가의 진흙 속에서 뒹군다: 즉시 회복하고 독이 사라진다."
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
+   "v": "벌 떼가 이웃한 동물을 둥글게 에워싸고 날갯짓으로 열을 내어 익혀 버린다: 반격 없이 일반 공격을 가한다. 죽이지는 않는다."
+  },
+  {
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
+   "v": "2칸 안의 동물에게 독액을 뿜는다: 대상은 중독된다."
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "큰 집게를 엄청난 속도로 닫아, 꺼지는 거품이 충격파를 내보낸다: 인접한 동물은 일반 공격을 받고 기절한다(다음 턴 행동 절반). 죽이지는 않는다."
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal far smaller than itself on that tile and the tiles beside it is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "인접한 물고기 떼 둘레에 거품 고리를 뿜고 그 속을 뚫고 솟구친다: 그 칸과 인접 칸에 있는 자신보다 훨씬 작은 모든 외부 동물을 삼키고, 먹은 만큼 회복한다. 이번 턴의 공격으로 간주된다."
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "갑옷을 깨뜨린다: 해달은 가슴 위의 돌에 조개를 깨고, 수염수리는 높은 곳에서 뼈와 거북을 바위에 떨어뜨린다. 인접한 동물에게 반격 없이 일반 공격을 가한다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "군체가 쏟아져 나와 습격한다: 인접한 먹잇감 동물은 각각 1칸 떨어진 곳으로 달아나며, 갈 곳이 없으면 반격 없이 일반 공격을 받는다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "일개미가 자기 몸을 터뜨려 끈적한 노란 독을 공격자에게 뿌린다: 인접한 모든 외부 동물이 일반 공격을 받고 달라붙는다(다음 턴 행동 절반). 무리 자체는 사라진다."
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, at a cost of some of its own HP (it regrows them).",
+   "v": "몸 뒤쪽에서 끈적한 흰 실을 뿜는다: 인접한 외부 동물은 얽혀서 다음 턴에 행동이 절반이 되지만, 대가로 자신의 HP도 일부 잃는다(실은 다시 자란다)."
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
+   "v": "가시를 세우고 인접한 동물에게 뒷걸음질로 돌진한다: 반격 없이 일반 공격을 가하고, 상처에 남은 가시로 상대를 중독시킨다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "{0} attacked the {1}, which dived into its burrow",
+   "v": "{0}이(가) {1}을(를) 공격했지만 상대는 굴로 숨었다"
+  },
+  {
+   "k": "The {0} cowed {1}: half its actions next turn",
+   "v": "{0}이(가) {1}을(를) 위협했다: 다음 턴 행동 절반"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it",
+   "v": "{0}이(가) {1}을(를) 에워싸 익혔다"
+  },
+  {
+   "k": "A crushing bite swallows even spiny, shelled or rolled-up prey. Abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "부수는 이빨은 가시나 껍데기가 있거나 몸을 만 먹잇감까지 통째로 삼킨다. 능력은 피해 수치를 바꾸지 않는다: 이빨, 발톱, 엄니, 곤봉, 무리나 떼가 동물의 공격에 유형을 주고, 그 유형이 공격이 얼마나 잘 통하는지 정한다(공격 유형과 방어 유형 참고)."
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole. A burrower dives into its burrow when attacked and the attack misses, once a turn, unless the attacker has electric sense. Armour, a thick hide or a coat give defense types, not less damage.",
+   "v": "무리나 떼를 이루는 동물은 옆에 동료가 있으면 혼자 떨어져 통째로 삼켜지지 않는다. 굴을 파는 동물은 공격받으면 굴로 숨어 한 턴에 한 번 공격이 빗나간다. 단, 공격자에게 전기 감각이 있으면 제외. 갑옷, 두꺼운 가죽, 털은 피해를 줄이는 대신 방어 유형을 준다."
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others.",
+   "v": "어떤 방어에 대해 공격 유형은 무효(그 동물을 겨냥조차 할 수 없음), 저항(피해 절반, 기절·붙잡기·중독이 통하지 않음), 또는 강함(피해 1.5배)일 수 있다. 산은 석회 껍데기를 녹이고, 유리질은 타격에 부서지고, 열은 키틴을 익히고, 신경이 없는 동물은 위협과 섬광을 무시하며, 메아리와 전기 감각은 먹물 속에서도 먹이를 찾는다. 아이콘에 마우스를 올리면 그 유형이 다른 유형과 어떤 관계인지 볼 수 있다."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or a stun, a hold or poison. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "능력과 특수 행동은 피해 수치를 바꾸지 않는다: 유형을 주거나, 기절·붙잡기·중독을 준다. 동물의 일반 공격과 반격은 이빨, 발톱, 엄니, 곤봉, 무리나 떼가 주는 유형을 따른다(그 상대에게 가장 잘 통하는 것). 아무것도 없으면 유형이 없다. 멀리서 쏘는 공격은 반격받지 않는다."
+  },
+  {
+   "k": "Spiny, shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same.",
+   "v": "가시가 있거나, 껍데기가 있거나, 몸을 말았거나, 몸을 부풀린 동물은 통째로 삼켜지지 않는다. 부수는 이빨은 그래도 삼킨다."
+  },
+  {
+   "k": "Teeth, talons, tusks and clubs give an animal's attacks a type: a shearing bite does half against chitin or a shell, a blow of blunt force half again against shells and glass.",
+   "v": "이빨, 발톱, 엄니, 곤봉은 동물의 공격에 유형을 준다: 베기 유형의 물기는 키틴이나 껍데기에 절반의 피해만 주고, 타격은 껍데기와 유리질에 1.5배의 피해를 준다."
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole.",
+   "v": "무리나 떼를 이루는 동물은 옆에 동료가 있으면 혼자 떨어져 통째로 삼켜지지 않는다."
+  },
+  {
+   "k": "Camouflage hides an animal from its enemies in its own habitats; a burrower dives into its burrow and the attack misses, once a turn.",
+   "v": "위장은 자신의 서식지에서 동물을 적의 눈으로부터 숨겨 준다. 굴을 파는 동물은 굴로 숨어 한 턴에 한 번 공격이 빗나가게 한다."
+  },
+  {
+   "k": "Trap",
+   "v": "함정"
+  },
+  {
+   "k": "Waits in a web, behind a lure or at the bottom of a pit: its prey that moves onto its tile or next to it is eaten there, once a turn, unless it can't be swallowed whole.",
+   "v": "거미줄 속, 미끼 뒤, 구덩이 바닥에서 기다린다: 자신의 칸이나 인접 칸으로 이동해 온 먹이는 한 턴에 한 번 그 자리에서 잡아먹힌다. 단, 통째로 삼킬 수 없는 먹이는 제외."
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, it heals by what it drinks, and its anticoagulant saliva keeps what it bit from healing next turn.",
+   "v": "피를 빨아 먹음: 무는 공격이 관통 유형이며, 자신보다 큰 모든 크기의 동물을 먹이로 삼을 수 있고, 빨아 먹은 만큼 회복하며, 항응고 침 때문에 물린 상대는 다음 턴에 회복하지 못한다."
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go weak with low blood sugar and can't heal next turn.",
+   "v": "물속에 인슐린 구름을 퍼뜨린다: 인접한, 먹잇감인 물고기는 저혈당으로 약해져 다음 턴에 회복하지 못한다."
+  },
+  {
+   "k": "Masquerade Mimicry",
+   "v": "은폐 의태"
+  },
+  {
+   "k": "Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping.",
+   "v": "먹을 가치가 없는 것으로 행세한다: 잔가지, 잎, 돌, 새똥."
+  },
+  {
+   "k": "Batesian Mimicry",
+   "v": "베이츠 의태"
+  },
+  {
+   "k": "A harmless species wearing a dangerous one's warning colours.",
+   "v": "해가 없는 종이 위험한 종의 경고색을 두른다."
+  },
+  {
+   "k": "Müllerian Mimicry",
+   "v": "뮐러 의태"
+  },
+  {
+   "k": "Poisonous species sharing one warning pattern, so predators learn it faster.",
+   "v": "독이 있는 종들이 하나의 경고 무늬를 공유해 포식자가 더 빨리 배운다."
+  },
+  {
+   "k": "The {1} walked into the {0}'s trap and was eaten (+{2} HP)",
+   "v": "{1}이(가) {0}의 함정에 걸려 잡아먹혔다(HP +{2})"
+  },
+  {
+   "k": "Can't heal next turn",
+   "v": "다음 턴 회복 불가"
+  },
+  {
+   "k": "The {0} let out insulin: {1} can't heal next turn",
+   "v": "{0}이(가) 인슐린을 내뿜었다: {1} (다음 턴 회복 불가)"
+  },
+  {
+   "k": "Left alone for its colours",
+   "v": "색 덕분에 건드리지 않음"
+  },
+  {
+   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
+   "v": "자신의 것이든 흉내 낸 것이든 경고색: AI와 야생동물이 건드리지 않는다. 단, 둔감(정신)을 지닌 상대는 제외"
+  },
+  {
+   "k": "the {0} can't heal next turn",
+   "v": "{0}은(는) 다음 턴에 회복할 수 없다"
+  },
+  {
+   "k": "Animals that can regenerate heal twice as fast. A group that can't heal doesn't, and a hungry one loses HP instead.",
+   "v": "재생할 수 있는 동물은 두 배로 빨리 회복한다. 회복할 수 없는 무리는 회복하지 않고, 굶주린 무리는 오히려 체력을 잃는다."
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound: no healing next turn).",
+   "v": "상태 이상은 세 가지이며, 각각 한 턴 동안 지속된다: 붙잡힘(거미줄, 휘감기, 기절, 접착액, 위협: 다음 턴에 행동이 절반이 된다), 중독(독액, 독이 있는 몸, 자포, 세균: 턴이 끝날 때 최대 HP의 5분의 1을 잃는다. 그 전에 다시 중독돼도 잃는 것은 한 번뿐이다), 회복 불가(인슐린, 흡혈 동물이 낸 상처: 다음 턴에 회복하지 않는다)."
+  },
+  {
+   "k": "A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "거미줄은 그 칸에 들어온 다른 동물을 그 턴이 끝날 때까지 붙잡아 둔다."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "능력과 특수 행동은 피해 수치를 바꾸지 않는다: 유형을 주거나, 세 가지 상태 이상 중 하나를 준다. 동물의 일반 공격과 반격은 이빨, 발톱, 엄니, 곤봉, 무리나 떼가 주는 유형을 따른다(그 상대에게 가장 잘 통하는 것). 아무것도 없으면 유형이 없다. 멀리서 쏘는 공격은 반격받지 않는다."
+  },
+  {
+   "k": "Insulin and a blood feeder's bite keep an animal from healing next turn.",
+   "v": "인슐린과 흡혈 동물에게 물린 상처는 동물이 다음 턴에 회복하지 못하게 한다."
+  },
+  {
+   "k": "Orb-weavers, anglerfish and antlions wait for their food: prey that walks onto their tile or next to it is eaten there.",
+   "v": "왕거미, 아귀, 개미귀신은 먹이를 기다린다: 자신의 칸이나 인접 칸으로 걸어 들어온 먹이는 그 자리에서 잡아먹힌다."
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours that AI players and wild animals leave alone.",
+   "v": "의태는 세 가지다: 은폐 의태는 동물을 잔가지나 돌처럼 보이게 하고, 베이츠 의태와 뮐러 의태를 하는 동물은 경고색을 둘러 AI와 야생동물이 건드리지 않는다."
+  },
+  {
+   "k": "In masquerade an animal passes for an object a predator ignores: stick insects for twigs, leaf insects and katydids for leaves, the bolas spider and many caterpillars for bird droppings, the stonefish for a rock. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
+   "v": "은폐 의태에서 동물은 포식자가 무시하는 물체로 행세한다. 대벌레는 잔가지로, 잎사귀벌레와 여치류는 잎으로, 볼라스거미와 많은 애벌레는 새똥으로, 스톤피시는 바위로 변장한다. 흉내는 오래되었다. 중국 쥐라기의 한 밑들이류 곤충은 은행잎을 흉내 냈다."
+  },
+  {
+   "k": "Named after Henry Walter Bates, who noticed in the Amazon in the 1860s that tasty butterflies copied the colours of distasteful ones. Hoverflies copy wasps, scarlet kingsnakes copy coral snakes, ant-mimicking jumping spiders wave their front legs like antennae, and the mimic octopus of Indonesia impersonates lionfish and sea snakes. The bluff works only while the mimics are rarer than their models.",
+   "v": "헨리 월터 베이츠의 이름을 땄다. 그는 1860년대 아마존에서 맛있는 나비가 맛없는 나비의 색을 흉내 낸다는 것을 알아챘다. 꽃등에는 말벌을, 진홍왕뱀은 산호뱀을 흉내 내고, 개미를 흉내 내는 깡충거미는 앞다리를 더듬이처럼 흔들며, 인도네시아의 흉내문어는 쏠배감펭과 바다뱀으로 변장한다. 이 허세는 흉내 내는 쪽이 본보기보다 드물 때만 통한다."
+  },
+  {
+   "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
+   "v": "프리츠 뮐러는 1879년, 맛없는 여러 종이 한 가지 무늬를 공유하면 무엇을 먹지 말아야 하는지 배우는 어린 포식자에게 잃는 개체가 종마다 줄어든다는 것을 보였다. 서로 다른 종의 헬리코니우스 나비는 지역마다 서로 닮았고, 꿀벌과 말벌은 노랗고 검은 띠를 공유하며 알락나방류도 마찬가지이고, 많은 독화살개구리와 산호뱀도 색을 공유한다."
   }
  ]
 }

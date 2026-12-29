@@ -1485,7 +1485,7 @@
    "effects": {
     "cloak": true
    },
-   "why": "Global cloak"
+   "why": "Masquerade: global cloak"
   },
   "chromatophores": {
    "at": [
@@ -1789,6 +1789,19 @@
     "attack": 1
    },
    "why": "Kept sharp for the stalk and ambush of open grassland"
+  },
+  "batesian_mimicry": {
+   "effects": {
+    "shunned": true
+   },
+   "why": "Copied warning colours: AI and wild leave it alone (mind)"
+  },
+  "mullerian_mimicry": {
+   "effects": {
+    "shunned": true,
+    "swallowImmune": true
+   },
+   "why": "Shared warning colours: left alone, and can't be swallowed whole"
   }
  },
  "ethology": {

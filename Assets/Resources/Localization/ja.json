@@ -47599,6 +47599,418 @@
   {
    "k": "Mimicry",
    "v": "擬態"
+  },
+  {
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned.",
+   "v": "噛みつきや針で毒を注入する：命中して倒せなかったグループは毒状態になる。"
+  },
+  {
+   "k": "Covered in stinging cells: what it hits is poisoned, and so is whatever attacks it.",
+   "v": "刺胞に覆われている：命中した相手は毒状態になり、攻撃してきた相手も毒状態になる。"
+  },
+  {
+   "k": "Its body is poisonous: whatever attacks it is poisoned. Its predators, used to it, eat it unharmed.",
+   "v": "体に毒がある：攻撃してきた相手は毒を受ける。毒に慣れた捕食者は平気で食べる。"
+  },
+  {
+   "k": "Its attacks are electric shocks: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "攻撃は電気ショック：命中して倒せなかったグループは気絶し、次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Sprays a burning chemical at attackers: whatever attacks it has half its actions next turn.",
+   "v": "攻撃者に焼けつく化学物質を噴射する：攻撃した相手は次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Bristles with spines: it can't be swallowed whole.",
+   "v": "針が逆立っている：丸呑みされない。"
+  },
+  {
+   "k": "Rolls into an armoured ball: it can't be swallowed whole.",
+   "v": "装甲の球に丸まる：丸呑みされない。"
+  },
+  {
+   "k": "Swings a clubbed or spiked tail: its attacks and counterattacks are blows of blunt force.",
+   "v": "棍棒状やトゲ付きの尾を振るう：攻撃と反撃は打撃タイプ。"
+  },
+  {
+   "k": "Hunts in packs: with another group of its side (of its species, if wild) on or next to the target's tile, its attacks are a mass attack.",
+   "v": "群れで狩る：味方（野生なら同種）の別のグループが対象のマスまたは隣にいると、攻撃は群れ攻撃タイプになる。"
+  },
+  {
+   "k": "Regrows lost parts: it heals twice as fast.",
+   "v": "失った部位が再生する：回復の速さが2倍になる。"
+  },
+  {
+   "k": "Leaves a tail, arm or leg behind: once, it survives a blow that would wipe it out.",
+   "v": "尾や腕、脚を切り離す：一度だけ、倒されるはずの一撃を受けても生き延びる。"
+  },
+  {
+   "k": "Dives into its burrow when attacked: the attack misses (once a turn), unless the attacker senses it through the ground with electric sense.",
+   "v": "攻撃されると巣穴に潜る：攻撃は外れる（1ターンに1回）。ただし攻撃側が電気感覚で地面越しに感知する場合を除く。"
+  },
+  {
+   "k": "Pulls into its shell: it can't be swallowed whole, unless the attacker has a crushing bite.",
+   "v": "殻に引っ込む：丸呑みされない。ただし攻撃側が噛み砕きを持つ場合を除く。"
+  },
+  {
+   "k": "Lives in herds: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "群れで暮らす：味方（野生なら同種）の別のグループが隣にいると、1匹だけ狙われて丸呑みされることはない。"
+  },
+  {
+   "k": "Swims in schools: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "群れで泳ぐ：味方（野生なら同種）の別のグループが隣にいると、1匹だけ狙われて丸呑みされることはない。"
+  },
+  {
+   "k": "Charges with horns, tusks or head: its attacks are blows of blunt force.",
+   "v": "角・牙・頭で突進する：攻撃は打撃タイプ。"
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and spiny, rolled-up or shelled prey can still be swallowed whole.",
+   "v": "骨や殻をも噛み砕く：攻撃は打撃タイプで、トゲのある獲物や丸まった獲物、殻のある獲物も丸呑みできる。"
+  },
+  {
+   "k": "So heavy it crushes what is underfoot: its attacks are blows of blunt force and also hit one more foreign group on the target tile.",
+   "v": "あまりに重く足元を踏みつぶす：攻撃は打撃タイプで、対象タイルにいる別の他勢力グループ1つにも当たる。"
+  },
+  {
+   "k": "Overwhelms with sheer numbers: its attacks are a mass attack, and it can attack animals of any size bigger than itself.",
+   "v": "圧倒的な数で攻める：攻撃は群れ攻撃タイプで、自分より大きいあらゆるサイズの動物を攻撃できる。"
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, and it heals by what it drinks.",
+   "v": "血を吸う：噛みつきは刺突タイプで、自分より大きいあらゆるサイズの動物を捕食でき、吸った血で回復する。"
+  },
+  {
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison.",
+   "v": "噛み傷に病原菌を宿す：命中したグループは感染し、毒と同じように働く。"
+  },
+  {
+   "k": "Lives off a thick layer of fat: it loses HP more slowly when it has no food.",
+   "v": "厚い脂肪層で生き延びる：食料がないときのHPの減りが遅くなる。"
+  },
+  {
+   "k": "Breeds fast: it can reproduce sooner after each birth.",
+   "v": "繁殖が早い：出産のたびに、より早く次の繁殖ができる。"
+  },
+  {
+   "k": "Swallows air and swells when attacked: it can't be swallowed whole.",
+   "v": "攻撃されると空気を吸い込んで膨らむ：丸呑みされない。"
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker has half its actions next turn.",
+   "v": "攻撃されると強く光る：驚いた攻撃者は次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks shear.",
+   "v": "肉を切り裂くのこぎり状の歯：攻撃は切断タイプ。"
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks pierce.",
+   "v": "鋭い鉤爪や鎌状の爪でつかみ、突き刺す：攻撃は刺突タイプ。"
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks pierce.",
+   "v": "短剣のようなくちばしや剣で突き刺す：攻撃は刺突タイプ。"
+  },
+  {
+   "k": "Gores with long tusks: its attacks pierce.",
+   "v": "長い牙で突き上げる：攻撃は刺突タイプ。"
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks are acid.",
+   "v": "穴をあける前に酸性の唾液で殻や肉を柔らかくする：攻撃は酸タイプ。"
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "集束させた音の衝撃を獲物に浴びせる：攻撃して倒せなかったグループは気絶し、次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn.",
+   "v": "吸盤やかぎのある腕と触手で獲物をつかむ：攻撃して倒せなかったグループは拘束され、次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn.",
+   "v": "体に色の帯を波打たせて獲物を惑わす：攻撃して倒せなかったグループは次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks are blows of blunt force.",
+   "v": "弾丸ほどの速さのバネ仕掛けのハンマーで打ち砕く：攻撃は打撃タイプ。"
+  },
+  {
+   "k": "Kicks out hard: its attacks and counterattacks are blows of blunt force.",
+   "v": "力いっぱい蹴る：攻撃と反撃は打撃タイプ。"
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it.",
+   "v": "厚さ数センチで、ほとんど痛みを感じない皮膚。"
+  },
+  {
+   "k": "Bony plates and scutes set in its skin.",
+   "v": "皮膚に埋め込まれた骨板と鱗板。"
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron.",
+   "v": "足が硫化鉄のうろこに覆われた、鉄で武装した唯一の動物。"
+  },
+  {
+   "k": "A thick, hardened outer skeleton.",
+   "v": "分厚く硬い外骨格。"
+  },
+  {
+   "k": "A deep, shaggy coat against the cold.",
+   "v": "寒さに備えた深く長い毛皮。"
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it is poisoned.",
+   "v": "とげに毒がある：攻撃した相手は毒状態になる。"
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn.",
+   "v": "かえしのあるかゆい毛を攻撃者の目にはじき飛ばす：攻撃した相手は次のターンの行動が半分になる。"
+  },
+  {
+   "k": "The whole colony turns out against an intruder: its attacks and counterattacks are a mass attack.",
+   "v": "コロニー全体で侵入者に立ち向かう：攻撃と反撃は群れ攻撃タイプ。"
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, its attacks and counterattacks are a mass attack.",
+   "v": "攻撃者を集団で追い払う：味方（野生なら同種）の別のグループが隣にいると、攻撃と反撃は群れ攻撃タイプになる。"
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: a startled attacker has half its actions next turn.",
+   "v": "攻撃者に眼状紋や驚かせる色を見せつける：驚いた攻撃者は次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "周りの水に強い電流を流す：同じマスと、同じ層の隣接マスにいる他勢力の動物すべてが通常の一撃を受け、気絶する（次のターン行動半減）。とどめは刺さない。"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills.",
+   "v": "隣の動物に焼けつく化学物質を吹きかける：通常の一撃を与え、次のターンの行動が半分になる。とどめは刺さない。"
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "シャチがニシンを気絶させるように、尾で水面をたたく：隣の動物は通常の一撃を受け、気絶する（次のターン行動半減）。とどめは刺さない。"
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
+   "v": "吠える、鳴き立てる、胸をたたく：隣にいる自分より大きくない他勢力の動物はひるみ、次のターンの行動が半分になる。"
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed until the end of the next turn.",
+   "v": "警報を発する：2マス以内の味方の動物は、次のターン終了まで待ち伏せされない。"
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: a shearing attack with no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "隣の動物に攻撃し、かみついて回転する：反撃なしの切断攻撃。生き残った相手は拘束される（次のターン行動半減）。このターンの攻撃として扱う。"
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) take a normal blow.",
+   "v": "1回の行動で直線上を最大2マス突進する：通過したマス上とその隣（同じ層）にいる他勢力の動物は通常の一撃を受ける。"
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "こん棒状やトゲのある尾をぐるりと振り回す：隣にいる他勢力の動物すべてに通常の一撃を与え、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "空から翼をたたんで急降下し、真下か2マス以内の地上または水面にいる動物を襲う：通常の一撃、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there far smaller than itself is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "口を開けて隣の群れの中を突き進む：そこにいる自分よりはるかに小さい他勢力の動物はすべて丸呑みにされ、食べた分だけ回復する。このターンの攻撃として扱う。"
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "水中から飛び出し、真上か隣のマスの水面にいる動物を襲う：通常の一撃、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
+   "v": "湿地・川辺・湖岸の泥の中を転げ回る：すぐに回復し、毒が消える。"
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
+   "v": "群れが隣の動物を取り囲み、羽ばたいて熱し蒸し殺す：反撃なしで通常の一撃を与える。とどめは刺さない。"
+  },
+  {
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
+   "v": "2マス以内の動物に毒液を吹きかける：相手は毒状態になる。"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "大きなはさみを猛スピードで閉じ、つぶれる泡が衝撃波を放つ：隣の動物は通常の一撃を受け、気絶する（次のターン行動半減）。とどめは刺さない。"
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal far smaller than itself on that tile and the tiles beside it is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "隣の魚群の周りに泡の輪を吐き、その中を下から突き上げる：そのマスと隣接マスにいる自分よりはるかに小さい他勢力の動物はすべて丸呑みにされ、食べた分だけ回復する。このターンの攻撃として扱う。"
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "装甲を打ち破る：ラッコは胸にのせた石で貝を割り、ヒゲワシは骨やカメを高所から岩に落とす。隣の動物に反撃なしで通常の一撃を与える。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "コロニーがあふれ出して襲撃する：隣にいる獲物の動物はそれぞれ1マス離れて逃げ、逃げ場がなければ通常の一撃を受ける。反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "働きアリが自らの体を破裂させ、粘つく黄色い毒を攻撃者に浴びせる：隣にいる他勢力の動物すべてが通常の一撃を受け、粘液で固められる（次のターン行動半減）。群れ自体は消える。"
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, at a cost of some of its own HP (it regrows them).",
+   "v": "体の後端から粘つく白い糸を放つ：隣にいる他勢力の動物は絡め取られて次のターンの行動が半分になるが、自分もHPをいくらか失う（糸は再生する）。"
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
+   "v": "とげを逆立て、隣の動物に後ろ向きに突進する：反撃なしで通常の一撃を与え、傷口に残ったとげで相手は毒状態になる。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "{0} attacked the {1}, which dived into its burrow",
+   "v": "{0}が{1}を攻撃したが、相手は巣穴に潜った"
+  },
+  {
+   "k": "The {0} cowed {1}: half its actions next turn",
+   "v": "{0}が{1}を威嚇した：次のターン行動半減"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it",
+   "v": "{0}が{1}を囲んで蒸し焼きにした"
+  },
+  {
+   "k": "A crushing bite swallows even spiny, shelled or rolled-up prey. Abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "噛み砕きは、とげや殻のある獲物、丸まった獲物さえ丸呑みにする。能力はダメージの数値を変えない：歯、鉤爪、牙、ハンマー、群れや大群が動物の攻撃にタイプを与え、そのタイプが攻撃の効き具合を決める（「攻撃タイプと防御タイプ」を参照）。"
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole. A burrower dives into its burrow when attacked and the attack misses, once a turn, unless the attacker has electric sense. Armour, a thick hide or a coat give defense types, not less damage.",
+   "v": "群れや魚群をつくる動物は、隣に仲間がいると1匹だけ狙われて丸呑みされることはない。穴を掘る動物は攻撃されると巣穴に潜り、1ターンに1回攻撃が外れる。ただし攻撃側が電気感覚を持つ場合を除く。装甲、厚い皮膚、毛皮はダメージを減らすのではなく、防御タイプを与える。"
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others.",
+   "v": "ある防御に対して、攻撃タイプは無効（その動物を狙うことすらできない）、耐性（ダメージ半減、気絶・拘束・毒は効かない）、有利（ダメージ1.5倍）のいずれかになりうる。酸は石灰の殻を溶かし、ガラス質は打撃で砕け、熱はキチンを煮え立たせ、神経のない動物は威嚇や閃光を気にせず、反響と電気感覚は墨の中でも獲物を見つける。アイコンにカーソルを合わせると、そのタイプとほかのタイプとの相性がわかる。"
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or a stun, a hold or poison. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "能力と特殊行動はダメージの数値を変えない：タイプを与えるか、気絶・拘束・毒を与える。動物の通常攻撃と反撃は、歯、鉤爪、牙、ハンマー、群れや大群が与えるタイプになる（その相手に最も効くもの）。どれもなければタイプはない。離れた場所からの射撃は反撃を受けない。"
+  },
+  {
+   "k": "Spiny, shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same.",
+   "v": "とげのある動物、殻のある動物、丸まった動物、膨らんだ動物は丸呑みされない。ただし噛み砕きならそれでも丸呑みにできる。"
+  },
+  {
+   "k": "Teeth, talons, tusks and clubs give an animal's attacks a type: a shearing bite does half against chitin or a shell, a blow of blunt force half again against shells and glass.",
+   "v": "歯、鉤爪、牙、ハンマーは動物の攻撃にタイプを与える：切断の噛みつきはキチンや殻には半分のダメージ、打撃は殻やガラス質に1.5倍のダメージ。"
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole.",
+   "v": "群れや魚群をつくる動物は、隣に仲間がいると1匹だけ狙われて丸呑みされることはない。"
+  },
+  {
+   "k": "Camouflage hides an animal from its enemies in its own habitats; a burrower dives into its burrow and the attack misses, once a turn.",
+   "v": "カモフラージュは自分の生息地で動物を敵の目から隠す。穴を掘る動物は巣穴に潜り、1ターンに1回攻撃が外れる。"
+  },
+  {
+   "k": "Trap",
+   "v": "罠"
+  },
+  {
+   "k": "Waits in a web, behind a lure or at the bottom of a pit: its prey that moves onto its tile or next to it is eaten there, once a turn, unless it can't be swallowed whole.",
+   "v": "巣の中、疑似餌の陰、穴の底で待ち構える：自分のマスや隣のマスに移動してきた獲物は、1ターンに1回その場で食べられる。ただし丸呑みできない獲物は除く。"
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, it heals by what it drinks, and its anticoagulant saliva keeps what it bit from healing next turn.",
+   "v": "血を吸う：噛みつきは刺突タイプで、自分より大きいあらゆるサイズの動物を捕食でき、吸った血で回復し、血液凝固を防ぐ唾液のため噛まれた相手は次のターン回復できない。"
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go weak with low blood sugar and can't heal next turn.",
+   "v": "水中にインスリンの雲を放つ：隣にいる、獲物とする魚は低血糖で弱り、次のターン回復できない。"
+  },
+  {
+   "k": "Masquerade Mimicry",
+   "v": "隠蔽擬態"
+  },
+  {
+   "k": "Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping.",
+   "v": "食べる価値のないものになりすます：小枝、葉、石、鳥のふん。"
+  },
+  {
+   "k": "Batesian Mimicry",
+   "v": "ベイツ型擬態"
+  },
+  {
+   "k": "A harmless species wearing a dangerous one's warning colours.",
+   "v": "無害な種が危険な種の警告色をまとう。"
+  },
+  {
+   "k": "Müllerian Mimicry",
+   "v": "ミュラー型擬態"
+  },
+  {
+   "k": "Poisonous species sharing one warning pattern, so predators learn it faster.",
+   "v": "毒のある種どうしが一つの警告模様を共有し、捕食者がより早く覚える。"
+  },
+  {
+   "k": "The {1} walked into the {0}'s trap and was eaten (+{2} HP)",
+   "v": "{1}は{0}の罠にかかって食べられた（HP+{2}）"
+  },
+  {
+   "k": "Can't heal next turn",
+   "v": "次のターン回復不可"
+  },
+  {
+   "k": "The {0} let out insulin: {1} can't heal next turn",
+   "v": "{0}がインスリンを放った：{1}（次のターン回復不可）"
+  },
+  {
+   "k": "Left alone for its colours",
+   "v": "体色のおかげで手出しされない"
+  },
+  {
+   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
+   "v": "自前またはまねた警告色：AIや野生動物は手を出さない。ただし鈍感（精神）を持つ相手は除く"
+  },
+  {
+   "k": "the {0} can't heal next turn",
+   "v": "{0}は次のターン回復できない"
+  },
+  {
+   "k": "Animals that can regenerate heal twice as fast. A group that can't heal doesn't, and a hungry one loses HP instead.",
+   "v": "再生できる動物は2倍の速さで回復する。回復できない群れは回復せず、飢えた群れは逆にHPを失う。"
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound: no healing next turn).",
+   "v": "状態異常は3種類で、いずれも1ターン続く：拘束（巣、巻きつき、気絶、粘液、威嚇：次のターンの行動が半分になる）、毒（毒液、毒のある体、刺胞、病原体：ターン終了時に最大HPの5分の1を失う。それまでに再び毒を受けても、失うのは一度きり）、回復不可（インスリン、吸血動物による傷：次のターン回復しない）。"
+  },
+  {
+   "k": "A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "クモの巣は、そのマスに入ってきたほかの動物をそのターンの終わりまでその場に捕らえる。"
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "能力と特殊行動はダメージの数値を変えない：タイプを与えるか、3種類の状態異常のどれかを与える。動物の通常攻撃と反撃は、歯、鉤爪、牙、ハンマー、群れや大群が与えるタイプになる（その相手に最も効くもの）。どれもなければタイプはない。離れた場所からの射撃は反撃を受けない。"
+  },
+  {
+   "k": "Insulin and a blood feeder's bite keep an animal from healing next turn.",
+   "v": "インスリンや吸血動物の噛みつきを受けた動物は、次のターン回復できない。"
+  },
+  {
+   "k": "Orb-weavers, anglerfish and antlions wait for their food: prey that walks onto their tile or next to it is eaten there.",
+   "v": "コガネグモ、チョウチンアンコウ、アリジゴクは獲物を待ち構える：そのマスや隣のマスに入ってきた獲物はその場で食べられる。"
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours that AI players and wild animals leave alone.",
+   "v": "擬態は3種類ある：隠蔽擬態は動物を小枝や石に見せかけ、ベイツ型擬態とミュラー型擬態の動物は警告色をまとい、AIや野生動物はそれに手を出さない。"
+  },
+  {
+   "k": "In masquerade an animal passes for an object a predator ignores: stick insects for twigs, leaf insects and katydids for leaves, the bolas spider and many caterpillars for bird droppings, the stonefish for a rock. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
+   "v": "隠蔽擬態では、動物は捕食者が気にも留めない物になりすます。ナナフシは小枝に、コノハムシやキリギリスの仲間は葉に、ナゲナワグモや多くのイモムシは鳥のふんに、オニダルマオコゼは岩に化ける。模倣の歴史は古く、中国のジュラ紀のシリアゲムシの仲間はイチョウの葉に擬態していた。"
+  },
+  {
+   "k": "Named after Henry Walter Bates, who noticed in the Amazon in the 1860s that tasty butterflies copied the colours of distasteful ones. Hoverflies copy wasps, scarlet kingsnakes copy coral snakes, ant-mimicking jumping spiders wave their front legs like antennae, and the mimic octopus of Indonesia impersonates lionfish and sea snakes. The bluff works only while the mimics are rarer than their models.",
+   "v": "ヘンリー・ウォルター・ベイツにちなむ。彼は1860年代にアマゾンで、おいしいチョウがまずいチョウの色をまねていることに気づいた。ハナアブはハチを、スカーレットキングヘビはサンゴヘビをまね、アリに擬態するハエトリグモは前脚を触角のように振り、インドネシアのミミックオクトパスはミノカサゴやウミヘビに化ける。このはったりが通用するのは、擬態する側がモデルより少ないあいだだけだ。"
+  },
+  {
+   "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
+   "v": "フリッツ・ミュラーは1879年、まずい種がいくつも一つの模様を共有すると、何を食べてはいけないかを学ぶ若い捕食者に食べられる数がそれぞれ減ることを示した。別種のドクチョウは地域ごとにそっくりな姿をしており、ミツバチとスズメバチは黄色と黒の縞を共有し、マダラガの仲間も同様だ。多くのヤドクガエルやサンゴヘビも色を共有している。"
   }
  ]
 }

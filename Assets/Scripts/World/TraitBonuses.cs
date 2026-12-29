@@ -174,7 +174,7 @@ namespace NaturalHistory.World
             sum.foundKeeps |= e.foundKeeps; sum.tame |= e.tame; sum.kinGuard |= e.kinGuard; sum.kinStrength |= e.kinStrength;
             sum.breedEveryTurn |= e.breedEveryTurn; sum.kinBreedRefund |= e.kinBreedRefund; sum.evolveHalf |= e.evolveHalf;
             sum.kinFury |= e.kinFury; sum.homeFury |= e.homeFury; sum.speciesFinds |= e.speciesFinds; sum.groundFinds |= e.groundFinds;
-            sum.cloak |= e.cloak; sum.centerFreeMove |= e.centerFreeMove; sum.fungusFood |= e.fungusFood;
+            sum.cloak |= e.cloak; sum.shunned |= e.shunned; sum.centerFreeMove |= e.centerFreeMove; sum.fungusFood |= e.fungusFood;
             sum.underMoves |= e.underMoves; sum.skyMoves |= e.skyMoves; sum.rainMoves |= e.rainMoves;
             sum.rainBreedFree |= e.rainBreedFree; sum.riverBreedFree |= e.riverBreedFree;
             sum.desertAdapted |= e.desertAdapted; sum.coldAdapted |= e.coldAdapted; sum.bigGame |= e.bigGame;
@@ -291,6 +291,8 @@ namespace NaturalHistory.World
             if (e.groundFinds)         lines.Add(Loc.T("One more reward for each new kind of ground it discovers"));
             if (e.cloak && brief)      lines.Add(Loc.T("Unseen by its colours"));
             else if (e.cloak)          lines.Add(Loc.T("Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it"));
+            if (e.shunned && brief)    lines.Add(Loc.T("Left alone for its colours"));
+            else if (e.shunned)        lines.Add(Loc.T("Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)"));
             if (e.centerFreeMove)      lines.Add(Loc.T("Moving onto your habitat centers and the tiles next to them takes no action"));
             if (e.fungusFood)          lines.Add(Loc.T("Fungi on or next to its tile are food: it doesn't go hungry there"));
             if (e.underMoves)          lines.Add(Loc.F("+{0} actions on a turn it starts underground or on the seabed", SignatureMoves));

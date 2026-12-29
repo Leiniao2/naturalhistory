@@ -47559,6 +47559,418 @@
   {
    "k": "Mimicry",
    "v": "Мимикрия"
+  },
+  {
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned.",
+   "v": "Укус или жало впрыскивает яд: поражённая, но не убитая группа отравляется."
+  },
+  {
+   "k": "Covered in stinging cells: what it hits is poisoned, and so is whatever attacks it.",
+   "v": "Покрыт стрекательными клетками: тот, кого он поражает, отравляется, как и тот, кто атакует его."
+  },
+  {
+   "k": "Its body is poisonous: whatever attacks it is poisoned. Its predators, used to it, eat it unharmed.",
+   "v": "Его тело ядовито: напавший отравляется. Привыкшие к нему хищники съедают его без вреда."
+  },
+  {
+   "k": "Its attacks are electric shocks: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "Его атаки — удары током: поражённая, но не убитая группа оглушается, и на следующем ходу у неё лишь половина действий."
+  },
+  {
+   "k": "Sprays a burning chemical at attackers: whatever attacks it has half its actions next turn.",
+   "v": "Обрызгивает нападающих жгучим веществом: у того, кто его атакует, на следующем ходу лишь половина действий."
+  },
+  {
+   "k": "Bristles with spines: it can't be swallowed whole.",
+   "v": "Ощетинился шипами: его нельзя проглотить целиком."
+  },
+  {
+   "k": "Rolls into an armoured ball: it can't be swallowed whole.",
+   "v": "Сворачивается в бронированный шар: его нельзя проглотить целиком."
+  },
+  {
+   "k": "Swings a clubbed or spiked tail: its attacks and counterattacks are blows of blunt force.",
+   "v": "Бьёт булавовидным или шипастым хвостом: его атаки и контратаки относятся к типу «удар»."
+  },
+  {
+   "k": "Hunts in packs: with another group of its side (of its species, if wild) on or next to the target's tile, its attacks are a mass attack.",
+   "v": "Охотится стаей: если другая группа его стороны (или его вида, если он дикий) находится на клетке цели или рядом с ней, его атаки относятся к типу «масса»."
+  },
+  {
+   "k": "Regrows lost parts: it heals twice as fast.",
+   "v": "Отращивает утраченные части: лечится вдвое быстрее."
+  },
+  {
+   "k": "Leaves a tail, arm or leg behind: once, it survives a blow that would wipe it out.",
+   "v": "Оставляет хвост, лапу или руку: один раз переживает удар, который уничтожил бы его."
+  },
+  {
+   "k": "Dives into its burrow when attacked: the attack misses (once a turn), unless the attacker senses it through the ground with electric sense.",
+   "v": "Ныряет в нору при нападении: атака промахивается (раз за ход), если только нападающий не чувствует его сквозь землю электрочувством."
+  },
+  {
+   "k": "Pulls into its shell: it can't be swallowed whole, unless the attacker has a crushing bite.",
+   "v": "Прячется в панцирь: его нельзя проглотить целиком, если только у нападающего нет дробящего укуса."
+  },
+  {
+   "k": "Lives in herds: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "Живёт стадами: если рядом находится другая группа его стороны (или его вида, если он дикий), его нельзя отбить от стада и проглотить целиком."
+  },
+  {
+   "k": "Swims in schools: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "Плавает косяками: если рядом находится другая группа его стороны (или его вида, если он дикий), его нельзя отбить от косяка и проглотить целиком."
+  },
+  {
+   "k": "Charges with horns, tusks or head: its attacks are blows of blunt force.",
+   "v": "Бросается вперёд рогами, бивнями или головой: его атаки относятся к типу «удар»."
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and spiny, rolled-up or shelled prey can still be swallowed whole.",
+   "v": "Прокусывает кости и панцири: его атаки относятся к типу «удар», а колючую, свернувшуюся или панцирную добычу всё равно можно проглотить целиком."
+  },
+  {
+   "k": "So heavy it crushes what is underfoot: its attacks are blows of blunt force and also hit one more foreign group on the target tile.",
+   "v": "Настолько тяжёл, что давит всё под ногами: его атаки относятся к типу «удар» и задевают ещё одну чужую группу на клетке цели."
+  },
+  {
+   "k": "Overwhelms with sheer numbers: its attacks are a mass attack, and it can attack animals of any size bigger than itself.",
+   "v": "Берёт числом: его атаки относятся к типу «масса», и он может атаковать животных любого размера, крупнее себя."
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, and it heals by what it drinks.",
+   "v": "Пьёт кровь: его укусы относятся к типу «прокол», он может питаться животными любого размера, крупнее себя, и лечится выпитой кровью."
+  },
+  {
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison.",
+   "v": "Несёт заразу в укусе: поражённая группа заражается, и это действует как яд."
+  },
+  {
+   "k": "Lives off a thick layer of fat: it loses HP more slowly when it has no food.",
+   "v": "Живёт за счёт толстого слоя жира: без еды теряет ОЗ медленнее."
+  },
+  {
+   "k": "Breeds fast: it can reproduce sooner after each birth.",
+   "v": "Быстро размножается: после каждого рождения может размножиться раньше."
+  },
+  {
+   "k": "Swallows air and swells when attacked: it can't be swallowed whole.",
+   "v": "При нападении заглатывает воздух и раздувается: его нельзя проглотить целиком."
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker has half its actions next turn.",
+   "v": "При нападении вспыхивает светом: у испуганного нападающего на следующем ходу лишь половина действий."
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks shear.",
+   "v": "Пилообразные зубы, рассекающие плоть: его атаки относятся к типу «рассечение»."
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks pierce.",
+   "v": "Хватает и пронзает острыми или серповидными когтями: его атаки относятся к типу «прокол»."
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks pierce.",
+   "v": "Пронзает клювом-кинжалом или мечом: его атаки относятся к типу «прокол»."
+  },
+  {
+   "k": "Gores with long tusks: its attacks pierce.",
+   "v": "Пронзает длинными бивнями: его атаки относятся к типу «прокол»."
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks are acid.",
+   "v": "Размягчает раковины и плоть кислотной слюной, прежде чем вбуравиться: его атаки относятся к типу «кислота»."
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "Бьёт добычу направленными звуковыми импульсами: поражённая, но не убитая группа оглушается, и на следующем ходу у неё лишь половина действий."
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn.",
+   "v": "Хватает добычу руками и щупальцами с присосками или крючьями: поражённая, но не убитая группа удерживается, и на следующем ходу у неё лишь половина действий."
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn.",
+   "v": "Пускает по телу волны цветных полос, завораживая добычу: у поражённой, но не убитой группы на следующем ходу лишь половина действий."
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks are blows of blunt force.",
+   "v": "Бьёт пружинной дубинкой со скоростью пули: его атаки относятся к типу «удар»."
+  },
+  {
+   "k": "Kicks out hard: its attacks and counterattacks are blows of blunt force.",
+   "v": "Сильно лягается: его атаки и контратаки относятся к типу «удар»."
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it.",
+   "v": "Шкура толщиной в несколько сантиметров, почти без чувствительности."
+  },
+  {
+   "k": "Bony plates and scutes set in its skin.",
+   "v": "Костные пластины и щитки в коже."
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron.",
+   "v": "Его нога покрыта чешуями из сульфида железа — единственное животное в железной броне."
+  },
+  {
+   "k": "A thick, hardened outer skeleton.",
+   "v": "Толстый затвердевший наружный скелет."
+  },
+  {
+   "k": "A deep, shaggy coat against the cold.",
+   "v": "Глубокий косматый мех от холода."
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it is poisoned.",
+   "v": "Его шипы несут яд: нападающий отравляется."
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn.",
+   "v": "Швыряет зазубренные жгучие волоски в глаза нападающему: у того на следующем ходу лишь половина действий."
+  },
+  {
+   "k": "The whole colony turns out against an intruder: its attacks and counterattacks are a mass attack.",
+   "v": "Вся колония выходит против чужака: её атаки и контратаки относятся к типу «масса»."
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, its attacks and counterattacks are a mass attack.",
+   "v": "Сообща отгоняет нападающих: если рядом другая группа его стороны (или его вида, если он дикий), его атаки и контратаки относятся к типу «масса»."
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: a startled attacker has half its actions next turn.",
+   "v": "Показывает нападающим глазчатые пятна или пугающие цвета: у испуганного нападающего на следующем ходу лишь половина действий."
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "Пускает сильный разряд через окружающую воду: каждое чужое животное на его клетке и соседних клетках его слоя получает обычный удар и оглушается (половина действий на следующем ходу). Никогда не убивает."
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills.",
+   "v": "Брызгает жгучим веществом на соседнее животное: обычный удар и половина действий на следующем ходу. Никогда не убивает."
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "Бьёт хвостом по воде, как косатки, оглушающие сельдь: соседнее животное получает обычный удар и оглушается (половина действий на следующем ходу). Никогда не убивает."
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
+   "v": "Рычит, трубит или бьёт себя в грудь: соседние чужие животные не крупнее его запуганы, и на следующем ходу у них лишь половина действий."
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed until the end of the next turn.",
+   "v": "Подаёт сигнал тревоги: животных его стороны в пределах 2 клеток нельзя застать врасплох до конца следующего хода."
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: a shearing attack with no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "Атакует соседнее животное, хватает и вращается: атака типа «рассечение» без контратаки, а выживший удерживается (половина действий на следующем ходу). Это его атака за ход."
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) take a normal blow.",
+   "v": "С грохотом несётся по прямой, до 2 клеток за одно действие: чужие животные на пересекаемых клетках и рядом с ними (в его слое) получают обычный удар."
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Описывает полный круг булавовидным или шипастым хвостом: каждое соседнее чужое животное получает обычный удар, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "С неба складывает крылья и падает на животное на земле или на поверхности воды прямо под ним или в пределах 2 клеток: обычный удар, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there far smaller than itself is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "С раскрытой пастью бросается сквозь соседний рой: каждое чужое животное там, намного меньше его, проглатывается, и он лечится, поедая их. Это его атака за ход."
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Из-под воды выпрыгивает на животное на поверхности воды прямо над ним или на соседней клетке: обычный удар, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
+   "v": "Валяется в грязи на болоте, у реки или на берегу озера: сразу лечится и избавляется от яда."
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
+   "v": "Рой облепляет соседнее животное шаром и жужжит, пока не сварит его: обычный удар, без контратаки. Никогда не убивает."
+  },
+  {
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
+   "v": "Плюёт ядом в животное на расстоянии до 2 клеток: оно отравлено."
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "Захлопывает большую клешню так быстро, что схлопывающийся пузырь порождает ударную волну: соседнее животное получает обычный удар и оглушается (половина действий на следующем ходу). Никогда не убивает."
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal far smaller than itself on that tile and the tiles beside it is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "Выдувает кольцо пузырей вокруг соседнего косяка и бросается сквозь него вверх: каждое чужое животное намного меньше его на этой клетке и соседних с ней проглатывается, и он лечится, поедая их. Это его атака за ход."
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Вскрывает броню: калан разбивает раковины о камень на груди, бородач сбрасывает кости и черепах на скалы с высоты. Обычный удар по соседнему животному, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Колония выплёскивается в набег: каждое соседнее животное, на которое она охотится, отбегает от неё на клетку, а если бежать некуда — получает обычный удар, без контратаки. Это её атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "Рабочие муравьи разрывают собственное тело и обрызгивают нападающих липким жёлтым ядом: каждое соседнее чужое животное получает обычный удар и приклеивается (половина действий на следующем ходу). Сама группа исчезает."
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, at a cost of some of its own HP (it regrows them).",
+   "v": "Выбрасывает из заднего конца тела липкие белые нити: соседние чужие животные запутываются, и на следующем ходу у них лишь половина действий, ценой части его собственных ОЗ (нити отрастают заново)."
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
+   "v": "Поднимает иглы и врезается задом наперёд в соседнее животное: обычный удар, без контратаки, а оставшиеся в ране иглы отравляют его. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "{0} attacked the {1}, which dived into its burrow",
+   "v": "{0} напал на {1}, но тот нырнул в нору"
+  },
+  {
+   "k": "The {0} cowed {1}: half its actions next turn",
+   "v": "{0} запугал: {1} — половина действий на следующем ходу"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it",
+   "v": "{0} облепил и перегрел: {1}"
+  },
+  {
+   "k": "A crushing bite swallows even spiny, shelled or rolled-up prey. Abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "Дробящий укус позволяет проглотить даже колючую, панцирную или свернувшуюся добычу. Способности не меняют чисел урона: зубы, когти, бивни, дубинки, стая или рой придают атакам животного свой тип, а тип решает, насколько сильно они бьют (см. «Типы атаки и защиты»)."
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole. A burrower dives into its burrow when attacked and the attack misses, once a turn, unless the attacker has electric sense. Armour, a thick hide or a coat give defense types, not less damage.",
+   "v": "Стада и косяки с союзником рядом нельзя разбить поодиночке и проглотить целиком. Роющее животное при нападении ныряет в нору, и атака промахивается, раз за ход, если только у нападающего нет электрочувства. Броня, толстая шкура или мех дают типы защиты, а не уменьшают урон."
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others.",
+   "v": "Против защиты тип атаки может быть бесполезен (его нельзя даже направить на это животное), ослаблен (половина урона, а оглушение, захват или яд не срабатывают) или силён (в полтора раза больше урона). Кислота разъедает известковые раковины, стекло разбивается от удара, жар заваривает хитин, животное без нервов не замечает угроз и вспышек, а эхо и электрочувство находят добычу в чернилах. Наведите курсор на значок, чтобы увидеть, как его тип соотносится с другими."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or a stun, a hold or poison. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "Способности и особые действия не меняют чисел урона: они дают тип либо оглушение, захват или яд. Обычные атаки и контратаки животного относятся к типу, который дают его зубы, когти, бивни, дубинка, стая или рой (тому, что лучше всего действует против этого противника); без них у атак нет типа. Выстрелы издалека не получают контратаки."
+  },
+  {
+   "k": "Spiny, shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same.",
+   "v": "Колючих, панцирных, свернувшихся и раздувшихся животных нельзя проглотить целиком; дробящий укус всё равно их глотает."
+  },
+  {
+   "k": "Teeth, talons, tusks and clubs give an animal's attacks a type: a shearing bite does half against chitin or a shell, a blow of blunt force half again against shells and glass.",
+   "v": "Зубы, когти, бивни и дубинки придают атакам животного тип: укус типа «рассечение» наносит хитину или раковине половину урона, а удар — раковинам и стеклу в полтора раза больше."
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole.",
+   "v": "Стада и косяки с союзником рядом нельзя разбить поодиночке и проглотить целиком."
+  },
+  {
+   "k": "Camouflage hides an animal from its enemies in its own habitats; a burrower dives into its burrow and the attack misses, once a turn.",
+   "v": "Маскировка скрывает животное от врагов в его собственных местах обитания; роющее животное ныряет в нору, и атака промахивается, раз за ход."
+  },
+  {
+   "k": "Trap",
+   "v": "Ловушка"
+  },
+  {
+   "k": "Waits in a web, behind a lure or at the bottom of a pit: its prey that moves onto its tile or next to it is eaten there, once a turn, unless it can't be swallowed whole.",
+   "v": "Подстерегает в паутине, за приманкой или на дне ямки: добыча, переместившаяся на его клетку или рядом, съедается там, раз за ход, если её можно проглотить целиком."
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, it heals by what it drinks, and its anticoagulant saliva keeps what it bit from healing next turn.",
+   "v": "Пьёт кровь: его укусы относятся к типу «прокол», он может питаться животными любого размера, крупнее себя, лечится выпитой кровью, а его противосвёртывающая слюна не даёт укушенному лечиться на следующем ходу."
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go weak with low blood sugar and can't heal next turn.",
+   "v": "Выпускает в воду облако инсулина: соседние рыбы, на которых он охотится, слабеют от низкого сахара в крови и не могут лечиться на следующем ходу."
+  },
+  {
+   "k": "Masquerade Mimicry",
+   "v": "Мимезия"
+  },
+  {
+   "k": "Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping.",
+   "v": "Выдаёт себя за то, что не стоит есть: веточку, лист, камень или птичий помёт."
+  },
+  {
+   "k": "Batesian Mimicry",
+   "v": "Бейтсовская мимикрия"
+  },
+  {
+   "k": "A harmless species wearing a dangerous one's warning colours.",
+   "v": "Безвредный вид носит предупреждающую окраску опасного."
+  },
+  {
+   "k": "Müllerian Mimicry",
+   "v": "Мюллеровская мимикрия"
+  },
+  {
+   "k": "Poisonous species sharing one warning pattern, so predators learn it faster.",
+   "v": "Ядовитые виды носят общий предупреждающий узор, и хищники быстрее его выучивают."
+  },
+  {
+   "k": "The {1} walked into the {0}'s trap and was eaten (+{2} HP)",
+   "v": "{0} поймал в ловушку и съел: {1} (+{2} ОЗ)"
+  },
+  {
+   "k": "Can't heal next turn",
+   "v": "Не может лечиться на следующем ходу"
+  },
+  {
+   "k": "The {0} let out insulin: {1} can't heal next turn",
+   "v": "{0} выпустил инсулин (не могут лечиться на следующем ходу: {1})"
+  },
+  {
+   "k": "Left alone for its colours",
+   "v": "Не трогают из-за окраски"
+  },
+  {
+   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
+   "v": "Предупреждающая окраска, своя или скопированная: ИИ и дикие животные его не трогают, если только они не бесчувственны (психика)"
+  },
+  {
+   "k": "the {0} can't heal next turn",
+   "v": "{0} не может лечиться на следующем ходу"
+  },
+  {
+   "k": "Animals that can regenerate heal twice as fast. A group that can't heal doesn't, and a hungry one loses HP instead.",
+   "v": "Животные, способные к регенерации, лечатся вдвое быстрее. Группа, которая не может лечиться, не лечится, а голодная вместо этого теряет ОЗ."
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound: no healing next turn).",
+   "v": "Есть три недуга, каждый на один ход: удержание (паутина, кольца, оглушение, клей, угроза: на следующем ходу лишь половина действий), отравление (яд, ядовитое тело, стрекательные клетки, микробы: в конце хода теряется пятая часть максимальных ОЗ; если отравить снова до этого, потеря всё равно будет одна) и запрет лечения (инсулин, рана от кровососа: на следующем ходу лечения нет)."
+  },
+  {
+   "k": "A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "Паутина удерживает любое другое животное, вошедшее на её клетку, до конца хода."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "Способности и особые действия не меняют чисел урона: они дают тип либо один из трёх недугов. Обычные атаки и контратаки животного относятся к типу, который дают его зубы, когти, бивни, дубинка, стая или рой (тому, что лучше всего действует против этого противника); без них у атак нет типа. Выстрелы издалека не получают контратаки."
+  },
+  {
+   "k": "Insulin and a blood feeder's bite keep an animal from healing next turn.",
+   "v": "Инсулин и укус кровососа не дают животному лечиться на следующем ходу."
+  },
+  {
+   "k": "Orb-weavers, anglerfish and antlions wait for their food: prey that walks onto their tile or next to it is eaten there.",
+   "v": "Пауки-кругопряды, удильщики и муравьиные львы поджидают пищу: добыча, зашедшая на их клетку или рядом, съедается там."
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours that AI players and wild animals leave alone.",
+   "v": "Три вида подражания: мимезия маскирует животное под веточку или камень; бейтсовские и мюллеровские подражатели носят предупреждающую окраску, и ИИ и дикие животные их не трогают."
+  },
+  {
+   "k": "In masquerade an animal passes for an object a predator ignores: stick insects for twigs, leaf insects and katydids for leaves, the bolas spider and many caterpillars for bird droppings, the stonefish for a rock. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
+   "v": "При мимезии животное выдаёт себя за предмет, который хищник не замечает: палочники — за веточки, листовидки и кузнечики — за листья, паук-болас и многие гусеницы — за птичий помёт, рыба-камень — за скалу. Подражание очень древнее: скорпионница из юрских отложений Китая имитировала листья гинкго."
+  },
+  {
+   "k": "Named after Henry Walter Bates, who noticed in the Amazon in the 1860s that tasty butterflies copied the colours of distasteful ones. Hoverflies copy wasps, scarlet kingsnakes copy coral snakes, ant-mimicking jumping spiders wave their front legs like antennae, and the mimic octopus of Indonesia impersonates lionfish and sea snakes. The bluff works only while the mimics are rarer than their models.",
+   "v": "Названа в честь Генри Уолтера Бейтса, который в 1860-х годах заметил в Амазонии, что вкусные бабочки копируют окраску несъедобных. Журчалки подражают осам, алая королевская змея — коралловым аспидам, муравьевидные пауки-скакуны машут передними ногами, как усиками, а индонезийский мимический осьминог выдаёт себя за крылатку и морскую змею. Блеф работает, лишь пока подражателей меньше, чем их образцов."
+  },
+  {
+   "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
+   "v": "Фриц Мюллер показал в 1879 году, что когда несколько несъедобных видов носят общий узор, каждый теряет меньше особей от молодых хищников, которые учатся, что нельзя есть. Бабочки-геликониды разных видов похожи друг на друга от региона к региону; пчёлы и осы носят общие жёлто-чёрные полосы, как и пестрянки, а многие древолазы и коралловые аспиды тоже делят свою окраску."
   }
  ]
 }

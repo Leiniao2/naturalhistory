@@ -7506,6 +7506,18 @@
    ]
   },
   {
+   "item": "batesian_mimicry",
+   "tags": [
+    "Animal"
+   ]
+  },
+  {
+   "item": "mullerian_mimicry",
+   "tags": [
+    "Animal"
+   ]
+  },
+  {
    "item": "horns",
    "tags": [
     "Horned"
@@ -31945,7 +31957,6 @@
     "warning_colours",
     "chemoreceptors",
     "parthenogenesis",
-    "mimicry",
     "accessory_hearts",
     "antimicrobial_peptides",
     "blood_clotting",
@@ -31956,7 +31967,8 @@
     "neurosecretory_cells",
     "pattern_receptors",
     "pulsing_vessel",
-    "uric_acid"
+    "uric_acid",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "nectar_feeding_node",
@@ -32804,7 +32816,8 @@
     "neurosecretory_cells",
     "pattern_receptors",
     "pulsing_vessel",
-    "uric_acid"
+    "uric_acid",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "superorganism",
@@ -32877,7 +32890,9 @@
     "neurosecretory_cells",
     "pattern_receptors",
     "pulsing_vessel",
-    "uric_acid"
+    "uric_acid",
+    "batesian_mimicry",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "light_signals",
@@ -33279,7 +33294,9 @@
     "neurosecretory_cells",
     "pattern_receptors",
     "pulsing_vessel",
-    "uric_acid"
+    "uric_acid",
+    "batesian_mimicry",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "eyespot_display",
@@ -35315,7 +35332,8 @@
     "pallium",
     "maternal_antibodies",
     "coronary_arteries",
-    "live_birth"
+    "live_birth",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "threat_display",
@@ -35831,7 +35849,9 @@
     "pulsing_vessel",
     "accessory_hearts",
     "internal_fertilisation",
-    "diapause"
+    "diapause",
+    "warning_colours",
+    "batesian_mimicry"
    ],
    "behaviors": [
     "light_signals",
@@ -36988,7 +37008,6 @@
    "group": "Jumping spider",
    "functions": [
     "venom_glands",
-    "mimicry",
     "book_lungs",
     "tracheae",
     "camera_eyes",
@@ -36997,7 +37016,9 @@
     "insulin_signalling",
     "internal_fertilisation",
     "neurosecretory_cells",
-    "pattern_receptors"
+    "pattern_receptors",
+    "warning_colours",
+    "batesian_mimicry"
    ],
    "behaviors": [
     "stalking",
@@ -38143,7 +38164,9 @@
     "accessory_hearts",
     "blood_clotting",
     "uric_acid",
-    "antifreeze_proteins"
+    "antifreeze_proteins",
+    "batesian_mimicry",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "light_following",
@@ -38586,7 +38609,8 @@
     "yolky_eggs",
     "internal_fertilisation",
     "ganglia",
-    "capillaries"
+    "capillaries",
+    "batesian_mimicry"
    ],
    "behaviors": [
     "tool_use",
@@ -39881,7 +39905,6 @@
     "toxic_skin",
     "warning_colours",
     "antimicrobial_peptides",
-    "mimicry",
     "chromatophores",
     "gills",
     "lateral_line_organ",
@@ -39896,7 +39919,8 @@
     "maternal_antibodies",
     "neurosecretory_cells",
     "pallium",
-    "pattern_receptors"
+    "pattern_receptors",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "egg_guarding",
@@ -39958,7 +39982,6 @@
     "hermaphroditism",
     "warning_colours",
     "regeneration_node",
-    "mimicry",
     "flame_cells",
     "mucus_coat",
     "chemoreceptors",
@@ -39969,7 +39992,8 @@
     "antimicrobial_peptides",
     "insulin_signalling",
     "neurosecretory_cells",
-    "osmoconformity"
+    "osmoconformity",
+    "batesian_mimicry"
    ],
    "behaviors": [
     "active_predation",
@@ -41556,7 +41580,8 @@
     "internal_fertilisation",
     "neurosecretory_cells",
     "osmoconformity",
-    "pattern_receptors"
+    "pattern_receptors",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "active_predation",
@@ -42145,7 +42170,8 @@
     "neurosecretory_cells",
     "pattern_receptors",
     "pulsing_vessel",
-    "uric_acid"
+    "uric_acid",
+    "mullerian_mimicry"
    ],
    "behaviors": [
     "paper_nests",
@@ -43695,7 +43721,8 @@
     "encapsulation",
     "melanisation",
     "internal_fertilisation",
-    "uric_acid"
+    "uric_acid",
+    "batesian_mimicry"
    ],
    "behaviors": [
     "ambush_hunting",

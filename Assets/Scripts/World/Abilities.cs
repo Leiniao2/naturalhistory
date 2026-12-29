@@ -21,10 +21,10 @@ namespace NaturalHistory.World
         public string gene;                          // and species expressing this gene
         public float minGene;                        //   at least this much
         public string type;                          // its attack or defense type (DamageTypes), "" for none
-        // what it does in a fight, for the abilities with no code of their own (TypedAbilities)
-        public float hit, guard, back, counter;
-        public string onHit, onTouch;
-        public bool withFriend;
+        // what it does in a fight through its type, for the abilities with no code of their own (TypedAbilities)
+        public bool strikes;                         // its attacks and counterattacks are of its type
+        public string onHit, onTouch;                // "poison" / "hold": on a target it hits / on whatever attacks it
+        public bool withFriend;                      //   only with a friend next to it (or its target)
         public bool NeedsUnlock => unlockFunctions.Count > 0 || unlockBehaviors.Count > 0;
     }
 
@@ -32,43 +32,29 @@ namespace NaturalHistory.World
     public class AbilitiesFile { public List<AbilityDefinition> abilities; }
 
     // Special abilities of animals, as in the real ones (Resources/Data/abilities.json): a species can
-    // have none, one or several. What each does in a fight is in Combat and ColonyGroup.Stats:
-    //  venom, stinging cells        their hits poison (HP lost each turn); stinging cells sting attackers back
-    //  poisonous                    whatever attacks it is poisoned, except its predators
-    //  electric shock               hits get through half the defense and stun (half its actions next turn)
-    //  sticky web, constriction     hits hold the target (half its actions next turn)
-    //  ink cloud, roll up           less damage taken; can't be swallowed whole
-    //  spines                       attackers take damage back; can't be swallowed whole
-    //  chemical spray               attackers lose HP and half their actions next turn
-    //  tail weapon                  counterattacks twice as hard
-    //  pack hunting                 more damage with a friend next to the target
+    // have none, one or several. They change no damage numbers: in a fight they work through their
+    // type (DamageTypes, TypedAbilities): teeth, talons, tusks, clubs, a pack or a swarm make its
+    // attacks and counterattacks of their type; armour, a hide or a coat give it a defense type; and
+    // stuns, holds and poisons take hold unless the other animal's defenses stop their type.
+    //  venom, stinging cells, disease   its hits poison; stinging cells poison attackers too
+    //  poisonous, reflex bleeding, venomous spines   whatever attacks it is poisoned
+    //  electric shock, sticky web, constriction, grasping arms, stunning clicks   hits stun or hold
+    //  chemical spray, slime, blood squirt, itching hairs, a flash, eyespots   attackers are held
+    //  ink cloud, silt cloud        escapes to a free tile next to it when attacked (Ink)
+    //  burrow                       the attack misses, once a turn, unless the attacker has electric sense
+    //  spines, roll up, shell, inflation, slime   can't be swallowed whole (a crushing bite still can);
+    //                               herds and schools neither, with a friend next to them
     //  ambush                       no counterattack before it has moved that turn
-    //  regeneration                 heals twice as fast
-    //  shed a limb                  survives one killing blow at 1 HP
-    //  echolocation, electroreception, keen eyes   see a tile further (FogOfWar); the first two see
-    //                               through camouflage, electroreception through burrows too
-    //  camouflage                   unseen in its own habitats, like protective colouring (Combat.Cloaked)
-    //  burrow, shell retreat        less damage taken (a shell: no swallowing whole)
-    //  herd, school                 less damage taken with a friend next to it
     //  vigilance                    can't be ambushed
-    //  charge                       more damage after moving that turn
-    //  crushing bite                ignores rolling up and shells, swallows spiny and shelled prey
-    //  trample                      hurts a second foreign group on the target tile
-    //  sprint                       one more action a turn
+    //  trample                      hits a second foreign group on the target tile
     //  swarm, blood feeding         attack animals of any bigger size; blood feeding heals by its bites
-    //  spreads disease              hits infect (HP lost each turn)
-    //  dormancy, blubber            no / half HP lost when it has no food
-    //  prolific breeder             reproduces every 2 turns
-    //  inflation                    puffs up when attacked: less damage taken, can't be swallowed whole
+    //  regeneration, autotomy, dormancy, blubber, prolific, sprint   healing, surviving, breeding, moving
+    //  echolocation, electroreception, keen eyes   see a tile further (FogOfWar); the first two see
+    //                               through camouflage and ink, electroreception through burrows too
+    //  camouflage                   unseen in its own habitats, like protective colouring (Combat.Cloaked)
+    //  trap                         a web, a lure or a pit: its prey that moves onto its tile or next
+    //                               to it is eaten there, once a turn (Combat.Trapped, ColonyGroup.MoveAlong)
     //  thanatosis                   plays dead: the first predator to go for it in a turn gives up
-    //  reflex bleeding              whatever attacks it is poisoned (its predators too)
-    //  blood squirt                 whatever attacks it is poisoned and has half its actions next turn
-    //  slime                        whatever attacks it chokes and has half its actions next turn; can't be swallowed whole
-    //  bioluminescence              its flash startles attackers: less damage taken
-    // (the last six in AnimalActions' fight hooks, with the actions' other lasting effects)
-    //  silt cloud                   as an ink cloud (Ink)
-    // and the many described by their data alone (TypedAbilities): serrated teeth, talons, armour,
-    // eyespots, venomous spines and the like
     // Some need a Function or Behavior first: a player's groups use them only once their species has
     // acquired it (unless the species can't acquire it at all); wild groups always have them.
     public static class Abilities
@@ -86,7 +72,7 @@ namespace NaturalHistory.World
                             Blubber = "blubber", Prolific = "prolific",
                             Inflation = "inflation", Thanatosis = "thanatosis", ReflexBleeding = "reflex_bleeding",
                             BloodSquirt = "blood_squirt", Slime = "slime", Bioluminescence = "bioluminescence",
-                            SiltCloud = "silt_cloud";
+                            SiltCloud = "silt_cloud", Trap = "trap";
 
         private static List<AbilityDefinition> all;
         private static readonly Dictionary<string, List<AbilityDefinition>> bySpecies = new();
@@ -182,6 +168,10 @@ namespace NaturalHistory.World
             return string.Join(" " + Loc.T("or") + " ", parts);
         }
 
+        // Its description, then its type's counters (DamageTypes.Brief)
+        public static string Text(AbilityDefinition a) =>
+            Loc.T(a.description) + (string.IsNullOrEmpty(a.type) ? "" : "\n   " + DamageTypes.Brief(a.type));
+
         // The species' abilities for a card, one per line: name, what it does, and, for a player's
         // species, what it still needs (owned: judged for the player's groups)
         public static string Describe(SpeciesDefinition def, bool owned)
@@ -191,7 +181,7 @@ namespace NaturalHistory.World
             var lines = new List<string>();
             foreach (var a in list)
             {
-                string line = $"• {Loc.T(a.name)}: {Loc.T(a.description)}";
+                string line = $"• {Loc.T(a.name)}: {Text(a)}";
                 if (RequiresUnlock(def, a) && !(owned && Unlocked(def, a)))
                     line += "\n   " + (owned ? Loc.F("Locked: needs {0}", UnlockText(a)) : Loc.F("Players need {0}", UnlockText(a)));
                 lines.Add(line);
@@ -216,6 +206,7 @@ namespace NaturalHistory.World
                 parts.Add(Loc.F(g.PoisonTurns == 1 ? "Poisoned: loses {0} HP next turn" : "Poisoned: loses {0} HP a turn for {1} turns",
                                 Mathf.CeilToInt(g.PoisonPerTurn), g.PoisonTurns));
             if (g.HeldTurns > 0) parts.Add(Loc.T("Held or stunned: half its actions next turn"));
+            if (g.NoHealTurns > 0) parts.Add(Loc.T("Can't heal next turn"));
             return string.Join("\n", parts);
         }
     }

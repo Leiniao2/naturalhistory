@@ -308,6 +308,9 @@ namespace NaturalHistory.World
         public bool MoveAlong(IReadOnlyList<HexCell> path)
         {
             if (!CanMove || IsBusy || JustBorn || Halted || path == null || path.Count == 0) return false;
+            // a trap (Abilities.Trap) on the way: it gets that far and no further, and is eaten there
+            int caught = Combat.Trapped(this, path, out var trapper);
+            if (caught >= 0) path = new List<HexCell>(path).GetRange(0, caught + 1);
             int cost = MoveRange.ActionsFor(this, path); // an action per tile, none onto ground its items cross free
             if (!HasActions(Mathf.Max(1, cost)) || path.Count > Mathf.Max(1, ActionsLeft) * MoveRange.FreeTilesShare) return false;
             var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight };
@@ -343,6 +346,7 @@ namespace NaturalHistory.World
             Begin(t);
             LastSteps = steps;
             Cell = prev;
+            if (trapper != null) Combat.Spring(trapper, this);
             return true;
         }
 

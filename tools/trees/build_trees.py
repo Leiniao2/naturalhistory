@@ -251,7 +251,9 @@ MORPHOLOGY = [
         ("ink_cloud", "Ink Cloud", "Cb", "chromatophores", "A cloud of ink covers the escape (cephalopods)."),
         ("warning_colours", "Warning Colours", "Cb", "epidermis", "Bright colours that advertise poison.", "toxin_production"),
         ("chemical_spray", "Chemical Spray", "Pe", "epidermis", "Spraying irritants (bombardier beetles, later skunks)."),
-        ("mimicry", "Mimicry", "Ju", "warning_colours", "Harmless species copying dangerous ones."),
+        ("mimicry", "Masquerade Mimicry", "Ju", "epidermis", "Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping."),
+        ("batesian_mimicry", "Batesian Mimicry", "Ju", "warning_colours", "A harmless species wearing a dangerous one's warning colours."),
+        ("mullerian_mimicry", "Müllerian Mimicry", "Ju", "warning_colours", "Poisonous species sharing one warning pattern, so predators learn it faster."),
     ]),
 ]
 

@@ -11,7 +11,7 @@ namespace NaturalHistory.World
         public int actionsLeft, attacksLeft;
         public int turn; // TurnManager.CurrentTurn they were taken in
         // Abilities (see Abilities): poison still to come, turns held or stunned, a limb already shed
-        public int poisonTurns, heldTurns;
+        public int poisonTurns, heldTurns, noHealTurns;
         public float poisonPerTurn;
         public bool limbShed;
         public bool acted; // moved, attacked or reproduced in that turn: no healing at the next
@@ -94,6 +94,7 @@ namespace NaturalHistory.World
         public int PoisonTurns { get; private set; }
         public float PoisonPerTurn { get; private set; }
         public int HeldTurns { get; private set; }
+        public int NoHealTurns { get; private set; }
         public bool Starved { get; private set; } // went hungry since it last found food (TreeTasks "famine")
         public bool LimbShed { get; set; }       // Abilities.Autotomy used up
         public bool ActedThisTurn { get; private set; } // moved or reproduced (Abilities.Ambush)
@@ -105,9 +106,11 @@ namespace NaturalHistory.World
         public ColonyGroup LastAttacker { get; set; }
         public int LastAttackedTurn { get; set; } = -99;
 
-        // Every poison is the same, whatever gave it (venom, a poisonous body, stinging cells,
-        // germs, a heat ball, bitter blood): PoisonShare of the maximum HP when the turn ends, once.
-        // Poisoned again before then, it is still the one loss, not two.
+        // There are three ailments, each for one turn, whatever gave them:
+        //  held (a web, coils, a stun, glue...)  half its actions next turn (Hold)
+        //  poisoned (venom, a poisonous body, stinging cells, germs, bitter blood...)  PoisonShare of
+        //    its maximum HP when the turn ends, once; poisoned again before then, it is still the one loss
+        //  no healing (insulin, a blood feeder's wound)  it doesn't heal next turn (StopHealing)
         public const float PoisonShare = 0.2f;
         public const int PoisonDuration = 1;
 
@@ -123,6 +126,9 @@ namespace NaturalHistory.World
         {
             if (!TraitBonuses.Effects(this).holdImmune) HeldTurns = Mathf.Max(HeldTurns, 1);
         }
+
+        // Insulin, a blood feeder's wound: it doesn't heal next turn
+        public void StopHealing() => NoHealTurns = Mathf.Max(NoHealTurns, 1);
 
         private bool Ordered => Owner != null || SpeciesColonies.SafariMode;
 
@@ -143,7 +149,7 @@ namespace NaturalHistory.World
         public CombatState CombatNow => new()
         {
             hp = Hp, actionsLeft = ActionsLeft, attacksLeft = AttacksLeft, turn = actionsTurn,
-            poisonTurns = PoisonTurns, poisonPerTurn = PoisonPerTurn, heldTurns = HeldTurns, limbShed = LimbShed,
+            poisonTurns = PoisonTurns, poisonPerTurn = PoisonPerTurn, heldTurns = HeldTurns, noHealTurns = NoHealTurns, limbShed = LimbShed,
             acted = ActedThisTurn || FoughtThisTurn,
             stationed = Stationed,
             layer = Cell != null && Layer != Niches.LayerOf(Niches.Of(Definition, Cell)) ? Layer.ToString() : null,
@@ -156,7 +162,7 @@ namespace NaturalHistory.World
             if (state == null) return;
             Hp = Mathf.Clamp(Combat.Whole(state.hp), 1f, MaxHp); // whole points (older saves may hold fractions)
             PoisonTurns = state.poisonTurns; PoisonPerTurn = state.poisonPerTurn;
-            HeldTurns = state.heldTurns; LimbShed = state.limbShed;
+            HeldTurns = state.heldTurns; NoHealTurns = state.noHealTurns; LimbShed = state.limbShed;
             Stationed = state.stationed;
             if (System.Enum.TryParse(state.layer, out MapLayer layer)) SpeciesColonies.Instance?.Shift(this, layer, free: true);
             if (state.turn == CurrentTurn)
@@ -196,6 +202,8 @@ namespace NaturalHistory.World
             ActionsLeft += effects.startMoves; // items that hold where it stands (TreeNodeDefinition.at)
             ActionsLeft += RealmAbilities.PeriodMoves(this) + RealmAbilities.StartMoves(this) + WonderRewards.Actions(Owner); // grande_coupure: the first turns of a new period; amazon_rivers: begun on a river; great_migration
             if (HeldTurns > 0) { HeldTurns--; ActionsLeft /= 2; }
+            bool noHeal = NoHealTurns > 0; // (poison doesn't stop healing: it is its own ailment)
+            if (noHeal) NoHealTurns--;
             float heal = (rested ? (HealPerTurn + effects.heal) * (Abilities.Has(this, Abilities.Regeneration) ? 2f : 1f) : 0f) + effects.fieldHeal;
             if (rested) heal += CenterHeal;
             heal *= Bioworks.HealFactor(this); // faster on the tile of its owner's biowork
@@ -207,9 +215,9 @@ namespace NaturalHistory.World
             if (rested && PoisonTurns == 0 && Hp < 0.5f * MaxHp) Progression.TreeTasks.Count(this, "heal");
             if (!fed && !Abilities.Has(this, Abilities.Dormancy))
                 Hp -= Loss(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));
-            else if (PoisonTurns == 0 && Hp < MaxHp) Hp = Mathf.Min(MaxHp, Hp + Gain(MaxHp * heal));
+            else if (!noHeal && Hp < MaxHp) Hp = Mathf.Min(MaxHp, Hp + Gain(MaxHp * heal));
             // a signature effect (TraitEffects.restoreAt): a turn's rest in a cave, a reef... heals it to full
-            if (rested && Hp > 0f && (TraitBonuses.OnPlace(Cell, effects.restoreAt) || Bioworks.RestsFull(this))) { Hp = MaxHp; PoisonTurns = 0; PoisonPerTurn = 0f; } // (or a termite mound)
+            if (rested && !noHeal && Hp > 0f && (TraitBonuses.OnPlace(Cell, effects.restoreAt) || Bioworks.RestsFull(this))) { Hp = MaxHp; PoisonTurns = 0; PoisonPerTurn = 0f; } // (or a termite mound)
             if (PoisonTurns > 0 && Bioworks.Bathes(this)) CurePoison(); // a wallow: rid of it
             if (PoisonTurns > 0)
             {

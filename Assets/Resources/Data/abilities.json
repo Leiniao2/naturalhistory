@@ -1,10 +1,10 @@
 {
- "notes": "Special abilities of animals (Abilities.cs). A species has every ability that lists its species.json group (groups), its id (species), one of its tags (tags), or whose gene (gene) it expresses at minGene or more. Abilities with unlockFunctions / unlockBehaviors (any one of them) work for a player's groups only once their species has acquired that Function or Behavior, unless the species can't acquire any of them; wild groups always have them.",
+ "notes": "Special abilities of animals (Abilities.cs). A species has every ability that lists its species.json group (groups), its id (species), one of its tags (tags), or whose gene (gene) it expresses at minGene or more. Abilities with unlockFunctions / unlockBehaviors (any one of them) work for a player's groups only once their species has acquired that Function or Behavior, unless the species can't acquire any of them; wild groups always have them. What each does in a fight goes through its type (damage_types.json, TypedAbilities): strikes (its attacks and counterattacks are of its type), onHit / onTouch (poison or hold, on what it hits / on whatever attacks it), withFriend; abilities change no damage numbers.",
  "abilities": [
   {
    "id": "venom",
    "name": "Venom",
-   "description": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
+   "description": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned.",
    "unlockFunctions": [
     "venom_glands"
    ],
@@ -30,7 +30,7 @@
   {
    "id": "stinging_cells",
    "name": "Stinging cells",
-   "description": "Covered in stinging cells: its attacks poison the target (a fifth of its HP when the turn ends), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "description": "Covered in stinging cells: what it hits is poisoned, and so is whatever attacks it.",
    "groups": [
     "Jellyfish",
     "Sea anemone",
@@ -45,12 +45,13 @@
    "species": [],
    "unlockBehaviors": [],
    "unlockFunctions": [],
-   "type": "poison"
+   "type": "poison",
+   "onTouch": "poison"
   },
   {
    "id": "poisonous",
    "name": "Poisonous",
-   "description": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP when the turn ends. Its predators, used to it, eat it unharmed.",
+   "description": "Its body is poisonous: whatever attacks it is poisoned. Its predators, used to it, eat it unharmed.",
    "unlockFunctions": [
     "toxic_skin"
    ],
@@ -72,7 +73,7 @@
   {
    "id": "electric_shock",
    "name": "Electric shock",
-   "description": "Stuns with an electric discharge: its attacks get through half the target's defense, and the target has half its actions next turn.",
+   "description": "Its attacks are electric shocks: a group it hits and doesn't kill is stunned and has half its actions next turn.",
    "unlockBehaviors": [],
    "groups": [
     "Knifefish"
@@ -84,7 +85,8 @@
    "unlockFunctions": [
     "electric_organs"
    ],
-   "type": "electric"
+   "type": "electric",
+   "strikes": true
   },
   {
    "id": "sticky_web",
@@ -101,6 +103,26 @@
    ],
    "unlockFunctions": [],
    "type": "entangle"
+  },
+  {
+   "id": "trap",
+   "name": "Trap",
+   "description": "Waits in a web, behind a lure or at the bottom of a pit: its prey that moves onto its tile or next to it is eaten there, once a turn, unless it can't be swallowed whole.",
+   "unlockBehaviors": [],
+   "groups": [
+    "Orb-weaver spider",
+    "Cobweb spider",
+    "Funnel weaver spider",
+    "Net-casting spider",
+    "Mesothele spider",
+    "Anglerfish"
+   ],
+   "species": [
+    "euroleon_nostras",
+    "arachnocampa_luminosa",
+    "atypus_affinis"
+   ],
+   "unlockFunctions": []
   },
   {
    "id": "ink_cloud",
@@ -123,7 +145,7 @@
   {
    "id": "chemical_spray",
    "name": "Chemical spray",
-   "description": "Sprays a noxious chemical at attackers: whatever attacks it loses a tenth of its HP and half its actions next turn.",
+   "description": "Sprays a burning chemical at attackers: whatever attacks it has half its actions next turn.",
    "unlockBehaviors": [],
    "groups": [],
    "species": [
@@ -139,7 +161,7 @@
   {
    "id": "spines",
    "name": "Spines",
-   "description": "Bristles with spines: it can't be swallowed whole, and whatever attacks it takes back a third of the damage it deals.",
+   "description": "Bristles with spines: it can't be swallowed whole.",
    "unlockFunctions": [
     "spines",
     "quills"
@@ -170,7 +192,7 @@
   {
    "id": "roll_up",
    "name": "Roll up",
-   "description": "Rolls into an armoured ball: it takes 40% less damage when attacked and can't be swallowed whole.",
+   "description": "Rolls into an armoured ball: it can't be swallowed whole.",
    "unlockBehaviors": [
     "rolling_up"
    ],
@@ -187,7 +209,7 @@
   {
    "id": "tail_weapon",
    "name": "Tail weapon",
-   "description": "Swings a clubbed or spiked tail: its counterattacks hit twice as hard.",
+   "description": "Swings a clubbed or spiked tail: its attacks and counterattacks are blows of blunt force.",
    "unlockBehaviors": [],
    "groups": [
     "Ankylosaur",
@@ -201,12 +223,13 @@
    "unlockFunctions": [
     "tail_weapons"
    ],
-   "type": "strike"
+   "type": "strike",
+   "strikes": true
   },
   {
    "id": "pack_hunting",
    "name": "Pack hunting",
-   "description": "Hunts in packs: it deals half again as much damage when another group of its side, or of its species if wild, is on or next to the target's tile.",
+   "description": "Hunts in packs: with another group of its side (of its species, if wild) on or next to the target's tile, its attacks are a mass attack.",
    "unlockBehaviors": [
     "pack_hunting"
    ],
@@ -222,7 +245,9 @@
     "neivamyrmex_ectopus"
    ],
    "unlockFunctions": [],
-   "type": "swarm"
+   "type": "swarm",
+   "strikes": true,
+   "withFriend": true
   },
   {
    "id": "ambush",
@@ -266,7 +291,7 @@
   {
    "id": "regeneration",
    "name": "Regeneration",
-   "description": "Regrows lost parts: it heals a fifth of its HP each turn instead of a tenth.",
+   "description": "Regrows lost parts: it heals twice as fast.",
    "unlockFunctions": [
     "regeneration_node"
    ],
@@ -286,7 +311,7 @@
   {
    "id": "autotomy",
    "name": "Shed a limb",
-   "description": "Leaves a tail, arm or leg behind: once, a blow that would wipe it out leaves it at 1 HP instead.",
+   "description": "Leaves a tail, arm or leg behind: once, it survives a blow that would wipe it out.",
    "unlockBehaviors": [
     "autotomy"
    ],
@@ -395,7 +420,7 @@
   {
    "id": "burrow",
    "name": "Burrow",
-   "description": "Dives into its burrow when attacked: it takes half damage, unless the attacker senses it through the ground with electric sense.",
+   "description": "Dives into its burrow when attacked: the attack misses (once a turn), unless the attacker senses it through the ground with electric sense.",
    "unlockBehaviors": [
     "burrowing_escape"
    ],
@@ -410,7 +435,7 @@
   {
    "id": "shell_retreat",
    "name": "Shell retreat",
-   "description": "Pulls into its shell: it takes half damage when attacked and can't be swallowed whole, unless the attacker has a crushing bite.",
+   "description": "Pulls into its shell: it can't be swallowed whole, unless the attacker has a crushing bite.",
    "unlockBehaviors": [
     "withdrawal"
    ],
@@ -442,7 +467,7 @@
   {
    "id": "herding",
    "name": "Herd",
-   "description": "Lives in herds: it takes 30% less damage when another group of its side, or of its species if wild, is next to it.",
+   "description": "Lives in herds: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
    "unlockBehaviors": [
     "herding",
     "selfish_herd"
@@ -470,7 +495,7 @@
   {
    "id": "schooling",
    "name": "School",
-   "description": "Swims in schools: it takes 30% less damage when another group of its side, or of its species if wild, is next to it.",
+   "description": "Swims in schools: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
    "unlockBehaviors": [
     "schooling"
    ],
@@ -512,7 +537,7 @@
   {
    "id": "charge",
    "name": "Charge",
-   "description": "Charges with horns, tusks or head: an attack made after moving that turn deals half again as much damage.",
+   "description": "Charges with horns, tusks or head: its attacks are blows of blunt force.",
    "unlockFunctions": [
     "horns"
    ],
@@ -531,12 +556,13 @@
    "species": [
     "sivatherium_giganteum"
    ],
-   "type": "strike"
+   "type": "strike",
+   "strikes": true
   },
   {
    "id": "crushing_bite",
    "name": "Crushing bite",
-   "description": "Bites through bone and shell: rolling up and pulling into a shell don't protect against it, and spiny or shelled prey can still be swallowed.",
+   "description": "Bites through bone and shell: its attacks are blows of blunt force, and spiny, rolled-up or shelled prey can still be swallowed whole.",
    "groups": [
     "Hyena",
     "Percrocutid",
@@ -556,12 +582,13 @@
    ],
    "unlockBehaviors": [],
    "unlockFunctions": [],
-   "type": "strike"
+   "type": "strike",
+   "strikes": true
   },
   {
    "id": "trample",
    "name": "Trample",
-   "description": "So heavy it crushes what is underfoot: its attacks also deal half damage to one more foreign group on the target tile.",
+   "description": "So heavy it crushes what is underfoot: its attacks are blows of blunt force and also hit one more foreign group on the target tile.",
    "groups": [
     "Sauropod dinosaur",
     "Proboscidean"
@@ -576,7 +603,8 @@
    ],
    "unlockBehaviors": [],
    "unlockFunctions": [],
-   "type": "strike"
+   "type": "strike",
+   "strikes": true
   },
   {
    "id": "sprint",
@@ -599,7 +627,7 @@
   {
    "id": "swarm",
    "name": "Swarm",
-   "description": "Overwhelms with sheer numbers: it can attack animals of any size bigger than itself.",
+   "description": "Overwhelms with sheer numbers: its attacks are a mass attack, and it can attack animals of any size bigger than itself.",
    "unlockBehaviors": [
     "eusociality",
     "schooling"
@@ -613,12 +641,13 @@
     "cathedral_termite"
    ],
    "unlockFunctions": [],
-   "type": "swarm"
+   "type": "swarm",
+   "strikes": true
   },
   {
    "id": "blood_feeding",
    "name": "Blood feeding",
-   "description": "Drinks blood: it can feed on animals of any size bigger than itself, and heals half the damage it deals.",
+   "description": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, it heals by what it drinks, and its anticoagulant saliva keeps what it bit from healing next turn.",
    "groups": [
     "Leech",
     "Hard tick",
@@ -632,12 +661,14 @@
    ],
    "unlockBehaviors": [],
    "unlockFunctions": [],
-   "type": "pierce"
+   "type": "pierce",
+   "strikes": true,
+   "onHit": "noheal"
   },
   {
    "id": "disease",
    "name": "Spreads disease",
-   "description": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
+   "description": "Carries germs in its bite: a group it hits is infected, which works as poison.",
    "species": [
     "mosquito",
     "xenopsylla_cheopis",
@@ -680,7 +711,7 @@
   {
    "id": "blubber",
    "name": "Blubber",
-   "description": "Lives off a thick layer of fat: it loses only half as much HP when it has no food.",
+   "description": "Lives off a thick layer of fat: it loses HP more slowly when it has no food.",
    "unlockFunctions": [
     "blubber"
    ],
@@ -703,7 +734,7 @@
   {
    "id": "prolific",
    "name": "Prolific breeder",
-   "description": "Breeds fast: it can reproduce every 2 turns instead of every 3.",
+   "description": "Breeds fast: it can reproduce sooner after each birth.",
    "unlockFunctions": [
     "parthenogenesis"
    ],
@@ -722,7 +753,7 @@
   {
    "id": "inflation",
    "name": "Puffing Up",
-   "description": "Swallows air and swells when attacked: it takes 40% less damage and can't be swallowed whole.",
+   "description": "Swallows air and swells when attacked: it can't be swallowed whole.",
    "unlockFunctions": [],
    "groups": [
     "True toad",
@@ -787,7 +818,7 @@
   {
    "id": "bioluminescence",
    "name": "Bioluminescence",
-   "description": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
+   "description": "Flashes with light when attacked: the startled attacker has half its actions next turn.",
    "unlockFunctions": [],
    "groups": [
     "Dinoflagellate",
@@ -803,12 +834,13 @@
     "arachnocampa_luminosa"
    ],
    "unlockBehaviors": [],
-   "type": "light"
+   "type": "light",
+   "onTouch": "hold"
   },
   {
    "id": "serrated_teeth",
    "name": "Serrated teeth",
-   "description": "Saw-edged teeth that slice through flesh: its attacks deal a quarter more damage (shearing).",
+   "description": "Saw-edged teeth that slice through flesh: its attacks shear.",
    "type": "shear",
    "groups": [
     "Mackerel shark",
@@ -833,12 +865,12 @@
     "varanus_komodoensis",
     "varanus_priscus"
    ],
-   "hit": 0.25
+   "strikes": true
   },
   {
    "id": "talons",
    "name": "Talons",
-   "description": "Grips and stabs with sharp talons or sickle claws: its attacks deal a quarter more damage (piercing).",
+   "description": "Grips and stabs with sharp talons or sickle claws: its attacks pierce.",
    "type": "pierce",
    "groups": [
     "Eagle",
@@ -853,12 +885,12 @@
     "utahraptor_ostrommaysi",
     "microraptor_gui"
    ],
-   "hit": 0.25
+   "strikes": true
   },
   {
    "id": "spear_bill",
    "name": "Spear bill",
-   "description": "Stabs with a dagger of a bill or sword: its attacks deal a quarter more damage (piercing).",
+   "description": "Stabs with a dagger of a bill or sword: its attacks pierce.",
    "type": "pierce",
    "groups": [
     "Pelagornithid"
@@ -868,12 +900,12 @@
     "common_kingfisher",
     "balaeniceps_rex"
    ],
-   "hit": 0.25
+   "strikes": true
   },
   {
    "id": "tusks",
    "name": "Tusks",
-   "description": "Gores with long tusks: its attacks deal a quarter more damage (piercing).",
+   "description": "Gores with long tusks: its attacks pierce.",
    "type": "pierce",
    "groups": [
     "Proboscidean",
@@ -885,12 +917,12 @@
     "odobenocetops_peruvianus",
     "kubanochoerus_gigas"
    ],
-   "hit": 0.25
+   "strikes": true
   },
   {
    "id": "acid_saliva",
    "name": "Acid saliva",
-   "description": "Softens shells and flesh with acid saliva before it bores in: its attacks deal 30% more damage (acid), far more against lime shells.",
+   "description": "Softens shells and flesh with acid saliva before it bores in: its attacks are acid.",
    "type": "acid",
    "groups": [],
    "species": [
@@ -898,12 +930,12 @@
     "ecphora_gardnerae",
     "enteroctopus_dofleini"
    ],
-   "hit": 0.3
+   "strikes": true
   },
   {
    "id": "stunning_clicks",
    "name": "Stunning clicks",
-   "description": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn (sound).",
+   "description": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn.",
    "type": "sound",
    "groups": [],
    "species": [
@@ -917,7 +949,7 @@
   {
    "id": "grasping_arms",
    "name": "Grasping arms",
-   "description": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn (entangling).",
+   "description": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn.",
    "type": "entangle",
    "groups": [
     "Octopus",
@@ -931,7 +963,7 @@
   {
    "id": "hypnotic_display",
    "name": "Hypnotic display",
-   "description": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn (mind).",
+   "description": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn.",
    "type": "mind",
    "groups": [
     "Cuttlefish"
@@ -942,18 +974,18 @@
   {
    "id": "club_strike",
    "name": "Spring-loaded club",
-   "description": "Smashes with a spring-loaded club as fast as a bullet: its attacks deal half again as much damage (blunt force).",
+   "description": "Smashes with a spring-loaded club as fast as a bullet: its attacks are blows of blunt force.",
    "type": "strike",
    "groups": [
     "Mantis shrimp"
    ],
    "species": [],
-   "hit": 0.5
+   "strikes": true
   },
   {
    "id": "powerful_kick",
    "name": "Powerful kick",
-   "description": "Kicks out hard at whatever attacks it: its counterattacks deal half again as much damage (blunt force).",
+   "description": "Kicks out hard: its attacks and counterattacks are blows of blunt force.",
    "type": "strike",
    "groups": [
     "Ostrich",
@@ -971,12 +1003,12 @@
    "species": [
     "red_kangaroo"
    ],
-   "counter": 0.5
+   "strikes": true
   },
   {
    "id": "thick_hide",
    "name": "Thick hide",
-   "description": "A hide several centimetres thick, with little feeling in it: it takes 15% less damage.",
+   "description": "A hide several centimetres thick, with little feeling in it.",
    "type": "numb",
    "groups": [
     "Rhinocerotoid",
@@ -985,13 +1017,12 @@
     "Brontothere",
     "Sauropod dinosaur"
    ],
-   "species": [],
-   "guard": 0.15
+   "species": []
   },
   {
    "id": "bony_armour",
    "name": "Bony armour",
-   "description": "Bony plates and scutes set in its skin: it takes 20% less damage.",
+   "description": "Bony plates and scutes set in its skin.",
    "type": "calcium",
    "groups": [
     "Ankylosaur",
@@ -1011,24 +1042,22 @@
    "species": [
     "hypostomus_plecostomus",
     "saltasaurus_loricatus"
-   ],
-   "guard": 0.2
+   ]
   },
   {
    "id": "iron_mail",
    "name": "Iron mail",
-   "description": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron: it takes 30% less damage.",
+   "description": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron.",
    "type": "calcium",
    "groups": [],
    "species": [
     "chrysomallon_squamiferum"
-   ],
-   "guard": 0.3
+   ]
   },
   {
    "id": "heavy_exoskeleton",
    "name": "Heavy exoskeleton",
-   "description": "A thick, hardened outer skeleton: it takes 15% less damage.",
+   "description": "A thick, hardened outer skeleton.",
    "type": "chitin",
    "groups": [
     "Beetle",
@@ -1039,13 +1068,12 @@
     "Lobster",
     "Horseshoe crab"
    ],
-   "species": [],
-   "guard": 0.15
+   "species": []
   },
   {
    "id": "thick_coat",
    "name": "Thick coat",
-   "description": "A deep, shaggy coat against the cold: it takes 15% less damage.",
+   "description": "A deep, shaggy coat against the cold.",
    "type": "hair",
    "groups": [],
    "species": [
@@ -1056,8 +1084,7 @@
     "bison_priscus",
     "gulo_gulo",
     "arctodus_simus"
-   ],
-   "guard": 0.15
+   ]
   },
   {
    "id": "venom_resistance",
@@ -1076,7 +1103,7 @@
   {
    "id": "venomous_spines",
    "name": "Venomous spines",
-   "description": "Its spines carry venom: whatever attacks it takes back a quarter of the damage it deals and is poisoned (poison).",
+   "description": "Its spines carry venom: whatever attacks it is poisoned.",
    "type": "poison",
    "groups": [],
    "species": [
@@ -1084,13 +1111,12 @@
     "synanceia_verrucosa",
     "acanthaster_planci"
    ],
-   "back": 0.25,
    "onTouch": "poison"
   },
   {
    "id": "urticating_hairs",
    "name": "Urticating hairs",
-   "description": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn (poison).",
+   "description": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn.",
    "type": "poison",
    "groups": [
     "Tarantula",
@@ -1102,7 +1128,7 @@
   {
    "id": "colony_defence",
    "name": "Colony defence",
-   "description": "The whole colony turns out against an intruder: whatever attacks it takes back 30% of the damage it deals (mass attack).",
+   "description": "The whole colony turns out against an intruder: its attacks and counterattacks are a mass attack.",
    "type": "swarm",
    "groups": [
     "Bee",
@@ -1111,12 +1137,12 @@
     "Ant"
    ],
    "species": [],
-   "back": 0.3
+   "strikes": true
   },
   {
    "id": "mobbing",
    "name": "Mobbing",
-   "description": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, whatever attacks it takes back a quarter of the damage it deals (mass attack).",
+   "description": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, its attacks and counterattacks are a mass attack.",
    "type": "swarm",
    "groups": [],
    "species": [
@@ -1127,13 +1153,13 @@
     "equus_quagga",
     "bison_priscus"
    ],
-   "back": 0.25,
-   "withFriend": true
+   "withFriend": true,
+   "strikes": true
   },
   {
    "id": "eyespots",
    "name": "Eyespots",
-   "description": "Flashes eyespots or startling colours at its attackers: their blows deal 30% less damage (mind).",
+   "description": "Flashes eyespots or startling colours at its attackers: a startled attacker has half its actions next turn.",
    "type": "mind",
    "groups": [],
    "species": [
@@ -1143,7 +1169,7 @@
     "pavo_cristatus",
     "red_eyed_tree_frog"
    ],
-   "guard": 0.3
+   "onTouch": "hold"
   },
   {
    "id": "silt_cloud",

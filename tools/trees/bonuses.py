@@ -467,7 +467,7 @@ SIGNATURE = {
     "magnetic_navigation": {"groundFinds": True}, "star_navigation": {"groundFinds": True},
     # protective colouring: other players don't see it, AI and wild animals don't go for it, its
     # attacks are ambushes; echolocation and electroreception see through it
-    "countershading": {"cloak": True}, "mimicry": {"cloak": True}, "chromatophores": {"cloak": True},
+    "countershading": {"cloak": True}, "mimicry": {"cloak": True}, "batesian_mimicry": {"shunned": True}, "mullerian_mimicry": {"shunned": True, "swallowImmune": True}, "chromatophores": {"cloak": True},
     # moving onto its habitat centers and the tiles next to them takes no action
     "scent_marking": {"centerFreeMove": True}, "latrines": {"centerFreeMove": True},
     # fungi on or next to its tile are food

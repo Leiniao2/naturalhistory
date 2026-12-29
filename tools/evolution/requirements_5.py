@@ -199,7 +199,7 @@ REVIEWED = {
     "enteroctopus_dofleini>opisthoteuthis_californiana": (["three_hearts", "camera_eyes"], ["foraging"], [], []),  # Opisthoteuthis is a webbed cirrate octopus that settles on the deep sea floor to forage.
     "enteroctopus_dofleini>tremoctopus_violaceus": (["chromatophores", "ink_cloud"], ["tool_use"], [], []),  # Tremoctopus females have an iridescent web and wield torn man o' war tentacles as weapons.
     "enteroctopus_dofleini>argonauta_argo": (["three_hearts", "chromatophores"], ["egg_guarding"], [], []),  # Argonaut females secrete a floating egg case they brood their eggs in.
-    "enteroctopus_dofleini>thaumoctopus_mimicus": (["chromatophores", "camera_eyes"], ["display_postures"], ["mimicry"], []),  # The mimic octopus impersonates venomous animals with colour and postures.
+    "enteroctopus_dofleini>thaumoctopus_mimicus": (["chromatophores", "camera_eyes"], ["display_postures"], ["batesian_mimicry"], []),  # The mimic octopus impersonates venomous animals with colour and postures.
     "semibalanus_balanoides>anelasma_squalicola": (["planktonic_larvae", "hermaphroditism"], ["settling"], [], []),  # Anelasma is a hermaphrodite barnacle whose larvae settle on deep-sea sharks and root into their flesh.
     "anelasma_squalicola>sacculina_carcini": (["planktonic_larvae", "chemoreceptors"], ["settling"], [], []),  # Sacculina's larva settles on a young crab and invades it as a web of root-like threads.
     "anelasma_squalicola>trypetesa_lampas": (["filter_apparatus"], ["rock_boring"], [], []),  # Trypetesa dissolves burrows in whelk shells and filters plankton.

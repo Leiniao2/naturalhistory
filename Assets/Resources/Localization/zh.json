@@ -47763,6 +47763,418 @@
   {
    "k": "Mimicry",
    "v": "拟态"
+  },
+  {
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned.",
+   "v": "咬或蜇会注入毒液：被命中但未被击杀的族群会中毒。"
+  },
+  {
+   "k": "Covered in stinging cells: what it hits is poisoned, and so is whatever attacks it.",
+   "v": "身披刺细胞：被它击中的目标会中毒，攻击它的一方也会中毒。"
+  },
+  {
+   "k": "Its body is poisonous: whatever attacks it is poisoned. Its predators, used to it, eat it unharmed.",
+   "v": "身体有毒：攻击它的单位会中毒。已经适应它的捕食者吃它不受影响。"
+  },
+  {
+   "k": "Its attacks are electric shocks: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "它的攻击是电击：被命中但未被击杀的族群会被击晕，下回合行动减半。"
+  },
+  {
+   "k": "Sprays a burning chemical at attackers: whatever attacks it has half its actions next turn.",
+   "v": "向攻击者喷射灼人的化学物质：攻击它的一方下回合行动减半。"
+  },
+  {
+   "k": "Bristles with spines: it can't be swallowed whole.",
+   "v": "浑身是刺：无法被整个吞下。"
+  },
+  {
+   "k": "Rolls into an armoured ball: it can't be swallowed whole.",
+   "v": "卷成一个带甲的球：无法被整个吞下。"
+  },
+  {
+   "k": "Swings a clubbed or spiked tail: its attacks and counterattacks are blows of blunt force.",
+   "v": "挥动棍状或带刺的尾巴：它的攻击和反击属于击打。"
+  },
+  {
+   "k": "Hunts in packs: with another group of its side (of its species, if wild) on or next to the target's tile, its attacks are a mass attack.",
+   "v": "成群狩猎：当己方（野生则为同物种）的另一个族群位于目标所在格或相邻格时，它的攻击属于群攻。"
+  },
+  {
+   "k": "Regrows lost parts: it heals twice as fast.",
+   "v": "再生断肢：恢复生命值的速度是平时的两倍。"
+  },
+  {
+   "k": "Leaves a tail, arm or leg behind: once, it survives a blow that would wipe it out.",
+   "v": "留下尾巴、手臂或腿：有一次，它能在本会将其消灭的一击下幸存。"
+  },
+  {
+   "k": "Dives into its burrow when attacked: the attack misses (once a turn), unless the attacker senses it through the ground with electric sense.",
+   "v": "受攻击时钻进洞穴：攻击落空（每回合一次），除非攻击者能用电感透过地面感知它。"
+  },
+  {
+   "k": "Pulls into its shell: it can't be swallowed whole, unless the attacker has a crushing bite.",
+   "v": "缩进壳中：不会被整个吞下，除非攻击者拥有碾碎咬合。"
+  },
+  {
+   "k": "Lives in herds: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "群居生活：己方（野生则为同物种）的另一个族群与其相邻时，它不会被单独挑出并整个吞下。"
+  },
+  {
+   "k": "Swims in schools: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "成群游动：己方（野生则为同物种）的另一个族群与其相邻时，它不会被单独挑出并整个吞下。"
+  },
+  {
+   "k": "Charges with horns, tusks or head: its attacks are blows of blunt force.",
+   "v": "用角、獠牙或头部冲撞：它的攻击属于击打。"
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and spiny, rolled-up or shelled prey can still be swallowed whole.",
+   "v": "能咬穿骨头和甲壳：它的攻击属于击打，带刺、卷起身体或有壳的猎物仍可被整个吞下。"
+  },
+  {
+   "k": "So heavy it crushes what is underfoot: its attacks are blows of blunt force and also hit one more foreign group on the target tile.",
+   "v": "体型庞大，足下之物尽被碾碎：它的攻击属于击打，并且还会击中目标格上另一个外来族群。"
+  },
+  {
+   "k": "Overwhelms with sheer numbers: its attacks are a mass attack, and it can attack animals of any size bigger than itself.",
+   "v": "以数量压倒对手：它的攻击属于群攻，并且可以攻击任何比自己体型大的动物。"
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, and it heals by what it drinks.",
+   "v": "以血为食：它的叮咬属于穿刺，可以捕食任何比自己体型大的动物，并靠吸食的血回复生命值。"
+  },
+  {
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison.",
+   "v": "咬伤带菌：被击中的族群会受到感染，效果与中毒相同。"
+  },
+  {
+   "k": "Lives off a thick layer of fat: it loses HP more slowly when it has no food.",
+   "v": "依靠厚厚的脂肪层生存：没有食物时生命值损失得更慢。"
+  },
+  {
+   "k": "Breeds fast: it can reproduce sooner after each birth.",
+   "v": "繁殖迅速：每次生育后能更快地再次繁殖。"
+  },
+  {
+   "k": "Swallows air and swells when attacked: it can't be swallowed whole.",
+   "v": "被攻击时吞入空气、身体胀大：不会被整个吞下。"
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker has half its actions next turn.",
+   "v": "被攻击时骤然发光：受惊的攻击者下回合行动减半。"
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks shear.",
+   "v": "锯齿状的牙齿能切开血肉：它的攻击属于剪切。"
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks pierce.",
+   "v": "用锋利的爪子或镰刀状爪抓握并刺戳：它的攻击属于穿刺。"
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks pierce.",
+   "v": "用匕首般的喙或长剑般的吻刺戳：它的攻击属于穿刺。"
+  },
+  {
+   "k": "Gores with long tusks: its attacks pierce.",
+   "v": "用长长的獠牙挑刺：它的攻击属于穿刺。"
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks are acid.",
+   "v": "钻入前先用酸性唾液软化外壳和血肉：它的攻击属于酸。"
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "用集中的声脉冲轰击猎物：被击中但未被击杀的族群会被击晕，下回合行动减半。"
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn.",
+   "v": "用带吸盘或钩子的腕足和触手抓住猎物：被击中但未被击杀的族群会被缠住，下回合行动减半。"
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn.",
+   "v": "让一道道色带在身上流动以迷惑猎物：被击中但未被击杀的族群下回合行动减半。"
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks are blows of blunt force.",
+   "v": "用弹簧般蓄力的锤节猛击，快如子弹：它的攻击属于击打。"
+  },
+  {
+   "k": "Kicks out hard: its attacks and counterattacks are blows of blunt force.",
+   "v": "狠狠踢击：它的攻击和反击属于击打。"
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it.",
+   "v": "厚达数厘米、几乎没有感觉的皮。"
+  },
+  {
+   "k": "Bony plates and scutes set in its skin.",
+   "v": "嵌在皮肤里的骨板和鳞甲。"
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron.",
+   "v": "足部覆盖着硫化铁鳞片，是唯一以铁为甲的动物。"
+  },
+  {
+   "k": "A thick, hardened outer skeleton.",
+   "v": "厚实坚硬的外骨骼。"
+  },
+  {
+   "k": "A deep, shaggy coat against the cold.",
+   "v": "浓密蓬松、抵御严寒的毛皮。"
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it is poisoned.",
+   "v": "它的棘刺带毒：攻击它的一方会中毒。"
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn.",
+   "v": "把带倒钩、令人瘙痒的毛弹进攻击者眼中：攻击它的一方下回合行动减半。"
+  },
+  {
+   "k": "The whole colony turns out against an intruder: its attacks and counterattacks are a mass attack.",
+   "v": "整个群体一齐出动对抗入侵者：它的攻击和反击属于群攻。"
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, its attacks and counterattacks are a mass attack.",
+   "v": "群起围攻攻击者：有另一个己方（野生则为同物种）族群与其相邻时，它的攻击和反击属于群攻。"
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: a startled attacker has half its actions next turn.",
+   "v": "向攻击者亮出眼斑或惊人的色彩：受惊的攻击者下回合行动减半。"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "向周围水中释放强电流：所在格及其所在层相邻格上的每个外来动物受到一次普通攻击并被击晕（下回合行动减半）。不会致死。"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills.",
+   "v": "向相邻的一只动物喷射灼人的化学物质：造成一次普通攻击，目标下回合行动减半。不会致死。"
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "像虎鲸拍晕鲱鱼那样用尾巴拍击水面：相邻的动物受到一次普通攻击并被击晕（下回合行动减半）。不会致死。"
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
+   "v": "咆哮、长鸣或捶胸：体型不大于它的相邻外来动物会被震慑，下回合行动减半。"
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed until the end of the next turn.",
+   "v": "发出警报：2格内的己方动物直到下回合结束都不会被伏击。"
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: a shearing attack with no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "攻击相邻的一只动物，咬住后翻滚：造成一次剪切攻击，不会遭到反击，幸存者会被缠住（下回合行动减半）。算作本回合的攻击。"
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) take a normal blow.",
+   "v": "沿直线狂奔，一次行动最多前进2格：经过的格子上及其相邻格（同一层）的外来动物受到一次普通攻击。"
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "将棍状或带刺的尾巴抡转一圈：每个相邻的外来动物受到一次普通攻击，且不会反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "从空中收拢双翼，扑向正下方或2格内地面或水面上的一只动物：造成一次普通攻击，且不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there far smaller than itself is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "张大嘴冲过相邻的鱼群：那里所有体型远小于它的外来动物都会被吞下，它靠吃下它们回复生命值。算作本回合的攻击。"
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "从水下冲出，扑向正上方或相邻格水面上的一只动物：造成一次普通攻击，且不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
+   "v": "在湿地、河边或湖岸的泥中打滚：立即回复生命值并解除中毒。"
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
+   "v": "蜂群围成一团包住相邻的一只动物，振翅发热直到将其烤熟：造成一次普通攻击，不会遭到反击。不会致死。"
+  },
+  {
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
+   "v": "向2格内的一只动物喷射毒液：目标中毒。"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "以极快速度合上大螯，破裂的气泡发出冲击波：相邻的动物受到一次普通攻击并被击晕（下回合行动减半）。不会致死。"
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal far smaller than itself on that tile and the tiles beside it is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "在相邻的鱼群周围吐出一圈气泡，再从下方冲上来：该格及相邻格上所有体型远小于它的外来动物都会被吞下，它靠吃下它们回复生命值。算作本回合的攻击。"
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "破开护甲：海獭在胸前的石头上敲碎贝壳，胡兀鹫从高处把骨头和陆龟摔到岩石上。对相邻的一只动物造成一次普通攻击，不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "蚁群倾巢而出发动突袭：相邻的每只它所捕食的动物都会逃离它一格；若无处可逃，则受到一次普通攻击，不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "工蚁撑破自己的身体，向攻击者喷洒黏稠的黄色毒液：每个相邻的外来动物受到一次普通攻击并被粘住（下回合行动减半）。该族群自身随之消失。"
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, at a cost of some of its own HP (it regrows them).",
+   "v": "从身体后端射出黏稠的白色细丝：相邻的外来动物被缠住，下回合行动减半，代价是它自身损失一些生命值（细丝之后会重新长出）。"
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
+   "v": "竖起棘刺倒退着冲向相邻的一只动物：造成一次普通攻击，不会遭到反击，留在伤口里的棘刺会使其中毒。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "{0} attacked the {1}, which dived into its burrow",
+   "v": "{0}攻击了{1}，但它钻进了洞穴"
+  },
+  {
+   "k": "The {0} cowed {1}: half its actions next turn",
+   "v": "{0}震慑了{1}：它下回合行动减半"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it",
+   "v": "{0}围住{1}将其烤熟"
+  },
+  {
+   "k": "A crushing bite swallows even spiny, shelled or rolled-up prey. Abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "碾碎咬合连带刺、有壳或卷起身体的猎物也能吞下。能力不改变伤害数值：牙齿、利爪、獠牙、锤棒、兽群或虫群赋予动物的攻击相应的类型，由类型决定攻击的威力（见“攻击与防御类型”）。"
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole. A burrower dives into its burrow when attacked and the attack misses, once a turn, unless the attacker has electric sense. Armour, a thick hide or a coat give defense types, not less damage.",
+   "v": "兽群和鱼群旁边有同伴时，不会被单独挑出并整个吞下。穴居动物受攻击时会钻进洞穴，攻击落空，每回合一次，除非攻击者拥有电感。护甲、厚皮或毛皮提供的是防御类型，而不是减少伤害。"
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others.",
+   "v": "面对某种防御，一种攻击类型可能无效（甚至无法对该动物使用）、被抵抗（伤害减半，且其昏迷、缠住或中毒效果不会生效）或克制（伤害提高50%）。酸能腐蚀石灰质外壳，玻璃质在重击下会碎裂，高温能煮熟几丁质，没有神经的动物不理会威吓和闪光，回声与电感能在墨云中找到猎物。鼠标移到图标上可以看到该类型与其他类型的克制关系。"
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or a stun, a hold or poison. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "能力和特殊技能不改变伤害数值：它们提供一种类型，或者击晕、缠住或中毒。动物的普通攻击和反击属于其牙齿、利爪、獠牙、锤棒、兽群或虫群所赋予的类型（取对该对手效果最好的一种）；没有这些则没有类型。远程射击不会遭到反击。"
+  },
+  {
+   "k": "Spiny, shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same.",
+   "v": "带刺、有壳、卷起身体和鼓起身体的动物不能被整个吞下；碾碎咬合照样能吞下它们。"
+  },
+  {
+   "k": "Teeth, talons, tusks and clubs give an animal's attacks a type: a shearing bite does half against chitin or a shell, a blow of blunt force half again against shells and glass.",
+   "v": "牙齿、利爪、獠牙和锤棒赋予动物的攻击一种类型：剪切的啃咬对几丁质或外壳只有一半伤害，击打对外壳和玻璃质的伤害提高50%。"
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole.",
+   "v": "兽群和鱼群旁边有同伴时，不会被单独挑出并整个吞下。"
+  },
+  {
+   "k": "Camouflage hides an animal from its enemies in its own habitats; a burrower dives into its burrow and the attack misses, once a turn.",
+   "v": "伪装能让动物在自己的栖息地里躲过敌人的眼睛；穴居动物会钻进洞穴，使攻击落空，每回合一次。"
+  },
+  {
+   "k": "Trap",
+   "v": "陷阱"
+  },
+  {
+   "k": "Waits in a web, behind a lure or at the bottom of a pit: its prey that moves onto its tile or next to it is eaten there, once a turn, unless it can't be swallowed whole.",
+   "v": "在蛛网中、诱饵后或坑底守候：移动到它所在格或相邻格的猎物会在原地被吃掉，每回合一次，除非猎物不能被整个吞下。"
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, it heals by what it drinks, and its anticoagulant saliva keeps what it bit from healing next turn.",
+   "v": "以血为食：它的叮咬属于穿刺，可以捕食任何比自己体型大的动物，靠吸食的血回复生命值，它的抗凝血唾液还会让被咬的动物下回合无法恢复。"
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go weak with low blood sugar and can't heal next turn.",
+   "v": "向水中释放一团胰岛素：相邻的、它所捕食的鱼类因低血糖而虚弱，下回合无法恢复。"
+  },
+  {
+   "k": "Masquerade Mimicry",
+   "v": "伪装拟态"
+  },
+  {
+   "k": "Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping.",
+   "v": "伪装成不值得吃的东西：一根树枝、一片叶子、一块石头或一坨鸟粪。"
+  },
+  {
+   "k": "Batesian Mimicry",
+   "v": "贝氏拟态"
+  },
+  {
+   "k": "A harmless species wearing a dangerous one's warning colours.",
+   "v": "无害的物种披着危险物种的警戒色。"
+  },
+  {
+   "k": "Müllerian Mimicry",
+   "v": "缪氏拟态"
+  },
+  {
+   "k": "Poisonous species sharing one warning pattern, so predators learn it faster.",
+   "v": "有毒的物种共享同一种警戒图案，让捕食者学得更快。"
+  },
+  {
+   "k": "The {1} walked into the {0}'s trap and was eaten (+{2} HP)",
+   "v": "{1}落入{0}的陷阱被吃掉了（+{2}生命值）"
+  },
+  {
+   "k": "Can't heal next turn",
+   "v": "下回合无法恢复"
+  },
+  {
+   "k": "The {0} let out insulin: {1} can't heal next turn",
+   "v": "{0}释放了胰岛素：{1} 下回合无法恢复"
+  },
+  {
+   "k": "Left alone for its colours",
+   "v": "因其颜色而不受侵扰"
+  },
+  {
+   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
+   "v": "警戒色，自身的或模仿来的：AI 和野生动物不会招惹它，除非它们具有钝感（精神）"
+  },
+  {
+   "k": "the {0} can't heal next turn",
+   "v": "{0}下回合无法恢复"
+  },
+  {
+   "k": "Animals that can regenerate heal twice as fast. A group that can't heal doesn't, and a hungry one loses HP instead.",
+   "v": "能再生的动物恢复速度快一倍。无法恢复的族群不会恢复，饥饿的族群则会损失生命值。"
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound: no healing next turn).",
+   "v": "异常状态共有三种，每种持续一回合：缠住（蛛网、盘绕、击晕、黏胶、威吓：下回合行动减半）、中毒（毒液、有毒的身体、刺细胞、病菌：回合结束时损失最大生命值的五分之一；在那之前再次中毒，也只算这一次）和无法恢复（胰岛素、吸血动物造成的伤口：下回合无法恢复）。"
+  },
+  {
+   "k": "A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "蛛网会把进入其格子的任何其他动物困在那里，直到本回合结束。"
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "能力和特殊技能不改变伤害数值：它们提供一种类型，或三种异常状态之一。动物的普通攻击和反击属于其牙齿、利爪、獠牙、锤棒、兽群或虫群所赋予的类型（取对该对手效果最好的一种）；没有这些则没有类型。远程射击不会遭到反击。"
+  },
+  {
+   "k": "Insulin and a blood feeder's bite keep an animal from healing next turn.",
+   "v": "胰岛素和吸血动物的叮咬会让动物下回合无法恢复。"
+  },
+  {
+   "k": "Orb-weavers, anglerfish and antlions wait for their food: prey that walks onto their tile or next to it is eaten there.",
+   "v": "圆蛛、鮟鱇和蚁狮守株待兔：走进它们所在格或相邻格的猎物会在原地被吃掉。"
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours that AI players and wild animals leave alone.",
+   "v": "拟态有三种：伪装拟态把动物伪装成树枝或石头；贝氏拟态和缪氏拟态的动物身披警戒色，AI 和野生动物不会招惹它们。"
+  },
+  {
+   "k": "In masquerade an animal passes for an object a predator ignores: stick insects for twigs, leaf insects and katydids for leaves, the bolas spider and many caterpillars for bird droppings, the stonefish for a rock. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
+   "v": "在伪装拟态中，动物假扮成捕食者不屑一顾的物体：竹节虫扮成树枝，叶䗛和螽斯扮成树叶，流星锤蜘蛛和许多毛虫扮成鸟粪，石鱼扮成岩石。模仿由来已久：中国侏罗纪的一种蝎蛉曾模仿银杏叶。"
+  },
+  {
+   "k": "Named after Henry Walter Bates, who noticed in the Amazon in the 1860s that tasty butterflies copied the colours of distasteful ones. Hoverflies copy wasps, scarlet kingsnakes copy coral snakes, ant-mimicking jumping spiders wave their front legs like antennae, and the mimic octopus of Indonesia impersonates lionfish and sea snakes. The bluff works only while the mimics are rarer than their models.",
+   "v": "以亨利·沃尔特·贝茨命名，他在19世纪60年代于亚马孙注意到，美味的蝴蝶会模仿难吃蝴蝶的颜色。食蚜蝇模仿胡蜂，猩红王蛇模仿珊瑚蛇，拟蚁跳蛛把前腿当触角般挥舞，印度尼西亚的拟态章鱼能扮成蓑鲉和海蛇。只有在模仿者比被模仿者稀少时，这种虚张声势才奏效。"
+  },
+  {
+   "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
+   "v": "弗里茨·缪勒在1879年证明，当几种难吃的物种共享同一种图案时，每个物种被尚在学习“什么不能吃”的年轻捕食者吃掉的个体都会减少。不同种的袖蝶在各个地区彼此相像；蜜蜂和胡蜂共享黄黑相间的条纹，斑蛾也是如此，许多箭毒蛙和珊瑚蛇也共享它们的颜色。"
   }
  ]
 }

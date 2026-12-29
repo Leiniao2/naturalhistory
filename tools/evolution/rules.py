@@ -583,7 +583,7 @@ F = {
  "fur_and_glands":["Mammal","Synapsid"],
  "feathers":["Theropod","Bird"],
  "structural_colour":["Bird","Insect","Fish","Theropod","Cephalopod"],
- "warning_colours":["Animal"],"countershading":["Animal"],"mimicry":["Animal"],
+ "warning_colours":["Animal"],"countershading":["Animal"],"mimicry":["Animal"],"batesian_mimicry":["Animal"],"mullerian_mimicry":["Animal"],
  "horns":["Mammal","Dinosaur","Reptile"],
  "sweat_glands":["Mammal"],"blubber":["Mammal","Bird"],"quills":["Mammal"],
  "hooves":["Ungulate"],"retractable_claws":["Felid"],

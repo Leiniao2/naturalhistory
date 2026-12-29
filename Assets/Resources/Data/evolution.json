@@ -20454,7 +20454,7 @@
     "display_postures"
    ],
    "grantFunctions": [
-    "mimicry"
+    "batesian_mimicry"
    ],
    "grantBehaviors": [],
    "description": "Coleoids hid the shell inside the body."

@@ -145,6 +145,7 @@ namespace NaturalHistory.Data
         public bool homeFury;         // twice the attack on your own habitat center or biowork (Combat)
         public bool speciesFinds;     // one more reward for a new species it discovers (Progression/Discoveries)
         public bool groundFinds;      // one more reward for new ground it discovers (Progression/Discoveries)
+        public bool shunned;          // Batesian / Muellerian mimicry: AI players and wild animals leave it alone, fooled by its colours, unless insensitive (World/Combat.Defender)
         public bool cloak;            // protective colouring: other players don't see it, AI players and wild animals don't go for it, its attacks are ambushes; echolocation and electroreception see through it (World/Stealth)
         public bool centerFreeMove;   // moving onto its player's habitat centers and the tiles next to them takes no action (silk_road_corridor, MoveRange.ActionsFor)
         public bool fungusFood;       // fungi on or next to its tile count as food: it doesn't go hungry (Diets.Starving)

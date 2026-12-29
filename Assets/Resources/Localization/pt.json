@@ -43823,6 +43823,418 @@
   {
    "k": "Mimicry",
    "v": "Mimetismo"
+  },
+  {
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned.",
+   "v": "Sua mordida ou ferroada injeta veneno: um grupo atingido e não morto fica envenenado."
+  },
+  {
+   "k": "Covered in stinging cells: what it hits is poisoned, and so is whatever attacks it.",
+   "v": "Coberto de células urticantes: o que ele atinge fica envenenado, e também quem o ataca."
+  },
+  {
+   "k": "Its body is poisonous: whatever attacks it is poisoned. Its predators, used to it, eat it unharmed.",
+   "v": "Seu corpo é venenoso: quem o ataca fica envenenado. Seus predadores, acostumados, o comem sem dano."
+  },
+  {
+   "k": "Its attacks are electric shocks: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "Seus ataques são choques elétricos: um grupo atingido e não morto fica atordoado e só tem metade das suas ações no próximo turno."
+  },
+  {
+   "k": "Sprays a burning chemical at attackers: whatever attacks it has half its actions next turn.",
+   "v": "Borrifa um químico ardente nos atacantes: quem o ataca só tem metade das suas ações no próximo turno."
+  },
+  {
+   "k": "Bristles with spines: it can't be swallowed whole.",
+   "v": "Eriçado de espinhos: não pode ser engolido inteiro."
+  },
+  {
+   "k": "Rolls into an armoured ball: it can't be swallowed whole.",
+   "v": "Enrola-se numa bola blindada: não pode ser engolido inteiro."
+  },
+  {
+   "k": "Swings a clubbed or spiked tail: its attacks and counterattacks are blows of blunt force.",
+   "v": "Brande uma cauda de clava ou de espinhos: seus ataques e contra-ataques são do tipo impacto."
+  },
+  {
+   "k": "Hunts in packs: with another group of its side (of its species, if wild) on or next to the target's tile, its attacks are a mass attack.",
+   "v": "Caça em matilha: quando outro grupo do seu lado, ou da sua espécie se for selvagem, está na casa do alvo ou ao lado dela, seus ataques são do tipo em massa."
+  },
+  {
+   "k": "Regrows lost parts: it heals twice as fast.",
+   "v": "Regenera partes perdidas: cura-se duas vezes mais rápido."
+  },
+  {
+   "k": "Leaves a tail, arm or leg behind: once, it survives a blow that would wipe it out.",
+   "v": "Deixa para trás uma cauda, braço ou perna: uma vez, sobrevive a um golpe que o aniquilaria."
+  },
+  {
+   "k": "Dives into its burrow when attacked: the attack misses (once a turn), unless the attacker senses it through the ground with electric sense.",
+   "v": "Mergulha na toca quando atacado: o ataque erra (uma vez por turno), a menos que o atacante o sinta através do solo com o sentido elétrico."
+  },
+  {
+   "k": "Pulls into its shell: it can't be swallowed whole, unless the attacker has a crushing bite.",
+   "v": "Recolhe-se na carapaça: não pode ser engolido inteiro, a menos que o atacante tenha uma mordida esmagadora."
+  },
+  {
+   "k": "Lives in herds: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "Vive em manadas: quando outro grupo do seu lado (ou da sua espécie, se selvagem) está ao lado, não pode ser isolado e engolido inteiro."
+  },
+  {
+   "k": "Swims in schools: with another group of its side (of its species, if wild) next to it, it can't be singled out and swallowed whole.",
+   "v": "Nada em cardumes: quando outro grupo do seu lado (ou da sua espécie, se selvagem) está ao lado, não pode ser isolado e engolido inteiro."
+  },
+  {
+   "k": "Charges with horns, tusks or head: its attacks are blows of blunt force.",
+   "v": "Investe com chifres, presas ou cabeça: seus ataques são do tipo impacto."
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and spiny, rolled-up or shelled prey can still be swallowed whole.",
+   "v": "Morde através de osso e carapaça: seus ataques são do tipo impacto, e presas espinhosas, enroladas ou com carapaça ainda podem ser engolidas inteiras."
+  },
+  {
+   "k": "So heavy it crushes what is underfoot: its attacks are blows of blunt force and also hit one more foreign group on the target tile.",
+   "v": "Tão pesado que esmaga o que está sob as patas: seus ataques são do tipo impacto e também atingem mais um grupo estrangeiro na casa-alvo."
+  },
+  {
+   "k": "Overwhelms with sheer numbers: its attacks are a mass attack, and it can attack animals of any size bigger than itself.",
+   "v": "Domina pelo número: seus ataques são do tipo em massa, e pode atacar animais de qualquer tamanho maiores que ele."
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, and it heals by what it drinks.",
+   "v": "Bebe sangue: suas mordidas são do tipo perfuração, pode se alimentar de animais de qualquer tamanho maiores que ele e cura-se com o que bebe."
+  },
+  {
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison.",
+   "v": "Carrega germes na mordida: um grupo atingido é infectado, o que age como veneno."
+  },
+  {
+   "k": "Lives off a thick layer of fat: it loses HP more slowly when it has no food.",
+   "v": "Vive de uma grossa camada de gordura: perde PV mais devagar quando está sem comida."
+  },
+  {
+   "k": "Breeds fast: it can reproduce sooner after each birth.",
+   "v": "Reproduz-se rápido: pode se reproduzir mais cedo depois de cada nascimento."
+  },
+  {
+   "k": "Swallows air and swells when attacked: it can't be swallowed whole.",
+   "v": "Engole ar e incha quando atacado: não pode ser engolido inteiro."
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker has half its actions next turn.",
+   "v": "Lampeja quando atacado: o atacante assustado só tem metade das suas ações no próximo turno."
+  },
+  {
+   "k": "Saw-edged teeth that slice through flesh: its attacks shear.",
+   "v": "Dentes como serras que cortam a carne: seus ataques são do tipo corte."
+  },
+  {
+   "k": "Grips and stabs with sharp talons or sickle claws: its attacks pierce.",
+   "v": "Agarra e golpeia com garras afiadas ou em foice: seus ataques são do tipo perfuração."
+  },
+  {
+   "k": "Stabs with a dagger of a bill or sword: its attacks pierce.",
+   "v": "Golpeia com um bico como um punhal ou uma espada: seus ataques são do tipo perfuração."
+  },
+  {
+   "k": "Gores with long tusks: its attacks pierce.",
+   "v": "Espeta com presas longas: seus ataques são do tipo perfuração."
+  },
+  {
+   "k": "Softens shells and flesh with acid saliva before it bores in: its attacks are acid.",
+   "v": "Amolece conchas e carne com saliva ácida antes de perfurar: seus ataques são do tipo ácido."
+  },
+  {
+   "k": "Blasts its prey with focused bursts of sound: a group it hits and doesn't kill is stunned and has half its actions next turn.",
+   "v": "Atinge a presa com rajadas de som concentrado: um grupo que ele atinge e não mata fica atordoado e só tem metade das suas ações no próximo turno."
+  },
+  {
+   "k": "Seizes prey with suckered or hooked arms and tentacles: a group it hits and doesn't kill is held and has half its actions next turn.",
+   "v": "Agarra presas com braços e tentáculos com ventosas ou ganchos: um grupo que ele atinge e não mata fica preso e só tem metade das suas ações no próximo turno."
+  },
+  {
+   "k": "Ripples bands of colour down its body to mesmerise its prey: a group it hits and doesn't kill has half its actions next turn.",
+   "v": "Faz ondular faixas de cor pelo corpo para hipnotizar a presa: um grupo que ele atinge e não mata só tem metade das suas ações no próximo turno."
+  },
+  {
+   "k": "Smashes with a spring-loaded club as fast as a bullet: its attacks are blows of blunt force.",
+   "v": "Esmaga com uma clava de mola rápida como uma bala: seus ataques são do tipo impacto."
+  },
+  {
+   "k": "Kicks out hard: its attacks and counterattacks are blows of blunt force.",
+   "v": "Dá coices fortes: seus ataques e contra-ataques são do tipo impacto."
+  },
+  {
+   "k": "A hide several centimetres thick, with little feeling in it.",
+   "v": "Uma pele de vários centímetros de espessura e pouco sensível."
+  },
+  {
+   "k": "Bony plates and scutes set in its skin.",
+   "v": "Placas e escudos ósseos na pele."
+  },
+  {
+   "k": "Its foot is covered in scales of iron sulphide, the only animal armoured with iron.",
+   "v": "Seu pé é coberto de escamas de sulfeto de ferro, o único animal blindado com ferro."
+  },
+  {
+   "k": "A thick, hardened outer skeleton.",
+   "v": "Um esqueleto externo grosso e endurecido."
+  },
+  {
+   "k": "A deep, shaggy coat against the cold.",
+   "v": "Uma pelagem funda e desgrenhada contra o frio."
+  },
+  {
+   "k": "Its spines carry venom: whatever attacks it is poisoned.",
+   "v": "Seus espinhos têm veneno: quem o ataca fica envenenado."
+  },
+  {
+   "k": "Flicks barbed, itching hairs into its attacker's eyes: whatever attacks it has half its actions next turn.",
+   "v": "Lança pelos farpados e irritantes nos olhos do atacante: quem o ataca só tem metade das suas ações no próximo turno."
+  },
+  {
+   "k": "The whole colony turns out against an intruder: its attacks and counterattacks are a mass attack.",
+   "v": "A colônia inteira sai contra um intruso: seus ataques e contra-ataques são do tipo em massa."
+  },
+  {
+   "k": "Gangs up on attackers: with another group of its side (of its species, if wild) next to it, its attacks and counterattacks are a mass attack.",
+   "v": "Junta-se contra os atacantes: com outro grupo do seu lado (ou da sua espécie, se selvagem) ao lado, seus ataques e contra-ataques são do tipo em massa."
+  },
+  {
+   "k": "Flashes eyespots or startling colours at its attackers: a startled attacker has half its actions next turn.",
+   "v": "Exibe ocelos ou cores assustadoras aos atacantes: um atacante assustado só tem metade das suas ações no próximo turno."
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "Envia uma forte descarga pela água ao redor: cada animal estrangeiro na sua casa e nas casas vizinhas da sua camada recebe um golpe normal e fica atordoado (metade das ações no próximo turno). Nunca mata."
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills.",
+   "v": "Borrifa um químico ardente em um animal ao lado: um golpe normal, e metade das suas ações no próximo turno. Nunca mata."
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "Bate a cauda na água, como as orcas fazem para atordoar arenques: o animal ao lado recebe um golpe normal e fica atordoado (metade das ações no próximo turno). Nunca mata."
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
+   "v": "Ruge, barre ou bate no peito: animais estrangeiros ao lado que não sejam maiores que ele ficam intimidados e só têm metade das suas ações no próximo turno."
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed until the end of the next turn.",
+   "v": "Dá o alarme: os animais do seu lado a até 2 casas não podem ser emboscados até o fim do próximo turno."
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: a shearing attack with no counterattack, and a survivor is held (half its actions next turn). It is its attack for the turn.",
+   "v": "Ataca um animal ao lado, agarra e gira: um ataque do tipo corte sem contra-ataque, e, se sobreviver, ele fica preso (metade das ações no próximo turno). É o seu ataque do turno."
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) take a normal blow.",
+   "v": "Dispara em linha reta, até 2 casas por uma ação: animais estrangeiros nas casas que atravessa e ao lado delas (na sua camada) recebem um golpe normal."
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Gira sua cauda de clava ou de espinhos em círculo: cada animal estrangeiro ao lado recebe um golpe normal, sem contra-ataque. É o seu ataque do turno; nunca mata."
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Do céu, recolhe as asas e despenca sobre um animal no chão ou na superfície da água logo abaixo ou a até 2 casas: um golpe normal, sem contra-ataque. É o seu ataque do turno; nunca mata."
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there far smaller than itself is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "Investe de boca aberta através de um enxame ao lado: cada animal estrangeiro ali muito menor que ele é engolido, e ele se cura comendo-os. É o seu ataque do turno."
+  },
+  {
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "De debaixo d'água, irrompe sobre um animal na superfície da água logo acima ou numa casa ao lado: um golpe normal, sem contra-ataque. É o seu ataque do turno; nunca mata."
+  },
+  {
+   "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
+   "v": "Chafurda na lama de uma área úmida, de um rio ou da margem de um lago: cura-se na hora e se livra do veneno."
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
+   "v": "O enxame forma uma bola em volta de um animal vizinho e zumbe até cozinhá-lo: um golpe normal, sem contra-ataque. Nunca mata."
+  },
+  {
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
+   "v": "Cospe veneno num animal a até 2 casas: ele fica envenenado."
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+   "v": "Fecha sua grande garra tão rápido que uma bolha ao colapsar lança uma onda de choque: o animal ao lado recebe um golpe normal e fica atordoado (metade das ações no próximo turno). Nunca mata."
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal far smaller than itself on that tile and the tiles beside it is swallowed, and it heals by eating them. It is its attack for the turn.",
+   "v": "Sopra um anel de bolhas em volta de um cardume ao lado e investe para cima através dele: cada animal estrangeiro muito menor que ele nessa casa e nas vizinhas é engolido, e ele se cura comendo-os. É o seu ataque do turno."
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Quebra couraças: a lontra-marinha parte conchas numa pedra sobre o peito, o abutre-barbudo deixa cair ossos e tartarugas sobre as rochas do alto. Um golpe normal num animal ao lado, sem contra-ataque. É o seu ataque do turno; nunca mata."
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "A colônia se espalha numa incursão: cada animal ao lado que ela caça foge uma casa para longe dela ou, sem ter para onde ir, recebe um golpe normal, sem contra-ataque. É o seu ataque do turno; nunca mata."
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
+   "v": "Suas operárias rompem o próprio corpo e borrifam veneno amarelo pegajoso sobre os atacantes: cada animal estrangeiro ao lado recebe um golpe normal e fica colado (metade das ações no próximo turno). O próprio grupo desaparece."
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and have half their actions next turn, at a cost of some of its own HP (it regrows them).",
+   "v": "Dispara fios brancos pegajosos pela parte traseira: os animais estrangeiros ao lado ficam enredados e só têm metade das suas ações no próximo turno, à custa de parte dos seus próprios PV (ele os regenera)."
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
+   "v": "Eriça os espinhos e investe de costas contra um animal ao lado: um golpe normal, sem contra-ataque, e os espinhos deixados na ferida o envenenam. É o seu ataque do turno; nunca mata."
+  },
+  {
+   "k": "{0} attacked the {1}, which dived into its burrow",
+   "v": "{0} atacou {1}, que mergulhou na toca"
+  },
+  {
+   "k": "The {0} cowed {1}: half its actions next turn",
+   "v": "{0} intimidou {1}: metade das ações no próximo turno"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it",
+   "v": "{0} formou uma bola em volta de {1} e o cozinhou"
+  },
+  {
+   "k": "A crushing bite swallows even spiny, shelled or rolled-up prey. Abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "Uma mordida esmagadora engole até presas com espinhos, com concha ou enroladas. As habilidades não mudam nenhum valor de dano: dentes, garras, presas, clavas, uma matilha ou um enxame dão o seu tipo aos ataques de um animal, e o tipo decide com que força eles atingem (ver Tipos de ataque e de defesa)."
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole. A burrower dives into its burrow when attacked and the attack misses, once a turn, unless the attacker has electric sense. Armour, a thick hide or a coat give defense types, not less damage.",
+   "v": "Manadas e cardumes com um aliado ao lado não podem ser isolados e engolidos inteiros. Um animal escavador mergulha na toca quando atacado e o ataque erra, uma vez por turno, a menos que o atacante tenha sentido elétrico. Armadura, pele grossa ou pelagem dão tipos de defesa, não menos dano."
+  },
+  {
+   "k": "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others.",
+   "v": "Contra uma defesa, um tipo de ataque pode ser inútil (nem sequer pode ser usado contra o animal), resistido (metade do dano, e o seu atordoamento, aprisionamento ou veneno não pega) ou forte (50% a mais de dano). O ácido corrói as conchas calcárias, o vidro estilhaça-se com um golpe, o calor coze a quitina, um animal sem nervos ignora ameaças e clarões, e os ecos e o sentido elétrico encontram a presa na tinta. Passa o cursor sobre um ícone para ver como o seu tipo se compara aos outros."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or a stun, a hold or poison. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "As habilidades e as ações especiais não mudam nenhum valor de dano: dão um tipo, ou um atordoamento, um aprisionamento ou veneno. Os ataques e contra-ataques normais de um animal são do tipo que lhe dão os seus dentes, garras, presas, clava, matilha ou enxame (o que funciona melhor contra aquele adversário); sem nenhum deles, não têm tipo. Disparos à distância não sofrem contra-ataque."
+  },
+  {
+   "k": "Spiny, shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same.",
+   "v": "Animais com espinhos, com concha, enrolados ou inchados não podem ser engolidos inteiros; uma mordida esmagadora engole-os mesmo assim."
+  },
+  {
+   "k": "Teeth, talons, tusks and clubs give an animal's attacks a type: a shearing bite does half against chitin or a shell, a blow of blunt force half again against shells and glass.",
+   "v": "Dentes, garras, presas e clavas dão um tipo aos ataques de um animal: uma mordida de corte causa metade contra quitina ou concha, e um golpe de impacto 50% a mais contra conchas e vidro."
+  },
+  {
+   "k": "Herds and schools with a friend next to them can't be singled out and swallowed whole.",
+   "v": "Manadas e cardumes com um aliado ao lado não podem ser isolados e engolidos inteiros."
+  },
+  {
+   "k": "Camouflage hides an animal from its enemies in its own habitats; a burrower dives into its burrow and the attack misses, once a turn.",
+   "v": "A camuflagem esconde um animal dos inimigos em seus próprios habitats; um animal escavador mergulha na toca e o ataque erra, uma vez por turno."
+  },
+  {
+   "k": "Trap",
+   "v": "Armadilha"
+  },
+  {
+   "k": "Waits in a web, behind a lure or at the bottom of a pit: its prey that moves onto its tile or next to it is eaten there, once a turn, unless it can't be swallowed whole.",
+   "v": "Espera numa teia, atrás de uma isca ou no fundo de um buraco: a presa que se move para a sua casa ou para o lado dela é comida ali, uma vez por turno, a menos que não possa ser engolida inteira."
+  },
+  {
+   "k": "Drinks blood: its bites pierce, it can feed on animals of any size bigger than itself, it heals by what it drinks, and its anticoagulant saliva keeps what it bit from healing next turn.",
+   "v": "Bebe sangue: suas mordidas são do tipo perfuração, pode se alimentar de animais de qualquer tamanho maiores que ele, cura-se com o que bebe, e sua saliva anticoagulante impede que o animal mordido se cure no próximo turno."
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go weak with low blood sugar and can't heal next turn.",
+   "v": "Solta uma nuvem de insulina na água: os peixes ao lado que ele caça ficam fracos pela hipoglicemia e não podem se curar no próximo turno."
+  },
+  {
+   "k": "Masquerade Mimicry",
+   "v": "Mimese"
+  },
+  {
+   "k": "Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping.",
+   "v": "Passa por algo que não vale a pena comer: um graveto, uma folha, uma pedra ou um excremento de ave."
+  },
+  {
+   "k": "Batesian Mimicry",
+   "v": "Mimetismo batesiano"
+  },
+  {
+   "k": "A harmless species wearing a dangerous one's warning colours.",
+   "v": "Uma espécie inofensiva que exibe as cores de aviso de outra perigosa."
+  },
+  {
+   "k": "Müllerian Mimicry",
+   "v": "Mimetismo mülleriano"
+  },
+  {
+   "k": "Poisonous species sharing one warning pattern, so predators learn it faster.",
+   "v": "Espécies venenosas que partilham um mesmo padrão de aviso, para que os predadores o aprendam mais depressa."
+  },
+  {
+   "k": "The {1} walked into the {0}'s trap and was eaten (+{2} HP)",
+   "v": "O {1} caiu na armadilha do {0} e foi comido (+{2} PV)"
+  },
+  {
+   "k": "Can't heal next turn",
+   "v": "Não pode se curar no próximo turno"
+  },
+  {
+   "k": "The {0} let out insulin: {1} can't heal next turn",
+   "v": "{0} liberou insulina (sem cura no próximo turno: {1})"
+  },
+  {
+   "k": "Left alone for its colours",
+   "v": "Deixado em paz por suas cores"
+  },
+  {
+   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
+   "v": "Cores de aviso, próprias ou copiadas: a IA e os animais selvagens o deixam em paz, a menos que sejam insensíveis (mente)"
+  },
+  {
+   "k": "the {0} can't heal next turn",
+   "v": "o {0} não pode se curar no próximo turno"
+  },
+  {
+   "k": "Animals that can regenerate heal twice as fast. A group that can't heal doesn't, and a hungry one loses HP instead.",
+   "v": "Os animais que se regeneram curam-se duas vezes mais depressa. Um grupo que não pode se curar não se cura, e um faminto perde PV em vez de se curar."
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound: no healing next turn).",
+   "v": "Há três males, cada um por um turno: preso (teia, espirais, atordoamento, cola, ameaça: metade das ações no próximo turno), envenenado (veneno, corpo venenoso, células urticantes, germes: perde um quinto dos PV máximos no fim do turno; envenenado de novo antes disso, continua a ser essa única perda) e incapaz de se curar (insulina, a ferida de um hematófago: sem cura no próximo turno)."
+  },
+  {
+   "k": "A spider web holds any other animal that enters its tile there for the rest of the turn.",
+   "v": "Uma teia de aranha prende na sua casa qualquer outro animal que entre nela, até o fim do turno."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers: they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "As habilidades e as ações especiais não mudam nenhum valor de dano: dão um tipo, ou um dos três males. Os ataques e contra-ataques normais de um animal são do tipo que lhe dão os seus dentes, garras, presas, clava, matilha ou enxame (o que funciona melhor contra aquele adversário); sem nenhum deles, não têm tipo. Disparos à distância não sofrem contra-ataque."
+  },
+  {
+   "k": "Insulin and a blood feeder's bite keep an animal from healing next turn.",
+   "v": "A insulina e a mordida de um hematófago impedem que um animal se cure no próximo turno."
+  },
+  {
+   "k": "Orb-weavers, anglerfish and antlions wait for their food: prey that walks onto their tile or next to it is eaten there.",
+   "v": "Aranhas-de-teia-orbicular, peixes-pescadores e formigas-leão esperam pela comida: a presa que entra na sua casa ou ao lado dela é comida ali."
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours that AI players and wild animals leave alone.",
+   "v": "Três tipos de mimetismo: a mimese disfarça um animal de graveto ou pedra; os imitadores batesianos e müllerianos exibem cores de aviso que a IA e os animais selvagens deixam em paz."
+  },
+  {
+   "k": "In masquerade an animal passes for an object a predator ignores: stick insects for twigs, leaf insects and katydids for leaves, the bolas spider and many caterpillars for bird droppings, the stonefish for a rock. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
+   "v": "Na mimese um animal passa por um objeto que o predador ignora: os bichos-pau por gravetos, os bichos-folha e as esperanças por folhas, a aranha-boleadeira e muitas lagartas por excrementos de ave, o peixe-pedra por uma rocha. A imitação é antiga: um bitacídeo do Jurássico da China imitava folhas de ginkgo."
+  },
+  {
+   "k": "Named after Henry Walter Bates, who noticed in the Amazon in the 1860s that tasty butterflies copied the colours of distasteful ones. Hoverflies copy wasps, scarlet kingsnakes copy coral snakes, ant-mimicking jumping spiders wave their front legs like antennae, and the mimic octopus of Indonesia impersonates lionfish and sea snakes. The bluff works only while the mimics are rarer than their models.",
+   "v": "Nomeado em honra de Henry Walter Bates, que na década de 1860 reparou na Amazónia que borboletas saborosas copiavam as cores de outras de mau sabor. Os sirfídeos imitam as vespas, a falsa-coral-escarlate as cobras-coral, aranhas-saltadoras que imitam formigas agitam as patas da frente como antenas, e o polvo-mímico da Indonésia faz-se passar por peixe-leão e serpente-marinha. O bluff só funciona enquanto os imitadores forem mais raros que os seus modelos."
+  },
+  {
+   "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
+   "v": "Fritz Müller mostrou em 1879 que, quando várias espécies de mau sabor partilham um mesmo padrão, cada uma perde menos indivíduos para os predadores jovens que aprendem o que não comer. Borboletas Heliconius de espécies diferentes parecem-se de região para região; abelhas e vespas partilham as suas faixas amarelas e pretas, tal como as zigenas, e muitas rãs venenosas e cobras-coral também partilham as suas cores."
   }
  ]
 }

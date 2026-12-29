@@ -5370,17 +5370,17 @@
     },
     {
       "id": "mimicry",
-      "displayName": "Mimicry",
+      "displayName": "Masquerade Mimicry",
       "branch": "integument",
-      "tier": 2,
-      "row": 10,
+      "tier": 1,
+      "row": 8,
       "cost": 12,
       "prerequisites": [
-        "warning_colours"
+        "epidermis"
       ],
       "unlocksGenes": [],
-      "description": "Harmless species copying dangerous ones.",
-      "lore": "In Batesian mimicry, named after Henry Walter Bates who studied Amazonian butterflies, a harmless species copies the warning colours of a dangerous one, as hoverflies copy wasps and scarlet kingsnakes copy coral snakes. In Müllerian mimicry, described by Fritz Müller, several distasteful species share one pattern so that predators learn it faster. The mimic octopus of Indonesia impersonates lionfish, sea snakes and flatfish. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
+      "description": "Passing for something not worth eating: a twig, a leaf, a stone or a bird dropping.",
+      "lore": "In masquerade an animal passes for an object a predator ignores: stick insects for twigs, leaf insects and katydids for leaves, the bolas spider and many caterpillars for bird droppings, the stonefish for a rock. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
       "task": {
         "kind": "escape",
         "count": 3,
@@ -5391,6 +5391,49 @@
       },
       "effects": {
         "cloak": true
+      }
+    },
+    {
+      "id": "batesian_mimicry",
+      "displayName": "Batesian Mimicry",
+      "branch": "integument",
+      "tier": 2,
+      "row": 10,
+      "cost": 12,
+      "prerequisites": [
+        "warning_colours"
+      ],
+      "unlocksGenes": [],
+      "description": "A harmless species wearing a dangerous one's warning colours.",
+      "lore": "Named after Henry Walter Bates, who noticed in the Amazon in the 1860s that tasty butterflies copied the colours of distasteful ones. Hoverflies copy wasps, scarlet kingsnakes copy coral snakes, ant-mimicking jumping spiders wave their front legs like antennae, and the mimic octopus of Indonesia impersonates lionfish and sea snakes. The bluff works only while the mimics are rarer than their models.",
+      "task": {
+        "kind": "escape",
+        "count": 3
+      },
+      "effects": {
+        "shunned": true
+      }
+    },
+    {
+      "id": "mullerian_mimicry",
+      "displayName": "Müllerian Mimicry",
+      "branch": "integument",
+      "tier": 2,
+      "row": 11,
+      "cost": 12,
+      "prerequisites": [
+        "warning_colours"
+      ],
+      "unlocksGenes": [],
+      "description": "Poisonous species sharing one warning pattern, so predators learn it faster.",
+      "lore": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
+      "task": {
+        "kind": "defend",
+        "count": 3
+      },
+      "effects": {
+        "shunned": true,
+        "swallowImmune": true
       }
     },
     {

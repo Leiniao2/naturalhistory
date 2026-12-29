@@ -137,7 +137,7 @@ T = {
     "placoid_scales": ("defend", "water"), "toxic_skin": ("defend", "fresh"), "osteoderms": ("close_call", "dry"),
     "protofeathers": ("range", "rough"), "fur_and_glands": ("famine", "rough"), "horns": ("rival", "place", ["Plain", "Hill"]),  # horns: rivals clash in open country and on slopes; protofeathers: fluff keeps it warm up on hills and mountains
     "hooves": ("range", "place", ["Plain", "Steppe"]), "retractable_claws": ("attack", "place", ["Plain", "Steppe"]),
-    "ink_cloud": ("escape", "place", ["Coast"]), "mimicry": ("escape", "plants", ["Flowering plant"]), "quills": ("defend", "rough"), "feathers": ("climb", "plants", ["Conifer", "Ginkgophyte"]),
+    "ink_cloud": ("escape", "place", ["Coast"]), "mimicry": ("escape", "plants", ["Flowering plant"]), "batesian_mimicry": ("escape",), "mullerian_mimicry": ("defend",), "quills": ("defend", "rough"), "feathers": ("climb", "plants", ["Conifer", "Ginkgophyte"]),
     "sweat_glands": ("escape", "plains"), "blubber": ("famine", "place", ["IceSheet"]),  # sweat: cooling on a long run in open country; blubber: a store on the ice
     "structural_colour": ("item", ["courtship_dance"], "reproduce"),
     # locomotor

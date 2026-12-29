@@ -80,7 +80,8 @@ namespace NaturalHistory.World
             if (host != null) return host; // a parasite goes for its biggest host there, in any layer
             return colonies.GroupsAt(cell)
                 .Where(g => g != null && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g) && !AnimalActions.Hidden(g) // not camouflaged (AnimalActions)
-                            && !Unseen(attacker, g)) // nor in protective colouring (an item's)
+                            && !Unseen(attacker, g) // nor in protective colouring (an item's)
+                            && !Shunned(attacker, g)) // nor, for AI and wild ones, wearing warning colours (mimicry)
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
@@ -110,6 +111,10 @@ namespace NaturalHistory.World
         public static bool OnSnow(HexCell c) => c?.Terrain != null && c.Terrain.kind is TerrainKind.IceSheet or TerrainKind.Tundra;
         public static bool SeesThrough(ColonyGroup g) =>
             g != null && (Abilities.Has(g, Abilities.Echolocation) || Abilities.Has(g, Abilities.Electroreception));
+        // Batesian or Muellerian mimicry (TraitEffects.shunned): AI players and wild animals take its
+        // colours for a warning and leave it alone, unless insensitive (no effect of the mind type on them)
+        private static bool Shunned(ColonyGroup attacker, ColonyGroup g) =>
+            TraitBonuses.Effects(g).shunned && (attacker.Owner == null || !attacker.Owner.IsHuman) && DamageTypes.TakesEffect(attacker, "mind");
         private static bool Unseen(ColonyGroup attacker, ColonyGroup g) =>
             Cloaked(g) && !SeesThrough(attacker) && !Touching(attacker, g) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
 
@@ -281,26 +286,17 @@ namespace NaturalHistory.World
             bool overwhelm = !SizesMatch(attacker, defender) && Overwhelms(attacker, defender);
             f.canFight = CanFight(attacker, defender);
             if (!f.canFight) return f;
-            if (Ink.CanEscape(defender, attacker) || AnimalActions.Ignored(defender, attacker) || AnimalActions.Dodges(defender, true)) { f.flees = true; return f; }
-            bool crush = Abilities.Has(attacker, Abilities.CrushingBite);
+            if (Ink.CanEscape(defender, attacker) || AnimalActions.Ignored(defender, attacker) || AnimalActions.Dodges(defender, true)
+                || AnimalActions.Burrows(defender, attacker)) { f.flees = true; return f; }
             if (Swallows(attacker, defender)) { f.eats = true; f.dealt = Mathf.Max(0f, defender.Hp); return f; }
 
             bool acted = attacker.ActedThisTurn || moved;
             float dealt = Damage(attacker, defender);
             if (overwhelm) dealt = Mathf.Max(dealt, 0.1f * defender.MaxHp);
             if (Parasitizes(attacker, defender)) dealt = Mathf.Max(dealt, HostShare * defender.MaxHp);
-            if (Abilities.Has(attacker, Abilities.ElectricShock)) dealt *= 1.5f;
-            if (Abilities.Has(attacker, Abilities.PackHunting) && FriendNear(attacker, defender.Cell, defender)) dealt *= 1.5f;
-            if (Abilities.Has(attacker, Abilities.Charge) && acted) dealt *= 1.5f;
-            dealt *= TypedAbilities.Hit(attacker, defender);
-            dealt *= AnimalActions.AttackFactor(attacker);
+            TypedAbilities.Strike(attacker, defender, defender.Cell, out float typed); // its type against the defender's defenses
+            dealt *= typed;
             float guard = 1f;
-            if (Abilities.Has(defender, Abilities.Burrow) && !Abilities.Has(attacker, Abilities.Electroreception)) guard *= 0.5f;
-            if (Abilities.Has(defender, Abilities.ShellRetreat) && !crush) guard *= 0.5f;
-            else if (Abilities.Has(defender, Abilities.RollUp) && !crush) guard *= 0.6f;
-            if ((Abilities.Has(defender, Abilities.Herding) || Abilities.Has(defender, Abilities.Schooling)) && FriendNear(defender, defender.Cell, attacker)) guard *= 0.7f;
-            guard *= AnimalActions.Guard(defender, null, attacker);
-            guard *= TypedAbilities.Guard(defender, attacker);
             var shield = TraitBonuses.Effects(defender);
             guard *= 1f - shield.guard;
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
@@ -308,17 +304,13 @@ namespace NaturalHistory.World
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
             f.dealt = defender.Loss(dealt * guard, false); // no floor: protection has no cap
 
-            float hurt = 0f;
-            if (Abilities.Has(defender, Abilities.StingingCells)) hurt += 0.25f * f.dealt * DamageTypes.Factor(attacker, "poison");
-            if (Abilities.Has(defender, Abilities.Spines)) hurt += 0.33f * f.dealt * DamageTypes.Factor(attacker, "pierce");
-            if (Abilities.Has(defender, Abilities.ChemicalSpray)) hurt += 0.1f * attacker.MaxHp * DamageTypes.Factor(attacker, "acid");
-            hurt += TypedAbilities.Back(defender, attacker, f.dealt);
-            if (f.dealt >= defender.Hp) { f.back = attacker.Loss(hurt, false); return f; } // no counterattack from the dead
+            if (f.dealt >= defender.Hp) return f; // no counterattack from the dead
             f.ambush = (Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
-            float back = f.ambush || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                         * (1f + shield.counterBoost) * CounterTaken(attacker) * TypedAbilities.Counter(defender, attacker);
-            f.back = attacker.Loss(back + hurt, false);
+            TypedAbilities.Strike(defender, attacker, defender.Cell, out float typedBack);
+            float back = f.ambush || Parasitizes(attacker, defender) ? 0f : BackDamage(defender, attacker)
+                                         * (1f + shield.counterBoost) * CounterTaken(attacker) * typedBack;
+            f.back = attacker.Loss(back, false);
             return f;
         }
 
@@ -373,6 +365,12 @@ namespace NaturalHistory.World
                 Report(Loc.F("{0} attacked the {1}, which leapt clear", A, D), cell, mine);
                 return;
             }
+            if (AnimalActions.Burrows(defender, attacker, look: false))
+            {
+                T(defender, "escape", attacker);
+                Report(Loc.F("{0} attacked the {1}, which dived into its burrow", A, D), cell, mine);
+                return;
+            }
             if (AnimalActions.Ignored(defender, attacker, look: false))
             {
                 T(defender, "escape", attacker);
@@ -402,26 +400,14 @@ namespace NaturalHistory.World
             float dealt = Damage(attacker, defender);
             if (overwhelm) dealt = Mathf.Max(dealt, 0.1f * defender.MaxHp); // many small bites still add up
             if (Parasitizes(attacker, defender)) { dealt = Mathf.Max(dealt, HostShare * defender.MaxHp); notes.Add(Loc.F("the {0} fed on its host", A)); }
-            if (Abilities.Has(attacker, Abilities.ElectricShock)) dealt *= 1.5f; // through half the defense, about
-            if (Abilities.Has(attacker, Abilities.PackHunting) && FriendNear(attacker, defender.Cell, defender)) { dealt *= 1.5f; notes.Add(Loc.T("a pack attack")); }
-            if (Abilities.Has(attacker, Abilities.Charge) && attacker.ActedThisTurn) { dealt *= 1.5f; notes.Add(Loc.F("the {0} charged", A)); }
-            if (roll) { dealt *= 1.5f; notes.Add(Loc.F("the {0} rolled with it in its jaws", A)); }
-            dealt *= TypedAbilities.Hit(attacker, defender, notes, A); // serrated teeth, talons... (abilities.json)
-            if (AnimalActions.AttackFactor(attacker) < 1f) { dealt *= AnimalActions.AttackFactor(attacker); notes.Add(Loc.F("the {0} was cowed", A)); }
+            if (roll) notes.Add(Loc.F("the {0} rolled with it in its jaws", A));
+            // the attack's type (its abilities: teeth, talons, tusks...; a death roll shears) against the
+            // defender's defense types: no effect, half, or half again (DamageTypes)
+            string type = TypedAbilities.Strike(attacker, defender, defender.Cell, out float typed, roll ? "shear" : null);
+            dealt *= typed;
+            if (type != null && DamageTypes.Note(defender, type) is string how) notes.Add(how);
 
             float guard = 1f;
-            if (Abilities.Has(defender, Abilities.Burrow) && !Abilities.Has(attacker, Abilities.Electroreception)) { guard *= 0.5f; notes.Add(Loc.F("the {0} dived into its burrow", D)); }
-            if (Abilities.Has(defender, Abilities.ShellRetreat) && !crush) { guard *= 0.5f; notes.Add(Loc.F("the {0} pulled into its shell", D)); }
-            else if (Abilities.Has(defender, Abilities.RollUp) && !crush) { guard *= 0.6f; notes.Add(Loc.F("the {0} rolled up", D)); }
-            if ((Abilities.Has(defender, Abilities.Herding) || Abilities.Has(defender, Abilities.Schooling)) && FriendNear(defender, defender.Cell, attacker))
-            {
-                guard *= 0.7f;
-                notes.Add(Loc.F("the {0} had safety in numbers", D));
-            }
-            guard *= AnimalActions.Guard(defender, notes, attacker); // puffed up, or on guard after an alarm call
-            guard *= TypedAbilities.Guard(defender, attacker, notes, D); // armour, a thick hide, eyespots, a roar... (abilities.json)
-            if (crush && (Abilities.Has(defender, Abilities.ShellRetreat) || Abilities.Has(defender, Abilities.RollUp)))
-                notes.Add(Loc.F("the {0} bit straight through", A));
             // the defender's items (TraitBonuses.Effects): less damage anyway, at home, or among friends
             var shield = TraitBonuses.Effects(defender);
             guard *= 1f - shield.guard;
@@ -450,28 +436,20 @@ namespace NaturalHistory.World
                 attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + attacker.Gain(0.5f * dealt));
                 notes.Add(Loc.F("the {0} fed on its blood", A));
             }
-            if (Abilities.Has(attacker, Abilities.Trample)) Trample(attacker, defender, 0.5f * dealt, notes);
+            if (Abilities.Has(attacker, Abilities.Trample)) Trample(attacker, defender, dealt, notes);
 
             // touching the defender: what that costs the attacker, whether or not the defender survives
-            float hurt = 0f;
             if (!predation && Abilities.Has(defender, Abilities.Poisonous)) Poison(attacker, A, notes);
             else if (Bioworks.Spicules(defender)) Poison(attacker, A, notes); // a sponge reef's spicules
             if (AnimalActions.Repel(defender, attacker) is string repelled) notes.Add(repelled); // bitter blood, slime (AnimalActions)
-            if (Abilities.Has(defender, Abilities.StingingCells)) { notes.Add(Loc.F("the {0} was stung", A)); hurt += 0.25f * dealt * Typed(attacker, "poison", notes); }
-            if (Abilities.Has(defender, Abilities.Spines)) { notes.Add(Loc.F("the {0} was pricked by the spines", A)); hurt += 0.33f * dealt * Typed(attacker, "pierce", notes); }
-            if (Abilities.Has(defender, Abilities.ChemicalSpray))
-            {
-                hurt += 0.1f * attacker.MaxHp * DamageTypes.Factor(attacker, "acid");
-                if (Takes(attacker, "acid", notes)) { attacker.Hold(); notes.Add(Loc.F("the {0} was sprayed: half its actions next turn", A)); }
-            }
-            hurt += TypedAbilities.Back(defender, attacker, dealt, notes, D, A, apply: true); // venomous spines, a colony's stings... (abilities.json)
+            if (Abilities.Has(defender, Abilities.ChemicalSpray) && Takes(attacker, "acid", notes))
+            { attacker.Hold(); notes.Add(Loc.F("the {0} was sprayed: half its actions next turn", A)); }
+            TypedAbilities.Touch(defender, attacker, notes, D, A); // stinging cells, venomous spines, itching hairs, a flash... (abilities.json)
 
             if (defender.Hp <= 0f && RealmAbilities.WinsOver(attacker, defender))
             {
                 T(attacker, "kill", defender);
-                attacker.Hp -= attacker.Loss(hurt);
                 string side = WinOver(attacker, defender);
-                if (attacker.Hp <= 0f) { Destroy(attacker); notes.Add(Loc.F("the {0} died of its wounds", A)); }
                 Report(Loc.F("{0} attacked the {1} ({2} damage) and beat it: it went over to {3}", A, D, Hp(dealt), side) + Notes(notes), cell, mine);
                 return;
             }
@@ -479,10 +457,8 @@ namespace NaturalHistory.World
             {
                 T(attacker, "kill", defender);
                 Destroy(defender);
-                attacker.Hp -= attacker.Loss(hurt);
                 KillHeal(attacker);
                 string won = Loc.F("{0} attacked the {1} ({2} damage) and wiped it out", A, D, Hp(dealt)) + Reward(attacker, defender);
-                if (attacker.Hp <= 0f) { Destroy(attacker); notes.Add(Loc.F("the {0} died of its wounds", A)); }
                 Report(won + Notes(notes), cell, mine);
                 return;
             }
@@ -490,7 +466,7 @@ namespace NaturalHistory.World
             // what the hit does to the survivor
             T(defender, "defend", attacker);
             if (defender.Hp < 0.25f * defender.MaxHp) T(defender, "close_call", attacker); // a close call
-            int heldBefore = defender.HeldTurns, poisonBefore = defender.PoisonTurns;
+            int heldBefore = defender.HeldTurns, poisonBefore = defender.PoisonTurns, noHealBefore = defender.NoHealTurns;
             if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes);
             else if (Abilities.Has(attacker, Abilities.StingingCells)) Poison(defender, D, notes);
             if (Abilities.Has(attacker, Abilities.Disease) && Takes(defender, "poison", notes)) { defender.Poison(); notes.Add(Loc.F("the {0} is infected", D)); }
@@ -500,18 +476,21 @@ namespace NaturalHistory.World
             else if (roll && Takes(defender, "shear", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is held: half its actions next turn", D)); }
             TypedAbilities.OnHit(attacker, defender, notes, A, D); // grasping arms, stunning clicks... (abilities.json)
 
-            if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore) T(attacker, "subdue", defender);
+            if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore || defender.NoHealTurns > noHealBefore) T(attacker, "subdue", defender);
 
             bool ambush = (Abilities.Has(attacker, Abilities.Ambush) || Bioworks.Lurks(attacker) || (Cloaked(attacker) && !SeesThrough(defender))) && !attacker.ActedThisTurn; // a gator hole: from the water's edge
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune || AnimalActions.Alerted(defender))) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
-            bool fightsBack = !(ambush || roll || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender));
-            float back = !fightsBack ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * CounterTaken(attacker)
-                                       * TypedAbilities.Counter(defender, attacker, notes, D); // a powerful kick (abilities.json)
+            bool fightsBack = !(ambush || roll || Parasitizes(attacker, defender));
+            float back = 0f;
+            if (fightsBack)
+            {
+                // the counterattack's type, the defender's, against the attacker's defenses
+                string backType = TypedAbilities.Strike(defender, attacker, defender.Cell, out float typedBack);
+                back = BackDamage(defender, attacker) * (1f + TraitBonuses.Effects(defender).counterBoost) * CounterTaken(attacker) * typedBack;
+                if (backType != null && DamageTypes.Note(attacker, backType) is string howBack) notes.Add(howBack);
+            }
             if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
-            else if (AnimalActions.Sluggish(defender)) notes.Add(Loc.F("the {0} was too sluggish to fight back", D));
-            else if (Abilities.Has(defender, Abilities.TailWeapon)) notes.Add(Loc.F("the {0} swung its tail", D));
-            float lost = attacker.Loss(back + hurt);
+            float lost = attacker.Loss(back);
             attacker.Hp -= lost;
             if (attacker.Hp <= 0f && RealmAbilities.WinsOver(defender, attacker))
             {
@@ -542,10 +521,11 @@ namespace NaturalHistory.World
 
         // Spiny, rolled-up or shelled prey can't be eaten in one go: it is fought instead. A crushing
         // bite gets through. Items can make it unswallowable too (TraitEffects.swallowImmune: spines,
-        // quills, warning colours...).
+        // quills, warning colours...). A herd or school with a friend next to it can't be singled out.
         private static bool Unswallowable(ColonyGroup g, bool crush) =>
             TraitBonuses.Effects(g).swallowImmune || AnimalActions.Unswallowable(g) ||
-            (!crush && (Abilities.Has(g, Abilities.Spines) || Abilities.Has(g, Abilities.RollUp) || Abilities.Has(g, Abilities.ShellRetreat)));
+            (!crush && (Abilities.Has(g, Abilities.Spines) || Abilities.Has(g, Abilities.RollUp) || Abilities.Has(g, Abilities.ShellRetreat))) ||
+            ((Abilities.Has(g, Abilities.Herding) || Abilities.Has(g, Abilities.Schooling)) && FriendNear(g, g.Cell, null));
 
         // Venom or a poisonous bite: a fifth of the victim's HP when the turn ends
         private static void Poison(ColonyGroup g, string name, List<string> notes)
@@ -562,13 +542,6 @@ namespace NaturalHistory.World
             if (DamageTypes.TakesEffect(g, type)) return true;
             if (DamageTypes.Note(g, type) is string why) notes?.Add(why);
             return false;
-        }
-
-        // The damage factor of attack type `type` on g, with a note in the report when its defenses change it
-        private static float Typed(ColonyGroup g, string type, List<string> notes)
-        {
-            if (notes != null && DamageTypes.Note(g, type) is string why) notes.Add(why);
-            return DamageTypes.Factor(g, type);
         }
 
         // Another group of g's side (of its species, for wild ones) on or next to `at`, other than `except`
@@ -663,6 +636,49 @@ namespace NaturalHistory.World
             loser.BornTurn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
             TerritoryManager.Instance?.Refresh();
             return winner.Owner.IsHuman ? Loc.T("your side") : Loc.T(winner.Owner.Name);
+        }
+
+        // ---------- Traps (Abilities.Trap: an orb web, an anglerfish's lure, an antlion's pit) ----------
+        // Moving along `path`, `g` is caught at the first tile on or next to which a foreign trapper
+        // waits that can swallow it whole (its prey, not spiny or shelled against it), in its layer:
+        // the index of that tile in the path, or -1. Each trapper springs once a turn.
+        private static readonly Dictionary<ColonyGroup, int> sprung = new();
+        public static int Trapped(ColonyGroup g, IReadOnlyList<HexCell> path, out ColonyGroup trapper)
+        {
+            trapper = null;
+            var colonies = SpeciesColonies.Instance;
+            var grid = HexGrid.Instance;
+            if (g?.Definition == null || path == null || colonies == null || grid == null) return -1;
+            int turn = TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
+            for (int i = 0; i < path.Count; i++)
+                foreach (var c in grid.GetNeighbors(path[i]).Append(path[i]))
+                    foreach (var t in colonies.GroupsAt(c))
+                        if (t != null && t.Definition != null && Foes(t, g) && t.Layer == g.Layer && t.Hp > 0f
+                            && Abilities.Has(t, Abilities.Trap) && !(sprung.TryGetValue(t, out int s) && s == turn)
+                            && Swallows(t, g))
+                        {
+                            trapper = t;
+                            return i;
+                        }
+            return -1;
+        }
+
+        // The trap springs: the trapper eats `prey` where it walked in
+        public static void Spring(ColonyGroup trapper, ColonyGroup prey)
+        {
+            if (trapper == null || prey == null) return;
+            sprung[trapper] = TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
+            string A = Loc.T(trapper.Definition.commonName), D = Loc.T(prey.Definition.commonName);
+            bool mine = (trapper.Owner != null && trapper.Owner.IsHuman) || (prey.Owner != null && prey.Owner.IsHuman);
+            about = trapper.Owner != null && trapper.Owner.IsHuman ? prey : trapper;
+            float gained = Mathf.Max(0f, prey.Hp);
+            trapper.Hp = Mathf.Min(trapper.MaxHp, trapper.Hp + trapper.Gain(gained));
+            T(trapper, "eat", prey);
+            T(trapper, "kill", prey);
+            var cell = prey.Cell;
+            string reward = Reward(trapper, prey);
+            Destroy(prey);
+            Report(Loc.F("The {1} walked into the {0}'s trap and was eaten (+{2} HP)", A, D, Hp(gained)) + reward, cell, mine);
         }
 
         private static void Destroy(ColonyGroup g)

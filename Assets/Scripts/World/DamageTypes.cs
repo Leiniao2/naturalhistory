@@ -154,11 +154,23 @@ namespace NaturalHistory.World
             };
         }
 
-        // What a defense type does, for its tooltip: "Immune to Smoke and ink. Resists ... Weak to ..."
-        public static string Describe(DamageTypeDefinition d)
+        // A type's counters on one line, after an ability's or action's description:
+        // "Shearing · Resisted by: Hair, Chitin armour..."
+        public static string Brief(string type)
         {
+            var d = Get(type);
             if (d == null) return "";
-            var parts = new List<string> { Loc.T(d.description) };
+            var lines = Counters(d);
+            return lines.Count == 0 ? Loc.T(d.name) : Loc.T(d.name) + " · " + string.Join("; ", lines);
+        }
+
+        // What a defense type does, for its tooltip: "Immune to Smoke and ink. Resists ... Weak to ..."
+        public static string Describe(DamageTypeDefinition d) =>
+            d == null ? "" : string.Join("\n", new[] { Loc.T(d.description) }.Concat(Counters(d)));
+
+        private static List<string> Counters(DamageTypeDefinition d)
+        {
+            var parts = new List<string>();
             string Names(List<string> ids) => string.Join(Loc.T(", "), ids.Select(Name));
             if (d.immune.Count > 0) parts.Add(Loc.F("Immune to: {0}", Names(d.immune)));
             if (d.resist.Count > 0) parts.Add(Loc.F("Resists (half damage, no stun or poison): {0}", Names(d.resist)));
@@ -172,7 +184,7 @@ namespace NaturalHistory.World
                 if (resist.Count > 0) parts.Add(Loc.F("Resisted by: {0}", Names(resist)));
                 if (weak.Count > 0) parts.Add(Loc.F("Strong against: {0}", Names(weak)));
             }
-            return string.Join("\n", parts);
+            return parts;
         }
     }
 }
