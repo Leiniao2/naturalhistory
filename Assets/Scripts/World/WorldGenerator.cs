@@ -29,10 +29,11 @@ namespace NaturalHistory.World
         private static Dictionary<TerrainKind, TerrainType> terrainCache;
 
         // The generator's version, kept in saves (SaveData.mapGenerator) because a saved map is made
-        // again from its seed: 1 joins the seas (ConnectSeas). Loading sets NextVersion to the save's,
+        // again from its seed: 1 joins the seas (ConnectSeas), 2 joins them clear of the polar sea that
+        // freezes over in cold times (FreezeLat). Loading sets NextVersion to the save's,
         // so an older save gets its map back unchanged; Generate uses it once, and LastVersion is the
         // version of the map on show (what a save then records).
-        public const int Version = 1;
+        public const int Version = 2;
         public static int? NextVersion;
         public static int LastVersion { get; private set; } = Version;
 
@@ -96,7 +97,7 @@ namespace NaturalHistory.World
             var f = Rank(rawF, all);
 
             var c = Rank(rawC, all);
-            if (version >= 1) ConnectSeas(e, width, height);
+            if (version >= 1) ConnectSeas(e, width, height, version >= 2);
 
             var land = all.FindAll(i => e[i] >= WaterThreshold);
             var coast = CoastDistance(e, width, height);
@@ -222,16 +223,24 @@ namespace NaturalHistory.World
         // 0.00035 of the map per metre, ≈ −0.044 of the map), so the seas stay joined at every date
         const float LowestSea = -0.05f;
         const int MinBasin = 3; // seas of fewer tiles may stay apart (lagoons, crater lakes)
+        // The latitude (0 equator .. 1 pole) past which the sea freezes into a polar ice cap, which is
+        // land (Classify), in the coldest time of the history (8 °C, the Late Ordovician and the ice
+        // ages: Temperature < PolarCapTemp from about 0.79), less a little
+        const float FreezeLat = 0.75f;
 
         // However much of the map is land, the open seas form one ocean: every sea of MinBasin tiles
         // or more, at the lowest sea level of the history, is joined to the largest by a strait cut
         // through the lowest land between them (cheapest path: short, and over low ground rather than
         // through mountains). The strait's tiles are lowered just under that sea level, so it stays
-        // open at every date; the rest of the map is untouched.
-        static void ConnectSeas(float[] e, int width, int height)
+        // open at every date; the rest of the map is untouched. clearOfIce: the polar sea that may
+        // freeze over (FreezeLat) neither joins seas nor carries a strait, so they stay joined in the
+        // ice ages too (older maps: it did).
+        static void ConnectSeas(float[] e, int width, int height, bool clearOfIce)
         {
             float sea = SaltWaterThreshold + LowestSea;
             int n = width * height;
+            bool Frozen(int i) => clearOfIce && Mathf.Abs(i / width / (float)(height - 1) - 0.5f) * 2f > FreezeLat;
+            bool Sea(int i) => e[i] < sea && !Frozen(i);
             var comp = new int[n];
             for (int pass = 0; pass < 200; pass++)
             {
@@ -241,7 +250,7 @@ namespace NaturalHistory.World
                 var queue = new Queue<int>();
                 for (int i = 0; i < n; i++)
                 {
-                    if (e[i] >= sea || comp[i] >= 0) continue;
+                    if (!Sea(i) || comp[i] >= 0) continue;
                     int id = sizes.Count, size = 0;
                     comp[i] = id;
                     queue.Enqueue(i);
@@ -250,7 +259,7 @@ namespace NaturalHistory.World
                         int k = queue.Dequeue();
                         size++;
                         foreach (int j in Neighbours(k, width, height))
-                            if (e[j] < sea && comp[j] < 0) { comp[j] = id; queue.Enqueue(j); }
+                            if (Sea(j) && comp[j] < 0) { comp[j] = id; queue.Enqueue(j); }
                     }
                     sizes.Add(size);
                 }
@@ -277,6 +286,7 @@ namespace NaturalHistory.World
                     if (comp[k] == main) { reached = k; break; }
                     foreach (int j in Neighbours(k, width, height))
                     {
+                        if (Frozen(j)) continue;
                         float step = e[j] < sea ? 0.05f : 1f + 20f * (e[j] - sea);
                         if (cd + step >= cost[j]) continue;
                         if (cost[j] < float.MaxValue) open.Remove((cost[j], j));

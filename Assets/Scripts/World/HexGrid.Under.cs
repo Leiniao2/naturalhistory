@@ -98,6 +98,22 @@ namespace NaturalHistory.World
                 if (kind == UnderKind.DeepSeabed) deep.Add((cell, Noise(cell, 0.6f, ventOff)));
             }
 
+            // A buried headland never cuts the seabed in two: one by one, a headland's rock stays only
+            // where the open seabed round it is one stretch (the ring of neighbours), so it can't close
+            // a narrow strait; elsewhere it is a sea cave, open to the seabed's animals (UnderView.FitsBelow)
+            var headlands = new List<HexCell>();
+            foreach (var cell in cells)
+                if (cell.Terrain != null && cell.IsWater && cell.Under == UnderKind.Rock) { headlands.Add(cell); cell.SetUnder(UnderKind.Cave, UnderFeature.None); }
+            static bool OpenBed(HexCell c) => c != null && c.Terrain != null && c.IsWater && c.Under != UnderKind.Rock;
+            foreach (var cell in headlands)
+            {
+                var ring = EdgeNeighbors(cell);
+                int stretches = 0;
+                for (int k = 0; k < 6; k++) if (OpenBed(ring[k]) && !OpenBed(ring[(k + 5) % 6])) stretches++;
+                if (stretches <= 1) cell.SetUnder(UnderKind.Rock, UnderFeature.None);
+            }
+            LogSeabeds();
+
             Offset(); // (was the offset for drowning land below; kept so the later noise stays the same)
             CarveTunnels(rng);
 
@@ -257,6 +273,31 @@ namespace NaturalHistory.World
             int solid = 0;
             foreach (var cell in cells) if (cell.Terrain != null && !cell.IsWater && !Open(cell)) solid++;
             Debug.Log($"[HexGrid] Underground maze — {carved} tunnel tiles carved, {joins} dug to join pockets, {solid} of {landCount} land tiles solid bedrock");
+        }
+
+        // How many separate stretches of seabed (water tiles open below, joined tile to tile) the map
+        // has, in the log: lagoons apart, there should be one
+        private void LogSeabeds()
+        {
+            var seen = new HashSet<HexCell>();
+            var sizes = new List<int>();
+            foreach (var start in cells)
+            {
+                if (start.Terrain == null || !start.IsWater || start.Under == UnderKind.Rock || !seen.Add(start)) continue;
+                int size = 0;
+                var queue = new Queue<HexCell>();
+                queue.Enqueue(start);
+                while (queue.Count > 0)
+                {
+                    size++;
+                    foreach (var n in GetNeighbors(queue.Dequeue()))
+                        if (n.Terrain != null && n.IsWater && n.Under != UnderKind.Rock && seen.Add(n)) queue.Enqueue(n);
+                }
+                sizes.Add(size);
+            }
+            sizes.Sort((x, y) => y.CompareTo(x));
+            int big = sizes.FindAll(x => x >= 3).Count;
+            Debug.Log($"[HexGrid] Seabed — {big} stretch(es) of 3+ tiles ({string.Join(", ", sizes.GetRange(0, Mathf.Min(5, sizes.Count)))}{(sizes.Count > 5 ? ", …" : "")})");
         }
 
         // ---------- Dressing ----------
