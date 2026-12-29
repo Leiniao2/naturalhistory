@@ -25,7 +25,7 @@ namespace NaturalHistory.World
         private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> iconDrawn = new();
         private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> labelDrawn = new();
         private const float IconSize = 0.37f; // half the icon's width, of the cell size
-        private const float LabelHeight = 0.34f; // of a line of numbers (MapGlyphs), of the cell size
+        private const float LabelHeight = 0.25f; // of a line of numbers (MapGlyphs), of the cell size
         private static readonly List<HexCell> stale = new();
         private static readonly List<Vector3> verts  = new();
         private static readonly List<Color>   cols   = new();
