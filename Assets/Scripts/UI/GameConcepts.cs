@@ -146,8 +146,8 @@ namespace NaturalHistory.UI
             }),
             ("Combat", "Hunting and swallowing", new[]
             {
-                "A hunter swallows prey it can take whole and heals by the HP the prey had left. Spines, a shell or rolling up stop that; prey too big to swallow is fought like any other animal.",
-                "A crushing bite swallows even spiny, shelled or rolled-up prey. Abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+                "A hunter swallows prey it can take whole and heals by the HP the prey had left. A shell or rolling up stops that; prey too big to swallow is fought like any other animal.",
+                "A crushing bite swallows even shelled or rolled-up prey. Spines and placoid scales double an animal's counterattacks; otherwise abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
                 "An ambusher that hasn't yet moved or acted this turn strikes without a counterattack, unless the target is vigilant; a camouflaged animal ambushes too.",
             }),
             ("Combat", "Defences", new[]
@@ -158,7 +158,7 @@ namespace NaturalHistory.UI
             }),
             ("Combat", "Venom, stuns and parasites", new[]
             {
-                "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound: no healing next turn).",
+                "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound, a bombardier beetle's spray, a blister beetle's blood: no healing next turn).",
                 "A spider web holds any other animal that enters its tile there for the rest of the turn.",
                 "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them. Swarms and blood feeders can attack animals of any bigger size.",
             }),
@@ -166,7 +166,7 @@ namespace NaturalHistory.UI
             {
                 "Every special action, and every ability that hits another animal, has an attack type, shown by a round icon: light, acid, electricity, sound, water, shearing, blunt force, piercing, entangling, poison, heat, mind, mass attack, smoke and ink. An animal's body gives it defense types, shown by shield icons on the unit panel: spiny, hair, chitin, calcium or keratin armour, a toxic body, silica armour, insensitive, ultrasound, electric sense, a fat layer.",
                 "Against a defense an attack type may be useless (it can't even be aimed at the animal), resisted (half damage, and its stun, hold or poison doesn't take hold) or strong (half again the damage). Acid eats lime shells, glass shatters under a blow, heat cooks chitin, an animal with no nerves ignores threats and flashes, and echoes and electric sense find their prey in ink. Hover over an icon to see how its type stands against the others.",
-                "Abilities and special actions change no damage numbers: they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+                "Abilities and special actions change no damage numbers (except spines and a shark's placoid scales, which double the counterattack): they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
             }),
 
             // ---------- Evolution ----------

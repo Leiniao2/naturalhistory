@@ -47961,14 +47961,6 @@
    "v": "{0}がインスリンを放った：{1}（次のターン回復不可）"
   },
   {
-   "k": "Left alone for its colours",
-   "v": "体色のおかげで手出しされない"
-  },
-  {
-   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
-   "v": "自前またはまねた警告色：AIや野生動物は手を出さない。ただし鈍感（精神）を持つ相手は除く"
-  },
-  {
    "k": "the {0} can't heal next turn",
    "v": "{0}は次のターン回復できない"
   },
@@ -48011,6 +48003,86 @@
   {
    "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
    "v": "フリッツ・ミュラーは1879年、まずい種がいくつも一つの模様を共有すると、何を食べてはいけないかを学ぶ若い捕食者に食べられる数がそれぞれ減ることを示した。別種のドクチョウは地域ごとにそっくりな姿をしており、ミツバチとスズメバチは黄色と黒の縞を共有し、マダラガの仲間も同様だ。多くのヤドクガエルやサンゴヘビも色を共有している。"
+  },
+  {
+   "k": "Sprays a foul, burning chemical at attackers, as a bombardier beetle does: whatever attacks it can't heal next turn.",
+   "v": "ミイデラゴミムシのように、攻撃者に悪臭のする焼けつく化学物質を噴射する：攻撃した相手は次のターン回復できない。"
+  },
+  {
+   "k": "Bristles with spines: its counterattacks do twice the damage.",
+   "v": "針が逆立っている：反撃のダメージが2倍になる。"
+  },
+  {
+   "k": "Placoid scales",
+   "v": "楯鱗"
+  },
+  {
+   "k": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "v": "皮膚がサメの楯鱗という小さな歯で覆われている：骨の防御（石灰装甲）を持ち、反撃のダメージが2倍になる。"
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and rolled-up or shelled prey can still be swallowed whole.",
+   "v": "骨や殻をも噛み砕く：攻撃は打撃タイプで、丸まった獲物や殻のある獲物も丸呑みできる。"
+  },
+  {
+   "k": "Oozes bitter, blistering blood when touched, as blister beetles and ladybirds do: whatever attacks it can't heal next turn, its predators too.",
+   "v": "ツチハンミョウやテントウムシのように、触れられると苦く皮膚をただれさせる血をにじませる：攻撃してきた相手は次のターン回復できない。捕食者も例外ではない。"
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker can't heal and has half its actions next turn.",
+   "v": "攻撃されると目から悪臭のする血を噴き出す：攻撃者は次のターン回復できず、行動が半分になる。"
+  },
+  {
+   "k": "the {0} was sprayed with a foul chemical: it can't heal next turn",
+   "v": "{0}は悪臭のする化学物質を浴びた：次のターン回復不可"
+  },
+  {
+   "k": "the {0}'s spines doubled its counterattack",
+   "v": "{0}のとげで反撃が2倍になった"
+  },
+  {
+   "k": "the {0}'s toothed skin doubled its counterattack",
+   "v": "{0}の歯のある皮膚で反撃が2倍になった"
+  },
+  {
+   "k": "the {0} got foul blood in its eyes: it can't heal and has half its actions next turn",
+   "v": "{0}は目に悪臭のする血を浴びた：次のターン回復不可、行動半減"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood: it can't heal next turn",
+   "v": "{0}は苦い血を口にした：次のターン回復不可"
+  },
+  {
+   "k": "A hunter swallows prey it can take whole and heals by the HP the prey had left. A shell or rolling up stops that; prey too big to swallow is fought like any other animal.",
+   "v": "捕食者は、丸ごと飲み込める獲物は飲み込み、獲物に残っていたHPの分だけ回復する。殻や体を丸める防御があると飲み込まれない。大きすぎて飲み込めない獲物とは、ほかの動物と同じように戦う。"
+  },
+  {
+   "k": "A crushing bite swallows even shelled or rolled-up prey. Spines and placoid scales double an animal's counterattacks; otherwise abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "噛み砕きは、殻のある獲物や丸まった獲物さえ丸呑みにする。とげと楯鱗は動物の反撃を2倍にする。それ以外の能力はダメージの数値を変えない：歯、鉤爪、牙、ハンマー、群れや大群が動物の攻撃にタイプを与え、そのタイプが攻撃の効き具合を決める（「攻撃タイプと防御タイプ」を参照）。"
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound, a bombardier beetle's spray, a blister beetle's blood: no healing next turn).",
+   "v": "状態異常は3種類で、いずれも1ターン続く：拘束（巣、巻きつき、気絶、粘液、威嚇：次のターンの行動が半分になる）、毒（毒液、毒のある体、刺胞、病原体：ターン終了時に最大HPの5分の1を失う。それまでに再び毒を受けても、失うのは一度きり）、回復不可（インスリン、吸血動物による傷、ミイデラゴミムシの噴射、ツチハンミョウの血：次のターン回復しない）。"
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers (except spines and a shark's placoid scales, which double the counterattack): they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "能力と特殊行動はダメージの数値を変えない（ただし、とげとサメの楯鱗は反撃を2倍にする）：タイプを与えるか、3種類の状態異常のどれかを与える。動物の通常攻撃と反撃は、歯、鉤爪、牙、ハンマー、群れや大群が与えるタイプになる（その相手に最も効くもの）。どれもなければタイプはない。離れた場所からの射撃は反撃を受けない。"
+  },
+  {
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless a shell or rolling up stops them; prey too big for them is fought like any other animal.",
+   "v": "捕食者は手に負える獲物を丸呑みし、獲物の残りHP分回復する。ただし殻や体を丸めることで防がれる。大きすぎる獲物とは、ほかの動物と同じように戦うことになる。"
+  },
+  {
+   "k": "Insulin, a blood feeder's bite and foul defences such as a bombardier beetle's spray or a blister beetle's blood keep an animal from healing next turn.",
+   "v": "インスリン、吸血動物の噛みつき、そしてミイデラゴミムシの噴射やツチハンミョウの血のような悪臭の防御を受けた動物は、次のターン回復できない。"
+  },
+  {
+   "k": "Shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same. Spines and a shark's placoid scales double an animal's counterattacks.",
+   "v": "殻のある動物、丸まった動物、膨らんだ動物は丸呑みされない。ただし噛み砕きならそれでも丸呑みにできる。とげとサメの楯鱗は動物の反撃を2倍にする。"
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
+   "v": "擬態は3種類ある：隠蔽擬態は動物を小枝や石に見せかけ、ベイツ型擬態とミュラー型擬態の動物は警告色をまとう：丸呑みされない。"
   }
  ]
 }

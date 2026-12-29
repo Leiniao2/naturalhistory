@@ -110,7 +110,7 @@ namespace NaturalHistory.World
         //  held (a web, coils, a stun, glue...)  half its actions next turn (Hold)
         //  poisoned (venom, a poisonous body, stinging cells, germs, bitter blood...)  PoisonShare of
         //    its maximum HP when the turn ends, once; poisoned again before then, it is still the one loss
-        //  no healing (insulin, a blood feeder's wound)  it doesn't heal next turn (StopHealing)
+        //  no healing (insulin, a blood feeder's wound, foul sprays and blood)  it doesn't heal next turn (StopHealing)
         public const float PoisonShare = 0.2f;
         public const int PoisonDuration = 1;
 

@@ -43845,14 +43845,6 @@
    "v": "{0} hat Insulin abgegeben: {1} – keine Heilung in der nächsten Runde"
   },
   {
-   "k": "Left alone for its colours",
-   "v": "Wegen seiner Farben gemieden"
-  },
-  {
-   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
-   "v": "Warnfarben, eigene oder nachgeahmte: KI-Spieler und wilde Tiere lassen es in Ruhe, außer sie sind unempfindlich (Geist)"
-  },
-  {
    "k": "the {0} can't heal next turn",
    "v": "{0} kann in der nächsten Runde nicht heilen"
   },
@@ -43895,6 +43887,86 @@
   {
    "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
    "v": "Fritz Müller zeigte 1879, dass mehrere ungenießbare Arten, die ein Muster teilen, jeweils weniger Tiere an junge Räuber verlieren, die erst lernen, was man nicht frisst. Heliconius-Falter verschiedener Arten sehen sich von Region zu Region ähnlich; Bienen und Wespen teilen ihre gelb-schwarzen Bänder, ebenso Widderchen, und viele Pfeilgiftfrösche und Korallenottern teilen ebenfalls ihre Farben."
+  },
+  {
+   "k": "Sprays a foul, burning chemical at attackers, as a bombardier beetle does: whatever attacks it can't heal next turn.",
+   "v": "Sprüht Angreifern eine übelriechende, brennende Chemikalie entgegen, wie ein Bombardierkäfer: Wer es angreift, kann in der nächsten Runde nicht heilen."
+  },
+  {
+   "k": "Bristles with spines: its counterattacks do twice the damage.",
+   "v": "Starrt vor Stacheln: Seine Gegenangriffe richten doppelten Schaden an."
+  },
+  {
+   "k": "Placoid scales",
+   "v": "Placoidschuppen"
+  },
+  {
+   "k": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "v": "Seine Haut ist mit winzigen Zähnchen bedeckt, den Placoidschuppen der Haie: eine knöcherne Verteidigung (Kalkpanzer), und seine Gegenangriffe richten doppelten Schaden an."
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and rolled-up or shelled prey can still be swallowed whole.",
+   "v": "Beißt durch Knochen und Panzer: Seine Angriffe sind vom Typ Wucht, und eingerollte oder gepanzerte Beute kann trotzdem im Ganzen verschluckt werden."
+  },
+  {
+   "k": "Oozes bitter, blistering blood when touched, as blister beetles and ladybirds do: whatever attacks it can't heal next turn, its predators too.",
+   "v": "Sondert bei Berührung bitteres, blasenziehendes Blut ab, wie Ölkäfer und Marienkäfer: Wer es angreift, kann in der nächsten Runde nicht heilen, auch seine Räuber."
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker can't heal and has half its actions next turn.",
+   "v": "Spritzt bei einem Angriff übelriechendes Blut aus den Augen: Der Angreifer kann in der nächsten Runde nicht heilen und hat nur die Hälfte seiner Aktionen."
+  },
+  {
+   "k": "the {0} was sprayed with a foul chemical: it can't heal next turn",
+   "v": "{0} wurde mit einer übelriechenden Chemikalie besprüht: kann in der nächsten Runde nicht heilen"
+  },
+  {
+   "k": "the {0}'s spines doubled its counterattack",
+   "v": "Die Stacheln von {0} verdoppelten seinen Gegenangriff"
+  },
+  {
+   "k": "the {0}'s toothed skin doubled its counterattack",
+   "v": "Die Zahnhaut von {0} verdoppelte seinen Gegenangriff"
+  },
+  {
+   "k": "the {0} got foul blood in its eyes: it can't heal and has half its actions next turn",
+   "v": "{0} hat übelriechendes Blut in die Augen bekommen: kann in der nächsten Runde nicht heilen und hat halbe Aktionen"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood: it can't heal next turn",
+   "v": "{0} hat einen Mundvoll bitteres Blut abbekommen: kann in der nächsten Runde nicht heilen"
+  },
+  {
+   "k": "A hunter swallows prey it can take whole and heals by the HP the prey had left. A shell or rolling up stops that; prey too big to swallow is fought like any other animal.",
+   "v": "Ein Jäger verschlingt Beute, die er im Ganzen nehmen kann, und heilt um die LP, die der Beute noch blieben. Ein Panzer oder Einrollen verhindern das; zu große Beute wird bekämpft wie jedes andere Tier."
+  },
+  {
+   "k": "A crushing bite swallows even shelled or rolled-up prey. Spines and placoid scales double an animal's counterattacks; otherwise abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "Ein Knackbiss verschlingt sogar gepanzerte oder eingerollte Beute. Stacheln und Placoidschuppen verdoppeln die Gegenangriffe eines Tiers; ansonsten ändern Fähigkeiten keine Schadenswerte: Zähne, Klauen, Stoßzähne, Keulen, ein Rudel oder ein Schwarm geben den Angriffen eines Tiers ihren Typ, und der Typ entscheidet, wie hart sie treffen (siehe Angriffs- und Verteidigungstypen)."
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound, a bombardier beetle's spray, a blister beetle's blood: no healing next turn).",
+   "v": "Es gibt drei Leiden, die jeweils eine Runde dauern: festgehalten (Netz, Windungen, Betäubung, Leim, Drohung: nur die Hälfte der Aktionen in der nächsten Runde), vergiftet (Gift, ein giftiger Körper, Nesselzellen, Keime: ein Fünftel der maximalen LP geht am Ende der Runde verloren; wird es vorher erneut vergiftet, bleibt es bei diesem einen Verlust) und heilungsunfähig (Insulin, die Wunde eines Blutsaugers, der Sprühstoß eines Bombardierkäfers, das Blut eines Ölkäfers: keine Heilung in der nächsten Runde)."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers (except spines and a shark's placoid scales, which double the counterattack): they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "Fähigkeiten und Spezialaktionen ändern keine Schadenswerte (außer Stacheln und den Placoidschuppen eines Hais, die den Gegenangriff verdoppeln): Sie geben einen Typ oder eines der drei Leiden. Die normalen Angriffe und Gegenangriffe eines Tiers haben den Typ, den ihm seine Zähne, Klauen, Stoßzähne, Keule, sein Rudel oder Schwarm geben (den, der gegen diesen Gegner am besten wirkt); ohne solche haben sie keinen Typ. Schüsse aus der Distanz bekommen keinen Gegenangriff."
+  },
+  {
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless a shell or rolling up stops them; prey too big for them is fought like any other animal.",
+   "v": "Jäger verschlingen Beute, die sie bewältigen können, im Ganzen und heilen um deren verbleibende LP, außer ein Panzer oder Einrollen hält sie auf; zu große Beute bekämpfen sie wie jedes andere Tier."
+  },
+  {
+   "k": "Insulin, a blood feeder's bite and foul defences such as a bombardier beetle's spray or a blister beetle's blood keep an animal from healing next turn.",
+   "v": "Insulin, der Biss eines Blutsaugers und üble Abwehrmittel wie der Sprühstoß eines Bombardierkäfers oder das Blut eines Ölkäfers verhindern, dass ein Tier in der nächsten Runde heilt."
+  },
+  {
+   "k": "Shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same. Spines and a shark's placoid scales double an animal's counterattacks.",
+   "v": "Gepanzerte, eingerollte und aufgeblähte Tiere können nicht im Ganzen verschluckt werden; ein Knackbiss verschlingt sie trotzdem. Stacheln und die Placoidschuppen eines Hais verdoppeln die Gegenangriffe eines Tiers."
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
+   "v": "Drei Arten der Nachahmung: Mimese tarnt ein Tier als Zweig oder Stein; Bates'sche und Müller'sche Nachahmer tragen Warnfarben: Sie können nicht im Ganzen verschluckt werden."
   }
  ]
 }

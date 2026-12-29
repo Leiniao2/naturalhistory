@@ -5411,8 +5411,13 @@
         "count": 3
       },
       "effects": {
-        "shunned": true
-      }
+        "swallowImmune": true
+      },
+      "at": [
+        "Plain",
+        "Savanna",
+        "Steppe"
+      ]
     },
     {
       "id": "mullerian_mimicry",
@@ -5432,9 +5437,12 @@
         "count": 3
       },
       "effects": {
-        "shunned": true,
         "swallowImmune": true
-      }
+      },
+      "at": [
+        "Reef",
+        "Wetland"
+      ]
     },
     {
       "id": "tail_weapons",

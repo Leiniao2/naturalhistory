@@ -44537,14 +44537,6 @@
    "v": "{0} soltó insulina (sin curación el próximo turno: {1})"
   },
   {
-   "k": "Left alone for its colours",
-   "v": "Respetado por sus colores"
-  },
-  {
-   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
-   "v": "Colores de advertencia, propios o copiados: la IA y los animales salvajes lo dejan en paz, salvo que sean insensibles (mente)"
-  },
-  {
    "k": "the {0} can't heal next turn",
    "v": "el {0} no puede curarse el próximo turno"
   },
@@ -44587,6 +44579,86 @@
   {
    "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
    "v": "Fritz Müller demostró en 1879 que, cuando varias especies de mal sabor comparten un mismo dibujo, cada una pierde menos ejemplares a manos de los depredadores jóvenes que aprenden qué no comer. Mariposas Heliconius de especies distintas se parecen de una región a otra; abejas y avispas comparten sus bandas amarillas y negras, igual que las zigenas, y muchas ranas venenosas y serpientes de coral comparten también sus colores."
+  },
+  {
+   "k": "Sprays a foul, burning chemical at attackers, as a bombardier beetle does: whatever attacks it can't heal next turn.",
+   "v": "Rocía a los atacantes con un químico fétido y abrasador, como hace el escarabajo bombardero: quien lo ataque no puede curarse el próximo turno."
+  },
+  {
+   "k": "Bristles with spines: its counterattacks do twice the damage.",
+   "v": "Erizado de espinas: sus contraataques hacen el doble de daño."
+  },
+  {
+   "k": "Placoid scales",
+   "v": "Escamas placoideas"
+  },
+  {
+   "k": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "v": "Su piel está cubierta de diminutos dientes, las escamas placoideas de los tiburones: una defensa ósea (armadura calcárea), y sus contraataques hacen el doble de daño."
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and rolled-up or shelled prey can still be swallowed whole.",
+   "v": "Muerde a través de hueso y caparazón: sus ataques son de tipo contundente, y las presas enrolladas o con caparazón aún pueden ser tragadas enteras."
+  },
+  {
+   "k": "Oozes bitter, blistering blood when touched, as blister beetles and ladybirds do: whatever attacks it can't heal next turn, its predators too.",
+   "v": "Exuda al tocarlo una sangre amarga y vesicante, como hacen las aceiteras y las mariquitas: quien lo ataque no puede curarse el próximo turno, también sus depredadores."
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker can't heal and has half its actions next turn.",
+   "v": "Lanza sangre fétida por los ojos cuando lo atacan: el atacante no puede curarse y solo tiene la mitad de sus acciones el próximo turno."
+  },
+  {
+   "k": "the {0} was sprayed with a foul chemical: it can't heal next turn",
+   "v": "el {0} fue rociado con un químico fétido: no puede curarse el próximo turno"
+  },
+  {
+   "k": "the {0}'s spines doubled its counterattack",
+   "v": "las espinas del {0} duplicaron su contraataque"
+  },
+  {
+   "k": "the {0}'s toothed skin doubled its counterattack",
+   "v": "la piel dentada del {0} duplicó su contraataque"
+  },
+  {
+   "k": "the {0} got foul blood in its eyes: it can't heal and has half its actions next turn",
+   "v": "el {0} recibió sangre fétida en los ojos: no puede curarse y tiene la mitad de acciones el próximo turno"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood: it can't heal next turn",
+   "v": "el {0} recibió una bocanada de sangre amarga: no puede curarse el próximo turno"
+  },
+  {
+   "k": "A hunter swallows prey it can take whole and heals by the HP the prey had left. A shell or rolling up stops that; prey too big to swallow is fought like any other animal.",
+   "v": "Un cazador se traga entera la presa que puede tomar de una pieza y se cura tantos PV como le quedaban a la presa. Un caparazón o enroscarse lo impiden; una presa demasiado grande para tragarla se combate como a cualquier otro animal."
+  },
+  {
+   "k": "A crushing bite swallows even shelled or rolled-up prey. Spines and placoid scales double an animal's counterattacks; otherwise abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "Una mordida trituradora traga incluso presas con caparazón o enrolladas. Las espinas y las escamas placoideas duplican los contraataques de un animal; por lo demás, las habilidades no cambian ninguna cifra de daño: dientes, garras, colmillos, mazas, una manada o un enjambre dan su tipo a los ataques de un animal, y el tipo decide con cuánta fuerza golpean (ver Tipos de ataque y de defensa)."
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound, a bombardier beetle's spray, a blister beetle's blood: no healing next turn).",
+   "v": "Hay tres males, cada uno de un turno: sujeto (telaraña, anillos, aturdimiento, pegamento, amenaza: la mitad de acciones el próximo turno), envenenado (veneno, cuerpo venenoso, células urticantes, gérmenes: pierde una quinta parte de sus PV máximos al acabar el turno; si lo envenenan de nuevo antes, sigue siendo esa única pérdida) e incapaz de curarse (insulina, la herida de un chupasangre, el chorro de un escarabajo bombardero, la sangre de una aceitera: sin curación el próximo turno)."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers (except spines and a shark's placoid scales, which double the counterattack): they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "Las habilidades y las acciones especiales no cambian ninguna cifra de daño (salvo las espinas y las escamas placoideas de un tiburón, que duplican el contraataque): dan un tipo, o uno de los tres males. Los ataques y contraataques normales de un animal son del tipo que le dan sus dientes, garras, colmillos, maza, manada o enjambre (el que mejor funciona contra ese rival); sin ninguno, no tienen tipo. Los disparos a distancia no reciben contraataque."
+  },
+  {
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless a shell or rolling up stops them; prey too big for them is fought like any other animal.",
+   "v": "Los cazadores se tragan enteras las presas que pueden dominar y se curan con los PV que les quedaban, salvo que una concha o enrollarse lo impidan; a una presa demasiado grande hay que combatirla como a cualquier otro animal."
+  },
+  {
+   "k": "Insulin, a blood feeder's bite and foul defences such as a bombardier beetle's spray or a blister beetle's blood keep an animal from healing next turn.",
+   "v": "La insulina, la mordedura de un chupasangre y las defensas repugnantes como el chorro de un escarabajo bombardero o la sangre de una aceitera impiden que un animal se cure el próximo turno."
+  },
+  {
+   "k": "Shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same. Spines and a shark's placoid scales double an animal's counterattacks.",
+   "v": "Los animales con caparazón, enrollados o hinchados no pueden ser tragados enteros; una mordida trituradora se los traga igualmente. Las espinas y las escamas placoideas de un tiburón duplican los contraataques de un animal."
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
+   "v": "Tres clases de mimetismo: la mimesis disfraza a un animal de ramita o de piedra; los imitadores batesianos y müllerianos lucen colores de advertencia: no pueden ser tragados enteros."
   }
  ]
 }

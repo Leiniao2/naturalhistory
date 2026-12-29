@@ -47921,14 +47921,6 @@
    "v": "{0}이(가) 인슐린을 내뿜었다: {1} (다음 턴 회복 불가)"
   },
   {
-   "k": "Left alone for its colours",
-   "v": "색 덕분에 건드리지 않음"
-  },
-  {
-   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
-   "v": "자신의 것이든 흉내 낸 것이든 경고색: AI와 야생동물이 건드리지 않는다. 단, 둔감(정신)을 지닌 상대는 제외"
-  },
-  {
    "k": "the {0} can't heal next turn",
    "v": "{0}은(는) 다음 턴에 회복할 수 없다"
   },
@@ -47971,6 +47963,86 @@
   {
    "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
    "v": "프리츠 뮐러는 1879년, 맛없는 여러 종이 한 가지 무늬를 공유하면 무엇을 먹지 말아야 하는지 배우는 어린 포식자에게 잃는 개체가 종마다 줄어든다는 것을 보였다. 서로 다른 종의 헬리코니우스 나비는 지역마다 서로 닮았고, 꿀벌과 말벌은 노랗고 검은 띠를 공유하며 알락나방류도 마찬가지이고, 많은 독화살개구리와 산호뱀도 색을 공유한다."
+  },
+  {
+   "k": "Sprays a foul, burning chemical at attackers, as a bombardier beetle does: whatever attacks it can't heal next turn.",
+   "v": "폭탄먼지벌레처럼 공격자에게 고약하고 타는 듯한 화학물질을 뿌린다: 공격한 상대는 다음 턴에 회복하지 못한다."
+  },
+  {
+   "k": "Bristles with spines: its counterattacks do twice the damage.",
+   "v": "가시가 곤두서 있다: 반격 피해가 2배가 된다."
+  },
+  {
+   "k": "Placoid scales",
+   "v": "방패비늘"
+  },
+  {
+   "k": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "v": "피부가 상어의 방패비늘인 작은 이빨로 덮여 있다: 뼈 방어(석회 갑옷)이며, 반격 피해가 2배가 된다."
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and rolled-up or shelled prey can still be swallowed whole.",
+   "v": "뼈와 껍질을 물어 부숨: 공격이 타격 유형이며, 몸을 말거나 껍질이 있는 먹이도 통째로 삼킬 수 있다."
+  },
+  {
+   "k": "Oozes bitter, blistering blood when touched, as blister beetles and ladybirds do: whatever attacks it can't heal next turn, its predators too.",
+   "v": "가뢰와 무당벌레처럼 건드리면 쓰고 물집을 일으키는 피를 흘린다: 공격해 온 상대는 다음 턴에 회복하지 못한다. 포식자도 예외가 아니다."
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker can't heal and has half its actions next turn.",
+   "v": "공격받으면 눈에서 역한 피를 뿜는다: 공격자는 다음 턴에 회복하지 못하고 행동이 절반이 된다."
+  },
+  {
+   "k": "the {0} was sprayed with a foul chemical: it can't heal next turn",
+   "v": "{0}은(는) 고약한 화학물질을 뒤집어썼다: 다음 턴 회복 불가"
+  },
+  {
+   "k": "the {0}'s spines doubled its counterattack",
+   "v": "{0}의 가시가 반격을 2배로 만들었다"
+  },
+  {
+   "k": "the {0}'s toothed skin doubled its counterattack",
+   "v": "{0}의 이빨 돋은 피부가 반격을 2배로 만들었다"
+  },
+  {
+   "k": "the {0} got foul blood in its eyes: it can't heal and has half its actions next turn",
+   "v": "{0}은(는) 눈에 역한 피를 맞았다: 다음 턴 회복 불가, 행동 절반"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood: it can't heal next turn",
+   "v": "{0}은(는) 쓴 피를 한입 먹었다: 다음 턴 회복 불가"
+  },
+  {
+   "k": "A hunter swallows prey it can take whole and heals by the HP the prey had left. A shell or rolling up stops that; prey too big to swallow is fought like any other animal.",
+   "v": "사냥꾼은 통째로 삼킬 수 있는 먹잇감을 삼키고, 먹잇감에게 남아 있던 체력만큼 회복한다. 껍데기나 몸 말기가 있으면 삼켜지지 않는다. 너무 커서 삼킬 수 없는 먹잇감과는 다른 동물과 똑같이 싸운다."
+  },
+  {
+   "k": "A crushing bite swallows even shelled or rolled-up prey. Spines and placoid scales double an animal's counterattacks; otherwise abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "부수는 이빨은 껍데기가 있거나 몸을 만 먹잇감까지 통째로 삼킨다. 가시와 방패비늘은 동물의 반격을 2배로 만든다. 그 밖의 능력은 피해 수치를 바꾸지 않는다: 이빨, 발톱, 엄니, 곤봉, 무리나 떼가 동물의 공격에 유형을 주고, 그 유형이 공격이 얼마나 잘 통하는지 정한다(공격 유형과 방어 유형 참고)."
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound, a bombardier beetle's spray, a blister beetle's blood: no healing next turn).",
+   "v": "상태 이상은 세 가지이며, 각각 한 턴 동안 지속된다: 붙잡힘(거미줄, 휘감기, 기절, 접착액, 위협: 다음 턴에 행동이 절반이 된다), 중독(독액, 독이 있는 몸, 자포, 세균: 턴이 끝날 때 최대 HP의 5분의 1을 잃는다. 그 전에 다시 중독돼도 잃는 것은 한 번뿐이다), 회복 불가(인슐린, 흡혈 동물이 낸 상처, 폭탄먼지벌레의 분사, 가뢰의 피: 다음 턴에 회복하지 않는다)."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers (except spines and a shark's placoid scales, which double the counterattack): they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "능력과 특수 행동은 피해 수치를 바꾸지 않는다(단, 가시와 상어의 방패비늘은 반격을 2배로 만든다): 유형을 주거나, 세 가지 상태 이상 중 하나를 준다. 동물의 일반 공격과 반격은 이빨, 발톱, 엄니, 곤봉, 무리나 떼가 주는 유형을 따른다(그 상대에게 가장 잘 통하는 것). 아무것도 없으면 유형이 없다. 멀리서 쏘는 공격은 반격받지 않는다."
+  },
+  {
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless a shell or rolling up stops them; prey too big for them is fought like any other animal.",
+   "v": "포식자는 감당할 수 있는 먹이를 통째로 삼키고 먹이의 남은 체력만큼 회복한다. 다만 껍데기나 몸 말기로 막을 수 있다. 너무 큰 먹이와는 다른 동물처럼 맞서 싸워야 한다."
+  },
+  {
+   "k": "Insulin, a blood feeder's bite and foul defences such as a bombardier beetle's spray or a blister beetle's blood keep an animal from healing next turn.",
+   "v": "인슐린, 흡혈 동물의 물기, 그리고 폭탄먼지벌레의 분사나 가뢰의 피 같은 고약한 방어는 동물이 다음 턴에 회복하지 못하게 한다."
+  },
+  {
+   "k": "Shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same. Spines and a shark's placoid scales double an animal's counterattacks.",
+   "v": "껍데기가 있거나, 몸을 말았거나, 몸을 부풀린 동물은 통째로 삼켜지지 않는다. 부수는 이빨은 그래도 삼킨다. 가시와 상어의 방패비늘은 동물의 반격을 2배로 만든다."
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
+   "v": "의태는 세 가지다: 은폐 의태는 동물을 잔가지나 돌처럼 보이게 하고, 베이츠 의태와 뮐러 의태를 하는 동물은 경고색을 두른다: 통째로 삼켜지지 않는다."
   }
  ]
 }

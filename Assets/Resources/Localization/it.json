@@ -44745,14 +44745,6 @@
    "v": "{0} ha rilasciato insulina (niente guarigione al turno successivo: {1})"
   },
   {
-   "k": "Left alone for its colours",
-   "v": "Lasciato in pace per i suoi colori"
-  },
-  {
-   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
-   "v": "Colori di avvertimento, propri o imitati: l'IA e gli animali selvatici lo lasciano in pace, a meno che non siano insensibili (mente)"
-  },
-  {
    "k": "the {0} can't heal next turn",
    "v": "il {0} non può guarire al turno successivo"
   },
@@ -44795,6 +44787,86 @@
   {
    "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
    "v": "Fritz Müller dimostrò nel 1879 che, quando diverse specie sgradevoli condividono uno stesso disegno, ognuna perde meno individui per mano dei giovani predatori che imparano cosa non mangiare. Farfalle Heliconius di specie diverse si somigliano da una regione all'altra; api e vespe condividono le bande gialle e nere, come le zigene, e molte rane freccia e serpenti corallo condividono anch'essi i loro colori."
+  },
+  {
+   "k": "Sprays a foul, burning chemical at attackers, as a bombardier beetle does: whatever attacks it can't heal next turn.",
+   "v": "Spruzza sugli aggressori una sostanza chimica fetida e urticante, come il coleottero bombardiere: chi lo attacca non può guarire al turno successivo."
+  },
+  {
+   "k": "Bristles with spines: its counterattacks do twice the damage.",
+   "v": "Irto di aculei: i suoi contrattacchi infliggono il doppio dei danni."
+  },
+  {
+   "k": "Placoid scales",
+   "v": "Scaglie placoidi"
+  },
+  {
+   "k": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "v": "La sua pelle è coperta di minuscoli denti, le scaglie placoidi degli squali: una difesa ossea (corazza calcarea), e i suoi contrattacchi infliggono il doppio dei danni."
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and rolled-up or shelled prey can still be swallowed whole.",
+   "v": "Morde attraverso ossa e gusci: i suoi attacchi sono di tipo urto, e le prede appallottolate o con guscio possono comunque essere inghiottite intere."
+  },
+  {
+   "k": "Oozes bitter, blistering blood when touched, as blister beetles and ladybirds do: whatever attacks it can't heal next turn, its predators too.",
+   "v": "Al tocco trasuda sangue amaro e vescicante, come i meloidi e le coccinelle: chi lo attacca non può guarire al turno successivo, anche i suoi predatori."
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker can't heal and has half its actions next turn.",
+   "v": "Quando viene attaccato spruzza sangue fetido dagli occhi: l'attaccante non può guarire e ha solo metà delle sue azioni al turno successivo."
+  },
+  {
+   "k": "the {0} was sprayed with a foul chemical: it can't heal next turn",
+   "v": "il {0} è stato spruzzato con una sostanza fetida: non può guarire al turno successivo"
+  },
+  {
+   "k": "the {0}'s spines doubled its counterattack",
+   "v": "gli aculei del {0} hanno raddoppiato il suo contrattacco"
+  },
+  {
+   "k": "the {0}'s toothed skin doubled its counterattack",
+   "v": "la pelle dentata del {0} ha raddoppiato il suo contrattacco"
+  },
+  {
+   "k": "the {0} got foul blood in its eyes: it can't heal and has half its actions next turn",
+   "v": "il {0} ha preso sangue fetido negli occhi: non può guarire e ha metà delle azioni al turno successivo"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood: it can't heal next turn",
+   "v": "il {0} ha preso una boccata di sangue amaro: non può guarire al turno successivo"
+  },
+  {
+   "k": "A hunter swallows prey it can take whole and heals by the HP the prey had left. A shell or rolling up stops that; prey too big to swallow is fought like any other animal.",
+   "v": "Un cacciatore inghiotte intere le prede che riesce a prendere e guarisce dei PV che restavano alla preda. Un guscio o l'appallottolarsi lo impediscono; una preda troppo grande per essere inghiottita si combatte come qualsiasi altro animale."
+  },
+  {
+   "k": "A crushing bite swallows even shelled or rolled-up prey. Spines and placoid scales double an animal's counterattacks; otherwise abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "Un morso frantumatore inghiotte anche le prede con guscio o appallottolate. Aculei e scaglie placoidi raddoppiano i contrattacchi di un animale; per il resto le abilità non cambiano i valori di danno: denti, artigli, zanne, clave, un branco o uno sciame danno il loro tipo agli attacchi di un animale, e il tipo decide quanto colpiscono forte (vedi Tipi di attacco e di difesa)."
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound, a bombardier beetle's spray, a blister beetle's blood: no healing next turn).",
+   "v": "Ci sono tre malanni, ciascuno per un turno: trattenuto (ragnatela, spire, stordimento, colla, minaccia: metà delle azioni al turno successivo), avvelenato (veleno, corpo velenoso, cellule urticanti, germi: un quinto dei PF massimi perso a fine turno; avvelenato di nuovo prima di allora, la perdita resta una) e incapace di guarire (insulina, ferita di un succhiasangue, spruzzo di un coleottero bombardiere, sangue di un meloide: nessuna guarigione al turno successivo)."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers (except spines and a shark's placoid scales, which double the counterattack): they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "Le abilità e le azioni speciali non cambiano i valori di danno (tranne gli aculei e le scaglie placoidi di uno squalo, che raddoppiano il contrattacco): danno un tipo, oppure uno dei tre malanni. Gli attacchi e i contrattacchi normali di un animale sono del tipo che gli danno i suoi denti, artigli, zanne, clava, branco o sciame (quello che funziona meglio contro quell'avversario); senza nessuno di questi non hanno tipo. I tiri a distanza non ricevono contrattacco."
+  },
+  {
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless a shell or rolling up stops them; prey too big for them is fought like any other animal.",
+   "v": "I cacciatori inghiottono intere le prede che riescono a sopraffare e guariscono dei PV che restavano loro, a meno che un guscio o l'appallottolarsi non lo impediscano; una preda troppo grande si combatte come qualsiasi altro animale."
+  },
+  {
+   "k": "Insulin, a blood feeder's bite and foul defences such as a bombardier beetle's spray or a blister beetle's blood keep an animal from healing next turn.",
+   "v": "L'insulina, il morso di un succhiasangue e le difese ripugnanti come lo spruzzo di un coleottero bombardiere o il sangue di un meloide impediscono a un animale di guarire al turno successivo."
+  },
+  {
+   "k": "Shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same. Spines and a shark's placoid scales double an animal's counterattacks.",
+   "v": "Gli animali con guscio, appallottolati e gonfiati non possono essere inghiottiti interi; un morso frantumatore li inghiotte comunque. Aculei e scaglie placoidi di uno squalo raddoppiano i contrattacchi di un animale."
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
+   "v": "Tre tipi di mimetismo: la mimesi traveste un animale da rametto o sasso; i mimi batesiani e mülleriani portano colori di avvertimento: non possono essere inghiottiti interi."
   }
  ]
 }

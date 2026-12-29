@@ -48125,14 +48125,6 @@
    "v": "{0}释放了胰岛素：{1} 下回合无法恢复"
   },
   {
-   "k": "Left alone for its colours",
-   "v": "因其颜色而不受侵扰"
-  },
-  {
-   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
-   "v": "警戒色，自身的或模仿来的：AI 和野生动物不会招惹它，除非它们具有钝感（精神）"
-  },
-  {
    "k": "the {0} can't heal next turn",
    "v": "{0}下回合无法恢复"
   },
@@ -48175,6 +48167,86 @@
   {
    "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
    "v": "弗里茨·缪勒在1879年证明，当几种难吃的物种共享同一种图案时，每个物种被尚在学习“什么不能吃”的年轻捕食者吃掉的个体都会减少。不同种的袖蝶在各个地区彼此相像；蜜蜂和胡蜂共享黄黑相间的条纹，斑蛾也是如此，许多箭毒蛙和珊瑚蛇也共享它们的颜色。"
+  },
+  {
+   "k": "Sprays a foul, burning chemical at attackers, as a bombardier beetle does: whatever attacks it can't heal next turn.",
+   "v": "像放屁虫那样向攻击者喷射恶臭灼人的化学物质：攻击它的一方下回合无法恢复。"
+  },
+  {
+   "k": "Bristles with spines: its counterattacks do twice the damage.",
+   "v": "浑身是刺：反击造成的伤害翻倍。"
+  },
+  {
+   "k": "Placoid scales",
+   "v": "盾鳞"
+  },
+  {
+   "k": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "v": "皮肤上覆盖着细小的牙齿，即鲨鱼的盾鳞：属于骨质防御（钙质防护），且反击造成的伤害翻倍。"
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and rolled-up or shelled prey can still be swallowed whole.",
+   "v": "能咬穿骨头和甲壳：它的攻击属于击打，卷起身体或有壳的猎物仍可被整个吞下。"
+  },
+  {
+   "k": "Oozes bitter, blistering blood when touched, as blister beetles and ladybirds do: whatever attacks it can't heal next turn, its predators too.",
+   "v": "像斑蝥和瓢虫那样，被触碰时渗出苦涩、令皮肤起疱的血液：攻击它的动物下回合无法恢复，它的掠食者也不例外。"
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker can't heal and has half its actions next turn.",
+   "v": "被攻击时从眼中喷出腥臭的血液：攻击者下回合无法恢复，且行动减半。"
+  },
+  {
+   "k": "the {0} was sprayed with a foul chemical: it can't heal next turn",
+   "v": "{0}被喷了一身恶臭的化学物质：下回合无法恢复"
+  },
+  {
+   "k": "the {0}'s spines doubled its counterattack",
+   "v": "{0}的棘刺让反击伤害翻倍"
+  },
+  {
+   "k": "the {0}'s toothed skin doubled its counterattack",
+   "v": "{0}满是细齿的皮肤让反击伤害翻倍"
+  },
+  {
+   "k": "the {0} got foul blood in its eyes: it can't heal and has half its actions next turn",
+   "v": "{0}眼中进了腥臭的血：下回合无法恢复，且行动减半"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood: it can't heal next turn",
+   "v": "{0}满嘴苦血：下回合无法恢复"
+  },
+  {
+   "k": "A hunter swallows prey it can take whole and heals by the HP the prey had left. A shell or rolling up stops that; prey too big to swallow is fought like any other animal.",
+   "v": "猎食者会整个吞下能吞的猎物，并恢复相当于猎物剩余生命值的 HP。硬壳或蜷缩成球可以阻止被吞；太大而吞不下的猎物则像其他动物一样交战。"
+  },
+  {
+   "k": "A crushing bite swallows even shelled or rolled-up prey. Spines and placoid scales double an animal's counterattacks; otherwise abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "碾碎咬合连有壳或卷起身体的猎物也能吞下。棘刺和盾鳞让动物的反击伤害翻倍；除此之外，能力不改变伤害数值：牙齿、利爪、獠牙、锤棒、兽群或虫群赋予动物的攻击相应的类型，由类型决定攻击的威力（见“攻击与防御类型”）。"
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound, a bombardier beetle's spray, a blister beetle's blood: no healing next turn).",
+   "v": "异常状态共有三种，每种持续一回合：缠住（蛛网、盘绕、击晕、黏胶、威吓：下回合行动减半）、中毒（毒液、有毒的身体、刺细胞、病菌：回合结束时损失最大生命值的五分之一；在那之前再次中毒，也只算这一次）和无法恢复（胰岛素、吸血动物造成的伤口、放屁虫的喷射、斑蝥的血液：下回合无法恢复）。"
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers (except spines and a shark's placoid scales, which double the counterattack): they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "能力和特殊技能不改变伤害数值（棘刺和鲨鱼的盾鳞除外，它们让反击伤害翻倍）：它们提供一种类型，或三种异常状态之一。动物的普通攻击和反击属于其牙齿、利爪、獠牙、锤棒、兽群或虫群所赋予的类型（取对该对手效果最好的一种）；没有这些则没有类型。远程射击不会遭到反击。"
+  },
+  {
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless a shell or rolling up stops them; prey too big for them is fought like any other animal.",
+   "v": "猎食者会把能对付的猎物整个吞下，并回复猎物剩余的生命值，但硬壳或蜷成一团能阻止它们；太大的猎物则要像其他动物一样正面交战。"
+  },
+  {
+   "k": "Insulin, a blood feeder's bite and foul defences such as a bombardier beetle's spray or a blister beetle's blood keep an animal from healing next turn.",
+   "v": "胰岛素、吸血动物的叮咬以及放屁虫的喷射、斑蝥的血液等恶臭防御，会让动物下回合无法恢复。"
+  },
+  {
+   "k": "Shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same. Spines and a shark's placoid scales double an animal's counterattacks.",
+   "v": "有壳、卷起身体和鼓起身体的动物不能被整个吞下；碾碎咬合照样能吞下它们。棘刺和鲨鱼的盾鳞让动物的反击伤害翻倍。"
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
+   "v": "拟态有三种：伪装拟态把动物伪装成树枝或石头；贝氏拟态和缪氏拟态的动物身披警戒色：它们不能被整个吞下。"
   }
  ]
 }

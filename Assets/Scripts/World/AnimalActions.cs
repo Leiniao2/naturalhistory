@@ -254,8 +254,8 @@ namespace NaturalHistory.World
                 case ThreatDisplay:
                     foreach (var f in FoesAround(g, false))
                     {
-                        if (Size(f) > Size(g)) continue;
-                        HoldT(f);
+                        if (Size(f) > Size(g) || !Takes(f)) continue; // insensitive animals aren't cowed (mind)
+                        f.Hold();
                         hit.Add(f);
                     }
                     message = hit.Count == 0 ? Loc.F("The {0} put on a show, but nothing near was impressed", A)
@@ -518,20 +518,20 @@ namespace NaturalHistory.World
         public static string Repel(ColonyGroup defender, ColonyGroup attacker)
         {
             string A = Name(attacker);
-            // slime entangles; squirted and bitter blood are poison (DamageTypes: its defenses may stop them)
+            // slime entangles; squirted and bitter blood are foul: it can't heal (DamageTypes: its defenses may stop them)
             if (Abilities.Has(defender, Abilities.Slime))
                 return DamageTypes.TakesEffect(attacker, "entangle") ? Hold(attacker, Loc.F("the {0} choked on slime: half its actions next turn", A)) : DamageTypes.Note(attacker, "entangle");
             if (Abilities.Has(defender, Abilities.BloodSquirt))
             {
                 if (!DamageTypes.TakesEffect(attacker, "poison")) return DamageTypes.Note(attacker, "poison");
-                attacker.Poison();
+                attacker.StopHealing();
                 attacker.Hold();
-                return Loc.F("the {0} got blood in its eyes: poisoned, with half its actions next turn", A);
+                return Loc.F("the {0} got foul blood in its eyes: it can't heal and has half its actions next turn", A);
             }
             if (!Abilities.Has(defender, Abilities.ReflexBleeding)) return null;
             if (!DamageTypes.TakesEffect(attacker, "poison")) return DamageTypes.Note(attacker, "poison");
-            attacker.Poison();
-            return Loc.F("the {0} got a mouthful of bitter blood and is poisoned", A);
+            attacker.StopHealing();
+            return Loc.F("the {0} got a mouthful of bitter blood: it can't heal next turn", A);
         }
 
         private static string Hold(ColonyGroup g, string note)

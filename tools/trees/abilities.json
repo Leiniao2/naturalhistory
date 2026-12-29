@@ -1791,17 +1791,25 @@
    "why": "Kept sharp for the stalk and ambush of open grassland"
   },
   "batesian_mimicry": {
+   "at": [
+    "Plain",
+    "Savanna",
+    "Steppe"
+   ],
    "effects": {
-    "shunned": true
-   },
-   "why": "Copied warning colours: AI and wild leave it alone (mind)"
-  },
-  "mullerian_mimicry": {
-   "effects": {
-    "shunned": true,
     "swallowImmune": true
    },
-   "why": "Shared warning colours: left alone, and can't be swallowed whole"
+   "why": "Copied warning colours: predators can't swallow it whole"
+  },
+  "mullerian_mimicry": {
+   "at": [
+    "Reef",
+    "Wetland"
+   ],
+   "effects": {
+    "swallowImmune": true
+   },
+   "why": "Shared warning colours: predators can't swallow it whole"
   }
  },
  "ethology": {

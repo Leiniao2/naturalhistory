@@ -47921,14 +47921,6 @@
    "v": "{0} выпустил инсулин (не могут лечиться на следующем ходу: {1})"
   },
   {
-   "k": "Left alone for its colours",
-   "v": "Не трогают из-за окраски"
-  },
-  {
-   "k": "Warning colours, its own or copied: AI players and wild animals leave it alone, unless they are insensitive (mind)",
-   "v": "Предупреждающая окраска, своя или скопированная: ИИ и дикие животные его не трогают, если только они не бесчувственны (психика)"
-  },
-  {
    "k": "the {0} can't heal next turn",
    "v": "{0} не может лечиться на следующем ходу"
   },
@@ -47971,6 +47963,86 @@
   {
    "k": "Fritz Müller showed in 1879 that when several distasteful species share one pattern, each loses fewer of its own to young predators learning what not to eat. Heliconius butterflies of different species look alike from region to region; bees and wasps share their yellow and black bands, as do burnet moths, and many poison frogs and coral snakes share their colours too.",
    "v": "Фриц Мюллер показал в 1879 году, что когда несколько несъедобных видов носят общий узор, каждый теряет меньше особей от молодых хищников, которые учатся, что нельзя есть. Бабочки-геликониды разных видов похожи друг на друга от региона к региону; пчёлы и осы носят общие жёлто-чёрные полосы, как и пестрянки, а многие древолазы и коралловые аспиды тоже делят свою окраску."
+  },
+  {
+   "k": "Sprays a foul, burning chemical at attackers, as a bombardier beetle does: whatever attacks it can't heal next turn.",
+   "v": "Обрызгивает нападающих зловонным жгучим веществом, как жук-бомбардир: тот, кто его атакует, не может лечиться на следующем ходу."
+  },
+  {
+   "k": "Bristles with spines: its counterattacks do twice the damage.",
+   "v": "Ощетинился шипами: его контратаки наносят вдвое больше урона."
+  },
+  {
+   "k": "Placoid scales",
+   "v": "Плакоидная чешуя"
+  },
+  {
+   "k": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "v": "Его кожа покрыта крошечными зубами — плакоидной чешуёй акул: костная защита (известковый панцирь), а его контратаки наносят вдвое больше урона."
+  },
+  {
+   "k": "Bites through bone and shell: its attacks are blows of blunt force, and rolled-up or shelled prey can still be swallowed whole.",
+   "v": "Прокусывает кости и панцири: его атаки относятся к типу «удар», а свернувшуюся или панцирную добычу всё равно можно проглотить целиком."
+  },
+  {
+   "k": "Oozes bitter, blistering blood when touched, as blister beetles and ladybirds do: whatever attacks it can't heal next turn, its predators too.",
+   "v": "При прикосновении выделяет горькую кровь, вызывающую волдыри, как жуки-нарывники и божьи коровки: тот, кто его атакует, не может лечиться на следующем ходу, и его хищники тоже."
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker can't heal and has half its actions next turn.",
+   "v": "При нападении брызжет зловонной кровью из глаз: нападающий не может лечиться, и на следующем ходу у него лишь половина действий."
+  },
+  {
+   "k": "the {0} was sprayed with a foul chemical: it can't heal next turn",
+   "v": "{0} обрызган зловонным веществом: не может лечиться на следующем ходу"
+  },
+  {
+   "k": "the {0}'s spines doubled its counterattack",
+   "v": "{0}: шипы удвоили его контратаку"
+  },
+  {
+   "k": "the {0}'s toothed skin doubled its counterattack",
+   "v": "{0}: зубчатая кожа удвоила его контратаку"
+  },
+  {
+   "k": "the {0} got foul blood in its eyes: it can't heal and has half its actions next turn",
+   "v": "{0} получил зловонную кровь в глаза: не может лечиться и имеет половину действий на следующем ходу"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood: it can't heal next turn",
+   "v": "{0} хлебнул горькой крови: не может лечиться на следующем ходу"
+  },
+  {
+   "k": "A hunter swallows prey it can take whole and heals by the HP the prey had left. A shell or rolling up stops that; prey too big to swallow is fought like any other animal.",
+   "v": "Хищник заглатывает целиком добычу, с которой может справиться, и восстанавливает столько ОЗ, сколько у неё оставалось. Этому мешают раковина или сворачивание в клубок; с добычей, слишком крупной, чтобы её проглотить, приходится сражаться, как с любым другим животным."
+  },
+  {
+   "k": "A crushing bite swallows even shelled or rolled-up prey. Spines and placoid scales double an animal's counterattacks; otherwise abilities change no damage numbers: teeth, talons, tusks, clubs, a pack or a swarm give an animal's attacks their type, and the type decides how hard they land (see Attack and defense types).",
+   "v": "Дробящий укус позволяет проглотить даже панцирную или свернувшуюся добычу. Шипы и плакоидная чешуя удваивают контратаки животного; в остальном способности не меняют чисел урона: зубы, когти, бивни, дубинки, стая или рой придают атакам животного свой тип, а тип решает, насколько сильно они бьют (см. «Типы атаки и защиты»)."
+  },
+  {
+   "k": "There are three ailments, each for one turn: held (a web, coils, a stun, glue, a threat: half its actions next turn), poisoned (venom, a poisonous body, stinging cells, germs: a fifth of its maximum HP lost when the turn ends; poisoned again before then, it is still the one loss) and unable to heal (insulin, a blood feeder's wound, a bombardier beetle's spray, a blister beetle's blood: no healing next turn).",
+   "v": "Есть три недуга, каждый на один ход: удержание (паутина, кольца, оглушение, клей, угроза: на следующем ходу лишь половина действий), отравление (яд, ядовитое тело, стрекательные клетки, микробы: в конце хода теряется пятая часть максимальных ОЗ; если отравить снова до этого, потеря всё равно будет одна) и запрет лечения (инсулин, рана от кровососа, струя жука-бомбардира, кровь жука-нарывника: на следующем ходу лечения нет)."
+  },
+  {
+   "k": "Abilities and special actions change no damage numbers (except spines and a shark's placoid scales, which double the counterattack): they give a type, or one of the three ailments. An animal's ordinary attacks and counterattacks are of the type its teeth, talons, tusks, club, pack or swarm give it (the one that does best against that foe); with none they have no type. Shots from a distance get no counterattack.",
+   "v": "Способности и особые действия не меняют чисел урона (кроме шипов и плакоидной чешуи акулы, которые удваивают контратаку): они дают тип либо один из трёх недугов. Обычные атаки и контратаки животного относятся к типу, который дают его зубы, когти, бивни, дубинка, стая или рой (тому, что лучше всего действует против этого противника); без них у атак нет типа. Выстрелы издалека не получают контратаки."
+  },
+  {
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless a shell or rolling up stops them; prey too big for them is fought like any other animal.",
+   "v": "Хищники заглатывают целиком добычу, с которой могут справиться, и восстанавливают её оставшиеся ОЗ, если их не остановят раковина или сворачивание в клубок; с добычей покрупнее приходится сражаться, как с любым другим животным."
+  },
+  {
+   "k": "Insulin, a blood feeder's bite and foul defences such as a bombardier beetle's spray or a blister beetle's blood keep an animal from healing next turn.",
+   "v": "Инсулин, укус кровососа и отвратительные средства защиты, такие как струя жука-бомбардира или кровь жука-нарывника, не дают животному лечиться на следующем ходу."
+  },
+  {
+   "k": "Shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same. Spines and a shark's placoid scales double an animal's counterattacks.",
+   "v": "Панцирных, свернувшихся и раздувшихся животных нельзя проглотить целиком; дробящий укус всё равно их глотает. Шипы и плакоидная чешуя акулы удваивают контратаки животного."
+  },
+  {
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
+   "v": "Три вида подражания: мимезия маскирует животное под веточку или камень; бейтсовские и мюллеровские подражатели носят предупреждающую окраску: их нельзя проглотить целиком."
   }
  ]
 }

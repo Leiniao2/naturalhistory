@@ -80,8 +80,7 @@ namespace NaturalHistory.World
             if (host != null) return host; // a parasite goes for its biggest host there, in any layer
             return colonies.GroupsAt(cell)
                 .Where(g => g != null && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g) && !AnimalActions.Hidden(g) // not camouflaged (AnimalActions)
-                            && !Unseen(attacker, g) // nor in protective colouring (an item's)
-                            && !Shunned(attacker, g)) // nor, for AI and wild ones, wearing warning colours (mimicry)
+                            && !Unseen(attacker, g)) // nor in protective colouring (an item's)
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
@@ -111,10 +110,6 @@ namespace NaturalHistory.World
         public static bool OnSnow(HexCell c) => c?.Terrain != null && c.Terrain.kind is TerrainKind.IceSheet or TerrainKind.Tundra;
         public static bool SeesThrough(ColonyGroup g) =>
             g != null && (Abilities.Has(g, Abilities.Echolocation) || Abilities.Has(g, Abilities.Electroreception));
-        // Batesian or Muellerian mimicry (TraitEffects.shunned): AI players and wild animals take its
-        // colours for a warning and leave it alone, unless insensitive (no effect of the mind type on them)
-        private static bool Shunned(ColonyGroup attacker, ColonyGroup g) =>
-            TraitBonuses.Effects(g).shunned && (attacker.Owner == null || !attacker.Owner.IsHuman) && DamageTypes.TakesEffect(attacker, "mind");
         private static bool Unseen(ColonyGroup attacker, ColonyGroup g) =>
             Cloaked(g) && !SeesThrough(attacker) && !Touching(attacker, g) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
 
@@ -309,7 +304,7 @@ namespace NaturalHistory.World
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
             TypedAbilities.Strike(defender, attacker, defender.Cell, out float typedBack);
             float back = f.ambush || Parasitizes(attacker, defender) ? 0f : BackDamage(defender, attacker)
-                                         * (1f + shield.counterBoost) * CounterTaken(attacker) * typedBack;
+                                         * (1f + shield.counterBoost) * CounterTaken(attacker) * typedBack * SpineFactor(defender);
             f.back = attacker.Loss(back, false);
             return f;
         }
@@ -443,7 +438,7 @@ namespace NaturalHistory.World
             else if (Bioworks.Spicules(defender)) Poison(attacker, A, notes); // a sponge reef's spicules
             if (AnimalActions.Repel(defender, attacker) is string repelled) notes.Add(repelled); // bitter blood, slime (AnimalActions)
             if (Abilities.Has(defender, Abilities.ChemicalSpray) && Takes(attacker, "acid", notes))
-            { attacker.Hold(); notes.Add(Loc.F("the {0} was sprayed: half its actions next turn", A)); }
+            { attacker.StopHealing(); notes.Add(Loc.F("the {0} was sprayed with a foul chemical: it can't heal next turn", A)); }
             TypedAbilities.Touch(defender, attacker, notes, D, A); // stinging cells, venomous spines, itching hairs, a flash... (abilities.json)
 
             if (defender.Hp <= 0f && RealmAbilities.WinsOver(attacker, defender))
@@ -486,8 +481,10 @@ namespace NaturalHistory.World
             {
                 // the counterattack's type, the defender's, against the attacker's defenses
                 string backType = TypedAbilities.Strike(defender, attacker, defender.Cell, out float typedBack);
-                back = BackDamage(defender, attacker) * (1f + TraitBonuses.Effects(defender).counterBoost) * CounterTaken(attacker) * typedBack;
+                back = BackDamage(defender, attacker) * (1f + TraitBonuses.Effects(defender).counterBoost) * CounterTaken(attacker) * typedBack * SpineFactor(defender);
                 if (backType != null && DamageTypes.Note(attacker, backType) is string howBack) notes.Add(howBack);
+                if (back > 0f && Abilities.Has(defender, Abilities.Spines)) notes.Add(Loc.F("the {0}'s spines doubled its counterattack", D));
+                else if (back > 0f && Abilities.Has(defender, Abilities.PlacoidScales)) notes.Add(Loc.F("the {0}'s toothed skin doubled its counterattack", D));
             }
             if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
             float lost = attacker.Loss(back);
@@ -524,8 +521,12 @@ namespace NaturalHistory.World
         // quills, warning colours...). A herd or school with a friend next to it can't be singled out.
         private static bool Unswallowable(ColonyGroup g, bool crush) =>
             TraitBonuses.Effects(g).swallowImmune || AnimalActions.Unswallowable(g) ||
-            (!crush && (Abilities.Has(g, Abilities.Spines) || Abilities.Has(g, Abilities.RollUp) || Abilities.Has(g, Abilities.ShellRetreat))) ||
+            (!crush && (Abilities.Has(g, Abilities.RollUp) || Abilities.Has(g, Abilities.ShellRetreat))) ||
             ((Abilities.Has(g, Abilities.Herding) || Abilities.Has(g, Abilities.Schooling)) && FriendNear(g, g.Cell, null));
+
+        // Spines or placoid scales (Abilities): attacking it costs twice the counterattack
+        private static float SpineFactor(ColonyGroup defender) =>
+            Abilities.Has(defender, Abilities.Spines) || Abilities.Has(defender, Abilities.PlacoidScales) ? 2f : 1f;
 
         // Venom or a poisonous bite: a fifth of the victim's HP when the turn ends
         private static void Poison(ColonyGroup g, string name, List<string> notes)

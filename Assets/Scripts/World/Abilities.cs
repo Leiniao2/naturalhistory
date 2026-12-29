@@ -42,7 +42,8 @@ namespace NaturalHistory.World
     //  chemical spray, slime, blood squirt, itching hairs, a flash, eyespots   attackers are held
     //  ink cloud, silt cloud        escapes to a free tile next to it when attacked (Ink)
     //  burrow                       the attack misses, once a turn, unless the attacker has electric sense
-    //  spines, roll up, shell, inflation, slime   can't be swallowed whole (a crushing bite still can);
+    //  spines, placoid scales       twice the counterattack (Combat.SpineFactor): the only abilities that change a number
+    //  roll up, shell, inflation, slime   can't be swallowed whole (a crushing bite still can);
     //                               herds and schools neither, with a friend next to them
     //  ambush                       no counterattack before it has moved that turn
     //  vigilance                    can't be ambushed
@@ -72,7 +73,7 @@ namespace NaturalHistory.World
                             Blubber = "blubber", Prolific = "prolific",
                             Inflation = "inflation", Thanatosis = "thanatosis", ReflexBleeding = "reflex_bleeding",
                             BloodSquirt = "blood_squirt", Slime = "slime", Bioluminescence = "bioluminescence",
-                            SiltCloud = "silt_cloud", Trap = "trap";
+                            SiltCloud = "silt_cloud", Trap = "trap", PlacoidScales = "placoid_scales";
 
         private static List<AbilityDefinition> all;
         private static readonly Dictionary<string, List<AbilityDefinition>> bySpecies = new();

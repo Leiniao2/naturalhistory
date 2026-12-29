@@ -145,13 +145,14 @@
   {
    "id": "chemical_spray",
    "name": "Chemical spray",
-   "description": "Sprays a burning chemical at attackers: whatever attacks it has half its actions next turn.",
+   "description": "Sprays a foul, burning chemical at attackers, as a bombardier beetle does: whatever attacks it can't heal next turn.",
    "unlockBehaviors": [],
    "groups": [],
    "species": [
     "pneumodesmus_newmani",
     "mellivora_capensis",
-    "cathedral_termite"
+    "cathedral_termite",
+    "brachinus_crepitans"
    ],
    "unlockFunctions": [
     "chemical_spray"
@@ -161,7 +162,7 @@
   {
    "id": "spines",
    "name": "Spines",
-   "description": "Bristles with spines: it can't be swallowed whole.",
+   "description": "Bristles with spines: its counterattacks do twice the damage.",
    "unlockFunctions": [
     "spines",
     "quills"
@@ -188,6 +189,21 @@
    ],
    "unlockBehaviors": [],
    "type": "spines"
+  },
+  {
+   "id": "placoid_scales",
+   "name": "Placoid scales",
+   "description": "Its skin is covered in tiny teeth, the placoid scales of sharks: a bony defense, and its counterattacks do twice the damage.",
+   "groups": [
+    "Mackerel shark",
+    "Carpet shark",
+    "Xenacanth shark",
+    "Cladoselachian shark",
+    "Symmoriiform shark",
+    "Hybodont shark"
+   ],
+   "species": [],
+   "type": "calcium"
   },
   {
    "id": "roll_up",
@@ -562,7 +578,7 @@
   {
    "id": "crushing_bite",
    "name": "Crushing bite",
-   "description": "Bites through bone and shell: its attacks are blows of blunt force, and spiny, rolled-up or shelled prey can still be swallowed whole.",
+   "description": "Bites through bone and shell: its attacks are blows of blunt force, and rolled-up or shelled prey can still be swallowed whole.",
    "groups": [
     "Hyena",
     "Percrocutid",
@@ -782,7 +798,7 @@
   {
    "id": "reflex_bleeding",
    "name": "Reflex Bleeding",
-   "description": "Oozes bitter, toxic blood when touched: whatever attacks it is poisoned, its predators too.",
+   "description": "Oozes bitter, blistering blood when touched, as blister beetles and ladybirds do: whatever attacks it can't heal next turn, its predators too.",
    "unlockFunctions": [],
    "groups": [],
    "species": [
@@ -794,7 +810,7 @@
   {
    "id": "blood_squirt",
    "name": "Blood Squirt",
-   "description": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and has half its actions next turn.",
+   "description": "Squirts foul blood from its eyes when attacked: the attacker can't heal and has half its actions next turn.",
    "unlockFunctions": [],
    "groups": [],
    "species": [

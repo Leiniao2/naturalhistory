@@ -30,7 +30,7 @@
     { "id": "calcium",      "name": "Calcium armour", "color": "#E6DCC3", "description": "Shells, plates, bony armour and scales of lime or bone (calcium carbonate or phosphate).",
       "tags": ["Bivalve", "Brachiopod", "Echinoderm", "Bryozoan", "Crustacean", "Fish"],
       "groups": ["Abalone", "Ammonoid", "Heteromorph ammonite", "Nautiloid cephalopod", "Early cephalopod", "Belemnite", "Chiton", "Coral", "Stony coral", "Rugose coral", "Tabulate coral", "Coralomorph", "Foraminifer", "Freshwater snail", "Land snail", "Sea snail", "Pteropod", "Tube worm", "Trilobite", "Testate amoeba"],
-      "abilities": ["bony_armour", "iron_mail", "shell_retreat"],
+      "abilities": ["bony_armour", "iron_mail", "shell_retreat", "placoid_scales"],
       "resist": ["shear", "pierce", "poison"], "weak": ["acid", "strike"] },
     { "id": "keratin",      "name": "Keratin armour", "color": "#B07A4C", "description": "Scales, horn, beaks and armour plates of keratin.",
       "tags": ["Reptile", "Turtle", "Horned"], "groups": ["Pangolin", "Armadillo", "Glyptodont", "Rhinocerotoid"], "abilities": ["roll_up"],
