@@ -42233,6 +42233,10 @@
    "v": "Территория следует за вашими животными: клетки, которые больше не удерживает ни одно ваше животное, центр или биопостройка, снова становятся ничьими. Вся ваша территория на виду."
   },
   {
+   "k": "Underground, the seabed and the soil under the land are apart: a center or biowork on one claims no tiles of the other across the shore.",
+   "v": "Под поверхностью морское дно и почва под сушей разделены: центр или биопостройка на одном не занимает клеток другого через берег."
+  },
+  {
    "k": "Wild animals never go onto a player's territory in their layer, so territory is also protection. Rival players' animals do come in.",
    "v": "Дикие животные никогда не заходят на территорию игрока в своём слое, так что территория — ещё и защита. А вот животные соперников заходят."
   },
@@ -48061,4 +48065,75 @@
    "v": "Получено благодаря: {0}"
   }
  ]
-}
+}  },
+  {
+   "k": "Abilities and actions",
+   "v": "Способности и действия"
+  },
+  {
+   "k": "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.",
+   "v": "У животных, как и у их настоящих прообразов, есть пассивные способности и особые действия. Пассивные способности работают сами: в бою, когда животное атакуют, когда оно движется, лечится или размножается. Особые действия применяются по вашему приказу, у каждого своя кнопка на панели отряда: действие тратит одно из действий группы или её атаку и может применяться раз в ход. Дикие животные и игроки-соперники тоже применяют свои."
+  },
+  {
+   "k": "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.",
+   "v": "Некоторым способностям нужна функция или поведение: животные игрока пользуются ими, только когда их вид его приобрёл, и любой его вид, приобретший его, тоже получает способность, даже если у настоящего прообраза её нет. У диких животных свои способности есть всегда."
+  },
+  {
+   "k": "Passive abilities",
+   "v": "Пассивные способности"
+  },
+  {
+   "k": "Animals with it ({0} species): {1}",
+   "v": "Животные с ней ({0} видов): {1}"
+  },
+  {
+   "k": "Passive ability: it works by itself",
+   "v": "Пассивная способность: работает сама"
+  },
+  {
+   "k": "Only with a group of its side next to it",
+   "v": "Только если рядом группа его стороны"
+  },
+  {
+   "k": "Special action: takes the group's attack for the turn",
+   "v": "Особое действие: тратит атаку группы в этом ходу"
+  },
+  {
+   "k": "Special action: takes one action",
+   "v": "Особое действие: тратит одно действие"
+  },
+  {
+   "k": "Works on the tiles around it",
+   "v": "Действует на клетки вокруг"
+  },
+  {
+   "k": "On an animal next to it",
+   "v": "На животное рядом"
+  },
+  {
+   "k": "An attack on an animal next to it",
+   "v": "Атака на животное рядом"
+  },
+  {
+   "k": "On an animal up to {0} tiles away",
+   "v": "На животное до {0} клеток"
+  },
+  {
+   "k": "A dash of up to {0} tiles in a straight line",
+   "v": "Рывок до {0} клеток по прямой"
+  },
+  {
+   "k": "On itself",
+   "v": "На себя"
+  },
+  {
+   "k": "Every animal with {0} has it",
+   "v": "Есть у каждого животного с {0}"
+  },
+  {
+   "k": "Every animal of a player with the realm ability {0} has it",
+   "v": "Есть у каждого животного игрока со способностью царства {0}"
+  },
+  {
+   "k": "And every animal of a player's species with {0}",
+   "v": "И у каждого животного вида игрока с {0}"

@@ -41413,6 +41413,10 @@
    "v": "El territorio sigue a tus animales: las casillas que ya no controla ningún animal, centro ni bioconstrucción tuyos vuelven a quedar libres. Todo tu territorio está a la vista."
   },
   {
+   "k": "Underground, the seabed and the soil under the land are apart: a center or biowork on one claims no tiles of the other across the shore.",
+   "v": "Bajo la superficie, el fondo marino y el suelo bajo la tierra están separados: un centro o una bioconstrucción en uno no reclama casillas del otro al otro lado de la costa."
+  },
+  {
    "k": "Wild animals never go onto a player's territory in their layer, so territory is also protection. Rival players' animals do come in.",
    "v": "Los animales salvajes nunca entran en el territorio de un jugador en su capa, así que el territorio también es una protección. Los animales de los jugadores rivales sí entran."
   },
@@ -44677,4 +44681,75 @@
    "v": "Obtenida con {0}"
   }
  ]
-}
+}  },
+  {
+   "k": "Abilities and actions",
+   "v": "Habilidades y acciones"
+  },
+  {
+   "k": "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.",
+   "v": "Los animales tienen habilidades pasivas y acciones especiales, como sus equivalentes reales. Las habilidades pasivas actúan por sí solas: en combate, cuando el animal es atacado, al moverse, curarse o reproducirse. Las acciones especiales se usan cuando tú lo ordenas, cada una con su propio botón en el panel de la unidad: una acción gasta una de las acciones del grupo, o su ataque, y se puede usar una vez por turno. Los animales salvajes y los jugadores rivales también usan las suyas."
+  },
+  {
+   "k": "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.",
+   "v": "Algunas habilidades necesitan una Función o una Conducta: los animales de un jugador solo las usan cuando su especie la ha adquirido, y cualquier especie suya que la adquiera tiene también la habilidad, aunque su equivalente real no la tenga. Los animales salvajes siempre tienen las suyas."
+  },
+  {
+   "k": "Passive abilities",
+   "v": "Habilidades pasivas"
+  },
+  {
+   "k": "Animals with it ({0} species): {1}",
+   "v": "Animales que la tienen ({0} especies): {1}"
+  },
+  {
+   "k": "Passive ability: it works by itself",
+   "v": "Habilidad pasiva: actúa por sí sola"
+  },
+  {
+   "k": "Only with a group of its side next to it",
+   "v": "Solo con un grupo de su bando al lado"
+  },
+  {
+   "k": "Special action: takes the group's attack for the turn",
+   "v": "Acción especial: gasta el ataque del grupo en el turno"
+  },
+  {
+   "k": "Special action: takes one action",
+   "v": "Acción especial: gasta una acción"
+  },
+  {
+   "k": "Works on the tiles around it",
+   "v": "Actúa sobre las casillas de alrededor"
+  },
+  {
+   "k": "On an animal next to it",
+   "v": "Sobre un animal al lado"
+  },
+  {
+   "k": "An attack on an animal next to it",
+   "v": "Un ataque a un animal al lado"
+  },
+  {
+   "k": "On an animal up to {0} tiles away",
+   "v": "Sobre un animal a hasta {0} casillas"
+  },
+  {
+   "k": "A dash of up to {0} tiles in a straight line",
+   "v": "Una carga de hasta {0} casillas en línea recta"
+  },
+  {
+   "k": "On itself",
+   "v": "Sobre sí mismo"
+  },
+  {
+   "k": "Every animal with {0} has it",
+   "v": "Todo animal con {0} la tiene"
+  },
+  {
+   "k": "Every animal of a player with the realm ability {0} has it",
+   "v": "Todo animal de un jugador con la habilidad del reino {0} la tiene"
+  },
+  {
+   "k": "And every animal of a player's species with {0}",
+   "v": "Y todo animal de una especie de un jugador con {0}"

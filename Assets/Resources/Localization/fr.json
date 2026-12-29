@@ -41505,6 +41505,10 @@
    "v": "Le territoire suit tes animaux : les cases qu'aucun de tes animaux, centres ou bioconstructions ne tient plus redeviennent libres. Tout ton territoire est en vue."
   },
   {
+   "k": "Underground, the seabed and the soil under the land are apart: a center or biowork on one claims no tiles of the other across the shore.",
+   "v": "Sous la surface, le fond marin et le sol sous les terres sont séparés : un centre ou une bioconstruction sur l'un ne revendique aucune case de l'autre par-delà le rivage."
+  },
+  {
    "k": "Wild animals never go onto a player's territory in their layer, so territory is also protection. Rival players' animals do come in.",
    "v": "Les animaux sauvages n'entrent jamais sur le territoire d'un joueur dans leur couche : le territoire est donc aussi une protection. Les animaux des joueurs rivaux, eux, y entrent."
   },
@@ -44769,4 +44773,75 @@
    "v": "Obtenu grâce à {0}"
   }
  ]
-}
+}  },
+  {
+   "k": "Abilities and actions",
+   "v": "Capacités et actions"
+  },
+  {
+   "k": "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.",
+   "v": "Les animaux ont des capacités passives et des actions spéciales, comme leurs équivalents réels. Les capacités passives agissent d'elles-mêmes : au combat, quand l'animal est attaqué, quand il se déplace, guérit ou se reproduit. Les actions spéciales s'utilisent sur votre ordre, chacune avec son propre bouton dans le panneau de l'unité : une action coûte l'une des actions du groupe, ou son attaque, et peut servir une fois par tour. Les animaux sauvages et les joueurs rivaux utilisent aussi les leurs."
+  },
+  {
+   "k": "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.",
+   "v": "Certaines capacités demandent une Fonction ou un Comportement : les animaux d'un joueur ne s'en servent qu'une fois que leur espèce l'a acquis, et toute espèce du joueur qui l'acquiert a aussi la capacité, même si son équivalent réel ne l'a pas. Les animaux sauvages ont toujours les leurs."
+  },
+  {
+   "k": "Passive abilities",
+   "v": "Capacités passives"
+  },
+  {
+   "k": "Animals with it ({0} species): {1}",
+   "v": "Animaux qui l'ont ({0} espèces) : {1}"
+  },
+  {
+   "k": "Passive ability: it works by itself",
+   "v": "Capacité passive : agit d'elle-même"
+  },
+  {
+   "k": "Only with a group of its side next to it",
+   "v": "Seulement avec un groupe de son camp à côté"
+  },
+  {
+   "k": "Special action: takes the group's attack for the turn",
+   "v": "Action spéciale : coûte l'attaque du groupe pour le tour"
+  },
+  {
+   "k": "Special action: takes one action",
+   "v": "Action spéciale : coûte une action"
+  },
+  {
+   "k": "Works on the tiles around it",
+   "v": "Agit sur les cases qui l'entourent"
+  },
+  {
+   "k": "On an animal next to it",
+   "v": "Sur un animal à côté"
+  },
+  {
+   "k": "An attack on an animal next to it",
+   "v": "Une attaque sur un animal à côté"
+  },
+  {
+   "k": "On an animal up to {0} tiles away",
+   "v": "Sur un animal jusqu'à {0} cases"
+  },
+  {
+   "k": "A dash of up to {0} tiles in a straight line",
+   "v": "Une ruée d'au plus {0} cases en ligne droite"
+  },
+  {
+   "k": "On itself",
+   "v": "Sur lui-même"
+  },
+  {
+   "k": "Every animal with {0} has it",
+   "v": "Tout animal ayant {0} l'a"
+  },
+  {
+   "k": "Every animal of a player with the realm ability {0} has it",
+   "v": "Tout animal d'un joueur ayant la capacité du domaine {0} l'a"
+  },
+  {
+   "k": "And every animal of a player's species with {0}",
+   "v": "Et tout animal d'une espèce d'un joueur ayant {0}"

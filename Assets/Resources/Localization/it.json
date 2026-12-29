@@ -41621,6 +41621,10 @@
    "v": "Il territorio segue i tuoi animali: le caselle che nessun tuo animale, centro o biocostruzione tiene più tornano senza padrone. Tutto il tuo territorio è in vista."
   },
   {
+   "k": "Underground, the seabed and the soil under the land are apart: a center or biowork on one claims no tiles of the other across the shore.",
+   "v": "Sotto la superficie, il fondale marino e il suolo sotto la terraferma sono separati: un centro o una biocostruzione sull'uno non rivendica caselle dell'altro oltre la riva."
+  },
+  {
    "k": "Wild animals never go onto a player's territory in their layer, so territory is also protection. Rival players' animals do come in.",
    "v": "Gli animali selvatici non entrano mai nel territorio di un giocatore nel loro strato, quindi il territorio è anche una protezione. Gli animali dei giocatori rivali, invece, entrano."
   },
@@ -44885,4 +44889,75 @@
    "v": "Ottenuta con {0}"
   }
  ]
-}
+}  },
+  {
+   "k": "Abilities and actions",
+   "v": "Abilità e azioni"
+  },
+  {
+   "k": "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.",
+   "v": "Gli animali hanno abilità passive e azioni speciali, come i loro corrispettivi reali. Le abilità passive agiscono da sole: in combattimento, quando l'animale viene attaccato, quando si muove, guarisce o si riproduce. Le azioni speciali si usano su tuo ordine, ognuna con il proprio pulsante nel pannello dell'unità: un'azione costa una delle azioni del gruppo, o il suo attacco, e si può usare una volta per turno. Anche gli animali selvatici e i giocatori rivali usano le loro."
+  },
+  {
+   "k": "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.",
+   "v": "Alcune abilità richiedono una Funzione o un Comportamento: gli animali di un giocatore le usano solo dopo che la loro specie l'ha acquisito, e ogni sua specie che lo acquisisce ha anche l'abilità, anche se il corrispettivo reale non ce l'ha. Gli animali selvatici hanno sempre le proprie."
+  },
+  {
+   "k": "Passive abilities",
+   "v": "Abilità passive"
+  },
+  {
+   "k": "Animals with it ({0} species): {1}",
+   "v": "Animali che ce l'hanno ({0} specie): {1}"
+  },
+  {
+   "k": "Passive ability: it works by itself",
+   "v": "Abilità passiva: agisce da sola"
+  },
+  {
+   "k": "Only with a group of its side next to it",
+   "v": "Solo con un gruppo della sua parte accanto"
+  },
+  {
+   "k": "Special action: takes the group's attack for the turn",
+   "v": "Azione speciale: costa l'attacco del gruppo per il turno"
+  },
+  {
+   "k": "Special action: takes one action",
+   "v": "Azione speciale: costa un'azione"
+  },
+  {
+   "k": "Works on the tiles around it",
+   "v": "Agisce sulle caselle intorno"
+  },
+  {
+   "k": "On an animal next to it",
+   "v": "Su un animale accanto"
+  },
+  {
+   "k": "An attack on an animal next to it",
+   "v": "Un attacco a un animale accanto"
+  },
+  {
+   "k": "On an animal up to {0} tiles away",
+   "v": "Su un animale fino a {0} caselle di distanza"
+  },
+  {
+   "k": "A dash of up to {0} tiles in a straight line",
+   "v": "Una carica fino a {0} caselle in linea retta"
+  },
+  {
+   "k": "On itself",
+   "v": "Su se stesso"
+  },
+  {
+   "k": "Every animal with {0} has it",
+   "v": "Ogni animale con {0} ce l'ha"
+  },
+  {
+   "k": "Every animal of a player with the realm ability {0} has it",
+   "v": "Ogni animale di un giocatore con l'abilità del dominio {0} ce l'ha"
+  },
+  {
+   "k": "And every animal of a player's species with {0}",
+   "v": "E ogni animale di una specie di un giocatore con {0}"

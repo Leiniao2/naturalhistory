@@ -41061,6 +41061,10 @@
    "v": "O território acompanha seus animais: as casas que nenhum animal, centro ou bioconstrução seu ocupa mais deixam de ter dono. Todo o seu território está à vista."
   },
   {
+   "k": "Underground, the seabed and the soil under the land are apart: a center or biowork on one claims no tiles of the other across the shore.",
+   "v": "No subsolo, o fundo do mar e o solo sob a terra estão separados: um centro ou uma bioconstrução num deles não reivindica casas do outro além da costa."
+  },
+  {
    "k": "Wild animals never go onto a player's territory in their layer, so territory is also protection. Rival players' animals do come in.",
    "v": "Os animais selvagens nunca entram no território de um jogador na camada deles, então o território também é uma proteção. Já os animais dos jogadores rivais entram."
   },
@@ -44325,4 +44329,75 @@
    "v": "Obtida com {0}"
   }
  ]
-}
+}  },
+  {
+   "k": "Abilities and actions",
+   "v": "Habilidades e ações"
+  },
+  {
+   "k": "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.",
+   "v": "Os animais têm habilidades passivas e ações especiais, como os seus equivalentes reais. As habilidades passivas agem sozinhas: em combate, quando o animal é atacado, ao se mover, curar ou reproduzir. As ações especiais são usadas sob o seu comando, cada uma com o seu próprio botão no painel da unidade: uma ação gasta uma das ações do grupo, ou o seu ataque, e pode ser usada uma vez por turno. Os animais selvagens e os jogadores rivais também usam as suas."
+  },
+  {
+   "k": "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.",
+   "v": "Algumas habilidades precisam de uma Função ou de um Comportamento: os animais de um jogador só as usam depois que a sua espécie o adquire, e qualquer espécie dele que o adquira também ganha a habilidade, mesmo que o seu equivalente real não a tenha. Os animais selvagens têm sempre as suas."
+  },
+  {
+   "k": "Passive abilities",
+   "v": "Habilidades passivas"
+  },
+  {
+   "k": "Animals with it ({0} species): {1}",
+   "v": "Animais que a têm ({0} espécies): {1}"
+  },
+  {
+   "k": "Passive ability: it works by itself",
+   "v": "Habilidade passiva: age sozinha"
+  },
+  {
+   "k": "Only with a group of its side next to it",
+   "v": "Só com um grupo do seu lado ao lado"
+  },
+  {
+   "k": "Special action: takes the group's attack for the turn",
+   "v": "Ação especial: gasta o ataque do grupo no turno"
+  },
+  {
+   "k": "Special action: takes one action",
+   "v": "Ação especial: gasta uma ação"
+  },
+  {
+   "k": "Works on the tiles around it",
+   "v": "Age nas casas ao redor"
+  },
+  {
+   "k": "On an animal next to it",
+   "v": "Num animal ao lado"
+  },
+  {
+   "k": "An attack on an animal next to it",
+   "v": "Um ataque a um animal ao lado"
+  },
+  {
+   "k": "On an animal up to {0} tiles away",
+   "v": "Num animal a até {0} casas"
+  },
+  {
+   "k": "A dash of up to {0} tiles in a straight line",
+   "v": "Uma investida de até {0} casas em linha reta"
+  },
+  {
+   "k": "On itself",
+   "v": "Em si mesmo"
+  },
+  {
+   "k": "Every animal with {0} has it",
+   "v": "Todo animal com {0} a tem"
+  },
+  {
+   "k": "Every animal of a player with the realm ability {0} has it",
+   "v": "Todo animal de um jogador com a habilidade do reino {0} a tem"
+  },
+  {
+   "k": "And every animal of a player's species with {0}",
+   "v": "E todo animal de uma espécie de um jogador com {0}"

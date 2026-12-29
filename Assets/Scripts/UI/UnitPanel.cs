@@ -650,7 +650,7 @@ namespace NaturalHistory.UI
             lines.Add(TerritoryManager.Keeps(g)
                 ? Loc.F("Cost: {0} EP, and the group stays.", EvolutionManager.Instance.FoundCost(g))
                 : Loc.T("Cost: this group, which settles down into the center for good."));
-            var (landforms, plants, income, heal) = territory.Preview(g.Cell, owner);
+            var (landforms, plants, income, heal) = territory.Preview(g.Cell, g.HoldLayer, owner);
             int extra = RealmAbilities.AssemblyExtra(owner, income); // gondwana_assembly
             var ep = landforms.Count == 0 ? Loc.F("+{0} EP each turn", income + extra)
                    : Loc.F("+{0} EP each turn, for the {1} landforms around it ({2})", income + extra, landforms.Count, string.Join(", ", landforms.Select(Loc.T)));

@@ -208,6 +208,7 @@ namespace NaturalHistory.UI
             ("Territory", "Territory", new[]
             {
                 "Each layer has a territory of its own. A group claims only its own tile, in the layer it lives in; habitat centers hold the tiles around them in their own layer, and bioworks their tile and the six around it.",
+                "Underground, the seabed and the soil under the land are apart: a center or biowork on one claims no tiles of the other across the shore.",
                 "Territory follows your animals: tiles that no animal, center or biowork of yours holds any more fall back to unclaimed. All of your territory is in sight.",
                 "Wild animals never go onto a player's territory in their layer, so territory is also protection. Rival players' animals do come in.",
             }),

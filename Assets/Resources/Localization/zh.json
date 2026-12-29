@@ -45621,6 +45621,10 @@
    "v": "领地跟着你的动物走：不再有你的动物、中心或生物建筑占据的格子会变回无主之地。你的全部领地都在视野之内。"
   },
   {
+   "k": "Underground, the seabed and the soil under the land are apart: a center or biowork on one claims no tiles of the other across the shore.",
+   "v": "地下层中，海床与陆地下的土壤互不相连：位于其中一侧的栖息地中心或生物建筑，不会越过海岸占据另一侧的格子。"
+  },
+  {
    "k": "Wild animals never go onto a player's territory in their layer, so territory is also protection. Rival players' animals do come in.",
    "v": "野生动物绝不会进入玩家在其所在层的领地，所以领地也是一种保护。对手玩家的动物则会闯进来。"
   },
@@ -48265,4 +48269,75 @@
    "v": "由{0}获得"
   }
  ]
-}
+}  },
+  {
+   "k": "Abilities and actions",
+   "v": "能力与行动"
+  },
+  {
+   "k": "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.",
+   "v": "动物和它们在现实中的原型一样，拥有被动能力和特殊行动。被动能力会自行生效：在战斗中、受到攻击时，以及移动、恢复或繁殖时。特殊行动由你下令使用，每种都在单位面板上有自己的按钮：使用一次要花费族群的一次行动或它的攻击，且每回合只能用一次。野生动物和对手玩家也会使用它们的特殊行动。"
+  },
+  {
+   "k": "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.",
+   "v": "有些能力需要某项形态或行为：玩家的动物要等其物种获得该项后才能使用；而玩家的任何物种一旦获得该项，也会拥有这项能力，即使它的现实原型并没有。野生动物则总是拥有自己的能力。"
+  },
+  {
+   "k": "Passive abilities",
+   "v": "被动能力"
+  },
+  {
+   "k": "Animals with it ({0} species): {1}",
+   "v": "拥有它的动物（{0} 个物种）：{1}"
+  },
+  {
+   "k": "Passive ability: it works by itself",
+   "v": "被动能力：自行生效"
+  },
+  {
+   "k": "Only with a group of its side next to it",
+   "v": "仅当旁边有己方族群时"
+  },
+  {
+   "k": "Special action: takes the group's attack for the turn",
+   "v": "特殊行动：占用族群本回合的攻击"
+  },
+  {
+   "k": "Special action: takes one action",
+   "v": "特殊行动：花费一次行动"
+  },
+  {
+   "k": "Works on the tiles around it",
+   "v": "作用于周围的格子"
+  },
+  {
+   "k": "On an animal next to it",
+   "v": "作用于相邻的一个动物"
+  },
+  {
+   "k": "An attack on an animal next to it",
+   "v": "对相邻的一个动物发动攻击"
+  },
+  {
+   "k": "On an animal up to {0} tiles away",
+   "v": "作用于最远 {0} 格内的一个动物"
+  },
+  {
+   "k": "A dash of up to {0} tiles in a straight line",
+   "v": "沿直线冲刺最多 {0} 格"
+  },
+  {
+   "k": "On itself",
+   "v": "作用于自身"
+  },
+  {
+   "k": "Every animal with {0} has it",
+   "v": "所有拥有{0}的动物都有它"
+  },
+  {
+   "k": "Every animal of a player with the realm ability {0} has it",
+   "v": "拥有生物区能力{0}的玩家，其所有动物都有它"
+  },
+  {
+   "k": "And every animal of a player's species with {0}",
+   "v": "以及玩家所有拥有{0}的物种的动物"

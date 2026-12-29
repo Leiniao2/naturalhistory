@@ -14,7 +14,8 @@ namespace NaturalHistory.UI
 {
     // The game's reference, from the main menu, the pause menu or the Evolution Tree. Tabs along
     // the top switch between what it covers: the animals (species.json), the Functions and
-    // Behaviors items (morphology.json, ethology.json), the game's concepts (GameConcepts, and
+    // Behaviors items (morphology.json, ethology.json), the animals' passive abilities and special
+    // actions (abilities.json, actions.json), the game's concepts (GameConcepts, and
     // the loading screen's tips), the geological periods (ages.json), the realms players
     // choose (factions.json: their abilities and iconic animals), the bioworks (bioworks.json),
     // the biological wonders (wonders.json: what each asks and gives),
@@ -22,7 +23,8 @@ namespace NaturalHistory.UI
     // Each is a list with a search box over names; where the entries belong to periods (animals,
     // plants) the periods run down the left (each with its entries, and All); the Functions and
     // Behaviors items, which belong to no period (a species can have one whenever its body plan
-    // and way of life allow), have their categories there instead (Locomotion, Perception...).
+    // and way of life allow), have their categories there instead (Locomotion, Perception...), and
+    // so do the abilities and actions (Passive abilities, Special actions).
     // The entry on the right shows its
     // picture if it has one, names, facts and description; an animal's also shows how it fights
     // and the species it evolves from and into (click one to go there), and buttons open the
@@ -31,10 +33,10 @@ namespace NaturalHistory.UI
     // entry (Linked). It is static: nothing in it depends on the game being played.
     public class EncyclopediaPanel
     {
-        private enum Tab { Animals, Functions, Behaviors, Concepts, Periods, Realms, Bioworks, Wonders, Disasters, Terrain, Plants }
+        private enum Tab { Animals, Functions, Behaviors, Abilities, Concepts, Periods, Realms, Bioworks, Wonders, Disasters, Terrain, Plants }
 
         private static readonly string[] TabNames =
-            { "Animals", "Functions", "Behaviors", "Game concepts", "Geological periods", "Realms", "Bioworks", "Biological wonders", "Natural disasters", "Terrain", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
+            { "Animals", "Functions", "Behaviors", "Abilities and actions", "Game concepts", "Geological periods", "Realms", "Bioworks", "Biological wonders", "Natural disasters", "Terrain", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
 
         // One entry of a tab's list
         private sealed class Entry
@@ -178,6 +180,7 @@ namespace NaturalHistory.UI
                 Tab.Animals   => Animals(),
                 Tab.Functions => Items(functions ??= ProgressionTree.Load("Functions", "Data/morphology"), true),
                 Tab.Behaviors => Items(behaviors ??= ProgressionTree.Load("Behaviors", "Data/ethology"), false),
+                Tab.Abilities => AbilityEntries(),
                 Tab.Concepts  => Concepts(),
                 Tab.Periods   => Periods(),
                 Tab.Realms    => Realms(),
@@ -245,6 +248,104 @@ namespace NaturalHistory.UI
                 if (n.bonus.moves   != 0) does.Add(Loc.F("Actions +{0}", n.bonus.moves));
             }
             if (does.Count > 0) lines.Add(Loc.F("Gives: {0}", string.Join("  ·  ", does)));
+            return string.Join("\n", lines);
+        }
+
+        // What abilities and actions are, then the passive abilities (Abilities) and the special
+        // actions (AnimalActions), each by name: what it does, its type, which animals have it
+        private const string AbilitiesIntro =
+            "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.";
+        private const string AbilitiesUnlock =
+            "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.";
+        private const int NamedAnimals = 6; // animals named for an ability or action, the rest counted
+
+        private static List<Entry> AbilityEntries()
+        {
+            var list = new List<Entry>
+            {
+                new()
+                {
+                    name = Loc.T("Abilities and actions"), english = "Abilities and actions",
+                    description = string.Join("\n\n", new[] { AbilitiesIntro, AbilitiesUnlock, CombatNote }.Select(Loc.T)),
+                },
+            };
+            var passive = Loc.T("Passive abilities");
+            list.AddRange(Abilities.All.Select(a => new Entry
+            {
+                name = Loc.T(a.name), english = a.name, sub = passive, category = passive,
+                rowIcon = DamageTypes.Icon(a.type), description = Loc.T(a.description),
+                facts = () => AbilityFacts(a),
+            }).OrderBy(e => e.name, StringComparer.CurrentCultureIgnoreCase));
+            var active = Loc.T("Special actions");
+            list.AddRange(AnimalActions.All.Select(a => new Entry
+            {
+                name = Loc.T(a.name), english = a.name, sub = active, category = active,
+                rowIcon = DamageTypes.Icon(a.type), description = Loc.T(a.description),
+                facts = () => ActionFacts(a),
+            }).OrderBy(e => e.name, StringComparer.CurrentCultureIgnoreCase));
+            return list;
+        }
+
+        // (GameConcepts' word on what abilities do in a fight)
+        private static string CombatNote =>
+            GameConcepts.Entries.SelectMany(c => c.text).FirstOrDefault(t => t.StartsWith("Abilities and special actions change no damage", StringComparison.Ordinal)) ?? "";
+
+        private static string TypeLine(string type) =>
+            string.IsNullOrEmpty(type) || DamageTypes.Get(type) == null ? null
+            : Loc.F(DamageTypes.IsAttack(type) ? "Attack type: {0}" : "Defense type: {0}", DamageTypes.Name(type));
+
+        // The animals that have it, by name up to NamedAnimals, oldest first
+        private static string AnimalsLine(List<SpeciesDefinition> have)
+        {
+            if (have.Count == 0) return null;
+            var names = have.OrderBy(d => AgeIndex(d.firstAge)).Take(NamedAnimals).Select(d => Loc.T(d.commonName)).ToList();
+            if (have.Count > NamedAnimals) names.Add(Loc.F("and {0} more", have.Count - NamedAnimals));
+            return Loc.F("Animals with it ({0} species): {1}", have.Count, string.Join(", ", names));
+        }
+
+        private static string AbilityFacts(AbilityDefinition a)
+        {
+            var lines = new List<string> { Loc.T("Passive ability: it works by itself") };
+            if (TypeLine(a.type) is string type) lines.Add(type);
+            if (a.withFriend) lines.Add(Loc.T("Only with a group of its side next to it"));
+            var items = a.unlockFunctions.Select(id => (functions ??= ProgressionTree.Load("Functions", "Data/morphology")).Get(id)?.displayName)
+                         .Concat(a.unlockBehaviors.Select(id => (behaviors ??= ProgressionTree.Load("Behaviors", "Data/ethology")).Get(id)?.displayName))
+                         .Where(n => n != null).Select(Loc.T).ToList();
+            if (items.Count > 0) lines.Add(Loc.F("Needs: {0}", string.Join(", ", items)));
+            if (AnimalsLine(GameDataLoader.Species.Where(d => d != null && Abilities.Of(d).Contains(a)).ToList()) is string animals) lines.Add(animals);
+            return string.Join("\n", lines);
+        }
+
+        private static string ActionFacts(ActionDefinition a)
+        {
+            var lines = new List<string>
+            {
+                Loc.T(a.UsesAttack ? "Special action: takes the group's attack for the turn" : "Special action: takes one action"),
+                a.target switch
+                {
+                    "area"   => Loc.T("Works on the tiles around it"),
+                    "foe"    => Loc.T("On an animal next to it"),
+                    "attack" => Loc.T("An attack on an animal next to it"),
+                    "reach"  => a.range <= 1 ? Loc.T("On an animal next to it") : Loc.F("On an animal up to {0} tiles away", a.range),
+                    "line"   => Loc.F("A dash of up to {0} tiles in a straight line", a.range),
+                    _        => Loc.T("On itself"),
+                },
+            };
+            if (TypeLine(a.type) is string type) lines.Add(type);
+            if (!string.IsNullOrEmpty(a.ability) && Abilities.Get(a.ability) is AbilityDefinition with)
+                lines.Add(Loc.F("Every animal with {0} has it", Loc.T(with.name)));
+            if (!string.IsNullOrEmpty(a.realm)
+                && GameDataLoader.Factions?.SelectMany(f => f.abilities ?? new()).FirstOrDefault(r => r.id == a.realm) is RealmAbilityDefinition realm)
+                lines.Add(Loc.F("Every animal of a player with the realm ability {0} has it", Loc.T(realm.name)));
+            if (a.id == AnimalActions.Tame) // (an item's signature effect, TraitEffects)
+            {
+                var items = new[] { functions ??= ProgressionTree.Load("Functions", "Data/morphology"), behaviors ??= ProgressionTree.Load("Behaviors", "Data/ethology") }
+                            .SelectMany(t => t.Nodes).Where(n => n.effects != null && n.effects.tame).Select(n => Loc.T(n.displayName)).ToList();
+                if (items.Count > 0) lines.Add(Loc.F("And every animal of a player's species with {0}", string.Join(", ", items)));
+            }
+            var have = GameDataLoader.Species.Where(d => d != null && (a.species.Contains(d.id) || a.groups.Contains(d.group ?? "")
+                                                         || (!string.IsNullOrEmpty(a.ability) && Abilities.Of(d).Any(x => x.id == a.ability)))).ToList();
+            if (AnimalsLine(have) is string animals) lines.Add(animals);
             return string.Join("\n", lines);
         }
 

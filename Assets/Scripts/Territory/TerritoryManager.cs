@@ -185,7 +185,7 @@ namespace NaturalHistory.Territory
                         taken.Add(name);
                     }
                     int stacked = centers.Count(c => c.Cell == cell); // another layer's center on the tile: its name a line lower
-                    centers.Add(new HabitatCenter(player, site, Held(player, cell, core), name));
+                    centers.Add(new HabitatCenter(player, site, Held(player, cell, site.HoldLayer), name));
                     bool cradle = CradleOf(site) != null;
                     labels.Add(CreateLabel(cell, cradle ? Loc.F("{0} · Cradle", Loc.T(name)) : Loc.T(name), player.Primary, stacked));
                     int founder = player.Founder(site);
@@ -471,18 +471,24 @@ namespace NaturalHistory.Territory
             return core;
         }
 
-        // The tiles a center always holds (HabitatCenter.Core): its core, or with the vast_heartland
-        // realm ability (RealmAbilities) the two rings around it, 19 tiles. Only the territory grows:
-        // a player's animals are still placed around a center on the 7.
-        private List<HexCell> Held(Player player, HexCell cell, List<HexCell> core)
+        // The tiles a center in `layer` of `cell` always holds (HabitatCenter.Core): its core, or with
+        // the vast_heartland realm ability (RealmAbilities) the two rings around it, 19 tiles, all on
+        // its own side of the shore underground (Reaches). Only the territory grows: a player's
+        // animals are still placed around a center on the 7.
+        private List<HexCell> Held(Player player, HexCell cell, MapLayer layer)
         {
-            if (RealmAbilities.Share(player, RealmAbilities.VastHeartland) <= 0f) return core;
-            var held = new List<HexCell>(core);
-            foreach (var c in core.Skip(1))
+            var held = CoreOf(cell).Where(c => c != null && Reaches(cell, c, layer)).ToList();
+            if (RealmAbilities.Share(player, RealmAbilities.VastHeartland) <= 0f) return held;
+            foreach (var c in held.Skip(1).ToList())
                 foreach (var n in grid.GetNeighbors(c))
-                    if (n != null && !held.Contains(n)) held.Add(n);
+                    if (n != null && !held.Contains(n) && Reaches(cell, n, layer)) held.Add(n);
             return held;
         }
+
+        // Whether a center or biowork on `from`, holding it in `layer`, claims `to`: underground the
+        // seabed and the soil under the land are apart, so no claim crosses the shore there
+        public static bool Reaches(HexCell from, HexCell to, MapLayer layer) =>
+            layer != MapLayer.Under || from == null || to == null || from.IsWater == to.IsWater;
 
         // `player`'s center whose range (HabitatCenter.Range) `cell` is in, the one that heals most
         // where two ranges meet (centers of different layers on the same ground), or null
@@ -606,12 +612,12 @@ namespace NaturalHistory.Territory
         public int Income(Player player) =>
             player == null ? 0 : Bioworks.IncomeFor(centers.Where(c => c.Owner.Index == player.Index).Sum(c => c.Points), player.IsHuman);
 
-        // What a center `player` founded on `cell` would start with: its core's landforms and plant
-        // species, its EP a turn and its healing (for the Found button's tip)
-        public (List<string> landforms, int plants, int income, float heal) Preview(HexCell cell, Player player)
+        // What a center `player` founded in `layer` of `cell` would start with: its core's landforms
+        // and plant species, its EP a turn and its healing (for the Found button's tip)
+        public (List<string> landforms, int plants, int income, float heal) Preview(HexCell cell, MapLayer layer, Player player)
         {
             if (cell == null || grid == null) return (new List<string>(), 0, 0, 0f);
-            var core = Held(player, cell, CoreOf(cell)).Where(c => c != null).ToList();
+            var core = Held(player, cell, layer);
             var landforms = HabitatCenter.LandformsOf(core);
             int plants = HabitatCenter.PlantsOf(core);
             return (landforms, plants, Bioworks.IncomeFor(HabitatCenter.PointsFor(landforms.Count), player != null && player.IsHuman), HabitatCenter.HealFor(plants));
@@ -624,7 +630,7 @@ namespace NaturalHistory.Territory
         {
             if (cell == null || grid == null || player == null) return 0;
             int own = 0;
-            foreach (var c in Held(player, cell, CoreOf(cell)))
+            foreach (var c in Held(player, cell, layer))
             {
                 if (c == null) continue;
                 if (colonies != null && colonies.HeldByOther(c, player, layer)) continue;
@@ -661,7 +667,7 @@ namespace NaturalHistory.Territory
             if (founder != by.Index) by.FoundedBy[site] = founder; else by.FoundedBy.Remove(site); // taken back: unmarked
             capturedAt[site] = (by.Index, Turn);
             ClearMarks(owner, site);
-            centers[centers.IndexOf(center)] = new HabitatCenter(by, site, Held(by, cell, CoreOf(cell)), center.Name); // for the territory claimed right away
+            centers[centers.IndexOf(center)] = new HabitatCenter(by, site, Held(by, cell, site.HoldLayer), center.Name); // for the territory claimed right away
             if (site.Equals(by.StartSite)) // back in its first owner's hands: their ball or banner again
             {
                 if (by.IsHuman) FindAnyObjectByType<PlayerBall>()?.SetVisible(true);
@@ -786,7 +792,7 @@ namespace NaturalHistory.Territory
                     if (set == null) continue;
                     var layer = work.Layer;
                     foreach (var c in grid.GetNeighbors(work.Cell).Prepend(work.Cell))
-                        if (c != null && !wild.Contains((c, layer))) set.Add((c, layer));
+                        if (c != null && Reaches(work.Cell, c, layer) && !wild.Contains((c, layer))) set.Add((c, layer));
                 }
 
             WidenRanges();
@@ -853,7 +859,7 @@ namespace NaturalHistory.Territory
                     if (into == null) continue;
                     works.Remove(work);
                     foreach (var n in grid.GetNeighbors(work.Cell).Prepend(work.Cell))
-                        if (n != null) ranges[into].Add(n);
+                        if (n != null && Reaches(work.Cell, n, work.Layer)) ranges[into].Add(n);
                     grew = true;
                 }
             }

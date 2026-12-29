@@ -392,7 +392,7 @@ namespace NaturalHistory.Players
             var player = copy.group?.Owner;
             if (territory == null || player == null) return false;
             if (Evolution.CopiesOf(player).Count(c => c.group != null) < st.foundSpareBase + st.foundSparePerCenter * player.Centers.Count + st.foundGateShift) return false;
-            int landforms = territory.Preview(copy.group.Cell, player).landforms.Count;
+            int landforms = territory.Preview(copy.group.Cell, copy.group.HoldLayer, player).landforms.Count;
             // surely where the range is good enough and it keeps its reserve (a center is free unless the group keeps, foundKeeps)
             int cost = TerritoryManager.Keeps(copy.group) ? Evolution.FoundCost(copy.group) : 0;
             bool sure = st.foundReserve >= 0f && Points(player.Index) - cost >= st.foundReserve && landforms >= st.foundMinLandforms;

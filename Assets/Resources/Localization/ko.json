@@ -41541,6 +41541,10 @@
    "v": "영역은 동물을 따라간다. 내 동물, 중심, 생물 건축물 중 어느 것도 더 이상 차지하지 않은 칸은 주인 없는 칸으로 돌아간다. 내 영역은 모두 보인다."
   },
   {
+   "k": "Underground, the seabed and the soil under the land are apart: a center or biowork on one claims no tiles of the other across the shore.",
+   "v": "지하 층에서 해저와 육지 아래의 흙은 서로 떨어져 있다. 어느 한쪽에 있는 서식지 중심이나 생물 건축물은 해안을 넘어 다른 쪽 칸을 차지하지 않는다."
+  },
+  {
    "k": "Wild animals never go onto a player's territory in their layer, so territory is also protection. Rival players' animals do come in.",
    "v": "야생 동물은 자기 층에 있는 플레이어의 영역에 절대 들어가지 않으므로, 영역은 보호막이기도 하다. 경쟁 플레이어의 동물은 들어온다."
   },
@@ -48061,4 +48065,75 @@
    "v": "{0}(으)로 얻음"
   }
  ]
-}
+}  },
+  {
+   "k": "Abilities and actions",
+   "v": "능력과 행동"
+  },
+  {
+   "k": "Animals have passive abilities and special actions, as their real counterparts do. Passive abilities work by themselves: in a fight, when the animal is attacked, as it moves, heals or breeds. Special actions are used on your order, each from its own button on the unit panel: an action takes one of the group's actions, or its attack, and can be used once a turn. Wild animals and rival players use theirs too.",
+   "v": "동물은 실제 동물처럼 수동 능력과 특수 행동을 가진다. 수동 능력은 저절로 작동한다. 싸울 때, 공격받을 때, 이동하거나 회복하거나 번식할 때다. 특수 행동은 당신의 명령으로 쓰며, 각각 유닛 패널에 전용 버튼이 있다. 쓰면 무리의 행동 하나나 공격을 소모하고, 턴마다 한 번만 쓸 수 있다. 야생 동물과 경쟁 플레이어도 자기 특수 행동을 쓴다."
+  },
+  {
+   "k": "Some abilities need a Function or Behavior: a player's animals use them only once their species has acquired it, and any species of theirs that acquires it has the ability too, even if its real counterpart doesn't. Wild animals always have their own.",
+   "v": "어떤 능력은 기능이나 행동이 필요하다. 플레이어의 동물은 그 종이 그것을 얻은 뒤에야 능력을 쓸 수 있고, 그것을 얻은 플레이어의 종은 실제 동물에게 없더라도 그 능력을 가진다. 야생 동물은 언제나 자기 능력을 가진다."
+  },
+  {
+   "k": "Passive abilities",
+   "v": "수동 능력"
+  },
+  {
+   "k": "Animals with it ({0} species): {1}",
+   "v": "가진 동물({0}종): {1}"
+  },
+  {
+   "k": "Passive ability: it works by itself",
+   "v": "수동 능력: 저절로 작동함"
+  },
+  {
+   "k": "Only with a group of its side next to it",
+   "v": "옆에 같은 편 무리가 있을 때만"
+  },
+  {
+   "k": "Special action: takes the group's attack for the turn",
+   "v": "특수 행동: 그 턴 무리의 공격을 씀"
+  },
+  {
+   "k": "Special action: takes one action",
+   "v": "특수 행동: 행동 하나를 씀"
+  },
+  {
+   "k": "Works on the tiles around it",
+   "v": "주위 칸에 작용함"
+  },
+  {
+   "k": "On an animal next to it",
+   "v": "옆에 있는 동물 하나에게"
+  },
+  {
+   "k": "An attack on an animal next to it",
+   "v": "옆에 있는 동물 하나를 공격"
+  },
+  {
+   "k": "On an animal up to {0} tiles away",
+   "v": "{0}칸 안의 동물 하나에게"
+  },
+  {
+   "k": "A dash of up to {0} tiles in a straight line",
+   "v": "직선으로 최대 {0}칸 돌진"
+  },
+  {
+   "k": "On itself",
+   "v": "자기 자신에게"
+  },
+  {
+   "k": "Every animal with {0} has it",
+   "v": "{0}을(를) 가진 동물은 모두 가지고 있음"
+  },
+  {
+   "k": "Every animal of a player with the realm ability {0} has it",
+   "v": "생물구 능력 {0}을(를) 가진 플레이어의 동물은 모두 가지고 있음"
+  },
+  {
+   "k": "And every animal of a player's species with {0}",
+   "v": "그리고 {0}을(를) 가진 플레이어 종의 동물 모두"
