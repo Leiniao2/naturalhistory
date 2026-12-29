@@ -2,7 +2,8 @@
 // The EP and HP symbols and the numbers the Center map filter writes on the tiles (World/MapGlyphs.cs):
 //   dna.png         a DNA double helix: the symbol for EP        (the legend)
 //   hp.png          a red heart: the symbol for HP               (the legend)
-//   glyph_atlas.png the characters 0–9 + % and the two symbols, 4×4 cells of 128 px, from the top left
+//   glyph_atlas.png the characters 0–9 + % E P H and the two symbols, 4 columns × 5 rows of 128 px cells, from the top left
+//                   (0–9, +, %, DNA, heart, E, P, H: MapGlyphs)
 // Every glyph has a dark outline so it reads on any ground. The heart is drawn, not the emoji.
 // Run: swift tools/ui/glyph_icons.swift Assets/Resources/UI/Icons
 import AppKit
@@ -83,32 +84,33 @@ try! heartRep.representation(using: .png, properties: [:])!.write(to: URL(fileUR
 
 // the atlas
 let cell: CGFloat = 128
-let atlas = bitmap(Int(4 * cell), Int(4 * cell))
+let atlas = bitmap(Int(4 * cell), Int(5 * cell))
 NSGraphicsContext.saveGraphicsState()
 let g = NSGraphicsContext(bitmapImageRep: atlas)!
 NSGraphicsContext.current = g
-g.cgContext.clear(CGRect(x: 0, y: 0, width: 4 * cell, height: 4 * cell))
-let chars = Array("0123456789+%")
+g.cgContext.clear(CGRect(x: 0, y: 0, width: 4 * cell, height: 5 * cell))
+let chars = Array("0123456789+%EPH")
+let cells = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16] // each one's cell in the atlas
 let font = NSFont.systemFont(ofSize: 100, weight: .heavy)
 for (i, ch) in chars.enumerated() {
     // the outline first (stroke only), then the white fill over it: no stroke artefacts where the strokes overlap
     let line = NSAttributedString(string: String(ch), attributes: [.font: font, .foregroundColor: ink, .strokeColor: ink, .strokeWidth: 14])
     let str = NSAttributedString(string: String(ch), attributes: [.font: font, .foregroundColor: NSColor.white])
     let size = str.size()
-    let col = CGFloat(i % 4), row = CGFloat(i / 4)
+    let col = CGFloat(cells[i] % 4), row = CGFloat(cells[i] / 4)
     // the character, squeezed to the width its quad has (MapGlyphs.WidthOf) if it is wider
-    let want: CGFloat = ch == "%" ? 0.8 : ch == "+" ? 0.6 : 0.55
+    let want: CGFloat = ch == "%" ? 0.8 : ch == "+" || ch == "E" || ch == "P" || ch == "H" ? 0.6 : 0.55
     let scale = min(1, want * cell / size.width)
     let ctx = g.cgContext
     ctx.saveGState()
-    ctx.translateBy(x: col * cell + cell / 2, y: (3 - row) * cell + cell / 2)
+    ctx.translateBy(x: col * cell + cell / 2, y: (4 - row) * cell + cell / 2)
     ctx.scaleBy(x: scale, y: 1)
     line.draw(at: NSPoint(x: -size.width / 2, y: -size.height / 2))
     str.draw(at: NSPoint(x: -size.width / 2, y: -size.height / 2))
     ctx.restoreGState()
 }
-heartRep.draw(in: NSRect(x: 1 * cell, y: 0 * cell, width: cell, height: cell).insetBy(dx: 4, dy: 4)) // cell 13: row 3, column 1
-dnaRep.draw(in: NSRect(x: 0 * cell, y: 0 * cell, width: cell, height: cell).insetBy(dx: 4, dy: 4))   // cell 12: row 3, column 0
+heartRep.draw(in: NSRect(x: 1 * cell, y: 1 * cell, width: cell, height: cell).insetBy(dx: 4, dy: 4)) // cell 13: row 3, column 1
+dnaRep.draw(in: NSRect(x: 0 * cell, y: 1 * cell, width: cell, height: cell).insetBy(dx: 4, dy: 4))   // cell 12: row 3, column 0
 NSGraphicsContext.restoreGraphicsState()
 try! atlas.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: "\(out)/glyph_atlas.png"))
 print("wrote dna.png, hp.png and glyph_atlas.png to \(out)")

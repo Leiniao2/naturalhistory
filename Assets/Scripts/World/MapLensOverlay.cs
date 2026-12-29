@@ -25,7 +25,7 @@ namespace NaturalHistory.World
         private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> iconDrawn = new();
         private static readonly Dictionary<HexCell, (GameObject go, Mesh mesh)> labelDrawn = new();
         private const float IconSize = 0.37f; // half the icon's width, of the cell size
-        private const float LabelHeight = 0.42f; // of a line of numbers (MapGlyphs), of the cell size
+        private const float LabelHeight = 0.34f; // of a line of numbers (MapGlyphs), of the cell size
         private static readonly List<HexCell> stale = new();
         private static readonly List<Vector3> verts  = new();
         private static readonly List<Color>   cols   = new();
@@ -90,10 +90,10 @@ namespace NaturalHistory.World
                 float apothem = cellSize * TileRadius * Inset * 0.8660254f;
                 float h = cellSize * LabelHeight;
                 verts.Clear(); uvs.Clear(); cols.Clear(); tris.Clear();
-                var ep = MapGlyphs.Line(label.ep, false, MapGlyphs.Dna);
+                var ep = MapGlyphs.Line(label.ep, false, new[] { MapGlyphs.E, MapGlyphs.P }, MapGlyphs.Dna);
                 if (label.healPercent > 0)
                 {
-                    var hp = MapGlyphs.Line(label.healPercent, true, MapGlyphs.Heart);
+                    var hp = MapGlyphs.Line(label.healPercent, true, new[] { MapGlyphs.H, MapGlyphs.P }, MapGlyphs.Heart);
                     AddLabelLine(cell, apothem, h, h * 0.55f, ep);
                     AddLabelLine(cell, apothem, h, -h * 0.55f, hp);
                 }
