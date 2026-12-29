@@ -1,0 +1,534 @@
+{
+ "languages": [
+  {
+   "lang": "en",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "The Cambrian. In the seas, life has suddenly learned to see, to hunt, and to hide. Almost every kind of animal that will ever live appears now, in an explosion of forms. The land is still bare rock."
+    },
+    {
+     "id": "Ordovician",
+     "text": "The Ordovician. The seas are warm and wide, and life fills them: reefs, sea lilies, and the first great armies of trilobites. But ice is gathering at the pole, and the age will end in cold."
+    },
+    {
+     "id": "Silurian",
+     "text": "The Silurian. The ice has gone, and the reefs return. Fish grow jaws, sea scorpions hunt in the shallows, and on the shore the first small plants begin to creep onto the land."
+    },
+    {
+     "id": "Devonian",
+     "text": "The Devonian, the age of fishes. Armoured giants rule the seas, the first forests rise on land, and one bold fish lifts its head out of the water, and breathes."
+    },
+    {
+     "id": "Carboniferous",
+     "text": "The Carboniferous. Great swamp forests cover the world, and the air is rich with oxygen. Giant insects fly between the trees, and the first reptiles lay their eggs on dry land."
+    },
+    {
+     "id": "Permian",
+     "text": "The Permian. The continents have joined into one, and its heart is dry. The ancestors of mammals rule the land. But the earth is stirring, and this age will end in fire."
+    },
+    {
+     "id": "Triassic",
+     "text": "The Triassic. From the ashes of the great dying, life begins again. On land, the first dinosaurs appear, in the seas the ichthyosaurs, and in the sky the pterosaurs take wing."
+    },
+    {
+     "id": "Jurassic",
+     "text": "The Jurassic. The supercontinent is breaking apart. Giants walk the floodplains, the largest animals ever to live on land, and among the trees, the first birds take to the air."
+    },
+    {
+     "id": "Cretaceous",
+     "text": "The Cretaceous. Flowers bloom for the first time, and the insects follow. The dinosaurs are at their height, the seas are full of giants. But far out in space, a stone is falling."
+    },
+    {
+     "id": "Paleogene",
+     "text": "The Paleogene. The dinosaurs are gone. In the quiet that follows, the mammals rise: some grow huge, some return to the sea as whales, and the world warms, then slowly cools."
+    },
+    {
+     "id": "Neogene",
+     "text": "The Neogene. The forests give way to grasslands, and the grazers spread across them in great herds. The mountains rise, the climate cools, and the hunters grow faster."
+    },
+    {
+     "id": "Quaternary",
+     "text": "The Quaternary, the age of ice. The glaciers advance and retreat, again and again. Mammoths and giant beasts walk the frozen steppes, and the world as we know it takes shape."
+    }
+   ]
+  },
+  {
+   "lang": "zh",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "寒武纪。在海洋里，生命突然学会了看，学会了捕猎，也学会了躲藏。几乎每一种将会出现的动物类型，都在此时登场，形态如爆发般涌现。而陆地，仍是一片光秃的岩石。"
+    },
+    {
+     "id": "Ordovician",
+     "text": "奥陶纪。海洋温暖而辽阔，生命充满其中：珊瑚礁，海百合，还有第一批浩浩荡荡的三叶虫大军。但冰正在极地聚集，这个时代，将在寒冷中结束。"
+    },
+    {
+     "id": "Silurian",
+     "text": "志留纪。冰已退去，珊瑚礁重新归来。鱼类长出了颌，海蝎在浅滩捕猎，而在岸边，最早的小小植物，开始悄悄爬上陆地。"
+    },
+    {
+     "id": "Devonian",
+     "text": "泥盆纪，鱼类的时代。披甲的巨鱼统治着海洋，第一片森林在陆地上拔地而起，而一条勇敢的鱼，把头探出水面，呼吸了一口空气。"
+    },
+    {
+     "id": "Carboniferous",
+     "text": "石炭纪。广袤的沼泽森林覆盖了世界，空气中充满了氧气。巨大的昆虫在林间飞舞，最早的爬行动物，把卵产在了干燥的陆地上。"
+    },
+    {
+     "id": "Permian",
+     "text": "二叠纪。大陆已合而为一，它的腹地干旱无比。哺乳动物的祖先统治着陆地。但大地正在躁动，这个时代，将在烈火中终结。"
+    },
+    {
+     "id": "Triassic",
+     "text": "三叠纪。从大灭绝的灰烬中，生命重新开始。陆地上，第一批恐龙出现了，海洋里有了鱼龙，而在天空中，翼龙振翅高飞。"
+    },
+    {
+     "id": "Jurassic",
+     "text": "侏罗纪。超级大陆正在分裂。巨兽行走在泛滥平原上，那是陆地上有史以来最大的动物，而在林木之间，第一批鸟儿飞上了天空。"
+    },
+    {
+     "id": "Cretaceous",
+     "text": "白垩纪。花朵第一次绽放，昆虫随之而来。恐龙正处于鼎盛，海洋里满是巨兽。但在遥远的太空中，一块石头，正在坠落。"
+    },
+    {
+     "id": "Paleogene",
+     "text": "古近纪。恐龙已经消失。在随之而来的寂静中，哺乳动物崛起了：有的长得无比巨大，有的化身为鲸，重返大海，而世界先是变暖，然后又慢慢变冷。"
+    },
+    {
+     "id": "Neogene",
+     "text": "新近纪。森林让位于草原，食草动物结成庞大的兽群，遍布原野。山脉隆起，气候转凉，而猎手们，跑得越来越快。"
+    },
+    {
+     "id": "Quaternary",
+     "text": "第四纪，冰的时代。冰川一次又一次地推进、退却。猛犸象与巨兽行走在冰冻的草原上，我们所熟知的世界，渐渐成形。"
+    }
+   ]
+  },
+  {
+   "lang": "ja",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "カンブリア紀。海のなかで、生命は突然、見ること、狩ること、そして隠れることを覚えました。これから現れるほとんどすべての動物の仲間が、いま、爆発のように姿を現します。陸はまだ、むき出しの岩のままです。"
+    },
+    {
+     "id": "Ordovician",
+     "text": "オルドビス紀。海は温かく、広く、生命に満ちています。礁、ウミユリ、そして三葉虫の最初の大軍勢。けれど極には氷が集まりつつあり、この時代は、寒さのなかで終わりを迎えます。"
+    },
+    {
+     "id": "Silurian",
+     "text": "シルル紀。氷は去り、礁が戻ってきます。魚は顎を得て、ウミサソリが浅瀬で狩りをし、岸辺では最初の小さな植物が、陸へと這い上がりはじめます。"
+    },
+    {
+     "id": "Devonian",
+     "text": "デボン紀、魚の時代。鎧をまとった巨人が海を支配し、陸には最初の森がそびえ、そして一匹の大胆な魚が、水の外へと頭をもたげ、息をするのです。"
+    },
+    {
+     "id": "Carboniferous",
+     "text": "石炭紀。広大な湿地の森が世界を覆い、空気は酸素に満ちています。巨大な昆虫が木々のあいだを飛び、最初の爬虫類が、乾いた大地に卵を産みます。"
+    },
+    {
+     "id": "Permian",
+     "text": "ペルム紀。大陸はひとつに合わさり、その中心は乾いています。哺乳類の祖先が陸を支配しています。けれど大地はうごめきはじめ、この時代は、炎のなかで終わりを迎えます。"
+    },
+    {
+     "id": "Triassic",
+     "text": "三畳紀。大絶滅の灰のなかから、生命は再び歩みはじめます。陸には最初の恐竜が現れ、海には魚竜が、そして空では翼竜が翼を広げます。"
+    },
+    {
+     "id": "Jurassic",
+     "text": "ジュラ紀。超大陸が裂けはじめています。陸に生きた最も大きな動物、巨人たちが氾濫原を歩き、木々のあいだでは、最初の鳥たちが空へと飛び立ちます。"
+    },
+    {
+     "id": "Cretaceous",
+     "text": "白亜紀。初めて花が咲き、昆虫たちがそれに続きます。恐竜は繁栄の頂点にあり、海は巨人たちで満ちています。けれど遥か宇宙の彼方で、ひとつの石が、落ちてきているのです。"
+    },
+    {
+     "id": "Paleogene",
+     "text": "古第三紀。恐竜は姿を消しました。そのあとに訪れた静けさのなかで、哺乳類が台頭します。あるものは巨大になり、あるものはクジラとなって海へ帰っていきます。そして世界は暖まり、やがてゆっくりと冷えていきます。"
+    },
+    {
+     "id": "Neogene",
+     "text": "新第三紀。森は草原へと姿を変え、草を食む動物たちが大きな群れとなって広がっていきます。山々はそびえ、気候は冷え、狩る者たちは、より速くなっていきます。"
+    },
+    {
+     "id": "Quaternary",
+     "text": "第四紀、氷の時代。氷河は進み、そして退きます。何度も、何度も。マンモスや巨大な獣たちが凍てつく草原を歩き、私たちの知る世界が、形づくられていきます。"
+    }
+   ]
+  },
+  {
+   "lang": "ko",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "캄브리아기. 바다에서, 생명은 갑자기 보는 법을, 사냥하는 법을, 그리고 숨는 법을 배웠습니다. 앞으로 살아갈 거의 모든 종류의 동물이, 지금 폭발하듯 모습을 드러냅니다. 육지는 아직 헐벗은 바위뿐입니다."
+    },
+    {
+     "id": "Ordovician",
+     "text": "오르도비스기. 바다는 따뜻하고 넓으며, 생명이 그 안을 가득 채웁니다. 암초와 바다나리, 그리고 삼엽충의 첫 대군. 하지만 극지방에는 얼음이 모이고 있고, 이 시대는 추위 속에 끝날 것입니다."
+    },
+    {
+     "id": "Silurian",
+     "text": "실루리아기. 얼음은 물러가고, 암초가 돌아옵니다. 물고기는 턱을 얻고, 바다전갈은 얕은 물에서 사냥하며, 물가에서는 최초의 작은 식물들이 뭍으로 기어오르기 시작합니다."
+    },
+    {
+     "id": "Devonian",
+     "text": "데본기, 물고기의 시대. 갑옷을 두른 거인들이 바다를 지배하고, 육지에는 최초의 숲이 솟아오르며, 대담한 물고기 한 마리가 물 밖으로 고개를 들고, 숨을 쉽니다."
+    },
+    {
+     "id": "Carboniferous",
+     "text": "석탄기. 거대한 늪지 숲이 세상을 뒤덮고, 공기에는 산소가 넘칩니다. 거대한 곤충들이 나무 사이를 날고, 최초의 파충류가 마른 땅 위에 알을 낳습니다."
+    },
+    {
+     "id": "Permian",
+     "text": "페름기. 대륙들은 하나로 합쳐졌고, 그 한가운데는 메말라 있습니다. 포유류의 조상들이 땅을 지배합니다. 하지만 대지가 꿈틀거리고 있고, 이 시대는 불길 속에 끝날 것입니다."
+    },
+    {
+     "id": "Triassic",
+     "text": "트라이아스기. 대멸종의 잿더미에서, 생명이 다시 시작됩니다. 땅에는 최초의 공룡이, 바다에는 어룡이 나타나고, 하늘에서는 익룡이 날개를 폅니다."
+    },
+    {
+     "id": "Jurassic",
+     "text": "쥐라기. 초대륙이 갈라지고 있습니다. 육지에 살았던 가장 거대한 동물, 거인들이 범람원을 걷고, 나무들 사이에서는 최초의 새들이 하늘로 날아오릅니다."
+    },
+    {
+     "id": "Cretaceous",
+     "text": "백악기. 처음으로 꽃이 피어나고, 곤충들이 그 뒤를 따릅니다. 공룡은 전성기를 맞았고, 바다는 거인들로 가득합니다. 하지만 저 멀리 우주에서, 돌 하나가 떨어지고 있습니다."
+    },
+    {
+     "id": "Paleogene",
+     "text": "팔레오기. 공룡은 사라졌습니다. 그 뒤에 찾아온 고요 속에서, 포유류가 일어섭니다. 어떤 것은 거대해지고, 어떤 것은 고래가 되어 바다로 돌아가며, 세상은 따뜻해졌다가, 천천히 식어 갑니다."
+    },
+    {
+     "id": "Neogene",
+     "text": "네오기. 숲은 초원에 자리를 내주고, 풀을 뜯는 동물들이 큰 무리를 이루어 그 위로 퍼져 나갑니다. 산맥이 솟고, 기후는 서늘해지며, 사냥꾼들은 더욱 빨라집니다."
+    },
+    {
+     "id": "Quaternary",
+     "text": "제4기, 얼음의 시대. 빙하가 밀려왔다 물러가기를, 몇 번이고 되풀이합니다. 매머드와 거대한 짐승들이 얼어붙은 초원을 걷고, 우리가 아는 세상이 모습을 갖추어 갑니다."
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "Le Cambrien. Dans les mers, la vie a soudain appris à voir, à chasser et à se cacher. Presque toutes les formes d'animaux qui vivront un jour apparaissent maintenant, dans une explosion de formes. La terre n'est encore que roche nue."
+    },
+    {
+     "id": "Ordovician",
+     "text": "L'Ordovicien. Les mers sont chaudes et vastes, et la vie les emplit : récifs, lis de mer, et les premières grandes armées de trilobites. Mais la glace s'amasse au pôle, et l'ère s'achèvera dans le froid."
+    },
+    {
+     "id": "Silurian",
+     "text": "Le Silurien. La glace s'est retirée, et les récifs reviennent. Les poissons acquièrent des mâchoires, les scorpions de mer chassent dans les eaux peu profondes, et sur le rivage, les premières petites plantes commencent à gagner la terre ferme."
+    },
+    {
+     "id": "Devonian",
+     "text": "Le Dévonien, l'âge des poissons. Des géants cuirassés règnent sur les mers, les premières forêts s'élèvent sur la terre, et un poisson audacieux sort la tête de l'eau, et respire."
+    },
+    {
+     "id": "Carboniferous",
+     "text": "Le Carbonifère. De grandes forêts marécageuses couvrent le monde, et l'air est riche en oxygène. Des insectes géants volent entre les arbres, et les premiers reptiles pondent leurs œufs sur la terre ferme."
+    },
+    {
+     "id": "Permian",
+     "text": "Le Permien. Les continents se sont unis en un seul, et son cœur est aride. Les ancêtres des mammifères règnent sur la terre. Mais la Terre s'agite, et cette ère s'achèvera dans le feu."
+    },
+    {
+     "id": "Triassic",
+     "text": "Le Trias. Des cendres de la grande extinction, la vie renaît. Sur terre apparaissent les premiers dinosaures, dans les mers les ichthyosaures, et dans le ciel, les ptérosaures prennent leur envol."
+    },
+    {
+     "id": "Jurassic",
+     "text": "Le Jurassique. Le supercontinent se morcelle. Des géants arpentent les plaines inondables, les plus grands animaux ayant jamais vécu sur terre, et parmi les arbres, les premiers oiseaux prennent leur envol."
+    },
+    {
+     "id": "Cretaceous",
+     "text": "Le Crétacé. Les fleurs s'épanouissent pour la première fois, et les insectes suivent. Les dinosaures sont à leur apogée, les mers regorgent de géants. Mais loin dans l'espace, une pierre est en train de tomber."
+    },
+    {
+     "id": "Paleogene",
+     "text": "Le Paléogène. Les dinosaures ont disparu. Dans le calme qui suit, les mammifères s'élèvent : certains deviennent immenses, d'autres retournent à la mer sous la forme de baleines, et le monde se réchauffe, puis se refroidit lentement."
+    },
+    {
+     "id": "Neogene",
+     "text": "Le Néogène. Les forêts cèdent la place aux prairies, et les herbivores s'y répandent en grands troupeaux. Les montagnes s'élèvent, le climat se refroidit, et les chasseurs deviennent plus rapides."
+    },
+    {
+     "id": "Quaternary",
+     "text": "Le Quaternaire, l'âge de la glace. Les glaciers avancent et reculent, encore et encore. Mammouths et bêtes géantes arpentent les steppes gelées, et le monde tel que nous le connaissons prend forme."
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "Il Cambriano. Nei mari, la vita ha improvvisamente imparato a vedere, a cacciare e a nascondersi. Quasi ogni tipo di animale che mai vivrà compare ora, in un'esplosione di forme. La terra è ancora nuda roccia."
+    },
+    {
+     "id": "Ordovician",
+     "text": "L'Ordoviciano. I mari sono caldi e vasti, e la vita li riempie: barriere, gigli di mare, e i primi grandi eserciti di trilobiti. Ma il ghiaccio si sta raccogliendo al polo, e l'era finirà nel freddo."
+    },
+    {
+     "id": "Silurian",
+     "text": "Il Siluriano. Il ghiaccio se n'è andato, e le barriere ritornano. I pesci sviluppano le mascelle, gli scorpioni di mare cacciano nelle acque basse, e sulla riva le prime piccole piante cominciano a farsi strada sulla terraferma."
+    },
+    {
+     "id": "Devonian",
+     "text": "Il Devoniano, l'era dei pesci. Giganti corazzati dominano i mari, le prime foreste si innalzano sulla terra, e un pesce audace solleva la testa fuori dall'acqua, e respira."
+    },
+    {
+     "id": "Carboniferous",
+     "text": "Il Carbonifero. Grandi foreste paludose coprono il mondo, e l'aria è ricca di ossigeno. Insetti giganti volano tra gli alberi, e i primi rettili depongono le uova sulla terraferma."
+    },
+    {
+     "id": "Permian",
+     "text": "Il Permiano. I continenti si sono uniti in uno solo, e il suo cuore è arido. Gli antenati dei mammiferi dominano la terra. Ma la Terra si agita, e quest'era finirà nel fuoco."
+    },
+    {
+     "id": "Triassic",
+     "text": "Il Triassico. Dalle ceneri della grande estinzione, la vita ricomincia. Sulla terra compaiono i primi dinosauri, nei mari gli ittiosauri, e nel cielo gli pterosauri spiccano il volo."
+    },
+    {
+     "id": "Jurassic",
+     "text": "Il Giurassico. Il supercontinente si sta spezzando. Giganti camminano nelle pianure alluvionali, i più grandi animali mai vissuti sulla terra, e tra gli alberi i primi uccelli prendono il volo."
+    },
+    {
+     "id": "Cretaceous",
+     "text": "Il Cretaceo. I fiori sbocciano per la prima volta, e gli insetti li seguono. I dinosauri sono al loro apice, i mari sono pieni di giganti. Ma lontano, nello spazio, una pietra sta cadendo."
+    },
+    {
+     "id": "Paleogene",
+     "text": "Il Paleogene. I dinosauri sono scomparsi. Nella quiete che segue, i mammiferi si affermano: alcuni diventano enormi, altri tornano al mare come balene, e il mondo si riscalda, poi lentamente si raffredda."
+    },
+    {
+     "id": "Neogene",
+     "text": "Il Neogene. Le foreste lasciano il posto alle praterie, e gli erbivori vi si diffondono in grandi mandrie. Le montagne si innalzano, il clima si raffredda, e i cacciatori diventano più veloci."
+    },
+    {
+     "id": "Quaternary",
+     "text": "Il Quaternario, l'era del ghiaccio. I ghiacciai avanzano e si ritirano, ancora e ancora. Mammut e bestie gigantesche percorrono le steppe gelate, e il mondo che conosciamo prende forma."
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "El Cámbrico. En los mares, la vida ha aprendido de pronto a ver, a cazar y a esconderse. Casi todos los tipos de animales que llegarán a existir aparecen ahora, en una explosión de formas. La tierra es aún roca desnuda."
+    },
+    {
+     "id": "Ordovician",
+     "text": "El Ordovícico. Los mares son cálidos y extensos, y la vida los llena: arrecifes, lirios de mar, y los primeros grandes ejércitos de trilobites. Pero el hielo se acumula en el polo, y la era terminará en el frío."
+    },
+    {
+     "id": "Silurian",
+     "text": "El Silúrico. El hielo se ha ido, y los arrecifes regresan. Los peces desarrollan mandíbulas, los escorpiones marinos cazan en los bajíos, y en la orilla las primeras plantas pequeñas empiezan a abrirse paso en tierra firme."
+    },
+    {
+     "id": "Devonian",
+     "text": "El Devónico, la era de los peces. Gigantes acorazados dominan los mares, los primeros bosques se alzan en tierra firme, y un pez audaz saca la cabeza del agua, y respira."
+    },
+    {
+     "id": "Carboniferous",
+     "text": "El Carbonífero. Grandes bosques pantanosos cubren el mundo, y el aire es rico en oxígeno. Insectos gigantes vuelan entre los árboles, y los primeros reptiles ponen sus huevos en tierra seca."
+    },
+    {
+     "id": "Permian",
+     "text": "El Pérmico. Los continentes se han unido en uno solo, y su corazón es árido. Los antepasados de los mamíferos dominan la tierra. Pero el planeta se agita, y esta era terminará en fuego."
+    },
+    {
+     "id": "Triassic",
+     "text": "El Triásico. De las cenizas de la gran mortandad, la vida vuelve a empezar. En tierra aparecen los primeros dinosaurios, en los mares los ictiosaurios, y en el cielo los pterosaurios alzan el vuelo."
+    },
+    {
+     "id": "Jurassic",
+     "text": "El Jurásico. El supercontinente se está fragmentando. Gigantes recorren las llanuras aluviales, los mayores animales que han vivido jamás en tierra, y entre los árboles, las primeras aves emprenden el vuelo."
+    },
+    {
+     "id": "Cretaceous",
+     "text": "El Cretácico. Las flores se abren por primera vez, y los insectos las siguen. Los dinosaurios están en su apogeo, los mares están llenos de gigantes. Pero, muy lejos en el espacio, una roca está cayendo."
+    },
+    {
+     "id": "Paleogene",
+     "text": "El Paleógeno. Los dinosaurios han desaparecido. En la calma que sigue, los mamíferos prosperan: algunos se vuelven enormes, otros regresan al mar como ballenas, y el mundo se calienta, y después se enfría lentamente."
+    },
+    {
+     "id": "Neogene",
+     "text": "El Neógeno. Los bosques dan paso a las praderas, y los herbívoros se extienden por ellas en grandes manadas. Las montañas se alzan, el clima se enfría, y los cazadores se vuelven más rápidos."
+    },
+    {
+     "id": "Quaternary",
+     "text": "El Cuaternario, la era del hielo. Los glaciares avanzan y retroceden, una y otra vez. Mamuts y bestias gigantes recorren las estepas heladas, y el mundo tal como lo conocemos toma forma."
+    }
+   ]
+  },
+  {
+   "lang": "pt",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "O Cambriano. Nos mares, a vida aprendeu de repente a ver, a caçar e a se esconder. Quase todos os tipos de animais que um dia viverão surgem agora, numa explosão de formas. A terra ainda é rocha nua."
+    },
+    {
+     "id": "Ordovician",
+     "text": "O Ordoviciano. Os mares são quentes e vastos, e a vida os preenche: recifes, lírios-do-mar e os primeiros grandes exércitos de trilobitas. Mas o gelo se acumula no polo, e esta era terminará no frio."
+    },
+    {
+     "id": "Silurian",
+     "text": "O Siluriano. O gelo se foi, e os recifes retornam. Os peixes ganham mandíbulas, escorpiões-marinhos caçam nas águas rasas, e na margem as primeiras pequenas plantas começam a avançar sobre a terra."
+    },
+    {
+     "id": "Devonian",
+     "text": "O Devoniano, a era dos peixes. Gigantes encouraçados dominam os mares, as primeiras florestas se erguem em terra, e um peixe ousado ergue a cabeça para fora da água, e respira."
+    },
+    {
+     "id": "Carboniferous",
+     "text": "O Carbonífero. Grandes florestas pantanosas cobrem o mundo, e o ar é rico em oxigênio. Insetos gigantes voam entre as árvores, e os primeiros répteis põem seus ovos em terra firme."
+    },
+    {
+     "id": "Permian",
+     "text": "O Permiano. Os continentes se uniram em um só, e seu coração é seco. Os ancestrais dos mamíferos dominam a terra. Mas o planeta se agita, e esta era terminará em fogo."
+    },
+    {
+     "id": "Triassic",
+     "text": "O Triássico. Das cinzas da grande extinção, a vida recomeça. Em terra surgem os primeiros dinossauros, nos mares os ictiossauros, e no céu os pterossauros levantam voo."
+    },
+    {
+     "id": "Jurassic",
+     "text": "O Jurássico. O supercontinente está se partindo. Gigantes caminham pelas planícies alagadas, os maiores animais que já viveram em terra, e entre as árvores, as primeiras aves alçam voo."
+    },
+    {
+     "id": "Cretaceous",
+     "text": "O Cretáceo. As flores desabrocham pela primeira vez, e os insetos as seguem. Os dinossauros estão no auge, os mares estão cheios de gigantes. Mas lá longe, no espaço, uma pedra está caindo."
+    },
+    {
+     "id": "Paleogene",
+     "text": "O Paleogeno. Os dinossauros se foram. No silêncio que se segue, os mamíferos ascendem: alguns ficam enormes, outros voltam ao mar como baleias, e o mundo se aquece, depois esfria lentamente."
+    },
+    {
+     "id": "Neogene",
+     "text": "O Neogeno. As florestas dão lugar aos campos, e os animais pastadores se espalham por eles em grandes manadas. As montanhas se erguem, o clima esfria, e os caçadores ficam mais velozes."
+    },
+    {
+     "id": "Quaternary",
+     "text": "O Quaternário, a era do gelo. As geleiras avançam e recuam, de novo e de novo. Mamutes e feras gigantes caminham pelas estepes congeladas, e o mundo como o conhecemos toma forma."
+    }
+   ]
+  },
+  {
+   "lang": "ru",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "Кембрийский период. В морях жизнь внезапно научилась видеть, охотиться и прятаться. Почти все типы животных, которые когда-либо будут жить, появляются сейчас, во взрыве форм. Суша всё ещё голая скала."
+    },
+    {
+     "id": "Ordovician",
+     "text": "Ордовикский период. Моря тёплые и широкие, и жизнь наполняет их: рифы, морские лилии и первые великие армии трилобитов. Но у полюса копится лёд, и эта эпоха закончится холодом."
+    },
+    {
+     "id": "Silurian",
+     "text": "Силурийский период. Лёд отступил, и рифы возвращаются. У рыб появляются челюсти, ракоскорпионы охотятся на мелководье, а на берегу первые маленькие растения начинают выползать на сушу."
+    },
+    {
+     "id": "Devonian",
+     "text": "Девонский период, век рыб. Панцирные гиганты правят морями, на суше поднимаются первые леса, и одна смелая рыба поднимает голову над водой, и дышит."
+    },
+    {
+     "id": "Carboniferous",
+     "text": "Каменноугольный период. Огромные болотные леса покрывают мир, а воздух богат кислородом. Гигантские насекомые летают между деревьями, и первые рептилии откладывают яйца на сухой земле."
+    },
+    {
+     "id": "Permian",
+     "text": "Пермский период. Континенты слились в один, и сердце его сухо. Предки млекопитающих правят сушей. Но земля пробуждается, и эта эпоха закончится огнём."
+    },
+    {
+     "id": "Triassic",
+     "text": "Триасовый период. Из пепла великого вымирания жизнь начинается заново. На суше появляются первые динозавры, в морях ихтиозавры, а в небо поднимаются птерозавры."
+    },
+    {
+     "id": "Jurassic",
+     "text": "Юрский период. Суперконтинент раскалывается. Гиганты бродят по поймам, крупнейшие животные, когда-либо жившие на суше, а среди деревьев первые птицы поднимаются в воздух."
+    },
+    {
+     "id": "Cretaceous",
+     "text": "Меловой период. Впервые распускаются цветы, и за ними следуют насекомые. Динозавры на вершине могущества, моря полны гигантов. Но далеко в космосе падает камень."
+    },
+    {
+     "id": "Paleogene",
+     "text": "Палеогеновый период. Динозавров больше нет. В наступившей тишине поднимаются млекопитающие: одни становятся огромными, другие возвращаются в море китами, а мир теплеет, а затем медленно остывает."
+    },
+    {
+     "id": "Neogene",
+     "text": "Неогеновый период. Леса уступают место степям, и травоядные расходятся по ним огромными стадами. Горы растут, климат холодает, а охотники становятся быстрее."
+    },
+    {
+     "id": "Quaternary",
+     "text": "Четвертичный период, век льда. Ледники наступают и отступают, снова и снова. Мамонты и гигантские звери бродят по мёрзлым степям, и мир, каким мы его знаем, обретает форму."
+    }
+   ]
+  },
+  {
+   "lang": "de",
+   "lines": [
+    {
+     "id": "Cambrian",
+     "text": "Das Kambrium. In den Meeren hat das Leben plötzlich gelernt, zu sehen, zu jagen und sich zu verstecken. Fast jede Art von Tier, die je leben wird, erscheint jetzt, in einer Explosion der Formen. Das Land ist noch nackter Fels."
+    },
+    {
+     "id": "Ordovician",
+     "text": "Das Ordovizium. Die Meere sind warm und weit, und das Leben füllt sie: Riffe, Seelilien und die ersten großen Heere der Trilobiten. Doch am Pol sammelt sich Eis, und das Zeitalter wird in Kälte enden."
+    },
+    {
+     "id": "Silurian",
+     "text": "Das Silur. Das Eis ist verschwunden, und die Riffe kehren zurück. Fische bekommen Kiefer, Seeskorpione jagen im Flachwasser, und am Ufer beginnen die ersten kleinen Pflanzen, aufs Land zu kriechen."
+    },
+    {
+     "id": "Devonian",
+     "text": "Das Devon, das Zeitalter der Fische. Gepanzerte Riesen beherrschen die Meere, die ersten Wälder erheben sich an Land, und ein kühner Fisch hebt den Kopf aus dem Wasser, und atmet."
+    },
+    {
+     "id": "Carboniferous",
+     "text": "Das Karbon. Gewaltige Sumpfwälder bedecken die Welt, und die Luft ist reich an Sauerstoff. Riesige Insekten fliegen zwischen den Bäumen, und die ersten Reptilien legen ihre Eier auf trockenem Land."
+    },
+    {
+     "id": "Permian",
+     "text": "Das Perm. Die Kontinente haben sich zu einem einzigen vereint, und sein Herz ist trocken. Die Vorfahren der Säugetiere beherrschen das Land. Doch die Erde regt sich, und dieses Zeitalter wird im Feuer enden."
+    },
+    {
+     "id": "Triassic",
+     "text": "Die Trias. Aus der Asche des großen Sterbens beginnt das Leben von Neuem. An Land erscheinen die ersten Dinosaurier, in den Meeren die Ichthyosaurier, und am Himmel erheben sich die Flugsaurier."
+    },
+    {
+     "id": "Jurassic",
+     "text": "Der Jura. Der Superkontinent bricht auseinander. Riesen ziehen durch die Flussauen, die größten Tiere, die je an Land lebten, und zwischen den Bäumen erheben sich die ersten Vögel in die Luft."
+    },
+    {
+     "id": "Cretaceous",
+     "text": "Die Kreide. Zum ersten Mal blühen Blumen, und die Insekten folgen ihnen. Die Dinosaurier stehen auf ihrem Höhepunkt, die Meere sind voller Riesen. Doch weit draußen im All fällt ein Stein."
+    },
+    {
+     "id": "Paleogene",
+     "text": "Das Paläogen. Die Dinosaurier sind verschwunden. In der Stille, die folgt, steigen die Säugetiere auf: Manche werden riesig, manche kehren als Wale ins Meer zurück, und die Welt erwärmt sich, dann kühlt sie langsam ab."
+    },
+    {
+     "id": "Neogene",
+     "text": "Das Neogen. Die Wälder weichen dem Grasland, und die Grasfresser breiten sich in großen Herden darüber aus. Die Gebirge steigen empor, das Klima kühlt ab, und die Jäger werden schneller."
+    },
+    {
+     "id": "Quaternary",
+     "text": "Das Quartär, das Zeitalter des Eises. Die Gletscher rücken vor und weichen zurück, wieder und wieder. Mammuts und riesige Tiere ziehen über die gefrorenen Steppen, und die Welt, wie wir sie kennen, nimmt Gestalt an."
+    }
+   ]
+  }
+ ]
+}

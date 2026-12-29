@@ -17,6 +17,8 @@ namespace NaturalHistory.UI
     // Keys: Enter or Space continues.
     // Cover: the same screen over a redraw of the map within a period (HexGrid.CoverRedraw), with
     // what changed under the title (ClimateNotice), fading out by itself once it has been read.
+    // A new period (RunPeriod): the narrator's line for it in full under the title, as it is spoken
+    // (Resources/Data/period_narration.json, from tools/narration/make_period_text.py).
     public class LoadingScreen
     {
         // How the game works, a sentence each (translated in Localization/*.json). Keep these in step
@@ -272,7 +274,14 @@ namespace NaturalHistory.UI
             running = true;
             overlay.style.opacity = 1f;
             change.AddToClassList("hidden");
+            change.RemoveFromClassList("loading-narration");
             title.text = titleText ?? Loc.T(titleKey);
+            if (of != null && Narration(of.Value.ToString()) is { Length: > 0 } line)
+            {
+                change.text = line;
+                change.AddToClassList("loading-narration");
+                change.RemoveFromClassList("hidden");
+            }
             var rng = new System.Random();
             var tex = MenuArt.Next()?.Load(); // dealt from the same deck as the title screen's
             art.style.backgroundImage = tex != null ? new StyleBackground(tex) : new StyleBackground(StyleKeyword.None);
@@ -308,6 +317,24 @@ namespace NaturalHistory.UI
             overlay.AddToClassList("hidden");
             Closed?.Invoke();
             running = false;
+        }
+
+        // The narrator's line for a period (Core/Narrator speaks it, AgePanel), in the player's
+        // language, else English; null if there is none
+        [Serializable] private class NarrationFile { public System.Collections.Generic.List<NarrationLang> languages; }
+        [Serializable] private class NarrationLang { public string lang; public System.Collections.Generic.List<NarrationLine> lines; }
+        [Serializable] private class NarrationLine { public string id, text; }
+        private static NarrationFile narration;
+
+        private static string Narration(string periodId)
+        {
+            if (narration == null)
+            {
+                var asset = Resources.Load<TextAsset>("Data/period_narration");
+                narration = asset != null ? JsonUtility.FromJson<NarrationFile>(asset.text) : new NarrationFile();
+            }
+            string In(string lang) => narration.languages?.Find(l => l.lang == lang)?.lines?.Find(x => x.id == periodId)?.text;
+            return In(Loc.Current) ?? In("en");
         }
 
         // The redraw is done: what changed, Continue (or Enter / Space) or a reading time, then a fade

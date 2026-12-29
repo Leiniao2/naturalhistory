@@ -2772,6 +2772,16 @@
     margin-bottom: 22px;
 }
 
+/* the narrator's line for a new period, in full as it is spoken (LoadingScreen.RunPeriod) */
+.loading-change.loading-narration {
+    max-width: 1000px;
+    font-size: 23px;
+    -unity-font-style: italic;
+    -unity-text-align: middle-center;
+    margin-top: 0;
+    margin-bottom: 26px;
+}
+
 .loading-bar {
     width: 520px;
     height: 10px;
