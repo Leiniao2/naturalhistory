@@ -35761,10 +35761,6 @@
    "v": "뱀 없는 땅"
   },
   {
-   "k": "On land: 50% less harm from poison and infection.",
-   "v": "육지에서: 독과 감염 피해 −50%."
-  },
-  {
    "k": "Iapetus Realm",
    "v": "이아페투스구"
   },
@@ -39983,10 +39979,6 @@
   {
    "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
    "v": "매 턴 +1 EP, 새 시대가 시작될 때마다 +40 EP (EP는 다른 보상처럼 시대와 함께 늘어남)."
-  },
-  {
-   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
-   "v": "화산, 지열 지대, 열수구 위나 그 옆에서: 공격 +20%, 받는 피해 −20%."
   },
   {
    "k": "Stone Forest",
@@ -46529,18 +46521,6 @@
    "v": "작은 섬(12칸 이하)에서는 진화에 EP가 들지 않는다."
   },
   {
-   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
-   "v": "평균 수온 12 °C 미만의 물에서: 굶주림으로 잃는 HP −40%, 휴식 시 최대 HP의 10% 추가 회복."
-  },
-  {
-   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "깊은 해저에서: 받는 피해 −15%, 휴식 시 최대 HP의 10% 추가 회복."
-  },
-  {
-   "k": "Every group heals 50% HP when a new period begins.",
-   "v": "새 시대가 시작될 때 모든 무리가 HP를 50% 회복한다."
-  },
-  {
    "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
    "v": "내 무리 하나가 다른 플레이어의 영토(있는 칸이나 옆 칸)에 하나 닿을 때마다 턴마다 +1 EP, 상한 없음(EP는 다른 보상처럼 시대에 따라 늘어난다)."
   },
@@ -46555,14 +46535,6 @@
   {
    "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
    "v": "호수와 호수 바닥에서: EP 유지비 없음, 공격 +20%."
-  },
-  {
-   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "평균 기온 5–20 °C의 육지에서: 받는 피해 −10%, 휴식 시 최대 HP의 10% 추가 회복."
-  },
-  {
-   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "평균 수온 22 °C 이상의 바다에서: 받는 피해 −10%, 휴식 시 최대 HP의 10% 추가 회복."
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
@@ -48043,6 +48015,50 @@
   {
    "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
    "v": "의태는 세 가지다: 은폐 의태는 동물을 잔가지나 돌처럼 보이게 하고, 베이츠 의태와 뮐러 의태를 하는 동물은 경고색을 두른다: 통째로 삼켜지지 않는다."
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
+   "v": "화산, 지열 지대, 열수구 위나 그 옆에서: EP 유지비 없음, 받는 피해 −20%."
+  },
+  {
+   "k": "At the start of each new period: 3 random species of the period just ended join you for free.",
+   "v": "새 시대가 시작될 때마다: 직전 시대의 종 3종이 무작위로 무료 합류한다."
+  },
+  {
+   "k": "On the deep seabed: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "심해저에서: EP 유지비 없음, 한 턴 휴식하면 HP가 모두 회복된다."
+  },
+  {
+   "k": "In forests: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "숲에서: EP 유지비 없음, 한 턴 휴식하면 HP가 모두 회복된다."
+  },
+  {
+   "k": "On tiles above 20 °C: +50% attack and defense; below 10 °C: −50% attack and defense.",
+   "v": "20 °C를 넘는 칸에서: 공격과 방어 +50%. 10 °C 미만에서는: 공격과 방어 −50%."
+  },
+  {
+   "k": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
+   "v": "10 °C 미만인 칸에서: 공격과 방어 +50%. 20 °C를 넘으면: 공격과 방어 −50%."
+  },
+  {
+   "k": "Each Function or Behavior you switch off that a species had is replaced by a random one of the same kind, free (once per item).",
+   "v": "종이 가진 기능이나 행동을 끌 때마다, 같은 종류 하나를 무작위로 무료로 얻는다(항목마다 한 번)."
+  },
+  {
+   "k": "{0}% more damage taken",
+   "v": "받는 피해 {0}% 증가"
+  },
+  {
+   "k": "Attacks {0}% weaker",
+   "v": "공격이 {0}% 약해짐"
+  },
+  {
+   "k": "{0}: {1} join you",
+   "v": "{0}: {1}이(가) 합류했다"
+  },
+  {
+   "k": "Gained with {0}",
+   "v": "{0}(으)로 얻음"
   }
  ]
 }

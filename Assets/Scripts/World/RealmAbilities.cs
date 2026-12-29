@@ -26,12 +26,15 @@ namespace NaturalHistory.World
     //    Flat amounts are Ediacaran EP, grown with the periods like every reward (EpCosts).
     //  - rules of their own: Halts (wallace_line: MoveRange, ColonyGroup.MoveAlong), AcrossWater
     //    (rafting: EvolutionManager.ReproduceCells), vast_heartland (TerritoryManager), relict_ark
-    //    (species of earlier periods: no upkeep, free evolving, no Reappear: Relict), healing at a new period (extinction_survivors),
+    //    (species of earlier periods: no upkeep, free evolving, no Reappear: Relict), species of the
+    //    period just ended given at the start of a new one (extinction_survivors: SurvivorsArrive),
+    //    long_isolation (an item switched off made good: SwitchedOff, EvolutionManager.SetOff),
     //    closing_jaws (harm at the start of a turn: OnTurnBegin),
     //    holarctic (young born at any habitat center: EvolutionManager.ReproduceCells, AtCenters),
     //    bone_wars (another player's group wiped out may join you instead: WinsOver, Combat),
-    //    canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers (no upkeep on and next to its
-    //    habitat centers, in polar seas, on dry land, on rivers: UpkeepFree, Progression.Upkeep),
+    //    canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers, siberian_traps, mistaken_point,
+    //    temperate_woodland (no upkeep on and next to its habitat centers, in polar seas, on dry land,
+    //    on rivers, by volcanoes and vents, on the deep seabed, in forests: UpkeepFree, Progression.Upkeep),
     //    amazon_rivers' actions on a turn begun on a river (StartMoves, ColonyGroup.BeginTurn),
     //    rhynie_chert (a species' further evolutions in a turn free: FreeRadiation, EvolutionManager),
     //    opportunist (moving on after an attack: MovesAfterAttack, ColonyGroup.SpendAttack).
@@ -53,12 +56,13 @@ namespace NaturalHistory.World
                             IceFortress = "ice_fortress", RedBeds = "red_beds_of_perm", AmazonRivers = "amazon_rivers",
                             Radiation = "rhynie_chert", BurgessShale = "burgess_shale", RelictArk = "relict_ark",
                             WegenersMap = "wegeners_map", IapetusSuture = "iapetus_suture", Messinian = "messinian_crisis",
-                            Lazarus = "lazarus_taxa", Interchange = "great_interchange", MammothSteppe = "mammoth_steppe", IslandRadiation = "island_radiation", OldRedSandstone = "old_red_sandstone";
+                            Lazarus = "lazarus_taxa", Interchange = "great_interchange", Survivors = "extinction_survivors", LongIsolation = "long_isolation",
+                            SiberianTraps = "siberian_traps", MistakenPoint = "mistaken_point", TemperateWoodland = "temperate_woodland", MammothSteppe = "mammoth_steppe", IslandRadiation = "island_radiation", OldRedSandstone = "old_red_sandstone";
         private static readonly HashSet<string> OneOfAKind = new() { AheadOfTime, KeepBuilders, RandomTraits, Tame, OthersReappear, FreeActions,
             FedAround, FreePassage, SpeciesFinds, GroundFinds, CalvingSeason, NoDisasters, Exchange, DoubleWorks,
             EasyWonders, MoreSpecies, PeriodDash, SightAhead, CounterQuarter, DisasterForms, FedAfar, HalfUpkeep,
             WinOver, CoreUpkeepFree, HitAndRun, RichWonders, EarlyLand, EarlySky, AmberPast, Radiation, RelictArk,
-            Messinian, Lazarus, Interchange };
+            Messinian, Lazarus, Interchange, Survivors, LongIsolation };
         public static bool Has(Player player, string id) => Share(player, id) > 0f;
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
@@ -129,17 +133,16 @@ namespace NaturalHistory.World
                 // Oceanian
                 // (island_radiation: IslandEvolving, EvolutionManager)
                 // Antarctic
-                case "southern_ocean_upwelling": if (land || Temperature(cell) >= 12f) return false;
-                                             e.starveResist += 0.4f * s; e.heal += 0.1f * s; return true;
+                case "southern_ocean_upwelling": return ByTemperature(e, Temperature(cell) < 10f, Temperature(cell) > 20f, s); // stronger in the cold, weaker in the warm
                 case IceFortress:            if (g.Layer == MapLayer.Sky || !PolarSea(cell)) return false; // (and no upkeep there: UpkeepFree)
                                              e.guard += DefenseGuard(0.25f * s); return true;
                 // (Laurentia: canadian_shield, UpkeepFree)
                 // Avalonia
-                case "mistaken_point":       if (land || cell.Under != UnderKind.DeepSeabed) return false;
-                                             e.guard += 0.15f * s; e.heal += 0.1f * s; return true;
+                case MistakenPoint:          if (!OnDeepSeabed(g, cell)) return false; // (and no upkeep there: UpkeepFree)
+                                             e.restoreAt.Add(nameof(UnderKind.DeepSeabed)); return true; // a turn's rest heals it to full (ColonyGroup.Stats)
                 // Siberia
-                case "siberian_traps":       if (!Hot(cell) && !Neighbors(cell).Any(Hot)) return false;
-                                             e.attackBoost += 0.2f * s; e.guard += 0.2f * s; return true;
+                case SiberianTraps:          if (!HotAround(cell)) return false; // (and no upkeep there: UpkeepFree)
+                                             e.guard += 0.2f * s; return true;
                 // Cathaysia
                 // stone_forest: land animals (not fliers) go down into the caves under karst, and it is no
                 // hardship for them there (Niches.In, TerrainStress); nowhere else
@@ -157,11 +160,10 @@ namespace NaturalHistory.World
                 case "recovery_pioneers":    if (!Recovering) return false;
                                              e.freeBreed = true; e.freeEvolve = true; return true;
                 // Laurasia (holarctic: AtCenters)
-                case "temperate_woodland":   { float t = Temperature(cell); if (!land || t < 5f || t > 20f) return false; }
-                                             e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
+                case TemperateWoodland:      if (!InForest(g, cell)) return false; // (and no upkeep there: UpkeepFree)
+                                             e.restoreAt.Add(cell.Feature.ToString()); return true; // a turn's rest heals it to full (ColonyGroup.Stats)
                 // Tethys
-                case "warm_seaway":          if (!Salt(cell) || Temperature(cell) < 22f) return false;
-                                             e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
+                case "warm_seaway":          return ByTemperature(e, Temperature(cell) > 20f, Temperature(cell) < 10f, s); // stronger in the warm, weaker in the cold
                 // (messinian_crisis: Destroyed)
                 // Panthalassa
                 case "ring_of_fire":         if (!Hot(cell)) return false;
@@ -169,9 +171,7 @@ namespace NaturalHistory.World
                 // Zealandia
                 case "fragment_of_gondwana": if (RivalNear(g, RivalDistance)) return false;
                                              e.guard += 0.1f * s; e.breedCooldown += 1; return true;
-                // (relict_ark: Relict)
-                case "no_snakes":            if (!land) return false;
-                                             e.poisonResist += 0.5f * s; return true;
+                // (relict_ark: Relict; long_isolation: SwitchedOff)
                 // Iapetus
                 case "dobs_linn":            if (!Salt(cell)) return false;
                                              e.breedDiscount += 0.75f * s; return true;
@@ -228,7 +228,9 @@ namespace NaturalHistory.World
         // No EP upkeep for its groups on `cell` (where it stands, or a tile it might move to):
         // canadian_shield on its habitat centers and the tiles next to them, ice_fortress in polar
         // seas (not in the sky over them), red_beds_of_perm on dry land, amazon_rivers on rivers and
-        // mammoth_steppe on tundra (on the ground), old_red_sandstone in lakes and on lakebeds
+        // mammoth_steppe on tundra (on the ground), old_red_sandstone in lakes and on lakebeds,
+        // siberian_traps on and next to volcanoes, geothermal fields and vents, mistaken_point on the
+        // deep seabed, temperate_woodland in forests (on the ground)
         public static bool UpkeepFree(ColonyGroup g, HexCell cell = null)
         {
             var c = cell ?? g?.Cell;
@@ -236,7 +238,9 @@ namespace NaturalHistory.World
             if (Relict(g.Owner, g.Definition)) return true; // relict_ark: a species of an earlier period, anywhere
             return (Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, c)) || (Has(g.Owner, IceFortress) && g.Layer != MapLayer.Sky && PolarSea(c))
                 || (Has(g.Owner, RedBeds) && !c.IsWater && Dry(c)) || (Has(g.Owner, AmazonRivers) && OnRiver(g, c))
-                || (Has(g.Owner, MammothSteppe) && OnTundra(g, c)) || (Has(g.Owner, OldRedSandstone) && InLake(g, c));
+                || (Has(g.Owner, MammothSteppe) && OnTundra(g, c)) || (Has(g.Owner, OldRedSandstone) && InLake(g, c))
+                || (Has(g.Owner, SiberianTraps) && HotAround(c)) || (Has(g.Owner, MistakenPoint) && OnDeepSeabed(g, c))
+                || (Has(g.Owner, TemperateWoodland) && InForest(g, c));
         }
 
         // amazon_rivers, mammoth_steppe: more actions on a turn its group begins on a river, on tundra (ColonyGroup.BeginTurn)
@@ -255,6 +259,21 @@ namespace NaturalHistory.World
             g.Layer != MapLayer.Sky && c.Terrain != null && (c.Terrain.kind == TerrainKind.FreshWater || c.Under == UnderKind.Lakebed);
         // on the ground of tundra, not in the sky over it or under it in the ground
         private static bool OnTundra(ColonyGroup g, HexCell c) => g.Layer == MapLayer.Surface && c.Terrain != null && c.Terrain.kind == TerrainKind.Tundra;
+        // on the deep seabed itself, not in the water over it
+        private static bool OnDeepSeabed(ColonyGroup g, HexCell c) => g.Layer == MapLayer.Under && c.IsWater && c.Under == UnderKind.DeepSeabed;
+        // on the ground of a forest (broadleaf, conifer or jungle), not in the sky over it or under it in the ground
+        private static bool InForest(ColonyGroup g, HexCell c) =>
+            g.Layer == MapLayer.Surface && c.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle;
+
+        // warm_seaway, southern_ocean_upwelling: attack and defense TemperatureShare stronger where the
+        // tile's temperature suits the realm, as much weaker where it doesn't (nothing in between)
+        private const float TemperatureShare = 0.5f;
+        private static bool ByTemperature(TraitEffects e, bool suits, bool against, float s)
+        {
+            if (!suits && !against) return false;
+            float more = (suits ? TemperatureShare : -TemperatureShare) * s;
+            e.attackBoost += more; e.guard += DefenseGuard(more); return true;
+        }
 
         // rhynie_chert: once a player's species has evolved this turn, its further evolutions that
         // turn cost no EP (EvolutionManager.EvolveCostFor). Kept with the milestones, so a save keeps it.
@@ -303,6 +322,58 @@ namespace NaturalHistory.World
         }
         private static string LazarusKey(Player player) => $"#lazarus:{player.Index}@{EpCosts.Period}";
 
+        // extinction_survivors: on the first turn of each period after the one the game began in,
+        // SurvivorPicks species that lived in the period just ended, at random, join the player for
+        // nothing, each as one group on or near one of their habitat centers (EvolutionManager.BringBack:
+        // as many as they have room and tiles for). Kept with the milestones, so it comes once a period.
+        public const int SurvivorPicks = 3;
+        private static void SurvivorsArrive(IEnumerable<Player> players, ProgressionManager progression)
+        {
+            var ages = AgeManager.Instance;
+            var evolution = EvolutionManager.Instance;
+            if (ages == null || evolution == null || ages.CurrentAge <= GameOptions.StartAge || GameDataLoader.Species == null) return;
+            foreach (var p in players)
+            {
+                if (!Has(p, Survivors) || !progression.FirstTime($"#survivors:{p.Index}@{EpCosts.Period}")) continue;
+                var owned = new HashSet<string>(evolution.CopiesOf(p).Select(c => c.species));
+                var pool = GameDataLoader.Species.Where(d => d != null && d.playable && !owned.Contains(d.id) && OfLastPeriod(d) && SpeciesColonies.HasModel(d)).ToList();
+                var rng = new System.Random((HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0) ^ (p.Index * 7919) ^ (EpCosts.Period * 104729));
+                var got = new List<string>();
+                while (got.Count < SurvivorPicks && pool.Count > 0)
+                {
+                    int i = rng.Next(pool.Count);
+                    var def = pool[i];
+                    pool.RemoveAt(i);
+                    if (evolution.BringBack(p, def)) got.Add(Loc.T(def.commonName));
+                }
+                if (got.Count > 0 && p.IsHuman)
+                    progression.Notify(Loc.F("{0}: {1} join you", Loc.T(NameOf(p, Survivors)), string.Join(Loc.T(", "), got)));
+            }
+        }
+
+        // Lived in the period before the current one
+        private static bool OfLastPeriod(SpeciesDefinition def)
+        {
+            var ages = AgeManager.Instance;
+            if (def == null || ages == null || !System.Enum.TryParse(def.firstAge, true, out GeologicalAge first)) return false;
+            int last = System.Enum.TryParse(def.lastAge, true, out GeologicalAge l) ? (int)l : int.MaxValue;
+            int before = (int)ages.CurrentAge - 1;
+            return (int)first <= before && last >= before;
+        }
+
+        // long_isolation: a Function or Behavior the player switches off that the species had
+        // (EvolutionManager.SetOff) is made good with one of the same kind it can have now, at
+        // random, free; once for each item of each species, so switching it on and off again
+        // brings nothing more (kept with the milestones, so a save keeps it)
+        public static void SwitchedOff(Player player, string speciesId, string id, bool isFunction)
+        {
+            var progression = ProgressionManager.Instance;
+            if (progression == null || !Has(player, LongIsolation)) return;
+            string key = $"#isolation:{player.Index}:{speciesId}:{(isFunction ? "f" : "b")}:{id}";
+            if (!progression.FirstTime(key)) return;
+            GiveRandomItems(player, speciesId, isFunction ? 1 : 0, isFunction ? 0 : 1, 0, Loc.T(NameOf(player, LongIsolation)));
+        }
+
         // ---------- Places ----------
 
         private static float Temperature(HexCell cell) => ClimateSystem.Instance != null ? ClimateSystem.Instance.Get(cell).TemperatureC : 14f;
@@ -320,6 +391,8 @@ namespace NaturalHistory.World
         // volcanoes and geothermal fields on land, seamounts, vents and geothermal fields under the sea
         private static bool Hot(HexCell cell) =>
             cell.Feature is TerrainFeature.Volcano or TerrainFeature.Geothermal || cell.UnderFeature is UnderFeature.Volcano or UnderFeature.Vents or UnderFeature.Geothermal;
+        // ... or next to one (siberian_traps)
+        private static bool HotAround(HexCell cell) => Hot(cell) || Neighbors(cell).Any(Hot);
 
         private static IEnumerable<HexCell> Neighbors(HexCell cell) =>
             HexGrid.Instance != null ? HexGrid.Instance.GetNeighbors(cell).Where(n => n != null && n.Terrain != null) : Enumerable.Empty<HexCell>();
@@ -531,7 +604,7 @@ namespace NaturalHistory.World
             return tiles.ToDictionary(kv => kv.Key, kv => (kv.Value, touching[kv.Key].Count));
         }
 
-        // A new period: drifter's EP, extinction_survivors' healing
+        // A new period: drifter's EP
         private static void OnNewPeriod(GeologicalAge from, GeologicalAge to)
         {
             var players = PlayerManager.Instance != null ? PlayerManager.Instance.Players : null;
@@ -540,27 +613,6 @@ namespace NaturalHistory.World
             {
                 float drift = Share(p, "drifter");
                 if (drift > 0f) Give(p, EpCosts.Of(Mathf.RoundToInt(DriftReward * drift)), "drifter");
-                float heal = 0.5f * Share(p, "extinction_survivors");
-                if (heal > 0f) HealAll(p, heal);
-            }
-        }
-
-        // Every group of the player heals `share` of its HP: on the map, or, while the map's groups
-        // are being rebuilt, in the state it comes back with (ColonyGroup.RestoreCombat keeps it to its maximum)
-        private static void HealAll(Player player, float share)
-        {
-            var evolution = EvolutionManager.Instance;
-            var colonies = SpeciesColonies.Instance;
-            if (evolution == null || colonies == null) return;
-            foreach (var copy in evolution.CopiesOf(player))
-            {
-                var g = copy.group;
-                if (g != null && colonies.Groups.Contains(g)) g.Hp = Mathf.Min(g.MaxHp, g.Hp + g.Gain(share * g.MaxHp));
-                else if (copy.combat != null)
-                {
-                    var def = GameDataLoader.GetSpecies(copy.species);
-                    copy.combat.hp += Combat.Whole(share * (CombatStats.Of(def).hp + TraitBonuses.For(def, player).hp));
-                }
             }
         }
 
@@ -576,6 +628,7 @@ namespace NaturalHistory.World
             if (players == null || colonies == null || progression == null || territory == null || SpeciesColonies.SafariMode) return;
             ClosingJaws(colonies, territory);
             Exchanges(players, colonies, territory, progression);
+            SurvivorsArrive(players, progression);
             foreach (var p in players)
             {
                 if (p.IsHuman) continue;
@@ -726,8 +779,9 @@ namespace NaturalHistory.World
             var got = new List<string>();
             bool Take(bool function)
             {
-                var pool = function ? Discoveries.Available(progression.Morphology, def, traits.functions, true).ToList()
-                                    : Discoveries.Available(progression.Ethology, def, traits.behaviors, false).ToList();
+                var pool = (function ? Discoveries.Available(progression.Morphology, def, traits.functions, true)
+                                     : Discoveries.Available(progression.Ethology, def, traits.behaviors, false))
+                           .Where(n => !traits.Off(function).Contains(n.id)).ToList(); // none the player has switched off
                 if (pool.Count == 0) return false;
                 var n = pool[rng.Next(pool.Count)];
                 (function ? traits.functions : traits.behaviors).Add(n.id);
@@ -738,7 +792,7 @@ namespace NaturalHistory.World
             for (int i = 0; i < behaviors; i++) Take(false);
             for (int i = 0; i < either; i++) { bool f = rng.Next(2) == 0; if (!Take(f)) Take(!f); }
             if (got.Count == 0) return;
-            progression.ItemsAcquired(); // the species' items are everyone's (EvolutionManager.TraitsOf): its groups' effects change
+            progression.ItemsAcquired(); // the player's items of the species (EvolutionManager.TraitsOf): its groups' effects change
             if (!player.IsHuman) return;
             progression.AddPoints(0);
             if (announce) progression.Notify(Loc.F("{0}: your {1} gains {2}", source, Loc.T(def.commonName), string.Join(", ", got)));

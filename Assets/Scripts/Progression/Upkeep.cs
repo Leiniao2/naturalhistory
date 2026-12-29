@@ -28,19 +28,19 @@ namespace NaturalHistory.Progression
     {
         public const float PerItem = 1f / 3f;
 
-        // The items `def` has (switched-off ones aside)
-        public static int Items(SpeciesDefinition def)
+        // The items `def` has (switched-off ones aside): `owner`'s (each player has their own), the human's if null
+        public static int Items(SpeciesDefinition def, Player owner = null)
         {
             var evolution = EvolutionManager.Instance;
-            return def == null || evolution == null ? 0 : evolution.TraitsOf(def.id)?.Count ?? 0;
+            return def == null || evolution == null ? 0 : evolution.TraitsOf(owner?.Index ?? -1, def.id)?.Count ?? 0;
         }
 
-        // EP a turn for a group of `def`
+        // EP a turn for a group of `def` (the human's)
         public static float Exact(SpeciesDefinition def) => Items(def) * PerItem;
         // ... owned by `owner`: halved with polar_night (RealmAbilities.HalfUpkeep)
         public static float Exact(SpeciesDefinition def, Player owner)
         {
-            float ep = Exact(def);
+            float ep = Items(def, owner) * PerItem;
             return RealmAbilities.Has(owner, RealmAbilities.HalfUpkeep) ? ep / 2f : ep;
         }
         // halved in the sky or underground with pterosaur_colony or burrow_town (World/WonderRewards)

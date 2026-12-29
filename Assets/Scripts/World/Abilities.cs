@@ -57,7 +57,9 @@ namespace NaturalHistory.World
     //                               to it is eaten there, once a turn (Combat.Trapped, ColonyGroup.MoveAlong)
     //  thanatosis                   plays dead: the first predator to go for it in a turn gives up
     // Some need a Function or Behavior first: a player's groups use them only once their species has
-    // acquired it (unless the species can't acquire it at all); wild groups always have them.
+    // acquired it (unless the species can't acquire it at all); wild groups always have them. And
+    // the other way round: a player's species that acquires an ability's item has that ability too,
+    // even if its real counterpart hasn't (Gained): venom glands make any animal venomous.
     public static class Abilities
     {
         public const string Venom = "venom", StingingCells = "stinging_cells", Poisonous = "poisonous",
@@ -111,13 +113,41 @@ namespace NaturalHistory.World
             return list;
         }
 
+        // The group's abilities (unlocked or not): its species' own, and for a player's group the
+        // ones its player's items of the species give it besides (Gained)
+        public static IReadOnlyList<AbilityDefinition> Of(ColonyGroup g)
+        {
+            if (g?.Definition == null) return Array.Empty<AbilityDefinition>();
+            var own = Of(g.Definition);
+            if (g.Owner == null) return own;
+            var gained = Gained(g.Definition, g.Owner.Index);
+            return gained.Count == 0 ? own : own.Concat(gained).ToList();
+        }
+
+        // The abilities `player`'s items of `def` give it that its species hasn't by nature: each
+        // one whose unlocking Function or Behavior they have acquired (player: -1 the human's)
+        private static readonly Dictionary<(int player, string species), (int version, List<AbilityDefinition> list)> gained = new();
+        public static List<AbilityDefinition> Gained(SpeciesDefinition def, int player = -1)
+        {
+            if (def == null) return new();
+            var key = (player, def.id);
+            if (gained.TryGetValue(key, out var known) && known.version == TraitBonuses.Version) return known.list;
+            var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
+            var own = Of(def);
+            var list = traits == null ? new List<AbilityDefinition>()
+                : All.Where(a => a.NeedsUnlock && !own.Contains(a)
+                                 && (a.unlockFunctions.Any(traits.functions.Contains) || a.unlockBehaviors.Any(traits.behaviors.Contains))).ToList();
+            gained[key] = (TraitBonuses.Version, list);
+            return list;
+        }
+
         // Whether the group can use the ability now
         public static bool Has(ColonyGroup g, string id)
         {
             if (g == null || g.Definition == null) return false;
             foreach (var a in Of(g.Definition))
                 if (a.id == id) return g.Owner == null || Unlocked(g.Definition, a, g.Owner.Index);
-            return false;
+            return g.Owner != null && Gained(g.Definition, g.Owner.Index).Any(a => a.id == id);
         }
 
         // Unlocked for the players' groups of the species: it needs nothing, its species has acquired
@@ -174,19 +204,23 @@ namespace NaturalHistory.World
             Loc.T(a.description) + (string.IsNullOrEmpty(a.type) ? "" : "\n   " + DamageTypes.Brief(a.type));
 
         // The species' abilities for a card, one per line: name, what it does, and, for a player's
-        // species, what it still needs (owned: judged for the player's groups)
-        public static string Describe(SpeciesDefinition def, bool owned)
+        // species, what it still needs (owned: judged for `player`'s groups, -1 the human's), then
+        // the ones that player's items give it besides (Gained)
+        public static string Describe(SpeciesDefinition def, bool owned, int player = -1)
         {
             var list = Of(def);
-            if (list.Count == 0) return "";
+            var extra = owned ? Gained(def, player) : new List<AbilityDefinition>();
+            if (list.Count == 0 && extra.Count == 0) return "";
             var lines = new List<string>();
             foreach (var a in list)
             {
                 string line = $"• {Loc.T(a.name)}: {Text(a)}";
-                if (RequiresUnlock(def, a) && !(owned && Unlocked(def, a)))
+                if (RequiresUnlock(def, a) && !(owned && Unlocked(def, a, player)))
                     line += "\n   " + (owned ? Loc.F("Locked: needs {0}", UnlockText(a)) : Loc.F("Players need {0}", UnlockText(a)));
                 lines.Add(line);
             }
+            foreach (var a in extra)
+                lines.Add($"• {Loc.T(a.name)}: {Text(a)}\n   " + Loc.F("Gained with {0}", UnlockText(a)));
             return Loc.T("Abilities") + "\n" + string.Join("\n", lines);
         }
 

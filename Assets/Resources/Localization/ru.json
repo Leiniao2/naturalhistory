@@ -36133,10 +36133,6 @@
    "v": "Земля без змей"
   },
   {
-   "k": "On land: 50% less harm from poison and infection.",
-   "v": "На суше: на 50% меньше вреда от яда и инфекций."
-  },
-  {
    "k": "Iapetus Realm",
    "v": "Царство Япетус"
   },
@@ -40677,10 +40673,6 @@
    "v": "+1 EP каждый ход и +40 EP в начале каждого нового периода (EP растут с периодами, как и все награды)."
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
-   "v": "На вулканах, геотермальных полях и источниках или рядом с ними: +20% к атаке, на 20% меньше получаемого урона."
-  },
-  {
    "k": "Stone Forest",
    "v": "Каменный лес"
   },
@@ -43661,18 +43653,6 @@
    "v": "На маленьких островах (не больше 12 клеток) эволюция не стоит EP."
   },
   {
-   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
-   "v": "В воде со средней температурой ниже 12 °C: потеря HP от голода −40%, отдых дополнительно восстанавливает 10% макс. HP."
-  },
-  {
-   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "На глубоководном дне: получаемый урон −15%, отдых дополнительно восстанавливает 10% макс. HP."
-  },
-  {
-   "k": "Every group heals 50% HP when a new period begins.",
-   "v": "В начале каждого нового периода все группы восстанавливают 50% HP."
-  },
-  {
    "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
    "v": "+1 EP за ход за каждую вашу группу и каждого другого игрока, чьей территории она касается (на своей клетке или рядом), без ограничения (EP растут с периодом, как любая награда)."
   },
@@ -43687,14 +43667,6 @@
   {
    "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
    "v": "В озёрах и на озёрном дне: нет содержания в EP и +20% к атаке."
-  },
-  {
-   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "На суше со средней температурой 5–20 °C: получаемый урон −10%, отдых дополнительно восстанавливает 10% макс. HP."
-  },
-  {
-   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "В море со средней температурой от 22 °C: получаемый урон −10%, отдых дополнительно восстанавливает 10% макс. HP."
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
@@ -48043,6 +48015,50 @@
   {
    "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
    "v": "Три вида подражания: мимезия маскирует животное под веточку или камень; бейтсовские и мюллеровские подражатели носят предупреждающую окраску: их нельзя проглотить целиком."
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
+   "v": "На вулканах, геотермальных полях и гидротермальных источниках и рядом с ними: без содержания в EP, получаемый урон −20%."
+  },
+  {
+   "k": "At the start of each new period: 3 random species of the period just ended join you for free.",
+   "v": "В начале каждого нового периода: 3 случайных вида только что закончившегося периода бесплатно присоединяются к вам."
+  },
+  {
+   "k": "On the deep seabed: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "На абиссали: без содержания в EP, а ход отдыха полностью восстанавливает HP."
+  },
+  {
+   "k": "In forests: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "В лесах: без содержания в EP, а ход отдыха полностью восстанавливает HP."
+  },
+  {
+   "k": "On tiles above 20 °C: +50% attack and defense; below 10 °C: −50% attack and defense.",
+   "v": "На клетках выше 20 °C: атака и защита +50%; ниже 10 °C: атака и защита −50%."
+  },
+  {
+   "k": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
+   "v": "На клетках ниже 10 °C: атака и защита +50%; выше 20 °C: атака и защита −50%."
+  },
+  {
+   "k": "Each Function or Behavior you switch off that a species had is replaced by a random one of the same kind, free (once per item).",
+   "v": "За каждую Функцию или Поведение вида, которые вы отключаете, он бесплатно получает случайную другую того же рода (один раз за пункт)."
+  },
+  {
+   "k": "{0}% more damage taken",
+   "v": "Получаемый урон +{0}%"
+  },
+  {
+   "k": "Attacks {0}% weaker",
+   "v": "Атакует на {0}% слабее"
+  },
+  {
+   "k": "{0}: {1} join you",
+   "v": "{0}: к вам присоединяются {1}"
+  },
+  {
+   "k": "Gained with {0}",
+   "v": "Получено благодаря: {0}"
   }
  ]
 }

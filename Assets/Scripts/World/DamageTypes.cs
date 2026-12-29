@@ -97,11 +97,16 @@ namespace NaturalHistory.World
             return list;
         }
 
-        // The group's defense types now: an ability's only once its players' group has it
+        // The group's defense types now: an ability's only once its players' group has it, and the
+        // ones of the abilities its player's items give it besides (Abilities.Gained)
         public static List<DamageTypeDefinition> DefensesOf(ColonyGroup g)
         {
             if (g?.Definition == null) return new();
-            return DefensesOf(g.Definition).Where(d => ByBody(g.Definition, d) || d.abilities.Any(a => Abilities.Has(g, a))).ToList();
+            var list = DefensesOf(g.Definition).Where(d => ByBody(g.Definition, d) || d.abilities.Any(a => Abilities.Has(g, a))).ToList();
+            var gained = g.Owner != null ? Abilities.Gained(g.Definition, g.Owner.Index) : null;
+            if (gained is { Count: > 0 })
+                list.AddRange(File.defenses.Where(d => !list.Contains(d) && d.abilities.Any(a => gained.Any(x => x.id == a))));
+            return list;
         }
 
         private static bool ByBody(SpeciesDefinition def, DamageTypeDefinition d) =>

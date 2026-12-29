@@ -499,9 +499,9 @@ namespace NaturalHistory.UI
             var bonusText = BonusText(selected);
             if (bonusText != "") meta += "  ·  " + bonusText;
             if (genes.Count > 0) meta += "  ·  " + Loc.F("Unlocks genes: {0}", string.Join(", ", genes));
-            // abilities of the bound species this item switches on (World.Abilities)
+            // abilities this item switches on: the bound species' own, or ones it gives it besides (World.Abilities.Gained)
             bool function = tree == Progression.Morphology;
-            var abilities = World.Abilities.Of(Progression.Species)
+            var abilities = World.Abilities.All
                 .Where(ab => (function ? ab.unlockFunctions : ab.unlockBehaviors).Contains(selected.id))
                 .Select(ab => Loc.T(ab.name)).ToList();
             if (abilities.Count > 0) meta += "  ·  " + Loc.F("Unlocks ability: {0}", string.Join(", ", abilities));

@@ -97,7 +97,7 @@ namespace NaturalHistory.Evolution
         public string FocusSpecies { get; private set; } // whose trees the Functions / Behaviors panels show
         public IReadOnlyList<OwnedCopy> Copies => copies;
 
-        private readonly Dictionary<string, SpeciesTraits> traits = new(); // the human player's species
+        private readonly Dictionary<(int player, string species), SpeciesTraits> traits = new(); // each player's own, and the wild's
         private readonly List<OwnedCopy> copies = new();                    // every player's
         private readonly Dictionary<int, HashSet<string>> evolved = new();  // link keys each player (index) has used
         private int mapSeed;
@@ -200,25 +200,28 @@ namespace NaturalHistory.Evolution
 
         // ---------- Species items ----------
 
-        // One set of items per species for the whole map: whoever acquires an item (the human, an AI
-        // player) gives it to the species, so every group of it has it, every player's and the wild's.
-        // The wild doesn't acquire items itself. `player` is kept for the callers (task progress is
-        // per player, TreeTasks); WildPlayer stands for the wild in caches (TraitBonuses).
+        // Each player has their own items for each species: what one player's species acquires (the
+        // human, an AI player) is theirs alone, their groups of it have it and no one else's do. The
+        // wild (WildPlayer) has a set of its own, the items its species are born with: it doesn't
+        // acquire items itself.
         public const int WildPlayer = -2;
 
-        public SpeciesTraits TraitsOf(int player, string speciesId) => TraitsOf(speciesId);
+        // `player`: the player's index; -1 the human's, WildPlayer the wild's
+        public SpeciesTraits TraitsOf(int player, string speciesId)
+        {
+            if (string.IsNullOrEmpty(speciesId)) return null;
+            var key = (Whose(player), speciesId);
+            if (traits.TryGetValue(key, out var t)) return Innate(t, speciesId);
+            t = NewTraits(speciesId);
+            traits[key] = t;
+            return t;
+        }
+        private static int Whose(int player) => player == -1 ? (Human != null ? Human.Index : 0) : player;
 
         private SpeciesTraits TraitsFor(OwnedCopy copy, string speciesId) => TraitsOf(copy?.player ?? -1, speciesId);
 
-        // The species' acquired items, starting with the free root items it can have.
-        public SpeciesTraits TraitsOf(string speciesId)
-        {
-            if (string.IsNullOrEmpty(speciesId)) return null;
-            if (traits.TryGetValue(speciesId, out var t)) return Innate(t, speciesId);
-            t = NewTraits(speciesId);
-            traits[speciesId] = t;
-            return t;
-        }
+        // The human player's items of the species, starting with the free root items it can have.
+        public SpeciesTraits TraitsOf(string speciesId) => TraitsOf(-1, speciesId);
 
         private static SpeciesTraits NewTraits(string speciesId)
         {
@@ -360,8 +363,7 @@ namespace NaturalHistory.Evolution
         // Switches one of the species' items off or back on (the trees' details strip). Off, it leaves
         // the species' items, so it gives nothing and costs no upkeep (Progression.Upkeep), and its
         // task never acquires it; it is drawn black. On, it comes back at once if the species had it,
-        // otherwise its task may acquire it again. Items are the species', so this is for every
-        // player's groups of it.
+        // otherwise its task may acquire it again. The human's items: for their groups of it.
         public void SetOff(string speciesId, string id, bool isFunction, bool off)
         {
             var t = TraitsOf(speciesId);
@@ -370,7 +372,11 @@ namespace NaturalHistory.Evolution
             if (off)
             {
                 if (!t.Off(isFunction).Add(id)) return;
-                if (t.Items(isFunction).Remove(id)) t.Shelved(isFunction).Add(id);
+                if (t.Items(isFunction).Remove(id))
+                {
+                    t.Shelved(isFunction).Add(id);
+                    RealmAbilities.SwitchedOff(Human, speciesId, id, isFunction); // long_isolation: one of the same kind instead
+                }
             }
             else
             {
@@ -384,7 +390,7 @@ namespace NaturalHistory.Evolution
         }
 
         public bool IsOff(string speciesId, string id, bool isFunction) =>
-            !string.IsNullOrEmpty(speciesId) && traits.TryGetValue(speciesId, out var t) && t.Off(isFunction).Contains(id);
+            !string.IsNullOrEmpty(speciesId) && traits.TryGetValue((Whose(-1), speciesId), out var t) && t.Off(isFunction).Contains(id);
 
         // ---------- Copies ----------
 
@@ -604,23 +610,40 @@ namespace NaturalHistory.Evolution
         // food (the center keeps it: ColonyGroup.CanSettleOnCenter), as long as it can be there at all
         // (water for swimmers, land for walkers) and nothing of its niche is there; else on a free
         // tile around one (2 tiles) that suits it and has its food
-        public HexCell ReappearCell(string speciesId)
+        // (`player`: another player's, for BringBack; the human's if null)
+        public HexCell ReappearCell(string speciesId, Player player = null)
         {
             var def = GameDataLoader.GetSpecies(speciesId);
             var territory = TerritoryManager.Instance;
             var grid = HexGrid.Instance;
-            if (def == null || territory == null || grid == null || Human == null) return null;
-            var centers = territory.Centers.Where(c => c.Owner == Human && c.Cell != null).ToList();
+            player ??= Human;
+            if (def == null || territory == null || grid == null || player == null) return null;
+            var centers = territory.Centers.Where(c => c.Owner == player && c.Cell != null).ToList();
             foreach (var center in centers)
                 if (ColonyGroup.CanSettleOnCenter(def, center.Cell) && SpeciesColonies.Instance.GroupAt(center.Cell, Niches.Of(def, center.Cell)) == null
-                    && !SpeciesColonies.Instance.HeldByOther(center.Cell, Human, def))
+                    && !SpeciesColonies.Instance.HeldByOther(center.Cell, player, def))
                     return center.Cell;
             foreach (var center in centers)
                 for (int r = 0; r <= 2; r++)
                     foreach (var cell in grid.GetCellsInRange(center.Cell, r))
-                        if (cell.Coordinates.DistanceTo(center.Cell.Coordinates) == r && IsFree(def, cell, Human) && FoodWeb.HasFood(def, cell, SpeciesColonies.Instance, null))
+                        if (cell.Coordinates.DistanceTo(center.Cell.Coordinates) == r && IsFree(def, cell, player) && FoodWeb.HasFood(def, cell, SpeciesColonies.Instance, null))
                             return cell;
             return null;
+        }
+
+        // extinction_survivors (RealmAbilities): a group of `def` joins `player` for nothing, where
+        // Reappear would put it; false if they have no room for another species or it has no tile
+        public bool BringBack(Player player, SpeciesDefinition def)
+        {
+            if (player == null || def == null || SpeciesColonies.Instance == null || !HasRoomFor(player.Index, def.id)) return false;
+            var cell = ReappearCell(def.id, player);
+            if (cell == null) return false;
+            var group = SpeciesColonies.Instance.SpawnColony(def, cell, player, Seed(player.Index, copies.Count + 11) ^ CurrentTurn);
+            if (group == null) return false;
+            group.BornTurn = CurrentTurn;
+            RegisterFounder(player, group);
+            TerritoryManager.Instance?.Refresh();
+            return true;
         }
 
         public bool Reappear(string speciesId, out string message)
@@ -932,7 +955,7 @@ namespace NaturalHistory.Evolution
             // a reptile keeps no flame cells from its worm ancestors, a whale no sweat glands), plus
             // what evolving grants; the rest is left behind, and the message names it
             var from = TraitsFor(copy, link.from);
-            bool fresh = !traits.ContainsKey(link.to);
+            bool fresh = !traits.ContainsKey((Whose(copy.player), link.to));
             var to   = TraitsFor(copy, link.to);
             var leftF = from.functions.Where(id => !EvolutionData.Keeps(target, id, true) && !to.functions.Contains(id)).ToList();
             var leftB = from.behaviors.Where(id => !EvolutionData.Keeps(target, id, false) && !to.behaviors.Contains(id)).ToList();
@@ -1006,9 +1029,9 @@ namespace NaturalHistory.Evolution
         {
             data.focusSpecies = FocusSpecies;
             data.everOwned = everOwned.ToList();
-            data.speciesTraits = traits.Select(kv => new SpeciesTraitsSave
+            data.speciesTraits = traits.Where(kv => kv.Key.player != WildPlayer).Select(kv => new SpeciesTraitsSave
             {
-                species = kv.Key, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
+                player = kv.Key.player, species = kv.Key.species, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
                 offFunctions = kv.Value.offFunctions.ToList(), offBehaviors = kv.Value.offBehaviors.ToList(),
                 shelvedFunctions = kv.Value.shelvedFunctions.ToList(), shelvedBehaviors = kv.Value.shelvedBehaviors.ToList(),
             }).ToList();
@@ -1067,6 +1090,7 @@ namespace NaturalHistory.Evolution
             evolved.Clear();
             FocusSpecies = null;
             mapSeed = HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0;
+            var shared = new List<(string species, SpeciesTraits t)>();
             foreach (var s in data.speciesTraits ?? new List<SpeciesTraitsSave>())
             {
                 var t = new SpeciesTraits();
@@ -1086,13 +1110,25 @@ namespace NaturalHistory.Evolution
                 }
                 ClearEssentialOff(t, s.species);
                 t.KeepOff();
-                // older saves kept each AI player's items apart: now they all go to the species
-                if (traits.TryGetValue(s.species, out var have)) { have.functions.UnionWith(t.functions); have.behaviors.UnionWith(t.behaviors); }
-                else traits[s.species] = t;
+                if (s.player >= 0) traits[(s.player, s.species)] = t;
+                else shared.Add((s.species, t)); // saved while a species' items were everyone's: below
             }
             foreach (var c in data.copies ?? new List<CopySave>())
                 copies.Add(new OwnedCopy { player = c.player, species = c.species, cell = HexGrid.Instance?.GetCell(c.col, c.row), lastBred = c.lastBred, bornTurn = c.bornTurn,
                                            combat = c.hp >= 0f ? new CombatState { hp = c.hp, actionsLeft = c.actionsLeft, attacksLeft = c.attacksLeft, turn = c.combatTurn, acted = c.acted, stationed = c.stationed, layer = c.layer } : null });
+            // saves made while a species' items were everyone's: each player that has the species gets
+            // a copy of them (the human always, for the trees), the switched-off ones the human's alone
+            foreach (var (species, t) in shared)
+            {
+                var players = copies.Where(c => c.species == species).Select(c => c.player).Append(Whose(-1)).Distinct();
+                foreach (int p in players)
+                {
+                    if (traits.ContainsKey((p, species))) continue;
+                    var own = p == Whose(-1) ? t : new SpeciesTraits();
+                    if (own != t) { own.functions.UnionWith(t.functions); own.behaviors.UnionWith(t.behaviors); }
+                    traits[(p, species)] = own;
+                }
+            }
             // saves from before players had their own: the human's
             foreach (var e in data.evolved ?? new List<string>())
             {
@@ -1127,7 +1163,7 @@ namespace NaturalHistory.Evolution
     [Serializable]
     public class SpeciesTraitsSave
     {
-        public int player = -1; // older saves: an AI player's items (now merged into the species', EvolutionManager.TraitsOf); -1 the species'
+        public int player = -1; // whose (EvolutionManager.TraitsOf); -1: saved while a species' items were everyone's
         public string species;
         public List<string> functions = new();
         public List<string> behaviors = new();

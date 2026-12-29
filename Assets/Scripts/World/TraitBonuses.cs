@@ -256,11 +256,13 @@ namespace NaturalHistory.World
             if (e.starveResist > 0f)   lines.Add(Loc.F("{0}% less HP lost when it finds no food", P(e.starveResist)));
             if (e.disasterResist > 0f) lines.Add(Loc.F("{0}% less harm from disasters", P(e.disasterResist)));
             if (e.guard > 0f)          lines.Add(Loc.F("{0}% less damage taken", P(e.guard)));
+            else if (e.guard < 0f)     lines.Add(Loc.F("{0}% more damage taken", P(-e.guard)));
             if (e.homeGuard > 0f)      lines.Add(Loc.F("{0}% less damage taken in your territory", P(e.homeGuard)));
             if (e.friendGuard > 0f)    lines.Add(Loc.F("{0}% less damage taken with a friendly group next to it", P(e.friendGuard)));
             if (e.counterResist > 0f)  lines.Add(Loc.F("{0}% less damage back when it attacks", P(e.counterResist)));
             if (e.counterBoost > 0f)   lines.Add(Loc.F("Counterattacks {0}% harder", P(e.counterBoost)));
             if (e.attackBoost > 0f)    lines.Add(Loc.F("Attacks {0}% harder", P(e.attackBoost)));
+            else if (e.attackBoost < 0f) lines.Add(Loc.F("Attacks {0}% weaker", P(-e.attackBoost)));
             if (e.startMoves > 0)      lines.Add(Loc.F(e.startMoves == 1 ? "+{0} action on a turn it starts there" : "+{0} actions on a turn it starts there", e.startMoves));
             if (e.killHeal > 0f)       lines.Add(Loc.F("Heals {0}% of its HP when it wipes out a foe", P(e.killHeal)));
             if (e.killEp > 0f)         lines.Add(Loc.F("{0}% more EP for wiping out a foe", P(e.killEp)));

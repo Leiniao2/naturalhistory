@@ -17,7 +17,7 @@ namespace NaturalHistory.Players
     //
     // AI players play by the human's rules: they earn EP the same way (StartingPoints, what
     // each habitat center brings every turn for its landforms, KillReward for wiping out a foreign group), spend it on their
-    // species' tree items (shared by everyone's groups of the species, EvolutionManager.TraitsOf), on evolving and on reproducing,
+    // species' tree items (their own, EvolutionManager.TraitsOf), on evolving and on reproducing,
     // and their groups have the same actions. How they play comes from their faction's personality
     // (factions.json "personality"): aggression (attacking other players, then wild animals), expansion
     // (reproducing, spreading out), evolution (buying the items their next species needs, evolving)

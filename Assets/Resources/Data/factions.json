@@ -526,7 +526,7 @@
         {
           "id": "southern_ocean_upwelling",
           "name": "Southern Ocean Upwelling",
-          "description": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
+          "description": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
           "early": true
         },
         {
@@ -727,7 +727,7 @@
         {
           "id": "mistaken_point",
           "name": "Mistaken Point",
-          "description": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
+          "description": "On the deep seabed: no EP upkeep, and a turn's rest heals to full HP.",
           "early": true
         },
         {
@@ -800,14 +800,14 @@
         {
           "id": "siberian_traps",
           "name": "Siberian Traps",
-          "description": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
+          "description": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
           "early": false
         },
         {
           "id": "extinction_survivors",
           "name": "Extinction Survivors",
-          "description": "Every group heals 50% HP when a new period begins.",
-          "early": true
+          "description": "At the start of each new period: 3 random species of the period just ended join you for free.",
+          "early": false
         }
       ]
     },
@@ -1135,7 +1135,7 @@
         {
           "id": "temperate_woodland",
           "name": "Temperate Woodland",
-          "description": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
+          "description": "In forests: no EP upkeep, and a turn's rest heals to full HP.",
           "early": false
         },
         {
@@ -1196,7 +1196,7 @@
         {
           "id": "warm_seaway",
           "name": "Warm Seaway",
-          "description": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
+          "description": "On tiles above 20 °C: +50% attack and defense; below 10 °C: −50% attack and defense.",
           "early": true
         },
         {
@@ -1340,9 +1340,9 @@
           "early": false
         },
         {
-          "id": "no_snakes",
+          "id": "long_isolation",
           "name": "Long Isolation",
-          "description": "On land: 50% less harm from poison and infection.",
+          "description": "Each Function or Behavior you switch off that a species had is replaced by a random one of the same kind, free (once per item).",
           "early": false
         }
       ]

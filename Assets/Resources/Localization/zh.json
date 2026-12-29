@@ -30717,10 +30717,6 @@
    "v": "南大洋上升流"
   },
   {
-   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
-   "v": "在均温低于 12 °C 的水域：饥饿损失 −40%，休息时额外回复 10% 最大 HP。"
-  },
-  {
    "k": "Ice Fortress",
    "v": "冰盖要塞"
   },
@@ -30761,10 +30757,6 @@
    "v": "你可以再现任何三个时代以前就已出现的物种，但再现物种花费的 EP 加倍。"
   },
   {
-   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "在深海床：受到伤害 −15%，休息时额外回复 10% 最大 HP。"
-  },
-  {
    "k": "Opportunist",
    "v": "趁虚而入"
   },
@@ -30775,10 +30767,6 @@
   {
    "k": "Extinction Survivors",
    "v": "大灭绝幸存者"
-  },
-  {
-   "k": "Every group heals 50% HP when a new period begins.",
-   "v": "每进入一个新时代，所有族群回复 50% HP。"
   },
   {
    "k": "Karst",
@@ -30853,16 +30841,8 @@
    "v": "温带林地"
   },
   {
-   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "在均温 5–20 °C 的陆地：受到伤害 −10%，休息时额外回复 10% 最大 HP。"
-  },
-  {
    "k": "Warm Seaway",
    "v": "暖水海道"
-  },
-  {
-   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "在均温 22 °C 及以上的海域：受到伤害 −10%，休息时额外回复 10% 最大 HP。"
   },
   {
    "k": "Mediterranean Remnant",
@@ -39421,10 +39401,6 @@
    "v": "无蛇之地"
   },
   {
-   "k": "On land: 50% less harm from poison and infection.",
-   "v": "在陆地上：毒素和感染造成的伤害 −50%。"
-  },
-  {
    "k": "Iapetus Realm",
    "v": "巨神海系"
   },
@@ -43727,10 +43703,6 @@
   {
    "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
    "v": "每回合 +1 EP，每进入一个新时代再 +40 EP（EP 随时代增长，与其他奖励相同）。"
-  },
-  {
-   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
-   "v": "在火山、地热、热液格及其相邻格：攻击 +20%，受到伤害 −20%。"
   },
   {
    "k": "Stone Forest",
@@ -48247,6 +48219,50 @@
   {
    "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
    "v": "拟态有三种：伪装拟态把动物伪装成树枝或石头；贝氏拟态和缪氏拟态的动物身披警戒色：它们不能被整个吞下。"
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
+   "v": "在火山、地热、热液格及其相邻格：不消耗 EP 维护费，受到伤害 −20%。"
+  },
+  {
+   "k": "At the start of each new period: 3 random species of the period just ended join you for free.",
+   "v": "每进入一个新时代：随机获得 3 个上一个时代的物种，免费。"
+  },
+  {
+   "k": "On the deep seabed: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "在深海海床：不消耗 EP 维护费，休息一回合即回满 HP。"
+  },
+  {
+   "k": "In forests: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "在森林：不消耗 EP 维护费，休息一回合即回满 HP。"
+  },
+  {
+   "k": "On tiles above 20 °C: +50% attack and defense; below 10 °C: −50% attack and defense.",
+   "v": "所在地块高于 20 °C：攻击和防御 +50%；低于 10 °C：攻击和防御 −50%。"
+  },
+  {
+   "k": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
+   "v": "所在地块低于 10 °C：攻击和防御 +50%；高于 20 °C：攻击和防御 −50%。"
+  },
+  {
+   "k": "Each Function or Behavior you switch off that a species had is replaced by a random one of the same kind, free (once per item).",
+   "v": "你每手动关闭（退化）一项物种已有的形态或行为，就免费随机获得一项同类的形态或行为（每项只补偿一次）。"
+  },
+  {
+   "k": "{0}% more damage taken",
+   "v": "受到伤害增加 {0}%"
+  },
+  {
+   "k": "Attacks {0}% weaker",
+   "v": "攻击伤害降低 {0}%"
+  },
+  {
+   "k": "{0}: {1} join you",
+   "v": "{0}：{1}加入了你"
+  },
+  {
+   "k": "Gained with {0}",
+   "v": "由{0}获得"
   }
  ]
 }

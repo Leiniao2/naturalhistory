@@ -58,9 +58,9 @@ namespace NaturalHistory.UI
         public void Show(ColonyGroup g)
         {
             var def = g?.Definition;
-            var abilities = def != null ? Abilities.Of(def).ToList() : new List<AbilityDefinition>();
+            var abilities = g != null ? Abilities.Of(g).ToList() : new List<AbilityDefinition>(); // (and those its player's items give it)
             var defenses = g != null ? DamageTypes.DefensesOf(g) : new List<DamageTypeDefinition>();
-            string key = def == null ? "" : def.id + "|" + string.Join(",", abilities.Select(a => a.id + (Abilities.Unlocked(def, a) ? "" : "-")))
+            string key = def == null ? "" : def.id + "|" + string.Join(",", abilities.Select(a => a.id + (Abilities.Has(g, a.id) ? "" : "-")))
                                                    + "|" + string.Join(",", defenses.Select(d => d.id)) + "|" + Loc.Current;
             if (key == shownKey) return;
             shownKey = key;
@@ -71,7 +71,7 @@ namespace NaturalHistory.UI
                 Add(d.id, Loc.T(d.name), About(d.id), true);
             foreach (var a in abilities)
             {
-                bool locked = !Abilities.Unlocked(def, a);
+                bool locked = !Abilities.Has(g, a.id);
                 string text = Loc.T(a.name) + (locked ? " " + Loc.T("(locked)") : "");
                 string about = Loc.T(a.description) + (string.IsNullOrEmpty(a.type) ? "" : "\n\n" + About(a.type));
                 Add(a.type, text, about, false, locked);

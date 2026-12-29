@@ -35193,10 +35193,6 @@
    "v": "Tierra sin serpientes"
   },
   {
-   "k": "On land: 50% less harm from poison and infection.",
-   "v": "En tierra: 50 % menos daño por veneno e infección."
-  },
-  {
    "k": "Iapetus Realm",
    "v": "Reino de Jápeto"
   },
@@ -39737,10 +39733,6 @@
    "v": "+1 EP cada turno y +40 EP cada vez que empieza un nuevo periodo (los EP crecen con el periodo, como toda recompensa)."
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
-   "v": "En volcanes, campos geotérmicos y fuentes hidrotermales o junto a ellos: +20 % de ataque, 20 % menos de daño recibido."
-  },
-  {
    "k": "Stone Forest",
    "v": "Bosque de Piedra"
   },
@@ -42893,10 +42885,6 @@
    "v": "Afloramiento del océano Austral"
   },
   {
-   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
-   "v": "En agua con media inferior a 12 °C: 40 % menos de PV perdidos por hambre; descansar cura un 10 % extra de los PV máximos."
-  },
-  {
    "k": "Ice Fortress",
    "v": "Fortaleza de hielo"
   },
@@ -42917,20 +42905,12 @@
    "v": "Ámbar del Báltico"
   },
   {
-   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "En el fondo marino profundo: 15 % menos de daño recibido; descansar cura un 10 % extra de los PV máximos."
-  },
-  {
    "k": "Opportunist",
    "v": "Oportunista"
   },
   {
    "k": "Extinction Survivors",
    "v": "Supervivientes de la extinción"
-  },
-  {
-   "k": "Every group heals 50% HP when a new period begins.",
-   "v": "Cada grupo se cura un 50 % de PV cuando empieza un nuevo periodo."
   },
   {
    "k": "Terrane Assembly",
@@ -42973,16 +42953,8 @@
    "v": "Bosque templado"
   },
   {
-   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "En tierra con media de 5–20 °C: 10 % menos de daño recibido; descansar cura un 10 % extra de los PV máximos."
-  },
-  {
    "k": "Warm Seaway",
    "v": "Vía marítima cálida"
-  },
-  {
-   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "En mar con media de 22 °C o más: 10 % menos de daño recibido; descansar cura un 10 % extra de los PV máximos."
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
@@ -44659,6 +44631,50 @@
   {
    "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
    "v": "Tres clases de mimetismo: la mimesis disfraza a un animal de ramita o de piedra; los imitadores batesianos y müllerianos lucen colores de advertencia: no pueden ser tragados enteros."
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
+   "v": "En volcanes, campos geotérmicos y fuentes hidrotermales o junto a ellos: sin mantenimiento de EP, 20 % menos de daño recibido."
+  },
+  {
+   "k": "At the start of each new period: 3 random species of the period just ended join you for free.",
+   "v": "Al empezar cada nuevo periodo: 3 especies al azar del periodo que acaba de terminar se unen a ti gratis."
+  },
+  {
+   "k": "On the deep seabed: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "En el fondo abisal: sin mantenimiento de EP, y un turno de descanso cura todos los PV."
+  },
+  {
+   "k": "In forests: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "En bosques: sin mantenimiento de EP, y un turno de descanso cura todos los PV."
+  },
+  {
+   "k": "On tiles above 20 °C: +50% attack and defense; below 10 °C: −50% attack and defense.",
+   "v": "En casillas de más de 20 °C: +50 % de ataque y defensa; por debajo de 10 °C: −50 % de ataque y defensa."
+  },
+  {
+   "k": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
+   "v": "En casillas por debajo de 10 °C: +50 % de ataque y defensa; de más de 20 °C: −50 % de ataque y defensa."
+  },
+  {
+   "k": "Each Function or Behavior you switch off that a species had is replaced by a random one of the same kind, free (once per item).",
+   "v": "Por cada Función o Conducta de una especie que desactivas, obtiene gratis otra del mismo tipo al azar (una vez por elemento)."
+  },
+  {
+   "k": "{0}% more damage taken",
+   "v": "{0} % más de daño recibido"
+  },
+  {
+   "k": "Attacks {0}% weaker",
+   "v": "Ataca un {0} % más débil"
+  },
+  {
+   "k": "{0}: {1} join you",
+   "v": "{0}: {1} se unen a ti"
+  },
+  {
+   "k": "Gained with {0}",
+   "v": "Obtenida con {0}"
   }
  ]
 }

@@ -17,7 +17,7 @@ namespace NaturalHistory.World
         private static IEnumerable<AbilityDefinition> Active(ColonyGroup g)
         {
             if (g?.Definition == null) yield break;
-            foreach (var a in Abilities.Of(g.Definition))
+            foreach (var a in Abilities.Of(g)) // (and those its player's items give it: Abilities.Gained)
                 if (Abilities.Has(g, a.id)) yield return a;
         }
 

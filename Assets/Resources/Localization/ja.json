@@ -37509,10 +37509,6 @@
    "v": "蛇のいない島"
   },
   {
-   "k": "On land: 50% less harm from poison and infection.",
-   "v": "陸上：毒と感染によるダメージ −50%。"
-  },
-  {
    "k": "Iapetus Realm",
    "v": "イアペトゥス区"
   },
@@ -41731,10 +41727,6 @@
   {
    "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
    "v": "毎ターン +1 EP、新しい時代が始まるたびに +40 EP（EP は他の報酬と同じく時代とともに増える）。"
-  },
-  {
-   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
-   "v": "火山・地熱地帯・熱水噴出孔の上か隣で：攻撃 +20%、受けるダメージ −20%。"
   },
   {
    "k": "Stone Forest",
@@ -46569,18 +46561,6 @@
    "v": "小さな島（12 マス以下）では、進化に EP がかからない。"
   },
   {
-   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
-   "v": "平均水温 12 °C 未満の水域で：飢えによる HP 損失 −40%、休息時に最大 HP の 10% を追加で回復。"
-  },
-  {
-   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "深海底で：受けるダメージ −15%、休息時に最大 HP の 10% を追加で回復。"
-  },
-  {
-   "k": "Every group heals 50% HP when a new period begins.",
-   "v": "新しい時代が始まると、すべての群れが HP を 50% 回復する。"
-  },
-  {
    "k": "+1 EP a turn for each of your groups and each other player whose territory it touches (on its tile or next to it), with no cap (EP grow with the period, like every reward).",
    "v": "自分の群れ 1 つにつき、接している他プレイヤーの領土（いるマスか隣のマス）1 つごとに毎ターン +1 EP、上限なし（EP は他の報酬と同じく時代とともに増える）。"
   },
@@ -46595,14 +46575,6 @@
   {
    "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
    "v": "湖と湖底では：EP 維持費なし、攻撃 +20%。"
-  },
-  {
-   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "平均気温 5–20 °C の陸地で：受けるダメージ −10%、休息時に最大 HP の 10% を追加で回復。"
-  },
-  {
-   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "平均水温 22 °C 以上の海で：受けるダメージ −10%、休息時に最大 HP の 10% を追加で回復。"
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
@@ -48083,6 +48055,50 @@
   {
    "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
    "v": "擬態は3種類ある：隠蔽擬態は動物を小枝や石に見せかけ、ベイツ型擬態とミュラー型擬態の動物は警告色をまとう：丸呑みされない。"
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
+   "v": "火山・地熱地帯・熱水噴出孔の上か隣で：EP 維持費がかからず、受けるダメージ −20%。"
+  },
+  {
+   "k": "At the start of each new period: 3 random species of the period just ended join you for free.",
+   "v": "新しい時代が始まるたびに：直前の時代の種がランダムに 3 種、無料で加わる。"
+  },
+  {
+   "k": "On the deep seabed: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "深海底で：EP 維持費がかからず、1ターン休むと HP が全快する。"
+  },
+  {
+   "k": "In forests: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "森で：EP 維持費がかからず、1ターン休むと HP が全快する。"
+  },
+  {
+   "k": "On tiles above 20 °C: +50% attack and defense; below 10 °C: −50% attack and defense.",
+   "v": "20 °C を超えるマスで：攻撃と防御 +50%。10 °C 未満では：攻撃と防御 −50%。"
+  },
+  {
+   "k": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
+   "v": "10 °C 未満のマスで：攻撃と防御 +50%。20 °C を超えると：攻撃と防御 −50%。"
+  },
+  {
+   "k": "Each Function or Behavior you switch off that a species had is replaced by a random one of the same kind, free (once per item).",
+   "v": "種が持っていた機能か行動をオフにするたびに、同じ種類のものを1つランダムに無料で得る（各項目1回まで）。"
+  },
+  {
+   "k": "{0}% more damage taken",
+   "v": "受けるダメージが {0}% 増える"
+  },
+  {
+   "k": "Attacks {0}% weaker",
+   "v": "攻撃が{0}%弱くなる"
+  },
+  {
+   "k": "{0}: {1} join you",
+   "v": "{0}：{1}が仲間に加わった"
+  },
+  {
+   "k": "Gained with {0}",
+   "v": "{0}で得た"
   }
  ]
 }

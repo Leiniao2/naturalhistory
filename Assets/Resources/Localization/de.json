@@ -34501,10 +34501,6 @@
    "v": "Ohne Schlangen"
   },
   {
-   "k": "On land: 50% less harm from poison and infection.",
-   "v": "An Land: 50 % weniger Schaden durch Gift und Infektion."
-  },
-  {
    "k": "Iapetus Realm",
    "v": "Iapetus-Reich"
   },
@@ -39045,10 +39041,6 @@
    "v": "+1 EP pro Runde und +40 EP zu Beginn jedes neuen Zeitalters (EP wachsen mit den Zeitaltern, wie jede Belohnung)."
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
-   "v": "Auf oder neben Vulkanen, Geothermalfeldern und Quellen: +20 % Angriff, 20 % weniger erlittener Schaden."
-  },
-  {
    "k": "Stone Forest",
    "v": "Steinwald"
   },
@@ -42201,10 +42193,6 @@
    "v": "Auftrieb des Südpolarmeers"
   },
   {
-   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
-   "v": "In Gewässern mit Durchschnitt unter 12 °C: 40 % weniger HP-Verlust durch Hunger, Rasten heilt zusätzlich 10 % der max. HP."
-  },
-  {
    "k": "Ice Fortress",
    "v": "Eisfestung"
   },
@@ -42225,20 +42213,12 @@
    "v": "Baltischer Bernstein"
   },
   {
-   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "Am Tiefseeboden: 15 % weniger erlittener Schaden, Rasten heilt zusätzlich 10 % der max. HP."
-  },
-  {
    "k": "Opportunist",
    "v": "Opportunist"
   },
   {
    "k": "Extinction Survivors",
    "v": "Überlebende des Aussterbens"
-  },
-  {
-   "k": "Every group heals 50% HP when a new period begins.",
-   "v": "Jede Gruppe heilt 50 % HP, wenn ein neues Zeitalter beginnt."
   },
   {
    "k": "Terrane Assembly",
@@ -42281,16 +42261,8 @@
    "v": "Gemäßigtes Waldland"
   },
   {
-   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "An Land mit Durchschnitt 5–20 °C: 10 % weniger erlittener Schaden, Rasten heilt zusätzlich 10 % der max. HP."
-  },
-  {
    "k": "Warm Seaway",
    "v": "Warme Meeresstraße"
-  },
-  {
-   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
-   "v": "Im Meer mit Durchschnitt ab 22 °C: 10 % weniger erlittener Schaden, Rasten heilt zusätzlich 10 % der max. HP."
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
@@ -43967,6 +43939,50 @@
   {
    "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
    "v": "Drei Arten der Nachahmung: Mimese tarnt ein Tier als Zweig oder Stein; Bates'sche und Müller'sche Nachahmer tragen Warnfarben: Sie können nicht im Ganzen verschluckt werden."
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
+   "v": "Auf oder neben Vulkanen, Geothermalfeldern und Quellen: kein EP-Unterhalt, 20 % weniger erlittener Schaden."
+  },
+  {
+   "k": "At the start of each new period: 3 random species of the period just ended join you for free.",
+   "v": "Zu Beginn jedes neuen Zeitalters: 3 zufällige Arten des gerade beendeten Zeitalters schließen sich dir kostenlos an."
+  },
+  {
+   "k": "On the deep seabed: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "Am Tiefseeboden: kein EP-Unterhalt, und eine Runde Rast heilt die HP vollständig."
+  },
+  {
+   "k": "In forests: no EP upkeep, and a turn's rest heals to full HP.",
+   "v": "In Wäldern: kein EP-Unterhalt, und eine Runde Rast heilt die HP vollständig."
+  },
+  {
+   "k": "On tiles above 20 °C: +50% attack and defense; below 10 °C: −50% attack and defense.",
+   "v": "Auf Feldern über 20 °C: +50 % Angriff und Verteidigung; unter 10 °C: −50 % Angriff und Verteidigung."
+  },
+  {
+   "k": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
+   "v": "Auf Feldern unter 10 °C: +50 % Angriff und Verteidigung; über 20 °C: −50 % Angriff und Verteidigung."
+  },
+  {
+   "k": "Each Function or Behavior you switch off that a species had is replaced by a random one of the same kind, free (once per item).",
+   "v": "Für jede Funktion und jedes Verhalten einer Art, das du abschaltest, erhält sie kostenlos ein zufälliges der gleichen Art (einmal je Eintrag)."
+  },
+  {
+   "k": "{0}% more damage taken",
+   "v": "{0}% mehr erlittener Schaden"
+  },
+  {
+   "k": "Attacks {0}% weaker",
+   "v": "Greift {0}% schwächer an"
+  },
+  {
+   "k": "{0}: {1} join you",
+   "v": "{0}: {1} schließen sich dir an"
+  },
+  {
+   "k": "Gained with {0}",
+   "v": "Erhalten durch {0}"
   }
  ]
 }
