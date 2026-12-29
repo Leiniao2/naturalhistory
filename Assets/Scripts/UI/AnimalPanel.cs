@@ -112,8 +112,6 @@ namespace NaturalHistory.UI
                 lines.Add(Loc.F("Habitats: {0}", string.Join(", ", def.habitats.Select(h => HabitatName(h)))));
             var status = Abilities.Status(g);
             if (status.Length > 0) lines.Add(status);
-            var abilities = Abilities.Describe(def, g.Owner != null, g.Owner?.Index ?? -1);
-            if (abilities.Length > 0) lines.Add(abilities);
             statsLabel.text = string.Join("\n", lines);
         }
 
