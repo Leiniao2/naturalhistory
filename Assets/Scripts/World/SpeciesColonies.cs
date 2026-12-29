@@ -1426,6 +1426,16 @@ namespace NaturalHistory.World
                     member.bodyLength    = b.size.z * (span / meshSpan);
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 2.5f));
                 }
+                else if (style == ColonyStyle.Ground && !member.jumps && member.strideAmplitude > 0f)
+                {
+                    // other walkers swish the tail now and then at rest (ColonyGroup.Idle): the same wave,
+                    // not used on the move
+                    var b = body.bounds;
+                    member.idleTail      = TailWag * 0.6f;
+                    member.undulateWaves = 0.5f;
+                    member.bodyLength    = b.size.z * (span / meshSpan);
+                    block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 2.5f));
+                }
                 if (LimbMeshes.Crawls(body))
                 {
                     // legs and antennae (ColonyGroup.Limbs): quicker for small animals, each out of step
