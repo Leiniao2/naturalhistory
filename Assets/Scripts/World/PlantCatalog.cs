@@ -40,10 +40,18 @@ namespace NaturalHistory.World
         public bool IsCanopy => layer == "canopy";
         public bool AliveIn(GeologicalAge age) => age >= First && age <= Last;
 
-        // "Scale tree (Lepidodendron aculeatum)"; just the name when they're the same
-        public string Label => string.IsNullOrEmpty(scientificName) || scientificName.StartsWith(commonName, StringComparison.OrdinalIgnoreCase)
-            ? (string.IsNullOrEmpty(scientificName) ? Loc.T(commonName) : scientificName)
-            : $"{Loc.T(commonName)} ({scientificName})";
+        // "Scale tree (Lepidodendron aculeatum)", translated; just the scientific name when the
+        // name shown is only its genus (English "Riccardiothallus"), but a translated name
+        // (片叶苔体) always shows, so no language is left with only the Latin
+        public string Label
+        {
+            get
+            {
+                var name = Loc.T(commonName);
+                if (string.IsNullOrEmpty(scientificName)) return name;
+                return scientificName.StartsWith(name, StringComparison.OrdinalIgnoreCase) ? scientificName : $"{name} ({scientificName})";
+            }
+        }
     }
 
     [Serializable]

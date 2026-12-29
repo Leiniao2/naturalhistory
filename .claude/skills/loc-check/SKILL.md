@@ -90,6 +90,20 @@ a missing entry → translate (step 2); text that never went through `Loc` → w
 at the place shown, building the sentence from a whole translatable format string rather than
 concatenating English pieces; then compile (Unity batch mode) and re-check.
 
+## 3b. Names shown only in Latin
+
+The audit skips scientific names (they are meant to be shown), so a place that shows *only* the
+scientific name, without the translated name, slips through both checks. Grep for it:
+
+```
+grep -rn "scientificName" --include=*.cs Assets/Scripts/UI Assets/Scripts/World Assets/Scripts/Progression
+```
+
+Every display of a `scientificName` should sit next to `Loc.T(commonName)` (or be the encyclopedia's
+own scientific-name line). Example fixed on 2026-12-28: `PlantCatalog.Label` dropped the name when the
+English name was just the genus ("Riccardiothallus" / "Riccardiothallus devonicus"), so 438 plants and
+fungi showed only in Latin in the tile panel in every language.
+
 ## 4. Report
 
 Per language: counts before and after for each list, what was translated, coined names, anything left

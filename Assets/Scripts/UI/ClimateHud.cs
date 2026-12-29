@@ -124,13 +124,13 @@ namespace NaturalHistory.UI
             tileTitle.text = $"{(landform != null ? $"{landform} ({terrainName})" : terrainName)}";
             tileZone.text  = ""; // no climate zone: no rule uses it, and "Tropical rainforest" read as a second terrain beside "Rainforest"
             // Named species on the tile; otherwise a description (bare rock, reefs, oases…)
-            var flora = cell.Plants.Count > 0 ? string.Join(", ", System.Linq.Enumerable.Select(cell.Plants, p => Loc.T(p.Label)))
+            var flora = cell.Plants.Count > 0 ? string.Join(", ", System.Linq.Enumerable.Select(cell.Plants, p => p.Label))
                       : HexGrid.Instance != null ? Loc.T(EraFlora.FloraOf(cell, HexGrid.Instance.DisplayedAge)) : null;
             // The layer under sea level below this tile, with any water plants or volcano there
             var below = Loc.T(UnderView.FloorName(cell));
             if (UnderView.Name(cell.UnderFeature) is string feature) below += $", {Loc.T(feature)}";
             var underPlants = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Where(cell.UnderPlants, p => !UnderView.IsFloor(p)));
-            if (underPlants.Count > 0) below += " · " + string.Join(", ", System.Linq.Enumerable.Select(underPlants, p => Loc.T(p.Label)));
+            if (underPlants.Count > 0) below += " · " + string.Join(", ", System.Linq.Enumerable.Select(underPlants, p => p.Label));
             tileStats.text = (flora != null ? Loc.F("Plants: {0}", flora) + "\n" : "") +
                 Loc.F("Below: {0}", below) + "\n" +
                 Loc.F("Temperature: {0:0.0} °C", t.TemperatureC) + "\n" +
@@ -151,7 +151,7 @@ namespace NaturalHistory.UI
             tileTitle.text = $"{title}";
             tileZone.text  = "";
             var underPlants = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Where(cell.UnderPlants, p => !UnderView.IsFloor(p)));
-            var flora = underPlants.Count > 0 ? Loc.F("Plants: {0}", string.Join(", ", System.Linq.Enumerable.Select(underPlants, p => Loc.T(p.Label)))) : "";
+            var flora = underPlants.Count > 0 ? Loc.F("Plants: {0}", string.Join(", ", System.Linq.Enumerable.Select(underPlants, p => p.Label))) : "";
             tileStats.text = (flora + occupants).TrimStart('\n');
         }
 
