@@ -86,7 +86,7 @@ namespace NaturalHistory.UI
             "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
             "Teeth, talons, tusks and clubs give an animal's attacks a type: a shearing bite does half against chitin or a shell, a blow of blunt force half again against shells and glass.",
             "Herds and schools with a friend next to them can't be singled out and swallowed whole.",
-            "An ambusher that hasn't yet moved or acted this turn strikes without a counterattack, unless the target is vigilant; a camouflaged animal ambushes too.",
+            "An ambusher that hasn't yet moved or acted this turn strikes for 25% more damage, unless the target is vigilant; a camouflaged animal ambushes too.",
             "Animals that can regenerate heal twice as fast.",
             "An animal that can shed a limb survives one killing blow with 1 HP.",
             "Echolocation and electroreception see a tile further and find camouflaged animals; a burrow gives no protection against electroreception.",
