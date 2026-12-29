@@ -193,7 +193,8 @@
   },
   "deny": {
    "behaviors": [
-    "language"
+    "language",
+    "swimming"
    ]
   },
   "removeInnate": {
@@ -517,7 +518,8 @@
  "ambulocetus_natans": {
   "addInnate": {
    "behaviors": [
-    "ambush_hunting"
+    "ambush_hunting",
+    "swimming"
    ],
    "functions": [
     "live_birth"
@@ -530,6 +532,11 @@
     "dam_building",
     "dust_bathing",
     "stotting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -564,6 +571,7 @@
   "addInnate": {
    "behaviors": [
     "nest_defence",
+    "swimming",
     "vocal_communication"
    ],
    "functions": [
@@ -574,6 +582,7 @@
   },
   "allow": {
    "behaviors": [
+    "diving",
     "infrasound"
    ]
   }
@@ -821,6 +830,50 @@
     "egg_sites",
     "foraging",
     "hiding"
+   ]
+  }
+ },
+ "anisodon_grande": {
+  "addInnate": {
+   "behaviors": [
+    "plant_feeding"
+   ],
+   "functions": [
+    "antimicrobial_peptides",
+    "bilateral_body",
+    "chemoreceptors",
+    "coelom",
+    "complement",
+    "coronary_arteries",
+    "epidermis",
+    "hindgut_fermentation",
+    "hormone_signalling",
+    "inflammation",
+    "insulin_signalling",
+    "internal_fertilisation",
+    "large_brain",
+    "live_birth",
+    "neurosecretory_cells",
+    "pallium",
+    "pattern_receptors",
+    "phagocytes",
+    "raised_metabolism",
+    "upright_stance",
+    "urea_cycle"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "antler_tournaments",
+    "nest_sanitation",
+    "rafting",
+    "stotting"
+   ],
+   "functions": [
+    "mimicry",
+    "spines",
+    "warning_colours",
+    "yolky_eggs"
    ]
   }
  },
@@ -1180,6 +1233,13 @@
    ]
   }
  },
+ "arboroharamiya_jenkinsi": {
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "archaeocidaris_wortheni": {
   "addInnate": {
    "functions": [
@@ -1301,6 +1361,13 @@
    ],
    "functions": [
     "tail_weapons"
+   ]
+  }
+ },
+ "archicebus_achilles": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -2069,13 +2136,19 @@
  "baryonyx_walkeri": {
   "addInnate": {
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "swimming"
    ]
   },
   "deny": {
    "behaviors": [
     "rafting",
     "startle_escape"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -2100,7 +2173,8 @@
   },
   "deny": {
    "behaviors": [
-    "autotomy"
+    "autotomy",
+    "swimming"
    ],
    "functions": [
     "gliding"
@@ -2280,10 +2354,16 @@
   "addInnate": {
    "behaviors": [
     "active_predation",
-    "pursuit_hunting"
+    "pursuit_hunting",
+    "swimming"
    ],
    "functions": [
     "upright_stance"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -2450,6 +2530,11 @@
     "internal_fertilisation",
     "live_birth"
    ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
   }
  },
  "bubo_scandiacus": {
@@ -2522,6 +2607,13 @@
   "deny": {
    "behaviors": [
     "rafting"
+   ]
+  }
+ },
+ "cacops_aspidephorus": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -2888,6 +2980,13 @@
    ]
   }
  },
+ "carlito_syrichta": {
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "carnotaurus_sastrei": {
   "addInnate": {
    "behaviors": [
@@ -2996,19 +3095,28 @@
  "castorocauda_lutrasimilis": {
   "addInnate": {
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "diving",
+    "swimming"
    ]
   },
   "deny": {
    "behaviors": [
     "persistence_hunting"
    ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
   }
  },
  "castoroides_ohioensis": {
   "addInnate": {
    "behaviors": [
-    "plant_feeding"
+    "diving",
+    "plant_feeding",
+    "swimming"
    ],
    "functions": [
     "hindgut_fermentation",
@@ -3021,6 +3129,11 @@
     "communal_roosts",
     "eusociality",
     "rafting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -3056,6 +3169,13 @@
   "removeInnate": {
    "behaviors": [
     "selfish_herd"
+   ]
+  }
+ },
+ "cebuella_pygmaea": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -3203,50 +3323,6 @@
   "removeInnate": {
    "functions": [
     "book_gills"
-   ]
-  }
- },
- "anisodon_grande": {
-  "addInnate": {
-   "behaviors": [
-    "plant_feeding"
-   ],
-   "functions": [
-    "antimicrobial_peptides",
-    "bilateral_body",
-    "chemoreceptors",
-    "coelom",
-    "complement",
-    "coronary_arteries",
-    "epidermis",
-    "hindgut_fermentation",
-    "hormone_signalling",
-    "inflammation",
-    "insulin_signalling",
-    "internal_fertilisation",
-    "large_brain",
-    "live_birth",
-    "neurosecretory_cells",
-    "pallium",
-    "pattern_receptors",
-    "phagocytes",
-    "raised_metabolism",
-    "upright_stance",
-    "urea_cycle"
-   ]
-  },
-  "deny": {
-   "behaviors": [
-    "antler_tournaments",
-    "nest_sanitation",
-    "rafting",
-    "stotting"
-   ],
-   "functions": [
-    "mimicry",
-    "spines",
-    "warning_colours",
-    "yolky_eggs"
    ]
   }
  },
@@ -3403,6 +3479,7 @@
   },
   "allow": {
    "behaviors": [
+    "diving",
     "vocal_communication"
    ]
   },
@@ -3562,6 +3639,13 @@
    ]
   }
  },
+ "chrysolophus_pictus": {
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "chrysopa_pallens": {
   "addInnate": {
    "behaviors": [
@@ -3586,7 +3670,8 @@
   },
   "deny": {
    "behaviors": [
-    "pursuit_hunting"
+    "pursuit_hunting",
+    "swimming"
    ],
    "functions": [
     "gliding"
@@ -3779,39 +3864,6 @@
    ]
   }
  },
- "pterois_volitans": {
-  "removeInnate": {
-   "functions": [
-    "venom_glands"
-   ]
-  }
- },
- "synanceia_verrucosa": {
-  "removeInnate": {
-   "functions": [
-    "venom_glands"
-   ]
-  }
- },
- "synchiropus_splendidus": {
-  "removeInnate": {
-   "functions": [
-    "venom_glands"
-   ]
-  },
-  "addInnate": {
-   "functions": [
-    "toxic_skin"
-   ]
-  }
- },
- "weigeltisaurus_jaekeli": {
-  "addInnate": {
-   "functions": [
-    "gliding"
-   ]
-  }
- },
  "collinsium_ciliosum": {
   "addInnate": {
    "behaviors": [
@@ -3906,6 +3958,7 @@
     "biparental_care",
     "burrow_nests",
     "courtship",
+    "diving",
     "egg_guarding",
     "feeding_young",
     "nest_defence",
@@ -3927,6 +3980,7 @@
     "alarm_calls",
     "deep_sleep",
     "display_postures",
+    "diving",
     "female_choice",
     "freezing",
     "half_brain_sleep",
@@ -4409,6 +4463,17 @@
    ]
   }
  },
+ "cyathophycus_rhenanus": {
+  "deny": {
+   "behaviors": [
+    "aggression",
+    "egg_sites",
+    "foraging",
+    "hiding",
+    "spawning_aggregations"
+   ]
+  }
+ },
  "cyclomedusa_davidi": {
   "deny": {
    "behaviors": [
@@ -4571,7 +4636,8 @@
    "behaviors": [
     "gestures",
     "language",
-    "large_societies"
+    "large_societies",
+    "swimming"
    ]
   },
   "removeInnate": {
@@ -4715,11 +4781,19 @@
   "addInnate": {
    "functions": [
     "secondary_palate"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   },
   "deny": {
    "behaviors": [
     "rafting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -5002,7 +5076,9 @@
  "desmostylus_hesperus": {
   "addInnate": {
    "behaviors": [
-    "plant_feeding"
+    "diving",
+    "plant_feeding",
+    "swimming"
    ],
    "functions": [
     "antimicrobial_peptides",
@@ -5047,6 +5123,11 @@
    ],
    "functions": [
     "keratin_scales"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -5334,6 +5415,9 @@
   "deny": {
    "functions": [
     "gliding"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -5601,7 +5685,8 @@
   },
   "deny": {
    "behaviors": [
-    "persistence_hunting"
+    "persistence_hunting",
+    "swimming"
    ]
   }
  },
@@ -5659,6 +5744,13 @@
   "deny": {
    "behaviors": [
     "rafting"
+   ]
+  }
+ },
+ "draco_volans": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -6151,12 +6243,19 @@
  "enhydriodon_dikikae": {
   "addInnate": {
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "diving",
+    "swimming"
    ]
   },
   "deny": {
    "behaviors": [
     "rafting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -6213,22 +6312,6 @@
    ]
   }
  },
- "pholiderpeton_attheyi": {
-  "addInnate": {
-   "behaviors": [
-    "ambush_hunting"
-   ],
-   "functions": [
-    "tail_fin",
-    "three_chambered_heart"
-   ]
-  },
-  "allow": {
-   "functions": [
-    "aquatic_larvae"
-   ]
-  }
- },
  "eohippus_angustidens": {
   "addInnate": {
    "functions": [
@@ -6255,6 +6338,13 @@
    "behaviors": [
     "grass_grazing",
     "herding"
+   ]
+  }
+ },
+ "eomaia_scansoria": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -6342,6 +6432,13 @@
   "deny": {
    "behaviors": [
     "nectar_feeding_node"
+   ]
+  }
+ },
+ "eosimias_sinensis": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -6475,6 +6572,13 @@
    "behaviors": [
     "mass_dispersal",
     "rolling_up"
+   ]
+  }
+ },
+ "eryops_megacephalus": {
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -7063,6 +7167,13 @@
    ]
   }
  },
+ "gekko_gecko": {
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "gemuendina_stuertzi": {
   "addInnate": {
    "functions": [
@@ -7099,14 +7210,17 @@
    "behaviors": [
     "burrow_nests",
     "cooperative_breeding",
+    "diving",
     "latrines",
     "mobbing",
+    "swimming",
     "territoriality"
    ]
   },
   "allow": {
    "behaviors": [
-    "burrow_nests"
+    "burrow_nests",
+    "diving"
    ]
   },
   "deny": {
@@ -7565,7 +7679,8 @@
   },
   "allow": {
    "behaviors": [
-    "autotomy"
+    "autotomy",
+    "diving"
    ]
   }
  },
@@ -7951,6 +8066,11 @@
    "functions": [
     "feathers"
    ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
   }
  },
  "halysites_catenularia": {
@@ -8105,6 +8225,13 @@
     "egg_sites",
     "foraging",
     "hiding"
+   ]
+  }
+ },
+ "heloderma_suspectum": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -8300,9 +8427,11 @@
  "hippopotamus_amphibius": {
   "addInnate": {
    "behaviors": [
+    "diving",
     "grass_grazing",
     "male_combat",
-    "plant_feeding"
+    "plant_feeding",
+    "swimming"
    ],
    "functions": [
     "internal_fertilisation",
@@ -8323,6 +8452,11 @@
   "removeInnate": {
    "functions": [
     "sweat_glands"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -8377,6 +8511,13 @@
    ]
   }
  },
+ "homo_erectus": {
+  "allow": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "homo_neanderthalensis": {
   "addInnate": {
    "behaviors": [
@@ -8410,7 +8551,8 @@
   },
   "allow": {
    "behaviors": [
-    "persistence_hunting"
+    "persistence_hunting",
+    "swimming"
    ]
   },
   "deny": {
@@ -8464,7 +8606,8 @@
   },
   "allow": {
    "behaviors": [
-    "persistence_hunting"
+    "persistence_hunting",
+    "swimming"
    ]
   },
   "deny": {
@@ -8613,6 +8756,13 @@
    ]
   }
  },
+ "hylobates_lar": {
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "hylonomus_lyelli": {
   "addInnate": {
    "behaviors": [
@@ -8746,6 +8896,11 @@
    "behaviors": [
     "burrowing_escape"
    ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
   }
  },
  "ichthyosaurus_communis": {
@@ -8784,6 +8939,11 @@
   "removeInnate": {
    "functions": [
     "eardrums"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -8824,6 +8984,9 @@
   "addInnate": {
    "functions": [
     "live_birth"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   },
   "deny": {
@@ -8831,6 +8994,11 @@
     "communal_roosts",
     "dam_building",
     "roosting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -9003,6 +9171,17 @@
   "removeInnate": {
    "functions": [
     "book_gills"
+   ]
+  }
+ },
+ "italopterus_magnificus": {
+  "addInnate": {
+   "behaviors": [
+    "active_predation",
+    "startle_escape"
+   ],
+   "functions": [
+    "gliding"
    ]
   }
  },
@@ -9256,7 +9435,8 @@
   },
   "deny": {
    "behaviors": [
-    "rafting"
+    "rafting",
+    "swimming"
    ]
   },
   "removeInnate": {
@@ -9273,6 +9453,7 @@
   },
   "allow": {
    "behaviors": [
+    "diving",
     "vocal_communication"
    ]
   },
@@ -9289,6 +9470,11 @@
   "addInnate": {
    "behaviors": [
     "omnivory_node"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -10245,7 +10431,8 @@
  "machimosaurus_hugii": {
   "addInnate": {
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "swimming"
    ],
    "functions": [
     "osteoderms"
@@ -10254,6 +10441,11 @@
   "deny": {
    "behaviors": [
     "rafting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -10411,6 +10603,13 @@
    "behaviors": [
     "biparental_care",
     "feeding_young"
+   ]
+  }
+ },
+ "mandrillus_sphinx": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -11173,21 +11372,6 @@
    ]
   }
  },
- "thalattosuchus_superciliosus": {
-  "addInnate": {
-   "behaviors": [
-    "active_predation"
-   ],
-   "functions": [
-    "tail_fin"
-   ]
-  },
-  "deny": {
-   "behaviors": [
-    "rafting"
-   ]
-  }
- },
  "miacis_parvivorus": {
   "addInnate": {
    "functions": [
@@ -11461,6 +11645,28 @@
    ]
   }
  },
+ "mongolarachne_jurassica": {
+  "addInnate": {
+   "functions": [
+    "book_lungs",
+    "venom_glands"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "antenna_grooming"
+   ],
+   "functions": [
+    "live_birth",
+    "tail_weapons"
+   ]
+  },
+  "removeInnate": {
+   "functions": [
+    "compound_eyes"
+   ]
+  }
+ },
  "monograptus_priodon": {
   "addInnate": {
    "functions": [
@@ -11623,12 +11829,14 @@
  "mourasuchus_arendsi": {
   "addInnate": {
    "behaviors": [
-    "foraging"
+    "foraging",
+    "swimming"
    ]
   },
   "allow": {
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "diving"
    ]
   },
   "deny": {
@@ -11672,7 +11880,8 @@
  "myocastor_coypus": {
   "addInnate": {
    "behaviors": [
-    "plant_feeding"
+    "plant_feeding",
+    "swimming"
    ],
    "functions": [
     "hindgut_fermentation",
@@ -11691,6 +11900,11 @@
   "removeInnate": {
    "behaviors": [
     "food_caching"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -11937,28 +12151,6 @@
    ]
   }
  },
- "mongolarachne_jurassica": {
-  "addInnate": {
-   "functions": [
-    "book_lungs",
-    "venom_glands"
-   ]
-  },
-  "deny": {
-   "behaviors": [
-    "antenna_grooming"
-   ],
-   "functions": [
-    "live_birth",
-    "tail_weapons"
-   ]
-  },
-  "removeInnate": {
-   "functions": [
-    "compound_eyes"
-   ]
-  }
- },
  "nesodon_imbricatus": {
   "addInnate": {
    "behaviors": [
@@ -11997,6 +12189,9 @@
   "deny": {
    "functions": [
     "gliding"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -12071,7 +12266,9 @@
  "obdurodon_dicksoni": {
   "addInnate": {
    "behaviors": [
-    "burrow_nests"
+    "burrow_nests",
+    "diving",
+    "swimming"
    ],
    "functions": [
     "beak"
@@ -12085,6 +12282,11 @@
    ],
    "functions": [
     "gliding"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -12605,6 +12807,13 @@
    ]
   }
  },
+ "ouroborus_cataphractus": {
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "ozobranchus_margoi": {
   "addInnate": {
    "functions": [
@@ -12680,6 +12889,9 @@
   "addInnate": {
    "functions": [
     "live_birth"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   },
   "deny": {
@@ -12687,6 +12899,11 @@
     "antler_tournaments",
     "communal_roosts",
     "dam_building"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -13175,6 +13392,13 @@
    ]
   }
  },
+ "pavo_cristatus": {
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "pederpes_finneyae": {
   "deny": {
    "functions": [
@@ -13382,7 +13606,9 @@
  "pezosiren_portelli": {
   "addInnate": {
    "behaviors": [
-    "plant_feeding"
+    "diving",
+    "plant_feeding",
+    "swimming"
    ],
    "functions": [
     "hindgut_fermentation",
@@ -13401,6 +13627,11 @@
   "removeInnate": {
    "behaviors": [
     "nesting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -13570,6 +13801,22 @@
    ]
   }
  },
+ "pholiderpeton_attheyi": {
+  "addInnate": {
+   "behaviors": [
+    "ambush_hunting"
+   ],
+   "functions": [
+    "tail_fin",
+    "three_chambered_heart"
+   ]
+  },
+  "allow": {
+   "functions": [
+    "aquatic_larvae"
+   ]
+  }
+ },
  "phorusrhacos_longissimus": {
   "addInnate": {
    "behaviors": [
@@ -13672,6 +13919,18 @@
   "removeInnate": {
    "functions": [
     "temperature_sex"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
+ "phyllobates_terribilis": {
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -13877,7 +14136,9 @@
   "addInnate": {
    "behaviors": [
     "burrow_nests",
-    "foraging"
+    "diving",
+    "foraging",
+    "swimming"
    ],
    "functions": [
     "venom_glands"
@@ -13898,15 +14159,10 @@
    "behaviors": [
     "family_groups"
    ]
-  }
- },
- "vinlandostrophia_ponderosa": {
-  "deny": {
+  },
+  "allow": {
    "behaviors": [
-    "aggression",
-    "egg_sites",
-    "foraging",
-    "winner_effect"
+    "diving"
    ]
   }
  },
@@ -14273,10 +14529,28 @@
    ]
   }
  },
+ "prorastomus_sirenoides": {
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
+  },
+  "addInnate": {
+   "behaviors": [
+    "diving",
+    "swimming"
+   ]
+  }
+ },
  "prosalirus_bitis": {
   "addInnate": {
    "functions": [
     "skin_breathing"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -14353,6 +14627,13 @@
     "nesting",
     "provisioned_cells",
     "silk_shelters"
+   ]
+  }
+ },
+ "proterogyrinus_scheelei": {
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -14453,17 +14734,6 @@
   }
  },
  "protospongia_novaki": {
-  "deny": {
-   "behaviors": [
-    "aggression",
-    "egg_sites",
-    "foraging",
-    "hiding",
-    "spawning_aggregations"
-   ]
-  }
- },
- "cyathophycus_rhenanus": {
   "deny": {
    "behaviors": [
     "aggression",
@@ -14609,6 +14879,13 @@
    ]
   }
  },
+ "pterois_volitans": {
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
+   ]
+  }
+ },
  "pterygotus_anglicus": {
   "addInnate": {
    "behaviors": [
@@ -14623,6 +14900,19 @@
     "rafting",
     "silk_traps",
     "tube_building"
+   ]
+  }
+ },
+ "puijila_darwini": {
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
+  },
+  "addInnate": {
+   "behaviors": [
+    "diving",
+    "swimming"
    ]
   }
  },
@@ -14681,6 +14971,7 @@
    "behaviors": [
     "active_predation",
     "nest_defence",
+    "swimming",
     "vocal_communication"
    ],
    "functions": [
@@ -14710,6 +15001,11 @@
    ],
    "functions": [
     "spines"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -14933,11 +15229,19 @@
    "functions": [
     "secondary_palate",
     "tooth_replacement"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   },
   "deny": {
    "behaviors": [
     "rafting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -15266,11 +15570,19 @@
   "addInnate": {
    "functions": [
     "secondary_palate"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   },
   "deny": {
    "behaviors": [
     "rafting"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -15567,6 +15879,11 @@
    "functions": [
     "gliding"
    ]
+  },
+  "deny": {
+   "behaviors": [
+    "swimming"
+   ]
   }
  },
  "shenacanthus_vermiformis": {
@@ -15763,6 +16080,9 @@
   "deny": {
    "functions": [
     "gliding"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -15770,6 +16090,11 @@
   "addInnate": {
    "functions": [
     "internal_fertilisation"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -16040,6 +16365,19 @@
    ]
   }
  },
+ "sobrarbesiren_cardieli": {
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
+  },
+  "addInnate": {
+   "behaviors": [
+    "diving",
+    "swimming"
+   ]
+  }
+ },
  "solenopsis_invicta": {
   "addInnate": {
    "behaviors": [
@@ -16125,7 +16463,8 @@
  "spinosaurus_aegyptiacus": {
   "addInnate": {
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "swimming"
    ],
    "functions": [
     "hard_eggshell",
@@ -16136,6 +16475,11 @@
   "deny": {
    "behaviors": [
     "incubation"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -16619,6 +16963,25 @@
    ]
   }
  },
+ "synanceia_verrucosa": {
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
+   ]
+  }
+ },
+ "synchiropus_splendidus": {
+  "removeInnate": {
+   "functions": [
+    "venom_glands"
+   ]
+  },
+  "addInnate": {
+   "functions": [
+    "toxic_skin"
+   ]
+  }
+ },
  "synthetoceras_tricornatus": {
   "addInnate": {
    "behaviors": [
@@ -16855,6 +17218,30 @@
    ]
   }
  },
+ "tapirus_indicus": {
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
+  },
+  "addInnate": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
+ "tapirus_polkensis": {
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
+  },
+  "addInnate": {
+   "behaviors": [
+    "swimming"
+   ]
+  }
+ },
  "tarbosaurus_bataar": {
   "addInnate": {
    "behaviors": [
@@ -16987,6 +17374,9 @@
   "deny": {
    "functions": [
     "gliding"
+   ],
+   "behaviors": [
+    "swimming"
    ]
   }
  },
@@ -17116,6 +17506,21 @@
    ]
   }
  },
+ "thalattosuchus_superciliosus": {
+  "addInnate": {
+   "behaviors": [
+    "active_predation"
+   ],
+   "functions": [
+    "tail_fin"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "rafting"
+   ]
+  }
+ },
  "thecosmilia_trichotoma": {
   "addInnate": {
    "functions": [
@@ -17182,17 +17587,6 @@
     "burrowing_escape",
     "food_stealing",
     "roosting"
-   ]
-  }
- },
- "italopterus_magnificus": {
-  "addInnate": {
-   "behaviors": [
-    "active_predation",
-    "startle_escape"
-   ],
-   "functions": [
-    "gliding"
    ]
   }
  },
@@ -17326,6 +17720,11 @@
     "paired_fins",
     "tail_fin"
    ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
+   ]
   }
  },
  "titanichthys_agassizi": {
@@ -17350,7 +17749,8 @@
  "titanoboa_cerrejonensis": {
   "addInnate": {
    "behaviors": [
-    "ambush_hunting"
+    "ambush_hunting",
+    "swimming"
    ],
    "functions": [
     "live_birth"
@@ -17358,6 +17758,7 @@
   },
   "allow": {
    "behaviors": [
+    "diving",
     "nesting"
    ]
   },
@@ -17622,6 +18023,13 @@
    ],
    "functions": [
     "gliding"
+   ]
+  }
+ },
+ "triadobatrachus_massinoti": {
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -18023,7 +18431,8 @@
   "addInnate": {
    "behaviors": [
     "ambush_hunting",
-    "stalking"
+    "stalking",
+    "swimming"
    ],
    "functions": [
     "blubber",
@@ -18040,6 +18449,11 @@
   "removeInnate": {
    "behaviors": [
     "hiding"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "diving"
    ]
   }
  },
@@ -18238,6 +18652,16 @@
    ]
   }
  },
+ "vinlandostrophia_ponderosa": {
+  "deny": {
+   "behaviors": [
+    "aggression",
+    "egg_sites",
+    "foraging",
+    "winner_effect"
+   ]
+  }
+ },
  "volaticotherium_antiquum": {
   "addInnate": {
    "behaviors": [
@@ -18378,6 +18802,13 @@
    ],
    "functions": [
     "planktonic_larvae"
+   ]
+  }
+ },
+ "weigeltisaurus_jaekeli": {
+  "addInnate": {
+   "functions": [
+    "gliding"
    ]
   }
  },
@@ -18633,6 +19064,11 @@
   "addInnate": {
    "functions": [
     "gliding"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "swimming"
    ]
   }
  },

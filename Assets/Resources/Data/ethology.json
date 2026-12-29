@@ -3234,6 +3234,58 @@
       }
     },
     {
+      "id": "swimming",
+      "displayName": "Swimming",
+      "branch": "migration",
+      "tier": 3,
+      "row": 0,
+      "cost": 12,
+      "prerequisites": [
+        "land_excursions"
+      ],
+      "unlocksGenes": [],
+      "description": "Paddling out over shallow seas and lakes (bears, deer, rodents, frogs, lizards).",
+      "lore": "Most land animals can swim without learning how, and swimming let them cross rivers, reach islands and escape what hunted them on land. Mammals paddle with the same alternating strokes they walk with, head held up: dogs, deer, rodents and big cats all do, moose swim across lakes to feed on water plants, and elephants breathe through their raised trunks like a snorkel. A polar bear fitted with a tracking collar swam 687 km in nine days across open water. Frogs swim with a froglike breaststroke, kicking both webbed hind feet together and gliding between kicks, while lizards and snakes throw their whole body into waves, like a fish. Even so a land animal tires far from shore: it stays in the shallows along the coast and across lakes and cannot cross the open ocean.",
+      "task": {
+        "kind": "escape",
+        "count": 3,
+        "at": "place",
+        "what": [
+          "FreshWater",
+          "SaltWater"
+        ]
+      },
+      "effects": {
+        "swim": true
+      }
+    },
+    {
+      "id": "diving",
+      "displayName": "Diving",
+      "branch": "migration",
+      "tier": 4,
+      "row": 0,
+      "cost": 14,
+      "prerequisites": [
+        "swimming"
+      ],
+      "unlocksGenes": [],
+      "description": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
+      "lore": "Some air-breathers went further than swimming and learned to go under for a while. Kingfishers plunge from a perch to seize a fish and are back in the air within seconds; dippers walk along stream beds underwater; hippos and tapirs do not swim at all in deep water but walk along the bottom, holding their breath for minutes; marine iguanas of the Galapagos dive to graze algae off the rocks and haul out again to warm up. The one thing they cannot do is stay: they breathe air, so every dive ends at the surface, and an animal held down drowns. Spinosaurus, with its dense bones, may have been a diver too.",
+      "task": {
+        "kind": "kill",
+        "count": 3,
+        "at": "place",
+        "what": [
+          "Seabed",
+          "Lakebed"
+        ]
+      },
+      "effects": {
+        "dive": true
+      }
+    },
+    {
       "id": "nomadic_herds",
       "displayName": "Nomadic Herds",
       "branch": "migration",

@@ -207,7 +207,7 @@ namespace NaturalHistory.World
                 case "groundFinds":    e.groundFinds = true; break;
                 case "desertAdapted":  e.desertAdapted = true; break;
                 case "coldAdapted":    e.coldAdapted = true; break;
-                case "shallowSea":     e.shallowSea = true; break;
+                case "shallowSea":     e.swim = true; break;
                 case "underMoves":     e.underMoves = true; break;
                 case "restoreAt":      if (string.IsNullOrEmpty(arg)) return false; if (!e.restoreAt.Contains(arg)) e.restoreAt.Add(arg); break;
                 default: return false;

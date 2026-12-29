@@ -25,7 +25,8 @@
    "patch_foraging",
    "shelter_resting",
    "home_range",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Abalone": {
@@ -256,7 +257,8 @@
    "active_predation",
    "patch_foraging",
    "territoriality",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Anglerfish": {
@@ -436,7 +438,8 @@
    "threat_display",
    "home_range",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Aphid": {
@@ -511,7 +514,8 @@
    "ambush_hunting",
    "pursuit_hunting",
    "active_predation",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Archaeocyath": {
@@ -551,7 +555,8 @@
    "active_predation",
    "plant_feeding",
    "scavenging",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Armadillo": {
@@ -583,7 +588,8 @@
    "nocturnal_refuge",
    "patch_foraging",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Arrow worm": {
@@ -860,7 +866,8 @@
    "shelter_resting",
    "winter_dens",
    "home_range",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Bear": {
@@ -892,7 +899,8 @@
    "male_combat",
    "food_caching",
    "home_range",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Bear dog": {
@@ -918,7 +926,8 @@
    "scavenging",
    "omnivory_node",
    "burrow_nests",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Bee": {
@@ -1106,7 +1115,8 @@
    "food_stealing",
    "creches",
    "social_grooming",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Billfish": {
@@ -1204,7 +1214,8 @@
    "active_predation",
    "hiding",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Bony fish": {
@@ -1297,7 +1308,8 @@
    "territoriality",
    "hiding",
    "daily_rhythm",
-   "panting"
+   "panting",
+   "swimming"
   ]
  },
  "Bristletail": {
@@ -1367,7 +1379,8 @@
    "male_combat",
    "head_butting",
    "herding",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Bryozoan": {
@@ -1493,7 +1506,8 @@
    "male_combat",
    "nomadic_herds",
    "grass_grazing",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Canid": {
@@ -1525,7 +1539,8 @@
    "submission",
    "scavenging",
    "daily_rhythm",
-   "panting"
+   "panting",
+   "swimming"
   ]
  },
  "Carpet shark": {
@@ -1601,7 +1616,8 @@
    "omnivory_node",
    "home_range",
    "daily_rhythm",
-   "deep_sleep"
+   "deep_sleep",
+   "swimming"
   ]
  },
  "Catfish": {
@@ -1666,7 +1682,8 @@
    "male_combat",
    "creches",
    "colour_signals",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Chalicothere": {
@@ -2056,7 +2073,8 @@
    "home_range",
    "freezing",
    "hiding",
-   "startle_escape"
+   "startle_escape",
+   "swimming"
   ]
  },
  "Conodont": {
@@ -2274,7 +2292,8 @@
    "daily_rhythm",
    "social_hierarchy",
    "active_predation",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Crocodyliform": {
@@ -2304,7 +2323,8 @@
    "omnivory_node",
    "nest_defence",
    "territoriality",
-   "burrow_systems"
+   "burrow_systems",
+   "swimming"
   ]
  },
  "Cuttlefish": {
@@ -2377,7 +2397,8 @@
    "feeding_young",
    "family_groups",
    "nocturnal_refuge",
-   "scavenging"
+   "scavenging",
+   "swimming"
   ]
  },
  "Cyprinid": {
@@ -2501,7 +2522,8 @@
    "social_hierarchy",
    "rival_assessment",
    "social_grooming",
-   "kin_recognition"
+   "kin_recognition",
+   "swimming"
   ]
  },
  "Demosponge": {
@@ -2539,7 +2561,8 @@
   ],
   "behaviors": [
    "plant_feeding",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Dicynodont therapsid": {
@@ -2565,7 +2588,8 @@
    "plant_feeding",
    "family_groups",
    "omnivory_node",
-   "herding"
+   "herding",
+   "swimming"
   ]
  },
  "Dinocephalian therapsid": {
@@ -2824,7 +2848,8 @@
    "omnivory_node",
    "startle_escape",
    "hiding",
-   "freezing"
+   "freezing",
+   "swimming"
   ]
  },
  "Early beetle": {
@@ -2901,7 +2926,8 @@
    "territoriality",
    "food_caching",
    "hiding",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Early cephalopod": {
@@ -2954,7 +2980,8 @@
   "behaviors": [
    "pursuit_hunting",
    "active_predation",
-   "burrow_nests"
+   "burrow_nests",
+   "swimming"
   ]
  },
  "Early crown bird": {
@@ -2982,7 +3009,8 @@
    "active_predation",
    "omnivory_node",
    "plant_feeding",
-   "deep_sleep"
+   "deep_sleep",
+   "swimming"
   ]
  },
  "Early dinosaur": {
@@ -3006,7 +3034,8 @@
    "pursuit_hunting",
    "omnivory_node",
    "scavenging",
-   "ambush_hunting"
+   "ambush_hunting",
+   "swimming"
   ]
  },
  "Early holometabolan": {
@@ -3074,7 +3103,8 @@
    "nocturnal_refuge",
    "burrow_nests",
    "hiding",
-   "crepuscular_activity"
+   "crepuscular_activity",
+   "swimming"
   ]
  },
  "Early metatherian": {
@@ -3094,7 +3124,8 @@
   "behaviors": [
    "active_predation",
    "scavenging",
-   "nocturnal_refuge"
+   "nocturnal_refuge",
+   "swimming"
   ]
  },
  "Early ornithischian": {
@@ -3118,7 +3149,8 @@
    "plant_feeding",
    "omnivory_node",
    "hiding",
-   "display_postures"
+   "display_postures",
+   "swimming"
   ]
  },
  "Early placental": {
@@ -3140,7 +3172,8 @@
    "plant_feeding",
    "fruit_eating",
    "nocturnal_refuge",
-   "hiding"
+   "hiding",
+   "swimming"
   ]
  },
  "Early ray-finned": {
@@ -3187,7 +3220,8 @@
    "active_predation",
    "hiding",
    "plant_feeding",
-   "startle_escape"
+   "startle_escape",
+   "swimming"
   ]
  },
  "Early ruminant": {
@@ -3209,7 +3243,8 @@
   "behaviors": [
    "plant_feeding",
    "hiding",
-   "freezing"
+   "freezing",
+   "swimming"
   ]
  },
  "Early snake": {
@@ -3230,7 +3265,8 @@
    "active_predation",
    "burrowing_escape",
    "hiding",
-   "constriction"
+   "constriction",
+   "swimming"
   ]
  },
  "Early teleost": {
@@ -3276,7 +3312,8 @@
    "ambush_hunting",
    "land_excursions",
    "hiding",
-   "basking"
+   "basking",
+   "swimming"
   ]
  },
  "Earwig": {
@@ -3355,7 +3392,8 @@
   "behaviors": [
    "plant_feeding",
    "display_postures",
-   "basking"
+   "basking",
+   "swimming"
   ]
  },
  "Elapid snake": {
@@ -3386,7 +3424,8 @@
    "hiding",
    "daily_rhythm",
    "nest_defence",
-   "pheromones"
+   "pheromones",
+   "swimming"
   ]
  },
  "Eldonid": {
@@ -3467,7 +3506,8 @@
   ],
   "behaviors": [
    "ambush_hunting",
-   "active_predation"
+   "active_predation",
+   "swimming"
   ]
  },
  "Embrithopod": {
@@ -3521,7 +3561,8 @@
    "dust_bathing",
    "deep_sleep",
    "daily_rhythm",
-   "panting"
+   "panting",
+   "swimming"
   ]
  },
  "Entelodont": {
@@ -3544,7 +3585,8 @@
    "scavenging",
    "male_combat",
    "active_predation",
-   "plant_feeding"
+   "plant_feeding",
+   "swimming"
   ]
  },
  "Eocrinoid": {
@@ -3591,7 +3633,8 @@
    "latrines",
    "kin_recognition",
    "fission_fusion",
-   "facial_expressions"
+   "facial_expressions",
+   "swimming"
   ]
  },
  "Eugeneodont": {
@@ -3676,7 +3719,8 @@
   "behaviors": [
    "active_predation",
    "nocturnal_refuge",
-   "hiding"
+   "hiding",
+   "swimming"
   ]
  },
  "Eutriconodont mammal": {
@@ -3788,7 +3832,8 @@
    "deep_sleep",
    "daily_rhythm",
    "panting",
-   "kin_recognition"
+   "kin_recognition",
+   "swimming"
   ]
  },
  "Flatfish": {
@@ -4090,7 +4135,8 @@
    "hiding",
    "social_hierarchy",
    "communal_roosts",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Gar": {
@@ -4462,7 +4508,8 @@
    "plant_feeding",
    "burrow_systems",
    "fruit_eating",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Gymnure": {
@@ -4619,7 +4666,8 @@
    "home_range",
    "nocturnal_refuge",
    "latrines",
-   "plant_feeding"
+   "plant_feeding",
+   "swimming"
   ]
  },
  "Hoatzin": {
@@ -4716,7 +4764,8 @@
    "mucus_cocoon",
    "burrowing_escape",
    "threat_display",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Horsehair worm": {
@@ -4816,7 +4865,8 @@
   "behaviors": [
    "active_predation",
    "scavenging",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Hybodont shark": {
@@ -4862,7 +4912,8 @@
    "siblicide",
    "burrow_nests",
    "daily_rhythm",
-   "food_caching"
+   "food_caching",
+   "swimming"
   ]
  },
  "Hyolith": {
@@ -5239,7 +5290,8 @@
    "crepuscular_activity",
    "food_caching",
    "daily_rhythm",
-   "grass_grazing"
+   "grass_grazing",
+   "swimming"
   ]
  },
  "Land slug": {
@@ -5347,7 +5399,8 @@
   ],
   "behaviors": [
    "burrowing_escape",
-   "ambush_hunting"
+   "ambush_hunting",
+   "swimming"
   ]
  },
  "Leptictid": {
@@ -5459,7 +5512,8 @@
    "threat_display",
    "scavenging",
    "daily_rhythm",
-   "puffing_up"
+   "puffing_up",
+   "swimming"
   ]
  },
  "Loach and sucker": {
@@ -5502,7 +5556,8 @@
   "behaviors": [
    "ambush_hunting",
    "active_predation",
-   "land_excursions"
+   "land_excursions",
+   "swimming"
   ]
  },
  "Lobopodian": {
@@ -5663,7 +5718,8 @@
    "egg_guarding",
    "egg_sites",
    "shelter_resting",
-   "nocturnal_refuge"
+   "nocturnal_refuge",
+   "swimming"
   ]
  },
  "Malawimonad": {
@@ -5773,7 +5829,8 @@
    "shade_seeking",
    "mate_guarding",
    "fission_fusion",
-   "panting"
+   "panting",
+   "swimming"
   ]
  },
  "Mayfly": {
@@ -5852,7 +5909,8 @@
    "pursuit_hunting",
    "stalking",
    "territoriality",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Mesosaur": {
@@ -5921,7 +5979,8 @@
    "stalking",
    "ambush_hunting",
    "territoriality",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Mite": {
@@ -6033,7 +6092,8 @@
    "burrowing_escape",
    "patch_foraging",
    "home_range",
-   "incubation"
+   "incubation",
+   "swimming"
   ]
  },
  "Moray eel": {
@@ -6213,7 +6273,8 @@
    "territoriality",
    "cooperative_breeding",
    "winter_dens",
-   "preening"
+   "preening",
+   "swimming"
   ]
  },
  "Mygalomorph spider": {
@@ -6401,7 +6462,8 @@
    "active_predation",
    "male_combat",
    "territoriality",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Nothosaur": {
@@ -6622,7 +6684,8 @@
   ],
   "behaviors": [
    "active_predation",
-   "ambush_hunting"
+   "ambush_hunting",
+   "swimming"
   ]
  },
  "Orb-weaver spider": {
@@ -6716,7 +6779,8 @@
    "creches",
    "egg_sites",
    "selfish_herd",
-   "colonial_nesting"
+   "colonial_nesting",
+   "swimming"
   ]
  },
  "Orthide brachiopod": {
@@ -6792,7 +6856,8 @@
    "dust_bathing",
    "harems",
    "deep_sleep",
-   "panting"
+   "panting",
+   "swimming"
   ]
  },
  "Owl": {
@@ -6856,7 +6921,8 @@
   "behaviors": [
    "active_predation",
    "scavenging",
-   "ambush_hunting"
+   "ambush_hunting",
+   "swimming"
   ]
  },
  "Oyster": {
@@ -7041,7 +7107,8 @@
    "active_predation",
    "burrow_nests",
    "patch_foraging",
-   "threat_display"
+   "threat_display",
+   "swimming"
   ]
  },
  "Pantodont": {
@@ -7455,7 +7522,8 @@
   ],
   "behaviors": [
    "active_predation",
-   "hiding"
+   "hiding",
+   "swimming"
   ]
  },
  "Pig": {
@@ -7492,7 +7560,8 @@
    "alarm_calls",
    "skin_rubbing",
    "group_vigilance",
-   "panting"
+   "panting",
+   "swimming"
   ]
  },
  "Pig-nosed turtle": {
@@ -7622,7 +7691,8 @@
    "leks",
    "seasonal_migration",
    "kin_recognition",
-   "land_excursions"
+   "land_excursions",
+   "swimming"
   ]
  },
  "Pit viper": {
@@ -7654,7 +7724,8 @@
    "home_range",
    "shelter_resting",
    "ritualised_fighting",
-   "pheromones"
+   "pheromones",
+   "swimming"
   ]
  },
  "Placoderm": {
@@ -7767,7 +7838,8 @@
    "territoriality",
    "shelter_resting",
    "nocturnal_refuge",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Plesiosaur": {
@@ -7839,7 +7911,8 @@
    "female_choice",
    "landmark_maps",
    "home_range",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Polychaete": {
@@ -8054,7 +8127,8 @@
    "infanticide",
    "reciprocal_altruism",
    "harems",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Proarticulate": {
@@ -8110,7 +8184,8 @@
    "referential_calls",
    "bathing",
    "skin_rubbing",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Procolophonid": {
@@ -8191,7 +8266,8 @@
    "male_combat",
    "rutting_season",
    "stotting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Proto-frog": {
@@ -8217,7 +8293,8 @@
    "startle_escape",
    "land_excursions",
    "hiding",
-   "egg_sites"
+   "egg_sites",
+   "swimming"
   ]
  },
  "Protobranch bivalve": {
@@ -8456,7 +8533,8 @@
    "male_combat",
    "shelter_resting",
    "home_range",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Radiodont": {
@@ -8517,7 +8595,8 @@
    "freezing",
    "crepuscular_activity",
    "woven_nests",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Rangeomorph": {
@@ -8553,7 +8632,8 @@
    "freezing",
    "home_range",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Rauisuchian pseudosuchian": {
@@ -8713,7 +8793,8 @@
   ],
   "behaviors": [
    "plant_feeding",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Rhea": {
@@ -8755,7 +8836,8 @@
    "brood_parasitism",
    "dust_bathing",
    "harems",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Rhinocerotoid": {
@@ -8789,7 +8871,8 @@
    "skin_rubbing",
    "home_range",
    "crepuscular_activity",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Rhynchocephalian": {
@@ -8819,7 +8902,8 @@
    "egg_sites",
    "shelter_resting",
    "home_range",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Rhynchosaur": {
@@ -8953,7 +9037,8 @@
    "dust_bathing",
    "infanticide",
    "daily_rhythm",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Roller": {
@@ -9074,7 +9159,8 @@
    "home_range",
    "crepuscular_activity",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Salamander": {
@@ -9118,7 +9204,8 @@
    "mucus_cocoon",
    "courtship_dance",
    "magnetic_navigation",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Sauropod dinosaur": {
@@ -9750,7 +9837,8 @@
   "behaviors": [
    "active_predation",
    "ambush_hunting",
-   "home_range"
+   "home_range",
+   "swimming"
   ]
  },
  "Shipworm": {
@@ -9804,7 +9892,8 @@
    "active_predation",
    "threat_display",
    "home_range",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Shorebird": {
@@ -9844,7 +9933,8 @@
    "star_navigation",
    "active_predation",
    "ocean_migration",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Shuvosaurid pseudosuchian": {
@@ -9986,7 +10076,8 @@
    "traditions",
    "home_range",
    "sperm_competition",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Snakefly": {
@@ -10124,7 +10215,8 @@
    "active_predation",
    "mucus_cocoon",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Sparassodont": {
@@ -10154,7 +10246,8 @@
    "crepuscular_activity",
    "nocturnal_refuge",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Sphenacodont synapsid": {
@@ -10185,7 +10278,8 @@
    "scavenging",
    "shade_seeking",
    "egg_sites",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Spiny lobster": {
@@ -10345,7 +10439,8 @@
    "home_range",
    "shelter_resting",
    "pheromones",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Squid": {
@@ -10832,7 +10927,8 @@
    "home_range",
    "shelter_resting",
    "nocturnal_refuge",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Tarantula": {
@@ -10906,7 +11002,8 @@
    "scavenging",
    "hiding",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Tenrec": {
@@ -10938,7 +11035,8 @@
    "home_range",
    "hiding",
    "stridulation",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Teratorn": {
@@ -11089,7 +11187,8 @@
    "pursuit_hunting",
    "active_predation",
    "ambush_hunting",
-   "scavenging"
+   "scavenging",
+   "swimming"
   ]
  },
  "Therocephalian therapsid": {
@@ -11160,7 +11259,8 @@
    "pack_hunting",
    "threat_display",
    "male_combat",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Thyreophoran dinosaur": {
@@ -11384,7 +11484,8 @@
    "shelter_resting",
    "territoriality",
    "daily_rhythm",
-   "puffing_up"
+   "puffing_up",
+   "swimming"
   ]
  },
  "Tree sloth": {
@@ -11414,7 +11515,8 @@
    "basking",
    "home_range",
    "shelter_resting",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Trigoniid bivalve": {
@@ -11616,7 +11718,8 @@
    "moulting_behaviour",
    "seasonal_migration",
    "natal_homing",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Tube worm": {
@@ -11775,7 +11878,8 @@
    "stalking",
    "basking",
    "home_range",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Velvet worm": {
@@ -11882,7 +11986,8 @@
    "seasonal_migration",
    "home_range",
    "pheromones",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Waterfowl": {
@@ -11928,7 +12033,8 @@
    "half_brain_sleep",
    "family_groups",
    "deep_sleep",
-   "daily_rhythm"
+   "daily_rhythm",
+   "swimming"
   ]
  },
  "Weigeltisaurid": {

@@ -206,6 +206,11 @@ namespace NaturalHistory.UI
             {
                 if (to() is not MapLayer layer) return;
                 restTip.text = Loc.F("Go to the {0} on this tile, for an action. It stays there as it moves, until it goes back.", LayerName(layer));
+                var g = Copy?.group;
+                if (g != null && layer == MapLayer.Sky && !Niches.IsHighFlyer(g.Definition) && (Niches.IsGlider(g.Definition) || !Niches.IsFlyer(g.Definition) || Niches.WindBorne(g.Definition)))
+                    restTip.text += " " + Loc.T("It has no wings to stay up: it must come down again before the turn ends, or it loses all its HP.");
+                else if (g != null && layer == MapLayer.Under && g.Cell != null && g.Cell.IsWater && Niches.Visitor(g.Definition))
+                    restTip.text += " " + Loc.T("Only for a dive: it must be back on the surface before the turn ends, or it drowns and loses all its HP.");
                 restTip.RemoveFromClassList("hidden");
                 restTip.BringToFront();
                 PlaceTip(root, e.position);

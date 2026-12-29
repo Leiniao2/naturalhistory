@@ -1711,10 +1711,13 @@
    "why": "The one coldAdapted item"
   },
   "salt_glands": {
+   "at": [
+    "SaltLake"
+   ],
    "effects": {
-    "shallowSea": true
+    "starveResist": 0.2
    },
-   "why": "The one shallowSea item (disasterResist dropped: diapause holds global)"
+   "why": "Flamingos, ducks and reptiles drink the brine and feed on salt lakes (its shallowSea moved to the Swimming behaviour)"
   },
   "blowhole": {
    "at": [
@@ -3431,6 +3434,18 @@
     "guard": 0.15
    },
    "why": "Toads swell up when a snake finds them in the marsh"
+  },
+  "swimming": {
+   "effects": {
+    "swim": true
+   },
+   "why": "Swimming: a land animal swims out onto the shallow sea along the continental margin and onto lakes, unharmed (the old shallowSea of salt_glands, now with lakes)"
+  },
+  "diving": {
+   "effects": {
+    "dive": true
+   },
+   "why": "Diving: some land and sky animals go down to the bed of that shallow water, and drown (lose all HP) if they end a turn there"
   }
  }
 }

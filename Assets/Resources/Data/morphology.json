@@ -2582,8 +2582,11 @@
         ]
       },
       "effects": {
-        "shallowSea": true
-      }
+        "starveResist": 0.2
+      },
+      "at": [
+        "SaltLake"
+      ]
     },
     {
       "id": "loop_of_henle",

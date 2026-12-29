@@ -764,22 +764,22 @@ namespace NaturalHistory.World
                 if (unsuited > 0f && g.Hp > 0f) g.Hp -= unsuited;
                 var (stung, by) = Bioworks.Sting(g); // a glowworm grotto's sticky threads, on its tile and next to it
                 if (stung > 0f && g.Hp > 0f) g.Hp -= Mathf.Max(1f, Mathf.Round(stung * g.MaxHp));
-                bool blown = g.Layer == MapLayer.Sky && Niches.WindBorne(g.Definition) && g.Hp > 0f; // an insect left up in the sky
-                if (blown)
-                {
-                    g.Hp -= g.Loss(Niches.WindBorneLoss * g.MaxHp);
-                    if (g.Hp > 0f) ReportFor(g, Loc.F("Your {0} was blown about the sky and lost half its HP", Loc.T(g.Definition.commonName)));
-                }
+                // left up in the sky without wings to stay there (an insect, a glider, a ballooner), or down on
+                // the bed of the water (a land or sky animal that dived): all its HP is lost
+                bool blown = Niches.Stranded(g) && g.Hp > 0f;
+                bool drowned = Niches.Submerged(g) && g.Hp > 0f;
+                if (blown || drowned) g.Hp = 0f;
                 if (g.Hp > 0f) continue;
                 var name = Loc.T(g.Definition.commonName);
                 var cell = g.Cell;
                 bool yours = g.Owner != null && g.Owner.IsHuman;
                 Destroy(g);
                 about = g;
-                if (yours) Report(fed && poisoned ? Loc.F("Your {0} died of poison", name)
+                if (yours) Report(blown ? Loc.F("Your {0} was left up in the sky and lost", name)
+                                : drowned ? Loc.F("Your {0} was left on the bed of the water and drowned", name)
+                                : fed && poisoned ? Loc.F("Your {0} died of poison", name)
                                 : fed && unsuited > 0f ? Loc.F("Your {0} died on ground it isn't made for", name)
                                 : fed && stung > 0f && by != null ? Loc.F("Your {0} was caught in a {1}", name, Loc.T(by.Definition.name))
-                                : fed && blown ? Loc.F("Your {0} was blown away in the sky", name)
                                 : Loc.F("Your {0} starved: no food on its tile or next to it", name), cell);
                 else Debug.Log($"[Combat] A {g.Definition.commonName} died ({(fed ? "poison or unsuited ground" : "starved")})");
             }

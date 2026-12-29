@@ -2161,6 +2161,18 @@
    "prompt": "Rafting: a silhouette illustration of the animal behaviour \"Rafting\" (Migratory Behaviour). Crossing oceans on floating vegetation. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
+   "id": "b_swimming",
+   "tree": "ethology",
+   "item": "swimming",
+   "prompt": "Swimming: a silhouette illustration of the animal behaviour \"Swimming\" (Migratory Behaviour). Paddling out over shallow seas and lakes (bears, deer, rodents, frogs, lizards). The animals shown only as flat solid-colour silhouettes, caught in the act."
+  },
+  {
+   "id": "b_diving",
+   "tree": "ethology",
+   "item": "diving",
+   "prompt": "Diving: a silhouette illustration of the animal behaviour \"Diving\" (Migratory Behaviour). Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins). The animals shown only as flat solid-colour silhouettes, caught in the act."
+  },
+  {
    "id": "b_nomadic_herds",
    "tree": "ethology",
    "item": "nomadic_herds",

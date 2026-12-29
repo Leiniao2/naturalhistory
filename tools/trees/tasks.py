@@ -240,6 +240,8 @@ T = {
     "sun_compass": ("item", ["compound_eyes", "camera_eyes"], "range"), "landmark_maps": ("eat", "away"),  # finding the way back from a far foraging trip
     "mass_dispersal": ("groups", "away"), "natal_homing": ("reproduce", "place", ["River"]), "path_integration": ("found", "place", ["Desert", "Plain"]),  # path_integration: finding the way home across open, featureless ground
     "star_navigation": ("range", "cold"), "rafting": ("cross", "place", ["Coast"]),
+    "swimming": ("escape", "place", ["FreshWater", "SaltWater"]),  # taking to the water to get away; diving: a kill made by the shallow bed
+    "diving": ("kill", "place", ["Seabed", "Lakebed"]),
     "nomadic_herds": ("found", "crowd"), "altitudinal_migration": ("climb", "place", ["Mountain", "Hill"]), "ballooning": ("range", "plains"),  # nomadic_herds: the herd settles new pasture together
     "magnetic_navigation": "range", "ocean_migration": ("range", "water"),
     # nest building: building its bioworks (a reef, a mound, a web, a nest...)

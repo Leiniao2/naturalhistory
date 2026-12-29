@@ -39,7 +39,7 @@ namespace NaturalHistory.World
             return (e.desertAdapted && kind == TerrainKind.Desert)
                 || (e.coldAdapted && (kind is TerrainKind.Tundra or TerrainKind.IceSheet or TerrainKind.Mountain || cell.IsMountain))
                 || (e.mountainClimb && (kind == TerrainKind.Mountain || cell.IsMountain || cell.Biome == TerrainKind.Mountain))
-                || (e.shallowSea && Niches.ShallowSea(cell));
+                || (e.swim && Niches.Swimmable(cell));
         }
 
         public static float Of(SpeciesDefinition def, HexCell cell, MapLayer layer)

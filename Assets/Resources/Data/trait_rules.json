@@ -8867,6 +8867,18 @@
     "Bony fish",
     "Squamate"
    ]
+  },
+  {
+   "item": "swimming",
+   "tags": [
+    "Tetrapod"
+   ]
+  },
+  {
+   "item": "diving",
+   "tags": [
+    "Tetrapod"
+   ]
   }
  ],
  "innate": [
@@ -11847,6 +11859,18 @@
    "tags": [
     "hunter"
    ]
+  },
+  {
+   "item": "swimming",
+   "tags": [
+    "walks"
+   ]
+  },
+  {
+   "item": "diving",
+   "tags": [
+    "walks|flies"
+   ]
   }
  ],
  "speciesDeny": [
@@ -11935,7 +11959,8 @@
    "species": "aegyptopithecus_zeuxis",
    "functions": [],
    "behaviors": [
-    "language"
+    "language",
+    "swimming"
    ]
   },
   {
@@ -12363,6 +12388,13 @@
    ]
   },
   {
+   "species": "arboroharamiya_jenkinsi",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "archaeolepis_mane",
    "functions": [
     "gliding"
@@ -12396,6 +12428,13 @@
    ],
    "behaviors": [
     "rafting"
+   ]
+  },
+  {
+   "species": "archicebus_achilles",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -12728,7 +12767,8 @@
     "gliding"
    ],
    "behaviors": [
-    "autotomy"
+    "autotomy",
+    "swimming"
    ]
   },
   {
@@ -12909,6 +12949,13 @@
    ]
   },
   {
+   "species": "cacops_aspidephorus",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "california_condor",
    "functions": [],
    "behaviors": [
@@ -13062,6 +13109,13 @@
    ]
   },
   {
+   "species": "carlito_syrichta",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "carnotaurus_sastrei",
    "functions": [],
    "behaviors": [
@@ -13128,6 +13182,13 @@
     "silk_shelters",
     "waggle_dance",
     "wax_combs"
+   ]
+  },
+  {
+   "species": "cebuella_pygmaea",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -13298,12 +13359,20 @@
    ]
   },
   {
+   "species": "chrysolophus_pictus",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "cistecephalus_microrhinus",
    "functions": [
     "gliding"
    ],
    "behaviors": [
-    "pursuit_hunting"
+    "pursuit_hunting",
+    "swimming"
    ]
   },
   {
@@ -13778,7 +13847,8 @@
    "behaviors": [
     "gestures",
     "language",
-    "large_societies"
+    "large_societies",
+    "swimming"
    ]
   },
   {
@@ -14158,7 +14228,9 @@
    "functions": [
     "gliding"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "dilophosaurus_wetherilli",
@@ -14236,7 +14308,8 @@
    "species": "docofossor_brachydactylus",
    "functions": [],
    "behaviors": [
-    "persistence_hunting"
+    "persistence_hunting",
+    "swimming"
    ]
   },
   {
@@ -14262,6 +14335,13 @@
    "functions": [],
    "behaviors": [
     "rafting"
+   ]
+  },
+  {
+   "species": "draco_volans",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -14541,6 +14621,13 @@
    ]
   },
   {
+   "species": "eomaia_scansoria",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "eophalangium_sheari",
    "functions": [
     "venom_glands"
@@ -14583,6 +14670,13 @@
    "functions": [],
    "behaviors": [
     "nectar_feeding_node"
+   ]
+  },
+  {
+   "species": "eosimias_sinensis",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -14909,6 +15003,13 @@
     "mass_dispersal",
     "nectar_feeding_node",
     "rafting"
+   ]
+  },
+  {
+   "species": "gekko_gecko",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -15393,6 +15494,13 @@
    ]
   },
   {
+   "species": "heloderma_suspectum",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "henodus_chelyops",
    "functions": [
     "gliding"
@@ -15598,6 +15706,13 @@
     "nesting",
     "pair_bonds",
     "rafting"
+   ]
+  },
+  {
+   "species": "hylobates_lar",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -15905,7 +16020,8 @@
    "species": "kaprosuchus_saharicus",
    "functions": [],
    "behaviors": [
-    "rafting"
+    "rafting",
+    "swimming"
    ]
   },
   {
@@ -16352,6 +16468,13 @@
     "nectar_feeding_node",
     "sleeping_on_the_wing",
     "tool_use"
+   ]
+  },
+  {
+   "species": "mandrillus_sphinx",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -17097,7 +17220,9 @@
    "functions": [
     "gliding"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "nipponites_mirabilis",
@@ -17365,6 +17490,13 @@
    ]
   },
   {
+   "species": "ouroborus_cataphractus",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "ozobranchus_margoi",
    "functions": [
     "bioluminescence",
@@ -17626,6 +17758,13 @@
    ]
   },
   {
+   "species": "pavo_cristatus",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "pederpes_finneyae",
    "functions": [
     "gliding"
@@ -17814,6 +17953,20 @@
     "land_excursions",
     "rafting",
     "tool_use"
+   ]
+  },
+  {
+   "species": "phrynosoma_cornutum",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
+   "species": "phyllobates_terribilis",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -18693,6 +18846,13 @@
    ]
   },
   {
+   "species": "sharovipteryx_mirabilis",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "shenacanthus_vermiformis",
    "functions": [
     "gliding"
@@ -18799,7 +18959,16 @@
    "functions": [
     "gliding"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
+   "species": "sinodelphys_szalayi",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "sinosauropteryx_prima",
@@ -19374,7 +19543,9 @@
    "functions": [
     "gliding"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "tetragraptus_approximatus",
@@ -20111,6 +20282,13 @@
    ]
   },
   {
+   "species": "xianglong_zhaoi",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "xianguangia_sinica",
    "functions": [],
    "behaviors": [
@@ -20261,9 +20439,17 @@
    ]
   },
   {
+   "species": "ambulocetus_natans",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "american_alligator",
    "functions": [],
    "behaviors": [
+    "diving",
     "infrasound"
    ]
   },
@@ -20382,6 +20568,13 @@
    ]
   },
   {
+   "species": "baryonyx_walkeri",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "bombus_terrestris",
    "functions": [],
    "behaviors": [
@@ -20393,6 +20586,13 @@
    "functions": [],
    "behaviors": [
     "silk_shelters"
+   ]
+  },
+  {
+   "species": "boverisuchus_magnifrontis",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -20408,6 +20608,13 @@
     "cnidocytes"
    ],
    "behaviors": []
+  },
+  {
+   "species": "brown_rat",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
   },
   {
    "species": "cameroceras",
@@ -20428,6 +20635,20 @@
    "functions": [],
    "behaviors": [
     "land_excursions"
+   ]
+  },
+  {
+   "species": "castorocauda_lutrasimilis",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
+   "species": "castoroides_ohioensis",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -20476,6 +20697,7 @@
    "species": "chelotriton_paradoxus",
    "functions": [],
    "behaviors": [
+    "diving",
     "vocal_communication"
    ]
   },
@@ -20536,6 +20758,7 @@
     "alarm_calls",
     "deep_sleep",
     "display_postures",
+    "diving",
     "female_choice",
     "freezing",
     "half_brain_sleep",
@@ -20592,6 +20815,13 @@
    "behaviors": []
   },
   {
+   "species": "deinosuchus_riograndensis",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "desmatodon_hesperis",
    "functions": [
     "amniotic_egg",
@@ -20606,6 +20836,13 @@
    ],
    "behaviors": [
     "blood_feeding"
+   ]
+  },
+  {
+   "species": "desmostylus_hesperus",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -20672,11 +20909,25 @@
    "behaviors": []
   },
   {
+   "species": "enhydriodon_dikikae",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "eohippus_angustidens",
    "functions": [],
    "behaviors": [
     "grass_grazing",
     "herding"
+   ]
+  },
+  {
+   "species": "eryops_megacephalus",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -20727,7 +20978,8 @@
    "species": "giant_otter",
    "functions": [],
    "behaviors": [
-    "burrow_nests"
+    "burrow_nests",
+    "diving"
    ]
   },
   {
@@ -20741,7 +20993,8 @@
    "species": "green_iguana",
    "functions": [],
    "behaviors": [
-    "autotomy"
+    "autotomy",
+    "diving"
    ]
   },
   {
@@ -20773,6 +21026,13 @@
    ]
   },
   {
+   "species": "halszkaraptor_escuilliei",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "helenodora_inopinata",
    "functions": [
     "tracheae"
@@ -20795,6 +21055,13 @@
    ]
   },
   {
+   "species": "hippopotamus_amphibius",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "hirudo_nipponia",
    "functions": [],
    "behaviors": [
@@ -20802,17 +21069,26 @@
    ]
   },
   {
+   "species": "homo_erectus",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "homo_neanderthalensis",
    "functions": [],
    "behaviors": [
-    "persistence_hunting"
+    "persistence_hunting",
+    "swimming"
    ]
   },
   {
    "species": "homo_sapiens",
    "functions": [],
    "behaviors": [
-    "persistence_hunting"
+    "persistence_hunting",
+    "swimming"
    ]
   },
   {
@@ -20821,6 +21097,27 @@
     "horns"
    ],
    "behaviors": []
+  },
+  {
+   "species": "ichthyornis_dispar",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
+   "species": "ichthyostega",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
+   "species": "indohyus_indirae",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
   },
   {
    "species": "iowagnathus_grandis",
@@ -20840,7 +21137,15 @@
    "species": "karaurus_sharovi",
    "functions": [],
    "behaviors": [
+    "diving",
     "vocal_communication"
+   ]
+  },
+  {
+   "species": "kayentachelys_aprix",
+   "functions": [],
+   "behaviors": [
+    "swimming"
    ]
   },
   {
@@ -20893,6 +21198,13 @@
    "functions": [],
    "behaviors": [
     "nesting"
+   ]
+  },
+  {
+   "species": "machimosaurus_hugii",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -20998,7 +21310,15 @@
    "species": "mourasuchus_arendsi",
    "functions": [],
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "diving"
+   ]
+  },
+  {
+   "species": "myocastor_coypus",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -21046,6 +21366,13 @@
    "behaviors": []
   },
   {
+   "species": "obdurodon_dicksoni",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "odontochelys_semitestacea",
    "functions": [
     "beak"
@@ -21064,6 +21391,13 @@
    "functions": [],
    "behaviors": [
     "selfish_herd"
+   ]
+  },
+  {
+   "species": "pakicetus_attocki",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -21108,6 +21442,13 @@
     "eardrums"
    ],
    "behaviors": []
+  },
+  {
+   "species": "pezosiren_portelli",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
   },
   {
    "species": "phlegethontia_longissima",
@@ -21155,6 +21496,13 @@
    ]
   },
   {
+   "species": "platypus",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "prasopora_simulatrix",
    "functions": [],
    "behaviors": [
@@ -21176,12 +21524,33 @@
    ]
   },
   {
+   "species": "prorastomus_sirenoides",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
+   "species": "prosalirus_bitis",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "proscorpius_osborni",
    "functions": [
     "book_lungs",
     "waterproof_cuticle"
    ],
    "behaviors": []
+  },
+  {
+   "species": "proterogyrinus_scheelei",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
   },
   {
    "species": "protostega_gigas",
@@ -21205,11 +21574,32 @@
    "behaviors": []
   },
   {
+   "species": "puijila_darwini",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
+   "species": "purussaurus_brasiliensis",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "quetzalcoatlus",
    "functions": [
     "teeth"
    ],
    "behaviors": []
+  },
+  {
+   "species": "rhamphosuchus_crassidens",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
   },
   {
    "species": "rhyniella_praecursor",
@@ -21254,6 +21644,13 @@
     "book_gills"
    ],
    "behaviors": []
+  },
+  {
+   "species": "sarcosuchus_imperator",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
   },
   {
    "species": "saurichthys_curionii",
@@ -21314,10 +21711,24 @@
    ]
   },
   {
+   "species": "sobrarbesiren_cardieli",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "spheniscus_urbinai",
    "functions": [],
    "behaviors": [
     "burrow_nests"
+   ]
+  },
+  {
+   "species": "spinosaurus_aegyptiacus",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -21358,6 +21769,20 @@
    "behaviors": []
   },
   {
+   "species": "tapirus_indicus",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
+   "species": "tapirus_polkensis",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "tedania_ignis",
    "functions": [
     "toxic_skin"
@@ -21380,10 +21805,25 @@
    "behaviors": []
   },
   {
+   "species": "tiktaalik_roseae",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
+  },
+  {
    "species": "titanoboa_cerrejonensis",
    "functions": [],
    "behaviors": [
+    "diving",
     "nesting"
+   ]
+  },
+  {
+   "species": "triadobatrachus_massinoti",
+   "functions": [],
+   "behaviors": [
+    "diving"
    ]
   },
   {
@@ -21406,6 +21846,13 @@
     "keratin_scales"
    ],
    "behaviors": []
+  },
+  {
+   "species": "ursus_maritimus",
+   "functions": [],
+   "behaviors": [
+    "diving"
+   ]
   },
   {
    "species": "urtinotherium_incisivum",
@@ -21668,7 +22115,8 @@
     "live_birth"
    ],
    "behaviors": [
-    "ambush_hunting"
+    "ambush_hunting",
+    "swimming"
    ]
   },
   {
@@ -21692,6 +22140,7 @@
    ],
    "behaviors": [
     "nest_defence",
+    "swimming",
     "vocal_communication"
    ]
   },
@@ -22453,7 +22902,8 @@
    "species": "baryonyx_walkeri",
    "functions": [],
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "swimming"
    ]
   },
   {
@@ -22544,7 +22994,8 @@
    ],
    "behaviors": [
     "active_predation",
-    "pursuit_hunting"
+    "pursuit_hunting",
+    "swimming"
    ]
   },
   {
@@ -22886,7 +23337,9 @@
    "species": "castorocauda_lutrasimilis",
    "functions": [],
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "diving",
+    "swimming"
    ]
   },
   {
@@ -22897,7 +23350,9 @@
     "live_birth"
    ],
    "behaviors": [
-    "plant_feeding"
+    "diving",
+    "plant_feeding",
+    "swimming"
    ]
   },
   {
@@ -23292,6 +23747,7 @@
     "biparental_care",
     "burrow_nests",
     "courtship",
+    "diving",
     "egg_guarding",
     "feeding_young",
     "nest_defence",
@@ -23618,7 +24074,9 @@
    "functions": [
     "secondary_palate"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "deinotherium_giganteum",
@@ -23739,7 +24197,9 @@
     "urea_cycle"
    ],
    "behaviors": [
-    "plant_feeding"
+    "diving",
+    "plant_feeding",
+    "swimming"
    ]
   },
   {
@@ -24216,7 +24676,9 @@
    "species": "enhydriodon_dikikae",
    "functions": [],
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "diving",
+    "swimming"
    ]
   },
   {
@@ -24639,8 +25101,10 @@
    "behaviors": [
     "burrow_nests",
     "cooperative_breeding",
+    "diving",
     "latrines",
     "mobbing",
+    "swimming",
     "territoriality"
    ]
   },
@@ -25195,9 +25659,11 @@
     "live_birth"
    ],
    "behaviors": [
+    "diving",
     "grass_grazing",
     "male_combat",
-    "plant_feeding"
+    "plant_feeding",
+    "swimming"
    ]
   },
   {
@@ -25458,7 +25924,9 @@
    "functions": [
     "live_birth"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "iniopteryx_rushlaui",
@@ -26112,7 +26580,8 @@
     "osteoderms"
    ],
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "swimming"
    ]
   },
   {
@@ -26693,7 +27162,8 @@
    "species": "mourasuchus_arendsi",
    "functions": [],
    "behaviors": [
-    "foraging"
+    "foraging",
+    "swimming"
    ]
   },
   {
@@ -26721,7 +27191,8 @@
     "live_birth"
    ],
    "behaviors": [
-    "plant_feeding"
+    "plant_feeding",
+    "swimming"
    ]
   },
   {
@@ -26853,7 +27324,9 @@
     "beak"
    ],
    "behaviors": [
-    "burrow_nests"
+    "burrow_nests",
+    "diving",
+    "swimming"
    ]
   },
   {
@@ -27097,7 +27570,9 @@
    "functions": [
     "live_birth"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "palaeocharinus_rhyniensis",
@@ -27401,7 +27876,9 @@
     "live_birth"
    ],
    "behaviors": [
-    "plant_feeding"
+    "diving",
+    "plant_feeding",
+    "swimming"
    ]
   },
   {
@@ -27649,7 +28126,9 @@
    ],
    "behaviors": [
     "burrow_nests",
-    "foraging"
+    "diving",
+    "foraging",
+    "swimming"
    ]
   },
   {
@@ -27797,6 +28276,14 @@
    ]
   },
   {
+   "species": "prorastomus_sirenoides",
+   "functions": [],
+   "behaviors": [
+    "diving",
+    "swimming"
+   ]
+  },
+  {
    "species": "prosalirus_bitis",
    "functions": [
     "skin_breathing"
@@ -27940,6 +28427,14 @@
    ]
   },
   {
+   "species": "puijila_darwini",
+   "functions": [],
+   "behaviors": [
+    "diving",
+    "swimming"
+   ]
+  },
+  {
    "species": "pulmonoscorpius_kirktonensis",
    "functions": [
     "spermatophores"
@@ -27991,6 +28486,7 @@
    "behaviors": [
     "active_predation",
     "nest_defence",
+    "swimming",
     "vocal_communication"
    ]
   },
@@ -28101,7 +28597,9 @@
     "secondary_palate",
     "tooth_replacement"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "rhyniella_praecursor",
@@ -28220,7 +28718,9 @@
    "functions": [
     "secondary_palate"
    ],
-   "behaviors": []
+   "behaviors": [
+    "swimming"
+   ]
   },
   {
    "species": "sarkastodon_mongoliensis",
@@ -28590,6 +29090,14 @@
    ]
   },
   {
+   "species": "sobrarbesiren_cardieli",
+   "functions": [],
+   "behaviors": [
+    "diving",
+    "swimming"
+   ]
+  },
+  {
    "species": "solenopsis_invicta",
    "functions": [
     "complete_metamorphosis",
@@ -28638,7 +29146,8 @@
     "tooth_replacement"
    ],
    "behaviors": [
-    "active_predation"
+    "active_predation",
+    "swimming"
    ]
   },
   {
@@ -28936,6 +29445,20 @@
    "behaviors": []
   },
   {
+   "species": "tapirus_indicus",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
+   "species": "tapirus_polkensis",
+   "functions": [],
+   "behaviors": [
+    "swimming"
+   ]
+  },
+  {
    "species": "tarbosaurus_bataar",
    "functions": [],
    "behaviors": [
@@ -29189,7 +29712,8 @@
     "live_birth"
    ],
    "behaviors": [
-    "ambush_hunting"
+    "ambush_hunting",
+    "swimming"
    ]
   },
   {
@@ -29506,7 +30030,8 @@
    ],
    "behaviors": [
     "ambush_hunting",
-    "stalking"
+    "stalking",
+    "swimming"
    ]
   },
   {
@@ -32177,7 +32702,8 @@
     "patch_foraging",
     "shelter_resting",
     "home_range",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -32418,7 +32944,8 @@
     "active_predation",
     "patch_foraging",
     "territoriality",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -32604,7 +33131,8 @@
     "threat_display",
     "home_range",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -32683,7 +33211,8 @@
     "ambush_hunting",
     "pursuit_hunting",
     "active_predation",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -32726,7 +33255,8 @@
     "active_predation",
     "plant_feeding",
     "scavenging",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -32759,7 +33289,8 @@
     "nocturnal_refuge",
     "patch_foraging",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -33047,7 +33578,8 @@
     "shelter_resting",
     "winter_dens",
     "home_range",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -33080,7 +33612,8 @@
     "male_combat",
     "food_caching",
     "home_range",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -33107,7 +33640,8 @@
     "scavenging",
     "omnivory_node",
     "burrow_nests",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -33301,7 +33835,8 @@
     "food_stealing",
     "creches",
     "social_grooming",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -33403,7 +33938,8 @@
     "active_predation",
     "hiding",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -33499,7 +34035,8 @@
     "territoriality",
     "hiding",
     "daily_rhythm",
-    "panting"
+    "panting",
+    "swimming"
    ]
   },
   {
@@ -33572,7 +34109,8 @@
     "male_combat",
     "head_butting",
     "herding",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -33703,7 +34241,8 @@
     "male_combat",
     "nomadic_herds",
     "grass_grazing",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -33736,7 +34275,8 @@
     "submission",
     "scavenging",
     "daily_rhythm",
-    "panting"
+    "panting",
+    "swimming"
    ]
   },
   {
@@ -33815,7 +34355,8 @@
     "omnivory_node",
     "home_range",
     "daily_rhythm",
-    "deep_sleep"
+    "deep_sleep",
+    "swimming"
    ]
   },
   {
@@ -33882,7 +34423,8 @@
     "male_combat",
     "creches",
     "colour_signals",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -34289,7 +34831,8 @@
     "home_range",
     "freezing",
     "hiding",
-    "startle_escape"
+    "startle_escape",
+    "swimming"
    ]
   },
   {
@@ -34515,7 +35058,8 @@
     "daily_rhythm",
     "social_hierarchy",
     "active_predation",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -34546,7 +35090,8 @@
     "omnivory_node",
     "nest_defence",
     "territoriality",
-    "burrow_systems"
+    "burrow_systems",
+    "swimming"
    ]
   },
   {
@@ -34621,7 +35166,8 @@
     "feeding_young",
     "family_groups",
     "nocturnal_refuge",
-    "scavenging"
+    "scavenging",
+    "swimming"
    ]
   },
   {
@@ -34749,7 +35295,8 @@
     "social_hierarchy",
     "rival_assessment",
     "social_grooming",
-    "kin_recognition"
+    "kin_recognition",
+    "swimming"
    ]
   },
   {
@@ -34789,7 +35336,8 @@
    ],
    "behaviors": [
     "plant_feeding",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -34816,7 +35364,8 @@
     "plant_feeding",
     "family_groups",
     "omnivory_node",
-    "herding"
+    "herding",
+    "swimming"
    ]
   },
   {
@@ -35087,7 +35636,8 @@
     "omnivory_node",
     "startle_escape",
     "hiding",
-    "freezing"
+    "freezing",
+    "swimming"
    ]
   },
   {
@@ -35168,7 +35718,8 @@
     "territoriality",
     "food_caching",
     "hiding",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -35224,7 +35775,8 @@
    "behaviors": [
     "pursuit_hunting",
     "active_predation",
-    "burrow_nests"
+    "burrow_nests",
+    "swimming"
    ]
   },
   {
@@ -35253,7 +35805,8 @@
     "active_predation",
     "omnivory_node",
     "plant_feeding",
-    "deep_sleep"
+    "deep_sleep",
+    "swimming"
    ]
   },
   {
@@ -35278,7 +35831,8 @@
     "pursuit_hunting",
     "omnivory_node",
     "scavenging",
-    "ambush_hunting"
+    "ambush_hunting",
+    "swimming"
    ]
   },
   {
@@ -35349,7 +35903,8 @@
     "nocturnal_refuge",
     "burrow_nests",
     "hiding",
-    "crepuscular_activity"
+    "crepuscular_activity",
+    "swimming"
    ]
   },
   {
@@ -35370,7 +35925,8 @@
    "behaviors": [
     "active_predation",
     "scavenging",
-    "nocturnal_refuge"
+    "nocturnal_refuge",
+    "swimming"
    ]
   },
   {
@@ -35395,7 +35951,8 @@
     "plant_feeding",
     "omnivory_node",
     "hiding",
-    "display_postures"
+    "display_postures",
+    "swimming"
    ]
   },
   {
@@ -35418,7 +35975,8 @@
     "plant_feeding",
     "fruit_eating",
     "nocturnal_refuge",
-    "hiding"
+    "hiding",
+    "swimming"
    ]
   },
   {
@@ -35467,7 +36025,8 @@
     "active_predation",
     "hiding",
     "plant_feeding",
-    "startle_escape"
+    "startle_escape",
+    "swimming"
    ]
   },
   {
@@ -35490,7 +36049,8 @@
    "behaviors": [
     "plant_feeding",
     "hiding",
-    "freezing"
+    "freezing",
+    "swimming"
    ]
   },
   {
@@ -35512,7 +36072,8 @@
     "active_predation",
     "burrowing_escape",
     "hiding",
-    "constriction"
+    "constriction",
+    "swimming"
    ]
   },
   {
@@ -35560,7 +36121,8 @@
     "ambush_hunting",
     "land_excursions",
     "hiding",
-    "basking"
+    "basking",
+    "swimming"
    ]
   },
   {
@@ -35642,7 +36204,8 @@
    "behaviors": [
     "plant_feeding",
     "display_postures",
-    "basking"
+    "basking",
+    "swimming"
    ]
   },
   {
@@ -35674,7 +36237,8 @@
     "hiding",
     "daily_rhythm",
     "nest_defence",
-    "pheromones"
+    "pheromones",
+    "swimming"
    ]
   },
   {
@@ -35759,7 +36323,8 @@
    ],
    "behaviors": [
     "ambush_hunting",
-    "active_predation"
+    "active_predation",
+    "swimming"
    ]
   },
   {
@@ -35815,7 +36380,8 @@
     "dust_bathing",
     "deep_sleep",
     "daily_rhythm",
-    "panting"
+    "panting",
+    "swimming"
    ]
   },
   {
@@ -35839,7 +36405,8 @@
     "scavenging",
     "male_combat",
     "active_predation",
-    "plant_feeding"
+    "plant_feeding",
+    "swimming"
    ]
   },
   {
@@ -35888,7 +36455,8 @@
     "latrines",
     "kin_recognition",
     "fission_fusion",
-    "facial_expressions"
+    "facial_expressions",
+    "swimming"
    ]
   },
   {
@@ -35977,7 +36545,8 @@
    "behaviors": [
     "active_predation",
     "nocturnal_refuge",
-    "hiding"
+    "hiding",
+    "swimming"
    ]
   },
   {
@@ -36093,7 +36662,8 @@
     "deep_sleep",
     "daily_rhythm",
     "panting",
-    "kin_recognition"
+    "kin_recognition",
+    "swimming"
    ]
   },
   {
@@ -36407,7 +36977,8 @@
     "hiding",
     "social_hierarchy",
     "communal_roosts",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -36795,7 +37366,8 @@
     "plant_feeding",
     "burrow_systems",
     "fruit_eating",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -36962,7 +37534,8 @@
     "home_range",
     "nocturnal_refuge",
     "latrines",
-    "plant_feeding"
+    "plant_feeding",
+    "swimming"
    ]
   },
   {
@@ -37063,7 +37636,8 @@
     "mucus_cocoon",
     "burrowing_escape",
     "threat_display",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -37168,7 +37742,8 @@
    "behaviors": [
     "active_predation",
     "scavenging",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -37216,7 +37791,8 @@
     "siblicide",
     "burrow_nests",
     "daily_rhythm",
-    "food_caching"
+    "food_caching",
+    "swimming"
    ]
   },
   {
@@ -37611,7 +38187,8 @@
     "crepuscular_activity",
     "food_caching",
     "daily_rhythm",
-    "grass_grazing"
+    "grass_grazing",
+    "swimming"
    ]
   },
   {
@@ -37724,7 +38301,8 @@
    ],
    "behaviors": [
     "burrowing_escape",
-    "ambush_hunting"
+    "ambush_hunting",
+    "swimming"
    ]
   },
   {
@@ -37841,7 +38419,8 @@
     "threat_display",
     "scavenging",
     "daily_rhythm",
-    "puffing_up"
+    "puffing_up",
+    "swimming"
    ]
   },
   {
@@ -37886,7 +38465,8 @@
    "behaviors": [
     "ambush_hunting",
     "active_predation",
-    "land_excursions"
+    "land_excursions",
+    "swimming"
    ]
   },
   {
@@ -38055,7 +38635,8 @@
     "egg_guarding",
     "egg_sites",
     "shelter_resting",
-    "nocturnal_refuge"
+    "nocturnal_refuge",
+    "swimming"
    ]
   },
   {
@@ -38169,7 +38750,8 @@
     "shade_seeking",
     "mate_guarding",
     "fission_fusion",
-    "panting"
+    "panting",
+    "swimming"
    ]
   },
   {
@@ -38251,7 +38833,8 @@
     "pursuit_hunting",
     "stalking",
     "territoriality",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -38323,7 +38906,8 @@
     "stalking",
     "ambush_hunting",
     "territoriality",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -38439,7 +39023,8 @@
     "burrowing_escape",
     "patch_foraging",
     "home_range",
-    "incubation"
+    "incubation",
+    "swimming"
    ]
   },
   {
@@ -38625,7 +39210,8 @@
     "territoriality",
     "cooperative_breeding",
     "winter_dens",
-    "preening"
+    "preening",
+    "swimming"
    ]
   },
   {
@@ -38820,7 +39406,8 @@
     "active_predation",
     "male_combat",
     "territoriality",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -39049,7 +39636,8 @@
    ],
    "behaviors": [
     "active_predation",
-    "ambush_hunting"
+    "ambush_hunting",
+    "swimming"
    ]
   },
   {
@@ -39146,7 +39734,8 @@
     "creches",
     "egg_sites",
     "selfish_herd",
-    "colonial_nesting"
+    "colonial_nesting",
+    "swimming"
    ]
   },
   {
@@ -39225,7 +39814,8 @@
     "dust_bathing",
     "harems",
     "deep_sleep",
-    "panting"
+    "panting",
+    "swimming"
    ]
   },
   {
@@ -39291,7 +39881,8 @@
    "behaviors": [
     "active_predation",
     "scavenging",
-    "ambush_hunting"
+    "ambush_hunting",
+    "swimming"
    ]
   },
   {
@@ -39484,7 +40075,8 @@
     "active_predation",
     "burrow_nests",
     "patch_foraging",
-    "threat_display"
+    "threat_display",
+    "swimming"
    ]
   },
   {
@@ -39916,7 +40508,8 @@
    ],
    "behaviors": [
     "active_predation",
-    "hiding"
+    "hiding",
+    "swimming"
    ]
   },
   {
@@ -39954,7 +40547,8 @@
     "alarm_calls",
     "skin_rubbing",
     "group_vigilance",
-    "panting"
+    "panting",
+    "swimming"
    ]
   },
   {
@@ -40088,7 +40682,8 @@
     "leks",
     "seasonal_migration",
     "kin_recognition",
-    "land_excursions"
+    "land_excursions",
+    "swimming"
    ]
   },
   {
@@ -40121,7 +40716,8 @@
     "home_range",
     "shelter_resting",
     "ritualised_fighting",
-    "pheromones"
+    "pheromones",
+    "swimming"
    ]
   },
   {
@@ -40239,7 +40835,8 @@
     "territoriality",
     "shelter_resting",
     "nocturnal_refuge",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -40313,7 +40910,8 @@
     "female_choice",
     "landmark_maps",
     "home_range",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -40535,7 +41133,8 @@
     "infanticide",
     "reciprocal_altruism",
     "harems",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -40594,7 +41193,8 @@
     "referential_calls",
     "bathing",
     "skin_rubbing",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -40678,7 +41278,8 @@
     "male_combat",
     "rutting_season",
     "stotting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -40705,7 +41306,8 @@
     "startle_escape",
     "land_excursions",
     "hiding",
-    "egg_sites"
+    "egg_sites",
+    "swimming"
    ]
   },
   {
@@ -40952,7 +41554,8 @@
     "male_combat",
     "shelter_resting",
     "home_range",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -41016,7 +41619,8 @@
     "freezing",
     "crepuscular_activity",
     "woven_nests",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -41054,7 +41658,8 @@
     "freezing",
     "home_range",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -41219,7 +41824,8 @@
    ],
    "behaviors": [
     "plant_feeding",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -41262,7 +41868,8 @@
     "brood_parasitism",
     "dust_bathing",
     "harems",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -41297,7 +41904,8 @@
     "skin_rubbing",
     "home_range",
     "crepuscular_activity",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -41328,7 +41936,8 @@
     "egg_sites",
     "shelter_resting",
     "home_range",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -41466,7 +42075,8 @@
     "dust_bathing",
     "infanticide",
     "daily_rhythm",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -41592,7 +42202,8 @@
     "home_range",
     "crepuscular_activity",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -41637,7 +42248,8 @@
     "mucus_cocoon",
     "courtship_dance",
     "magnetic_navigation",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -42289,7 +42901,8 @@
    "behaviors": [
     "active_predation",
     "ambush_hunting",
-    "home_range"
+    "home_range",
+    "swimming"
    ]
   },
   {
@@ -42345,7 +42958,8 @@
     "active_predation",
     "threat_display",
     "home_range",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -42386,7 +43000,8 @@
     "star_navigation",
     "active_predation",
     "ocean_migration",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -42533,7 +43148,8 @@
     "traditions",
     "home_range",
     "sperm_competition",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -42675,7 +43291,8 @@
     "active_predation",
     "mucus_cocoon",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -42706,7 +43323,8 @@
     "crepuscular_activity",
     "nocturnal_refuge",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -42738,7 +43356,8 @@
     "scavenging",
     "shade_seeking",
     "egg_sites",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -42904,7 +43523,8 @@
     "home_range",
     "shelter_resting",
     "pheromones",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -43412,7 +44032,8 @@
     "home_range",
     "shelter_resting",
     "nocturnal_refuge",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -43490,7 +44111,8 @@
     "scavenging",
     "hiding",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -43523,7 +44145,8 @@
     "home_range",
     "hiding",
     "stridulation",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -43680,7 +44303,8 @@
     "pursuit_hunting",
     "active_predation",
     "ambush_hunting",
-    "scavenging"
+    "scavenging",
+    "swimming"
    ]
   },
   {
@@ -43753,7 +44377,8 @@
     "pack_hunting",
     "threat_display",
     "male_combat",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -43984,7 +44609,8 @@
     "shelter_resting",
     "territoriality",
     "daily_rhythm",
-    "puffing_up"
+    "puffing_up",
+    "swimming"
    ]
   },
   {
@@ -44015,7 +44641,8 @@
     "basking",
     "home_range",
     "shelter_resting",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -44225,7 +44852,8 @@
     "moulting_behaviour",
     "seasonal_migration",
     "natal_homing",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -44392,7 +45020,8 @@
     "stalking",
     "basking",
     "home_range",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -44504,7 +45133,8 @@
     "seasonal_migration",
     "home_range",
     "pheromones",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {
@@ -44551,7 +45181,8 @@
     "half_brain_sleep",
     "family_groups",
     "deep_sleep",
-    "daily_rhythm"
+    "daily_rhythm",
+    "swimming"
    ]
   },
   {

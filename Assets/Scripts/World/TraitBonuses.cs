@@ -178,7 +178,7 @@ namespace NaturalHistory.World
             sum.underMoves |= e.underMoves; sum.skyMoves |= e.skyMoves; sum.rainMoves |= e.rainMoves;
             sum.rainBreedFree |= e.rainBreedFree; sum.riverBreedFree |= e.riverBreedFree;
             sum.desertAdapted |= e.desertAdapted; sum.coldAdapted |= e.coldAdapted; sum.bigGame |= e.bigGame;
-            sum.underAccess |= e.underAccess; sum.shallowSea |= e.shallowSea; sum.skyAccess |= e.skyAccess;
+            sum.underAccess |= e.underAccess; sum.swim |= e.swim; sum.dive |= e.dive; sum.skyAccess |= e.skyAccess;
             sum.forestCloak |= e.forestCloak; sum.snowCloak |= e.snowCloak; sum.mountainClimb |= e.mountainClimb; sum.counterHalf |= e.counterHalf; sum.counterQuarter |= e.counterQuarter;
             if (e.disasterHalf != null) foreach (var k in e.disasterHalf) if (!sum.disasterHalf.Contains(k)) sum.disasterHalf.Add(k);
             if (e.freeMove != null) foreach (var p in e.freeMove) if (!sum.freeMove.Contains(p)) sum.freeMove.Add(p);
@@ -305,8 +305,9 @@ namespace NaturalHistory.World
             if (e.bigGame)             lines.Add(Loc.F("Can attack animals up to {0} times smaller than itself", Mathf.RoundToInt(Combat.BigGameRatio)));
             if (e.disasterHalf?.Count > 0) lines.Add(Loc.F("Half the harm from {0}", DisasterList(e.disasterHalf)));
             if (e.underAccess)         lines.Add(Loc.T("Can go underground"));
-            if (e.shallowSea)          lines.Add(Loc.T("Can go out into the shallow sea, unharmed"));
-            if (e.skyAccess)           lines.Add(Loc.T("Can rise into the sky"));
+            if (e.swim)                lines.Add(Loc.T("Can swim out onto the shallow sea along the coast and onto lakes, unharmed"));
+            if (e.dive)                lines.Add(Loc.T("Can dive to the bed of shallow water, but loses all its HP if it ends a turn there"));
+            if (e.skyAccess)           lines.Add(Loc.T("Can rise into the sky, but without wings it loses all its HP if it ends a turn there"));
             if (e.forestCloak && brief) lines.Add(Loc.T("Unseen in forests and jungle"));
             else if (e.forestCloak)    lines.Add(Loc.T("Unseen in forests and jungle: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes"));
             if (e.snowCloak && brief)  lines.Add(Loc.T("Unseen on ice and tundra"));

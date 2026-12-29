@@ -509,10 +509,10 @@ EXTRA = {
     "infrasound": {"disasterHalf": ["Tsunami"]},             # it hears the wave coming
     "altitudinal_migration": {"disasterHalf": ["Rockslide", "Avalanche"]},
     "blubber": {"disasterHalf": ["GlacierCalving"]},
-    # into the ground under land (burrow_systems too), out into the shallow sea, up into the sky
+    # into the ground under land (burrow_systems too), out onto the shallow sea and lakes, down to their bed, up into the sky
     "burrow_nests": {"underAccess": True},
-    "diving_reflex": {"shallowSea": True},
-    "salt_glands": {"shallowSea": True},                     # marine iguanas
+    "swimming": {"swim": True},                              # onto the shallow sea along the coast, and lakes
+    "diving": {"dive": True},                                # down to the bed of that water, and back up by the turn's end
     "ballooning": {"skyAccess": True},                       # spiderlings on silk threads
     "gliding": {"skyAccess": True},
     # unseen on one kind of ground

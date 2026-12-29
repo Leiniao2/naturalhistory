@@ -877,6 +877,10 @@ E.update({
 })
 LIFE_F.update({"thick_hide":["big"],"venomous_spines":["water"],"talons":["hunter"],"acute_vision":["moves"],"crushing_jaws":["hunter"]})
 LIFE_E.update({"constriction":["hunter"]})
+# Swimming and diving (Dec 2026): any walking tetrapod can swim (the groups that do say so in group_items.json);
+# diving is for the few land and sky animals that really go under, each named in species_audit.json
+E.update({"swimming":["Tetrapod"],"diving":["Tetrapod"]})
+LIFE_E.update({"swimming":["walks"],"diving":["walks|flies"]})
 CONDITIONS = {"water","sea","fresh","land","moves","fixed","swims","walks","flies","hunter","plants","filter","detritus","burrows","big","small","cold","dry","light","active"}
 
 # Items a species HAS from the start, by what it is (a tag above, or a species.json group): the

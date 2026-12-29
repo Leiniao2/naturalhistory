@@ -102,6 +102,7 @@ namespace NaturalHistory.World
             public bool showingFlight;
             public bool perched;        // a Soar or Swarm flier modelled on its perch or the ground: sits still when settled (ColonyGroup.Flight)
             public float flapPhase;     // accumulated, so the beat can speed up without a jump
+            public float swimPhase;     // 0..2π through a swimming stroke (ColonyGroup.Swim)
 
             // Legs (Ground walkers and hoppers): the shader swings everything below the hips. The
             // cycle advances with the distance actually covered, so feet don't slide.
@@ -125,6 +126,7 @@ namespace NaturalHistory.World
             public float bodyLength;        // in cells
             public bool  undulateInWater;   // eels and fish: the wave slips through the water and never stops
             public float undulateIdleBeat;  // in water: tail beats per second while hanging in place
+            public bool  undulateRests;     // the wave keeps its full depth while resting (swimming worms)
             public float undulatePhase;
             public bool  coils;             // snakes: rest coiled up, uncoil into the wave to travel
             public float tailWag;           // sprawling walkers: the tail's swing at the tip (radians), one sweep each way a stride; 0 = none
@@ -231,17 +233,18 @@ namespace NaturalHistory.World
         public bool CanEnter(HexCell cell) =>
             Layer == MapLayer.Sky ? cell?.Terrain != null && (cell == Cell || !Niches.WindBorne(Definition)) // an insect up there is only blown about
             : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under) && !Bioworks.DugUnder(cell))
-              && !(Layer == MapLayer.Under && UnderView.Walled(Cell, cell)); // underground, land and water beds are walled apart (a diver from the surface keeps to the bed)
+              && !(Layer == MapLayer.Under && UnderView.Walled(Cell, cell)) // underground, land and water beds are walled apart (a diver from the surface keeps to the bed)
+              && !(Layer == MapLayer.Under && Niches.Visitor(Definition) && cell.Terrain != null && cell.Terrain.IsWater && !Niches.Swimmable(cell)); // a diver keeps to the shallows
 
         // coldAdapted or mountainClimb (items' signature effects): a land animal goes onto mountains too
         // (on their slopes, in the surface layer);
-        // shallowSea: it wades and swims out into the shallow sea (at the surface)
+        // swim: it swims out onto the shallow sea and lakes (at the surface), and with dive along their bed
         private bool ClimbsMountain(HexCell cell)
         {
             if (cell == null || Style != ColonyStyle.Ground || !UnderView.LandOpenFor(Owner)) return false;
             var e = TraitBonuses.Effects(this);
             if (cell.IsMountain) return Layer == MapLayer.Surface && (e.coldAdapted || e.mountainClimb);
-            return e.shallowSea && Layer == MapLayer.Surface && Niches.ShallowSea(cell);
+            return Niches.Swimmable(cell) && (e.swim && Layer == MapLayer.Surface || e.dive && Layer == MapLayer.Under);
         }
 
         // Whether a group of `def` moving in `style` can go onto `cell`. Other terrain its habitats
@@ -558,6 +561,7 @@ namespace NaturalHistory.World
             UpdateAction(t, dt);
             UpdateInk(t);
             UpdateAir(dt);
+            UpdateSwim(dt);
             // Everything above is game logic and runs every frame. The members' poses below are only
             // for the eye: off screen they are refreshed twice a second (ColonyGroup.Culling).
             if (!ShouldPoseMembers(t, dt, out float poseDt)) return;
@@ -587,9 +591,11 @@ namespace NaturalHistory.World
                 DefensePose(m, t, ref pos, ref rot, ref scale);
                 ActionPose(m, t, ref pos, ref rot, ref scale);
                 m.coilDefense = DefenseKind == DefenseStyle.Coil ? defenseWeight : 0f;
-                if (m.jumps) Jump(m, t, poseDt, ref pos, ref rot);
+                if (m.jumps && swimK < 0.5f) Jump(m, t, poseDt, ref pos, ref rot);
+                else if (m.jumps) { m.hopInit = false; m.hopAir = 0f; } // afloat, it kicks instead of leaping (SwimPose)
                 if (onGround) StandOnGround(m, grid, poseDt, ref pos, ref rot);
                 FlightPose(m, t, Style == ColonyStyle.Fixed ? 0f : w, hq, turnRate, ref pos, ref rot); // in the sky view fliers are on the wing
+                SwimPose(m, hq, w, ref pos, ref rot);
                 pos.y += SlopeLift(grid, pos) * (onGround ? Airborne : 1f); // on the wing over a mountain (on foot StandOnGround has it)
                 FlightModel(m, ref scale);
                 RestModel(m, w);
@@ -597,7 +603,7 @@ namespace NaturalHistory.World
                 m.transform.localRotation = rot;
                 ApplyScale(m, scale);
                 if (Airborne > 0.5f && m.strideAmplitude > 0f) { m.block.SetFloat(StrideId, 0f); m.renderer.SetPropertyBlock(m.block); m.hasLastPosition = false; } // legs still in flight
-                else if (m.strideAmplitude > 0f || m.undulateAmplitude > 0f) Locomote(m, poseDt, w);
+                else if (m.strideAmplitude > 0f || m.undulateAmplitude > 0f) { Locomote(m, poseDt, w); SwimLimbs(m, poseDt); }
                 if (m.hasJaw) Jaw(m, t, poseDt, w);
             }
         }
@@ -782,7 +788,7 @@ namespace NaturalHistory.World
                 m.undulatePhase += cycles * dt * Mathf.PI * 2f;
                 // (a worm crawling on land, which doesn't coil, lies nearly straight at rest)
                 float rest = m.undulateInWater ? 0.6f : m.coils ? 0.4f : 0.15f;
-                float amp = m.undulateAmplitude * (rest + (1f - rest) * effort);
+                float amp = m.undulateAmplitude * (m.undulateRests ? 1f : rest + (1f - rest) * effort);
                 if (m.still) amp *= Mathf.Abs(Twitch(Time.time, m.phase)); // a worm inside a host only wriggles now and then
                 m.block.SetFloat(UndulateId, amp);
                 m.block.SetFloat(UndulatePhaseId, m.undulatePhase);

@@ -164,18 +164,23 @@ namespace NaturalHistory.World
         public static Niche? In(ColonyGroup g, HexCell cell, MapLayer layer)
         {
             var def = g?.Definition;
+            // the water under a swimmer is the water animals' own: a land or sky animal only gets down
+            // to the bed of shallow water by diving (below), however it stands in the surface layer
+            if (layer == MapLayer.Under && cell != null && cell.IsWater && Visitor(def))
+                return TraitBonuses.Effects(g).dive && Swimmable(cell) ? Niche.Benthic : null;
             var n = In(def, cell, layer, g.Owner);
             if (n != null || def == null || cell == null) return n;
             if (layer != MapLayer.Under && !UnderView.LandOpenFor(g.Owner)) return null;
             var e = TraitBonuses.Effects(g);
             var at = LayerOf(Of(def, cell));
-            bool onSurface = at == MapLayer.Surface || (e.shallowSea && ShallowSea(cell));
+            bool onSurface = at == MapLayer.Surface || (e.swim && Swimmable(cell));
             return layer switch
             {
                 MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && (!UnderView.Blocks(cell.Under) || Bioworks.DugUnder(cell)) => Niche.Underground, // (an ant nest or warren digs through)
                 MapLayer.Sky when e.skyAccess && onSurface && UnderView.SkyOpenFor(g.Owner)
                     => Niche.Air,
-                MapLayer.Surface when e.shallowSea && ShallowSea(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,
+                MapLayer.Surface when e.swim && Swimmable(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,
+                MapLayer.Under when e.dive && Swimmable(cell) && Visitor(def) => Niche.Benthic, // down to the bed (and back up: Combat.BeginTurn)
                 _ => null,
             };
         }
@@ -183,6 +188,21 @@ namespace NaturalHistory.World
         // The sunlit shallow sea: salt water over a shallow seabed
         public static bool ShallowSea(HexCell cell) =>
             cell?.Terrain != null && cell.Terrain.kind == TerrainKind.SaltWater && cell.Under == UnderKind.Seabed;
+
+        // The water a land animal can swim on (items' swim) and dive in (dive): the shallow sea along
+        // the continental margin, and lakes. Never the open ocean or the deep seabed.
+        public static bool Swimmable(HexCell cell) =>
+            ShallowSea(cell) || (cell?.Terrain != null && cell.Terrain.kind == TerrainKind.FreshWater);
+
+        // Animals that move about on land or in the air (map style Ground, Soar or Swarm) and are not
+        // the water's own: in the water they are visitors, on its surface or, diving, on its bed
+        public static bool Visitor(SpeciesDefinition def) =>
+            def != null && !LivesOnlyInWater(def) && StyleOf(def) is ColonyStyle.Ground or ColonyStyle.Soar or ColonyStyle.Swarm;
+
+        // A visitor that is on the bed of the water, down for the turn: it drowns (or is held under
+        // for good) if it is still there when the turn ends, losing all its HP (Combat.BeginTurn)
+        public static bool Submerged(ColonyGroup g) =>
+            g != null && g.Layer == MapLayer.Under && g.Cell != null && g.Cell.IsWater && Visitor(g.Definition);
 
         // The layer above / below (null at the top / bottom)
         public static MapLayer? Above(MapLayer layer) => layer switch { MapLayer.Under => MapLayer.Surface, MapLayer.Surface => MapLayer.Sky, _ => null };
@@ -213,9 +233,14 @@ namespace NaturalHistory.World
         public static bool IsGlider(SpeciesDefinition def) => def != null && def.mapGlide;
 
         // Up in the sky but only blown about there: insects (but the high-wind migrants) can rise into
-        // it, yet not move about in it, and end a turn there at half their HP (Combat.BeginTurn)
+        // it, yet not move about in it
         public static bool WindBorne(SpeciesDefinition def) => def != null && IsInsect(def);
-        public const float WindBorneLoss = 0.5f;
+
+        // Up in the sky without wings to stay there: insects blown about, and gliders and ballooners
+        // (a glide or a silk thread, not flight) that must come down again by the end of the turn:
+        // one still up there when it ends loses all its HP (Combat.BeginTurn)
+        public static bool Stranded(ColonyGroup g) =>
+            g != null && g.Layer == MapLayer.Sky && g.Definition != null && (WindBorne(g.Definition) || IsGlider(g.Definition) || !IsFlyer(g.Definition));
 
         // Air-breathers of the water that come up to the surface (tag "Surfacer", or water tetrapods):
         // whales, turtles, crocodiles, otters, the platypus; flying fish by tag
