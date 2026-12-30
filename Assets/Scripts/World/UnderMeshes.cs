@@ -455,11 +455,9 @@ namespace NaturalHistory.World
                     for (int k = rng.Next(8, 13); k > 0; k--)
                     {
                         var d = (flow + Random3(rng) * 0.6f + Vector3.up * 0.2f).normalized;
-                        // bull kelp's blades at the float are a few metres at most, a small share of
-                        // the whole stipe's height (up to 36m), not the third of it a plain
-                        // h-fraction would give
-                        float w = h * Range(rng, 0.008f, 0.011f);
-                        var spine = Spine(rng, top, d, h * Range(rng, 0.08f, 0.12f), 8, flow * 0.8f - Vector3.up * 0.6f, 0.5f);
+                        // half the old blade, not cut down to a strictly real-world share of h
+                        float w = h * Range(rng, 0.013f, 0.018f);
+                        var spine = Spine(rng, top, d, h * Range(rng, 0.15f, 0.25f), 8, flow * 0.8f - Vector3.up * 0.6f, 0.5f);
                         AddBlade(b, spine, Halves(spine, Vector3.Cross(Vector3.up, d), Range(rng, -1.5f, 1.5f),
                                                   t => w * Mathf.Lerp(0.4f, 1f, Mathf.Min(1f, t * 4f)) * (1f - 0.8f * t * t)),
                                  color * 0.95f, color * 1.1f, BladeUnder, 3, 0.4f, 3f, 0.1f, Range(rng, 0f, 6.3f));
@@ -483,11 +481,9 @@ namespace NaturalHistory.World
                         var bulb = stipe[k] + across * side * 0.015f * h;
                         Bead(b, bulb, new Vector3(0.012f, 0.02f, 0.012f) * h, color * 1.15f, across * side + tan); // the gas bulb at the blade's foot
                         var d = (across * side + tan * 0.9f + flow * 0.3f).normalized;
-                        // real giant kelp blades stay a few tenths of a metre long whatever the
-                        // stipe's full height (20-45m): a small, fairly fixed share of it, not a
-                        // quarter of it as a plain h-fraction would give at that height
-                        float w = h * Range(rng, 0.008f, 0.012f) * Mathf.Lerp(1f, 0.7f, k / (float)stipe.Length);
-                        var spine = Spine(rng, bulb, d, h * Range(rng, 0.05f, 0.07f), 6, flow * 0.6f - Vector3.up * 0.4f, 0.4f);
+                        // half the old blade, not cut down to a strictly real-world share of h
+                        float w = h * Range(rng, 0.016f, 0.0225f) * Mathf.Lerp(1f, 0.7f, k / (float)stipe.Length);
+                        var spine = Spine(rng, bulb, d, h * Range(rng, 0.11f, 0.15f), 6, flow * 0.6f - Vector3.up * 0.4f, 0.4f);
                         AddBlade(b, spine, Halves(spine, Vector3.Cross(d, Vector3.Cross(tan, d)), Range(rng, -0.8f, 0.8f),
                                                   t => w * Mathf.Sin(Mathf.PI * Mathf.Pow(Mathf.Max(0.04f, t), 0.6f))),
                                  color * 0.9f, color * 1.1f, BladeUnder, 3, 0.45f, 2.5f, 0.15f, Range(rng, 0f, 6.3f));

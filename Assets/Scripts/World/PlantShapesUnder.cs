@@ -1632,10 +1632,9 @@ namespace NaturalHistory.World
                     float youth = Mathf.Clamp01((1f - t) * 6f); // blades at the growing tip are small
                     Bead(b, bulb, new Vector3(0.007f, 0.011f, 0.007f) * h * Mathf.Lerp(0.6f, 1f, youth), gold * 1.15f, tan + out1, 0); // (small and mostly behind the blades: an icosahedron is enough)
                     var dir = (out1 * 0.7f + tan * 0.6f + flow * 0.5f).normalized;
-                    // a real blade stays a few tenths of a metre regardless of the stipe's own
-                    // height (which can run 20-45m): a small share of h, not a quarter of it
-                    UWKelpBlade(b, rng, bulb, dir, flow, h * Range(rng, 0.04f, 0.06f) * Mathf.Lerp(0.35f, 1f, youth),
-                                h * Range(rng, 0.006f, 0.009f), Shade(rng, gold, 0.08f), close);
+                    // half the old blade, not cut down to a strictly real-world share of h
+                    UWKelpBlade(b, rng, bulb, dir, flow, h * Range(rng, 0.085f, 0.12f) * Mathf.Lerp(0.35f, 1f, youth),
+                                h * Range(rng, 0.011f, 0.015f), Shade(rng, gold, 0.08f), close);
                 }
             }
         }
