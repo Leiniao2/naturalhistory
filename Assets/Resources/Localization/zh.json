@@ -49043,6 +49043,10 @@
   {
    "k": "{0}, at most {1} by one species",
    "v": "{0}，同一物种最多算{1}个"
+  },
+  {
+   "k": "{0}, each by a different species",
+   "v": "{0}，且每个都由不同的物种建成"
   }
  ]
 }
