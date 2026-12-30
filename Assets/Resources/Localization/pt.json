@@ -45043,6 +45043,138 @@
   {
    "k": "Ocean trenches are long, narrow gashes in the sea floor where one tectonic plate is forced down under another, reaching far deeper than the abyssal plain around them: the Mariana Trench's Challenger Deep, the deepest point in any ocean, lies nearly 11,000 m down, where the pressure is over a thousand times that at the surface. No sunlight reaches that far, and food is scarce, drifting down from above or carried in by submarine landslides, yet amphipods, sea cucumbers and even fish such as the Mariana snailfish survive there, built to withstand the crushing dark.",
    "v": "As fossas oceânicas são longas e estreitas fendas no fundo do mar, onde uma placa tectônica mergulha sob outra, muito mais profundas que a planície abissal ao redor: a Fossa das Marianas, com o seu Challenger Deep, o ponto mais profundo de qualquer oceano, desce a quase 11.000 m, onde a pressão é mais de mil vezes a da superfície. A luz do sol não chega tão fundo e o alimento é escasso, vindo de cima ou carregado por deslizamentos submarinos, mas anfípodes, pepinos-do-mar e até peixes como o peixe-lesma das Marianas sobrevivem ali, adaptados a essa escuridão esmagadora."
+  },
+  {
+   "k": "When oxygen is high",
+   "v": "Com muito oxigênio"
+  },
+  {
+   "k": "When oxygen is low",
+   "v": "Com pouco oxigênio"
+  },
+  {
+   "k": "When it's hot",
+   "v": "Quando faz calor"
+  },
+  {
+   "k": "When it's cold",
+   "v": "Quando faz frio"
+  },
+  {
+   "k": "When it's humid",
+   "v": "Quando está úmido"
+  },
+  {
+   "k": "When it's dry",
+   "v": "Quando está seco"
+  },
+  {
+   "k": "When under half its HP",
+   "v": "Com menos da metade dos PV"
+  },
+  {
+   "k": "When hungry",
+   "v": "Quando tem fome"
+  },
+  {
+   "k": "When poisoned",
+   "v": "Quando está envenenado"
+  },
+  {
+   "k": "Next to another of your groups",
+   "v": "Ao lado de outro grupo seu"
+  },
+  {
+   "k": "With none of your groups next to it",
+   "v": "Sem nenhum grupo seu ao lado"
+  },
+  {
+   "k": "In water",
+   "v": "Na água"
+  },
+  {
+   "k": "In your territory",
+   "v": "No seu território"
+  },
+  {
+   "k": "+{0} action at the start of the turn",
+   "v": "+{0} ação no início do turno"
+  },
+  {
+   "k": "+{0} actions at the start of the turn",
+   "v": "+{0} ações no início do turno"
+  },
+  {
+   "k": "Resting a turn heals it to full",
+   "v": "Um turno de descanso o cura totalmente"
+  },
+  {
+   "k": "No EP upkeep",
+   "v": "Sem manutenção de EP"
+  },
+  {
+   "k": "Stepping away from a foe next to it takes no action",
+   "v": "Afastar-se de um inimigo vizinho não custa ação"
+  },
+  {
+   "k": "Its young can be put down up to two tiles away",
+   "v": "Os filhotes podem nascer até duas casas"
+  },
+  {
+   "k": "Poisoned once by a species, immune to it after",
+   "v": "Envenenado uma vez por uma espécie, imune depois"
+  },
+  {
+   "k": "Once a species has poisoned it, that species' poison never takes hold of it again",
+   "v": "Depois de envenenado por uma espécie, o veneno dela nunca mais o afeta"
+  },
+  {
+   "k": "Nothing stops it healing",
+   "v": "Nada o impede de se curar"
+  },
+  {
+   "k": "Its newborn groups take half the damage for {0} turns",
+   "v": "Seus grupos recém-nascidos sofrem metade do dano por {0} turnos"
+  },
+  {
+   "k": "AI players and wild animals don't attack it",
+   "v": "Jogadores IA e animais selvagens não o atacam"
+  },
+  {
+   "k": "Doesn't go hungry while a group of its species next to it finds food",
+   "v": "Não passa fome enquanto um grupo vizinho da espécie achar comida"
+  },
+  {
+   "k": "the young {0} was shielded",
+   "v": "o jovem {0} estava protegido"
+  },
+  {
+   "k": "Can rise into the sky, but without wings it loses all its HP if it ends a turn there",
+   "v": "Pode subir ao céu, mas sem asas perde todos os PV se terminar um turno lá"
+  },
+  {
+   "k": "Swimming",
+   "v": "Natação"
+  },
+  {
+   "k": "Diving",
+   "v": "Mergulho"
+  },
+  {
+   "k": "Paddling out over shallow seas and lakes (bears, deer, rodents, frogs, lizards).",
+   "v": "Nadar por mares rasos e lagos (ursos, cervos, roedores, rãs, lagartos)."
+  },
+  {
+   "k": "Can swim out onto the shallow sea along the coast and onto lakes, unharmed",
+   "v": "Pode nadar sem dano pelo mar raso da costa e pelos lagos"
+  },
+  {
+   "k": "Can dive to the bed of shallow water, but loses all its HP if it ends a turn there",
+   "v": "Pode mergulhar até o fundo de águas rasas, mas perde todos os PV se terminar um turno lá"
+  },
+  {
+   "k": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
+   "v": "Prender a respiração para descer ao fundo de águas rasas (lontras, martins-pescadores, hipopótamos, pinguins)."
   }
  ]
 }

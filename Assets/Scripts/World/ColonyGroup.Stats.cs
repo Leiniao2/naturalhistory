@@ -114,11 +114,18 @@ namespace NaturalHistory.World
         public const float PoisonShare = 0.2f;
         public const int PoisonDuration = 1;
 
-        public void Poison()
+        // from: the group whose venom, sting or body it was, if known: with TraitEffects.poisonMemory
+        // (immune memory) its species learns that poison once and is never poisoned by it again
+        public bool Poison(ColonyGroup from = null)
         {
-            if (Bioworks.Bathes(this)) return; // nothing takes hold in a wallow
+            if (Bioworks.Bathes(this)) return false; // nothing takes hold in a wallow
+            var traits = from?.Definition != null && Definition != null && Evolution.EvolutionManager.Instance != null
+                ? Evolution.EvolutionManager.Instance.TraitsOf(Owner != null ? Owner.Index : Evolution.EvolutionManager.WildPlayer, Definition.id) : null;
+            if (traits != null && traits.immuneTo.Contains(from.Definition.id)) return false;
             PoisonPerTurn = PoisonShare * MaxHp;
             PoisonTurns   = PoisonDuration;
+            if (traits != null && TraitBonuses.Effects(this).poisonMemory) traits.immuneTo.Add(from.Definition.id);
+            return true;
         }
 
         // Held (a web, coils), stunned, glued or tangled: half its actions next turn (rounded down)
@@ -128,7 +135,11 @@ namespace NaturalHistory.World
         }
 
         // Insulin, a blood feeder's wound: it doesn't heal next turn
-        public void StopHealing() => NoHealTurns = Mathf.Max(NoHealTurns, 1);
+        public void StopHealing() { if (!TraitBonuses.Effects(this).healBlockImmune) NoHealTurns = Mathf.Max(NoHealTurns, 1); }
+
+        // A newborn group's first turns, when its species' items may shield it (TraitEffects.newbornShield; Combat)
+        public const int NewbornTurns = 3;
+        public bool Newborn => BornTurn >= 0 && CurrentTurn - BornTurn < NewbornTurns;
 
         private bool Ordered => Owner != null || SpeciesColonies.SafariMode;
 
@@ -218,7 +229,7 @@ namespace NaturalHistory.World
                 Hp -= Loss(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));
             else if (!noHeal && Hp < MaxHp) Hp = Mathf.Min(MaxHp, Hp + Gain(MaxHp * heal));
             // a signature effect (TraitEffects.restoreAt): a turn's rest in a cave, a reef... heals it to full
-            if (rested && !noHeal && Hp > 0f && (TraitBonuses.OnPlace(Cell, effects.restoreAt) || Bioworks.RestsFull(this))) { Hp = MaxHp; PoisonTurns = 0; PoisonPerTurn = 0f; } // (or a termite mound)
+            if (rested && !noHeal && Hp > 0f && (TraitBonuses.OnPlace(Cell, effects.restoreAt) || effects.restore || Bioworks.RestsFull(this))) { Hp = MaxHp; PoisonTurns = 0; PoisonPerTurn = 0f; } // (or a termite mound)
             if (PoisonTurns > 0 && Bioworks.Bathes(this)) CurePoison(); // a wallow: rid of it
             if (PoisonTurns > 0)
             {

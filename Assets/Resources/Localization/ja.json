@@ -48811,6 +48811,138 @@
   {
    "k": "Ocean trenches are long, narrow gashes in the sea floor where one tectonic plate is forced down under another, reaching far deeper than the abyssal plain around them: the Mariana Trench's Challenger Deep, the deepest point in any ocean, lies nearly 11,000 m down, where the pressure is over a thousand times that at the surface. No sunlight reaches that far, and food is scarce, drifting down from above or carried in by submarine landslides, yet amphipods, sea cucumbers and even fish such as the Mariana snailfish survive there, built to withstand the crushing dark.",
    "v": "海溝は、一方のプレートがもう一方の下に沈み込むことでできる、海底の細長く深い裂け目で、周囲の深海平原よりもはるかに深い。マリアナ海溝のチャレンジャー海淵は海洋で最も深い地点で、水深はおよそ11,000メートルに達し、水圧は海面の千倍を超える。そこまで日光は届かず、食物も乏しく、上層から沈んでくる有機物や海底地滑りによって運ばれるものに頼るしかないが、端脚類やナマコ、さらにはマリアナスネイルフィッシュのような魚も、暗闇と水圧に耐えるすべを身につけてそこで生きている。"
+  },
+  {
+   "k": "When oxygen is high",
+   "v": "酸素が多いとき"
+  },
+  {
+   "k": "When oxygen is low",
+   "v": "酸素が少ないとき"
+  },
+  {
+   "k": "When it's hot",
+   "v": "暑いとき"
+  },
+  {
+   "k": "When it's cold",
+   "v": "寒いとき"
+  },
+  {
+   "k": "When it's humid",
+   "v": "湿気が多いとき"
+  },
+  {
+   "k": "When it's dry",
+   "v": "乾燥しているとき"
+  },
+  {
+   "k": "When under half its HP",
+   "v": "HPが半分未満のとき"
+  },
+  {
+   "k": "When hungry",
+   "v": "飢えているとき"
+  },
+  {
+   "k": "When poisoned",
+   "v": "毒を受けているとき"
+  },
+  {
+   "k": "Next to another of your groups",
+   "v": "自分の別の群れの隣にいるとき"
+  },
+  {
+   "k": "With none of your groups next to it",
+   "v": "隣に自分の群れがいないとき"
+  },
+  {
+   "k": "In water",
+   "v": "水中では"
+  },
+  {
+   "k": "In your territory",
+   "v": "自分の縄張りでは"
+  },
+  {
+   "k": "+{0} action at the start of the turn",
+   "v": "ターン開始時に行動 +{0}"
+  },
+  {
+   "k": "+{0} actions at the start of the turn",
+   "v": "ターン開始時に行動 +{0}"
+  },
+  {
+   "k": "Resting a turn heals it to full",
+   "v": "1ターン休むとHPが全快する"
+  },
+  {
+   "k": "No EP upkeep",
+   "v": "EP 維持費がかからない"
+  },
+  {
+   "k": "Stepping away from a foe next to it takes no action",
+   "v": "隣の敵から離れる一歩は行動を使わない"
+  },
+  {
+   "k": "Its young can be put down up to two tiles away",
+   "v": "子は2マス先まで置ける"
+  },
+  {
+   "k": "Poisoned once by a species, immune to it after",
+   "v": "一度毒された種の毒は効かなくなる"
+  },
+  {
+   "k": "Once a species has poisoned it, that species' poison never takes hold of it again",
+   "v": "一度ある種に毒されると、その種の毒は二度と効かない"
+  },
+  {
+   "k": "Nothing stops it healing",
+   "v": "回復を妨げられない"
+  },
+  {
+   "k": "Its newborn groups take half the damage for {0} turns",
+   "v": "生まれた群れは{0}ターンの間ダメージ半減"
+  },
+  {
+   "k": "AI players and wild animals don't attack it",
+   "v": "AIプレイヤーと野生動物は攻撃してこない"
+  },
+  {
+   "k": "Doesn't go hungry while a group of its species next to it finds food",
+   "v": "隣の同種の群れが食べ物を見つければ飢えない"
+  },
+  {
+   "k": "the young {0} was shielded",
+   "v": "幼い{0}は守られた"
+  },
+  {
+   "k": "Can rise into the sky, but without wings it loses all its HP if it ends a turn there",
+   "v": "空に上がれるが、翼がなければ空でターンを終えるとHPをすべて失う"
+  },
+  {
+   "k": "Swimming",
+   "v": "泳ぎ"
+  },
+  {
+   "k": "Diving",
+   "v": "潜水"
+  },
+  {
+   "k": "Paddling out over shallow seas and lakes (bears, deer, rodents, frogs, lizards).",
+   "v": "浅い海や湖へ泳ぎ出る（クマ、シカ、齧歯類、カエル、トカゲ）。"
+  },
+  {
+   "k": "Can swim out onto the shallow sea along the coast and onto lakes, unharmed",
+   "v": "沿岸の浅い海や湖へ泳ぎ出ても傷つかない"
+  },
+  {
+   "k": "Can dive to the bed of shallow water, but loses all its HP if it ends a turn there",
+   "v": "浅い水の底まで潜れるが、そこでターンを終えるとHPをすべて失う"
+  },
+  {
+   "k": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
+   "v": "息を止めて浅い水の底まで潜る（カワウソ、カワセミ、カバ、ペンギン）。"
   }
  ]
 }

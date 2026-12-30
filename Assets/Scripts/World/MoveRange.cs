@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NaturalHistory.Data;
 using UnityEngine;
 
 namespace NaturalHistory.World
@@ -36,10 +37,20 @@ namespace NaturalHistory.World
         {
             if (path == null) return 0;
             var e = TraitBonuses.Effects(group);
-            if ((e.freeMove == null || e.freeMove.Count == 0) && !e.centerFreeMove) return path.Count;
+            bool away = Disengages(group, e);
+            if ((e.freeMove == null || e.freeMove.Count == 0) && !e.centerFreeMove && !away) return path.Count;
             int n = 0;
-            foreach (var c in path) if (!TraitBonuses.FreeStep(group, c, e)) n++;
+            for (int i = 0; i < path.Count; i++) if (!(i == 0 && away) && !TraitBonuses.FreeStep(group, path[i], e)) n++;
             return n;
+        }
+
+        // TraitEffects.freeDisengage: next to a foe, its first step away takes no action
+        private static bool Disengages(ColonyGroup group, TraitEffects e)
+        {
+            var grid = HexGrid.Instance;
+            if (!e.freeDisengage || group?.Cell == null || grid == null) return false;
+            foreach (var n in grid.GetNeighbors(group.Cell)) if (n != null && SpeciesColonies.Attackable(group, n) != null) return true;
+            return false;
         }
 
         public bool Contains(HexCell cell) => cell != null && (Destinations.Contains(cell) || AttackFrom.ContainsKey(cell));
@@ -69,7 +80,8 @@ namespace NaturalHistory.World
             // an item's signature effect (TraitEffects.freeMove): moving onto some ground takes no action,
             // up to FreeTilesShare times the actions in tiles a turn
             var effects = TraitBonuses.Effects(group);
-            bool anyFree = reach > 0 && ((effects.freeMove != null && effects.freeMove.Count > 0) || effects.centerFreeMove);
+            bool away = reach > 0 && Disengages(group, effects);
+            bool anyFree = reach > 0 && ((effects.freeMove != null && effects.freeMove.Count > 0) || effects.centerFreeMove || away);
             int maxTiles = anyFree ? reach * FreeTilesShare : reach;
             var tiles = new Dictionary<HexCell, int> { [group.Cell] = 0 };
             range.steps[group.Cell] = 0;
@@ -89,7 +101,7 @@ namespace NaturalHistory.World
                 foreach (var n in grid.GetNeighbors(c))
                 {
                     if (n == null || expanded.Contains(n) || !group.CanEnter(c, n)) continue;
-                    int w = anyFree && TraitBonuses.FreeStep(group, n, effects) ? 0 : 1;
+                    int w = (away && c == group.Cell) || (anyFree && TraitBonuses.FreeStep(group, n, effects)) ? 0 : 1;
                     if (s + w > reach) continue;
                     // through c on the way (not its own tile), then the turn's end on n (Combat.BeginTurn)
                     float p = range.passed[c] + (c == group.Cell ? 0f : TerrainStress.PassLossOf(group, c));

@@ -48771,6 +48771,138 @@
   {
    "k": "Ocean trenches are long, narrow gashes in the sea floor where one tectonic plate is forced down under another, reaching far deeper than the abyssal plain around them: the Mariana Trench's Challenger Deep, the deepest point in any ocean, lies nearly 11,000 m down, where the pressure is over a thousand times that at the surface. No sunlight reaches that far, and food is scarce, drifting down from above or carried in by submarine landslides, yet amphipods, sea cucumbers and even fish such as the Mariana snailfish survive there, built to withstand the crushing dark.",
    "v": "해구는 한 판이 다른 판 아래로 밀려 들어가면서 생기는, 해저의 길고 좁은 깊은 틈으로 주변의 심해 평원보다 훨씬 깊다. 마리아나 해구의 챌린저 해연은 바다에서 가장 깊은 지점으로 수심이 거의 11,000m에 달하며, 그곳의 수압은 해수면의 천 배가 넘는다. 그 깊이까지는 햇빛이 닿지 않고 먹이도 드물어 위에서 가라앉는 찌꺼기나 해저 산사태로 운반된 것에 의존하지만, 단각류와 해삼, 심지어 마리아나 꼼치 같은 물고기도 그곳에서 어둠과 압력을 견디며 살아간다."
+  },
+  {
+   "k": "When oxygen is high",
+   "v": "산소가 많을 때"
+  },
+  {
+   "k": "When oxygen is low",
+   "v": "산소가 적을 때"
+  },
+  {
+   "k": "When it's hot",
+   "v": "더울 때"
+  },
+  {
+   "k": "When it's cold",
+   "v": "추울 때"
+  },
+  {
+   "k": "When it's humid",
+   "v": "습할 때"
+  },
+  {
+   "k": "When it's dry",
+   "v": "건조할 때"
+  },
+  {
+   "k": "When under half its HP",
+   "v": "체력이 절반 미만일 때"
+  },
+  {
+   "k": "When hungry",
+   "v": "굶주릴 때"
+  },
+  {
+   "k": "When poisoned",
+   "v": "중독되었을 때"
+  },
+  {
+   "k": "Next to another of your groups",
+   "v": "아군 무리 옆에 있을 때"
+  },
+  {
+   "k": "With none of your groups next to it",
+   "v": "주변에 아군 무리가 없을 때"
+  },
+  {
+   "k": "In water",
+   "v": "물속에서"
+  },
+  {
+   "k": "In your territory",
+   "v": "아군 영역에서"
+  },
+  {
+   "k": "+{0} action at the start of the turn",
+   "v": "턴 시작 시 행동 +{0}"
+  },
+  {
+   "k": "+{0} actions at the start of the turn",
+   "v": "턴 시작 시 행동 +{0}"
+  },
+  {
+   "k": "Resting a turn heals it to full",
+   "v": "한 턴 쉬면 체력이 모두 회복된다"
+  },
+  {
+   "k": "No EP upkeep",
+   "v": "EP 유지비가 들지 않는다"
+  },
+  {
+   "k": "Stepping away from a foe next to it takes no action",
+   "v": "인접한 적에게서 물러나는 데 행동을 쓰지 않는다"
+  },
+  {
+   "k": "Its young can be put down up to two tiles away",
+   "v": "새끼를 2칸 거리까지 놓을 수 있다"
+  },
+  {
+   "k": "Poisoned once by a species, immune to it after",
+   "v": "한 번 중독된 종의 독에는 면역"
+  },
+  {
+   "k": "Once a species has poisoned it, that species' poison never takes hold of it again",
+   "v": "한 번 어떤 종에게 중독되면 그 종의 독은 다시는 듣지 않는다"
+  },
+  {
+   "k": "Nothing stops it healing",
+   "v": "회복을 막을 수 없다"
+  },
+  {
+   "k": "Its newborn groups take half the damage for {0} turns",
+   "v": "새로 태어난 무리는 {0}턴 동안 피해 절반"
+  },
+  {
+   "k": "AI players and wild animals don't attack it",
+   "v": "AI 플레이어와 야생 동물은 공격하지 않는다"
+  },
+  {
+   "k": "Doesn't go hungry while a group of its species next to it finds food",
+   "v": "옆의 같은 종 무리가 먹이를 찾으면 굶지 않는다"
+  },
+  {
+   "k": "the young {0} was shielded",
+   "v": "어린 {0}은(는) 보호받았다"
+  },
+  {
+   "k": "Can rise into the sky, but without wings it loses all its HP if it ends a turn there",
+   "v": "하늘로 오를 수 있지만, 날개가 없으면 하늘에서 턴을 마칠 때 체력을 모두 잃는다"
+  },
+  {
+   "k": "Swimming",
+   "v": "헤엄"
+  },
+  {
+   "k": "Diving",
+   "v": "잠수"
+  },
+  {
+   "k": "Paddling out over shallow seas and lakes (bears, deer, rodents, frogs, lizards).",
+   "v": "얕은 바다와 호수로 헤엄쳐 나간다(곰, 사슴, 설치류, 개구리, 도마뱀)."
+  },
+  {
+   "k": "Can swim out onto the shallow sea along the coast and onto lakes, unharmed",
+   "v": "해안의 얕은 바다와 호수로 헤엄쳐 나가도 다치지 않는다"
+  },
+  {
+   "k": "Can dive to the bed of shallow water, but loses all its HP if it ends a turn there",
+   "v": "얕은 물 바닥까지 잠수할 수 있지만, 그곳에서 턴을 마치면 체력을 모두 잃는다"
+  },
+  {
+   "k": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
+   "v": "숨을 참고 얕은 물 바닥까지 내려간다(수달, 물총새, 하마, 펭귄)."
   }
  ]
 }

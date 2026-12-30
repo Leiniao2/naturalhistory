@@ -55,7 +55,9 @@
    "name": "Poisonous",
    "description": "Its body is poisonous: whatever attacks it is poisoned. Its predators, used to it, eat it unharmed.",
    "unlockFunctions": [
-    "toxic_skin"
+    "toxic_skin",
+    "warning_colours",
+    "mullerian_mimicry"
    ],
    "groups": [
     "Demosponge",
@@ -444,7 +446,9 @@
     "gerrothorax_pulcherrimus",
     "beelzebufo_ampinga"
    ],
-   "unlockBehaviors": []
+   "unlockBehaviors": [
+    "freezing"
+   ]
   },
   {
    "id": "burrow",
@@ -547,7 +551,8 @@
    "unlockBehaviors": [
     "group_vigilance",
     "alarm_calls",
-    "sentinels"
+    "sentinels",
+    "referential_calls"
    ],
    "groups": [
     "Great ape",
@@ -609,7 +614,9 @@
     "mellivora_capensis",
     "placodus_gigas"
    ],
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "tool_use"
+   ],
    "unlockFunctions": [
     "crushing_jaws"
    ],
@@ -725,9 +732,13 @@
    "unlockFunctions": [
     "hibernation_node",
     "torpor",
-    "aestivation"
+    "aestivation",
+    "diapause"
    ],
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "winter_dens",
+    "mucus_cocoon"
+   ],
    "gene": "hibernation",
    "minGene": 0.5,
    "groups": [

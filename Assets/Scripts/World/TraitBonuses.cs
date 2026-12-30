@@ -40,6 +40,8 @@ namespace NaturalHistory.World
         // Caps on the summed effects. Harder blows (attackBoost) and less damage taken (guard,
         // homeGuard, friendGuard) have none: the shares of less damage multiply (Add), so they never
         // reach all of it; births can get as cheap as free
+        // poison and hunger never fall away altogether, however many items soften them
+        private const float MaxAilmentResist = 0.75f;
         private const float MaxHeal = 0.3f, MaxFieldHeal = 0.15f, MaxResist = 1f, MaxCounterResist = 0.5f,
                             MaxCounterBoost = 1f, MaxKillHeal = 0.5f, MaxKillEp = 1f, MaxBreedDiscount = 1f,
                             MaxEvolveDiscount = 0.5f;
@@ -60,11 +62,11 @@ namespace NaturalHistory.World
             var placed = Placed(g.Definition, g.Owner?.Index ?? EvolutionManager.WildPlayer);
             bool here = false;
             if (placed != null && g.Cell != null)
-                foreach (var n in placed) if (OnPlace(g.Cell, n.at)) { here = true; break; }
+                foreach (var n in placed) if (Holds(g, n)) { here = true; break; }
             if (realm == null && work == null && !here) return items;
             var sum = new TraitEffects();
             Add(sum, items);
-            if (here) foreach (var n in placed) if (OnPlace(g.Cell, n.at)) Add(sum, n.effects); // its items that hold on this ground
+            if (here) foreach (var n in placed) if (Holds(g, n)) Add(sum, n.effects); // its items that hold on this ground, or now
             if (realm != null) Add(sum, realm);
             if (work != null) Add(sum, work);
             Cap(sum);
@@ -96,7 +98,7 @@ namespace NaturalHistory.World
 
         private static void AddUnplaced(TraitEffects sum, TreeNodeDefinition node)
         {
-            if (node != null && (node.at == null || node.at.Count == 0)) Add(sum, node.effects);
+            if (node != null && !Conditional(node)) Add(sum, node.effects);
         }
 
         // The species' items that hold only on some ground (null if none), for Effects(ColonyGroup)
@@ -110,7 +112,7 @@ namespace NaturalHistory.World
             var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
             if (progression != null && traits != null)
             {
-                void Take(TreeNodeDefinition n) { if (n?.effects != null && n.at is { Count: > 0 }) (nodes ??= new List<TreeNodeDefinition>()).Add(n); }
+                void Take(TreeNodeDefinition n) { if (n?.effects != null && Conditional(n)) (nodes ??= new List<TreeNodeDefinition>()).Add(n); }
                 foreach (var id in traits.functions) Take(progression.Morphology.Get(id));
                 foreach (var id in traits.behaviors) Take(progression.Ethology.Get(id));
             }
@@ -122,8 +124,8 @@ namespace NaturalHistory.World
         {
             sum.heal           = Mathf.Min(sum.heal, MaxHeal);
             sum.fieldHeal      = Mathf.Min(sum.fieldHeal, MaxFieldHeal);
-            sum.poisonResist   = Mathf.Min(sum.poisonResist, MaxResist);
-            sum.starveResist   = Mathf.Min(sum.starveResist, MaxResist);
+            sum.poisonResist   = Mathf.Min(sum.poisonResist, MaxAilmentResist);
+            sum.starveResist   = Mathf.Min(sum.starveResist, MaxAilmentResist);
             sum.disasterResist = Mathf.Min(sum.disasterResist, MaxResist);
             sum.counterResist  = Mathf.Min(sum.counterResist, MaxCounterResist);
             sum.counterBoost   = Mathf.Min(sum.counterBoost, MaxCounterBoost);
@@ -180,6 +182,9 @@ namespace NaturalHistory.World
             sum.desertAdapted |= e.desertAdapted; sum.coldAdapted |= e.coldAdapted; sum.bigGame |= e.bigGame;
             sum.underAccess |= e.underAccess; sum.swim |= e.swim; sum.dive |= e.dive; sum.skyAccess |= e.skyAccess;
             sum.forestCloak |= e.forestCloak; sum.snowCloak |= e.snowCloak; sum.mountainClimb |= e.mountainClimb; sum.counterHalf |= e.counterHalf; sum.counterQuarter |= e.counterQuarter;
+            sum.restore |= e.restore; sum.upkeepFree |= e.upkeepFree; sum.freeDisengage |= e.freeDisengage; sum.breedRange |= e.breedRange;
+            sum.poisonMemory |= e.poisonMemory; sum.healBlockImmune |= e.healBlockImmune; sum.newbornShield |= e.newbornShield;
+            sum.unpalatable |= e.unpalatable; sum.kinFeed |= e.kinFeed;
             if (e.disasterHalf != null) foreach (var k in e.disasterHalf) if (!sum.disasterHalf.Contains(k)) sum.disasterHalf.Add(k);
             if (e.freeMove != null) foreach (var p in e.freeMove) if (!sum.freeMove.Contains(p)) sum.freeMove.Add(p);
             if (e.restoreAt != null) foreach (var p in e.restoreAt) if (!sum.restoreAt.Contains(p)) sum.restoreAt.Add(p);
@@ -223,20 +228,109 @@ namespace NaturalHistory.World
         private static string PlaceList(List<string> places) =>
             string.Join(Loc.T(" or "), System.Linq.Enumerable.Distinct(System.Linq.Enumerable.Select(places, TreeTasks.PlaceName)));
 
+        // ---------- When an item holds (TreeNodeDefinition.when) ----------
+        // The conditions, by the group's tile (its climate, ClimateSystem) or its state, and how the
+        // cards say them. An item with several holds when any one does.
+        public const float HighO2 = 25f, LowO2 = 17f;   // % oxygen on the tile
+        public const float Hot = 24f, Cold = 5f;        // °C, the tile's annual mean (WonderRewards' "cold" too)
+        public const float Humid = 75f, Dry = 35f;      // % relative humidity
+        public static readonly Dictionary<string, string> Conditions = new()
+        {
+            ["highO2"] = "When oxygen is high", ["lowO2"] = "When oxygen is low",
+            ["hot"] = "When it's hot", ["cold"] = "When it's cold", ["wet"] = "When it's humid", ["dry"] = "When it's dry",
+            ["wounded"] = "When under half its HP", ["hungry"] = "When hungry", ["poisoned"] = "When poisoned",
+            ["crowd"] = "Next to another of your groups", ["alone"] = "With none of your groups next to it",
+            ["water"] = "In water", ["home"] = "In your territory",
+        };
+
+        private static bool Conditional(TreeNodeDefinition n) => n.at is { Count: > 0 } || n.when is { Count: > 0 };
+
+        // Whether `n`'s effects hold for g where it is now: on its ground (at) and in one of its conditions (when)
+        private static bool Holds(ColonyGroup g, TreeNodeDefinition n)
+        {
+            if (g?.Cell == null) return false;
+            if (n.at is { Count: > 0 } && !OnPlace(g.Cell, n.at)) return false;
+            if (n.when is not { Count: > 0 }) return true;
+            foreach (var c in n.when) if (Holds(g, c)) return true;
+            return false;
+        }
+
+        public static bool Holds(ColonyGroup g, string condition)
+        {
+            var cell = g?.Cell;
+            if (cell == null) return false;
+            switch (condition)
+            {
+                case "wounded":  return g.Hp < 0.5f * g.MaxHp;
+                case "hungry":   return g.Starved; // (as of the turn's start: Diets.Starving asks the items again)
+                case "poisoned": return g.PoisonTurns > 0;
+                case "crowd":    return Combat.FriendNear(g, cell, null);
+                case "alone":    return !Combat.FriendNear(g, cell, null);
+                case "water":    return cell.IsWater;
+                case "home":     return g.Owner != null && Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.OwnerOf(g, cell) == g.Owner;
+            }
+            var climate = Climate.ClimateSystem.Instance;
+            if (climate == null || !climate.HasData) return false;
+            var t = climate.Get(cell);
+            return condition switch
+            {
+                "highO2" => t.O2Percent >= HighO2,
+                "lowO2"  => t.O2Percent <= LowO2,
+                "hot"    => t.TemperatureC >= Hot,
+                "cold"   => t.TemperatureC <= Cold,
+                "wet"    => t.Humidity >= Humid,
+                "dry"    => t.Humidity <= Dry,
+                _        => false,
+            };
+        }
+
+        // "When it's cold or when oxygen is low"
+        private static string WhenList(List<string> when)
+        {
+            var parts = new List<string>();
+            foreach (var c in when) if (Conditions.TryGetValue(c, out var phrase)) parts.Add(parts.Count == 0 ? Loc.T(phrase) : MidSentence(Loc.T(phrase)));
+            return string.Join(Loc.T(" or "), parts);
+        }
+
+        // The abilities an item switches on (World.Abilities: unlockFunctions / unlockBehaviors; the
+        // two trees' ids are all different)
+        public static List<AbilityDefinition> Unlocks(TreeNodeDefinition node)
+        {
+            var list = new List<AbilityDefinition>();
+            if (node == null) return list;
+            foreach (var a in Abilities.All)
+                if (a.unlockFunctions.Contains(node.id) || a.unlockBehaviors.Contains(node.id)) list.Add(a);
+            return list;
+        }
+
         // One item's effects for the cards, one phrase each ("Heals 5% more when resting")
         // brief: the cards' short form of the long rules (hidden by its colours), the rest as they are
-        // An item's: its effects, each "On rivers: ..." when it holds only on some ground (TreeNodeDefinition.at)
+        // An item's: the abilities it unlocks, then its effects, each "On rivers: ..." when it holds only
+        // on some ground (TreeNodeDefinition.at) and "When it's cold: ..." only then (when)
         public static List<string> EffectLines(TreeNodeDefinition node, bool brief = false)
         {
+            var unlocks = Unlocks(node);
+            var head = unlocks.Count == 0 ? null
+                : Loc.F("Unlocks ability: {0}", string.Join(Loc.T(", "), System.Linq.Enumerable.Select(unlocks, a => Loc.T(a.name))));
             var lines = EffectLines(node?.effects, brief);
-            if (node?.at is not { Count: > 0 }) return lines;
-            var where = PlaceList(node.at);
-            if (brief && lines.Count > 1) // the card: the ground named once, the effects in one phrase
+            string where = node?.at is { Count: > 0 } ? PlaceList(node.at) : null;
+            string when = node?.when is { Count: > 0 } ? WhenList(node.when) : null;
+            if (lines.Count > 0 && (where != null || when != null))
             {
-                for (int i = 1; i < lines.Count; i++) lines[i] = MidSentence(lines[i]);
-                return new List<string> { Loc.F("On {0}: {1}", where, string.Join(Loc.T(", "), lines)) };
+                string Prefix(string line)
+                {
+                    if (where != null) line = Loc.F("On {0}: {1}", where, line);
+                    if (when != null) line = Loc.F("{0}: {1}", when, where != null ? line : MidSentence(line));
+                    return line;
+                }
+                if (brief && lines.Count > 1) // the card: the ground or the moment named once, the effects in one phrase
+                {
+                    for (int i = 1; i < lines.Count; i++) lines[i] = MidSentence(lines[i]);
+                    lines = new List<string> { Prefix(string.Join(Loc.T(", "), lines)) };
+                }
+                else for (int i = 0; i < lines.Count; i++) lines[i] = Prefix(lines[i]);
             }
-            for (int i = 0; i < lines.Count; i++) lines[i] = Loc.F("On {0}: {1}", where, lines[i]);
+            if (head != null) lines.Insert(0, head);
             return lines;
         }
 
@@ -263,7 +357,7 @@ namespace NaturalHistory.World
             if (e.counterBoost > 0f)   lines.Add(Loc.F("Counterattacks {0}% harder", P(e.counterBoost)));
             if (e.attackBoost > 0f)    lines.Add(Loc.F("Attacks {0}% harder", P(e.attackBoost)));
             else if (e.attackBoost < 0f) lines.Add(Loc.F("Attacks {0}% weaker", P(-e.attackBoost)));
-            if (e.startMoves > 0)      lines.Add(Loc.F(e.startMoves == 1 ? "+{0} action on a turn it starts there" : "+{0} actions on a turn it starts there", e.startMoves));
+            if (e.startMoves > 0)      lines.Add(Loc.F(e.startMoves == 1 ? "+{0} action at the start of the turn" : "+{0} actions at the start of the turn", e.startMoves));
             if (e.killHeal > 0f)       lines.Add(Loc.F("Heals {0}% of its HP when it wipes out a foe", P(e.killHeal)));
             if (e.killEp > 0f)         lines.Add(Loc.F("{0}% more EP for wiping out a foe", P(e.killEp)));
             if (e.breedDiscount > 0f)  lines.Add(Loc.F("Reproducing costs {0}% less EP", P(e.breedDiscount)));
@@ -315,6 +409,15 @@ namespace NaturalHistory.World
             if (e.mountainClimb)       lines.Add(Loc.T("Can climb mountains"));
             if (e.counterHalf)         lines.Add(Loc.T("Half the damage back when it attacks"));
             if (e.counterQuarter)      lines.Add(Loc.T("A quarter of the damage back when it attacks"));
+            if (e.restore)             lines.Add(Loc.T("Resting a turn heals it to full"));
+            if (e.upkeepFree)          lines.Add(Loc.T("No EP upkeep"));
+            if (e.freeDisengage)       lines.Add(Loc.T("Stepping away from a foe next to it takes no action"));
+            if (e.breedRange)          lines.Add(Loc.T("Its young can be put down up to two tiles away"));
+            if (e.poisonMemory)        lines.Add(Loc.T(brief ? "Poisoned once by a species, immune to it after" : "Once a species has poisoned it, that species' poison never takes hold of it again"));
+            if (e.healBlockImmune)     lines.Add(Loc.T("Nothing stops it healing"));
+            if (e.newbornShield)       lines.Add(Loc.F("Its newborn groups take half the damage for {0} turns", ColonyGroup.NewbornTurns));
+            if (e.unpalatable)         lines.Add(Loc.T("AI players and wild animals don't attack it"));
+            if (e.kinFeed)             lines.Add(Loc.T("Doesn't go hungry while a group of its species next to it finds food"));
             return lines;
         }
 

@@ -25,7 +25,22 @@ namespace NaturalHistory.World
             && !FoodWeb.HasFood(g.Definition, cell, SpeciesColonies.Instance, g)
             && !EatsFungi(g, cell)
             && !RealmAbilities.FedWithin(g, cell) // serengeti: food it sees within two tiles
-            && !Bioworks.Nourishes(g, cell); // a bioturbated seabed of its owner's on or next to it
+            && !Bioworks.Nourishes(g, cell) // a bioturbated seabed of its owner's on or next to it
+            && !KinFeeds(g, cell);
+
+        // An item's (TraitEffects.kinFeed: feeding the young, sharing): one of its player's groups of
+        // its species next to `cell` finds food, and shares it
+        private static bool KinFeeds(ColonyGroup g, HexCell cell)
+        {
+            var colonies = SpeciesColonies.Instance;
+            var grid = HexGrid.Instance;
+            if (g.Owner == null || grid == null || !TraitBonuses.Effects(g).kinFeed) return false;
+            foreach (var n in grid.GetNeighbors(cell))
+                if (n != null)
+                    foreach (var other in colonies.GroupsAt(n))
+                        if (other != g && other.Owner == g.Owner && other.Definition == g.Definition && FoodWeb.HasFood(other.Definition, n, colonies, other)) return true;
+            return false;
+        }
 
         // An item's signature effect (TraitEffects.fungusFood): fungi on or next to its tile feed it
         private static bool EatsFungi(ColonyGroup g, HexCell cell)

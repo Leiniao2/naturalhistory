@@ -80,7 +80,8 @@ namespace NaturalHistory.World
             if (host != null) return host; // a parasite goes for its biggest host there, in any layer
             return colonies.GroupsAt(cell)
                 .Where(g => g != null && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g) && !AnimalActions.Hidden(g) // not camouflaged (AnimalActions)
-                            && !Unseen(attacker, g)) // nor in protective colouring (an item's)
+                            && !Unseen(attacker, g) // nor in protective colouring (an item's)
+                            && !Shunned(attacker, g)) // nor unpalatable to an AI or wild attacker (an item's)
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
@@ -112,6 +113,13 @@ namespace NaturalHistory.World
             g != null && (Abilities.Has(g, Abilities.Echolocation) || Abilities.Has(g, Abilities.Electroreception));
         private static bool Unseen(ColonyGroup attacker, ColonyGroup g) =>
             Cloaked(g) && !SeesThrough(attacker) && !Touching(attacker, g) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
+
+        // TraitEffects.unpalatable: AI players and wild animals leave it alone, though they see it
+        private static bool Shunned(ColonyGroup attacker, ColonyGroup g) =>
+            (attacker.Owner == null || !attacker.Owner.IsHuman) && TraitBonuses.Effects(g).unpalatable;
+
+        // A newborn group's share of the damage with TraitEffects.newbornShield (ColonyGroup.Newborn)
+        public const float NewbornGuard = 0.5f;
 
         // On the same tile or next to it, in the same sight (FogOfWar.SameSight): close enough to see through any colouring
         public static bool Touching(ColonyGroup a, ColonyGroup b) =>
@@ -308,6 +316,7 @@ namespace NaturalHistory.World
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
                 && TerritoryManager.Instance.OwnerOf(defender) == defender.Owner) guard *= 1f - shield.homeGuard;
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
+            if (shield.newbornShield && defender.Newborn) guard *= NewbornGuard;
             f.dealt = defender.Loss(dealt * guard, false); // no floor: protection has no cap
 
             if (f.dealt >= defender.Hp) return f; // no counterattack from the dead
@@ -428,6 +437,7 @@ namespace NaturalHistory.World
                 && TerritoryManager.Instance.OwnerOf(defender) == defender.Owner)
             { guard *= 1f - shield.homeGuard; notes.Add(Loc.F("the {0} defended its home ground", D)); }
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
+            if (shield.newbornShield && defender.Newborn) { guard *= NewbornGuard; notes.Add(Loc.F("the young {0} was shielded", D)); }
             dealt = defender.Loss(dealt * guard); // no floor: protection has no cap
 
             float hpBefore = defender.Hp;
@@ -452,7 +462,7 @@ namespace NaturalHistory.World
             if (Abilities.Has(attacker, Abilities.Trample)) Trample(attacker, defender, dealt, notes);
 
             // touching the defender: what that costs the attacker, whether or not the defender survives
-            if (!predation && Abilities.Has(defender, Abilities.Poisonous)) Poison(attacker, A, notes);
+            if (!predation && Abilities.Has(defender, Abilities.Poisonous)) Poison(attacker, A, notes, defender);
             else if (Bioworks.Spicules(defender)) Poison(attacker, A, notes); // a sponge reef's spicules
             if (AnimalActions.Repel(defender, attacker) is string repelled) notes.Add(repelled); // bitter blood, slime (AnimalActions)
             if (Abilities.Has(defender, Abilities.ChemicalSpray) && Takes(attacker, "acid", notes))
@@ -480,9 +490,9 @@ namespace NaturalHistory.World
             T(defender, "defend", attacker);
             if (defender.Hp < 0.25f * defender.MaxHp) T(defender, "close_call", attacker); // a close call
             int heldBefore = defender.HeldTurns, poisonBefore = defender.PoisonTurns, noHealBefore = defender.NoHealTurns;
-            if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes);
-            else if (Abilities.Has(attacker, Abilities.StingingCells)) Poison(defender, D, notes);
-            if (Abilities.Has(attacker, Abilities.Disease) && Takes(defender, "poison", notes)) { defender.Poison(); notes.Add(Loc.F("the {0} is infected", D)); }
+            if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes, attacker);
+            else if (Abilities.Has(attacker, Abilities.StingingCells)) Poison(defender, D, notes, attacker);
+            if (Abilities.Has(attacker, Abilities.Disease) && Takes(defender, "poison", notes)) { defender.Poison(attacker); notes.Add(Loc.F("the {0} is infected", D)); }
             if (Abilities.Has(attacker, Abilities.ElectricShock)) { if (Takes(defender, "electric", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is stunned: half its actions next turn", D)); } }
             else if (Abilities.Has(attacker, Abilities.StickyWeb)) { if (Takes(defender, "entangle", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is caught in the web: half its actions next turn", D)); } }
             else if (Abilities.Has(attacker, Abilities.Constriction)) { if (Takes(defender, "entangle", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils: half its actions next turn", D)); } }
@@ -544,10 +554,10 @@ namespace NaturalHistory.World
             Abilities.Has(defender, Abilities.Spines) || Abilities.Has(defender, Abilities.PlacoidScales) ? 2f : 1f;
 
         // Venom or a poisonous bite: a fifth of the victim's HP when the turn ends
-        private static void Poison(ColonyGroup g, string name, List<string> notes)
+        private static void Poison(ColonyGroup g, string name, List<string> notes, ColonyGroup from = null)
         {
             if (!Takes(g, "poison", notes)) return;
-            g.Poison();
+            if (!g.Poison(from)) return; // its immune memory knows this one
             notes.Add(Loc.F("the {0} is poisoned", name));
         }
 

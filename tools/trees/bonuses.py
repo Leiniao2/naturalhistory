@@ -18,8 +18,10 @@ starts with them) give nothing.
 
 The tables below are the starting point. The final word is tools/trees/abilities.json: every item's
 ability as it stands, with where it holds ("at": TreeTasks.PlaceIs names; none = everywhere) and why.
-No two items of a tree may give the same ability: the same effect is allowed again only on other
-ground (an item's place, TreeNodeDefinition.at), which the script checks before it writes anything.
+An item that unlocks an ability (Assets/Resources/Data/abilities.json unlockFunctions /
+unlockBehaviors) gives that and nothing else. Items may give the same effect: the common body-plan
+items share small ones. Where an effect holds: "at" (TreeTasks.PlaceIs names) and "when" (World/
+TraitBonuses.Conditions: "cold", "lowO2", "dry", "wounded"...); none = always, everywhere.
 Flat stats always hold everywhere, so a placed item gives its placed counterpart instead (harder
 attacks, less damage taken, more actions on a turn it starts there).
 
@@ -549,6 +551,14 @@ def duplicates(nodes):
     return out
 
 
+CONDITIONS = {"highO2", "lowO2", "hot", "cold", "wet", "dry", "wounded", "hungry", "poisoned", "crowd", "alone", "water", "home"}
+
+# Items that unlock an ability (Data/abilities.json): their only effect
+_abilities = json.loads((DATA / "abilities.json").read_text(encoding="utf-8"))["abilities"]
+UNLOCKS = {"morphology": {i for a in _abilities for i in a.get("unlockFunctions") or []},
+           "ethology": {i for a in _abilities for i in a.get("unlockBehaviors") or []}}
+
+
 def main():
     final = json.loads(ABILITIES.read_text(encoding="utf-8")) if ABILITIES.exists() else {}
     for tree in ("morphology", "ethology"):
@@ -576,9 +586,16 @@ def main():
                 missing.append(n["id"])
             if n["id"] in EXTRA:
                 n["effects"] = {**n.get("effects", {}), **EXTRA[n["id"]]}
-        # the final abilities (abilities.json), each with its place
+        # the final abilities (abilities.json), each with its place and moment; an item that
+        # unlocks an ability gives only that
+        unlocking = UNLOCKS[tree]
         for n in data["nodes"]:
             n.pop("at", None)
+            n.pop("when", None)
+            if n["id"] in unlocking:
+                n.pop("bonus", None)
+                n.pop("effects", None)
+                continue
             a = final.get(tree, {}).get(n["id"])
             if a is None:
                 continue
@@ -590,9 +607,11 @@ def main():
                 n["bonus"] = a["bonus"]
             if a.get("at"):
                 n["at"] = a["at"]
-        clash = duplicates(data["nodes"])
-        if clash:
-            raise SystemExit(f"{tree}: the same ability twice (nothing written):\n  " + "\n  ".join(clash))
+            if a.get("when"):
+                n["when"] = a["when"]
+        unknown = {c for n in data["nodes"] for c in n.get("when") or []} - CONDITIONS
+        if unknown:
+            raise SystemExit(f"{tree}: unknown conditions {sorted(unknown)} (nothing written)")
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(tree, "effects:", effects, "flat stats:", flat, "nothing:", missing)
     known = set()

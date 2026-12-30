@@ -499,12 +499,7 @@ namespace NaturalHistory.UI
             var bonusText = BonusText(selected);
             if (bonusText != "") meta += "  ·  " + bonusText;
             if (genes.Count > 0) meta += "  ·  " + Loc.F("Unlocks genes: {0}", string.Join(", ", genes));
-            // abilities this item switches on: the bound species' own, or ones it gives it besides (World.Abilities.Gained)
-            bool function = tree == Progression.Morphology;
-            var abilities = World.Abilities.All
-                .Where(ab => (function ? ab.unlockFunctions : ab.unlockBehaviors).Contains(selected.id))
-                .Select(ab => Loc.T(ab.name)).ToList();
-            if (abilities.Count > 0) meta += "  ·  " + Loc.F("Unlocks ability: {0}", string.Join(", ", abilities));
+            // (the abilities this item switches on lead its effects: World.TraitBonuses.EffectLines)
             if (blocker != null && blocker != Loc.F("Task: {0}", task)) meta += $"\n{blocker}"; // (the task is already there)
             // what it costs: ⅓ EP a turn for each of the player's groups of the species (Progression.Upkeep)
             int groups = HumanGroups(Progression.Species);

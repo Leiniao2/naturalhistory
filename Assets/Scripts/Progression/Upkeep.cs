@@ -53,6 +53,7 @@ namespace NaturalHistory.Progression
             if (TerritoryManager.Instance?.CenterAt(cell) != null) return 0f; // on a habitat center's tile, which keeps it as it feeds it (Diets)
             if (RealmAbilities.UpkeepFree(g, cell)) return 0f; // canadian_shield, red_beds_of_perm, amazon_rivers: where they stand
             if (g.Owner != null && TraitBonuses.OnPlace(cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0f; // its items: none on this ground
+            if (g.Owner != null && cell == g.Cell && TraitBonuses.Effects(g).upkeepFree) return 0f; // its items: none while it's cold, dry... where it stands
             if (Bioworks.UpkeepFree(g, cell)) return 0f; // a foram bank of its owner's on or next to its tile
             float ep = Exact(g.Definition, g.Owner);
             return WonderRewards.HalfUpkeep(g) ? ep / 2f : ep;

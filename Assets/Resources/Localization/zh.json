@@ -49059,6 +49059,138 @@
   {
    "k": "Ocean trenches are long, narrow gashes in the sea floor where one tectonic plate is forced down under another, reaching far deeper than the abyssal plain around them: the Mariana Trench's Challenger Deep, the deepest point in any ocean, lies nearly 11,000 m down, where the pressure is over a thousand times that at the surface. No sunlight reaches that far, and food is scarce, drifting down from above or carried in by submarine landslides, yet amphipods, sea cucumbers and even fish such as the Mariana snailfish survive there, built to withstand the crushing dark.",
    "v": "海沟是海底狭长的深堑，由一块板块俯冲到另一块板块之下而成，比周围的深海平原深得多：马里亚纳海沟的“挑战者深渊”是海洋中已知最深处，深近11000米，那里的压力是海面的千倍以上。阳光照不到那么深，食物也十分稀少，多是从上层飘落的残屑或海底滑坡带来的碎屑，但端足类、海参甚至马里亚纳狮子鱼这样的鱼类仍能在那里生存，适应了黑暗与巨大的水压。"
+  },
+  {
+   "k": "When oxygen is high",
+   "v": "高氧时"
+  },
+  {
+   "k": "When oxygen is low",
+   "v": "低氧时"
+  },
+  {
+   "k": "When it's hot",
+   "v": "炎热时"
+  },
+  {
+   "k": "When it's cold",
+   "v": "寒冷时"
+  },
+  {
+   "k": "When it's humid",
+   "v": "潮湿时"
+  },
+  {
+   "k": "When it's dry",
+   "v": "干燥时"
+  },
+  {
+   "k": "When under half its HP",
+   "v": "生命不到一半时"
+  },
+  {
+   "k": "When hungry",
+   "v": "饥饿时"
+  },
+  {
+   "k": "When poisoned",
+   "v": "中毒时"
+  },
+  {
+   "k": "Next to another of your groups",
+   "v": "相邻有己方族群时"
+  },
+  {
+   "k": "With none of your groups next to it",
+   "v": "周围没有己方族群时"
+  },
+  {
+   "k": "In water",
+   "v": "在水中"
+  },
+  {
+   "k": "In your territory",
+   "v": "在己方领地"
+  },
+  {
+   "k": "+{0} action at the start of the turn",
+   "v": "回合开始时行动 +{0}"
+  },
+  {
+   "k": "+{0} actions at the start of the turn",
+   "v": "回合开始时行动 +{0}"
+  },
+  {
+   "k": "Resting a turn heals it to full",
+   "v": "休息一回合即回满生命值"
+  },
+  {
+   "k": "No EP upkeep",
+   "v": "不消耗 EP 维护费"
+  },
+  {
+   "k": "Stepping away from a foe next to it takes no action",
+   "v": "从相邻敌人旁边移开不消耗行动"
+  },
+  {
+   "k": "Its young can be put down up to two tiles away",
+   "v": "繁殖出的新群体可以放在 2 格以内"
+  },
+  {
+   "k": "Poisoned once by a species, immune to it after",
+   "v": "被某物种毒过一次后，对它免疫"
+  },
+  {
+   "k": "Once a species has poisoned it, that species' poison never takes hold of it again",
+   "v": "被某个物种毒过一次后，该物种的毒对它再也无效"
+  },
+  {
+   "k": "Nothing stops it healing",
+   "v": "不受“无法回复”效果影响"
+  },
+  {
+   "k": "Its newborn groups take half the damage for {0} turns",
+   "v": "新繁殖的群体头 {0} 回合受到伤害减半"
+  },
+  {
+   "k": "AI players and wild animals don't attack it",
+   "v": "AI 玩家和野生动物不会主动攻击它"
+  },
+  {
+   "k": "Doesn't go hungry while a group of its species next to it finds food",
+   "v": "相邻同种族群找到食物时，它也不挨饿"
+  },
+  {
+   "k": "the young {0} was shielded",
+   "v": "年幼的{0}受到了保护"
+  },
+  {
+   "k": "Can rise into the sky, but without wings it loses all its HP if it ends a turn there",
+   "v": "可以升到空中，但没有翅膀的话，回合结束时还在空中会失去全部生命"
+  },
+  {
+   "k": "Swimming",
+   "v": "游泳"
+  },
+  {
+   "k": "Diving",
+   "v": "潜水"
+  },
+  {
+   "k": "Paddling out over shallow seas and lakes (bears, deer, rodents, frogs, lizards).",
+   "v": "游到浅海和湖泊上（熊、鹿、啮齿类、蛙、蜥蜴）。"
+  },
+  {
+   "k": "Can swim out onto the shallow sea along the coast and onto lakes, unharmed",
+   "v": "可以游到沿岸浅海和湖泊上，不受伤害"
+  },
+  {
+   "k": "Can dive to the bed of shallow water, but loses all its HP if it ends a turn there",
+   "v": "可以潜到浅水底部，但回合结束时还在水底会失去全部生命"
+  },
+  {
+   "k": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
+   "v": "屏住呼吸潜到浅水底部（水獭、翠鸟、河马、企鹅）。"
   }
  ]
 }

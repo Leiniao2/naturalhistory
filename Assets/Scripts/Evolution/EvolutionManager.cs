@@ -27,6 +27,8 @@ namespace NaturalHistory.Evolution
         // Abilities (World/Abilities) the species has taken in from what it engulfed (AnimalActions'
         // engulf), as early cells kept the bacteria that became their mitochondria (Abilities.Gained)
         public readonly HashSet<string> absorbed = new();
+        // Species whose poison no longer takes hold of it (TraitEffects.poisonMemory: ColonyGroup.Poison)
+        public readonly HashSet<string> immuneTo = new();
         // Special actions (World/AnimalActions) the species has learnt from another kind by mimicking
         // its sounds or taking on its colours (World/Imitation)
         public readonly HashSet<string> learnt = new();
@@ -706,6 +708,10 @@ namespace NaturalHistory.Evolution
                 .ToList();
             if (RealmAbilities.Share(copy.group.Owner, RealmAbilities.Rafting) > 0f)
                 cells.AddRange(RealmAbilities.AcrossWater(copy.group.Cell).Where(c => IsFree(def, c, copy.group.Owner)));
+            // an item's (TraitEffects.breedRange: drifting larvae, swarms): also two tiles away, after them
+            if (BreedEffects(copy).breedRange)
+                cells.AddRange(HexGrid.Instance.GetNeighbors(copy.group.Cell).Where(n => n != null)
+                    .SelectMany(n => HexGrid.Instance.GetNeighbors(n)).Where(c => c != null && c != copy.group.Cell && IsFree(def, c, copy.group.Owner)));
             // holarctic: also on or next to any of the player's habitat centers
             cells.AddRange(RealmAbilities.AtCenters(copy.group.Owner).Where(c => !cells.Contains(c) && IsFree(def, c, copy.group.Owner)));
             return cells.Distinct().ToList();
@@ -1045,7 +1051,7 @@ namespace NaturalHistory.Evolution
                 player = kv.Key.player, species = kv.Key.species, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
                 offFunctions = kv.Value.offFunctions.ToList(), offBehaviors = kv.Value.offBehaviors.ToList(),
                 shelvedFunctions = kv.Value.shelvedFunctions.ToList(), shelvedBehaviors = kv.Value.shelvedBehaviors.ToList(),
-                absorbed = kv.Value.absorbed.ToList(), learnt = kv.Value.learnt.ToList(),
+                absorbed = kv.Value.absorbed.ToList(), immuneTo = kv.Value.immuneTo.ToList(), learnt = kv.Value.learnt.ToList(),
             }).ToList();
             data.copies = copies.Select(c =>
             {
@@ -1113,6 +1119,7 @@ namespace NaturalHistory.Evolution
                 t.shelvedFunctions.UnionWith(s.shelvedFunctions ?? new List<string>());
                 t.shelvedBehaviors.UnionWith(s.shelvedBehaviors ?? new List<string>());
                 t.absorbed.UnionWith(s.absorbed ?? new List<string>());
+                t.immuneTo.UnionWith(s.immuneTo ?? new List<string>());
                 t.learnt.UnionWith(s.learnt ?? new List<string>());
                 MigrateItems(t);
                 // items saved before the body plans were narrowed (a reptile's flame cells) go
@@ -1186,6 +1193,7 @@ namespace NaturalHistory.Evolution
         public List<string> shelvedFunctions = new(); // ... of those, the ones the species had
         public List<string> shelvedBehaviors = new();
         public List<string> absorbed = new();         // abilities taken in by engulfing (SpeciesTraits); empty in older saves
+        public List<string> immuneTo = new();         // species whose poison no longer takes (SpeciesTraits); empty in older saves
         public List<string> learnt = new();           // special actions learnt from another kind (SpeciesTraits); empty in older saves
     }
 
