@@ -283,11 +283,18 @@ namespace NaturalHistory.World
             var M = new double[6, 6]; var v = new double[6];
             float h0 = UnderSurface(cell);
             const int n = 4;
+            // a water-bed's plants are scattered a bit past the tile's own true edge too (UnderMeshes'
+            // Spots, apothem × 1.06, so a bed runs on into its neighbour instead of stopping at a bare
+            // seam): fit a lattice that wide as well, or those outer plants sit on the fit's unconstrained
+            // extrapolation - harmless over the old, gently rolling floor, but now the floor is terraced
+            // (HexCell.UnderElevation), with sharper curvature right at a terrace's edge, extrapolating
+            // past the fit there could lift a prop clean off the seabed
+            const float margin = 1.08f;
             for (int i = -n; i <= n; i++)
             for (int j = -n; j <= n; j++)
             {
                 if (Mathf.Abs(i + j) > n) continue;
-                var p = new Vector2(0.8660254f * j, i + 0.5f * j) * (cellSize / n);
+                var p = new Vector2(0.8660254f * j, i + 0.5f * j) * (cellSize * margin / n);
                 double[] f = { 1, p.x, p.y, p.x * p.x, p.x * p.y, p.y * p.y };
                 double y = At(cell, p) - h0;
                 for (int r = 0; r < 6; r++) { v[r] += f[r] * y; for (int c = 0; c < 6; c++) M[r, c] += f[r] * f[c]; }

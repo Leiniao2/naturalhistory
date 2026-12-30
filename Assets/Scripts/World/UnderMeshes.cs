@@ -100,26 +100,39 @@ namespace NaturalHistory.World
                     if (main != null) all.Add(main);
                     if (second != null) all.Add(second);
                     if (extras != null) all.AddRange(extras);
+                    // Fungi already stand out more than the bed's other plants at their size
+                    // (FungusScale): fewer of them keep a bed from looking crowded with them
+                    (int min, int max) Thin(PlantDefinition d, int min, int max) =>
+                        Fungal(d.form) ? (Mathf.Max(1, min / 2), Mathf.Max(1, max / 2)) : (min, max);
                     if (all.Count > 0)
                     {
                         var hero = all.OrderByDescending(UnderStature).First();
-                        foreach (var p in Spots(1, 3, 0.22f, true)) AddUnderPlant(b, rng, At(p), size, hero, Range(rng, 1.7f, 2.4f));
+                        var (hMin, hMax) = Thin(hero, 1, 3);
+                        foreach (var p in Spots(hMin, hMax, 0.22f, true)) AddUnderPlant(b, rng, At(p), size, hero, Range(rng, 1.7f, 2.4f));
                     }
                     if (main != null)
                     {
                         bool big = UnderStature(main) >= 3f;
-                        foreach (var p in Spots(big ? 6 : 10, big ? 10 : 16, big ? 0.13f : 0.1f, true)) AddUnderPlant(b, rng, At(p), size, main, Range(rng, 0.8f, 1.5f));
+                        var (mMin, mMax) = Thin(main, big ? 6 : 10, big ? 10 : 16);
+                        foreach (var p in Spots(mMin, mMax, big ? 0.13f : 0.1f, true)) AddUnderPlant(b, rng, At(p), size, main, Range(rng, 0.8f, 1.5f));
                     }
                     if (second != null)
-                        foreach (var p in Spots(4, 7, 0.1f, true)) AddUnderPlant(b, rng, At(p), size, second, Range(rng, 0.8f, 1.35f));
+                    {
+                        var (sMin, sMax) = Thin(second, 4, 7);
+                        foreach (var p in Spots(sMin, sMax, 0.1f, true)) AddUnderPlant(b, rng, At(p), size, second, Range(rng, 0.8f, 1.35f));
+                    }
                     if (extras != null)
                         foreach (var extra in extras)
-                            foreach (var p in Spots(2, 4, 0.1f, true)) AddUnderPlant(b, rng, At(p), size, extra, Range(rng, 0.75f, 1.3f));
+                        {
+                            var (eMin, eMax) = Thin(extra, 2, 4);
+                            foreach (var p in Spots(eMin, eMax, 0.1f, true)) AddUnderPlant(b, rng, At(p), size, extra, Range(rng, 0.75f, 1.3f));
+                        }
                     // a few low tufts of the smallest species between them (open seabed between plants is fine)
                     if (all.Count > 0)
                     {
                         var low = all.OrderBy(UnderStature).First();
-                        foreach (var p in Spots(4, 8, 0.08f, true)) AddUnderPlant(b, rng, At(p), size, low, Range(rng, 0.5f, 0.8f));
+                        var (lMin, lMax) = Thin(low, 4, 8);
+                        foreach (var p in Spots(lMin, lMax, 0.08f, true)) AddUnderPlant(b, rng, At(p), size, low, Range(rng, 0.5f, 0.8f));
                     }
                     foreach (var p in Spots(1, 4, 0.1f)) AddRock(b, rng, At(p), size * Range(rng, 0.02f, 0.045f), SeabedStone);
                     if (kind == UnderKind.Seabed)
