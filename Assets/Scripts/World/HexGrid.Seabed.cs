@@ -138,7 +138,7 @@ namespace NaturalHistory.World
                 var p = c.Coordinates.ToWorldPosition(cellSize);
                 float dx = Mathf.Repeat(p.x - o.x + W * 0.5f, W) - W * 0.5f;
                 int cliffs = 0;
-                if (!c.IsWater && !c.IsMountain && c.Elevation >= CliffElevation) // highland meets the sea in a cliff, as on the surface
+                if (!c.IsWater && !Cliffless(c) && c.Elevation >= CliffElevation) // highland meets the sea in a cliff, as on the surface
                 {
                     var nb = EdgeNeighbors(c);
                     for (int e = 0; e < 6; e++) if (nb[e]?.Terrain != null && nb[e].Terrain.kind == TerrainKind.SaltWater) cliffs |= 1 << e;

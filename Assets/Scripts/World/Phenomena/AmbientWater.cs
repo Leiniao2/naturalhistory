@@ -109,7 +109,7 @@ namespace NaturalHistory.World
                     {
                         if (!PhenomenaUtil.IsLand(n[e])) continue;
                         coastal = true;
-                        shores.Add(new Shore { sea = c, land = n[e], cliff = n[e].Elevation >= PhenomenaUtil.CliffElevation && !n[e].IsMountain });
+                        shores.Add(new Shore { sea = c, land = n[e], cliff = n[e].Elevation >= PhenomenaUtil.CliffElevation && !HexGrid.Cliffless(n[e]) });
                     }
                     if (!coastal) openSea.Add(c);
                 }

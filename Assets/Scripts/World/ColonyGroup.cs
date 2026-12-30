@@ -270,7 +270,7 @@ namespace NaturalHistory.World
         {
             if (a?.Terrain == null || b?.Terrain == null || a.Elevation == b.Elevation) return false;
             var (lo, hi) = a.Elevation < b.Elevation ? (a, b) : (b, a);
-            if (lo.Terrain.IsWater && !hi.Terrain.IsWater && !hi.IsMountain && hi.Elevation >= PhenomenaUtil.CliffElevation) return true;
+            if (lo.Terrain.IsWater && !hi.Terrain.IsWater && !HexGrid.Cliffless(hi) && hi.Elevation >= PhenomenaUtil.CliffElevation) return true;
             if (HexGrid.IsLandCliff(a, b)) return true; // land five levels or more apart (drawn as a rock face)
             return HexGrid.Instance != null && HexGrid.Instance.IsFallStep(a, b);
         }
