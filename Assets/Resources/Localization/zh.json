@@ -48913,6 +48913,26 @@
    "v": "动物在冰原或苔原上开始回合时，行动力 +2。"
   },
   {
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
+   "v": "在不超过 12 格的小岛上，进化不消耗 EP，物种在此还能无视生活方式的要求获得形态或行为特征。"
+  },
+  {
+   "k": "In salt water, reproducing costs no EP, and a group heals 25% of its max HP when it wipes out a foe.",
+   "v": "在盐水中，繁殖不消耗 EP，且族群每消灭一个敌人回复 25% 最大 HP。"
+  },
+  {
+   "k": "A habitat center founded on a small island (12 tiles or fewer) claims the whole of it at once, and animals there cost no EP upkeep.",
+   "v": "在不超过 12 格的小岛上建立栖息地中心，会直接占满整座岛屿，岛上的动物也不消耗 EP 维护费。"
+  },
+  {
+   "k": "In salt water next to land: no EP upkeep, attack +25%.",
+   "v": "在紧邻陆地的盐水中：不消耗 EP 维护费，攻击 +25%。"
+  },
+  {
+   "k": "In forests: vision +1, and a group that starts its turn there has 2 more actions.",
+   "v": "在森林中：视野 +1，且族群在此开始回合时多 2 点行动。"
+  },
+  {
    "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
    "v": "在海洋格上：上升和下沉不消耗行动，你的所有动物都不会挨饿。"
   }

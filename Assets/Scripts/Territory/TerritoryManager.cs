@@ -475,12 +475,16 @@ namespace NaturalHistory.Territory
         }
 
         // The tiles a center in `layer` of `cell` always holds (HabitatCenter.Core): its core, or with
-        // the vast_heartland realm ability (RealmAbilities) the two rings around it, 19 tiles, all on
-        // its own side of the shore underground (Reaches). Only the territory grows: a player's
-        // animals are still placed around a center on the 7.
+        // the vast_heartland realm ability (RealmAbilities) the two rings around it, 19 tiles, or with
+        // taconic_arc, founded on a small island, every one of the island's tiles - all on its own side
+        // of the shore underground (Reaches). Only the territory grows: a player's animals are still
+        // placed around a center on the 7.
         private List<HexCell> Held(Player player, HexCell cell, MapLayer layer)
         {
             var held = CoreOf(cell).Where(c => c != null && Reaches(cell, c, layer)).ToList();
+            if (RealmAbilities.Has(player, RealmAbilities.TaconicArc) && RealmAbilities.OnSmallIsland(cell))
+                foreach (var c in RealmAbilities.LandMassTiles(cell))
+                    if (!held.Contains(c) && Reaches(cell, c, layer)) held.Add(c);
             if (RealmAbilities.Share(player, RealmAbilities.VastHeartland) <= 0f) return held;
             foreach (var c in held.Skip(1).ToList())
                 foreach (var n in grid.GetNeighbors(c))

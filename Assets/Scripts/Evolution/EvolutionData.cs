@@ -238,12 +238,14 @@ namespace NaturalHistory.Evolution
         // (functionLife / behaviorLife, Lives), unless it has the item from the start or one of its
         // evolution links needs it, so no way of evolving is closed. The clade lists name only the
         // clades that really have an item; a species reaches its descendants' items through the links.
-        public static bool CanAcquire(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
+        // `ignoreLifestyle`: skips Unmet (island_radiation, TreeTasks.AcquireIn) - the species' clade
+        // still has to allow the item (Learns/Exempt); only how it currently lives is waived
+        public static bool CanAcquire(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction, bool ignoreLifestyle = false)
         {
             if (species == null || node == null) return true;
             Load();
             return (Learns(species, node, isFunction) || Exempt(species).Contains((node.id, isFunction)))
-                && Unmet(species, node.id, isFunction) == null;
+                && (ignoreLifestyle || Unmet(species, node.id, isFunction) == null);
         }
 
         // Whether the species can learn the item: a group with a list (groupItems) learns what is on

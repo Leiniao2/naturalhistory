@@ -41,7 +41,7 @@ namespace NaturalHistory.World
     public static class RealmAbilities
     {
         public const string WallaceLine = "wallace_line", Rafting = "rafting", VastHeartland = "vast_heartland", Holarctic = "holarctic",
-                            MountainCenters = "himalaya"; // habitat centers on mountains (TerritoryManager.FoundBlocker)
+                            MountainCenters = "himalaya", TaconicArc = "taconic_arc", ClosingGulf = "closing_gulf"; // habitat centers on mountains (TerritoryManager.FoundBlocker)
         // Rules of a single realm's own (they change how the game works, not a number)
         public const string AheadOfTime = "chengjiang", KeepBuilders = "living_atolls", RandomTraits = "endless_forms",
                             Tame = "fertile_crescent", OthersReappear = "uralian_seaway", FreeActions = "ink_and_lightning",
@@ -65,7 +65,7 @@ namespace NaturalHistory.World
             Messinian, Lazarus, Interchange, Survivors, LongIsolation };
         public static bool Has(Player player, string id) => Share(player, id) > 0f;
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
-        private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
+        private const int SmallIsland = 12;    // tiles of land, at most (island_radiation, taconic_arc)
         private const int RivalDistance = 5;   // fragment_of_gondwana: no rival's group this close
         private const int DriftIncome = 1, DriftReward = 40; // drifter: EP a turn, and at each new period (Ediacaran EP)
         public const string StoneForest = "stone_forest";
@@ -175,10 +175,10 @@ namespace NaturalHistory.World
                                              e.guard += 0.1f * s; e.breedCooldown += 1; return true;
                 // (relict_ark: Relict; long_isolation: SwitchedOff)
                 // Iapetus
-                case "dobs_linn":            if (!Salt(cell)) return false;
-                                             e.breedDiscount += 0.75f * s; return true;
-                case "taconic_arc":          if (!Salt(cell)) return false;
-                                             e.killHeal += 0.2f * s; return true;
+                case "dobs_linn":            if (!Salt(cell)) return false; // reproducing costs no EP there (MaxBreedDiscount caps it at 1)
+                                             e.breedDiscount += 1f * s; e.killHeal += 0.25f * s; return true;
+                // (taconic_arc: a habitat center founded on a small island claims the whole of it,
+                // TerritoryManager.Held; no upkeep there, UpkeepFree)
                 case IapetusSuture:          if (!Salt(cell) || g.Layer == MapLayer.Sky) return false; // the sea, at the surface or on the seabed; a turn begun there (ColonyGroup.BeginTurn)
                                              e.startMoves += 1; return true;
                 // Rheic
@@ -199,10 +199,10 @@ namespace NaturalHistory.World
                 case "first_predators":      if (!cell.IsWater || cell.Under is not (UnderKind.Seabed or UnderKind.DeepSeabed)) return false;
                                              e.freeHunt = true; return true;
                 // Mongol-Okhotsk (closing_jaws: OnTurnBegin)
-                case "closing_gulf":         if (!Salt(cell) || !Neighbors(cell).Any(n => !n.IsWater)) return false;
-                                             e.attackBoost += 0.1f * s; e.guard += 0.05f * s; return true;
+                case ClosingGulf:            if (!Salt(cell) || !Neighbors(cell).Any(n => !n.IsWater)) return false; // (and no upkeep there: UpkeepFree)
+                                             e.attackBoost += 0.25f * s; return true;
                 case "yanliao_forests":      if (!cell.IsForest) return false;
-                                             e.vision += 1; e.guard += 0.1f * s; return true;
+                                             e.vision += 1; e.startMoves += 2; return true;
                 default: return false;
             }
         }
@@ -230,7 +230,8 @@ namespace NaturalHistory.World
         // canadian_shield on its habitat centers and the tiles next to them, red_beds_of_perm on dry land, amazon_rivers on rivers and
         // mammoth_steppe on tundra (on the ground), old_red_sandstone in lakes and on lakebeds,
         // siberian_traps on and next to volcanoes, geothermal fields and vents, mistaken_point on the
-        // deep seabed, temperate_woodland in forests (on the ground)
+        // deep seabed, temperate_woodland in forests (on the ground), closing_gulf in its enclosed sea,
+        // taconic_arc on a small island
         public static bool UpkeepFree(ColonyGroup g, HexCell cell = null)
         {
             var c = cell ?? g?.Cell;
@@ -240,7 +241,9 @@ namespace NaturalHistory.World
                 || (Has(g.Owner, RedBeds) && !c.IsWater && Dry(c)) || (Has(g.Owner, AmazonRivers) && OnRiver(g, c))
                 || (Has(g.Owner, MammothSteppe) && OnTundra(g, c)) || (Has(g.Owner, OldRedSandstone) && InLake(g, c))
                 || (Has(g.Owner, SiberianTraps) && HotAround(c)) || (Has(g.Owner, MistakenPoint) && OnDeepSeabed(g, c))
-                || (Has(g.Owner, TemperateWoodland) && InForest(g, c));
+                || (Has(g.Owner, TemperateWoodland) && InForest(g, c))
+                || (Has(g.Owner, ClosingGulf) && Salt(c) && Neighbors(c).Any(n => !n.IsWater))
+                || (Has(g.Owner, TaconicArc) && OnSmallIsland(c));
         }
 
         // amazon_rivers, mammoth_steppe: more actions on a turn its group begins on a river, on tundra (ColonyGroup.BeginTurn)
@@ -423,23 +426,33 @@ namespace NaturalHistory.World
             return ages != null && ages.CurrentAge > GameOptions.StartAge && ages.TurnInAge <= turns;
         }
 
-        // Tiles of the land mass `cell` is part of (island_radiation), found once a map and coastline
-        private static readonly Dictionary<HexCell, int> landMass = new();
+        // Tiles of the land mass `cell` is part of (island_radiation, taconic_arc), found once a map
+        // and coastline: every cell of one mass shares the same list, so LandMassTiles(cell).Count is
+        // LandMass(cell) and the list is every one of its tiles, for widening a center's core over it.
+        private static readonly Dictionary<HexCell, List<HexCell>> landMass = new();
         private static void ForgetLand() => landMass.Clear();
 
-        private static int LandMass(HexCell cell)
+        private static int LandMass(HexCell cell) => LandMassTiles(cell).Count;
+
+        // All the tiles of the land mass `cell` is part of (empty, not null, if there is no grid)
+        public static IReadOnlyList<HexCell> LandMassTiles(HexCell cell)
         {
-            if (landMass.TryGetValue(cell, out int known)) return known;
+            if (cell == null) return System.Array.Empty<HexCell>();
+            if (landMass.TryGetValue(cell, out var known)) return known;
             var grid = HexGrid.Instance;
-            if (grid == null) return int.MaxValue;
+            if (grid == null) return System.Array.Empty<HexCell>();
             var mass = new List<HexCell> { cell };
             var seen = new HashSet<HexCell> { cell };
             for (int i = 0; i < mass.Count; i++)
                 foreach (var n in grid.GetNeighbors(mass[i]))
                     if (n != null && n.Terrain != null && !n.IsWater && seen.Add(n)) mass.Add(n);
-            foreach (var c in mass) landMass[c] = mass.Count;
-            return mass.Count;
+            foreach (var c in mass) landMass[c] = mass;
+            return mass;
         }
+
+        // Whether `cell` is part of an island at most SmallIsland tiles of land (island_radiation,
+        // taconic_arc): not water, and not part of a bigger landmass
+        public static bool OnSmallIsland(HexCell cell) => cell?.Terrain != null && !cell.IsWater && LandMass(cell) <= SmallIsland;
 
         // ---------- Moving and reproducing ----------
 
@@ -814,9 +827,20 @@ namespace NaturalHistory.World
             ProgressionManager.Instance?.FirstTime(FreeEvolvingKey(g.Owner.Index, CurrentTurn));
         }
 
-        // island_radiation: evolving `g` costs no EP while it stands on a small island (SmallIsland tiles of land at most)
+        // island_radiation: evolving `g` costs no EP while it stands on a small island
         public static bool IslandEvolving(ColonyGroup g) =>
-            g?.Owner != null && g.Cell != null && g.Cell.Terrain != null && !g.Cell.IsWater && Has(g.Owner, IslandRadiation) && LandMass(g.Cell) <= SmallIsland;
+            g?.Owner != null && Has(g.Owner, IslandRadiation) && OnSmallIsland(g.Cell);
+
+        // island_radiation: `player`'s `species` may acquire a Function or Behavior regardless of
+        // how it lives (EvolutionData.CanAcquire's Unmet, "needs water", "needs to fly"...), while
+        // one of the player's groups of it stands on a small island - fast, unconstrained radiation,
+        // not a waiver of its clade (Learns/InClade stay; TreeTasks.AcquireIn)
+        public static bool IslandUnlocked(int player, SpeciesDefinition species)
+        {
+            if (species == null || !Has(PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == player), IslandRadiation)) return false;
+            var colonies = SpeciesColonies.Instance;
+            return colonies != null && colonies.Groups.Any(g => g != null && g.Owner?.Index == player && g.Definition?.id == species.id && OnSmallIsland(g.Cell));
+        }
 
         // Whether evolving costs `player` no EP this turn (putorana_plateau)
         public static bool FreeEvolving(int player) =>

@@ -471,7 +471,7 @@
         {
           "id": "island_radiation",
           "name": "Island Radiation",
-          "description": "On small islands (12 tiles or fewer), evolving costs no EP.",
+          "description": "On small islands (12 tiles or fewer), evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
           "early": false
         }
       ]
@@ -1390,14 +1390,14 @@
         {
           "id": "dobs_linn",
           "name": "Dob's Linn",
-          "description": "In salt water, reproducing costs 75% less EP.",
+          "description": "In salt water, reproducing costs no EP, and a group heals 25% of its max HP when it wipes out a foe.",
           "early": true
         },
         {
           "id": "taconic_arc",
           "name": "Taconic Arc",
-          "description": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
-          "early": true
+          "description": "A habitat center founded on a small island (12 tiles or fewer) claims the whole of it at once, and animals there cost no EP upkeep.",
+          "early": false
         },
         {
           "id": "iapetus_suture",
@@ -1644,7 +1644,7 @@
         {
           "id": "closing_gulf",
           "name": "Closing Gulf",
-          "description": "In salt water next to land: attack +10%, 5% less damage taken.",
+          "description": "In salt water next to land: no EP upkeep, attack +25%.",
           "early": true
         },
         {
@@ -1656,7 +1656,7 @@
         {
           "id": "yanliao_forests",
           "name": "Yanliao Forests",
-          "description": "In forests: vision +1, 10% less damage taken.",
+          "description": "In forests: vision +1, and a group that starts its turn there has 2 more actions.",
           "early": false
         }
       ]
