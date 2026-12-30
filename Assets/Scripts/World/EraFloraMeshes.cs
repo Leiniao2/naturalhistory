@@ -204,8 +204,9 @@ namespace NaturalHistory.World
         {
             var b = new Builder { Foliage = true }; // plants: rough, speckled leaf clumps
             var taken = new List<Vector2>();
-            // older periods: more and bigger of their small plants and mats, spread wider (AgeBoost)
-            var (grow, dense) = AgeBoost(age);
+            // older periods: more and bigger of their small plants and mats, spread wider (AgeBoost);
+            // the size follows the same era zoom as animals (SpeciesColonies.AgeZoom)
+            float grow = SpeciesColonies.AgeZoom(age), dense = AgeBoost(age);
             List<Vector2> Spots(int min, int max, float gap)
             {
                 int count = Mathf.RoundToInt(rng.Next(min, max + 1) * (kind == TerrainKind.Barren ? 1f : dense));
