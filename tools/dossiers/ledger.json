@@ -19101,9 +19101,9 @@
   "kind": "plant",
   "model": "Succulent/",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-17",
-  "note": "own shape: dark 2-lobed crown, two leaves torn into overlapping wavy ribbons with dry tips, branched cone stalks (was a green 5-point star); tile 4.9k->3.7k",
+  "rounds": 5,
+  "date": "2026-12-30",
+  "note": "fixed the fan-like evenly-spaced ribbons (now irregular, overlapping, torn, rippled edges) and the two smooth crown blobs (now cracked, lumpy); cones lowered/clustered; preview harness repaired (was never actually rendered before)",
   "dossier": "tools/dossiers/plants/welwitschia.md"
  },
  "welwitschiophyllum": {
@@ -19111,8 +19111,8 @@
   "model": "Succulent/",
   "verdict": "improved",
   "rounds": 1,
-  "date": "2026-12-17",
-  "note": "drawn as Welwitschia (two torn strap leaves, woody crown, cones) instead of an agave rosette; leaves-only fossil, habit inferred; tile 4922->3716",
+  "date": "2026-12-30",
+  "note": "shares AddWelwitschia with welwitschia; same fan->torn-ribbon fix applies automatically",
   "dossier": "tools/dossiers/plants/welwitschiophyllum.md"
  },
  "wengania": {

@@ -32,8 +32,9 @@ DOTNET_DIR = os.path.join(UNITY, "Contents", "Resources", "Scripting", "DotNetSd
 BLENDER = os.environ.get("BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender")
 FILES = ["UnderFlora", "BurntMeshes", "HerbShapes", "MapFeatureMeshes", "PlantSpecimens", "GeothermalMeshes",
          "PlantShapes", "ClimberShapes", "EarlyPlantShapes", "UnderMeshes", "UnderFloraForms", "EraFloraMeshes",
-         "VolcanoMeshes", "PlantFlowers", "KarstMeshes", "PlantLooks", "PlantShapesExtra", "LandFungi",
-         "PlantCatalog", "EarlyTrees", "LandformMeshes", "PlantShapesFine", "PlantShapesSpecies", "PlantShapesGround", "PlantShapesUnder"]
+         "VolcanoMeshes", "VolcanoField", "PlantFlowers", "KarstMeshes", "PlantLooks", "PlantShapesExtra", "LandFungi",
+         "PlantCatalog", "EarlyTrees", "LandformMeshes", "PlantShapesFine", "PlantShapesSpecies", "PlantShapesGround",
+         "PlantShapesUnder", "PlantSpanCalibration"]
 VIEWS = {"quarter": (25, -30), "side": (5, -90), "front": (5, 0), "top": (80, -30), "low": (8, -40)}
 
 

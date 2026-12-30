@@ -11832,78 +11832,116 @@ namespace NaturalHistory.World
             }
         }
 
-        // Welwitschia mirabilis (mi-g): a low, dark, cracked woody crown, longer than wide and
-        // hollowed along its top, with just two strap leaves growing from its two long rims; each
-        // leaf lies on the sand, as wide as the crown is long, torn into many wavy ribbons that
-        // spread in a fan and dry tan at their tips. Cones on short branched stalks from the rim
-        // (photos: female plants, Namib). `s` = the plant's spread.
+        // Welwitschia mirabilis (mi-g): a low, cracked woody crown, longer than wide, with just two
+        // strap leaves growing from its two long rims. Each leaf tears unevenly along its length
+        // into ribbons of different widths that overlap, splay in several directions (never an even
+        // fan) and wave and twist like ribbon candy, lying on the sand, fraying and drying tan at
+        // their tips; some of the longer ones tear again near the tip into thinner strands. Cones
+        // cluster low and tight on short stalks right at the rim (photos: female plants, Namib,
+        // and cultivated specimens whose older leaves show the full extent of the tearing and
+        // curling). `s` = the plant's spread.
         static void AddWelwitschia(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
         {
             var up = Vector3.up;
             var leaf = Vary(rng, L(Color.white) * 1.1f, 0.05f);
             var dry = new Color(0.8f, 0.7f, 0.54f);
             var wood = new Color(0.27f, 0.23f, 0.2f);
+            var crack = Tone(wood, 0.4f);
             var cone = TryColor(plant.fruit, out var fc) ? fc : new Color(0.8f, 0.36f, 0.24f);
             float a = Turn(rng);
             var along = Around(a);                  // the crown's long axis
             var side = Around(a + Mathf.PI * 0.5f); // the leaves grow out to either side
             float cl = s * Range(rng, 0.26f, 0.32f), cw = cl * 0.42f, ch = s * 0.055f;
-            // the crown: two low woody lobes either side of the central groove
-            for (int k = -1; k <= 1; k += 2)
-                Bead(b, root + side * (k * cw * 0.32f) + up * ch * 0.35f, new Vector3(cw * 0.42f, ch, cl * 0.5f), Tone(wood, k < 0 ? 1f : 0.9f),
-                     Quaternion.LookRotation(along, up), 1);
+            // the crown: two low woody lobes either side of the central groove, each lumpy and
+            // cracked rather than a single smooth blob
             for (int k = -1; k <= 1; k += 2)
             {
-                int n = rng.Next(5, 8);
-                float spread = Range(rng, 0.55f, 0.85f); // the fan's half-angle, radians
-                for (int i = 0; i < n; i++)
+                int lobes = rng.Next(3, 5);
+                for (int i = 0; i < lobes; i++)
                 {
-                    float t = (i + 0.5f) / n;
-                    var foot = root + side * (k * cw * 0.55f) + along * (cl * (t - 0.5f) * 0.95f) + up * ch * 0.3f;
-                    float ang = (t - 0.5f) * 2f * spread * 0.5f + Range(rng, -0.08f, 0.08f);
-                    var dir = (side * k * Mathf.Cos(ang) + along * Mathf.Sin(ang)).normalized;
-                    float len = s * Range(rng, 0.3f, 0.42f) * (1f - 0.3f * Mathf.Abs(t - 0.5f));
-                    MiRibbonLeaf(b, rng, foot + up * ch * 0.05f * i, dir, len, cl * 1.5f / n, leaf, dry, ch);
+                    float t = (i + 0.5f) / lobes - 0.5f;
+                    var c0 = root + side * (k * cw * Range(rng, 0.28f, 0.36f)) + along * (cl * t * 0.92f) + up * ch * 0.35f;
+                    Bead(b, c0, new Vector3(cw * 0.42f, ch * Range(rng, 0.85f, 1.15f), cl * 0.58f / lobes), Vary(rng, Tone(wood, k < 0 ? 1f : 0.9f), 0.08f),
+                         Quaternion.LookRotation(along, up), 1);
                 }
             }
-            for (int i = 0, n = rng.Next(2, 5); i < n; i++)
+            Sliver(b, root + up * ch * 0.55f + along * cl * 0.46f, root + up * ch * 0.55f + along * (-cl * 0.46f), cw * 0.07f, crack); // the groove between the two lobes
+            for (int k = -1; k <= 1; k += 2) // radiating growth cracks on each lobe's face
+                for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+                {
+                    var c0 = root + side * k * cw * 0.14f + along * cl * Range(rng, -0.42f, 0.42f) + up * ch * 0.55f;
+                    var c1 = c0 + side * k * cw * Range(rng, 0.22f, 0.42f) + along * Range(rng, -0.05f, 0.05f) * cl + up * ch * 0.1f;
+                    Sliver(b, c0, c1, cw * 0.025f, crack);
+                }
+
+            for (int k = -1; k <= 1; k += 2)
+            {
+                int n = rng.Next(4, 7);
+                // the tears are uneven, not evenly spaced fingers: irregular widths along the rim
+                var w = new float[n];
+                float sum = 0f;
+                for (int i = 0; i < n; i++) { w[i] = Range(rng, 0.5f, 1.8f); sum += w[i]; }
+                float spread = Range(rng, 0.95f, 1.5f), pos = 0f;
+                for (int i = 0; i < n; i++)
+                {
+                    float t0 = pos / sum, t1 = (pos + w[i]) / sum, t = (t0 + t1) * 0.5f;
+                    pos += w[i];
+                    var foot = root + side * (k * cw * Range(rng, 0.42f, 0.62f)) + along * (cl * (t - 0.5f) * 0.95f) + up * ch * 0.3f;
+                    float ang = (t - 0.5f) * spread + Range(rng, -0.26f, 0.26f);
+                    var dir = (side * k * Mathf.Cos(ang) + along * Mathf.Sin(ang)).normalized;
+                    float len = s * Range(rng, 0.28f, 0.48f) * (1f - 0.22f * Mathf.Abs(t - 0.5f));
+                    float width = Mathf.Max(cl * (t1 - t0) * 1.7f, s * 0.025f);
+                    MiRibbonLeaf(b, rng, foot + up * ch * 0.05f * i, dir, len, width, leaf, dry, ch);
+                    if (len > s * 0.34f && rng.NextDouble() < 0.4) // an older leaf, torn again near its tip into a thinner strand
+                    {
+                        float fj = Range(rng, 0.25f, 0.5f) * (rng.NextDouble() < 0.5 ? 1f : -1f);
+                        var tipDir = (dir + side * k * fj).normalized;
+                        var tip = foot + dir * len * 0.7f + up * ch * 0.1f;
+                        MiRibbonLeaf(b, rng, tip, tipDir, len * Range(rng, 0.3f, 0.48f), width * Range(rng, 0.35f, 0.55f), leaf, dry, ch);
+                    }
+                }
+            }
+            for (int i = 0, n = rng.Next(5, 9); i < n; i++)
             {
                 int k = rng.NextDouble() < 0.5 ? -1 : 1;
-                var foot = root + side * (k * cw * 0.5f) + along * (cl * Range(rng, -0.4f, 0.4f)) + up * ch * 1.2f;
-                var tip = foot + (up + side * k * 0.4f).normalized * s * 0.07f;
-                Rod(b, foot, tip, s * 0.006f, s * 0.005f, Tone(cone, 0.7f), Tone(cone, 0.7f), false);
-                for (int j = 0, m = rng.Next(3, 6); j < m; j++)
-                {
-                    var d = (up * 0.7f + Around(Turn(rng))).normalized;
-                    var e = tip + d * s * 0.03f;
-                    Rod(b, tip, e, s * 0.004f, s * 0.004f, Tone(cone, 0.7f), Tone(cone, 0.7f), false);
-                    Bead(b, e + d * s * 0.02f, new Vector3(s * 0.014f, s * 0.026f, s * 0.014f), Vary(rng, cone, 0.08f), d, 0);
-                }
+                var foot = root + side * (k * cw * 0.5f) + along * (cl * Range(rng, -0.26f, 0.26f)) + up * ch * 1.2f;
+                var tip = foot + (up * 1.3f + side * k * 0.4f).normalized * s * 0.045f;
+                Rod(b, foot, tip, s * 0.0055f, s * 0.0045f, Tone(cone, 0.7f), Tone(cone, 0.7f), false);
+                Bead(b, tip + (up + side * k * 0.3f).normalized * s * 0.016f, new Vector3(s * 0.016f, s * 0.032f, s * 0.016f), Vary(rng, cone, 0.08f),
+                     (up * 1.5f + side * k).normalized, 0);
             }
         }
 
         // One torn ribbon of a Welwitschia leaf: from `foot` along `dir` on the ground, `width`
-        // across, rising a little off the crown then lying down with a gentle wave and a curl, its
-        // tip fading from `c` to `dry`
+        // across, rising a little off the crown then lying down with a gentle wave, a lengthwise
+        // twist and a crinkled, rippling edge (not a straight taper), its tip fading from `c` to
+        // `dry`
         static void MiRibbonLeaf(Builder b, System.Random rng, Vector3 foot, Vector3 dir, float len, float width, Color c, Color dry, float h)
         {
             var up = Vector3.up;
             dir.y = 0f; dir.Normalize();
             var side = Vector3.Cross(up, dir).normalized;
-            float phase = Turn(rng), curl = Range(rng, -0.25f, 0.25f);
-            const int seg = 5;
+            float phase = Turn(rng), curl = Range(rng, -0.45f, 0.45f);
+            float ripplePhase = Turn(rng), rippleFreq = Range(rng, 3f, 5.5f), rippleAmp = width * Range(rng, 0.14f, 0.26f);
+            const int seg = 7;
             Vector3 P(float t) => foot + Quaternion.AngleAxis(curl * Mathf.Rad2Deg * t, up) * dir * len * t
-                                  + up * (h * 1.8f * (1f - t) * (1f - t) * Mathf.Min(1f, t * 4f + 0.6f) + len * 0.025f * Mathf.Sin(t * 9f + phase) + len * 0.01f);
-            float W(float t) => width * Mathf.Lerp(1f, 0.55f, t);
+                                  + up * (h * 1.8f * (1f - t) * (1f - t) * Mathf.Min(1f, t * 4f + 0.6f) + len * 0.03f * Mathf.Sin(t * 7f + phase) + len * 0.012f);
+            float W(float t) => width * Mathf.Lerp(1f, 0.45f, t);
+            // each edge ripples with its own phase, so the ribbon crinkles rather than tapering smoothly
+            float Edge(float t, float sign) => sign * rippleAmp * (1f - 0.4f * t) * Mathf.Sin(t * rippleFreq * Mathf.PI + ripplePhase + sign * 0.9f);
             for (int i = 0; i < seg; i++)
             {
                 float t0 = i / (float)seg, t1 = (i + 1) / (float)seg;
                 var p0 = P(t0); var p1 = P(t1);
-                var s0 = Quaternion.AngleAxis(curl * Mathf.Rad2Deg * t0, up) * side * W(t0) * 0.5f;
-                var s1 = Quaternion.AngleAxis(curl * Mathf.Rad2Deg * t1, up) * side * W(t1) * 0.5f;
-                var col = Color.Lerp(c, dry, Mathf.Clamp01((t1 - 0.7f) * 2.8f));
-                Sheet(b, p0 - s0, p0 + s0, p1 + s1, Tone(col, 1.02f));
-                Sheet(b, p0 - s0, p1 + s1, p1 - s1, Tone(col, 0.97f));
+                var rot0 = Quaternion.AngleAxis(curl * Mathf.Rad2Deg * t0, up);
+                var rot1 = Quaternion.AngleAxis(curl * Mathf.Rad2Deg * t1, up);
+                var s0 = rot0 * side * (W(t0) * 0.5f + Edge(t0, 1f));
+                var s0n = rot0 * side * (-W(t0) * 0.5f + Edge(t0, -1f));
+                var s1 = rot1 * side * (W(t1) * 0.5f + Edge(t1, 1f));
+                var s1n = rot1 * side * (-W(t1) * 0.5f + Edge(t1, -1f));
+                var col = Color.Lerp(c, dry, Mathf.Clamp01((t1 - 0.68f) * 2.6f));
+                Sheet(b, p0 + s0n, p0 + s0, p1 + s1, Tone(col, 1.02f));
+                Sheet(b, p0 + s0n, p1 + s1, p1 + s1n, Tone(col, 0.97f));
             }
         }
 
