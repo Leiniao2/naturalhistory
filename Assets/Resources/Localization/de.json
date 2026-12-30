@@ -44643,6 +44643,34 @@
   {
    "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
    "v": "Auf dem Meeresboden: Dein Tier kann mit dem Tier eines anderen Spielers daneben die Seite tauschen."
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies its sounds: your species keeps for good every sound action and sound ability of it that it hasn't got (an alarm call, a howl, a roar, stunning clicks...). Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "Lauscht einem Tier einer anderen Art neben sich, Freund oder Feind, und ahmt dessen Laute nach: Deine Art behält dauerhaft jede Laut-Aktion und Laut-Fähigkeit von ihm, die sie noch nicht hat (einen Warnruf, ein Heulen, ein Brüllen, betäubende Klicklaute …). Spottdrosseln, Leierschwänze, Papageien und Raben lernen so die Laute um sich herum."
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps for good every colour trait of it that it hasn't got (warning colours, mimicry, structural colour, camouflage, eyespots, a hypnotic display...). Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "Nimmt die Farben und Muster eines Tieres einer anderen Art neben sich an, Freund oder Feind: Deine Art behält dauerhaft jedes Farbmerkmal von ihm, das sie noch nicht hat (Warnfarben, Mimikry, Strukturfarbe, Tarnung, Augenflecken, eine hypnotische Schau …). Chamäleons, Kraken, Sepien, Tintenfische und Plattfische wechseln so ihre Haut."
+  },
+  {
+   "k": "Watches how an animal of another kind next to it, friend or foe, strikes, and tries it with hands and feet: your species keeps for good every blow of it that it hasn't got (a kick, a stone smash, a charging stampede, a club strike, a powerful kick). Apes and macaques learn to fight this way.",
+   "v": "Sieht zu, wie ein Tier einer anderen Art neben sich, Freund oder Feind, zuschlägt, und probiert es mit Händen und Füßen aus: Deine Art behält dauerhaft jeden Schlag von ihm, den sie noch nicht hat (einen Tritt, einen Steinschlag, einen stürmenden Ansturm, einen Keulenhieb, einen kräftigen Tritt). Menschenaffen und Makaken lernen so zu kämpfen."
+  },
+  {
+   "k": "The {0} copied all the {1}'s sounds it lacked ({2}): your species keeps them for good",
+   "v": "{0} hat alle Laute von {1} nachgeahmt, die ihm fehlten ({2}): Deine Art behält sie dauerhaft"
+  },
+  {
+   "k": "The {0} took on all the {1}'s colours it lacked ({2}): your species keeps them for good",
+   "v": "{0} hat alle Farben von {1} angenommen, die ihm fehlten ({2}): Deine Art behält sie dauerhaft"
+  },
+  {
+   "k": "The {0} watched the {1} strike and copied all the blows it lacked ({2}): your species keeps them for good",
+   "v": "{0} hat {1} beim Zuschlagen zugesehen und alle Schläge nachgemacht, die ihm fehlten ({2}): Deine Art behält sie dauerhaft"
+  },
+  {
+   "k": "Imitate attack",
+   "v": "Angriff nachahmen"
   }
  ]
 }

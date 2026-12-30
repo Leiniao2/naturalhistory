@@ -48975,6 +48975,30 @@
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes, or next to one: evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
    "v": "在热液、海底山、地热或火山单元格及其相邻格：进化不消耗 EP，物种在此还能无视生活方式的要求获得形态或行为特征。"
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies its sounds: your species keeps for good every sound action and sound ability of it that it hasn't got (an alarm call, a howl, a roar, stunning clicks...). Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "聆听身旁另一种动物（无论敌友）并模仿它的声音：你的物种永久保留它有而自己没有的每一种声音动作和声音能力（警报叫声、嚎叫、咆哮、眩晕的咔嗒声……）。反舌鸟、琴鸟、鹦鹉和渡鸦就是这样学会周围的声音的。"
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps for good every colour trait of it that it hasn't got (warning colours, mimicry, structural colour, camouflage, eyespots, a hypnotic display...). Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "披上身旁另一种动物（无论敌友）的颜色和花纹：你的物种永久保留它有而自己没有的每一种体色特征（警戒色、拟态、结构色、伪装、眼斑、催眠式展示……）。变色龙、章鱼、乌贼、鱿鱼和比目鱼就是这样改变皮肤的。"
+  },
+  {
+   "k": "Watches how an animal of another kind next to it, friend or foe, strikes, and tries it with hands and feet: your species keeps for good every blow of it that it hasn't got (a kick, a stone smash, a charging stampede, a club strike, a powerful kick). Apes and macaques learn to fight this way.",
+   "v": "观察身旁另一种动物（无论敌友）如何出手，并用手脚试着学会：你的物种永久保留它有而自己没有的每一种攻击（踢击、砸石、冲锋践踏、挥棒、强力踢击）。猿类和猕猴就是这样学会打斗的。"
+  },
+  {
+   "k": "The {0} copied all the {1}'s sounds it lacked ({2}): your species keeps them for good",
+   "v": "{0}模仿了{1}的声音，学会了自己缺少的全部（{2}）：你的物种永久保留它们"
+  },
+  {
+   "k": "The {0} took on all the {1}'s colours it lacked ({2}): your species keeps them for good",
+   "v": "{0}披上了{1}的颜色，获得了自己缺少的全部（{2}）：你的物种永久保留它们"
+  },
+  {
+   "k": "The {0} watched the {1} strike and copied all the blows it lacked ({2}): your species keeps them for good",
+   "v": "{0}看着{1}出手，学会了自己缺少的全部攻击（{2}）：你的物种永久保留它们"
   }
  ]
 }

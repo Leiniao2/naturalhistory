@@ -44983,6 +44983,34 @@
   {
    "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
    "v": "No fundo do mar: o teu animal pode trocar de lado com um animal de outro jogador ao lado."
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies its sounds: your species keeps for good every sound action and sound ability of it that it hasn't got (an alarm call, a howl, a roar, stunning clicks...). Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "Escuta um animal de outra espécie ao lado, amigo ou inimigo, e copia os seus sons: a tua espécie guarda para sempre cada ação e capacidade sonora dele que não tenha (um grito de alarme, um uivo, um rugido, estalidos atordoantes…). Os sabiás-gaiola, as aves-lira, os papagaios e os corvos aprendem assim os sons à sua volta."
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps for good every colour trait of it that it hasn't got (warning colours, mimicry, structural colour, camouflage, eyespots, a hypnotic display...). Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "Toma as cores e os padrões de um animal de outra espécie ao lado, amigo ou inimigo: a tua espécie guarda para sempre cada traço de cor dele que não tenha (cores de aviso, mimetismo, cor estrutural, camuflagem, ocelos, uma exibição hipnótica…). Os camaleões, polvos, chocos, lulas e peixes chatos mudam assim a pele."
+  },
+  {
+   "k": "Watches how an animal of another kind next to it, friend or foe, strikes, and tries it with hands and feet: your species keeps for good every blow of it that it hasn't got (a kick, a stone smash, a charging stampede, a club strike, a powerful kick). Apes and macaques learn to fight this way.",
+   "v": "Observa como um animal de outra espécie ao lado, amigo ou inimigo, ataca, e experimenta com as mãos e os pés: a tua espécie guarda para sempre cada golpe dele que não tenha (um pontapé, uma pedrada, uma investida, uma cacetada, um coice poderoso). Os grandes símios e os macacos aprendem assim a lutar."
+  },
+  {
+   "k": "The {0} copied all the {1}'s sounds it lacked ({2}): your species keeps them for good",
+   "v": "O {0} copiou todos os sons do {1} que lhe faltavam ({2}): a tua espécie guarda-os para sempre"
+  },
+  {
+   "k": "The {0} took on all the {1}'s colours it lacked ({2}): your species keeps them for good",
+   "v": "O {0} tomou todas as cores do {1} que lhe faltavam ({2}): a tua espécie guarda-as para sempre"
+  },
+  {
+   "k": "The {0} watched the {1} strike and copied all the blows it lacked ({2}): your species keeps them for good",
+   "v": "O {0} viu o {1} atacar e copiou todos os golpes que lhe faltavam ({2}): a tua espécie guarda-os para sempre"
+  },
+  {
+   "k": "Imitate attack",
+   "v": "Imitar ataque"
   }
  ]
 }

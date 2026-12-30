@@ -48751,6 +48751,34 @@
   {
    "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
    "v": "海底で、あなたの動物は隣にいる他プレイヤーの動物と陣営を入れ替えられる。"
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies its sounds: your species keeps for good every sound action and sound ability of it that it hasn't got (an alarm call, a howl, a roar, stunning clicks...). Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "隣にいる別種の動物（味方でも敵でも）の声に耳を澄まして真似する：自分の種が持っていない、その動物の音の行動と音の能力をすべて永久に身につける（警戒の鳴き声、遠吠え、咆哮、気絶させるクリック音など）。マネシツグミ、コトドリ、オウム、カラスはこうして周りの音を覚える。"
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps for good every colour trait of it that it hasn't got (warning colours, mimicry, structural colour, camouflage, eyespots, a hypnotic display...). Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "隣にいる別種の動物（味方でも敵でも）の色と模様をまとう：自分の種が持っていない、その動物の体色の特徴をすべて永久に身につける（警告色、擬態、構造色、カモフラージュ、眼状紋、催眠的なディスプレイなど）。カメレオン、タコ、コウイカ、イカ、ヒラメ類はこうして皮膚の色を変える。"
+  },
+  {
+   "k": "Watches how an animal of another kind next to it, friend or foe, strikes, and tries it with hands and feet: your species keeps for good every blow of it that it hasn't got (a kick, a stone smash, a charging stampede, a club strike, a powerful kick). Apes and macaques learn to fight this way.",
+   "v": "隣にいる別種の動物（味方でも敵でも）の攻撃の仕方を観察し、手足で試す：自分の種が持っていない、その動物の攻撃をすべて永久に身につける（蹴り、石叩き、突進、棍棒の一撃、強烈な蹴りなど）。類人猿やマカクはこうして戦い方を学ぶ。"
+  },
+  {
+   "k": "The {0} copied all the {1}'s sounds it lacked ({2}): your species keeps them for good",
+   "v": "{0}は{1}の持つ、自分にない音をすべて真似した（{2}）：あなたの種はそれらを永久に保つ"
+  },
+  {
+   "k": "The {0} took on all the {1}'s colours it lacked ({2}): your species keeps them for good",
+   "v": "{0}は{1}の持つ、自分にない色をすべてまとった（{2}）：あなたの種はそれらを永久に保つ"
+  },
+  {
+   "k": "The {0} watched the {1} strike and copied all the blows it lacked ({2}): your species keeps them for good",
+   "v": "{0}は{1}の攻撃を見て、自分にない攻撃をすべて真似した（{2}）：あなたの種はそれらを永久に保つ"
+  },
+  {
+   "k": "Imitate attack",
+   "v": "攻撃を真似る"
   }
  ]
 }

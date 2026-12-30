@@ -48715,6 +48715,34 @@
   {
    "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
    "v": "На морском дне: ваше животное может поменяться сторонами с соседним животным другого игрока."
+  },
+  {
+   "k": "Listens to an animal of another kind next to it, friend or foe, and copies its sounds: your species keeps for good every sound action and sound ability of it that it hasn't got (an alarm call, a howl, a roar, stunning clicks...). Mockingbirds, lyrebirds, parrots and ravens learn the sounds around them this way.",
+   "v": "Прислушивается к животному другого вида рядом, другу или врагу, и копирует его звуки: ваш вид навсегда сохраняет каждое звуковое действие и звуковую способность, которых у него нет (сигнал тревоги, вой, рёв, оглушающие щелчки…). Пересмешники, лирохвосты, попугаи и вороны так учат окружающие звуки."
+  },
+  {
+   "k": "Takes on the colours and patterns of an animal of another kind next to it, friend or foe: your species keeps for good every colour trait of it that it hasn't got (warning colours, mimicry, structural colour, camouflage, eyespots, a hypnotic display...). Chameleons, octopuses, cuttlefish, squid and flatfish change their skin this way.",
+   "v": "Принимает цвета и узоры животного другого вида рядом, друга или врага: ваш вид навсегда сохраняет каждую его особенность окраски, которой у него нет (предупреждающая окраска, мимикрия, структурная окраска, камуфляж, глазчатые пятна, гипнотическое представление…). Хамелеоны, осьминоги, каракатицы, кальмары и камбалы так меняют кожу."
+  },
+  {
+   "k": "Watches how an animal of another kind next to it, friend or foe, strikes, and tries it with hands and feet: your species keeps for good every blow of it that it hasn't got (a kick, a stone smash, a charging stampede, a club strike, a powerful kick). Apes and macaques learn to fight this way.",
+   "v": "Наблюдает, как бьёт животное другого вида рядом, друг или враг, и пробует так же руками и ногами: ваш вид навсегда сохраняет каждый его удар, которого у него нет (пинок, удар камнем, бросок с разбега, удар дубиной, мощный удар ногой). Человекообразные обезьяны и макаки так учатся драться."
+  },
+  {
+   "k": "The {0} copied all the {1}'s sounds it lacked ({2}): your species keeps them for good",
+   "v": "{0} скопировал все недостающие звуки {1} ({2}): ваш вид сохраняет их навсегда"
+  },
+  {
+   "k": "The {0} took on all the {1}'s colours it lacked ({2}): your species keeps them for good",
+   "v": "{0} перенял все недостающие цвета {1} ({2}): ваш вид сохраняет их навсегда"
+  },
+  {
+   "k": "The {0} watched the {1} strike and copied all the blows it lacked ({2}): your species keeps them for good",
+   "v": "{0} увидел удар {1} и скопировал все недостающие удары ({2}): ваш вид сохраняет их навсегда"
+  },
+  {
+   "k": "Imitate attack",
+   "v": "Подражать атаке"
   }
  ]
 }
