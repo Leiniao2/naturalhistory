@@ -324,7 +324,7 @@ namespace NaturalHistory.Progression
         {
             ["River"] = "rivers", ["Coast"] = "the coast", ["Cave"] = "caves", ["Karst"] = "karst", ["Mountain"] = "mountains",
             ["Hill"] = "hills", ["IceSheet"] = "ice sheets", ["Desert"] = "deserts", ["SaltLake"] = "salt lakes",
-            ["Mesa"] = "cliffs and canyons", ["Canyon"] = "cliffs and canyons", ["Danxia"] = "cliffs and canyons", ["WhiteCliffs"] = "cliffs and canyons",
+            ["Mesa"] = "cliffs and canyons", ["Danxia"] = "cliffs and canyons", ["WhiteCliffs"] = "cliffs and canyons",
             ["Volcano"] = "volcanoes", ["Geothermal"] = "hot springs", ["Vents"] = "hydrothermal vents",
             ["DeepSeabed"] = "the deep seabed", ["Seabed"] = "the seabed", ["Lakebed"] = "lakebeds", ["SaltWater"] = "the open sea", ["Reef"] = "reefs", ["Wetland"] = "wetlands", ["CoalSwamp"] = "coal swamps",
             ["FreshWater"] = "lakes", ["Oasis"] = "oases", ["BroadleafForest"] = "forests", ["ConiferForest"] = "forests", ["Jungle"] = "forests",

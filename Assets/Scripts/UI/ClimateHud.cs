@@ -122,7 +122,9 @@ namespace NaturalHistory.UI
             var terrainName = cell.Terrain != null ? Loc.T(EraFlora.DisplayName(cell.Terrain.kind)) : "?";
             if (cell.IsHighMountain) terrainName = Loc.T("High mountain"); // above the clouds (HexGrid.HighMountains)
             tileTitle.text = $"{(landform != null ? $"{landform} ({terrainName})" : terrainName)}";
-            tileZone.text  = ""; // no climate zone: no rule uses it, and "Tropical rainforest" read as a second terrain beside "Rainforest"
+            // which of the Terrain tab's two groups it's in (EraFlora.TerrainGroup): the feature's
+            // if it has one, else the ground's own
+            tileZone.text = landform != null ? EraFlora.TerrainGroup(cell.Feature) : cell.Terrain != null ? EraFlora.TerrainGroup(cell.Terrain.kind) : "";
             // Named species on the tile; otherwise a description (bare rock, reefs, oases…)
             var flora = cell.Plants.Count > 0 ? string.Join(", ", System.Linq.Enumerable.Select(cell.Plants, p => p.Label))
                       : HexGrid.Instance != null ? Loc.T(EraFlora.FloraOf(cell, HexGrid.Instance.DisplayedAge)) : null;

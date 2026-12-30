@@ -20,7 +20,7 @@ namespace NaturalHistory.UI
     //                           the camera `height` above the target looking down at `pitch` degrees from
     //                           `yaw` (0 = north); ui 1 = the screen with the HUD (the window's size), 0 =
     //                           the map alone rendered at w×h (e.g. 3840×1240 for the library hero)
-    //   lens <Terrain|Landform|Center|Survive|Tasks|None>   a map filter (MapLens)
+    //   lens <Terrain|Biome|Center|Survive|Tasks|None>   a map filter (MapLens)
     //   select                  your first animal selected
     //   layer <Under|Surface|Sky>   the map layer on show (UnderView)
     //   safari                  Safari Mode: every wild animal placed, no fog of war

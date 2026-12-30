@@ -136,14 +136,32 @@ namespace NaturalHistory.World
         public static string LandformName(TerrainFeature f) => f switch
         {
             TerrainFeature.Mesa         => Loc.T("Mesa"),
-            TerrainFeature.Canyon       => Loc.T("Canyon"),
             TerrainFeature.WhiteCliffs  => Loc.T("White cliffs"),
             TerrainFeature.SaltLake     => Loc.T("Salt lake"),
             TerrainFeature.PinkSaltLake => Loc.T("Pink salt lake"),
             TerrainFeature.Danxia       => Loc.T("Danxia (rainbow hills)"),
             TerrainFeature.Karst        => Loc.T("Karst towers"),
             TerrainFeature.Geothermal   => Loc.T("Geothermal field"),
+            TerrainFeature.Yardang      => Loc.T("Yardang"),
+            TerrainFeature.Glacial      => Loc.T("Glacial cirque"),
             _                           => null,
+        };
+
+        // The Terrain tab's two groups (EncyclopediaPanel.Ground), for the tile panel too: Terrain
+        // is every geological shape and the specific landforms cut or laid into it; Biome is what
+        // grows on or covers the ground, which only varies with climate (hot and cold variants of
+        // the same biome, like Arctic and alpine tundra, aren't told apart).
+        public static string TerrainGroup(TerrainKind kind) => kind switch
+        {
+            TerrainKind.Plain or TerrainKind.Hill or TerrainKind.Mountain
+                or TerrainKind.SaltWater or TerrainKind.FreshWater => Loc.T("Terrain"),
+            _ => Loc.T("Biome"),
+        };
+
+        public static string TerrainGroup(TerrainFeature f) => f switch
+        {
+            TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle => Loc.T("Biome"),
+            _ => Loc.T("Terrain"),
         };
 
         // What grows on a cell in a period, for the tile panel. Null when there is nothing to say.

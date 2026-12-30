@@ -36,7 +36,7 @@ namespace NaturalHistory.UI
         private enum Tab { Animals, Functions, Behaviors, Abilities, Concepts, Periods, Realms, Bioworks, Wonders, Disasters, Terrain, Plants }
 
         private static readonly string[] TabNames =
-            { "Animals", "Functions", "Behaviors", "Abilities and actions", "Game concepts", "Geological periods", "Realms", "Bioworks", "Biological wonders", "Natural disasters", "Terrain and landforms", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
+            { "Animals", "Functions", "Behaviors", "Abilities and actions", "Game concepts", "Geological periods", "Realms", "Bioworks", "Biological wonders", "Natural disasters", "Terrain and biomes", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
 
         // One entry of a tab's list
         private sealed class Entry
@@ -577,13 +577,13 @@ namespace NaturalHistory.UI
             return string.Join("\n", lines);
         }
 
-        // Every kind of ground, then the landforms on it and those of the sea floor
+        // Every kind of ground, then the landforms on it and those of the sea floor. The two groups
+        // the tab sorts into are EraFlora.TerrainGroup, shared with the tile panel (ClimateHud).
         private static List<Entry> Ground()
         {
             var types = Resources.LoadAll<TerrainType>("Terrains").GroupBy(t => t.kind) // (Plains has no colour of its own)
                 .ToDictionary(g => g.Key, g => g.FirstOrDefault(t => t.name == g.Key.ToString()) ?? g.First());
             var list = new List<Entry>();
-            var terrain = Loc.T("Terrain");
             foreach (TerrainKind k in Enum.GetValues(typeof(TerrainKind)))
             {
                 types.TryGetValue(k, out var type);
@@ -592,17 +592,18 @@ namespace NaturalHistory.UI
                 list.Add(new Entry
                 {
                     name = EraFlora.DisplayName(k), english = k.ToString(), description = Loc.T(Grounds.Describe(k)),
-                    sub = sub, category = terrain, swatch = type != null ? type.color : null, picture = EncyclopediaPictures.Ground(k),
+                    sub = sub, category = EraFlora.TerrainGroup(k), swatch = type != null ? type.color : null, picture = EncyclopediaPictures.Ground(k),
                     facts = () => GroundFacts(kind, sub),
                 });
             }
-            var landform = Loc.T("Landform");
             foreach (var f in Grounds.Features)
-                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = landform, category = landform,
+                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = EraFlora.TerrainGroup(f.Key), category = EraFlora.TerrainGroup(f.Key),
                                      picture = EncyclopediaPictures.Feature(f.Key) });
-            var underground = Loc.T("Under the surface");
+            // under the surface: the ground itself is Terrain (a seabed, a cave, bedrock...), and so
+            // is its one kind of feature, a volcano or a hydrothermal vent (Terrain's "volcano variant")
+            var terrain = Loc.T("Terrain");
             foreach (var f in Grounds.UnderFeatures)
-                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = underground, category = underground,
+                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = terrain, category = terrain,
                                      picture = EncyclopediaPictures.Under(f.Key) });
             return list;
         }

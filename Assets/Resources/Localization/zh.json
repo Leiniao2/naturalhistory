@@ -49007,6 +49007,34 @@
   {
    "k": "Terrain and landforms",
    "v": "地形与地貌"
+  },
+  {
+   "k": "Yardang",
+   "v": "雅丹"
+  },
+  {
+   "k": "A yardang is a streamlined ridge the wind has carved from soft, layered rock in a desert with little rain to wash the loose grit away: sand-laden gusts blowing from one steady direction wear the ground down into ranks of ridges shaped like upturned boat hulls, blunt into the wind and tapering away downwind. The Lop Nur basin in China's Taklamakan Desert, where the word comes from a local Uyghur term for a steep bank, and Egypt's White Desert are classic fields of them; on Mars, where wind is one of the few forces still shaping the surface, yardangs are common too.",
+   "v": "雅丹是风在少雨的沙漠里，从松软的层状岩石中雕刻出的流线型垄岗：持续从一个方向吹来的沙砾风把地面磨蚀成一排排形似倒扣船体的垄岗，迎风一端浑圆陡峭，背风一端则逐渐低伏变窄。中国塔克拉玛干沙漠的罗布泊一带（「雅丹」一词就来自当地维吾尔语中「陡峭的堤岸」）和埃及的白沙漠都是典型的雅丹地貌群；在火星上，风几乎是仅存的塑造地表的力量，雅丹地貌同样十分常见。"
+  },
+  {
+   "k": "Glacial cirque",
+   "v": "冰斗"
+  },
+  {
+   "k": "A cirque is an amphitheatre-shaped hollow a glacier carves into a mountainside as it forms, plucking rock from a steep headwall and grinding the floor as it creeps downhill; when the ice melts back it often leaves a tarn, a small round lake, cupped in the basin, and a crescent ridge of rubble, a moraine, marking how far the glacier once reached. The Rockies, the Alps and the Scottish Highlands are ringed with cirques left by the last ice age, and some still cradle active glaciers today.",
+   "v": "冰斗是冰川在山坡上形成时刨蚀出的半圆剧场状凹地：冰川从陡峭的后壁上剥离岩石，又在缓慢下移时磨蚀谷底；冰川消融后，凹地里常常留下一汪圆形的冰斗湖，而冰川曾经到达的最远处，则留下一道新月形的碎石堆——冰碛垄。落基山脉、阿尔卑斯山脉和苏格兰高地都布满了末次冰期留下的冰斗，其中一些至今仍抱着活动的冰川。"
+  },
+  {
+   "k": "Biome",
+   "v": "生境"
+  },
+  {
+   "k": "Terrain and biomes",
+   "v": "地形与生境"
+  },
+  {
+   "k": "Biomes don't show below the surface",
+   "v": "地表以下不显示生境"
   }
  ]
 }

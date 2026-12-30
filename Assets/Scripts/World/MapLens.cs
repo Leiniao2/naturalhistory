@@ -10,8 +10,14 @@ namespace NaturalHistory.World
 {
     // Map filters, like Civilization's lenses, picked under the minimap: each colours the explored
     // tiles of the layer in view by one question, on the map (MapLensOverlay) and the minimap alike.
-    //   Terrain    the ground of each tile
-    //   Landform   the landforms a habitat center's range counts for its EP (HabitatCenter.LandformsOf)
+    // Terrain and Biome split the ground the same way the Encyclopedia and tile panel do
+    // (EraFlora.TerrainGroup): a tile belongs to one or the other, never both, so each lens leaves
+    // the other's tiles uncoloured.
+    //   Terrain    every geological shape and the landforms cut or laid into it (a volcano, a
+    //              canyon, a river, a seamount, a cave...), each by its own colour where one is
+    //              there, else the ground's own
+    //   Biome      what grows on or covers the ground (forest, desert, tundra, wetland...), by the
+    //              ground's own colour, or the forest's if one grows on it
     //   Center     where a habitat center can be founded, brighter for more EP, with the EP and the HP
     //              share it would heal a turn written on each tile (TerritoryManager.FoundBlocker)
     //   Survive    what the selected animal would get on each tile it can go to, as the move badge shows it:
@@ -19,7 +25,7 @@ namespace NaturalHistory.World
     //              Shows nothing until one of your animals is selected
     //   Tasks      where the selected animal can get on with the tasks of the items it can acquire next
     //              (Progression.TreeTasks.Spots), a colour for each item
-    public enum Lens { None, Terrain, Landform, Center, Survive, Tasks }
+    public enum Lens { None, Terrain, Biome, Center, Survive, Tasks }
 
     public static class MapLens
     {
@@ -120,7 +126,7 @@ namespace NaturalHistory.World
                 switch (Current)
                 {
                     case Lens.Terrain:  Terrain(grid); break;
-                    case Lens.Landform: Landforms(grid); break;
+                    case Lens.Biome:    Biome(grid); break;
                     case Lens.Center:   Centers(grid); break;
                     case Lens.Survive:  Survive(grid); break;
                     case Lens.Tasks:    Tasks(grid); break;
@@ -141,14 +147,50 @@ namespace NaturalHistory.World
 
         // ---------- Terrain ----------
 
+        // Terrain overlays beyond the ground itself, most striking first: a tile with several shows
+        // only the first that applies. All of these are geological (EraFlora.TerrainGroup: "Terrain"),
+        // whether a TerrainFeature or another shape the ground can take (a river, a cave, a seamount...)
+        private static readonly (string name, Color color, Func<HexCell, bool> has)[] TerrainOverlays =
+        {
+            ("Volcano",            new Color(0.86f, 0.25f, 0.16f), c => c.Feature == TerrainFeature.Volcano),
+            ("Geothermal field",   new Color(0.95f, 0.55f, 0.20f), c => c.Feature == TerrainFeature.Geothermal),
+            ("High mountain",      new Color(0.92f, 0.94f, 0.98f), c => c.IsHighMountain),
+            ("River",              new Color(0.25f, 0.55f, 0.95f), c => c.HasRiver),
+            ("Reef",               new Color(0.98f, 0.50f, 0.62f), c => c.Feature == TerrainFeature.Reef),
+            ("Oasis",              new Color(0.35f, 0.82f, 0.55f), c => c.Feature == TerrainFeature.Oasis),
+            ("Mesa",               new Color(0.80f, 0.45f, 0.25f), c => c.Feature == TerrainFeature.Mesa),
+            // canyons are switched off for now (CanyonAxis's model wasn't good enough)
+            ("White cliffs",       new Color(0.97f, 0.96f, 0.88f), c => c.Feature == TerrainFeature.WhiteCliffs),
+            ("Salt lake",          new Color(0.85f, 0.90f, 0.95f), c => c.Feature is TerrainFeature.SaltLake or TerrainFeature.PinkSaltLake),
+            ("Danxia (rainbow hills)", new Color(0.92f, 0.35f, 0.45f), c => c.Feature == TerrainFeature.Danxia),
+            ("Karst towers",       new Color(0.55f, 0.75f, 0.55f), c => c.Feature == TerrainFeature.Karst),
+            ("Yardang",            new Color(0.76f, 0.66f, 0.50f), c => c.Feature == TerrainFeature.Yardang),
+            ("Glacial cirque",     new Color(0.55f, 0.56f, 0.58f), c => c.Feature == TerrainFeature.Glacial),
+            ("Caves",              new Color(0.55f, 0.45f, 0.38f), c => c.Under == UnderKind.Cave),
+            ("Seamount",           new Color(0.70f, 0.35f, 0.70f), c => c.UnderFeature == UnderFeature.Volcano),
+            ("Hydrothermal vents", new Color(0.98f, 0.80f, 0.20f), c => c.UnderFeature == UnderFeature.Vents),
+            ("Hydrothermal field", new Color(0.95f, 0.70f, 0.35f), c => c.UnderFeature == UnderFeature.Geothermal),
+        };
+
         private static void Terrain(HexGrid grid)
         {
             var seen = new Dictionary<string, Color>();
             foreach (var cell in Explored(grid))
             {
-                var (color, name) = GroundOf(cell);
-                colors[cell] = color;
-                seen.TryAdd(name, color);
+                if (UnderView.On) { var (c, n) = GroundOf(cell); colors[cell] = c; seen.TryAdd(n, c); continue; }
+                bool overlaid = false;
+                foreach (var (name, color, has) in TerrainOverlays)
+                {
+                    if (!has(cell)) continue;
+                    colors[cell] = color;
+                    seen.TryAdd(Loc.T(name), color);
+                    overlaid = true;
+                    break;
+                }
+                if (overlaid || EraFlora.TerrainGroup(cell.Terrain.kind) != Loc.T("Terrain")) continue; // a Biome tile: not this lens
+                var (gc, gn) = GroundOf(cell);
+                colors[cell] = gc;
+                seen.TryAdd(gn, gc);
             }
             foreach (var (name, color) in seen.OrderBy(k => k.Key)) legend.Add(new Key(color, name));
         }
@@ -171,46 +213,40 @@ namespace NaturalHistory.World
             return (color, EraFlora.DisplayName(cell.Terrain.kind));
         }
 
-        // ---------- Landforms ----------
+        // ---------- Biome ----------
 
-        // Each landform a range can count, beyond the ground itself (the Terrain lens shows that)
-        private static readonly (string name, Color color)[] Landform =
+        // The forest features count as Biome (EraFlora.TerrainGroup), shown by their own canopy
+        // colour instead of the ground beneath; every other Biome kind just shows its own ground colour
+        private static readonly (string name, Color color, TerrainFeature feature)[] BiomeFeatures =
         {
-            ("Volcano",            new Color(0.86f, 0.25f, 0.16f)),
-            ("Geothermal field",   new Color(0.95f, 0.55f, 0.20f)),
-            ("High mountain",      new Color(0.92f, 0.94f, 0.98f)),
-            ("River",              new Color(0.25f, 0.55f, 0.95f)),
-            ("Reef",               new Color(0.98f, 0.50f, 0.62f)),
-            ("Oasis",              new Color(0.35f, 0.82f, 0.55f)),
-            ("Mesa",               new Color(0.80f, 0.45f, 0.25f)),
-            ("Canyon",             new Color(0.65f, 0.32f, 0.20f)),
-            ("White cliffs",       new Color(0.97f, 0.96f, 0.88f)),
-            ("Salt lake",          new Color(0.85f, 0.90f, 0.95f)),
-            ("Danxia (rainbow hills)", new Color(0.92f, 0.35f, 0.45f)),
-            ("Karst towers",       new Color(0.55f, 0.75f, 0.55f)),
-            ("Caves",              new Color(0.55f, 0.45f, 0.38f)),
-            ("Seamount",           new Color(0.70f, 0.35f, 0.70f)),
-            ("Hydrothermal vents", new Color(0.98f, 0.80f, 0.20f)),
-            ("Hydrothermal field", new Color(0.95f, 0.70f, 0.35f)),
+            ("Broadleaf forest", new Color(0.30f, 0.52f, 0.20f), TerrainFeature.BroadleafForest),
+            ("Conifer forest",   new Color(0.10f, 0.29f, 0.18f), TerrainFeature.ConiferForest),
+            ("Jungle",           new Color(0.07f, 0.28f, 0.10f), TerrainFeature.Jungle),
         };
 
-        private static void Landforms(HexGrid grid)
+        private static void Biome(HexGrid grid)
         {
-            var seen = new HashSet<string>();
+            if (UnderView.On) { Note = Loc.T("Biomes don't show below the surface"); return; }
+            var seen = new Dictionary<string, Color>();
             foreach (var cell in Explored(grid))
             {
-                var here = HabitatCenter.LandformsOf(new[] { cell });
-                foreach (var (name, color) in Landform)
+                bool matched = false;
+                foreach (var (name, color, feature) in BiomeFeatures)
                 {
-                    if (!here.Contains(name)) continue;
-                    colors[cell] = color; // the first, most striking one, where a tile has several
-                    seen.Add(name);
+                    if (cell.Feature != feature) continue;
+                    colors[cell] = color;
+                    seen.TryAdd(Loc.T(name), color);
+                    matched = true;
                     break;
                 }
+                if (matched || EraFlora.TerrainGroup(cell.Terrain.kind) != Loc.T("Biome")) continue; // a Terrain tile: not this lens
+                var color2 = cell.Terrain.color;
+                color2.a = 1f;
+                var name2 = EraFlora.DisplayName(cell.Terrain.kind);
+                colors[cell] = color2;
+                seen.TryAdd(name2, color2);
             }
-            foreach (var (name, color) in Landform)
-                if (seen.Contains(name)) legend.Add(new Key(color, Loc.T(name)));
-            Note = Loc.T("A habitat center earns more EP for each kind of landform in its range");
+            foreach (var (name, color) in seen.OrderBy(k => k.Key)) legend.Add(new Key(color, name));
         }
 
         // ---------- Habitat centers ----------

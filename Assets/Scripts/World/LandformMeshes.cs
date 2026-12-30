@@ -929,5 +929,125 @@ namespace NaturalHistory.World
             }
             return axis[rings];
         }
+
+        // ---- Yardang: streamlined ridges the wind has carved out of soft desert beds, all facing the
+        //      one way it blows: a blunt, undercut nose into the wind, tapering low and smooth downwind
+        //      (a boat's hull in plan), their flanks fluted but not gullied the way Danxia's are, in
+        //      pale wind-polished desert rock. Pebbles and ventifacts litter the pavement between them.
+
+        static readonly Color YardangRock = Muted(new Color(0.76f, 0.66f, 0.50f));
+        static readonly Color YardangDark = Muted(new Color(0.58f, 0.49f, 0.36f));
+
+        public static Mesh CreateYardang(System.Random rng, float size, System.Func<Vector2, float> ground)
+        {
+            var b = new Builder();
+            float seed = Range(rng, 0f, 100f), a = size * 0.8660254f;
+            float windA = Range(rng, 0f, Mathf.PI);
+            var wind = new Vector2(Mathf.Sin(windA), Mathf.Cos(windA)); // the way it blows, nose to tail
+            var cross = new Vector2(wind.y, -wind.x);
+            var ridges = new List<(Vector2 c, float h, float len, float wid)>();
+            foreach (var c in HexScatter(rng, rng.Next(5, 8), a * 0.68f, 0.22f * size, new List<Vector2>()))
+                ridges.Add((c, size * Range(rng, 0.1f, 0.17f), size * Range(rng, 0.42f, 0.62f), size * Range(rng, 0.1f, 0.16f)));
+            float Height(Vector2 p)
+            {
+                float best = 0f;
+                foreach (var (c, h, len, wid) in ridges)
+                {
+                    var d = p - c;
+                    float along = Vector2.Dot(d, wind), across = Vector2.Dot(d, cross);
+                    // negative (into the wind) is the blunt nose, positive the long tapering tail
+                    float t = along < 0f ? along / (len * 0.35f) : along / len;
+                    float profile = Mathf.Clamp01(1f - t * t) * (along < 0f ? 1f : Mathf.Pow(1f - Mathf.Clamp01(t), 0.6f));
+                    float wobble = 1f + 0.12f * (Mathf.PerlinNoise(seed + c.x * 3f + along * 0.1f, c.y * 3f) - 0.5f);
+                    float w = wid * wobble * Mathf.Lerp(1f, 0.4f, Mathf.Clamp01(t));
+                    float side = Mathf.Clamp01(1f - (across / w) * (across / w));
+                    if (side <= 0f || profile <= 0f) continue;
+                    best = Mathf.Max(best, h * profile * Mathf.Pow(side, 0.7f));
+                }
+                return best * RimFade(p, size);
+            }
+            AddHeightField(b, size, 30, Height, ground, (m, h, nrm) =>
+                nrm.y < 0.7f ? Shade(rng, YardangDark, 0.06f) // the undercut, scoured flanks
+                             : Shade(rng, YardangRock, 0.05f) * Mathf.Lerp(0.9f, 1.05f, nrm.y));
+            Vector3 On(Vector2 p) => new(p.x, ground(p) + Height(p), p.y);
+            for (int i = 0; i < 46; i++) // pebbles and ventifacts on the pavement between the ridges
+            {
+                var p = new Vector2(Range(rng, -a, a), Range(rng, -a, a));
+                if (Height(p) > 0.01f * size || RimFade(p, size) < 0.5f) continue;
+                AddRock(b, rng, On(p), size * Range(rng, 0.008f, 0.02f), Shade(rng, YardangRock, 0.1f));
+            }
+            return b.ToMesh("Yardang");
+        }
+
+        // ---- Glacial: a cirque's steep, striated headwall facing the pole, carved by a glacier that
+        //      has since melted back, its crescent moraine of dumped rubble down-valley from it and a
+        //      pale meltwater tarn pooled in the hollow between; erratic boulders scattered around.
+
+        static readonly Color GlacialRock   = Muted(new Color(0.55f, 0.56f, 0.58f));
+        static readonly Color MoraineRubble = Muted(new Color(0.48f, 0.44f, 0.40f));
+        static readonly Color TarnWater     = new(0.55f, 0.78f, 0.80f);
+
+        public static Mesh CreateGlacial(System.Random rng, float size, System.Func<Vector2, float> ground)
+        {
+            var b = new Builder();
+            float seed = Range(rng, 0f, 100f), a = size * 0.8660254f;
+            float poleA = Range(rng, 0f, Mathf.PI * 2f); // the headwall faces this way, the moraine the opposite
+            var pole = new Vector2(Mathf.Sin(poleA), Mathf.Cos(poleA));
+            var wallC  = pole * a * 0.55f;
+            var tarnC  = pole * a * 0.08f;
+            var morC   = -pole * a * 0.5f;
+            float wallH = size * Range(rng, 0.3f, 0.42f), morH = size * Range(rng, 0.06f, 0.1f);
+            float Height(Vector2 p)
+            {
+                // the headwall: a tall arc facing the pole, striated by scour marks running down its face
+                var dWall = p - wallC;
+                float wallDist = dWall.magnitude / (a * 0.62f);
+                float wallArc = Mathf.Clamp01(Vector2.Dot(dWall.normalized, -pole) + 0.15f);
+                float wall = Mathf.Clamp01(1f - wallDist) * wallArc;
+                wall = wallH * Mathf.Pow(wall, 0.8f);
+                // the moraine: a low, lumpy crescent ridge where the ice once stopped
+                var dMor = p - morC;
+                float morDist = dMor.magnitude / (a * 0.4f);
+                float morArc = Mathf.Clamp01(Vector2.Dot(dMor.normalized, pole) + 0.1f);
+                float bump = 0.7f + 0.3f * Mathf.PerlinNoise(seed + p.x * 6f / size, seed + p.y * 6f / size);
+                float mor = Mathf.Clamp01(1f - Mathf.Abs(morDist - 0.6f) * 3f) * morArc * bump;
+                mor = morH * mor;
+                return Mathf.Max(wall, mor) * RimFade(p, size);
+            }
+            AddHeightField(b, size, 32, Height, ground, (m, h, nrm) =>
+            {
+                if (h > wallH * 0.15f) // the headwall: bare striated rock, paler and bluer high up (old ice polish)
+                {
+                    float stripe = Mathf.PerlinNoise((m.x - wallC.x) * 14f / size + seed, (m.y - wallC.y) * 1.5f / size);
+                    return Color.Lerp(GlacialRock, GlacialRock * 1.2f, Mathf.SmoothStep(0.3f, 0.7f, stripe)) * Mathf.Lerp(0.85f, 1.05f, nrm.y);
+                }
+                return Shade(rng, MoraineRubble, 0.12f); // the moraine: tumbled rubble, every shade of grey-brown
+            });
+            // the tarn: a small cold pool cupped between the headwall and the moraine
+            Vector3 On(Vector2 p, float lift) => new(p.x, ground(p) + lift * size, p.y);
+            var mid = On(tarnC, 0.003f);
+            const int steps = 6, sides = 24;
+            for (int k = 0; k < steps; k++)
+            {
+                float t = k / (float)(steps - 1);
+                float r = size * Mathf.Lerp(0.16f, 0.05f, t);
+                var col = Color.Lerp(TarnWater * 0.92f, TarnWater * 1.08f, t);
+                var c = mid + Vector3.up * 0.0006f * size * k;
+                for (int i = 0; i < sides; i++)
+                {
+                    float a0 = i * 360f / sides * Mathf.Deg2Rad, a1 = (i + 1) * 360f / sides * Mathf.Deg2Rad;
+                    b.AddTri(c, c + new Vector3(Mathf.Sin(a0), 0f, Mathf.Cos(a0)) * r, c + new Vector3(Mathf.Sin(a1), 0f, Mathf.Cos(a1)) * r, col, c - Vector3.up);
+                }
+            }
+            // erratic boulders, dropped wherever the ice let go of them
+            Vector3 OnGround(Vector2 p) => new(p.x, ground(p) + Height(p), p.y);
+            for (int i = 0; i < 10; i++)
+            {
+                var p = new Vector2(Range(rng, -a, a), Range(rng, -a, a));
+                if ((p - tarnC).magnitude < a * 0.2f || RimFade(p, size) < 0.4f) continue;
+                AddRock(b, rng, OnGround(p), size * Range(rng, 0.015f, 0.032f), Shade(rng, GlacialRock, 0.1f));
+            }
+            return b.ToMesh("Glacial");
+        }
     }
 }

@@ -50,6 +50,8 @@ namespace NaturalHistory.World
         PinkSaltLake, // the same, the brine pink with salt-loving microbes
         Danxia,       // rainbow-striped sandstone hills
         Karst,        // limestone towers among pools, in warm wet country
+        Yardang,      // wind-carved streamlined ridges in a cold or hot desert
+        Glacial,      // a cirque and its moraine, gouged out by a glacier that has since retreated
     }
 
     [CreateAssetMenu(menuName = "NaturalHistory/TerrainType")]

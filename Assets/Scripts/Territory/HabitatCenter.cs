@@ -115,11 +115,12 @@ namespace NaturalHistory.Territory
             TerrainFeature.Volcano      => "Volcano",
             TerrainFeature.Geothermal   => "Geothermal field",
             TerrainFeature.Mesa         => "Mesa",
-            TerrainFeature.Canyon       => "Canyon",
             TerrainFeature.WhiteCliffs  => "White cliffs",
             TerrainFeature.SaltLake or TerrainFeature.PinkSaltLake => "Salt lake",
             TerrainFeature.Danxia       => "Danxia (rainbow hills)",
             TerrainFeature.Karst        => "Karst towers",
+            TerrainFeature.Yardang      => "Yardang",
+            TerrainFeature.Glacial      => "Glacial cirque",
             _                           => null,
         };
 
