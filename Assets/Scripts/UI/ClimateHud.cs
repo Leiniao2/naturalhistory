@@ -126,13 +126,13 @@ namespace NaturalHistory.UI
             // if it has one, else the ground's own
             tileZone.text = landform != null ? EraFlora.TerrainGroup(cell.Feature) : cell.Terrain != null ? EraFlora.TerrainGroup(cell.Terrain.kind) : "";
             // Named species on the tile; otherwise a description (bare rock, reefs, oases…)
-            var flora = cell.Plants.Count > 0 ? string.Join(", ", System.Linq.Enumerable.Select(cell.Plants, p => p.Label))
+            var flora = cell.Plants.Count > 0 ? PlantLines(cell.Plants)
                       : HexGrid.Instance != null ? Loc.T(EraFlora.FloraOf(cell, HexGrid.Instance.DisplayedAge)) : null;
             // The layer under sea level below this tile, with any water plants or volcano there
             var below = Loc.T(UnderView.FloorName(cell));
             if (UnderView.Name(cell.UnderFeature) is string feature) below += $", {Loc.T(feature)}";
             var underPlants = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Where(cell.UnderPlants, p => !UnderView.IsFloor(p)));
-            if (underPlants.Count > 0) below += " · " + string.Join(", ", System.Linq.Enumerable.Select(underPlants, p => p.Label));
+            if (underPlants.Count > 0) below += PlantLines(underPlants);
             tileStats.text = (flora != null ? Loc.F("Plants: {0}", flora) + "\n" : "") +
                 Loc.F("Below: {0}", below) + "\n" +
                 Loc.F("Temperature: {0:0.0} °C", t.TemperatureC) + "\n" +
@@ -153,8 +153,24 @@ namespace NaturalHistory.UI
             tileTitle.text = $"{title}";
             tileZone.text  = "";
             var underPlants = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Where(cell.UnderPlants, p => !UnderView.IsFloor(p)));
-            var flora = underPlants.Count > 0 ? Loc.F("Plants: {0}", string.Join(", ", System.Linq.Enumerable.Select(underPlants, p => p.Label))) : "";
+            var flora = underPlants.Count > 0 ? Loc.F("Plants: {0}", PlantLines(underPlants)) : "";
             tileStats.text = (flora + occupants).TrimStart('\n');
+        }
+
+        // The plants of a tile, one a line: the name and what it defends itself with (its attack
+        // and defense types, as an animal's: PlantDefenses), nothing more
+        private static string PlantLines(System.Collections.Generic.IEnumerable<PlantDefinition> plants)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var p in plants)
+            {
+                var name = string.IsNullOrEmpty(p.commonName) ? p.scientificName : Loc.T(p.commonName);
+                var types = System.Linq.Enumerable.ToList(System.Linq.Enumerable.Where(System.Linq.Enumerable.Select(PlantDefenses.Of(p),
+                    tag => DamageTypes.Name(PlantDefenses.DefenseType(tag) ?? PlantDefenses.AttackType(tag))), n => !string.IsNullOrEmpty(n)));
+                sb.Append("\n  ").Append(name);
+                if (types.Count > 0) sb.Append(": ").Append(string.Join(", ", types));
+            }
+            return sb.ToString();
         }
 
         // In the sky view: the sky over the tile and the fliers
