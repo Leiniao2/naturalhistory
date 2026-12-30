@@ -601,19 +601,55 @@ namespace NaturalHistory.World
         // the shape itself introduces (and that a handful of species, like stromatolites/thrombolites,
         // turned out to have measured wrong for to begin with - a one-off editor measurement, PlantSpanCalibration,
         // that this replaces outright).
+        // However thin or sparse a shape is (a bare filament, a scatter of tiny points), its silhouette
+        // is enlarged until it's at least about this wide, up to SlenderPlantBoost times - the same
+        // trade-off animals make for a slender body (SpeciesColonies.VisibleBoost/MinVisibleSpan):
+        // a strand drawn at its strictly correct length and thickness can still be too thin to read as
+        // anything at all, so it's let to grow a bit past its real size rather than stay invisible.
+        const float MinVisiblePlantWidth = 0.06f;
+        const float SlenderPlantElongation = 5f; // this many times longer than its middle dimension: a thread, not a frond
+        const float MaxSlenderPlantBoost = 5f;
+
         static float MeasuredSpanScale(Builder b, int from, Vector3 root, PlantDefinition plant)
         {
             float reach = 0f, height = 0f;
+            Vector3 farthest = Vector3.zero;
             for (int i = from; i < b.VertexCount; i++)
             {
                 var v = b.Vertex(i) - root;
-                reach = Mathf.Max(reach, new Vector2(v.x, v.z).magnitude);
+                float r = new Vector2(v.x, v.z).magnitude;
+                if (r > reach) { reach = r; farthest = v; }
                 height = Mathf.Max(height, v.y);
             }
             // reach is a radius (farthest point from root); a span is diameter-like (SpeciesColonies.MeshSpan),
             // so compare it doubled against height, which is already a full extent from the root up
             float measured = Mathf.Max(Mathf.Max(2f * reach, height), 1e-4f);
-            return TargetSpan(plant) / measured;
+            float scale = TargetSpan(plant) / measured;
+
+            // Slender: how far any vertex strays sideways from the line out to the farthest point,
+            // rotation-independent (an axis-aligned box misses a thin diagonal thread entirely - it
+            // can span just as much of x and z as a wide shape would, even though it's paper-thin
+            // across its own length). The same idea as an animal's elongated body
+            // (SpeciesColonies.Elongated/VisibleBoost), just measured off these fresh vertices instead
+            // of a pre-scanned model.
+            if (reach > 1e-5f)
+            {
+                var axis = farthest / reach;
+                float width = 0f;
+                for (int i = from; i < b.VertexCount; i++)
+                {
+                    var v = b.Vertex(i) - root;
+                    width = Mathf.Max(width, (v - axis * Vector3.Dot(v, axis)).magnitude);
+                }
+                float longest = Mathf.Max(2f * reach, height), middle = 2f * width;
+                if (middle > 1e-5f && longest / middle >= SlenderPlantElongation)
+                {
+                    float visible = middle * scale; // how wide its silhouette will actually read once resized
+                    if (visible < MinVisiblePlantWidth)
+                        scale *= Mathf.Min(MinVisiblePlantWidth / visible, MaxSlenderPlantBoost);
+                }
+            }
+            return scale;
         }
 
         static void AddGroundPlant(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, float scale)
