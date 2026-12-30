@@ -2594,7 +2594,7 @@
 
 /* the cards take the room their rows need, up to setup-realms' cap (then its own slider); the
    realm's abilities follow right under them and fill the rest, so they're never the ones cut off */
-.setup-realms { flex-grow: 0; flex-shrink: 0; max-height: 220px; }
+.setup-realms { flex-grow: 0; flex-shrink: 0; max-height: 300px; }
 .setup-realm-details { max-height: none; flex-grow: 1; flex-shrink: 1; min-height: 0; margin-top: 20px; }
 .setup-realm-description { font-size: 19px; }
 .setup-realm-abilities   { font-size: 18px; margin-top: 8px; }
