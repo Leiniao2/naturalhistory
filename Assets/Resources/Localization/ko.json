@@ -48755,6 +48755,10 @@
   {
    "k": "{0}, at most {1} by one species",
    "v": "{0}, 한 종당 최대 {1}개"
+  },
+  {
+   "k": "{0}, each by a different species",
+   "v": "{0}, 모두 서로 다른 종이 만든 것"
   }
  ]
 }

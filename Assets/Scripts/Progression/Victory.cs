@@ -418,7 +418,7 @@ namespace NaturalHistory.Progression
             {
                 var side = Loc.F("{0} of your {1} side by side, each with a group of your {2}", n,
                                  string.Join(Loc.T(" or "), w.works.Select(id => Loc.T(Bioworks.Get(id)?.name ?? id))), who);
-                return w.perSpecies > 0 ? Loc.F("{0}, at most {1} by one species", side, w.perSpecies) : side;
+                return Limit(side, w);
             }
             if (w.patch > 0) return Loc.F("{0} groups of your {1} on tiles side by side", n, who);
             if (w.herd > 0) return Loc.F("{0} groups of your {1} at once", n, who);
@@ -427,8 +427,14 @@ namespace NaturalHistory.Progression
             var names = string.Join(Loc.T(" or "), w.works.Select(id => Loc.T(Bioworks.Get(id)?.name ?? id)));
             var goal = w.cluster > 0 ? Loc.F("{0} of your {1} side by side", n, names)
                                      : Loc.F("{0} of your {1} at once", n, names);
-            return w.perSpecies > 0 ? Loc.F("{0}, at most {1} by one species", goal, w.perSpecies) : goal;
+            return Limit(goal, w);
         }
+
+        // The goal with what perSpecies adds: every one by a different species, or no species for more than so many
+        private static string Limit(string goal, WonderDefinition w) =>
+            w.perSpecies <= 0 ? goal
+            : w.perSpecies == 1 ? Loc.F("{0}, each by a different species", goal)
+            : Loc.F("{0}, at most {1} by one species", goal, w.perSpecies);
 
         public static string Name(VictoryKind kind) => kind switch
         {

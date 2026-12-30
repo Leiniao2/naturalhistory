@@ -45471,6 +45471,10 @@
   {
    "k": "{0}, at most {1} by one species",
    "v": "{0}, au plus {1} par une même espèce"
+  },
+  {
+   "k": "{0}, each by a different species",
+   "v": "{0}, chacun d'une espèce différente"
   }
  ]
 }

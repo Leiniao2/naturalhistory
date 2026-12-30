@@ -48795,6 +48795,10 @@
   {
    "k": "{0}, at most {1} by one species",
    "v": "{0}、同じ種は最大{1}件まで"
+  },
+  {
+   "k": "{0}, each by a different species",
+   "v": "{0}、どれも別々の種が作ったもの"
   }
  ]
 }
