@@ -374,8 +374,10 @@ namespace NaturalHistory.World
             void Plant(PlantDefinition plant, int min, int max, float gap, float scale)
             {
                 // a smaller species (its real-width size) grows that much more thickly, packed
-                // proportionally closer, so a tile of tiny moss looks as full as one of big ferns
-                float density = Mathf.Clamp(1f / plant.size, 0.6f, 2.2f);
+                // proportionally closer, so a tile of tiny moss looks as full as one of big ferns.
+                // Not in a sparse/barren region: it's meant to look nearly empty, not refilled to the
+                // usual fullness just because the species itself is small (a desert's cacti, say).
+                float density = sparse ? 1f : Mathf.Clamp(1f / plant.size, 0.6f, 2.2f);
                 int count = Mathf.Max(1, Mathf.RoundToInt(rng.Next(min, max + 1) * density));
                 float minGap = (plant.form == "Shrub" ? Mathf.Max(gap, 0.5f * plant.size * scale) : gap * plant.size)
                              * size * LandGap * Mathf.Sqrt(HerbScale) * Mathf.Lerp(1f, AgeSize, 0.5f) / Mathf.Max(AgeDensity, 1f);
@@ -388,7 +390,7 @@ namespace NaturalHistory.World
                     b.SinkBase(from, 0.005f * size, 0.04f * size);
                 }
             }
-            if (sparse) Plant(main, big ? 2 : 3, big ? 4 : 6, 0.25f, 1f); // a thinly planted region: a few, well apart
+            if (sparse) Plant(main, big ? 1 : 2, big ? 3 : 4, 0.35f, 1f); // a thinly planted region: a few, well apart
             else if (big) Plant(main, 6, 10, 0.16f, 1f);
             else     Plant(main, 14, 22, 0.09f, 0.95f);
             if (second != null) Plant(second, 4, 8, 0.1f, 0.9f);
@@ -415,12 +417,16 @@ namespace NaturalHistory.World
         // to see at map scale, so meshes built for them grow their plants bigger (AgeSize) and more
         // of them (AgeDensity); from the Jurassic on there are half as many. Set by PlantPlanner while
         // it builds a period's meshes.
+        // AgeSize follows the same era zoom as animals (SpeciesColonies.AgeZoom): the older the age,
+        // the bigger the multiplier, so a tiny Ediacaran alga or Devonian Cooksonia still reads at map
+        // scale without needing its own hand-tuned value.
         static float AgeSize = 1f, AgeDensity = 1f;
         public static void SetAgeBoost(GeologicalAge age)
         {
-            (AgeSize, AgeDensity) = AgeBoost(age);
+            AgeSize = SpeciesColonies.AgeZoom(age);
+            AgeDensity = AgeBoost(age);
             AgeWaterDensity = WaterBoost(age);
-            AgeWaterSize = age == GeologicalAge.Cretaceous ? 1.5f : 1f;
+            AgeWaterSize = SpeciesColonies.AgeZoom(age);
             AgeThin = age >= GeologicalAge.Cretaceous ? 0.8f : 1f;
         }
 
@@ -430,8 +436,8 @@ namespace NaturalHistory.World
         // Seabed and lakebed beds thicken through time as marine plants diversify: thin early algal
         // turfs, Mesozoic seagrass and kelp beds, dense modern meadows and forests (UnderMeshes).
         static float AgeWaterDensity = 1f;
-        // Cretaceous seagrasses and waterweeds are grown half as big again, so the young flowering-plant
-        // meadows stand out (UnderMeshes)
+        // Water plants' era zoom, same curve as AgeSize and as animals (SpeciesColonies.AgeZoom): an
+        // Ediacaran alga a few centimetres wide is grown enough to still read on the seabed (UnderMeshes)
         static float AgeWaterSize = 1f;
         static float WaterBoost(GeologicalAge age) => age switch
         {
@@ -443,16 +449,16 @@ namespace NaturalHistory.World
             GeologicalAge.Cretaceous    => 0.98f, // the last periods twice 20% sparser (were 1.52 / 1.84, then 1.22 / 1.47):
             _                           => 1.18f, // their seas are large and more of their beds are painted meadows
         };
-        static (float size, float density) AgeBoost(GeologicalAge age) => age switch
+        static float AgeBoost(GeologicalAge age) => age switch
         {
-            // (the first land plants a little fewer than they were (1.6 / 1.5 / 1.3) and bigger, each
-            // drawn in more detail with its spore sacs or cones)
-            <= GeologicalAge.Silurian      => (2.1f, 1.3f),
-            GeologicalAge.Devonian         => (1.85f, 1.2f),
-            GeologicalAge.Carboniferous    => (1.4f, 1.15f),
-            GeologicalAge.Permian          => (1.25f, 1.2f),
-            GeologicalAge.Triassic         => (1.1f, 1.1f),
-            _                              => (1f, 0.5f), // Jurassic on: plants are big enough to see, so half as many
+            // the first land plants a little fewer than they were (1.6 / 1.5 / 1.3), each drawn in
+            // more detail with its spore sacs or cones (size itself now follows AgeZoom, SetAgeBoost)
+            <= GeologicalAge.Silurian      => 1.3f,
+            GeologicalAge.Devonian         => 1.2f,
+            GeologicalAge.Carboniferous    => 1.15f,
+            GeologicalAge.Permian          => 1.2f,
+            GeologicalAge.Triassic         => 1.1f,
+            _                              => 0.5f, // Jurassic on: plants are big enough to see, so half as many
         };
         // Land tiles in every period: 1.5x the ground plants and flowers, packed a little closer
         // so they all fit in the hex (trees are a fixed handful a tile: CreatePlantStand)

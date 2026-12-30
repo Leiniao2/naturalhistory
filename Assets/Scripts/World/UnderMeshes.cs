@@ -324,8 +324,10 @@ namespace NaturalHistory.World
             if (skipPainted && Painted(plant.form)) return; // painted into the floor instead
             // stromatolites are mostly painted into the floor (CoverOf): only one in five stands as a 3D dome
             if (plant.form == "Stromatolite" && rng.NextDouble() < 0.8) return;
-            // the old periods' bigger size (AgeSize) is for microbes and fungi only: algae and water plants keep their own size
-            float age = Microbial(plant) || Fungal(plant.form) ? Mathf.Lerp(1f, AgeSize, 0.6f) : 1f;
+            // Water beds' plants all get the era zoom already, through waterPlantScale (AgeWaterSize);
+            // this is only for cave and soil fungi/microbes, which don't (skipPainted stands in for
+            // "is a water bed" here, AddUnderPlant has no waterBed of its own to read)
+            float age = !skipPainted && (Microbial(plant) || Fungal(plant.form)) ? Mathf.Lerp(1f, AgeSize, 0.6f) : 1f;
             float m = plant.size * scale * UnderPlantScale * waterPlantScale * age * Range(rng, 0.8f, 1.15f);
             if (Fungal(plant.form)) m *= FungusScale; // mushrooms, brackets, moulds... were too small to see
             leafTint = plant.Tint;

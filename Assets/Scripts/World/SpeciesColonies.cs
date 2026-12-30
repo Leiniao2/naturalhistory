@@ -868,7 +868,7 @@ namespace NaturalHistory.World
         // (2.5, 2.32, 2.14, 1.98… ×0.93 a period). (Following each age's biggest animal jumped from about 2.3 in the
         // Cambrian to 1 in the Ordovician. In the Quaternary a rabbit is about 0.6 cells, a wolf 0.9,
         // an elephant 1.5 and a blue whale 2.3.)
-        private static float AgeZoom(GeologicalAge age)
+        public static float AgeZoom(GeologicalAge age)
         {
             float t = Mathf.InverseLerp((float)ZoomFadeFrom, (float)ZoomFadeTo, (float)age);
             return EarlyAgeZoom * Mathf.Pow(LateAgeZoom / EarlyAgeZoom, t);
@@ -1379,7 +1379,11 @@ namespace NaturalHistory.World
                     member.undulateAmplitude = thrash ? ThrashWave : eel ? EelWave : SnakeWave;
                     member.undulateWaves     = eel ? 1f : 1.5f;
                     member.undulateInWater   = eel;
-                    member.undulateIdleBeat  = thrash ? 1.1f : 0.4f;
+                    // a swimming worm (a bristle or ribbon worm, not an eel) keeps wriggling as it rests,
+                    // in a full wave, about twice as fast as an eel idling
+                    bool worm = eel && !thrash && !Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate");
+                    member.undulateIdleBeat  = thrash ? 1.1f : worm ? 0.8f : 0.4f;
+                    member.undulateRests     = worm;
                     member.bodyLength        = b.size.z * (span / meshSpan);
                     // snakes coil up to rest; an earthworm or another worm on land lies out at length
                     member.coils             = !eel && Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate");
