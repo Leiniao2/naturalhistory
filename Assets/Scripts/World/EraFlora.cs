@@ -136,7 +136,6 @@ namespace NaturalHistory.World
         public static string LandformName(TerrainFeature f) => f switch
         {
             TerrainFeature.Mesa         => Loc.T("Mesa"),
-            TerrainFeature.Canyon       => Loc.T("Canyon"),
             TerrainFeature.WhiteCliffs  => Loc.T("White cliffs"),
             TerrainFeature.SaltLake     => Loc.T("Salt lake"),
             TerrainFeature.PinkSaltLake => Loc.T("Pink salt lake"),

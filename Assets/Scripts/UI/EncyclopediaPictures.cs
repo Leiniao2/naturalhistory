@@ -140,7 +140,6 @@ namespace NaturalHistory.UI
                 TerrainFeature.Volcano      => Two(TerrainKind.Mountain, MapFeatureMeshes.CreateVolcano(rng, 1f, 1.4f, Flat, VolcanoForm.Strato)),
                 TerrainFeature.Geothermal   => Two(TerrainKind.Plain, MapFeatureMeshes.CreateGeothermalField(rng, 1f, Flat)),
                 TerrainFeature.Mesa         => Two(TerrainKind.Desert, Massif(rng, true)),
-                TerrainFeature.Canyon       => Two(TerrainKind.Desert, MapFeatureMeshes.CreateCanyon(rng, 1f, Flat)),
                 // the cliffs facing the camera, down to the sea
                 TerrainFeature.WhiteCliffs  => Two(TerrainKind.Plain, MapFeatureMeshes.CreateWhiteCliffs(rng, 1f, new[] { false, false, true, true, false, false }, -0.06f, Flat)),
                 TerrainFeature.SaltLake     => Two(TerrainKind.Desert, MapFeatureMeshes.CreateSaltLake(rng, 1f, false, Flat)),

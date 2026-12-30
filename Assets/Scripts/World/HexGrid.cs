@@ -845,10 +845,7 @@ namespace NaturalHistory.World
             // Mesas are table mountains: whole dry ranges (or parts of them) flat-topped and sheer-sided
             if (cell.IsMountain) return MesaRange(cell) ? TerrainFeature.Mesa : TerrainFeature.None;
             if (cell.IsWater) return TerrainFeature.None;
-            // A valley pinched between high ground on two sides is a canyon too, dry or wet, river or
-            // none (CanyonAxis; the mesh follows the axis toward the high neighbour, CreateCanyon)
-            if (CanyonAxis(cell, n) >= 0) return TerrainFeature.Canyon;
-
+            // (canyons are switched off for now, their model wasn't good enough: CanyonAxis and CreateCanyon stay)
             bool forest = cell.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle;
             if (cell.Feature != TerrainFeature.None && !forest) return TerrainFeature.None;
             bool dry = kind is TerrainKind.Desert or TerrainKind.Steppe or TerrainKind.Barren
@@ -864,7 +861,6 @@ namespace NaturalHistory.World
             // canyons are cut by rivers: only where a river crosses dry upland
             // red Danxia cliffs, towers and domes in warm, wet hill country (Danxiashan, Langshan), forest on and round them
             if (kind == TerrainKind.Hill && !dry && sea == 0 && lat < 0.45f && TileRoll(q, r, 10) < 0.025f) return TerrainFeature.Danxia;
-            if (cell.Elevation >= 2 && cell.HasRiver && cell.RiverOut >= 0 && TileRoll(q, r, 4) < 0.35f) return TerrainFeature.Canyon;
             if (kind == TerrainKind.Desert && TileRoll(q, r, 6) < 0.035f) return TerrainFeature.Danxia; // in desert: mostly rainbow ridges (Zhangye), else bare towers or domes
             if (cell.Elevation <= 2 && TileRoll(q, r, 7) < 0.05f)
                 return TileRoll(q, r, 8) < 0.5f ? TerrainFeature.PinkSaltLake : TerrainFeature.SaltLake;

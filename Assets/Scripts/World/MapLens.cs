@@ -183,7 +183,6 @@ namespace NaturalHistory.World
             ("Reef",               new Color(0.98f, 0.50f, 0.62f)),
             ("Oasis",              new Color(0.35f, 0.82f, 0.55f)),
             ("Mesa",               new Color(0.80f, 0.45f, 0.25f)),
-            ("Canyon",             new Color(0.65f, 0.32f, 0.20f)),
             ("White cliffs",       new Color(0.97f, 0.96f, 0.88f)),
             ("Salt lake",          new Color(0.85f, 0.90f, 0.95f)),
             ("Danxia (rainbow hills)", new Color(0.92f, 0.35f, 0.45f)),

@@ -115,7 +115,6 @@ namespace NaturalHistory.Territory
             TerrainFeature.Volcano      => "Volcano",
             TerrainFeature.Geothermal   => "Geothermal field",
             TerrainFeature.Mesa         => "Mesa",
-            TerrainFeature.Canyon       => "Canyon",
             TerrainFeature.WhiteCliffs  => "White cliffs",
             TerrainFeature.SaltLake or TerrainFeature.PinkSaltLake => "Salt lake",
             TerrainFeature.Danxia       => "Danxia (rainbow hills)",
