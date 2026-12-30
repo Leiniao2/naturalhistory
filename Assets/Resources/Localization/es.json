@@ -45363,6 +45363,10 @@
   {
    "k": "Imitate attack",
    "v": "Imitar ataque"
+  },
+  {
+   "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
+   "v": "Acecha: un ataque hecho antes de moverse en un turno es una emboscada y causa un 25 % más de daño."
   }
  ]
 }

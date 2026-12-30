@@ -48999,6 +48999,10 @@
   {
    "k": "The {0} watched the {1} strike and copied all the blows it lacked ({2}): your species keeps them for good",
    "v": "{0}看着{1}出手，学会了自己缺少的全部攻击（{2}）：你的物种永久保留它们"
+  },
+  {
+   "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
+   "v": "潜伏等待：在一回合中移动前发动的攻击算作伏击，伤害增加 25%。"
   }
  ]
 }

@@ -45455,6 +45455,10 @@
   {
    "k": "Imitate attack",
    "v": "Imiter l'attaque"
+  },
+  {
+   "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
+   "v": "Attend en embuscade : une attaque lancée avant de se déplacer dans un tour est une embuscade et inflige 25 % de dégâts en plus."
   }
  ]
 }

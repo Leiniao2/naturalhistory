@@ -48739,6 +48739,10 @@
   {
    "k": "Imitate attack",
    "v": "공격 따라 하기"
+  },
+  {
+   "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
+   "v": "매복한다: 한 턴에 이동하기 전에 한 공격은 기습이 되어 피해가 25% 더 늘어난다."
   }
  ]
 }
