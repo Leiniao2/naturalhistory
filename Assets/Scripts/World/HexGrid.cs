@@ -1372,11 +1372,11 @@ namespace NaturalHistory.World
 
         // Two neighbouring land tiles this many levels apart meet in a cliff, drawn like a sea cliff
         // (the rock face on the higher tile, down to the lower one); the slope between them is cut.
-        // (Only how it looks: it doesn't stop anyone moving.)
-        public const int LandCliffLevels = 7;
+        // A mountain tile is always at the top level, so it never forms a cliff with its neighbours.
+        public const int LandCliffLevels = 5;
 
         public static bool IsLandCliff(HexCell a, HexCell b) =>
-            a?.Terrain != null && b?.Terrain != null && !a.IsWater && !b.IsWater
+            a?.Terrain != null && b?.Terrain != null && !a.IsWater && !b.IsWater && !a.IsMountain && !b.IsMountain
             && Mathf.Abs(a.Elevation - b.Elevation) >= LandCliffLevels;
 
         private bool Falls(HexCell from, HexCell to)
