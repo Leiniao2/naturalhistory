@@ -118,7 +118,7 @@ namespace NaturalHistory.World
                     // a river that leaves a cliffed coast into the sea or a lake, or drops steeply inland
                     var down = n[c.RiverOut];
                     if (down == null || down.Terrain == null) continue;
-                    if (down.IsWater ? c.Elevation >= PhenomenaUtil.CliffElevation : c.Elevation - down.Elevation >= HexGrid.FallLevels && !c.IsMountain && !down.IsMountain)
+                    if (down.IsWater ? c.Elevation >= PhenomenaUtil.CliffElevation : c.Elevation - down.Elevation >= HexGrid.FallLevels)
                         falls.Add((c, c.RiverOut));
                 }
             }
