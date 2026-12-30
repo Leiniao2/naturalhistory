@@ -22,7 +22,11 @@ namespace NaturalHistory.World
         // The layer under sea level below this tile (HexGrid.Under) and the water plants growing there
         public UnderKind Under { get; private set; }
         public UnderFeature UnderFeature { get; private set; }
-        public void SetUnder(UnderKind kind, UnderFeature feature) { Under = kind; UnderFeature = feature; }
+        public void SetUnder(UnderKind kind, UnderFeature feature) { Under = kind; UnderFeature = feature; if (feature != UnderFeature.Trench) TrenchEdges = 0; }
+        // An ocean trench runs through the tile like a river (HexGrid.Under): a bit per edge it
+        // crosses into the next trench tile (one bit at either end of a trench, two in between)
+        public int TrenchEdges { get; private set; }
+        public void SetTrench(int edges) { TrenchEdges = edges; if (edges != 0) UnderFeature = UnderFeature.Trench; }
         public IReadOnlyList<PlantDefinition> UnderPlants => underPlants;
         private readonly List<PlantDefinition> underPlants = new();
         public void SetUnderPlants(params PlantDefinition[] list)
