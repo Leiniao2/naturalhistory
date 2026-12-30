@@ -1037,6 +1037,22 @@ namespace NaturalHistory.World
             var cliffSurface = Surface(cliffTex);
             if (cliffSurface != null) cliff = Color.Lerp(Color.white, cliff, 0.15f);
 
+            // A bare rock face shouldn't read as a colour dropped in from nowhere: warm or cool its
+            // tint a little toward what it actually stands between — this tile's own ground on top,
+            // and, where it is a cliff, the lower ground it drops to at the foot (sea or land cliff)
+            var top = recolor.w > 0f ? new Color(recolor.x, recolor.y, recolor.z) : cell.Terrain.color;
+            cliff = Color.Lerp(cliff, top, 0.12f);
+            Color footSum = Color.black; int feet = 0;
+            foreach (var n in GetNeighbors(cell))
+            {
+                if (n?.Terrain == null) continue;
+                bool seaCliff  = n.IsWater && cell.Elevation >= CliffElevation;
+                bool landCliff = !n.IsWater && IsLandCliff(cell, n) && cell.Elevation > n.Elevation;
+                if (!seaCliff && !landCliff) continue;
+                footSum += n.Terrain.color; feet++;
+            }
+            if (feet > 0) cliff = Color.Lerp(cliff, footSum / feet, 0.2f);
+
             cell.SetGroundLook(recolor, cliff, shore, flood);
             cell.SetSurface(ground, cliffSurface);
         }
@@ -1448,6 +1464,7 @@ namespace NaturalHistory.World
 
                     var rim = new float[12];
                     key.Clear().Append(Mathf.RoundToInt(h * 10000f));
+                    bool anyCliff = false;
                     for (int i = 0; i < 6; i++)
                     {
                         rim[2 * i]     = corners[i];
@@ -1455,12 +1472,17 @@ namespace NaturalHistory.World
                         key.Append(',').Append(Mathf.RoundToInt(corners[i] * 10000f))
                            .Append(',').Append(Mathf.RoundToInt(edges[i] * 10000f)).Append(joined[i] ? 'j' : cliff[i] ? 'c' : flush[i] ? 'f' : '-');
                         if (cliff[i] && cliffFloor[i] > 0f) key.Append(Mathf.RoundToInt(cliffFloor[i] * 10000f));
+                        anyCliff |= cliff[i];
                     }
                     cell.SetRimHeights(rim);
+                    // A cliff's own rock face is seeded from the tile too (HexMeshGenerator.AddCliff), so
+                    // tiles sharing the same heights still get their own look: key off the tile, not the cache
+                    int tileSeed = q * 92821 + r * 68917;
+                    if (anyCliff) key.Append(',').Append(tileSeed);
                     string landKey = key.ToString();
                     if (!meshCache.TryGetValue(landKey, out mesh))
                     {
-                        mesh = HexMeshGenerator.CreateSloped(cellSize * TileRadius, cellSize, h, TileSolid, corners, edges, joined, cliff, flush, cliffFloor);
+                        mesh = HexMeshGenerator.CreateSloped(cellSize * TileRadius, cellSize, h, TileSolid, corners, edges, joined, cliff, flush, cliffFloor, tileSeed);
                         mesh.hideFlags = HideFlags.DontSave;
                         meshCache[landKey] = mesh;
                     }

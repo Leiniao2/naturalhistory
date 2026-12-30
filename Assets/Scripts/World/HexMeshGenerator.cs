@@ -108,7 +108,7 @@ namespace NaturalHistory.World
         // flush[e] = the edge reaches the cell boundary, undarkened, as a joined one does, but keeps
         // its wall (an ice coast, continued by its shelf over the sea: HexGrid.IceMargin).
         public static Mesh CreateSloped(float tileRadius, float cellRadius, float height, float solid,
-                                        float[] cornerHeights, float[] edgeHeights, bool[] joined, bool[] cliff = null, bool[] flush = null, float[] cliffFloor = null)
+                                        float[] cornerHeights, float[] edgeHeights, bool[] joined, bool[] cliff = null, bool[] flush = null, float[] cliffFloor = null, int tileSeed = 0)
         {
             bool Full(int e) => joined[e] || (flush != null && flush[e]);
             var mesh = new Mesh { name = "HexTileSloped" };
@@ -171,7 +171,7 @@ namespace NaturalHistory.World
             for (int e = 0; e < 6; e++)
             {
                 if (joined[e]) continue;
-                if (cliff != null && cliff[e]) { AddCliff(verts, uvs, tris, rim, e, dirs, tileRadius, Uv, cliffFloor != null ? cliffFloor[e] : 0f); continue; }
+                if (cliff != null && cliff[e]) { AddCliff(verts, uvs, tris, rim, e, dirs, tileRadius, Uv, cliffFloor != null ? cliffFloor[e] : 0f, tileSeed); continue; }
                 int b = verts.Count;
                 for (int s = 0; s < 3; s++)
                 {
@@ -201,18 +201,22 @@ namespace NaturalHistory.World
         //  - in plan it isn't the straight hex edge: headlands bulge out over the sea between coves,
         //    with a flat cap of clifftop joining them to the tile top
         //  - in profile: a near-vertical face of bedded rock with small ledges, a wave-cut notch
-        //    just above the waterline, then a boulder apron / rock platform at sea level
+        //    just above the waterline, then a boulder apron / rock platform at sea level, and one of
+        //    three builds from tile to tile: roughly straight up, its base flared out by its own
+        //    talus apron, or undercut by an overhang near the top
         // Both ends stay vertical on the hex corner, so it meets the walls of the neighbouring
         // edges without gaps. Every facet has its own vertices (faceted rock); the shape is seeded
-        // from the edge's heights, so cached meshes repeat it exactly.
+        // from the edge's heights and the tile itself (`tileSeed`), so the same height step still
+        // looks like a different rock face from one tile to the next.
         static void AddCliff(List<Vector3> verts, List<Vector2> uvs, List<int> tris, Vector3[] rim, int e, Vector3[] dirs,
-                             float tileRadius, System.Func<Vector3, float, Vector2> uv, float floor = 0f)
+                             float tileRadius, System.Func<Vector3, float, Vector2> uv, float floor = 0f, int tileSeed = 0)
         {
-            const int cols = 10;
+            const int cols = 14;
             var a = rim[2 * e]; var m = rim[2 * e + 1]; var c = rim[(2 * e + 2) % 12];
             var outward = (dirs[e] + dirs[(e + 1) % 6]).normalized;
-            var rng = new System.Random(e * 7919 + Mathf.RoundToInt(a.y * 1e4f) * 31 + Mathf.RoundToInt(c.y * 1e4f) * 17 + Mathf.RoundToInt(m.y * 1e4f));
+            var rng = new System.Random(tileSeed * 104729 + e * 7919 + Mathf.RoundToInt(a.y * 1e4f) * 31 + Mathf.RoundToInt(c.y * 1e4f) * 17 + Mathf.RoundToInt(m.y * 1e4f));
             float R(float min, float max) => min + (float)rng.NextDouble() * (max - min);
+            float noiseSeed = R(0f, 1000f);
             // sin(πt) clamped: at t = 1 it comes out slightly negative, and Pow/Sqrt of that is NaN
             static float Arch(float t) => Mathf.Max(0f, Mathf.Sin(t * Mathf.PI));
 
@@ -222,6 +226,17 @@ namespace NaturalHistory.World
             float Bulge(float t) =>
                 Mathf.Pow(Arch(t), 0.7f) * (0.02f * tileRadius
                 + h1 * Mathf.Exp(-Mathf.Pow((t - c1) / w1, 2f)) + h2 * Mathf.Exp(-Mathf.Pow((t - c2) / w2, 2f)));
+
+            // Which of the three builds this particular rock face has: its headland bulge stays the
+            // same width top to bottom (straight), widens going down (its own talus apron flaring
+            // the base), or widens going up (an overhang)
+            int variant = rng.Next(3);
+            float RowWidth(float f) => variant switch
+            {
+                1 => Mathf.Lerp(1f, 1.9f, 1f - f), // f: 1 at the clifftop, 0 at the foot
+                2 => Mathf.Lerp(1f, 1.6f, f),
+                _ => 1f,
+            };
 
             // Profile rows from the clifftop down: (height fraction, extra outward offset)
             var rows = new (float f, float o)[]
@@ -246,13 +261,20 @@ namespace NaturalHistory.World
                 capEdge[k] = top;
                 float taper = Mathf.Sqrt(Arch(t)); // 0 at the corners
                 float plan  = Bulge(t);
+                // A broad low-frequency wobble along the face, the same kind of noise used for real
+                // rock elsewhere (CreateWhiteCliffs' flutes) instead of a flat random jitter
+                float wobble = 0.05f * tileRadius * (Mathf.PerlinNoise(noiseSeed + t * 2.5f, 0.3f) - 0.5f);
                 for (int r = 0; r < nRows; r++)
                 {
+                    float f = rows[r].f;
                     // (`floor`: the foot stands on the lower tile's top rather than at the waterline)
                     float rise = top.y - floor;
-                    float y = floor + (heightsAt[r] >= 0f ? Mathf.Min(heightsAt[r], rise * 0.3f) : rise * rows[r].f);
-                    if (r > 0 && heightsAt[r] < 0f) y += R(-0.03f, 0.03f) * rise;
-                    float o = plan + taper * (rows[r].o * tileRadius / 0.985f + (r > 0 ? R(-0.012f, 0.012f) : 0f));
+                    float y = floor + (heightsAt[r] >= 0f ? Mathf.Min(heightsAt[r], rise * 0.3f) : rise * f);
+                    // A finer flute on top of the wobble: bedding and ledges break up each row differently
+                    float flute = 0.09f * rise * (Mathf.PerlinNoise(noiseSeed * 1.7f + t * 9f, r * 0.6f) - 0.5f);
+                    if (r > 0 && heightsAt[r] < 0f) y += flute * 0.3f;
+                    float width = RowWidth(f);
+                    float o = plan * width + taper * (rows[r].o * tileRadius / 0.985f * width + wobble + (r > 0 ? flute * tileRadius * 0.04f : 0f));
                     if (r == 0) y -= 0.15f * plan; // headland caps dip slightly seaward
                     grid[k, r] = new Vector3(top.x, Mathf.Max(floor, y), top.z) + outward * o;
                 }
