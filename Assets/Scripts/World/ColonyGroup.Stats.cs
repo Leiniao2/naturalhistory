@@ -260,15 +260,16 @@ namespace NaturalHistory.World
         }
 
         // An attack ends the group's turn: it can't move on after it. With opportunist
-        // (RealmAbilities.MovesAfterAttack) it takes one action and the group moves on with the rest
-        private void SpendAttack()
+        // (RealmAbilities.MovesAfterAttack) or `movesAfter` (ink_and_lightning's free use of a special
+        // action, AnimalActions.Use) it takes one action and the group moves on with the rest
+        private void SpendAttack(bool movesAfter = false)
         {
             FoughtThisTurn = true;
             Stationed = false;
             actionsBeforeAttack = ActionsLeft;
             if (!Ordered) return;
             AttacksLeft = 0;
-            ActionsLeft = RealmAbilities.MovesAfterAttack(this) ? Mathf.Max(0, ActionsLeft - 1) : 0;
+            ActionsLeft = (movesAfter || RealmAbilities.MovesAfterAttack(this)) ? Mathf.Max(0, ActionsLeft - 1) : 0;
         }
     }
 }

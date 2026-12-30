@@ -48963,6 +48963,18 @@
   {
    "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
    "v": "在海底：你的动物可以与相邻的另一位玩家的动物交换阵营。"
+  },
+  {
+   "k": "Stunt Evolution",
+   "v": "特技演化"
+  },
+  {
+   "k": "A special action (ink, a shock and the like) takes no action and doesn't end its move either, and its splash damage is doubled - but each group manages only one a turn.",
+   "v": "特殊行动（喷墨、电击等）不消耗行动力，使用后也不会结束移动，且溅射伤害加倍——但每个族群每回合只能发动一次。"
+  },
+  {
+   "k": "On vents, seamounts, geothermal fields and volcanoes, or next to one: evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
+   "v": "在热液、海底山、地热或火山单元格及其相邻格：进化不消耗 EP，物种在此还能无视生活方式的要求获得形态或行为特征。"
   }
  ]
 }

@@ -1268,14 +1268,14 @@
         },
         {
           "id": "ink_and_lightning",
-          "name": "Ink and Lightning",
-          "description": "Special actions (ink, shocks and the like) take no action (an attack one still takes the attack), but each group can use only one a turn.",
+          "name": "Stunt Evolution",
+          "description": "A special action (ink, a shock and the like) takes no action and doesn't end its move either, and its splash damage is doubled - but each group manages only one a turn.",
           "early": true
         },
         {
           "id": "ring_of_fire",
           "name": "Ring of Fire",
-          "description": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
+          "description": "On vents, seamounts, geothermal fields and volcanoes, or next to one: evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
           "early": false
         }
       ]

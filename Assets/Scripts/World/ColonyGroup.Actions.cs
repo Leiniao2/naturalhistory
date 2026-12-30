@@ -18,8 +18,9 @@ namespace NaturalHistory.World
         private static readonly Color HideTint = new(0.42f, 0.46f, 0.36f); // drab, the colour of the ground
         private static readonly Color FireflyGlow = new(1.3f, 1.6f, 0.5f);  // a firefly's lantern, lit
 
-        // An action that is its attack for the turn (a tail sweep, a stoop, a kick...)
-        public void SpendActionAttack() => SpendAttack();
+        // An action that is its attack for the turn (a tail sweep, a stoop, a kick...); `movesAfter`:
+        // ink_and_lightning, a free use of it doesn't end the move either (SpendAttack)
+        public void SpendActionAttack(bool movesAfter = false) => SpendAttack(movesAfter);
 
         // Rid of poison (a mud wallow)
         public void CurePoison() { PoisonTurns = 0; PoisonPerTurn = 0f; }

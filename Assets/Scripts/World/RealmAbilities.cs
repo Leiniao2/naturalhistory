@@ -37,11 +37,12 @@ namespace NaturalHistory.World
     //    on rivers, by volcanoes and vents, on the deep seabed, in forests: UpkeepFree, Progression.Upkeep),
     //    amazon_rivers' actions on a turn begun on a river (StartMoves, ColonyGroup.BeginTurn),
     //    rhynie_chert (a species' further evolutions in a turn free: FreeRadiation, EvolutionManager),
-    //    opportunist (moving on after an attack: MovesAfterAttack, ColonyGroup.SpendAttack).
+    //    opportunist (moving on after an attack: MovesAfterAttack, ColonyGroup.SpendAttack; ink_and_lightning
+    //    keeps the move after a free special action the same way, AnimalActions.Use).
     public static class RealmAbilities
     {
         public const string WallaceLine = "wallace_line", Rafting = "rafting", VastHeartland = "vast_heartland", Holarctic = "holarctic",
-                            MountainCenters = "himalaya", TaconicArc = "taconic_arc", ClosingGulf = "closing_gulf"; // habitat centers on mountains (TerritoryManager.FoundBlocker)
+                            MountainCenters = "himalaya", TaconicArc = "taconic_arc", ClosingGulf = "closing_gulf", RingOfFire = "ring_of_fire"; // habitat centers on mountains (TerritoryManager.FoundBlocker)
         // Rules of a single realm's own (they change how the game works, not a number)
         public const string AheadOfTime = "chengjiang", KeepBuilders = "living_atolls", RandomTraits = "endless_forms",
                             Tame = "fertile_crescent", OthersReappear = "uralian_seaway", FreeActions = "ink_and_lightning",
@@ -167,9 +168,8 @@ namespace NaturalHistory.World
                 // Tethys
                 case "warm_seaway":          return ByTemperature(e, Temperature(cell) > 20f, Temperature(cell) < 10f, s); // stronger in the warm, weaker in the cold
                 // (messinian_crisis: Destroyed)
-                // Panthalassa
-                case "ring_of_fire":         if (!Hot(cell)) return false;
-                                             e.starveResist += 0.5f * s; e.heal += 0.15f * s; return true;
+                // Panthalassa (ink_and_lightning: splash doubled and the move kept, AnimalActions.Use)
+                // (ring_of_fire: RingFireEvolving, RingFireUnlocked, EvolutionManager/TreeTasks)
                 // Zealandia
                 case "fragment_of_gondwana": if (RivalNear(g, RivalDistance)) return false;
                                              e.guard += 0.1f * s; e.breedCooldown += 1; return true;
@@ -839,6 +839,20 @@ namespace NaturalHistory.World
             if (species == null || !Has(PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == player), IslandRadiation)) return false;
             var colonies = SpeciesColonies.Instance;
             return colonies != null && colonies.Groups.Any(g => g != null && g.Owner?.Index == player && g.Definition?.id == species.id && OnSmallIsland(g.Cell));
+        }
+
+        // ring_of_fire: evolving `g` costs no EP on a vent, a seamount, a geothermal field or a
+        // volcano, or next to one (HotAround)
+        public static bool RingFireEvolving(ColonyGroup g) =>
+            g?.Owner != null && g.Cell != null && Has(g.Owner, RingOfFire) && HotAround(g.Cell);
+
+        // ring_of_fire: as island_radiation's IslandUnlocked, but by a vent, a seamount, a geothermal
+        // field or a volcano (or next to one) instead of a small island (TreeTasks.AcquireIn)
+        public static bool RingFireUnlocked(int player, SpeciesDefinition species)
+        {
+            if (species == null || !Has(PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == player), RingOfFire)) return false;
+            var colonies = SpeciesColonies.Instance;
+            return colonies != null && colonies.Groups.Any(g => g != null && g.Owner?.Index == player && g.Definition?.id == species.id && g.Cell != null && HotAround(g.Cell));
         }
 
         // Whether evolving costs `player` no EP this turn (putorana_plateau)

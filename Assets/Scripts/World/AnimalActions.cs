@@ -508,17 +508,19 @@ namespace NaturalHistory.World
                     return false;
             }
 
-            if (a.splash > 0f && foe != null && target != null) // the blow spills over onto the target's neighbours
+            bool freeUse = Free(g, a); // ink_and_lightning: its splash doubles, and it doesn't end the move (SpendActionAttack)
+            float splash = freeUse ? a.splash * 2f : a.splash;
+            if (splash > 0f && foe != null && target != null) // the blow spills over onto the target's neighbours
             {
                 var spilled = GroupsAround(g, target, true).Where(f => f != foe && f != g).ToList();
-                foreach (var f in spilled) { HurtT(f, a.splash * Combat.Damage(g, f)); hit.Add(f); }
-                if (spilled.Count > 0 && message != null) message += Loc.F(" (it spilled over onto {0}: {1}% damage)", Names(spilled), Mathf.RoundToInt(a.splash * 100f));
+                foreach (var f in spilled) { HurtT(f, splash * Combat.Damage(g, f)); hit.Add(f); }
+                if (spilled.Count > 0 && message != null) message += Loc.F(" (it spilled over onto {0}: {1}% damage)", Names(spilled), Mathf.RoundToInt(splash * 100f));
             }
-            if (a.splash > 0f && foe == null && a.target == "area" && hit.Count > 0) // an area one arcs on to those next to the ones it hit
+            if (splash > 0f && foe == null && a.target == "area" && hit.Count > 0) // an area one arcs on to those next to the ones it hit
             {
                 var arced = hit.Where(h => h != g && h.Cell != null).SelectMany(h => GroupsAround(g, h.Cell, true)).Where(f => f != g && !hit.Contains(f)).Distinct().ToList();
-                foreach (var f in arced) { HurtT(f, a.splash * Combat.Damage(g, f)); hit.Add(f); }
-                if (arced.Count > 0 && message != null) message += Loc.F(" (it arced on to {0}: {1}% damage)", Names(arced), Mathf.RoundToInt(a.splash * 100f));
+                foreach (var f in arced) { HurtT(f, splash * Combat.Damage(g, f)); hit.Add(f); }
+                if (arced.Count > 0 && message != null) message += Loc.F(" (it arced on to {0}: {1}% damage)", Names(arced), Mathf.RoundToInt(splash * 100f));
             }
             if (message != null && !string.IsNullOrEmpty(a.type)) // how the foes' defenses met it
             {
@@ -526,12 +528,11 @@ namespace NaturalHistory.World
                 if (notes.Count > 0) message += " (" + string.Join("; ", notes) + ")";
             }
             lastUsed[(g, a.id)] = Turn;
-            bool freeUse = Free(g, a);
             if (freeUse) lastFree[g] = Turn;
             Progression.TreeTasks.Count(g, "action"); // for its species' item tasks
             Progression.TreeTasks.Count(g, "use:" + a.id);
             if (a.id == DeathRoll) { }                         // the attack paid for it
-            else if (a.UsesAttack) g.SpendActionAttack();
+            else if (a.UsesAttack) g.SpendActionAttack(freeUse);
             else if (!spent && !freeUse) g.SpendActions(1);
             if (a.id == InkJet) g.GrantActions(freeUse ? 1 : 2); // one more move either way
             if (a.id == FlagellarDash) g.GrantActions(freeUse ? 2 : 3); // two more moves either way
