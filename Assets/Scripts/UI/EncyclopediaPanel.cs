@@ -290,14 +290,21 @@ namespace NaturalHistory.UI
         private static string CombatNote =>
             GameConcepts.Entries.SelectMany(c => c.text).FirstOrDefault(t => t.StartsWith("Abilities and special actions change no damage", StringComparison.Ordinal)) ?? "";
 
-        private static string TypeLine(string type) =>
-            string.IsNullOrEmpty(type) || DamageTypes.Get(type) == null ? null
-            : Loc.F(DamageTypes.IsAttack(type) ? "Attack type: {0}" : "Defense type: {0}", DamageTypes.Name(type));
+        // The type, then what it beats and what beats it (DamageTypes.Relations): "Attack type: Shearing",
+        // "Resisted by: Hair, Chitin armour...", "Strong against: ..."
+        private static List<string> TypeLines(string type)
+        {
+            var lines = new List<string>();
+            if (string.IsNullOrEmpty(type) || DamageTypes.Get(type) == null) return lines;
+            lines.Add(Loc.F(DamageTypes.IsAttack(type) ? "Attack type: {0}" : "Defense type: {0}", DamageTypes.Name(type)));
+            lines.AddRange(DamageTypes.Relations(type));
+            return lines;
+        }
 
         private static string AbilityFacts(AbilityDefinition a)
         {
             var lines = new List<string> { Loc.T("Passive ability: it works by itself") };
-            if (TypeLine(a.type) is string type) lines.Add(type);
+            lines.AddRange(TypeLines(a.type));
             if (a.withFriend) lines.Add(Loc.T("Only with a group of its side next to it"));
             var items = a.unlockFunctions.Select(id => (functions ??= ProgressionTree.Load("Functions", "Data/morphology")).Get(id)?.displayName)
                          .Concat(a.unlockBehaviors.Select(id => (behaviors ??= ProgressionTree.Load("Behaviors", "Data/ethology")).Get(id)?.displayName))
@@ -321,7 +328,7 @@ namespace NaturalHistory.UI
                     _        => Loc.T("On itself"),
                 },
             };
-            if (TypeLine(a.type) is string type) lines.Add(type);
+            lines.AddRange(TypeLines(a.type));
             if (!string.IsNullOrEmpty(a.ability) && Abilities.Get(a.ability) is AbilityDefinition with)
                 lines.Add(Loc.F("Every animal with {0} has it", Loc.T(with.name)));
             if (!string.IsNullOrEmpty(a.realm)

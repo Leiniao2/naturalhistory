@@ -173,6 +173,10 @@ namespace NaturalHistory.World
         public static string Describe(DamageTypeDefinition d) =>
             d == null ? "" : string.Join("\n", new[] { Loc.T(d.description) }.Concat(Counters(d)));
 
+        // What the type beats and what beats it, one line each (an attack type: no effect on, resisted by,
+        // strong against; a defense type: immune to, resists, weak to)
+        public static List<string> Relations(string type) => Get(type) is { } d ? Counters(d) : new();
+
         private static List<string> Counters(DamageTypeDefinition d)
         {
             var parts = new List<string>();
