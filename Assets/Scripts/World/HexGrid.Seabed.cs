@@ -12,15 +12,15 @@ namespace NaturalHistory.World
         // Some seven terrace steps from the shore to the deepest trench: a shelving, rolling floor
         private const float ShelfDepth   = 0.04f;  // seabed right at the coast, below the sea surface
         private const float ShelfDrop    = 0.07f;  // the shelf deepens this much toward its edge
-        private const float ShelfHills   = 0.05f;  // sand banks and hollows on the shelf
+        private const float ShelfHills   = 0.10f;  // sand banks and hollows on the shelf
         private const float Clearance    = 0.012f; // the floor stays at least this far below the sea surface
         private const float AbyssDepth   = 0.1f;   // the abyssal plain, below the shelf edge
-        private const float AbyssDeepen  = 0.12f;  // ...deepening further out into the open ocean
-        private const float TrenchDepth  = 0.15f;  // extra depth in a trench
-        private const float RidgeHeight  = 0.08f;  // mid-ocean ridges rise this much off the abyssal plain
-        private const float HillHeight   = 0.08f;  // abyssal hills and basins in the deep ocean
+        private const float AbyssDeepen  = 0.2f;  // ...deepening further out into the open ocean
+        private const float TrenchDepth  = 0.25f;  // extra depth in a trench
+        private const float RidgeHeight  = 0.16f;  // mid-ocean ridges rise this much off the abyssal plain
+        private const float HillHeight   = 0.15f;  // abyssal hills and basins in the deep ocean
         private const float LakeDepth    = 0.05f;
-        private const float WallBottom   = 3.2f;   // seabed tiles' walls reach down this far (below any trench)
+        private const float WallBottom   = 3.6f;   // seabed tiles' walls reach down this far (below any trench)
 
         private float[] seabedY;                    // per cell (r * width + q): local Y of the seabed top
         private readonly Dictionary<HexCell, Mesh> surfaceMeshes = new();
@@ -86,6 +86,9 @@ namespace NaturalHistory.World
                     var pf = loop * (1.1f / cellSize) + off * 0.8f + Vector3.one * 59f;
                     float banks = PerlinNoise3D.Sample(pb.x, pb.y, pb.z) * 2f + PerlinNoise3D.Sample(pf.x, pf.y, pf.z) * 0.9f;
                     y += ShelfHills * banks * (1f - slope);
+                    // rolling relief on every scale, shelf to plain: broad swells the land's terraces would match
+                    var pw = loop * (0.22f / cellSize) + off * 0.9f + Vector3.one * 421f;
+                    y += 0.09f * PerlinNoise3D.Sample(pw.x, pw.y, pw.z) * 2f * Mathf.Lerp(0.6f, 1f, shelf);
                     y = Mathf.Min(y, c.SurfaceHeight - Clearance);
                 }
                 seabedY[r * width + q] = y;
@@ -98,7 +101,7 @@ namespace NaturalHistory.World
         // neighbour averaging takes off the tile-to-tile noise; then any step steeper than
         // MaxSeabedStep is eased by pulling both sides toward each other, so ridges and trenches
         // widen into slopes rather than being cut away.
-        private const float MaxSeabedStep = 0.07f; // a land terrace step (HexGrid.ElevationStep was 0.07)
+        private const float MaxSeabedStep = 0.12f; // a little under a land terrace step (ElevationStep 0.16): slopes, not cliffs
 
         private void SmoothSeabed()
         {
