@@ -1362,7 +1362,7 @@
   {
    "id": "climbing",
    "name": "Climbing",
-   "description": "Climbs or descends a sheer cliff or a waterfall that stops every other animal, either way up; only a glider manages the same drop, and only going down.",
+   "description": "Climbs or descends a sheer sea cliff or a waterfall that stops every other animal afoot, either way up; fliers pass them anyway, and a glider manages the same drop, but only going down.",
    "unlockFunctions": [],
    "unlockBehaviors": [],
    "groups": [],
