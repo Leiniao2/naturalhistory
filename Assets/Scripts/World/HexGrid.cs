@@ -805,8 +805,8 @@ namespace NaturalHistory.World
 
         // A mountain in a dry region where the ranges are tables (broad map-wide noise, so a range
         // turns to mesas as a whole rather than tile by tile); not icy
-        private const float MesaThreshold = 0.56f;    // higher = rarer mesas (tall ones)
-        private const float LowMesaThreshold = 0.42f; // the low, broad tables: a little more of the range, so they join up
+        private const float MesaThreshold = 0.65f;    // higher = rarer mesas (tall ones)
+        private const float LowMesaThreshold = 0.52f; // the low, broad tables: a little more of the range, so they join up
 
         private bool MesaRange(HexCell cell)
         {
@@ -870,7 +870,7 @@ namespace NaturalHistory.World
             // red Danxia cliffs, towers and domes in warm, wet hill country (Danxiashan, Langshan), forest on and round them
             if (kind == TerrainKind.Hill && !dry && sea == 0 && lat < 0.45f && TileRoll(q, r, 10) < 0.025f) return TerrainFeature.Danxia;
             if (kind == TerrainKind.Desert && TileRoll(q, r, 6) < 0.035f) return TerrainFeature.Danxia; // in desert: mostly rainbow ridges (Zhangye), else bare towers or domes
-            if (kind is TerrainKind.Desert or TerrainKind.Barren && TileRoll(q, r, 12) < 0.025f) return TerrainFeature.Yardang; // wind-carved where Danxia's beds didn't take
+            if (kind is TerrainKind.Desert or TerrainKind.Barren && TileRoll(q, r, 12) < 0.013f) return TerrainFeature.Yardang; // wind-carved where Danxia's beds didn't take
             if (cell.Elevation <= 2 && TileRoll(q, r, 7) < 0.05f)
                 return TileRoll(q, r, 8) < 0.5f ? TerrainFeature.PinkSaltLake : TerrainFeature.SaltLake;
             return TerrainFeature.None;
