@@ -73,7 +73,7 @@ Steam 规定商店页以"即将推出"状态公开满 **2 周**才能发售；�
 | ☐ | 内容问卷 + **AI 生成内容披露** | 模型、立绘、音乐（Suno）、配音和旁白都要如实写；清单在 `docs/ai-assets.md` |
 | ☐ | 价格（含各地区）和首发折扣 | 见第三节 |
 | ☑ | 公司名 **Hang Yin**、首发**带 Mac 版** | 2026-12-28 定；Unity 已改，旧存档自动搬 |
-| ☐ | Mac 公证 | 首发带 Mac，**必须做**：Apple Developer Program → Developer ID 证书 → `tools/mac/notarize.sh`（`steamworks-setup.md` 第 5 节） |
+| ☑ | Mac 公证 | 2026-12-28 跑通：Developer ID 证书已装，试打的包公证通过（Accepted）。正式包用 `tools/mac/build_notarized.sh` 或菜单 Build → Mac, signed and notarized |
 
 ### 商店页素材（交商店页审核前必须有）
 
