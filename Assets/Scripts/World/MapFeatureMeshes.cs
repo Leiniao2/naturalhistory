@@ -92,11 +92,17 @@ namespace NaturalHistory.World
             }
 
             float EdgeDistance(int e, Vector2 p) => site.Apothem - Vector2.Dot(p, normals[e]);
+            // The climb from an open edge back to full height happens over just this share of the
+            // apothem, right next to that edge, instead of the whole radius: a mountain then reads as
+            // a tall body with a narrow foot ring round it, not a plateau that only tips over right at
+            // the rim (and so, with EdgeHeight's own small MountainFootShare, its foot ring ends up
+            // level with the ground it meets instead of standing above it).
+            const float footBand = 0.4f;
             float Mask(Vector2 p)
             {
                 float m = 1f;
                 for (int e = 0; e < 6; e++)
-                    if (!site.Joined[e]) m *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(EdgeDistance(e, p) / site.Apothem));
+                    if (!site.Joined[e]) m *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(EdgeDistance(e, p) / (site.Apothem * footBand)));
                 if (site.Saddle) m *= Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.05f, 1f, p.magnitude / site.Apothem)); // (1 all along the edges)
                 if (m >= 1f) return 1f;
                 // The foot ends along an irregular line (map-wide noise, so neighbours agree) rather

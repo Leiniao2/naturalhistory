@@ -1410,9 +1410,11 @@ namespace NaturalHistory.World
             && Mathf.Abs(a.Elevation - b.Elevation) >= LandCliffLevels;
 
         // Where two land tiles meet, the edge halfway between their heights; but a mountain's foot is
-        // eased: the edge sits nearer the lower tile, so the climb to the peak starts on the mountain
-        // tile itself instead of making a wall at the border (both tiles compute the same value)
-        private const float MountainFootShare = 0.4f;
+        // eased: the edge sits almost at the lower tile's own height, so its whole climb to the peak
+        // happens on the mountain tile itself instead of making a wall at the border (both tiles
+        // compute the same value). Low, so a mountain's foot ring reads as the ground around it, not
+        // a terrace standing above it.
+        private const float MountainFootShare = 0.08f;
 
         private static float EdgeHeight(HexCell a, HexCell b)
         {
