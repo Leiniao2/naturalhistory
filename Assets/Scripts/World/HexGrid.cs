@@ -72,7 +72,7 @@ namespace NaturalHistory.World
         private const float TileRadius = 0.985f; // tile size relative to cellSize; the rest is a thin groove between tiles
         private const float TileBevel  = 0.06f;  // width of each tile's rounded top edge, relative to cellSize
         private const float TileBlendWidth = 0.35f; // how far terrain fades into its neighbour from each edge, relative to cellSize
-        private const int   CliffElevation = 7;      // coastal land this high (hills, mountains) meets the water in a cliff
+        private const int   CliffElevation = 5;      // coastal land this high (hills, mountains) meets the water in a cliff
         private const float ShoreLip       = 0.008f; // lower coasts slope down to just this far above the water they meet: a beach, no step
         private const float TileSolid  = 0.6f;   // flat middle of a land tile, relative to its radius; the rest slopes to meet the neighbours
 
