@@ -2581,20 +2581,20 @@
 
 .setup-realm {
     width: 24%; /* four a row */
-    height: 64px;
+    height: 56px;
 }
 
 .setup-realm .band {
     width: 26px;
-    height: 40px;
+    height: 34px;
 }
 
 .setup-realm-name  { font-size: 19px; }
 .setup-realm-taken { font-size: 15px; }
 
-/* the cards take the room all their rows need, none cut off; the realm's abilities follow
-   right under them and fill the rest, so no empty gap before the buttons */
-.setup-realms { flex-grow: 0; flex-shrink: 0; }
+/* the cards take the room their rows need, up to setup-realms' cap (then its own slider); the
+   realm's abilities follow right under them and fill the rest, so they're never the ones cut off */
+.setup-realms { flex-grow: 0; flex-shrink: 0; max-height: 220px; }
 .setup-realm-details { max-height: none; flex-grow: 1; flex-shrink: 1; min-height: 0; margin-top: 20px; }
 .setup-realm-description { font-size: 19px; }
 .setup-realm-abilities   { font-size: 18px; margin-top: 8px; }
