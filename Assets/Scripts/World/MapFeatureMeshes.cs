@@ -32,6 +32,8 @@ namespace NaturalHistory.World
             public bool Green;          // grassy foot (and, once there are trees, conifers) on the lower slopes
             public float Lush;          // 0..1: warm, wet mountains cloaked in forest this far up
             public Core.GeologicalAge Period; // which trees grow up mountains (MountainTree): none before the Permian
+            public float Height;        // Over MassifHeight: a hill is a low swell of the same kind of surface (1: a full massif)
+            public bool Hill;           // grassy rolling ground with rock showing on the steeper slopes: no snow, no trees
             public bool Table;          // a mesa: a flat top at one height, sheer banded walls down to the ground
             public float TableTop;      // a mesa's top, world height: the same for every tile of one table, so they meet without a step
             public bool Saddle;         // a volcano's tile: the range comes in over the joined edges and sinks toward the middle, where the cone rises
@@ -79,7 +81,7 @@ namespace NaturalHistory.World
             // finest relief octave (HexGrid.MountainRelief, ~1/25 tile), so gullies and crests stay sharp
             const int n = 48;
             var b = new Builder();
-            float maxH = MassifHeight * size;
+            float maxH = MassifHeight * size * site.Height;
             var corners = new Vector2[6];
             var normals = new Vector2[6];
             for (int i = 0; i < 6; i++)
@@ -146,6 +148,15 @@ namespace NaturalHistory.World
             {
                 bare = 1f;
                 float rel = c.y - site.GroundAt(at);
+                if (site.Hill)
+                {
+                    float hd = site.Detail(at);
+                    float turf = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.62f, 0.8f, up)); // steep ground shows rock
+                    var rockHere = Color.Lerp(Rock, RockDark, hd) * Local(at).rock * Mathf.Lerp(0.74f, 1.05f, up);
+                    var turfHere = Color.Lerp(Foothill, Foothill * 1.25f, Mathf.Clamp01(rel / maxH)) * (0.94f + 0.12f * hd);
+                    bare = 1f - turf;
+                    return Color.Lerp(rockHere, turfHere, turf);
+                }
                 var (snow, rockTint) = Local(at);
                 // variation follows smooth map-wide noise, never a random value per triangle
                 float detail = site.Detail(at);
