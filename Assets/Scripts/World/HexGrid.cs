@@ -410,7 +410,7 @@ namespace NaturalHistory.World
                 SetGroundLook(cell, noiseOffset);
                 cell.SetPlants();
 
-                Mesh mesh   = null, saddle = null;
+                Mesh mesh   = null, saddle = null, hill = null;
                 bool unique = false;
                 hexStand    = false;
                 switch (cell.Feature)
@@ -466,6 +466,11 @@ namespace NaturalHistory.World
                     case TerrainFeature.Oasis:           mesh = Pick(oases);     others++;  break;
                     default:
                         if (cell.IsMountain) { mesh = Track(CreateMountainFor(cell, r, rng, age)); unique = true; mountains++; }
+                        else if (IsHillTile(cell))
+                        {
+                            hill = Track(CreateMountainFor(cell, r, rng, age, hill: true)); // the rolling swell
+                            mesh = Ground(cell); // plants and props stand on it (lifted below)
+                        }
                         else if (cell.Terrain.kind == TerrainKind.SaltWater && CliffEdge(cell, out var toCliff) && rng.NextDouble() < 0.3)
                         {
                             mesh = Track(MapFeatureMeshes.CreateSeaStacks(rng, cellSize, toCliff, cellSize * 0.8660254f));
@@ -475,7 +480,7 @@ namespace NaturalHistory.World
                         else if (rng.NextDouble() < 0.75) mesh = Detail(cell.Terrain.kind);
                         break;
                 }
-                if (mesh == null) continue;
+                if (mesh == null && hill == null) continue;
 
                 // Pooled meshes get a random size, height and mirror image so neighbours never match
                 float s   = unique || hexStand ? 1f : R(0.85f, 1.08f); // hex-filling stands keep their footprint so edges meet
@@ -486,6 +491,17 @@ namespace NaturalHistory.World
                 // Mountains and volcanoes are built to fit this tile's slopes and its neighbours'
                 // ridges, so they keep their orientation and colour (it varies inside the mesh)
                 if (unique) { yaw = 0f; tint = Color.white; }
+                if (hill != null) // a hill: the swell, with its plants and props on top of it
+                {
+                    AddFeatureObject(cell, hill, 0f, Vector3.one, Color.white);
+                    if (mesh != null)
+                    {
+                        var propsOnHill = AddFeatureObject(cell, mesh, yaw, scale, tint);
+                        propsOnHill.transform.localPosition += Vector3.up * HillLift(cell);
+                        MarkPlantProp(cell, propsOnHill, under: false);
+                    }
+                    continue;
+                }
                 var feature = AddFeatureObject(cell, mesh, yaw, scale, tint);
                 if (saddle != null) AddFeatureObject(cell, saddle, 0f, Vector3.one, Color.white);
                 if (!unique) MarkPlantProp(cell, feature, under: false); // plants, reefs, details (a habitat grove may stand in for them)
@@ -506,7 +522,7 @@ namespace NaturalHistory.World
         // edge. Trees only where the land around is green and the period has upland trees.
         // saddle: for a volcano's tile, only the range coming in from the mountains and volcanoes beside
         // it, up to the foot of its cone (null if none is joined to it)
-        private Mesh CreateMountainFor(HexCell cell, int row, System.Random rng, GeologicalAge age, bool saddle = false)
+        private Mesh CreateMountainFor(HexCell cell, int row, System.Random rng, GeologicalAge age, bool saddle = false, bool hill = false)
         {
             var (_, _, _, green) = Surroundings(cell);
             bool icy  = cell.Terrain.kind == TerrainKind.IceSheet;
@@ -527,6 +543,8 @@ namespace NaturalHistory.World
                 Table    = cell.Feature == TerrainFeature.Mesa,
                 TableTop = cell.Feature == TerrainFeature.Mesa ? MesaTop(cell) : 0f,
                 GroundAt = p => LocalGround(cell, p),
+                Hill     = hill,
+                Height   = hill ? HillShare : 1f,
             };
             var origin = cell.Coordinates.ToWorldPosition(cellSize);
             site.Relief = p => MountainRelief(new Vector2(origin.x + p.x, origin.z + p.y));
@@ -536,7 +554,7 @@ namespace NaturalHistory.World
             for (int e = 0; e < 6; e++)
             {
                 var n = neighbors[e];
-                site.Joined[e]   = InSameMassif(cell, n);
+                site.Joined[e]   = hill ? IsHillTile(n) : InSameMassif(cell, n);
                 site.EdgeRock[e] = site.Joined[e] ? (site.Rock + MountainRock(n)) * 0.5f : site.Rock;
                 site.EdgeSnow[e] = site.Joined[e] ? (site.Snow + MountainSnow(n)) * 0.5f : site.Snow;
             }
@@ -587,6 +605,20 @@ namespace NaturalHistory.World
 
         // Neighbouring mountains are one massif; a volcano joins the range too (its tile carries the
         // range up to the foot of its cone, CreateMountainFor saddle), and so do volcanoes side by side.
+        // Hills are low swells of the same surface as the mountains, a fifth of their height
+        private const float HillShare = 0.2f;
+
+        // A plain hill tile (not a mountain, nor one with a landform of its own) gets a swell of its own
+        private static bool IsHillTile(HexCell c) =>
+            c != null && c.Terrain != null && !c.IsWater && !c.IsMountain && c.Terrain.kind == TerrainKind.Hill && c.Feature == TerrainFeature.None;
+
+        // How far a hill's swell stands above its tile's top face at the middle
+        private float HillLift(HexCell cell)
+        {
+            var origin = cell.Coordinates.ToWorldPosition(cellSize);
+            return MapFeatureMeshes.MassifHeight * cellSize * HillShare * (0.22f + 0.78f * MountainRelief(new Vector2(origin.x, origin.z)));
+        }
+
         private static bool InSameMassif(HexCell a, HexCell b) =>
             b != null && a.IsMountain && b.IsMountain
             && (a.Feature == TerrainFeature.Mesa) == (b.Feature == TerrainFeature.Mesa); // a mesa's table ends in its own cliff
@@ -1560,7 +1592,7 @@ namespace NaturalHistory.World
                 here = best;
             }
             float ground = here.SurfaceHeight + LocalGround(here, p);
-            if (slopes && here.IsMountain && MountainTop(here, p) is var top && !float.IsNaN(top)) ground = Mathf.Max(ground, top);
+            if (slopes && (here.IsMountain || IsHillTile(here)) && MountainTop(here, p) is var top && !float.IsNaN(top)) ground = Mathf.Max(ground, top);
             return y + ground;
         }
 
