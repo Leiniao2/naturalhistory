@@ -1089,7 +1089,7 @@ namespace NaturalHistory.World
         static void AddCoinChains(Builder b, System.Random rng, Vector3 root, float s, Color c)
         {
             Bead(b, root + Vector3.up * 0.008f * s, new Vector3(0.05f, 0.025f, 0.05f) * s, Color.Lerp(c, Lime, 0.5f) * 0.65f, Vector3.up, 1); // holdfast
-            int chains = rng.Next(5, 8);
+            int chains = fineDetail ? rng.Next(7, 11) : rng.Next(5, 8);
             float spin = Range(rng, 0f, Mathf.PI * 2f);
             for (int i = 0; i < chains; i++)
             {
@@ -1097,8 +1097,9 @@ namespace NaturalHistory.World
                 var outward = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
                 var dir = (Vector3.up + outward * Range(rng, 0.2f, 1f)).normalized;
                 var across = Quaternion.AngleAxis(Range(rng, -60f, 60f), dir) * Vector3.Cross(Vector3.up, outward);
-                int budget = rng.Next(8, 13);
-                AddCoinChain(b, rng, root + Vector3.up * 0.01f * s, dir, across, s * Range(rng, 0.035f, 0.05f), 0, ref budget, c);
+                int budget = fineDetail ? rng.Next(11, 16) : rng.Next(8, 13);
+                float r0 = fineDetail ? Range(rng, 0.022f, 0.035f) : Range(rng, 0.035f, 0.05f);
+                AddCoinChain(b, rng, root + Vector3.up * 0.01f * s, dir, across, s * r0, 0, ref budget, c);
             }
         }
 

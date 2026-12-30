@@ -466,7 +466,7 @@ namespace NaturalHistory.World
 
         static void AddCoinChain(Builder b, System.Random rng, Vector3 at, Vector3 dir, Vector3 across, float r, int k, ref int budget, Color c)
         {
-            for (; budget > 0 && k < 9; k++)
+            for (; budget > 0 && k < (fineDetail ? 13 : 9); k++)
             {
                 budget--;
                 var face = Color.Lerp(Color.Lerp(c, Lime, 0.4f), c * 1.06f, Mathf.Clamp01(k / 3f)) * Range(rng, 0.93f, 1.06f);
