@@ -241,9 +241,9 @@ namespace NaturalHistory.World
 
         // `from`: the tile it would be coming from (the group's own tile for a single step; the
         // search's current tile for a longer way, MoveRange). On the surface a cliff or a waterfall
-        // stops anything afoot, either way up: on from the sea, or over a river's fall (CrossesCliff);
-        // bare land has no cliffs. The ways past are under it, over it in the sky, flying, or with
-        // Climbing (either way) or, going down only, gliding (Niches.IsGlider).
+        // stops anything afoot, either way up: on from the sea, over a river's fall, or between land
+        // tiles five levels or more apart (CrossesCliff). The ways past are under it, over it in
+        // the sky, flying, or with Climbing (either way) or, going down only, gliding (Niches.IsGlider).
         public bool CanEnter(HexCell from, HexCell cell) =>
             Layer == MapLayer.Sky ? cell?.Terrain != null && (cell == Cell || !Niches.WindBorne(Definition)) // an insect up there is only blown about
             : (CanEnter(Definition, Style, cell, Owner) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under) && !Bioworks.DugUnder(cell))
@@ -264,13 +264,14 @@ namespace NaturalHistory.World
 
         // Whether there is a sheer drop between these two neighbouring surface tiles, climbing or
         // no: the open sea meeting high land (PhenomenaUtil.CliffElevation, no beach there) or a
-        // river's waterfall (HexGrid.FallLevels, IsFallStep). Land on land has none, however
-        // far apart in height.
+        // river's waterfall (HexGrid.FallLevels, IsFallStep), or land on land that far apart
+        // (HexGrid.LandCliffLevels, IsLandCliff). Gentler steps between land tiles are no cliff.
         private static bool CliffBetween(HexCell a, HexCell b)
         {
             if (a?.Terrain == null || b?.Terrain == null || a.Elevation == b.Elevation) return false;
             var (lo, hi) = a.Elevation < b.Elevation ? (a, b) : (b, a);
             if (lo.Terrain.IsWater && !hi.Terrain.IsWater && hi.Elevation >= PhenomenaUtil.CliffElevation) return true;
+            if (HexGrid.IsLandCliff(a, b)) return true; // land five levels or more apart (drawn as a rock face)
             return HexGrid.Instance != null && HexGrid.Instance.IsFallStep(a, b);
         }
 

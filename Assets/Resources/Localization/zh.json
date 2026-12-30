@@ -48905,8 +48905,8 @@
    "v": "俯瞰周边的土地：地图上多了一片新区域"
   },
   {
-   "k": "Climbs or descends a sheer sea cliff or a waterfall that stops every other animal afoot, either way up; fliers pass them anyway, and a glider manages the same drop, but only going down.",
-   "v": "能爬上或爬下挡住其他所有步行动物的陡峭海崖或瀑布，上下皆可；会飞的动物本来就不受阻，滑翔动物也能通过同样的落差，但只能往下。"
+   "k": "Climbs or descends a sheer cliff (on the coast or between high and low land) or a waterfall that stops every other animal afoot, either way up; fliers pass them anyway, and a glider manages the same drop, but only going down.",
+   "v": "能爬上或爬下挡住其他所有步行动物的陡峭悬崖（海岸边的，或高地与低地之间的）或瀑布，上下皆可；会飞的动物本来就不受阻，滑翔动物也能通过同样的落差，但只能往下。"
   },
   {
    "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
