@@ -103,11 +103,12 @@ namespace NaturalHistory.World
         // Corner i points 60i degrees clockwise from +Z; edge e faces 60e + 30 (between corners e
         // and e+1). joined[e] = the edge reaches the full cell boundary (cellRadius) with no wall
         // and no rim darkening, so the ground runs straight into that neighbour. cliff[e] = the edge
-        // drops to the sea: its wall becomes a broken rock face (see AddCliff) instead of a flat side.
+        // drops to the sea (or, with cliffFloor[e], down to a lower tile's top): its wall becomes a
+        // broken rock face (see AddCliff) instead of a flat side.
         // flush[e] = the edge reaches the cell boundary, undarkened, as a joined one does, but keeps
         // its wall (an ice coast, continued by its shelf over the sea: HexGrid.IceMargin).
         public static Mesh CreateSloped(float tileRadius, float cellRadius, float height, float solid,
-                                        float[] cornerHeights, float[] edgeHeights, bool[] joined, bool[] cliff = null, bool[] flush = null)
+                                        float[] cornerHeights, float[] edgeHeights, bool[] joined, bool[] cliff = null, bool[] flush = null, float[] cliffFloor = null)
         {
             bool Full(int e) => joined[e] || (flush != null && flush[e]);
             var mesh = new Mesh { name = "HexTileSloped" };
@@ -170,7 +171,7 @@ namespace NaturalHistory.World
             for (int e = 0; e < 6; e++)
             {
                 if (joined[e]) continue;
-                if (cliff != null && cliff[e]) { AddCliff(verts, uvs, tris, rim, e, dirs, tileRadius, Uv); continue; }
+                if (cliff != null && cliff[e]) { AddCliff(verts, uvs, tris, rim, e, dirs, tileRadius, Uv, cliffFloor != null ? cliffFloor[e] : 0f); continue; }
                 int b = verts.Count;
                 for (int s = 0; s < 3; s++)
                 {
@@ -196,7 +197,7 @@ namespace NaturalHistory.World
             return mesh;
         }
 
-        // Sea cliff along edge e, shaped like a real rocky coast:
+        // Sea cliff (or land cliff, standing on `floor`) along edge e, shaped like a real rocky coast:
         //  - in plan it isn't the straight hex edge: headlands bulge out over the sea between coves,
         //    with a flat cap of clifftop joining them to the tile top
         //  - in profile: a near-vertical face of bedded rock with small ledges, a wave-cut notch
@@ -205,7 +206,7 @@ namespace NaturalHistory.World
         // edges without gaps. Every facet has its own vertices (faceted rock); the shape is seeded
         // from the edge's heights, so cached meshes repeat it exactly.
         static void AddCliff(List<Vector3> verts, List<Vector2> uvs, List<int> tris, Vector3[] rim, int e, Vector3[] dirs,
-                             float tileRadius, System.Func<Vector3, float, Vector2> uv)
+                             float tileRadius, System.Func<Vector3, float, Vector2> uv, float floor = 0f)
         {
             const int cols = 10;
             var a = rim[2 * e]; var m = rim[2 * e + 1]; var c = rim[(2 * e + 2) % 12];
@@ -247,11 +248,13 @@ namespace NaturalHistory.World
                 float plan  = Bulge(t);
                 for (int r = 0; r < nRows; r++)
                 {
-                    float y = heightsAt[r] >= 0f ? Mathf.Min(heightsAt[r], top.y * 0.3f) : top.y * rows[r].f;
-                    if (r > 0 && heightsAt[r] < 0f) y += R(-0.03f, 0.03f) * top.y;
+                    // (`floor`: the foot stands on the lower tile's top rather than at the waterline)
+                    float rise = top.y - floor;
+                    float y = floor + (heightsAt[r] >= 0f ? Mathf.Min(heightsAt[r], rise * 0.3f) : rise * rows[r].f);
+                    if (r > 0 && heightsAt[r] < 0f) y += R(-0.03f, 0.03f) * rise;
                     float o = plan + taper * (rows[r].o * tileRadius / 0.985f + (r > 0 ? R(-0.012f, 0.012f) : 0f));
                     if (r == 0) y -= 0.15f * plan; // headland caps dip slightly seaward
-                    grid[k, r] = new Vector3(top.x, Mathf.Max(0f, y), top.z) + outward * o;
+                    grid[k, r] = new Vector3(top.x, Mathf.Max(floor, y), top.z) + outward * o;
                 }
             }
 

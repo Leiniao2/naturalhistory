@@ -1318,6 +1318,15 @@ namespace NaturalHistory.World
         // The tiles then meet in a step instead of sloping into each other (UpdateCellMeshes).
         public bool IsFallStep(HexCell a, HexCell b) => Falls(a, b) || Falls(b, a);
 
+        // Two neighbouring land tiles this many levels apart meet in a cliff, drawn like a sea cliff
+        // (the rock face on the higher tile, down to the lower one); the slope between them is cut.
+        // (Only how it looks: it doesn't stop anyone moving.)
+        public const int LandCliffLevels = 5;
+
+        public static bool IsLandCliff(HexCell a, HexCell b) =>
+            a?.Terrain != null && b?.Terrain != null && !a.IsWater && !b.IsWater
+            && Mathf.Abs(a.Elevation - b.Elevation) >= LandCliffLevels;
+
         private bool Falls(HexCell from, HexCell to)
         {
             if (from.RiverOut < 0 || from.Elevation - to.Elevation < FallLevels) return false;
@@ -1361,6 +1370,7 @@ namespace NaturalHistory.World
             var edges   = new float[6];
             var joined  = new bool[6];
             var cliff   = new bool[6];
+            var cliffFloor = new float[6]; // where each cliff's foot stands: 0 at the sea, the lower tile's top on land
             var flush   = new bool[6];
             var key     = new System.Text.StringBuilder();
             for (int r = 0; r < height; r++)
@@ -1394,7 +1404,7 @@ namespace NaturalHistory.World
                     bool Water(HexCell c) => c != null && c.Terrain != null && c.IsWater;
                     bool Sea(HexCell c)   => Water(c) && c.Terrain.kind == TerrainKind.SaltWater;
                     bool Low(HexCell c)   => c.Elevation < CliffElevation;
-                    bool Step(HexCell c)  => Land(c) && IsFallStep(cell, c); // a waterfall drops here: a step, not a slope
+                    bool Step(HexCell c)  => Land(c) && (IsFallStep(cell, c) || IsLandCliff(cell, c)); // a waterfall or a land cliff drops here: a step, not a slope
                     // Coasts: low land slopes down to a beach at the water's edge; highland ends in
                     // a cliff. Rim heights depend only on the cells sharing each edge / corner, so
                     // neighbouring land tiles still agree on them.
@@ -1402,6 +1412,12 @@ namespace NaturalHistory.World
                     {
                         bool shore = Water(n[e]);
                         cliff[e]  = Sea(n[e]) && !Low(cell); // only the open sea cuts cliffs; lake shores slope down
+                        cliffFloor[e] = 0f;
+                        if (Land(n[e]) && IsLandCliff(cell, n[e]) && cell.Elevation > n[e].Elevation) // the higher side of a land cliff is its rock face
+                        {
+                            cliff[e] = true;
+                            cliffFloor[e] = n[e].SurfaceHeight;
+                        }
                         edges[e]  = Step(n[e]) ? h : Land(n[e]) ? (h + n[e].SurfaceHeight) * 0.5f : shore && !cliff[e] && !(IsIce(cell) && Sea(n[e])) ? n[e].SurfaceHeight + ShoreLip : h;
                         joined[e] = cell.IsMountain && Land(n[e]) && n[e].IsMountain && !Step(n[e]);
                         // an ice sheet is one surface (no groove between its tiles, nor where it meets other
@@ -1438,12 +1454,13 @@ namespace NaturalHistory.World
                         rim[2 * i + 1] = edges[i];
                         key.Append(',').Append(Mathf.RoundToInt(corners[i] * 10000f))
                            .Append(',').Append(Mathf.RoundToInt(edges[i] * 10000f)).Append(joined[i] ? 'j' : cliff[i] ? 'c' : flush[i] ? 'f' : '-');
+                        if (cliff[i] && cliffFloor[i] > 0f) key.Append(Mathf.RoundToInt(cliffFloor[i] * 10000f));
                     }
                     cell.SetRimHeights(rim);
                     string landKey = key.ToString();
                     if (!meshCache.TryGetValue(landKey, out mesh))
                     {
-                        mesh = HexMeshGenerator.CreateSloped(cellSize * TileRadius, cellSize, h, TileSolid, corners, edges, joined, cliff, flush);
+                        mesh = HexMeshGenerator.CreateSloped(cellSize * TileRadius, cellSize, h, TileSolid, corners, edges, joined, cliff, flush, cliffFloor);
                         mesh.hideFlags = HideFlags.DontSave;
                         meshCache[landKey] = mesh;
                     }
