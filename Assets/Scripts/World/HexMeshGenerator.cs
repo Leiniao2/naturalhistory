@@ -223,8 +223,12 @@ namespace NaturalHistory.World
             // Plan: one or two headlands along the edge, nothing at the corners
             float c1 = R(0.2f, 0.45f), c2 = R(0.55f, 0.8f), w1 = R(0.1f, 0.2f), w2 = R(0.1f, 0.2f);
             float h1 = R(0.03f, 0.15f) * tileRadius, h2 = rng.NextDouble() < 0.6 ? R(0.02f, 0.11f) * tileRadius : 0f;
+            // A sub-1 exponent here would rise almost vertically right next to a corner (Arch(t)
+            // behaves like t there, and t^0.7 shoots up far faster than t does), reading as one
+            // oversized flat triangular spike jutting out next to every tile corner; >1 instead
+            // eases in with zero slope at the corner, so the first columns stay small and gradual
             float Bulge(float t) =>
-                Mathf.Pow(Arch(t), 0.7f) * (0.02f * tileRadius
+                Mathf.Pow(Arch(t), 1.6f) * (0.02f * tileRadius
                 + h1 * Mathf.Exp(-Mathf.Pow((t - c1) / w1, 2f)) + h2 * Mathf.Exp(-Mathf.Pow((t - c2) / w2, 2f)));
 
             // Which of the three builds this particular rock face has: its headland bulge stays the
@@ -264,7 +268,10 @@ namespace NaturalHistory.World
                 float t   = k / (float)cols;
                 var top   = t < 0.5f ? Vector3.Lerp(a, m, t * 2f) : Vector3.Lerp(m, c, t * 2f - 1f);
                 capEdge[k] = top;
-                float taper = Mathf.Sqrt(Arch(t)); // 0 at the corners
+                // Same reasoning as Bulge's exponent: a sqrt (effectively Arch(t)^0.5) rises almost
+                // vertically right at a corner instead of easing in, which is what made the ledge
+                // offsets and relief spike into a big flat triangle there
+                float taper = Mathf.Pow(Arch(t), 1.4f); // 0 at the corners, easing in smoothly
                 float plan  = Bulge(t);
                 for (int r = 0; r < nRows; r++)
                 {
