@@ -228,13 +228,14 @@ namespace NaturalHistory.World
                 + h1 * Mathf.Exp(-Mathf.Pow((t - c1) / w1, 2f)) + h2 * Mathf.Exp(-Mathf.Pow((t - c2) / w2, 2f)));
 
             // Which of the three builds this particular rock face has: its headland bulge stays the
-            // same width top to bottom (straight), widens going down (its own talus apron flaring
-            // the base), or widens going up (an overhang)
+            // same width top to bottom (straight), widens going down (its own wide talus apron
+            // flaring the base), or widens going up (a wide overhang) — wide enough to actually read
+            // as a different build at a glance, not just a subtle lean
             int variant = rng.Next(3);
             float RowWidth(float f) => variant switch
             {
-                1 => Mathf.Lerp(1f, 1.9f, 1f - f), // f: 1 at the clifftop, 0 at the foot
-                2 => Mathf.Lerp(1f, 1.6f, f),
+                1 => Mathf.Lerp(1f, 2.6f, 1f - f), // f: 1 at the clifftop, 0 at the foot
+                2 => Mathf.Lerp(1f, 2.2f, f),
                 _ => 1f,
             };
 
@@ -261,21 +262,29 @@ namespace NaturalHistory.World
                 capEdge[k] = top;
                 float taper = Mathf.Sqrt(Arch(t)); // 0 at the corners
                 float plan  = Bulge(t);
-                // A broad low-frequency wobble along the face, the same kind of noise used for real
-                // rock elsewhere (CreateWhiteCliffs' flutes) instead of a flat random jitter
-                float wobble = 0.05f * tileRadius * (Mathf.PerlinNoise(noiseSeed + t * 2.5f, 0.3f) - 0.5f);
                 for (int r = 0; r < nRows; r++)
                 {
                     float f = rows[r].f;
                     // (`floor`: the foot stands on the lower tile's top rather than at the waterline)
                     float rise = top.y - floor;
                     float y = floor + (heightsAt[r] >= 0f ? Mathf.Min(heightsAt[r], rise * 0.3f) : rise * f);
-                    // A finer flute on top of the wobble: bedding and ledges break up each row differently
-                    float flute = 0.09f * rise * (Mathf.PerlinNoise(noiseSeed * 1.7f + t * 9f, r * 0.6f) - 0.5f);
-                    if (r > 0 && heightsAt[r] < 0f) y += flute * 0.3f;
+                    if (r == 0)
+                    {
+                        // The clifftop cap keeps the plan bulge exactly, with no extra relief, so it
+                        // still closes flush against the tile's own flat top with no sliver gaps
+                        y -= 0.15f * plan; // headland caps dip slightly seaward
+                        grid[k, 0] = new Vector3(top.x, Mathf.Max(floor, y), top.z) + outward * plan;
+                        continue;
+                    }
+                    // Real rock relief — dents and bumps across the face and down it, coarse enough
+                    // to read at a glance (two octaves of noise, as CreateWhiteCliffs' flutes use,
+                    // not a flat random jitter), tapering to nothing at the hex corners so the wall
+                    // still meets its neighbours there
+                    float relief = 0.22f * rise * (Mathf.PerlinNoise(noiseSeed + t * 3.2f, noiseSeed * 3f + f * 4f) - 0.5f)
+                                 + 0.10f * rise * (Mathf.PerlinNoise(noiseSeed * 2.6f + t * 8f, f * 9f) - 0.5f);
+                    if (heightsAt[r] < 0f) y += taper * relief * 0.4f;
                     float width = RowWidth(f);
-                    float o = plan * width + taper * (rows[r].o * tileRadius / 0.985f * width + wobble + (r > 0 ? flute * tileRadius * 0.04f : 0f));
-                    if (r == 0) y -= 0.15f * plan; // headland caps dip slightly seaward
+                    float o = plan * width + taper * (rows[r].o * tileRadius / 0.985f * width + relief);
                     grid[k, r] = new Vector3(top.x, Mathf.Max(floor, y), top.z) + outward * o;
                 }
             }

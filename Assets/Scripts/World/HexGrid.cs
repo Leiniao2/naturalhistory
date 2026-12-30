@@ -72,7 +72,7 @@ namespace NaturalHistory.World
         private const float TileRadius = 0.985f; // tile size relative to cellSize; the rest is a thin groove between tiles
         private const float TileBevel  = 0.06f;  // width of each tile's rounded top edge, relative to cellSize
         private const float TileBlendWidth = 0.35f; // how far terrain fades into its neighbour from each edge, relative to cellSize
-        private const int   CliffElevation = 5;      // coastal land this high (hills, mountains) meets the water in a cliff
+        private const int   CliffElevation = 7;      // coastal land this high (hills, mountains) meets the water in a cliff
         private const float ShoreLip       = 0.008f; // lower coasts slope down to just this far above the water they meet: a beach, no step
         private const float TileSolid  = 0.6f;   // flat middle of a land tile, relative to its radius; the rest slopes to meet the neighbours
 
@@ -1030,28 +1030,26 @@ namespace NaturalHistory.World
             // a geothermal field's ground: pale, mineral-crusted and stained a little ochre
             if (cell.Feature == TerrainFeature.Geothermal) { ground = null; recolor = Paint(new Color(0.7f, 0.65f, 0.52f), 0.45f); }
 
-            // Cliff faces get the texture of their rock; it carries its own colour, so the tint
-            // only warms or cools it slightly
+            // The rock face's texture still comes from climate (sandstone in dry country, basalt by
+            // volcanoes, chalk and limestone on some mild coasts, granite elsewhere) for its pattern
+            // of bedding and ledges, but its actual tint is just the ground colour it meets, so it
+            // never reads as an unrelated colour dropped in from nowhere: the lower tile it drops to
+            // at the foot for a land cliff, or its own ground on top where the foot is open sea or a
+            // lake (white cliffs keep their own chalk tint regardless)
             string cliffTex = cliff == Sandstone ? "CliffSandstone" : cliff == Basalt ? "CliffBasalt" : cliff == Chalk ? "CliffChalk"
                             : cliff == Limestone ? "CliffLimestone" : "CliffGranite";
             var cliffSurface = Surface(cliffTex);
-            if (cliffSurface != null) cliff = Color.Lerp(Color.white, cliff, 0.15f);
-
-            // A bare rock face shouldn't read as a colour dropped in from nowhere: warm or cool its
-            // tint a little toward what it actually stands between — this tile's own ground on top,
-            // and, where it is a cliff, the lower ground it drops to at the foot (sea or land cliff)
-            var top = recolor.w > 0f ? new Color(recolor.x, recolor.y, recolor.z) : cell.Terrain.color;
-            cliff = Color.Lerp(cliff, top, 0.12f);
-            Color footSum = Color.black; int feet = 0;
-            foreach (var n in GetNeighbors(cell))
+            if (cell.Feature != TerrainFeature.WhiteCliffs)
             {
-                if (n?.Terrain == null) continue;
-                bool seaCliff  = n.IsWater && cell.Elevation >= CliffElevation;
-                bool landCliff = !n.IsWater && IsLandCliff(cell, n) && cell.Elevation > n.Elevation;
-                if (!seaCliff && !landCliff) continue;
-                footSum += n.Terrain.color; feet++;
+                Color? foot = null;
+                foreach (var n in GetNeighbors(cell))
+                {
+                    if (n?.Terrain == null || n.IsWater || !IsLandCliff(cell, n) || cell.Elevation <= n.Elevation) continue;
+                    foot = n.Terrain.color;
+                    break;
+                }
+                cliff = foot ?? (recolor.w > 0f ? new Color(recolor.x, recolor.y, recolor.z) : cell.Terrain.color);
             }
-            if (feet > 0) cliff = Color.Lerp(cliff, footSum / feet, 0.2f);
 
             cell.SetGroundLook(recolor, cliff, shore, flood);
             cell.SetSurface(ground, cliffSurface);
@@ -1337,7 +1335,7 @@ namespace NaturalHistory.World
         // Two neighbouring land tiles this many levels apart meet in a cliff, drawn like a sea cliff
         // (the rock face on the higher tile, down to the lower one); the slope between them is cut.
         // (Only how it looks: it doesn't stop anyone moving.)
-        public const int LandCliffLevels = 5;
+        public const int LandCliffLevels = 7;
 
         public static bool IsLandCliff(HexCell a, HexCell b) =>
             a?.Terrain != null && b?.Terrain != null && !a.IsWater && !b.IsWater
