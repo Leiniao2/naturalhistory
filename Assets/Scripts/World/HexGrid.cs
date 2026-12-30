@@ -430,9 +430,12 @@ namespace NaturalHistory.World
                         break;
                     case TerrainFeature.Mesa:    // a table mountain: a mountain tile built flat-topped (CreateMountainFor)
                         mesh = Track(CreateMountainFor(cell, r, rng, age)); unique = true; mountains++; break;
-                    case TerrainFeature.Canyon:  // cut along the tile's river, so its water joins the neighbours' rivers
+                    case TerrainFeature.Canyon:  // cut along the tile's river, so its water joins the neighbours' rivers;
+                                                 // with no river, a dry gorge toward the high ground that pinched it (CanyonAxis)
+                        int canyonAxis = cell.HasRiver ? -1 : CanyonAxis(cell, EdgeNeighbors(cell));
                         mesh = Track(MapFeatureMeshes.CreateCanyon(rng, cellSize, p => LocalGround(cell, p), RiverCenterlines(cell),
-                                                                   cell.HasRiver ? RiverWidth(cell.RiverFlow, RiverStyle(cell.RiverSystem).Item1) : 0f));
+                                                                   cell.HasRiver ? RiverWidth(cell.RiverFlow, RiverStyle(cell.RiverSystem).Item1) : 0f,
+                                                                   canyonAxis >= 0 ? canyonAxis : (int?)null));
                         unique = true; others++; break;
                     case TerrainFeature.Danxia:  // its form by the country: forested red cliffs, towers or domes in wet hills, rainbow ridges in desert
                         mesh = Track(MapFeatureMeshes.CreateDanxia(rng, cellSize, p => LocalGround(cell, p), cell.Moisture, cell.Terrain.kind));
@@ -842,6 +845,9 @@ namespace NaturalHistory.World
             // Mesas are table mountains: whole dry ranges (or parts of them) flat-topped and sheer-sided
             if (cell.IsMountain) return MesaRange(cell) ? TerrainFeature.Mesa : TerrainFeature.None;
             if (cell.IsWater) return TerrainFeature.None;
+            // A valley pinched between high ground on two sides is a canyon too, dry or wet, river or
+            // none (CanyonAxis; the mesh follows the axis toward the high neighbour, CreateCanyon)
+            if (CanyonAxis(cell, n) >= 0) return TerrainFeature.Canyon;
 
             bool forest = cell.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle;
             if (cell.Feature != TerrainFeature.None && !forest) return TerrainFeature.None;
@@ -863,6 +869,18 @@ namespace NaturalHistory.World
             if (cell.Elevation <= 2 && TileRoll(q, r, 7) < 0.05f)
                 return TileRoll(q, r, 8) < 0.5f ? TerrainFeature.PinkSaltLake : TerrainFeature.SaltLake;
             return TerrainFeature.None;
+        }
+
+        // The edge of `cell` toward a high neighbour (a mountain, or elevation 3+) directly opposite
+        // another one, with `cell` itself low ground (elevation 2 or less) between them: the valley is
+        // a canyon whatever its climate, no river needed. -1 if `cell` isn't pinched this way.
+        private static int CanyonAxis(HexCell cell, IReadOnlyList<HexCell> n)
+        {
+            if (cell.Elevation > 2) return -1;
+            bool Highland(HexCell c) => c != null && c.Terrain != null && !c.IsWater && (c.IsMountain || c.Elevation >= 3);
+            for (int e = 0; e < 3; e++)
+                if (Highland(n[e]) && Highland(n[e + 3])) return e;
+            return -1;
         }
 
         // Geothermal fields on the open lowland around the period's volcanoes (about one in four

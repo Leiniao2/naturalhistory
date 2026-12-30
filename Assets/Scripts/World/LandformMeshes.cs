@@ -180,8 +180,11 @@ namespace NaturalHistory.World
             return 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a * 0.62f, a * 0.92f, d));
         }
 
+        // axisEdge: for a canyon with no river (HexGrid: cut by rivers, or between two highlands
+        // facing each other), which edge the gorge runs in from; null picks one at random, as a dry
+        // gorge with no particular reason to favour a side.
         public static Mesh CreateCanyon(System.Random rng, float size, System.Func<Vector2, float> ground,
-                                        IReadOnlyList<List<Vector2>> riverLines = null, float riverHalfWidth = 0f)
+                                        IReadOnlyList<List<Vector2>> riverLines = null, float riverHalfWidth = 0f, int? axisEdge = null)
         {
             var b = new Builder();
             float seed = Range(rng, 0f, 100f);
@@ -190,7 +193,7 @@ namespace NaturalHistory.World
             if (riverLines != null) foreach (var l in riverLines) if (l != null && l.Count >= 2) lines.Add(l);
             if (lines.Count == 0)
             {
-                int eIn = rng.Next(6), eOut = (eIn + 3 + rng.Next(-1, 2) + 6) % 6;
+                int eIn = axisEdge ?? rng.Next(6), eOut = (eIn + 3 + rng.Next(-1, 2) + 6) % 6;
                 Vector2 Edge(int e) { float ang = (60f * e + 30f) * Mathf.Deg2Rad; return new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * a * 1.02f; }
                 var p0 = Edge(eIn); var p1 = Edge(eOut);
                 var sd = new Vector2((p1 - p0).y, -(p1 - p0).x).normalized;

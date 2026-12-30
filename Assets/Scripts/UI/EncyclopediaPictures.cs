@@ -134,7 +134,6 @@ namespace NaturalHistory.UI
             var age = GeologicalAge.Quaternary;
             return f switch
             {
-                TerrainFeature.Reef         => Two(TerrainKind.SaltWater, MapFeatureMeshes.CreateEraReef(rng, 1f, age), 0.06f),
                 TerrainFeature.Oasis        => Two(TerrainKind.Desert, MapFeatureMeshes.CreateEraOasis(rng, 1f, age)),
                 TerrainFeature.Volcano      => Two(TerrainKind.Mountain, MapFeatureMeshes.CreateVolcano(rng, 1f, 1.4f, Flat, VolcanoForm.Strato)),
                 TerrainFeature.Geothermal   => Two(TerrainKind.Plain, MapFeatureMeshes.CreateGeothermalField(rng, 1f, Flat)),

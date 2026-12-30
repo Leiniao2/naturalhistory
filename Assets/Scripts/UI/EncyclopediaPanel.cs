@@ -36,7 +36,7 @@ namespace NaturalHistory.UI
         private enum Tab { Animals, Functions, Behaviors, Abilities, Concepts, Periods, Realms, Bioworks, Wonders, Disasters, Terrain, Plants }
 
         private static readonly string[] TabNames =
-            { "Animals", "Functions", "Behaviors", "Abilities and actions", "Game concepts", "Geological periods", "Realms", "Bioworks", "Biological wonders", "Natural disasters", "Terrain", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
+            { "Animals", "Functions", "Behaviors", "Abilities and actions", "Game concepts", "Geological periods", "Realms", "Bioworks", "Biological wonders", "Natural disasters", "Terrain and landforms", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
 
         // One entry of a tab's list
         private sealed class Entry
@@ -585,6 +585,7 @@ namespace NaturalHistory.UI
             var types = Resources.LoadAll<TerrainType>("Terrains").GroupBy(t => t.kind) // (Plains has no colour of its own)
                 .ToDictionary(g => g.Key, g => g.FirstOrDefault(t => t.name == g.Key.ToString()) ?? g.First());
             var list = new List<Entry>();
+            var terrain = Loc.T("Terrain");
             foreach (TerrainKind k in Enum.GetValues(typeof(TerrainKind)))
             {
                 types.TryGetValue(k, out var type);
@@ -593,15 +594,17 @@ namespace NaturalHistory.UI
                 list.Add(new Entry
                 {
                     name = EraFlora.DisplayName(k), english = k.ToString(), description = Loc.T(Grounds.Describe(k)),
-                    sub = sub, swatch = type != null ? type.color : null, picture = EncyclopediaPictures.Ground(k),
+                    sub = sub, category = terrain, swatch = type != null ? type.color : null, picture = EncyclopediaPictures.Ground(k),
                     facts = () => GroundFacts(kind, sub),
                 });
             }
+            var landform = Loc.T("Landform");
             foreach (var f in Grounds.Features)
-                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Landform"),
+                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = landform, category = landform,
                                      picture = EncyclopediaPictures.Feature(f.Key) });
+            var underground = Loc.T("Under the surface");
             foreach (var f in Grounds.UnderFeatures)
-                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Under the surface"),
+                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = underground, category = underground,
                                      picture = EncyclopediaPictures.Under(f.Key) });
             return list;
         }
