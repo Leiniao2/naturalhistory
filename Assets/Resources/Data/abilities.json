@@ -1077,7 +1077,7 @@
   {
    "id": "thick_hide",
    "name": "Thick hide",
-   "description": "A hide or coat several centimetres thick, with little feeling through it.",
+   "description": "A hide several centimetres thick, with little feeling in it.",
    "unlockFunctions": [
     "thick_hide"
    ],
@@ -1090,15 +1090,7 @@
     "Brontothere",
     "Sauropod dinosaur"
    ],
-   "species": [
-    "woolly_mammoth",
-    "coelodonta_antiquitatis",
-    "ursus_maritimus",
-    "ovis_canadensis",
-    "bison_priscus",
-    "gulo_gulo",
-    "arctodus_simus"
-   ]
+   "species": []
   },
   {
    "id": "bony_armour",
@@ -1155,6 +1147,22 @@
     "Horseshoe crab"
    ],
    "species": []
+  },
+  {
+   "id": "thick_coat",
+   "name": "Thick coat",
+   "description": "A deep, shaggy coat against the cold.",
+   "type": "hair",
+   "groups": [],
+   "species": [
+    "woolly_mammoth",
+    "coelodonta_antiquitatis",
+    "ursus_maritimus",
+    "ovis_canadensis",
+    "bison_priscus",
+    "gulo_gulo",
+    "arctodus_simus"
+   ]
   },
   {
    "id": "venom_resistance",

@@ -5953,15 +5953,14 @@
       "unlocksGenes": [
         "armor_thickness"
       ],
-      "description": "Skin or a dense coat several centimetres thick that shrugs off teeth, claws and horns (rhinos, elephants, hippos; and thick fur on ice age mammoths, bison, cave bears and wolverines).",
+      "description": "Skin several centimetres thick that shrugs off teeth and horns (rhinos, elephants, hippos).",
       "lore": "The largest land animals have some of the thickest skin of any animal: a hippopotamus's is up to about 5 cm thick on the back, a rhinoceros's reaches several centimetres on the flanks and shoulders, and an elephant's is about 2.5 cm over most of the body. Dense layers of interwoven collagen fibres make it very hard for teeth, claws and horns to pierce, so fights between rival rhinos or hippos usually leave gashes rather than deep wounds. Even so, the skin needs care: elephants, rhinos and hippos wallow in mud and throw dust over themselves to protect it from sun and biting insects. Skin impressions show that sauropods and hadrosaurs were covered in small, pebbly scales on a tough hide.",
       "task": {
         "kind": "spiny",
         "count": 1,
         "at": "place",
         "what": [
-          "Savanna",
-          "Tundra"
+          "Savanna"
         ]
       },
       "effects": {
@@ -5969,9 +5968,7 @@
       },
       "at": [
         "Savanna",
-        "Plain",
-        "Tundra",
-        "IceSheet"
+        "Plain"
       ]
     },
     {
