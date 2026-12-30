@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using NaturalHistory.Climate;
 using NaturalHistory.Core;
 using NaturalHistory.Data;
 using NaturalHistory.Progression;
@@ -209,19 +210,32 @@ namespace NaturalHistory.Players
                     : pools.TryGetValue(!sea, out var other) ? other : (new List<HexCell>(), new Dictionary<HexCell, float>());
 
             var rng = new System.Random(grid.WorldSeed);
+            Dictionary<HexCell, int> islandSize = null;
+            Dictionary<HexCell, int> IslandSizes() => islandSize ??=
+                Regions(c => !c.IsWater).SelectMany(region => region.Select(c => (c, size: region.Count))).ToDictionary(t => t.c, t => t.size);
+
             var chosen = result.Where(c => c != null).ToList();
             for (int i = 0; i < result.Length; i++)
             {
                 if (result[i] != null) continue;
                 var (candidates, open) = PoolFor(wantsSea[i]);
                 if (candidates.Count == 0) continue;
+                var faction = setups[i].faction;
+                bool rolled = rng.NextDouble() < RealmPreferenceChance; // RealmPreferenceChance of the time: a start matching the realm's preferred environment, if any is open to them
+                var pool = candidates;
+                if (rolled && faction != ZealandiaFaction)
+                {
+                    var preferred = candidates.Where(c => !chosen.Contains(c) && RealmPreferred(faction, c, IslandSizes())).ToList();
+                    if (preferred.Count > 0) pool = preferred;
+                }
+                float isolation = rolled && faction == ZealandiaFaction ? IsolationWeight : 1f; // Zealandia's own "preference" is distance, not terrain (Long Isolation)
                 float Open(HexCell c) => open.TryGetValue(c, out float o) ? o : 0f;
                 HexCell best = null;
                 float bestScore = float.MinValue;
-                foreach (var cell in candidates)
+                foreach (var cell in pool)
                 {
                     if (chosen.Contains(cell)) continue;
-                    float score = (chosen.Count == 0 ? (float)rng.NextDouble() : chosen.Min(c => WrappedDistance(c, cell)) + (float)rng.NextDouble() * 0.5f)
+                    float score = (chosen.Count == 0 ? (float)rng.NextDouble() : chosen.Min(c => WrappedDistance(c, cell)) * isolation + (float)rng.NextDouble() * 0.5f)
                                 + OpenWeight * Open(cell);
                     if (score > bestScore) { bestScore = score; best = cell; }
                 }
@@ -229,6 +243,64 @@ namespace NaturalHistory.Players
                 if (best != null) chosen.Add(best);
             }
             return result;
+        }
+
+        // ---------- Realm start preferences ----------
+
+        // Each realm favours a start environment that echoes one of its abilities: RealmPreferenceChance
+        // of the time, its start is picked only among the open candidates that match (see RealmPreferred)
+        // - unless none of the open candidates do (e.g. a sea start, before the Devonian, for a realm
+        // whose preference is on land), in which case the pick falls back to being unbiased, as it
+        // always was. The rest of the time it is unbiased too, so the preference never becomes a rule.
+        private const float RealmPreferenceChance = 0.75f;
+        private const string ZealandiaFaction = "zealandia";
+        private const float IsolationWeight = 3f; // Zealandia (Long Isolation): spread it out well beyond the others, rather than tie it to a terrain
+
+        private bool RealmPreferred(string faction, HexCell cell, Dictionary<HexCell, int> islandSize)
+        {
+            if (cell?.Terrain == null) return false;
+            bool water = cell.IsWater;
+            var kind = cell.Terrain.kind;
+            var neighbors = grid.GetNeighbors(cell);
+            bool neighborIsMountain = neighbors.Any(n => n.IsMountain);
+            bool neighborIsWater = neighbors.Any(n => n.IsWater);
+            bool neighborIsLand = neighbors.Any(n => !n.IsWater);
+            bool forest = cell.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle;
+            bool smallIsland = !water && islandSize.TryGetValue(cell, out int size) && size <= 12;
+            bool nearSmallIsland = smallIsland || (water && neighbors.Any(n => !n.IsWater && islandSize.TryGetValue(n, out int s) && s <= 12));
+            bool volcanic = cell.Feature == TerrainFeature.Volcano || cell.Feature == TerrainFeature.Geothermal || cell.UnderFeature != UnderFeature.None;
+            bool nearVolcanic = volcanic || neighbors.Any(n => n.Feature == TerrainFeature.Volcano || n.Feature == TerrainFeature.Geothermal || n.UnderFeature != UnderFeature.None);
+            bool midOcean = water && !neighborIsLand && !grid.GetCellsInRange(cell, OpenReach).Any(n => !n.IsWater);
+            float temperature = ClimateSystem.Instance != null ? ClimateSystem.Instance.Get(cell).TemperatureC : 14f;
+
+            return faction switch
+            {
+                "palearctic"    => kind == TerrainKind.Tundra,
+                "nearctic"      => kind == TerrainKind.Tundra || kind == TerrainKind.IceSheet,
+                "oriental"      => !water && neighborIsMountain, // Himalaya: mountains themselves are never a start cell
+                "afrotropic"    => kind == TerrainKind.Savanna,
+                "neotropic"     => !water && cell.HasRiver,
+                "australasia"   => water && neighborIsLand,
+                "oceanian"      => nearSmallIsland,
+                "antarctic"     => kind == TerrainKind.IceSheet || (water && neighbors.Any(n => !n.IsWater && n.Terrain.kind == TerrainKind.IceSheet)),
+                "laurentia"     => water && cell.Under == UnderKind.Seabed,
+                "baltica"       => cell.Feature == TerrainFeature.ConiferForest,
+                "avalonia"      => water && cell.Under == UnderKind.DeepSeabed,
+                "siberia"       => !water && nearVolcanic,
+                "cathaysia"     => cell.Feature == TerrainFeature.Karst,
+                "gondwana"      => water ? neighborIsLand : neighborIsWater,
+                "euramerica"    => kind == TerrainKind.FreshWater,
+                "pangaea"       => kind == TerrainKind.Plain && !neighborIsWater,
+                "laurasia"      => forest,
+                "tethys"        => water && temperature > 20f,
+                "panthalassa"   => water && nearVolcanic,
+                "iapetus"       => water ? nearSmallIsland : smallIsland,
+                "rheic"         => midOcean,
+                "ural"          => kind == TerrainKind.Desert,
+                "mozambique"    => midOcean,
+                "mongolokhotsk" => forest || (!water && neighborIsWater),
+                _ => false, // zealandia: handled above as an isolation weight, not a terrain match
+            };
         }
 
         // Whether `setup`'s player starts at the seabed: always before the Devonian (life is all in
