@@ -163,6 +163,7 @@ namespace NaturalHistory.UI
                 UnderFeature.Volcano    => new List<Mesh> { Tile(Seabed), MapFeatureMeshes.CreateVolcano(rng, 1f, 0.65f, null, VolcanoForm.Strato, true) },
                 UnderFeature.Vents      => new List<Mesh> { Tile(DeepSeabed), MapFeatureMeshes.CreateVents(rng, 1f) },
                 UnderFeature.Geothermal => new List<Mesh> { Tile(Seabed), MapFeatureMeshes.CreateShallowVents(rng, 1f) },
+                UnderFeature.Trench     => new List<Mesh> { Tile(DeepSeabed), MapFeatureMeshes.CreateTrench(rng, 1f) },
                 _ => null,
             };
         });
@@ -367,7 +368,7 @@ namespace NaturalHistory.UI
                 Rock = grass, EdgeRock = Enumerable.Repeat(grass, 6).ToArray(),
                 Snow = 0f, EdgeSnow = new float[6],
                 Green = true, Lush = 0f, Period = GeologicalAge.Quaternary,
-                Table = false, TableTop = 0f,
+                Table = false, TableTop = 0f, Height = 1f,
                 GroundAt = _ => 0f,
                 Relief = p => // smooth, rounded dome: no sharp ridges, unlike a mountain's
                 {
@@ -394,7 +395,7 @@ namespace NaturalHistory.UI
                 Rock = rock, EdgeRock = Enumerable.Repeat(rock, 6).ToArray(),
                 Snow = snow, EdgeSnow = Enumerable.Repeat(snow, 6).ToArray(),
                 Green = true, Lush = 0.2f, Period = GeologicalAge.Quaternary,
-                Table = table, TableTop = table ? MapFeatureMeshes.MassifHeight * 0.3f : 0f,
+                Table = table, TableTop = table ? MapFeatureMeshes.MassifHeight * 0.3f : 0f, Height = 1f,
                 GroundAt = _ => 0f,
                 Relief = p => // ridged noise, as HexGrid.MountainRelief
                 {

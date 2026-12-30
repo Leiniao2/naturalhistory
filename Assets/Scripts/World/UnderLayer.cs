@@ -25,6 +25,7 @@ namespace NaturalHistory.World
         Volcano,    // underwater volcano (seamount)
         Vents,      // hydrothermal vents ("black smokers")
         Geothermal, // shallow hydrothermal field: white smokers, gas seeps, sulphur and bacterial mats
+        Trench,     // a hadal trench: a dark rift slicing the abyssal plain, deeper than the plain around it
     }
 
     // Which layer the map shows: the sky, the surface, or the layer under sea level
@@ -205,6 +206,7 @@ namespace NaturalHistory.World
             UnderFeature.Volcano => "underwater volcano",
             UnderFeature.Vents   => "hydrothermal vents",
             UnderFeature.Geothermal => "shallow hydrothermal field",
+            UnderFeature.Trench  => "ocean trench",
             _                    => null,
         });
     }

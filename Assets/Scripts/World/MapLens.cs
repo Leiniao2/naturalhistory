@@ -195,6 +195,7 @@ namespace NaturalHistory.World
         {
             ("Seamount",           new Color(0.70f, 0.35f, 0.70f), c => c.UnderFeature == UnderFeature.Volcano),
             ("Hydrothermal vents", new Color(0.97f, 0.76f, 0.24f), c => c.UnderFeature is UnderFeature.Vents or UnderFeature.Geothermal),
+            ("Ocean trench",       new Color(0.20f, 0.22f, 0.30f), c => c.UnderFeature == UnderFeature.Trench),
         };
 
         private static void Terrain(HexGrid grid)

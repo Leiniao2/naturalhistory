@@ -90,6 +90,7 @@ namespace NaturalHistory.Territory
                     UnderFeature.Volcano    => "Seamount",
                     UnderFeature.Vents      => "Hydrothermal vents",
                     UnderFeature.Geothermal => "Hydrothermal field",
+                    UnderFeature.Trench     => "Ocean trench",
                     _                       => null,
                 });
             }

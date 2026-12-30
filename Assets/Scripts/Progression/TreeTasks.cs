@@ -697,7 +697,7 @@ namespace NaturalHistory.Progression
             switch (g.Layer)
             {
                 case MapLayer.Sky:   return false;
-                case MapLayer.Under: return c.UnderFeature == UnderFeature.None;
+                case MapLayer.Under: return c.UnderFeature is UnderFeature.None or UnderFeature.Trench; // a trench has no glow of its own
                 default:             return !c.IsWater && (c.IsForest || KindOf(c) is TerrainKind.Rainforest or TerrainKind.CoalSwamp
                                                            || Near(c).Any(n => n.IsMountain || KindOf(n) == TerrainKind.Mountain));
             }

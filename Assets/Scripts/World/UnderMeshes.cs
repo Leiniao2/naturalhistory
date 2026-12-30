@@ -182,6 +182,54 @@ namespace NaturalHistory.World
             return b.ToMesh("Vents");
         }
 
+        // A hadal trench: a dark rift slicing across the abyssal plain, sheer broken rock along both
+        // rims dropping away into blackness at the centre; nothing grows down there, just a few
+        // manganese nodules scattered on the plain either side.
+        static readonly Color TrenchWall = new(0.09f, 0.10f, 0.13f);
+
+        public static Mesh CreateTrench(System.Random rng, float size)
+        {
+            var b = new Builder();
+            float a = 0.8660254f * size;
+            float dirA = Range(rng, 0f, Mathf.PI);
+            var along  = new Vector2(Mathf.Sin(dirA), Mathf.Cos(dirA));
+            var across = new Vector2(along.y, -along.x);
+            float wander = Range(rng, 0f, 6.3f);
+            float half = Range(rng, 0.1f, 0.16f) * size; // how wide the gash is
+            const int steps = 14;
+            var left = new Vector3[steps + 1]; var right = new Vector3[steps + 1];
+            for (int k = 0; k <= steps; k++)
+            {
+                float t = (k / (float)steps - 0.5f) * 2f; // -1..1 along the tile
+                var centre = along * (t * a * 1.05f) + across * (Mathf.Sin(t * 3.1f + wander) * 0.12f * a);
+                float w = half * (1f - 0.25f * t * t); // narrows a little toward the ends
+                var side = across * w;
+                left[k]  = new Vector3(centre.x + side.x, -0.01f * size, centre.y + side.y);
+                right[k] = new Vector3(centre.x - side.x, -0.01f * size, centre.y - side.y);
+            }
+            // the rift itself: darkest at the centreline
+            for (int k = 0; k <= steps; k++)
+            {
+                var mid = Vector3.Lerp(left[k], right[k], 0.5f);
+                AddGroundPatch(b, rng, mid + Vector3.up * 0.002f * size, half * 0.9f, CaveDeep, 10, 0.1f);
+            }
+            // sheer, broken rock along both rims
+            Color Stone() => Color.Lerp(TrenchWall, CaveRock, Range(rng, 0f, 0.25f)) * Range(rng, 0.85f, 1.05f);
+            void Wall(Vector3 p0, Vector3 p1)
+            {
+                var mid = Vector3.Lerp(p0, p1, 0.5f);
+                AddBlob(b, rng, mid + Vector3.up * Range(rng, 0.01f, 0.03f) * size, size * Range(rng, 0.045f, 0.075f), 0.7f, 1, Stone());
+            }
+            for (int k = 0; k < steps; k++) { Wall(left[k], left[k + 1]); Wall(right[k], right[k + 1]); }
+            // manganese nodules scattered on the plain either side
+            var taken = new List<Vector2>();
+            foreach (var p in left)  taken.Add(new Vector2(p.x, p.z));
+            foreach (var p in right) taken.Add(new Vector2(p.x, p.z));
+            foreach (var p in HexScatter(rng, rng.Next(6, 10), a * 0.95f, 0.1f * size, taken))
+                AddRock(b, rng, new Vector3(p.x, 0f, p.y), size * Range(rng, 0.02f, 0.04f), Nodule);
+            return b.ToMesh("Trench");
+        }
+
         // Rough height class of a water plant's form, for picking the big specimens of a tile
         static float UnderStature(PlantDefinition p) => p.size * p.form switch
         {

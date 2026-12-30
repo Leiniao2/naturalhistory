@@ -21,6 +21,7 @@ namespace NaturalHistory.World
         private const float CaveShare = 0.25f;   // of land
         private const float VolcanoShare = 0.03f; // of sea tiles
         private const float VentShare    = 0.02f; // of deep sea tiles
+        private const float TrenchShare  = 0.012f; // of deep sea tiles not already a volcano or vents
         private const float TunnelShare  = 0.3f;  // of land carved into tunnels (the rest that isn't cave is bedrock)
         private const float UnderWaterGrowth = 0.5f; // the layer below has this much more water than the surface (of the surface's water tiles)
 
@@ -137,6 +138,13 @@ namespace NaturalHistory.World
                 double roll = rng.NextDouble();
                 if (nearSeamount ? roll < 0.3 : roll < 0.006) cell.SetUnder(cell.Under, UnderFeature.Geothermal);
             }
+            // Hadal trenches: the very deepest slivers of the abyssal plain. Depth is continuous relief
+            // noise (not per-tile random), so ranking by it straight, rather than a separate noise
+            // field, already clusters the deepest cells into trench-like runs instead of scattering them.
+            var trenchable = new List<HexCell>();
+            foreach (var (cell, _) in deep) if (cell.UnderFeature == UnderFeature.None) trenchable.Add(cell);
+            trenchable.Sort((x, y) => y.Depth.CompareTo(x.Depth));
+            for (int i = 0; i < trenchable.Count * TrenchShare; i++) trenchable[i].SetUnder(trenchable[i].Under, UnderFeature.Trench);
             ComputeSeabedRelief(worldSeed);
             underDirty = true;
         }
@@ -446,6 +454,7 @@ namespace NaturalHistory.World
                     UnderFeature.Volcano => Track(MapFeatureMeshes.CreateVolcano(rng, cellSize, 0.5f + 0.3f * (float)rng.NextDouble(), underwater: true)),
                     UnderFeature.Vents   => Track(MapFeatureMeshes.CreateVents(rng, cellSize)),
                     UnderFeature.Geothermal => Track(MapFeatureMeshes.CreateShallowVents(rng, cellSize)),
+                    UnderFeature.Trench  => Track(MapFeatureMeshes.CreateTrench(rng, cellSize)),
                     _ => plants.Under(rng, cell.Under,
                                       cell.UnderPlants.Count > 0 ? cell.UnderPlants[0] : null,
                                       cell.UnderPlants.Count > 1 ? cell.UnderPlants[1] : null,
