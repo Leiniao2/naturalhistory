@@ -3813,10 +3813,24 @@
 .victory-card.selected { border-color: rgb(255, 225, 120); border-width: 3px; }
 .victory-card.victory-key .victory-card-name { color: rgb(255, 225, 140); }
 
+/* a card and its arrow, side by side: every step the same width, so the rows line up */
+.victory-step {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
 .victory-arrow {
+    width: 34px;
+    height: 112px;
+    margin: 8px 0 0 -4px;
     font-size: 22px;
-    margin: 0 8px 10px -2px;
+    -unity-text-align: middle-center;
     color: rgb(226, 196, 128);
+}
+
+/* wide enough for four steps (card and arrow) in a row */
+.victory-panel {
+    width: 960px;
 }
 
 .victory-section {

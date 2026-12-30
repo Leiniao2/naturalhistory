@@ -144,8 +144,11 @@ namespace NaturalHistory.UI
                 var def = GameDataLoader.GetSpecies(id);
                 var card = Card(def != null ? SpeciesPortraits.Painting(def) : null, SpeciesName(id), def != null ? Loc.T(def.firstAge) : "", i < steps, null);
                 card.EnableInClassList("victory-key", EvolutionData.IsKeySpecies(id));
-                chain.Add(card);
-                if (i < all - 1) chain.Add(new Label("→").WithClass("victory-arrow"));
+                // the arrow stays with the card before it, so a wrapped row never starts with one
+                var step = new VisualElement().WithClass("victory-step");
+                step.Add(card);
+                step.Add(new Label(i < all - 1 ? "→" : "").WithClass("victory-arrow"));
+                chain.Add(step);
             }
             body.Add(chain);
             Rivals(p => Victory.HasWisdom(p) ? Loc.T("done") : Loc.F("{0}/{1} steps", Victory.WisdomStepsReached(p), all));
