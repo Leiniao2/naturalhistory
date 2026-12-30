@@ -45579,6 +45579,14 @@
   {
    "k": "Terrain and landforms",
    "v": "Terreno e formazioni del rilievo"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "Le foreste pluviali sono foreste alte e fitte dove piove abbondantemente tutto l'anno, stratificate dal suolo buio attraverso il sottobosco e la volta fino a sparsi giganti emergenti; sotto una volta chiusa solo il 2 per cento circa della luce raggiunge il suolo, cosicché dove la luce filtra - lungo i fiumi, ai margini del bosco, nelle radure lasciate dagli alberi caduti - liane e alberelli corrono verso l'alto formando il folto intrico che dà alla foresta pluviale il suo altro nome, giungla, una parola giunta, attraverso l'hindi, da un termine sanscrito che in origine indicava terre aride e selvagge, resa famosa dalle giungle dell'India, patria di tigri ed elefanti, ne Il libro della giungla di Kipling. Le foreste pluviali tropicali coprono solo il sei per cento circa delle terre, ma ospitano più della metà delle specie terrestri, molte in alto nella volta tra epifite e liane. Le foreste di piante con fiori come quelle odierne nacquero dopo i dinosauri; una di circa 58 milioni di anni è conservata a Cerrejón, in Colombia, insieme al serpente gigante Titanoboa. L'Amazzonia è la più grande foresta pluviale della Terra."
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}, al massimo {1} per specie"
   }
  ]
 }

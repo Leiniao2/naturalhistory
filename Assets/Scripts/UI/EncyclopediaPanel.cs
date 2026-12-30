@@ -591,14 +591,20 @@ namespace NaturalHistory.UI
                 string sub = Loc.T(type != null && type.IsWater ? "Water" : "Land");
                 list.Add(new Entry
                 {
-                    name = EraFlora.DisplayName(k), english = k.ToString(), description = Loc.T(Grounds.Describe(k)),
+                    name = EraFlora.DisplayName(k), english = k.ToString() + (k == TerrainKind.Rainforest ? " Jungle" : ""), description = Loc.T(Grounds.Describe(k)),
                     sub = sub, category = EraFlora.TerrainGroup(k), swatch = type != null ? type.color : null, picture = EncyclopediaPictures.Ground(k),
                     facts = () => GroundFacts(kind, sub),
                 });
             }
+            // Jungle is folded into Rainforest's own entry above (the same dense tropical canopy,
+            // under two different names): it keeps its place in Grounds.Features for the discovery
+            // card a player gets on first finding one, just not a second, near-identical entry here.
             foreach (var f in Grounds.Features)
+            {
+                if (f.Key == TerrainFeature.Jungle) continue;
                 list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = EraFlora.TerrainGroup(f.Key), category = EraFlora.TerrainGroup(f.Key),
                                      picture = EncyclopediaPictures.Feature(f.Key) });
+            }
             // under the surface: the ground itself is Terrain (a seabed, a cave, bedrock...), and so
             // is its one kind of feature, a volcano or a hydrothermal vent (Terrain's "volcano variant")
             var terrain = Loc.T("Terrain");

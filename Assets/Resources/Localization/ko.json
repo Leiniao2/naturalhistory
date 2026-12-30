@@ -48747,6 +48747,14 @@
   {
    "k": "Terrain and landforms",
    "v": "지형과 지형지물"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "열대우림은 일 년 내내 비가 많이 내리는 키 크고 빽빽한 숲으로, 어두운 숲 바닥에서 하층과 임관을 거쳐 드문드문 솟은 거목까지 층층이 이루어져 있다. 닫힌 임관 아래로는 햇빛의 약 2퍼센트만 바닥에 닿으므로, 강가나 숲 가장자리, 쓰러진 나무가 남긴 틈 등에서 빛이 드는 곳에서는 덩굴과 어린나무가 앞다투어 자라며 빽빽하고 뒤엉킨 덤불을 이룬다. 이것이 열대우림의 또 다른 이름인 정글의 유래로, 이 말은 힌디어를 거쳐 본래 메마른 황무지를 뜻하던 산스크리트어에서 왔으며, 호랑이와 코끼리가 사는 인도의 정글이 키플링의 『정글 북』을 통해 이 말을 유명하게 만들었다. 열대우림은 육지의 약 6퍼센트에 불과하지만 육상 생물종의 절반 이상을 품고 있으며, 그중 많은 수가 착생식물과 덩굴식물 사이의 높은 임관에 산다. 오늘날과 같은 꽃식물 우림은 공룡 시대 이후에 생겨났다. 콜롬비아 세레혼에는 약 5800만 년 전의 우림이 거대한 뱀 티타노보아(Titanoboa)와 함께 보존되어 있다. 아마존은 지구에서 가장 큰 열대우림이다."
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}, 한 종당 최대 {1}개"
   }
  ]
 }

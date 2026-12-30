@@ -45019,6 +45019,14 @@
   {
    "k": "Terrain and landforms",
    "v": "Terreno e formas de relevo"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "As florestas tropicais são matas altas e densas onde chove muito o ano todo, em camadas que vão do chão escuro, pelo sub-bosque e o dossel, até gigantes emergentes esparsos; sob um dossel fechado só cerca de 2 por cento da luz do sol chega ao chão, de modo que onde a luz entra - à beira dos rios, nas bordas da mata, nas clareiras deixadas por árvores caídas - cipós e arvoretas disparam para cima, formando o emaranhado denso que dá à floresta tropical o seu outro nome, selva (jungle), palavra vinda, pelo híndi, de um termo sânscrito que originalmente significava terra seca e selvagem, e que as selvas da Índia, lar de tigres e elefantes, tornaram famosa em O Livro da Selva, de Kipling. Cobrem só cerca de seis por cento da terra, mas abrigam mais da metade das espécies terrestres, muitas no alto do dossel, entre epífitas e cipós. Florestas de plantas com flores como as de hoje surgiram depois dos dinossauros; uma com cerca de 58 milhões de anos está preservada em Cerrejón, na Colômbia, junto com a cobra gigante Titanoboa. A Amazônia é a maior floresta tropical da Terra."
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}, no máximo {1} por espécie"
   }
  ]
 }

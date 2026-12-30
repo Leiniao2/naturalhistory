@@ -48751,6 +48751,14 @@
   {
    "k": "Terrain and landforms",
    "v": "Рельеф и формы ландшафта"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "Тропические леса это высокие густые леса, где сильные дожди идут круглый год; они ярусны: от тёмной лесной подстилки через подлесок и полог до редких возвышающихся великанов; под сомкнутым пологом до земли доходит лишь около 2 процентов солнечного света, поэтому там, где свет всё же прорывается - вдоль рек, на опушках, в прогалинах от упавших деревьев, - лианы и молодые деревья наперегонки тянутся вверх, образуя густые спутанные заросли, давшие тропическому лесу его второе имя, джунгли, слово, пришедшее через хинди из санскритского, которое изначально означало сухую дикую местность, и прославленное благодаря джунглям Индии, родине тигров и слонов, в «Книге джунглей» Киплинга. Влажные тропические леса занимают лишь около шести процентов суши, но в них живёт больше половины всех наземных видов, многие высоко в пологе среди эпифитов и лиан. Леса из цветковых растений, подобные нынешним, возникли после динозавров; один такой лес возрастом около 58 млн лет сохранился в Серрехоне в Колумбии вместе с гигантской змеёй титанобоа (Titanoboa). Амазония самый большой тропический лес на Земле."
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}, не более {1} от одного вида"
   }
  ]
 }

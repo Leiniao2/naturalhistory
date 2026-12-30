@@ -45371,6 +45371,14 @@
   {
    "k": "Terrain and landforms",
    "v": "Terreno y accidentes geográficos"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "Las selvas tropicales son bosques altos y densos donde llueve mucho todo el año, escalonados desde el oscuro suelo del bosque, pasando por el sotobosque y el dosel, hasta algunos gigantes emergentes; bajo un dosel cerrado solo alrededor del 2 por ciento de la luz solar llega al suelo, así que donde la luz se abre paso -junto a los ríos, en los bordes del bosque, en los claros que dejan los árboles caídos- lianas y arbolitos crecen a toda prisa formando la espesura enmarañada que da a la selva su otro nombre, jungla, una palabra que llegó a través del hindi desde un término sánscrito que primero significaba tierra seca y salvaje, hecha famosa por las junglas de la India, hogar de tigres y elefantes, en El libro de la selva de Kipling. Cubren solo un seis por ciento de la tierra, pero albergan más de la mitad de las especies terrestres, muchas en lo alto del dosel entre epífitas y lianas. Las selvas de plantas con flores como las de hoy surgieron después de los dinosaurios; una de unos 58 millones de años se conserva en Cerrejón, Colombia, junto con la serpiente gigante Titanoboa. La Amazonia es la mayor selva de la Tierra."
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}, como máximo {1} de una misma especie"
   }
  ]
 }

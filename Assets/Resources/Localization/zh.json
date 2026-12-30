@@ -49035,6 +49035,14 @@
   {
    "k": "Biomes don't show below the surface",
    "v": "地表以下不显示生境"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "雨林是全年大量降雨的高大茂密森林，从幽暗的林地，经过林下层和林冠层，直到零星高耸的露生巨树，层层分明；在郁闭的林冠下，只有约百分之二的阳光能照到地面，因此一旦在河岸、林缘、倒木留下的林窗等处有光透进来，藤本和幼树便争相向上生长，形成的茂密纠结之境正是雨林的另一个名字——丛林（jungle）的由来，这个词经由印地语而来，源自一个原本指干燥荒野的梵语词，又因吉卜林的《丛林之书》里虎与象出没的印度丛林而闻名于世。热带雨林只占陆地面积的约百分之六，却容纳了一半以上的陆生物种，其中许多生活在高高的林冠中，与附生植物和藤本为伴。像今天这样以开花植物为主的雨林出现于恐龙之后；哥伦比亚的塞雷洪保存着一片约5800万年前的雨林，还有巨蛇泰坦蟒（Titanoboa）。亚马孙是地球上最大的雨林。"
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}，同一物种最多算{1}个"
   }
  ]
 }

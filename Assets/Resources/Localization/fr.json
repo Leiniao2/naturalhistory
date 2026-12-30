@@ -45463,6 +45463,14 @@
   {
    "k": "Terrain and landforms",
    "v": "Terrain et reliefs"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "Les forêts tropicales humides sont de hautes forêts denses où il pleut abondamment toute l'année, étagées du sol sombre au sous-bois, à la canopée et à quelques géants émergents ; sous une canopée fermée, à peine 2 pour cent de la lumière atteint le sol, si bien que là où elle perce - le long des rivières, en lisière, dans les trouées laissées par les arbres tombés -, lianes et jeunes arbres s'élancent vers le haut, formant le fourré dense qui donne à la forêt tropicale son autre nom, la jungle, un mot venu, par l'hindi, d'un terme sanskrit qui désignait d'abord une contrée sèche et sauvage, et que les jungles de l'Inde, patrie des tigres et des éléphants, ont rendu célèbre grâce au Livre de la jungle de Kipling. Elles ne couvrent qu'environ six pour cent des terres mais abritent plus de la moitié des espèces terrestres, dont beaucoup vivent haut dans la canopée parmi les épiphytes et les lianes. Les forêts de plantes à fleurs comme celles d'aujourd'hui sont apparues après les dinosaures ; l'une d'elles, vieille d'environ 58 millions d'années, est conservée à Cerrejón en Colombie, avec le serpent géant Titanoboa. L'Amazonie est la plus grande forêt tropicale du monde."
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}, au plus {1} par une même espèce"
   }
  ]
 }

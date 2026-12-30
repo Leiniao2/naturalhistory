@@ -48787,6 +48787,14 @@
   {
    "k": "Terrain and landforms",
    "v": "地形とランドフォーム"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "熱帯雨林は一年中大量の雨が降る背の高い密な森で、暗い林床から下層、林冠、そしてまばらにそびえる突出木まで幾層にも重なる。閉じた林冠の下では林床に届く日光はわずか約2パーセントなので、川沿いや森の縁、倒木が残した隙間などで光が差し込む場所では、つる植物や若木が競って伸び、密に絡み合った茂みを作り出す。これが熱帯雨林のもう一つの名「ジャングル」の由来で、この語はヒンディー語を経て、もとは乾いた荒れ地を意味したサンスクリット語に由来し、トラとゾウのすむインドのジャングルがキプリングの『ジャングル・ブック』によってこの言葉を有名にした。熱帯雨林は陸地のわずか約6パーセントを占めるにすぎないが、陸上生物種の半分以上を抱え、その多くは着生植物やつる植物に囲まれた高い林冠で暮らす。今日のような被子植物の熱帯雨林は恐竜の時代の後に生まれた。コロンビアのセレホンには約5800万年前の熱帯雨林が、巨大なヘビのティタノボア（Titanoboa）とともに保存されている。アマゾンは地球最大の熱帯雨林である。"
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}、同じ種は最大{1}件まで"
   }
  ]
 }

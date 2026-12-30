@@ -44679,6 +44679,14 @@
   {
    "k": "Terrain and landforms",
    "v": "Gelände und Landformen"
+  },
+  {
+   "k": "Rainforests are tall, dense forests where heavy rain falls all year, layered from the dark forest floor through the understorey and canopy to emergent giants; under a closed canopy only about 2 per cent of sunlight reaches the floor, so wherever it breaks through - along rivers, at forest edges, in tree-fall gaps - lianas and saplings race upward into the tangled thicket that gives rainforest its other name, jungle, a word that comes through Hindi from a Sanskrit term for dry, wild country and was made famous by the tiger- and elephant-haunted jungles of Kipling's The Jungle Book. Tropical rainforests cover only about six per cent of the land yet hold more than half of all land species, many of them high in the canopy among epiphytes and lianas. Flowering-plant rainforests like today's arose after the dinosaurs; one about 58 million years old is preserved at Cerrejón in Colombia, together with the giant snake Titanoboa. The Amazon is the largest of all.",
+   "v": "Regenwälder sind hohe, dichte Wälder mit starkem Regen das ganze Jahr über, geschichtet vom dunklen Waldboden über Unterholz und Kronendach bis zu vereinzelten herausragenden Baumriesen; unter geschlossenem Kronendach erreichen nur etwa 2 Prozent des Sonnenlichts den Boden, sodass dort, wo es doch durchbricht - an Flüssen, an Waldrändern, in Lücken umgestürzter Bäume -, Lianen und Jungbäume emporschießen und das dichte Dickicht bilden, das dem Regenwald seinen anderen Namen gibt, Dschungel, ein Wort, das über das Hindi aus einem Sanskritwort kam, das ursprünglich trockenes, wildes Land bedeutete, und das durch die von Tigern und Elefanten bewohnten Dschungel Indiens in Kiplings Dschungelbuch berühmt wurde. Tropische Regenwälder bedecken nur etwa sechs Prozent des Festlands, beherbergen aber mehr als die Hälfte aller Landarten, viele davon hoch im Kronendach zwischen Aufsitzerpflanzen und Lianen. Regenwälder aus Blütenpflanzen wie die heutigen entstanden nach den Dinosauriern; einer, rund 58 Millionen Jahre alt, ist bei Cerrejón in Kolumbien erhalten, zusammen mit der Riesenschlange Titanoboa. Der Amazonas ist der größte Regenwald der Erde."
+  },
+  {
+   "k": "{0}, at most {1} by one species",
+   "v": "{0}, höchstens {1} von einer Art"
   }
  ]
 }
