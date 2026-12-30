@@ -232,11 +232,11 @@ namespace NaturalHistory.World
             // flaring the base), or widens going up (a wide overhang) — wide enough to actually read
             // as a different build at a glance, not just a subtle lean
             int variant = rng.Next(3);
-            float RowWidth(float f) => variant switch
+            float RowFlare(float f) => variant switch
             {
-                1 => Mathf.Lerp(1f, 2.6f, 1f - f), // f: 1 at the clifftop, 0 at the foot
-                2 => Mathf.Lerp(1f, 2.2f, f),
-                _ => 1f,
+                1 => Mathf.Lerp(0f, 1f, 1f - f), // f: 1 at the clifftop, 0 at the foot
+                2 => Mathf.Lerp(0f, 1f, f),
+                _ => 0f,
             };
 
             // Profile rows from the clifftop down: (height fraction, extra outward offset). Two more
@@ -289,8 +289,11 @@ namespace NaturalHistory.World
                                  + 0.10f * rise * (Mathf.PerlinNoise(noiseSeed * 2.6f + t * 8f, f * 9f) - 0.5f)
                                  + 0.045f * rise * (Mathf.PerlinNoise(noiseSeed * 4.1f + t * 17f, noiseSeed * 1.3f + f * 19f) - 0.5f);
                     if (heightsAt[r] < 0f) y += taper * relief * 0.4f;
-                    float width = RowWidth(f);
-                    float o = plan * width + taper * (rows[r].o * tileRadius / 0.985f * width + relief);
+                    // The variant's extra width is a flat flare added on top of the headland shape,
+                    // never a multiplier on it — multiplying `plan` itself let a headland peak and a
+                    // wide-variant tile compound into one huge, unnaturally smooth spike
+                    float flare = RowFlare(f) * 0.10f * tileRadius;
+                    float o = plan + taper * (rows[r].o * tileRadius / 0.985f + relief + flare);
                     grid[k, r] = new Vector3(top.x, Mathf.Max(floor, y), top.z) + outward * o;
                 }
             }
