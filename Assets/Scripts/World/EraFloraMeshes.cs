@@ -585,8 +585,17 @@ namespace NaturalHistory.World
         // hidden size multiplier out of step with the rest. The [min,max] itself narrows in the
         // earliest ages, same curve as animals (SpeciesColonies.MinSpanAt/MaxSpanAt): CurrentAge is
         // set once per period's meshes by SetAgeBoost, same as AgeSize/AgeDensity.
-        static float PlantSpan(PlantDefinition plant) =>
-            Mathf.Clamp(plant.size, SpeciesColonies.MinSpanAt(CurrentAge), SpeciesColonies.MaxSpanAt(CurrentAge)) * PlantSpanCalibration.For(plant.id);
+        // The calibration factor (what a species' own geometry needs to reach its data span) was only
+        // ever meant to correct that geometry, not to let a species slip past the age's own ceiling -
+        // but a handful of species have a large enough factor (stromatolites ~9.9x, thrombolites
+        // ~11.6x) that multiplying it onto an already-clamped size blew straight past MaxSpanAt anyway
+        // (clamping the input doesn't bound the output of a multiplication after it). The result itself
+        // is now clamped too, the same final guarantee animals' own MemberSpan gives (SpeciesColonies).
+        static float PlantSpan(PlantDefinition plant)
+        {
+            float min = SpeciesColonies.MinSpanAt(CurrentAge), max = SpeciesColonies.MaxSpanAt(CurrentAge);
+            return Mathf.Clamp(Mathf.Clamp(plant.size, min, max) * PlantSpanCalibration.For(plant.id), min, max);
+        }
 
         static void AddGroundPlant(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, float scale)
         {

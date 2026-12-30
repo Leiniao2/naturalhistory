@@ -310,7 +310,7 @@ namespace NaturalHistory.World
                 // kept close to root (relative to each club's own radius): this cluster's final span
                 // gets resized again right after by the species' own PlantSpan, which would amplify a
                 // wider scatter well past the seabed floor's locally-fitted area (HexGrid.Seabed)
-                var foot = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * R0 * 0.35f;
+                var foot = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * R0 * 0.05f;
                 bool dome = rng.NextDouble() < 0.3; // a low, smooth subtidal dome among the clubs
                 float R = R0 * Range(rng, 0.4f, 0.75f), H = R * (dome ? Range(rng, 0.8f, 1.1f) : Range(rng, 1.5f, 2.4f)), seed = Range(rng, 0f, 100f);
                 float lobes = rng.Next(2, 4), lobePhase = Range(rng, 0f, 6.3f), lobeAmp = Range(rng, 0.04f, 0.12f);
@@ -369,7 +369,7 @@ namespace NaturalHistory.World
                 // kept close to root (relative to each head's own radius): this cluster's final span
                 // gets resized again right after by the species' own PlantSpan, which would amplify a
                 // wider scatter well past the seabed floor's locally-fitted area (HexGrid.Seabed)
-                var foot = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * R0 * 0.4f;
+                var foot = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * R0 * 0.05f;
                 float R = R0 * Range(rng, 0.45f, 0.85f), H = R * Range(rng, 0.9f, 1.5f), seed = Range(rng, 0f, 100f);
                 float neck = Range(rng, 0.7f, 0.9f), tone = Range(rng, 0.9f, 1.08f);
                 float lobes = rng.Next(2, 5), lobePhase = Range(rng, 0f, 6.3f), lobeAmp = Range(rng, 0.03f, 0.08f);
@@ -787,8 +787,11 @@ namespace NaturalHistory.World
             // the encyclopedia specimen shows one or two big colonies close up; a tile, single small ones
             for (int k = UWCloseUp ? rng.Next(1, 3) : rng.Next(2, 5); k > 0; k--)
             {
-                var at = root + Jitter(rng, UWCloseUp ? 0.4f * r : r) + Vector3.up * (UWCloseUp ? Range(rng, 0.3f, 0.5f) : Range(rng, 0.25f, 1f)) * r;
                 float R = r * (UWCloseUp ? Range(rng, 0.15f, 0.2f) : Range(rng, 0.07f, 0.11f));
+                // kept close to root (R, not r: r can be 10x R, so Range(..)*r scattered and
+                // drifted colonies a wildly unrealistic distance sideways and up, same bug as
+                // UWTasmanites/UWNannoplankton - and the final PlantSpan resize amplifies it again)
+                var at = root + Jitter(rng, UWCloseUp ? 0.4f * r : 0.05f * r) + Vector3.up * (UWCloseUp ? Range(rng, 0.3f, 0.5f) * r : Range(rng, 1.5f, 4f) * R);
                 var prev = at;
                 for (int l = UWCloseUp ? rng.Next(4, 6) : 3; l > 0; l--)
                 {
@@ -822,7 +825,10 @@ namespace NaturalHistory.World
             {
                 bool sunk = rng.NextDouble() < 0.6;
                 float R = r * (UWCloseUp ? Range(rng, 0.1f, 0.15f) : Range(rng, 0.05f, 0.09f));
-                var at = root + Jitter(rng, UWCloseUp ? 0.5f * r : 0.35f * r) + Vector3.up * (sunk ? R * 0.5f : Range(rng, 0.3f, UWCloseUp ? 0.5f : 1f) * r);
+                // a drifting cyst hovers a few of its own radii above the mud, not a chunk of the
+                // whole cluster's spread (r): r is 10-20x R, so the old Range(..) * r floated a
+                // "drifting" cyst a wildly unrealistic distance above the bed, cluster spread or not
+                var at = root + Jitter(rng, UWCloseUp ? 0.5f * r : 0.05f * r) + Vector3.up * (sunk ? R * 0.5f : Range(rng, 1.5f, 4f) * R);
                 var squash = sunk && rng.NextDouble() < 0.5 ? new Vector3(1f, 0.45f, 1f) : Vector3.one;
                 var up = sunk ? Vector3.up : Random3(rng).normalized;
                 var col = Shade(rng, amber, 0.1f);
@@ -908,16 +914,19 @@ namespace NaturalHistory.World
                 bool drift = k == 0 ? !close && rng.NextDouble() < 0.5 : rng.NextDouble() < 0.35;
                 float R = r * (close ? Range(rng, 0.17f, 0.24f) : Range(rng, 0.24f, 0.3f)); // bigger on the map tile, to read at all
                 var at = root + Jitter(rng, 0.5f * r);
+                // a drifting one hovers a few of its own radii above the ooze, not a share of the
+                // whole cluster's spread (r): r can be many times R, so Range(..) * r could drift it
+                // an unrealistic distance up, cluster spread or not (same fix as UWTasmanites)
                 if (coccosphere)
                 {
-                    at.y += drift ? Range(rng, 0.4f, 0.9f) * r : R * 0.85f;
+                    at.y += drift ? Range(rng, 2f, 5f) * R : R * 0.85f;
                     UWCoccosphere(b, rng, at, R, calcite, close);
                 }
                 else
                 {
                     var rot = drift ? Quaternion.FromToRotation(Vector3.up, (Vector3.up + Random3(rng) * 0.8f).normalized) * Quaternion.AngleAxis(Range(rng, 0f, 360f), Vector3.up)
                                     : Quaternion.Euler(Range(rng, -6f, 6f), Range(rng, 0f, 360f), Range(rng, -6f, 6f));
-                    at.y += drift ? Range(rng, 0.4f, 0.9f) * r : 0.06f * r;
+                    at.y += drift ? Range(rng, 2f, 5f) * R : 0.06f * r;
                     UWDiscoasterStar(b, rng, at, rot, R, Shade(rng, calcite, 0.06f), close);
                 }
             }
@@ -1080,7 +1089,7 @@ namespace NaturalHistory.World
                 // kept close to root (relative to each oncoid's own radius): this cluster's final
                 // span gets resized again right after by the species' own PlantSpan, which would
                 // amplify a wider scatter well past the seabed floor's locally-fitted area
-                var at = root + Jitter(rng, 0.4f * R0);
+                var at = root + Jitter(rng, 0.05f * R0);
                 var scale = new Vector3(R, R * Range(rng, 0.55f, 0.7f), R * Range(rng, 0.65f, 0.85f));
                 float turn = Range(rng, 0f, 360f);
                 var tone = Shade(rng, buff, 0.1f);
@@ -5454,7 +5463,7 @@ namespace NaturalHistory.World
                 // kept close to root (relative to each crust's own radius): this cluster's final
                 // span gets resized again right after by the species' own PlantSpan, which would
                 // amplify a wider scatter well past the seabed floor's locally-fitted area
-                var at = root + (i == 0 ? Vector3.zero : Jitter(rng, 0.3f * s));
+                var at = root + (i == 0 ? Vector3.zero : Jitter(rng, 0.05f * s));
                 var tone = Shade(rng, col, 0.08f);
                 if (k.body == 1) { UW9Mound(b, rng, at, R, tone, k, seed, close); continue; }
                 if (k.body == 2) { UW9Shell(b, rng, at, R, tone, k, seed, turn, close); continue; }
@@ -5649,7 +5658,7 @@ namespace NaturalHistory.World
                 // kept closer to root than before: each tuft's own filaments already reach outward
                 // on their own (up to s*0.95), and the whole cluster is resized again right after by
                 // the species' own PlantSpan, which would amplify an already-jittered base too
-                var foot = root + Jitter(rng, 0.3f * s);
+                var foot = root + Jitter(rng, 0.05f * s);
                 var lean = Random3(rng); lean.y = 0f; lean = lean.normalized * Range(rng, 0.2f, 0.5f);
                 Bead(b, foot, new Vector3(0.05f * s, 0.035f * s, 0.05f * s), c * 0.6f, Quaternion.identity, close ? 1 : 0);
                 for (int i = close ? rng.Next(34, 46) : 9; i > 0; i--)
