@@ -2801,10 +2801,12 @@ namespace NaturalHistory.World
         {
             bool close = UWCloseUp;
             var up = Vector3.up;
-            var buff = Color.Lerp(c, new Color(0.82f, 0.77f, 0.62f), 0.65f);
-            var lime = new Color(0.9f, 0.89f, 0.83f);
+            // kept close to its own tan tint now: it was blended so far toward a pale reference
+            // buff that it read as plain white once the chalky bands averaged out at map scale
+            var buff = Color.Lerp(c, new Color(0.82f, 0.77f, 0.62f), 0.25f);
+            var lime = new Color(0.86f, 0.82f, 0.7f);
             AddBlob(b, rng, root + up * 0.015f * s, s * 0.06f, 0.6f, 0, buff * 0.5f); // holdfast
-            int n = close ? rng.Next(3, 6) : rng.Next(2, 4), nu = close ? 20 : 8, nv = close ? 13 : 4;
+            int n = close ? rng.Next(3, 6) : rng.Next(2, 4), nu = close ? 20 : 12, nv = close ? 13 : 6;
             float spin = Range(rng, 0f, 6.3f);
             for (int i = 0; i < n; i++)
             {
@@ -2833,7 +2835,9 @@ namespace NaturalHistory.World
                         float r = ra * (t - 0.05f * roll), hgt = ra * (cup * Mathf.Pow(t, 1.6f) + 0.05f * roll + 0.035f * Mathf.Sin(ang * 3f + wob) * t * t);
                         P[a, j] = hub + (e1 * Mathf.Cos(ang) + e2 * Mathf.Sin(ang)) * r + ax * hgt;
                         // concentric zones: chalky lime and buff rows, a darker hair line between some
-                        Color z = j == nv - 1 ? Color.Lerp(buff, Color.white, 0.4f) : !close ? Color.Lerp(buff, lime, 0.45f) : j % 2 == 1 ? lime : j % 4 == 2 ? buff * 0.72f : buff;
+                        // (same bands whether close or not now there are enough rows, nv, to show them:
+                        // the old far-LOD average washed the whole blade out toward white)
+                        Color z = j == nv - 1 ? Color.Lerp(buff, Color.white, 0.4f) : j % 2 == 1 ? lime : j % 4 == 2 ? buff * 0.72f : buff;
                         C[a, j] = z * shade;
                     }
                 }
