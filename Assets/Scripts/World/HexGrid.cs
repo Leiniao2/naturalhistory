@@ -1411,7 +1411,7 @@ namespace NaturalHistory.World
 
         private bool Falls(HexCell from, HexCell to)
         {
-            if (from.RiverOut < 0 || from.Elevation - to.Elevation < FallLevels || from.IsMountain || to.IsMountain) return false; // a mountain forms no cliff with its neighbours
+            if (from.RiverOut < 0 || from.Elevation - to.Elevation < FallLevels) return false;
             return EdgeNeighbors(from)[from.RiverOut] == to;
         }
 
