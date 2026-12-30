@@ -1405,20 +1405,8 @@ namespace NaturalHistory.World
         // A mountain tile is always at the top level, so it never forms a cliff with its neighbours.
         public const int LandCliffLevels = 5;
 
-        // A mountain, or a tile next to one, forms no cliff (mountains always stand at the top level,
-        // so the ground round them would otherwise be all rock faces)
-        public static bool Cliffless(HexCell c)
-        {
-            if (c == null || c.Terrain == null) return false;
-            if (c.IsMountain) return true;
-            var grid = Instance;
-            if (grid == null) return false;
-            foreach (var n in grid.GetNeighbors(c)) if (n != null && n.Terrain != null && n.IsMountain) return true;
-            return false;
-        }
-
         public static bool IsLandCliff(HexCell a, HexCell b) =>
-            a?.Terrain != null && b?.Terrain != null && !a.IsWater && !b.IsWater && !Cliffless(a) && !Cliffless(b)
+            a?.Terrain != null && b?.Terrain != null && !a.IsWater && !b.IsWater && !a.IsMountain && !b.IsMountain
             && Mathf.Abs(a.Elevation - b.Elevation) >= LandCliffLevels;
 
         // Where two land tiles meet, the edge halfway between their heights; but a mountain's foot is
@@ -1517,7 +1505,7 @@ namespace NaturalHistory.World
                     for (int e = 0; e < 6; e++)
                     {
                         bool shore = Water(n[e]);
-                        cliff[e]  = Sea(n[e]) && !Low(cell) && !Cliffless(cell); // only the open sea cuts cliffs; lake shores slope down
+                        cliff[e]  = Sea(n[e]) && !Low(cell) && !cell.IsMountain; // only the open sea cuts cliffs; lake shores slope down
                         cliffFloor[e] = 0f;
                         if (Land(n[e]) && IsLandCliff(cell, n[e]) && cell.Elevation > n[e].Elevation) // the higher side of a land cliff is its rock face
                         {
@@ -1542,7 +1530,7 @@ namespace NaturalHistory.World
                         if (Land(b)) { if (!Step(b)) { sum += b.SurfaceHeight; count++; } low &= Low(b); }
                         // Shore height unless highland next to the sea makes it a clifftop
                         bool wet   = Water(a) || Water(b);
-                        bool cliffTop = !low && (Sea(a) || Sea(b)) && !Cliffless(cell);
+                        bool cliffTop = !low && (Sea(a) || Sea(b)) && !cell.IsMountain;
                         // (at the lower of the waters meeting there, so a beach runs down to the sea
                         // even where a lake is next to it; the rule depends only on the cells sharing the corner)
                         float waterY = Mathf.Min(Water(a) ? a.SurfaceHeight : 9f, Water(b) ? b.SurfaceHeight : 9f);
