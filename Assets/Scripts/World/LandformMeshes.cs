@@ -966,9 +966,17 @@ namespace NaturalHistory.World
                 }
                 return best * RimFade(p, size);
             }
-            AddHeightField(b, size, 30, Height, ground, (m, h, nrm) =>
-                nrm.y < 0.7f ? Shade(rng, YardangDark, 0.06f) // the undercut, scoured flanks
-                             : Shade(rng, YardangRock, 0.05f) * Mathf.Lerp(0.9f, 1.05f, nrm.y));
+            // bare desert rock, wind-polished: grain and cracks come per pixel from the shader's rock
+            // detail (bandPalette 3, as the Massif's bare rock and the Danxia cliffs' walls use), not
+            // baked into each facet - a flat-shaded field this coarse, coloured by a hard light/dark
+            // switch on slope alone, read as a mosaic of flat tiles rather than one weathered ridge
+            AddHeightField(b, size, 40, Height, ground, (m, h, nrm) =>
+            {
+                float flank = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 0.85f, nrm.y)); // 0 in the undercut, 1 on the crest
+                var c = Color.Lerp(YardangDark, YardangRock, flank) * Range(rng, 0.97f, 1.03f);
+                c.a = 0f;
+                return c;
+            }, band: (p, h) => 1f, bandPalette: 3f);
             Vector3 On(Vector2 p) => new(p.x, ground(p) + Height(p), p.y);
             for (int i = 0; i < 46; i++) // pebbles and ventifacts on the pavement between the ridges
             {

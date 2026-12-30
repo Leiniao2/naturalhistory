@@ -91,6 +91,23 @@ public static class Harness
                 mesh = MapFeatureMeshes.CreateUnderDetail(new System.Random(seed), 1f, kind, p, null);
                 break;
             }
+            case "feature":
+            {
+                // a landform tile (LandformMeshes.cs), exactly as EncyclopediaPictures.Feature calls
+                // it, on flat ground: Yardang, Danxia, Mesa/Canyon forms, SaltLake, WhiteCliffs...
+                float Flat(Vector2 _) => 0f;
+                mesh = a[1] switch
+                {
+                    "yardang"      => MapFeatureMeshes.CreateYardang(new System.Random(seed), 1f, Flat),
+                    "danxia"       => MapFeatureMeshes.CreateDanxia(new System.Random(seed), 1f, Flat),
+                    "saltlake"     => MapFeatureMeshes.CreateSaltLake(new System.Random(seed), 1f, false, Flat),
+                    "pinksaltlake" => MapFeatureMeshes.CreateSaltLake(new System.Random(seed), 1f, true, Flat),
+                    "glacial"      => MapFeatureMeshes.CreateGlacial(new System.Random(seed), 1f, Flat),
+                    "karst"        => MapFeatureMeshes.CreateKarst(new System.Random(seed), 1f, Flat, false, 0.8f),
+                    _ => throw new ArgumentException($"unknown feature '{a[1]}'"),
+                };
+                break;
+            }
         }
         Console.WriteLine($"{mode} {a[1]}: {mesh.V.Count} verts, {mesh.T.Count / 3} tris");
         WritePly(mesh, outPath, Vector3.zero);

@@ -9,7 +9,13 @@ namespace NaturalHistory.World
     public enum TerrainFeature { None, BroadleafForest, ConiferForest, Jungle, Reef, Oasis, Volcano, Geothermal, Mesa, Canyon, Fjord, WhiteCliffs, SaltLake, PinkSaltLake, Danxia, Karst }
     public enum UnderKind { Rock, Cave, Seabed, DeepSeabed, Lakebed, Bedrock }
     public static class UnderView { public static bool IsFloor(PlantDefinition p) => p != null && p.form == "Stromatolite"; }
-    // Real SpeciesColonies.AgeZoom (1 at Quaternary-present, where every plant preview sits); the
-    // rest of that class needs the live game's player/territory types this stand-alone build lacks.
-    public static class SpeciesColonies { public static float AgeZoom(NaturalHistory.Core.GeologicalAge age) => 1f; }
+    // Real SpeciesColonies.AgeZoom/MinSpanAt/MaxSpanAt at their Quaternary-present values (where
+    // every plant preview sits); the rest of that class needs the live game's player/territory
+    // types this stand-alone build lacks.
+    public static class SpeciesColonies
+    {
+        public static float AgeZoom(NaturalHistory.Core.GeologicalAge age) => 1f;
+        public static float MinSpanAt(NaturalHistory.Core.GeologicalAge age) => 0.10f;
+        public static float MaxSpanAt(NaturalHistory.Core.GeologicalAge age) => 2.0f;
+    }
 }
