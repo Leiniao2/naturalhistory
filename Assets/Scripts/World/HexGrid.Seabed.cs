@@ -290,6 +290,7 @@ namespace NaturalHistory.World
             // (HexCell.UnderElevation), with sharper curvature right at a terrace's edge, extrapolating
             // past the fit there could lift a prop clean off the seabed
             const float margin = 1.08f;
+            var pts = new List<(Vector2 p, double y)>();
             for (int i = -n; i <= n; i++)
             for (int j = -n; j <= n; j++)
             {
@@ -297,12 +298,27 @@ namespace NaturalHistory.World
                 var p = new Vector2(0.8660254f * j, i + 0.5f * j) * (cellSize * margin / n);
                 double[] f = { 1, p.x, p.y, p.x * p.x, p.x * p.y, p.y * p.y };
                 double y = At(cell, p) - h0;
+                pts.Add((p, y));
                 for (int r = 0; r < 6; r++) { v[r] += f[r] * y; for (int c = 0; c < 6; c++) M[r, c] += f[r] * f[c]; }
             }
             var x = Solve6(M, v);
+            // At any of those same lattice points, a low, flat prop (a microbial mat's crust, mainly)
+            // reads as floating the moment the fit overshoots the real floor there, even by a little -
+            // unlike a kelp frond or a tall stand, which hides a few centimetres of error. So rather
+            // than trust the fit (clamped the same way ApplyGroundFit, MapFeatureFlap.cginc, clamps
+            // it) to never overshoot, measure its worst overshoot across the sampled lattice directly
+            // and bake that back into the constant term: every prop in this tile then sits level with
+            // the floor or a touch into it at every sampled point, never above it.
+            double worstOver = 0;
+            foreach (var (p, y) in pts)
+            {
+                double delta = x[1] * p.x + x[2] * p.y + x[3] * p.x * p.x + x[4] * p.x * p.y + x[5] * p.y * p.y;
+                delta = System.Math.Clamp(delta, -0.3, 0.3);
+                worstOver = System.Math.Max(worstOver, x[0] + delta - y);
+            }
             var block = new MaterialPropertyBlock();
             rend.GetPropertyBlock(block);
-            block.SetVector(GroundFitAId, new Vector4((float)x[0], (float)x[1], (float)x[2], (float)x[3]));
+            block.SetVector(GroundFitAId, new Vector4((float)(x[0] - worstOver), (float)x[1], (float)x[2], (float)x[3]));
             block.SetVector(GroundFitBId, new Vector4((float)x[4], (float)x[5], 1f, 0f)); // z = 1: fit on
             rend.SetPropertyBlock(block);
         }

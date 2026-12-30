@@ -354,8 +354,11 @@ void ApplyGroundFit(inout float3 p)
     // seabed closely enough everywhere; the floor is now terraced (HexCell.UnderElevation), with
     // sharper local curvature right at a terrace's edge than any quadratic can really follow, so
     // the fit can run away well past what the floor actually does nearby. Clamping how far it may
-    // move a vertex from the tile's own centre height means a bad fit can only under-tilt a prop
-    // near the edge of its tile, never float or sink it visibly.
+    // move a vertex from the tile's own centre height bounds how badly a prop can be under-tilted
+    // near the edge of its tile; A.x itself is already lowered (FitPropsToSeabed) by the fit's own
+    // worst overshoot over the same lattice it was measured on, so even a low, flat prop (a
+    // microbial mat's crust) that reads any float at all as an obvious bug sits level or a touch
+    // into the floor there instead.
     p.y += _GroundFitA.x + clamp(delta, -0.3, 0.3);
 }
 
