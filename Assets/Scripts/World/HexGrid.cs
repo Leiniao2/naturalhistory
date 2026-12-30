@@ -1409,6 +1409,18 @@ namespace NaturalHistory.World
             a?.Terrain != null && b?.Terrain != null && !a.IsWater && !b.IsWater && !a.IsMountain && !b.IsMountain
             && Mathf.Abs(a.Elevation - b.Elevation) >= LandCliffLevels;
 
+        // Where two land tiles meet, the edge halfway between their heights; but a mountain's foot is
+        // eased: the edge sits nearer the lower tile, so the climb to the peak starts on the mountain
+        // tile itself instead of making a wall at the border (both tiles compute the same value)
+        private const float MountainFootShare = 0.4f;
+
+        private static float EdgeHeight(HexCell a, HexCell b)
+        {
+            float ha = a.SurfaceHeight, hb = b.SurfaceHeight;
+            if (a.IsMountain == b.IsMountain) return (ha + hb) * 0.5f;
+            return Mathf.Min(ha, hb) + Mathf.Abs(ha - hb) * MountainFootShare;
+        }
+
         private bool Falls(HexCell from, HexCell to)
         {
             if (from.RiverOut < 0 || from.Elevation - to.Elevation < FallLevels) return false;
@@ -1493,14 +1505,14 @@ namespace NaturalHistory.World
                     for (int e = 0; e < 6; e++)
                     {
                         bool shore = Water(n[e]);
-                        cliff[e]  = Sea(n[e]) && !Low(cell); // only the open sea cuts cliffs; lake shores slope down
+                        cliff[e]  = Sea(n[e]) && !Low(cell) && !cell.IsMountain; // only the open sea cuts cliffs; lake shores slope down
                         cliffFloor[e] = 0f;
                         if (Land(n[e]) && IsLandCliff(cell, n[e]) && cell.Elevation > n[e].Elevation) // the higher side of a land cliff is its rock face
                         {
                             cliff[e] = true;
                             cliffFloor[e] = n[e].SurfaceHeight;
                         }
-                        edges[e]  = Step(n[e]) ? h : Land(n[e]) ? (h + n[e].SurfaceHeight) * 0.5f : shore && !cliff[e] && !(IsIce(cell) && Sea(n[e])) ? n[e].SurfaceHeight + ShoreLip : h;
+                        edges[e]  = Step(n[e]) ? h : Land(n[e]) ? EdgeHeight(cell, n[e]) : shore && !cliff[e] && !(IsIce(cell) && Sea(n[e])) ? n[e].SurfaceHeight + ShoreLip : h;
                         joined[e] = cell.IsMountain && Land(n[e]) && n[e].IsMountain && !Step(n[e]);
                         // an ice sheet is one surface (no groove between its tiles, nor where it meets other
                         // land: the edge blend frays it into the tundra), and its low coasts run on into
@@ -1518,7 +1530,7 @@ namespace NaturalHistory.World
                         if (Land(b)) { if (!Step(b)) { sum += b.SurfaceHeight; count++; } low &= Low(b); }
                         // Shore height unless highland next to the sea makes it a clifftop
                         bool wet   = Water(a) || Water(b);
-                        bool cliffTop = !low && (Sea(a) || Sea(b));
+                        bool cliffTop = !low && (Sea(a) || Sea(b)) && !cell.IsMountain;
                         // (at the lower of the waters meeting there, so a beach runs down to the sea
                         // even where a lake is next to it; the rule depends only on the cells sharing the corner)
                         float waterY = Mathf.Min(Water(a) ? a.SurfaceHeight : 9f, Water(b) ? b.SurfaceHeight : 9f);
