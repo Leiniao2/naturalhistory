@@ -327,7 +327,7 @@ namespace NaturalHistory.World
             bool cards = CardCrown(canopy);
             bool big = BigTree(canopy) && !cards;
             var trees = HexScatter(rng, big ? rng.Next(3, 5) : dense ? rng.Next(9, 13) : rng.Next(7, 10), apothem * 0.95f, (big ? 0.5f : dense ? 0.17f : cards ? CardStandGap : 0.22f) * size, new List<Vector2>(),
-                                   0.2f * size * PlantSpan(canopy), 0.35f * size * PlantSpan(canopy)); // (round a biowork: its crown clear of it, and of the view to it)
+                                   0.2f * size * TargetSpan(canopy), 0.35f * size * TargetSpan(canopy)); // (round a biowork: its crown clear of it, and of the view to it)
             int feature = 0;
             for (int i = 1; i < trees.Count; i++) if (trees[i].sqrMagnitude < trees[feature].sqrMagnitude) feature = i;
             for (int i = 0; i < trees.Count; i++)
@@ -337,13 +337,14 @@ namespace NaturalHistory.World
                 float s = size * (dense ? Range(rng, 0.75f, 1f) : Range(rng, 0.85f, 1.15f)) * (i == feature ? (big || cards ? 1.15f : 1.35f) : 1f)
                         * (big && BigTree(plant) ? 1.2f : cards && CardCrown(plant) ? CardStandSize : 1f);
                 int from = b.VertexCount;
-                AddCanopyPlant(b, rng, new Vector3(p.x, 0f, p.y), s, plant);
-                b.ScaleFrom(from, new Vector3(p.x, 0f, p.y), PlantSpan(plant));
+                var treeRoot = new Vector3(p.x, 0f, p.y);
+                AddCanopyPlant(b, rng, treeRoot, s, plant);
+                b.ScaleFrom(from, treeRoot, MeasuredSpanScale(b, from, treeRoot, plant));
                 if (climber != null && (i == feature || rng.NextDouble() < ClimberShare))
                 {
                     int climberFrom = b.VertexCount;
-                    AddClimber(b, rng, new Vector3(p.x, 0f, p.y), from, s, climber);
-                    b.ScaleFrom(climberFrom, new Vector3(p.x, 0f, p.y), PlantSpan(climber));
+                    AddClimber(b, rng, treeRoot, from, s, climber);
+                    b.ScaleFrom(climberFrom, treeRoot, MeasuredSpanScale(b, climberFrom, treeRoot, climber));
                 }
                 b.SinkBase(from, 0.02f * size, 0.12f * size);
             }
@@ -383,7 +384,7 @@ namespace NaturalHistory.World
                 // packed proportionally closer, so a tile of tiny moss looks as full as one of big
                 // ferns. Not in a sparse/barren region: it's meant to look nearly empty, not refilled
                 // to the usual fullness just because the species itself is small (a desert's cacti, say).
-                float span = PlantSpan(plant);
+                float span = TargetSpan(plant);
                 float density = sparse ? 1f : Mathf.Clamp(1f / span, 0.6f, 2.2f);
                 int count = Mathf.Max(1, Mathf.RoundToInt(rng.Next(min, max + 1) * density));
                 float minGap = (plant.form == "Shrub" ? Mathf.Max(gap, 0.5f * span * scale) : gap * span)
@@ -585,16 +586,34 @@ namespace NaturalHistory.World
         // hidden size multiplier out of step with the rest. The [min,max] itself narrows in the
         // earliest ages, same curve as animals (SpeciesColonies.MinSpanAt/MaxSpanAt): CurrentAge is
         // set once per period's meshes by SetAgeBoost, same as AgeSize/AgeDensity.
-        // The calibration factor (what a species' own geometry needs to reach its data span) was only
-        // ever meant to correct that geometry, not to let a species slip past the age's own ceiling -
-        // but a handful of species have a large enough factor (stromatolites ~9.9x, thrombolites
-        // ~11.6x) that multiplying it onto an already-clamped size blew straight past MaxSpanAt anyway
-        // (clamping the input doesn't bound the output of a multiplication after it). The result itself
-        // is now clamped too, the same final guarantee animals' own MemberSpan gives (SpeciesColonies).
-        static float PlantSpan(PlantDefinition plant)
+        //
+        // What a species' span should be, before its shape is even built (for spacing and density:
+        // HexScatter needs a number to pack plants by before anything exists to measure). Just the
+        // clamped data size - the actual resize (MeasuredSpanScale) corrects for the shape's own
+        // build scale separately, once there's something to measure.
+        static float TargetSpan(PlantDefinition plant) =>
+            Mathf.Clamp(plant.size, SpeciesColonies.MinSpanAt(CurrentAge), SpeciesColonies.MaxSpanAt(CurrentAge));
+
+        // The scale to resize a just-built shape (vertices `from`..VertexCount, around `root`) by, so
+        // it actually reaches TargetSpan - measured fresh off this exact instance's own geometry, the
+        // same way an animal's model is resized by memberSpan/MeshSpan(the real mesh's own bounds),
+        // not read from an offline-measured, species-wide average that can't track the random variety
+        // the shape itself introduces (and that a handful of species, like stromatolites/thrombolites,
+        // turned out to have measured wrong for to begin with - a one-off editor measurement, PlantSpanCalibration,
+        // that this replaces outright).
+        static float MeasuredSpanScale(Builder b, int from, Vector3 root, PlantDefinition plant)
         {
-            float min = SpeciesColonies.MinSpanAt(CurrentAge), max = SpeciesColonies.MaxSpanAt(CurrentAge);
-            return Mathf.Clamp(Mathf.Clamp(plant.size, min, max) * PlantSpanCalibration.For(plant.id), min, max);
+            float reach = 0f, height = 0f;
+            for (int i = from; i < b.VertexCount; i++)
+            {
+                var v = b.Vertex(i) - root;
+                reach = Mathf.Max(reach, new Vector2(v.x, v.z).magnitude);
+                height = Mathf.Max(height, v.y);
+            }
+            // reach is a radius (farthest point from root); a span is diameter-like (SpeciesColonies.MeshSpan),
+            // so compare it doubled against height, which is already a full extent from the root up
+            float measured = Mathf.Max(Mathf.Max(2f * reach, height), 1e-4f);
+            return TargetSpan(plant) / measured;
         }
 
         static void AddGroundPlant(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, float scale)
@@ -638,7 +657,7 @@ namespace NaturalHistory.World
                 for (int i = from; i < b.VertexCount; i++) top = Mathf.Max(top, b.Vertex(i).y - root.y);
                 AddFruitAndBlossom(b, rng, from, Mathf.Min(size * 0.8f * m, top * GroundFruitScale), plant);
             }
-            b.ScaleFrom(from, root, PlantSpan(plant));
+            b.ScaleFrom(from, root, MeasuredSpanScale(b, from, root, plant));
             MakeFlexible(b, from, root, Flexibility(plant.form), size);
             leafTint = Color.white;
             ClearSpores();

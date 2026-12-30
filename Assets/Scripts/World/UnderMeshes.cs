@@ -357,7 +357,7 @@ namespace NaturalHistory.World
             }
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
             ApplyShape(b, rng, from, root, plant);
-            b.ScaleFrom(from, root, PlantSpan(plant));
+            b.ScaleFrom(from, root, MeasuredSpanScale(b, from, root, plant));
             // only tall, slender plants sway in the water (MapFeature.shader ApplySway); short ones stay still
             float sway = UnderSway(plant.form);
             if (sway > 0f && PlantHeight(b, from, root) >= 0.08f * size) MakeFlexible(b, from, root, sway, size);
