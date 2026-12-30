@@ -19,6 +19,7 @@ namespace NaturalHistory.World
         public string target = "self";
         public int range = 1;
         public bool attack;                          // it is the group's attack for the turn
+        public float splash;                         // the share of its damage that foes next to the target also take (0 for none)
         public string fx;                            // the effect AnimalActionFx plays
         public string type;                          // its attack type (DamageTypes), "" for none
         public bool Targeted => target is "foe" or "attack" or "reach" or "line";
@@ -35,6 +36,7 @@ namespace NaturalHistory.World
     // used when the player says so, takes one action (or the attack, for those marked "attack"),
     // and can be used once a turn. What each does is in its description in actions.json;
     // the rules here are:
+    //  - a few ("splash" in actions.json) also hurt the foes next to their target, for that share of a normal blow
     //  - effects on others never kill (they leave at least 1 HP), except the lunge feed, which eats
     //    animals far too small to fight back, and the death roll, which is an ordinary attack
     //  - what lasts does so until the end of the next turn
@@ -486,6 +488,18 @@ namespace NaturalHistory.World
                     return false;
             }
 
+            if (a.splash > 0f && foe != null && target != null) // the blow spills over onto the target's neighbours
+            {
+                var spilled = GroupsAround(g, target, true).Where(f => f != foe && f != g).ToList();
+                foreach (var f in spilled) { HurtT(f, a.splash * Combat.Damage(g, f)); hit.Add(f); }
+                if (spilled.Count > 0 && message != null) message += Loc.F(" (it spilled over onto {0}: {1}% damage)", Names(spilled), Mathf.RoundToInt(a.splash * 100f));
+            }
+            if (a.splash > 0f && foe == null && a.target == "area" && hit.Count > 0) // an area one arcs on to those next to the ones it hit
+            {
+                var arced = hit.Where(h => h != g && h.Cell != null).SelectMany(h => GroupsAround(g, h.Cell, true)).Where(f => f != g && !hit.Contains(f)).Distinct().ToList();
+                foreach (var f in arced) { HurtT(f, a.splash * Combat.Damage(g, f)); hit.Add(f); }
+                if (arced.Count > 0 && message != null) message += Loc.F(" (it arced on to {0}: {1}% damage)", Names(arced), Mathf.RoundToInt(a.splash * 100f));
+            }
             if (message != null && !string.IsNullOrEmpty(a.type)) // how the foes' defenses met it
             {
                 var notes = hit.Where(h => h != g).Select(h => DamageTypes.Note(h, a.type)).Where(n => n != null).Distinct().ToList();
