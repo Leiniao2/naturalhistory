@@ -1064,10 +1064,11 @@ namespace NaturalHistory.World
 
             // The rock face's texture still comes from climate (sandstone in dry country, basalt by
             // volcanoes, chalk and limestone on some mild coasts, granite elsewhere) for its pattern
-            // of bedding and ledges, but its actual tint is just the ground colour it meets, so it
-            // never reads as an unrelated colour dropped in from nowhere: the lower tile it drops to
-            // at the foot for a land cliff, or its own ground on top where the foot is open sea or a
-            // lake (white cliffs keep their own chalk tint regardless)
+            // of bedding and ledges. Its tint stays that rock's own colour first (bare stone reads as
+            // bare stone even ringed by grassland or forest), just leaning a little toward the ground
+            // colour it meets - the lower tile it drops to at the foot for a land cliff, or its own
+            // ground on top where the foot is open sea or a lake - so it still doesn't read as an
+            // unrelated colour dropped in from nowhere (white cliffs keep their own chalk tint regardless)
             string cliffTex = cliff == Sandstone ? "CliffSandstone" : cliff == Basalt ? "CliffBasalt" : cliff == Chalk ? "CliffChalk"
                             : cliff == Limestone ? "CliffLimestone" : "CliffGranite";
             var cliffSurface = Surface(cliffTex);
@@ -1080,7 +1081,8 @@ namespace NaturalHistory.World
                     foot = n.Terrain.color;
                     break;
                 }
-                cliff = foot ?? (recolor.w > 0f ? new Color(recolor.x, recolor.y, recolor.z) : cell.Terrain.color);
+                var footColor = foot ?? (recolor.w > 0f ? new Color(recolor.x, recolor.y, recolor.z) : cell.Terrain.color);
+                cliff = Color.Lerp(cliff, footColor, 0.18f);
             }
 
             cell.SetGroundLook(recolor, cliff, shore, flood);
@@ -1490,6 +1492,20 @@ namespace NaturalHistory.World
                         // HexGrid.IceMargin; not where other land shares the corner, which slopes to the shore)
                         bool shelf = IsIce(cell) && (Sea(a) || Sea(b)) && !(Land(a) && !IsIce(a)) && !(Land(b) && !IsIce(b));
                         corners[i] = wet && !cliffTop && !shelf ? waterY + ShoreLip : sum / count;
+                        // A land cliff (or a waterfall step) drops straight down from its higher side: pin
+                        // this corner to the lower side's own height, overriding the ordinary average
+                        // outright, so both tiles meeting there land on exactly the same number (the two
+                        // heights' Mathf.Min is the same value computed from either side) instead of each
+                        // tile averaging its own neighbours and landing on a slightly different height -
+                        // the mismatch that showed up as a gap or a jarring step where one cliff face met
+                        // the next tile over
+                        if (!wet)
+                        {
+                            float? pin = null;
+                            if (Land(a) && Step(a)) pin = Mathf.Min(pin ?? float.PositiveInfinity, Mathf.Min(h, a.SurfaceHeight));
+                            if (Land(b) && Step(b)) pin = Mathf.Min(pin ?? float.PositiveInfinity, Mathf.Min(h, b.SurfaceHeight));
+                            if (pin.HasValue) corners[i] = pin.Value;
+                        }
                     }
 
                     var rim = new float[12];
