@@ -3,22 +3,16 @@ using UnityEngine;
 
 namespace NaturalHistory.World
 {
-    // The relief of the seabed, shown in the under view: water tiles drop below sea level with their
-    // depth (shallow shelf to abyssal plain), deeper still along winding ocean trenches, and rise
-    // to sea level where they meet the coast. Neighbouring seabed tiles share their rim heights, so
-    // the floor is one continuous surface. Lakebeds are shallow basins.
+    // The relief of the seabed, shown in the under view: sea tiles drop below sea level by their own
+    // depth's terrace level (HexCell.UnderElevation), the same ten levels and step as land's own
+    // Elevation, just mirrored downward instead of risen upward. Neighbouring seabed tiles share
+    // their rim heights, so the floor is one continuous, gradually sloping surface, not a staircase.
+    // Lakebeds are shallow basins, not terraced this way.
     public partial class HexGrid
     {
-        // Some seven terrace steps from the shore to the deepest trench: a shelving, rolling floor
-        private const float ShelfDepth   = 0.04f;  // seabed right at the coast, below the sea surface
-        private const float ShelfDrop    = 0.07f;  // the shelf deepens this much toward its edge
-        private const float ShelfHills   = 0.10f;  // sand banks and hollows on the shelf
+        // Sea floor: the same 10 terrace levels and step as land (HexCell.UnderElevation, ElevationStep),
+        // mirrored downward from the sea surface instead of risen from it
         private const float Clearance    = 0.012f; // the floor stays at least this far below the sea surface
-        private const float AbyssDepth   = 0.1f;   // the abyssal plain, below the shelf edge
-        private const float AbyssDeepen  = 0.2f;  // ...deepening further out into the open ocean
-        private const float TrenchDepth  = 0.25f;  // extra depth in a trench
-        private const float RidgeHeight  = 0.16f;  // mid-ocean ridges rise this much off the abyssal plain
-        private const float HillHeight   = 0.15f;  // abyssal hills and basins in the deep ocean
         private const float LakeDepth    = 0.05f;
         private const float WallBottom   = 3.6f;   // seabed tiles' walls reach down this far (below any trench)
 
@@ -44,8 +38,6 @@ namespace NaturalHistory.World
             foreach (var m in seabedMeshCache.Values) DestroyMesh(m);
             seabedMeshCache.Clear();
             seabedSamples.Clear();
-            var rng = new System.Random(worldSeed ^ 0x7E4C);
-            var off = new Vector3((float)rng.NextDouble(), (float)rng.NextDouble(), (float)rng.NextDouble()) * 1000f;
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
             {
@@ -56,39 +48,10 @@ namespace NaturalHistory.World
                     y = c.SurfaceHeight - 0.03f - LakeDepth * c.Depth;
                 else
                 {
-                    // shallow shelf, then a steep continental slope down to the abyssal plain
-                    float d = c.Depth;
-                    // the shelf takes the shallower ~60% of the sea, so shallow seabed is the most of it
-                    float shelf = Mathf.InverseLerp(0f, 0.55f, d);
-                    float slope = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.55f, 0.72f, d));
-                    float open  = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.72f, 1f, d));
-                    y = c.SurfaceHeight - ShelfDepth - ShelfDrop * shelf - AbyssDepth * slope - AbyssDeepen * open;
-                    var pos = c.Coordinates.ToWorldPosition(cellSize);
-                    var loop = OnMapLoop(new Vector2(pos.x, pos.z));
-                    float abyss = Mathf.InverseLerp(0.65f, 0.8f, d); // ridges, trenches and hills belong to the deep ocean
-                    // trenches: narrow, winding lines of ridged noise
-                    var p = loop * (0.12f / cellSize) + off;
-                    float trench = 1f - Mathf.Abs(PerlinNoise3D.Sample(p.x, p.y, p.z) * 2f);
-                    y -= TrenchDepth * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.82f, 0.95f, trench)) * Mathf.InverseLerp(0.7f, 0.9f, d);
-                    // mid-ocean ridges: long raised spines with a rift valley down the middle
-                    var pr = loop * (0.08f / cellSize) + off * 1.7f + Vector3.one * 333f;
-                    float spine = 1f - Mathf.Abs(PerlinNoise3D.Sample(pr.x, pr.y, pr.z) * 2f);
-                    float rise = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.65f, 0.88f, spine));
-                    float rift = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.95f, 0.99f, spine));
-                    y += (RidgeHeight * rise - RidgeHeight * 0.45f * rift) * abyss;
-                    // abyssal hills: broad rises and basins plus a finer roughness
-                    var ph = loop * (0.35f / cellSize) + off * 0.3f;
-                    var pk = loop * (0.9f / cellSize) + off * 0.6f + Vector3.one * 77f;
-                    float hills = PerlinNoise3D.Sample(ph.x, ph.y, ph.z) * 2f + PerlinNoise3D.Sample(pk.x, pk.y, pk.z) * 0.8f;
-                    y += HillHeight * hills * Mathf.Lerp(0.1f, 1f, abyss);
-                    // the shelf: long sand banks and hollows between them, fading out down the slope
-                    var pb = loop * (0.45f / cellSize) + off * 0.45f + Vector3.one * 191f;
-                    var pf = loop * (1.1f / cellSize) + off * 0.8f + Vector3.one * 59f;
-                    float banks = PerlinNoise3D.Sample(pb.x, pb.y, pb.z) * 2f + PerlinNoise3D.Sample(pf.x, pf.y, pf.z) * 0.9f;
-                    y += ShelfHills * banks * (1f - slope);
-                    // rolling relief on every scale, shelf to plain: broad swells the land's terraces would match
-                    var pw = loop * (0.22f / cellSize) + off * 0.9f + Vector3.one * 421f;
-                    y += 0.09f * PerlinNoise3D.Sample(pw.x, pw.y, pw.z) * 2f * Mathf.Lerp(0.6f, 1f, shelf);
+                    // the same 10 terrace levels as land, stepped down instead of up (UnderElevation,
+                    // from Depth), smoothed into slopes below exactly as land's Elevation is (SmoothSeabed,
+                    // UnderFloorAt)
+                    y = c.SurfaceHeight - c.UnderElevation * ElevationStep;
                     y = Mathf.Min(y, c.SurfaceHeight - Clearance);
                 }
                 seabedY[r * width + q] = y;

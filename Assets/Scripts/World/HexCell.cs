@@ -138,6 +138,10 @@ namespace NaturalHistory.World
         public float Depth { get; private set; }
         public void SetDepth(float depth) => Depth = depth;
 
+        // Water only: Depth's own 10 terrace levels, the same count and step as land's Elevation
+        // (HexGrid.Seabed), 1 at the shelf's edge to WorldGenerator.MaxElevation in the deepest trench
+        public int UnderElevation => Mathf.Clamp(1 + Mathf.FloorToInt(Depth * WorldGenerator.MaxElevation), 1, WorldGenerator.MaxElevation);
+
         // Rivers (set by HexGrid): the edge the river leaves by (-1 = none), a bit per edge it comes
         // in by, and how many river tiles drain through here (1 at a source), which sets its width.
         // Edge e faces 60e + 30 degrees clockwise from +Z.
