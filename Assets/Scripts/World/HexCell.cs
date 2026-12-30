@@ -261,6 +261,7 @@ namespace NaturalHistory.World
 
         static readonly int CliffTexId  = Shader.PropertyToID("_CliffTex");
         private Texture surfaceTexture;
+        private Texture cliffBlendTexture;
 
         // What the ground of this tile is made of when it differs from its terrain's own texture
         // (dune sand, desert pavement, salt flat, lava field...; null = the terrain texture), and the
@@ -269,13 +270,40 @@ namespace NaturalHistory.World
         {
             surfaceTexture = ground;
             charTexture = null; // the map made again: no fire has burnt it yet
+            var rock = cliff != null ? cliff : Shader.GetGlobalTexture(CliffTexId);
+            cliffBlendTexture = rock; // a neighbour blends toward this across their shared edge (SetCliffEdgeBlends)
             if (meshRenderer == null) return;
             meshRenderer.GetPropertyBlock(propBlock);
             var own = meshRenderer.sharedMaterial != null && meshRenderer.sharedMaterial.HasProperty(BaseMapId) ? meshRenderer.sharedMaterial.GetTexture(BaseMapId) : null;
             var tex = ground != null ? ground : own;
             if (tex != null) propBlock.SetTexture(BaseMapId, tex);
-            var rock = cliff != null ? cliff : Shader.GetGlobalTexture(CliffTexId);
             if (rock != null) propBlock.SetTexture(CliffTexId, rock);
+            meshRenderer.SetPropertyBlock(propBlock);
+        }
+
+        // This tile's own cliff rock (texture and tint), for a neighbour to blend toward across their
+        // shared edge (HexGrid.UpdateCliffEdgeBlend) instead of cutting straight to its own.
+        public Texture CliffBlendTexture => cliffBlendTexture;
+        public Color CliffBlendTint { get; private set; } = Color.white;
+
+        static readonly int CliffEdgeTintId = Shader.PropertyToID("_CliffEdgeTint");
+        static readonly int[] CliffEdgeTexIds =
+        {
+            Shader.PropertyToID("_CliffEdgeTex0"), Shader.PropertyToID("_CliffEdgeTex1"), Shader.PropertyToID("_CliffEdgeTex2"),
+            Shader.PropertyToID("_CliffEdgeTex3"), Shader.PropertyToID("_CliffEdgeTex4"), Shader.PropertyToID("_CliffEdgeTex5"),
+        };
+
+        // Neighbour cliff rock for each of the 6 edges (HexGrid.UpdateCliffEdgeBlend), read by the
+        // terrain shader so two different landforms' walls (a mesa's granite against a Danxia cliff's
+        // red sandstone, say) meet in a soft gradient instead of a hard line. tint.a = 0: no cliff to
+        // blend toward there (map edge, or the neighbour is water).
+        public void SetCliffEdgeBlends(Texture[] textures, Vector4[] tints)
+        {
+            if (meshRenderer == null) return;
+            meshRenderer.GetPropertyBlock(propBlock);
+            for (int e = 0; e < 6; e++)
+                propBlock.SetTexture(CliffEdgeTexIds[e], textures[e] != null ? textures[e] : Texture2D.whiteTexture);
+            propBlock.SetVectorArray(CliffEdgeTintId, tints);
             meshRenderer.SetPropertyBlock(propBlock);
         }
 
@@ -299,6 +327,7 @@ namespace NaturalHistory.World
         {
             groundRecolor = recolor;
             groundFlood = flood;
+            CliffBlendTint = cliff; // a neighbour blends toward this across their shared edge (SetCliffEdgeBlends)
             if (meshRenderer == null) return;
             meshRenderer.GetPropertyBlock(propBlock);
             propBlock.SetFloat(FloodId, flood);

@@ -1135,6 +1135,7 @@ namespace NaturalHistory.World
             {
                 yield return null;
                 UpdateEdgeBlend(cells[q, r]);
+                UpdateCliffEdgeBlend(cells[q, r]);
             }
         }
 
@@ -1144,7 +1145,36 @@ namespace NaturalHistory.World
         {
             if (cell == null) return;
             UpdateEdgeBlend(cell);
-            foreach (var n in GetNeighbors(cell)) UpdateEdgeBlend(n);
+            UpdateCliffEdgeBlend(cell);
+            foreach (var n in GetNeighbors(cell)) { UpdateEdgeBlend(n); UpdateCliffEdgeBlend(n); }
+        }
+
+        private readonly Texture[] cliffBlendTextures = new Texture[6];
+        private readonly Vector4[] cliffBlendTints    = new Vector4[6];
+
+        // Each tile's cliff rock blends a little toward its neighbours' across their shared edge (see
+        // HexTerrain.shader's CliffRock), the same way UpdateEdgeBlend already does for ground texture,
+        // so a mesa's granite wall meeting a Danxia cliff's red sandstone (say) softens into it instead
+        // of cutting straight from one to the other.
+        private void UpdateCliffEdgeBlend(HexCell cell)
+        {
+            var textures = cliffBlendTextures; var tints = cliffBlendTints;
+            if (cell == null || cell.Terrain == null) return;
+            System.Array.Clear(textures, 0, 6);
+            System.Array.Clear(tints, 0, 6);
+            if (!cell.IsWater)
+            {
+                var neighbors = EdgeNeighbors(cell);
+                for (int edge = 0; edge < 6; edge++)
+                {
+                    var n = neighbors[edge];
+                    if (n == null || n.Terrain == null || n.IsWater) continue;
+                    var tint = n.CliffBlendTint;
+                    textures[edge] = n.CliffBlendTexture;
+                    tints[edge]    = new Vector4(tint.r, tint.g, tint.b, 1f);
+                }
+            }
+            cell.SetCliffEdgeBlends(textures, tints);
         }
 
         private readonly Texture[] blendTextures = new Texture[6];

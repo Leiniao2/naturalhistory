@@ -36,6 +36,15 @@ Shader "NaturalHistory/HexTerrain"
         [HideInInspector] _EdgeTex3 ("Edge 3", 2D) = "white" {}
         [HideInInspector] _EdgeTex4 ("Edge 4", 2D) = "white" {}
         [HideInInspector] _EdgeTex5 ("Edge 5", 2D) = "white" {}
+        // Neighbour cliff rock, one per edge (set per cell by HexGrid): a different landform's wall
+        // meeting this one's blends toward it near the shared edge instead of cutting straight from
+        // one rock to the other.
+        [HideInInspector] _CliffEdgeTex0 ("Cliff edge 0", 2D) = "white" {}
+        [HideInInspector] _CliffEdgeTex1 ("Cliff edge 1", 2D) = "white" {}
+        [HideInInspector] _CliffEdgeTex2 ("Cliff edge 2", 2D) = "white" {}
+        [HideInInspector] _CliffEdgeTex3 ("Cliff edge 3", 2D) = "white" {}
+        [HideInInspector] _CliffEdgeTex4 ("Cliff edge 4", 2D) = "white" {}
+        [HideInInspector] _CliffEdgeTex5 ("Cliff edge 5", 2D) = "white" {}
     }
 
     SubShader
@@ -93,6 +102,11 @@ Shader "NaturalHistory/HexTerrain"
             float4 _EdgeTint[6];
             float  _EdgeScale[6];
             float4 _EdgeRecolor[6]; // the neighbour's _Recolor (HexCell.GroundRecolor)
+            // The neighbour's cliff rock across each edge (HexGrid.SetCliffEdgeBlends): a = 1 where
+            // there is one to blend toward (a land neighbour), 0 where there's none (map edge, water).
+            TEXTURE2D(_CliffEdgeTex0); TEXTURE2D(_CliffEdgeTex1); TEXTURE2D(_CliffEdgeTex2);
+            TEXTURE2D(_CliffEdgeTex3); TEXTURE2D(_CliffEdgeTex4); TEXTURE2D(_CliffEdgeTex5);
+            float4 _CliffEdgeTint[6];
             float  _HexApothem;
             float  _HexBlendWidth;
             float  _AntiTile;  // 1 on under-view seabed/lakebed tiles (HexCell.ShowUnder): hide the texture's repetition
@@ -173,11 +187,36 @@ Shader "NaturalHistory/HexTerrain"
                 return _HexApothem - dot(local, float2(sin(a), cos(a)));
             }
 
-            // Bare rock on steep land faces, darker and wet near the waterline
-            half3 CliffRock(float3 worldPos, float3 p, float3 n)
+            half3 CliffEdgeTex(int e, float2 uv)
+            {
+                switch (e)
+                {
+                    case 0:  return SAMPLE_TEXTURE2D(_CliffEdgeTex0, sampler_CliffTex, uv).rgb;
+                    case 1:  return SAMPLE_TEXTURE2D(_CliffEdgeTex1, sampler_CliffTex, uv).rgb;
+                    case 2:  return SAMPLE_TEXTURE2D(_CliffEdgeTex2, sampler_CliffTex, uv).rgb;
+                    case 3:  return SAMPLE_TEXTURE2D(_CliffEdgeTex3, sampler_CliffTex, uv).rgb;
+                    case 4:  return SAMPLE_TEXTURE2D(_CliffEdgeTex4, sampler_CliffTex, uv).rgb;
+                    default: return SAMPLE_TEXTURE2D(_CliffEdgeTex5, sampler_CliffTex, uv).rgb;
+                }
+            }
+
+            // Bare rock on steep land faces, darker and wet near the waterline. cw1/cw2 (0..1, from
+            // _CliffEdgeTint[e].a times how close this point is to edge e1/e2): how much this point's
+            // rock leans toward the neighbouring tile's own cliff rock across its nearest edge(s), so
+            // two different landforms' walls (a mesa's granite against a Danxia cliff's red sandstone,
+            // say) meet in a soft gradient along the shared edge instead of a hard line, matching
+            // exactly what the neighbour blends toward on its own side.
+            half3 CliffRock(float3 worldPos, float3 p, float3 n, int e1, int e2, half cw1, half cw2)
             {
                 float2 uv = n.y > 0.5 ? p.xz : (abs(n.x) > abs(n.z) ? p.zy : p.xy);
                 half3 rock = SAMPLE_TEXTURE2D(_CliffTex, sampler_CliffTex, uv * 1.5).rgb * _CliffTint.rgb;
+                half a1 = saturate(_CliffEdgeTint[e1].a) * cw1, a2 = saturate(_CliffEdgeTint[e2].a) * cw2;
+                if (a1 + a2 > 0.001)
+                {
+                    half3 r1 = CliffEdgeTex(e1, uv * 1.5) * _CliffEdgeTint[e1].rgb;
+                    half3 r2 = CliffEdgeTex(e2, uv * 1.5) * _CliffEdgeTint[e2].rgb;
+                    rock = (rock + r1 * a1 + r2 * a2) / (1.0 + a1 + a2);
+                }
                 return rock * lerp(0.7, 1.0, saturate((worldPos.y - 0.02) / 0.1));
             }
 
@@ -233,15 +272,20 @@ Shader "NaturalHistory/HexTerrain"
                 float2 wp = (i.positionWS - float3(_WrapShift, 0, 0)).xz;
                 float2 dx = ddx(wp), dy = ddy(wp); // outside the branch: derivatives need uniform flow
                 half   blendEdge = 0;              // how much of the neighbours the rim shows (no rim line there)
+                // Which of the tile's 6 edges this point is nearest (and, close to a corner, the next
+                // one too) and how close, 0..1: shared by the ground blend below (top faces only) and
+                // the cliff-rock blend (every face, since a wall stands right on its edge)
+                float2 local  = i.positionWS.xz - UNITY_MATRIX_M._m03_m23;
+                float  angle  = atan2(local.x, local.y);
+                float  sector = (angle < 0 ? angle + TWO_PI : angle) / (PI / 3.0);
+                int    e1     = (int)floor(sector) % 6;
+                int    e2     = frac(sector) < 0.5 ? (e1 + 5) % 6 : (e1 + 1) % 6;
+                half   prox1  = 1.0 - smoothstep(0.0, _HexBlendWidth, EdgeDist(e1, local));
+                half   prox2  = 1.0 - smoothstep(0.0, _HexBlendWidth, EdgeDist(e2, local));
                 [branch] if (top)
                 {
-                    float2 local  = i.positionWS.xz - UNITY_MATRIX_M._m03_m23;
-                    float  angle  = atan2(local.x, local.y);
-                    float  sector = (angle < 0 ? angle + TWO_PI : angle) / (PI / 3.0);
-                    int    e1     = (int)floor(sector) % 6;
-                    int    e2     = frac(sector) < 0.5 ? (e1 + 5) % 6 : (e1 + 1) % 6;
-                    half   w1     = saturate(_EdgeTint[e1].a) * (1.0 - smoothstep(0.0, _HexBlendWidth, EdgeDist(e1, local))); // a < 0: land next to water (Water.shader)
-                    half   w2     = saturate(_EdgeTint[e2].a) * (1.0 - smoothstep(0.0, _HexBlendWidth, EdgeDist(e2, local)));
+                    half   w1     = saturate(_EdgeTint[e1].a) * prox1; // a < 0: land next to water (Water.shader)
+                    half   w2     = saturate(_EdgeTint[e2].a) * prox2;
                     blendEdge = max(w1, w2);
                     if (w1 + w2 > 0.001)
                     {
@@ -275,11 +319,11 @@ Shader "NaturalHistory/HexTerrain"
                     // the ground texture, projected from above, streaked down them as stretched polygons.
                     // The rock is projected from the side, as on the walls; gentle slopes keep the ground.
                     half steepRock = _Land * (1.0 - smoothstep(0.55, 0.8, n.y));
-                    if (steepRock > 0.001) albedo = lerp(albedo, CliffRock(i.positionWS, p, float3(n.x, 0, n.z)), steepRock);
+                    if (steepRock > 0.001) albedo = lerp(albedo, CliffRock(i.positionWS, p, float3(n.x, 0, n.z), e1, e2, prox1, prox2), steepRock);
                 }
                 else
                 {
-                    albedo = lerp(albedo * (1.0 - _SideDarken), CliffRock(i.positionWS, p, n), _Land);
+                    albedo = lerp(albedo * (1.0 - _SideDarken), CliffRock(i.positionWS, p, n, e1, e2, prox1, prox2), _Land);
                 }
                 albedo *= _Color.rgb;
 
@@ -291,7 +335,7 @@ Shader "NaturalHistory/HexTerrain"
                 half surf  = smoothstep(0.012, 0.024, y) * (1.0 - smoothstep(0.034, 0.065, y)) * _Land * steep;
                 // Low coasts: a beach of sand (or shingle and rock) on the slope down to the water
                 half3 sand     = _Shore.rgb * lerp(0.9, 1.08, saturate(lum / max(avgLum, 0.05) * 0.5));
-                half3 shoreCol = lerp(CliffRock(i.positionWS, p, n), sand, _Shore.a) * _Color.rgb;
+                half3 shoreCol = lerp(CliffRock(i.positionWS, p, n, e1, e2, prox1, prox2), sand, _Shore.a) * _Color.rgb;
                 half  beach    = (1.0 - smoothstep(0.085, 0.115, y)) * _Land * _Shore.a * steep; // no sand band along low coasts: the ground runs into the water
                 albedo = lerp(albedo, shoreCol, max(rock, beach));
                 albedo = lerp(albedo, half3(0.93, 0.95, 0.97), surf * 0.85);
