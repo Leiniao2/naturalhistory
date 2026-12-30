@@ -68,7 +68,7 @@ namespace NaturalHistory.World
             }
             maxBlobDetail = 0;
             fineDetail = true;
-            waterPlantScale = waterBed ? WaterPlantSize * AgeWaterSize : 1f;
+            waterPlantScale = waterBed ? AgeWaterSize : 1f;
             stromatoliteTint = kind == UnderKind.Seabed ? SeaVeil : kind == UnderKind.Lakebed ? (groundwater ? Groundwater : LakeVeil) : Color.white;
             fineBlobRadius = 0.012f * size;
             skipPainted = waterBed; // mats, crusts and turf are in the floor texture there (CoverOf)
@@ -177,9 +177,9 @@ namespace NaturalHistory.World
             "Seagrass" => 1.8f, "Charophyte" => 1.6f, _ => 1f,
         };
 
-        // Under-layer plants and fungi: how much more of them a tile holds, how much closer they
-        // stand, and how much bigger they grow than their base shapes
-        const float DenseCount = 1.7f, DenseGap = 0.8f, UnderPlantScale = 1.8f;
+        // Under-layer plants and fungi: how much more of them a tile holds and how much closer they
+        // stand (their size is their own now, real height based, no extra blanket magnification)
+        const float DenseCount = 1.7f, DenseGap = 0.8f;
 
         // How much a water plant's form sways with the swell (0 = stays still)
         static float UnderSway(string form) => form switch
@@ -198,9 +198,8 @@ namespace NaturalHistory.World
         // Seabed, deep seabed and lakebed plant beds get this share of the count (caves and soil
         // keep theirs), times the period's AgeWaterDensity (up to 2.3× from the Paleogene on).
         const float WaterBedDensity = 0.75f;
-        // Seabed and lakebed plants are grown this much bigger again (same count), so the beds read
-        // as tall meadows and forests; caves' and soil's fungi keep their size. Set by CreateUnderDetail.
-        const float WaterPlantSize = 1.4f;
+        // Seabed and lakebed plants' era zoom (AgeWaterSize), same as land; caves' and soil's fungi
+        // keep their own (age, below). Set by CreateUnderDetail.
         static float waterPlantScale = 1f;
 
         // The light veil of water over the seabed and lakebed in the under view (HexGrid.UnderTint);
@@ -328,7 +327,7 @@ namespace NaturalHistory.World
             // this is only for cave and soil fungi/microbes, which don't (skipPainted stands in for
             // "is a water bed" here, AddUnderPlant has no waterBed of its own to read)
             float age = !skipPainted && (Microbial(plant) || Fungal(plant.form)) ? Mathf.Lerp(1f, AgeSize, 0.6f) : 1f;
-            float m = plant.size * scale * UnderPlantScale * waterPlantScale * age * Range(rng, 0.8f, 1.15f);
+            float m = scale * waterPlantScale * age * Range(rng, 0.8f, 1.15f);
             if (Fungal(plant.form)) m *= FungusScale; // mushrooms, brackets, moulds... were too small to see
             leafTint = plant.Tint;
             int from = b.VertexCount;
@@ -345,6 +344,7 @@ namespace NaturalHistory.World
             }
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
             ApplyShape(b, rng, from, root, plant);
+            b.ScaleFrom(from, root, PlantSpan(plant));
             // only tall, slender plants sway in the water (MapFeature.shader ApplySway); short ones stay still
             float sway = UnderSway(plant.form);
             if (sway > 0f && PlantHeight(b, from, root) >= 0.08f * size) MakeFlexible(b, from, root, sway, size);
@@ -455,8 +455,11 @@ namespace NaturalHistory.World
                     for (int k = rng.Next(8, 13); k > 0; k--)
                     {
                         var d = (flow + Random3(rng) * 0.6f + Vector3.up * 0.2f).normalized;
-                        float w = h * Range(rng, 0.026f, 0.036f);
-                        var spine = Spine(rng, top, d, h * Range(rng, 0.3f, 0.5f), 8, flow * 0.8f - Vector3.up * 0.6f, 0.5f);
+                        // bull kelp's blades at the float are a few metres at most, a small share of
+                        // the whole stipe's height (up to 36m), not the third of it a plain
+                        // h-fraction would give
+                        float w = h * Range(rng, 0.008f, 0.011f);
+                        var spine = Spine(rng, top, d, h * Range(rng, 0.08f, 0.12f), 8, flow * 0.8f - Vector3.up * 0.6f, 0.5f);
                         AddBlade(b, spine, Halves(spine, Vector3.Cross(Vector3.up, d), Range(rng, -1.5f, 1.5f),
                                                   t => w * Mathf.Lerp(0.4f, 1f, Mathf.Min(1f, t * 4f)) * (1f - 0.8f * t * t)),
                                  color * 0.95f, color * 1.1f, BladeUnder, 3, 0.4f, 3f, 0.1f, Range(rng, 0f, 6.3f));
@@ -480,8 +483,11 @@ namespace NaturalHistory.World
                         var bulb = stipe[k] + across * side * 0.015f * h;
                         Bead(b, bulb, new Vector3(0.012f, 0.02f, 0.012f) * h, color * 1.15f, across * side + tan); // the gas bulb at the blade's foot
                         var d = (across * side + tan * 0.9f + flow * 0.3f).normalized;
-                        float w = h * Range(rng, 0.032f, 0.045f) * Mathf.Lerp(1f, 0.7f, k / (float)stipe.Length);
-                        var spine = Spine(rng, bulb, d, h * Range(rng, 0.22f, 0.3f), 6, flow * 0.6f - Vector3.up * 0.4f, 0.4f);
+                        // real giant kelp blades stay a few tenths of a metre long whatever the
+                        // stipe's full height (20-45m): a small, fairly fixed share of it, not a
+                        // quarter of it as a plain h-fraction would give at that height
+                        float w = h * Range(rng, 0.008f, 0.012f) * Mathf.Lerp(1f, 0.7f, k / (float)stipe.Length);
+                        var spine = Spine(rng, bulb, d, h * Range(rng, 0.05f, 0.07f), 6, flow * 0.6f - Vector3.up * 0.4f, 0.4f);
                         AddBlade(b, spine, Halves(spine, Vector3.Cross(d, Vector3.Cross(tan, d)), Range(rng, -0.8f, 0.8f),
                                                   t => w * Mathf.Sin(Mathf.PI * Mathf.Pow(Mathf.Max(0.04f, t), 0.6f))),
                                  color * 0.9f, color * 1.1f, BladeUnder, 3, 0.45f, 2.5f, 0.15f, Range(rng, 0f, 6.3f));

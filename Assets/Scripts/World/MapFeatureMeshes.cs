@@ -1307,6 +1307,16 @@ namespace NaturalHistory.World
                     if (verts[i].y < below) verts[i] -= Vector3.up * amount;
             }
 
+            // Scales everything added since `from` uniformly about `root` by `k` in every direction
+            // (a uniform scale doesn't skew normals, unlike StretchUp's height-only stretch): a
+            // plant's whole built shape, at its canonical form proportions, resized to its species'
+            // actual span, exactly as an animal's model is resized by its own span (SpeciesColonies).
+            public void ScaleFrom(int from, Vector3 root, float k)
+            {
+                for (int i = from; i < verts.Count; i++)
+                    verts[i] = root + (verts[i] - root) * k;
+            }
+
             public Mesh ToMesh(string name)
             {
                 var mesh = new Mesh { name = name };

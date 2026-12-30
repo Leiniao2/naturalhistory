@@ -9,7 +9,7 @@ namespace NaturalHistory.World
     // AddUnderSpeciesShape first; an id not listed here falls through to the form's shape, so the
     // other species of the form are unchanged.
     //   `size` is the cell size and `m` AddUnderPlant's per-plant multiplier (plant.size, scale,
-    //   UnderPlantScale, the water-bed and age boosts, FungusScale for fungi and the random spread);
+    //   the water-bed era zoom and age boosts, FungusScale for fungi and the random spread);
     //   `s` = size * 0.05 * m is the shared shapes' "typical clump size" (UnderFlora.cs). As there,
     //   the species' tint is its actual colour.
     public static partial class MapFeatureMeshes
@@ -1632,8 +1632,10 @@ namespace NaturalHistory.World
                     float youth = Mathf.Clamp01((1f - t) * 6f); // blades at the growing tip are small
                     Bead(b, bulb, new Vector3(0.007f, 0.011f, 0.007f) * h * Mathf.Lerp(0.6f, 1f, youth), gold * 1.15f, tan + out1, 0); // (small and mostly behind the blades: an icosahedron is enough)
                     var dir = (out1 * 0.7f + tan * 0.6f + flow * 0.5f).normalized;
-                    UWKelpBlade(b, rng, bulb, dir, flow, h * Range(rng, 0.17f, 0.24f) * Mathf.Lerp(0.35f, 1f, youth),
-                                h * Range(rng, 0.022f, 0.03f), Shade(rng, gold, 0.08f), close);
+                    // a real blade stays a few tenths of a metre regardless of the stipe's own
+                    // height (which can run 20-45m): a small share of h, not a quarter of it
+                    UWKelpBlade(b, rng, bulb, dir, flow, h * Range(rng, 0.04f, 0.06f) * Mathf.Lerp(0.35f, 1f, youth),
+                                h * Range(rng, 0.006f, 0.009f), Shade(rng, gold, 0.08f), close);
                 }
             }
         }
