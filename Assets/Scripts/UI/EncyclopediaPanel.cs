@@ -498,6 +498,8 @@ namespace NaturalHistory.UI
             var lines = new List<string>();
             if (builders.Count > 0) lines.Add(Loc.F("Built by: {0}", string.Join(", ", builders)));
             if (w.terrains.Count > 0) lines.Add(Loc.F("Stands on: {0}", string.Join(", ", w.terrains.Select(Place))));
+            if (w.grounds.Count > 0) lines.Add(Loc.T("Only in hills and mountains"));
+            if (w.underground) lines.Add(Loc.T("Built underground, by its builders in the ground"));
             lines.Add(Bioworks.Effects(w));
             if (w.wreckable) lines.Add(Loc.T("Its builders' hunters can wreck it"));
             return string.Join("\n", lines);
@@ -862,12 +864,10 @@ namespace NaturalHistory.UI
             statsLabel.text = Linked(facts, e);
             statsLabel.style.display = string.IsNullOrEmpty(facts) ? DisplayStyle.None : DisplayStyle.Flex;
             descriptionLabel.text = Linked(e.description ?? "", e);
-            // which animals have it, each a link to its entry (pictures only for a short list: each is rendered)
+            // which animals have it, each a link to its entry, each rendered
             if (e.animals?.Invoke() is { Count: > 0 } have)
-                AddRelatives(Loc.F("Animals with it ({0} species)", have.Count), have.Select(d => d.id), have.Count <= PicturedAnimals);
+                AddRelatives(Loc.F("Animals with it ({0} species)", have.Count), have.Select(d => d.id));
         }
-
-        private const int PicturedAnimals = 40; // a list of animals longer than this shows names only
 
         private void ShowSpecies(SpeciesDefinition def)
         {
@@ -906,7 +906,7 @@ namespace NaturalHistory.UI
             AddRelatives(Loc.T("Can evolve into"), EvolutionData.From(def.id).Select(l => l.to));
         }
 
-        private void AddRelatives(string heading, IEnumerable<string> ids, bool pictures = true)
+        private void AddRelatives(string heading, IEnumerable<string> ids)
         {
             var defs = ids.Distinct().Select(GameDataLoader.GetSpecies).Where(d => d != null).ToList();
             if (defs.Count == 0) return;
@@ -917,11 +917,8 @@ namespace NaturalHistory.UI
                 var target = Of(Tab.Animals).FirstOrDefault(x => x.species == d);
                 if (target == null) continue;
                 var chip = new Button(() => Open(Tab.Animals, target)).WithClass("encyclopedia-chip");
-                if (pictures)
-                {
-                    chip.Add(new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("encyclopedia-chip-thumb"));
-                    chip.Q(className: "encyclopedia-chip-thumb").style.backgroundImage = Picture(d);
-                }
+                chip.Add(new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("encyclopedia-chip-thumb"));
+                chip.Q(className: "encyclopedia-chip-thumb").style.backgroundImage = Picture(d);
                 chip.Add(new Label(Loc.T(d.commonName)) { pickingMode = PickingMode.Ignore }.WithClass("encyclopedia-chip-name"));
                 row.Add(chip);
             }
