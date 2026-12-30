@@ -1077,7 +1077,11 @@ namespace NaturalHistory.World
                 Color? foot = null;
                 foreach (var n in GetNeighbors(cell))
                 {
-                    if (n?.Terrain == null || n.IsWater || !IsLandCliff(cell, n) || cell.Elevation <= n.Elevation) continue;
+                    // IsLandCliff only cares about the elevation gap, not what's down there: an
+                    // ordinary rock cliff dropping to an ice sheet shouldn't borrow that ice's own
+                    // near-white, blue-leaning colour and start reading as an ice cliff itself
+                    if (n?.Terrain == null || n.IsWater || n.Terrain.kind == TerrainKind.IceSheet
+                        || !IsLandCliff(cell, n) || cell.Elevation <= n.Elevation) continue;
                     foot = n.Terrain.color;
                     break;
                 }

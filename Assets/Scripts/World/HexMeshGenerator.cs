@@ -211,7 +211,7 @@ namespace NaturalHistory.World
         static void AddCliff(List<Vector3> verts, List<Vector2> uvs, List<int> tris, Vector3[] rim, int e, Vector3[] dirs,
                              float tileRadius, System.Func<Vector3, float, Vector2> uv, float floor = 0f, int tileSeed = 0)
         {
-            const int cols = 14;
+            const int cols = 18; // finer columns: smaller facets read as rougher, less blocky rock
             var a = rim[2 * e]; var m = rim[2 * e + 1]; var c = rim[(2 * e + 2) % 12];
             var outward = (dirs[e] + dirs[(e + 1) % 6]).normalized;
             var rng = new System.Random(tileSeed * 104729 + e * 7919 + Mathf.RoundToInt(a.y * 1e4f) * 31 + Mathf.RoundToInt(c.y * 1e4f) * 17 + Mathf.RoundToInt(m.y * 1e4f));
@@ -239,18 +239,22 @@ namespace NaturalHistory.World
                 _ => 1f,
             };
 
-            // Profile rows from the clifftop down: (height fraction, extra outward offset)
+            // Profile rows from the clifftop down: (height fraction, extra outward offset). Two more
+            // rows than before in the main body, so each band of ledges is a shorter, finer step
+            // instead of one tall, obviously flat stretch of rock.
             var rows = new (float f, float o)[]
             {
                 (1.00f,  0.000f),
+                (0.88f,  0.006f),
                 (0.82f,  0.008f), // ledges where harder beds stick out
                 (0.58f, -0.004f),
+                (0.44f,  0.007f),
                 (0.34f,  0.010f),
                 (0.00f, -0.022f), // wave-cut notch (height set below)
                 (0.00f,  0.012f), // foot
                 (0.00f,  0.085f), // boulder apron / platform at sea level
             };
-            var heightsAt = new[] { -1f, -1f, -1f, -1f, 0.085f, 0.03f, 0f }; // absolute heights near the waterline
+            var heightsAt = new[] { -1f, -1f, -1f, -1f, -1f, -1f, 0.085f, 0.03f, 0f }; // absolute heights near the waterline
             int nRows = rows.Length;
 
             var grid    = new Vector3[cols + 1, nRows];
@@ -277,11 +281,13 @@ namespace NaturalHistory.World
                         continue;
                     }
                     // Real rock relief — dents and bumps across the face and down it, coarse enough
-                    // to read at a glance (two octaves of noise, as CreateWhiteCliffs' flutes use,
-                    // not a flat random jitter), tapering to nothing at the hex corners so the wall
-                    // still meets its neighbours there
+                    // to read at a glance (as CreateWhiteCliffs' flutes use, not a flat random
+                    // jitter), tapering to nothing at the hex corners so the wall still meets its
+                    // neighbours there. A third, finer octave breaks up the two broad ones with
+                    // small, irregular crumbling instead of every facet following one smooth wave.
                     float relief = 0.22f * rise * (Mathf.PerlinNoise(noiseSeed + t * 3.2f, noiseSeed * 3f + f * 4f) - 0.5f)
-                                 + 0.10f * rise * (Mathf.PerlinNoise(noiseSeed * 2.6f + t * 8f, f * 9f) - 0.5f);
+                                 + 0.10f * rise * (Mathf.PerlinNoise(noiseSeed * 2.6f + t * 8f, f * 9f) - 0.5f)
+                                 + 0.045f * rise * (Mathf.PerlinNoise(noiseSeed * 4.1f + t * 17f, noiseSeed * 1.3f + f * 19f) - 0.5f);
                     if (heightsAt[r] < 0f) y += taper * relief * 0.4f;
                     float width = RowWidth(f);
                     float o = plan * width + taper * (rows[r].o * tileRadius / 0.985f * width + relief);
