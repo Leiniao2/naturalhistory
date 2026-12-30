@@ -42817,8 +42817,8 @@
    "v": "먹이 없음: 굶주림 (턴당 HP −{0}%)"
   },
   {
-   "k": "Great American Interchange",
-   "v": "아메리카 대교환"
+   "k": "Great Interchange",
+   "v": "생물 대교환"
   },
   {
    "k": "Lazarus Taxa",
@@ -48675,6 +48675,10 @@
   {
    "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
    "v": "같은 칸이나 이웃 칸에서 먹는 석회질로 단단한 식물을(를) 먹거나 석회질 껍데기의 동물을(를) 공격하거나 먹는다"
+  },
+  {
+   "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
+   "v": "빙상이나 툰드라에서 턴을 시작한 동물은 행동이 +2된다."
   }
  ]
 }

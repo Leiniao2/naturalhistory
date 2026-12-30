@@ -44,7 +44,7 @@ namespace NaturalHistory.World
                             MountainCenters = "himalaya"; // habitat centers on mountains (TerritoryManager.FoundBlocker)
         // Rules of a single realm's own (they change how the game works, not a number)
         public const string AheadOfTime = "chengjiang", KeepBuilders = "living_atolls", RandomTraits = "endless_forms",
-                            Tame = "fertile_crescent", OthersReappear = "bering_land_bridge", FreeActions = "ink_and_lightning",
+                            Tame = "fertile_crescent", OthersReappear = "uralian_seaway", FreeActions = "ink_and_lightning",
                             FedAround = "billabongs", FreePassage = "open_continent", SpeciesFinds = "linnaean_catalogue",
                             GroundFinds = "huttons_unconformity", CalvingSeason = "calving_season", NoDisasters = "kellwasser_survivors",
                             Exchange = "seaway_exchange", DoubleWorks = "great_carbonate_bank",
@@ -140,6 +140,9 @@ namespace NaturalHistory.World
                 // Avalonia
                 case MistakenPoint:          if (!OnDeepSeabed(g, cell)) return false; // (and no upkeep there: UpkeepFree)
                                              e.restoreAt.Add(nameof(UnderKind.DeepSeabed)); return true; // a turn's rest heals it to full (ColonyGroup.Stats)
+                // Nearctic: bering_land_bridge, a turn begun on an ice sheet or tundra (ColonyGroup.BeginTurn)
+                case "bering_land_bridge":   if (!Combat.OnSnow(cell) || g.Layer != MapLayer.Surface) return false;
+                                             e.startMoves += 2; return true;
                 // Siberia
                 case SiberianTraps:          if (!HotAround(cell)) return false; // (and no upkeep there: UpkeepFree)
                                              e.guard += 0.2f * s; return true;
@@ -184,8 +187,7 @@ namespace NaturalHistory.World
                                              e.cloak = true; return true; // hidden (protective colouring)
                 case CounterQuarter:         e.counterQuarter = true; return true; // (Combat.CounterTaken)
                 // Ural
-                case "uralian_seaway":       if (!Salt(cell)) return false;
-                                             e.holdImmune = true; e.guard += 0.05f * s; return true;
+                // (uralian_seaway: OthersReappear, EvolutionManager.CanReappear)
                 case "last_stitch":
                 {
                     int borders = land ? TerritoryOf(g.Owner).borders : 0; // no cap
@@ -668,7 +670,7 @@ namespace NaturalHistory.World
         //  living_atolls (KeepBuilders): Bioworks.Blocker and Build, the builder stays
         //  endless_forms (RandomTraits): EvolutionManager (RegisterFounder, Reproduce, Evolve) calls NewIndividual
         //  fertile_crescent (Tame): the "tame" action (AnimalActions), priced by TameCost
-        //  bering_land_bridge (OthersReappear): EvolutionManager.CanReappear
+        //  uralian_seaway (OthersReappear): EvolutionManager.CanReappear
         //  ink_and_lightning (FreeActions): AnimalActions.Blocker and Use
         //  billabongs (FedAround): Diets.Starving (FedNearCenter)
         //  open_continent (FreePassage): TerrainStress.PassLossOf

@@ -43509,8 +43509,8 @@
    "v": "Нет пищи: голодает (−{0}% ОЗ за ход)"
   },
   {
-   "k": "Great American Interchange",
-   "v": "Великий американский обмен"
+   "k": "Great Interchange",
+   "v": "Великий обмен фаунами"
   },
   {
    "k": "Lazarus Taxa",
@@ -48679,6 +48679,10 @@
   {
    "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
    "v": "Питаться на своей клетке или рядом известково-твёрдым растением, которое оно ест, или напасть на животное с известковым панцирем либо съесть его"
+  },
+  {
+   "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
+   "v": "Животные получают +2 действия в ход, начатый на ледяном щите или в тундре."
   }
  ]
 }

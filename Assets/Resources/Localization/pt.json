@@ -42353,8 +42353,8 @@
    "v": "Sem comida: passa fome (−{0}% de PV por turno)"
   },
   {
-   "k": "Great American Interchange",
-   "v": "Grande Intercâmbio Americano"
+   "k": "Great Interchange",
+   "v": "Grande Intercâmbio Biótico"
   },
   {
    "k": "Lazarus Taxa",
@@ -44947,6 +44947,10 @@
   {
    "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
    "v": "Alimentar-se, na sua casa ou ao lado, de uma planta dura de cal que come, ou atacar ou comer um animal encouraçado de cálcio"
+  },
+  {
+   "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
+   "v": "Os animais ganham +2 ações num turno que começam numa calota de gelo ou na tundra."
   }
  ]
 }

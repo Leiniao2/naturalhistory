@@ -44565,8 +44565,8 @@
    "v": "食物なし：飢える（毎ターン HP −{0}%）"
   },
   {
-   "k": "Great American Interchange",
-   "v": "アメリカ大陸間大交差"
+   "k": "Great Interchange",
+   "v": "生物大交差"
   },
   {
    "k": "Lazarus Taxa",
@@ -48715,6 +48715,10 @@
   {
    "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
    "v": "同じ区画か隣の区画で食べられる石灰質で硬い植物を食べるか、石灰質の殻をもつ動物を攻撃するか食べる"
+  },
+  {
+   "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
+   "v": "氷床またはツンドラでターンを始めた動物は、行動が+2される。"
   }
  ]
 }

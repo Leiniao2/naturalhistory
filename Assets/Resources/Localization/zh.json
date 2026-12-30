@@ -46857,8 +46857,8 @@
    "v": "没有食物：会挨饿（每回合 −{0}% 生命）"
   },
   {
-   "k": "Great American Interchange",
-   "v": "美洲生物大交换"
+   "k": "Great Interchange",
+   "v": "生物大交换"
   },
   {
    "k": "Lazarus Taxa",
@@ -48907,6 +48907,10 @@
   {
    "k": "Climbs or descends a sheer cliff or a waterfall that stops every other animal, either way up; only a glider manages the same drop, and only going down.",
    "v": "能爬上或爬下挡住其他所有动物的陡峭悬崖或瀑布，上下皆可；滑翔动物也能通过同样的落差，但只能往下。"
+  },
+  {
+   "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
+   "v": "动物在冰原或苔原上开始回合时，行动力 +2。"
   }
  ]
 }

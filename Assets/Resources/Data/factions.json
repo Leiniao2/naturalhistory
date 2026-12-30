@@ -122,14 +122,14 @@
         },
         {
           "id": "great_interchange",
-          "name": "Great American Interchange",
+          "name": "Great Interchange",
           "description": "+1 EP a turn for each other player's group inside your territory (EP grow with the period, like every reward).",
           "early": false
         },
         {
           "id": "bering_land_bridge",
           "name": "Bering Land Bridge",
-          "description": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+          "description": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
           "early": false
         }
       ]
@@ -1510,8 +1510,8 @@
         {
           "id": "uralian_seaway",
           "name": "Uralian Seaway",
-          "description": "In salt water: can't be held or stunned, 5% less damage taken.",
-          "early": true
+          "description": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+          "early": false
         },
         {
           "id": "last_stitch",

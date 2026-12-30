@@ -593,7 +593,7 @@ namespace NaturalHistory.Evolution
 
         // None of it now, its period has come, and once had, or a (playable) key species or root of
         // the tree whose first period is over (one that has only just appeared can't be called back
-        // yet: it isn't gone), or one of an earlier period another player or the wild has (bering_land_bridge);
+        // yet: it isn't gone), or one of an earlier period another player or the wild has (uralian_seaway);
         // with relict_ark none of an earlier period
         public bool CanReappear(string speciesId) =>
             GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def, RealmAbilities.PeriodsAhead(Human, def)) && !HumanOwns(speciesId)
@@ -608,7 +608,7 @@ namespace NaturalHistory.Evolution
         private static bool KeyOfPast(SpeciesDefinition def) =>
             (EvolutionData.IsKeySpecies(def.id) || EvolutionData.IsRoot(def.id)) && HasAppeared(def, -1);
 
-        // bering_land_bridge: a species another player or the wild has on the map now, if it first
+        // uralian_seaway: a species another player or the wild has on the map now, if it first
         // appeared before the period the game is in (not one of this period's newcomers)
         private bool OthersHave(string speciesId) =>
             Human != null && RealmAbilities.Has(Human, RealmAbilities.OthersReappear)

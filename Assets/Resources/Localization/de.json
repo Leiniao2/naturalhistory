@@ -42013,8 +42013,8 @@
    "v": "Keine Nahrung: es hungert (−{0}% LP pro Runde)"
   },
   {
-   "k": "Great American Interchange",
-   "v": "Großer Amerikanischer Faunenaustausch"
+   "k": "Great Interchange",
+   "v": "Großer Faunenaustausch"
   },
   {
    "k": "Lazarus Taxa",
@@ -44607,6 +44607,10 @@
   {
    "k": "Feed by a lime-hard plant it eats, on or next to its tile, or attack or eat a calcium-armoured animal",
    "v": "Auf oder neben seinem Feld von einer kalkharten Pflanze fressen, die es frisst, oder ein kalkgepanzertes Tier angreifen oder fressen"
+  },
+  {
+   "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
+   "v": "Tiere erhalten +2 Aktionen in einem Zug, den sie auf Eisschild oder Tundra beginnen."
   }
  ]
 }
