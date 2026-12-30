@@ -802,35 +802,35 @@ namespace NaturalHistory.World
         {
             float r = 2.5f * s;
             var amber = Color.Lerp(c, new Color(0.78f, 0.5f, 0.2f), 0.4f);
-            for (int k = UWCloseUp ? rng.Next(1, 4) : rng.Next(3, 7); k > 0; k--)
+            // fewer at map scale, and scattered much less far from root: the old full r (plus
+            // b.ScaleFrom's own further resize by the species' span right after) could throw a
+            // "sunk" cyst well past the seabed's fitted area, where the floor's quadratic fit is
+            // only an approximation - it reads as floating there, especially on the terraced floor
+            for (int k = UWCloseUp ? rng.Next(1, 4) : rng.Next(2, 4); k > 0; k--)
             {
                 bool sunk = rng.NextDouble() < 0.6;
                 float R = r * (UWCloseUp ? Range(rng, 0.1f, 0.15f) : Range(rng, 0.05f, 0.09f));
-                var at = root + Jitter(rng, UWCloseUp ? 0.5f * r : r) + Vector3.up * (sunk ? R * 0.5f : Range(rng, 0.3f, UWCloseUp ? 0.5f : 1f) * r);
+                var at = root + Jitter(rng, UWCloseUp ? 0.5f * r : 0.35f * r) + Vector3.up * (sunk ? R * 0.5f : Range(rng, 0.3f, UWCloseUp ? 0.5f : 1f) * r);
                 var squash = sunk && rng.NextDouble() < 0.5 ? new Vector3(1f, 0.45f, 1f) : Vector3.one;
                 var up = sunk ? Vector3.up : Random3(rng).normalized;
                 var col = Shade(rng, amber, 0.1f);
-                if (UWCloseUp)
+                // the wall: a smooth ball, its colour darker toward the silhouette's rim is left to the
+                // shading, finely pitted with pores (even at map scale, where it's cheap: no extra
+                // vertices, just a per-vertex colour); a split as a dark lens across the top, close up only
+                var (dirs, faces) = Icosphere(UWCloseUp ? 2 : 1);
+                var idx = new int[dirs.Length];
+                var rot = Quaternion.FromToRotation(Vector3.up, up);
+                for (int i = 0; i < dirs.Length; i++)
                 {
-                    // the wall: a smooth ball, its colour darker toward the silhouette's rim is left to the
-                    // shading; pores as fine darker specks; a split as a dark lens across the top
-                    var (dirs, faces) = Icosphere(2);
-                    var idx = new int[dirs.Length];
-                    var rot = Quaternion.FromToRotation(Vector3.up, up);
-                    for (int i = 0; i < dirs.Length; i++)
-                    {
-                        var d = dirs[i];
-                        float pore = Mathf.PerlinNoise(d.x * 9f + 3f, d.z * 9f + d.y * 5f) > 0.72f ? 0.7f : 1f;
-                        var p = rot * Vector3.Scale(d * R, squash);
-                        idx[i] = b.AddVertex(at + p, (rot * new Vector3(d.x / squash.x, d.y / squash.y, d.z / squash.z)).normalized,
-                                             col * pore * Mathf.Lerp(0.8f, 1.05f, 0.5f + 0.5f * d.y));
-                    }
-                    for (int f = 0; f < faces.Length; f += 3) b.AddSharedTri(idx[faces[f]], idx[faces[f + 1]], idx[faces[f + 2]], at);
-                    if (rng.NextDouble() < 0.4) // a split (the pylome-like rupture)
-                        Bead(b, at + rot * Vector3.up * R * squash.y * 0.97f, new Vector3(0.55f, 0.06f, 0.1f) * R, col * 0.35f, up);
+                    var d = dirs[i];
+                    float pore = Mathf.PerlinNoise(d.x * 9f + 3f, d.z * 9f + d.y * 5f) > 0.72f ? 0.7f : 1f;
+                    var p = rot * Vector3.Scale(d * R, squash);
+                    idx[i] = b.AddVertex(at + p, (rot * new Vector3(d.x / squash.x, d.y / squash.y, d.z / squash.z)).normalized,
+                                         col * pore * Mathf.Lerp(0.8f, 1.05f, 0.5f + 0.5f * d.y));
                 }
-                else
-                    Bead(b, at, Vector3.Scale(Vector3.one * R, squash), col, up, 1);
+                for (int f = 0; f < faces.Length; f += 3) b.AddSharedTri(idx[faces[f]], idx[faces[f + 1]], idx[faces[f + 2]], at);
+                if (UWCloseUp && rng.NextDouble() < 0.4) // a split (the pylome-like rupture): too fine to read at map scale
+                    Bead(b, at + rot * Vector3.up * R * squash.y * 0.97f, new Vector3(0.55f, 0.06f, 0.1f) * R, col * 0.35f, up);
             }
         }
 
