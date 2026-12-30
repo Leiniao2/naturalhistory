@@ -12,22 +12,22 @@
     {
       "id": "electric_discharge",
       "name": "Electric discharge",
-      "description": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for half a blow.",
+      "description": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
       "ability": "electric_shock",
       "target": "area",
       "fx": "electric",
       "type": "electric",
-      "splash": 0.5
+      "splash": 0.25
     },
     {
       "id": "noxious_spray",
       "name": "Noxious spray",
-      "description": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 50% of that blow too.",
+      "description": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
       "ability": "chemical_spray",
       "target": "foe",
       "fx": "spray",
       "type": "acid",
-      "splash": 0.5
+      "splash": 0.25
     },
     {
       "id": "tail_slap",
@@ -280,7 +280,7 @@
     {
       "id": "cavitation_snap",
       "name": "Cavitation snap",
-      "description": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 50% of that blow too.",
+      "description": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
       "species": [
         "alpheus_heterochaelis"
       ],
@@ -288,7 +288,7 @@
       "fx": "snap",
       "groups": [],
       "type": "sound",
-      "splash": 0.5
+      "splash": 0.25
     },
     {
       "id": "water_jet",
@@ -307,7 +307,7 @@
     {
       "id": "boiling_spray",
       "name": "Boiling spray",
-      "description": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 50% of that blow too.",
+      "description": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
       "species": [
         "brachinus_crepitans"
       ],
@@ -317,7 +317,7 @@
       "range": 1,
       "attack": true,
       "type": "heat",
-      "splash": 0.5
+      "splash": 0.25
     },
     {
       "id": "bubble_net",
@@ -359,7 +359,7 @@
     {
       "id": "beach_charge",
       "name": "Beach charge",
-      "description": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 50% of that blow too.",
+      "description": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
       "species": [
         "orcinus_orca"
       ],
@@ -368,12 +368,12 @@
       "attack": true,
       "fx": "surge",
       "type": "water",
-      "splash": 0.5
+      "splash": 0.25
     },
     {
       "id": "shell_smash",
       "name": "Shell smash",
-      "description": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 50% of that blow too.",
+      "description": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
       "species": [
         "enhydra_lutris",
         "gypaetus_barbatus"
@@ -384,7 +384,7 @@
       "attack": true,
       "fx": "smash",
       "type": "strike",
-      "splash": 0.5
+      "splash": 0.25
     },
     {
       "id": "army_raid",
