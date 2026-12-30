@@ -123,9 +123,11 @@ def paint(floor, cover, seed, share, count, size, opacity, rim, fuzz, mask=None)
 # name: (floor, cover repeats inside the image, share of floor covered, clumps, clump size (px),
 #        opacity, rim darkening, outline fuzz)
 COVERS = {
-    "UnderSeabedMicrobialMat":     ("UnderSeabed",     8, 0.4,  26, 48, 0.72, 0.16, 0.3),
-    "UnderLakebedMicrobialMat":    ("UnderLakebed",    8, 0.4,  26, 48, 0.72, 0.16, 0.3),
-    "UnderDeepSeabedBacterialMat": ("UnderDeepSeabed", 8, 0.33, 24, 44, 0.7,  0.12, 0.3),
+    # mats: more, smaller clumps (finer-grained, less blobby) and the wrinkled source texture
+    # tiled finer inside them, with a touch more rim definition so the clumps read more clearly
+    "UnderSeabedMicrobialMat":     ("UnderSeabed",     11, 0.42, 36, 36, 0.76, 0.20, 0.35),
+    "UnderLakebedMicrobialMat":    ("UnderLakebed",    11, 0.42, 36, 36, 0.76, 0.20, 0.35),
+    "UnderDeepSeabedBacterialMat": ("UnderDeepSeabed", 11, 0.35, 34, 32, 0.74, 0.16, 0.35),
     "UnderSeabedAlgalTurf":        ("UnderSeabed",    12, 0.3, 110, 13, 0.6,  0.03, 1.0),
     "UnderLakebedAlgalTurf":       ("UnderLakebed",   12, 0.3, 110, 13, 0.6,  0.03, 1.0),
 }

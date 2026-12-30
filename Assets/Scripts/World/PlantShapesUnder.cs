@@ -321,7 +321,7 @@ namespace NaturalHistory.World
                     float v = (t - 0.55f) / 0.45f, ang = v * Mathf.PI * 0.5f;
                     return new Vector2(R * Mathf.Cos(ang), H * (0.7f + 0.3f * Mathf.Sin(ang)));
                 }
-                UWLathe(b, foot - Vector3.up * 0.02f * H, 30, 16, Prof,
+                UWLathe(b, foot - Vector3.up * 0.02f * H, 40, 22, Prof,
                     (a, t) =>
                     {
                         // knobs from the surface point itself (not the angle), so they don't streak into the crown
@@ -329,18 +329,24 @@ namespace NaturalHistory.World
                         float x = Mathf.Cos(a) * pr.x / R, z = Mathf.Sin(a) * pr.x / R, y = pr.y / R;
                         float k1 = 2f * UWNoise3(x * 2.4f, y * 2.4f, z * 2.4f, seed);
                         float k2 = 2f * UWNoise3(x * 7f, y * 7f, z * 7f, seed + 31f);
+                        // a third, finer octave: small crumbly bumps on top of the two broad ones, so
+                        // the surface doesn't read as one smooth wavy lump at a glance
+                        float k3 = 2f * UWNoise3(x * 16f, y * 16f, z * 16f, seed + 59f);
                         // lumps push outward on the sides and upward on the crown: the radius alone can't do that at the pole
                         float w = pr.x / R;
-                        return R * (lobeAmp * Mathf.Sin(lobes * a + lobePhase) * w + knobs * (0.14f * k1 + 0.1f * k2) * Mathf.Lerp(0.5f, 1f, w));
+                        return R * (lobeAmp * Mathf.Sin(lobes * a + lobePhase) * w
+                                  + knobs * (0.14f * k1 + 0.1f * k2 + 0.035f * k3) * Mathf.Lerp(0.5f, 1f, w));
                     },
                     (a, t, y) =>
                     {
                         float lam = 0.9f + 0.1f * Mathf.Sin(y / H * 38f + 2f * UWNoise(a, t, seed)); // growth layers
+                        float fineLam = 0.96f + 0.04f * Mathf.Sin(y / H * 95f + 3f * UWNoise(a, t, seed + 13f)); // finer laminae between the coarse ones
                         float top = Mathf.SmoothStep(0f, 1f, (t - 0.55f) / 0.25f);
                         float w = Prof(t).x / R;
                         float mottle = 1f + UWNoise3(Mathf.Cos(a) * w * 3f, y / R * 3f, Mathf.Sin(a) * w * 3f, seed + 7f);
-                        var side = stone * tone * lam * Mathf.Lerp(0.55f, 0.85f, t);
-                        var crown = mat * tone * mottle; // the living mat, patchy
+                        float fineMottle = 1f + 0.5f * UWNoise3(Mathf.Cos(a) * w * 9f, y / R * 9f, Mathf.Sin(a) * w * 9f, seed + 41f);
+                        var side = stone * tone * lam * fineLam * Mathf.Lerp(0.55f, 0.85f, t);
+                        var crown = mat * tone * mottle * fineMottle; // the living mat, patchy
                         return Color.Lerp(side, crown, top);
                     });
             }
