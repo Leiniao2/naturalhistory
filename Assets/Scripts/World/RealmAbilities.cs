@@ -637,7 +637,6 @@ namespace NaturalHistory.World
             var territory = TerritoryManager.Instance;
             if (players == null || colonies == null || progression == null || territory == null || SpeciesColonies.SafariMode) return;
             ClosingJaws(colonies, territory);
-            Exchanges(players, colonies, territory, progression);
             SurvivorsArrive(players, progression);
             foreach (var p in players)
             {
@@ -685,7 +684,7 @@ namespace NaturalHistory.World
         //  linnaean_catalogue, huttons_unconformity (SpeciesFinds, GroundFinds): Discoveries.Reward
         //  calving_season (CalvingSeason): EvolutionManager.TurnsUntilReproduce and Reproduce
         //  kellwasser_survivors (NoDisasters): DisasterEffects.OnStruck
-        //  seaway_exchange (Exchange): OnTurnBegin (Exchanges)
+        //  seaway_exchange (Exchange): the Swap Sides action (AnimalActions.SwapSides)
         //  great_carbonate_bank (DoubleWorks): Bioworks' effects (WorksFactor)
         //  nama_reefs (EasyWonders): Victory.Need (WonderEase); great_rift_valley (RichWonders): WonderRewards (WonderRewardFactor)
         //  garden_of_species (MoreSpecies): EvolutionManager.SpeciesCap (ExtraSpecies)
@@ -909,32 +908,6 @@ namespace NaturalHistory.World
                 if (d < reach ? FoodWeb.HasFood(g.Definition, c, colonies, g) : d == reach && FoodWeb.ForagesOn(g.Definition, c)) return true;
             }
             return false;
-        }
-
-        // seaway_exchange: the first time a player's species is next to another player's group, for
-        // each other player, the player earns what evolving that species costs (ExchangeEp)
-        private static void Exchanges(IReadOnlyList<Player> players, SpeciesColonies colonies, TerritoryManager territory, ProgressionManager progression)
-        {
-            foreach (var p in players)
-            {
-                if (!Has(p, Exchange)) continue;
-                var mine = colonies.Groups.Where(g => g != null && g.Cell != null && g.Owner != null && g.Owner.Index == p.Index && g.Definition != null).ToList();
-                foreach (var g in mine)
-                    foreach (var other in colonies.Groups)
-                    {
-                        if (other == null || other.Cell == null || other.Owner == null || other.Owner.Index == p.Index) continue;
-                        if (territory.Distance(other.Cell, g.Cell) != 1) continue;
-                        if (progression.FirstTime($"#exchange:{p.Index}:{g.Definition.id}:{other.Owner.Index}"))
-                            Give(p, ExchangeEp(g.Definition.id), Exchange);
-                    }
-            }
-        }
-
-        // What evolving into the species costs (the cheapest way into it), or a new group's step for a root
-        public static int ExchangeEp(string speciesId)
-        {
-            var links = EvolutionData.To(speciesId).ToList();
-            return links.Count > 0 ? links.Min(EvolutionManager.EvolveCostOf) : EpCosts.Of(EvolutionManager.NewGroup);
         }
 
         // holarctic: the free tiles next to each of the player's habitat centers, for the young, so a

@@ -45399,6 +45399,34 @@
   {
    "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
    "v": "Sur les cases de mer : monter et descendre ne coûte aucune action, et aucun de tes animaux n'a faim."
+  },
+  {
+   "k": "Swap Sides",
+   "v": "Échanger les camps"
+  },
+  {
+   "k": "On the seabed: swaps sides with another player's group next to it. Your animal joins them and theirs joins you, and both act for their new player from the next turn. Only the Tethys realm's animals can (Seaway Exchange).",
+   "v": "Sur le fond marin : échange de camp avec un groupe d'un autre joueur à côté. Ton animal passe chez lui et le sien chez toi, et tous deux agissent pour leur nouveau joueur dès le tour suivant. Réservé aux animaux du royaume de la Téthys (Seaway Exchange)."
+  },
+  {
+   "k": "Only on the seabed",
+   "v": "Seulement sur le fond marin"
+  },
+  {
+   "k": "No other player's animal next to it on the seabed",
+   "v": "Aucun animal d'un autre joueur à côté sur le fond marin"
+  },
+  {
+   "k": "One side has too many species to take the other's",
+   "v": "Un camp a trop d'espèces pour accueillir celle de l'autre"
+  },
+  {
+   "k": "The {0} and the {1} swapped sides: the {0} now acts for {2}, the {1} for {3}",
+   "v": "Le {0} et le {1} ont échangé leurs camps : le {0} agit maintenant pour {2}, le {1} pour {3}"
+  },
+  {
+   "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
+   "v": "Sur le fond marin : ton animal peut échanger son camp avec un animal d'un autre joueur à côté."
   }
  ]
 }

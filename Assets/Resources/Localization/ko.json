@@ -48683,6 +48683,34 @@
   {
    "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
    "v": "바다 칸에서는 부상과 잠수에 행동이 들지 않고, 내 동물은 굶지 않는다."
+  },
+  {
+   "k": "Swap Sides",
+   "v": "진영 교환"
+  },
+  {
+   "k": "On the seabed: swaps sides with another player's group next to it. Your animal joins them and theirs joins you, and both act for their new player from the next turn. Only the Tethys realm's animals can (Seaway Exchange).",
+   "v": "해저에서 옆에 있는 다른 플레이어의 무리와 진영을 맞바꾼다. 내 동물은 상대에게, 상대 동물은 내게 넘어가며, 둘 다 다음 턴부터 새 플레이어를 위해 행동한다. 테티스 영역의 동물만 쓸 수 있다 (Seaway Exchange)."
+  },
+  {
+   "k": "Only on the seabed",
+   "v": "해저에서만"
+  },
+  {
+   "k": "No other player's animal next to it on the seabed",
+   "v": "해저 옆에 다른 플레이어의 동물이 없음"
+  },
+  {
+   "k": "One side has too many species to take the other's",
+   "v": "한쪽 종 수가 가득 차서 상대 종을 받을 수 없음"
+  },
+  {
+   "k": "The {0} and the {1} swapped sides: the {0} now acts for {2}, the {1} for {3}",
+   "v": "{0}와(과) {1}이(가) 진영을 맞바꿨다: {0}은(는) 이제 {2}, {1}은(는) {3}을(를) 위해 행동한다"
+  },
+  {
+   "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
+   "v": "해저에서 내 동물은 옆에 있는 다른 플레이어의 동물과 진영을 맞바꿀 수 있다."
   }
  ]
 }

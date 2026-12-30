@@ -48687,6 +48687,34 @@
   {
    "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
    "v": "На морских клетках: всплытие и погружение не тратят действий, и ни одно из ваших животных не голодает."
+  },
+  {
+   "k": "Swap Sides",
+   "v": "Обмен сторонами"
+  },
+  {
+   "k": "On the seabed: swaps sides with another player's group next to it. Your animal joins them and theirs joins you, and both act for their new player from the next turn. Only the Tethys realm's animals can (Seaway Exchange).",
+   "v": "На морском дне: меняется сторонами с соседней группой другого игрока. Ваше животное переходит к нему, а его — к вам, и оба действуют за нового игрока со следующего хода. Могут только животные царства Тетис (Seaway Exchange)."
+  },
+  {
+   "k": "Only on the seabed",
+   "v": "Только на морском дне"
+  },
+  {
+   "k": "No other player's animal next to it on the seabed",
+   "v": "Рядом на морском дне нет животных другого игрока"
+  },
+  {
+   "k": "One side has too many species to take the other's",
+   "v": "У одной из сторон слишком много видов, чтобы принять чужой"
+  },
+  {
+   "k": "The {0} and the {1} swapped sides: the {0} now acts for {2}, the {1} for {3}",
+   "v": "{0} и {1} поменялись сторонами: {0} теперь действует за {2}, {1} — за {3}"
+  },
+  {
+   "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
+   "v": "На морском дне: ваше животное может поменяться сторонами с соседним животным другого игрока."
   }
  ]
 }

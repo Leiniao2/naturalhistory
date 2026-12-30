@@ -1202,7 +1202,7 @@
         {
           "id": "seaway_exchange",
           "name": "Seaway Exchange",
-          "description": "The first time one of your species is next to another player's group, you earn what evolving that species costs (once for each species and player).",
+          "description": "On the seabed: your animal can swap sides with another player's animal next to it.",
           "early": true
         },
         {

@@ -62,7 +62,7 @@ namespace NaturalHistory.World
                             CuvierianThreads = "cuvierian_threads", QuillCharge = "quill_charge",
                             Engulf = "engulf", ToxicystVolley = "toxicyst_volley", Encyst = "encyst",
                             FlagellarDash = "flagellar_dash", Contract = "contract",
-                            Tame = "tame";
+                            Tame = "tame", SwapSides = "swap_sides";
 
         private const float TinyPrey = 0.05f;  // the lunge feed and bubble net eat animals this small next to it
         private const int FlashReach = 3;      // tiles the synchronous flash reaches
@@ -142,11 +142,13 @@ namespace NaturalHistory.World
             if (a.Targeted && Targets(g, a).Count == 0)
                 return a.target == "line" ? Loc.T("No free way to go") : a.id == LungeFeed || a.id == BubbleNet ? Loc.T("No small prey next to it")
                      : a.id == Engulf ? Loc.T("No smaller protist next to it")
+                     : a.id == SwapSides ? Loc.T("No other player's animal next to it on the seabed")
                      : Imitation.Is(a.id) ? Loc.T("No other kind of animal next to it has anything to learn") : Loc.T("No foe in reach");
             if (a.id == Wallow && g.Hp >= g.MaxHp && g.PoisonTurns == 0) return Loc.T("It is unhurt");
             if (a.id == SynchronousFlash && Waiting(g).Count == 0) return Loc.T("None of its kind near it is waiting to reproduce");
             if (a.id is InsulinCloud or ArmyRaid && PreyAround(g).Count == 0) return Loc.T("No prey next to it");
             if (a.id is SelfDestruct or CuvierianThreads && FoesAround(g, false).Count == 0) return Loc.T("No foe in reach");
+            if (a.id == SwapSides && !OnSeabedFloor(g)) return Loc.T("Only on the seabed");
             if (a.id == Tame)
             {
                 int cheapest = Targets(g, a).Min(t => RealmAbilities.TameCost(Combat.Defender(g, t)));
@@ -191,6 +193,7 @@ namespace NaturalHistory.World
                         if (a.id == LungeFeed || a.id == BubbleNet) { if (Tiny(g, n).Count > 0) list.Add(n); continue; }
                         if (a.id == Engulf) { if (Engulfable(g, n) != null) list.Add(n); continue; }
                         if (Imitation.Is(a.id)) { if (Imitation.Teacher(g, n, a.id) != null) list.Add(n); continue; } // any other kind, friend or foe
+                        if (a.id == SwapSides) { if (Swappable(g, n) != null) list.Add(n); continue; } // another player's group on the seabed
                         if (a.id == Tame) { if (Combat.Defender(g, n) is { Owner: null }) list.Add(n); continue; } // a wild group
                         if (a.id == BeachCharge) { if (ShorePrey(g, n) != null) list.Add(n); continue; }
                         var foe = Combat.Defender(g, n);
@@ -221,6 +224,7 @@ namespace NaturalHistory.World
             var path = new List<HexCell>();   // a dash's tiles
             int until = Turn + 1;
             ColonyGroup foe = a.id == BeachCharge ? ShorePrey(g, target) : a.id == Engulf ? Engulfable(g, target)
+                            : a.id == SwapSides ? Swappable(g, target)
                             : Imitation.Is(a.id) ? Imitation.Teacher(g, target, a.id)
                             : a.id is Stoop or Leap ? SurfaceFoe(g, target, a.id == Leap)
                             : a.target is "foe" ? Combat.Defender(g, target) : a.target == "reach" ? ReachFoe(g, target) : null;
@@ -428,6 +432,22 @@ namespace NaturalHistory.World
                     Territory.TerritoryManager.Instance?.Refresh();
                     hit.Add(foe);
                     message = Loc.F("The {0} is tamed and joins you (−{1} EP)", wild, cost);
+                    break;
+                }
+                case SwapSides:
+                {
+                    // seaway_exchange: the two groups change sides, each acting for its new player from the next turn
+                    var mine = g.Owner; var theirs = foe.Owner;
+                    string A2 = Name(g), B2 = Name(foe);
+                    var evo = Evolution.EvolutionManager.Instance;
+                    if (evo != null && (!evo.HasRoomFor(mine, foe) || !evo.HasRoomFor(theirs, g)))
+                    { message = Loc.T("One side has too many species to take the other's"); return false; }
+                    if (evo != null) { evo.ChangeOwner(g, theirs); evo.ChangeOwner(foe, mine); }
+                    else { g.Owner = theirs; foe.Owner = mine; }
+                    g.BornTurn = Turn; foe.BornTurn = Turn;
+                    Territory.TerritoryManager.Instance?.Refresh();
+                    hit.Add(foe); hit.Add(g);
+                    message = Loc.F("The {0} and the {1} swapped sides: the {0} now acts for {2}, the {1} for {3}", A2, B2, theirs.IsHuman ? Loc.T("you") : Loc.T(theirs.Name), mine.IsHuman ? Loc.T("you") : Loc.T(mine.Name));
                     break;
                 }
                 case QuillCharge:
@@ -657,6 +677,7 @@ namespace NaturalHistory.World
                     LungeFeed or BubbleNet or BeachCharge or Engulf => true,
                     Imitation.Mimic or Imitation.ColourChange or Imitation.CopyBlows => true,
                     Tame => true,                       // Blocker has checked the EP
+                    SwapSides => false,                 // a player's choice
                     SynchronousFlash => true,
                     Stoop or Leap => rng.NextDouble() < 0.5,
                     Wallow => hurt || g.PoisonTurns > 0,
@@ -724,6 +745,22 @@ namespace NaturalHistory.World
         private static ColonyGroup Engulfable(ColonyGroup g, HexCell t) =>
             GroupsAround(g, t, false).Where(o => o.Definition.kingdom == "Protista" && Size(o) < Size(g) && !Unswallowable(o))
                                      .OrderByDescending(Size).FirstOrDefault();
+
+        // seaway_exchange: standing on the seabed floor (not the water above it)
+        private static bool OnSeabedFloor(ColonyGroup g) =>
+            g?.Cell != null && g.Layer == MapLayer.Under && g.Cell.IsWater && g.Cell.Under is UnderKind.Seabed or UnderKind.DeepSeabed;
+
+        // seaway_exchange: another player's biggest group on the seabed tile `t`, one that the two can swap sides with
+        private static ColonyGroup Swappable(ColonyGroup g, HexCell t)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (g?.Owner == null || t == null || colonies == null || Ink.HidesFrom(t, g) || !t.IsWater
+                || t.Under is not (UnderKind.Seabed or UnderKind.DeepSeabed)) return null;
+            return colonies.GroupsAt(t)
+                .Where(o => o != null && o.Definition != null && o.Owner != null && o.Owner != g.Owner && o.Layer == MapLayer.Under
+                            && !Hidden(o) && !o.JustBorn)
+                .OrderByDescending(Size).FirstOrDefault();
+        }
 
         private static bool Foes(ColonyGroup a, ColonyGroup b) =>
             a != b && (a.Owner == null || b.Owner == null || a.Owner != b.Owner);

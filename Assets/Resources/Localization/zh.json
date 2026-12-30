@@ -48935,6 +48935,34 @@
   {
    "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
    "v": "在海洋格上：上升和下沉不消耗行动，你的所有动物都不会挨饿。"
+  },
+  {
+   "k": "Swap Sides",
+   "v": "交换阵营"
+  },
+  {
+   "k": "On the seabed: swaps sides with another player's group next to it. Your animal joins them and theirs joins you, and both act for their new player from the next turn. Only the Tethys realm's animals can (Seaway Exchange).",
+   "v": "在海底：与相邻的另一位玩家的单位交换阵营。你的动物归对方，对方的归你，双方从下一回合起为新玩家行动。仅特提斯域的动物可用（海道交流）。"
+  },
+  {
+   "k": "Only on the seabed",
+   "v": "只能在海底"
+  },
+  {
+   "k": "No other player's animal next to it on the seabed",
+   "v": "海底相邻格没有其他玩家的动物"
+  },
+  {
+   "k": "One side has too many species to take the other's",
+   "v": "有一方的物种数已满，装不下对方的物种"
+  },
+  {
+   "k": "The {0} and the {1} swapped sides: the {0} now acts for {2}, the {1} for {3}",
+   "v": "{0}和{1}交换了阵营：{0}现在为{2}行动，{1}为{3}行动"
+  },
+  {
+   "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
+   "v": "在海底：你的动物可以与相邻的另一位玩家的动物交换阵营。"
   }
  ]
 }

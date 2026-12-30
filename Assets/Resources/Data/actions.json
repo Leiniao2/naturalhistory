@@ -437,6 +437,14 @@
       "type": "pierce"
     },
     {
+      "id": "swap_sides",
+      "name": "Swap Sides",
+      "description": "On the seabed: swaps sides with another player's group next to it. Your animal joins them and theirs joins you, and both act for their new player from the next turn. Only the Tethys realm's animals can (Seaway Exchange).",
+      "realm": "seaway_exchange",
+      "target": "foe",
+      "fx": "alarm"
+    },
+    {
       "id": "tame",
       "name": "Tame",
       "description": "Tames a wild group next to it for EP (as many as its attack, defense, HP and moves added up): it joins your side and can act from the next turn. Only the Palearctic realm's animals can (Fertile Crescent).",

@@ -45515,6 +45515,34 @@
   {
    "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
    "v": "Sulle caselle di mare: salire e scendere non costa azioni, e nessuno dei tuoi animali soffre la fame."
+  },
+  {
+   "k": "Swap Sides",
+   "v": "Scambio di campo"
+  },
+  {
+   "k": "On the seabed: swaps sides with another player's group next to it. Your animal joins them and theirs joins you, and both act for their new player from the next turn. Only the Tethys realm's animals can (Seaway Exchange).",
+   "v": "Sul fondale: scambia schieramento con un gruppo di un altro giocatore accanto. Il tuo animale passa a lui e il suo a te, ed entrambi agiscono per il nuovo giocatore dal turno successivo. Solo gli animali del reame della Tetide possono (Seaway Exchange)."
+  },
+  {
+   "k": "Only on the seabed",
+   "v": "Solo sul fondale"
+  },
+  {
+   "k": "No other player's animal next to it on the seabed",
+   "v": "Nessun animale di un altro giocatore accanto sul fondale"
+  },
+  {
+   "k": "One side has too many species to take the other's",
+   "v": "Uno schieramento ha troppe specie per accogliere quella dell'altro"
+  },
+  {
+   "k": "The {0} and the {1} swapped sides: the {0} now acts for {2}, the {1} for {3}",
+   "v": "{0} e {1} hanno scambiato schieramento: {0} ora agisce per {2}, {1} per {3}"
+  },
+  {
+   "k": "On the seabed: your animal can swap sides with another player's animal next to it.",
+   "v": "Sul fondale: il tuo animale può scambiare schieramento con un animale di un altro giocatore accanto."
   }
  ]
 }
