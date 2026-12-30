@@ -309,8 +309,9 @@ namespace NaturalHistory.World
             };
         }
 
-        // Whether `def` lists any land habitat (a microbe of the soil rather than only of the water)
-        private static bool LivesOnLand(SpeciesDefinition def) =>
+        // Whether `def` lists any land habitat (a microbe of the soil rather than only of the water);
+        // public for PlayerManager.ChooseStartCells (an all-water starter wants a seabed cradle)
+        public static bool LivesOnLand(SpeciesDefinition def) =>
             def?.habitats != null && def.habitats.Exists(h => System.Enum.TryParse(h, out TerrainKind k) && k != TerrainKind.SaltWater && k != TerrainKind.FreshWater);
 
         // Whether a new group of `def` can be put on `cell`: its habitat, and somewhere it can move

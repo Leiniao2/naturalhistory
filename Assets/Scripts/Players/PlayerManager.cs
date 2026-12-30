@@ -115,7 +115,9 @@ namespace NaturalHistory.Players
                 var generate = grid.GenerateSteps(size.x, size.y, UnityEngine.Random.Range(1, int.MaxValue), budget);
                 while (generate.MoveNext()) yield return generate.Current;
             }
-            UnderView.Set(GameOptions.StartsUnderSea(GameOptions.StartAge));
+            // the human's own cradle decides the view the map opens on now that it need not follow
+            // the period alone (SeaStart: a seabed start for an all-water first starting animal)
+            UnderView.Set(Human?.StartCell != null ? Human.StartSite.Layer == MapLayer.Under : GameOptions.StartsUnderSea(GameOptions.StartAge));
             UnderView.Refresh(); // the layer buttons follow the lock before the Silurian
         }
 
@@ -182,6 +184,10 @@ namespace NaturalHistory.Players
 
         // Saved start cells where available; the rest spread out as far from each other as possible
         // (farthest-point sampling over land, seeded by the world seed so it repeats for a map).
+        // Each player's own cradle, sea or land (SeaStart): before the Devonian everyone's is still
+        // forced to the sea (land isn't open to settle on yet, whatever they picked); from the
+        // Devonian on, a player whose first chosen starting animal only lives in the water gets a
+        // seabed cradle while the rest get land, so a game can mix the two.
         private HexCell[] ChooseStartCells()
         {
             var result = new HexCell[players.Count];
@@ -193,44 +199,23 @@ namespace NaturalHistory.Players
                 if (cell != null && !cell.IsMountain) result[i] = cell;
             }
 
-            // Life begins in the sea: before the Devonian everyone starts on shallow seabed.
-            // The whole core (the start and its 6 neighbours) has to be open: all seabed, or all
-            // land, nothing in the way (mountains, solid rock under water, ice). Failing that, the
-            // start alone.
-            bool sea = GameOptions.StartsUnderSea(AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GameOptions.StartAge);
-            // In a sea start, seabed of the open ocean (the largest body of water, not a lake or a
-            // small enclosed sea) with room around: at least MinSeabed shallow seabed tiles joined to
-            // it. Failing that, the open ocean anywhere; failing that, any seabed.
-            var ocean = sea ? LargestWater() : null;
-            var roomy = sea ? RoomySeabed(ocean) : null;
-            List<HexCell> candidates = null;
-            foreach (var allowed in sea ? new Func<HexCell, bool>[] { roomy.Contains, ocean.Contains, _ => true } : new Func<HexCell, bool>[] { _ => true })
-            {
-                candidates = StartCandidates(sea, allowed);
-                if (candidates.Count > 0) break;
-            }
-            if (candidates.Count == 0) // all-water map: any non-mountain cell
-                for (int r = 0; r < grid.Height; r++)
-                for (int q = 0; q < grid.Width; q++)
-                    if (grid.GetCell(q, r) is { IsMountain: false } c) candidates.Add(c);
-
-            // A sea start out in the open ocean, not in a corner (a bay, a strait, a nook of the
-            // coast): only the most open stretches if there are enough of them, and openness weighs
-            // in the choice with the spread
-            var open = new Dictionary<HexCell, float>();
-            if (sea)
-            {
-                foreach (var cell in candidates) open[cell] = Openness(cell, ocean);
-                var wide = candidates.Where(c => open[c] >= OpenOcean).ToList();
-                if (wide.Count >= MinStartCandidates * Mathf.Max(1, players.Count)) candidates = wide;
-            }
-            float Open(HexCell c) => open.TryGetValue(c, out float o) ? o : 0f;
+            var wantsSea = setups.Select(SeaStart).ToArray();
+            var pools = new Dictionary<bool, (List<HexCell> candidates, Dictionary<HexCell, float> open)>();
+            foreach (bool sea in wantsSea.Distinct()) pools[sea] = StartPool(sea);
+            // if a player's own kind of start has no room at all on this map, the other kind does for sure
+            // (StartPool already falls back as far as any non-mountain cell)
+            (List<HexCell> candidates, Dictionary<HexCell, float> open) PoolFor(bool sea) =>
+                pools.TryGetValue(sea, out var pool) && pool.candidates.Count > 0 ? pool
+                    : pools.TryGetValue(!sea, out var other) ? other : (new List<HexCell>(), new Dictionary<HexCell, float>());
 
             var rng = new System.Random(grid.WorldSeed);
             var chosen = result.Where(c => c != null).ToList();
             for (int i = 0; i < result.Length; i++)
             {
-                if (result[i] != null || candidates.Count == 0) continue;
+                if (result[i] != null) continue;
+                var (candidates, open) = PoolFor(wantsSea[i]);
+                if (candidates.Count == 0) continue;
+                float Open(HexCell c) => open.TryGetValue(c, out float o) ? o : 0f;
                 HexCell best = null;
                 float bestScore = float.MinValue;
                 foreach (var cell in candidates)
@@ -244,6 +229,51 @@ namespace NaturalHistory.Players
                 if (best != null) chosen.Add(best);
             }
             return result;
+        }
+
+        // Whether `setup`'s player starts at the seabed: always before the Devonian (life is all in
+        // the sea; whatever they picked, land isn't open yet), else only if their first chosen
+        // starting animal (StarterChoices) lives only in the water (ColonyGroup.LivesOnLand) - an
+        // empty list (none chosen yet; one is picked for them later) keeps today's land default.
+        private static bool SeaStart(PlayerSetup setup)
+        {
+            var age = AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GameOptions.StartAge;
+            if (GameOptions.StartsUnderSea(age)) return true;
+            var first = setup.starters is { Count: > 0 } ? GameDataLoader.GetSpecies(setup.starters[0]) : null;
+            return first != null && !ColonyGroup.LivesOnLand(first);
+        }
+
+        // The whole core (the start and its 6 neighbours) has to be open: all seabed, or all land,
+        // nothing in the way (mountains, solid rock under water, ice). Failing that, the start alone.
+        private (List<HexCell> candidates, Dictionary<HexCell, float> open) StartPool(bool sea)
+        {
+            // In a sea start, seabed of the open ocean (the largest body of water, not a lake or a
+            // small enclosed sea) with room around: at least MinSeabed shallow seabed tiles joined to
+            // it. Failing that, the open ocean anywhere; failing that, any seabed.
+            var ocean = sea ? LargestWater() : null;
+            var roomy = sea ? RoomySeabed(ocean) : null;
+            List<HexCell> candidates = null;
+            foreach (var allowed in sea ? new Func<HexCell, bool>[] { roomy.Contains, ocean.Contains, _ => true } : new Func<HexCell, bool>[] { _ => true })
+            {
+                candidates = StartCandidates(sea, allowed);
+                if (candidates.Count > 0) break;
+            }
+            if (candidates.Count == 0) // an all-land or all-water map: any non-mountain cell of the right kind
+                for (int r = 0; r < grid.Height; r++)
+                for (int q = 0; q < grid.Width; q++)
+                    if (grid.GetCell(q, r) is { IsMountain: false } c && c.IsWater == sea) candidates.Add(c);
+
+            // A sea start out in the open ocean, not in a corner (a bay, a strait, a nook of the
+            // coast): only the most open stretches if there are enough of them, and openness weighs
+            // in the choice with the spread
+            var open = new Dictionary<HexCell, float>();
+            if (sea)
+            {
+                foreach (var cell in candidates) open[cell] = Openness(cell, ocean);
+                var wide = candidates.Where(c => open[c] >= OpenOcean).ToList();
+                if (wide.Count >= MinStartCandidates * Mathf.Max(1, players.Count)) candidates = wide;
+            }
+            return (candidates, open);
         }
 
         // Start tiles: open (OpenStart) and allowed, best with the whole core open too (when there are
