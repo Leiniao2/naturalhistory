@@ -21849,7 +21849,9 @@
   },
   {
    "species": "ursus_maritimus",
-   "functions": [],
+   "functions": [
+    "thick_hide"
+   ],
    "behaviors": [
     "diving"
    ]
@@ -21897,6 +21899,34 @@
    "behaviors": [
     "silk_shelters"
    ]
+  },
+  {
+   "species": "ovis_canadensis",
+   "functions": [
+    "thick_hide"
+   ],
+   "behaviors": []
+  },
+  {
+   "species": "bison_priscus",
+   "functions": [
+    "thick_hide"
+   ],
+   "behaviors": []
+  },
+  {
+   "species": "gulo_gulo",
+   "functions": [
+    "thick_hide"
+   ],
+   "behaviors": []
+  },
+  {
+   "species": "arctodus_simus",
+   "functions": [
+    "thick_hide"
+   ],
+   "behaviors": []
   }
  ],
  "speciesInnateAdd": [
