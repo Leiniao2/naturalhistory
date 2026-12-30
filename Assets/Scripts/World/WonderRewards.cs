@@ -23,7 +23,8 @@ namespace NaturalHistory.World
     //    breedDiscount, breedCooldown, vision), added with the realm abilities (RealmAbilities.For)
     //    and held to the same caps (TraitBonuses).
     // `where` limits a TraitEffects one to the player's groups in water, on land, under the
-    // surface (the layer under it), in the sky, or on tiles averaging below 5 °C ("cold").
+    // surface (the layer under it), in the sky, on tiles averaging below 5 °C ("cold"), or on one of
+    // the player's bat roosts ("bat_roost": great_bat_cave's sight).
     public static class WonderRewards
     {
         [Serializable]
@@ -106,6 +107,7 @@ namespace NaturalHistory.World
                 "underground" => g.Layer == MapLayer.Under && !cell.IsWater,
                 "sky"   => g.Layer == MapLayer.Sky,
                 "cold"  => Climate.ClimateSystem.Instance != null && Climate.ClimateSystem.Instance.Get(cell).TemperatureC < 5f,
+                "bat_roost" => Bioworks.OnOwn(g, "bat_roost"),
                 _       => true,
             };
         }
@@ -164,6 +166,7 @@ namespace NaturalHistory.World
                 "underground" => Loc.F("underground: {0}", what),
                 "sky"   => Loc.F("in the sky: {0}", what),
                 "cold"  => Loc.F("below 5 °C: {0}", what),
+                "bat_roost" => Loc.F("on your bat roosts: {0}", what),
                 _       => what,
             };
         }
