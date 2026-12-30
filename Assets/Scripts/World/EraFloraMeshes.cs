@@ -428,8 +428,10 @@ namespace NaturalHistory.World
         // the bigger the multiplier, so a tiny Ediacaran alga or Devonian Cooksonia still reads at map
         // scale without needing its own hand-tuned value.
         static float AgeSize = 1f, AgeDensity = 1f;
+        static GeologicalAge CurrentAge = GeologicalAge.Quaternary; // for PlantSpan's age-narrowed [min,max]
         public static void SetAgeBoost(GeologicalAge age)
         {
+            CurrentAge = age;
             AgeSize = SpeciesColonies.AgeZoom(age);
             AgeDensity = AgeBoost(age);
             AgeWaterDensity = WaterBoost(age);
@@ -580,11 +582,11 @@ namespace NaturalHistory.World
         // A species' span (plants.json "size"), applied as a single final resize of its whole built
         // shape, exactly as an animal's own span resizes its model (SpeciesColonies.MemberSpan):
         // never an input into the shape's own proportions, so no form or species keeps its own
-        // hidden size multiplier out of step with the rest.
-        const float MinPlantSpan = 0.1f, MaxPlantSpan = 2f;
-        // The clamped data span (what the species physically means, same formula as animals) times
-        // its shape's own calibration (what its particular geometry needs to reach that span: PlantSpanCalibration.cs)
-        static float PlantSpan(PlantDefinition plant) => Mathf.Clamp(plant.size, MinPlantSpan, MaxPlantSpan) * PlantSpanCalibration.For(plant.id);
+        // hidden size multiplier out of step with the rest. The [min,max] itself narrows in the
+        // earliest ages, same curve as animals (SpeciesColonies.MinSpanAt/MaxSpanAt): CurrentAge is
+        // set once per period's meshes by SetAgeBoost, same as AgeSize/AgeDensity.
+        static float PlantSpan(PlantDefinition plant) =>
+            Mathf.Clamp(plant.size, SpeciesColonies.MinSpanAt(CurrentAge), SpeciesColonies.MaxSpanAt(CurrentAge)) * PlantSpanCalibration.For(plant.id);
 
         static void AddGroundPlant(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, float scale)
         {

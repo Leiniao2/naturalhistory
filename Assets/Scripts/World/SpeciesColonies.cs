@@ -50,13 +50,20 @@ namespace NaturalHistory.World
         // (the slender are enlarged for their silhouette).
         private const float SizeSpanPerMetre     = 0.75f;
         // Nothing is drawn wider than MaxSpan, swimmers and giants included (a hard cap: the biggest
-        // of each age all come out this wide), so they don't spill far over onto the next tiles
-        private const float MaxSpan              = 2.0f; // in cells
+        // of each age all come out this wide), so they don't spill far over onto the next tiles. Like
+        // AgeZoom, this cap itself narrows in the earliest ages: a Quaternary blue whale can fill 2
+        // cells, but the Ediacaran's biggest fronds and the Cambrian's first giants didn't tower over
+        // their world that way yet, so the ceiling (and the floor, EarlyMinSpan) sit close to 0.5
+        // there and fan out to [MinSpan, MaxSpan] by the Quaternary, on the same geometric curve as
+        // AgeZoom (see MinSpanAt/MaxSpanAt). This applies to plants too (EraFloraMeshes.PlantSpan).
+        private const float MaxSpan              = 2.0f; // in cells, from the Quaternary onward
+        private const float EarlyMaxSpan         = 0.75f; // ...in the Ediacaran
         private const float TileSpan             = 1f;   // a tile's width, in cells
         private const float LargeFlierCm         = 90f;  // fliers this long or longer stand alone on their tile
         // Whatever the real size or framing, nothing is drawn smaller than this, the same for every
         // animal, flying or not, insect, vertebrate or microbe, in every age
-        private const float MinSpan              = 0.10f;
+        private const float MinSpan              = 0.10f; // from the Quaternary onward
+        private const float EarlyMinSpan         = 0.25f; // ...in the Ediacaran
         // ...and however thin its body (a brittle star's five thin arms, a sea lily's fronds, a
         // stick insect), its silhouette is drawn at least about this big: a model is enlarged, up to
         // MaxVisibleBoost times and MaxVisibleSpan, until a square as big as its largest silhouette (from above or the
@@ -869,10 +876,19 @@ namespace NaturalHistory.World
         // (2.5, 2.32, 2.14, 1.98… ×0.93 a period). (Following each age's biggest animal jumped from about 2.3 in the
         // Cambrian to 1 in the Ordovician. In the Quaternary a rabbit is about 0.6 cells, a wolf 0.9,
         // an elephant 1.5 and a blue whale 2.3.)
-        public static float AgeZoom(GeologicalAge age)
+        public static float AgeZoom(GeologicalAge age) => AgeFade(EarlyAgeZoom, LateAgeZoom, age);
+
+        // The size floor and ceiling at `age`: EarlyMinSpan/EarlyMaxSpan in the Ediacaran, fanning
+        // out to MinSpan/MaxSpan by the Quaternary, on the same curve as AgeZoom
+        public static float MinSpanAt(GeologicalAge age) => AgeFade(EarlyMinSpan, MinSpan, age);
+        public static float MaxSpanAt(GeologicalAge age) => AgeFade(EarlyMaxSpan, MaxSpan, age);
+
+        // A geometric fade from `early` (at ZoomFadeFrom) to `late` (at ZoomFadeTo), the same share
+        // smaller (or bigger) each period over all thirteen periods
+        private static float AgeFade(float early, float late, GeologicalAge age)
         {
             float t = Mathf.InverseLerp((float)ZoomFadeFrom, (float)ZoomFadeTo, (float)age);
-            return EarlyAgeZoom * Mathf.Pow(LateAgeZoom / EarlyAgeZoom, t);
+            return early * Mathf.Pow(late / early, t);
         }
 
         private static Mesh LoadMesh(string path)
@@ -1024,17 +1040,18 @@ namespace NaturalHistory.World
             // is wide, and the snake drawn as long as that coil takes (not a snail, slithering too)
             bool coiled = Coils(def, style) && Elongated(mesh);
             float coilShare = coiled ? CoilShare : 1f;
+            float maxSpan = MaxSpanAt(age), minSpan = MinSpanAt(age);
             float memberSpan = LengthSpan(def, coilShare) * zoom;
-            memberSpan = Mathf.Min(memberSpan, MaxSpan);
+            memberSpan = Mathf.Min(memberSpan, maxSpan);
             // wider than a tile: fewer of them, so the group doesn't pile up
             if (memberSpan > TileSpan) count = Mathf.Max(1, Mathf.RoundToInt(count * TileSpan / memberSpan));
-            memberSpan = Mathf.Max(memberSpan, MinSpan);
+            memberSpan = Mathf.Max(memberSpan, minSpan);
             if (coiled) { boost = 1f; return memberSpan / coilShare; } // the coil reads as it is
             // slender bodies: enlarged until their silhouette reads (fewer members for it, as above)
             boost = Slender(def, mesh) ? VisibleBoost(def, mesh, style, memberSpan, MinVisibleSpan) : 1f;
             if (boost > 1f)
             {
-                float enlarged = Mathf.Min(memberSpan * boost, Mathf.Max(memberSpan, MaxVisibleSpan), MaxSpan);
+                float enlarged = Mathf.Min(memberSpan * boost, Mathf.Max(memberSpan, MaxVisibleSpan), maxSpan);
                 boost = enlarged / memberSpan;
                 count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(boost)));
                 memberSpan = enlarged;
