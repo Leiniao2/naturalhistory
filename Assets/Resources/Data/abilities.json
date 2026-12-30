@@ -55,9 +55,7 @@
    "name": "Poisonous",
    "description": "Its body is poisonous: whatever attacks it is poisoned. Its predators, used to it, eat it unharmed.",
    "unlockFunctions": [
-    "toxic_skin",
-    "warning_colours",
-    "mullerian_mimicry"
+    "toxic_skin"
    ],
    "groups": [
     "Demosponge",
@@ -73,6 +71,57 @@
    ],
    "unlockBehaviors": [],
    "type": "toxic"
+  },
+  {
+   "id": "aposematism",
+   "name": "Warning colours",
+   "description": "Bright colours that advertise poison: no hunter swallows it whole, and an AI player's or wild species that has attacked one animal in warning colours never goes for one again, nor for their harmless mimics.",
+   "unlockFunctions": [
+    "warning_colours"
+   ],
+   "unlockBehaviors": [],
+   "groups": [],
+   "species": [
+    "phyllobates_terribilis",
+    "micrurus_fulvius",
+    "salamandra_salamandra",
+    "seven_spot_ladybird",
+    "glaucus_atlanticus",
+    "vespa_mandarinia"
+   ],
+   "type": "toxic"
+  },
+  {
+   "id": "mimicry_ring",
+   "name": "Mimicry ring",
+   "description": "Wears the one warning pattern many poisonous species share, so hunters learn it faster: it counts as warning colours, and when anything attacks it, every AI player's and wild species with a group on its tile or next to it learns to leave warning colours alone too.",
+   "unlockFunctions": [
+    "mullerian_mimicry"
+   ],
+   "unlockBehaviors": [],
+   "groups": [],
+   "species": [
+    "monarch_butterfly",
+    "bombus_terrestris",
+    "apis_mellifera"
+   ],
+   "type": "toxic"
+  },
+  {
+   "id": "tool_use",
+   "name": "Tool use",
+   "description": "Uses stones and rocks as tools: it can break into armour with the special action Shell smash.",
+   "unlockFunctions": [],
+   "unlockBehaviors": [
+    "tool_use"
+   ],
+   "groups": [],
+   "species": [
+    "pan_troglodytes",
+    "enhydra_lutris",
+    "gypaetus_barbatus"
+   ],
+   "type": "strike"
   },
   {
    "id": "electric_shock",
@@ -446,9 +495,7 @@
     "gerrothorax_pulcherrimus",
     "beelzebufo_ampinga"
    ],
-   "unlockBehaviors": [
-    "freezing"
-   ]
+   "unlockBehaviors": []
   },
   {
    "id": "burrow",
@@ -614,9 +661,7 @@
     "mellivora_capensis",
     "placodus_gigas"
    ],
-   "unlockBehaviors": [
-    "tool_use"
-   ],
+   "unlockBehaviors": [],
    "unlockFunctions": [
     "crushing_jaws"
    ],

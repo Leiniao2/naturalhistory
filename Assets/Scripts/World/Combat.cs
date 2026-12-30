@@ -114,9 +114,41 @@ namespace NaturalHistory.World
         private static bool Unseen(ColonyGroup attacker, ColonyGroup g) =>
             Cloaked(g) && !SeesThrough(attacker) && !Touching(attacker, g) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
 
-        // TraitEffects.unpalatable: AI players and wild animals leave it alone, though they see it
+        // Warning colours (Abilities.Aposematism, MimicryRing): an AI player's or wild species that
+        // has attacked an animal in them has learnt (SpeciesTraits.wary, Teach) and goes for none
+        // again, nor for their harmless mimics (TraitEffects.unpalatable: Batesian mimicry), though
+        // it sees them. The human's animals learn nothing: the player decides
+        public static bool Warns(ColonyGroup g) =>
+            g != null && (Abilities.Has(g, Abilities.Aposematism) || Abilities.Has(g, Abilities.MimicryRing));
         private static bool Shunned(ColonyGroup attacker, ColonyGroup g) =>
-            (attacker.Owner == null || !attacker.Owner.IsHuman) && TraitBonuses.Effects(g).unpalatable;
+            (attacker.Owner == null || !attacker.Owner.IsHuman) && (Warns(g) || TraitBonuses.Effects(g).unpalatable) && Traits(attacker) is { wary: true };
+
+        // `attacker` went for `defender`: if it wears warning colours the attacker's species learns,
+        // and with a mimicry ring (one pattern shared by many poisonous species, so hunters learn it
+        // faster) so does every AI or wild species with a group on its tile or next to it
+        private static void Teach(ColonyGroup attacker, ColonyGroup defender, List<string> notes, string A)
+        {
+            if (!Warns(defender)) return;
+            if (Learn(attacker)) notes.Add(Loc.F("the {0} learnt to fear its warning colours", A));
+            if (!Abilities.Has(defender, Abilities.MimicryRing)) return;
+            var colonies = SpeciesColonies.Instance;
+            var grid = HexGrid.Instance;
+            if (colonies == null || grid == null || defender.Cell == null) return;
+            foreach (var t in new List<HexCell>(grid.GetNeighbors(defender.Cell)) { defender.Cell })
+                foreach (var other in colonies.GroupsAt(t))
+                    if (other != attacker && other != defender && Foes(other, defender)) Learn(other);
+        }
+        private static bool Learn(ColonyGroup g)
+        {
+            if (g?.Owner != null && g.Owner.IsHuman) return false;
+            var t = Traits(g);
+            if (t == null || t.wary) return false;
+            t.wary = true;
+            return true;
+        }
+        private static Evolution.SpeciesTraits Traits(ColonyGroup g) =>
+            g?.Definition == null || Evolution.EvolutionManager.Instance == null ? null
+            : Evolution.EvolutionManager.Instance.TraitsOf(g.Owner != null ? g.Owner.Index : Evolution.EvolutionManager.WildPlayer, g.Definition.id);
 
         // A newborn group's share of the damage with TraitEffects.newbornShield (ColonyGroup.Newborn)
         public const float NewbornGuard = 0.5f;
@@ -467,6 +499,7 @@ namespace NaturalHistory.World
             if (AnimalActions.Repel(defender, attacker) is string repelled) notes.Add(repelled); // bitter blood, slime (AnimalActions)
             if (Abilities.Has(defender, Abilities.ChemicalSpray) && Takes(attacker, "acid", notes))
             { attacker.StopHealing(); notes.Add(Loc.F("the {0} was sprayed with a foul chemical: it can't heal next turn", A)); }
+            Teach(attacker, defender, notes, A); // warning colours
             TypedAbilities.Touch(defender, attacker, notes, D, A); // stinging cells, venomous spines, itching hairs, a flash... (abilities.json)
 
             if (defender.Hp <= 0f && RealmAbilities.WinsOver(attacker, defender))
@@ -543,9 +576,9 @@ namespace NaturalHistory.World
 
         // Spiny, rolled-up or shelled prey can't be eaten in one go: it is fought instead. A crushing
         // bite gets through. Items can make it unswallowable too (TraitEffects.swallowImmune: spines,
-        // quills, warning colours...). A herd or school with a friend next to it can't be singled out.
+        // quills...), and nothing swallows an animal in warning colours. A herd or school with a friend next to it can't be singled out.
         private static bool Unswallowable(ColonyGroup g, bool crush) =>
-            TraitBonuses.Effects(g).swallowImmune || AnimalActions.Unswallowable(g) ||
+            TraitBonuses.Effects(g).swallowImmune || AnimalActions.Unswallowable(g) || Warns(g) ||
             (!crush && (Abilities.Has(g, Abilities.RollUp) || Abilities.Has(g, Abilities.ShellRetreat))) ||
             ((Abilities.Has(g, Abilities.Herding) || Abilities.Has(g, Abilities.Schooling)) && FriendNear(g, g.Cell, null));
 

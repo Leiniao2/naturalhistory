@@ -176,7 +176,7 @@ namespace NaturalHistory.Data
         public bool poisonMemory;     // poisoned once by a species, never again by that one (SpeciesTraits.immuneTo; ColonyGroup.Poison)
         public bool healBlockImmune;  // nothing stops it healing (ColonyGroup.StopHealing)
         public bool newbornShield;    // its newborn groups take half the damage for their first NewbornTurns turns (Combat)
-        public bool unpalatable;      // AI players and wild animals don't go for it, though they see it (Combat.Defender)
+        public bool unpalatable;      // looks like warning colours: AI players and wild animals that have learnt them leave it alone (Combat.Shunned)
         public bool kinFeed;          // it doesn't go hungry while one of its player's groups of its species next to it finds food (Diets)
     }
 

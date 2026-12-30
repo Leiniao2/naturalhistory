@@ -614,7 +614,13 @@
         "what": [
           "Lakebed"
         ]
-      }
+      },
+      "effects": {
+        "cloak": true
+      },
+      "when": [
+        "still"
+      ]
     },
     {
       "id": "startle_escape",

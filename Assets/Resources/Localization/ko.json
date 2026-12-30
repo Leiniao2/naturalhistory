@@ -48025,8 +48025,8 @@
    "v": "껍데기가 있거나, 몸을 말았거나, 몸을 부풀린 동물은 통째로 삼켜지지 않는다. 부수는 이빨은 그래도 삼킨다. 가시와 상어의 방패비늘은 동물의 반격을 2배로 만든다."
   },
   {
-   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
-   "v": "의태는 세 가지다: 은폐 의태는 동물을 잔가지나 돌처럼 보이게 하고, 베이츠 의태와 뮐러 의태를 하는 동물은 경고색을 두른다: 통째로 삼켜지지 않는다."
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; a Batesian mimic only looks poisonous, yet hunters that have learnt warning colours leave it alone; Müllerian mimics share one warning pattern, so hunters learn it faster.",
+   "v": "의태에는 세 가지가 있다: 위장 의태는 동물을 나뭇가지나 돌처럼 보이게 한다. 베이츠 의태자는 독이 있어 보일 뿐이지만, 경고색을 배운 사냥꾼은 건드리지 않는다. 뮐러 의태자는 하나의 경고 무늬를 함께 써서 사냥꾼이 더 빨리 배운다."
   },
   {
    "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
@@ -48907,6 +48907,406 @@
   {
    "k": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
    "v": "숨을 참고 얕은 물 바닥까지 내려간다(수달, 물총새, 하마, 펭귄)."
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "주변 물에 강한 전류를 흘린다: 같은 칸과 같은 층의 인접 칸에 있는 다른 세력의 동물 모두가 일반 공격을 받고 기절한다(다음 턴 행동 절반). 죽이지는 않는다. 전류는 맞은 대상 옆의 적에게도 튀어 일반 공격의 4분의 1 피해를 준다."
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
+   "v": "인접한 동물에게 타는 듯한 화학물질을 뿌린다: 일반 공격, 다음 턴 행동 절반. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "하늘에서 날개를 접고 아래나 2칸 이내의 땅 또는 수면 위 동물에게 내리꽂힌다: 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
+   "v": "큰 집게발을 아주 빠르게 닫아 터지는 거품이 충격파를 낸다: 인접한 동물은 일반 공격을 받고 기절한다(다음 턴 행동 절반). 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "꽁무니에서 끓는 화학물질을 인접한 동물에게 뿜는다: 제자리에서 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "해변으로 돌진하거나 얼음 위로 파도를 덮쳐, 물과 맞닿은 육지 칸에서 먹이를 낚아챈다: 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "갑옷을 깨뜨린다: 해달은 가슴 위 돌로 조개를 깨고, 수염수리는 높은 곳에서 뼈와 땅거북을 바위에 떨어뜨린다. 인접한 동물에게 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+  },
+  {
+   "k": "(an ambush: 25% more)",
+   "v": "(매복: 피해 +25%)"
+  },
+  {
+   "k": "It has no wings to stay up: it must come down again before the turn ends, or it loses all its HP.",
+   "v": "날개가 없어 하늘에 머물 수 없다: 턴이 끝나기 전에 내려와야 하며, 아니면 체력을 모두 잃는다."
+  },
+  {
+   "k": "Only for a dive: it must be back on the surface before the turn ends, or it drowns and loses all its HP.",
+   "v": "잠수만 가능하다: 턴이 끝나기 전에 수면으로 돌아와야 하며, 아니면 익사해 체력을 모두 잃는다."
+  },
+  {
+   "k": "{0} of {1} steps from a protist to Homo sapiens",
+   "v": "원생생물에서 호모 사피엔스까지 {1}단계 중 {0}단계"
+  },
+  {
+   "k": "{0}/{1} steps",
+   "v": "{0}/{1}단계"
+  },
+  {
+   "k": "Layer by layer",
+   "v": "층마다"
+  },
+  {
+   "k": "{0} of its tiles seen",
+   "v": "그곳의 칸 {0}개를 보았다"
+  },
+  {
+   "k": "an ambush: 25% more damage",
+   "v": "매복: 피해 +25%"
+  },
+  {
+   "k": "Your {0} was left up in the sky and lost",
+   "v": "당신의 {0}이(가) 하늘에 남겨져 사라졌다"
+  },
+  {
+   "k": "Your {0} was left on the bed of the water and drowned",
+   "v": "당신의 {0}이(가) 물 바닥에 남겨져 익사했다"
+  },
+  {
+   "k": " (it spilled over onto {0}: {1}% damage)",
+   "v": " ({0}에게도 번졌다: {1}% 피해)"
+  },
+  {
+   "k": " (it arced on to {0}: {1}% damage)",
+   "v": " ({0}에게 전류가 튀었다: {1}% 피해)"
+  },
+  {
+   "k": "Siberian Traps eruptions trigger the Permian–Triassic extinction (~252 Ma), the Great Dying: ~81-96% of marine species and ~70% of land vertebrates lost; wildfires, acid rain, ocean anoxia and acidification follow",
+   "v": "시베리아 트랩 분출로 페름기–트라이아스기 대멸종, 곧 '대절멸' 발생 (~252 Ma): 해양 종의 ~81–96%와 육상 척추동물의 ~70% 소멸, 이어 산불, 산성비, 해양 무산소화와 산성화가 뒤따름"
+  },
+  {
+   "k": "Cenomanian-Turonian Oceanic Anoxic Event 2 (~94 Ma): submarine volcanism and ocean anoxia; ichthyosaurs vanish and pterosaur diversity falls",
+   "v": "세노마니안–투로니안 해양 무산소 사건 2 (~94 Ma): 해저 화산 활동과 해양 무산소화, 어룡이 사라지고 익룡의 다양성이 줄어듦"
+  },
+  {
+   "k": "Ambush hunters wait, often hidden or camouflaged, and strike when prey comes within reach, spending little energy between meals. The strategy is very old: Cambrian priapulid worms such as Ottoia lived in burrows and are thought to have seized passing animals with a spiny proboscis that could be turned inside out. Modern ambushers include anglerfish, stonefish, spearing mantis shrimps, trapdoor spiders, crocodiles and many snakes, which rely on camouflage, patience and an extremely fast strike. Velvet worms hunt the same way but immobilise prey at range, firing twin jets of sticky slime from papillae beside the head.",
+   "v": "매복 사냥꾼은 흔히 숨거나 위장한 채 기다리다가 먹이가 사정권에 들어오면 덮치며, 끼니 사이에는 에너지를 거의 쓰지 않는다. 이 전략은 매우 오래되었다. 오토이아 같은 캄브리아기의 새예동물은 굴속에 살면서 뒤집어 내밀 수 있는 가시 돋친 주둥이로 지나가는 동물을 붙잡았던 것으로 여겨진다. 오늘날의 매복 사냥꾼으로는 아귀, 쑤기미류의 스톤피시, 찌르기형 갯가재, 문닫이거미, 악어, 그리고 많은 뱀이 있으며, 이들은 위장과 인내, 그리고 극히 빠른 일격에 의존한다. 발톱벌레도 같은 방식으로 사냥하지만, 머리 옆의 돌기에서 끈끈한 점액 두 줄기를 쏘아 멀리서 먹이를 꼼짝 못 하게 만든다."
+  },
+  {
+   "k": "A few insects grow fungi as crops, feeding them plant material and eating the fungus that grows. Attine ants began farming fungi in South America roughly 55 to 60 million years ago, in the Paleogene, and leafcutter ants such as Atta now cut fresh leaves to feed vast gardens tended by millions of workers. Macrotermitine termites in Africa and Asia grow Termitomyces fungi inside their mounds, and ambrosia beetles farm fungi in tunnels bored into wood. These partnerships are forms of agriculture far older than human farming. Many fungus-farming ants also carry Streptomyces bacteria on their bodies that make antibiotics to keep weedy moulds out of the garden.",
+   "v": "소수의 곤충은 균류를 작물처럼 길러, 식물 재료를 먹이로 주고 자라난 균을 먹는다. 아티니 개미는 약 5500만에서 6000만 년 전, 팔레오기에 남아메리카에서 균류 농사를 시작했으며, 오늘날 아타속 같은 잎꾼개미는 신선한 잎을 잘라 와 수백만 마리 일개미가 돌보는 거대한 균 정원의 먹이로 쓴다. 아프리카와 아시아의 버섯흰개미는 둔덕 안에서 흰개미버섯을 기르고, 암브로시아딱정벌레는 나무에 뚫은 굴에서 균을 기른다. 이런 협력 관계는 인간의 농업보다 훨씬 오래된 농사의 형태이다. 균류를 기르는 많은 개미는 몸에 스트렙토마이세스 세균도 지니는데, 이 세균이 만드는 항생물질이 잡초 같은 곰팡이를 정원에서 몰아낸다."
+  },
+  {
+   "k": "Autotomy is the deliberate shedding of a body part to escape a predator, usually along a built-in breakage plane that limits damage and bleeding. Lizards drop their tails, which keep wriggling to hold the attacker's attention, while crabs, spiders and harvestmen shed legs, sea cucumbers eject their own gut and respiratory trees through the anus to entangle a predator and then regrow them, a stalked crinoid can snap free of its stem to swim away, and sea stars and brittle stars cast off arms, often regrowing them later. Fossil crinoids and brittle stars with regenerating arms are known from the Palaeozoic, and early Permian reptiles such as Captorhinus already had breakage planes in their tail vertebrae.",
+   "v": "자절은 포식자에게서 달아나려고 몸의 일부를 스스로 떼어 내는 것으로, 보통 손상과 출혈을 줄이는 타고난 절단면을 따라 일어난다. 도마뱀은 꼬리를 끊는데, 끊긴 꼬리는 계속 꿈틀거려 공격자의 주의를 끈다. 게, 거미, 장님거미는 다리를 떼어 내고, 해삼은 자기 창자와 호흡수를 항문으로 내뿜어 포식자를 휘감은 뒤 다시 자라게 하며, 줄기가 있는 바다나리는 줄기에서 떨어져 나와 헤엄쳐 달아날 수 있고, 불가사리와 거미불가사리는 팔을 떼어 내며, 흔히 나중에 다시 자라난다. 팔을 재생 중인 바다나리와 거미불가사리 화석은 고생대부터 알려져 있으며, 캅토리누스 같은 페름기 초기 파충류는 이미 꼬리뼈에 절단면을 지니고 있었다."
+  },
+  {
+   "k": "The startle escape, known in fish as the C-start, is a reflexive lunge away from a sudden threat. It is triggered by a pair of giant nerve cells in the hindbrain, the Mauthner cells, which fire within a few thousandths of a second and bend the body into a C shape before it springs away. Mauthner cells occur in lampreys as well as in bony fishes and tadpoles, suggesting the circuit is very old among vertebrates. Crayfish have a comparable system, using giant nerve fibres to flip their tail and shoot backwards, and squid jet away using giant axons. Scallops escape the same way without a tail at all, clapping their two shell valves together to jet water out and swim in short hops.",
+   "v": "놀람 회피는 물고기에서 C-스타트라 불리며, 갑작스러운 위협에서 반사적으로 튀어 달아나는 동작이다. 이는 후뇌에 있는 한 쌍의 거대 신경세포인 마우트너 세포가 일으키는데, 이 세포는 수천분의 몇 초 안에 발화해 몸을 C자 모양으로 굽힌 뒤 튕겨 나가게 한다. 마우트너 세포는 칠성장어는 물론 경골어류와 올챙이에도 있어, 이 회로가 척추동물 사이에서 매우 오래되었음을 시사한다. 가재도 비슷한 체계를 지녀 거대 신경섬유로 꼬리를 쳐서 뒤로 튀어 나가며, 오징어는 거대 축삭을 이용해 물을 뿜으며 달아난다. 가리비는 꼬리가 아예 없는데도 같은 방식으로 달아난다. 두 장의 껍데기를 맞부딪쳐 물을 뿜어내며 짧게 튀듯이 헤엄친다."
+  },
+  {
+   "k": "In many social insects workers are divided into castes whose bodies are shaped for different tasks. Termite soldiers carry huge jaws or, in nasute termites, a snout that squirts sticky glue, while leafcutter ant colonies have tiny gardeners, mid-sized leaf cutters and big-headed soldiers. Caste is usually set by food and rearing rather than by genes: honeybee larvae fed royal jelly become queens. Cretaceous amber from Myanmar preserves termite soldiers and workers about 100 million years old. A leafcutter colony's smallest workers, the minims, tend the fungus garden itself and even ride on carried leaf fragments to fend off parasitic flies.",
+   "v": "많은 사회성 곤충에서 일꾼은 각기 다른 일에 맞게 몸이 특화된 계급으로 나뉜다. 흰개미 병정은 거대한 큰턱을 지녔고, 코흰개미 병정은 끈끈한 액체를 뿜는 주둥이를 지녔으며, 잎꾼개미 군락에는 아주 작은 정원사와 중간 크기의 잎 자르는 일꾼, 머리가 큰 병정이 있다. 계급은 대개 유전자가 아니라 먹이와 양육 방식으로 정해지며, 로열젤리를 먹고 자란 꿀벌 애벌레는 여왕이 된다. 미얀마의 약 1억 년 전 백악기 호박에는 흰개미의 병정과 일꾼이 보존되어 있다. 잎꾼개미 군락에서 가장 작은 일꾼인 미님은 균 정원 자체를 돌보며, 운반되는 잎 조각 위에 올라타 기생파리를 쫓아내기까지 한다."
+  },
+  {
+   "k": "Most land animals can swim without learning how, and swimming let them cross rivers, reach islands and escape what hunted them on land. Mammals paddle with the same alternating strokes they walk with, head held up: dogs, deer, rodents and big cats all do, moose swim across lakes to feed on water plants, and elephants breathe through their raised trunks like a snorkel. A polar bear fitted with a tracking collar swam 687 km in nine days across open water. Frogs swim with a froglike breaststroke, kicking both webbed hind feet together and gliding between kicks, while lizards and snakes throw their whole body into waves, like a fish. Even so a land animal tires far from shore: it stays in the shallows along the coast and across lakes and cannot cross the open ocean.",
+   "v": "대부분의 육상 동물은 배우지 않고도 헤엄칠 수 있으며, 헤엄 덕분에 강을 건너고 섬에 닿고 땅 위에서 자신을 사냥하는 것들에게서 달아날 수 있었다. 포유류는 걸을 때와 같은 교대 동작으로 머리를 든 채 물을 젓는다. 개, 사슴, 설치류, 큰 고양잇과 동물이 모두 그렇게 헤엄치며, 말코손바닥사슴은 물풀을 먹으러 호수를 헤엄쳐 건너고, 코끼리는 치켜든 코를 스노클처럼 써서 숨을 쉰다. 위치 추적 목걸이를 단 북극곰 한 마리는 탁 트인 바다를 9일 동안 687킬로미터나 헤엄쳤다. 개구리는 물갈퀴 달린 두 뒷발을 함께 차고 차는 사이사이 미끄러져 나아가는 개구리헤엄을 치고, 도마뱀과 뱀은 물고기처럼 온몸을 물결치게 한다. 그래도 육상 동물은 물가에서 멀어지면 지친다. 해안을 따라 이어진 얕은 물과 호수에만 머물 뿐, 탁 트인 대양은 건너지 못한다."
+  },
+  {
+   "k": "Some air-breathers went further than swimming and learned to go under for a while. Kingfishers plunge from a perch to seize a fish and are back in the air within seconds; dippers walk along stream beds underwater; hippos and tapirs do not swim at all in deep water but walk along the bottom, holding their breath for minutes; marine iguanas of the Galapagos dive to graze algae off the rocks and haul out again to warm up. The one thing they cannot do is stay: they breathe air, so every dive ends at the surface, and an animal held down drowns. Spinosaurus, with its dense bones, may have been a diver too.",
+   "v": "공기로 숨 쉬는 동물 가운데 일부는 헤엄을 넘어 잠시 물속에 들어가는 법을 익혔다. 물총새는 횃대에서 뛰어들어 물고기를 낚아채고 몇 초 만에 다시 공중으로 돌아오며, 물까마귀는 물속에서 개울 바닥을 걸어 다닌다. 하마와 맥은 깊은 물에서 아예 헤엄치지 않고 몇 분씩 숨을 참으며 바닥을 걷고, 갈라파고스의 바다이구아나는 잠수해 바위의 조류를 뜯어 먹은 뒤 다시 뭍으로 올라와 몸을 데운다. 이들이 못 하는 단 한 가지는 물속에 머무는 것이다. 공기로 숨을 쉬기에 모든 잠수는 수면에서 끝나며, 물속에 붙잡힌 동물은 익사한다. 뼈가 치밀한 스피노사우루스도 잠수하는 동물이었을지 모른다."
+  },
+  {
+   "k": "In a nerve net the neurons are linked in a loose mesh spread through the body wall, with no brain or central cord, so a signal started at one point spreads outwards in every direction. Cnidarians such as jellyfish, sea anemones and hydras work this way, and comb jellies have a similar net that may have evolved separately. It is thought to be among the oldest kinds of nervous system, probably present in the first animals of the Ediacaran, and it is enough for slow, whole-body responses such as a polyp pulling in its tentacles. Sponges and the flat, few-celled Trichoplax have no neurons at all but still coordinate body-wide contractions with calcium waves and immune-like cells thought to be related to the ones neurons evolved from.",
+   "v": "신경망에서는 뉴런들이 체벽 전체에 느슨한 그물처럼 퍼져 연결되어 있고 뇌나 중추 신경삭이 없기 때문에, 한 지점에서 시작된 신호가 사방으로 퍼져 나간다. 해파리, 말미잘, 히드라 같은 자포동물이 이런 방식으로 작동하며, 빗해파리도 비슷한 신경망을 갖고 있지만 이는 따로 진화했을 가능성이 있다. 가장 오래된 신경계 유형 중 하나로 여겨지며, 아마도 에디아카라기의 최초 동물들에게 이미 있었을 것이다. 폴립이 촉수를 오므리는 것처럼 느린 전신 반응에는 이것으로 충분하다. 해면동물과 납작하고 세포 종류가 몇 안 되는 트리코플락스에는 뉴런이 전혀 없지만, 칼슘 파동과 면역세포를 닮은 세포로 온몸의 수축을 조율한다. 이 세포들은 뉴런이 진화해 나온 세포와 관련이 있는 것으로 여겨진다."
+  },
+  {
+   "k": "Cephalisation is the evolution of a head: eyes, smell and touch receptors and the nerve cells that read them crowd together at the end of the body that meets the world first. It goes hand in hand with bilateral symmetry and moving forward, and even a flatworm has paired eyespots over a small brain-like cluster of neurons. Brains are preserved in some Cambrian fossils, such as the arthropod Fuxianhuia from the Chengjiang beds of China, and the trend reaches its height in insects, octopuses and vertebrates. Acoel worms show an earlier step: instead of a true brain they have a thickened nerve ring near the front end, with no paired ganglia yet.",
+   "v": "두부화는 머리의 진화로, 눈과 후각·촉각 수용기, 그리고 그 정보를 읽는 신경세포가 몸에서 바깥 세계와 가장 먼저 만나는 끝으로 모여드는 현상이다. 이는 좌우대칭 및 앞으로 나아가는 운동과 밀접하게 연결되어 있어서, 편형동물조차 뇌와 비슷한 작은 신경세포 덩어리 위에 한 쌍의 안점을 가지고 있다. 일부 캄브리아기 화석에는 뇌가 보존되어 있는데, 중국 청장 생물군의 절지동물 푸셴후이아가 그 예이다. 이 경향은 곤충, 문어, 척추동물에서 정점에 이른다. 무장동물은 그보다 앞선 단계를 보여 준다. 진짜 뇌 대신 앞쪽 끝 가까이에 두꺼워진 신경환이 있을 뿐, 짝을 이룬 신경절은 아직 없다."
+  },
+  {
+   "k": "A ganglion is a knot of nerve cell bodies, and in segmented animals the nerve cord swells into a pair of them in each segment, so that much of the work of walking, swimming or breathing is handled close to the muscles involved. This is why a headless cockroach can still stand and kick, and why a leech's chain of segmental ganglia keeps its body rippling. Molluscs also use large ganglia, and those of the sea hare Aplysia were used to work out the cellular basis of memory. Crabs have taken the fusion further than most arthropods, concentrating their ganglia into two dense masses, one above and one below the gullet, that function much like a small brain.",
+   "v": "신경절은 신경세포체가 뭉친 덩어리로, 체절을 가진 동물에서는 신경삭이 각 체절마다 한 쌍의 신경절로 부풀어 있어 걷기, 헤엄치기, 호흡의 많은 부분이 해당 근육 가까이에서 처리된다. 그래서 머리가 없는 바퀴벌레도 여전히 서서 다리를 찰 수 있고, 거머리는 체절 신경절의 사슬 덕분에 몸을 계속 물결치듯 움직인다. 연체동물도 큰 신경절을 사용하며, 군소의 신경절은 기억의 세포적 기초를 밝히는 데 쓰였다. 게는 대부분의 절지동물보다 융합을 더 밀고 나가, 신경절을 식도 위와 아래의 빽빽한 두 덩어리로 모았으며, 이는 작은 뇌처럼 작동한다."
+  },
+  {
+   "k": "Gills are thin, folded or feathery outgrowths that offer a large surface to the water, with blood flowing just beneath it. Water holds far less oxygen than air, so the best gills pump blood against the direction of the water flow, letting fish extract a large share of the oxygen passing by. Gills evolved independently in many groups: molluscs carry comb-like ctenidia in the mantle cavity, crustaceans tuck them under the carapace, polychaete worms bear them along the body, and the axolotl keeps the feathery external gills of a larval salamander all its life, and Cambrian lobopodians such as Microdictyon carried pairs of gill-bearing lobes along their walking legs, among the earliest gills of all.",
+   "v": "아가미는 얇게 접히거나 깃털 같은 돌기로, 물에 넓은 면을 내놓고 바로 그 아래로 피가 흐른다. 물에는 공기보다 훨씬 적은 산소가 들어 있으므로, 가장 뛰어난 아가미는 물이 흐르는 방향과 반대로 피를 흘려 물고기가 지나가는 산소의 많은 부분을 뽑아낼 수 있게 한다. 아가미는 여러 무리에서 독립적으로 진화했다. 연체동물은 외투강에 빗 모양의 즐새를 가지고, 갑각류는 등딱지 아래에 아가미를 넣어 두며, 다모류 벌레는 몸을 따라 아가미를 달고, 아홀로틀은 도롱뇽 유생의 깃털 같은 겉아가미를 평생 간직한다. 또 미크로딕티온 같은 캄브리아기 엽족동물은 걷는 다리를 따라 아가미가 달린 엽을 쌍으로 지니고 있었는데, 이는 가장 이른 아가미 가운데 하나이다."
+  },
+  {
+   "k": "Lungs began as an outpocketing of the gut in early bony fish, letting them gulp air when warm, stagnant water ran short of oxygen. Living lungfish still rely on them: the African species can survive the drying of their pools for months, sealed in a cocoon of mucus within the mud, and bichirs, gars and bowfins also breathe air. The coelacanth keeps only a small fat-filled remnant. Lungs were well established by the Devonian, when lobe-finned fish such as Tiktaalik began to explore the shallows and the first tetrapods followed them onto land. In most fish with lungs they sit ventrally, below the gut, like the swim bladder they are related to; in tetrapods they moved to a dorsal position, behind the heart, better suited to breathing air on land.",
+   "v": "폐는 원래 초기 경골어류의 소화관에서 튀어나온 주머니로, 따뜻하고 고인 물에 산소가 모자랄 때 공기를 삼킬 수 있게 해 주었다. 오늘날의 폐어는 여전히 폐에 의지하며, 아프리카 종은 진흙 속 점액 고치에 몸을 가두고 웅덩이가 마른 뒤에도 몇 달을 버틴다. 비키르, 가아, 아미아도 공기로 숨을 쉰다. 실러캔스에는 지방으로 찬 작은 흔적만 남아 있다. 폐는 데본기에 이미 잘 자리 잡았으며, 그 무렵 틱타알릭 같은 육기어류가 얕은 물가를 탐색하기 시작했고 최초의 네발동물이 그 뒤를 따라 육지에 올라왔다. 폐를 가진 물고기 대부분에서 폐는 그와 관련된 부레처럼 배 쪽, 소화관 아래에 있다. 네발동물에서는 폐가 등 쪽, 심장 뒤로 옮겨 가 땅 위에서 공기를 호흡하기에 더 알맞게 되었다."
+  },
+  {
+   "k": "In most ray-finned fish the ancestral lung became a gas-filled float, the swim bladder, letting a fish hover at a chosen depth without effort. In carp and salmon it stays connected to the gut by a duct and is filled by gulping air, while in perch-like fish it is sealed and inflated by a gas gland fed by a countercurrent network of capillaries. Croakers and toadfish drum on it to make sound, and in carp and catfish small bones link it to the inner ear to improve hearing. Sharks lack one and rely on an oily liver instead. The open, duct-connected kind (physostomous) is the ancestral form; the closed kind (physoclistous), refilled by gas secreted from the blood, evolved later and lets a fish adjust buoyancy without surfacing to gulp air.",
+   "v": "대부분의 조기어류에서는 조상의 폐가 기체로 찬 뜨개인 부레가 되어, 물고기가 힘들이지 않고 원하는 깊이에 떠 있을 수 있게 되었다. 잉어와 연어의 부레는 관으로 소화관과 연결된 채 공기를 삼켜 채우지만, 농어류의 부레는 닫혀 있고 역류 모세혈관망에서 피를 받는 가스샘이 부풀린다. 민어류와 두꺼비고기는 부레를 두드려 소리를 내고, 잉어와 메기는 작은 뼈가 부레를 속귀에 이어 청각을 높인다. 상어는 부레가 없어서 대신 기름진 간에 의지한다. 관으로 이어진 열린 형태(유관부레)가 조상형이며, 피에서 분비된 기체로 다시 채우는 닫힌 형태(무관부레)는 나중에 진화해, 물고기가 수면으로 올라와 공기를 삼키지 않고도 부력을 조절할 수 있게 했다."
+  },
+  {
+   "k": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton. Larvaceans take the mucus sheet further, secreting a whole gelatinous \"house\" around themselves that filters food from the current and is abandoned, clogged, every few hours.",
+   "v": "여과 섭식자는 점액 그물, 촉수, 빗 모양 구조로 된 체를 이용해 물에서 작은 입자를 걸러 낸다. 멍게와 창고기는 내주라는 홈이 만든 점액막으로 먹이를 붙잡는데, 이 내주는 척추동물에서 갑상샘이 되었다. 청어와 돌묵상어 같은 물고기는 새파로 플랑크톤을 걸러 먹는다. 여과 섭식은 매우 오래된 방식으로, 방사치류인 타미시오카리스 같은 일부 캄브리아기 동물은 이미 플랑크톤을 쓸어 담는 촘촘한 섭식 부속지를 가지고 있었다. 유형류는 점액막을 한층 더 발전시켜, 몸 둘레에 젤라틴질 '집'을 통째로 분비한다. 이 집은 물살에서 먹이를 걸러 내다가 막히면 몇 시간마다 버려진다."
+  },
+  {
+   "k": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water. Birds, descended from a secondary-palate-bearing archosaur lineage, reopened the gap between the nasal passage and the mouth, trading the advantage away for a lighter skull.",
+   "v": "이차 입천장은 콧길과 입을 나누는 뼈 선반으로, 입에 음식이 가득할 때도 공기가 목으로 흐를 수 있게 해 준다. 덕분에 포유류는 음식을 충분히 씹을 수 있고, 새끼는 젖을 빨면서 동시에 숨 쉴 수 있다. 단궁류에서 단계적으로 발달했는데, 페름기 수두류에서는 부분적인 선반이, 트라이아스기의 트리낙소돈 같은 견치류에서는 거의 완전한 뼈 입천장이 나타난다. 악어류는 독립적으로 이를 진화시켰으며, 벌린 턱이 물속에 있을 때도 콧구멍으로 숨 쉬는 데 도움이 된다. 이차 입천장을 지닌 지배파충류 계통에서 나온 새는 콧길과 입 사이의 틈을 다시 열어, 그 이점을 내주는 대신 더 가벼운 두개골을 얻었다."
+  },
+  {
+   "k": "Uric acid is a nitrogen waste that barely dissolves in water, so it can be excreted as a white paste or dry pellets with very little loss of water. Birds, lizards, snakes, insects and land snails all rely on it; the white part of a bird dropping is mostly uric acid, and great deposits of seabird guano were once mined as fertiliser. It is especially useful inside a shelled egg, where waste cannot be flushed away and is stored safely as crystals. It probably became important among early reptiles in the Carboniferous and Permian, as their lives moved onto ever drier land. Synapsids took a different path, excreting more soluble urea and bearing live young earlier in development instead of sealing waste inside a shelled egg.",
+   "v": "요산은 물에 거의 녹지 않는 질소 노폐물이라 흰 반죽이나 마른 알갱이로 물을 거의 잃지 않고 배설할 수 있다. 새, 도마뱀, 뱀, 곤충, 육상 달팽이가 모두 요산에 의존한다. 새똥의 흰 부분은 대부분 요산이며, 바닷새 구아노의 거대한 퇴적층은 한때 비료로 채굴되었다. 껍데기 있는 알 속에서는 특히 유용한데, 노폐물을 씻어 낼 수 없는 알 속에서 결정으로 안전하게 저장되기 때문이다. 아마 석탄기와 페름기의 초기 파충류에서, 그들의 삶이 점점 더 메마른 땅으로 옮겨 가면서 중요해졌을 것이다. 단궁류는 다른 길을 걸어, 더 잘 녹는 요소를 배설하고, 노폐물을 껍데기 있는 알 속에 가두는 대신 발생의 더 이른 단계에서 새끼를 낳았다."
+  },
+  {
+   "k": "Kangaroo rats of the North American deserts can live their whole lives without drinking. Their kidneys, with exceptionally long loops of Henle, make urine several times more concentrated than human urine, and they obtain nearly all their water from breaking down the dry seeds they eat, while cool nasal passages recapture moisture from each breath and they shelter in humid burrows by day. The physiologist Knut Schmidt-Nielsen showed how they manage in the 1950s. Gerbils, jerboas and Australian hopping mice have similar kidneys, which probably evolved as deserts spread during the Neogene. Camels manage the same trick at a much larger size, tolerating dehydration that would kill most mammals and then rehydrating in minutes by drinking tens of litres at once.",
+   "v": "북아메리카 사막의 캥거루쥐는 평생 물을 마시지 않고 살 수 있다. 유난히 긴 헨레고리를 가진 콩팥은 사람 오줌보다 몇 배나 진한 오줌을 만들며, 물은 거의 전부 먹은 마른 씨앗을 분해할 때 얻는다. 서늘한 콧길은 숨을 내쉴 때마다 수분을 되찾고, 낮에는 습한 굴 속에 숨는다. 생리학자 크누트 슈미트닐센이 1950년대에 그 비결을 밝혀냈다. 저빌, 날쥐, 오스트레일리아의 깡충쥐도 비슷한 콩팥을 가지며, 이는 아마 네오기에 사막이 넓어지면서 진화했을 것이다. 낙타는 훨씬 큰 몸집으로 같은 재주를 부린다. 대부분의 포유류라면 죽을 만한 탈수를 견딘 뒤, 한 번에 수십 리터를 마셔 몇 분 만에 수분을 되찾는다."
+  },
+  {
+   "k": "Brown fat owes its colour to dense mitochondria that carry a special protein, UCP1, which lets protons leak back across the inner membrane so that food energy is released as heat instead of being stored. This non-shivering heat warms newborn mammals, including human babies, and rewarms hibernators such as ground squirrels and bats when they wake. Heat-making UCP1 appears to be a feature of placental mammals, probably arising near their Cretaceous origin; pigs lost it and keep warm by other means. Bergmann's rule describes a cruder, whole-body version of the same problem: populations of a species tend to run larger and rounder in cold climates, since a bigger body has less surface area per unit of volume to lose heat from.",
+   "v": "갈색 지방의 색은 빽빽한 미토콘드리아에서 나온다. 이 미토콘드리아에는 UCP1이라는 특별한 단백질이 있어, 양성자가 내막을 거슬러 새어 들어가게 함으로써 음식의 에너지를 저장하는 대신 열로 내놓는다. 이처럼 떨지 않고 만드는 열은 인간 아기를 포함한 갓 태어난 포유류를 따뜻하게 하고, 땅다람쥐나 박쥐 같은 동면 동물이 깨어날 때 몸을 다시 데운다. 열을 만드는 UCP1은 태반류의 특징으로 보이며, 아마 백악기에 그들이 기원할 무렵 생겨났을 것이다. 돼지는 이를 잃어버려 다른 방법으로 체온을 유지한다. 베르크만의 법칙은 같은 문제를 더 거칠게, 몸 전체 차원에서 설명한다. 한 종의 개체군은 추운 기후에서 더 크고 둥글어지는 경향이 있는데, 몸이 클수록 부피당 열을 잃는 표면적이 작기 때문이다."
+  },
+  {
+   "k": "A tail fin enlarges the surface at the end of the body so that each sideways sweep pushes more water backwards. Ordovician jawless fish such as Arandaspis and Sacabambaspis already had one, though they were clumsy swimmers. Sharks and sturgeons have an uneven, heterocercal tail with the spine running into the upper lobe, which also gives lift; most bony fish have an evenly forked homocercal tail, and fast swimmers such as tuna a stiff crescent. Ichthyosaurs evolved a fish-like tail anew, while whales beat horizontal flukes up and down. Pufferfish and their kin reversed the trend, fusing tail vertebrae into a stiff, reduced fin and swimming instead by rippling the dorsal and anal fins, trading speed for manoeuvrability.",
+   "v": "꼬리지느러미는 몸 끝의 표면을 넓혀, 옆으로 한 번 휘저을 때마다 더 많은 물을 뒤로 밀어낸다. 아란다스피스와 사카밤바스피스 같은 오르도비스기의 무악어류도 이미 꼬리지느러미가 있었지만 헤엄은 서툴렀다. 상어와 철갑상어의 꼬리는 위아래가 고르지 않은 부정형미로, 척추가 위쪽 엽으로 뻗어 있어 양력도 만든다. 대부분의 경골어류는 고르게 갈라진 정형미를 가지며, 다랑어 같은 빠른 헤엄꾼은 단단한 초승달 모양 꼬리를 가진다. 어룡은 물고기 같은 꼬리를 새로 진화시켰고, 고래는 수평 꼬리를 위아래로 친다. 복어와 그 친척들은 이 흐름을 거슬러, 꼬리뼈를 융합해 뻣뻣하고 작아진 지느러미로 만들고 대신 등지느러미와 뒷지느러미를 물결치게 하여 헤엄친다. 속도를 내주고 기동성을 얻은 것이다."
+  },
+  {
+   "k": "Reptile scales are folds of the epidermis hardened with keratin proteins, including a family found only in reptiles and birds, so they form a dry, tough, waterproof coat that frees the animal from damp places. Unlike fish scales they contain no bone and are not shed singly: snakes slough the whole outer layer in one piece, lizards in flakes. They appeared with the first reptiles of the Carboniferous such as Hylonomus, and survive today on the legs and feet of birds. Geckos turned the same scales into millions of branching setae that grip surfaces by van der Waals force alone, snakes' belly scales have a microscopic friction that grips better moving forward than back, and pangolins thickened theirs with extra keratin into overlapping plates, the only mammal to do so.",
+   "v": "파충류의 비늘은 표피가 접힌 부분이 케라틴 단백질로 단단해진 것으로, 그중에는 파충류와 조류에만 있는 종류도 있다. 그래서 건조하고 질기며 물이 스며들지 않는 외피를 이루어 동물을 습한 곳에서 해방시켰다. 물고기 비늘과 달리 뼈가 없고 한 장씩 떨어지지도 않는다. 뱀은 바깥층 전체를 한 번에 벗고, 도마뱀은 조각조각 벗는다. 힐로노무스 같은 석탄기 최초의 파충류와 함께 나타났으며, 오늘날에도 새의 다리와 발에 남아 있다. 도마뱀붙이는 같은 비늘을 수백만 개의 갈라진 강모로 바꾸어 오직 반데르발스 힘만으로 표면에 달라붙고, 뱀의 배 비늘은 미세한 마찰 구조가 있어 뒤보다 앞으로 움직일 때 더 잘 걸린다. 천산갑은 케라틴을 더해 비늘을 두껍게 하여 겹겹이 포개진 판으로 만들었는데, 이렇게 한 포유류는 천산갑뿐이다."
+  },
+  {
+   "k": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals. Land mammals in dry country store fat the same way but concentrated in one place instead of spread under the skin: a camel's hump and a fat-tailed dwarf lemur's tail both work as fat reservoirs that leave the rest of the body slim for losing heat.",
+   "v": "고래 지방층은 콜라겐 섬유가 얽힌 두꺼운 지방층으로, 고래, 물범, 바다코끼리, 바다소의 피부 바로 아래에 있다. 물속에서는 털가죽보다 훨씬 보온이 잘되며, 몸을 매끈한 유선형으로 만들고, 부력을 더하고, 혹등고래가 번식하러 이동할 때처럼 긴 단식 동안 에너지 저장고 역할을 한다. 북극의 북극고래는 지방층 두께가 약 50센티미터에 이른다. 포유류가 바다로 돌아가면서 팔레오기의 고래류에서, 나중에는 물범류에서 진화했다. 건조한 지역의 육상 포유류도 같은 방식으로 지방을 저장하지만, 피부 아래에 펼치지 않고 한곳에 모은다. 낙타의 혹과 살찐꼬리난쟁이여우원숭이의 꼬리는 모두 지방 저장고 역할을 하여, 몸의 나머지 부분을 날씬하게 유지해 열을 내보내기 쉽게 한다."
+  },
+  {
+   "k": "In whales and sirenians the nostrils migrated back over millions of years to sit on top of the skull, so a breath takes only an instant at the surface before diving again. Toothed whales went further, turning the airway into a sound-making organ: a sperm whale's single external opening is a left nostril used only for breathing, while the right nasal passage, closed off inside the head, drives the clicks it hunts by through fatty tissues in its forehead.",
+   "v": "고래류와 해우류에서는 콧구멍이 수백만 년에 걸쳐 뒤로 옮겨 가 두개골 꼭대기에 자리 잡았다. 그래서 수면에서 숨 한 번 쉬는 데 한순간이면 되고 곧바로 다시 잠수할 수 있다. 이빨고래류는 한 걸음 더 나아가 기도를 소리 내는 기관으로 바꾸었다. 향유고래의 하나뿐인 바깥 콧구멍은 숨쉬기에만 쓰는 왼쪽 콧구멍이고, 머릿속에 닫혀 있는 오른쪽 콧길은 사냥에 쓰는 딸깍 소리를 만들어 이마의 지방 조직을 통해 내보낸다."
+  },
+  {
+   "k": "Flippers evolved independently at least half a dozen times as land mammals and reptiles returned to the sea: whale and sirenian forelimbs became paddles while the hindlimbs shrank away, seals and sea lions kept all four as flippers, and plesiosaurs and sea turtles turned their limbs into long, stiff hydrofoils beaten up and down or rowed like oars. A plesiosaur's four flippers let it fly through the water on its forelimbs alone, using the hindlimbs only to steer.",
+   "v": "육상 포유류와 파충류가 바다로 돌아가면서 지느러미발은 적어도 여섯 번 독립적으로 진화했다. 고래류와 해우류의 앞다리는 노가 되고 뒷다리는 줄어들어 사라졌으며, 물범과 바다사자는 네 다리를 모두 지느러미발로 남겼고, 수장룡과 바다거북은 다리를 길고 뻣뻣한 수중익으로 바꾸어 위아래로 치거나 노처럼 저었다. 수장룡은 네 개의 지느러미발 가운데 앞다리만으로 물속을 날듯이 나아가고, 뒷다리는 방향을 잡는 데만 썼다."
+  },
+  {
+   "k": "Baleen whales lost their teeth and grew hundreds of keratin plates instead, each frayed at the inner edge into a mat of bristles that traps small animals as the whale forces a mouthful of water back out past them. A right whale swims slowly with its mouth agape, skimming plankton continuously, while a humpback lunges open-mouthed into a shoal and its throat pleats balloon out to take in a volume of water bigger than its own body.",
+   "v": "수염고래류는 이빨을 잃고 대신 수백 장의 케라틴 판을 길렀는데, 각 판의 안쪽 가장자리는 해져서 털 뭉치를 이루어, 고래가 한입 가득한 물을 그 사이로 밀어낼 때 작은 동물을 걸러 낸다. 긴수염고래는 입을 벌린 채 천천히 헤엄치며 플랑크톤을 쉬지 않고 걷어 먹고, 혹등고래는 입을 벌린 채 물고기 떼로 돌진해 목주름을 풍선처럼 부풀려 자기 몸보다 큰 양의 물을 들이켠다."
+  },
+  {
+   "k": "Echinoderms move, grip and often feed with a water vascular system: a ring canal around the mouth sends branches down each arm to thousands of tube feet, each a small hydraulic piston worked by squeezing a muscular bulb. A sea star can wrap dozens of tube feet around a mussel's two shells and pull steadily until the mussel's muscle tires, while a sea urchin uses the same system to right itself if flipped over and to pass food along grooves towards its mouth.",
+   "v": "극피동물은 수관계로 움직이고 붙잡고, 흔히 먹이도 먹는다. 입을 둘러싼 환상관이 각 팔로 가지를 내어 수천 개의 관족으로 이어지는데, 관족 하나하나는 근육질 팽대부를 짜서 움직이는 작은 유압 피스톤이다. 불가사리는 수십 개의 관족으로 홍합의 두 껍데기를 감싸고 홍합의 근육이 지칠 때까지 꾸준히 잡아당기며, 성게는 같은 체계를 이용해 뒤집혔을 때 몸을 바로 세우고 홈을 따라 먹이를 입 쪽으로 옮긴다."
+  },
+  {
+   "k": "Habitual bipedalism carries real costs for its balance in exchange for freeing the hands: an S-shaped spine centres the weight of the head over the hips, the pelvis widens and the foot grows an arch to spread the shock of each stride. Theropod dinosaurs and their bird descendants walked this way on strong hind legs with a long counterbalancing tail or, in birds, a short one, while early hominins traded a climbing ape's long arms for a stiffened lower back and straightened knees, at the price of a narrower birth canal and a lifetime risk of back and hip strain.",
+   "v": "습관적인 두 발 걷기는 손을 자유롭게 하는 대가로 균형에 실질적인 비용을 치른다. S자 척추가 머리의 무게를 엉덩이 위에 모으고, 골반은 넓어지며, 발에는 아치가 생겨 걸음마다의 충격을 분산한다. 수각류 공룡과 그 후손인 새는 튼튼한 뒷다리로 이렇게 걸었고, 균형은 긴 꼬리로, 새의 경우 짧은 꼬리로 잡았다. 초기 호미닌은 나무를 타는 유인원의 긴 팔을 내주고 단단해진 허리와 곧게 펴진 무릎을 얻었지만, 그 대가로 더 좁은 산도와 평생 따라다니는 허리와 엉덩이 부담의 위험을 떠안았다."
+  },
+  {
+   "k": "A hoof is an overgrown toenail wrapped around the toe's tip, giving a hard, wear-resistant surface for running on open ground at the cost of fine manipulation. Odd-toed ungulates such as horses carry their weight on a single enlarged third toe, while even-toed ungulates such as deer and camels bear it on two toes of equal size; both lineages lost or shrank their other digits as they moved from browsing in forests onto the open plains of the Cenozoic.",
+   "v": "발굽은 발가락 끝을 감싸며 지나치게 자란 발톱으로, 섬세한 조작 능력을 대가로 탁 트인 땅에서 달리기 위한 단단하고 잘 닳지 않는 면을 제공한다. 말 같은 기제류는 커다란 셋째 발가락 하나로 체중을 지탱하고, 사슴과 낙타 같은 우제류는 같은 크기의 두 발가락으로 지탱한다. 두 계통 모두 숲에서 잎을 뜯던 삶에서 신생대의 탁 트인 평원으로 옮겨 가면서 나머지 발가락을 잃거나 줄였다."
+  },
+  {
+   "k": "Tusks are teeth, usually incisors or canines, that grow continuously and project past the closed mouth: an elephant's are enlarged upper incisors that keep growing throughout its life, a walrus's are canines used to haul its bulk onto ice and probe the seabed for molluscs, and a wild boar's curved lower canines are kept sharp by constant wear against the upper ones. In many species only, or mostly, one sex grows large tusks, and they double as a visible sign of strength in contests over mates.",
+   "v": "엄니는 보통 앞니나 송곳니인 이빨로, 계속 자라 다문 입 밖으로 튀어나온다. 코끼리의 엄니는 평생 자라는 커다란 위앞니이고, 바다코끼리의 엄니는 거대한 몸을 얼음 위로 끌어올리고 해저에서 연체동물을 더듬어 찾는 데 쓰는 송곳니이며, 멧돼지의 휘어진 아래송곳니는 위송곳니와 끊임없이 마찰하며 날카롭게 유지된다. 많은 종에서 큰 엄니는 한쪽 성에만, 또는 주로 한쪽 성에만 자라며, 짝을 둘러싼 다툼에서 눈에 보이는 힘의 표시 역할도 한다."
+  },
+  {
+   "k": "A cat's claws are normally held retracted by elastic ligaments and only extended by tendon-pulling muscles when needed, which keeps the points from being worn down by everyday walking, unlike a dog's claws, which stay out and blunt with use. Most cats, including Smilodon and other sabretooths, could fully retract their claws this way; cheetahs are the exception among living cats, keeping theirs permanently extended for extra grip at speed.",
+   "v": "고양이의 발톱은 평소 탄력 있는 인대에 의해 집어넣어져 있다가 필요할 때만 힘줄을 당기는 근육으로 내밀어지는데, 덕분에 발톱 끝이 일상적인 걸음에 닳지 않는다. 늘 밖으로 나와 있어 쓰다 보면 무뎌지는 개의 발톱과는 다르다. 스밀로돈과 다른 검치호를 포함한 대부분의 고양잇과는 이렇게 발톱을 완전히 집어넣을 수 있었다. 현생 고양잇과 가운데 치타는 예외로, 빠르게 달릴 때 더 잘 붙잡도록 발톱을 늘 내밀고 있다."
+  },
+  {
+   "k": "Climbs or descends a sheer cliff (on the coast or between high and low land) or a waterfall that stops every other animal afoot, either way up; fliers pass them anyway, and a glider manages the same drop, but only going down.",
+   "v": "다른 모든 걷는 동물을 가로막는 깎아지른 절벽(해안 절벽, 또는 고지와 저지 사이의 절벽)이나 폭포를 오르내릴 수 있다. 나는 동물은 원래 지나갈 수 있고, 활공하는 동물도 같은 낙차를 지나갈 수 있지만 내려갈 때만 가능하다."
+  },
+  {
+   "k": "End of the Marinoan 'snowball Earth' glaciation (~635 Ma); cap carbonates cover the seafloor",
+   "v": "마리노아 '눈덩이 지구' 빙하기의 끝 (~635 Ma), 캡 탄산염이 해저를 덮음"
+  },
+  {
+   "k": "Gaskiers glaciation (~580 Ma), a short ice age",
+   "v": "개스키어스 빙하기 (~580 Ma), 짧은 빙하 시대"
+  },
+  {
+   "k": "Avalon explosion (~575 Ma): fronds like Charnia appear in the deep sea",
+   "v": "아발론 폭발 (~575 Ma): 카르니아 같은 잎 모양 생물이 심해에 나타남"
+  },
+  {
+   "k": "Dickinsonia, Kimberella and Spriggina live and graze on microbial mats in the White Sea assemblage (~560–550 Ma)",
+   "v": "백해 생물군 (~560–550 Ma)에서 디킨소니아, 킴베렐라, 스프리기나가 미생물 매트 위에 살며 이를 뜯어 먹음"
+  },
+  {
+   "k": "Cloudina builds the first shelly reefs; the first burrows appear",
+   "v": "클라우디나가 최초의 껍데기 암초를 쌓음, 최초의 굴이 나타남"
+  },
+  {
+   "k": "Shuram carbon-isotope excursion; oxygen rises in the oceans",
+   "v": "슈람 탄소 동위원소 변동, 바다의 산소가 늘어남"
+  },
+  {
+   "k": "End-Ediacaran extinction as the Cambrian begins",
+   "v": "캄브리아기가 시작되며 에디아카라기 말 멸종이 일어남"
+  },
+  {
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
+   "v": "작은 섬(12칸 이하)에서는 진화에 EP가 들지 않고, 종의 생활 방식과 상관없이 그곳에서 기능이나 행동을 얻을 수 있다."
+  },
+  {
+   "k": "A special action (ink, a shock and the like) takes no action and doesn't end its move either, and its splash damage is doubled - but each group manages only one a turn.",
+   "v": "특수 행동(먹물, 전격 등)은 행동을 쓰지 않고 이동도 끝내지 않으며, 주변으로 번지는 피해가 2배가 된다. 단, 무리마다 한 턴에 한 번만 쓸 수 있다."
+  },
+  {
+   "k": "On vents, seamounts, geothermal fields and volcanoes, or next to one: evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
+   "v": "열수구, 해산, 지열 지대, 화산 위나 그 옆에서: 진화에 EP가 들지 않고, 종의 생활 방식과 상관없이 그곳에서 기능이나 행동을 얻을 수 있다."
+  },
+  {
+   "k": "In salt water, reproducing costs no EP, and a group heals 25% of its max HP when it wipes out a foe.",
+   "v": "바닷물에서는 번식에 EP가 들지 않고, 적을 전멸시킨 무리는 최대 HP의 25%를 회복한다."
+  },
+  {
+   "k": "A habitat center founded on a small island (12 tiles or fewer) claims the whole of it at once, and animals there cost no EP upkeep.",
+   "v": "작은 섬(12칸 이하)에 세운 서식지 중심은 즉시 섬 전체를 차지하며, 그곳의 동물은 EP 유지비가 들지 않는다."
+  },
+  {
+   "k": "In salt water next to land: no EP upkeep, attack +25%.",
+   "v": "육지와 맞닿은 바닷물에서: EP 유지비 없음, 공격 +25%."
+  },
+  {
+   "k": "In forests: vision +1, and a group that starts its turn there has 2 more actions.",
+   "v": "숲에서: 시야 +1, 그곳에서 턴을 시작한 무리는 행동이 2회 늘어난다."
+  },
+  {
+   "k": "A lookout over the land round it: a new patch of the map is yours",
+   "v": "주변 땅을 내려다보는 전망대: 지도의 새 구역이 당신의 것이 된다"
+  },
+  {
+   "k": "A yardang is a streamlined ridge the wind has carved from soft, layered rock in a desert with little rain to wash the loose grit away: sand-laden gusts blowing from one steady direction wear the ground down into ranks of ridges shaped like upturned boat hulls, blunt into the wind and tapering away downwind. The Lop Nur basin in China's Taklamakan Desert, where the word comes from a local Uyghur term for a steep bank, and Egypt's White Desert are classic fields of them; on Mars, where wind is one of the few forces still shaping the surface, yardangs are common too.",
+   "v": "야르당은 느슨한 모래와 자갈을 씻어 낼 비가 거의 내리지 않는 사막에서, 바람이 무르고 층진 암석을 깎아 만든 유선형 언덕이다. 한 방향에서 꾸준히 부는 모래 섞인 돌풍이 땅을 깎아, 뒤집어 놓은 배의 선체처럼 생긴 언덕들을 줄줄이 만든다. 바람을 맞는 쪽은 뭉툭하고 바람이 빠져나가는 쪽으로 갈수록 가늘어진다. 중국 타클라마칸 사막의 로프노르 분지(이 말은 '가파른 둑'을 뜻하는 현지 위구르어에서 왔다)와 이집트의 백사막이 대표적인 야르당 지대이며, 바람이 아직도 지표를 빚는 몇 안 되는 힘 가운데 하나인 화성에서도 야르당은 흔하다."
+  },
+  {
+   "k": "A cirque is an amphitheatre-shaped hollow a glacier carves into a mountainside as it forms, plucking rock from a steep headwall and grinding the floor as it creeps downhill; when the ice melts back it often leaves a tarn, a small round lake, cupped in the basin, and a crescent ridge of rubble, a moraine, marking how far the glacier once reached. The Rockies, the Alps and the Scottish Highlands are ringed with cirques left by the last ice age, and some still cradle active glaciers today.",
+   "v": "권곡은 빙하가 생겨나면서 산허리에 깎아 낸 원형 극장 모양의 우묵한 땅이다. 빙하는 가파른 뒷벽에서 암석을 뜯어내고, 비탈을 천천히 내려가며 바닥을 갈아 낸다. 얼음이 녹아 물러나면 분지에는 흔히 작고 둥근 호수인 권곡호가 담기고, 빙하가 한때 어디까지 닿았는지 알려 주는 초승달 모양의 돌무더기 둔덕, 곧 빙퇴석이 남는다. 로키산맥, 알프스, 스코틀랜드 고지는 마지막 빙기가 남긴 권곡으로 둘러싸여 있으며, 그중 일부는 지금도 활동하는 빙하를 품고 있다."
+  },
+  {
+   "k": "Test of Time",
+   "v": "시간의 시험"
+  },
+  {
+   "k": "{0}: the most animals and territory when the Quaternary ends ({1} animals + {2} tiles = {3})",
+   "v": "{0}: 제4기가 끝날 때 동물과 영역이 가장 많음 (동물 {1} + {2}칸 = {3})"
+  },
+  {
+   "k": "Terrain and biomes",
+   "v": "지형과 생물군계"
+  },
+  {
+   "k": "Grows under water or underground",
+   "v": "물속이나 땅속에서 자람"
+  },
+  {
+   "k": "A tree of the canopy",
+   "v": "우듬지를 이루는 나무"
+  },
+  {
+   "k": "Grows on the ground",
+   "v": "땅에서 자람"
+  },
+  {
+   "k": "Fliers, burrowers and air-breathers of the water can change layer: Rise and Sink move them up or down, for an action, and only into a layer of the tile no foe holds. A flier up in the sky passes over any ground without harm, and a burrower underground is out of reach of the hunters above. Land animals that have learned Swimming can swim out onto the shallow sea along the coast and onto lakes; those that have learned Diving can sink to the bed of that water for a while, but one still down there when the turn ends drowns and loses all its HP.",
+   "v": "나는 동물, 굴을 파는 동물, 공기로 숨 쉬는 물속 동물은 층을 바꿀 수 있다. 상승과 하강으로 위아래로 옮기며 행동 한 번이 들고, 그 칸에서 적이 차지하지 않은 층으로만 갈 수 있다. 하늘 높이 나는 동물은 어떤 땅 위든 아무 피해 없이 지나가고, 지하에 숨은 굴 파는 동물은 위의 사냥꾼이 닿지 못한다. '수영'을 익힌 육상 동물은 해안을 따라 얕은 바다와 호수로 헤엄쳐 나갈 수 있고, '잠수'를 익힌 동물은 그 물의 바닥까지 잠시 가라앉을 수 있지만, 턴이 끝날 때 아직 바닥에 있으면 익사해 HP를 모두 잃는다."
+  },
+  {
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there. Animals without wings that glide or balloon up there must come down again: any of them still in the sky when the turn ends loses all its HP.",
+   "v": "하늘 층은 트라이아스기 첫 익룡과 함께 열린다. 그 전에는 어떤 동물도 탁 트인 하늘에 오를 수 없다. 새, 익룡, 박쥐, 활공 동물, 그리고 모나크나비처럼 높은 바람을 타고 이동하는 곤충은 하늘을 자유롭게 난다. 다른 나는 곤충도 하늘로 오를 수 있지만 떠다닐 뿐이어서 움직일 수 없다. 날개 없이 활공하거나 풍선 비행으로 하늘에 오른 동물은 다시 내려와야 하며, 턴이 끝날 때 아직 하늘에 있으면 HP를 모두 잃는다."
+  },
+  {
+   "k": "An ambusher that hasn't yet moved or acted this turn strikes for 25% more damage, unless the target is vigilant; a camouflaged animal ambushes too.",
+   "v": "이번 턴에 아직 움직이거나 행동하지 않은 매복 동물은 25% 더 큰 피해로 공격한다. 단, 목표가 경계 중이면 예외다. 위장한 동물도 매복할 수 있다."
+  },
+  {
+   "k": "The wild {0} copied the {1}'s sounds ({2}): every wild animal knows them now",
+   "v": "야생 {0}이(가) {1}의 소리({2})를 흉내 냈다: 이제 모든 야생 동물이 그것을 안다"
+  },
+  {
+   "k": "The wild {0} copied the {1}'s blows ({2}): every wild animal knows them now",
+   "v": "야생 {0}이(가) {1}의 공격({2})을 흉내 냈다: 이제 모든 야생 동물이 그것을 쓴다"
+  },
+  {
+   "k": "The wild {0} took on the {1}'s colours ({2}): every wild animal knows them now",
+   "v": "야생 {0}이(가) {1}의 색({2})을 따라 했다: 이제 모든 야생 동물이 그것을 지닌다"
+  },
+  {
+   "k": "Stromatolites and Cloudina, the first shelly reef builders",
+   "v": "스트로마톨라이트와 최초의 껍데기 암초 생물 클라우디나"
+  },
+  {
+   "k": "Calamites and tree ferns",
+   "v": "칼라미테스와 나무고사리"
+  },
+  {
+   "k": "Biomes don't show below the surface",
+   "v": "지표 아래에서는 생물군계가 표시되지 않는다"
+  },
+  {
+   "k": "EP a turn, by the landforms in its range",
+   "v": "매 턴 EP (범위 안의 지형에 따라)"
+  },
+  {
+   "k": "HP its resting animals heal a turn, by the plant species in its range",
+   "v": "쉬는 동물이 매 턴 회복하는 HP (범위 안의 식물 종에 따라)"
+  },
+  {
+   "k": "Biome",
+   "v": "생물군계"
+  },
+  {
+   "k": "Yardang",
+   "v": "야르당"
+  },
+  {
+   "k": "Glacial cirque",
+   "v": "빙하 권곡"
+  },
+  {
+   "k": "Stunt Evolution",
+   "v": "특기 진화"
+  },
+  {
+   "k": "Warning colours",
+   "v": "경고색"
+  },
+  {
+   "k": "Mimicry ring",
+   "v": "의태 고리"
+  },
+  {
+   "k": "Tool use",
+   "v": "도구 사용"
+  },
+  {
+   "k": "Bright colours that advertise poison: no hunter swallows it whole, and an AI player's or wild species that has attacked one animal in warning colours never goes for one again, nor for their harmless mimics.",
+   "v": "독을 알리는 선명한 색: 어떤 사냥꾼도 통째로 삼키지 못한다. AI 플레이어나 야생 종은 경고색 동물을 한 번 공격하면 다시는 경고색 동물을 노리지 않으며, 그 무해한 의태자도 노리지 않는다."
+  },
+  {
+   "k": "Wears the one warning pattern many poisonous species share, so hunters learn it faster: it counts as warning colours, and when anything attacks it, every AI player's and wild species with a group on its tile or next to it learns to leave warning colours alone too.",
+   "v": "여러 독성 종이 함께 쓰는 하나의 경고 무늬를 지녀 사냥꾼이 더 빨리 배운다: 경고색을 가진 것으로 치며, 무언가 이것을 공격하면 같은 칸이나 인접 칸에 무리가 있는 AI 플레이어와 야생 종도 모두 경고색을 피하게 된다."
+  },
+  {
+   "k": "Uses stones and rocks as tools: it can break into armour with the special action Shell smash.",
+   "v": "돌과 바위를 도구로 쓴다: 특수 행동 '껍데기 깨기'로 갑옷을 깰 수 있다."
+  },
+  {
+   "k": "While stationed",
+   "v": "주둔 중일 때"
+  },
+  {
+   "k": "the {0} learnt to fear its warning colours",
+   "v": "{0}은(는) 경고색을 두려워하게 되었다"
+  },
+  {
+   "k": "AI players and wild animals that have learnt to fear warning colours don't attack it",
+   "v": "경고색을 두려워하게 된 AI 플레이어와 야생 동물은 공격하지 않는다"
+  },
+  {
+   "k": "Hard to spot",
+   "v": "발견하기 어렵다"
+  },
+  {
+   "k": "Hidden: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
+   "v": "숨어 있음: 다른 플레이어에게 보이지 않고 AI와 야생동물이 공격하지 않음. 공격은 매복이 됨. 반향정위와 전기 감각에는 들킴"
   }
  ]
 }

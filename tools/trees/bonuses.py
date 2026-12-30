@@ -551,7 +551,7 @@ def duplicates(nodes):
     return out
 
 
-CONDITIONS = {"highO2", "lowO2", "hot", "cold", "wet", "dry", "wounded", "hungry", "poisoned", "crowd", "alone", "water", "home"}
+CONDITIONS = {"highO2", "lowO2", "hot", "cold", "wet", "dry", "wounded", "hungry", "poisoned", "crowd", "alone", "water", "home", "still"}
 
 # Items that unlock an ability (Data/abilities.json): their only effect
 _abilities = json.loads((DATA / "abilities.json").read_text(encoding="utf-8"))["abilities"]

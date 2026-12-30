@@ -83,7 +83,7 @@ namespace NaturalHistory.UI
             "Acid eats lime shells, a blow shatters glassy armour, heat cooks chitin, and echoes and electric sense find prey in ink.",
             "Shelled, rolled-up and puffed-up animals can't be swallowed whole; a crushing bite swallows them all the same. Spines and a shark's placoid scales double an animal's counterattacks.",
             "Orb-weavers, anglerfish and antlions wait for their food: prey that walks onto their tile or next to it is eaten there.",
-            "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
+            "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; a Batesian mimic only looks poisonous, yet hunters that have learnt warning colours leave it alone; Müllerian mimics share one warning pattern, so hunters learn it faster.",
             "Teeth, talons, tusks and clubs give an animal's attacks a type: a shearing bite does half against chitin or a shell, a blow of blunt force half again against shells and glass.",
             "Herds and schools with a friend next to them can't be singled out and swallowed whole.",
             "An ambusher that hasn't yet moved or acted this turn strikes for 25% more damage, unless the target is vigilant; a camouflaged animal ambushes too.",

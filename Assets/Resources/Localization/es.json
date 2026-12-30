@@ -44641,8 +44641,8 @@
    "v": "Los animales con caparazón, enrollados o hinchados no pueden ser tragados enteros; una mordida trituradora se los traga igualmente. Las espinas y las escamas placoideas de un tiburón duplican los contraataques de un animal."
   },
   {
-   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
-   "v": "Tres clases de mimetismo: la mimesis disfraza a un animal de ramita o de piedra; los imitadores batesianos y müllerianos lucen colores de advertencia: no pueden ser tragados enteros."
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; a Batesian mimic only looks poisonous, yet hunters that have learnt warning colours leave it alone; Müllerian mimics share one warning pattern, so hunters learn it faster.",
+   "v": "Tres tipos de mimetismo: el disfraz hace pasar a un animal por una ramita o una piedra; un imitador batesiano solo parece venenoso, pero los cazadores que han aprendido los colores de advertencia lo dejan en paz; los imitadores müllerianos comparten un mismo dibujo de advertencia, que los cazadores aprenden antes."
   },
   {
    "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
@@ -45531,6 +45531,406 @@
   {
    "k": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
    "v": "Contener la respiración para bajar al fondo de aguas someras (nutrias, martines pescadores, hipopótamos, pingüinos)."
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "Lanza una fuerte descarga por el agua que lo rodea: cada animal ajeno en su casilla y en las casillas vecinas de su capa recibe un golpe normal y queda aturdido (la mitad de acciones el turno siguiente). Nunca mata. La corriente salta a los enemigos junto a los alcanzados, con un cuarto de golpe."
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
+   "v": "Rocía una sustancia química abrasadora a un animal contiguo: un golpe normal y la mitad de acciones el turno siguiente. Nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "Desde el cielo, pliega las alas y cae sobre un animal en el suelo o en la superficie del agua debajo o hasta a 2 casillas: un golpe normal, sin contraataque. Es su ataque del turno; nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
+   "v": "Cierra su gran pinza tan rápido que una burbuja al colapsar lanza una onda de choque: el animal contiguo recibe un golpe normal y queda aturdido (la mitad de acciones el turno siguiente). Nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "Lanza desde su parte trasera un chorro químico hirviente a un animal contiguo: un golpe normal desde donde está, sin contraataque. Es su ataque del turno; nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "Embiste hasta la playa, o lanza una ola sobre el hielo, para atrapar una presa en una casilla de tierra junto a su agua: un golpe normal, sin contraataque. Es su ataque del turno; nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "Rompe corazas: la nutria marina parte conchas sobre una piedra en su pecho y el quebrantahuesos deja caer huesos y tortugas sobre las rocas desde lo alto. Un golpe normal a un animal contiguo, sin contraataque. Es su ataque del turno; nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+  },
+  {
+   "k": "(an ambush: 25% more)",
+   "v": "(una emboscada: 25 % más)"
+  },
+  {
+   "k": "It has no wings to stay up: it must come down again before the turn ends, or it loses all its HP.",
+   "v": "No tiene alas para mantenerse en el aire: debe bajar antes de que acabe el turno, o pierde todos sus PV."
+  },
+  {
+   "k": "Only for a dive: it must be back on the surface before the turn ends, or it drowns and loses all its HP.",
+   "v": "Solo para una inmersión: debe volver a la superficie antes de que acabe el turno, o se ahoga y pierde todos sus PV."
+  },
+  {
+   "k": "{0} of {1} steps from a protist to Homo sapiens",
+   "v": "{0} de {1} pasos del protista a Homo sapiens"
+  },
+  {
+   "k": "{0}/{1} steps",
+   "v": "{0}/{1} pasos"
+  },
+  {
+   "k": "Layer by layer",
+   "v": "Capa a capa"
+  },
+  {
+   "k": "{0} of its tiles seen",
+   "v": "{0} de sus casillas vistas"
+  },
+  {
+   "k": "an ambush: 25% more damage",
+   "v": "una emboscada: 25 % más de daño"
+  },
+  {
+   "k": "Your {0} was left up in the sky and lost",
+   "v": "Tu {0} se quedó en el cielo y se perdió"
+  },
+  {
+   "k": "Your {0} was left on the bed of the water and drowned",
+   "v": "Tu {0} se quedó en el fondo del agua y se ahogó"
+  },
+  {
+   "k": " (it spilled over onto {0}: {1}% damage)",
+   "v": " (alcanzó también a {0}: {1} % de daño)"
+  },
+  {
+   "k": " (it arced on to {0}: {1}% damage)",
+   "v": " (la corriente saltó a {0}: {1} % de daño)"
+  },
+  {
+   "k": "Siberian Traps eruptions trigger the Permian–Triassic extinction (~252 Ma), the Great Dying: ~81-96% of marine species and ~70% of land vertebrates lost; wildfires, acid rain, ocean anoxia and acidification follow",
+   "v": "Las erupciones de los Traps Siberianos desencadenan la extinción del Pérmico–Triásico (~252 Ma), la Gran Mortandad: se pierde ~81-96% de las especies marinas y ~70% de los vertebrados terrestres; siguen incendios, lluvia ácida, anoxia y acidificación de los océanos"
+  },
+  {
+   "k": "Cenomanian-Turonian Oceanic Anoxic Event 2 (~94 Ma): submarine volcanism and ocean anoxia; ichthyosaurs vanish and pterosaur diversity falls",
+   "v": "Evento anóxico oceánico 2 del Cenomaniense-Turoniense (~94 Ma): vulcanismo submarino y anoxia oceánica; los ictiosaurios desaparecen y la diversidad de pterosaurios cae"
+  },
+  {
+   "k": "Ambush hunters wait, often hidden or camouflaged, and strike when prey comes within reach, spending little energy between meals. The strategy is very old: Cambrian priapulid worms such as Ottoia lived in burrows and are thought to have seized passing animals with a spiny proboscis that could be turned inside out. Modern ambushers include anglerfish, stonefish, spearing mantis shrimps, trapdoor spiders, crocodiles and many snakes, which rely on camouflage, patience and an extremely fast strike. Velvet worms hunt the same way but immobilise prey at range, firing twin jets of sticky slime from papillae beside the head.",
+   "v": "Los cazadores al acecho esperan, a menudo ocultos o camuflados, y atacan cuando una presa se pone a su alcance, gastando poca energía entre comidas. La estrategia es muy antigua: gusanos priapúlidos del Cámbrico como Ottoia vivían en madrigueras y se cree que atrapaban a los animales que pasaban con una probóscide espinosa evaginable. Entre los cazadores al acecho actuales están los rapes, los peces piedra, las galeras arponeras, las arañas de trampilla, los cocodrilos y muchas serpientes, que confían en el camuflaje, la paciencia y un ataque rapidísimo. Los onicóforos cazan del mismo modo pero inmovilizan a la presa a distancia, disparando dos chorros de baba pegajosa desde papilas a los lados de la cabeza."
+  },
+  {
+   "k": "A few insects grow fungi as crops, feeding them plant material and eating the fungus that grows. Attine ants began farming fungi in South America roughly 55 to 60 million years ago, in the Paleogene, and leafcutter ants such as Atta now cut fresh leaves to feed vast gardens tended by millions of workers. Macrotermitine termites in Africa and Asia grow Termitomyces fungi inside their mounds, and ambrosia beetles farm fungi in tunnels bored into wood. These partnerships are forms of agriculture far older than human farming. Many fungus-farming ants also carry Streptomyces bacteria on their bodies that make antibiotics to keep weedy moulds out of the garden.",
+   "v": "Unos pocos insectos cultivan hongos, alimentándolos con material vegetal y comiendo el hongo que crece. Las hormigas atinas empezaron a cultivar hongos en Sudamérica hace unos 55 a 60 millones de años, en el Paleógeno, y las hormigas cortadoras de hojas como Atta cortan hoy hojas frescas para alimentar enormes jardines atendidos por millones de obreras. Las termitas macrotermitinas de África y Asia cultivan hongos Termitomyces dentro de sus termiteros, y los escarabajos de ambrosía crían hongos en galerías excavadas en la madera. Estas asociaciones son formas de agricultura mucho más antiguas que la humana. Muchas hormigas cultivadoras de hongos llevan además en el cuerpo bacterias Streptomyces que fabrican antibióticos para mantener a raya los mohos invasores del jardín."
+  },
+  {
+   "k": "Autotomy is the deliberate shedding of a body part to escape a predator, usually along a built-in breakage plane that limits damage and bleeding. Lizards drop their tails, which keep wriggling to hold the attacker's attention, while crabs, spiders and harvestmen shed legs, sea cucumbers eject their own gut and respiratory trees through the anus to entangle a predator and then regrow them, a stalked crinoid can snap free of its stem to swim away, and sea stars and brittle stars cast off arms, often regrowing them later. Fossil crinoids and brittle stars with regenerating arms are known from the Palaeozoic, and early Permian reptiles such as Captorhinus already had breakage planes in their tail vertebrae.",
+   "v": "La autotomía es el desprendimiento voluntario de una parte del cuerpo para escapar de un depredador, normalmente a lo largo de un plano de rotura predefinido que limita el daño y la hemorragia. Las lagartijas sueltan la cola, que sigue retorciéndose para distraer al atacante, mientras que cangrejos, arañas y opiliones se desprenden de patas, los pepinos de mar expulsan por el ano su propio intestino y sus árboles respiratorios para enredar a un depredador y luego los regeneran, un crinoideo pedunculado puede soltarse de su tallo para alejarse nadando, y las estrellas de mar y ofiuras se desprenden de brazos, que a menudo regeneran después. Se conocen crinoideos y ofiuras fósiles con brazos en regeneración desde el Paleozoico, y reptiles de comienzos del Pérmico como Captorhinus ya tenían planos de rotura en las vértebras de la cola."
+  },
+  {
+   "k": "The startle escape, known in fish as the C-start, is a reflexive lunge away from a sudden threat. It is triggered by a pair of giant nerve cells in the hindbrain, the Mauthner cells, which fire within a few thousandths of a second and bend the body into a C shape before it springs away. Mauthner cells occur in lampreys as well as in bony fishes and tadpoles, suggesting the circuit is very old among vertebrates. Crayfish have a comparable system, using giant nerve fibres to flip their tail and shoot backwards, and squid jet away using giant axons. Scallops escape the same way without a tail at all, clapping their two shell valves together to jet water out and swim in short hops.",
+   "v": "La huida de sobresalto, llamada en los peces arranque en C, es un impulso reflejo para alejarse de una amenaza repentina. La desencadena un par de neuronas gigantes del rombencéfalo, las células de Mauthner, que se activan en pocas milésimas de segundo y doblan el cuerpo en forma de C antes de que salga disparado. Las células de Mauthner están presentes en lampreas, peces óseos y renacuajos, lo que sugiere que el circuito es muy antiguo entre los vertebrados. Los cangrejos de río tienen un sistema comparable y, mediante fibras nerviosas gigantes, dan un coletazo para salir disparados hacia atrás, y los calamares escapan a chorro gracias a axones gigantes. Las vieiras escapan del mismo modo sin tener cola alguna, cerrando de golpe sus dos valvas para expulsar el agua y nadar a pequeños saltos."
+  },
+  {
+   "k": "In many social insects workers are divided into castes whose bodies are shaped for different tasks. Termite soldiers carry huge jaws or, in nasute termites, a snout that squirts sticky glue, while leafcutter ant colonies have tiny gardeners, mid-sized leaf cutters and big-headed soldiers. Caste is usually set by food and rearing rather than by genes: honeybee larvae fed royal jelly become queens. Cretaceous amber from Myanmar preserves termite soldiers and workers about 100 million years old. A leafcutter colony's smallest workers, the minims, tend the fungus garden itself and even ride on carried leaf fragments to fend off parasitic flies.",
+   "v": "En muchos insectos sociales las obreras se dividen en castas cuyo cuerpo está hecho para tareas distintas. Los soldados de las termitas llevan enormes mandíbulas o, en las termitas nasutas, un hocico que lanza una cola pegajosa, y las colonias de hormigas cortadoras de hojas tienen diminutas jardineras, cortadoras medianas y soldados de cabeza enorme. La casta suele depender del alimento y la crianza, no de los genes: las larvas de abeja alimentadas con jalea real se convierten en reinas. El ámbar del Cretácico de Myanmar conserva soldados y obreras de termitas de unos 100 millones de años. Las obreras más pequeñas de una colonia de hormigas cortadoras de hojas, las mínimas, cuidan el propio jardín de hongos e incluso viajan sobre los fragmentos de hoja transportados para ahuyentar a las moscas parásitas."
+  },
+  {
+   "k": "Most land animals can swim without learning how, and swimming let them cross rivers, reach islands and escape what hunted them on land. Mammals paddle with the same alternating strokes they walk with, head held up: dogs, deer, rodents and big cats all do, moose swim across lakes to feed on water plants, and elephants breathe through their raised trunks like a snorkel. A polar bear fitted with a tracking collar swam 687 km in nine days across open water. Frogs swim with a froglike breaststroke, kicking both webbed hind feet together and gliding between kicks, while lizards and snakes throw their whole body into waves, like a fish. Even so a land animal tires far from shore: it stays in the shallows along the coast and across lakes and cannot cross the open ocean.",
+   "v": "La mayoría de los animales terrestres saben nadar sin aprenderlo, y nadar les permitió cruzar ríos, llegar a islas y escapar de lo que los cazaba en tierra. Los mamíferos chapotean con los mismos movimientos alternos con que caminan, con la cabeza alzada: perros, ciervos, roedores y grandes felinos lo hacen, los alces cruzan lagos a nado para comer plantas acuáticas, y los elefantes respiran por la trompa levantada como por un tubo de buceo. Una osa polar con un collar de seguimiento nadó 687 km en nueve días por aguas abiertas. Las ranas nadan a braza, impulsándose a la vez con las dos patas traseras palmeadas y deslizándose entre impulso e impulso, mientras que lagartos y serpientes ondulan todo el cuerpo, como un pez. Aun así, un animal terrestre se cansa lejos de la orilla: se queda en las aguas someras junto a la costa y en los lagos, y no puede cruzar el océano abierto."
+  },
+  {
+   "k": "Some air-breathers went further than swimming and learned to go under for a while. Kingfishers plunge from a perch to seize a fish and are back in the air within seconds; dippers walk along stream beds underwater; hippos and tapirs do not swim at all in deep water but walk along the bottom, holding their breath for minutes; marine iguanas of the Galapagos dive to graze algae off the rocks and haul out again to warm up. The one thing they cannot do is stay: they breathe air, so every dive ends at the surface, and an animal held down drowns. Spinosaurus, with its dense bones, may have been a diver too.",
+   "v": "Algunos animales que respiran aire fueron más allá de nadar y aprendieron a sumergirse un rato. Los martines pescadores se lanzan desde una percha para atrapar un pez y en pocos segundos vuelven a estar en el aire; los mirlos acuáticos caminan bajo el agua por el lecho de los arroyos; hipopótamos y tapires no nadan en absoluto en aguas profundas, sino que caminan por el fondo conteniendo la respiración durante minutos; las iguanas marinas de las Galápagos bucean para pastar algas de las rocas y vuelven a salir a calentarse. Lo único que no pueden hacer es quedarse: respiran aire, así que cada inmersión termina en la superficie, y un animal retenido abajo se ahoga. Spinosaurus, con sus huesos densos, quizá también fue buceador."
+  },
+  {
+   "k": "In a nerve net the neurons are linked in a loose mesh spread through the body wall, with no brain or central cord, so a signal started at one point spreads outwards in every direction. Cnidarians such as jellyfish, sea anemones and hydras work this way, and comb jellies have a similar net that may have evolved separately. It is thought to be among the oldest kinds of nervous system, probably present in the first animals of the Ediacaran, and it is enough for slow, whole-body responses such as a polyp pulling in its tentacles. Sponges and the flat, few-celled Trichoplax have no neurons at all but still coordinate body-wide contractions with calcium waves and immune-like cells thought to be related to the ones neurons evolved from.",
+   "v": "En una red nerviosa las neuronas forman una malla laxa repartida por la pared del cuerpo, sin cerebro ni cordón central, de modo que una señal iniciada en un punto se propaga en todas direcciones. Los cnidarios como las medusas, las anémonas de mar y las hidras funcionan así, y los ctenóforos tienen una red parecida que quizá evolucionó por separado. Se considera uno de los tipos de sistema nervioso más antiguos, probablemente presente en los primeros animales del Ediacárico, y basta para respuestas lentas de todo el cuerpo, como cuando un pólipo recoge sus tentáculos. Las esponjas y el aplanado Trichoplax, de pocos tipos celulares, no tienen ninguna neurona pero aun así coordinan contracciones de todo el cuerpo mediante ondas de calcio y células de tipo inmunitario que se cree emparentadas con aquellas de las que evolucionaron las neuronas."
+  },
+  {
+   "k": "Cephalisation is the evolution of a head: eyes, smell and touch receptors and the nerve cells that read them crowd together at the end of the body that meets the world first. It goes hand in hand with bilateral symmetry and moving forward, and even a flatworm has paired eyespots over a small brain-like cluster of neurons. Brains are preserved in some Cambrian fossils, such as the arthropod Fuxianhuia from the Chengjiang beds of China, and the trend reaches its height in insects, octopuses and vertebrates. Acoel worms show an earlier step: instead of a true brain they have a thickened nerve ring near the front end, with no paired ganglia yet.",
+   "v": "La cefalización es la evolución de una cabeza: los ojos, los receptores del olfato y del tacto y las neuronas que los interpretan se concentran en el extremo del cuerpo que encuentra primero el mundo. Va unida a la simetría bilateral y al movimiento hacia delante, e incluso un gusano plano tiene un par de manchas oculares sobre un pequeño grupo de neuronas parecido a un cerebro. Algunos fósiles del Cámbrico conservan el cerebro, como el artrópodo Fuxianhuia de los yacimientos de Chengjiang, en China, y la tendencia alcanza su máximo en los insectos, los pulpos y los vertebrados. Los gusanos acelos muestran un paso anterior: en lugar de un verdadero cerebro tienen un anillo nervioso engrosado cerca del extremo anterior, todavía sin ganglios pares."
+  },
+  {
+   "k": "A ganglion is a knot of nerve cell bodies, and in segmented animals the nerve cord swells into a pair of them in each segment, so that much of the work of walking, swimming or breathing is handled close to the muscles involved. This is why a headless cockroach can still stand and kick, and why a leech's chain of segmental ganglia keeps its body rippling. Molluscs also use large ganglia, and those of the sea hare Aplysia were used to work out the cellular basis of memory. Crabs have taken the fusion further than most arthropods, concentrating their ganglia into two dense masses, one above and one below the gullet, that function much like a small brain.",
+   "v": "Un ganglio es un nudo de cuerpos neuronales; en los animales segmentados el cordón nervioso se ensancha en un par de ganglios en cada segmento, de modo que buena parte del trabajo de caminar, nadar o respirar se resuelve cerca de los músculos implicados. Por eso una cucaracha sin cabeza aún puede sostenerse y patalear, y la cadena de ganglios segmentarios de una sanguijuela mantiene su cuerpo ondulando. Los moluscos también usan grandes ganglios, y los de la liebre de mar Aplysia sirvieron para descubrir las bases celulares de la memoria. Los cangrejos han llevado la fusión más lejos que la mayoría de los artrópodos, concentrando sus ganglios en dos masas densas, una por encima y otra por debajo del esófago, que funcionan casi como un pequeño cerebro."
+  },
+  {
+   "k": "Gills are thin, folded or feathery outgrowths that offer a large surface to the water, with blood flowing just beneath it. Water holds far less oxygen than air, so the best gills pump blood against the direction of the water flow, letting fish extract a large share of the oxygen passing by. Gills evolved independently in many groups: molluscs carry comb-like ctenidia in the mantle cavity, crustaceans tuck them under the carapace, polychaete worms bear them along the body, and the axolotl keeps the feathery external gills of a larval salamander all its life, and Cambrian lobopodians such as Microdictyon carried pairs of gill-bearing lobes along their walking legs, among the earliest gills of all.",
+   "v": "Las branquias son expansiones finas, plegadas o plumosas que ofrecen al agua una gran superficie, con la sangre circulando justo debajo. El agua contiene mucho menos oxígeno que el aire, así que las mejores branquias hacen circular la sangre en sentido contrario al agua, lo que permite a los peces extraer una gran parte del oxígeno que pasa. Las branquias evolucionaron de forma independiente en muchos grupos: los moluscos llevan ctenidios en forma de peine en la cavidad del manto, los crustáceos las esconden bajo el caparazón, los gusanos poliquetos las llevan a lo largo del cuerpo y el ajolote conserva toda la vida las branquias externas plumosas de una larva de salamandra, y lobópodos del Cámbrico como Microdictyon llevaban a lo largo de sus patas marchadoras pares de lóbulos con branquias, de las branquias más antiguas que se conocen."
+  },
+  {
+   "k": "Lungs began as an outpocketing of the gut in early bony fish, letting them gulp air when warm, stagnant water ran short of oxygen. Living lungfish still rely on them: the African species can survive the drying of their pools for months, sealed in a cocoon of mucus within the mud, and bichirs, gars and bowfins also breathe air. The coelacanth keeps only a small fat-filled remnant. Lungs were well established by the Devonian, when lobe-finned fish such as Tiktaalik began to explore the shallows and the first tetrapods followed them onto land. In most fish with lungs they sit ventrally, below the gut, like the swim bladder they are related to; in tetrapods they moved to a dorsal position, behind the heart, better suited to breathing air on land.",
+   "v": "Los pulmones empezaron como una evaginación del intestino en los primeros peces óseos, que les permitía tragar aire cuando el agua cálida y estancada se quedaba sin oxígeno. Los peces pulmonados actuales aún dependen de ellos: las especies africanas sobreviven meses a la desecación de sus charcas, encerradas en un capullo de mucosidad dentro del barro, y los bichires, los gars y el amia también respiran aire. El celacanto solo conserva un pequeño resto lleno de grasa. Los pulmones estaban bien establecidos en el Devónico, cuando peces de aletas lobuladas como Tiktaalik empezaron a explorar las aguas someras y los primeros tetrápodos los siguieron a tierra firme. En la mayoría de los peces con pulmones estos se sitúan en posición ventral, bajo el intestino, como la vejiga natatoria con la que están emparentados; en los tetrápodos pasaron a una posición dorsal, detrás del corazón, más adecuada para respirar aire en tierra firme."
+  },
+  {
+   "k": "In most ray-finned fish the ancestral lung became a gas-filled float, the swim bladder, letting a fish hover at a chosen depth without effort. In carp and salmon it stays connected to the gut by a duct and is filled by gulping air, while in perch-like fish it is sealed and inflated by a gas gland fed by a countercurrent network of capillaries. Croakers and toadfish drum on it to make sound, and in carp and catfish small bones link it to the inner ear to improve hearing. Sharks lack one and rely on an oily liver instead. The open, duct-connected kind (physostomous) is the ancestral form; the closed kind (physoclistous), refilled by gas secreted from the blood, evolved later and lets a fish adjust buoyancy without surfacing to gulp air.",
+   "v": "En la mayoría de los peces de aletas radiadas el pulmón ancestral se convirtió en un flotador lleno de gas, la vejiga natatoria, que permite a un pez mantenerse sin esfuerzo a la profundidad elegida. En carpas y salmones sigue conectada al intestino por un conducto y se llena tragando aire, mientras que en los peces de tipo perca está cerrada y la infla una glándula de gas irrigada por una red de capilares a contracorriente. Las corvinas y los peces sapo la hacen vibrar para emitir sonidos, y en carpas y bagres unos huesecillos la conectan con el oído interno para mejorar la audición. Los tiburones no la tienen y dependen en su lugar de un hígado rico en aceite. El tipo abierto, conectado al intestino por un conducto (fisóstomo), es la forma ancestral; el tipo cerrado (fisoclisto), rellenado con gas segregado desde la sangre, evolucionó más tarde y permite a un pez ajustar su flotabilidad sin subir a tragar aire."
+  },
+  {
+   "k": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton. Larvaceans take the mucus sheet further, secreting a whole gelatinous \"house\" around themselves that filters food from the current and is abandoned, clogged, every few hours.",
+   "v": "Los filtradores separan pequeñas partículas del agua con tamices de moco, tentáculos o estructuras en forma de peine. Las ascidias y los anfioxos atrapan el alimento en una lámina de moco producida por un surco llamado endostilo, que en los vertebrados se convirtió en la glándula tiroides, mientras que peces como el arenque y el tiburón peregrino tamizan el plancton con sus branquispinas. La alimentación por filtración es muy antigua: algunos animales del Cámbrico, como el radiodonto Tamisiocaris, ya tenían apéndices de malla fina para barrer el plancton. Las apendicularias llevan más lejos la lámina de moco: segregan a su alrededor toda una «casa» gelatinosa que filtra el alimento de la corriente y que abandonan, obstruida, cada pocas horas."
+  },
+  {
+   "k": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water. Birds, descended from a secondary-palate-bearing archosaur lineage, reopened the gap between the nasal passage and the mouth, trading the advantage away for a lighter skull.",
+   "v": "El paladar secundario es una lámina de hueso que separa el conducto nasal de la boca, de modo que el aire puede llegar a la garganta aun cuando la boca está llena de comida. Permite a los mamíferos masticar a fondo y a sus crías mamar y respirar a la vez. Se desarrolló paso a paso entre los sinápsidos, con láminas parciales en los terocéfalos del Pérmico y un paladar óseo casi completo en cinodontos del Triásico como Thrinaxodon. Los cocodrilos desarrollaron uno de forma independiente, que les ayuda a respirar por las fosas nasales mientras tienen las fauces abiertas bajo el agua. Las aves, descendientes de un linaje de arcosaurios con paladar secundario, volvieron a abrir el espacio entre el conducto nasal y la boca, cambiando esa ventaja por un cráneo más ligero."
+  },
+  {
+   "k": "Uric acid is a nitrogen waste that barely dissolves in water, so it can be excreted as a white paste or dry pellets with very little loss of water. Birds, lizards, snakes, insects and land snails all rely on it; the white part of a bird dropping is mostly uric acid, and great deposits of seabird guano were once mined as fertiliser. It is especially useful inside a shelled egg, where waste cannot be flushed away and is stored safely as crystals. It probably became important among early reptiles in the Carboniferous and Permian, as their lives moved onto ever drier land. Synapsids took a different path, excreting more soluble urea and bearing live young earlier in development instead of sealing waste inside a shelled egg.",
+   "v": "El ácido úrico es un desecho nitrogenado que apenas se disuelve en agua, por lo que puede excretarse como una pasta blanca o bolitas secas con muy poca pérdida de agua. Las aves, los lagartos, las serpientes, los insectos y los caracoles terrestres dependen de él; la parte blanca de un excremento de ave es sobre todo ácido úrico, y grandes depósitos de guano de aves marinas se explotaron en su día como fertilizante. Es especialmente útil dentro de un huevo con cáscara, donde los desechos no pueden expulsarse y se guardan sin peligro como cristales. Probablemente cobró importancia entre los primeros reptiles del Carbonífero y del Pérmico, a medida que su vida se trasladaba a tierras cada vez más secas. Los sinápsidos tomaron otro camino: excretaban urea, más soluble, y parían crías vivas en una fase más temprana del desarrollo en lugar de encerrar los desechos en un huevo con cáscara."
+  },
+  {
+   "k": "Kangaroo rats of the North American deserts can live their whole lives without drinking. Their kidneys, with exceptionally long loops of Henle, make urine several times more concentrated than human urine, and they obtain nearly all their water from breaking down the dry seeds they eat, while cool nasal passages recapture moisture from each breath and they shelter in humid burrows by day. The physiologist Knut Schmidt-Nielsen showed how they manage in the 1950s. Gerbils, jerboas and Australian hopping mice have similar kidneys, which probably evolved as deserts spread during the Neogene. Camels manage the same trick at a much larger size, tolerating dehydration that would kill most mammals and then rehydrating in minutes by drinking tens of litres at once.",
+   "v": "Las ratas canguro de los desiertos de Norteamérica pueden vivir toda su vida sin beber. Sus riñones, con asas de Henle excepcionalmente largas, producen una orina varias veces más concentrada que la humana, y obtienen casi toda el agua de la descomposición de las semillas secas que comen, mientras que unos conductos nasales frescos recuperan la humedad de cada espiración y pasan el día en madrigueras húmedas. El fisiólogo Knut Schmidt-Nielsen mostró cómo lo consiguen en la década de 1950. Los jerbos, los gerbillos y los ratones saltarines de Australia tienen riñones parecidos, que probablemente evolucionaron a medida que los desiertos se extendían durante el Neógeno. Los camellos logran lo mismo a un tamaño mucho mayor: toleran una deshidratación que mataría a la mayoría de los mamíferos y luego se rehidratan en minutos bebiendo decenas de litros de una vez."
+  },
+  {
+   "k": "Brown fat owes its colour to dense mitochondria that carry a special protein, UCP1, which lets protons leak back across the inner membrane so that food energy is released as heat instead of being stored. This non-shivering heat warms newborn mammals, including human babies, and rewarms hibernators such as ground squirrels and bats when they wake. Heat-making UCP1 appears to be a feature of placental mammals, probably arising near their Cretaceous origin; pigs lost it and keep warm by other means. Bergmann's rule describes a cruder, whole-body version of the same problem: populations of a species tend to run larger and rounder in cold climates, since a bigger body has less surface area per unit of volume to lose heat from.",
+   "v": "La grasa parda debe su color a densas mitocondrias que llevan una proteína especial, la UCP1, que deja que los protones vuelvan a atravesar la membrana interna, de modo que la energía de los alimentos se libera como calor en lugar de almacenarse. Este calor sin escalofríos abriga a los mamíferos recién nacidos, incluidos los bebés humanos, y recalienta a los hibernantes como las ardillas terrestres y los murciélagos al despertar. La UCP1 generadora de calor parece propia de los mamíferos placentarios y surgió probablemente cerca de su origen en el Cretácico; los cerdos la perdieron y se calientan por otros medios. La regla de Bergmann describe una versión más tosca, de todo el cuerpo, del mismo problema: las poblaciones de una especie tienden a ser más grandes y rechonchas en climas fríos, porque un cuerpo mayor tiene menos superficie por unidad de volumen por la que perder calor."
+  },
+  {
+   "k": "A tail fin enlarges the surface at the end of the body so that each sideways sweep pushes more water backwards. Ordovician jawless fish such as Arandaspis and Sacabambaspis already had one, though they were clumsy swimmers. Sharks and sturgeons have an uneven, heterocercal tail with the spine running into the upper lobe, which also gives lift; most bony fish have an evenly forked homocercal tail, and fast swimmers such as tuna a stiff crescent. Ichthyosaurs evolved a fish-like tail anew, while whales beat horizontal flukes up and down. Pufferfish and their kin reversed the trend, fusing tail vertebrae into a stiff, reduced fin and swimming instead by rippling the dorsal and anal fins, trading speed for manoeuvrability.",
+   "v": "Una aleta caudal agranda la superficie del extremo del cuerpo, de modo que cada barrido lateral empuja más agua hacia atrás. Peces sin mandíbulas del Ordovícico como Arandaspis y Sacabambaspis ya tenían una, aunque nadaban con torpeza. Tiburones y esturiones tienen una cola desigual, heterocerca, con la columna metida en el lóbulo superior, que además da sustentación; la mayoría de los peces óseos tienen una cola homocerca, regularmente ahorquillada, y los nadadores rápidos como los atunes una media luna rígida. Los ictiosaurios desarrollaron de nuevo una cola de pez, mientras que las ballenas baten de arriba abajo una aleta caudal horizontal. Los peces globo y sus parientes invirtieron la tendencia: fusionaron las vértebras de la cola en una aleta rígida y reducida y nadan ondulando las aletas dorsal y anal, cambiando velocidad por maniobrabilidad."
+  },
+  {
+   "k": "Reptile scales are folds of the epidermis hardened with keratin proteins, including a family found only in reptiles and birds, so they form a dry, tough, waterproof coat that frees the animal from damp places. Unlike fish scales they contain no bone and are not shed singly: snakes slough the whole outer layer in one piece, lizards in flakes. They appeared with the first reptiles of the Carboniferous such as Hylonomus, and survive today on the legs and feet of birds. Geckos turned the same scales into millions of branching setae that grip surfaces by van der Waals force alone, snakes' belly scales have a microscopic friction that grips better moving forward than back, and pangolins thickened theirs with extra keratin into overlapping plates, the only mammal to do so.",
+   "v": "Las escamas de los reptiles son pliegues de la epidermis endurecidos con proteínas de queratina, entre ellas una familia exclusiva de reptiles y aves, de modo que forman un abrigo seco, duro e impermeable que libera al animal de los lugares húmedos. A diferencia de las escamas de los peces, no contienen hueso ni se desprenden de una en una: las serpientes mudan toda la capa externa de una pieza y los lagartos a jirones. Aparecieron con los primeros reptiles del Carbonífero, como Hylonomus, y sobreviven hoy en las patas y los pies de las aves. Los gecos convirtieron esas mismas escamas en millones de setas ramificadas que se adhieren a las superficies solo por la fuerza de van der Waals, las escamas ventrales de las serpientes tienen una fricción microscópica que agarra mejor hacia delante que hacia atrás, y los pangolines engrosaron las suyas con queratina extra hasta formar placas imbricadas, el único mamífero que lo ha hecho."
+  },
+  {
+   "k": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals. Land mammals in dry country store fat the same way but concentrated in one place instead of spread under the skin: a camel's hump and a fat-tailed dwarf lemur's tail both work as fat reservoirs that leave the rest of the body slim for losing heat.",
+   "v": "La grasa subcutánea de los mamíferos marinos es una gruesa capa de grasa entretejida con fibras de colágeno que se encuentra bajo la piel de ballenas, focas, morsas y sirenios. En el agua aísla mucho mejor que el pelo, alisa el cuerpo dándole forma hidrodinámica, aporta flotabilidad y sirve de reserva de energía durante largos ayunos, como cuando las ballenas jorobadas migran para criar. La ballena de Groenlandia del Ártico tiene una capa de hasta medio metro de grosor. Evolucionó cuando los mamíferos volvieron al mar, en las ballenas del Paleógeno y después en las focas. Los mamíferos terrestres de regiones secas almacenan grasa del mismo modo, pero concentrada en un solo lugar en vez de repartida bajo la piel: la joroba del camello y la cola del lémur enano de cola gruesa funcionan como depósitos de grasa que dejan delgado el resto del cuerpo para perder calor."
+  },
+  {
+   "k": "In whales and sirenians the nostrils migrated back over millions of years to sit on top of the skull, so a breath takes only an instant at the surface before diving again. Toothed whales went further, turning the airway into a sound-making organ: a sperm whale's single external opening is a left nostril used only for breathing, while the right nasal passage, closed off inside the head, drives the clicks it hunts by through fatty tissues in its forehead.",
+   "v": "En las ballenas y los sirenios las fosas nasales retrocedieron a lo largo de millones de años hasta situarse en lo alto del cráneo, de modo que respirar en la superficie lleva solo un instante antes de volver a sumergirse. Los cetáceos dentados fueron más allá y convirtieron las vías respiratorias en un órgano sonoro: el único orificio externo del cachalote es una fosa nasal izquierda que solo sirve para respirar, mientras que el conducto nasal derecho, cerrado dentro de la cabeza, produce a través de los tejidos grasos de su frente los clics con los que caza."
+  },
+  {
+   "k": "Flippers evolved independently at least half a dozen times as land mammals and reptiles returned to the sea: whale and sirenian forelimbs became paddles while the hindlimbs shrank away, seals and sea lions kept all four as flippers, and plesiosaurs and sea turtles turned their limbs into long, stiff hydrofoils beaten up and down or rowed like oars. A plesiosaur's four flippers let it fly through the water on its forelimbs alone, using the hindlimbs only to steer.",
+   "v": "Las aletas evolucionaron de forma independiente al menos media docena de veces, cuando mamíferos y reptiles terrestres volvieron al mar: las extremidades anteriores de ballenas y sirenios se convirtieron en paletas mientras las posteriores se reducían hasta desaparecer, focas y leones marinos conservaron las cuatro como aletas, y plesiosaurios y tortugas marinas convirtieron sus extremidades en largos hidroplanos rígidos que baten arriba y abajo o mueven como remos. Las cuatro aletas de un plesiosaurio le permitían volar bajo el agua solo con las anteriores, usando las posteriores únicamente para dirigirse."
+  },
+  {
+   "k": "Baleen whales lost their teeth and grew hundreds of keratin plates instead, each frayed at the inner edge into a mat of bristles that traps small animals as the whale forces a mouthful of water back out past them. A right whale swims slowly with its mouth agape, skimming plankton continuously, while a humpback lunges open-mouthed into a shoal and its throat pleats balloon out to take in a volume of water bigger than its own body.",
+   "v": "Las ballenas barbadas perdieron los dientes y en su lugar tienen cientos de láminas de queratina, deshilachadas por el borde interno en una maraña de cerdas que retiene a los animales pequeños cuando la ballena expulsa un bocado de agua a través de ellas. Una ballena franca nada despacio con la boca abierta, espumando plancton sin parar, mientras que una ballena jorobada embiste con la boca abierta contra un banco y los pliegues de su garganta se hinchan para tragar un volumen de agua mayor que su propio cuerpo."
+  },
+  {
+   "k": "Echinoderms move, grip and often feed with a water vascular system: a ring canal around the mouth sends branches down each arm to thousands of tube feet, each a small hydraulic piston worked by squeezing a muscular bulb. A sea star can wrap dozens of tube feet around a mussel's two shells and pull steadily until the mussel's muscle tires, while a sea urchin uses the same system to right itself if flipped over and to pass food along grooves towards its mouth.",
+   "v": "Los equinodermos se mueven, se agarran y a menudo se alimentan con un sistema vascular acuífero: un canal anular alrededor de la boca envía ramas por cada brazo hasta miles de pies ambulacrales, cada uno un pequeño pistón hidráulico accionado al contraer una ampolla muscular. Una estrella de mar puede rodear con decenas de pies ambulacrales las dos valvas de un mejillón y tirar sin descanso hasta que el músculo del mejillón se cansa, mientras que un erizo de mar usa el mismo sistema para darse la vuelta si queda boca arriba y para llevar el alimento por surcos hasta la boca."
+  },
+  {
+   "k": "Habitual bipedalism carries real costs for its balance in exchange for freeing the hands: an S-shaped spine centres the weight of the head over the hips, the pelvis widens and the foot grows an arch to spread the shock of each stride. Theropod dinosaurs and their bird descendants walked this way on strong hind legs with a long counterbalancing tail or, in birds, a short one, while early hominins traded a climbing ape's long arms for a stiffened lower back and straightened knees, at the price of a narrower birth canal and a lifetime risk of back and hip strain.",
+   "v": "El bipedismo habitual tiene un coste real para el equilibrio a cambio de liberar las manos: una columna en forma de S centra el peso de la cabeza sobre las caderas, la pelvis se ensancha y el pie forma un arco que reparte el impacto de cada zancada. Los dinosaurios terópodos y las aves que descienden de ellos caminaban así sobre fuertes patas traseras, con una larga cola de contrapeso o, en las aves, una corta, mientras que los primeros homininos cambiaron los largos brazos de un simio trepador por una zona lumbar rígida y rodillas estiradas, a costa de un canal del parto más estrecho y de un riesgo de por vida de dolencias de espalda y cadera."
+  },
+  {
+   "k": "A hoof is an overgrown toenail wrapped around the toe's tip, giving a hard, wear-resistant surface for running on open ground at the cost of fine manipulation. Odd-toed ungulates such as horses carry their weight on a single enlarged third toe, while even-toed ungulates such as deer and camels bear it on two toes of equal size; both lineages lost or shrank their other digits as they moved from browsing in forests onto the open plains of the Cenozoic.",
+   "v": "Una pezuña es una uña hipertrofiada que envuelve la punta del dedo y ofrece una superficie dura y resistente al desgaste para correr en terreno abierto, a costa de la manipulación fina. Los perisodáctilos como los caballos apoyan el peso en un único tercer dedo agrandado, mientras que los artiodáctilos como los ciervos y los camellos lo apoyan en dos dedos del mismo tamaño; ambos linajes perdieron o redujeron sus demás dedos al pasar de ramonear en los bosques a las llanuras abiertas del Cenozoico."
+  },
+  {
+   "k": "Tusks are teeth, usually incisors or canines, that grow continuously and project past the closed mouth: an elephant's are enlarged upper incisors that keep growing throughout its life, a walrus's are canines used to haul its bulk onto ice and probe the seabed for molluscs, and a wild boar's curved lower canines are kept sharp by constant wear against the upper ones. In many species only, or mostly, one sex grows large tusks, and they double as a visible sign of strength in contests over mates.",
+   "v": "Los colmillos son dientes, normalmente incisivos o caninos, que crecen sin cesar y sobresalen de la boca cerrada: los del elefante son incisivos superiores agrandados que crecen toda su vida, los de la morsa son caninos con los que sube su mole al hielo y rebusca moluscos en el fondo marino, y los caninos inferiores curvados del jabalí se mantienen afilados por el roce constante con los superiores. En muchas especies solo un sexo, o sobre todo uno, desarrolla grandes colmillos, que además sirven como señal visible de fuerza en las disputas por pareja."
+  },
+  {
+   "k": "A cat's claws are normally held retracted by elastic ligaments and only extended by tendon-pulling muscles when needed, which keeps the points from being worn down by everyday walking, unlike a dog's claws, which stay out and blunt with use. Most cats, including Smilodon and other sabretooths, could fully retract their claws this way; cheetahs are the exception among living cats, keeping theirs permanently extended for extra grip at speed.",
+   "v": "Las garras de un gato se mantienen normalmente retraídas por ligamentos elásticos y solo se extienden cuando hace falta, mediante músculos que tiran de los tendones, lo que evita que las puntas se desgasten al caminar, a diferencia de las garras del perro, que quedan fuera y se embotan con el uso. La mayoría de los félidos, incluidos Smilodon y otros dientes de sable, podían retraer del todo las garras de este modo; el guepardo es la excepción entre los félidos actuales y las mantiene siempre extendidas para agarrarse mejor a gran velocidad."
+  },
+  {
+   "k": "Climbs or descends a sheer cliff (on the coast or between high and low land) or a waterfall that stops every other animal afoot, either way up; fliers pass them anyway, and a glider manages the same drop, but only going down.",
+   "v": "Sube o baja un acantilado escarpado (en la costa o entre tierras altas y bajas) o una cascada que detiene a cualquier otro animal a pie, en ambos sentidos; los voladores los pasan de todos modos, y un planeador salva el mismo desnivel, pero solo hacia abajo."
+  },
+  {
+   "k": "End of the Marinoan 'snowball Earth' glaciation (~635 Ma); cap carbonates cover the seafloor",
+   "v": "Fin de la glaciación marinoana de la «Tierra bola de nieve» (~635 Ma); carbonatos de cobertera cubren el fondo marino"
+  },
+  {
+   "k": "Gaskiers glaciation (~580 Ma), a short ice age",
+   "v": "Glaciación Gaskiers (~580 Ma), una breve edad de hielo"
+  },
+  {
+   "k": "Avalon explosion (~575 Ma): fronds like Charnia appear in the deep sea",
+   "v": "Explosión de Avalon (~575 Ma): frondas como Charnia aparecen en el mar profundo"
+  },
+  {
+   "k": "Dickinsonia, Kimberella and Spriggina live and graze on microbial mats in the White Sea assemblage (~560–550 Ma)",
+   "v": "Dickinsonia, Kimberella y Spriggina viven y pastan sobre tapetes microbianos en la asociación del mar Blanco (~560–550 Ma)"
+  },
+  {
+   "k": "Cloudina builds the first shelly reefs; the first burrows appear",
+   "v": "Cloudina construye los primeros arrecifes de concha; aparecen las primeras madrigueras"
+  },
+  {
+   "k": "Shuram carbon-isotope excursion; oxygen rises in the oceans",
+   "v": "Excursión isotópica del carbono de Shuram; el oxígeno aumenta en los océanos"
+  },
+  {
+   "k": "End-Ediacaran extinction as the Cambrian begins",
+   "v": "Extinción de finales del Ediacárico, al comenzar el Cámbrico"
+  },
+  {
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
+   "v": "En islas pequeñas (12 casillas o menos), evolucionar no cuesta EP, y allí una especie puede adquirir una función o un comportamiento sin importar cómo viva."
+  },
+  {
+   "k": "A special action (ink, a shock and the like) takes no action and doesn't end its move either, and its splash damage is doubled - but each group manages only one a turn.",
+   "v": "Una acción especial (tinta, descarga y similares) no cuesta acción ni pone fin a su movimiento, y su daño en área se duplica, pero cada grupo solo puede hacer una por turno."
+  },
+  {
+   "k": "On vents, seamounts, geothermal fields and volcanoes, or next to one: evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
+   "v": "En fuentes hidrotermales, montes submarinos, campos geotérmicos y volcanes, o junto a ellos: evolucionar no cuesta EP, y allí una especie puede adquirir una función o un comportamiento sin importar cómo viva."
+  },
+  {
+   "k": "In salt water, reproducing costs no EP, and a group heals 25% of its max HP when it wipes out a foe.",
+   "v": "En agua salada, reproducirse no cuesta EP, y un grupo recupera el 25 % de sus PV máx. al aniquilar a un enemigo."
+  },
+  {
+   "k": "A habitat center founded on a small island (12 tiles or fewer) claims the whole of it at once, and animals there cost no EP upkeep.",
+   "v": "Un centro de hábitat fundado en una isla pequeña (12 casillas o menos) la reclama entera de una vez, y los animales que hay en ella no cuestan mantenimiento de EP."
+  },
+  {
+   "k": "In salt water next to land: no EP upkeep, attack +25%.",
+   "v": "En agua salada junto a tierra: sin mantenimiento de EP, ataque +25 %."
+  },
+  {
+   "k": "In forests: vision +1, and a group that starts its turn there has 2 more actions.",
+   "v": "En bosques: visión +1, y un grupo que empieza allí su turno tiene 2 acciones más."
+  },
+  {
+   "k": "A lookout over the land round it: a new patch of the map is yours",
+   "v": "Un mirador sobre las tierras de alrededor: un nuevo trozo del mapa es tuyo"
+  },
+  {
+   "k": "A yardang is a streamlined ridge the wind has carved from soft, layered rock in a desert with little rain to wash the loose grit away: sand-laden gusts blowing from one steady direction wear the ground down into ranks of ridges shaped like upturned boat hulls, blunt into the wind and tapering away downwind. The Lop Nur basin in China's Taklamakan Desert, where the word comes from a local Uyghur term for a steep bank, and Egypt's White Desert are classic fields of them; on Mars, where wind is one of the few forces still shaping the surface, yardangs are common too.",
+   "v": "Un yardang es una cresta aerodinámica que el viento ha tallado en roca blanda y estratificada, en un desierto donde llueve demasiado poco para arrastrar los granos sueltos: ráfagas cargadas de arena que soplan siempre de la misma dirección desgastan el suelo en hileras de crestas con forma de casco de barco invertido, romas de cara al viento y afiladas a sotavento. La cuenca del Lop Nur, en el desierto de Taklamakán (China), de donde procede la palabra, un término uigur local para una orilla escarpada, y el Desierto Blanco de Egipto son campos clásicos de yardangs; en Marte, donde el viento es una de las pocas fuerzas que aún moldean la superficie, también son comunes."
+  },
+  {
+   "k": "A cirque is an amphitheatre-shaped hollow a glacier carves into a mountainside as it forms, plucking rock from a steep headwall and grinding the floor as it creeps downhill; when the ice melts back it often leaves a tarn, a small round lake, cupped in the basin, and a crescent ridge of rubble, a moraine, marking how far the glacier once reached. The Rockies, the Alps and the Scottish Highlands are ringed with cirques left by the last ice age, and some still cradle active glaciers today.",
+   "v": "Un circo es una hondonada en forma de anfiteatro que un glaciar excava en la ladera de una montaña al formarse, arrancando roca de una pared abrupta y puliendo el fondo mientras desciende lentamente; cuando el hielo retrocede suele dejar un ibón, un pequeño lago redondo, encajado en la cubeta, y una cresta de derrubios en forma de media luna, una morrena, que marca hasta dónde llegó el glaciar. Las Rocosas, los Alpes y las Highlands escocesas están salpicados de circos dejados por la última glaciación, y algunos aún albergan glaciares activos."
+  },
+  {
+   "k": "Test of Time",
+   "v": "Prueba del tiempo"
+  },
+  {
+   "k": "{0}: the most animals and territory when the Quaternary ends ({1} animals + {2} tiles = {3})",
+   "v": "{0}: más animales y territorio al terminar el Cuaternario ({1} animales + {2} casillas = {3})"
+  },
+  {
+   "k": "Terrain and biomes",
+   "v": "Terreno y biomas"
+  },
+  {
+   "k": "Grows under water or underground",
+   "v": "Crece bajo el agua o bajo tierra"
+  },
+  {
+   "k": "A tree of the canopy",
+   "v": "Un árbol del dosel"
+  },
+  {
+   "k": "Grows on the ground",
+   "v": "Crece en el suelo"
+  },
+  {
+   "k": "Fliers, burrowers and air-breathers of the water can change layer: Rise and Sink move them up or down, for an action, and only into a layer of the tile no foe holds. A flier up in the sky passes over any ground without harm, and a burrower underground is out of reach of the hunters above. Land animals that have learned Swimming can swim out onto the shallow sea along the coast and onto lakes; those that have learned Diving can sink to the bed of that water for a while, but one still down there when the turn ends drowns and loses all its HP.",
+   "v": "Los voladores, los excavadores y los animales acuáticos que respiran aire pueden cambiar de capa: «Ascender» y «Descender» los suben o bajan, por una acción, y solo a una capa de la casilla que no tenga ningún enemigo. Un volador en el cielo pasa sobre cualquier terreno sin daño, y un excavador bajo tierra queda fuera del alcance de los cazadores de arriba. Los animales terrestres que han aprendido Natación pueden nadar por el mar poco profundo junto a la costa y por los lagos; los que han aprendido Buceo pueden bajar un rato al fondo de esas aguas, pero el que siga allí al acabar el turno se ahoga y pierde todos sus PV."
+  },
+  {
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there. Animals without wings that glide or balloon up there must come down again: any of them still in the sky when the turn ends loses all its HP.",
+   "v": "La capa del cielo se abre en el Triásico, con los primeros pterosaurios: antes, ningún animal llega al cielo abierto. Aves, pterosaurios, murciélagos, planeadores e insectos que migran con los vientos altos, como la mariposa monarca, vuelan allí libremente. Los demás insectos voladores también pueden subir, pero solo van a la deriva: no pueden moverse allí arriba. Los animales sin alas que suben planeando o llevados por el viento deben volver a bajar: el que siga en el cielo al acabar el turno pierde todos sus PV."
+  },
+  {
+   "k": "An ambusher that hasn't yet moved or acted this turn strikes for 25% more damage, unless the target is vigilant; a camouflaged animal ambushes too.",
+   "v": "Un animal emboscado que aún no se ha movido ni ha actuado este turno ataca con un 25 % más de daño, salvo que el objetivo esté vigilante; un animal camuflado también tiende emboscadas."
+  },
+  {
+   "k": "The wild {0} copied the {1}'s sounds ({2}): every wild animal knows them now",
+   "v": "El {0} salvaje copió los sonidos del {1} ({2}): ahora todos los animales salvajes los conocen"
+  },
+  {
+   "k": "The wild {0} copied the {1}'s blows ({2}): every wild animal knows them now",
+   "v": "El {0} salvaje copió los golpes del {1} ({2}): ahora todos los animales salvajes los conocen"
+  },
+  {
+   "k": "The wild {0} took on the {1}'s colours ({2}): every wild animal knows them now",
+   "v": "El {0} salvaje adoptó los colores del {1} ({2}): ahora todos los animales salvajes los conocen"
+  },
+  {
+   "k": "Stromatolites and Cloudina, the first shelly reef builders",
+   "v": "Estromatolitos y Cloudina, los primeros constructores de arrecifes de concha"
+  },
+  {
+   "k": "Calamites and tree ferns",
+   "v": "Calamites y helechos arborescentes"
+  },
+  {
+   "k": "Biomes don't show below the surface",
+   "v": "Los biomas no se muestran bajo la superficie"
+  },
+  {
+   "k": "EP a turn, by the landforms in its range",
+   "v": "EP por turno, según los relieves de su área"
+  },
+  {
+   "k": "HP its resting animals heal a turn, by the plant species in its range",
+   "v": "PV que recuperan por turno sus animales en reposo, según las especies de plantas de su área"
+  },
+  {
+   "k": "Biome",
+   "v": "Bioma"
+  },
+  {
+   "k": "Yardang",
+   "v": "Yardang"
+  },
+  {
+   "k": "Glacial cirque",
+   "v": "Circo glaciar"
+  },
+  {
+   "k": "Stunt Evolution",
+   "v": "Evolución espectacular"
+  },
+  {
+   "k": "Warning colours",
+   "v": "Colores de advertencia"
+  },
+  {
+   "k": "Mimicry ring",
+   "v": "Anillo mimético"
+  },
+  {
+   "k": "Tool use",
+   "v": "Uso de herramientas"
+  },
+  {
+   "k": "Bright colours that advertise poison: no hunter swallows it whole, and an AI player's or wild species that has attacked one animal in warning colours never goes for one again, nor for their harmless mimics.",
+   "v": "Colores vivos que anuncian veneno: ningún cazador lo traga entero, y una especie de un jugador IA o salvaje que haya atacado a un animal con colores de advertencia nunca vuelve a ir a por ninguno, ni a por sus imitadores inofensivos."
+  },
+  {
+   "k": "Wears the one warning pattern many poisonous species share, so hunters learn it faster: it counts as warning colours, and when anything attacks it, every AI player's and wild species with a group on its tile or next to it learns to leave warning colours alone too.",
+   "v": "Lleva el único dibujo de advertencia que comparten muchas especies venenosas, así que los cazadores lo aprenden antes: cuenta como colores de advertencia, y cuando algo lo ataca, toda especie de un jugador IA o salvaje con un grupo en su casilla o al lado aprende también a dejarlos en paz."
+  },
+  {
+   "k": "Uses stones and rocks as tools: it can break into armour with the special action Shell smash.",
+   "v": "Usa piedras y rocas como herramientas: puede romper corazas con la acción especial Rompecorazas."
+  },
+  {
+   "k": "While stationed",
+   "v": "Cuando está apostado"
+  },
+  {
+   "k": "the {0} learnt to fear its warning colours",
+   "v": "el {0} aprendió a temer sus colores de advertencia"
+  },
+  {
+   "k": "AI players and wild animals that have learnt to fear warning colours don't attack it",
+   "v": "Los jugadores IA y los animales salvajes que temen los colores de advertencia no lo atacan"
+  },
+  {
+   "k": "Hard to spot",
+   "v": "Difícil de ver"
+  },
+  {
+   "k": "Hidden: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
+   "v": "Oculto: los demás jugadores no lo ven y ni la IA ni los animales salvajes lo atacan; sus ataques son emboscadas. La ecolocalización y la electrorrecepción la detectan"
   }
  ]
 }

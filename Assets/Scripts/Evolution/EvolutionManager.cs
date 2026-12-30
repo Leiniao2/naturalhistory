@@ -29,6 +29,9 @@ namespace NaturalHistory.Evolution
         public readonly HashSet<string> absorbed = new();
         // Species whose poison no longer takes hold of it (TraitEffects.poisonMemory: ColonyGroup.Poison)
         public readonly HashSet<string> immuneTo = new();
+        // It has attacked an animal in warning colours and learnt: an AI or wild species then leaves
+        // warning colours and their mimics alone (Combat.Shunned, Combat.Teach)
+        public bool wary;
         // Special actions (World/AnimalActions) the species has learnt from another kind by mimicking
         // its sounds or taking on its colours (World/Imitation)
         public readonly HashSet<string> learnt = new();
@@ -1051,7 +1054,7 @@ namespace NaturalHistory.Evolution
                 player = kv.Key.player, species = kv.Key.species, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
                 offFunctions = kv.Value.offFunctions.ToList(), offBehaviors = kv.Value.offBehaviors.ToList(),
                 shelvedFunctions = kv.Value.shelvedFunctions.ToList(), shelvedBehaviors = kv.Value.shelvedBehaviors.ToList(),
-                absorbed = kv.Value.absorbed.ToList(), immuneTo = kv.Value.immuneTo.ToList(), learnt = kv.Value.learnt.ToList(),
+                absorbed = kv.Value.absorbed.ToList(), immuneTo = kv.Value.immuneTo.ToList(), wary = kv.Value.wary, learnt = kv.Value.learnt.ToList(),
             }).ToList();
             data.copies = copies.Select(c =>
             {
@@ -1120,6 +1123,7 @@ namespace NaturalHistory.Evolution
                 t.shelvedBehaviors.UnionWith(s.shelvedBehaviors ?? new List<string>());
                 t.absorbed.UnionWith(s.absorbed ?? new List<string>());
                 t.immuneTo.UnionWith(s.immuneTo ?? new List<string>());
+                t.wary |= s.wary;
                 t.learnt.UnionWith(s.learnt ?? new List<string>());
                 MigrateItems(t);
                 // items saved before the body plans were narrowed (a reptile's flame cells) go
@@ -1194,6 +1198,7 @@ namespace NaturalHistory.Evolution
         public List<string> shelvedBehaviors = new();
         public List<string> absorbed = new();         // abilities taken in by engulfing (SpeciesTraits); empty in older saves
         public List<string> immuneTo = new();         // species whose poison no longer takes (SpeciesTraits); empty in older saves
+        public bool wary;                             // learnt to leave warning colours alone (SpeciesTraits)
         public List<string> learnt = new();           // special actions learnt from another kind (SpeciesTraits); empty in older saves
     }
 

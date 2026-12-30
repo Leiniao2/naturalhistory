@@ -1392,13 +1392,7 @@
    "why": "Porcupines and hedgehogs in temperate woodland"
   },
   "warning_colours": {
-   "at": [
-    "Rainforest"
-   ],
-   "effects": {
-    "swallowImmune": true
-   },
-   "why": "Poison frogs and bright insects of the rainforest"
+   "why": "unlocks aposematism"
   },
   "jaws": {
    "effects": {
@@ -1631,16 +1625,10 @@
    "effects": {
     "unpalatable": true
    },
-   "why": "Dressed as something poisonous, it is left alone."
+   "why": "Dressed as something poisonous: hunters that have learnt warning colours leave it alone."
   },
   "mullerian_mimicry": {
-   "at": [
-    "Reef"
-   ],
-   "effects": {
-    "swallowImmune": true
-   },
-   "why": "Shared warning colours: predators can't swallow it whole on the reef."
+   "why": "unlocks mimicry_ring"
   },
   "cnidocytes": {
    "at": [
@@ -1836,10 +1824,7 @@
    "why": "Herds graze the grasslands: no upkeep there."
   },
   "tool_use": {
-   "effects": {
-    "bigGame": true
-   },
-   "why": "unique"
+   "why": "unlocks tool_use (Shell smash)"
   },
   "persistence_hunting": {
    "when": [
@@ -1880,13 +1865,13 @@
    "why": "drop the tail and slip out of a predator's grip (was heal)"
   },
   "freezing": {
-   "at": [
-    "Seabed"
+   "when": [
+    "still"
    ],
    "effects": {
     "cloak": true
    },
-   "why": "motionless on the sea floor, flatfish and octopus vanish (was guard+forestCloak duplicate)"
+   "why": "Motionless, a hare or a fawn is overlooked: while stationed it is hidden"
   },
   "startle_escape": {
    "effects": {

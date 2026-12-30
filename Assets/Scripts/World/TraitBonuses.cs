@@ -232,7 +232,7 @@ namespace NaturalHistory.World
         // The conditions, by the group's tile (its climate, ClimateSystem) or its state, and how the
         // cards say them. An item with several holds when any one does.
         public const float HighO2 = 25f, LowO2 = 17f;   // % oxygen on the tile
-        public const float Hot = 24f, Cold = 5f;        // °C, the tile's annual mean (WonderRewards' "cold" too)
+        public const float Hot = 20f, Cold = 10f;       // °C, the tile's annual mean
         public const float Humid = 75f, Dry = 35f;      // % relative humidity
         public static readonly Dictionary<string, string> Conditions = new()
         {
@@ -240,7 +240,7 @@ namespace NaturalHistory.World
             ["hot"] = "When it's hot", ["cold"] = "When it's cold", ["wet"] = "When it's humid", ["dry"] = "When it's dry",
             ["wounded"] = "When under half its HP", ["hungry"] = "When hungry", ["poisoned"] = "When poisoned",
             ["crowd"] = "Next to another of your groups", ["alone"] = "With none of your groups next to it",
-            ["water"] = "In water", ["home"] = "In your territory",
+            ["water"] = "In water", ["home"] = "In your territory", ["still"] = "While stationed",
         };
 
         private static bool Conditional(TreeNodeDefinition n) => n.at is { Count: > 0 } || n.when is { Count: > 0 };
@@ -267,6 +267,7 @@ namespace NaturalHistory.World
                 case "crowd":    return Combat.FriendNear(g, cell, null);
                 case "alone":    return !Combat.FriendNear(g, cell, null);
                 case "water":    return cell.IsWater;
+                case "still":    return g.Stationed;
                 case "home":     return g.Owner != null && Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.OwnerOf(g, cell) == g.Owner;
             }
             var climate = Climate.ClimateSystem.Instance;
@@ -385,8 +386,8 @@ namespace NaturalHistory.World
             if (e.homeFury)            lines.Add(Loc.T("Twice the attack on your own centers and bioworks"));
             if (e.speciesFinds)        lines.Add(Loc.T("One more reward for each new species it discovers"));
             if (e.groundFinds)         lines.Add(Loc.T("One more reward for each new kind of ground it discovers"));
-            if (e.cloak && brief)      lines.Add(Loc.T("Unseen by its colours"));
-            else if (e.cloak)          lines.Add(Loc.T("Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it"));
+            if (e.cloak && brief)      lines.Add(Loc.T("Hard to spot"));
+            else if (e.cloak)          lines.Add(Loc.T("Hidden: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it"));
             if (e.centerFreeMove)      lines.Add(Loc.T("Moving onto your habitat centers and the tiles next to them takes no action"));
             if (e.fungusFood)          lines.Add(Loc.T("Fungi on or next to its tile are food: it doesn't go hungry there"));
             if (e.underMoves)          lines.Add(Loc.F("+{0} actions on a turn it starts underground or on the seabed", SignatureMoves));
@@ -416,7 +417,7 @@ namespace NaturalHistory.World
             if (e.poisonMemory)        lines.Add(Loc.T(brief ? "Poisoned once by a species, immune to it after" : "Once a species has poisoned it, that species' poison never takes hold of it again"));
             if (e.healBlockImmune)     lines.Add(Loc.T("Nothing stops it healing"));
             if (e.newbornShield)       lines.Add(Loc.F("Its newborn groups take half the damage for {0} turns", ColonyGroup.NewbornTurns));
-            if (e.unpalatable)         lines.Add(Loc.T("AI players and wild animals don't attack it"));
+            if (e.unpalatable)         lines.Add(Loc.T("AI players and wild animals that have learnt to fear warning colours don't attack it"));
             if (e.kinFeed)             lines.Add(Loc.T("Doesn't go hungry while a group of its species next to it finds food"));
             return lines;
         }
