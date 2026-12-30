@@ -16,6 +16,13 @@ namespace NaturalHistory.World
         public static Mesh CreateSpecimen(PlantDefinition p, System.Random rng)
         {
             if (p == null) return null;
+            // AgeSize/AgeWaterSize and the rest (SetAgeBoost) are plain static fields, left at
+            // whatever era the map last built tiles for - not reset for a specimen picture. Pin them
+            // to the species' own first age for a deterministic picture (the same every time,
+            // whatever era the player happens to be looking at the map in right now), then restore
+            // the map's own era so its own tiles keep building at the right size after this.
+            var savedAge = CurrentAge;
+            SetAgeBoost(p.First);
             var b = new Builder { Foliage = p.layer != "under" }; // (the under layer's plants are smooth, as in CreateUnderDetail)
             var root = Vector3.zero;
             var ground = SpecimenEarth;
@@ -47,6 +54,7 @@ namespace NaturalHistory.World
                     ground = p.form switch { "WaterLily" or "FloatingFern" => PondWater, "Cactus" or "Succulent" => Sand, _ => SpecimenEarth };
                     break;
             }
+            SetAgeBoost(savedAge); // the map's own era, for whatever it builds next
             if (b.VertexCount == 0) return null;
             float reach = 0f, top = 0f;
             for (int i = 0; i < b.VertexCount; i++)

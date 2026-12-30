@@ -307,7 +307,10 @@ namespace NaturalHistory.World
             float R0 = 0.8f * s;
             for (int n = rng.Next(2, 5); n > 0; n--)
             {
-                var foot = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * R0 * 0.9f;
+                // kept close to root (relative to each club's own radius): this cluster's final span
+                // gets resized again right after by the species' own PlantSpan, which would amplify a
+                // wider scatter well past the seabed floor's locally-fitted area (HexGrid.Seabed)
+                var foot = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * R0 * 0.35f;
                 bool dome = rng.NextDouble() < 0.3; // a low, smooth subtidal dome among the clubs
                 float R = R0 * Range(rng, 0.4f, 0.75f), H = R * (dome ? Range(rng, 0.8f, 1.1f) : Range(rng, 1.5f, 2.4f)), seed = Range(rng, 0f, 100f);
                 float lobes = rng.Next(2, 4), lobePhase = Range(rng, 0f, 6.3f), lobeAmp = Range(rng, 0.04f, 0.12f);
@@ -363,7 +366,10 @@ namespace NaturalHistory.World
             var mat = Color.Lerp(c, new Color(0.42f, 0.46f, 0.26f), 0.5f);
             for (int n = rng.Next(1, 4); n > 0; n--)
             {
-                var foot = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * R0 * 1.4f;
+                // kept close to root (relative to each head's own radius): this cluster's final span
+                // gets resized again right after by the species' own PlantSpan, which would amplify a
+                // wider scatter well past the seabed floor's locally-fitted area (HexGrid.Seabed)
+                var foot = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * R0 * 0.4f;
                 float R = R0 * Range(rng, 0.45f, 0.85f), H = R * Range(rng, 0.9f, 1.5f), seed = Range(rng, 0f, 100f);
                 float neck = Range(rng, 0.7f, 0.9f), tone = Range(rng, 0.9f, 1.08f);
                 float lobes = rng.Next(2, 5), lobePhase = Range(rng, 0f, 6.3f), lobeAmp = Range(rng, 0.03f, 0.08f);
@@ -464,7 +470,7 @@ namespace NaturalHistory.World
                     (x, z, t) => th * (0.6f + 0.8f * Bump(x, z)) * Mathf.Min(1f, (1f - t) * 6f + 0.5f),
                     (x, z, t, h) => green * (0.75f + 0.45f * Bump(x, z)) * Mathf.Lerp(1.05f, 0.85f, t),
                     edge: 4, skirt: d => d < 0.3f ? green * 0.7f : d < 0.65f ? purple : new Color(0.22f, 0.2f, 0.18f));
-                for (int k = rng.Next(3, 7); k > 0; k--) // pinnacles and tufts
+                for (int k = rng.Next(2, 4); k > 0; k--) // pinnacles and tufts: a few, not a thicket
                 {
                     float a = Range(rng, 0f, 6.3f), r = Range(rng, 0f, 0.7f) * R * rim(a);
                     float x = Mathf.Cos(a) * r, z = Mathf.Sin(a) * r, h0 = th * (0.6f + 0.8f * Bump(x, z));
@@ -472,7 +478,7 @@ namespace NaturalHistory.World
                     UWLathe(b, at + new Vector3(x, h0 * 0.6f, z), 8, 5, t => new Vector2(pr * Mathf.Pow(1f - t, 0.8f), ph * t),
                             (aa, t) => 0f, (aa, t, y) => green * Mathf.Lerp(0.8f, 1.15f, t));
                 }
-                for (int k = rng.Next(4, 9); k > 0; k--) // oxygen bubbles caught in the slime
+                for (int k = rng.Next(3, 6); k > 0; k--) // oxygen bubbles caught in the slime
                 {
                     float a = Range(rng, 0f, 6.3f), r = Range(rng, 0f, 0.8f) * R * rim(a);
                     float x = Mathf.Cos(a) * r, z = Mathf.Sin(a) * r;
@@ -1071,7 +1077,10 @@ namespace NaturalHistory.World
             for (int k = 0; k < n; k++)
             {
                 float R = R0 * Range(rng, 0.45f, 0.9f), seed = Range(rng, 0f, 100f);
-                var at = root + Jitter(rng, 1.3f * R0);
+                // kept close to root (relative to each oncoid's own radius): this cluster's final
+                // span gets resized again right after by the species' own PlantSpan, which would
+                // amplify a wider scatter well past the seabed floor's locally-fitted area
+                var at = root + Jitter(rng, 0.4f * R0);
                 var scale = new Vector3(R, R * Range(rng, 0.55f, 0.7f), R * Range(rng, 0.65f, 0.85f));
                 float turn = Range(rng, 0f, 360f);
                 var tone = Shade(rng, buff, 0.1f);
@@ -5442,7 +5451,10 @@ namespace NaturalHistory.World
             for (int i = 0; i < n; i++)
             {
                 float R = k.size * s * Range(rng, 0.65f, 1.05f), seed = Range(rng, 0f, 100f), turn = Range(rng, 0f, 360f);
-                var at = root + (i == 0 ? Vector3.zero : Jitter(rng, 1.1f * s));
+                // kept close to root (relative to each crust's own radius): this cluster's final
+                // span gets resized again right after by the species' own PlantSpan, which would
+                // amplify a wider scatter well past the seabed floor's locally-fitted area
+                var at = root + (i == 0 ? Vector3.zero : Jitter(rng, 0.3f * s));
                 var tone = Shade(rng, col, 0.08f);
                 if (k.body == 1) { UW9Mound(b, rng, at, R, tone, k, seed, close); continue; }
                 if (k.body == 2) { UW9Shell(b, rng, at, R, tone, k, seed, turn, close); continue; }
@@ -5634,7 +5646,10 @@ namespace NaturalHistory.World
             bool close = UWCloseUp;
             for (int t = close ? rng.Next(3, 5) : 2; t > 0; t--)
             {
-                var foot = root + Jitter(rng, 0.6f * s);
+                // kept closer to root than before: each tuft's own filaments already reach outward
+                // on their own (up to s*0.95), and the whole cluster is resized again right after by
+                // the species' own PlantSpan, which would amplify an already-jittered base too
+                var foot = root + Jitter(rng, 0.3f * s);
                 var lean = Random3(rng); lean.y = 0f; lean = lean.normalized * Range(rng, 0.2f, 0.5f);
                 Bead(b, foot, new Vector3(0.05f * s, 0.035f * s, 0.05f * s), c * 0.6f, Quaternion.identity, close ? 1 : 0);
                 for (int i = close ? rng.Next(34, 46) : 9; i > 0; i--)
