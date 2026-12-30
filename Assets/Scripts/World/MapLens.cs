@@ -156,11 +156,11 @@ namespace NaturalHistory.World
             ("Geothermal field",   new Color(0.95f, 0.55f, 0.20f), c => c.Feature == TerrainFeature.Geothermal),
             ("High mountain",      new Color(0.92f, 0.94f, 0.98f), c => c.IsHighMountain),
             ("River",              new Color(0.25f, 0.55f, 0.95f), c => c.HasRiver),
-            ("Reef",               new Color(0.98f, 0.50f, 0.62f), c => c.Feature == TerrainFeature.Reef),
+            // a reef is a bioworks players build, not a kind of ground, and cliffs and waterfalls are
+            // just a boundary between tiles, not a ground of their own: neither counts here
             ("Oasis",              new Color(0.35f, 0.82f, 0.55f), c => c.Feature == TerrainFeature.Oasis),
             ("Mesa",               new Color(0.80f, 0.45f, 0.25f), c => c.Feature == TerrainFeature.Mesa),
             // canyons are switched off for now (CanyonAxis's model wasn't good enough)
-            ("White cliffs",       new Color(0.97f, 0.96f, 0.88f), c => c.Feature == TerrainFeature.WhiteCliffs),
             ("Salt lake",          new Color(0.85f, 0.90f, 0.95f), c => c.Feature is TerrainFeature.SaltLake or TerrainFeature.PinkSaltLake),
             ("Danxia (rainbow hills)", new Color(0.92f, 0.35f, 0.45f), c => c.Feature == TerrainFeature.Danxia),
             ("Karst towers",       new Color(0.55f, 0.75f, 0.55f), c => c.Feature == TerrainFeature.Karst),
@@ -215,13 +215,24 @@ namespace NaturalHistory.World
 
         // ---------- Biome ----------
 
-        // The forest features count as Biome (EraFlora.TerrainGroup), shown by their own canopy
-        // colour instead of the ground beneath; every other Biome kind just shows its own ground colour
+        // The two true forest canopies count as Biome (EraFlora.TerrainGroup), shown by their own
+        // colour instead of the ground beneath. Jungle is just dense canopy on Rainforest or Wetland
+        // ground (WorldGenerator.ChooseFeature), not its own biome, so it falls through to the
+        // ground's own colour below instead of getting an entry here.
         private static readonly (string name, Color color, TerrainFeature feature)[] BiomeFeatures =
         {
             ("Broadleaf forest", new Color(0.30f, 0.52f, 0.20f), TerrainFeature.BroadleafForest),
             ("Conifer forest",   new Color(0.10f, 0.29f, 0.18f), TerrainFeature.ConiferForest),
-            ("Jungle",           new Color(0.07f, 0.28f, 0.10f), TerrainFeature.Jungle),
+        };
+
+        // CoalSwamp and Mossland are early ground covers standing in for a modern biome before its
+        // plants existed yet (EraFlora.TerrainFor): grouped under that biome's name here instead of
+        // showing as their own
+        private static string BiomeName(TerrainKind kind) => kind switch
+        {
+            TerrainKind.CoalSwamp => Loc.T("Wetland"),
+            TerrainKind.Mossland  => Loc.T("Tundra"),
+            _                     => EraFlora.DisplayName(kind),
         };
 
         private static void Biome(HexGrid grid)
@@ -242,7 +253,7 @@ namespace NaturalHistory.World
                 if (matched || EraFlora.TerrainGroup(cell.Terrain.kind) != Loc.T("Biome")) continue; // a Terrain tile: not this lens
                 var color2 = cell.Terrain.color;
                 color2.a = 1f;
-                var name2 = EraFlora.DisplayName(cell.Terrain.kind);
+                var name2 = BiomeName(cell.Terrain.kind);
                 colors[cell] = color2;
                 seen.TryAdd(name2, color2);
             }

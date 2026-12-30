@@ -158,9 +158,13 @@ namespace NaturalHistory.World
             _ => Loc.T("Biome"),
         };
 
+        // Null for a reef: it's a bioworks players build, not a natural kind of ground. Null for
+        // white cliffs too: a cliff or a waterfall is just a boundary between tiles, not a ground of
+        // its own. Neither is Terrain or Biome.
         public static string TerrainGroup(TerrainFeature f) => f switch
         {
             TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle => Loc.T("Biome"),
+            TerrainFeature.Reef or TerrainFeature.WhiteCliffs => null,
             _ => Loc.T("Terrain"),
         };
 
