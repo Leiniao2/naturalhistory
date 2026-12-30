@@ -48747,6 +48747,10 @@
   {
    "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
    "v": "Затаивается: атака, совершённая до перемещения за ход, считается засадой и наносит на 25% больше урона."
+  },
+  {
+   "k": "Terrain and landforms",
+   "v": "Рельеф и формы ландшафта"
   }
  ]
 }

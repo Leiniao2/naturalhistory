@@ -44675,6 +44675,10 @@
   {
    "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
    "v": "Lauert im Verborgenen: Ein Angriff, der in einer Runde vor seiner Bewegung erfolgt, ist ein Hinterhalt und richtet 25 % mehr Schaden an."
+  },
+  {
+   "k": "Terrain and landforms",
+   "v": "Gelände und Landformen"
   }
  ]
 }

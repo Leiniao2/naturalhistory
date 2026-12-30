@@ -107,6 +107,8 @@ namespace NaturalHistory.UI
                     return new List<Mesh> { Tile(Colour(kind), 0.06f) };
                 case TerrainKind.Mountain:
                     return new List<Mesh> { Tile(Colour(kind)), Massif(rng, false) };
+                case TerrainKind.Hill:
+                    return new List<Mesh> { Tile(Colour(kind)), Hillock(rng, Colour(kind)), MapFeatureMeshes.CreateDetail(rng, 1f, kind) };
                 case TerrainKind.IceSheet:
                     return new List<Mesh> { Tile(Colour(kind)), MapFeatureMeshes.CreateDetail(rng, 1f, kind) };
             }
@@ -350,6 +352,34 @@ namespace NaturalHistory.UI
             var under = Typical(age, p => p.layer == "ground" && p.terrains.Contains(ground.ToString())).FirstOrDefault();
             var climber = type == "Jungle" ? Typical(age, p => p.layer == "climber" && p.forests.Contains(type)).FirstOrDefault() : null;
             return MapFeatureMeshes.CreatePlantStand(rng, 1f, trees[0], trees.ElementAtOrDefault(1), under, null, climber);
+        }
+
+        // A gentle, rounded mound covering the whole tile, low beside Massif's mountain: Hill's own
+        // picture (the map's Hill tiles are flat, raised only a terrace step above their neighbours,
+        // which an isolated preview tile can't show, so this gives it a shape of its own)
+        private static Mesh Hillock(System.Random rng, Color ground)
+        {
+            var grass = Color.Lerp(ground, new Color(0.38f, 0.40f, 0.27f), 0.5f); // a grassy green-brown, as the map's hillsides (MapFeatureMeshes.Foothill)
+            return MapFeatureMeshes.CreateMassif(rng, 0.3f, new MapFeatureMeshes.MassifSite
+            {
+                Apothem = 0.8660254f, BaseY = 0f, Joined = new bool[6],
+                Rock = grass, EdgeRock = Enumerable.Repeat(grass, 6).ToArray(),
+                Snow = 0f, EdgeSnow = new float[6],
+                Green = true, Lush = 0f, Period = GeologicalAge.Quaternary,
+                Table = false, TableTop = 0f,
+                GroundAt = _ => 0f,
+                Relief = p => // smooth, rounded dome: no sharp ridges, unlike a mountain's
+                {
+                    float v = 0f, amp = 0.5f, freq = 1f, max = 0f;
+                    for (int o = 0; o < 3; o++)
+                    {
+                        v += (0.5f + 0.5f * PerlinNoise3D.Sample(p.x * freq + 71f, p.y * freq, 11f * freq)) * amp;
+                        max += amp; amp *= 0.5f; freq *= 2f;
+                    }
+                    return Mathf.Clamp01(v / max);
+                },
+                Detail = p => Mathf.Clamp01(0.5f + 0.6f * PerlinNoise3D.Sample(p.x * 3f, p.y * 3f, 53f)),
+            });
         }
 
         // A lone mountain (or a mesa's table) on its tile: the map's massif with no neighbours in the range

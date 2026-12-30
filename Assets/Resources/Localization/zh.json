@@ -49003,6 +49003,10 @@
   {
    "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
    "v": "潜伏等待：在一回合中移动前发动的攻击算作伏击，伤害增加 25%。"
+  },
+  {
+   "k": "Terrain and landforms",
+   "v": "地形与地貌"
   }
  ]
 }

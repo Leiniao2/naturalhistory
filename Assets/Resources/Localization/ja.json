@@ -48783,6 +48783,10 @@
   {
    "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
    "v": "待ち伏せ：ターン中に移動する前に行った攻撃は奇襲となり、ダメージが25%増える。"
+  },
+  {
+   "k": "Terrain and landforms",
+   "v": "地形とランドフォーム"
   }
  ]
 }

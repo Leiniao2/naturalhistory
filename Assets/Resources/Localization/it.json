@@ -45575,6 +45575,10 @@
   {
    "k": "Lies in wait: an attack made before it moves in a turn is an ambush and does 25% more damage.",
    "v": "Sta in agguato: un attacco fatto prima di muoversi in un turno è un'imboscata e infligge il 25% di danni in più."
+  },
+  {
+   "k": "Terrain and landforms",
+   "v": "Terreno e formazioni del rilievo"
   }
  ]
 }
