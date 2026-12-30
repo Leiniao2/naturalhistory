@@ -735,7 +735,7 @@ namespace NaturalHistory.World
             ["thalassocharis"] = 8.264f,
             ["thalassocystis"] = 16.393f,
             ["thalassodendron"] = 7.474f,
-            ["thallophyca"] = 27.933f,
+            ["thallophyca"] = 0.998f,
             ["thaumatoporella"] = 6.821f,
             ["themeda"] = 2.657f,
             ["theobroma"] = 1.978f,
