@@ -8,6 +8,7 @@
         "coral_reef"
       ],
       "patch": 8,
+      "perSpecies": 2,
       "who": {
         "label": "corals",
         "groups": [
@@ -26,7 +27,8 @@
       "works": [
         "sponge_reef"
       ],
-      "cluster": 6
+      "cluster": 6,
+      "perSpecies": 2
     },
     {
       "id": "tube_reef_field",
@@ -35,7 +37,8 @@
       "works": [
         "tube_reef"
       ],
-      "cluster": 5
+      "cluster": 5,
+      "perSpecies": 2
     },
     {
       "id": "sea_lily_meadows",
@@ -44,7 +47,8 @@
       "works": [
         "crinoid_garden"
       ],
-      "cluster": 5
+      "cluster": 5,
+      "perSpecies": 2
     },
     {
       "id": "nummulite_limestone",
