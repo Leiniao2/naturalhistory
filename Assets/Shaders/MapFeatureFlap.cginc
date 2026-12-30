@@ -347,8 +347,16 @@ void ApplyGroundFit(inout float3 p)
     if (_GroundFitB.z < 0.5) return;
     float3 w = mul(unity_ObjectToWorld, float4(p, 1)).xyz;
     float2 d = w.xz - float2(unity_ObjectToWorld._m03, unity_ObjectToWorld._m23);
-    p.y += _GroundFitA.x + _GroundFitA.y * d.x + _GroundFitA.z * d.y + _GroundFitA.w * d.x * d.x
-         + _GroundFitB.x * d.x * d.y + _GroundFitB.y * d.y * d.y;
+    float delta = _GroundFitA.y * d.x + _GroundFitA.z * d.y + _GroundFitA.w * d.x * d.x
+                + _GroundFitB.x * d.x * d.y + _GroundFitB.y * d.y * d.y;
+    // The fit (HexGrid.Seabed.FitPropsToSeabed) is only a local quadratic approximation of the
+    // true floor, least-squares fit over one tile. That tracked the old smooth, continuous-noise
+    // seabed closely enough everywhere; the floor is now terraced (HexCell.UnderElevation), with
+    // sharper local curvature right at a terrace's edge than any quadratic can really follow, so
+    // the fit can run away well past what the floor actually does nearby. Clamping how far it may
+    // move a vertex from the tile's own centre height means a bad fit can only under-tilt a prop
+    // near the edge of its tile, never float or sink it visibly.
+    p.y += _GroundFitA.x + clamp(delta, -0.3, 0.3);
 }
 
 // Wind on land plants: uv3.x (TEXCOORD3) is how much a vertex bends (0 = stiff, set by
