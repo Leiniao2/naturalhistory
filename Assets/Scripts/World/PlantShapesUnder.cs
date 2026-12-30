@@ -1614,7 +1614,7 @@ namespace NaturalHistory.World
                            + flow * (over * along * along * 0.4f + over * along * 0.6f + H * 0.08f * up * up)
                            + side * Mathf.Sin(t * 5f + wob) * 0.015f * h;
                 }
-                AddStem(b, pts, 0.006f * h, 0.004f * h, gold * 0.6f, gold * 0.8f);
+                AddStem(b, pts, 0.004f * h, 0.0026f * h, gold * 0.6f, gold * 0.8f); // thinner stipe
                 // the blades, one per node above the lowest, mostly on one side, the youngest short at the tip
                 float sideSign = rng.NextDouble() < 0.5 ? -1f : 1f;
                 int blades = close ? 16 : 7;
@@ -4449,7 +4449,7 @@ namespace NaturalHistory.World
                 var e1 = new Vector3(Mathf.Cos(face), 0f, Mathf.Sin(face));
                 var nrm = Vector3.Cross(e1, up);
                 var tiltUp = (up + nrm * Range(rng, -0.25f, 0.25f)).normalized;
-                int nu = close ? 26 : 7, nv = close ? 12 : 3;
+                int nu = close ? 26 : 11, nv = close ? 12 : 5;
                 var P = new Vector3[nu, nv];
                 var C = new Color[nu, nv];
                 float wob = Range(rng, 0f, 6.3f), cup = Range(rng, 0.05f, 0.15f), split = Range(rng, -0.5f, 0.5f), cut = rng.NextDouble() < 0.6 ? Range(rng, 0.2f, 0.45f) : 0f;
@@ -4482,24 +4482,24 @@ namespace NaturalHistory.World
             float H = 1.5f * s;
             var up = Vector3.up;
             var green = Color.Lerp(c, new Color(0.2f, 0.36f, 0.2f), 0.4f);
-            int n = close ? rng.Next(38, 48) : 6;
+            int n = close ? rng.Next(38, 48) : 10;
             for (int i = 0; i < n; i++)
             {
                 float a = Range(rng, 0f, 6.3f);
                 var o = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
                 float L = H * Range(rng, 0.55f, 1f);
                 var dir = (up + o * Range(rng, 0.2f, 1f)).normalized;
-                var sp = Spine(rng, root + o * Range(rng, 0f, 0.05f) * H, dir, L, close ? 6 : 3, o * 0.3f, 0.3f);
+                var sp = Spine(rng, root + o * Range(rng, 0f, 0.05f) * H, dir, L, close ? 6 : 4, o * 0.3f, 0.3f);
                 var col = Shade(rng, green, 0.1f);
-                float w = close ? 0.01f * H : 0.03f * H;
+                float w = close ? 0.01f * H : 0.025f * H;
                 AddBlade(b, sp, Halves(sp, Random3(rng), 2f, t => w * (1f - 0.5f * t)), col * 0.85f, col * 1.1f, BladeUnder, 2);
-                if (!close) continue;
-                for (int q = rng.Next(4, 7); q > 0; q--)
+                for (int q = (close ? rng.Next(4, 7) : rng.Next(1, 3)); q > 0; q--)
                 {
                     int si = rng.Next(2, sp.Length - 1);
                     var tan = (sp[si] - sp[si - 1]).normalized;
                     var bs = Spine(rng, sp[si], (tan + Random3(rng) * 0.5f).normalized, L * Range(rng, 0.2f, 0.35f), 3, tan * 0.5f, 0.3f);
                     AddBlade(b, bs, Halves(bs, Random3(rng), 2f, t => w * 0.8f * (1f - 0.5f * t)), col, col * 1.12f, BladeUnder, 2);
+                    if (!close) continue;
                     for (int k = 1; k <= 2; k++)
                     {
                         var ts = Spine(rng, bs[k], ((bs[k + 1] - bs[k]).normalized + Random3(rng) * 0.5f).normalized, L * 0.1f, 2, tan * 0.4f, 0.3f);
