@@ -43669,8 +43669,8 @@
    "v": "Ядро вашего центра обитания растёт с 7 до 19 клеток."
   },
   {
-   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
-   "v": "В озёрах и на озёрном дне: нет содержания в EP и +20% к атаке."
+   "k": "On lakes and lake beds: no EP upkeep, and +50% attack.",
+   "v": "В озёрах и на озёрном дне: нет содержания в EP и +50% к атаке."
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",

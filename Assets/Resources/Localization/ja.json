@@ -46577,8 +46577,8 @@
    "v": "生息地センターの中核が 7 マスから 19 マスに広がる。"
   },
   {
-   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
-   "v": "湖と湖底では：EP 維持費なし、攻撃 +20%。"
+   "k": "On lakes and lake beds: no EP upkeep, and +50% attack.",
+   "v": "湖と湖底では：EP 維持費なし、攻撃 +50%。"
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",

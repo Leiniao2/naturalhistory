@@ -156,7 +156,7 @@ namespace NaturalHistory.World
                                              e.vision += 1; return true;
                 // Euramerica
                 case OldRedSandstone:        if (!InLake(g, cell)) return false; // (and no upkeep there: UpkeepFree)
-                                             e.attackBoost += 0.2f * s; return true;
+                                             e.attackBoost += 0.5f * s; return true;
                 // (rhynie_chert: FreeRadiation)
                 // Pangaea
                 case "recovery_pioneers":    if (!Recovering) return false;

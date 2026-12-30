@@ -995,7 +995,7 @@
         {
           "id": "old_red_sandstone",
           "name": "Old Red Sandstone",
-          "description": "On lakes and lake beds: no EP upkeep, and +20% attack.",
+          "description": "On lakes and lake beds: no EP upkeep, and +50% attack.",
           "early": true
         },
         {

@@ -46537,8 +46537,8 @@
    "v": "서식지 중심의 핵심 구역이 7칸에서 19칸으로 늘어난다."
   },
   {
-   "k": "On lakes and lake beds: no EP upkeep, and +20% attack.",
-   "v": "호수와 호수 바닥에서: EP 유지비 없음, 공격 +20%."
+   "k": "On lakes and lake beds: no EP upkeep, and +50% attack.",
+   "v": "호수와 호수 바닥에서: EP 유지비 없음, 공격 +50%."
   },
   {
    "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
