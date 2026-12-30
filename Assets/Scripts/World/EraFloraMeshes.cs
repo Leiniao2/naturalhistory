@@ -351,7 +351,7 @@ namespace NaturalHistory.World
                 foreach (var p in HexScatter(rng, Denser(rng.Next(10, 16)), apothem * 0.97f, 0.08f * size * LandGap, trees))
                 {
                     int from = b.VertexCount;
-                    LightPlant(b, rng, new Vector3(p.x, 0f, p.y), size, under, 0.8f);
+                    AddGroundPlant(b, rng, new Vector3(p.x, 0f, p.y), size, under, 0.8f);
                     b.SinkBase(from, 0.005f * size, 0.04f * size);
                 }
             AddLandFungi(b, rng, size, fungus, trees); // the odd tile (LandFungi.cs)
@@ -393,7 +393,7 @@ namespace NaturalHistory.World
                 foreach (var p in spots)
                 {
                     int from = b.VertexCount;
-                    LightPlant(b, rng, new Vector3(p.x, 0f, p.y), size, plant, scale * Range(rng, 0.85f, 1.1f));
+                    AddGroundPlant(b, rng, new Vector3(p.x, 0f, p.y), size, plant, scale * Range(rng, 0.85f, 1.1f));
                     b.SinkBase(from, 0.005f * size, 0.04f * size);
                 }
             }

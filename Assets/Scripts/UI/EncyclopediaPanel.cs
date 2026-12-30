@@ -505,8 +505,6 @@ namespace NaturalHistory.UI
             var lines = new List<string>();
             if (builders.Count > 0) lines.Add(Loc.F("Built by: {0}", string.Join(", ", builders)));
             if (w.terrains.Count > 0) lines.Add(Loc.F("Stands on: {0}", string.Join(", ", w.terrains.Select(Place))));
-            if (w.grounds.Count > 0) lines.Add(Loc.T("Only in hills and mountains"));
-            if (w.underground) lines.Add(Loc.T("Built underground, by its builders in the ground"));
             lines.Add(Bioworks.Effects(w));
             if (w.wreckable) lines.Add(Loc.T("Its builders' hunters can wreck it"));
             return string.Join("\n", lines);
