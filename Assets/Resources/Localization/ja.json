@@ -44377,8 +44377,8 @@
    "v": "新しい時代に{1}と再会（+{0} EP）"
   },
   {
-   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
-   "v": "現在の時代より前に現れたあなたの種は EP の維持費がかからず、そこからの進化も EP がかからない。ただし、前の時代の種は「再現」で呼び戻せない。"
+   "k": "Your species of earlier periods than the current one cost no EP upkeep and get +25% attack and +25% defense; but no species of an earlier period can be brought back with Reappear.",
+   "v": "現在より前の時代の種は EP 維持費がかからず、攻撃 +25%、防御 +25%。ただし前の時代の種は「再現」で呼び戻せない。"
   },
   {
    "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
@@ -46585,8 +46585,8 @@
    "v": "熱水噴出孔・海山・地熱地帯・火山で：飢えによる HP 損失 −50%、休息時に最大 HP の 15% を追加で回復。"
   },
   {
-   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
-   "v": "5 マス以内に他プレイヤーの群れがいないとき：受けるダメージ −10%、繁殖の間隔が 1 ターン短くなる。"
+   "k": "With no other player's group within 5 tiles: evolving costs no EP, and a Function or Behavior can be acquired regardless of how the species lives.",
+   "v": "5マス以内に他プレイヤーのグループがいないとき：進化に EP がかからず、種の生活様式に関係なく機能や行動を獲得できる。"
   },
   {
    "k": "Efficiency and speed of aquatic movement. High expression enables deep-sea and open-ocean colonization.",
@@ -48065,8 +48065,8 @@
    "v": "擬態は3種類ある：隠蔽擬態は動物を小枝や石に見せかけ、ベイツ型擬態とミュラー型擬態の動物は警告色をまとう：丸呑みされない。"
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
-   "v": "火山・地熱地帯・熱水噴出孔の上か隣で：EP 維持費がかからず、受けるダメージ −20%。"
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
+   "v": "火山・地熱地帯・噴出孔の上と隣では：EP 維持費なし、攻撃 +25%、防御 +25%。"
   },
   {
    "k": "At the start of each new period: 3 random species of the period just ended join you for free.",

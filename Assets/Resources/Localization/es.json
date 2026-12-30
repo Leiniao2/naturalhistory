@@ -42517,8 +42517,8 @@
    "v": "Reencuentro con {1} en un nuevo periodo (+{0} EP)"
   },
   {
-   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
-   "v": "Tus especies de periodos anteriores al actual no tienen mantenimiento de EP, y evolucionar desde ellas no cuesta EP; pero ninguna especie de un periodo anterior puede volver con Reaparecer."
+   "k": "Your species of earlier periods than the current one cost no EP upkeep and get +25% attack and +25% defense; but no species of an earlier period can be brought back with Reappear.",
+   "v": "Tus especies de períodos anteriores al actual no cuestan mantenimiento de EP y ganan +25 % de ataque y +25 % de defensa; pero ninguna especie de un período anterior puede traerse de vuelta con Reaparecer."
   },
   {
    "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
@@ -42969,8 +42969,8 @@
    "v": "Fragmento de Gondwana"
   },
   {
-   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
-   "v": "Sin grupos de otros jugadores a 5 casillas o menos: 10 % menos de daño recibido, un turno menos entre nacimientos."
+   "k": "With no other player's group within 5 tiles: evolving costs no EP, and a Function or Behavior can be acquired regardless of how the species lives.",
+   "v": "Sin grupos de otro jugador a menos de 5 casillas: evolucionar no cuesta EP, y se puede adquirir una función o un comportamiento sin importar cómo viva la especie."
   },
   {
    "k": "Relict Ark",
@@ -44641,8 +44641,8 @@
    "v": "Tres clases de mimetismo: la mimesis disfraza a un animal de ramita o de piedra; los imitadores batesianos y müllerianos lucen colores de advertencia: no pueden ser tragados enteros."
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
-   "v": "En volcanes, campos geotérmicos y fuentes hidrotermales o junto a ellos: sin mantenimiento de EP, 20 % menos de daño recibido."
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
+   "v": "En o junto a volcanes, campos geotérmicos y fuentes hidrotermales: sin mantenimiento de EP, +25 % de ataque y +25 % de defensa."
   },
   {
    "k": "At the start of each new period: 3 random species of the period just ended join you for free.",

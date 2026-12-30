@@ -41825,8 +41825,8 @@
    "v": "{1} in einem neuen Zeitalter wieder getroffen (+{0} EP)"
   },
   {
-   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
-   "v": "Deine Arten aus früheren Zeitaltern als dem jetzigen kosten keinen EP-Unterhalt, und Entwicklungen aus ihnen kosten keine EP; aber keine Art eines früheren Zeitalters kann mit Wiedererscheinen zurückgeholt werden."
+   "k": "Your species of earlier periods than the current one cost no EP upkeep and get +25% attack and +25% defense; but no species of an earlier period can be brought back with Reappear.",
+   "v": "Deine Arten früherer Perioden als der aktuellen kosten keine EP-Unterhaltskosten und erhalten +25 % Angriff und +25 % Verteidigung; aber keine Art einer früheren Periode kann mit Wiedererscheinen zurückgeholt werden."
   },
   {
    "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
@@ -42277,8 +42277,8 @@
    "v": "Fragment Gondwanas"
   },
   {
-   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
-   "v": "Ohne Gruppe eines anderen Spielers im Umkreis von 5 Feldern: 10 % weniger erlittener Schaden, ein Zug weniger zwischen Geburten."
+   "k": "With no other player's group within 5 tiles: evolving costs no EP, and a Function or Behavior can be acquired regardless of how the species lives.",
+   "v": "Ohne Gruppe eines anderen Spielers im Umkreis von 5 Feldern: Entwickeln kostet keine EP, und eine Funktion oder ein Verhalten kann unabhängig von der Lebensweise der Art erworben werden."
   },
   {
    "k": "Relict Ark",
@@ -43949,8 +43949,8 @@
    "v": "Drei Arten der Nachahmung: Mimese tarnt ein Tier als Zweig oder Stein; Bates'sche und Müller'sche Nachahmer tragen Warnfarben: Sie können nicht im Ganzen verschluckt werden."
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
-   "v": "Auf oder neben Vulkanen, Geothermalfeldern und Quellen: kein EP-Unterhalt, 20 % weniger erlittener Schaden."
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
+   "v": "Auf oder neben Vulkanen, Geothermalfeldern und Schloten: keine EP-Unterhaltskosten, +25 % Angriff und +25 % Verteidigung."
   },
   {
    "k": "At the start of each new period: 3 random species of the period just ended join you for free.",

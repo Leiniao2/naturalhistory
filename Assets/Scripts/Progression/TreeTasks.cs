@@ -947,8 +947,9 @@ namespace NaturalHistory.Progression
         private static bool AcquireIn(ProgressionTree tree, bool isFunction, HashSet<string> owned, HashSet<string> off, SpeciesDefinition def, int player, List<(TreeNodeDefinition, bool)> got)
         {
             bool any = false;
-            // island_radiation, ring_of_fire: ignore how it lives (Unmet), not its clade
-            bool ignoreLifestyle = RealmAbilities.IslandUnlocked(player, def) || RealmAbilities.RingFireUnlocked(player, def);
+            // island_radiation, ring_of_fire, fragment_of_gondwana: ignore how it lives (Unmet), not its clade
+            bool ignoreLifestyle = RealmAbilities.IslandUnlocked(player, def) || RealmAbilities.RingFireUnlocked(player, def)
+                                   || RealmAbilities.FragmentUnlocked(player, def);
             foreach (var node in tree.Nodes)
             {
                 if (!Known(node.task?.kind) || owned.Contains(node.id) || off.Contains(node.id)) continue; // the free roots have none

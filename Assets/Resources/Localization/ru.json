@@ -43321,8 +43321,8 @@
    "v": "Снова встреча с {1} в новом периоде (+{0} EP)"
   },
   {
-   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
-   "v": "Ваши виды из периодов раньше текущего не требуют содержания в EP, и эволюция из них не стоит EP; но ни один вид прежнего периода нельзя вернуть «Возвращением»."
+   "k": "Your species of earlier periods than the current one cost no EP upkeep and get +25% attack and +25% defense; but no species of an earlier period can be brought back with Reappear.",
+   "v": "Ваши виды более ранних периодов, чем текущий, не требуют содержания в EP и получают +25% к атаке и +25% к защите; но ни один вид более раннего периода нельзя вернуть «Возвращением»."
   },
   {
    "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
@@ -43677,8 +43677,8 @@
    "v": "На гидротермальных источниках, подводных горах, геотермальных полях и вулканах: потеря HP от голода −50%, отдых дополнительно восстанавливает 15% макс. HP."
   },
   {
-   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
-   "v": "Если в пределах 5 клеток нет групп других игроков: получаемый урон −10%, интервал между рождениями на 1 ход короче."
+   "k": "With no other player's group within 5 tiles: evolving costs no EP, and a Function or Behavior can be acquired regardless of how the species lives.",
+   "v": "Если в пределах 5 клеток нет групп другого игрока: эволюция не стоит EP, а функцию или поведение можно получить независимо от образа жизни вида."
   },
   {
    "k": "Efficiency and speed of aquatic movement. High expression enables deep-sea and open-ocean colonization.",
@@ -48025,8 +48025,8 @@
    "v": "Три вида подражания: мимезия маскирует животное под веточку или камень; бейтсовские и мюллеровские подражатели носят предупреждающую окраску: их нельзя проглотить целиком."
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
-   "v": "На вулканах, геотермальных полях и гидротермальных источниках и рядом с ними: без содержания в EP, получаемый урон −20%."
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
+   "v": "На вулканах, геотермальных полях и жерлах и рядом с ними: нет содержания в EP, +25% к атаке и +25% к защите."
   },
   {
    "k": "At the start of each new period: 3 random species of the period just ended join you for free.",

@@ -42725,8 +42725,8 @@
    "v": "Di nuovo incontro con {1} in un nuovo periodo (+{0} EP)"
   },
   {
-   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
-   "v": "Le tue specie di periodi precedenti a quello attuale non hanno mantenimento in EP, ed evolvere da esse non costa EP; ma nessuna specie di un periodo precedente può tornare con Ricomparsa."
+   "k": "Your species of earlier periods than the current one cost no EP upkeep and get +25% attack and +25% defense; but no species of an earlier period can be brought back with Reappear.",
+   "v": "Le tue specie di periodi precedenti a quello attuale non costano mantenimento in EP e ottengono +25% di attacco e +25% di difesa; ma nessuna specie di un periodo precedente può essere riportata con Riapparizione."
   },
   {
    "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
@@ -43177,8 +43177,8 @@
    "v": "Frammento del Gondwana"
   },
   {
-   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
-   "v": "Senza gruppi di altri giocatori entro 5 caselle: danni subiti −10%, un turno in meno tra una nascita e l'altra."
+   "k": "With no other player's group within 5 tiles: evolving costs no EP, and a Function or Behavior can be acquired regardless of how the species lives.",
+   "v": "Senza gruppi di un altro giocatore entro 5 caselle: evolvere non costa EP, e si può acquisire una funzione o un comportamento a prescindere da come vive la specie."
   },
   {
    "k": "Relict Ark",
@@ -44849,8 +44849,8 @@
    "v": "Tre tipi di mimetismo: la mimesi traveste un animale da rametto o sasso; i mimi batesiani e mülleriani portano colori di avvertimento: non possono essere inghiottiti interi."
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
-   "v": "Su o accanto a vulcani, campi geotermici e sorgenti idrotermali: nessun mantenimento in EP, danni subiti −20%."
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
+   "v": "Su o accanto a vulcani, campi geotermici e camini idrotermali: nessun mantenimento in EP, +25% di attacco e +25% di difesa."
   },
   {
    "k": "At the start of each new period: 3 random species of the period just ended join you for free.",

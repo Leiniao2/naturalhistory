@@ -800,7 +800,7 @@
         {
           "id": "siberian_traps",
           "name": "Siberian Traps",
-          "description": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
+          "description": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
           "early": false
         },
         {
@@ -1330,13 +1330,13 @@
         {
           "id": "fragment_of_gondwana",
           "name": "Fragment of Gondwana",
-          "description": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
+          "description": "With no other player's group within 5 tiles: evolving costs no EP, and a Function or Behavior can be acquired regardless of how the species lives.",
           "early": true
         },
         {
           "id": "relict_ark",
           "name": "Relict Ark",
-          "description": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
+          "description": "Your species of earlier periods than the current one cost no EP upkeep and get +25% attack and +25% defense; but no species of an earlier period can be brought back with Reappear.",
           "early": false
         },
         {

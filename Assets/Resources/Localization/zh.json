@@ -30865,8 +30865,8 @@
    "v": "冈瓦纳碎片"
   },
   {
-   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
-   "v": "5 格内没有其他玩家的族群时：受到伤害 −10%，繁殖间隔 −1 回合。"
+   "k": "With no other player's group within 5 tiles: evolving costs no EP, and a Function or Behavior can be acquired regardless of how the species lives.",
+   "v": "5 格内没有其他玩家的单位时：进化不消耗 EP，并且无视生活方式条件即可获得功能或行为。"
   },
   {
    "k": "Relict Ark",
@@ -46673,8 +46673,8 @@
    "v": "在新时代再次遇到{1}（+{0} EP）"
   },
   {
-   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
-   "v": "你那些出现于当前时代以前的物种不消耗 EP 维护费，从它们进化也不消耗 EP；但不能用“再现”召回任何以前时代的物种。"
+   "k": "Your species of earlier periods than the current one cost no EP upkeep and get +25% attack and +25% defense; but no species of an earlier period can be brought back with Reappear.",
+   "v": "比当前时期更早的物种：不消耗 EP 维护费，攻击 +25%，防御 +25%；但更早时期的物种不能用“再现”带回。"
   },
   {
    "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
@@ -48229,8 +48229,8 @@
    "v": "拟态有三种：伪装拟态把动物伪装成树枝或石头；贝氏拟态和缪氏拟态的动物身披警戒色：它们不能被整个吞下。"
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
-   "v": "在火山、地热、热液格及其相邻格：不消耗 EP 维护费，受到伤害 −20%。"
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
+   "v": "火山、地热田和喷口上及附近：不消耗 EP 维护费，攻击 +25%，防御 +25%。"
   },
   {
    "k": "At the start of each new period: 3 random species of the period just ended join you for free.",

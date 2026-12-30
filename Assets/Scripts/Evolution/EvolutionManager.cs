@@ -179,8 +179,8 @@ namespace NaturalHistory.Evolution
         {
             if (copy != null && RealmAbilities.FreeEvolving(copy.player)) return 0; // putorana_plateau: the turn after a disaster
             if (copy != null && RealmAbilities.FreeRadiation(copy.player, link.from)) return 0; // rhynie_chert: its species evolved already this turn
-            if (copy != null && RealmAbilities.Relict(copy.player, link.from)) return 0; // relict_ark: from a species of an earlier period
             if (copy?.group != null && RealmAbilities.IslandEvolving(copy.group)) return 0; // island_radiation: on a small island
+            if (copy?.group != null && RealmAbilities.FragmentEvolving(copy.group)) return 0; // fragment_of_gondwana: no rival within 5 tiles
             if (copy?.group != null && RealmAbilities.RingFireEvolving(copy.group)) return 0; // ring_of_fire: by a volcano or vent
             int cost = EvolveCostBefore(copy, link);
             var effects = copy?.group != null && copy.species == link.from ? TraitBonuses.Effects(copy.group)

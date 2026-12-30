@@ -42629,8 +42629,8 @@
    "v": "새 시대에 {1}와 다시 만남 (+{0} EP)"
   },
   {
-   "k": "Your species of earlier periods than the current one cost no EP upkeep, and evolving from them costs no EP; but no species of an earlier period can be brought back with Reappear.",
-   "v": "현재 시대 이전에 나타난 내 종은 EP 유지비가 없고, 그 종에서 진화할 때도 EP가 들지 않는다. 대신 이전 시대의 종은 \"재현\"으로 되살릴 수 없다."
+   "k": "Your species of earlier periods than the current one cost no EP upkeep and get +25% attack and +25% defense; but no species of an earlier period can be brought back with Reappear.",
+   "v": "현재보다 이전 시대의 종은 EP 유지비가 없고 공격 +25%, 방어 +25%. 단, 이전 시대의 종은 '재현'으로 되살릴 수 없다."
   },
   {
    "k": "Shelter in the tubes: your animals on it can't be swallowed whole or ambushed",
@@ -46545,8 +46545,8 @@
    "v": "열수구, 해산, 지열 지대, 화산에서: 굶주림으로 잃는 HP −50%, 휴식 시 최대 HP의 15% 추가 회복."
   },
   {
-   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
-   "v": "5칸 안에 다른 플레이어의 무리가 없으면: 받는 피해 −10%, 번식 간격 1턴 단축."
+   "k": "With no other player's group within 5 tiles: evolving costs no EP, and a Function or Behavior can be acquired regardless of how the species lives.",
+   "v": "5칸 안에 다른 플레이어의 무리가 없을 때: 진화에 EP가 들지 않고, 종의 생활 방식과 상관없이 기능이나 행동을 얻을 수 있다."
   },
   {
    "k": "Efficiency and speed of aquatic movement. High expression enables deep-sea and open-ocean colonization.",
@@ -48025,8 +48025,8 @@
    "v": "의태는 세 가지다: 은폐 의태는 동물을 잔가지나 돌처럼 보이게 하고, 베이츠 의태와 뮐러 의태를 하는 동물은 경고색을 두른다: 통째로 삼켜지지 않는다."
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, 20% less damage taken.",
-   "v": "화산, 지열 지대, 열수구 위나 그 옆에서: EP 유지비 없음, 받는 피해 −20%."
+   "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
+   "v": "화산, 지열 지대, 분출구 위와 그 옆에서: EP 유지비 없음, 공격 +25%, 방어 +25%."
   },
   {
    "k": "At the start of each new period: 3 random species of the period just ended join you for free.",

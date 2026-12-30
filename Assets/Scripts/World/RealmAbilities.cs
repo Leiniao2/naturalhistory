@@ -55,7 +55,7 @@ namespace NaturalHistory.World
                             WinOver = "bone_wars", CoreUpkeepFree = "canadian_shield", HitAndRun = "opportunist",
                             EarlyLand = "borrowdale_tracks", EarlySky = "kupferschiefer", AmberPast = "baltic_amber",
                             IceFortress = "ice_fortress", SouthernUpwelling = "southern_ocean_upwelling", RedBeds = "red_beds_of_perm", AmazonRivers = "amazon_rivers",
-                            Radiation = "rhynie_chert", BurgessShale = "burgess_shale", RelictArk = "relict_ark",
+                            Radiation = "rhynie_chert", BurgessShale = "burgess_shale", RelictArk = "relict_ark", FragmentOfGondwana = "fragment_of_gondwana",
                             WegenersMap = "wegeners_map", IapetusSuture = "iapetus_suture", Messinian = "messinian_crisis",
                             Lazarus = "lazarus_taxa", Interchange = "great_interchange", Survivors = "extinction_survivors", LongIsolation = "long_isolation",
                             SiberianTraps = "siberian_traps", MistakenPoint = "mistaken_point", TemperateWoodland = "temperate_woodland", MammothSteppe = "mammoth_steppe", IslandRadiation = "island_radiation", OldRedSandstone = "old_red_sandstone";
@@ -145,7 +145,7 @@ namespace NaturalHistory.World
                                              e.startMoves += 2; return true;
                 // Siberia
                 case SiberianTraps:          if (!HotAround(cell)) return false; // (and no upkeep there: UpkeepFree)
-                                             e.guard += 0.2f * s; return true;
+                                             e.attackBoost += 0.25f * s; e.guard += DefenseGuard(0.25f * s); return true;
                 // Cathaysia
                 // stone_forest: land animals (not fliers) go down into the caves under karst, and it is no
                 // hardship for them there (Niches.In, TerrainStress); nowhere else
@@ -171,9 +171,11 @@ namespace NaturalHistory.World
                 // Panthalassa (ink_and_lightning: splash doubled and the move kept, AnimalActions.Use)
                 // (ring_of_fire: RingFireEvolving, RingFireUnlocked, EvolutionManager/TreeTasks)
                 // Zealandia
-                case "fragment_of_gondwana": if (RivalNear(g, RivalDistance)) return false;
-                                             e.guard += 0.1f * s; e.breedCooldown += 1; return true;
-                // (relict_ark: Relict; long_isolation: SwitchedOff)
+                // (fragment_of_gondwana: FragmentEvolving, FragmentUnlocked, EvolutionManager/TreeTasks)
+                // relict_ark: a species of an earlier period is stronger (and costs no upkeep: UpkeepFree)
+                case RelictArk:              if (!Relict(g.Owner, g.Definition)) return false;
+                                             e.attackBoost += 0.25f * s; e.guard += DefenseGuard(0.25f * s); return true;
+                // (long_isolation: SwitchedOff)
                 // Iapetus
                 case "dobs_linn":            if (!Salt(cell)) return false; // reproducing costs no EP there (MaxBreedDiscount caps it at 1)
                                              e.breedDiscount += 1f * s; e.killHeal += 0.25f * s; return true;
@@ -292,8 +294,8 @@ namespace NaturalHistory.World
         public static bool MovesAfterAttack(ColonyGroup g) => g?.Owner != null && Has(g.Owner, HitAndRun);
 
         // relict_ark: `owner`'s species that first appeared before the period the game is in cost no
-        // EP upkeep (UpkeepFree) and evolve from for no EP (EvolutionManager.EvolveCostFor), but can't
-        // be brought back with Reappear (EvolutionManager.CanReappear)
+        // EP upkeep (UpkeepFree) and fight 25% harder and stronger (Apply), but can't be brought back
+        // with Reappear (EvolutionManager.CanReappear)
         public static bool Relict(Player owner, SpeciesDefinition def)
         {
             if (!Has(owner, RelictArk) || def == null || !System.Enum.TryParse(def.firstAge, true, out GeologicalAge first)) return false;
@@ -839,6 +841,19 @@ namespace NaturalHistory.World
             if (species == null || !Has(PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == player), IslandRadiation)) return false;
             var colonies = SpeciesColonies.Instance;
             return colonies != null && colonies.Groups.Any(g => g != null && g.Owner?.Index == player && g.Definition?.id == species.id && OnSmallIsland(g.Cell));
+        }
+
+        // fragment_of_gondwana: evolving `g` costs no EP while no other player's group is within RivalDistance tiles
+        public static bool FragmentEvolving(ColonyGroup g) =>
+            g?.Owner != null && g.Cell != null && Has(g.Owner, FragmentOfGondwana) && !RivalNear(g, RivalDistance);
+
+        // fragment_of_gondwana: as island_radiation's IslandUnlocked, while one of the player's groups of
+        // the species has no other player's group within RivalDistance tiles (TreeTasks.AcquireIn)
+        public static bool FragmentUnlocked(int player, SpeciesDefinition species)
+        {
+            if (species == null || !Has(PlayerManager.Instance?.Players.FirstOrDefault(p => p.Index == player), FragmentOfGondwana)) return false;
+            var colonies = SpeciesColonies.Instance;
+            return colonies != null && colonies.Groups.Any(g => g != null && g.Owner?.Index == player && g.Definition?.id == species.id && g.Cell != null && !RivalNear(g, RivalDistance));
         }
 
         // ring_of_fire: evolving `g` costs no EP on a vent, a seamount, a geothermal field or a
