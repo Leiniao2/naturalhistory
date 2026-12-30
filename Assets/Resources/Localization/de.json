@@ -44611,6 +44611,10 @@
   {
    "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
    "v": "Tiere erhalten +2 Aktionen in einem Zug, den sie auf Eisschild oder Tundra beginnen."
+  },
+  {
+   "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
+   "v": "Auf Meeresfeldern: Auf- und Abtauchen kostet keine Aktion, und kein Tier von dir hungert."
   }
  ]
 }

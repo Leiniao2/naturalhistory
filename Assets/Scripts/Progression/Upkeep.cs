@@ -21,8 +21,7 @@ namespace NaturalHistory.Progression
     // species lists (InHabitat; as SpeciesColonies.FitsHabitat), fliers by the ground below them,
     // and none on a habitat center's tile (anyone's: it feeds and spares every animal there too).
     // Some Functions and Behaviors items make it nothing on some ground (TraitEffects.upkeepFreeAt),
-    // canadian_shield on and next to its habitat centers (ice_fortress in polar seas,
-    // red_beds_of_perm on dry land, amazon_rivers on rivers: RealmAbilities.UpkeepFree), and polar_night halves it.
+    // canadian_shield on and next to its habitat centers (red_beds_of_perm on dry land, amazon_rivers on rivers: RealmAbilities.UpkeepFree), and polar_night halves it.
     // When a player's EP is below 0 and still falling (the income doesn't cover the upkeep), their
     // groups die out, the costliest first (the weakest of those first), until the EP grows again.
     public static class Upkeep
@@ -52,7 +51,7 @@ namespace NaturalHistory.Progression
             if (g == null || cell == null) return 0f;
             if (InHabitat(g.Definition, cell)) return 0f; // at home: its own habitats
             if (TerritoryManager.Instance?.CenterAt(cell) != null) return 0f; // on a habitat center's tile, which keeps it as it feeds it (Diets)
-            if (RealmAbilities.UpkeepFree(g, cell)) return 0f; // canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers: where they stand
+            if (RealmAbilities.UpkeepFree(g, cell)) return 0f; // canadian_shield, red_beds_of_perm, amazon_rivers: where they stand
             if (g.Owner != null && TraitBonuses.OnPlace(cell, TraitBonuses.Effects(g).upkeepFreeAt)) return 0f; // its items: none on this ground
             if (Bioworks.UpkeepFree(g, cell)) return 0f; // a foram bank of its owner's on or next to its tile
             float ep = Exact(g.Definition, g.Owner);

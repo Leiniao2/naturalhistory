@@ -48683,6 +48683,10 @@
   {
    "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
    "v": "Животные получают +2 действия в ход, начатый на ледяном щите или в тундре."
+  },
+  {
+   "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
+   "v": "На морских клетках: всплытие и погружение не тратят действий, и ни одно из ваших животных не голодает."
   }
  ]
 }

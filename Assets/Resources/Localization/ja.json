@@ -48719,6 +48719,10 @@
   {
    "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
    "v": "氷床またはツンドラでターンを始めた動物は、行動が+2される。"
+  },
+  {
+   "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
+   "v": "海のマスでは、浮上と潜行に行動を使わず、あなたの動物は飢えない。"
   }
  ]
 }

@@ -45395,6 +45395,10 @@
   {
    "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
    "v": "Les animaux gagnent +2 actions lors d'un tour commencé sur une calotte glaciaire ou en toundra."
+  },
+  {
+   "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
+   "v": "Sur les cases de mer : monter et descendre ne coûte aucune action, et aucun de tes animaux n'a faim."
   }
  ]
 }

@@ -48911,6 +48911,10 @@
   {
    "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
    "v": "动物在冰原或苔原上开始回合时，行动力 +2。"
+  },
+  {
+   "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
+   "v": "在海洋格上：上升和下沉不消耗行动，你的所有动物都不会挨饿。"
   }
  ]
 }

@@ -332,10 +332,11 @@ namespace NaturalHistory.World
         public bool Shift(ColonyGroup group, MapLayer layer, bool free = false)
         {
             if (ShiftBlocker(group, layer, free) != null) return false;
+            bool freeShift = RealmAbilities.FreeShift(group);
             Take(group, Niches.In(group, group.Cell, layer).Value);
             group.Resettle();
             if (free) return true;
-            group.SpendActions(1);
+            if (!freeShift) group.SpendActions(1); // (southern_ocean_upwelling: none on the sea)
             TakeOver(group); // the much smaller groups of other sides in that layer go over to its side; re-claims territory
             if (selected == group)
             {
@@ -356,7 +357,7 @@ namespace NaturalHistory.World
             {
                 if (group.JustBorn) return Loc.T("New this turn: it can act from the next turn");
                 if (group.IsBusy) return Loc.T("It is on the move");
-                if (!group.HasActions()) return Loc.T("No actions left this turn");
+                if (!group.HasActions() && !RealmAbilities.FreeShift(group)) return Loc.T("No actions left this turn");
             }
             var holder = GroupAt(group.Cell, niche.Value);
             if (holder != null && holder != group) return Loc.F("Another group holds the {0} niche here", Niches.Name(niche.Value));

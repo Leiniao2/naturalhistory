@@ -21,6 +21,7 @@ namespace NaturalHistory.World
         public static bool StarvingAt(ColonyGroup g, HexCell cell) =>
             g != null && g.Definition != null && cell != null && SpeciesColonies.Instance != null
             && Territory.TerritoryManager.Instance?.CenterAt(cell) == null && !RealmAbilities.FedNearCenter(g, cell) // billabongs: next to one's own too
+            && !RealmAbilities.FedAtSea(g, cell)    // southern_ocean_upwelling: on the sea
             && !FoodWeb.HasFood(g.Definition, cell, SpeciesColonies.Instance, g)
             && !EatsFungi(g, cell)
             && !RealmAbilities.FedWithin(g, cell) // serengeti: food it sees within two tiles

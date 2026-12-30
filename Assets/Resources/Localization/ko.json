@@ -48679,6 +48679,10 @@
   {
    "k": "Animals get +2 actions on a turn they start on an ice sheet or tundra.",
    "v": "빙상이나 툰드라에서 턴을 시작한 동물은 행동이 +2된다."
+  },
+  {
+   "k": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
+   "v": "바다 칸에서는 부상과 잠수에 행동이 들지 않고, 내 동물은 굶지 않는다."
   }
  ]
 }

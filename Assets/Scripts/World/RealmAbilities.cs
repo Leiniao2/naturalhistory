@@ -32,7 +32,7 @@ namespace NaturalHistory.World
     //    closing_jaws (harm at the start of a turn: OnTurnBegin),
     //    holarctic (young born at any habitat center: EvolutionManager.ReproduceCells, AtCenters),
     //    bone_wars (another player's group wiped out may join you instead: WinsOver, Combat),
-    //    canadian_shield, ice_fortress, red_beds_of_perm, amazon_rivers, siberian_traps, mistaken_point,
+    //    canadian_shield, red_beds_of_perm, amazon_rivers, siberian_traps, mistaken_point,
     //    temperate_woodland (no upkeep on and next to its habitat centers, in polar seas, on dry land,
     //    on rivers, by volcanoes and vents, on the deep seabed, in forests: UpkeepFree, Progression.Upkeep),
     //    amazon_rivers' actions on a turn begun on a river (StartMoves, ColonyGroup.BeginTurn),
@@ -53,7 +53,7 @@ namespace NaturalHistory.World
                             FedAfar = "serengeti", HalfUpkeep = "polar_night",
                             WinOver = "bone_wars", CoreUpkeepFree = "canadian_shield", HitAndRun = "opportunist",
                             EarlyLand = "borrowdale_tracks", EarlySky = "kupferschiefer", AmberPast = "baltic_amber",
-                            IceFortress = "ice_fortress", RedBeds = "red_beds_of_perm", AmazonRivers = "amazon_rivers",
+                            IceFortress = "ice_fortress", SouthernUpwelling = "southern_ocean_upwelling", RedBeds = "red_beds_of_perm", AmazonRivers = "amazon_rivers",
                             Radiation = "rhynie_chert", BurgessShale = "burgess_shale", RelictArk = "relict_ark",
                             WegenersMap = "wegeners_map", IapetusSuture = "iapetus_suture", Messinian = "messinian_crisis",
                             Lazarus = "lazarus_taxa", Interchange = "great_interchange", Survivors = "extinction_survivors", LongIsolation = "long_isolation",
@@ -133,9 +133,8 @@ namespace NaturalHistory.World
                 // Oceanian
                 // (island_radiation: IslandEvolving, EvolutionManager)
                 // Antarctic
-                case "southern_ocean_upwelling": return ByTemperature(e, Temperature(cell) < 10f, Temperature(cell) > 20f, s); // stronger in the cold, weaker in the warm
-                case IceFortress:            if (g.Layer == MapLayer.Sky || !PolarSea(cell)) return false; // (and no upkeep there: UpkeepFree)
-                                             e.guard += DefenseGuard(0.25f * s); return true;
+                case IceFortress:            return ByTemperature(e, Temperature(cell) < 10f, Temperature(cell) > 20f, s); // stronger in the cold, weaker in the warm
+                // (southern_ocean_upwelling: FreeShift, FedAtSea)
                 // (Laurentia: canadian_shield, UpkeepFree)
                 // Avalonia
                 case MistakenPoint:          if (!OnDeepSeabed(g, cell)) return false; // (and no upkeep there: UpkeepFree)
@@ -228,8 +227,7 @@ namespace NaturalHistory.World
         }
 
         // No EP upkeep for its groups on `cell` (where it stands, or a tile it might move to):
-        // canadian_shield on its habitat centers and the tiles next to them, ice_fortress in polar
-        // seas (not in the sky over them), red_beds_of_perm on dry land, amazon_rivers on rivers and
+        // canadian_shield on its habitat centers and the tiles next to them, red_beds_of_perm on dry land, amazon_rivers on rivers and
         // mammoth_steppe on tundra (on the ground), old_red_sandstone in lakes and on lakebeds,
         // siberian_traps on and next to volcanoes, geothermal fields and vents, mistaken_point on the
         // deep seabed, temperate_woodland in forests (on the ground)
@@ -238,7 +236,7 @@ namespace NaturalHistory.World
             var c = cell ?? g?.Cell;
             if (g?.Owner == null || c == null || c.Terrain == null) return false;
             if (Relict(g.Owner, g.Definition)) return true; // relict_ark: a species of an earlier period, anywhere
-            return (Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, c)) || (Has(g.Owner, IceFortress) && g.Layer != MapLayer.Sky && PolarSea(c))
+            return (Has(g.Owner, CoreUpkeepFree) && OnOwnCore(g.Owner, c))
                 || (Has(g.Owner, RedBeds) && !c.IsWater && Dry(c)) || (Has(g.Owner, AmazonRivers) && OnRiver(g, c))
                 || (Has(g.Owner, MammothSteppe) && OnTundra(g, c)) || (Has(g.Owner, OldRedSandstone) && InLake(g, c))
                 || (Has(g.Owner, SiberianTraps) && HotAround(c)) || (Has(g.Owner, MistakenPoint) && OnDeepSeabed(g, c))
@@ -267,7 +265,7 @@ namespace NaturalHistory.World
         private static bool InForest(ColonyGroup g, HexCell c) =>
             g.Layer == MapLayer.Surface && c.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle;
 
-        // warm_seaway, southern_ocean_upwelling: attack and defense TemperatureShare stronger where the
+        // warm_seaway, ice_fortress: attack and defense TemperatureShare stronger where the
         // tile's temperature suits the realm, as much weaker where it doesn't (nothing in between)
         private const float TemperatureShare = 0.5f;
         private static bool ByTemperature(TraitEffects e, bool suits, bool against, float s)
@@ -385,9 +383,6 @@ namespace NaturalHistory.World
         private static bool ShallowSeabed(HexCell cell) => cell.IsWater && cell.Under == UnderKind.Seabed;
         // as HexGrid judges dry country
         private static bool Dry(HexCell cell) => cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
-        // polar sea: below 5 °C (ClimateSystem.Classify's polar ocean and sea ice), or by an ice sheet
-        private static bool PolarSea(HexCell cell) =>
-            Salt(cell) && (Temperature(cell) < 5f || Neighbors(cell).Any(n => !n.IsWater && n.Terrain != null && n.Terrain.kind == TerrainKind.IceSheet));
         // `more` defense as less damage taken: the same as defense × (1 + more)
         private static float DefenseGuard(float more) => 1f - 1f / (1f + more);
         // volcanoes and geothermal fields on land, seamounts, vents and geothermal fields under the sea
@@ -727,6 +722,14 @@ namespace NaturalHistory.World
         public static float WorksFactor(Player player) => Has(player, DoubleWorks) ? 2f : 1f;
 
         // billabongs: on one of the player's habitat centers or a tile next to one, its animals are fed
+        // southern_ocean_upwelling: rising or sinking on a sea tile costs the group no action (SpeciesColonies.Shift)
+        public static bool FreeShift(ColonyGroup g) =>
+            g?.Owner != null && g.Cell != null && Salt(g.Cell) && Has(g.Owner, SouthernUpwelling);
+
+        // southern_ocean_upwelling: none of its owner's animals goes hungry on a sea tile (Diets.StarvingAt)
+        public static bool FedAtSea(ColonyGroup g, HexCell cell) =>
+            g?.Owner != null && cell != null && Salt(cell) && Has(g.Owner, SouthernUpwelling);
+
         public static bool FedNearCenter(ColonyGroup g) => FedNearCenter(g, g?.Cell);
 
         // ...on `cell` (a tile it might move to)

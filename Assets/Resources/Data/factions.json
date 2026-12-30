@@ -526,14 +526,14 @@
         {
           "id": "southern_ocean_upwelling",
           "name": "Southern Ocean Upwelling",
-          "description": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
+          "description": "On sea tiles: rising and sinking cost no action, and none of your animals goes hungry.",
           "early": true
         },
         {
           "id": "ice_fortress",
           "name": "Ice Fortress",
-          "description": "In polar seas (below 5 °C, or beside an ice sheet), not in the sky: no EP upkeep, 20% less damage taken.",
-          "early": false
+          "description": "On tiles below 10 °C: +50% attack and defense; above 20 °C: −50% attack and defense.",
+          "early": true
         },
         {
           "id": "polar_night",
