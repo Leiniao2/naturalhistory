@@ -384,7 +384,8 @@
       "attack": true,
       "fx": "smash",
       "type": "strike",
-      "splash": 0.25
+      "splash": 0.25,
+      "ability": "tool_use"
     },
     {
       "id": "army_raid",

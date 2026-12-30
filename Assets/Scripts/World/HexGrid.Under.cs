@@ -21,7 +21,8 @@ namespace NaturalHistory.World
         private const float CaveShare = 0.25f;   // of land
         private const float VolcanoShare = 0.03f; // of sea tiles
         private const float VentShare    = 0.02f; // of deep sea tiles
-        private const float TrenchShare  = 0.012f; // of deep sea tiles not already a volcano or vents
+        private const float TrenchesPerDeep = 0.003f; // trenches per deep sea tile (at least one where there is deep sea)
+        private const int   TrenchMinLength = 4, TrenchMaxLength = 10; // tiles
         private const float TunnelShare  = 0.3f;  // of land carved into tunnels (the rest that isn't cave is bedrock)
         private const float UnderWaterGrowth = 0.5f; // the layer below has this much more water than the surface (of the surface's water tiles)
 
@@ -138,15 +139,104 @@ namespace NaturalHistory.World
                 double roll = rng.NextDouble();
                 if (nearSeamount ? roll < 0.3 : roll < 0.006) cell.SetUnder(cell.Under, UnderFeature.Geothermal);
             }
-            // Hadal trenches: the very deepest slivers of the abyssal plain. Depth is continuous relief
-            // noise (not per-tile random), so ranking by it straight, rather than a separate noise
-            // field, already clusters the deepest cells into trench-like runs instead of scattering them.
-            var trenchable = new List<HexCell>();
-            foreach (var (cell, _) in deep) if (cell.UnderFeature == UnderFeature.None) trenchable.Add(cell);
-            trenchable.Sort((x, y) => y.Depth.CompareTo(x.Depth));
-            for (int i = 0; i < trenchable.Count * TrenchShare; i++) trenchable[i].SetUnder(trenchable[i].Under, UnderFeature.Trench);
+            CutTrenches(deep, rng);
             ComputeSeabedRelief(worldSeed);
             underDirty = true;
+        }
+
+        // Hadal trenches run like rivers through several tiles of deep sea: long, narrow, gently
+        // curving gashes that keep near the edge of the continental shelf, as real trenches follow
+        // the margin where one plate dives under another. Each starts on the deepest free tile near
+        // the shelf and grows both ways, straight on or turning 60 degrees, along the deepest free
+        // tiles that stay near the shelf, never touching another trench, a seamount or vents.
+        private void CutTrenches(List<(HexCell cell, float v)> deep, System.Random rng)
+        {
+            // steps from the shelf (any sea floor that isn't deep), over the deep sea only
+            var shelf = new Dictionary<HexCell, int>();
+            var queue = new Queue<HexCell>();
+            foreach (var (cell, _) in deep)
+                foreach (var n in GetNeighbors(cell))
+                    if (n.Terrain != null && n.IsWater && n.Under != UnderKind.DeepSeabed && !shelf.ContainsKey(cell)) { shelf[cell] = 1; queue.Enqueue(cell); }
+            while (queue.Count > 0)
+            {
+                var c = queue.Dequeue();
+                foreach (var n in GetNeighbors(c))
+                    if (n.Under == UnderKind.DeepSeabed && !shelf.ContainsKey(n)) { shelf[n] = shelf[c] + 1; queue.Enqueue(n); }
+            }
+            int Margin(HexCell c) => shelf.TryGetValue(c, out int d) ? d : 99;
+            bool Free(HexCell c) => c != null && c.Terrain != null && c.Under == UnderKind.DeepSeabed && c.UnderFeature == UnderFeature.None;
+            bool Clear(HexCell c, HexCell from) // free, and no other trench next to it but the tile it comes from
+            {
+                if (!Free(c)) return false;
+                foreach (var n in GetNeighbors(c)) if (n != from && n.UnderFeature == UnderFeature.Trench) return false;
+                return true;
+            }
+
+            var starts = new List<HexCell>();
+            foreach (var (cell, _) in deep) if (Free(cell) && Margin(cell) is >= 1 and <= 3) starts.Add(cell);
+            starts.Sort((a, b) => b.Depth.CompareTo(a.Depth));
+            int wanted = deep.Count == 0 ? 0 : Mathf.Max(1, Mathf.RoundToInt(deep.Count * TrenchesPerDeep)), made = 0, tiles = 0;
+            foreach (var start in starts)
+            {
+                if (made >= wanted) break;
+                if (!Clear(start, null)) continue;
+                int length = rng.Next(TrenchMinLength, TrenchMaxLength + 1);
+                // the first step: towards its deepest free neighbour near the shelf
+                var ring = EdgeNeighbors(start);
+                int first = -1;
+                for (int e = 0; e < 6; e++)
+                    if (Clear(ring[e], start) && Margin(ring[e]) <= 4 && (first < 0 || ring[e].Depth > ring[first].Depth)) first = e;
+                if (first < 0) continue;
+                var path = new List<HexCell> { start };
+                var claimed = new HashSet<HexCell> { start };
+                // grow one way, then the other, from the start
+                List<HexCell> Grow(int heading)
+                {
+                    var run = new List<HexCell>();
+                    var here = start;
+                    while (path.Count + run.Count < length)
+                    {
+                        var n = EdgeNeighbors(here);
+                        int best = -1; float bestScore = float.MinValue;
+                        foreach (int turn in new[] { 0, 1, -1 })
+                        {
+                            int e = (heading + turn + 6) % 6;
+                            var c = n[e];
+                            if (c == null || claimed.Contains(c) || !Clear(c, here) || Margin(c) > 4) continue;
+                            // and not beside a tile of this trench but the one it comes from (no loops, no bulges)
+                            bool touches = false;
+                            foreach (var m in GetNeighbors(c)) if (m != here && claimed.Contains(m)) touches = true;
+                            if (touches) continue;
+                            float score = c.Depth + (turn == 0 ? 0.08f : 0f) - 0.03f * Mathf.Abs(Margin(c) - 2) + 0.04f * (float)rng.NextDouble();
+                            if (score > bestScore) { bestScore = score; best = e; }
+                        }
+                        if (best < 0) break;
+                        here = n[best];
+                        heading = best;
+                        run.Add(here);
+                        claimed.Add(here);
+                    }
+                    return run;
+                }
+                var ahead = Grow(first);
+                var behind = Grow((first + 3) % 6);
+                behind.Reverse();
+                path.InsertRange(0, behind);
+                path.AddRange(ahead);
+                if (path.Count < TrenchMinLength) continue;
+                // the edges each tile crosses into the next
+                var edges = new int[path.Count];
+                for (int i = 0; i + 1 < path.Count; i++)
+                {
+                    var n = EdgeNeighbors(path[i]);
+                    for (int e = 0; e < 6; e++)
+                        if (n[e] == path[i + 1]) { edges[i] |= 1 << e; edges[i + 1] |= 1 << ((e + 3) % 6); }
+                }
+                for (int i = 0; i < path.Count; i++) path[i].SetTrench(edges[i]);
+                made++;
+                tiles += path.Count;
+            }
+            Debug.Log($"[HexGrid] CutTrenches — {made} trenches, {tiles} tiles");
         }
 
         // Winding tunnels through the bedrock: "worms" set out from the caves, the coast and earlier
@@ -454,7 +544,7 @@ namespace NaturalHistory.World
                     UnderFeature.Volcano => Track(MapFeatureMeshes.CreateVolcano(rng, cellSize, 0.5f + 0.3f * (float)rng.NextDouble(), underwater: true)),
                     UnderFeature.Vents   => Track(MapFeatureMeshes.CreateVents(rng, cellSize)),
                     UnderFeature.Geothermal => Track(MapFeatureMeshes.CreateShallowVents(rng, cellSize)),
-                    UnderFeature.Trench  => Track(MapFeatureMeshes.CreateTrench(rng, cellSize)),
+                    UnderFeature.Trench  => Track(MapFeatureMeshes.CreateTrench(rng, cellSize, cell.TrenchEdges)),
                     _ => plants.Under(rng, cell.Under,
                                       cell.UnderPlants.Count > 0 ? cell.UnderPlants[0] : null,
                                       cell.UnderPlants.Count > 1 ? cell.UnderPlants[1] : null,
@@ -466,7 +556,7 @@ namespace NaturalHistory.World
                 if (!Application.isPlaying) go.hideFlags = HideFlags.DontSave;
                 go.transform.SetParent(cell.transform, false);
                 go.transform.localPosition = Vector3.up * UnderSurface(cell); // on the seabed, below sea level
-                go.transform.localRotation = rock ? Quaternion.identity // sampled in map space: must not turn
+                go.transform.localRotation = rock || cell.UnderFeature == UnderFeature.Trench ? Quaternion.identity // sampled in map space / meets its neighbours edge to edge: must not turn
                                            : Quaternion.Euler(0f, 60f * rng.Next(6), 0f); // hex-filling: keep edges aligned
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
                 bool water = cell.Under is UnderKind.Seabed or UnderKind.Lakebed && cell.UnderFeature == UnderFeature.None;

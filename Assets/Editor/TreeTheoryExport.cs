@@ -112,7 +112,7 @@ namespace NaturalHistory.EditorTools
         // What it gives (UI/TreePanel.BonusText, brief), the flat stats before the era factor
         private static string Gives(TreeNodeDefinition node)
         {
-            var parts = TraitBonuses.EffectLines(node.effects, true);
+            var parts = TraitBonuses.EffectLines(node, true);
             var b = node.bonus;
             if (b != null)
             {

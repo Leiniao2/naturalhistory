@@ -97,6 +97,7 @@ namespace NaturalHistory.Data
         public TraitEffects effects;      // what else it does for them (World/TraitBonuses.Effects); most items have one
         public NaturalHistory.Progression.TreeTask task; // what the species has to do to acquire it (Progression/TreeTasks); null for the free roots
         public List<string> at;           // where its effects hold (TreeTasks.PlaceIs names: "River", "Desert"...): only for its groups on these tiles; none = everywhere
+        public List<string> when;         // and when (TraitBonuses.Conditions: "cold", "lowO2", "wounded"...): any one of them, on the group's tile; none = always
     }
 
     // What a Functions / Behaviors item does for its species' groups beyond flat stats
@@ -166,6 +167,17 @@ namespace NaturalHistory.Data
         public bool mountainClimb;    // a land animal can go onto mountains (their slopes, in the surface layer), no hardship there (ColonyGroup.ClimbsMountain, TerrainStress; himalaya)
         public bool counterHalf;      // half the damage back when it attacks (Combat)
         public bool counterQuarter;   // a quarter of the damage back when it attacks (Combat; armoured_fishes)
+        // for an item that holds only when or where (TreeNodeDefinition.when / at): the same as
+        // restoreAt / upkeepFreeAt, wherever its condition holds
+        public bool restore;          // resting a turn heals it to full (ColonyGroup.Stats)
+        public bool upkeepFree;       // no EP upkeep (Progression.Upkeep)
+        public bool freeDisengage;    // its first step away from a tile next to a foe takes no action (MoveRange)
+        public bool breedRange;       // its young can be put down up to two tiles away (EvolutionManager.ReproduceCells)
+        public bool poisonMemory;     // poisoned once by a species, never again by that one (SpeciesTraits.immuneTo; ColonyGroup.Poison)
+        public bool healBlockImmune;  // nothing stops it healing (ColonyGroup.StopHealing)
+        public bool newbornShield;    // its newborn groups take half the damage for their first NewbornTurns turns (Combat)
+        public bool unpalatable;      // looks like warning colours: AI players and wild animals that have learnt them leave it alone (Combat.Shunned)
+        public bool kinFeed;          // it doesn't go hungry while one of its player's groups of its species next to it finds food (Diets)
     }
 
     // A Functions / Behaviors item's stat bonus (tools/trees/bonuses.py): added to CombatStats

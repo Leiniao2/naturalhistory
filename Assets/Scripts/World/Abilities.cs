@@ -79,7 +79,8 @@ namespace NaturalHistory.World
                             BloodSquirt = "blood_squirt", Slime = "slime", Bioluminescence = "bioluminescence",
                             SiltCloud = "silt_cloud", Trap = "trap", PlacoidScales = "placoid_scales",
                             Phagocytosis = "phagocytosis", Toxicysts = "toxicysts", Encystment = "encystment",
-                            Flagellum = "flagellum", Contractile = "contractile", Climbing = "climbing";
+                            Flagellum = "flagellum", Contractile = "contractile", Climbing = "climbing",
+                            Aposematism = "aposematism", MimicryRing = "mimicry_ring";
 
         private static List<AbilityDefinition> all;
         private static readonly Dictionary<string, List<AbilityDefinition>> bySpecies = new();

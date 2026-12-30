@@ -80,7 +80,8 @@ namespace NaturalHistory.World
             if (host != null) return host; // a parasite goes for its biggest host there, in any layer
             return colonies.GroupsAt(cell)
                 .Where(g => g != null && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g) && !AnimalActions.Hidden(g) // not camouflaged (AnimalActions)
-                            && !Unseen(attacker, g)) // nor in protective colouring (an item's)
+                            && !Unseen(attacker, g) // nor in protective colouring (an item's)
+                            && !Shunned(attacker, g)) // nor unpalatable to an AI or wild attacker (an item's)
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
@@ -112,6 +113,45 @@ namespace NaturalHistory.World
             g != null && (Abilities.Has(g, Abilities.Echolocation) || Abilities.Has(g, Abilities.Electroreception));
         private static bool Unseen(ColonyGroup attacker, ColonyGroup g) =>
             Cloaked(g) && !SeesThrough(attacker) && !Touching(attacker, g) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
+
+        // Warning colours (Abilities.Aposematism, MimicryRing): an AI player's or wild species that
+        // has attacked an animal in them has learnt (SpeciesTraits.wary, Teach) and goes for none
+        // again, nor for their harmless mimics (TraitEffects.unpalatable: Batesian mimicry), though
+        // it sees them. The human's animals learn nothing: the player decides
+        public static bool Warns(ColonyGroup g) =>
+            g != null && (Abilities.Has(g, Abilities.Aposematism) || Abilities.Has(g, Abilities.MimicryRing));
+        private static bool Shunned(ColonyGroup attacker, ColonyGroup g) =>
+            (attacker.Owner == null || !attacker.Owner.IsHuman) && (Warns(g) || TraitBonuses.Effects(g).unpalatable) && Traits(attacker) is { wary: true };
+
+        // `attacker` went for `defender`: if it wears warning colours the attacker's species learns,
+        // and with a mimicry ring (one pattern shared by many poisonous species, so hunters learn it
+        // faster) so does every AI or wild species with a group on its tile or next to it
+        private static void Teach(ColonyGroup attacker, ColonyGroup defender, List<string> notes, string A)
+        {
+            if (!Warns(defender)) return;
+            if (Learn(attacker)) notes.Add(Loc.F("the {0} learnt to fear its warning colours", A));
+            if (!Abilities.Has(defender, Abilities.MimicryRing)) return;
+            var colonies = SpeciesColonies.Instance;
+            var grid = HexGrid.Instance;
+            if (colonies == null || grid == null || defender.Cell == null) return;
+            foreach (var t in new List<HexCell>(grid.GetNeighbors(defender.Cell)) { defender.Cell })
+                foreach (var other in colonies.GroupsAt(t))
+                    if (other != attacker && other != defender && Foes(other, defender)) Learn(other);
+        }
+        private static bool Learn(ColonyGroup g)
+        {
+            if (g?.Owner != null && g.Owner.IsHuman) return false;
+            var t = Traits(g);
+            if (t == null || t.wary) return false;
+            t.wary = true;
+            return true;
+        }
+        private static Evolution.SpeciesTraits Traits(ColonyGroup g) =>
+            g?.Definition == null || Evolution.EvolutionManager.Instance == null ? null
+            : Evolution.EvolutionManager.Instance.TraitsOf(g.Owner != null ? g.Owner.Index : Evolution.EvolutionManager.WildPlayer, g.Definition.id);
+
+        // A newborn group's share of the damage with TraitEffects.newbornShield (ColonyGroup.Newborn)
+        public const float NewbornGuard = 0.5f;
 
         // On the same tile or next to it, in the same sight (FogOfWar.SameSight): close enough to see through any colouring
         public static bool Touching(ColonyGroup a, ColonyGroup b) =>
@@ -308,6 +348,7 @@ namespace NaturalHistory.World
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
                 && TerritoryManager.Instance.OwnerOf(defender) == defender.Owner) guard *= 1f - shield.homeGuard;
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
+            if (shield.newbornShield && defender.Newborn) guard *= NewbornGuard;
             f.dealt = defender.Loss(dealt * guard, false); // no floor: protection has no cap
 
             if (f.dealt >= defender.Hp) return f; // no counterattack from the dead
@@ -428,6 +469,7 @@ namespace NaturalHistory.World
                 && TerritoryManager.Instance.OwnerOf(defender) == defender.Owner)
             { guard *= 1f - shield.homeGuard; notes.Add(Loc.F("the {0} defended its home ground", D)); }
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
+            if (shield.newbornShield && defender.Newborn) { guard *= NewbornGuard; notes.Add(Loc.F("the young {0} was shielded", D)); }
             dealt = defender.Loss(dealt * guard); // no floor: protection has no cap
 
             float hpBefore = defender.Hp;
@@ -452,11 +494,12 @@ namespace NaturalHistory.World
             if (Abilities.Has(attacker, Abilities.Trample)) Trample(attacker, defender, dealt, notes);
 
             // touching the defender: what that costs the attacker, whether or not the defender survives
-            if (!predation && Abilities.Has(defender, Abilities.Poisonous)) Poison(attacker, A, notes);
+            if (!predation && Abilities.Has(defender, Abilities.Poisonous)) Poison(attacker, A, notes, defender);
             else if (Bioworks.Spicules(defender)) Poison(attacker, A, notes); // a sponge reef's spicules
             if (AnimalActions.Repel(defender, attacker) is string repelled) notes.Add(repelled); // bitter blood, slime (AnimalActions)
             if (Abilities.Has(defender, Abilities.ChemicalSpray) && Takes(attacker, "acid", notes))
             { attacker.StopHealing(); notes.Add(Loc.F("the {0} was sprayed with a foul chemical: it can't heal next turn", A)); }
+            Teach(attacker, defender, notes, A); // warning colours
             TypedAbilities.Touch(defender, attacker, notes, D, A); // stinging cells, venomous spines, itching hairs, a flash... (abilities.json)
 
             if (defender.Hp <= 0f && RealmAbilities.WinsOver(attacker, defender))
@@ -480,9 +523,9 @@ namespace NaturalHistory.World
             T(defender, "defend", attacker);
             if (defender.Hp < 0.25f * defender.MaxHp) T(defender, "close_call", attacker); // a close call
             int heldBefore = defender.HeldTurns, poisonBefore = defender.PoisonTurns, noHealBefore = defender.NoHealTurns;
-            if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes);
-            else if (Abilities.Has(attacker, Abilities.StingingCells)) Poison(defender, D, notes);
-            if (Abilities.Has(attacker, Abilities.Disease) && Takes(defender, "poison", notes)) { defender.Poison(); notes.Add(Loc.F("the {0} is infected", D)); }
+            if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes, attacker);
+            else if (Abilities.Has(attacker, Abilities.StingingCells)) Poison(defender, D, notes, attacker);
+            if (Abilities.Has(attacker, Abilities.Disease) && Takes(defender, "poison", notes)) { defender.Poison(attacker); notes.Add(Loc.F("the {0} is infected", D)); }
             if (Abilities.Has(attacker, Abilities.ElectricShock)) { if (Takes(defender, "electric", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is stunned: half its actions next turn", D)); } }
             else if (Abilities.Has(attacker, Abilities.StickyWeb)) { if (Takes(defender, "entangle", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is caught in the web: half its actions next turn", D)); } }
             else if (Abilities.Has(attacker, Abilities.Constriction)) { if (Takes(defender, "entangle", notes)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils: half its actions next turn", D)); } }
@@ -533,9 +576,9 @@ namespace NaturalHistory.World
 
         // Spiny, rolled-up or shelled prey can't be eaten in one go: it is fought instead. A crushing
         // bite gets through. Items can make it unswallowable too (TraitEffects.swallowImmune: spines,
-        // quills, warning colours...). A herd or school with a friend next to it can't be singled out.
+        // quills...), and nothing swallows an animal in warning colours. A herd or school with a friend next to it can't be singled out.
         private static bool Unswallowable(ColonyGroup g, bool crush) =>
-            TraitBonuses.Effects(g).swallowImmune || AnimalActions.Unswallowable(g) ||
+            TraitBonuses.Effects(g).swallowImmune || AnimalActions.Unswallowable(g) || Warns(g) ||
             (!crush && (Abilities.Has(g, Abilities.RollUp) || Abilities.Has(g, Abilities.ShellRetreat))) ||
             ((Abilities.Has(g, Abilities.Herding) || Abilities.Has(g, Abilities.Schooling)) && FriendNear(g, g.Cell, null));
 
@@ -544,10 +587,10 @@ namespace NaturalHistory.World
             Abilities.Has(defender, Abilities.Spines) || Abilities.Has(defender, Abilities.PlacoidScales) ? 2f : 1f;
 
         // Venom or a poisonous bite: a fifth of the victim's HP when the turn ends
-        private static void Poison(ColonyGroup g, string name, List<string> notes)
+        private static void Poison(ColonyGroup g, string name, List<string> notes, ColonyGroup from = null)
         {
             if (!Takes(g, "poison", notes)) return;
-            g.Poison();
+            if (!g.Poison(from)) return; // its immune memory knows this one
             notes.Add(Loc.F("the {0} is poisoned", name));
         }
 

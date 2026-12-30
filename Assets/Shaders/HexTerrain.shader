@@ -220,6 +220,19 @@ Shader "NaturalHistory/HexTerrain"
                 return rock * lerp(0.7, 1.0, saturate((worldPos.y - 0.02) / 0.1));
             }
 
+            // The tile's colour (_Color) multiplies the rock after CliffRock, so on its own it would still
+            // cut from one tile's tint to the next along the shared edge even though the rock texture
+            // blends. This ratio makes that multiplier lean toward the neighbour's colour (_EdgeTint)
+            // by the same weights CliffRock uses, so the product is the blend of both tiles' colours.
+            half3 CliffTintRatio(int e1, int e2, half cw1, half cw2)
+            {
+                half a1 = saturate(_CliffEdgeTint[e1].a) * cw1 * step(0.5, _EdgeTint[e1].a);
+                half a2 = saturate(_CliffEdgeTint[e2].a) * cw2 * step(0.5, _EdgeTint[e2].a);
+                half3 own = max(_Color.rgb, 0.01);
+                half3 mixed = (own + _EdgeTint[e1].rgb * a1 + _EdgeTint[e2].rgb * a2) / (1.0 + a1 + a2);
+                return mixed / own;
+            }
+
             half4 frag(Varyings i) : SV_Target
             {
                 float3 n   = normalize(i.normalWS);
@@ -319,11 +332,11 @@ Shader "NaturalHistory/HexTerrain"
                     // the ground texture, projected from above, streaked down them as stretched polygons.
                     // The rock is projected from the side, as on the walls; gentle slopes keep the ground.
                     half steepRock = _Land * (1.0 - smoothstep(0.55, 0.8, n.y));
-                    if (steepRock > 0.001) albedo = lerp(albedo, CliffRock(i.positionWS, p, float3(n.x, 0, n.z), e1, e2, prox1, prox2), steepRock);
+                    if (steepRock > 0.001) albedo = lerp(albedo, CliffRock(i.positionWS, p, float3(n.x, 0, n.z), e1, e2, prox1, prox2) * lerp(1.0, CliffTintRatio(e1, e2, prox1, prox2), _Land), steepRock);
                 }
                 else
                 {
-                    albedo = lerp(albedo * (1.0 - _SideDarken), CliffRock(i.positionWS, p, n, e1, e2, prox1, prox2), _Land);
+                    albedo = lerp(albedo * (1.0 - _SideDarken), CliffRock(i.positionWS, p, n, e1, e2, prox1, prox2) * CliffTintRatio(e1, e2, prox1, prox2), _Land);
                 }
                 albedo *= _Color.rgb;
 

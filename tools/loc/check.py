@@ -31,7 +31,9 @@ LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z'\-]*(?:[\s,]+[A-Za-z][A-Za-z'\-]*){2,}"
 ENGLISH = re.compile(r"\b(the|of|and|is|are|with|from|in|to|its|was|for|on|by|an)\b", re.I)
 # data files the game loads but never shows through Loc (realms.json: the realms players pick are
 # factions.json; intro_subtitles.json holds its own text per language, UI/IntroVideo.cs)
-HIDDEN = {'realms.json', 'intro_subtitles.json'}
+# not shown through Loc: period_narration.json carries its own ten languages; the plant notes
+# and defense descriptions are evidence for the tools
+HIDDEN = {'realms.json', 'intro_subtitles.json', 'period_narration.json', 'plant_defenses.json', 'plant_toxins.json'}
 
 
 def load_table(lang):

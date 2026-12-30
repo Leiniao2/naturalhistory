@@ -211,7 +211,11 @@ namespace NaturalHistory.World
         static void AddCliff(List<Vector3> verts, List<Vector2> uvs, List<int> tris, Vector3[] rim, int e, Vector3[] dirs,
                              float tileRadius, System.Func<Vector3, float, Vector2> uv, float floor = 0f, int tileSeed = 0)
         {
-            const int cols = 18; // finer columns: smaller facets read as rougher, less blocky rock
+            // A land cliff (its foot on a lower tile's top, `floor` > 0) is cut finer and tamer than a sea cliff:
+            // many narrow columns, small headlands and a relief capped by the tile's size, so its edge
+            // winds in small irregular steps instead of a few big triangles
+            bool land = floor > 0f;
+            int cols = land ? 60 : 18; // finer columns: smaller facets read as rougher, less blocky rock
             var a = rim[2 * e]; var m = rim[2 * e + 1]; var c = rim[(2 * e + 2) % 12];
             var outward = (dirs[e] + dirs[(e + 1) % 6]).normalized;
             var rng = new System.Random(tileSeed * 104729 + e * 7919 + Mathf.RoundToInt(a.y * 1e4f) * 31 + Mathf.RoundToInt(c.y * 1e4f) * 17 + Mathf.RoundToInt(m.y * 1e4f));
@@ -223,6 +227,7 @@ namespace NaturalHistory.World
             // Plan: one or two headlands along the edge, nothing at the corners
             float c1 = R(0.2f, 0.45f), c2 = R(0.55f, 0.8f), w1 = R(0.1f, 0.2f), w2 = R(0.1f, 0.2f);
             float h1 = R(0.03f, 0.15f) * tileRadius, h2 = rng.NextDouble() < 0.6 ? R(0.02f, 0.11f) * tileRadius : 0f;
+            if (land) { h1 *= 0.3f; h2 *= 0.3f; }
             // A sub-1 exponent here would rise almost vertically right next to a corner (Arch(t)
             // behaves like t there, and t^0.7 shoots up far faster than t does), reading as one
             // oversized flat triangular spike jutting out next to every tile corner; >1 instead
@@ -278,13 +283,16 @@ namespace NaturalHistory.World
                     float f = rows[r].f;
                     // (`floor`: the foot stands on the lower tile's top rather than at the waterline)
                     float rise = top.y - floor;
+                    float amp  = land ? Mathf.Min(rise, 0.3f * tileRadius) : rise; // what the relief scales with
                     float y = floor + (heightsAt[r] >= 0f ? Mathf.Min(heightsAt[r], rise * 0.3f) : rise * f);
                     if (r == 0)
                     {
                         // The clifftop cap keeps the plan bulge exactly, with no extra relief, so it
                         // still closes flush against the tile's own flat top with no sliver gaps
                         y -= 0.15f * plan; // headland caps dip slightly seaward
-                        grid[k, 0] = new Vector3(top.x, Mathf.Max(floor, y), top.z) + outward * plan;
+                        // (a land cliff's top edge also winds in small, fine wiggles)
+                        float wind = land ? taper * 0.03f * tileRadius * (Mathf.PerlinNoise(noiseSeed * 1.7f + t * 40f, noiseSeed * 0.6f) - 0.5f) * 2f : 0f;
+                        grid[k, 0] = new Vector3(top.x, Mathf.Max(floor, y), top.z) + outward * (plan + wind);
                         continue;
                     }
                     // Real rock relief — dents and bumps across the face and down it, coarse enough
@@ -292,9 +300,10 @@ namespace NaturalHistory.World
                     // jitter), tapering to nothing at the hex corners so the wall still meets its
                     // neighbours there. A third, finer octave breaks up the two broad ones with
                     // small, irregular crumbling instead of every facet following one smooth wave.
-                    float relief = 0.22f * rise * (Mathf.PerlinNoise(noiseSeed + t * 3.2f, noiseSeed * 3f + f * 4f) - 0.5f)
-                                 + 0.10f * rise * (Mathf.PerlinNoise(noiseSeed * 2.6f + t * 8f, f * 9f) - 0.5f)
-                                 + 0.045f * rise * (Mathf.PerlinNoise(noiseSeed * 4.1f + t * 17f, noiseSeed * 1.3f + f * 19f) - 0.5f);
+                    float relief = 0.22f * amp * (Mathf.PerlinNoise(noiseSeed + t * 3.2f, noiseSeed * 3f + f * 4f) - 0.5f)
+                                 + 0.10f * amp * (Mathf.PerlinNoise(noiseSeed * 2.6f + t * 8f, f * 9f) - 0.5f)
+                                 + 0.045f * amp * (Mathf.PerlinNoise(noiseSeed * 4.1f + t * 17f, noiseSeed * 1.3f + f * 19f) - 0.5f)
+                                 + (land ? 0.05f * amp * (Mathf.PerlinNoise(noiseSeed * 5.3f + t * 45f, noiseSeed * 2.1f + f * 40f) - 0.5f) : 0f);
                     if (heightsAt[r] < 0f) y += taper * relief * 0.4f;
                     // The variant's extra width is a flat flare added on top of the headland shape,
                     // never a multiplier on it — multiplying `plan` itself let a headland peak and a

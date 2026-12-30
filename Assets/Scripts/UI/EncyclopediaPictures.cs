@@ -163,7 +163,7 @@ namespace NaturalHistory.UI
                 UnderFeature.Volcano    => new List<Mesh> { Tile(Seabed), MapFeatureMeshes.CreateVolcano(rng, 1f, 0.65f, null, VolcanoForm.Strato, true) },
                 UnderFeature.Vents      => new List<Mesh> { Tile(DeepSeabed), MapFeatureMeshes.CreateVents(rng, 1f) },
                 UnderFeature.Geothermal => new List<Mesh> { Tile(Seabed), MapFeatureMeshes.CreateShallowVents(rng, 1f) },
-                UnderFeature.Trench     => new List<Mesh> { Tile(DeepSeabed), MapFeatureMeshes.CreateTrench(rng, 1f) },
+                UnderFeature.Trench     => new List<Mesh> { Tile(DeepSeabed), MapFeatureMeshes.CreateTrench(rng, 1f, 1 << 0 | 1 << 3) }, // running straight through
                 _ => null,
             };
         });

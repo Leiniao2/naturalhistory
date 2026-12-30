@@ -73,6 +73,57 @@
    "type": "toxic"
   },
   {
+   "id": "aposematism",
+   "name": "Warning colours",
+   "description": "Bright colours that advertise poison: no hunter swallows it whole, and an AI player's or wild species that has attacked one animal in warning colours never goes for one again, nor for their harmless mimics.",
+   "unlockFunctions": [
+    "warning_colours"
+   ],
+   "unlockBehaviors": [],
+   "groups": [],
+   "species": [
+    "phyllobates_terribilis",
+    "micrurus_fulvius",
+    "salamandra_salamandra",
+    "seven_spot_ladybird",
+    "glaucus_atlanticus",
+    "vespa_mandarinia"
+   ],
+   "type": "toxic"
+  },
+  {
+   "id": "mimicry_ring",
+   "name": "Mimicry ring",
+   "description": "Wears the one warning pattern many poisonous species share, so hunters learn it faster: it counts as warning colours, and when anything attacks it, every AI player's and wild species with a group on its tile or next to it learns to leave warning colours alone too.",
+   "unlockFunctions": [
+    "mullerian_mimicry"
+   ],
+   "unlockBehaviors": [],
+   "groups": [],
+   "species": [
+    "monarch_butterfly",
+    "bombus_terrestris",
+    "apis_mellifera"
+   ],
+   "type": "toxic"
+  },
+  {
+   "id": "tool_use",
+   "name": "Tool use",
+   "description": "Uses stones and rocks as tools: it can break into armour with the special action Shell smash.",
+   "unlockFunctions": [],
+   "unlockBehaviors": [
+    "tool_use"
+   ],
+   "groups": [],
+   "species": [
+    "pan_troglodytes",
+    "enhydra_lutris",
+    "gypaetus_barbatus"
+   ],
+   "type": "strike"
+  },
+  {
    "id": "electric_shock",
    "name": "Electric shock",
    "description": "Its attacks are electric shocks: a group it hits and doesn't kill is stunned and has half its actions next turn.",
@@ -547,7 +598,8 @@
    "unlockBehaviors": [
     "group_vigilance",
     "alarm_calls",
-    "sentinels"
+    "sentinels",
+    "referential_calls"
    ],
    "groups": [
     "Great ape",
@@ -725,9 +777,13 @@
    "unlockFunctions": [
     "hibernation_node",
     "torpor",
-    "aestivation"
+    "aestivation",
+    "diapause"
    ],
-   "unlockBehaviors": [],
+   "unlockBehaviors": [
+    "winter_dens",
+    "mucus_cocoon"
+   ],
    "gene": "hibernation",
    "minGene": 0.5,
    "groups": [

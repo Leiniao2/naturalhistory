@@ -43849,6 +43849,10 @@
    "v": "空中：{0}"
   },
   {
+   "k": "on your bat roosts: {0}",
+   "v": "自分のコウモリのねぐらの上：{0}"
+  },
+  {
    "k": "below 5 °C: {0}",
    "v": "平均 5 °C 未満の地：{0}"
   },
@@ -48061,8 +48065,8 @@
    "v": "殻のある動物、丸まった動物、膨らんだ動物は丸呑みされない。ただし噛み砕きならそれでも丸呑みにできる。とげとサメの楯鱗は動物の反撃を2倍にする。"
   },
   {
-   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
-   "v": "擬態は3種類ある：隠蔽擬態は動物を小枝や石に見せかけ、ベイツ型擬態とミュラー型擬態の動物は警告色をまとう：丸呑みされない。"
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; a Batesian mimic only looks poisonous, yet hunters that have learnt warning colours leave it alone; Müllerian mimics share one warning pattern, so hunters learn it faster.",
+   "v": "擬態には三種類ある：隠蔽擬態は動物を小枝や石に見せる。ベイツ型擬態は毒があるように見えるだけだが、警告色を覚えた狩り手は手を出さない。ミュラー型擬態は一つの警告模様を共有し、狩り手はより早く学ぶ。"
   },
   {
    "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
@@ -48811,6 +48815,538 @@
   {
    "k": "Ocean trenches are long, narrow gashes in the sea floor where one tectonic plate is forced down under another, reaching far deeper than the abyssal plain around them: the Mariana Trench's Challenger Deep, the deepest point in any ocean, lies nearly 11,000 m down, where the pressure is over a thousand times that at the surface. No sunlight reaches that far, and food is scarce, drifting down from above or carried in by submarine landslides, yet amphipods, sea cucumbers and even fish such as the Mariana snailfish survive there, built to withstand the crushing dark.",
    "v": "海溝は、一方のプレートがもう一方の下に沈み込むことでできる、海底の細長く深い裂け目で、周囲の深海平原よりもはるかに深い。マリアナ海溝のチャレンジャー海淵は海洋で最も深い地点で、水深はおよそ11,000メートルに達し、水圧は海面の千倍を超える。そこまで日光は届かず、食物も乏しく、上層から沈んでくる有機物や海底地滑りによって運ばれるものに頼るしかないが、端脚類やナマコ、さらにはマリアナスネイルフィッシュのような魚も、暗闇と水圧に耐えるすべを身につけてそこで生きている。"
+  },
+  {
+   "k": "When oxygen is high",
+   "v": "酸素が多いとき"
+  },
+  {
+   "k": "When oxygen is low",
+   "v": "酸素が少ないとき"
+  },
+  {
+   "k": "When it's hot",
+   "v": "暑いとき"
+  },
+  {
+   "k": "When it's cold",
+   "v": "寒いとき"
+  },
+  {
+   "k": "When it's humid",
+   "v": "湿気が多いとき"
+  },
+  {
+   "k": "When it's dry",
+   "v": "乾燥しているとき"
+  },
+  {
+   "k": "When under half its HP",
+   "v": "HPが半分未満のとき"
+  },
+  {
+   "k": "When hungry",
+   "v": "飢えているとき"
+  },
+  {
+   "k": "When poisoned",
+   "v": "毒を受けているとき"
+  },
+  {
+   "k": "Next to another of your groups",
+   "v": "自分の別の群れの隣にいるとき"
+  },
+  {
+   "k": "With none of your groups next to it",
+   "v": "隣に自分の群れがいないとき"
+  },
+  {
+   "k": "In water",
+   "v": "水中では"
+  },
+  {
+   "k": "In your territory",
+   "v": "自分の縄張りでは"
+  },
+  {
+   "k": "+{0} action at the start of the turn",
+   "v": "ターン開始時に行動 +{0}"
+  },
+  {
+   "k": "+{0} actions at the start of the turn",
+   "v": "ターン開始時に行動 +{0}"
+  },
+  {
+   "k": "Resting a turn heals it to full",
+   "v": "1ターン休むとHPが全快する"
+  },
+  {
+   "k": "No EP upkeep",
+   "v": "EP 維持費がかからない"
+  },
+  {
+   "k": "Stepping away from a foe next to it takes no action",
+   "v": "隣の敵から離れる一歩は行動を使わない"
+  },
+  {
+   "k": "Its young can be put down up to two tiles away",
+   "v": "子は2マス先まで置ける"
+  },
+  {
+   "k": "Poisoned once by a species, immune to it after",
+   "v": "一度毒された種の毒は効かなくなる"
+  },
+  {
+   "k": "Once a species has poisoned it, that species' poison never takes hold of it again",
+   "v": "一度ある種に毒されると、その種の毒は二度と効かない"
+  },
+  {
+   "k": "Nothing stops it healing",
+   "v": "回復を妨げられない"
+  },
+  {
+   "k": "Its newborn groups take half the damage for {0} turns",
+   "v": "生まれた群れは{0}ターンの間ダメージ半減"
+  },
+  {
+   "k": "AI players and wild animals don't attack it",
+   "v": "AIプレイヤーと野生動物は攻撃してこない"
+  },
+  {
+   "k": "Doesn't go hungry while a group of its species next to it finds food",
+   "v": "隣の同種の群れが食べ物を見つければ飢えない"
+  },
+  {
+   "k": "the young {0} was shielded",
+   "v": "幼い{0}は守られた"
+  },
+  {
+   "k": "Can rise into the sky, but without wings it loses all its HP if it ends a turn there",
+   "v": "空に上がれるが、翼がなければ空でターンを終えるとHPをすべて失う"
+  },
+  {
+   "k": "Swimming",
+   "v": "泳ぎ"
+  },
+  {
+   "k": "Diving",
+   "v": "潜水"
+  },
+  {
+   "k": "Paddling out over shallow seas and lakes (bears, deer, rodents, frogs, lizards).",
+   "v": "浅い海や湖へ泳ぎ出る（クマ、シカ、齧歯類、カエル、トカゲ）。"
+  },
+  {
+   "k": "Can swim out onto the shallow sea along the coast and onto lakes, unharmed",
+   "v": "沿岸の浅い海や湖へ泳ぎ出ても傷つかない"
+  },
+  {
+   "k": "Can dive to the bed of shallow water, but loses all its HP if it ends a turn there",
+   "v": "浅い水の底まで潜れるが、そこでターンを終えるとHPをすべて失う"
+  },
+  {
+   "k": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
+   "v": "息を止めて浅い水の底まで潜る（カワウソ、カワセミ、カバ、ペンギン）。"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "周りの水に強い電流を流す：同じマスと、同じ層の隣接マスにいる他勢力の動物すべてが通常の一撃を受け、気絶する（次のターン行動半減）。とどめは刺さない。電流は当たった相手の隣の敵にも跳び、通常の一撃の4分の1を与える。"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
+   "v": "隣の動物に焼けるような化学物質を吹きかける：通常の一撃を与え、次のターン行動半減。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "空から翼をたたみ、真下か2マス先までの地上または水面の動物に急降下する：通常の一撃、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
+   "v": "大きなハサミを猛烈な速さで閉じ、つぶれる泡が衝撃波を放つ：隣の動物は通常の一撃を受け、気絶する（次のターン行動半減）。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "尻から煮えたぎる化学物質を隣の動物に噴射する：その場からの通常の一撃、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "浜に乗り上げたり、氷の上に波をかぶせたりして、水に隣接する陸のマスから獲物をさらう：通常の一撃、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "装甲を割る：ラッコは胸の上の石で貝を割り、ヒゲワシは骨やリクガメを高所から岩に落とす。隣の動物に通常の一撃、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+  },
+  {
+   "k": "(an ambush: 25% more)",
+   "v": "（待ち伏せ：ダメージ +25%）"
+  },
+  {
+   "k": "It has no wings to stay up: it must come down again before the turn ends, or it loses all its HP.",
+   "v": "翼がないので空にとどまれない：ターンが終わる前に降りないとHPをすべて失う。"
+  },
+  {
+   "k": "Only for a dive: it must be back on the surface before the turn ends, or it drowns and loses all its HP.",
+   "v": "潜るだけ：ターンが終わる前に水面へ戻らないと溺れてHPをすべて失う。"
+  },
+  {
+   "k": "{0} of {1} steps from a protist to Homo sapiens",
+   "v": "原生生物からホモ・サピエンスまで {1} 段階中 {0} 段階"
+  },
+  {
+   "k": "{0}/{1} steps",
+   "v": "{0}/{1} 段階"
+  },
+  {
+   "k": "Layer by layer",
+   "v": "一層ずつ"
+  },
+  {
+   "k": "{0} of its tiles seen",
+   "v": "そのマスを {0} 個見た"
+  },
+  {
+   "k": "an ambush: 25% more damage",
+   "v": "待ち伏せ：ダメージ +25%"
+  },
+  {
+   "k": "Your {0} was left up in the sky and lost",
+   "v": "あなたの{0}は空に取り残されて失われた"
+  },
+  {
+   "k": "Your {0} was left on the bed of the water and drowned",
+   "v": "あなたの{0}は水の底に残されて溺れた"
+  },
+  {
+   "k": " (it spilled over onto {0}: {1}% damage)",
+   "v": "（{0}にも及んだ：{1}% のダメージ）"
+  },
+  {
+   "k": " (it arced on to {0}: {1}% damage)",
+   "v": "（{0}へ電流が跳んだ：{1}% のダメージ）"
+  },
+  {
+   "k": "Siberian Traps eruptions trigger the Permian–Triassic extinction (~252 Ma), the Great Dying: ~81-96% of marine species and ~70% of land vertebrates lost; wildfires, acid rain, ocean anoxia and acidification follow",
+   "v": "シベリア・トラップの噴火がペルム紀末の大量絶滅「大絶滅」を引き起こす（約252 Ma）：海洋生物種の約81〜96%、陸上脊椎動物の約70%が消滅。続いて山火事、酸性雨、海洋の無酸素化と酸性化が起こる"
+  },
+  {
+   "k": "Cenomanian-Turonian Oceanic Anoxic Event 2 (~94 Ma): submarine volcanism and ocean anoxia; ichthyosaurs vanish and pterosaur diversity falls",
+   "v": "セノマニアン–チューロニアン海洋無酸素事変2（約94 Ma）：海底火山活動と海洋の無酸素化。魚竜が姿を消し、翼竜の多様性が低下"
+  },
+  {
+   "k": "Ambush hunters wait, often hidden or camouflaged, and strike when prey comes within reach, spending little energy between meals. The strategy is very old: Cambrian priapulid worms such as Ottoia lived in burrows and are thought to have seized passing animals with a spiny proboscis that could be turned inside out. Modern ambushers include anglerfish, stonefish, spearing mantis shrimps, trapdoor spiders, crocodiles and many snakes, which rely on camouflage, patience and an extremely fast strike. Velvet worms hunt the same way but immobilise prey at range, firing twin jets of sticky slime from papillae beside the head.",
+   "v": "待ち伏せ型の捕食者は、しばしば身を隠したり擬態したりして待ち、獲物が射程に入ると襲いかかる。食事と食事の間にはほとんどエネルギーを使わない。この戦略は非常に古く、カンブリア紀の鰓曳動物オットイアなどは巣穴に住み、裏返しにできるとげだらけの吻で通りかかる動物を捕らえていたと考えられている。現生の待ち伏せ型にはアンコウ、オニダルマオコゼ、突き刺し型のシャコ、トタテグモ、ワニ、多くのヘビがあり、擬態と忍耐、そしてきわめて素早い一撃に頼っている。カギムシも同じように狩るが、頭の脇の乳頭突起から粘液を2本噴射し、離れた獲物の動きを封じる。"
+  },
+  {
+   "k": "A few insects grow fungi as crops, feeding them plant material and eating the fungus that grows. Attine ants began farming fungi in South America roughly 55 to 60 million years ago, in the Paleogene, and leafcutter ants such as Atta now cut fresh leaves to feed vast gardens tended by millions of workers. Macrotermitine termites in Africa and Asia grow Termitomyces fungi inside their mounds, and ambrosia beetles farm fungi in tunnels bored into wood. These partnerships are forms of agriculture far older than human farming. Many fungus-farming ants also carry Streptomyces bacteria on their bodies that make antibiotics to keep weedy moulds out of the garden.",
+   "v": "ごく一部の昆虫は菌類を作物として育て、植物材料を与えて、生えた菌を食べる。ハキリアリ族のアリは古第三紀にあたるおよそ5500万〜6000万年前に南アメリカで菌の栽培を始め、現在ではアッタ属などのハキリアリが新鮮な葉を切り取り、数百万の働きアリが世話をする巨大な菌園の餌にしている。アフリカとアジアのキノコシロアリはアリ塚の中でシロアリタケを育て、アンブロシア甲虫は木材に掘ったトンネルで菌を栽培する。これらの共生関係は人間の農業よりはるかに古い農耕の形である。菌を育てるアリの多くは体にストレプトマイセス属の細菌も付けており、この細菌がつくる抗生物質が、雑草のようなカビを菌園から締め出す。"
+  },
+  {
+   "k": "Autotomy is the deliberate shedding of a body part to escape a predator, usually along a built-in breakage plane that limits damage and bleeding. Lizards drop their tails, which keep wriggling to hold the attacker's attention, while crabs, spiders and harvestmen shed legs, sea cucumbers eject their own gut and respiratory trees through the anus to entangle a predator and then regrow them, a stalked crinoid can snap free of its stem to swim away, and sea stars and brittle stars cast off arms, often regrowing them later. Fossil crinoids and brittle stars with regenerating arms are known from the Palaeozoic, and early Permian reptiles such as Captorhinus already had breakage planes in their tail vertebrae.",
+   "v": "自切とは、捕食者から逃れるために体の一部を自ら切り離すことで、通常は損傷と出血を抑える生まれつきの切断面に沿って行われる。トカゲは尾を切り、切れた尾は動き続けて攻撃者の注意を引きつける。カニ、クモ、ザトウムシは脚を切り離し、ナマコは自分の腸と呼吸樹を肛門から放り出して捕食者に絡ませ、のちに再生する。柄のあるウミユリは柄から自らを切り離して泳ぎ去ることができ、ヒトデやクモヒトデは腕を切り離し、多くの場合あとで再生する。腕を再生中のウミユリやクモヒトデの化石は古生代から知られ、カプトリヌスなどペルム紀前期の爬虫類はすでに尾椎に切断面をもっていた。"
+  },
+  {
+   "k": "The startle escape, known in fish as the C-start, is a reflexive lunge away from a sudden threat. It is triggered by a pair of giant nerve cells in the hindbrain, the Mauthner cells, which fire within a few thousandths of a second and bend the body into a C shape before it springs away. Mauthner cells occur in lampreys as well as in bony fishes and tadpoles, suggesting the circuit is very old among vertebrates. Crayfish have a comparable system, using giant nerve fibres to flip their tail and shoot backwards, and squid jet away using giant axons. Scallops escape the same way without a tail at all, clapping their two shell valves together to jet water out and swim in short hops.",
+   "v": "驚愕逃避は魚類ではCスタートと呼ばれ、突然の脅威から反射的に飛びのく動きである。これは後脳にある一対の巨大な神経細胞、マウトナー細胞によって引き起こされる。この細胞は数千分の一秒のうちに発火して体をC字形に曲げ、続いて体は跳ねるように離れる。マウトナー細胞はヤツメウナギにも硬骨魚やオタマジャクシにもあり、この回路が脊椎動物の間で非常に古いことを示唆している。ザリガニも似た仕組みをもち、巨大神経線維を使って尾を打ち後方へ飛び退き、イカは巨大軸索を使って噴射で逃げる。ホタテガイは尾がまったくないのに同じやり方で逃げる。2枚の殻をぱたんと閉じて水を噴き出し、短く跳ねるように泳ぐ。"
+  },
+  {
+   "k": "In many social insects workers are divided into castes whose bodies are shaped for different tasks. Termite soldiers carry huge jaws or, in nasute termites, a snout that squirts sticky glue, while leafcutter ant colonies have tiny gardeners, mid-sized leaf cutters and big-headed soldiers. Caste is usually set by food and rearing rather than by genes: honeybee larvae fed royal jelly become queens. Cretaceous amber from Myanmar preserves termite soldiers and workers about 100 million years old. A leafcutter colony's smallest workers, the minims, tend the fungus garden itself and even ride on carried leaf fragments to fend off parasitic flies.",
+   "v": "多くの社会性昆虫では、ワーカーが異なる仕事に合った体つきのカーストに分かれている。シロアリの兵隊は巨大な大あごを持ち、テングシロアリの兵隊は粘液を噴き出す「鼻」を持つ。ハキリアリのコロニーには、小さな菌園係、中型の葉の切り手、頭の大きな兵隊アリがいる。カーストは多くの場合、遺伝子ではなく食べ物や育てられ方で決まり、ローヤルゼリーを与えられたミツバチの幼虫は女王になる。ミャンマーの約1億年前の白亜紀の琥珀には、シロアリの兵隊とワーカーが保存されている。ハキリアリのコロニーで最も小さなワーカーであるミニムは菌園そのものの世話をし、運ばれていく葉片に乗って寄生バエを追い払うことさえある。"
+  },
+  {
+   "k": "Most land animals can swim without learning how, and swimming let them cross rivers, reach islands and escape what hunted them on land. Mammals paddle with the same alternating strokes they walk with, head held up: dogs, deer, rodents and big cats all do, moose swim across lakes to feed on water plants, and elephants breathe through their raised trunks like a snorkel. A polar bear fitted with a tracking collar swam 687 km in nine days across open water. Frogs swim with a froglike breaststroke, kicking both webbed hind feet together and gliding between kicks, while lizards and snakes throw their whole body into waves, like a fish. Even so a land animal tires far from shore: it stays in the shallows along the coast and across lakes and cannot cross the open ocean.",
+   "v": "陸の動物の多くは習わなくても泳ぐことができ、泳ぐことで川を渡り、島にたどり着き、陸上で自分を狩るものから逃れてきた。哺乳類は歩くときと同じ交互の動きで、頭を上げて水をかく。イヌもシカも齧歯類も大型のネコ科もそうして泳ぎ、ヘラジカは水草を食べに湖を泳いで渡り、ゾウは持ち上げた鼻をシュノーケルのようにして呼吸する。追跡用の首輪をつけたホッキョクグマが、開けた水域を9日間で687キロメートル泳いだ記録がある。カエルは水かきのある両後ろ足をそろえて蹴り、蹴る合間に滑るように進む、まさにかえる泳ぎで泳ぎ、トカゲやヘビは魚のように全身を波打たせる。それでも陸の動物は岸から遠く離れると疲れ果てる。海岸沿いや湖の浅い水域にとどまり、外洋を渡ることはできない。"
+  },
+  {
+   "k": "Some air-breathers went further than swimming and learned to go under for a while. Kingfishers plunge from a perch to seize a fish and are back in the air within seconds; dippers walk along stream beds underwater; hippos and tapirs do not swim at all in deep water but walk along the bottom, holding their breath for minutes; marine iguanas of the Galapagos dive to graze algae off the rocks and haul out again to warm up. The one thing they cannot do is stay: they breathe air, so every dive ends at the surface, and an animal held down drowns. Spinosaurus, with its dense bones, may have been a diver too.",
+   "v": "空気を呼吸する動物の中には、泳ぐだけでなく、しばらく水に潜ることを覚えたものもいる。カワセミは止まり木から飛び込んで魚をつかみ、数秒で空中に戻る。カワガラスは水中で川底を歩く。カバやバクは深い水ではまったく泳がず、何分も息を止めて水底を歩く。ガラパゴスのウミイグアナは潜って岩の藻を食み、また陸に上がって体を温める。ただひとつできないのは、水中にとどまることだ。空気を呼吸するので、どの潜水も水面で終わり、押さえつけられた動物は溺れる。骨の密なスピノサウルスも潜水者だったのかもしれない。"
+  },
+  {
+   "k": "In a nerve net the neurons are linked in a loose mesh spread through the body wall, with no brain or central cord, so a signal started at one point spreads outwards in every direction. Cnidarians such as jellyfish, sea anemones and hydras work this way, and comb jellies have a similar net that may have evolved separately. It is thought to be among the oldest kinds of nervous system, probably present in the first animals of the Ediacaran, and it is enough for slow, whole-body responses such as a polyp pulling in its tentacles. Sponges and the flat, few-celled Trichoplax have no neurons at all but still coordinate body-wide contractions with calcium waves and immune-like cells thought to be related to the ones neurons evolved from.",
+   "v": "散在神経系（神経網）では、ニューロンが体壁の中にゆるい網目状に広がっており、脳も中枢の神経索もないため、ある一点で生じた信号は四方八方へ広がっていく。クラゲ、イソギンチャク、ヒドラなどの刺胞動物がこの仕組みをもち、クシクラゲにも似た神経網があるが、これは独立に進化した可能性がある。最も古いタイプの神経系の一つと考えられ、おそらくエディアカラ紀の最初の動物にすでに存在した。ポリプが触手を引っ込めるような、ゆっくりとした全身の反応にはこれで十分である。海綿動物や、平たく細胞の種類も少ないトリコプラックスにはニューロンがまったくないが、それでもカルシウムの波と免疫細胞に似た細胞によって全身の収縮を協調させている。これらの細胞は、ニューロンの起源となった細胞と近縁だと考えられている。"
+  },
+  {
+   "k": "Cephalisation is the evolution of a head: eyes, smell and touch receptors and the nerve cells that read them crowd together at the end of the body that meets the world first. It goes hand in hand with bilateral symmetry and moving forward, and even a flatworm has paired eyespots over a small brain-like cluster of neurons. Brains are preserved in some Cambrian fossils, such as the arthropod Fuxianhuia from the Chengjiang beds of China, and the trend reaches its height in insects, octopuses and vertebrates. Acoel worms show an earlier step: instead of a true brain they have a thickened nerve ring near the front end, with no paired ganglia yet.",
+   "v": "頭化とは頭部の進化のことで、眼、嗅覚や触覚の受容器、そしてそれを読み取る神経細胞が、体の中で最初に外界と出会う端に集まっていく。これは左右相称性と前進運動に深く結びついており、プラナリアのような扁形動物でさえ、脳に似た小さな神経細胞の塊の上に一対の眼点をもつ。カンブリア紀の化石には脳が保存されたものもあり、中国・澄江動物群の節足動物フーシェンフイアがその例である。この傾向は昆虫、タコ、脊椎動物で頂点に達する。無腸動物はそれより前の段階を示している。本当の脳の代わりに前端近くに太くなった神経環があるだけで、対になった神経節はまだない。"
+  },
+  {
+   "k": "A ganglion is a knot of nerve cell bodies, and in segmented animals the nerve cord swells into a pair of them in each segment, so that much of the work of walking, swimming or breathing is handled close to the muscles involved. This is why a headless cockroach can still stand and kick, and why a leech's chain of segmental ganglia keeps its body rippling. Molluscs also use large ganglia, and those of the sea hare Aplysia were used to work out the cellular basis of memory. Crabs have taken the fusion further than most arthropods, concentrating their ganglia into two dense masses, one above and one below the gullet, that function much like a small brain.",
+   "v": "神経節とは神経細胞体の集まりで、体節をもつ動物では神経索が各体節で一対の神経節へとふくらみ、歩行や遊泳、呼吸の仕事の多くが関係する筋肉のすぐ近くで処理される。そのため頭を失ったゴキブリでも立ち上がって脚を蹴り出すことができ、ヒルは体節ごとの神経節の連なりによって体を波打たせ続ける。軟体動物も大きな神経節を使っており、アメフラシの神経節は記憶の細胞レベルの仕組みを解明するのに用いられた。カニは多くの節足動物よりも融合を推し進め、神経節を食道の上と下の2つの密な塊にまとめている。これは小さな脳のように働く。"
+  },
+  {
+   "k": "Gills are thin, folded or feathery outgrowths that offer a large surface to the water, with blood flowing just beneath it. Water holds far less oxygen than air, so the best gills pump blood against the direction of the water flow, letting fish extract a large share of the oxygen passing by. Gills evolved independently in many groups: molluscs carry comb-like ctenidia in the mantle cavity, crustaceans tuck them under the carapace, polychaete worms bear them along the body, and the axolotl keeps the feathery external gills of a larval salamander all its life, and Cambrian lobopodians such as Microdictyon carried pairs of gill-bearing lobes along their walking legs, among the earliest gills of all.",
+   "v": "鰓は薄く折りたたまれた、あるいは羽毛状の突起で、水に広い面を差し出し、そのすぐ下を血液が流れている。水には空気よりはるかに少ない酸素しか含まれていないので、最もすぐれた鰓は水の流れと逆向きに血液を流し、魚は通り過ぎる酸素の大きな割合を取り込むことができる。鰓は多くのグループで独立に進化した。軟体動物は外套腔に櫛状の櫛鰓をもち、甲殻類は甲羅の下に鰓をしまい、多毛類は体に沿って鰓を並べ、アホロートルはサンショウウオの幼生の羽毛状の外鰓を一生もち続ける。ミクロディクティオンなどカンブリア紀の葉足動物は、歩脚に沿って鰓のある葉状突起を対で備えており、これはあらゆる鰓の中でも最も古いものの一つである。"
+  },
+  {
+   "k": "Lungs began as an outpocketing of the gut in early bony fish, letting them gulp air when warm, stagnant water ran short of oxygen. Living lungfish still rely on them: the African species can survive the drying of their pools for months, sealed in a cocoon of mucus within the mud, and bichirs, gars and bowfins also breathe air. The coelacanth keeps only a small fat-filled remnant. Lungs were well established by the Devonian, when lobe-finned fish such as Tiktaalik began to explore the shallows and the first tetrapods followed them onto land. In most fish with lungs they sit ventrally, below the gut, like the swim bladder they are related to; in tetrapods they moved to a dorsal position, behind the heart, better suited to breathing air on land.",
+   "v": "肺はもともと初期の硬骨魚の消化管から突き出た袋で、温かくよどんだ水の酸素が足りなくなったときに空気を飲み込めるようにした。現生の肺魚はいまも肺に頼っており、アフリカの種は泥の中で粘液の繭に包まって、池が干上がっても何か月も生き延びる。ポリプテルス、ガー、アミアも空気を呼吸する。シーラカンスには脂肪の詰まった小さな名残しかない。肺はデボン紀にはすっかり確立しており、そのころティクターリクのような肉鰭類が浅瀬を探り始め、最初の四肢動物がそのあとを追って陸に上がった。肺をもつ魚の多くでは、肺は近縁の鰾と同じく腹側、消化管の下にある。四肢動物では肺が背側、心臓の後ろへ移り、陸で空気を呼吸するのにより適した位置になった。"
+  },
+  {
+   "k": "In most ray-finned fish the ancestral lung became a gas-filled float, the swim bladder, letting a fish hover at a chosen depth without effort. In carp and salmon it stays connected to the gut by a duct and is filled by gulping air, while in perch-like fish it is sealed and inflated by a gas gland fed by a countercurrent network of capillaries. Croakers and toadfish drum on it to make sound, and in carp and catfish small bones link it to the inner ear to improve hearing. Sharks lack one and rely on an oily liver instead. The open, duct-connected kind (physostomous) is the ancestral form; the closed kind (physoclistous), refilled by gas secreted from the blood, evolved later and lets a fish adjust buoyancy without surfacing to gulp air.",
+   "v": "大半の条鰭類では、祖先の肺がガスの詰まった浮き袋、すなわち鰾（うきぶくろ）になり、魚は労力をかけずに好きな深さにとどまれるようになった。コイやサケでは鰾は管で消化管とつながったままで、空気を飲み込んで満たすが、スズキの仲間では鰾は閉じていて、毛細血管の対向流網から血液を受けるガス腺によってふくらませる。ニベやガマアンコウは鰾を打ち鳴らして音を出し、コイやナマズでは小さな骨が鰾と内耳をつないで聴覚を高めている。サメには鰾がなく、代わりに油の多い肝臓に頼っている。管でつながった開いたタイプ（有管鰾）が祖先型で、血液から分泌されるガスで満たされる閉じたタイプ（無管鰾）はのちに進化し、魚が水面に出て空気を飲まなくても浮力を調節できるようにした。"
+  },
+  {
+   "k": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton. Larvaceans take the mucus sheet further, secreting a whole gelatinous \"house\" around themselves that filters food from the current and is abandoned, clogged, every few hours.",
+   "v": "濾過食者は、粘液の網や触手、くし状の構造でできたふるいで、水中の小さな粒子をこし取る。ホヤやナメクジウオは内柱と呼ばれる溝が作る粘液のシートで餌を捕らえるが、この内柱は脊椎動物では甲状腺になった。一方、ニシンやウバザメのような魚は鰓耙でプランクトンをこし取る。濾過食は非常に古く、ラディオドンタ類のタミシオカリスのように、カンブリア紀の動物の中にはすでにプランクトンをすくい取る目の細かい摂食肢を持つものがいた。オタマボヤ類は粘液のシートをさらに発展させ、体のまわりにゼラチン質の「ハウス」を丸ごと分泌する。ハウスは水流から餌をこし取り、詰まると数時間ごとに捨てられる。"
+  },
+  {
+   "k": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water. Birds, descended from a secondary-palate-bearing archosaur lineage, reopened the gap between the nasal passage and the mouth, trading the advantage away for a lighter skull.",
+   "v": "二次口蓋は鼻の通り道と口を隔てる骨の棚で、口が食べ物でいっぱいのときでも空気が喉へ流れるようにする。これにより哺乳類は食物をよくかむことができ、子は乳を吸いながら同時に呼吸できる。単弓類の中で段階的に発達し、ペルム紀のテロケファルス類では部分的な棚が、三畳紀のトリナクソドンなどのキノドン類ではほぼ完全な骨の口蓋が見られる。ワニ類は独自に二次口蓋を進化させており、開いた顎が水中にあるときでも鼻孔から呼吸するのに役立っている。二次口蓋をもつ主竜類の系統から生まれた鳥類は、鼻の通り道と口の間のすき間を再び開き、その利点を手放す代わりに軽い頭骨を手に入れた。"
+  },
+  {
+   "k": "Uric acid is a nitrogen waste that barely dissolves in water, so it can be excreted as a white paste or dry pellets with very little loss of water. Birds, lizards, snakes, insects and land snails all rely on it; the white part of a bird dropping is mostly uric acid, and great deposits of seabird guano were once mined as fertiliser. It is especially useful inside a shelled egg, where waste cannot be flushed away and is stored safely as crystals. It probably became important among early reptiles in the Carboniferous and Permian, as their lives moved onto ever drier land. Synapsids took a different path, excreting more soluble urea and bearing live young earlier in development instead of sealing waste inside a shelled egg.",
+   "v": "尿酸は水にほとんど溶けない窒素老廃物なので、白いペーストや乾いた粒として、水をほとんど失わずに排出できる。鳥類、トカゲ、ヘビ、昆虫、陸生の巻貝はみなこれに頼っている。鳥の糞の白い部分は主に尿酸であり、海鳥のグアノの巨大な堆積はかつて肥料として採掘された。殻のある卵の中では特に役立ち、老廃物を洗い流せない卵の中で結晶として安全に蓄えられる。尿酸はおそらく石炭紀とペルム紀の初期の爬虫類で、暮らしがますます乾いた陸地へ移るにつれて重要になった。単弓類は別の道をたどり、より水に溶けやすい尿素を排出し、老廃物を殻のある卵に封じ込める代わりに、発生のより早い段階で子を産むようになった。"
+  },
+  {
+   "k": "Kangaroo rats of the North American deserts can live their whole lives without drinking. Their kidneys, with exceptionally long loops of Henle, make urine several times more concentrated than human urine, and they obtain nearly all their water from breaking down the dry seeds they eat, while cool nasal passages recapture moisture from each breath and they shelter in humid burrows by day. The physiologist Knut Schmidt-Nielsen showed how they manage in the 1950s. Gerbils, jerboas and Australian hopping mice have similar kidneys, which probably evolved as deserts spread during the Neogene. Camels manage the same trick at a much larger size, tolerating dehydration that would kill most mammals and then rehydrating in minutes by drinking tens of litres at once.",
+   "v": "北アメリカの砂漠にすむカンガルーネズミは、一生水を飲まずに暮らすことができる。並外れて長いヘンレループを持つ腎臓はヒトの尿の数倍も濃い尿をつくり、水分のほぼすべては食べた乾いた種子を分解するときに得られる。冷えた鼻の通り道は吐く息ごとに水分を取り戻し、日中は湿った巣穴に身を潜める。生理学者クヌート・シュミット＝ニールセンが1950年代に、その仕組みを明らかにした。スナネズミ、トビネズミ、オーストラリアのホッピングマウスも同様の腎臓を持ち、これはおそらく新第三紀に砂漠が広がるなかで進化した。ラクダははるかに大きな体で同じ芸当をやってのける。ほとんどの哺乳類なら死んでしまうほどの脱水に耐え、そのあと一度に数十リットルの水を飲んで数分で水分を取り戻す。"
+  },
+  {
+   "k": "Brown fat owes its colour to dense mitochondria that carry a special protein, UCP1, which lets protons leak back across the inner membrane so that food energy is released as heat instead of being stored. This non-shivering heat warms newborn mammals, including human babies, and rewarms hibernators such as ground squirrels and bats when they wake. Heat-making UCP1 appears to be a feature of placental mammals, probably arising near their Cretaceous origin; pigs lost it and keep warm by other means. Bergmann's rule describes a cruder, whole-body version of the same problem: populations of a species tend to run larger and rounder in cold climates, since a bigger body has less surface area per unit of volume to lose heat from.",
+   "v": "褐色脂肪の色は、密集したミトコンドリアによるものだ。そのミトコンドリアはUCP1という特別なタンパク質をもち、陽子を内膜の内側へ漏れ戻させることで、食物のエネルギーを蓄えずに熱として放出する。この震えによらない熱産生は、人間の赤ちゃんを含む生まれたばかりの哺乳類を温め、ジリスやコウモリのような冬眠動物が目覚めるときに体を再び温める。熱を生むUCP1は有胎盤類の特徴とみられ、おそらく白亜紀のその起源の頃に生じた。ブタはこれを失い、別の方法で体を温めている。ベルクマンの法則は、同じ問題をもっと大まかに体全体で捉えたものだ。同じ種でも寒い気候の個体群ほど大きく丸くなる傾向がある。体が大きいほど、体積あたりの熱を失う表面積が小さくなるからである。"
+  },
+  {
+   "k": "A tail fin enlarges the surface at the end of the body so that each sideways sweep pushes more water backwards. Ordovician jawless fish such as Arandaspis and Sacabambaspis already had one, though they were clumsy swimmers. Sharks and sturgeons have an uneven, heterocercal tail with the spine running into the upper lobe, which also gives lift; most bony fish have an evenly forked homocercal tail, and fast swimmers such as tuna a stiff crescent. Ichthyosaurs evolved a fish-like tail anew, while whales beat horizontal flukes up and down. Pufferfish and their kin reversed the trend, fusing tail vertebrae into a stiff, reduced fin and swimming instead by rippling the dorsal and anal fins, trading speed for manoeuvrability.",
+   "v": "尾びれは体の末端の表面積を広げ、左右に振るたびにより多くの水を後ろへ押し出せるようにする。アランダスピスやサカバンバスピスなどオルドビス紀の無顎類はすでに尾びれをもっていたが、泳ぎは不器用だった。サメやチョウザメの尾は上下が不均等な異尾で、脊柱が上葉に入り込み、揚力も生む。ほとんどの硬骨魚は上下が均等に分かれた正尾をもち、マグロのような高速遊泳者は硬い三日月形の尾をもつ。魚竜は魚のような尾を新たに進化させ、クジラは水平な尾びれを上下に打つ。フグとその仲間はこの流れを逆行し、尾椎を癒合させて硬く小さな尾びれにし、代わりに背びれと尻びれを波打たせて泳ぐ。速さと引き換えに小回りを得たのである。"
+  },
+  {
+   "k": "Reptile scales are folds of the epidermis hardened with keratin proteins, including a family found only in reptiles and birds, so they form a dry, tough, waterproof coat that frees the animal from damp places. Unlike fish scales they contain no bone and are not shed singly: snakes slough the whole outer layer in one piece, lizards in flakes. They appeared with the first reptiles of the Carboniferous such as Hylonomus, and survive today on the legs and feet of birds. Geckos turned the same scales into millions of branching setae that grip surfaces by van der Waals force alone, snakes' belly scales have a microscopic friction that grips better moving forward than back, and pangolins thickened theirs with extra keratin into overlapping plates, the only mammal to do so.",
+   "v": "爬虫類のうろこは表皮のひだがケラチンタンパク質で硬くなったもので、その中には爬虫類と鳥類だけにある仲間も含まれる。そのため乾いて丈夫で水を通さない覆いとなり、動物を湿った場所から解放した。魚のうろことは違って骨を含まず、一枚ずつはがれることもない。ヘビは外層を一枚まるごと脱ぎ、トカゲは薄片ではがす。ヒロノムスなど石炭紀の最初の爬虫類とともに現れ、今も鳥の脚や足に残っている。ヤモリは同じうろこを何百万本もの枝分かれした剛毛に変え、ファンデルワールス力だけで表面に張りつく。ヘビの腹のうろこには微細な摩擦構造があり、後ろより前に進むときによく引っかかる。センザンコウは余分なケラチンでうろこを厚くし、重なり合う板にした。そうした哺乳類はほかにいない。"
+  },
+  {
+   "k": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals. Land mammals in dry country store fat the same way but concentrated in one place instead of spread under the skin: a camel's hump and a fat-tailed dwarf lemur's tail both work as fat reservoirs that leave the rest of the body slim for losing heat.",
+   "v": "脂皮はコラーゲン繊維が織り込まれた厚い脂肪の層で、クジラ、アザラシ、セイウチ、海牛類の皮膚のすぐ下にある。水中では毛皮よりはるかによく断熱し、体をなめらかな流線形に整え、浮力を加え、ザトウクジラが繁殖のために回遊するときのような長い絶食の間のエネルギー貯蔵にもなる。北極のホッキョククジラの脂皮は厚さ約50センチにもなる。哺乳類が海へ戻るなかで、古第三紀のクジラ類で、のちにアザラシで進化した。乾燥地帯の陸生哺乳類も同じように脂肪を蓄えるが、皮下に広げるのではなく1か所に集める。ラクダのこぶやフトオコビトキツネザルの尾はどちらも脂肪の貯蔵庫で、体のほかの部分を細いままにして熱を逃がしやすくしている。"
+  },
+  {
+   "k": "In whales and sirenians the nostrils migrated back over millions of years to sit on top of the skull, so a breath takes only an instant at the surface before diving again. Toothed whales went further, turning the airway into a sound-making organ: a sperm whale's single external opening is a left nostril used only for breathing, while the right nasal passage, closed off inside the head, drives the clicks it hunts by through fatty tissues in its forehead.",
+   "v": "クジラ類と海牛類では、鼻孔が何百万年もかけて後ろへ移動し、頭骨のてっぺんに位置するようになった。そのため水面での息継ぎは一瞬で済み、すぐにまた潜れる。ハクジラ類はさらに進んで、気道を音を出す器官に変えた。マッコウクジラのただ一つの外鼻孔は呼吸だけに使う左の鼻孔で、頭の中で閉ざされた右の鼻道が、狩りに使うクリック音を生み出し、額の脂肪組織を通して送り出す。"
+  },
+  {
+   "k": "Flippers evolved independently at least half a dozen times as land mammals and reptiles returned to the sea: whale and sirenian forelimbs became paddles while the hindlimbs shrank away, seals and sea lions kept all four as flippers, and plesiosaurs and sea turtles turned their limbs into long, stiff hydrofoils beaten up and down or rowed like oars. A plesiosaur's four flippers let it fly through the water on its forelimbs alone, using the hindlimbs only to steer.",
+   "v": "陸の哺乳類や爬虫類が海に戻るなかで、ひれ足は少なくとも6回独立に進化した。クジラ類と海牛類の前肢はパドルになり、後肢は縮んで消えた。アザラシやアシカは四肢すべてをひれ足として残し、首長竜やウミガメは四肢を長く硬い水中翼に変え、上下に打ったりオールのようにこいだりした。首長竜は4枚のひれ足をもちながら、前肢だけで水中を飛ぶように進み、後肢は舵取りにだけ使うことができた。"
+  },
+  {
+   "k": "Baleen whales lost their teeth and grew hundreds of keratin plates instead, each frayed at the inner edge into a mat of bristles that traps small animals as the whale forces a mouthful of water back out past them. A right whale swims slowly with its mouth agape, skimming plankton continuously, while a humpback lunges open-mouthed into a shoal and its throat pleats balloon out to take in a volume of water bigger than its own body.",
+   "v": "ヒゲクジラ類は歯を失い、代わりに何百枚ものケラチンの板を生やした。板の内側の縁はほつれて剛毛のマットになっており、口いっぱいの水を板の間から押し出すときに小さな動物を捕らえる。セミクジラは口を大きく開けてゆっくり泳ぎ、絶えずプランクトンをすくい取る。一方ザトウクジラは口を開けたまま群れに突進し、喉のひだを風船のようにふくらませて、自分の体より大きな量の水を取り込む。"
+  },
+  {
+   "k": "Echinoderms move, grip and often feed with a water vascular system: a ring canal around the mouth sends branches down each arm to thousands of tube feet, each a small hydraulic piston worked by squeezing a muscular bulb. A sea star can wrap dozens of tube feet around a mussel's two shells and pull steadily until the mussel's muscle tires, while a sea urchin uses the same system to right itself if flipped over and to pass food along grooves towards its mouth.",
+   "v": "棘皮動物は水管系を使って動き、つかまり、しばしば餌も食べる。口を囲む環状水管が各腕に枝を送り、何千本もの管足につながる。管足の一本一本は、筋肉質の瓶嚢を絞って動かす小さな油圧ピストンだ。ヒトデは何十本もの管足でイガイの2枚の殻を包み込み、貝の筋肉が疲れるまでじわじわと引っ張り続ける。ウニは同じ仕組みを使って、ひっくり返されたときに体を起こし、溝に沿って餌を口へ送る。"
+  },
+  {
+   "k": "Habitual bipedalism carries real costs for its balance in exchange for freeing the hands: an S-shaped spine centres the weight of the head over the hips, the pelvis widens and the foot grows an arch to spread the shock of each stride. Theropod dinosaurs and their bird descendants walked this way on strong hind legs with a long counterbalancing tail or, in birds, a short one, while early hominins traded a climbing ape's long arms for a stiffened lower back and straightened knees, at the price of a narrower birth canal and a lifetime risk of back and hip strain.",
+   "v": "習慣的な二足歩行は、手を自由にする代わりにバランスの面で大きな代償を払う。S字形の背骨が頭の重さを腰の真上に置き、骨盤は広がり、足には土踏まずができて一歩ごとの衝撃を分散する。獣脚類の恐竜とその子孫である鳥類は、たくましい後ろ脚でこのように歩き、長い尾で、鳥類では短い尾で釣り合いをとった。初期のヒト族は、木登りをする類人猿の長い腕を手放して、こわばった腰と伸びた膝を得たが、その代償は狭い産道と、生涯にわたる腰や股関節の痛みの危険だった。"
+  },
+  {
+   "k": "A hoof is an overgrown toenail wrapped around the toe's tip, giving a hard, wear-resistant surface for running on open ground at the cost of fine manipulation. Odd-toed ungulates such as horses carry their weight on a single enlarged third toe, while even-toed ungulates such as deer and camels bear it on two toes of equal size; both lineages lost or shrank their other digits as they moved from browsing in forests onto the open plains of the Cenozoic.",
+   "v": "蹄は指先を包むように伸びすぎた爪で、細かな作業をする能力と引き換えに、開けた地面を走るための硬く摩耗に強い面となる。ウマなどの奇蹄類は大きくなった1本の第3指で体重を支え、シカやラクダなどの偶蹄類は同じ大きさの2本の指で支える。どちらの系統も、森で木の葉を食べる暮らしから新生代の開けた平原へ移るにつれて、ほかの指を失うか小さくした。"
+  },
+  {
+   "k": "Tusks are teeth, usually incisors or canines, that grow continuously and project past the closed mouth: an elephant's are enlarged upper incisors that keep growing throughout its life, a walrus's are canines used to haul its bulk onto ice and probe the seabed for molluscs, and a wild boar's curved lower canines are kept sharp by constant wear against the upper ones. In many species only, or mostly, one sex grows large tusks, and they double as a visible sign of strength in contests over mates.",
+   "v": "牙は歯、たいていは切歯か犬歯で、伸び続けて閉じた口の外へ突き出る。ゾウの牙は一生伸び続ける大きくなった上の切歯で、セイウチの牙は巨体を氷の上に引き上げたり、海底で貝類を探ったりするのに使う犬歯だ。イノシシの曲がった下の犬歯は、上の犬歯と絶えずこすれ合うことで鋭く保たれる。多くの種では、大きな牙が生えるのは一方の性だけか主に一方の性で、牙は配偶者をめぐる争いで目に見える力の印にもなる。"
+  },
+  {
+   "k": "A cat's claws are normally held retracted by elastic ligaments and only extended by tendon-pulling muscles when needed, which keeps the points from being worn down by everyday walking, unlike a dog's claws, which stay out and blunt with use. Most cats, including Smilodon and other sabretooths, could fully retract their claws this way; cheetahs are the exception among living cats, keeping theirs permanently extended for extra grip at speed.",
+   "v": "ネコの爪はふだん弾性のある靱帯によって引っ込められており、必要なときだけ腱を引く筋肉で出される。そのため爪の先が日々の歩行ですり減らない。イヌの爪は出たままで、使ううちに丸くなるのとは対照的だ。スミロドンなどの剣歯虎を含む大半のネコ科は、このように爪を完全に引っ込めることができた。現生のネコ科ではチーターが例外で、高速で走るときのグリップを増すため、爪を常に出したままにしている。"
+  },
+  {
+   "k": "Climbs or descends a sheer cliff (on the coast or between high and low land) or a waterfall that stops every other animal afoot, either way up; fliers pass them anyway, and a glider manages the same drop, but only going down.",
+   "v": "他の歩く動物をすべて阻む切り立った崖（海岸の崖、または高地と低地の間の崖）や滝を、上りでも下りでも越えられる。飛ぶ動物はもともと越えられ、滑空する動物も同じ落差を越えられるが、下りだけ。"
+  },
+  {
+   "k": "End of the Marinoan 'snowball Earth' glaciation (~635 Ma); cap carbonates cover the seafloor",
+   "v": "マリノアン「スノーボールアース」氷河期の終わり（約635 Ma）。キャップカーボネートが海底を覆う"
+  },
+  {
+   "k": "Gaskiers glaciation (~580 Ma), a short ice age",
+   "v": "ガスキエス氷期（約580 Ma）、短い氷河時代"
+  },
+  {
+   "k": "Avalon explosion (~575 Ma): fronds like Charnia appear in the deep sea",
+   "v": "アバロン爆発（約575 Ma）：カルニアのような葉状生物が深海に現れる"
+  },
+  {
+   "k": "Dickinsonia, Kimberella and Spriggina live and graze on microbial mats in the White Sea assemblage (~560–550 Ma)",
+   "v": "白海生物群（約560〜550 Ma）で、ディッキンソニア、キンベレラ、スプリッギナが微生物マットの上で暮らし、それを食む"
+  },
+  {
+   "k": "Cloudina builds the first shelly reefs; the first burrows appear",
+   "v": "クラウディナが最初の殻をもつ礁をつくる。最初の巣穴が現れる"
+  },
+  {
+   "k": "Shuram carbon-isotope excursion; oxygen rises in the oceans",
+   "v": "シュラム炭素同位体変動。海洋の酸素が増える"
+  },
+  {
+   "k": "End-Ediacaran extinction as the Cambrian begins",
+   "v": "カンブリア紀の始まりとともにエディアカラ紀末の絶滅が起こる"
+  },
+  {
+   "k": "On small islands (12 tiles or fewer), evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
+   "v": "小さな島（12 マス以下）では、進化に EP がかからず、種の生活様式に関係なくそこで機能や行動を獲得できる。"
+  },
+  {
+   "k": "A special action (ink, a shock and the like) takes no action and doesn't end its move either, and its splash damage is doubled - but each group manages only one a turn.",
+   "v": "特殊行動（墨、電撃など）は行動を消費せず、移動も終わらせない。さらに巻き添えダメージが2倍になる。ただし、各群れが使えるのは1ターンに1回だけ。"
+  },
+  {
+   "k": "On vents, seamounts, geothermal fields and volcanoes, or next to one: evolving costs no EP, and a species may acquire a Function or Behavior there regardless of how it lives.",
+   "v": "熱水噴出孔・海山・地熱地帯・火山の上またはその隣で：進化に EP がかからず、種の生活様式に関係なくそこで機能や行動を獲得できる。"
+  },
+  {
+   "k": "In salt water, reproducing costs no EP, and a group heals 25% of its max HP when it wipes out a foe.",
+   "v": "塩水では、繁殖に EP がかからず、敵を全滅させた群れは最大 HP の 25% を回復する。"
+  },
+  {
+   "k": "A habitat center founded on a small island (12 tiles or fewer) claims the whole of it at once, and animals there cost no EP upkeep.",
+   "v": "小さな島（12 マス以下）に築いた生息地の中心は、ただちに島全体を領有し、そこにいる動物は EP の維持費がかからない。"
+  },
+  {
+   "k": "In salt water next to land: no EP upkeep, attack +25%.",
+   "v": "陸に接する塩水：EP 維持費なし、攻撃 +25%。"
+  },
+  {
+   "k": "In forests: vision +1, and a group that starts its turn there has 2 more actions.",
+   "v": "森：視界 +1、そこでターンを始めた群れは行動が 2 回増える。"
+  },
+  {
+   "k": "A lookout over the land round it: a new patch of the map is yours",
+   "v": "周囲の土地を見渡す見晴らし場：地図の新たな一画があなたのものになる"
+  },
+  {
+   "k": "A yardang is a streamlined ridge the wind has carved from soft, layered rock in a desert with little rain to wash the loose grit away: sand-laden gusts blowing from one steady direction wear the ground down into ranks of ridges shaped like upturned boat hulls, blunt into the wind and tapering away downwind. The Lop Nur basin in China's Taklamakan Desert, where the word comes from a local Uyghur term for a steep bank, and Egypt's White Desert are classic fields of them; on Mars, where wind is one of the few forces still shaping the surface, yardangs are common too.",
+   "v": "ヤルダンは、ゆるい砂礫を洗い流す雨がほとんど降らない砂漠で、風が柔らかな層状の岩から削り出した流線形の高まりである。一定の方向から吹きつける砂まじりの風が地面をすり減らし、ひっくり返した船体のような形の高まりを何列も並べる。風上側は丸く切り立ち、風下へ向かって細くなっていく。中国タクラマカン砂漠のロプノール盆地（この語は「険しい土手」を意味する現地のウイグル語に由来する）やエジプトの白砂漠は、ヤルダンの代表的な産地である。風が今も地表を形づくる数少ない力のひとつである火星でも、ヤルダンはよく見られる。"
+  },
+  {
+   "k": "A cirque is an amphitheatre-shaped hollow a glacier carves into a mountainside as it forms, plucking rock from a steep headwall and grinding the floor as it creeps downhill; when the ice melts back it often leaves a tarn, a small round lake, cupped in the basin, and a crescent ridge of rubble, a moraine, marking how far the glacier once reached. The Rockies, the Alps and the Scottish Highlands are ringed with cirques left by the last ice age, and some still cradle active glaciers today.",
+   "v": "カールは、氷河ができるときに山腹を削ってつくる円形劇場のような窪地である。氷河は急な後壁から岩をはぎ取り、斜面をゆっくり下りながら底を削る。氷が解けて後退すると、窪地には小さな丸い湖であるカール湖がたたえられ、氷河がかつてどこまで達したかを示す三日月形の岩屑の高まり、モレーンが残ることが多い。ロッキー山脈、アルプス、スコットランド高地は最終氷期が残したカールに囲まれ、今も活動中の氷河を抱くものもある。"
+  },
+  {
+   "k": "Test of Time",
+   "v": "時の試練"
+  },
+  {
+   "k": "{0}: the most animals and territory when the Quaternary ends ({1} animals + {2} tiles = {3})",
+   "v": "{0}：第四紀の終わりに動物と縄張りの合計が最大（動物{1} + {2}マス = {3}）"
+  },
+  {
+   "k": "Terrain and biomes",
+   "v": "地形とバイオーム"
+  },
+  {
+   "k": "Grows under water or underground",
+   "v": "水中または地中で育つ"
+  },
+  {
+   "k": "A tree of the canopy",
+   "v": "林冠をなす木"
+  },
+  {
+   "k": "Grows on the ground",
+   "v": "地面で育つ"
+  },
+  {
+   "k": "Fliers, burrowers and air-breathers of the water can change layer: Rise and Sink move them up or down, for an action, and only into a layer of the tile no foe holds. A flier up in the sky passes over any ground without harm, and a burrower underground is out of reach of the hunters above. Land animals that have learned Swimming can swim out onto the shallow sea along the coast and onto lakes; those that have learned Diving can sink to the bed of that water for a while, but one still down there when the turn ends drowns and loses all its HP.",
+   "v": "飛行動物、穴を掘る動物、空気を吸う水中動物は層を移れる。「上昇」と「下降」で上下に移動でき、行動を1回使う。移れるのは、そのマスで敵がいない層だけだ。空高く飛ぶ飛行動物はどんな地面の上も無傷で越えられ、地下に潜った穴掘り動物は上の捕食者の手が届かない。「遊泳」を覚えた陸の動物は、海岸沿いの浅い海や湖へ泳ぎ出られる。「潜水」を覚えた動物はその水の底にしばらく沈んでいられるが、ターン終了時にまだ底にいると溺れ、HP をすべて失う。"
+  },
+  {
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there. Animals without wings that glide or balloon up there must come down again: any of them still in the sky when the turn ends loses all its HP.",
+   "v": "空の層は最初の翼竜が現れる三畳紀に開く。それまではどの動物も開けた空に行けない。鳥、翼竜、コウモリ、滑空する動物、そしてオオカバマダラのように上空の風に乗って渡る昆虫は空を自由に飛べる。ほかの飛ぶ昆虫も空に上がれるが、ただ漂うだけで動き回れない。翼をもたず滑空やバルーニングで空に上がった動物は、また降りてこなければならず、ターン終了時にまだ空にいると HP をすべて失う。"
+  },
+  {
+   "k": "An ambusher that hasn't yet moved or acted this turn strikes for 25% more damage, unless the target is vigilant; a camouflaged animal ambushes too.",
+   "v": "このターンにまだ移動も行動もしていない待ち伏せの動物は、25%多いダメージで攻撃できる。ただし標的が警戒していれば別。カモフラージュした動物も待ち伏せができる。"
+  },
+  {
+   "k": "The wild {0} copied the {1}'s sounds ({2}): every wild animal knows them now",
+   "v": "野生の{0}が{1}の鳴き声（{2}）をまねた：今ではすべての野生動物がそれを知っている"
+  },
+  {
+   "k": "The wild {0} copied the {1}'s blows ({2}): every wild animal knows them now",
+   "v": "野生の{0}が{1}の攻撃（{2}）をまねた：今ではすべての野生動物がそれを使える"
+  },
+  {
+   "k": "The wild {0} took on the {1}'s colours ({2}): every wild animal knows them now",
+   "v": "野生の{0}が{1}の体色（{2}）を取り入れた：今ではすべての野生動物がそれを身につけている"
+  },
+  {
+   "k": "Stromatolites and Cloudina, the first shelly reef builders",
+   "v": "ストロマトライトと、最初の殻をもつ礁形成者クラウディナ"
+  },
+  {
+   "k": "Calamites and tree ferns",
+   "v": "カラミテスと木生シダ"
+  },
+  {
+   "k": "Biomes don't show below the surface",
+   "v": "地表より下ではバイオームは表示されない"
+  },
+  {
+   "k": "EP a turn, by the landforms in its range",
+   "v": "毎ターンの EP（範囲内の地形による）"
+  },
+  {
+   "k": "HP its resting animals heal a turn, by the plant species in its range",
+   "v": "休んでいる動物が毎ターン回復する HP（範囲内の植物の種類による）"
+  },
+  {
+   "k": "Biome",
+   "v": "バイオーム"
+  },
+  {
+   "k": "Yardang",
+   "v": "ヤルダン"
+  },
+  {
+   "k": "Glacial cirque",
+   "v": "氷河カール"
+  },
+  {
+   "k": "Stunt Evolution",
+   "v": "特技進化"
+  },
+  {
+   "k": "Warning colours",
+   "v": "警告色"
+  },
+  {
+   "k": "Mimicry ring",
+   "v": "擬態の輪"
+  },
+  {
+   "k": "Tool use",
+   "v": "道具使用"
+  },
+  {
+   "k": "Bright colours that advertise poison: no hunter swallows it whole, and an AI player's or wild species that has attacked one animal in warning colours never goes for one again, nor for their harmless mimics.",
+   "v": "毒を知らせる鮮やかな色：どの狩り手も丸呑みにできない。AIプレイヤーや野生の種は、警告色の動物を一度攻撃すると二度と警告色の動物を狙わず、その無害な擬態者も狙わない。"
+  },
+  {
+   "k": "Wears the one warning pattern many poisonous species share, so hunters learn it faster: it counts as warning colours, and when anything attacks it, every AI player's and wild species with a group on its tile or next to it learns to leave warning colours alone too.",
+   "v": "多くの有毒な種が共有する一つの警告模様をまとい、狩り手はより早く学ぶ：警告色を持つものとして扱われ、何かがこれを攻撃すると、同じマスや隣のマスに群れがいるAIプレイヤーや野生の種もみな警告色を避けるようになる。"
+  },
+  {
+   "k": "Uses stones and rocks as tools: it can break into armour with the special action Shell smash.",
+   "v": "石や岩を道具として使う：特殊行動「殻割り」で装甲を割れる。"
+  },
+  {
+   "k": "While stationed",
+   "v": "待機中は"
+  },
+  {
+   "k": "the {0} learnt to fear its warning colours",
+   "v": "{0}は警告色を恐れることを覚えた"
+  },
+  {
+   "k": "AI players and wild animals that have learnt to fear warning colours don't attack it",
+   "v": "警告色を恐れることを覚えたAIプレイヤーと野生動物は攻撃してこない"
+  },
+  {
+   "k": "Hard to spot",
+   "v": "見つかりにくい"
+  },
+  {
+   "k": "Hidden: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
+   "v": "隠れている：他のプレイヤーからは見えず、AIや野生動物に狙われない。攻撃は待ち伏せになる。反響定位と電気受容には見破られる"
   }
  ]
 }

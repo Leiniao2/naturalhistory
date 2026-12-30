@@ -182,51 +182,130 @@ namespace NaturalHistory.World
             return b.ToMesh("Vents");
         }
 
-        // A hadal trench: a dark rift slicing across the abyssal plain, sheer broken rock along both
-        // rims dropping away into blackness at the centre; nothing grows down there, just a few
-        // manganese nodules scattered on the plain either side.
+        // A hadal trench, one tile of it: trenches run through several tiles like rivers (HexGrid.Under,
+        // HexCell.TrenchEdges), so the cut enters by the middle of each edge it crosses (`edges`, a bit
+        // per edge, edge e facing 60e + 30 degrees from +Z) and curves through the tile; with one edge
+        // it is the trench's end and fades into the plain inside the tile. The tile's ground stays
+        // flat, so the depth is built up instead: a bank rises gently from the plain on either side
+        // to a broken rim, and from the rim a steep inner wall drops to a black floor. The cross
+        // section is the same wherever it crosses an edge, so the tiles meet without a seam. Broken
+        // blocks sit along the rims, scree at the foot of the walls, and manganese nodules dot the
+        // plain either side; nothing grows down there.
         static readonly Color TrenchWall = new(0.09f, 0.10f, 0.13f);
+        static readonly Color TrenchPlain = new(0.22f, 0.24f, 0.27f); // the deep seabed tile's colour
 
-        public static Mesh CreateTrench(System.Random rng, float size)
+        public static Mesh CreateTrench(System.Random rng, float size, int edges)
         {
             var b = new Builder();
             float a = 0.8660254f * size;
-            float dirA = Range(rng, 0f, Mathf.PI);
-            var along  = new Vector2(Mathf.Sin(dirA), Mathf.Cos(dirA));
-            var across = new Vector2(along.y, -along.x);
-            float wander = Range(rng, 0f, 6.3f);
-            float half = Range(rng, 0.1f, 0.16f) * size; // how wide the gash is
-            const int steps = 14;
-            var left = new Vector3[steps + 1]; var right = new Vector3[steps + 1];
+            float floorHalf = 0.075f * size;          // the black floor
+            float rimHalf   = floorHalf + 0.035f * size; // the steep inner wall's top
+            float footHalf  = rimHalf + 0.17f * size; // where the outer bank meets the plain
+            float rimHeight = 0.062f * size;
+            float lift = 0.002f * size; // above the tile's top, so nothing is buried in it
+            Vector2 Out(int e) { float r = (60f * e + 30f) * Mathf.Deg2Rad; return new Vector2(Mathf.Sin(r), Mathf.Cos(r)); }
+
+            var ends = new List<int>();
+            for (int e = 0; e < 6; e++) if ((edges & 1 << e) != 0) ends.Add(e);
+            // the centreline, a quadratic curve from p0 through (towards) c to p2, and which of its
+            // ends lie on an edge (no fade there: the next tile goes on)
+            Vector2 p0, c, p2; bool open0, open2;
+            if (ends.Count >= 2)
+            {
+                p0 = Out(ends[0]) * a; p2 = Out(ends[1]) * a; c = Vector2.zero; open0 = open2 = true;
+            }
+            else if (ends.Count == 1)
+            {
+                var o = Out(ends[0]);
+                var side = new Vector2(o.y, -o.x) * Range(rng, -0.15f, 0.15f) * a;
+                p0 = o * a; c = -o * 0.1f * a + side * 0.5f; p2 = -o * 0.5f * a + side; open0 = true; open2 = false;
+            }
+            else // a lone tile (not made by the map, but the encyclopedia may ask)
+            {
+                float r = Range(rng, 0f, Mathf.PI);
+                var o = new Vector2(Mathf.Sin(r), Mathf.Cos(r));
+                p0 = o * 0.8f * a; p2 = -o * 0.8f * a; c = new Vector2(o.y, -o.x) * 0.1f * a; open0 = open2 = false;
+            }
+
+            const int steps = 24;
+            var centre = new Vector2[steps + 1]; var across = new Vector2[steps + 1];
+            var fade = new float[steps + 1]; var rimL = new float[steps + 1]; var rimR = new float[steps + 1];
             for (int k = 0; k <= steps; k++)
             {
-                float t = (k / (float)steps - 0.5f) * 2f; // -1..1 along the tile
-                var centre = along * (t * a * 1.05f) + across * (Mathf.Sin(t * 3.1f + wander) * 0.12f * a);
-                float w = half * (1f - 0.25f * t * t); // narrows a little toward the ends
-                var side = across * w;
-                left[k]  = new Vector3(centre.x + side.x, -0.01f * size, centre.y + side.y);
-                right[k] = new Vector3(centre.x - side.x, -0.01f * size, centre.y - side.y);
+                float u = k / (float)steps;
+                centre[k] = (1f - u) * (1f - u) * p0 + 2f * u * (1f - u) * c + u * u * p2;
+                var t = (2f * (1f - u) * (c - p0) + 2f * u * (p2 - c)).normalized;
+                across[k] = new Vector2(t.y, -t.x);
+                float f0 = open0 ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(u / 0.4f));
+                float f2 = open2 ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((1f - u) / 0.4f));
+                fade[k] = Mathf.Min(f0, f2);
+                // rims vary inside the tile, the same height where they cross an edge
+                float vary = Mathf.Sin(Mathf.PI * u);
+                rimL[k] = rimHeight * (1f + vary * Range(rng, -0.2f, 0.15f));
+                rimR[k] = rimHeight * (1f + vary * Range(rng, -0.2f, 0.15f));
             }
-            // the rift itself: darkest at the centreline
-            for (int k = 0; k <= steps; k++)
+            Vector3 P(int k, float off, float h) // off: out from the centreline (+ left, - right)
             {
-                var mid = Vector3.Lerp(left[k], right[k], 0.5f);
-                AddGroundPatch(b, rng, mid + Vector3.up * 0.002f * size, half * 0.9f, CaveDeep, 10, 0.1f);
+                var q = centre[k] + across[k] * (off * Mathf.Lerp(0.55f, 1f, fade[k]));
+                return new Vector3(q.x, lift + h, q.y);
             }
-            // sheer, broken rock along both rims
-            Color Stone() => Color.Lerp(TrenchWall, CaveRock, Range(rng, 0f, 0.25f)) * Range(rng, 0.85f, 1.05f);
-            void Wall(Vector3 p0, Vector3 p1)
+            void Quad(Vector3 q0, Vector3 q1, Vector3 q2, Vector3 q3, Color col)
             {
-                var mid = Vector3.Lerp(p0, p1, 0.5f);
-                AddBlob(b, rng, mid + Vector3.up * Range(rng, 0.01f, 0.03f) * size, size * Range(rng, 0.045f, 0.075f), 0.7f, 1, Stone());
+                var below = (q0 + q1 + q2 + q3) * 0.25f - Vector3.up; // every face here looks up
+                b.AddTri(q0, q1, q2, col, below);
+                b.AddTri(q0, q2, q3, col, below);
             }
-            for (int k = 0; k < steps; k++) { Wall(left[k], left[k + 1]); Wall(right[k], right[k + 1]); }
-            // manganese nodules scattered on the plain either side
+            Color Shade(Color deep, int k) => Color.Lerp(TrenchPlain, deep, fade[k]);
+            var wallTint = new float[steps + 1];
+            for (int k = 0; k <= steps; k++) wallTint[k] = Range(rng, 0.95f, 1.15f);
+            for (int k = 0; k < steps; k++)
+            {
+                int n = k + 1;
+                foreach (int side in new[] { 1, -1 })
+                {
+                    float hk = (side > 0 ? rimL[k] : rimR[k]) * fade[k], hn = (side > 0 ? rimL[n] : rimR[n]) * fade[n];
+                    float wallMid = floorHalf + 0.35f * (rimHalf - floorHalf), bankMid = rimHalf + 0.3f * (footHalf - rimHalf);
+                    // floor: from the centreline to the foot of the inner wall, level with the plain
+                    Quad(P(k, 0f, 0f), P(n, 0f, 0f), P(n, side * floorHalf, 0f), P(k, side * floorHalf, 0f), Shade(CaveDeep, k));
+                    // inner wall: steep, darkening toward its foot (two bands)
+                    Quad(P(k, side * floorHalf, 0f), P(n, side * floorHalf, 0f), P(n, side * wallMid, hn * 0.45f), P(k, side * wallMid, hk * 0.45f),
+                         Shade(Color.Lerp(CaveDeep, TrenchWall, 0.45f), k));
+                    Quad(P(k, side * wallMid, hk * 0.45f), P(n, side * wallMid, hn * 0.45f), P(n, side * rimHalf, hn), P(k, side * rimHalf, hk),
+                         Shade(TrenchWall * wallTint[k], k));
+                    // outer bank: a long gentle slope back down to the plain
+                    Quad(P(k, side * rimHalf, hk), P(n, side * rimHalf, hn), P(n, side * bankMid, hn * 0.7f), P(k, side * bankMid, hk * 0.7f),
+                         Shade(Color.Lerp(TrenchWall, CaveRock, 0.35f), k));
+                    Quad(P(k, side * bankMid, hk * 0.7f), P(n, side * bankMid, hn * 0.7f), P(n, side * footHalf, 0f), P(k, side * footHalf, 0f),
+                         Shade(Color.Lerp(TrenchPlain, CaveRock, 0.15f), k));
+                }
+            }
+
+            // broken blocks along the rims, of every size, not a row of beads (none right on an edge,
+            // where half of one would stick into the next tile's)
+            for (int k = 2; k <= steps - 2; k++)
+            {
+                if (fade[k] < 0.3f) continue;
+                foreach (int side in new[] { 1, -1 })
+                {
+                    if (rng.NextDouble() < 0.45) continue;
+                    float h = (side > 0 ? rimL[k] : rimR[k]) * fade[k];
+                    var at = P(k, side * (rimHalf + Range(rng, -0.01f, 0.05f) * size), h * Range(rng, 0.6f, 0.95f));
+                    var stone = Color.Lerp(TrenchWall, CaveRock, Range(rng, 0.15f, 0.45f)) * Range(rng, 0.85f, 1.05f);
+                    AddBlob(b, rng, at, size * Range(rng, 0.018f, 0.045f), Range(rng, 0.45f, 0.8f), 1, stone, angular: true);
+                }
+                if (rng.NextDouble() < 0.3) // scree fallen to the foot of a wall
+                {
+                    int side = rng.NextDouble() < 0.5 ? 1 : -1;
+                    AddRock(b, rng, P(k, side * floorHalf * Range(rng, 0.5f, 0.95f), 0f), size * Range(rng, 0.008f, 0.016f), TrenchWall * 1.2f);
+                }
+            }
+            // manganese nodules on the plain beyond the banks
             var taken = new List<Vector2>();
-            foreach (var p in left)  taken.Add(new Vector2(p.x, p.z));
-            foreach (var p in right) taken.Add(new Vector2(p.x, p.z));
-            foreach (var p in HexScatter(rng, rng.Next(6, 10), a * 0.95f, 0.1f * size, taken))
-                AddRock(b, rng, new Vector3(p.x, 0f, p.y), size * Range(rng, 0.02f, 0.04f), Nodule);
+            for (int k = 0; k <= steps; k += 2)
+                foreach (float off in new[] { 0f, 0.35f, 0.7f, 1f, -0.35f, -0.7f, -1f })
+                    taken.Add(centre[k] + across[k] * (off * footHalf * Mathf.Lerp(0.55f, 1f, fade[k])));
+            foreach (var q in HexScatter(rng, rng.Next(5, 9), a * 0.9f, 0.1f * size, taken))
+                AddRock(b, rng, new Vector3(q.x, 0f, q.y), size * Range(rng, 0.018f, 0.032f), Nodule);
             return b.ToMesh("Trench");
         }
 

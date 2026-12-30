@@ -339,6 +339,8 @@ namespace NaturalHistory.World
 
         private static bool Is(Biowork w, string ability) => w != null && w.Definition.ability == ability;
 
+        // Whether `g` stands on one of its owner's works with that ability (WonderRewards: a reward "where" on it)
+        public static bool OnOwn(ColonyGroup g, string ability) => Own(g, ability) != null;
         // `g`'s owner's work with `ability` on g's tile (around: or next to it)
         private static Biowork Own(ColonyGroup g, string ability, bool around = false) => g?.Cell == null ? null : OwnAt(g.Owner, g.Cell, ability, around);
         private static Biowork OwnAt(Player owner, HexCell cell, string ability, bool around)

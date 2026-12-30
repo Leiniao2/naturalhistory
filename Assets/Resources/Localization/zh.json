@@ -46177,6 +46177,10 @@
    "v": "在空中：{0}"
   },
   {
+   "k": "on your bat roosts: {0}",
+   "v": "在你的蝙蝠洞上：{0}"
+  },
+  {
    "k": "below 5 °C: {0}",
    "v": "在平均气温低于 5 °C 处：{0}"
   },
@@ -48225,8 +48229,8 @@
    "v": "有壳、卷起身体和鼓起身体的动物不能被整个吞下；碾碎咬合照样能吞下它们。棘刺和鲨鱼的盾鳞让动物的反击伤害翻倍。"
   },
   {
-   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; Batesian and Müllerian mimics wear warning colours: they can't be swallowed whole.",
-   "v": "拟态有三种：伪装拟态把动物伪装成树枝或石头；贝氏拟态和缪氏拟态的动物身披警戒色：它们不能被整个吞下。"
+   "k": "Three kinds of mimicry: masquerade hides an animal as a twig or a stone; a Batesian mimic only looks poisonous, yet hunters that have learnt warning colours leave it alone; Müllerian mimics share one warning pattern, so hunters learn it faster.",
+   "v": "三种拟态：拟物让动物看起来像树枝或石头；贝氏拟态者只是看起来有毒，但学会害怕警戒色的猎手也会放过它；缪氏拟态者共用同一种警戒图案，让猎手学得更快。"
   },
   {
    "k": "On or next to volcanoes, geothermal fields and vents: no EP upkeep, +25% attack and +25% defense.",
@@ -49059,6 +49063,410 @@
   {
    "k": "Ocean trenches are long, narrow gashes in the sea floor where one tectonic plate is forced down under another, reaching far deeper than the abyssal plain around them: the Mariana Trench's Challenger Deep, the deepest point in any ocean, lies nearly 11,000 m down, where the pressure is over a thousand times that at the surface. No sunlight reaches that far, and food is scarce, drifting down from above or carried in by submarine landslides, yet amphipods, sea cucumbers and even fish such as the Mariana snailfish survive there, built to withstand the crushing dark.",
    "v": "海沟是海底狭长的深堑，由一块板块俯冲到另一块板块之下而成，比周围的深海平原深得多：马里亚纳海沟的“挑战者深渊”是海洋中已知最深处，深近11000米，那里的压力是海面的千倍以上。阳光照不到那么深，食物也十分稀少，多是从上层飘落的残屑或海底滑坡带来的碎屑，但端足类、海参甚至马里亚纳狮子鱼这样的鱼类仍能在那里生存，适应了黑暗与巨大的水压。"
+  },
+  {
+   "k": "When oxygen is high",
+   "v": "高氧时"
+  },
+  {
+   "k": "When oxygen is low",
+   "v": "低氧时"
+  },
+  {
+   "k": "When it's hot",
+   "v": "炎热时"
+  },
+  {
+   "k": "When it's cold",
+   "v": "寒冷时"
+  },
+  {
+   "k": "When it's humid",
+   "v": "潮湿时"
+  },
+  {
+   "k": "When it's dry",
+   "v": "干燥时"
+  },
+  {
+   "k": "When under half its HP",
+   "v": "生命不到一半时"
+  },
+  {
+   "k": "When hungry",
+   "v": "饥饿时"
+  },
+  {
+   "k": "When poisoned",
+   "v": "中毒时"
+  },
+  {
+   "k": "Next to another of your groups",
+   "v": "相邻有己方族群时"
+  },
+  {
+   "k": "With none of your groups next to it",
+   "v": "周围没有己方族群时"
+  },
+  {
+   "k": "In water",
+   "v": "在水中"
+  },
+  {
+   "k": "In your territory",
+   "v": "在己方领地"
+  },
+  {
+   "k": "+{0} action at the start of the turn",
+   "v": "回合开始时行动 +{0}"
+  },
+  {
+   "k": "+{0} actions at the start of the turn",
+   "v": "回合开始时行动 +{0}"
+  },
+  {
+   "k": "Resting a turn heals it to full",
+   "v": "休息一回合即回满生命值"
+  },
+  {
+   "k": "No EP upkeep",
+   "v": "不消耗 EP 维护费"
+  },
+  {
+   "k": "Stepping away from a foe next to it takes no action",
+   "v": "从相邻敌人旁边移开不消耗行动"
+  },
+  {
+   "k": "Its young can be put down up to two tiles away",
+   "v": "繁殖出的新群体可以放在 2 格以内"
+  },
+  {
+   "k": "Poisoned once by a species, immune to it after",
+   "v": "被某物种毒过一次后，对它免疫"
+  },
+  {
+   "k": "Once a species has poisoned it, that species' poison never takes hold of it again",
+   "v": "被某个物种毒过一次后，该物种的毒对它再也无效"
+  },
+  {
+   "k": "Nothing stops it healing",
+   "v": "不受“无法回复”效果影响"
+  },
+  {
+   "k": "Its newborn groups take half the damage for {0} turns",
+   "v": "新繁殖的群体头 {0} 回合受到伤害减半"
+  },
+  {
+   "k": "AI players and wild animals don't attack it",
+   "v": "AI 玩家和野生动物不会主动攻击它"
+  },
+  {
+   "k": "Doesn't go hungry while a group of its species next to it finds food",
+   "v": "相邻同种族群找到食物时，它也不挨饿"
+  },
+  {
+   "k": "the young {0} was shielded",
+   "v": "年幼的{0}受到了保护"
+  },
+  {
+   "k": "Can rise into the sky, but without wings it loses all its HP if it ends a turn there",
+   "v": "可以升到空中，但没有翅膀的话，回合结束时还在空中会失去全部生命"
+  },
+  {
+   "k": "Swimming",
+   "v": "游泳"
+  },
+  {
+   "k": "Diving",
+   "v": "潜水"
+  },
+  {
+   "k": "Paddling out over shallow seas and lakes (bears, deer, rodents, frogs, lizards).",
+   "v": "游到浅海和湖泊上（熊、鹿、啮齿类、蛙、蜥蜴）。"
+  },
+  {
+   "k": "Can swim out onto the shallow sea along the coast and onto lakes, unharmed",
+   "v": "可以游到沿岸浅海和湖泊上，不受伤害"
+  },
+  {
+   "k": "Can dive to the bed of shallow water, but loses all its HP if it ends a turn there",
+   "v": "可以潜到浅水底部，但回合结束时还在水底会失去全部生命"
+  },
+  {
+   "k": "Holding its breath to go down to the bed of shallow water (otters, kingfishers, hippos, penguins).",
+   "v": "屏住呼吸潜到浅水底部（水獭、翠鸟、河马、企鹅）。"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "向周围水中释放强电流：所在格及其所在层相邻格上的每个外来动物受到一次普通攻击并被击晕（下回合行动减半）。不会致死。电流还会跳到被击中者旁边的敌人身上，造成普通攻击四分之一的伤害。"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
+   "v": "向相邻的一只动物喷射灼热的化学物质：一次普通攻击，并使其下回合行动减半。不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+  },
+  {
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "从空中收起翅膀，俯冲扑向下方或 2 格以内地面或水面上的动物：一次普通攻击，且不会反击。算作本回合的攻击；不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
+   "v": "以极快速度合上大螯，崩溃的气泡发出冲击波：相邻的动物受到一次普通攻击并被击晕（下回合行动减半）。不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "从尾端向相邻的一只动物喷出滚烫的化学物质：在原地发起一次普通攻击，且不会反击。算作本回合的攻击；不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "冲上海滩，或掀起浪头漫过冰面，从水边相邻的陆地格上抓走一只猎物：一次普通攻击，且不会反击。算作本回合的攻击；不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+   "v": "破开甲壳：海獭把贝壳放在胸前的石头上砸开，胡兀鹫从高处把骨头和陆龟摔到岩石上。对相邻动物发起一次普通攻击，且不会反击。算作本回合的攻击；不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+  },
+  {
+   "k": "(an ambush: 25% more)",
+   "v": "（伏击：伤害 +25%）"
+  },
+  {
+   "k": "It has no wings to stay up: it must come down again before the turn ends, or it loses all its HP.",
+   "v": "它没有翅膀，留不在空中：回合结束前必须降下来，否则会失去全部生命。"
+  },
+  {
+   "k": "Only for a dive: it must be back on the surface before the turn ends, or it drowns and loses all its HP.",
+   "v": "只能潜一下：回合结束前必须回到水面，否则会淹死，失去全部生命。"
+  },
+  {
+   "k": "{0} of {1} steps from a protist to Homo sapiens",
+   "v": "从原生生物到智人，已走过 {1} 步中的 {0} 步"
+  },
+  {
+   "k": "{0}/{1} steps",
+   "v": "{0}/{1} 步"
+  },
+  {
+   "k": "Layer by layer",
+   "v": "一层又一层"
+  },
+  {
+   "k": "{0} of its tiles seen",
+   "v": "已看到它的 {0} 个格子"
+  },
+  {
+   "k": "an ambush: 25% more damage",
+   "v": "伏击：伤害 +25%"
+  },
+  {
+   "k": "Your {0} was left up in the sky and lost",
+   "v": "你的{0}留在了空中，消失了"
+  },
+  {
+   "k": "Your {0} was left on the bed of the water and drowned",
+   "v": "你的{0}留在了水底，淹死了"
+  },
+  {
+   "k": " (it spilled over onto {0}: {1}% damage)",
+   "v": "（波及到{0}：{1}% 伤害）"
+  },
+  {
+   "k": " (it arced on to {0}: {1}% damage)",
+   "v": "（电流跳到{0}：{1}% 伤害）"
+  },
+  {
+   "k": "Siberian Traps eruptions trigger the Permian–Triassic extinction (~252 Ma), the Great Dying: ~81-96% of marine species and ~70% of land vertebrates lost; wildfires, acid rain, ocean anoxia and acidification follow",
+   "v": "西伯利亚暗色岩喷发引发二叠纪–三叠纪大灭绝（约 252 Ma），即“大死亡”：约 81–96% 的海洋物种和约 70% 的陆生脊椎动物消失；随后野火、酸雨、海洋缺氧和酸化接踵而至"
+  },
+  {
+   "k": "Cenomanian-Turonian Oceanic Anoxic Event 2 (~94 Ma): submarine volcanism and ocean anoxia; ichthyosaurs vanish and pterosaur diversity falls",
+   "v": "塞诺曼期–土伦期第二次大洋缺氧事件（约 94 Ma）：海底火山活动与海洋缺氧；鱼龙消失，翼龙多样性下降"
+  },
+  {
+   "k": "Ambush hunters wait, often hidden or camouflaged, and strike when prey comes within reach, spending little energy between meals. The strategy is very old: Cambrian priapulid worms such as Ottoia lived in burrows and are thought to have seized passing animals with a spiny proboscis that could be turned inside out. Modern ambushers include anglerfish, stonefish, spearing mantis shrimps, trapdoor spiders, crocodiles and many snakes, which rely on camouflage, patience and an extremely fast strike. Velvet worms hunt the same way but immobilise prey at range, firing twin jets of sticky slime from papillae beside the head.",
+   "v": "伏击型猎手常常隐藏或伪装起来静静等待，猎物一进入攻击范围便出击，两餐之间几乎不消耗能量。这一策略非常古老：寒武纪的鳃曳动物，如奥托虫，生活在洞穴中，被认为能用一个可以外翻、布满棘刺的吻抓住路过的动物。现代的伏击者包括鮟鱇、毒鲉、穿刺型螳螂虾、地蛛、鳄鱼和许多蛇类，它们依靠伪装、耐心和极快的出击。栉蚕的捕猎方式与此相同，却能远距离制服猎物：它从头部两侧的乳突中射出两股黏液。"
+  },
+  {
+   "k": "A few insects grow fungi as crops, feeding them plant material and eating the fungus that grows. Attine ants began farming fungi in South America roughly 55 to 60 million years ago, in the Paleogene, and leafcutter ants such as Atta now cut fresh leaves to feed vast gardens tended by millions of workers. Macrotermitine termites in Africa and Asia grow Termitomyces fungi inside their mounds, and ambrosia beetles farm fungi in tunnels bored into wood. These partnerships are forms of agriculture far older than human farming. Many fungus-farming ants also carry Streptomyces bacteria on their bodies that make antibiotics to keep weedy moulds out of the garden.",
+   "v": "少数昆虫把真菌当作庄稼来种植，用植物材料喂养真菌，再以长出的菌丝为食。切叶蚁族的蚂蚁大约在5500万到6000万年前的古近纪开始在南美洲种植真菌，如今像芭切叶蚁这样的切叶蚁会切下新鲜叶片，喂养由数百万工蚁照料的巨大菌圃。非洲和亚洲的大白蚁亚科白蚁在蚁丘里栽培鸡枞菌，小蠹类的食菌小蠹则在蛀入木头的坑道中养殖真菌。这些合作关系是远比人类农业古老的农耕形式。许多培植真菌的蚂蚁身上还携带链霉菌，这些细菌产生抗生素，把杂草般的霉菌挡在菌圃之外。"
+  },
+  {
+   "k": "Autotomy is the deliberate shedding of a body part to escape a predator, usually along a built-in breakage plane that limits damage and bleeding. Lizards drop their tails, which keep wriggling to hold the attacker's attention, while crabs, spiders and harvestmen shed legs, sea cucumbers eject their own gut and respiratory trees through the anus to entangle a predator and then regrow them, a stalked crinoid can snap free of its stem to swim away, and sea stars and brittle stars cast off arms, often regrowing them later. Fossil crinoids and brittle stars with regenerating arms are known from the Palaeozoic, and early Permian reptiles such as Captorhinus already had breakage planes in their tail vertebrae.",
+   "v": "自割是为逃离捕食者而主动舍弃身体的一部分，通常沿着天生的断裂面进行，以减少损伤和出血。蜥蜴会断尾，断下的尾巴继续扭动以吸引攻击者的注意；螃蟹、蜘蛛和盲蛛会舍弃步足；海参会从肛门排出自己的肠和呼吸树来缠住捕食者，之后再重新长出；有柄海百合能从柄上挣脱游走；海星和蛇尾则会断腕，之后往往能重新长出来。古生代已有正在再生腕的海百合和蛇尾化石，而二叠纪早期的爬行动物，如大鼻龙，尾椎中已经具有断裂面。"
+  },
+  {
+   "k": "The startle escape, known in fish as the C-start, is a reflexive lunge away from a sudden threat. It is triggered by a pair of giant nerve cells in the hindbrain, the Mauthner cells, which fire within a few thousandths of a second and bend the body into a C shape before it springs away. Mauthner cells occur in lampreys as well as in bony fishes and tadpoles, suggesting the circuit is very old among vertebrates. Crayfish have a comparable system, using giant nerve fibres to flip their tail and shoot backwards, and squid jet away using giant axons. Scallops escape the same way without a tail at all, clapping their two shell valves together to jet water out and swim in short hops.",
+   "v": "惊跳逃逸在鱼类中称为C形起动，是对突如其来的威胁作出的反射性猛冲。它由后脑中的一对巨大神经细胞——毛特纳细胞——触发，这对细胞在几毫秒内放电，使身体弯成C字形，随即弹射逃离。七鳃鳗、硬骨鱼和蝌蚪都具有毛特纳细胞，这表明这一神经回路在脊椎动物中非常古老。小龙虾也有类似的系统，利用巨大神经纤维猛甩尾部向后疾退，鱿鱼则借助巨大轴突喷水逃走。扇贝连尾巴都没有，却也以同样的方式逃生：它把两片壳猛然合拢，把水喷出，一跳一跳地短距离游动。"
+  },
+  {
+   "k": "In many social insects workers are divided into castes whose bodies are shaped for different tasks. Termite soldiers carry huge jaws or, in nasute termites, a snout that squirts sticky glue, while leafcutter ant colonies have tiny gardeners, mid-sized leaf cutters and big-headed soldiers. Caste is usually set by food and rearing rather than by genes: honeybee larvae fed royal jelly become queens. Cretaceous amber from Myanmar preserves termite soldiers and workers about 100 million years old. A leafcutter colony's smallest workers, the minims, tend the fungus garden itself and even ride on carried leaf fragments to fend off parasitic flies.",
+   "v": "许多社会性昆虫的工职个体分成不同的品级，其身体为不同的任务而特化。白蚁的兵蚁长着巨大的上颚，象白蚁的兵蚁则有能喷射黏液的“鼻子”；切叶蚁的群体里有微小的园丁、中等大小的切叶工和大头的兵蚁。品级通常由食物和养育方式而非基因决定：吃蜂王浆长大的蜜蜂幼虫会成为蜂王。缅甸约1亿年前的白垩纪琥珀中保存了白蚁的兵蚁和工蚁。切叶蚁群体中最小的工蚁——微型工蚁——负责照料菌圃本身，甚至会骑在被搬运的叶片碎片上，驱赶寄生蝇。"
+  },
+  {
+   "k": "Most land animals can swim without learning how, and swimming let them cross rivers, reach islands and escape what hunted them on land. Mammals paddle with the same alternating strokes they walk with, head held up: dogs, deer, rodents and big cats all do, moose swim across lakes to feed on water plants, and elephants breathe through their raised trunks like a snorkel. A polar bear fitted with a tracking collar swam 687 km in nine days across open water. Frogs swim with a froglike breaststroke, kicking both webbed hind feet together and gliding between kicks, while lizards and snakes throw their whole body into waves, like a fish. Even so a land animal tires far from shore: it stays in the shallows along the coast and across lakes and cannot cross the open ocean.",
+   "v": "大多数陆地动物无需学习就会游泳，游泳让它们能渡过河流、抵达岛屿，并逃离陆地上的猎食者。哺乳动物用与行走时相同的交替动作划水，头部抬出水面：狗、鹿、啮齿动物和大型猫科动物都是如此；驼鹿会游过湖泊去吃水生植物，大象则把高高举起的鼻子当作通气管来呼吸。一头戴着追踪项圈的北极熊曾在九天内横渡开阔水域，游了687公里。蛙类以典型的蛙泳游动，带蹼的两只后脚同时蹬水，在两次蹬水之间滑行；蜥蜴和蛇则像鱼一样，让整个身体呈波浪状摆动。即便如此，陆地动物离岸太远仍会精疲力竭：它们只在沿岸和湖泊的浅水中活动，无法横渡开阔的大洋。"
+  },
+  {
+   "k": "Some air-breathers went further than swimming and learned to go under for a while. Kingfishers plunge from a perch to seize a fish and are back in the air within seconds; dippers walk along stream beds underwater; hippos and tapirs do not swim at all in deep water but walk along the bottom, holding their breath for minutes; marine iguanas of the Galapagos dive to graze algae off the rocks and haul out again to warm up. The one thing they cannot do is stay: they breathe air, so every dive ends at the surface, and an animal held down drowns. Spinosaurus, with its dense bones, may have been a diver too.",
+   "v": "一些呼吸空气的动物不止会游泳，还学会了潜入水下待上一阵。翠鸟从栖枝上俯冲入水捉鱼，几秒钟内就回到空中；河乌在水下沿着溪床行走；河马和貘在深水里根本不游泳，而是屏住呼吸好几分钟，在水底行走；加拉帕戈斯群岛的海鬣蜥潜入水中啃食岩石上的藻类，再爬上岸晒暖身体。它们唯一做不到的是留在水下：它们呼吸空气，所以每次潜水都以回到水面告终，被按在水下的动物会溺死。骨骼致密的棘龙或许也是一种潜水者。"
+  },
+  {
+   "k": "In a nerve net the neurons are linked in a loose mesh spread through the body wall, with no brain or central cord, so a signal started at one point spreads outwards in every direction. Cnidarians such as jellyfish, sea anemones and hydras work this way, and comb jellies have a similar net that may have evolved separately. It is thought to be among the oldest kinds of nervous system, probably present in the first animals of the Ediacaran, and it is enough for slow, whole-body responses such as a polyp pulling in its tentacles. Sponges and the flat, few-celled Trichoplax have no neurons at all but still coordinate body-wide contractions with calcium waves and immune-like cells thought to be related to the ones neurons evolved from.",
+   "v": "在神经网中，神经元以松散的网状分布于体壁之中，没有脑，也没有中枢神经索，因此从一点发出的信号会向四面八方扩散。水母、海葵和水螅等刺胞动物就是如此，栉水母也有类似的神经网，但可能是独立演化而来的。神经网被认为是最古老的神经系统类型之一，很可能在埃迪卡拉纪的最早动物中就已存在；它足以支持缓慢的全身性反应，例如水螅体收回触手。海绵和扁平、细胞种类很少的丝盘虫完全没有神经元，却仍能借助钙波和类似免疫细胞的细胞协调全身收缩；这些细胞被认为与神经元的祖先细胞有亲缘关系。"
+  },
+  {
+   "k": "Cephalisation is the evolution of a head: eyes, smell and touch receptors and the nerve cells that read them crowd together at the end of the body that meets the world first. It goes hand in hand with bilateral symmetry and moving forward, and even a flatworm has paired eyespots over a small brain-like cluster of neurons. Brains are preserved in some Cambrian fossils, such as the arthropod Fuxianhuia from the Chengjiang beds of China, and the trend reaches its height in insects, octopuses and vertebrates. Acoel worms show an earlier step: instead of a true brain they have a thickened nerve ring near the front end, with no paired ganglia yet.",
+   "v": "头部化就是头的演化：眼睛、嗅觉和触觉感受器，以及解读这些信息的神经细胞，都聚集到身体最先接触外界的那一端。它与两侧对称和向前运动密切相关，即使是扁虫，也有一对眼点位于一小团类似脑的神经元之上。一些寒武纪化石保存了脑，例如中国澄江生物群中的节肢动物抚仙湖虫；这一趋势在昆虫、章鱼和脊椎动物中达到顶峰。无肠目动物展现了更早的一步：它们没有真正的脑，只在身体前端附近有一圈加厚的神经环，还没有成对的神经节。"
+  },
+  {
+   "k": "A ganglion is a knot of nerve cell bodies, and in segmented animals the nerve cord swells into a pair of them in each segment, so that much of the work of walking, swimming or breathing is handled close to the muscles involved. This is why a headless cockroach can still stand and kick, and why a leech's chain of segmental ganglia keeps its body rippling. Molluscs also use large ganglia, and those of the sea hare Aplysia were used to work out the cellular basis of memory. Crabs have taken the fusion further than most arthropods, concentrating their ganglia into two dense masses, one above and one below the gullet, that function much like a small brain.",
+   "v": "神经节是一团神经细胞胞体。在分节动物中，神经索在每一节都膨大成一对神经节，因此行走、游泳或呼吸的大部分工作都由靠近相关肌肉的部位就地处理。正因如此，没有头的蟑螂仍能站立和踢腿，水蛭的一串体节神经节也能让身体继续波动。软体动物同样依赖大型神经节，海兔的神经节曾被用来揭示记忆的细胞基础。螃蟹把这种融合推进得比大多数节肢动物都更远，将神经节集中成食道上方和下方两团致密的神经团，其作用很像一个小小的脑。"
+  },
+  {
+   "k": "Gills are thin, folded or feathery outgrowths that offer a large surface to the water, with blood flowing just beneath it. Water holds far less oxygen than air, so the best gills pump blood against the direction of the water flow, letting fish extract a large share of the oxygen passing by. Gills evolved independently in many groups: molluscs carry comb-like ctenidia in the mantle cavity, crustaceans tuck them under the carapace, polychaete worms bear them along the body, and the axolotl keeps the feathery external gills of a larval salamander all its life, and Cambrian lobopodians such as Microdictyon carried pairs of gill-bearing lobes along their walking legs, among the earliest gills of all.",
+   "v": "鳃是一种薄薄的、褶叠或羽状的突起，向水提供巨大的表面积，血液就在表面之下流动。水中的含氧量远低于空气，因此最高效的鳃会让血流方向与水流方向相反，使鱼类能从流经的水中提取很大一部分氧气。鳃在许多类群中独立演化：软体动物在外套腔内有梳状的栉鳃，甲壳动物把鳃藏在头胸甲下，多毛类蠕虫沿身体长着鳃，美西钝口螈终生保留着蝾螈幼体那样的羽状外鳃，而寒武纪的叶足动物，如微网虫，沿着步足长有成对的带鳃叶片，是已知最早的鳃之一。"
+  },
+  {
+   "k": "Lungs began as an outpocketing of the gut in early bony fish, letting them gulp air when warm, stagnant water ran short of oxygen. Living lungfish still rely on them: the African species can survive the drying of their pools for months, sealed in a cocoon of mucus within the mud, and bichirs, gars and bowfins also breathe air. The coelacanth keeps only a small fat-filled remnant. Lungs were well established by the Devonian, when lobe-finned fish such as Tiktaalik began to explore the shallows and the first tetrapods followed them onto land. In most fish with lungs they sit ventrally, below the gut, like the swim bladder they are related to; in tetrapods they moved to a dorsal position, behind the heart, better suited to breathing air on land.",
+   "v": "肺最初是早期硬骨鱼消化道上的一个外凸囊袋，使它们能在温暖、停滞的水体缺氧时吞咽空气。现存的肺鱼仍然依赖肺：非洲的肺鱼能把自己封在泥中的黏液茧里，在水塘干涸时存活数月；多鳍鱼、雀鳝和弓鳍鱼也会呼吸空气。腔棘鱼只保留了一个充满脂肪的小小残余。到泥盆纪时，肺已经非常完善，那时提塔利克鱼等肉鳍鱼开始探索浅水区，最早的四足动物也随之登上陆地。在大多数有肺的鱼类中，肺位于腹侧、消化道下方，与和它同源的鳔一样；而在四足动物中，肺移到了背侧、心脏后方，更适合在陆地上呼吸空气。"
+  },
+  {
+   "k": "In most ray-finned fish the ancestral lung became a gas-filled float, the swim bladder, letting a fish hover at a chosen depth without effort. In carp and salmon it stays connected to the gut by a duct and is filled by gulping air, while in perch-like fish it is sealed and inflated by a gas gland fed by a countercurrent network of capillaries. Croakers and toadfish drum on it to make sound, and in carp and catfish small bones link it to the inner ear to improve hearing. Sharks lack one and rely on an oily liver instead. The open, duct-connected kind (physostomous) is the ancestral form; the closed kind (physoclistous), refilled by gas secreted from the blood, evolved later and lets a fish adjust buoyancy without surfacing to gulp air.",
+   "v": "在大多数辐鳍鱼中，祖先的肺变成了一个充满气体的浮囊——鳔，使鱼能毫不费力地悬停在选定的深度。鲤鱼和鲑鱼的鳔通过一根管道与消化道相连，靠吞咽空气充气；而鲈形鱼类的鳔是封闭的，由一个气腺充气，气腺由逆流排列的毛细血管网供血。石首鱼和蟾鱼敲击鳔来发声，鲤鱼和鲶鱼则有小骨头把鳔与内耳相连以增强听觉。鲨鱼没有鳔，而是依靠富含油脂的肝脏。开放的、有管道相连的类型（喉鳔类）是祖先形态；封闭的类型（闭鳔类）靠血液分泌的气体充气，出现得较晚，使鱼无需浮上水面吞气就能调节浮力。"
+  },
+  {
+   "k": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton. Larvaceans take the mucus sheet further, secreting a whole gelatinous \"house\" around themselves that filters food from the current and is abandoned, clogged, every few hours.",
+   "v": "滤食动物用黏液网、触手或梳状结构组成的筛子，从水中滤出细小颗粒。海鞘和文昌鱼用一条名为内柱的沟所分泌的黏液层捕捉食物，内柱在脊椎动物中演变成了甲状腺；鲱鱼和姥鲨等鱼类则用鳃耙筛取浮游生物。滤食是非常古老的取食方式：一些寒武纪动物，例如放射齿类的筛虾（Tamisiocaris），就已拥有细密如网、用来扫取浮游生物的摄食附肢。尾海鞘类把黏液层发展得更进一步：它们在身体周围分泌出一整座胶质的“房子”，用来从水流中滤取食物，每隔几小时就因堵塞而被丢弃。"
+  },
+  {
+   "k": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water. Birds, descended from a secondary-palate-bearing archosaur lineage, reopened the gap between the nasal passage and the mouth, trading the advantage away for a lighter skull.",
+   "v": "次生腭是一块把鼻腔通道与口腔分隔开的骨板，使口中塞满食物时空气仍能流向咽喉。它让哺乳动物能够充分咀嚼食物，也让幼崽能边吸奶边呼吸。它在合弓类中逐步形成：二叠纪的兽头类已有部分骨板，三叠纪的犬齿兽类如三尖叉齿兽则已拥有几乎完整的骨质次生腭。鳄类独立演化出了次生腭，这帮助它们在张开的嘴浸在水下时仍能用鼻孔呼吸。鸟类源自一支具有次生腭的主龙类，却重新打开了鼻腔通道与口腔之间的间隙，舍弃这一优势，换来更轻的头骨。"
+  },
+  {
+   "k": "Uric acid is a nitrogen waste that barely dissolves in water, so it can be excreted as a white paste or dry pellets with very little loss of water. Birds, lizards, snakes, insects and land snails all rely on it; the white part of a bird dropping is mostly uric acid, and great deposits of seabird guano were once mined as fertiliser. It is especially useful inside a shelled egg, where waste cannot be flushed away and is stored safely as crystals. It probably became important among early reptiles in the Carboniferous and Permian, as their lives moved onto ever drier land. Synapsids took a different path, excreting more soluble urea and bearing live young earlier in development instead of sealing waste inside a shelled egg.",
+   "v": "尿酸是一种几乎不溶于水的含氮废物，因此可以以白色糊状物或干燥颗粒的形式排出，几乎不损失水分。鸟类、蜥蜴、蛇、昆虫和陆生蜗牛都依赖尿酸；鸟粪中白色的部分主要就是尿酸，大量的海鸟粪堆积层曾被开采用作肥料。在带壳的卵中，尿酸尤其有用，因为废物无法被冲走，只能以晶体形式安全地储存起来。它很可能在石炭纪和二叠纪的早期爬行动物中变得重要，因为它们的生活转向了越来越干燥的陆地。合弓类走了另一条路：它们排泄更易溶于水的尿素，并在发育更早的阶段产下幼崽，而不是把废物封存在带壳的卵中。"
+  },
+  {
+   "k": "Kangaroo rats of the North American deserts can live their whole lives without drinking. Their kidneys, with exceptionally long loops of Henle, make urine several times more concentrated than human urine, and they obtain nearly all their water from breaking down the dry seeds they eat, while cool nasal passages recapture moisture from each breath and they shelter in humid burrows by day. The physiologist Knut Schmidt-Nielsen showed how they manage in the 1950s. Gerbils, jerboas and Australian hopping mice have similar kidneys, which probably evolved as deserts spread during the Neogene. Camels manage the same trick at a much larger size, tolerating dehydration that would kill most mammals and then rehydrating in minutes by drinking tens of litres at once.",
+   "v": "北美荒漠中的更格卢鼠可以一生都不喝水。它们的肾脏拥有极长的髓袢，产生的尿液比人类尿液浓好几倍；它们几乎所有的水分都来自分解所吃的干种子，凉爽的鼻腔通道还能从每次呼气中回收水分，白天则躲在潮湿的洞穴中。生理学家克努特·施密特-尼尔森在20世纪50年代揭示了它们的生存之道。沙鼠、跳鼠和澳大利亚的跳鼠也有类似的肾脏，它们很可能是在新近纪荒漠扩张时演化出来的。骆驼以大得多的体型做到了同样的事：它们能耐受足以让大多数哺乳动物丧命的脱水，然后一次喝下几十升水，在几分钟内恢复水分。"
+  },
+  {
+   "k": "Brown fat owes its colour to dense mitochondria that carry a special protein, UCP1, which lets protons leak back across the inner membrane so that food energy is released as heat instead of being stored. This non-shivering heat warms newborn mammals, including human babies, and rewarms hibernators such as ground squirrels and bats when they wake. Heat-making UCP1 appears to be a feature of placental mammals, probably arising near their Cretaceous origin; pigs lost it and keep warm by other means. Bergmann's rule describes a cruder, whole-body version of the same problem: populations of a species tend to run larger and rounder in cold climates, since a bigger body has less surface area per unit of volume to lose heat from.",
+   "v": "褐色脂肪的颜色来自密集的线粒体，这些线粒体带有一种特殊蛋白UCP1，它让质子回漏穿过线粒体内膜，使食物中的能量以热的形式释放，而不是被储存起来。这种非颤抖产热为新生的哺乳动物（包括人类婴儿）保暖，也让地松鼠和蝙蝠等冬眠动物在苏醒时重新暖和起来。能产热的UCP1似乎是有胎盘哺乳动物的特征，可能出现在它们于白垩纪起源前后；猪已经失去了它，改用其他方式保暖。贝格曼法则描述了同一问题更粗略的全身版本：同一物种的种群在寒冷气候中往往体型更大、更圆，因为身体越大，单位体积可供散热的表面积就越小。"
+  },
+  {
+   "k": "A tail fin enlarges the surface at the end of the body so that each sideways sweep pushes more water backwards. Ordovician jawless fish such as Arandaspis and Sacabambaspis already had one, though they were clumsy swimmers. Sharks and sturgeons have an uneven, heterocercal tail with the spine running into the upper lobe, which also gives lift; most bony fish have an evenly forked homocercal tail, and fast swimmers such as tuna a stiff crescent. Ichthyosaurs evolved a fish-like tail anew, while whales beat horizontal flukes up and down. Pufferfish and their kin reversed the trend, fusing tail vertebrae into a stiff, reduced fin and swimming instead by rippling the dorsal and anal fins, trading speed for manoeuvrability.",
+   "v": "尾鳍扩大了身体末端的表面积，使每一次向侧面的摆动都能把更多的水推向后方。奥陶纪的无颌鱼，如阿兰达甲鱼和萨卡班巴鱼，已经有了尾鳍，只是游得相当笨拙。鲨鱼和鲟鱼的尾鳍上下不对称，属于歪尾，脊柱延伸进上叶，还能提供升力；大多数硬骨鱼的尾鳍是均匀分叉的正尾，而金枪鱼等快速游泳者的尾鳍是坚硬的新月形。鱼龙重新演化出了类似鱼的尾巴，而鲸则上下拍打水平的尾叶。河鲀及其近亲则逆转了这一趋势：它们把尾椎愈合成一片僵硬、退化的尾鳍，改用波动背鳍和臀鳍来游泳，以速度换取灵活性。"
+  },
+  {
+   "k": "Reptile scales are folds of the epidermis hardened with keratin proteins, including a family found only in reptiles and birds, so they form a dry, tough, waterproof coat that frees the animal from damp places. Unlike fish scales they contain no bone and are not shed singly: snakes slough the whole outer layer in one piece, lizards in flakes. They appeared with the first reptiles of the Carboniferous such as Hylonomus, and survive today on the legs and feet of birds. Geckos turned the same scales into millions of branching setae that grip surfaces by van der Waals force alone, snakes' belly scales have a microscopic friction that grips better moving forward than back, and pangolins thickened theirs with extra keratin into overlapping plates, the only mammal to do so.",
+   "v": "爬行动物的鳞片是表皮的褶皱，由角蛋白硬化而成，其中包括一类只存在于爬行动物和鸟类中的角蛋白，因此它们形成了干燥、坚韧、防水的外衣，使动物不再依赖潮湿环境。与鱼鳞不同，它们不含骨质，也不会单片脱落：蛇整张蜕去外层，蜥蜴则成片脱落。它们随石炭纪最早的爬行动物（如林蜥）一同出现，至今仍保留在鸟类的腿和脚上。壁虎把同样的鳞片变成了数以百万计的分叉刚毛，仅凭范德华力就能抓住物体表面；蛇腹部的鳞片具有微观的摩擦结构，向前时比向后时抓得更牢；穿山甲则用额外的角蛋白把鳞片加厚成层层相叠的甲片，是唯一这样做的哺乳动物。"
+  },
+  {
+   "k": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals. Land mammals in dry country store fat the same way but concentrated in one place instead of spread under the skin: a camel's hump and a fat-tailed dwarf lemur's tail both work as fat reservoirs that leave the rest of the body slim for losing heat.",
+   "v": "鲸脂是夹杂着胶原纤维的厚厚脂肪层，位于鲸、海豹、海象和海牛的皮肤之下。在水中，它的保温效果远胜毛皮；它还能使身体变得流线型、增加浮力，并在长期禁食时作为能量储备，例如座头鲸迁徙去繁殖时。北极的弓头鲸鲸脂厚达约半米。鲸脂是随着哺乳动物重返海洋而演化出来的，先出现在古近纪的鲸类中，后来又出现在海豹中。干旱地区的陆生哺乳动物也以同样的方式储存脂肪，只是集中在一处，而不是分布在皮下：骆驼的驼峰和肥尾鼠狐猴的尾巴都是脂肪库，让身体其余部分保持瘦削，便于散热。"
+  },
+  {
+   "k": "In whales and sirenians the nostrils migrated back over millions of years to sit on top of the skull, so a breath takes only an instant at the surface before diving again. Toothed whales went further, turning the airway into a sound-making organ: a sperm whale's single external opening is a left nostril used only for breathing, while the right nasal passage, closed off inside the head, drives the clicks it hunts by through fatty tissues in its forehead.",
+   "v": "在鲸类和海牛类中，鼻孔经过数百万年逐渐后移，最终位于头顶，因此在水面换一口气只需一瞬间，随即便可再次下潜。齿鲸走得更远，把气道变成了发声器官：抹香鲸唯一的外鼻孔是只用于呼吸的左鼻孔，而封闭在头内的右鼻道则产生它用来捕猎的咔嗒声，并让声音穿过前额的脂肪组织传出。"
+  },
+  {
+   "k": "Flippers evolved independently at least half a dozen times as land mammals and reptiles returned to the sea: whale and sirenian forelimbs became paddles while the hindlimbs shrank away, seals and sea lions kept all four as flippers, and plesiosaurs and sea turtles turned their limbs into long, stiff hydrofoils beaten up and down or rowed like oars. A plesiosaur's four flippers let it fly through the water on its forelimbs alone, using the hindlimbs only to steer.",
+   "v": "在陆生哺乳动物和爬行动物重返海洋的过程中，鳍状肢至少独立演化了六次：鲸类和海牛类的前肢变成了桨，后肢则萎缩消失；海豹和海狮把四肢都保留为鳍状肢；蛇颈龙类和海龟则把四肢变成又长又硬的水翼，上下拍打或像船桨一样划动。蛇颈龙的四片鳍状肢使它仅靠前肢就能在水中“飞行”，后肢只用来掌控方向。"
+  },
+  {
+   "k": "Baleen whales lost their teeth and grew hundreds of keratin plates instead, each frayed at the inner edge into a mat of bristles that traps small animals as the whale forces a mouthful of water back out past them. A right whale swims slowly with its mouth agape, skimming plankton continuously, while a humpback lunges open-mouthed into a shoal and its throat pleats balloon out to take in a volume of water bigger than its own body.",
+   "v": "须鲸失去了牙齿，取而代之长出数百片角蛋白板，每片的内缘都散开成一片刷毛，当鲸把满口的水从板间压出时，小动物就被截留下来。露脊鲸张着大嘴缓缓游动，不断撇取浮游生物；座头鲸则张口冲进鱼群，喉部的褶沟像气球一样鼓起，吞入比自身身体还大的水量。"
+  },
+  {
+   "k": "Echinoderms move, grip and often feed with a water vascular system: a ring canal around the mouth sends branches down each arm to thousands of tube feet, each a small hydraulic piston worked by squeezing a muscular bulb. A sea star can wrap dozens of tube feet around a mussel's two shells and pull steadily until the mussel's muscle tires, while a sea urchin uses the same system to right itself if flipped over and to pass food along grooves towards its mouth.",
+   "v": "棘皮动物靠水管系统移动、抓握，常常也靠它进食：环绕口部的环管向每条腕分出支管，通向成千上万的管足，每只管足都是一个小小的液压活塞，靠挤压肌肉质的坛囊来驱动。海星能用几十只管足裹住贻贝的两片壳，持续拉扯，直到贻贝的闭壳肌疲惫不堪；海胆则用同一套系统在被翻倒时翻正身体，并沿着沟槽把食物送向口部。"
+  },
+  {
+   "k": "Habitual bipedalism carries real costs for its balance in exchange for freeing the hands: an S-shaped spine centres the weight of the head over the hips, the pelvis widens and the foot grows an arch to spread the shock of each stride. Theropod dinosaurs and their bird descendants walked this way on strong hind legs with a long counterbalancing tail or, in birds, a short one, while early hominins traded a climbing ape's long arms for a stiffened lower back and straightened knees, at the price of a narrower birth canal and a lifetime risk of back and hip strain.",
+   "v": "习惯性的两足行走为了解放双手，在平衡上付出了实实在在的代价：S形的脊柱让头部的重量落在髋部正上方，骨盆变宽，足部长出足弓，以分散每一步的冲击。兽脚类恐龙及其后代鸟类就是这样用强壮的后腿行走的，靠一条长尾巴保持平衡，鸟类的尾巴则很短；早期人族则舍弃了攀爬猿类的长臂，换来更坚挺的下背部和伸直的膝盖，代价是更窄的产道，以及一生中腰背和髋部劳损的风险。"
+  },
+  {
+   "k": "A hoof is an overgrown toenail wrapped around the toe's tip, giving a hard, wear-resistant surface for running on open ground at the cost of fine manipulation. Odd-toed ungulates such as horses carry their weight on a single enlarged third toe, while even-toed ungulates such as deer and camels bear it on two toes of equal size; both lineages lost or shrank their other digits as they moved from browsing in forests onto the open plains of the Cenozoic.",
+   "v": "蹄是包裹在趾尖上的过度生长的趾甲，为在开阔地面上奔跑提供了坚硬耐磨的表面，代价是失去了精细的操作能力。马等奇蹄类用一根增大的第三趾承重，而鹿和骆驼等偶蹄类则用两根大小相等的趾承重；随着它们从森林中啃食枝叶转向新生代的开阔平原，两个支系的其他趾都消失或缩小了。"
+  },
+  {
+   "k": "Tusks are teeth, usually incisors or canines, that grow continuously and project past the closed mouth: an elephant's are enlarged upper incisors that keep growing throughout its life, a walrus's are canines used to haul its bulk onto ice and probe the seabed for molluscs, and a wild boar's curved lower canines are kept sharp by constant wear against the upper ones. In many species only, or mostly, one sex grows large tusks, and they double as a visible sign of strength in contests over mates.",
+   "v": "獠牙是持续生长、在嘴闭合时仍伸出口外的牙齿，通常是门齿或犬齿：大象的獠牙是终生不断生长的增大上门齿；海象的獠牙是犬齿，用来把笨重的身体拖上冰面，并在海底探寻软体动物；野猪弯曲的下犬齿则因与上犬齿不断摩擦而保持锋利。在许多物种中，只有或主要是一种性别长出大獠牙，它们同时也是争夺配偶时显而易见的力量象征。"
+  },
+  {
+   "k": "A cat's claws are normally held retracted by elastic ligaments and only extended by tendon-pulling muscles when needed, which keeps the points from being worn down by everyday walking, unlike a dog's claws, which stay out and blunt with use. Most cats, including Smilodon and other sabretooths, could fully retract their claws this way; cheetahs are the exception among living cats, keeping theirs permanently extended for extra grip at speed.",
+   "v": "猫的爪子平时由弹性韧带拉着缩回，只有在需要时才由牵拉肌腱的肌肉伸出，这样爪尖就不会在日常行走中磨钝；狗的爪子则不同，总是露在外面，用久了就变钝。大多数猫科动物，包括刃齿虎和其他剑齿类，都能这样完全收起爪子；猎豹是现生猫科动物中的例外，它的爪子始终伸出，以便在高速奔跑时获得额外的抓地力。"
+  },
+  {
+   "k": "Fliers, burrowers and air-breathers of the water can change layer: Rise and Sink move them up or down, for an action, and only into a layer of the tile no foe holds. A flier up in the sky passes over any ground without harm, and a burrower underground is out of reach of the hunters above. Land animals that have learned Swimming can swim out onto the shallow sea along the coast and onto lakes; those that have learned Diving can sink to the bed of that water for a while, but one still down there when the turn ends drowns and loses all its HP.",
+   "v": "飞行动物、掘穴动物和水中呼吸空气的动物可以换层：“升空”和“下沉”让它们向上或向下移动，消耗一次行动，且只能进入该格中没有敌人占据的那一层。在天空高处的飞行动物可以安然飞越任何地面，而地下的掘穴动物则不会被上面的猎食者够到。学会了“游泳”的陆地动物可以游到沿岸浅海和湖泊上；学会了“潜水”的则能沉到这些水域的底部待上一阵，但回合结束时仍在水底的会溺死，失去全部 HP。"
+  },
+  {
+   "k": "The sky layer opens in the Triassic, with the first pterosaurs: before it no animal reaches the open sky. Birds, pterosaurs, bats, gliders and insects that migrate on the high winds, such as the monarch butterfly, fly there freely. Other flying insects can rise into it too, but only drift: they can't move about up there. Animals without wings that glide or balloon up there must come down again: any of them still in the sky when the turn ends loses all its HP.",
+   "v": "天空层从三叠纪第一批翼龙出现时开放：在此之前，任何动物都到不了开阔的天空。鸟、翼龙、蝙蝠、滑翔动物，以及借高空风迁飞的昆虫（比如黑脉金斑蝶）可以在天空中自由飞行。其他会飞的昆虫也能升上天空，但只能随风飘荡：在天上不能移动。没有翅膀、靠滑翔或气球飞行升上天空的动物必须再降下来：回合结束时还在天上的会失去全部 HP。"
+  },
+  {
+   "k": "An ambusher that hasn't yet moved or acted this turn strikes for 25% more damage, unless the target is vigilant; a camouflaged animal ambushes too.",
+   "v": "本回合还没有移动或行动过的伏击者发动攻击时伤害提高 25%，除非目标有警戒；伪装的动物也能伏击。"
+  },
+  {
+   "k": "The wild {0} copied the {1}'s sounds ({2}): every wild animal knows them now",
+   "v": "野生的{0}模仿了{1}的叫声（{2}）：如今所有野生动物都会了"
+  },
+  {
+   "k": "The wild {0} copied the {1}'s blows ({2}): every wild animal knows them now",
+   "v": "野生的{0}学会了{1}的招式（{2}）：如今所有野生动物都会了"
+  },
+  {
+   "k": "The wild {0} took on the {1}'s colours ({2}): every wild animal knows them now",
+   "v": "野生的{0}学会了{1}的体色（{2}）：如今所有野生动物都有了"
+  },
+  {
+   "k": "Calamites and tree ferns",
+   "v": "芦木与树蕨"
+  },
+  {
+   "k": "Warning colours",
+   "v": "警戒色"
+  },
+  {
+   "k": "Mimicry ring",
+   "v": "拟态环"
+  },
+  {
+   "k": "Tool use",
+   "v": "使用工具"
+  },
+  {
+   "k": "Bright colours that advertise poison: no hunter swallows it whole, and an AI player's or wild species that has attacked one animal in warning colours never goes for one again, nor for their harmless mimics.",
+   "v": "鲜艳的颜色宣告自己有毒：没有猎手能把它整个吞下；AI 玩家或野生的物种只要攻击过一次带警戒色的动物，就再也不会攻击任何带警戒色的动物，也不攻击它们无害的模仿者。"
+  },
+  {
+   "k": "Wears the one warning pattern many poisonous species share, so hunters learn it faster: it counts as warning colours, and when anything attacks it, every AI player's and wild species with a group on its tile or next to it learns to leave warning colours alone too.",
+   "v": "身上是许多有毒物种共用的同一种警戒图案，猎手学得更快：它算作有警戒色；只要有动物攻击它，所在格及相邻格上有族群的每个 AI 玩家物种和野生物种也都学会不去碰警戒色。"
+  },
+  {
+   "k": "Uses stones and rocks as tools: it can break into armour with the special action Shell smash.",
+   "v": "把石头和岩块当作工具：可以用特殊行动“砸壳”破开护甲。"
+  },
+  {
+   "k": "While stationed",
+   "v": "停驻时"
+  },
+  {
+   "k": "the {0} learnt to fear its warning colours",
+   "v": "{0}学会了害怕它的警戒色"
+  },
+  {
+   "k": "AI players and wild animals that have learnt to fear warning colours don't attack it",
+   "v": "已学会害怕警戒色的 AI 玩家和野生动物不会攻击它"
+  },
+  {
+   "k": "Hard to spot",
+   "v": "难以被发现"
+  },
+  {
+   "k": "Hidden: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
+   "v": "隐蔽：其他玩家看不见它，AI 和野生动物不会主动攻击它；它的攻击算作伏击。回声定位和电感受能识破"
   }
  ]
 }
