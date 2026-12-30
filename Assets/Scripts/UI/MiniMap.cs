@@ -94,6 +94,9 @@ namespace NaturalHistory.UI
             {
                 var row = new VisualElement();
                 row.AddToClassList("lens-key");
+                row.EnableInClassList("selected", MapLens.Highlight == key.text);
+                string name = key.text; // captured per row, not the loop variable
+                row.RegisterCallback<ClickEvent>(e => MapLens.ToggleHighlight(name));
                 var swatch = new VisualElement();
                 swatch.AddToClassList("lens-swatch");
                 if (key.icon is StatusIcon icon && StatusIcons.Of(icon) is Texture2D picture)

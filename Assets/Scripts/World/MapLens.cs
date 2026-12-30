@@ -39,8 +39,20 @@ namespace NaturalHistory.World
         {
             if (Current == lens) return;
             Current = lens;
+            Highlight = null; // the legend it named is gone with it
             Refresh();
         }
+
+        // One legend entry singled out (a click on it in the UI), or null: only the tiles it names
+        // are coloured, everywhere on the map that's been explored, not just on screen
+        public static string Highlight { get; private set; }
+        public static void ToggleHighlight(string name)
+        {
+            Highlight = Highlight == name ? null : name;
+            Refresh();
+        }
+        // What legend entry coloured each tile (Terrain, Biome): for Highlight to filter by
+        private static readonly Dictionary<HexCell, string> kindOf = new();
 
         // Whether the lens is about one animal: it shows nothing until one of yours is selected
         public static bool NeedsAnimal => Current is Lens.Survive or Lens.Tasks;
@@ -115,6 +127,7 @@ namespace NaturalHistory.World
             legend.Clear();
             icons.Clear();
             labels.Clear();
+            kindOf.Clear();
             Note = null;
             shownGroup = Selected;
             shownCell  = shownGroup?.Cell;
@@ -132,6 +145,10 @@ namespace NaturalHistory.World
                     case Lens.Tasks:    Tasks(grid); break;
                 }
             }
+            // a legend entry singled out: only its own tiles keep their colour, over the whole map
+            if (Highlight != null)
+                foreach (var cell in colors.Keys.ToList())
+                    if (!kindOf.TryGetValue(cell, out var name) || name != Highlight) colors.Remove(cell);
             Changed?.Invoke();
         }
 
@@ -147,14 +164,16 @@ namespace NaturalHistory.World
 
         // ---------- Terrain ----------
 
-        // Terrain overlays beyond the ground itself, most striking first: a tile with several shows
-        // only the first that applies. All of these are geological (EraFlora.TerrainGroup: "Terrain"),
-        // whether a TerrainFeature or another shape the ground can take (a river, a cave, a seamount...)
-        private static readonly (string name, Color color, Func<HexCell, bool> has)[] TerrainOverlays =
+        // Dry-ground overlays, shown on the surface (and sky) view, most striking first: a tile with
+        // several shows only the first that applies. All of these are geological (EraFlora.TerrainGroup:
+        // "Terrain"), whether a TerrainFeature or another shape the ground can take (a river, a mesa...).
+        // High mountain isn't its own entry here: it reads as plain Mountain in this lens, the same
+        // colour as any other (it still has its own mechanical effects elsewhere: HabitatCenter, the
+        // sky layer, ClimateHud).
+        private static readonly (string name, Color color, Func<HexCell, bool> has)[] LandOverlays =
         {
             ("Volcano",            new Color(0.86f, 0.25f, 0.16f), c => c.Feature == TerrainFeature.Volcano),
             ("Geothermal field",   new Color(0.95f, 0.55f, 0.20f), c => c.Feature == TerrainFeature.Geothermal),
-            ("High mountain",      new Color(0.92f, 0.94f, 0.98f), c => c.IsHighMountain),
             ("River",              new Color(0.25f, 0.55f, 0.95f), c => c.HasRiver),
             // a reef is a bioworks players build, not a kind of ground, and cliffs and waterfalls are
             // just a boundary between tiles, not a ground of their own: neither counts here
@@ -166,10 +185,16 @@ namespace NaturalHistory.World
             ("Karst towers",       new Color(0.55f, 0.75f, 0.55f), c => c.Feature == TerrainFeature.Karst),
             ("Yardang",            new Color(0.76f, 0.66f, 0.50f), c => c.Feature == TerrainFeature.Yardang),
             ("Glacial cirque",     new Color(0.55f, 0.56f, 0.58f), c => c.Feature == TerrainFeature.Glacial),
-            ("Caves",              new Color(0.55f, 0.45f, 0.38f), c => c.Under == UnderKind.Cave),
+        };
+
+        // Sea-floor overlays, shown only once the Under layer is selected (where the seabed itself is
+        // in view), not mixed into the surface view's legend above. Hydrothermal vents and the
+        // shallower hydrothermal field read as one entry here: both are "Hydrothermal vents" in this
+        // lens (they still render as different models and discoveries, HexGrid.Under/DiscoveryGrounds).
+        private static readonly (string name, Color color, Func<HexCell, bool> has)[] SeaOverlays =
+        {
             ("Seamount",           new Color(0.70f, 0.35f, 0.70f), c => c.UnderFeature == UnderFeature.Volcano),
-            ("Hydrothermal vents", new Color(0.98f, 0.80f, 0.20f), c => c.UnderFeature == UnderFeature.Vents),
-            ("Hydrothermal field", new Color(0.95f, 0.70f, 0.35f), c => c.UnderFeature == UnderFeature.Geothermal),
+            ("Hydrothermal vents", new Color(0.97f, 0.76f, 0.24f), c => c.UnderFeature is UnderFeature.Vents or UnderFeature.Geothermal),
         };
 
         private static void Terrain(HexGrid grid)
@@ -177,32 +202,51 @@ namespace NaturalHistory.World
             var seen = new Dictionary<string, Color>();
             foreach (var cell in Explored(grid))
             {
-                if (UnderView.On) { var (c, n) = GroundOf(cell); colors[cell] = c; seen.TryAdd(n, c); continue; }
                 bool overlaid = false;
-                foreach (var (name, color, has) in TerrainOverlays)
-                {
-                    if (!has(cell)) continue;
-                    colors[cell] = color;
-                    seen.TryAdd(Loc.T(name), color);
-                    overlaid = true;
-                    break;
-                }
-                if (overlaid || EraFlora.TerrainGroup(cell.Terrain.kind) != Loc.T("Terrain")) continue; // a Biome tile: not this lens
+                // land and sea tiles never share an overlay here: which set applies follows the
+                // layer in view, not the lens itself, so switching to Under swaps the legend over
+                // to what's on the seabed instead of mixing both at once
+                if (UnderView.On && cell.IsWater)
+                    foreach (var (name, color, has) in SeaOverlays)
+                    {
+                        if (!has(cell)) continue;
+                        colors[cell] = color;
+                        var n = Loc.T(name);
+                        seen.TryAdd(n, color);
+                        kindOf[cell] = n;
+                        overlaid = true;
+                        break;
+                    }
+                else if (!UnderView.On && !cell.IsWater)
+                    foreach (var (name, color, has) in LandOverlays)
+                    {
+                        if (!has(cell)) continue;
+                        colors[cell] = color;
+                        var n = Loc.T(name);
+                        seen.TryAdd(n, color);
+                        kindOf[cell] = n;
+                        overlaid = true;
+                        break;
+                    }
+                if (overlaid) continue;
+                if (UnderView.On) { var (c, n) = GroundOf(cell); colors[cell] = c; seen.TryAdd(n, c); kindOf[cell] = n; continue; }
+                if (EraFlora.TerrainGroup(cell.Terrain.kind) != Loc.T("Terrain")) continue; // a Biome tile: not this lens
                 var (gc, gn) = GroundOf(cell);
                 colors[cell] = gc;
                 seen.TryAdd(gn, gc);
+                kindOf[cell] = gn;
             }
             foreach (var (name, color) in seen.OrderBy(k => k.Key)) legend.Add(new Key(color, name));
         }
 
-        // The ground's colour and name: the layer below in the underground view
+        // The ground's colour and name: the layer below in the underground view. Caves aren't their
+        // own entry here either, same as High mountain above: a cave reads as plain Rock in this lens.
         private static (Color, string) GroundOf(HexCell cell)
         {
             if (UnderView.On)
                 return cell.Under switch
                 {
-                    UnderKind.Rock       => (new Color(0.45f, 0.36f, 0.27f), Loc.T("Rock")),
-                    UnderKind.Cave       => (new Color(0.30f, 0.26f, 0.24f), Loc.T("Caves")),
+                    UnderKind.Rock or UnderKind.Cave => (new Color(0.45f, 0.36f, 0.27f), Loc.T("Rock")),
                     UnderKind.Seabed     => (new Color(0.30f, 0.62f, 0.78f), Loc.T("Seabed")),
                     UnderKind.DeepSeabed => (new Color(0.12f, 0.26f, 0.50f), Loc.T("Deep sea")),
                     UnderKind.Lakebed    => (new Color(0.38f, 0.64f, 0.70f), Loc.T("Lakebed")),
@@ -246,7 +290,9 @@ namespace NaturalHistory.World
                 {
                     if (cell.Feature != feature) continue;
                     colors[cell] = color;
-                    seen.TryAdd(Loc.T(name), color);
+                    var n = Loc.T(name);
+                    seen.TryAdd(n, color);
+                    kindOf[cell] = n;
                     matched = true;
                     break;
                 }
@@ -256,6 +302,7 @@ namespace NaturalHistory.World
                 var name2 = BiomeName(cell.Terrain.kind);
                 colors[cell] = color2;
                 seen.TryAdd(name2, color2);
+                kindOf[cell] = name2;
             }
             foreach (var (name, color) in seen.OrderBy(k => k.Key)) legend.Add(new Key(color, name));
         }

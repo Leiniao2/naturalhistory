@@ -16,7 +16,7 @@ namespace NaturalHistory.World
         private const float TileSolid  = 0.6f;
         private const float Lift       = 0.03f;  // above the tile surface
         private const float Inset      = 0.96f;  // of the tile's radius: a thin gap between tiles
-        private const float InnerAlpha = 0.55f, RimAlpha = 0.78f;
+        private const float InnerAlpha = 0.90f, RimAlpha = 0.97f; // near-opaque: legible against the ground under it
         private const int Steps = 3;             // points along each edge, so the wash follows the tile's slope
 
         private static Material material;
