@@ -156,6 +156,14 @@ namespace NaturalHistory.World
             {
                 bare = 1f;
                 float rel = c.y - site.GroundAt(at);
+                // Grass and forest used to only ever reach a little way up a mountain's edge, because
+                // the edge itself barely dipped below the body's own height. Now a coastal edge's foot
+                // can sit far below it (EdgeHeight, HexGrid.cs), stretching the slope out, so checking
+                // `rel` alone against a fixed share of maxH let grass creep up wherever the relief
+                // noise happened to dip low, however far up that longer slope it was. footZone instead
+                // fades grass and forest out by a set distance up the mask itself, so they stay a band
+                // right at the true foot regardless of how far down that foot now reaches.
+                float footZone = site.Hill || site.Table ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.05f, Mask(at)));
                 if (site.Hill)
                 {
                     float hd = site.Detail(at);
@@ -192,7 +200,7 @@ namespace NaturalHistory.World
                 if (site.Green) // grassy foot on gentle ground
                 {
                     float grass = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp((0.07f + 0.08f * detail) * maxH, (0.13f + 0.08f * detail) * maxH, rel)))
-                                * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 0.65f, up));
+                                * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 0.65f, up)) * footZone;
                     color = Color.Lerp(color, Foothill * shade, grass);
                     bare *= 1f - grass;
                 }
@@ -200,7 +208,7 @@ namespace NaturalHistory.World
                 {
                     float line = Mathf.Min((0.15f + 0.6f * site.Lush + 0.12f * (detail - 0.5f)) * maxH, snowY - 0.05f * maxH);
                     float forest = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(line - 0.05f * maxH, line + 0.03f * maxH, rel)))
-                                 * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.34f - 0.12f * site.Lush, 0.5f - 0.12f * site.Lush, up));
+                                 * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.34f - 0.12f * site.Lush, 0.5f - 0.12f * site.Lush, up)) * footZone;
                     var trees = Color.Lerp(Foothill, Color.Lerp(MountainForest, MountainForestLight, detail), Mathf.Clamp01(site.Lush * 1.6f)) * shade;
                     color = Color.Lerp(color, trees, forest);
                     bare *= 1f - forest;
