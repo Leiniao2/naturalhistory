@@ -6744,12 +6744,13 @@ namespace NaturalHistory.World
                 float hk = Range(rng, 0.6f, 0.75f);
                 // the fleece: the dome's top is grey-white, its sides olive-brown
                 W5Dome(b, rng, c, R, R * hk, Color.Lerp(olive, hoar, 0.7f), Color.Lerp(foot, olive, 0.5f), 0.09f);
-                // the lumpy top: a few low bulges of fleece
-                for (int k = 0, nb = i == 0 ? rng.Next(2, 4) : rng.Next(0, 2); k < nb; k++)
+                // the lumpy top: shallow bulges of fleece sunk mostly into the hummock, so they
+                // ripple its surface rather than sitting proud of it like separate caps
+                for (int k = 0, nb = i == 0 ? rng.Next(3, 5) : rng.Next(1, 3); k < nb; k++)
                 {
-                    var q = c + Around(Turn(rng)) * R * Range(rng, 0.25f, 0.6f);
-                    float rr = R * Range(rng, 0.3f, 0.45f), dy = R * hk * (1f - Mathf.Pow((q - c).magnitude / R, 2f)) * 0.8f;
-                    W5Dome(b, rng, q + Vector3.up * dy, rr, rr * 0.55f, Tone(hoar, Range(rng, 0.95f, 1.03f)), Color.Lerp(olive, hoar, 0.5f), 0.1f);
+                    var q = c + Around(Turn(rng)) * R * Range(rng, 0.2f, 0.65f);
+                    float rr = R * Range(rng, 0.35f, 0.55f), dy = R * hk * (1f - Mathf.Pow((q - c).magnitude / R, 2f)) * 0.22f;
+                    W5Dome(b, rng, q + Vector3.up * dy, rr, rr * 0.3f, Tone(hoar, Range(rng, 0.95f, 1.03f)), Color.Lerp(olive, hoar, 0.5f), 0.22f);
                 }
                 // shoot tips standing out of it: an olive shoot ending in a white hair tuft
                 for (int k = 0, m = 5 + (int)(6 * R / r); k < m; k++)
