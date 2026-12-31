@@ -103,6 +103,7 @@ public static class Harness
                     "saltlake"     => MapFeatureMeshes.CreateSaltLake(new System.Random(seed), 1f, false, Flat),
                     "pinksaltlake" => MapFeatureMeshes.CreateSaltLake(new System.Random(seed), 1f, true, Flat),
                     "glacial"      => MapFeatureMeshes.CreateGlacial(new System.Random(seed), 1f, Flat),
+                    "sinkhole"     => MapFeatureMeshes.CreateKarst(new System.Random(seed), 1f, Flat, false, 0.8f, TerrainKind.Plain, MapFeatureMeshes.KarstForm.Sinkhole),
                     "karst"        => MapFeatureMeshes.CreateKarst(new System.Random(seed), 1f, Flat, false, 0.8f),
                     _ => throw new ArgumentException($"unknown feature '{a[1]}'"),
                 };
@@ -126,6 +127,18 @@ namespace NaturalHistory.World
             { float top = 0, rim = 0; for (int i = 0; i < b.VertexCount; i++) top = Mathf.Max(top, b.Vertex(i).y); for (int i = 0; i < b.VertexCount; i++) { var v = b.Vertex(i); if (v.y > 0.5f * top) rim = Mathf.Max(rim, new Vector2(v.x, v.z).magnitude); } System.Console.WriteLine($"host top {top} rim {rim} size {host.size}"); }
             if (climber != null) AddClimber(b, rng, Vector3.zero, 0, host.size, climber);
             return b.ToMesh("host");
+        }
+    }
+}
+
+namespace NaturalHistory.World
+{
+    public static partial class MapFeatureMeshes
+    {
+        // BioworkDens.cs is not in the preview build: UnderFlora's one call to its lathe is drawn as a plain blob here
+        static void DenLathe(Builder b, System.Random rng, Vector3 at, (float r, float y, Color c)[] profile, int segs, float jitter, float stretch = 0f, float toward = 0f)
+        {
+            AddBlob(b, rng, at + Vector3.up * profile[profile.Length - 1].y * 0.5f, profile[0].r, 0.7f, 0, profile[0].c);
         }
     }
 }

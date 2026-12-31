@@ -105,7 +105,7 @@ namespace NaturalHistory.World
                 case KarstForm.PeakCluster:      AddPeakCluster(b, rng, size, ground); break;
                 case KarstForm.StoneForest:      AddStoneForest(b, rng, size, ground); break;
                 case KarstForm.Haystacks:        AddHaystacks(b, rng, size, ground, moisture); break;
-                case KarstForm.Sinkhole:         AddSinkhole(b, rng, size, ground); break;
+                case KarstForm.Sinkhole:         AddPit(b, rng, size, ground); break;
                 case KarstForm.CaveHill:         AddCaveHill(b, rng, size, ground); break;
                 case KarstForm.PiercedHill:      AddPiercedHill(b, rng, size, ground); break;
                 case KarstForm.CaveDoline:       AddSinkhole(b, rng, size, ground, true); break;
@@ -812,6 +812,76 @@ namespace NaturalHistory.World
                 bool nearHill = spots.Exists(s => (s - p).magnitude < 0.12f * size);
                 if (!nearHill && rng.NextDouble() < 0.5) continue;
                 AddPlant(b, rng, new Vector3(p.x, ground(p) + 0.025f * size, p.y), size * Range(rng, 0.018f, 0.03f), 0.85f, 1);
+            }
+        }
+
+        // ---- Tiankeng / cenote: ordinary rolling hill country with one great collapse pit in it, steep
+        //      grey walls straight down to a floor at the tile's own ground, a pool or a lost forest at the
+        //      bottom. Nothing else: no plateau, no towers.
+
+        static void AddPit(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
+        {
+            float a = size * 0.8660254f, seed = Range(rng, 0f, 100f);
+            var pit = new Vector2(Range(rng, -0.08f, 0.08f), Range(rng, -0.06f, 0.06f)) * size;
+            float pr = size * Range(rng, 0.3f, 0.36f), H = size * Range(rng, 0.2f, 0.26f);
+            float stretch = Range(rng, 0.8f, 1.25f), turn = Range(rng, 0f, Mathf.PI);
+            // the outline: ragged, a little elongated, never a circle
+            float Edge(Vector2 p)
+            {
+                var d = p - pit;
+                float ang = Mathf.Atan2(d.x, d.y);
+                float oval = 1f + (stretch - 1f) * 0.5f * Mathf.Cos(2f * (ang - turn));
+                float rag = Mathf.PerlinNoise(seed + Mathf.Cos(ang) * 2.2f, seed + Mathf.Sin(ang) * 2.2f)
+                          + 0.5f * Mathf.PerlinNoise(seed * 1.7f + Mathf.Cos(ang) * 6f, seed * 1.3f + Mathf.Sin(ang) * 6f);
+                return pr * oval * (0.82f + 0.36f * rag / 1.5f);
+            }
+            // the hill round it: a smooth round swell, highest in the middle, settling into the ground by the
+            // hex's edge midpoints (a round dome, not a hexagonal pyramid)
+            float Hill(Vector2 p)
+            {
+                float swell = 1f - Mathf.SmoothStep(0.05f, 0.97f, p.magnitude / a);
+                float rolling = 0.82f + 0.36f * Mathf.PerlinNoise(seed + p.x / size * 2.6f, seed + p.y / size * 2.6f);
+                return H * swell * rolling;
+            }
+            float Surface(Vector2 p)
+            {
+                float e = Edge(p), d = (p - pit).magnitude;
+                float wall = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(e - 0.02f * size, e + 0.02f * size, d));
+                return Hill(p) * wall;
+            }
+            AddHeightField(b, size, 60, Surface, ground, (m, h, nrm) =>
+            {
+                float steep = Mathf.InverseLerp(0.8f, 0.45f, nrm.y); // 1 on a sheer face
+                float n = Mathf.PerlinNoise(m.x / size * 9f + seed, m.z / size * 9f);
+                var turf = Color.Lerp(Foothill, Foothill * 1.25f, n) * Range(rng, 0.96f, 1.04f);
+                if (steep < 0.05f) return turf;
+                // grey limestone, streaked dark where water runs, creepers clinging in places
+                float v = Mathf.PerlinNoise(m.x / size * 14f + seed, m.z / size * 14f + m.y / size * 3f);
+                var rock = Color.Lerp(CliffGrey, LimestonePale, Mathf.PerlinNoise(m.x / size * 22f, m.z / size * 22f + m.y / size * 7f) * 0.35f);
+                if (v < 0.32f) rock = Color.Lerp(rock, KarstStain, (0.32f - v) * 2f);
+                if (v > 0.74f) rock = Color.Lerp(rock, Canopy(m, size) * 0.9f, 0.7f);
+                return Color.Lerp(turf, rock * (h < H * 0.4f ? 0.78f : 1f), Mathf.SmoothStep(0f, 1f, steep * 1.6f));
+            });
+            var floor = new Vector3(pit.x, ground(pit), pit.y);
+            if (rng.NextDouble() < 0.5)
+            {
+                AddPond(b, rng, floor + Vector3.up * 0.006f * size, pr * 0.62f, CenoteBlue);
+                AddPond(b, rng, floor + Vector3.up * 0.007f * size, pr * 0.32f, CenoteBlue * 0.7f);
+            }
+            else
+                for (int i = rng.Next(12, 18); i > 0; i--) // a lost forest at the bottom
+                {
+                    float ang = Range(rng, 0f, Mathf.PI * 2f), d = Mathf.Sqrt((float)rng.NextDouble()) * pr * 0.55f;
+                    var q = pit + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * d;
+                    AddPlant(b, rng, new Vector3(q.x, ground(q) + 0.02f * size, q.y), size * Range(rng, 0.02f, 0.035f), 0.85f, 1);
+                }
+            // trees and creepers along the lip
+            for (int i = 0; i < 14; i++)
+            {
+                float ang = i / 14f * Mathf.PI * 2f + Range(rng, -0.12f, 0.12f);
+                var dir = new Vector2(Mathf.Sin(ang), Mathf.Cos(ang));
+                var q = pit + dir * (Edge(pit + dir) + 0.035f * size);
+                AddPlant(b, rng, new Vector3(q.x, ground(q) + Surface(q), q.y), size * Range(rng, 0.018f, 0.028f), 0.8f, 1);
             }
         }
 
