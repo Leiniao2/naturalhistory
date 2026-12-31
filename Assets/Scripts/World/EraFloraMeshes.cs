@@ -326,7 +326,7 @@ namespace NaturalHistory.World
             // of them stood apart over open ground, CardStand)
             bool cards = CardCrown(canopy);
             bool big = BigTree(canopy) && !cards;
-            var trees = HexScatter(rng, big ? rng.Next(3, 5) : dense ? rng.Next(9, 13) : rng.Next(7, 10), apothem * 0.95f, (big ? 0.5f : dense ? 0.17f : cards ? CardStandGap : 0.22f) * size, new List<Vector2>(),
+            var trees = HexScatter(rng, big ? rng.Next(3, 5) : dense ? Thin(rng.Next(9, 13)) : Thin(rng.Next(7, 10)), apothem * 0.95f, (big ? 0.5f : dense ? 0.17f : cards ? CardStandGap : 0.22f) * size, new List<Vector2>(),
                                    0.2f * size * TargetSpan(canopy), 0.35f * size * TargetSpan(canopy)); // (round a biowork: its crown clear of it, and of the view to it)
             int feature = 0;
             for (int i = 1; i < trees.Count; i++) if (trees[i].sqrMagnitude < trees[feature].sqrMagnitude) feature = i;
@@ -364,6 +364,11 @@ namespace NaturalHistory.World
         // and at least this far apart (× the cell size), so seven to nine crowns close up
         const float CardStandSize = 0.8f;
         const float CardStandGap  = 0.24f;
+
+        // Forests are thinned to this share of their trees, so the crowns don't hide the animals under them
+        // (not the few big trees of a banyan or flame-tree stand)
+        const float StandThin = 0.65f;
+        static int Thin(int trees) => Mathf.Max(3, Mathf.RoundToInt(trees * StandThin));
 
         // Share of a stand's trees (besides the big middle one) that a climber grows on
         const float ClimberShare = 0.4f;
