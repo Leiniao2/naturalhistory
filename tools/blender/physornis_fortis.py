@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_pal_bird as nb  # noqa: E402
+import gastornis_giganteus as g  # noqa: E402  (its eye and leg-detail parts)
 from mathutils import Vector  # noqa: E402
 
 
@@ -50,6 +51,13 @@ def hatchet_beak(b, s, bb):
         pts.append(tuple(c))
         radii.append(r)
     b.add(nh.tube(pts, radii, sides=20, scale_xy=(W / H, 1.0)), s.beak_col)
+    # the gape line along the blade and a nostril slit on each side near the base
+    for sx in (-1, 1):
+        seam = [(sx * radii[k] * (W / H) * 0.9, pts[k][1], pts[k][2] - radii[k] * 0.35) for k in range(0, n)]
+        b.add(nh.tube(seam, [0.0075] * len(seam), sides=6), g.BEAK_SEAM)
+        b.add(nh.ellipsoid((sx * radii[1] * (W / H) * 0.85, pts[1][1] - L * 0.04, pts[1][2] + radii[1] * 0.45),
+                           (0.013, 0.05, 0.015), subdivisions=2), g.BEAK_SEAM)
+
 
 SPEC = nb.Spec(
     name="PhysornisFortis",
@@ -59,7 +67,8 @@ SPEC = nb.Spec(
     leg_len=0.9, leg_r=0.08, thigh_r=0.17, toe_len=0.21,
     wing=0.16, tail=0.30,
     plumage=(0.36, 0.33, 0.28), back=(0.22, 0.20, 0.17), pale=(0.72, 0.68, 0.58),
-    head_col=(0.30, 0.27, 0.23), beak_col=(0.55, 0.50, 0.40), leg_col=(0.46, 0.42, 0.32), eye_r=0.022,
+    head_col=(0.30, 0.27, 0.23), beak_col=(0.55, 0.50, 0.40), leg_col=(0.46, 0.42, 0.32), eye_r=0.04, eye_fn=g.eye, extra_fn=g.details,
+    bare_cols=(g.BEAK_SEAM, g.CLAW),
     shaggy=0.8, voxel=0.013, max_tris=14000,
 )
 

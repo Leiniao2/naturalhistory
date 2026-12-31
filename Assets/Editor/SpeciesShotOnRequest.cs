@@ -121,7 +121,7 @@ namespace NaturalHistory.EditorTools
             MapFeatureMeshes.MassifSite Site(Vector2 origin, bool[] joined, bool saddle) => new()
             {
                 Apothem = apothem, Joined = joined, Rock = Color.white, EdgeRock = new[] { Color.white, Color.white, Color.white, Color.white, Color.white, Color.white },
-                Snow = 0.3f, EdgeSnow = new[] { 0.3f, 0.3f, 0.3f, 0.3f, 0.3f, 0.3f }, Saddle = saddle, GroundAt = _ => 0f,
+                Snow = 0.3f, EdgeSnow = new[] { 0.3f, 0.3f, 0.3f, 0.3f, 0.3f, 0.3f }, Saddle = saddle, GroundAt = _ => 0f, Height = 1f,
                 Relief = p => Relief(origin + p), Detail = p => Mathf.PerlinNoise((origin.x + p.x) * 4f, (origin.y + p.y) * 4f),
             };
             var parts = new System.Collections.Generic.List<CombineInstance>

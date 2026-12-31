@@ -926,18 +926,44 @@ namespace NaturalHistory.World
             }
         }
 
-        // Bubble algae and marimo: glossy green balls. `elongate` instead stands them up into
-        // narrow, upright sacs (thalassocystis: "elongated, bladder- or sac-like fronds"), with no
-        // glossy highlight - a real bladder-like frond doesn't read as a wet, round bubble.
+        // Bubble algae and marimo: glossy round balls. `elongate` builds upright, ridged, sac-like
+        // fronds instead (AddAlgalSacs) - a real bladder-like frond with lengthwise striations
+        // doesn't read as a wet, round bubble, however much a plain blob is stretched.
         static void AddBubbles(Builder b, System.Random rng, Vector3 root, float s, Color c, bool elongate = false)
         {
+            if (elongate) { AddAlgalSacs(b, rng, root, s, c); return; }
             for (int i = rng.Next(4, 9); i > 0; i--)
             {
                 float r = s * Range(rng, 0.15f, 0.35f);
-                float squash = elongate ? Range(rng, 1.8f, 2.6f) : 1f;
-                var at = root + Jitter(rng, s * 0.8f) + Vector3.up * r * squash * 0.75f;
-                AddBlob(b, rng, at, r, squash, 0, Shade(rng, c, 0.06f));
-                if (!elongate) AddGem(b, at + new Vector3(-0.35f, 0.6f, 0.35f) * r, Vector3.one * r * 0.18f, Color.Lerp(c, Color.white, 0.7f), Vector3.up); // glint
+                var at = root + Jitter(rng, s * 0.8f) + Vector3.up * r * 0.8f;
+                AddBlob(b, rng, at, r, 1f, 0, Shade(rng, c, 0.06f));
+                AddGem(b, at + new Vector3(-0.35f, 0.6f, 0.35f) * r, Vector3.one * r * 0.18f, Color.Lerp(c, Color.white, 0.7f), Vector3.up); // glint
+            }
+        }
+
+        // Thalassocystis: a cluster of upright, bladder-like fronds, narrow at the foot, bulging
+        // through the middle and tapering to a rounded tip, each ridge (DenLathe's per-segment
+        // jitter, held nearly constant up the whole height) running the frond's full length - the
+        // "fine lengthwise striations" the fossil is described by, not a smooth round ball.
+        static void AddAlgalSacs(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        {
+            var dark = Shade(rng, c * 0.75f, 0.05f);
+            var light = Shade(rng, Color.Lerp(c, Color.white, 0.25f), 0.05f);
+            for (int i = rng.Next(3, 6); i > 0; i--)
+            {
+                var foot = root + Jitter(rng, s * 0.7f);
+                float h = s * Range(rng, 1.4f, 2.1f), r = s * Range(rng, 0.22f, 0.32f);
+                var profile = new (float r, float y, Color c)[]
+                {
+                    (0f,        0f,        dark),
+                    (r * 0.5f,  h * 0.08f, dark),
+                    (r * 0.88f, h * 0.32f, c),
+                    (r,         h * 0.58f, c),
+                    (r * 0.82f, h * 0.8f,  light),
+                    (r * 0.4f,  h * 0.94f, light),
+                    (0f,        h,         light),
+                };
+                DenLathe(b, rng, foot, profile, rng.Next(9, 12), Range(rng, 0.16f, 0.24f));
             }
         }
 
