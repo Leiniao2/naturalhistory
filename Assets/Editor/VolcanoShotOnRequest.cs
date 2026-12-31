@@ -74,8 +74,9 @@ namespace NaturalHistory.EditorTools
                         var site = new MapFeatureMeshes.MassifSite
                         {
                             Apothem = Apothem, BaseY = 0f, Joined = new bool[6], Rock = Color.white, EdgeRock = new Color[6],
-                            Snow = snow, EdgeSnow = new float[6], Green = true, Lush = 0f, Period = Core.GeologicalAge.Neogene,
-                            GroundAt = _ => 0f, Saddle = volcano,
+                            Snow = snow, EdgeSnow = new float[6], EdgeFoot = new Color[6], EdgeReach = new float[6],
+                            Period = Core.GeologicalAge.Neogene,
+                            GroundAt = _ => 0f, Saddle = volcano, Height = 1f,
                         };
                         var origin = at;
                         site.Relief = p => Relief(origin + p);
@@ -84,6 +85,7 @@ namespace NaturalHistory.EditorTools
                         {
                             site.Joined[e] = MountainAt(at + Dir(e) * 2f * Apothem);
                             site.EdgeRock[e] = Color.white; site.EdgeSnow[e] = snow;
+                            site.EdgeFoot[e] = new Color(0.38f, 0.40f, 0.27f); site.EdgeReach[e] = 0.13f;
                         }
                         meshes.Add((HexTile(new Color(0.42f, 0.52f, 0.26f)), at));
                         meshes.Add((MapFeatureMeshes.CreateMassif(rng, 1f, site), at));
