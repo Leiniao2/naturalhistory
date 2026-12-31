@@ -33,9 +33,9 @@ namespace NaturalHistory.World
         public string tint;           // hex; multiplies the form's leaf colours (white = as is)
         public float size = 1f;       // its real typical height in metres (tools/flora/plant_heights.json for the sources)
 
-        // How wide the map draws it, in cells: 0.75 * (size / 5)^(1/3), the animals' rule (0.75 * length^(1/3), the
-        // length in metres) with 5 m as the plant's standard height instead of 1 m. No age parameter.
-        public float Span => 0.75f * Mathf.Pow(Mathf.Max(size, 1e-4f) / 5f, 1f / 3f);
+        // How wide the map draws it, in cells: 0.75 * (size / 10)^(1/3), the animals' rule (0.75 * length^(1/3), the
+        // length in metres) with 10 m as the plant's standard height instead of 1 m. No age parameter.
+        public float Span => 0.75f * Mathf.Pow(Mathf.Max(size, 1e-4f) / 10f, 1f / 3f);
         public string description;
 
         [NonSerialized] public Color Tint = Color.white;

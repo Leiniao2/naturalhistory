@@ -451,7 +451,7 @@ namespace NaturalHistory.World
         static float AgeWaterSize = 1f;
         // No age parameter, as the animals' zoom is gone (SpeciesColonies.AgeZoom): every plant density is 1 in every
         // period, and plants are sized by the one rule (PlantDefinition.Span)
-        static float WaterBoost(GeologicalAge age) => 1f;
+        static float WaterBoost(GeologicalAge age) => 2f; // seabed and lakebed beds: 1 and 1.18 came out too sparse
         static float AgeBoost(GeologicalAge age) => 1f;
         // Land tiles in every period: 1.5x the ground plants and flowers, packed a little closer
         // so they all fit in the hex (trees are a fixed handful a tile: CreatePlantStand)
