@@ -883,8 +883,9 @@ namespace NaturalHistory.World
             if (cell.IsWater) return TerrainFeature.None;
             // (canyons are switched off for now, their model wasn't good enough: CanyonAxis and CreateCanyon stay)
             // A glacier that has retreated leaves its cirque and moraine behind on cold hill country
-            // (ColdPeak): near the poles, or next to tundra or an ice sheet
-            if (kind == TerrainKind.Hill && ColdPeak(cell, r) && TileRoll(q, r, 11) < 0.05f) return TerrainFeature.Glacial;
+            // right against a mountain massif: truly near the poles, with a mountain (or elevation
+            // 3+) neighbour for it to have been carved into
+            if (kind == TerrainKind.Hill && lat > 0.6f && high > 0 && TileRoll(q, r, 11) < 0.05f) return TerrainFeature.Glacial;
 
             bool forest = cell.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle;
             if (cell.Feature != TerrainFeature.None && !forest) return TerrainFeature.None;
