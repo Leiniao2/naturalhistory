@@ -1022,13 +1022,15 @@ namespace NaturalHistory.World
             }
 
             // Rock faces: red sandstone in dry country, basalt by volcanoes, chalk and limestone on
-            // some mild coasts, granite elsewhere. A mountain tile's own hex wall (where a land cliff
-            // drops to a lower neighbour below the massif's foot) keeps the massif's own rock colour
-            // (HexGrid.MountainRock) instead, so the procedural peak and the ground it stands on don't
-            // meet in an unrelated colour - the same rock just keeps going down.
+            // some mild coasts, granite elsewhere. A tile whose own swell is a massif (a real mountain,
+            // which never actually grows a land-cliff wall of its own - IsLandCliff excludes it, its
+            // foot always slopes instead - or a Hill, which does) keeps the massif's own rock colour
+            // (HexGrid.MountainRock) on any cliff wall it still stands beside, instead of an unrelated
+            // climate-based pick, so the procedural swell and the rock below/beside it read as one.
+            bool massif = cell.IsMountain || IsHillTile(cell);
             var cliff = Granite;
             bool dry = cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
-            if (cell.IsMountain)                 cliff = MountainRock(cell);
+            if (massif)                           cliff = MountainRock(cell);
             else if (volcanic)                   cliff = Basalt;
             else if (dry && a > 0.4f)            cliff = Sandstone;
             else if (lat > 0.3f && lat < 0.65f && b < 0.25f) cliff = Chalk;
@@ -1074,18 +1076,17 @@ namespace NaturalHistory.World
             // colour it meets - the lower tile it drops to at the foot for a land cliff, or its own
             // ground on top where the foot is open sea or a lake - so it still doesn't read as an
             // unrelated colour dropped in from nowhere (white cliffs keep their own chalk tint regardless)
-            string cliffTex;
-            if (cell.IsMountain)
-            {
-                var (_, mdry, mcold, mgreen) = Surroundings(cell);
-                cliffTex = mdry > mcold && mdry >= mgreen ? "CliffSandstone" : mcold > mgreen ? "CliffChalk" : "CliffGranite";
-            }
-            else cliffTex = cliff == Sandstone ? "CliffSandstone" : cliff == Basalt ? "CliffBasalt" : cliff == Chalk ? "CliffChalk"
-                           : cliff == Limestone ? "CliffLimestone" : "CliffGranite";
+            // A massif's own wall keeps "CliffGranite" regardless of climate: it is the one surface
+            // whose own baked colour is close to neutral grey, so the tint above (the massif's own
+            // rock colour) carries the hue almost unchanged - CliffSandstone's baked-in orange, for
+            // instance, would show through any tint and still clash with a tan or grey massif above it.
+            string cliffTex = massif ? "CliffGranite"
+                             : cliff == Sandstone ? "CliffSandstone" : cliff == Basalt ? "CliffBasalt" : cliff == Chalk ? "CliffChalk"
+                             : cliff == Limestone ? "CliffLimestone" : "CliffGranite";
             var cliffSurface = Surface(cliffTex);
-            // A mountain's own wall keeps its rock colour outright (see above): no blending toward
+            // A massif's own wall keeps its rock colour outright (see above): no blending toward
             // whatever lies at its foot, the same way the massif mesh above it never blends either.
-            if (cell.Feature != TerrainFeature.WhiteCliffs && !cell.IsMountain)
+            if (cell.Feature != TerrainFeature.WhiteCliffs && !massif)
             {
                 Color? foot = null;
                 foreach (var n in GetNeighbors(cell))
@@ -1102,7 +1103,7 @@ namespace NaturalHistory.World
                 cliff = Color.Lerp(cliff, footColor, 0.18f);
             }
 
-            cell.SetGroundLook(recolor, cliff, shore, flood);
+            cell.SetGroundLook(recolor, cliff, shore, flood, massif);
             cell.SetSurface(ground, cliffSurface);
         }
 

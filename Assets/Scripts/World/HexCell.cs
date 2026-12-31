@@ -319,6 +319,7 @@ namespace NaturalHistory.World
 
         static readonly int RecolorId   = Shader.PropertyToID("_Recolor");
         static readonly int CliffTintId = Shader.PropertyToID("_CliffTint");
+        static readonly int MassifId    = Shader.PropertyToID("_Massif");
         static readonly int ShoreId     = Shader.PropertyToID("_Shore");
         static readonly int FloodId     = Shader.PropertyToID("_Flood");
 
@@ -326,8 +327,11 @@ namespace NaturalHistory.World
         // recolor.rgb repaints the ground texture's shading in that colour by recolor.a (white or red
         // sand, black gravel…), cliff tints its rock faces (granite, sandstone, basalt, chalk) and
         // shore.rgb is the colour of the beach where it meets the sea, shore.a 1 for sand, 0 for rock.
-        // flood: how much of the ground shows wet hollows and pools (floodplains, deltas).
-        public void SetGroundLook(Vector4 recolor, Color cliff, Vector4 shore, float flood = 0f)
+        // flood: how much of the ground shows wet hollows and pools (floodplains, deltas). massif: this
+        // tile's own swell is a mountain or hill (HexGrid.SetGroundLook), so its cliff face is shaded
+        // like one (procedural rock grain, HexTerrain.shader) instead of a photographic cliff texture,
+        // reading as the same rock the swell above or beside it is built from, not a different material.
+        public void SetGroundLook(Vector4 recolor, Color cliff, Vector4 shore, float flood = 0f, bool massif = false)
         {
             groundRecolor = recolor;
             groundFlood = flood;
@@ -337,6 +341,7 @@ namespace NaturalHistory.World
             propBlock.SetFloat(FloodId, flood);
             propBlock.SetVector(RecolorId, recolor);
             propBlock.SetColor(CliffTintId, cliff);
+            propBlock.SetFloat(MassifId, massif ? 1f : 0f);
             propBlock.SetVector(ShoreId, shore);
             meshRenderer.SetPropertyBlock(propBlock);
         }

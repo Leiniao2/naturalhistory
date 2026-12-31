@@ -18,6 +18,12 @@ Shader "NaturalHistory/HexTerrain"
         _SideDarken   ("Side Darken", Range(0, 1)) = 0.35
         _EdgeDarken   ("Hex Edge Darken", Range(0, 1)) = 0.25
         _CliffTint    ("Cliff Rock Tint", Color) = (1, 0.97, 0.93, 1)
+        // A tile whose own swell is a massif (HexGrid.SetGroundLook: a mountain or a hill, both built
+        // from World/MapFeatureMeshes.CreateMassif): its cliff face skips the photographic _CliffTex
+        // for the same procedural grain the massif itself is shaded with (RockDetail, MapFeatureFlap.cginc),
+        // so a wall right under or beside a massif reads as the same rock continuing down, not a
+        // different, photo-textured material glued on at the seam.
+        [HideInInspector] _Massif ("Massif cliff (procedural rock, no texture)", Float) = 0
         _Land         ("Land (rock faces, surf)", Float) = 1
         [HideInInspector] _Recolor ("Ground recolour (rgb colour, a amount)", Vector) = (1, 1, 1, 0)
         [HideInInspector] _Shore   ("Beach (rgb sand colour, a 1 sand / 0 rock)", Vector) = (0.93, 0.8, 0.55, 0)
@@ -62,6 +68,7 @@ Shader "NaturalHistory/HexTerrain"
             half   _SideDarken;
             half   _EdgeDarken;
             half4  _CliffTint;
+            half   _Massif;
             half   _Land;
             float  _WrapShift;
             float4 _Recolor;
@@ -200,6 +207,43 @@ Shader "NaturalHistory/HexTerrain"
                 }
             }
 
+            // The same procedural rock grain the massif itself is shaded with up close (World/
+            // MapFeatureMeshes.CreateMassif, RockDetail in MapFeatureFlap.cginc), ported in rather than
+            // shared, since that file's ApplyFlap/other helpers need properties this shader doesn't
+            // declare. World-space, so it lines up seamlessly across neighbouring tiles.
+            float MassifHash(float3 p)
+            {
+                p = frac(p * 0.3183099 + 0.1) * 17.0;
+                return frac(p.x * p.y * p.z * (p.x + p.y + p.z));
+            }
+            float MassifNoise(float3 x)
+            {
+                float3 i = floor(x), f = frac(x);
+                f = f * f * (3.0 - 2.0 * f);
+                return lerp(lerp(lerp(MassifHash(i),                   MassifHash(i + float3(1, 0, 0)), f.x),
+                                 lerp(MassifHash(i + float3(0, 1, 0)), MassifHash(i + float3(1, 1, 0)), f.x), f.y),
+                            lerp(lerp(MassifHash(i + float3(0, 0, 1)), MassifHash(i + float3(1, 0, 1)), f.x),
+                                 lerp(MassifHash(i + float3(0, 1, 1)), MassifHash(i + float3(1, 1, 1)), f.x), f.y), f.z);
+            }
+            float MassifRidge(float3 x) { return 1.0 - abs(2.0 * MassifNoise(x) - 1.0); }
+
+            half3 MassifGrain(float3 positionWS)
+            {
+                float grain = 0, shown = 0, freq = 22.0;
+                [unroll] for (int o = 0; o < 3; o++)
+                {
+                    float3 p = positionWS * float3(1.0, 1.6, 1.0) * freq + o * 17.0;
+                    float fade = saturate((0.6 - length(fwidth(p))) / 0.4); // gone below ~2 pixels a cycle
+                    if (fade > 0.001)
+                    {
+                        grain += (MassifRidge(p) - 0.5) * fade * (o == 2 ? 1.4 : 1.0);
+                        shown  = max(shown, fade);
+                    }
+                    freq *= 2.3;
+                }
+                return _CliffTint.rgb * clamp(1.0 + 0.3 * grain * shown, 0.7, 1.2);
+            }
+
             // Bare rock on steep land faces, darker and wet near the waterline. cw1/cw2 (0..1, from
             // _CliffEdgeTint[e].a times how close this point is to edge e1/e2): how much this point's
             // rock leans toward the neighbouring tile's own cliff rock across its nearest edge(s), so
@@ -209,7 +253,8 @@ Shader "NaturalHistory/HexTerrain"
             half3 CliffRock(float3 worldPos, float3 p, float3 n, int e1, int e2, half cw1, half cw2)
             {
                 float2 uv = n.y > 0.5 ? p.xz : (abs(n.x) > abs(n.z) ? p.zy : p.xy);
-                half3 rock = SAMPLE_TEXTURE2D(_CliffTex, sampler_CliffTex, uv * 1.5).rgb * _CliffTint.rgb;
+                half3 rock = _Massif > 0.5 ? MassifGrain(worldPos)
+                           : SAMPLE_TEXTURE2D(_CliffTex, sampler_CliffTex, uv * 1.5).rgb * _CliffTint.rgb;
                 half a1 = saturate(_CliffEdgeTint[e1].a) * cw1, a2 = saturate(_CliffEdgeTint[e2].a) * cw2;
                 if (a1 + a2 > 0.001)
                 {
