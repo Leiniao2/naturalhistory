@@ -160,29 +160,34 @@ namespace NaturalHistory.World
             float tableH = site.TableTop - site.BaseY; // a mesa's top above this tile (one world height for the whole table)
             // Where the tile's own surface falls steeply under the massif (toward a much lower
             // neighbour; the terrain shader draws that as flat rock, HexTerrain.shader under n.y 0.35),
-            // the massif stays just above it, rough, down to the rim: the same dense mesh, grain and
-            // banded colour as the slopes above, instead of a smooth, coarse terrain face
+            // the massif stays just above it, rough, instead of sinking below to hide under the ground
+            // and let that smooth, coarse terrain face show through. Weighted by the body's own mask m
+            // (not a separate, narrow band of its own next to the tile's true edge): a steep slope
+            // commonly runs through the whole outer taper, not just the last sliver of it (a coastline
+            // or a much lower neighbour's own ground, HexGrid.LocalGround, keeps a tile's inner 60%
+            // flat and ramps the outer 40% - most of the taper - in one straight slope down to the rim).
+            // Fading crust only in a narrow fixed-width band there (the previous approach) held this
+            // lift at a near-constant height across that whole steep outer taper and then collapsed it
+            // in that one narrow band - a hard, roughly cylindrical shelf with a sharp ring where it
+            // met the ground, instead of a tapering cone. Scaling by m instead means the lift dies away
+            // exactly as the body's own silhouette does, reaching zero together with m at the tile's
+            // true boundary (flush with the neighbour there, as intended) - and, since m already uses
+            // CurvedEdgeDistance and the foot-irregularity noise, the crust's own foot now exactly
+            // follows the body's foot line instead of tracing its own separately-wobbled one.
             float steepEps = site.Apothem / n * 0.5f;
-            float Crust(Vector2 p)
+            float Crust(Vector2 p, float m)
             {
-                if (site.Hill || site.Table) return 0f;
+                if (site.Hill || site.Table || m <= 0f) return 0f;
                 float g0 = site.GroundAt(p);
                 float gx = site.GroundAt(p + new Vector2(steepEps, 0f)) - g0, gz = site.GroundAt(p + new Vector2(0f, steepEps)) - g0;
                 float ny = steepEps / Mathf.Sqrt(gx * gx + gz * gz + steepEps * steepEps);
                 float w = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.45f, ny));
-                if (w <= 0f) return 0f;
-                // flush with the ground right at the rim, which the neighbour shares; the rim itself
-                // wobbles by the same map-wide noise as Mask's foot line, so it doesn't trace a
-                // perfectly straight line parallel to the tile's true edge
-                float wobble = 0.5f * site.Apothem * (site.Detail(p) - 0.5f);
-                for (int e = 0; e < 6; e++)
-                    if (!site.Joined[e]) w *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((EdgeDistance(e, p) - wobble) / (0.06f * site.Apothem)));
-                return w;
+                return w * m;
             }
             Vector3 Point(Vector2 p)
             {
                 float m = Mask(p);
-                float crust = Crust(p);
+                float crust = Crust(p, m);
                 float y;
                 if (site.Table)
                 {
