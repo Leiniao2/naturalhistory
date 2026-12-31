@@ -181,7 +181,7 @@ namespace NaturalHistory.World
             ("Mesa",               new Color(0.80f, 0.45f, 0.25f), c => c.Feature == TerrainFeature.Mesa),
             // canyons are switched off for now (CanyonAxis's model wasn't good enough)
             ("Salt lake",          new Color(0.85f, 0.90f, 0.95f), c => c.Feature is TerrainFeature.SaltLake or TerrainFeature.PinkSaltLake),
-            ("Danxia (rainbow hills)", new Color(0.92f, 0.35f, 0.45f), c => c.Feature == TerrainFeature.Danxia),
+            ("Danxia", new Color(0.92f, 0.35f, 0.45f), c => c.Feature == TerrainFeature.Danxia),
             ("Karst towers",       new Color(0.55f, 0.75f, 0.55f), c => c.Feature == TerrainFeature.Karst),
             ("Yardang",            new Color(0.76f, 0.66f, 0.50f), c => c.Feature == TerrainFeature.Yardang),
             ("Glacial cirque",     new Color(0.55f, 0.56f, 0.58f), c => c.Feature == TerrainFeature.Glacial),

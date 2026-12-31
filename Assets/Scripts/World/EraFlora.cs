@@ -139,7 +139,7 @@ namespace NaturalHistory.World
             TerrainFeature.WhiteCliffs  => Loc.T("White cliffs"),
             TerrainFeature.SaltLake     => Loc.T("Salt lake"),
             TerrainFeature.PinkSaltLake => Loc.T("Pink salt lake"),
-            TerrainFeature.Danxia       => Loc.T("Danxia (rainbow hills)"),
+            TerrainFeature.Danxia       => Loc.T("Danxia"),
             TerrainFeature.Karst        => Loc.T("Karst towers"),
             TerrainFeature.Geothermal   => Loc.T("Geothermal field"),
             TerrainFeature.Yardang      => Loc.T("Yardang"),

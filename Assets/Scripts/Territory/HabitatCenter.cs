@@ -118,7 +118,7 @@ namespace NaturalHistory.Territory
             TerrainFeature.Mesa         => "Mesa",
             TerrainFeature.WhiteCliffs  => "White cliffs",
             TerrainFeature.SaltLake or TerrainFeature.PinkSaltLake => "Salt lake",
-            TerrainFeature.Danxia       => "Danxia (rainbow hills)",
+            TerrainFeature.Danxia       => "Danxia",
             TerrainFeature.Karst        => "Karst towers",
             TerrainFeature.Yardang      => "Yardang",
             TerrainFeature.Glacial      => "Glacial cirque",
