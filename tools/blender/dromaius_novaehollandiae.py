@@ -25,6 +25,7 @@ import nh_neo_bigbird as q  # noqa: E402
 
 SPEC = q.Spec(
     name="DromaiusNovaehollandiae",
+    detail=True,
     hip=0.72, body=(0.165, 0.30, 0.185), body_tilt=10, leg_r=0.050,
     neck=((0, -0.22, 0.155), (0, -0.30, 0.42), (0, -0.32, 0.64)), neck_r=(0.052, 0.034, 0.026),
     head_r=0.040, beak_len=0.075, beak_h=0.030, hook=0.0, wing=0.0, tail=0.0,

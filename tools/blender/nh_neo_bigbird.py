@@ -74,6 +74,8 @@ class Spec:
     eye_at: tuple = (-0.3, 0.22)  # with head_stations: eye position (dy, dz) in head_r units
     bill_fn: object = None       # opt-in bill: bill_fn(base, s) -> bmesh replacing the tube beak
                                  # (e.g. nh_b2_quaternary_kit.bill, a keeled loft); base as usual
+    detail: bool = False         # opt-in finer parts: knee and heel joints, scutes down the shank, toe
+                                 # knuckles, long curved claws and nostrils (default: as before)
     gape: tuple = None           # opt-in (hinge, tip, half width) offsets from the head centre for
                                  # the mouth cut, for a bill_fn bill that isn't straight along -Y
 
@@ -149,6 +151,18 @@ def build(s):
             claws.append((tip, d, r))
         b.add(nh.tube([tuple(foot + Vector((0, 0, r * 0.5))), tuple(foot + Vector((0, s.hip * 0.06, r * 0.3)))],
                       [r * 0.4, r * 0.25], sides=6), LEG)
+        if s.detail:
+            b.add(nh.ellipsoid(tuple(knee), (r * 1.5, r * 1.6, r * 1.5), subdivisions=2), LEG)                     # the knee
+            b.add(nh.ellipsoid(tuple(ankle + Vector((0, r * 0.4, 0))), (r * 1.05, r * 1.15, r * 1.0), subdivisions=2), LEG)  # the heel
+            for k in range(1, 8):                                    # scutes: plates down the front of the shank and tarsus
+                t = k / 8
+                pp = knee.lerp(ankle, t) if t < 0.5 else ankle.lerp(foot + Vector((0, 0, r * 0.5)), (t - 0.5) * 2)
+                rr = r * (1.0 - 0.3 * t)
+                b.add(nh.ellipsoid(tuple(pp + Vector((0, -rr * 0.25, 0))), (rr * 0.95, rr * 1.0, r * 0.26), subdivisions=1), LEG)
+            for a in (-0.45, 0.0, 0.45):
+                d = Vector((math.sin(a), -math.cos(a), 0))
+                for j in (0.4, 0.75):                                # toe knuckles
+                    b.add(nh.ellipsoid(tuple(foot + d * s.hip * 0.16 * j + Vector((0, 0, r * 0.45))), (r * 0.58,) * 3, subdivisions=1), LEG)
     fused = b.fuse(voxel=s.voxel, smooth=4, smooth_factor=0.5, max_tris=s.max_tris)
     fused.normal_update()
     if s.hair > 0:
@@ -220,8 +234,18 @@ def build(s):
     if ref is not None:
         ref.free()
     for tip, d, r in claws:
-        mb.add(nh.tube([tuple(tip - d * r * 0.3), tuple(tip + d * r * 1.2 + Vector((0, 0, -r * 0.3)))], [r * 0.3, 0.0],
-                       sides=6), CLAW)
+        if s.detail:   # a long, curved, side-flattened claw
+            mb.add(nh.tube([tuple(tip - d * r * 0.5), tuple(tip + d * r * 1.3 + Vector((0, 0, -r * 0.1))),
+                            tuple(tip + d * r * 2.4 + Vector((0, 0, -r * 0.9)))], [r * 0.55, r * 0.38, 0.0], sides=8,
+                           scale_xy=(0.65, 1.0)), CLAW)
+        else:
+            mb.add(nh.tube([tuple(tip - d * r * 0.3), tuple(tip + d * r * 1.2 + Vector((0, 0, -r * 0.3)))], [r * 0.3, 0.0],
+                           sides=6), CLAW)
+    if s.detail and s.bill_fn is None:   # nostrils: a dark slit on each side of the upper bill near its base
+        hw = s.beak_h * 0.5 * (s.beak_wide if s.beak_wide > 0 else 0.45 if s.hook > 0.3 else 0.8)
+        for sx in (-1, 1):
+            mb.add(nh.ellipsoid((sx * hw * 0.85, base.y - s.beak_len * 0.2, base.z + s.beak_h * 0.1),
+                                (max(hw * 0.14, s.voxel * 0.35), s.beak_len * 0.09, s.beak_h * 0.06), subdivisions=1), s.dark)
     obj = mb.to_object(s.name)
     if s.jaw:
         nh.mark_jaw(obj, gape_hinge, gape_tip, beak_w, depth=s.beak_h * 0.6, reach=reach)

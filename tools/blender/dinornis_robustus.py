@@ -30,6 +30,7 @@ SPEC = q.Spec(
     # (size diagrams after Worthy & Holdaway; the bolt-upright museum pose is outdated), long bare
     # shanks below a shaggy skirt, total length bill to tail ~3 m (= sizeCm)
     name="DinornisRobustus",
+    detail=True,
     hip=1.45, body=(0.46, 1.10, 0.50), body_tilt=-6, leg_r=0.085,
     neck=((0, -1.00, 0.02), (0, -1.27, 0.36), (0, -1.40, 0.68), (0, -1.43, 0.86)),
     neck_r=(0.24, 0.115, 0.085, 0.07),

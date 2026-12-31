@@ -25,6 +25,7 @@ import nh_neo_bigbird as q  # noqa: E402
 
 SPEC = q.Spec(
     name="RheaAmericana",
+    detail=True,
     hip=0.68, body=(0.175, 0.315, 0.195), body_tilt=8, leg_r=0.048,
     neck=((0, -0.235, 0.175), (0, -0.335, 0.455), (0, -0.355, 0.69)), neck_r=(0.052, 0.036, 0.028),
     head_r=0.037, beak_len=0.082, beak_h=0.032, hook=0.0, wing=0.155, tail=0.0,

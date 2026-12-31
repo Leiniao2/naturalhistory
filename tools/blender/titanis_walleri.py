@@ -53,6 +53,7 @@ def hatchet_beak(base, s):
 
 SPEC = bb.Spec(
     name="TitanisWalleri",
+    detail=True,
     hip=0.78, body=(0.28, 0.56, 0.30), body_tilt=6,
     leg_r=0.085,
     neck=((0, -0.34, 0.14), (0, -0.52, 0.36), (0, -0.56, 0.58)), neck_r=(0.145, 0.125, 0.115),
