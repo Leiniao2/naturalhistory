@@ -23,6 +23,7 @@ namespace NaturalHistory.Players
         public List<int> centers;      // the player's habitat centers, column and row of each in turn (Player.Centers)
         public List<int> centerLayers; // ... and the layer of each (MapLayer; missing in older saves: the surface)
         public bool hasCenters;        // false in saves from before more centers could be founded (the start cell is the one)
+        public List<string> centerBuilders; // ... and the species that founded each ("": the start center, or older saves: the first starter)
         public List<int> centerFounders; // ... and the player who founded each (Player.Index; missing in older saves: its owner)
 
         public static PlayerSetup For(FactionDefinition faction, bool human) => new()
@@ -41,6 +42,7 @@ namespace NaturalHistory.Players
             copy.centers  = centers != null ? new List<int>(centers) : null;
             copy.centerLayers = centerLayers != null ? new List<int>(centerLayers) : null;
             copy.centerFounders = centerFounders != null ? new List<int>(centerFounders) : null;
+            copy.centerBuilders = centerBuilders != null ? new List<string>(centerBuilders) : null;
             return copy;
         }
 
@@ -52,6 +54,7 @@ namespace NaturalHistory.Players
             copy.centers = null;
             copy.centerLayers = null;
             copy.centerFounders = null;
+            copy.centerBuilders = null;
             copy.hasCenters = false;
             return copy;
         }
@@ -97,6 +100,14 @@ namespace NaturalHistory.Players
         // The start center is the player's cradle (TerritoryManager.CradleOf): a rival who holds it has
         // conquered them. Who founded each center the player holds, for those taken from another (Founder)
         public Dictionary<CenterSite, int> FoundedBy { get; } = new();
+        // The species that founded each center (species id), for the camp it is drawn with (HabitatGrove);
+        // the start center has none: its camp is the first starter's
+        public Dictionary<CenterSite, string> Builders { get; } = new();
+        public Data.SpeciesDefinition BuilderOf(CenterSite site)
+        {
+            if (Builders.TryGetValue(site, out var id) && !string.IsNullOrEmpty(id)) return Data.GameDataLoader.GetSpecies(id);
+            return Starters.Select(Data.GameDataLoader.GetSpecies).FirstOrDefault(d => d != null);
+        }
         public int Founder(CenterSite site) => FoundedBy.TryGetValue(site, out int i) ? i : Index;
 
         public Player(int index, PlayerSetup setup)
@@ -133,6 +144,7 @@ namespace NaturalHistory.Players
                 centers        = new List<int>(),
                 centerLayers   = new List<int>(),
                 centerFounders = new List<int>(),
+                centerBuilders = new List<string>(),
                 hasCenters     = true,
             };
             if (StartCell != null) (setup.startCol, setup.startRow) = StartCell.Coordinates.ToOffsetCoordinates();
@@ -143,6 +155,7 @@ namespace NaturalHistory.Players
                 setup.centers.Add(row);
                 setup.centerLayers.Add((int)c.Layer);
                 setup.centerFounders.Add(Founder(c));
+                setup.centerBuilders.Add(Builders.TryGetValue(c, out var bid) ? bid : "");
             }
             return setup;
         }

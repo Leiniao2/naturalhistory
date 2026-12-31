@@ -589,6 +589,7 @@ namespace NaturalHistory.Territory
             int cost = keeps ? EvolutionManager.Instance.FoundCost(group) : 0;
             owner.Centers.Add(new CenterSite(cell, layer));
             owner.FoundedBy.Remove(new CenterSite(cell, layer)); // founded by its owner (Player.Founder)
+            owner.Builders[new CenterSite(cell, layer)] = founder.id; // its camp is the founder's kind (HabitatGrove)
             if (keeps)
             {
                 EvolutionManager.Instance.Pay(group, cost);
@@ -670,6 +671,7 @@ namespace NaturalHistory.Territory
             int founder = owner.Founder(site);
             owner.Centers.Remove(site);
             owner.FoundedBy.Remove(site);
+            if (owner.Builders.Remove(site, out var builtBy)) by.Builders[site] = builtBy; else by.Builders.Remove(site);
             if (!by.Centers.Contains(site)) by.Centers.Add(site);
             if (founder != by.Index) by.FoundedBy[site] = founder; else by.FoundedBy.Remove(site); // taken back: unmarked
             capturedAt[site] = (by.Index, Turn);

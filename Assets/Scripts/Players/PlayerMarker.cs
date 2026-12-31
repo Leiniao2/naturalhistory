@@ -1,3 +1,4 @@
+using System.Linq;
 using NaturalHistory.World;
 using UnityEngine;
 
@@ -25,13 +26,20 @@ namespace NaturalHistory.Players
         private static Material backMaterial, faceMaterial, ringMaterial;
 
         public static PlayerMarker Create(Player player, HexCell cell) =>
-            Create(cell, Core.Loc.T(player.Name), player.Faction?.id, player.Primary, player.Secondary);
+            Create(cell, Core.Loc.T(player.Name), player.Faction?.id, player.Primary, player.Secondary, BuilderOf(player, cell));
+
+        // The animal the camp is made by: the species that founded the center (the first starter for the start center)
+        private static Data.SpeciesDefinition BuilderOf(Player player, HexCell cell)
+        {
+            var site = player.Centers.FirstOrDefault(c => c.Cell == cell && c.Layer == Player.StartLayer);
+            return site.Cell != null ? player.BuilderOf(site) : player.BuilderOf(player.StartSite);
+        }
 
         // (the older form, with the cell's transform; the standard now finds the floor itself)
         public static PlayerMarker Create(Player player, Transform cell, Vector3 localSurface) =>
             Create(player, cell != null ? cell.GetComponent<HexCell>() : null);
 
-        public static PlayerMarker Create(HexCell cell, string name, string factionId, Color primary, Color secondary)
+        public static PlayerMarker Create(HexCell cell, string name, string factionId, Color primary, Color secondary, Data.SpeciesDefinition builder = null)
         {
             if (cell == null) return null;
             var go = new GameObject($"Center {name}");
@@ -39,7 +47,7 @@ namespace NaturalHistory.Players
             var marker = go.AddComponent<PlayerMarker>();
             marker.cell = cell;
             marker.grid = HexGrid.Instance;
-            HabitatGrove.Create(cell, go.transform);
+            HabitatGrove.Create(cell, go.transform, builder);
             marker.Build(name, factionId, primary, secondary);
             return marker;
         }

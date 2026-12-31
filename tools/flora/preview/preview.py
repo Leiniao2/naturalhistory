@@ -34,7 +34,7 @@ FILES = ["UnderFlora", "BurntMeshes", "HerbShapes", "MapFeatureMeshes", "PlantSp
          "PlantShapes", "ClimberShapes", "EarlyPlantShapes", "UnderMeshes", "UnderFloraForms", "EraFloraMeshes",
          "VolcanoMeshes", "VolcanoField", "PlantFlowers", "KarstMeshes", "PlantLooks", "PlantShapesExtra", "LandFungi",
          "PlantCatalog", "EarlyTrees", "LandformMeshes", "PlantShapesFine", "PlantShapesSpecies", "PlantShapesGround",
-         "PlantShapesUnder", "PlantSpanCalibration"]
+         "PlantShapesUnder", "PlantSpanCalibration", "HabitatCamp"]
 VIEWS = {"quarter": (25, -30), "side": (5, -90), "front": (5, 0), "top": (80, -30), "low": (8, -40)}
 
 

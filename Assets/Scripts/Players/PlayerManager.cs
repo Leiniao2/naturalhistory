@@ -152,6 +152,7 @@ namespace NaturalHistory.Players
                 player.StartCell = starts[i];
                 player.Centers.Clear();
                 player.FoundedBy.Clear();
+                player.Builders.Clear();
                 if (player.StartCell == null) continue;
                 // the saved centers (none left: none), else the start cell
                 if (setups[i].hasCenters)
@@ -164,6 +165,8 @@ namespace NaturalHistory.Players
                         if (c != null && !player.Centers.Contains(site)) player.Centers.Add(site);
                         var founders = setups[i].centerFounders;
                         if (c != null && founders != null && k / 2 < founders.Count && founders[k / 2] != i) player.FoundedBy[site] = founders[k / 2];
+                        var builders = setups[i].centerBuilders;
+                        if (c != null && builders != null && k / 2 < builders.Count && !string.IsNullOrEmpty(builders[k / 2])) player.Builders[site] = builders[k / 2];
                     }
                 else player.Centers.Add(player.StartSite);
                 bool home = player.Centers.Contains(player.StartSite); // its ball or banner stands only while that center does
