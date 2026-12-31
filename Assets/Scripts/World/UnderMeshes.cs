@@ -310,7 +310,7 @@ namespace NaturalHistory.World
         }
 
         // Rough height class of a water plant's form, for picking the big specimens of a tile
-        static float UnderStature(PlantDefinition p) => p.size * p.form switch
+        static float UnderStature(PlantDefinition p) => p.Span * p.form switch
         {
             "Kelp" => 5f, "Ribbon" => 4f, "Lotus" => 3f, "Whorl" => 2.6f, "Feather" => 2.2f, "Rosette" => 2.2f,
             "Fingers" => 1.8f, "Tubes" => 1.8f, "Tuft" => 1.8f, "Grape" => 1.6f, "SeaLettuce" => 1.6f, "Fan" => 1.5f, "Wineglass" => 1.4f,
