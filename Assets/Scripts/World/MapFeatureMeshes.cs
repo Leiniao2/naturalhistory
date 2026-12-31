@@ -30,7 +30,9 @@ namespace NaturalHistory.World
             public float Snow;          // snow line as a fraction of the massif height from the top
             public float[] EdgeSnow;
             public bool Green;          // grassy foot (and, once there are trees, conifers) on the lower slopes
-            public float Lush;          // 0..1: warm, wet mountains cloaked in forest this far up
+            public float Lush;          // 0..1: warm, wet mountains cloaked in forest this far up (this tile's own, the summit's)
+            public float[] EdgeLush;    // …and right at each edge: that neighbour's own climate, so a rainforest foot still
+                                         // greens even while a desert foot on another side of the same peak stays bare
             public Core.GeologicalAge Period; // which trees grow up mountains (MountainTree): none before the Permian
             public float Height;        // Over MassifHeight: a hill is a low swell of the same kind of surface (1: a full massif)
             public bool Hill;           // grassy rolling ground with rock showing on the steeper slopes: no snow, no trees
@@ -128,13 +130,16 @@ namespace NaturalHistory.World
                 else y = site.GroundAt(p) + m * maxH * (0.22f + 0.78f * site.Relief(p)) - 0.02f * size * (1f - m);
                 return new Vector3(p.x, y, p.y);
             }
-            // Snow line and rock tint: this tile's, easing to the shared edge value near each edge
-            (float snow, Color rock) Local(Vector2 p)
+            // Snow line, rock tint and forest cover: this tile's own (the summit's), easing to the
+            // value specific to whichever edge is nearest - so a rainforest foot on one side of a
+            // mountain still greens while a desert foot on another side of the very same peak stays bare.
+            (float snow, Color rock, float lush) Local(Vector2 p)
             {
                 int near = 0; float best = float.MaxValue;
                 for (int e = 0; e < 6; e++) { float d = EdgeDistance(e, p); if (d < best) { best = d; near = e; } }
                 float w = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(best / (0.5f * site.Apothem)));
-                return (Mathf.Lerp(site.Snow, site.EdgeSnow[near], w), Color.Lerp(site.Rock, site.EdgeRock[near], w));
+                return (Mathf.Lerp(site.Snow, site.EdgeSnow[near], w), Color.Lerp(site.Rock, site.EdgeRock[near], w),
+                        Mathf.Lerp(site.Lush, site.EdgeLush[near], w));
             }
 
             float band = maxH * 0.12f;
@@ -173,7 +178,7 @@ namespace NaturalHistory.World
                     bare = 1f - turf;
                     return Color.Lerp(rockHere, turfHere, turf);
                 }
-                var (snow, rockTint) = Local(at);
+                var (snow, rockTint, lush) = Local(at);
                 // variation follows smooth map-wide noise, never a random value per triangle
                 float detail = site.Detail(at);
                 float snowY  = maxH * (1f - snow) + maxH * 0.12f * (detail - 0.5f);
@@ -184,12 +189,12 @@ namespace NaturalHistory.World
                     // red, orange and cream bands of sandstone
                     // (one caprock colour for every mesa, not the region's rock tint, so a table's tiles match)
                     var capColor = snow >= 0.55f ? Snow * (0.97f + 0.03f * detail)
-                                 : site.Lush > 0.3f ? Color.Lerp(MountainForest, MountainForestLight, detail) * shade
+                                 : lush > 0.3f ? Color.Lerp(MountainForest, MountainForestLight, detail) * shade
                                  : Color.Lerp(Rock * 1.25f, CreamRock, 0.35f) * shade;
                     var wall = Strata(c.y + site.BaseY, size, 0f, detail * 0.8f) * shade * Mathf.Lerp(0.82f, 1.02f, up);
                     float capped = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.72f, 0.88f, up)) *
                                    Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(tableH * 0.72f, tableH * 0.86f, rel));
-                    bare = 1f - capped * (snow >= 0.55f || site.Lush > 0.3f ? 1f : 0.4f);
+                    bare = 1f - capped * (snow >= 0.55f || lush > 0.3f ? 1f : 0.4f);
                     return Color.Lerp(wall, capColor, capped);
                 }
                 // Strata: soft bands by world height, wavering with the detail noise; steep faces a touch darker
@@ -204,12 +209,12 @@ namespace NaturalHistory.World
                     color = Color.Lerp(color, Foothill * shade, grass);
                     bare *= 1f - grass;
                 }
-                if (site.Lush > 0f) // forest cloaking warm, wet slopes, up to a ragged tree line
+                if (lush > 0f) // forest cloaking warm, wet slopes, up to a ragged tree line
                 {
-                    float line = Mathf.Min((0.15f + 0.6f * site.Lush + 0.12f * (detail - 0.5f)) * maxH, snowY - 0.05f * maxH);
+                    float line = Mathf.Min((0.15f + 0.6f * lush + 0.12f * (detail - 0.5f)) * maxH, snowY - 0.05f * maxH);
                     float forest = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(line - 0.05f * maxH, line + 0.03f * maxH, rel)))
-                                 * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.34f - 0.12f * site.Lush, 0.5f - 0.12f * site.Lush, up)) * footZone;
-                    var trees = Color.Lerp(Foothill, Color.Lerp(MountainForest, MountainForestLight, detail), Mathf.Clamp01(site.Lush * 1.6f)) * shade;
+                                 * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.34f - 0.12f * lush, 0.5f - 0.12f * lush, up)) * footZone;
+                    var trees = Color.Lerp(Foothill, Color.Lerp(MountainForest, MountainForestLight, detail), Mathf.Clamp01(lush * 1.6f)) * shade;
                     color = Color.Lerp(color, trees, forest);
                     bare *= 1f - forest;
                 }
@@ -267,12 +272,12 @@ namespace NaturalHistory.World
             // Boulders and (where green, in a period with trees) conifers on the lower slopes
             foreach (var p in Scatter(rng, rng.Next(14, 22), site.Apothem * 0.95f, 0.07f * size, new List<Vector2>()))
             {
+                var (snow, rockTint, lush) = Local(p);
                 float m = Mask(p);
-                if (m < 0.04f || m > 0.45f + 0.35f * site.Lush) continue;
+                if (m < 0.04f || m > 0.45f + 0.35f * lush) continue;
                 var at = Point(p);
-                var (snow, rockTint) = Local(p);
                 bool trees = site.Period >= Core.GeologicalAge.Permian;
-                if (trees && site.Lush > 0.3f && rng.NextDouble() < 0.4 + 0.5 * site.Lush)
+                if (trees && lush > 0.3f && rng.NextDouble() < 0.4 + 0.5 * lush)
                     MountainTree(b, rng, at - Vector3.up * 0.01f * size, size, site.Period, lush: true);
                 else if (trees && site.Green && rng.NextDouble() < 0.7)
                     MountainTree(b, rng, at - Vector3.up * 0.01f * size, size, site.Period, lush: false);

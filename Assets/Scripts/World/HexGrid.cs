@@ -537,6 +537,7 @@ namespace NaturalHistory.World
                 EdgeSnow = new float[6],
                 Green    = !icy && green >= 2 && age >= GeologicalAge.Carboniferous, // plants up the foot
                 Lush     = MountainLush(cell, age),
+                EdgeLush = new float[6],
                 // trees up the mountains (MapFeatureMeshes.MountainTree): conifers spread to the
                 // uplands in the Permian (the Carboniferous forests were lowland swamp)
                 Period   = age,
@@ -557,6 +558,7 @@ namespace NaturalHistory.World
                 site.Joined[e]   = hill ? IsHillTile(n) : InSameMassif(cell, n);
                 site.EdgeRock[e] = site.Joined[e] ? (site.Rock + MountainRock(n)) * 0.5f : site.Rock;
                 site.EdgeSnow[e] = site.Joined[e] ? (site.Snow + MountainSnow(n)) * 0.5f : site.Snow;
+                site.EdgeLush[e] = site.Joined[e] ? site.Lush : MountainFootLush(cell, n, age, site.Lush);
             }
             if (saddle)
             {
@@ -637,12 +639,30 @@ namespace NaturalHistory.World
             : 1f - Latitude(cell.Coordinates.R);
 
         // 0..1: how far up a mountain is cloaked in green, on warm, wet mountains once there are
-        // forests (Devonian on): tropical ranges green almost to the snow
+        // forests (Devonian on): tropical ranges green almost to the snow. This is the summit's own
+        // reading (used as a fallback - MountainFootLush below is what each edge of the foot actually shows).
         private float MountainLush(HexCell cell, GeologicalAge age)
         {
             // forest up the slopes only once trees took to the uplands (Permian conifers)
             if (age < GeologicalAge.Permian || cell.Terrain.kind == TerrainKind.IceSheet) return 0f;
             return Mathf.InverseLerp(0.4f, 0.62f, MountainTemperature(cell)) * Mathf.InverseLerp(0.3f, 0.6f, cell.Moisture);
+        }
+
+        // Lush right at one specific edge of the foot: a mountain's own temperature is cooled by its
+        // own full elevation (WorldGenerator.Temperature's lapse rate), even right at its foot, which
+        // is really still at whatever lies just beyond it - so a single, whole-tile Lush value read
+        // a rainforest's own mountains as too cool to green at all, however far down the foot reached
+        // and regardless of which side actually bordered the rainforest and which bordered a desert on
+        // the mountain's far side. Each edge instead reads its own neighbour's climate (falling back to
+        // the summit's own baseline where there's no ordinary land neighbour to read - sea, another
+        // mountain, ice), so the foot greens only on the side that actually borders green country.
+        private float MountainFootLush(HexCell cell, HexCell neighbor, GeologicalAge age, float baseline)
+        {
+            if (age < GeologicalAge.Permian || cell.Terrain.kind == TerrainKind.IceSheet) return 0f;
+            if (neighbor?.Terrain == null || neighbor.IsWater || neighbor.IsMountain) return baseline;
+            float temp = neighbor.HasInputs ? WorldGenerator.Temperature(neighbor.Inputs, neighbor.Elevation, DisplayedConditions)
+                                             : 1f - Latitude(neighbor.Coordinates.R);
+            return Mathf.InverseLerp(0.4f, 0.62f, temp) * Mathf.InverseLerp(0.3f, 0.6f, neighbor.Moisture);
         }
 
         // Ruggedness of mountains at a map position (grid-local XZ), 0..1: ridged noise for crests and
