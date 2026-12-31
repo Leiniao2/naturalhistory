@@ -158,6 +158,17 @@ namespace NaturalHistory.World
                 float hz = Point(p + new Vector2(0f, eps)).y - y;
                 return new Vector3(-hx, eps, -hz).normalized;
             }
+            // How flat the tile's own surface is under a point (0..1): where it falls steeply toward a
+            // much lower neighbour the terrain shader draws it as rock (HexTerrain.shader: land faces
+            // steeper than n.y 0.35), so a foot standing on that borrows no grass from the neighbour
+            // beyond - it would be a green band between rock above and rock below
+            float GroundFlat(Vector2 p)
+            {
+                float g0 = site.GroundAt(p);
+                float gx = site.GroundAt(p + new Vector2(eps, 0f)) - g0, gz = site.GroundAt(p + new Vector2(0f, eps)) - g0;
+                float ny = eps / Mathf.Sqrt(gx * gx + gz * gz + eps * eps);
+                return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.45f, ny));
+            }
             // bare: how much of the colour is bare rock (0 under snow, forest or grass), for the
             // per-pixel rock grain (MapFeature.shader RockDetail)
             Color ColorAt(Vector2 at, Vector3 c, float up, out float bare, out float ground)
@@ -215,7 +226,8 @@ namespace NaturalHistory.World
                 {
                     float line = Mathf.Min((0.05f + reach + 0.12f * (detail - 0.5f)) * maxH, snowY - 0.05f * maxH);
                     float cover = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(line - 0.05f * maxH, line + 0.03f * maxH, rel)))
-                                * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f - 0.12f * reach, 0.65f - 0.12f * reach, up)) * footZone;
+                                * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f - 0.12f * reach, 0.65f - 0.12f * reach, up)) * footZone
+                                * GroundFlat(at);
                     color = Color.Lerp(color, footColor * shade * (0.92f + 0.16f * detail), cover);
                     bare *= 1f - cover;
                     ground = cover;

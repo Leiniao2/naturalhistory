@@ -411,6 +411,11 @@ namespace NaturalHistory.World
                 return plants.Ground(rng, main, sparse ? null : second, cell.Terrain.kind, sparse, Fungus(cell));
             }
 
+            // Every tile's ground first (no random draws, so the rest is placed as before): a mountain's
+            // foot borrows its neighbours' ground (FootGround), and the tiles after it in the loop below
+            // would otherwise still show the previous period's
+            foreach (var c in cells) if (c.Terrain != null) SetGroundLook(c, noiseOffset);
+
             int mountains = 0, forests = 0, others = 0;
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
@@ -640,6 +645,26 @@ namespace NaturalHistory.World
         // Snow line (fraction of the massif height from the top): low on ice sheets; elsewhere from how
         // cold the mountain is in the period shown (latitude, height and the period's warmth), from a
         // small cap on hot tropical peaks to snow far down the slopes in cold times and near the poles
+        // Debugging aid (Editor/CellInfoOnRequest): what a mountain tile's massif is built from
+        public string DescribeMassif(HexCell cell)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"cell {cell.Coordinates} kind {cell.Terrain?.kind} biome {cell.Biome} feature {cell.Feature} elev {cell.Elevation} " +
+                          $"mountain {cell.IsMountain} hill {IsHillTile(cell)} river out {cell.RiverOut} moisture {cell.Moisture:F2} surface {cell.SurfaceHeight:F3}");
+            if (cell.Terrain != null && !cell.IsWater)
+                sb.AppendLine($"rock {MountainRock(cell)} snow {MountainSnow(cell):F2} temp {MountainTemperature(cell):F2} age {DisplayedAge}");
+            var nb = EdgeNeighbors(cell);
+            for (int e = 0; e < 6; e++)
+            {
+                var n = nb[e];
+                if (n?.Terrain == null) { sb.AppendLine($"  edge {e}: none"); continue; }
+                var (foot, reach) = FootGround(n, DisplayedAge);
+                sb.AppendLine($"  edge {e}: {n.Terrain.kind} feature {n.Feature} elev {n.Elevation} mountain {n.IsMountain} joined {InSameMassif(cell, n)} " +
+                              $"snow {(n.IsWater ? 0f : MountainSnow(n)):F2} foot {foot} reach {reach:F2} river out {n.RiverOut} landcliff {IsLandCliff(cell, n)}");
+            }
+            return sb.ToString();
+        }
+
         private float MountainSnow(HexCell cell)
         {
             if (cell.Terrain.kind == TerrainKind.IceSheet) return 0.8f;
@@ -658,14 +683,43 @@ namespace NaturalHistory.World
         // still greens on that side of a peak while a desert foot on another side of the very same
         // mountain stays bare). 0 reach (colour unused) before there are land plants at all, on ice, or
         // where there is no ordinary ground to borrow from (open water, another mountain).
+        // A texture's mean colour, read once from the GPU (its mips average it) and kept
+        private static readonly Dictionary<Texture, Color> textureMeans = new();
+        private static Color TextureMean(Texture tex)
+        {
+            if (tex == null) return new Color(0.5f, 0.5f, 0.5f, 1f);
+            if (textureMeans.TryGetValue(tex, out var mean)) return mean;
+            const int size = 16;
+            var rt = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32);
+            var active = RenderTexture.active;
+            Graphics.Blit(tex, rt);
+            RenderTexture.active = rt;
+            var read = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            read.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+            read.Apply();
+            RenderTexture.active = active;
+            RenderTexture.ReleaseTemporary(rt);
+            var sum = Color.clear;
+            foreach (var c in read.GetPixels()) sum += c;
+            if (Application.isPlaying) Destroy(read); else DestroyImmediate(read);
+            mean = sum / (size * size);
+            mean.a = 1f;
+            return textureMeans[tex] = mean;
+        }
+
         private (Color color, float reach) FootGround(HexCell neighbor, GeologicalAge age)
         {
             if (age < GeologicalAge.Carboniferous || neighbor?.Terrain == null || neighbor.IsWater
                 || neighbor.IsMountain || neighbor.Terrain.kind == TerrainKind.IceSheet)
                 return (default, 0f);
+            // the ground as the terrain shader draws it: its texture's mean colour, repainted by its
+            // recolour (sand, ash...), times the tile's tint. Not TerrainType.color: a tile with a
+            // material draws none of it (and the Plain one is plain white, from Plains.asset)
             var recolor = neighbor.GroundRecolor;
-            var color = recolor.w > 0.01f ? Color.Lerp(neighbor.Terrain.color, new Color(recolor.x, recolor.y, recolor.z), recolor.w)
-                                           : neighbor.Terrain.color;
+            var color = TextureMean(neighbor.BlendTexture);
+            if (recolor.w > 0.01f) color = Color.Lerp(color, new Color(recolor.x, recolor.y, recolor.z), recolor.w);
+            color *= neighbor.BlendTint;
+            color.a = 1f;
             float lush = 0f;
             if (age >= GeologicalAge.Permian)
             {
@@ -1062,7 +1116,9 @@ namespace NaturalHistory.World
             // climate-based pick, so the procedural swell and the rock below/beside it read as one.
             bool massif = cell.IsMountain || IsHillTile(cell);
             var cliff = Granite;
-            bool dry = cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
+            // dry country as the period shows it: the ground's own kind, not the underlying Biome or
+            // moisture, which picked red sandstone under the green grass of wetter times
+            bool dry = cell.Terrain.kind is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe or TerrainKind.Barren;
             if (massif)                           cliff = MountainRock(cell);
             else if (volcanic)                   cliff = Basalt;
             else if (dry && a > 0.4f)            cliff = Sandstone;
