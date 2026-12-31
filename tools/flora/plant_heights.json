@@ -1,0 +1,4032 @@
+{
+ "aberlemnia": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "plants a few cm tall"
+ },
+ "abies": {
+  "h": 45,
+  "basis": "dossier",
+  "note": "40-50 m"
+ },
+ "acacia": {
+  "h": 11,
+  "basis": "dossier",
+  "note": "5-20 m"
+ },
+ "acer": {
+  "h": 20,
+  "basis": "description",
+  "note": "maple canopy tree 15-25 m"
+ },
+ "acer_palmatum": {
+  "h": 8,
+  "basis": "dossier",
+  "note": "6-10 m"
+ },
+ "acer_rubrum": {
+  "h": 20,
+  "basis": "inferred",
+  "note": "red maple 18-27 m"
+ },
+ "acer_saccharum": {
+  "h": 30.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "acetabularia": {
+  "h": 0.045,
+  "basis": "dossier",
+  "note": "stalk 3-6 cm"
+ },
+ "achillea": {
+  "h": 0.45,
+  "basis": "dossier",
+  "note": "30-60 usually"
+ },
+ "aclistochara": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm"
+ },
+ "acrostichum": {
+  "h": 2.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "actinoporella": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "whorls few mm across"
+ },
+ "adoketophyton": {
+  "h": 0.2,
+  "basis": "inferred",
+  "note": "small zosterophyll, axes 1-2 mm"
+ },
+ "aechmea_fasciata": {
+  "h": 0.8,
+  "basis": "dossier",
+  "note": "leaves 45-90 cm, inflorescence"
+ },
+ "aegagropila": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "balls 3-12 cm"
+ },
+ "aegiceras_corniculatum": {
+  "h": 4.0,
+  "basis": "description",
+  "note": "shrub or small tree, to ~4-6 m"
+ },
+ "aesculus": {
+  "h": 25.0,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "aethophyllum": {
+  "h": 1.2,
+  "basis": "dossier",
+  "note": "plant ~1-1.5 m"
+ },
+ "agathis_jurassica": {
+  "h": 30,
+  "basis": "inferred",
+  "note": "living Agathis tall clear bole"
+ },
+ "agave": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "rosette 1-2 m tall"
+ },
+ "aglaophyton": {
+  "h": 0.18,
+  "basis": "dossier",
+  "note": "erect axes to ~18 cm"
+ },
+ "alaria": {
+  "h": 2.5,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "albizia": {
+  "h": 8,
+  "basis": "description",
+  "note": "small deciduous tree, 5-10 m"
+ },
+ "alethopteris": {
+  "h": 4,
+  "basis": "dossier",
+  "note": "Medullosa stem 3-5 m"
+ },
+ "aleuria": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "cups 2-10 cm across"
+ },
+ "allium": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "scapes 20-60 cm"
+ },
+ "alnus": {
+  "h": 20,
+  "basis": "dossier",
+  "note": "15-25 m"
+ },
+ "aloe": {
+  "h": 2.5,
+  "basis": "dossier",
+  "note": "A. ferox 2-3 m"
+ },
+ "aloisalthella_sulcata": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "whorls 1-3 mm"
+ },
+ "alternanthera": {
+  "h": 0.4,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "amanita_muscaria": {
+  "h": 0.125,
+  "basis": "dossier",
+  "note": "stem 5-20 cm"
+ },
+ "amphiroa": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "ananas_comosus": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "rosette ~1 m across; plant ~1 m"
+ },
+ "anchicodium": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "phylloid alga, few cm to ~10 cm"
+ },
+ "andropogon": {
+  "h": 2.0,
+  "basis": "dossier",
+  "note": "culm 1-3 m"
+ },
+ "aneurophyton": {
+  "h": 2.5,
+  "basis": "dossier",
+  "note": "shrub/small tree 2-3 m"
+ },
+ "angelica": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "1-2 m"
+ },
+ "angulocellularia": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "ankyropteris": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "scrambling stems, climbed tree-fern trunks"
+ },
+ "annalepis": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "anomozamites": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "Wielandiella shrub 1-2 m"
+ },
+ "anthoceros_agrestis": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "horns 1-3 cm"
+ },
+ "anthracoporella": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "thalli several cm"
+ },
+ "aphralysia": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "crusts sub-mm to mm"
+ },
+ "apidium": {
+  "h": 0.01,
+  "basis": "inferred",
+  "note": "dasyclad cylinders, ~1 cm"
+ },
+ "araripia": {
+  "h": 2.0,
+  "basis": "dossier",
+  "note": "shrub size inferred"
+ },
+ "araucaria_mirabilis": {
+  "h": 30,
+  "basis": "inferred",
+  "note": "Bunya-like Araucaria tree"
+ },
+ "araucarioxylon": {
+  "h": 45,
+  "basis": "dossier",
+  "note": "some perhaps 50 m; logs to 60 m"
+ },
+ "arbutus": {
+  "h": 7.0,
+  "basis": "dossier",
+  "note": "5-10 m"
+ },
+ "archaeanthus": {
+  "h": 15.0,
+  "basis": "inferred",
+  "note": "magnolia-like tree"
+ },
+ "archaefructus": {
+  "h": 0.5,
+  "basis": "dossier",
+  "note": "whole plants ~50 cm"
+ },
+ "archaeocalamites": {
+  "h": 3,
+  "basis": "dossier",
+  "note": "several metres tall"
+ },
+ "archaeolithophyllum": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "leafy red alga few cm"
+ },
+ "archaeolithoporella": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "crusts mm to cm thick"
+ },
+ "archaeomarasmius": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "cap 3-4 mm, slender stem"
+ },
+ "archaeopteris": {
+  "h": 25.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "archaeosigillaria": {
+  "h": 1.4,
+  "basis": "dossier",
+  "note": "~1-2 m inferred"
+ },
+ "arcyria": {
+  "h": 0.004,
+  "basis": "dossier",
+  "note": "sporangia 2-6 mm"
+ },
+ "armillaria": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "stems 5-10 cm"
+ },
+ "artemisia": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "0.5-2 m"
+ },
+ "arthropitys": {
+  "h": 15.0,
+  "basis": "dossier",
+  "note": ">15 m tall"
+ },
+ "artocarpus_heterophyllus": {
+  "h": 15.0,
+  "basis": "description",
+  "note": "tree 10-20 m"
+ },
+ "aseroe": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "stem up to ~9 cm"
+ },
+ "asparagopsis": {
+  "h": 0.12,
+  "basis": "dossier",
+  "note": "axes 5-20 cm"
+ },
+ "asteroxylon": {
+  "h": 0.4,
+  "basis": "dossier",
+  "note": "upright shoots to 40 cm"
+ },
+ "atopochara": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm"
+ },
+ "autunia": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "shrub ~1-2 m inferred"
+ },
+ "avicennia": {
+  "h": 8,
+  "basis": "dossier",
+  "note": "3-15 m"
+ },
+ "azolla": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "plants 1-2.5 cm"
+ },
+ "azolla_arctica": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "floating fronds 1-2 cm"
+ },
+ "bacinella": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "cells 50-500 um; minimum"
+ },
+ "baiera": {
+  "h": 15.0,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "bamboo": {
+  "h": 12,
+  "basis": "dossier",
+  "note": "culms 5-20 m"
+ },
+ "banksia": {
+  "h": 4,
+  "basis": "dossier",
+  "note": "shrub 1-3 m to tree 15 m"
+ },
+ "baobab": {
+  "h": 12.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "baragwanathia": {
+  "h": 0.4,
+  "basis": "description",
+  "note": "stems 1-2 cm thick, leafy; lycopsid ~0.3-0.5 m"
+ },
+ "barinophyton": {
+  "h": 0.4,
+  "basis": "dossier",
+  "note": "inferred 30-50 cm"
+ },
+ "barnebyanthus": {
+  "h": 3.0,
+  "basis": "inferred",
+  "note": "legume plant unknown; flower 1 cm"
+ },
+ "bathurstia": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "inferred ~20 cm"
+ },
+ "bauhinia": {
+  "h": 9,
+  "basis": "dossier",
+  "note": "6-12 m"
+ },
+ "beggiatoa": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "mats mm thick"
+ },
+ "beresella": {
+  "h": 0.01,
+  "basis": "description",
+  "note": "tubes fraction of mm wide; small tufts"
+ },
+ "bertholletia": {
+  "h": 40,
+  "basis": "dossier",
+  "note": "commonly 30-50 m"
+ },
+ "betula": {
+  "h": 20,
+  "basis": "dossier",
+  "note": "15-25 m"
+ },
+ "betula_nana": {
+  "h": 0.5,
+  "basis": "dossier",
+  "note": "0.2-1 m"
+ },
+ "bjuvia": {
+  "h": 5,
+  "basis": "dossier",
+  "note": "life-size model 4-5 m; can exceed 8 m"
+ },
+ "bladderwrack": {
+  "h": 0.9,
+  "basis": "dossier",
+  "note": "fronds to ~90 cm"
+ },
+ "boletus_edulis": {
+  "h": 0.14,
+  "basis": "dossier",
+  "note": "stem 8-25 cm"
+ },
+ "bombax": {
+  "h": 22,
+  "basis": "dossier",
+  "note": "typical 20-25 m"
+ },
+ "bosworthia": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "club-like thallus few cm tall"
+ },
+ "bothrodendron": {
+  "h": 25.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "botomaella": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "fans 0.5-1 mm"
+ },
+ "botryococcus": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "colonies 30-500 um; minimum"
+ },
+ "botryopteris": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "fronds est 10-30 cm"
+ },
+ "bougainvillea": {
+  "h": 8,
+  "basis": "description",
+  "note": "scrambling woody vine"
+ },
+ "bouteloua": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "culms 20-50 cm"
+ },
+ "brachychiton": {
+  "h": 22,
+  "basis": "dossier",
+  "note": "15-30 m"
+ },
+ "brachyphyllum": {
+  "h": 10,
+  "basis": "inferred",
+  "note": "Mesozoic conifer tree, inferred"
+ },
+ "brachystegia": {
+  "h": 15,
+  "basis": "dossier",
+  "note": "10-20 m"
+ },
+ "bruguiera_gymnorhiza": {
+  "h": 15,
+  "basis": "description",
+  "note": "mangrove tree typical 10-20 m"
+ },
+ "bryopsis": {
+  "h": 0.06,
+  "basis": "dossier",
+  "note": "plumes 3-10 cm"
+ },
+ "butea": {
+  "h": 12,
+  "basis": "dossier",
+  "note": "10-15 m"
+ },
+ "buthotrephis": {
+  "h": 0.2,
+  "basis": "description",
+  "note": "fronds tens of cm across"
+ },
+ "cabomba": {
+  "h": 0.5,
+  "basis": "description",
+  "note": "submerged stems, typical ~0.5 m"
+ },
+ "caia": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "a few cm tall"
+ },
+ "calamites": {
+  "h": 15,
+  "basis": "dossier",
+  "note": "10-20 m tall"
+ },
+ "calamodendron": {
+  "h": 10.0,
+  "basis": "inferred",
+  "note": "Calamites-sized tree"
+ },
+ "calamophyton": {
+  "h": 2.5,
+  "basis": "dossier",
+  "note": "small tree 2-3 m"
+ },
+ "calamus": {
+  "h": 25,
+  "basis": "description",
+  "note": "rattan climbing stem typical 20-30 m"
+ },
+ "calcifolium": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "calcareous alga few cm"
+ },
+ "callianthus": {
+  "h": 0.4,
+  "basis": "inferred",
+  "note": "herb-size shoots"
+ },
+ "callistophyton": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "scrambling shrub ~1 m"
+ },
+ "calluna": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "20-50 cm"
+ },
+ "caltha": {
+  "h": 0.4,
+  "basis": "description",
+  "note": "marsh marigold typical 20-50 cm"
+ },
+ "calvatia": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "10-70 cm across"
+ },
+ "cambrian_lake_mats": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "mm-cm thick carpets"
+ },
+ "canrightia": {
+  "h": 0.4,
+  "basis": "dossier",
+  "note": "small herb 30-50 cm"
+ },
+ "cantharellus": {
+  "h": 0.055,
+  "basis": "dossier",
+  "note": "total height 3-8 cm"
+ },
+ "carex_duriuscula": {
+  "h": 0.12,
+  "basis": "dossier",
+  "note": "culms 5-20 cm"
+ },
+ "carex_myosuroides": {
+  "h": 0.15,
+  "basis": "description",
+  "note": "leaves few cm to 30 cm"
+ },
+ "carya": {
+  "h": 26,
+  "basis": "dossier",
+  "note": "20-35 m"
+ },
+ "cassia_fistula": {
+  "h": 15,
+  "basis": "dossier",
+  "note": "10-20 m"
+ },
+ "castanea": {
+  "h": 27,
+  "basis": "dossier",
+  "note": "20-35 m"
+ },
+ "castanopsis": {
+  "h": 25.0,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "cathaysiodendron": {
+  "h": 25.0,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "caulerpa": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "fronds 2-30 cm"
+ },
+ "caulerpa_racemosa": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "caulerpa_taxifolia": {
+  "h": 0.17,
+  "basis": "dossier",
+  "note": "fronds 5-60 cm"
+ },
+ "cayeuxia": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "cedrus": {
+  "h": 35,
+  "basis": "dossier",
+  "note": "30-40 m"
+ },
+ "ceiba": {
+  "h": 50.0,
+  "basis": "dossier",
+  "note": "40-70 m wild"
+ },
+ "ceiba_in_seed": {
+  "h": 45,
+  "basis": "dossier",
+  "note": "wild emergent 40-70 m, cultivated 18-30"
+ },
+ "cenchrus": {
+  "h": 3.5,
+  "basis": "dossier",
+  "note": "2-7 m, typically 3-4 m"
+ },
+ "centaurea_scabiosa": {
+  "h": 0.55,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "ceratophyllum": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "stems 1-3 m"
+ },
+ "cercidiphyllum": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "cercis": {
+  "h": 7,
+  "basis": "description",
+  "note": "small tree, typical 6-9 m"
+ },
+ "chaenothecopsis": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "ascomata 0.3-2 mm"
+ },
+ "chaetocladus": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "small dasyclad, few cm"
+ },
+ "chaloneria": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "~2 m"
+ },
+ "changii_indicum": {
+  "h": 0.8,
+  "basis": "dossier",
+  "note": "leaves 20-60 cm, culms taller"
+ },
+ "chara": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "shoots 10-60 cm"
+ },
+ "chlorociboria": {
+  "h": 0.004,
+  "basis": "dossier",
+  "note": "cups 2-6 mm"
+ },
+ "chondrus": {
+  "h": 0.12,
+  "basis": "dossier",
+  "note": "8-15 cm"
+ },
+ "cinnamomum": {
+  "h": 25.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "cirsium": {
+  "h": 0.9,
+  "basis": "dossier",
+  "note": "30-150 cm"
+ },
+ "cladium": {
+  "h": 2.0,
+  "basis": "dossier",
+  "note": "1-3 m tall"
+ },
+ "cladonia": {
+  "h": 0.06,
+  "basis": "dossier",
+  "note": "cushions to ~10 cm"
+ },
+ "cladophlebis": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "frond ~1 m"
+ },
+ "cladophora_glomerata": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "tufts cm to several m; typical 30 cm"
+ },
+ "cladophora_rupestris": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "clathropteris": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "Dipteris-like fern, frond ~30 cm on stipe"
+ },
+ "clathrus_ruber": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "5-20 cm"
+ },
+ "clavaria_zollingeri": {
+  "h": 0.06,
+  "basis": "dossier",
+  "note": "2-10 cm tall"
+ },
+ "clavator": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm like Chara"
+ },
+ "clematis": {
+  "h": 12,
+  "basis": "description",
+  "note": "woody climber to 15-30 m, typical ~12"
+ },
+ "cobbania": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "floating rosettes, leaves few cm"
+ },
+ "cocos": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "codium": {
+  "h": 0.25,
+  "basis": "inferred",
+  "note": "Codium fragile fingers 10-40 cm"
+ },
+ "coelosphaeridium": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "colpodexylon": {
+  "h": 0.5,
+  "basis": "inferred",
+  "note": "Devonian lycopsid, stems ~1 cm wide"
+ },
+ "comia": {
+  "h": 1.0,
+  "basis": "inferred",
+  "note": "peltasperm seed fern shrub; fronds 20-40 cm"
+ },
+ "coniopteris": {
+  "h": 0.8,
+  "basis": "dossier",
+  "note": "plant height 0.5-1.5 m"
+ },
+ "conocephalum_conicum": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "thallus to 20 cm, stalk 3-8 cm"
+ },
+ "cooksonia": {
+  "h": 0.04,
+  "basis": "inferred",
+  "note": "few cm tall, relatives to 6 cm"
+ },
+ "cooksonia_barrandei": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "coprinites": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "cap 3.5 mm, tiny amber agaric"
+ },
+ "coprinus_comatus": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "cap 5-15 cm tall, stem to 30 cm"
+ },
+ "corallina": {
+  "h": 0.12,
+  "basis": "dossier",
+  "note": "fronds to 12 cm"
+ },
+ "coralline_algae": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "crusts mm-cm, rhodoliths 1-10 cm"
+ },
+ "cordaites": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "up to 30 m, some 45"
+ },
+ "cornus_florida": {
+  "h": 7,
+  "basis": "dossier",
+  "note": "5-10 m"
+ },
+ "corynepteris": {
+  "h": 0.5,
+  "basis": "inferred",
+  "note": "small creeping-scrambling zygopterid fern"
+ },
+ "coscinodiscus": {
+  "h": 0.001,
+  "basis": "inferred",
+  "note": "single-celled diatom; minimum"
+ },
+ "cosmochlaina": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "cm-scale thallus inferred"
+ },
+ "cotinus": {
+  "h": 5,
+  "basis": "dossier",
+  "note": "3-7 m"
+ },
+ "couroupita": {
+  "h": 30,
+  "basis": "dossier",
+  "note": "25-35 m"
+ },
+ "crataegus": {
+  "h": 7.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "craterellus": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "credneria": {
+  "h": 25,
+  "basis": "inferred",
+  "note": "Platanus-like tree"
+ },
+ "crenaticaulis": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "crossozamia": {
+  "h": 2,
+  "basis": "inferred",
+  "note": "early cycad, small trunk"
+ },
+ "cryptocoryne": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "cryptospore_moss": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "few mm tall"
+ },
+ "ctenis": {
+  "h": 4.0,
+  "basis": "inferred",
+  "note": "cycad with long leaves, small trunk"
+ },
+ "cunninghamia": {
+  "h": 40,
+  "basis": "dossier",
+  "note": "30-50 m"
+ },
+ "cupressus": {
+  "h": 30,
+  "basis": "dossier",
+  "note": "up to 35 m"
+ },
+ "cyanolichenomycites": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "mm-scale fragments"
+ },
+ "cycadeoidea": {
+  "h": 0.4,
+  "basis": "dossier",
+  "note": "trunk 30-50 cm"
+ },
+ "cycas": {
+  "h": 3.0,
+  "basis": "dossier",
+  "note": "trunk 1-3 m usually"
+ },
+ "cyclocrinites": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "head 1-4 cm on stalk"
+ },
+ "cyclostigma": {
+  "h": 7.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "cymodocea": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "leaves 10-40 cm"
+ },
+ "cymopolia": {
+  "h": 0.14,
+  "basis": "dossier",
+  "note": "10-20 cm"
+ },
+ "cypripedium_calceolus": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "stems 15-60 cm"
+ },
+ "czekanowskia": {
+  "h": 5.0,
+  "basis": "inferred",
+  "note": "habit inferred; ginkgo-relative shrub/tree"
+ },
+ "dalyia": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "small bushy Burgess Shale alga"
+ },
+ "danaeopsis": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "frond 1-2 m"
+ },
+ "daohugouthallus": {
+  "h": 0.015,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "dawsonites": {
+  "h": 0.5,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "delesseria_sanguinea": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "blades to 20 cm"
+ },
+ "delonix": {
+  "h": 10,
+  "basis": "description",
+  "note": "flame tree typically 8-12 m, broad umbrella crown"
+ },
+ "dendrobium_nobile": {
+  "h": 0.45,
+  "basis": "description",
+  "note": "pseudobulbs up to 60 cm"
+ },
+ "deschampsia_cespitosa": {
+  "h": 0.8,
+  "basis": "dossier",
+  "note": "culms 0.5-1.2 m"
+ },
+ "diaphorodendron": {
+  "h": 25.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "dicksonia": {
+  "h": 5,
+  "basis": "dossier",
+  "note": "4.5-6 m"
+ },
+ "dicranophyllum": {
+  "h": 1.7,
+  "basis": "dossier",
+  "note": "axes to 2 m, 1.5-2 m"
+ },
+ "dicroidium": {
+  "h": 15,
+  "basis": "dossier",
+  "note": "to ~30 m, many smaller"
+ },
+ "dictyophycus": {
+  "h": 0.08,
+  "basis": "inferred",
+  "note": "small fan-shaped alga"
+ },
+ "dictyophyllum": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "fronds 0.5-1.5 m tall"
+ },
+ "digitalis": {
+  "h": 1.1,
+  "basis": "dossier",
+  "note": "flowering stem 0.5-2 m"
+ },
+ "dimorphosiphon": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "diospyros_kaki": {
+  "h": 10.0,
+  "basis": "dossier",
+  "note": "8-12 m"
+ },
+ "diplopora": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "several cm long"
+ },
+ "dipterocarp": {
+  "h": 50,
+  "basis": "dossier",
+  "note": "typical 40-70 m"
+ },
+ "discalis": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "inferred 20-30 cm"
+ },
+ "discoaster": {
+  "h": 3e-05,
+  "basis": "dossier",
+  "note": "plates 5-30 um"
+ },
+ "distichophytum": {
+  "h": 0.12,
+  "basis": "dossier",
+  "note": "preserved 8.5 cm; probably taller"
+ },
+ "donezella": {
+  "h": 0.005,
+  "basis": "description",
+  "note": "tiny tufts, tubes <1 mm"
+ },
+ "doushantuophyton": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "tufts a few cm tall"
+ },
+ "drepanophycus": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "upright stems tens of cm, to ~50"
+ },
+ "dryas": {
+  "h": 0.06,
+  "basis": "dossier",
+  "note": "mat 3-6 cm"
+ },
+ "drydenia": {
+  "h": 0.08,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "dryophyllum": {
+  "h": 20,
+  "basis": "inferred",
+  "note": "Fagaceae-like tree"
+ },
+ "durio": {
+  "h": 37,
+  "basis": "dossier",
+  "note": "25-50 m"
+ },
+ "durvillaea": {
+  "h": 10.0,
+  "basis": "dossier",
+  "note": "blades to 10-15 m"
+ },
+ "dyad_spore_plant": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "a few mm tall"
+ },
+ "early_flowers": {
+  "h": 0.45,
+  "basis": "dossier",
+  "note": "30-60 cm"
+ },
+ "eathiestrobus": {
+  "h": 25,
+  "basis": "inferred",
+  "note": "Pinaceae tree inferred from cone"
+ },
+ "eboracia": {
+  "h": 1.0,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "echinocactus": {
+  "h": 0.9,
+  "basis": "dossier",
+  "note": "globe 60-130 cm tall"
+ },
+ "echinodorus": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "rosette 20-50 cm"
+ },
+ "ecklonia": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "thallus 1-2 m"
+ },
+ "ediacaran_matground": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "mats mm thick"
+ },
+ "eichhornia": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "rosettes 10-50 cm"
+ },
+ "elaeocarpus": {
+  "h": 22.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "elatides": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Cupressaceae conifer tree"
+ },
+ "elkinsia": {
+  "h": 0.7,
+  "basis": "inferred",
+  "note": "inferred <1 m fern-sized"
+ },
+ "elodea": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "stems 1-3 m"
+ },
+ "emiliania": {
+  "h": 5e-06,
+  "basis": "dossier",
+  "note": "cell 5 um"
+ },
+ "emplectopteris": {
+  "h": 1.5,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "endochaetophora": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "sporocarps few hundred um"
+ },
+ "endressinia": {
+  "h": 2,
+  "basis": "inferred",
+  "note": "extinct magnoliid shrub, inferred"
+ },
+ "enhalus": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "leaves 30-150 cm"
+ },
+ "entada": {
+  "h": 25,
+  "basis": "description",
+  "note": "giant liana into canopy"
+ },
+ "entoloma_hochstetteri": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "stem 5 cm tall"
+ },
+ "eochara": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm like Chara"
+ },
+ "eohostimella": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "a few cm tall"
+ },
+ "eophyllophyton": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "a few cm high"
+ },
+ "eopolytrichum": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "ephedra": {
+  "h": 0.6,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "epimastopora": {
+  "h": 0.02,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "epiphyton": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "bushes under 1-2 mm, cm clots"
+ },
+ "equisetites": {
+  "h": 4.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "equisetum": {
+  "h": 0.6,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "eriophorum": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "stems 20-60 cm"
+ },
+ "ernestiodendron": {
+  "h": 12,
+  "basis": "inferred",
+  "note": "walchian conifer tree"
+ },
+ "erythrina": {
+  "h": 10,
+  "basis": "inferred",
+  "note": "coral trees typically 8-12 m"
+ },
+ "eucalyptus": {
+  "h": 40,
+  "basis": "dossier",
+  "note": "30-60 m+"
+ },
+ "eugonophyllum": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "phylloid alga, Udotea-like blades"
+ },
+ "euphorbia": {
+  "h": 12,
+  "basis": "dossier",
+  "note": "usually to 12 m"
+ },
+ "eusphenopteris": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "scrambling, fronds 0.5-1 m"
+ },
+ "eviostachya": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "fagus": {
+  "h": 32,
+  "basis": "dossier",
+  "note": "25-40 m"
+ },
+ "fagus_purpurea": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "as beech, 20-30 m"
+ },
+ "festuca": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "culms 15-40 cm"
+ },
+ "ficus": {
+  "h": 20.0,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "ficus_aurea": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "strangler fig, stem climbs host ~15 m"
+ },
+ "fisherites": {
+  "h": 0.15,
+  "basis": "inferred",
+  "note": "wineglass receptaculitid ~10-20 cm"
+ },
+ "flabellophyton": {
+  "h": 0.04,
+  "basis": "description",
+  "note": "fan a few cm tall"
+ },
+ "fomes": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "brackets 5-45 cm"
+ },
+ "fontinalis": {
+  "h": 0.55,
+  "basis": "dossier",
+  "note": "stems 30-80 cm"
+ },
+ "fouquieria": {
+  "h": 4,
+  "basis": "dossier",
+  "note": "canes 2-6 m"
+ },
+ "fraxinus": {
+  "h": 27.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "frenelopsis": {
+  "h": 3,
+  "basis": "inferred",
+  "note": "shrub or small tree"
+ },
+ "frullania_cretacea": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "shoots few mm long"
+ },
+ "fuligo": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "aethalium 1-3 cm thick"
+ },
+ "funaria_hygrometrica": {
+  "h": 0.035,
+  "basis": "dossier",
+  "note": "setae 2-5 cm, shoots 3-10 mm"
+ },
+ "fusarium_solani": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "mould colonies, thin mat"
+ },
+ "fuxianospira": {
+  "h": 0.04,
+  "basis": "description",
+  "note": "ribbon coiled over a few cm"
+ },
+ "gangamopteris": {
+  "h": 8,
+  "basis": "inferred",
+  "note": "smaller glossopterid tree, inferred"
+ },
+ "ganoderma": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "cap ~20 cm, stalk 3-15 cm"
+ },
+ "garwoodia": {
+  "h": 0.0015,
+  "basis": "dossier",
+  "note": "thallus about 1.5 mm"
+ },
+ "gastrodia_elata": {
+  "h": 1.0,
+  "basis": "inferred",
+  "note": "flower stem 0.6-1.5 m"
+ },
+ "geastrum": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "star 10-12 cm across, sac 1-3 cm"
+ },
+ "gentiana": {
+  "h": 0.2,
+  "basis": "inferred",
+  "note": "gentian herbs 10-30 cm"
+ },
+ "giant_kelp": {
+  "h": 30,
+  "basis": "dossier",
+  "note": "stipes to 45 m, typical shorter"
+ },
+ "gigantonoclea": {
+  "h": 10,
+  "basis": "inferred",
+  "note": "climbing gigantopterid with hooks"
+ },
+ "gigantopteris": {
+  "h": 10,
+  "basis": "inferred",
+  "note": "climbing vine of humid forests"
+ },
+ "gilboaphyton": {
+  "h": 2.0,
+  "basis": "description",
+  "note": "sprawling/climbing herbaceous lycopsid; inferred ~2 m"
+ },
+ "ginkgo_biloba": {
+  "h": 27,
+  "basis": "dossier",
+  "note": "20-35 m"
+ },
+ "ginkgo_huttonii": {
+  "h": 20.0,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "ginkgo_yimaensis": {
+  "h": 20,
+  "basis": "inferred",
+  "note": "ginkgo tree; extant ginkgo 20-35 m"
+ },
+ "ginkgoites": {
+  "h": 20.0,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "girvanella": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "tubes microscopic, oncoids 0.5-10 cm"
+ },
+ "gleditsia_triacanthos": {
+  "h": 20.0,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "gleichenites": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "living thickets 0.5-2 m"
+ },
+ "gloeocapsomorpha": {
+  "h": 0.005,
+  "basis": "inferred",
+  "note": "colonies sub-mm, clustered mats"
+ },
+ "glomites_rhyniensis": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "microscopic spores ~100 um, drawn enlarged"
+ },
+ "glossopteris": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "trees 25-30 m"
+ },
+ "glyptostrobus": {
+  "h": 16,
+  "basis": "dossier",
+  "note": "10-25 m"
+ },
+ "gondwanagaricites": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "stipe 34 mm + pileus 10 mm"
+ },
+ "gosslingia": {
+  "h": 0.4,
+  "basis": "inferred",
+  "note": "zosterophyll axes; ~0.3-0.5 m"
+ },
+ "gracilaria": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "fronds 20-50 cm"
+ },
+ "guangdedendron": {
+  "h": 3,
+  "basis": "dossier",
+  "note": "a few metres tall"
+ },
+ "guzmania_lingulata": {
+  "h": 0.45,
+  "basis": "dossier",
+  "note": "rosette 30-60 cm"
+ },
+ "gymnocodium": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "small calcified alga chains, cm scale"
+ },
+ "gyroporella": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "halimeda": {
+  "h": 0.17,
+  "basis": "dossier",
+  "note": "thalli 10-25 cm"
+ },
+ "halophila": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "petioles 1-4 cm, blades 1-4 cm"
+ },
+ "haloxylon": {
+  "h": 3,
+  "basis": "inferred",
+  "note": "saxaul shrub-tree 2-5 m, from knowledge"
+ },
+ "halymenia": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "blades 10-40 cm"
+ },
+ "handroanthus": {
+  "h": 25.0,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "handroanthus_chrysotrichus": {
+  "h": 8,
+  "basis": "inferred",
+  "note": "golden trumpet tree 4-12 m"
+ },
+ "haskinsia": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "herbaceous Devonian clubmoss, slender"
+ },
+ "hausmannia": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "petiole 10-25 cm, small blade"
+ },
+ "hedeia": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "a few cm tall"
+ },
+ "hedera": {
+  "h": 15,
+  "basis": "description",
+  "note": "woody climber up trees"
+ },
+ "hedstroemia": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "nodules 1-3 mm"
+ },
+ "heidiphyllum": {
+  "h": 10,
+  "basis": "inferred",
+  "note": "voltzian conifer tree"
+ },
+ "helianthus": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "wild 1-3 m"
+ },
+ "heliconia": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "0.5-4 m, garden 1-3 m"
+ },
+ "hepaticites": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "shoots a few mm, low mats"
+ },
+ "hericium": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "clump 10-25 cm"
+ },
+ "hicklingia": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "a few cm to ~15 cm"
+ },
+ "hirmeriella": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Cheirolepidiaceae conifer tree, inferred"
+ },
+ "histoplasma_capsulatum": {
+  "h": 0.005,
+  "basis": "inferred",
+  "note": "microscopic; white cottony growth"
+ },
+ "honeggeriella": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "mm-scale fragment"
+ },
+ "hormosira": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "chains 10-30 cm"
+ },
+ "horneophyton": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "~20 cm"
+ },
+ "hostinella": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "bare forking stems, height not preserved"
+ },
+ "hungerfordia": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "Devonian seaweed, fan thallus"
+ },
+ "huvenia": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "plants to ~20-30 cm"
+ },
+ "hydrangea": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "1-2 m"
+ },
+ "hydrilla": {
+  "h": 3,
+  "basis": "dossier",
+  "note": "stems to 9 m, typically few m"
+ },
+ "hyenia": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "erect shoots to ~30 cm"
+ },
+ "hygrocybe": {
+  "h": 0.055,
+  "basis": "dossier",
+  "note": "stem 3-8 cm"
+ },
+ "hylocomium_splendens": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "shoots to 20 cm; living layer few cm"
+ },
+ "hymenaea": {
+  "h": 32.0,
+  "basis": "dossier",
+  "note": "25-40 m"
+ },
+ "hyparrhenia_rufa": {
+  "h": 1.2,
+  "basis": "dossier",
+  "note": "0.6-2.5 m"
+ },
+ "hyphaene": {
+  "h": 12,
+  "basis": "dossier",
+  "note": "10-15 m"
+ },
+ "hyrcantha": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "slender herb 10-20 cm"
+ },
+ "ibyka": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "small bushy Devonian plant"
+ },
+ "ilex": {
+  "h": 3.5,
+  "basis": "dossier",
+  "note": "understorey shrub 2-4 m"
+ },
+ "inopinatella": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "small Silurian seaweed, cm scale"
+ },
+ "iridopteris": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "iris_pseudacorus": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "ischadites": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "receptaculitid cup, ~5-15 cm"
+ },
+ "isoetes": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "leaves 5-20 cm"
+ },
+ "issinella": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "ivanovia": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "phylloid alga blades few cm to 10+ cm"
+ },
+ "jacaranda": {
+  "h": 12,
+  "basis": "description",
+  "note": "Jacaranda mimosifolia 10-15 m"
+ },
+ "jania": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "tufts 1-3 cm"
+ },
+ "juglans": {
+  "h": 20,
+  "basis": "description",
+  "note": "walnut tree 15-25 m"
+ },
+ "junggaria": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "a few cm tall"
+ },
+ "juniperus": {
+  "h": 8,
+  "basis": "dossier",
+  "note": "shrubs to trees ~10-15 m, typical 8"
+ },
+ "kandelia_obovata": {
+  "h": 5,
+  "basis": "description",
+  "note": "mangrove shrub-tree 2-8 m"
+ },
+ "karkenia_henanensis": {
+  "h": 12,
+  "basis": "inferred",
+  "note": "ginkgophyte tree, inferred"
+ },
+ "kidstonophyton": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "axes to ~2 cm"
+ },
+ "kigelia": {
+  "h": 15.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "klitzschophyllites": {
+  "h": 0.3,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "klukia": {
+  "h": 0.5,
+  "basis": "inferred",
+  "note": "bipinnate Jurassic fern, inferred"
+ },
+ "knautia_arvensis": {
+  "h": 0.55,
+  "basis": "dossier",
+  "note": "30-100 cm"
+ },
+ "kniphofia": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "scapes 0.6-1.5 m"
+ },
+ "koelreuteria": {
+  "h": 9,
+  "basis": "dossier",
+  "note": "7-12 m"
+ },
+ "konglingiphyton": {
+  "h": 0.04,
+  "basis": "description",
+  "note": "a few cm tall"
+ },
+ "koninckopora": {
+  "h": 0.02,
+  "basis": "inferred",
+  "note": "Carboniferous dasyclad alga, cm scale"
+ },
+ "laburnum": {
+  "h": 6.3,
+  "basis": "dossier",
+  "note": "5-8 m"
+ },
+ "laccaria_amethystina": {
+  "h": 0.06,
+  "basis": "dossier",
+  "note": "stem 3-10 cm"
+ },
+ "lactarius_indigo": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "cap 5-15 cm; stem 2-6 cm"
+ },
+ "laetiporus": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "shelves 5-25 cm across"
+ },
+ "lagerstroemia": {
+  "h": 5.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "laminaria": {
+  "h": 2.5,
+  "basis": "dossier",
+  "note": "total 2-3 m"
+ },
+ "larix": {
+  "h": 35,
+  "basis": "dossier",
+  "note": "25-45 m"
+ },
+ "larrea": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "1-3 m, mostly 1-1.5"
+ },
+ "laurus": {
+  "h": 14,
+  "basis": "dossier",
+  "note": "10-18 m"
+ },
+ "lavandula": {
+  "h": 0.7,
+  "basis": "dossier",
+  "note": "mound 30-80 cm plus spikes"
+ },
+ "lebachia": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Walchia-like early conifer, 10-20 m"
+ },
+ "leclercqia": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "stems a few dm long, ascending"
+ },
+ "leefructus": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "likely 10-30 cm"
+ },
+ "leonotis": {
+  "h": 2.5,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "lepidodendron": {
+  "h": 35,
+  "basis": "dossier",
+  "note": "30-40 m"
+ },
+ "lepidodendropsis": {
+  "h": 5,
+  "basis": "dossier",
+  "note": "small tree, a few metres"
+ },
+ "lepidophloios": {
+  "h": 20,
+  "basis": "inferred",
+  "note": "scale tree, shorter than Lepidodendron"
+ },
+ "lepidopteris": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "shrub/small tree 1-3 m"
+ },
+ "lepidosigillaria": {
+  "h": 8,
+  "basis": "inferred",
+  "note": "trunks a few metres long, tree lycopsid"
+ },
+ "leptocycas": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "stem ~1.5 m"
+ },
+ "leptophloeum": {
+  "h": 6,
+  "basis": "dossier",
+  "note": "small tree, several metres"
+ },
+ "leucanthemum_vulgare": {
+  "h": 0.4,
+  "basis": "dossier",
+  "note": "20-80 cm"
+ },
+ "leucobryum_glaucum": {
+  "h": 0.07,
+  "basis": "dossier",
+  "note": "cushion half as high as 5-30 cm; shoots to 10 cm"
+ },
+ "leucocoprinus": {
+  "h": 0.06,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "leveillites": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "small bushy alga, few cm"
+ },
+ "leymus_chinensis": {
+  "h": 0.8,
+  "basis": "description",
+  "note": "sheepgrass culms 40-100 cm"
+ },
+ "lilium": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "stem 0.6-1.5 m"
+ },
+ "liquidambar": {
+  "h": 27,
+  "basis": "dossier",
+  "note": "20-35 m"
+ },
+ "liriodendron": {
+  "h": 40.0,
+  "basis": "dossier",
+  "note": "30-50 m"
+ },
+ "lithocodium": {
+  "h": 0.02,
+  "basis": "inferred",
+  "note": "encrusting calcified alga, cm scale"
+ },
+ "lithops": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "leaf pair 1.5-3 cm"
+ },
+ "lobatannularia": {
+  "h": 0.75,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "longostachys": {
+  "h": 4.0,
+  "basis": "dossier",
+  "note": "small tree, a few metres"
+ },
+ "lonicera": {
+  "h": 6,
+  "basis": "inferred",
+  "note": "twining honeysuckle 3-10 m"
+ },
+ "lotus_corniculatus": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "stems 5-40 cm"
+ },
+ "ludwigia": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "aquatic stems ~20-50 cm"
+ },
+ "lunularia_cruciata": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "lobes 2-5 cm long"
+ },
+ "lupinus": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "L. polyphyllus 50-150 cm"
+ },
+ "lycoperdon": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "lycopodiopsis": {
+  "h": 3,
+  "basis": "inferred",
+  "note": "Permian arborescent lycopsid, stems"
+ },
+ "lycopodium": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "upright shoots 5-15 cm"
+ },
+ "lyginopteris": {
+  "h": 3,
+  "basis": "inferred",
+  "note": "slender scrambling seed fern, climber"
+ },
+ "lygodium": {
+  "h": 15,
+  "basis": "description",
+  "note": "climbing fern, sometimes to 30 m"
+ },
+ "lyonophyton": {
+  "h": 0.032,
+  "basis": "dossier",
+  "note": "axes 2-5 cm"
+ },
+ "lythrum": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "0.5-1.5 m"
+ },
+ "macginitiea": {
+  "h": 25,
+  "basis": "inferred",
+  "note": "plane tree like Platanus"
+ },
+ "macrolepiota": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "stem 15-40 cm"
+ },
+ "macroneuropteris": {
+  "h": 3,
+  "basis": "dossier",
+  "note": "2 m up to 8-10 m reconstructions"
+ },
+ "macroporella": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "dasyclad cylinders 1-4 mm across, few cm long"
+ },
+ "magnolia": {
+  "h": 15,
+  "basis": "description",
+  "note": "trees and shrubs, typical 10-20 m"
+ },
+ "magnolia_soulangeana": {
+  "h": 7.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "majonica": {
+  "h": 3.0,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "malus": {
+  "h": 8.0,
+  "basis": "dossier",
+  "note": "7-10 m"
+ },
+ "mangifera": {
+  "h": 22,
+  "basis": "dossier",
+  "note": "15-30 m"
+ },
+ "marattiopsis": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "plant 1-2 m tall"
+ },
+ "marchantia_polymorpha": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "marchantites": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "thallus ribbons to several cm"
+ },
+ "margaretia": {
+  "h": 0.3,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "mariopteris": {
+  "h": 8,
+  "basis": "inferred",
+  "note": "seed fern climber on scale trees"
+ },
+ "marpolia": {
+  "h": 0.035,
+  "basis": "dossier",
+  "note": "tufts up to 5 cm; 2 cm specimen"
+ },
+ "matonia": {
+  "h": 1.4,
+  "basis": "dossier",
+  "note": "thicket 1-2 m"
+ },
+ "mauldinia": {
+  "h": 6,
+  "basis": "inferred",
+  "note": "laurel-like small tree"
+ },
+ "mauritia": {
+  "h": 30,
+  "basis": "dossier",
+  "note": "up to 35 m"
+ },
+ "medullosa": {
+  "h": 7.0,
+  "basis": "dossier",
+  "note": "stem 5-10 m"
+ },
+ "medusaegraptus": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "ribbon dasyclad, few cm to 10 cm"
+ },
+ "megaphyton": {
+  "h": 6,
+  "basis": "inferred",
+  "note": "Psaronius-like tree fern"
+ },
+ "meliorchis": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "upright spike 10-30 cm"
+ },
+ "mesoxylon": {
+  "h": 5,
+  "basis": "dossier",
+  "note": "small tree ~5 m"
+ },
+ "metasequoia": {
+  "h": 40,
+  "basis": "dossier",
+  "note": "35-45 m"
+ },
+ "metrosideros": {
+  "h": 15,
+  "basis": "dossier",
+  "note": "10-20 m"
+ },
+ "metzgeriothallus": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "thallus several cm long"
+ },
+ "microcoleus_vaginatus": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "crust mm-cm, pinnacles to 15 cm"
+ },
+ "microvictoria": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "Victoria-like water lily leaves/flowers"
+ },
+ "mizzia": {
+  "h": 0.02,
+  "basis": "inferred",
+  "note": "chain of 0.5-2 mm segments"
+ },
+ "moellerina": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm like Chara"
+ },
+ "monanthesia": {
+  "h": 1.5,
+  "basis": "inferred",
+  "note": "squat trunk like Cycadeoidea"
+ },
+ "monetianthus": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "floating pads like water lily"
+ },
+ "monstera": {
+  "h": 15,
+  "basis": "description",
+  "note": "hemiepiphytic climber up trunks"
+ },
+ "montrichardia": {
+  "h": 3.0,
+  "basis": "dossier",
+  "note": "to ~3 m"
+ },
+ "montsechia": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "submerged Ceratophyllum-like herb"
+ },
+ "morania": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "morchella": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "moresnetia": {
+  "h": 1.0,
+  "basis": "inferred",
+  "note": "early seed plant shrub-like"
+ },
+ "musa": {
+  "h": 4.5,
+  "basis": "dossier",
+  "note": "pseudostem 3-6 m"
+ },
+ "muscites": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "shoots a few mm"
+ },
+ "mycena_chlorophos": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "stem 6-30 mm, cap 1-3 cm"
+ },
+ "mycena_luxcoeli": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "cap 1-3 cm, stems several cm"
+ },
+ "mycocarpon": {
+  "h": 0.0005,
+  "basis": "dossier",
+  "note": "sporocarps 150-450 um"
+ },
+ "myriophyllum": {
+  "h": 2.4,
+  "basis": "dossier",
+  "note": "stems to 2-3 m"
+ },
+ "naiadita": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "stems a few cm"
+ },
+ "najas": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "10-60 cm"
+ },
+ "navicula": {
+  "h": 0.001,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "nelumbites": {
+  "h": 0.5,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "nelumbo": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "leaves held 1-2 m above water"
+ },
+ "nematasketum": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "mm-scale axis fragments"
+ },
+ "nematoplexus": {
+  "h": 0.02,
+  "basis": "inferred",
+  "note": "mm-cm tube tangle"
+ },
+ "nematothallus": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "neocalamites": {
+  "h": 1.7,
+  "basis": "dossier",
+  "note": "1-3 m inferred"
+ },
+ "neomeris": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "thalli 1-3 cm"
+ },
+ "neonothopanus": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "caps 2-9 cm, funnel-shaped"
+ },
+ "nepenthes": {
+  "h": 5,
+  "basis": "dossier",
+  "note": "climbing stems to several metres"
+ },
+ "nereocystis": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "stipe to 30-36 m"
+ },
+ "neuropteris": {
+  "h": 4,
+  "basis": "dossier",
+  "note": "medullosan stems 2.5-5 m"
+ },
+ "nilssonia": {
+  "h": 3.0,
+  "basis": "inferred",
+  "note": "cycad-like shrub, small trunk"
+ },
+ "nitella": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "shoots 10-100 cm"
+ },
+ "noeggerathia": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "~1 m short trunk"
+ },
+ "noeggerathiopsis": {
+  "h": 10,
+  "basis": "inferred",
+  "note": "cordaites tree, inferred ~10 m"
+ },
+ "nordenskioldia": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Trochodendron-like tree"
+ },
+ "nostoc_commune": {
+  "h": 0.005,
+  "basis": "inferred",
+  "note": "gelatinous colony few mm thick"
+ },
+ "nothia": {
+  "h": 0.2,
+  "basis": "description",
+  "note": "aerial stems ~20 cm"
+ },
+ "nothofagus": {
+  "h": 30,
+  "basis": "dossier",
+  "note": "20-40 m"
+ },
+ "nuia": {
+  "h": 0.0005,
+  "basis": "dossier",
+  "note": "grains 0.4-0.8 mm"
+ },
+ "nuphar": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "emergent leaves to 40 cm"
+ },
+ "nymphaea": {
+  "h": 0.3,
+  "basis": "description",
+  "note": "floating leaves, flowers just above water"
+ },
+ "nypa": {
+  "h": 5.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "nyssa": {
+  "h": 20,
+  "basis": "inferred",
+  "note": "tupelo 15-25 m"
+ },
+ "ochroconis_lascauxensis": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "black stains mm-cm"
+ },
+ "odontopteris": {
+  "h": 3.0,
+  "basis": "dossier",
+  "note": "medullosan stems 2-5 m"
+ },
+ "olea": {
+  "h": 11.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "oman_sporangia": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "a few mm tall"
+ },
+ "omphalotus": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "stems 5-10 cm, caps 14"
+ },
+ "onobrychis_viciifolia": {
+  "h": 0.55,
+  "basis": "dossier",
+  "note": "stems 30-80 cm"
+ },
+ "onoclea": {
+  "h": 0.55,
+  "basis": "dossier",
+  "note": "30-100 cm"
+ },
+ "onychiopsis": {
+  "h": 0.6,
+  "basis": "inferred",
+  "note": "finely cut fern fronds"
+ },
+ "ophiocordyceps": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "stroma 1-2.5x ant of 1 cm"
+ },
+ "ophrys_apifera": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "stem 15-50 cm"
+ },
+ "opuntia": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "1-1.5(-3) m"
+ },
+ "orestovia": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "Devonian ribbon organism, small thallus"
+ },
+ "osmunda": {
+  "h": 1.2,
+  "basis": "dossier",
+  "note": "fronds typically to 120 cm"
+ },
+ "otovicia": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Permian conifer tree"
+ },
+ "otozamites": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "Williamsonia-type plants 0.5-2 m"
+ },
+ "ovulites": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "Halimeda-like calcareous alga, small"
+ },
+ "oxroadia": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "stems some tens of cm"
+ },
+ "pachypteris": {
+  "h": 1.5,
+  "basis": "inferred",
+  "note": "coastal salt marsh shrub"
+ },
+ "pachytheca": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "spheres 2-4 mm"
+ },
+ "padina": {
+  "h": 0.055,
+  "basis": "dossier",
+  "note": "fans 3-10 cm"
+ },
+ "pagiophyllum": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "conifer tree, araucaria-like"
+ },
+ "palaeancistrus": {
+  "h": 0.002,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "palaeoagaricites": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "cap 2-3 mm"
+ },
+ "palaeoanellus": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "microscopic hyphae"
+ },
+ "palaeoblastocladia": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "thalli under 1 mm"
+ },
+ "palaeochara": {
+  "h": 0.17,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm like Chara"
+ },
+ "palaeodasycladus": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "thallus 2-5 mm across"
+ },
+ "palaeofibulus": {
+  "h": 0.002,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "palaeoglomus_grayi": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "microscopic hyphae; minimum visible"
+ },
+ "palaeomyces": {
+  "h": 0.01,
+  "basis": "inferred",
+  "note": "fossil fungal hyphae, mm-cm scale"
+ },
+ "palaeonitella": {
+  "h": 0.2,
+  "basis": "inferred",
+  "note": "inferred 10-30 cm like Chara"
+ },
+ "palaeoporella": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "small calcified green alga, cm scale"
+ },
+ "palaeosclerotium": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "0.3-1 mm sporocarps"
+ },
+ "paleoclavaria": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "fruit body few mm tall"
+ },
+ "paleoophiocordyceps": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "stalks longer than 1 mm host"
+ },
+ "paleopyrenomycites": {
+  "h": 0.0004,
+  "basis": "dossier",
+  "note": "perithecia 0.4 mm"
+ },
+ "pallaviciniites": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "fragments 1-3 cm"
+ },
+ "palmaria_palmata": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "fronds 20-50 cm"
+ },
+ "panellus": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "caps 1-3 cm"
+ },
+ "papaver": {
+  "h": 0.5,
+  "basis": "description",
+  "note": "corn poppy 30-70 cm"
+ },
+ "papaver_radicatum": {
+  "h": 0.12,
+  "basis": "inferred",
+  "note": "arctic poppy 5-30 cm, from knowledge"
+ },
+ "papyrus": {
+  "h": 4.5,
+  "basis": "description",
+  "note": "stems 4-5 m"
+ },
+ "paracalamites": {
+  "h": 1.7,
+  "basis": "dossier",
+  "note": "~1-3 m inferred"
+ },
+ "paralycopodites": {
+  "h": 15,
+  "basis": "dossier",
+  "note": "inferred ~10-20 m"
+ },
+ "pararaucaria": {
+  "h": 25,
+  "basis": "inferred",
+  "note": "araucarian-like conifer, inferred"
+ },
+ "parka": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "thallus 0.5-7 cm"
+ },
+ "parmelia": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "parrotia": {
+  "h": 9,
+  "basis": "dossier",
+  "note": "6-12 m"
+ },
+ "passiflora": {
+  "h": 6.0,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "paulownia": {
+  "h": 15,
+  "basis": "dossier",
+  "note": "12-20 m"
+ },
+ "paurodendron": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "pediastrum_boryanum": {
+  "h": 0.0001,
+  "basis": "dossier",
+  "note": "colonies 30-200 um"
+ },
+ "peltaspermum": {
+  "h": 1.4,
+  "basis": "dossier",
+  "note": "shrub 1-2 m inferred"
+ },
+ "penicillium": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "colonies mm to cm"
+ },
+ "penicillus": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "shaving brush alga 5-15 cm"
+ },
+ "pentoxylon": {
+  "h": 4,
+  "basis": "dossier",
+  "note": "small tree or shrub"
+ },
+ "permocalculus": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "segments 1-5 mm; small thallus"
+ },
+ "pertica": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "to ~1 m or more"
+ },
+ "phaeoceros_laevis": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "sporophyte horns 1-4 cm"
+ },
+ "phalaenopsis_amabilis": {
+  "h": 0.5,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "phallus_indusiatus": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "stem to 25 cm"
+ },
+ "phellinites": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "brackets 5-20 cm"
+ },
+ "phoenicopsis": {
+  "h": 8.0,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "phoenix": {
+  "h": 20,
+  "basis": "dossier",
+  "note": "15-25 m"
+ },
+ "phragmites": {
+  "h": 3.0,
+  "basis": "description",
+  "note": "common reed typically 2-4 m"
+ },
+ "phylladoderma": {
+  "h": 1.5,
+  "basis": "inferred",
+  "note": "shrub; leaves 10-30 cm"
+ },
+ "phyllospadix": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "leaves 0.5-2 m"
+ },
+ "phyllotheca": {
+  "h": 1,
+  "basis": "inferred",
+  "note": "slender jointed horsetail, Gondwana"
+ },
+ "physarum": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "plasmodium spreads, few mm thick"
+ },
+ "physoporella": {
+  "h": 0.02,
+  "basis": "inferred",
+  "note": "Triassic dasyclad alga, cm scale"
+ },
+ "picea": {
+  "h": 45,
+  "basis": "dossier",
+  "note": "P. abies 35-55 m"
+ },
+ "pinus": {
+  "h": 30.0,
+  "basis": "dossier",
+  "note": "25-35 m"
+ },
+ "pinus_pinea": {
+  "h": 18,
+  "basis": "dossier",
+  "note": "12-25 m"
+ },
+ "piper": {
+  "h": 8,
+  "basis": "inferred",
+  "note": "woody vine climbing trees 4-10 m"
+ },
+ "pitus": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "large tree, trunk 1.5 m across"
+ },
+ "platanus": {
+  "h": 35,
+  "basis": "dossier",
+  "note": "30-40 m"
+ },
+ "pleuromeia": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "0.5-2 m, most ~1 m"
+ },
+ "pleurotus": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "caps 5-25 cm in tiers"
+ },
+ "plocamium_cartilagineum": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "fronds 10-30 cm"
+ },
+ "pluricarpellatia": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "aquatic, floating leaves on petioles"
+ },
+ "poa": {
+  "h": 0.5,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "podozamites": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Mesozoic conifer tree, inferred"
+ },
+ "polysporia": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "unbranched stems up to ~2 m; typical 1 m"
+ },
+ "polytrichum_commune": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "shoots 5-10 cm typical"
+ },
+ "populus_deltoides": {
+  "h": 32,
+  "basis": "dossier",
+  "note": "25-40 m"
+ },
+ "populus_tremuloides": {
+  "h": 20,
+  "basis": "dossier",
+  "note": "15-25 m"
+ },
+ "porphyra": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "blades 10-30 cm"
+ },
+ "posidonia": {
+  "h": 0.9,
+  "basis": "dossier",
+  "note": "leaves 0.5-1.5 m"
+ },
+ "potamogeton": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "stems 0.5-2 m"
+ },
+ "primochara": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "thallus 10-30 cm like Chara"
+ },
+ "proaulopora": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "small bushes, tubes to 1 mm; crusts"
+ },
+ "protea": {
+  "h": 0.8,
+  "basis": "dossier",
+  "note": "0.3-2 m"
+ },
+ "protolepidodendron": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "inferred 20-30 cm"
+ },
+ "protosalvinia": {
+  "h": 0.03,
+  "basis": "description",
+  "note": "flat body few cm across"
+ },
+ "protosphagnum": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "small moss, inferred"
+ },
+ "prototaxites": {
+  "h": 5,
+  "basis": "dossier",
+  "note": "trunks to 8.8 m; typical lower"
+ },
+ "prunus_persica": {
+  "h": 5.5,
+  "basis": "dossier",
+  "note": "4-7 m"
+ },
+ "prunus_serrulata": {
+  "h": 10,
+  "basis": "dossier",
+  "note": "8-12 m"
+ },
+ "psaronius": {
+  "h": 8.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "pseudobornia": {
+  "h": 17,
+  "basis": "dossier",
+  "note": "estimated 15-20 m"
+ },
+ "pseudoctenis": {
+  "h": 1.4,
+  "basis": "dossier",
+  "note": "1-2 m crown inferred"
+ },
+ "pseudofrenelopsis": {
+  "h": 5.0,
+  "basis": "dossier",
+  "note": "shrub/small tree inferred"
+ },
+ "pseudogymnoascus": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "microscopic; white bloom"
+ },
+ "pseudolarix": {
+  "h": 35,
+  "basis": "dossier",
+  "note": "30-40 m"
+ },
+ "pseudosporochnus": {
+  "h": 3.5,
+  "basis": "dossier",
+  "note": "~3-4 m"
+ },
+ "pseudotsuga": {
+  "h": 70,
+  "basis": "dossier",
+  "note": "60-90 m"
+ },
+ "pseudovermiporella": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "encrusting tubes 0.1-0.25 mm"
+ },
+ "pseudovoltzia": {
+  "h": 12,
+  "basis": "inferred",
+  "note": "voltzian conifer tree inferred"
+ },
+ "psilophyton": {
+  "h": 0.55,
+  "basis": "dossier",
+  "note": "0.5-0.6 m"
+ },
+ "psygmophyllum": {
+  "h": 1.0,
+  "basis": "inferred",
+  "note": "shrub; leaves 5-10 cm, whole plant unknown"
+ },
+ "pterocarya": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "pterophyllum": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "shrub ~1-2 m inferred"
+ },
+ "ptilophyllum": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "trunk ~1-2 m"
+ },
+ "pueraria": {
+  "h": 15.0,
+  "basis": "description",
+  "note": "vigorous vine, up to ~20 m"
+ },
+ "pyrus_calleryana": {
+  "h": 12,
+  "basis": "dossier",
+  "note": "10-15 m"
+ },
+ "quadrocladus": {
+  "h": 15.0,
+  "basis": "inferred",
+  "note": "Permian conifer tree"
+ },
+ "quatsinoporites": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "quercus": {
+  "h": 30,
+  "basis": "dossier",
+  "note": "20-40 m"
+ },
+ "racomitrium_lanuginosum": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "shoot to 12 cm, hummocks 10-30 cm"
+ },
+ "rafflesia": {
+  "h": 0.4,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "rainforest_fern": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "fronds 50-150 cm"
+ },
+ "ramaria": {
+  "h": 0.12,
+  "basis": "dossier",
+  "note": "to 20 cm tall"
+ },
+ "ranunculus_acris": {
+  "h": 0.6,
+  "basis": "dossier",
+  "note": "30-100 cm, typ 40-80"
+ },
+ "ranunculus_aquatilis": {
+  "h": 0.5,
+  "basis": "inferred",
+  "note": "submerged stems of aquatic buttercup"
+ },
+ "receptaculites": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "up to 30 cm across; body ~15-20 cm tall"
+ },
+ "reduviasporonites": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "chains <1 mm, microscopic"
+ },
+ "reinschia": {
+  "h": 0.0005,
+  "basis": "dossier",
+  "note": "colonies 0.1-1 mm"
+ },
+ "rellimia": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "shrub ~1-3 m"
+ },
+ "remyophyton": {
+  "h": 0.06,
+  "basis": "dossier",
+  "note": "axes to ~6 cm"
+ },
+ "renalcis": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "aggregates few mm"
+ },
+ "renalia": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "main axis ~30 cm"
+ },
+ "rhabdoporella": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "cylinders few mm"
+ },
+ "rhacophyton": {
+  "h": 1.2,
+  "basis": "dossier",
+  "note": "main stem 1-1.5 m"
+ },
+ "rhacopteris": {
+  "h": 0.7,
+  "basis": "inferred",
+  "note": "Carboniferous fern, fronds tens of cm"
+ },
+ "rhizocarpon": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "crustose, areoles 0.3-1.5 mm"
+ },
+ "rhizophagus_irregularis": {
+  "h": 0.002,
+  "basis": "dossier",
+  "note": "microscopic, drawn enlarged"
+ },
+ "rhizophora": {
+  "h": 12.0,
+  "basis": "dossier",
+  "note": "5-25 m"
+ },
+ "rhododendron": {
+  "h": 3.2,
+  "basis": "dossier",
+  "note": "2-5 m"
+ },
+ "rhynia": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "upright axes ~20-50 cm"
+ },
+ "riccardiothallus": {
+  "h": 0.02,
+  "basis": "inferred",
+  "note": "branch systems 1-3 cm"
+ },
+ "rissikia": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Triassic podocarp conifer tree"
+ },
+ "rock_crust_cyanobacteria": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "films um-mm thick"
+ },
+ "rosa": {
+  "h": 2.0,
+  "basis": "dossier",
+  "note": "R. canina usually 1-3 m"
+ },
+ "rotala": {
+  "h": 0.3,
+  "basis": "description",
+  "note": "aquarium stem plant ~20-40 cm"
+ },
+ "rothpletzella": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "masses ~1 mm"
+ },
+ "rubus": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "mound 1-3 m"
+ },
+ "ruffordia": {
+  "h": 0.8,
+  "basis": "inferred",
+  "note": "Schizaeaceae fern, inferred"
+ },
+ "rufloria": {
+  "h": 20.0,
+  "basis": "inferred",
+  "note": "Cordaites tall tree"
+ },
+ "rumex": {
+  "h": 0.7,
+  "basis": "dossier",
+  "note": "flowering stem 30-100 cm"
+ },
+ "runcaria": {
+  "h": 0.5,
+  "basis": "inferred",
+  "note": "Devonian precursor seed plant, small shrub"
+ },
+ "russula": {
+  "h": 0.065,
+  "basis": "dossier",
+  "note": "stem 4-9 cm"
+ },
+ "sabal": {
+  "h": 17,
+  "basis": "dossier",
+  "note": "15-20 m"
+ },
+ "sagenopteris": {
+  "h": 1.0,
+  "basis": "inferred",
+  "note": "Caytoniales seed fern shrub"
+ },
+ "saguaro": {
+  "h": 12.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "salix_alba": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "salix_arctica": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "prostrate 1-15 cm"
+ },
+ "salopella": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "a few cm tall"
+ },
+ "salpingoporella": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "tubes 0.3-1 mm"
+ },
+ "salvia": {
+  "h": 0.45,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "sanmiguelia": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "plants ~1 m"
+ },
+ "sapindopsis": {
+  "h": 6,
+  "basis": "dossier",
+  "note": "small tree inferred"
+ },
+ "sarcoscypha": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "cups to 5 cm, stalk to 3 cm"
+ },
+ "sargassum": {
+  "h": 0.55,
+  "basis": "dossier",
+  "note": "typically 0.3-1 m"
+ },
+ "sarracenia": {
+  "h": 0.55,
+  "basis": "dossier",
+  "note": "pitchers 30-90 cm"
+ },
+ "sassafras": {
+  "h": 20.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "sawdonia": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "saxifraga": {
+  "h": 0.035,
+  "basis": "dossier",
+  "note": "mat 2-5 cm tall"
+ },
+ "schilderia": {
+  "h": 20,
+  "basis": "inferred",
+  "note": "large petrified Triassic logs, tree"
+ },
+ "schizolepis": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "conifer tree inferred"
+ },
+ "schizoneura": {
+  "h": 1.4,
+  "basis": "dossier",
+  "note": "plants about 1-2 m"
+ },
+ "sciadophyton": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "rosettes 2-6 cm across"
+ },
+ "sciadopitys": {
+  "h": 19,
+  "basis": "dossier",
+  "note": "15-25 m"
+ },
+ "sclerocarya": {
+  "h": 13,
+  "basis": "dossier",
+  "note": "10-18 m"
+ },
+ "selaginella": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "selaginellites": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "creeping shoots 5-30 cm"
+ },
+ "senftenbergia": {
+  "h": 0.6,
+  "basis": "inferred",
+  "note": "Carboniferous fern, inferred"
+ },
+ "sequoia": {
+  "h": 80,
+  "basis": "dossier",
+  "note": "typically 60-100 m"
+ },
+ "sequoiadendron": {
+  "h": 70,
+  "basis": "dossier",
+  "note": "usually 50-85 m"
+ },
+ "serrulacaulis": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "height inferred 20-30 cm"
+ },
+ "sigillaria": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "up to 20-30 m"
+ },
+ "silene_acaulis": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "silvianthemum": {
+  "h": 0.15,
+  "basis": "inferred",
+  "note": "flowers 2 mm; small herb"
+ },
+ "sinocylindra": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "Cambrian tubular alga strands, cm scale"
+ },
+ "smilax": {
+  "h": 8.0,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "solenopora": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "solidago": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "0.5-1.5 m"
+ },
+ "sonneratia": {
+  "h": 12,
+  "basis": "inferred",
+  "note": "mangrove tree typically 5-20 m"
+ },
+ "spartina_anglica": {
+  "h": 0.65,
+  "basis": "dossier",
+  "note": "culms 30-130 cm"
+ },
+ "spathodea": {
+  "h": 20.0,
+  "basis": "dossier",
+  "note": "15-25 m"
+ },
+ "sphaerocodium": {
+  "h": 0.02,
+  "basis": "dossier",
+  "note": "oncoids mm to several cm"
+ },
+ "sphagnum": {
+  "h": 0.12,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "sphenobaiera": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "ginkgophyte tree, inferred"
+ },
+ "sphenophyllum": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "shoots ~1 m long"
+ },
+ "sphenopteridium": {
+  "h": 1,
+  "basis": "inferred",
+  "note": "early seed fern frond, estimated"
+ },
+ "sphenopteris": {
+  "h": 0.5,
+  "basis": "dossier",
+  "note": "frond up to 50 cm"
+ },
+ "spirogyra": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "spongiophyton": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "thalli few cm long"
+ },
+ "sporogonites": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "axes to ~5 cm"
+ },
+ "stauropteris": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "some tens of cm"
+ },
+ "steganotheca": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "few cm tall"
+ },
+ "stellatochara": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm"
+ },
+ "stemonitis": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "stipa": {
+  "h": 0.65,
+  "basis": "dossier",
+  "note": "culms 30-100 cm"
+ },
+ "stockmansella": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "slender axes, few cm"
+ },
+ "stratiotes": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "rosette leaves 15-40 cm"
+ },
+ "strelitzia": {
+  "h": 1.3,
+  "basis": "dossier",
+  "note": "1-1.5(-2) m"
+ },
+ "stromatolites": {
+  "h": 0.5,
+  "basis": "description",
+  "note": "stromatolite 0.1-1 m"
+ },
+ "succinanthera": {
+  "h": 0.25,
+  "basis": "inferred",
+  "note": "small terrestrial orchid modelled"
+ },
+ "suillus": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "stem 3-10 cm"
+ },
+ "supaia": {
+  "h": 1.5,
+  "basis": "inferred",
+  "note": "Permian seed-fern shrub"
+ },
+ "sutcliffia": {
+  "h": 3,
+  "basis": "inferred",
+  "note": "smaller than Medullosa"
+ },
+ "svalbardia": {
+  "h": 8.0,
+  "basis": "inferred",
+  "note": "smaller Archaeopteris-like tree"
+ },
+ "swillingtonia": {
+  "h": 8,
+  "basis": "inferred",
+  "note": "early small conifer tree"
+ },
+ "sycidium": {
+  "h": 0.17,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm like Chara"
+ },
+ "synchysidendron": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "medium to large lycopsid tree"
+ },
+ "syntrichia_caninervis": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "shoots 0.5-2 cm"
+ },
+ "syringa": {
+  "h": 4.2,
+  "basis": "dossier",
+  "note": "3-6 m"
+ },
+ "taeniocrada": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "axes up to tens of cm"
+ },
+ "taeniopteris": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "low cycadophyte 0.5-1.5 m"
+ },
+ "tamarindus": {
+  "h": 18.0,
+  "basis": "dossier",
+  "note": "12-25 m"
+ },
+ "tamarix": {
+  "h": 3.5,
+  "basis": "dossier",
+  "note": "usually 2-5 m"
+ },
+ "taraxacum_officinale": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "scapes 5-40 cm"
+ },
+ "tarthinia": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "cm-scale dendrolite bushes"
+ },
+ "tasmanites": {
+  "h": 0.0005,
+  "basis": "dossier",
+  "note": "cysts 100-600 um; min scale"
+ },
+ "tatarina": {
+  "h": 2,
+  "basis": "inferred",
+  "note": "peltasperm shrub, relatives 1-3 m"
+ },
+ "taxodium": {
+  "h": 35,
+  "basis": "dossier",
+  "note": "30-40 m"
+ },
+ "tedelea": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "plant height ~20-40 cm"
+ },
+ "teixeiraea": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "small herb with 3 mm flower; inferred"
+ },
+ "tempskya": {
+  "h": 3,
+  "basis": "dossier",
+  "note": "false trunk up to 4.5 m, typical lower"
+ },
+ "tetrad_plant": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "tetraxylopteris": {
+  "h": 2.5,
+  "basis": "dossier",
+  "note": "a few metres proposed; 1-3 m shrub"
+ },
+ "teutloporella": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "several cm long"
+ },
+ "thalassia": {
+  "h": 0.3,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "thalassiosira": {
+  "h": 0.0001,
+  "basis": "inferred",
+  "note": "centric diatom cells chains, microscopic"
+ },
+ "thalassocharis": {
+  "h": 0.5,
+  "basis": "inferred",
+  "note": "seagrass stems, extinct; modern seagrass scale"
+ },
+ "thalassocystis": {
+  "h": 0.1,
+  "basis": "inferred",
+  "note": "sac-like fronds; Codium-like"
+ },
+ "thalassodendron": {
+  "h": 0.35,
+  "basis": "dossier",
+  "note": "erect stems 10-65 cm"
+ },
+ "thallophyca": {
+  "h": 0.01,
+  "basis": "inferred",
+  "note": "Doushantuo microscopic-mm red alga"
+ },
+ "thaumatoporella": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "vesicles 0.25-0.9 mm; minimum"
+ },
+ "themeda": {
+  "h": 0.8,
+  "basis": "dossier",
+  "note": "0.3-1.5 m"
+ },
+ "theobroma": {
+  "h": 6,
+  "basis": "dossier",
+  "note": "4-8 m"
+ },
+ "thioploca": {
+  "h": 0.01,
+  "basis": "dossier",
+  "note": "sheaths stick up mm-cm; mats"
+ },
+ "thrombolites": {
+  "h": 0.7,
+  "basis": "dossier",
+  "note": "0.5-1 m high"
+ },
+ "thuja": {
+  "h": 15,
+  "basis": "dossier",
+  "note": "10-20 m"
+ },
+ "tilia": {
+  "h": 30.0,
+  "basis": "dossier",
+  "note": "20-40 m"
+ },
+ "tingia": {
+  "h": 3,
+  "basis": "inferred",
+  "note": "small arborescent tree/shrub"
+ },
+ "todites": {
+  "h": 1,
+  "basis": "dossier",
+  "note": "fronds 0.5-2 m, usually 1"
+ },
+ "tortilicaulis": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "a few cm tall"
+ },
+ "tortotubus": {
+  "h": 0.002,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "trametes": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "trapa": {
+  "h": 0.15,
+  "basis": "description",
+  "note": "floating rosette; stems to 1-5 m, leaves at surface"
+ },
+ "trichopitys": {
+  "h": 6,
+  "basis": "dossier",
+  "note": "small tree inferred"
+ },
+ "trifolium": {
+  "h": 0.4,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "trilete_spore_plant": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "a few cm tall, to 15 cm"
+ },
+ "trimerophyton": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "plant to ~1 m"
+ },
+ "triodia": {
+  "h": 0.6,
+  "basis": "dossier",
+  "note": "hummock 0.3-1 m"
+ },
+ "triticum_dicoccoides": {
+  "h": 0.8,
+  "basis": "dossier",
+  "note": "culms 60-100 cm"
+ },
+ "trizygia": {
+  "h": 1.0,
+  "basis": "inferred",
+  "note": "scrambling sphenophyll"
+ },
+ "trochiliscus": {
+  "h": 0.2,
+  "basis": "dossier",
+  "note": "inferred 10-30 cm like Chara"
+ },
+ "tsuga": {
+  "h": 25,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "tuber_magnatum": {
+  "h": 0.06,
+  "basis": "dossier",
+  "note": "2-12 cm"
+ },
+ "tuber_melanosporum": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "ascoma 2-10 cm"
+ },
+ "tubiphytes": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "tulipa": {
+  "h": 0.25,
+  "basis": "description",
+  "note": "typical value from source/genus range"
+ },
+ "typha": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "leaves 1-3 m"
+ },
+ "udotea": {
+  "h": 0.08,
+  "basis": "dossier",
+  "note": "blade 5-15 cm on 1-3 cm stalk"
+ },
+ "ullmannia": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Permian conifer tree"
+ },
+ "ulmus": {
+  "h": 30.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "ulodendron": {
+  "h": 25,
+  "basis": "inferred",
+  "note": "lycopsid tree h:d ~18; trunk ~1.3 m"
+ },
+ "ulva": {
+  "h": 0.2,
+  "basis": "inferred",
+  "note": "sea lettuce blades 10-40 cm"
+ },
+ "undaria": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "urtica": {
+  "h": 1.0,
+  "basis": "dossier",
+  "note": "0.5-2 m, usually 1-1.5"
+ },
+ "uskiella": {
+  "h": 0.04,
+  "basis": "dossier",
+  "note": "plants a few cm tall"
+ },
+ "usnea": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "strands 5-30 cm"
+ },
+ "utricularia": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "floating stems 1-2 m"
+ },
+ "vaccinium": {
+  "h": 0.25,
+  "basis": "dossier",
+  "note": "10-60 cm"
+ },
+ "vallisneria": {
+  "h": 0.6,
+  "basis": "dossier",
+  "note": "usually 30-100 cm"
+ },
+ "valonia": {
+  "h": 0.03,
+  "basis": "dossier",
+  "note": "bubbles 1-4 cm"
+ },
+ "vanda_coerulea": {
+  "h": 0.8,
+  "basis": "description",
+  "note": "epiphytic orchid stem ~0.5-1 m"
+ },
+ "vendotaenia": {
+  "h": 0.03,
+  "basis": "inferred",
+  "note": "Ediacaran ribbon, mm wide, cm long"
+ },
+ "ventarura": {
+  "h": 0.15,
+  "basis": "dossier",
+  "note": "inferred 10-20 cm"
+ },
+ "verbascum": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "stem 1-2 m"
+ },
+ "vermiporella": {
+  "h": 0.01,
+  "basis": "inferred",
+  "note": "small clumps of thin tubes"
+ },
+ "viburnum": {
+  "h": 3,
+  "basis": "dossier",
+  "note": "V. opulus 4-5 m; genus shrubs"
+ },
+ "victoria": {
+  "h": 0.3,
+  "basis": "inferred",
+  "note": "leaves float up to 2-3 m wide; rim ~0.3-0.4 m"
+ },
+ "virginianthus": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "shrub 1-3 m"
+ },
+ "vitis": {
+  "h": 15.0,
+  "basis": "description",
+  "note": "woody vine on trees"
+ },
+ "voltzia": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "Triassic conifer tree, inferred"
+ },
+ "voltziopsis": {
+  "h": 15,
+  "basis": "inferred",
+  "note": "voltzian conifer tree, inferred"
+ },
+ "vriesea_splendens": {
+  "h": 0.7,
+  "basis": "dossier",
+  "note": "spike 30-60 cm above rosette"
+ },
+ "wahpia": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "small Burgess Shale alga"
+ },
+ "walchia": {
+  "h": 20,
+  "basis": "inferred",
+  "note": "Araucaria-like early conifer tree"
+ },
+ "waputikia": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "small Burgess Shale branching alga"
+ },
+ "washingtonia": {
+  "h": 17,
+  "basis": "dossier",
+  "note": "15-20 m"
+ },
+ "wattieza": {
+  "h": 8.0,
+  "basis": "dossier",
+  "note": "~8 m tall"
+ },
+ "weichselia": {
+  "h": 2.0,
+  "basis": "dossier",
+  "note": "fronds to 2 m"
+ },
+ "welwitschia": {
+  "h": 0.4,
+  "basis": "dossier",
+  "note": "crown usually <50 cm high"
+ },
+ "welwitschiophyllum": {
+  "h": 0.4,
+  "basis": "inferred",
+  "note": "strap leaves to 25 cm, Welwitschia-like"
+ },
+ "wengania": {
+  "h": 0.02,
+  "basis": "inferred",
+  "note": "small globose red alga"
+ },
+ "wetheredella": {
+  "h": 0.001,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "wielandiella": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "shrub height inferred 1-2 m"
+ },
+ "williamsonia": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "related shrubs max 2-3 m"
+ },
+ "williamsoniella": {
+  "h": 0.5,
+  "basis": "inferred",
+  "note": "slender forking shrub"
+ },
+ "winfrenatia": {
+  "h": 0.003,
+  "basis": "dossier",
+  "note": "thallus a few mm"
+ },
+ "wisteria": {
+  "h": 10,
+  "basis": "description",
+  "note": "woody twining vine, typical 8-15 m"
+ },
+ "wisteria_vine": {
+  "h": 20,
+  "basis": "description",
+  "note": "climbs more than 20 m"
+ },
+ "wollemia": {
+  "h": 30.0,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "woodwardia": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "fronds 1-2 m usually"
+ },
+ "woodworthia": {
+  "h": 30,
+  "basis": "inferred",
+  "note": "large Triassic conifer logs"
+ },
+ "xanthoria": {
+  "h": 0.005,
+  "basis": "dossier",
+  "note": "foliose rosette 2-10 cm wide, thin"
+ },
+ "xinicaulis": {
+  "h": 10,
+  "basis": "inferred",
+  "note": "Wattieza-like tree, trunk 70 cm wide"
+ },
+ "xylopteris": {
+  "h": 1.5,
+  "basis": "inferred",
+  "note": "typical value from source/genus range"
+ },
+ "yarravia": {
+  "h": 0.05,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "yimaia_recurva": {
+  "h": 12,
+  "basis": "inferred",
+  "note": "ginkgo relative tree, inferred"
+ },
+ "yucca": {
+  "h": 8,
+  "basis": "dossier",
+  "note": "5-12 m"
+ },
+ "yuccites": {
+  "h": 0.5,
+  "basis": "dossier",
+  "note": "leaves 20-50 cm, low shrub inferred"
+ },
+ "yuknessia": {
+  "h": 0.05,
+  "basis": "inferred",
+  "note": "small Burgess Shale alga-like ribbon"
+ },
+ "zelkova": {
+  "h": 24,
+  "basis": "dossier",
+  "note": "20-30 m"
+ },
+ "zingiberopsis": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "ginger clump 1-2 m"
+ },
+ "ziziphus": {
+  "h": 2,
+  "basis": "dossier",
+  "note": "shrub 1-2 m mounds"
+ },
+ "zostera": {
+  "h": 0.5,
+  "basis": "dossier",
+  "note": "leaves 20-120 cm"
+ },
+ "zosterophyllum": {
+  "h": 0.1,
+  "basis": "dossier",
+  "note": "typical value from source/genus range"
+ },
+ "zygopteris": {
+  "h": 1.5,
+  "basis": "dossier",
+  "note": "most <1 m, some to 3 m"
+ }
+}

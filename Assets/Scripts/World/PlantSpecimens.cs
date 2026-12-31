@@ -29,7 +29,7 @@ namespace NaturalHistory.World
             switch (p.layer)
             {
                 case "canopy":
-                    AddCanopyPlant(b, rng, root, p.size, p);
+                    AddCanopyPlant(b, rng, root, p.Span, p);
                     break;
                 case "climber":
                     // as it grows in the wild: blanketing a boulder, or up a dead tree

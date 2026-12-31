@@ -437,7 +437,7 @@ namespace NaturalHistory.World
             AgeDensity = AgeBoost(age);
             AgeWaterDensity = WaterBoost(age);
             AgeWaterSize = SpeciesColonies.AgeZoom(age);
-            AgeThin = 0.8f;
+            AgeThin = 1f;
         }
 
         // Cave and soil fungi in the late periods: one clump in five left out (UnderMeshes)
@@ -449,13 +449,13 @@ namespace NaturalHistory.World
         // Water plants' era zoom, same curve as AgeSize and as animals (SpeciesColonies.AgeZoom): an
         // Ediacaran alga a few centimetres wide is grown enough to still read on the seabed (UnderMeshes)
         static float AgeWaterSize = 1f;
-        // No age parameter, as the animals' zoom is gone (SpeciesColonies.AgeZoom): every period's beds and
-        // ground cover are the modern ones (what the Quaternary used to have)
-        static float WaterBoost(GeologicalAge age) => 1.18f;
-        static float AgeBoost(GeologicalAge age) => 0.5f;
+        // No age parameter, as the animals' zoom is gone (SpeciesColonies.AgeZoom): every plant density is 1 in every
+        // period, and plants are sized by the one rule (PlantDefinition.Span)
+        static float WaterBoost(GeologicalAge age) => 1f;
+        static float AgeBoost(GeologicalAge age) => 1f;
         // Land tiles in every period: 1.5x the ground plants and flowers, packed a little closer
         // so they all fit in the hex (trees are a fixed handful a tile: CreatePlantStand)
-        const float LandDensity = 1.5f;
+        const float LandDensity = 1f;
         static readonly float LandGap = 1f / Mathf.Sqrt(LandDensity);
         static int Denser(int count) => Mathf.RoundToInt(count * AgeDensity * LandDensity);
 
@@ -575,7 +575,7 @@ namespace NaturalHistory.World
         // clamped data size - the actual resize (MeasuredSpanScale) corrects for the shape's own
         // build scale separately, once there's something to measure.
         static float TargetSpan(PlantDefinition plant) =>
-            Mathf.Clamp(plant.size, SpeciesColonies.MinSpanAt(CurrentAge), SpeciesColonies.MaxSpanAt(CurrentAge));
+            Mathf.Clamp(plant.Span, SpeciesColonies.MinSpanAt(CurrentAge), SpeciesColonies.MaxSpanAt(CurrentAge));
 
         // The scale to resize a just-built shape (vertices `from`..VertexCount, around `root`) by, so
         // it actually reaches TargetSpan - measured fresh off this exact instance's own geometry, the
