@@ -130,6 +130,11 @@ namespace NaturalHistory.World
         // tumbling or wandering
         private static bool LivesInside(SpeciesDefinition def, ColonyStyle style) =>
             def != null && def.kingdom == "Animalia" && def.diet == "Parasite" && (style == ColonyStyle.Drift || def.group == "Fluke");
+        // ...and of those, the long worms drawn bunched up (tapeworms: species.json widthCm, their
+        // models' head and tail end marked by tools/blender nh_tapeworm.mark_ends): they lie still
+        // and only the two ends quiver a little (MapFeature ApplyEnds)
+        private static bool Quivers(SpeciesDefinition def, ColonyStyle style) =>
+            LivesInside(def, style) && def.widthCm > 0f;
 
         // Four-legged walkers with legs out to the sides (lizards, salamanders, crocodiles, early
         // synapsids and tetrapods): the trunk swings from side to side with their steps
@@ -161,6 +166,8 @@ namespace NaturalHistory.World
         // stars row quickly with wide strokes, sea stars step slowly with small ones
         private static readonly HashSet<string> ArmWalkerGroups = new() { "Sea star", "Brittle star" };
         private static readonly int JawBoundsId = Shader.PropertyToID("_JawBounds");
+        private static readonly int EndsId      = Shader.PropertyToID("_Ends");
+        private const float QuiverReach = 0.02f; // a quivering worm's ends: how far they shiver, of the model's size
         private static readonly int FlapSpanId = Shader.PropertyToID("_FlapSpan");
         private static readonly int FlapZoneId = Shader.PropertyToID("_FlapZone");
         private static readonly int StrideLegsId = Shader.PropertyToID("_StrideLegs");
@@ -1041,7 +1048,11 @@ namespace NaturalHistory.World
             // a snake (or worm) by its resting coil: the coil is sized as an animal as long as the coil
             // is wide, and the snake drawn as long as that coil takes (not a snail, slithering too)
             bool coiled = Coils(def, style) && Elongated(mesh);
-            float coilShare = coiled ? CoilShare : 1f;
+            // a long worm whose model lies bunched up (a tapeworm's folds, a bootlace worm's tangle,
+            // species.json widthCm): sized by the heap, not its length, as an animal as long as the
+            // patch its body covers laid flat in loops is wide (a circle of area length × width)
+            bool bunched = !coiled && def.widthCm > 0f && def.sizeCm > def.widthCm;
+            float coilShare = coiled ? CoilShare : bunched ? BunchShare(def) : 1f;
             float maxSpan = MaxSpanAt(age), minSpan = MinSpanAt(age);
             float memberSpan = LengthSpan(def, coilShare) * zoom;
             memberSpan = Mathf.Min(memberSpan, maxSpan);
@@ -1049,6 +1060,7 @@ namespace NaturalHistory.World
             if (memberSpan > TileSpan) count = Mathf.Max(1, Mathf.RoundToInt(count * TileSpan / memberSpan));
             memberSpan = Mathf.Max(memberSpan, minSpan);
             if (coiled) { boost = 1f; return memberSpan / coilShare; } // the coil reads as it is
+            if (bunched) { boost = 1f; return memberSpan; } // the model is the heap: drawn that wide
             // slender bodies: enlarged until their silhouette reads (fewer members for it, as above)
             boost = Slender(def, mesh) ? VisibleBoost(def, mesh, style, memberSpan, MinVisibleSpan) : 1f;
             if (boost > 1f)
@@ -1118,6 +1130,10 @@ namespace NaturalHistory.World
         // A snake rests coiled up (ColonyGroup, the shader's flat spiral of SnakeCoil): how wide the
         // coil is, as a share of its length (the spiral's outer diameter)
         private static float CoilShare => 2f * Mathf.Sqrt(SnakeCoil.y * SnakeCoil.y + SnakeCoil.z / Mathf.PI);
+        // A bunched-up worm's heap (MemberSpan), as a share of its length: the diameter of a circle
+        // as big as its body laid flat, length × width (a 6 m beef tapeworm 0.6 cm wide: 21 cm)
+        private static float BunchShare(SpeciesDefinition def) =>
+            2f * Mathf.Sqrt(def.widthCm / (Mathf.PI * def.sizeCm));
         public static bool Coils(SpeciesDefinition def, ColonyStyle style) =>
             style == ColonyStyle.Ground && string.Equals(def.mapGait, "Slither", System.StringComparison.OrdinalIgnoreCase);
 
@@ -1309,7 +1325,15 @@ namespace NaturalHistory.World
                 block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, body));
                 block.SetVector(CreatureId, CreatureFlags(body));
                 SpeciesDetail.ApplyNormalMap(block, def, SpeciesDetail.Strength(def), altModel); // baked scales/wrinkles, if the species has them
-                if (ColonyGroup.HasJaw(body)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(body)); } // its mouth opens (ColonyGroup.Jaw)
+                if (Quivers(def, style))
+                {
+                    // a tapeworm in its host only shivers at the head and tail end (MapFeature
+                    // ApplyEnds; the ends are marked like a jaw, so it gets none) instead of twisting
+                    member.quivers = true;
+                    float longest = Mathf.Max(body.bounds.size.x, body.bounds.size.y, body.bounds.size.z);
+                    block.SetVector(EndsId, new Vector4(QuiverReach * longest, R(5f, 7f), R(0f, 6.283f), 0f));
+                }
+                else if (ColonyGroup.HasJaw(body)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(body)); } // its mouth opens (ColonyGroup.Jaw)
                 if (grounded) { } // no wings to beat
                 else if (def.wingBeat > 0f && flapAmplitude > 0f && !perched)
                 {

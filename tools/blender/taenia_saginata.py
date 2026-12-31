@@ -3,9 +3,8 @@ Procedural low-poly beef tapeworm (Taenia saginata) for colony instancing.
 
 The longest of the human tapeworms (commonly 4-10 m, a thousand or more
 proglottids; here ~150, the ribbon much shortened so it reads at map scale).
-In the gut it does not coil: the long, flat, limp ribbon lies stretched out in
-a few long runs with gentle S-waves, folding back on itself in broad, loose
-loops, and ripples softly up and down. Behind the tiny scolex and the thin,
+Shown bunched up in a loose heap of loops (nh_tapeworm.heap_path), as the map
+sizes it: by the patch its body covers, not its length. Behind the tiny scolex and the thin,
 unsegmented neck the proglottids are minute and wider than long, become
 squarish mature segments, and grow towards the end into long, fairly narrow
 gravid ones (several times longer than wide), warmer in colour from the
@@ -53,9 +52,7 @@ def rings(stage):
 def build():
     progs = tw.chain(COUNT, START, MATURE, GRAVID, mature_at=0.3, gravid_at=0.62, end_shrink=0.05)
     width, total = tw.width_lookup(progs, NECK_LEN, NECK_W)
-    pts = tw.serpentine_path(total, width, span=1.7, spacing=0.17, amp=0.5, waves=1.5, seed=SEED)
-    pts = tw.warp(pts, amount=0.2, freq=1.2, seed=SEED)
-    pts = tw.undulate(pts, amount=0.01, wavelength=0.4, seed=SEED)
+    pts = tw.heap_path(total, width, thickness=0.12, seed=SEED)
     pts = tw.lift_front(pts, height=0.04, over=0.25)
     path = tw.Path(pts)
 
@@ -67,6 +64,7 @@ def build():
     for bm, c in tw.scolex_taenia(p - t * SCOLEX_R * 0.6, -t, SCOLEX_R, hooks=0, color=BODY):
         mb.add(bm, c)
     obj = mb.to_object("BeefTapeworm", roughness=0.45)
+    tw.mark_ends(obj, path)
     tw.center_object(obj)
     return obj
 

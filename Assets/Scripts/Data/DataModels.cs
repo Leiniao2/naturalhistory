@@ -265,6 +265,7 @@ namespace NaturalHistory.Data
         public string mainDiet;       // omnivores: what they mostly eat, Herbivore, Carnivore or Scavenger, which picks their niche (see World/Niches)
         public List<string> tags;     // extra layers it shows in (see World/Niches): Flyer, Surfacer, Burrower, Pollinator
         public float sizeCm;
+        public float widthCm;         // optional: a long worm's body width, where its model lies bunched up in loops (tapeworms); the map sizes it by that heap, not its length (SpeciesColonies.MemberSpan)
         public float[] sizeRange;     // optional [min, max] cm, as measured in the literature: what the panels show (sizeCm stays the figure the game works with)
         public float preyReach;       // hunters that take prey bigger than their kind can (a drilling snail, a venom-injecting larva): × on FoodWeb.MaxPreySize; 0 = none
         public int startingPopulation;

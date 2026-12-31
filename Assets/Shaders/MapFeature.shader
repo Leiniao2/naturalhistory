@@ -48,6 +48,7 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _ArmsBody ("Sea star: disc centre (object space), arm reach", Vector) = (0, 0, 0, 1)
         [HideInInspector] _Jaw ("Jaw open (radians)", Float) = 0
         [HideInInspector] _JawBounds ("Mesh bounds: min y, size y, min z, size z", Vector) = (0, 1, 0, 1)
+        [HideInInspector] _Ends ("Worm quiver: amplitude, per second, phase", Vector) = (0, 0, 0, 0)
         [HideInInspector] _StencilRef ("Stencil: 1 for animals, so borders skip them", Int) = 0
         [HideInInspector] [Normal] _DetailNormal ("Detail normal map (species <Model>_N, UV channel 1)", 2D) = "bump" {}
         [HideInInspector] _DetailStrength ("Detail normal strength (0 = off)", Float) = 0
@@ -97,6 +98,7 @@ Shader "NaturalHistory/MapFeature"
             UNITY_DEFINE_INSTANCED_PROP(float4, _ArmsBody)
             UNITY_DEFINE_INSTANCED_PROP(float,  _Jaw)
             UNITY_DEFINE_INSTANCED_PROP(float4, _JawBounds)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Ends)
             UNITY_DEFINE_INSTANCED_PROP(float,  _DetailStrength)
             UNITY_DEFINE_INSTANCED_PROP(float4, _Creature)   // animals (SpeciesColonies.CreatureFlags): see NHAnimate, frag
             UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitA) // seabed props (HexGrid.Seabed)
@@ -130,6 +132,7 @@ Shader "NaturalHistory/MapFeature"
         #define _ArmsBody       UNITY_ACCESS_INSTANCED_PROP(NHProps, _ArmsBody)
         #define _Jaw            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Jaw)
         #define _JawBounds      UNITY_ACCESS_INSTANCED_PROP(NHProps, _JawBounds)
+        #define _Ends           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Ends)
         #define _DetailStrength UNITY_ACCESS_INSTANCED_PROP(NHProps, _DetailStrength)
         #define _Creature       UNITY_ACCESS_INSTANCED_PROP(NHProps, _Creature)
         #define _GroundFitA     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitA)
@@ -241,6 +244,7 @@ Shader "NaturalHistory/MapFeature"
         {
             NHMissingChannels(flex, band);
             ApplyJaw(positionOS, normalOS, alpha, lashSide.xy);
+            ApplyEnds(positionOS, alpha);
             ApplyOoze(positionOS);
             ApplyArms(positionOS, normalOS);
             ApplyFlap(positionOS, normalOS);

@@ -4,8 +4,8 @@ tapeworm of the small intestine of cats and dogs, whose plerocercoid larva (the
 sparganum) lives in the muscles of frogs, snakes and other vertebrates.
 
 The long, thin, flat ribbon (here ~100 proglottids) is limp and flexible: it
-lies stretched out in long, softly S-waved runs that fold back in broad, loose
-loops, twisting and rippling a little, never a stiff round tube. The
+lies bunched up in a loose heap of loops (nh_tapeworm.heap_path), as the map
+sizes it by the patch its body covers, never a stiff round tube. The
 proglottids are short and wide (much wider than long), with only shallow
 grooves between them; the mature and gravid ones each carry the
 characteristic spirally coiled uterus as a dark brown rosette in the middle
@@ -70,10 +70,7 @@ def paint(i, prog, u, v, top):
 def build():
     progs = tw.chain(COUNT, START, MATURE, GRAVID, mature_at=0.3, gravid_at=0.6, end_shrink=0.05)
     width, total = tw.width_lookup(progs, NECK_LEN, NECK_W)
-    pts = tw.serpentine_path(total, width, span=1.2, spacing=0.3, amp=0.45, waves=1.5,
-                             smooth=0.08, seed=SEED)
-    pts = tw.warp(pts, amount=0.18, freq=1.3, seed=SEED)
-    pts = tw.undulate(pts, amount=0.012, wavelength=0.3, seed=SEED)
+    pts = tw.heap_path(total, width, thickness=0.1, seed=SEED)
     pts = tw.lift_front(pts, height=0.04, over=0.2)
     path = tw.Path(pts)
 
@@ -85,6 +82,7 @@ def build():
     for bm, c in tw.scolex_bothria(p - t * SCOLEX_R * 0.2, -t, SCOLEX_R, length=3.4, color=BODY):
         mb.add(bm, c)
     obj = mb.to_object("Spirometra", roughness=0.45)
+    tw.mark_ends(obj, path)
     tw.center_object(obj)
     return obj
 

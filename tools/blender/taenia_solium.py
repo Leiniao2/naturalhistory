@@ -2,9 +2,9 @@
 Procedural low-poly pork tapeworm (Taenia solium) for colony instancing.
 
 The ribbon-like strobila (a few metres and up to about a thousand proglottids in
-life; here ~130, the ribbon shortened to read at map scale) lies stretched out
-as it does in the gut: long, gently S-waved runs folding back in broad, loose
-loops, rippling softly, never a tight coil. Behind the slender neck the
+life; here ~130, the ribbon shortened to read at map scale) lies bunched up
+in a loose heap of loops (nh_tapeworm.heap_path), as the map sizes it: by the
+patch its body covers, not its length. Behind the slender neck the
 proglottids are tiny and much wider than long, become squarish cream mature
 segments, then longer, warmer gravid ones whose egg-filled, branched uterus
 (fewer, coarser branches than in T. saginata) shows darker down the midline.
@@ -49,9 +49,7 @@ def rings(stage):
 def build():
     progs = tw.chain(COUNT, START, MATURE, GRAVID, mature_at=0.35, gravid_at=0.7, end_shrink=0.1)
     width, total = tw.width_lookup(progs, NECK_LEN, NECK_W)
-    pts = tw.serpentine_path(total, width, span=1.5, spacing=0.17, amp=0.5, waves=1.5, seed=SEED)
-    pts = tw.warp(pts, amount=0.2, freq=1.2, seed=SEED)
-    pts = tw.undulate(pts, amount=0.01, wavelength=0.4, seed=SEED)
+    pts = tw.heap_path(total, width, thickness=0.12, seed=SEED)
     pts = tw.lift_front(pts, height=0.05, over=0.25)
     path = tw.Path(pts)
 
@@ -62,6 +60,7 @@ def build():
     for bm, c in tw.scolex_taenia(p - t * SCOLEX_R * 0.6, -t, SCOLEX_R, hooks=13):
         mb.add(bm, c)
     obj = mb.to_object("PorkTapeworm", roughness=0.45)
+    tw.mark_ends(obj, path)
     tw.center_object(obj)
     return obj
 

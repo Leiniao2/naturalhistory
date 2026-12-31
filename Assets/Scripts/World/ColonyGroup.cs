@@ -175,6 +175,7 @@ namespace NaturalHistory.World
 
             // Jaw (ColonyGroup.Jaw): a model with a marked lower jaw opens its mouth
             public bool  hasJaw;
+            public bool  quivers;           // a tapeworm: only its head and tail end shiver (MapFeature ApplyEnds), no twitch
             public float jawOpen;           // radians now
             public int   jawCue;            // idle chewing or calling under way (JawCue), 0 = none
             public float jawCueStart, nextJawCue;
@@ -757,9 +758,10 @@ namespace NaturalHistory.World
             return x < 1f ? Mathf.Sin(x * Mathf.PI * 2f) : 0f;
         }
 
-        // The twitch as a turn of the body (worms that bend, mapUndulate, twitch by bending instead)
+        // The twitch as a turn of the body (worms that bend, mapUndulate, twitch by bending instead;
+        // tapeworms only quiver at the ends, Member.quivers)
         private static Quaternion TwitchTurn(Member m, float t) =>
-            m.undulateAmplitude > 0f ? Quaternion.identity : Quaternion.Euler(0f, Twitch(t, m.phase) * 12f, 0f);
+            m.undulateAmplitude > 0f || m.quivers ? Quaternion.identity : Quaternion.Euler(0f, Twitch(t, m.phase) * 12f, 0f);
 
         // Drives legs and body waves from the ground the animal actually covered since last frame,
         // so feet don't slide and a snake's body follows its own track.

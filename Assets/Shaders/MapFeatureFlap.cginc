@@ -53,6 +53,25 @@ void ApplyJaw(inout float3 p, inout float3 n, float alpha, float2 hinge)
     n.y = -nf * s + nu * c;
 }
 
+// The quiver of a worm that lies still in its host (tapeworms) for MapFeature.shader; needs
+// _Ends (amplitude in object space, quivers per second, phase; 0 = still), set per renderer by
+// SpeciesColonies. The head and the tail end are marked like a jaw (tools/blender
+// nh_tapeworm.mark_ends: vertex alpha 1 - weight / 2), and the game drives no jaw on these worms.
+// The marked ends shiver a little from side to side and the head lifts slightly. Each end keeps its
+// own rhythm (from where it lies), and the quiver comes and goes.
+void ApplyEnds(inout float3 p, float alpha)
+{
+    if (_Ends.x == 0 || alpha < 0.45 || alpha > 0.995) return;
+    float w  = (1 - alpha) * 2;
+    w *= w;
+    float t  = _Time.y * _Ends.y + _Ends.z + dot(p.xz, float2(3.1, 4.7));
+    float on = smoothstep(-0.2, 0.6, sin(_Time.y * _Ends.y * 0.21 + _Ends.z * 1.7 + p.x * 2.3));
+    float a  = _Ends.x * w * on;
+    p.x += a * sin(t);
+    p.z += a * sin(t * 1.31 + 1.7);
+    p.y += a * 0.5 * max(0, sin(t * 0.53 + 0.4));
+}
+
 // Walking legs for MapFeature.shader; needs _Stride, _StridePhase, _StrideLegs and _StrideMode.
 // The models are single static meshes, so everything below the hips (_StrideLegs.x, object space)
 // is treated as legs: it swings about the hip line by up to _Stride radians, front/back by z.

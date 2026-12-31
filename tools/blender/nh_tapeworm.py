@@ -245,6 +245,18 @@ def tangle_path(length, width_at, radius=0.6, curl=0.25, bias=0.12, steer=8.0, s
     return pts
 
 
+def heap_path(length, width_at, thickness, packing=1.6, curl=0.7, bias=0.06, seed=0.0):
+    """The ribbon bunched up in a loose heap of loops, the way the map sizes a long worm (by the
+    patch its body covers, SpeciesColonies.BunchShare), not stretched out: tangle_path() inside a
+    disc `packing` times the ribbon's own area, then drape()d so crossing strands lie over each
+    other. thickness: ribbon thickness / width, as for strobila()."""
+    n = 64
+    area = sum(width_at(length * (k + 0.5) / n) for k in range(n)) / n * length
+    radius = math.sqrt(packing * area / math.pi)
+    pts = tangle_path(length, width_at, radius=radius, curl=curl, bias=bias, seed=seed)
+    return drape(pts, width_at, lambda s: width_at(s) * thickness)
+
+
 def warp(pts, amount=0.15, freq=1.6, seed=0.0):
     """Bends the whole layout with a smooth displacement field, so a regular coil turns into
     an irregular, organic one while neighbouring turns move together (keeping their spacing)."""
@@ -539,6 +551,32 @@ def scolex_bothria(pos, axis, radius, length=2.6, color=CREAM, groove=(0.45, 0.3
         return nh.lerp(color, groove, g)
     nh.transform(bm, M)
     return [(bm, col)]
+
+
+def mark_ends(obj, path, head=0.35, tail=0.3):
+    """Marks the front (scolex and neck, `head` along the path) and the last `tail` of the ribbon
+    for the game's quiver (MapFeature.shader ApplyEnds): vertex colour alpha 1 - 0.5 x weight,
+    the weight rising to 1 at either end, as nh_model.mark_jaw marks a jaw (the game drives no jaw
+    on these worms). Call before center_object, while the mesh still lies on `path`."""
+    from mathutils import kdtree
+    tree = kdtree.KDTree(len(path.pts))
+    for i, p in enumerate(path.pts):
+        tree.insert(p, i)
+    tree.balance()
+    mesh = obj.data
+    weights = []
+    for v in mesh.vertices:
+        _co, i, _d = tree.find(v.co)
+        s = path.cum[i]  # the scolex, ahead of the path's start, takes its start
+        w =max(1.0 - nh.smoothstep(0.0, head, s), nh.smoothstep(path.length - tail, path.length, s))
+        weights.append(w)
+    col = mesh.color_attributes.get("Col")
+    for poly in mesh.polygons:
+        for li in poly.loop_indices:
+            w = weights[mesh.loops[li].vertex_index]
+            if w > 0.004:
+                r, g, b, _a = col.data[li].color
+                col.data[li].color = (r, g, b, 1.0 - 0.5 * w)
 
 
 def center_object(obj):
