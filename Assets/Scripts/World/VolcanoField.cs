@@ -92,8 +92,22 @@ namespace NaturalHistory.World
                 return new Vector3(k.at.x, Ground(k.at) + y, k.at.y);
             }
 
+            // How far a ray from `from` toward `dir` can go before it leaves the tile's hex boundary
+            float HexRayLimit(Vector2 from, Vector2 dir)
+            {
+                float limit = float.MaxValue;
+                foreach (var n in edgeNormals)
+                {
+                    float denom = Vector2.Dot(dir, n);
+                    if (denom <= 1e-5f) continue; // ray runs parallel to, or away from, this edge
+                    float t = (apothem - Vector2.Dot(from, n)) / denom;
+                    if (t > 0f) limit = Mathf.Min(limit, t);
+                }
+                return Mathf.Max(limit, 0f);
+            }
+
             // One cone's height above its foot at p (0 outside it); t: 0 at the foot .. 1 at the rim
-            public static float PeakY(Peak k, Vector2 p, out float t, out bool floor)
+            float PeakY(Peak k, Vector2 p, out float t, out bool floor)
             {
                 floor = false;
                 var d = p - k.at;
@@ -101,6 +115,14 @@ namespace NaturalHistory.World
                 float ang = Mathf.Atan2(d.x, d.y);
                 float spoke = 1f + k.ridge * 2f * (Mathf.PerlinNoise(k.seed + Mathf.Cos(ang) * 1.4f, k.seed * 0.7f + Mathf.Sin(ang) * 1.4f) - 0.5f);
                 float foot = Mathf.Max(k.radius * spoke, k.top * 1.05f);
+                // Ridge jitter can push a cone's own foot out past the tile's edge in some directions
+                // (e.g. a wide rim with generous ridge easily overshoots the apothem); left alone, the
+                // slope "wants" to keep falling for that extra distance but has to be force-flattened
+                // right at the true edge instead, reading as a hard hexagonal cliff round the cone's
+                // base. Capping the foot itself to a hair inside the true boundary means the cone's own
+                // t^profile taper is what reaches zero at the edge - smoothly, by construction - rather
+                // than an unrelated clamp cutting the slope off flat.
+                foot = Mathf.Max(Mathf.Min(foot, HexRayLimit(k.at, new Vector2(Mathf.Sin(ang), Mathf.Cos(ang))) * 0.95f), k.top * 1.05f);
                 float y;
                 if (dist >= k.top)
                 {
@@ -209,7 +231,10 @@ namespace NaturalHistory.World
                 // the edge midpoints: the cone then stands on a round mound that meets the rim all round
                 float ramp = Ground(p);
                 if (ramp < 0f) h += -ramp * (1f - Mathf.SmoothStep(0.55f, 1f, p.magnitude / apothem));
-                // down to the tile surface at the hex's edge, where the neighbours' ground carries on
+                // down to the tile surface at the hex's edge, where the neighbours' ground carries on.
+                // PeakY now caps each cone's own foot inside the boundary, so by here h is already at
+                // (or very near) zero this close in; this is just a backstop for relief/gully/flow terms
+                // added above, not the main defence against the hex-cliff look any more.
                 float edge = float.MaxValue;
                 foreach (var n in edgeNormals) edge = Mathf.Min(edge, apothem - Vector2.Dot(p, n));
                 h *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(edge / (0.1f * apothem)));
