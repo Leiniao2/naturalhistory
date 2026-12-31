@@ -138,8 +138,11 @@ namespace NaturalHistory.World
                 int near = 0; float best = float.MaxValue;
                 for (int e = 0; e < 6; e++) { float d = EdgeDistance(e, p); if (d < best) { best = d; near = e; } }
                 float w = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(best / (0.5f * site.Apothem)));
-                return (Mathf.Lerp(site.Snow, site.EdgeSnow[near], w), Color.Lerp(site.Rock, site.EdgeRock[near], w),
-                        Mathf.Lerp(site.Lush, site.EdgeLush[near], w));
+                // EdgeLush is a newer field than EdgeRock/EdgeSnow: a caller that builds its own
+                // MassifSite (EncyclopediaPictures' lone preview tiles) and hasn't been updated to set
+                // it falls back to the flat site.Lush everywhere, rather than crashing on a null array.
+                float lush = site.EdgeLush != null ? Mathf.Lerp(site.Lush, site.EdgeLush[near], w) : site.Lush;
+                return (Mathf.Lerp(site.Snow, site.EdgeSnow[near], w), Color.Lerp(site.Rock, site.EdgeRock[near], w), lush);
             }
 
             float band = maxH * 0.12f;
