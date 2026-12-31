@@ -64,7 +64,7 @@ namespace NaturalHistory.World
         // neighbour averaging takes off the tile-to-tile noise; then any step steeper than
         // MaxSeabedStep is eased by pulling both sides toward each other, so ridges and trenches
         // widen into slopes rather than being cut away.
-        private const float MaxSeabedStep = 0.06f; // a little under a land terrace step (ElevationStep 0.08): slopes, not cliffs
+        private const float MaxSeabedStep = 0.12f; // a little under a land terrace step (ElevationStep 0.16): slopes, not cliffs
 
         private void SmoothSeabed()
         {
