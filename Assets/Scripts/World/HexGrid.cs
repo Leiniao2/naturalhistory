@@ -51,7 +51,7 @@ namespace NaturalHistory.World
         [SerializeField] private TerrainType defaultTerrain;
         [SerializeField] private int seed = 0;          // 0 = random each Play
         [SerializeField] private int previewSeed = 12345; // used in Edit mode when seed is 0
-        private const float ElevationStep = 0.12f; // world height of one terrace level (tiles slope into each other, so land still reads as continuous)
+        private const float ElevationStep = 0.15f; // world height of one terrace level (tiles slope into each other, so land still reads as continuous)
         [Tooltip("Period whose plants the Edit-mode preview shows. In Play mode the map follows AgeManager.")]
         [SerializeField] private GeologicalAge previewAge = GeologicalAge.Quaternary;
 
