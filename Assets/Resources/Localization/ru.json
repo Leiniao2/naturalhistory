@@ -30729,8 +30729,8 @@
    "v": "Удар ногой"
   },
   {
-   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
-   "v": "Мощный удар ногой по соседнему животному: обычный удар, без контратаки, и цель отбрасывается на клетку, если есть место. Это его атака за ход; никогда не убивает."
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn.",
+   "v": "Мощный удар ногой по соседнему животному: обычный удар, без контратаки, и цель отбрасывается на клетку, если есть место. Это его атака за ход."
   },
   {
    "k": "Reflex bleeding",
@@ -47085,8 +47085,8 @@
    "v": "Из-под воды выпрыгивает на животное на поверхности воды прямо над ним или на соседней клетке: в полтора раза сильнее обычного удара, без контратаки. Это его атака за ход; никогда не убивает."
   },
   {
-   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Пускает струю воды в соседнее животное — на суше, в воде или в воздухе: обычный удар со своего места, без контратаки. Это его атака за ход; никогда не убивает."
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn.",
+   "v": "Пускает струю воды в соседнее животное — на суше, в воде или в воздухе: обычный удар со своего места, без контратаки. Это его атака за ход."
   },
   {
    "k": "Only from the sky: take off first",
@@ -47733,8 +47733,8 @@
    "v": "Брызгает жгучим веществом на соседнее животное: обычный удар и половина действий на следующем ходу. Никогда не убивает."
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
-   "v": "Бьёт хвостом по воде, как косатки, оглушающие сельдь: соседнее животное получает обычный удар и оглушается (половина действий на следующем ходу). Никогда не убивает."
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn).",
+   "v": "Бьёт хвостом по воде, как косатки, оглушающие сельдь: соседнее животное получает обычный удар и оглушается (половина действий на следующем ходу)."
   },
   {
    "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
@@ -47753,8 +47753,8 @@
    "v": "С грохотом несётся по прямой, до 2 клеток за одно действие: чужие животные на пересекаемых клетках и рядом с ними (в его слое) получают обычный удар."
   },
   {
-   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Описывает полный круг булавовидным или шипастым хвостом: каждое соседнее чужое животное получает обычный удар, без контратаки. Это его атака за ход; никогда не убивает."
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Описывает полный круг булавовидным или шипастым хвостом: каждое соседнее чужое животное получает обычный удар, без контратаки. Это его атака за ход."
   },
   {
    "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -47765,16 +47765,16 @@
    "v": "С раскрытой пастью бросается сквозь соседний рой: каждое чужое животное там, намного меньше его, проглатывается, и он лечится, поедая их. Это его атака за ход."
   },
   {
-   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Из-под воды выпрыгивает на животное на поверхности воды прямо над ним или на соседней клетке: обычный удар, без контратаки. Это его атака за ход; никогда не убивает."
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Из-под воды выпрыгивает на животное на поверхности воды прямо над ним или на соседней клетке: обычный удар, без контратаки. Это его атака за ход."
   },
   {
    "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
    "v": "Валяется в грязи на болоте, у реки или на берегу озера: сразу лечится и избавляется от яда."
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
-   "v": "Рой облепляет соседнее животное шаром и жужжит, пока не сварит его: обычный удар, без контратаки. Никогда не убивает."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack.",
+   "v": "Рой облепляет соседнее животное шаром и жужжит, пока не сварит его: обычный удар, без контратаки."
   },
   {
    "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
@@ -47793,8 +47793,8 @@
    "v": "Вскрывает броню: калан разбивает раковины о камень на груди, бородач сбрасывает кости и черепах на скалы с высоты. Обычный удар по соседнему животному, без контратаки. Это его атака за ход; никогда не убивает."
   },
   {
-   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Колония выплёскивается в набег: каждое соседнее животное, на которое она охотится, отбегает от неё на клетку, а если бежать некуда — получает обычный удар, без контратаки. Это её атака за ход; никогда не убивает."
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Колония выплёскивается в набег: каждое соседнее животное, на которое она охотится, отбегает от неё на клетку, а если бежать некуда — получает обычный удар, без контратаки. Это её атака за ход."
   },
   {
    "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
@@ -47805,8 +47805,8 @@
    "v": "Выбрасывает из заднего конца тела липкие белые нити: соседние чужие животные запутываются, и на следующем ходу у них лишь половина действий, ценой части его собственных ОЗ (нити отрастают заново)."
   },
   {
-   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
-   "v": "Поднимает иглы и врезается задом наперёд в соседнее животное: обычный удар, без контратаки, а оставшиеся в ране иглы отравляют его. Это его атака за ход; никогда не убивает."
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn.",
+   "v": "Поднимает иглы и врезается задом наперёд в соседнее животное: обычный удар, без контратаки, а оставшиеся в ране иглы отравляют его. Это его атака за ход."
   },
   {
    "k": "{0} attacked the {1}, which dived into its burrow",
@@ -48913,32 +48913,32 @@
    "v": "Задерживать дыхание, чтобы опуститься на дно мелководья (выдры, зимородки, бегемоты, пингвины)."
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
-   "v": "Пускает сильный разряд через окружающую воду: каждое чужое животное на его клетке и соседних клетках его слоя получает обычный удар и оглушается (половина действий на следующем ходу). Никогда не убивает. Ток перескакивает на врагов рядом с поражёнными, на четверть удара."
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "Пускает сильный разряд через окружающую воду: каждое чужое животное на его клетке и соседних клетках его слоя получает обычный удар и оглушается (половина действий на следующем ходу). Ток перескакивает на врагов рядом с поражёнными, на четверть удара."
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Брызгает жгучим веществом в соседнее животное: обычный удар и половина действий на следующем ходу. Никогда не убивает. Враги рядом с целью тоже получают 25% этого удара."
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. Foes next to its target take 25% of that blow too.",
+   "v": "Брызгает жгучим веществом в соседнее животное: обычный удар и половина действий на следующем ходу. Враги рядом с целью тоже получают 25% этого удара."
   },
   {
-   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "С неба складывает крылья и пикирует на животное на земле или на поверхности воды под собой или в пределах 2 клеток: обычный удар без контратаки. Это его атака за ход; никогда не убивает. Враги рядом с целью тоже получают 25% этого удара."
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "С неба складывает крылья и пикирует на животное на земле или на поверхности воды под собой или в пределах 2 клеток: обычный удар без контратаки. Это его атака за ход. Враги рядом с целью тоже получают 25% этого удара."
   },
   {
-   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Захлопывает большую клешню так быстро, что схлопывающийся пузырь даёт ударную волну: соседнее животное получает обычный удар и оглушается (половина действий на следующем ходу). Никогда не убивает. Враги рядом с целью тоже получают 25% этого удара."
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). Foes next to its target take 25% of that blow too.",
+   "v": "Захлопывает большую клешню так быстро, что схлопывающийся пузырь даёт ударную волну: соседнее животное получает обычный удар и оглушается (половина действий на следующем ходу). Враги рядом с целью тоже получают 25% этого удара."
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Выстреливает кипящей химической струёй из брюшка в соседнее животное: обычный удар с места, без контратаки. Это его атака за ход; никогда не убивает. Враги рядом с целью тоже получают 25% этого удара."
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Выстреливает кипящей химической струёй из брюшка в соседнее животное: обычный удар с места, без контратаки. Это его атака за ход. Враги рядом с целью тоже получают 25% этого удара."
   },
   {
-   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Выбрасывается на пляж или гонит волну на лёд, чтобы схватить добычу с соседней с водой клетки суши: обычный удар без контратаки. Это его атака за ход; никогда не убивает. Враги рядом с целью тоже получают 25% этого удара."
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Выбрасывается на пляж или гонит волну на лёд, чтобы схватить добычу с соседней с водой клетки суши: обычный удар без контратаки. Это его атака за ход. Враги рядом с целью тоже получают 25% этого удара."
   },
   {
-   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Раскалывает панцири: калан разбивает раковины о камень на груди, бородач бросает кости и черепах на скалы с высоты. Обычный удар по соседнему животному без контратаки. Это его атака за ход; никогда не убивает. Враги рядом с целью тоже получают 25% этого удара."
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Раскалывает панцири: калан разбивает раковины о камень на груди, бородач бросает кости и черепах на скалы с высоты. Обычный удар по соседнему животному без контратаки. Это его атака за ход. Враги рядом с целью тоже получают 25% этого удара."
   },
   {
    "k": "(an ambush: 25% more)",

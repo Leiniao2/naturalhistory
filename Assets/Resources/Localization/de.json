@@ -30737,8 +30737,8 @@
    "v": "Tritt"
   },
   {
-   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
-   "v": "Ein kräftiger Tritt gegen ein benachbartes Tier: ein normaler Hieb, ohne Gegenangriff, und es wird ein Feld zurückgestoßen, wenn Platz ist. Zählt als sein Angriff für diese Runde; tötet nie."
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn.",
+   "v": "Ein kräftiger Tritt gegen ein benachbartes Tier: ein normaler Hieb, ohne Gegenangriff, und es wird ein Feld zurückgestoßen, wenn Platz ist. Zählt als sein Angriff für diese Runde."
   },
   {
    "k": "Reflex bleeding",
@@ -43009,8 +43009,8 @@
    "v": "Schießt unter Wasser hervor auf ein Tier an der Wasseroberfläche direkt über ihm oder auf einem Nachbarfeld: anderthalbfacher normaler Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie."
   },
   {
-   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Schießt einen Wasserstrahl auf ein benachbartes Tier, an Land, im Wasser oder in der Luft: ein normaler Hieb von seinem Platz aus, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie."
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn.",
+   "v": "Schießt einen Wasserstrahl auf ein benachbartes Tier, an Land, im Wasser oder in der Luft: ein normaler Hieb von seinem Platz aus, ohne Gegenangriff. Zählt als sein Angriff für diese Runde."
   },
   {
    "k": "Only from the sky: take off first",
@@ -43657,8 +43657,8 @@
    "v": "Sprüht eine brennende Chemikalie auf ein benachbartes Tier: ein normaler Hieb und halbe Aktionen in der nächsten Runde. Tötet nie."
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
-   "v": "Schlägt mit dem Schwanz aufs Wasser, wie Orcas, um Heringe zu betäuben: Das benachbarte Tier erleidet einen normalen Hieb und ist betäubt (halbe Aktionen in der nächsten Runde). Tötet nie."
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn).",
+   "v": "Schlägt mit dem Schwanz aufs Wasser, wie Orcas, um Heringe zu betäuben: Das benachbarte Tier erleidet einen normalen Hieb und ist betäubt (halbe Aktionen in der nächsten Runde)."
   },
   {
    "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
@@ -43677,8 +43677,8 @@
    "v": "Donnert in gerader Linie davon, bis zu 2 Felder für eine Aktion: Fremde Tiere auf und neben den überquerten Feldern (in seiner Ebene) erleiden einen normalen Hieb."
   },
   {
-   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Schwingt seinen Keulen- oder Stachelschwanz einmal ringsum: Jedes benachbarte fremde Tier erleidet einen normalen Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie."
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Schwingt seinen Keulen- oder Stachelschwanz einmal ringsum: Jedes benachbarte fremde Tier erleidet einen normalen Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde."
   },
   {
    "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -43689,16 +43689,16 @@
    "v": "Stößt mit offenem Maul durch einen benachbarten Schwarm: Jedes fremde Tier dort, das weit kleiner ist als es selbst, wird verschluckt, und es heilt, indem es sie frisst. Zählt als sein Angriff für diese Runde."
   },
   {
-   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Schießt unter Wasser hervor auf ein Tier an der Wasseroberfläche direkt über ihm oder auf einem Nachbarfeld: ein normaler Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie."
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Schießt unter Wasser hervor auf ein Tier an der Wasseroberfläche direkt über ihm oder auf einem Nachbarfeld: ein normaler Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde."
   },
   {
    "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
    "v": "Wälzt sich im Schlamm eines Feuchtgebiets, eines Flusses oder eines Seeufers: heilt sofort und wird das Gift los."
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
-   "v": "Der Schwarm bildet eine Kugel um ein benachbartes Tier und summt, bis es gar ist: ein normaler Hieb, ohne Gegenangriff. Tötet nie."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack.",
+   "v": "Der Schwarm bildet eine Kugel um ein benachbartes Tier und summt, bis es gar ist: ein normaler Hieb, ohne Gegenangriff."
   },
   {
    "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
@@ -43717,8 +43717,8 @@
    "v": "Bricht Panzer auf: Der Seeotter knackt Schalen auf einem Stein auf seiner Brust, der Bartgeier lässt Knochen und Schildkröten aus der Höhe auf Felsen fallen. Ein normaler Hieb gegen ein benachbartes Tier, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie."
   },
   {
-   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Die Kolonie schwärmt zu einem Raubzug aus: Jedes benachbarte Tier, das sie jagt, flieht ein Feld von ihr weg oder erleidet, wenn es nirgendwohin kann, einen normalen Hieb, ohne Gegenangriff. Zählt als ihr Angriff für diese Runde; tötet nie."
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Die Kolonie schwärmt zu einem Raubzug aus: Jedes benachbarte Tier, das sie jagt, flieht ein Feld von ihr weg oder erleidet, wenn es nirgendwohin kann, einen normalen Hieb, ohne Gegenangriff. Zählt als ihr Angriff für diese Runde."
   },
   {
    "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
@@ -43729,8 +43729,8 @@
    "v": "Stößt klebrige weiße Fäden aus seinem Hinterende aus: Die benachbarten fremden Tiere verheddern sich und haben in der nächsten Runde nur die Hälfte ihrer Aktionen, auf Kosten einiger seiner eigenen LP (es bildet die Fäden neu)."
   },
   {
-   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
-   "v": "Stellt die Stacheln auf und rennt rückwärts in ein benachbartes Tier: ein normaler Hieb, ohne Gegenangriff, und die in der Wunde steckenden Stacheln vergiften es. Zählt als sein Angriff für diese Runde; tötet nie."
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn.",
+   "v": "Stellt die Stacheln auf und rennt rückwärts in ein benachbartes Tier: ein normaler Hieb, ohne Gegenangriff, und die in der Wunde steckenden Stacheln vergiften es. Zählt als sein Angriff für diese Runde."
   },
   {
    "k": "{0} attacked the {1}, which dived into its burrow",
@@ -44841,32 +44841,32 @@
    "v": "Den Atem anhalten, um auf den Grund flacher Gewässer zu gehen (Otter, Eisvögel, Flusspferde, Pinguine)."
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
-   "v": "Schickt eine starke Entladung durch das Wasser um sich: Jedes fremde Tier auf seinem Feld und den Nachbarfeldern seiner Ebene erleidet einen normalen Hieb und ist betäubt (halbe Aktionen in der nächsten Runde). Tötet nie. Der Strom springt auf Feinde neben den Getroffenen über, mit einem Viertel Hieb."
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "Schickt eine starke Entladung durch das Wasser um sich: Jedes fremde Tier auf seinem Feld und den Nachbarfeldern seiner Ebene erleidet einen normalen Hieb und ist betäubt (halbe Aktionen in der nächsten Runde). Der Strom springt auf Feinde neben den Getroffenen über, mit einem Viertel Hieb."
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Sprüht einem benachbarten Tier eine brennende Chemikalie entgegen: ein normaler Hieb und halbe Aktionen in der nächsten Runde. Tötet nie. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. Foes next to its target take 25% of that blow too.",
+   "v": "Sprüht einem benachbarten Tier eine brennende Chemikalie entgegen: ein normaler Hieb und halbe Aktionen in der nächsten Runde. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
   },
   {
-   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Legt am Himmel die Flügel an und stößt auf ein Tier am Boden oder an der Wasseroberfläche unter sich oder bis zu 2 Felder entfernt herab: ein normaler Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Legt am Himmel die Flügel an und stößt auf ein Tier am Boden oder an der Wasseroberfläche unter sich oder bis zu 2 Felder entfernt herab: ein normaler Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
   },
   {
-   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Schließt seine große Schere so schnell, dass eine zerfallende Blase eine Druckwelle aussendet: Das benachbarte Tier erleidet einen normalen Hieb und ist betäubt (halbe Aktionen in der nächsten Runde). Tötet nie. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). Foes next to its target take 25% of that blow too.",
+   "v": "Schließt seine große Schere so schnell, dass eine zerfallende Blase eine Druckwelle aussendet: Das benachbarte Tier erleidet einen normalen Hieb und ist betäubt (halbe Aktionen in der nächsten Runde). Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Schießt einem benachbarten Tier einen kochenden Chemiestrahl aus dem Hinterleib entgegen: ein normaler Hieb von seinem Feld aus, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Schießt einem benachbarten Tier einen kochenden Chemiestrahl aus dem Hinterleib entgegen: ein normaler Hieb von seinem Feld aus, ohne Gegenangriff. Zählt als sein Angriff für diese Runde. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
   },
   {
-   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Stürmt auf den Strand oder spült eine Welle über das Eis, um eine Beute von einem Landfeld neben seinem Wasser zu schnappen: ein normaler Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Stürmt auf den Strand oder spült eine Welle über das Eis, um eine Beute von einem Landfeld neben seinem Wasser zu schnappen: ein normaler Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
   },
   {
-   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Knackt Panzer: Der Seeotter zerschlägt Muscheln auf einem Stein auf seiner Brust, der Bartgeier lässt Knochen und Schildkröten aus der Höhe auf Felsen fallen. Ein normaler Hieb auf ein benachbartes Tier, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Knackt Panzer: Der Seeotter zerschlägt Muscheln auf einem Stein auf seiner Brust, der Bartgeier lässt Knochen und Schildkröten aus der Höhe auf Felsen fallen. Ein normaler Hieb auf ein benachbartes Tier, ohne Gegenangriff. Zählt als sein Angriff für diese Runde. Feinde neben dem Ziel erleiden ebenfalls 25 % dieses Hiebs."
   },
   {
    "k": "(an ambush: 25% more)",

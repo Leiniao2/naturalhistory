@@ -31445,8 +31445,8 @@
    "v": "踢击"
   },
   {
-   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
-   "v": "向相邻的一只动物猛踢一脚：造成一次普通攻击，不会遭到反击，若有空间还会将其击退一格。算作本回合的攻击；不会致死。"
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn.",
+   "v": "向相邻的一只动物猛踢一脚：造成一次普通攻击，不会遭到反击，若有空间还会将其击退一格。算作本回合的攻击。"
   },
   {
    "k": "Reflex bleeding",
@@ -47289,8 +47289,8 @@
    "v": "从水下冲出，扑向正上方或相邻格水面上的一只动物：造成普通攻击1.5倍的伤害，且不会遭到反击。算作本回合的攻击；不会致死。"
   },
   {
-   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "向相邻的一只动物（陆上、水中或空中均可）喷射水柱：在原地造成一次普通攻击，且不会遭到反击。算作本回合的攻击；不会致死。"
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn.",
+   "v": "向相邻的一只动物（陆上、水中或空中均可）喷射水柱：在原地造成一次普通攻击，且不会遭到反击。算作本回合的攻击。"
   },
   {
    "k": "Only from the sky: take off first",
@@ -47937,8 +47937,8 @@
    "v": "向相邻的一只动物喷射灼人的化学物质：造成一次普通攻击，目标下回合行动减半。不会致死。"
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
-   "v": "像虎鲸拍晕鲱鱼那样用尾巴拍击水面：相邻的动物受到一次普通攻击并被击晕（下回合行动减半）。不会致死。"
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn).",
+   "v": "像虎鲸拍晕鲱鱼那样用尾巴拍击水面：相邻的动物受到一次普通攻击并被击晕（下回合行动减半）。"
   },
   {
    "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
@@ -47957,8 +47957,8 @@
    "v": "沿直线狂奔，一次行动最多前进2格：经过的格子上及其相邻格（同一层）的外来动物受到一次普通攻击。"
   },
   {
-   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "将棍状或带刺的尾巴抡转一圈：每个相邻的外来动物受到一次普通攻击，且不会反击。算作本回合的攻击；不会致死。"
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "将棍状或带刺的尾巴抡转一圈：每个相邻的外来动物受到一次普通攻击，且不会反击。算作本回合的攻击。"
   },
   {
    "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -47969,16 +47969,16 @@
    "v": "张大嘴冲过相邻的鱼群：那里所有体型远小于它的外来动物都会被吞下，它靠吃下它们回复生命值。算作本回合的攻击。"
   },
   {
-   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "从水下冲出，扑向正上方或相邻格水面上的一只动物：造成一次普通攻击，且不会遭到反击。算作本回合的攻击；不会致死。"
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "从水下冲出，扑向正上方或相邻格水面上的一只动物：造成一次普通攻击，且不会遭到反击。算作本回合的攻击。"
   },
   {
    "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
    "v": "在湿地、河边或湖岸的泥中打滚：立即回复生命值并解除中毒。"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
-   "v": "蜂群围成一团包住相邻的一只动物，振翅发热直到将其烤熟：造成一次普通攻击，不会遭到反击。不会致死。"
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack.",
+   "v": "蜂群围成一团包住相邻的一只动物，振翅发热直到将其烤熟：造成一次普通攻击，不会遭到反击。"
   },
   {
    "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
@@ -47997,8 +47997,8 @@
    "v": "破开护甲：海獭在胸前的石头上敲碎贝壳，胡兀鹫从高处把骨头和陆龟摔到岩石上。对相邻的一只动物造成一次普通攻击，不会遭到反击。算作本回合的攻击；不会致死。"
   },
   {
-   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "蚁群倾巢而出发动突袭：相邻的每只它所捕食的动物都会逃离它一格；若无处可逃，则受到一次普通攻击，不会遭到反击。算作本回合的攻击；不会致死。"
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "蚁群倾巢而出发动突袭：相邻的每只它所捕食的动物都会逃离它一格；若无处可逃，则受到一次普通攻击，不会遭到反击。算作本回合的攻击。"
   },
   {
    "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
@@ -48009,8 +48009,8 @@
    "v": "从身体后端射出黏稠的白色细丝：相邻的外来动物被缠住，下回合行动减半，代价是它自身损失一些生命值（细丝之后会重新长出）。"
   },
   {
-   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
-   "v": "竖起棘刺倒退着冲向相邻的一只动物：造成一次普通攻击，不会遭到反击，留在伤口里的棘刺会使其中毒。算作本回合的攻击；不会致死。"
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn.",
+   "v": "竖起棘刺倒退着冲向相邻的一只动物：造成一次普通攻击，不会遭到反击，留在伤口里的棘刺会使其中毒。算作本回合的攻击。"
   },
   {
    "k": "{0} attacked the {1}, which dived into its burrow",
@@ -49197,32 +49197,32 @@
    "v": "屏住呼吸潜到浅水底部（水獭、翠鸟、河马、企鹅）。"
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
-   "v": "向周围水中释放强电流：所在格及其所在层相邻格上的每个外来动物受到一次普通攻击并被击晕（下回合行动减半）。不会致死。电流还会跳到被击中者旁边的敌人身上，造成普通攻击四分之一的伤害。"
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "向周围水中释放强电流：所在格及其所在层相邻格上的每个外来动物受到一次普通攻击并被击晕（下回合行动减半）。电流还会跳到被击中者旁边的敌人身上，造成普通攻击四分之一的伤害。"
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "向相邻的一只动物喷射灼热的化学物质：一次普通攻击，并使其下回合行动减半。不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. Foes next to its target take 25% of that blow too.",
+   "v": "向相邻的一只动物喷射灼热的化学物质：一次普通攻击，并使其下回合行动减半。目标旁边的敌人也受到这次攻击 25% 的伤害。"
   },
   {
-   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "从空中收起翅膀，俯冲扑向下方或 2 格以内地面或水面上的动物：一次普通攻击，且不会反击。算作本回合的攻击；不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "从空中收起翅膀，俯冲扑向下方或 2 格以内地面或水面上的动物：一次普通攻击，且不会反击。算作本回合的攻击。目标旁边的敌人也受到这次攻击 25% 的伤害。"
   },
   {
-   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "以极快速度合上大螯，崩溃的气泡发出冲击波：相邻的动物受到一次普通攻击并被击晕（下回合行动减半）。不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). Foes next to its target take 25% of that blow too.",
+   "v": "以极快速度合上大螯，崩溃的气泡发出冲击波：相邻的动物受到一次普通攻击并被击晕（下回合行动减半）。目标旁边的敌人也受到这次攻击 25% 的伤害。"
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "从尾端向相邻的一只动物喷出滚烫的化学物质：在原地发起一次普通攻击，且不会反击。算作本回合的攻击；不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "从尾端向相邻的一只动物喷出滚烫的化学物质：在原地发起一次普通攻击，且不会反击。算作本回合的攻击。目标旁边的敌人也受到这次攻击 25% 的伤害。"
   },
   {
-   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "冲上海滩，或掀起浪头漫过冰面，从水边相邻的陆地格上抓走一只猎物：一次普通攻击，且不会反击。算作本回合的攻击；不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "冲上海滩，或掀起浪头漫过冰面，从水边相邻的陆地格上抓走一只猎物：一次普通攻击，且不会反击。算作本回合的攻击。目标旁边的敌人也受到这次攻击 25% 的伤害。"
   },
   {
-   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "破开甲壳：海獭把贝壳放在胸前的石头上砸开，胡兀鹫从高处把骨头和陆龟摔到岩石上。对相邻动物发起一次普通攻击，且不会反击。算作本回合的攻击；不会致死。目标旁边的敌人也受到这次攻击 25% 的伤害。"
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "破开甲壳：海獭把贝壳放在胸前的石头上砸开，胡兀鹫从高处把骨头和陆龟摔到岩石上。对相邻动物发起一次普通攻击，且不会反击。算作本回合的攻击。目标旁边的敌人也受到这次攻击 25% 的伤害。"
   },
   {
    "k": "(an ambush: 25% more)",

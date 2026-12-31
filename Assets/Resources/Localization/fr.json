@@ -30737,8 +30737,8 @@
    "v": "Coup de pied"
   },
   {
-   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
-   "v": "Un puissant coup de pied à un animal voisin : un coup normal, sans contre-attaque, qui le repousse d'une case s'il y a la place. C'est son attaque du tour ; ne tue jamais."
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn.",
+   "v": "Un puissant coup de pied à un animal voisin : un coup normal, sans contre-attaque, qui le repousse d'une case s'il y a la place. C'est son attaque du tour."
   },
   {
    "k": "Reflex bleeding",
@@ -43793,8 +43793,8 @@
    "v": "Depuis sous l'eau, jaillit sur un animal à la surface de l'eau juste au-dessus ou sur une case voisine : un coup une fois et demie plus fort que la normale, sans contre-attaque. C'est son attaque du tour ; ne tue jamais."
   },
   {
-   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Projette un jet d'eau sur un animal voisin, sur terre, dans l'eau ou dans les airs : un coup normal depuis sa position, sans contre-attaque. C'est son attaque du tour ; ne tue jamais."
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn.",
+   "v": "Projette un jet d'eau sur un animal voisin, sur terre, dans l'eau ou dans les airs : un coup normal depuis sa position, sans contre-attaque. C'est son attaque du tour."
   },
   {
    "k": "Only from the sky: take off first",
@@ -44441,8 +44441,8 @@
    "v": "Projette un produit chimique brûlant sur un animal voisin : un coup normal, et la moitié de ses actions au tour suivant. Ne tue jamais."
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
-   "v": "Frappe l'eau de sa queue, comme les orques pour étourdir les harengs : l'animal voisin subit un coup normal et est étourdi (moitié des actions au tour suivant). Ne tue jamais."
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn).",
+   "v": "Frappe l'eau de sa queue, comme les orques pour étourdir les harengs : l'animal voisin subit un coup normal et est étourdi (moitié des actions au tour suivant)."
   },
   {
    "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
@@ -44461,8 +44461,8 @@
    "v": "Fonce en ligne droite dans un bruit de tonnerre, jusqu'à 2 cases pour une action : les animaux étrangers sur les cases traversées et à côté (dans sa couche) subissent un coup normal."
   },
   {
-   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Fait tournoyer tout autour de lui sa queue en massue ou hérissée de pointes : chaque animal étranger voisin subit un coup normal, sans contre-attaque. C'est son attaque du tour ; ne tue jamais."
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Fait tournoyer tout autour de lui sa queue en massue ou hérissée de pointes : chaque animal étranger voisin subit un coup normal, sans contre-attaque. C'est son attaque du tour."
   },
   {
    "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -44473,16 +44473,16 @@
    "v": "Fonce gueule ouverte à travers une nuée voisine : chaque animal étranger qui s'y trouve et qui est bien plus petit que lui est avalé, et il guérit en les mangeant. C'est son attaque du tour."
   },
   {
-   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Depuis sous l'eau, jaillit sur un animal à la surface de l'eau juste au-dessus ou sur une case voisine : un coup normal, sans contre-attaque. C'est son attaque du tour ; ne tue jamais."
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Depuis sous l'eau, jaillit sur un animal à la surface de l'eau juste au-dessus ou sur une case voisine : un coup normal, sans contre-attaque. C'est son attaque du tour."
   },
   {
    "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
    "v": "Se roule dans la boue d'une zone humide, d'une rivière ou d'une rive de lac : guérit aussitôt et se débarrasse du poison."
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
-   "v": "L'essaim forme une boule autour d'un animal voisin et bourdonne jusqu'à le cuire : un coup normal, sans contre-attaque. Ne tue jamais."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack.",
+   "v": "L'essaim forme une boule autour d'un animal voisin et bourdonne jusqu'à le cuire : un coup normal, sans contre-attaque."
   },
   {
    "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
@@ -44501,8 +44501,8 @@
    "v": "Brise les armures : la loutre de mer casse les coquillages sur une pierre posée sur sa poitrine, le gypaète barbu lâche os et tortues sur les rochers depuis une hauteur. Un coup normal sur un animal voisin, sans contre-attaque. C'est son attaque du tour ; ne tue jamais."
   },
   {
-   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "La colonie déferle en raid : chaque animal voisin qu'elle chasse s'enfuit d'une case loin d'elle ou, s'il n'a nulle part où aller, subit un coup normal, sans contre-attaque. C'est son attaque du tour ; ne tue jamais."
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "La colonie déferle en raid : chaque animal voisin qu'elle chasse s'enfuit d'une case loin d'elle ou, s'il n'a nulle part où aller, subit un coup normal, sans contre-attaque. C'est son attaque du tour."
   },
   {
    "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
@@ -44513,8 +44513,8 @@
    "v": "Projette des fils blancs collants par l'arrière : les animaux étrangers voisins s'y empêtrent et n'ont que la moitié de leurs actions au tour suivant, au prix d'une partie de ses propres PV (il les régénère)."
   },
   {
-   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
-   "v": "Hérisse ses piquants et fonce à reculons sur un animal voisin : un coup normal, sans contre-attaque, et les piquants restés dans la plaie l'empoisonnent. C'est son attaque du tour ; ne tue jamais."
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn.",
+   "v": "Hérisse ses piquants et fonce à reculons sur un animal voisin : un coup normal, sans contre-attaque, et les piquants restés dans la plaie l'empoisonnent. C'est son attaque du tour."
   },
   {
    "k": "{0} attacked the {1}, which dived into its burrow",
@@ -45625,32 +45625,32 @@
    "v": "Retenir son souffle pour descendre au fond des eaux peu profondes (loutres, martins-pêcheurs, hippopotames, manchots)."
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
-   "v": "Envoie une forte décharge dans l'eau autour de lui : chaque animal étranger sur sa case et les cases voisines de sa couche subit un coup normal et est étourdi (moitié des actions au tour suivant). Ne tue jamais. Le courant saute sur les ennemis voisins de ceux qu'il touche, pour un quart de coup."
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "Envoie une forte décharge dans l'eau autour de lui : chaque animal étranger sur sa case et les cases voisines de sa couche subit un coup normal et est étourdi (moitié des actions au tour suivant). Le courant saute sur les ennemis voisins de ceux qu'il touche, pour un quart de coup."
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Projette un produit chimique brûlant sur un animal voisin : un coup normal, et moitié des actions au tour suivant. Ne tue jamais. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. Foes next to its target take 25% of that blow too.",
+   "v": "Projette un produit chimique brûlant sur un animal voisin : un coup normal, et moitié des actions au tour suivant. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
   },
   {
-   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Du ciel, replie ses ailes et pique sur un animal au sol ou à la surface de l'eau en dessous ou jusqu'à 2 cases : un coup normal, sans contre-attaque. C'est son attaque du tour ; ne tue jamais. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Du ciel, replie ses ailes et pique sur un animal au sol ou à la surface de l'eau en dessous ou jusqu'à 2 cases : un coup normal, sans contre-attaque. C'est son attaque du tour. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
   },
   {
-   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Referme sa grosse pince si vite qu'une bulle qui implose envoie une onde de choc : l'animal voisin subit un coup normal et est étourdi (moitié des actions au tour suivant). Ne tue jamais. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). Foes next to its target take 25% of that blow too.",
+   "v": "Referme sa grosse pince si vite qu'une bulle qui implose envoie une onde de choc : l'animal voisin subit un coup normal et est étourdi (moitié des actions au tour suivant). Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Projette par l'arrière un jet chimique bouillant sur un animal voisin : un coup normal depuis sa case, sans contre-attaque. C'est son attaque du tour ; ne tue jamais. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Projette par l'arrière un jet chimique bouillant sur un animal voisin : un coup normal depuis sa case, sans contre-attaque. C'est son attaque du tour. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
   },
   {
-   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Charge sur la plage, ou fait passer une vague sur la glace, pour saisir une proie sur une case de terre voisine de son eau : un coup normal, sans contre-attaque. C'est son attaque du tour ; ne tue jamais. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Charge sur la plage, ou fait passer une vague sur la glace, pour saisir une proie sur une case de terre voisine de son eau : un coup normal, sans contre-attaque. C'est son attaque du tour. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
   },
   {
-   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Brise les armures : la loutre de mer casse les coquillages sur une pierre posée sur sa poitrine, le gypaète lâche os et tortues sur les rochers de haut. Un coup normal sur un animal voisin, sans contre-attaque. C'est son attaque du tour ; ne tue jamais. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Brise les armures : la loutre de mer casse les coquillages sur une pierre posée sur sa poitrine, le gypaète lâche os et tortues sur les rochers de haut. Un coup normal sur un animal voisin, sans contre-attaque. C'est son attaque du tour. Les ennemis voisins de sa cible subissent aussi 25 % de ce coup."
   },
   {
    "k": "(an ambush: 25% more)",

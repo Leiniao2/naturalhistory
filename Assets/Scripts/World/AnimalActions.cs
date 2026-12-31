@@ -37,8 +37,9 @@ namespace NaturalHistory.World
     // and can be used once a turn. What each does is in its description in actions.json;
     // the rules here are:
     //  - a few ("splash" in actions.json) also hurt the foes next to their target, for that share of a normal blow
-    //  - effects on others never kill (they leave at least 1 HP), except the lunge feed, which eats
-    //    animals far too small to fight back, and the death roll, which is an ordinary attack
+    //  - a blow can kill, as in a fight (Combat.Fell: a shell bed or a shed limb may still save the
+    //    animal, bone_wars wins it over; the kill counts for the attacker); only what an action costs
+    //    the user itself never takes its last HP
     //  - what lasts does so until the end of the next turn
     //  - a dash ("line") costs one action however far it goes
     //  - stunned, held, glued or tangled: half its actions next turn (ColonyGroup.Hold)
@@ -228,6 +229,7 @@ namespace NaturalHistory.World
                             : Imitation.Is(a.id) ? Imitation.Teacher(g, target, a.id)
                             : a.id is Stoop or Leap ? SurfaceFoe(g, target, a.id == Leap)
                             : a.target is "foe" ? Combat.Defender(g, target) : a.target == "reach" ? ReachFoe(g, target) : null;
+            hpBefore.Clear();
             bool spent = false;               // the dash pays for itself
             bool gone = false;                // it gave itself up (a burst)
             var origin = g.Cell;
@@ -415,7 +417,7 @@ namespace NaturalHistory.World
                     break;
                 case CuvierianThreads:
                     foreach (var f in FoesAround(g, false)) { HoldT(f); hit.Add(f); }
-                    Hurt(g, g.MaxHp / 4f);
+                    HurtSelf(g, g.MaxHp / 4f);
                     message = Loc.F("The {0} shot out sticky threads: {1} tangled, with half its actions next turn", A, Names(hit));
                     break;
                 case Tame:
@@ -527,6 +529,14 @@ namespace NaturalHistory.World
                 var notes = hit.Where(h => h != g).Select(h => DamageTypes.Note(h, a.type)).Where(n => n != null).Distinct().ToList();
                 if (notes.Count > 0) message += " (" + string.Join("; ", notes) + ")";
             }
+            // those it wore down to nothing die as in a fight (Combat.Fell), removed once the effect has set off
+            var felled = new List<ColonyGroup>();
+            foreach (var h in hit.Distinct().ToList())
+            {
+                if (h == g || h.Hp > 0f) continue;
+                if (Combat.Fell(g, h, hpBefore.TryGetValue(h, out float before) ? before : h.Hp, out string fate)) felled.Add(h);
+                if (fate != null && message != null) message += " — " + fate;
+            }
             lastUsed[(g, a.id)] = Turn;
             if (freeUse) lastFree[g] = Turn;
             Progression.TreeTasks.Count(g, "action"); // for its species' item tasks
@@ -546,6 +556,7 @@ namespace NaturalHistory.World
                 var human = g.Owner != null && g.Owner.IsHuman ? g : hit.FirstOrDefault(h => h.Owner != null && h.Owner.IsHuman);
                 Combat.ReportFor(human ?? g, message);
             }
+            foreach (var f in felled) Combat.Remove(f);
             if (gone) Combat.Remove(g); // after its effect has set off from where it was
             return true;
         }
@@ -965,12 +976,20 @@ namespace NaturalHistory.World
         private static void HoldT(ColonyGroup o) { if (Takes(o)) o.Hold(); }
         private static void PoisonT(ColonyGroup o) { if (Takes(o)) o.Poison(); }
 
-        // `amount` HP off, but never the last point
+        // `amount` HP off, which may kill it (Use: Combat.Fell); what each foe had before the action (hpBefore)
+        private static readonly Dictionary<ColonyGroup, float> hpBefore = new();
         private static void Hurt(ColonyGroup g, float amount)
         {
+            if (g == null || amount <= 0f || g.Hp <= 0f) return;
+            hpBefore.TryAdd(g, g.Hp);
+            g.Hp = Mathf.Max(0f, g.Hp - g.Loss(amount));
+        }
+
+        // what an action costs its user: `amount` HP off, but never the last point
+        private static void HurtSelf(ColonyGroup g, float amount)
+        {
             if (g == null || amount <= 0f) return;
-            float loss = Mathf.Min(g.Loss(amount), Mathf.Max(0f, g.Hp - 1f));
-            g.Hp -= loss;
+            g.Hp -= Mathf.Min(g.Loss(amount), Mathf.Max(0f, g.Hp - 1f));
         }
 
         private static string Name(ColonyGroup g) => Loc.T(g?.Definition?.commonName ?? "?");

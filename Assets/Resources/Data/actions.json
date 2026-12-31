@@ -12,7 +12,7 @@
     {
       "id": "electric_discharge",
       "name": "Electric discharge",
-      "description": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+      "description": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). The current arcs on to the foes next to those it hit, for a quarter of a blow.",
       "ability": "electric_shock",
       "target": "area",
       "fx": "electric",
@@ -22,7 +22,7 @@
     {
       "id": "noxious_spray",
       "name": "Noxious spray",
-      "description": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
+      "description": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. Foes next to its target take 25% of that blow too.",
       "ability": "chemical_spray",
       "target": "foe",
       "fx": "spray",
@@ -32,7 +32,7 @@
     {
       "id": "tail_slap",
       "name": "Tail slap",
-      "description": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
+      "description": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn).",
       "groups": [
         "Oceanic dolphin",
         "Toothed whale",
@@ -101,7 +101,7 @@
     {
       "id": "tail_sweep",
       "name": "Tail sweep",
-      "description": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+      "description": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn.",
       "groups": [
         "Ankylosaur",
         "Stegosaur",
@@ -130,7 +130,7 @@
     {
       "id": "stoop",
       "name": "Stoop",
-      "description": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+      "description": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
       "groups": [
         "Eagle",
         "Sea eagle"
@@ -159,7 +159,7 @@
     {
       "id": "leap",
       "name": "Leap",
-      "description": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+      "description": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn.",
       "groups": [
         "Flying fish",
         "Penguin",
@@ -190,7 +190,7 @@
     {
       "id": "kick",
       "name": "Kick",
-      "description": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
+      "description": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn.",
       "groups": [
         "Ostrich",
         "Terror bird"
@@ -243,7 +243,7 @@
     {
       "id": "heat_ball",
       "name": "Heat ball",
-      "description": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
+      "description": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack.",
       "groups": [
         "Bee"
       ],
@@ -280,7 +280,7 @@
     {
       "id": "cavitation_snap",
       "name": "Cavitation snap",
-      "description": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
+      "description": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). Foes next to its target take 25% of that blow too.",
       "species": [
         "alpheus_heterochaelis"
       ],
@@ -293,7 +293,7 @@
     {
       "id": "water_jet",
       "name": "Water jet",
-      "description": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
+      "description": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn.",
       "species": [
         "toxotes_jaculatrix"
       ],
@@ -307,7 +307,7 @@
     {
       "id": "boiling_spray",
       "name": "Boiling spray",
-      "description": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+      "description": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
       "species": [
         "brachinus_crepitans"
       ],
@@ -359,7 +359,7 @@
     {
       "id": "beach_charge",
       "name": "Beach charge",
-      "description": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+      "description": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
       "species": [
         "orcinus_orca"
       ],
@@ -373,7 +373,7 @@
     {
       "id": "shell_smash",
       "name": "Shell smash",
-      "description": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
+      "description": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
       "species": [
         "enhydra_lutris",
         "gypaetus_barbatus"
@@ -390,7 +390,7 @@
     {
       "id": "army_raid",
       "name": "Army raid",
-      "description": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+      "description": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn.",
       "species": [
         "neivamyrmex_ectopus"
       ],
@@ -427,7 +427,7 @@
     {
       "id": "quill_charge",
       "name": "Quill charge",
-      "description": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
+      "description": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn.",
       "species": [
         "hystrix_cristata"
       ],

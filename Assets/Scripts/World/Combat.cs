@@ -641,6 +641,41 @@ namespace NaturalHistory.World
             if (share > 0f && winner.Hp > 0f) winner.Hp = Mathf.Min(winner.MaxHp, winner.Hp + winner.Gain(share * winner.MaxHp));
         }
 
+        // An animal a special action (AnimalActions) wore down to nothing, as a fight's kill (Strike):
+        // a shell bed (if it had more than 1 HP before the action) or a shed limb may still save it,
+        // bone_wars wins it over; otherwise the kill counts for the attacker (tasks, heal, EP) and
+        // it returns true: the caller removes it (Remove) once the action's effect has set off.
+        // `note`: what happened, for the action's report
+        internal static bool Fell(ColonyGroup attacker, ColonyGroup defender, float hpBefore, out string note)
+        {
+            note = null;
+            if (defender == null || defender.Hp > 0f) return false;
+            string D = Loc.T(defender.Definition.commonName);
+            if (hpBefore > 1f && Bioworks.HardShell(defender))
+            {
+                defender.Hp = 1f;
+                note = Loc.F("the {0} held on in its shell bed", D);
+                return false;
+            }
+            if (!defender.LimbShed && Abilities.Has(defender, Abilities.Autotomy))
+            {
+                defender.Hp = 1f;
+                defender.LimbShed = true;
+                T(defender, "escape", attacker);
+                note = Loc.F("the {0} shed a limb and got away", D);
+                return false;
+            }
+            T(attacker, "kill", defender);
+            if (RealmAbilities.WinsOver(attacker, defender))
+            {
+                note = Loc.F("the {0} was beaten: it went over to {1}", D, WinOver(attacker, defender));
+                return false;
+            }
+            KillHeal(attacker);
+            note = Loc.F("the {0} was wiped out", D) + Reward(attacker, defender);
+            return true;
+        }
+
         private static string Notes(List<string> notes) => notes.Count == 0 ? "" : " — " + string.Join("; ", notes);
 
         // A player earns EP when one of their groups wipes out a foreign one: more for a stronger foe

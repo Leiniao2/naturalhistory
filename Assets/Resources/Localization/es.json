@@ -30737,8 +30737,8 @@
    "v": "Patada"
   },
   {
-   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
-   "v": "Una potente patada a un animal contiguo: un golpe normal, sin contraataque, y lo empuja una casilla atrás si hay sitio. Es su ataque del turno; nunca mata."
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn.",
+   "v": "Una potente patada a un animal contiguo: un golpe normal, sin contraataque, y lo empuja una casilla atrás si hay sitio. Es su ataque del turno."
   },
   {
    "k": "Reflex bleeding",
@@ -43701,8 +43701,8 @@
    "v": "Desde debajo del agua, sale disparado contra un animal en la superficie del agua justo encima o en una casilla contigua: un 50 % más que un golpe normal, sin contraataque. Es su ataque del turno; nunca mata."
   },
   {
-   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Dispara un chorro de agua a un animal contiguo, en tierra, en el agua o en el aire: un golpe normal desde donde está, sin contraataque. Es su ataque del turno; nunca mata."
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn.",
+   "v": "Dispara un chorro de agua a un animal contiguo, en tierra, en el agua o en el aire: un golpe normal desde donde está, sin contraataque. Es su ataque del turno."
   },
   {
    "k": "Only from the sky: take off first",
@@ -44349,8 +44349,8 @@
    "v": "Rocía con un químico abrasador a un animal contiguo: un golpe normal, y la mitad de sus acciones el próximo turno. Nunca mata."
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
-   "v": "Golpea el agua con la cola, como hacen las orcas para aturdir arenques: el animal contiguo recibe un golpe normal y queda aturdido (la mitad de acciones el próximo turno). Nunca mata."
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn).",
+   "v": "Golpea el agua con la cola, como hacen las orcas para aturdir arenques: el animal contiguo recibe un golpe normal y queda aturdido (la mitad de acciones el próximo turno)."
   },
   {
    "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
@@ -44369,8 +44369,8 @@
    "v": "Sale en estampida en línea recta, hasta 2 casillas por una acción: los animales ajenos en las casillas que cruza y junto a ellas (en su capa) reciben un golpe normal."
   },
   {
-   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Hace girar en redondo su cola de maza o con púas: cada animal ajeno contiguo recibe un golpe normal, sin contraataque. Es su ataque del turno; nunca mata."
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Hace girar en redondo su cola de maza o con púas: cada animal ajeno contiguo recibe un golpe normal, sin contraataque. Es su ataque del turno."
   },
   {
    "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -44381,16 +44381,16 @@
    "v": "Se lanza con la boca abierta contra un enjambre contiguo: cada animal ajeno allí mucho más pequeño que él es tragado, y se cura comiéndoselos. Es su ataque del turno."
   },
   {
-   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "Desde debajo del agua, sale disparado contra un animal en la superficie del agua justo encima o en una casilla contigua: un golpe normal, sin contraataque. Es su ataque del turno; nunca mata."
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "Desde debajo del agua, sale disparado contra un animal en la superficie del agua justo encima o en una casilla contigua: un golpe normal, sin contraataque. Es su ataque del turno."
   },
   {
    "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
    "v": "Se revuelca en el barro de un humedal, un río o la orilla de un lago: se cura al instante y se libra del veneno."
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
-   "v": "El enjambre forma una bola alrededor de un animal vecino y zumba hasta cocerlo: un golpe normal, sin contraataque. Nunca mata."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack.",
+   "v": "El enjambre forma una bola alrededor de un animal vecino y zumba hasta cocerlo: un golpe normal, sin contraataque."
   },
   {
    "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
@@ -44409,8 +44409,8 @@
    "v": "Rompe corazas: la nutria marina parte conchas sobre una piedra en su pecho; el quebrantahuesos deja caer huesos y tortugas sobre rocas desde lo alto. Un golpe normal a un animal contiguo, sin contraataque. Es su ataque del turno; nunca mata."
   },
   {
-   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "La colonia sale en tropel en una incursión: cada animal contiguo que caza huye una casilla lejos de ella o, si no tiene adónde ir, recibe un golpe normal, sin contraataque. Es su ataque del turno; nunca mata."
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "La colonia sale en tropel en una incursión: cada animal contiguo que caza huye una casilla lejos de ella o, si no tiene adónde ir, recibe un golpe normal, sin contraataque. Es su ataque del turno."
   },
   {
    "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
@@ -44421,8 +44421,8 @@
    "v": "Dispara hilos blancos pegajosos por su parte trasera: los animales ajenos contiguos quedan enredados y solo tienen la mitad de sus acciones el próximo turno, a costa de parte de sus propios PV (los regenera)."
   },
   {
-   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
-   "v": "Eriza sus púas y embiste de espaldas a un animal contiguo: un golpe normal, sin contraataque, y las púas que quedan en la herida lo envenenan. Es su ataque del turno; nunca mata."
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn.",
+   "v": "Eriza sus púas y embiste de espaldas a un animal contiguo: un golpe normal, sin contraataque, y las púas que quedan en la herida lo envenenan. Es su ataque del turno."
   },
   {
    "k": "{0} attacked the {1}, which dived into its burrow",
@@ -45533,32 +45533,32 @@
    "v": "Contener la respiración para bajar al fondo de aguas someras (nutrias, martines pescadores, hipopótamos, pingüinos)."
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
-   "v": "Lanza una fuerte descarga por el agua que lo rodea: cada animal ajeno en su casilla y en las casillas vecinas de su capa recibe un golpe normal y queda aturdido (la mitad de acciones el turno siguiente). Nunca mata. La corriente salta a los enemigos junto a los alcanzados, con un cuarto de golpe."
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "Lanza una fuerte descarga por el agua que lo rodea: cada animal ajeno en su casilla y en las casillas vecinas de su capa recibe un golpe normal y queda aturdido (la mitad de acciones el turno siguiente). La corriente salta a los enemigos junto a los alcanzados, con un cuarto de golpe."
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Rocía una sustancia química abrasadora a un animal contiguo: un golpe normal y la mitad de acciones el turno siguiente. Nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. Foes next to its target take 25% of that blow too.",
+   "v": "Rocía una sustancia química abrasadora a un animal contiguo: un golpe normal y la mitad de acciones el turno siguiente. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
   },
   {
-   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Desde el cielo, pliega las alas y cae sobre un animal en el suelo o en la superficie del agua debajo o hasta a 2 casillas: un golpe normal, sin contraataque. Es su ataque del turno; nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Desde el cielo, pliega las alas y cae sobre un animal en el suelo o en la superficie del agua debajo o hasta a 2 casillas: un golpe normal, sin contraataque. Es su ataque del turno. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
   },
   {
-   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Cierra su gran pinza tan rápido que una burbuja al colapsar lanza una onda de choque: el animal contiguo recibe un golpe normal y queda aturdido (la mitad de acciones el turno siguiente). Nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). Foes next to its target take 25% of that blow too.",
+   "v": "Cierra su gran pinza tan rápido que una burbuja al colapsar lanza una onda de choque: el animal contiguo recibe un golpe normal y queda aturdido (la mitad de acciones el turno siguiente). Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Lanza desde su parte trasera un chorro químico hirviente a un animal contiguo: un golpe normal desde donde está, sin contraataque. Es su ataque del turno; nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Lanza desde su parte trasera un chorro químico hirviente a un animal contiguo: un golpe normal desde donde está, sin contraataque. Es su ataque del turno. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
   },
   {
-   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Embiste hasta la playa, o lanza una ola sobre el hielo, para atrapar una presa en una casilla de tierra junto a su agua: un golpe normal, sin contraataque. Es su ataque del turno; nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Embiste hasta la playa, o lanza una ola sobre el hielo, para atrapar una presa en una casilla de tierra junto a su agua: un golpe normal, sin contraataque. Es su ataque del turno. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
   },
   {
-   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "Rompe corazas: la nutria marina parte conchas sobre una piedra en su pecho y el quebrantahuesos deja caer huesos y tortugas sobre las rocas desde lo alto. Un golpe normal a un animal contiguo, sin contraataque. Es su ataque del turno; nunca mata. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "Rompe corazas: la nutria marina parte conchas sobre una piedra en su pecho y el quebrantahuesos deja caer huesos y tortugas sobre las rocas desde lo alto. Un golpe normal a un animal contiguo, sin contraataque. Es su ataque del turno. Los enemigos junto a su objetivo reciben también el 25 % de ese golpe."
   },
   {
    "k": "(an ambush: 25% more)",

@@ -31049,8 +31049,8 @@
    "v": "발차기"
   },
   {
-   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
-   "v": "인접한 동물을 힘껏 걷어찬다: 반격 없이 일반 공격을 가하고, 공간이 있으면 1칸 밀쳐 낸다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn.",
+   "v": "인접한 동물을 힘껏 걷어찬다: 반격 없이 일반 공격을 가하고, 공간이 있으면 1칸 밀쳐 낸다. 이번 턴의 공격으로 간주되며."
   },
   {
    "k": "Reflex bleeding",
@@ -47085,8 +47085,8 @@
    "v": "물속에서 솟구쳐 바로 위나 인접한 칸의 수면에 있는 동물을 덮친다: 일반 공격의 1.5배 피해, 반격 없음. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
   },
   {
-   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "인접한 동물(육지, 물속, 공중 어디든)에게 물줄기를 쏜다: 제자리에서 일반 공격, 반격 없음. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn.",
+   "v": "인접한 동물(육지, 물속, 공중 어디든)에게 물줄기를 쏜다: 제자리에서 일반 공격, 반격 없음. 이번 턴의 공격으로 간주되며."
   },
   {
    "k": "Only from the sky: take off first",
@@ -47733,8 +47733,8 @@
    "v": "인접한 동물에게 타는 듯한 화학물질을 뿌린다: 일반 공격을 가하고, 대상은 다음 턴에 행동이 절반이 된다. 죽이지는 않는다."
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
-   "v": "범고래가 청어를 기절시키듯 꼬리로 수면을 내려친다: 인접한 동물은 일반 공격을 받고 기절한다(다음 턴 행동 절반). 죽이지는 않는다."
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn).",
+   "v": "범고래가 청어를 기절시키듯 꼬리로 수면을 내려친다: 인접한 동물은 일반 공격을 받고 기절한다(다음 턴 행동 절반)."
   },
   {
    "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
@@ -47753,8 +47753,8 @@
    "v": "한 번의 행동으로 직선을 따라 최대 2칸 내달린다: 지나간 칸과 그 인접 칸(같은 층)에 있는 외부 동물은 일반 공격을 받는다."
   },
   {
-   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "곤봉이나 가시가 달린 꼬리를 한 바퀴 휘두른다: 인접한 모든 외부 동물에게 일반 공격을 가하며, 반격받지 않는다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "곤봉이나 가시가 달린 꼬리를 한 바퀴 휘두른다: 인접한 모든 외부 동물에게 일반 공격을 가하며, 반격받지 않는다. 이번 턴의 공격으로 간주되며."
   },
   {
    "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -47765,16 +47765,16 @@
    "v": "입을 벌린 채 인접한 무리 속으로 돌진한다: 그곳에 있는 자신보다 훨씬 작은 모든 외부 동물을 삼키고, 먹은 만큼 회복한다. 이번 턴의 공격으로 간주된다."
   },
   {
-   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "물속에서 솟구쳐 바로 위나 인접한 칸의 수면에 있는 동물을 덮친다: 일반 공격, 반격 없음. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "물속에서 솟구쳐 바로 위나 인접한 칸의 수면에 있는 동물을 덮친다: 일반 공격, 반격 없음. 이번 턴의 공격으로 간주되며."
   },
   {
    "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
    "v": "습지, 강가나 호숫가의 진흙 속에서 뒹군다: 즉시 회복하고 독이 사라진다."
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
-   "v": "벌 떼가 이웃한 동물을 둥글게 에워싸고 날갯짓으로 열을 내어 익혀 버린다: 반격 없이 일반 공격을 가한다. 죽이지는 않는다."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack.",
+   "v": "벌 떼가 이웃한 동물을 둥글게 에워싸고 날갯짓으로 열을 내어 익혀 버린다: 반격 없이 일반 공격을 가한다."
   },
   {
    "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
@@ -47793,8 +47793,8 @@
    "v": "갑옷을 깨뜨린다: 해달은 가슴 위의 돌에 조개를 깨고, 수염수리는 높은 곳에서 뼈와 거북을 바위에 떨어뜨린다. 인접한 동물에게 반격 없이 일반 공격을 가한다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
   },
   {
-   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "군체가 쏟아져 나와 습격한다: 인접한 먹잇감 동물은 각각 1칸 떨어진 곳으로 달아나며, 갈 곳이 없으면 반격 없이 일반 공격을 받는다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "군체가 쏟아져 나와 습격한다: 인접한 먹잇감 동물은 각각 1칸 떨어진 곳으로 달아나며, 갈 곳이 없으면 반격 없이 일반 공격을 받는다. 이번 턴의 공격으로 간주되며."
   },
   {
    "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
@@ -47805,8 +47805,8 @@
    "v": "몸 뒤쪽에서 끈적한 흰 실을 뿜는다: 인접한 외부 동물은 얽혀서 다음 턴에 행동이 절반이 되지만, 대가로 자신의 HP도 일부 잃는다(실은 다시 자란다)."
   },
   {
-   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
-   "v": "가시를 세우고 인접한 동물에게 뒷걸음질로 돌진한다: 반격 없이 일반 공격을 가하고, 상처에 남은 가시로 상대를 중독시킨다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn.",
+   "v": "가시를 세우고 인접한 동물에게 뒷걸음질로 돌진한다: 반격 없이 일반 공격을 가하고, 상처에 남은 가시로 상대를 중독시킨다. 이번 턴의 공격으로 간주되며."
   },
   {
    "k": "{0} attacked the {1}, which dived into its burrow",
@@ -48909,32 +48909,32 @@
    "v": "숨을 참고 얕은 물 바닥까지 내려간다(수달, 물총새, 하마, 펭귄)."
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
-   "v": "주변 물에 강한 전류를 흘린다: 같은 칸과 같은 층의 인접 칸에 있는 다른 세력의 동물 모두가 일반 공격을 받고 기절한다(다음 턴 행동 절반). 죽이지는 않는다. 전류는 맞은 대상 옆의 적에게도 튀어 일반 공격의 4분의 1 피해를 준다."
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "주변 물에 강한 전류를 흘린다: 같은 칸과 같은 층의 인접 칸에 있는 다른 세력의 동물 모두가 일반 공격을 받고 기절한다(다음 턴 행동 절반). 전류는 맞은 대상 옆의 적에게도 튀어 일반 공격의 4분의 1 피해를 준다."
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "인접한 동물에게 타는 듯한 화학물질을 뿌린다: 일반 공격, 다음 턴 행동 절반. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. Foes next to its target take 25% of that blow too.",
+   "v": "인접한 동물에게 타는 듯한 화학물질을 뿌린다: 일반 공격, 다음 턴 행동 절반. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
   },
   {
-   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "하늘에서 날개를 접고 아래나 2칸 이내의 땅 또는 수면 위 동물에게 내리꽂힌다: 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "하늘에서 날개를 접고 아래나 2칸 이내의 땅 또는 수면 위 동물에게 내리꽂힌다: 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
   },
   {
-   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "큰 집게발을 아주 빠르게 닫아 터지는 거품이 충격파를 낸다: 인접한 동물은 일반 공격을 받고 기절한다(다음 턴 행동 절반). 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). Foes next to its target take 25% of that blow too.",
+   "v": "큰 집게발을 아주 빠르게 닫아 터지는 거품이 충격파를 낸다: 인접한 동물은 일반 공격을 받고 기절한다(다음 턴 행동 절반). 대상 옆의 적도 그 공격의 25% 피해를 받는다."
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "꽁무니에서 끓는 화학물질을 인접한 동물에게 뿜는다: 제자리에서 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "꽁무니에서 끓는 화학물질을 인접한 동물에게 뿜는다: 제자리에서 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
   },
   {
-   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "해변으로 돌진하거나 얼음 위로 파도를 덮쳐, 물과 맞닿은 육지 칸에서 먹이를 낚아챈다: 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "해변으로 돌진하거나 얼음 위로 파도를 덮쳐, 물과 맞닿은 육지 칸에서 먹이를 낚아챈다: 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
   },
   {
-   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "갑옷을 깨뜨린다: 해달은 가슴 위 돌로 조개를 깨고, 수염수리는 높은 곳에서 뼈와 땅거북을 바위에 떨어뜨린다. 인접한 동물에게 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 죽이지는 않는다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "갑옷을 깨뜨린다: 해달은 가슴 위 돌로 조개를 깨고, 수염수리는 높은 곳에서 뼈와 땅거북을 바위에 떨어뜨린다. 인접한 동물에게 일반 공격, 반격은 받지 않는다. 이번 턴의 공격으로 친다. 대상 옆의 적도 그 공격의 25% 피해를 받는다."
   },
   {
    "k": "(an ambush: 25% more)",

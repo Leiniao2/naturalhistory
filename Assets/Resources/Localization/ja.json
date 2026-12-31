@@ -31049,8 +31049,8 @@
    "v": "キック"
   },
   {
-   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
-   "v": "隣の動物を強く蹴る：反撃なしで通常の一撃を与え、空きがあれば1マス弾き飛ばす。このターンの攻撃として扱う。とどめは刺さない。"
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn.",
+   "v": "隣の動物を強く蹴る：反撃なしで通常の一撃を与え、空きがあれば1マス弾き飛ばす。このターンの攻撃として扱う。"
   },
   {
    "k": "Reflex bleeding",
@@ -47125,8 +47125,8 @@
    "v": "水中から飛び出し、真上か隣のマスの水面にいる動物を襲う：通常の一撃の1.5倍のダメージ、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
   },
   {
-   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "隣の動物（陸上・水中・空中を問わない）に水を発射する：その場から通常の一撃、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+   "k": "Shoots a jet of water at an animal next to it, on land, in the water or in the air: a normal blow from where it is, with no counterattack. It is its attack for the turn.",
+   "v": "隣の動物（陸上・水中・空中を問わない）に水を発射する：その場から通常の一撃、反撃なし。このターンの攻撃として扱う。"
   },
   {
    "k": "Only from the sky: take off first",
@@ -47773,8 +47773,8 @@
    "v": "隣の動物に焼けつく化学物質を吹きかける：通常の一撃を与え、次のターンの行動が半分になる。とどめは刺さない。"
   },
   {
-   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills.",
-   "v": "シャチがニシンを気絶させるように、尾で水面をたたく：隣の動物は通常の一撃を受け、気絶する（次のターン行動半減）。とどめは刺さない。"
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it takes a normal blow and is stunned (half its actions next turn).",
+   "v": "シャチがニシンを気絶させるように、尾で水面をたたく：隣の動物は通常の一撃を受け、気絶する（次のターン行動半減）。"
   },
   {
    "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed and have half their actions next turn.",
@@ -47793,8 +47793,8 @@
    "v": "1回の行動で直線上を最大2マス突進する：通過したマス上とその隣（同じ層）にいる他勢力の動物は通常の一撃を受ける。"
   },
   {
-   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "こん棒状やトゲのある尾をぐるりと振り回す：隣にいる他勢力の動物すべてに通常の一撃を与え、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。"
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "こん棒状やトゲのある尾をぐるりと振り回す：隣にいる他勢力の動物すべてに通常の一撃を与え、反撃は受けない。このターンの攻撃として扱う。"
   },
   {
    "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
@@ -47805,16 +47805,16 @@
    "v": "口を開けて隣の群れの中を突き進む：そこにいる自分よりはるかに小さい他勢力の動物はすべて丸呑みにされ、食べた分だけ回復する。このターンの攻撃として扱う。"
   },
   {
-   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "水中から飛び出し、真上か隣のマスの水面にいる動物を襲う：通常の一撃、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+   "k": "From under the water, bursts out at an animal on the water's surface above it or on a tile next to it: a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "水中から飛び出し、真上か隣のマスの水面にいる動物を襲う：通常の一撃、反撃なし。このターンの攻撃として扱う。"
   },
   {
    "k": "Rolls in the mud of a wetland, a river or a lakeshore: it heals at once and is rid of poison.",
    "v": "湿地・川辺・湖岸の泥の中を転げ回る：すぐに回復し、毒が消える。"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack. It never kills.",
-   "v": "群れが隣の動物を取り囲み、羽ばたいて熱し蒸し殺す：反撃なしで通常の一撃を与える。とどめは刺さない。"
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: a normal blow, with no counterattack.",
+   "v": "群れが隣の動物を取り囲み、羽ばたいて熱し蒸し殺す：反撃なしで通常の一撃を与える。"
   },
   {
    "k": "Spits venom at an animal up to 2 tiles off: it is poisoned.",
@@ -47833,8 +47833,8 @@
    "v": "装甲を打ち破る：ラッコは胸にのせた石で貝を割り、ヒゲワシは骨やカメを高所から岩に落とす。隣の動物に反撃なしで通常の一撃を与える。このターンの攻撃として扱う。とどめは刺さない。"
   },
   {
-   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
-   "v": "コロニーがあふれ出して襲撃する：隣にいる獲物の動物はそれぞれ1マス離れて逃げ、逃げ場がなければ通常の一撃を受ける。反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes a normal blow, with no counterattack. It is its attack for the turn.",
+   "v": "コロニーがあふれ出して襲撃する：隣にいる獲物の動物はそれぞれ1マス離れて逃げ、逃げ場がなければ通常の一撃を受ける。反撃なし。このターンの攻撃として扱う。"
   },
   {
    "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it takes a normal blow and is glued down (half its actions next turn). The group itself is gone.",
@@ -47845,8 +47845,8 @@
    "v": "体の後端から粘つく白い糸を放つ：隣にいる他勢力の動物は絡め取られて次のターンの行動が半分になるが、自分もHPをいくらか失う（糸は再生する）。"
   },
   {
-   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn; it never kills.",
-   "v": "とげを逆立て、隣の動物に後ろ向きに突進する：反撃なしで通常の一撃を与え、傷口に残ったとげで相手は毒状態になる。このターンの攻撃として扱う。とどめは刺さない。"
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it. It is its attack for the turn.",
+   "v": "とげを逆立て、隣の動物に後ろ向きに突進する：反撃なしで通常の一撃を与え、傷口に残ったとげで相手は毒状態になる。このターンの攻撃として扱う。"
   },
   {
    "k": "{0} attacked the {1}, which dived into its burrow",
@@ -48949,32 +48949,32 @@
    "v": "息を止めて浅い水の底まで潜る（カワウソ、カワセミ、カバ、ペンギン）。"
   },
   {
-   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). It never kills. The current arcs on to the foes next to those it hit, for a quarter of a blow.",
-   "v": "周りの水に強い電流を流す：同じマスと、同じ層の隣接マスにいる他勢力の動物すべてが通常の一撃を受け、気絶する（次のターン行動半減）。とどめは刺さない。電流は当たった相手の隣の敵にも跳び、通常の一撃の4分の1を与える。"
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer takes a normal blow and is stunned (half its actions next turn). The current arcs on to the foes next to those it hit, for a quarter of a blow.",
+   "v": "周りの水に強い電流を流す：同じマスと、同じ層の隣接マスにいる他勢力の動物すべてが通常の一撃を受け、気絶する（次のターン行動半減）。電流は当たった相手の隣の敵にも跳び、通常の一撃の4分の1を与える。"
   },
   {
-   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "隣の動物に焼けるような化学物質を吹きかける：通常の一撃を与え、次のターン行動半減。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+   "k": "Sprays a burning chemical at an animal next to it: a normal blow, and half its actions next turn. Foes next to its target take 25% of that blow too.",
+   "v": "隣の動物に焼けるような化学物質を吹きかける：通常の一撃を与え、次のターン行動半減。標的の隣の敵にもその一撃の25%のダメージ。"
   },
   {
-   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "空から翼をたたみ、真下か2マス先までの地上または水面の動物に急降下する：通常の一撃、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+   "k": "From the sky, folds its wings and drops on an animal on the ground or the water's surface below it or up to 2 tiles off: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "空から翼をたたみ、真下か2マス先までの地上または水面の動物に急降下する：通常の一撃、反撃は受けない。このターンの攻撃として扱う。標的の隣の敵にもその一撃の25%のダメージ。"
   },
   {
-   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). It never kills. Foes next to its target take 25% of that blow too.",
-   "v": "大きなハサミを猛烈な速さで閉じ、つぶれる泡が衝撃波を放つ：隣の動物は通常の一撃を受け、気絶する（次のターン行動半減）。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it takes a normal blow and is stunned (half its actions next turn). Foes next to its target take 25% of that blow too.",
+   "v": "大きなハサミを猛烈な速さで閉じ、つぶれる泡が衝撃波を放つ：隣の動物は通常の一撃を受け、気絶する（次のターン行動半減）。標的の隣の敵にもその一撃の25%のダメージ。"
   },
   {
-   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "尻から煮えたぎる化学物質を隣の動物に噴射する：その場からの通常の一撃、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: a normal blow from where it is, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "尻から煮えたぎる化学物質を隣の動物に噴射する：その場からの通常の一撃、反撃は受けない。このターンの攻撃として扱う。標的の隣の敵にもその一撃の25%のダメージ。"
   },
   {
-   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "浜に乗り上げたり、氷の上に波をかぶせたりして、水に隣接する陸のマスから獲物をさらう：通常の一撃、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "浜に乗り上げたり、氷の上に波をかぶせたりして、水に隣接する陸のマスから獲物をさらう：通常の一撃、反撃は受けない。このターンの攻撃として扱う。標的の隣の敵にもその一撃の25%のダメージ。"
   },
   {
-   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn; it never kills. Foes next to its target take 25% of that blow too.",
-   "v": "装甲を割る：ラッコは胸の上の石で貝を割り、ヒゲワシは骨やリクガメを高所から岩に落とす。隣の動物に通常の一撃、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。標的の隣の敵にもその一撃の25%のダメージ。"
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, with no counterattack. It is its attack for the turn. Foes next to its target take 25% of that blow too.",
+   "v": "装甲を割る：ラッコは胸の上の石で貝を割り、ヒゲワシは骨やリクガメを高所から岩に落とす。隣の動物に通常の一撃、反撃は受けない。このターンの攻撃として扱う。標的の隣の敵にもその一撃の25%のダメージ。"
   },
   {
    "k": "(an ambush: 25% more)",
