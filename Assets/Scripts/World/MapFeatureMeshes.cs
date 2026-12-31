@@ -92,17 +92,19 @@ namespace NaturalHistory.World
             }
 
             float EdgeDistance(int e, Vector2 p) => site.Apothem - Vector2.Dot(p, normals[e]);
-            // The climb from an open edge back to full height happens over just this share of the
-            // apothem, right next to that edge, instead of the whole radius: a mountain then reads as
-            // a tall body with a narrow foot ring round it, not a plateau that only tips over right at
-            // the rim (and so, with EdgeHeight's own small MountainFootShare, its foot ring ends up
-            // level with the ground it meets instead of standing above it).
-            const float footBand = 0.4f;
+            // Taper over the whole radius, not just a band next to the edge: squeezing it into a
+            // narrow band kept the inner body at full height almost everywhere, so the massif read as
+            // a flat-topped column with a short, steep drop right at the rim - the opposite of a
+            // mountain's natural silhouette. A straight ramp the whole way from peak to foot (not
+            // SmoothStep's S-curve, which eases off hardest right where the slope should still be
+            // falling, bulging the middle out into a waist) lands at the right height at the edge
+            // itself, because that edge height (EdgeHeight's MountainFootShare) is now pulled down
+            // near the lower neighbour's own ground.
             float Mask(Vector2 p)
             {
                 float m = 1f;
                 for (int e = 0; e < 6; e++)
-                    if (!site.Joined[e]) m *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(EdgeDistance(e, p) / (site.Apothem * footBand)));
+                    if (!site.Joined[e]) m *= Mathf.Clamp01(EdgeDistance(e, p) / site.Apothem);
                 if (site.Saddle) m *= Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.05f, 1f, p.magnitude / site.Apothem)); // (1 all along the edges)
                 if (m >= 1f) return 1f;
                 // The foot ends along an irregular line (map-wide noise, so neighbours agree) rather
