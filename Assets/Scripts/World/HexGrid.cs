@@ -1022,10 +1022,14 @@ namespace NaturalHistory.World
             }
 
             // Rock faces: red sandstone in dry country, basalt by volcanoes, chalk and limestone on
-            // some mild coasts, granite elsewhere
+            // some mild coasts, granite elsewhere. A mountain tile's own hex wall (where a land cliff
+            // drops to a lower neighbour below the massif's foot) keeps the massif's own rock colour
+            // (HexGrid.MountainRock) instead, so the procedural peak and the ground it stands on don't
+            // meet in an unrelated colour - the same rock just keeps going down.
             var cliff = Granite;
             bool dry = cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
-            if (volcanic)                        cliff = Basalt;
+            if (cell.IsMountain)                 cliff = MountainRock(cell);
+            else if (volcanic)                   cliff = Basalt;
             else if (dry && a > 0.4f)            cliff = Sandstone;
             else if (lat > 0.3f && lat < 0.65f && b < 0.25f) cliff = Chalk;
             else if (a < 0.2f)                   cliff = Limestone;
@@ -1070,10 +1074,18 @@ namespace NaturalHistory.World
             // colour it meets - the lower tile it drops to at the foot for a land cliff, or its own
             // ground on top where the foot is open sea or a lake - so it still doesn't read as an
             // unrelated colour dropped in from nowhere (white cliffs keep their own chalk tint regardless)
-            string cliffTex = cliff == Sandstone ? "CliffSandstone" : cliff == Basalt ? "CliffBasalt" : cliff == Chalk ? "CliffChalk"
-                            : cliff == Limestone ? "CliffLimestone" : "CliffGranite";
+            string cliffTex;
+            if (cell.IsMountain)
+            {
+                var (_, mdry, mcold, mgreen) = Surroundings(cell);
+                cliffTex = mdry > mcold && mdry >= mgreen ? "CliffSandstone" : mcold > mgreen ? "CliffChalk" : "CliffGranite";
+            }
+            else cliffTex = cliff == Sandstone ? "CliffSandstone" : cliff == Basalt ? "CliffBasalt" : cliff == Chalk ? "CliffChalk"
+                           : cliff == Limestone ? "CliffLimestone" : "CliffGranite";
             var cliffSurface = Surface(cliffTex);
-            if (cell.Feature != TerrainFeature.WhiteCliffs)
+            // A mountain's own wall keeps its rock colour outright (see above): no blending toward
+            // whatever lies at its foot, the same way the massif mesh above it never blends either.
+            if (cell.Feature != TerrainFeature.WhiteCliffs && !cell.IsMountain)
             {
                 Color? foot = null;
                 foreach (var n in GetNeighbors(cell))
