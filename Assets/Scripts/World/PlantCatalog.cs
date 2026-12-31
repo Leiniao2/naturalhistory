@@ -36,8 +36,9 @@ namespace NaturalHistory.World
         // How wide the map draws it, in cells: 0.75 * (size / standard)^(1/3), the animals' rule (0.75 * length^(1/3),
         // the length in metres) with a standard height in place of 1 m: 10 m for land plants, 1 m (the animals' own rule) for
         // the water plants of the layer below (a kelp or a seagrass bed read too small at 10 or 3: a plant fills only about
-        // half of the span it is sized to, seen from above). No age parameter.
-        public float Span => 0.75f * Mathf.Pow(Mathf.Max(size, 1e-4f) / (layer == "under" ? 1f : 10f), 1f / 3f);
+        // half of the span it is sized to, seen from above). No age parameter. Trees (canopy) use 15 m, so the tallest
+        // (an 80 m redwood) is drawn 1.3 across, not 1.5.
+        public float Span => 0.75f * Mathf.Pow(Mathf.Max(size, 1e-4f) / (layer == "under" ? 1f : layer == "canopy" ? 15f : 10f), 1f / 3f);
         public string description;
 
         [NonSerialized] public Color Tint = Color.white;
