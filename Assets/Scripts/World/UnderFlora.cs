@@ -36,13 +36,13 @@ namespace NaturalHistory.World
                 case "Mycelium":     AddMycelium(b, rng, root, s * 2.5f, c, nodes: false); break;
                 case "SlimeMold":    AddMycelium(b, rng, root, s * 2f, c, nodes: true); break;
                 case "Stalks":       AddStalks(b, rng, root, s, c); break;
-                case "Lichen":       AddLichen(b, rng, root, s, c); break;
+                case "Lichen":       AddLichen(b, rng, root, s, c, plant.id); break;
                 case "Truffle":      AddTruffles(b, rng, root, s, c, plant.id); break;
                 case "Prototaxites": AddPrototaxites(b, rng, root, size * 0.2f * m, c); break; // about half a tile tall (m includes the under-layer size boost)
 
                 // ---- Water plants and algae ----
                 case "Fan":          if (plant.id == "padina") AddPadina(b, rng, root, s * 1.4f, c); else AddFans(b, rng, root, s * 1.4f, c); break;
-                case "Bubble":       AddBubbles(b, rng, root, s, c); break;
+                case "Bubble":       AddBubbles(b, rng, root, s, c, plant.id == "thalassocystis"); break;
                 case "SeaLettuce":   AddSeaSheets(b, rng, root, s * 1.4f, c, plant.id); break; // UnderFloraForms.cs
                 case "Feather":      AddFeathers(b, rng, root, s * 2f, c, plant.group == "Flowering plant"); break;
                 case "Grape":        AddGrapes(b, rng, root, s * 1.6f, c, plant.id); break;
@@ -56,7 +56,7 @@ namespace NaturalHistory.World
                 case "Calcareous":   AddCoinChains(b, rng, root, s * 1.6f, c); break;
                 case "Fingers":      AddFingers(b, rng, root, s * 1.8f, c); break;
                 case "Tubes":        AddCalcTubes(b, rng, root, s * 1.8f, c); break;
-                case "Wineglass":    AddWineglasses(b, rng, root, s * 1.4f, c); break;
+                case "Wineglass":    AddWineglasses(b, rng, root, s * 1.4f, c, plant.id != "fisherites"); break;
                 default: return AddMoreUnderFlora(b, rng, root, s, plant, c); // UnderFloraForms.cs
             }
             return true;
@@ -407,12 +407,84 @@ namespace NaturalHistory.World
             }
         }
 
-        static void AddLichen(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        // Lichens grow in three quite different ways, so one species' blobby pile never stands in
+        // for another's: a crust hugging the rock (most fossil thalli, and rhizocarpon), a leafy
+        // rosette of overlapping lobes (xanthoria, parmelia), or a shrubby or pendant tuft of
+        // branching strands (cladonia upright, usnea hanging).
+        static void AddLichen(Builder b, System.Random rng, Vector3 root, float s, Color c, string id)
         {
-            for (int i = rng.Next(4, 8); i > 0; i--)
-                AddBlob(b, rng, root + Jitter(rng, s * 1.2f) + Vector3.up * 0.004f * s, s * Range(rng, 0.25f, 0.5f), Range(rng, 0.2f, 0.55f), 0, Shade(rng, c, 0.1f));
-            for (int i = rng.Next(2, 5); i > 0; i--) // little fruiting cups
-                AddGem(b, root + Jitter(rng, s) + Vector3.up * 0.1f * s, new Vector3(0.07f, 0.04f, 0.07f) * s, c * 0.6f, Vector3.up);
+            switch (id)
+            {
+                case "usnea":    AddFruticoseLichen(b, rng, root, s, c, hanging: true);  break;
+                case "cladonia": AddFruticoseLichen(b, rng, root, s, c, hanging: false); break;
+                case "xanthoria":
+                case "parmelia": AddFolioseLichen(b, rng, root, s, c); break;
+                default:         AddCrustoseLichen(b, rng, root, s, c); break;
+            }
+        }
+
+        // A crust: thin, irregular, overlapping patches flush with the ground, flecked with tiny
+        // dark fruiting bodies (apothecia) rather than any body standing up off the rock.
+        static void AddCrustoseLichen(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        {
+            Color pale = Tone(c, 1.15f), dark = Tone(c, 0.65f);
+            for (int i = rng.Next(3, 6); i > 0; i--)
+            {
+                var p = root + Jitter(rng, s * 0.9f) + Vector3.up * 0.002f * s;
+                float r = s * Range(rng, 0.3f, 0.6f);
+                AddGroundPatch(b, rng, p, r, Shade(rng, Color.Lerp(dark, pale, Range(rng, 0.2f, 0.8f)), 0.08f), rng.Next(7, 11), 0.35f);
+            }
+            for (int i = rng.Next(4, 9); i > 0; i--)
+            {
+                var p = root + Jitter(rng, s * 0.8f) + Vector3.up * 0.004f * s;
+                AddBlob(b, rng, p, s * Range(rng, 0.04f, 0.08f), 0.35f, 0, Tone(dark, Range(rng, 0.7f, 0.95f)));
+            }
+        }
+
+        // A leafy rosette: overlapping lobed patches ringed round a slightly raised centre, paler
+        // and brighter toward the rim (xanthoria's margins) than the middle.
+        static void AddFolioseLichen(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        {
+            Color centre = Tone(c, 0.85f), rim = Tone(c, 1.2f);
+            int lobes = rng.Next(6, 10);
+            float a0 = Turn(rng);
+            for (int i = 0; i < lobes; i++)
+            {
+                float a = a0 + i * Mathf.PI * 2f / lobes + Range(rng, -0.25f, 0.25f);
+                float dist = s * Range(rng, 0.35f, 0.75f);
+                var p = root + Around(a) * dist + Vector3.up * (0.002f + 0.0015f * i) * s;
+                float r = s * Range(rng, 0.3f, 0.5f);
+                AddGroundPatch(b, rng, p, r, Shade(rng, Color.Lerp(centre, rim, Mathf.Clamp01(dist / (s * 0.9f))), 0.06f), rng.Next(6, 9), 0.3f);
+            }
+            AddGroundPatch(b, rng, root + Vector3.up * 0.003f * s, s * 0.3f, Shade(rng, centre, 0.05f), 8, 0.25f);
+        }
+
+        // A shrubby or pendant tuft: short forking stalks reaching up (cladonia's antler-like
+        // podetia), or longer strands arching out and drooping down (usnea's hanging hair).
+        static void AddFruticoseLichen(Builder b, System.Random rng, Vector3 root, float s, Color c, bool hanging)
+        {
+            for (int i = rng.Next(5, 9); i > 0; i--)
+            {
+                var foot = root + Jitter(rng, s * 0.5f);
+                var dir = Turn(rng);
+                var tip = foot;
+                int segs = rng.Next(2, 4);
+                for (int k = 0; k < segs; k++)
+                {
+                    float len = s * Range(rng, 0.2f, 0.35f) * (hanging ? 1.3f : 1f);
+                    Vector3 d = hanging
+                        ? (Around(dir) * 0.35f + Vector3.down * (0.5f + 0.15f * k)).normalized
+                        : (Vector3.up * (0.85f - 0.15f * k) + Around(dir + Range(rng, -0.6f, 0.6f)) * 0.4f).normalized;
+                    var next = tip + d * len;
+                    AddLimb(b, tip, next, s * Range(rng, 0.018f, 0.03f) * (1f - 0.2f * k), s * Range(rng, 0.01f, 0.02f) * (1f - 0.2f * k), Shade(rng, c, 0.1f));
+                    tip = next;
+                    if (!hanging && k == segs - 2 && rng.NextDouble() < 0.6) // a fork, for the antler look
+                    {
+                        var d2 = (Vector3.up * 0.7f + Around(dir + Range(rng, 0.6f, 1.2f)) * 0.5f).normalized;
+                        AddLimb(b, tip, tip + d2 * len * 0.8f, s * 0.014f, s * 0.006f, Shade(rng, c, 0.1f));
+                    }
+                }
+            }
         }
 
         // Truffles dug up from a patch of turned soil: knobbly, roughly round tubers half sunk in it,
@@ -854,15 +926,18 @@ namespace NaturalHistory.World
             }
         }
 
-        // Bubble algae and marimo: glossy green balls
-        static void AddBubbles(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        // Bubble algae and marimo: glossy green balls. `elongate` instead stands them up into
+        // narrow, upright sacs (thalassocystis: "elongated, bladder- or sac-like fronds"), with no
+        // glossy highlight - a real bladder-like frond doesn't read as a wet, round bubble.
+        static void AddBubbles(Builder b, System.Random rng, Vector3 root, float s, Color c, bool elongate = false)
         {
             for (int i = rng.Next(4, 9); i > 0; i--)
             {
                 float r = s * Range(rng, 0.15f, 0.35f);
-                var at = root + Jitter(rng, s * 0.8f) + Vector3.up * r * 0.8f;
-                AddBlob(b, rng, at, r, 1f, 0, Shade(rng, c, 0.06f));
-                AddGem(b, at + new Vector3(-0.35f, 0.6f, 0.35f) * r, Vector3.one * r * 0.18f, Color.Lerp(c, Color.white, 0.7f), Vector3.up); // glint
+                float squash = elongate ? Range(rng, 1.8f, 2.6f) : 1f;
+                var at = root + Jitter(rng, s * 0.8f) + Vector3.up * r * squash * 0.75f;
+                AddBlob(b, rng, at, r, squash, 0, Shade(rng, c, 0.06f));
+                if (!elongate) AddGem(b, at + new Vector3(-0.35f, 0.6f, 0.35f) * r, Vector3.one * r * 0.18f, Color.Lerp(c, Color.white, 0.7f), Vector3.up); // glint
             }
         }
 
@@ -1296,18 +1371,31 @@ namespace NaturalHistory.World
         }
 
         // Mermaid's wineglass: slender, gently curving stalks, each topped with a ribbed umbrella of
-        // radiating rays joined side by side, cupped a little, paler at the rim
-        static void AddWineglasses(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        // radiating rays joined side by side, cupped a little, paler at the rim. Not every
+        // receptaculitid stood up on a stalk this way: `stalked = false` instead lies the same
+        // ribbed plate flat on the seabed, a few to a tile and each noticeably broader (fisherites:
+        // "a broad, shallow bowl or disc... larger than a dinner plate", unlike its stalked cousin
+        // ischadites' small pear-shaped body).
+        static void AddWineglasses(Builder b, System.Random rng, Vector3 root, float s, Color c, bool stalked = true)
         {
-            for (int i = rng.Next(5, 9); i > 0; i--)
+            for (int i = (stalked ? rng.Next(5, 9) : rng.Next(2, 4)); i > 0; i--)
             {
                 var foot = root + Jitter(rng, s * 0.5f);
-                var stalk = Spine(rng, foot, Vector3.up + Random3(rng) * 0.15f, s * Range(rng, 0.5f, 0.8f), 4, Random3(rng) * 0.4f, 0.2f);
-                AddStem(b, stalk, s * 0.011f, s * 0.009f, c * 0.75f, c * 0.9f);
-                var top = stalk[stalk.Length - 1];
-                var up = (top - stalk[stalk.Length - 2]).normalized;
+                Vector3 top, up;
+                if (stalked)
+                {
+                    var stalk = Spine(rng, foot, Vector3.up + Random3(rng) * 0.15f, s * Range(rng, 0.5f, 0.8f), 4, Random3(rng) * 0.4f, 0.2f);
+                    AddStem(b, stalk, s * 0.011f, s * 0.009f, c * 0.75f, c * 0.9f);
+                    top = stalk[stalk.Length - 1];
+                    up = (top - stalk[stalk.Length - 2]).normalized;
+                }
+                else
+                {
+                    top = foot + Vector3.up * s * 0.03f;
+                    up = Vector3.up;
+                }
                 var u = Vector3.Cross(up, Vector3.right).normalized;
-                float R = s * Range(rng, 0.14f, 0.2f), cup = Range(rng, 0.2f, 0.45f);
+                float R = s * (stalked ? Range(rng, 0.14f, 0.2f) : Range(rng, 0.3f, 0.42f)), cup = stalked ? Range(rng, 0.2f, 0.45f) : Range(rng, 0.02f, 0.08f);
                 var col = Shade(rng, c, 0.05f);
                 const int rays = 14;
                 for (int k = 0; k < rays; k++)
