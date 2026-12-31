@@ -41,6 +41,7 @@ namespace NaturalHistory.World
         private Transform followTarget;
         private bool following;
         private bool snapToTarget;
+        private float followTargetY; // the followed unit's own last height (HandleFollow)
 
         private Camera cam;
         private Plane ground = new(Vector3.up, Vector3.zero);
@@ -62,10 +63,18 @@ namespace NaturalHistory.World
             followTarget = target;
             following    = target != null;
             snapToTarget |= snap;
+            if (target != null) followTargetY = target.position.y; // start tracking its height from here
         }
 
         // Re-centre on the followed unit after the player has panned away.
-        public void ResumeFollow() => following = followTarget != null;
+        public void ResumeFollow()
+        {
+            following = followTarget != null;
+            // start tracking height fresh, as Follow does: while panning was in charge, the camera's
+            // height didn't move with the unit's, so any difference built up since is the panning's
+            // own doing, not the ground's, and shouldn't be snapped away in one frame (HandleFollow)
+            if (following) followTargetY = followTarget.position.y;
+        }
 
         // Glide so a ground point comes to screen centre over `seconds` (AttackCamera). Stops following.
         public void GlideTo(Vector3 point, float seconds)
@@ -226,6 +235,17 @@ namespace NaturalHistory.World
 
         // Glide so the followed unit sits at screen centre. Measured on the plane at the unit's
         // height, so units on high terrain are centred too, not the ground below them.
+        //
+        // The camera's own height tracks the unit's one to one (not eased, unlike the horizontal
+        // recentring below): on foot a unit stands wherever StandOnGround puts it, which on a
+        // mountain's slopes (HexGrid.GroundHeight, slopes: true) can be a good deal above the tile's
+        // flat face (MapFeatureMeshes.MassifHeight), not just the gentle rise of an ordinary terrace
+        // (HexGrid.ElevationStep). Holding the camera at a fixed height while the unit itself rose
+        // or fell used to shorten or lengthen the true distance between them, which a perspective
+        // camera (Assets/Scenes/Game.unity: not orthographic) reads as the unit growing or shrinking
+        // on screen as it crossed onto or off a mountain tile, even though its own scale never
+        // changed (ColonyGroup.ApplyScale). Following its height too keeps that distance (and so its
+        // size on screen) the same regardless of the ground underfoot.
         private void HandleFollow()
         {
             if (!following || followTarget == null) return;
@@ -234,9 +254,11 @@ namespace NaturalHistory.World
             if (!new Plane(Vector3.up, target).Raycast(ray, out float dist)) return;
 
             var delta = target - ray.GetPoint(dist);
+            float dy = target.y - followTargetY;
+            followTargetY = target.y;
             float t = snapToTarget ? 1f : 1f - Mathf.Exp(-followSharpness * Time.deltaTime);
             snapToTarget = false;
-            transform.position += new Vector3(delta.x, 0f, delta.z) * t;
+            transform.position += new Vector3(delta.x * t, dy, delta.z * t);
         }
 
         // North–south: keep the whole view on the map, past the poles by at most boundsMargin: the
