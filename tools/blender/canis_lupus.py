@@ -8,10 +8,19 @@ Grizzled grey coat, darker along the back with a dark saddle, paler buff legs
 and a cream throat and belly. Built with nh_neo_quad.py.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/canis_lupus.py -- [--render out.png]
+--rest: the resting pose (CanisLupusRest.fbx, species.json restModel) - a sprawled lie: the
+canid kit's own trunk/neck/head (kit_trunk/kit_neck_head, fixed absolute coordinates, not
+Layout-relative, so nh_neo_quad's generic rest_spec() does nothing for them) are instead lowered
+by DROP via the kit's _v() helper, so every kit part built through it - trunk, neck, head, tail -
+stays self-consistent automatically; new kit_front_leg_rest/kit_hind_leg_rest fold the legs
+forward along the ground and kit_tail_rest trails the tail flat behind instead of hanging down
+from the (now low) root. This is opt-in (REST, default off): aenocyon_dirus.py / epicyon_haydeni.py
+reuse this same kit for their own species but never request rest=True, so they are unaffected.
 
-Output: Assets/Resources/Models/Species/CanisLupus.fbx
+Usage:
+  blender --background --python tools/blender/canis_lupus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/CanisLupus.fbx (--rest: CanisLupusRest.fbx)
 """
 
 import math
@@ -213,9 +222,14 @@ def _P():
 
 _KIT = {"P": None}
 
+REST = "--rest" in sys.argv       # sprawled lying pose (…Rest.fbx), opt-in: default behaviour unchanged
+DROP = 0.35                        # how far the trunk/neck/head are lowered for REST (kit units, pre-scale)
+
 
 def _v(y, z, x=0.0):
     k = _P()["scale"]
+    if REST:
+        z = z - DROP
     return Vector((x * k, y * k, z * k))
 
 
@@ -239,11 +253,12 @@ class KitLayout(q.Layout):
 def kit_trunk(b, L):
     P = _P()
     k = P["scale"]
-    c = q.colour_of(L.s, q.COAT)
+    drop = DROP if REST else 0.0   # kit_trunk builds raw (x,y,z) triples, not through _v(), so it
+    c = q.colour_of(L.s, q.COAT)   # needs its own copy of the REST lowering to stay level with it
     bm = bmesh.new()
     rings = []
     for y, zt, zb, hw, kb in _catmull(P["trunk"], 3):
-        zc, hh = (zt + zb) / 2, (zt - zb) / 2
+        zc, hh = (zt + zb) / 2 - drop, (zt - zb) / 2
         ring = []
         for m in range(28):
             a = m / 28 * math.tau
@@ -310,6 +325,68 @@ def kit_hind_leg(b, L, x, stride):
     b.add(nh.ellipsoid(tuple(st.lerp(ho, 0.3) + Vector((0, 0.012 * k, 0))), (r[2] * 0.85, r[2] * 1.2, r[2] * 2.0)), col)  # gaskin
     b.add(nh.ellipsoid(tuple(ho + Vector((0, 0.022 * k, 0.01 * k))), (r[3] * 0.7, r[3] * 0.9, r[3] * 1.1)), col)       # point of hock
     _paw(b, L, pw, h["paw_r"] * k, False)
+
+
+# ------------------------------------------------------------ REST (sprawled lie): the trunk and
+# head are already lowered by DROP (every part reached through _v(), see _v() above), so these
+# just need to fold the legs forward along the ground and lay the tail flat behind.
+
+def kit_front_leg_rest(b, L, x):
+    P = _P()
+    f = P["front"]
+    k = P["scale"]
+    sx = 1 if x > 0 else -1
+    X = f["x"] * sx
+    col = q.colour_of(L.s, q.COAT)
+    r = [v * k for v in f["r"]]
+    sh = _v(f["shoulder"][0] + 0.05, f["shoulder"][1] - 0.03, x=X * 1.05)   # shoulder, against the lowered chest
+    el = Vector((X * 1.08 * k, sh.y - 0.09 * k, max(r[1] * 0.8, sh.z - 0.15 * k)))
+    pw = Vector((X * k, sh.y - 0.34 * k, 0.0))                              # paw flat on the ground, well forward
+    b.add(nh.ellipsoid(tuple(sh), (r[0] * 0.95, r[0] * 1.15, r[0] * 1.35)), col)             # shoulder mass
+    b.add(nh.tube([tuple(sh), tuple(el)], [r[0] * 0.95, r[1] * 1.05], sides=14, scale_xy=(0.7, 1.0)), col)  # upper arm, folded down
+    b.add(nh.ellipsoid(tuple(el), (r[1] * 0.9, r[1] * 1.0, r[1] * 1.1)), col)                # elbow
+    b.add(nh.tube([tuple(el), tuple(el.lerp(pw, 0.5)), tuple(pw)], [r[2] * 0.9, r[3] * 0.95, r[4] * 0.9],
+                  sides=14, scale_xy=(1.1, 0.9)), col)                                        # forearm, forward along the ground
+    _paw(b, L, pw, f["paw_r"] * k, True)
+
+
+def kit_hind_leg_rest(b, L, x):
+    P = _P()
+    h = P["hind"]
+    k = P["scale"]
+    sx = 1 if x > 0 else -1
+    X = h["x"] * sx
+    col = q.colour_of(L.s, q.COAT)
+    r = [v * k for v in h["r"]]
+    tw, tl_, th = [v * k for v in h["thigh"]]
+    hp = _v(h["hip"][0], h["hip"][1] - 0.08, x=X * 1.2)                   # haunch, against the lowered rump
+    st = Vector((X * 1.18 * k, hp.y - 0.12 * k, max(r[1] * 0.75, hp.z - 0.12 * k)))
+    pw = Vector((X * k, hp.y - 0.34 * k, 0.0))                             # paw tucked forward under the belly
+    b.add(nh.ellipsoid(tuple(hp), (tw * 1.0, tl_ * 0.9, th * 0.75),
+                       rotation=nh.Matrix.Rotation(math.radians(-8), 3, "X")), col)           # haunch, settled low
+    b.add(nh.tube([tuple(hp), tuple(st)], [r[0] * 0.95, r[1] * 1.0], sides=14), col)          # thigh
+    b.add(nh.ellipsoid(tuple(st), (r[1] * 0.9, r[1] * 1.0, r[1] * 1.1)), col)                 # stifle
+    b.add(nh.tube([tuple(st), tuple(st.lerp(pw, 0.5)), tuple(pw)], [r[2] * 0.9, r[3] * 0.95, r[4] * 0.9],
+                  sides=14, scale_xy=(1.1, 0.9)), col)                                        # gaskin, tucked forward
+    _paw(b, L, pw, h["paw_r"] * k, False)
+
+
+def kit_tail_rest(b, L):
+    """Trailing back along the ground behind the (lowered) rump, instead of hanging down from it:
+    the same root and y-progression as kit_tail() (unaffected by DROP) but flattened in z, tapering
+    from the (already-lowered) root height down to just above the ground at the tip."""
+    P = _P()
+    tl = P["tail"]
+    k = P["scale"]
+    col = q.colour_of(L.s, q.COAT)
+    root = _v(*tl["root"])
+    pts = [root]
+    n = len(tl["pts"])
+    for i, (y, _z) in enumerate(tl["pts"]):
+        t = (i + 1) / n
+        pz = max(0.012 * k, root.z * (1.0 - 0.8 * t))
+        pts.append(Vector((0.0, y * k, pz)))
+    b.add(nh.tube([tuple(p) for p in pts], [r * k for r in tl["r"]], sides=14, scale_xy=(0.9, 0.6)), col)
 
 
 def kit_neck_head(b, L):
@@ -409,6 +486,7 @@ def install(P, extra_details=None):
     _KIT["extra_details"] = extra_details
     q.Layout = KitLayout
     q.torso, q.leg_front, q.leg_hind, q.neck_head, q.tail = kit_trunk, kit_front_leg, kit_hind_leg, kit_neck_head, kit_tail
+    q.leg_front_rest, q.leg_hind_rest, q.tail_rest = kit_front_leg_rest, kit_hind_leg_rest, kit_tail_rest
     orig = _KIT.setdefault("set_eye", q.set_eye)
     q.set_eye = lambda mb, at, out, r, skin, forward, iris=None: orig(mb, at, out, r, skin, forward, iris=P["iris"])
 
@@ -426,7 +504,8 @@ def tail_tip(color, z1=0.34, amount=0.85):
 
 HEAD_LEN = 0.28
 SPEC = q.Spec(
-    name="CanisLupus",
+    name="CanisLupusRest" if REST else "CanisLupus",
+    rest=REST,
     leg_f=0.52, leg_h=0.54, length=0.70, girth=(0.14, 0.20), belly=0.85,
     leg_r=(0.045, 0.05), foot="paw", stride=0.11,
     neck_len=0.25, neck_angle=40, neck_r=(0.15, 0.11),

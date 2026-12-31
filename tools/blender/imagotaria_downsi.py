@@ -344,6 +344,15 @@ def pose(P, co):
 
 
 def build_fine(P):
+    # REST (hauled-out pose, <Model>Rest.fbx, species.json restModel): opt-in, species-supplied
+    # alternate flipper poses swapped in under the same "fore"/"hind" keys that fore_otariid /
+    # fore_phocid / hind_flipper / hind_toes / add_claws already read, so no other change is
+    # needed here - a species with no fore_rest/hind_rest set just keeps its normal flippers.
+    if P.get("rest"):
+        if "fore_rest" in P:
+            P["fore"] = P["fore_rest"]
+        if "hind_rest" in P:
+            P["hind"] = P["hind_rest"]
     flipkey = (0.5123, 0.5, 0.4877)
     P["_flipkey"] = flipkey
     b = nh.MeshBuilder()

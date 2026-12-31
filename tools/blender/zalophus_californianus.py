@@ -10,10 +10,15 @@ slimmer, slender neck, flat forehead with no crest, tawny/golden-brown coat, pal
 
 Built with build_fine() from imagotaria_downsi.py. Faces -Y, pivot at the body centre.
 
-Usage:
-  blender --background --python tools/blender/zalophus_californianus.py -- [--female] [--render out.png]
+--rest: the hauled-out pose (ZalophusCalifornianusRest.fbx / …FemaleRest.fbx, species.json
+restModel / femaleRestModel) - reclined, the long otariid fore-flippers folded in close against
+the flank instead of held out like wings, hind flippers drawn together: imagotaria_downsi.py's
+opt-in build_fine(P) "rest" swap of this script's own fore_rest/hind_rest dicts for fore/hind.
 
-Output: Assets/Resources/Models/Species/ZalophusCalifornianus[Female].fbx
+Usage:
+  blender --background --python tools/blender/zalophus_californianus.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ZalophusCalifornianus[Female].fbx (--rest: …Rest.fbx)
 """
 import sys
 from pathlib import Path
@@ -23,7 +28,8 @@ import nh_model as nh  # noqa: E402
 import imagotaria_downsi as IM  # noqa: E402
 
 FEMALE = "--female" in sys.argv
-NAME = "ZalophusCalifornianusFemale" if FEMALE else "ZalophusCalifornianus"
+REST = "--rest" in sys.argv         # hauled-out pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = ("ZalophusCalifornianusFemale" if FEMALE else "ZalophusCalifornianus") + ("Rest" if REST else "")
 
 # (y, centre z, half-width, half-height up, half-height down); snout y=-0.80
 MALE_ST = [
@@ -120,6 +126,11 @@ P = dict(
          [0.0080, 0.0083, 0.0068, 0.0043, 0.0011], tuple(c * 1.15 for c in COL["flank"])),
     fore=dict(kind="otariid", root=(0.08, -0.315, -0.040), span=1.0, chord=1.0),
     hind=dict(root=(0.035, 0.540, 0.030), length=0.34, width=0.15, spread=0.20, tilt=0.55, toe=0.10, bilobe=0.04),
+    # REST: the long wing-like fore-flipper folded in close against the flank (shorter span, less
+    # swept back, curled well down against the body) instead of held out; hind flippers together
+    fore_rest=dict(kind="otariid", root=(0.08, -0.315, -0.040), span=0.52, chord=0.85, sweep=0.45, droop=2.0),
+    hind_rest=dict(root=(0.035, 0.540, 0.030), length=0.34, width=0.15, spread=0.05, tilt=0.75, toe=0.10, bilobe=0.04),
+    rest=REST,
     voxel=0.0050, tris=16000, protect=2.0, **COL,
 )
 

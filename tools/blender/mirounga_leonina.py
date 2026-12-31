@@ -13,10 +13,17 @@ neck, brownish grey.
 
 Built with build_fine() from imagotaria_downsi.py. Faces -Y, pivot at the body centre.
 
-Usage:
-  blender --background --python tools/blender/mirounga_leonina.py -- [--female] [--render out.png]
+--rest: the hauled-out pose (MiroungaLeoninaRest.fbx / MiroungaLeoninaFemaleRest.fbx, species.json
+restModel / femaleRestModel) - flat on the belly, slack, fore-flippers tucked in close against the
+flank instead of held out, hind flippers drawn together instead of spread: imagotaria_downsi.py's
+opt-in build_fine(P) "rest" swap, which just substitutes this script's own fore_rest/hind_rest
+dicts for fore/hind for the duration of the build (the body loft itself, already a straight
+torpedo resting on its belly, needs no change).
 
-Output: Assets/Resources/Models/Species/MiroungaLeonina[Female].fbx
+Usage:
+  blender --background --python tools/blender/mirounga_leonina.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/MiroungaLeonina[Female].fbx (--rest: …Rest.fbx)
 """
 import math
 import sys
@@ -28,7 +35,8 @@ import imagotaria_downsi as IM  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 FEMALE = "--female" in sys.argv
-NAME = "MiroungaLeoninaFemale" if FEMALE else "MiroungaLeonina"
+REST = "--rest" in sys.argv        # hauled-out pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = ("MiroungaLeoninaFemale" if FEMALE else "MiroungaLeonina") + ("Rest" if REST else "")
 
 # (y, centre z, half-width, half-height up, half-height down); muzzle tip y=-0.80
 BULL_ST = [
@@ -105,6 +113,11 @@ if FEMALE:
         ear_hole=(0.068, -0.672, 0.090),
         fore=dict(kind="phocid", root=(0.135, -0.440, -0.085), tip=(0.230, -0.230, -0.200), chord=1.15),
         hind=dict(root=(0.030, 0.480, 0.030), length=0.30, width=0.18, spread=0.20, tilt=0.80, toe=0.05, bilobe=0.20),
+        # REST: fore-flipper drawn in close against the flank (shorter reach, tucked up rather than
+        # hanging down), hind flippers brought together (lower spread) and laid flatter (higher tilt)
+        fore_rest=dict(kind="phocid", root=(0.135, -0.440, -0.085), tip=(0.175, -0.350, -0.105), chord=0.85),
+        hind_rest=dict(root=(0.030, 0.480, 0.030), length=0.30, width=0.18, spread=0.05, tilt=0.95, toe=0.05, bilobe=0.20),
+        rest=REST,
         back=BACK, flank=FLANK, belly=BELLY, flip=(0.24, 0.21, 0.18),
         voxel=0.0055, tris=14000, protect=2.0,
     )
@@ -131,6 +144,9 @@ else:
         ear_hole=(0.090, -0.655, 0.094),
         fore=dict(kind="phocid", root=(0.170, -0.420, -0.110), tip=(0.270, -0.210, -0.230), chord=1.25),
         hind=dict(root=(0.030, 0.490, 0.030), length=0.30, width=0.19, spread=0.20, tilt=0.80, toe=0.05, bilobe=0.20),
+        fore_rest=dict(kind="phocid", root=(0.170, -0.420, -0.110), tip=(0.210, -0.330, -0.130), chord=0.85),
+        hind_rest=dict(root=(0.030, 0.490, 0.030), length=0.30, width=0.19, spread=0.05, tilt=0.95, toe=0.05, bilobe=0.20),
+        rest=REST,
         back=BACK, flank=FLANK, belly=BELLY, flip=(0.24, 0.21, 0.19),
         voxel=0.0058, tris=15500, protect=2.0, head_per=8,
     )

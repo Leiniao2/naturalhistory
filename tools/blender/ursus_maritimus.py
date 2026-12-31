@@ -8,10 +8,16 @@ round ears, huge furry paws and a stub tail. Thick creamy-white fur over black
 skin, with a black nose and dark eyes.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/ursus_maritimus.py -- [--render out.png]
+--rest: the resting pose (UrsusMaritimusRest.fbx, species.json restModel) - curled up lying on
+the belly/side, legs tucked under and behind, head lowered to rest near the forepaws: nh_neo_quad's
+opt-in rest=True (rest_spec lowers leg_f/leg_h so the chest and flank settle near the ground; the
+torso, neck and head are built from that lowered Spec, so this script's own head()/body()/face
+paint/eye and ear placement - all Layout-relative - stay self-consistent automatically).
 
-Output: Assets/Resources/Models/Species/UrsusMaritimus.fbx
+Usage:
+  blender --background --python tools/blender/ursus_maritimus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/UrsusMaritimus.fbx (--rest: UrsusMaritimusRest.fbx)
 """
 
 import math  # noqa: F401
@@ -268,8 +274,11 @@ def body(b, L):
     five_claws(b, L)
 
 
+REST = "--rest" in sys.argv       # curled lying pose (…Rest.fbx), opt-in: default behaviour is unchanged
+
 SPEC = q.Spec(
-    name="UrsusMaritimus",
+    name="UrsusMaritimusRest" if REST else "UrsusMaritimus",
+    rest=REST,
     leg_f=0.36, leg_h=0.39, length=0.88, girth=(0.27, 0.31), belly=1.0,
     hump=0.05, hump_y=0.25,
     leg_r=(0.085, 0.09), leg_taper=0.75, foot="plantigrade", foot_r=1.25, stride=0.12,

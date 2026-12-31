@@ -3305,6 +3305,30 @@
     },
     "Volaticotherium": {
       "detail": "fur"
+    },
+    "UrsusMaritimusRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "CanisLupusRest": {
+      "detail": "skin"
+    },
+    "MiroungaLeoninaRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "ChimpanzeeRest": {
+      "detail": "skin"
+    },
+    "GorillaRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "GorillaFemaleRest": {
+      "detail": "fur"
+    },
+    "KangarooRest": {
+      "detail": "skin"
     }
   }
 }

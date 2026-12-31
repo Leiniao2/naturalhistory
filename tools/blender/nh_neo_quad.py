@@ -24,7 +24,7 @@ the belly stays above the hip line printed by build() (use it as mapHip).
 
 import math
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import bmesh
 import bpy
@@ -112,7 +112,22 @@ class Spec:
     max_tris: int = 11000
     extra: object = None         # fn(builder, L) to add more fused parts
     extra_details: object = None  # fn(mb, L, surf) for more crisp parts
+    rest: bool = False           # opt-in lying-down pose (<Model>Rest.fbx); default off keeps old output
+    rest_drop_f: float = None    # how much leg_f is lowered for REST; default leaves room for a folded leg
+    rest_drop_h: float = None    # how much leg_h is lowered for REST; default likewise
     _claws: list = field(default_factory=list)
+
+
+def rest_spec(s):
+    """A copy of s for the REST pose: leg_f/leg_h (ground to chest/flank) lowered so the belly
+    settles near the ground on folded legs, sphinx/lying-style. Every function below reads
+    leg_f/leg_h only via Layout (torso, neck_head, tail, extra, pattern - including each species'
+    own override, since they all reconstruct Layout(s) or read L.s), so building everything from
+    this copy keeps the body self-consistent with no separate position compensation needed, the
+    same idea as nh_sabretooth.py's rest_spec()."""
+    df = s.rest_drop_f if s.rest_drop_f is not None else max(0.0, s.leg_f - s.leg_r[0] * 1.35)
+    dh = s.rest_drop_h if s.rest_drop_h is not None else max(0.0, s.leg_h - s.leg_r[1] * 1.35)
+    return replace(s, leg_f=s.leg_f - df, leg_h=s.leg_h - dh)
 
 
 class Layout:
@@ -273,6 +288,77 @@ def feet(b, L, top, foot, r, front):
         for a in (-0.5, 0.0, 0.5):
             tip = foot + Vector((math.sin(a) * r * 0.9, -r * 1.6, r * 0.8))
             s._claws.append((tip, Vector((0, 0.6, -1)).normalized(), r * 1.4))
+
+
+# ------------------------------------------------------------ lying-down rest pose (generic)
+# Used by build() when s.rest (L is built from rest_spec(s), so the torso/neck/head are already
+# low); anchored on L.axis_z/L.ys/L.yh (not a fixed walking stride) so the shoulder and haunch
+# stay attached to the lowered torso. A species with markedly different leg anatomy for the
+# walker (a bespoke kit that overrides leg_front/leg_hind directly, hoofed stilt-legs...) can
+# override these the same way, by assigning module-level leg_front_rest/leg_hind_rest/tail_rest
+# (nh_sabretooth.py's front_leg_rest/hind_leg_rest do the same for the cats).
+
+def leg_front_rest(b, L, x, stride=0.0):
+    """Folded forward, sphinx-style: the upper arm folds down from the (lowered) shoulder on the
+    chest, the forearm lies forward along the ground, the foot rests flat ahead of the chest. The
+    reach is a fraction of the body length (not of leg_f, which rest_spec has already shrunk to
+    almost nothing) so the paw lands a believable distance ahead of the shoulder whatever the
+    species' standing leg length was."""
+    s = L.s
+    r = s.leg_r[0]
+    col = colour_of(s, COAT)
+    ys = L.ys
+    shoulder = Vector((x * 0.92, ys + 0.02, L.zf + s.girth[1] * 0.3))
+    elbow = Vector((x * 1.05, ys - s.length * 0.08, r * 1.15))
+    foot = Vector((x, ys - s.length * 0.32, 0.0))
+    b.add(nh.ellipsoid(tuple(shoulder), (r * 1.25, r * 1.5, r * 1.9)), col)               # shoulder mass, buried in the chest
+    b.add(nh.tube([tuple(shoulder), tuple(elbow)], [r * 1.15, r], sides=12, scale_xy=(0.65, 1.0)), col)  # upper arm, folded down
+    b.add(nh.ellipsoid(tuple(elbow), (r * 0.95, r, r * 1.05)), col)                        # elbow
+    b.add(nh.tube([tuple(elbow), tuple(elbow.lerp(foot, 0.5) + Vector((0, 0, r * 0.3))), tuple(foot)],
+                  [r * 0.85, r * 0.72, r * s.leg_taper * 0.95], sides=12), col)            # forearm, forward along the ground
+    feet(b, L, elbow, foot, r * s.leg_taper, front=True)
+
+
+def leg_hind_rest(b, L, x, stride=0.0):
+    """Tucked under/beside the lowered haunch: the big haunch mass bridges into the torso's
+    tapered rear end, the lower leg folding forward under the belly instead of trailing back
+    (reach as a fraction of body length, for the same reason as leg_front_rest)."""
+    s = L.s
+    r = s.leg_r[1]
+    col = colour_of(s, COAT)
+    yh = L.yh
+    haunch = Vector((x * 0.9, yh - r * 0.1, L.zh + s.girth[1] * 0.25))
+    stifle = Vector((x * 1.08, yh - s.length * 0.22, r * 1.15))
+    foot = Vector((x, yh - s.length * 0.48, 0.0))
+    b.add(nh.ellipsoid(tuple(haunch), (r * 1.3, r * 2.0, r * 2.1)), col)                   # haunch / thigh
+    b.add(nh.tube([tuple(haunch), tuple(stifle)], [r * 1.2, r * 0.95], sides=12), col)     # thigh, folded down
+    b.add(nh.ellipsoid(tuple(stifle), (r * 0.95, r * 1.05, r * 1.0)), col)                 # stifle
+    b.add(nh.tube([tuple(stifle), tuple(stifle.lerp(foot, 0.45) + Vector((0, 0, r * 0.25))), tuple(foot)],
+                  [r * 0.85, r * 0.72, r * s.leg_taper * 0.9], sides=12), col)             # gaskin, tucked forward
+    feet(b, L, stifle, foot, r * s.leg_taper * 0.95, front=False)
+
+
+def tail_rest(b, L):
+    """The species' own tail() curve (s.tail_len/s.tail_r, so its length and taper stay the
+    species' own), flattened and trailing back along the ground behind the already-lowered
+    hindquarters instead of hanging down from them."""
+    s = L.s
+    if s.tail_len <= 0:
+        return
+    root = Vector((0, L.yh + s.girth[0] * 0.6, L.zh + s.girth[1] * 0.3))
+    n = 8
+    pts = [root]
+    for i in range(n):
+        t = (i + 1) / n
+        pts.append(pts[-1] + Vector((0, s.tail_len / n, -s.tail_r * 0.35 * (1 - t))))
+    pts = [Vector((p.x, p.y, max(p.z, s.tail_r * 0.4))) for p in pts]
+    b.add(nh.tube([tuple(p) for p in pts], [s.tail_r * (1 - 0.6 * i / n) for i in range(n + 1)], sides=10),
+          colour_of(s, COAT))
+    if s.tail_tuft > 0:
+        e = pts[-1]
+        dirn = (pts[-1] - pts[-2]).normalized()
+        b.add(nh.ellipsoid(tuple(e - dirn * s.tail_tuft * 0.8), (s.tail_tuft * 0.6, s.tail_tuft * 0.6, s.tail_tuft * 1.6)),
+              colour_of(s, MANE))
 
 
 def neck_head(b, L):
@@ -627,47 +713,54 @@ def shade(s, co, n, c):
 
 def build(s):
     s._claws.clear()
-    L = Layout(s)
+    rs = rest_spec(s) if s.rest else s   # REST: every part below built from this lowered copy
+    L = Layout(rs)
     b = nh.MeshBuilder()
     torso(b, L)
-    gy = s.girth[0]
-    leg_front(b, L, -gy * 0.62, -s.stride)
-    leg_front(b, L, gy * 0.62, s.stride * 0.8)
-    leg_hind(b, L, -gy * 0.62, s.stride * 0.7)
-    leg_hind(b, L, gy * 0.62, -s.stride)
+    gy = rs.girth[0]
+    if rs.rest:
+        leg_front_rest(b, L, -gy * 0.62)
+        leg_front_rest(b, L, gy * 0.62)
+        leg_hind_rest(b, L, -gy * 0.62)
+        leg_hind_rest(b, L, gy * 0.62)
+    else:
+        leg_front(b, L, -gy * 0.62, -s.stride)
+        leg_front(b, L, gy * 0.62, s.stride * 0.8)
+        leg_hind(b, L, -gy * 0.62, s.stride * 0.7)
+        leg_hind(b, L, gy * 0.62, -s.stride)
     neck_head(b, L)
-    tail(b, L)
-    if s.extra:
-        s.extra(b, L)
+    (tail_rest if rs.rest else tail)(b, L)
+    if rs.extra:
+        rs.extra(b, L)
     # finer than the Spec asks: the Neogene megafauna are seen big and close on the map, and at the
     # old resolution their bodies came out lumpy, with stick legs (DETAIL / TRIS scale every Spec)
-    fused = b.fuse(voxel=s.voxel * DETAIL, smooth=SMOOTH, smooth_factor=0.6, max_tris=int(s.max_tris * TRIS))
+    fused = b.fuse(voxel=rs.voxel * DETAIL, smooth=SMOOTH, smooth_factor=0.6, max_tris=int(rs.max_tris * TRIS))
     fused.normal_update()
-    if s.shag > 0:
+    if rs.shag > 0:
         for v in fused.verts:
             if v.co.z < 0.03:
                 continue
-            a = s.shag * (0.6 + 0.4 * noise.noise(v.co * 9.0)) * max(0.0, noise.noise(Vector((v.co.x * 30, v.co.y * 30, v.co.z * 8))))
-            if s.shag_mask:
-                a *= s.shag_mask(v.co, s)
+            a = rs.shag * (0.6 + 0.4 * noise.noise(v.co * 9.0)) * max(0.0, noise.noise(Vector((v.co.x * 30, v.co.y * 30, v.co.z * 8))))
+            if rs.shag_mask:
+                a *= rs.shag_mask(v.co, rs)
             v.co += v.normal * a + Vector((0, 0, -a * 0.6))
         fused.normal_update()
     col = fused.loops.layers.color.get("Col")
     for f in fused.faces:
         for l in f.loops:
             c = l[col]
-            nc = shade(s, l.vert.co, l.vert.normal, (c[0], c[1], c[2]))
+            nc = shade(rs, l.vert.co, l.vert.normal, (c[0], c[1], c[2]))
             l[col] = (nc[0], nc[1], nc[2], 1.0)
     surf = Surface(fused)
     belly, _n = surf.hit((0, 0.0, 0.0), (0, 0, 1))
     mb = nh.MeshBuilder()
     mb.add(fused)
     details(mb, L, surf)
-    obj = mb.to_object(s.name)
+    obj = mb.to_object(rs.name)
     nh.ground_to_zero(obj)
     top = max(v.co.z for v in obj.data.vertices)
     zmin = 0.0
-    print(f"{s.name}: belly at {belly.z:.3f}, height {top:.3f}, mapHip ~ {belly.z / top:.2f}")
+    print(f"{rs.name}: belly at {belly.z:.3f}, height {top:.3f}, mapHip ~ {belly.z / top:.2f}")
     return obj
 
 

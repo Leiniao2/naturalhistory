@@ -14,10 +14,16 @@ and the cupped ears are crisp details on top. Faces -Y, pivot on the ground.
 --female: the doe (KangarooFemale.fbx, species.json femaleModel), drawn at the boomer's scale
 beside him: blue-grey, smaller (FEMALE_SCALE) and less muscular in the chest and forearms.
 
-Usage:
-  blender --background --python tools/blender/kangaroo.py -- [--female] [--render out.png]
+--rest: the resting tripod (KangarooRest.fbx / KangarooFemaleRest.fbx, species.json restModel /
+femaleRestModel) - the walker's own tripod stance (hind legs + tail), already built and already
+"Resting upright stance" per the docstring above, just without the alert forward lean: lean()'s
+LEAN is an opt-in-smaller REST_LEAN instead, so the torso settles back closer to vertical over the
+tail instead of leaning forward ~25-30 deg to look around.
 
-Output: Assets/Resources/Models/Species/Kangaroo.fbx
+Usage:
+  blender --background --python tools/blender/kangaroo.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/Kangaroo.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -31,8 +37,9 @@ import nh_model as nh  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
 FEMALE = "--female" in sys.argv
+REST = "--rest" in sys.argv       # resting tripod (…Rest.fbx), opt-in: default behaviour unchanged
 FEMALE_SCALE = 0.74  # does are ~0.95 m head-body vs ~1.4 m for boomers (and a third of the weight)
-NAME = "KangarooFemale" if FEMALE else "Kangaroo"
+NAME = ("KangarooFemale" if FEMALE else "Kangaroo") + ("Rest" if REST else "")
 if FEMALE:  # "blue flier": blue-grey, paler below; slimmer chest and forearms
     RED = (0.56, 0.56, 0.58)
     RED_DARK = (0.43, 0.43, 0.46)
@@ -276,7 +283,8 @@ def build():
     return obj
 
 
-LEAN = 0.38   # forward shear of the upper body: the alert stance leans ~25-30 deg from vertical
+LEAN = 0.05 if REST else 0.38   # forward shear of the upper body: the alert stance leans ~25-30 deg
+                                 # from vertical; at REST the tripod settles back near vertical
 
 
 def lean(obj):

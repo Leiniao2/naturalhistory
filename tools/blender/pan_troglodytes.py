@@ -12,10 +12,18 @@ on the face, ears, hands and feet. Crisp details on top: deep-set brown eyes
 under the brow, nostrils, mouth line and fingernails.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/pan_troglodytes.py -- [--render out.png]
+--rest: the seated rest pose (ChimpanzeeRest.fbx, species.json restModel) - sitting back on the
+rump, the spine rising up through the chest to the shoulders instead of sloping forward from high
+shoulders down to a lower rump, knees pulled up and forward with the feet flat on the ground, and
+the same curled knuckle-walking fist now hanging down to rest near the knee/lap. A bespoke
+alternative to body_parts()/arm()/leg() (body_parts_rest()/arm_rest()/leg_rest()), since this
+script does not share a builder with another species; the head is unchanged (built by the same
+chimp_head_parts()/build_head()), just carried by a higher HEAD_C.
 
-Output: Assets/Resources/Models/Species/Chimpanzee.fbx
+Usage:
+  blender --background --python tools/blender/pan_troglodytes.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/Chimpanzee.fbx (--rest: ChimpanzeeRest.fbx)
 """
 
 import math
@@ -43,7 +51,8 @@ TAG_SKIN = (1.0, 0.0, 0.0)
 VOXEL = 0.0115
 MAX_TRIS = 11000
 
-HEAD_C = Vector((0.0, -0.52, 0.70))
+REST = "--rest" in sys.argv   # seated rest pose (ChimpanzeeRest.fbx), opt-in: default behaviour unchanged
+HEAD_C = Vector((0.0, -0.28, 0.86)) if REST else Vector((0.0, -0.52, 0.70))  # carried higher, more upright, when seated
 HEAD_S = 1.15  # head scale
 
 
@@ -141,6 +150,76 @@ def leg(sx):
     p.append((nh.tube([(fx - sx * 0.035, fy - 0.03, 0.025), (fx - sx * 0.07, fy - 0.08, 0.018)], [0.017, 0.013],
                       sides=6), TAG_SKIN))
     return p
+
+
+# ---------------------------------------------------------------- seated rest pose (bespoke)
+
+def body_parts_rest(head=None):
+    """Seated: the rump sits on the ground, so the spine rises up through the chest to the
+    shoulders instead of sloping forward from high shoulders down to a lower rump."""
+    parts = []
+    torso = [(0, 0.30, 0.10), (0, 0.22, 0.28), (0, 0.10, 0.48), (0, -0.02, 0.62), (0, -0.10, 0.72), (0, -0.14, 0.76)]
+    parts.append((nh.tube(torso, [0.11, 0.16, 0.19, 0.205, 0.17, 0.11], sides=18, scale_xy=(1.0, 1.08)), TAG_FUR))
+    parts.append((nh.ellipsoid((0, -0.08, 0.68), (0.20, 0.17, 0.19), subdivisions=3), TAG_FUR))   # chest
+    parts.append((nh.ellipsoid((0, 0.28, 0.09), (0.17, 0.15, 0.12), subdivisions=3), TAG_FUR))    # rump, on the ground
+    for sx in (-1, 1):
+        # muscular shoulders, now at the top of the upright spine
+        parts.append((nh.ellipsoid((sx * 0.15, -0.10, 0.76), (0.10, 0.12, 0.10), subdivisions=3), TAG_FUR))
+    parts.append((nh.ellipsoid((0, -0.02, 0.80), (0.15, 0.20, 0.07), subdivisions=3), TAG_FUR))
+    # short thick neck, head carried up and a little forward (a slight hunch)
+    parts.append((nh.tube([(0, -0.16, 0.76), (0, -0.24, 0.80), h(0, 0.04, -0.01)], [0.12, 0.10, 0.09], sides=14),
+                  TAG_FUR))
+    parts += (head or head_parts)()
+    for sx in (-1, 1):
+        parts += arm_rest(sx)
+        parts += leg_rest(sx)
+    return parts
+
+
+def arm_rest(sx):
+    """Arm hanging down from the (now higher) shoulder; the same curled fist, resting near the
+    knee or on the ground in the lap instead of taking the body's weight."""
+    x = sx * 0.18
+    pts = [(x * 0.9, -0.10, 0.74), (x * 1.05, -0.02, 0.48), (x * 1.08, 0.06, 0.26), (x * 1.05, 0.10, 0.10)]
+    p = [(nh.tube(pts, [0.075, 0.062, 0.055, 0.042], sides=12), TAG_FUR),
+         (nh.ellipsoid((x * 1.07, 0.03, 0.30), (0.065, 0.07, 0.11), subdivisions=2), TAG_FUR)]  # hairy forearm
+    hx, hy = x * 1.05, 0.11
+    p.append((nh.ellipsoid((hx, hy, 0.075), (0.05, 0.035, 0.05), subdivisions=3), TAG_SKIN))
+    p.append((nh.ellipsoid((hx, hy + 0.012, 0.03), (0.055, 0.045, 0.028), subdivisions=3), TAG_SKIN))
+    for i in range(4):
+        t = (i - 1.5) / 1.5
+        p.append((nh.ellipsoid((hx + t * 0.032, hy - 0.012, 0.025), (0.017, 0.02, 0.022), subdivisions=2), TAG_SKIN))
+    p.append((nh.tube([(hx - sx * 0.04, hy + 0.0, 0.07), (hx - sx * 0.055, hy - 0.02, 0.035)], [0.016, 0.012],
+                      sides=6), TAG_SKIN))
+    return p
+
+
+def leg_rest(sx):
+    """Haunch settled on the ground, knee pulled up high and forward, shin back down to a flat
+    foot on the ground ahead of the pelvis - the squat of a sitting knuckle-walker."""
+    x = sx * 0.13
+    pts = [(x, 0.26, 0.12), (x * 1.30, 0.02, 0.40), (x * 1.32, -0.14, 0.18), (x * 1.30, -0.16, 0.06)]
+    p = [(nh.ellipsoid((x * 0.95, 0.22, 0.12), (0.095, 0.13, 0.10), subdivisions=3), TAG_FUR),   # haunch/thigh, low
+         (nh.tube(pts, [0.085, 0.065, 0.05, 0.042], sides=12), TAG_FUR)]
+    fx, fy = x * 1.30, -0.21
+    p.append((nh.ellipsoid((fx, fy, 0.03), (0.048, 0.10, 0.032), subdivisions=3), TAG_SKIN))
+    for i in range(4):
+        t = i / 3.0
+        p.append((nh.ellipsoid((fx + sx * (0.005 + t * 0.03), fy - 0.10 + t * 0.01, 0.018), (0.013, 0.025, 0.016),
+                               subdivisions=2), TAG_SKIN))
+    p.append((nh.tube([(fx - sx * 0.035, fy - 0.03, 0.025), (fx - sx * 0.07, fy - 0.08, 0.018)], [0.017, 0.013],
+                      sides=6), TAG_SKIN))
+    return p
+
+
+def toe_nails_rest(tree):
+    out = []
+    for sx in (-1, 1):
+        x = sx * 0.13
+        fx, fy = x * 1.30, -0.21
+        hit, n, _i, _d = tree.find_nearest(Vector((fx - sx * 0.07, fy - 0.08, 0.018)))
+        out.append((nh.ellipsoid(hit + n * 0.003, (0.009, 0.009, 0.004), subdivisions=1), NAIL))
+    return out
 
 
 # ---------------------------------------------------------------- sculpt + paint
@@ -364,8 +443,34 @@ def toe_nails(tree):
     return out
 
 
+def build_rest():
+    body = nh.MeshBuilder()
+    for bm, tag in body_parts_rest(head=cranium_only):
+        body.add(bm, tag)
+    fused = body.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5, max_tris=CHIMP_BODY_TRIS)
+    fused.normal_update()
+    w = skin_weight(fused)
+    shaggy(fused, w)
+    paint(fused, w)
+    tree = BVHTree.FromBMesh(fused)
+    head = build_head()
+    htree = BVHTree.FromBMesh(head)
+    mb = nh.MeshBuilder()
+    extra = toe_nails_rest(tree) + chimp_face_details(htree)
+    mb.add(fused)
+    mb.add(head)
+    for bm, c in extra:
+        mb.add(bm, c)
+    obj = mb.to_object("ChimpanzeeRest", roughness=0.8)
+    nh.ground_to_zero(obj)
+    return obj
+
+
 CHIMP_BODY_TRIS = 8500   # the face (build_head) has its own ~4200
 
 
 if __name__ == "__main__":
-    nh.run(build, "Chimpanzee", ground=(0.40, 0.48, 0.28), views=((35, 20), (-90, 8), (10, 10), (20, 60)))
+    if REST:
+        nh.run(build_rest, "ChimpanzeeRest", ground=(0.40, 0.48, 0.28), views=((35, 20), (-90, 8), (10, 10), (20, 60)))
+    else:
+        nh.run(build, "Chimpanzee", ground=(0.40, 0.48, 0.28), views=((35, 20), (-90, 8), (10, 10), (20, 60)))

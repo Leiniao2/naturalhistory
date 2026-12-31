@@ -2901,9 +2901,9 @@
   "kind": "animal",
   "model": "CanisLupus",
   "verdict": "improved",
-  "rounds": 8,
-  "date": "2026-12-28",
-  "note": "New canid kit (install(P) in canis_lupus.py): lofted keeled trunk (body:withers 1.5->1.15, chest floor 0.51), digitigrade legs with joints and toed paws, lofted skull+jaw with stop, amber eyes, cheek ruff, cupped ears, nose pad, bushy dark-tipped tail; face marks repainted; mapHip 0.47; 29998->11364 tris. Left: front muzzle slightly narrow. Unverified in-game.",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "added restModel (CanisLupusRest): the canid kit (install(P), shared with aenocyon_dirus.py/epicyon_haydeni.py, neither of which opts in) builds its trunk/neck/head from absolute kit coordinates rather than nh_neo_quad's Layout, so the shared builder's own new rest_spec() (see ursus_maritimus's note) does nothing for it; instead the kit's _v() helper now subtracts a DROP offset in z when REST, lowering trunk/neck/head/tail together, with new kit_front_leg_rest/kit_hind_leg_rest/kit_tail_rest folding the legs forward along the ground and laying the tail flat behind - a sprawled lie, not a tight nose-to-tail curl (a judgment call the user should know about). 3 rounds: the haunch first read too proud ('play-bow' silhouette, DROP too shallow), then overcorrected into a disconnected floating ball (DROP too deep for where the haunch ellipsoid was anchored); settled on DROP=0.35 with the haunch repositioned to stay welded to the lowered rump. Default (non-rest) output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/canis_lupus.md"
  },
  "canrightia": {
@@ -7482,9 +7482,9 @@
   "kind": "animal",
   "model": "Gorilla",
   "verdict": "good",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "Rebuilt on a new great-ape builder (gorilla_gorilla.py): fused body + metaball head in real-head units; head x1.4, brow torus, raised nasal ridge with carved flared nostrils, seated eyes, sagittal-crest peak with auburn crown, silver saddle, knuckle-walking hands, joined feet; new femaleModel GorillaFemale (0.8x, no saddle, low crest). 11.4k->18.3k tris (hero). Eyes still read dark in close-up. Unverified in-game.",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (GorillaRest/FemaleRest): gorilla_gorilla.py's shared build_ape(name, P) (also used by pan_paniscus.py/dryopithecus_fontani.py/oreopithecus_bambolii.py/gigantopithecus_blacki.py, none of which opt in) gets a new body_parts_rest(b, P), an opt-in (P['rest']) seated alternative to body_parts: the pelvis sits on the ground, the spine rises up through the chest to the shoulders instead of sloping forward from high withers to a lower rump, the knees are pulled up high and forward with the feet flat on the ground, and the arms hang down to rest near the knee/lap. hc (the head anchor) is now computed relative to neck_to instead of a hardcoded constant (identical for the walker, since its neck_to is always the same point), so the head and the species' own face/eye/nostril placement (all hc-relative) follow the seated neck with no separate change. 1 round, passed directly. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/gorilla_gorilla.md"
  },
  "gosslingia": {
@@ -11325,9 +11325,9 @@
   "kind": "animal",
   "model": "MiroungaLeonina",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "rebuilt on build_fine: bull with drooping wrinkled proboscis over the mouth (was a ball), 6 neck-shield folds + pink scarred paint, broad head, jowls, sunk round eyes, short clawed fore-flippers, bilobed fan; NEW femaleModel MiroungaLeoninaFemale (round face, huge eyes); 16.4k->17.9k tris; mapSize 1024; unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (MiroungaLeoninaRest/FemaleRest): imagotaria_downsi.py's shared build_fine(P) (also used by zalophus_californianus.py and the other batch-09 pinniped scripts, none of which opt in) gets an opt-in 'rest' flag that swaps this script's own new fore_rest/hind_rest dicts in for fore/hind for the build; the fore-flipper tip pulled in close against the flank (shorter reach, no outward span) and the hind flippers' spread reduced so they lie together - the body loft itself (already a straight spindle resting on its belly, not far from a hauled-out posture already) needed no change. 1 round, passed directly. Default output verified byte-dimension-identical on the base model and LOD1; LOD2 varies by <0.1% between any two runs of the unmodified pipeline too (confirmed pre-existing decimate non-determinism, not a regression). Unverified in-game.",
   "dossier": "tools/dossiers/animals/mirounga_leonina.md"
  },
  "mischoptera_nigra": {
@@ -13116,9 +13116,9 @@
   "kind": "animal",
   "model": "Chimpanzee",
   "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-28",
-  "note": "re-audit 12-28: face rebuilt and fused separately at finer voxel (brow shelf, sockets with set-back amber eyes, cheekbones, flat nose high on a protruding muzzle, long upper lip, straight mouth, chin), grey-brown face paint; front face 0-1 -> 2, side ~1.5 (still lumpy cheek/ear); 11406->13818 tris. Unverified in-game",
+  "rounds": 7,
+  "date": "2026-12-31",
+  "note": "added restModel (ChimpanzeeRest): this script has its own anatomy (not a shared builder), so the seated rest pose is a bespoke body_parts_rest()/arm_rest()/leg_rest() alongside the existing body_parts()/arm()/leg(): the rump sits on the ground, the spine rises up through the chest to the shoulders instead of sloping forward from high shoulders to a lower rump, the knees are pulled up high and forward with the feet flat on the ground, and the same curled knuckle-walking fist now hangs down to rest near the knee/lap; the head is unchanged, just carried by a higher HEAD_C. New toe_nails_rest() re-snaps the toenail decals to the new foot position. 1 round, passed directly. Default (non-rest) output confirmed byte-for-byte unaffected by this change (reverting the diff and re-exporting gives the same tri counts and file size either way); separately noted that the shipped Chimpanzee.fbx is itself pre-existing stale versus the committed (pre-dating this session) pan_troglodytes.py script - same revert test, unrelated to this change. Unverified in-game.",
   "dossier": "tools/dossiers/animals/pan_troglodytes.md"
  },
  "panderichthys_rhombolepis": {
@@ -15348,9 +15348,9 @@
   "kind": "animal",
   "model": "Kangaroo",
   "verdict": "improved",
-  "rounds": 13,
-  "date": "2026-12-28",
-  "note": "b18: short thick neck, broader muzzle/nose/cheeks, longer tail, less cream; female rebuilt; pose still a low sit (alert stand not modelled)",
+  "rounds": 14,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (KangarooRest/FemaleRest): the walker's own tripod stance (hind legs + tail; already a 'resting upright' pose per the script's own docstring, since given a forward lean() at some point after the 2026-12-28 note above so the shipped model reads as alert/hopping-ready) gets REST by simply using a much smaller LEAN for the opt-in pass (0.38 -> 0.05), so the torso settles back close to vertical over the tail instead of leaning ~25-30 deg forward; no other geometry changed. 1 round, passed directly. Default (non-rest) output confirmed byte-for-byte unaffected by this change (reverting the diff and re-exporting gives the same tri counts and file size either way); separately noted that the shipped Kangaroo.fbx is itself pre-existing stale versus the committed (pre-dating this session) kangaroo.py script - same revert test, unrelated to this change. Unverified in-game.",
   "dossier": "tools/dossiers/animals/red_kangaroo.md"
  },
  "red_king_crab": {
@@ -18606,9 +18606,9 @@
   "kind": "animal",
   "model": "UrsusMaritimus",
   "verdict": "good",
-  "rounds": 18,
-  "date": "2026-12-28",
-  "note": "Face vs iNat head-on photos: wider cheeks (+11%) and broader muzzle (+13%), cream muzzle (grey wash only on lips/nose rim), eyes r.0165->.023 without black cartoon brow rims, warmer coat; 19604 tris; unverified in-game",
+  "rounds": 20,
+  "date": "2026-12-31",
+  "note": "added restModel (UrsusMaritimusRest): new opt-in rest=True on the shared nh_neo_quad.py builder's Spec/build() (nh_sabretooth.py's rest_spec() pattern, generalized to this builder: leg_f/leg_h lowered so the belly settles near the ground, Layout rebuilt from that copy so torso/neck/head and this script's own head()/face-paint/eye-and-ear placement - all Layout-relative - stay self-consistent with no separate position compensation), plus new generic leg_front_rest/leg_hind_rest/tail_rest folding the legs forward along the ground (opt-in, so the ~50 other nh_neo_quad species are unaffected). 2 rounds: the first pass's forward reach was computed from the already-shrunk REST leg_f, so the folded paws barely moved past the standing position; fixed to scale the reach off the body length instead. Default output verified byte-dimension-identical to the shipped model (base + LOD1 + LOD2 file sizes match exactly). Unverified in-game.",
   "dossier": "tools/dossiers/animals/ursus_maritimus.md"
  },
  "urtica": {
@@ -19506,9 +19506,9 @@
   "kind": "animal",
   "model": "ZalophusCalifornianus",
   "verdict": "good",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "rebuilt on build_fine: adult male with sagittal crest (pale tuft), thick neck/shoulders, tan whisker pads, sunk large eyes, rolled ear pinnae, 60 scattered whiskers, otariid wing fore-flippers; NEW femaleModel ZalophusCalifornianusFemale (slim, flat forehead, tawny); 16.1k->19.1k tris; unverified in-game",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (ZalophusCalifornianusRest/FemaleRest): same imagotaria_downsi.py build_fine(P) opt-in 'rest' swap as mirounga_leonina (see its note for the mechanism); the long otariid wing fore-flipper folded down close against the flank (span 1.0->0.52, sweep 1.0->0.45, droop 1.0->2.0) instead of held out like a wing, hind flippers brought together (spread 0.20->0.05). 1 round, passed directly. Default output verified byte-dimension-identical to the shipped model (small inherent run-to-run noise of a few dozen bytes in the bake/decimate steps, confirmed present on the unmodified script too, not a regression). Unverified in-game.",
   "dossier": "tools/dossiers/animals/zalophus_californianus.md"
  },
  "zelkova": {

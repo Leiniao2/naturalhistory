@@ -364,6 +364,63 @@ def body_parts(b, P):
     return neck_to
 
 
+def body_parts_rest(b, P):
+    """Seated rest pose (opt-in, P["rest"]): the pelvis sits on the ground instead of being held
+    up by four legs, so the spine rises up from it through the chest to the shoulders (instead of
+    sloping forward from high withers down to a lower rump); the knees are pulled up in front with
+    the feet flat on the ground, and the arms hang down to rest with the knuckles near the knees or
+    the ground between them, echoing the knuckle-walker's own hand. Returns neck_to like
+    body_parts(), so build_ape()'s neck tube / head placement (relative to it) need no change."""
+    tl = P["torso_len"]
+    rz = P["rump_z"]
+    sit = 0.16 * rz / 0.64   # buttock height off the ground, scaled to the species' own proportions
+    # spine: rump (on the ground) -> lower back -> chest -> shoulders/neck base, rising up instead
+    # of sloping forward
+    sp = [Vector((0, 0.30 * tl, sit)), Vector((0, 0.22 * tl, sit + 0.30)),
+          Vector((0, 0.08 * tl, sit + 0.62)), Vector((0, -0.04 * tl, sit + 0.88)),
+          Vector((0, -0.10 * tl, sit + 1.04)), Vector((0, -0.12 * tl, sit + 1.12))]
+    rad = [r * P.get("trunk", 1.0) for r in (0.19, 0.22, 0.25, 0.25, 0.19, 0.08)]
+    for i in range(len(sp) - 1):
+        for j in range(4):
+            t = j / 4.0
+            c = sp[i].lerp(sp[i + 1], t)
+            r = rad[i] + (rad[i + 1] - rad[i]) * t
+            b.add(nh.ellipsoid(tuple(c), (r * 1.06, r * 0.9, r * 0.96), subdivisions=3), TH)
+    cx, cy, cz = P["chest"]
+    b.add(nh.ellipsoid((0, -0.04 * tl, sit + 0.86), (cx, cy, cz), subdivisions=4), TH)
+    bx, by, bz = P["belly"]
+    b.add(nh.ellipsoid((0, 0.10 * tl, sit + 0.54), (bx, by, bz), subdivisions=4), TH)
+    rx, ry, rzz = P["rump"]
+    b.add(nh.ellipsoid((0, 0.34 * tl, sit - 0.01), (rx * 1.15, ry * 1.25, rzz * 0.85), subdivisions=4), TH)
+    hp = P["hump"]
+    if hp > 0:   # trapezius: a slope of muscle from the shoulders up into the back of the head
+        b.add(nh.ellipsoid((0, -0.14 * tl, sit + 1.12 + 0.03 * hp), (0.20, 0.17, 0.10 + 0.05 * hp), subdivisions=3), TH)
+    ax = P["arm_x"]
+    ar = P["arm_r"]
+    for sx in (-1, 1):
+        sh = Vector((sx * ax, -0.07 * tl, sit + 0.96))
+        b.add(nh.ellipsoid(tuple(sh + Vector((-sx * 0.01, 0, 0.02))), (ar * 1.05, ar * 1.25, ar * 1.2), subdivisions=3), TH)  # deltoid
+        el = Vector((sx * (ax + 0.03), 0.00 * tl, sit + 0.56))
+        wr = Vector((sx * (ax - 0.02), 0.08 * tl, sit + 0.26))   # knuckles resting near the knee / in the lap
+        b.add(nh.tube([tuple(sh), tuple(sh.lerp(el, 0.5)), tuple(el)], [ar, ar * 0.95, ar * 0.78], sides=14), TH)
+        b.add(nh.tube([tuple(el), tuple(el.lerp(wr, 0.4)), tuple(wr)], [ar * 0.80, ar * 0.86, ar * 0.58], sides=14), TH)
+        b.add(nh.ellipsoid(tuple(el.lerp(wr, 0.35) + Vector((sx * 0.006, 0.006, 0))), (ar * 0.95, ar * 1.0, ar * 1.6), subdivisions=3), TH)
+        (palm_hand if P.get("hand_style") == "palm" else hand)(b, wr, sx, P)
+        # legs: haunch on the ground, thigh out, knee pulled up high in front, shin down to a flat
+        # foot in front of the pelvis (a squatting / cross-legged sit)
+        lr = P["leg_r"]
+        hipj = Vector((sx * 0.18, 0.22 * tl, sit + 0.10))
+        kn = Vector((sx * 0.25, -0.06 * tl, sit + 0.40))
+        an = Vector((sx * 0.21, -0.17 * tl, 0.075 * P["hand"]))
+        b.add(nh.ellipsoid(tuple(hipj.lerp(kn, 0.4)), (lr * 1.3, lr * 1.7, lr * 1.4), subdivisions=3), TH)   # thigh
+        b.add(nh.tube([tuple(hipj), tuple(hipj.lerp(kn, 0.5)), tuple(kn)], [lr * 1.15, lr * 1.05, lr * 0.82], sides=14), TH)
+        b.add(nh.tube([tuple(kn), tuple(kn.lerp(an, 0.4) + Vector((0, 0.0, -0.02))), tuple(an)],
+                      [lr * 0.80, lr * 0.70, lr * 0.5], sides=14), TH)
+        foot(b, an, sx, P)
+    neck_to = Vector((0, -0.12 * tl, sit + 1.10))
+    return neck_to
+
+
 # ---------------------------------------------------------------- surface
 
 def shag(bm, P, hairy):
@@ -416,14 +473,18 @@ def paint(bm, P, hc, region):
 def build_ape(name, P):
     P = {**GORILLA, **P}
     b = nh.MeshBuilder()
-    neck_to = body_parts(b, P)
-    hc = Vector((0, -0.60, 0.93 - P["head_drop"]))
+    neck_to = (body_parts_rest if P.get("rest") else body_parts)(b, P)
+    # hc relative to neck_to (walking: neck_to is always (0,-0.38,0.95), so this is the same
+    # (0,-0.60,0.93-head_drop) as before); REST's neck_to sits higher and further back, carrying
+    # the head with it with no separate adjustment needed.
+    hc = neck_to + Vector((0, -0.22, -0.02 - P["head_drop"]))
     for x in P.get("extra_parts", lambda P: [])(P):
         b.add(*x)
     # neck: short and thick, the head slung low in front of the shoulders
     b.add(nh.tube([tuple(neck_to + Vector((0, 0.06, 0.0))), tuple(neck_to.lerp(hc, 0.6))], [0.17, 0.13], sides=16), TH)
     if P["chest_bare"] > 0:   # bare upper chest of adult males: a skin-tagged plate under the hair
-        b.add(nh.ellipsoid((0, -0.40, 0.74), (0.17, 0.06, 0.12), subdivisions=3), (0.5 - 0.5 * P["chest_bare"], 0.5 + 0.5 * P["chest_bare"], 0))
+        chest_c = (0, -0.04 * P["torso_len"], neck_to.z - 0.24) if P.get("rest") else (0, -0.40, 0.74)
+        b.add(nh.ellipsoid(chest_c, (0.17, 0.06, 0.12), subdivisions=3), (0.5 - 0.5 * P["chest_bare"], 0.5 + 0.5 * P["chest_bare"], 0))
     fused = b.fuse(voxel=P.get("voxel", 0.014), smooth=8, smooth_factor=0.5, max_tris=P["max_tris"])
     fused.normal_update()
     head, hm = build_head(P, hc, neck_to)
@@ -485,9 +546,13 @@ def build_ape(name, P):
 
 def run_ape(name, female=None, **params):
     """Builds and exports <name>, or with --female (and a `female` dict of overrides) the
-    species' female model <name>Female (species.json femaleModel)."""
+    species' female model <name>Female (species.json femaleModel); with --rest, the seated rest
+    pose <name>Rest.fbx / <name>FemaleRest.fbx (species.json restModel / femaleRestModel; see
+    body_parts_rest, an opt-in alternative to body_parts in build_ape)."""
     if female is not None and "--female" in sys.argv:
         name, params = name + "Female", {**params, **female}
+    if "--rest" in sys.argv:
+        name, params = name + "Rest", {**params, "rest": True}
     nh.run(lambda: build_ape(name, params), name, ground=(0.40, 0.48, 0.28),
            views=((35, 20), (-90, 8), (10, 10), (20, 60)))
 
