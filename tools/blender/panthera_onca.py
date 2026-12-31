@@ -17,10 +17,19 @@ Crisp details on top: yellow-amber eyes with round pupils, pink-brown nose
 leather, whiskers and claws.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/panthera_onca.py -- [--render out.png]
+--rest: the resting pose (JaguarRest.fbx, species.json restModel; not leg-animated) - lying
+prone, sphinx-style, the same opt-in treatment as lion.py's --rest: torso and head are built
+exactly as for the walker and then lowered as a rigid group (DROP); legs and tail are new,
+pose-specific anatomy built directly in the final (lowered) frame. Because the coat pattern
+(paint(), spot_decals()) is read from vertex position, every anatomical position check is routed
+through _pa() so it still lands on the right landmark after the lowering; the few checks that
+are about genuine ground proximity (paw/claw placement, the fur-free strip at the soles) are left
+uncompensated on purpose.
 
-Output: Assets/Resources/Models/Species/Jaguar.fbx
+Usage:
+  blender --background --python tools/blender/panthera_onca.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/Jaguar.fbx (JaguarRest.fbx)
 """
 
 import math
@@ -31,8 +40,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
-from mathutils import Vector, noise  # noqa: E402
+from mathutils import Matrix, Vector, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
+
+REST = "--rest" in sys.argv       # lying prone (JaguarRest.fbx), opt-in: default behaviour is unchanged
+DROP = 0.33  # how far the torso/head are lowered for REST (chest and belly to the ground)
+
+
+def _pa(p):
+    """p, moved back into the standing (walker) frame that paint()'s and spot_decals()'s position
+    checks were written for. REST lowers the torso/head (and, with them, the fused body/head
+    meshes those functions read) by DROP as a rigid group; legs and tail are rebuilt fresh in the
+    final frame so they don't need this."""
+    return Vector((p.x, p.y, p.z + DROP)) if REST else p
 
 COAT = (0.76, 0.49, 0.15)        # golden yellow
 COAT_DEEP = (0.64, 0.36, 0.09)   # richer orange inside rosettes and along the back
@@ -94,6 +114,45 @@ def paw(b, center, r):
         CLAW_TIPS.append((Vector((tx, ty, 0.03)) + d * 0.036, d))
 
 
+def front_leg_rest(b, x):
+    """Folded forward, sphinx-style: upper arm folded down from the (lowered) shoulder, the
+    forearm lying forward along the ground, the paw resting flat ahead of the chest."""
+    top = (x * 0.85, -0.32, 0.77 - DROP)
+    b.add(nh.tube([top, (x * 1.05, -0.38, 0.40)], [0.08, 0.085], sides=12, scale_xy=(0.55, 1.0)), COAT)  # shoulder blade
+    b.add(nh.ellipsoid((x * 1.10, -0.38, 0.33), (0.10, 0.11, 0.12)), COAT)                  # triceps
+    elbow = Vector((x * 1.04, -0.40, 0.16))
+    b.add(nh.tube([(x * 1.06, -0.39, 0.37), tuple(elbow)], [0.11, 0.085], sides=12), COAT)  # upper arm, folded down
+    wrist = Vector((x, -0.75, 0.075))
+    b.add(nh.tube([tuple(elbow), (x, -0.56, 0.085), tuple(wrist)], [0.085, 0.072, 0.058],
+                  sides=12), COAT)                                                          # forearm, forward along the ground
+    b.add(nh.ellipsoid((x * 1.02, -0.50, 0.11), (0.075, 0.09, 0.06)), COAT)                 # forearm muscle
+    paw(b, wrist + Vector((0, -0.035, 0)), 0.098)
+
+
+def hind_leg_rest(b, x):
+    """Tucked under/beside the lowered haunch: a big rounded haunch bridges into the torso's
+    croup, the lower leg folding forward under the belly instead of trailing back."""
+    haunch = Vector((x * 0.92, 0.44, 0.20))
+    b.add(nh.ellipsoid(tuple(haunch), (0.14, 0.22, 0.20)), COAT)
+    thigh = Vector((x * 1.05, 0.32, 0.12))
+    b.add(nh.ellipsoid(tuple(thigh), (0.11, 0.13, 0.11)), COAT)
+    knee = Vector((x * 1.08, 0.26, 0.08))
+    hock = Vector((x * 1.10, 0.12, 0.07))
+    b.add(nh.tube([tuple(thigh), tuple(knee)], [0.09, 0.065], sides=12), COAT)              # gaskin, folded down
+    b.add(nh.ellipsoid(tuple(knee.lerp(hock, 0.4)), (0.06, 0.08, 0.055)), COAT)             # calf, tucked forward
+    b.add(nh.tube([tuple(knee), tuple(hock)], [0.058, 0.047], sides=10), COAT)              # metatarsus, under the belly
+    paw(b, hock + Vector((0, -0.02, 0)), 0.085)
+
+
+def tail_rest(b):
+    """Trailing straight back along the ground - the same root and curve direction as tail() so
+    it blends with the torso's croup the same way, but shallower (the body is already down near
+    the ground). Pre-DROP coordinates: built into the group lowered with the torso."""
+    pts = [(0, 0.54, 0.62), (0, 0.70, 0.56), (0.02, 0.85, 0.48), (0.04, 0.95, 0.43), (0.05, 1.00, 0.40)]
+    b.add(nh.tube(pts, [0.062, 0.05, 0.043, 0.039, 0.036], sides=12), COAT)
+    b.add(nh.ellipsoid(pts[-1], (0.036, 0.036, 0.04)), COAT)
+
+
 def torso(b):
     b.add(nh.ellipsoid((0, -0.22, 0.55), (0.235, 0.36, 0.26), subdivisions=4), COAT)   # deep barrel chest
     b.add(nh.ellipsoid((0, 0.12, 0.55), (0.20, 0.32, 0.20), subdivisions=4), COAT)    # loin
@@ -134,12 +193,17 @@ def tail(b):
     b.add(nh.ellipsoid((0.115, 0.925, 0.11), (0.036, 0.036, 0.04)), COAT)
 
 
-TAIL_PTS = [Vector(p) for p in ((0, 0.54, 0.62), (0, 0.70, 0.57), (0.02, 0.84, 0.44), (0.05, 0.92, 0.30),
-                                (0.08, 0.95, 0.19), (0.11, 0.93, 0.12))]
+TAIL_PTS_WALK = [Vector(p) for p in ((0, 0.54, 0.62), (0, 0.70, 0.57), (0.02, 0.84, 0.44), (0.05, 0.92, 0.30),
+                                     (0.08, 0.95, 0.19), (0.11, 0.93, 0.12))]
+# tail_rest()'s points, in the same standing-frame convention _pa() recovers (pre-DROP)
+TAIL_PTS_REST = [Vector(p) for p in ((0, 0.54, 0.62), (0, 0.70, 0.56), (0.02, 0.85, 0.48),
+                                     (0.04, 0.95, 0.43), (0.05, 1.00, 0.40))]
 
 
 def tail_param(p):
-    """(distance from the tail axis, 0..1 position along it) for the nearest tail segment."""
+    """(distance from the tail axis, 0..1 position along it) for the nearest tail segment.
+    p: in the standing frame (REST callers pass _pa(p))."""
+    TAIL_PTS = TAIL_PTS_REST if REST else TAIL_PTS_WALK
     best, best_t, acc = 1e9, 0.0, 0.0
     lens = [(b - a).length for a, b in zip(TAIL_PTS, TAIL_PTS[1:])]
     total = sum(lens)
@@ -191,14 +255,23 @@ def solid_spots(p, freq, size, seed):
 
 
 def paint(co, n):
+    """p: raw (final-frame) position, used for anything measured against real ground height or
+    against EYES/CLAW_TIPS (themselves found in the final frame). pa: the standing (walker) frame
+    position _pa() recovers, used for every anatomical landmark this was originally tuned against
+    (is_head, chest/throat/back height, head features, leg height) - for REST the torso/head (and
+    so the fused body/head meshes these read) were lowered by DROP as a rigid group, so pa lands
+    on the same landmark the un-lowered walker would; legs and the tail are rebuilt fresh in the
+    final frame, so their one position check (leg, the inner-thigh highlight, the paw-height
+    checks) is deliberately left on raw p instead."""
     p = co
+    pa = _pa(co)
     # regions
-    is_head = nh.smoothstep(-0.66, -0.74, p.y) * nh.smoothstep(0.58, 0.64, p.z)
-    tail_d, tail_t = tail_param(p)
-    is_tail = 1.0 if (tail_d < 0.075 and p.y > 0.6) else 0.0
+    is_head = nh.smoothstep(-0.66, -0.74, pa.y) * nh.smoothstep(0.58, 0.64, pa.z)
+    tail_d, tail_t = tail_param(pa)
+    is_tail = 1.0 if (tail_d < 0.075 and pa.y > 0.6) else 0.0
     leg = nh.smoothstep(0.36, 0.26, p.z) if is_tail == 0 else 0.0
-    under = nh.smoothstep(-0.25, -0.7, n.z) * nh.smoothstep(0.5, 0.42, p.z)
-    throat = nh.smoothstep(-0.1, -0.55, n.z) * nh.smoothstep(-0.5, -0.6, p.y) * nh.smoothstep(0.78, 0.68, p.z)
+    under = nh.smoothstep(-0.25, -0.7, n.z) * nh.smoothstep(0.5, 0.42, pa.z)
+    throat = nh.smoothstep(-0.1, -0.55, n.z) * nh.smoothstep(-0.5, -0.6, pa.y) * nh.smoothstep(0.78, 0.68, pa.z)
     inner = 0.0
     if p.z < 0.5:
         # inner faces of the legs (facing the body's midline)
@@ -206,7 +279,7 @@ def paint(co, n):
 
     # base: golden, richer along the back, paler toward the belly
     c = nh.lerp(COAT_SIDE, COAT, nh.smoothstep(-0.3, 0.3, n.z))
-    c = nh.lerp(c, COAT_DEEP, 0.55 * nh.smoothstep(0.6, 0.95, n.z) * nh.smoothstep(0.55, 0.7, p.z))
+    c = nh.lerp(c, COAT_DEEP, 0.55 * nh.smoothstep(0.6, 0.95, n.z) * nh.smoothstep(0.55, 0.7, pa.z))
     c = nh.lerp(c, COAT_DEEP, 0.12 * max(0.0, noise.noise(p * 7.0)))
     white = min(1.0, under + throat + inner * 0.8)
     if p.z < 0.11:   # paws stay golden underneath
@@ -223,12 +296,13 @@ def paint(co, n):
         c = nh.lerp(c, SPOT, dark)
     elif is_head > 0.5:
         # small solid spots, densest on the crown and cheeks; clear muzzle and chin
-        muzzle = nh.smoothstep(-0.995, -1.03, p.y) * nh.smoothstep(0.715, 0.695, p.z) * nh.smoothstep(0.015, 0.04, abs(p.x))
-        chin = nh.smoothstep(0.685, 0.655, p.z) * nh.smoothstep(-0.9, -0.95, p.y)
+        muzzle = nh.smoothstep(-0.995, -1.03, pa.y) * nh.smoothstep(0.715, 0.695, pa.z) * nh.smoothstep(0.015, 0.04, abs(p.x))
+        chin = nh.smoothstep(0.685, 0.655, pa.z) * nh.smoothstep(-0.9, -0.95, pa.y)
         c = nh.lerp(c, WHITE, max(muzzle, chin) * 0.9)
         spot = solid_spots(p, 30.0, 0.32, 1.0) * (1.0 - max(muzzle, chin)) * MARKS[0]
         c = nh.lerp(c, SPOT, spot)
-        # dark eye-liner with pale fur just below each eye
+        # dark eye-liner with pale fur just below each eye (EYES is found in the final frame, so
+        # this compares against raw p, not pa)
         for e in EYES:
             q = p - e
             r = Vector((q.x, q.y, q.z * 1.35)).length
@@ -236,11 +310,11 @@ def paint(co, n):
                 c = nh.lerp(c, nh.lerp(WHITE, COAT, 0.4), nh.smoothstep(-0.01, -0.03, q.z) * (1 - nh.smoothstep(0.035, 0.05, r)))
                 c = nh.lerp(c, SPOT, 1.0 - nh.smoothstep(0.026, 0.032, r))
         # black lip line under the whisker pads
-        if p.y < -0.92 and 0.662 < p.z < 0.674 and 0.022 < abs(p.x) < 0.09:
+        if pa.y < -0.92 and 0.662 < pa.z < 0.674 and 0.022 < abs(p.x) < 0.09:
             c = nh.lerp(c, LIP, 0.85)   # mouth line along the sides (r0's full-width band read as a grin)
         # ear backs black with a pale central spot
-        if p.z > 0.91 and abs(p.x) > 0.07 and n.y > 0.1:
-            e = Vector((abs(p.x) - 0.122, p.y + 0.72, p.z - 0.96)).length
+        if pa.z > 0.91 and abs(p.x) > 0.07 and n.y > 0.1:
+            e = Vector((abs(p.x) - 0.122, pa.y + 0.72, pa.z - 0.96)).length
             c = SPOT if e > 0.02 else nh.lerp(WHITE, COAT, 0.3)
     elif MARKS[0]:
         if leg > 0.5 or white > 0.5:
@@ -250,7 +324,7 @@ def paint(co, n):
             c = nh.lerp(c, SPOT, spot)
         else:
             # rosettes on the body, smaller on the neck and shoulders; a line of spots down the spine
-            freq = 10.5 if p.y > -0.45 else 13.0
+            freq = 10.5 if pa.y > -0.45 else 13.0
             dark, inside = rosette(p, freq, 3.0)
             c = nh.lerp(c, COAT_DEEP, 0.75 * inside)
             c = nh.lerp(c, SPOT, dark)
@@ -283,12 +357,13 @@ def find_eyes(surf):
     EYES.clear()
     EYE_NORMALS.clear()
     for s in (-1, 1):
-        p, n = surf.hit((s * 0.06, -0.7, 0.818), (s * 0.1, -1, 0))
+        p, n = surf.hit((s * 0.06, -0.7, 0.818 - DROP if REST else 0.818), (s * 0.1, -1, 0))
         EYES.append(p)
         EYE_NORMALS.append(n)
 
 
 def on_head(p):
+    """p: the standing-frame position (callers on REST geometry pass _pa(p))."""
     return p.y < -0.68 and p.z > 0.6
 
 
@@ -318,11 +393,12 @@ def details(mb, surf):
         # whiskers fanning out from the pads
         for k in range(4):
             a = math.radians(-16 + k * 10)
-            start, n = surf.hit((s * 0.07, -0.85, 0.69 + k * 0.011), (0, -1, 0))
+            z = (0.69 + k * 0.011) - (DROP if REST else 0.0)
+            start, n = surf.hit((s * 0.07, -0.85, z), (0, -1, 0))
             end = start + Vector((s * math.cos(a) * 0.17, 0.06, math.sin(a) * 0.05))
             mb.add(nh.tube([tuple(start - n * 0.004), tuple(end)], [0.0025, 0.0], sides=3), WHISKER)
     # nose leather: broad and flat on the end of the muzzle
-    p, n = surf.hit((0, -1.30, 0.772), (0, 1, 0))
+    p, n = surf.hit((0, -1.30, 0.772 - DROP if REST else 0.772), (0, 1, 0))
     mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.004, 0))), (0.030, 0.012, 0.018), subdivisions=2,
                         deform=lambda v: 1.0 - 0.35 * max(0.0, -v.z)), NOSE)
     # claws peeking out of the toe fur
@@ -366,16 +442,17 @@ def spot_decals(bm, surf, seed=3):
     MARKS[0] = False
     for v in verts:
         p, n = v.co.copy(), v.normal.copy()
-        if p.z < 0.10 or on_head(p) or p.y < -0.62:
+        pa = _pa(p)
+        if p.z < 0.10 or on_head(pa) or pa.y < -0.62:
             continue
-        td, tt = tail_param(p)
-        tail = td < 0.075 and p.y > 0.6
+        td, tt = tail_param(pa)
+        tail = td < 0.075 and pa.y > 0.6
         if tail and tt > 0.5:
             continue
         c = paint(p, n)
         white = sum(c) / 3.0 > 0.78
         leg = p.z < 0.32 and not tail
-        neck = p.y < -0.42 and p.z > 0.55
+        neck = pa.y < -0.42 and pa.z > 0.55
         if white:
             kind, sp = "blotch", 0.10
         elif leg or tail or neck:
@@ -437,7 +514,7 @@ def head_spot_decals(bm, surf, out, seed=8):
     MARKS[0] = False
     for v in verts:
         p, n = v.co.copy(), v.normal.copy()
-        if (p.z > 0.905 and abs(p.x) > 0.075) or p.y < -1.0 or n.z < -0.5:   # skip the ears
+        if (_pa(p).z > 0.905 and abs(p.x) > 0.075) or p.y < -1.0 or n.z < -0.5:   # skip the ears
             continue
         if any((p - e).length < 0.045 for e in EYES):
             continue
@@ -458,17 +535,33 @@ def head_spot_decals(bm, surf, out, seed=8):
 def build():
     CLAW_TIPS.clear()
     b = nh.MeshBuilder()
-    torso(b)
-    # walking: left-front and right-hind forward
-    front_leg(b, -0.15, -0.12)
-    front_leg(b, 0.15, 0.10)
-    hind_leg(b, -0.16, 0.08)
-    hind_leg(b, 0.16, -0.10)
-    tail(b)
+    # torso (and, for REST, the tail) is built exactly as for the walker, then - for REST -
+    # lowered as a rigid group to bring the chest and belly down to the ground; paint()'s
+    # thresholds still apply to it via _pa(). Legs are new, pose-specific anatomy, built directly
+    # in the final (lowered) frame, same as the lion.py --rest treatment.
+    tb = nh.MeshBuilder()
+    torso(tb)
+    (tail_rest if REST else tail)(tb)
+    if REST:
+        nh.transform(tb.bm, Matrix.Translation((0, 0, -DROP)))
+    b.add(tb.bm)
+    if REST:
+        front_leg_rest(b, -0.15)
+        front_leg_rest(b, 0.15)
+        hind_leg_rest(b, -0.16)
+        hind_leg_rest(b, 0.16)
+    else:
+        # walking: left-front and right-hind forward
+        front_leg(b, -0.15, -0.12)
+        front_leg(b, 0.15, 0.10)
+        hind_leg(b, -0.16, 0.08)
+        hind_leg(b, 0.16, -0.10)
     fused = b.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5)
     bh = nh.MeshBuilder()
     head(bh)
     ears(bh)
+    if REST:
+        nh.transform(bh.bm, Matrix.Translation((0, 0, -DROP)))
     fhead = bh.fuse(voxel=HEAD_VOXEL, smooth=4, smooth_factor=0.5)
     for m in (fused, fhead):
         m.normal_update()
@@ -494,7 +587,7 @@ def build():
         for d in parts:
             mb.add(d, col)
     details(mb, hsurf)
-    obj = mb.to_object("Jaguar")
+    obj = mb.to_object("JaguarRest" if REST else "Jaguar")
     nh.ground_to_zero(obj)
     return obj
 
@@ -513,8 +606,9 @@ def closeup(path, target, dist, az, el, lens=60):
 
 
 if __name__ == "__main__":
-    nh.run(build, "Jaguar", ground=(0.32, 0.40, 0.22), views=((35, 25), (-90, 8), (20, 65)))
+    nh.run(build, "JaguarRest" if REST else "Jaguar", ground=(0.32, 0.40, 0.22), views=((35, 25), (-90, 8), (20, 65)))
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])
-        closeup(out.with_name(out.stem + "_head.png"), (0, -0.85, 0.78), 0.9, 35, 15)
+        head_target = (0, -0.85, 0.78 - DROP if REST else 0.78)
+        closeup(out.with_name(out.stem + "_head.png"), head_target, 0.9, 35, 15)

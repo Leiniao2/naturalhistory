@@ -15,10 +15,21 @@ deep, flanged chin. The head is remeshed finer than the body.
 Coat: tawny with leopard-like solid spots on the flanks and legs (inferred, as in most restorations).
 Uses nh_sabretooth.py for the paws, sabres, surface helpers and colours. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/megantereon_cultridens.py -- [--render out.png]
+--rest: the resting pose (MegantereonCultridensRest.fbx, species.json restModel); not leg-
+animated. This script has its own anatomy (Lay stands in for nh_sabretooth.Layout, with a fixed
+HEAD_O rather than a withers/croup-derived origin), so - like lion.py / panthera_onca.py - it
+takes the rigid-group-lower treatment rather than nh_sabretooth.py's self-consistent rest_spec:
+body()/head()/tail_rest() are built exactly as for the walker, then lowered together (DROP) so
+the neck and head move down as one piece and stay seamlessly joined; legs are new, pose-specific
+anatomy built directly in the final (lowered) frame. Position lookups split two ways: Painter
+compares a vertex's *_pa()-recovered* standing-frame position against the unshifted head origin
+(the walker's own convention); find_eyes/sabre/details instead place *new* geometry against the
+already-lowered mesh, so they read from a second, drop-shifted Lay (Lay(s, drop=DROP)).
 
-Output: Assets/Resources/Models/Species/MegantereonCultridens.fbx
+Usage:
+  blender --background --python tools/blender/megantereon_cultridens.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/MegantereonCultridens.fbx (MegantereonCultridensRest.fbx)
 """
 
 import math
@@ -53,13 +64,29 @@ FACE_KEEP = 0.45
 EYE = (0.72, 0.53, 0.24)   # amber-hazel, as in the big cats
 NOSE_LEATHER = (0.50, 0.34, 0.31)   # pinkish-brown, as in the jaguar
 
+REST = "--rest" in sys.argv       # lying prone (MegantereonCultridensRest.fbx), opt-in: default behaviour is unchanged
+DROP = 0.20  # how far the torso/head/tail are lowered for REST (chest and belly to the ground);
+             # less than lion.py/panthera_onca.py's ~0.33-0.35 since this body is already low-slung
+             # (the walker's own brisket sits at only z = 0.29)
+
+
+def _pa(p):
+    """p, moved back into the standing (walker) frame that Painter's position checks (its own
+    and the inherited st.Painter's) were written for. REST lowers the torso/head/tail by DROP as
+    a rigid group, so this recovers the same landmark the un-lowered walker would have there."""
+    return Vector((p.x, p.y, p.z + DROP)) if REST else p
+
 
 class Lay:
-    """Stands in for nh_sabretooth.Layout (head_origin, h(), s)."""
+    """Stands in for nh_sabretooth.Layout (head_origin, h(), s). drop: how far below HEAD_O this
+    instance's head_origin sits - 0 (default) for building the walker (or REST's pre-lower
+    group, which includes head() - it is lowered along with the torso afterward), DROP for
+    find_eyes/sabre/details, which place new geometry straight into REST's already-lowered
+    final frame and so need the already-shifted origin."""
 
-    def __init__(self, s):
+    def __init__(self, s, drop=0.0):
         self.s = s
-        self.head_origin = HEAD_O
+        self.head_origin = HEAD_O - Vector((0, 0, drop))
 
     def h(self, x, y, z):
         return tuple(self.head_origin + Vector((x, y, z)) * self.s.head)
@@ -206,6 +233,48 @@ def tail(b, s):
     return [Vector(p) for p in pts]
 
 
+def tail_rest(b, s):
+    """tail()'s own curve, flattened (z offsets x 0.4): trailing back along the ground behind the
+    croup instead of curving down to it from above. Pre-DROP coordinates - built into the group
+    that gets lowered with the torso."""
+    root = Vector((0, 0.43, 0.58))
+    pts = [tuple(root + Vector((p[0], p[1], p[2] * 0.4))) for p in s.tail]
+    b.add(nh.tube(pts, list(s.tail_r), sides=12), s.coat)
+    b.add(nh.ellipsoid(pts[-1], (s.tail_r[-1],) * 3), s.coat)
+    return [Vector(p) for p in pts]
+
+
+def front_leg_rest(b, s, x):
+    """Folded forward, sphinx-style: the heavy upper arm folds down from the (lowered) shoulder,
+    the thick forearm lies forward along the ground, the broad paw rests flat ahead of the chest.
+    Final-frame (post-DROP) coordinates throughout - these are new anatomy, not translated."""
+    c = s.coat
+    shoulder = Vector((x * 0.85, -0.44, 0.37))
+    b.add(nh.ellipsoid(tuple(shoulder), (0.09, 0.15, 0.13)), c)                            # shoulder mass
+    elbow = Vector((x * 1.0, -0.47, 0.17))
+    b.add(nh.tube([tuple(shoulder), tuple(elbow)], [0.095, 0.08], sides=16, scale_xy=(0.7, 1.0)), c)  # upper arm, folded down
+    b.add(nh.ellipsoid(tuple(elbow), (0.085, 0.10, 0.095)), c)                             # elbow / triceps
+    wrist = Vector((x * 0.95, -0.80, 0.075))
+    mid = (elbow + wrist) * 0.5 + Vector((0, 0, 0.02))
+    b.add(nh.tube([tuple(elbow), tuple(mid), tuple(wrist)], [0.075, 0.062, 0.048], sides=14), c)  # forearm, forward along the ground
+    b.add(nh.ellipsoid(tuple(mid), (0.062, 0.08, 0.05)), c)                                # forearm muscle
+    st.paw(b, Lay(s), Vector((wrist.x, wrist.y - 0.04, 0)), 0.068)
+
+
+def hind_leg_rest(b, s, x):
+    """Tucked under/beside the lowered haunch: the broad thigh bridges into the torso's croup,
+    the gaskin and high hock folding forward under the belly instead of trailing back."""
+    c = s.coat
+    haunch = Vector((x * 0.92, 0.30, 0.32))
+    b.add(nh.ellipsoid(tuple(haunch), (0.125, 0.19, 0.16)), c)
+    knee = Vector((x * 1.05, 0.14, 0.15))
+    b.add(nh.tube([tuple(haunch), tuple(knee)], [0.11, 0.07], sides=14, scale_xy=(0.65, 1.0)), c)   # thigh, folded down
+    hock = Vector((x * 1.08, -0.02, 0.075))
+    b.add(nh.tube([tuple(knee), tuple(hock)], [0.062, 0.045], sides=12), c)                # gaskin, folded forward
+    b.add(nh.ellipsoid(tuple(knee.lerp(hock, 0.4)), (0.055, 0.07, 0.045)), c)              # calf
+    st.paw(b, Lay(s), Vector((hock.x, hock.y - 0.03, 0)), 0.06)
+
+
 # ---------------------------------------------------------------- paint
 
 class Painter(st.Painter):
@@ -215,10 +284,11 @@ class Painter(st.Painter):
 
     def __call__(self, co, n):
         s, p = self.s, co
-        q = (p - self.ho) / self.hs
+        pa = _pa(p)   # standing-frame position (REST lowers the torso/head by DROP as a rigid group)
+        q = (pa - self.ho) / self.hs
         if not (q.y < 0.17 and q.z > -0.30 and abs(q.x) < 0.25):
-            c = super().__call__(co, n)
-            td, _tt = self.tail_param(p)
+            c = super().__call__(pa, n)
+            td, _tt = self.tail_param(pa)
             if p.z > 0.1 and td > max(s.tail_r) * 1.3:   # small solid leopard-like spots (inferred)
                 c = nh.lerp(c, s.spot, 0.8 * st.spots(p, 22.0, 0.36) * nh.smoothstep(-0.6, 0.0, n.z))
             return c
@@ -354,16 +424,32 @@ def _fuse_fine(builder, weight, voxel, coarse, smooth, smooth_factor, max_tris):
 
 def build(s):
     s._claws.clear()
-    L = Lay(s)
+    L = Lay(s)   # unshifted (standing-frame): Painter's pa-compensation reads against this
+    # torso, head and tail are built exactly as for the walker (head() uses its own unshifted
+    # Lay(s), same as L here) and then - for REST - lowered as one rigid group, so the neck stays
+    # joined to the head exactly as built; legs are new, pose-specific anatomy, built directly in
+    # the final (lowered) frame.
+    tb = nh.MeshBuilder()
+    body(tb, s)
+    head(tb, s)
+    tail_pts = (tail_rest if REST else tail)(tb, s)
+    if REST:
+        nh.transform(tb.bm, Matrix.Translation((0, 0, -DROP)))
     b = nh.MeshBuilder()
-    body(b, s)
-    front_leg(b, s, -0.125, -0.11)     # walking: left fore and right hind forward
-    front_leg(b, s, 0.125, 0.09)
-    hind_leg(b, s, -0.115, 0.08)
-    hind_leg(b, s, 0.115, -0.10)
-    head(b, s)
-    tail_pts = tail(b, s)
-    fc = HEAD_O + Vector((0, -0.09, -0.04)) * s.head
+    b.add(tb.bm)
+    if REST:
+        front_leg_rest(b, s, -0.125)
+        front_leg_rest(b, s, 0.125)
+        hind_leg_rest(b, s, -0.115)
+        hind_leg_rest(b, s, 0.115)
+    else:
+        front_leg(b, s, -0.125, -0.11)     # walking: left fore and right hind forward
+        front_leg(b, s, 0.125, 0.09)
+        hind_leg(b, s, -0.115, 0.08)
+        hind_leg(b, s, 0.115, -0.10)
+    L2 = Lay(s, DROP if REST else 0.0)   # already-lowered: find_eyes/sabre/details place new
+                                         # geometry straight into REST's final frame
+    fc = L2.head_origin + Vector((0, -0.09, -0.04)) * s.head
     r0, r1 = 0.26 * s.head, 0.36 * s.head
     fused = _fuse_fine(b, lambda co: 1.0 - nh.smoothstep(r0, r1, (co - fc).length), FACE_VOXEL, BODY_VOXEL, 4, 0.5,
                        s.max_tris)
@@ -372,11 +458,11 @@ def build(s):
         v.co += v.normal * st.fur_displace(v.co)
     fused.normal_update()
     surf = st.Surface(fused)
-    eyes, normals = find_eyes(L, surf)
+    eyes, normals = find_eyes(L2, surf)
     belly, _n = surf.hit((0, -0.1, 0.0), (0, 0, 1))
     mb = nh.MeshBuilder()
     mb.add(fused, color=Painter(L, tail_pts, eyes))
-    details(mb, L, surf, eyes, normals)
+    details(mb, L2, surf, eyes, normals)
     obj = mb.to_object(s.name)
     nh.ground_to_zero(obj)
     top = max(v.co.z for v in obj.data.vertices)
@@ -385,4 +471,5 @@ def build(s):
 
 
 if __name__ == "__main__":
-    nh.run(lambda: build(SPEC), SPEC.name, ground=(0.48, 0.47, 0.30), views=((35, 25), (-90, 8), (20, 65)))
+    name = SPEC.name + ("Rest" if REST else "")
+    nh.run(lambda: build(SPEC), name, ground=(0.48, 0.47, 0.30), views=((35, 25), (-90, 8), (20, 65)))

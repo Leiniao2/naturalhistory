@@ -129,9 +129,9 @@
   "kind": "animal",
   "model": "AcinonyxPardinensis",
   "verdict": "good",
-  "rounds": 22,
-  "date": "2026-12-28",
-  "note": "Spots rebuilt: blurry vertex-colour squares -> 497 crisp round surface discs (0.037 spacing, r .0095-.0155, sparser on white underside, also on neck); body voxel .0205->.0235 to pay; face already 2; 19936->20456 tris; unverified in-game",
+  "rounds": 27,
+  "date": "2026-12-30",
+  "note": "added restModel (AcinonyxPardinensisRest): no sabre canines (this is a giant cheetah, not a true sabretooth), so the rigid-group-lower pattern (lion.py/panthera_onca.py) with no canine-clearance concern: torso+tail lowered by DROP=0.45 (calibrated to TRUNK's own lowest bottom_z so the deep chest actually reaches the ground - an early pass used too small a DROP and left the body floating on visible leg struts, reading as a running stride); the separately-fused head shell instead builds directly in the final frame by shifting the module-level HEAD_C constant before head()/find_eyes/tear_lines/details/Painter run, so no second translate. New front_leg_rest/hind_leg_rest. 5 rounds (reach and leg-slope tuning to stop it reading as a gallop). PASSES BUT WITH A CAVEAT the user should know: this very long-legged, deep-chested 'greyhound-line' sprinter still reads a bit more 'crouching/alert' than a fully flat sphinx lie given its inherent long-legged anatomy and the primitive-based leg geometry; a future pass could tuck the legs still further. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/acinonyx_pardinensis.md"
  },
  "aclistochara": {
@@ -1983,9 +1983,9 @@
   "kind": "animal",
   "model": "BarbourofelisFricki",
   "verdict": "good",
-  "rounds": 17,
-  "date": "2026-12-28",
-  "note": "re-audit face: rounded nasal bridge (was a 1.45x0.8 box), longer rounded muzzle, lip balls -> continuous upper-lip flaps + whisker pads, flange lobes flattened into plates; body unchanged; 19988 tris. Unverified in-game.",
+  "rounds": 18,
+  "date": "2026-12-30",
+  "note": "added restModel (BarbourofelisFrickiRest): nh_sabretooth.py's new shared --rest pose; the species' own torso/front_leg/head overrides (walk-only) compose with it unchanged, REST falling back to the shared generic front_leg_rest/hind_leg_rest. 1 round: the massive sabres hang clear of the ground and the folded forelegs. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/barbourofelis_fricki.md"
  },
  "barinophyton": {
@@ -5196,9 +5196,9 @@
   "kind": "animal",
   "model": "DinofelisBarlowi",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "finer jaguar-like head from homotherium_latidens install (almond eyes under brow, whisker pads, nose leather, small ears, lips over short flat canines) replaces bead-eye head; sleeker chest, longer body, long tail, bold spots; tris 20368->16578; mapHip 0.34->0.40. Only two restorations as references, coat speculative; unverified in-game",
+  "rounds": 3,
+  "date": "2026-12-30",
+  "note": "added restModel (DinofelisBarlowiRest): free via homotherium_latidens.py's install()/--rest support (no changes needed in this script). 1 round, passed directly. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/dinofelis_barlowi.md"
  },
  "dinohippus_mexicanus": {
@@ -8346,18 +8346,18 @@
   "kind": "animal",
   "model": "HomoSapiens",
   "verdict": "improved",
-  "rounds": 20,
-  "date": "2026-12-28",
-  "note": "face rework: one metaball head from real facial landmarks (brow, cheekbones, projecting nose w/ alae, philtrum, lips + mouth line, jaw angles, chin, cupped ears), eyes in sockets looking ahead with lids, positional hairline/short beard, hair cap fitted to the skull (was a helmet 25% too wide), male short hair; builder patched in-process via hooks; 22020->22400 tris (F 22396). Left: shared body boxy chest/shoulder posts (needs nh_neo_hominin). Unverified in-game.",
+  "rounds": 22,
+  "date": "2026-12-30",
+  "note": "added restModel/femaleRestModel (HomoSapiensRest/FemaleRest, 1024 map, LODs): reuses the Neanderthal's proven nh_neo_hominin sit_knap pose (seated, knapping a flint core + hammerstone) unchanged via --rest flag mirroring homo_neanderthalensis.py; confirms the pose generalizes to any human_body Spec. Body/face unchanged from prior improved verdict (shared body still has boxy chest/shoulder posts). Unverified in-game (Unity Editor open but not touched this session).",
   "dossier": "tools/dossiers/animals/homo_sapiens.md"
  },
  "homotherium_latidens": {
   "kind": "animal",
   "model": "HomotheriumLatidens",
   "verdict": "improved",
-  "rounds": 8,
-  "date": "2026-12-28",
-  "note": "finer lion-like head (long cranium, straight nose line, almond eyes under brow, whisker pads with lips over short sabres, nose leather, small ears) replaces bead-eye bulging-muzzle head; sleeker chest, long neck forward, head raised, slimmer body, short tail; tris 20366->16572; mapHip 0.34->0.42. Body still built from muscle ellipsoids (lumpy shoulders), face front still a bit narrow vs bust; unverified in-game",
+  "rounds": 9,
+  "date": "2026-12-30",
+  "note": "added restModel (HomotheriumLatidensRest): homotherium_latidens.py's _build (which replaces nh_sabretooth.build with a finer-head-remesh pipeline, also used by dinofelis_barlowi.py's install()) now mirrors nh_sabretooth.build's --rest branch: rest_spec(s) for the Layout, generic front_leg_rest/hind_leg_rest/tail_rest/chest_bridge_rest for the legs and tail. 1 round, passed directly (short scimitar canines, no ground-clearance risk). Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/homotherium_latidens.md"
  },
  "honeggeriella": {
@@ -8382,9 +8382,9 @@
   "kind": "animal",
   "model": "HoplophoneusPrimaevus",
   "verdict": "good",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "b27: new species-local head (sloping forehead into nasal bridge, longer muzzle, wider cheeks, nose at tip, smaller eyes, upright ears); 22.3k->19.1k tris",
+  "rounds": 12,
+  "date": "2026-12-30",
+  "note": "added restModel (HoplophoneusPrimaevusRest): nh_sabretooth.py's new shared --rest pose, plus a species-local _shift_face_z() that moves nh_face_post's hardcoded FACE dict (drop/sculpt/eye/nostrils/paint/ears) down by the same net head shift as rest_spec's, since nh_face_post.apply() works in absolute post-build coordinates tuned against the walker. 2 rounds (first pass left the face overlay floating above the lowered head). Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/hoplophoneus_primaevus.md"
  },
  "hormosira": {
@@ -8994,9 +8994,9 @@
   "kind": "animal",
   "model": "Jaguar",
   "verdict": "improved",
-  "rounds": 9,
-  "date": "2026-12-28",
-  "note": "Face rebuilt (own fine head shell; hamster cheeks/whisker balls/white grin band/goggle eyes removed, nose on muzzle tip) and all markings as crisp surface discs (147 broken-ring rosettes with dots, leg/neck spots, belly blotches, crown spots) replacing smeared vertex colour; 25406->21867 tris; face ~1.5; unverified in-game",
+  "rounds": 14,
+  "date": "2026-12-30",
+  "note": "added restModel (JaguarRest; no femaleModel exists to pair): same opt-in --rest treatment as lion.py (standalone script, not a shared builder), with _pa() position compensation threaded through paint()/spot_decals()/on_head()/tail_param() so the rosette/spot coat decal system still reads the right landmarks once the torso/head are lowered. Default (non-REST) Jaguar output verified byte-identical to the shipped model. Noted but did not fix a pre-existing Blender-preview-only lighting artifact on the cheek/whisker-pad crease (present in the current shipped Jaguar's own head close-up render too, just more visible at REST's closer camera framing - out of scope for this pass). Unverified in-game.",
   "dossier": "tools/dossiers/animals/jaguar.md"
  },
  "jamoytius_kerwoodi": {
@@ -9912,9 +9912,9 @@
   "kind": "animal",
   "model": "Lion",
   "verdict": "improved",
-  "rounds": 15,
-  "date": "2026-12-28",
-  "note": "Face de-cartooned vs iNat face photos: longer bridge, nose lowered .047 below eyes, smaller pads (r.058->.046), chin/jaw set back, no open-mouth band, almond eyes, pale only on lips/chin; lioness shares head; 21464 tris; face ~1.5; unverified in-game",
+  "rounds": 19,
+  "date": "2026-12-30",
+  "note": "added restModel/femaleRestModel (LionRest/FemaleRest): new opt-in --rest parameter on lion.py (not a shared builder across species - it is a standalone hero script) lying prone, sphinx-style: torso/head/mane/tail built exactly as the walker then lowered as a rigid group (DROP=0.35, paint() thresholds compensated via pz), new folded front/hind leg anatomy and a straight-back trailing tail. 3 rounds to fix a disconnected haunch and a floating tail; default (non-REST) Lion/LionFemale output verified byte-identical (tris, dims) to the shipped model. Face/body unchanged from prior improved verdict (face ~1.5). Unverified in-game.",
   "dossier": "tools/dossiers/animals/lion.md"
  },
  "liopleurodon_ferox": {
@@ -10317,9 +10317,9 @@
   "kind": "animal",
   "model": "MachairodusAphanistus",
   "verdict": "improved",
-  "rounds": 19,
-  "date": "2026-12-28",
-  "note": "b22: species-local cat body over nh_sabretooth (continuous limbs, rounded elbow/stifle/hock, compact paws r -16%, no withers hump, body smoothing x2.4, flap behind the elbow removed); broader muzzle, amber eyes; 19876->19869 tris.",
+  "rounds": 20,
+  "date": "2026-12-30",
+  "note": "added restModel (MachairodusAphanistusRest): machairodus_aphanistus.py's _build (the finer-head-remesh pipeline also reused by smilodon_gracilis.py/smilodon_populator.py via st.build=mach._build) now mirrors nh_sabretooth.build's --rest branch (rest_spec(s), generic rest legs/tail/chest-bridge rather than its own cat_front_leg/cat_hind_leg, which have no _rest counterpart). 1 round, passed directly. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/machairodus_aphanistus.md"
  },
  "machimosaurus_hugii": {
@@ -10929,9 +10929,9 @@
   "kind": "animal",
   "model": "MegantereonCultridens",
   "verdict": "improved",
-  "rounds": 13,
-  "date": "2026-12-28",
-  "note": "Own anatomy instead of nh_sabretooth blobs: lofted trunk (trunk 1.18->0.98 m-equiv, withers 0.71 sloping to croup 0.65, chest floor 0.41 H), tapered robust forelimbs, high hock, short tail; finer-remeshed jaguar-type head (straight nose line, flush almond amber eyes, wide cheeks, rounded ears), sabres 0.25 head units hanging outside a deep chin flange; spotted coat; mapHip 0.33->0.41. Left: face ~1 (eyes still a little cartoonish, muzzle broad/pale), legs slightly tubular; unverified in-game",
+  "rounds": 14,
+  "date": "2026-12-30",
+  "note": "added restModel (MegantereonCultridensRest): this script has its own anatomy (not nh_sabretooth's Spec/Layout), so --rest follows the lion.py/panthera_onca.py rigid-group-lower pattern instead: body()/head()/tail_rest() built in the standing frame then lowered by DROP (0.30, less than lion/jaguar's ~0.33-0.35 since this body is already low-slung - the walker's own brisket sits at z=0.29), with a second Lay(s, drop) for find_eyes/sabre/details (which place new geometry straight into the final frame) and _pa() recovering the standing frame for Painter's position checks. New front_leg_rest/hind_leg_rest fold the very robust forelimbs. 1 round, passed directly: good clearance between the long sabres and the folded forelegs. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/megantereon_cultridens.md"
  },
  "megaphyton": {
@@ -14475,9 +14475,9 @@
   "kind": "animal",
   "model": "ProailurusLemanensis",
   "verdict": "improved",
-  "rounds": 7,
-  "date": "2026-12-28",
-  "note": "Rebuilt: tapir-snout generic quadruped -> fossa-proportioned cat on nh_sabretooth (long lithe trunk, slender short legs, tail ~0.9 HB), species-script rounded upright ears and 1.4x dark-amber eyes, small canines, faint spots; mapHip 0.38->0.33, invalid prey tag removed; 13.0k->10.4k tris. Eyes bead-like, pale muzzle; unverified in-game.",
+  "rounds": 10,
+  "date": "2026-12-30",
+  "note": "added restModel (ProailurusLemanensisRest): new opt-in rest=True on nh_sabretooth.py's shared Spec/build (not a per-species change) - rest_spec() builds torso/head from a copy of the Spec with withers/croup lowered and head_z raised, so the shared torso()/head()/Painter/find_eyes/sabre() stay self-consistent with no manual position compensation; new generic front_leg_rest/hind_leg_rest/tail_rest and a chest_bridge_rest fill a voxel-fuse gap between the folded forelegs. 3 rounds (first pass had the front paw reaching almost to the head; capped reach to a fraction of the shoulder-to-head distance). Default (non-rest) output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/proailurus_lemanensis.md"
  },
  "proaulopora": {
@@ -14880,9 +14880,9 @@
   "kind": "animal",
   "model": "PseudaelurusQuadridentatus",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "Slimmer puma-like build on nh_sabretooth (withers 0.70, girth 0.78, limbs 0.8, head 0.78), tail ~0.6 HB low w/ upturned tip, canines 0.04, species-script rounded ears + bigger hazel eyes; mapHip 0.35->0.34, invalid prey tag removed; 20.4k->10.6k tris. Face only loosely puma-like (shared builder face); unverified in-game.",
+  "rounds": 3,
+  "date": "2026-12-30",
+  "note": "added restModel (PseudaelurusQuadridentatusRest): nh_sabretooth.py's new shared --rest pose (see proailurus_lemanensis's note for the mechanism); this species needed no script changes beyond the shared builder, since it only overrides head()/details() for ears and eyes, both Layout-relative. 1 round, passed directly. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/pseudaelurus_quadridentatus.md"
  },
  "pseudobiceros_hancockanus": {
@@ -16626,18 +16626,18 @@
   "kind": "animal",
   "model": "SmilodonGracilis",
   "verdict": "improved",
-  "rounds": 18,
-  "date": "2026-12-28",
-  "note": "b22: cat body from machairodus_aphanistus (continuous limbs, rounded joints, compact paws, no flat-capped shoulder flap, smoother trunk), thin lip seam instead of a dark mouth band; mapHip 0.34->0.38; ~20.6k tris.",
+  "rounds": 19,
+  "date": "2026-12-30",
+  "note": "added restModel (SmilodonGracilisRest): free via machairodus_aphanistus.py's st.build=mach._build reuse (its --rest support, see machairodus_aphanistus's note) plus this script's own NECK_FWD Layout override, which composes automatically. 1 round, passed directly: the long sabres hang well clear of the ground and the folded forelegs. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/smilodon_gracilis.md"
  },
  "smilodon_populator": {
   "kind": "animal",
   "model": "SmilodonPopulator",
   "verdict": "improved",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "b22: cat body from machairodus_aphanistus (continuous limbs, rounded joints, compact paws, no shoulder flap, smoother muscular trunk), thin lip seam instead of open-mouth band; mapHip 0.37->0.42; ~20.4k tris.",
+  "rounds": 12,
+  "date": "2026-12-30",
+  "note": "added restModel (SmilodonPopulatorRest): free via machairodus_aphanistus.py's st.build=mach._build reuse (see machairodus_aphanistus's note). 1 round, passed directly: the massive sabres clear the ground and the folded forelegs with a good margin. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/smilodon_populator.md"
  },
  "smilosuchus_gregorii": {
@@ -17841,9 +17841,9 @@
   "kind": "animal",
   "model": "ThylacosmilusAtrox",
   "verdict": "improved",
-  "rounds": 19,
-  "date": "2026-12-28",
-  "note": "b22: less rat-like face - rostrum +23% wider, wider cheeks, broad flat nose pad instead of a ball, ears -25% and lower, bigger eyes set into the orbit, browner coat; 19880 tris.",
+  "rounds": 20,
+  "date": "2026-12-30",
+  "note": "added restModel (ThylacosmilusAtroxRest): nh_sabretooth.py's new shared --rest pose; this species' own Layout/head/torso/front_leg/hind_leg overrides (walk-only) compose with it unchanged, REST falling back to the shared generic front_leg_rest/hind_leg_rest (a digitigrade-cat fold rather than this sparassodont's own plantigrade gait - a reasonable approximation at map scale, noted as a judgment call; a plantigrade-specific _rest pair could be added later the same way front_leg/hind_leg were). 1 round, passed directly: the long curved sabres hang clear of the ground and the folded forelegs. Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/thylacosmilus_atrox.md"
  },
  "tianyulong_confuciusi": {
@@ -18984,9 +18984,9 @@
   "kind": "animal",
   "model": "WakaleoVanderleueri",
   "verdict": "improved",
-  "rounds": 17,
-  "date": "2026-12-28",
-  "note": "b18: dark grey nose, softer pale jaw band; front face still a bit rodent-like (inferred face)",
+  "rounds": 18,
+  "date": "2026-12-30",
+  "note": "added restModel (WakaleoVanderleueriRest): no sabre canines (a thylacoleonid, not a true sabretooth), same rigid-group-lower pattern as acinonyx_pardinensis.py --rest (torso+tail lowered by DROP=0.15, calibrated to TRUNK's own lowest bottom_z; head shell built directly in the final frame via the same HEAD_C-shift trick); new front_leg_rest/hind_leg_rest fold the powerful forelimbs (keeping the big-thumb-claw hand) and near-plantigrade hind feet. 1 round, passed directly (the acinonyx_pardinensis.py pass above had already found the right DROP-calibration and leg-slope approach). Default output verified byte-dimension-identical to the shipped model. Unverified in-game.",
   "dossier": "tools/dossiers/animals/wakaleo_vanderleueri.md"
  },
  "walchia": {

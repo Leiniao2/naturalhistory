@@ -21,10 +21,20 @@ Custom geometry written for this species on top of the shared helpers in nh_sabr
 (Surface, closeup) and nh_model; no shared builder is changed.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/wakaleo_vanderleueri.py -- [--render out.png]
+--rest: the resting pose (WakaleoVanderleueriRest.fbx, species.json restModel); not leg-animated.
+No sabre canines to clear, so this is the plain lion.py/panthera_onca.py sphinx treatment (same
+pattern as acinonyx_pardinensis.py --rest): torso and tail are built exactly as for the walker (in
+a sub-builder) and lowered as a rigid group (DROP, calibrated to the trunk's own lowest point so
+the brisket actually reaches the ground); the separately-fused head shell instead builds directly
+in the final frame, by shifting the module-level HEAD_C constant down by DROP before head() (and
+find_eyes/ear/details/Painter, which all key off HEAD_C) run. Legs are new, pose-specific anatomy
+built directly in the final frame. Painter's trunk-table and tail checks go through _pa(), which
+recovers the pre-DROP standing-frame position of a point in the translated torso.
 
-Output: Assets/Resources/Models/Species/WakaleoVanderleueri.fbx
+Usage:
+  blender --background --python tools/blender/wakaleo_vanderleueri.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/WakaleoVanderleueri.fbx (WakaleoVanderleueriRest.fbx)
 """
 
 import math
@@ -78,6 +88,18 @@ TAIL_ROOT = Vector((0.0, 0.315, 0.328))
 TAIL = [(0, 0.0, 0.0), (0, 0.08, -0.030), (0, 0.15, -0.08), (0, 0.20, -0.14), (0, 0.24, -0.20),
         (0, 0.28, -0.25), (0, 0.33, -0.28), (0, 0.39, -0.29)]
 TAIL_R = [0.040, 0.034, 0.029, 0.025, 0.022, 0.020, 0.018, 0.015]
+
+REST = "--rest" in sys.argv       # lying prone (WakaleoVanderleueriRest.fbx), opt-in: default behaviour is unchanged
+DROP = 0.15  # how far the torso (and, via the HEAD_C shift, the head) are lowered for REST - close
+             # to TRUNK's own lowest bottom_z (0.172, at the mid-back) so the brisket actually
+             # reaches the ground instead of floating on leg struts (acinonyx_pardinensis.py's
+             # first --rest attempt got this wrong: see its own comment)
+
+
+def _pa(p):
+    """p, moved back into the standing (walker) frame that Painter's trunk-table and tail checks
+    were written for. REST lowers the torso by DROP as a rigid group."""
+    return Vector((p.x, p.y, p.z + DROP)) if REST else p
 
 
 def trunk_at(y):
@@ -212,6 +234,44 @@ def tail(b):
     return [Vector(p) for p in pts]
 
 
+def tail_rest(b):
+    """tail()'s own curve, flattened (z offsets x 0.4): trails back along the ground instead of
+    curling. Pre-DROP coordinates - built into the group that gets lowered with the torso."""
+    pts = [tuple(TAIL_ROOT + Vector((p[0], p[1], p[2] * 0.4))) for p in TAIL]
+    b.add(nh.tube(pts, TAIL_R, sides=12), COAT)
+    b.add(nh.ellipsoid(pts[-1], (TAIL_R[-1],) * 3), COAT)
+    return [Vector(p) for p in pts]
+
+
+def front_leg_rest(b, x):
+    """Folded forward, sphinx-style: the powerful upper arm takes most of the drop from the
+    (lowered) shoulder down to near ground level, then the forearm lies forward almost flat to
+    the broad, big-thumbed hand ahead of the chest. Final-frame (post-DROP) coordinates."""
+    shoulder = Vector((x * 0.95, -0.19, 0.145))
+    reach = (HEAD_C.y - shoulder.y) * 0.45   # stop well short of the head (HEAD_C.y is unaffected by DROP)
+    elbow = Vector((x * 1.08, shoulder.y + reach * 0.3, 0.05))
+    b.add(nh.tube([tuple(shoulder), tuple(elbow)], [0.044, 0.037], sides=12, scale_xy=(0.7, 1.0)), COAT)  # upper arm, folded down
+    b.add(nh.ellipsoid(tuple(elbow), (0.037, 0.044, 0.038)), COAT)                      # elbow
+    wrist = Vector((x, shoulder.y + reach, 0.017))
+    mid = (elbow + wrist) * 0.5 + Vector((0, 0, 0.002))
+    b.add(nh.tube([tuple(elbow), tuple(mid), tuple(wrist)], [0.034, 0.028, 0.024], sides=12), COAT)  # forearm, lying flat forward
+    b.add(nh.ellipsoid(tuple(mid), (0.030, 0.038, 0.024)), COAT)                        # forearm flexors
+    paw(b, Vector((wrist.x, wrist.y - 0.012, 0)), 0.034, thumb=math.copysign(1, x))
+
+
+def hind_leg_rest(b, x):
+    """Tucked under/beside the lowered haunch: the thigh takes most of the drop, the shank then
+    folding nearly flat forward under the belly to the long near-plantigrade foot."""
+    haunch = Vector((x * 0.85, 0.235, 0.105))
+    b.add(nh.ellipsoid(tuple(haunch), (0.060, 0.090, 0.085)), COAT)
+    knee = Vector((x * 1.05, 0.14, 0.035))
+    b.add(nh.tube([tuple(haunch), tuple(knee)], [0.048, 0.032], sides=12, scale_xy=(0.7, 1.0)), COAT)   # thigh, folded down
+    hock = Vector((x * 1.08, 0.04, 0.018))
+    b.add(nh.tube([tuple(knee), tuple(hock)], [0.028, 0.020], sides=10), COAT)          # shank, lying flat forward
+    b.add(nh.ellipsoid(tuple(knee.lerp(hock, 0.4)), (0.022, 0.032, 0.018)), COAT)       # calf
+    paw(b, Vector((hock.x, hock.y - 0.010, 0)), 0.027, thumb=0)
+
+
 def fur_displace(co):
     if co.z < 0.02:
         return 0.0
@@ -233,22 +293,23 @@ class Painter:
         self.eyes = eyes
 
     def __call__(self, p, n):
-        q = (p - HEAD_C) / HK
+        pa = _pa(p)   # standing-frame position (REST lowers the torso by DROP as a rigid group)
+        q = (p - HEAD_C) / HK   # HEAD_C is itself shifted for REST before this runs, so p (not pa) is right here
         on_head = q.y < 0.05 and q.length < 0.11
         # grizzled grey-brown coat, darker along the spine, paler on the lower flanks
         g = 0.5 + 0.5 * noise.noise(p * 60.0)
         c = nh.lerp(COAT, nh.lerp(COAT, PALE, 0.25), g * 0.5)
         c = nh.lerp(nh.lerp(PALE, c, 0.75), c, nh.smoothstep(-0.3, 0.3, n.z))
-        c = nh.lerp(c, COAT_DARK, 0.55 * nh.smoothstep(0.75, 0.98, n.z) * nh.smoothstep(0.30, 0.35, p.z))
-        top, bot, hw = trunk_at(p.y)
+        c = nh.lerp(c, COAT_DARK, 0.55 * nh.smoothstep(0.75, 0.98, n.z) * nh.smoothstep(0.30, 0.35, pa.z))
+        top, bot, hw = trunk_at(pa.y)
         belly = 0.0
-        if -0.27 < p.y < 0.32 and p.z > 0.15:
-            belly = nh.smoothstep(-0.2, -0.65, n.z) * (1.0 - nh.smoothstep(bot + 0.03, bot + 0.07, p.z))
+        if -0.27 < pa.y < 0.32 and pa.z > 0.15:
+            belly = nh.smoothstep(-0.2, -0.65, n.z) * (1.0 - nh.smoothstep(bot + 0.03, bot + 0.07, pa.z))
         throat = 0.0
-        if not on_head and p.y < -0.22 and p.z > 0.22:
+        if not on_head and pa.y < -0.22 and pa.z > 0.22:
             throat = nh.smoothstep(-0.05, -0.5, n.z)
         c = nh.lerp(c, PALE, min(1.0, belly * 0.85 + throat * 0.85))
-        # lower legs and feet darken toward the toes
+        # lower legs and feet darken toward the toes (genuinely ground-relative: raw p, not pa)
         if p.z < 0.10 and not (p.y > TAIL_ROOT.y - 0.01 and p.z > 0.0 and abs(p.x) < 0.05 and p.y > 0.40):
             c = nh.lerp(c, MASK, 0.55 * (1.0 - nh.smoothstep(0.02, 0.12, p.z)))
         if p.y > TAIL_ROOT.y - 0.005 and abs(p.x) < 0.05 and p.z > 0.0 and p.y > 0.33:
@@ -379,14 +440,28 @@ def details(mb, surf, eyes, normals):
 
 def build():
     CLAWS.clear()
+    global HEAD_C
+    tb = nh.MeshBuilder()
+    torso(tb)
+    tail_pts = (tail_rest(tb) if REST else tail(tb))
+    if REST:
+        nh.transform(tb.bm, Matrix.Translation((0, 0, -DROP)))
+        # head() (and find_eyes/ear/details/Painter below, which all key off HEAD_C) build
+        # straight into the final, already-lowered frame from here on - no second translate needed
+        HEAD_C = HEAD_C - Vector((0, 0, DROP))
     b = nh.MeshBuilder()
-    torso(b)
-    # walking: left-front and right-hind forward
-    front_leg(b, -0.062, -0.060)
-    front_leg(b, 0.062, 0.045)
-    hind_leg(b, -0.066, 0.045)
-    hind_leg(b, 0.066, -0.055)
-    tail_pts = tail(b)
+    b.add(tb.bm)
+    if REST:
+        front_leg_rest(b, -0.062)
+        front_leg_rest(b, 0.062)
+        hind_leg_rest(b, -0.066)
+        hind_leg_rest(b, 0.066)
+    else:
+        # walking: left-front and right-hind forward
+        front_leg(b, -0.062, -0.060)
+        front_leg(b, 0.062, 0.045)
+        hind_leg(b, -0.066, 0.045)
+        hind_leg(b, 0.066, -0.055)
     fused = b.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5, max_tris=BODY_TRIS)
     bh = nh.MeshBuilder()
     head(bh)
@@ -415,7 +490,8 @@ def build():
 
 
 def main():
-    nh.run(build, NAME, ground=(0.45, 0.42, 0.30), views=((35, 20), (-90, 5), (0, 10)))
+    name = NAME + ("Rest" if REST else "")
+    nh.run(build, name, ground=(0.45, 0.42, 0.30), views=((35, 20), (-90, 5), (0, 10)))
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])

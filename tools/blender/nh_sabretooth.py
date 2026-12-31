@@ -24,7 +24,7 @@ tail short or hanging in a loose curve.
 
 import math
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import bmesh
 import bpy
@@ -70,7 +70,27 @@ class Spec:
     tail_tip: float = 0.3        # darkening of the tail tip
     voxel: float = 0.012
     max_tris: int = 19000
+    rest: bool = False          # opt-in lying-prone pose (<Model>Rest.fbx); default off keeps old output
+    rest_drop: float = None     # how much withers & croup are lowered for REST; default 0.42 x max(withers, croup)
+    rest_lift: float = None     # how much head_z is raised back up for REST; default 0.65 x rest_drop
     _claws: list = field(default_factory=list)
+
+
+def rest_spec(s):
+    """A copy of s for the REST pose: withers and croup lowered by rest_drop, so the chest and
+    belly come down near the ground (a quadruped's whole front and rear both settle, not just one
+    end), and head_z raised by rest_lift, so the neck arches up and carries the head - and the
+    sabres hanging from it - clear of the ground and the folded forelegs, sphinx-style, instead of
+    drooping down by the torso's full drop. Every function that reads s.withers / s.croup /
+    Layout.head_origin (torso, head, Painter, find_eyes, sabre, details - including every
+    species' own override of them, since they all read the Spec/Layout rather than hardcoded
+    numbers) therefore stays self-consistent with no separate position compensation needed: unlike
+    lion.py / panthera_onca.py (standalone scripts with hardcoded absolute coordinates, which
+    lower the built mesh as a rigid group and then compensate paint()'s position checks), here the
+    body is simply built lower to begin with."""
+    drop = s.rest_drop if s.rest_drop is not None else 0.42 * max(s.withers, s.croup)
+    lift = s.rest_lift if s.rest_lift is not None else 0.65 * drop
+    return replace(s, withers=s.withers - drop, croup=s.croup - drop, head_z=s.head_z + lift)
 
 
 # ---------------------------------------------------------------- layout
@@ -148,6 +168,73 @@ def paw(b, L, center, r):
         b.add(nh.ellipsoid((tx, ty, 0.036), (r * 0.34, r * 0.40, 0.038)), L.s.coat)
         d = Vector((math.sin(a) * 0.4, -1.0, 0.0)).normalized()
         L.s._claws.append((Vector((tx, ty, 0.03)) + d * r * 0.37, d))
+
+
+# ------------------------------------------------------------ lying-prone rest pose (generic)
+# Used by build() when s.rest (L is built from rest_spec(s), so the torso/head are already low);
+# anchored on L.trunk (not L.front/L.hindp, which scale with the *standing* withers/croup) so the
+# shoulder and haunch stay attached to the lowered torso. A species with markedly different leg
+# anatomy for the walker (plantigrade feet, a bear-like forearm...) can override these the same
+# way it overrides front_leg/hind_leg, by assigning module-level front_leg_rest/hind_leg_rest.
+
+def front_leg_rest(b, L, x):
+    """Folded forward, sphinx-style: the upper arm folds down from the (lowered) shoulder on the
+    torso, the forearm lies forward along the ground, the paw rests flat ahead of the chest. The
+    reach is capped as a fraction of the shoulder-to-head distance (not a fixed offset) so a
+    long-necked or long-bodied species' head - and the sabres hanging from it - still clears the
+    paw instead of the two colliding."""
+    f = L.s.fore
+    shoulder = Vector(L.trunk(x * 0.85, -0.42, 0.70))
+    reach = (L.head_origin.y - shoulder.y) * 0.58   # negative: the head sits further forward (-y)
+    elbow = Vector((shoulder.x * 1.06, shoulder.y + reach * 0.10, 0.15))
+    wrist = Vector((shoulder.x, shoulder.y + reach, 0.075))
+    mid = (elbow + wrist) * 0.5 + Vector((0, 0, 0.02))
+    b.add(nh.ellipsoid(tuple(shoulder), (0.10 * f, 0.14, 0.15)), L.s.coat)           # shoulder mass, buried in the chest
+    b.add(nh.tube([tuple(shoulder), tuple(elbow)], [0.105 * f, 0.085 * f], sides=12, scale_xy=(0.6, 1.0)),
+          L.s.coat)                                                                 # upper arm, folded down
+    b.add(nh.ellipsoid(tuple(elbow), (0.085 * f, 0.10 * f, 0.105 * f)), L.s.coat)    # elbow / triceps
+    b.add(nh.tube([tuple(elbow), tuple(mid), tuple(wrist)], [0.085 * f, 0.07 * f, 0.054 * f], sides=12),
+          L.s.coat)                                                                 # forearm, forward along the ground
+    b.add(nh.ellipsoid(tuple(mid), (0.062 * f, 0.085 * f, 0.052 * f)), L.s.coat)     # forearm muscle
+    paw(b, L, Vector((wrist.x, wrist.y - 0.03, 0)), 0.098 * L.s.paw * (0.5 + 0.5 * f))
+
+
+def chest_bridge_rest(b, L):
+    """A brisket mass on the midline between the two front_leg_rest shoulders, bridging up into
+    the chest above: without it the voxel fuse leaves a deep notch between the paired shoulders
+    (they only touch the chest, not each other) that reads as a hole under the chin."""
+    s = L.s
+    c = Vector(L.trunk(0, -0.40, 0.66))
+    b.add(nh.ellipsoid(tuple(c), (0.16 * s.girth, 0.16, 0.16 * s.girth)), s.coat)
+    b.add(nh.ellipsoid(tuple(c + Vector((0, 0, -0.10))), (0.11 * s.girth, 0.14, 0.13 * s.girth)), s.coat)
+
+
+def hind_leg_rest(b, L, x):
+    """Tucked under/beside the lowered haunch: a big rounded haunch bridges into the torso's
+    croup, the lower leg folding forward under the belly instead of trailing back."""
+    f = L.s.hind
+    haunch = Vector(L.trunk(x * 0.92, 0.42, 0.48))
+    thigh = Vector((haunch.x * 1.05, haunch.y - 0.14, 0.14))
+    knee = Vector((haunch.x * 1.08, haunch.y - 0.19, 0.085))
+    hock = Vector((haunch.x * 1.10, haunch.y - 0.33, 0.07))
+    b.add(nh.ellipsoid(tuple(haunch), (0.135 * f, 0.21 * f, 0.19 * f)), L.s.coat)
+    b.add(nh.ellipsoid(tuple(thigh), (0.10 * f, 0.13 * f, 0.11 * f)), L.s.coat)
+    b.add(nh.tube([tuple(thigh), tuple(knee)], [0.09 * f, 0.063 * f], sides=12), L.s.coat)       # gaskin, folded down
+    b.add(nh.ellipsoid(tuple(knee.lerp(hock, 0.4)), (0.058 * f, 0.078 * f, 0.05 * f)), L.s.coat)  # calf, tucked forward
+    b.add(nh.tube([tuple(knee), tuple(hock)], [0.056 * f, 0.044 * f], sides=10), L.s.coat)       # metatarsus, under the belly
+    paw(b, L, Vector((hock.x, hock.y - 0.02, 0)), 0.085 * L.s.paw * (0.5 + 0.5 * f))
+
+
+def tail_rest(b, L):
+    """The species' own tail() curve (s.tail / s.tail_r - so its length and taper stay the
+    species' own), flattened (z offsets x 0.4): trailing back along the ground behind the already
+    -lowered croup instead of curving down to it from above."""
+    s = L.s
+    root = Vector(L.trunk(0, 0.54, 0.62))
+    pts = [tuple(root + Vector((p[0], p[1], p[2] * 0.4))) for p in s.tail]
+    b.add(nh.tube(pts, list(s.tail_r), sides=12), s.coat)
+    b.add(nh.ellipsoid(pts[-1], (s.tail_r[-1],) * 3), s.coat)
+    return [Vector(p) for p in pts]
 
 
 def torso(b, L):
@@ -356,16 +443,26 @@ def details(mb, L, surf, eyes, normals):
 
 def build(s):
     s._claws.clear()
-    L = Layout(s)
+    L = Layout(rest_spec(s) if s.rest else s)
     b = nh.MeshBuilder()
     torso(b, L)
-    # walking: left-front and right-hind forward
-    front_leg(b, L, -0.15 * s.girth, -0.12)
-    front_leg(b, L, 0.15 * s.girth, 0.10)
-    hind_leg(b, L, -0.16 * s.girth, 0.08)
-    hind_leg(b, L, 0.16 * s.girth, -0.10)
+    if s.rest:
+        # lying prone: legs folded, not leg-animated (bare module-global names, so a species
+        # that overrides front_leg_rest/hind_leg_rest - the same way it may override
+        # front_leg/hind_leg - is picked up here too)
+        front_leg_rest(b, L, -0.15 * s.girth)
+        front_leg_rest(b, L, 0.15 * s.girth)
+        chest_bridge_rest(b, L)
+        hind_leg_rest(b, L, -0.16 * s.girth)
+        hind_leg_rest(b, L, 0.16 * s.girth)
+    else:
+        # walking: left-front and right-hind forward
+        front_leg(b, L, -0.15 * s.girth, -0.12)
+        front_leg(b, L, 0.15 * s.girth, 0.10)
+        hind_leg(b, L, -0.16 * s.girth, 0.08)
+        hind_leg(b, L, 0.16 * s.girth, -0.10)
     head(b, L)
-    tail_pts = tail(b, L)
+    tail_pts = (tail_rest if s.rest else tail)(b, L)
     fused = b.fuse(voxel=s.voxel, smooth=5, smooth_factor=0.5, max_tris=s.max_tris)
     fused.normal_update()
     for v in fused.verts:
@@ -400,11 +497,20 @@ def closeup(path, target, dist, az, el, lens=60):
 
 
 def main(spec, ground):
-    """nh.run() plus a head close-up (out_head.png) when rendering."""
+    """nh.run() plus a head close-up (out_head.png) when rendering. --rest (opt-in, default off)
+    switches to the lying-prone pose (Spec.rest) and exports <Model>Rest.fbx instead of
+    <Model>.fbx - handled here once so species scripts that just call st.main(SPEC, ...) need no
+    changes of their own; a species with its own _build() (st.build overridden, e.g.
+    homotherium_latidens.py / machairodus_aphanistus.py) still goes through this argv check but
+    must branch on spec.rest itself, the way build() above does."""
     from pathlib import Path
-    nh.run(lambda: build(spec), spec.name, ground=ground, views=((35, 25), (-90, 8), (20, 65)))
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--rest" in argv:
+        spec.rest = True
+        spec.name = spec.name + "Rest"
+    nh.run(lambda: build(spec), spec.name, ground=ground, views=((35, 25), (-90, 8), (20, 65)))
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])
-        target = Layout(spec).h(0, -0.12, -0.12)
+        L = Layout(rest_spec(spec) if spec.rest else spec)
+        target = L.h(0, -0.12, -0.12)
         closeup(out.with_name(out.stem + "_head.png"), target, 1.0 * spec.head, 50, 8)

@@ -254,18 +254,29 @@ def _fuse_fine(builder, weight, voxel, coarse, smooth, smooth_factor, max_tris):
 
 
 def _build(s):
-    """st.build with the finer head remesh (same parts, paint and details)."""
+    """st.build with the finer head remesh (same parts, paint and details). --rest (s.rest):
+    the same lying-prone treatment as st.build - L is built from st.rest_spec(s) (torso/head
+    already built low and self-consistent, no position compensation needed) and the legs/tail
+    are st's generic front_leg_rest/hind_leg_rest/tail_rest, since this species doesn't override
+    them."""
     nh = st.nh
     s._claws.clear()
-    L = st.Layout(s)
+    L = st.Layout(st.rest_spec(s) if s.rest else s)
     b = nh.MeshBuilder()
     st.torso(b, L)
-    st.front_leg(b, L, -0.15 * s.girth, -0.12)
-    st.front_leg(b, L, 0.15 * s.girth, 0.10)
-    st.hind_leg(b, L, -0.16 * s.girth, 0.08)
-    st.hind_leg(b, L, 0.16 * s.girth, -0.10)
+    if s.rest:
+        st.front_leg_rest(b, L, -0.15 * s.girth)
+        st.front_leg_rest(b, L, 0.15 * s.girth)
+        st.chest_bridge_rest(b, L)
+        st.hind_leg_rest(b, L, -0.16 * s.girth)
+        st.hind_leg_rest(b, L, 0.16 * s.girth)
+    else:
+        st.front_leg(b, L, -0.15 * s.girth, -0.12)
+        st.front_leg(b, L, 0.15 * s.girth, 0.10)
+        st.hind_leg(b, L, -0.16 * s.girth, 0.08)
+        st.hind_leg(b, L, 0.16 * s.girth, -0.10)
     st.head(b, L)
-    tail_pts = st.tail(b, L)
+    tail_pts = (st.tail_rest if s.rest else st.tail)(b, L)
     fused = _fuse_fine(b, _face_weight(L), FACE_VOXEL, s.voxel, CFG["BODY_SMOOTH"], 0.5, s.max_tris)
     fused.normal_update()
     for v in fused.verts:

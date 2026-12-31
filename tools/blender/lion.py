@@ -14,10 +14,19 @@ Faces -Y, pivot on the ground.
 beside him: no mane (plain tawny on the neck and chest), a slimmer neck, and the whole animal a
 little smaller (FEMALE_SCALE); the tail tuft stays.
 
-Usage:
-  blender --background --python tools/blender/lion.py -- [--female] [--render out.png]
+--rest: the resting pose (LionRest.fbx / LionFemaleRest.fbx, species.json restModel /
+femaleRestModel; not leg-animated) - lying prone, sphinx-style: the chest and belly lowered to
+the ground (DROP), front legs folded forward with the paws flat on the ground ahead of the
+chest, hind legs tucked in under/beside the lowered haunch, tail curled along the ground beside
+the flank, head held up as usual. This is an opt-in parameter (REST, default off): torso, head,
+mane and tail are built exactly as for the walker and then lowered as a rigid group (so their
+existing paint() thresholds, written for the walker, still land on the right landmarks via the
+pz/pa compensation below); only the legs and tail get new, pose-specific anatomy.
 
-Output: Assets/Resources/Models/Species/Lion.fbx (LionFemale.fbx)
+Usage:
+  blender --background --python tools/blender/lion.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/Lion.fbx (LionFemale.fbx, LionRest.fbx, LionFemaleRest.fbx)
 """
 
 import math
@@ -31,8 +40,10 @@ import nh_model as nh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
 FEMALE = "--female" in sys.argv
+REST = "--rest" in sys.argv       # lying prone (…Rest.fbx), opt-in: default behaviour is unchanged
 FEMALE_SCALE = 0.88  # a lioness is about this much shorter than a lion (and a third lighter)
-NAME = "LionFemale" if FEMALE else "Lion"
+NAME = ("LionFemale" if FEMALE else "Lion") + ("Rest" if REST else "")
+DROP = 0.35  # how far the torso/head/mane/tail are lowered for REST (chest and belly to the ground)
 
 COAT = (0.70, 0.50, 0.27)       # tawny gold
 COAT_DARK = (0.56, 0.38, 0.19)  # back line, ear backs
@@ -127,6 +138,48 @@ def hind_leg(b, x, stride):
     paw(b, ankle + Vector((0, -0.05, 0)), big=False)
 
 
+def front_leg_rest(b, x):
+    """Folded forward, sphinx-style: upper arm folded down from the (lowered) shoulder, the
+    forearm lying forward along the ground, the paw resting flat ahead of the chest."""
+    top = (x * 0.8, -0.36, 0.86 - DROP) if FEMALE else (x * 0.85, -0.34, 0.93 - DROP)
+    b.add(nh.tube([top, (x * 1.05, -0.40, 0.40)], [0.06 if FEMALE else 0.075, 0.075], sides=12,
+                  scale_xy=(0.55, 1.0)), TAG_COAT)                                       # shoulder blade
+    b.add(nh.ellipsoid((x * 1.09, -0.40, 0.33), (0.09, 0.10, 0.11)), TAG_COAT)           # triceps
+    elbow = Vector((x * 1.03, -0.42, 0.155))
+    b.add(nh.tube([(x * 1.05, -0.41, 0.38), tuple(elbow)], [0.095, 0.074], sides=12), TAG_COAT)  # upper arm, folded down
+    wrist = Vector((x * 0.98, -0.80, 0.072))
+    b.add(nh.tube([tuple(elbow), (x, -0.60, 0.082), tuple(wrist)], [0.074, 0.063, 0.05],
+                  sides=12), TAG_COAT)                                                   # forearm, forward along the ground
+    b.add(nh.ellipsoid((x * 1.0, -0.55, 0.105), (0.06, 0.09, 0.055)), TAG_COAT)          # forearm muscle
+    paw(b, wrist + Vector((0, -0.03, 0)), big=True)
+
+
+def hind_leg_rest(b, x):
+    """Tucked under/beside the lowered haunch: a big rounded haunch bridges the torso's tapered
+    rear end (as the haunch does in the walker), the lower leg folding forward under the belly
+    instead of trailing back."""
+    haunch = Vector((x * 0.92, 0.46, 0.30))
+    b.add(nh.ellipsoid(tuple(haunch), (0.125, 0.20, 0.19)), TAG_COAT)
+    thigh = Vector((x * 1.05, 0.33, 0.15))
+    b.add(nh.ellipsoid(tuple(thigh), (0.10, 0.12, 0.105)), TAG_COAT)
+    knee = Vector((x * 1.08, 0.28, 0.085))
+    hock = Vector((x * 1.10, 0.14, 0.075))
+    b.add(nh.tube([tuple(thigh), tuple(knee)], [0.085, 0.062], sides=12), TAG_COAT)       # gaskin, folded down
+    b.add(nh.ellipsoid(tuple(knee.lerp(hock, 0.4)), (0.055, 0.075, 0.05)), TAG_COAT)      # calf, tucked forward
+    b.add(nh.tube([tuple(knee), tuple(hock)], [0.055, 0.044], sides=10), TAG_COAT)        # metatarsus, under the belly
+    paw(b, hock + Vector((0, -0.02, 0)), big=False)
+
+
+def tail_rest(b):
+    """Trailing straight back along the ground, the same root and curve direction as the
+    walker's tail() (so it blends with the torso's tapered rear end the same way) but shallower,
+    since the body is already down near the ground: it settles to about paw height, not below
+    it. Pre-DROP coordinates - this is built into the group that gets lowered with the torso."""
+    pts = [(0, 0.56, 0.78), (0, 0.76, 0.70), (0.02, 0.95, 0.58), (0.04, 1.08, 0.48), (0.05, 1.14, 0.43)]
+    b.add(nh.tube(pts, [0.055, 0.046, 0.039, 0.033, 0.028], sides=10), TAG_COAT)
+    b.add(nh.ellipsoid(pts[-1], (0.040, 0.040, 0.050)), TAG_TUFT)
+
+
 def paw(b, center, big):
     r = 0.085 if big else 0.075
     b.add(nh.ellipsoid((center.x, center.y, 0.055), (r, r * 1.15, 0.058)), TAG_COAT)
@@ -216,7 +269,9 @@ def lock_pattern(p, n):
 
 
 def mane_length(p):
-    """How long the mane is at p: short ruff at the face, long behind the head and on the chest."""
+    """How long the mane is at p: short ruff at the face, long behind the head and on the chest.
+    p: in the standing (walker) frame mane_length was tuned against; REST callers pass the
+    DROP-compensated position (displace's pa) since the mane was lowered as a rigid group."""
     back = nh.smoothstep(-0.95, -0.55, p.y)
     chest = nh.smoothstep(0.85, 0.45, p.z) * nh.smoothstep(-0.35, -0.6, p.y)
     return 0.012 + 0.036 * max(back, chest)
@@ -228,10 +283,11 @@ def displace(bm, tags):
     for v in bm.verts:
         t = tags[v]
         p, n = v.co.copy(), v.normal.copy()
+        pa = Vector((p.x, p.y, p.z + DROP)) if REST else p   # recover the standing frame for mane_length
         d = Vector((0, 0, 0))
         if t.y > 0.05:
             pat, f = lock_pattern(p, n)
-            amt = mane_length(p) * t.y
+            amt = mane_length(pa) * t.y
             # locks puff outward and droop a little along their flow
             d += n * amt * (0.2 + 0.8 * pat) + f * amt * 0.5 * pat
             d += n * amt * 0.15 * noise.noise(p * 2.5)  # gentle clumping, the locks do the rest
@@ -267,34 +323,39 @@ def decimate(bm, max_tris):
 
 
 def paint(bm):
-    """Final colours from the region tags (re-read after decimation) and position."""
+    """Final colours from the region tags (re-read after decimation) and position.
+    pz: p.z moved back into the standing (walker) frame these thresholds were written for - for
+    REST the torso/head/mane were lowered by DROP as a rigid group, so pz recovers the same
+    anatomical landmark height; legs are rebuilt fresh for REST, so the one leg-specific check
+    (the inner-thigh highlight) is skipped there instead of compensated."""
     tags = vertex_tags(bm)
     bm.normal_update()
     col = bm.loops.layers.color["Col"]
     vcol = {}
     for v in bm.verts:
         t, p, n = tags[v], v.co, v.normal
+        pz = p.z + DROP if REST else p.z
         # coat: tawny, darker along the spine, pale underneath and on the inner legs
-        c = nh.lerp(COAT, COAT_DARK, nh.smoothstep(0.6, 0.95, n.z) * nh.smoothstep(0.7, 0.85, p.z))
+        c = nh.lerp(COAT, COAT_DARK, nh.smoothstep(0.6, 0.95, n.z) * nh.smoothstep(0.7, 0.85, pz))
         under = nh.smoothstep(-0.2, -0.7, n.z)
-        inner = nh.smoothstep(0.08, 0.02, abs(p.x)) * nh.smoothstep(0.55, 0.35, p.z) if p.z < 0.55 else 0.0
+        inner = 0.0 if REST else (nh.smoothstep(0.08, 0.02, abs(p.x)) * nh.smoothstep(0.55, 0.35, p.z) if p.z < 0.55 else 0.0)
         c = nh.lerp(c, PALE, min(1.0, under * 0.9 + inner * 0.6))
         # muzzle, whisker pads and chin are pale; dark lip line under the whisker pads
         if p.y < -1.04:
-            c = nh.lerp(c, PALE, 0.45 * nh.smoothstep(0.91, 0.84, p.z))   # tawny bridge, pale lips and chin only
-            if 0.808 < p.z < 0.822 and p.y < -1.05 and abs(p.x) > 0.012:
+            c = nh.lerp(c, PALE, 0.45 * nh.smoothstep(0.91, 0.84, pz))   # tawny bridge, pale lips and chin only
+            if 0.808 < pz < 0.822 and p.y < -1.05 and abs(p.x) > 0.012:
                 c = nh.lerp(c, LIP, 0.8)
         # pale fur under the eyes
-        if -1.06 < p.y < -1.0 and 0.94 < p.z < 0.975 and 0.04 < abs(p.x) < 0.11:
+        if -1.06 < p.y < -1.0 and 0.94 < pz < 0.975 and 0.04 < abs(p.x) < 0.11:
             c = nh.lerp(c, PALE, 0.6)
         # ear backs dark
-        if p.z > 1.07 and abs(p.x) > 0.07 and p.y > -0.9 and n.y > 0.2:
+        if pz > 1.07 and abs(p.x) > 0.07 and p.y > -0.9 and n.y > 0.2:
             c = nh.lerp(c, MANE_DARK, 0.7)
         c = nh.lerp(c, COAT_DARK, 0.12 * max(0.0, noise.noise(p * 9.0)))
         # mane: golden at the face to dark behind, lighter on lock crests
         if t.y > 0.02:
             pat, _ = lock_pattern(p, n)
-            depth = nh.smoothstep(-0.88, -0.45, p.y) * 0.85 + nh.smoothstep(0.80, 0.50, p.z) * 0.35  # light at the face
+            depth = nh.smoothstep(-0.88, -0.45, p.y) * 0.85 + nh.smoothstep(0.80, 0.50, pz) * 0.35  # light at the face
             m = nh.lerp(MANE_LIGHT, MANE_DARK, min(1.0, depth))
             m = nh.lerp(m, MANE_DARK, 0.35 * (1.0 - pat))
             m = nh.lerp(m, MANE_LIGHT, 0.25 * pat * pat)
@@ -327,16 +388,30 @@ def details(mb):
 
 def build():
     b = nh.MeshBuilder()
-    torso(b)
-    # walking: left-front and right-hind forward
-    front_leg(b, -0.14, -0.12)
-    front_leg(b, 0.14, 0.10)
-    hind_leg(b, -0.15, 0.08)
-    hind_leg(b, 0.15, -0.10)
-    head(b)
+    # torso, head, mane and tail are built exactly as for the walker (so paint()'s thresholds,
+    # written for that frame, still apply via its pz compensation), then - for REST - lowered as
+    # one rigid group to bring the chest and belly down to the ground
+    tb = nh.MeshBuilder()
+    torso(tb)
+    head(tb)
     if not FEMALE:
-        mane_volume(b)
-    tail(b)
+        mane_volume(tb)
+    (tail_rest if REST else tail)(tb)
+    if REST:
+        nh.transform(tb.bm, Matrix.Translation((0, 0, -DROP)))
+    b.add(tb.bm)
+    if REST:
+        # lying prone: legs folded, not leg-animated
+        front_leg_rest(b, -0.14)
+        front_leg_rest(b, 0.14)
+        hind_leg_rest(b, -0.15)
+        hind_leg_rest(b, 0.15)
+    else:
+        # walking: left-front and right-hind forward
+        front_leg(b, -0.14, -0.12)
+        front_leg(b, 0.14, 0.10)
+        hind_leg(b, -0.15, 0.08)
+        hind_leg(b, 0.15, -0.10)
     fused = b.fuse(voxel=VOXEL, smooth=8, smooth_factor=0.5)
     tags = vertex_tags(fused)
     displace(fused, tags)
@@ -345,7 +420,13 @@ def build():
 
     mb = nh.MeshBuilder()
     mb.add(fused)
-    details(mb)
+    if REST:
+        db = nh.MeshBuilder()
+        details(db)
+        nh.transform(db.bm, Matrix.Translation((0, 0, -DROP)))
+        mb.add(db.bm)
+    else:
+        details(mb)
     obj = mb.to_object(NAME)
     nh.ground_to_zero(obj)
     if FEMALE:

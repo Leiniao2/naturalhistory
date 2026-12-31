@@ -155,6 +155,9 @@
     "AcinonyxPardinensis": {
       "detail": "skin"
     },
+    "AcinonyxPardinensisRest": {
+      "detail": "skin"
+    },
     "AcrophocaLongirostris": {
       "detail": "skin"
     },
@@ -415,6 +418,9 @@
       "detail": "skin"
     },
     "BarbourofelisFricki": {
+      "detail": "skin"
+    },
+    "BarbourofelisFrickiRest": {
       "detail": "skin"
     },
     "BarylambdaFaberi": {
@@ -841,6 +847,9 @@
       "hero": true
     },
     "DinocrocutaGigantea": {
+      "detail": "skin"
+    },
+    "DinofelisBarlowiRest": {
       "detail": "skin"
     },
     "DinornisRobustus": {
@@ -1302,10 +1311,24 @@
       "detail": "skin",
       "mapSize": 1024
     },
+    "HomoSapiensFemaleRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoSapiensRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomotheriumLatidensRest": {
+      "detail": "skin"
+    },
     "HoplitomeryxMatthei": {
       "detail": "skin"
     },
     "HoplophoneusPrimaevus": {
+      "detail": "skin"
+    },
+    "HoplophoneusPrimaevusRest": {
       "detail": "skin"
     },
     "Hovasaurus": {
@@ -1404,6 +1427,9 @@
       "detail": "hide"
     },
     "Jaguar": {
+      "detail": "skin"
+    },
+    "JaguarRest": {
       "detail": "skin"
     },
     "JamoytiusKerwoodi": {
@@ -1527,6 +1553,12 @@
     "Lion": {
       "detail": "skin"
     },
+    "LionFemaleRest": {
+      "detail": "skin"
+    },
+    "LionRest": {
+      "detail": "skin"
+    },
     "Liopleurodon": {
       "detail": "skin",
       "mapSize": 1024,
@@ -1575,6 +1607,9 @@
       "hero": true
     },
     "MachairodusAphanistus": {
+      "detail": "skin"
+    },
+    "MachairodusAphanistusRest": {
       "detail": "skin"
     },
     "Machimosaurus": {
@@ -1694,6 +1729,9 @@
     },
     "Meganeuropsis": {
       "detail": "shell"
+    },
+    "MegantereonCultridensRest": {
+      "detail": "skin"
     },
     "MegapiranhaParanensis": {
       "detail": "scales"
@@ -2390,7 +2428,13 @@
     "SmilodonGracilis": {
       "detail": "skin"
     },
+    "SmilodonGracilisRest": {
+      "detail": "skin"
+    },
     "SmilodonPopulator": {
+      "detail": "skin"
+    },
+    "SmilodonPopulatorRest": {
       "detail": "skin"
     },
     "Smilosuchus": {
@@ -2571,6 +2615,9 @@
     "ThylacosmilusAtrox": {
       "detail": "skin"
     },
+    "ThylacosmilusAtroxRest": {
+      "detail": "skin"
+    },
     "Tianyulong": {
       "detail": "scales"
     },
@@ -2718,6 +2765,9 @@
       "detail": "shell"
     },
     "WakaleoVanderleueri": {
+      "detail": "skin"
+    },
+    "WakaleoVanderleueriRest": {
       "detail": "skin"
     },
     "WanderingAlbatross": {
@@ -3083,6 +3133,9 @@
     "ProailurusLemanensis": {
       "detail": "fur"
     },
+    "ProailurusLemanensisRest": {
+      "detail": "fur"
+    },
     "PteropusVampyrus": {
       "detail": "fur"
     },
@@ -3090,6 +3143,9 @@
       "detail": "fur"
     },
     "PseudaelurusQuadridentatus": {
+      "detail": "fur"
+    },
+    "PseudaelurusQuadridentatusRest": {
       "detail": "fur"
     },
     "ElephantulusMyurus": {

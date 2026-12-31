@@ -84,6 +84,38 @@ FACE = dict(
     ears=[dict(base=(0.098, -0.805, 0.825), up=(0.35, 0.15, 1), open=(0.9, -0.7, 0.05), length=0.078, width=0.032,
                cup=0.55, shape="round", coat=(0.44, 0.32, 0.19), inner=(0.85, 0.75, 0.60))],
 )
+
+
+def _shift_face_z(F, dz):
+    """A deep copy of F with every position's z shifted by dz; direction vectors (eye / nostrils
+    "out", ear "up" / "open") are left alone. nh_face_post.apply() paints and carves the face by
+    absolute (post-build, ground-zeroed) coordinates tuned against the walking pose; --rest builds
+    the head dz lower (st.rest_spec lowers withers/croup and raises head_z, so the net head shift
+    isn't the same as the body's - see rest_spec's docstring), so FACE needs its own shifted copy
+    rather than reuse."""
+    import copy
+
+    def pz(p):
+        p = list(p)
+        p[2] += dz
+        return tuple(p)
+
+    G = copy.deepcopy(F)
+    G["drop"] = [(pz(c), r) for c, r in F.get("drop", [])]
+    G["sculpt"] = [(pz(it[0]),) + tuple(it[1:]) for it in F.get("sculpt", [])]
+    if F.get("eye"):
+        G["eye"]["at"] = pz(F["eye"]["at"])
+    if F.get("nostrils"):
+        G["nostrils"]["at"] = pz(F["nostrils"]["at"])
+    G["paint"] = [(pz(it[0]),) + tuple(it[1:]) for it in F.get("paint", [])]
+    for e, e0 in zip(G.get("ears", []), F.get("ears", [])):
+        e["base"] = pz(e0["base"])
+    return G
+
+
+if "--rest" in sys.argv:
+    _dz = st.Layout(st.rest_spec(SPEC)).head_origin.z - st.Layout(SPEC).head_origin.z
+    FACE = _shift_face_z(FACE, _dz)
 fp.hook(FACE)
 
 if __name__ == "__main__":

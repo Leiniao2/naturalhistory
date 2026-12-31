@@ -6,9 +6,15 @@ brow, a small projecting nose and a chin. Shown walking upright, with dark hair,
 and a hide wrap round the waist. Built with nh_neo_hominin.py. Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/homo_sapiens.py -- [--render out.png] [--quality]
+  blender --background --python tools/blender/homo_sapiens.py -- [--female] [--rest] [--render out.png] [--quality]
 
 Output: Assets/Resources/Models/Species/HomoSapiens.fbx
+  --female  the woman (HomoSapiensFemale.fbx, species.json femaleModel)
+  --rest    the resting pose: seated on the ground knapping a flint core with a hammerstone
+            (HomoSapiensRest.fbx / HomoSapiensFemaleRest.fbx; not leg-animated), the same
+            sit_knap pose nh_neo_hominin.py built for the Neanderthal (homo_neanderthalensis.py
+            --rest) - this is the generic, opt-in part of the shared builder, so any human_body
+            Spec can use it. Build with --lods --bake --map-size 1024 like the walker.
 """
 
 import sys
@@ -240,6 +246,7 @@ def use_modelled_head(spec, head_tris=4200):
     q._hair = hair
 
 FEMALE = "--female" in sys.argv   # the woman (HomoSapiensFemale.fbx, species.json femaleModel)
+REST = "--rest" in sys.argv       # seated, knapping a stone (…Rest.fbx)
 
 SPEC = q.Spec(
     name="HomoSapiensFemale" if FEMALE else "HomoSapiens",
@@ -261,6 +268,10 @@ if FEMALE:   # smaller and lighter-built, no beard, breasts, long hair
     SPEC.beard = 0.0
     SPEC.breasts = 1.0
     SPEC.long_hair = 0.9
+
+if REST:
+    SPEC.name += "Rest"
+    SPEC.pose = "sit_knap"
 
 if __name__ == "__main__":
     use_modelled_head(SPEC)
