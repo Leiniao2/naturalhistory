@@ -476,7 +476,7 @@ namespace NaturalHistory.World
                         float seaY = 0.02f - cell.SurfaceHeight;
                         for (int e = 0; e < 6; e++)
                             if (nb[e]?.Terrain != null && nb[e].Terrain.kind == TerrainKind.SaltWater) { seaward[e] = true; seaY = nb[e].SurfaceHeight - cell.SurfaceHeight; }
-                        mesh = Track(MapFeatureMeshes.CreateWhiteCliffs(rng, cellSize, seaward, seaY, p => LocalGround(cell, p))); unique = true; others++;
+                        mesh = Track(MapFeatureMeshes.CreateWhiteCliffs(rng, cellSize, seaward, seaY, p => LocalGround(cell, p), GroundAsDrawn(cell))); unique = true; others++;
                         break;
                     }
                     case TerrainFeature.Reef:            mesh = Pick(reefs);     others++;  break;
@@ -520,7 +520,7 @@ namespace NaturalHistory.World
                     continue;
                 }
                 var feature = AddFeatureObject(cell, mesh, yaw, scale, tint);
-                if (unique && (cell.IsMountain || cell.Feature == TerrainFeature.Mesa)) SetMassifGround(feature, cell);
+                if (unique && (cell.IsMountain || cell.Feature is TerrainFeature.Mesa or TerrainFeature.WhiteCliffs)) SetMassifGround(feature, cell);
                 if (saddle != null) SetMassifGround(AddFeatureObject(cell, saddle, 0f, Vector3.one, Color.white), cell);
                 if (!unique) MarkPlantProp(cell, feature, under: false); // plants, reefs, details (a habitat grove may stand in for them)
                 if (cell.Feature == TerrainFeature.Volcano && Application.isPlaying)
@@ -683,6 +683,18 @@ namespace NaturalHistory.World
         // still greens on that side of a peak while a desert foot on another side of the very same
         // mountain stays bare). 0 reach (colour unused) before there are land plants at all, on ice, or
         // where there is no ordinary ground to borrow from (open water, another mountain).
+        // A tile's ground as the terrain shader draws it: its texture's mean colour, repainted by its
+        // recolour (sand, ash...), times the tile's tint
+        private static Color GroundAsDrawn(HexCell cell)
+        {
+            var recolor = cell.GroundRecolor;
+            var color = TextureMean(cell.BlendTexture);
+            if (recolor.w > 0.01f) color = Color.Lerp(color, new Color(recolor.x, recolor.y, recolor.z), recolor.w);
+            color *= cell.BlendTint;
+            color.a = 1f;
+            return color;
+        }
+
         // A texture's mean colour, read once from the GPU (its mips average it) and kept
         private static readonly Dictionary<Texture, Color> textureMeans = new();
         private static Color TextureMean(Texture tex)
@@ -715,11 +727,7 @@ namespace NaturalHistory.World
             // the ground as the terrain shader draws it: its texture's mean colour, repainted by its
             // recolour (sand, ash...), times the tile's tint. Not TerrainType.color: a tile with a
             // material draws none of it (and the Plain one is plain white, from Plains.asset)
-            var recolor = neighbor.GroundRecolor;
-            var color = TextureMean(neighbor.BlendTexture);
-            if (recolor.w > 0.01f) color = Color.Lerp(color, new Color(recolor.x, recolor.y, recolor.z), recolor.w);
-            color *= neighbor.BlendTint;
-            color.a = 1f;
+            var color = GroundAsDrawn(neighbor);
             float lush = 0f;
             if (age >= GeologicalAge.Permian)
             {

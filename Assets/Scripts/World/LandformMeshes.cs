@@ -330,7 +330,8 @@ namespace NaturalHistory.World
         //      edge (a lattice would zigzag); the cliffs run down into the corners where the coast
         //      meets land, and the downs fade into the ground inland.
 
-        public static Mesh CreateWhiteCliffs(System.Random rng, float size, bool[] seaEdges, float seaY, System.Func<Vector2, float> ground)
+        public static Mesh CreateWhiteCliffs(System.Random rng, float size, bool[] seaEdges, float seaY, System.Func<Vector2, float> ground,
+                                             Color? groundColour = null)
         {
             var b = new Builder();
             float a = size * 0.8660254f;
@@ -342,15 +343,17 @@ namespace NaturalHistory.World
             if (!any) sea[3] = true; // (no sea next to it: face south, as the encyclopedia shows it)
 
             Color chalk = ChalkWhite * 1.04f, flint = Flint * 0.62f, talus = new(0.84f, 0.84f, 0.80f);
-            Color grass = Downland, grassDry = new(0.56f, 0.60f, 0.34f), drape = Downland * 0.85f;
+            // the downs are the tile's own ground as the terrain draws it (HexGrid passes its colour, and
+            // its texture shows through, MapFeature.shader GroundDetail), so they run on into the grass round them
+            Color grass = groundColour ?? Downland, drape = grass * 0.85f;
             Color shingle = new(0.70f, 0.68f, 0.62f), shallows = new(0.56f, 0.82f, 0.78f);
 
             const int N = 120; // columns round the centre (3° each)
             const float step = 360f / N;
             // rings of the downland out to the cliff edge, fewer points round the inner ones so the
             // triangles stay about as wide as they are long (no starburst round the centre)
-            var radii  = new[] { 0f, 0.22f, 0.44f, 0.62f, 0.78f, 0.92f, 1f };
-            var counts = new[] { 1, 15, 30, 60, N, N, N };
+            var radii  = new[] { 0f, 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.69f, 0.77f, 0.84f, 0.9f, 0.95f, 1f };
+            var counts = new[] { 1, 15, 30, 30, 60, 60, N, N, N, N, N, N, N };
             int last = radii.Length - 1;
             static Vector2 Dir(float deg) => new(Mathf.Sin(deg * Mathf.Deg2Rad), Mathf.Cos(deg * Mathf.Deg2Rad));
             int EdgeAt(float deg) => Mathf.Min(5, Mathf.FloorToInt(Mathf.Repeat(deg, 360f) / 60f));
@@ -446,15 +449,34 @@ namespace NaturalHistory.World
                 }
             }
 
-            // the downland top (where it stands above the tile's own ground)
+            // the downland top (where it stands above the tile's own ground): smooth, as the mountains
+            // are, vertices shared round the rings, the normal of the surface itself, and one continuous
+            // colour - the tile's grass, gently varied - instead of facets each shaded at random
+            var topIndex = new int[radii.Length][];
+            for (int j = 0; j < radii.Length; j++) { topIndex[j] = new int[counts[j]]; System.Array.Fill(topIndex[j], -1); }
+            float slopeStep = 0.004f * size;
+            int TopVertex(int j, int k)
+            {
+                if (topIndex[j][k] >= 0) return topIndex[j][k];
+                var p = ring[j][k];
+                var at = new Vector2(p.x, p.z);
+                int i = k * (N / counts[j]);
+                float lip = bSea[i] ? (1f - w[i]) * (j == last ? 0.014f : j == last - 1 ? 0.004f : 0f) * size : 0f;
+                float hx = Top(at + new Vector2(slopeStep, 0f), lip) - p.y, hz = Top(at + new Vector2(0f, slopeStep), lip) - p.y;
+                var nrm = new Vector3(-hx, slopeStep, -hz).normalized;
+                float dry = Mathf.PerlinNoise(seed * 1.3f + p.x / size * 5f, seed * 0.4f + p.z / size * 5f);
+                var col = grass * Mathf.Lerp(0.92f, 1.06f, dry);
+                col.a = 1f;
+                int v = topIndex[j][k] = b.AddVertex(p, nrm, col);
+                b.SetBand(v, 0f, 3.9f); // the ground's own texture (GroundDetail), soft rock grain
+                return v;
+            }
             void TopTri(int ja, int ka, int jb, int kb, int jc, int kc)
             {
                 float under = -0.001f * size; // (wholly under the ground)
                 if (ringH[ja][ka] < under && ringH[jb][kb] < under && ringH[jc][kc] < under) return;
-                Vector3 p0 = ring[ja][ka], p1 = ring[jb][kb], p2 = ring[jc][kc];
-                var m = (p0 + p1 + p2) / 3f;
-                float dry = Mathf.PerlinNoise(seed * 1.3f + m.x / size * 5f, seed * 0.4f + m.z / size * 5f);
-                b.AddTri(p0, p1, p2, Shade(rng, Color.Lerp(grass, grassDry, Mathf.Clamp01(dry * 1.4f - 0.55f)), 0.015f), m - Vector3.up * size);
+                var m = (ring[ja][ka] + ring[jb][kb] + ring[jc][kc]) / 3f;
+                b.AddSharedTri(TopVertex(ja, ka), TopVertex(jb, kb), TopVertex(jc, kc), m - Vector3.up * size);
             }
             for (int j = 0; j < last; j++)
             {
