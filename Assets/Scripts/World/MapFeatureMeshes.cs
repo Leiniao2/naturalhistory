@@ -160,9 +160,10 @@ namespace NaturalHistory.World
             }
             // bare: how much of the colour is bare rock (0 under snow, forest or grass), for the
             // per-pixel rock grain (MapFeature.shader RockDetail)
-            Color ColorAt(Vector2 at, Vector3 c, float up, out float bare)
+            Color ColorAt(Vector2 at, Vector3 c, float up, out float bare, out float ground)
             {
                 bare = 1f;
+                ground = 0f; // how much of the colour is the foot's borrowed ground (MapFeature.shader takes its texture there)
                 float rel = c.y - site.GroundAt(at);
                 // Grass and forest used to only ever reach a little way up a mountain's edge, because
                 // the edge itself barely dipped below the body's own height. Now a coastal edge's foot
@@ -179,6 +180,7 @@ namespace NaturalHistory.World
                     var rockHere = Color.Lerp(Rock, RockDark, hd) * Local(at).rock * Mathf.Lerp(0.74f, 1.05f, up);
                     var turfHere = Color.Lerp(Foothill, Foothill * 1.25f, Mathf.Clamp01(rel / maxH)) * (0.94f + 0.12f * hd);
                     bare = 1f - turf;
+                    ground = turf;
                     return Color.Lerp(rockHere, turfHere, turf);
                 }
                 var (snow, rockTint, near) = Local(at);
@@ -216,6 +218,7 @@ namespace NaturalHistory.World
                                 * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f - 0.12f * reach, 0.65f - 0.12f * reach, up)) * footZone;
                     color = Color.Lerp(color, footColor * shade * (0.92f + 0.16f * detail), cover);
                     bare *= 1f - cover;
+                    ground = cover;
                 }
                 // snow: lies on gentler ground above the snow line, and covers everything well above it.
                 // Never on the lower half of a range's height, nor in the foot band, except on ice-sheet
@@ -231,6 +234,7 @@ namespace NaturalHistory.World
                             * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.38f, 0.52f, up)) * fringe;
                 float snowed = Mathf.Max(lying, capping) * (snow >= 0.75f ? 1f : 1f - footZone);
                 bare *= 1f - snowed;
+                ground *= 1f - snowed;
                 return Color.Lerp(color, Snow * (0.97f + 0.03f * detail), snowed);
             }
 
@@ -242,12 +246,13 @@ namespace NaturalHistory.World
             var nrm = new Vector3[n + 1, n + 1];
             var col = new Color[n + 1, n + 1];
             var bare = new float[n + 1, n + 1];
+            var ground = new float[n + 1, n + 1];
             var index = new int[n + 1, n + 1];
             int Vertex(int u, int v)
             {
                 if (index[u, v] >= 0) return index[u, v];
                 index[u, v] = b.AddVertex(pos[u, v], nrm[u, v], col[u, v]);
-                b.SetBand(index[u, v], bare[u, v], 3f); // palette 3: mountain rock, grain per pixel
+                b.SetBand(index[u, v], bare[u, v], 3f + 0.9f * ground[u, v]); // palette 3: mountain rock, grain per pixel; + borrowed ground (MapFeature.shader GroundDetail)
                 return index[u, v];
             }
             void Tri(int u0, int v0, int u1, int v1, int u2, int v2)
@@ -266,7 +271,7 @@ namespace NaturalHistory.World
                     var at = (ca * u + cb * v) / n;
                     pos[u, v] = Point(at);
                     nrm[u, v] = NormalAt(at, pos[u, v].y);
-                    col[u, v] = ColorAt(at, pos[u, v], nrm[u, v].y, out bare[u, v]);
+                    col[u, v] = ColorAt(at, pos[u, v], nrm[u, v].y, out bare[u, v], out ground[u, v]);
                     index[u, v] = -1;
                 }
                 for (int u = 0; u < n; u++)

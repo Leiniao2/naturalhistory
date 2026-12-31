@@ -269,6 +269,18 @@ namespace NaturalHistory.World
                 if (cell.HasRiver && feature == TerrainFeature.Oasis) feature = TerrainFeature.None; // no pond where a river runs through
                 cell.SetFeature(feature);
             }
+            // Rivers were laid out (ApplyClimate) against each tile's terrain before this period's was
+            // set just above, so a tile that became a mountain could keep a river - and its waterfall
+            // was then built at the tile's flat top, buried in the massif with only bits of its white
+            // curtain and blue-green pool poking through. Lay them out again on the terrain as shown.
+            int riverPeaks = 0;
+            foreach (var cell in cells) if (cell.Terrain != null && cell.IsMountain && cell.HasRiver) riverPeaks++;
+            if (riverPeaks > 0)
+            {
+                Debug.Log($"[HexGrid] {riverPeaks} mountain tiles had a river from the terrain before; rivers laid out again");
+                GenerateRivers(WorldSeed);
+                UpdateCellMeshes();
+            }
             if (IceLayout() != meshedIce) UpdateCellMeshes(); // the period's ice differs from the shapes built: its seams and shelves
             yield return null;
             var landforms = PlaceLandformsSteps(age);
@@ -493,7 +505,7 @@ namespace NaturalHistory.World
                 if (unique) { yaw = 0f; tint = Color.white; }
                 if (hill != null) // a hill: the swell, with its plants and props on top of it
                 {
-                    AddFeatureObject(cell, hill, 0f, Vector3.one, Color.white);
+                    SetMassifGround(AddFeatureObject(cell, hill, 0f, Vector3.one, Color.white), cell);
                     if (mesh != null)
                     {
                         var propsOnHill = AddFeatureObject(cell, mesh, yaw, scale, tint);
@@ -503,7 +515,8 @@ namespace NaturalHistory.World
                     continue;
                 }
                 var feature = AddFeatureObject(cell, mesh, yaw, scale, tint);
-                if (saddle != null) AddFeatureObject(cell, saddle, 0f, Vector3.one, Color.white);
+                if (unique && (cell.IsMountain || cell.Feature == TerrainFeature.Mesa)) SetMassifGround(feature, cell);
+                if (saddle != null) SetMassifGround(AddFeatureObject(cell, saddle, 0f, Vector3.one, Color.white), cell);
                 if (!unique) MarkPlantProp(cell, feature, under: false); // plants, reefs, details (a habitat grove may stand in for them)
                 if (cell.Feature == TerrainFeature.Volcano && Application.isPlaying)
                     feature.AddComponent<VolcanoSmoke>().Init(cellSize, WorldSeed ^ (q * 7919 + r * 104729));
@@ -1313,6 +1326,20 @@ namespace NaturalHistory.World
 
         // No collider: clicks pass through the prop to the hex tile underneath.
         // A negative scale.x mirrors the prop; Unity flips culling for it automatically.
+        // A massif's foot shows its tile's ground texture where it borrows the ground's colour
+        // (MapFeature.shader GroundDetail), at the terrain's own world tiling (HexTerrain.shader)
+        private static void SetMassifGround(GameObject go, HexCell cell)
+        {
+            var tex = cell.BlendTexture;
+            float tiling = cell.BlendTiling;
+            if (tex == null || tiling <= 0f || !go.TryGetComponent<MeshRenderer>(out var mr)) return;
+            var block = new MaterialPropertyBlock();
+            mr.GetPropertyBlock(block);
+            block.SetTexture("_GroundTex", tex);
+            block.SetFloat("_GroundTiling", tiling);
+            mr.SetPropertyBlock(block);
+        }
+
         private GameObject AddFeatureObject(HexCell cell, Mesh mesh, float yaw, Vector3 scale, Color tint)
         {
             var go = new GameObject(mesh.name);

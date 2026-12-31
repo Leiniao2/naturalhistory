@@ -20,6 +20,10 @@ Shader "NaturalHistory/MapFeature"
     Properties
     {
         _Color ("Tint", Color) = (1, 1, 1, 1)
+        // A massif's foot (HexGrid.SetMassifGround): the ground texture of its tile and its world tiling, so
+        // the grass or sand the foot borrows its colour from shows the same grain as the tile beside it
+        [HideInInspector] _GroundTex ("Massif foot ground texture", 2D) = "white" {}
+        [HideInInspector] _GroundTiling ("Massif foot ground tiling (0: none)", Float) = 0
         _Flap ("Wing angle (radians)", Float) = 0
         _FlapRoot ("Wing root (half body width)", Float) = 0
         _FlapSpan ("Wing tip (half span)", Float) = 1
@@ -100,6 +104,7 @@ Shader "NaturalHistory/MapFeature"
             UNITY_DEFINE_INSTANCED_PROP(float4, _Burn)       // burnt plants (HexGrid.SetBurnt): see BurntAway, BurnShade
             UNITY_DEFINE_INSTANCED_PROP(float4, _Coat)       // snow or dust on plants (HexGrid.SetCoat): see CoatShade
             UNITY_DEFINE_INSTANCED_PROP(float4, _CoatHow)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _GroundTiling) // massif foot (GroundDetail)
         UNITY_INSTANCING_BUFFER_END(NHProps)
         #define _Color          UNITY_ACCESS_INSTANCED_PROP(NHProps, _Color)
         #define _Flap           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Flap)
@@ -132,9 +137,24 @@ Shader "NaturalHistory/MapFeature"
         #define _Burn           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Burn)
         #define _Coat           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Coat)
         #define _CoatHow        UNITY_ACCESS_INSTANCED_PROP(NHProps, _CoatHow)
+        #define _GroundTiling   UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundTiling)
         #define NH_GROUNDFIT_DECLARED // MapFeatureFlap.cginc: don't declare _GroundFitA/B again
         TEXTURE2D(_DetailNormal);
         SAMPLER(sampler_DetailNormal);
+        TEXTURE2D(_GroundTex);
+        SAMPLER(sampler_GroundTex);
+
+        // A massif's foot where it borrows the neighbouring ground (band.y 3..3.9: World/MapFeatureMeshes
+        // CreateMassif): that ground texture's light and shade, relative to its own average, on top of
+        // the borrowed colour, projected in world space as the terrain tiles are (HexTerrain.shader)
+        void GroundDetail(float3 positionWS, half cover, inout half3 albedo)
+        {
+            if (cover < 0.001 || _GroundTiling <= 0) return;
+            float2 uv = positionWS.xz * _GroundTiling;
+            half3 tex = SAMPLE_TEXTURE2D(_GroundTex, sampler_GroundTex, uv).rgb;
+            half3 avg = SAMPLE_TEXTURE2D_LOD(_GroundTex, sampler_GroundTex, uv, 12).rgb;
+            albedo *= lerp(1.0, clamp(tex / max(avg, 0.03), 0.3, 2.0), cover);
+        }
 
         // Insect wing membranes: keep a share `keep` of their pixels, dropped by interleaved gradient
         // noise (an ordered 4x4 Bayer dither showed as a regular grid: a window screen on the wings)
@@ -320,7 +340,11 @@ Shader "NaturalHistory/MapFeature"
                     n = normalize(dn.x * t + dn.y * b + dn.z * n);
                 }
                 half3 albedo = i.color.rgb * _Color.rgb;
-                if (i.band.y > 2.5) RockDetail(i.positionWS, i.band.x, n, albedo); // mountain rock (MapFeatureFlap)
+                if (i.band.y > 2.5) // mountain rock (MapFeatureFlap), and the foot's borrowed ground
+                {
+                    RockDetail(i.positionWS, i.band.x, n, albedo);
+                    GroundDetail(i.positionWS, saturate((i.band.y - 3.0) / 0.9), albedo);
+                }
                 else if (i.band.y > 0.5) albedo *= BandColor(i.band);
                 albedo *= FurShade(i.furPos, i.furNormal, i.color.a);
                 half leafShade = LeafShade(i.furPos, i.furNormal, i.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
