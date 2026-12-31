@@ -215,7 +215,7 @@ namespace NaturalHistory.World
             // many narrow columns, small headlands and a relief capped by the tile's size, so its edge
             // winds in small irregular steps instead of a few big triangles
             bool land = floor > 0f;
-            int cols = land ? 60 : 18; // finer columns: smaller facets read as rougher, less blocky rock
+            int cols = land ? 96 : 18; // finer columns: smaller facets read as rougher, less blocky rock
             var a = rim[2 * e]; var m = rim[2 * e + 1]; var c = rim[(2 * e + 2) % 12];
             var outward = (dirs[e] + dirs[(e + 1) % 6]).normalized;
             var rng = new System.Random(tileSeed * 104729 + e * 7919 + Mathf.RoundToInt(a.y * 1e4f) * 31 + Mathf.RoundToInt(c.y * 1e4f) * 17 + Mathf.RoundToInt(m.y * 1e4f));
@@ -291,7 +291,15 @@ namespace NaturalHistory.World
                         // still closes flush against the tile's own flat top with no sliver gaps
                         y -= 0.15f * plan; // headland caps dip slightly seaward
                         // (a land cliff's top edge also winds in small, fine wiggles)
-                        float wind = land ? taper * 0.03f * tileRadius * (Mathf.PerlinNoise(noiseSeed * 1.7f + t * 40f, noiseSeed * 0.6f) - 0.5f) * 2f : 0f;
+                        // (outward only, a few octaves from broad to very fine, so no stretch of the rim reads as a hex edge)
+                        float wind = 0f;
+                        if (land)
+                        {
+                            float n1 = Mathf.PerlinNoise(noiseSeed * 1.7f + t * 9f,  noiseSeed * 0.6f);
+                            float n2 = Mathf.PerlinNoise(noiseSeed * 2.9f + t * 31f, noiseSeed * 0.3f);
+                            float n3 = Mathf.PerlinNoise(noiseSeed * 4.3f + t * 83f, noiseSeed * 0.9f);
+                            wind = Mathf.Min(1f, Arch(t) * 4f) * tileRadius * (0.035f * n1 + 0.03f * n2 + 0.022f * n3);
+                        }
                         grid[k, 0] = new Vector3(top.x, Mathf.Max(floor, y), top.z) + outward * (plan + wind);
                         continue;
                     }
