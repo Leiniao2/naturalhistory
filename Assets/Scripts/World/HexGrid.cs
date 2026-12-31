@@ -1550,8 +1550,11 @@ namespace NaturalHistory.World
                         if (!wet)
                         {
                             float? pin = null;
-                            if (Land(a) && Step(a)) pin = Mathf.Min(pin ?? float.PositiveInfinity, Mathf.Min(h, a.SurfaceHeight));
-                            if (Land(b) && Step(b)) pin = Mathf.Min(pin ?? float.PositiveInfinity, Mathf.Min(h, b.SurfaceHeight));
+                            // (not on the higher side of a land cliff: its rock face stands on the rim at full height,
+                            // and pinning the corner down made that rim a tent, a big triangle on every edge)
+                            bool Rock(HexCell c) => IsLandCliff(cell, c) && cell.Elevation > c.Elevation;
+                            if (Land(a) && Step(a) && !Rock(a)) pin = Mathf.Min(pin ?? float.PositiveInfinity, Mathf.Min(h, a.SurfaceHeight));
+                            if (Land(b) && Step(b) && !Rock(b)) pin = Mathf.Min(pin ?? float.PositiveInfinity, Mathf.Min(h, b.SurfaceHeight));
                             if (pin.HasValue) corners[i] = pin.Value;
                         }
                     }
