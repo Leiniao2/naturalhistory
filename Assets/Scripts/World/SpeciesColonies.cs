@@ -110,7 +110,9 @@ namespace NaturalHistory.World
         // Cambrian trilobite reads clearly next to Anomalocaris, and the zoom shrinks smoothly over
         // all thirteen periods, from EarlyAgeZoom in the Ediacaran to LateAgeZoom in the Quaternary
         // (AgeZoom). Zoomed-in groups show fewer members.
-        private const float EarlyAgeZoom         = 2.5f;
+        // (Experiment: EarlyAgeZoom is 1, so no age is zoomed. A zoom times a cube root of the length
+        // drew every animal near the zoom times SizeSpanPerMetre whatever its size. It was 2.5.)
+        private const float EarlyAgeZoom         = 1f;
         private const float LateAgeZoom          = 1f;
         private const GeologicalAge ZoomFadeFrom = GeologicalAge.Ediacaran;
         private const GeologicalAge ZoomFadeTo   = GeologicalAge.Quaternary;
