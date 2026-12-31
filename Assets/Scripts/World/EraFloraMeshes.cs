@@ -437,7 +437,7 @@ namespace NaturalHistory.World
             AgeDensity = AgeBoost(age);
             AgeWaterDensity = WaterBoost(age);
             AgeWaterSize = SpeciesColonies.AgeZoom(age);
-            AgeThin = age >= GeologicalAge.Cretaceous ? 0.8f : 1f;
+            AgeThin = 0.8f;
         }
 
         // Cave and soil fungi in the late periods: one clump in five left out (UnderMeshes)
@@ -449,27 +449,10 @@ namespace NaturalHistory.World
         // Water plants' era zoom, same curve as AgeSize and as animals (SpeciesColonies.AgeZoom): an
         // Ediacaran alga a few centimetres wide is grown enough to still read on the seabed (UnderMeshes)
         static float AgeWaterSize = 1f;
-        static float WaterBoost(GeologicalAge age) => age switch
-        {
-            // later periods 20% sparser than they were (1.3 / 1.6 / 1.9 / 2.3): the beds stay full
-            // but lighter to draw, and many of their tiles are painted meadows anyway (HexGrid.Under)
-            <= GeologicalAge.Silurian   => 1f,
-            <= GeologicalAge.Permian    => 1.04f,
-            <= GeologicalAge.Jurassic   => 1.28f,
-            GeologicalAge.Cretaceous    => 0.98f, // the last periods twice 20% sparser (were 1.52 / 1.84, then 1.22 / 1.47):
-            _                           => 1.18f, // their seas are large and more of their beds are painted meadows
-        };
-        static float AgeBoost(GeologicalAge age) => age switch
-        {
-            // the first land plants a little fewer than they were (1.6 / 1.5 / 1.3), each drawn in
-            // more detail with its spore sacs or cones (size itself now follows AgeZoom, SetAgeBoost)
-            <= GeologicalAge.Silurian      => 1.3f,
-            GeologicalAge.Devonian         => 1.2f,
-            GeologicalAge.Carboniferous    => 1.15f,
-            GeologicalAge.Permian          => 1.2f,
-            GeologicalAge.Triassic         => 1.1f,
-            _                              => 0.5f, // Jurassic on: plants are big enough to see, so half as many
-        };
+        // No age parameter, as the animals' zoom is gone (SpeciesColonies.AgeZoom): every period's beds and
+        // ground cover are the modern ones (what the Quaternary used to have)
+        static float WaterBoost(GeologicalAge age) => 1.18f;
+        static float AgeBoost(GeologicalAge age) => 0.5f;
         // Land tiles in every period: 1.5x the ground plants and flowers, packed a little closer
         // so they all fit in the hex (trees are a fixed handful a tile: CreatePlantStand)
         const float LandDensity = 1.5f;

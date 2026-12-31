@@ -57,13 +57,13 @@ namespace NaturalHistory.World
         // there and fan out to [MinSpan, MaxSpan] by the Quaternary, on the same geometric curve as
         // AgeZoom (see MinSpanAt/MaxSpanAt). This applies to plants too (EraFloraMeshes.PlantSpan).
         private const float MaxSpan              = 2.0f; // in cells, from the Quaternary onward
-        private const float EarlyMaxSpan         = 0.75f; // ...in the Ediacaran
+        private const float EarlyMaxSpan         = MaxSpan; // (Experiment: no age narrows the span, as no age is zoomed: it was 0.75 in the Ediacaran)
         private const float TileSpan             = 1f;   // a tile's width, in cells
         private const float LargeFlierCm         = 90f;  // fliers this long or longer stand alone on their tile
         // Whatever the real size or framing, nothing is drawn smaller than this, the same for every
         // animal, flying or not, insect, vertebrate or microbe, in every age
         private const float MinSpan              = 0.10f; // from the Quaternary onward
-        private const float EarlyMinSpan         = 0.25f; // ...in the Ediacaran
+        private const float EarlyMinSpan         = MinSpan; // (it was 0.25 in the Ediacaran)
         // ...and however thin its body (a brittle star's five thin arms, a sea lily's fronds, a
         // stick insect), its silhouette is drawn at least about this big: a model is enlarged, up to
         // MaxVisibleBoost times and MaxVisibleSpan, until a square as big as its largest silhouette (from above or the
