@@ -203,6 +203,12 @@ namespace NaturalHistory.World
                     s.glow = f.glowing ? 1f - 0.75f * along : Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.82f, 0.98f, along));
                 }
                 h += s.flow * 0.01f * size; // a flow's thickness
+                // The tile's own ground falls away to the rim in a hex-shaped ramp (flat middle, then the slope to
+                // the neighbours); with only a cone on it, the ramp stood out as a hexagonal, cliff-rocked flank
+                // round the cone. Fill it up to the flat top inside a circle and let the fill die away toward
+                // the edge midpoints: the cone then stands on a round mound that meets the rim all round
+                float ramp = Ground(p);
+                if (ramp < 0f) h += -ramp * (1f - Mathf.SmoothStep(0.55f, 1f, p.magnitude / apothem));
                 // down to the tile surface at the hex's edge, where the neighbours' ground carries on
                 float edge = float.MaxValue;
                 foreach (var n in edgeNormals) edge = Mathf.Min(edge, apothem - Vector2.Dot(p, n));
