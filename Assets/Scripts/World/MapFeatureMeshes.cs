@@ -49,7 +49,7 @@ namespace NaturalHistory.World
         }
 
         // Tallest a summit gets above its tile, × cell size
-        public const float MassifHeight = 1.6f;
+        public const float MassifHeight = 1.2f;
 
         // A tree on a mountain's slopes, of its period (as on the forest tiles, EraFloraMeshes): the
         // first conifers to take to the uplands (Walchia, Permian), Voltzia (Triassic), araucarias

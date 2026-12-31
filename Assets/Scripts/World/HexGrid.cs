@@ -51,7 +51,7 @@ namespace NaturalHistory.World
         [SerializeField] private TerrainType defaultTerrain;
         [SerializeField] private int seed = 0;          // 0 = random each Play
         [SerializeField] private int previewSeed = 12345; // used in Edit mode when seed is 0
-        private const float ElevationStep = 0.16f; // world height of one terrace level (tiles slope into each other, so land still reads as continuous)
+        private const float ElevationStep = 0.08f; // world height of one terrace level (tiles slope into each other, so land still reads as continuous)
         [Tooltip("Period whose plants the Edit-mode preview shows. In Play mode the map follows AgeManager.")]
         [SerializeField] private GeologicalAge previewAge = GeologicalAge.Quaternary;
 
@@ -436,7 +436,7 @@ namespace NaturalHistory.World
                         saddle = CreateMountainFor(cell, r, rng, age, saddle: true); // joined to the mountains or volcanoes beside it
                         if (saddle != null) Track(saddle);
                         // as tall as the peaks round it (MassifHeight) or taller; in a range only the tall forms
-                        mesh = Track(MapFeatureMeshes.CreateVolcano(rng, cellSize, R(1.3f, 1.65f), p => LocalGround(cell, p),
+                        mesh = Track(MapFeatureMeshes.CreateVolcano(rng, cellSize, R(0.975f, 1.2375f), p => LocalGround(cell, p),
                                      MapFeatureMeshes.PickVolcanoForm(rng, ColdPeak(cell, r), false, inRange: saddle != null))); unique = true; others++;
                         break;
                     case TerrainFeature.ConiferForest:   mesh = Forest(cell, "Conifer",   conifers);  forests++; break;
@@ -1546,12 +1546,17 @@ namespace NaturalHistory.World
             return EdgeNeighbors(from)[from.RiverOut] == to;
         }
 
-        // Water sits flat near sea level; land rises one ElevationStep per terrace level.
+        // Water sits flat near sea level; land rises one ElevationStep per terrace level. A
+        // mountain's rocky massif is sculpted on top of this terrace (CreateMountainFor), adding
+        // on average MassifHeight * cellSize * 0.61 more above it (MapFeatureMeshes.CreateMassif's
+        // 0.22..1.0 relief range), so its terrace sits that much lower: an elevation level is meant
+        // to read as the whole mountain's average height, not its foundation plus the massif on top.
         private float CellVisualHeight(HexCell cell) => cell.Terrain.kind switch
         {
             TerrainKind.SaltWater  => 0.02f,
             TerrainKind.FreshWater => 0.06f,
-            _                      => 0.12f + cell.Elevation * ElevationStep,
+            _                      => 0.12f + cell.Elevation * ElevationStep
+                                     - (cell.IsMountain ? MapFeatureMeshes.MassifHeight * cellSize * 0.61f : 0f),
         };
 
         // Water tiles are flat, bevelled prisms. Land tiles slope from a flat middle to a rim that
