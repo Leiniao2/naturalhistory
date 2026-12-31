@@ -217,12 +217,21 @@ namespace NaturalHistory.World
                     color = Color.Lerp(color, footColor * shade * (0.92f + 0.16f * detail), cover);
                     bare *= 1f - cover;
                 }
-                // snow: lies on gentler ground above the snow line, and covers everything well above it
-                float lying = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(snowY - 0.02f * maxH, snowY + 0.02f * maxH, rel))
-                            * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.38f, 0.52f, up));
-                float capping = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(snowY + 0.3f * (maxH - snowY), snowY + 0.5f * (maxH - snowY), rel));
-                bare *= 1f - Mathf.Max(lying, capping);
-                return Color.Lerp(color, Snow * (0.97f + 0.03f * detail), Mathf.Max(lying, capping));
+                // snow: lies on gentler ground above the snow line, and covers everything well above it.
+                // Never on the lower half of a range's height, nor in the foot band, except on ice-sheet
+                // mountains: a cool peak's low snow line otherwise left white patches on the gentle
+                // shoulders and ledges right down by its foot, while its steep summit stayed bare.
+                float snowLine = snow >= 0.75f ? snowY : Mathf.Max(snowY, 0.55f * maxH);
+                float capLow  = snowLine + 0.3f * (maxH - snowLine);
+                float capping = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(capLow, snowLine + 0.5f * (maxH - snowLine), rel));
+                // gentle-ground snow only as a ragged fringe just under a cap: a peak too low for a cap
+                // gets no snow at all, not stray white patches on its ledges
+                float fringe = snow >= 0.75f ? 1f : Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(capLow - 0.12f * maxH, capLow, rel));
+                float lying = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(snowLine - 0.02f * maxH, snowLine + 0.02f * maxH, rel))
+                            * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.38f, 0.52f, up)) * fringe;
+                float snowed = Mathf.Max(lying, capping) * (snow >= 0.75f ? 1f : 1f - footZone);
+                bare *= 1f - snowed;
+                return Color.Lerp(color, Snow * (0.97f + 0.03f * detail), snowed);
             }
 
             // Each of the 6 triangles (centre, corner i, corner i+1) is cut into a lattice; points on

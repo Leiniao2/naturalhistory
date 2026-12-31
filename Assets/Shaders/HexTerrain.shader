@@ -241,7 +241,14 @@ Shader "NaturalHistory/HexTerrain"
                     }
                     freq *= 2.3;
                 }
-                return _CliffTint.rgb * clamp(1.0 + 0.3 * grain * shown, 0.7, 1.2);
+                // The massif's own rock colour (MapFeatureMeshes.CreateMassif ColorAt) times the tint, a
+                // steep face's shade. _CliffTint alone is only that tint (about 1), meant to multiply a
+                // rock colour, never to be one: shown bare it came out near white. Mottled by soft
+                // noise, not the massif's height bands: on a sheer wall those read as zebra stripes.
+                const half3 rockLight = half3(0.46, 0.42, 0.38), rockDark = half3(0.36, 0.33, 0.31);
+                float detail = MassifNoise(positionWS * 2.0) * 0.6 + MassifNoise(positionWS * 5.0 + 31.0) * 0.4;
+                half3 rock   = lerp(rockLight, rockDark, smoothstep(0.3, 0.7, detail));
+                return rock * _CliffTint.rgb * 0.8 * clamp(1.0 + 0.3 * grain * shown, 0.7, 1.2);
             }
 
             // Bare rock on steep land faces, darker and wet near the waterline. cw1/cw2 (0..1, from
