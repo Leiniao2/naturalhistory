@@ -565,6 +565,7 @@ namespace NaturalHistory.World
             var origin = cell.Coordinates.ToWorldPosition(cellSize);
             site.Relief = p => MountainRelief(new Vector2(origin.x + p.x, origin.z + p.y));
             site.Detail = p => MountainDetail(new Vector2(origin.x + p.x, origin.z + p.y));
+            site.Origin = new Vector2(origin.x, origin.z);
 
             var neighbors = EdgeNeighbors(cell);
             for (int e = 0; e < 6; e++)

@@ -46,10 +46,26 @@ namespace NaturalHistory.World
             public System.Func<Vector2, float> GroundAt; // tile surface at a local point, relative to the tile top
             public System.Func<Vector2, float> Relief;   // 0..1 ruggedness, continuous over the whole map
             public System.Func<Vector2, float> Detail;   // 0..1 smooth small-scale noise for colour variation, also map-wide
+            public Vector2 Origin;      // this tile's centre, in world XZ (CoastWarp needs true world position)
         }
 
         // Tallest a summit gets above its tile, × cell size
         public const float MassifHeight = 1.2f;
+
+        // How far a massif's foot wanders sideways off the hex's true straight edge, × its apothem
+        public const float CoastWarpAmount = 0.12f;
+
+        // A small, smooth, deterministic wiggle in world XZ, used to bend a massif's foot off the
+        // hex grid's dead-straight edges into something that reads as a winding coastline or
+        // mountainside instead. Both tiles sharing an edge evaluate this at the very same world
+        // point (CreateMassif passes site.Origin + p, a true world position), so their massifs
+        // still meet there after warping - there is no separate agreement to maintain.
+        static Vector2 CoastWarp(Vector2 w)
+        {
+            float wx = Mathf.Sin(w.x * 11f + w.y * 7.7f + 1.3f) * 0.65f + Mathf.Sin(w.x * 23f - w.y * 13.8f + 4.1f) * 0.35f;
+            float wz = Mathf.Sin(w.y * 11f - w.x * 8.8f + 2.7f) * 0.65f + Mathf.Sin(w.y * 23f + w.x * 11.5f + 0.6f) * 0.35f;
+            return new Vector2(wx, wz);
+        }
 
         // A tree on a mountain's slopes, of its period (as on the forest tiles, EraFloraMeshes): the
         // first conifers to take to the uplands (Walchia, Permian), Voltzia (Triassic), araucarias
@@ -198,7 +214,12 @@ namespace NaturalHistory.World
                 }
                 else y = site.GroundAt(p) + m * maxH * (0.22f + 0.78f * site.Relief(p)) - 0.02f * size * (1f - m) * (1f - crust)
                          + crust * size * (0.012f + 0.045f * site.Relief(p));
-                return new Vector3(p.x, y, p.y);
+                // The mask, the colour and the ground height above all still read the true, unwarped
+                // local point p - only the rendered foot itself wanders sideways near the edge (off by
+                // (1-m), so deep inside the body stays exactly where it was), off the hex's straight line
+                var xz = p;
+                if (!site.Hill && !site.Table) xz += CoastWarp(site.Origin + p) * (CoastWarpAmount * site.Apothem) * (1f - m);
+                return new Vector3(xz.x, y, xz.y);
             }
             // Snow line, rock tint and forest cover: this tile's own (the summit's), easing to the
             // value specific to whichever edge is nearest - so a rainforest foot on one side of a
