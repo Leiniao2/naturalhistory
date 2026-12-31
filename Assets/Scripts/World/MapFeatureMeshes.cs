@@ -153,7 +153,7 @@ namespace NaturalHistory.World
                 if (m >= 1f) return 1f;
                 // The foot ends along an irregular line (map-wide noise, so neighbours agree) rather
                 // than tracing the hex outline
-                float t = 0.35f * site.Detail(p);
+                float t = 0.55f * site.Detail(p);
                 return Mathf.Clamp01((m - t) / (1f - t));
             }
             // Below the tile surface where the mask is 0, so the massif's edge hides under the ground
@@ -171,9 +171,12 @@ namespace NaturalHistory.World
                 float ny = steepEps / Mathf.Sqrt(gx * gx + gz * gz + steepEps * steepEps);
                 float w = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.45f, ny));
                 if (w <= 0f) return 0f;
-                // flush with the ground right at the rim, which the neighbour shares
+                // flush with the ground right at the rim, which the neighbour shares; the rim itself
+                // wobbles by the same map-wide noise as Mask's foot line, so it doesn't trace a
+                // perfectly straight line parallel to the tile's true edge
+                float wobble = 0.5f * site.Apothem * (site.Detail(p) - 0.5f);
                 for (int e = 0; e < 6; e++)
-                    if (!site.Joined[e]) w *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(EdgeDistance(e, p) / (0.06f * site.Apothem)));
+                    if (!site.Joined[e]) w *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((EdgeDistance(e, p) - wobble) / (0.06f * site.Apothem)));
                 return w;
             }
             Vector3 Point(Vector2 p)
