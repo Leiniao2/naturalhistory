@@ -339,12 +339,12 @@ namespace NaturalHistory.World
                 int from = b.VertexCount;
                 var treeRoot = new Vector3(p.x, 0f, p.y);
                 AddCanopyPlant(b, rng, treeRoot, s, plant);
-                b.ScaleFrom(from, treeRoot, MeasuredSpanScale(b, from, treeRoot, plant));
+                b.ScaleFrom(from, treeRoot, MeasuredSpanScale(b, from, treeRoot, plant) * StandCrown);
                 if (climber != null && (i == feature || rng.NextDouble() < ClimberShare))
                 {
                     int climberFrom = b.VertexCount;
                     AddClimber(b, rng, treeRoot, from, s, climber);
-                    b.ScaleFrom(climberFrom, treeRoot, MeasuredSpanScale(b, climberFrom, treeRoot, climber));
+                    b.ScaleFrom(climberFrom, treeRoot, MeasuredSpanScale(b, climberFrom, treeRoot, climber) * StandCrown);
                 }
                 b.SinkBase(from, 0.02f * size, 0.12f * size);
             }
@@ -368,6 +368,9 @@ namespace NaturalHistory.World
         // Forests are thinned to this share of their trees, so the crowns don't hide the animals under them
         // (not the few big trees of a banyan or flame-tree stand)
         const float StandThin = 0.65f;
+        // A canopy tree's data size is a span of about 1.2 tiles' width on average (up to 1.9), wider than the
+        // tile it stands on: drawn at that size the crowns piled up into one roof. A stand draws them this much smaller.
+        const float StandCrown = 0.7f;
         static int Thin(int trees) => Mathf.Max(3, Mathf.RoundToInt(trees * StandThin));
 
         // Share of a stand's trees (besides the big middle one) that a climber grows on
