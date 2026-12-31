@@ -16,6 +16,8 @@ namespace NaturalHistory.EditorTools
     // size and member count in Temp/nh_lineup.txt. One row per line: "<period> <species id> ...",
     // e.g. "Cambrian trilobite anomalocaris pikaia"; "close <period> <id> ..." stands them closer, each
     // in a square as wide as the biggest of them, to see small ones. The objects it adds are removed again.
+    // Prefix an id with "rest:" to show that species' restModel (species.json) instead of its
+    // walking model, e.g. "close Quaternary rest:ursus_maritimus ursus_maritimus".
     [InitializeOnLoad]
     public static class LineupShotOnRequest
     {
@@ -39,6 +41,15 @@ namespace NaturalHistory.EditorTools
             catch (System.Exception e) { File.WriteAllText("Temp/nh_lineup.txt", e.ToString()); }
         }
 
+        private static Mesh RestMesh(SpeciesDefinition def)
+        {
+            var path = string.IsNullOrEmpty(def.restModel) ? def.femaleRestModel : def.restModel;
+            if (string.IsNullOrEmpty(path)) return null;
+            var model = ContentPacks.Load<GameObject>(path);
+            var filter = model != null ? model.GetComponentInChildren<MeshFilter>() : null;
+            return filter != null ? filter.sharedMesh : null;
+        }
+
         private static void Shoot(string[] args, int row, StringWriter log)
         {
             if (GameDataLoader.Species == null) GameDataLoader.Initialize();
@@ -53,10 +64,11 @@ namespace NaturalHistory.EditorTools
             if (close)
             {
                 step = 0f;
-                foreach (var id in args.Skip(1))
+                foreach (var idArg in args.Skip(1))
                 {
+                    var id = idArg.StartsWith("rest:") ? idArg.Substring(5) : idArg;
                     var d = GameDataLoader.GetSpecies(id);
-                    var m = d != null ? SpeciesColonies.LoadMesh(d) : null;
+                    var m = d != null ? (idArg.StartsWith("rest:") ? RestMesh(d) : SpeciesColonies.LoadMesh(d)) : null;
                     if (m == null || !System.Enum.TryParse(d.mapStyle, true, out ColonyStyle s)) continue;
                     int c = 3;
                     step = Mathf.Max(step, SpeciesColonies.MemberSpan(d, m, s, age, ref c) * 1.3f);
@@ -78,9 +90,11 @@ namespace NaturalHistory.EditorTools
                 t.AddComponent<MeshFilter>().sharedMesh = tile;
                 t.AddComponent<MeshRenderer>().sharedMaterial = material;
 
-                var def = GameDataLoader.GetSpecies(args[i + 1]);
-                var mesh = def != null ? SpeciesColonies.LoadMesh(def) : null;
-                if (mesh == null) { log.WriteLine($"  {args[i + 1]}: no species or mesh"); continue; }
+                bool rest = args[i + 1].StartsWith("rest:");
+                var id = rest ? args[i + 1].Substring(5) : args[i + 1];
+                var def = GameDataLoader.GetSpecies(id);
+                var mesh = def != null ? (rest ? RestMesh(def) : SpeciesColonies.LoadMesh(def)) : null;
+                if (mesh == null) { log.WriteLine($"  {args[i + 1]}: no species, mesh, or restModel"); continue; }
                 if (!System.Enum.TryParse(def.mapStyle, true, out ColonyStyle style)) style = ColonyStyle.Drift;
                 int count = 3;
                 float span = SpeciesColonies.MemberSpan(def, mesh, style, age, ref count);

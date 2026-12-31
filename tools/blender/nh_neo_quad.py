@@ -288,6 +288,16 @@ def feet(b, L, top, foot, r, front):
         for a in (-0.5, 0.0, 0.5):
             tip = foot + Vector((math.sin(a) * r * 0.9, -r * 1.6, r * 0.8))
             s._claws.append((tip, Vector((0, 0.6, -1)).normalized(), r * 1.4))
+    elif kind == "pillar":
+        # broad flat pad (proboscidean / rhino / hippo pillar leg): the WALKING leg_front/leg_hind
+        # draw a single thick tube all the way down to this pad and return before ever reaching
+        # feet() (s.foot == "pillar" is handled inline there, rest_spec/REST aside). But
+        # leg_front_rest/leg_hind_rest (generic, used by any species that hasn't overridden them)
+        # always finish by calling feet() for every foot kind, so without this case a "pillar"
+        # species' REST legs ended in a bare stump with no foot at all; this adds just the pad,
+        # matching the walking leg's own, since the limb segment itself is already drawn by the caller.
+        b.add(nh.ellipsoid(tuple(foot + Vector((0, -r * 0.1, r * 0.35))), (r * 0.95 * s.foot_r, r * 1.0 * s.foot_r, r * 0.4)),
+              colour_of(s, LEG))
 
 
 # ------------------------------------------------------------ lying-down rest pose (generic)

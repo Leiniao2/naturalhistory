@@ -19,10 +19,17 @@ Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 stag's scale beside him: no antlers, about 0.93x linear (80% of the mass), a slimmer neck
 without the throat beard, a lower hump, the collar band fainter (as on the cave paintings of hinds).
 
-Usage:
-  blender --background --python tools/blender/megaloceros_giganteus.py -- [--female] [--render out.png]
+--rest: the lying-down pose (MegalocerosGiganteusRest.fbx / …FemaleRest.fbx, species.json
+restModel / femaleRestModel) - nh_neo_quad.py's generic opt-in rest=True sphinx pose (see
+ursus_maritimus.py for the mechanism); the custom antler/head parts in all_details/face_extra are
+placed through nh_neo_quad's own Layout.h(), so the great palmate antlers settle down with the
+head with no separate change.
 
-Output: Assets/Resources/Models/Species/MegalocerosGiganteus.fbx (MegalocerosGiganteusFemale.fbx)
+Usage:
+  blender --background --python tools/blender/megaloceros_giganteus.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/MegalocerosGiganteus.fbx (MegalocerosGiganteusFemale.fbx;
+--rest: …Rest.fbx)
 """
 
 import math
@@ -35,6 +42,12 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+
+FEMALE = "--female" in sys.argv
+# HEAD_ROWS/EAR/EAR_SET below are keyed by the species' base identity (stag vs hind), not by
+# s.name (which --rest suffixes with "Rest" for the export filename) - so REST doesn't break
+# these lookups or the stag-only antler check in all_details().
+BASE_NAME = "MegalocerosGiganteusFemale" if FEMALE else "MegalocerosGiganteus"
 
 ANTLER_SPAN = 1.75   # scale of the antlers: ~2.15 tip to tip, withers ~1.5 -> ~2.9 m on a 2 m stag
 
@@ -144,7 +157,7 @@ def deer_head(b, L):
     import bmesh
     s = L.s
     HL = s.head_len
-    rows = HEAD_ROWS[s.name]
+    rows = HEAD_ROWS[BASE_NAME]
     F, U = L.F, L.U
     X = Vector((1, 0, 0))
     bm = bmesh.new()
@@ -183,9 +196,9 @@ def deer_ears(b, L):
     """Big leaf-shaped deer ears on the sides of the poll behind and below the antler burrs, held
     out sideways and a little up and back (as on the head-on fallow buck photos)."""
     s = L.s
-    e = EAR[s.name]
+    e = EAR[BASE_NAME]
     for sx in (-1, 1):
-        (bt, bs, bu), (dx, dy, dz) = EAR_SET[s.name]
+        (bt, bs, bu), (dx, dy, dz) = EAR_SET[BASE_NAME]
         base = Vector(L.h(bt, sx * bs, bu))
         d = Vector((sx * dx, dy, dz)).normalized()
         tip = base + d * e
@@ -229,7 +242,7 @@ def face_details(mb, L, surf):
         pts = []
         for i in range(8):
             t = 0.64 + 0.33 * i / 7
-            hw = _row(HEAD_ROWS[s.name], t)[1]
+            hw = _row(HEAD_ROWS[BASE_NAME], t)[1]
             q, _n = surf.near(L.h(t, sx * hw * (1.0 - 0.6 * (i / 7) ** 3), -0.105 + 0.03 * i / 7))
             pts.append(tuple(q))
         mb.add(nh.tube(pts, [HL * 0.006] * 7 + [HL * 0.004], sides=6), dark)
@@ -238,8 +251,8 @@ def face_details(mb, L, surf):
         mb.add(nh.ellipsoid(tuple(p - Vector(n) * HL * 0.004), (HL * 0.035, HL * 0.010, HL * 0.008), subdivisions=2,
                             rotation=_orient(p, n) @ Matrix.Rotation(sx * 0.35, 3, "Z")), (0.12, 0.09, 0.07))
         # inner ear: a paler, darker-edged hollow on the front face of the ear
-        e = EAR[s.name]
-        (bt, bs, bu), (dx, dy, dz) = EAR_SET[s.name]
+        e = EAR[BASE_NAME]
+        (bt, bs, bu), (dx, dy, dz) = EAR_SET[BASE_NAME]
         base = Vector(L.h(bt, sx * bs, bu))
         d = Vector((sx * dx, dy, dz)).normalized()
         nrm = d.cross(Vector((0, 0, 1))).normalized()
@@ -254,7 +267,7 @@ def face_details(mb, L, surf):
 
 def all_details(mb, L, surf):
     face_details(mb, L, surf)
-    if L.s.name == "MegalocerosGiganteus":
+    if BASE_NAME == "MegalocerosGiganteus":
         palm_antlers(mb, L, surf)
 
 
@@ -265,7 +278,7 @@ def face_paint(s, co, n, c):
     t, x, u = _local(L, co)
     if t < -0.1 or t > 1.1 or u < -0.36 or u > 0.3 or abs(x) > 0.3:   # head only (not the throat / chest)
         return c
-    rows = HEAD_ROWS[s.name]
+    rows = HEAD_ROWS[BASE_NAME]
     r = _row(rows, min(max(t, rows[0][0]), rows[-1][0]))
     if t > 0.10 and u > r[2] * 0.55:   # forehead / brow
         c = nh.lerp(c, s.dark, 0.2 * nh.smoothstep(0.1, 0.3, t) * (1 - nh.smoothstep(0.75, 0.9, t)))
@@ -322,8 +335,10 @@ EAR = {"MegalocerosGiganteus": 0.20, "MegalocerosGiganteusFemale": 0.17}
 EAR_SET = {"MegalocerosGiganteus": ((0.02, 0.18, 0.05), (0.74, 0.62, -0.06)),
            "MegalocerosGiganteusFemale": ((0.04, 0.17, 0.12), (0.78, 0.40, 0.48))}
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="MegalocerosGiganteus",
+    name="MegalocerosGiganteusRest" if REST else "MegalocerosGiganteus",
+    rest=REST,
     leg_f=0.80, leg_h=0.80, length=1.08, girth=(0.21, 0.28), belly=1.05,
     hump=0.45, hump_y=-0.36,
     leg_r=(0.066, 0.068), leg_taper=0.45, foot="hoof", stride=0.16,
@@ -340,7 +355,7 @@ SPEC = q.Spec(
 )
 
 HIND = replace(
-    SPEC, name="MegalocerosGiganteusFemale",
+    SPEC, name="MegalocerosGiganteusFemaleRest" if REST else "MegalocerosGiganteusFemale",
     leg_f=0.75, leg_h=0.75, length=1.00, girth=(0.19, 0.26),
     hump=0.30,
     leg_r=(0.060, 0.062),

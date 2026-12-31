@@ -9,10 +9,15 @@ upward-curving horns, a shaggy dark-brown mane and beard over the head, neck and
 forelegs and a paler, shorter-haired body.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/bison_priscus.py -- [--render out.png]
+--rest: the lying-down pose (BisonPriscusRest.fbx, species.json restModel) - nh_neo_quad.py's
+generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism); the mane/beard/
+horn parts (bison_extra, extra=) are placed through nh_neo_quad's own Layout, so they settle down
+with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/BisonPriscus.fbx
+Usage:
+  blender --background --python tools/blender/bison_priscus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/BisonPriscus.fbx (--rest: BisonPriscusRest.fbx)
 """
 
 import math  # noqa: F401
@@ -243,8 +248,10 @@ def nose(mb, L, surf, size=0.022, col=(0.02, 0.015, 0.015)):
     mb.add(nh.ellipsoid(tuple(p - n * 0.006), (0.045, 0.008, 0.008), subdivisions=2, rotation=R), col)
 
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="BisonPriscus",
+    name="BisonPriscusRest" if REST else "BisonPriscus",
+    rest=REST,
     # longer legs (Steppe Bison mount, plains bison side photos: belly ~0.33 of withers height; r0 0.21)
     leg_f=0.76, leg_h=0.74, length=1.20, girth=(0.26, 0.28), belly=1.0,
     hump=0.0,

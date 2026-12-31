@@ -282,9 +282,9 @@
   "kind": "animal",
   "model": "AenocyonDirus",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-28",
-  "note": "Rebuilt on the canid kit (canis_lupus.py): wolf-type lofted body with dire proportions (trunk +5% long/+8% wide, limbs x1.15 thicker, carpus 0.125/hock 0.19 vs wolf 0.14/0.205), skull 0.31 m 10-12% broader with deeper muzzle, smaller ears, cupped ears, amber eyes, nose pad; mapHip 0.47; 30000->~11.6k tris. Colour inferred. Unverified in-game.",
+  "rounds": 6,
+  "date": "2026-12-31",
+  "note": "added restModel (AenocyonDirusRest): free extension of canis_lupus.py's canid kit rest pose (install() already wires kit_front_leg_rest/kit_hind_leg_rest/kit_tail_rest alongside the walking parts; see canis_lupus's own ledger note for the DROP/_v() mechanism) - this script already shared the kit via cl.install(_dire()), so it only needed its own rest=REST flag and name suffix, no new pose code. Visually verified (Blender render, quarter view): a sprawled lie scaled to the dire wolf's heavier proportions, matching the wolf's own precedent. Unverified in-game.",
   "dossier": "tools/dossiers/animals/aenocyon_dirus.md"
  },
  "aepycamelus_giraffinus": {
@@ -399,9 +399,9 @@
   "kind": "animal",
   "model": "AgriotheriumAfricanum",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "Lofted short-faced bear head (domed brow, stop, cheek ruffs, short deep muzzle, nose pad+nostrils, mouth line, forward eyes, cupped round ears, tan muzzle) replaces ball+tube snout; thick toed bear paws w/ claws; trunk widened 0.25->0.29, hump 0.22->0.16; colour inferred; 19.5k->20.0k tris; unverified in-game",
+  "rounds": 3,
+  "date": "2026-12-31",
+  "note": "added restModel (AgriotheriumAfricanumRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix. This script's install() overrides q.feet (a thick bear paw with toe bulges and claws, in place of the generic flat plantigrade pad) - since nh_neo_quad's leg_front_rest/leg_hind_rest call feet() by the same shared name, the bespoke paw carries over to the REST legs automatically with no extra work. Visually verified (Blender render): correct bear paws on the folded REST legs. Unverified in-game.",
   "dossier": "tools/dossiers/animals/agriotherium_africanum.md"
  },
  "ailurarctos_lufengensis": {
@@ -1002,9 +1002,9 @@
   "kind": "animal",
   "model": "AntilocapraAmericana",
   "verdict": "improved",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "8 rounds: new slim legs (were lumpy posts), shorter deeper barrel (chest-rump/shoulder 0.91->0.84), neck 52->42 deg, wider head, horns as explicit upright lyre curves above the eyes with forward prong (were thin spikes, prong floating), white flank/rump/throat enlarged, dark eyes; doe rebuilt; LOD0 30384->17384 tris. Left: ears narrow/upright (builder shape), face ~1.5; model taller (horns 1.50) than long (1.29). Unverified in-game.",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (AntilocapraAmericanaRest/FemaleRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose. This script overrides leg_front/leg_hind with its own slender, Layout-relative legs for the walker, but has no matching leg_front_rest/leg_hind_rest override, so REST falls back to nh_neo_quad's own generic fold (a slightly heavier leg than this species' bespoke walking legs, but anchored to the same Layout and not broken). Visually verified (Blender render, both sexes): a bedded-down pronghorn with the pronged horns intact; the generic rest legs read acceptably next to the finer bespoke walking legs. Unverified in-game.",
   "dossier": "tools/dossiers/animals/antilocapra_americana.md"
  },
  "anurognathus_ammoni": {
@@ -1434,9 +1434,9 @@
   "kind": "animal",
   "model": "ArctodusSimus",
   "verdict": "improved",
-  "rounds": 26,
-  "date": "2026-12-28",
-  "note": "Long legs per De la Rosa restoration/FMNH skeletal (leg_f .44->.64, leg_h .36->.56, belly clearance .02->.37 of height), broader trunk, head carried low, domed forehead, removed neck-tube box on withers; face from Tremarctos ~1.5; 20840 tris; unverified in-game",
+  "rounds": 27,
+  "date": "2026-12-31",
+  "note": "added restModel (ArctodusSimusRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. Visually verified (Blender render): a curled-up lying bear; also carries the --hero flag through (quality.json marks ArctodusSimus as hero, mirrored onto ArctodusSimusRest). Unverified in-game.",
   "dossier": "tools/dossiers/animals/arctodus_simus.md"
  },
  "arcyria": {
@@ -2181,9 +2181,9 @@
   "kind": "animal",
   "model": "BisonPriscus",
   "verdict": "improved",
-  "rounds": 14,
-  "date": "2026-12-28",
-  "note": "Legs lengthened (leg_f .54->.76, belly clearance .21->.28 of height), broader woolly head (bonnet +22%, face/muzzle +45-65% width), long broad beard, bigger eyes; face still smooth-surfaced ~1; 19912 tris; unverified in-game",
+  "rounds": 15,
+  "date": "2026-12-31",
+  "note": "added restModel (BisonPriscusRest): nh_neo_quad.py's generic opt-in rest=True lying-down sphinx pose (see ursus_maritimus.py's ledger note for the mechanism) - just the rest flag and name suffix, no new pose code. This script's own bison_extra (mane, woolly cape, hump, beard, forward 'chaps') is fully Layout-relative (L.ys/L.zf/L.yh/L.zh/s.leg_f/s.leg_h), so it settles down with the rest of the body automatically. Visually verified (Blender render): a convincing sphinx lie with the woolly cape, hump and horns intact; also carries the --hero flag through (quality.json marks BisonPriscus as hero, mirrored onto BisonPriscusRest). Unverified in-game.",
   "dossier": "tools/dossiers/animals/bison_priscus.md"
  },
  "bjuvia": {
@@ -2316,9 +2316,9 @@
   "kind": "animal",
   "model": "BosPrimigenius",
   "verdict": "good",
-  "rounds": 14,
-  "date": "2026-12-28",
-  "note": "Lofted bovine head (flat poll, orbits, deep cheek, broad blunt muzzle w/ pale ring, nostrils, leaf ears, forelock) + horns on measured out-forward-in-up path (pale, black tips) replace horse head w/ upright spikes; short thick neck + smooth withers, deeper brisket/barrel, thicker legs (checked vs Iofrida skeletal + reconstruction); new cow femaleModel; sizeCm 180->280, mapHip .50->.45, femaleMapHip .43; 16.0k->20.1k tris; unverified in-game",
+  "rounds": 15,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (BosPrimigeniusRest/FemaleRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix on both the bull and cow Specs. The shared bovid head kit (install(), extra=head/pattern=face_paint, also used by ovis_canadensis.py/eotragus_sansaniensis.py) places the horns and face through nh_neo_quad's own Layout.h(), so they settle down with the head with no separate change. Visually verified (Blender render, both sexes): a lying-down aurochs with the sweeping horns intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/bos_primigenius.md"
  },
  "bosworthia": {
@@ -5187,9 +5187,9 @@
   "kind": "animal",
   "model": "DinocrocutaGigantea",
   "verdict": "improved",
-  "rounds": 21,
-  "date": "2026-12-28",
-  "note": "b20: hyena face rework (flatter forehead, wider cheeks, eyes lower/forward/bigger, flush broad nose, dark muzzle, ears 0.19 m); body kept; face still loose match; 18784 tris; unverified in-game",
+  "rounds": 22,
+  "date": "2026-12-31",
+  "note": "added restModel (DinocrocutaGiganteaRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. Visually verified (Blender render): lying down with the lofted hyena-like head and flank stripes intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/dinocrocuta_gigantea.md"
  },
  "dinofelis_barlowi": {
@@ -5466,9 +5466,9 @@
   "kind": "animal",
   "model": "Dryopithecus",
   "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-28",
-  "note": "Rebuilt on the great-ape builder: lighter long-backed frame (trunk 0.74), palmigrade hands with long fingers (no knuckle-walking evidence), modest brow and muzzle, seated eyes, reddish coat (inferred). 11.4k->11.6k tris. Body inferred from Hispanopithecus/Rudapithecus; few references. Unverified in-game.",
+  "rounds": 7,
+  "date": "2026-12-31",
+  "note": "added restModel (DryopithecusRest): free extension of gorilla_gorilla.py's build_ape()/body_parts_rest() seated rest pose - run_ape() already reads --rest generically (added in the previous round alongside gorilla_gorilla.py's own rest pose and pan_paniscus/oreopithecus_bambolii/gigantopithecus_blacki's shared use of the same builder), so no code change was needed in this script at all, just running it with --rest. Visually verified (Blender render): a seated knuckle-walker pose scaled to this species' own lighter, longer-backed frame. Unverified in-game.",
   "dossier": "tools/dossiers/animals/dryopithecus_fontani.md"
  },
  "dryosaurus_altus": {
@@ -6249,9 +6249,9 @@
   "kind": "animal",
   "model": "EpicyonHaydeni",
   "verdict": "improved",
-  "rounds": 21,
-  "date": "2026-12-28",
-  "note": "Body rebuilt on the canid kit: deep keeled chest (floor 0.45 of withers), tuck-up, broad trunk, thick digitigrade limbs with joints and toed paws, thick neck, attached bushy tail; existing lofted hyena-like head kept; ~12.3k tris. Muzzle still a bit longer than the restoration's; colour inferred. Unverified in-game.",
+  "rounds": 22,
+  "date": "2026-12-31",
+  "note": "added restModel (EpicyonHaydeniRest): free extension of canis_lupus.py's canid kit rest pose, same mechanism as aenocyon_dirus.py - just rest=REST and a name suffix. This script's own lofted hyena-like skull (SKULL/JAW loft tables, built through the kit's kit_neck_head) is reached through the kit's _v()-lowered Layout, so it settles down with the rest of the body with no separate change. Visually verified (Blender render): a sprawled lie with the deep chest and broad head intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/epicyon_haydeni.md"
  },
  "epimastopora": {
@@ -7167,9 +7167,9 @@
   "kind": "animal",
   "model": "GigantopithecusBlacki",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "Rebuilt as an orangutan-like giant (sister of Pongo, Welker 2019; Zhang 2024 reconstruction): shaggy reddish coat, cheek flanges, dished face, huge deep jaw, small ears, crest. 11.4k->18.8k tris. Body wholly inferred (jaws/teeth only). Unverified in-game.",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (GigantopithecusBlackiRest): free extension of gorilla_gorilla.py's build_ape()/body_parts_rest() seated rest pose, same mechanism as dryopithecus_fontani.py - no code change, just --rest. Visually verified (Blender render): the much bulkier frame settles correctly since body_parts_rest scales off this species' own P dict (torso_len, chest, arm_r...). Unverified in-game.",
   "dossier": "tools/dossiers/animals/gigantopithecus_blacki.md"
  },
  "gigantoproductus_giganteus": {
@@ -8238,9 +8238,9 @@
   "kind": "animal",
   "model": "HippopotamusAmphibius",
   "verdict": "good",
-  "rounds": 14,
-  "date": "2026-12-28",
-  "note": "re-audit: wrinkle normal map (creased hide), barrel wider mid-body (1.10->1.17 gy), broader muzzle/lip pads, smaller higher eyes, bigger ears, grey-brown back over pink flanks; 20092->21392 tris. No new clean standing side photo (Commons throttled). Unverified in-game.",
+  "rounds": 15,
+  "date": "2026-12-31",
+  "note": "added restModel (HippopotamusAmphibiusRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix. Also exercises the new 'pillar' foot case added to nh_neo_quad.feet() (see toxodon_platensis's note), since this species is pillar-legged too. Visually verified (Blender render): lying down with all four pillar feet correctly drawn, the tusk-like canines and raised eye/ear turrets unaffected; also carries the --hero flag through (quality.json marks HippopotamusAmphibius as hero, mirrored onto the Rest model). Unverified in-game.",
   "dossier": "tools/dossiers/animals/hippopotamus_amphibius.md"
  },
  "hippurites_radiosus": {
@@ -8769,9 +8769,9 @@
   "kind": "animal",
   "model": "ImagotariaDownsi",
   "verdict": "good",
-  "rounds": 5,
-  "date": "2026-12-28",
-  "note": "rebuilt on new build_fine (in imagotaria_downsi.py): lofted egg-section sea-lion body, face relief (whisker pads, eye socket+brow, stop, cheeks, chin, canine-root lip), sunk large eyes, comma nostrils, 30 scattered whiskers+pores, rolled ear pinnae, otariid wing fore-flippers, lobed hind flippers; tusk-like canine shells removed (canines stayed in mouth); 16.1k->14.6k tris; colour inferred from sea lions; unverified in-game",
+  "rounds": 6,
+  "date": "2026-12-31",
+  "note": "added restModel (ImagotariaDownsiRest): build_fine(P)'s opt-in 'rest' swap (added in the previous round for mirounga_leonina.py/zalophus_californianus.py) now also used by this script itself, the original owner of build_fine - new fore_rest/hind_rest dicts fold the otariid-type fore-flipper in against the flank and draw the hind flippers together, following the same span/chord/sweep/droop ratios as zalophus_californianus.py's rest flippers. Visually verified (Blender render). Unverified in-game.",
   "dossier": "tools/dossiers/animals/imagotaria_downsi.md"
  },
  "inaria_karli": {
@@ -9732,9 +9732,9 @@
   "kind": "animal",
   "model": "LeptonychotesWeddellii",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "rebuilt on build_fine: small round cat-like head, broad short muzzle, swollen pads, V nostrils on top, sunk large eyes in dark rims, up-curved mouth, ear hole, short clawed fore-flippers, bilobed hind fan, silver flank blotches (were big cow patches); 16.0k->16.4k tris; no side/top body photo found on Commons; unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (LeptonychotesWeddelliiRest): build_fine(P)'s opt-in 'rest' swap; new fore_rest/hind_rest dicts pull the short clawed fore-flipper in against the chest and draw the hind flippers together, same recipe as mirounga_leonina.py. Visually verified (Blender render). Unverified in-game.",
   "dossier": "tools/dossiers/animals/leptonychotes_weddellii.md"
  },
  "leptophloeum": {
@@ -10056,9 +10056,9 @@
   "kind": "animal",
   "model": "LobodonCarcinophaga",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "rebuilt on build_fine: slender body, long pointed upturned muzzle, flat forehead, sunk large eyes, V nostrils, gape, ear hole, whiskers, long pointed clawed fore-flippers, bilobed dark hind fan, browner hind end, pale scars; 16.0k->15.9k tris; unverified in-game",
+  "rounds": 3,
+  "date": "2026-12-31",
+  "note": "added restModel (LobodonCarcinophagaRest): build_fine(P)'s opt-in 'rest' swap (imagotaria_downsi.py); new fore_rest/hind_rest dicts pull the clawed phocid fore-flipper in close against the chest and draw the hind flippers together, following the same recipe as mirounga_leonina.py's phocid rest flippers. Visually verified (Blender render). Unverified in-game.",
   "dossier": "tools/dossiers/animals/lobodon_carcinophaga.md"
  },
  "loganellia_scotica": {
@@ -10353,9 +10353,9 @@
   "kind": "animal",
   "model": "MacraucheniaPatachonica",
   "verdict": "improved",
-  "rounds": 15,
-  "date": "2026-12-28",
-  "note": "b18: lower neck/head (2.26->2.17 m), slimmer legs, narrower softer proboscis, eye set in; no top view",
+  "rounds": 16,
+  "date": "2026-12-31",
+  "note": "added restModel (MacraucheniaPatachonicaRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix. This script's own q.neck_head override (for the short proboscis) is fully Layout-relative (L.neck0/L.head0/head_pt), so it settles down with no separate change. Stands in for a camelid in this batch (litopterns converged on a camel-like build): the game's actual camelids (camelops_hesternus.py, hemiauchenia_macrocephala.py and others) are built from their own camelid kit with fixed, non-Layout-relative trunk/leg coordinates, so a rest pose for them would be new pose-design work, not a flag flip - left out of this round for that reason. Visually verified (Blender render): the proboscis hangs naturally from the lowered head; also carries the --hero flag through (quality.json marks MacraucheniaPatachonica as hero, mirrored onto the Rest model). Unverified in-game.",
   "dossier": "tools/dossiers/animals/macrauchenia_patachonica.md"
  },
  "macrolepiota": {
@@ -10857,9 +10857,9 @@
   "kind": "animal",
   "model": "MegalocerosGiganteus",
   "verdict": "improved",
-  "rounds": 19,
-  "date": "2026-12-28",
-  "note": "Palms re-oriented (raised ~20 deg, swept back ~20 deg, faces forward-up instead of flat), front drop tines removed -> mount-like U from the front instead of moose look; mapHip 0.33; ~19.9k tris. Left: body slightly gracile. Unverified in-game.",
+  "rounds": 20,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (MegalocerosGiganteusRest/FemaleRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose. Bug found and fixed: this script's own deer_head()/deer_ears()/all_details() looked up HEAD_ROWS[s.name], EAR[s.name] and EAR_SET[s.name], and compared L.s.name == 'MegalocerosGiganteus' to decide whether to draw the palm antlers (stag only, not the hind) - since s.name now gets a 'Rest' suffix for the export filename under --rest, all four lookups broke (KeyError on HEAD_ROWS, and the antler check would have silently stopped drawing antlers on the resting stag). Fixed by adding a module-level BASE_NAME constant (the stag/hind identity, independent of the Rest suffix) and rekeying every one of those off BASE_NAME instead of s.name. Visually verified (Blender render, both sexes): the stag's full palm antlers are intact and correctly carried by the lowered head; the hind correctly has none. Unverified in-game.",
   "dossier": "tools/dossiers/animals/megaloceros_giganteus.md"
  },
  "megalochelys_atlas": {
@@ -12225,9 +12225,9 @@
   "kind": "animal",
   "model": "OdobenusRosmarus",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "rebuilt on build_fine: two-lobed mystacial pad with ~180 short bristles (was two balls + long fringe), big top nostrils, small high eyes, parallel tusks hanging from under the pad (were splayed), neck creases + bosses, pinkish wrinkled skin, short broad fore-flippers; 16.1k->19.9k tris, mapSize 1024; no Commons side/top body photo this pass; unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (OdobenusRosmarusRest): build_fine(P)'s opt-in 'rest' swap; new fore_rest/hind_rest dicts tuck the already-short, broad otariid-type flippers in further. Judgment call, flagged in the script's own docstring: real walruses haul out tusks-down, often on their side or belly with the tusks resting on the ground, which would need the whole body tilted/rotated (new pose code, not just flipper data); kept here in the same belly-down posture as the other pinnipeds instead. The tusks (fixed to the head, drawn by _shells) are unaffected either way. Visually verified (Blender render): a reasonable hauled-out pose, not broken, but the least anatomically certain of this batch - flagged for review. Unverified in-game.",
   "dossier": "tools/dossiers/animals/odobenus_rosmarus.md"
  },
  "odontochelys_semitestacea": {
@@ -12486,9 +12486,9 @@
   "kind": "animal",
   "model": "Oreopithecus",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "Rebuilt on the great-ape builder: short flat face (muzzle 0.05), low crest, very long arms and long-fingered palmigrade hands, short legs, grey-brown coat (inferred). 11.4k->11.6k tris. No life restoration found. Unverified in-game.",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (OreopithecusRest): free extension of gorilla_gorilla.py's build_ape()/body_parts_rest() seated rest pose, same mechanism as dryopithecus_fontani.py - no code change, just --rest. Visually verified (Blender render): seated, short-legged frame reads correctly in the rest pose. Unverified in-game.",
   "dossier": "tools/dossiers/animals/oreopithecus_bambolii.md"
  },
  "orestovia": {
@@ -12639,9 +12639,9 @@
   "kind": "animal",
   "model": "OvisCanadensis",
   "verdict": "good",
-  "rounds": 7,
-  "date": "2026-12-28",
-  "note": "Lofted sheep head (broad poll, orbits, convex face, blunt white muzzle) + ridged spiral ram horn on measured path replace bent-tube horn; thick neck raised 30->42 deg, deep chest, thicker legs; white rump/belly/leg backs; new ewe femaleModel; checked vs Commons ram/ewe photos; mapHip .49->.43, femaleMapHip .45; 13.4k->14.0k tris; unverified in-game",
+  "rounds": 8,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (OvisCanadensisRest/FemaleRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose, same mechanism as bos_primigenius.py (whose bovid head kit this script reuses via install()). Visually verified (Blender render, both sexes): the ram's full curl and the ewe's short spike horns both settle down with the head correctly. Unverified in-game.",
   "dossier": "tools/dossiers/animals/ovis_canadensis.md"
  },
  "ovulites": {
@@ -12693,9 +12693,9 @@
   "kind": "animal",
   "model": "PachycrocutaBrevirostris",
   "verdict": "improved",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "b18: shorter wider muzzle, smaller eyes and ears, flush nose, fur detail; crown still a bit narrow",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "added restModel (PachycrocutaBrevirostrisRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose, same mechanism as dinocrocuta_gigantea.py (this script's own head/body geometry is independently adapted from it, not imported). Visually verified (Blender render). Unverified in-game.",
   "dossier": "tools/dossiers/animals/pachycrocuta_brevirostris.md"
  },
  "pachypteris": {
@@ -13107,9 +13107,9 @@
   "kind": "animal",
   "model": "Bonobo",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "Rebuilt on the great-ape builder: slighter trunk, high rump (long legs), small round head, light brow, black face, pink lower lip, parted crown hair. 11.4k->11.6k tris. Nostrils faint; no knuckle-walking side photo. Unverified in-game.",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "added restModel (BonoboRest): free extension of gorilla_gorilla.py's build_ape()/body_parts_rest() seated rest pose, same mechanism as dryopithecus_fontani.py - no code change, just --rest. Visually verified (Blender render): the bonobo's slighter, longer-legged re-proportioning of the chimp/gorilla frame seats correctly, pink lips visible. Unverified in-game.",
   "dossier": "tools/dossiers/animals/pan_paniscus.md"
  },
  "pan_troglodytes": {
@@ -14331,9 +14331,9 @@
   "kind": "animal",
   "model": "PontolisMagnus",
   "verdict": "good",
-  "rounds": 1,
-  "date": "2026-12-28",
-  "note": "rebuilt on build_fine as a massive sea-lion-shaped odobenid: long low broad-muzzled head with low crest and heavy brow, swollen whisker pads, short canine tips (no tusks), very thick neck/deep chest, otariid wing fore-flippers, small pinnae (inferred); 16.1k->18.5k tris, mapSize 1024; soft tissue/colour inferred; unverified in-game",
+  "rounds": 2,
+  "date": "2026-12-31",
+  "note": "added restModel (PontolisMagnusRest): build_fine(P)'s opt-in 'rest' swap; new fore_rest/hind_rest dicts fold the wing-like otariid fore-flipper down close against the flank and draw the hind flippers together, same recipe as zalophus_californianus.py. Visually verified (Blender render). Unverified in-game.",
   "dossier": "tools/dossiers/animals/pontolis_magnus.md"
  },
  "populus_deltoides": {
@@ -17787,9 +17787,9 @@
   "kind": "animal",
   "model": "ThoatheriumMinusculum",
   "verdict": "improved",
-  "rounds": 24,
-  "date": "2026-12-28",
-  "note": "b18: thicker cannons, smaller ears and eyes; builder leg lacks hock angle and eye lid cap is cartoonish (shared builder)",
+  "rounds": 25,
+  "date": "2026-12-31",
+  "note": "added restModel (ThoatheriumMinusculumRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix. Stands in for an equid in this rest-pose batch: the game's actual horses (equus_quagga.py, hipparion_mediterraneum.py) are bespoke builds that bypass nh_neo_quad's build() pipeline entirely (hipparion even reimplements build() itself, calling its own horse_front/horse_hind leg functions instead of the shared ones), so a rest pose for either would be new pose-design work, not a flag flip - left out of this round for that reason. Visually verified (Blender render): a gazelle-like bedded pose. Unverified in-game.",
   "dossier": "tools/dossiers/animals/thoatherium_minusculum.md"
  },
  "thrinaxodon_liorhinus": {
@@ -17823,18 +17823,18 @@
   "kind": "animal",
   "model": "ThylacinusCynocephalus",
   "verdict": "improved",
-  "rounds": 9,
-  "date": "2026-12-28",
-  "note": "b18: new lofted dog-like head (crown, cheeks, long muzzle, gape, round ears, eye ring), straight stiff tail, 14 bands, 30k->13.7k tris; hind leg hock still builder column",
+  "rounds": 10,
+  "date": "2026-12-31",
+  "note": "added restModel (ThylacinusCynocephalusRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. Visually verified (Blender render): a convincing dog-like sprawl with the dark back/rump stripes and stiff tapering tail intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/thylacinus_cynocephalus.md"
  },
  "thylacoleo_carnifex": {
   "kind": "animal",
   "model": "ThylacoleoCarnifex",
   "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-28",
-  "note": "b18: new broad cat/bear-like lofted head, forward eyes, nose pad, round ears, slimmer neck; 29.9k->14.4k tris; trunk boxy, no thumb claw",
+  "rounds": 7,
+  "date": "2026-12-31",
+  "note": "added restModel (ThylacoleoCarnifexRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. Visually verified (Blender render): a cat-like sphinx loaf, apt for a predator this size. Unverified in-game.",
   "dossier": "tools/dossiers/animals/thylacoleo_carnifex.md"
  },
  "thylacosmilus_atrox": {
@@ -18003,9 +18003,9 @@
   "kind": "animal",
   "model": "ToxodonPlatensis",
   "verdict": "good",
-  "rounds": 12,
-  "date": "2026-12-28",
-  "note": "re-audit: head carried low as in Horsfall/mounts (neck -12->-40 deg, pitch 36->42), stouter legs (r .095/.10 -> .118/.125, taper .72->.80, bigger feet); face kept; 16760 tris. Unverified in-game.",
+  "rounds": 13,
+  "date": "2026-12-31",
+  "note": "added restModel (ToxodonPlatensisRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix. Bug found and fixed in the shared builder itself (nh_neo_quad.py): feet()'s REST fallback (used by the generic leg_front_rest/leg_hind_rest) had no case for foot='pillar' (only hoof/paw/plantigrade/knuckle), so any pillar-legged species' REST legs ended in a bare stump with no foot at all - added a 'pillar' case (the same broad flat pad the walking leg already draws inline, since the rest leg's own forearm/gaskin tube already reaches the ground). Stands in for a rhino in this batch: the game's rhinos all share nh_rhino.py, a separate lofted-body kit with no rest support of its own (new pose-design work, not a flag flip). Visually verified (Blender render): correct flat pillar feet on all four folded legs. Unverified in-game.",
   "dossier": "tools/dossiers/animals/toxodon_platensis.md"
  },
  "toxotes_jaculatrix": {

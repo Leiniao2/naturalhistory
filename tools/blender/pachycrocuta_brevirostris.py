@@ -14,10 +14,13 @@ cheek and lip offsets, cupped round ears, forward-out almond eyes, big rhinarium
 face with the muzzle shortened for brevirostris.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/pachycrocuta_brevirostris.py -- [--render out.png]
+--rest: the lying-down pose (PachycrocutaBrevirostrisRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
 
-Output: Assets/Resources/Models/Species/PachycrocutaBrevirostris.fbx
+Usage:
+  blender --background --python tools/blender/pachycrocuta_brevirostris.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/PachycrocutaBrevirostris.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -372,8 +375,10 @@ def leg_spots(color, amount=0.85):
     return f
 
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="PachycrocutaBrevirostris",
+    name="PachycrocutaBrevirostrisRest" if REST else "PachycrocutaBrevirostris",
+    rest=REST,
     leg_f=0.50, leg_h=0.38, length=0.74, girth=(0.19, 0.235), belly=0.95,
     leg_r=(0.082, 0.068), leg_taper=0.62, foot="paw", foot_r=1.15, stride=0.12,
     neck_len=0.30, neck_angle=14, neck_r=(0.22, 0.16),

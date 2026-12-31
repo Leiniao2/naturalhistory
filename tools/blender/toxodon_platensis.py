@@ -12,10 +12,18 @@ muzzle (triangular from above). Small round ears high on the skull, short
 hanging tail. Grey-brown, sparsely haired skin (inferred).
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/toxodon_platensis.py -- [--render out.png]
+--rest: the lying-down pose (ToxodonPlatensisRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
+Stands in for a rhino in this batch: the real rhinos in this game all share nh_rhino.py, a
+separate lofted-body kit with no rest support of its own (adding one would be new pose-design
+work, not a flag flip) - toxodon is pillar-legged like a rhino and uses the plain nh_neo_quad
+builder directly, so this also exercises the new "pillar" case in nh_neo_quad.feet() (the generic
+leg_front_rest/leg_hind_rest previously had no foot at all for pillar-legged species).
 
-Output: Assets/Resources/Models/Species/ToxodonPlatensis.fbx
+Usage:
+  blender --background --python tools/blender/toxodon_platensis.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ToxodonPlatensis.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -122,8 +130,10 @@ def _face_paint(co, n, c, s):
     return c
 
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="ToxodonPlatensis",
+    name="ToxodonPlatensisRest" if REST else "ToxodonPlatensis",
+    rest=REST,
     # Lydekker 1894 skeleton, Museo de La Plata and Ghent mounts, Horsfall 1913 restoration:
     # height (withers) / length (snout-rump) ~0.52; belly clearance ~0.30 of height; head ~0.22 of
     # length, about as deep as long, carried low; hind legs longer than front, back about level

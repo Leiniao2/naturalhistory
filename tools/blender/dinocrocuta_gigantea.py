@@ -13,10 +13,13 @@ nose-to-rump length. Sandy brown coat with dark transverse stripes on the flanks
 muzzle and a short dark crest of hair along the neck and withers (restoration; inferred).
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/dinocrocuta_gigantea.py -- [--render out.png]
+--rest: the lying-down pose (DinocrocutaGiganteaRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
 
-Output: Assets/Resources/Models/Species/DinocrocutaGigantea.fbx
+Usage:
+  blender --background --python tools/blender/dinocrocuta_gigantea.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/DinocrocutaGigantea.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -334,8 +337,10 @@ def nose_and_canines(mb, L, surf):
 
 DARK = (0.22, 0.16, 0.11)
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="DinocrocutaGigantea",
+    name="DinocrocutaGiganteaRest" if REST else "DinocrocutaGigantea",
+    rest=REST,
     leg_f=0.50, leg_h=0.39, length=0.72, girth=(0.18, 0.225), belly=0.95,
     leg_r=(0.076, 0.062), leg_taper=0.62, foot="paw", foot_r=1.1, stride=0.12,
     neck_len=0.30, neck_angle=12, neck_r=(0.21, 0.155),

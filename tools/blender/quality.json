@@ -3293,10 +3293,6 @@
       "detail": "skin",
       "mapSize": 1024
     },
-    "OrcinusOrcaFemale": {
-      "detail": "none",
-      "mapSize": 1024
-    },
     "ThreeToedSlothFemale": {
       "detail": "fur"
     },
@@ -3329,6 +3325,101 @@
     },
     "KangarooRest": {
       "detail": "skin"
+    },
+    "AenocyonDirusRest": {
+      "detail": "skin"
+    },
+    "EpicyonHaydeniRest": {
+      "detail": "skin"
+    },
+    "OdobenusRosmarusRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "PontolisMagnusRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "BisonPriscusRest": {
+      "detail": "fur",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "BosPrimigeniusRest": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "BosPrimigeniusFemaleRest": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "OvisCanadensisRest": {
+      "detail": "hide"
+    },
+    "OvisCanadensisFemaleRest": {
+      "detail": "hide"
+    },
+    "AntilocapraAmericanaRest": {
+      "detail": "skin"
+    },
+    "MegalocerosGiganteusRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "MegalocerosGiganteusFemaleRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "ArctodusSimusRest": {
+      "detail": "fur",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AgriotheriumAfricanumRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "DinocrocutaGiganteaRest": {
+      "detail": "skin"
+    },
+    "PachycrocutaBrevirostrisRest": {
+      "detail": "fur"
+    },
+    "ThoatheriumMinusculumRest": {
+      "detail": "skin"
+    },
+    "ToxodonPlatensisRest": {
+      "detail": "skin"
+    },
+    "MacraucheniaPatachonicaRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ThylacinusCynocephalusRest": {
+      "detail": "skin"
+    },
+    "ThylacoleoCarnifexRest": {
+      "detail": "skin"
+    },
+    "HippopotamusAmphibiusRest": {
+      "detail": "wrinkle",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DryopithecusRest": {
+      "detail": "fur"
+    },
+    "GigantopithecusBlackiRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "OreopithecusRest": {
+      "detail": "fur"
+    },
+    "BonoboRest": {
+      "detail": "fur"
     }
   }
 }

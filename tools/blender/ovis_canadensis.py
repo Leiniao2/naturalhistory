@@ -17,10 +17,17 @@ See tools/dossiers/animals/ovis_canadensis.md.
 Built with nh_neo_quad.py plus the bovid head kit in bos_primigenius.py
 (install). Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/ovis_canadensis.py -- [--female] [--render out.png]
+--rest: the resting/chewing-cud pose (OvisCanadensisRest.fbx / OvisCanadensisFemaleRest.fbx,
+species.json restModel / femaleRestModel) - nh_neo_quad.py's generic opt-in rest=True lying-down
+sphinx pose (see ursus_maritimus.py for the mechanism); the bovid head/horns (bos_primigenius.py's
+install(), extra=head) are placed through nh_neo_quad's own Layout.h() so they settle down with
+the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/OvisCanadensis.fbx (OvisCanadensisFemale.fbx with --female)
+Usage:
+  blender --background --python tools/blender/ovis_canadensis.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/OvisCanadensis.fbx (OvisCanadensisFemale.fbx with --female;
+--rest: …Rest.fbx)
 """
 
 import sys
@@ -33,7 +40,8 @@ import nh_neo_quad as q  # noqa: E402
 import bos_primigenius as bov  # noqa: E402  (bovid head kit)
 
 FEMALE = "--female" in sys.argv
-NAME = "OvisCanadensisFemale" if FEMALE else "OvisCanadensis"
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = ("OvisCanadensisFemale" if FEMALE else "OvisCanadensis") + ("Rest" if REST else "")
 
 COAT = (0.46, 0.35, 0.25)       # grey-brown
 DARK = (0.30, 0.22, 0.15)
@@ -110,6 +118,7 @@ FACE = dict(
 if FEMALE:
     SPEC = q.Spec(
         name=NAME,
+        rest=REST,
         leg_f=0.44, leg_h=0.46, length=0.60, girth=(0.16, 0.20), belly=1.0,
         leg_r=(0.048, 0.052), leg_taper=0.50, foot="hoof", foot_r=1.0, stride=0.10,
         neck_len=0.28, neck_angle=34, neck_r=(0.10, 0.075),
@@ -123,6 +132,7 @@ if FEMALE:
 else:
     SPEC = q.Spec(
         name=NAME,
+        rest=REST,
         leg_f=0.48, leg_h=0.50, length=0.70, girth=(0.19, 0.24), belly=1.0,
         leg_r=(0.058, 0.062), leg_taper=0.50, foot="hoof", foot_r=1.0, stride=0.11,
         neck_len=0.28, neck_angle=42, neck_r=(0.15, 0.11),

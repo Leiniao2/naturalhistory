@@ -10,10 +10,15 @@ streaks, paler silver-grey belly and face.
 
 Built with build_fine() from imagotaria_downsi.py. Faces -Y, pivot at the body centre.
 
-Usage:
-  blender --background --python tools/blender/leptonychotes_weddellii.py -- [--render out.png]
+--rest: the hauled-out pose (LeptonychotesWeddelliiRest.fbx, species.json restModel) - the short
+clawed phocid fore-flipper pulled in close against the chest, hind flippers drawn together:
+imagotaria_downsi.py's opt-in build_fine(P) "rest" swap (same recipe as mirounga_leonina.py's
+phocid rest flippers).
 
-Output: Assets/Resources/Models/Species/LeptonychotesWeddellii.fbx
+Usage:
+  blender --background --python tools/blender/leptonychotes_weddellii.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/LeptonychotesWeddellii.fbx (--rest: …Rest.fbx)
 """
 import math
 import sys
@@ -23,7 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import imagotaria_downsi as IM  # noqa: E402
 
-NAME = "LeptonychotesWeddellii"
+REST = "--rest" in sys.argv   # hauled-out pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = "LeptonychotesWeddelliiRest" if REST else "LeptonychotesWeddellii"
 
 # (y, centre z, half-width, half-height up, half-height down); nose y=-0.80, tail tip +0.575
 STATIONS = [
@@ -78,6 +84,11 @@ P = dict(
     ear_hole=(0.062, -0.680, 0.090),
     fore=dict(kind="phocid", root=(0.115, -0.470, -0.085), tip=(0.215, -0.270, -0.190), chord=1.15),
     hind=dict(root=(0.030, 0.495, 0.030), length=0.30, width=0.18, spread=0.20, tilt=0.80, toe=0.05, bilobe=0.18),
+    # REST: fore-flipper drawn in close against the flank (shorter reach), hind flippers brought
+    # together (lower spread) and laid flatter (higher tilt) - same recipe as mirounga_leonina.py
+    fore_rest=dict(kind="phocid", root=(0.115, -0.470, -0.085), tip=(0.157, -0.384, -0.103), chord=0.85),
+    hind_rest=dict(root=(0.030, 0.495, 0.030), length=0.30, width=0.18, spread=0.05, tilt=0.95, toe=0.05, bilobe=0.18),
+    rest=REST,
     back=BACK, flank=FLANK, belly=BELLY, flip=(0.17, 0.18, 0.20),
     spots=((0.68, 0.69, 0.70), 19.0, 0.22, 0.36, 0.8, True),
     voxel=0.0055, tris=14000, protect=2.0,

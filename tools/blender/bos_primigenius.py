@@ -22,10 +22,17 @@ bovids in this batch (ovis_canadensis.py, eotragus_sansaniensis.py) import:
     line, and the face/muzzle colours.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/bos_primigenius.py -- [--female] [--render out.png]
+--rest: the resting pose (BosPrimigeniusRest.fbx / BosPrimigeniusFemaleRest.fbx, species.json
+restModel / femaleRestModel) - a lying-down sphinx pose (nh_neo_quad.py's generic opt-in
+rest=True: see ursus_maritimus.py for the mechanism). This script's own bovid head/horns (install(),
+extra=head) are added by this script but positioned through nh_neo_quad's own Layout.h(), so they
+settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/BosPrimigenius.fbx (BosPrimigeniusFemale.fbx with --female)
+Usage:
+  blender --background --python tools/blender/bos_primigenius.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/BosPrimigenius.fbx (BosPrimigeniusFemale.fbx with --female;
+--rest: …Rest.fbx)
 """
 
 import math
@@ -277,7 +284,8 @@ def install(cfg):
 # ------------------------------------------------------------------ Bos primigenius
 
 FEMALE = "--female" in sys.argv
-NAME = "BosPrimigeniusFemale" if FEMALE else "BosPrimigenius"
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = ("BosPrimigeniusFemale" if FEMALE else "BosPrimigenius") + ("Rest" if REST else "")
 
 BLACK = (0.06, 0.05, 0.05)
 RED = (0.38, 0.19, 0.10)          # cows: reddish-brown
@@ -382,6 +390,7 @@ FACE = dict(
 if FEMALE:
     SPEC = q.Spec(
         name=NAME,
+        rest=REST,
         leg_f=0.72, leg_h=0.74, length=1.20, girth=(0.25, 0.33), belly=1.08,
         hump=0.05, hump_y=-0.40,
         leg_r=(0.080, 0.084), leg_taper=0.50, foot="hoof", foot_r=1.05, stride=0.13,
@@ -396,6 +405,7 @@ if FEMALE:
 else:
     SPEC = q.Spec(
         name=NAME,
+        rest=REST,
         leg_f=0.78, leg_h=0.82, length=1.32, girth=(0.29, 0.40), belly=1.0,
         hump=0.0, hump_y=-0.46,
         leg_r=(0.097, 0.10), leg_taper=0.48, foot="hoof", foot_r=1.05, stride=0.14,

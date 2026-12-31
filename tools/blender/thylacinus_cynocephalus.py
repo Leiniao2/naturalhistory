@@ -8,10 +8,13 @@ fairly short legs and a stiff, thick-based tail tapering like a kangaroo's.
 Short sandy-brown fur with 13-21 dark stripes across the back and rump.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/thylacinus_cynocephalus.py -- [--render out.png]
+--rest: the lying-down pose (ThylacinusCynocephalusRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
 
-Output: Assets/Resources/Models/Species/ThylacinusCynocephalus.fbx
+Usage:
+  blender --background --python tools/blender/thylacinus_cynocephalus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ThylacinusCynocephalus.fbx (--rest: …Rest.fbx)
 """
 
 import math  # noqa: F401
@@ -237,8 +240,10 @@ def all_details(mb, L, surf):
     head_details(mb, L, surf)
 
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="ThylacinusCynocephalus",
+    name="ThylacinusCynocephalusRest" if REST else "ThylacinusCynocephalus",
+    rest=REST,
     leg_f=0.38, leg_h=0.40, length=0.78, girth=(0.13, 0.17), belly=0.85,
     leg_r=(0.045, 0.055), leg_taper=0.6, foot="paw", stride=0.13,
     neck_len=0.20, neck_angle=22, neck_r=(0.12, 0.11),

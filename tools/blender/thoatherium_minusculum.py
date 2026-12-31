@@ -16,10 +16,16 @@ slightly raised tail. Colour inferred from small antelopes: warm fawn-brown,
 darker saddle, pale belly, throat and inner legs.
 Built with nh_neo_quad.py (extra parts in this script). Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/thoatherium_minusculum.py -- [--render out.png]
+--rest: the lying-down pose (ThoatheriumMinusculumRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
+Stands in for an equid in this batch: the real horses in this game (equus_quagga.py,
+hipparion_mediterraneum.py) are bespoke builds that don't share nh_neo_quad's generic build()
+pipeline, so a rest pose for either would be new pose-design work, not a flag flip.
 
-Output: Assets/Resources/Models/Species/ThoatheriumMinusculum.fbx
+Usage:
+  blender --background --python tools/blender/thoatherium_minusculum.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ThoatheriumMinusculum.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -204,8 +210,10 @@ def coat(co, n, c, s):
 PATTERN = q.combine(coat, q.lower_legs((0.36, 0.26, 0.17), z1=0.40, amount=0.6), head_paint)
 
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="ThoatheriumMinusculum",
+    name="ThoatheriumMinusculumRest" if REST else "ThoatheriumMinusculum",
+    rest=REST,
     leg_f=0.50, leg_h=0.53, length=0.60, girth=(0.110, 0.120), belly=1.0,
     leg_r=(0.033, 0.034), leg_taper=0.56, foot="hoof", foot_r=1.05, stride=0.13,
     neck_len=0.21, neck_angle=40, neck_r=(0.095, 0.038),

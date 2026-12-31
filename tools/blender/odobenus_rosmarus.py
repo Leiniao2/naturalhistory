@@ -12,10 +12,18 @@ thinner, more curved tusks (not modelled separately: the game normalises size).
 
 Built with build_fine() from imagotaria_downsi.py. Faces -Y, pivot at the body centre.
 
-Usage:
-  blender --background --python tools/blender/odobenus_rosmarus.py -- [--render out.png]
+--rest: the hauled-out pose (OdobenusRosmarusRest.fbx, species.json restModel) - the short, broad
+fore-flippers folded in flatter against the body, hind flippers drawn together:
+imagotaria_downsi.py's opt-in build_fine(P) "rest" swap. Real walruses haul out tusks-down, often
+on their side or belly with the tusks resting on the ground, which would need the whole body
+tilted/rotated (new pose code, not just flipper data) - kept here instead in the same belly-down
+posture as the other pinnipeds, just with the (already short) flippers tucked in further; the
+tusks (fixed to the head, drawn by _shells below) are unaffected either way, hanging the same.
 
-Output: Assets/Resources/Models/Species/OdobenusRosmarus.fbx
+Usage:
+  blender --background --python tools/blender/odobenus_rosmarus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/OdobenusRosmarus.fbx (--rest: …Rest.fbx)
 """
 import math
 import sys
@@ -26,7 +34,8 @@ import nh_model as nh  # noqa: E402
 import imagotaria_downsi as IM  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
-NAME = "OdobenusRosmarus"
+REST = "--rest" in sys.argv   # hauled-out pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = "OdobenusRosmarusRest" if REST else "OdobenusRosmarus"
 IVORY = (0.88, 0.82, 0.66)
 
 # (y, centre z, half-width, half-height up, half-height down); pad front y=-0.80
@@ -75,6 +84,11 @@ P = dict(
     ear_hole=(0.086, -0.660, 0.094),
     fore=dict(kind="otariid", root=(0.140, -0.400, -0.090), span=0.58, chord=0.90, sweep=1.2, droop=1.3, thick=1.3),
     hind=dict(root=(0.032, 0.490, 0.030), length=0.29, width=0.19, spread=0.20, tilt=0.80, toe=0.07, bilobe=0.08),
+    # REST: the already-short fore-flipper folded flatter against the body (less span/sweep, more
+    # droop), hind flippers brought together - same recipe as the other otariid-type rest flippers
+    fore_rest=dict(kind="otariid", root=(0.140, -0.400, -0.090), span=0.30, chord=0.77, sweep=0.54, droop=2.6, thick=1.3),
+    hind_rest=dict(root=(0.032, 0.490, 0.030), length=0.29, width=0.19, spread=0.05, tilt=0.95, toe=0.07, bilobe=0.08),
+    rest=REST,
     back=BACK, flank=FLANK, belly=BELLY, flip=(0.38, 0.26, 0.19),
     voxel=0.0058, tris=15000, protect=2.0,
 )

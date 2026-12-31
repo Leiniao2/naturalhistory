@@ -9,10 +9,15 @@ short flat tail. Almost hairless grey-brown skin flushed pink around the eyes,
 ears, face and belly.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/hippopotamus_amphibius.py -- [--render out.png]
+--rest: the lying-down pose (HippopotamusAmphibiusRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+also exercises the new "pillar" case in nh_neo_quad.feet() (the generic leg_front_rest/
+leg_hind_rest previously had no foot at all for pillar-legged species, which this one is).
 
-Output: Assets/Resources/Models/Species/HippopotamusAmphibius.fbx
+Usage:
+  blender --background --python tools/blender/hippopotamus_amphibius.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/HippopotamusAmphibius.fbx (--rest: …Rest.fbx)
 """
 
 import math  # noqa: F401
@@ -144,8 +149,10 @@ def pink(co, n, c, s):
     return c
 
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="HippopotamusAmphibius",
+    name="HippopotamusAmphibiusRest" if REST else "HippopotamusAmphibius",
+    rest=REST,
     leg_f=0.29, leg_h=0.30, length=1.05, girth=(0.38, 0.37), belly=1.15,
     leg_r=(0.105, 0.115), leg_taper=0.85, foot="pillar", foot_r=1.0, stride=0.07,
     neck_len=0.14, neck_angle=-15, neck_r=(0.24, 0.26),

@@ -8,10 +8,19 @@ with a short trunk or tapir-like proboscis hanging over the mouth. Short tail.
 Sandy brown coat with a paler belly. Built with nh_neo_quad.py.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/macrauchenia_patachonica.py -- [--render out.png]
+--rest: the lying-down pose (MacraucheniaPatachonicaRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
+Stands in for a camelid in this batch (litopterns converged on a camel-like build): the camelids
+in this game (camelops_hesternus.py, hemiauchenia_macrocephala.py and others) are built from
+their own camelid kit with fixed, non-Layout-relative trunk/leg coordinates, so a rest pose for
+them would be new pose-design work, not a flag flip. This script's own macrauchenia_neck_head
+(q.neck_head override, for the proboscis) is fully Layout-relative (L.neck0/L.head0/head_pt), so
+it settles down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/MacraucheniaPatachonica.fbx
+Usage:
+  blender --background --python tools/blender/macrauchenia_patachonica.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/MacraucheniaPatachonica.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -188,8 +197,10 @@ def face_colour(co, n, c, s):
 # nose-to-rump ~3.3 m, withers ~1.8 m, head top ~2.0 m, chest bottom ~0.93 m, trunk depth ~0.86 m,
 # shoulder-to-hip joint ~1.55 m, neck carried forward at ~30-35 deg, head ~0.55 m pitched down,
 # stout limbs (upper fore ~0.27 m wide), short drooping tail ~0.5 m.
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="MacraucheniaPatachonica",
+    name="MacraucheniaPatachonicaRest" if REST else "MacraucheniaPatachonica",
+    rest=REST,
     leg_f=0.95, leg_h=0.84, length=1.55, girth=(0.33, 0.42), belly=1.2,
     hump=0.18, hump_y=-0.30,
     leg_r=(0.115, 0.095), leg_taper=0.52, foot="hoof", foot_r=1.15, stride=0.22,

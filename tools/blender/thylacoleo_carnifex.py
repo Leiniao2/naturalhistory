@@ -9,10 +9,13 @@ thick tail and plantigrade-ish hind feet. Tawny coat; the dark stripes across
 the back follow an Aboriginal rock painting thought to show it.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/thylacoleo_carnifex.py -- [--render out.png]
+--rest: the lying-down pose (ThylacoleoCarnifexRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
 
-Output: Assets/Resources/Models/Species/ThylacoleoCarnifex.fbx
+Usage:
+  blender --background --python tools/blender/thylacoleo_carnifex.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ThylacoleoCarnifex.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -202,8 +205,10 @@ def face_paint(co, n, c, s):
     e = math.hypot((t - EYE_T) / 0.1, (u - EYE_U) / 0.08)
     return nh.lerp(c, s.dark, 0.5 * max(0.0, 1.0 - e))
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="ThylacoleoCarnifex",
+    name="ThylacoleoCarnifexRest" if REST else "ThylacoleoCarnifex",
+    rest=REST,
     # front higher than the hips (back slopes down to a low rump), massive forelimbs
     leg_f=0.46, leg_h=0.36, length=0.70, girth=(0.20, 0.23),
     leg_r=(0.088, 0.072), leg_taper=0.78, foot="paw", foot_r=1.3, stride=0.12,

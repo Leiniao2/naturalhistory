@@ -8,10 +8,15 @@ lineage from true wolves. Thick reddish-tawny coat (the ancient DNA points to a
 warm-coloured coat), paler below, with pointed ears and a bushy tail.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/aenocyon_dirus.py -- [--render out.png]
+--rest: the resting pose (AenocyonDirusRest.fbx, species.json restModel) - a sprawled lie, free
+from canis_lupus.py's canid kit (install() always wires in kit_front_leg_rest/kit_hind_leg_rest/
+kit_tail_rest alongside the walking parts, and canis_lupus.py's own REST/DROP read sys.argv at
+import time, so they pick up this script's own --rest too): just this script's own rest=REST.
 
-Output: Assets/Resources/Models/Species/AenocyonDirus.fbx
+Usage:
+  blender --background --python tools/blender/aenocyon_dirus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/AenocyonDirus.fbx (--rest: AenocyonDirusRest.fbx)
 """
 
 import copy
@@ -21,6 +26,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_quad as q  # noqa: E402
 import canis_lupus as cl  # noqa: E402  (canid kit; importing it changes nothing until install())
+
+REST = "--rest" in sys.argv   # sprawled lying pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 
 def _dire():
@@ -54,7 +61,8 @@ def _dire():
 
 HEAD_LEN = 0.31
 SPEC = q.Spec(
-    name="AenocyonDirus",
+    name="AenocyonDirusRest" if REST else "AenocyonDirus",
+    rest=REST,
     leg_f=0.48, leg_h=0.50, length=0.74, girth=(0.15, 0.21), belly=0.9,
     foot="paw", stride=0.11,
     neck_len=0.25, neck_angle=40, neck_r=(0.165, 0.125),

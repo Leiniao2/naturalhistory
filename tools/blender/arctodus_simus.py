@@ -9,10 +9,14 @@ small round ears and a stub tail. Dark brown-black shaggy coat (recovered hair
 is black and coarse) with a paler muzzle (inferred). Built with nh_neo_quad.py.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/arctodus_simus.py -- [--render out.png]
+--rest: the curled-up lying pose (ArctodusSimusRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose, the same mechanism as
+ursus_maritimus.py's own rest pose.
 
-Output: Assets/Resources/Models/Species/ArctodusSimus.fbx
+Usage:
+  blender --background --python tools/blender/arctodus_simus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ArctodusSimus.fbx (--rest: ArctodusSimusRest.fbx)
 """
 
 import sys
@@ -259,8 +263,10 @@ def _set_eye(mb, at, out, r, skin, forward, **kw):
 
 q.details, q.set_eye = _details, _set_eye
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="ArctodusSimus",
+    name="ArctodusSimusRest" if REST else "ArctodusSimus",
+    rest=REST,
     # long-legged (De la Rosa restoration + FMNH P 24880 skeletal: chest bottom ~0.47 and flank ~0.45 of
     # the shoulder / hip height); r0 had stubby, thick legs under a sagging belly
     leg_f=0.64, leg_h=0.56, length=0.82, girth=(0.31, 0.27), belly=1.0,   # broad bear trunk (top/front)

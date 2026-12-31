@@ -11,10 +11,15 @@ faint darker mottling and pale leopard-seal scars on the flanks.
 
 Built with build_fine() from imagotaria_downsi.py. Faces -Y, pivot at the body centre.
 
-Usage:
-  blender --background --python tools/blender/lobodon_carcinophaga.py -- [--render out.png]
+--rest: the hauled-out pose (LobodonCarcinophagaRest.fbx, species.json restModel) - the clawed
+phocid fore-flipper pulled in close against the chest (shorter reach) instead of held out, hind
+flippers drawn together: imagotaria_downsi.py's opt-in build_fine(P) "rest" swap (same recipe as
+mirounga_leonina.py's phocid rest flippers).
 
-Output: Assets/Resources/Models/Species/LobodonCarcinophaga.fbx
+Usage:
+  blender --background --python tools/blender/lobodon_carcinophaga.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/LobodonCarcinophaga.fbx (--rest: …Rest.fbx)
 """
 import math
 import sys
@@ -25,7 +30,8 @@ import nh_model as nh  # noqa: E402
 import imagotaria_downsi as IM  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
-NAME = "LobodonCarcinophaga"
+REST = "--rest" in sys.argv   # hauled-out pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = "LobodonCarcinophagaRest" if REST else "LobodonCarcinophaga"
 
 # (y, centre z, half-width, half-height up, half-height down); nose y=-0.80, tail tip +0.60
 STATIONS = [
@@ -81,6 +87,11 @@ P = dict(
     ear_hole=(0.050, -0.640, 0.088),
     fore=dict(kind="phocid", root=(0.095, -0.430, -0.080), tip=(0.165, -0.150, -0.180), chord=0.85),
     hind=dict(root=(0.026, 0.505, 0.030), length=0.29, width=0.16, spread=0.20, tilt=0.80, toe=0.05, bilobe=0.18),
+    # REST: fore-flipper drawn in close against the flank (shorter reach), hind flippers brought
+    # together (lower spread) and laid flatter (higher tilt) - same recipe as mirounga_leonina.py
+    fore_rest=dict(kind="phocid", root=(0.095, -0.430, -0.080), tip=(0.124, -0.310, -0.097), chord=0.65),
+    hind_rest=dict(root=(0.026, 0.505, 0.030), length=0.29, width=0.16, spread=0.05, tilt=0.95, toe=0.05, bilobe=0.18),
+    rest=REST,
     back=BACK, flank=FLANK, belly=BELLY, flip=FLIP,
     spots=((0.52, 0.46, 0.38), 16.0, 0.30, 0.45, 0.35, True),
     voxel=0.0052, tris=13500, protect=2.0,

@@ -13,10 +13,14 @@ around the short tail. Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 --female: the doe (AntilocapraAmericanaFemale.fbx, species.json femaleModel): short straight
 horn spikes no longer than a third of the ear, no prong, and a brown (not black) face mask.
 
-Usage:
-  blender --background --python tools/blender/antilocapra_americana.py -- [--female] [--render out.png]
+--rest: the bedded-down pose (AntilocapraAmericanaRest.fbx / …FemaleRest.fbx, species.json
+restModel / femaleRestModel) - nh_neo_quad.py's generic opt-in rest=True lying-down sphinx pose
+(see ursus_maritimus.py for the mechanism).
 
-Output: Assets/Resources/Models/Species/AntilocapraAmericana.fbx
+Usage:
+  blender --background --python tools/blender/antilocapra_americana.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/AntilocapraAmericana.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -31,7 +35,8 @@ WHITE = (0.94, 0.92, 0.88)
 
 
 FEMALE = "--female" in sys.argv
-NAME = "AntilocapraAmericanaFemale" if FEMALE else "AntilocapraAmericana"
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = ("AntilocapraAmericanaFemale" if FEMALE else "AntilocapraAmericana") + ("Rest" if REST else "")
 BLACK = (0.07, 0.05, 0.04)
 MASK = (0.30, 0.19, 0.11) if FEMALE else (0.12, 0.08, 0.05)   # does have a brown face, bucks a black-brown mask
 TAN = (0.74, 0.50, 0.27)
@@ -213,6 +218,7 @@ def body_extra(b, L):
 
 SPEC = q.Spec(
     name=NAME,
+    rest=REST,
     leg_f=0.60, leg_h=0.63, length=0.58, girth=(0.165, 0.232),
     leg_r=(0.042, 0.05), leg_taper=0.5, foot="hoof", foot_r=0.75, stride=0.15,
     neck_len=0.40, neck_angle=42, neck_r=(0.095, 0.060),

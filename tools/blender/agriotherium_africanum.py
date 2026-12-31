@@ -14,10 +14,15 @@ bears in this batch (ailurarctos_lufengensis.py, ursavus_elmensis.py) import:
     bulges + claws) in place of the builder's flat plantigrade pads.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/agriotherium_africanum.py -- [--render out.png]
+--rest: the curled-up lying pose (AgriotheriumAfricanumRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+install()'s own q.feet override (the thick bear paw) stays installed for the REST legs too, since
+leg_front_rest/leg_hind_rest call feet() by the same shared name.
 
-Output: Assets/Resources/Models/Species/AgriotheriumAfricanum.fbx
+Usage:
+  blender --background --python tools/blender/agriotherium_africanum.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/AgriotheriumAfricanum.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -318,8 +323,10 @@ AGRI_FACE = dict(
     nose=1.0, claw=1.4,
 )
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 SPEC = q.Spec(
-    name="AgriotheriumAfricanum",
+    name="AgriotheriumAfricanumRest" if REST else "AgriotheriumAfricanum",
+    rest=REST,
     leg_f=0.50, leg_h=0.45, length=0.86, girth=(0.29, 0.29), belly=1.10, hump=0.16, hump_y=-0.32,
     leg_r=(0.095, 0.105), leg_taper=0.74, foot="plantigrade", foot_r=1.05, stride=0.15,
     neck_len=0.18, neck_angle=14, neck_r=(0.24, 0.19),

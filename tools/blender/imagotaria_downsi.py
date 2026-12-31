@@ -17,10 +17,14 @@ pinniped scripts (Zalophus, Leptonychotes, Lobodon, Mirounga, Odobenus, Pontolis
 The old nh_vg_pinniped builder is left untouched for its other users.
 Faces -Y, pivot at the body centre (swimmer).
 
-Usage:
-  blender --background --python tools/blender/imagotaria_downsi.py -- [--render out.png]
+--rest: the hauled-out pose (ImagotariaDownsiRest.fbx, species.json restModel) - build_fine(P)'s
+own opt-in "rest" swap (see build_fine below): fore/hind flippers folded in close against the
+body from this script's own fore_rest/hind_rest dicts, the body loft itself unchanged.
 
-Output: Assets/Resources/Models/Species/ImagotariaDownsi.fbx
+Usage:
+  blender --background --python tools/blender/imagotaria_downsi.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ImagotariaDownsi.fbx (--rest: …Rest.fbx)
 """
 import math
 import sys
@@ -32,7 +36,8 @@ import nh_model as nh  # noqa: E402
 import acrophoca_longirostris as AC  # noqa: E402  (loft skin, foils, resampler, fuse_fine only)
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
-NAME = "ImagotariaDownsi"
+REST = "--rest" in sys.argv   # hauled-out pose (…Rest.fbx), opt-in: default behaviour unchanged
+NAME = "ImagotariaDownsiRest" if REST else "ImagotariaDownsi"
 DARK = (0.035, 0.03, 0.025)
 
 
@@ -453,6 +458,12 @@ P = dict(
          [0.0085, 0.0088, 0.0072, 0.0046, 0.0012], (0.27, 0.20, 0.14)),
     fore=dict(kind="otariid", root=(0.08, -0.310, -0.040), span=0.95, chord=0.95, sweep=1.0, droop=1.0),
     hind=dict(root=(0.035, 0.540, 0.030), length=0.34, width=0.15, spread=0.20, tilt=0.55, toe=0.10, bilobe=0.04),
+    # REST: the otariid wing fore-flipper folded down close against the flank (shorter span, less
+    # swept back, curled down) instead of held out, hind flippers brought together (same recipe as
+    # zalophus_californianus.py/pontolis_magnus.py's otariid-type rest flippers)
+    fore_rest=dict(kind="otariid", root=(0.08, -0.310, -0.040), span=0.50, chord=0.81, sweep=0.45, droop=2.0),
+    hind_rest=dict(root=(0.035, 0.540, 0.030), length=0.34, width=0.15, spread=0.05, tilt=0.75, toe=0.10, bilobe=0.04),
+    rest=REST,
     back=(0.17, 0.12, 0.085), flank=(0.30, 0.22, 0.15), belly=(0.52, 0.42, 0.31), flip=(0.13, 0.10, 0.075),
     voxel=0.0050, tris=11500,
 )

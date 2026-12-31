@@ -12,10 +12,15 @@ cream throat, cheeks and belly, dark grey-brown lower legs (restoration; inferre
 Built with nh_neo_quad.py; the head is lofted from the skull profile (custom code below).
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/epicyon_haydeni.py -- [--render out.png]
+--rest: the resting pose (EpicyonHaydeniRest.fbx, species.json restModel) - a sprawled lie, free
+from canis_lupus.py's canid kit the same way aenocyon_dirus.py gets it (install() always wires in
+kit_front_leg_rest/kit_hind_leg_rest/kit_tail_rest, and canis_lupus.py's own REST/DROP read
+sys.argv at import time, picking up this script's --rest too): just this script's own rest=REST.
 
-Output: Assets/Resources/Models/Species/EpicyonHaydeni.fbx
+Usage:
+  blender --background --python tools/blender/epicyon_haydeni.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/EpicyonHaydeni.fbx (--rest: EpicyonHaydeniRest.fbx)
 """
 
 import math
@@ -29,6 +34,8 @@ import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 import copy  # noqa: E402
 import canis_lupus as cl  # noqa: E402  (canid kit body; nothing changes until install())
+
+REST = "--rest" in sys.argv   # sprawled lying pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 
 # Head in head-axis units (fractions of head_len): t along the axis (0 = occiput, 1 = nose),
@@ -312,7 +319,8 @@ def _epicyon():
 
 
 SPEC = q.Spec(
-    name="EpicyonHaydeni",
+    name="EpicyonHaydeniRest" if REST else "EpicyonHaydeni",
+    rest=REST,
     leg_f=0.44, leg_h=0.43, length=0.86, girth=(0.185, 0.24), belly=0.95,
     leg_r=(0.064, 0.056), leg_taper=0.55, foot="paw", foot_r=1.1, stride=0.14,
     neck_len=0.25, neck_angle=30, neck_r=(0.19, 0.15),
