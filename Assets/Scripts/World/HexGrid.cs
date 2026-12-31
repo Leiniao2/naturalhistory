@@ -573,7 +573,7 @@ namespace NaturalHistory.World
                 site.Joined[e]   = hill ? IsHillTile(n) : InSameMassif(cell, n);
                 site.EdgeRock[e] = site.Joined[e] ? (site.Rock + MountainRock(n)) * 0.5f : site.Rock;
                 site.EdgeSnow[e] = site.Joined[e] ? (site.Snow + MountainSnow(n)) * 0.5f : site.Snow;
-                var (footColor, reach) = FootGround(n, age);
+                var (footColor, reach) = FootGround(cell, n, age);
                 site.EdgeFoot[e]  = footColor;
                 site.EdgeReach[e] = reach;
             }
@@ -658,7 +658,7 @@ namespace NaturalHistory.World
             {
                 var n = nb[e];
                 if (n?.Terrain == null) { sb.AppendLine($"  edge {e}: none"); continue; }
-                var (foot, reach) = FootGround(n, DisplayedAge);
+                var (foot, reach) = FootGround(cell, n, DisplayedAge);
                 sb.AppendLine($"  edge {e}: {n.Terrain.kind} feature {n.Feature} elev {n.Elevation} mountain {n.IsMountain} joined {InSameMassif(cell, n)} " +
                               $"snow {(n.IsWater ? 0f : MountainSnow(n)):F2} foot {foot} reach {reach:F2} river out {n.RiverOut} landcliff {IsLandCliff(cell, n)}");
             }
@@ -707,7 +707,7 @@ namespace NaturalHistory.World
             return textureMeans[tex] = mean;
         }
 
-        private (Color color, float reach) FootGround(HexCell neighbor, GeologicalAge age)
+        private (Color color, float reach) FootGround(HexCell cell, HexCell neighbor, GeologicalAge age)
         {
             if (age < GeologicalAge.Carboniferous || neighbor?.Terrain == null || neighbor.IsWater
                 || neighbor.IsMountain || neighbor.Terrain.kind == TerrainKind.IceSheet)
@@ -727,7 +727,15 @@ namespace NaturalHistory.World
                                                  : 1f - Latitude(neighbor.Coordinates.R);
                 lush = Mathf.InverseLerp(0.4f, 0.62f, temp) * Mathf.InverseLerp(0.3f, 0.6f, neighbor.Moisture);
             }
-            return (color, Mathf.Lerp(0.13f, 0.6f, Mathf.Clamp01(lush * 1.6f)));
+            // Where the mountain's own tile falls to this neighbour in a slope steep enough to be
+            // drawn as rock (HexTerrain.shader: land faces under n.y 0.35), the massif never meets that
+            // ground: the foot stays rock rather than a band of the far ground's colour above that rock
+            float ring = cellSize * TileRadius * 0.8660254f * (1f - TileSolid);
+            float drop = Mathf.Max(0f, cell.SurfaceHeight - EdgeHeight(cell, neighbor));
+            float up   = ring / Mathf.Sqrt(ring * ring + drop * drop);
+            float meet = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.45f, up));
+            if (meet < 0.01f) return (color, 0f);
+            return (color, Mathf.Lerp(0.13f, 0.6f, Mathf.Clamp01(lush * 1.6f)) * meet);
         }
 
         // Ruggedness of mountains at a map position (grid-local XZ), 0..1: ridged noise for crests and

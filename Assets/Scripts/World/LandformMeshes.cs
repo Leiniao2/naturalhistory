@@ -65,6 +65,19 @@ namespace NaturalHistory.World
                 hgt[i + n, j + n] = h;
                 pos[i + n, j + n] = new Vector3(p.x, ground(p) + h, p.y);
             }
+            // Each facet is painted as before (one paint call per facet, so the same random draws),
+            // then the surface is drawn smooth, as the mountains are (CreateMassif): vertices shared
+            // between facets of the same kind (banded or not, which the shader colours differently),
+            // each taking the average of its facets' colours and the normal of the continuous height
+            // field, and the grain and small cracks of rock per pixel (MapFeature.shader: band 5+)
+            int Key(int i, int j) => (i + n) * span + (j + n);
+            var facets = new List<(int a, int b, int c, bool banded, Vector3 inside)>();
+            var colours = new Dictionary<(int, bool), (Color sum, int count)>();
+            void Gather(int key, bool banded, Color col)
+            {
+                colours.TryGetValue((key, banded), out var acc);
+                colours[(key, banded)] = (acc.sum + col, acc.count + 1);
+            }
             void Tri(int ai, int aj, int bi, int bj, int ci, int cj)
             {
                 float ha = hgt[ai + n, aj + n], hb = hgt[bi + n, bj + n], hc = hgt[ci + n, cj + n];
@@ -77,13 +90,9 @@ namespace NaturalHistory.World
                 var col = paint(m, (ha + hb + hc) / 3f, nrm);
                 bool banded = band != null && col.a < 0.5f;
                 col.a = 1f;
-                b.AddTri(a, bb, c, col, m - nrm);
-                if (banded)
-                    for (int v = b.VertexCount - 3; v < b.VertexCount; v++)
-                    {
-                        var p = b.Vertex(v);
-                        b.SetBand(v, band(p, p.y - ground(new Vector2(p.x, p.z))), bandPalette);
-                    }
+                int ka = Key(ai, aj), kb = Key(bi, bj), kc = Key(ci, cj);
+                Gather(ka, banded, col); Gather(kb, banded, col); Gather(kc, banded, col);
+                facets.Add((ka, kb, kc, banded, m - nrm));
             }
             for (int i = -n; i < n; i++)
             for (int j = -n; j < n; j++)
@@ -91,6 +100,32 @@ namespace NaturalHistory.World
                 if (In(i, j) && In(i + 1, j) && In(i, j + 1)) Tri(i, j, i + 1, j, i, j + 1);
                 if (In(i + 1, j) && In(i + 1, j + 1) && In(i, j + 1)) Tri(i + 1, j, i + 1, j + 1, i, j + 1);
             }
+            Vector3 GridNormal(int i, int j)
+            {
+                Vector3 P(int u, int v) => pos[u + n, v + n];
+                Vector3 Along(int di, int dj)
+                {
+                    bool fwd = In(i + di, j + dj), back = In(i - di, j - dj);
+                    return fwd && back ? P(i + di, j + dj) - P(i - di, j - dj) : fwd ? P(i + di, j + dj) - P(i, j) : P(i, j) - P(i - di, j - dj);
+                }
+                var nr = Vector3.Cross(Along(1, 0), Along(0, 1)).normalized;
+                return nr.y < 0f ? -nr : nr;
+            }
+            var vertexOf = new Dictionary<(int, bool), int>();
+            int Vertex(int key, bool banded)
+            {
+                if (vertexOf.TryGetValue((key, banded), out int v)) return v;
+                int i = key / span - n, j = key % span - n;
+                var p = pos[i + n, j + n];
+                var (sum, count) = colours[(key, banded)];
+                var col = sum / count; col.a = 1f;
+                var nr = GridNormal(i, j);
+                v = b.AddVertex(p, nr, col);
+                if (banded) b.SetBand(v, band(p, p.y - ground(new Vector2(p.x, p.z))), bandPalette > 2.5f ? bandPalette : bandPalette + 5f);
+                else b.SetBand(v, 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.6f, 0.88f, nr.y)), 5f); // grain on the bare, steeper faces
+                return vertexOf[(key, banded)] = v;
+            }
+            foreach (var f in facets) b.AddSharedTri(Vertex(f.a, f.banded), Vertex(f.b, f.banded), Vertex(f.c, f.banded), f.inside);
             // walls round the rim wherever the field stands above the ground
             var rim = new List<(int, int)>();
             for (int k = 0; k < 6; k++)
@@ -112,7 +147,17 @@ namespace NaturalHistory.World
                 var da = new Vector3(a.x, ya, a.z); var dc = new Vector3(c.x, yc, c.z);
                 var mid = (a + c + da + dc) / 4f;
                 var outward = new Vector3(mid.x, 0f, mid.z).normalized;
-                b.AddQuad(a, c, dc, da, paint(mid, (ha + hb) * 0.25f, outward), mid - outward);
+                var wall = paint(mid, (ha + hb) * 0.25f, outward);
+                bool bandedWall = band != null && wall.a < 0.5f;
+                wall.a = 1f;
+                int first = b.VertexCount;
+                b.AddQuad(a, c, dc, da, wall, mid - outward);
+                for (int v = first; v < b.VertexCount; v++)
+                {
+                    var p = b.Vertex(v);
+                    if (bandedWall) b.SetBand(v, band(p, p.y - ground(new Vector2(p.x, p.z))), bandPalette > 2.5f ? bandPalette : bandPalette + 5f);
+                    else b.SetBand(v, 1f, 5f);
+                }
             }
         }
 

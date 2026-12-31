@@ -158,9 +158,28 @@ namespace NaturalHistory.World
             }
             // Below the tile surface where the mask is 0, so the massif's edge hides under the ground
             float tableH = site.TableTop - site.BaseY; // a mesa's top above this tile (one world height for the whole table)
+            // Where the tile's own surface falls steeply under the massif (toward a much lower
+            // neighbour; the terrain shader draws that as flat rock, HexTerrain.shader under n.y 0.35),
+            // the massif stays just above it, rough, down to the rim: the same dense mesh, grain and
+            // banded colour as the slopes above, instead of a smooth, coarse terrain face
+            float steepEps = site.Apothem / n * 0.5f;
+            float Crust(Vector2 p)
+            {
+                if (site.Hill || site.Table) return 0f;
+                float g0 = site.GroundAt(p);
+                float gx = site.GroundAt(p + new Vector2(steepEps, 0f)) - g0, gz = site.GroundAt(p + new Vector2(0f, steepEps)) - g0;
+                float ny = steepEps / Mathf.Sqrt(gx * gx + gz * gz + steepEps * steepEps);
+                float w = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.45f, ny));
+                if (w <= 0f) return 0f;
+                // flush with the ground right at the rim, which the neighbour shares
+                for (int e = 0; e < 6; e++)
+                    if (!site.Joined[e]) w *= Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(EdgeDistance(e, p) / (0.06f * site.Apothem)));
+                return w;
+            }
             Vector3 Point(Vector2 p)
             {
                 float m = Mask(p);
+                float crust = Crust(p);
                 float y;
                 if (site.Table)
                 {
@@ -169,7 +188,8 @@ namespace NaturalHistory.World
                     float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((m - 0.1f) / 0.28f));
                     y = site.GroundAt(p) * (1f - k) + k * (tableH + 0.04f * maxH * (site.Relief(p) - 0.5f)) - 0.02f * size * (1f - m);
                 }
-                else y = site.GroundAt(p) + m * maxH * (0.22f + 0.78f * site.Relief(p)) - 0.02f * size * (1f - m);
+                else y = site.GroundAt(p) + m * maxH * (0.22f + 0.78f * site.Relief(p)) - 0.02f * size * (1f - m) * (1f - crust)
+                         + crust * size * (0.012f + 0.045f * site.Relief(p));
                 return new Vector3(p.x, y, p.y);
             }
             // Snow line, rock tint and forest cover: this tile's own (the summit's), easing to the

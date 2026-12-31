@@ -340,7 +340,13 @@ Shader "NaturalHistory/MapFeature"
                     n = normalize(dn.x * t + dn.y * b + dn.z * n);
                 }
                 half3 albedo = i.color.rgb * _Color.rgb;
-                if (i.band.y > 2.5) // mountain rock (MapFeatureFlap), and the foot's borrowed ground
+                if (i.band.y > 4.5) // landform rock (World/LandformMeshes AddHeightField): its beds if banded, and the mountains' grain
+                {
+                    float pal = i.band.y - 5.0;
+                    if (pal > 0.5) { albedo *= BandColor(float2(i.band.x, pal)); RockDetail(i.positionWS, 1.0, n, albedo); }
+                    else RockDetail(i.positionWS, i.band.x, n, albedo);
+                }
+                else if (i.band.y > 2.5) // mountain rock (MapFeatureFlap), and the foot's borrowed ground
                 {
                     RockDetail(i.positionWS, i.band.x, n, albedo);
                     GroundDetail(i.positionWS, saturate((i.band.y - 3.0) / 0.9), albedo);
