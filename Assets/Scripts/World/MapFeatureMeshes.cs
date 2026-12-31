@@ -96,8 +96,46 @@ namespace NaturalHistory.World
                 corners[i] = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * (site.Apothem / 0.8660254f);
                 normals[i] = new Vector2(Mathf.Sin(e), Mathf.Cos(e));
             }
+            // Half a regular hexagon's own edge length, from its apothem (edge = 2*Apothem*tan30): how
+            // far the corner-rounding below reaches from each corner before fading out - far enough to
+            // curve the whole edge it belongs to, but no further, so it fades back to nothing by the
+            // time it would otherwise reach a neighbouring edge's own corner.
+            float cornerReach = site.Apothem * 0.57735027f;
 
             float EdgeDistance(int e, Vector2 p) => site.Apothem - Vector2.Dot(p, normals[e]);
+            // EdgeDistance alone is the perpendicular distance to an edge's infinite line: constant
+            // along any line parallel to that edge, so wherever one unjoined edge's term dominated the
+            // Mask product (most of an island peak's surface, since with few or no joined edges almost
+            // every direction is some edge's own wedge), the surface was a function of that one
+            // coordinate alone - a flat, ruled strip - regardless of the shape of the falloff curve
+            // applied to it. Six of those strips, trimmed to the hex by the product with the other
+            // edges, read as a rigid hexagonal pyramid rather than a dome, worst on an island where
+            // there's little or no joined range to hide it. Curving the per-edge falloff itself (steeper
+            // SmoothStep, etc) can't fix this: it only reshapes the foot-to-peak profile along that one
+            // coordinate, a different axis from the tangential flatness. CurvedEdgeDistance instead
+            // pulls the edge inward near its own two corners specifically (by true 2D distance to
+            // whichever of them is nearer, fading smoothly to nothing within one edge length - not by
+            // how far p sits along the edge's own infinite tangent line, which an earlier version of
+            // this used and which stayed at full strength arbitrarily far along that line: for a tile
+            // with few joined edges, that reached clean across to a NEIGHBOURING edge's corner too,
+            // compounding there and pulling a joined edge's own middle - exactly where a range should
+            // read as continuing at full strength - down almost to nothing along with it). Zero at a
+            // corner's own two facing edge-middles, rising only near the corner itself, so a
+            // cross-section aimed squarely at an edge is untouched (no waist reintroduced there) while
+            // swinging around at a fixed depth now rises and falls near each corner, curving the surface
+            // tangentially instead of leaving it flat. It is zero exactly where EdgeDistance itself is
+            // (on the edge's own line, every point along it, corners included - the pull only ever
+            // subtracts, never adds), so the edge still hides under the ground right at the tile's true
+            // boundary and two joined neighbours still land on the same height along their shared edge -
+            // both depend only on points actually reaching a value of exactly zero, which this never
+            // disturbs.
+            const float CornerPull = 0.35f;
+            float CurvedEdgeDistance(int e, Vector2 p)
+            {
+                float dA = Vector2.Distance(p, corners[e]), dB = Vector2.Distance(p, corners[(e + 1) % 6]);
+                float near = Mathf.Clamp01(1f - Mathf.Min(dA, dB) / cornerReach);
+                return EdgeDistance(e, p) - CornerPull * site.Apothem * near * near;
+            }
             // Taper over the whole radius, not just a band next to the edge: squeezing it into a
             // narrow band kept the inner body at full height almost everywhere, so the massif read as
             // a flat-topped column with a short, steep drop right at the rim - the opposite of a
@@ -110,7 +148,7 @@ namespace NaturalHistory.World
             {
                 float m = 1f;
                 for (int e = 0; e < 6; e++)
-                    if (!site.Joined[e]) m *= Mathf.Clamp01(EdgeDistance(e, p) / site.Apothem);
+                    if (!site.Joined[e]) m *= Mathf.Clamp01(CurvedEdgeDistance(e, p) / site.Apothem);
                 if (site.Saddle) m *= Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.05f, 1f, p.magnitude / site.Apothem)); // (1 all along the edges)
                 if (m >= 1f) return 1f;
                 // The foot ends along an irregular line (map-wide noise, so neighbours agree) rather
