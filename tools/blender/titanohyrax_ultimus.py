@@ -24,10 +24,13 @@ import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402
 import nh_pal_pillar as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 COAT = (0.42, 0.36, 0.29)
 
 SPEC = q.Spec(
-    name="TitanohyraxUltimus",
+    name="TitanohyraxUltimusRest" if REST else "TitanohyraxUltimus",
+    rest=REST,
     length=0.95, shoulder=0.92, hip=0.98, width=0.25, depth=0.29, belly=1.08, arch=0.05,
     fore_r=0.075, hind_r=0.09, shin=0.6, foot="paw", foot_r=0.05, toes=4, hock=0.35, stride=0.09,
     neck_len=0.26, neck_angle=34, neck_r=0.15,
@@ -53,7 +56,8 @@ def extra(b, L):
     straight columnar legs, the deep hyracoid lower jaw."""
     s = L.s
     mid = L.sh.lerp(L.hp, 0.5)
-    b.add(q.nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.2), (s.width * 0.98, s.length * 0.42, s.depth * 0.75)), s.coat)
+    cz, rz = P.floor_z(mid.z - s.depth * 0.2, s.depth * 0.75, L)
+    b.add(q.nh.ellipsoid((0, mid.y, cz), (s.width * 0.98, s.length * 0.42, rz)), s.coat)
     P.brisket(b, L, drop=0.08, size=0.7)
     P.neck_fill(b, L)
     P.pillar_legs(b, L, thick=0.8)

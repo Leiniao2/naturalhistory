@@ -3560,6 +3560,39 @@
     },
     "PlesiadapisTricuspidensRest": {
       "detail": "skin"
+    },
+    "ArchaeotheriumMortoniRest": {
+      "detail": "fur"
+    },
+    "DaeodonShoshonensisRest": {
+      "detail": "fur",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "CoryphodonEocaenusRest": {
+      "detail": "skin"
+    },
+    "MerycoidodonCulbertsoniRest": {
+      "detail": "skin"
+    },
+    "TitanohyraxUltimusRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ProtocerasCelerRest": {
+      "detail": "fur"
+    },
+    "TaeniolabisTaoensisRest": {
+      "detail": "skin"
+    },
+    "HesperocyonGregariusRest": {
+      "detail": "fur"
+    },
+    "ProtylopusPetersoniRest": {
+      "detail": "fur"
+    },
+    "ArchaeomeryxOptatusRest": {
+      "detail": "fur"
     }
   }
 }

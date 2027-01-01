@@ -24,12 +24,15 @@ import nh_pal_pillar as P  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 BONE = (0.56, 0.44, 0.31)       # skin-covered (ossicone-like) knobs: coat-coloured root, worn paler tips
 BONE_TIP = (0.78, 0.70, 0.58)
 SKINHORN = (0.52, 0.40, 0.27)  # skin-covered maxillary plates: coat-coloured (Knight 1898)
 
 SPEC = q.Spec(
-    name="ProtocerasCeler",
+    name="ProtocerasCelerRest" if REST else "ProtocerasCeler",
+    rest=REST,
     length=0.6, shoulder=0.6, hip=0.64, width=0.14, depth=0.17,
     fore_r=0.042, hind_r=0.056, shin=0.5, foot="hoof", foot_r=0.025, hock=0.75, stride=0.08,
     neck_len=0.25, neck_angle=38, neck_r=0.08,

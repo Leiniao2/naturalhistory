@@ -28,9 +28,12 @@ from nh_pal_quad import Horn  # noqa: E402
 import nh_pal_pillar as P  # noqa: E402
 import archaeotherium_mortoni as arch  # noqa: E402  (entelodont face / leg helpers)
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SKIN = (0.27, 0.21, 0.17)
 SPEC = q.Spec(
-    name="DaeodonShoshonensis",
+    name="DaeodonShoshonensisRest" if REST else "DaeodonShoshonensis",
+    rest=REST,
     length=0.95, shoulder=1.12, hip=0.9, width=0.22, depth=0.26, hump=0.11, belly=1.0, arch=0.02,
     fore_r=0.072, hind_r=0.078, shin=0.45, foot="hoof", foot_r=0.04, hock=0.5, stride=0.1,
     neck_len=0.2, neck_angle=4, neck_r=0.15,
@@ -65,7 +68,8 @@ def extra(b, L):
     s = L.s
     arch.face(b, L)
     mid = L.sh.lerp(L.hp, 0.5)
-    b.add(q.nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.1), (s.width * 0.95, s.length * 0.42, s.depth * 0.72)), s.coat)
+    cz, rz = P.floor_z(mid.z - s.depth * 0.1, s.depth * 0.72, L)
+    b.add(q.nh.ellipsoid((0, mid.y, cz), (s.width * 0.95, s.length * 0.42, rz)), s.coat)
     # withers: the long thoracic spines make a tall, narrow-topped ridge sloping back to the loins
     b.add(q.nh.tube([tuple(L.sh + q.Vector((0, -s.depth * 0.2, s.depth * 0.95))),
                      tuple(L.sh + q.Vector((0, s.length * 0.3, s.depth * 0.85))),

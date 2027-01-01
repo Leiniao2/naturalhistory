@@ -32,6 +32,27 @@ from mathutils import Matrix, Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
+
+def _rest_drop():
+    """(drop_f, drop_h): how much lower nh_neo_quad.rest_spec() puts leg_f/leg_h under REST,
+    measured from this script's own (standing) SPEC - not from L.s, which by the time trunk()/
+    tail() run is already rest_spec(SPEC) with leg_f/leg_h already reduced (re-lowering that would
+    only catch the small remainder rest_spec() leaves above the leg radius). trunk()/tail() below
+    are fixed absolute-metre shells (not built from Layout.zf/zh, since this script swaps its own
+    q.torso/q.tail in for the generic ones), so under Spec.rest they must shift down by this
+    themselves to settle with the REST-folded legs (q.neck_head is untouched here, so it already
+    settles on its own via the unmodified Layout)."""
+    if not SPEC.rest:
+        return 0.0, 0.0
+    rs = q.rest_spec(SPEC)
+    return SPEC.leg_f - rs.leg_f, SPEC.leg_h - rs.leg_h
+
+
+def _drop_at(s, y, df, dh):
+    return df + (dh - df) * nh.smoothstep(-s.length / 2, s.length / 2, y)
+
 
 # ---------------------------------------------------------------- lofting helpers
 
@@ -132,14 +153,16 @@ def _hp(L, t, w=0.0, u=0.0):
 
 
 def trunk(b, L):
-    c = q.colour_of(L.s, q.COAT)
+    s = L.s
+    c = q.colour_of(s, q.COAT)
+    df, dh = _rest_drop()
     rows = [(y, zt, zb, hw) for y, zt, zb, hw in TRUNK]
     # egg sections from TRUNK (y, z top, z bottom, half width): narrower over the spine
     bm = bmesh.new()
     sides = 26
     rings = []
     for y, zt, zb, hw in [tuple(r) for r in _catmull(rows, 3)]:
-        zc, hh = (zt + zb) / 2, (zt - zb) / 2
+        zc, hh = (zt + zb) / 2 - _drop_at(s, y, df, dh), (zt - zb) / 2
         ring = []
         for k in range(sides):
             a = k / sides * math.tau
@@ -289,6 +312,23 @@ def tail(b, L):
     b.add(nh.tube([tuple(p) for p in pts], rr, sides=12), c)
 
 
+def tail_rest(b, L):
+    """REST: the same tail, its root lowered with the hindquarters and trailing back along the
+    ground (no upward lift at the tip) instead of hanging clear of it."""
+    s = L.s
+    c = q.colour_of(s, q.COAT)
+    _df, dh = _rest_drop()
+    root = Vector((0, 0.186, 0.150 - dh))
+    pts, d = [root], Vector((0, 1, -0.05)).normalized()
+    for dz in (-0.03, -0.02, 0.0, 0.0, 0.0, 0.0, 0.0):
+        d = (d + Vector((0, 0, dz))).normalized()
+        pts.append(pts[-1] + d * 0.045)
+    floor = 0.006
+    pts = [Vector((p.x, p.y, max(p.z, floor))) for p in pts]
+    rr = [0.017, 0.019, 0.020, 0.020, 0.019, 0.017, 0.014, 0.007]
+    b.add(nh.tube([tuple(p) for p in pts], rr, sides=12), c)
+
+
 def extra(b, L):
     pass
 
@@ -369,8 +409,12 @@ def set_eye(mb, at, out, r, skin, forward, iris=None):
 
 
 SPEC = q.Spec(
-    name="HesperocyonGregarius",
+    name="HesperocyonGregariusRest" if REST else "HesperocyonGregarius",
+    rest=REST,
     leg_f=0.08, leg_h=0.09, length=0.29, girth=(0.045, 0.045),
+    leg_r=(0.018, 0.022),   # matches this script's own custom leg radii (leg_front/leg_hind ignore
+                            # Spec.leg_r directly, but rest_spec()'s drop and the generic REST legs'
+                            # thickness both read it)
     stride=0.025,
     neck_len=0.065, neck_angle=14, neck_r=(0.04, 0.03),
     head_len=0.100, head_r=(0.02, 0.022), snout_r=(0.01, 0.01), head_pitch=10, jaw=0.0,
@@ -381,7 +425,7 @@ SPEC = q.Spec(
     pattern=colours, voxel=0.0034, max_tris=2700,
     extra=extra, extra_details=face_details,
 )
-_L = q.Layout(SPEC)
+_L = q.Layout(q.rest_spec(SPEC) if SPEC.rest else SPEC)
 
 # species-specific parts (this process only; the shared builder is unchanged)
 q.torso = trunk
@@ -389,6 +433,7 @@ q.leg_front = leg_front
 q.leg_hind = leg_hind
 q.neck_head = neck_head
 q.tail = tail
+q.tail_rest = tail_rest
 q.set_eye = set_eye
 
 if __name__ == "__main__":

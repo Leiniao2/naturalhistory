@@ -22,8 +22,11 @@ import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 import nh_pal_pillar as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="ArchaeotheriumMortoni",
+    name="ArchaeotheriumMortoniRest" if REST else "ArchaeotheriumMortoni",
+    rest=REST,
     length=0.95, shoulder=1.0, hip=0.86, width=0.22, depth=0.23, hump=0.1, belly=1.0, arch=0.035,
     fore_r=0.075, hind_r=0.082, shin=0.48, foot="hoof", foot_r=0.042, hock=0.5, stride=0.09,
     neck_len=0.2, neck_angle=8, neck_r=0.14,
@@ -74,7 +77,8 @@ def extra(b, L):
     s = L.s
     face(b, L)
     mid = L.sh.lerp(L.hp, 0.5)
-    b.add(q.nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.1), (s.width * 0.95, s.length * 0.42, s.depth * 0.7)), s.coat)
+    cz, rz = P.floor_z(mid.z - s.depth * 0.1, s.depth * 0.7, L)
+    b.add(q.nh.ellipsoid((0, mid.y, cz), (s.width * 0.95, s.length * 0.42, rz)), s.coat)
     P.brisket(b, L, drop=0.12, size=0.72)
     P.neck_fill(b, L)
     P.pillar_legs(b, L, thick=0.78)
@@ -83,6 +87,9 @@ def extra(b, L):
 
 def limb_detail(b, L):
     """Elbow / forearm muscle and carpal and hock knobs so the slim cursorial legs read jointed, not as posts."""
+    if L.s.rest:
+        _limb_detail_rest(b, L)
+        return
     s, c, d = L.s, L.s.coat, L.s.depth
     V = q.Vector
     w0 = s.width * 0.78
@@ -93,6 +100,27 @@ def limb_detail(b, L):
         fa = elbow.lerp(wrist, 0.3)
         b.add(q.nh.ellipsoid(tuple(fa), (s.fore_r * 0.85, s.fore_r * 0.95, s.fore_r * 1.9)), c)   # forearm muscle
         b.add(q.nh.ellipsoid(tuple(wrist + V((0, -0.005, 0))), (s.fore_r * 0.52, s.fore_r * 0.55, s.fore_r * 0.7)), c)
+
+
+def _limb_detail_rest(b, L):
+    """REST: the same elbow / forearm muscle and wrist / hock knobs, placed along the folded pillar
+    leg (nh_pal_pillar._pillar_legs_rest()'s own top/elbow-or-knee/foot geometry) instead of the
+    standing leg's joints, so the detail settles down with the rest of the body."""
+    s, c, d = L.s, L.s.coat, L.s.depth
+    V = q.Vector
+    w0 = s.width * 0.78
+    for x in (-w0, w0):
+        top = L.sh + V((x * 0.75, -d * 0.15, d * 0.1))
+        reach = s.length * 0.22
+        elbow = top + V((0, -reach * 0.4, -d * 0.35))
+        b.add(q.nh.ellipsoid(tuple(top.lerp(elbow, 0.55)), (s.fore_r * 0.95, s.fore_r * 1.3, s.fore_r * 1.1)), c)
+        b.add(q.nh.ellipsoid(tuple(elbow), (s.fore_r * 0.6, s.fore_r * 0.62, s.fore_r * 0.65)), c)
+    for x in (-w0 * 1.05, w0 * 1.05):
+        top = L.hp + V((x * 0.8, 0.0, d * 0.15))
+        reach = s.length * 0.32
+        knee = top + V((0, -reach * 0.4, -d * 0.55))
+        b.add(q.nh.ellipsoid(tuple(top.lerp(knee, 0.55)), (s.hind_r * 0.95, s.hind_r * 1.3, s.hind_r * 1.1)), c)
+        b.add(q.nh.ellipsoid(tuple(knee), (s.hind_r * 0.6, s.hind_r * 0.62, s.hind_r * 0.65)), c)
 
 
 if __name__ == "__main__":

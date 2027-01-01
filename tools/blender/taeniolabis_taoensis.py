@@ -25,8 +25,11 @@ import nh_face_post as fp  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="TaeniolabisTaoensis",
+    name="TaeniolabisTaoensisRest" if REST else "TaeniolabisTaoensis",
+    rest=REST,
     length=0.62, shoulder=0.46, hip=0.48, width=0.17, depth=0.17, belly=1.1, arch=0.04,
     fore_r=0.05, hind_r=0.058, shin=0.7, foot="paw", foot_r=0.045, toes=5, hock=0.2, stride=0.06,
     neck_len=0.12, neck_angle=24, neck_r=0.125,
@@ -46,7 +49,10 @@ SPEC = q.Spec(
     ear_cup=0.5, ear_w=0.5, ear_turn=25,
 )
 
-L = q.Layout(SPEC)
+# REST: built from the lowered rest_spec() copy, so the whisker anchor (fixed at module load,
+# before nh_face_post's hook runs on the finished model) settles down with the rest of the head
+# instead of staying at the standing pose's height (the cached-Layout-at-import-time gotcha).
+L = q.Layout(q.rest_spec(SPEC) if SPEC.rest else SPEC)
 k = SPEC.head_len
 # whiskers from the broad whisker pads (nh_face_post)
 FACE = dict(

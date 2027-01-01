@@ -21,8 +21,11 @@ import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 import nh_pal_pillar as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="CoryphodonEocaenus",
+    name="CoryphodonEocaenusRest" if REST else "CoryphodonEocaenus",
+    rest=REST,
     # ~1 m at the shoulder, ~2.25 m long, 340-700 kg (Wikipedia; Uhen & Gingerich 1995): a broad,
     # deep barrel on short, stout columnar legs with five-toed spreading feet, a big head with a short,
     # broad muzzle and long tusk-like upper canines, a short tail
@@ -63,7 +66,8 @@ def extra(b, L):
     face(b, L)
     mid = L.sh.lerp(L.hp, 0.5)
     # a barrel: fills the waist between the shoulder and haunch masses (it read as a peanut from above)
-    b.add(q.nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.55), (s.width * 1.0, s.length * 0.42, s.depth * 0.85)), s.coat)
+    cz, rz = P.floor_z(mid.z - s.depth * 0.55, s.depth * 0.85, L)
+    b.add(q.nh.ellipsoid((0, mid.y, cz), (s.width * 1.0, s.length * 0.42, rz)), s.coat)
     P.brisket(b, L, drop=0.2)
     P.neck_fill(b, L)
     P.pillar_legs(b, L)

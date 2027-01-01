@@ -313,11 +313,30 @@ def rest_spec(s):
     settles near the ground on folded legs. leg()'s front/hind attachment points sit at roughly
     shoulder - 0.9*depth / hip - 0.7*depth above the ground (see leg()); dropping shoulder/hip
     keeps that margin and lowers the torso, neck and head together (they all read off Layout(s),
-    which derives everything from shoulder/hip), the same idea as nh_neo_quad.rest_spec()."""
+    which derives everything from shoulder/hip), the same idea as nh_neo_quad.rest_spec().
+
+    The drop is also capped so torso()'s own chest / belly / rump shells (sized in units of
+    Spec.depth, which this function never shrinks) don't punch through the ground once the body
+    is this low - on a deep, barrel-bodied species (depth large relative to leg thickness) the
+    original leg-only cap could lower the body further than those shells' own reach, which
+    ground_to_zero then "fixes" by shifting the whole model up to that too-low point, leaving the
+    real feet floating. Species with a shallower torso (most of the previously-shipped REST
+    species) are unaffected: the leg-based cap was already the tighter one for them, so they get
+    the same drop as before; this only holds heavier species back a little less than leg-only
+    clearance would."""
+    d, belly = s.depth, s.belly
     r_leg = max(s.fore_r, s.hind_r) * 1.35
-    clear_f = s.shoulder - s.depth * 0.9
-    clear_h = s.hip - s.depth * 0.7
-    drop = max(0.0, min(clear_f, clear_h) - r_leg)
+    floor = r_leg * 0.2   # small extra clearance the torso shells must keep above the true ground
+    sh_z0, hp_z0 = s.shoulder - d, s.hip - d * 0.85
+    mid_z0 = (sh_z0 + hp_z0) * 0.5 - d * 0.08 * (belly - 1)
+    caps = (
+        (s.shoulder - d * 0.9) - r_leg,             # leg()'s front attachment point (unchanged)
+        (s.hip - d * 0.7) - r_leg,                  # leg()'s hind attachment point (unchanged)
+        (sh_z0 - d * 1.0) - floor,                  # torso()'s chest shell
+        (mid_z0 - d * 0.95 * belly) - floor,        # torso()'s belly/mid shell
+        (hp_z0 - d * 0.9) - floor,                  # torso()'s rump shell
+    )
+    drop = max(0.0, min(caps))
     return replace(s, shoulder=s.shoulder - drop, hip=s.hip - drop)
 
 

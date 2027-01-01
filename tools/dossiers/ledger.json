@@ -1281,9 +1281,9 @@
   "kind": "animal",
   "model": "ArchaeomeryxOptatus",
   "verdict": "improved",
-  "rounds": 1,
-  "date": "2026-12-28",
-  "note": "Rebuilt: tube body/horse snout -> lofted mouse-deer trunk arching to a high rump (rump/withers 1.22), pencil legs w/ small hooves+side toes, short neck, lofted chevrotain face (eye at 0.44 HL, pointed muzzle, dark nose, gape, pale lips/chin), round cupped ears, short tail, throat stripes; mapHip 0.54->0.49; 6.9k->10.0k tris. Soft tissue from Tragulus (inferred); unverified in-game.",
+  "rounds": 2,
+  "date": "2026-12-31",
+  "note": "Rebuilt: tube body/horse snout -> lofted mouse-deer trunk arching to a high rump (rump/withers 1.22), pencil legs w/ small hooves+side toes, short neck, lofted chevrotain face (eye at 0.44 HL, pointed muzzle, dark nose, gape, pale lips/chin), round cupped ears, short tail, throat stripes; mapHip 0.54->0.49; 6.9k->10.0k tris. Soft tissue from Tragulus (inferred); unverified in-game. | added restModel (ArchaeomeryxOptatusRest): hand-ported (same _rest_drop()/_drop_at()/tail_rest()/leg_r mechanism as hesperocyon_gregarius.py); this species' own Layout subclass also fixes a hardcoded-absolute neck0 (previously cached at the standing height regardless of REST) by giving it its own share of the front-end drop. Flattens to a convincing lying pose, no floating or clipping. Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/archaeomeryx_optatus.md"
  },
  "archaeopteris": {
@@ -1317,9 +1317,9 @@
   "kind": "animal",
   "model": "ArchaeotheriumMortoni",
   "verdict": "improved",
-  "rounds": 17,
-  "date": "2026-12-28",
-  "note": "re-audit: deeper/longer-legged entelodont proportions (clearance 0.37->0.46, trunk 0.8->0.95), boar-wedge head (0.65->0.5 x height) with hanging jugal flanges, chin knobs, jaw, larger canine; jointed forelegs; mapLegFront 0.37. Left: smooth coat, tubular top view",
+  "rounds": 18,
+  "date": "2026-12-31",
+  "note": "re-audit: deeper/longer-legged entelodont proportions (clearance 0.37->0.46, trunk 0.8->0.95), boar-wedge head (0.65->0.5 x height) with hanging jugal flanges, chin knobs, jaw, larger canine; jointed forelegs; mapLegFront 0.37. Left: smooth coat, tubular top view | added restModel (ArchaeotheriumMortoniRest): nh_pal_pillar.py extended with an opt-in REST fold (pillar_legs()/toes() branch on Spec.rest to one continuous folded pillar tube matching nh_pal_quad.leg_rest()'s reach, instead of the standing groove-at-elbow shape); this species' own limb_detail() (standing-leg muscle/joint knobs, reused by daeodon_shoshonensis) got a REST variant along the folded leg. Because this body's deep rump shell, not leg clearance, is rest_spec()'s tightest constraint, the body doesn't flatten as low as a sphinx pose - the front legs read more like a crouch/kneel than fully folded (a compromise, flagged here); no floating or ground-clipping (checked: belly ray cast lands above the feet, not below). Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/archaeotherium_mortoni.md"
  },
  "archaeothyris_florensis": {
@@ -4179,9 +4179,9 @@
   "kind": "animal",
   "model": "CoryphodonEocaenus",
   "verdict": "good",
-  "rounds": 14,
-  "date": "2026-12-28",
-  "note": "b27: longer muzzle, head carried lower, smaller eyes and nostrils, smoother back line",
+  "rounds": 15,
+  "date": "2026-12-31",
+  "note": "b27: longer muzzle, head carried lower, smaller eyes and nostrils, smoother back line | added restModel (CoryphodonEocaenusRest): the first species built against the extended nh_pal_pillar.py (opt-in REST fold for pillar_legs()/toes(), a floor_z() clamp added to brisket() and applied at this species' own waist-fill ellipsoid) and an nh_pal_quad.rest_spec() fix - on a deep barrel body its chest/belly/rump shells (sized by Spec.depth, which the old leg-only clearance formula never accounted for) were punching through the ground, which ground_to_zero then 'fixed' by floating the real feet; rest_spec() now also caps the drop by those shells' own reach. Flattens to a convincing, fully tucked sphinx pose with visible toes; checked for floating/clipping (belly ray cast now lands above the feet) before and after the fix. Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/coryphodon_eocaenus.md"
  },
  "coscinocyathus_dianthus": {
@@ -4593,9 +4593,9 @@
   "kind": "animal",
   "model": "DaeodonShoshonensis",
   "verdict": "improved",
-  "rounds": 38,
-  "date": "2026-12-28",
-  "note": "rebuilt on nh_pal_quad: entelodont wedge head with flanges/chin knobs/canines replaces tube head; smooth trunk with withers ridge instead of ball lumps; clearance 0.33->0.43; mapHip 0.43. Left: smooth coat",
+  "rounds": 39,
+  "date": "2026-12-31",
+  "note": "rebuilt on nh_pal_quad: entelodont wedge head with flanges/chin knobs/canines replaces tube head; smooth trunk with withers ridge instead of ball lumps; clearance 0.33->0.43; mapHip 0.43. Left: smooth coat | added restModel (DaeodonShoshonensisRest): reuses nh_pal_pillar.py's newly REST-aware pillar_legs() and archaeotherium_mortoni's now-REST-aware limb_detail(); same entelodont body plan and the same kneeling-not-sphinx compromise as Archaeotherium (deep rump is rest_spec()'s tightest clearance constraint, so the front end doesn't flatten as low as on smaller species) - no floating or clipping. Full --rest --quality pass shipped (LOD1/LOD2, 1024px normal map, hero, matching the base model's quality.json entry). Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/daeodon_shoshonensis.md"
  },
  "dakosaurus_maximus": {
@@ -8139,9 +8139,9 @@
   "kind": "animal",
   "model": "HesperocyonGregarius",
   "verdict": "improved",
-  "rounds": 8,
-  "date": "2026-12-28",
-  "note": "Rebuilt: tube body + tapir snout + stub legs -> civet-like lofted trunk (loins highest, belly/shoulder 0.54), jointed legs w/ clawed 5-toe paws, furred tail 0.64 HB, lofted fox/civet head (eye-nose 0.46 HL, nose pad, gape, cupped ears 0.38 HL, dark eye rim, pale lips/cheeks); mapHip 0.30->0.44; 13.0k->9.6k tris. Side face only loosely matches (face ~1); unverified in-game.",
+  "rounds": 9,
+  "date": "2026-12-31",
+  "note": "Rebuilt: tube body + tapir snout + stub legs -> civet-like lofted trunk (loins highest, belly/shoulder 0.54), jointed legs w/ clawed 5-toe paws, furred tail 0.64 HB, lofted fox/civet head (eye-nose 0.46 HL, nose pad, gape, cupped ears 0.38 HL, dark eye rim, pale lips/cheeks); mapHip 0.30->0.44; 13.0k->9.6k tris. Side face only loosely matches (face ~1); unverified in-game. | added restModel (HesperocyonGregariusRest): hand-ported, this script's trunk()/tail() are fixed absolute-metre shells (nh_neo_quad's Layout is untouched here, so neck_head() already settled on its own) - added a _rest_drop()/_drop_at() shift mirroring nh_neo_quad.rest_spec()'s own leg_f/leg_h lowering, a REST-aware tail_rest() (the generic one does nothing, since Spec.tail_len=0 here - this script draws its own), and Spec.leg_r set to match the custom leg thickness so the generic REST legs aren't oversized. Because this species was already very low-slung standing (leg_f 0.08, belly ~0.45 of shoulder height per its own dossier), the REST pose reads as a low crouch rather than a dramatic sphinx recline - there wasn't much room left to lower further; no floating or clipping. Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/hesperocyon_gregarius.md"
  },
  "hesperornis_regalis": {
@@ -11064,9 +11064,9 @@
   "kind": "animal",
   "model": "MerycoidodonCulbertsoni",
   "verdict": "improved",
-  "rounds": 13,
-  "date": "2026-12-28",
-  "note": "b27: head lower/narrower with deep narrow muzzle, real eyes, small nose instead of pig disc, head carried low, longer tail; front face still a bit generic; mapHip 0.42",
+  "rounds": 14,
+  "date": "2026-12-31",
+  "note": "b27: head lower/narrower with deep narrow muzzle, real eyes, small nose instead of pig disc, head carried low, longer tail; front face still a bit generic; mapHip 0.42 | added restModel (MerycoidodonCulbertsoniRest): nh_pal_pillar.py's newly REST-aware pillar_legs(); its own waist-fill ellipsoid wrapped with the new floor_z() clamp so it doesn't punch through the ground on the lowered body. Flattens to a convincing sphinx pose, legs and jowls settle with the body, no floating. Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/merycoidodon_culbertsoni.md"
  },
  "mesohippus_bairdi": {
@@ -14691,9 +14691,9 @@
   "kind": "animal",
   "model": "ProtocerasCeler",
   "verdict": "improved",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "maxillary plates rebuilt as thin skin-covered blades mid-snout (were fat pale paddles), brow knobs no longer floating, fur detail; hornless female form still missing",
+  "rounds": 12,
+  "date": "2026-12-31",
+  "note": "maxillary plates rebuilt as thin skin-covered blades mid-snout (were fat pale paddles), brow knobs no longer floating, fur detail; hornless female form still missing | added restModel (ProtocerasCelerRest): nh_pal_pillar.py's newly REST-aware pillar_legs(); no waist-fill blob of its own to adjust, so just the Spec.rest flag plus REST name wiring. Flattens to a convincing sphinx pose, the maxillary/parietal plates (crisp blades, unaffected by REST since they read off the head Layout) settle with the lowered head. Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/protoceras_celer.md"
  },
  "protoceratops_andrewsi": {
@@ -14835,9 +14835,9 @@
   "kind": "animal",
   "model": "ProtylopusPetersoni",
   "verdict": "good",
-  "rounds": 12,
-  "date": "2026-12-28",
-  "note": "Rebuilt: old chest was a giant sphere (Aepycamelus absolute-size neck root) + borrowed head; now own lofted trunk (rump/withers 1.07, belly/withers 0.61), slender legs w/ 2 hooves + dewclaws, neck 48deg, lofted camelid head (eye 0.40 HL, eye-nose 0.60, split lip, chin, slit nostrils, gape), cupped leaf ears 0.40 HL, big dark eyes; mapHip 0.40->0.44. Unverified in-game.",
+  "rounds": 13,
+  "date": "2026-12-31",
+  "note": "Rebuilt: old chest was a giant sphere (Aepycamelus absolute-size neck root) + borrowed head; now own lofted trunk (rump/withers 1.07, belly/withers 0.61), slender legs w/ 2 hooves + dewclaws, neck 48deg, lofted camelid head (eye 0.40 HL, eye-nose 0.60, split lip, chin, slit nostrils, gape), cupped leaf ears 0.40 HL, big dark eyes; mapHip 0.40->0.44. Unverified in-game. | added restModel (ProtylopusPetersoniRest): hand-ported (same mechanism as hesperocyon_gregarius.py: _rest_drop()/_drop_at() shift for trunk()/tail_rest(), Spec.leg_r set to the script's own leg thickness). This species doesn't override nh_neo_quad.Layout, so neck_head() was already REST-safe. Flattens to a convincing lying pose, neck held up (plausible - an alert animal resting); no floating or clipping. Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/protylopus_petersoni.md"
  },
  "prunus_persica": {
@@ -17346,9 +17346,9 @@
   "kind": "animal",
   "model": "TaeniolabisTaoensis",
   "verdict": "improved",
-  "rounds": 9,
-  "date": "2026-12-28",
-  "note": "re-audit: smaller narrower head (was balloon), slimmer neck, shorter incisors, body raised, longer thinner tail per Tamura restoration",
+  "rounds": 10,
+  "date": "2026-12-31",
+  "note": "re-audit: smaller narrower head (was balloon), slimmer neck, shorter incisors, body raised, longer thinner tail per Tamura restoration | added restModel (TaeniolabisTaoensisRest): nh_pal_pillar.py's newly REST-aware pillar_legs(). Bug fix: its whisker placement (nh_face_post FACE dict) cached q.Layout(SPEC) at module-import time, before the REST flag was even read, so the whiskers would have stayed at the standing head height under --rest; now built from rest_spec()'s lowered Layout when Spec.rest. Flattens to a convincing sphinx pose. Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/taeniolabis_taoensis.md"
  },
  "taeniopteris": {
@@ -17904,9 +17904,9 @@
   "kind": "animal",
   "model": "TitanohyraxUltimus",
   "verdict": "good",
-  "rounds": 5,
-  "date": "2026-12-28",
-  "note": "Rebuilt on nh_pal_quad after the Bogdanov restoration: legs/clearance 0.31, long deep head with set eyes, nose pad, round ears, deep jaw, incisor tusks, no tail; mapHip 0.25->0.34. Unverified in-game.",
+  "rounds": 6,
+  "date": "2026-12-31",
+  "note": "Rebuilt on nh_pal_quad after the Bogdanov restoration: legs/clearance 0.31, long deep head with set eyes, nose pad, round ears, deep jaw, incisor tusks, no tail; mapHip 0.25->0.34. Unverified in-game. | added restModel (TitanohyraxUltimusRest): nh_pal_pillar.py's newly REST-aware pillar_legs(); waist-fill ellipsoid wrapped with floor_z() so it clears the ground on the lowered body. Flattens to a convincing sphinx pose, no tail to worry about (tail_len 0.04), no floating. Visually verified (Blender render, 3 views, all angles). Unverified in-game.",
   "dossier": "tools/dossiers/animals/titanohyrax_ultimus.md"
  },
  "titanokorys_gainesi": {

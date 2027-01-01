@@ -29,6 +29,27 @@ from mathutils import Matrix, Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
+
+def _rest_drop():
+    """(drop_f, drop_h): how much lower nh_neo_quad.rest_spec() puts leg_f/leg_h under REST,
+    measured from this script's own (standing) SPEC - not from L.s, which by the time trunk()/
+    tail() run is already rest_spec(SPEC) with leg_f/leg_h already reduced (re-lowering that would
+    only catch the small remainder rest_spec() leaves above the leg radius). trunk()/tail() below
+    are fixed absolute-metre shells, and the Layout subclass's neck0 is a fixed absolute point too
+    (none built from the base Layout.zf/zh, since this script swaps its own q.torso/q.tail/Layout
+    in for the generic ones), so under Spec.rest they must shift down by this themselves to settle
+    with the REST-folded legs."""
+    if not SPEC.rest:
+        return 0.0, 0.0
+    rs = q.rest_spec(SPEC)
+    return SPEC.leg_f - rs.leg_f, SPEC.leg_h - rs.leg_h
+
+
+def _drop_at(s, y, df, dh):
+    return df + (dh - df) * nh.smoothstep(-s.length / 2, s.length / 2, y)
+
 
 # ---------------------------------------------------------------- lofting helpers
 
@@ -129,14 +150,16 @@ def _hp(L, t, w=0.0, u=0.0):
 
 
 def trunk(b, L):
-    c = q.colour_of(L.s, q.COAT)
+    s = L.s
+    c = q.colour_of(s, q.COAT)
+    df, dh = _rest_drop()
     rows = [(y, zt, zb, hw) for y, zt, zb, hw in TRUNK]
     # egg sections from TRUNK (y, z top, z bottom, half width): narrower over the spine
     bm = bmesh.new()
     sides = 26
     rings = []
     for y, zt, zb, hw in [tuple(r) for r in _catmull(rows, 3)]:
-        zc, hh = (zt + zb) / 2, (zt - zb) / 2
+        zc, hh = (zt + zb) / 2 - _drop_at(s, y, df, dh), (zt - zb) / 2
         ring = []
         for k in range(sides):
             a = k / sides * math.tau
@@ -273,6 +296,17 @@ def tail(b, L):
                   [0.013, 0.011, 0.005], sides=10), c)
 
 
+def tail_rest(b, L):
+    """REST: the same short tail, its root lowered with the hindquarters."""
+    c = q.colour_of(L.s, q.COAT)
+    _df, dh = _rest_drop()
+    root = Vector((0, 0.300, 0.430 - dh))
+    pts = [root, root + Vector((0, 0.022, -0.022)), root + Vector((0, 0.030, -0.060))]
+    floor = 0.004
+    pts = [Vector((p.x, p.y, max(p.z, floor))) for p in pts]
+    b.add(nh.tube([tuple(p) for p in pts], [0.013, 0.011, 0.005], sides=10), c)
+
+
 def extra(b, L):
     pass
 
@@ -347,18 +381,23 @@ def set_eye(mb, at, out, r, skin, forward, iris=None):
 
 
 class Layout(q.Layout):
-    """The builder's layout with this species' neck root and neck direction."""
+    """The builder's layout with this species' neck root and neck direction. neck0 is a fixed
+    absolute point (not derived from self.zf, unlike the base class), so under REST it needs its
+    own share of _rest_drop()'s front-end drop to settle with the lowered body."""
     def __init__(self, s):
         super().__init__(s)
-        self.neck0 = Vector((0, -0.205, 0.360))
+        df, _dh = _rest_drop()
+        self.neck0 = Vector((0, -0.205, 0.360 - df))
         self.neck_dir = Vector((0, -0.90, 0.42)).normalized()
         self.head0 = self.neck0 + self.neck_dir * s.neck_len
         self.hb = self.head0 - self.F * s.head_r[1] * 0.4
 
 
 SPEC = q.Spec(
-    name="ArchaeomeryxOptatus",
+    name="ArchaeomeryxOptatusRest" if REST else "ArchaeomeryxOptatus",
+    rest=REST,
     leg_f=0.26, leg_h=0.30, length=0.38, girth=(0.10, 0.12),
+    leg_r=(0.022, 0.026),   # matches this script's own custom leg radii (see hesperocyon_gregarius.py)
     stride=0.05,
     neck_len=0.10, neck_r=(0.06, 0.045),
     head_len=0.15, head_r=(0.03, 0.035), snout_r=(0.015, 0.02), head_pitch=22, jaw=0.0,
@@ -370,7 +409,7 @@ SPEC = q.Spec(
     extra=extra, extra_details=face_details,
 )
 q.Layout = Layout
-_L = Layout(SPEC)
+_L = Layout(q.rest_spec(SPEC) if SPEC.rest else SPEC)
 
 # species-specific parts (this process only; the shared builder is unchanged)
 q.torso = trunk
@@ -378,6 +417,7 @@ q.leg_front = leg_front
 q.leg_hind = leg_hind
 q.neck_head = neck_head
 q.tail = tail
+q.tail_rest = tail_rest
 q.set_eye = set_eye
 
 if __name__ == "__main__":

@@ -24,8 +24,11 @@ import nh_pal_pillar as P  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="MerycoidodonCulbertsoni",
+    name="MerycoidodonCulbertsoniRest" if REST else "MerycoidodonCulbertsoni",
+    rest=REST,
     # ~1.4 m long incl. tail, ~0.5 m at the shoulder, ~21 cm skull (Wikipedia; AMNH / ND DMR mounts):
     # a stocky pig-like barrel, the rump a little higher than the withers, short but sturdy legs
     length=0.74, shoulder=0.7, hip=0.71, arch=0.02, width=0.18, depth=0.18, belly=1.05,
@@ -51,7 +54,8 @@ def extra(b, L):
     """A full barrel between shoulder and haunch, a chest that reaches down, sturdy legs."""
     s = L.s
     mid = L.sh.lerp(L.hp, 0.5)
-    b.add(q.nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.35), (s.width * 0.95, s.length * 0.42, s.depth * 0.75)), s.coat)
+    cz, rz = P.floor_z(mid.z - s.depth * 0.35, s.depth * 0.75, L)
+    b.add(q.nh.ellipsoid((0, mid.y, cz), (s.width * 0.95, s.length * 0.42, rz)), s.coat)
     P.brisket(b, L, drop=0.15, size=0.7)
     P.neck_fill(b, L)
     P.pillar_legs(b, L, thick=0.9)
