@@ -13,10 +13,15 @@ and a medium furry tail. Dark brown coat with pacarana-like rows of pale dashes
 (inferred). Built with nh_neo_quad.py plus rodent_extra() for the head and loins.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/josephoartigasia_monesi.py -- [--render out.png]
+--rest: the lying-down pose (JosephoartigasiaMonesiRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+this script's own head/loins (extra=rodent_extra, q.neck_head=rodent_neck_head) are placed through
+nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/JosephoartigasiaMonesi.fbx
+Usage:
+  blender --background --python tools/blender/josephoartigasia_monesi.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/JosephoartigasiaMonesi.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -27,6 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Matrix, Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 PALE = (0.80, 0.74, 0.62)
 
@@ -207,7 +214,8 @@ def nostrils(mb, L, surf):
 
 
 SPEC = q.Spec(
-    name="JosephoartigasiaMonesi",
+    name="JosephoartigasiaMonesiRest" if REST else "JosephoartigasiaMonesi",
+    rest=REST,
     leg_f=0.29, leg_h=0.37, length=0.90, girth=(0.34, 0.34), belly=1.05,
     hump=0.0, hump_y=0.22,
     leg_r=(0.068, 0.082), leg_taper=0.72, foot="plantigrade", foot_r=1.1, stride=0.09,

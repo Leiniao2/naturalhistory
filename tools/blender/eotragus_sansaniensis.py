@@ -14,10 +14,16 @@ See tools/dossiers/animals/eotragus_sansaniensis.md.
 Built with nh_neo_quad.py plus the bovid head kit in bos_primigenius.py
 (install). Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/eotragus_sansaniensis.py -- [--render out.png]
+--rest: the lying-down pose (EotragusSansaniensisRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+the bovid head kit (bov.head, also used and already rest-proven by bos_primigenius.py) is placed
+through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate
+change.
 
-Output: Assets/Resources/Models/Species/EotragusSansaniensis.fbx
+Usage:
+  blender --background --python tools/blender/eotragus_sansaniensis.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/EotragusSansaniensis.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -27,6 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 import bos_primigenius as bov  # noqa: E402  (bovid head kit)
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 COAT = (0.58, 0.42, 0.25)
 DARK = (0.30, 0.20, 0.12)
@@ -88,7 +96,8 @@ FACE = dict(
 )
 
 SPEC = q.Spec(
-    name="EotragusSansaniensis",
+    name="EotragusSansaniensisRest" if REST else "EotragusSansaniensis",
+    rest=REST,
     leg_f=0.37, leg_h=0.42, length=0.50, girth=(0.112, 0.128), belly=1.0,
     leg_r=(0.030, 0.034), leg_taper=0.50, foot="hoof", foot_r=0.95, stride=0.10,
     neck_len=0.20, neck_angle=36, neck_r=(0.070, 0.050),

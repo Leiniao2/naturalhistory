@@ -8,10 +8,15 @@ legs and a long, naked, rat-like tail; coarse fur (no spines). Dark brown fur
 with a paler face, pinkish tail. Built with nh_neo_quad.py.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/deinogalerix_koenigswaldi.py -- [--render out.png]
+--rest: the lying-down pose (DeinogalerixKoenigswaldiRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+this script's own trunk/head (extra=_head) is placed through nh_neo_quad's own Layout, so it
+settles down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/DeinogalerixKoenigswaldi.fbx
+Usage:
+  blender --background --python tools/blender/deinogalerix_koenigswaldi.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/DeinogalerixKoenigswaldi.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -19,6 +24,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 import math  # noqa: E402
 
@@ -252,7 +259,8 @@ def _details(mb, L, surf):
 PATTERN = q.combine(q.pink_tail((0.70, 0.55, 0.50)), _face)
 
 SPEC = q.Spec(
-    name="DeinogalerixKoenigswaldi",
+    name="DeinogalerixKoenigswaldiRest" if REST else "DeinogalerixKoenigswaldi",
+    rest=REST,
     leg_f=0.165, leg_h=0.22, length=0.40, girth=(0.12, 0.14), belly=1.0,
     leg_r=(0.040, 0.046), leg_taper=0.66, foot="plantigrade", stride=0.07,
     neck_len=0.07, neck_angle=4, neck_r=(0.105, 0.095),

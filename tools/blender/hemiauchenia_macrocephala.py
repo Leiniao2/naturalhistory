@@ -21,10 +21,17 @@ carpus and hock) on pads or narrow two-toed hooves, a gently bowed neck and
 the lofted camelid head of aepycamelus_giraffinus.py with ears, nostrils and
 gape scaled to the head. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/hemiauchenia_macrocephala.py -- [--render out.png]
+--rest: the lying-down pose (HemiaucheniaMacrocephalaRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
+The camelid kit's trunk()/neck_head() (also used by oxydactylus_longipes.py/poebrotherium_wilsoni.py)
+read the chest floor and neck/head anchor off s.leg_f and the builder's own Layout, so they settle
+down with the rest of the body with no separate change; leg_front()/leg_hind() have no rest
+equivalent, so REST falls back to nh_neo_quad's own generic fold.
 
-Output: Assets/Resources/Models/Species/HemiaucheniaMacrocephala.fbx
+Usage:
+  blender --background --python tools/blender/hemiauchenia_macrocephala.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/HemiaucheniaMacrocephala.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -36,6 +43,8 @@ import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 _default = dict(torso=q.torso, leg_front=q.leg_front, leg_hind=q.leg_hind, neck_head=q.neck_head)
 import aepycamelus_giraffinus as ac  # noqa: E402 (lofted camelid head profile only)
 q.torso, q.leg_front, q.leg_hind, q.neck_head = (_default["torso"], _default["leg_front"], _default["leg_hind"],
@@ -281,7 +290,8 @@ FACE = dict(feet="pad", width=1.15, rump_rise=0.03, neck_bow=0.03, ear=0.30, bel
             face=(0.46, 0.38, 0.31))
 
 SPEC = q.Spec(
-    name="HemiaucheniaMacrocephala",
+    name="HemiaucheniaMacrocephalaRest" if REST else "HemiaucheniaMacrocephala",
+    rest=REST,
     leg_f=0.72, leg_h=0.74, length=0.92, girth=(0.17, 0.27),
     leg_r=(0.068, 0.072), leg_taper=0.6, foot="pillar", foot_r=0.75, stride=0.16,
     neck_len=0.80, neck_angle=72, neck_r=(0.14, 0.10),

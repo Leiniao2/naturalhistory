@@ -9,10 +9,15 @@ canines; a short, thick bear-like neck; a deep chest on long, heavy semi-plantig
 with the forelimbs the stoutest; a long, thick tail about 0.4 of head-body. Grey-brown coat
 (inferred) with a darker muzzle. Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/amphicyon_ingens.py -- [--render out.png]
+--rest: the lying-down pose (AmphicyonIngensRest.fbx, species.json restModel) - nh_neo_quad.py's
+generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism); this script's own
+head/shoulders (extra=head) are placed through nh_neo_quad's own Layout, so they settle down with
+the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/AmphicyonIngens.fbx
+Usage:
+  blender --background --python tools/blender/amphicyon_ingens.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/AmphicyonIngens.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -24,6 +29,8 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 
 # Head profile in head-axis units (fractions of head_len): t along the axis (0 = occiput, 1 = nose),
@@ -256,7 +263,8 @@ def nose_and_canines(mb, L, surf):
 
 
 SPEC = q.Spec(
-    name="AmphicyonIngens",
+    name="AmphicyonIngensRest" if REST else "AmphicyonIngens",
+    rest=REST,
     # bear-like bulk (Uchytel restoration, AMNH mount three-quarter): r0's trunk and legs were wolf-slim
     leg_f=0.54, leg_h=0.54, length=0.86, girth=(0.26, 0.255), belly=1.0,
     hump=0.10, hump_y=-0.42,

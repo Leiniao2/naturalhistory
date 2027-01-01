@@ -7,10 +7,15 @@ nose and a pair of horns above each eye - and long sabre-like upper canines
 like a musk deer. Russet brown coat, pale belly.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/hoplitomeryx_matthei.py -- [--render out.png]
+--rest: the lying-down pose (HoplitomeryxMattheiRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+this script's own head/horns (extra=body_shape) are placed through nh_neo_quad's own Layout, so
+they settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/HoplitomeryxMatthei.fbx
+Usage:
+  blender --background --python tools/blender/hoplitomeryx_matthei.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/HoplitomeryxMatthei.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -21,6 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 
 # ---------------------------------------------------------------- face
@@ -198,7 +205,8 @@ def body_shape(b, L):
 
 
 SPEC = q.Spec(
-    name="HoplitomeryxMatthei",
+    name="HoplitomeryxMattheiRest" if REST else "HoplitomeryxMatthei",
+    rest=REST,
     # roe-deer-sized but robust island ruminant (~30-44 kg): deep compact trunk, legs a bit
     # shorter and stouter than a roe deer's ("low gear" island limbs), duiker-like short head
     leg_f=0.37, leg_h=0.44, length=0.50, girth=(0.13, 0.17), belly=1.0,

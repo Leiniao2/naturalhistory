@@ -13,10 +13,15 @@ short hind legs on big, inturned feet. Short, dark grey-brown coat.
 Built with nh_neo_quad.py plus species parts in extra(). Faces -Y, pivot on
 the ground.
 
-Usage:
-  blender --background --python tools/blender/thalassocnus_natans.py -- [--render out.png]
+--rest: the lying-down pose (ThalassocnusNatansRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+this script's own barrel/head/tail (extra=extra) are placed through nh_neo_quad's own Layout, so
+they settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/ThalassocnusNatans.fbx
+Usage:
+  blender --background --python tools/blender/thalassocnus_natans.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ThalassocnusNatans.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -26,6 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 from mathutils import Vector  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 
 def tail_points(L):
@@ -115,12 +122,17 @@ def extra(b, L):
     # thick tail base blending out of the rump
     root = Vector((0, L.yh + gy * 0.75, L.zh + gz * 0.35))
     b.add(nh.ellipsoid(tuple(root + Vector((0, -gy * 0.15, -gz * 0.1))), (s.tail_r * 1.25, gy * 0.9, s.tail_r * 1.3)), c)
-    # the builder's tail ends blunt: continue it to a tapering point near the ground
-    pts = tail_points(L)
-    d = (pts[-1] - pts[-2]).normalized()
-    end = pts[-1] + (d + Vector((0, 0, -0.25))).normalized() * s.tail_len * 0.28
-    b.add(nh.tube([tuple(pts[-2]), tuple(pts[-1]), tuple(end)], [s.tail_r * 0.55, s.tail_r * 0.4, s.tail_r * 0.08],
-                  sides=10), c)
+    if not s.rest:
+        # the builder's WALKING tail (nh_neo_quad.tail) ends blunt: continue it to a tapering point
+        # near the ground. Under REST the builder draws a different curve (tail_rest, trailing flat
+        # along the ground) that already tapers to a point, so this extra bit - which assumes the
+        # walking tail's own curve via tail_points() - would land off in space; skipped instead of
+        # guessed at.
+        pts = tail_points(L)
+        d = (pts[-1] - pts[-2]).normalized()
+        end = pts[-1] + (d + Vector((0, 0, -0.25))).normalized() * s.tail_len * 0.28
+        b.add(nh.tube([tuple(pts[-2]), tuple(pts[-1]), tuple(end)], [s.tail_r * 0.55, s.tail_r * 0.4, s.tail_r * 0.08],
+                      sides=10), c)
     head(b, L)
 
 
@@ -200,7 +212,8 @@ def details(mb, L, surf):
     face_details(mb, L, surf)
 
 SPEC = q.Spec(
-    name="ThalassocnusNatans",
+    name="ThalassocnusNatansRest" if REST else "ThalassocnusNatans",
+    rest=REST,
     leg_f=0.53, leg_h=0.65, length=0.95, girth=(0.30, 0.27), belly=1.12,
     leg_r=(0.098, 0.105), leg_taper=0.76, foot="knuckle", foot_r=1.35, stride=0.10,
     neck_len=0.40, neck_angle=20, neck_r=(0.16, 0.105),

@@ -9,10 +9,15 @@ belly, face and tail, and a broad silvery-white to grey mantle from the crown
 over the back to the tail root. Its thick, loose skin lets it twist round and
 bite back when seized. Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/mellivora_capensis.py -- [--render out.png]
+--rest: the lying-down pose (MellivoraCapensisRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+this script's own head (q.neck_head=badger_neck_head) is placed through nh_neo_quad's own Layout,
+so it settles down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/MellivoraCapensis.fbx
+Usage:
+  blender --background --python tools/blender/mellivora_capensis.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/MellivoraCapensis.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -22,6 +27,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Vector  # noqa: E402,F401
 import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
+
 
 def mantle(co, n, c, s):
     """Silver-grey cape from the crown over the back to the tail root; black face, legs, belly and tail."""
@@ -90,7 +98,8 @@ q.neck_head = badger_neck_head
 
 
 SPEC = q.Spec(
-    name="MellivoraCapensis",
+    name="MellivoraCapensisRest" if REST else "MellivoraCapensis",
+    rest=REST,
     leg_f=0.165, leg_h=0.175, length=0.80, girth=(0.215, 0.19), belly=1.0, hump=0.22, hump_y=0.05,   # back arched over the loins
     leg_r=(0.070, 0.070), leg_taper=0.70, foot="plantigrade", foot_r=0.95, stride=0.10,
     neck_len=0.15, neck_angle=14, neck_r=(0.15, 0.13),

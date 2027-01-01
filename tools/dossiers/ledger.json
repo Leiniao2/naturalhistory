@@ -408,9 +408,9 @@
   "kind": "animal",
   "model": "AilurarctosLufengensis",
   "verdict": "good",
-  "rounds": 6,
-  "date": "2026-12-28",
-  "note": "Lofted panda-type head (broad cheeks, round crown, short muzzle, nose pad, forward eyes, big dark round ears) replaces ball head + long tube snout; toed bear paws; trunk widened 0.20->0.23; pale face w/ soft dark eye patches, dark legs (coat inferred, panda proxy); 18.2k->17.4k tris; unverified in-game",
+  "rounds": 7,
+  "date": "2026-12-31",
+  "note": "added restModel (AilurarctosLufengensisRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism) - just the rest flag and name suffix, no new pose code. The bear head/paws reused from agriotherium_africanum.py (install(), extra=bear.head) are placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change - the same kit agriotherium_africanum.py's own rest pose already relies on. Visually verified (Blender render): a curled-up lying panda-ancestor with the face mask and claws intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/ailurarctos_lufengensis.md"
  },
  "ailuravus_macrurus": {
@@ -678,9 +678,9 @@
   "kind": "animal",
   "model": "AmphicyonIngens",
   "verdict": "improved",
-  "rounds": 24,
-  "date": "2026-12-28",
-  "note": "Bulked to bear-dog per Uchytel restoration/AMNH mount: girth (.20,.235)->(.26,.255), leg_r ~.087->~.10, thicker tail, deeper/broader muzzle (+45% depth), wider zygomatics, smaller eyes/nose without black cartoon brows; face inferred ~1-1.5; 20064 tris; unverified in-game",
+  "rounds": 25,
+  "date": "2026-12-31",
+  "note": "added restModel (AmphicyonIngensRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own lofted wolf-like head and shoulder muscle (extra=head) are placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change. Visually verified (Blender render): a sprawled lying bear-dog with the lofted head and canines intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/amphicyon_ingens.md"
  },
  "amphiprion_ocellaris": {
@@ -3297,9 +3297,9 @@
   "kind": "animal",
   "model": "CeratogaulusHatcheri",
   "verdict": "good",
-  "rounds": 16,
-  "date": "2026-12-28",
-  "note": "5 rounds: blunt broad Aplodontia/Horsfall face (snout_r 0.045->0.062), thicker horn bases (r 0.028->0.035), smooth coat (shag 0.003->0.0012, detail fur->skin, lumpy before); LOD0 13812->11732. Checked vs NMNH skeleton, Horsfall 1913, Aplodontia photos. Unverified in-game.",
+  "rounds": 17,
+  "date": "2026-12-31",
+  "note": "added restModel (CeratogaulusHatcheriRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own face/digging claws (extra=face, extra_details=details) are placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change. Visually verified (Blender render): a curled lying burrower with the paired horns and claws intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/ceratogaulus_hatcheri.md"
  },
  "ceratophyllum": {
@@ -4764,9 +4764,9 @@
   "kind": "animal",
   "model": "DeinogalerixKoenigswaldi",
   "verdict": "good",
-  "rounds": 17,
-  "date": "2026-12-28",
-  "note": "re-audit: oval trunk loft (was slab with pinched waist), thicker legs (+18%), larger rounded ears, shaggy coat (shag .0045->.011 masked) + fur normal map, 10 long whiskers; 16560->18316 tris. Colour still inferred. Unverified in-game.",
+  "rounds": 18,
+  "date": "2026-12-31",
+  "note": "added restModel (DeinogalerixKoenigswaldiRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own trunk/head (extra=_head) is placed through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate change. Visually verified (Blender render): a long low lying moonrat with the naked pink tail trailing correctly and no clipping. Unverified in-game.",
   "dossier": "tools/dossiers/animals/deinogalerix_koenigswaldi.md"
  },
  "deinonychus_antirrhopus": {
@@ -5268,9 +5268,9 @@
   "kind": "animal",
   "model": "DiprotodonOptatum",
   "verdict": "improved",
-  "rounds": 18,
-  "date": "2026-12-28",
-  "note": "b18: bigger head, eyes now visible (r 0.023, lids opened); body proportions already matched; no top view",
+  "rounds": 19,
+  "date": "2026-12-31",
+  "note": "added restModel (DiprotodonOptatumRest): this script bypasses nh_neo_quad.build() entirely with its own dip_build() (for the lofted, sculpted head and a head-weighted decimate), so the generic rest=True flag alone did nothing here - it needed its own copy of the rest_spec()/Layout(rs)/leg_front_rest|leg_hind_rest branch that nh_neo_quad.build() added for the generic case, ported in by hand (see ursus_maritimus.py for the original mechanism). Everything downstream (torso, lofted head, face sculpt, eyes, ears, claws) already read off L, so once L itself is built from the lowered spec the whole model settles down together with no further change. Visually verified (Blender render): a convincing lying giant wombat-relative, arguably the best-looking pose in this batch - nose pad, ears and claws all correctly placed. Unverified in-game.",
   "dossier": "tools/dossiers/animals/diprotodon_optatum.md"
  },
  "dipterocarp": {
@@ -5988,9 +5988,9 @@
   "kind": "animal",
   "model": "EnhydriodonDikikae",
   "verdict": "good",
-  "rounds": 22,
-  "date": "2026-12-28",
-  "note": "re-audit: head carried low (neck 30->16 deg), loin arch, upper limbs sheathed in body skin (no pillar legs/ball thighs), lower-leg taper .72->.62, thicker drooping tail, crisp dark nose pad, whole lower face pale (Aonyx); 18540->18860 tris. Unverified in-game.",
+  "rounds": 23,
+  "date": "2026-12-31",
+  "note": "added restModel (EnhydriodonDikikaeRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own otter head and muscular tail (q.neck_head=otter_neck_head, extra=otter_extra) are placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change. Visually verified (Blender render): a sprawled lying giant otter with the broad head and tail intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/enhydriodon_dikikae.md"
  },
  "ensis_siliqua": {
@@ -6231,9 +6231,9 @@
   "kind": "animal",
   "model": "EotragusSansaniensis",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "Lofted small-antelope head (big orbits, tapering face, black rhinarium, nostrils), leaf ears, scimitar horns w/ rings on measured path replace tapir head/stick ears/cone horns; deeper chest + round high rump; Tetracerus-type colours (inferred); mapHip .49->.51; 9.8k->10.6k tris. Photos not compared (Commons rate-limited); unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (EotragusSansaniensisRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. The bovid head kit (bov.head, shared with and already rest-proven by bos_primigenius.py) is placed through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate change. Visually verified (Blender render): a bedded-down small antelope with the scimitar horns intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/eotragus_sansaniensis.md"
  },
  "ephedra": {
@@ -8085,9 +8085,9 @@
   "kind": "animal",
   "model": "HemiaucheniaMacrocephala",
   "verdict": "good",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "Lofted camelid trunk (deep chest, tucked flank) + camelid legs (free thigh, long cannons, pads w/ nails) replace sausage+sticks; neck 48->72 deg and thicker, ears 0.19 m->0.30 HL (were donkey ears), nostrils/gape scaled to head (were black brackets), guanaco colours (inferred); checked vs guanaco photos; mapHip .45->.39; 15.9k->16.0k tris; unverified in-game",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "added restModel (HemiaucheniaMacrocephalaRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. The camelid kit's trunk()/neck_head() (also shared by oxydactylus_longipes.py/poebrotherium_wilsoni.py) read the chest floor off s.leg_f directly, so they settle down with the rest of the body with no separate change; leg_front()/leg_hind() have no rest equivalent, so REST falls back to nh_neo_quad's own generic fold. Visually verified (Blender render): a kushed (sternal recumbent) camelid, matching how real camelids actually rest. Unverified in-game.",
   "dossier": "tools/dossiers/animals/hemiauchenia_macrocephala.md"
  },
  "henodus_chelyops": {
@@ -8373,9 +8373,9 @@
   "kind": "animal",
   "model": "HoplitomeryxMatthei",
   "verdict": "improved",
-  "rounds": 17,
-  "date": "2026-12-28",
-  "note": "Five horns re-angled: orbital pair spread ~30 deg each side and curved back, lateral pair ~50 deg out, nasal horn upright (was a near-parallel bundle); thicker bases; LOD0 14196->~12.4k. Left: body a simple barrel. Unverified in-game.",
+  "rounds": 18,
+  "date": "2026-12-31",
+  "note": "added restModel (HoplitomeryxMattheiRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own head (extra=body_shape -> head_loft/ears) is placed through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate change. Visually verified (Blender render): a bedded-down prongdeer with all five horns and the sabre canines intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/hoplitomeryx_matthei.md"
  },
  "hoplophoneus_primaevus": {
@@ -8733,9 +8733,9 @@
   "kind": "animal",
   "model": "IctitheriumViverrinum",
   "verdict": "improved",
-  "rounds": 13,
-  "date": "2026-12-28",
-  "note": "legs 0.40/0.38->0.27/0.26 (was horse-like), deeper chest, slimmer neck; own lofted jackal/civet head (brow, cheeks, lips), almond eyes, small upright ears, rhinarium, lip line; tail 0.40->0.60 held straight back w/ rings; tawny coat w/ blotches/neck bars, dark legs (Bogdanov restoration); 15618->11608 tris; mapHip 0.52->0.40; prey 'Small animals'->'Insect'; coat pattern fainter than restoration; unverified in-game",
+  "rounds": 14,
+  "date": "2026-12-31",
+  "note": "added restModel (IctitheriumViverrinumRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own lofted head (extra=extra, as in pachycrocuta_brevirostris.py) is placed through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate change. Visually verified (Blender render): a sprawled lying early hyaenid with the bushy tail and stripe/spot pattern intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/ictitherium_viverrinum.md"
  },
  "iguanodon_bernissartensis": {
@@ -9057,9 +9057,9 @@
   "kind": "animal",
   "model": "JosephoartigasiaMonesi",
   "verdict": "improved",
-  "rounds": 19,
-  "date": "2026-12-28",
-  "note": "b22: one smooth back line rising to the hips (withers hump removed), head lowered below the back (neck -36 deg, pitch 14), broader egg-shaped body (W/L 0.30->0.33), round pacarana spots in 4 rows, smoother coat; 20992 tris. Body still a little long/tubular.",
+  "rounds": 20,
+  "date": "2026-12-31",
+  "note": "added restModel (JosephoartigasiaMonesiRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own rodent head/loins (q.neck_head=rodent_neck_head, extra=rodent_extra) are placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change. Visually verified (Blender render): a bedded-down giant rodent with the pacarana-style spots and tusks intact; also carries the hero flag through (quality.json marks it as hero, mirrored onto the Rest name). Unverified in-game.",
   "dossier": "tools/dossiers/animals/josephoartigasia_monesi.md"
  },
  "juglans": {
@@ -9363,9 +9363,9 @@
   "kind": "animal",
   "model": "KubanochoerusGigas",
   "verdict": "improved",
-  "rounds": 18,
-  "date": "2026-12-28",
-  "note": "b20: egg-shaped barrel body (no slab/rump lobe), legs +15%, head lower, tapered snout + smaller disc, leaf ears; 20104->20544 tris; face inferred; unverified in-game",
+  "rounds": 19,
+  "date": "2026-12-31",
+  "note": "added restModel (KubanochoerusGigasRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. Found and fixed one latent bug along the way: this script's face_colour pattern read a module-level Layout cached once from the original (standing) SPEC, so under REST it would have painted the nose-disc/snout darkening at the wrong (un-lowered) height; changed to rebuild the Layout from the call's own spec each time, the same pattern every other pattern function in this batch already uses. Visually verified (Blender render): a bedded-down giant pig with the head tusks, frontal horn and face colouring all correctly placed. Unverified in-game.",
   "dossier": "tools/dossiers/animals/kubanochoerus_gigas.md"
  },
  "kumimanu_biceae": {
@@ -10542,9 +10542,9 @@
   "kind": "animal",
   "model": "Mandrill",
   "verdict": "improved",
-  "rounds": 14,
-  "date": "2026-12-28",
-  "note": "b20: lofted primate head replaces box+tube (broad flat-sided muzzle, shorter, pitch 38), eyes in dark band under brow, colour layout fixed; female nose fixed; face still loose (1); 21254->21780 tris; unverified in-game",
+  "rounds": 15,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (MandrillRest/MandrillFemaleRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own head/rump/tail (q.neck_head=mandrill_neck_head, extra) are placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change. Visually verified (Blender render, both sexes): no clipping or floating geometry, but the result reads more as a crouch (body lowered, legs bunched under it propping it partway up) than a flat sphinx lie - reasonable for a primate (mandrills do hunker down like this) but flagged here as a softer match to 'lying down' than the hoofed/plantigrade species in this batch. Unverified in-game.",
   "dossier": "tools/dossiers/animals/mandrillus_sphinx.md"
  },
  "mangifera": {
@@ -11037,9 +11037,9 @@
   "kind": "animal",
   "model": "MellivoraCapensis",
   "verdict": "good",
-  "rounds": 7,
-  "date": "2026-12-28",
-  "note": "re-audit: legs ~30% shorter (leg_f .24->.165; h/L .43->.35), own wedge badger head replaces bulbous ungulate head (broad flat crown, short tapering blunt muzzle, nose pad), smaller paws, tris cap; 29920->11260 tris; mapHip .34->.29. Unverified in-game.",
+  "rounds": 8,
+  "date": "2026-12-31",
+  "note": "added restModel (MellivoraCapensisRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own head (q.neck_head=badger_neck_head) and silver-mantle/black-legs pattern (mantle, already rebuilding its own Layout per call) are placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change. Visually verified (Blender render): a bedded-down honey badger with the mantle colouring correctly following the lowered body. Unverified in-game.",
   "dossier": "tools/dossiers/animals/mellivora_capensis.md"
  },
  "merops_apiaster": {
@@ -12000,9 +12000,9 @@
   "kind": "animal",
   "model": "NesodonImbricatus",
   "verdict": "good",
-  "rounds": 19,
-  "date": "2026-12-28",
-  "note": "re-audit: head carried low (neck -22->-36 deg) as in Knight 1905, back sloping to lower hips (leg_h .37->.34), stouter legs (r .085->.102, taper .72->.80), smaller nostrils (no pig snout); 17398->17400 tris; mapHip .34->.33. Unverified in-game.",
+  "rounds": 20,
+  "date": "2026-12-31",
+  "note": "added restModel (NesodonImbricatusRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own toxodont head/neck (extra=_extra) is placed through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate change; foot=\"pillar\" already has a generic REST foot pad (nh_neo_quad.feet(), added in the previous round for toxodon/hippo). Visually verified (Blender render): a bedded-down notoungulate with the deep jaw and small ears intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/nesodon_imbricatus.md"
  },
  "neuropteris": {
@@ -12036,9 +12036,9 @@
   "kind": "animal",
   "model": "NimbadonLavarackorum",
   "verdict": "improved",
-  "rounds": 13,
-  "date": "2026-12-28",
-  "note": "b18: steeper shoulder-to-rump slope (leg_f 0.36/leg_h 0.23); face reads slightly bear-like; no top view",
+  "rounds": 14,
+  "date": "2026-12-31",
+  "note": "added restModel (NimbadonLavarackorumRest): same situation as diprotodon_optatum.py (this script bypasses nh_neo_quad.build() with its own nb_build(), sharing the same lofted-head/decimate approach), so it needed the same hand-ported rest_spec()/Layout(rs)/leg_*_rest/tail_rest branch. Visually verified (Blender render): a lying tree-climbing diprotodontid with the big claws and rounded head intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/nimbadon_lavarackorum.md"
  },
  "nipponites_mirabilis": {
@@ -12666,9 +12666,9 @@
   "kind": "animal",
   "model": "OxydactylusLongipes",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "Camelid kit: lofted deep-chested trunk w/ tucked flank, camelid legs (free thigh, long cannons) on narrow two-toed hooves, bowed neck, camelid head w/ ears 0.19 m->0.36 HL and scaled nostrils; colours inferred; mapHip .42->.43; 18.0k->16.4k tris. Skeleton not compared (Commons rate-limited); '2 m at shoulder' in description unverified; unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (OxydactylusLongipesRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code (same camelid kit mechanism as hemiauchenia_macrocephala.py's own ledger note). Visually verified (Blender render): a kushed long-necked early camel, the long legs folded under without any floating or clipping. Unverified in-game.",
   "dossier": "tools/dossiers/animals/oxydactylus_longipes.md"
  },
  "ozobranchus_margoi": {
@@ -14277,9 +14277,9 @@
   "kind": "animal",
   "model": "PoebrotheriumWilsoni",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "Camelid kit: lofted trunk (was sausage + ball neck root), camelid legs on two-toed hooves, slim neck, camelid head w/ proportionate ears/nostrils (were donkey ears/black brackets); head .27->.21, trunk shortened; mapHip .42->.46; 11.2k->9.9k tris. Skeleton not compared (Commons rate-limited); unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (PoebrotheriumWilsoniRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code (same camelid kit mechanism as hemiauchenia_macrocephala.py's own ledger note). Visually verified (Blender render): a small kushed 'sheep camel', no clipping. Unverified in-game.",
   "dossier": "tools/dossiers/animals/poebrotherium_wilsoni.md"
  },
  "poleumita_discors": {
@@ -14502,9 +14502,9 @@
   "kind": "animal",
   "model": "ProcaviaCapensis",
   "verdict": "improved",
-  "rounds": 7,
-  "date": "2026-12-28",
-  "note": "rebuilt on nh_neo_quad: rotund tailless hunched body, short legs mostly in fur, black soles; lofted hyrax head (round crown/cheeks, short deep muzzle), big high eyes w/ pale spots, small round ears, split rhinarium, whiskers, dorsal gland; removed fake fangs; checked vs 5 Commons photos; 13616->11212 tris; mapHip 0.1->0.09; trunk slightly faceted; unverified in-game",
+  "rounds": 8,
+  "date": "2026-12-31",
+  "note": "added restModel (ProcaviaCapensisRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose - just the rest flag and name suffix, no new pose code. This script's own lofted head (extra=extra, as in ictitherium_viverrinum.py/pachycrocuta_brevirostris.py) is placed through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate change. Visually verified (Blender render): a compact bedded-down hyrax, whiskers and dorsal gland patch intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/procavia_capensis.md"
  },
  "proconsul_africanus": {
@@ -15915,9 +15915,9 @@
   "kind": "animal",
   "model": "SamotheriumBoissieri",
   "verdict": "improved",
-  "rounds": 25,
-  "date": "2026-12-28",
-  "note": "re-audit 12-28: tube legs -> lofted giraffid legs (knee .50/hock .54 of chest floor, point of hock, long cannons, fetlock, cloven hooves), thigh mass replaces croup ball, deeper trunk .27->.30, neck .17->.20, darker okapi-like coat (inferred); mapHip .40->.39; 18728 tris. Unverified in-game",
+  "rounds": 26,
+  "date": "2026-12-31",
+  "note": "added restModel (SamotheriumBoissieriRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose. This script's own giraffid legs (leg_front/leg_hind) have no rest equivalent, so REST falls back to nh_neo_quad's own generic fold; the lofted head (q.neck_head=giraffid_neck_head, also reused by sivatherium_giganteum.py) is placed through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate change. Found and fixed one latent bug along the way: face_colour read a module-level Layout cached once from the original (standing) SPEC, so under REST it would have painted the okapi-style face colouring at the wrong (un-lowered) height; changed to rebuild the Layout from the call's own spec each time. Visually verified (Blender render): a lying-down giraffid with the long neck up and the ossicones intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/samotherium_boissieri.md"
  },
  "sanajeh_indicus": {
@@ -16599,9 +16599,9 @@
   "kind": "animal",
   "model": "SivatheriumGiganteum",
   "verdict": "improved",
-  "rounds": 13,
-  "date": "2026-12-28",
-  "note": "re-audit 12-28: builder blob legs -> lofted giraffid legs (from samotherium_boissieri.py: knee/hock/point of hock/fetlock/cloven hooves), stout leg_r .085->.105, eyes r .025->.031; mapHip .38->.37; 20191 tris. Unverified in-game",
+  "rounds": 14,
+  "date": "2026-12-31",
+  "note": "added restModel (SivatheriumGiganteumRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose. Reuses samotherium_boissieri.py's leg_front/leg_hind (no rest equivalent, so REST falls back to nh_neo_quad's own generic fold) and this script's own head/rear ossicones (q.neck_head=sivatherium_neck_head, extra_details=face_details/rear_ossicones), placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change. Found and fixed the same latent bug as samotherium_boissieri.py: face_colour read a module-level Layout cached once from the original (standing) SPEC; changed to rebuild the Layout from the call's own spec each time. Visually verified (Blender render): a lying-down giraffid with both ossicone pairs and the palmate rear ones intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/sivatherium_giganteum.md"
  },
  "slimonia_acuminata": {
@@ -17274,9 +17274,9 @@
   "kind": "animal",
   "model": "SynthetocerasTricornatus",
   "verdict": "good",
-  "rounds": 13,
-  "date": "2026-12-28",
-  "note": "3 rounds: lumpy builder legs replaced by lean legs (cannon r 0.023 vs forearm 0.05, knee/hock ~0.4 leg height); rostral fork widened (arms ~45 deg out, 0.21 long), stem leans forward; postorbital horns 0.24->0.34 crescents; female model added (no rostral horn, short knobs) + femaleModel. LOD0 14256 (female 13788). Unverified in-game.",
+  "rounds": 14,
+  "date": "2026-12-31",
+  "note": "added restModel/femaleRestModel (SynthetocerasTricornatusRest/FemaleRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose. This script's own legs (leg_front/leg_hind) have no rest equivalent, so REST falls back to nh_neo_quad's own generic fold; the head/horns (q.neck_head=deer_neck_head, extra=barrel) are placed through nh_neo_quad's own Layout. Found and fixed one latent bug along the way: face_colour read a module-level Layout cached once from the original (standing) SPEC, so under REST it would have painted the dark face mask at the wrong (un-lowered) height; changed to rebuild the Layout from the call's own spec each time. Visually verified (Blender render, both sexes): a lying protoceratid with the nose-horn Y-fork (male) / knobs (female) intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/synthetoceras_tricornatus.md"
  },
  "syntrichia_caninervis": {
@@ -17652,9 +17652,9 @@
   "kind": "animal",
   "model": "ThalassocnusNatans",
   "verdict": "improved",
-  "rounds": 21,
-  "date": "2026-12-28",
-  "note": "re-audit: trunk is one smooth elliptical loft (was 3 segments/boxy from above), deeper barrel rising to hips, thicker longer legs (leg_r +25%, leg_f .46->.53), claws 11-14cm, smaller low ears, thin gape; h/L .448, w/L .26; 19776->21596 tris. Left: short buried neck, builder knee/elbow knobs. Unverified in-game.",
+  "rounds": 22,
+  "date": "2026-12-31",
+  "note": "added restModel (ThalassocnusNatansRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose. Found and fixed one real bug along the way: this script's extra() continues the tail past where nh_neo_quad's own tail() curve (for the WALKING pose) ends, using a local tail_points() copy of that curve's formula; under REST the builder draws a completely different curve (tail_rest, trailing flat along the ground) that already tapers to a point, so the old continuation landed off in space as a small detached floating tail-tip segment, clearly visible in the first render. Fixed by skipping that continuation under s.rest (tail_rest's own taper is enough) rather than guessing at a REST-specific curve. Re-rendered after the fix: the long ballast tail now trails correctly along the ground with no gap. Unverified in-game.",
   "dossier": "tools/dossiers/animals/thalassocnus_natans.md"
  },
  "thalassocystis": {
@@ -18597,9 +18597,9 @@
   "kind": "animal",
   "model": "UrsavusElmensis",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "Lofted small-bear head (long blunt muzzle, shallow stop, nose pad, mouth line, forward eyes, round ears, pale muzzle) replaces ball+tube snout; toed bear paws; fuller belly; colour/size inferred; 16.9k->11.4k tris; unverified in-game",
+  "rounds": 3,
+  "date": "2026-12-31",
+  "note": "added restModel (UrsavusElmensisRest): nh_neo_quad.py's generic opt-in rest=True sphinx pose (same bear-kit mechanism as ailurarctos_lufengensis.py, via agriotherium_africanum.py's install()). Visually verified (Blender render): a curled-up lying early bear with the longer, narrower muzzle intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/ursavus_elmensis.md"
  },
  "ursus_maritimus": {

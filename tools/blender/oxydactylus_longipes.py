@@ -14,10 +14,14 @@ Built with nh_neo_quad.py plus the camelid kit in
 hemiauchenia_macrocephala.py (install: lofted trunk, camelid legs, hooves,
 neck and the aepycamelus camelid head). Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/oxydactylus_longipes.py -- [--render out.png]
+--rest: the lying-down pose (OxydactylusLongipesRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py and
+hemiauchenia_macrocephala.py for the mechanism).
 
-Output: Assets/Resources/Models/Species/OxydactylusLongipes.fbx
+Usage:
+  blender --background --python tools/blender/oxydactylus_longipes.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/OxydactylusLongipes.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -28,13 +32,16 @@ import nh_neo_quad as q  # noqa: E402
 import hemiauchenia_macrocephala as cam  # noqa: E402  (camelid kit)
 import aepycamelus_giraffinus as ac  # noqa: E402  (head profile constants)
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
+
 HEAD_LEN = 0.40
 FACE = dict(feet="hoof", width=1.0, rump_rise=0.02, neck_bow=0.04, ear=0.36,
             belly=(0.90, 0.84, 0.72), belly_line=0.22, throat=0.5,
             legs=(0.86, 0.78, 0.64), legs_amount=0.45, face=(0.50, 0.40, 0.31))
 
 SPEC = q.Spec(
-    name="OxydactylusLongipes",
+    name="OxydactylusLongipesRest" if REST else "OxydactylusLongipes",
+    rest=REST,
     leg_f=0.98, leg_h=1.0, length=0.92, girth=(0.17, 0.26),
     leg_r=(0.062, 0.066), leg_taper=0.5, foot="hoof", stride=0.17,
     neck_len=1.0, neck_angle=64, neck_r=(0.135, 0.09),

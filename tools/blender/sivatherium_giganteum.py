@@ -10,10 +10,16 @@ pair of small cones over the eyes. Plain brown coat with a
 pale belly and paler lower legs. Built with nh_neo_quad.py.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/sivatherium_giganteum.py -- [--render out.png]
+--rest: the lying-down pose (SivatheriumGiganteumRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py and
+samotherium_boissieri.py for the mechanism); the head/ossicones (q.neck_head=sivatherium_neck_head,
+extra_details=face_details/rear_ossicones) are placed through nh_neo_quad's own Layout, so they
+settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/SivatheriumGiganteum.fbx
+Usage:
+  blender --background --python tools/blender/sivatherium_giganteum.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/SivatheriumGiganteum.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -26,6 +32,8 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 
 def rear_ossicones(mb, L, surf, t=0.12, side=0.11, u=0.30, length=0.36, width=0.27, r=0.042,
@@ -216,7 +224,7 @@ def face_details(mb, L, surf):
 
 def face_colour(co, n, c, s):
     """Darker muzzle and nose, pale lips and chin, a little paler cheek (okapi-like, inferred)."""
-    L = _L
+    L = q.Layout(s)   # rebuilt from this call's own spec (rs under REST), not a stale cached one
     HL, o, F, U, X = head_frame(L)
     d = Vector(co) - o
     t, u, w = d.dot(F) / HL, d.dot(U) / HL, abs(d.x) / HL
@@ -242,7 +250,8 @@ def face_colour(co, n, c, s):
 # Proportions from the Iofrida (2022) skeletal (1 m bar): nose-rump ~3.5 m, withers 2.25 m, rump 2.0 m,
 # chest 1.05 m deep, ground-belly 1.25 m, head 0.75 m, neck short and rising ~45 deg. 1 unit ~ 1.85 m.
 SPEC = q.Spec(
-    name="SivatheriumGiganteum",
+    name="SivatheriumGiganteumRest" if REST else "SivatheriumGiganteum",
+    rest=REST,
     leg_f=0.73, leg_h=0.61, length=0.92, girth=(0.275, 0.29), belly=1.08,
     hump=0.28, hump_y=-0.40,
     leg_r=(0.105, 0.10), leg_taper=0.56, foot="hoof", foot_r=1.15, stride=0.13,
@@ -259,7 +268,6 @@ SPEC = q.Spec(
     max_tris=5900,
 )
 
-_L = q.Layout(SPEC)
 # species-specific head and legs (this process only; the shared builder is unchanged): the lofted
 # giraffid legs of samotherium_boissieri.py (knee, hock with its point, long cannons, fetlock, cloven
 # hooves) replace the builder's ellipsoid muscle blobs, which read as lumpy sticks

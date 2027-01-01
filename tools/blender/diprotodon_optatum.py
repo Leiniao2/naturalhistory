@@ -7,10 +7,17 @@ plantigrade feet turned slightly inward, a large head with a broad, blunt
 muzzle and small eyes, small rounded ears and a stub tail. Brown coat with a
 paler muzzle. Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/diprotodon_optatum.py -- [--render out.png]
+--rest: the lying-down pose (DiprotodonOptatumRest.fbx, species.json restModel). This script
+bypasses nh_neo_quad.build() with its own dip_build() (for the lofted, sculpted head and a
+head-weighted decimate), so it needed its own copy of the rest_spec()/Layout(rs)/leg_*_rest branch
+that nh_neo_quad.build() added for the generic case (see ursus_maritimus.py for that mechanism);
+everything downstream (torso, head, sculpt, eyes, ears, claws) already reads off L, so it settles
+down with the rest of the body once L itself is built from the lowered spec.
 
-Output: Assets/Resources/Models/Species/DiprotodonOptatum.fbx
+Usage:
+  blender --background --python tools/blender/diprotodon_optatum.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/DiprotodonOptatum.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -22,6 +29,8 @@ import math  # noqa: E402
 import bmesh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 def dip_extra(b, L):
     """Fills the saddle between the withers and the back of the skull: the head sits straight on
@@ -375,24 +384,31 @@ def ear(mb, L, sx):
 def dip_build(s):
     """nh_neo_quad.build with the lofted, sculpted head and a head-weighted decimate."""
     s._claws.clear()
-    L = q.Layout(s)
+    rs = q.rest_spec(s) if s.rest else s   # REST: everything below built from this lowered copy
+    L = q.Layout(rs)
     b = q.nh.MeshBuilder()
     q.torso(b, L)
-    gy = s.girth[0]
-    q.leg_front(b, L, -gy * 0.62, -s.stride)
-    q.leg_front(b, L, gy * 0.62, s.stride * 0.8)
-    q.leg_hind(b, L, -gy * 0.62, s.stride * 0.7)
-    q.leg_hind(b, L, gy * 0.62, -s.stride)
+    gy = rs.girth[0]
+    if rs.rest:
+        q.leg_front_rest(b, L, -gy * 0.62)
+        q.leg_front_rest(b, L, gy * 0.62)
+        q.leg_hind_rest(b, L, -gy * 0.62)
+        q.leg_hind_rest(b, L, gy * 0.62)
+    else:
+        q.leg_front(b, L, -gy * 0.62, -s.stride)
+        q.leg_front(b, L, gy * 0.62, s.stride * 0.8)
+        q.leg_hind(b, L, -gy * 0.62, s.stride * 0.7)
+        q.leg_hind(b, L, gy * 0.62, -s.stride)
     dip_neck_head(b, L)
-    s.extra(b, L)
-    fused = b.fuse(voxel=s.voxel * q.DETAIL, smooth=q.SMOOTH, smooth_factor=0.6, max_tris=None)
+    rs.extra(b, L)
+    fused = b.fuse(voxel=rs.voxel * q.DETAIL, smooth=q.SMOOTH, smooth_factor=0.6, max_tris=None)
     fused.normal_update()
     face = sculpt_face(fused, L)
-    if s.shag > 0:   # the builder's coat roughness, faded out over the face so it stays crisp
+    if rs.shag > 0:   # the builder's coat roughness, faded out over the face so it stays crisp
         for v in fused.verts:
             if v.co.z < 0.03:
                 continue
-            a = s.shag * (0.6 + 0.4 * noise.noise(v.co * 9.0)) * max(0.0, noise.noise(
+            a = rs.shag * (0.6 + 0.4 * noise.noise(v.co * 9.0)) * max(0.0, noise.noise(
                 Vector((v.co.x * 30, v.co.y * 30, v.co.z * 8))))
             a *= 1 - q.nh.smoothstep(0.2, 0.55, _hf(L, v.co)[0])
             v.co += v.normal * a + Vector((0, 0, -a * 0.6))
@@ -401,7 +417,7 @@ def dip_build(s):
     for f in fused.faces:
         for lp in f.loops:
             c = lp[col]
-            nc = q.shade(s, lp.vert.co, lp.vert.normal, (c[0], c[1], c[2]))
+            nc = q.shade(rs, lp.vert.co, lp.vert.normal, (c[0], c[1], c[2]))
             if lp.vert in face:
                 g, nose, lip = face[lp.vert]
                 nc = q.nh.lerp(nc, LIP, 0.45 * lip)
@@ -435,7 +451,8 @@ def dip_build(s):
 
 
 SPEC = q.Spec(
-    name="DiprotodonOptatum",
+    name="DiprotodonOptatumRest" if REST else "DiprotodonOptatum",
+    rest=REST,
     leg_f=0.35, leg_h=0.32, length=0.95, girth=(0.33, 0.29), belly=1.15,
     leg_r=(0.10, 0.105), leg_taper=0.8, foot="plantigrade", foot_r=1.1, stride=0.10,
     neck_len=0.05, neck_angle=-8, neck_r=(0.26, 0.24),

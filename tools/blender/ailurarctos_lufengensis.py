@@ -12,10 +12,15 @@ See tools/dossiers/animals/ailurarctos_lufengensis.md.
 Built with nh_neo_quad.py plus the bear head and paws of
 agriotherium_africanum.py (install). Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/ailurarctos_lufengensis.py -- [--render out.png]
+--rest: the curled-up lying pose (AilurarctosLufengensisRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
+The bear head/paws (bear.head etc, via extra=/pattern=/extra_details=) are placed through
+nh_neo_quad's own Layout, so they settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/AilurarctosLufengensis.fbx
+Usage:
+  blender --background --python tools/blender/ailurarctos_lufengensis.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/AilurarctosLufengensis.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -25,6 +30,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 import agriotherium_africanum as bear  # noqa: E402  (bear head / paws kit)
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 # Head: the giant panda's (photos: front and side faces, Commons "Lightmatter panda", "Panda géant
 # tête"): as wide as long across the cheeks (zygomatic arches + masseters), a round high crown, a
@@ -72,7 +79,8 @@ def pale_face(co, n, c, s):
 FACE["pattern"] = pale_face
 
 SPEC = q.Spec(
-    name="AilurarctosLufengensis",
+    name="AilurarctosLufengensisRest" if REST else "AilurarctosLufengensis",
+    rest=REST,
     leg_f=0.30, leg_h=0.29, length=0.60, girth=(0.23, 0.24), belly=1.12, hump=0.06, hump_y=-0.32,
     leg_r=(0.082, 0.088), leg_taper=0.78, foot="plantigrade", foot_r=1.05, stride=0.10,
     neck_len=0.11, neck_angle=16, neck_r=(0.20, 0.17),

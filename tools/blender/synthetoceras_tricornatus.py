@@ -11,10 +11,16 @@ Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 only short paired horn knobs over the orbits, no rostral horn (UF 16154 female skull, FLMNH), a little
 smaller-headed.
 
-Usage:
-  blender --background --python tools/blender/synthetoceras_tricornatus.py -- [--female] [--render out.png]
+--rest: the lying-down pose (SynthetocerasTricornatusRest.fbx / …FemaleRest.fbx, species.json
+restModel / femaleRestModel) - nh_neo_quad.py's generic opt-in rest=True sphinx pose (see
+ursus_maritimus.py for the mechanism); the head/horns (q.neck_head=deer_neck_head, extra=barrel)
+are placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no
+separate change.
 
-Output: Assets/Resources/Models/Species/SynthetocerasTricornatus.fbx
+Usage:
+  blender --background --python tools/blender/synthetoceras_tricornatus.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/SynthetocerasTricornatus.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -28,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 FEMALE = "--female" in sys.argv
 NOSE = dict(t=0.80, u=0.05, len=0.27, r=0.033, dir=(0, -0.22, 1), tip=0.022)
 
@@ -237,7 +244,7 @@ def face_details(mb, L, surf):
 def face_colour(co, n, c, s):
     """Anton / paleoalberca / pronghorn face: dark brown band from the forehead down the nose to a
     black nose pad, pale cheeks and eye ring, white lips and chin."""
-    L = _L
+    L = q.Layout(s)   # rebuilt from this call's own spec (rs under REST), not a stale cached one
     HL = s.head_len
     d = Vector(co) - L.hb
     t, u, w = d.dot(L.F) / HL, d.dot(L.U) / HL, abs(d.x) / HL
@@ -262,7 +269,9 @@ def face_colour(co, n, c, s):
 
 
 SPEC = q.Spec(
-    name="SynthetocerasTricornatusFemale" if FEMALE else "SynthetocerasTricornatus",
+    name=("SynthetocerasTricornatusFemaleRest" if REST else "SynthetocerasTricornatusFemale") if FEMALE
+         else ("SynthetocerasTricornatusRest" if REST else "SynthetocerasTricornatus"),
+    rest=REST,
     # Anton's skeletal (AMNH "Extreme Mammals"): withers 87-90 cm, belly about half-way down,
     # trunk (chest to buttock) ~1.25x withers height, stout cannon bones, deep barrel
     leg_f=0.50, leg_h=0.53, length=0.86, girth=(0.19, 0.25), belly=1.12,
@@ -285,7 +294,6 @@ SPEC = q.Spec(
     shag=0.0, voxel=0.015, max_tris=4600,
 )
 
-_L = q.Layout(SPEC)
 q.neck_head = deer_neck_head   # this process only; the shared builder is unchanged
 q.leg_front = leg_front
 q.leg_hind = leg_hind

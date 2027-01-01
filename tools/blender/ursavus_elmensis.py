@@ -11,10 +11,15 @@ See tools/dossiers/animals/ursavus_elmensis.md.
 Built with nh_neo_quad.py plus the bear head and paws of
 agriotherium_africanum.py (install). Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/ursavus_elmensis.py -- [--render out.png]
+--rest: the lying-down pose (UrsavusElmensisRest.fbx, species.json restModel) - nh_neo_quad.py's
+generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism); the bear head/paws
+(bear.head etc, via extra=/pattern=/extra_details=) are placed through nh_neo_quad's own Layout, so
+they settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/UrsavusElmensis.fbx
+Usage:
+  blender --background --python tools/blender/ursavus_elmensis.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/UrsavusElmensis.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -23,6 +28,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_quad as q  # noqa: E402
 import agriotherium_africanum as bear  # noqa: E402  (bear head / paws kit)
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 # Head: a primitive ursid / small bear profile - cranium narrower than the short-faced bears, a
 # shallow stop and a long, tapering but blunt-ended muzzle (eye to nose ~0.5 head length, as in
@@ -51,7 +58,8 @@ FACE = dict(
 )
 
 SPEC = q.Spec(
-    name="UrsavusElmensis",
+    name="UrsavusElmensisRest" if REST else "UrsavusElmensis",
+    rest=REST,
     leg_f=0.25, leg_h=0.25, length=0.58, girth=(0.15, 0.155), belly=1.07, hump=0.05, hump_y=-0.30,
     leg_r=(0.050, 0.055), leg_taper=0.74, foot="plantigrade", foot_r=1.0, stride=0.09,
     neck_len=0.12, neck_angle=16, neck_r=(0.12, 0.10),

@@ -14,10 +14,15 @@ Built with nh_neo_quad.py at a larger scale (only proportions matter in game); t
 here (as in ictitherium_viverrinum.py / pachycrocuta_brevirostris.py). Faces -Y, pivot on the
 ground.
 
-Usage:
-  blender --background --python tools/blender/procavia_capensis.py -- [--render out.png]
+--rest: the lying-down pose (ProcaviaCapensisRest.fbx, species.json restModel) - nh_neo_quad.py's
+generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism); this script's own
+head/trunk (extra=extra) is placed through nh_neo_quad's own Layout, so it settles down with the
+rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/ProcaviaCapensis.fbx
+Usage:
+  blender --background --python tools/blender/procavia_capensis.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/ProcaviaCapensis.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -29,6 +34,8 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 # Head profile (fractions of head_len): t along the axis (0 = occiput, 1 = nose), top / bottom of
 # the outline, half-width. Rock hyrax side and front photos: a rounded crown, broad round cheeks
@@ -276,7 +283,8 @@ def hyrax_marks(pale_spot, gland, gland_rim, sole):
 
 
 SPEC = q.Spec(
-    name="ProcaviaCapensis",
+    name="ProcaviaCapensisRest" if REST else "ProcaviaCapensis",
+    rest=REST,
     leg_f=0.075, leg_h=0.07, length=0.56, girth=(0.21, 0.22), belly=1.1,
     leg_r=(0.060, 0.070), leg_taper=0.75, foot="paw", foot_r=1.1, stride=0.08,
     neck_len=0.05, neck_angle=14, neck_r=(0.17, 0.16),

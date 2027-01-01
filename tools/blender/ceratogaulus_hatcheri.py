@@ -11,10 +11,15 @@ eyes and ears, and long curved spatulate digging claws on the front feet.
 Sandy-brown fur. Dossier: tools/dossiers/animals/ceratogaulus_hatcheri.md.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/ceratogaulus_hatcheri.py -- [--render out.png]
+--rest: the lying-down pose (CeratogaulusHatcheriRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+this script's own face/claws (extra=face, extra_details=details) are placed through nh_neo_quad's
+own Layout, so they settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/CeratogaulusHatcheri.fbx
+Usage:
+  blender --background --python tools/blender/ceratogaulus_hatcheri.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/CeratogaulusHatcheri.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -25,6 +30,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Matrix, Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 CLAW = (0.30, 0.26, 0.21)
 
@@ -112,7 +119,8 @@ def details(mb, L, surf):
 
 
 SPEC = q.Spec(
-    name="CeratogaulusHatcheri",
+    name="CeratogaulusHatcheriRest" if REST else "CeratogaulusHatcheri",
+    rest=REST,
     leg_f=0.04, leg_h=0.06, length=0.40, girth=(0.17, 0.16), belly=1.12, hump=0.12, hump_y=0.22,
     leg_r=(0.055, 0.06), leg_taper=0.8, foot="paw", foot_r=1.3, stride=0.05,
     neck_len=0.05, neck_angle=0, neck_r=(0.12, 0.105),

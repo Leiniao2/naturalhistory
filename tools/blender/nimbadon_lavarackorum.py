@@ -7,10 +7,17 @@ A heavy, round-bodied marsupial with a big, short-snouted head, small round
 ears, strong curved claws for climbing, almost no tail and thick brown fur.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/nimbadon_lavarackorum.py -- [--render out.png]
+--rest: the lying-down pose (NimbadonLavarackorumRest.fbx, species.json restModel). This script
+bypasses nh_neo_quad.build() with its own nb_build() (for the lofted, sculpted head and a
+head-weighted decimate), so it needed its own copy of the rest_spec()/Layout(rs)/leg_*_rest/
+tail_rest branch that nh_neo_quad.build() added for the generic case (see ursus_maritimus.py and
+diprotodon_optatum.py for that mechanism); everything downstream already reads off L, so it
+settles down with the rest of the body once L itself is built from the lowered spec.
 
-Output: Assets/Resources/Models/Species/NimbadonLavarackorum.fbx
+Usage:
+  blender --background --python tools/blender/nimbadon_lavarackorum.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/NimbadonLavarackorum.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -22,6 +29,8 @@ import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
 import bmesh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 def _coat(co, n, c, s):
     """Schouten 2012 / koala-wombat pattern: rufous-brown coat, darker back and face mask,
@@ -363,25 +372,32 @@ def ear(mb, L, sx):
 def nb_build(s):
     """nh_neo_quad.build with the lofted, sculpted head and a head-weighted decimate."""
     s._claws.clear()
-    L = q.Layout(s)
+    rs = q.rest_spec(s) if s.rest else s   # REST: everything below built from this lowered copy
+    L = q.Layout(rs)
     b = nh.MeshBuilder()
     q.torso(b, L)
-    gy = s.girth[0]
-    q.leg_front(b, L, -gy * 0.62, -s.stride)
-    q.leg_front(b, L, gy * 0.62, s.stride * 0.8)
-    q.leg_hind(b, L, -gy * 0.62, s.stride * 0.7)
-    q.leg_hind(b, L, gy * 0.62, -s.stride)
+    gy = rs.girth[0]
+    if rs.rest:
+        q.leg_front_rest(b, L, -gy * 0.62)
+        q.leg_front_rest(b, L, gy * 0.62)
+        q.leg_hind_rest(b, L, -gy * 0.62)
+        q.leg_hind_rest(b, L, gy * 0.62)
+    else:
+        q.leg_front(b, L, -gy * 0.62, -s.stride)
+        q.leg_front(b, L, gy * 0.62, s.stride * 0.8)
+        q.leg_hind(b, L, -gy * 0.62, s.stride * 0.7)
+        q.leg_hind(b, L, gy * 0.62, -s.stride)
     nb_neck_head(b, L)
-    q.tail(b, L)
-    fused = b.fuse(voxel=s.voxel * q.DETAIL, smooth=q.SMOOTH, smooth_factor=0.6, max_tris=None)
+    (q.tail_rest if rs.rest else q.tail)(b, L)
+    fused = b.fuse(voxel=rs.voxel * q.DETAIL, smooth=q.SMOOTH, smooth_factor=0.6, max_tris=None)
     _refine_head(fused, L)
     fused.normal_update()
     face = sculpt_face(fused, L)
-    if s.shag > 0:   # the builder's coat roughness, faded out over the face so it stays crisp
+    if rs.shag > 0:   # the builder's coat roughness, faded out over the face so it stays crisp
         for v in fused.verts:
             if v.co.z < 0.03:
                 continue
-            a = s.shag * (0.6 + 0.4 * noise.noise(v.co * 9.0)) * max(0.0, noise.noise(
+            a = rs.shag * (0.6 + 0.4 * noise.noise(v.co * 9.0)) * max(0.0, noise.noise(
                 Vector((v.co.x * 30, v.co.y * 30, v.co.z * 8))))
             a *= 1 - nh.smoothstep(0.2, 0.55, _hf(L, v.co)[0])
             v.co += v.normal * a + Vector((0, 0, -a * 0.6))
@@ -390,7 +406,7 @@ def nb_build(s):
     for f in fused.faces:
         for lp in f.loops:
             c = lp[col]
-            nc = q.shade(s, lp.vert.co, lp.vert.normal, (c[0], c[1], c[2]))
+            nc = q.shade(rs, lp.vert.co, lp.vert.normal, (c[0], c[1], c[2]))
             if lp.vert in face:
                 g, nose, lip = face[lp.vert]
                 nc = nh.lerp(nc, LIP, 0.25 * lip)
@@ -425,7 +441,8 @@ def nb_build(s):
 
 
 SPEC = q.Spec(
-    name="NimbadonLavarackorum",
+    name="NimbadonLavarackorumRest" if REST else "NimbadonLavarackorum",
+    rest=REST,
     # long, powerful forelimbs and shortened hindlimbs (FI 59 vs HI 50, IMI 119): the back is
     # highest at the shoulders and slopes down to a low rump
     leg_f=0.36, leg_h=0.23, length=0.60, girth=(0.22, 0.21), belly=1.05,   # b18: steeper shoulder-to-rump slope (skeleton)

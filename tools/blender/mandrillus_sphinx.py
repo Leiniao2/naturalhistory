@@ -10,10 +10,16 @@ under the chin, pale cheek tufts, a small crest of fur on the crown, close-set a
 a heavy brow, and long canines. Behind, a stubby upright tail over a rump of bare blue-violet
 skin flushing pink and red round the sitting pads. Built with nh_neo_quad.
 
-Usage:
-  blender --background --python tools/blender/mandrillus_sphinx.py -- [--render out.png]
+--rest: the lying-down pose (MandrillRest.fbx / MandrillFemaleRest.fbx, species.json restModel /
+femaleRestModel) - nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py
+for the mechanism); this script's own head/rump/tail (q.neck_head=mandrill_neck_head, extra) are
+placed through nh_neo_quad's own Layout, so they settle down with the rest of the body with no
+separate change.
 
-Output: Assets/Resources/Models/Species/Mandrill.fbx
+Usage:
+  blender --background --python tools/blender/mandrillus_sphinx.py -- [--female] [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/Mandrill.fbx (--rest: …Rest.fbx)
 Faces -Y, pivot on the ground.
 """
 
@@ -29,6 +35,7 @@ from mathutils import Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 NAME = "Mandrill"
 FUR = (0.38, 0.32, 0.16)          # olive-brown
 FUR_DARK = (0.22, 0.19, 0.11)
@@ -270,7 +277,8 @@ FS = 0.80 if FEMALE else 1.0
           # linear scale of the female, drawn beside the male
 
 SPEC = q.Spec(
-    name="MandrillFemale" if FEMALE else NAME,
+    name=("MandrillFemaleRest" if REST else "MandrillFemale") if FEMALE else ("MandrillRest" if REST else NAME),
+    rest=REST,
     leg_f=0.33 * FS, leg_h=0.32 * FS, length=0.40 * FS, girth=(0.15 * FS, 0.165 * FS), belly=1.05,
     leg_r=(0.056 * FS, 0.06 * FS), leg_taper=0.66, foot="plantigrade", stride=0.12 * FS,
     neck_len=0.07 * FS, neck_angle=34, neck_r=(0.12 * FS, 0.10 * FS),

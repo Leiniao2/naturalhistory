@@ -9,10 +9,16 @@ Built with nh_neo_quad.py; the head is lofted here (a jackal/civet-like skull pr
 cheek and lip offsets, almond eyes, upright rounded-pointed ears and a black rhinarium), as in
 pachycrocuta_brevirostris.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/ictitherium_viverrinum.py -- [--render out.png]
+--rest: the lying-down pose (IctitheriumViverrinumRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py and
+pachycrocuta_brevirostris.py for the mechanism); this script's own head (extra=extra) is placed
+through nh_neo_quad's own Layout, so it settles down with the rest of the body with no separate
+change.
 
-Output: Assets/Resources/Models/Species/IctitheriumViverrinum.fbx
+Usage:
+  blender --background --python tools/blender/ictitherium_viverrinum.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/IctitheriumViverrinum.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -24,6 +30,8 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402,F401
 import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 
 # Head profile in head-axis units (fractions of head_len): t along the axis (0 = occiput, 1 = nose),
@@ -286,7 +294,8 @@ def face_marks(dark, pale):
 
 
 SPEC = q.Spec(
-    name="IctitheriumViverrinum",
+    name="IctitheriumViverrinumRest" if REST else "IctitheriumViverrinum",
+    rest=REST,
     leg_f=0.27, leg_h=0.26, length=0.60, girth=(0.12, 0.15), belly=0.95,
     leg_r=(0.046, 0.05), leg_taper=0.58, foot="paw", foot_r=1.0, stride=0.12,
     neck_len=0.15, neck_angle=24, neck_r=(0.088, 0.078),

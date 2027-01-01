@@ -3420,6 +3420,94 @@
     },
     "BonoboRest": {
       "detail": "fur"
+    },
+    "AilurarctosLufengensisRest": {
+      "detail": "fur"
+    },
+    "AmphicyonIngensRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "CeratogaulusHatcheriRest": {
+      "detail": "skin"
+    },
+    "DeinogalerixKoenigswaldiRest": {
+      "detail": "fur"
+    },
+    "EnhydriodonDikikaeRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "EotragusSansaniensisRest": {
+      "detail": "hide"
+    },
+    "HemiaucheniaMacrocephalaRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "HoplitomeryxMattheiRest": {
+      "detail": "skin"
+    },
+    "IctitheriumViverrinumRest": {
+      "detail": "fur"
+    },
+    "JosephoartigasiaMonesiRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "KubanochoerusGigasRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "MellivoraCapensisRest": {
+      "detail": "skin"
+    },
+    "NesodonImbricatusRest": {
+      "detail": "skin"
+    },
+    "OxydactylusLongipesRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "PoebrotheriumWilsoniRest": {
+      "detail": "fur"
+    },
+    "ProcaviaCapensisRest": {
+      "detail": "fur"
+    },
+    "SamotheriumBoissieriRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "SivatheriumGiganteumRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ThalassocnusNatansRest": {
+      "detail": "skin"
+    },
+    "UrsavusElmensisRest": {
+      "detail": "fur"
+    },
+    "DiprotodonOptatumRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "NimbadonLavarackorumRest": {
+      "detail": "fur"
+    },
+    "MandrillRest": {
+      "detail": "fur"
+    },
+    "MandrillFemaleRest": {
+      "detail": "fur"
+    },
+    "SynthetocerasTricornatusRest": {
+      "detail": "skin"
     }
   }
 }

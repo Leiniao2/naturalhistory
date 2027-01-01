@@ -7,10 +7,15 @@ outward-flaring tusks and, in males, a single horn on the forehead used in
 head-butting fights. Bristly dark brown coat with a mane along the back.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/kubanochoerus_gigas.py -- [--render out.png]
+--rest: the lying-down pose (KubanochoerusGigasRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+this script's own head (q.neck_head=pig_neck_head) is placed through nh_neo_quad's own Layout, so
+it settles down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/KubanochoerusGigas.fbx
+Usage:
+  blender --background --python tools/blender/kubanochoerus_gigas.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/KubanochoerusGigas.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -23,6 +28,8 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 # ---------------------------------------------------------------- face (custom head, this script only)
 # Head profile in head-length units along the head axis (t from occiput to the nose disc, u up, w half
@@ -189,7 +196,7 @@ def face_details(mb, L, surf):
 
 def face_colour(co, n, c, s):
     """Darker grey-pink skin on the nose disc, a slightly darker snout."""
-    L = _L
+    L = q.Layout(s)   # rebuilt from this call's own spec (rs under REST), not a stale cached one
     HL = s.head_len
     d = Vector(co) - L.hb
     t, u = d.dot(L.F) / HL, d.dot(L.U) / HL
@@ -199,7 +206,8 @@ def face_colour(co, n, c, s):
     return nh.lerp(c, (0.36, 0.28, 0.26), 0.9 * nh.smoothstep(1.0, 1.02, t))
 
 SPEC = q.Spec(
-    name="KubanochoerusGigas",
+    name="KubanochoerusGigasRest" if REST else "KubanochoerusGigas",
+    rest=REST,
     # adult male; shoulder ~1.0 m, head+body ~2.1 m, belly clearance ~0.47 of shoulder height
     leg_f=0.53, leg_h=0.54, length=0.92, girth=(0.235, 0.26), belly=1.0,
     hump=0.04, hump_y=-0.42,
@@ -229,7 +237,6 @@ SPEC = q.Spec(
     shag=0.008, voxel=0.017, max_tris=6800,
 )
 
-_L = q.Layout(SPEC)
 q.neck_head = pig_neck_head   # this process only; the shared builder is unchanged
 
 if __name__ == "__main__":

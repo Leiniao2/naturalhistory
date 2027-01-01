@@ -9,10 +9,17 @@ choice). Built with nh_neo_quad.py, with species-local giraffid legs (see
 leg_front / leg_hind below). Dossier: tools/dossiers/animals/samotherium_boissieri.md.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/samotherium_boissieri.py -- [--render out.png]
+--rest: the lying-down pose (SamotheriumBoissieriRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism).
+This script's own leg_front/leg_hind/neck_head have no rest equivalent, so REST falls back to
+nh_neo_quad's own generic fold for the legs; the head (q.neck_head=giraffid_neck_head, also reused
+by sivatherium_giganteum.py) is placed through nh_neo_quad's own Layout, so it settles down with
+the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/SamotheriumBoissieri.fbx
+Usage:
+  blender --background --python tools/blender/samotherium_boissieri.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/SamotheriumBoissieri.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -25,6 +32,8 @@ import nh_model as nh  # noqa: E402
 import hipparion_mediterraneum as hip  # noqa: E402  (limb(): elliptical lofts)
 import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 
 # Giraffid legs (species-local replacement for the builder's generic ungulate legs), lofted with
@@ -203,7 +212,7 @@ def face_details(mb, L, surf):
 def face_colour(co, n, c, s):
     """Okapi-like face (the closest living relative; Samotherium's colour is unknown): pale cream
     cheeks, jaw and throat, a darker brown forehead and nasal bridge, a dark nose pad and lips."""
-    L = _L
+    L = q.Layout(s)   # rebuilt from this call's own spec (rs under REST), not a stale cached one
     HL = s.head_len
     d = Vector(co) - L.hb
     t, u, w = d.dot(L.F) / HL, d.dot(L.U) / HL, abs(d.x) / HL
@@ -230,7 +239,8 @@ q.leg_hind = leg_hind
 q.neck_head = giraffid_neck_head
 
 SPEC = q.Spec(
-    name="SamotheriumBoissieri",
+    name="SamotheriumBoissieriRest" if REST else "SamotheriumBoissieri",
+    rest=REST,
     leg_f=0.88, leg_h=0.72, length=0.95, girth=(0.23, 0.30), hump=0.22, hump_y=-0.40,
     leg_r=(0.074, 0.080), leg_taper=0.5, foot="hoof", stride=0.13,
     neck_len=0.62, neck_angle=52, neck_r=(0.20, 0.105),
@@ -246,7 +256,6 @@ SPEC = q.Spec(
                       q.leg_bands((0.35, 0.22, 0.14), freq=26, amount=0.6, z1=0.5), face_colour),
     shag=0.0, voxel=0.017, max_tris=6500, extra_details=face_details,
 )
-_L = q.Layout(SPEC)
 
 if __name__ == "__main__":
     q.main(SPEC)

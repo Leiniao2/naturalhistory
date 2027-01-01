@@ -7,10 +7,16 @@ feet, a big, broad head with a blunt muzzle and chisel-like front teeth, small
 ears and a short tail. Grey-brown hide.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/nesodon_imbricatus.py -- [--render out.png]
+--rest: the lying-down pose (NesodonImbricatusRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+this script's own head/neck/withers (extra=_extra) are placed through nh_neo_quad's own Layout, so
+they settle down with the rest of the body with no separate change. foot="pillar" already has a
+generic REST foot pad (nh_neo_quad.feet()).
 
-Output: Assets/Resources/Models/Species/NesodonImbricatus.fbx
+Usage:
+  blender --background --python tools/blender/nesodon_imbricatus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/NesodonImbricatus.fbx (--rest: …Rest.fbx)
 """
 
 import math
@@ -21,6 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
 
 def _head_rot(s, roll=0.0, yaw=0.0):
     """Rotation that lines an ellipsoid's local y up with the head axis (pitched down by
@@ -127,7 +135,8 @@ def _face_paint(co, n, c, s):
 
 
 SPEC = q.Spec(
-    name="NesodonImbricatus",
+    name="NesodonImbricatusRest" if REST else "NesodonImbricatus",
+    rest=REST,
     # Scott 1912 skeleton / Knight 1905: back highest at the withers, sloping to the rump;
     # belly clearance ~0.31 of height; short thick neck carrying a huge, deep head low
     leg_f=0.40, leg_h=0.34, length=0.90, girth=(0.29, 0.31), belly=1.08,

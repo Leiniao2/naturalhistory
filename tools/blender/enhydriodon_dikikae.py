@@ -15,10 +15,15 @@ follow the Grohe et al. 2022 Enhydriodon restoration and living Aonyx/Lutra/
 Pteronura photos (tools/dossiers/animals/enhydriodon_dikikae.md).
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/enhydriodon_dikikae.py -- [--render out.png]
+--rest: the lying-down pose (EnhydriodonDikikaeRest.fbx, species.json restModel) -
+nh_neo_quad.py's generic opt-in rest=True sphinx pose (see ursus_maritimus.py for the mechanism);
+the otter head/tail (otter_neck_head, otter_extra) are placed through nh_neo_quad's own Layout, so
+they settle down with the rest of the body with no separate change.
 
-Output: Assets/Resources/Models/Species/EnhydriodonDikikae.fbx
+Usage:
+  blender --background --python tools/blender/enhydriodon_dikikae.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/EnhydriodonDikikae.fbx (--rest: …Rest.fbx)
 """
 
 import sys
@@ -28,6 +33,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Vector  # noqa: E402,F401
 import nh_model as nh  # noqa: E402,F401
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (…Rest.fbx), opt-in: default behaviour unchanged
+
 
 def otter_extra(b, L):
     """An otter tail: starts nearly as thick as the hips and tapers to a point (otter tails
@@ -149,7 +157,8 @@ def otter_colour(co, n, c, s):
 
 
 SPEC = q.Spec(
-    name="EnhydriodonDikikae",
+    name="EnhydriodonDikikaeRest" if REST else "EnhydriodonDikikae",
+    rest=REST,
     # a heavy, bear-sized but still otter-shaped body: long, round in section, hips a little
     # higher than the shoulders (the arched otter back), legs short but longer than a river
     # otter's (it walked on land a lot)
