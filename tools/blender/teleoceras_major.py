@@ -18,6 +18,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_rhino as r  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 
 def _rings(x, yf, yh, zf, zh):
     """Creases round the wrists and hocks."""
@@ -30,7 +32,8 @@ def _rings(x, yf, yh, zf, zh):
 
 
 RHINO = r.Rhino(
-    name="TeleocerasMajor",
+    name="TeleocerasMajorRest" if REST else "TeleocerasMajor",
+    rest=REST,
     # (y, belly z, back z, half-width): a deep, wide barrel slung very low on short legs, an almost
     # level back. Mounts (LA, Harvard) and restorations give snout-rump length : height 2.2-2.35.
     # From above an egg-shaped barrel: widest at mid-belly, narrower shoulders and hips, the
@@ -333,20 +336,32 @@ def ear(mb, R, H, sx, col):
 
 
 def build(R):
+    """--rest (R.rest): this script bypasses nh_rhino.build() entirely with its own sculpted-face
+    build (the full-resolution face sculpt + weighted decimate), so it needed its own copy of the
+    rest_spec(R)/legs_rest()/tail(rest=True) branch nh_rhino.py added for the generic case (the
+    same situation diprotodon_optatum.py was in for nh_neo_quad.build()). cut_folds() is skipped
+    for REST: its fold lines are tuned to absolute z heights of the standing pose and would land
+    on the wrong part of the lowered body; the face sculpt, eyes, ears, horn and nails are all
+    built from H (the REST head frame) so they settle with the rest of the lowered body."""
     R._feet = []
     s = r.spec_of(R)
-    H = r.Frame(R, s)
+    RB = r.rest_spec(R) if R.rest else R
+    RB._feet = R._feet   # dataclasses.replace() only copies declared fields, not this ad-hoc list
+    H = r.Frame(RB, s)
     b = _nh.MeshBuilder()
     col = R.coat
     skin = R.muzzle or R.coat
-    b.add(r.body_loft(R), col)
-    r.legs(b, R, col, _nh.lerp(R.coat, R.dark, 0.4))
-    b.add(head_loft(R, H), lambda co, n: r._muzzle_col(R, H, co, col, skin))
-    r.tail(b, R, col)
+    b.add(r.body_loft(RB), col)
+    if R.rest:
+        r.legs_rest(b, RB, col, _nh.lerp(R.coat, R.dark, 0.4))
+    else:
+        r.legs(b, RB, col, _nh.lerp(R.coat, R.dark, 0.4))
+    b.add(head_loft(RB, H), lambda co, n: r._muzzle_col(RB, H, co, col, skin))
+    r.tail(b, RB, col, rest=R.rest)
     fused = b.fuse(voxel=R.voxel, smooth=6, smooth_factor=0.5, max_tris=None)
     fused.normal_update()
-    grooves = r.cut_folds(fused, R, H)
-    face = sculpt_face(fused, R, H)
+    grooves = {} if R.rest else r.cut_folds(fused, RB, H)
+    face = sculpt_face(fused, RB, H)
     cl = fused.loops.layers.color.get("Col")
     for v, gw in list(grooves.items()) + list(face.items()):
         k = min(1.0, gw * (R.fold_dark if v in grooves else 0.6))

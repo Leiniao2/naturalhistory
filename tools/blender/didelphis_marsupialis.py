@@ -28,6 +28,8 @@ import nh_model as nh  # noqa: E402
 import nh_pal_quad as q  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 BLACK = (0.07, 0.065, 0.06)
 GRIZZLE = (0.62, 0.60, 0.55)
 CREAM = (0.87, 0.79, 0.57)
@@ -35,7 +37,8 @@ TAIL = (0.80, 0.70, 0.66)
 EAR_SIZE = 0.36
 
 SPEC = q.Spec(
-    name="DidelphisMarsupialis",
+    name="DidelphisMarsupialisRest" if REST else "DidelphisMarsupialis",
+    rest=REST,
     length=0.4, shoulder=0.27, hip=0.31, width=0.085, depth=0.095, belly=1.05, arch=0.02,
     fore_r=0.027, hind_r=0.036, shin=0.65, foot="hand", foot_r=0.026, toes=5, hock=0.15, stride=0.05,
     neck_len=0.07, neck_angle=12, neck_r=0.06,

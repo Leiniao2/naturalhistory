@@ -27,8 +27,11 @@ import nh_model as _nh  # noqa: E402
 import nh_rhino as r  # noqa: E402
 from ceratotherium_simum import build_rhino  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 RHINO = r.Rhino(
-    name="MetamynodonPlanifrons",
+    name="MetamynodonPlanifronsRest" if REST else "MetamynodonPlanifrons",
+    rest=REST,
     # (y, belly z, back z, half-width): a deep, wide barrel, the back level, the withers a touch high
     body=[(y * 0.88, zb, zt, w) for y, zb, zt, w in (
         (0.92, 0.66, 0.76, 0.06), (0.86, 0.48, 0.96, 0.27), (0.70, 0.39, 1.03, 0.37),

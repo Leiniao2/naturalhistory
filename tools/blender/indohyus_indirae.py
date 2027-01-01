@@ -22,8 +22,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="IndohyusIndirae",
+    name="IndohyusIndiraeRest" if REST else "IndohyusIndirae",
+    rest=REST,
     length=0.5, shoulder=0.48, hip=0.58, width=0.11, depth=0.13, belly=1.05, arch=0.045,
     fore_r=0.03, hind_r=0.045, shin=0.6, foot="hoof", foot_r=0.024, hock=0.5, stride=0.07,
     neck_len=0.12, neck_angle=28, neck_r=0.065,

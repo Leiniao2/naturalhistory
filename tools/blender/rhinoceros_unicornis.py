@@ -26,8 +26,11 @@ import nh_model as _nh  # noqa: E402
 import nh_rhino as r  # noqa: E402
 from ceratotherium_simum import build_rhino  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 RHINO = r.Rhino(
-    name="RhinocerosUnicornis",
+    name="RhinocerosUnicornisRest" if REST else "RhinocerosUnicornis",
+    rest=REST,
     body=[(y * 0.9, zb, zt, w) for y, zb, zt, w in (
         (0.92, 0.66, 0.78, 0.06), (0.86, 0.48, 0.99, 0.27), (0.70, 0.40, 1.08, 0.38),
         (0.40, 0.36, 1.07, 0.445), (0.05, 0.355, 1.08, 0.455), (-0.25, 0.385, 1.11, 0.43),

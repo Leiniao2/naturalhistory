@@ -25,7 +25,7 @@ Faces -Y, pivot on the ground. Units: model units (about metres / scale of the o
 """
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import bmesh
 from mathutils import Vector, noise
@@ -82,6 +82,7 @@ class Rhino:
     horn_tip: tuple = (0.12, 0.10, 0.09)
     voxel: float = 0.011
     max_tris: int = 24000
+    rest: bool = False               # opt-in lying-down pose (<Model>Rest.fbx); default off keeps old output
 
 
 # ---------------------------------------------------------------- interpolation
@@ -120,6 +121,58 @@ def _section(w, zb, zt, low, narrow, a):
         wk = 1.0
     x = w * wk * math.copysign(abs(c) ** (2 / e), c)
     return x, z
+
+
+# ------------------------------------------------------------ lying-down rest pose (generic)
+# Opt-in (R.rest), same idea as nh_neo_quad.rest_spec()/leg_front_rest()/leg_hind_rest(): here the
+# body keyframes (R.body's belly/back z) ARE what sets the legs() pillar's reach (legs() attaches
+# each leg near the belly height at that y and runs it straight to the ground), so lowering those
+# keyframes by a constant amount is the rhino equivalent of shrinking leg_f/leg_h - the torso's
+# cross-section (depth, width) is untouched, only its height above the ground drops. No rhino
+# species calls nh_rhino.build() directly (they all bypass it with their own sculpted-face build(),
+# the same situation as diprotodon_optatum.py / nimbadon_lavarackorum.py for nh_neo_quad), so this
+# is exercised by each species' own hand-ported rest branch, not by build() below for now.
+
+def rest_spec(R):
+    """A copy of R for the REST pose: the body loft AND the head anchor (head0) both lowered by
+    the same constant drop, so the belly settles near the ground (the pillar legs, now very short,
+    are redrawn by legs_rest()) and the neck/head - which hangs off the fixed-in-model-space
+    head0, not off anything derived from the body loft - stays attached to the lowered torso
+    instead of floating at its old (walking) height. The rhino equivalent of
+    nh_neo_quad.rest_spec()."""
+    rl = R.leg_r[1]
+    min_zb = min(k[1] for k in R.body)
+    drop = max(0.0, min_zb - rl * 1.3)
+    body2 = [(y, zb - drop, zt - drop, w) for (y, zb, zt, w) in R.body]
+    head0 = (R.head0[0], R.head0[1], R.head0[2] - drop)
+    return replace(R, body=body2, head0=head0)
+
+
+def legs_rest(b, R, col, foot_col):
+    """The short pillar legs folded forward along the (now close) ground, sphinx-style: a shoulder
+    / haunch mass buried in the lowered body, the limb reaching forward to a foot flat on the
+    ground - reach as a fraction of the snout-rump length (not of the collapsed standing leg
+    height), the same idea as nh_neo_quad.leg_front_rest() / leg_hind_rest()."""
+    keys = sorted(R.body, key=lambda k: k[0])
+    y0, y1 = keys[0][0], keys[-1][0]
+    length = abs(y1 - y0)
+    yf, yh = R.leg_y
+    x = R.leg_x
+    ru, rl, rf = R.leg_r
+    for side, (y, front) in ((-1, (yf, True)), (1, (yf, True)), (-1, (yh, False)), (1, (yh, False))):
+        zb = _catmull(keys, y, 1)
+        zt = _catmull(keys, y, 2)
+        top = Vector((side * x * 0.6, y, zb + (zt - zb) * 0.32))
+        reach = length * (0.16 if front else 0.26)   # toward -y (forward, both legs tuck the same way)
+        elbow = Vector((side * x * 0.95, y - reach * 0.4, ru * 1.05))
+        foot = Vector((side * x, y - reach, 0.0))
+        b.add(nh.ellipsoid(tuple(top), (ru * 1.2, ru * 1.7, ru * 1.9)), col)           # shoulder / haunch mass
+        b.add(nh.tube([tuple(top), tuple(elbow)], [ru * 1.1, ru * 0.9], sides=12), col)  # upper limb, folded down
+        b.add(nh.tube([tuple(elbow), tuple(elbow.lerp(foot, 0.5) + Vector((0, 0, rl * 0.3))), tuple(foot)],
+                      [rl * 0.95, rl * 0.8, rl * 0.85], sides=12), col)                # lower limb, forward
+        fc = foot + Vector((0, rf * 0.2, rf * 0.38))
+        b.add(nh.ellipsoid(tuple(fc), (rf * 0.98, rf * 1.0, rf * 0.36)), foot_col)
+        R._feet.append((foot, rf))
 
 
 def body_loft(R, rings=70, sides=36):
@@ -403,15 +456,17 @@ def cut_folds(fused, R, H):
     return weight
 
 
-def coat(fused, R):
+def coat(fused, R, z_min=0.12):
     """Shaggy coat: clumped locks pushed out and down, a fringe hanging under the belly and
-    throat, longer hair on the withers."""
+    throat, longer hair on the withers. z_min (absolute model z) excludes the bare lower legs from
+    the growth - tuned for the standing pose; REST callers lower it (rest_spec() drops the whole
+    body, legs included, so the standing z_min would otherwise shave the now-low torso bald)."""
     if R.shag <= 0 and R.fringe <= 0:
         return
     keys = sorted(R.body, key=lambda k: k[0])
     for v in fused.verts:
         co, n = v.co, v.normal
-        if co.z < 0.12:
+        if co.z < z_min:
             continue
         clump = max(0.0, noise.noise(Vector((co.x * 24, co.y * 24, co.z * 7))))
         a = R.shag * (0.5 + 0.5 * noise.noise(co * 8.0)) * clump
@@ -428,13 +483,17 @@ def coat(fused, R):
     fused.normal_update()
 
 
-def tail(b, R, col):
+def tail(b, R, col, rest=False):
     keys = sorted(R.body, key=lambda k: k[0])
     y1 = keys[-1][0]
     zb, zt = _catmull(keys, y1 - 0.08, 1), _catmull(keys, y1 - 0.08, 2)
     root = Vector((0, y1 - 0.06, zb + (zt - zb) * 0.72))
     pts = [root, root + Vector((0, 0.07, -0.05)), root + Vector((0, 0.10, -R.tail_len * 0.6)),
            root + Vector((0, 0.10, -R.tail_len))]
+    if rest:   # REST: the lowered rump leaves no headroom for the standing droop above - clamp to
+        floor = 0.02   # a small floor so the tail rests along the ground instead of clipping through it
+        for p in pts[1:]:
+            p.z = max(p.z, floor)
     b.add(nh.tube([tuple(p) for p in pts], [0.035, 0.028, 0.018, 0.012], sides=8), col)
     e = pts[-1]
     b.add(nh.ellipsoid(tuple(e + Vector((0, 0, 0.02))), (0.018, 0.016, 0.045)), R.dark)
@@ -450,20 +509,34 @@ def spec_of(R):
 
 
 def build(R):
+    """--rest (R.rest): no known species calls this build() directly (they all bypass it with
+    their own sculpted-face build(), same situation as diprotodon_optatum.py for nh_neo_quad.build()
+    - see each rhino script's own hand-ported rest branch for the real REST exports), but this
+    generic path is kept in step with them for any future rhino built straight off this module.
+    Folds/creases (cut_folds) and the woolly coat (coat()) are skipped for REST: both are tuned to
+    absolute z heights of the standing pose (fold lines, the shag height cutoff) and would land on
+    the wrong part of the lowered body; the legs and tail already read R.rest instead."""
     R._feet = []
     s = spec_of(R)
-    H = Frame(R, s)
+    RB = rest_spec(R) if R.rest else R
+    RB._feet = R._feet   # dataclasses.replace() only copies declared fields, not this ad-hoc list
+    H = Frame(RB, s)
     b = nh.MeshBuilder()
     col = R.coat
     skin = R.muzzle or R.coat
-    b.add(body_loft(R), col)
-    legs(b, R, col, nh.lerp(R.coat, R.dark, 0.4))
-    head_parts(b, R, H, col, skin)
-    tail(b, R, col)
+    b.add(body_loft(RB), col)
+    if R.rest:
+        legs_rest(b, RB, col, nh.lerp(R.coat, R.dark, 0.4))
+    else:
+        legs(b, RB, col, nh.lerp(R.coat, R.dark, 0.4))
+    head_parts(b, RB, H, col, skin)
+    tail(b, RB, col, rest=R.rest)
     fused = b.fuse(voxel=R.voxel, smooth=6, smooth_factor=0.5, max_tris=R.max_tris)
     fused.normal_update()
-    grooves = cut_folds(fused, R, H)
-    coat(fused, R)
+    grooves = {}
+    if not R.rest:
+        grooves = cut_folds(fused, RB, H)
+        coat(fused, RB)
     cl = fused.loops.layers.color.get("Col")
     for f in fused.faces:
         for l in f.loops:

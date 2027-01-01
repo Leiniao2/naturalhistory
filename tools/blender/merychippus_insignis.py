@@ -30,6 +30,8 @@ import hipparion_mediterraneum as hip  # noqa: E402  (lofted horse legs and buil
 import bmesh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 DARK = (0.24, 0.17, 0.11)
 MANE = (0.13, 0.10, 0.07)
 
@@ -230,10 +232,22 @@ def extra(b, L):
     for sx in (-1, 1):
         b.add(nh.ellipsoid((sx * gy * 0.62, L.yh - 0.10, s.leg_h + gz * 0.55), (gy * 0.42, 0.20, gz * 0.75),
                            subdivisions=3), c)
-    # full tail: short dock, then long hair falling to the hocks, broad from the side
+    # full tail: short dock, then long hair falling to the hocks, broad from the side. REST: trails
+    # back along the ground instead of hanging, each point clamped to a floor (after
+    # hipparion_mediterraneum.py's same fix, since the lowered croup leaves no room for the
+    # walking curve's absolute drop).
     root = Vector((0, L.yh + gy * 0.85, L.zh + gz * 0.45))
-    tp = [root, root + Vector((0, 0.10, -0.06)), root + Vector((0, 0.17, -0.25)), root + Vector((0, 0.19, -0.50)),
-          root + Vector((0, 0.17, -0.72))]
+    if s.rest:
+        floor = 0.03
+        tp = [root]
+        for seg in (Vector((0, 0.14, -0.05)), Vector((0, 0.16, -0.09)), Vector((0, 0.16, -0.04)),
+                    Vector((0, 0.14, -0.01))):
+            p = tp[-1] + seg
+            p.z = max(p.z, floor)
+            tp.append(p)
+    else:
+        tp = [root, root + Vector((0, 0.10, -0.06)), root + Vector((0, 0.17, -0.25)), root + Vector((0, 0.19, -0.50)),
+              root + Vector((0, 0.17, -0.72))]
     b.add(nh.tube([tuple(p) for p in tp], [0.04, 0.05, 0.062, 0.055, 0.025], sides=12, scale_xy=(0.7, 1.0)), MANE)
 
 
@@ -243,7 +257,8 @@ def side_toes(mb, L, surf):
 
 
 SPEC = q.Spec(
-    name="MerychippusInsignis",
+    name="MerychippusInsignisRest" if REST else "MerychippusInsignis",
+    rest=REST,
     leg_f=0.66, leg_h=0.67, length=0.84, girth=(0.235, 0.25), belly=1.10,
     leg_r=(0.056, 0.056), leg_taper=0.52, foot="hoof", foot_r=1.2, stride=0.15,
     neck_len=0.54, neck_angle=41, neck_r=(0.21, 0.135),

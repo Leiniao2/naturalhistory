@@ -21,8 +21,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="PlesiadapisTricuspidens",
+    name="PlesiadapisTricuspidensRest" if REST else "PlesiadapisTricuspidens",
+    rest=REST,
     length=0.48, shoulder=0.34, hip=0.41, width=0.1, depth=0.11, arch=0.07,
     fore_r=0.034, hind_r=0.05, shin=0.6, foot="paw", foot_r=0.032, toes=5, hock=0.3, stride=0.06,
     neck_len=0.1, neck_angle=30, neck_r=0.07,

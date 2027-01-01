@@ -3508,6 +3508,58 @@
     },
     "SynthetocerasTricornatusRest": {
       "detail": "skin"
+    },
+    "HipparionMediterraneumRest": {
+      "detail": "skin"
+    },
+    "MerychippusInsignisRest": {
+      "detail": "skin"
+    },
+    "TeleocerasMajorRest": {
+      "detail": "hide",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "CeratotheriumSimumRest": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "CoelodontaAntiquitatisRest": {
+      "detail": "fur",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ElasmotheriumSibiricumRest": {
+      "detail": "hide",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DicerorhinusSumatrensisRest": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "RhinocerosUnicornisRest": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "MetamynodonPlanifronsRest": {
+      "detail": "hide",
+      "mapSize": 1024
+    },
+    "DidelphisMarsupialisRest": {
+      "detail": "fur"
+    },
+    "IndohyusIndiraeRest": {
+      "detail": "fur"
+    },
+    "SinodelphysRest": {
+      "detail": "fur"
+    },
+    "PurgatoriusRest": {
+      "detail": "skin"
+    },
+    "PlesiadapisTricuspidensRest": {
+      "detail": "skin"
     }
   }
 }

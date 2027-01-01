@@ -3323,10 +3323,10 @@
  "ceratotherium_simum": {
   "kind": "animal",
   "model": "CeratotheriumSimum",
-  "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "own sculpted head/face (socketed lidded eyes under brow, comma nostrils, square lip line, jaw crease, horn bosses) replaces bead-eye nh_rhino head; nuchal hump raised, legs longer (belly 0.25 of height), longer lower head, curved front horn, funnel ears; tris 20832->16308; mapHip 0.17->0.28; unverified in-game",
+  "verdict": "improved",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (CeratotheriumSimumRest): extended build_rhino(R, F) (shared with dicerorhinus_sumatrensis.py, rhinoceros_unicornis.py and metamynodon_planifrons.py) with the rest_spec()/legs_rest()/tail(rest=True) branch nh_rhino.py added this round (see teleoceras_major.py, which went first) - one change here gives all four species the pose. cut_folds() is skipped for REST; coat_hair species keep nh_rhino.coat() but with a lower z_min (rest_spec() drops the whole body onto short folded legs, and the standing z_min would shave the now-low torso bald). Visually verified (Blender render, 3 views): a lying white rhino, horn and ears correctly attached to the lowered head. Unverified in-game.",
   "dossier": "tools/dossiers/animals/ceratotherium_simum.md"
  },
  "ceraurus_pleurexanthemus": {
@@ -3890,10 +3890,10 @@
  "coelodonta_antiquitatis": {
   "kind": "animal",
   "model": "CoelodontaAntiquitatis",
-  "verdict": "good",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "2 rounds: frontal horn enlarged (0.22->0.31, ~0.4 of nasal horn per Crane skull/Langlois), coat shag 0.03->0.02 (was dripping wax blobs); proportions/nasal horn/hump re-checked vs Langlois, mounts, Antón. LOD0 18918->18924. Unverified in-game.",
+  "verdict": "improved",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "added restModel (CoelodontaAntiquitatisRest): own sculpted-face build ported to the rest_spec()/legs_rest()/tail(rest=True) branch nh_rhino.py added this round. cut_folds() skipped for REST (absolute-z fold lines); the shaggy coat is kept (core to this species) but with r.coat()'s new z_min lowered from 0.12 to 0.02 so it isn't shaved bald by the lowered torso. Visually verified (Blender render, 3 views): a lying woolly rhino, full coat coverage, the long front horn and cheek hair intact, legs tucked with no clipping. Unverified in-game.",
   "dossier": "tools/dossiers/animals/coelodonta_antiquitatis.md"
  },
  "coelophysis_bauri": {
@@ -4971,9 +4971,9 @@
   "kind": "animal",
   "model": "DicerorhinusSumatrensis",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "shared sculpted rhino face (lidded socketed eyes, comma nostrils, pointed prehensile lip, jaw crease) replaces bead-eye head; shorter deeper head, deeper belly, encircling shoulder fold, rounded fringed ears, sparse shag; tris 16832->13137; mapHip 0.19->0.31. Eyes barely read from the front; calf form not modelled; unverified in-game",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "added restModel (DicerorhinusSumatrensisRest): inherits build_rhino()'s new REST branch from ceratotherium_simum.py this round (just the REST flag/name wiring on its own Rhino spec - build_rhino() already reads R.rest generically). coat_hair=True, so its sparse shag keeps the lower z_min fix too. Visually verified (Blender render, 3 views): a lying Sumatran rhino, small horns and ear fringe intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/dicerorhinus_sumatrensis.md"
  },
  "dickinsonia_costata": {
@@ -5078,10 +5078,10 @@
  "didelphis_marsupialis": {
   "kind": "animal",
   "model": "DidelphisMarsupialis",
-  "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "Rebuilt on nh_pal_quad: arched low body, conical pink-tipped snout, set black eyes in dusky rings, black cupped ears, creamy face with forehead stripe, grizzled coat, black legs, black-based naked tail; mapHip 0.30->0.26. sizeCm 70 includes tail (left). Unverified in-game.",
+  "verdict": "improved",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (DidelphisMarsupialisRest): extended the shared nh_pal_quad.py builder itself this round with an opt-in Spec.rest flag, rest_spec() (lowers shoulder/hip by one constant drop - torso()/head()/tail() all read off Layout(s), so they settle together automatically, unlike nh_rhino's fixed head0) and leg_rest() (the limb folded forward along the ground, reusing foot_shell() for the foot). This species' more() (cupped black ears) and overridden Painter (leg/face colouring) both read off L / s.shoulder, already rest-aware with no changes needed - the cleanest case in this batch. Visually verified (Blender render, 3 views): a lying opossum, tail trailing on the ground, black ears and pink nose in place. Unverified in-game.",
   "dossier": "tools/dossiers/animals/didelphis_marsupialis.md"
  },
  "didelphodon_vorax": {
@@ -5762,10 +5762,10 @@
  "elasmotherium_sibiricum": {
   "kind": "animal",
   "model": "ElasmotheriumSibiricum",
-  "verdict": "good",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "2 rounds: deep barrel per the skeletal outline (belly clearance/height 0.30->0.23), stouter legs (+15% radii), horn-root collar tightened; mapHip 0.30->0.24. LOD0 19048->19040. Horn angle still inferred. Unverified in-game.",
+  "verdict": "improved",
+  "rounds": 12,
+  "date": "2026-12-31",
+  "note": "added restModel (ElasmotheriumSibiricumRest): own sculpted-face build ported the same way as coelodonta_antiquitatis.py this round (rest_spec()/legs_rest()/tail(rest=True), cut_folds() skipped, coat() z_min lowered for REST). The forehead dome and horn stay tall even lying down (they are the torso's own shape, not leg height), which looks right for an animal with this big a hump. Visually verified (Blender render, 3 views): a lying giant rhino, dome/horn and shaggy coat intact, legs tucked with no clipping. Unverified in-game.",
   "dossier": "tools/dossiers/animals/elasmotherium_sibiricum.md"
  },
  "elatides": {
@@ -8220,9 +8220,9 @@
   "kind": "animal",
   "model": "HipparionMediterraneum",
   "verdict": "improved",
-  "rounds": 22,
-  "date": "2026-12-28",
-  "note": "re-audit 12-28: builder blob legs replaced by own lofted horse legs (knee .57/hock .68/fetlock .20 of chest floor, point of hock, sloping pastern, flared hoof, side toes behind fetlocks), deeper trunk girth .26->.29, thicker neck .20->.23, fuller tapered mane, wider jowls .21->.235; mapHip .42->.39; 12976->14536 tris. Left: eyes a bit bead-like. Unverified in-game",
+  "rounds": 23,
+  "date": "2026-12-31",
+  "note": "added restModel (HipparionMediterraneumRest): this script reimplements nh_neo_quad.build() itself (its own horse_front/horse_hind lofted legs via limb(), not the builder's), so it needed its own rest_spec(s)/Layout(rs) branch (see diprotodon_optatum.py for the mechanism). Tried feeding the lofted horse legs the lowered rest_spec chest/hip heights first: the muscle-mass ellipsoids, sized in absolute leg_r units against a near-zero leg_f/leg_h, overlapped into a clump, so REST falls back to the builder's own generic, already-folded leg_front_rest/leg_hind_rest instead (the lofted legs, hoof and side-toe detail stay for the walking model only); also fixed the tail, which hung from an absolute curve that would have put its tip through the ground once the croup dropped - now floor-clamped like nh_neo_quad's own tail_rest. Visually verified (Blender render, 3 views): a plausible lying horse, front legs folded forward, mane and tail settle correctly; side toes are absent in this pose (generic fallback foot lacks them) - acceptable since the feet are mostly tucked under the body. Unverified in-game.",
   "dossier": "tools/dossiers/animals/hipparion_mediterraneum.md"
  },
  "hippidion_principale": {
@@ -8787,9 +8787,9 @@
   "kind": "animal",
   "model": "IndohyusIndirae",
   "verdict": "improved",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "thicker level tail with lifted tip, deeper-set eyes, taller ears, fur detail; face still somewhat rat-like",
+  "rounds": 12,
+  "date": "2026-12-31",
+  "note": "added restModel (IndohyusIndiraeRest): plain nh_pal_quad.main(SPEC) with no extra/surface/more hooks, so just the new Spec.rest flag plus REST name wiring. Visually verified (Blender render, 3 views): a lying raoellid, long tail and set eyes settle with the lowered body. Unverified in-game.",
   "dossier": "tools/dossiers/animals/indohyus_indirae.md"
  },
  "iniopteryx_rushlaui": {
@@ -11055,9 +11055,9 @@
   "kind": "animal",
   "model": "MerychippusInsignis",
   "verdict": "improved",
-  "rounds": 16,
-  "date": "2026-12-28",
-  "note": "re-audit 12-28: builder blob legs -> lofted horse legs (shared from hipparion_mediterraneum.py: knee/hock/fetlock landmarks, point of hock, sloping pastern, flared hoof, side toes behind fetlocks), deeper chest .23->.25, neck .18->.21, wider jowls/masseters, tapered mane; mapHip .44->.42; 12976->14016 tris. Unverified in-game",
+  "rounds": 17,
+  "date": "2026-12-31",
+  "note": "added restModel (MerychippusInsignisRest): shares hipparion_mediterraneum.py's build() (calls hip.build(SPEC)), so it inherited that script's rest_spec/generic-fold-legs branch with no separate leg code; only needed its own tail floor-clamp fix (same absolute-curve clipping risk as hipparion) and the REST flag/name wiring. Visually verified (Blender render, 3 views): a lying horse matching hipparion's rest pose. Unverified in-game.",
   "dossier": "tools/dossiers/animals/merychippus_insignis.md"
  },
  "merycoidodon_culbertsoni": {
@@ -11154,9 +11154,9 @@
   "kind": "animal",
   "model": "MetamynodonPlanifrons",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "shared sculpted rhino face (high lidded eyes, nostrils, lip line, jaw crease) replaces bead-eye head; shorter deeper barrel, longer legs per mounts (belly 0.31 of height), short deep flat-browed head with wide cheeks; tris 18880->14571; mapHip 0.18->0.33. Neck join slightly pinched; canines not shown; unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "added restModel (MetamynodonPlanifronsRest): inherits build_rhino()'s new REST branch from ceratotherium_simum.py this round (REST flag/name wiring only; hornless, so no horn-placement concern). Visually verified (Blender render, 3 views): a lying amynodontid, flat-foreheaded head settled with the lowered body. Unverified in-game.",
   "dossier": "tools/dossiers/animals/metamynodon_planifrons.md"
  },
  "metasepia_pfefferi": {
@@ -14150,10 +14150,10 @@
  "plesiadapis_tricuspidens": {
   "kind": "animal",
   "model": "PlesiadapisTricuspidens",
-  "verdict": "good",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "b27: bushy tail carried level then curling up, arched back, incisors at the mouth (were on top of the nose), smaller eyes/nose pad, warmer coat",
+  "verdict": "improved",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "added restModel (PlesiadapisTricuspidensRest): plain nh_pal_quad.main(SPEC), so just the Spec.rest flag plus REST name wiring. Visually verified (Blender render, 3 views): a lying plesiadapiform, bushy tail and small nose horn-knob settle with the lowered body. Unverified in-game.",
   "dossier": "tools/dossiers/animals/plesiadapis_tricuspidens.md"
  },
  "plesiosaurus_dolichodeirus": {
@@ -15149,10 +15149,10 @@
  "purgatorius_unio": {
   "kind": "animal",
   "model": "Purgatorius",
-  "verdict": "good",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "b27: compact chubbier trunk, slightly longer legs, shorter rising tail, smaller eyes; no pale bib (builder limitation)",
+  "verdict": "improved",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "added restModel (PurgatoriusRest - note the model is \"Purgatorius\", not \"PurgatoriusUnio\"): plain nh_pal_quad.main(SPEC), so just the Spec.rest flag plus REST name wiring. Visually verified (Blender render, 3 views): a lying plesiadapiform, bushy tail and set eyes settle with the lowered body. Unverified in-game.",
   "dossier": "tools/dossiers/animals/purgatorius_unio.md"
  },
  "purple_sea_urchin": {
@@ -15519,9 +15519,9 @@
   "kind": "animal",
   "model": "RhinocerosUnicornis",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "shared sculpted rhino face (lidded eyes, nostrils, pointed lip, jaw crease, horn boss) replaces bead-eye head; shorter deeper body, bigger head, plate folds (shoulder, thigh, rump, neck), short stout curved horn; tris 20356->15642; mapHip 0.18->0.32. Tubercles only in normal map; calf not modelled; unverified in-game",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "added restModel (RhinocerosUnicornisRest): inherits build_rhino()'s new REST branch from ceratotherium_simum.py this round (REST flag/name wiring only). Its armour-plate folds (cut_folds) are skipped under REST like every other rhino-kit species this round - they are tuned to absolute z heights of the standing pose. Visually verified (Blender render, 3 views): a lying Indian rhino, horn and tubercled hide intact, legs tucked. Unverified in-game.",
   "dossier": "tools/dossiers/animals/rhinoceros_unicornis.md"
  },
  "rhinolophus_ferrumequinum": {
@@ -16554,9 +16554,9 @@
   "kind": "animal",
   "model": "Sinodelphys",
   "verdict": "improved",
-  "rounds": 8,
-  "date": "2026-12-28",
-  "note": "mouse-opossum face: bigger eyes, dark eye mask, larger pink-lined ears; tail off the ground; 13.3k->9.8k tris; mapHip 0.21. Left: eyes still smaller than Marmosa, no grasping hallux; no life restoration found",
+  "rounds": 9,
+  "date": "2026-12-31",
+  "note": "added restModel (SinodelphysRest - note the model is \"Sinodelphys\", not \"SinodelphysSzalayi\"): plain nh_pal_quad.main(SPEC), so just the Spec.rest flag plus REST name wiring. Its tail_angle (16, held up rather than drooping) still settles along the ground via tail()'s existing floor clamp once the hip is lowered - no separate fix needed. Visually verified (Blender render, 3 views): a lying early metatherian, curled tail reads fine. Unverified in-game.",
   "dossier": "tools/dossiers/animals/sinodelphys_szalayi.md"
  },
  "sinosauropteryx_prima": {
@@ -17516,10 +17516,10 @@
  "teleoceras_major": {
   "kind": "animal",
   "model": "TeleocerasMajor",
-  "verdict": "good",
-  "rounds": 15,
-  "date": "2026-12-28",
-  "note": "1 round re-audit vs Horsfall 1912, LA NHM mount, T. major skulls, white/black rhino photos: body/head/face match; muzzle narrowed slightly (no flared bill). LOD0 20026 (unchanged budget). Unverified in-game.",
+  "verdict": "improved",
+  "rounds": 16,
+  "date": "2026-12-31",
+  "note": "added restModel (TeleocerasMajorRest): first of this round's nh_rhino.py extension - that shared module gained an opt-in Rhino.rest flag, rest_spec() (lowers the body loft keyframes AND head0 by one constant drop so the neck/head - anchored on a fixed model-space point, not derived from the body - stays attached instead of floating at its old height), legs_rest() (the short pillar legs folded forward along the ground) and tail(..., rest=True) (floor-clamp). This script bypasses nh_rhino.build() with its own sculpted-face build (like diprotodon_optatum.py for nh_neo_quad), so it needed its own copy of that branch; cut_folds() is skipped for REST (its fold lines are tuned to absolute z heights of the standing pose). Teleoceras was already very low-slung, so REST barely lowers it further - a believable, modest change. Visually verified (Blender render, 3 views): a lying hippo-like rhino, legs tucked, no clipping. Unverified in-game.",
   "dossier": "tools/dossiers/animals/teleoceras_major.md"
  },
  "telonema_subtile": {

@@ -21,8 +21,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_rhino as r  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 RHINO = r.Rhino(
-    name="CoelodontaAntiquitatis",
+    name="CoelodontaAntiquitatisRest" if REST else "CoelodontaAntiquitatis",
+    rest=REST,
     # (y, belly z, back z, half-width): rounded rump, deep slung belly, the tall withers hump,
     # a short thick neck dropping to the low-carried head
     body=[(0.886, 0.73, 0.79, 0.057), (0.821, 0.58, 0.95, 0.249), (0.648, 0.51, 1.01, 0.351), (0.378, 0.48, 0.99, 0.397), (0.054, 0.46, 1.04, 0.408), (-0.238, 0.49, 1.15, 0.385), (-0.432, 0.53, 1.26, 0.351), (-0.605, 0.56, 1.21, 0.306), (-0.756, 0.58, 1.08, 0.272), (-0.886, 0.55, 0.96, 0.238), (-0.994, 0.53, 0.89, 0.215)],
@@ -349,25 +352,37 @@ def cheek_hair(bm, H):
 
 
 def build(R):
+    """--rest (R.rest): this script bypasses nh_rhino.build() entirely with its own sculpted-face
+    build, so it needed its own copy of the rest_spec(R)/legs_rest()/tail(rest=True) branch
+    nh_rhino.py added for the generic case (see teleoceras_major.py, which went first for the rhino
+    kit). cut_folds() is skipped for REST (its fold lines are tuned to absolute z heights of the
+    standing pose); the shaggy coat is kept (it is the species' main identity), but with a lower
+    z_min - rest_spec() drops the whole body onto short folded legs, and the standing z_min=0.12
+    would otherwise shave the now-low torso bald."""
     R._feet = []
     s = r.spec_of(R)
-    H = r.Frame(R, s)
+    RB = r.rest_spec(R) if R.rest else R
+    RB._feet = R._feet   # dataclasses.replace() only copies declared fields, not this ad-hoc list
+    H = r.Frame(RB, s)
     b = _nh.MeshBuilder()
     col = R.coat
     skin = R.muzzle or R.coat
-    b.add(r.body_loft(R), col)
-    r.legs(b, R, col, _nh.lerp(R.coat, R.dark, 0.4))
+    b.add(r.body_loft(RB), col)
+    if R.rest:
+        r.legs_rest(b, RB, col, _nh.lerp(R.coat, R.dark, 0.4))
+    else:
+        r.legs(b, RB, col, _nh.lerp(R.coat, R.dark, 0.4))
     # bare, paler-grey muzzle skin, blending softly into the coat
-    b.add(head_loft(R, H), lambda co, n: _nh.lerp(col, skin, _nh.smoothstep(0.66, 1.0, _hf(H, co)[0])))
-    r.tail(b, R, col)
+    b.add(head_loft(RB, H), lambda co, n: _nh.lerp(col, skin, _nh.smoothstep(0.66, 1.0, _hf(H, co)[0])))
+    r.tail(b, RB, col, rest=R.rest)
     fused = b.fuse(voxel=R.voxel, smooth=6, smooth_factor=0.5, max_tris=None)
     fused.normal_update()
-    grooves = r.cut_folds(fused, R, H)
-    face = sculpt_face(fused, R, H)
+    grooves = {} if R.rest else r.cut_folds(fused, RB, H)
+    face = sculpt_face(fused, RB, H)
     # the shaggy coat everywhere but the face (fading out over the head so the face stays crisp)
     keep = {v: (v.co.copy(), _nh.smoothstep(0.15, 0.62, _hf(H, v.co)[0])) for v in fused.verts
             if _hf(H, v.co)[0] > 0.0}
-    r.coat(fused, R)
+    r.coat(fused, RB, z_min=(0.02 if R.rest else 0.12))
     for v, (co0, w) in keep.items():
         v.co = v.co.lerp(co0, w)
     fused.normal_update()

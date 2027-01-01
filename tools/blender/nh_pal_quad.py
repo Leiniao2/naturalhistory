@@ -24,7 +24,7 @@ Species scripts may pass `extra(b, L)` (more shells before fusing) and
 
 import math
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import bmesh
 import bpy
@@ -133,6 +133,7 @@ class Spec:
     skin: float = 0.0            # wrinkly / hairless skin texture strength
     fur: float = 1.0             # fur noise strength
     biped: bool = False          # hops / runs on long hind legs, short forelimbs off the ground
+    rest: bool = False           # opt-in lying-down pose (<Model>Rest.fbx); default off keeps old output
     voxel: float = 0.016
     max_tris: int = 14000
     ground: tuple = (0.45, 0.45, 0.32)
@@ -296,6 +297,64 @@ def leg(b, L, x, front, stride):
                       [r * 0.95, r * (0.55 + s.shin * 0.4), r * s.shin * 0.95], sides=12), c)     # shank
         b.add(nh.tube([tuple(hock), tuple(foot + Vector((0, 0, s.foot_r)))], [r * s.shin * 0.85, r * s.shin * 0.8],
                       sides=10), c)
+    foot_shell(b, L, foot, front)
+
+
+# ------------------------------------------------------------ lying-down rest pose (generic)
+# Opt-in (Spec.rest), the nh_pal_quad equivalent of nh_neo_quad.rest_spec()/leg_front_rest()/
+# leg_hind_rest(): shoulder/hip (the top-of-back heights torso()/leg() build everything off, via
+# Layout.sh/hp - there is no separate "leg length" field here, unlike nh_neo_quad's leg_f/leg_h)
+# are lowered by a constant drop, and leg_rest() folds the limb forward along the (now close)
+# ground instead of straight down. tail() already clamps each point to a small floor whatever the
+# root height (see its "resting on the ground" comment), so it needs no REST-specific change.
+
+def rest_spec(s):
+    """A copy of s for the REST pose: shoulder/hip both lowered by a constant drop, so the belly
+    settles near the ground on folded legs. leg()'s front/hind attachment points sit at roughly
+    shoulder - 0.9*depth / hip - 0.7*depth above the ground (see leg()); dropping shoulder/hip
+    keeps that margin and lowers the torso, neck and head together (they all read off Layout(s),
+    which derives everything from shoulder/hip), the same idea as nh_neo_quad.rest_spec()."""
+    r_leg = max(s.fore_r, s.hind_r) * 1.35
+    clear_f = s.shoulder - s.depth * 0.9
+    clear_h = s.hip - s.depth * 0.7
+    drop = max(0.0, min(clear_f, clear_h) - r_leg)
+    return replace(s, shoulder=s.shoulder - drop, hip=s.hip - drop)
+
+
+def leg_rest(b, L, x, front):
+    """Folded forward, sphinx-style: the shoulder / haunch mass buried in the lowered body, the
+    limb reaching forward to a foot flat on the ground - reach as a fraction of the body length
+    (not of the now-tiny standing leg height), the same idea as nh_neo_quad.leg_front_rest() /
+    leg_hind_rest()."""
+    s, c = L.s, L.s.coat
+    if s.biped and front:   # short arms held under the chest (as leg()'s biped case): unaffected by REST
+        r = s.fore_r
+        sh = L.sh + Vector((x * 0.7, -s.depth * 0.3, -s.depth * 0.2))
+        el = sh + Vector((0, 0.02, -s.depth * 0.9))
+        wr = el + Vector((0, -s.depth * 0.6, -s.depth * 0.1))
+        b.add(nh.tube([tuple(sh), tuple(el), tuple(wr)], [r, r * 0.8, r * 0.6], sides=10), c)
+        b.add(nh.ellipsoid(tuple(wr + Vector((0, -r * 0.5, 0))), (r * 0.8, r * 1.1, r * 0.6)), c)
+        return
+    if front:
+        r = s.fore_r
+        top = L.sh + Vector((x * 0.75, -s.depth * 0.15, s.depth * 0.1))
+        reach = s.length * 0.22
+        elbow = top + Vector((0, -reach * 0.4, -s.depth * 0.35))
+        foot = Vector((x, top.y - reach, 0.0))
+        b.add(nh.ellipsoid(tuple(top), (r * 1.15, r * 2.0, r * 2.2)), c)                  # shoulder mass
+        b.add(nh.tube([tuple(top), tuple(elbow)], [r * 1.2, r * 0.95], sides=12), c)      # upper arm, folded down
+        b.add(nh.tube([tuple(elbow), tuple(elbow.lerp(foot, 0.5) + Vector((0, 0, r * 0.3))), tuple(foot)],
+                      [r * 0.9, r * 0.7, r * s.shin * 0.95], sides=12), c)                # forearm, forward
+    else:
+        r = s.hind_r
+        top = L.hp + Vector((x * 0.8, 0.0, s.depth * 0.15))
+        reach = s.length * 0.32
+        knee = top + Vector((0, -reach * 0.4, -s.depth * 0.55))
+        foot = Vector((x, top.y - reach, 0.0))
+        b.add(nh.ellipsoid(tuple(top + Vector((0, 0, -s.depth * 0.25))), (r * 1.3, r * 2.4, r * 2.6)), c)  # haunch
+        b.add(nh.tube([tuple(top), tuple(knee)], [r * 1.3, r * 1.0], sides=12), c)        # thigh, folded down
+        b.add(nh.tube([tuple(knee), tuple(knee.lerp(foot, 0.5) + Vector((0, 0, r * 0.25))), tuple(foot)],
+                      [r * 0.9, r * 0.65, r * s.shin * 0.9], sides=12), c)                # shank, tucked forward
     foot_shell(b, L, foot, front)
 
 
@@ -1023,14 +1082,27 @@ def details(mb, L, surf):
 
 
 def build(s, extra=None, more=None, surface=None):
-    L = Layout(s)
+    """--rest (s.rest): the belly settles near the ground on folded legs (rest_spec()/leg_rest(),
+    the nh_pal_quad equivalent of nh_neo_quad.rest_spec()/leg_front_rest()/leg_hind_rest()) - see
+    that module's rest_spec() docstring. torso()/head()/tail() all read off Layout(s) (built from
+    the lowered spec below), so they settle with the rest of the body automatically; a species'
+    own extra()/surface()/more() hook may still assume the walking pose's leg/tail positions, so
+    check each one before shipping its REST export (same caveat as nh_neo_quad species)."""
+    rs = rest_spec(s) if s.rest else s
+    L = Layout(rs)
     b = nh.MeshBuilder()
     torso(b, L)
-    w = s.width * 0.78
-    leg(b, L, -w, True, -s.stride)
-    leg(b, L, w, True, s.stride)
-    leg(b, L, -w * 1.05, False, s.stride)
-    leg(b, L, w * 1.05, False, -s.stride)
+    w = rs.width * 0.78
+    if rs.rest:
+        leg_rest(b, L, -w, True)
+        leg_rest(b, L, w, True)
+        leg_rest(b, L, -w * 1.05, False)
+        leg_rest(b, L, w * 1.05, False)
+    else:
+        leg(b, L, -w, True, -s.stride)
+        leg(b, L, w, True, s.stride)
+        leg(b, L, -w * 1.05, False, s.stride)
+        leg(b, L, w * 1.05, False, -s.stride)
     head(b, L)
     tail_pts = tail(b, L)
     if extra:

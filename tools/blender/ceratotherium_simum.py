@@ -34,8 +34,11 @@ import nh_model as _nh  # noqa: E402
 import nh_neo_quad as _q  # noqa: E402
 import nh_rhino as r  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 RHINO = r.Rhino(
-    name="CeratotheriumSimum",
+    name="CeratotheriumSimumRest" if REST else "CeratotheriumSimum",
+    rest=REST,
     # (y, belly z, back z, half-width): the nuchal hump over the neck (y -0.62) in front of the
     # withers, a long straight back, a deep barrel slung on short legs (belly ~0.3 of the height)
     body=[(0.95, 0.72, 0.82, 0.06), (0.88, 0.54, 1.04, 0.27), (0.70, 0.46, 1.12, 0.37),
@@ -355,29 +358,43 @@ def nails(mb, R):
 
 def build_rhino(R, F, extra=None):
     """nh_rhino body + legs + this file's head loft and sculpted face. F: a FACE-like dict.
-    extra(fused, R, F, H) runs on the full-resolution skin after the face (species sculpting)."""
+    extra(fused, R, F, H) runs on the full-resolution skin after the face (species sculpting).
+
+    --rest (R.rest): this build is shared by ceratotherium_simum.py, dicerorhinus_sumatrensis.py,
+    rhinoceros_unicornis.py and metamynodon_planifrons.py (each with their own RHINO/FACE), and
+    all of them bypass nh_rhino.build() with this sculpted-face build, so it needed its own copy
+    of the rest_spec(R)/legs_rest()/tail(rest=True) branch nh_rhino.py added for the generic case
+    (see teleoceras_major.py, which went first for the rhino kit) - extending it here in one place
+    gives all four species the REST pose. cut_folds() is skipped for REST (its fold lines are
+    tuned to absolute z heights of the standing pose); the coat_hair species (Sumatran rhino) keep
+    nh_rhino.coat() but with a lower z_min, for the same reason."""
     F = dict(FACE, **F)
     R._feet = []
     s = r.spec_of(R)
-    H = r.Frame(R, s)
+    RB = r.rest_spec(R) if R.rest else R
+    RB._feet = R._feet   # dataclasses.replace() only copies declared fields, not this ad-hoc list
+    H = r.Frame(RB, s)
     b = _nh.MeshBuilder()
     col = R.coat
     skin = R.muzzle or R.coat
-    b.add(r.body_loft(R), col)
-    r.legs(b, R, col, _nh.lerp(R.coat, R.dark, 0.4))
-    b.add(head_loft(R, F, H), lambda co, n: _nh.lerp(col, skin, _nh.smoothstep(0.66, 1.0, _hf(R, H, co)[0])))
-    r.tail(b, R, col)
+    b.add(r.body_loft(RB), col)
+    if R.rest:
+        r.legs_rest(b, RB, col, _nh.lerp(R.coat, R.dark, 0.4))
+    else:
+        r.legs(b, RB, col, _nh.lerp(R.coat, R.dark, 0.4))
+    b.add(head_loft(RB, F, H), lambda co, n: _nh.lerp(col, skin, _nh.smoothstep(0.66, 1.0, _hf(RB, H, co)[0])))
+    r.tail(b, RB, col, rest=R.rest)
     fused = b.fuse(voxel=R.voxel, smooth=6, smooth_factor=0.5, max_tris=None)
     fused.normal_update()
-    grooves = r.cut_folds(fused, R, H)
-    face = sculpt_face(fused, R, F, H)
+    grooves = {} if R.rest else r.cut_folds(fused, RB, H)
+    face = sculpt_face(fused, RB, F, H)
     tubercles(fused, F)
     if extra:
-        extra(fused, R, F, H)
+        extra(fused, RB, F, H)
     if F["coat_hair"]:
-        keep = {v: (v.co.copy(), _nh.smoothstep(0.15, 0.62, _hf(R, H, v.co)[0])) for v in fused.verts
-                if _hf(R, H, v.co)[0] > 0.0}
-        r.coat(fused, R)
+        keep = {v: (v.co.copy(), _nh.smoothstep(0.15, 0.62, _hf(RB, H, v.co)[0])) for v in fused.verts
+                if _hf(RB, H, v.co)[0] > 0.0}
+        r.coat(fused, RB, z_min=(0.02 if R.rest else 0.12))
         for v, (co0, w) in keep.items():
             v.co = v.co.lerp(co0, w)
         fused.normal_update()

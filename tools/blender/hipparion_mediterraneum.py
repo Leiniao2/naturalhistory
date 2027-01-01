@@ -27,6 +27,8 @@ import nh_neo_quad as q  # noqa: E402
 import bmesh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 DARK = (0.24, 0.17, 0.11)
 MANE = (0.13, 0.10, 0.07)
 
@@ -213,10 +215,22 @@ def extra(b, L):
     b.add(nh.tube([tuple(p) for p in pts], rad, sides=10, scale_xy=(0.42, 1.0)), MANE)
     # no forelock (wild equid): the upright mane runs on between the ears as a short brush
     b.add(nh.ellipsoid(head_pt(L, 0.04, 0.15), (0.034, 0.05, 0.035), rotation=head_rot(L)), MANE)
-    # full tail: short dock, then long hair falling to the hocks, broad from the side
+    # full tail: short dock, then long hair falling to the hocks, broad from the side. REST: the
+    # lowered croup (L.zh) leaves no room for the walking curve's absolute drop (-0.72 etc, tuned
+    # for the standing croup height) without the tip clipping through the ground, so it trails
+    # back along the ground instead, each point clamped to a small floor (after q.tail_rest()).
     root = Vector((0, L.yh + gy * 0.85, L.zh + gz * 0.45))
-    tp = [root, root + Vector((0, 0.10, -0.06)), root + Vector((0, 0.17, -0.25)), root + Vector((0, 0.19, -0.50)),
-          root + Vector((0, 0.17, -0.72))]
+    if s.rest:
+        floor = 0.03
+        tp = [root]
+        for seg in (Vector((0, 0.14, -0.05)), Vector((0, 0.16, -0.09)), Vector((0, 0.16, -0.04)),
+                    Vector((0, 0.14, -0.01))):
+            p = tp[-1] + seg
+            p.z = max(p.z, floor)
+            tp.append(p)
+    else:
+        tp = [root, root + Vector((0, 0.10, -0.06)), root + Vector((0, 0.17, -0.25)), root + Vector((0, 0.19, -0.50)),
+              root + Vector((0, 0.17, -0.72))]
     b.add(nh.tube([tuple(p) for p in tp], [0.04, 0.05, 0.062, 0.055, 0.025], sides=12, scale_xy=(0.7, 1.0)), MANE)
 
 
@@ -315,27 +329,43 @@ def horse_hind(b, L, x, foot_y):
 
 
 def build(s):
-    """nh_neo_quad.build with the horse legs above instead of the builder's legs."""
+    """nh_neo_quad.build with the horse legs above instead of the builder's legs.
+
+    --rest: this script bypasses nh_neo_quad.build() (its own horse_front/horse_hind lofted legs
+    instead of the builder's), so it needed its own rest_spec(s)/Layout(rs) branch (see
+    diprotodon_optatum.py for the mechanism). The lofted horse-leg loft (limb()) has no folded-leg
+    variant of its own, and squeezing it onto rest_spec's near-zero leg_f/leg_h collapsed the
+    muscle-mass ellipsoids into an overlapping clump, so for REST only the legs fall back to the
+    builder's own generic, already-folded leg_front_rest/leg_hind_rest (the lofted legs, side toes
+    and hoof detail stay for the walking model only); the rest of the body (torso, neck, head,
+    mane, tail) is all the species' own and reads off L, so it settles with the rest of the pose."""
     s._claws.clear()
     FEET.clear()
-    L = q.Layout(s)
+    rs = q.rest_spec(s) if s.rest else s
+    L = q.Layout(rs)
     b = nh.MeshBuilder()
     q.torso(b, L)
-    gy = s.girth[0]
-    horse_front(b, L, -gy * 0.60, L.ys - s.stride)
-    horse_front(b, L, gy * 0.60, L.ys + s.stride * 0.8)
-    horse_hind(b, L, -gy * 0.62, L.yh + s.stride * 0.5)
-    horse_hind(b, L, gy * 0.62, L.yh - s.stride * 0.7)
+    gy = rs.girth[0]
+    if rs.rest:
+        q.leg_front_rest(b, L, -gy * 0.62)
+        q.leg_front_rest(b, L, gy * 0.62)
+        q.leg_hind_rest(b, L, -gy * 0.62)
+        q.leg_hind_rest(b, L, gy * 0.62)
+    else:
+        horse_front(b, L, -gy * 0.60, L.ys - s.stride)
+        horse_front(b, L, gy * 0.60, L.ys + s.stride * 0.8)
+        horse_hind(b, L, -gy * 0.62, L.yh + s.stride * 0.5)
+        horse_hind(b, L, gy * 0.62, L.yh - s.stride * 0.7)
     q.neck_head(b, L)
-    q.tail(b, L)
-    s.extra(b, L)
-    fused = b.fuse(voxel=s.voxel * q.DETAIL, smooth=q.SMOOTH, smooth_factor=0.6, max_tris=int(s.max_tris * q.TRIS))
+    (q.tail_rest if rs.rest else q.tail)(b, L)   # no-op either way (tail_len=0.0; the tail is in extra())
+    rs.extra(b, L)
+    fused = b.fuse(voxel=rs.voxel * q.DETAIL, smooth=q.SMOOTH, smooth_factor=0.6, max_tris=int(rs.max_tris * q.TRIS))
     fused.normal_update()
     col = fused.loops.layers.color.get("Col")
     for f in fused.faces:
         for lp in f.loops:
             cc = lp[col]
-            nc = q.shade(s, lp.vert.co, lp.vert.normal, (cc[0], cc[1], cc[2]))
+            nc = q.shade(rs, lp.vert.co, lp.vert.normal, (cc[0], cc[1], cc[2]))
             lp[col] = (nc[0], nc[1], nc[2], 1.0)
     surf = q.Surface(fused)
     belly, _n = surf.hit((0, 0.0, 0.0), (0, 0, 1))
@@ -359,7 +389,8 @@ def side_toes(mb, L, surf):
 
 
 SPEC = q.Spec(
-    name="HipparionMediterraneum",
+    name="HipparionMediterraneumRest" if REST else "HipparionMediterraneum",
+    rest=REST,
     leg_f=0.66, leg_h=0.68, length=0.90, girth=(0.24, 0.29), belly=1.12,
     leg_r=(0.066, 0.070), leg_taper=0.42, foot="hoof", foot_r=1.15, stride=0.15,
     neck_len=0.58, neck_angle=47, neck_r=(0.23, 0.145),
