@@ -19,10 +19,22 @@ The trunk, legs, neck/head and tail are this script's own, swapped into
 nh_neo_quad for this process only (the shared builder is unchanged); eyes,
 colouring and export are the builder's. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/camelops_hesternus.py -- [--render out.png]
+--rest: the lying-down pose (CamelopsHesternusRest.fbx, species.json restModel). Real camels
+rest sternally: all four legs fold under the body until the chest settles onto the permanent
+sternal callus (already modelled in trunk(), below - every standing camel has one) just clear of
+the ground, with the neck still held up. The torso and S-neck here are this script's own lofts
+(TRUNK/NECK, absolute metres, not read off Spec.leg_f/leg_h), so unlike a species built straight
+from nh_neo_quad's generic torso/neck, REST needed its own lowered copy of both tables
+(TRUNK_REST/NECK_REST, shifted down by REST_DROP) - the same kind of hand-port as
+diprotodon_optatum.py/hipparion_mediterraneum.py. The long-cannon legs have no sphinx-fold of
+their own worth building, so REST falls back to nh_neo_quad's generic leg_front_rest/leg_hind_rest
+(as hipparion_mediterraneum.py's lofted horse legs do), registered against the torso via
+rest_spec()'s own default leg_f/leg_h drop.
 
-Output: Assets/Resources/Models/Species/CamelopsHesternus.fbx
+Usage:
+  blender --background --python tools/blender/camelops_hesternus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/CamelopsHesternus.fbx (--rest: ...Rest.fbx)
 """
 
 import math
@@ -36,12 +48,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 # ---------------------------------------------------------------- trunk
 # (y, z top, z bottom, half width); shoulder joint at y = -0.8, hip joint at y = +0.8. Measured on the
 # Page Museum / La Brea skeleton proportions and dromedary side photos scaled up 1.15 (legs 1.2):
 # withers 2.2 m over the shoulder blades, rump ~1.95 m, chest floor 1.25 m behind the elbows, flank
 # tucked up to ~1.45 m in front of the stifle; trunk (breast to buttock) ~2.0 m.
-TRUNK = [
+TRUNK_STAND = [
     (-0.98, 1.84, 1.58, 0.10),
     (-0.92, 1.99, 1.42, 0.19),
     (-0.80, 2.13, 1.30, 0.245),
@@ -55,6 +69,13 @@ TRUNK = [
     (0.86, 1.86, 1.56, 0.16),
     (0.93, 1.76, 1.63, 0.08),
 ]
+# REST: lowers the chest floor (TRUNK_STAND's 1.20 m low point) to ~0.10 m, close to the ground -
+# close to where the sternal callus (added in trunk(), below) already sits relative to the belly,
+# and (with leg_r below corrected to the walking leg's own real thickness) close to rest_spec()'s
+# own default front-leg drop, so the generic folded front legs register against the lowered chest
+# without a separate override.
+REST_DROP = 1.10
+TRUNK_REST = [(y, zt - REST_DROP, zb - REST_DROP, hw) for y, zt, zb, hw in TRUNK_STAND]
 
 
 def loft(rows, sides, frame):
@@ -75,6 +96,7 @@ def loft(rows, sides, frame):
 
 def trunk(b, L):
     c = q.colour_of(L.s, q.COAT)
+    drop = REST_DROP if L.s.rest else 0.0
 
     def ring(row, a):
         y, zt, zb, hw = row
@@ -83,9 +105,10 @@ def trunk(b, L):
         # egg: narrow along the spine (the tall withers spines), fullest just below the middle
         w = hw * (1.0 - 0.30 * max(0.0, sa) ** 1.6 + 0.03 * max(0.0, -sa))
         return Vector((ca * w, y, zc + sa * hh))
-    b.add(loft(TRUNK, 28, ring), c)
-    # sternal callus: the leathery pad under the breast the camel kneels on
-    b.add(nh.ellipsoid((0, -0.70, 1.26), (0.10, 0.16, 0.06)), q.colour_of(L.s, q.LEG))
+    b.add(loft(TRUNK_REST if L.s.rest else TRUNK_STAND, 28, ring), c)
+    # sternal callus: the leathery pad under the breast the camel kneels on (REST: touching the
+    # ground it kneels on)
+    b.add(nh.ellipsoid((0, -0.70, 1.26 - drop), (0.10, 0.16, 0.06)), q.colour_of(L.s, q.LEG))
 
 
 # ---------------------------------------------------------------- legs
@@ -147,8 +170,11 @@ def hind_leg(b, L, x, stride):
 # ---------------------------------------------------------------- neck and head
 # Neck centre line and radii (vertical half-depth; width = 0.72 of it): from a deep base low on the
 # breast it runs forward and a little down, then turns up to the head - the camel's U-shaped neck.
-NECK = [((0, -0.62, 1.78), 0.24), ((0, -0.84, 1.84), 0.29), ((0, -1.06, 1.80), 0.215), ((0, -1.32, 1.82), 0.165), ((0, -1.54, 1.97), 0.135),
+NECK_STAND = [((0, -0.62, 1.78), 0.24), ((0, -0.84, 1.84), 0.29), ((0, -1.06, 1.80), 0.215), ((0, -1.32, 1.82), 0.165), ((0, -1.54, 1.97), 0.135),
         ((0, -1.69, 2.22), 0.118), ((0, -1.76, 2.44), 0.11)]
+# REST: same drop as the trunk, so the neck base stays planted on the (lowered) chest; the camel
+# still carries its head up (kneeling camels stay alert), ending near 1.4 m instead of 2.4 m.
+NECK_REST = [((x, y, z - REST_DROP), r) for (x, y, z), r in NECK_STAND]
 HEAD_LEN = 0.56
 HEAD_PITCH = 14.0
 
@@ -181,9 +207,10 @@ class Layout(q.Layout):
 
     def __init__(self, s):
         super().__init__(s)
-        self.neck0 = Vector(NECK[0][0])
-        self.head0 = Vector(NECK[-1][0])
-        self.neck_dir = (Vector(NECK[-1][0]) - Vector(NECK[-2][0])).normalized()
+        neck = NECK_REST if s.rest else NECK_STAND
+        self.neck0 = Vector(neck[0][0])
+        self.head0 = Vector(neck[-1][0])
+        self.neck_dir = (Vector(neck[-1][0]) - Vector(neck[-2][0])).normalized()
         p = math.radians(HEAD_PITCH)
         self.F = Vector((0, -math.cos(p), -math.sin(p)))
         self.U = Vector((0, -math.sin(p), math.cos(p)))
@@ -207,13 +234,17 @@ def head_mesh(L):
 
 
 def neck_head(b, L):
+    global _L
+    _L = L   # REST: face_colour() below reads the *current* build's Layout, not a stale module-load one
     s = L.s
     c = q.colour_of(s, q.COAT)
     HL = HEAD_LEN
-    pts = [p for p, _r in NECK]
-    b.add(nh.tube(pts, [r for _p, r in NECK], sides=18, scale_xy=(0.72, 1.0)), c)
+    drop = REST_DROP if s.rest else 0.0
+    neck = NECK_REST if s.rest else NECK_STAND
+    pts = [p for p, _r in neck]
+    b.add(nh.tube(pts, [r for _p, r in neck], sides=18, scale_xy=(0.72, 1.0)), c)
     # throat: the windpipe line slightly convex under the neck, and the deep neck root on the breast
-    b.add(nh.ellipsoid((0, -0.92, 1.72), (0.21, 0.22, 0.29)), c)
+    b.add(nh.ellipsoid((0, -0.92, 1.72 - drop), (0.21, 0.22, 0.29)), c)
     b.add(head_mesh(L), c)
     for sx in (-1, 1):
         # orbit bulging out of the skull side under a heavy bony supraorbital rim (camels' hooded eyes)
@@ -260,7 +291,10 @@ def face_details(mb, L, surf):
 
 
 def tail(b, L):
-    """Thin camel tail hanging close against the buttocks, a dark hair brush at the end."""
+    """Thin camel tail hanging close against the buttocks, a dark hair brush at the end.
+    (Walking pose only: nh_neo_quad.build() calls its own generic tail_rest() for REST, since
+    this script never overrides it - the generic one already trails correctly off this script's
+    own, already-lowered Layout.)"""
     s = L.s
     pts = [(0, 0.90, 1.80), (0, 0.96, 1.66), (0, 0.98, 1.48), (0, 0.97, 1.30)]
     b.add(nh.tube(pts, [0.045, 0.035, 0.026, 0.02], sides=10), q.colour_of(s, q.COAT))
@@ -269,7 +303,8 @@ def tail(b, L):
 
 def extra(b, L):
     """Withers: the tall thoracic spines make a rounded ridge over the shoulders."""
-    b.add(nh.ellipsoid((0, -0.56, 2.13), (0.13, 0.30, 0.10)), q.colour_of(L.s, q.COAT))
+    drop = REST_DROP if L.s.rest else 0.0
+    b.add(nh.ellipsoid((0, -0.56, 2.13 - drop), (0.13, 0.30, 0.10)), q.colour_of(L.s, q.COAT))
 
 
 _L = None
@@ -291,8 +326,11 @@ def face_colour(co, n, c, s):
 
 
 SPEC = q.Spec(
-    name="CamelopsHesternus",
+    name="CamelopsHesternusRest" if REST else "CamelopsHesternus",
+    rest=REST,
     leg_f=1.25, leg_h=1.45, length=1.46, girth=(0.33, 0.46),
+    leg_r=(0.13, 0.12),   # the walking leg's own real thickness (front_leg/hind_leg ignore Spec.leg_r;
+    #                       this is read only by the generic REST fallback legs and rest_spec()'s drop)
     stride=0.22,
     neck_len=1.0, neck_angle=40, neck_r=(0.2, 0.11),
     head_len=HEAD_LEN, head_r=(0.105, 0.13), snout_r=(0.055, 0.08), head_pitch=HEAD_PITCH, jaw=1.2,

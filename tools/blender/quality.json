@@ -3029,6 +3029,10 @@
       "detail": "fur",
       "mapSize": 1024
     },
+    "CamelopsHesternusRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
     "DinohippusMexicanus": {
       "detail": "fur",
       "mapSize": 1024
@@ -3184,7 +3188,13 @@
     "HydropotesInermis": {
       "detail": "fur"
     },
+    "HydropotesInermisRest": {
+      "detail": "fur"
+    },
     "HydropotesInermisFemale": {
+      "detail": "fur"
+    },
+    "HydropotesInermisFemaleRest": {
       "detail": "fur"
     },
     "OxydactylusLongipes": {
@@ -3346,7 +3356,14 @@
       "detail": "skin",
       "mapSize": 1024
     },
+    "TapirusIndicusRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
     "TapirusPolkensis": {
+      "detail": "skin"
+    },
+    "TapirusPolkensisRest": {
       "detail": "skin"
     },
     "RhinocerosUnicornis": {

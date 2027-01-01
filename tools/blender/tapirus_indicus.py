@@ -20,10 +20,21 @@ The trunk, legs, neck/head and tail are this script's own, swapped into nh_neo_q
 only (the shared builder is unchanged); eyes and export are the builder's. tapirus_polkensis.py
 builds on this script (Kit). Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/tapirus_indicus.py -- [--render out.png]
+--rest: the lying-down pose (TapirusIndicusRest.fbx, species.json restModel). The trunk, neck and
+head are lofted from Kit's own absolute-metre tables (TRUNK/NECK/HEAD_BASE), not read off
+Spec.leg_f/leg_h, so REST needed its own lowered copy of them (Kit.trunk_rows()/neck_rows()/
+head_base(), all sharing one Kit.REST_DROP, in raw pre-scale units so tapirus_polkensis.py's scaled
+PolKit gets a proportional drop for free) - the same kind of hand-port as diprotodon_optatum.py /
+hipparion_mediterraneum.py. The short, straight legs have no sphinx-fold of their own worth
+building, so REST falls back to nh_neo_quad's generic leg_front_rest/leg_hind_rest (as
+hipparion_mediterraneum.py does for its horse legs); the saddle() coat pattern's border heights
+(measured standing) are compensated back by Kit.REST_DROP so the black/white boundary lands in the
+same place on the body.
 
-Output: Assets/Resources/Models/Species/TapirusIndicus.fbx
+Usage:
+  blender --background --python tools/blender/tapirus_indicus.py -- [--rest] [--render out.png]
+
+Output: Assets/Resources/Models/Species/TapirusIndicus.fbx (--rest: ...Rest.fbx)
 """
 
 import math
@@ -36,6 +47,8 @@ from mathutils import Matrix, Vector, noise
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
+
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
 
 WHITE = (0.80, 0.795, 0.77)
 BLACK = (0.075, 0.072, 0.072)
@@ -130,11 +143,32 @@ class Kit:
     LEG_X = 0.165
     TAIL = [(0, 0.785, 0.80), (0, 0.825, 0.74), (0, 0.835, 0.68)]
 
+    # REST: lowers the belly (TRUNK's ~0.395 m low point, near the loin) to ~0.145 m, just clear of
+    # the ground - close to rest_spec()'s own default front-leg drop once Spec.leg_r below is given
+    # the walking leg's real thickness. In raw (pre-scale) Kit units, so tapirus_polkensis.py's
+    # PolKit(0.75) gets the same *proportional* drop for free through trunk_rows()/neck_rows()/
+    # head_base() below (the final "* self.k" they all go through scales it down to size with
+    # everything else).
+    REST_DROP = 0.25
+
     def __init__(self, scale=1.0):
         self.k = scale
 
     def v(self, *p):
         return Vector(p) * self.k
+
+    def _dropped(self, rows):
+        return [(y, zt - self.REST_DROP, zb - self.REST_DROP, hw) for y, zt, zb, hw in rows]
+
+    def trunk_rows(self, rest):
+        return self._dropped(self.TRUNK) if rest else self.TRUNK
+
+    def neck_rows(self, rest):
+        return self._dropped(self.NECK) if rest else self.NECK
+
+    def head_base(self, rest):
+        x, y, z = self.HEAD_BASE
+        return (x, y, z - self.REST_DROP) if rest else (x, y, z)
 
 
 K = Kit()
@@ -144,6 +178,8 @@ K = Kit()
 
 def trunk(b, L):
     k = K.k
+    rest = L.s.rest
+    drop = K.REST_DROP if rest else 0.0
 
     def ring(row, a):
         y, zt, zb, hw = row
@@ -152,11 +188,11 @@ def trunk(b, L):
         # a round barrel: full sides, the back broad and rounded, the belly a little narrower
         w = hw * (1.0 - 0.16 * max(0.0, sa) ** 2.2 - 0.10 * max(0.0, -sa) ** 2)
         return Vector((ca * w, y, zc + sa * hh)) * k
-    b.add(loft(K.TRUNK, 32, ring), BLACK)
+    b.add(loft(K.trunk_rows(rest), 32, ring), BLACK)
     # shoulder blades and the triceps mass behind the elbow, rounded haunches over the hind legs
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(tuple(K.v(sx * 0.10, -0.20, 0.64)), tuple(x * k for x in (0.13, 0.19, 0.22))), BLACK)
-        b.add(nh.ellipsoid(tuple(K.v(sx * 0.16, 0.58, 0.66)), tuple(x * k for x in (0.12, 0.20, 0.25))), BLACK)
+        b.add(nh.ellipsoid(tuple(K.v(sx * 0.10, -0.20, 0.64 - drop)), tuple(x * k for x in (0.13, 0.19, 0.22))), BLACK)
+        b.add(nh.ellipsoid(tuple(K.v(sx * 0.16, 0.58, 0.66 - drop)), tuple(x * k for x in (0.12, 0.20, 0.25))), BLACK)
 
 
 # ---------------------------------------------------------------- legs and feet
@@ -213,7 +249,7 @@ class Layout(q.Layout):
         p = math.radians(K.HEAD_PITCH)
         self.F = Vector((0, -math.cos(p), -math.sin(p)))
         self.U = Vector((0, -math.sin(p), math.cos(p)))
-        self.hb = Vector(K.HEAD_BASE) * K.k
+        self.hb = Vector(K.head_base(s.rest)) * K.k
         self.neck_dir = Vector((0, -0.6, -0.8))
 
 
@@ -251,7 +287,7 @@ def neck_head(b, L):
         sa, ca = math.sin(a), math.cos(a)
         w = hw * (1.0 - 0.38 * max(0.0, sa) ** 1.6)   # the crest: narrow, rounded top of the neck
         return Vector((ca * w, y, zc + sa * hh)) * k
-    b.add(loft(K.NECK, 28, ring), BLACK)
+    b.add(loft(K.neck_rows(L.s.rest), 28, ring), BLACK)
     b.add(head_mesh(L), BLACK)
     HL = K.HEAD_LEN * k
     for sx in (-1, 1):
@@ -337,7 +373,11 @@ def tail(b, L):
 def saddle(co, n, c, s):
     """Black with the white-grey saddle; the borders are soft over ~2 cm and slightly ragged."""
     k = K.k
-    y, z = co[1] / k, co[2] / k
+    y, z_ground = co[1] / k, co[2] / k
+    # the saddle boundary heights below were measured standing; evaluate them against the
+    # standing-equivalent height, but keep the hoof check (just below) ground-relative - REST's
+    # generic fallback feet still touch z = 0 like the walking hooves do
+    z = z_ground + K.REST_DROP if s.rest else z_ground
     jag = 0.012 * noise.noise(Vector(co) * (14.0 / k))
     yf = -0.063 + (0.93 - z) / 0.53 * 0.115 + jag              # front border, slanting back to the belly
     zr = 0.38 + 0.11 * nh.smoothstep(0.24, 0.40, y) + max(0.0, y - 0.45) / 0.33 * 0.13 + jag          # rear-lower border: stifle up to the tail root
@@ -346,7 +386,7 @@ def saddle(co, n, c, s):
         wk *= nh.smoothstep(0.83, 0.80, y)
     base = nh.lerp(BLACK, WHITE, wk)
     hoof = max(0.0, min(1.0, (nh.luminance(c) - 0.09) / (nh.luminance(HOOF) - 0.09)))   # keep the hooves
-    if hoof > 0 and z < 0.06:
+    if hoof > 0 and z_ground < 0.06:
         return nh.lerp(base, HOOF, hoof)
     # a faint grey dusting on the saddle's back and a sheen on the black
     grey = 0.10 * nh.smoothstep(0.3, 0.9, n[2]) * wk + 0.05 * max(0.0, noise.noise(Vector(co) * (9.0 / k)))
@@ -354,8 +394,12 @@ def saddle(co, n, c, s):
 
 
 SPEC = q.Spec(
-    name="TapirusIndicus",
+    name="TapirusIndicusRest" if REST else "TapirusIndicus",
+    rest=REST,
     leg_f=0.44, leg_h=0.42, length=0.80, girth=(0.30, 0.28),
+    leg_r=(0.11, 0.13),   # the walking leg's own real thickness (front_leg/hind_leg ignore
+    #                       Spec.leg_r; this is read only by the generic REST fallback legs and
+    #                       rest_spec()'s drop)
     stride=0.10,
     head_len=Kit.HEAD_LEN, head_r=(0.09, 0.11), snout_r=(0.04, 0.04), head_pitch=Kit.HEAD_PITCH,
     eye_t=Kit.EYE_T, eye_u=Kit.EYE_U / (0.11 / Kit.HEAD_LEN), eye_r=0.0095, ears="none",

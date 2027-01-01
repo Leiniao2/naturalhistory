@@ -2829,9 +2829,9 @@
   "kind": "animal",
   "model": "CamelopsHesternus",
   "verdict": "good",
-  "rounds": 7,
-  "date": "2026-12-28",
-  "note": "Rebuilt on its own camel trunk/legs/U-neck/head: withers 2.2 m sloping to 1.94 m rump, chest floor 1.25 m, trunk 1.9 m, deep belly, free elbows/stifles, 2-toe pads with nails, sternal callus; dromedary-type head with arched nasals, eye at 0.38 head length, split overhanging upper lip, pendulous lower lip, nostril folds, small round ears. sizeCm 220->340 (longest side). Hump not shown (unknown). Unverified in-game.",
+  "rounds": 8,
+  "date": "2026-12-31",
+  "note": "Rebuilt on its own camel trunk/legs/U-neck/head: withers 2.2 m sloping to 1.94 m rump, chest floor 1.25 m, trunk 1.9 m, deep belly, free elbows/stifles, 2-toe pads with nails, sternal callus; dromedary-type head with arched nasals, eye at 0.38 head length, split overhanging upper lip, pendulous lower lip, nostril folds, small round ears. sizeCm 220->340 (longest side). Hump not shown (unknown). Unverified in-game. Added restModel (CamelopsHesternusRest): the trunk and U-neck are this script's own absolute-metre lofts (TRUNK/NECK), not read off Spec.leg_f/leg_h, so the generic rest=True flag alone would not have lowered them - hand-ported TRUNK_REST/NECK_REST (and the withers/throat extras), both shifted down by one REST_DROP (1.10 m) so the chest settles onto the existing sternal callus just clear of the ground, the U-neck still carrying the head up alert (kneeling camels rarely lower the head). Also fixed a latent bug: pattern()'s face_colour() read a module-load-time Layout global (_L) instead of the current build's, which would have painted REST's face markings using the standing head position - now refreshed from the current L each build (set in neck_head()). The long-cannon legs have no sphinx-fold of their own worth building, so REST falls back to nh_neo_quad's generic leg_front_rest/leg_hind_rest (as hipparion_mediterraneum.py does for its horse legs); gave Spec.leg_r the walking leg's real thickness (0.13, 0.12) instead of the unused default (0.07, 0.08) so the fallback legs and rest_spec()'s own drop register believably against the hand-lowered torso. Visually verified (Blender render, 4 views): a plausible kneeling/resting camel, legs tucked fore-and-aft, sternal callus grounded, head up. Unverified in-game.",
   "dossier": "tools/dossiers/animals/camelops_hesternus.md"
  },
  "cameroceras": {
@@ -8526,9 +8526,9 @@
   "kind": "animal",
   "model": "HydropotesInermis",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "Rebuilt: lofted deep trunk rising to haunches (rump/withers 1.14), long hind legs, hooves+dewclaws, thick neck 55deg, lofted short deer head (eye-nose ~0.48 HL), black nose, preorbital line, pale lips/chin, big round white-lined ears 0.49 HL, buck tusks 6.8 cm; new doe femaleModel without tusks; mapHip 0.54->0.37; 8.8k->10.3k tris. Missing: spotted fawn form. Unverified in-game.",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "Rebuilt: lofted deep trunk rising to haunches (rump/withers 1.14), long hind legs, hooves+dewclaws, thick neck 55deg, lofted short deer head (eye-nose ~0.48 HL), black nose, preorbital line, pale lips/chin, big round white-lined ears 0.49 HL, buck tusks 6.8 cm; new doe femaleModel without tusks; mapHip 0.54->0.37; 8.8k->10.3k tris. Missing: spotted fawn form. Unverified in-game. Added restModel/femaleRestModel (HydropotesInermisRest/HydropotesInermisFemaleRest): the trunk (TRUNK) and Layout's neck root are this script's own absolute-metre values, not read off Spec.leg_f/leg_h, so hand-ported TRUNK_REST and a dropped neck0, both shifted by one REST_DROP (0.21 m) so the belly settles near the ground. Also fixed a latent bug: pattern()'s colours() read a module-load-time Layout global (_L) instead of the current build's - now refreshed from the current L each build (set in neck_head()); and compensated its two world-z thresholds (dark lower leg / cream throat) by REST_DROP so they still mark the same features once the body is lowered, instead of mistakenly painting the now-low belly as \"leg\". The short, thin legs have no sphinx-fold of their own worth building, so REST falls back to nh_neo_quad's generic leg_front_rest/leg_hind_rest, given Spec.leg_r the walking leg's own thin radius (0.04, 0.05) instead of the unused, far-too-thick default (0.07, 0.08). Cosmetic cost: the generic fallback leg's lower segment no longer gets the dark \"sock\" tint in this pose, and the tiny tail (walking-only; generic tail_rest is a no-op here since tail_len=0) is not carried over - both already near-invisible. Visually verified (Blender render, 3 views, both sexes): a plausible bedded-down small deer, ears and (buck only) tusks correctly placed, cream throat/belly patch intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/hydropotes_inermis.md"
  },
  "hyenia": {
@@ -17418,18 +17418,18 @@
   "kind": "animal",
   "model": "TapirusIndicus",
   "verdict": "good",
-  "rounds": 9,
-  "date": "2026-12-28",
-  "note": "Rebuilt species-local: lofted trunk with high rump (withers 0.88, rump 1.0 m, belly 0.40), deep crested neck, deep tapir head (depth 0.55 HL) with drooping folded proboscis and short lower lip, cupped white-rimmed oval ears set wide, thick legs, 4/3 pale hooves, saddle with slanted front/rising rear border; mapHip 0.5->0.4. 17.3k->20.8k tris. Unverified in-game.",
+  "rounds": 10,
+  "date": "2026-12-31",
+  "note": "Rebuilt species-local: lofted trunk with high rump (withers 0.88, rump 1.0 m, belly 0.40), deep crested neck, deep tapir head (depth 0.55 HL) with drooping folded proboscis and short lower lip, cupped white-rimmed oval ears set wide, thick legs, 4/3 pale hooves, saddle with slanted front/rising rear border; mapHip 0.5->0.4. 17.3k->20.8k tris. Unverified in-game. Added restModel (TapirusIndicusRest): the trunk/neck/head-base are lofted from Kit's own absolute-metre tables, not read off Spec.leg_f/leg_h, so added Kit.trunk_rows()/neck_rows()/head_base() and one Kit.REST_DROP (0.25 m, raw pre-scale units) that tapirus_polkensis.py's PolKit(0.75) inherits and gets scaled for free; the saddle() coat pattern's border heights (measured standing) are compensated back by REST_DROP, keeping the hoof-colour check ground-relative so it still only catches the feet. The short, straight legs have no sphinx-fold of their own worth building, so REST falls back to nh_neo_quad's generic leg_front_rest/leg_hind_rest, given Spec.leg_r the walking leg's real thickness (0.11, 0.13) instead of the unused default. Visually verified (Blender render, 3 views): a convincing lying/foraging tapir, the black/white saddle boundary lands correctly on the lowered body, ears and proboscis intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/tapirus_indicus.md"
  },
  "tapirus_polkensis": {
   "kind": "animal",
   "model": "TapirusPolkensis",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "Rebuilt on tapirus_indicus kit at 0.75 scale (125 kg): high-rumped barrel trunk, deep head with drooping proboscis and short lower lip, cupped white-rimmed ears, 4/3 hooves, low neck mane, plain grey-brown coat (inferred) with pale cheeks/throat; mapHip 0.52->0.41. 11.0k->16.1k tris. Colour inferred. Unverified in-game.",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "Rebuilt on tapirus_indicus kit at 0.75 scale (125 kg): high-rumped barrel trunk, deep head with drooping proboscis and short lower lip, cupped white-rimmed ears, 4/3 hooves, low neck mane, plain grey-brown coat (inferred) with pale cheeks/throat; mapHip 0.52->0.41. 11.0k->16.1k tris. Colour inferred. Unverified in-game. Added restModel (TapirusPolkensisRest), riding entirely on tapirus_indicus.py's REST mechanism (ti.install() swaps in REST-aware trunk/neck_head/Layout; PolKit inherits Kit.REST_DROP/trunk_rows()/neck_rows()/head_base() and its own reshaped TRUNK/NECK tables get dropped the same way); this script only needed its own coat() pattern and mane() made REST-aware the same way (z-threshold compensation, dropped mane control points), plus Spec.leg_r scaled by SCALE for the generic fallback legs. Visually verified (Blender render, 3 views): consistent with tapirus_indicus's REST pose at the smaller scale, mane and coat shading intact. Unverified in-game.",
   "dossier": "tools/dossiers/animals/tapirus_polkensis.md"
  },
  "taraxacum_officinale": {

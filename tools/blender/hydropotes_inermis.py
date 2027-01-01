@@ -16,10 +16,26 @@ RVC skeleton).
 Everything species-specific is built here and swapped into nh_neo_quad for this process only.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/hydropotes_inermis.py -- [--female] [--render out.png]
+--rest: the lying-down pose (HydropotesInermisRest.fbx / ...FemaleRest.fbx, species.json
+restModel/femaleRestModel). The trunk and neck root are this script's own absolute-metre values
+(TRUNK, Layout's neck0), not read off Spec.leg_f/leg_h, so REST needed its own lowered copy of
+both (TRUNK_REST, Layout's dropped neck0), both shifted by one REST_DROP - the same kind of
+hand-port as diprotodon_optatum.py/hipparion_mediterraneum.py. The short, thin legs have no
+sphinx-fold of their own worth building, so REST falls back to nh_neo_quad's generic
+leg_front_rest/leg_hind_rest (as hipparion_mediterraneum.py does for its horse legs), given
+Spec.leg_r the walking leg's own thin real radius so the fallback doesn't draw stubby thick legs.
+colours()'s "dark lower leg"/"cream throat" world-z thresholds are compensated by REST_DROP so
+they keep marking the same features of the body once it is lowered (the cosmetic cost: the
+generic fallback leg's own lower segment, now above the old z < 0.22 m cutoff, loses its dark
+"sock" tint in this pose). The tiny tail (tail(), walking only) is not carried over to REST - it
+is "nearly hidden in the rump hair" anyway (generic tail_rest is a no-op here: Spec.tail_len=0).
 
-Output: Assets/Resources/Models/Species/HydropotesInermis.fbx (HydropotesInermisFemale.fbx)
+Usage:
+  blender --background --python tools/blender/hydropotes_inermis.py -- [--female] [--rest]
+    [--render out.png]
+
+Output: Assets/Resources/Models/Species/HydropotesInermis.fbx (HydropotesInermisFemale.fbx;
+--rest: ...Rest.fbx / ...FemaleRest.fbx)
 """
 
 import math
@@ -133,7 +149,7 @@ def _hp(L, t, w=0.0, u=0.0):
 
 def trunk(b, L):
     c = q.colour_of(L.s, q.COAT)
-    rows = [(y, zt, zb, hw) for y, zt, zb, hw in TRUNK]
+    rows = [(y, zt, zb, hw) for y, zt, zb, hw in (TRUNK_REST if L.s.rest else TRUNK_STAND)]
     # egg sections from TRUNK (y, z top, z bottom, half width): narrower over the spine
     bm = bmesh.new()
     sides = 26
@@ -161,10 +177,11 @@ def trunk(b, L):
 # ---------------------------------------------------------------- measurements (metres)
 
 FEMALE = "--female" in sys.argv
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
 
 # Trunk (y, z top, z bottom, half width): shoulder joint y = -0.18, hip +0.20. Withers 0.50,
 # the back rising to the haunches at 0.56, a deep chest (floor 0.26) and a rounded rump.
-TRUNK = [
+TRUNK_STAND = [
     (-0.248, 0.430, 0.326, 0.030),
     (-0.230, 0.468, 0.283, 0.062),
     (-0.194, 0.495, 0.247, 0.086),
@@ -178,6 +195,11 @@ TRUNK = [
     (0.302, 0.500, 0.363, 0.040),
     (0.313, 0.465, 0.401, 0.014),
 ]
+# REST: lowers the chest floor (TRUNK_STAND's 0.240 m low point) to ~0.03 m, close to the ground -
+# close to rest_spec()'s own default front-leg drop once Spec.leg_r below is given the walking
+# leg's real (thin) radius.
+REST_DROP = 0.21
+TRUNK_REST = [(y, zt - REST_DROP, zb - REST_DROP, hw) for y, zt, zb, hw in TRUNK_STAND]
 
 # Head (HL 0.18 m) in head lengths: a short, tapering deer head, rounded forehead, big orbits
 # at t 0.46 (eye-nose 0.54 HL), tapering muzzle to a moist black nose, pale lips and chin.
@@ -253,6 +275,8 @@ def leg_hind(b, L, x, stride):
 
 
 def neck_head(b, L):
+    global _L
+    _L = L   # REST: colours() below reads the *current* build's Layout, not a stale module-load one
     s = L.s
     c = q.colour_of(s, q.COAT)
     HL = s.head_len
@@ -340,9 +364,12 @@ def colours(co, n, c, s):
             k = 1.0 - min(1.0, abs(u - _mouth(t)) / 0.02)
             c = nh.lerp(c, DARK, 0.8 * max(0.0, k))
         return c
-    if co.z < 0.22:
-        c = nh.lerp(c, (0.42, 0.30, 0.20), 0.7 * nh.smoothstep(0.22, 0.12, co.z))
-    if co.y < -0.20 and n.z < -0.1 and co.z > 0.30:   # cream throat
+    # the two world-z thresholds below were measured standing; evaluate them against the
+    # standing-equivalent height so REST's lowered trunk doesn't read as "lower leg"
+    z = co.z + REST_DROP if s.rest else co.z
+    if z < 0.22:
+        c = nh.lerp(c, (0.42, 0.30, 0.20), 0.7 * nh.smoothstep(0.22, 0.12, z))
+    if co.y < -0.20 and n.z < -0.1 and z > 0.30:   # cream throat
         c = nh.lerp(c, PALE, 0.7 * nh.smoothstep(-0.1, -0.5, n.z))
     return c
 
@@ -360,15 +387,20 @@ class Layout(q.Layout):
     """The builder's layout with this species' neck root and neck direction."""
     def __init__(self, s):
         super().__init__(s)
-        self.neck0 = Vector((0, -0.215, 0.455))
+        drop = REST_DROP if s.rest else 0.0
+        self.neck0 = Vector((0, -0.215, 0.455 - drop))
         self.neck_dir = Vector((0, -0.58, 0.81)).normalized()
         self.head0 = self.neck0 + self.neck_dir * s.neck_len
         self.hb = self.head0 - self.F * s.head_r[1] * 0.4
 
 
 SPEC = q.Spec(
-    name="HydropotesInermisFemale" if FEMALE else "HydropotesInermis",
+    name=("HydropotesInermisFemale" if FEMALE else "HydropotesInermis") + ("Rest" if REST else ""),
+    rest=REST,
     leg_f=0.26, leg_h=0.30, length=0.38, girth=(0.10, 0.12),
+    leg_r=(0.04, 0.05),   # the walking leg's own real (thin) radius; leg_front/leg_hind ignore
+    #                       Spec.leg_r, this is read only by the generic REST fallback legs and
+    #                       rest_spec()'s drop
     stride=0.05,
     neck_len=0.17, neck_r=(0.06, 0.045),
     head_len=0.18, head_r=(0.03, 0.04), snout_r=(0.015, 0.02), head_pitch=24, jaw=0.0,
