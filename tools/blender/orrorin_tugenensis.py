@@ -24,6 +24,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import homo_erectus as he  # noqa: E402
 import nh_neo_hominin as q  # noqa: E402
 
+REST = "--rest" in sys.argv   # seated, knapping a stone (OrrorinTugenensisRest.fbx); the generic
+                              # sit_knap pose of nh_neo_hominin.py, via homo_erectus.py's install()
+
 SPEC = q.Spec(
     name="OrrorinTugenensis",
     stature=1.1, leg=0.42, arm=0.52, shoulder=0.14, hip=0.12, chest=0.112, belly=1.15, bulk=1.05, waist=1.05,
@@ -33,6 +36,9 @@ SPEC = q.Spec(
     sclera=(0.36, 0.27, 0.20), eye=0.15, chin=0.0, vault=0.3, beard=0.0, long_hair=0.0,
     human_face=True, human_body=True, muscles=True, max_tris=4200, voxel=0.010, fine_tris=3000,
 )
+if REST:
+    SPEC.name += "Rest"
+    SPEC.pose = "sit_knap"
 
 HEAD = dict(scale=1.18, pitch=2, vault=0.70, length=0.84, breadth=0.90, brow=1.0, prog=2.0, nose=0.0, nose_w=1.2,
             chin=0.0, cheek=1.0, jaw=1.2, keel=0.0, crest=0.0, occ=0.6, lips=1.15, ear=1.35,

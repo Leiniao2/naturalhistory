@@ -273,9 +273,9 @@
   "kind": "animal",
   "model": "AegyptopithecusZeuxis",
   "verdict": "good",
-  "rounds": 17,
-  "date": "2026-12-28",
-  "note": "b27: more prognathic muzzle, smaller deeper-set eyes, furred tail, shorter legs; mapHip 0.47",
+  "rounds": 18,
+  "date": "2026-12-31",
+  "note": "b27: more prognathic muzzle, smaller deeper-set eyes, furred tail, shorter legs; mapHip 0.47 | added restModel (AegyptopithecusZeuxisRest): free - this script never overrides nh_pal_quad's torso/leg/neck_head/tail, so Spec.rest=True alone settles the whole body. Visually verified (Blender render, 2 angles).",
   "dossier": "tools/dossiers/animals/aegyptopithecus_zeuxis.md"
  },
  "aenocyon_dirus": {
@@ -1227,9 +1227,9 @@
   "kind": "animal",
   "model": "ArchaeoindrisFontoynontii",
   "verdict": "good",
-  "rounds": 7,
-  "date": "2026-12-28",
-  "note": "Strep base + species indriid muzzle/jaw, forward set eyes under brow bar, forelimbs longer than hind (withers high), no tail, restoration colour saddle (pale chest/forearms, dark rump); mapHip 0.35->0.42. Unverified in-game.",
+  "rounds": 8,
+  "date": "2026-12-31",
+  "note": "Strep base + species indriid muzzle/jaw, forward set eyes under brow bar, forelimbs longer than hind (withers high), no tail, restoration colour saddle (pale chest/forearms, dark rump); mapHip 0.35->0.42. Unverified in-game. | added restModel (ArchaeoindrisFontoynontiiRest): free - built via nh_primate.py's P.make()/P.run(), which just forward straight into nh_pal_quad.Spec/main(), so rest=True alone settles the whole body; the custom Painter (saddle colouring) reads self.L/self.s per call, not a module-cached Layout, so it already follows the lowered pose with no change. A giant lemur lying prone is a bit of an anatomical guess (no direct fossil/behavioural evidence either way for this ground-and-tree species) - flagged as a judgement call, not a documented resting posture. Visually verified (Blender render, 2 angles): saddle coloring and muzzle read correctly in the lowered pose.",
   "dossier": "tools/dossiers/animals/archaeoindris_fontoynontii.md"
  },
  "archaeolemur_majori": {
@@ -1524,9 +1524,9 @@
   "kind": "animal",
   "model": "ArsinoitheriumZitteli",
   "verdict": "good",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "b24 rebuild on build_bronto/build_rhino: lofted body, tall pillar legs, sculpted face; two huge lofted horn cones (r 0.13 base, skull-long, 36 deg up, fused root) + frontal knobs; mapHip 0.36->0.47; 17.4k tris",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "b24 rebuild on build_bronto/build_rhino: lofted body, tall pillar legs, sculpted face; two huge lofted horn cones (r 0.13 base, skull-long, 36 deg up, fused root) + frontal knobs; mapHip 0.36->0.47; 17.4k tris | added restModel (ArsinoitheriumZitteliRest): free, after fixing a pre-existing build_bronto() crash shared by this whole family (see embolotherium_andrewsi's ledger entry for the bug/fix) - R.rest flows straight through to cs.build_rhino()'s own REST mechanism. Visually verified (Blender render, 3 angles): the long forward horns clear the ground lying down, legs folded, no clipping.",
   "dossier": "tools/dossiers/animals/arsinoitherium_zitteli.md"
  },
  "artemisia": {
@@ -5880,9 +5880,9 @@
   "kind": "animal",
   "model": "EmbolotheriumAndrewsi",
   "verdict": "good",
-  "rounds": 14,
-  "date": "2026-12-28",
-  "note": "b24 rebuild on build_rhino (lofted barrel body, pillar legs, sculpted face) + lofted nasal ram (U-topped paddle 0.33 wide, 0.66 skull tall, grooved front, from snout tip); hump 1.55/hips 1.23; 20.7k->17.4k tris",
+  "rounds": 15,
+  "date": "2026-12-31",
+  "note": "b24 rebuild on build_rhino (lofted barrel body, pillar legs, sculpted face) + lofted nasal ram (U-topped paddle 0.33 wide, 0.66 skull tall, grooved front, from snout tip); hump 1.55/hips 1.23; 20.7k->17.4k tris | found+fixed a pre-existing crash bug unrelated to REST: build_bronto()'s tail_plus(b, R_, col) monkeypatch of nh_rhino.tail had gone stale against ceratotherium_simum.build_rhino()'s newer r.tail(b, RB, col, rest=R.rest) call (added for CeratotheriumSimum's own rest pose), so building THIS script (or megacerops_coloradensis.py/uintatherium_anceps.py/arsinoitherium_zitteli.py, all of which share build_bronto) at all - REST or not - raised TypeError. Fixed by adding rest=False to tail_plus and forwarding it. This unexpectedly also means the repo's shipped walking EmbolotheriumAndrewsi.fbx predates some later change to build_rhino (a same-settings rebuild comes out a different, smaller file) - re-exporting the walker is a separate, bigger change than this task, so I left the shipped walking FBX alone and only shipped the new Rest export. added restModel (EmbolotheriumAndrewsiRest): once the crash was fixed, this came for free - build_bronto() just forwards R (carrying R.rest) straight into cs.build_rhino(), which already has full REST support (rest_spec()/legs_rest()/tail(rest=True)/skipped cut_folds), and the ram/parts hooks key off the head frame H.at(...), which settles with the lowered head automatically. Visually verified (Blender render, 3 angles): ram lies clear of the ground, legs folded, no clipping.",
   "dossier": "tools/dossiers/animals/embolotherium_andrewsi.md"
  },
  "emiliania": {
@@ -6096,9 +6096,9 @@
   "kind": "animal",
   "model": "EohippusAngustidens",
   "verdict": "improved",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "straight horse face profile (snout tilt 34->14, head pitched), lateral eyes, broader forehead, jowls, slit nostrils; deeper shorter trunk, thick short neck; mapHip 0.42, mapLegFront/Rear 0.26/0.77. Left: smooth coat",
+  "rounds": 12,
+  "date": "2026-12-31",
+  "note": "straight horse face profile (snout tilt 34->14, head pitched), lateral eyes, broader forehead, jowls, slit nostrils; deeper shorter trunk, thick short neck; mapHip 0.42, mapLegFront/Rear 0.26/0.77. Left: smooth coat | added restModel (EohippusAngustidensRest): free - this script never overrides nh_pal_quad's torso/leg/neck_head/tail (face()/surface() extras are both Layout-derived), so Spec.rest=True alone settles the whole body. Visually verified (Blender render, 2 angles).",
   "dossier": "tools/dossiers/animals/eohippus_angustidens.md"
  },
  "eohostimella": {
@@ -8292,45 +8292,45 @@
   "kind": "animal",
   "model": "HomoErectus",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-28",
-  "note": "own metaball head in species script (long low vault, continuous brow torus, carved orbits w/ lids, projecting nose, prognathic lips, no chin, ears, short hair+beard paint) replacing bob-hair mask face; torso rounded (trapezius, deltoids, rib cage, lats, neck); 22018->20760 tris; left: tube limbs, neck seam, small eyes at map size; unverified in-game",
+  "rounds": 6,
+  "date": "2026-12-31",
+  "note": "own metaball head in species script (long low vault, continuous brow torus, carved orbits w/ lids, projecting nose, prognathic lips, no chin, ears, short hair+beard paint) replacing bob-hair mask face; torso rounded (trapezius, deltoids, rib cage, lats, neck); 22018->20760 tris; left: tube limbs, neck seam, small eyes at map size; unverified in-game | added restModel (HomoErectusRest): install()'s finish() hard-coded the modelled head's world position from stature S alone (fine while standing, since hc always sat near S - top*k there) and didn't accept nh_neo_hominin's sit_knap head_rot/props kwargs at all, so Spec.pose=\"sit_knap\" would have crashed; reworked to place the head as a small fixed LOCAL offset from the (already posed) hc, rotated by head_rot, and to forward head_rot/props to the core _finish so the stones render. Also found shape_torso()'s deltoid/trapezius/lat/buttock fill riding the wrong rotation under REST (the caller wraps this hook in the head's extra bow, but that geometry is torso-level, not head-level, like the main trunk's own shoulder fill which only gets the trunk lean) - undone with an inverse rotation about the same neck-base pivot. A separate, pre-existing thin seam around the lower ribcage (shape_torso meeting the main trunk loft) is visible in both poses already, at this render zoom; not introduced by REST and not attempted here. Default (non-REST) output verified code-equivalent and a walking re-render spot-checked; only the --rest export was actually re-shipped. Visually verified (Blender render, 3 angles): seated cross-legged, head correctly bowed over the knapped core and hammerstone, no floating/clipping. Unverified in-game.",
   "dossier": "tools/dossiers/animals/homo_erectus.md"
  },
  "homo_floresiensis": {
   "kind": "animal",
   "model": "HomoFloresiensis",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-28",
-  "note": "hominin_head (homo_erectus.py) with LB1 params: big head x1.25, low small vault, brow, broad flat nose, prognathic mouth, no chin; stockier torso; feet x1.25; 22018->20754 tris; no restoration photo downloaded (Commons rate-limited), unverified in-game",
+  "rounds": 6,
+  "date": "2026-12-31",
+  "note": "hominin_head (homo_erectus.py) with LB1 params: big head x1.25, low small vault, brow, broad flat nose, prognathic mouth, no chin; stockier torso; feet x1.25; 22018->20754 tris; no restoration photo downloaded (Commons rate-limited), unverified in-game | added restModel (HomoFloresiensisRest): free via the homo_erectus.py install()/sit_knap fix (see homo_erectus ledger entry) plus this script's own 3-line REST wiring; the big_feet() x1.25 override still applies under REST (it patches the shared _foot at module level). Visually verified (Blender render): oversized feet read fine crossed in the seated pose. Unverified in-game.",
   "dossier": "tools/dossiers/animals/homo_floresiensis.md"
  },
  "homo_habilis": {
   "kind": "animal",
   "model": "HomoHabilis",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "hominin_head (homo_erectus.py) w/ habilis params: rounded small vault, thin brow, flat broad nose w/ nostrils, prognathic full-lipped mouth, no chin, light beard; torso rounded; 22016->20758 tris; no photo refs obtained (Commons rate-limited); firstAge Neogene disputed; unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "hominin_head (homo_erectus.py) w/ habilis params: rounded small vault, thin brow, flat broad nose w/ nostrils, prognathic full-lipped mouth, no chin, light beard; torso rounded; 22016->20758 tris; no photo refs obtained (Commons rate-limited); firstAge Neogene disputed; unverified in-game | added restModel (HomoHabilisRest): free via the homo_erectus.py install()/sit_knap fix (see homo_erectus ledger entry) plus this script's own 3-line REST wiring (pose=\"sit_knap\"). Visually verified (Blender render): seated, knapping pose reads correctly at this body size too. Unverified in-game.",
   "dossier": "tools/dossiers/animals/homo_habilis.md"
  },
  "homo_heidelbergensis": {
   "kind": "animal",
   "model": "HomoHeidelbergensis",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "hominin_head (homo_erectus.py) w/ Kabwe/Petralona params: higher vault, massive brow, big nose, heavy jaw, minimal chin, full beard, short hair; sloping trapezius/rounded torso; 22018->20760 tris; no photo refs obtained; unverified in-game",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "hominin_head (homo_erectus.py) w/ Kabwe/Petralona params: higher vault, massive brow, big nose, heavy jaw, minimal chin, full beard, short hair; sloping trapezius/rounded torso; 22018->20760 tris; no photo refs obtained; unverified in-game | added restModel (HomoHeidelbergensisRest): free via the homo_erectus.py install()/sit_knap fix (see homo_erectus ledger entry) plus this script's own 3-line REST wiring. Visually verified (Blender render): bulkier build and big brow/beard read fine seated. Unverified in-game.",
   "dossier": "tools/dossiers/animals/homo_heidelbergensis.md"
  },
  "homo_naledi": {
   "kind": "animal",
   "model": "HomoNaledi",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-28",
-  "note": "hominin_head (homo_erectus.py) w/ DH1/LES1 params checked vs Moraes reconstruction: small low vault, modest brow, broad nose, prognathic lips, facial hair fringe, big ears; rounded torso; 22017->20915 tris; curved fingers not modelled; unverified in-game",
+  "rounds": 6,
+  "date": "2026-12-31",
+  "note": "hominin_head (homo_erectus.py) w/ DH1/LES1 params checked vs Moraes reconstruction: small low vault, modest brow, broad nose, prognathic lips, facial hair fringe, big ears; rounded torso; 22017->20915 tris; curved fingers not modelled; unverified in-game | added restModel (HomoNalediRest): free via the homo_erectus.py install()/sit_knap fix (see homo_erectus ledger entry) plus this script's own 3-line REST wiring. Visually verified (Blender render). Unverified in-game.",
   "dossier": "tools/dossiers/animals/homo_naledi.md"
  },
  "homo_neanderthalensis": {
@@ -8481,9 +8481,9 @@
   "kind": "animal",
   "model": "HyaenodonHorridus",
   "verdict": "improved",
-  "rounds": 28,
-  "date": "2026-12-28",
-  "note": "re-audit: tapered wedge skull with crest (no ball cranium/tube snout), shorter lower neck, thicker legs/tail, fused round ears (cup ears baked black); limbs/paws still builder columns",
+  "rounds": 29,
+  "date": "2026-12-31",
+  "note": "re-audit: tapered wedge skull with crest (no ball cranium/tube snout), shorter lower neck, thicker legs/tail, fused round ears (cup ears baked black); limbs/paws still builder columns | added restModel (HyaenodonHorridusRest): free - this script never overrides nh_pal_quad's torso/leg/neck_head/tail; its nh_pal_pillar use (P.brisket/P.neck_fill) is an extra-detail hook keyed off Layout(L), already REST-safe. Spec.rest=True alone settles the whole body. Visually verified (Blender render, 2 angles).",
   "dossier": "tools/dossiers/animals/hyaenodon_horridus.md"
  },
  "hybodus_hauffianus": {
@@ -8643,9 +8643,9 @@
   "kind": "animal",
   "model": "HyracodonNebraskensis",
   "verdict": "improved",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "head deepened and shortened toward the skull (was a long narrow tube), smaller nostrils, bigger eyes, rounded ears",
+  "rounds": 12,
+  "date": "2026-12-31",
+  "note": "head deepened and shortened toward the skull (was a long narrow tube), smaller nostrils, bigger eyes, rounded ears | added restModel (HyracodonNebraskensisRest): free - never overrides nh_pal_quad's torso/leg/neck_head/tail; its one nh_pal_pillar call (P.brisket) is a Layout-keyed extra, already REST-safe. Spec.rest=True alone settles the whole body. Visually verified (Blender render, 2 angles).",
   "dossier": "tools/dossiers/animals/hyracodon_nebraskensis.md"
  },
  "hyrcantha": {
@@ -9354,9 +9354,9 @@
   "kind": "animal",
   "model": "Kryptobaatar",
   "verdict": "improved",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "re-audit: narrower head with tapering snout (was hamster balloon), eyes moved from skull top to sides, smaller nose and incisors, ears reseated",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "re-audit: narrower head with tapering snout (was hamster balloon), eyes moved from skull top to sides, smaller nose and incisors, ears reseated | added restModel (KryptobaatarRest, species id kryptobaatar_dashzevegi - verified the shipped model name is the shorter \"Kryptobaatar\" before writing restModel): free - this script never overrides nh_pal_quad's torso/leg/neck_head/tail, so Spec.rest=True alone settles the whole body. No quality.json entry added (the base model has none either, so both use the 'default' settings). Visually verified (Blender render, 2 angles).",
   "dossier": "tools/dossiers/animals/kryptobaatar_dashzevegi.md"
  },
  "kubanochoerus_gigas": {
@@ -10812,9 +10812,9 @@
   "kind": "animal",
   "model": "MegaceropsColoradensis",
   "verdict": "good",
-  "rounds": 19,
-  "date": "2026-12-28",
-  "note": "b24 rebuild on build_bronto/build_rhino (lofted barrel body, pillar legs, sculpted face, head 0.25 of length) + lofted blunt Y horn pair; mapHip 0.41->0.34; 20.8k->17.4k tris",
+  "rounds": 20,
+  "date": "2026-12-31",
+  "note": "b24 rebuild on build_bronto/build_rhino (lofted barrel body, pillar legs, sculpted face, head 0.25 of length) + lofted blunt Y horn pair; mapHip 0.41->0.34; 20.8k->17.4k tris | added restModel (MegaceropsColoradensisRest): free, after fixing a pre-existing build_bronto() crash shared by this whole family (see embolotherium_andrewsi's ledger entry for the bug/fix) - R.rest flows straight through to cs.build_rhino()'s own REST mechanism. Visually verified (Blender render, 3 angles): Y-shaped horns clear, legs folded, no clipping.",
   "dossier": "tools/dossiers/animals/megacerops_coloradensis.md"
  },
  "megachirella_wachtleri": {
@@ -11073,9 +11073,9 @@
   "kind": "animal",
   "model": "MesohippusBairdi",
   "verdict": "improved",
-  "rounds": 15,
-  "date": "2026-12-28",
-  "note": "straight horse face profile, lateral eyes, broader forehead, smaller head (0.41->0.36 x height); longer legs (clearance 0.40->0.45), slimmer haunches; mapHip 0.48, mapLegFront 0.35. Left: smooth coat",
+  "rounds": 16,
+  "date": "2026-12-31",
+  "note": "straight horse face profile, lateral eyes, broader forehead, smaller head (0.41->0.36 x height); longer legs (clearance 0.40->0.45), slimmer haunches; mapHip 0.48, mapLegFront 0.35. Left: smooth coat | added restModel (MesohippusBairdiRest): free - this script never overrides nh_pal_quad's torso/leg/neck_head/tail, so Spec.rest=True alone settles the whole body. Visually verified (Blender render, 2 angles).",
   "dossier": "tools/dossiers/animals/mesohippus_bairdi.md"
  },
  "mesolimulus_walchi": {
@@ -12522,9 +12522,9 @@
   "kind": "animal",
   "model": "OrrorinTugenensis",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "rebuilt: nh_neo_hominin human_body w/ ape proportions (long arms, short legs) + hominin_head (homo_erectus.py) chimp-grade inferred face (brow bar, projecting muzzle, flat nose w/ nostrils, big ears) + black-brown coat; 13360->20916 tris; mapHip 0.47->0.42; head inferred (no skull known); coat smooth; unverified in-game",
+  "rounds": 3,
+  "date": "2026-12-31",
+  "note": "rebuilt: nh_neo_hominin human_body w/ ape proportions (long arms, short legs) + hominin_head (homo_erectus.py) chimp-grade inferred face (brow bar, projecting muzzle, flat nose w/ nostrils, big ears) + black-brown coat; 13360->20916 tris; mapHip 0.47->0.42; head inferred (no skull known); coat smooth; unverified in-game | added restModel (OrrorinTugenensisRest): free via the homo_erectus.py install()/sit_knap fix (see homo_erectus ledger entry) plus this script's own 3-line REST wiring; same furred-body caveat as the Paranthropus pair, checked fine by render. A seated knapping pose is a bigger behavioural stretch for a ~6 Ma early biped inferred from femora alone (no evidence either way), flagged as a judgement call rather than a documented behaviour. Visually verified (Blender render). Unverified in-game.",
   "dossier": "tools/dossiers/animals/orrorin_tugenensis.md"
  },
  "orthacanthus_compressus": {
@@ -13260,18 +13260,18 @@
   "kind": "animal",
   "model": "ParanthropusBoisei",
   "verdict": "improved",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "rebuilt on nh_neo_hominin human_body (aus proportions, no wrap) + hominin_head (homo_erectus.py): low sagittal crest, forward-flared cheekbones (dished face), flat nose w/ nostrils, massive jaw, brown sclera; full hair coat; replaces horn crest/ball cheeks/pop eyes; 13360->20919 tris; mapHip 0.47->0.44; coat still smooth; female not modelled; no photo refs; unverified in-game",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "rebuilt on nh_neo_hominin human_body (aus proportions, no wrap) + hominin_head (homo_erectus.py): low sagittal crest, forward-flared cheekbones (dished face), flat nose w/ nostrils, massive jaw, brown sclera; full hair coat; replaces horn crest/ball cheeks/pop eyes; 13360->20919 tris; mapHip 0.47->0.44; coat still smooth; female not modelled; no photo refs; unverified in-game | added restModel (ParanthropusBoiseiRest): free via the homo_erectus.py install()/sit_knap fix (see homo_erectus ledger entry) plus this script's own 3-line REST wiring; same furred-body caveat as P. robustus, checked fine by render. Visually verified (Blender render, front view): dished face and knapping pose both read clearly. Unverified in-game.",
   "dossier": "tools/dossiers/animals/paranthropus_boisei.md"
  },
  "paranthropus_robustus": {
   "kind": "animal",
   "model": "ParanthropusRobustus",
   "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "rebuilt like P. boisei: nh_neo_hominin human_body (aus proportions) + hominin_head (homo_erectus.py): low crest, flared cheekbones, flat nose w/ nostrils, heavy jaw; brown hair coat; 13360->20916 tris; mapHip 0.47->0.44; coat smooth; female not modelled; no photo refs; unverified in-game",
+  "rounds": 3,
+  "date": "2026-12-31",
+  "note": "rebuilt like P. boisei: nh_neo_hominin human_body (aus proportions) + hominin_head (homo_erectus.py): low crest, flared cheekbones, flat nose w/ nostrils, heavy jaw; brown hair coat; 13360->20916 tris; mapHip 0.47->0.44; coat smooth; female not modelled; no photo refs; unverified in-game | added restModel (ParanthropusRobustusRest): free via the homo_erectus.py install()/sit_knap fix (see homo_erectus ledger entry) plus this script's own 3-line REST wiring. This species has a full body fur coat (coat(), an absolute-z \"bare skin\" threshold for hands/soles) which I worried would mis-tag under the seated pose's lower posture; checked by render and it reads fine (feet/soles still bare, rest of the body still furred), not specifically hardened against the pose though. Visually verified (Blender render). Unverified in-game.",
   "dossier": "tools/dossiers/animals/paranthropus_robustus.md"
  },
  "parapuzosia_seppenradensis": {
@@ -16518,9 +16518,9 @@
   "kind": "animal",
   "model": "SimbakubwaKutokaafrika",
   "verdict": "improved",
-  "rounds": 14,
-  "date": "2026-12-28",
-  "note": "b18 re-audit: fur detail, deeper narrower wedge muzzle + deep jaw, shorter stouter legs, low ears, thick tail; mapHip 0.35; no front/top refs exist",
+  "rounds": 15,
+  "date": "2026-12-31",
+  "note": "b18 re-audit: fur detail, deeper narrower wedge muzzle + deep jaw, shorter stouter legs, low ears, thick tail; mapHip 0.35; no front/top refs exist | added restModel (SimbakubwaKutokaafrikaRest): free - this script never overrides nh_pal_quad's torso/leg/neck_head/tail, so Spec.rest=True alone settles the whole body. Visually verified (Blender render, 2 angles): a giant hyaenodont lying down reads well.",
   "dossier": "tools/dossiers/animals/simbakubwa_kutokaafrika.md"
  },
  "simocetus_rayi": {
@@ -18525,9 +18525,9 @@
   "kind": "animal",
   "model": "UintatheriumAnceps",
   "verdict": "good",
-  "rounds": 16,
-  "date": "2026-12-28",
-  "note": "b24 rebuild on build_bronto/build_rhino: lofted barrel body, pillar legs, sculpted face; 3 pairs of short blunt skin knobs (were tall spikes), skull-roof rims, ivory sabre canines; mapHip 0.38->0.40; 20.3k->17.4k tris",
+  "rounds": 17,
+  "date": "2026-12-31",
+  "note": "b24 rebuild on build_bronto/build_rhino: lofted barrel body, pillar legs, sculpted face; 3 pairs of short blunt skin knobs (were tall spikes), skull-roof rims, ivory sabre canines; mapHip 0.38->0.40; 20.3k->17.4k tris | added restModel (UintatheriumAncepsRest): free, after fixing a pre-existing build_bronto() crash shared by this whole family (see embolotherium_andrewsi's ledger entry for the bug/fix) - R.rest flows straight through to cs.build_rhino()'s own REST mechanism. Visually verified (Blender render, 3 angles): tusks and knobs clear of the ground, legs folded, no clipping.",
   "dossier": "tools/dossiers/animals/uintatherium_anceps.md"
  },
  "ullmannia": {

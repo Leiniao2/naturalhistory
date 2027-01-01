@@ -25,8 +25,11 @@ import nh_model as nh  # noqa: E402,F401
 import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="SimbakubwaKutokaafrika",
+    name="SimbakubwaKutokaafrikaRest" if REST else "SimbakubwaKutokaafrika",
+    rest=REST,
     # Anton's size figure (Borths & Stevens 2019): back ~1.2 m, head-body ~2.7 m, belly clearance ~0.42 of
     # the back height, trunk depth ~0.57 of it, head ~0.25 of head-body; the back is nearly level.
     length=0.76, shoulder=0.80, hip=0.75, width=0.21, depth=0.225, belly=1.0, arch=0.025,

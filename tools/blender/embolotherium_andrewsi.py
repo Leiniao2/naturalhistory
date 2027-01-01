@@ -35,8 +35,13 @@ import ceratotherium_simum as cs  # noqa: E402
 COAT = (0.47, 0.43, 0.39)
 RAM_COL = (0.44, 0.40, 0.36)       # skin-covered bone: the same hide as the face, a little darker
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+                              # (build_bronto() passes this through cs.build_rhino's own REST
+                              # mechanism unchanged; nothing here needed to change for it)
+
 RHINO = r.Rhino(
-    name="EmbolotheriumAndrewsi",
+    name="EmbolotheriumAndrewsiRest" if REST else "EmbolotheriumAndrewsi",
+    rest=REST,
     # (y, belly z, back z, half-width). Shoulder ~2.5 m on a ~4.5 m body (Wikipedia; Megacerops
     # skeletal, Osborn 1929; N. Tamura restoration): the withers hump over the shoulders (tall
     # thoracic spines, y -0.45), the back sloping down to lower hips, a deep broad barrel, belly
@@ -132,8 +137,8 @@ def build_bronto(R, F, ram=None, parts=None, extra=None):
     parts(b, R, H) - added to the builder just before the fuse, through nh_rhino.tail."""
     orig = r.tail
 
-    def tail_plus(b, R_, col):
-        orig(b, R_, col)
+    def tail_plus(b, R_, col, rest=False):
+        orig(b, R_, col, rest=rest)
         H = r.Frame(R_, r.spec_of(R_))
         if ram:
             b.add(ram_loft(R_, H, ram), RAM_COL)

@@ -20,6 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_hominin as q  # noqa: E402
 import homo_erectus as he  # noqa: E402
 
+REST = "--rest" in sys.argv   # seated, knapping a stone (HomoHeidelbergensisRest.fbx); the generic
+                              # sit_knap pose of nh_neo_hominin.py, via homo_erectus.py's install()
+
 SPEC = q.Spec(
     name="HomoHeidelbergensis",
     stature=1.75, leg=0.47, arm=0.43, shoulder=0.155, hip=0.12, chest=0.115, belly=1.05, bulk=1.15,
@@ -29,6 +32,9 @@ SPEC = q.Spec(
     chin=0.0, midface=0.7, vault=0.55, bun=0.5, beard=0.0, long_hair=0.0,
     human_face=True, human_body=True, muscles=True, max_tris=4200, voxel=0.010, fine_tris=3000,
 )
+if REST:
+    SPEC.name += "Rest"
+    SPEC.pose = "sit_knap"
 
 HEAD = dict(scale=1.04, pitch=5, vault=1.16, length=1.06, breadth=1.06, brow=1.6, prog=0.8, nose=1.3, nose_w=1.15,
             chin=0.15, cheek=1.1, jaw=1.15, keel=0.0, occ=0.8, lips=0.95, hair=(0.08, 0.055, 0.04),

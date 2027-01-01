@@ -21,8 +21,11 @@ import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 import nh_pal_pillar as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="HyaenodonHorridus",
+    name="HyaenodonHorridusRest" if REST else "HyaenodonHorridus",
+    rest=REST,
     # body ~107 cm with a 29 cm skull (Wikipedia, after Mellett 1977), shoulder ~0.6-0.8 m:
     # deep chest, digitigrade running legs, big long head, long tail
     length=0.8, shoulder=0.8, hip=0.76, width=0.18, depth=0.2, belly=0.95,

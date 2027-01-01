@@ -20,8 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="AegyptopithecusZeuxis",
+    name="AegyptopithecusZeuxisRest" if REST else "AegyptopithecusZeuxis",
+    rest=REST,
     # early catarrhine (Fayum, ~30 Ma), ~6-7 kg, howler-sized arboreal quadruped: long limbs,
     # short snout, round braincase, forward-facing eyes, long non-prehensile tail
     length=0.52, shoulder=0.56, hip=0.57, width=0.12, depth=0.135,

@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 import bmesh
-from mathutils import Euler, Vector, noise
+from mathutils import Euler, Matrix, Vector, noise
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
@@ -186,12 +186,16 @@ def head_elements(H):
     return E, lips, nostrils, eyes, tip
 
 
-def make_head(H, S, O, neck_world):
+def make_head(H, S, O, neck_world, extra_rot=None):
     """Builds the head mesh and its eyes, mapped by world = O + R @ (local * k).
+    extra_rot: an additional 3x3 applied before the intrinsic pitch (the posed body's own
+    rotation, e.g. sit_knap's trunk lean + head bow), so the head tilts with the body under REST.
     Returns (list of (bmesh, colour or None))."""
     from mathutils.bvhtree import BVHTree
     k = S / 1.70 * H["scale"]
     R = Euler((math.radians(H["pitch"]), 0, 0)).to_matrix()
+    if extra_rot is not None:
+        R = extra_rot @ R
 
     def W(p):
         return O + R @ (Vector(p) * k)
@@ -338,7 +342,26 @@ def install(spec, head):
 
     def no_head(b, s, hc, hr, HAIR, SKIN):
         st["hc"], st["hr"] = hc, hr
-        shape_torso(b, s, SKIN)
+        if s.pose == "sit_knap":
+            # The caller wraps this whole hook's b.add in Mh (trunk lean + the EXTRA head bow,
+            # since it is normally genuine head geometry that should bow with it); shape_torso's
+            # output is torso/shoulder anatomy though (trapezius, deltoid, lats, buttock, neck),
+            # which must follow the trunk's lean (M) only, like the main body's own shoulder bits
+            # (added via add_trunk in nh_neo_hominin.build_human) - so pre-undo the head bow about
+            # the same pivot (nb, the neck-base point) nh_neo_hominin uses for Mh, here rebuilt
+            # from the Spec the same way (it isn't passed to this hook).
+            S = s.stature
+            zh = S * s.leg
+            z_sh = S * 0.812 - (s.head - 0.062) * S * 0.5
+            lean = math.radians(s.stoop)
+            nb = Vector((0, S * 0.012 - math.sin(lean) * (z_sh - zh), z_sh))
+            undo_bow = (Matrix.Translation(nb) @ Matrix.Rotation(math.radians(-q.SIT_BOW), 4, 'X')
+                        @ Matrix.Translation(-nb))
+            tb = nh.MeshBuilder()
+            shape_torso(tb, s, SKIN)
+            b.add(nh.transform(tb.bm, undo_bow))
+        else:
+            shape_torso(b, s, SKIN)
 
     q.human_head = no_head
     wrists = []
@@ -353,13 +376,22 @@ def install(spec, head):
     orig_to = nh.MeshBuilder.to_object
     orig_finish = q._finish
 
-    def finish(b, s, S, zh, hc, hr, fine=None):
+    def finish(b, s, S, zh, hc, hr, fine=None, head_rot=None, props=()):
         H = dict(HEAD, **head)
         k = S / 1.70 * H["scale"]
         top = 0.088 * H["vault"] + 0.010 + H["hair_len"]
-        O = Vector((0, hc.y + 0.004 * k, S - (top - 0.002) * k))
-        neck = hc + Vector((0, hr * 0.25, -hr * 0.70))
-        parts = make_head(H, S, O, neck)
+        # O and neck are placed by a small, fixed LOCAL offset from hc (tuned once for the
+        # standing pose, where hc.z happens to sit near S - top*k already); under REST, hc
+        # arrives already posed (translated + rotated by the body's sit_knap frame) and
+        # head_rot carries that rotation alone, so the same local offset is rotated by it
+        # instead of being re-derived from the (now irrelevant) standing stature S directly -
+        # otherwise the head would stay pinned near standing height while the body sits down.
+        Rh = head_rot if head_rot is not None else Matrix.Identity(3)
+        hc_stand_z = S - (0.67 + 0.28 * s.vault) * hr - S * 0.01   # nh_neo_hominin.build_human()'s own hc.z formula
+        off = Vector((0, 0.004 * k, (S - (top - 0.002) * k) - hc_stand_z))
+        O = hc + Rh @ off
+        neck = hc + Rh @ Vector((0, hr * 0.25, -hr * 0.70))
+        parts = make_head(H, S, O, neck, extra_rot=head_rot)
 
         def to_object(self, name):
             if H.get("fur"):
@@ -369,11 +401,15 @@ def install(spec, head):
             return orig_to(self, name)
         nh.MeshBuilder.to_object = to_object
         try:
-            return orig_finish(b, s, S, zh, hc, hr, fine)
+            return orig_finish(b, s, S, zh, hc, hr, fine, head_rot=head_rot, props=props)
         finally:
             nh.MeshBuilder.to_object = orig_to
     q._finish = finish
 
+
+REST = "--rest" in sys.argv   # seated, knapping a stone (HomoErectusRest.fbx); the same generic
+                              # sit_knap pose nh_neo_hominin.py built for homo_sapiens.py, made to
+                              # work with this module's sculpted head via install()'s finish() above
 
 SPEC = q.Spec(
     name="HomoErectus",
@@ -384,6 +420,9 @@ SPEC = q.Spec(
     chin=0.0, midface=0.6, vault=0.5, bun=0.4, beard=0.0, long_hair=0.0,
     human_face=True, human_body=True, muscles=True, max_tris=4200, voxel=0.010, fine_tris=3000,
 )
+if REST:
+    SPEC.name += "Rest"
+    SPEC.pose = "sit_knap"
 
 HEAD_ERECTUS = dict(pitch=5, vault=1.0, length=1.04, breadth=1.0, brow=1.0, prog=1.0, nose=1.0, chin=0.0, cheek=1.0,
                     jaw=1.05, keel=0.0, occ=1.0, hair=(0.07, 0.05, 0.04), skin=(0.40, 0.27, 0.20),

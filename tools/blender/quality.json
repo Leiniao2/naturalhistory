@@ -22,7 +22,15 @@
       "detail": "skin",
       "mapSize": 1024
     },
+    "HomoErectusRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
     "HomoFloresiensis": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoFloresiensisRest": {
       "detail": "skin",
       "mapSize": 1024
     },
@@ -30,7 +38,15 @@
       "detail": "skin",
       "mapSize": 1024
     },
+    "HomoHabilisRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
     "HomoHeidelbergensis": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
+    "HomoHeidelbergensisRest": {
       "detail": "skin",
       "mapSize": 1024
     },
@@ -38,7 +54,15 @@
       "detail": "skin",
       "mapSize": 1024
     },
+    "HomoNalediRest": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
     "OrrorinTugenensis": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "OrrorinTugenensisRest": {
       "detail": "fur",
       "mapSize": 1024
     },
@@ -46,7 +70,15 @@
       "detail": "fur",
       "mapSize": 1024
     },
+    "ParanthropusBoiseiRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
     "ParanthropusRobustus": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ParanthropusRobustusRest": {
       "detail": "fur",
       "mapSize": 1024
     },
@@ -174,6 +206,9 @@
       "detail": "shell"
     },
     "AegyptopithecusZeuxis": {
+      "detail": "skin"
+    },
+    "AegyptopithecusZeuxisRest": {
       "detail": "skin"
     },
     "AenocyonDirus": {
@@ -358,6 +393,11 @@
       "hero": true
     },
     "ArsinoitheriumZitteli": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ArsinoitheriumZitteliRest": {
       "detail": "skin",
       "mapSize": 1024,
       "hero": true
@@ -968,6 +1008,11 @@
       "mapSize": 1024,
       "hero": true
     },
+    "EmbolotheriumAndrewsiRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
     "Enchodus": {
       "detail": "scales"
     },
@@ -996,6 +1041,9 @@
       "hero": true
     },
     "EohippusAngustidens": {
+      "detail": "fur"
+    },
+    "EohippusAngustidensRest": {
       "detail": "fur"
     },
     "Eoraptor": {
@@ -1346,6 +1394,9 @@
     "HyaenodonHorridus": {
       "detail": "skin"
     },
+    "HyaenodonHorridusRest": {
+      "detail": "skin"
+    },
     "Hybodus": {
       "detail": "skin"
     },
@@ -1364,6 +1415,9 @@
       "detail": "scales"
     },
     "HyracodonNebraskensis": {
+      "detail": "hide"
+    },
+    "HyracodonNebraskensisRest": {
       "detail": "hide"
     },
     "HystrixCristata": {
@@ -1686,6 +1740,11 @@
       "mapSize": 1024,
       "hero": true
     },
+    "MegaceropsColoradensisRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
     "Megachirella": {
       "detail": "scales"
     },
@@ -1764,6 +1823,9 @@
       "detail": "skin"
     },
     "MesohippusBairdi": {
+      "detail": "fur"
+    },
+    "MesohippusBairdiRest": {
       "detail": "fur"
     },
     "Mesolimulus": {
@@ -2399,6 +2461,10 @@
       "detail": "fur",
       "mapSize": 1024
     },
+    "SimbakubwaKutokaafrikaRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
     "Simosuchus": {
       "detail": "scales"
     },
@@ -2716,6 +2782,11 @@
       "detail": "shell"
     },
     "UintatheriumAnceps": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "UintatheriumAncepsRest": {
       "detail": "skin",
       "mapSize": 1024,
       "hero": true
@@ -3124,6 +3195,10 @@
       "detail": "fur"
     },
     "ArchaeoindrisFontoynontii": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ArchaeoindrisFontoynontiiRest": {
       "detail": "fur",
       "mapSize": 1024
     },

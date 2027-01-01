@@ -20,8 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="MesohippusBairdi",
+    name="MesohippusBairdiRest" if REST else "MesohippusBairdi",
+    rest=REST,
     # ~60 cm at the shoulder, ~1.2 m long (Wikipedia; AMNH / Smithsonian mounts): a slim small horse /
     # duiker build, the back slightly higher at the croup, muscular upper limbs over slender cannons
     length=0.74, shoulder=0.82, hip=0.85, width=0.15, depth=0.165, belly=1.03,

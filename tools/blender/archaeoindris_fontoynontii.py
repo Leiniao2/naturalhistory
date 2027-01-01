@@ -30,8 +30,11 @@ import nh_model as nh  # noqa: E402
 DARK = (0.17, 0.15, 0.14)
 WHITE = (0.80, 0.78, 0.74)
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = P.make(
-    "Strep", "ArchaeoindrisFontoynontii", 2.2,
+    "Strep", "ArchaeoindrisFontoynontiiRest" if REST else "ArchaeoindrisFontoynontii", 2.2,
+    rest=REST,
     length=0.46, shoulder=0.64, hip=0.55, width=0.135, depth=0.17, belly=1.0,
     fore_r=0.05, hind_r=0.058, shin=0.78, foot="hand", foot_r=0.046, toes=5, hock=0.1, stride=0.07,
     neck_len=0.13, neck_angle=12, neck_r=0.08,

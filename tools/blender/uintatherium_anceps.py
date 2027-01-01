@@ -32,8 +32,13 @@ COAT = (0.46, 0.41, 0.36)
 KNOB = (0.42, 0.37, 0.32)       # skin-covered bony knobs: the same hide as the head, a little darker
 IVORY = (0.86, 0.82, 0.70)
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+                              # (build_bronto() passes this through cs.build_rhino's own REST
+                              # mechanism unchanged; nothing here needed to change for it)
+
 RHINO = r.Rhino(
-    name="UintatheriumAnceps",
+    name="UintatheriumAncepsRest" if REST else "UintatheriumAnceps",
+    rest=REST,
     # (y, belly z, back z, half-width). Shoulder ~1.5 m on a 3.3-4 m body (Wikipedia; Marsh 1886
     # skeletal; Yale, Smithsonian and Japanese mounts): a broad, deep barrel, the back nearly level
     # with the withers a little higher, long straight columnar legs (belly ~0.38-0.42 of height)

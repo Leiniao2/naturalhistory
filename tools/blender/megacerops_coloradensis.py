@@ -32,8 +32,13 @@ import embolotherium_andrewsi as emb  # noqa: E402
 COAT = (0.47, 0.42, 0.36)
 HORN_COL = (0.43, 0.38, 0.32)     # skin-covered bone
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+                              # (build_bronto() passes this through cs.build_rhino's own REST
+                              # mechanism unchanged; nothing here needed to change for it)
+
 RHINO = r.Rhino(
-    name="MegaceropsColoradensis",
+    name="MegaceropsColoradensisRest" if REST else "MegaceropsColoradensis",
+    rest=REST,
     # (y, belly z, back z, half-width). Shoulder ~2.5 m on a ~4.6-5 m body (Wikipedia; AMNH/USNM
     # Brontotherium hatcheri mount, side and front views; Osborn's Brontops skeletal and life
     # restoration): tall withers over the long thoracic spines, the back falling to lower hips, a

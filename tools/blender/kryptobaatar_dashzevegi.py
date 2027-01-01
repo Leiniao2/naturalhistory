@@ -26,8 +26,11 @@ import nh_pal_pillar as P  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402
 from mathutils import Euler, Vector  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="Kryptobaatar",
+    name="KryptobaatarRest" if REST else "Kryptobaatar",
+    rest=REST,
     length=0.30, shoulder=0.22, hip=0.255, width=0.085, depth=0.08, belly=1.05, arch=0.03,
     fore_r=0.024, hind_r=0.036, shin=0.6, foot="paw", foot_r=0.024, toes=5, hock=0.45, stride=0.04,
     neck_len=0.05, neck_angle=20, neck_r=0.07,

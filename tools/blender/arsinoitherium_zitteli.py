@@ -35,8 +35,13 @@ COAT = (0.40, 0.36, 0.32)
 HORN = (0.33, 0.30, 0.26)       # horn covering (keratin or skin, inferred): a little darker than the hide
 KNOB = (0.36, 0.33, 0.29)
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+                              # (build_bronto() passes this through cs.build_rhino's own REST
+                              # mechanism unchanged; nothing here needed to change for it)
+
 RHINO = r.Rhino(
-    name="ArsinoitheriumZitteli",
+    name="ArsinoitheriumZitteliRest" if REST else "ArsinoitheriumZitteli",
+    rest=REST,
     # (y, belly z, back z, half-width). 1.75 m at the shoulder, ~3 m long (Wikipedia; NHM London
     # mount; Andrews 1906 and Abel 1919 skeletals; M. Anton restoration): a short, deep, broad
     # trunk high on tall pillar legs (belly ~0.45 of the shoulder height), the back level from the

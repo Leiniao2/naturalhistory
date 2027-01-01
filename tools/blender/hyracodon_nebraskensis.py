@@ -20,8 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 import nh_pal_pillar as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (...Rest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="HyracodonNebraskensis",
+    name="HyracodonNebraskensisRest" if REST else "HyracodonNebraskensis",
+    rest=REST,
     length=0.74, shoulder=0.8, hip=0.83, width=0.17, depth=0.2, arch=0.01, belly=1.05,
     fore_r=0.054, hind_r=0.07, shin=0.5, foot="hoof", foot_r=0.03, hock=0.75, stride=0.12,
     neck_len=0.36, neck_angle=40, neck_r=0.095,
