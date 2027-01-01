@@ -9,9 +9,9 @@ with a darker back (unknown).
 Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/pakicetus_attocki.py -- [--render out.png]
+  blender --background --python tools/blender/pakicetus_attocki.py -- [--rest] [--render out.png]
 
-Output: Assets/Resources/Models/Species/PakicetusAttocki.fbx
+Output: Assets/Resources/Models/Species/PakicetusAttocki.fbx (--rest: PakicetusAttockiRest.fbx)
 """
 
 import sys
@@ -22,8 +22,11 @@ import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 import nh_pal_pillar as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (PakicetusAttockiRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="PakicetusAttocki",
+    name="PakicetusAttockiRest" if REST else "PakicetusAttocki",
+    rest=REST,
     # Thewissen et al. 2001 skeleton / restorations: a deep, stocky trunk on fairly slender legs
     # (trunk depth ~ leg length), short thick neck, big long head carried low, thick tapering tail
     length=0.74, shoulder=0.70, hip=0.74, width=0.15, depth=0.18, belly=1.04,

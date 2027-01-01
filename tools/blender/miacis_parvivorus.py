@@ -10,9 +10,9 @@ small rounded ears. Coat: warm grey-brown with darker rings on the tail and a pa
 Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/miacis_parvivorus.py -- [--render out.png]
+  blender --background --python tools/blender/miacis_parvivorus.py -- [--rest] [--render out.png]
 
-Output: Assets/Resources/Models/Species/MiacisParvivorus.fbx
+Output: Assets/Resources/Models/Species/MiacisParvivorus.fbx (--rest: MiacisParvivorusRest.fbx)
 """
 
 import sys
@@ -22,8 +22,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 import nh_face_post as fp  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (MiacisParvivorusRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="MiacisParvivorus",
+    name="MiacisParvivorusRest" if REST else "MiacisParvivorus",
+    rest=REST,
     length=0.62, shoulder=0.34, hip=0.36, width=0.095, depth=0.108, arch=0.03, belly=1.05,
     fore_r=0.032, hind_r=0.042, shin=0.6, foot="paw", foot_r=0.032, toes=5, hock=0.3, stride=0.07,
     neck_len=0.15, neck_angle=25, neck_r=0.06,
@@ -41,7 +44,10 @@ SPEC = q.Spec(
     nose_pad=0.8, nostrils=0.22, nostril_style="side", lip=0.008, lip_corner=-0.2, face_res=1, cheek=0.07,
 )
 
-L = q.Layout(SPEC)
+# REST: built from the lowered rest_spec() copy, so the paint / whisker anchors (fixed at module
+# load, before nh_face_post's hook runs on the finished model) settle down with the rest of the
+# head instead of staying at the standing pose's height (the cached-Layout-at-import-time gotcha).
+L = q.Layout(q.rest_spec(SPEC) if SPEC.rest else SPEC)
 k = SPEC.head_len
 # genet face pattern and whiskers (nh_face_post, model space from the head layout)
 FACE = dict(

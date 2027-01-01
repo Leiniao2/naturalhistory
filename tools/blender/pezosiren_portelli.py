@@ -9,9 +9,9 @@ sea grass in shallow coastal water. Skin: grey-brown, wrinkled (unknown).
 Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/pezosiren_portelli.py -- [--render out.png]
+  blender --background --python tools/blender/pezosiren_portelli.py -- [--rest] [--render out.png]
 
-Output: Assets/Resources/Models/Species/PezosirenPortelli.fbx
+Output: Assets/Resources/Models/Species/PezosirenPortelli.fbx (--rest: PezosirenPortelliRest.fbx)
 """
 
 import sys
@@ -22,8 +22,11 @@ import nh_pal_quad as q  # noqa: E402
 import nh_pal_pillar as P  # noqa: E402
 import nh_face_post as fp  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (PezosirenPortelliRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="PezosirenPortelli",
+    name="PezosirenPortelliRest" if REST else "PezosirenPortelli",
+    rest=REST,
     # ~2.1 m long (Domning 2001): a long, deep, heavy-ribbed barrel on short stout legs (hippo- or
     # pig-like), the belly low; a sirenian head with a down-turned, fleshy, bristly snout; a long,
     # thick, tapering tail without a fluke
@@ -44,7 +47,11 @@ SPEC = q.Spec(
     lip_corner=0.35, face_res=1,
 )
 
-L = q.Layout(SPEC)
+# REST: built from the lowered rest_spec() copy, so the whisker / paint anchors (fixed at module
+# load, before nh_face_post's hook runs on the finished model) settle down with the rest of the
+# head instead of staying at the standing pose's height (the cached-Layout-at-import-time gotcha,
+# same as taeniolabis_taoensis.py).
+L = q.Layout(q.rest_spec(SPEC) if SPEC.rest else SPEC)
 k = SPEC.head_len
 # stiff bristles (vibrissae) over the lip pad, short and dense (nh_face_post)
 FACE = dict(
@@ -58,12 +65,20 @@ fp.hook(FACE)
 
 
 def extra(b, L):
-    """A full barrel (no waist between shoulder and haunch), columnar legs, short toes."""
+    """A full barrel (no waist between shoulder and haunch), columnar legs, short toes.
+
+    REST: both barrel-fill shells below are sized in units of Spec.depth (which rest_spec()
+    never shrinks, unlike shoulder/hip) and are wider/deeper than the generic torso()'s own
+    chest/mid/rump shells that rest_spec()'s drop was solved against, so once the body has
+    settled low on folded legs they too need P.floor_z()'s clamp to keep their underside from
+    punching through the ground (the same gotcha nh_pal_pillar.brisket() already guards against)."""
     s = L.s
     mid = L.sh.lerp(L.hp, 0.5)
-    b.add(q.nh.ellipsoid((0, mid.y, mid.z - s.depth * 0.3), (s.width * 1.0, s.length * 0.45, s.depth * 0.78)), s.coat)
+    cz, rz = P.floor_z(mid.z - s.depth * 0.3, s.depth * 0.78, L)
+    b.add(q.nh.ellipsoid((0, mid.y, cz), (s.width * 1.0, s.length * 0.45, rz)), s.coat)
     # the thick tail root runs on from the haunches (no collar)
-    b.add(q.nh.ellipsoid(tuple(L.hp + q.Vector((0, s.length * 0.22, -s.depth * 0.35))), (s.width * 0.62, s.length * 0.25, s.depth * 0.6)), s.coat)
+    tz, trz = P.floor_z(L.hp.z - s.depth * 0.35, s.depth * 0.6, L)
+    b.add(q.nh.ellipsoid((L.hp.x, L.hp.y + s.length * 0.22, tz), (s.width * 0.62, s.length * 0.25, trz)), s.coat)
     P.brisket(b, L, drop=0.15)
     P.neck_fill(b, L)
     P.pillar_legs(b, L, thick=0.95)

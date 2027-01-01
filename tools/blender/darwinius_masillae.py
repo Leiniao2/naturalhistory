@@ -9,9 +9,9 @@ with a pale belly and a dark face (unknown).
 Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/darwinius_masillae.py -- [--render out.png]
+  blender --background --python tools/blender/darwinius_masillae.py -- [--rest] [--render out.png]
 
-Output: Assets/Resources/Models/Species/DarwiniusMasillae.fbx
+Output: Assets/Resources/Models/Species/DarwiniusMasillae.fbx (--rest: DarwiniusMasillaeRest.fbx)
 """
 
 import sys
@@ -21,8 +21,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (DarwiniusMasillaeRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="DarwiniusMasillae",
+    name="DarwiniusMasillaeRest" if REST else "DarwiniusMasillae",
+    rest=REST,
     # adapiform ("Ida", Messel, 47 Ma): 58 cm total with a tail ~1.4x head-body; lemur-like
     # long hind legs, short muzzle, big forward-facing eyes, grasping hands with nails
     length=0.42, shoulder=0.45, hip=0.51, width=0.1, depth=0.11,

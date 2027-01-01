@@ -9,9 +9,9 @@ belly (unknown).
 Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/leptictidium_nasutum.py -- [--render out.png]
+  blender --background --python tools/blender/leptictidium_nasutum.py -- [--rest] [--render out.png]
 
-Output: Assets/Resources/Models/Species/LeptictidiumNasutum.fbx
+Output: Assets/Resources/Models/Species/LeptictidiumNasutum.fbx (--rest: LeptictidiumNasutumRest.fbx)
 """
 
 import sys
@@ -22,8 +22,11 @@ import nh_pal_quad as q  # noqa: E402
 import nh_face_post as fp  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (LeptictidiumNasutumRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="LeptictidiumNasutum",
+    name="LeptictidiumNasutumRest" if REST else "LeptictidiumNasutum",
+    rest=REST,
     length=0.4, shoulder=0.78, hip=0.6, width=0.095, depth=0.11, biped=True,
     fore_r=0.026, hind_r=0.062, shin=0.45, foot="hand", foot_r=0.038, toes=4, hock=0.95, stride=0.05,
     neck_len=0.13, neck_angle=25, neck_r=0.06,
@@ -40,7 +43,10 @@ SPEC = q.Spec(
 )
 
 # pale eye ring (sengis; Artist's Impression restoration) and a pale throat (nh_face_post)
-_L = q.Layout(SPEC)
+# REST: built from the lowered rest_spec() copy, so the paint anchors (fixed at module load,
+# before nh_face_post's hook runs on the finished model) settle down with the rest of the head
+# instead of staying at the standing pose's height (the cached-Layout-at-import-time gotcha).
+_L = q.Layout(q.rest_spec(SPEC) if SPEC.rest else SPEC)
 _k = SPEC.head_len
 fp.hook(dict(paint=[(_L.h(0.34, -0.25, 0.12), (0.27 * _k, 0.27 * _k, 0.25 * _k), (0.86, 0.80, 0.68), 0.75),
                     (_L.h(0.0, -0.3, -0.35), (0.2 * _k, 0.3 * _k, 0.12 * _k), (0.85, 0.78, 0.64), 0.8)]))

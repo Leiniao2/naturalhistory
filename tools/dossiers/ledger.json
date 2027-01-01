@@ -417,9 +417,9 @@
   "kind": "animal",
   "model": "AiluravusMacrurus",
   "verdict": "good",
-  "rounds": 12,
-  "date": "2026-12-28",
-  "note": "tail to 60% of total (1.5x HB), level, fluffy lobed plume; head 0.17->0.14, broad squirrel face; sizeCm 70->100 + desc; mapLeg 0.11/0.35. Unverified in-game",
+  "rounds": 13,
+  "date": "2026-12-31",
+  "note": "tail to 60% of total (1.5x HB), level, fluffy lobed plume; head 0.17->0.14, broad squirrel face; sizeCm 70->100 + desc; mapLeg 0.11/0.35. Unverified in-game | added restModel (AiluravusMacrurusRest): free nh_pal_quad.py rest=REST wiring, plus the fp.hook stale-cached-Layout fix (eye-ring/lip paint and whisker anchors now rebuilt from rest_spec()'s lowered Layout, same as taeniolabis_taoensis.py) - the custom bushy_tail()/tail_len=0 hook already reads the build-time L (hip position), so the plume settles and arcs off the lowered rump correctly with no change needed there. Visually verified (Blender render, 3 views). Unverified in-game.",
   "dossier": "tools/dossiers/animals/ailuravus_macrurus.md"
  },
  "akmonistion_zangerli": {
@@ -4674,9 +4674,9 @@
   "kind": "animal",
   "model": "DarwiniusMasillae",
   "verdict": "improved",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "brown-lemur face mask, smaller sunk eyes, cupped ears, bushier arched tail, slimmer hips, fur detail; colour/face inferred (no life restoration source), ears still disc-like",
+  "rounds": 12,
+  "date": "2026-12-31",
+  "note": "brown-lemur face mask, smaller sunk eyes, cupped ears, bushier arched tail, slimmer hips, fur detail; colour/face inferred (no life restoration source), ears still disc-like | added restModel (DarwiniusMasillaeRest): free nh_pal_quad.py rest=REST wiring (no fp.hook/cached Layout, no extra() hook to re-check) - curled up with the tail arched over the rump and folded legs. Visually verified (Blender render, 3 views). Unverified in-game.",
   "dossier": "tools/dossiers/animals/darwinius_masillae.md"
  },
  "darwinopterus_modularis": {
@@ -9687,9 +9687,9 @@
   "kind": "animal",
   "model": "LeptictidiumNasutum",
   "verdict": "improved",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "re-audit: smaller head with thin proboscis snout, short jaw, bigger eye + pale ring, body raised/tilted, rufous coat, fused ears; body tilt still shallow",
+  "rounds": 12,
+  "date": "2026-12-31",
+  "note": "re-audit: smaller head with thin proboscis snout, short jaw, bigger eye + pale ring, body raised/tilted, rufous coat, fused ears; body tilt still shallow | added restModel (LeptictidiumNasutumRest): free nh_pal_quad.py rest=REST wiring, plus the fp.hook stale-cached-Layout fix (nh_face_post's pale eye-ring/throat paint anchors now rebuilt from rest_spec()'s lowered Layout, same as taeniolabis_taoensis.py) - a crouched hopper's rest, weight on the prominent folded haunches, forelimbs tucked under the chin. Judgment call: the haunch balls read a little prominent/ball-like close up (large hind_r relative to body, inherent to the existing walking Spec, not changed here). Visually verified (Blender render, 3 views). Unverified in-game.",
   "dossier": "tools/dossiers/animals/leptictidium_nasutum.md"
  },
  "leptocycas": {
@@ -11226,9 +11226,9 @@
   "kind": "animal",
   "model": "MiacisParvivorus",
   "verdict": "improved",
-  "rounds": 8,
-  "date": "2026-12-28",
-  "note": "re-audit: slender tapering tail (was even sausage), fused pointed ears (cup ears baked black), deeper arched trunk; sizeCm 30 is head-body but mesh span includes tail",
+  "rounds": 9,
+  "date": "2026-12-31",
+  "note": "re-audit: slender tapering tail (was even sausage), fused pointed ears (cup ears baked black), deeper arched trunk; sizeCm 30 is head-body but mesh span includes tail | added restModel (MiacisParvivorusRest): free nh_pal_quad.py rest=REST wiring, plus the fp.hook stale-cached-Layout fix (the genet face pattern / whisker anchors now rebuilt from rest_spec()'s lowered Layout, same as taeniolabis_taoensis.py) - low genet-like crouch, tail trailing flat along the ground. Visually verified (Blender render, 3 views). Unverified in-game.",
   "dossier": "tools/dossiers/animals/miacis_parvivorus.md"
  },
  "micraster_coranguinum": {
@@ -12738,9 +12738,9 @@
   "kind": "animal",
   "model": "PakicetusAttocki",
   "verdict": "good",
-  "rounds": 10,
-  "date": "2026-12-28",
-  "note": "re-audit b23: longer legs/slimmer trunk (belly clearance 0.36->0.47 of height, mapHip 0.39->0.49), slimmer tail, no pig-disc nose, bigger teeth; 15414->15494 tris; unverified in-game",
+  "rounds": 11,
+  "date": "2026-12-31",
+  "note": "re-audit b23: longer legs/slimmer trunk (belly clearance 0.36->0.47 of height, mapHip 0.39->0.49), slimmer tail, no pig-disc nose, bigger teeth; 15414->15494 tris; unverified in-game | added restModel (PakicetusAttockiRest): free nh_pal_quad.py rest=REST wiring (no fp.hook/cached Layout; extra()/more() already take L/surf as build-time parameters so the brisket/neck fill and tooth row settle with the rest of the head automatically) - low sprawled pose, teeth and eyes stay correctly placed. Visually verified (Blender render, 3 views). Unverified in-game.",
   "dossier": "tools/dossiers/animals/pakicetus_attocki.md"
  },
  "palaeancistrus": {
@@ -13602,9 +13602,9 @@
   "kind": "animal",
   "model": "PezosirenPortelli",
   "verdict": "good",
-  "rounds": 17,
-  "date": "2026-12-28",
-  "note": "head 0.38->0.48 fleshy manatee face (lip lobes, slit nostrils, side eyes), no head collar; round tail; shoulders lowered; mapLeg 0.28/0.68. Unverified in-game",
+  "rounds": 18,
+  "date": "2026-12-31",
+  "note": "head 0.38->0.48 fleshy manatee face (lip lobes, slit nostrils, side eyes), no head collar; round tail; shoulders lowered; mapLeg 0.28/0.68. Unverified in-game | added restModel (PezosirenPortelliRest): needed more than trivial wiring, as flagged - fixed the same stale-cached-Layout bug as taeniolabis_taoensis.py (the bristle/lip-pad paint anchors were computed from q.Layout(SPEC) at module import, before REST lowers the head; now rebuilt from rest_spec()'s Layout), and wrapped extra()'s two barrel-fill shells (full barrel + tail-root, sized in Spec.depth units like nh_pal_pillar.brisket()) in nh_pal_pillar.floor_z() so they can't punch through the ground once the body settles low - verified by hand that the generic torso() caps (chest shell) were already the binding constraint for this species' proportions so this was a defense-in-depth fix, not an observed clip. pillar_legs()/toes() were already REST-aware (no change needed). Low barrel-bodied sprawl, whiskers correctly on the lip pad, no ground clipping observed. Visually verified (Blender render, 3 views). Unverified in-game.",
   "dossier": "tools/dossiers/animals/pezosiren_portelli.md"
  },
  "phacops_latifrons": {

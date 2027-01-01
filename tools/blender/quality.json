@@ -244,6 +244,9 @@
     "AiluravusMacrurus": {
       "detail": "skin"
     },
+    "AiluravusMacrurusRest": {
+      "detail": "skin"
+    },
     "Akmonistion": {
       "detail": "skin"
     },
@@ -797,6 +800,9 @@
       "detail": "scales"
     },
     "DarwiniusMasillae": {
+      "detail": "fur"
+    },
+    "DarwiniusMasillaeRest": {
       "detail": "fur"
     },
     "Darwinopterus": {
@@ -1587,6 +1593,9 @@
     "LeptictidiumNasutum": {
       "detail": "skin"
     },
+    "LeptictidiumNasutumRest": {
+      "detail": "skin"
+    },
     "Leptodus": {
       "detail": "shell"
     },
@@ -1859,6 +1868,9 @@
     "MiacisParvivorus": {
       "detail": "skin"
     },
+    "MiacisParvivorusRest": {
+      "detail": "skin"
+    },
     "Microraptor": {
       "detail": "scales"
     },
@@ -2015,6 +2027,9 @@
     "PakicetusAttocki": {
       "detail": "skin"
     },
+    "PakicetusAttockiRest": {
+      "detail": "skin"
+    },
     "Palaeocoma": {
       "detail": "shell"
     },
@@ -2086,6 +2101,9 @@
       "detail": "scales"
     },
     "PezosirenPortelli": {
+      "detail": "skin"
+    },
+    "PezosirenPortelliRest": {
       "detail": "skin"
     },
     "PhareodusEncaustus": {

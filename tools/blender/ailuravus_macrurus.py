@@ -9,9 +9,9 @@ with a pale belly (unknown).
 Faces -Y, pivot on the ground.
 
 Usage:
-  blender --background --python tools/blender/ailuravus_macrurus.py -- [--render out.png]
+  blender --background --python tools/blender/ailuravus_macrurus.py -- [--rest] [--render out.png]
 
-Output: Assets/Resources/Models/Species/AiluravusMacrurus.fbx
+Output: Assets/Resources/Models/Species/AiluravusMacrurus.fbx (--rest: AiluravusMacrurusRest.fbx)
 """
 
 import sys
@@ -24,8 +24,11 @@ import nh_face_post as fp  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector, Euler  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (AiluravusMacrurusRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="AiluravusMacrurus",
+    name="AiluravusMacrurusRest" if REST else "AiluravusMacrurus",
+    rest=REST,
     length=0.38, shoulder=0.24, hip=0.29, width=0.095, depth=0.1, arch=0.03,
     fore_r=0.028, hind_r=0.04, shin=0.6, foot="paw", foot_r=0.025, toes=5, hock=0.4, stride=0.05,
     neck_len=0.08, neck_angle=30, neck_r=0.075,
@@ -45,7 +48,10 @@ SPEC = q.Spec(
     ear_cup=0.6, ear_w=0.4, ear_turn=30,
 )
 
-L = q.Layout(SPEC)
+# REST: built from the lowered rest_spec() copy, so the paint / whisker anchors (fixed at module
+# load, before nh_face_post's hook runs on the finished model) settle down with the rest of the
+# head instead of staying at the standing pose's height (the cached-Layout-at-import-time gotcha).
+L = q.Layout(q.rest_spec(SPEC) if SPEC.rest else SPEC)
 k = SPEC.head_len
 # squirrel face pattern: pale eye ring, pale lips and chin; long dark whiskers (nh_face_post)
 FACE = dict(
