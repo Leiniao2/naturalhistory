@@ -786,9 +786,9 @@
   "kind": "animal",
   "model": "AndrewsarchusMongoliensis",
   "verdict": "improved",
-  "rounds": 16,
-  "date": "2026-12-28",
-  "note": "re-audit b23: legs no longer pillars (slimmer, longer, muscle+knobs, cloven hooves), belly clearance 0.40->0.45 (mapHip 0.45), head 13% shorter, neck lower, wider zygomas; 18823->18541 tris; left: pebbly skin bake, tubular trunk (nh_pal_quad); unverified in-game",
+  "rounds": 17,
+  "date": "2026-12-31",
+  "note": "re-audit b23: legs no longer pillars (slimmer, longer, muscle+knobs, cloven hooves), belly clearance 0.40->0.45 (mapHip 0.45), head 13% shorter, neck lower, wider zygomas; 18823->18541 tris; left: pebbly skin bake, tubular trunk (nh_pal_quad); unverified in-game | added restModel (AndrewsarchusMongoliensisRest): standard nh_pal_quad rest_spec()/leg_rest() wiring; this species' own legs_detail() (standing-leg muscle/wrist-hock knob/fetlock/hoof decorations) got a REST variant along the folded leg (same pattern as archaeotherium_mortoni's limb_detail()). This species' torso is deep relative to its leg radii, so rest_spec()'s rump-shell cap (not leg clearance) is the binding constraint - the body settles into a crouch/kneel rather than a full sphinx recline (same documented compromise as archaeotherium_mortoni); no floating or ground-clipping geometry (checked both render angles). Visually verified (Blender render, 3 views). Unverified in-game.",
   "dossier": "tools/dossiers/animals/andrewsarchus_mongoliensis.md"
  },
  "andrias_matthewi": {
@@ -1236,9 +1236,9 @@
   "kind": "animal",
   "model": "ArchaeolemurMajori",
   "verdict": "good",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "Stocky short-limbed body, short monkey-like face with rhinarium, forward set eyes under brow, round ears, bushy buff tail carried up, grey coat after the Wikimedia restoration; mapHip 0.46->0.19 (tail raises mesh height). Unverified in-game.",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "Stocky short-limbed body, short monkey-like face with rhinarium, forward set eyes under brow, round ears, bushy buff tail carried up, grey coat after the Wikimedia restoration; mapHip 0.46->0.19 (tail raises mesh height). Unverified in-game. | added restModel (ArchaeolemurMajoriRest): free - built via nh_primate.py's P.make()/P.run() (forwards straight into nh_pal_quad.Spec/main()), so rest=True alone settles the whole body; no extra()/surface() hooks and the custom Painter subclass reads self.L/self.s per call (not a module-cached Layout), so nothing needed a REST-specific change. Visually verified (Blender render, 2 views): tail (held up, unaffected by REST since tail_angle > 15) and buff rump patch read correctly in the lowered crouch. Unverified in-game.",
   "dossier": "tools/dossiers/animals/archaeolemur_majori.md"
  },
  "archaeolepis_mane": {
@@ -2010,9 +2010,9 @@
   "kind": "animal",
   "model": "BarylambdaFaberi",
   "verdict": "good",
-  "rounds": 9,
-  "date": "2026-12-28",
-  "note": "b27: thick tapering hanging tail, head carried low, smaller nose pad/shorter snout; mapHip 0.34",
+  "rounds": 10,
+  "date": "2026-12-31",
+  "note": "b27: thick tapering hanging tail, head carried low, smaller nose pad/shorter snout; mapHip 0.34 | added restModel (BarylambdaFaberiRest): standard nh_pal_quad rest_spec()/leg_rest() wiring; this species' own smooth_legs() (a smooth overlay tube hiding the builder's elbow/knee grooves) got a REST variant following leg_rest()'s folded-forward joint geometry instead of the standing joints, so the overlay settles with the rest of the leg instead of floating at the old standing position. Visually verified (Blender render, 2 views): coherent crouched pose, tail trailing on the ground, no floating geometry. Unverified in-game.",
   "dossier": "tools/dossiers/animals/barylambda_faberi.md"
  },
  "baryonyx_walkeri": {
@@ -4719,9 +4719,9 @@
   "kind": "animal",
   "model": "DaubentoniaMadagascariensis",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-28",
-  "note": "Pale face with dusky eye rings, orange eyes 0.14, huge black cupped ears, pink nose, grizzled black coat, long spread fingers with thin 3rd finger instead of forward sticks; tail still a smooth bushy tube. Unverified in-game.",
+  "rounds": 4,
+  "date": "2026-12-31",
+  "note": "Pale face with dusky eye rings, orange eyes 0.14, huge black cupped ears, pink nose, grizzled black coat, long spread fingers with thin 3rd finger instead of forward sticks; tail still a smooth bushy tube. Unverified in-game. | added restModel (DaubentoniaMadagascariensisRest): built via nh_primate.py/nh_pal_quad; the custom Painter subclass is already REST-safe (reads self.L/self.s per call), but the finger() hook (the long skeletal third finger on each hand) anchored itself at the standing stride-based forefoot position - gave it a REST variant anchored at leg_rest()'s folded-forward front-foot position instead. Visually verified (Blender render, 2 views): fingers correctly attached at both forefeet in the lowered pose, no floating geometry. Unverified in-game.",
   "dossier": "tools/dossiers/animals/daubentonia_madagascariensis.md"
  },
  "dawsonites": {
@@ -6276,9 +6276,9 @@
   "kind": "animal",
   "model": "EpoicotheriumUnicum",
   "verdict": "good",
-  "rounds": 11,
-  "date": "2026-12-28",
-  "note": "b27: mole head (narrower head, tapered pink-tipped snout, small eyes, no nostril balls), shoulder ridge hidden, darker coat, longer tail",
+  "rounds": 12,
+  "date": "2026-12-31",
+  "note": "b27: mole head (narrower head, tapered pink-tipped snout, small eyes, no nostril balls), shoulder ridge hidden, darker coat, longer tail | added restModel (EpoicotheriumUnicumRest): standard nh_pal_quad rest_spec()/leg_rest() wiring; this species' own claws() hook (big digging claws on all 4 feet) got a REST variant anchored at leg_rest()'s folded-forward foot positions instead of the standing stride-based ones. Visually verified (Blender render, 2 views): claws correctly attached at all 4 feet in the lowered pose, no floating geometry. Unverified in-game.",
   "dossier": "tools/dossiers/animals/epoicotherium_unicum.md"
  },
  "equisetites": {
@@ -6645,9 +6645,9 @@
   "kind": "animal",
   "model": "EurotamanduaJoresi",
   "verdict": "good",
-  "rounds": 9,
-  "date": "2026-12-28",
-  "note": "b27: tapering curled tail, slimmer trunk, lighter legs, head raised, shorter wedge snout without bulb",
+  "rounds": 10,
+  "date": "2026-12-31",
+  "note": "b27: tapering curled tail, slimmer trunk, lighter legs, head raised, shorter wedge snout without bulb | added restModel (EurotamanduaJoresiRest): standard nh_pal_quad rest_spec()/leg_rest() wiring (this species' extra() already used nh_pal_pillar.pillar_legs()/neck_fill(), both already REST-aware from a prior round); this species' own claws() hook (forefoot claws) got a REST variant anchored at leg_rest()'s folded-forward front-foot position. Visually verified (Blender render, 2 views): claws correctly attached at both forefeet, no floating geometry. Unverified in-game.",
   "dossier": "tools/dossiers/animals/eurotamandua_joresi.md"
  },
  "eurypterus_remipes": {
@@ -9588,9 +9588,9 @@
   "kind": "animal",
   "model": "LemurCatta",
   "verdict": "good",
-  "rounds": 4,
-  "date": "2026-12-28",
-  "note": "White face with black eye triangles/muzzle and dark crown painted per species, eyes 0.15->0.12, large rounded ears, tapering fox muzzle, tail higher; mapHip 0.30->0.26. Unverified in-game.",
+  "rounds": 5,
+  "date": "2026-12-31",
+  "note": "White face with black eye triangles/muzzle and dark crown painted per species, eyes 0.15->0.12, large rounded ears, tapering fox muzzle, tail higher; mapHip 0.30->0.26. Unverified in-game. | added restModel (LemurCattaRest): free - built via nh_primate.py/nh_pal_quad, rest=True alone settles the whole body; no leg-position-dependent hooks (the face-ring Painter and the tail-ring override both read the live Layout/tail_pts per call). Visually verified (Blender render, 2 views): iconic black/white tail rings, face mask and crown all read correctly in the lowered pose. Unverified in-game.",
   "dossier": "tools/dossiers/animals/lemur_catta.md"
  },
  "leonotis": {
@@ -10830,9 +10830,9 @@
   "kind": "animal",
   "model": "MegaladapisEdwardsi",
   "verdict": "good",
-  "rounds": 5,
-  "date": "2026-12-28",
-  "note": "Short trunk on long forelimbs (shoulders above hips, per IMI ~115-120), long tapering snout with fleshy lip, small high lateral eyes, round ears, big hands/feet, very short tail; face pattern after the M. grandidieri reconstruction (colour inferred); mapHip 0.34->0.39. Unverified in-game.",
+  "rounds": 6,
+  "date": "2026-12-31",
+  "note": "Short trunk on long forelimbs (shoulders above hips, per IMI ~115-120), long tapering snout with fleshy lip, small high lateral eyes, round ears, big hands/feet, very short tail; face pattern after the M. grandidieri reconstruction (colour inferred); mapHip 0.34->0.39. Unverified in-game. | added restModel (MegaladapisEdwardsiRest): free - built via nh_primate.py/nh_pal_quad, rest=True alone settles the whole body; no leg-position-dependent hooks. This species already has forelimbs markedly longer than the hind limbs (IMI ~115-120, by design) - rest_spec()'s constant shoulder/hip drop preserves that asymmetry under REST too, reading as a natural lowered lean. Visually verified (Blender render, 2 views): coherent, no floating geometry. Unverified in-game.",
   "dossier": "tools/dossiers/animals/megaladapis_edwardsi.md"
  },
  "megalictis_ferox": {
@@ -11091,9 +11091,9 @@
   "kind": "animal",
   "model": "MesonyxObtusidens",
   "verdict": "improved",
-  "rounds": 9,
-  "date": "2026-12-28",
-  "note": "re-audit: wedge cranium + deep blunt muzzle, shorter lower neck, thicker legs/paws/tail, fused pointed ears, tawny coat; legs still builder columns",
+  "rounds": 10,
+  "date": "2026-12-31",
+  "note": "re-audit: wedge cranium + deep blunt muzzle, shorter lower neck, thicker legs/paws/tail, fused pointed ears, tawny coat; legs still builder columns | added restModel (MesonyxObtusidensRest): standard nh_pal_quad rest_spec()/leg_rest() wiring (extra() already used nh_pal_pillar.brisket()/neck_fill(), already REST-aware); this species' own nails() hook (toe nails on all 4 feet) got a REST variant anchored at leg_rest()'s folded-forward foot positions. Visually verified (Blender render, 2 views): nails correctly attached at all 4 feet, no floating geometry. Unverified in-game.",
   "dossier": "tools/dossiers/animals/mesonyx_obtusidens.md"
  },
  "mesopithecus_pentelicus": {
@@ -11244,9 +11244,9 @@
   "kind": "animal",
   "model": "MicrocebusBerthae",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "Compact crouched body, big round head, set dark-ringed eyes (no more protruding discs), round cupped ears, pink nose, pale nose stripe, rufous coat; mapHip 0.49->0.26. Unverified in-game.",
+  "rounds": 3,
+  "date": "2026-12-31",
+  "note": "Compact crouched body, big round head, set dark-ringed eyes (no more protruding discs), round cupped ears, pink nose, pale nose stripe, rufous coat; mapHip 0.49->0.26. Unverified in-game. | added restModel (MicrocebusBerthaeRest): free - built via nh_primate.py/nh_pal_quad, rest=True alone settles the whole body; no leg-position-dependent hooks. Visually verified (Blender render, 2 views): pale nose-bridge stripe and dark eye rings read correctly in the lowered pose. Unverified in-game.",
   "dossier": "tools/dossiers/animals/microcebus_berthae.md"
  },
  "microcoleus_vaginatus": {
@@ -12855,9 +12855,9 @@
   "kind": "animal",
   "model": "PalaeolagusHaydeni",
   "verdict": "improved",
-  "rounds": 14,
-  "date": "2026-12-28",
-  "note": "re-audit: compact rabbit trunk, head raised, short broad muzzle, fused tall ears (cup ears baked black), upturned scut, fur bake; forelegs hidden under chest",
+  "rounds": 15,
+  "date": "2026-12-31",
+  "note": "re-audit: compact rabbit trunk, head raised, short broad muzzle, fused tall ears (cup ears baked black), upturned scut, fur bake; forelegs hidden under chest | added restModel (PalaeolagusHaydeniRest): standard nh_pal_quad rest_spec()/leg_rest() wiring; fixed the stale-module-load-time-Layout gotcha (the nh_face_post whisker/eye-ring/chin paint anchors were built once at import from the standing-pose Layout - now built from rest_spec(SPEC) when SPEC.rest, the same fix used in miacis_parvivorus.py) and gave the decorative 'hind feet resting flat' shells in extra() a REST-specific forward position matching leg_rest()'s hind reach instead of staying fixed behind the hip. Visually verified (Blender render, 2 views): whiskers/eye ring/chin patch land correctly on the lowered head, crouched pose reads naturally for a lagomorph (not far from its normal hunched stance). Unverified in-game.",
   "dossier": "tools/dossiers/animals/palaeolagus_haydeni.md"
  },
  "palaeoloxodon_namadicus": {
@@ -12945,9 +12945,9 @@
   "kind": "animal",
   "model": "PalaeopropithecusIngens",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "Long slender arms/short legs per IMI ~140 (shoulder 0.82->0.72), indriid muzzle + deep jaw, small forward eyes in bony orbit rims, buff-grey coat with pale face/dark muzzle after the Wikimedia restoration; mapHip 0.41->0.43. Unverified in-game.",
+  "rounds": 3,
+  "date": "2026-12-31",
+  "note": "Long slender arms/short legs per IMI ~140 (shoulder 0.82->0.72), indriid muzzle + deep jaw, small forward eyes in bony orbit rims, buff-grey coat with pale face/dark muzzle after the Wikimedia restoration; mapHip 0.41->0.43. Unverified in-game. | added restModel (PalaeopropithecusIngensRest): free - built via nh_primate.py/nh_pal_quad, rest=True alone settles the whole body; the muzzle() hook is purely head-local so it needed no change. This species' forelimbs are much longer than its hind limbs (IMI ~140, a suspensory sloth lemur, by design); rest_spec()'s constant shoulder/hip drop preserves that large gap, so under REST it settles into a front-legs-planted, haunches-down 'sitting' posture rather than an even sphinx recline - flagged as a judgement call (a reasonable resting posture for an animal that normally hangs/climbs rather than lies flat), not a bug. No floating or ground-clipping geometry. Visually verified (Blender render, 2 views). Unverified in-game.",
   "dossier": "tools/dossiers/animals/palaeopropithecus_ingens.md"
  },
  "palaeorhincodon_wardi": {
@@ -13215,9 +13215,9 @@
   "kind": "animal",
   "model": "ParaceratheriumTransouralicum",
   "verdict": "good",
-  "rounds": 20,
-  "date": "2026-12-28",
-  "note": "longer low head (head_len 0.33->0.40), columnar feet instead of boot pads, slit nostrils (beads read as second eye)",
+  "rounds": 21,
+  "date": "2026-12-31",
+  "note": "longer low head (head_len 0.33->0.40), columnar feet instead of boot pads, slit nostrils (beads read as second eye) | added restModel (ParaceratheriumTransouralicumRest): standard nh_pal_quad rest_spec()/leg_rest() wiring; this species' own extra() built its own inline pillar-leg fill and three-toed feet at standing-leg joint positions (not using nh_pal_pillar's helpers) - gave it a REST variant following leg_rest()'s folded-forward reach geometry. surface()'s three skin_fold() calls (girth/flank/shoulder creases) are pinned to absolute standing-pose z heights, so under REST they are now shifted down by the same constant drop rest_spec() applies, to stay registered on the lowered torso instead of floating above it with no visible effect. This is a huge, deep-bodied giant browser: rest_spec()'s rump/chest-shell cap (not leg clearance) is the binding constraint, so it settles into a crouch/kneel rather than a full recline (same documented compromise as archaeotherium_mortoni) - flagged as a judgement call, not a bug. No floating or ground-clipping geometry (checked both render angles). Visually verified (Blender render, 2 views, plus hero/LOD export). Unverified in-game.",
   "dossier": "tools/dossiers/animals/paraceratherium_transouralicum.md"
  },
  "paradisaea_raggiana": {
@@ -14565,9 +14565,9 @@
   "kind": "animal",
   "model": "ProlemurSimus",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-28",
-  "note": "Stocky grey-brown body, rufous crown, white lateral ear tufts, dark short blunt face, eyes 0.14->0.105, thick evenly furred tail; mapHip 0.50->0.44. Unverified in-game.",
+  "rounds": 3,
+  "date": "2026-12-31",
+  "note": "Stocky grey-brown body, rufous crown, white lateral ear tufts, dark short blunt face, eyes 0.14->0.105, thick evenly furred tail; mapHip 0.50->0.44. Unverified in-game. | added restModel (ProlemurSimusRest): free - built via nh_primate.py/nh_pal_quad, rest=True alone settles the whole body; no leg-position-dependent hooks. Visually verified (Blender render, 2 views): rufous crown and white ear tufts read correctly in the lowered pose. Unverified in-game.",
   "dossier": "tools/dossiers/animals/prolemur_simus.md"
  },
  "prolibytherium_magnieri": {
@@ -15177,9 +15177,9 @@
   "kind": "animal",
   "model": "PyrotheriumRomeroi",
   "verdict": "improved",
-  "rounds": 9,
-  "date": "2026-12-28",
-  "note": "head rebuilt deep and massive (was a long anteater cone), trunk halved and curled down, tusks shortened and placed under trunk/at chin, bigger eyes and ears",
+  "rounds": 10,
+  "date": "2026-12-31",
+  "note": "head rebuilt deep and massive (was a long anteater cone), trunk halved and curled down, tusks shortened and placed under trunk/at chin, bigger eyes and ears | added restModel (PyrotheriumRomeroiRest): standard nh_pal_quad rest_spec()/leg_rest() wiring; this species' own columnar_legs() (smooth pillar-tube overlay) got a REST variant following leg_rest()'s folded-forward joint geometry. Visually verified (Blender render, 2 views): trunk/tusks intact, coherent crouched pose, no floating geometry. Unverified in-game.",
   "dossier": "tools/dossiers/animals/pyrotherium_romeroi.md"
  },
  "pyrus_calleryana": {
@@ -16023,9 +16023,9 @@
   "kind": "animal",
   "model": "SarkastodonMongoliensis",
   "verdict": "improved",
-  "rounds": 33,
-  "date": "2026-12-28",
-  "note": "b27: lower longer trunk (h/l 0.36->0.28), thick tapering tail, flat forehead, narrower muzzle, small ears, tucked canines, mapHip 0.30; front face still blobby",
+  "rounds": 34,
+  "date": "2026-12-31",
+  "note": "b27: lower longer trunk (h/l 0.36->0.28), thick tapering tail, flat forehead, narrower muzzle, small ears, tucked canines, mapHip 0.30; front face still blobby | added restModel (SarkastodonMongoliensisRest): standard nh_pal_quad rest_spec()/leg_rest() wiring; this species' own smooth_legs() (smooth overlay tube) got a REST variant following leg_rest()'s folded-forward joint geometry, same pattern as barylambda_faberi. Visually verified (Blender render, 2 views): coherent lying pose, no floating geometry. Unverified in-game.",
   "dossier": "tools/dossiers/animals/sarkastodon_mongoliensis.md"
  },
  "sarracenia": {
@@ -18624,9 +18624,9 @@
   "kind": "animal",
   "model": "UrtinotheriumIncisivum",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-28",
-  "note": "same fixes as Paraceratherium (longer head, columnar feet, slit nostrils); body inferred - only jaw/teeth known, no side view of the animal",
+  "rounds": 6,
+  "date": "2026-12-31",
+  "note": "same fixes as Paraceratherium (longer head, columnar feet, slit nostrils); body inferred - only jaw/teeth known, no side view of the animal | added restModel (UrtinotheriumIncisivumRest): same fixes as Paraceratherium (its near-twin: inline pillar-leg fill/three-toed feet given a REST variant along leg_rest()'s folded reach, skin_fold() z thresholds shifted down by the rest_spec() drop). Same deep-bodied-giant crouch/kneel compromise as Paraceratherium and archaeotherium_mortoni (rump-shell cap, not leg clearance, binds first) - flagged as a judgement call. No floating or ground-clipping geometry. Visually verified (Blender render, 2 views, plus hero/LOD export). Unverified in-game.",
   "dossier": "tools/dossiers/animals/urtinotherium_incisivum.md"
  },
  "uskiella": {

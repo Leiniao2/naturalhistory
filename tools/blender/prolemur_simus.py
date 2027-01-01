@@ -23,8 +23,11 @@ CROWN = (0.50, 0.33, 0.20)   # rufous-brown crown and nape
 TUFT = (0.90, 0.88, 0.84)    # the white ear tufts
 FACE = (0.17, 0.15, 0.14)    # bare dark grey face and blunt muzzle
 
+REST = "--rest" in sys.argv   # lying-down pose (ProlemurSimusRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = P.make(
-    "Strep", "ProlemurSimus", 0.85,
+    "Strep", "ProlemurSimusRest" if REST else "ProlemurSimus", 0.85,
+    rest=REST,
     # rebuilt 2026-12-28 (model-iterate): head-body ~40 cm, tail ~45 cm, ~2.4 kg; a stocky,
     # thick-furred grey-brown lemur with a rufous crown, conspicuous white ear tufts, a short
     # blunt dark-grey muzzle, small brown-orange eyes and a long, thick, evenly furred tail

@@ -26,8 +26,11 @@ from mathutils import Vector  # noqa: E402,F401
 
 IVORY = (0.86, 0.82, 0.70)
 
+REST = "--rest" in sys.argv   # lying-down pose (PyrotheriumRomeroiRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="PyrotheriumRomeroi",
+    name="PyrotheriumRomeroiRest" if REST else "PyrotheriumRomeroi",
+    rest=REST,
     length=1.05, shoulder=0.9, hip=0.86, width=0.27, depth=0.29, belly=1.12,
     fore_r=0.09, hind_r=0.1, shin=0.85, foot="pad", foot_r=0.09, hock=0.0, stride=0.07,
     neck_len=0.14, neck_angle=12, neck_r=0.18,
@@ -87,6 +90,9 @@ def nostrils(mb, L, surf):
 
 def columnar_legs(b, L):
     """Graviportal pillar legs: smooth tubes over the builder's joints (no knee lumps)."""
+    if L.s.rest:
+        _columnar_legs_rest(b, L)
+        return
     s, c, d = L.s, L.s.coat, L.s.depth
     w0 = s.width * 0.78
     for x, st in ((-w0, -s.stride), (w0, s.stride)):
@@ -100,6 +106,27 @@ def columnar_legs(b, L):
         top = L.hp + Vector((x * 0.8, 0.0, -d * 0.15))
         knee = Vector((x * 1.04, L.hp.y - d * 0.25, L.hp.z - d * 0.95))
         foot = Vector((x * 1.02, L.hp.y + 0.03 + st, s.foot_r * 1.4))
+        b.add(nh.tube([tuple(top), tuple(knee), tuple(foot)], [r * 1.45, r * 1.12, r * 0.92], sides=16), c)
+
+
+def _columnar_legs_rest(b, L):
+    """REST: the same smooth pillar tube, following nh_pal_quad.leg_rest()'s folded-forward
+    top/elbow-or-knee/foot geometry instead of the standing leg's joints."""
+    s, c, d = L.s, L.s.coat, L.s.depth
+    w0 = s.width * 0.78
+    for x in (-w0, w0):
+        r = s.fore_r
+        top = L.sh + Vector((x * 0.75, -d * 0.15, -d * 0.1))
+        reach = s.length * 0.22
+        elbow = top + Vector((0, -reach * 0.4, -d * 0.35))
+        foot = Vector((x, top.y - reach, s.foot_r * 1.4))
+        b.add(nh.tube([tuple(top), tuple(elbow), tuple(foot)], [r * 1.45, r * 1.15, r * 0.95], sides=16), c)
+    for x in (-w0 * 1.05, w0 * 1.05):
+        r = s.hind_r
+        top = L.hp + Vector((x * 0.8, 0.0, -d * 0.15))
+        reach = s.length * 0.32
+        knee = top + Vector((0, -reach * 0.4, -d * 0.55))
+        foot = Vector((x, top.y - reach, s.foot_r * 1.4))
         b.add(nh.tube([tuple(top), tuple(knee), tuple(foot)], [r * 1.45, r * 1.12, r * 0.92], sides=16), c)
 
 

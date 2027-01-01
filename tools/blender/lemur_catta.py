@@ -22,8 +22,11 @@ WHITE = (0.90, 0.89, 0.86)
 BLACK = (0.06, 0.06, 0.06)
 CROWN = (0.24, 0.23, 0.23)
 
+REST = "--rest" in sys.argv   # lying-down pose (LemurCattaRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = P.make(
-    "Strep", "LemurCatta", 0.85,
+    "Strep", "LemurCattaRest" if REST else "LemurCatta", 0.85,
+    rest=REST,
     # rebuilt 2026-12-28 (model-iterate): head-body 42 cm, tail 60 cm held up in an S; fox-like
     # face: white face and ear backs, black triangular eye patches, black pointed muzzle, grey
     # crown, amber-yellow eyes (not goggles); tall pointed ears; grey back, brownish rump, white

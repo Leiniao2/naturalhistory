@@ -3703,6 +3703,69 @@
     },
     "ArchaeomeryxOptatusRest": {
       "detail": "fur"
+    },
+    "AndrewsarchusMongoliensisRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "BarylambdaFaberiRest": {
+      "detail": "skin"
+    },
+    "EpoicotheriumUnicumRest": {
+      "detail": "skin"
+    },
+    "EurotamanduaJoresiRest": {
+      "detail": "skin"
+    },
+    "MesonyxObtusidensRest": {
+      "detail": "skin"
+    },
+    "PalaeolagusHaydeniRest": {
+      "detail": "fur"
+    },
+    "ParaceratheriumTransouralicumRest": {
+      "detail": "hide",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "PyrotheriumRomeroiRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "SarkastodonMongoliensisRest": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "UrtinotheriumIncisivumRest": {
+      "detail": "hide",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ArchaeolemurMajoriRest": {
+      "detail": "fur"
+    },
+    "DaubentoniaMadagascariensisRest": {
+      "detail": "fur"
+    },
+    "LemurCattaRest": {
+      "detail": "fur"
+    },
+    "MegaladapisEdwardsiRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "MicrocebusBerthaeRest": {
+      "detail": "fur"
+    },
+    "PalaeopropithecusIngensRest": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
+    "ProlemurSimusRest": {
+      "detail": "fur"
     }
   }
 }

@@ -18,8 +18,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_primate as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (ArchaeolemurMajoriRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = P.make(
-    "Monkey", "ArchaeolemurMajori", 1.25,
+    "Monkey", "ArchaeolemurMajoriRest" if REST else "ArchaeolemurMajori", 1.25,
+    rest=REST,
     # rebuilt 2026-12-28 (model-iterate): a short-limbed, stocky, baboon-like ground lemur:
     # trunk low (relatively short limbs), short broad muzzle with a lemur rhinarium, big forward
     # orbits, robust jaw, long bushy tail carried up in an arch, grey coat with a paler belly

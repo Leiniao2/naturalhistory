@@ -26,8 +26,11 @@ from mathutils import Vector  # noqa: E402
 CLAW = (0.82, 0.76, 0.62)
 CLAW_TIP = (0.48, 0.42, 0.34)   # darker toward the point
 
+REST = "--rest" in sys.argv   # lying-down pose (EpoicotheriumUnicumRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="EpoicotheriumUnicum",
+    name="EpoicotheriumUnicumRest" if REST else "EpoicotheriumUnicum",
+    rest=REST,
     length=0.58, shoulder=0.33, hip=0.35, width=0.19, depth=0.17, belly=1.08, arch=0.02,
     fore_r=0.052, hind_r=0.055, shin=0.75, foot="hand", foot_r=0.06, toes=3, hock=0.0, stride=0.05,
     neck_len=0.07, neck_angle=5, neck_r=0.12,
@@ -56,6 +59,9 @@ def body(b, L):
 def claws(mb, L, surf):
     """Big curved digging claws on the forefeet, small ones on the hind feet."""
     s = L.s
+    if s.rest:
+        _claws_rest(mb, L, surf)
+        return
     for x, front, st in ((-s.width * 0.78, True, -s.stride), (s.width * 0.78, True, s.stride),
                          (-s.width * 0.82, False, s.stride), (s.width * 0.82, False, -s.stride)):
         y = (L.sh.y - 0.02 + st) if front else (L.hp.y + 0.03 + st)
@@ -66,6 +72,31 @@ def claws(mb, L, surf):
             root = Vector((x * 1.02 + math.sin(a) * fr * 0.8, y - fr * 1.3, fr * 0.45))
             d = Vector((math.sin(a) * 0.3, -1, -0.35)).normalized()
             tip = root + d * 0.09 * size + Vector((0, 0, -0.03 * size))
+            mid = root.lerp(tip, 0.5) + Vector((0, -0.01, 0.015 * size))
+            mb.add(nh.tube([tuple(root), tuple(mid), tuple(tip)], [0.018 * size, 0.012 * size, 0.0], sides=6),
+                   nh.horn_gradient(root, tip, CLAW, CLAW_TIP), alpha=nh.HORN_ALPHA)
+
+
+def _claws_rest(mb, L, surf):
+    """REST: the same claws, anchored at nh_pal_quad.leg_rest()'s folded-forward foot positions
+    instead of the standing leg's stride-based ones."""
+    s, d = L.s, L.s.depth
+    for x, front in ((-s.width * 0.78, True), (s.width * 0.78, True),
+                     (-s.width * 0.82, False), (s.width * 0.82, False)):
+        if front:
+            top = L.sh + Vector((x * 0.75, -d * 0.15, d * 0.1))
+            reach = s.length * 0.22
+        else:
+            top = L.hp + Vector((x * 0.8, 0.0, d * 0.15))
+            reach = s.length * 0.32
+        y = top.y - reach
+        fr = s.foot_r
+        n, size = (3, 1.0) if front else (3, 0.45)
+        for i in range(n):
+            a = (i / (n - 1) - 0.5) * 0.9
+            root = Vector((x * 1.02 + math.sin(a) * fr * 0.8, y - fr * 1.3, fr * 0.45))
+            d2 = Vector((math.sin(a) * 0.3, -1, -0.35)).normalized()
+            tip = root + d2 * 0.09 * size + Vector((0, 0, -0.03 * size))
             mid = root.lerp(tip, 0.5) + Vector((0, -0.01, 0.015 * size))
             mb.add(nh.tube([tuple(root), tuple(mid), tuple(tip)], [0.018 * size, 0.012 * size, 0.0], sides=6),
                    nh.horn_gradient(root, tip, CLAW, CLAW_TIP), alpha=nh.HORN_ALPHA)

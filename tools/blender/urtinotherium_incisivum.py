@@ -22,8 +22,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (UrtinotheriumIncisivumRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="UrtinotheriumIncisivum",
+    name="UrtinotheriumIncisivumRest" if REST else "UrtinotheriumIncisivum",
+    rest=REST,
     # body proportions inferred from Paraceratherium (only jaws, teeth and few limb bones known):
     # trunk ~1.25x shoulder height, belly clearance ~0.45 of it, back sloping to the hips
     length=1.1, shoulder=1.38, hip=1.15, width=0.3, depth=0.36, hump=0.07, belly=0.95,
@@ -82,8 +85,17 @@ def extra(b, L):
     n2 = q.Vector(h(0, 0.3, 0.12))
     b.add(q.nh.tube([tuple(n0), tuple(n0 * 0.5 + n2 * 0.5 + q.Vector((0, 0, 0.01))), tuple(n2)],
                     [s.neck_r * 0.8, s.neck_r * 0.65, s.neck_r * 0.5], sides=12), c)
-    # pillar legs: fill the step under the shoulder and haunch masses so the thigh and upper arm
-    # run smoothly into the long lower legs (no groove at the knee / elbow)
+    if s.rest:
+        _legs_feet_rest(b, L)
+    else:
+        _legs_feet_stand(b, L)
+
+
+def _legs_feet_stand(b, L):
+    """Standing: pillar legs fill the step under the shoulder and haunch masses so the thigh and
+    upper arm run smoothly into the long lower legs (no groove at the knee / elbow), and
+    three-toed feet (a hoofed toe each side of the broad middle one)."""
+    s, c, d = L.s, L.s.coat, L.s.depth
     w0 = s.width * 0.78
     for x, st in ((-w0, -s.stride), (w0, s.stride)):
         r = s.fore_r
@@ -112,6 +124,40 @@ def extra(b, L):
             ctr = (x + q.math.sin(a) * fr * 0.8, y - q.math.cos(a) * fr * 0.85, fr * 0.26)
             b.add(q.nh.ellipsoid(ctr, (fr * 0.4, fr * 0.42, fr * 0.28)), c)
 
+
+def _legs_feet_rest(b, L):
+    """REST: the same pillar-leg fill and three-toed feet, following nh_pal_quad.leg_rest()'s
+    folded-forward top/elbow-or-knee/foot geometry instead of the standing leg's joints."""
+    s, c, d = L.s, L.s.coat, L.s.depth
+    w0 = s.width * 0.78
+    feet = []
+    for x in (-w0, w0):
+        r = s.fore_r
+        top = L.sh + q.Vector((x * 0.75, -d * 0.15, d * 0.1))
+        reach = s.length * 0.22
+        elbow = top + q.Vector((0, -reach * 0.4, -d * 0.35))
+        foot = q.Vector((x, top.y - reach, 0.0))
+        wrist = elbow.lerp(foot, 0.5) + q.Vector((0, 0, r * 0.3))
+        b.add(q.nh.tube([tuple(top + q.Vector((0, 0, -d * 0.2))), tuple(elbow), tuple(wrist)],
+                        [r * 1.35, r * 1.1, r * s.shin], sides=14), c)
+        feet.append(foot)
+    for x in (-w0 * 1.05, w0 * 1.05):
+        r = s.hind_r
+        top = L.hp + q.Vector((x * 0.8, 0.0, d * 0.15))
+        reach = s.length * 0.32
+        knee = top + q.Vector((0, -reach * 0.4, -d * 0.55))
+        foot = q.Vector((x, top.y - reach, 0.0))
+        hock = knee.lerp(foot, 0.5) + q.Vector((0, 0, r * 0.25))
+        b.add(q.nh.tube([tuple(top + q.Vector((0, 0, -d * 0.3))), tuple(knee), tuple(hock)],
+                        [r * 1.35, r * 1.1, r * s.shin * 0.95], sides=14), c)
+        feet.append(foot)
+    fr = s.foot_r
+    for foot in feet:
+        x, y = foot.x, foot.y
+        for a in (-0.8, 0.0, 0.8):
+            ctr = (x + q.math.sin(a) * fr * 0.8, y - q.math.cos(a) * fr * 0.85, fr * 0.26)
+            b.add(q.nh.ellipsoid(ctr, (fr * 0.4, fr * 0.42, fr * 0.28)), c)
+
 def surface(bm, L):
     """Heavy hide folds: neck-shoulder, girth (behind the elbow), flank (before the thigh),
     neck wrinkles (leg wrinkles are left to the normal map). Face: the nasal notch."""
@@ -122,9 +168,14 @@ def surface(bm, L):
     q.sculpt(bm, L, (0.18, -0.76, -0.21), (0.08, 0.17, 0.05), -0.035, axis=(1, 0, 0))
     sy, hy = L.sh.y, L.hp.y
     big, w = 0.02, 0.03
-    q.skin_fold(bm, [(sy - 0.2, 1.54), (sy - 0.27, 1.24), (sy - 0.26, 0.95), (sy - 0.2, 0.82)], big, w, x_min=0.05)
-    q.skin_fold(bm, [(sy + 0.14, 1.3), (sy + 0.17, 1.0), (sy + 0.1, 0.74)], big, w, x_min=0.08)
-    q.skin_fold(bm, [(hy - 0.16, 1.2), (hy - 0.24, 0.95), (hy - 0.18, 0.74)], big, w, x_min=0.08)
+    # these fold lines are pinned to absolute (standing-pose) z heights; REST lowers the torso by a
+    # constant drop (rest_spec()), so shift them down by the same amount to keep them registered on
+    # the (now much lower) back / girth / flank instead of floating above the settled body
+    dz = (SPEC.shoulder - s.shoulder) if s.rest else 0.0
+    q.skin_fold(bm, [(sy - 0.2, 1.54 - dz), (sy - 0.27, 1.24 - dz), (sy - 0.26, 0.95 - dz), (sy - 0.2, 0.82 - dz)],
+                big, w, x_min=0.05)
+    q.skin_fold(bm, [(sy + 0.14, 1.3 - dz), (sy + 0.17, 1.0 - dz), (sy + 0.1, 0.74 - dz)], big, w, x_min=0.08)
+    q.skin_fold(bm, [(hy - 0.16, 1.2 - dz), (hy - 0.24, 0.95 - dz), (hy - 0.18, 0.74 - dz)], big, w, x_min=0.08)
     for i in range(4):  # neck wrinkles
         f = 0.25 + i * 0.17
         p = L.neck0 + (q.Vector(L.h(0, 0.15, -0.05)) - L.neck0) * f

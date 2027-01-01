@@ -19,8 +19,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_primate as P  # noqa: E402
 import nh_model as nh  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (MegaladapisEdwardsiRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = P.make(
-    "Strep", "MegaladapisEdwardsi", 1.9,
+    "Strep", "MegaladapisEdwardsiRest" if REST else "MegaladapisEdwardsi", 1.9,
+    rest=REST,
     # rebuilt 2026-12-28 (model-iterate): the koala lemur after its skeleton (Jungers, Godfrey):
     # forelimbs much longer than hind limbs (intermembral index ~115-120), so the shoulders stand
     # well above the hips; huge grasping hands and feet; a short trunk; a long, low, heavy skull

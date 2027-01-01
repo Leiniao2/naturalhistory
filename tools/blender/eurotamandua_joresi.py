@@ -27,8 +27,11 @@ from mathutils import Vector  # noqa: E402,F401
 CLAW = (0.25, 0.22, 0.18)
 CLAW_TIP = (0.55, 0.50, 0.42)   # worn paler toward the point
 
+REST = "--rest" in sys.argv   # lying-down pose (EurotamanduaJoresiRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="EurotamanduaJoresi",
+    name="EurotamanduaJoresiRest" if REST else "EurotamanduaJoresi",
+    rest=REST,
     length=0.62, shoulder=0.43, hip=0.47, width=0.13, depth=0.14, arch=0.03,
     fore_r=0.058, hind_r=0.062, shin=0.7, foot="paw", foot_r=0.04, toes=3, hock=0.2, stride=0.06,
     neck_len=0.15, neck_angle=20, neck_r=0.065,
@@ -50,8 +53,16 @@ def claws(mb, L, surf):
     # one big hooked claw (and a smaller one) on each forefoot
     s = SPEC
     w = s.width * 0.78
-    for x, st in ((-w, -s.stride), (w, s.stride)):
-        foot = Vector((x * 1.02, L.sh.y - 0.02 + st, 0))
+    if s.rest:
+        d = s.depth
+        feet = []
+        for x in (-w, w):
+            top = L.sh + Vector((x * 0.75, -d * 0.15, d * 0.1))
+            reach = s.length * 0.22
+            feet.append(Vector((x, top.y - reach, 0.0)))
+    else:
+        feet = [Vector((x * 1.02, L.sh.y - 0.02 + st, 0)) for x, st in ((-w, -s.stride), (w, s.stride))]
+    for x, foot in zip((-w, w), feet):
         for dx, size in ((0.0, 1.0), (0.018 * (1 if x > 0 else -1), 0.6)):
             p0 = foot + Vector((dx, -s.foot_r * 0.9, s.foot_r * 0.6))
             pts = [p0, p0 + Vector((0, -0.04 * size, -0.005)), p0 + Vector((0, -0.065 * size, -0.03 * size))]

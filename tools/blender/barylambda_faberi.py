@@ -20,8 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (BarylambdaFaberiRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="BarylambdaFaberi",
+    name="BarylambdaFaberiRest" if REST else "BarylambdaFaberi",
+    rest=REST,
     length=0.95, shoulder=0.78, hip=0.88, width=0.24, depth=0.26, belly=1.1, arch=0.03,   # long bear-like legs, belly ~0.35 of height (FMNH mount, restoration)
     fore_r=0.085, hind_r=0.115, shin=0.78, foot="pad", foot_r=0.07, hock=0.0, stride=0.07,
     neck_len=0.2, neck_angle=6, neck_r=0.13,
@@ -53,6 +56,9 @@ def face(b, L):
 def smooth_legs(b, L):
     """Heavy plantigrade legs: one smooth tube per leg over the builder's joints (no knee lumps); the face."""
     face(b, L)
+    if L.s.rest:
+        _smooth_legs_rest(b, L)
+        return
     s, c, d = L.s, L.s.coat, L.s.depth
     V = q.Vector
     w0 = s.width * 0.78
@@ -69,6 +75,27 @@ def smooth_legs(b, L):
         foot = V((x * 1.02, L.hp.y + 0.03 + st, s.foot_r * 1.3))
         b.add(q.nh.tube([tuple(top), tuple(knee), tuple(foot)], [r * 1.4, r * 1.05, r * 0.8], sides=16), c)
 
+
+def _smooth_legs_rest(b, L):
+    """REST: the same smooth overlay tube, following nh_pal_quad.leg_rest()'s folded-forward
+    top/elbow-or-knee/foot geometry instead of the standing leg's joints."""
+    s, c, d = L.s, L.s.coat, L.s.depth
+    V = q.Vector
+    w0 = s.width * 0.78
+    for x in (-w0, w0):
+        r = s.fore_r
+        top = L.sh + V((x * 0.75, -d * 0.15, -d * 0.1))
+        reach = s.length * 0.22
+        elbow = top + V((0, -reach * 0.4, -d * 0.35))
+        foot = V((x, top.y - reach, s.foot_r * 1.3))
+        b.add(q.nh.tube([tuple(top), tuple(elbow), tuple(foot)], [r * 1.4, r * 1.05, r * 0.8], sides=16), c)
+    for x in (-w0 * 1.05, w0 * 1.05):
+        r = s.hind_r
+        top = L.hp + V((x * 0.8, 0.0, -d * 0.15))
+        reach = s.length * 0.32
+        knee = top + V((0, -reach * 0.4, -d * 0.55))
+        foot = V((x, top.y - reach, s.foot_r * 1.3))
+        b.add(q.nh.tube([tuple(top), tuple(knee), tuple(foot)], [r * 1.4, r * 1.05, r * 0.8], sides=16), c)
 
 
 if __name__ == "__main__":

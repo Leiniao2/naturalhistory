@@ -23,8 +23,11 @@ import nh_face_post as fp  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (PalaeolagusHaydeniRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="PalaeolagusHaydeni",
+    name="PalaeolagusHaydeniRest" if REST else "PalaeolagusHaydeni",
+    rest=REST,
     length=0.24, shoulder=0.225, hip=0.28, width=0.095, depth=0.112, belly=1.0, arch=0.07,
     fore_r=0.024, hind_r=0.046, shin=0.5, foot="paw", foot_r=0.022, toes=4, hock=0.9, stride=0.03,
     neck_len=0.085, neck_angle=58, neck_r=0.062,
@@ -42,7 +45,10 @@ SPEC = q.Spec(
     
 )
 
-L = q.Layout(SPEC)
+# REST: built from the lowered rest_spec() copy, so the paint / whisker anchors (fixed at module
+# load, before nh_face_post's hook runs on the finished model) settle down with the rest of the
+# head instead of staying at the standing pose's height (the cached-Layout-at-import-time gotcha).
+L = q.Layout(q.rest_spec(SPEC) if SPEC.rest else SPEC)
 k = SPEC.head_len
 # whiskers from the whisker pads and a pale chin (nh_face_post)
 FACE = dict(
@@ -60,9 +66,16 @@ def extra(b, L):
     mid = (L.sh + L.hp) * 0.5
     # rounded, arched back: one smooth egg over the trunk hides the kink of the 3-point back tube
     b.add(nh.ellipsoid((0, mid.y + 0.02, mid.z + s.depth * 0.4 + s.arch * 0.6), (s.width * 1.02, s.length * 0.6, s.depth * 0.74), subdivisions=4), s.coat)
+    if s.rest:
+        # REST: the hind feet fold forward with the rest of the leg (nh_pal_quad.leg_rest()'s
+        # reach), not just behind the hip as in the crouched standing stance
+        hind_top_y = L.hp.y
+        hind_y = hind_top_y - s.length * 0.32 + 0.02
+    else:
+        hind_y = L.hp.y - 0.02
     for x in (-1, 1):
         px = x * s.width * 1.05
-        b.add(nh.ellipsoid((px, L.hp.y - 0.02, 0.018), (0.024, 0.075, 0.018)), s.coat)
+        b.add(nh.ellipsoid((px, hind_y, 0.018), (0.024, 0.075, 0.018)), s.coat)
     h, k = L.h, s.head_len
     # tall rabbit ears fused into the head (the loose cupped-ear shells bake black): thin
     # leaf-shaped blades, broad side facing out and a little forward, leaning back and out

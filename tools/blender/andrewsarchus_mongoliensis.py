@@ -22,8 +22,11 @@ import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 import nh_pal_pillar as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (AndrewsarchusMongoliensisRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="AndrewsarchusMongoliensis",
+    name="AndrewsarchusMongoliensisRest" if REST else "AndrewsarchusMongoliensis",
+    rest=REST,
     # BODY INFERRED: only the 83 cm skull (and a jaw) is known. Restored after entelodonts, its
     # closest relatives (Daeodon / Archaeotherium mounts): shoulder ~1.6-1.8 m on a ~3.5 m body
     # (Osborn 1924 gave 1.89 m / 3.82 m from mesonychid proportions, now thought too big), a
@@ -70,6 +73,9 @@ def legs_detail(b, L):
     """Entelodont legs (Daeodon mounts and restorations): muscle high on the forearm and shank,
     then slender cannons with a knobbly wrist / hock and fetlock over a two-toed (cloven) hoof,
     instead of straight pillars. Positions follow nh_pal_quad.leg()."""
+    if L.s.rest:
+        _legs_detail_rest(b, L)
+        return
     from mathutils import Vector
     s, c = L.s, L.s.coat
     w = s.width * 0.78
@@ -95,6 +101,38 @@ def legs_detail(b, L):
         fet = foot + Vector((0, -s.foot_r * 0.2, s.foot_r * 2.1))
         b.add(q.nh.ellipsoid(tuple(fet), (s.foot_r * 0.8, s.foot_r * 0.85, s.foot_r * 0.75)), c)
         # two main toes with their own hooves, splayed a little
+        for sx in (-1, 1):
+            t = foot + Vector((sx * s.foot_r * 0.42, -s.foot_r * 0.55, s.foot_r * 0.55))
+            b.add(q.nh.ellipsoid(tuple(t), (s.foot_r * 0.42, s.foot_r * 0.75, s.foot_r * 0.55)), q.HOOF)
+
+
+def _legs_detail_rest(b, L):
+    """REST: the same muscle / wrist-hock knob / fetlock / two-toed hoof detail, placed along the
+    folded-forward leg (nh_pal_quad.leg_rest()'s own top/elbow-or-knee/foot geometry) instead of
+    the standing leg's joints, so the detail settles down with the rest of the body."""
+    from mathutils import Vector
+    s, c, d = L.s, L.s.coat, L.s.depth
+    w = s.width * 0.78
+    for x, front in ((-w, True), (w, True), (-w * 1.05, False), (w * 1.05, False)):
+        if front:
+            r = s.fore_r
+            top = L.sh + Vector((x * 0.75, -d * 0.15, d * 0.1))
+            reach = s.length * 0.22
+            up = top + Vector((0, -reach * 0.4, -d * 0.35))                       # elbow
+            foot = Vector((x, top.y - reach, 0.0))
+            low = up.lerp(foot, 0.5) + Vector((0, 0, r * 0.3))                    # wrist
+        else:
+            r = s.hind_r
+            top = L.hp + Vector((x * 0.8, 0.0, d * 0.15))
+            reach = s.length * 0.32
+            up = top + Vector((0, -reach * 0.4, -d * 0.55))                       # knee
+            foot = Vector((x, top.y - reach, 0.0))
+            low = up.lerp(foot, 0.5) + Vector((0, 0, r * 0.25))                   # hock
+        m0, m1 = up.lerp(low, 0.08), up.lerp(low, 0.55)
+        b.add(q.nh.tube([tuple(m0), tuple(m1)], [r * 1.02, r * 0.55], sides=12), c)
+        b.add(q.nh.ellipsoid(tuple(low), (r * 0.52, r * 0.55, r * 0.6)), c)
+        fet = low.lerp(foot, 0.7) + Vector((0, 0, s.foot_r * 0.5))
+        b.add(q.nh.ellipsoid(tuple(fet), (s.foot_r * 0.8, s.foot_r * 0.85, s.foot_r * 0.75)), c)
         for sx in (-1, 1):
             t = foot + Vector((sx * s.foot_r * 0.42, -s.foot_r * 0.55, s.foot_r * 0.55))
             b.add(q.nh.ellipsoid(tuple(t), (s.foot_r * 0.42, s.foot_r * 0.75, s.foot_r * 0.55)), q.HOOF)

@@ -23,8 +23,11 @@ GRIZZLE = (0.62, 0.58, 0.52)   # the white-tipped guard hairs
 FACE = (0.58, 0.54, 0.47)      # pale grey-buff face and throat
 EAR = (0.10, 0.08, 0.08)
 
+REST = "--rest" in sys.argv   # lying-down pose (DaubentoniaMadagascariensisRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = P.make(
-    "Strep", "DaubentoniaMadagascariensis", 0.85,
+    "Strep", "DaubentoniaMadagascariensisRest" if REST else "DaubentoniaMadagascariensis", 0.85,
+    rest=REST,
     # rebuilt 2026-12-28 (model-iterate): head-body 36 cm, tail 50 cm (tail 1.35x the body);
     # short deep rodent-like face, large forward orange eyes in a pale face, pink nose, huge
     # black leathery ears, coarse black-brown coat grizzled with white tips, a long shaggy tail
@@ -78,7 +81,15 @@ def finger(b, L):
     s = L.s
     for sign in (-1, 1):
         x = sign * s.width * 0.8
-        y0 = L.sh.y - 0.02 + (s.stride if sign > 0 else -s.stride) - s.foot_r * 1.2
+        if s.rest:
+            # REST: the forefoot folds forward with the rest of the arm (nh_pal_quad.leg_rest()'s
+            # reach) instead of staying tucked under the chest at the standing stride position
+            d = s.depth
+            top = L.sh + P.Vector((x * 0.75, -d * 0.15, d * 0.1))
+            reach = s.length * 0.22
+            y0 = top.y - reach - s.foot_r * 1.2
+        else:
+            y0 = L.sh.y - 0.02 + (s.stride if sign > 0 else -s.stride) - s.foot_r * 1.2
         z0 = s.foot_r * 0.35
         for k, (dx, ln, r) in enumerate(((-0.35, 0.06, 0.006), (0.0, 0.085, 0.0035), (0.35, 0.065, 0.006))):
             a = (x + dx * s.foot_r * 1.6, y0, z0)

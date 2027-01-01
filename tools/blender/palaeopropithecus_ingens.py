@@ -18,8 +18,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_primate as P  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (PalaeopropithecusIngensRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = P.make(
-    "Strep", "PalaeopropithecusIngens", 1.7,
+    "Strep", "PalaeopropithecusIngensRest" if REST else "PalaeopropithecusIngens", 1.7,
+    rest=REST,
     # rebuilt 2026-12-28 (model-iterate): the sloth lemur walking on the ground: forelimbs ~1.4x
     # the hind limbs (intermembral index ~140), so the shoulders stand high; long slender arms with
     # curled hook-like hands, short bowed hind legs, vestigial tail; an indriid head with a long,

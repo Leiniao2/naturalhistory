@@ -23,8 +23,11 @@ import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
+REST = "--rest" in sys.argv   # lying-down pose (MesonyxObtusidensRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = q.Spec(
-    name="MesonyxObtusidens",
+    name="MesonyxObtusidensRest" if REST else "MesonyxObtusidens",
+    rest=REST,
     length=0.8, shoulder=0.74, hip=0.74, width=0.16, depth=0.185,
     fore_r=0.066, hind_r=0.078, shin=0.6, foot="paw", foot_r=0.045, toes=4, hock=0.7, stride=0.1,
     neck_len=0.25, neck_angle=22, neck_r=0.12,
@@ -46,14 +49,28 @@ SPEC = q.Spec(
 
 def nails(mb, L, surf):
     # small blunt hoof-like nails at the toe tips
+    import math
     s = SPEC
     w = s.width * 0.78
-    for x, st, front in ((-w, -s.stride, True), (w, s.stride, True), (-w * 1.05, s.stride, False), (w * 1.05, -s.stride, False)):
-        foot = Vector((x * 1.02, (L.sh.y - 0.02 if front else L.hp.y + 0.03) + st, 0))
+    if s.rest:
+        d = s.depth
+        feet = []
+        for x, front in ((-w, True), (w, True), (-w * 1.05, False), (w * 1.05, False)):
+            if front:
+                top = L.sh + Vector((x * 0.75, -d * 0.15, d * 0.1))
+                reach = s.length * 0.22
+            else:
+                top = L.hp + Vector((x * 0.8, 0.0, d * 0.15))
+                reach = s.length * 0.32
+            feet.append((Vector((x, top.y - reach, 0.0)), front))
+    else:
+        feet = [(Vector((x * 1.02, (L.sh.y - 0.02 if front else L.hp.y + 0.03) + st, 0)), front)
+                for x, st, front in ((-w, -s.stride, True), (w, s.stride, True),
+                                     (-w * 1.05, s.stride, False), (w * 1.05, -s.stride, False))]
+    for foot, front in feet:
         fr = s.foot_r * (1.0 if front else 1.05)
         for i in range(4):
             a = (i / 3 - 0.5) * 1.5
-            import math
             t = foot + Vector((math.sin(a) * fr * 0.85, -fr * 1.15 * 0.95 - math.cos(a) * fr * 0.25 - fr * 0.25, fr * 0.22))
             mb.add(nh.ellipsoid(tuple(t), (fr * 0.22, fr * 0.2, fr * 0.2), subdivisions=1), q.HOOF,
                    alpha=nh.HORN_ALPHA)

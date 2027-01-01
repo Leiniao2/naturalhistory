@@ -18,8 +18,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_primate as P  # noqa: E402
 import nh_model as nh  # noqa: E402
 
+REST = "--rest" in sys.argv   # lying-down pose (MicrocebusBerthaeRest.fbx), opt-in: default behaviour unchanged
+
 SPEC = P.make(
-    "Strep", "MicrocebusBerthae", 0.2,
+    "Strep", "MicrocebusBerthaeRest" if REST else "MicrocebusBerthae", 0.2,
+    rest=REST,
     # rebuilt 2026-12-28 (model-iterate): the smallest primate (~30 g, head-body 9-9.5 cm, tail
     # ~13.5 cm): a compact, round-backed body on short crouched limbs, a big round head with a
     # very short snout and pink nose, huge forward eyes set in the face (dark-ringed), large thin
