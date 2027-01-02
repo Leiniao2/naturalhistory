@@ -50,6 +50,8 @@ namespace NaturalHistory.World
                 if (shader == null) return;
                 material = new Material(shader) { name = "MapLens", renderQueue = 2990 }; // just before the territory borders
             }
+            // one legend entry singled out: pulse the tiles it left coloured, so they draw the eye
+            material.SetFloat("_Flash", MapLens.Highlight != null ? 1f : 0f);
             float cellSize = grid.WrapWidth / (Mathf.Sqrt(3f) * grid.Width);
             foreach (var (cell, color) in MapLens.Colors)
             {

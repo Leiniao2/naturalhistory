@@ -3,6 +3,12 @@
 // Lives in Resources so it is included in builds and found by Resources.Load.
 Shader "NaturalHistory/TerritoryBorder"
 {
+    Properties
+    {
+        // 0: plain (territory borders); 1: pulse the alpha (MapLensOverlay, one legend entry singled out)
+        _Flash ("Flash", Range(0, 1)) = 0
+    }
+
     SubShader
     {
         Tags { "Queue" = "Transparent" "RenderType" = "Transparent" "IgnoreProjector" = "True" }
@@ -34,6 +40,8 @@ Shader "NaturalHistory/TerritoryBorder"
                 fixed4 color : COLOR;
             };
 
+            float _Flash;
+
             v2f vert(appdata v)
             {
                 v2f o;
@@ -44,7 +52,9 @@ Shader "NaturalHistory/TerritoryBorder"
 
             fixed4 frag(v2f i) : SV_Target
             {
-                return i.color;
+                fixed4 c = i.color;
+                if (_Flash > 0.5) c.a *= lerp(0.4, 1.0, 0.5 + 0.5 * sin(_Time.y * 6.0));
+                return c;
             }
             ENDCG
         }
