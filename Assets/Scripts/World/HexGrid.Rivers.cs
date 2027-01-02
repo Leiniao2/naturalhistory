@@ -251,10 +251,13 @@ namespace NaturalHistory.World
             float outW = RiverWidth(cell.RiverFlow, wMul);
             bool mouth = n[outE] != null && n[outE].IsWater;
             // a low coast: run on past the shore and dip to the water; off a cliff the river stops
-            // at the brink and AmbientWater's waterfall carries it down
+            // at the brink and AmbientWater's waterfall carries it down. Only a little past the true
+            // edge (the water tile's own surface starts right there): further out the channel was
+            // still easing down toward dropAt (the blend in Channel doesn't finish until t=1), so the
+            // tip floated above or clipped through the water tile's own mesh instead of meeting it.
             bool overCliff = mouth && cell.Elevation >= CliffElevation;
             float drop = mouth && !overCliff ? n[outE].SurfaceHeight - cell.SurfaceHeight + 0.004f : float.NaN;
-            if (mouth && !overCliff) outP *= 1.12f;
+            if (mouth && !overCliff) outP *= 1.04f;
 
             // flow coordinate (uv.y): 0 where the river meets the water, rising... negative upstream
             float seg  = 2f * apo;
@@ -303,7 +306,10 @@ namespace NaturalHistory.World
                     {
                         var q = p + side * (w * across[k]);
                         float y = LocalGround(cell, q) + RiverLift;
-                        if (!float.IsNaN(dropAt) && t > 0.7f) y = Mathf.Lerp(y, dropAt, Mathf.InverseLerp(0.7f, 1f, t));
+                        // finishes easing down to dropAt (the water's own height) well before the tip,
+                        // which now only runs a little past the true tile edge, so it meets the water
+                        // tile's mesh flush there instead of still being partway down past the border
+                        if (!float.IsNaN(dropAt) && t > 0.5f) y = Mathf.Lerp(y, dropAt, Mathf.InverseLerp(0.5f, 0.9f, t));
                         verts.Add(new Vector3(q.x, y, q.y));
                         uvs.Add(new Vector2(us[k], v));
                         var c = k == 0 || k == 4 ? bank : k == 2 ? water * 0.82f : water;
@@ -346,7 +352,7 @@ namespace NaturalHistory.World
                 foreach (int e in new[] { (outE + k) % 6, (outE + 6 - k) % 6 })
                 {
                     if (extra >= 2 || n[e] == null || !n[e].IsWater) continue;
-                    var to = EdgeMid(e) * 1.12f;
+                    var to = EdgeMid(e) * 1.04f;
                     Channel(junction, through, outW * 0.5f, vMid, to, to.normalized, outW * 0.6f, vOut, n[e].SurfaceHeight - cell.SurfaceHeight + 0.004f);
                     extra++;
                 }

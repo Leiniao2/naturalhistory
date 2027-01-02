@@ -1664,15 +1664,22 @@ namespace NaturalHistory.World
                     }
                     for (int i = 0; i < 6; i++)
                     {
-                        float sum = h; int count = 1;
                         var a = n[(i + 5) % 6]; var b = n[i]; // the two edges meeting at corner i
                         bool low = Low(cell);
-                        // (each side of a waterfall step leaves the other side out, keeping its own level)
-                        if (Land(a)) { if (!Step(a)) { sum += a.SurfaceHeight; count++; } low &= Low(a); }
-                        if (Land(b)) { if (!Step(b)) { sum += b.SurfaceHeight; count++; } low &= Low(b); }
+                        if (Land(a)) low &= Low(a);
+                        if (Land(b)) low &= Low(b);
                         // Shore height unless highland next to the sea makes it a clifftop
                         bool wet   = Water(a) || Water(b);
                         bool cliffTop = !low && (Sea(a) || Sea(b)) && !cell.IsMountain;
+
+                        float sum = h; int count = 1;
+                        // (each side of a waterfall step leaves the other side out, keeping its own level;
+                        // and at a clifftop corner, a lower beach neighbour that isn't itself a big enough
+                        // drop to cut its own cliff wall here would otherwise drag this rim corner down
+                        // into the water-facing cliff, tearing a big smooth wedge across that rock face -
+                        // only average in land neighbours that are themselves clifftop height)
+                        if (Land(a) && !Step(a) && !(cliffTop && Low(a))) { sum += a.SurfaceHeight; count++; }
+                        if (Land(b) && !Step(b) && !(cliffTop && Low(b))) { sum += b.SurfaceHeight; count++; }
                         // (at the lower of the waters meeting there, so a beach runs down to the sea
                         // even where a lake is next to it; the rule depends only on the cells sharing the corner)
                         float waterY = Mathf.Min(Water(a) ? a.SurfaceHeight : 9f, Water(b) ? b.SurfaceHeight : 9f);
