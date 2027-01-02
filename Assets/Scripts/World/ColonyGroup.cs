@@ -966,12 +966,13 @@ namespace NaturalHistory.World
                     switch (Gait)
                     {
                         case ColonyGait.Walk:
-                            // a gentle bob twice a cycle and a sway onto the planted side; low-slung
-                            // walkers swing the trunk from side to side with their steps instead
+                            // a gentle bob twice a cycle and a sway onto the planted side; sprawlers'
+                            // own S-curve (the body wave, ApplyUndulate/SpeciesColonies.tailWag) gives
+                            // their trunk its sway now, not a yaw of the whole rigid mesh (which read
+                            // as the body pivoting as one stiff block instead of a spine bending)
                             lift  = Mathf.Abs(Mathf.Cos(step)) * 0.015f * k;
                             roll  = Mathf.Sin(step) * (m.sprawls ? 1f : 2f) * k;
                             pitch = Mathf.Sin(step * 2f) * 0.5f * k;
-                            if (m.sprawls) yaw = Mathf.Sin(step) * 7f * k;
                             break;
                         case ColonyGait.Hop:
                         {
@@ -1184,7 +1185,7 @@ namespace NaturalHistory.World
             float lift = 0f, roll = 0f, yaw = 0f;
             switch (Gait)
             {
-                case ColonyGait.Walk:    lift = Mathf.Abs(Mathf.Cos(step)) * 0.01f * k; roll = Mathf.Sin(step) * 1.5f * k; if (m.sprawls) yaw = Mathf.Sin(step) * 5f * k; break;
+                case ColonyGait.Walk:    lift = Mathf.Abs(Mathf.Cos(step)) * 0.01f * k; roll = Mathf.Sin(step) * 1.5f * k; break; // sprawlers' own S-curve gives the sway (see TravelPose)
                 case ColonyGait.Hop:     if (!m.jumps) lift = Mathf.Abs(Mathf.Sin(step * 0.5f)) * 0.18f * k; break;
                 case ColonyGait.Slither: if (m.undulateAmplitude <= 0f) yaw = Mathf.Sin(step * 0.6f) * 14f; break;
             }

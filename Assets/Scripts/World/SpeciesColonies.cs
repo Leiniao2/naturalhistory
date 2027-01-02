@@ -1464,15 +1464,17 @@ namespace NaturalHistory.World
                 }
                 else if (style == ColonyStyle.Ground && member.sprawls)
                 {
-                    // sprawling walkers (lizards, salamanders, early synapsids, Weigeltisaurus) swing
-                    // the tail from side to side with their steps: the body wave, half a wavelength
-                    // long and growing steeply toward the tail tip so the trunk and legs stay put,
-                    // its phase the stride's (ColonyGroup.Locomote, tailWag)
+                    // sprawling walkers (lizards, salamanders, early synapsids, Weigeltisaurus) flex
+                    // the whole trunk in an S as they stride, not just the tail: the body wave now
+                    // grows almost evenly from the shoulders back (a shallow curve, not the old steep
+                    // one that left the trunk rigid and only a yaw of the whole root transform swung
+                    // it - which read as the body pivoting as one stiff block instead of a spine
+                    // bending), its phase the stride's (ColonyGroup.Locomote, tailWag)
                     var b = body.bounds;
                     member.tailWag       = TailWag;
-                    member.undulateWaves = 0.5f;
+                    member.undulateWaves = 0.65f;
                     member.bodyLength    = b.size.z * (span / meshSpan);
-                    block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 2.5f));
+                    block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 1.15f));
                 }
                 else if (style == ColonyStyle.Ground && !member.jumps && member.strideAmplitude > 0f)
                 {
