@@ -35,6 +35,7 @@ import nh_neo_bigbird as q  # noqa: E402
 
 SPEC = q.Spec(
     name="DromornisStirtoni",
+    detail=True,
     hip=0.95, body=(0.33, 0.60, 0.36), body_tilt=6, leg_r=0.115,
     neck=((0, -0.34, 0.30), (0, -0.40, 0.62), (0, -0.52, 0.84)), neck_r=(0.20, 0.15, 0.115),
     head_r=0.15, beak_len=0.42, beak_h=0.34, hook=0.0, wing=0.14, tail=0.22,
@@ -121,6 +122,19 @@ def build(s):
             b.add(nh.tube([tuple(foot + Vector((0, 0, r * 0.5))), tuple(foot + d * ln * 0.5 + Vector((0, 0, r * 0.38))),
                            tuple(tip)], [r * 0.62, r * 0.5, r * 0.4], sides=10, scale_xy=(1.3, 0.8)), LEG)
             nails.append((tip, d, r))
+        if s.detail:   # knee and heel joints, scutes down the stout shank, knuckles on the broad toes
+            b.add(nh.ellipsoid(tuple(knee), (r * 1.5, r * 1.6, r * 1.5), subdivisions=2), LEG)
+            b.add(nh.ellipsoid(tuple(ankle + Vector((0, r * 0.4, 0))), (r * 1.05, r * 1.15, r * 1.0), subdivisions=2), LEG)
+            for k in range(1, 8):
+                t = k / 8
+                pp = knee.lerp(ankle, t) if t < 0.5 else ankle.lerp(foot + Vector((0, 0, r * 0.55)), (t - 0.5) * 2)
+                rr = r * (1.1 - 0.3 * t)
+                b.add(nh.ellipsoid(tuple(pp + Vector((0, -rr * 0.25, 0))), (rr * 0.95, rr * 1.0, r * 0.26), subdivisions=1), LEG)
+            for a in (-0.42, 0.0, 0.42):
+                d = Vector((math.sin(a), -math.cos(a), 0))
+                ln = s.hip * (0.17 if a == 0 else 0.14)
+                for j in (0.4, 0.75):
+                    b.add(nh.ellipsoid(tuple(foot + d * ln * j + Vector((0, 0, r * 0.42))), (r * 0.62,) * 3, subdivisions=1), LEG)
     fused = b.fuse(voxel=s.voxel, smooth=4, smooth_factor=0.5, max_tris=s.max_tris)
     fused.normal_update()
     # the gape: from the corner of the mouth, under the eye, along the bill to its tip
@@ -157,6 +171,10 @@ def build(s):
         out = Vector((sx * 0.9, -0.25, 0.3)).normalized()
         e = hc + Vector((sx * s.head_r * 0.74, -s.head_r * 0.35, s.head_r * 0.28))
         nh.eye(mb, e, out, s.head_r * s.eye_r, s.head_col, iris=s.eye_col, lid=s.eye_lid, socket=s.eye_ring)
+    if s.detail:   # nostrils: a dark slit on each side of the bill near its base
+        for sx in (-1, 1):
+            mb.add(nh.ellipsoid((sx * s.beak_h * 0.5 * BEAK_W * 0.85, base.y - s.beak_len * 0.16, base.z + s.beak_h * 0.1),
+                                (0.015, 0.05, 0.016), subdivisions=1), s.dark)
     for tip, d, r in nails:  # blunt, convex, hoof-like nails
         mb.add(nh.tube([tuple(tip - d * r * 0.25), tuple(tip + d * r * 0.55 + Vector((0, 0, -r * 0.12))),
                         tuple(tip + d * r * 0.8 + Vector((0, 0, -r * 0.2)))], [r * 0.45, r * 0.38, 0.0],
