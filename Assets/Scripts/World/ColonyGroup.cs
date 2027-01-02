@@ -738,8 +738,11 @@ namespace NaturalHistory.World
             float Ground(Vector3 p) => OnSeabed ? grid.UnderFloorAt(rootCell, new Vector2(p.x, p.z)) : grid.GroundHeight(rootCell, p, slopes);
             if (OnSeabed) pos.y += Ground(at) - floor0;
 
-            // slope from samples about half a body length around the animal
-            float r  = Mathf.Clamp(m.span * 0.35f, 0.03f, 0.4f);
+            // slope from samples about half a body length around the animal; no upper cap, so a
+            // big animal's head and tail are actually sampled instead of only ever reading the flat
+            // middle of its own tile (TileSolid) and tilting as if the ground around it were level -
+            // GroundHeight already walks onto neighbouring tiles for a sample this far out
+            float r  = Mathf.Max(m.span * 0.35f, 0.03f);
             float dx = Ground(at + Vector3.right * r)   - Ground(at - Vector3.right * r);
             float dz = Ground(at + Vector3.forward * r) - Ground(at - Vector3.forward * r);
             var normal = new Vector3(-dx / (2f * r), 1f, -dz / (2f * r)).normalized;
