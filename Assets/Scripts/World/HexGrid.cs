@@ -1565,15 +1565,16 @@ namespace NaturalHistory.World
 
         // Water sits flat near sea level; land rises one ElevationStep per terrace level. A
         // mountain's rocky massif is sculpted on top of this terrace (CreateMountainFor), adding
-        // on average MassifHeight * cellSize * 0.61 more above it (MapFeatureMeshes.CreateMassif's
+        // on average MassifHeight * cellSize * 0.5 more above it (MapFeatureMeshes.CreateMassif's
         // 0.22..1.0 relief range), so its terrace sits that much lower: an elevation level is meant
         // to read as the whole mountain's average height, not its foundation plus the massif on top.
+        // (Lowered from 0.61 to let mountains stand taller overall.)
         private float CellVisualHeight(HexCell cell) => cell.Terrain.kind switch
         {
             TerrainKind.SaltWater  => 0.02f,
             TerrainKind.FreshWater => 0.06f,
             _                      => 0.12f + cell.Elevation * ElevationStep
-                                     - (cell.IsMountain ? MapFeatureMeshes.MassifHeight * cellSize * 0.61f : 0f),
+                                     - (cell.IsMountain ? MapFeatureMeshes.MassifHeight * cellSize * 0.5f : 0f),
         };
 
         // Water tiles are flat, bevelled prisms. Land tiles slope from a flat middle to a rim that
